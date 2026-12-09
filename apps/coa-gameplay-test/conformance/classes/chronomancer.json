@@ -31336,6 +31336,349 @@
       ],
       "settle_ms": 1600,
       "observe_source": "806201 (the bonus hit of Discovery 500116 Effect[1] aura 42, cast directly as in slope_discovery) Effect[0] SPELL_EFFECT_NORMALIZED_WEAPON_DMG, DmgClass 1 without SPELL_ATTR2_AUTO_REPEAT: BASE_ATTACK (Spell.cpp:616-621), so the main-hand staff 2535 (84.53 to 119.41, normalized speed 3.3) plus attack power / 14 x 3.3, not the wand. Its points: BasePoints 0 + DieSides 1 + RealPointsPerLevel 1.25 x 50 levels (int 62) = 63 at level 60 (class file effect_overrides 806201, ruling G-44: the server follows the DBC value at the cap level), plus the chronomancer_weapon_power_terms terms 0.212 x Arcane spell power + 0.25 x Spirit + 0.1 x ranged attack power (AscensionChronomancerTime.cpp:678-695), read through the 704197 tooltip formula with the measured stats (value_overrides). School Arcane, spell penetration 823764 on the caster: unresisted. 40 casts; the control arm knows 704197 and casts nothing (0 hits of 806201). On Q-ch-18 B (F42 removes the per-level points) the effect_overrides entry and value_overrides go, and the same entry judges the description's base 1."
+    },
+    {
+      "spell": 504602,
+      "name": "Warped Reality lasts 10 s (held 9500, gone 10500)",
+      "kind": "metric_delta",
+      "variant": "wr_lasts",
+      "label_suffix": "wr_lasts",
+      "quote": "Casting Waves of Time now grants you Warped Reality for $504603d.",
+      "trigger_spell": 801277,
+      "target": "dummy",
+      "cast_power": 1376,
+      "metric": "aura",
+      "fields": {
+        "spell": 504603,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "wait_ms": 9500,
+      "expiry_wait_ms": 1000,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          9350,
+          9750
+        ],
+        "expired": [
+          10250,
+          10800
+        ]
+      },
+      "gate_spell": 504602,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          504603,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "expire_ms": 500,
+      "tolerance": 0,
+      "observe_source": "504603 DurationIndex 1 = 10000 ms ($504603d); granted when Waves of Time 801277 is cast with 504602 known (wr_grant fixture). 504603 cleared at each phase start. Before: no cast (0). After: held 9500 ms after the cast start, gone 10500 ms after it, game time bracketed; the end lies in (9500, 10500] against 10000. Deterministic.",
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 520457,
+      "name": "Infinite Shield lasts 30 s (held 29500, gone 30500)",
+      "kind": "metric_delta",
+      "variant": "shield_lasts",
+      "label_suffix": "shield_lasts",
+      "quote": "Shield an ally with 10 charges of Infinite Shield for $d.",
+      "trigger_spell": 520457,
+      "target": "caster",
+      "cast_power": 1376,
+      "metric": "aura",
+      "fields": {
+        "spell": 520457,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "wait_ms": 29500,
+      "expiry_wait_ms": 1000,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          29350,
+          29750
+        ],
+        "expired": [
+          30250,
+          30800
+        ]
+      },
+      "expire_ms": 500,
+      "tolerance": 0,
+      "observe_source": "520457 DurationIndex 9 = 30000 ms ($d), instant. Cast at the caster, no hits (the 10 charges stay). Before: no cast (0); held 29500, gone 30500 ms after the cast. Deterministic.",
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 520855,
+      "name": "Mass Babify on a creature lasts the DBC 40 s (held 39500, gone 41600)",
+      "kind": "metric_delta",
+      "variant": "dummy_lasts",
+      "label_suffix": "dummy_lasts",
+      "quote": "Instantly transform all enemies into a baby, preventing them from acting for $d (8 sec vs players), damage dealt will interrupt this effect.",
+      "trigger_spell": 520855,
+      "target": "caster",
+      "cast_power": 1376,
+      "metric": "aura",
+      "fields": {
+        "spell": 520855
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "wait_ms": 39500,
+      "expiry_wait_ms": 2100,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          39350,
+          39750
+        ],
+        "expired": [
+          41350,
+          41900
+        ]
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "expire_ms": 500,
+      "tolerance": 0,
+      "observe_source": "520855 DurationIndex 64 = 40000 ms ($d), CastingTimeIndex 4 = 1000 ms: the aura lands about 1000 ms after the cast start and ends about 41000 ms. Measured on the dummy (no damage dealt). Before: no cast (0); held 39500, gone 41600 ms after the cast start (the 8 s player cap is player_held). Deterministic.",
+      "void_on_cast_failure": true,
+      "measure_actor": "dummy"
+    },
+    {
+      "spell": 572361,
+      "name": "Fabric of Time: the free-Aeon window lasts 8 s (held 7500, gone 8500)",
+      "kind": "metric_delta",
+      "variant": "fabric_window_lasts",
+      "label_suffix": "fabric_window_lasts",
+      "quote": "Your next Aeon used within $706774d will trigger with no cooldown or cost.",
+      "trigger_spell": 572361,
+      "target": "caster",
+      "cast_power": 1376,
+      "metric": "aura",
+      "fields": {
+        "spell": 706774,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "wait_ms": 7500,
+      "expiry_wait_ms": 1000,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          7350,
+          7750
+        ],
+        "expired": [
+          8250,
+          8800
+        ]
+      },
+      "expire_ms": 500,
+      "tolerance": 0,
+      "observe_source": "Fabric of Time 572361 (instant) Effect[0] triggers 706774 (DurationIndex 31 = 8000 ms, $706774d). Cast at the caster; before: no cast (0); 706774 held 7500 and gone 8500 ms after the cast. Deterministic. Serves rows 75 (555737 quote) and 351.",
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 806728,
+      "name": "Endless Sands: the 806728 window lasts 15 s (held 14500+cast, gone 15500+cast)",
+      "kind": "metric_delta",
+      "variant": "sands_window_lasts",
+      "label_suffix": "sands_window_lasts",
+      "quote": "Cast time of your next Reverse Wounds within $806728d is reduced by $806728s1%,",
+      "trigger_spell": 504575,
+      "target": "caster",
+      "cast_power": 1376,
+      "metric": "aura",
+      "fields": {
+        "spell": 806728,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "wait_ms": 16000,
+      "expiry_wait_ms": 1500,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          15850,
+          16250
+        ],
+        "expired": [
+          17250,
+          17800
+        ]
+      },
+      "gate_spell": 806338,
+      "phase_auras": [
+        [
+          806728,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "expire_ms": 500,
+      "tolerance": 0,
+      "observe_source": "806728 DurationIndex 8 = 15000 ms ($806728d), granted by Epoch 504575 (CastingTimeIndex 5) with 806338 known (epoch_grant_1 fixture, read 2000 ms after the cast). 806728 cleared at phase start. Read held 16000 and gone 17500 ms after the Epoch cast start (the aura lands at the cast end, before 2000 ms). Serves rows 90, 370 and 376 (one aura, one duration).",
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 572722,
+      "name": "Null Orbs last 8 s (held 7500, gone 8500)",
+      "kind": "metric_delta",
+      "variant": "nullorbs_lasts",
+      "label_suffix": "nullorbs_lasts",
+      "quote": "Periodic critical damage dealt now has a $h% chance to grant Null Orbs for $572723d.",
+      "trigger_spell": 572723,
+      "target": "caster",
+      "cast_power": 1376,
+      "metric": "aura",
+      "fields": {
+        "spell": 572723,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "wait_ms": 7500,
+      "expiry_wait_ms": 1000,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          7350,
+          7750
+        ],
+        "expired": [
+          8250,
+          8800
+        ]
+      },
+      "expire_ms": 500,
+      "tolerance": 0,
+      "observe_source": "572723 DurationIndex 31 = 8000 ms ($572723d); cast directly at the caster (the proc rate is nullorbs_rate). Held 7500, gone 8500.",
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 704487,
+      "name": "Gift of the Bronze: haste on periodic damage lasts 10 s (held 12000, gone 13000 from the Melt cast start)",
+      "kind": "metric_delta",
+      "variant": "gift_lasts",
+      "label_suffix": "gift_lasts",
+      "quote": "Casting Melt Reality now causes your Timerend and Unmake's periodic damage to benefit from haste for $503903d.",
+      "trigger_spell": 572835,
+      "target": "dummy",
+      "cast_power": 1376,
+      "metric": "aura",
+      "fields": {
+        "spell": 503903,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "wait_ms": 12000,
+      "expiry_wait_ms": 1000,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          11850,
+          12250
+        ],
+        "expired": [
+          12750,
+          13300
+        ]
+      },
+      "gate_spell": 704487,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          503903,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "expire_ms": 500,
+      "tolerance": 0,
+      "observe_source": "503903 DurationIndex 1 = 10000 ms; applied at the end of Melt Reality 572835 (CastingTimeIndex 19 = 2500 ms; gift_duration read 9500 at 3000 ms). Held 12000, gone 13000 ms after the cast start.",
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 706083,
+      "name": "Vast Expanse lasts 10 s (held 9500, gone 10500)",
+      "kind": "metric_delta",
+      "variant": "vast_lasts",
+      "label_suffix": "vast_lasts",
+      "quote": "All party and raid members become one, equally sharing 25% of all damage dealt to them for $d,",
+      "trigger_spell": 706083,
+      "target": "caster",
+      "cast_power": 1376,
+      "metric": "aura",
+      "fields": {
+        "spell": 706083,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "wait_ms": 9500,
+      "expiry_wait_ms": 1000,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          9350,
+          9750
+        ],
+        "expired": [
+          10250,
+          10800
+        ]
+      },
+      "expire_ms": 500,
+      "tolerance": 0,
+      "observe_source": "706083 DurationIndex 1 = 10000 ms ($d), instant, cast at the caster. Held 9500, gone 10500.",
+      "void_on_cast_failure": true
     }
   ],
   "player_observations": [],
