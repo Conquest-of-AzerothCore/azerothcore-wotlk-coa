@@ -1,0 +1,693 @@
+{
+  "schema": 1,
+  "name": "Crushing Pressure carries its fields 803567 and 803569 and lengthens snares, roots, fears and horrors",
+  "contract": "Crushing Pressure 803564 tooltip: 'Embolden the air around you, increasing the duration of movement impairing, fear, and horrify effects on enemies by $803567s2%.' 803564 itself carries the fear effect (Effect[2] area enemy aura 232, misc 5, BasePoints 14 + 1 = +15%); the snare and root amounts live in 803567 (Effect[0] and Effect[1] area enemy aura 232, misc 11 and 7, BasePoints 19 + 1 = +20%), which nothing applied, while the sibling Barometric Pressure 803563 gets its field 803566 from aura_ascension_barometric_pressure. Unit::ModSpellDuration also drops positive mechanic duration mods except Witch Doctor ones (family 19), so neither the root nor the fear was lengthened. Net 47021 (root, mechanic 7, 20000 ms, ranged damage class: hit and expertise ratings keep it from missing) and Fear 6215 (mechanic 5, 20000 ms) cast at the dummy (Net) and at a hostile Defias creature (Fear: the Harvest Golem dummy is fear-immune, creature_immunities -93): 20000 ms each without Pressure, 24000 ms root and 23000 ms fear with Crushing Pressure up. Barometric Pressure replaces Crushing Pressure (spell_group 1170): the field leaves the caster and the dummy, and a new root lasts 20000 ms again. Rank 3 field 803569 (Effect[0] area enemy aura 232, misc 24 horror, BasePoints 14 + 1 = +15%) was named but never applied either; it now follows Crushing Pressure like 803567. Death Coil 6789 (Effect[1] aura 7 MOD_FEAR, EffectMechanic 24 horror, 3000 ms) on the hostile creature: 3000 ms without Pressure, 3450 ms with it (+15%, 803569; 803564's fear misc 5 does not match a horror). Curse of Exhaustion 29539 (Mechanic 11 snare, 12000 ms) on the dummy: 12000 ms without Pressure, 14400 ms with it (+20%, 803567 Effect[0]). A Net recast 2500 ms after a lengthened root refreshes it to 24000 ms again (the hook runs in Aura::CalcMaxDuration, also on a refresh), not to 20000 ms and not left at the 21500 ms remaining. 803569 leaves the caster and the dummy with Crushing Pressure as well. Spell penetration 823764 (Effect[0] aura 123 -9998, all magic schools) is set on the caster first: the level-60 creature's level-based Shadow resistance (spell_resist_chance 12, 0 with 823764) let an accepted Fear 6215 be resisted on landing in 5 of 34 casts without it and 0 of 21 with it (lane F F-18 probe); Death Coil and Curse of Exhaustion are Shadow spells at the same creatures.",
+  "timeout_ms": 120000,
+  "players": [
+    {
+      "id": "storm",
+      "race": 1,
+      "class": 16,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "ranged_hit_rating": 10000,
+      "expertise_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "dummy",
+      "owner": "storm",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "distance": 3,
+      "stationary": true
+    },
+    {
+      "id": "feared",
+      "owner": "storm",
+      "entry": 38,
+      "faction": 14,
+      "level": 60,
+      "health": 50000000,
+      "distance": 8,
+      "stationary": true
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let spawn AI and level scaling settle",
+      "ms": 5000
+    },
+    {
+      "action": "set_aura",
+      "actor": "storm",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "learn",
+      "actor": "storm",
+      "spell": 803564
+    },
+    {
+      "action": "learn",
+      "actor": "storm",
+      "spell": 803563
+    },
+    {
+      "action": "learn",
+      "actor": "storm",
+      "spell": 47021
+    },
+    {
+      "action": "learn",
+      "actor": "storm",
+      "spell": 6215
+    },
+    {
+      "action": "learn",
+      "actor": "storm",
+      "spell": 6789
+    },
+    {
+      "action": "learn",
+      "actor": "storm",
+      "spell": 29539
+    },
+    {
+      "action": "cast",
+      "actor": "storm",
+      "spell": 47021,
+      "target": "dummy"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Net cast is accepted",
+      "actor": "storm",
+      "metric": "cast_failure",
+      "spell": 47021,
+      "equals": 0,
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the control Net lands on the dummy",
+      "actor": "dummy",
+      "metric": "aura",
+      "spell": 47021,
+      "equals": 1,
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: without Pressure the root lasts its 20000 ms",
+      "actor": "dummy",
+      "metric": "aura_duration_ms",
+      "spell": 47021,
+      "min": 19000,
+      "max": 20000
+    },
+    {
+      "action": "set_aura",
+      "actor": "storm",
+      "target": "dummy",
+      "spell": 47021,
+      "stacks": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the control root is removed",
+      "actor": "dummy",
+      "metric": "aura",
+      "spell": 47021,
+      "equals": 0
+    },
+    {
+      "action": "wait",
+      "label": "Leave the global cooldown",
+      "ms": 1600
+    },
+    {
+      "action": "cast",
+      "actor": "storm",
+      "spell": 6215,
+      "target": "feared"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Fear cast is accepted",
+      "actor": "storm",
+      "metric": "cast_failure",
+      "spell": 6215,
+      "equals": 0,
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the control Fear lands on the hostile creature",
+      "actor": "feared",
+      "metric": "aura",
+      "spell": 6215,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: without Pressure the fear lasts its 20000 ms",
+      "actor": "feared",
+      "metric": "aura_duration_ms",
+      "spell": 6215,
+      "min": 19000,
+      "max": 20000
+    },
+    {
+      "action": "set_aura",
+      "actor": "storm",
+      "target": "feared",
+      "spell": 6215,
+      "stacks": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the control fear is removed",
+      "actor": "feared",
+      "metric": "aura",
+      "spell": 6215,
+      "equals": 0
+    },
+    {
+      "action": "wait",
+      "label": "Leave the global cooldown",
+      "ms": 1600
+    },
+    {
+      "action": "cast",
+      "actor": "storm",
+      "spell": 6789,
+      "target": "feared"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Death Coil cast is accepted",
+      "actor": "storm",
+      "metric": "cast_failure",
+      "spell": 6789,
+      "equals": 0,
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the control Death Coil horror lands on the hostile creature",
+      "actor": "feared",
+      "metric": "aura",
+      "spell": 6789,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: without Pressure the horror lasts its 3000 ms",
+      "actor": "feared",
+      "metric": "aura_duration_ms",
+      "spell": 6789,
+      "min": 2500,
+      "max": 3000
+    },
+    {
+      "action": "set_aura",
+      "actor": "storm",
+      "target": "feared",
+      "spell": 6789,
+      "stacks": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the control horror is removed",
+      "actor": "feared",
+      "metric": "aura",
+      "spell": 6789,
+      "equals": 0
+    },
+    {
+      "action": "wait",
+      "label": "Leave the global cooldown",
+      "ms": 1600
+    },
+    {
+      "action": "cast",
+      "actor": "storm",
+      "spell": 29539,
+      "target": "dummy"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Curse of Exhaustion cast is accepted",
+      "actor": "storm",
+      "metric": "cast_failure",
+      "spell": 29539,
+      "equals": 0,
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the control snare lands on the dummy",
+      "actor": "dummy",
+      "metric": "aura",
+      "spell": 29539,
+      "equals": 1,
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: without Pressure the snare lasts its 12000 ms",
+      "actor": "dummy",
+      "metric": "aura_duration_ms",
+      "spell": 29539,
+      "min": 11000,
+      "max": 12000
+    },
+    {
+      "action": "set_aura",
+      "actor": "storm",
+      "target": "dummy",
+      "spell": 29539,
+      "stacks": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the control snare is removed",
+      "actor": "dummy",
+      "metric": "aura",
+      "spell": 29539,
+      "equals": 0
+    },
+    {
+      "action": "wait",
+      "label": "Leave the global cooldown",
+      "ms": 1600
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "storm",
+      "spell": 47021
+    },
+    {
+      "action": "cast",
+      "actor": "storm",
+      "spell": 803564,
+      "target": "storm"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Crushing Pressure is up on the caster",
+      "actor": "storm",
+      "metric": "aura",
+      "spell": 803564,
+      "equals": 1,
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Crushing Pressure carries its field 803567 on the caster",
+      "actor": "storm",
+      "metric": "aura",
+      "spell": 803567,
+      "equals": 1,
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the field 803567 reaches the enemy dummy",
+      "actor": "dummy",
+      "metric": "aura",
+      "spell": 803567,
+      "equals": 1,
+      "within_ms": 2500
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Crushing Pressure carries its horror field 803569 on the caster",
+      "actor": "storm",
+      "metric": "aura",
+      "spell": 803569,
+      "equals": 1,
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the horror field 803569 reaches the enemy dummy",
+      "actor": "dummy",
+      "metric": "aura",
+      "spell": 803569,
+      "equals": 1,
+      "within_ms": 2500
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the horror field 803569 reaches the hostile creature",
+      "actor": "feared",
+      "metric": "aura",
+      "spell": 803569,
+      "equals": 1,
+      "within_ms": 2500
+    },
+    {
+      "action": "wait",
+      "label": "Leave the global cooldown",
+      "ms": 1600
+    },
+    {
+      "action": "cast",
+      "actor": "storm",
+      "spell": 47021,
+      "target": "dummy"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Net cast is accepted",
+      "actor": "storm",
+      "metric": "cast_failure",
+      "spell": 47021,
+      "equals": 0,
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Net lands under Crushing Pressure",
+      "actor": "dummy",
+      "metric": "aura",
+      "spell": 47021,
+      "equals": 1,
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: under Crushing Pressure the root lasts 20% longer, 24000 ms",
+      "actor": "dummy",
+      "metric": "aura_duration_ms",
+      "spell": 47021,
+      "min": 23000,
+      "max": 24000
+    },
+    {
+      "action": "wait",
+      "label": "Let the lengthened root run 2500 ms, past the global cooldown",
+      "ms": 2500
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "storm",
+      "spell": 47021
+    },
+    {
+      "action": "cast",
+      "actor": "storm",
+      "spell": 47021,
+      "target": "dummy"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Net recast is accepted",
+      "actor": "storm",
+      "metric": "cast_failure",
+      "spell": 47021,
+      "equals": 0,
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the recast refreshes the root to its lengthened 24000 ms (not 20000, not the 21500 left)",
+      "actor": "dummy",
+      "metric": "aura_duration_ms",
+      "spell": 47021,
+      "min": 23000,
+      "max": 24000,
+      "within_ms": 1500
+    },
+    {
+      "action": "set_aura",
+      "actor": "storm",
+      "target": "dummy",
+      "spell": 47021,
+      "stacks": 0
+    },
+    {
+      "action": "wait",
+      "label": "Leave the global cooldown",
+      "ms": 1600
+    },
+    {
+      "action": "cast",
+      "actor": "storm",
+      "spell": 6215,
+      "target": "feared"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Fear cast is accepted",
+      "actor": "storm",
+      "metric": "cast_failure",
+      "spell": 6215,
+      "equals": 0,
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Fear lands under Crushing Pressure",
+      "actor": "feared",
+      "metric": "aura",
+      "spell": 6215,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: under Crushing Pressure the fear lasts 15% longer (803564 Effect[2]), 23000 ms",
+      "actor": "feared",
+      "metric": "aura_duration_ms",
+      "spell": 6215,
+      "min": 22000,
+      "max": 23000
+    },
+    {
+      "action": "set_aura",
+      "actor": "storm",
+      "target": "feared",
+      "spell": 6215,
+      "stacks": 0
+    },
+    {
+      "action": "wait",
+      "label": "Leave the global cooldown",
+      "ms": 1600
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "storm",
+      "spell": 6789
+    },
+    {
+      "action": "cast",
+      "actor": "storm",
+      "spell": 6789,
+      "target": "feared"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Death Coil cast is accepted",
+      "actor": "storm",
+      "metric": "cast_failure",
+      "spell": 6789,
+      "equals": 0,
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Death Coil horror lands under Crushing Pressure",
+      "actor": "feared",
+      "metric": "aura",
+      "spell": 6789,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: under Crushing Pressure the horror lasts 15% longer (803569 Effect[0]), 3450 ms",
+      "actor": "feared",
+      "metric": "aura_duration_ms",
+      "spell": 6789,
+      "min": 3100,
+      "max": 3450
+    },
+    {
+      "action": "set_aura",
+      "actor": "storm",
+      "target": "feared",
+      "spell": 6789,
+      "stacks": 0
+    },
+    {
+      "action": "wait",
+      "label": "Leave the global cooldown",
+      "ms": 1600
+    },
+    {
+      "action": "cast",
+      "actor": "storm",
+      "spell": 29539,
+      "target": "dummy"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Curse of Exhaustion cast is accepted",
+      "actor": "storm",
+      "metric": "cast_failure",
+      "spell": 29539,
+      "equals": 0,
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the snare lands under Crushing Pressure",
+      "actor": "dummy",
+      "metric": "aura",
+      "spell": 29539,
+      "equals": 1,
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: under Crushing Pressure the snare lasts 20% longer (803567 Effect[0]), 14400 ms",
+      "actor": "dummy",
+      "metric": "aura_duration_ms",
+      "spell": 29539,
+      "min": 14000,
+      "max": 14400
+    },
+    {
+      "action": "set_aura",
+      "actor": "storm",
+      "target": "dummy",
+      "spell": 29539,
+      "stacks": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the snare is removed",
+      "actor": "dummy",
+      "metric": "aura",
+      "spell": 29539,
+      "equals": 0
+    },
+    {
+      "action": "wait",
+      "label": "Leave the global cooldown",
+      "ms": 1600
+    },
+    {
+      "action": "cast",
+      "actor": "storm",
+      "spell": 803563,
+      "target": "storm"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Barometric Pressure replaces Crushing Pressure",
+      "actor": "storm",
+      "metric": "aura",
+      "spell": 803564,
+      "equals": 0,
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Barometric Pressure's own field 803566 reaches the dummy",
+      "actor": "dummy",
+      "metric": "aura",
+      "spell": 803566,
+      "equals": 1,
+      "within_ms": 2500
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the field 803567 leaves the caster with Crushing Pressure",
+      "actor": "storm",
+      "metric": "aura",
+      "spell": 803567,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the field 803567 leaves the dummy with Crushing Pressure",
+      "actor": "dummy",
+      "metric": "aura",
+      "spell": 803567,
+      "equals": 0,
+      "within_ms": 2500
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the horror field 803569 leaves the caster with Crushing Pressure",
+      "actor": "storm",
+      "metric": "aura",
+      "spell": 803569,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the horror field 803569 leaves the dummy with Crushing Pressure",
+      "actor": "dummy",
+      "metric": "aura",
+      "spell": 803569,
+      "equals": 0,
+      "within_ms": 2500
+    },
+    {
+      "action": "wait",
+      "label": "Leave the global cooldown",
+      "ms": 1600
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "storm",
+      "spell": 47021
+    },
+    {
+      "action": "cast",
+      "actor": "storm",
+      "spell": 47021,
+      "target": "dummy"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Net cast is accepted",
+      "actor": "storm",
+      "metric": "cast_failure",
+      "spell": 47021,
+      "equals": 0,
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Net lands after Crushing Pressure left",
+      "actor": "dummy",
+      "metric": "aura",
+      "spell": 47021,
+      "equals": 1,
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: with Crushing Pressure gone the root lasts 20000 ms again",
+      "actor": "dummy",
+      "metric": "aura_duration_ms",
+      "spell": 47021,
+      "min": 19000,
+      "max": 20000
+    }
+  ]
+}

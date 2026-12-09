@@ -1,0 +1,329 @@
+{
+  "schema": 1,
+  "name": "Brine takes the Shock-only modifier talents",
+  "contract": "Owner answer Q-sb-6 A (2026-12-07): Brine ('Scales with modifiers to Shock') takes the seven Shock-only modifier talents of M-3-4, whose server DBC masks name Shock (family 22 word 0 0x800) but not Brine (word 1 0x80). The class contract adds Brine's bit to every spell modifier effect (auras 107 / 108) of these talents that names Shock. Server DBC amounts: Electric Energy 804278 +20% damage, Shocking 705683 +10% damage, High Voltage 570192 +20% damage (aura 108 op 0); Invoking Storms rank 2 707793 +30% spell power coefficient (aura 108 op 41); Master Elementalist 705662 +10 to the coefficient (aura 107 op 24); Titanic Thunderbolt rank 2 707794 +8 critical strike chance (aura 107 op 7); Lightning Cage 560030 Effect[2] +35 range (aura 107 op 5). Reads, each with Shock 504634 as control where the native path shows the talent: spell_damage_done (Unit::SpellDamageBonusDone on a 1000 base, SPELLMOD_DAMAGE applied after the bonus) with over without; spell_effect_value of Brine 807111 at 1000 spell power (the class term of Q-sb-5, 0.871 x 1000 on the base range 670..715, through the native coefficient modifiers); spell_done_crit_chance and spell_max_range with minus without. Aura fixtures set and removed one at a time. No random term in the bonus, crit-chance and range reads; the effect value windows are the rolled base range shifted by the term. An unchanged server reads ratio 1, the plain 0.871 term, and +0 for Brine.",
+  "timeout_ms": 60000,
+  "players": [
+    {
+      "id": "t",
+      "race": 1,
+      "class": 16,
+      "level": 60
+    }
+  ],
+  "creatures": [
+    {
+      "id": "dummy",
+      "owner": "t",
+      "entry": 36,
+      "level": 60,
+      "health": 1000000,
+      "distance": 5,
+      "stationary": true
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let level scaling settle",
+      "ms": 5000
+    },
+    {
+      "action": "snapshot",
+      "label": "Brine damage done without talents",
+      "actor": "t",
+      "metric": "spell_damage_done",
+      "spell": 807111,
+      "target": "dummy",
+      "save_as": "brine0"
+    },
+    {
+      "action": "snapshot",
+      "label": "Shock damage done without talents",
+      "actor": "t",
+      "metric": "spell_damage_done",
+      "spell": 504634,
+      "target": "dummy",
+      "save_as": "shock0"
+    },
+    {
+      "action": "set_aura",
+      "actor": "t",
+      "spell": 804278,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Electric Energy 804278 raises Shock damage by 20%",
+      "actor": "t",
+      "metric": "spell_damage_done",
+      "spell": 504634,
+      "target": "dummy",
+      "ratio_to": "shock0",
+      "min": 1.197,
+      "max": 1.203
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Electric Energy 804278 raises Brine damage by 20%",
+      "actor": "t",
+      "metric": "spell_damage_done",
+      "spell": 807111,
+      "target": "dummy",
+      "ratio_to": "brine0",
+      "min": 1.197,
+      "max": 1.203
+    },
+    {
+      "action": "set_aura",
+      "actor": "t",
+      "spell": 804278,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "t",
+      "spell": 705683,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Shocking 705683 raises Shock damage by 10%",
+      "actor": "t",
+      "metric": "spell_damage_done",
+      "spell": 504634,
+      "target": "dummy",
+      "ratio_to": "shock0",
+      "min": 1.097,
+      "max": 1.103
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Shocking 705683 raises Brine damage by 10%",
+      "actor": "t",
+      "metric": "spell_damage_done",
+      "spell": 807111,
+      "target": "dummy",
+      "ratio_to": "brine0",
+      "min": 1.097,
+      "max": 1.103
+    },
+    {
+      "action": "set_aura",
+      "actor": "t",
+      "spell": 705683,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "t",
+      "spell": 570192,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: High Voltage 570192 raises Shock damage by 20%",
+      "actor": "t",
+      "metric": "spell_damage_done",
+      "spell": 504634,
+      "target": "dummy",
+      "ratio_to": "shock0",
+      "min": 1.197,
+      "max": 1.203
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: High Voltage 570192 raises Brine damage by 20%",
+      "actor": "t",
+      "metric": "spell_damage_done",
+      "spell": 807111,
+      "target": "dummy",
+      "ratio_to": "brine0",
+      "min": 1.197,
+      "max": 1.203
+    },
+    {
+      "action": "set_aura",
+      "actor": "t",
+      "spell": 570192,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "t",
+      "spell": 10030,
+      "stacks": 1,
+      "amount": 1000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: 1000 Nature spell power",
+      "actor": "t",
+      "metric": "spell_power",
+      "school": 3,
+      "min": 999.5,
+      "max": 1000.5,
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Brine at 1000 spell power without talents: 670..715 + 871",
+      "actor": "t",
+      "metric": "spell_effect_value",
+      "spell": 807111,
+      "effect": 0,
+      "min": 1541,
+      "max": 1586
+    },
+    {
+      "action": "set_aura",
+      "actor": "t",
+      "spell": 707793,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Invoking Storms rank 2 707793 gives Brine spell power scaling +30%: 0.871 x 1.3 = 1.132, 670..715 + 1132",
+      "actor": "t",
+      "metric": "spell_effect_value",
+      "spell": 807111,
+      "effect": 0,
+      "min": 1802,
+      "max": 1847
+    },
+    {
+      "action": "set_aura",
+      "actor": "t",
+      "spell": 707793,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "t",
+      "spell": 705662,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Master Elementalist 705662 gives Brine spell damage scaling +10: 0.871 + 0.10 = 0.971, 670..715 + 971",
+      "actor": "t",
+      "metric": "spell_effect_value",
+      "spell": 807111,
+      "effect": 0,
+      "min": 1641,
+      "max": 1686
+    },
+    {
+      "action": "set_aura",
+      "actor": "t",
+      "spell": 705662,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "t",
+      "spell": 10030,
+      "stacks": 0
+    },
+    {
+      "action": "snapshot",
+      "label": "Shock critical strike chance",
+      "actor": "t",
+      "metric": "spell_done_crit_chance",
+      "spell": 504634,
+      "target": "dummy",
+      "save_as": "s_spell_done_crit_chance"
+    },
+    {
+      "action": "snapshot",
+      "label": "Brine critical strike chance",
+      "actor": "t",
+      "metric": "spell_done_crit_chance",
+      "spell": 807111,
+      "target": "dummy",
+      "save_as": "b_spell_done_crit_chance"
+    },
+    {
+      "action": "set_aura",
+      "actor": "t",
+      "spell": 707794,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Titanic Thunderbolt rank 2 707794 adds 8 to the Shock critical strike chance",
+      "actor": "t",
+      "metric": "spell_done_crit_chance",
+      "spell": 504634,
+      "target": "dummy",
+      "relative_to": "s_spell_done_crit_chance",
+      "min": 7.99,
+      "max": 8.01
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Titanic Thunderbolt rank 2 707794 adds 8 to the Brine critical strike chance",
+      "actor": "t",
+      "metric": "spell_done_crit_chance",
+      "spell": 807111,
+      "target": "dummy",
+      "relative_to": "b_spell_done_crit_chance",
+      "min": 7.99,
+      "max": 8.01
+    },
+    {
+      "action": "set_aura",
+      "actor": "t",
+      "spell": 707794,
+      "stacks": 0
+    },
+    {
+      "action": "snapshot",
+      "label": "Shock range",
+      "actor": "t",
+      "metric": "spell_max_range",
+      "spell": 504634,
+      "save_as": "s_spell_max_range"
+    },
+    {
+      "action": "snapshot",
+      "label": "Brine range",
+      "actor": "t",
+      "metric": "spell_max_range",
+      "spell": 807111,
+      "save_as": "b_spell_max_range"
+    },
+    {
+      "action": "set_aura",
+      "actor": "t",
+      "spell": 560030,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Lightning Cage 560030 adds 35 to the Shock range",
+      "actor": "t",
+      "metric": "spell_max_range",
+      "spell": 504634,
+      "relative_to": "s_spell_max_range",
+      "min": 34.99,
+      "max": 35.01
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Lightning Cage 560030 adds 35 to the Brine range",
+      "actor": "t",
+      "metric": "spell_max_range",
+      "spell": 807111,
+      "relative_to": "b_spell_max_range",
+      "min": 34.99,
+      "max": 35.01
+    },
+    {
+      "action": "set_aura",
+      "actor": "t",
+      "spell": 560030,
+      "stacks": 0
+    }
+  ]
+}

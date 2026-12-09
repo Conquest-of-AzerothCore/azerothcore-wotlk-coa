@@ -1,0 +1,116 @@
+{
+  "schema": 1,
+  "name": "Stormbringer: Shocking Aegis lowers the chance to be critically struck (Q-sb-8 A)",
+  "contract": "Shocking Aegis 680316: 'Increases your chance to critically strike and reduces your chance to be critically struck by $s1%. Lasts $d.' Spell.dbc: Effect[0] aura 290 SPELL_AURA_MOD_CRIT_PCT and Effect[1] aura 197 SPELL_AURA_MOD_ATTACKER_SPELL_AND_WEAPON_CRIT_CHANCE, both BasePoints 4 + DieSides 1 = +5, so the DBC raised attackers' critical chance against the holder by 5 (lot C p25 read +5). Owner answer Q-sb-8 A (2026-12-07) follows the text against the DBC: the second effect is inverted for this spell only (AscensionStormbringer::ApplyContracts), an exception to the DBC-before-text rule. A level-60 Stormbringer casts Shocking Aegis for real. The dummy carries 680316 itself through set_aura, so its own melee critical chance is 5 + 5 = 10 (Unit::GetUnitCriticalChance: a creature's 5 plus SPELL_AURA_MOD_CRIT_PCT) and a -5 on the player reads 5, away from the 0 floor that would hide a larger reduction. melee_crit_taken_chance (the dummy's main-hand critical chance against the player) reads 10 before, 5 with the aegis (15 on the unchanged DBC sign) and 10 again once it is removed; the player's own Nature spell critical chance still gains 5 (Effect[0] unchanged).",
+  "timeout_ms": 60000,
+  "players": [
+    {
+      "id": "s",
+      "race": 1,
+      "class": 16,
+      "level": 60
+    }
+  ],
+  "creatures": [
+    {
+      "id": "dummy",
+      "owner": "s",
+      "entry": 36,
+      "level": 60,
+      "health": 1000000,
+      "distance": 3,
+      "stationary": true
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let level scaling settle",
+      "ms": 5000
+    },
+    {
+      "action": "learn",
+      "actor": "s",
+      "spell": 680316
+    },
+    {
+      "action": "set_aura",
+      "label": "SETUP: the dummy's own critical chance 5 + 5 = 10 (680316 Effect[0] aura 290)",
+      "actor": "s",
+      "target": "dummy",
+      "spell": 680316,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the dummy's critical chance against the player is 10 before the aegis",
+      "actor": "s",
+      "metric": "melee_crit_taken_chance",
+      "target": "dummy",
+      "min": 9.99,
+      "max": 10.01
+    },
+    {
+      "action": "snapshot",
+      "actor": "s",
+      "metric": "spell_crit_chance",
+      "school": 3,
+      "save_as": "nature_crit_before"
+    },
+    {
+      "action": "set_power",
+      "actor": "s",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "cast",
+      "actor": "s",
+      "spell": 680316
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the real cast applied Shocking Aegis",
+      "actor": "s",
+      "metric": "aura",
+      "spell": 680316,
+      "equals": 1,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Shocking Aegis reduces the chance to be critically struck by 5: 10 - 5 = 5 (15 on the DBC sign)",
+      "actor": "s",
+      "metric": "melee_crit_taken_chance",
+      "target": "dummy",
+      "min": 4.99,
+      "max": 5.01
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the first effect still raises the holder's Nature spell critical chance by 5",
+      "actor": "s",
+      "metric": "spell_crit_chance",
+      "school": 3,
+      "relative_to": "nature_crit_before",
+      "min": 4.99,
+      "max": 5.01
+    },
+    {
+      "action": "set_aura",
+      "actor": "s",
+      "spell": 680316,
+      "stacks": 0
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: without the aegis the dummy's critical chance against the player is 10 again",
+      "actor": "s",
+      "metric": "melee_crit_taken_chance",
+      "target": "dummy",
+      "min": 9.99,
+      "max": 10.01,
+      "within_ms": 1000
+    }
+  ]
+}

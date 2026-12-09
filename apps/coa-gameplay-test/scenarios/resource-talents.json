@@ -1,8 +1,8 @@
 {
   "schema": 1,
   "name": "Resource talents grant their live-tree 1% bonuses (#84)",
-  "contract": "Live tree: 1% per resource point/stack; Superconductor counts Static depleted; under Charged Conduit (803790) it counts the Static held, which the cast does not consume (#14285).",
-  "timeout_ms": 90000,
+  "contract": "Live tree: 1% per resource point/stack; Superconductor counts Static depleted; under Charged Conduit (803790) it counts the Static held, which the cast does not consume (#14285). Stormbringer arms: spell penetration 823764 on the caster (a partial resist on single hits made the old one-hit ratio read 0.95..1.38), each arm totals 8 landed Arm of Thorim 801847 hits, Static set to 20 and the cooldown reset before every cast. One hit before done modifiers is EffectBasePoints 127 + 1.9333 x 3 levels + 1..12 (DieSides 12): relative SD of one hit 2.5%, of a 8-hit total 0.88%, of the ratio of two totals 1.24% (0.0149 at 1.20); the windows 1.14..1.26 are 4.0 SD on each side, two ratio asserts about 1.3e-4 residual failure, and they exclude 1.0 (no bonus) and 1.4 (the bonus counted twice).",
+  "timeout_ms": 120000,
   "players": [
     {
       "id": "fel",
@@ -451,8 +451,9 @@
     },
     {
       "action": "set_aura",
-      "spell": 803102,
-      "stacks": 20,
+      "label": "Spell penetration: no partial resist on the hits",
+      "spell": 823764,
+      "stacks": 1,
       "actor": "storm"
     },
     {
@@ -463,46 +464,23 @@
     },
     {
       "action": "snapshot",
-      "metric": "health",
-      "save_as": "before_arm",
-      "actor": "enemy"
-    },
-    {
-      "action": "cast",
+      "metric": "spell_damage_total",
       "spell": 801847,
       "target": "enemy",
+      "save_as": "before_base",
       "actor": "storm"
-    },
-    {
-      "action": "assert",
-      "metric": "aura_stacks",
-      "spell": 803102,
-      "equals": 0,
-      "within_ms": 6000,
-      "actor": "storm"
-    },
-    {
-      "action": "assert",
-      "metric": "health",
-      "relative_to": "before_arm",
-      "max": -1,
-      "within_ms": 1000,
-      "actor": "enemy"
     },
     {
       "action": "snapshot",
-      "metric": "health",
-      "save_as": "base_arm_damage",
-      "relative_to": "before_arm",
-      "actor": "enemy"
+      "metric": "spell_damage_count",
+      "spell": 801847,
+      "target": "enemy",
+      "save_as": "before_base_count",
+      "actor": "storm"
     },
     {
-      "action": "wait",
-      "ms": 21000
-    },
-    {
-      "action": "learn",
-      "spell": 705646,
+      "action": "reset_cooldown",
+      "spell": 801847,
       "actor": "storm"
     },
     {
@@ -512,10 +490,249 @@
       "actor": "storm"
     },
     {
+      "action": "cast",
+      "spell": 801847,
+      "target": "enemy",
+      "actor": "storm"
+    },
+    {
+      "action": "wait",
+      "ms": 1800
+    },
+    {
+      "action": "assert",
+      "label": "Base cast 1: the cast depletes all 20 Static",
+      "metric": "aura_stacks",
+      "spell": 803102,
+      "equals": 0,
+      "actor": "storm"
+    },
+    {
+      "action": "reset_cooldown",
+      "spell": 801847,
+      "actor": "storm"
+    },
+    {
+      "action": "set_aura",
+      "spell": 803102,
+      "stacks": 20,
+      "actor": "storm"
+    },
+    {
+      "action": "cast",
+      "spell": 801847,
+      "target": "enemy",
+      "actor": "storm"
+    },
+    {
+      "action": "wait",
+      "ms": 1800
+    },
+    {
+      "action": "assert",
+      "label": "Base cast 2: the cast depletes all 20 Static",
+      "metric": "aura_stacks",
+      "spell": 803102,
+      "equals": 0,
+      "actor": "storm"
+    },
+    {
+      "action": "reset_cooldown",
+      "spell": 801847,
+      "actor": "storm"
+    },
+    {
+      "action": "set_aura",
+      "spell": 803102,
+      "stacks": 20,
+      "actor": "storm"
+    },
+    {
+      "action": "cast",
+      "spell": 801847,
+      "target": "enemy",
+      "actor": "storm"
+    },
+    {
+      "action": "wait",
+      "ms": 1800
+    },
+    {
+      "action": "assert",
+      "label": "Base cast 3: the cast depletes all 20 Static",
+      "metric": "aura_stacks",
+      "spell": 803102,
+      "equals": 0,
+      "actor": "storm"
+    },
+    {
+      "action": "reset_cooldown",
+      "spell": 801847,
+      "actor": "storm"
+    },
+    {
+      "action": "set_aura",
+      "spell": 803102,
+      "stacks": 20,
+      "actor": "storm"
+    },
+    {
+      "action": "cast",
+      "spell": 801847,
+      "target": "enemy",
+      "actor": "storm"
+    },
+    {
+      "action": "wait",
+      "ms": 1800
+    },
+    {
+      "action": "assert",
+      "label": "Base cast 4: the cast depletes all 20 Static",
+      "metric": "aura_stacks",
+      "spell": 803102,
+      "equals": 0,
+      "actor": "storm"
+    },
+    {
+      "action": "reset_cooldown",
+      "spell": 801847,
+      "actor": "storm"
+    },
+    {
+      "action": "set_aura",
+      "spell": 803102,
+      "stacks": 20,
+      "actor": "storm"
+    },
+    {
+      "action": "cast",
+      "spell": 801847,
+      "target": "enemy",
+      "actor": "storm"
+    },
+    {
+      "action": "wait",
+      "ms": 1800
+    },
+    {
+      "action": "assert",
+      "label": "Base cast 5: the cast depletes all 20 Static",
+      "metric": "aura_stacks",
+      "spell": 803102,
+      "equals": 0,
+      "actor": "storm"
+    },
+    {
+      "action": "reset_cooldown",
+      "spell": 801847,
+      "actor": "storm"
+    },
+    {
+      "action": "set_aura",
+      "spell": 803102,
+      "stacks": 20,
+      "actor": "storm"
+    },
+    {
+      "action": "cast",
+      "spell": 801847,
+      "target": "enemy",
+      "actor": "storm"
+    },
+    {
+      "action": "wait",
+      "ms": 1800
+    },
+    {
+      "action": "assert",
+      "label": "Base cast 6: the cast depletes all 20 Static",
+      "metric": "aura_stacks",
+      "spell": 803102,
+      "equals": 0,
+      "actor": "storm"
+    },
+    {
+      "action": "reset_cooldown",
+      "spell": 801847,
+      "actor": "storm"
+    },
+    {
+      "action": "set_aura",
+      "spell": 803102,
+      "stacks": 20,
+      "actor": "storm"
+    },
+    {
+      "action": "cast",
+      "spell": 801847,
+      "target": "enemy",
+      "actor": "storm"
+    },
+    {
+      "action": "wait",
+      "ms": 1800
+    },
+    {
+      "action": "assert",
+      "label": "Base cast 7: the cast depletes all 20 Static",
+      "metric": "aura_stacks",
+      "spell": 803102,
+      "equals": 0,
+      "actor": "storm"
+    },
+    {
+      "action": "reset_cooldown",
+      "spell": 801847,
+      "actor": "storm"
+    },
+    {
+      "action": "set_aura",
+      "spell": 803102,
+      "stacks": 20,
+      "actor": "storm"
+    },
+    {
+      "action": "cast",
+      "spell": 801847,
+      "target": "enemy",
+      "actor": "storm"
+    },
+    {
+      "action": "wait",
+      "ms": 1800
+    },
+    {
+      "action": "assert",
+      "label": "Base cast 8: the cast depletes all 20 Static",
+      "metric": "aura_stacks",
+      "spell": 803102,
+      "equals": 0,
+      "actor": "storm"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the base arm lands 8 hits",
+      "metric": "spell_damage_count",
+      "spell": 801847,
+      "target": "enemy",
+      "relative_to": "before_base_count",
+      "equals": 8,
+      "actor": "storm"
+    },
+    {
       "action": "snapshot",
-      "metric": "health",
-      "save_as": "before_boosted_arm",
-      "actor": "enemy"
+      "metric": "spell_damage_total",
+      "spell": 801847,
+      "target": "enemy",
+      "relative_to": "before_base",
+      "save_as": "base_total",
+      "actor": "storm"
+    },
+    {
+      "action": "learn",
+      "spell": 705646,
+      "actor": "storm"
     },
     {
       "action": "assert",
@@ -525,37 +742,302 @@
       "actor": "enemy"
     },
     {
+      "action": "snapshot",
+      "metric": "spell_damage_total",
+      "spell": 801847,
+      "target": "enemy",
+      "save_as": "before_boosted",
+      "actor": "storm"
+    },
+    {
+      "action": "snapshot",
+      "metric": "spell_damage_count",
+      "spell": 801847,
+      "target": "enemy",
+      "save_as": "before_boosted_count",
+      "actor": "storm"
+    },
+    {
+      "action": "reset_cooldown",
+      "spell": 801847,
+      "actor": "storm"
+    },
+    {
+      "action": "set_aura",
+      "spell": 803102,
+      "stacks": 20,
+      "actor": "storm"
+    },
+    {
       "action": "cast",
       "spell": 801847,
       "target": "enemy",
       "actor": "storm"
     },
     {
+      "action": "wait",
+      "ms": 1800
+    },
+    {
       "action": "assert",
+      "label": "Superconductor cast 1: the cast depletes all 20 Static",
       "metric": "aura_stacks",
       "spell": 803102,
       "equals": 0,
-      "within_ms": 6000,
       "actor": "storm"
     },
     {
-      "action": "assert",
-      "metric": "health",
-      "relative_to": "before_boosted_arm",
-      "ratio_to": "base_arm_damage",
-      "min": 1.10,
-      "max": 1.31,
-      "within_ms": 1000,
-      "actor": "enemy"
-    },
-    {
-      "action": "wait",
-      "ms": 21000
+      "action": "reset_cooldown",
+      "spell": 801847,
+      "actor": "storm"
     },
     {
       "action": "set_aura",
       "spell": 803102,
       "stacks": 20,
+      "actor": "storm"
+    },
+    {
+      "action": "cast",
+      "spell": 801847,
+      "target": "enemy",
+      "actor": "storm"
+    },
+    {
+      "action": "wait",
+      "ms": 1800
+    },
+    {
+      "action": "assert",
+      "label": "Superconductor cast 2: the cast depletes all 20 Static",
+      "metric": "aura_stacks",
+      "spell": 803102,
+      "equals": 0,
+      "actor": "storm"
+    },
+    {
+      "action": "reset_cooldown",
+      "spell": 801847,
+      "actor": "storm"
+    },
+    {
+      "action": "set_aura",
+      "spell": 803102,
+      "stacks": 20,
+      "actor": "storm"
+    },
+    {
+      "action": "cast",
+      "spell": 801847,
+      "target": "enemy",
+      "actor": "storm"
+    },
+    {
+      "action": "wait",
+      "ms": 1800
+    },
+    {
+      "action": "assert",
+      "label": "Superconductor cast 3: the cast depletes all 20 Static",
+      "metric": "aura_stacks",
+      "spell": 803102,
+      "equals": 0,
+      "actor": "storm"
+    },
+    {
+      "action": "reset_cooldown",
+      "spell": 801847,
+      "actor": "storm"
+    },
+    {
+      "action": "set_aura",
+      "spell": 803102,
+      "stacks": 20,
+      "actor": "storm"
+    },
+    {
+      "action": "cast",
+      "spell": 801847,
+      "target": "enemy",
+      "actor": "storm"
+    },
+    {
+      "action": "wait",
+      "ms": 1800
+    },
+    {
+      "action": "assert",
+      "label": "Superconductor cast 4: the cast depletes all 20 Static",
+      "metric": "aura_stacks",
+      "spell": 803102,
+      "equals": 0,
+      "actor": "storm"
+    },
+    {
+      "action": "reset_cooldown",
+      "spell": 801847,
+      "actor": "storm"
+    },
+    {
+      "action": "set_aura",
+      "spell": 803102,
+      "stacks": 20,
+      "actor": "storm"
+    },
+    {
+      "action": "cast",
+      "spell": 801847,
+      "target": "enemy",
+      "actor": "storm"
+    },
+    {
+      "action": "wait",
+      "ms": 1800
+    },
+    {
+      "action": "assert",
+      "label": "Superconductor cast 5: the cast depletes all 20 Static",
+      "metric": "aura_stacks",
+      "spell": 803102,
+      "equals": 0,
+      "actor": "storm"
+    },
+    {
+      "action": "reset_cooldown",
+      "spell": 801847,
+      "actor": "storm"
+    },
+    {
+      "action": "set_aura",
+      "spell": 803102,
+      "stacks": 20,
+      "actor": "storm"
+    },
+    {
+      "action": "cast",
+      "spell": 801847,
+      "target": "enemy",
+      "actor": "storm"
+    },
+    {
+      "action": "wait",
+      "ms": 1800
+    },
+    {
+      "action": "assert",
+      "label": "Superconductor cast 6: the cast depletes all 20 Static",
+      "metric": "aura_stacks",
+      "spell": 803102,
+      "equals": 0,
+      "actor": "storm"
+    },
+    {
+      "action": "reset_cooldown",
+      "spell": 801847,
+      "actor": "storm"
+    },
+    {
+      "action": "set_aura",
+      "spell": 803102,
+      "stacks": 20,
+      "actor": "storm"
+    },
+    {
+      "action": "cast",
+      "spell": 801847,
+      "target": "enemy",
+      "actor": "storm"
+    },
+    {
+      "action": "wait",
+      "ms": 1800
+    },
+    {
+      "action": "assert",
+      "label": "Superconductor cast 7: the cast depletes all 20 Static",
+      "metric": "aura_stacks",
+      "spell": 803102,
+      "equals": 0,
+      "actor": "storm"
+    },
+    {
+      "action": "reset_cooldown",
+      "spell": 801847,
+      "actor": "storm"
+    },
+    {
+      "action": "set_aura",
+      "spell": 803102,
+      "stacks": 20,
+      "actor": "storm"
+    },
+    {
+      "action": "cast",
+      "spell": 801847,
+      "target": "enemy",
+      "actor": "storm"
+    },
+    {
+      "action": "wait",
+      "ms": 1800
+    },
+    {
+      "action": "assert",
+      "label": "Superconductor cast 8: the cast depletes all 20 Static",
+      "metric": "aura_stacks",
+      "spell": 803102,
+      "equals": 0,
+      "actor": "storm"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Superconductor arm lands 8 hits",
+      "metric": "spell_damage_count",
+      "spell": 801847,
+      "target": "enemy",
+      "relative_to": "before_boosted_count",
+      "equals": 8,
+      "actor": "storm"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: 8 hits depleting 20 Static deal 1.20 times the base total",
+      "metric": "spell_damage_total",
+      "spell": 801847,
+      "target": "enemy",
+      "relative_to": "before_boosted",
+      "ratio_to": "base_total",
+      "min": 1.14,
+      "max": 1.26,
+      "actor": "storm"
+    },
+    {
+      "action": "assert",
+      "metric": "max_health",
+      "relative_to": "enemy_max_health",
+      "equals": 0,
+      "actor": "enemy"
+    },
+    {
+      "action": "snapshot",
+      "metric": "spell_damage_total",
+      "spell": 801847,
+      "target": "enemy",
+      "save_as": "before_free",
+      "actor": "storm"
+    },
+    {
+      "action": "snapshot",
+      "metric": "spell_damage_count",
+      "spell": 801847,
+      "target": "enemy",
+      "save_as": "before_free_count",
+      "actor": "storm"
+    },
+    {
+      "action": "set_aura",
+      "spell": 803790,
+      "stacks": 0,
       "actor": "storm"
     },
     {
@@ -565,17 +1047,15 @@
       "actor": "storm"
     },
     {
-      "action": "assert",
-      "metric": "max_health",
-      "relative_to": "enemy_max_health",
-      "equals": 0,
-      "actor": "enemy"
+      "action": "reset_cooldown",
+      "spell": 801847,
+      "actor": "storm"
     },
     {
-      "action": "snapshot",
-      "metric": "health",
-      "save_as": "before_free_arm",
-      "actor": "enemy"
+      "action": "set_aura",
+      "spell": 803102,
+      "stacks": 20,
+      "actor": "storm"
     },
     {
       "action": "cast",
@@ -584,20 +1064,324 @@
       "actor": "storm"
     },
     {
-      "action": "assert",
-      "metric": "health",
-      "relative_to": "before_free_arm",
-      "ratio_to": "base_arm_damage",
-      "min": 1.10,
-      "max": 1.31,
-      "within_ms": 6000,
-      "actor": "enemy"
+      "action": "wait",
+      "ms": 1800
     },
     {
       "action": "assert",
+      "label": "Charged Conduit cast 1: Charged Conduit keeps the 20 Static",
       "metric": "aura_stacks",
       "spell": 803102,
       "equals": 20,
+      "actor": "storm"
+    },
+    {
+      "action": "set_aura",
+      "spell": 803790,
+      "stacks": 0,
+      "actor": "storm"
+    },
+    {
+      "action": "set_aura",
+      "spell": 803790,
+      "stacks": 1,
+      "actor": "storm"
+    },
+    {
+      "action": "reset_cooldown",
+      "spell": 801847,
+      "actor": "storm"
+    },
+    {
+      "action": "set_aura",
+      "spell": 803102,
+      "stacks": 20,
+      "actor": "storm"
+    },
+    {
+      "action": "cast",
+      "spell": 801847,
+      "target": "enemy",
+      "actor": "storm"
+    },
+    {
+      "action": "wait",
+      "ms": 1800
+    },
+    {
+      "action": "assert",
+      "label": "Charged Conduit cast 2: Charged Conduit keeps the 20 Static",
+      "metric": "aura_stacks",
+      "spell": 803102,
+      "equals": 20,
+      "actor": "storm"
+    },
+    {
+      "action": "set_aura",
+      "spell": 803790,
+      "stacks": 0,
+      "actor": "storm"
+    },
+    {
+      "action": "set_aura",
+      "spell": 803790,
+      "stacks": 1,
+      "actor": "storm"
+    },
+    {
+      "action": "reset_cooldown",
+      "spell": 801847,
+      "actor": "storm"
+    },
+    {
+      "action": "set_aura",
+      "spell": 803102,
+      "stacks": 20,
+      "actor": "storm"
+    },
+    {
+      "action": "cast",
+      "spell": 801847,
+      "target": "enemy",
+      "actor": "storm"
+    },
+    {
+      "action": "wait",
+      "ms": 1800
+    },
+    {
+      "action": "assert",
+      "label": "Charged Conduit cast 3: Charged Conduit keeps the 20 Static",
+      "metric": "aura_stacks",
+      "spell": 803102,
+      "equals": 20,
+      "actor": "storm"
+    },
+    {
+      "action": "set_aura",
+      "spell": 803790,
+      "stacks": 0,
+      "actor": "storm"
+    },
+    {
+      "action": "set_aura",
+      "spell": 803790,
+      "stacks": 1,
+      "actor": "storm"
+    },
+    {
+      "action": "reset_cooldown",
+      "spell": 801847,
+      "actor": "storm"
+    },
+    {
+      "action": "set_aura",
+      "spell": 803102,
+      "stacks": 20,
+      "actor": "storm"
+    },
+    {
+      "action": "cast",
+      "spell": 801847,
+      "target": "enemy",
+      "actor": "storm"
+    },
+    {
+      "action": "wait",
+      "ms": 1800
+    },
+    {
+      "action": "assert",
+      "label": "Charged Conduit cast 4: Charged Conduit keeps the 20 Static",
+      "metric": "aura_stacks",
+      "spell": 803102,
+      "equals": 20,
+      "actor": "storm"
+    },
+    {
+      "action": "set_aura",
+      "spell": 803790,
+      "stacks": 0,
+      "actor": "storm"
+    },
+    {
+      "action": "set_aura",
+      "spell": 803790,
+      "stacks": 1,
+      "actor": "storm"
+    },
+    {
+      "action": "reset_cooldown",
+      "spell": 801847,
+      "actor": "storm"
+    },
+    {
+      "action": "set_aura",
+      "spell": 803102,
+      "stacks": 20,
+      "actor": "storm"
+    },
+    {
+      "action": "cast",
+      "spell": 801847,
+      "target": "enemy",
+      "actor": "storm"
+    },
+    {
+      "action": "wait",
+      "ms": 1800
+    },
+    {
+      "action": "assert",
+      "label": "Charged Conduit cast 5: Charged Conduit keeps the 20 Static",
+      "metric": "aura_stacks",
+      "spell": 803102,
+      "equals": 20,
+      "actor": "storm"
+    },
+    {
+      "action": "set_aura",
+      "spell": 803790,
+      "stacks": 0,
+      "actor": "storm"
+    },
+    {
+      "action": "set_aura",
+      "spell": 803790,
+      "stacks": 1,
+      "actor": "storm"
+    },
+    {
+      "action": "reset_cooldown",
+      "spell": 801847,
+      "actor": "storm"
+    },
+    {
+      "action": "set_aura",
+      "spell": 803102,
+      "stacks": 20,
+      "actor": "storm"
+    },
+    {
+      "action": "cast",
+      "spell": 801847,
+      "target": "enemy",
+      "actor": "storm"
+    },
+    {
+      "action": "wait",
+      "ms": 1800
+    },
+    {
+      "action": "assert",
+      "label": "Charged Conduit cast 6: Charged Conduit keeps the 20 Static",
+      "metric": "aura_stacks",
+      "spell": 803102,
+      "equals": 20,
+      "actor": "storm"
+    },
+    {
+      "action": "set_aura",
+      "spell": 803790,
+      "stacks": 0,
+      "actor": "storm"
+    },
+    {
+      "action": "set_aura",
+      "spell": 803790,
+      "stacks": 1,
+      "actor": "storm"
+    },
+    {
+      "action": "reset_cooldown",
+      "spell": 801847,
+      "actor": "storm"
+    },
+    {
+      "action": "set_aura",
+      "spell": 803102,
+      "stacks": 20,
+      "actor": "storm"
+    },
+    {
+      "action": "cast",
+      "spell": 801847,
+      "target": "enemy",
+      "actor": "storm"
+    },
+    {
+      "action": "wait",
+      "ms": 1800
+    },
+    {
+      "action": "assert",
+      "label": "Charged Conduit cast 7: Charged Conduit keeps the 20 Static",
+      "metric": "aura_stacks",
+      "spell": 803102,
+      "equals": 20,
+      "actor": "storm"
+    },
+    {
+      "action": "set_aura",
+      "spell": 803790,
+      "stacks": 0,
+      "actor": "storm"
+    },
+    {
+      "action": "set_aura",
+      "spell": 803790,
+      "stacks": 1,
+      "actor": "storm"
+    },
+    {
+      "action": "reset_cooldown",
+      "spell": 801847,
+      "actor": "storm"
+    },
+    {
+      "action": "set_aura",
+      "spell": 803102,
+      "stacks": 20,
+      "actor": "storm"
+    },
+    {
+      "action": "cast",
+      "spell": 801847,
+      "target": "enemy",
+      "actor": "storm"
+    },
+    {
+      "action": "wait",
+      "ms": 1800
+    },
+    {
+      "action": "assert",
+      "label": "Charged Conduit cast 8: Charged Conduit keeps the 20 Static",
+      "metric": "aura_stacks",
+      "spell": 803102,
+      "equals": 20,
+      "actor": "storm"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Charged Conduit arm lands 8 hits",
+      "metric": "spell_damage_count",
+      "spell": 801847,
+      "target": "enemy",
+      "relative_to": "before_free_count",
+      "equals": 8,
+      "actor": "storm"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: 8 hits holding 20 Static under Charged Conduit deal 1.20 times the base total",
+      "metric": "spell_damage_total",
+      "spell": 801847,
+      "target": "enemy",
+      "relative_to": "before_free",
+      "ratio_to": "base_total",
+      "min": 1.14,
+      "max": 1.26,
       "actor": "storm"
     }
   ]

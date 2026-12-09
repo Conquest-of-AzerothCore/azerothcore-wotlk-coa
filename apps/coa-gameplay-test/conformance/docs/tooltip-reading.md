@@ -36,7 +36,7 @@ base stats, and compare takes the caster's bonus healing from that label. Hit an
 their heal from `reference_stats`: only when the class file's `reference_stats` holds that `healing_power <school>`
 label (measured by the naked run, which reads it for a listed `BH` reader, [scaffolding](scaffolding.md)) is a
 `$BH` heal modelled there, and its scenario reads the label after the learn so compare rebuilds the model from the
-run (ADR 1660; Chronomancer `healing_power 2` 0.0). Without it the hit stays `unmodelled` (`effect <n> has no
+run (ADR 1688; Chronomancer `healing_power 2` 0.0). Without it the hit stays `unmodelled` (`effect <n> has no
 readable tooltip value`), as on Pyromancer, Starcaller and Tinker. `f` resolves `$fN`/`$<id>fN` (inside
 `${...}` only) to `EffectDamageMultiplier[N-1]`, a DBC constant with no `effect_index`. Only the Starcaller lists
 them (`BH` with school 6, Arcane, the school its server contract uses).
@@ -140,7 +140,7 @@ default, so finished classes keep their scenarios. `profile.character_of` copies
 | `numberless_conditionals` | `$?...[A][B]` whose branches read no value and no unreadable entry | nothing | none |
 | `bonus_healing` | `$bh`, `$BH` | `healing_power` read for schools 1 to 6, used when all six are equal | as `$SP` |
 | `per_level_max_level` | `$pplN`, `$<id>pplN` | the level stops at the spell's `MaxLevel` when it is above 0 and below the caster level, as the server (ADR 1478) | as `$mN` |
-| `known_aura_factors` | `$<id>pplN` of a spell the class file lists in `known_auras` | 0: the known aura's per-level modifier is folded once by the hit model, never by the reader (ADR 1659) | as `$mN` |
+| `known_aura_factors` | `$<id>pplN` of a spell the class file lists in `known_auras` | 0: the known aura's per-level modifier is folded once by the hit model, never by the reader (ADR 1687) | as `$mN` |
 
 A `misc_value` token is never compared with `CalcValue` (a resurrection's `$q1` mana is not its health effect): the
 value scenario reports it `unmodelled`, and a behaviour label (`peaceful_resurrect`, `cast_combat` with
@@ -203,7 +203,7 @@ A class whose `token_reads` lists `known_aura_factors` reads `$<id>pplN` as 0 wh
 60) is already in the text. `SpellEffectInfo::CalcValue` does not carry it, so an `effect_value` read compares the
 bare formula, and the hit model folds the known aura's aura 136 once, so a `hit_mean` heal carries the factor once.
 Without the switch the token reads its per-level points: the `effect_value` expectation carries a factor
-`CalcValue` lacks, and a `hit_mean` heal carries it twice (ADR 1659).
+`CalcValue` lacks, and a `hit_mean` heal carries it twice (ADR 1687).
 
 ### `$<name>` resolved against the spell it names
 

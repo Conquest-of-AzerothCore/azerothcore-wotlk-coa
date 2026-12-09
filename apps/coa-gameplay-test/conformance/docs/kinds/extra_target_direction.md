@@ -1,4 +1,4 @@
-# Extra target direction (`behaviour_metric_delta`, `kind: "extra_target_direction"`, ADR 1661, provisional)
+# Extra target direction (`behaviour_metric_delta`, `kind: "extra_target_direction"`, ADR 1689, provisional)
 
 A claim that a spell striking more than one enemy deals the extra enemies less damage, with no figure ("Affected
 attacks deal less damage per additional enemy hit."). The judge proves the direction only: the extra enemy's

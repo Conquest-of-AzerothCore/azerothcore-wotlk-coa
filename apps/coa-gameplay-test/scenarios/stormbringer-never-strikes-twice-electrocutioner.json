@@ -1,0 +1,2182 @@
+{
+  "schema": 1,
+  "name": "Stormbringer: Never Strikes Twice? strikes again after an Electrocutioner cast above 35% health, with Fast as Lightning",
+  "contract": "Owner answer Q-sb-10 A (2026-12-08): the second strike of Never Strikes Twice? 804828 ('Your Electrocute now has a $h% chance to strike again', ProcChance 25) always fires and is identical to the first, Fast as Lightning's +20% included, also on a target above 35% health after an Electrocutioner cast. Electrocute 501428 has TargetAuraState 13 (below 35% health); Electrocutioner 804592 lifts it (Effect[0] aura 262 ABILITY_IGNORE_AURASTATE) and, with Fast as Lightning 570057 (+20 flat on its Effect[2]), adds 20% damage (Effect[2] aura 108). Before the fix the class script removed 804592 before the 25% roll, so the triggered recast on a healthy target was refused (lot L t27: 4,586 SMSG_CAST_FAILED reason 27 for 501428). The script now rolls and recasts while 804592 is still held, then removes it. Player h (level 60, spell penetration 823764, spell crits off 984954, Thunder Ward 800098 so Static stays 0) casts 804592 and then Electrocute at a full-health dummy, 1600 ms apart. Control: 6 casts on d1 without the talent, exactly 6 hits. Treatment: the talent learned, 40 casts on d2: more than 40 hits. Electrocute's roll is 611 + 1..45 (612..656). Lane F round 11 read the control hits at 1032..1085, so the done multiplier M is between 1085 / (656 x 1.2) = 1.378 and 1032 / (612 x 1.2) = 1.405: a hit with the +20% lies in 1012..1106, one without it in 843..922 and one with the +20% twice (x 1.44) in 1214..1327. Every d2 hit must be at least 960 and at most 1150 (read 1021..1090, 53 hits from 40 casts).",
+  "timeout_ms": 300000,
+  "players": [
+    {
+      "id": "h",
+      "race": 1,
+      "class": 16,
+      "level": 60,
+      "spell_hit_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "d1",
+      "owner": "h",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "distance": 3,
+      "stationary": true
+    },
+    {
+      "id": "d2",
+      "owner": "h",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "distance": 5,
+      "stationary": true
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let level scaling settle",
+      "ms": 5000
+    },
+    {
+      "action": "learn",
+      "actor": "h",
+      "spell": 501428
+    },
+    {
+      "action": "learn",
+      "actor": "h",
+      "spell": 804592
+    },
+    {
+      "action": "learn",
+      "actor": "h",
+      "spell": 570057
+    },
+    {
+      "action": "set_aura",
+      "label": "SETUP: spell penetration, no partial resist on the hits",
+      "actor": "h",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "label": "SETUP: spell crits off",
+      "actor": "h",
+      "spell": 984954,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "label": "SETUP: Thunder Ward 800098 keeps Static at 0 in both arms",
+      "actor": "h",
+      "spell": 800098,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "BASELINE: Never Strikes Twice? is not known in the control arm",
+      "actor": "h",
+      "metric": "knows_spell",
+      "spell": 804828,
+      "equals": 0
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "h",
+      "spell": 804592
+    },
+    {
+      "action": "cast",
+      "actor": "h",
+      "spell": 804592,
+      "target": "d1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "h",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "h",
+      "spell": 501428
+    },
+    {
+      "action": "cast",
+      "actor": "h",
+      "spell": 501428,
+      "target": "d1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "control 1: the Electrocute cast used up Electrocutioner",
+      "actor": "h",
+      "metric": "aura",
+      "spell": 804592,
+      "equals": 0
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "h",
+      "spell": 804592
+    },
+    {
+      "action": "cast",
+      "actor": "h",
+      "spell": 804592,
+      "target": "d1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "h",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "h",
+      "spell": 501428
+    },
+    {
+      "action": "cast",
+      "actor": "h",
+      "spell": 501428,
+      "target": "d1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "control 2: the Electrocute cast used up Electrocutioner",
+      "actor": "h",
+      "metric": "aura",
+      "spell": 804592,
+      "equals": 0
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "h",
+      "spell": 804592
+    },
+    {
+      "action": "cast",
+      "actor": "h",
+      "spell": 804592,
+      "target": "d1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "h",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "h",
+      "spell": 501428
+    },
+    {
+      "action": "cast",
+      "actor": "h",
+      "spell": 501428,
+      "target": "d1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "control 3: the Electrocute cast used up Electrocutioner",
+      "actor": "h",
+      "metric": "aura",
+      "spell": 804592,
+      "equals": 0
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "h",
+      "spell": 804592
+    },
+    {
+      "action": "cast",
+      "actor": "h",
+      "spell": 804592,
+      "target": "d1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "h",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "h",
+      "spell": 501428
+    },
+    {
+      "action": "cast",
+      "actor": "h",
+      "spell": 501428,
+      "target": "d1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "control 4: the Electrocute cast used up Electrocutioner",
+      "actor": "h",
+      "metric": "aura",
+      "spell": 804592,
+      "equals": 0
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "h",
+      "spell": 804592
+    },
+    {
+      "action": "cast",
+      "actor": "h",
+      "spell": 804592,
+      "target": "d1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "h",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "h",
+      "spell": 501428
+    },
+    {
+      "action": "cast",
+      "actor": "h",
+      "spell": 501428,
+      "target": "d1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "control 5: the Electrocute cast used up Electrocutioner",
+      "actor": "h",
+      "metric": "aura",
+      "spell": 804592,
+      "equals": 0
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "h",
+      "spell": 804592
+    },
+    {
+      "action": "cast",
+      "actor": "h",
+      "spell": 804592,
+      "target": "d1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "h",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "h",
+      "spell": 501428
+    },
+    {
+      "action": "cast",
+      "actor": "h",
+      "spell": 501428,
+      "target": "d1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "control 6: the Electrocute cast used up Electrocutioner",
+      "actor": "h",
+      "metric": "aura",
+      "spell": 804592,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the control arm lands exactly 6 Electrocute hits on the full-health dummy d1",
+      "actor": "h",
+      "metric": "spell_damage_count",
+      "spell": 501428,
+      "target": "d1",
+      "equals": 6
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: largest control hit, Electrocutioner with Fast as Lightning (+20%): (612..656) x 1.2 x the done multiplier",
+      "actor": "h",
+      "metric": "spell_damage_max",
+      "spell": 501428,
+      "target": "d1",
+      "min": 1012,
+      "max": 1106
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: smallest control hit in the same +20% range",
+      "actor": "h",
+      "metric": "spell_damage_min",
+      "spell": 501428,
+      "target": "d1",
+      "min": 1012,
+      "max": 1106
+    },
+    {
+      "action": "learn",
+      "actor": "h",
+      "spell": 804828
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Never Strikes Twice? is learned",
+      "actor": "h",
+      "metric": "knows_spell",
+      "spell": 804828,
+      "equals": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "h",
+      "spell": 804592
+    },
+    {
+      "action": "cast",
+      "actor": "h",
+      "spell": 804592,
+      "target": "d2"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "h",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "h",
+      "spell": 501428
+    },
+    {
+      "action": "cast",
+      "actor": "h",
+      "spell": 501428,
+      "target": "d2"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "treatment 1: the Electrocute cast used up Electrocutioner",
+      "actor": "h",
+      "metric": "aura",
+      "spell": 804592,
+      "equals": 0
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "h",
+      "spell": 804592
+    },
+    {
+      "action": "cast",
+      "actor": "h",
+      "spell": 804592,
+      "target": "d2"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "h",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "h",
+      "spell": 501428
+    },
+    {
+      "action": "cast",
+      "actor": "h",
+      "spell": 501428,
+      "target": "d2"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "treatment 2: the Electrocute cast used up Electrocutioner",
+      "actor": "h",
+      "metric": "aura",
+      "spell": 804592,
+      "equals": 0
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "h",
+      "spell": 804592
+    },
+    {
+      "action": "cast",
+      "actor": "h",
+      "spell": 804592,
+      "target": "d2"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "h",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "h",
+      "spell": 501428
+    },
+    {
+      "action": "cast",
+      "actor": "h",
+      "spell": 501428,
+      "target": "d2"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "treatment 3: the Electrocute cast used up Electrocutioner",
+      "actor": "h",
+      "metric": "aura",
+      "spell": 804592,
+      "equals": 0
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "h",
+      "spell": 804592
+    },
+    {
+      "action": "cast",
+      "actor": "h",
+      "spell": 804592,
+      "target": "d2"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "h",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "h",
+      "spell": 501428
+    },
+    {
+      "action": "cast",
+      "actor": "h",
+      "spell": 501428,
+      "target": "d2"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "treatment 4: the Electrocute cast used up Electrocutioner",
+      "actor": "h",
+      "metric": "aura",
+      "spell": 804592,
+      "equals": 0
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "h",
+      "spell": 804592
+    },
+    {
+      "action": "cast",
+      "actor": "h",
+      "spell": 804592,
+      "target": "d2"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "h",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "h",
+      "spell": 501428
+    },
+    {
+      "action": "cast",
+      "actor": "h",
+      "spell": 501428,
+      "target": "d2"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "treatment 5: the Electrocute cast used up Electrocutioner",
+      "actor": "h",
+      "metric": "aura",
+      "spell": 804592,
+      "equals": 0
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "h",
+      "spell": 804592
+    },
+    {
+      "action": "cast",
+      "actor": "h",
+      "spell": 804592,
+      "target": "d2"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "h",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "h",
+      "spell": 501428
+    },
+    {
+      "action": "cast",
+      "actor": "h",
+      "spell": 501428,
+      "target": "d2"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "treatment 6: the Electrocute cast used up Electrocutioner",
+      "actor": "h",
+      "metric": "aura",
+      "spell": 804592,
+      "equals": 0
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "h",
+      "spell": 804592
+    },
+    {
+      "action": "cast",
+      "actor": "h",
+      "spell": 804592,
+      "target": "d2"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "h",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "h",
+      "spell": 501428
+    },
+    {
+      "action": "cast",
+      "actor": "h",
+      "spell": 501428,
+      "target": "d2"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "treatment 7: the Electrocute cast used up Electrocutioner",
+      "actor": "h",
+      "metric": "aura",
+      "spell": 804592,
+      "equals": 0
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "h",
+      "spell": 804592
+    },
+    {
+      "action": "cast",
+      "actor": "h",
+      "spell": 804592,
+      "target": "d2"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "h",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "h",
+      "spell": 501428
+    },
+    {
+      "action": "cast",
+      "actor": "h",
+      "spell": 501428,
+      "target": "d2"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "treatment 8: the Electrocute cast used up Electrocutioner",
+      "actor": "h",
+      "metric": "aura",
+      "spell": 804592,
+      "equals": 0
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "h",
+      "spell": 804592
+    },
+    {
+      "action": "cast",
+      "actor": "h",
+      "spell": 804592,
+      "target": "d2"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "h",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "h",
+      "spell": 501428
+    },
+    {
+      "action": "cast",
+      "actor": "h",
+      "spell": 501428,
+      "target": "d2"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "treatment 9: the Electrocute cast used up Electrocutioner",
+      "actor": "h",
+      "metric": "aura",
+      "spell": 804592,
+      "equals": 0
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "h",
+      "spell": 804592
+    },
+    {
+      "action": "cast",
+      "actor": "h",
+      "spell": 804592,
+      "target": "d2"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "h",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "h",
+      "spell": 501428
+    },
+    {
+      "action": "cast",
+      "actor": "h",
+      "spell": 501428,
+      "target": "d2"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "treatment 10: the Electrocute cast used up Electrocutioner",
+      "actor": "h",
+      "metric": "aura",
+      "spell": 804592,
+      "equals": 0
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "h",
+      "spell": 804592
+    },
+    {
+      "action": "cast",
+      "actor": "h",
+      "spell": 804592,
+      "target": "d2"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "h",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "h",
+      "spell": 501428
+    },
+    {
+      "action": "cast",
+      "actor": "h",
+      "spell": 501428,
+      "target": "d2"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "treatment 11: the Electrocute cast used up Electrocutioner",
+      "actor": "h",
+      "metric": "aura",
+      "spell": 804592,
+      "equals": 0
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "h",
+      "spell": 804592
+    },
+    {
+      "action": "cast",
+      "actor": "h",
+      "spell": 804592,
+      "target": "d2"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "h",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "h",
+      "spell": 501428
+    },
+    {
+      "action": "cast",
+      "actor": "h",
+      "spell": 501428,
+      "target": "d2"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "treatment 12: the Electrocute cast used up Electrocutioner",
+      "actor": "h",
+      "metric": "aura",
+      "spell": 804592,
+      "equals": 0
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "h",
+      "spell": 804592
+    },
+    {
+      "action": "cast",
+      "actor": "h",
+      "spell": 804592,
+      "target": "d2"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "h",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "h",
+      "spell": 501428
+    },
+    {
+      "action": "cast",
+      "actor": "h",
+      "spell": 501428,
+      "target": "d2"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "treatment 13: the Electrocute cast used up Electrocutioner",
+      "actor": "h",
+      "metric": "aura",
+      "spell": 804592,
+      "equals": 0
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "h",
+      "spell": 804592
+    },
+    {
+      "action": "cast",
+      "actor": "h",
+      "spell": 804592,
+      "target": "d2"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "h",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "h",
+      "spell": 501428
+    },
+    {
+      "action": "cast",
+      "actor": "h",
+      "spell": 501428,
+      "target": "d2"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "treatment 14: the Electrocute cast used up Electrocutioner",
+      "actor": "h",
+      "metric": "aura",
+      "spell": 804592,
+      "equals": 0
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "h",
+      "spell": 804592
+    },
+    {
+      "action": "cast",
+      "actor": "h",
+      "spell": 804592,
+      "target": "d2"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "h",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "h",
+      "spell": 501428
+    },
+    {
+      "action": "cast",
+      "actor": "h",
+      "spell": 501428,
+      "target": "d2"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "treatment 15: the Electrocute cast used up Electrocutioner",
+      "actor": "h",
+      "metric": "aura",
+      "spell": 804592,
+      "equals": 0
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "h",
+      "spell": 804592
+    },
+    {
+      "action": "cast",
+      "actor": "h",
+      "spell": 804592,
+      "target": "d2"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "h",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "h",
+      "spell": 501428
+    },
+    {
+      "action": "cast",
+      "actor": "h",
+      "spell": 501428,
+      "target": "d2"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "treatment 16: the Electrocute cast used up Electrocutioner",
+      "actor": "h",
+      "metric": "aura",
+      "spell": 804592,
+      "equals": 0
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "h",
+      "spell": 804592
+    },
+    {
+      "action": "cast",
+      "actor": "h",
+      "spell": 804592,
+      "target": "d2"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "h",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "h",
+      "spell": 501428
+    },
+    {
+      "action": "cast",
+      "actor": "h",
+      "spell": 501428,
+      "target": "d2"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "treatment 17: the Electrocute cast used up Electrocutioner",
+      "actor": "h",
+      "metric": "aura",
+      "spell": 804592,
+      "equals": 0
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "h",
+      "spell": 804592
+    },
+    {
+      "action": "cast",
+      "actor": "h",
+      "spell": 804592,
+      "target": "d2"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "h",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "h",
+      "spell": 501428
+    },
+    {
+      "action": "cast",
+      "actor": "h",
+      "spell": 501428,
+      "target": "d2"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "treatment 18: the Electrocute cast used up Electrocutioner",
+      "actor": "h",
+      "metric": "aura",
+      "spell": 804592,
+      "equals": 0
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "h",
+      "spell": 804592
+    },
+    {
+      "action": "cast",
+      "actor": "h",
+      "spell": 804592,
+      "target": "d2"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "h",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "h",
+      "spell": 501428
+    },
+    {
+      "action": "cast",
+      "actor": "h",
+      "spell": 501428,
+      "target": "d2"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "treatment 19: the Electrocute cast used up Electrocutioner",
+      "actor": "h",
+      "metric": "aura",
+      "spell": 804592,
+      "equals": 0
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "h",
+      "spell": 804592
+    },
+    {
+      "action": "cast",
+      "actor": "h",
+      "spell": 804592,
+      "target": "d2"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "h",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "h",
+      "spell": 501428
+    },
+    {
+      "action": "cast",
+      "actor": "h",
+      "spell": 501428,
+      "target": "d2"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "treatment 20: the Electrocute cast used up Electrocutioner",
+      "actor": "h",
+      "metric": "aura",
+      "spell": 804592,
+      "equals": 0
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "h",
+      "spell": 804592
+    },
+    {
+      "action": "cast",
+      "actor": "h",
+      "spell": 804592,
+      "target": "d2"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "h",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "h",
+      "spell": 501428
+    },
+    {
+      "action": "cast",
+      "actor": "h",
+      "spell": 501428,
+      "target": "d2"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "treatment 21: the Electrocute cast used up Electrocutioner",
+      "actor": "h",
+      "metric": "aura",
+      "spell": 804592,
+      "equals": 0
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "h",
+      "spell": 804592
+    },
+    {
+      "action": "cast",
+      "actor": "h",
+      "spell": 804592,
+      "target": "d2"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "h",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "h",
+      "spell": 501428
+    },
+    {
+      "action": "cast",
+      "actor": "h",
+      "spell": 501428,
+      "target": "d2"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "treatment 22: the Electrocute cast used up Electrocutioner",
+      "actor": "h",
+      "metric": "aura",
+      "spell": 804592,
+      "equals": 0
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "h",
+      "spell": 804592
+    },
+    {
+      "action": "cast",
+      "actor": "h",
+      "spell": 804592,
+      "target": "d2"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "h",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "h",
+      "spell": 501428
+    },
+    {
+      "action": "cast",
+      "actor": "h",
+      "spell": 501428,
+      "target": "d2"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "treatment 23: the Electrocute cast used up Electrocutioner",
+      "actor": "h",
+      "metric": "aura",
+      "spell": 804592,
+      "equals": 0
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "h",
+      "spell": 804592
+    },
+    {
+      "action": "cast",
+      "actor": "h",
+      "spell": 804592,
+      "target": "d2"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "h",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "h",
+      "spell": 501428
+    },
+    {
+      "action": "cast",
+      "actor": "h",
+      "spell": 501428,
+      "target": "d2"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "treatment 24: the Electrocute cast used up Electrocutioner",
+      "actor": "h",
+      "metric": "aura",
+      "spell": 804592,
+      "equals": 0
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "h",
+      "spell": 804592
+    },
+    {
+      "action": "cast",
+      "actor": "h",
+      "spell": 804592,
+      "target": "d2"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "h",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "h",
+      "spell": 501428
+    },
+    {
+      "action": "cast",
+      "actor": "h",
+      "spell": 501428,
+      "target": "d2"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "treatment 25: the Electrocute cast used up Electrocutioner",
+      "actor": "h",
+      "metric": "aura",
+      "spell": 804592,
+      "equals": 0
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "h",
+      "spell": 804592
+    },
+    {
+      "action": "cast",
+      "actor": "h",
+      "spell": 804592,
+      "target": "d2"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "h",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "h",
+      "spell": 501428
+    },
+    {
+      "action": "cast",
+      "actor": "h",
+      "spell": 501428,
+      "target": "d2"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "treatment 26: the Electrocute cast used up Electrocutioner",
+      "actor": "h",
+      "metric": "aura",
+      "spell": 804592,
+      "equals": 0
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "h",
+      "spell": 804592
+    },
+    {
+      "action": "cast",
+      "actor": "h",
+      "spell": 804592,
+      "target": "d2"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "h",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "h",
+      "spell": 501428
+    },
+    {
+      "action": "cast",
+      "actor": "h",
+      "spell": 501428,
+      "target": "d2"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "treatment 27: the Electrocute cast used up Electrocutioner",
+      "actor": "h",
+      "metric": "aura",
+      "spell": 804592,
+      "equals": 0
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "h",
+      "spell": 804592
+    },
+    {
+      "action": "cast",
+      "actor": "h",
+      "spell": 804592,
+      "target": "d2"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "h",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "h",
+      "spell": 501428
+    },
+    {
+      "action": "cast",
+      "actor": "h",
+      "spell": 501428,
+      "target": "d2"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "treatment 28: the Electrocute cast used up Electrocutioner",
+      "actor": "h",
+      "metric": "aura",
+      "spell": 804592,
+      "equals": 0
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "h",
+      "spell": 804592
+    },
+    {
+      "action": "cast",
+      "actor": "h",
+      "spell": 804592,
+      "target": "d2"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "h",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "h",
+      "spell": 501428
+    },
+    {
+      "action": "cast",
+      "actor": "h",
+      "spell": 501428,
+      "target": "d2"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "treatment 29: the Electrocute cast used up Electrocutioner",
+      "actor": "h",
+      "metric": "aura",
+      "spell": 804592,
+      "equals": 0
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "h",
+      "spell": 804592
+    },
+    {
+      "action": "cast",
+      "actor": "h",
+      "spell": 804592,
+      "target": "d2"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "h",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "h",
+      "spell": 501428
+    },
+    {
+      "action": "cast",
+      "actor": "h",
+      "spell": 501428,
+      "target": "d2"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "treatment 30: the Electrocute cast used up Electrocutioner",
+      "actor": "h",
+      "metric": "aura",
+      "spell": 804592,
+      "equals": 0
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "h",
+      "spell": 804592
+    },
+    {
+      "action": "cast",
+      "actor": "h",
+      "spell": 804592,
+      "target": "d2"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "h",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "h",
+      "spell": 501428
+    },
+    {
+      "action": "cast",
+      "actor": "h",
+      "spell": 501428,
+      "target": "d2"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "treatment 31: the Electrocute cast used up Electrocutioner",
+      "actor": "h",
+      "metric": "aura",
+      "spell": 804592,
+      "equals": 0
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "h",
+      "spell": 804592
+    },
+    {
+      "action": "cast",
+      "actor": "h",
+      "spell": 804592,
+      "target": "d2"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "h",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "h",
+      "spell": 501428
+    },
+    {
+      "action": "cast",
+      "actor": "h",
+      "spell": 501428,
+      "target": "d2"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "treatment 32: the Electrocute cast used up Electrocutioner",
+      "actor": "h",
+      "metric": "aura",
+      "spell": 804592,
+      "equals": 0
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "h",
+      "spell": 804592
+    },
+    {
+      "action": "cast",
+      "actor": "h",
+      "spell": 804592,
+      "target": "d2"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "h",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "h",
+      "spell": 501428
+    },
+    {
+      "action": "cast",
+      "actor": "h",
+      "spell": 501428,
+      "target": "d2"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "treatment 33: the Electrocute cast used up Electrocutioner",
+      "actor": "h",
+      "metric": "aura",
+      "spell": 804592,
+      "equals": 0
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "h",
+      "spell": 804592
+    },
+    {
+      "action": "cast",
+      "actor": "h",
+      "spell": 804592,
+      "target": "d2"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "h",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "h",
+      "spell": 501428
+    },
+    {
+      "action": "cast",
+      "actor": "h",
+      "spell": 501428,
+      "target": "d2"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "treatment 34: the Electrocute cast used up Electrocutioner",
+      "actor": "h",
+      "metric": "aura",
+      "spell": 804592,
+      "equals": 0
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "h",
+      "spell": 804592
+    },
+    {
+      "action": "cast",
+      "actor": "h",
+      "spell": 804592,
+      "target": "d2"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "h",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "h",
+      "spell": 501428
+    },
+    {
+      "action": "cast",
+      "actor": "h",
+      "spell": 501428,
+      "target": "d2"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "treatment 35: the Electrocute cast used up Electrocutioner",
+      "actor": "h",
+      "metric": "aura",
+      "spell": 804592,
+      "equals": 0
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "h",
+      "spell": 804592
+    },
+    {
+      "action": "cast",
+      "actor": "h",
+      "spell": 804592,
+      "target": "d2"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "h",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "h",
+      "spell": 501428
+    },
+    {
+      "action": "cast",
+      "actor": "h",
+      "spell": 501428,
+      "target": "d2"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "treatment 36: the Electrocute cast used up Electrocutioner",
+      "actor": "h",
+      "metric": "aura",
+      "spell": 804592,
+      "equals": 0
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "h",
+      "spell": 804592
+    },
+    {
+      "action": "cast",
+      "actor": "h",
+      "spell": 804592,
+      "target": "d2"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "h",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "h",
+      "spell": 501428
+    },
+    {
+      "action": "cast",
+      "actor": "h",
+      "spell": 501428,
+      "target": "d2"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "treatment 37: the Electrocute cast used up Electrocutioner",
+      "actor": "h",
+      "metric": "aura",
+      "spell": 804592,
+      "equals": 0
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "h",
+      "spell": 804592
+    },
+    {
+      "action": "cast",
+      "actor": "h",
+      "spell": 804592,
+      "target": "d2"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "h",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "h",
+      "spell": 501428
+    },
+    {
+      "action": "cast",
+      "actor": "h",
+      "spell": 501428,
+      "target": "d2"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "treatment 38: the Electrocute cast used up Electrocutioner",
+      "actor": "h",
+      "metric": "aura",
+      "spell": 804592,
+      "equals": 0
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "h",
+      "spell": 804592
+    },
+    {
+      "action": "cast",
+      "actor": "h",
+      "spell": 804592,
+      "target": "d2"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "h",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "h",
+      "spell": 501428
+    },
+    {
+      "action": "cast",
+      "actor": "h",
+      "spell": 501428,
+      "target": "d2"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "treatment 39: the Electrocute cast used up Electrocutioner",
+      "actor": "h",
+      "metric": "aura",
+      "spell": 804592,
+      "equals": 0
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "h",
+      "spell": 804592
+    },
+    {
+      "action": "cast",
+      "actor": "h",
+      "spell": 804592,
+      "target": "d2"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "h",
+      "power": 0,
+      "value": 1535
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "h",
+      "spell": 501428
+    },
+    {
+      "action": "cast",
+      "actor": "h",
+      "spell": 501428,
+      "target": "d2"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "treatment 40: the Electrocute cast used up Electrocutioner",
+      "actor": "h",
+      "metric": "aura",
+      "spell": 804592,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: above 35% health, after an Electrocutioner cast, the second strike fires (40 casts at 25%: no recast has probability 0.75^40 = 1e-5)",
+      "actor": "h",
+      "metric": "spell_damage_count",
+      "spell": 501428,
+      "target": "d2",
+      "min": 41,
+      "max": 80
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: every hit on d2, second strikes included, carries Fast as Lightning's +20%: the smallest is at least 960 (a hit without it is at most 922)",
+      "actor": "h",
+      "metric": "spell_damage_min",
+      "spell": 501428,
+      "target": "d2",
+      "min": 960,
+      "max": 1106
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: no hit on d2 takes the +20% twice: the largest is at most 1150 (a doubled +20% is at least 1214)",
+      "actor": "h",
+      "metric": "spell_damage_max",
+      "spell": 501428,
+      "target": "d2",
+      "min": 1012,
+      "max": 1150
+    }
+  ]
+}

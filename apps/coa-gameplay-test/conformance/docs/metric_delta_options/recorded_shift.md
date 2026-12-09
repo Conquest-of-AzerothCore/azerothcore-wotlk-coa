@@ -1,4 +1,4 @@
-# Recorded shift (`metric_delta` `recorded_shift`, ADR 1665)
+# Recorded shift (`metric_delta` `recorded_shift`, ADR 1693)
 
 `recorded_shift: {"index": i, "dx": yards, "health"?: points, "mana"?: points}` is for a trigger that restores a
 state a setup cast recorded (Rewind 801294 after Infinite Clone 804492). It needs `setup_in_before`,

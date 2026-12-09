@@ -1787,6 +1787,46 @@ class MissileWaitAtDummyTest(unittest.TestCase):
         self.assertEqual(wait['ms'], 600)
 
 
+@unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')
+class PerTickCountProductTest(unittest.TestCase):
+    LABEL = '504634 effect_value 707058e0 #1'
+    PRODUCT = {'spell': 707058, 'effect': 0, 'ticks_spell': 560336, 'ticks_effect': 0, 'reason': 'x'}
+
+    def built(self, products):
+        from values import PER_TICK_COUNT_PRODUCTS
+        stormbringer = {key: value for key, value in load_class_file(16).items() if key != PER_TICK_COUNT_PRODUCTS}
+        if products is not None:
+            stormbringer[PER_TICK_COUNT_PRODUCTS] = products
+        shock = ClassSpell(504634, 'Shock', (504634,), 504634, 0, False)
+        return value_scenario(stormbringer, shock, 504634)
+
+    def test_a_listed_product_is_read_once_and_judged_per_tick_of_the_named_spell(self):
+        scenario, expectations, _ = self.built([self.PRODUCT])
+        run.validate(scenario)
+        item, = [item for item in expectations if item.label == self.LABEL]
+        self.assertEqual(item.model, {'effect_spell': 707058, 'effect': 0, 'ticks': 2})
+        self.assertTrue(item.rule.startswith('read percent per tick: the points of spell 707058 effect 0 times the 2 '
+                                             'ticks of spell 560336 effect 0'))
+        step, = [step for step in scenario['steps'] if step.get('label') == self.LABEL]
+        self.assertEqual((step['metric'], step['spell'], step['effect']), ('spell_effect_value', 707058, 0))
+
+    def test_without_the_key_the_token_keeps_its_undivided_expectation(self):
+        scenario, expectations, _ = self.built(None)
+        item, = [item for item in expectations if item.label == self.LABEL]
+        self.assertEqual(item.model, {'effect_spell': 707058, 'effect': 0})
+        self.assertEqual(item.rule, 'read percent')
+        listed, _, _ = self.built([self.PRODUCT])
+        self.assertEqual(scenario['steps'], listed['steps'])
+
+    def test_a_product_the_token_does_not_name_or_a_duplicate_is_refused(self):
+        with self.assertRaisesRegex(ValueError, 'is no product of its points'):
+            self.built([{**self.PRODUCT, 'ticks_spell': 504634}])
+        with self.assertRaisesRegex(ValueError, 'is no product of its points'):
+            self.built([{**self.PRODUCT, 'ticks_effect': 1}])
+        with self.assertRaisesRegex(ValueError, 'twice'):
+            self.built([self.PRODUCT, self.PRODUCT])
+
+
 class ValueReagentCastTimeTest(unittest.TestCase):
     def test_cast_time_ms_validation_and_lookup(self):
         from values import (

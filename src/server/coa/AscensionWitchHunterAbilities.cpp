@@ -504,7 +504,7 @@ class spell_ascension_witch_hunter_ability : public SpellScript
         {
             SpellInfo const* passive = sSpellMgr->GetSpellInfo(Noctis(GetSpellInfo()) ? 574336 : 574334);
             uint32 percent = passive ? std::max(passive->Effects[EFFECT_0].CalcValue(), 0) :
-                                       (Noctis(GetSpellInfo()) ? 80 : 25);
+                                       (Noctis(GetSpellInfo()) ? 100 : 25);
             if (dealt)
                 player->CastCustomSpell(Noctis(GetSpellInfo()) ? 574337 : 574335, SPELLVALUE_BASE_POINT0,
                                         int32(dealt * uint64(percent) / 100), player, TRIGGERED_FULL_MASK);

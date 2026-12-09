@@ -1,4 +1,4 @@
-# Binder activate (`metric_delta` `binder_activate`, ADR 1671, provisional)
+# Binder activate (`metric_delta` `binder_activate`, ADR 1696, provisional)
 
 `binder_activate` is `{"entry": innkeeper creature, "source": text citing it}` and goes with `teleport_site`, a
 self-cast trigger cast in both phases (`cast_in_before: true`) that teleports the caster to its home bind

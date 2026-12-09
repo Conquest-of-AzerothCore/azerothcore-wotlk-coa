@@ -15,3 +15,7 @@ the previous one runs is refused (reason 105), so the count of casts that ran is
 Ranger (ADR 1387): Highwayman 707744 `one_attack_left` and `two_attacks_spent` wear the Polearm set, so the off-hand
 strike Wild Strike (Off Hand) 560962 that every Wild Strike 501732 triggers is refused with SPELL_FAILED_DONT_REPORT
 (27): `{"except": [[560962, 27]]}`.
+
+`setup_count_max` (ADR 1684, provisional): the option's own verdict (ORDER 32) used to replace the void of this option
+(ORDER 27). An entry that declares both now has the void applied to the `setup_count_max` verdict, so a refused cast
+makes it `unmeasured`.
