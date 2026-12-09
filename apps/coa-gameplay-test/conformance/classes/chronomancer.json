@@ -22267,24 +22267,19 @@
       "expected": 1.3,
       "cast_power": 1376,
       "critical": false,
-      "trials": 23,
+      "trials": 166,
       "void_on_cast_failure": true,
-      "expected_source": "Tooltip of 572127: Wand of Time +30% ($s2: Effect[1] BasePoints 29 + 1). Both arms cast Discordance 582760 (Caverns of Time 520166 known: instant) before every Wand of Time; the treatment knows 806209, so the Discordance hit applies 572127 (lot A2 th_apply). cast_wait_ms 6500 after each Wand of Time lets the 6000 ms Thread (DurationIndex 32) expire, so every trial carries one fresh stack (StackAmount 8). DBC: 572127 Effect[1] aura 271 has MiscValue 0 and mask word 0 33554432, which is Discordance's SpellFamilyFlags[0], not Wand of Time's (16777216): suspected defect (M-3).",
+      "expected_source": "Tooltip of 572127: Wand of Time +30% ($s2: Effect[1] BasePoints 29 + 1). The treatment arm sets 572127 on the dummy with the player as caster (one stack, Effect[1] amount 30 = the DBC value) before every observed Wand of Time 520707, as th_disc_taken does for Discordance; the control arm has no Thread. 806209 is learned in neither arm, so no Wand of Time consumes the Thread (Discordance applying it is th_apply). Both arms carry spell penetration 823764. Shipped DBC: 572127 Effect[1] aura 271 has MiscValue 0 and mask word 0 33554432 (Discordance's SpellFamilyFlags[0]); owner card Q-ch-16 A (follow the text): the class contract sets it to Wand of Time's 16777216 (every rank, rank 1 16781312 included) (class ADR 0045). The earlier 23-trial design (real Discordance with 806209 before each Wand of Time, 6500 ms per trial) read 1.31 / 1.31 with the fix but needs about 950 trials per arm for a judged band: 166 trials x 6 parts.",
       "observe_spell": 520707,
       "learn": [
-        520707,
-        520166
+        520707
       ],
-      "cast_wait_ms": 6500,
       "control": {
         "auras": [
           [
             823764,
             1
           ]
-        ],
-        "casts": [
-          582760
         ]
       },
       "treatment": {
@@ -22294,13 +22289,15 @@
             1
           ]
         ],
-        "learn": [
-          806209
-        ],
-        "casts": [
-          582760
+        "target_aura_amounts": [
+          [
+            572127,
+            1,
+            30
+          ]
         ]
-      }
+      },
+      "parts": 6
     },
     {
       "spell": 572127,
@@ -22313,7 +22310,7 @@
       "observe_spell": 582760,
       "cast_power": 1376,
       "critical": false,
-      "trials": 86,
+      "trials": 81,
       "void_on_cast_failure": true,
       "control": {
         "auras": [
@@ -22338,7 +22335,7 @@
           ]
         ]
       },
-      "expected_source": "Tooltip of 572127 and clause of 806209: the +30% ($s2, Effect[1] BasePoints 29 + 1) applies to damage taken from Wand of Time; Discordance is not named, so a Discordance hit on a target carrying the player's own Thread is unchanged: ratio 1.00, band 2 points. Control of 572127 th_wot_taken (M-3-6). The treatment arm sets 572127 on the dummy with the player as caster (one stack, Effect[1] amount 30 = the DBC value) before every observed Discordance 582760 (rank 9, 391-416 at level 60, 1500 ms cast); the control arm has no Thread. 806209 is learned in neither arm. Both arms carry spell penetration 823764. DBC note: Effect[1] aura 271 is masked on word 0 33554432 = Discordance's SpellFamilyFlags[0], so the shipped data predict 1.30 here (alert, draft card Q-ch-16). 60 trials per arm: CV 1.86% per hit, 99% half-width about 0.89 points."
+      "expected_source": "Tooltip of 572127 and clause of 806209: the +30% ($s2, Effect[1] BasePoints 29 + 1) applies to damage taken from Wand of Time; Discordance is not named, so a Discordance hit on a target carrying the player's own Thread is unchanged: ratio 1.00, band 2 points. Control of 572127 th_wot_taken (M-3-6). The treatment arm sets 572127 on the dummy with the player as caster (one stack, Effect[1] amount 30 = the DBC value) before every observed Discordance 582760 (rank 9, 391-416 at level 60, 1500 ms cast); the control arm has no Thread. 806209 is learned in neither arm. Both arms carry spell penetration 823764. Shipped DBC: Effect[1] aura 271 is masked on word 0 33554432 = Discordance's SpellFamilyFlags[0] (lot R1a read 1.31 / 1.30); owner card Q-ch-16 A: the class contract moves the mask to Wand of Time (class ADR 0045). 60 trials per arm: CV 1.86% per hit, 99% half-width about 0.89 points."
     },
     {
       "spell": 572127,
@@ -24103,7 +24100,7 @@
       ],
       "critical": false,
       "void_on_cast_failure": true,
-      "trials": 22,
+      "trials": 20,
       "expected": 0.2,
       "control": {
         "auras": [
@@ -25350,7 +25347,7 @@
       "critical": false,
       "trials": 83,
       "void_on_cast_failure": true,
-      "expected_source": "Tooltip: any Continuum spell. Paradox Cannon 806203 Effect[1] is aura 107 misc 18 on mask word 1 0x800000, not a Shatter Echo damage modifier, so the DBC gives the 20 no Shatter Echo carrier: suspected defect (M-3). Expected from the text: 1.20.",
+      "expected_source": "Tooltip: any Continuum spell. Shipped DBC: Paradox Cannon 806203 Effect[1] is aura 107 misc 18 on mask word 1 0x800000 (Wand Mastery's chance), not a Shatter Echo damage modifier, so 804452's SPELLMOD_EFFECT2 +20 raised Wand Mastery's chance instead. Owner card Q-ch-15 A (follow the text): the class contract moves the Wand Mastery chance to Paradox Cannon's empty Effect[2] and gives Effect[1] the 0% Shatter Echo damage modifier (aura 108 SPELLMOD_DAMAGE, mask word 2 16) the three other Continuum spells carry (class ADR 0044): 1.20.",
       "observe_spell": 572417,
       "learn": [
         572417,
@@ -25604,7 +25601,7 @@
       "critical": false,
       "trials": 21,
       "void_on_cast_failure": true,
-      "expected_source": "Tooltip $s1 = 30 (Effect[0] BasePoints 29 + 1). Both arms cast Incarnation of Chaos 570067 before every Melt Reality 572835 (2500 ms cast, first tick at 4000 ms; cast_wait_ms 6900 holds one tick per trial); its own +15% is in both arms. DBC: 583245 Effect[0] is aura 107 SPELLMOD_EFFECT1 on mask word 2 4194304, the flags of the replication passive 504727, not a damage modifier of Melt Reality, and no class code names 583245: suspected defect (M-3).",
+      "expected_source": "Tooltip $s1 = 30 (Effect[0] BasePoints 29 + 1). Both arms cast Incarnation of Chaos 570067 before every Melt Reality 572835 (2500 ms cast, first tick at 4000 ms; cast_wait_ms 6900 holds one tick per trial); its own +15% is in both arms. Shipped DBC: 583245 Effect[0] aura 107 SPELLMOD_EFFECT1 on mask word 2 4194304 (the replication passive 504727). Owner card Q-ch-14 B (follow the text): the class contract moves that mask to Incarnation of Chaos (word 2 8192), whose Effect[0] is the 0% periodic damage modifier on Melt Reality (mask word 1 512), raised to +30 while Incarnation of Chaos is active (class ADR 0043).",
       "observe_spell": 572835,
       "learn": [
         572835,
@@ -25686,7 +25683,7 @@
       "quote": "and replicates an additional $s2%",
       "cast_power": 1376,
       "void_on_cast_failure": true,
-      "observe_source": "Tooltip: 504727 $s1 20% + 583245 $s2 20% (Effect[1] aura 107 misc 12 BasePoints 19 + 1 on Incarnation of Chaos, whose Effect[1] adds to 504727's Effect[0]). After phase only: Incarnation of Chaos set up, then Melt Reality at the dummy with two area dummies; the copy 807570 on area1 over the tick on the dummy: 0.40 (repl_tick read 20% exactly without the talent). If the copy also takes the +15% done of Incarnation, the ratio reads 0.46: report, do not retune.",
+      "observe_source": "Tooltip: 504727 $s1 20% + 583245 $s2 20% (Effect[1] aura 107 misc 12 BasePoints 19 + 1 on Incarnation of Chaos, whose Effect[1] adds to 504727's Effect[0]); Effect[0]'s +30 reaches Incarnation of Chaos's damage modifier, not the replication (owner card Q-ch-14 B, class ADR 0043). After phase only: Incarnation of Chaos set up, then Melt Reality at the dummy with two area dummies; the copy 807570 on area1 over the tick on the dummy: 0.40 (repl_tick read 20% exactly without the talent). If the copy also takes the +15% done of Incarnation, the ratio reads 0.46: report, do not retune.",
       "trigger_spell": 572835,
       "gate_spell": 583245,
       "target": "dummy",
@@ -25759,6 +25756,85 @@
             "expected": 0.4,
             "tolerance": 0.01,
             "source": "504727 Effect[0] 19+1 = 20 plus 583245 Effect[1] 19+1 = 20 while Incarnation of Chaos is active"
+          }
+        ]
+      }
+    },
+    {
+      "spell": 583245,
+      "name": "Chaotic Time: Melt Reality replicates 20% of each tick without Incarnation of Chaos",
+      "kind": "metric_delta",
+      "variant": "ct_repl_off",
+      "label_suffix": "ct_repl_off",
+      "quote": "and replicates an additional $s2%",
+      "cast_power": 1376,
+      "void_on_cast_failure": true,
+      "observe_source": "Control of the condition of 583245 $s2: without Incarnation of Chaos the talent adds nothing to the replication, which stays 504727 $s1 = 20% (Effect[0] BasePoints 19 + 1). Owner card Q-ch-14 B (class ADR 0043): Effect[0]'s +30 reaches Incarnation of Chaos, so the shipped permanent 20 + 30 = 50% (live log 168, 2026-08-15) is gone. After phase only (talent known, no Incarnation of Chaos): Melt Reality at the dummy with two area dummies; the copy 807570 on area1 over the tick on the dummy: 0.20.",
+      "trigger_spell": 572835,
+      "gate_spell": 583245,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "learn": [
+        572835
+      ],
+      "cast_in_before": false,
+      "area_dummies": [
+        4.0,
+        5.0
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 807570,
+        "target": "area1"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 7200,
+      "expire_ms": 500,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_total",
+            "count_metric": "spell_damage_count",
+            "fields": {
+              "spell": 807570,
+              "target": "area1"
+            },
+            "source": "replicated copy on area1"
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_total",
+            "count_metric": "spell_damage_count",
+            "fields": {
+              "spell": 572835,
+              "target": "dummy"
+            },
+            "source": "Melt Reality tick on the dummy"
+          }
+        ],
+        "ratios": [
+          {
+            "numerator": 0,
+            "denominator": 1,
+            "expected": 0.2,
+            "tolerance": 0.01,
+            "source": "504727 Effect[0] 19+1 = 20; 583245 adds nothing without Incarnation of Chaos (Q-ch-14 B)"
           }
         ]
       }
@@ -35496,7 +35572,7 @@
         "reach_yd": 8,
         "source": "Wand of Time / Artificer's Wand hit one enemy (the Wand of Time jump radius is 7.5 yd and needs Flux Emitter, not learned); the streams stand 100/(streams-1) = 14.3 yd apart (beyond 8 + 2 x 2 yd) and are ungrouped."
       },
-      "observe_source": "Spell.dbc 806216 ProcChance 25 ($h), Effect[0] aura 42 -> 704481 (Crystal Cannon aura: periodic trigger 560134 every 500 ms); Paradox Cannon 806203 Effect[1] aura 107 misc 18 (SPELLMOD_CHANCE_OF_SUCCESS) BasePoints 9 + 1 = +10 ($806203s2); spell_proc 806216: family mask 0/1048576/16, ProcFlags 256, SpellPhaseMask 2, Chance 25. Each cycle casts Wand of Time 520707 and waits 5500 ms; trials are its landed hits on the dummy, events the 704481 casts. Paradox Cannon 806203 is set on the caster as a precondition fixture before every cast (it also generates fragments, which do not change the chance). Control: 3 x 1 x 16 x 8 = 384 trials, expects 0 events. Treatment: 198 x 1 x 16 x 8 = 25344 trials (>= 25271, the flip-proof size for 35 % with the band over 16 parts). Conduction Burst 804452 learned in the treatment arm with Wand Mastery (the control arm learns neither): Q-ch-15 pre-measure (M-4-4). Expected 35 % by the text of Wand Mastery 806216 (25 % + 10 % of Paradox Cannon); the DBC predicts 25 + 10 + 20 = 55 % (M-3-4), so an alert is expected and its measured rate goes on the card.",
+      "observe_source": "Spell.dbc 806216 ProcChance 25 ($h), Effect[0] aura 42 -> 704481 (Crystal Cannon aura: periodic trigger 560134 every 500 ms); Paradox Cannon 806203 Effect[1] aura 107 misc 18 (SPELLMOD_CHANCE_OF_SUCCESS) BasePoints 9 + 1 = +10 ($806203s2); spell_proc 806216: family mask 0/1048576/16, ProcFlags 256, SpellPhaseMask 2, Chance 25. Each cycle casts Wand of Time 520707 and waits 5500 ms; trials are its landed hits on the dummy, events the 704481 casts. Paradox Cannon 806203 is set on the caster as a precondition fixture before every cast (it also generates fragments, which do not change the chance). Control: 3 x 1 x 16 x 8 = 384 trials, expects 0 events. Treatment: 198 x 1 x 16 x 8 = 25344 trials (>= 25271, the flip-proof size for 35 % with the band over 16 parts). Conduction Burst 804452 learned in the treatment arm with Wand Mastery (the control arm learns neither). Expected 35 % by the text of Wand Mastery 806216 (25 % + 10 % of Paradox Cannon). The shipped data gave 25 + 10 + 20 = 55 % (lot V1c: 0.5498 / 0.5448, M-3-4); owner card Q-ch-15 A: the class contract moves the chance to Paradox Cannon's Effect[2], out of Conduction Burst's SPELLMOD_EFFECT2 reach (class ADR 0044).",
       "talents": [
         806216,
         804452

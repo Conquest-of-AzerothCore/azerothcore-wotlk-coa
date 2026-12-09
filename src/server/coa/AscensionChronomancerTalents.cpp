@@ -667,6 +667,82 @@ void ApplyBlackHoleSlowedDamageContract(SpellInfo* info)
     effect.MiscValueB = ASCENSION_CLASSMASK_AURASTATE_DAMAGE;
     effect.SpellClassMask = flag96(0, MeltRealityAndUnmakeFamilyFlags1, ChromaticShardRanksFamilyFlags2);
 }
+
+constexpr uint32 ChaoticTime = 583245;
+constexpr uint32 MeltRealityReplicationFamilyFlag2 = 0x00400000;
+constexpr uint32 IncarnationOfChaosFamilyFlag2 = 0x00002000;
+
+void ApplyChaoticTimeMaskContract(SpellInfo* info)
+{
+    if (info->Id != ChaoticTime)
+        return;
+
+    SpellEffectInfo& effect = info->Effects[EFFECT_0];
+    if (!effect.IsAura(SPELL_AURA_ADD_FLAT_MODIFIER) || effect.MiscValue != SPELLMOD_EFFECT1 ||
+        effect.SpellClassMask != flag96(0, 0, MeltRealityReplicationFamilyFlag2))
+    {
+        LOG_ERROR("coa", "Skipped unexpected Chaotic Time record {}", info->Id);
+        return;
+    }
+
+    effect.SpellClassMask = flag96(0, 0, IncarnationOfChaosFamilyFlag2);
+}
+
+constexpr uint32 ParadoxCannon = 806203;
+constexpr uint32 WandMasteryFamilyFlag1 = 0x00800000;
+constexpr uint32 ShatterEchoFamilyFlag2 = 0x00000010;
+
+void ApplyParadoxCannonShatterEchoContract(SpellInfo* info)
+{
+    if (info->Id != ParadoxCannon)
+        return;
+
+    SpellEffectInfo& carrier = info->Effects[EFFECT_1];
+    SpellEffectInfo& chance = info->Effects[EFFECT_2];
+    if (!carrier.IsAura(SPELL_AURA_ADD_FLAT_MODIFIER) || carrier.MiscValue != SPELLMOD_CHANCE_OF_SUCCESS ||
+        carrier.SpellClassMask != flag96(0, WandMasteryFamilyFlag1, 0) || chance.Effect)
+    {
+        LOG_ERROR("coa", "Skipped unexpected Paradox Cannon record {}", info->Id);
+        return;
+    }
+
+    chance.Effect = carrier.Effect;
+    chance.ApplyAuraName = carrier.ApplyAuraName;
+    chance.TargetA = carrier.TargetA;
+    chance.TargetB = carrier.TargetB;
+    chance.MiscValue = carrier.MiscValue;
+    chance.BasePoints = carrier.BasePoints;
+    chance.DieSides = carrier.DieSides;
+    chance.RealPointsPerLevel = carrier.RealPointsPerLevel;
+    chance.SpellClassMask = carrier.SpellClassMask;
+
+    carrier.ApplyAuraName = SPELL_AURA_ADD_PCT_MODIFIER;
+    carrier.MiscValue = SPELLMOD_DAMAGE;
+    carrier.BasePoints = -1;
+    carrier.DieSides = 1;
+    carrier.RealPointsPerLevel = 0.0f;
+    carrier.SpellClassMask = flag96(0, 0, ShatterEchoFamilyFlag2);
+}
+
+constexpr uint32 ThreadOfEternity = 572127;
+constexpr uint32 WandOfTimeFamilyFlag0 = 0x01000000;
+constexpr uint32 DiscordanceFamilyFlag0 = 0x02000000;
+
+void ApplyThreadOfEternityWandOfTimeContract(SpellInfo* info)
+{
+    if (info->Id != ThreadOfEternity)
+        return;
+
+    SpellEffectInfo& effect = info->Effects[EFFECT_1];
+    if (!effect.IsAura(SPELL_AURA_MOD_DAMAGE_FROM_CASTER) ||
+        effect.SpellClassMask != flag96(DiscordanceFamilyFlag0, 0, 0))
+    {
+        LOG_ERROR("coa", "Skipped unexpected Thread of Eternity record {}", info->Id);
+        return;
+    }
+
+    effect.SpellClassMask = flag96(WandOfTimeFamilyFlag0, 0, 0);
+}
 }
 
 void ApplyAscensionChronomancerTalentContracts(SpellInfo* info)
@@ -676,6 +752,9 @@ void ApplyAscensionChronomancerTalentContracts(SpellInfo* info)
     ApplyBlackHoleSlowedDamageContract(info);
     ApplySplittingTimeTargetContract(info);
     ApplyTimewalkingMaskContract(info);
+    ApplyChaoticTimeMaskContract(info);
+    ApplyParadoxCannonShatterEchoContract(info);
+    ApplyThreadOfEternityWandOfTimeContract(info);
     if (info->Id == SPELL_ROLL_BACK)
     {
         info->Effects[EFFECT_0].Effect = SPELL_EFFECT_DISPEL;

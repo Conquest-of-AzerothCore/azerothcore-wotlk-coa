@@ -1928,16 +1928,23 @@
       "583245 behaviour_hit_ratio ct_melt",
       "583245 behaviour_hit_ratio ct_melt_off"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "lane K1 pair (F40 F31 F41 on f303991ef7, owner cards Q-ch-14 B, Q-ch-15 A, Q-ch-16 A)"
   },
   {
     "spell": 583245,
     "clause": "and replicates an additional $s2%",
     "labels": [
       "583245 effect_value e1 #1",
-      "583245 behaviour_metric_delta ct_repl"
+      "583245 behaviour_metric_delta ct_repl",
+      "583245 behaviour_metric_delta ct_repl_off"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "lane K1 pair (F40 F31 F41 on f303991ef7, owner cards Q-ch-14 B, Q-ch-15 A, Q-ch-16 A)"
   },
   {
     "spell": 583245,
@@ -4075,7 +4082,10 @@
       "804452 behaviour_hit_ratio cb_none",
       "804452 behaviour_hit_ratio cb_aether"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "lane K1 pair (F40 F31 F41 on f303991ef7, owner cards Q-ch-14 B, Q-ch-15 A, Q-ch-16 A)"
   },
   {
     "spell": 804461,
@@ -4702,7 +4712,10 @@
       "572127 behaviour_hit_ratio th_wot_taken",
       "572127 behaviour_hit_ratio th_disc_taken"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "lane K1 pair (F40 F31 F41 on f303991ef7, owner cards Q-ch-14 B, Q-ch-15 A, Q-ch-16 A)"
   },
   {
     "spell": 806209,
@@ -4795,7 +4808,10 @@
       "806216 behaviour_metric_delta wm_rate_paradox",
       "806216 behaviour_metric_delta wm_rate_paradox_cb"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "lane K1 pair (F40 F31 F41 on f303991ef7, owner cards Q-ch-14 B, Q-ch-15 A, Q-ch-16 A)"
   },
   {
     "spell": 806290,
