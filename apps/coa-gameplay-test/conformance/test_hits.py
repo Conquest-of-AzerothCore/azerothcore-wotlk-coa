@@ -1,3 +1,4 @@
+import copy
 from dataclasses import replace
 from fractions import Fraction
 import json
@@ -1811,14 +1812,30 @@ class ValueOverridesTest(unittest.TestCase):
     DESCRIPTION_BASE = 1
     SERVER_BASE = 63
 
+    DISCOVERY_VALUE = 'disc_base'
+    PER_LEVEL_TERM = '+$806201ppl1'
+    BASE_POINT_OVERRIDE = {'spell': 806201, 'effect': 0, 'base_points': 62, 'citation': 'seeded base point'}
+
     @classmethod
     def setUpClass(cls):
-        cls.chronomancer = load_class_file(CHRONOMANCER_CLASS_ID)
+        cls.chronomancer = copy.deepcopy(load_class_file(CHRONOMANCER_CLASS_ID))
+        cls.chronomancer['effect_overrides'] = [cls.BASE_POINT_OVERRIDE]
+
+    def setUp(self):
+        patched = mock.patch('tooltip_corrections.corrected_description', side_effect=self.without_per_level_term)
+        patched.start()
+        self.addCleanup(patched.stop)
+
+    def without_per_level_term(self, class_file: dict, records, spell: int) -> str | None:
+        if spell != self.DISCOVERY:
+            return None
+        return records.field('Spell', spell, 'Description[enUS]').replace(self.PER_LEVEL_TERM, '')
 
     def entry(self, suffix: str, **changes) -> dict:
         found = next(entry for entry in self.chronomancer['behaviours']
                      if entry['kind'] == 'script_hit' and entry.get('label_suffix') == suffix)
-        return {key: value for key, value in {**found, **changes}.items() if value is not None}
+        seeded = {'value_overrides': True} if suffix == self.DISCOVERY_VALUE else {}
+        return {key: value for key, value in {**found, **seeded, **changes}.items() if value is not None}
 
     def built(self, suffix: str, **changes):
         scenario, [expectation] = behaviour_scenario(self.chronomancer, self.entry(suffix, **changes))
