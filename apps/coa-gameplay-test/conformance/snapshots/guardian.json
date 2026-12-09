@@ -5,7 +5,7 @@
     "all": {
       "arguments": [],
       "files": {
-        "manifest.json": "5099cf7269c3a0599ecff317b1c6550635cbbad4e7ef3900211189a76a9b9e3c",
+        "manifest.json": "737ec79bb829cd0d865e0480ef7119468fda4d6a6147ac5e33e7355dc3bf7757",
         "scenarios/conformance-guardian-behaviour-300534-cost-gate-cd-707170-beyond.json": "7f1b8df241ab27a7819572156452a6f1258ce0ddde78ea7d66b3a323c0c03f7c",
         "scenarios/conformance-guardian-behaviour-300534-cost-gate-cd-707170-with.json": "4bb1c53ab0af106f4b8c84ffc4d26bdd938186e3674cb5b25821c5214ff06531",
         "scenarios/conformance-guardian-behaviour-300534-cost-gate-cd-707170-without.json": "0dd59485846f5c8fb9fba8ef904ca1091e8c3d7a2ad49f51c07e08d74d8bf9d6",
@@ -62,8 +62,8 @@
         "scenarios/conformance-guardian-behaviour-500257-metric-delta-challenge-expiry.json": "5d6a990904d23d249d79d1a7dfae4e2c7813485e113023a7d74dda721dbaadd3",
         "scenarios/conformance-guardian-behaviour-500258-cast-gate.json": "cd2657f08a9d80f73a11d918568360034c2cc39fe6b5c65ec2468c56fcae63b7",
         "scenarios/conformance-guardian-behaviour-500258-hit-ratio-ap-slope.json": "7073c38d9010d91447a902b46c8bf7f1323185f2f63ceef72455c0691baf5e7a",
-        "scenarios/conformance-guardian-behaviour-500258-metric-delta-heal.json": "13b98d1251b6cbad53edf429db24632f079b16c21d29a6a0d64e20ecf73a035e",
-        "scenarios/conformance-guardian-behaviour-500258-metric-delta-kill-reset.json": "00f96a3f771f2ea766f1f218696d7deef75339969f2f21a4d18b32f14618973b",
+        "scenarios/conformance-guardian-behaviour-500258-metric-delta-heal.json": "85f75a182348a795f70f8b6d98acac1044cbb5865ea872502239adc2e8fa3cc7",
+        "scenarios/conformance-guardian-behaviour-500258-metric-delta-kill-reset.json": "db80ea33359c56716ae23829b58a3669dd78dc2259de7b344fff4e9902271335",
         "scenarios/conformance-guardian-behaviour-500259-metric-delta-haste-ally.json": "7629e55d3a54de05f26560562029e3789a5f742ef53f38c67b2da6818dc9a8c3",
         "scenarios/conformance-guardian-behaviour-500259-metric-delta-haste-self.json": "d0368602baeb090ee0198546686e5fa0f7a72af615a377f8b4826ac01424f6ca",
         "scenarios/conformance-guardian-behaviour-500259-metric-delta-no-stack.json": "7a44dee9ba9b2acd412522b982dfb86b337aa67c1feb065d0ca4dd7ea1cfffc7",

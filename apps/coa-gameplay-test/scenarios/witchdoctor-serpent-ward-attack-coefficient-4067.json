@@ -1,0 +1,88 @@
+{
+  "schema": 1,
+  "name": "Witch Doctor: Serpent Ward Attack scales with 12% of Fire spell power (#4067)",
+  "contract": "#4067: Serpent Ward Attack 573055 is the hit every Serpent Ward (50105), Call of Sseratus ward (50587) and Viper Ward fires at the owner's enemy (AscensionWitchDoctorSummons.cpp, CastSpell with the owner as original caster). Spell.dbc: Effect[0] SCHOOL_DAMAGE, EffectBasePoints 4, EffectDieSides 4, EffectRealPointsPerLevel 2.3, BaseLevel and SpellLevel 3, MaxLevel 0, SchoolMask 4 (Fire), EffectBonusMultiplier 1.0, and no tooltip number. With no coefficient row the native SpellDamageBonusDone used EffectBonusMultiplier 1.0, so each hit added 100% of the owner's Fire spell power. Owner ruling 2026-12-09: the coefficient is 0.12 of spell power, as for Voodoo Fire 500473. The fix lists 573055 in AscensionWitchDoctorCoefficients.h (sp 0.12, school 4), which zeroes its native BonusMultiplier and adds 0.12 x Fire spell power to the effect's base value through ModifySpellEffectBaseValue. Two level-60 Witch Doctors differ only by the spell_power fixture (0 and 2000). (1) spell_power school 2 (Fire) differs by exactly 2000. (2) spell_effect_value of 573055 (CalcValue with module base-value hooks) differs by 0.12 x 2000 = 240; each read rolls its own 1d4, so the difference is 240 +/- 3; the unfixed build adds nothing there (0 +/- 3). (3) spell_damage_done with its fixed 1000 base no longer carries a spell power term, so the two players read the same value; the unfixed build adds 2000 x 1.0 for the second player. (4) Real hits: the 2000 spell power player summons Serpent Ward 500960 and engages the fixture with Hex of Malice 501158; the ward AI sets the ward to the owner's level 60, so CalcValue rolls 4 + int(57 x 2.3) + 1d4 = 136..139, plus 240 = 376..379 per non-critical, unresisted hit. The window [360, 400] separates that from the unfixed 2136 and up and from a zero coefficient (136..139). The ward casts 573055 with the owner as original caster, so Spell::DoSpellHitOnUnit sends the damage log with the owner, not the ward, as caster: the hits are read from the caster's own 573055 logs (only the ward AI casts 573055), and spell_go_count with entry 50105 proves the Serpent Ward cast them. The fixture is a creature, so monster resistance can partially resist a Fire hit (a run saw 8 of 9 hits partially resisted): spell_damage_with_resist_total adds each log's resisted amount back, so the average non-critical hit before resist, divided by the spell_log_count of the same non-critical logs, must lie in [360, 400]; a partial resist only lowers a landed hit, so the largest landed non-critical hit is bounded by 400 too. The ward attacks every 2000 ms after a 2000 ms first delay, so 20 s give about nine hits; the ward then kills the fixture (minion_kill, direct damage, no 573055 log) and 2500 ms pass, so the hit count and the damage total read on later ticks come from the same finished set of logs; spell_hit_rating 10000 prevents misses, and the count assertion requires three non-critical hits (critical hits are filtered, not forced; at most two of about nine hits are expected to crit).",
+  "timeout_ms": 120000,
+  "players": [
+    {"id": "plain", "race": 1, "class": 13, "level": 60, "spell_hit_rating": 10000},
+    {"id": "caster", "race": 1, "class": 13, "level": 60, "spell_hit_rating": 10000, "spell_power": 2000}
+  ],
+  "creatures": [
+    {"id": "enemy0", "owner": "caster", "entry": 36, "level": 60, "distance": 4, "health": 4000000, "stationary": true}
+  ],
+  "steps": [
+    {"action": "wait", "label": "Let level scaling settle", "ms": 3000},
+    {
+      "action": "snapshot", "actor": "plain", "metric": "spell_power", "school": 2, "save_as": "plain_fire_power"
+    },
+    {
+      "action": "assert", "label": "The fixture adds exactly 2000 Fire spell power to the second player",
+      "actor": "caster", "metric": "spell_power", "school": 2, "relative_to": "plain_fire_power", "equals": 2000
+    },
+    {
+      "action": "snapshot", "actor": "plain", "metric": "spell_effect_value", "spell": 573055,
+      "save_as": "plain_attack_value"
+    },
+    {
+      "action": "assert", "label": "2000 Fire spell power adds 0.12 x 2000 = 240 to Serpent Ward Attack (1d4 each side)",
+      "actor": "caster", "metric": "spell_effect_value", "spell": 573055, "relative_to": "plain_attack_value",
+      "min": 236, "max": 244
+    },
+    {
+      "action": "snapshot", "actor": "plain", "metric": "spell_damage_done", "spell": 573055, "target": "enemy0",
+      "save_as": "plain_attack_done"
+    },
+    {
+      "action": "assert", "label": "The native damage bonus no longer adds 100% spell power to Serpent Ward Attack",
+      "actor": "caster", "metric": "spell_damage_done", "spell": 573055, "target": "enemy0",
+      "relative_to": "plain_attack_done", "min": -1, "max": 1
+    },
+    {"action": "learn", "actor": "caster", "spell": 501158},
+    {"action": "learn", "actor": "caster", "spell": 500960},
+    {
+      "action": "cast", "actor": "caster", "label": "Hex of Malice puts the caster in combat with the fixture",
+      "spell": 501158, "target": "enemy0"
+    },
+    {
+      "action": "assert", "label": "The caster is in combat, so the ward picks the fixture", "actor": "caster",
+      "metric": "combat", "equals": 1, "within_ms": 3000
+    },
+    {"action": "cast", "actor": "caster", "label": "Summon the Serpent Ward", "spell": 500960},
+    {
+      "action": "assert", "label": "The Serpent Ward is out", "actor": "caster",
+      "metric": "owned_creature_count", "entry": 50105, "equals": 1, "within_ms": 2000
+    },
+    {
+      "action": "snapshot", "actor": "caster", "metric": "spell_go_count", "spell": 573055, "entry": 50105,
+      "save_as": "ward_attacks_before"
+    },
+    {"action": "wait", "label": "About nine ward attacks", "ms": 20000},
+    {
+      "action": "assert", "label": "The Serpent Ward itself cast Serpent Ward Attack", "actor": "caster",
+      "metric": "spell_go_count", "spell": 573055, "entry": 50105, "relative_to": "ward_attacks_before", "min": 3
+    },
+    {
+      "action": "minion_kill", "label": "The Serpent Ward kills the fixture, so no hit lands between the reads",
+      "actor": "caster", "minion": 50105, "target": "enemy0"
+    },
+    {"action": "wait", "label": "Let a ward attack already in flight resolve", "ms": 2500},
+    {
+      "action": "snapshot", "actor": "caster", "metric": "spell_log_count", "spell": 573055, "target": "enemy0",
+      "critical": false, "save_as": "ward_plain_hits"
+    },
+    {
+      "action": "assert", "label": "The ward landed at least three non-critical hits", "actor": "caster",
+      "metric": "spell_log_count", "spell": 573055, "target": "enemy0", "critical": false, "min": 3
+    },
+    {
+      "action": "assert", "label": "Average non-critical hit before resist: 136..139 base plus 240 from 0.12 x 2000",
+      "actor": "caster", "metric": "spell_damage_with_resist_total", "spell": 573055, "target": "enemy0",
+      "critical": false, "ratio_to": "ward_plain_hits", "min": 360, "max": 400
+    },
+    {
+      "action": "assert", "label": "Largest landed non-critical hit stays within 136..139 base plus 240",
+      "actor": "caster", "metric": "spell_damage_max", "spell": 573055, "target": "enemy0", "critical": false,
+      "min": 1, "max": 400
+    }
+  ]
+}

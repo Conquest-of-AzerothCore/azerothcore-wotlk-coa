@@ -5,7 +5,7 @@
     "all": {
       "arguments": [],
       "files": {
-        "manifest.json": "6fcbd9638c09973db467e2f872d703a989962bce94d27792014819237f75f673",
+        "manifest.json": "ae7e5b9edf167313292680e9f7c932060ae1674cf133534692d3dc796907593e",
         "scenarios/conformance-stormbringer-behaviour-300593-metric-delta-ds-cap.json": "9599ab560d22de974da269e71ace3680f116440f9bb44dffe4bf0b4d96063832",
         "scenarios/conformance-stormbringer-behaviour-300593-metric-delta-ds-crit-removes.json": "19a4b3c28371aa1aa659083d0e58fe26d8f33f7b22eed9c2f6e648811ea488df",
         "scenarios/conformance-stormbringer-behaviour-300593-metric-delta-ds-stack.json": "d10f62f861e1c1ce30561256f981ad752d61b577da3c31645156f9fde7132576",
@@ -142,8 +142,8 @@
         "scenarios/conformance-stormbringer-behaviour-501420-metric-delta-static-loss.json": "efbdd0735ac45ec841e9bf530a84ba50a7ee1aafd590d23ec7eb533145a0524a",
         "scenarios/conformance-stormbringer-behaviour-501428-cast-gate-health-gate.json": "018ddcfb0458deae81bc8fb9f1a2d90500d9192403f848a60e351c5b7ecc46f6",
         "scenarios/conformance-stormbringer-behaviour-501428-hit-ratio-sp-slope.json": "4ffa2fb177f6d230750777c70921d7227d3a17e8f63e6a6471135c68d8daf072",
-        "scenarios/conformance-stormbringer-behaviour-501428-metric-delta-damage-sp.json": "801db8ef0de995a748a5f400a36e8da9d96d68bd252d2c60e29796be2d719133",
-        "scenarios/conformance-stormbringer-behaviour-501428-metric-delta-static-gain.json": "6633d8b943589976dbadca1957170a30f12974d3930b52c6a3db1634e41cc677",
+        "scenarios/conformance-stormbringer-behaviour-501428-metric-delta-damage-sp.json": "aee70614191e9f3e8da2ec16591bb2066bdba95897a3a2c0911e5b111a987fbc",
+        "scenarios/conformance-stormbringer-behaviour-501428-metric-delta-static-gain.json": "76f1bea9c71cbd1a6141ba6100de7d1910fc2273ab4cf5c820c56731936e2716",
         "scenarios/conformance-stormbringer-behaviour-501446-metric-delta-absorbed-int-stat.json": "c83714916fe947d1f471269b72be5c68dab10757cfd36f6adb9be5a2a998e1f4",
         "scenarios/conformance-stormbringer-behaviour-501446-metric-delta-absorbed-int.json": "02c0448b1d4a3c0898b51375a3039e382e6f333c863222f98b80ceec3ef3116c",
         "scenarios/conformance-stormbringer-behaviour-501446-metric-delta-absorbed.json": "ec1a11401e197af32b1a5bd9fd98417666653e0133092d027931bf12f5e0dd50",
@@ -1041,7 +1041,7 @@
         "scenarios/conformance-stormbringer-behaviour-706297-metric-delta-refund-noncrit.json": "515c26ce540249e879f87c2c75254a878180a3aba85784c4b4b38a63291b3be3",
         "scenarios/conformance-stormbringer-behaviour-706434-metric-delta-no-flow-area.json": "f1e84bafc6d5193b8bde6a41dc66a375f4ba3e137fe7575b4d50c1e97e2ef099",
         "scenarios/conformance-stormbringer-behaviour-706434-metric-delta-no-flow-dummy.json": "c5a8330877f1798c1069d2dbdabe2a6d2287585bd80502ff33bca73a032dbb7f",
-        "scenarios/conformance-stormbringer-behaviour-706434-metric-delta-one-sphere-pressed.json": "c75f003a778476e601f9d221b3b53168ff08ad9d26be1eefc22a752e8cb95be3",
+        "scenarios/conformance-stormbringer-behaviour-706434-metric-delta-one-sphere-pressed.json": "3a32d4331b91711210fa1dc518b2fece8e80790edecb65d144385d5fbafd9025",
         "scenarios/conformance-stormbringer-behaviour-706434-metric-delta-redirect-area.json": "005f9343a6cf085268c83a5527616d4edff0a5d224957ff7896da091ef2c6a01",
         "scenarios/conformance-stormbringer-behaviour-706434-metric-delta-redirect-dummy.json": "e5dbf3d65ed8e3334f484ee511c831de0bd2b46c1e4dcf871b6aaeebee51db35",
         "scenarios/conformance-stormbringer-behaviour-706434-metric-delta-sphere-hit-sp0.json": "00ef10f3ebf53a886bd82ef6d8eb60dc80812d44940c3aaae9acaee21a601e64",

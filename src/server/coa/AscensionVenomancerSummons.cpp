@@ -229,7 +229,8 @@ struct npc_ascension_venomancer_summon : public ScriptedAI
                 timers.ScheduleEvent(Pulse,200ms);
                 return;
             }
-            if (target && target->IsAlive() && player->IsValidAttackTarget(target))
+            if (target && target->IsAlive() && player->IsValidAttackTarget(target) &&
+                (me->GetEntry() != FungarianEntry || me->CanSeeOrDetect(target)))
             {
                 AttackStart(target);
                 if (me->GetEntry() == FungarianEntry && me->IsWithinMeleeRange(target))

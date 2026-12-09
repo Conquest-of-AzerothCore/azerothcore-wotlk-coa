@@ -253,6 +253,7 @@ constexpr char ACTIVE_SPEC_SETTING[] = "core.wildcard.spec";
 constexpr char ACTION_BARS_SETTING[] = "core.wildcard.bars";
 constexpr char TRAINED_RANKS_SETTING[] = "core.wildcard.trainedranks";
 constexpr char REPURCHASE_SETTING[] = "core.wildcard.repurchase";
+constexpr char BLOCKED_SETTING[] = "core.wildcard.blocked";
 constexpr std::array<uint32, 2> FORTUNE_CASES = { 1278048, 1278049 };
 constexpr std::array<uint32, 8> PRESTIGE_DELETED_ITEMS = { 1278048, 1278049, 98453, 98454, 98465, 98466, 1478051,
     1478052 };
@@ -308,6 +309,7 @@ enum SkillCardDwordField : uint32
 constexpr uint32 DRAFT_ONLY = 0x1000000;
 
 Tables Loaded;
+std::atomic<std::uint32_t> BadLuckWindow{ 75 };
 std::mutex SynergyLock;
 SynergySettings Synergy;
 
@@ -946,6 +948,49 @@ bool QueueRequest(WorldSession* session, WorldPacket const& packet)
 std::string SpecSource(Player const* player, char const* source)
 {
     return SpecSettingSource(source, ActiveSpec(player));
+}
+
+RollHistory LoadHistory(Player const* player)
+{
+    RollHistory history;
+    PlayerSettingVector const* stored = player->FindPlayerSettings(SpecSource(player, BLOCKED_SETTING));
+    if (!stored || stored->empty())
+        return history;
+    history.Rolls = (*stored)[0].value;
+    for (std::size_t index = 1; index + 1 < stored->size(); index += 2)
+        if ((*stored)[index].value)
+            history.Blocked.push_back({ (*stored)[index].value, (*stored)[index + 1].value });
+    return history;
+}
+
+void SaveHistory(Player* player, RollHistory const& history)
+{
+    std::string const source = SpecSource(player, BLOCKED_SETTING);
+    PlayerSettingVector const* stored = player->FindPlayerSettings(source);
+    std::size_t const before = stored ? stored->size() : 0;
+    player->UpdatePlayerSetting(source, 0, history.Rolls);
+    std::size_t index = 1;
+    for (BlockedEntry const& blocked : history.Blocked)
+    {
+        player->UpdatePlayerSetting(source, uint32(index++), blocked.EntryId);
+        player->UpdatePlayerSetting(source, uint32(index++), blocked.Roll);
+    }
+    for (; index < before; ++index)
+        player->UpdatePlayerSetting(source, uint32(index), 0);
+}
+
+SpellFilter WithoutBlocked(RollHistory const& history, SpellFilter const& available,
+    std::vector<Slot> const& carded = {})
+{
+    std::uint32_t const window = BadLuckWindow;
+    std::unordered_set<std::uint32_t> blockedSpells;
+    for (BlockedEntry const& blocked : history.Blocked)
+        if (history.IsBlocked(blocked.EntryId, window) && std::none_of(carded.begin(), carded.end(),
+                [&blocked](Slot const& card) { return card.EntryId == blocked.EntryId; }))
+            if (uint32 const spellId = FirstSpellOf(blocked.EntryId))
+                blockedSpells.insert(spellId);
+    return [blockedSpells, available](std::uint32_t spellId)
+        { return !blockedSpells.contains(spellId) && available(spellId); };
 }
 
 void Save(Player* player, std::vector<Slot> const& slots)
@@ -1695,9 +1740,21 @@ char const* RapidRollAbilities(Player* player, Request const& request)
     Scrolls scrolls = ScrollCounts(player);
     SynergySettings const synergy = CurrentSynergy();
     RollTrace trace;
-    RapidRoll const rapid = AscensionWildcard::RollRapidly(Loaded, slots, level,
-        FirstSetting(player, SpecSource(player, UNLEARNED_SETTING)), request.Rapid, scrolls, RandomBelowBound,
-        [player](uint32 spellId) { return CanTake(player, spellId); }, synergy, &trace);
+    RollHistory history = LoadHistory(player);
+    SpellFilter const canTake = [player](uint32 spellId) { return CanTake(player, spellId); };
+    uint32 const unlearned = FirstSetting(player, SpecSource(player, UNLEARNED_SETTING));
+    std::uint32_t const window = BadLuckWindow;
+    std::unordered_map<std::uint32_t, std::uint32_t> blockedAt;
+    for (BlockedEntry const& blocked : history.Blocked)
+        if (uint32 const spellId = FirstSpellOf(blocked.EntryId))
+            blockedAt[spellId] = blocked.Roll;
+    RollBlock const isBlocked = [&history, window, blockedAt](std::uint32_t spellId, std::uint32_t roll)
+    {
+        auto const blocked = blockedAt.find(spellId);
+        return window && blocked != blockedAt.end() && history.Rolls + roll - blocked->second < window;
+    };
+    RapidRoll rapid = AscensionWildcard::RollRapidly(Loaded, slots, level, unlearned, request.Rapid, scrolls,
+        RandomBelowBound, canTake, synergy, &trace, isBlocked);
     if (!rapid.Rolled)
         return "ROLL_ABILITIES_NO_ROLL";
     std::string const reason =
@@ -1716,6 +1773,10 @@ char const* RapidRollAbilities(Player* player, Request const& request)
         AddRerolls(player, talent, uint32(rapid.Spent.size()));
     if (rapid.LastSkipped)
         player->UpdatePlayerSetting(SpecSource(player, UNLEARNED_SETTING), 0, rapid.LastSkipped);
+    for (std::size_t roll = 0; roll < rapid.Skipped.size(); ++roll)
+        history.Block(rapid.Skipped[roll], window, history.Rolls + uint32(roll) + 1);
+    history.Count(uint32(rapid.Skipped.size()) + 1, window);
+    SaveHistory(player, history);
     Place(slots, *rapid.Rolled);
     RevealLearnedEntry(player, *rapid.Rolled, rapid.StopCode);
     Save(player, slots);
@@ -1737,11 +1798,18 @@ char const* RollAbilities(Player* player, Request const& request)
     RollCardSlots cards = RollCards(player);
     SynergySettings const synergy = CurrentSynergy();
     RollTrace trace;
-    std::optional<Slot> const rolled = RollLevelEntry(Loaded, slots, player->GetLevel(),
-        FirstSetting(player, SpecSource(player, UNLEARNED_SETTING)),
-        [](uint32 bound) { return urand(0, bound - 1); },
-        [player](uint32 spellId) { return CanTake(player, spellId); },
-        CardedEntries(Loaded, cards, player->GetLevel()), synergy, &trace);
+    RollHistory history = LoadHistory(player);
+    SpellFilter const canTake = [player](uint32 spellId) { return CanTake(player, spellId); };
+    std::vector<Slot> const carded = CardedEntries(Loaded, cards, player->GetLevel());
+    auto const roll = [&](SpellFilter const& available)
+    {
+        return RollLevelEntry(Loaded, slots, player->GetLevel(),
+            FirstSetting(player, SpecSource(player, UNLEARNED_SETTING)),
+            [](uint32 bound) { return urand(0, bound - 1); }, available, carded, synergy, &trace);
+    };
+    std::optional<Slot> rolled = roll(WithoutBlocked(history, canTake, carded));
+    if (!rolled)
+        rolled = roll(canTake);
     if (!rolled)
     {
         SendKnownEntries(player, slots);
@@ -1750,6 +1818,8 @@ char const* RollAbilities(Player* player, Request const& request)
     std::string const reason = synergy.LogRolls ? ": " + DescribeRoll(trace, rolled->EntryId, slots, synergy) : "";
 
     bool const wasStarting = InStartingPhase(slots);
+    history.Count(1, BadLuckWindow);
+    SaveHistory(player, history);
     Place(slots, *rolled);
     if (wasStarting && !InStartingPhase(slots))
         ClearStarterSkillCards(player);
@@ -1796,6 +1866,9 @@ char const* UnlearnWithScroll(Player* player, uint32 entryId)
     bool const talent = slot->Talent;
     *slot = {};
     player->UpdatePlayerSetting(SpecSource(player, UNLEARNED_SETTING), 0, entryId);
+    RollHistory history = LoadHistory(player);
+    history.Block(entryId, BadLuckWindow);
+    SaveHistory(player, history);
     Save(player, slots);
     sScriptMgr->OnPlayerCoAProgress(player, CoAProgressEvent::WildcardScrollUnlearned, talent ? 1 : 0);
     if (std::size_t(std::count_if(slots.begin(), slots.end(),
@@ -2114,6 +2187,74 @@ void GrantEntrySpells(Player* player)
                     player->learnSpell(spell);
 }
 
+std::vector<uint8> ButtonsHolding(Player* player, uint32 spellId)
+{
+    std::vector<uint8> buttons;
+    for (uint8 button = 0; button < MAX_ACTION_BUTTONS; ++button)
+        if (ActionButton const* action = player->GetActionButton(button);
+            action && action->GetType() == ACTION_BUTTON_SPELL && action->GetAction() == spellId)
+            buttons.push_back(button);
+    return buttons;
+}
+
+void PlaceOnButtons(Player* player, std::vector<uint8> const& buttons, uint32 spellId)
+{
+    for (uint8 button : buttons)
+        player->addActionButton(button, spellId, ACTION_BUTTON_SPELL);
+    if (!buttons.empty())
+        player->SendActionButtons(1);
+}
+
+void RemapStoredActionBars(Player* player, uint32 spec, uint32 from, uint32 to)
+{
+    std::string const source = SpecSettingSource(ACTION_BARS_SETTING, spec);
+    PlayerSettingVector const* stored = player->FindPlayerSettings(source);
+    if (!stored)
+        return;
+    for (std::size_t button = 0; button < stored->size(); ++button)
+    {
+        uint32 const packed = (*stored)[button].value;
+        if (packed && ACTION_BUTTON_TYPE(packed) == ACTION_BUTTON_SPELL && ACTION_BUTTON_ACTION(packed) == from)
+            player->UpdatePlayerSetting(source, uint32(button), (packed & 0xFF000000) | to);
+    }
+}
+
+void RaiseTalentsToFullRank(Player* player)
+{
+    if (!IsWildcardHero(player))
+        return;
+    uint32 const active = ActiveSpec(player);
+    for (uint32 spec = 0; spec < SPECIALIZATION_COUNT; ++spec)
+    {
+        std::vector<Slot> const slots = Slots(player, spec);
+        for (std::size_t index = 0; index < slots.size(); ++index)
+        {
+            Slot slot = slots[index];
+            std::vector<std::uint32_t> const spells = RankSpellsOf(slot.EntryId);
+            if (!slot.EntryId || !slot.Talent || spells.empty() || slot.Rank >= spells.size())
+                continue;
+            uint32 const held = slot.Rank && slot.Rank <= spells.size() ? spells[slot.Rank - 1] : 0;
+            if (spec == active)
+            {
+                std::vector<uint8> buttons;
+                if (held)
+                {
+                    buttons = ButtonsHolding(player, held);
+                    player->removeSpell(held, SPEC_MASK_ALL, false);
+                }
+                player->learnSpell(spells.back());
+                PlaceOnButtons(player, buttons, spells.back());
+            }
+            else if (held)
+                RemapStoredActionBars(player, spec, held, spells.back());
+            LOG_INFO("coa", "Wildcard talent {} of {} raised from rank {} to {} (specialization {})", slot.EntryId,
+                player->GetName(), slot.Rank, spells.size(), spec + 1);
+            slot.Rank = uint32(spells.size());
+            player->UpdatePlayerSetting(SpecSettingSource(SLOTS_SETTING, spec), uint32(index), Encode(slot));
+        }
+    }
+}
+
 void GiveStartingKit(Player* player)
 {
     if (!IsWildcardHero(player) || !player->HasAtLoginFlag(AT_LOGIN_FIRST))
@@ -2386,6 +2527,7 @@ public:
     {
         GiveStartingKit(player);
         GrantEntrySpells(player);
+        RaiseTalentsToFullRank(player);
         GiveDiceOfDestiny(player);
         LearnFirstSpecialization(player);
         GiveSpecializationCache(player);
@@ -2657,6 +2799,7 @@ public:
     {
         LoadSynergySettings();
         FreeScrolls = sConfigMgr->GetOption<bool>("Wildcard.FreeScrolls", false);
+        BadLuckWindow = sConfigMgr->GetOption<uint32>("Wildcard.BadLuckProtection.Rolls", 75);
     }
 
     void OnStartup() override
@@ -2873,7 +3016,7 @@ std::optional<Slot> RollLevelEntry(Tables const& tables, std::vector<Slot> const
         {
             if (trace)
                 *trace = { RollSource::Card };
-            return Slot{ card.EntryId, false, card.Rank, talent };
+            return Slot{ card.EntryId, false, FullRank(*entry, card.Rank), talent };
         }
     }
 
@@ -2920,8 +3063,7 @@ std::optional<Slot> RollLevelEntry(Tables const& tables, std::vector<Slot> const
         *trace = { synergyRoll ? RollSource::Synergy : RollSource::Random, weights[index], total,
             std::uint32_t(candidates.size()),
             std::uint32_t(std::count_if(weights.begin(), weights.end(), [](std::uint32_t weight) { return weight; })) };
-    std::uint32_t const rank = talent ? random(std::uint32_t(picked->RankSpells.size())) + 1 : 1;
-    return Slot{ picked->EntryId, false, rank, talent };
+    return Slot{ picked->EntryId, false, FullRank(*picked, 1), talent };
 }
 
 std::uint32_t RapidRollLimit(std::uint32_t rerolled, bool ability)
@@ -2935,7 +3077,7 @@ std::uint32_t RapidRollLimit(std::uint32_t rerolled, bool ability)
 
 RapidRoll RollRapidly(Tables const& tables, std::vector<Slot> const& slots, std::uint32_t level,
     std::uint32_t excludedEntry, RapidRequest const& request, Scrolls scrolls, RandomBelow const& random,
-    SpellFilter const& available, SynergySettings const& synergy, RollTrace* trace)
+    SpellFilter const& available, SynergySettings const& synergy, RollTrace* trace, RollBlock const& blocked)
 {
     std::unordered_set<std::uint32_t> const desiredIds(request.DesiredIds.begin(), request.DesiredIds.end());
     std::unordered_set<std::uint32_t> const desiredTags(request.DesiredTags.begin(), request.DesiredTags.end());
@@ -2954,13 +3096,25 @@ RapidRoll RollRapidly(Tables const& tables, std::vector<Slot> const& slots, std:
     RapidRoll rapid;
     std::unordered_set<std::uint32_t> skipped;
     SpellFilter const fresh = [&](std::uint32_t spellId) { return !skipped.contains(spellId) && available(spellId); };
-    rapid.Rolled = RollLevelEntry(tables, slots, level, excludedEntry, random, fresh, {}, synergy, trace);
+    auto const rollAt = [&](std::uint32_t roll)
+    {
+        if (blocked)
+        {
+            SpellFilter const unblocked = [&](std::uint32_t spellId) { return !blocked(spellId, roll) && fresh(spellId); };
+            if (std::optional<Slot> slot = RollLevelEntry(tables, slots, level, excludedEntry, random, unblocked, {},
+                    synergy, trace))
+                return slot;
+        }
+        return RollLevelEntry(tables, slots, level, excludedEntry, random, fresh, {}, synergy, trace);
+    };
+    rapid.Rolled = rollAt(0);
     for (std::uint32_t roll = 1; rapid.Rolled; ++roll)
     {
         auto const entry = std::find_if(tables.Entries.begin(), tables.Entries.end(),
             [&rapid](Entry const& candidate) { return candidate.EntryId == rapid.Rolled->EntryId; });
         if (desired(*entry))
         {
+            rapid.Rolled->Locked = true;
             rapid.StopCode = "STOP_RAPID_ROLLING_DESIRED_ENTRY_LEARNED";
             return rapid;
         }
@@ -2968,10 +3122,10 @@ RapidRoll RollRapidly(Tables const& tables, std::vector<Slot> const& slots, std:
         if (roll >= request.Count || !scroll)
             return rapid;
         skipped.insert(entry->RankSpells.front());
-        std::optional<Slot> const next = RollLevelEntry(tables, slots, level, excludedEntry, random, fresh, {},
-            synergy, trace);
+        std::optional<Slot> const next = rollAt(roll);
         if (!next)
             return rapid;
+        rapid.Skipped.push_back(entry->EntryId);
         --scrolls[*scroll];
         rapid.Spent.push_back(*scroll);
         rapid.LastSkipped = entry->EntryId;
@@ -3577,7 +3731,7 @@ std::uint32_t PrestigeSpecialization(Player* player)
             player->DestroyItemCount(item, held, true);
 
     for (char const* source : { SLOTS_SETTING, PRIMARY_STAT_SETTING, UNLEARNED_SETTING, STARTER_CARDS_SETTING,
-             ROLL_CARDS_SETTING })
+             ROLL_CARDS_SETTING, BLOCKED_SETTING })
         ClearSetting(player, SpecSettingSource(source, spec));
     player->UpdatePlayerSetting(SpecSettingSource(CLAIMED_REWARDS_SETTING, spec), LEVELING_CLAIMS, 0);
 

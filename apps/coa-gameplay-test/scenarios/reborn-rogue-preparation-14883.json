@@ -1,0 +1,140 @@
+{
+ "schema": 1,
+ "name": "Warcraft Reborn Preparation resets rogue cooldowns (#14883)",
+ "contract": "Reborn Preparation 1114185 (twin of 14185) finishes the cooldowns of Evasion, Sprint and Cold Blood like stock Preparation (spell_rog_preparation).",
+ "timeout_ms": 60000,
+ "players": [
+  {
+   "id": "r",
+   "race": 1,
+   "class": 4,
+   "level": 60
+  }
+ ],
+ "steps": [
+  {
+   "action": "wait",
+   "ms": 4000
+  },
+  {
+   "action": "learn",
+   "actor": "r",
+   "spell": 1105277
+  },
+  {
+   "action": "learn",
+   "actor": "r",
+   "spell": 1102983
+  },
+  {
+   "action": "learn",
+   "actor": "r",
+   "spell": 1114177
+  },
+  {
+   "action": "learn",
+   "actor": "r",
+   "spell": 1114185
+  },
+  {
+   "action": "learn",
+   "actor": "r",
+   "spell": 14185
+  },
+  {
+   "action": "cast_no_target",
+   "label": "use Evasion",
+   "actor": "r",
+   "spell": 1105277
+  },
+  {
+   "action": "wait",
+   "ms": 1600
+  },
+  {
+   "action": "cast_no_target",
+   "label": "use Sprint",
+   "actor": "r",
+   "spell": 1102983
+  },
+  {
+   "action": "wait",
+   "ms": 1600
+  },
+  {
+   "action": "cast_no_target",
+   "label": "use Cold Blood",
+   "actor": "r",
+   "spell": 1114177
+  },
+  {
+   "action": "wait",
+   "ms": 1600
+  },
+  {
+   "action": "assert",
+   "label": "CONTROL: Evasion is on cooldown",
+   "actor": "r",
+   "metric": "cooldown_ms",
+   "spell": 1105277,
+   "min": 10000
+  },
+  {
+   "action": "assert",
+   "label": "CONTROL: Sprint is on cooldown",
+   "actor": "r",
+   "metric": "cooldown_ms",
+   "spell": 1102983,
+   "min": 10000
+  },
+  {
+   "action": "assert",
+   "label": "CONTROL: Cold Blood is on cooldown",
+   "actor": "r",
+   "metric": "cooldown_ms",
+   "spell": 1114177,
+   "min": 10000
+  },
+  {
+   "action": "cast_no_target",
+   "label": "Reborn Preparation 1114185",
+   "actor": "r",
+   "spell": 1114185
+  },
+  {
+   "action": "assert",
+   "label": "Reborn Preparation reset Evasion",
+   "actor": "r",
+   "metric": "cooldown_ms",
+   "spell": 1105277,
+   "equals": 0,
+   "within_ms": 2000
+  },
+  {
+   "action": "assert",
+   "label": "Reborn Preparation reset Sprint",
+   "actor": "r",
+   "metric": "cooldown_ms",
+   "spell": 1102983,
+   "equals": 0,
+   "within_ms": 2000
+  },
+  {
+   "action": "assert",
+   "label": "Reborn Preparation reset Cold Blood",
+   "actor": "r",
+   "metric": "cooldown_ms",
+   "spell": 1114177,
+   "equals": 0,
+   "within_ms": 2000
+  },
+  {
+   "action": "assert",
+   "label": "CONTROL: Reborn Preparation went on its own cooldown",
+   "actor": "r",
+   "metric": "cooldown_ms",
+   "spell": 1114185,
+   "min": 10000
+  }
+ ]
+}

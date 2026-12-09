@@ -365,6 +365,7 @@
     "src/server/coa/CoADungeonLoot.cpp",
     "src/server/coa/CoADungeonNormal.cpp",
     "src/server/coa/CoADungeonNormal.h",
+    "src/server/coa/CoADungeonPetHealth.cpp",
     "src/server/coa/CoADungeonSpellDamage.cpp",
     "src/server/coa/CoADungeonSpellDamage.h",
     "src/server/coa/CoADungeonSpoils.cpp",

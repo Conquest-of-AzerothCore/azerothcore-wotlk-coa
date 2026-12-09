@@ -1,0 +1,168 @@
+{
+  "schema": 1,
+  "name": "Blackfathom Deeps: Voidwalker Minions have 35 % of their Shadowmage's health",
+  "contract": [
+    "The Voidwalker Minions (8996) of the Twilight Shadowmages (4813) had no coa_dungeon_health row and kept",
+    "their template health. The Shadowmages summon them out of combat with Summon Voidwalker (12746), which makes",
+    "them pets, and the creature health override skips pets, so the pre-pulled Minions stayed at 345 even with a",
+    "row. Creature-owned pets in a vanilla dungeon on Heroic or Mythic now take their coa_dungeon_health row:",
+    "35 % of the Shadowmage's Mythic health, 15398, and Heroic keeps the Mythic/1.30 derivation (11845)."
+  ],
+  "timeout_ms": 120000,
+  "location": {
+    "map": 0,
+    "x": -8914.0,
+    "y": -133.0,
+    "z": 80.6
+  },
+  "players": [
+    {
+      "id": "heroic",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "mythic",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "dungeon_difficulty_packet",
+      "actor": "heroic",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "set_health",
+      "actor": "heroic",
+      "value": 10000000,
+      "maximum": 10000000
+    },
+    {
+      "action": "set_phase",
+      "actor": "heroic",
+      "value": 1
+    },
+    {
+      "action": "ascension_dungeon_difficulty_packet",
+      "actor": "mythic",
+      "value": 2
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "set_health",
+      "actor": "mythic",
+      "value": 10000000,
+      "maximum": 10000000
+    },
+    {
+      "action": "set_phase",
+      "actor": "mythic",
+      "value": 1
+    },
+    {
+      "action": "teleport",
+      "actor": "heroic",
+      "map": 48,
+      "x": -799.32,
+      "y": -108.703,
+      "z": -25.7868
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: heroic is in a Heroic Blackfathom Deeps",
+      "actor": "heroic",
+      "metric": "map_difficulty",
+      "equals": 1
+    },
+    {
+      "action": "summon",
+      "label": "Spawn a Twilight Shadowmage on Heroic; out of combat it summons its Voidwalker",
+      "actor": "heroic",
+      "as": "shadowmage_heroic",
+      "entry": 4813,
+      "distance": 30
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the Shadowmage's Voidwalker Minion appears on Heroic",
+      "actor": "heroic",
+      "metric": "nearby_creature_count",
+      "entry": 8996,
+      "min": 1,
+      "within_ms": 8000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the summoned Voidwalker Minion has 11845 health on Heroic",
+      "actor": "heroic",
+      "metric": "nearby_creature_max_health",
+      "entry": 8996,
+      "equals": 11845,
+      "within_ms": 5000
+    },
+    {
+      "action": "teleport",
+      "actor": "mythic",
+      "map": 48,
+      "x": -799.32,
+      "y": -108.703,
+      "z": -25.7868
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: mythic is in a Mythic Blackfathom Deeps",
+      "actor": "mythic",
+      "metric": "map_difficulty",
+      "equals": 2
+    },
+    {
+      "action": "summon",
+      "label": "Spawn a Twilight Shadowmage on Mythic; out of combat it summons its Voidwalker",
+      "actor": "mythic",
+      "as": "shadowmage_mythic",
+      "entry": 4813,
+      "distance": 30
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the Shadowmage's Voidwalker Minion appears on Mythic",
+      "actor": "mythic",
+      "metric": "nearby_creature_count",
+      "entry": 8996,
+      "min": 1,
+      "within_ms": 8000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the summoned Voidwalker Minion has 15398 health on Mythic",
+      "actor": "mythic",
+      "metric": "nearby_creature_max_health",
+      "entry": 8996,
+      "equals": 15398,
+      "within_ms": 5000
+    }
+  ]
+}
