@@ -8,10 +8,10 @@
 class Unit;
 class WorldObject;
 
-// Hostile creatures in dungeons and raids never pick a player's stationary class device (turret, beacon, ward, idol,
-// trap, standard...) as a random or threat-ordered target, as a target of a spell with a maximum target count or as a
-// chain jump (#12526). Uncapped area spells, melee and proximity aggro still reach the devices, and allies can still
-// heal or buff them.
+// Creatures that are not friendly to a player's stationary class device (turret, beacon, ward, idol, trap,
+// standard...) never pick it in dungeons and raids as a random or threat-ordered target, as a target of a spell with a
+// maximum target count or as a chain jump (#12526), unless someone rides it. Uncapped area spells, targets trimmed only
+// by a spell script, melee and proximity aggro still reach the devices, and allies can still heal or buff them.
 namespace ClassDevice
 {
     bool IsDeviceEntry(uint32 entry);

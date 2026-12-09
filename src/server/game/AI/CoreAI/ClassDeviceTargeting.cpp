@@ -129,7 +129,7 @@ bool ClassDevice::Ignores(Unit const* caster, Unit const* target)
         return false;
 
     Creature const* device = target->ToCreature();
-    if (!device || !IsDeviceEntry(device->GetEntry()) || !OwnedByPlayer(device) || !caster->IsHostileTo(device))
+    if (!device || !IsDeviceEntry(device->GetEntry()) || !OwnedByPlayer(device) || caster->IsFriendlyTo(device))
         return false;
 
     if (Vehicle* vehicle = device->GetVehicleKit(); vehicle && vehicle->IsVehicleInUse())
