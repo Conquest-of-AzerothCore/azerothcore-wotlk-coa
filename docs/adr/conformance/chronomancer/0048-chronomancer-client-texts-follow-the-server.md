@@ -26,7 +26,7 @@ words below changed (`ToolTip` NULL keeps the client's own):
   and aura.
 - T5 Null Orbs 572723 (ADR 0022): critical damage grows by a percentage equal to the spell critical chance, up to 100%.
 - T6 Infinite Shield 520457 carries the class factor `*((100+$887010ppl3)/100)` like the other heal texts; the two
-  texts of 520458 say 0.25 (they said 0.28 and 0.34).
+  texts of 520458 say 0.25 (they said 0.28 and 0.34) and carry the same factor (amended by lane D3F, see below).
 - T7 Rapid Acceleration 570149 (ADR 0034): 12% (15% x the class factor), written as a number.
 - T9 Gravity Bomb 801281: the Dark Star sentence ($s2 is 0) is removed; its class entry `darkstar_ratio` and its
   ledger row go with it.
@@ -77,6 +77,19 @@ hit only follows a wand cast. The conformance tool ranks 806201 with the class f
 Client check (lab client on a slot running this change, level 60, effective Spirit 135, RAP 25, no spell power): the
 tooltip reads 99; with Divine Spirit (effective Spirit 218) it reads 120 (63 + 54.5 + 2.5). The old text read 162
 with and without Divine Spirit (lane RL).
+
+### Amendment: Discovery buff tooltip and Infinite Shield heal (lane D3F, 2026-12-09)
+
+- Discovery 704197 is the buff the player carries (`AscensionChronomancerTalents.cpp` casts it on the player), so its
+  buff icon shows the ToolTip column, not the Description. The ToolTip was left NULL, which keeps the Spell.dbc
+  string `${$806201m1+$806201ppl1+$spa*0.212+$spi*0.25+$RAP*0.1}`: the formula the amendment above replaced in the
+  Description. The ToolTip now carries the same text as the Description, so the buff reads the server value (card
+  Q-ch-18 names the buff tooltip).
+- Infinite Shield 520458 is the heal the shield casts. Its two texts said 0.25 but left out the class factor, so they
+  showed 190 at level 60 with no spell power while the server heals 152 ((190 + 0.25 x SP) x 0.8, card Q-ch-19 T6).
+  Both texts now end with `*((100+$887010ppl3)/100)`, like the Description of 520457.
+- The ToolTip of 520457 (the ally's buff, `${($520458m1+$BH*0.25)/20} of your maximum health`) is unchanged: it is
+  outside card T6 and waits for an owner answer.
 
 ## Consequences
 
