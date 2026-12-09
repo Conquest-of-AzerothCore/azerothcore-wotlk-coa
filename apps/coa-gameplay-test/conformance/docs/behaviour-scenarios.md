@@ -1855,8 +1855,9 @@ a trial with fewer logs than strikes did not land and is left out; each arm need
   be judged.
 
 Strikes the class file uses: Light of the Naaru 41394 (1100 Holy, DmgClass 1 magic), Void Zone 92559 (1000
-Physical, DmgClass 0 none: it neither misses nor crits), Holy Nova 101350 (2000 Holy around the striker, 15 yd, an
-area strike, magic), Lacerating Slash 42395 (1735 Physical every 2 s for 18 s, a periodic strike), Night Slaughter
+Physical, DmgClass 0 none: it rolls the magic hit table, 4% miss against a target of its level, and does not crit),
+Holy Nova 101350 (2000 Holy around the striker, 15 yd, an area strike, magic), Lacerating Slash 42395 (1735 Physical
+every 2 s for 18 s, a periodic strike that rolls the same hit table), Night Slaughter
 23583 (67 Physical, DmgClass 2 melee: it can miss and crit) and Tetanus 8014 (a magic-class disease). A resist rate
 needs a magic-class strike: a melee-class spell goes to `MeleeSpellHitResult`, which reads no debuff resistance. A strike heavier than the caster's health kills it: hold `caster_health_pct` and
 `caster_max_health`.
@@ -1870,6 +1871,11 @@ needs a magic-class strike: a melee-class spell goes to `MeleeSpellHitResult`, w
 - Arm `prime_gap_ms` (ADR 1262, `resist_rate` only) starts each trial with a priming strike, waits that many ms,
   removes the strike's aura and then casts the judged strike: an arm per gap around an internal cooldown (Doomstride
   804613: 9000 and 11000 ms around the 10 s of 706818).
+- `ratio_band_points` (ADR 1678, provisional; `damage_ratio` only, a number above 0 and below 2) narrows the judged band
+  of the damage ratio to that many points of the ratio bonus, as `band_points` does for a `hit_ratio` entry
+  ([Hit-ratio band on the stated value](#hit-ratio-band-on-the-stated-value)): the default band of two points covers a
+  bonus of 0 when the stated one is about 1 point (Hands of Time 524856: -1.05% and +1.53%, both entries 0.5). A
+  `band_points` key on a `taken_hit` entry stays ignored. Absent, the scenario, the model and the judge are unchanged.
 - `striker_spell_hit: true` (ADR 1262) gives the creature striker a spell hit bonus of 100 (no natural spell miss);
   `striker_untriggered: true` casts each strike untriggered, for a script that ignores triggered casts (Felbane 525001).
   Both are creature-striker fixtures, refused with `striker_race`.
@@ -1992,7 +1998,8 @@ SPELL_EFFECT_NORMALIZED_WEAPON_DMG and no school damage effect: the hand's weapo
 normalized speed, times 0.5 for an off-hand strike (`UNIT_MOD_DAMAGE_OFFHAND` TOTAL_PCT), plus the points the value
 spell's tooltip passes (halved and truncated on the off hand), then the hit's school mask mitigation. A non-physical
 off-hand strike is unmodelled (the engine skips the factor there; the expectation is not settled).
-`value_overrides: true` (ADR 1675, provisional; with `value_spell`) reads the value spell's points with the class
+`value_overrides: true` (ADR 1675, provisional; with `value_spell`, and refused without `normalized_value` by ADR
+1678: the rolled values of any other hit read the raw base points) reads the value spell's points with the class
 file's `effect_overrides` base points (as value scenarios do), in the reference and the measured model, for a token
 whose tooltip omits a term the server applies; a `value_spell` effect with no such base point leaves the hit
 unmodelled. Discovery 704197 `disc_base`: the bonus hit 806201 rolls the main-hand staff (DmgClass 1 without

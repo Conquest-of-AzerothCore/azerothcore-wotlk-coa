@@ -85,4 +85,6 @@ An optional `clear_packets_per_reset` (an integer of at least 2, ADR 1674, provi
 `Player::RemoveCategoryCooldown` one more for every spell of the category, the reset spell included). In every case the
 packets beyond the fixture resets must be a multiple of it (else alert), and the judge counts one reset per that many
 packets. The contract and the model state it; without the key the scenario, the model and the judge are unchanged.
+The key is refused (ADR 1678, provisional) unless `reset_spell` has a Category in `Spell.dbc` and some
+`SPELL_EFFECT_ASCENSION_RESET_COOLDOWN` effect (195) of the DBC names it in its MiscValue with MiscValueB 1.
 Chronomancer: Orderly Protector 806162 (`712444` resets 806299 with MiscValueB 1, category 19: 2 packets per reset).

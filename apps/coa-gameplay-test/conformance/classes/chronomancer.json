@@ -25007,11 +25007,11 @@
       ],
       "trials": 3,
       "cast_power": 1376,
-      "observe_source": "Spell.dbc 524856 Effect[0] aura 108 SPELLMOD_ALL_EFFECTS BasePoints 24 + 1 = 25 on mask word 2 0x40000000 (Decelerate, Accelerate): -5 x 1.25 = -6.25, an integer aura amount -6 (engine rounding accepted in hands_decel_damage, G-26). Both arms cast Decelerate at the caster; treatment knows 524856: 1034 / 1045 = 0.9895 (band_points 0.5). The caster holds 100% of 20000 maximum health so the 1100 strike never kills it (author setup: the first runs died on the third trial, Creature cast failed 12).",
+      "observe_source": "Spell.dbc 524856 Effect[0] aura 108 SPELLMOD_ALL_EFFECTS BasePoints 24 + 1 = 25 on mask word 2 0x40000000 (Decelerate, Accelerate): -5 x 1.25 = -6.25, an integer aura amount -6 (engine rounding accepted in hands_decel_damage, G-26). Both arms cast Decelerate at the caster; treatment knows 524856: 1034 / 1045 = 0.9895 (ratio_band_points 0.5). The caster holds 100% of 20000 maximum health so the 1100 strike never kills it (author setup: the first runs died on the third trial, Creature cast failed 12).",
       "learn": [
         572632
       ],
-      "band_points": 0.5,
+      "ratio_band_points": 0.5,
       "caster_health_pct": 100,
       "caster_max_health": 20000
     },
@@ -25050,11 +25050,11 @@
       ],
       "trials": 3,
       "cast_power": 1376,
-      "observe_source": "75 x 1.25 = 93.75, integer aura amount 93 (G-26, hands_accel_damage): 1193 / 1175 = 1.0153 (band_points 0.5); same coefficient note as accel_taken. The caster holds 100% of 20000 maximum health so the 1100 strike never kills it (author setup: the first runs died on the third trial, Creature cast failed 12).",
+      "observe_source": "75 x 1.25 = 93.75, integer aura amount 93 (G-26, hands_accel_damage): 1193 / 1175 = 1.0153 (ratio_band_points 0.5); same coefficient note as accel_taken. The caster holds 100% of 20000 maximum health so the 1100 strike never kills it (author setup: the first runs died on the third trial, Creature cast failed 12).",
       "learn": [
         572635
       ],
-      "band_points": 0.5,
+      "ratio_band_points": 0.5,
       "caster_health_pct": 100,
       "caster_max_health": 20000
     },

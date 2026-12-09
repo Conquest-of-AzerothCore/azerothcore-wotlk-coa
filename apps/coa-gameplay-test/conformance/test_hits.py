@@ -1854,6 +1854,10 @@ class ValueOverridesTest(unittest.TestCase):
         self.assertEqual(self.judged(self.model(True).mean).status, 'ok')
         self.assertEqual(self.judged(self.model(False).mean).status, 'alert')
 
+    def test_the_flag_is_refused_outside_a_normalized_value_hit(self):
+        with self.assertRaisesRegex(ValueError, 'normalized_value hit only'):
+            self.built('disc_base', normalized_value=None)
+
     def test_the_flag_needs_a_value_spell_with_an_overridden_base_point(self):
         with self.assertRaises(ValueError):
             self.built('disc_base', value_overrides='yes')

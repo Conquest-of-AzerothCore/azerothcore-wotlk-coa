@@ -8894,6 +8894,43 @@ class TakenHitScenarioTests(unittest.TestCase):
         return found
 
     @unittest.skipUnless(DBC_DIR.is_dir(), f'client DBC set not found at {DBC_DIR}')
+    def test_ratio_band_points_narrows_the_band_of_a_damage_ratio(self):
+        chronomancer = load_class_file(22)
+        entry = next(found for found in chronomancer['behaviours'] if found.get('label_suffix') == 'hands_accel_taken')
+        plain_entry = {key: value for key, value in entry.items() if key != 'ratio_band_points'}
+        _, [narrow] = behaviour_scenario(chronomancer, entry)
+        _, [plain] = behaviour_scenario(chronomancer, plain_entry)
+        self.assertEqual(narrow.model['band_points'], 0.5)
+        self.assertNotIn('band_points', plain.model)
+
+        def status(expectation, treatment: float) -> str:
+            values = self.ratio_values(expectation.model, 1175.0, treatment)
+            return judge_behaviour(base_verdict(expectation), FakeRun(values), expectation).status
+
+        self.assertEqual(status(narrow, 1193.0), 'ok')
+        self.assertEqual(status(narrow, 1175.0), 'alert')
+        self.assertEqual(status(narrow, 1185.575), 'alert')
+        self.assertEqual(status(plain, 1185.575), 'ok')
+
+    @unittest.skipUnless(DBC_DIR.is_dir(), f'client DBC set not found at {DBC_DIR}')
+    def test_ratio_band_points_is_a_narrowing_number_of_a_damage_ratio_only(self):
+        chronomancer = load_class_file(22)
+        entry = next(found for found in chronomancer['behaviours'] if found.get('label_suffix') == 'hands_decel_taken')
+        for points in (0, -1, 2, 2.5, True, '0.5'):
+            with self.subTest(points=points), self.assertRaisesRegex(ValueError, 'ratio_band_points'):
+                behaviour_scenario(chronomancer, {**entry, 'ratio_band_points': points})
+        with self.assertRaisesRegex(ValueError, 'damage_ratio judge only'):
+            behaviour_scenario(CLASS_FILE, {**route_entry(705295, 'absorb'), 'ratio_band_points': 0.5})
+
+    @unittest.skipUnless(DBC_DIR.is_dir(), f'client DBC set not found at {DBC_DIR}')
+    def test_band_points_stays_ignored_on_a_taken_hit_entry(self):
+        chronomancer = load_class_file(22)
+        entry = next(found for found in chronomancer['behaviours'] if found.get('label_suffix') == 'hands_decel_taken')
+        plain_entry = {key: value for key, value in entry.items() if key != 'ratio_band_points'}
+        _, [expectation] = behaviour_scenario(chronomancer, {**plain_entry, 'band_points': 0.5})
+        self.assertNotIn('band_points', expectation.model)
+
+    @unittest.skipUnless(DBC_DIR.is_dir(), f'client DBC set not found at {DBC_DIR}')
     def test_a_player_striker_is_hostile_flagged_and_strikes_beside_the_caster(self):
         scenario, expectations = behaviour_scenario(CLASS_FILE, route_entry(801461, 'players'))
         steps = run.validate(scenario, run.SIMULATED_CLOCK)['steps']

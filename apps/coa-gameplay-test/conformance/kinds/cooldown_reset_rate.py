@@ -1,5 +1,6 @@
 from dataclasses import dataclass, replace
 from pathlib import Path
+from weakref import WeakKeyDictionary
 
 from behaviours import BEHAVIOUR_METRIC_DELTA, behaviour_entry, prose_rule, waited_ms
 from compare import Run, Verdict, banded_rate, missing_measurement, rate_judgement
@@ -15,6 +16,9 @@ CLEAR_COOLDOWN_OPCODE = 0x1DE
 MAXIMUM_STEPS = 10000
 MAX_DUMMY_DISTANCE_YD = 100
 STATUS_ORDER = ('alert', 'unmeasured', 'insufficient_trials', 'measured', 'ok')
+SPELL_EFFECT_ASCENSION_RESET_COOLDOWN = 195
+EFFECT_SLOTS = 3
+RESET_EFFECTS: 'WeakKeyDictionary' = WeakKeyDictionary()
 
 
 @dataclass(frozen=True)
@@ -112,6 +116,32 @@ def clear_packets_per_reset_of(spell: int, entry: dict) -> int:
     if type(raw) is not int or raw < 2:
         raise ValueError(f'{spell} {KIND} clear_packets_per_reset is an integer of at least 2, not {raw!r}')
     return raw
+
+
+def reset_effects(records: Records) -> dict[int, list[tuple[int, int]]]:
+    found = RESET_EFFECTS.get(records.dbc)
+    if found is None:
+        found = {}
+        for spell in records.dbc.load('Spell')[2]:
+            for effect in range(EFFECT_SLOTS):
+                if records.field('Spell', spell, f'Effect[{effect}]') == SPELL_EFFECT_ASCENSION_RESET_COOLDOWN:
+                    cleared = int(records.field('Spell', spell, f'EffectMiscValue[{effect}]'))
+                    found.setdefault(cleared, []).append(
+                        (spell, int(records.field('Spell', spell, f'EffectMiscValueB[{effect}]'))))
+        RESET_EFFECTS[records.dbc] = found
+    return found
+
+
+def clear_packets_check(records: Records, spec: 'CooldownResetRateSpec'):
+    if spec.clear_packets_per_reset < 2:
+        return
+    category = int(records.field('Spell', spec.reset_spell, 'Category'))
+    if not category:
+        raise ValueError(f'{spec.spell} {KIND} clear_packets_per_reset counts the packets of the category clear, but '
+                         f'{spec.reset_spell} has no Category in Spell.dbc')
+    if not any(clears_category for _, clears_category in reset_effects(records).get(spec.reset_spell, ())):
+        raise ValueError(f'{spec.spell} {KIND} clear_packets_per_reset needs a SPELL_EFFECT_ASCENSION_RESET_COOLDOWN '
+                         f'effect of {spec.reset_spell} with MiscValueB 1 (also clear the category) in Spell.dbc')
 
 
 def minimum_trials(chance_pct: float, residual: dict | None) -> int:
@@ -221,6 +251,7 @@ def reset_mark(spec: CooldownResetRateSpec, mark: str) -> str:
 def cooldown_reset_rate_scenario(class_file: dict, spec: CooldownResetRateSpec) -> tuple[dict, list[Expectation]]:
     records = Records(dataset(Path(class_file.get('dbc_dir', DBC_DIR))))
     entry = behaviour_entry(records, spec.spell, spec.name, KIND, spec.quote, spec.chance_pct)
+    clear_packets_check(records, spec)
     facts = facts_of(records, spec.trigger_spell)
     mana = base_mana_steps(class_file, facts) if spec.base_mana_per_attempt else []
     if spec.base_mana_per_attempt and (not mana or facts.mana_cost_per_level):

@@ -95,6 +95,20 @@ class OwnCastPositionTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     self.built(entry(802790, 'swap_caster', own_cast_position=True, **changes))
 
+    def test_the_key_refuses_every_option_that_adds_a_phase_difference(self):
+        reversed_floor = {'before_expected': -8934.95, 'expected': -8949.95}
+        refused = [
+            {**reversed_floor, 'before_at_least': -8934.95},
+            {'after_at_least': -8935, 'after_at_most': -8930},
+            {'after_auras': [[10033, 1, 'caster', 'caster']]},
+            {'phase_power': [0, 1000, 2000]},
+            {'setup_in_before': True, 'setup_only_before': True},
+        ]
+        for changes in refused:
+            with self.subTest(changes=changes):
+                with self.assertRaisesRegex(ValueError, 'own_cast_position refuses'):
+                    self.built(entry(802790, 'swap_caster', own_cast_position=True, **changes))
+
     def test_the_key_is_true_only(self):
         for raw in ({}, 1, 'yes', False):
             with self.subTest(raw=raw):
