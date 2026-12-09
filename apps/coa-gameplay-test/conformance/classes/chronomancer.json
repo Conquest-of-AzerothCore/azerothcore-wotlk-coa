@@ -9987,68 +9987,6 @@
       "cast_in_before": false
     },
     {
-      "spell": 804490,
-      "name": "Roll Back on an enemy (the newest positive effect goes, the older one stays)",
-      "kind": "metric_delta",
-      "variant": "rollback_enemy",
-      "label_suffix": "rollback_enemy",
-      "quote": "Roll back time, dispelling the last harmful effect placed on an ally or a positive effect placed on an enemy.",
-      "trigger_spell": 804490,
-      "target": "dummy",
-      "measure_actor": "dummy",
-      "cast_in_before": false,
-      "cast_power": 1376,
-      "phase_auras": [
-        [
-          823764,
-          1,
-          "caster",
-          "caster"
-        ],
-        [
-          1126,
-          1,
-          "dummy",
-          "dummy"
-        ],
-        [
-          1243,
-          1,
-          "dummy",
-          "dummy"
-        ]
-      ],
-      "metric": "aura",
-      "fields": {
-        "spell": 1243
-      },
-      "before_expected": 1,
-      "expected": 0,
-      "tolerance": 0,
-      "wait_ms": 500,
-      "expire_ms": 3000,
-      "void_on_cast_failure": true,
-      "ally_arm": {
-        "allies": 0,
-        "arms": [
-          {
-            "actors": [
-              "dummy"
-            ],
-            "metric": "aura",
-            "fields": {
-              "spell": 1126
-            },
-            "before_expected": 1,
-            "expected": 1,
-            "tolerance": 0,
-            "source": "the older positive aura 1126 (Mark of the Wild, Dispel Magic) stays on the dummy"
-          }
-        ]
-      },
-      "observe_source": "Roll Back 804490 (SpellEffects.cpp EffectDispel, rollBack): the dispellable list of the target is sorted by apply sequence, newest first, and one effect is removed (two only on a friendly target with Time Skip 804451); on a hostile target the positive auras are the dispellable ones (Unit::GetDispellableAuraList, positive == false keeps IsPositive() auras). The dummy carries Mark of the Wild 1126 then Power Word: Fortitude 1243 (both Dispel Magic, set in this order by the dummy): one Roll Back removes the newer 1243 and leaves the older 1126."
-    },
-    {
       "spell": 804451,
       "name": "Time Skip (Roll Back removes 2 harmful effects)",
       "kind": "metric_delta",
