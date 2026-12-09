@@ -7,7 +7,8 @@
     "brings Venoxis and the pack, lets them reach him and dies with all four cobras alive; then pulls Venoxis,",
     "takes him under half health into snake form and dies again. Each time the dead hero stays dead (round 14),",
     "Venoxis despawns and comes back as a new spawn, Last Checkpoint revives the hero at Venoxis's checkpoint,",
-    "Venoxis stands within 5 yards of his home, the four cobras live and nothing fights the hero."
+    "Venoxis stands within 5 yards of his home, the four cobras live and nothing fights the hero. The reset already",
+    "worked before round 16 (control asserts); the revive at Venoxis's own checkpoint is the round-16 change."
   ],
   "timeout_ms": 180000,
   "location": {
@@ -118,7 +119,7 @@
     },
     {
       "action": "assert",
-      "label": "DISCRIMINATING: troll form: Venoxis despawned and came back as a new spawn",
+      "label": "CONTROL: troll form: Venoxis despawned and came back as a new spawn",
       "actor": "hero",
       "metric": "timeline_count",
       "event": "spawn",
@@ -139,7 +140,7 @@
     },
     {
       "action": "assert",
-      "label": "DISCRIMINATING: troll form: Last Checkpoint revives the hero once the fight is over",
+      "label": "CONTROL: troll form: Last Checkpoint revives the hero once the fight is over",
       "actor": "hero",
       "metric": "alive",
       "equals": 1,
@@ -147,7 +148,7 @@
     },
     {
       "action": "assert",
-      "label": "troll form: at Venoxis's checkpoint",
+      "label": "DISCRIMINATING: troll form: at Venoxis's checkpoint",
       "actor": "hero",
       "metric": "position_x",
       "min": -11991.372,
@@ -180,7 +181,7 @@
     },
     {
       "action": "assert",
-      "label": "DISCRIMINATING: troll form: Venoxis is back",
+      "label": "CONTROL: troll form: Venoxis is back",
       "actor": "hero",
       "metric": "nearby_creature_count",
       "entry": 14507,
@@ -189,7 +190,7 @@
     },
     {
       "action": "assert",
-      "label": "DISCRIMINATING: troll form: Venoxis stands within 5 yards of his home",
+      "label": "CONTROL: troll form: Venoxis stands within 5 yards of his home",
       "actor": "hero",
       "metric": "nearby_creature_count",
       "entry": 14507,
@@ -198,7 +199,7 @@
     },
     {
       "action": "assert",
-      "label": "DISCRIMINATING: troll form: all four cobras live at their posts",
+      "label": "CONTROL: troll form: all four cobras live at their posts",
       "actor": "hero",
       "metric": "nearby_creature_count",
       "entry": 11373,
@@ -207,7 +208,7 @@
     },
     {
       "action": "assert",
-      "label": "DISCRIMINATING: troll form: nothing fights the hero",
+      "label": "CONTROL: troll form: nothing fights the hero",
       "actor": "hero",
       "metric": "combat",
       "equals": 0,
@@ -246,9 +247,29 @@
       "pct": 45
     },
     {
+      "action": "assert",
+      "label": "CONTROL: snake form: Venoxis first drains the Avatar of Hethiss",
+      "actor": "hero",
+      "metric": "nearby_creature_aura_count",
+      "entry": 14507,
+      "spell": 2118022,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: snake form: Venoxis wears the Aspect of Hethiss",
+      "actor": "hero",
+      "metric": "nearby_creature_aura_count",
+      "entry": 14507,
+      "spell": 2118023,
+      "equals": 1,
+      "within_ms": 8000
+    },
+    {
       "action": "wait",
-      "label": "Snake form: let the drain end and the cobras reach the hero",
-      "ms": 8000
+      "label": "Snake form: let the cobras reach the hero",
+      "ms": 3000
     },
     {
       "action": "die",
@@ -269,7 +290,7 @@
     },
     {
       "action": "assert",
-      "label": "DISCRIMINATING: snake form: Venoxis despawned and came back as a new spawn",
+      "label": "CONTROL: snake form: Venoxis despawned and came back as a new spawn",
       "actor": "hero",
       "metric": "timeline_count",
       "event": "spawn",
@@ -290,7 +311,7 @@
     },
     {
       "action": "assert",
-      "label": "DISCRIMINATING: snake form: Last Checkpoint revives the hero once the fight is over",
+      "label": "CONTROL: snake form: Last Checkpoint revives the hero once the fight is over",
       "actor": "hero",
       "metric": "alive",
       "equals": 1,
@@ -298,7 +319,7 @@
     },
     {
       "action": "assert",
-      "label": "snake form: at Venoxis's checkpoint",
+      "label": "DISCRIMINATING: snake form: at Venoxis's checkpoint",
       "actor": "hero",
       "metric": "position_x",
       "min": -11991.372,
@@ -331,7 +352,7 @@
     },
     {
       "action": "assert",
-      "label": "DISCRIMINATING: snake form: Venoxis is back",
+      "label": "CONTROL: snake form: Venoxis is back",
       "actor": "hero",
       "metric": "nearby_creature_count",
       "entry": 14507,
@@ -340,7 +361,7 @@
     },
     {
       "action": "assert",
-      "label": "DISCRIMINATING: snake form: Venoxis stands within 5 yards of his home",
+      "label": "CONTROL: snake form: Venoxis stands within 5 yards of his home",
       "actor": "hero",
       "metric": "nearby_creature_count",
       "entry": 14507,
@@ -349,7 +370,7 @@
     },
     {
       "action": "assert",
-      "label": "DISCRIMINATING: snake form: all four cobras live at their posts",
+      "label": "CONTROL: snake form: all four cobras live at their posts",
       "actor": "hero",
       "metric": "nearby_creature_count",
       "entry": 11373,
@@ -358,7 +379,7 @@
     },
     {
       "action": "assert",
-      "label": "DISCRIMINATING: snake form: nothing fights the hero",
+      "label": "CONTROL: snake form: nothing fights the hero",
       "actor": "hero",
       "metric": "combat",
       "equals": 0,
