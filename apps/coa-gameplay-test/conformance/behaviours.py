@@ -9260,6 +9260,7 @@ class TakenHitSpec:
     count_total: tuple[str, ...] = ()
     rising: tuple[str, ...] = ()
     equal: tuple[tuple[str, str], ...] = ()
+    ratio_band_points: float | None = None
 
 
 TAKEN_HIT_STRUCK = (CASTER, ALLY)
@@ -9508,6 +9509,8 @@ def taken_hit_validate(spec: TakenHitSpec):
         raise ValueError(f'{spec.spell} taken_hit arms are identical; the contrast would measure nothing')
     if spec.judge == 'damage_ratio' and names != list(HIT_RATIO_ARMS):
         raise ValueError(f'{spec.spell} taken_hit damage_ratio compares exactly the arms {HIT_RATIO_ARMS}')
+    if spec.ratio_band_points is not None and spec.judge != 'damage_ratio':
+        raise ValueError(f'{spec.spell} taken_hit ratio_band_points narrows the band of a damage_ratio judge only')
     if spec.critical and (spec.judge != 'damage_ratio' or spec.health_loss):
         raise ValueError(f'{spec.spell} taken_hit reads critical strikes for a damage_ratio judge of the damage logs '
                          f'only')
@@ -9721,6 +9724,8 @@ def taken_hit_scenario(class_file: dict, spec: TakenHitSpec) -> tuple[dict, list
                  'expected_bonus': (spec.expected - 1) * 100, 'trials': spec.trials, 'trial_limit': spec.trials,
                  'minimum_hits': max(1, int(spec.trials * TAKEN_HIT_MINIMUM_SHARE)), 'metric': 'spell_damage_total',
                  'quote': entry.quote}
+        if spec.ratio_band_points is not None:
+            model['band_points'] = spec.ratio_band_points
         if spec.health_loss:
             model['health_set'] = spec.caster_health_pct * (spec.caster_max_health or FIXTURE_MAX_HEALTH) // 100
             model['health_reads'] = {arm.name: [taken_hit_mark(spec, arm.name, trial, 'health')
@@ -9892,7 +9897,18 @@ def taken_hit_spec(entry: dict) -> TakenHitSpec:
                               for name, fields in entry.get('count_reads', {}).items()),
                         tuple(str(name) for name in entry.get('count_total', ())),
                         tuple(str(name) for name in entry.get('rising', ())),
-                        tuple((str(a), str(b)) for a, b in entry.get('equal', ())))
+                        tuple((str(a), str(b)) for a, b in entry.get('equal', ())),
+                        taken_ratio_band_points(entry))
+
+
+def taken_ratio_band_points(entry: dict) -> float | None:
+    points = entry.get('ratio_band_points')
+    if points is None:
+        return None
+    if type(points) not in (int, float) or not 0 < points < POINT_BAND:
+        raise ValueError(f'{entry["spell"]} taken_hit ratio_band_points {points!r} is a number of points above 0 and '
+                         f'below the {POINT_BAND:g}-point band it narrows')
+    return float(points)
 
 
 THREAT_REDIRECT_SWINGS = 3
@@ -10087,8 +10103,9 @@ def script_hit_validate(spec: ScriptHitSpec):
         raise ValueError(f'{spec.spell} script_hit multiplier {spec.multiplier} is not a positive factor')
     if spec.effective_school and not spec.normalized_value:
         raise ValueError(f'{spec.spell} script_hit effective_school is a part of normalized_value')
-    if spec.value_overrides and spec.value_spell is None:
-        raise ValueError(f'{spec.spell} script_hit value_overrides reads the points of a value_spell')
+    if spec.value_overrides and (spec.value_spell is None or not spec.normalized_value):
+        raise ValueError(f'{spec.spell} script_hit value_overrides reads the points of a value_spell, for a '
+                         f'normalized_value hit only: the rolled values of any other hit read the raw base points')
     if spec.normalized_percent and not spec.weapon_only:
         raise ValueError(f'{spec.spell} script_hit normalized_percent is a part of weapon_only')
     if spec.hand is not None and (spec.hand not in SCRIPT_HIT_STATED_HANDS or not spec.normalized_percent):

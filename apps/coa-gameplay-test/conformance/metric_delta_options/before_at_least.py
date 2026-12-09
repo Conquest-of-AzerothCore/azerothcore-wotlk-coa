@@ -17,6 +17,16 @@ def check(spec, value: float | None):
             or spec.before_expected < value:
         raise ValueError(f'{spec.spell} {NAME} is a floor at or below before_expected, without an expected gain or '
                          f'ratio, which already judge the before reading as a floor')
+    from compare import METRIC_DELTA_FLOAT_TOLERANCE
+    tolerance = METRIC_DELTA_FLOAT_TOLERANCE if spec.tolerance is None else spec.tolerance
+    if spec.after_at_least is not None:
+        overlaps = spec.after_at_most is None or spec.after_at_most >= value
+    else:
+        overlaps = spec.expected is not None and spec.expected + tolerance >= value
+    if overlaps:
+        raise ValueError(f'{spec.spell} {NAME} {value:g} leaves the after reading a range that reaches the floor, so '
+                         f'one reading could pass in both phases: the after range (expected plus the tolerance, or '
+                         f'after_at_most with after_at_least) must end below the floor')
 
 
 def model(spec, value: float) -> dict:

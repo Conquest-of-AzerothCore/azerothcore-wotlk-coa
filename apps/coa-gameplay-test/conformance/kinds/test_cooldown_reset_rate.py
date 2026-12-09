@@ -2,7 +2,7 @@ import unittest
 
 from behaviours import behaviour_scenario
 from compare import judge_behaviour
-from profile import DBC_DIR, load_fixture_class_file
+from profile import DBC_DIR, load_class_file, load_fixture_class_file
 import run
 from test_behaviours import FakeRun, base_verdict
 
@@ -444,46 +444,66 @@ class CooldownResetRateCastTargetTests(unittest.TestCase):
                 behaviour_scenario(load_fixture_class_file(23), entry)
 
 
+def fabric_reset_entry() -> dict:
+    return next(entry for entry in load_class_file(22)['behaviours']
+                if entry['spell'] == 806162 and entry.get('label_suffix') == 'fabric_reset_rate')
+
+
 @unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')
 class CooldownResetRateClearPacketsPerResetTests(unittest.TestCase):
-    TWO_PACKETS = {**CooldownResetRateFixtureResetTests.SELF_RESET, 'clear_packets_per_reset': 2}
+    PARTS = 12
+    CASTS = 1700
+    CONTROL_CASTS = 100
 
-    def judged(self, entry: dict, control_packets: float, treatment_packets: float):
-        _, [expectation] = behaviour_scenario(load_fixture_class_file(23), entry)
+    def judged(self, entry: dict, treatment_packets: float):
+        from kinds.cooldown_reset_rate import POOLED_JUDGE
+        _, [expectation] = behaviour_scenario(load_class_file(22), entry)
         reads = expectation.model['reads']
-        values = {reads['control hits']: 10.0, reads['control resets']: control_packets,
-                  reads['treatment hits']: 3210.0, reads['treatment resets']: control_packets + treatment_packets}
-        return judge_behaviour(base_verdict(expectation), FakeRun(values), expectation)
+        values = {reads['control hits']: float(self.CONTROL_CASTS), reads['control resets']: float(self.CONTROL_CASTS),
+                  reads['treatment hits']: float(self.CONTROL_CASTS + self.CASTS),
+                  reads['treatment resets']: float(self.CONTROL_CASTS) + treatment_packets}
+        return POOLED_JUDGE(base_verdict(expectation), [FakeRun(dict(values)) for _ in range(self.PARTS)],
+                            expectation.model)
 
     def test_the_packets_beyond_the_fixture_count_one_reset_per_stated_packets(self):
-        verdict = self.judged(self.TWO_PACKETS, 10.0, 3200.0 + 320.0)
+        verdict = self.judged(fabric_reset_entry(), self.CASTS + 2 * 340.0)
         self.assertEqual(verdict.status, 'ok')
-        self.assertEqual((verdict.detail['resets'], verdict.detail['hits']), (160.0, 3200.0))
+        self.assertEqual((verdict.detail['resets'], verdict.detail['hits']),
+                         (340.0 * self.PARTS, float(self.CASTS * self.PARTS)))
         self.assertIn('2 clear-cooldown packets per reset', verdict.explanation)
 
     def test_mutant_one_packet_per_reset_read_at_twice_the_rate_alerts(self):
-        self.assertEqual(self.judged(CooldownResetRateFixtureResetTests.SELF_RESET, 10.0, 3200.0 + 320.0).status,
-                         'alert')
+        plain = {key: value for key, value in fabric_reset_entry().items() if key != 'clear_packets_per_reset'}
+        self.assertEqual(self.judged(plain, self.CASTS + 2 * 340.0).status, 'alert')
 
     def test_packets_not_a_multiple_of_one_reset_alert(self):
-        verdict = self.judged(self.TWO_PACKETS, 10.0, 3200.0 + 321.0)
+        verdict = self.judged(fabric_reset_entry(), self.CASTS + 2 * 340.0 + 1)
         self.assertEqual(verdict.status, 'alert')
         self.assertIn('not a multiple', verdict.explanation)
 
     def test_the_contract_and_model_state_the_packets_per_reset(self):
-        scenario, [expectation] = behaviour_scenario(load_fixture_class_file(23), self.TWO_PACKETS)
+        scenario, [expectation] = behaviour_scenario(load_class_file(22), fabric_reset_entry())
         self.assertEqual(expectation.model['clear_packets_per_reset'], 2)
-        self.assertIn('Each reset sends 2 SMSG_CLEAR_COOLDOWN of 500237', scenario['contract'])
+        self.assertIn('Each reset sends 2 SMSG_CLEAR_COOLDOWN of 806299', scenario['contract'])
+        run.validate(scenario, run.SIMULATED_CLOCK)
 
     def test_without_the_key_the_scenario_and_model_are_unchanged(self):
-        plain, [plain_expectation] = behaviour_scenario(load_fixture_class_file(23),
-                                                        CooldownResetRateFixtureResetTests.SELF_RESET)
-        keyed, _ = behaviour_scenario(load_fixture_class_file(23), self.TWO_PACKETS)
+        plain_entry = {key: value for key, value in fabric_reset_entry().items() if key != 'clear_packets_per_reset'}
+        plain, [plain_expectation] = behaviour_scenario(load_class_file(22), plain_entry)
+        keyed, _ = behaviour_scenario(load_class_file(22), fabric_reset_entry())
         self.assertNotIn('clear_packets_per_reset', plain_expectation.model)
-        self.assertNotIn('SMSG_CLEAR_COOLDOWN of 500237:', plain['contract'])
+        self.assertNotIn('SMSG_CLEAR_COOLDOWN of 806299:', plain['contract'])
         self.assertEqual(plain['steps'], keyed['steps'])
 
     def test_clear_packets_per_reset_is_an_integer_of_at_least_two(self):
         for value in (1, 0, -2, 2.0, True, '2'):
             with self.subTest(value=value), self.assertRaises(ValueError):
-                behaviour_scenario(load_fixture_class_file(23), {**self.TWO_PACKETS, 'clear_packets_per_reset': value})
+                behaviour_scenario(load_class_file(22), {**fabric_reset_entry(), 'clear_packets_per_reset': value})
+
+    def test_a_reset_spell_without_a_category_is_refused(self):
+        with self.assertRaisesRegex(ValueError, 'has no Category'):
+            behaviour_scenario(load_class_file(22), {**fabric_reset_entry(), 'reset_spell': 806162})
+
+    def test_a_category_no_reset_effect_clears_is_refused(self):
+        with self.assertRaisesRegex(ValueError, 'MiscValueB 1'):
+            behaviour_scenario(load_class_file(22), {**fabric_reset_entry(), 'reset_spell': 572578})

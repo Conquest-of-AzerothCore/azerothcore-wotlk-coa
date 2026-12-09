@@ -325,7 +325,7 @@ DEAD_ENTRY = {
     'quote': 'returning all party members to life with $s1 health', 'label_suffix': 'peaceful',
     'claims': [{'claim': 'refusal', 'quote': 'but cannot be used in combat.'},
                {'claim': 'dead', 'quote': 'Can be cast while dead,'}]}
-DEAD_SERVER = {'caster_alive_dead': 0, 'combat_dead': 0, 'cast_failure_dead': 0, 'alive_dead': 1}
+DEAD_SERVER = {'alive_fighting': 0, 'caster_alive_dead': 0, 'combat_dead': 0, 'cast_failure_dead': 0, 'alive_dead': 1}
 
 
 @unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')
@@ -354,6 +354,13 @@ class PeacefulResurrectDeadCasterTests(unittest.TestCase):
     def test_the_dead_cast_passes_and_a_refused_one_alerts(self):
         self.assertEqual(self.judged().status, 'ok')
         self.assertEqual(self.judged(cast_failure_dead=23, alive_dead=0).status, 'alert')
+
+    def test_an_ally_the_in_combat_cast_raised_alerts_the_dead_claim(self):
+        raised = self.judged(alive_fighting=1)
+        self.assertEqual(raised.status, 'alert')
+        self.assertIn('alive_fighting', raised.explanation)
+        self.assertEqual(self.judged(alive_fighting=0).status, 'ok')
+        self.assertIn('alive_fighting', self.dead.model['readings'])
 
     def test_a_caster_still_alive_or_fighting_is_unmeasured(self):
         self.assertEqual(self.judged(caster_alive_dead=1).status, 'unmeasured')

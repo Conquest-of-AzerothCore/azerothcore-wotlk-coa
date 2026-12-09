@@ -2,7 +2,7 @@ import unittest
 
 from behaviours import behaviour_scenario
 from compare import judge_behaviour
-from profile import DBC_DIR, load_fixture_class_file
+from profile import DBC_DIR, load_class_file, load_fixture_class_file
 import run
 from test_behaviours import FakeRun, base_verdict
 
@@ -53,6 +53,26 @@ class BeforeAtLeastTests(unittest.TestCase):
                         {'expected_gain': 1}):
             with self.subTest(changes=changes), self.assertRaises(ValueError):
                 behaviour_scenario(load_fixture_class_file(23), floor_entry(**changes))
+
+    def test_the_after_range_must_end_below_the_floor(self):
+        for changes in ({'expected': 5}, {'expected': 6}, {'after_at_least': 1},
+                        {'after_at_least': 1, 'after_at_most': 5}, {'after_at_least': 1, 'after_at_most': 9}):
+            with self.subTest(changes=changes), self.assertRaisesRegex(ValueError, 'pass in both phases'):
+                behaviour_scenario(load_fixture_class_file(23), floor_entry(**changes))
+
+    def test_an_after_range_below_the_floor_is_accepted(self):
+        for changes in ({'expected': 4}, {'after_at_least': 1, 'after_at_most': 4}):
+            with self.subTest(changes=changes):
+                scenario, [expectation] = behaviour_scenario(load_fixture_class_file(23), floor_entry(**changes))
+                run.validate(scenario)
+                self.assertEqual(expectation.model['before_at_least'], 5.0)
+
+    def test_the_resynchronization_entry_keeps_its_disjoint_ranges(self):
+        entry = next(entry for entry in load_class_file(22)['behaviours']
+                     if entry.get('label_suffix') == 'resync_no_regen')
+        scenario, [expectation] = behaviour_scenario(load_class_file(22), entry)
+        run.validate(scenario)
+        self.assertEqual((expectation.model['before_at_least'], expectation.model['expected']), (5001.0, 5000))
 
 
 if __name__ == '__main__':

@@ -31,6 +31,15 @@ def check(spec, value):
     if spec.evidence_metric is not None or 'displacement' in dict(spec.options):
         raise ValueError(f'{spec.spell} {NAME} stamps its own evidence metric, so the entry names no '
                          f'evidence_metric and no displacement')
+    present = dict(spec.options)
+    phase_differences = [name for name, found in (
+        ('before_at_least', 'before_at_least' in present), ('after_at_least', spec.after_at_least is not None),
+        ('after_at_most', spec.after_at_most is not None), ('after_auras', bool(spec.after_auras)),
+        ('phase_power', spec.phase_power is not None), ('setup_only_before', 'setup_only_before' in present)) if found]
+    if phase_differences:
+        raise ValueError(f'{spec.spell} {NAME} refuses {", ".join(phase_differences)}: they widen or add a difference '
+                         f'between the phases besides the own cast, so the cast would no longer be what the two '
+                         f'readings contrast')
     if None in (spec.expected, spec.before_expected, spec.tolerance) or \
             abs(spec.expected - spec.before_expected) <= 2 * spec.tolerance:
         raise ValueError(f'{spec.spell} {NAME} needs expected and before_expected more than twice the tolerance '

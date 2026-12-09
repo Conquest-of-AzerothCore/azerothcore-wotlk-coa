@@ -6,7 +6,9 @@ false (the before phase makes no cast), and setup casts, if any, are repeated in
 (`setup_in_before`), so the cast is the only difference between the two readings. `expected` and `before_expected`
 must lie more than twice the `tolerance` apart, so one reading cannot pass in both phases. Refused with
 `setup_only_after`, `gate_timing` `start`, `trigger_only_after`, swings, a trigger item, a forced chance, an
-`evidence_metric` or `displacement`.
+`evidence_metric` or `displacement`. ADR 1678 (provisional) also refuses `before_at_least`, `after_at_least`,
+`after_at_most`, `after_auras`, `phase_power` and `setup_only_before`: each widens the acceptance of a phase or adds a
+difference besides the own cast.
 
 With [`binder_activate`](binder_activate.md) the rule inverts: both phases cast (`cast_in_before` true, the bind is
 the only difference between them) and `cast_in_before` false is refused.
