@@ -31952,6 +31952,38 @@
     },
     {
       "spell": 806165,
+      "name": "Temporal Focus: a Banish-mechanic cast (Cyclone 2135633) at the caster does not land",
+      "kind": "metric_delta",
+      "variant": "focus_banish_blocked",
+      "label_suffix": "focus_banish_blocked",
+      "quote": "You lock yourself into a perfect moment, removing and becoming immune to banish, silence, and interrupt effects for $d.",
+      "trigger_spell": 806165,
+      "target": "caster",
+      "cast_in_before": false,
+      "cast_power": 1376,
+      "measure_actor": "caster",
+      "select_dummy": true,
+      "dummy_casts_at_caster": {
+        "spell": 2135633,
+        "casts": 1,
+        "gap_ms": 1000,
+        "lead_ms": 100,
+        "hit": true
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 2135633
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "wait_ms": 500,
+      "expire_ms": 6500,
+      "tolerance": 0,
+      "observe_source": "806165 Effect[2] aura 77 MECHANIC_IMMUNITY MiscValue 18 (MECHANIC_BANISH), DurationIndex 1 = 10000 ms; Unit::IsImmunedToSpell (Unit.cpp) refuses a spell whose Mechanic is in the target's IMMUNITY_MECHANIC list. The dummy cannot cast Banish 27565 (ManaCost 100, the dummy has no mana: creature cast failed 85, lot V1e). Stand-in 2135633 Cyclone (Spell.dbc: Mechanic 18 and EffectMechanic[0] 18, ManaCost 0, instant (cast time index 1), RangeIndex 5 = 40 yd, TargetA 6, AttributesEx3 ONLY_ON_PLAYER and ALWAYS_HIT, no NO_IMMUNITIES attribute; Effect[0] aura 12 MOD_STUN, Effect[1] aura 39 SCHOOL_IMMUNITY 127, Effect[2] aura 118 MOD_HEALING_PCT; DurationIndex 32 = 6000 ms): the same aura set and duration as Banish 27565 (aura 12 + aura 39, 6000 ms). The dummy casts it at the caster once per phase (dummy_casts_at_caster, ordinary creature cast, lead 100 ms). Before: no Temporal Focus, the cast lands (1); after: Temporal Focus cast, it does not (0). expire_ms 6500 lets the before phase's 6000 ms Cyclone run out, so the after read is the immunity, not the purge that removes_banish reads. Own-cast contrast. Deterministic (ALWAYS_HIT, no resist roll). Rejected stand-ins: 2100041 Banish has SPELL_ATTR0_NO_IMMUNITIES (never blocked) and a 4000 ms cast; 16451 Judge's Gavel lasts 10000 ms with range 5 yd; 16045 Encage is a channelled stun only.",
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 806165,
       "name": "Temporal Focus lasts 10 s (held 9500, gone 10500)",
       "kind": "metric_delta",
       "variant": "focus_lasts",
@@ -32887,8 +32919,9 @@
       ],
       "caster_health_pct": 100,
       "caster_max_health": 100000,
-      "observe_source": "803897 Effect[0] BasePoints -91 + 1 = -90 % ($s1) through the stasis 802228. 41394 (1100 Holy, fixed: BasePoints 1099, DieSides 1, DmgClass magic, instant) strikes the caster once per trial (Holy: inside every school mask, no resistance); the treatment casts Time Out! at itself before every strike (the cast step resets its 180000 ms cooldown), the control not. Non-critical strikes: 110 against 1100, ratio 0.10; fixed damage, no spread: residual failure 0. The break after the strike does not touch the measured hit. settle_ms 4600 (PL-G2): Time Out!'s stasis 802228 is aura 12 MOD_STUN for 6000 ms and Time Out! 803897 has no SPELL_ATTR5_ALLOW_WHILE_STUNNED (AttributesEx5 0), so a recast while an unbroken stasis is up is refused and the next strike can land after the 6000 ms end, unreduced (an unbroken aura after one strike: 30 %); with 1600 + 300 + 4600 = 6500 ms per trial every treatment cast comes after the previous stasis ended.",
-      "settle_ms": 4600
+      "observe_source": "803897 Effect[0] BasePoints -91 + 1 = -90 % ($s1) through the stasis 802228. 41394 (1100 Holy, fixed: BasePoints 1099, DieSides 1, DmgClass magic, instant) strikes the caster once per trial (Holy: inside every school mask, no resistance); the treatment casts Time Out! at itself before every strike (the cast step resets its 180000 ms cooldown), the control not. Non-critical strikes: 110 against 1100, ratio 0.10; fixed damage, no spread: residual failure 0. The break after the strike does not touch the measured hit. settle_ms 4600 (PL-G2): Time Out!'s stasis 802228 is aura 12 MOD_STUN for 6000 ms and Time Out! 803897 has no SPELL_ATTR5_ALLOW_WHILE_STUNNED (AttributesEx5 0), so a recast while an unbroken stasis is up is refused and the next strike can land after the 6000 ms end, unreduced (an unbroken aura after one strike: 30 %); with 1600 + 300 + 4600 = 6500 ms per trial every treatment cast comes after the previous stasis ended. Lot V1f: striker_spell_hit (spell_hit_bonus 100 on the striker). 41394 is DmgClass magic, so Unit::MagicSpellHitResult rolls a miss: base hit chance 96 % at equal level (Unit.cpp, 96 - levelDiff), 4 % miss per strike with a creature hit bonus of 0; the bonus caps the hit chance at 10000, and 41394 is Holy (no binary resist), so a strike always lands. Before, one strike of the four of an arm recorded no hit in lot V1e e3 run 1 (treatment 1 of timeout_taken) and V1c b4c run 2 (control 3 of to_shared_taken) (a spell miss leaves no spell damage log, and the harness does not read misses).",
+      "settle_ms": 4600,
+      "striker_spell_hit": true
     },
     {
       "spell": 804444,
@@ -33081,8 +33114,9 @@
       ],
       "caster_health_pct": 100,
       "caster_max_health": 100000,
-      "observe_source": "804462 Effect[2] -75 % of Time Out!'s -90 % ($s3): -22.5 %, an integer aura amount of -22 (truncated), so 0.775 by the text and 0.78 by the integer amount (the readback 804462 taken measured 780 for an expected 775); both lie inside the 2-point band around 0.775. Both arms learn 804462; the treatment casts Time Out! before every strike. Fixed strike: residual failure 0. Without 804462 working (0.10) or without Time Out (1.00) the ratio misses by far. settle_ms 4600 (PL-G2): with 804462 Time Out! no longer breaks, so its stasis 802228 (aura 12 MOD_STUN, 6000 ms) stays up for 6000 ms and Time Out! 803897 (AttributesEx5 0) cannot be recast under it; at the default 800 ms per strike the recasts at 2400 and 4800 ms are refused and the third strike (6400 ms) lands after the stasis ended, unreduced. 1600 + 300 + 4600 = 6500 ms per trial puts every recast after the previous stasis.",
-      "settle_ms": 4600
+      "observe_source": "804462 Effect[2] -75 % of Time Out!'s -90 % ($s3): -22.5 %, an integer aura amount of -22 (truncated), so 0.775 by the text and 0.78 by the integer amount (the readback 804462 taken measured 780 for an expected 775); both lie inside the 2-point band around 0.775. Both arms learn 804462; the treatment casts Time Out! before every strike. Fixed strike: residual failure 0. Without 804462 working (0.10) or without Time Out (1.00) the ratio misses by far. settle_ms 4600 (PL-G2): with 804462 Time Out! no longer breaks, so its stasis 802228 (aura 12 MOD_STUN, 6000 ms) stays up for 6000 ms and Time Out! 803897 (AttributesEx5 0) cannot be recast under it; at the default 800 ms per strike the recasts at 2400 and 4800 ms are refused and the third strike (6400 ms) lands after the stasis ended, unreduced. 1600 + 300 + 4600 = 6500 ms per trial puts every recast after the previous stasis. Lot V1f: striker_spell_hit (spell_hit_bonus 100 on the striker). 41394 is DmgClass magic, so Unit::MagicSpellHitResult rolls a miss: base hit chance 96 % at equal level (Unit.cpp, 96 - levelDiff), 4 % miss per strike with a creature hit bonus of 0; the bonus caps the hit chance at 10000, and 41394 is Holy (no binary resist), so a strike always lands. Before, one strike of the four of an arm recorded no hit in lot V1e e3 run 1 (treatment 1 of timeout_taken) and V1c b4c run 2 (control 3 of to_shared_taken) (a spell miss leaves no spell damage log, and the harness does not read misses).",
+      "settle_ms": 4600,
+      "striker_spell_hit": true
     },
     {
       "spell": 804452,
