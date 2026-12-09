@@ -31336,6 +31336,181 @@
       ],
       "settle_ms": 1600,
       "observe_source": "806201 (the bonus hit of Discovery 500116 Effect[1] aura 42, cast directly as in slope_discovery) Effect[0] SPELL_EFFECT_NORMALIZED_WEAPON_DMG, DmgClass 1 without SPELL_ATTR2_AUTO_REPEAT: BASE_ATTACK (Spell.cpp:616-621), so the main-hand staff 2535 (84.53 to 119.41, normalized speed 3.3) plus attack power / 14 x 3.3, not the wand. Its points: BasePoints 0 + DieSides 1 + RealPointsPerLevel 1.25 x 50 levels (int 62) = 63 at level 60 (class file effect_overrides 806201, ruling G-44: the server follows the DBC value at the cap level), plus the chronomancer_weapon_power_terms terms 0.212 x Arcane spell power + 0.25 x Spirit + 0.1 x ranged attack power (AscensionChronomancerTime.cpp:678-695), read through the 704197 tooltip formula with the measured stats (value_overrides). School Arcane, spell penetration 823764 on the caster: unresisted. 40 casts; the control arm knows 704197 and casts nothing (0 hits of 806201). On Q-ch-18 B (F42 removes the per-level points) the effect_overrides entry and value_overrides go, and the same entry judges the description's base 1."
+    },
+    {
+      "spell": 706121,
+      "name": "Pulse Driver: Shatter Echo triggers the Singularity Core damage only with the talent",
+      "kind": "metric_delta",
+      "variant": "pd_trigger",
+      "label_suffix": "pd_trigger",
+      "quote": "Singularity Core now increases the damage of Shatter Echo while its active by $s2% and allows Shatter Echo to trigger its damage.",
+      "trigger_spell": 572417,
+      "gate_spell": 706121,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1376,
+      "learn": [
+        572417,
+        804438
+      ],
+      "setup_casts": [
+        804438
+      ],
+      "setup_target": "caster",
+      "setup_wait_ms": 1600,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 804437,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 1500,
+      "expire_ms": 1000,
+      "tolerance": 0,
+      "observe_source": "Tooltip: Shatter Echo 572417 triggers the Core damage 804437 only with Pulse Driver 706121. Data: 706121 Effect[0] aura 42 -> 707559 (trigger 804437) has ProcFlags 0 and no spell_proc row (dead, watchlist.md:32), while 804438's spell_proc row (rev_20261031_95) is a wildcard on ProcFlags 0x4001C0 including done ranged-class spell damage 0x100, so Shatter Echo (DmgClass 3) already triggers 804437 without the talent. Fixture of pd_se: Core 804438 cast at the caster, one Shatter Echo at the dummy, 804437 hits counted 1500 ms later. Text: 0 before, 1 after. The data predicts 1 and 1: an expected alert on the before read (flag M-5, SQL or script).",
+      "void_on_cast_failure": true,
+      "refill_power_after_setup_casts": {
+        "power": 0
+      },
+      "after_setup_auras": {
+        "index": 0,
+        "auras": [
+          [
+            804455,
+            1,
+            "caster",
+            "caster"
+          ]
+        ]
+      }
+    },
+    {
+      "spell": 807569,
+      "name": "Pure Chaos: Chromatic Shard is still cast during the Time Loop",
+      "kind": "metric_delta",
+      "variant": "loop_shard_allowed",
+      "label_suffix": "loop_shard_allowed",
+      "quote": "While Incarnation of Chaos is active, all damage dealt now has a $h% chance to lock yourself in a time loop for $807571d, making you unable to cast any spells other than Chromatic Shard.",
+      "trigger_spell": 567544,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1376,
+      "learn": [
+        801292,
+        567544
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [
+        [
+          807571,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 567544
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 500,
+      "expire_ms": 31000,
+      "tolerance": 0,
+      "observe_source": "Tooltip: Chromatic Shard is the one spell left. Chromatic Shard 567544 cast at the dummy with 807571 set (after_auras): cast_failure 0 in both phases. Code reading (not run): Spell.cpp:5855 refuses every non-triggered player cast under PLAYER_ALLOW_ONLY_ABILITY without a class-mask check, so 105 is predicted: a suspected defect and an expected alert (flag M-5, engine line)."
+    },
+    {
+      "spell": 807569,
+      "name": "Pure Chaos: Unmake is refused during the Time Loop",
+      "kind": "metric_delta",
+      "variant": "loop_blocks_unmake",
+      "label_suffix": "loop_blocks_unmake",
+      "quote": "While Incarnation of Chaos is active, all damage dealt now has a $h% chance to lock yourself in a time loop for $807571d, making you unable to cast any spells other than Chromatic Shard.",
+      "trigger_spell": 574345,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1376,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [
+        [
+          807571,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 574345
+      },
+      "before_expected": 0,
+      "expected": 105,
+      "after_at_least": 1,
+      "after_at_most": 1000,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "tolerance": 0,
+      "observe_source": "807571 Effect[2] aura 263 ALLOW_ONLY_ABILITY. Unmake 574345 cast at the dummy: 0 (cast) without the loop, refused with it (after_auras 807571). The tooltip asks for any refusal (after_at_least 1); the engine's result for aura 263 is SPELL_FAILED_SPELL_IN_PROGRESS 105 (Spell.cpp:5855). Deterministic."
+    },
+    {
+      "spell": 807569,
+      "name": "Time Loop lasts 3 s (held 2700, gone 3300)",
+      "kind": "metric_delta",
+      "variant": "loop_lasts",
+      "label_suffix": "loop_lasts",
+      "quote": "While Incarnation of Chaos is active, all damage dealt now has a $h% chance to lock yourself in a time loop for $807571d, making you unable to cast any spells other than Chromatic Shard.",
+      "trigger_spell": 807571,
+      "target": "dummy",
+      "cast_power": 1376,
+      "metric": "aura",
+      "fields": {
+        "spell": 807571,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "wait_ms": 2700,
+      "expiry_wait_ms": 600,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          2550,
+          2950
+        ],
+        "expired": [
+          3050,
+          3600
+        ]
+      },
+      "expire_ms": 500,
+      "tolerance": 0,
+      "observe_source": "807571 DurationIndex 27 = 3000 ms ($807571d); cast directly at the caster. Held 2700, gone 3300.",
+      "void_on_cast_failure": true
     }
   ],
   "player_observations": [],
