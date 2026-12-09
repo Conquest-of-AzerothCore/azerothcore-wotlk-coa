@@ -212,7 +212,7 @@
   },
   {
     "spell": 500116,
-    "clause": "your next Wand of Time or Artificer's Wand causes an additional strike for weapon damage plus ${$806201m1+$806201ppl1+$spa*0.212+$spi*0.25+$RAP*0.1} Arcane Damage, scaling with Spirit.",
+    "clause": "your next Wand of Time or Artificer's Wand causes an additional strike for weapon damage plus ${$806201m1+$spa*0.212+$SPI*0.25+$RAP*0.1} Arcane Damage, scaling with Spirit.",
     "labels": [
       "500116 effect_value 806201e0 #2",
       "704197 behaviour_hit_ratio slope_discovery",
@@ -224,7 +224,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "ft pair (500116 effect_value 806201e0 #2 and 704197 script_hit disc_base ok x2); behaviour labels as stamped in the i-pairs"
+    "source_prove": "ft pair (500116 effect_value 806201e0 #2 and 704197 script_hit disc_base ok x2); behaviour labels as stamped in the i-pairs + lane FX (text without $806201ppl1: disc1/disc2 and fx-disc pair ok x2)"
   },
   {
     "spell": 503825,

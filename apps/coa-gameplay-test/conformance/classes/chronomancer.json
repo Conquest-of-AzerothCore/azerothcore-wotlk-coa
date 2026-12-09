@@ -256,7 +256,14 @@
   ],
   "disabled_foreign_effects": [],
   "foreign_aura_grants": [],
-  "effect_overrides": [],
+  "effect_overrides": [
+    {
+      "spell": 806201,
+      "effect": 0,
+      "base_points": 62,
+      "citation": "The client reads $806201m1 at the wand skill rank: 806201 EquippedItemClass 2, EquippedItemSubClassMask 0x80000 (wands), so CGPlayer_C::SpellUsesWeaponSkill finds the equipped wand and Spell_C_GetSpellLevel takes the Wands skill rank 300 / 5 = level 60 (client decomposition, lane FX); the tool ranks it with the class file weapon (staff) only and reads level 0. 806201 Effect[0] BasePoints 0 + (60 - BaseLevel 10 = 50 levels) x RealPointsPerLevel 1.25 = +62 (int32 truncation of 62.5) -> 62; DieSides 1 adds the 1, 63 (G-44; SpellInfo.cpp:480-498; C0 measured 63)"
+    }
+  ],
   "item_armor_subclass_effects": [],
   "unmodelled_effects": [],
   "literal_tokens": [],
@@ -19972,7 +19979,7 @@
       "kind": "hit_ratio",
       "variant": "slope_discovery",
       "label_suffix": "slope_discovery",
-      "quote": "your next Wand of Time or Artificer's Wand causes an additional strike for weapon damage plus ${$806201m1+$806201ppl1+$spa*0.212+$spi*0.25+$RAP*0.1} Arcane Damage, scaling with Spirit.",
+      "quote": "your next Wand of Time or Artificer's Wand causes an additional strike for weapon damage plus ${$806201m1+$spa*0.212+$SPI*0.25+$RAP*0.1} Arcane Damage, scaling with Spirit.",
       "observe_spell": 806201,
       "cast_power": 1376,
       "learn": [
@@ -20024,13 +20031,13 @@
         "stat": "spell_power",
         "school": 6,
         "coefficient": 0.212,
-        "source": "tooltip ${$806201m1+$spa*0.212+$spi*0.25+$RAP*0.1} of Discovery 500116 (the bonus hit 806201, Arcane); only the spell power term is read (Spirit and ranged attack power are not slope stats of this kind); no spell_bonus_data row, bm=0 (coeff-inventory Table 1)",
+        "source": "tooltip ${$806201m1+$spa*0.212+$SPI*0.25+$RAP*0.1} of Discovery 500116 (the bonus hit 806201, Arcane); only the spell power term is read (Spirit and ranged attack power are not slope stats of this kind); no spell_bonus_data row, bm=0 (coeff-inventory Table 1)",
         "held": [
           "attack_power"
         ],
         "done_factor": true
       },
-      "expected_source": "tooltip ${$806201m1+$806201ppl1+$spa*0.212+$spi*0.25+$RAP*0.1} of Discovery 500116 (the bonus hit 806201, Arcane); only the spell power term is read (Spirit and ranged attack power are not slope stats of this kind); no spell_bonus_data row, bm=0 (coeff-inventory Table 1)",
+      "expected_source": "tooltip ${$806201m1+$spa*0.212+$SPI*0.25+$RAP*0.1} of Discovery 500116 (the bonus hit 806201, Arcane); only the spell power term is read (Spirit and ranged attack power are not slope stats of this kind); no spell_bonus_data row, bm=0 (coeff-inventory Table 1)",
       "observe_source": ""
     },
     {
@@ -24401,7 +24408,7 @@
       "kind": "hit_ratio",
       "variant": "spirit_slope",
       "label_suffix": "spirit_slope",
-      "quote": "your next Wand of Time or Artificer's Wand causes an additional strike for weapon damage plus ${$806201m1+$806201ppl1+$spa*0.212+$spi*0.25+$RAP*0.1} Arcane Damage, scaling with Spirit.",
+      "quote": "your next Wand of Time or Artificer's Wand causes an additional strike for weapon damage plus ${$806201m1+$spa*0.212+$SPI*0.25+$RAP*0.1} Arcane Damage, scaling with Spirit.",
       "observe_spell": 806201,
       "cast_power": 1376,
       "learn": [
@@ -24452,7 +24459,7 @@
       "stat_slope": {
         "stat": "spirit",
         "coefficient": 0.25,
-        "source": "tooltip $spi*0.25 of Discovery 500116 (the bonus hit 806201, Effect[0] NORMALIZED_WEAPON_DMG, Arcane); Arcane spell power and ranged attack power held. Lane F28 (M-2-5) adds the term; before it the slope reads 0. QA Test +1000 Spirit 486 (Effect[0] aura 29 MOD_STAT misc 4, the only effect) at 1000 (control) and 3000 (treatment); spirit (stat 4) read before every cast; spell penetration 823764 in both arms",
+        "source": "tooltip $SPI*0.25 of Discovery 500116 (the bonus hit 806201, Effect[0] NORMALIZED_WEAPON_DMG, Arcane); Arcane spell power and ranged attack power held. Lane F28 (M-2-5) adds the term; before it the slope reads 0. QA Test +1000 Spirit 486 (Effect[0] aura 29 MOD_STAT misc 4, the only effect) at 1000 (control) and 3000 (treatment); spirit (stat 4) read before every cast; spell penetration 823764 in both arms",
         "held": [
           "spell_power",
           "ranged_attack_power"
@@ -24460,7 +24467,7 @@
         "done_factor": true,
         "school": 6
       },
-      "expected_source": "tooltip $spi*0.25 of Discovery 500116 (the bonus hit 806201, Effect[0] NORMALIZED_WEAPON_DMG, Arcane); Arcane spell power and ranged attack power held. Lane F28 (M-2-5) adds the term; before it the slope reads 0. QA Test +1000 Spirit 486 (Effect[0] aura 29 MOD_STAT misc 4, the only effect) at 1000 (control) and 3000 (treatment); spirit (stat 4) read before every cast; spell penetration 823764 in both arms"
+      "expected_source": "tooltip $SPI*0.25 of Discovery 500116 (the bonus hit 806201, Effect[0] NORMALIZED_WEAPON_DMG, Arcane); Arcane spell power and ranged attack power held. Lane F28 (M-2-5) adds the term; before it the slope reads 0. QA Test +1000 Spirit 486 (Effect[0] aura 29 MOD_STAT misc 4, the only effect) at 1000 (control) and 3000 (treatment); spirit (stat 4) read before every cast; spell penetration 823764 in both arms"
     },
     {
       "spell": 801281,
@@ -34310,15 +34317,16 @@
     },
     {
       "spell": 704197,
-      "name": "Discovery bonus hit 806201: weapon damage plus ${$806201m1+$806201ppl1+$spa*0.212+$spi*0.25+$RAP*0.1} with the DBC base 63",
+      "name": "Discovery bonus hit 806201: weapon damage plus ${$806201m1+$spa*0.212+$SPI*0.25+$RAP*0.1} with the DBC base 63",
       "kind": "script_hit",
       "variant": "disc_base",
       "label_suffix": "disc_base",
-      "quote": "your next Wand of Time or Artificer's Wand causes an additional strike for weapon damage plus ${$806201m1+$806201ppl1+$spa*0.212+$spi*0.25+$RAP*0.1} Arcane Damage, scaling with Spirit.",
+      "quote": "your next Wand of Time or Artificer's Wand causes an additional strike for weapon damage plus ${$806201m1+$spa*0.212+$SPI*0.25+$RAP*0.1} Arcane Damage, scaling with Spirit.",
       "hit_spell": 806201,
       "value_spell": 806201,
       "value_effect": 0,
       "normalized_value": true,
+      "value_overrides": true,
       "unresisted": true,
       "casts": [
         [
@@ -34337,7 +34345,7 @@
         ]
       ],
       "settle_ms": 1600,
-      "observe_source": "806201 (the bonus hit of Discovery 500116 Effect[1] aura 42, cast directly as in slope_discovery) Effect[0] SPELL_EFFECT_NORMALIZED_WEAPON_DMG, DmgClass 1 without SPELL_ATTR2_AUTO_REPEAT: BASE_ATTACK (Spell.cpp:616-621), so the main-hand staff 2535 (84.53 to 119.41, normalized speed 3.3) plus attack power / 14 x 3.3, not the wand. Its points: BasePoints 0 + DieSides 1 + RealPointsPerLevel 1.25 x 50 levels (int 62) = 63 at level 60 (G-44: the server follows the DBC value at the cap level; the description now carries $806201ppl1 as the buff tooltip does, Q-ch-18 A), plus the chronomancer_weapon_power_terms terms 0.212 x Arcane spell power + 0.25 x Spirit + 0.1 x ranged attack power (AscensionChronomancerTime.cpp:678-695), read through the 704197 description formula with the measured stats. School Arcane, spell penetration 823764 on the caster: unresisted. 40 casts; the control arm knows 704197 and casts nothing (0 hits of 806201). Q-ch-18 A (2026-12-09): the description states the per-level points and the weapon damage, so no effect override or value override is needed."
+      "observe_source": "806201 (the bonus hit of Discovery 500116 Effect[1] aura 42, cast directly as in slope_discovery) Effect[0] SPELL_EFFECT_NORMALIZED_WEAPON_DMG, DmgClass 1 without SPELL_ATTR2_AUTO_REPEAT: BASE_ATTACK (Spell.cpp:616-621), so the main-hand staff 2535 (84.53 to 119.41, normalized speed 3.3) plus attack power / 14 x 3.3, not the wand. Its points: BasePoints 0 + DieSides 1 + RealPointsPerLevel 1.25 x 50 levels (int 62) = 63 at level 60 (G-44: the server follows the DBC value at the cap level), plus the chronomancer_weapon_power_terms terms 0.212 x Arcane spell power + 0.25 x Spirit + 0.1 x ranged attack power (AscensionChronomancerTime.cpp:678-695), read through the 704197 description formula with the measured stats (value_overrides). The client reads $806201m1 at the Wands skill rank (806201 asks for a wand; CGPlayer_C::SpellUsesWeaponSkill scans every equipped weapon), so with the wand equipped it shows 63; the tool ranks the spell with the class file weapon (staff) only, hence the class file effect_overrides 806201 (lane FX: the lab client rendered $806201m1 + $806201ppl1 as 63 + 62.5 + stats = 162). School Arcane, spell penetration 823764 on the caster: unresisted. 40 casts; the control arm knows 704197 and casts nothing (0 hits of 806201). Q-ch-18 A (2026-12-09): the description states 63 at level 60 through $806201m1 and the stat terms the server reads ($SPI, the effective Spirit, as Player::GetStat)."
     },
     {
       "spell": 706973,
@@ -35837,7 +35845,7 @@
       "kind": "hit_ratio",
       "variant": "rap_slope",
       "label_suffix": "rap_slope",
-      "quote": "your next Wand of Time or Artificer's Wand causes an additional strike for weapon damage plus ${$806201m1+$806201ppl1+$spa*0.212+$spi*0.25+$RAP*0.1} Arcane Damage, scaling with Spirit.",
+      "quote": "your next Wand of Time or Artificer's Wand causes an additional strike for weapon damage plus ${$806201m1+$spa*0.212+$SPI*0.25+$RAP*0.1} Arcane Damage, scaling with Spirit.",
       "observe_spell": 806201,
       "cast_power": 1376,
       "learn": [
