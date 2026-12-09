@@ -793,6 +793,11 @@ void Creature::Update(uint32 diff)
             if (m_deathState != DeathState::Corpse)
                 break;
 
+            // A corpse that died in the air keeps falling in this state; refresh its liquid / floor
+            // state once it lands (Map::CreatureRelocation() deferred it while it fell).
+            if (IsPositionDataUpdatePending() && !isMoving())
+                UpdatePositionData();
+
             if (m_groupLootTimer && lootingGroupLowGUID)
             {
                 if (m_groupLootTimer <= diff)
