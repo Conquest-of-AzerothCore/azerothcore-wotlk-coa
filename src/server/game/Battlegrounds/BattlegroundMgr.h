@@ -70,11 +70,23 @@ struct WargameAdmission
     std::array<std::vector<ObjectGuid>, PVP_TEAMS_COUNT> Rosters;
 };
 
+struct BattlegroundQueueUpdateRequest
+{
+    uint32 ArenaMatchmakerRating;
+    uint8 ArenaType;
+    BattlegroundQueueTypeId QueueTypeId;
+    BattlegroundTypeId TypeId;
+    BattlegroundBracketId BracketId;
+
+    bool operator==(BattlegroundQueueUpdateRequest const&) const = default;
+};
+
 class BattlegroundMgr
 {
 private:
     Battleground* CreateBattlegroundInstance(BattlegroundTypeId bgTypeId,
-        PvPDifficultyEntry const* bracketEntry, uint8 arenaType, bool isRated, bool isWargame);
+        PvPDifficultyEntry const* bracketEntry, uint8 arenaType, bool isRated, bool isWargame,
+        BattlegroundTypeId pickedType = BATTLEGROUND_TYPE_NONE);
     BattlegroundMgr();
     ~BattlegroundMgr();
 
@@ -95,7 +107,9 @@ public:
     Battleground* GetBattlegroundThroughClientInstance(uint32 instanceId, BattlegroundTypeId bgTypeId);
     Battleground* GetBattleground(uint32 instanceID, BattlegroundTypeId bgTypeId);
     Battleground* GetBattlegroundTemplate(BattlegroundTypeId bgTypeId);
-    Battleground* CreateNewBattleground(BattlegroundTypeId bgTypeId, PvPDifficultyEntry const* bracketEntry, uint8 arenaType, bool isRated);
+    Battleground* CreateNewBattleground(BattlegroundTypeId bgTypeId, PvPDifficultyEntry const* bracketEntry,
+        uint8 arenaType, bool isRated, BattlegroundTypeId pickedType = BATTLEGROUND_TYPE_NONE);
+    std::vector<BattlegroundTypeId> RandomBattlegroundOrder(uint32 minLevel);
     // Creates an unstarted private instance. Admission/consent belongs to the Wargame service.
     Battleground* CreateNewWargame(BattlegroundTypeId bgTypeId, PvPDifficultyEntry const* bracketEntry);
     // World-thread service API. The client adapter supplies its invitation deadline;
@@ -114,6 +128,8 @@ public:
 
     void LoadBattlegroundTemplates();
     void DeleteAllBattlegrounds();
+    BattlegroundQueueTypeId RegisterCustomBattlegroundType(BattlegroundTypeId typeId, Battleground* templateInstance,
+        bgRef clone);
 
     // Returns false when the teleport could not start (instance gone, or a
     // synchronous TeleportTo failure) so the accept path can release the
@@ -136,6 +152,7 @@ public:
     static BattlegroundQueueTypeId BGQueueTypeId(BattlegroundTypeId bgTypeId, uint8 arenaType);
     static BattlegroundTypeId BGTemplateId(BattlegroundQueueTypeId bgQueueTypeId);
     static bool IsArenaType(BattlegroundTypeId bgTypeId);
+    static bool IsArenaQueue(BattlegroundQueueTypeId queueTypeId);
     static uint8 BGArenaType(BattlegroundQueueTypeId bgQueueTypeId);
 
     static HolidayIds BGTypeToWeekendHolidayId(BattlegroundTypeId bgTypeId);
@@ -186,7 +203,7 @@ private:
     std::unordered_map<uint64, WargameInvitation> m_WargameInvitations;
     uint64 m_NextWargameInvitation{ 0 };
 
-    std::vector<uint64> m_QueueUpdateScheduler;
+    std::vector<BattlegroundQueueUpdateRequest> m_QueueUpdateScheduler;
     bool   m_ArenaTesting;
     bool   m_Testing;
     Seconds m_NextAutoDistributionTime;
