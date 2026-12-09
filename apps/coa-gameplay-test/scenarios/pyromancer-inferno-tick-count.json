@@ -1,0 +1,254 @@
+{
+  "schema": 1,
+  "name": "Pyromancer: Inferno heals on its DBC periods, 4 times in 5 s and 9 in 10 s",
+  "contract": "Inferno 807944 (Spell.dbc /srv/coa/server-data/dbc, sha 4e4ed9ba): '... for $d, healing up to $806743i party and raid members ... every $t2 sec.' DurationIndex 28 (5 s, 10 s with Scepter of Fire 706860); effect 0 period 4900 ms (trigger 806742, the explosion), effect 1 period 1001 ms (trigger 806743). Live (mentor record M-2f-4, 24 logs, 2 casters, unrefreshed 10 s Infernos): 311 windows show 9 ticks, last tick at 8.99 s (median); explosions at 4.92 s and 9.82 s (medians of 107 windows). The class contract turns both effects into periodic dummies and used to set the periods to 5000 and 1000 ms, which gave 5 ticks in 5 s; it now keeps the DBC periods. Inferno is set on a grouped ally at 1000 of 100000 health by fixture with the caster as its caster, and the talent 806736 is not known, so no critical heal can renew it. Without Scepter of Fire: 4 heals of 806743 on the ally by 4.5 s and still 4 after the end, no end heal before the end and one 806742 at expiry. With Scepter of Fire: no explosion by 4.5 s, one by 5.5 s, 9 heals of 806743 and two 806742 by 11 s, none added at expiry.",
+  "timeout_ms": 90000,
+  "players": [
+    {
+      "id": "caster",
+      "race": 1,
+      "class": 24,
+      "level": 60
+    },
+    {
+      "id": "ally",
+      "race": 1,
+      "class": 24,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let spawn AI and level scaling settle",
+      "ms": 5000
+    },
+    {
+      "action": "group",
+      "actor": "caster",
+      "target": "ally"
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 807944,
+      "stacks": 0,
+      "target": "ally",
+      "caster": "caster"
+    },
+    {
+      "action": "set_health",
+      "actor": "ally",
+      "value": 1000,
+      "maximum": 100000
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_heal_count",
+      "save_as": "base_ticks",
+      "spell": 806743,
+      "target": "ally"
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_heal_count",
+      "save_as": "base_booms",
+      "spell": 806742,
+      "target": "ally"
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 807944,
+      "stacks": 1,
+      "target": "ally",
+      "caster": "caster"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL base: Inferno 807944 engulfs the ally",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 807944,
+      "caster": "caster",
+      "equals": 1
+    },
+    {
+      "action": "wait",
+      "label": "4.5 s into the 5 s Inferno",
+      "ms": 4500
+    },
+    {
+      "action": "assert",
+      "label": "Without Scepter of Fire: 4 heals of 806743 by 4.5 s (1001 ms period)",
+      "actor": "caster",
+      "metric": "spell_heal_count",
+      "spell": 806743,
+      "target": "ally",
+      "relative_to": "base_ticks",
+      "equals": 4
+    },
+    {
+      "action": "assert",
+      "label": "Without Scepter of Fire: no end heal before the duration ends",
+      "actor": "caster",
+      "metric": "spell_heal_count",
+      "spell": 806742,
+      "target": "ally",
+      "relative_to": "base_booms",
+      "equals": 0
+    },
+    {
+      "action": "wait",
+      "label": "past the end of the 5 s Inferno",
+      "ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "Without Scepter of Fire: Inferno is over",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 807944,
+      "caster": "caster",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Without Scepter of Fire: still 4 heals of 806743, no fifth at the end of the 5 s",
+      "actor": "caster",
+      "metric": "spell_heal_count",
+      "spell": 806743,
+      "target": "ally",
+      "relative_to": "base_ticks",
+      "equals": 4
+    },
+    {
+      "action": "assert",
+      "label": "Without Scepter of Fire: one end heal 806742 at expiry",
+      "actor": "caster",
+      "metric": "spell_heal_count",
+      "spell": 806742,
+      "target": "ally",
+      "relative_to": "base_booms",
+      "equals": 1
+    },
+    {
+      "action": "learn",
+      "actor": "caster",
+      "spell": 706860
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 807944,
+      "stacks": 0,
+      "target": "ally",
+      "caster": "caster"
+    },
+    {
+      "action": "set_health",
+      "actor": "ally",
+      "value": 1000,
+      "maximum": 100000
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_heal_count",
+      "save_as": "scepter_ticks",
+      "spell": 806743,
+      "target": "ally"
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_heal_count",
+      "save_as": "scepter_booms",
+      "spell": 806742,
+      "target": "ally"
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 807944,
+      "stacks": 1,
+      "target": "ally",
+      "caster": "caster"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL scepter: Inferno 807944 engulfs the ally",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 807944,
+      "caster": "caster",
+      "equals": 1
+    },
+    {
+      "action": "wait",
+      "label": "4.5 s into the 10 s Inferno",
+      "ms": 4500
+    },
+    {
+      "action": "assert",
+      "label": "With Scepter of Fire: no explosion before 4.9 s",
+      "actor": "caster",
+      "metric": "spell_heal_count",
+      "spell": 806742,
+      "target": "ally",
+      "relative_to": "scepter_booms",
+      "equals": 0
+    },
+    {
+      "action": "wait",
+      "label": "5.5 s",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "With Scepter of Fire: one explosion by 5.5 s (4900 ms period)",
+      "actor": "caster",
+      "metric": "spell_heal_count",
+      "spell": 806742,
+      "target": "ally",
+      "relative_to": "scepter_booms",
+      "equals": 1
+    },
+    {
+      "action": "wait",
+      "label": "11 s, past the end of the 10 s Inferno",
+      "ms": 5500
+    },
+    {
+      "action": "assert",
+      "label": "With Scepter of Fire: Inferno is over",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 807944,
+      "caster": "caster",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "With Scepter of Fire: 9 heals of 806743 in the 10 s",
+      "actor": "caster",
+      "metric": "spell_heal_count",
+      "spell": 806743,
+      "target": "ally",
+      "relative_to": "scepter_ticks",
+      "equals": 9
+    },
+    {
+      "action": "assert",
+      "label": "With Scepter of Fire: two explosions 806742, none at expiry",
+      "actor": "caster",
+      "metric": "spell_heal_count",
+      "spell": 806742,
+      "target": "ally",
+      "relative_to": "scepter_booms",
+      "equals": 2
+    }
+  ]
+}

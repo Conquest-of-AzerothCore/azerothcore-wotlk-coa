@@ -1,0 +1,326 @@
+{
+  "schema": 1,
+  "name": "Stormbringer: the Flurry DoT counts its level term once",
+  "contract": "Flurry 707543 reads \"Command your Air Elemental, causing its next instance of damage to unleash a flurry of air on your target, dealing ${($807555d*1000/$807555T1)*($807555m1+$807555ppl1+$spn*.2)} Nature damage over $807555d,\". Spell.dbc: 807555 Effect[0] PERIODIC_DAMAGE, Amplitude 3000 over DurationIndex 86 (21000 ms) = 7 ticks, BasePoints 58 + DieSides 1 + RealPointsPerLevel 2.5 above SpellLevel 40: 109 a tick at level 60. The class script (AscensionStormbringerPet.cpp, Invigoration proc) has the pet cast 807555 with SPELLVALUE_BASE_POINT0; it passed 807555 Effect[0] CalcValue(owner) = 109 + the owner's Nature spell power x 0.2, and the engine's CalcValue(pet) added the 50-point level term again: 159 a tick (162 with the fixture gear's PvE power 1.019; lot P p09 read 7 ticks of 162). F-33 (ADR 0016) passes the amount before the caster's level, so the engine adds the level term once. The Flurry curse 807464 lands on the dummy with the DoT and raises its Magic damage taken by 2% (owner Q-sb-12 A, ADR 0018). Expected: 7 ticks of 116 at 0 spell power (the double term reads about 169); at +1000 Nature spell power 7 ticks of 330, 2310 in all, where the double term reads about 2674 and a flat DoT 812 (lane F round 13 reads; round 12 read 111 and 2219 under the curse's DBC -2%, a ratio of 1.02 / 0.98). Fixtures: the pet's Invigoration 680918 (aura 79, misc 126, +3% a stack) is cleared before each Flurry so the DoT snapshots no pet damage bonus; crits off 16255 at -100; spell penetration 823764; the dummy holds Raid Debuff 14 (60) 530414 (aura 186 attacker spell hit chance, misc 127) at +100 so the pet's DoT cannot miss (a level-60 pet's spell hit is 96% against a level-60 target: Unit::MagicSpellHitResult).",
+  "timeout_ms": 130000,
+  "players": [
+    {
+      "id": "sb",
+      "race": 1,
+      "class": 16,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "dummy",
+      "owner": "sb",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "distance": 8.0,
+      "stationary": true,
+      "min_level_armor": true
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let level scaling settle",
+      "ms": 5000
+    },
+    {
+      "action": "learn",
+      "actor": "sb",
+      "spell": 804019
+    },
+    {
+      "action": "cast",
+      "actor": "sb",
+      "spell": 804019,
+      "target": "sb"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Air Elemental 500941 is summoned",
+      "actor": "sb",
+      "metric": "pet_entry",
+      "equals": 500941,
+      "within_ms": 24000
+    },
+    {
+      "action": "wait",
+      "label": "Let the pet settle",
+      "ms": 1000
+    },
+    {
+      "action": "pet_stance",
+      "actor": "sb",
+      "stance": 0
+    },
+    {
+      "action": "learn",
+      "actor": "sb",
+      "spell": 707543
+    },
+    {
+      "action": "select",
+      "actor": "sb",
+      "target": "dummy"
+    },
+    {
+      "action": "set_aura",
+      "actor": "sb",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "sb",
+      "spell": 16255,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "sb",
+      "spell": 16255,
+      "stacks": 1,
+      "effect": 0,
+      "amount": -100
+    },
+    {
+      "action": "set_aura",
+      "actor": "sb",
+      "spell": 530414,
+      "stacks": 1,
+      "target": "dummy"
+    },
+    {
+      "action": "set_aura",
+      "actor": "sb",
+      "spell": 530414,
+      "stacks": 1,
+      "target": "dummy",
+      "effect": 0,
+      "amount": 100
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the dummy gives attackers +100% spell hit for the Flurry DoT",
+      "actor": "dummy",
+      "metric": "spell_hit_bonus_taken",
+      "spell": 807555,
+      "equals": 100
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: 0 Nature spell power",
+      "actor": "sb",
+      "metric": "spell_power",
+      "school": 3,
+      "equals": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "sb",
+      "spell": 803102,
+      "stacks": 100
+    },
+    {
+      "action": "set_aura",
+      "actor": "sb",
+      "spell": 706668,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "sb",
+      "spell": 680918,
+      "stacks": 0,
+      "pet": true
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the pet holds no Invigoration before the Flurry (sp0)",
+      "actor": "sb",
+      "metric": "pet_aura_stacks",
+      "spell": 680918,
+      "equals": 0
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "sb",
+      "spell": 707543
+    },
+    {
+      "action": "cast",
+      "actor": "sb",
+      "spell": 707543,
+      "target": "dummy"
+    },
+    {
+      "action": "attack",
+      "actor": "sb",
+      "target": "dummy",
+      "pet": true
+    },
+    {
+      "action": "wait",
+      "label": "The pet's next hit applies the Flurry DoT (sp0)",
+      "ms": 8000
+    },
+    {
+      "action": "pet_stance",
+      "actor": "sb",
+      "stance": 0
+    },
+    {
+      "action": "wait",
+      "label": "The 21 s DoT runs out (sp0)",
+      "ms": 22000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the Flurry DoT ticks 7 times",
+      "actor": "sb",
+      "metric": "spell_damage_count",
+      "spell": 807555,
+      "target": "dummy",
+      "pet": true,
+      "equals": 7
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the smallest tick is 116 (level term once, Flurry curse +2% Magic damage taken); twice would read about 169",
+      "actor": "sb",
+      "metric": "spell_damage_min",
+      "spell": 807555,
+      "target": "dummy",
+      "pet": true,
+      "min": 115,
+      "max": 117
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the largest tick is 116 too",
+      "actor": "sb",
+      "metric": "spell_damage_max",
+      "spell": 807555,
+      "target": "dummy",
+      "pet": true,
+      "min": 115,
+      "max": 117
+    },
+    {
+      "action": "snapshot",
+      "label": "Flurry damage before the +1000 spell power DoT",
+      "actor": "sb",
+      "metric": "spell_damage_total",
+      "spell": 807555,
+      "target": "dummy",
+      "pet": true,
+      "save_as": "dot_sp1000"
+    },
+    {
+      "action": "set_aura",
+      "actor": "sb",
+      "spell": 10030,
+      "stacks": 1,
+      "amount": 1000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: QA Test +1000 SP 10030 gives 1000 Nature spell power",
+      "actor": "sb",
+      "metric": "spell_power",
+      "school": 3,
+      "min": 999.5,
+      "max": 1000.5,
+      "within_ms": 1500
+    },
+    {
+      "action": "set_aura",
+      "actor": "sb",
+      "spell": 803102,
+      "stacks": 100
+    },
+    {
+      "action": "set_aura",
+      "actor": "sb",
+      "spell": 706668,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "sb",
+      "spell": 680918,
+      "stacks": 0,
+      "pet": true
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the pet holds no Invigoration before the Flurry (sp1000)",
+      "actor": "sb",
+      "metric": "pet_aura_stacks",
+      "spell": 680918,
+      "equals": 0
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "sb",
+      "spell": 707543
+    },
+    {
+      "action": "cast",
+      "actor": "sb",
+      "spell": 707543,
+      "target": "dummy"
+    },
+    {
+      "action": "attack",
+      "actor": "sb",
+      "target": "dummy",
+      "pet": true
+    },
+    {
+      "action": "wait",
+      "label": "The pet's next hit applies the Flurry DoT (sp1000)",
+      "ms": 8000
+    },
+    {
+      "action": "pet_stance",
+      "actor": "sb",
+      "stance": 0
+    },
+    {
+      "action": "wait",
+      "label": "The 21 s DoT runs out (sp1000)",
+      "ms": 22000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the second Flurry DoT ticked 7 times",
+      "actor": "sb",
+      "metric": "spell_damage_count",
+      "spell": 807555,
+      "target": "dummy",
+      "pet": true,
+      "equals": 14
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: at +1000 Nature spell power the DoT deals 7 x 330 = 2310 (0.2 x 1000 a tick); the level term twice reads about 2674, a flat DoT 812",
+      "actor": "sb",
+      "metric": "spell_damage_total",
+      "spell": 807555,
+      "target": "dummy",
+      "pet": true,
+      "relative_to": "dot_sp1000",
+      "min": 2290,
+      "max": 2330
+    }
+  ]
+}

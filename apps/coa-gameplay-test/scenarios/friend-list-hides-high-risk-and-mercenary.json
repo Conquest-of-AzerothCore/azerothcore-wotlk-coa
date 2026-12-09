@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "name": "Friend list shows High-Risk and Mercenary players only to mutual friends and GMs",
+  "contract": "SocialMgr::GetFriendInfo reports a Mercenary, or a High-Risk player of the opposite faction, as offline with no zone to a one-way friend; once both have each other as friends it reports them online with their zone. A GM account always sees them online, and an ordinary friend stays online for a one-way friend.",
+  "players": [
+    { "id": "viewer", "race": 1, "class": 1, "level": 20 },
+    { "id": "merc", "race": 1, "class": 1, "level": 20 },
+    { "id": "horde_risk", "race": 2, "class": 1, "level": 20 },
+    { "id": "plain", "race": 1, "class": 1, "level": 20 },
+    { "id": "gm", "race": 1, "class": 1, "level": 20, "security": 3 }
+  ],
+  "steps": [
+    { "action": "wait", "ms": 3000 },
+    { "action": "set_aura", "actor": "merc", "spell": 1004019, "stacks": 1 },
+    { "action": "set_aura", "actor": "merc", "spell": 9930874, "stacks": 1 },
+    { "action": "set_aura", "actor": "horde_risk", "spell": 1004019, "stacks": 1 },
+    { "action": "befriend", "actor": "viewer", "target": "merc" },
+    { "action": "befriend", "actor": "viewer", "target": "horde_risk" },
+    { "action": "befriend", "actor": "viewer", "target": "plain" },
+    { "action": "befriend", "actor": "gm", "target": "merc" },
+    { "action": "assert", "actor": "viewer", "metric": "friend_status", "target": "merc", "equals": 0 },
+    { "action": "assert", "actor": "viewer", "metric": "friend_area", "target": "merc", "equals": 0 },
+    { "action": "assert", "actor": "viewer", "metric": "friend_status", "target": "horde_risk", "equals": 0 },
+    { "action": "assert", "actor": "viewer", "metric": "friend_area", "target": "horde_risk", "equals": 0 },
+    { "action": "assert", "actor": "viewer", "metric": "friend_status", "target": "plain", "equals": 1 },
+    { "action": "assert", "actor": "gm", "metric": "friend_status", "target": "merc", "equals": 1 },
+    { "action": "assert", "actor": "gm", "metric": "friend_area", "target": "merc", "min": 1 },
+    { "action": "befriend", "actor": "merc", "target": "viewer" },
+    { "action": "befriend", "actor": "horde_risk", "target": "viewer" },
+    { "action": "assert", "actor": "viewer", "metric": "friend_status", "target": "merc", "equals": 1 },
+    { "action": "assert", "actor": "viewer", "metric": "friend_area", "target": "merc", "min": 1 },
+    { "action": "assert", "actor": "viewer", "metric": "friend_status", "target": "horde_risk", "equals": 1 },
+    { "action": "assert", "actor": "viewer", "metric": "friend_area", "target": "horde_risk", "min": 1 }
+  ]
+}

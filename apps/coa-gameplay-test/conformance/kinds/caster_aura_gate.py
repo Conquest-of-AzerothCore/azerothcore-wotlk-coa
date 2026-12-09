@@ -25,6 +25,17 @@ class CasterAuraGateSpec:
     earned_learn: tuple[int, ...] = ()
     known_probes: tuple[int, ...] = ()
     blocked_reason: int = SPELL_FAILED_CASTER_AURASTATE
+    gate_auras: tuple[tuple[int, int], ...] = ()
+
+
+def gate_auras_of(entry: dict) -> tuple[tuple[int, int], ...]:
+    raw = entry.get('gate_auras', [])
+    if not isinstance(raw, list) or not all(
+            isinstance(pair, list) and len(pair) == 2 and all(type(value) is int and value > 0 for value in pair)
+            for pair in raw) or len({spell for spell, _ in raw}) != len(raw):
+        raise ValueError(f'{entry["spell"]} {KIND} gate_auras is a list of distinct [spell, stacks] pairs, not '
+                         f'{raw!r}')
+    return tuple((spell, stacks) for spell, stacks in raw)
 
 
 def caster_aura_gate_spec(entry: dict) -> CasterAuraGateSpec:
@@ -35,7 +46,8 @@ def caster_aura_gate_spec(entry: dict) -> CasterAuraGateSpec:
     spec = CasterAuraGateSpec(int(entry['spell']), entry['name'], entry['quote'],
                               None if entry.get('crit_ability') is None else int(entry['crit_ability']),
                               entry.get('force_crit'), tuple(int(spell) for spell in entry.get('earned_learn', ())),
-                              tuple(int(spell) for spell in entry.get('known_probes', ())), blocked_reason)
+                              tuple(int(spell) for spell in entry.get('known_probes', ())), blocked_reason,
+                              gate_auras_of(entry))
     if (spec.crit_ability is None) != (spec.force_crit is None):
         raise ValueError(f'{spec.spell} {KIND} earns the aura by a crit_ability with a force_crit, or not at all')
     if spec.force_crit is not None and spec.force_crit not in FORCE_CRIT_RATINGS:
@@ -45,6 +57,8 @@ def caster_aura_gate_spec(entry: dict) -> CasterAuraGateSpec:
         raise ValueError(f'{spec.spell} {KIND} learns and probes spells for the earned arm only')
     if spec.crit_ability == spec.spell:
         raise ValueError(f'{spec.spell} {KIND} earns its aura by another ability than the gated spell')
+    if spec.gate_auras and spec.crit_ability is not None:
+        raise ValueError(f'{spec.spell} {KIND} sets gate_auras for the fixture arms only, not with an earned arm')
     return spec
 
 
@@ -98,7 +112,11 @@ def caster_aura_gate_scenario(class_file: dict, spec: CasterAuraGateSpec) -> tup
              + (relocate_steps(ALLY, distance) if target == ALLY else []) + known_reads(spec, 'rank_only'))
     if spec.crit_ability is not None:
         steps += crit_steps(records, spec, aura, distance, probe_label(spec.spell, f'aura {aura}', 'rank_only'))
-    steps += ([aura_step(aura, 0)] + attempt(spec.spell, facts, MOMENTS[0])
+    if aura in {spell for spell, _ in spec.gate_auras}:
+        raise ValueError(f'{spec.spell} {KIND} gate_auras holds the CasterAuraSpell {aura} itself')
+    steps += ([aura_step(aura, 0)] + [aura_step(spell, 0) for spell, _ in spec.gate_auras]
+              + attempt(spec.spell, facts, MOMENTS[0])
+              + [aura_step(spell, stacks) for spell, stacks in spec.gate_auras]
               + [aura_step(aura, 1)] + attempt(spec.spell, facts, MOMENTS[1]))
     expected = {MOMENTS[0]: spec.blocked_reason, MOMENTS[1]: NO_CAST_FAILURE}
     reason_text = (f'SPELL_FAILED_CASTER_AURASTATE ({SPELL_FAILED_CASTER_AURASTATE})'
@@ -108,6 +126,9 @@ def caster_aura_gate_scenario(class_file: dict, spec: CasterAuraGateSpec) -> tup
     contract = (f'{spec.spell} is attempted at {aimed_at} without its CasterAuraSpell {aura} on the caster and must be '
                 f'refused with {reason_text}; with {aura} set '
                 f'(harness set_aura, the gate fixture) the same attempt must succeed.')
+    if spec.gate_auras:
+        contract += (f' The gate auras {[list(pair) for pair in spec.gate_auras]} ([spell, stacks]) are cleared with '
+                     f'{aura} in the blocked arm and set right before {aura} in the allowed arm.')
     if spec.crit_ability is not None:
         steps += ([{'action': 'wait', 'label': f'{spec.spell} cast and global cooldown',
                     'ms': facts.cast_time_ms + GCD_WAIT_MS}]

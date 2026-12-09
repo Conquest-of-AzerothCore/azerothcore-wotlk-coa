@@ -12,8 +12,8 @@ from classes import ClassSpell, class_spells
 from behaviours import STRIKER, NotModelled, behaviour_scenario
 from block_value import BLOCK_VALUE_LABEL, BLOCK_VALUE_TERMS
 from heal_pct import HEAL_PCT_LABEL, HEAL_PCT_TERMS, heal_pct_amount, heal_pct_percent
-from compare import PER_LEVEL_ROUNDING, Run, Verdict, judge_hit
-from conformance import target_gate_arms
+from compare import PER_LEVEL_ROUNDING, Run, Verdict, done_damage_fold, judge_hit
+from conformance import known_modifiers, target_gate_arms
 from hits import (CLOSED, HIT_CHECKS, MAX_SCENARIO_MS, UNMODELLED, HitModel, Modifier, Unmodelled, WeaponProfile,
                   casts_needed, dual_target_entry, effect_hit, expected_hit, floored_casts, hit_kind, hit_parts,
                   hit_location, hit_scenario,
@@ -22,11 +22,12 @@ from hits import (CLOSED, HIT_CHECKS, MAX_SCENARIO_MS, UNMODELLED, HitModel, Mod
                   rank_hit, reference_caster, reference_hit_model, reference_melee_model, reference_script_hit_model,
                   rolled_values, script_hit_model, rank_hit_effect, hit_measurements,
                   scheduled_casts, self_stack_multiplier, weapon_attacker, weapon_profile, base_mana_steps,
-                  taken_by, taken_modifiers)
+                  taken_by, taken_modifiers, KNOWN_AURA_SPELL_MODIFIERS, SPELL_DAMAGE_MODIFIER,
+                  spell_damage_modifiers)
 from custom_attr import CustomAttributes
 from mitigation import (REFERENCE_TARGET, MitigationModel, TargetProfile, armor_reduction, average_resist,
                         expected_mitigation, partial_resist_shares)
-from profile import CASTER, load_class_file, load_fixture_class_file, measurement
+from profile import CASTER, known_aura_label, load_class_file, load_fixture_class_file, measurement
 from tooltip import CasterStats, Displayed, Readout, read_tooltip, weapon_skill_spells
 from values import (ALLY, CAST_MARGIN_MS, CHARGE_OFFSET_YD, DUMMY_DISTANCE, GAP_CLOSER_DISTANCE, NOMINAL_MELEE_RANGE_YD,
                     TARGET, UNREADABLE, Expectation, armed_for, cast_distance, missile_wait_ms, value_scenario)
@@ -1983,6 +1984,7 @@ class ValueSpellRollTest(unittest.TestCase):
 from test_script_hit_engage import ScriptHitEngageTests  # noqa: E402,F401
 from test_script_hit_relocate import ScriptHitRelocateTests  # noqa: E402,F401
 from test_tooltip_corrections import OnlyInsertedTests, TooltipCorrectionTests  # noqa: E402,F401
+from test_rank_hit_ranged_requirement import ChargeRestoreTests, RangedRequirementTests  # noqa: E402,F401
 
 
 
@@ -2038,6 +2040,56 @@ class DamageFromCasterAndLevelPointsTest(unittest.TestCase):
 
 
 @unittest.skipUnless(DBC_DIR.is_dir(), f'client DBC set not found at {DBC_DIR}')
+class KnownAuraSpellDamageModifierTest(unittest.TestCase):
+    STORMBRINGER_CLASS_ID = 16
+    CLASS_AURA = 887004
+    ARM_OF_THORIM, CALL_LIGHTNING = 567520, 501395
+
+    @classmethod
+    def setUpClass(cls):
+        cls.plain = load_class_file(cls.STORMBRINGER_CLASS_ID)
+        cls.plain.pop(KNOWN_AURA_SPELL_MODIFIERS, None)
+        cls.opted = {**cls.plain, KNOWN_AURA_SPELL_MODIFIERS: True}
+
+    def factors(self, class_file: dict, rank_id: int) -> list[tuple[int, int]]:
+        model = reference_hit_model(class_file, rank_id)
+        return [(modifier.aura, modifier.percent) for modifier in model.modifiers]
+
+    def test_the_class_aura_spell_modifier_raises_its_masked_spell_only_when_opted_in(self):
+        self.assertIn(self.CLASS_AURA, self.plain['known_auras'])
+        self.assertEqual(self.factors(self.plain, self.ARM_OF_THORIM), [(341, 36)])
+        self.assertEqual(self.factors(self.opted, self.ARM_OF_THORIM), [(341, 36), (108, 10)])
+        self.assertEqual(self.factors(self.opted, self.CALL_LIGHTNING), [(341, 36)])
+        plain = reference_hit_model(self.plain, self.ARM_OF_THORIM).mean
+        opted = reference_hit_model(self.opted, self.ARM_OF_THORIM).mean
+        self.assertAlmostEqual(opted / plain, 1.10, delta=0.001)
+        self.assertEqual(reference_hit_model(self.opted, self.CALL_LIGHTNING).mean,
+                         reference_hit_model(self.plain, self.CALL_LIGHTNING).mean)
+
+    def test_a_damage_spell_modifier_never_reaches_a_periodic_amount(self):
+        records = records_of(self.opted)
+        self.assertEqual(spell_damage_modifiers(self.opted, records, [self.CLASS_AURA], self.ARM_OF_THORIM,
+                                                'periodic_damage'), ())
+        self.assertEqual(len(spell_damage_modifiers(self.opted, records, [self.CLASS_AURA], self.ARM_OF_THORIM,
+                                                    'school')), 1)
+
+    def test_the_manifest_rows_carry_the_spell_modifier_apart_from_the_school_modifiers(self):
+        plain_rows = known_modifiers(self.plain)
+        opted_rows = known_modifiers(self.opted)
+        self.assertEqual(opted_rows[:len(plain_rows)], plain_rows)
+        added = opted_rows[len(plain_rows):]
+        self.assertEqual([(row['spell_id'], row['effect_index'], row['aura'], row['percent'], row['applies_to'],
+                           row['class_mask']) for row in added],
+                         [(self.CLASS_AURA, 2, 108, 10, SPELL_DAMAGE_MODIFIER, [0, 2, 0])])
+        periodic = Expectation(label='aura_amount #0', check='aura_amount', spell_id=1, rank_id=1, effect_index=0,
+                               displayed='1', rule='read')
+        tooltips = types.SimpleNamespace(spell_field=lambda spell, field: 3 if field.startswith('EffectApply') else 8)
+        run = Run(key='k', status='passed', message='', values={known_aura_label(self.CLASS_AURA): 1.0}, steps=[],
+                  max_step_ms=None)
+        self.assertIsNone(done_damage_fold(periodic, run, tooltips, (1, 0), added))
+        self.assertAlmostEqual(done_damage_fold(periodic, run, tooltips, (1, 0), opted_rows).factor, 1.36)
+
+@unittest.skipUnless(DBC_DIR.is_dir(), f'client DBC set not found at {DBC_DIR}')
 class PlainWeaponAndDawnBladeHitTests(unittest.TestCase):
     DAWN_BLADE = 574343
     SABER_SLASH_FIRE = 680230
@@ -2079,6 +2131,62 @@ class PlainWeaponAndDawnBladeHitTests(unittest.TestCase):
         for bad in (680515, 501342):
             with self.subTest(spell=bad), self.assertRaises(Unmodelled):
                 reference_hit_model(self.witch_hunter(plain_weapon_hits=[bad]), bad)
+
+
+
+class UntokenedWeaponFlatTests(unittest.TestCase):
+    BARBARIAN_CLASS_ID = 12
+    SPITE = 520541
+    SOURCE = 'Spell.dbc 520541 Effect[0] NORMALIZED_WEAPON_DMG BasePoints 0 DieSides 1, no tooltip token'
+
+    def class_file(self, entry: dict | None) -> dict:
+        barbarian = load_class_file(self.BARBARIAN_CLASS_ID)
+        kept = {key: value for key, value in barbarian.items() if key != 'untokened_weapon_flats'}
+        return {**kept, **({'untokened_weapon_flats': {str(self.SPITE): entry}} if entry is not None else {})}
+
+    @unittest.skipUnless(DBC_DIR.is_dir(), f'client DBC set not found at {DBC_DIR}')
+    def test_an_unlisted_untokened_flat_stays_unmodelled(self):
+        with self.assertRaises(Unmodelled) as raised:
+            reference_hit_model(self.class_file(None), self.SPITE)
+        self.assertIn('effect 0 has no readable tooltip value', raised.exception.reason)
+
+    @unittest.skipUnless(DBC_DIR.is_dir(), f'client DBC set not found at {DBC_DIR}')
+    def test_a_listed_flat_adds_its_dbc_points_inside_the_weapon_percent(self):
+        listed = self.class_file({'effect': 0, 'source': self.SOURCE})
+        model = reference_hit_model(listed, self.SPITE)
+        self.assertEqual(model.kind, 'weapon')
+        self.assertIn(f'{self.SPITE} effect 0 points 1', model.displayed)
+        armed = armed_for(listed, records_of(listed), self.SPITE)
+        weapon = weapon_profile(armed)
+        caster = weapon_attacker(records_of(listed), self.SPITE, reference_caster(armed))
+        roll_mean = (weapon.min_damage + weapon.max_damage) / 2 + caster.ap / 14.0 * weapon.normalized_speed
+        self.assertAlmostEqual(model.tooltip_mean, 1.25 * (roll_mean + 1), places=6)
+
+    @unittest.skipUnless(DBC_DIR.is_dir(), f'client DBC set not found at {DBC_DIR}')
+    def test_mutant_points_left_out_of_the_roll_move_the_tooltip_mean(self):
+        listed = self.class_file({'effect': 0, 'source': self.SOURCE})
+        model = reference_hit_model(listed, self.SPITE)
+        with mock.patch('hits.effect_points', return_value=0):
+            dropped = reference_hit_model(listed, self.SPITE)
+        self.assertAlmostEqual(model.tooltip_mean - dropped.tooltip_mean, 1.25, places=6)
+
+    @unittest.skipUnless(DBC_DIR.is_dir(), f'client DBC set not found at {DBC_DIR}')
+    def test_an_effect_that_is_not_a_flat_weapon_effect_is_refused(self):
+        with self.assertRaises(Unmodelled) as raised:
+            reference_hit_model(self.class_file({'effect': 1, 'source': self.SOURCE}), self.SPITE)
+        self.assertIn('not a flat weapon effect', raised.exception.reason)
+
+    @unittest.skipUnless(DBC_DIR.is_dir(), f'client DBC set not found at {DBC_DIR}')
+    def test_an_entry_without_a_source_or_with_a_foreign_effect_index_is_rejected(self):
+        for entry in ({'effect': 0}, {'effect': 0, 'source': ' '}, {'effect': 5, 'source': self.SOURCE},
+                      {'effect': 0, 'source': self.SOURCE, 'points': 1}):
+            with self.subTest(entry=entry), self.assertRaises(ValueError):
+                reference_hit_model(self.class_file(entry), self.SPITE)
+
+    def test_the_finished_class_files_hold_no_untokened_weapon_flats(self):
+        for class_id in (13, 14, 15, 17, 18, 19, 20, 21, 23, 25, 26, 27, 28, 29, 30, 31):
+            with self.subTest(class_id=class_id):
+                self.assertNotIn('untokened_weapon_flats', load_class_file(class_id))
 
 
 if __name__ == '__main__':

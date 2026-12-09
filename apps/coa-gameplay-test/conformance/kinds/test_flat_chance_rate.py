@@ -723,6 +723,92 @@ class FlatChanceAdditiveMetricsTests(unittest.TestCase):
         self.assertEqual(flat_chance_verdict(base_verdict(exp), FakeRun(bad_setup), exp.model).status, 'unmeasured')
 
 
+VOLT = 501409
+FORKED_LIGHTNING = 582304
+LIGHTNING_ROD = {
+    'spell': 300609, 'name': 'Lightning Rod (Volt spread rate)', 'kind': 'flat_chance_rate', 'variant': 'spread_rate',
+    'label_suffix': 'spread_rate',
+    'quote': 'Damage dealt by Forked Lightning now has a $h% chance to spread an active Volt on your target to each '
+             'affected enemy.', 'chance_pct': 15, 'learn': [VOLT], 'trigger_spell': FORKED_LIGHTNING,
+    'cast_power': 1535, 'dummy_distance': 8, 'attempt_auras': [RESIST],
+    'setup': {'spell': VOLT, 'target': 'dummy', 'power': 1535, 'every': 1, 'stop_aura': True, 'verify_aura': True},
+    'layout': [{'do': 'start'}, {'do': 'setup', 'wait_ms': 1600}, {'do': 'trigger', 'wait_ms': 2300},
+               {'do': 'end'}],
+    'trial': {'metric': 'spell_damage_count', 'spell': FORKED_LIGHTNING, 'target': 'dummy'},
+    'event': {'metric': 'aura', 'spell': VOLT, 'target': 'spare'},
+    'spare': {'gap_yd': 3, 'radius_yd': 8, 'source': 'SpellRadius 14 of Lightning Rod 300928 effect 0'},
+    'cycles': 84, 'unlearned_cycles': 2, 'trials_per_cycle': 1, 'parts': 27, 'streams': 6,
+    'isolation': {'reach_yd': 10, 'source': 'Forked Lightning chain jump 10 yd (magic default)'}}
+
+
+@unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')
+class FlatChanceSpareTests(unittest.TestCase):
+    def test_every_stream_reads_and_clears_the_event_aura_on_its_own_spare(self):
+        scenario, [expectation] = behaviour_scenario(CLASS_FILE, LIGHTNING_ROD)
+        run.validate(scenario, run.SIMULATED_CLOCK)
+        spares = [creature for creature in scenario['creatures'] if creature['id'].startswith('spare')]
+        dummies = {creature['id']: creature for creature in scenario['creatures']
+                   if creature['id'].startswith('dummy')}
+        self.assertEqual([creature['id'] for creature in spares], ['spare'] + [f'spare{i}' for i in range(1, 6)])
+        for index, spare in enumerate(spares):
+            dummy = dummies['dummy' if index == 0 else f'dummy{index}']
+            self.assertEqual(spare['owner'], dummy['owner'])
+            self.assertEqual((spare['dx'], spare['dy']), (dummy['distance'] - 3, 0))
+        cycles = 86
+        reads = [step for step in scenario['steps'] if step.get('metric') == 'aura' and step['spell'] == VOLT
+                 and step['actor'].startswith('spare')]
+        self.assertEqual(len(reads), 6 * cycles * 2)
+        self.assertTrue(all(step['caster'] == step['actor'].replace('spare', 'caster') for step in reads))
+        clears = [step for step in scenario['steps'] if step['action'] == 'set_aura' and step['stacks'] == 0
+                  and step.get('target', '').startswith('spare')]
+        self.assertEqual(len(clears), 6 * cycles)
+        placed = [step for step in scenario['steps'] if step['action'] == 'assert'
+                  and step['label'].endswith('caster to spare distance')]
+        self.assertEqual(len(placed), 6)
+        self.assertTrue(all(step['min'] <= 8.544 <= step['max'] for step in placed))
+        crossing = [step for step in scenario['steps'] if step['action'] == 'assert' and ' spare ' in step['label']
+                    and step['metric'] == 'spell_damage_count']
+        self.assertEqual(len(crossing), 6 * 5 * len({step['spell'] for step in crossing}))
+        self.assertEqual(expectation.model['spare'], {'gap_yd': 3.0, 'radius_yd': 8.0})
+        self.assertIn('spare', scenario['contract'])
+
+    def test_a_single_stream_spare_stands_between_the_caster_and_its_dummy(self):
+        entry = {key: value for key, value in LIGHTNING_ROD.items() if key not in ('streams', 'isolation')}
+        scenario, _ = behaviour_scenario(CLASS_FILE, {**entry, 'cycles': 500})
+        spare = next(creature for creature in scenario['creatures'] if creature['id'] == 'spare')
+        self.assertEqual((spare['dx'], spare['dy']), (5, 0))
+        placed = [step for step in scenario['steps'] if step.get('label', '').endswith('caster to spare distance')]
+        self.assertEqual([(step['min'], step['max']) for step in placed], [(4.5, 5.5)])
+
+    def test_a_leaked_spare_copy_at_a_cycle_start_is_unmeasured(self):
+        _, [expectation] = behaviour_scenario(CLASS_FILE, LIGHTNING_ROD)
+        values = {item['label']: (item['min'] + item['max']) / 2 for item in expectation.model['isolation']}
+        trials = 0.0
+        for arm in expectation.model['arms']:
+            for label in arm['setup_auras']:
+                values[label] = 1.0
+            for segment in arm['segments']:
+                values[segment['start trials']], values[segment['end trials']] = trials, trials + 1
+                values[segment['start events']], values[segment['end events']] = 0.0, 0.0
+                trials += 1
+        leaked = dict(values)
+        segment = expectation.model['arms'][1]['segments'][0]
+        leaked[segment['start events']] = leaked[segment['end events']] = 1.0
+        self.assertEqual(flat_chance_verdict(base_verdict(expectation), FakeRun(leaked), expectation.model).status,
+                         'unmeasured')
+
+    def test_refused_spare_inputs(self):
+        for changes in ({'spare': {'gap_yd': 8, 'radius_yd': 8, 'source': 'x'}},
+                        {'spare': {'gap_yd': 3, 'radius_yd': 8}},
+                        {'spare': None},
+                        {'event': {'metric': 'aura', 'spell': VOLT, 'target': 'dummy'}},
+                        {'event': {'metric': 'spell_cast_count', 'spell': VOLT, 'target': 'spare'}},
+                        {'streams': 7}):
+            entry = {key: value for key, value in {**LIGHTNING_ROD, **changes}.items() if value is not None}
+            with self.subTest(changes=changes), self.assertRaises(ValueError):
+                behaviour_scenario(CLASS_FILE, entry)
+
+
 TRUESHOT = 520590
 STAR_GUIDED_ARROWS = {
     'spell': 524642, 'name': 'Star-Guided Arrows (Trueshot charge rate)', 'kind': 'flat_chance_rate',
@@ -1120,6 +1206,110 @@ class FlatChanceCertainTests(unittest.TestCase):
                 self.built(**changes)
         self.built(cycles=359)
 
+
+
+SCRAP = 801816
+SCRAP_CAP = 100
+SCRAP_GAIN = {'spell': 504525, 'name': 'Cogmaster (each proc generates exactly 3 Scrap)', 'kind': 'flat_chance_rate',
+              'variant': 'scrap_gain', 'label_suffix': 'scrap_gain',
+              'quote': 'and gives ranged critical strikes a $h% chance to generate 3 Scrap.', 'chance_pct': 50,
+              'amount_only': True, 'talents': [504525], 'learn': [500561], 'trigger_spell': 500561,
+              'trigger_target': 'dummy', 'cast_power': 1740,
+              'layout': [{'do': 'start'}, {'do': 'trigger', 'wait_ms': 3100}, {'do': 'end'}],
+              'trial': {'metric': 'spell_damage_count', 'spell': 500561, 'target': 'dummy', 'critical': True},
+              'event': {'metric': 'aura_stacks', 'spell': SCRAP, 'reset': 10}, 'events_per_proc': 3,
+              'cycles': 16, 'unlearned_cycles': 12, 'trials_per_cycle': 1, 'parts': 1,
+              'player_ratings': {'ranged_crit_rating': 100000}, 'dummy_distance': 7}
+
+
+def gained_run(expectation, rises: dict, start: float = 10.0) -> FakeRun:
+    values = {}
+    for arm in expectation.model['arms']:
+        for index, segment in enumerate(arm['segments']):
+            trials, rise = rises.get((arm['name'], index), (1, 0))
+            values.update({segment['start trials']: 10.0 * index, segment['end trials']: 10.0 * index + trials,
+                           segment['start events']: start, segment['end events']: start + rise})
+    return FakeRun(values)
+
+
+@unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')
+class FlatChanceAuraStacksTests(unittest.TestCase):
+    def built(self, **changes):
+        return behaviour_scenario(load_class_file(28), {**SCRAP_GAIN, **changes})
+
+    def judged(self, rises: dict, start: float = 10.0):
+        _, [expectation] = self.built()
+        return flat_chance_verdict(base_verdict(expectation), gained_run(expectation, rises, start),
+                                   expectation.model)
+
+    def treated(self, gains: int, rise: float = 3) -> dict:
+        return {('treatment', index): (1, rise) for index in range(gains)}
+
+    def test_each_cycle_resets_the_aura_before_its_start_read_and_reads_its_stacks_at_both_ends(self):
+        scenario, [expectation] = self.built()
+        run.validate(scenario, run.SIMULATED_CLOCK)
+        steps = scenario['steps']
+        resets = [index for index, step in enumerate(steps) if step['action'] == 'set_aura'
+                  and step['spell'] == SCRAP and step['stacks'] == 10]
+        reads = [index for index, step in enumerate(steps) if step.get('metric') == 'aura_stacks']
+        self.assertEqual(len(resets), 28)
+        self.assertEqual(len(reads), 56)
+        self.assertTrue(all(steps[index]['spell'] == SCRAP and steps[index]['actor'] == 'caster'
+                            and 'caster' not in steps[index] for index in reads))
+        self.assertTrue(all(reads[2 * cycle] > resets[cycle] for cycle in range(28)))
+        self.assertEqual(expectation.model['gain'], {'aura': SCRAP, 'amount': 3, 'cap': SCRAP_CAP})
+        self.assertTrue(expectation.model['amount_only'])
+        self.assertEqual([arm['minimum'] for arm in expectation.model['arms']], [10, 10])
+        self.assertIn('every gain is exactly 3 stacks', scenario['contract'])
+
+    def test_whole_gains_of_the_stated_amount_pass_and_report_it(self):
+        verdict = self.judged(self.treated(6))
+        self.assertEqual(verdict.status, 'ok')
+        self.assertEqual((verdict.measured, verdict.expected), (3.0, 3.0))
+        self.assertIn('6 gains of exactly 3 stacks in 16 trials', verdict.explanation)
+
+    def test_a_gain_of_another_amount_alerts(self):
+        for rise in (2, 4, 6):
+            with self.subTest(rise=rise):
+                self.assertEqual(self.judged(self.treated(6, rise)).status, 'alert')
+
+    def test_a_gain_without_a_trial_or_without_the_talent_alerts(self):
+        self.assertEqual(self.judged({**self.treated(3), ('treatment', 9): (0, 3)}).status, 'alert')
+        self.assertEqual(self.judged({**self.treated(3), ('unlearned', 0): (1, 3)}).status, 'alert')
+
+    def test_no_gain_over_the_miss_proof_trials_alerts(self):
+        verdict = self.judged({})
+        self.assertEqual(verdict.status, 'alert')
+        self.assertIn('no 3-stack gain in 16 trials', verdict.explanation)
+
+    def test_falling_stacks_or_stacks_at_the_cap_leave_it_unmeasured(self):
+        self.assertEqual(self.judged({**self.treated(3), ('treatment', 5): (1, -1)}).status, 'unmeasured')
+        self.assertEqual(self.judged(self.treated(3), start=SCRAP_CAP - 3).status, 'unmeasured')
+
+    def test_the_rate_form_keeps_its_flip_proof_size_and_judges_gains_as_events(self):
+        _, [expectation] = self.built(amount_only=False, pilot=True, cycles=300, unlearned_cycles=50)
+        self.assertNotIn('amount_only', expectation.model)
+        self.assertEqual([arm['minimum'] for arm in expectation.model['arms']], [50, 300])
+        self.assertEqual(expectation.model['gain']['amount'], 3)
+
+    def test_malformed_gain_reads_are_refused(self):
+        refused = {
+            'a reset on a presence event': {'event': {'metric': 'aura', 'spell': SCRAP, 'reset': 10}},
+            'a negative reset': {'event': {'metric': 'aura_stacks', 'spell': SCRAP, 'reset': -1}},
+            'a reset on the trial': {'trial': {**SCRAP_GAIN['trial'], 'reset': 10}},
+            'a reset whose gain reaches the cap': {'event': {'metric': 'aura_stacks', 'spell': SCRAP, 'reset': 97}},
+            'stacks read without per-cycle reads': {'layout': [{'do': 'trigger', 'wait_ms': 3100}]},
+            'amount_only on a cast count': {'event': {'metric': 'spell_cast_count', 'spell': 706535}},
+            'amount_only over two trials a cycle': {'trials_per_cycle': 2},
+            'amount_only as a pilot': {'pilot': True},
+            'amount_only as text': {'amount_only': 'yes'},
+            'fewer treatment trials than the miss-proof ten': {'cycles': 9},
+            'fewer control trials than the miss-proof ten': {'unlearned_cycles': 9},
+        }
+        for why, changes in refused.items():
+            with self.subTest(why), self.assertRaises(ValueError):
+                self.built(**changes)
+        self.built(cycles=10, unlearned_cycles=10)
 
 
 MARCH = 801774

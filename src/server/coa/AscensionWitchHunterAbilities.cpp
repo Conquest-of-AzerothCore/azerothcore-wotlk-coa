@@ -1,7 +1,6 @@
 /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
 
 #include "AscensionWitchHunterCompletion.h"
-#include "GameTime.h"
 #include "Map.h"
 #include "MovementTypedefs.h"
 #include "ObjectAccessor.h"
@@ -52,8 +51,6 @@ enum WitchHunterHounds
     NPC_SHADOWHOUND = 50124,
     NPC_LESSER_SHADOWHOUND = 50224
 };
-
-constexpr uint64 SHADOWSTORM_DESECRATE_ICD_MS = 3000;
 
 bool CarriesAttackerBonus(SpellEffectInfo const& effect)
 {
@@ -336,16 +333,8 @@ class witch_hunter_casts : public AllSpellScript
         Player* player = Owner(caster);
         if (!player)
             return;
-        if (!spell->IsTriggered() && Desecrate(info))
-            if (Aura* aura = player->GetAura(SPELL_SHADOWSTORM))
-            {
-                uint64 const now = uint64(GameTime::GetGameTimeMS().count());
-                if (aura->GetScriptValue(SPELL_SHADOWSTORM_DAMAGE) <= now)
-                {
-                    aura->SetScriptValue(SPELL_SHADOWSTORM_DAMAGE, now + SHADOWSTORM_DESECRATE_ICD_MS);
-                    Cast(player, player, SPELL_SHADOWSTORM_DAMAGE);
-                }
-            }
+        if (!spell->IsTriggered() && Desecrate(info) && player->HasAura(SPELL_SHADOWSTORM))
+            Cast(player, player, SPELL_SHADOWSTORM_DAMAGE);
         if (!spell->IsTriggered())
             return;
         SpellInfo const* channel = spell->GetTriggeredByAuraSpellInfo();
@@ -458,11 +447,13 @@ class spell_ascension_witch_hunter_ability : public SpellScript
     int32 _bountyAmount = 0;
     bool _bountyPending = false;
     uint32 _hits = 0;
+    uint64 _shadowstormDealt = 0;
     std::vector<ObjectGuid> _flock;
 
     void Before()
     {
         Unit* caster = GetCaster();
+        _shadowstormDealt = 0;
         _boltDash = caster->HasAura(520670);
         _lightbringer = caster->HasAura(680539);
         _dawnKnight = caster->HasAura(681390);
@@ -513,7 +504,7 @@ class spell_ascension_witch_hunter_ability : public SpellScript
         {
             SpellInfo const* passive = sSpellMgr->GetSpellInfo(Noctis(GetSpellInfo()) ? 574336 : 574334);
             uint32 percent = passive ? std::max(passive->Effects[EFFECT_0].CalcValue(), 0) :
-                                       (Noctis(GetSpellInfo()) ? 70 : 25);
+                                       (Noctis(GetSpellInfo()) ? 100 : 25);
             if (dealt)
                 player->CastCustomSpell(Noctis(GetSpellInfo()) ? 574337 : 574335, SPELLVALUE_BASE_POINT0,
                                         int32(dealt * uint64(percent) / 100), player, TRIGGERED_FULL_MASK);
@@ -546,11 +537,7 @@ class spell_ascension_witch_hunter_ability : public SpellScript
             player->CastCustomSpell(574335, SPELLVALUE_BASE_POINT0, int32(player->CountPctFromMaxHealth(1)), player,
                                     TRIGGERED_FULL_MASK);
         if (id == SPELL_SHADOWSTORM_DAMAGE && dealt)
-            player->CastCustomSpell(
-                SPELL_SHADOWSTORM_HEAL, SPELLVALUE_BASE_POINT0,
-                int32(CalculatePct(uint64(dealt),
-                                   sSpellMgr->AssertSpellInfo(SPELL_SHADOWSTORM_LEECH)->Effects[EFFECT_0].CalcValue())),
-                player, TRIGGERED_FULL_MASK);
+            _shadowstormDealt += dealt;
         if (id == 503662 && dealt && player->HasAura(680544) &&
             (target->HasAura(681413, player->GetGUID()) || target->HasAura(681523, player->GetGUID())))
         {
@@ -590,6 +577,16 @@ class spell_ascension_witch_hunter_ability : public SpellScript
             return;
         SpellInfo const* info = GetSpellInfo();
         uint32 id = info->Id;
+        if (id == SPELL_SHADOWSTORM_DAMAGE && _shadowstormDealt)
+        {
+            uint32 percent = std::max(
+                sSpellMgr->AssertSpellInfo(SPELL_SHADOWSTORM_LEECH)->Effects[EFFECT_0].CalcValue(), 0);
+            uint64 heal = std::min(_shadowstormDealt * uint64(percent) / 100,
+                                   uint64(player->CountPctFromMaxHealth(25)));
+            if (heal)
+                player->CastCustomSpell(SPELL_SHADOWSTORM_HEAL, SPELLVALUE_BASE_POINT0, int32(heal), player,
+                                        TRIGGERED_FULL_MASK);
+        }
         Unit* target = GetExplTargetUnit();
         bool const castWhileCasting = (id == 500085 || id == SPELL_SIXFOLD_SHOT) && SubmittedByPlayer(GetSpell());
         if (GetSpell()->IsTriggered() && !castWhileCasting)

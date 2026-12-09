@@ -2,7 +2,7 @@
 #ifndef BOSS_CONTROL_TARGETING_H
 #define BOSS_CONTROL_TARGETING_H
 
-#include "DungeonModePolicy.h"
+#include "BossControlRulesPolicy.h"
 #include "UnitAI.h"
 
 class SpellInfo;
@@ -13,25 +13,11 @@ class SpellInfo;
 // Hex of Jammal'an also needs a second player engaged with the boss, so a lone player is never hexed. Area spells drop
 // tanks and healers from their targets (except the splash of Doctor Theolen Krastinov's Ghoulish Potion), and a boss
 // does not start one aimed at itself unless another player qualifies.
-// A boss can replace these rules, or limit them to some dungeon modes (DungeonMode.h), with SetRules: Archmage
-// Arugal's curses take any player, except in Manastorm, where they take nobody, for example.
+// A boss can replace these rules per dungeon mode (DungeonMode.h) with AddRules, one row per set of modes: Archmage
+// Arugal's curses spare a lone player on Normal, take any player on Heroic and Mythic, and take nobody in Manastorm.
 namespace BossControl
 {
-    enum RuleFlags : uint8
-    {
-        RULE_SPARE_TANKS_AND_HEALERS = 0x01,
-        RULE_SPARE_LONE_PLAYER = 0x02,
-        RULE_SPARE_EVERY_PLAYER = 0x04,
-        RULE_ALL = RULE_SPARE_TANKS_AND_HEALERS | RULE_SPARE_LONE_PLAYER | RULE_SPARE_EVERY_PLAYER,
-    };
-
-    struct Rules
-    {
-        uint8 flags = RULE_SPARE_TANKS_AND_HEALERS;
-        uint8 modes = DungeonMode::All;
-    };
-
-    void SetRules(uint32 entry, Rules const& rules);
+    bool AddRules(uint32 entry, Rules const& rules);
     void ClearRules();
     bool IsControlSpell(SpellInfo const* spellInfo);
     bool Applies(Unit const* caster, SpellInfo const* spellInfo);

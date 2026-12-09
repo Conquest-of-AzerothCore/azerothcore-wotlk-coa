@@ -297,10 +297,12 @@ not in the table fails the whole run (`EvidenceError`, no default):
   only the entry's own spell, ADR 0553; not the other `setup_only_after` condition contrast; a
   `stat_gain` verdict gets it from its judge under attribution reads and names its read, ADR 0258), and the clause
   text names the stat (`coverage.STATE_PROMISES`, for example `armor` needs "armor", `spell_power` "spell power" or
-  "spell damage", `max_health` "maximum health" or "total health", ADR 1521; `max_power` takes the power names of
+  "spell damage", `max_health` "maximum health" or "total health", ADR 1521; `stat` and `stat_exact` a primary
+  attribute name, "total stats" or "all stats", ADR 1626; `max_power` takes the power names of
   `passives.POWER_NAMES` and `combat_rating` "rating" or a
   `passives.RATING_NAMES` phrase such as "armor penetration", ADR 0190; `loot_count`, the unlooted items of the
-  caster's open loot window, "pocket" or "loot", ADR 1378). A `stat_exact` read in a learned or
+  caster's open loot window, "pocket", "loot" or "unlock", ADR 1378 and ADR 1655, opening something locked, or
+  "smash ... open", ADR 1644). A `stat_exact` read in a learned or
   own-cast `behaviour_metric_delta` contrast also counts as behaviour for a clause naming `primary attributes`
   (`coverage.PRIMARY_ATTRIBUTES_WORDS`, ADR 1304), only when the claim's own conformant `stat_exact` verdicts cover
   all five primary attributes (`0..4`: Strength, Agility, Stamina, Intellect, Spirit) via stamped `detail.stat`; a
@@ -333,11 +335,18 @@ not in the table fails the whole run (`EvidenceError`, no default):
   condition, set up by a real killing cast on a corpse fixture, ADR 1413); the effect claim of the same sentence
   still needs its own promised read. `distance_2d` (the distance between two actors) is a state read too: behaviour
   under a learned or own-cast contrast for a clause that promises the move ("location", "hook", "pull", ADR 0584;
-  "knock back", "knockback", ADR 1469; "drag", "drags", "dragged", "dragging", ADR 1506).
+  "knock back", "knockback", ADR 1469; "knock away", ADR 1660; "drag", "drags", "dragged", "dragging", ADR 1506).
   `point_distance_2d` (the distance from a unit to a fixed point) is one as well, for a clause that promises a leap
   or a range ("leap", "range", "yd", ADR 0708).
+  `item_count` is promised by "create", "brew", "conjure" and "receive" (ADR 1669), `temporary_spell_replacement` by
+  "transform" (also the misspelt "tranform"), "replace" and "last ... consumed" (ADR 1669), `position_z` by "teleport"
+  and a knock-up: "knocked up", "into the air", "lift" (ADR 1669). A knock-back on a player is a client-simulated
+  packet: the server `position_z` of a player stays flat, so a player's knock-up is read through `server_packets`
+  and `server_packet_float` of opcode 239 (SMSG_MOVE_KNOCK_BACK), both events.
   `creature_type` (`Unit::GetCreatureType` of the read actor) is a state read for a clause that promises the type
   ("demon", "demons", "creature type", ADR 1507).
+  `mana_regen` (the read actor's mana regeneration per second) is a state read for a clause that promises
+  "mana regeneration" or mana restored every period ("restoring $s1 mana every 5 seconds", ADR 1662).
   A stat read as a
   proxy for another effect stays data. A conformant verdict with `detail['data_only']` (a `passive_delta` the integer floor alone accepted, or
   whose integer stat did not move; ADR 0124) is data whatever its metric.

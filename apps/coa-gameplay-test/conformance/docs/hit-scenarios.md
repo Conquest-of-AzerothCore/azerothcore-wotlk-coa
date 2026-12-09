@@ -134,7 +134,13 @@ Each server integer step is then applied to every possible hit, never as a toler
    `Unit::MeleeDamageBonusDone`, `Unit::SpellHealingBonusDone`): aura 341 for damage of its `EffectMiscValue`
    schools, aura 136 for healing, with the amount `SpellEffectInfo::CalcValue` gives at the class level (887007:
    -1 + int(50 x -0.4) + 1 = -20). Only the known auras whose `known_aura` measurement is 1 count, and the model lists
-   them (`Modifier`) by spell and effect;
+   them (`Modifier`) by spell and effect. With `known_aura_spell_modifiers: true` in the class file (opt-in, ADR
+   1659), a known aura's aura 108 effect with `EffectMiscValue` 0 (SPELLMOD_DAMAGE) also multiplies a direct hit
+   whose `SpellFamilyName` and `SpellFamilyFlags` its `EffectSpellClassMask` meets (`SpellInfo::IsAffected`;
+   `Player::ApplySpellMod` multiplies damage percent modifiers). Periodic amounts take SPELLMOD_DOT instead, and a hit
+   spell with `SPELL_ATTR3_IGNORE_CASTER_MODIFIERS` takes none. The manifest's `known_modifiers` carries such an
+   effect as an `applies_to: spell_damage` row with its `family` and `class_mask`, which the school-matched folds
+   (periodic amounts, talent deltas) leave out. Stormbringer 887004 effect 2: +10% on Arm of Thorim 567520 only;
 2. armor, `ceil(hit x kept)` (`Unit::CalcArmorReducedDamage`), or each partial-resist step `i` with its share,
    `hit - floor(hit x i / 10)` (`Unit::CalcAbsorbResist`), from `expected_mitigation` and its `resist_shares`.
 
@@ -274,6 +280,15 @@ scenario of that rank schedules at least N casts (N x 1.5 scheduled, the usual o
 least N hits, even where the model's own sizing asks for fewer. Ranks without an entry are unchanged. Sacred Swing
 572769: the model's sigma 1.9 on a mean of 472.6 asked for 2 casts; the floor is 40.
 
+## Ranged weapon ranks and native charges (`charge_restored_hits`, ADR 1602)
+
+For a class file with weapon sets, a ranged weapon attack (DmgClass 3 and a ranged weapon spell) checks its equip
+requirement against every hand of the selected set, as the server does (`cast_unfit_reason`): Makeshift Dynamite
+572888 requires a one-hand or main-hand weapon, met by the Truncheon, and rolls the gun of the ranged slot. Other
+ranks keep the check against the attack-hand weapon. A class file may list ranks in `charge_restored_hits`: their
+native charges are restored (`restore_charges`) before every cast of the hit scenario, since `reset_cooldown` leaves
+charges spent; the hit rule names the list. A malformed list (not distinct positive rank ids) is refused.
+
 ## A start location for a hit scenario (`hit_location`, ADR 0940)
 
 A class file may list `hit_location` entries `{"spell": <max rank>, "location": {"map", "x", "y", "z", "o"},
@@ -284,6 +299,42 @@ without exactly the five numeric keys is refused. Repulse 680273 knocks its targ
 map 1 (-6524.53, -3824.85, -63.3) a collision holds the dummy at 3.51 yd for every cast (the location is measured,
 not computed: prove a new one with a diagnostic run that reads the dummy's distance and the casts' line_of_sight).
 That spot is under water, so the class file's `cast_auras` sets Water Breathing 7178 before each cast.
+
+## Auras a cast fixture brings (`cast_auras` `model_auras`, ADR 1606)
+
+A class-file `cast_auras` entry may add `"model_auras": [spell, ...]` (distinct positive ids, none of them in
+`known_auras`): auras that its fixture brings on the caster and that change the hit, for example a form's helper aura
+that a script adds when the fixture aura lands. Every hit part of that rank reads each one (`aura`, label
+`cast_aura <spell>`) right after the first cast's fixture and before that cast; the reference model includes them, and
+`compare` adds each aura whose read is above 0 to the measured model, as it does for a `known_aura` read at the
+scenario start. Ranks without the key are unchanged.
+
+Tinker: Mechsuit: Laser Beam 807291 sets Scrap 801816 x100 and the suit aura 801384 before each cast; applying 801384
+runs the class `Refresh`, which adds the helper 801385 at once (Effect[2] aura 79 MOD_DAMAGE_PERCENT_DONE +10%), so the
+hit model reads and applies it (239.20 against 217.52 without it).
+
+## A target creature entry for a hit scenario (`hit_target_entry`, ADR 1607)
+
+A class file may list `hit_target_entry` entries `{"spell": <max rank>, "entry": <creature_template entry>,
+"reason": ...}` for a hostile rank: every hit part of that rank summons the dummy with that creature entry instead of
+the stock entry 36, with the same level, health, distance and stationary flag. The expectation carries
+`hit_target_entry`, the measured model builds its target profile with that entry (the armor and level are still the
+measured ones) and the hit rule names the entry. Ranks without an entry are unchanged; a listed heal rank, a second
+entry for one rank, a missing reason or an entry that is not a positive integer is refused.
+
+Tinker: Spanner Smash 805656 is listed with entry 6 (Kobold Vermin, Humanoid). The stock dummy 36 is Mechanical and
+every Smash on it is a critical hit, so the non-critical mean could not be read there; on entry 6 two runs read 284.46
+and 283.07 (41 hits each) against a model of 283.95, `ok`.
+
+## Untokened flat weapon effects (`untokened_weapon_flats`, ADR 1638)
+
+A class file may map a rank to `{"effect": n, "source": text}` in `untokened_weapon_flats` when a flat weapon effect
+(17, 58 or 121) has DBC points but no tooltip token: `hits.with_untokened_weapon_flat` adds the effect's points (base
+points, level points and a one-sided die; a rolled die stays unmodelled) as a displayed value of that effect. Keys other
+than `effect` and `source`, a blank source or an effect index the spell does not have are refused; an effect that is
+not a flat weapon effect, or one the tooltip already shows, is unmodelled. Ranks not listed are unchanged.
+
+Barbarian: Spite 520541 effect 0 (NORMALIZED_WEAPON_DMG, 1 point), cast by the volley aura of 707584.
 
 ## Learned weapon parts (`learned_hits`, ADR 0172)
 

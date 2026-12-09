@@ -2,6 +2,11 @@
 #define MANASTORM_CLIENT_BRIDGE_H
 
 #include "Define.h"
+#include "ObjectGuid.h"
+
+#include <deque>
+#include <mutex>
+#include <unordered_map>
 
 class Player;
 class ManastormRun;
@@ -42,8 +47,32 @@ public:
         Player* player,
         uint32 stacks) const;
 
+    void ClearPendingLoadoutUpdates(ObjectGuid::LowType guid);
+
 private:
+    struct PendingLoadoutUpdate
+    {
+        uint32 Slot = 0;
+        uint32 Spell = 0;
+    };
+
+    struct CharacterLoadoutQueue
+    {
+        bool InFlight = false;
+        uint64 Generation = 0;
+        uint64 InFlightGeneration = 0;
+        std::deque<PendingLoadoutUpdate> Pending;
+    };
+
     ManastormClientBridge() = default;
+
+    bool HasPendingLoadoutUpdates(Player* player);
+    void EnqueueLoadoutUpdate(Player* player, uint32 slot, uint32 spell);
+    void StartNextLoadoutUpdate(ObjectGuid::LowType guid);
+    void OnLoadoutCommitCompleted(ObjectGuid::LowType guid, uint64 generation,
+        uint32 slot, uint32 spell, bool committed);
+    auto ClearPendingLoadoutUpdatesIfGeneration(ObjectGuid::LowType guid, uint64 generation)
+        -> std::deque<PendingLoadoutUpdate>;
 
     void SendEnterResult(
         Player* player,
@@ -60,6 +89,10 @@ private:
 
     void SendFailed(
         Player* player) const;
+
+    std::mutex _loadoutMutex;
+    uint64 _nextLoadoutGeneration = 0;
+    std::unordered_map<ObjectGuid::LowType, CharacterLoadoutQueue> _loadoutQueues;
 };
 
 void AddSC_manastorm_native_bridge();

@@ -615,12 +615,16 @@ from the expectation. A token's value includes its caster stat terms: Argent Bla
   stats is judged as before (ADR 1240, mentor D-292).
 - Periodic damage amounts (`aura_amount` of a fixed-roll effect whose `EffectApplyAuraName` is 3
   PERIODIC_DAMAGE or 53 PERIODIC_LEECH): the expected value is the token times `(100 + percent) / 100` of every
-  `known_modifiers` damage row whose school mask meets the spell's `SchoolMask` and whose `known_aura` read is 1. The
+  `known_modifiers` damage row whose school mask meets the spell's `SchoolMask` and whose `known_aura` read is 1 (a
+  `spell_damage` row, ADR 1659, never: SPELLMOD_DAMAGE skips periodic amounts). The
   server applies `SpellDamageBonusDone` to the amount when the aura is applied (`SpellAuraEffects.cpp:613-616`), and
   `SpellPctDamageModsDone` brings in the class tuning aura (`Unit.cpp:9385`). This is the same fold a hit mean gets
   (`hit-scenarios.md`). The verdict keeps `factor` and `modifiers` in `detail.done_damage_fold`, and its uint32
   truncation (`Unit.cpp:9975`) lies within the deterministic margin. Other auras, absent known auras and other
-  schools are judged on the plain token (ADR 1388).
+  schools are judged on the plain token (ADR 1388). A rolled effect gets the same fold only in a class file with
+  `"rolled_done_damage_fold": true` (ADR 1654): each roll's formula value is multiplied by the factor, the
+  allowance below the range is the CalcValue truncation times the factor plus 1 for the uint32 truncation, and a
+  token with modelled `spell_bonus_data` terms keeps its plain roll.
 - Counts (`max_stacks`): `measured == expected`, no tolerance.
 - Sign: the client shows `$sN`, `$mN` and `$MN` (with or without `$/N;` or a spell id) unsigned, while the
   `Spell.dbc` record is signed. The expected value of such a token takes the sign of the points it shows

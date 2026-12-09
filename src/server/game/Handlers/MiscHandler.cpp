@@ -16,6 +16,7 @@
  */
 
 #include "AccountMgr.h"
+#include "AscensionPresencePrivacy.h"
 #include "BattlefieldMgr.h"
 #include "RBAC.h"
 #include "Battleground.h"
@@ -501,6 +502,14 @@ void WorldSession::HandleWhoOpcode(WorldPacket& recvData)
         if (!s_show)
         {
             continue;
+        }
+
+        if (_player->GetGUID() != target.GetGuid() && !IsGMAccount() &&
+            PresencePrivacy::Hidden(target.GetTeamId() == team, target.IsHighRisk(), target.IsMercenary()))
+        {
+            Player* hidden = ObjectAccessor::FindConnectedPlayer(target.GetGuid());
+            if (!hidden || !PresencePrivacy::MutualFriends(_player, hidden))
+                continue;
         }
 
         // 49 is maximum player count sent to client - can be overridden
@@ -1682,7 +1691,8 @@ void WorldSession::HandleCancelMountAuraOpcode(WorldPacket& /*recv_data*/)
     // The client sends this with every cast while mounted; these combat mounts are left through their auras.
     if (_player->IsInTinkerMechsuit() || _player->IsOnDivineSteed() ||
         (_player->getClass() == CLASS_STARCALLER && !_player->IsInFlight() &&
-            _player->GetMountID() == 9991 && _player->HasAura(704772, _player->GetGUID())))
+            ((_player->GetMountID() == 9991 && _player->HasAura(704772, _player->GetGUID())) ||
+                (_player->GetMountID() == 141231 && _player->HasAura(707752, _player->GetGUID())))))
         return;
 
     if (_player->IsInFlight())                               // not blizz like; no any messages on blizz

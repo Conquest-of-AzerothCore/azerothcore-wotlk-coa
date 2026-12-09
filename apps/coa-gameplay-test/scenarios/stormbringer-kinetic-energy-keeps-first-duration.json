@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "name": "Kinetic Energy stacks without refreshing its duration",
+  "contract": "Kinetic Energy 806410 tooltip: 'Critical strike chance increased by $s1%, stacking $u times, for $d. Additional applications do not refresh the duration.' Spell.dbc: StackAmount 3, DurationIndex 29 = 12000 ms; the passive 806409 (aura 42) triggers it on Torrential Wrath and Deluge casts. Stock Aura::ModStackAmount refreshed the timers of any stackable aura that gained a stack, so each Torrential Wrath held the buff 12000 ms past the latest cast. Torrential Wrath 503359 (3000 ms cast, Static 100 and its 40-Static marker 573249 set before each cast) is cast three times: each cast adds a stack, the remaining duration keeps counting down from the first application (a refresh reads about 12000 ms after every cast) and the buff ends about 12000 ms after the first application, with 3 stacks.",
+  "timeout_ms": 120000,
+  "players": [
+    { "id": "storm", "race": 1, "class": 16, "level": 60, "spell_hit_rating": 10000 }
+  ],
+  "creatures": [
+    { "id": "dummy", "owner": "storm", "entry": 36, "level": 60, "health": 50000000, "distance": 8, "stationary": true }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let spawn AI and level scaling settle", "ms": 5000 },
+    { "action": "learn", "actor": "storm", "spell": 503359 },
+    { "action": "learn", "actor": "storm", "spell": 806409 },
+    { "action": "assert", "label": "SETUP: the Kinetic Energy passive is active",
+      "actor": "storm", "metric": "aura", "spell": 806409, "equals": 1 },
+    { "action": "assert", "label": "BASELINE: no Kinetic Energy buff before any cast",
+      "actor": "storm", "metric": "aura", "spell": 806410, "equals": 0 },
+    { "action": "set_aura", "actor": "storm", "spell": 803102, "stacks": 100 },
+    { "action": "set_aura", "actor": "storm", "spell": 573249, "stacks": 1 },
+    { "action": "cast", "actor": "storm", "spell": 503359, "target": "dummy" },
+    { "action": "assert", "label": "SETUP: the first Torrential Wrath cast is accepted",
+      "actor": "storm", "metric": "cast_failure", "spell": 503359, "equals": 0, "within_ms": 1500 },
+    { "action": "assert", "label": "SETUP: the first Torrential Wrath grants one stack",
+      "actor": "storm", "metric": "aura_stacks", "spell": 806410, "equals": 1, "within_ms": 4500 },
+    { "action": "assert", "label": "SETUP: the first application starts the 12000 ms duration",
+      "actor": "storm", "metric": "aura_duration_ms", "spell": 806410, "min": 11500, "max": 12000 },
+    { "action": "wait", "label": "Leave about one second of the first stack's duration behind", "ms": 1000 },
+    { "action": "set_aura", "actor": "storm", "spell": 803102, "stacks": 100 },
+    { "action": "set_aura", "actor": "storm", "spell": 573249, "stacks": 1 },
+    { "action": "cast", "actor": "storm", "spell": 503359, "target": "dummy" },
+    { "action": "assert", "label": "SETUP: the second Torrential Wrath cast is accepted",
+      "actor": "storm", "metric": "cast_failure", "spell": 503359, "equals": 0, "within_ms": 1500 },
+    { "action": "assert", "label": "DISCRIMINATING: the second Torrential Wrath adds a second stack",
+      "actor": "storm", "metric": "aura_stacks", "spell": 806410, "equals": 2, "within_ms": 4500 },
+    { "action": "assert", "label": "DISCRIMINATING: the second stack keeps the first application's remaining duration (a refresh reads about 12000)",
+      "actor": "storm", "metric": "aura_duration_ms", "spell": 806410, "min": 6000, "max": 9500 },
+    { "action": "set_aura", "actor": "storm", "spell": 803102, "stacks": 100 },
+    { "action": "set_aura", "actor": "storm", "spell": 573249, "stacks": 1 },
+    { "action": "cast", "actor": "storm", "spell": 503359, "target": "dummy" },
+    { "action": "assert", "label": "SETUP: the third Torrential Wrath cast is accepted",
+      "actor": "storm", "metric": "cast_failure", "spell": 503359, "equals": 0, "within_ms": 1500 },
+    { "action": "assert", "label": "DISCRIMINATING: the third Torrential Wrath still raises the buff to 3 stacks",
+      "actor": "storm", "metric": "aura_stacks", "spell": 806410, "equals": 3, "within_ms": 4500 },
+    { "action": "assert", "label": "DISCRIMINATING: the third stack keeps the first application's remaining duration",
+      "actor": "storm", "metric": "aura_duration_ms", "spell": 806410, "min": 2000, "max": 6000 },
+    { "action": "assert", "label": "DISCRIMINATING: the buff ends about 12000 ms after the first application (a refresh holds it 12000 ms past the third cast)",
+      "actor": "storm", "metric": "aura", "spell": 806410, "equals": 0, "within_ms": 6500 }
+  ]
+}

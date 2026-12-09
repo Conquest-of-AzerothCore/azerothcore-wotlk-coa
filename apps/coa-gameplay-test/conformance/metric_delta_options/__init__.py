@@ -58,6 +58,15 @@ def option_attack_phase_steps(spec, after: bool) -> list[dict]:
             for step in module.attack_phase_steps(spec, present[module.NAME], after)]
 
 
+def option_swing_steps(spec, records, swing_ms: int, after: bool) -> list[dict] | None:
+    present = dict(spec.options)
+    blocks = [module.swing_steps(spec, present[module.NAME], records, swing_ms, after) for module in option_modules()
+              if module.NAME in present and hasattr(module, 'swing_steps')]
+    if len(blocks) > 1:
+        raise ValueError(f'{spec.spell} sets more than one option that replaces its attack_swings swings')
+    return blocks[0] if blocks else None
+
+
 def option_model(spec) -> dict:
     present = dict(spec.options)
     return {key: value for module in option_modules() if module.NAME in present and hasattr(module, 'model')

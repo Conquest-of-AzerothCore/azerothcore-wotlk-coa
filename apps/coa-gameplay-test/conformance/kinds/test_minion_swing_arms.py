@@ -15,6 +15,11 @@ ENTRY = {'spell': 706948, 'name': 'Fetid Mark (Skeletal Warrior swings with and 
 OWNER_ENTRY = {**ENTRY, 'spell': 574138, 'name': 'Rotting Flesh (minion swings with and without the stacks)',
                'quote': 'increasing their damage dealt by $573131s1% per stack', 'aura': 573131, 'holder': 'owner',
                'expected': 20}
+PET_ENTRY = {'spell': 705715, 'name': 'Gift of Air (the Air Elemental swings with and without the aura)',
+             'kind': 'minion_swing_arms', 'label_suffix': 'pet_swing_arms',
+             'quote': 'now empowers your Air Elemental with Gift of Air for $804033d.', 'summon': 804019, 'minion_entry': 500941,
+             'aura': 804033, 'aura_effect': 1, 'stacks': 1, 'holder': 'pet', 'expected': 20, 'windows': 6,
+             'window_ms': 15000}
 
 
 @unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')
@@ -25,7 +30,8 @@ class MinionSwingArmsTests(unittest.TestCase):
     def values(self, expectation, control_swing: float, treatment_swing: float, swings: int = 3,
                held: float | None = None) -> dict:
         values, total, count = {}, 0.0, 0
-        stacks = expectation.model['stacks'] if expectation.model['holder'] == 'dummy' else 1
+        model = expectation.model
+        stacks = model['stacks'] if model['holder'] != 'owner' or 'summon' in model else 1
         for window in range(len(expectation.model['windows']['control'])):
             for arm, swing in (('control', control_swing), ('treatment', treatment_swing)):
                 labels = expectation.model['windows'][arm][window]
@@ -92,3 +98,55 @@ class MinionSwingArmsTests(unittest.TestCase):
         failed = POOLED_JUDGE(base_verdict(expectation), [good, unheld], expectation.model)
         self.assertEqual(failed.status, 'unmeasured')
         self.assertTrue(failed.explanation.startswith('part-2: '))
+
+    def test_a_summoned_pet_is_read_by_its_guid_with_the_aura_set_on_it(self):
+        scenario, [expectation] = self.built(PET_ENTRY)
+        run.validate(scenario)
+        steps = scenario['steps']
+        summon = next(index for index, step in enumerate(steps) if step.get('spell') == 804019
+                      and step['action'] == 'cast')
+        ready = steps[summon + 1]
+        self.assertEqual((ready['metric'], ready['equals'], ready['within_ms']), ('pet_entry', 500941, 24000))
+        self.assertIn({'action': 'attack', 'actor': 'caster', 'target': 'dummy', 'pet': True}, steps)
+        auras = [step for step in steps if step['action'] == 'set_aura']
+        self.assertEqual([step['stacks'] for step in auras[:4]], [0, 0, 1, 0])
+        self.assertTrue(all(step['pet'] is True and 'target' not in step for step in auras))
+        swings = [step for step in steps if step.get('metric', '').startswith('pet_melee_plain')]
+        self.assertTrue(swings and all('entry' not in step for step in swings))
+        held = [step for step in steps if step.get('label', '').endswith(' aura')]
+        self.assertTrue(all(step['metric'] == 'pet_aura_stacks' and step['spell'] == 804033 for step in held))
+        self.assertEqual(expectation.model['summon'], 804019)
+        self.assertEqual(expectation.model['expected'], 20.0)
+        self.assertGreater(scenario['timeout_ms'], 24000 + 2 * 6 * 16000)
+
+    def test_the_owner_can_hold_the_aura_while_the_pet_is_read(self):
+        scenario, [expectation] = self.built({**PET_ENTRY, 'holder': 'owner', 'aura': 804033})
+        reads = [step for step in scenario['steps'] if step.get('label', '').endswith(' aura')]
+        self.assertTrue(all(step['metric'] == 'aura_stacks' and step['actor'] == 'caster' for step in reads))
+        self.assertTrue(all('pet' not in step for step in scenario['steps'] if step['action'] == 'set_aura'))
+        values = self.values(expectation, 1000.0, 1200.0)
+        self.assertEqual(judge_behaviour(base_verdict(expectation), FakeRun(values), expectation).status, 'ok')
+
+    def test_the_pet_arms_judge_the_stated_bonus_and_an_unheld_aura_is_not_judged(self):
+        self.assertEqual(self.judged(1000.0, 1200.0, entry=PET_ENTRY).status, 'ok')
+        self.assertEqual(self.judged(1000.0, 1000.0, entry=PET_ENTRY).status, 'alert')
+        self.assertEqual(self.judged(1000.0, 1200.0, entry=PET_ENTRY, held=3).status, 'unmeasured')
+
+    def test_the_two_ways_to_raise_a_minion_do_not_mix(self):
+        for extra in ({'raise_spell': 500970}, {'command_spell': 504868}):
+            with self.assertRaises(ValueError):
+                self.built({**PET_ENTRY, **extra})
+        with self.assertRaises(ValueError):
+            self.built({**PET_ENTRY, 'holder': 'bogus'})
+        with self.assertRaises(ValueError):
+            self.built({**ENTRY, 'pet_stance': 1})
+        with self.assertRaises(ValueError):
+            self.built({**ENTRY, 'holder': 'pet'})
+        with self.assertRaises(ValueError):
+            self.built({key: value for key, value in ENTRY.items() if key != 'command_spell'})
+
+    def test_an_entry_without_summon_keeps_its_scenario(self):
+        scenario, _ = self.built()
+        self.assertFalse(any(step.get('metric') == 'pet_entry' for step in scenario['steps']))
+        self.assertTrue(all(step.get('entry') == 50065 for step in scenario['steps']
+                            if step.get('metric', '').startswith('pet_melee_plain')))

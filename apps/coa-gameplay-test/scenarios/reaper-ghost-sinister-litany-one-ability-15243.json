@@ -1,0 +1,551 @@
+{
+  "schema": 1,
+  "name": "Reaper Ghost: Sinister Litany's +50% boosts only the next ability (#15243)",
+  "contract": [
+    "#15243: Ghost 705426 reads 'Sinister Litany now increases the damage of your next spell or ability within",
+    "10 sec by 50%', and Sinister Litany 805185's buff reads 'Increases the damage of your next spell or ability",
+    "by 50%.' 805185 Effect 2 was aura 79 MOD_DAMAGE_PERCENT_DONE +50% (all schools, auto attacks included), kept",
+    "for 10 sec by Ghost's SPELLMOD_DURATION +10000 ms, and nothing removed it after the first ability. Expected:",
+    "with Ghost, Litany leaves one use; auto attacks neither use it up; the first Soulrend 572342 deals 1.5x a",
+    "control Soulrend cast before Litany, the buff is then gone, and a second Soulrend inside the 10 sec deals 1x.",
+    "Every Soulrend crits (melee and spell crit rating 10000), so control and treatment are both crits with no",
+    "coin flip. Soulrend's base roll is 432-464 plus attack power and spell power terms (max/min under 1.08), so",
+    "one 1.5x cast over one control falls in 1.25-1.75 and an unbuffed one in 0.8-1.2 for any max/min roll ratio",
+    "under 1.2; the two bands reject each other. 823764 removes resists; 803031 is Soulrend's caster aura; the",
+    "one-hand weapon 15811 and skills follow the generated next-ability conformance scenario.",
+    "Damage over time: Deathchaser 573053 deals all its damage through a periodic aura (4 ticks over 1 sec), whose",
+    "tick amount is set when it lands, inside its cast, from SPELLMOD_DOT. With Litany up again, one Deathchaser",
+    "deals 1.25-1.75x a control Deathchaser over its ticks (its roll is 176-197 plus an attack power term, max/min",
+    "under 1.12), its cast uses up the buff, and the Soulrend after it deals the control damage (0.8-1.2)."
+  ],
+  "timeout_ms": 150000,
+  "players": [
+    {
+      "id": "reaper",
+      "race": 1,
+      "class": 30,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000,
+      "melee_crit_rating": 10000,
+      "spell_crit_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "dummy",
+      "owner": "reaper",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "distance": 3,
+      "stationary": true,
+      "min_level_armor": true
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let spawn AI and level scaling settle",
+      "ms": 5000
+    },
+    {
+      "action": "add_item",
+      "actor": "reaper",
+      "item": 15811
+    },
+    {
+      "action": "equip",
+      "label": "One-hand weapon Soulrend requires",
+      "actor": "reaper",
+      "item": 15811,
+      "slot": 15
+    },
+    {
+      "action": "set_skill",
+      "actor": "reaper",
+      "skill": 106,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "reaper",
+      "skill": 107,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "reaper",
+      "skill": 108,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "reaper",
+      "skill": 229,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "learn",
+      "actor": "reaper",
+      "spell": 572342
+    },
+    {
+      "action": "learn",
+      "actor": "reaper",
+      "spell": 805185
+    },
+    {
+      "action": "snapshot",
+      "label": "Soulrend damage before the control cast",
+      "actor": "reaper",
+      "metric": "spell_damage_total",
+      "spell": 572342,
+      "target": "dummy",
+      "save_as": "before_control"
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 803031,
+      "stacks": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "reaper",
+      "spell": 572342
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 572342,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3200
+    },
+    {
+      "action": "snapshot",
+      "label": "CONTROL one Soulrend without Sinister Litany",
+      "actor": "reaper",
+      "metric": "spell_damage_total",
+      "spell": 572342,
+      "target": "dummy",
+      "save_as": "control",
+      "relative_to": "before_control"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL the Soulrend landed",
+      "actor": "reaper",
+      "metric": "spell_damage_count",
+      "spell": 572342,
+      "target": "dummy",
+      "equals": 1
+    },
+    {
+      "action": "learn",
+      "actor": "reaper",
+      "spell": 705426
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 705427,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 800797,
+      "stacks": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "reaper",
+      "spell": 805185
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 805185,
+      "target": "reaper"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "Sinister Litany with Ghost leaves its damage buff",
+      "actor": "reaper",
+      "metric": "aura",
+      "spell": 805185,
+      "caster": "reaper",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "REGRESSION the buff holds exactly one use",
+      "actor": "reaper",
+      "metric": "aura_charges",
+      "spell": 805185,
+      "caster": "reaper",
+      "equals": 1
+    },
+    {
+      "action": "snapshot",
+      "label": "Swings before the auto attacks",
+      "actor": "reaper",
+      "metric": "melee_attack_count",
+      "save_as": "swings_before"
+    },
+    {
+      "action": "attack",
+      "actor": "reaper",
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 2500
+    },
+    {
+      "action": "assert",
+      "label": "SETUP auto attacks swung while the buff was up",
+      "actor": "reaper",
+      "metric": "melee_attack_count",
+      "relative_to": "swings_before",
+      "min": 1
+    },
+    {
+      "action": "assert",
+      "label": "REGRESSION auto attacks do not use up the buff",
+      "actor": "reaper",
+      "metric": "aura",
+      "spell": 805185,
+      "caster": "reaper",
+      "equals": 1
+    },
+    {
+      "action": "snapshot",
+      "label": "Soulrend damage before the first buffed cast",
+      "actor": "reaper",
+      "metric": "spell_damage_total",
+      "spell": 572342,
+      "target": "dummy",
+      "save_as": "before_first"
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 803031,
+      "stacks": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "reaper",
+      "spell": 572342
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 572342,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3200
+    },
+    {
+      "action": "assert",
+      "label": "The next ability deals 50% more than the control (1.25 to 1.75)",
+      "actor": "reaper",
+      "metric": "spell_damage_total",
+      "spell": 572342,
+      "target": "dummy",
+      "relative_to": "before_first",
+      "ratio_to": "control",
+      "min": 1.25,
+      "max": 1.75
+    },
+    {
+      "action": "assert",
+      "label": "REGRESSION the buff is gone after that one ability",
+      "actor": "reaper",
+      "metric": "aura",
+      "spell": 805185,
+      "caster": "reaper",
+      "equals": 0,
+      "within_ms": 1000
+    },
+    {
+      "action": "snapshot",
+      "label": "Soulrend damage before the second cast",
+      "actor": "reaper",
+      "metric": "spell_damage_total",
+      "spell": 572342,
+      "target": "dummy",
+      "save_as": "before_second"
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 803031,
+      "stacks": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "reaper",
+      "spell": 572342
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 572342,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3200
+    },
+    {
+      "action": "assert",
+      "label": "REGRESSION a second ability inside the 10 sec deals the control damage (0.8 to 1.2)",
+      "actor": "reaper",
+      "metric": "spell_damage_total",
+      "spell": 572342,
+      "target": "dummy",
+      "relative_to": "before_second",
+      "ratio_to": "control",
+      "min": 0.8,
+      "max": 1.2
+    },
+    {
+      "action": "assert",
+      "label": "All three Soulrends landed",
+      "actor": "reaper",
+      "metric": "spell_damage_count",
+      "spell": 572342,
+      "target": "dummy",
+      "equals": 3
+    },
+    {
+      "action": "learn",
+      "actor": "reaper",
+      "spell": 573053
+    },
+    {
+      "action": "snapshot",
+      "label": "Deathchaser damage before its control cast",
+      "actor": "reaper",
+      "metric": "spell_damage_total",
+      "spell": 573053,
+      "target": "dummy",
+      "save_as": "before_dc_control"
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 803031,
+      "stacks": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "reaper",
+      "spell": 573053
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 573053,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "label": "Let all four Deathchaser ticks land",
+      "ms": 2000
+    },
+    {
+      "action": "snapshot",
+      "label": "CONTROL one Deathchaser without Sinister Litany",
+      "actor": "reaper",
+      "metric": "spell_damage_total",
+      "spell": 573053,
+      "target": "dummy",
+      "save_as": "dc_control",
+      "relative_to": "before_dc_control"
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 705427,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 800797,
+      "stacks": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "reaper",
+      "spell": 805185
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 805185,
+      "target": "reaper"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "Sinister Litany is up again with one use",
+      "actor": "reaper",
+      "metric": "aura_charges",
+      "spell": 805185,
+      "caster": "reaper",
+      "equals": 1
+    },
+    {
+      "action": "snapshot",
+      "label": "Deathchaser damage before the buffed cast",
+      "actor": "reaper",
+      "metric": "spell_damage_total",
+      "spell": 573053,
+      "target": "dummy",
+      "save_as": "before_dc_buffed"
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 803031,
+      "stacks": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "reaper",
+      "spell": 573053
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 573053,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "label": "Let all four Deathchaser ticks land",
+      "ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "REGRESSION Deathchaser as the next ability deals 50% more over its ticks (1.25 to 1.75)",
+      "actor": "reaper",
+      "metric": "spell_damage_total",
+      "spell": 573053,
+      "target": "dummy",
+      "relative_to": "before_dc_buffed",
+      "ratio_to": "dc_control",
+      "min": 1.25,
+      "max": 1.75
+    },
+    {
+      "action": "assert",
+      "label": "REGRESSION casting the damage over time ability used up the buff",
+      "actor": "reaper",
+      "metric": "aura",
+      "spell": 805185,
+      "caster": "reaper",
+      "equals": 0
+    },
+    {
+      "action": "snapshot",
+      "label": "Soulrend damage before the cast after Deathchaser",
+      "actor": "reaper",
+      "metric": "spell_damage_total",
+      "spell": 572342,
+      "target": "dummy",
+      "save_as": "before_after_dc"
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 803031,
+      "stacks": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "reaper",
+      "spell": 572342
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 572342,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3200
+    },
+    {
+      "action": "assert",
+      "label": "REGRESSION the Soulrend after Deathchaser deals the control damage (0.8 to 1.2)",
+      "actor": "reaper",
+      "metric": "spell_damage_total",
+      "spell": 572342,
+      "target": "dummy",
+      "relative_to": "before_after_dc",
+      "ratio_to": "control",
+      "min": 0.8,
+      "max": 1.2
+    }
+  ]
+}

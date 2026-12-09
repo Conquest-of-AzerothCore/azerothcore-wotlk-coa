@@ -34,6 +34,7 @@ VALUE_REAGENTS_KEY = 'value_reagents'
 VALUE_READ_EFFECTS_KEY = 'value_read_effects'
 HONOUR_MIN_RANGE_KEY = 'honour_min_range'
 SKIP_RANKS_ABOVE_LEVEL_KEY = 'skip_ranks_above_level'
+AURA_AMOUNT_REQUIRES_AURA_EFFECT_KEY = 'aura_amount_requires_aura_effect'
 MISSILE_WAIT_AT_MELEE_DISTANCE_KEY = 'missile_wait_at_melee_distance'
 SPELL_ATTR0_COOLDOWN_ON_EVENT = 0x02000000
 COOLDOWN_ON_EVENT_RULE = ('; read after cancelling the rank\'s own aura: SPELL_ATTR0_COOLDOWN_ON_EVENT holds the '
@@ -190,6 +191,10 @@ def class_flag(class_file: dict | None, key: str) -> bool:
     return value
 
 
+def aura_amount_requires_aura_effect(class_file: dict | None) -> bool:
+    return class_flag(class_file, AURA_AMOUNT_REQUIRES_AURA_EFFECT_KEY)
+
+
 def honour_min_range(class_file: dict | None) -> bool:
     return class_flag(class_file, HONOUR_MIN_RANGE_KEY)
 
@@ -313,6 +318,7 @@ def aura_carrier(facts: RankFacts, effect: int, ally_cast: bool = False,
 
 
 SUMMON_AURA_EFFECT = 190
+AURA_APPLYING_EFFECTS = frozenset({6, PERSISTENT_AREA_AURA, 35, 65, 119, 128, 129, 143, SUMMON_AURA_EFFECT})
 SUMMON_AURA_METRICS = {'aura': 'owned_creature_count', 'aura_duration_ms': 'owned_creature_aura_max_duration_ms'}
 SUMMON_AURA_SETTLE_MS = 8000
 SUMMON_AURA_ONLY = ("the aura is applied to the caster's summons only (SPELL_EFFECT_ASCENSION_APPLY_AURA_TO_SUMMONS "
@@ -700,6 +706,7 @@ def foreign_duration(rank_id: int, shown: Displayed) -> int | None:
 
 OVER_TICKS_REASON = 'a total over the ticks of periodic effect'
 PER_TICK_FOREIGN_TOTALS = 'per_tick_foreign_totals'
+PER_TICK_LITERAL_TOTALS = 'per_tick_literal_totals'
 PER_TICK_TICKS = 'ticks'
 
 
@@ -724,9 +731,67 @@ def per_tick_foreign_totals(class_file: dict) -> frozenset[tuple[int, int]]:
     return frozenset((entry['spell'], entry['effect']) for entry in class_file.get(PER_TICK_FOREIGN_TOTALS, []))
 
 
+PER_TICK_COUNT_PRODUCTS = 'per_tick_count_products'
+
+
+def per_tick_count_products(class_file: dict) -> dict[tuple[int, int], tuple[int, int]]:
+    products: dict[tuple[int, int], tuple[int, int]] = {}
+    for entry in class_file.get(PER_TICK_COUNT_PRODUCTS, ()):
+        token = (entry['spell'], entry['effect'])
+        if token in products:
+            raise ValueError(f'{PER_TICK_COUNT_PRODUCTS} lists spell {token[0]} effect {token[1]} twice')
+        products[token] = (entry['ticks_spell'], entry['ticks_effect'])
+    return products
+
+
+def names_tick_count(text: str, spell_id: int, effect: int, ticks_spell: int, ticks_effect: int) -> bool:
+    duration = re.search(rf'\${ticks_spell}d(?!\d)', text)
+    amplitude = re.search(rf'\${ticks_spell}[tT]{ticks_effect + 1}(?!\d)', text)
+    points = re.search(rf'\${spell_id}[mMsS]{effect + 1}(?!\d)', text)
+    return all((duration, amplitude, points))
+
+
 def per_tick_ticks(records: Records, spell_id: int, effect: int) -> float:
     ticks = records.duration_ms(spell_id) / records.amplitude_ms(spell_id, effect)
     return int(ticks) if ticks.is_integer() else ticks
+
+
+def per_tick_literal_totals(class_file: dict) -> frozenset[tuple[int, int]]:
+    totals: set[tuple[int, int]] = set()
+    for entry in class_file.get(PER_TICK_LITERAL_TOTALS, []):
+        if (not isinstance(entry, dict) or set(entry) != {'spell', 'effect', 'reason'}
+                or type(entry['spell']) is not int or type(entry['effect']) is not int
+                or entry['effect'] not in EFFECTS
+                or not isinstance(entry['reason'], str) or not entry['reason'].strip()):
+            raise ValueError(f'{PER_TICK_LITERAL_TOTALS} entry {entry} needs exactly an integer spell, an effect '
+                             'index and a reason')
+        token = (entry['spell'], entry['effect'])
+        if token in totals:
+            raise ValueError(f'{PER_TICK_LITERAL_TOTALS} lists spell {token[0]} effect {token[1]} twice')
+        totals.add(token)
+    return frozenset(totals)
+
+
+def literal_total_ticks(records: Records, rank_id: int, effect: int) -> int:
+    refusal = f'{PER_TICK_LITERAL_TOTALS}: {rank_id} token [{rank_id}, {effect}]'
+    if (records.field('Spell', rank_id, f'EffectApplyAuraName[{effect}]') not in TICKING_AURAS
+            or records.field('Spell', rank_id, f'EffectAmplitude[{effect}]') <= 0):
+        raise ValueError(f'{refusal} is no ticking aura with a positive amplitude')
+    try:
+        ticks = per_tick_ticks(records, rank_id, effect)
+    except Unreadable as error:
+        raise ValueError(f'{refusal} has no readable tick count: {error.reason}') from error
+    if type(ticks) is not int or ticks < 2:
+        raise ValueError(f'{refusal} has {ticks:g} ticks, not an integer of at least 2')
+    return ticks
+
+
+def is_literal_total(records: Records, rank_id: int, caster: CasterStats, shown: Displayed, ticks: int) -> bool:
+    per_tick, factors = re.subn(rf'\*{ticks}(?![\d.])', '', shown.text)
+    if not factors:
+        return False
+    values = Tooltip(records, rank_id, caster).read(per_tick).values
+    return len(values) == 1 and math.isclose(values[0].value, shown.value / ticks)
 
 
 def base_mana_for_power_cost(class_file: dict | None) -> int | None:
@@ -755,7 +820,7 @@ def base_health_for_power_cost(class_file: dict | None) -> int | None:
 
 
 def base_energy_for_power_cost(class_file: dict | None) -> int | None:
-    if base_mana_for_power_cost(class_file) is None or BASE_ENERGY_KEY not in class_file:
+    if class_file is None or BASE_ENERGY_KEY not in class_file:
         return None
     base = class_file[BASE_ENERGY_KEY]
     if (not isinstance(base, dict) or base.get('power') != ENERGY
@@ -882,8 +947,12 @@ def value_scenario(class_file: dict, spell: ClassSpell, rank_id: int,
     disabled_effects = disabled_foreign_effects(class_file)
     aura_grants = foreign_aura_grants(class_file)
     per_tick_totals = per_tick_foreign_totals(class_file)
+    tick_products = per_tick_count_products(class_file)
     read_effects = value_read_effects(class_file, records, rank_id)
     read_tokens: set[tuple[int, int]] = set()
+    literal_ticks = {effect: literal_total_ticks(records, rank_id, effect)
+                     for spell_id, effect in sorted(per_tick_literal_totals(class_file)) if spell_id == rank_id}
+    literal_effects: set[int] = set()
 
     def sample_rolled(label: str, ordinal: int, text: str, spell_id: int, effect: int):
         samples = rolled_samples(dbc, records, rank_id, caster, ordinal, text, spell_id, effect)
@@ -946,6 +1015,14 @@ def value_scenario(class_file: dict, spell: ClassSpell, rank_id: int,
             return
         periodic = (periodic_reason(records, rank_id, caster, shown)
                    if effect is not None and shown.kind in EFFECT_KINDS else '')
+        ticks = literal_ticks.get(effect) if shown.kind in EFFECT_KINDS else None
+        if ticks:
+            refusal = f'{PER_TICK_LITERAL_TOTALS}: {rank_id} token [{rank_id}, {effect}] #{ordinal} {shown.text}'
+            if periodic:
+                raise ValueError(f'{refusal} has its own periodic route: {periodic}')
+            if not is_literal_total(records, rank_id, caster, shown, ticks):
+                raise ValueError(f'{refusal} is no literal total over {ticks} ticks')
+            literal_effects.add(effect)
         if periodic:
             label = f'{rank_id} effect_value #{ordinal}'
             if periodic.startswith(OVER_TICKS_REASON):
@@ -955,17 +1032,24 @@ def value_scenario(class_file: dict, spell: ClassSpell, rank_id: int,
             return
         if shown.kind in EFFECT_KINDS and effect is not None and facts.effects[effect]:
             label = f'{rank_id} effect_value e{effect} #{ordinal}'
+            rule, model = f'read {shown.kind}', None
+            if ticks:
+                rule = (f"read {shown.kind} per tick: the text's total over the {ticks} ticks of effect {effect} "
+                        'divided by its tick count')
+                model = {PER_TICK_TICKS: ticks}
             measured.extend(effect_measurements(label, rank_id, effect))
-            expect(label, 'effect_value', effect, shown.text, note_rule(f'read {shown.kind}', note))
+            expect(label, 'effect_value', effect, shown.text, note_rule(rule, note), model)
             sample_rolled(label, ordinal, shown.text, rank_id, effect)
-            if facts.aura_names[effect] and not facts.passive:
+            if (facts.aura_names[effect] and not facts.passive
+                    and (facts.effects[effect] in AURA_APPLYING_EFFECTS
+                         or not aura_amount_requires_aura_effect(class_file))):
                 aura_label = f'{rank_id} aura_amount e{effect} #{ordinal}'
                 gap = summon_gap(effect, 'aura_amount')
                 if gap:
                     expect(aura_label, 'aura_amount', effect, shown.text, note_rule(UNMEASURABLE + gap, note))
                     return
                 after_cast.append(aura_measurement(aura_label, 'aura_amount', effect, effect=effect))
-                expect(aura_label, 'aura_amount', effect, shown.text, note_rule(f'read {shown.kind}', note))
+                expect(aura_label, 'aura_amount', effect, shown.text, note_rule(rule, note), model)
                 cast_wanted = True
             return
         stacks_spell = foreign_stacks(rank_id, shown) or (rank_id if STACKS_TOKEN.fullmatch(shown.text) else None)
@@ -991,6 +1075,10 @@ def value_scenario(class_file: dict, spell: ClassSpell, rank_id: int,
             if radius_foreign:
                 label = (f'{rank_id} effect_radius {radius_foreign["effect_spell"]}'
                          f'e{radius_foreign["effect"]} #{ordinal}')
+                if (radius_foreign['effect_spell'], radius_foreign['effect']) in removed:
+                    expect(label, 'effect_radius', None, shown.text, note_rule(UNMEASURABLE + REMOVED_RADIUS, note),
+                           radius_foreign)
+                    return
                 measured.append(measurement(label, CASTER, 'spell_effect_radius',
                                             spell=radius_foreign['effect_spell'], effect=radius_foreign['effect']))
                 expect(label, 'effect_radius', None, shown.text, note_rule(f'read {shown.kind}', note), radius_foreign)
@@ -1052,6 +1140,9 @@ def value_scenario(class_file: dict, spell: ClassSpell, rank_id: int,
         if foreign:
             label = f'{rank_id} effect_value {foreign["effect_spell"]}e{foreign["effect"]} #{ordinal}'
             token = (foreign['effect_spell'], foreign['effect'])
+            if token in removed:
+                expect(label, 'effect_value', None, shown.text, note_rule(UNMEASURABLE + REMOVED_VALUE, note), foreign)
+                return
             periodic = periodic_reason(records, rank_id, caster, shown, token, ordinal)
             if token in per_tick_totals and not periodic.startswith(OVER_TICKS_REASON):
                 raise ValueError(f'{PER_TICK_FOREIGN_TOTALS} lists spell {token[0]} effect {token[1]}, but '
@@ -1062,6 +1153,21 @@ def value_scenario(class_file: dict, spell: ClassSpell, rank_id: int,
                 expect(label, 'effect_value', None, shown.text,
                        note_rule(f'read {shown.kind} per tick: the total over the {ticks:g} ticks of spell {token[0]} '
                                  f'effect {token[1]} divided by its tick count', note),
+                       {**foreign, PER_TICK_TICKS: ticks})
+                sample_rolled(label, ordinal, shown.text, *token)
+                return
+            if token in tick_products:
+                ticks_spell, ticks_effect = tick_products[token]
+                if periodic or not names_tick_count(shown.text, *token, ticks_spell, ticks_effect):
+                    raise ValueError(f'{PER_TICK_COUNT_PRODUCTS} lists spell {token[0]} effect {token[1]}, but '
+                                     f'{rank_id} token #{ordinal} {shown.text} is no product of its points and the '
+                                     f'tick count of spell {ticks_spell} effect {ticks_effect}')
+                ticks = per_tick_ticks(records, ticks_spell, ticks_effect)
+                measured.extend(effect_measurements(label, *token))
+                expect(label, 'effect_value', None, shown.text,
+                       note_rule(f'read {shown.kind} per tick: the points of spell {token[0]} effect {token[1]} times '
+                                 f'the {ticks:g} ticks of spell {ticks_spell} effect {ticks_effect}, the token '
+                                 f'divided by that tick count', note),
                        {**foreign, PER_TICK_TICKS: ticks})
                 sample_rolled(label, ordinal, shown.text, *token)
                 return
@@ -1118,6 +1224,9 @@ def value_scenario(class_file: dict, spell: ClassSpell, rank_id: int,
     unread = sorted(set(read_effects) - read_tokens)
     if unread:
         raise ValueError(f'{VALUE_READ_EFFECTS_KEY}: {rank_id} shows no readable token of {[list(t) for t in unread]}')
+    stale = sorted(set(literal_ticks) - literal_effects)
+    if stale:
+        raise ValueError(f'{PER_TICK_LITERAL_TOTALS}: {rank_id} shows no token of its own effects {stale}')
     for ordinal, entry in enumerate(readout.unreadable, start=len(readout.values)):
         label = f'{rank_id} effect_value #{ordinal}'
         if first_effect is not None:

@@ -1,0 +1,457 @@
+{
+  "schema": 1,
+  "name": "Pyromancer: Magma Skin retaliation deals its tooltip amount without the carrier's per-level points",
+  "contract": "Magma Skin 680387 (claim 137): \"causing melee and ranged damage taken to deal ${$m2+0+$SP*.05} Fire damage to the attacker\". Spell.dbc effect 1: BasePoints 1, DieSides 1, RealPointsPerLevel 0.4, BaseLevel 1, so $m2 is 25 at level 60. The class event casts the damage through 524623 Lucifron's Rage with a custom base point; 524623 effect 0 has RealPointsPerLevel 0.25 (BaseLevel 1), which the engine adds to a custom base too (+14 at level 60). Player-cast damage carries the class aura 887012 (x0.8 at level 60). Expected per retaliation hit: 20 at 0 spell power and 60 with QA Test +1000 SP 10030; the defect read 31 and 71. Control: the talent Lucifron's Rage 524624 on the caster casts 524623 with its own DBC points after Fire Blast 2136: (4 + 1 + int(59 x 0.25)) x 0.8 = 15, unchanged. Blessed Resilience 33143 on the striker removes critical hits against it; four strikes of Night Slaughter 23583 per arm, the average over the hits that landed is read, so a dodged strike changes the hit count and not the average. Spell penetration 823764 on the caster.",
+  "timeout_ms": 90000,
+  "players": [
+    {
+      "id": "caster",
+      "race": 1,
+      "class": 24,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "striker",
+      "owner": "caster",
+      "entry": 36,
+      "level": 60,
+      "health": 1000000,
+      "distance": 3.0,
+      "reaction": 0,
+      "spell_hit_bonus": 100,
+      "melee_hit_bonus": 100,
+      "min_level_armor": true
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "settle",
+      "ms": 5000
+    },
+    {
+      "action": "learn",
+      "actor": "caster",
+      "spell": 680387
+    },
+    {
+      "action": "learn",
+      "actor": "caster",
+      "spell": 2136
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 807533,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "no critical hit against the striker",
+      "actor": "caster",
+      "target": "striker",
+      "spell": 33143,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "label": "Lucifron's Rage on the caster itself",
+      "actor": "caster",
+      "spell": 524624,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 2136,
+      "target": "striker",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Fire Blast hit the striker",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 2136,
+      "target": "striker",
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: one Lucifron's Rage hit from the talent 524624",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 524623,
+      "target": "striker",
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the talent's 524623 hit keeps its DBC points: (4 + 1 + int(59 x 0.25)) x 0.8 = 15",
+      "actor": "caster",
+      "metric": "spell_damage_total",
+      "spell": 524623,
+      "target": "striker",
+      "equals": 15
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 524624,
+      "stacks": 0
+    },
+    {
+      "action": "set_health",
+      "actor": "caster",
+      "value": 100000,
+      "maximum": 100000
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 680387,
+      "target": "caster",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Magma Skin is on the caster",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 680387,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "target": "striker",
+      "spell": 33143,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "no critical hit against the striker",
+      "actor": "caster",
+      "target": "striker",
+      "spell": 33143,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 807533,
+      "stacks": 0
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_damage_total",
+      "spell": 524623,
+      "target": "striker",
+      "save_as": "no_sp_total"
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 524623,
+      "target": "striker",
+      "save_as": "no_sp_count"
+    },
+    {
+      "action": "set_health",
+      "actor": "caster",
+      "value": 100000,
+      "maximum": 100000
+    },
+    {
+      "action": "cast",
+      "actor": "striker",
+      "spell": 23583,
+      "target": "caster"
+    },
+    {
+      "action": "wait",
+      "label": "strike",
+      "ms": 300
+    },
+    {
+      "action": "set_health",
+      "actor": "caster",
+      "value": 100000,
+      "maximum": 100000
+    },
+    {
+      "action": "cast",
+      "actor": "striker",
+      "spell": 23583,
+      "target": "caster"
+    },
+    {
+      "action": "wait",
+      "label": "strike",
+      "ms": 300
+    },
+    {
+      "action": "set_health",
+      "actor": "caster",
+      "value": 100000,
+      "maximum": 100000
+    },
+    {
+      "action": "cast",
+      "actor": "striker",
+      "spell": 23583,
+      "target": "caster"
+    },
+    {
+      "action": "wait",
+      "label": "strike",
+      "ms": 300
+    },
+    {
+      "action": "set_health",
+      "actor": "caster",
+      "value": 100000,
+      "maximum": 100000
+    },
+    {
+      "action": "cast",
+      "actor": "striker",
+      "spell": 23583,
+      "target": "caster"
+    },
+    {
+      "action": "wait",
+      "label": "strike",
+      "ms": 300
+    },
+    {
+      "action": "wait",
+      "ms": 700
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 524623,
+      "target": "striker",
+      "relative_to": "no_sp_count",
+      "save_as": "no_sp_hits"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: at least one retaliation hit (no_sp)",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 524623,
+      "target": "striker",
+      "relative_to": "no_sp_count",
+      "min": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: each retaliation hit at 0 spell power is $m2 x 0.8 = 25 x 0.8 = 20 (31 with the carrier's per-level points)",
+      "actor": "caster",
+      "metric": "spell_damage_total",
+      "spell": 524623,
+      "target": "striker",
+      "relative_to": "no_sp_total",
+      "ratio_to": "no_sp_hits",
+      "equals": 20
+    },
+    {
+      "action": "set_aura",
+      "label": "+1000 spell power",
+      "actor": "caster",
+      "spell": 10030,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: +1000 Fire spell power (a base under 20 keeps 0.05 x spell power under one point)",
+      "actor": "caster",
+      "metric": "spell_power",
+      "school": 2,
+      "min": 1000,
+      "max": 1019
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "target": "striker",
+      "spell": 33143,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "no critical hit against the striker",
+      "actor": "caster",
+      "target": "striker",
+      "spell": 33143,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 807533,
+      "stacks": 0
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_damage_total",
+      "spell": 524623,
+      "target": "striker",
+      "save_as": "sp1000_total"
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 524623,
+      "target": "striker",
+      "save_as": "sp1000_count"
+    },
+    {
+      "action": "set_health",
+      "actor": "caster",
+      "value": 100000,
+      "maximum": 100000
+    },
+    {
+      "action": "cast",
+      "actor": "striker",
+      "spell": 23583,
+      "target": "caster"
+    },
+    {
+      "action": "wait",
+      "label": "strike",
+      "ms": 300
+    },
+    {
+      "action": "set_health",
+      "actor": "caster",
+      "value": 100000,
+      "maximum": 100000
+    },
+    {
+      "action": "cast",
+      "actor": "striker",
+      "spell": 23583,
+      "target": "caster"
+    },
+    {
+      "action": "wait",
+      "label": "strike",
+      "ms": 300
+    },
+    {
+      "action": "set_health",
+      "actor": "caster",
+      "value": 100000,
+      "maximum": 100000
+    },
+    {
+      "action": "cast",
+      "actor": "striker",
+      "spell": 23583,
+      "target": "caster"
+    },
+    {
+      "action": "wait",
+      "label": "strike",
+      "ms": 300
+    },
+    {
+      "action": "set_health",
+      "actor": "caster",
+      "value": 100000,
+      "maximum": 100000
+    },
+    {
+      "action": "cast",
+      "actor": "striker",
+      "spell": 23583,
+      "target": "caster"
+    },
+    {
+      "action": "wait",
+      "label": "strike",
+      "ms": 300
+    },
+    {
+      "action": "wait",
+      "ms": 700
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 524623,
+      "target": "striker",
+      "relative_to": "sp1000_count",
+      "save_as": "sp1000_hits"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: at least one retaliation hit (sp1000)",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 524623,
+      "target": "striker",
+      "relative_to": "sp1000_count",
+      "min": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: each retaliation hit at +1000 spell power is (25 + 0.05 x 1000) x 0.8 = 60 (71 with the carrier's per-level points)",
+      "actor": "caster",
+      "metric": "spell_damage_total",
+      "spell": 524623,
+      "target": "striker",
+      "relative_to": "sp1000_total",
+      "ratio_to": "sp1000_hits",
+      "equals": 60
+    }
+  ]
+}

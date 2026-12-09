@@ -9,9 +9,9 @@ from compare import (CONTRAST, FLOAT_EPSILON, Verdict, Run, describe_failures, f
                      rate_judgement)
 from hits import MAX_ACCELERATED_SCENARIO_MS, creature_fixture, timed
 from kinds.stack_chance_rate import (CONTROL_MINIMUM_TRIALS, DUMMY_DISTANCE, PILOT_TRIALS, SCHEMA_ONE_PLAYERS,
-                                     STATUS_ORDER, STREAM_COPIED_ACTIONS, STREAM_TOLERANCE_YD, Isolation, Stream,
-                                     arm_trials_needed, bounded, control_reading, crossing_steps, each_stream,
-                                     interval_name, isolation_bounds, isolation_of, isolation_reading,
+                                     STATUS_ORDER, STREAM_COPIED_ACTIONS, STREAM_TOLERANCE_YD, STREAM_UNIT_REACH_YD,
+                                     Isolation, Stream, arm_trials_needed, bounded, control_reading, crossing_steps,
+                                     each_stream, interval_name, isolation_bounds, isolation_of, isolation_reading,
                                      minimum_wait_ms, on_stream, placement_steps, relocation, stream_base_steps,
                                      stream_scenario, stream_spacing, streams_of, treatment_reading, triggered_spells,
                                      ward_hit_steps, ward_placement_steps)
@@ -34,19 +34,25 @@ TRIAL_METRICS = ('spell_damage_count', 'spell_heal_count', 'spell_cast_count', '
 CHARGE_METRIC = 'spell_charges'
 CRITICAL_TRIAL_METRICS = ('spell_damage_count', 'spell_heal_count')
 CERTAIN = 1.0
+AURA_STACKS = 'aura_stacks'
+AURA_EVENTS = ('aura', AURA_STACKS)
 EVENT_METRICS = ('spell_cast_count', 'owned_creature_summon_count', 'owned_creature_spell_cast_count',
-                 'spell_cooldown_modify_count', 'spell_energize_count', CHARGE_METRIC, 'aura')
+                 'spell_cooldown_modify_count', 'spell_energize_count', CHARGE_METRIC, *AURA_EVENTS)
+MISS_PROBABILITY = 0.001
 CHARGE_LINK = ('SpellCharges', (2, 8), struct.Struct('<2I'))
 CHARGE_CATEGORY = ('SpellChargesCategory', (3, 12), struct.Struct('<3I'))
 OWNED_METRICS = ('owned_creature_spell_cast_count', *CREATURE_MELEE_METRICS)
 ENTRY_ONLY_METRICS = ('owned_creature_summon_count', *CREATURE_MELEE_METRICS)
 SUMMED_TRIAL_METRIC = 'spell_damage_count'
-READ_KEYS = frozenset({'metric', 'spell', 'entry', 'target', 'periodic', 'critical', 'also_spells', 'actor'})
+READ_KEYS = frozenset({'metric', 'spell', 'entry', 'target', 'periodic', 'critical', 'also_spells', 'actor', 'reset'})
 READ_ACTORS = (CASTER, ALLY)
 ALLY_TRIAL_METRICS = ('melee_damage_count',)
 UNGROUPED = 'ungrouped'
 SETUP_KEYS = frozenset({'spell', 'target', 'power', 'every', 'auras', 'stop_aura', 'restore_charges', 'verify_aura'})
 TARGETS = (TARGET, CASTER)
+SPARE = 'spare'
+SPARE_KEYS = frozenset({'gap_yd', 'radius_yd', 'source'})
+MAX_CREATURES = 16
 EDGES = ('start trials', 'start events', 'end trials', 'end events')
 RATING_FIXTURES = ('spell_hit_rating', 'spell_crit_rating', 'melee_crit_rating', 'ranged_crit_rating',
                    'ranged_hit_rating', 'melee_hit_rating', 'expertise_rating')
@@ -68,6 +74,7 @@ class Read:
     also_spells: tuple[int, ...] = ()
     critical: bool | None = None
     actor: str = CASTER
+    reset: int | None = None
 
 
 @dataclass(frozen=True)
@@ -126,6 +133,13 @@ class Ally:
 
 
 @dataclass(frozen=True)
+class Spare:
+    gap_yd: float
+    radius_yd: float
+    source: str
+
+
+@dataclass(frozen=True)
 class FlatChanceSpec:
     spell: int
     name: str
@@ -161,6 +175,8 @@ class FlatChanceSpec:
     charge_slots: ChargeSlots | None = None
     bonus_pct: float | None = None
     ally: Ally | None = None
+    amount_only: bool = False
+    spare: Spare | None = None
 
 
 def attempt_auras_of(entry: dict) -> tuple[AttemptAura, ...]:
@@ -251,8 +267,9 @@ def read_of(entry: dict, allowed: tuple[str, ...], role: str, spell: int) -> Rea
                              f'and takes no other key, not {entry!r}')
         return Read(metric, None, None, None, None, actor=actor)
     target = entry.get('target')
-    if target is not None and target not in TARGETS:
-        raise ValueError(f'{spell} {KIND} {role} target {target!r} is not one of {TARGETS}')
+    if target is not None and target not in TARGETS and not (target == SPARE and role == 'event' and metric == 'aura'):
+        raise ValueError(f'{spell} {KIND} {role} target {target!r} is not one of {TARGETS} (an aura event may read '
+                         f'the {SPARE})')
     read = Read(metric, int(entry['spell']) if entry.get('spell') is not None else None,
                 int(entry['entry']) if entry.get('entry') is not None else None, target,
                 bool(entry['periodic']) if entry.get('periodic') is not None else None)
@@ -274,6 +291,12 @@ def read_of(entry: dict, allowed: tuple[str, ...], role: str, spell: int) -> Rea
             raise ValueError(f'{spell} {KIND} {role} critical is a boolean filter of a {CRITICAL_TRIAL_METRICS} '
                              f'trial read, not {entry["critical"]!r}')
         read = replace(read, critical=entry['critical'])
+    if 'reset' in entry:
+        reset = entry['reset']
+        if role != 'event' or metric != AURA_STACKS or type(reset) is not int or reset < 0:
+            raise ValueError(f'{spell} {KIND} {role} reset is the whole stack count an {AURA_STACKS} event aura is '
+                             f'set to before each start read, not {reset!r}')
+        read = replace(read, reset=reset)
     if actor != CASTER:
         read = replace(read, actor=actor)
     if 'also_spells' in entry:
@@ -289,6 +312,67 @@ def ally_of(entry: dict) -> Ally | None:
         raise ValueError(f'{entry["spell"]} {KIND} ally is {{"source": text}}, why the trials are an ally\'s, '
                          f'not {raw!r}')
     return Ally(str(raw['source']))
+
+
+def spare_of(entry: dict) -> Spare | None:
+    raw = entry.get('spare')
+    if raw is None:
+        return None
+    if not isinstance(raw, dict) or set(raw) != SPARE_KEYS or not str(raw['source']).strip() or not all(
+            type(raw[key]) in (int, float) for key in ('gap_yd', 'radius_yd')) or not 0 < raw['gap_yd'] < raw[
+            'radius_yd']:
+        raise ValueError(f'{entry["spell"]} {KIND} spare is {{"gap_yd": g, "radius_yd": r, "source": text}} with '
+                         f'0 < g < r, the spare creature\'s distance from its dummy inside the cited radius, not '
+                         f'{raw!r}')
+    return Spare(float(raw['gap_yd']), float(raw['radius_yd']), str(raw['source']))
+
+
+def spare_id(stream: Stream) -> str:
+    return SPARE if stream.index == 0 else f'{SPARE}{stream.index}'
+
+
+def check_spare(spec: 'FlatChanceSpec'):
+    spell, reads_spare = spec.spell, spec.event.target == SPARE
+    if spec.spare is None:
+        if reads_spare:
+            raise ValueError(f'{spell} {KIND} reads its event on the {SPARE} without the spare option')
+        return
+    if not reads_spare or spec.event.metric != 'aura':
+        raise ValueError(f'{spell} {KIND} spare is read by an aura event with target {SPARE!r}')
+    if spec.ally is not None:
+        raise ValueError(f'{spell} {KIND} spare takes no ally')
+    streams = spec.isolation.streams
+    if 2 * streams > MAX_CREATURES:
+        raise ValueError(f'{spell} {KIND} spare doubles the {streams} dummies past {MAX_CREATURES} creatures')
+    if streams > 1 and stream_spacing(streams) - spec.spare.gap_yd <= (spec.isolation.reach_yd
+                                                                       + 2 * STREAM_UNIT_REACH_YD):
+        raise ValueError(f'{spell} {KIND} spare stands {stream_spacing(streams) - spec.spare.gap_yd:.2f} yd from the '
+                         f'next dummy, not beyond the {spec.isolation.reach_yd:g} yd reach plus two '
+                         f'{STREAM_UNIT_REACH_YD:g} yd combat reaches')
+
+
+def spare_distance(spec: 'FlatChanceSpec', dummy_distance: float) -> float:
+    if spec.isolation.streams == 1:
+        return abs(dummy_distance - spec.spare.gap_yd)
+    return math.hypot(spec.spare.gap_yd, spec.isolation.offset_yd)
+
+
+def spare_steps(spec: 'FlatChanceSpec', streams: list[Stream], dummy_distance: float) -> list[dict]:
+    distance = spare_distance(spec, dummy_distance)
+    return [bounded(chance_mark(spec, f'isolation s{stream.index} caster to spare distance'), stream.caster,
+                    'distance', round(distance - STREAM_TOLERANCE_YD, 3), round(distance + STREAM_TOLERANCE_YD, 3),
+                    target=spare_id(stream)) for stream in streams]
+
+
+def spare_clear_steps(spec: 'FlatChanceSpec', streams: list[Stream]) -> list[dict]:
+    return [{'action': 'set_aura', 'actor': stream.caster, 'spell': spec.event.spell, 'stacks': 0,
+             'target': spare_id(stream)} for stream in streams]
+
+
+def spare_crossing_steps(spec: 'FlatChanceSpec', streams: list[Stream], damage: tuple[int, ...]) -> list[dict]:
+    return [bounded(chance_mark(spec, f'isolation s{owner.index} spare {spell} from s{other.index}'), owner.caster,
+                    'spell_damage_count', 0, 0, spell=spell, caster=other.caster, target=spare_id(owner))
+            for owner in streams for other in streams if other is not owner for spell in damage]
 
 
 def ally_id(stream: Stream) -> str:
@@ -433,15 +517,23 @@ def flat_chance_spec(entry: dict) -> FlatChanceSpec:
         float(entry['dummy_distance']) if entry.get('dummy_distance') is not None else None,
         player_ratings=player_ratings_of(entry), rating_bonus=rating_bonus_of(entry), attack_time=attack_time_of(entry),
         out_of_combat_control=entry.get('out_of_combat_control', False), charge_slots=charge_slots_of(entry),
-        bonus_pct=bonus_pct_of(entry), ally=ally_of(entry))
+        bonus_pct=bonus_pct_of(entry), ally=ally_of(entry), amount_only=entry.get('amount_only', False),
+        spare=spare_of(entry))
     spec = replace(spec, isolation=isolation_of(entry, KIND, spec.dummy_distance))
     check_ally(spec)
+    check_spare(spec)
     if spec.rating_bonus is not None and spec.isolation.streams > 1:
         raise ValueError(f'{spell} {KIND} reads a rating bonus on the first caster only, so it runs one stream')
     streams = spec.isolation.streams
     chance = spec.chance_pct / 100
     if type(spec.out_of_combat_control) is not bool:
         raise ValueError(f'{spell} {KIND} out_of_combat_control is a boolean, not {spec.out_of_combat_control!r}')
+    if type(spec.amount_only) is not bool:
+        raise ValueError(f'{spell} {KIND} amount_only is a boolean, not {spec.amount_only!r}')
+    if spec.amount_only and (spec.event.metric != AURA_STACKS or spec.trials_per_cycle != 1 or spec.pilot
+                             or spec.bonus_pct is not None or spec.chance_pct >= 100):
+        raise ValueError(f'{spell} {KIND} amount_only judges the gain of an {AURA_STACKS} event per trial: it takes '
+                         f'that event, one trial per cycle, a chance below 100% and no pilot')
     if not 0 < chance <= CERTAIN or spec.events_per_proc < 1 or spec.trials_per_cycle <= 0:
         raise ValueError(f'{spell} {KIND} needs a chance up to 100%, a positive events_per_proc and trials_per_cycle')
     if (chance == CERTAIN) != (spec.bonus_pct is not None):
@@ -482,9 +574,9 @@ def flat_chance_spec(entry: dict) -> FlatChanceSpec:
     if planned < needed:
         raise ValueError(f'{spell} {KIND} plans {planned:g} trials over {spec.parts} part(s) and {streams} '
                          f'stream(s), fewer than the {needed} flip-proof trials the band of {spec.chance_pct:g}% needs')
-    if spec.unlearned_cycles * spec.trials_per_cycle * spec.parts * streams < CONTROL_MINIMUM_TRIALS:
-        raise ValueError(f'{spell} {KIND} unlearned arm plans fewer than {CONTROL_MINIMUM_TRIALS} trials')
-    if spec.event.metric == 'aura' and not per_cycle(spec):
+    if spec.unlearned_cycles * spec.trials_per_cycle * spec.parts * streams < control_trials_needed(spec):
+        raise ValueError(f'{spell} {KIND} unlearned arm plans fewer than {control_trials_needed(spec)} trials')
+    if spec.event.metric in AURA_EVENTS and not per_cycle(spec):
         raise ValueError(f'{spell} {KIND} aura events are read per cycle: include start and end in layout')
     if pool_charges(spec) and not per_cycle(spec):
         raise ValueError(f'{spell} {KIND} spell_charges events are read per cycle: include start and end in layout')
@@ -512,9 +604,19 @@ def certain_trials_needed(band: float) -> int:
     return math.ceil(Z_99 ** 2 * (1 - band) / band - FLOAT_EPSILON)
 
 
+def miss_proof_trials(chance: float) -> int:
+    return math.ceil(math.log(MISS_PROBABILITY) / math.log(1 - chance) - FLOAT_EPSILON)
+
+
+def control_trials_needed(spec: FlatChanceSpec) -> int:
+    return miss_proof_trials(spec.chance_pct / 100) if spec.amount_only else CONTROL_MINIMUM_TRIALS
+
+
 def treatment_trials_needed(spec: FlatChanceSpec) -> int:
     if spec.pilot:
         return PILOT_TRIALS
+    if spec.amount_only:
+        return miss_proof_trials(spec.chance_pct / 100)
     band = certain_band(spec)
     if band is not None:
         return certain_trials_needed(band)
@@ -539,7 +641,9 @@ def chance_mark(spec: FlatChanceSpec, mark: str) -> str:
 
 
 def read_step(label: str, read: Read, entry: int | None, stream: Stream) -> dict:
-    if read.metric == 'aura':
+    if read.target == SPARE:
+        return measurement(label, spare_id(stream), read.metric, spell=read.spell, caster=stream.caster)
+    if read.metric in AURA_EVENTS:
         actor = read.target or CASTER
         fields = {'spell': read.spell}
         if actor != CASTER:
@@ -557,6 +661,22 @@ def read_step(label: str, read: Read, entry: int | None, stream: Stream) -> dict
     if read.critical is not None:
         fields['critical'] = read.critical
     return on_ally_stream(measurement(label, read.actor, read.metric, **fields), stream)
+
+
+def reset_step(read: Read) -> dict:
+    step = {'action': 'set_aura', 'actor': CASTER, 'spell': read.spell, 'stacks': read.reset}
+    if read.target not in (None, CASTER):
+        step.update(target=read.target, caster=CASTER)
+    return step
+
+
+def stack_cap(records: Records, spec: FlatChanceSpec) -> int:
+    cap = int(records.field('Spell', spec.event.spell, 'StackAmount'))
+    if cap < 2 or (spec.event.reset is not None
+                   and spec.event.reset + spec.events_per_proc * math.ceil(spec.trials_per_cycle) >= cap):
+        raise ValueError(f'{spec.spell} {KIND} {AURA_STACKS} event {spec.event.spell} stacks to {cap}: a gain of '
+                         f'{spec.events_per_proc} from the reset {spec.event.reset} must stay below that cap')
+    return cap
 
 
 def costed(records: Records, spell: int) -> bool:
@@ -677,6 +797,8 @@ def cycle_steps(records: Records, spec: FlatChanceSpec, setup: Setup | None, ind
         if setup.target != CASTER:
             clear['target'] = setup.target
         steps += each_stream([clear], streams)
+    if spec.spare is not None:
+        steps += spare_clear_steps(spec, streams)
     return steps + wards.after_cycle(index)
 
 
@@ -768,6 +890,8 @@ def arm_plan(records: Records, spec: FlatChanceSpec, role: str, cycles: int, str
                 segments.append(segment)
             else:
                 segments[position - len(streams)].update(segment)
+            if edge == START and spec.event.reset is not None:
+                out.append(on_stream(reset_step(spec.event), stream))
             out += ([read_step(segment[f'{edge} trials'], spec.trial, wards.entry, stream)]
                     + [read_step(label, replace(spec.trial, spell=spell), wards.entry, stream)
                        for label, spell in zip(added, spec.trial.also_spells)]
@@ -807,6 +931,7 @@ def flat_chance_scenario(class_file: dict, spec: FlatChanceSpec) -> tuple[dict, 
             check_spacing(records, spec, setup)
     check_spacing(records, spec, None)
     charge_window = check_charge_window(records, spec) if spec.charge_slots is not None else None
+    cap = stack_cap(records, spec) if spec.event.metric == AURA_STACKS else None
     armed = armed_for(class_file, records, spec.trigger_spell)
     streams = streams_of(spec.isolation)
     chance = spec.chance_pct / 100
@@ -824,6 +949,11 @@ def flat_chance_scenario(class_file: dict, spec: FlatChanceSpec) -> tuple[dict, 
         steps.append(measurement(chance_mark(spec, 'rating bonus'), CASTER, 'combat_rating_bonus',
                                  rating=spec.rating_bonus.rating))
     steps += placement_steps(spec.isolation, streams, lambda text: chance_mark(spec, text))
+    dummy = creature_fixture(armed)
+    if spec.dummy_distance is not None:
+        dummy['distance'] = spec.dummy_distance
+    if spec.spare is not None:
+        steps += spare_steps(spec, streams, dummy['distance'])
     if spec.ally is not None:
         steps += ally_setup_steps(armed, spec, streams)
     cast = {'ward': False}
@@ -853,11 +983,13 @@ def flat_chance_scenario(class_file: dict, spec: FlatChanceSpec) -> tuple[dict, 
                             (spec.trial.spell,) if healing else ())
     if spec.ally is not None:
         steps += ally_crossing_steps(spec, streams, damage)
+    if spec.spare is not None and spec.isolation.streams > 1:
+        steps += spare_crossing_steps(spec, streams, damage)
     if len(steps) > MAX_SCENARIO_STEPS:
         raise ValueError(f'{spec.spell} {KIND} needs {len(steps)} steps, more than {MAX_SCENARIO_STEPS}: split the '
                          f'cycles over more parts')
     control = OUT_OF_COMBAT if spec.out_of_combat_control else UNGROUPED if spec.ally is not None else UNLEARNED
-    arms = [{'name': control, 'role': UNLEARNED, 'minimum': CONTROL_MINIMUM_TRIALS, 'expected': 0.0,
+    arms = [{'name': control, 'role': UNLEARNED, 'minimum': control_trials_needed(spec), 'expected': 0.0,
              'segments': unlearned_segments,
              **({'setup_auras': unlearned_setup_auras} if unlearned_setup_auras else {})},
             {'name': TREATMENT, 'role': TREATMENT, 'minimum': needed, 'expected': chance,
@@ -865,9 +997,6 @@ def flat_chance_scenario(class_file: dict, spec: FlatChanceSpec) -> tuple[dict, 
              **({'setup_auras': treatment_setup_auras} if treatment_setup_auras else {})}]
     if certain_band(spec) is not None:
         arms[1]['certain_band'] = certain_band(spec)
-    dummy = creature_fixture(armed)
-    if spec.dummy_distance is not None:
-        dummy['distance'] = spec.dummy_distance
     setup_auras = spec.setup.auras if spec.setup is not None else ()
     stop_setup = spec.setup is not None and spec.setup.stop_aura
     restore_setup = spec.setup is not None and spec.setup.restore_charges
@@ -917,6 +1046,18 @@ def flat_chance_scenario(class_file: dict, spec: FlatChanceSpec) -> tuple[dict, 
         if len(scenario['players']) > SCHEMA_ONE_PLAYERS:
             scenario['schema'] = 2
         scenario['contract'] += ally_contract(spec, streams)
+    if spec.spare is not None:
+        scenario['creatures'] += [{**{key: value for key, value in creature.items() if key != 'distance'},
+                                   'id': spare_id(stream), 'dx': round(creature['distance'] - spec.spare.gap_yd, 3),
+                                   'dy': 0} for stream, creature in zip(streams, list(scenario['creatures']))]
+        scenario['contract'] += (f'; spare: every stream adds a {SPARE} creature, a copy of its dummy '
+                                 f'{spec.spare.gap_yd:g} yd from it along -x on the dummy line (inside the '
+                                 f'{spec.spare.radius_yd:g} yd radius: {spec.spare.source}), its distance from its '
+                                 f'caster asserted; the event is the aura {spec.event.spell} of the caster on the '
+                                 f'{SPARE}, read at each cycle start and end, and removed from the {SPARE} at the end '
+                                 f'of each cycle (harness set_aura 0)'
+                                 + ('; no damage of the trigger spells from one stream on another stream\'s '
+                                    f'{SPARE}' if spec.isolation.streams > 1 else ''))
     if spec.out_of_combat_control:
         scenario['players'] = [{**player, 'security': COMMAND_SECURITY} for player in scenario['players']]
         scenario['contract'] += (f'; out_of_combat_control: {list(spec.talents)} are learned before the control '
@@ -949,12 +1090,29 @@ def flat_chance_scenario(class_file: dict, spec: FlatChanceSpec) -> tuple[dict, 
                                  f'{spec.attack_time.tolerance_ms:g}, else the part is not the stated arm')
     if spec.trial.also_spells:
         model['trial_spells'] = [spec.trial.spell, *spec.trial.also_spells]
+    if cap is not None:
+        model['gain'] = {'aura': spec.event.spell, 'amount': spec.events_per_proc, 'cap': cap}
+        reset = (f'set to {spec.event.reset} stacks (harness set_aura) right before each start read'
+                 if spec.event.reset is not None else 'not reset between cycles')
+        scenario['contract'] += (f'; {AURA_STACKS} event: the stacks of {spec.event.spell} are {reset} and read at '
+                                 f'each cycle start and end; every gain is exactly {spec.events_per_proc} stacks, so '
+                                 f'a segment whose stacks rise by other than a whole number of '
+                                 f'{spec.events_per_proc}-stack gains, or by more gains than trials, alerts; a '
+                                 f'segment whose stacks fall or end at the cap {cap} is unmeasured')
+    if spec.amount_only:
+        model['amount_only'] = True
+        scenario['contract'] += (f'; amount_only: the rate is not judged here; each arm needs '
+                                 f'{miss_proof_trials(chance)} trials, the count at which the stated '
+                                 f'{spec.chance_pct:g}% leaves no gain with probability below {MISS_PROBABILITY:g}: a '
+                                 f'gain without the talent alerts, and no gain with it alerts')
     if spec.isolation.streams > 1:
         model.update(streams=spec.isolation.streams, isolation=isolation_bounds(steps))
     if spec.out_of_combat_control:
         model['control'] = OUT_OF_COMBAT
     if spec.ally is not None:
         model['control'] = UNGROUPED
+    if spec.spare is not None:
+        model['spare'] = {'gap_yd': spec.spare.gap_yd, 'radius_yd': spec.spare.radius_yd}
     if charge_window is not None:
         maximum, recovery_ms = charge_window
         model['charges'] = {'spell': spec.charge_slots.spell, 'maximum': maximum, 'spend': spec.charge_slots.spend}
@@ -1012,7 +1170,8 @@ def setup_aura_reading(runs: list[Run], arm: dict) -> str | None:
 
 
 def arm_counts(runs: list[Run], arm: dict, per_proc: int, event: str = '',
-               charge_pool: float | None = None, spent: int = 0) -> list[tuple[float, float]] | tuple[str, str]:
+               charge_pool: float | None = None, spent: int = 0,
+               cap: int | None = None) -> list[tuple[float, float]] | tuple[str, str]:
     parts = []
     for run in runs:
         events = trials = 0.0
@@ -1031,6 +1190,17 @@ def arm_counts(runs: list[Run], arm: dict, per_proc: int, event: str = '',
                     return 'unmeasured', (f'{arm["name"]}: aura event fell between reads '
                                           f'({values["start events"]:g} to {values["end events"]:g}) in '
                                           f'"{segment["end events"]}"')
+            elif event == AURA_STACKS:
+                if de < 0:
+                    return 'unmeasured', (f'{arm["name"]}: the event aura stacks fell between reads '
+                                          f'({values["start events"]:g} to {values["end events"]:g}) in '
+                                          f'"{segment["end events"]}"')
+                if cap is not None and values['end events'] >= cap:
+                    return 'unmeasured', (f'{arm["name"]}: the event aura reached its cap {cap} in '
+                                          f'"{segment["end events"]}", so a gain may be cut')
+                if de % per_proc:
+                    return 'alert', (f'{arm["name"]}: the event aura stacks rose by {de:g} in '
+                                     f'"{segment["end events"]}", not a whole number of {per_proc}-stack gains')
             elif event == CHARGE_METRIC and charge_pool is not None:
                 if values['start events'] >= charge_pool:
                     return 'unmeasured', (f'{arm["name"]}: spell charges not spent before trigger '
@@ -1048,6 +1218,9 @@ def arm_counts(runs: list[Run], arm: dict, per_proc: int, event: str = '',
                 dt += added[end] - added[start]
             if dt < 0:
                 return 'alert', f'{arm["name"]}: a count fell between its reads'
+            if event == AURA_STACKS and de > per_proc * dt:
+                return 'alert', (f'{arm["name"]}: the event aura stacks rose by {de:g} over {dt:g} trial(s) in '
+                                 f'"{segment["end events"]}", more than one {per_proc}-stack gain per trial')
             trials += dt
             events += de
         parts.append((events / per_proc, trials))
@@ -1111,6 +1284,16 @@ def attack_time_reading(runs: list[Run], attack_time: dict) -> str | None:
     return None
 
 
+def gain_reading(arm: dict, gains: float, trials: float, amount: int) -> tuple[str, str]:
+    if trials < arm['minimum']:
+        return 'insufficient_trials', f'{arm["name"]}: {trials:g} trials, fewer than the {arm["minimum"]} it needs'
+    if not gains:
+        return 'alert', (f'{arm["name"]}: no {amount}-stack gain in {trials:g} trials, where the stated chance '
+                         f'leaves none with probability below {MISS_PROBABILITY:g}')
+    return 'ok', (f'{arm["name"]}: {gains:g} gains of exactly {amount} stacks in {trials:g} trials, each segment a '
+                  f'whole number of gains and at most one per trial')
+
+
 def flat_chance_judgement(base: Verdict, runs: list[Run], model: dict) -> Verdict:
     isolation = isolation_reading(runs, model.get('isolation', []))
     if isolation:
@@ -1138,7 +1321,8 @@ def flat_chance_judgement(base: Verdict, runs: list[Run], model: dict) -> Verdic
             return replace(base, status='unmeasured', explanation=setup_off)
         charges = model.get('charges') or {}
         parts = arm_counts(runs, arm, int(model['events_per_proc']), model.get('event', ''), pool,
-                           int(charges['spend']) if charges.get('own_trials') else 0)
+                           int(charges['spend']) if charges.get('own_trials') else 0,
+                           (model.get('gain') or {}).get('cap'))
         if isinstance(parts, tuple):
             return replace(base, status=parts[0], explanation=parts[1])
         events, trials = sum(count for count, _ in parts), sum(count for _, count in parts)
@@ -1146,6 +1330,11 @@ def flat_chance_judgement(base: Verdict, runs: list[Run], model: dict) -> Verdic
         if arm['role'] == UNLEARNED:
             status, why = control_reading(arm, trials, events)
             controls_held = status == 'ok'
+        elif model.get('amount_only'):
+            status, why = gain_reading(arm, events, trials, int(model['events_per_proc']))
+            reading.update(expected=float(model['events_per_proc']), low=None, high=None,
+                           measured=float(model['events_per_proc']) if events else None)
+            deciding = reading
         else:
             certain = arm.get('certain_band') is not None
             status, low, high, why = (certain_reading(arm, events, trials) if certain

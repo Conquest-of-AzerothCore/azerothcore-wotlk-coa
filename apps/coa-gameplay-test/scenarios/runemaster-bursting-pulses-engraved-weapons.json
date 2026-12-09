@@ -1,0 +1,402 @@
+{
+  "schema": 1,
+  "name": "Runemaster Bursting Pulses: each weapon carrying the real Weapon Engraving: Earth takes 4 sec off Primordial Pulse (F-22)",
+  "contract": [
+    "Bursting Pulses 300584: 'Each weapon enchanted by Weapon Engraving: Earth now reduces the cooldown of Primordial Pulse by",
+    "$/1000;s1 sec'. 300584 Effect[0] is SPELLMOD_EFFECT2 -4000 on Earth Engraving 653221 (mask2 0x2000000), whose Effect[1]",
+    "is SPELLMOD_COOLDOWN on Primordial Pulse (mask2 0x1, CategoryRecoveryTime 20000). The engraving's equip aura 653219",
+    "casts one passive 653221 per engraved weapon (cast item), so the reduction counts weapons with no Bursting Pulses script.",
+    "Level 60, real enchant 653218 cast on the main-hand sword 2027 and the off-hand sword 25: one weapon 16 sec, two 12 sec,",
+    "two without the talent 20 sec, both as the native modifier total and on a real cast (read 300 ms after it)."
+  ],
+  "timeout_ms": 90000,
+  "players": [
+    {
+      "id": "one",
+      "race": 1,
+      "class": 32,
+      "level": 60,
+      "spell_hit_rating": 10000
+    },
+    {
+      "id": "two",
+      "race": 1,
+      "class": 32,
+      "level": 60,
+      "spell_hit_rating": 10000
+    },
+    {
+      "id": "plain",
+      "race": 1,
+      "class": 32,
+      "level": 60,
+      "spell_hit_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "dummy_one",
+      "owner": "one",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "distance": 10.0,
+      "stationary": true
+    },
+    {
+      "id": "dummy_two",
+      "owner": "two",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "distance": 10.0,
+      "stationary": true
+    },
+    {
+      "id": "dummy_plain",
+      "owner": "plain",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "distance": 10.0,
+      "stationary": true
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let spawn AI settle",
+      "ms": 5000
+    },
+    {
+      "action": "learn",
+      "actor": "one",
+      "spell": 563206
+    },
+    {
+      "action": "learn",
+      "actor": "one",
+      "spell": 653218
+    },
+    {
+      "action": "learn",
+      "actor": "one",
+      "spell": 674
+    },
+    {
+      "action": "add_item",
+      "actor": "one",
+      "item": 2027
+    },
+    {
+      "action": "equip",
+      "actor": "one",
+      "item": 2027,
+      "slot": 15
+    },
+    {
+      "action": "learn",
+      "actor": "two",
+      "spell": 563206
+    },
+    {
+      "action": "learn",
+      "actor": "two",
+      "spell": 653218
+    },
+    {
+      "action": "learn",
+      "actor": "two",
+      "spell": 674
+    },
+    {
+      "action": "add_item",
+      "actor": "two",
+      "item": 2027
+    },
+    {
+      "action": "equip",
+      "actor": "two",
+      "item": 2027,
+      "slot": 15
+    },
+    {
+      "action": "learn",
+      "actor": "plain",
+      "spell": 563206
+    },
+    {
+      "action": "learn",
+      "actor": "plain",
+      "spell": 653218
+    },
+    {
+      "action": "learn",
+      "actor": "plain",
+      "spell": 674
+    },
+    {
+      "action": "add_item",
+      "actor": "plain",
+      "item": 2027
+    },
+    {
+      "action": "equip",
+      "actor": "plain",
+      "item": 2027,
+      "slot": 15
+    },
+    {
+      "action": "add_item",
+      "actor": "two",
+      "item": 25
+    },
+    {
+      "action": "equip",
+      "actor": "two",
+      "item": 25,
+      "slot": 16
+    },
+    {
+      "action": "add_item",
+      "actor": "plain",
+      "item": 25
+    },
+    {
+      "action": "equip",
+      "actor": "plain",
+      "item": 25,
+      "slot": 16
+    },
+    {
+      "action": "learn",
+      "actor": "one",
+      "spell": 300584
+    },
+    {
+      "action": "learn",
+      "actor": "two",
+      "spell": 300584
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "cast",
+      "label": "one: Weapon Engraving: Earth on the main-hand sword",
+      "actor": "one",
+      "spell": 653218,
+      "target_item": 2027
+    },
+    {
+      "action": "cast",
+      "label": "two: Weapon Engraving: Earth on the main-hand sword",
+      "actor": "two",
+      "spell": 653218,
+      "target_item": 2027
+    },
+    {
+      "action": "cast",
+      "label": "plain: Weapon Engraving: Earth on the main-hand sword",
+      "actor": "plain",
+      "spell": 653218,
+      "target_item": 2027
+    },
+    {
+      "action": "wait",
+      "label": "Global cooldown between the two engravings",
+      "ms": 2000
+    },
+    {
+      "action": "cast",
+      "label": "two: Weapon Engraving: Earth on the off-hand sword",
+      "actor": "two",
+      "spell": 653218,
+      "target_item": 25
+    },
+    {
+      "action": "cast",
+      "label": "plain: Weapon Engraving: Earth on the off-hand sword",
+      "actor": "plain",
+      "spell": 653218,
+      "target_item": 25
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: one wears 1 engraved weapon(s)",
+      "actor": "one",
+      "metric": "aura_apply_count",
+      "spell": 653221,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: two wears 2 engraved weapon(s)",
+      "actor": "two",
+      "metric": "aura_apply_count",
+      "spell": 653221,
+      "equals": 2
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: plain wears 2 engraved weapon(s)",
+      "actor": "plain",
+      "metric": "aura_apply_count",
+      "spell": 653221,
+      "equals": 2
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: one off hand",
+      "actor": "one",
+      "metric": "equipped_item",
+      "slot": 16,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: two off hand",
+      "actor": "two",
+      "metric": "equipped_item",
+      "slot": 16,
+      "equals": 25
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: plain off hand",
+      "actor": "plain",
+      "metric": "equipped_item",
+      "slot": 16,
+      "equals": 25
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: two engraved weapons without Bursting Pulses leave the 20 sec cooldown",
+      "actor": "plain",
+      "metric": "spell_modifier",
+      "spell": 563206,
+      "op": 11,
+      "base": 20000,
+      "min": 19999.99,
+      "max": 20000.01
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: one engraved weapon with Bursting Pulses takes 4 sec off",
+      "actor": "one",
+      "metric": "spell_modifier",
+      "spell": 563206,
+      "op": 11,
+      "base": 20000,
+      "min": 15999.99,
+      "max": 16000.01
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: each engraved weapon takes 4 sec off, 8 sec for two",
+      "actor": "two",
+      "metric": "spell_modifier",
+      "spell": 563206,
+      "op": 11,
+      "base": 20000,
+      "min": 11999.99,
+      "max": 12000.01
+    },
+    {
+      "action": "set_power",
+      "actor": "one",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "cast",
+      "actor": "one",
+      "spell": 563206,
+      "target": "dummy_one"
+    },
+    {
+      "action": "set_power",
+      "actor": "two",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "cast",
+      "actor": "two",
+      "spell": 563206,
+      "target": "dummy_two"
+    },
+    {
+      "action": "set_power",
+      "actor": "plain",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "cast",
+      "actor": "plain",
+      "spell": 563206,
+      "target": "dummy_plain"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: plain Pulse cast went through",
+      "actor": "plain",
+      "metric": "cast_failure",
+      "spell": 563206,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: a real Primordial Pulse cast without the talent starts 20 sec",
+      "actor": "plain",
+      "metric": "cooldown_ms",
+      "spell": 563206,
+      "min": 19000,
+      "max": 20000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: one Pulse cast went through",
+      "actor": "one",
+      "metric": "cast_failure",
+      "spell": 563206,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: one engraved weapon, a real cast starts 16 sec",
+      "actor": "one",
+      "metric": "cooldown_ms",
+      "spell": 563206,
+      "min": 15000,
+      "max": 16000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: two Pulse cast went through",
+      "actor": "two",
+      "metric": "cast_failure",
+      "spell": 563206,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: two engraved weapons, a real cast starts 12 sec",
+      "actor": "two",
+      "metric": "cooldown_ms",
+      "spell": 563206,
+      "min": 11000,
+      "max": 12000
+    }
+  ]
+}

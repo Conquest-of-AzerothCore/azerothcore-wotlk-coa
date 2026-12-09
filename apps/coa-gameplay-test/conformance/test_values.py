@@ -8,16 +8,17 @@ import unittest
 from unittest import mock
 
 from classes import ClassSpell, class_spells
+from conformance import selected_spells
 from profile import (CASTER, armed, base_steps, caster_stats_from, class_file_paths, load_class_file, load_fixture_class_file, skill_label,
                     unfit_reason)
 from test_tooltip import FIXTURE_CASTER, FIXTURE_SPELLS, FIXTURE_VARIABLES, write_fixture
-from tooltip import CasterStats, DataSet, Displayed, Records, read_tooltip
+from tooltip import CasterStats, DataSet, Displayed, Readout, Records, read_tooltip
 from values import (ALLY, AURA_STATE_FROZEN, AURA_STATE_HEALTHLESS_20_PERCENT, AURA_STATE_HEALTHLESS_35_PERCENT,
                     CALC_AMOUNT_HOOKS_METRIC, CHECKS, FIXTURE_MAX_HEALTH, GCD_WAIT_MS, GENERIC, TARGET, UNMEASURABLE, UNREADABLE, Expectation, Unmodelled,
                     calc_amount_hooks_label, conditional_extra_values, effect_modifier_label,
                     disabled_foreign_effects, facts_of, fixture_health_step, foreign_aura_grants, foreign_effect,
                     foreign_radius, pay_power_steps, periodic_reason, required_target_health_steps, sample_labels,
-                    value_scenario, HEALTH_POWER, OVER_TICKS_REASON, PER_TICK_FOREIGN_TOTALS, per_tick_ticks,
+                    value_scenario, HEALTH_POWER, OVER_TICKS_REASON, PER_TICK_FOREIGN_TOTALS, per_tick_ticks, PER_TICK_LITERAL_TOTALS,
                     structure_stats, REMOVED_RADIUS, REMOVED_VALUE, RankFacts, first_aura_effect)
 
 sys.path.append(str(Path(__file__).resolve().parents[1]))
@@ -775,6 +776,80 @@ class ClientDbcValueScenarioTest(unittest.TestCase):
         self.assertNotIn('705121 effect_value 556503e0 #1', [entry['label'] for entry in periodic_totals])
         self.assertEqual(per_tick_ticks(Records(DataSet(DBC_DIR)), 556503, 0), 4)
 
+    def ignite(self, rank_id, entries=None):
+        class_file = {key: value for key, value in load_class_file(24).items() if key != PER_TICK_LITERAL_TOTALS}
+        if entries is not None:
+            class_file[PER_TICK_LITERAL_TOTALS] = entries
+        spell = ClassSpell(rank_id, 'Ignite', (rank_id,), rank_id, 1, False)
+        return value_scenario(class_file, spell, rank_id)
+
+    def literal_entry(self, rank_id, effect=0):
+        return {'spell': rank_id, 'effect': effect, 'reason': 'x'}
+
+    def test_a_listed_literal_total_keeps_both_reads_judged_per_tick(self):
+        for rank_id, ordinals in ((800791, (0,)), (502020, (0, 1))):
+            with self.subTest(rank_id=rank_id):
+                plain_scenario, plain, plain_totals = self.ignite(rank_id)
+                scenario, expectations, periodic_totals = self.ignite(rank_id, [self.literal_entry(rank_id)])
+                run.validate(scenario)
+                self.assertEqual(scenario, plain_scenario)
+                self.assertEqual(periodic_totals, plain_totals)
+                self.assertEqual([item.label for item in expectations], [item.label for item in plain])
+                labels = [f'{rank_id} {check} e0 #{ordinal}' for ordinal in ordinals
+                          for check in ('effect_value', 'aura_amount')]
+                changed = [(before, after) for before, after in zip(plain, expectations) if before != after]
+                self.assertEqual(sorted(after.label for _, after in changed), sorted(labels))
+                for before, after in changed:
+                    self.assertEqual((after.check, after.effect_index, after.displayed),
+                                     (before.check, before.effect_index, before.displayed))
+                    self.assertEqual(after.model, {**(before.model or {}), 'ticks': 7})
+                    self.assertTrue(after.rule.startswith("read flat per tick: the text's total over the 7 ticks of "
+                                                          'effect 0 divided by its tick count'), after.rule)
+
+    def test_an_unlisted_literal_total_is_read_as_before(self):
+        _, expectations, _ = self.ignite(800791)
+        item, = [item for item in expectations if item.label == '800791 aura_amount e0 #0']
+        self.assertEqual((item.rule, item.model), ('read flat', None))
+
+    def test_a_malformed_duplicated_or_unreasoned_literal_total_is_refused(self):
+        entry = self.literal_entry(800791)
+        for entries in ([{'spell': 800791, 'effect': 0}], [{**entry, 'reason': ' '}], [{**entry, 'extra': 1}],
+                        [{**entry, 'effect': 3}], [{**entry, 'spell': '800791'}], [800791], [entry, entry]):
+            with self.subTest(entries=entries):
+                with self.assertRaisesRegex(ValueError, PER_TICK_LITERAL_TOTALS):
+                    self.ignite(800791, entries)
+
+    def test_a_literal_total_of_a_non_ticking_effect_is_refused(self):
+        with self.assertRaisesRegex(ValueError, f'{PER_TICK_LITERAL_TOTALS}: 800791 .*no ticking aura'):
+            self.ignite(800791, [self.literal_entry(800791, 1)])
+
+    def test_a_literal_total_without_an_integer_tick_count_of_two_is_refused(self):
+        for ticks in (1, 6.5):
+            with self.subTest(ticks=ticks):
+                with mock.patch('values.per_tick_ticks', return_value=ticks):
+                    with self.assertRaisesRegex(ValueError, f'{PER_TICK_LITERAL_TOTALS}: 800791 .*at least 2'):
+                        self.ignite(800791, [self.literal_entry(800791)])
+
+    def test_a_stale_literal_total_is_refused(self):
+        with mock.patch('values.read_tooltip', return_value=Readout([], [])):
+            with self.assertRaisesRegex(ValueError, f'{PER_TICK_LITERAL_TOTALS}: 800791 shows no token'):
+                self.ignite(800791, [self.literal_entry(800791)])
+
+    def test_a_literal_total_with_its_own_periodic_route_is_refused(self):
+        for reason in (f'{OVER_TICKS_REASON} 0; the hit scenario judges one tick', 'unreadable probe'):
+            with self.subTest(reason=reason):
+                with mock.patch('values.periodic_reason', return_value=reason):
+                    with self.assertRaisesRegex(ValueError, f'{PER_TICK_LITERAL_TOTALS}: 800791 .*periodic route'):
+                        self.ignite(800791, [self.literal_entry(800791)])
+
+    def test_a_token_that_proves_no_literal_total_is_refused(self):
+        for text in ('$s1', '${$m1*6}', '${$m1*70}', '${$m1*7.5}', '${$m1*7+1}'):
+            with self.subTest(text=text):
+                readout = Readout([Displayed(text, 176.0, 0, 'flat')], [])
+                with mock.patch('values.read_tooltip', return_value=readout):
+                    with self.assertRaisesRegex(ValueError, f'{PER_TICK_LITERAL_TOTALS}: 800791 .*no literal total'):
+                        self.ignite(800791, [self.literal_entry(800791)])
+
     def test_trailing_digit_on_a_proc_count_token_is_unmeasurable_not_unreadable(self):
         scenario, expectations = self.build(LIGHTKEEPER, LIGHTKEEPER)
         run.validate(scenario)
@@ -1211,6 +1286,43 @@ class RemovedOwnEffectValueTest(unittest.TestCase):
         self.assertIn((DARKRIDER, 1), reads)
 
 
+PYROMANCER_CLASS_ID = 24
+REFERENCED_REMOVALS = {520937: (802804, 0, 1), 802780: (807402, 1, 4)}
+
+
+@unittest.skipUnless(DBC_DIR.is_dir(), f'client DBC set not found at {DBC_DIR}')
+class RemovedReferencedEffectTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        class_file = load_class_file(PYROMANCER_CLASS_ID)
+        cls.removed = class_file
+        cls.kept = {**class_file, 'removed_own_effects': []}
+        cls.spells = {rank: next(spell for spell in selected_spells(class_file, DBC_DIR, [rank])
+                                 if rank in spell.ranks) for rank in REFERENCED_REMOVALS}
+
+    def read(self, class_file: dict, rank: int) -> tuple[list[tuple], dict, dict]:
+        scenario, expectations, _ = value_scenario(class_file, self.spells[rank], rank)
+        reads = [(step.get('spell'), step.get('effect')) for step in scenario['steps']
+                 if step.get('metric') == 'spell_effect_value']
+        return reads, {expectation.label: expectation.rule for expectation in expectations}, scenario
+
+    def test_a_referenced_removed_value_is_unmeasurable_and_not_read(self):
+        for rank, (spell_id, effect, ordinal) in REFERENCED_REMOVALS.items():
+            with self.subTest(rank=rank):
+                reads, rules, scenario = self.read(self.removed, rank)
+                self.assertEqual(rules[f'{rank} effect_value {spell_id}e{effect} #{ordinal}'],
+                                 UNMEASURABLE + REMOVED_VALUE)
+                self.assertNotIn((spell_id, effect), reads)
+                run.validate(scenario)
+
+    def test_without_the_class_fact_the_referenced_value_is_read(self):
+        for rank, (spell_id, effect, ordinal) in REFERENCED_REMOVALS.items():
+            with self.subTest(rank=rank):
+                reads, rules, _ = self.read(self.kept, rank)
+                self.assertTrue(rules[f'{rank} effect_value {spell_id}e{effect} #{ordinal}'].startswith('read '))
+                self.assertIn((spell_id, effect), reads)
+
+
 DREADFALL = 806175
 CULTIST_CLASS_ID = 25
 
@@ -1434,6 +1546,25 @@ class BaseManaPowerCostTest(unittest.TestCase):
                            {'power': ENERGY, 'value': -5}, {'power': ENERGY, 'value': True}):
             with self.subTest(bad_energy=bad_energy), self.assertRaises(ValueError):
                 base_energy_for_power_cost({**valid_mana, BASE_ENERGY_KEY: bad_energy})
+            with self.subTest(bad_energy_alone=bad_energy), self.assertRaises(ValueError):
+                base_energy_for_power_cost({BASE_ENERGY_KEY: bad_energy})
+
+    def test_base_energy_alone_gates_a_percentage_energy_cost(self):
+        from values import BASE_ENERGY_KEY, BASE_MANA_POWER_COST_KEY, base_energy_for_power_cost
+        energy = {'power': ENERGY, 'value': 100}
+        self.assertEqual(base_energy_for_power_cost({BASE_ENERGY_KEY: energy}), 100)
+        self.assertEqual(base_energy_for_power_cost({BASE_MANA_POWER_COST_KEY: False, BASE_ENERGY_KEY: energy}), 100)
+        self.assertIsNone(base_energy_for_power_cost({}))
+        self.assertIsNone(base_energy_for_power_cost(None))
+        barbarian = load_class_file(12)
+        self.assertNotIn(BASE_MANA_POWER_COST_KEY, barbarian)
+        berserker_aura = ClassSpell(560543, 'Berserker Aura', (560543,), 560543, 0, False)
+        scenario, expectations, _ = value_scenario(barbarian, berserker_aura, 560543)
+        run.validate(scenario)
+        cost = next(item for item in expectations if item.check == 'power_cost')
+        self.assertEqual(cost.displayed, '50')
+        self.assertEqual(cost.rule, 'ManaCost 0 + 50% of base_energy 100 divisor 1')
+        self.assertIn({'action': 'set_power', 'actor': CASTER, 'power': ENERGY, 'value': 50}, scenario['steps'])
 
 
 class CastAuraStacksTest(unittest.TestCase):
@@ -1654,6 +1785,46 @@ class MissileWaitAtDummyTest(unittest.TestCase):
         self.assertFalse(any(step.get('label') == MISSILE_WAIT_LABEL for step in sc_plain['steps']))
         wait = next(step for step in sc_opt['steps'] if step.get('label') == MISSILE_WAIT_LABEL)
         self.assertEqual(wait['ms'], 600)
+
+
+@unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')
+class PerTickCountProductTest(unittest.TestCase):
+    LABEL = '504634 effect_value 707058e0 #1'
+    PRODUCT = {'spell': 707058, 'effect': 0, 'ticks_spell': 560336, 'ticks_effect': 0, 'reason': 'x'}
+
+    def built(self, products):
+        from values import PER_TICK_COUNT_PRODUCTS
+        stormbringer = {key: value for key, value in load_class_file(16).items() if key != PER_TICK_COUNT_PRODUCTS}
+        if products is not None:
+            stormbringer[PER_TICK_COUNT_PRODUCTS] = products
+        shock = ClassSpell(504634, 'Shock', (504634,), 504634, 0, False)
+        return value_scenario(stormbringer, shock, 504634)
+
+    def test_a_listed_product_is_read_once_and_judged_per_tick_of_the_named_spell(self):
+        scenario, expectations, _ = self.built([self.PRODUCT])
+        run.validate(scenario)
+        item, = [item for item in expectations if item.label == self.LABEL]
+        self.assertEqual(item.model, {'effect_spell': 707058, 'effect': 0, 'ticks': 2})
+        self.assertTrue(item.rule.startswith('read percent per tick: the points of spell 707058 effect 0 times the 2 '
+                                             'ticks of spell 560336 effect 0'))
+        step, = [step for step in scenario['steps'] if step.get('label') == self.LABEL]
+        self.assertEqual((step['metric'], step['spell'], step['effect']), ('spell_effect_value', 707058, 0))
+
+    def test_without_the_key_the_token_keeps_its_undivided_expectation(self):
+        scenario, expectations, _ = self.built(None)
+        item, = [item for item in expectations if item.label == self.LABEL]
+        self.assertEqual(item.model, {'effect_spell': 707058, 'effect': 0})
+        self.assertEqual(item.rule, 'read percent')
+        listed, _, _ = self.built([self.PRODUCT])
+        self.assertEqual(scenario['steps'], listed['steps'])
+
+    def test_a_product_the_token_does_not_name_or_a_duplicate_is_refused(self):
+        with self.assertRaisesRegex(ValueError, 'is no product of its points'):
+            self.built([{**self.PRODUCT, 'ticks_spell': 504634}])
+        with self.assertRaisesRegex(ValueError, 'is no product of its points'):
+            self.built([{**self.PRODUCT, 'ticks_effect': 1}])
+        with self.assertRaisesRegex(ValueError, 'twice'):
+            self.built([self.PRODUCT, self.PRODUCT])
 
 
 class ValueReagentCastTimeTest(unittest.TestCase):

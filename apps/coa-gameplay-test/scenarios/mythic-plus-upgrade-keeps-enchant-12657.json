@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "name": "Edrim Skysong's Mythic upgrade keeps the item's enchant",
+  "contract": [
+    "#12657: Edrim Skysong's Upgrade Items destroyed the Mythic Dungeon item and created its Mythic 1 version from",
+    "scratch, so a permanent enchant was lost. The upgrade now carries the permanent enchant over, both for an",
+    "equipped item and for one in the bags. Robes of Arugal (1656324) get a Light Armor Kit (item 2304, spell 2831,",
+    "enchant 15) and are upgraded to their Mythic 1 version (400168) for 130 Mythic Coins; the upgraded robes keep",
+    "enchant 15 in the permanent slot. The equipped robes are upgraded first; afterwards they are at the level cap",
+    "(Highest Mythic Level Completed 1), so the second upgrade menu offers only the robes in the bags. The item",
+    "observation reads the bag copy before the worn one."
+  ],
+  "timeout_ms": 60000,
+  "location": {"map": 0, "x": -8914.0, "y": -133.0, "z": 80.6},
+  "players": [
+    {"id": "hero", "race": 1, "class": 1, "level": 60}
+  ],
+  "steps": [
+    {"action": "console", "label": "SETUP: Mythic+ released up to +40", "command": "mythic stage 4",
+     "restore": "mythic stage"},
+    {"action": "wait", "ms": 1000},
+    {"action": "summon", "actor": "hero", "entry": 416000, "as": "edrim", "distance": 3},
+    {"action": "add_item", "actor": "hero", "item": 1414500, "count": 260},
+    {"action": "console", "command": "mythic setbest 1 Harnessa"},
+
+    {"action": "add_item", "actor": "hero", "item": 1656324, "count": 1},
+    {"action": "equip", "actor": "hero", "item": 1656324, "slot": 4},
+    {"action": "add_item", "actor": "hero", "item": 2304, "count": 1},
+    {"action": "use_item", "label": "Enchant the worn robes", "actor": "hero", "item": 2304, "spell": 2831,
+     "target_item": 1656324},
+    {"action": "assert", "label": "The worn robes carry the armor kit", "actor": "hero", "metric": "item_enchantment",
+     "item": 1656324, "slot": 0, "equals": 15, "within_ms": 8000},
+    {"action": "gossip_hello", "actor": "hero", "target": "edrim"},
+    {"action": "gossip_select", "actor": "hero", "option": 4},
+    {"action": "gossip_select", "actor": "hero", "option": 3},
+    {"action": "assert", "label": "The worn robes are upgraded", "actor": "hero", "metric": "item_count",
+     "item": 400168, "equals": 1, "within_ms": 2000},
+    {"action": "assert", "label": "130 coins paid", "actor": "hero", "metric": "item_count", "item": 1414500,
+     "equals": 130},
+    {"action": "assert", "label": "DISCRIMINATING: the worn Mythic 1 robes keep the armor kit", "actor": "hero",
+     "metric": "item_enchantment", "item": 400168, "slot": 0, "equals": 15},
+
+    {"action": "add_item", "actor": "hero", "item": 1656324, "count": 1},
+    {"action": "add_item", "actor": "hero", "item": 2304, "count": 1},
+    {"action": "wait", "label": "The armor kit's 1000 ms item cooldown runs out", "ms": 1500},
+    {"action": "use_item", "label": "Enchant the robes in the bags", "actor": "hero", "item": 2304, "spell": 2831,
+     "target_item": 1656324},
+    {"action": "assert", "label": "The robes in the bags carry the armor kit", "actor": "hero",
+     "metric": "item_enchantment", "item": 1656324, "slot": 0, "equals": 15, "within_ms": 8000},
+    {"action": "gossip_hello", "actor": "hero", "target": "edrim"},
+    {"action": "gossip_select", "actor": "hero", "option": 4},
+    {"action": "gossip_select", "actor": "hero", "option": 3},
+    {"action": "assert", "label": "The robes in the bags are upgraded", "actor": "hero", "metric": "item_count",
+     "item": 1656324, "equals": 0, "within_ms": 2000},
+    {"action": "assert", "label": "Both Mythic 1 robes are there", "actor": "hero", "metric": "item_count",
+     "item": 400168, "equals": 2},
+    {"action": "assert", "label": "Another 130 coins paid", "actor": "hero", "metric": "item_count",
+     "item": 1414500, "equals": 0},
+    {"action": "assert", "label": "DISCRIMINATING: the Mythic 1 robes from the bags keep the armor kit",
+     "actor": "hero", "metric": "item_enchantment", "item": 400168, "slot": 0, "equals": 15}
+  ]
+}

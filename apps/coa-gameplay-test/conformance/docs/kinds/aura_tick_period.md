@@ -22,6 +22,11 @@ start stamp follows them; `caster_health` sets the caster's health and maximum f
 | `spell_heal` | `spell_heal_count` | `on`: the unit healed |
 | `spell_energize` | `spell_energize_count` | `on`: the unit energized; optional `power` |
 | `cooldown_modify` | `spell_cooldown_modify_count` | the caster's own `SMSG_MODIFY_COOLDOWN` packets (no `on`) |
+| `aura_apply` | `aura_apply_count` | `on`: the unit given the aura (the read's actor); new or refreshed (ADR 1620) |
+
+`aura_apply` reads a periodic trigger of an aura that raises none of the other events, such as an absorb shield:
+Granite Shield 806996 gains 520822 every 20 s while Runic Tattoos: Earth 801094 is active; its control arm casts
+Runic Tattoos: Air 802630 instead and reads no application.
 
 From the cast, the game time and the count are read every `poll_ms` (default 1) of wait to `window_ms`; the poll
 spacing (`poll_ms` + 9 ms step) must stay below the G-19 band, and the window must hold `events` periods plus the band.
@@ -41,3 +46,8 @@ tooltip pulls (`@s:<id>:`): Wicked Barbs 504402 quotes `every $t1 sec` from Wick
 Venomancer: Wicked Barbs 504402 and Wicked Poison 705982 (705985, 1500 ms), Slimy 705998 and Slimy Stingers 706001
 (Beetle Slime 704347, 2000 ms), Mycelial Ring 805238 (681291, 1000 ms), Ambush Predator 800878 (its Effect[1],
 1000 ms, Burrow cooldown cuts), Ritual Healing 681047 (Shadra's Prayer 502946 Effect[2], 8999 ms, 800874 energizes).
+
+Fixture stacks and dummy distance (ADR 1572, provisional): a `fixtures` item may be `[aura, unit, stacks]` (stacks at
+least 1; `[aura, unit]` keeps one stack), and `dummy_distance` (over 0, at most 40 yd) places the dummy farther than
+the default 3 yd. Tinker: Living Flame 504521 `tick_spacing` (claim 68) sets Scrap 801816 at 100 before the Mechsuit
+801384 (the suit ejects at 0 Scrap) and throws Makeshift Dynamite 572888 at a dummy 20 yd away.

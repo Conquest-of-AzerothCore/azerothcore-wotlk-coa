@@ -71,6 +71,20 @@ class AuraTickPeriodScenarioTests(unittest.TestCase):
         self.assertEqual(control['metric'], 'spell_cooldown_modify_count')
         self.assertNotIn('target', control)
 
+    def test_the_aura_apply_stream_counts_the_applications_on_the_named_unit(self):
+        scenario, [expectation] = generated(stream='aura_apply', on='caster', event_spell=22856,
+                                            trigger_target='caster')
+        control = next(step for step in scenario['steps'] if step.get('label') == expectation.model['control_label'])
+        self.assertEqual((control['actor'], control['metric'], control['spell']), (CASTER, 'aura_apply_count', 22856))
+        self.assertNotIn('target', control)
+        self.assertEqual(expectation.model['metric'], 'aura_apply_count')
+        self.assertIn('new or refreshed applications of the aura', scenario['contract'])
+        with self.assertRaises(ValueError):
+            generated(stream='aura_apply', on=None)
+        with self.assertRaises(ValueError):
+            generated(stream='aura_apply', on='caster', power=0)
+        self.assertEqual(judged({'stream': 'aura_apply', 'on': 'caster'}, [1000.0, 2000.0, 3000.0]).status, 'ok')
+
     def test_bad_layouts_are_refused(self):
         for changes in ({'stream': 'melee'}, {'stream': 'cooldown_modify'}, {'power': 0},
                         {'window_ms': 2900}, {'poll_ms': 50}, {'events': 1}, {'force_crit': 'magic'},
@@ -147,3 +161,27 @@ class AuraTickPeriodJudgeTests(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+@unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')
+class AuraTickPeriodStacksTests(unittest.TestCase):
+    def test_a_fixture_can_set_stacks_and_the_dummy_can_stand_farther(self):
+        scenario, _ = generated(fixtures=[[22856, 'dummy'], [984954, 'caster', 100]], dummy_distance=20)
+        run.validate(scenario)
+        sets = {step['spell']: step['stacks'] for step in scenario['steps'] if step['action'] == 'set_aura'}
+        self.assertEqual((sets[22856], sets[984954]), (1, 100))
+        self.assertEqual(scenario['creatures'][0]['distance'], 20)
+        self.assertIn("[984954, 'caster', 100]", scenario['contract'])
+        self.assertIn('dummy 20 yd away', scenario['contract'])
+
+    def test_without_stacks_or_distance_the_scenario_is_unchanged(self):
+        scenario, _ = generated()
+        self.assertEqual(scenario['creatures'][0]['distance'], 3)
+        self.assertNotIn('yd away', scenario['contract'])
+
+    def test_stacks_are_positive_and_the_distance_bounded(self):
+        for changes in ({'fixtures': [[984954, 'caster', 0]]}, {'fixtures': [[984954, 'caster', 2, 3]]},
+                        {'fixtures': [[984954]]}, {'dummy_distance': 0}, {'dummy_distance': 41},
+                        {'dummy_distance': True}):
+            with self.subTest(changes=changes), self.assertRaises(ValueError):
+                generated(**changes)

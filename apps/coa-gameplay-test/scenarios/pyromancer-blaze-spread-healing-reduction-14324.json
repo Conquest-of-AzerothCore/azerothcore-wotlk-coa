@@ -6,9 +6,10 @@
     "chain) to one more enemy near the primary target (AscensionPyromancer Spread). Spread creates the copy with",
     "Blaze's default duration, which runs Blaze's apply hook and syncs the healing reduction 806958, and only",
     "then writes the source's remaining duration onto the copy. Draconic Tempest 802170 extends the source Blaze",
-    "by 3000 ms on each Lava Shard hit (301212 effect 1, base points 2999), after the spread. So a second Lava",
-    "Shard copies a Blaze with more than 15 s left, and the copy's healing reduction must follow the copy's final",
-    "duration instead of the 15 s default."
+    "by 3000 ms on each Lava Shard hit (301212 effect 1, base points 2999), after the spread; since lane F8 it",
+    "is applied once per hit (it was applied twice). Each Lava Shard 1.6 s apart nets about +1.3 s on the source, so",
+    "the fourth Lava Shard copies a Blaze with more than 15 s left, and the copy's healing reduction must follow the",
+    "copy's final duration instead of the 15 s default."
   ],
   "timeout_ms": 60000,
   "players": [
@@ -124,7 +125,39 @@
     },
     {
       "action": "wait",
-      "label": "Let the second spread land",
+      "label": "Clear the global cooldown",
+      "ms": 1600
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "p",
+      "spell": 803950
+    },
+    {
+      "action": "cast",
+      "actor": "p",
+      "spell": 803950,
+      "target": "primary"
+    },
+    {
+      "action": "wait",
+      "label": "Clear the global cooldown",
+      "ms": 1600
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "p",
+      "spell": 803950
+    },
+    {
+      "action": "cast",
+      "actor": "p",
+      "spell": 803950,
+      "target": "primary"
+    },
+    {
+      "action": "wait",
+      "label": "Let the fourth spread land",
       "ms": 500
     },
     {

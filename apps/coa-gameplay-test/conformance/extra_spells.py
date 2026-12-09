@@ -2,7 +2,7 @@ from collections import Counter
 from pathlib import Path
 import re
 
-from classes import (CHARACTER_LEVEL, PROGRESSION_HEADER, class_spells, dataset, progression_chains,
+from classes import (CHARACTER_LEVEL, PROGRESSION_HEADER, class_spells, code_rank_chains, dataset, progression_chains,
                      rows_by_identity)
 from streamed import SQL_DIRECTORIES, rows as sql_rows, statements as sql_statements, streamed_field
 from tooltip import DESCRIPTION, PASSIVE_ATTRIBUTE, SPELL_MARKUP, Records, expansion_refusal
@@ -523,7 +523,8 @@ def audit_extra_spells(class_file: dict, dbc_dir: Path, source_root: Path = REPO
     header = resolve_progression_header(source_root, progression_header)
     dbc = dataset(dbc_dir)
     records = Records(dbc)
-    chains = progression_chains(dbc, header, class_id)
+    code_chains = code_rank_chains(dbc_dir, class_file)
+    chains = progression_chains(dbc, header, class_id, code_chains)
     rank_to_first = {first: first for first in chains} | {
         rank: first for first, chain in chains.items() for rank, _ in chain}
     raw_candidates = server_candidates(source_root, class_id, level, required=True)
@@ -539,9 +540,9 @@ def audit_extra_spells(class_file: dict, dbc_dir: Path, source_root: Path = REPO
         for spell in sorted(source_ids - source_rows.keys())
     ]
     try:
-        ca_list = class_spells(dbc_dir, class_id, header, level)
+        ca_list = class_spells(dbc_dir, class_id, header, level, code_chains=code_chains)
         extra_ids = [entry['spell'] for entry in class_file.get('extra_spells', [])]
-        covered_list = class_spells(dbc_dir, class_id, header, level, extra_spells=extra_ids)
+        covered_list = class_spells(dbc_dir, class_id, header, level, extra_spells=extra_ids, code_chains=code_chains)
     except ValueError as error:
         if not missing_dbc:
             raise

@@ -1,0 +1,421 @@
+{
+  "schema": 1,
+  "name": "Pyromancer Destroyer's Maw cannot be resisted, absorbs still apply (lane F7)",
+  "contract": "Lane F7 (mentor M-2b-1, claim 299): Destroyer's Maw reads \"dealing ${$m1+0+$spfi*1} Fire damage that cannot be resisted\". The class contract gives every rank of the 802107 chain SPELL_ATTR4_NO_CAST_LOG (\"Cannot be resisted\"), which skips the partial resist of Unit::CalcAbsorbResist and the debuff resist roll and keeps absorbs and the hit roll. Three level 60 Pyromancers (spell hit rating 10000, no spell penetration 823764, Heat 807389, Ember 807533 and Flamecasting 804301 cleared, crits off through Cruelty 705109 effect 0 at -100), each with its own level 60 dummy 36. Resistance fixture: Dragon Skin 681314 on the dummy with effect 1 (Fire resistance) set to 5000. Entry 36 uses the linear monster resistance (CoA.MonsterResistance defaults: 5 resistance per percent, 75% cap), so the average resist is 75% and Unit::CalcAbsorbResist rolls 10% steps with chances 0.5 - 2.5 x |0.1 i - 0.75|: 60/70/80/90% resisted with 12.5/37.5/37.5/12.5%, never 0..50%. One hit therefore decides each arm. (a) maw: Destroyer's Maw rank 7 502112 at 0 spell power lands unresisted in (1063 + 1..77) x 0.8 (class aura 887012) = 851..912, resisted amount 0 (before the change: 268 and 175 in lot D2). (b) control flare: Flare Bolt rank 9 502018, a Fire direct spell without the clause, unresisted (564 + 1..64) x 0.8 = 452..502, lands at most 40% of that (201), under its unresisted minimum, with a resisted amount. (c) control shield: the same Maw on a dummy without the resistance fixture that carries Staffguard 706583 (school absorb, every school) at 300 loses those 300: 551..612 landed, 300 absorbed.",
+  "timeout_ms": 60000,
+  "players": [
+    {
+      "id": "maw",
+      "race": 1,
+      "class": 24,
+      "level": 60,
+      "spell_hit_rating": 10000
+    },
+    {
+      "id": "flare",
+      "race": 1,
+      "class": 24,
+      "level": 60,
+      "spell_hit_rating": 10000
+    },
+    {
+      "id": "shield",
+      "race": 1,
+      "class": 24,
+      "level": 60,
+      "spell_hit_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "maw_dummy",
+      "owner": "maw",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "distance": 3,
+      "stationary": true,
+      "min_level_armor": true
+    },
+    {
+      "id": "flare_dummy",
+      "owner": "flare",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "distance": 3,
+      "stationary": true,
+      "min_level_armor": true
+    },
+    {
+      "id": "shield_dummy",
+      "owner": "shield",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "distance": 3,
+      "stationary": true,
+      "min_level_armor": true
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let spawn AI and level scaling settle",
+      "ms": 5000
+    },
+    {
+      "action": "learn",
+      "actor": "maw",
+      "spell": 502112
+    },
+    {
+      "action": "set_aura",
+      "actor": "maw",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "maw",
+      "spell": 807533,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "maw",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "maw",
+      "spell": 823764,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "maw: Cruelty 705109 at -100 removes critical hits",
+      "actor": "maw",
+      "spell": 705109,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "maw",
+      "spell": 705109,
+      "stacks": 1,
+      "effect": 0,
+      "amount": -100
+    },
+    {
+      "action": "learn",
+      "actor": "flare",
+      "spell": 502018
+    },
+    {
+      "action": "set_aura",
+      "actor": "flare",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "flare",
+      "spell": 807533,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "flare",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "flare",
+      "spell": 823764,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "flare: Cruelty 705109 at -100 removes critical hits",
+      "actor": "flare",
+      "spell": 705109,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "flare",
+      "spell": 705109,
+      "stacks": 1,
+      "effect": 0,
+      "amount": -100
+    },
+    {
+      "action": "learn",
+      "actor": "shield",
+      "spell": 502112
+    },
+    {
+      "action": "set_aura",
+      "actor": "shield",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "shield",
+      "spell": 807533,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "shield",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "shield",
+      "spell": 823764,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "shield: Cruelty 705109 at -100 removes critical hits",
+      "actor": "shield",
+      "spell": 705109,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "shield",
+      "spell": 705109,
+      "stacks": 1,
+      "effect": 0,
+      "amount": -100
+    },
+    {
+      "action": "set_aura",
+      "label": "maw: Dragon Skin on the dummy",
+      "actor": "maw",
+      "target": "maw_dummy",
+      "spell": 681314,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "label": "maw: 5000 Fire resistance on the dummy (681314 effect 1)",
+      "actor": "maw",
+      "target": "maw_dummy",
+      "spell": 681314,
+      "stacks": 1,
+      "effect": 1,
+      "amount": 5000
+    },
+    {
+      "action": "assert",
+      "label": "maw: the dummy resists Fire at the 75% cap",
+      "actor": "maw",
+      "metric": "spell_resist_chance",
+      "school": 2,
+      "target": "maw_dummy",
+      "min": 74.5,
+      "max": 75.5
+    },
+    {
+      "action": "set_aura",
+      "label": "flare: Dragon Skin on the dummy",
+      "actor": "flare",
+      "target": "flare_dummy",
+      "spell": 681314,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "label": "flare: 5000 Fire resistance on the dummy (681314 effect 1)",
+      "actor": "flare",
+      "target": "flare_dummy",
+      "spell": 681314,
+      "stacks": 1,
+      "effect": 1,
+      "amount": 5000
+    },
+    {
+      "action": "assert",
+      "label": "flare: the dummy resists Fire at the 75% cap",
+      "actor": "flare",
+      "metric": "spell_resist_chance",
+      "school": 2,
+      "target": "flare_dummy",
+      "min": 74.5,
+      "max": 75.5
+    },
+    {
+      "action": "set_aura",
+      "label": "shield: Staffguard 706583 on the dummy",
+      "actor": "shield",
+      "target": "shield_dummy",
+      "spell": 706583,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "label": "shield: the shield absorbs 300",
+      "actor": "shield",
+      "target": "shield_dummy",
+      "spell": 706583,
+      "stacks": 1,
+      "amount": 300
+    },
+    {
+      "action": "cast",
+      "label": "maw: cast 502112",
+      "actor": "maw",
+      "spell": 502112,
+      "target": "maw_dummy"
+    },
+    {
+      "action": "cast",
+      "label": "flare: cast 502018",
+      "actor": "flare",
+      "spell": 502018,
+      "target": "flare_dummy"
+    },
+    {
+      "action": "cast",
+      "label": "shield: cast 502112",
+      "actor": "shield",
+      "spell": 502112,
+      "target": "shield_dummy"
+    },
+    {
+      "action": "assert",
+      "label": "maw: the cast succeeded",
+      "actor": "maw",
+      "metric": "cast_failure",
+      "spell": 502112,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "flare: the cast succeeded",
+      "actor": "flare",
+      "metric": "cast_failure",
+      "spell": 502018,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "shield: the cast succeeded",
+      "actor": "shield",
+      "metric": "cast_failure",
+      "spell": 502112,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "wait",
+      "label": "Let the 2 s casts and missiles land",
+      "ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "maw: one Destroyer's Maw log",
+      "actor": "maw",
+      "metric": "spell_log_count",
+      "spell": 502112,
+      "target": "maw_dummy",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING maw: the hit is in the unresisted range",
+      "actor": "maw",
+      "metric": "spell_damage_min",
+      "spell": 502112,
+      "target": "maw_dummy",
+      "min": 851,
+      "max": 912
+    },
+    {
+      "action": "assert",
+      "label": "maw: largest hit in the unresisted range",
+      "actor": "maw",
+      "metric": "spell_damage_max",
+      "spell": 502112,
+      "target": "maw_dummy",
+      "min": 851,
+      "max": 912
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING maw: no resisted amount",
+      "actor": "maw",
+      "metric": "spell_resist_total",
+      "spell": 502112,
+      "target": "maw_dummy",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "flare: one Flare Bolt log",
+      "actor": "flare",
+      "metric": "spell_log_count",
+      "spell": 502018,
+      "target": "flare_dummy",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL flare: the fixture bites, the hit lands under the unresisted minimum 452",
+      "actor": "flare",
+      "metric": "spell_damage_max",
+      "spell": 502018,
+      "target": "flare_dummy",
+      "min": 1,
+      "max": 451
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL flare: the log carries a resisted amount",
+      "actor": "flare",
+      "metric": "spell_resist_total",
+      "spell": 502018,
+      "target": "flare_dummy",
+      "min": 1,
+      "max": 1000000
+    },
+    {
+      "action": "assert",
+      "label": "shield: one Destroyer's Maw log",
+      "actor": "shield",
+      "metric": "spell_log_count",
+      "spell": 502112,
+      "target": "shield_dummy",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL shield: the absorb still takes its 300",
+      "actor": "shield",
+      "metric": "spell_absorb_total",
+      "spell": 502112,
+      "target": "shield_dummy",
+      "equals": 300
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL shield: landed damage is the unresisted hit minus 300",
+      "actor": "shield",
+      "metric": "spell_damage_max",
+      "spell": 502112,
+      "target": "shield_dummy",
+      "min": 551,
+      "max": 612
+    }
+  ]
+}

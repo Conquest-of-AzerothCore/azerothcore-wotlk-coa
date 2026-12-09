@@ -4,9 +4,15 @@
 adds creatures `area1`, `area2`, ... beside the entry's dummy: copies of the dummy fixture, each at its distance from
 the caster. Setup casts keep the dummy as their target, so an area spell can strike a marked dummy and unmarked ones
 in the same cast; the entry reads one of them through
-`fields.target` (`dummy`, `area1`, ...). An entry needs the dummy in its scenario.
+`fields.target` (`dummy`, `area1`, ...). An entry needs the dummy in its scenario. A setup cast can be made at an area
+dummy with [`setup_cast_targets`](setup_cast_targets.md) and the trigger cast with
+[`trigger_at_area`](trigger_at_area.md) (ADR 1676, provisional).
 
 Named point: `fixtures` (the extra creatures).
+
+`phase_auras` and `after_auras` may set an aura on or by an area dummy (ADR 1624): `on` or `by` is `area1`, `area2`,
+... up to the number of area dummies; without `area_dummies` the unit is refused. Surging Slash 705579 (Runemaster
+claim 199) stuns `area1` with Stun 2880 in the after phase to read that 803736 does not chain to a controlled enemy.
 
 Witch Hunter: Slayer's Mark 804068 (claim 351.1, Witch Hunter ADR 0024): Witchblight 681220 strikes three dummies;
 only the marked one gains the attacker bonus (`ap_melee_area`, `ap_melee_area_unmarked`, `ap_melee_area_control`).
@@ -48,6 +54,15 @@ metric, works with `area_sum`, and refuses `relocate_before_trigger`, `relocate_
 
 Sun Cleric: Hope 680637 `split_radius` (570187 radius 8 yd, dummy entry 36 reach 1.275 yd, leeway: edge 11.935 yd,
 mentor D-259).
+
+`"center": "dummy"` (ADR 1584, provisional) places the edge around the dummy, for a hit spell a creature casts at the
+dummy's position (a DEST area search centred there): `area1` and `area2` stand beyond the dummy on its line, at the
+dummy's distance plus their planned distance, the dummy's position is read with the others, and the verdict measures
+the 3D distances from the dummy. It needs `fields.caster_entry` (the creature whose hits are read on `area1` and
+`area2`), refuses `leeway`, and lifts the rule that setup casts target the dummy.
+
+Tinker: Molten Grenade Turret 706692 `grenade_radius` (706694 radius 8 yd, cast by the player-controlled Sentry
+Turret 50046 at its focus, dummy entry 36 reach 1.275 yd: edge 9.275 yd from the dummy).
 
 ## Placed form (ADR 1307, provisional)
 

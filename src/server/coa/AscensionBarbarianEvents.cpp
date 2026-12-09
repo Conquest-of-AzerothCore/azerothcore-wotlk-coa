@@ -49,9 +49,13 @@ bool Ranged(ProcEventInfo const& event)
 
 int32 OutrageExtension(Player* player)
 {
-    int32 step = sSpellMgr->AssertSpellInfo(560016)->Effects[EFFECT_0].CalcValue(player);
-    player->ApplySpellMod(560016, SPELLMOD_EFFECT1, step);
-    return step;
+    return sSpellMgr->AssertSpellInfo(560016)->Effects[EFFECT_0].CalcValue(player);
+}
+
+void RefreshChallengeHealthStates(Unit* target)
+{
+    target->ModifyAuraState(AURA_STATE_HEALTHLESS_20_PERCENT, target->HealthBelowPct(20));
+    target->ModifyAuraState(AuraStateType(ASCENSION_TARGET_HEALTH_ABOVE_80_PERCENT), target->HealthAbovePct(80));
 }
 
 void Bleed(Unit* owner, Unit* target, uint32 id, uint32 damage, uint32 percent)
@@ -133,6 +137,20 @@ class aura_ascension_barbarian_event : public AuraScript
         aura->SetDuration(duration);
     }
 
+    void ExtendBudget(int32 amount, int32 budget)
+    {
+        Aura* aura = GetAura();
+        if (!aura || aura->GetDuration() <= 0)
+            return;
+        int32 granted = std::min(amount, std::max(0, budget - _extensionUsed));
+        if (granted <= 0)
+            return;
+        _extensionUsed += granted;
+        int32 duration = aura->GetDuration() + granted;
+        aura->SetMaxDuration(std::max(aura->GetMaxDuration(), duration));
+        aura->SetDuration(duration);
+    }
+
     void ResetExtension(AuraEffect const* effect, AuraEffectHandleModes)
     {
         if (effect->GetEffIndex() == EFFECT_0)
@@ -206,7 +224,7 @@ class aura_ascension_barbarian_event : public AuraScript
             case 805821: return !outgoing && Damage(event) && owner->GetHealthPct() <= 35.0f;
             case 704240: return outgoing && Direct(event) && (sid == 800628 || sid == 355597);
             case 500061: return event.GetHealInfo() && event.GetHealInfo()->GetTarget() == owner &&
-                event.GetHealInfo()->GetEffectiveHeal() && Ancestor(player);
+                event.GetHealInfo()->GetHeal() && Ancestor(player);
             case 801759:
             case 803499: return outgoing && (Damage(event) || TrainingDummyHit(event)) && critical &&
                 (event.GetSchoolMask() & SPELL_SCHOOL_MASK_NORMAL);
@@ -267,6 +285,8 @@ class aura_ascension_barbarian_event : public AuraScript
                     previous->RemoveAurasDueToSpell(803908, owner->GetGUID());
                 }
                 _challenge = other->GetGUID();
+                if (other->IsAlive())
+                    RefreshChallengeHealthStates(other);
                 cast(other->HealthAbovePct(80) ? 803908 : 801753, false);
                 break;
             case 573256: cast(560821); break;
@@ -310,10 +330,10 @@ class aura_ascension_barbarian_event : public AuraScript
             case 500061:
                 if (Unit* pet = Ancestor(player))
                     owner->CastCustomSpell(500534, SPELLVALUE_BASE_POINT0,
-                        int32(uint64(event.GetHealInfo()->GetEffectiveHeal()) * 30 / 100), pet, TRIGGERED_FULL_MASK);
+                        int32(uint64(event.GetHealInfo()->GetHeal()) * 30 / 100), pet, TRIGGERED_FULL_MASK);
                 break;
             case 801759:
-            case 803499: ExtendLimited(OutrageExtension(player), owner->HasAura(300497) ? 20000 : 10000); break;
+            case 803499: ExtendBudget(OutrageExtension(player), owner->HasAura(300497) ? 20000 : 10000); break;
             case 804141:
             {
                 float chance = 20.0f;
@@ -358,19 +378,34 @@ class spell_ascension_barbarian_conversion : public SpellScript
 {
     PrepareSpellScript(spell_ascension_barbarian_conversion);
 
+    int32 Value(SpellEffIndex index)
+    {
+        return GetSpellValue()->EffectBasePoints[index] + (GetSpellInfo()->Effects[index].DieSides ? 1 : 0);
+    }
+
+    bool Heals(SpellEffIndex index)
+    {
+        return GetSpellInfo()->Effects[index].Effect == SPELL_EFFECT_HEAL;
+    }
+
     void Convert(SpellEffIndex index)
     {
         PreventHitDefaultEffect(index);
-        int32 value = GetSpellValue()->EffectBasePoints[index] + (GetSpellInfo()->Effects[index].DieSides ? 1 : 0);
-        if (GetSpellInfo()->Effects[index].Effect == SPELL_EFFECT_HEAL)
-            SetHitHeal(std::max(0, value));
-        else
-            SetHitDamage(std::max(0, value));
+        if (!Heals(index))
+            SetHitDamage(std::max(0, Value(index)));
+    }
+
+    void Heal(SpellEffIndex index)
+    {
+        if (Heals(index))
+            SetHitHeal(std::max(0, Value(index)));
     }
 
     void Register() override
     {
         OnEffectLaunchTarget += SpellEffectFn(spell_ascension_barbarian_conversion::Convert,
+            EFFECT_0, SPELL_EFFECT_ANY);
+        OnEffectHitTarget += SpellEffectFn(spell_ascension_barbarian_conversion::Heal,
             EFFECT_0, SPELL_EFFECT_ANY);
     }
 };

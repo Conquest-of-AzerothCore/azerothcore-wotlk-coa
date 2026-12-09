@@ -3,17 +3,26 @@
 #include "AscensionPyromancerData.h"
 #include "Player.h"
 #include "ScriptMgr.h"
+#include "Spell.h"
 #include "SpellAuraEffects.h"
 #include "SpellAuras.h"
 #include "SpellMgr.h"
 #include "SpellScript.h"
 #include <algorithm>
+#include <vector>
 namespace
 {
 using namespace AscensionPyromancer;
 bool First(AuraEffect const* effect)
 {
     for (uint8 i = 0; i < effect->GetEffIndex(); ++i)
+        if (effect->GetBase()->HasEffect(i))
+            return false;
+    return true;
+}
+bool Last(AuraEffect const* effect)
+{
+    for (uint8 i = effect->GetEffIndex() + 1; i < MAX_SPELL_EFFECTS; ++i)
         if (effect->GetBase()->HasEffect(i))
             return false;
     return true;
@@ -93,8 +102,16 @@ class aura_ascension_pyromancer_lifecycle : public AuraScript
         for (Unit* ally : Allies(player, GetTarget(), radius > 0 ? radius : 10, count))
             Cast(player, ally, id);
     }
+    void Reborn()
+    {
+        Player* player = Owner(GetCaster());
+        if (player && GetTarget() == player && player->IsAlive())
+            Cast(player, player, 573231);
+    }
     void Remove(AuraEffect const* effect, AuraEffectHandleModes)
     {
+        if (GetId() == 573220 && Last(effect))
+            Reborn();
         if (!First(effect))
             return;
         Player* player = Owner(GetCaster());
@@ -114,8 +131,6 @@ class aura_ascension_pyromancer_lifecycle : public AuraScript
             player->RemoveAurasDueToSpell(807147);
         if (id == 92128 || id == 520937)
             Refresh(player);
-        if (id == 573220 && expired && player->IsAlive())
-            Cast(player, player, 573231);
         if (id == 680369)
         {
             if (expired && player->IsAlive())
@@ -248,8 +263,32 @@ class aura_ascension_pyromancer_draconic_form : public AuraScript
                                                 SPELL_AURA_ANY, AURA_EFFECT_HANDLE_REAL);
     }
 };
+class pyromancer_neltharions_resolve : public AllSpellScript
+{
+  public:
+    pyromancer_neltharions_resolve()
+        : AllSpellScript("pyromancer_neltharions_resolve", {ALLSPELLHOOK_ON_HIT_RESULT})
+    {
+    }
+    void OnSpellHitResult(Spell* spell, Unit* target, uint8 miss, uint32, uint32, bool) override
+    {
+        constexpr uint32 NeltharionsResolve = 520488;
+        SpellInfo const* info = spell->GetSpellInfo();
+        if (!target || (miss != SPELL_MISS_IMMUNE && miss != SPELL_MISS_IMMUNE2) || info->IsPositive() ||
+            !(info->GetAllEffectsMechanicMask() & (1ULL << MECHANIC_FEAR)))
+            return;
+        std::vector<Aura*> wards;
+        auto const range = target->GetAppliedAuras().equal_range(NeltharionsResolve);
+        for (auto it = range.first; it != range.second; ++it)
+            wards.push_back(it->second->GetBase());
+        for (Aura* ward : wards)
+            if (!ward->IsRemoved())
+                ward->Remove(AURA_REMOVE_BY_ENEMY_SPELL);
+    }
+};
 void AddSC_AscensionPyromancerAuras()
 {
+    new pyromancer_neltharions_resolve();
     RegisterSpellScript(aura_ascension_pyromancer_lifecycle);
     RegisterSpellScript(aura_ascension_pyromancer_phoenix);
     RegisterSpellScript(aura_ascension_pyromancer_draconic_form);

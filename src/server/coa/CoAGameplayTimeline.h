@@ -22,7 +22,8 @@ namespace CoAGameplay
         EnterCombat,
         Evade,
         Spawn,
-        BossState
+        BossState,
+        AuraStack
     };
 
     struct TimelineEvent
@@ -34,6 +35,7 @@ namespace CoAGameplay
         uint32 sourceEntry{0};
         uint32 spell{0};
         uint32 value{0};
+        uint32 previous{0};
     };
 
     struct TimelineFilter

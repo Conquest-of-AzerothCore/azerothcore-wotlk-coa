@@ -1,0 +1,256 @@
+{
+  "schema": 1,
+  "name": "Heroic and Mythic Shadow Hunter Vosh'gajin drop Vosh'gajin's Snakestone (#14876)",
+  "contract": [
+    "#14876: quest Snakestone of the Shadow Huntress 5306 needs Vosh'gajin's Snakestone 13352 from Shadow Hunter",
+    "Vosh'gajin in Lower Blackrock Spire. Her Normal loot 9236 drops it at 100% while the quest is active, but her",
+    "Heroic (109236) and Mythic (209236) loot lists had no snakestone, so it never dropped there. A player on the",
+    "quest who kills the Heroic or the Mythic Vosh'gajin now loots exactly one snakestone from her corpse. The",
+    "quest fixture grants the snakestone, so it is destroyed before the kill."
+  ],
+  "timeout_ms": 120000,
+  "location": {
+    "map": 0,
+    "x": -8914.0,
+    "y": -133.0,
+    "z": 80.6
+  },
+  "players": [
+    {
+      "id": "heroic",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "mythic",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "prepare_quest",
+      "actor": "heroic",
+      "quest": 5306,
+      "complete": false
+    },
+    {
+      "action": "destroy_item",
+      "actor": "heroic",
+      "item": 13352
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: heroic is on Snakestone of the Shadow Huntress without the snakestone",
+      "actor": "heroic",
+      "metric": "item_count",
+      "item": 13352,
+      "equals": 0
+    },
+    {
+      "action": "set_health",
+      "actor": "heroic",
+      "value": 5000000,
+      "maximum": 5000000
+    },
+    {
+      "action": "dungeon_difficulty_packet",
+      "actor": "heroic",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 250
+    },
+    {
+      "action": "teleport",
+      "actor": "heroic",
+      "map": 229,
+      "x": 78.5083,
+      "y": -225.044,
+      "z": 49.839
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Lower Blackrock Spire on Heroic",
+      "actor": "heroic",
+      "metric": "map_difficulty",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "summon",
+      "actor": "heroic",
+      "entry": 9236,
+      "as": "voshh",
+      "distance": 4
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the Heroic template",
+      "actor": "heroic",
+      "metric": "nearby_creature_template",
+      "entry": 9236,
+      "equals": 109236
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "heroic",
+      "entry": 9236,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "actor": "voshh",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 15000
+    },
+    {
+      "action": "loot_creature",
+      "actor": "heroic",
+      "target": "voshh"
+    },
+    {
+      "action": "loot_slot",
+      "actor": "heroic",
+      "item": 13352
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the Heroic Vosh'gajin drops Vosh'gajin's Snakestone",
+      "actor": "heroic",
+      "metric": "item_count",
+      "item": 13352,
+      "equals": 1,
+      "within_ms": 1000
+    },
+    {
+      "action": "close_loot",
+      "actor": "heroic"
+    },
+    {
+      "action": "prepare_quest",
+      "actor": "mythic",
+      "quest": 5306,
+      "complete": false
+    },
+    {
+      "action": "destroy_item",
+      "actor": "mythic",
+      "item": 13352
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: mythic is on Snakestone of the Shadow Huntress without the snakestone",
+      "actor": "mythic",
+      "metric": "item_count",
+      "item": 13352,
+      "equals": 0
+    },
+    {
+      "action": "set_health",
+      "actor": "mythic",
+      "value": 5000000,
+      "maximum": 5000000
+    },
+    {
+      "action": "ascension_dungeon_difficulty_packet",
+      "actor": "mythic",
+      "value": 2
+    },
+    {
+      "action": "wait",
+      "ms": 250
+    },
+    {
+      "action": "teleport",
+      "actor": "mythic",
+      "map": 229,
+      "x": 78.5083,
+      "y": -225.044,
+      "z": 49.839
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Lower Blackrock Spire on Mythic",
+      "actor": "mythic",
+      "metric": "map_difficulty",
+      "equals": 2,
+      "within_ms": 5000
+    },
+    {
+      "action": "summon",
+      "actor": "mythic",
+      "entry": 9236,
+      "as": "voshm",
+      "distance": 4
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the Mythic template",
+      "actor": "mythic",
+      "metric": "nearby_creature_template",
+      "entry": 9236,
+      "equals": 209236
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "mythic",
+      "entry": 9236,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "actor": "voshm",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 15000
+    },
+    {
+      "action": "loot_creature",
+      "actor": "mythic",
+      "target": "voshm"
+    },
+    {
+      "action": "loot_slot",
+      "actor": "mythic",
+      "item": 13352
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the Mythic Vosh'gajin drops Vosh'gajin's Snakestone",
+      "actor": "mythic",
+      "metric": "item_count",
+      "item": 13352,
+      "equals": 1,
+      "within_ms": 1000
+    },
+    {
+      "action": "close_loot",
+      "actor": "mythic"
+    }
+  ]
+}

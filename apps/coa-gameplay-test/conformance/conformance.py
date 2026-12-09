@@ -12,7 +12,7 @@ from typing import Sequence
 
 from behaviours import (behaviour_entries, behaviour_scenario, generated_trial_ceiling, hit_ratio_entry_label,
                         pooled_pilot_size, sized_behaviour)
-from classes import CHARACTER_LEVEL, PROGRESSION_HEADER, ClassSpell, class_spells, ranks_above_level
+from classes import CHARACTER_LEVEL, PROGRESSION_HEADER, ClassSpell, class_spells, code_rank_chains, ranks_above_level
 from compare import (ALERTS_FILE, LEVERS_FILE, REPORT_FILE, STATUSES, SUPERSEDED_BY, VERDICTS_FILE, BuildMismatch,
                      ScenarioDrift, evaluate, literal_values, write_levers, write_outputs)
 from coverage import (COVERAGE_FILE, EvidenceError, clause_coverage, clause_coverage_lines, fragment_entries,
@@ -24,6 +24,7 @@ from extra_spells import REPOSITORY, UPDATES_ROOT, ExtraSpellsError, audit_extra
 from packets import PacketError, write_packets
 from passives import passive_scenario
 from hits import (CLOSED, REFERENCE_TARGET, UNMODELLED, Unmodelled, aura_modifiers, casts_needed, floored_casts,
+                  known_spell_damage_modifiers,
                   gate_stacks, MELEE_LABEL, hit_parts, melee_parts, rank_hit, records_of, reference_caster, reference_hit_model,
                   reference_melee_model)
 from ledger import ledger, parse_text_bases, write_ledger
@@ -497,12 +498,19 @@ def known_modifiers(class_file: dict) -> list[dict]:
              'base_points': records.field('Spell', modifier.spell_id, f'EffectBasePoints[{modifier.effect_index}]'),
              'real_points_per_level': records.field('Spell', modifier.spell_id,
                                                     f'EffectRealPointsPerLevel[{modifier.effect_index}]')}
-            for modifier in aura_modifiers(records, class_file.get('known_auras', []), class_file['level'])]
+            for modifier in aura_modifiers(records, class_file.get('known_auras', []), class_file['level'])] + [
+        {**asdict(modifier),
+         'base_points': records.field('Spell', modifier.spell_id, f'EffectBasePoints[{modifier.effect_index}]'),
+         'real_points_per_level': records.field('Spell', modifier.spell_id,
+                                                f'EffectRealPointsPerLevel[{modifier.effect_index}]'),
+         'family': records.field('Spell', modifier.spell_id, 'SpellFamilyName'), 'class_mask': mask}
+        for modifier, mask in known_spell_damage_modifiers(class_file, records)]
 
 
 def selected_spells(class_file: dict, dbc_dir: Path, spell_ids: list[int] | None) -> list[ClassSpell]:
     spells = class_spells(dbc_dir, class_file['class_id'], PROGRESSION_HEADER, class_file['level'],
-                          [entry['spell'] for entry in class_file.get('extra_spells', [])])
+                          [entry['spell'] for entry in class_file.get('extra_spells', [])],
+                          code_rank_chains(dbc_dir, class_file))
     if spell_ids is None:
         return spells
     chosen = [spell for spell in spells if spell.spell_id in spell_ids or set(spell.ranks) & set(spell_ids)]
@@ -546,7 +554,8 @@ def generate(class_id: int, out: Path, spells: list[int] | None = None, procs: l
     chosen_learned_hits = learned_hit_entries(class_file, learned_hits) \
         if everything or learned_hits is not None else []
     generated_passives: set[int] = set()
-    skipped_ranks = (ranks_above_level(dbc_dir, class_file['class_id'], PROGRESSION_HEADER, class_file['level'])
+    skipped_ranks = (ranks_above_level(dbc_dir, class_file['class_id'], PROGRESSION_HEADER, class_file['level'],
+                                       code_rank_chains(dbc_dir, class_file))
                      if skip_ranks_above_level(class_file) else frozenset())
     if everything or spells is not None:
         for spell in selected_spells(class_file, dbc_dir, spells):

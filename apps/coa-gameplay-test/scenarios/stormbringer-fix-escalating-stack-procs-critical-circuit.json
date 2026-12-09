@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "Stormbringer: Critical Circuit refunds Static on critical Static spenders (#3667)",
-  "contract": "Critical Circuit 807314 is a permanent passive (DurationIndex 21) whose Effect[0] is SPELL_EFFECT_APPLY_AURA with EffectApplyAuraName[0] = 42 SPELL_AURA_PROC_TRIGGER_SPELL and EffectTriggerSpell[0] = 804084 'Add 10 Static', whose Effect[1] is 175 SPELL_EFFECT_ASCENSION_MODIFY_AURA_STACKS with EffectMiscValue[1] = 10 on trigger spell 803102 Static, targeted at TARGET_UNIT_CASTER. Its DBC ProcFlags are 0 and it had no spell_proc row, so Aura::GetProcEffectMask returned 0 on every event and the refund never happened. The set of 'Static spenders' is not expressible in DBC terms - the class-16 rows of AscensionCompatData::ResourceCostRules share no SpellFamilyFlags bit - so the predicate reads that table directly. Call Lightning 500040 is a spender: {16, 500040, 500040, 803102, 50, ResourceConsumption::Fixed}, SpellFamilyName 22, SchoolMask 8 Nature, DmgClass 1 magic, TARGET_UNIT_TARGET_ENEMY, CastTime 1500 ms, no RecoveryTime or CategoryRecoveryTime, and it appears in no class-16 ResourceGainRules row, so its only Static movement is the 50-point cost taken at cast. Shock 804020 is the negative control on a second Stormbringer: same family, school, damage class and target type, but no class-16 cost rule at all, so a critical Shock must earn no refund. The Shock branch of stormbringer_talent_casts grants 20 Static (804086) to any Stormbringer who knows Call Lightning 500040, which the class-16 starting kit already provides, so the control's critical Shock adds that flat 20 and any Critical Circuit refund would show on top of it. Static 803102 has DBC StackAmount 100, which Aura::ModStackAmount clamps every increase to. The refund is cast from ALLSPELLHOOK_ON_HIT_RESULT, which Spell::cast runs inside handle_immediate, while the 50-point cost is taken from ALLSPELLHOOK_ON_CAST, which Spell::cast runs after it, so on a Speed 0 spender the refund lands before the cost is deducted. A fixture that starts the spender at the 100 ceiling therefore loses the refund to the clamp and reads 50 whether or not the refund fired. Both Static baselines stay far enough below the ceiling that the refund is visible rather than clamped. spell_crit_rating 100000 is the fixture's way of forcing the critical branch. The fix reads player->HasAura(807314) rather than any DBC proc data, so both characters apply that aura directly (807314 has DBC StackAmount 0, a non-stacking presence aura) instead of trusting learn's auto-cast-on-learn path silently, and the control then fails the refund on SpendsStatic alone.",
+  "contract": "Critical Circuit 807314 is a permanent passive (DurationIndex 21) whose Effect[0] is SPELL_EFFECT_APPLY_AURA with EffectApplyAuraName[0] = 42 SPELL_AURA_PROC_TRIGGER_SPELL and EffectTriggerSpell[0] = 804084 'Add 10 Static', whose Effect[1] is 175 SPELL_EFFECT_ASCENSION_MODIFY_AURA_STACKS with EffectMiscValue[1] = 10 on trigger spell 803102 Static, targeted at TARGET_UNIT_CASTER. Its DBC ProcFlags are 0 and it had no spell_proc row, so Aura::GetProcEffectMask returned 0 on every event and the refund never happened. The set of 'Static spenders' is not expressible in DBC terms - the class-16 rows of AscensionCompatData::ResourceCostRules share no SpellFamilyFlags bit - so the predicate reads that table directly. Call Lightning 500040 is a spender: {16, 500040, 500040, 803102, 50, ResourceConsumption::Fixed}, SpellFamilyName 22, SchoolMask 8 Nature, DmgClass 1 magic, TARGET_UNIT_TARGET_ENEMY, CastTime 1500 ms, no RecoveryTime or CategoryRecoveryTime, and it appears in no class-16 ResourceGainRules row, so its only Static movement is the 50-point cost taken at cast. Shock 804020 is the negative control on a second Stormbringer: same family, school, damage class and target type, but no class-16 cost rule at all, so a critical Shock must earn no refund. The Shock branch of stormbringer_talent_casts grants 20 Static (804086) to any Stormbringer who knows Call Lightning 500040, which the class-16 starting kit already provides, so the control's critical Shock adds that flat 20 and any Critical Circuit refund would show on top of it. Static 803102 has DBC StackAmount 100, which Aura::ModStackAmount clamps every increase to. The refund is cast from ALLSPELLHOOK_ON_HIT_RESULT, which Spell::cast runs inside handle_immediate, while the 50-point cost is taken from ALLSPELLHOOK_ON_CAST, which Spell::cast runs after it, so on a Speed 0 spender the refund lands before the cost is deducted. A spender cast from the 100 ceiling therefore lost the refund to the clamp and read 50 whether or not the refund fired; the tooltip ('Direct critical strikes with Static spenders now refund 10 Static') states no cap condition. Lane F F-12 (M-5-2) defers the refund by 1 ms while the current spell spends Static, as Eye of the Tornado's 804044 already is (#13140), so it lands after the cost: from 100 the cast ends at 60 with the passive and 50 without it, and the 80 -> 40 / 30 arms are unchanged. spell_crit_rating 100000 is the fixture's way of forcing the critical branch. The fix reads player->HasAura(807314) rather than any DBC proc data, so both characters apply that aura directly (807314 has DBC StackAmount 0, a non-stacking presence aura) instead of trusting learn's auto-cast-on-learn path silently, and the control then fails the refund on SpendsStatic alone.",
   "timeout_ms": 120000,
   "players": [
     {
@@ -92,6 +92,32 @@
       "equals": 30
     },
     {
+      "action": "set_aura",
+      "label": "SETUP: 100 Static, the stack cap",
+      "actor": "cc",
+      "spell": 803102,
+      "stacks": 100
+    },
+    {
+      "action": "cast",
+      "label": "BASELINE: a critical Call Lightning from 100 Static without Critical Circuit",
+      "actor": "cc",
+      "spell": 500040,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "BASELINE: from 100 the cost leaves 50 Static and no refund",
+      "actor": "cc",
+      "metric": "aura_stacks",
+      "spell": 803102,
+      "equals": 50
+    },
+    {
       "action": "learn",
       "actor": "cc",
       "spell": 807314
@@ -136,6 +162,32 @@
       "metric": "aura_stacks",
       "spell": 803102,
       "equals": 40
+    },
+    {
+      "action": "set_aura",
+      "label": "SETUP: 100 Static, the stack cap",
+      "actor": "cc",
+      "spell": 803102,
+      "stacks": 100
+    },
+    {
+      "action": "cast",
+      "label": "A critical Call Lightning from 100 Static with Critical Circuit learned",
+      "actor": "cc",
+      "spell": 500040,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: from the cap the refund lands after the cost: 100 - 50 + 10 = 60 Static, not 50",
+      "actor": "cc",
+      "metric": "aura_stacks",
+      "spell": 803102,
+      "equals": 60
     },
     {
       "action": "learn",

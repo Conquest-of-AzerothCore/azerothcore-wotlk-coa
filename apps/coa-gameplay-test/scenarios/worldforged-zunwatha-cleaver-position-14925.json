@@ -1,0 +1,112 @@
+{
+  "schema": 1,
+  "name": "Worldforged Zun'watha Cleaver lies on its Zun'watha table (#14925)",
+  "contract": "#14925 reported the Zun'watha Cleaver pickup (gameobject entry 95882, guid 6941375) at Zun'watha, The Hinterlands, hovering above the ground. 2026_09_23_05 moved it 11.5 yd off the Bloodytable1 table to the realm-map marker (-35.6, -2477.8) and kept the table-top height 121.777, about 1.06 yd over the terrain there. rev_20261207_14925 restores the first-pass observed spot on the table (-38.816, -2466.729, 121.777), whose top lies at 121.528. Expected: the axe lies there, about 0.25 yd over the table top, and opens with loot.",
+  "timeout_ms": 60000,
+  "location": {
+    "map": 0,
+    "x": -41.5,
+    "y": -2469.0,
+    "z": 119.95,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 1,
+      "level": 45
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the pickup is in the area",
+      "actor": "p",
+      "metric": "nearby_gameobject_count",
+      "entry": 95882,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the axe lies on the table instead of 11.5 yd away",
+      "actor": "p",
+      "metric": "spawn_distance",
+      "x": -38.816,
+      "y": -2466.729,
+      "z": 121.777,
+      "max": 0.3,
+      "guid": 6941375,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: it rests on the table top instead of 1.06 yd in the air",
+      "actor": "p",
+      "metric": "spawn_ground_gap",
+      "min": 0.0,
+      "max": 0.5,
+      "guid": 6941375,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "assert",
+      "label": "nothing lies over it",
+      "actor": "p",
+      "metric": "spawn_headroom",
+      "min": 5,
+      "guid": 6941375,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "assert",
+      "label": "it is not under water",
+      "actor": "p",
+      "metric": "spawn_submerged",
+      "equals": 0,
+      "guid": 6941375,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 642,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "p",
+      "spell": 3365,
+      "target_gameobject": 95882
+    },
+    {
+      "action": "wait",
+      "ms": 5500
+    },
+    {
+      "action": "assert",
+      "label": "the pickup is within reach and opens",
+      "actor": "p",
+      "metric": "cast_failure",
+      "spell": 3365,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "its loot is shown",
+      "actor": "p",
+      "metric": "loot_count",
+      "min": 1,
+      "within_ms": 3000
+    }
+  ]
+}

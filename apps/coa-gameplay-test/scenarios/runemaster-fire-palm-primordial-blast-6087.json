@@ -12,7 +12,8 @@
     "Original Fire helper 807012 uses melee damage class. A skilled equipped dagger, hit rating and expertise",
     "remove its independent avoidance roll from this copied-amount test; no auto attack is started.",
     "Primordial Blast 800732 is a normal direct magic probe. Reset its 8-second cooldown and restore caster mana",
-    "before each separate hit to isolate the one-use Sigil behavior."
+    "before each separate hit to isolate the one-use Sigil behavior.",
+    "Spell penetration 823764 removes the monster resistance roll."
   ],
   "timeout_ms": 120000,
   "players": [
@@ -31,6 +32,8 @@
       "action": "wait",
       "ms": 3000
     },
+    {"action": "set_aura", "label": "SETUP: spell penetration 823764 removes the monster resistance roll",
+      "actor": "rm", "spell": 823764, "stacks": 1},
     {
       "action": "learn",
       "actor": "rm",

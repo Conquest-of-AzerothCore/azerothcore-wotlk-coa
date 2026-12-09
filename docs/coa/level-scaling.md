@@ -12,9 +12,9 @@ Destiny Weaver (`mod-destiny-weaver`), which the character-creation screen offer
   own choice decides). A quest follows its own row in the client's `QuestTemplateScaling.dbc`, so it
   trails the character inside the bounds its row sets; the level is sent to that one client, so it can
   genuinely differ per character.
-* **challenge rules** and the open-world **War Mode / High-Risk** rulesets hold a character to the
-  authored world whatever their own choice says (section 1, *What holds a character to the authored
-  world*).
+* **challenge rules** — and, when `CoA.Ruleset.DisableLevelScaling` is enabled, the open-world
+  **War Mode / High-Risk** rulesets — hold a character to the authored world whatever their own choice
+  says (section 1, *What holds a character to the authored world*).
 
 ## 1. The shared header
 
@@ -104,16 +104,17 @@ owners feed it.
 | owner | what it blocks | where |
 |---|---|---|
 | challenge rules (`ChallengeBlocksOwner`, `mod-coa-challenges`) | `NO_CREATURE_LEVEL_SCALING` → creatures, `NO_QUEST_LEVEL_SCALING` → quests, `NO_PLAYER_LEVEL_SCALING` → both, read from `ChallengeRuleTypes.dbc` for the character's active challenges | any map |
-| rulesets (`RulesetBlocksOwner`, `AscensionRulesets.cpp`) | both, while the character carries High-Risk (1004019), or War Mode (1004119) without PvE Mode (9931032) | the open world only (not an instanceable map) |
+| rulesets (`RulesetBlocksOwner`, `AscensionRulesets.cpp`) | both, when `CoA.Ruleset.DisableLevelScaling = 1`, while the character carries High-Risk (1004019), or War Mode (1004119) without PvE Mode (9931032) | the open world only (not an instanceable map) |
 
 Ironman - Overwhelming Odds (71) and its twin (285) carry only the creature rule; Hardcore - Inn-Sane
 (76, 290) carries both, and also `NO_PLAYER_LEVEL_SCALING`. That rule is mapped to both bits
 (`CoAParse::LevelScalingBlockBits`). No source gives its meaning on Ascension live, and both trials
 that carry it already set both bits through the other two rules, so the mapping changes no behavior
-today; it matters only for a challenge that carries the player rule alone. The ruleset block is what
-the live tooltips of the two auras say: "Level scaling is disabled while in High-Risk." and "Level scaling is disabled while in War
-Mode."; PvE Mode's tooltip has no such line. `CoA.Ruleset.DisableLevelScaling` (default 1) turns the
-ruleset block off.
+today; it matters only for a challenge that carries the player rule alone. By default
+(`CoA.Ruleset.DisableLevelScaling = 0`), War Mode and High-Risk do not disable open-world level scaling,
+matching live Ascension (#9962), and `coa_client_spell_description` removes the outdated "Level scaling
+is disabled" sentence from both aura tooltips (`1004019`, `1004119`). Setting
+`CoA.Ruleset.DisableLevelScaling = 1` re-enables the ruleset block in the open world.
 
 Starting or stopping a challenge, switching ruleset and entering or leaving the open world change the
 answer without a relog: each calls `NotifyScalingChanged(player)`, which `mod-destiny-weaver` serves
@@ -292,8 +293,9 @@ receives the authored item, and their corpse and roll frame preview none.
 The stored level is the client's own item key for that level
 (level + 2 up to 20, + 3 up to 30, + 4 up to 50, + 5 up to 60, the client's table above 60), and a quest
 reward takes the level the quest's `QuestTemplateScaling.dbc` row puts it at, or the key of the
-character's level for a quest without one. Items stored before keys were used keep their plain level, which
-the client reads as a key three to five levels low; only items acquired afterwards store keys.
+character's level for a quest without one or for a character below the row's minimum level. Items stored before
+keys were used keep their plain level, which the client reads as a key three to five levels low; only items acquired
+afterwards store keys.
 The preview lets each character see the version they would receive before it is theirs:
 
 | Where | What the server sends |

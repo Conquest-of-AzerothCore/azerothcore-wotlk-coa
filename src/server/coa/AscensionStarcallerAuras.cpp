@@ -51,10 +51,10 @@ class aura_ascension_starcaller_lifecycle : public AuraScript
             Cast(player, player, 800391);
         if (id == 800394)
             Cast(player, player, 800385);
-        if (id == 704772)
+        if (uint32 display = MountDisplay(id))
         {
             player->RemoveAurasByType(SPELL_AURA_MOD_DECREASE_SPEED);
-            player->Mount(9991);
+            player->Mount(display);
         }
         if (Named(GetSpellInfo(), 800505))
         {
@@ -120,7 +120,7 @@ class aura_ascension_starcaller_lifecycle : public AuraScript
             player->RemoveAurasDueToSpell(800385);
         if (id == 680822)
             player->RemoveAurasDueToSpell(680847);
-        if (id == 704772 && player->GetMountID() == 9991)
+        if (MountDisplay(id) && player->GetMountID() == MountDisplay(id))
             player->Dismount();
         if (Named(GetSpellInfo(), 800505))
         {

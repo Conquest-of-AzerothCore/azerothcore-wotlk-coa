@@ -120,8 +120,8 @@
     {
       "action": "snapshot",
       "actor": "k",
-      "metric": "spell_energize_count",
-      "spell": 524922,
+      "metric": "spell_energize_total",
+      "spell": 521226,
       "power": 1,
       "save_as": "rage_control"
     },
@@ -167,12 +167,12 @@
     {
       "action": "assert",
       "actor": "k",
-      "label": "CONTROL: without the talent no Demonic Rage energize is logged",
-      "metric": "spell_energize_count",
-      "spell": 524922,
+      "label": "CONTROL: without Demonic Rage Bloodied Blade grants base 30 raw Rage per stack",
+      "metric": "spell_energize_total",
+      "spell": 521226,
       "power": 1,
       "relative_to": "rage_control",
-      "equals": 0
+      "min": 90
     },
     {
       "action": "learn",
@@ -228,7 +228,7 @@
       "action": "snapshot",
       "actor": "k",
       "metric": "spell_energize_count",
-      "spell": 524922,
+      "spell": 521226,
       "power": 1,
       "save_as": "rage_count"
     },
@@ -236,7 +236,7 @@
       "action": "snapshot",
       "actor": "k",
       "metric": "spell_energize_total",
-      "spell": 524922,
+      "spell": 521226,
       "power": 1,
       "save_as": "rage_total"
     },
@@ -403,9 +403,9 @@
     {
       "action": "assert",
       "actor": "k",
-      "label": "CONTRACT: every Demon's Blood generation at the cap logs a Demonic Rage energize",
+      "label": "CONTRACT: every Demon's Blood generation at the cap logs a 521226 energize",
       "metric": "spell_energize_count",
-      "spell": 524922,
+      "spell": 521226,
       "power": 1,
       "relative_to": "rage_count",
       "min": 15
@@ -413,12 +413,12 @@
     {
       "action": "assert",
       "actor": "k",
-      "label": "CONTRACT: each energize grants 1 Rage (10 internal units)",
+      "label": "CONTRACT: each energize grants 4 Rage (40 internal units) with Demonic Rage (+10 above the 30 base)",
       "metric": "spell_energize_total",
-      "spell": 524922,
+      "spell": 521226,
       "power": 1,
       "relative_to": "rage_total",
-      "min": 150
+      "min": 600
     }
   ]
 }

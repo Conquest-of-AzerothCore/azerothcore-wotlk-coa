@@ -94,6 +94,23 @@ Any refused cast of the charge spell in a part (a native cast failure in the res
 `unmeasured`: a refused spend keeps a charge that the end read would count as restored. Lot S run h08 read one restore
 per cycle without the talent because every second Trueshot was refused with `SPELL_FAILED_TARGET_AURASTATE` (111).
 
+An `aura_stacks` event (`{"metric": "aura_stacks", "spell", "reset"}`, ADR
+[1598](../../../../../docs/adr/1598-flat-chance-gains-per-event.md), provisional) reads the stack count of an aura on the
+caster at every `start` and `end` read, for a chance to gain a stated number of stacks of a resource aura (Cogmaster
+504525: "a 50% chance to generate 3 Scrap", Scrap 801816). `events_per_proc` is the stated gain, so a gain counts as
+one event. `reset` (optional, a whole stack count) has the harness `set_aura` set the aura to that count right before
+every `start` read; generation refuses a reset whose gains per cycle would reach the aura's `StackAmount` cap. Per
+segment the judge alerts when the stacks rise by other than a whole number of gains or by more gains than trials, and
+makes the part `unmeasured` when they fall or the `end` read is at the cap. The event needs `start` and `end` in the
+layout.
+
+`amount_only: true` (ADR 1598, provisional) judges the gain, not the rate, when another entry already proves the
+rate: it takes an `aura_stacks` event, one trial per cycle and a chance below 100%. Each arm then needs
+`ceil(ln 0.001 / ln(1 - chance))` trials (10 at 50%), the count at which the stated chance leaves no gain with
+probability below 0.001; a gain without the talents alerts, no gain with them alerts, and whole gains of the stated
+amount at most one per trial are `ok` (the measured value is the stated amount). Without the key the rate is judged
+as before.
+
 `player_ratings` (a map of the player fixture's rating fields, such as `ranged_crit_rating`, to non-negative integers)
 sets those ratings on the caster for both arms of every part, for a chance that a rating raises; with `streams`,
 every stream's caster carries them, with the class file's `ratings` (ADR
@@ -144,6 +161,21 @@ another stream's dummy. The ally option needs the ally's trial and an `ally_atta
 an entry without `ally` is unchanged. Guardian Hero's March 801774 `ally_sow_rate`: each 15500 ms cycle casts Hero's
 March, the allies swing from 1000 to 14500 ms after the cast (803524 leaves with 801774 at 15000 ms,
 `AscensionGuardianCompletion.cpp`), 6144 trials per run.
+
+`spare` (`{"gap_yd": g, "radius_yd": r, "source": text}`, 0 < g < r, ADR
+[1670](../../../../../docs/adr/1670-a-flat-chance-can-read-its-event-on-a-spare-creature.md), provisional) is for a
+chance whose event lands on another enemy than the trial's target, a copy of an aura on a unit near it: every stream
+adds a creature `spare` (`spare1`, ...), a copy of its dummy `g` yd from it along -x on the dummy line (harness `dx`),
+inside the radius `r` that `source` cites. The event must then be `{"metric": "aura", "spell", "target": "spare"}`:
+the caster's aura on the stream's spare, read at each cycle `start` and `end` (the `aura` segment rules hold:
+`start == 0`), and removed from the spare at the end of each cycle (harness `set_aura` 0), after the setup's
+`stop_aura`. The distance from every caster to its spare is asserted (0.5 yd); with streams, no damage of the trigger
+spells from one stream on another stream's spare is asserted, and the spare's gap counts against the spacing (the
+spacing less `g` must exceed `reach_yd` plus two 2 yd combat reaches). Refused: a spare read without the option, the
+option without that event, `ally`, and more than 16 creatures. An entry without `spare` is unchanged.
+Stormbringer: Lightning Rod 300609 (claims 20 and 21): a real Volt 501409 on the primary each cycle (verified), a
+Forked Lightning 582304 at it, the Volt copy read on the spare 3 yd away (Lightning Rod spread radius 8 yd);
+`spread_rate_static0` (Thunder Ward 800098 held, Static 0, 15%) and `spread_rate_static100` (Static 100, 90%).
 
 ## Streams
 

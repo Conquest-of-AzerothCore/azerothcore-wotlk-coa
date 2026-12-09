@@ -13,7 +13,7 @@ stats, since the value depends on them. The scenario learns the rank, then measu
 | `effect_value` of another spell | `spell_effect_value` of the effect of the token's first `$<id>sN`/`$<id>mN`, `model` `{'effect_spell': id, 'effect': n}` | the tooltip token, label `<rank> effect_value <id>e<n> #<ordinal>` |
 | `max_stacks` | `spell_max_stacks` of spell `<id>` of a `$<id>u` token, `model` `{'effect_spell': id}` | `StackAmount` of that spell, compared exactly |
 | `spell_duration` | `spell_duration_ms` of spell `<id>` of a `$<id>d` token, `model` `{'effect_spell': id}`, label `<rank> spell_duration <id> #<ordinal>` | the token: `Duration` of that spell, capped by `MaxDuration` |
-| `power_cost` | `spell_power_cost` (`SpellInfo::CalcPowerCost`, before any cast; not power actually spent in a cast) | `ManaCost` (or, under `"base_mana_power_cost": true`, ADR 1318, `ManaCost + floor(base_mana.value * ManaCostPercentage / 100)` for `PowerType == 0` and `ManaCost + floor(base_health.value * ManaCostPercentage / 100)` for `PowerType == 4294967294` `POWER_HEALTH` when `base_health` is set, where `base_mana`/`base_health` is the server's create mana/health from `player_class_stats` — proving that `ManaCostPercentage` is applied in `CalcPowerCost`, not that the base mana/health table value itself is right) divided by the client display divisor of the power type (1, 10 rage and runic power, 1000 happiness) |
+| `power_cost` | `spell_power_cost` (`SpellInfo::CalcPowerCost`, before any cast; not power actually spent in a cast) | `ManaCost` (or, under `"base_mana_power_cost": true`, ADR 1318, `ManaCost + floor(base_mana.value * ManaCostPercentage / 100)` for `PowerType == 0` and `ManaCost + floor(base_health.value * ManaCostPercentage / 100)` for `PowerType == 4294967294` `POWER_HEALTH` when `base_health` is set, where `base_mana`/`base_health` is the server's create mana/health from `player_class_stats`; for `PowerType == 3` Energy, `ManaCost + floor(base_energy.value * ManaCostPercentage / 100)` whenever the class file states `base_energy`, with or without `base_mana_power_cost` (ADR 1635; `SpellInfo::CalcPowerCost` reads `GetCreatePowers(POWER_ENERGY)`) — proving that `ManaCostPercentage` is applied in `CalcPowerCost`, not that the base mana/health table value itself is right) divided by the client display divisor of the power type (1, 10 rage and runic power, 1000 happiness) |
 | `cooldown_ms` | `cooldown_ms` right after the cast | `max(RecoveryTime, CategoryRecoveryTime)`, as the client tooltip |
 | `aura_amount` | `aura_amount` of the effect after the cast | the same tooltip token as `effect_value`, for an effect that applies an aura; for `SPELL_AURA_PERIODIC_DAMAGE` (3) or `SPELL_AURA_PERIODIC_LEECH` (53), times the damage modifiers of the known auras of its school measured on the character, which `SpellDamageBonusDone` applies to the amount at apply (ADR 1388) |
 | `aura_duration_ms` | `aura_duration_ms` after the cast | the `$d` token of the rank, for an instant spell that applies an aura |
@@ -108,7 +108,7 @@ Necromancer: Glacial Impact 704355 (frozen), Death's Due 808016 (below 20%).
 A value that cannot be compared is never dropped; its `rule` starts with a stable prefix:
 `unreadable: <entry>` for a part the reader could not evaluate (the scenario measures the spell's first active effect
 beside it, which is not the token's own effect),
-`unreadable: ManaCostPercentage ...` (when `base_mana_power_cost` is not enabled, or when `PowerType` has no recorded base power: neither mana nor `POWER_HEALTH` with `base_health`) or
+`unreadable: ManaCostPercentage ...` (when `PowerType` has no recorded base power: neither mana or `POWER_HEALTH` with `base_health` under `base_mana_power_cost`, nor Energy with `base_energy`) or
 `unreadable: ManaCostPerlevel ...` for a cost the DBC alone does not give,
 `generic: tooltip has no $ token to check (prose-only effect; see README "Tooltip reading")` for an empty readout
 (an `unreadable: tooltip without value` row before this item; never a number either way, so classified `unmodelled`
@@ -122,7 +122,9 @@ names, which `spell_effect_value`/`spell_effect_radius` refuse). A class file's 
 rank's first effect for its unreadable tokens (Runic Harvest 562210-562213, effect 0); since ADR 1140 an own
 `$aN` of such an effect is `unmeasurable` and an own `$d` skips it when it picks the aura (Voodoo Cauldron 804684,
 effect 2); since ADR 1501 an own value token (`$sN`/`$mN`, also an aura amount) of such an effect is `unmeasurable:
-value of an effect a class contract removes (removed_own_effects)` (Chop Shop 704953 and Darkrider 704980, effect 1).
+value of an effect a class contract removes (removed_own_effects)` (Chop Shop 704953 and Darkrider 704980, effect 1);
+since ADR 1654 another spell's value or radius token of such an effect is `unmeasurable` in the same words, under its
+foreign label (`520937 effect_value 802804e0 #1`, `802780 effect_value 807402e1 #4`).
 Only `unmeasurable` expectations may lack a
 measurement step. The rank's own radius (`$aN`), own period (`$tN`/`$TN` after an instant cast) and own stack count
 (`$u`) are measured, through `spell_effect_radius`, `aura_amplitude_ms` and `spell_max_stacks`; `$i`
@@ -153,6 +155,20 @@ amplitude) and `compare` expects the token divided by it, with the total's flat 
 one point off per tick alerts. A listed effect whose points roll, or whose token is not a
 total over its ticks, stops generation. Felsworn lists Felstrike 802678 effect 0: Malice of Gul'dan 800214 and Fel
 Apprentice 92088 show `${($d*1000/$T1)*($m1+0+$SP*.05)}`, 54 over six ticks at SP 0, judged as 9 per tick.
+A class file's `per_tick_literal_totals` (`{spell, effect, reason}`, ADR 1658) does the same for an own
+effect of the rank `spell` whose text writes the tick count as a literal (`${$m1*7+$spfi*0.09*7}`): the period probe
+sees no total there. The `effect_value` and `aura_amount` reads keep their labels and steps, their model carries
+`ticks` and `compare` expects the token divided by it. Generation stops on a malformed, duplicated or unreasoned
+entry, an effect that is no ticking aura with an integer tick count of at least 2, an effect no token of the rank
+shows, a token with its own periodic route, or a token that is not its per-tick text times that literal (the text
+without its `*<ticks>` factors must read the token's value divided by `ticks`).
+A class file's `per_tick_count_products` (`{spell, effect, ticks_spell, ticks_effect, reason}`, ADR 1664,
+provisional) lists a foreign effect whose token multiplies its points by the tick count of another spell's periodic
+effect, `${($<ticks_spell>d*1000/$<ticks_spell>T<n>)*($<spell>m<n>)}`: the step reads `spell_effect_value` of the
+listed effect once, the model carries `ticks` (duration over amplitude of `ticks_spell` effect `ticks_effect`) and
+`compare` expects the token divided by it, as for a listed per-tick total. A token that does not name the duration,
+the amplitude and the points, a periodic probe reason, or a listing given twice stops generation. Stormbringer lists
+707058 effect 0 with the Shock DoT 560336 effect 0: Shock 504634 shows 2 ticks x 10 = 20, judged as 10.
 A class file's `value_read_effects` (`{spell, token: [spell, effect], read: [spell, effect], reason}`, ADR 1445,
 provisional) moves the read of one token of the rank `spell` to the effect a server contract adds the coefficients
 to: the token is the effect the reader resolved (own `$mN`/`$sN` or `$<id>mN`), `read` the effect `spell_effect_value`

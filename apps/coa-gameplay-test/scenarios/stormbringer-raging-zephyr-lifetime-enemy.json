@@ -1,0 +1,192 @@
+{
+  "schema": 1,
+  "name": "Stormbringer Raging Zephyr ends after its duration with an enemy in its pull area",
+  "contract": "Mentor M-12 (lane F F-26, lot W fix note 03, claim 166): Raging Zephyr 704201 says \"Summon a Raging Zephyr at the targeted location for $d\", DurationIndex 29 = 12000 ms, cast time index 16 = 1500 ms. The zephyr 4078281 was summoned TEMPSUMMON_TIMED_OR_DEAD_DESPAWN, whose timer runs only out of combat and resets in combat (TemporarySummon.cpp), so with an enemy in its pull area it outlived 12 s (still there at 14.5 s; a probe read it in combat at 12.3 s). It is now summoned TEMPSUMMON_TIMED_DESPAWN (ADR 0012). A hostile dummy stands 8 yd from the caster and the zephyr is placed on the caster: its aura 725390 casts the pull 704210 (10 yd) every 4000 ms from its birth, so at 12.3 s the dummy is pulled within 2.5 yd and the zephyr is in combat, and by 14.5 s the zephyr is gone. The cumulative pull count (owned_creature_total_cast_count, cumulative) is 2 or 3 at 14.5 s (ticks at about 5.5, 9.5 and 13.5 s, the last one racing the despawn) and does not grow in the next 6 s.",
+  "timeout_ms": 90000,
+  "players": [
+    {
+      "id": "s",
+      "race": 1,
+      "class": 16,
+      "level": 60,
+      "spell_hit_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "dummy",
+      "owner": "s",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "distance": 8.0,
+      "stationary": true,
+      "min_level_armor": true
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let spawn AI and level scaling settle",
+      "ms": 5000
+    },
+    {
+      "action": "learn",
+      "actor": "s",
+      "spell": 704222
+    },
+    {
+      "action": "learn",
+      "actor": "s",
+      "spell": 704201
+    },
+    {
+      "action": "assert",
+      "label": "No zephyr before the cast",
+      "actor": "s",
+      "metric": "owned_creature_count",
+      "entry": 4078281,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "The dummy stands 8 yd from the caster",
+      "actor": "dummy",
+      "metric": "distance_2d",
+      "target": "s",
+      "min": 7.5,
+      "max": 8.5
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "s",
+      "spell": 704201
+    },
+    {
+      "action": "snapshot",
+      "label": "Game time at the Raging Zephyr cast",
+      "actor": "s",
+      "metric": "game_time_ms",
+      "save_as": "cast"
+    },
+    {
+      "action": "cast",
+      "actor": "s",
+      "spell": 704201,
+      "target": "dummy",
+      "destination_unit": "s"
+    },
+    {
+      "action": "wait",
+      "label": "Let the zephyr pull the dummy and fight it",
+      "ms": 12300
+    },
+    {
+      "action": "assert",
+      "label": "12.3 s after the cast",
+      "actor": "s",
+      "metric": "game_time_ms",
+      "relative_to": "cast",
+      "min": 11500,
+      "max": 12800
+    },
+    {
+      "action": "assert",
+      "label": "The zephyr still stands at 12.3 s",
+      "actor": "s",
+      "metric": "owned_creature_count",
+      "entry": 4078281,
+      "equals": 1
+    },
+    {
+      "action": "bind_nearby",
+      "actor": "s",
+      "as": "zephyr",
+      "entry": 4078281,
+      "radius": 30
+    },
+    {
+      "action": "assert",
+      "label": "The zephyr is in combat with the pulled dummy",
+      "actor": "zephyr",
+      "metric": "combat",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The dummy was pulled into the zephyr",
+      "actor": "dummy",
+      "metric": "distance_2d",
+      "target": "s",
+      "min": 0,
+      "max": 2.5
+    },
+    {
+      "action": "wait",
+      "label": "Pass the 12 s duration",
+      "ms": 2200
+    },
+    {
+      "action": "assert",
+      "label": "14.5 s after the cast",
+      "actor": "s",
+      "metric": "game_time_ms",
+      "relative_to": "cast",
+      "min": 13200,
+      "max": 14700
+    },
+    {
+      "action": "assert",
+      "label": "The zephyr is gone by 14.5 s although an enemy was in its pull area",
+      "actor": "s",
+      "metric": "owned_creature_count",
+      "entry": 4078281,
+      "equals": 0
+    },
+    {
+      "action": "snapshot",
+      "label": "Zephyr pulls so far",
+      "actor": "s",
+      "metric": "owned_creature_total_cast_count",
+      "entry": 4078281,
+      "spell": 704210,
+      "cumulative": true,
+      "save_as": "pulls"
+    },
+    {
+      "action": "assert",
+      "label": "The zephyr has pulled at least twice",
+      "actor": "s",
+      "metric": "owned_creature_total_cast_count",
+      "entry": 4078281,
+      "spell": 704210,
+      "cumulative": true,
+      "min": 2,
+      "max": 3
+    },
+    {
+      "action": "wait",
+      "label": "Watch for pulls after the zephyr ended",
+      "ms": 6000
+    },
+    {
+      "action": "assert",
+      "label": "No pull after the zephyr ended",
+      "actor": "s",
+      "metric": "owned_creature_total_cast_count",
+      "entry": 4078281,
+      "spell": 704210,
+      "cumulative": true,
+      "relative_to": "pulls",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Still no zephyr 20.5 s after the cast",
+      "actor": "s",
+      "metric": "owned_creature_count",
+      "entry": 4078281,
+      "equals": 0
+    }
+  ]
+}

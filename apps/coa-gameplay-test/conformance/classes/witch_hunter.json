@@ -943,7 +943,7 @@
     {
       "aura": 520277,
       "name": "Shadowstorm",
-      "tooltip": "Damage dealt by |CffffffffPommel Smash|r now has a $h% chance to trigger a |cffffffffShadowstorm|r.\r\n\r\nCasting |cffffffffDesecrate|r triggers |cffffffffShadowstorm|r (3 sec cooldown).@s:520278:0@",
+      "tooltip": "Damage dealt by |CffffffffPommel Smash|r now has a $h% chance to trigger a |cffffffffShadowstorm|r.\r\n\r\nCasting |cffffffffDesecrate|r always triggers |cffffffffShadowstorm|r.@s:520278:0@",
       "chance_token": "$h",
       "band": true,
       "baseline": true,
@@ -1688,7 +1688,7 @@
     {
       "aura": 520277,
       "name": "Shadowstorm",
-      "tooltip": "Damage dealt by |CffffffffPommel Smash|r now has a $h% chance to trigger a |cffffffffShadowstorm|r.\r\n\r\nCasting |cffffffffDesecrate|r triggers |cffffffffShadowstorm|r (3 sec cooldown).@s:520278:0@",
+      "tooltip": "Damage dealt by |CffffffffPommel Smash|r now has a $h% chance to trigger a |cffffffffShadowstorm|r.\r\n\r\nCasting |cffffffffDesecrate|r always triggers |cffffffffShadowstorm|r.@s:520278:0@",
       "trigger": {
         "action": "cast",
         "spell": 681211,
@@ -1699,11 +1699,10 @@
       "trial_metric": "spell_cast_count",
       "observe_spell": 520278,
       "observe_source": "EffectTriggerSpell[0] of 520277",
-      "observe_note": "AscensionWitchHunterAbilities.cpp (OnSpellCast): an untriggered cast of a Desecrate rank (Desecrate(), AscensionWitchHunterCompletion.h: 680518 or 681207-681211) while 520277 is held casts Shadowstorm 520278 on the caster when its 3000 ms Desecrate-only ICD has elapsed. Desecrate 681211 (BaseLevel 56, the level 60 rank; EquippedItemSubClassMask 1378, so the class file's two-handed alternate is wielded, which 520277's own mask 1378 also needs; CasterAuraSpell 803166 set before every cast). 520277's own 20% proc (Check case 520277, AscensionWitchHunterEvents.cpp) needs a Pommel Smash hit (SpellFamilyFlags[2] 33554432); Desecrate carries 8388608, so it adds no Shadowstorm.",
+      "observe_note": "AscensionWitchHunterAbilities.cpp (OnSpellCast): an untriggered cast of a Desecrate rank (Desecrate(), AscensionWitchHunterCompletion.h: 680518 or 681207-681211) while 520277 is held casts Shadowstorm 520278 on the caster, the spell EffectTriggerSpell[0] and the tooltip reference @s:520278:0@ name. Desecrate 681211 (BaseLevel 56, the level 60 rank; EquippedItemSubClassMask 1378, so the class file's two-handed alternate is wielded, which 520277's own mask 1378 also needs; CasterAuraSpell 803166 set before every cast). 520277's own 20% proc (Check case 520277, AscensionWitchHunterEvents.cpp) needs a Pommel Smash hit (SpellFamilyFlags[2] 33554432); Desecrate carries 8388608, so it adds no Shadowstorm.",
       "observe_metric": "spell_cast_count",
       "per_trigger": 1,
-      "per_trigger_text": "triggers",
-      "internal_cooldown_ms": 3000
+      "per_trigger_text": "always triggers"
     },
     {
       "aura": 680516,
@@ -11865,7 +11864,7 @@
       "kind": "metric_delta",
       "variant": "leech_base",
       "label_suffix": "leech_base",
-      "quote": "Casting Desecrate triggers Shadowstorm (3 sec cooldown).",
+      "quote": "Casting Desecrate always triggers Shadowstorm.",
       "before_expected": 0,
       "expected": 284,
       "after_at_least": 284,
@@ -11905,7 +11904,7 @@
       "kind": "metric_delta",
       "variant": "leech_power",
       "label_suffix": "leech_power",
-      "quote": "Casting Desecrate triggers Shadowstorm (3 sec cooldown).",
+      "quote": "Casting Desecrate always triggers Shadowstorm.",
       "before_expected": 0,
       "expected": 4844,
       "after_at_least": 4844,
@@ -11939,19 +11938,6 @@
       "player_spell_power": 20000,
       "observe_source": "As the base entry with spell power held at 20000 (the player fixture, a precondition): the reduced formula adds 0.24 x spell power, 4800, so the hit lies in 5% of 5099.041 (4844..5354).",
       "cast_in_before": false
-    },
-    {
-      "spell": 520277,
-      "name": "Shadowstorm (Desecrate cooldown)",
-      "kind": "internal_cooldown_gate",
-      "quote": "Casting Desecrate triggers Shadowstorm (3 sec cooldown).",
-      "trigger_spell": 681211,
-      "observe_spell": 520278,
-      "internal_cooldown_ms": 3000,
-      "closed_gap_ms": 2000,
-      "reopen_margin_ms": 800,
-      "target": "dummy",
-      "source": "AscensionWitchHunterAbilities.cpp (OnSpellCast): an untriggered cast of Desecrate 681211 while 520277 is held casts Shadowstorm 520278 on the caster when the 3000 ms Desecrate-only script-value ICD on aura 520277 has elapsed. Three casts of 681211 (CasterAuraSpell 803166, rage 400, 2H weapon 2529 via armed_for) spaced 2000 ms then 1800 ms apart (both past Desecrate's 1500 ms GCD; total 3800 ms, 800 ms past the 3000 ms ICD) must add 0 casts of 520278 between casts 1 and 2 and exactly 1 between casts 2 and 3."
     },
     {
       "spell": 681220,
@@ -13910,11 +13896,11 @@
       "kind": "metric_delta",
       "variant": "heal_base",
       "label_suffix": "heal_base",
-      "quote": "Casting Desecrate triggers Shadowstorm (3 sec cooldown).",
+      "quote": "Casting Desecrate always triggers Shadowstorm.",
       "before_expected": 0,
-      "expected": 71,
-      "after_at_least": 71,
-      "after_at_most": 79,
+      "expected": 284,
+      "after_at_least": 284,
+      "after_at_most": 314,
       "trigger_spell": 681211,
       "learn": [
         520277
@@ -13922,6 +13908,10 @@
       "target": "dummy",
       "expire_ms": 500,
       "wait_ms": 1500,
+      "caster_health": [
+        1000,
+        10000
+      ],
       "phase_auras": [
         [
           803166,
@@ -13934,6 +13924,19 @@
           1,
           "caster",
           "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
         ]
       ],
       "metric": "spell_heal_total",
@@ -13941,7 +13944,7 @@
         "spell": 520793,
         "target": "caster"
       },
-      "observe_source": "The health leeched: the caster's heal, not the damage. AscensionWitchHunterAbilities.cpp heals the caster with Shadowstorm 520793 (Effect[0] SPELL_EFFECT_HEAL) for CalculatePct(damage dealt by 520278, Effect[0] of 520794) and ApplyContracts sets 520794 Effect[0] BasePoints 24 + 1 = 25 and 520278 BasePoints 279 + 1 = 280 (-20% damage, streamed in 520278 coa_client_spell_description), so the heal of 520793 on the caster is 25% of 299.041 = 74.76 at the reference stats (71..79, 5 percent band, G-19). spell_heal_total sums the heals of 520793 the caster receives after one real Desecrate 681211 with 520277 learned (no cast in the before phase: control, before reading 0). Desecrate's CasterAuraSpell 803166 and beeg spellpen 823764 are harness set_aura precondition fixtures, not the claim's subject.",
+      "observe_source": "The health leeched: the caster's heal, not the damage. AscensionWitchHunterAbilities.cpp sums 520278 damage across targets in Hit() and casts one Shadowstorm 520793 (Effect[0] SPELL_EFFECT_HEAL) in After() for std::min(dealt * Effect[0] of 520794 / 100, CountPctFromMaxHealth(25)); 520794 Effect[0] has BasePoints 99 + 1 = 100 (DBC) and 520278 has BasePoints 279 + 1 = 280 (-20% damage, streamed in 520278 coa_client_spell_description). With caster max HP held at 10000 (25% cap = 2500) and 0 SP, the 100% heal of 299.041 falls below the cap and reads in the 5 percent G-19 band (284..314). spell_heal_total sums the heals of 520793 the caster receives after one real Desecrate 681211 with 520277 learned (no cast in the before phase: control, before reading 0). Thundering Strikes 16255 (-100 crit), CasterAuraSpell 803166 and beeg spellpen 823764 are harness precondition fixtures, not the claim's subject.",
       "cast_in_before": false
     },
     {
@@ -13950,11 +13953,11 @@
       "kind": "metric_delta",
       "variant": "heal_power",
       "label_suffix": "heal_power",
-      "quote": "Casting Desecrate triggers Shadowstorm (3 sec cooldown).",
+      "quote": "Casting Desecrate always triggers Shadowstorm.",
       "before_expected": 0,
-      "expected": 1211,
-      "after_at_least": 1211,
-      "after_at_most": 1339,
+      "expected": 4844,
+      "after_at_least": 4844,
+      "after_at_most": 5354,
       "trigger_spell": 681211,
       "learn": [
         520277
@@ -13962,6 +13965,10 @@
       "target": "dummy",
       "expire_ms": 500,
       "wait_ms": 1500,
+      "caster_health": [
+        1000,
+        40000
+      ],
       "phase_auras": [
         [
           803166,
@@ -13974,6 +13981,19 @@
           1,
           "caster",
           "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
         ]
       ],
       "metric": "spell_heal_total",
@@ -13982,7 +14002,65 @@
         "target": "caster"
       },
       "player_spell_power": 20000,
-      "observe_source": "The health leeched: the caster's heal, not the damage. AscensionWitchHunterAbilities.cpp heals the caster with Shadowstorm 520793 (Effect[0] SPELL_EFFECT_HEAL) for CalculatePct(damage dealt by 520278, Effect[0] of 520794) and ApplyContracts sets 520794 Effect[0] BasePoints 24 + 1 = 25 and 520278 BasePoints 279 + 1 = 280 (-20% damage, streamed in 520278 coa_client_spell_description), so the heal of 520793 on the caster is 25% of 5099.041 (299.041 + 0.24 x 20000) = 1274.76 (1211..1339, 5 percent band), spell power held by the player fixture, a precondition. spell_heal_total sums the heals of 520793 the caster receives after one real Desecrate 681211 with 520277 learned (no cast in the before phase: control, before reading 0). Desecrate's CasterAuraSpell 803166 and beeg spellpen 823764 are harness set_aura precondition fixtures, not the claim's subject.",
+      "observe_source": "The health leeched at 20000 SP (below cap): AscensionWitchHunterAbilities.cpp sums 520278 damage and casts 520793 for 100% of dealt damage (520794 = 100 DBC) capped at 25% of caster max HP. With caster_health [1000, 40000] (25% cap = 10000 > 5099.041) and player_spell_power 20000, 520278 deals 5099.041 (299.041 + 0.24 x 20000) and the uncapped 100% heal lies in 4844..5354 (5 percent band). spell_heal_total sums the heals of 520793 the caster receives after one real Desecrate 681211 with 520277 learned (no cast in the before phase: control, before reading 0). Thundering Strikes 16255 (-100 crit), CasterAuraSpell 803166 and beeg spellpen 823764 are harness precondition fixtures.",
+      "cast_in_before": false
+    },
+    {
+      "spell": 520277,
+      "name": "Shadowstorm (leeched heal capped at 25% max health)",
+      "kind": "metric_delta",
+      "variant": "heal_cap",
+      "label_suffix": "heal_cap",
+      "quote": "Casting Desecrate always triggers Shadowstorm.",
+      "before_expected": 0,
+      "expected": 2500,
+      "after_at_least": 2500,
+      "after_at_most": 2500,
+      "trigger_spell": 681211,
+      "learn": [
+        520277
+      ],
+      "target": "dummy",
+      "expire_ms": 500,
+      "wait_ms": 1500,
+      "caster_health": [
+        1000,
+        10000
+      ],
+      "phase_auras": [
+        [
+          803166,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 520793,
+        "target": "caster"
+      },
+      "player_spell_power": 20000,
+      "observe_source": "The 25% max HP cap on Shadowstorm's 100% heal: with player_spell_power 20000, 520278 deals 5099.041 (100% = 5099), while caster_health [1000, 10000] sets the 25% max HP cap at 2500 (room 9000 >= 2500). AscensionWitchHunterAbilities.cpp After() clamps the single 520793 heal to CountPctFromMaxHealth(25) = 2500, so spell_heal_total reads exactly 2500 instead of 5099 (before phase: no cast, 0).",
       "cast_in_before": false
     },
     {
@@ -25197,7 +25275,7 @@
       "kind": "metric_delta",
       "variant": "noctis_base",
       "label_suffix": "noctis_base",
-      "quote": "Strike an enemy, dealing $s2% Weapon Damage plus ${$m1+0}, scaling with your parry rating, and healing you for 70% of the damage dealt.",
+      "quote": "Strike an enemy, dealing $s2% Weapon Damage plus ${$m1+0}, scaling with your parry rating, and healing you for ${$574336m1}% of the damage dealt.",
       "expected": 393,
       "after_at_least": 392,
       "before_expected": 0,
@@ -25242,7 +25320,7 @@
       "kind": "metric_delta",
       "variant": "noctis_ap",
       "label_suffix": "noctis_ap",
-      "quote": "Strike an enemy, dealing $s2% Weapon Damage plus ${$m1+0}, scaling with your parry rating, and healing you for 70% of the damage dealt.",
+      "quote": "Strike an enemy, dealing $s2% Weapon Damage plus ${$m1+0}, scaling with your parry rating, and healing you for ${$574336m1}% of the damage dealt.",
       "expected": 5106,
       "after_at_least": 5106,
       "before_expected": 0,
@@ -25288,7 +25366,7 @@
       "kind": "metric_delta",
       "variant": "noctis_parry",
       "label_suffix": "noctis_parry",
-      "quote": "Strike an enemy, dealing $s2% Weapon Damage plus ${$m1+0}, scaling with your parry rating, and healing you for 70% of the damage dealt.",
+      "quote": "Strike an enemy, dealing $s2% Weapon Damage plus ${$m1+0}, scaling with your parry rating, and healing you for ${$574336m1}% of the damage dealt.",
       "expected": 449,
       "after_at_least": 449,
       "before_expected": 0,
@@ -25339,13 +25417,13 @@
     },
     {
       "spell": 680615,
-      "name": "Noctis Blade (heals for 70% of the damage dealt)",
+      "name": "Noctis Blade (heals for the damage dealt)",
       "kind": "cast_leech_ratio",
       "label_suffix": "noctis_heal",
-      "quote": "and healing you for 70% of the damage dealt.",
+      "quote": "and healing you for ${$574336m1}% of the damage dealt.",
       "heal_spell": 574337,
-      "expected": 0.7,
-      "observe_source": "Streamed text and ApplyContracts set 574336 EffectBasePoints[0] = 69 (+ EffectDieSides[0] 1 = 70, 'Noctis Blade Heal Passive', aura 354, triggers 574337; updated from 100 in the 2026-12-05 Witch Hunter balance pass). Expectation: a heal equal to 70% of the damage of the strike. One real cast of Noctis Blade at the dummy reads 680615's spell_damage_total and the 574337 spell_heal_total; the heal is judged against the damage (the reference character's known heal-done modifiers folded in by the tool)."
+      "expected": 1.0,
+      "observe_source": "$574336m1 = 100 (574336 EffectBasePoints[0] 99 + EffectDieSides[0] 1, Spell.dbc: 'Noctis Blade Heal Passive', aura 354, triggers 574337). Expectation: the tooltip's plain sense, a heal equal to 100% of the damage of the strike. One real cast of Noctis Blade at the dummy reads 680615's spell_damage_total and the 574337 spell_heal_total; the heal is judged against the damage (the reference character's known heal-done modifiers folded in by the tool). Deterministic read of one cast, false-pass probability 0 per pair against the older states in the references (50% in the archived logs, 72% in the video tooltip), which are 0.5 and 0.72 of the damage."
     },
     {
       "spell": 802276,

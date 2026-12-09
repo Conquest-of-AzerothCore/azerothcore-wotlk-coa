@@ -4,7 +4,9 @@
 dummy's entry unless `entry` is given), spawned `dx` yards along x from the caster (nonzero, at most 100, the harness
 creature offset). Right before the one trigger cast of the scenario the caster makes one `relocate` per move (each
 nonzero, toward `dx`, at most 20 yd, the `run.py` relocate limit; ADR 0713 keeps `relocate_before_trigger` at one such
-move), and that cast targets `far` instead of the dummy. The moves must end within 5 yd of the offset. The dummy keeps
+move), and that cast targets `far` instead of the dummy. The moves must end within 5 yd of the offset, or within
+`reach` yards when given (over 5, at most 40; ADR 1568, provisional): a ranged trigger refused `TOO_CLOSE` at 5 yd
+names the farther end distance it is cast from. The dummy keeps
 its place, so the setup casts, the caster's attack and readings can still name it, and readings on the far creature
 name it in `fields` (`{"target": "far"}`).
 

@@ -6,10 +6,12 @@ from behaviours import STRIKER, STRIKER_DISTANCE, STRIKER_HEALTH
 from hits import (DRAIN_MS, EXCLUDED_OUTCOME_MARGIN, MAIN_HAND, UNMODELLED, Unmodelled, cast_steps, creature_fixture,
                   magic_schools, records_of, scenario_shell, target_steps, timed)
 from mitigation import PHYSICAL_SCHOOL_MASK
-from procs import ATTACK, CAST, ENTRY_STATUSES, PART_BUDGET_MS, cast_interval, swing_interval, tick_spacing
+from procs import (ATTACK, CAST, DUMMY_DISTANCE_FIELD, ENTRY_STATUSES, MAX_DUMMY_DISTANCE_YD, PART_BUDGET_MS,
+                   cast_interval, swing_interval, tick_spacing)
 from profile import CASTER, SETTLE_MS, measurement, off_hand_steps, one_hand_main, player_fixture
-from values import (ALLY, CAST_MARGIN_MS, CHARGE_OFFSET_YD, FORCE_CRIT_RATINGS, FORCED_CRIT_RATING, TARGET, Expectation,
-                    RankFacts, armed_for, closes_distance, facts_of, fixture_health_step, required_target_health_steps)
+from values import (ALLY, CAST_MARGIN_MS, CHARGE_OFFSET_YD, DUMMY_DISTANCE, FORCE_CRIT_RATINGS, FORCED_CRIT_RATING,
+                    TARGET, Expectation, RankFacts, armed_for, closes_distance, facts_of, fixture_health_step,
+                    required_target_health_steps)
 
 TRIGGER_CHECK = 'trigger_count'
 COOLDOWN_DELTA_KIND = 'cooldown_delta'
@@ -51,6 +53,7 @@ MINION_GRANT_READ_MS = 500
 MINION_TRIAL_METRICS = frozenset({'pet_melee_crits', 'pet_melee_swings', 'owned_creature_damage_count'})
 MINION_OBSERVE_METRICS = frozenset({'spell_damage_count'})
 MINION_SETTLE_MS = 8000
+MINION_CASTER_AURAS = 'caster_auras'
 MINION_COOLDOWN_BAND = 0.05
 TAKEN_HIT_MIN_INTERVAL_MS = 500
 TAKEN_HIT_HEALTH_PCT = 100
@@ -280,10 +283,48 @@ def checked_gate_absence_entry(entry: dict) -> dict:
     return entry
 
 
+def trigger_dummy_distance(entry: dict) -> float:
+    stated = entry.get(DUMMY_DISTANCE_FIELD)
+    if stated is None:
+        return DUMMY_DISTANCE
+    if isinstance(stated, bool) or not isinstance(stated, (int, float)) or not 0 < stated <= MAX_DUMMY_DISTANCE_YD:
+        raise ValueError(f'Trigger {entry["aura"]} places the dummy {stated!r} yd away, outside (0, '
+                         f'{MAX_DUMMY_DISTANCE_YD}] yd')
+    return float(stated)
+
+
+def checked_dummy_distance(entry: dict) -> None:
+    if entry.get(DUMMY_DISTANCE_FIELD) is None:
+        return
+    trigger_dummy_distance(entry)
+    trigger = entry.get('trigger', {})
+    if trigger.get('action') in (TAKEN_HIT, AVOIDED, MINION) or ALLY in (trigger.get('target'),
+                                                                         entry.get('observe_target')) \
+            or entry.get('away_yd'):
+        raise ValueError(f'Trigger {entry["aura"]} sets {DUMMY_DISTANCE_FIELD} with a striker, an ally, a minion or '
+                         f'an away relocation, whose layout around a moved dummy is not modelled')
+
+
+def trigger_dummy_fixture(class_file: dict, entry: dict) -> dict:
+    if entry.get(DUMMY_DISTANCE_FIELD) is None:
+        return creature_fixture(class_file)
+    return creature_fixture(class_file, trigger_dummy_distance(entry))
+
+
+def with_dummy_distance(scenario: dict, entry: dict) -> dict:
+    if entry.get(DUMMY_DISTANCE_FIELD) is None:
+        return scenario
+    if not any(creature['id'] == TARGET for creature in scenario.get('creatures', [])):
+        raise ValueError(f'Trigger {entry["aura"]} sets {DUMMY_DISTANCE_FIELD} but its scenario places no dummy')
+    scenario['contract'] += f' The dummy stands {trigger_dummy_distance(entry):g} yd from the caster.'
+    return scenario
+
+
 def checked_entry(entry: dict) -> dict:
     aura = entry['aura']
     if entry.get('status'):
         raise ValueError(f'Trigger {aura} is {entry["status"]}: {entry.get("reason", "")}')
+    checked_dummy_distance(entry)
     if entry.get('kind') == COOLDOWN_DELTA_KIND:
         return checked_cooldown_entry(entry)
     if entry.get('kind') == COOLDOWN_GATE_KIND:
@@ -315,8 +356,12 @@ def checked_entry(entry: dict) -> dict:
     if trigger['action'] == MINION:
         if any('grant_cast' in fixture for fixture in entry.get('minion_auras', [])):
             raise ValueError(f'Trigger {aura} minion aura grant_cast is read by the proc_rate kind only')
+        if entry.get(MINION_CASTER_AURAS) or 'minion_lifetime_ms' in entry:
+            raise ValueError(f'Trigger {aura} minion {MINION_CASTER_AURAS} and minion_lifetime_ms are read by the '
+                             f'proc_rate kind only')
         checked_minion_trigger(aura, trigger, entry)
-    elif entry.get('minion_auras') or entry.get('target_auras') or entry.get('observe_actor') == MINION_ACTOR:
+    elif entry.get('minion_auras') or entry.get('target_auras') or entry.get(MINION_CASTER_AURAS) \
+            or entry.get('observe_actor') == MINION_ACTOR:
         raise ValueError(f'Trigger {aura} names a minion without a minion action')
     if entry.get('periodic_initial_tick') and trigger['action'] != PERIODIC:
         raise ValueError(f'Trigger {aura} has an initial tick without a periodic action')
@@ -394,9 +439,15 @@ def checked_minion_trigger(aura: int, trigger: dict, entry: dict) -> None:
     for aura_fixture in entry.get('target_auras', []):
         if set(aura_fixture) != {'spell', 'source'} or not isinstance(aura_fixture['spell'], int):
             raise ValueError(f'Trigger {aura} dummy aura is {{"spell": int, "source": text}}, set by the caster')
-    if (entry.get('minion_auras') or entry.get('target_auras') or entry.get('caster_health_pct') is not None) \
-            and not 0 < entry.get('minion_aura_refresh_ms', 0):
-        raise ValueError(f'Trigger {aura} sets minion auras or the caster health without a positive '
+    for aura_fixture in entry.get(MINION_CASTER_AURAS, []):
+        if set(aura_fixture) != {'spell', 'stacks', 'source'} or type(aura_fixture['spell']) is not int \
+                or type(aura_fixture['stacks']) is not int or aura_fixture['stacks'] < 1 \
+                or not str(aura_fixture['source']).strip():
+            raise ValueError(f'Trigger {aura} caster aura is {{"spell": int, "stacks": positive int, "source": text}}, '
+                             f'set on the caster')
+    if (entry.get('minion_auras') or entry.get('target_auras') or entry.get(MINION_CASTER_AURAS)
+            or entry.get('caster_health_pct') is not None) and not 0 < entry.get('minion_aura_refresh_ms', 0):
+        raise ValueError(f'Trigger {aura} sets minion auras, caster auras or the caster health without a positive '
                          f'minion_aura_refresh_ms')
 
 
@@ -497,6 +548,17 @@ def minion_aura_steps(entry: dict, phase: str = '', index: int = 0) -> list[dict
                             {**held, 'spell': fixture['spell'], 'stacks': 1})])
 
 
+def minion_caster_aura_steps(entry: dict) -> list[dict]:
+    return [{'action': 'set_aura', 'actor': CASTER, 'spell': fixture['spell'], 'stacks': fixture['stacks']}
+            for fixture in entry.get(MINION_CASTER_AURAS, [])]
+
+
+def minion_caster_aura_note(entry: dict) -> str:
+    return ''.join(f'; caster aura {fixture["spell"]} at {fixture["stacks"]} stacks set before the attack and every '
+                   f'{entry["minion_aura_refresh_ms"]} ms by harness set_aura ({fixture["source"]})'
+                   for fixture in entry.get(MINION_CASTER_AURAS, []))
+
+
 def aura_recast_steps(entry: dict) -> list[dict]:
     return power_steps(entry) + [{'action': 'reset_cooldown', 'actor': CASTER, 'spell': entry['aura']},
                                  {'action': 'cast', 'actor': CASTER, 'spell': entry['aura']}]
@@ -504,13 +566,14 @@ def aura_recast_steps(entry: dict) -> list[dict]:
 
 def minion_attempt_steps(entry: dict, wait_ms: int, phase: str) -> list[dict]:
     refresh = entry.get('minion_aura_refresh_ms') \
-        if entry.get('minion_auras') or entry.get('target_auras') or entry.get('caster_health_pct') is not None \
-        else wait_ms
+        if entry.get('minion_auras') or entry.get('target_auras') or entry.get(MINION_CASTER_AURAS) \
+        or entry.get('caster_health_pct') is not None else wait_ms
     recast = entry.get('aura_recast_ms')
     if recast:
         refresh = min(refresh, recast)
     health = [fixture_health_step(CASTER, entry['caster_health_pct'])] \
         if entry.get('caster_health_pct') is not None else []
+    health += minion_caster_aura_steps(entry)
     steps = health + [{'action': 'attack', 'actor': CASTER, 'target': TARGET}]
     if entry['trigger'].get('pet_attack'):
         steps.append({'action': 'attack', 'actor': CASTER, 'target': TARGET, 'pet': True})
@@ -845,7 +908,7 @@ def trigger_scenario(class_file: dict, entry: dict, part: int = 0) -> tuple[dict
         scenario['contract'] += (f' An aggressive striker (creature {trigger["striker_entry"]}) swings at the caster, '
                                  f'whom Evasion keeps dodging; every dodged or parried swing is a trial.')
     elif trigger['action'] in (ATTACK, MINION) or trigger.get('target') == TARGET:
-        scenario['creatures'] = [creature_fixture(class_file)]
+        scenario['creatures'] = [trigger_dummy_fixture(class_file, entry)]
     if trigger.get('target') == ALLY:
         scenario['players'].append({**player_fixture(class_file), 'id': ALLY})
     model = {'part': part, 'parts': parts, 'scheduled_attempts': plan.scheduled, 'part_attempts': attempts,
@@ -873,6 +936,7 @@ def trigger_scenario(class_file: dict, entry: dict, part: int = 0) -> tuple[dict
     expectation = Expectation(label, TRIGGER_CHECK, aura, aura, None, entry['trigger_text'],
                               trigger_rule(entry), model)
     baseline_ms = baseline * plan.attempt_ms + DRAIN_MS if baseline else 0
+    with_dummy_distance(scenario, entry)
     return timed(scenario, SETTLE_MS + baseline_ms + attempts * plan.attempt_ms + DRAIN_MS), [expectation]
 
 
@@ -920,7 +984,7 @@ def self_trigger_scenario(class_file: dict, entry: dict, part: int = 0) -> tuple
     if force_crit:
         scenario['players'][0][FORCE_CRIT_RATINGS[force_crit]] = FORCED_CRIT_RATING
     if trigger.get('target') == TARGET:
-        scenario['creatures'] = [creature_fixture(class_file)]
+        scenario['creatures'] = [trigger_dummy_fixture(class_file, entry)]
     if trigger.get('target') == ALLY:
         scenario['players'].append({**player_fixture(class_file), 'id': ALLY})
     model = {'part': part, 'parts': parts, 'scheduled_attempts': plan.scheduled, 'part_attempts': attempts,
@@ -932,6 +996,7 @@ def self_trigger_scenario(class_file: dict, entry: dict, part: int = 0) -> tuple
              'trial_attempts_factor': entry.get('trial_attempts_factor', 1), 'measurements': labels}
     expectation = Expectation(self_trigger_label(aura), SELF_TRIGGER_CHECK, aura, aura, None, entry['trigger_text'],
                               self_trigger_rule(entry), model)
+    with_dummy_distance(scenario, entry)
     return timed(scenario, SETTLE_MS + attempts * plan.attempt_ms + DRAIN_MS), [expectation]
 
 
@@ -988,7 +1053,7 @@ def gate_absence_scenario(class_file: dict, entry: dict, part: int = 0) -> tuple
     if taken:
         scenario['creatures'] = [striker_fixture(class_file, trigger)]
     if trigger.get('target') == TARGET or minion:
-        scenario['creatures'] = [creature_fixture(class_file)]
+        scenario['creatures'] = [trigger_dummy_fixture(class_file, entry)]
     if trigger.get('target') == ALLY:
         scenario['players'].append({**player_fixture(class_file), 'id': ALLY})
     model = {'part': part, 'parts': parts, 'scheduled_attempts': plan.scheduled, 'part_attempts': attempts,
@@ -1003,6 +1068,7 @@ def gate_absence_scenario(class_file: dict, entry: dict, part: int = 0) -> tuple
     label = gate_absence_label(aura, entry.get('label_suffix', ''))
     expectation = Expectation(label, GATE_ABSENCE_CHECK, aura, aura, None, entry['trigger_text'],
                               gate_absence_rule(entry), model)
+    with_dummy_distance(scenario, entry)
     return timed(scenario, SETTLE_MS + attempts * plan.attempt_ms + DRAIN_MS), [expectation]
 
 
@@ -1155,7 +1221,7 @@ def cooldown_gate_scenario(class_file: dict, entry: dict, part: int = 0) -> tupl
                 f'is attempted again: refused without the passive (its cooldown still runs), cast with it (the '
                 f'minion hits removed the rest).')
     scenario = scenario_shell(class_file, name, contract, steps)
-    scenario['creatures'] = [creature_fixture(class_file)]
+    scenario['creatures'] = [trigger_dummy_fixture(class_file, entry)]
     model = {'arms': {arm: cooldown_gate_label(aura, arm) for arm in COOLDOWN_GATE_ARMS},
              'events': {arm: f'{cooldown_gate_label(aura, arm)} events' for arm in COOLDOWN_GATE_ARMS},
              'primed': {arm: f'{cooldown_gate_label(aura, arm)} primed' for arm in COOLDOWN_GATE_ARMS},
@@ -1167,6 +1233,7 @@ def cooldown_gate_scenario(class_file: dict, entry: dict, part: int = 0) -> tupl
     suffix = f' {entry["label_suffix"]}' if entry.get('label_suffix') else ''
     expectation = Expectation(f'{aura} {COOLDOWN_GATE_CHECK}{suffix}', COOLDOWN_GATE_CHECK, aura, aura, None,
                               entry['trigger_text'], rule, model)
+    with_dummy_distance(scenario, entry)
     return timed(scenario, SETTLE_MS + 2 * (entry['gate_wait_ms'] + 2 * CAST_MARGIN_MS) + DRAIN_MS), [expectation]
 
 
@@ -1206,7 +1273,7 @@ def minion_cooldown_scenario(class_file: dict, entry: dict, part: int = 0) -> tu
     contract = ('Cooldown reduction of an always-on passive per hit of a raised minion: none before the learn, the '
                 'stated reduction per counted minion event after it, summed over its parts, against its tooltip.')
     scenario = scenario_shell(class_file, name, contract, steps)
-    scenario['creatures'] = [creature_fixture(class_file)]
+    scenario['creatures'] = [trigger_dummy_fixture(class_file, entry)]
     model = {'part': part, 'parts': parts, 'scheduled_attempts': plan.scheduled, 'part_attempts': attempts,
              'baseline_attempts': baseline, 'attempt_ms': plan.attempt_ms, 'minimum_trials': TRIGGER_TRIALS,
              'trigger': dict(trigger), 'observe_spell': entry['observe_spell'],
@@ -1218,6 +1285,7 @@ def minion_cooldown_scenario(class_file: dict, entry: dict, part: int = 0) -> tu
     expectation = Expectation(label, COOLDOWN_CHECK, aura, aura, None, entry['trigger_text'],
                               minion_cooldown_rule(entry), model)
     baseline_ms = baseline * plan.attempt_ms if baseline else 0
+    with_dummy_distance(scenario, entry)
     return timed(scenario, SETTLE_MS + baseline_ms + attempts * plan.attempt_ms + DRAIN_MS), [expectation]
 
 
@@ -1256,7 +1324,7 @@ def cooldown_trigger_scenario(class_file: dict, entry: dict, part: int = 0) -> t
     if force_crit:
         scenario['players'][0][FORCE_CRIT_RATINGS[force_crit]] = FORCED_CRIT_RATING
     if trigger['action'] == ATTACK or trigger.get('target') == TARGET or entry.get('observe_target') == TARGET:
-        scenario['creatures'] = [creature_fixture(class_file)]
+        scenario['creatures'] = [trigger_dummy_fixture(class_file, entry)]
     if trigger.get('target') == ALLY or entry.get('observe_target') == ALLY:
         scenario['players'].append({**player_fixture(class_file), 'id': ALLY})
     model = {'part': part, 'parts': parts, 'scheduled_attempts': plan.scheduled, 'part_attempts': attempts,
@@ -1269,6 +1337,7 @@ def cooldown_trigger_scenario(class_file: dict, entry: dict, part: int = 0) -> t
     expectation = Expectation(label, COOLDOWN_CHECK, aura, aura, None, entry['trigger_text'],
                               cooldown_trigger_rule(entry), model)
     baseline_ms = baseline * plan.attempt_ms + DRAIN_MS if baseline else 0
+    with_dummy_distance(scenario, entry)
     return timed(scenario, SETTLE_MS + baseline_ms + attempts * plan.attempt_ms + DRAIN_MS), [expectation]
 
 
@@ -1340,7 +1409,7 @@ def duration_trigger_scenario(class_file: dict, entry: dict, part: int = 0) -> t
                'foreign aura\'s remaining duration per trigger after it, summed over its parts, against its '
                'tooltip.')
     scenario = scenario_shell(class_file, name, contract, steps)
-    scenario['creatures'] = [creature_fixture(class_file)]
+    scenario['creatures'] = [trigger_dummy_fixture(class_file, entry)]
     model = {'part': part, 'parts': parts, 'scheduled_attempts': plan.scheduled, 'part_attempts': attempts,
             'baseline_attempts': baseline, 'attempt_ms': plan.attempt_ms, 'minimum_trials': TRIGGER_TRIALS,
             'trigger': dict(trigger), 'observe_spell': entry['observe_spell'],
@@ -1349,6 +1418,7 @@ def duration_trigger_scenario(class_file: dict, entry: dict, part: int = 0) -> t
     expectation = Expectation(duration_label(aura), DURATION_CHECK, aura, aura, None, entry['trigger_text'],
                               duration_trigger_rule(entry), model)
     baseline_ms = baseline * plan.attempt_ms + DRAIN_MS if baseline else 0
+    with_dummy_distance(scenario, entry)
     return timed(scenario, SETTLE_MS + baseline_ms + attempts * plan.attempt_ms + DRAIN_MS), [expectation]
 
 
@@ -1491,7 +1561,7 @@ def magnitude_ratio_scenario(class_file: dict, entry: dict, part: int = 0) -> tu
                'repeated attempts, against its tooltip fraction.')
     scenario = scenario_shell(class_file, name, contract, steps)
     if cast_target == TARGET:
-        scenario['creatures'] = [creature_fixture(class_file)]
+        scenario['creatures'] = [trigger_dummy_fixture(class_file, entry)]
     if cast_target == STRIKER:
         scenario['creatures'] = [striker_fixture(class_file, trigger)]
     force_crit = entry.get('force_crit')
@@ -1508,6 +1578,7 @@ def magnitude_ratio_scenario(class_file: dict, entry: dict, part: int = 0) -> tu
     expectation = Expectation(magnitude_label(aura, entry.get('label_suffix', '')), MAGNITUDE_CHECK, aura, aura, None,
                               entry['trigger_text'],
                               magnitude_trigger_rule(entry), model)
+    with_dummy_distance(scenario, entry)
     return timed(scenario, SETTLE_MS + attempts * plan.attempt_ms + DRAIN_MS), [expectation]
 
 

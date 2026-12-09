@@ -3,7 +3,8 @@ from functools import lru_cache
 from pathlib import Path
 import re
 
-from classes import PROGRESSION_HEADER, ClassSpell, class_spells, progression_chains, table_rows
+from classes import (PROGRESSION_HEADER, ClassSpell, class_spells, code_rank_chains, progression_chains, table_rows,
+                     triggered_chains)
 from hits import creature_fixture
 from kinds import kind_labels
 from procs import entry_proc_label
@@ -292,8 +293,32 @@ def progression_ranks(header: Path, dbc_dir: Path = DBC_DIR) -> dict[int, tuple[
     return ranks
 
 
-def class_level_ranks(spell_ids: set[int], level: int) -> list[int]:
+CodeChains = tuple[tuple[int, tuple[tuple[int, int], ...]], ...]
+
+
+def class_code_chains(class_file: dict) -> CodeChains:
+    return tuple((first, tuple(chain)) for first, chain in
+                 sorted(code_rank_chains(class_file.get('dbc_dir', DBC_DIR), class_file).items()))
+
+
+@lru_cache(maxsize=None)
+def chained_ranks(code_chains: CodeChains) -> dict[int, tuple[int, tuple[tuple[int, int], ...]]]:
     ranks = progression_ranks(PROGRESSION_HEADER)
+    if not code_chains:
+        return ranks
+    ranks = dict(ranks)
+    casts = {first_spell: list(chain) for first_spell, chain in code_chains}
+    for first_spell, chain in triggered_chains(dataset(DBC_DIR), casts).items():
+        for spell in [first_spell] + [rank for rank, _ in chain]:
+            ranks.setdefault(spell, (first_spell, tuple(chain)))
+    for first_spell, chain in code_chains:
+        for spell in [first_spell] + [rank for rank, _ in chain]:
+            ranks[spell] = (first_spell, chain)
+    return ranks
+
+
+def class_level_ranks(spell_ids: set[int], level: int, code_chains: CodeChains = ()) -> list[int]:
+    ranks = chained_ranks(code_chains)
     chains = {ranks[spell] for spell in spell_ids if spell in ranks}
     if not chains:
         return sorted(spell_ids)
@@ -333,10 +358,10 @@ def name_patterns(records_dbc, family_name: int) -> tuple[tuple[str, frozenset[i
                  for name in sorted(names, key=lambda candidate: (-len(candidate), candidate)))
 
 
-def reached_ranks(spell_ids: set[int], level: int) -> set[int]:
-    ranks = progression_ranks(PROGRESSION_HEADER)
+def reached_ranks(spell_ids: set[int], level: int, code_chains: CodeChains = ()) -> set[int]:
+    ranks = chained_ranks(code_chains)
     chained = {spell for spell in spell_ids if spell in ranks}
-    reached = set(class_level_ranks(chained, level)) if chained else set()
+    reached = set(class_level_ranks(chained, level, code_chains)) if chained else set()
     return (reached | (spell_ids - chained)) & spell_ids
 
 
@@ -349,7 +374,7 @@ def without_counted_names(text: str) -> str:
 
 
 def named_targets(records: Records, family_name: int, text: str, level: int, in_mask: frozenset[int] = frozenset(),
-                  sibling_mask: frozenset[int] = frozenset()) -> list[PassiveTarget]:
+                  sibling_mask: frozenset[int] = frozenset(), code_chains: CodeChains = ()) -> list[PassiveTarget]:
     text = without_counted_names(text)
     claimed: list[tuple[int, int]] = []
     targets = []
@@ -362,12 +387,12 @@ def named_targets(records: Records, family_name: int, text: str, level: int, in_
         if not free:
             continue
         claimed += free
-        masked = reached_ranks(set(spell_ids) & in_mask, level)
+        masked = reached_ranks(set(spell_ids) & in_mask, level, code_chains)
         if masked:
             targets += [PassiveTarget(spell_id, name, True, True) for spell_id in sorted(masked)]
         elif not spell_ids & sibling_mask:
             targets += [PassiveTarget(spell_id, name, True, spell_id in in_mask)
-                        for spell_id in class_level_ranks(set(spell_ids), level)]
+                        for spell_id in class_level_ranks(set(spell_ids), level, code_chains)]
     return targets
 
 
@@ -400,7 +425,7 @@ def mask_spells(spells: dict[int, tuple[str, tuple[int, ...]]], mask: list[int])
 
 def modifier_targets(records: Records, rank_id: int, effect: int, text: str, level: int,
                      override: dict | None, siblings: tuple[int, ...] = (),
-                     token: str | None = None) -> tuple[tuple[PassiveTarget, ...], str]:
+                     token: str | None = None, code_chains: CodeChains = ()) -> tuple[tuple[PassiveTarget, ...], str]:
     family_name = records.field('Spell', rank_id, 'SpellFamilyName')
     spells = family_spells(records.dbc, family_name)
     in_mask = mask_spells(spells, class_mask(records, rank_id, effect))
@@ -410,14 +435,15 @@ def modifier_targets(records: Records, rank_id: int, effect: int, text: str, lev
         named = [replace(target, in_mask=target.spell_id in in_mask)
                  for target in overridden_targets(records, override, text)]
     else:
-        named = (named_targets(records, family_name, token_sentence(text, token), level, in_mask, sibling_mask)
-                 or named_targets(records, family_name, text, level, in_mask, sibling_mask))
+        named = (named_targets(records, family_name, token_sentence(text, token), level, in_mask, sibling_mask,
+                               code_chains)
+                 or named_targets(records, family_name, text, level, in_mask, sibling_mask, code_chains))
     names = spells_by_name(spells)
     claimed = {identity for target in named for identity in names.get(target.name, ())}
     claimed |= {target.spell_id for target in named}
     mask_names = spells_by_name({identity: spells[identity] for identity in in_mask - claimed})
     mask_only = [PassiveTarget(spell_id, name, False, True) for name in sorted(mask_names)
-                 for spell_id in class_level_ranks(mask_names[name], level)]
+                 for spell_id in class_level_ranks(mask_names[name], level, code_chains)]
     targets = tuple(named + mask_only)
     all_mask_names = sorted(spells_by_name({identity: spells[identity] for identity in in_mask}))
     if named or category_holds(all_mask_names, text):
@@ -757,7 +783,8 @@ def classify(class_file: dict, records: Records, spell_id: int, rank_id: int, ef
     if family == 'P1' or override:
         siblings = tuple(sibling for sibling in effects if sibling != effect)
         targets, reason = modifier_targets(records, rank_id, effect, text, class_file['level'],
-                                           override, siblings, token.text if token else None)
+                                           override, siblings, token.text if token else None,
+                                           class_code_chains(class_file))
     try:
         forced = effect_unmodelled(class_file, {spell_id, rank_id}, effect)
         if forced is not None:

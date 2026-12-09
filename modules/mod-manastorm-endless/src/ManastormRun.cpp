@@ -156,6 +156,7 @@ void ManastormRun::PrepareNextStage(
     ClearStageAffixState();
 
     _activeHeartGuids.clear();
+    ClearActiveAffixHelpers();
     _bossHeartThresholdMask = 0;
     ResetStageCombatScores();
 }

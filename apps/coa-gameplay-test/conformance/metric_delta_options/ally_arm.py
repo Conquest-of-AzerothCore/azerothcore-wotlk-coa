@@ -685,7 +685,8 @@ def ally_refusable_cast_steps(spec, ally: AllyArm, after: bool) -> list[dict]:
 
 
 def after_trigger_steps(spec, ally: AllyArm, after: bool) -> list[dict]:
-    return ((ally_strike_steps(spec, ally, after) if ally.ally_strikes else [])
+    from metric_delta_options.ally_interact import strikes_seated
+    return ((ally_strike_steps(spec, ally, after) if ally.ally_strikes and not strikes_seated(spec) else [])
             + (ally_attack_steps(spec, ally, after) if ally.ally_attacks else [])
             + ally_swing_steps(spec, ally, after)
             + ally_refusable_cast_steps(spec, ally, after))

@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "name": "Entering or leaving Mercenary mode updates one-way friends at once",
+  "contract": "When an online player enables Mercenary, a one-way friend receives one offline notice and then sees them offline; a mutual friend and a GM account receive no notice. Leaving Mercenary sends the one-way friend one online notice. Same-faction High-Risk alone changes nothing.",
+  "players": [
+    { "id": "viewer", "race": 1, "class": 1, "level": 20 },
+    { "id": "merc", "race": 1, "class": 1, "level": 20 },
+    { "id": "mutual", "race": 1, "class": 1, "level": 20 },
+    { "id": "gm", "race": 1, "class": 1, "level": 20, "security": 3 }
+  ],
+  "steps": [
+    { "action": "wait", "ms": 3000 },
+    { "action": "befriend", "actor": "viewer", "target": "merc" },
+    { "action": "befriend", "actor": "mutual", "target": "merc" },
+    { "action": "befriend", "actor": "merc", "target": "mutual" },
+    { "action": "befriend", "actor": "gm", "target": "merc" },
+    { "action": "set_aura", "actor": "merc", "spell": 1004019, "stacks": 1 },
+    { "action": "wait", "ms": 1000 },
+    { "action": "assert", "actor": "viewer", "metric": "friend_notices", "target": "merc", "notice": "offline", "equals": 0 },
+    { "action": "assert", "actor": "viewer", "metric": "friend_status", "target": "merc", "equals": 1 },
+    { "action": "set_aura", "actor": "merc", "spell": 9930874, "stacks": 1 },
+    { "action": "wait", "ms": 1000 },
+    { "action": "assert", "actor": "viewer", "metric": "friend_notices", "target": "merc", "notice": "offline", "equals": 1 },
+    { "action": "assert", "actor": "viewer", "metric": "friend_status", "target": "merc", "equals": 0 },
+    { "action": "assert", "actor": "mutual", "metric": "friend_notices", "target": "merc", "notice": "offline", "equals": 0 },
+    { "action": "assert", "actor": "gm", "metric": "friend_notices", "target": "merc", "notice": "offline", "equals": 0 },
+    { "action": "set_aura", "actor": "merc", "spell": 9930874, "stacks": 0 },
+    { "action": "wait", "ms": 1000 },
+    { "action": "assert", "actor": "viewer", "metric": "friend_notices", "target": "merc", "notice": "online", "equals": 1 },
+    { "action": "assert", "actor": "viewer", "metric": "friend_status", "target": "merc", "equals": 1 }
+  ]
+}

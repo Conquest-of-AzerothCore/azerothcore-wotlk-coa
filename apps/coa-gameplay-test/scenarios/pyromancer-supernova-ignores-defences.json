@@ -1,0 +1,438 @@
+{
+  "schema": 1,
+  "name": "Pyromancer Supernova's explosion ignores absorbs, resistances and immunities (lane F28)",
+  "contract": "Lane F28 (mentor M-2g-6, claim 325): Supernova 803546 reads \"After $t3 sec, you deal ${$803547m1+$803547ppl1+$spfi*3} Fire damage to nearby enemies, ignoring absorption effects, resistances, and immunities.\" Spell.dbc 803547 (sha 4e4ed9ba): SPELL_ATTR0_NO_IMMUNITIES and SPELL_ATTR2_NO_SCHOOL_IMMUNITIES, nothing for absorbs or resistances; live (mentor's parse, 29 hits) shows 0 partly resisted and 0 partly absorbed hits. The class contract now adds 803547 to the AscensionIgnoreAbsorbAndResistance list. One level 60 Pyromancer without spell penetration 823764 (crits off through Cruelty 705109 at -100, Heat, Ember and Flamecasting cleared) and three dummies 36 in front of the caster within the 15 yd radius: 'absorb' with Power Word: Shield 48066 set to absorb 100000, 'immune' with Divine Shield 642 (school immunity 127), 'resist' with Dragon Skin 681314 effect 1 (Fire resistance) at 20000. Controls first: a Flare Bolt 502018 on each dummy is absorbed, refused and partly resisted. Then one Supernova: after its 5 s channel the explosion lands on each dummy for (2213 + 1) x 0.8 (class aura) = 1771 at 0 spell power (band 1770..1772), with no absorbed and no resisted amount.",
+  "timeout_ms": 60000,
+  "players": [
+    {
+      "id": "caster",
+      "race": 1,
+      "class": 24,
+      "level": 60,
+      "spell_hit_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "absorb",
+      "owner": "caster",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "stationary": true,
+      "min_level_armor": true,
+      "dx": 4,
+      "dy": 0
+    },
+    {
+      "id": "immune",
+      "owner": "caster",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "stationary": true,
+      "min_level_armor": true,
+      "dx": 5,
+      "dy": 2
+    },
+    {
+      "id": "resist",
+      "owner": "caster",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "stationary": true,
+      "min_level_armor": true,
+      "dx": 5,
+      "dy": -2
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let spawn AI and level scaling settle",
+      "ms": 5000
+    },
+    {
+      "action": "learn",
+      "actor": "caster",
+      "spell": 803546
+    },
+    {
+      "action": "learn",
+      "actor": "caster",
+      "spell": 502018
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 807533,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 823764,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "caster: Cruelty 705109 at -100 removes critical hits",
+      "actor": "caster",
+      "spell": 705109,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 705109,
+      "stacks": 1,
+      "effect": 0,
+      "amount": -100
+    },
+    {
+      "action": "set_aura",
+      "label": "absorb: Power Word: Shield on the dummy",
+      "actor": "caster",
+      "spell": 48066,
+      "stacks": 1,
+      "target": "absorb"
+    },
+    {
+      "action": "set_aura",
+      "label": "absorb: the shield absorbs 100000",
+      "actor": "caster",
+      "spell": 48066,
+      "stacks": 1,
+      "target": "absorb",
+      "amount": 100000
+    },
+    {
+      "action": "set_aura",
+      "label": "resist: Dragon Skin on the dummy",
+      "actor": "caster",
+      "spell": 681314,
+      "stacks": 1,
+      "target": "resist"
+    },
+    {
+      "action": "set_aura",
+      "label": "resist: 20000 Fire resistance on the dummy (681314 effect 1)",
+      "actor": "caster",
+      "spell": 681314,
+      "stacks": 1,
+      "target": "resist",
+      "effect": 1,
+      "amount": 20000
+    },
+    {
+      "action": "assert",
+      "label": "resist: the dummy resists Fire at the 75% cap",
+      "actor": "caster",
+      "metric": "spell_resist_chance",
+      "school": 2,
+      "target": "resist",
+      "min": 74.5,
+      "max": 75.5
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "cast",
+      "label": "CONTROL absorb: Flare Bolt",
+      "actor": "caster",
+      "spell": 502018,
+      "target": "absorb"
+    },
+    {
+      "action": "assert",
+      "label": "caster: the cast of 502018 succeeded",
+      "actor": "caster",
+      "metric": "cast_failure",
+      "spell": 502018,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "wait",
+      "label": "Let the 1.5 s Flare Bolt cast and its missile land",
+      "ms": 5000
+    },
+    {
+      "action": "set_aura",
+      "label": "immune: Divine Shield on the dummy",
+      "actor": "caster",
+      "spell": 642,
+      "stacks": 1,
+      "target": "immune"
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "cast",
+      "label": "CONTROL immune: Flare Bolt",
+      "actor": "caster",
+      "spell": 502018,
+      "target": "immune"
+    },
+    {
+      "action": "assert",
+      "label": "caster: the cast of 502018 succeeded",
+      "actor": "caster",
+      "metric": "cast_failure",
+      "spell": 502018,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "wait",
+      "label": "Let the 1.5 s Flare Bolt cast and its missile land",
+      "ms": 5000
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "cast",
+      "label": "CONTROL resist: Flare Bolt",
+      "actor": "caster",
+      "spell": 502018,
+      "target": "resist"
+    },
+    {
+      "action": "assert",
+      "label": "caster: the cast of 502018 succeeded",
+      "actor": "caster",
+      "metric": "cast_failure",
+      "spell": 502018,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "wait",
+      "label": "Let the 1.5 s Flare Bolt cast and its missile land",
+      "ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL absorb: the shield absorbs the Flare Bolt",
+      "actor": "caster",
+      "metric": "spell_absorb_total",
+      "spell": 502018,
+      "target": "absorb",
+      "min": 1,
+      "max": 100000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL immune: the dummy is immune to the Flare Bolt",
+      "actor": "immune",
+      "metric": "spell_immune",
+      "spell": 502018,
+      "target": "caster",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL immune: Divine Shield refuses the Flare Bolt",
+      "actor": "caster",
+      "metric": "spell_damage_total",
+      "spell": 502018,
+      "target": "immune",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL resist: the Flare Bolt lands under its unresisted minimum 452",
+      "actor": "caster",
+      "metric": "spell_damage_total",
+      "spell": 502018,
+      "target": "resist",
+      "min": 1,
+      "max": 451
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL resist: the Flare Bolt carries a resisted amount",
+      "actor": "caster",
+      "metric": "spell_resist_total",
+      "spell": 502018,
+      "target": "resist",
+      "min": 1,
+      "max": 1000000
+    },
+    {
+      "action": "set_aura",
+      "label": "immune: Divine Shield renewed for the channel",
+      "actor": "caster",
+      "spell": 642,
+      "stacks": 1,
+      "target": "immune"
+    },
+    {
+      "action": "cast_no_target",
+      "label": "caster: Supernova",
+      "actor": "caster",
+      "spell": 803546
+    },
+    {
+      "action": "assert",
+      "label": "caster: the cast of 803546 succeeded",
+      "actor": "caster",
+      "metric": "cast_failure",
+      "spell": 803546,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the caster channels Supernova",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803546,
+      "equals": 1,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP immune: Divine Shield is still up for the explosion",
+      "actor": "immune",
+      "metric": "aura",
+      "spell": 642,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "immune: the dummy is not immune to the explosion",
+      "actor": "immune",
+      "metric": "spell_immune",
+      "spell": 803547,
+      "target": "caster",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "absorb: one Supernova explosion",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 803547,
+      "target": "absorb",
+      "equals": 1,
+      "within_ms": 6500
+    },
+    {
+      "action": "assert",
+      "label": "immune: one Supernova explosion",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 803547,
+      "target": "immune",
+      "equals": 1,
+      "within_ms": 6500
+    },
+    {
+      "action": "assert",
+      "label": "resist: one Supernova explosion",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 803547,
+      "target": "resist",
+      "equals": 1,
+      "within_ms": 6500
+    },
+    {
+      "action": "wait",
+      "label": "Let the explosion logs settle",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING absorb: the explosion lands through the absorb for 1771",
+      "actor": "caster",
+      "metric": "spell_damage_total",
+      "spell": 803547,
+      "target": "absorb",
+      "min": 1770,
+      "max": 1772
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING immune: the explosion lands through the immunity for 1771",
+      "actor": "caster",
+      "metric": "spell_damage_total",
+      "spell": 803547,
+      "target": "immune",
+      "min": 1770,
+      "max": 1772
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING resist: the explosion lands through 20000 Fire resistance for 1771",
+      "actor": "caster",
+      "metric": "spell_damage_total",
+      "spell": 803547,
+      "target": "resist",
+      "min": 1770,
+      "max": 1772
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING absorb: nothing absorbed",
+      "actor": "caster",
+      "metric": "spell_absorb_total",
+      "spell": 803547,
+      "target": "absorb",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING resist: nothing resisted",
+      "actor": "caster",
+      "metric": "spell_resist_total",
+      "spell": 803547,
+      "target": "resist",
+      "equals": 0
+    }
+  ]
+}

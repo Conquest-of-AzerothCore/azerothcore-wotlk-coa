@@ -12,7 +12,8 @@
     "spell_proc row. No script or SQL names 801096, 802647, 803258, 803282 or 804316, so casting grants no stacks,",
     "adds no Arcane damage and grants no Harnessed Leylines. Expected: three enemies within 20 yd and one beyond it",
     "give three stacks; the caster's melee damage then adds 30% of each hit as 803282 on the struck target, and",
-    "damage dealt grants Harnessed Leylines."
+    "damage dealt grants Harnessed Leylines.",
+    "Spell penetration 823764 removes the monster resistance roll."
   ],
   "timeout_ms": 90000,
   "location": {"map": 0, "x": -8949.95, "y": -132.493, "z": 83.5312, "o": 0},
@@ -28,6 +29,8 @@
   ],
   "steps": [
     {"action": "wait", "label": "Let spawn AI settle", "ms": 3000},
+    {"action": "set_aura", "label": "SETUP: spell penetration 823764 removes the monster resistance roll",
+      "actor": "rm", "spell": 823764, "stacks": 1},
     {"action": "learn", "actor": "rm", "spell": 197},
     {"action": "add_item", "actor": "rm", "item": 12784},
     {"action": "equip", "actor": "rm", "item": 12784, "slot": 15},

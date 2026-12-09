@@ -1,0 +1,112 @@
+{
+  "schema": 1,
+  "name": "Worldforged Highlands Vest lies in the Warmden cave, not on the slope above it (#14004)",
+  "contract": "#14004 reported the Highlands Vest pickup (gameobject entry 515517 Highlands Chest, guid 6941832) in Thousand Needles out of place. 2026_09_23_05 put it at a rounded map marker on the ADT terrain (23.429), the mountain slope above the Warmden cave, 18.7 yd from the realm's own object. rev_20261207_14004 restores first-pass realm-dump row 6900468 (-5183.52, -2797.56, -7.253) on the cave floor. Expected: the chest stands there over the cave floor with the cave roof far above it, and opens with loot.",
+  "timeout_ms": 60000,
+  "location": {
+    "map": 1,
+    "x": -5185.0,
+    "y": -2798.5,
+    "z": -8.0,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 2,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the pickup is in the area",
+      "actor": "p",
+      "metric": "nearby_gameobject_count",
+      "entry": 515517,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the chest stands at its first-pass realm spot in the cave instead of 35.9 yd away on the slope",
+      "actor": "p",
+      "metric": "spawn_distance",
+      "x": -5183.52,
+      "y": -2797.56,
+      "z": -7.253,
+      "max": 0.3,
+      "guid": 6941832,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "assert",
+      "label": "it stands just above the cave floor",
+      "actor": "p",
+      "metric": "spawn_ground_gap",
+      "min": 0.2,
+      "max": 0.9,
+      "guid": 6941832,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "assert",
+      "label": "the cave roof is far above it",
+      "actor": "p",
+      "metric": "spawn_headroom",
+      "min": 5,
+      "guid": 6941832,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "assert",
+      "label": "it is not under water",
+      "actor": "p",
+      "metric": "spawn_submerged",
+      "equals": 0,
+      "guid": 6941832,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 642,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "p",
+      "spell": 3365,
+      "target_gameobject": 515517
+    },
+    {
+      "action": "wait",
+      "ms": 5500
+    },
+    {
+      "action": "assert",
+      "label": "the pickup is within reach and opens",
+      "actor": "p",
+      "metric": "cast_failure",
+      "spell": 3365,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "its loot is shown",
+      "actor": "p",
+      "metric": "loot_count",
+      "min": 1,
+      "within_ms": 3000
+    }
+  ]
+}

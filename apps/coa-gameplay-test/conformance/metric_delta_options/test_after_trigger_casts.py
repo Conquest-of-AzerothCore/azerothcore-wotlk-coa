@@ -3,7 +3,7 @@ import unittest
 
 from behaviours import behaviour_scenario
 import metric_delta_options.after_trigger_casts as option
-from profile import DBC_DIR, load_fixture_class_file
+from profile import DBC_DIR, load_class_file, load_fixture_class_file
 import run
 
 BEAM = 501117
@@ -72,6 +72,35 @@ class AfterTriggerCastsTests(unittest.TestCase):
         self.assertNotIn({'action': 'reset_cooldown', 'actor': 'caster', 'spell': 801661}, steps[index - 3:index])
         with self.assertRaises(ValueError):
             behaviour_scenario(load_fixture_class_file(23), channel_entry(after_trigger_casts=raw))
+
+    def test_a_cast_at_a_further_ally_needs_that_ally_in_the_ally_arm(self):
+        raw = [{'spell': 801661, 'delay_ms': 1700, 'target': 'ally3', 'reset_cooldown': False}]
+        scenario, _ = behaviour_scenario(load_fixture_class_file(23),
+                                         channel_entry(after_trigger_casts=raw, ally_arm={'allies': 3}))
+        run.validate(scenario)
+        cast = next(step for step in scenario['steps'] if step['action'] == 'cast' and step['spell'] == 801661)
+        self.assertEqual(cast['target'], 'ally3')
+        for options in ({'ally_arm': {'allies': 2}}, {'grouped_ally': {}}, {}):
+            with self.subTest(options=options), self.assertRaises(ValueError):
+                behaviour_scenario(load_fixture_class_file(23), channel_entry(after_trigger_casts=raw, **options))
+
+    def test_a_cast_at_an_owned_creature_names_its_entry_and_no_target(self):
+        raw = [{'spell': 801661, 'delay_ms': 1700, 'target_owned_entry': 50037}]
+        scenario, _ = behaviour_scenario(load_fixture_class_file(23), channel_entry(after_trigger_casts=raw))
+        run.validate(scenario)
+        cast = next(step for step in scenario['steps'] if step['action'] == 'cast' and step['spell'] == 801661)
+        self.assertEqual(cast['target_owned_entry'], 50037)
+        self.assertNotIn('target', cast)
+        self.assertIn('801661 at its own creature 50037', scenario['contract'])
+
+    def test_an_owned_creature_target_is_refused_with_another_target_or_a_bad_entry(self):
+        for raw in ([{'spell': 801661, 'delay_ms': 0, 'target_owned_entry': 0}],
+                    [{'spell': 801661, 'delay_ms': 0, 'target_owned_entry': True}],
+                    [{'spell': 801661, 'delay_ms': 0, 'target_owned_entry': '50037'}],
+                    [{'spell': 801661, 'delay_ms': 0, 'target_owned_entry': 50037, 'target': 'caster'}],
+                    [{'spell': 801661, 'delay_ms': 0, 'target_owned_entry': 50037, 'destination_unit': 'caster'}]):
+            with self.subTest(raw=raw), self.assertRaises(ValueError):
+                option.parse(raw)
 
     def test_a_cast_in_both_phases_needs_a_cast_control_phase(self):
         entry = channel_entry(after_trigger_casts=[{'spell': 801661, 'delay_ms': 1700, 'in_before': True}])
@@ -211,6 +240,104 @@ class AfterTriggerCastMoveAndPowerTests(unittest.TestCase):
         powered = option.parse([moved_item(relocate_dx=None)])
         option.check(SimpleNamespace(**{**vars(spec), 'quote': 'while behind your target'}), powered)
 
+
+TINKER = 28
+ARCLIGHT_CORE = 704449
+DYNAMITE = 572888
+MISSILE_SWARM = 807386
+SCRAPMAW = 50048
+
+
+def pet_window_entry(casts: list[dict], **pet_changes) -> dict:
+    return {'spell': ARCLIGHT_CORE, 'kind': 'metric_delta', 'name': 'Arclight Core (pet consumes the mark)',
+            'label_suffix': 'mark_consumed', 'quote': 'The next damaging ability used on this target by your pet',
+            'trigger_spell': DYNAMITE, 'target': 'dummy', 'dummy_distance': 20, 'measure_actor': 'caster',
+            'cast_in_before': False, 'after_trigger_casts': casts, 'metric': 'spell_damage_count',
+            'fields': {'spell': 524903, 'pet': True}, 'before_expected': 0, 'expected': 1, 'tolerance': 0,
+            'wait_ms': 500, 'expire_ms': 500,
+            'summoned_pet': {'spell': 500242, 'entry': SCRAPMAW, 'pet_stance': 2, 'pet_attack_ms': 8000,
+                             'pet_attack_in_before': False, **pet_changes}}
+
+
+@unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')
+class AfterTriggerPetCastTests(unittest.TestCase):
+    def test_a_pet_cast_in_the_pet_window_follows_the_engage_and_keeps_the_window_length(self):
+        casts = [{'spell': MISSILE_SWARM, 'delay_ms': 3000, 'target': 'dummy', 'pet': True, 'in_pet_window': True}]
+        scenario, _ = behaviour_scenario(load_class_file(TINKER), pet_window_entry(casts))
+        run.validate(scenario)
+        steps = scenario['steps']
+        engage = next(index for index, step in enumerate(steps) if step['action'] == 'attack' and step.get('pet'))
+        self.assertGreater(engage, next(index for index, step in enumerate(steps)
+                                        if step['action'] == 'cast' and step['spell'] == DYNAMITE))
+        self.assertEqual(steps[engage + 2:engage + 5], [
+            {'action': 'wait', 'label': f'before the cast of {MISSILE_SWARM}', 'ms': 3000},
+            {'action': 'cast_charm', 'label': f'after the trigger, cast {MISSILE_SWARM}', 'actor': 'caster',
+             'spell': MISSILE_SWARM, 'pet': True, 'target': 'dummy'},
+            {'action': 'wait', 'label': 'summoned pet attacks target', 'ms': 5000}])
+        self.assertFalse(any(step['action'] == 'reset_cooldown' and step.get('spell') == MISSILE_SWARM
+                             for step in steps))
+        self.assertIn('cast by the pet', scenario['contract'])
+        self.assertIn('inside the pet attack window', scenario['contract'])
+
+    def test_a_caster_cast_in_the_pet_window_keeps_its_cooldown_reset(self):
+        casts = [{'spell': DYNAMITE, 'delay_ms': 1000, 'target': 'dummy', 'in_pet_window': True}]
+        scenario, _ = behaviour_scenario(load_class_file(TINKER), pet_window_entry(casts))
+        steps = scenario['steps']
+        engage = next(index for index, step in enumerate(steps) if step['action'] == 'attack' and step.get('pet'))
+        window = steps[engage + 2:]
+        self.assertEqual(window[0], {'action': 'wait', 'label': f'before the cast of {DYNAMITE}', 'ms': 1000})
+        self.assertIn({'action': 'reset_cooldown', 'actor': 'caster', 'spell': DYNAMITE}, window[:4])
+        self.assertEqual(sum(step['ms'] for step in window[:8] if step['action'] == 'wait'
+                             and step.get('label') in (f'before the cast of {DYNAMITE}',
+                                                       'summoned pet attacks target')), 8000)
+
+    def test_without_pet_keys_the_steps_and_contract_are_unchanged(self):
+        plain = [{'spell': 801661, 'delay_ms': 1700}]
+        flagged = [{'spell': 801661, 'delay_ms': 1700, 'pet': False, 'in_pet_window': False}]
+        first, _ = behaviour_scenario(load_fixture_class_file(23), channel_entry(after_trigger_casts=plain))
+        second, _ = behaviour_scenario(load_fixture_class_file(23), channel_entry(after_trigger_casts=flagged))
+        self.assertEqual(first, second)
+
+    def test_refused_pet_casts_and_windows(self):
+        cast = {'spell': MISSILE_SWARM, 'delay_ms': 3000, 'target': 'dummy', 'pet': True, 'in_pet_window': True}
+        for raw, changes in (([{**cast, 'target': 'caster'}], {}), ([{**cast, 'reset_cooldown': False}], {}),
+                             ([{**cast, 'pet': 1}], {}), ([{**cast, 'delay_ms': 8000}], {}),
+                             ([{**cast, 'in_before': True}], {}), ([{**cast, 'relocate_dx': 5.0}], {})):
+            with self.subTest(raw=raw), self.assertRaises(ValueError):
+                behaviour_scenario(load_class_file(TINKER), pet_window_entry(raw, **changes))
+        no_pet = {key: value for key, value in pet_window_entry([cast]).items() if key != 'summoned_pet'}
+        with self.assertRaises(ValueError):
+            behaviour_scenario(load_class_file(TINKER), no_pet)
+
+
+
+class AfterTriggerCharmCastTests(unittest.TestCase):
+    def test_a_charm_cast_parses_only_with_its_spell_delay_and_phase(self):
+        [cast] = option.parse([{'spell': 802176, 'delay_ms': 3500, 'charm': True}])
+        self.assertTrue(cast.charm)
+        self.assertFalse(cast.reset_cooldown)
+        for extra in ({'target': 'dummy'}, {'pet': True}, {'reset_cooldown': True}, {'relocate_dx': 1.0},
+                      {'charm': 1}):
+            with self.subTest(extra=extra), self.assertRaises(ValueError):
+                option.parse([{'spell': 802176, 'delay_ms': 3500, 'charm': True, **extra}])
+
+    def test_a_charm_cast_is_a_cast_charm_step_at_the_charmed_unit(self):
+        [cast] = option.parse([{'spell': 802176, 'delay_ms': 3500, 'charm': True}])
+        steps = option.after_trigger_steps(SimpleNamespace(), (cast,), True)
+        self.assertEqual(steps, [{'action': 'wait', 'label': 'before the cast of 802176', 'ms': 3500},
+                                 {'action': 'cast_charm', 'label': option.cast_label(cast), 'actor': 'caster',
+                                  'spell': 802176}])
+        self.assertEqual(option.after_trigger_steps(SimpleNamespace(), (cast,), False), [])
+
+    @unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')
+    def test_the_destructo_bot_entry_explodes_through_the_charmed_unit(self):
+        entry = next(entry for entry in load_class_file(28)['behaviours']
+                     if entry['spell'] == 804673 and entry.get('variant') == 'bot_disorient')
+        scenario, _ = behaviour_scenario(load_class_file(28), entry)
+        run.validate(scenario)
+        charmed = [step for step in scenario['steps'] if step['action'] == 'cast_charm']
+        self.assertEqual([(step['spell'], 'target' in step) for step in charmed], [(802176, False)])
+        self.assertIn('cast by the unit the caster controls', scenario['contract'])
 
 if __name__ == '__main__':
     unittest.main()
