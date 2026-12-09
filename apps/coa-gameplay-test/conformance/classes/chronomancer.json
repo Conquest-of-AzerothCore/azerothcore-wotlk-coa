@@ -4577,7 +4577,7 @@
       },
       "before_expected": 666,
       "expected": 900,
-      "after_at_least": 1,
+      "after_at_least": 566,
       "after_at_most": 950,
       "tolerance": 100,
       "wait_ms": 6600,
@@ -4605,7 +4605,7 @@
         ]
       ],
       "void_on_cast_failure": true,
-      "observe_source": "Spell.dbc 572578 EffectAmplitude 1000 ms. Since ADR 0019 (owner answer Q-ch-8 = A) Timerend always benefits from haste: with QA Test +100 Haste Rating 10033 at 5 stacks on the caster in both phases (cast speed 0.666667) the first phase reads int(1000 x 0.666667) = 666 ms; Gift of the Timeways 503903 (SPELL_AURA_PERIODIC_HASTE, mask Timerend 0x01000000, set in the second phase only; the real grant is the gift_grant entry) hastes the same period once, not twice: at most 950 ms (G-19 band) in the second phase. Shortest gap between two damage events of 572578 on the dummy."
+      "observe_source": "Spell.dbc 572578 EffectAmplitude 1000 ms. Since ADR 0019 (owner answer Q-ch-8 = A) Timerend always benefits from haste: with QA Test +100 Haste Rating 10033 at 5 stacks on the caster in both phases (cast speed 0.666667) the first phase reads int(1000 x 0.666667) = 666 ms; Gift of the Timeways 503903 (SPELL_AURA_PERIODIC_HASTE, mask Timerend 0x01000000, set in the second phase only; the real grant is the gift_grant entry) hastes the same period once, not twice: at most 950 ms (G-19 band) and at least 566 ms (666 less the 100 ms tolerance, so a second haste on top of the cast speed, about 444 ms, fails) in the second phase. Shortest gap between two damage events of 572578 on the dummy."
     },
     {
       "spell": 704487,
@@ -4623,9 +4623,9 @@
         "target": "dummy"
       },
       "before_expected": 250,
-      "expected": 225,
-      "after_at_least": 1,
-      "after_at_most": 237,
+      "expected": 166,
+      "after_at_least": 126,
+      "after_at_most": 200,
       "tolerance": 40,
       "wait_ms": 4500,
       "expire_ms": 500,
@@ -4652,7 +4652,7 @@
         ]
       ],
       "void_on_cast_failure": true,
-      "observe_source": "Spell.dbc 574345 EffectAmplitude 250 ms; Gift of the Timeways aura 503903 (mask Unmake 0x02000000) shortens the period by the caster's cast speed. QA Test +100 Haste Rating 10033 at 5 stacks on the caster in both phases; 503903 set in the second phase only. The shortest gap between two damage events of 574345 on the dummy: 250 ms without 503903, at most 237 ms (5 % band) with it."
+      "observe_source": "Spell.dbc 574345 EffectAmplitude 250 ms; Gift of the Timeways aura 503903 (mask Unmake 0x02000000) shortens the period by the caster's cast speed. QA Test +100 Haste Rating 10033 at 5 stacks on the caster in both phases; 503903 set in the second phase only. The shortest gap between two damage events of 574345 on the dummy: 250 ms without 503903 (before band 210 to 290 ms); with it int(250 x 0.666667) = 166 ms, read between 126 and 200 ms, so the two windows are disjoint and a broken 503903 effect (the before reading again) fails."
     },
     {
       "spell": 560528,
@@ -9334,7 +9334,7 @@
     },
     {
       "spell": 680845,
-      "name": "Timekeeper (a fourth hit is reduced)",
+      "name": "Timekeeper (a fourth and a fifth hit are reduced)",
       "kind": "metric_delta",
       "variant": "tk_charges",
       "label_suffix": "tk_charges",
@@ -9348,22 +9348,22 @@
         "caster": "striker",
         "target": "caster"
       },
-      "before_expected": 2000,
-      "expected": 3600,
+      "before_expected": 4950,
+      "expected": 8800,
       "tolerance": 0.02,
       "wait_ms": 500,
       "expire_ms": 2000,
       "void_on_cast_failure": true,
-      "observe_source": "Timeguard 804441 (RecoveryTime 120000 ms, DurationIndex 4 = 120000 ms, ProcCharges 3): Effect[2] aura 4 BasePoints 49 + 1 = 50 % less damage on the next 3 qualifying direct hits (the tooltip's s3). Cast at the caster, then Light of the Naaru 41394 (1100 Holy direct damage) strikes the caster set to the stated health. Timeguard cast in both phases, four strikes of 1100 on a caster of 5000 maximum health in each: before the talent three halved hits and one full (2750), after it four halved hits (2200), so the running total is 4950 against a first read of 2750: ratio 1.8.",
+      "observe_source": "Timeguard 804441 (RecoveryTime 120000 ms, DurationIndex 4 = 120000 ms, ProcCharges 3): Effect[2] aura 4 BasePoints 49 + 1 = 50 % less damage on the next 3 qualifying direct hits (the tooltip's s3). Cast at the caster, then Light of the Naaru 41394 (1100 Holy direct damage) strikes the caster set to the stated health. $s1 = 2 charges on top of the three of Timeguard, so five halved hits. Timeguard cast in both phases, six strikes of 1100 on a caster held at 5400 of 5400 health in each (1100 is 20.4 % of 5400, above the 20 % the tooltip names, so every strike qualifies and the caster survives the 4950 of the first phase): before the talent three halved hits and three full (3 x 550 + 3 x 1100 = 4950), after it five halved hits and one full (5 x 550 + 1100 = 3850), so the running total is 8800 against a first read of 4950: ratio 1.7778. One charge fewer or more reads 1.889 or 1.667, outside the 0.02 band, so the reading bounds the count from both sides.",
       "strike": {
         "spell": 41394,
-        "health": 5000,
-        "max_health": 5000,
-        "count": 4,
+        "health": 5400,
+        "max_health": 5400,
+        "count": 6,
         "wait_ms": 1200,
         "after_trigger_ms": 500
       },
-      "expected_ratio": 1.8,
+      "expected_ratio": 1.777778,
       "gate_spell": 680845
     },
     {
@@ -11820,6 +11820,82 @@
       "observe_source": "Spell.dbc 807571 Effect[0] aura 23 (periodic trigger spell, Amplitude 1000) -> 807989 -> 801292, DurationIndex 27 (3000 ms); spell_ascension_time_loop_shard casts the owned Chromatic Shard rank as a triggered spell at the target. Time Loop 807571 is cast at the dummy in the second phase only: its three ticks (1 s, 2 s, 3 s) cast the shard on the dummy, 2 to 4 hits in 4000 ms (the tick at 3000 ms may fall on the expiry); none in the first phase. A first attempt with the Time Loop aura set on the caster before a manual shard cast was refused (SPELL_FAILED_DONT_REPORT, SPELL_FAILED_SPELL_IN_PROGRESS)."
     },
     {
+      "spell": 807569,
+      "name": "Pure Chaos: the shortest gap between the Time Loop's Chromatic Shards is 1 sec",
+      "kind": "metric_delta",
+      "variant": "loop_interval_min",
+      "label_suffix": "loop_interval_min",
+      "quote": "While active, you cast Chromatic Shard free of cost, repeating every $807571t1 sec.",
+      "trigger_spell": 807571,
+      "learn": [
+        801292,
+        567544
+      ],
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1376,
+      "metric": "event_interval_min_ms",
+      "fields": {
+        "spell": 567544,
+        "stream": "spell_damage",
+        "target": "dummy",
+        "since_spell": 807571
+      },
+      "before_expected": 1000,
+      "expected": 1000,
+      "tolerance": 100,
+      "wait_ms": 4000,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 807571 Effect[0] aura 23 (periodic trigger spell) EffectAmplitude 1000 ms ($807571t1 = 1 sec), DurationIndex 27 (3000 ms) -> 807989 -> 801292; the shards are cast at the dummy at 1 s, 2 s and 3 s. Time Loop 807571 is cast at the dummy in both phases and the gaps between the Chromatic Shard 567544 damage events on the dummy since that cast are read (min gap, G-19 band 100 ms): 1000 ms, so three shards in one burst (a gap near 0) or a repeat slower or faster than the text's 1 sec alert."
+    },
+    {
+      "spell": 807569,
+      "name": "Pure Chaos: the longest gap between the Time Loop's Chromatic Shards is 1 sec",
+      "kind": "metric_delta",
+      "variant": "loop_interval_max",
+      "label_suffix": "loop_interval_max",
+      "quote": "While active, you cast Chromatic Shard free of cost, repeating every $807571t1 sec.",
+      "trigger_spell": 807571,
+      "learn": [
+        801292,
+        567544
+      ],
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1376,
+      "metric": "event_interval_max_ms",
+      "fields": {
+        "spell": 567544,
+        "stream": "spell_damage",
+        "target": "dummy",
+        "since_spell": 807571
+      },
+      "before_expected": 1000,
+      "expected": 1000,
+      "tolerance": 100,
+      "wait_ms": 4000,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 807571 Effect[0] aura 23 (periodic trigger spell) EffectAmplitude 1000 ms ($807571t1 = 1 sec), DurationIndex 27 (3000 ms) -> 807989 -> 801292; the shards are cast at the dummy at 1 s, 2 s and 3 s. Time Loop 807571 is cast at the dummy in both phases and the gaps between the Chromatic Shard 567544 damage events on the dummy since that cast are read (max gap, G-19 band 100 ms): 1000 ms, so three shards in one burst (a gap near 0) or a repeat slower or faster than the text's 1 sec alert."
+    },
+    {
       "spell": 503831,
       "name": "Unearthed Power: three Chromatic Shard stacks raise its damage (+6 % per stack)",
       "kind": "hit_ratio",
@@ -13017,6 +13093,141 @@
         "done_factor": true
       },
       "expected_source": "560528 Effect[1] aura 108 SPELL_AURA_ADD_PCT_MODIFIER MiscValue 24 (SPELLMOD_BONUS_MULTIPLIER), BasePoints 19 + 1 = +20 ($s2) on class mask word 1 0x3000000 which Unmake carries (SpellFamilyFlags[1] 33554432): Unit::SpellDamageBonusDone applies the pct modifier to the coefficient (Unit.cpp:10104-10120), 0.12 x 1.2 = 0.144 per tick",
+      "observe_source": ""
+    },
+    {
+      "spell": 560528,
+      "name": "Timerend rank 1 spell power term per tick: 0.1 x level factor 0.0667",
+      "kind": "hit_ratio",
+      "variant": "timerend_slope_base",
+      "label_suffix": "timerend_slope_base",
+      "quote": "In addition, your Unmake and Timerend gain an additional $s2% bonus spell scaling.",
+      "observe_spell": 801291,
+      "cast_power": 1376,
+      "learn": [
+        801291
+      ],
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 20,
+      "expected": 0.0066666667,
+      "cast_wait_ms": 2500,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10030,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10030,
+            0,
+            1000
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10030,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10030,
+            0,
+            3000
+          ]
+        ]
+      },
+      "stat_slope": {
+        "stat": "spell_power",
+        "school": 2,
+        "coefficient": 0.0066666667,
+        "source": "Timerend rank 1 801291 (Spell.dbc EffectBonusMultiplier[0] 0.1, no spell_bonus_data row, SpellLevel 4, MaxLevel 12) takes its spell power term from Unit::SpellDamageBonusDone (Unit.cpp:10074-10116): per tick coeff x SP x factorMod, with factorMod = CalculateLevelPenalty (Unit.cpp:3725-3744). For a level 60 player with SpellLevel 4 below MaxLevel 12: LvlPenalty (20 - 4) x 3.75 = 60 %, LvlFactor (4 + 6) / 60 = 0.1667 (below 1), AddPct(0.1667, -60) = 0.0667 (the code, not a run). No Infinite Horizon learned: 0.1 x 0.0667 = 0.006667 per tick and point of spell power. The spell power read is that of unmake_slope_base (QA Test +1000 Spell Power 10030 at 1000 and 3000, school 2). Control of the rank-1 pair.",
+        "held": [
+          "attack_power"
+        ]
+      },
+      "expected_source": "Timerend rank 1 801291 (Spell.dbc EffectBonusMultiplier[0] 0.1, no spell_bonus_data row, SpellLevel 4, MaxLevel 12) takes its spell power term from Unit::SpellDamageBonusDone (Unit.cpp:10074-10116): per tick coeff x SP x factorMod, with factorMod = CalculateLevelPenalty (Unit.cpp:3725-3744). For a level 60 player with SpellLevel 4 below MaxLevel 12: LvlPenalty (20 - 4) x 3.75 = 60 %, LvlFactor (4 + 6) / 60 = 0.1667 (below 1), AddPct(0.1667, -60) = 0.0667 (the code, not a run). No Infinite Horizon learned: 0.1 x 0.0667 = 0.006667 per tick and point of spell power. The spell power read is that of unmake_slope_base (QA Test +1000 Spell Power 10030 at 1000 and 3000, school 2). Control of the rank-1 pair.",
+      "observe_source": ""
+    },
+    {
+      "spell": 560528,
+      "name": "Timerend rank 1 spell power term per tick: 0.12 x level factor 0.0667",
+      "kind": "hit_ratio",
+      "variant": "timerend_slope_horizon",
+      "label_suffix": "timerend_slope_horizon",
+      "quote": "In addition, your Unmake and Timerend gain an additional $s2% bonus spell scaling.",
+      "observe_spell": 801291,
+      "cast_power": 1376,
+      "learn": [
+        801291,
+        560528
+      ],
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 20,
+      "expected": 0.008,
+      "cast_wait_ms": 2500,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10030,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10030,
+            0,
+            1000
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10030,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10030,
+            0,
+            3000
+          ]
+        ]
+      },
+      "stat_slope": {
+        "stat": "spell_power",
+        "school": 2,
+        "coefficient": 0.008,
+        "source": "Timerend rank 1 801291 (Spell.dbc EffectBonusMultiplier[0] 0.1, no spell_bonus_data row, SpellLevel 4, MaxLevel 12) takes its spell power term from Unit::SpellDamageBonusDone (Unit.cpp:10074-10116): per tick coeff x SP x factorMod, with factorMod = CalculateLevelPenalty (Unit.cpp:3725-3744). For a level 60 player with SpellLevel 4 below MaxLevel 12: LvlPenalty (20 - 4) x 3.75 = 60 %, LvlFactor (4 + 6) / 60 = 0.1667 (below 1), AddPct(0.1667, -60) = 0.0667 (the code, not a run). 560528 Effect[1] aura 108 SPELLMOD_BONUS_MULTIPLIER, BasePoints 19 + 1 = +20 % ($s2) on class mask word 1 0x3000000, which Timerend 801291 carries (SpellFamilyFlags[1] 16777216): the coefficient is raised in percent before the level factor (Unit.cpp:10104-10110), 0.1 x 1.2 x 0.0667 = 0.008 per tick and point of spell power.",
+        "held": [
+          "attack_power"
+        ]
+      },
+      "expected_source": "Timerend rank 1 801291 (Spell.dbc EffectBonusMultiplier[0] 0.1, no spell_bonus_data row, SpellLevel 4, MaxLevel 12) takes its spell power term from Unit::SpellDamageBonusDone (Unit.cpp:10074-10116): per tick coeff x SP x factorMod, with factorMod = CalculateLevelPenalty (Unit.cpp:3725-3744). For a level 60 player with SpellLevel 4 below MaxLevel 12: LvlPenalty (20 - 4) x 3.75 = 60 %, LvlFactor (4 + 6) / 60 = 0.1667 (below 1), AddPct(0.1667, -60) = 0.0667 (the code, not a run). 560528 Effect[1] aura 108 SPELLMOD_BONUS_MULTIPLIER, BasePoints 19 + 1 = +20 % ($s2) on class mask word 1 0x3000000, which Timerend 801291 carries (SpellFamilyFlags[1] 16777216): the coefficient is raised in percent before the level factor (Unit.cpp:10104-10110), 0.1 x 1.2 x 0.0667 = 0.008 per tick and point of spell power.",
       "observe_source": ""
     },
     {
@@ -23287,6 +23498,51 @@
         ]
       ],
       "parts": 5
+    },
+    {
+      "spell": 707557,
+      "name": "Black Hole: Melt Reality ticks +15% against a slowed enemy",
+      "kind": "hit_ratio",
+      "variant": "bh_melt_hit",
+      "label_suffix": "bh_melt_hit",
+      "quote": "Increases the damage of Chromatic Shard, Melt Reality and Unmake by $s1% against slowed enemies.",
+      "expected": 1.15,
+      "cast_power": 1376,
+      "critical": false,
+      "trials": 24,
+      "void_on_cast_failure": true,
+      "expected_source": "Spell.dbc 707557 Effect[0] BasePoints 14 + 1 = 15 ($s1), mask word 1 33554944 = 0x2000100, which holds the family flag of Melt Reality 572835 (Effect[0] aura 3 periodic damage, EffectAmplitude 4000 ms, the same aura type as Unmake 574345 of bh_unmake_hit). Melt Reality 572835 (2500 ms cast, first tick at 4000 ms after it; cast_wait_ms 6900 holds one tick per trial as ct_melt); Slow 31589 on the dummy in both arms; treatment learns 707557: 1.15 on the real periodic hits.",
+      "observe_spell": 572835,
+      "learn": [
+        572835
+      ],
+      "cast_wait_ms": 6900,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "learn": [
+          707557
+        ]
+      },
+      "target_auras": [
+        [
+          31589,
+          1
+        ]
+      ],
+      "parts": 3
     },
     {
       "spell": 805844,
