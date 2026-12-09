@@ -98,9 +98,7 @@ void ApplyContracts(SpellInfo* info)
         mod(2, SPELL_AURA_ADD_PCT_MODIFIER, 100, SPELLMOD_COST, flag96(536870912, 0, 0));
     }
     if (id == 503583)
-    {
-        mod(1, SPELL_AURA_ADD_PCT_MODIFIER, -10, SPELLMOD_COST, flag96(0, 268435456, 0));
-    }
+        mod(2, SPELL_AURA_ADD_FLAT_MODIFIER, 0, SPELLMOD_COST, flag96(0, 268435456, 0));
     if (id == 802985)
     {
         dummy(0);

@@ -273,6 +273,9 @@ public:
 
     [[nodiscard]] uint32 GetInstanceId() const { return i_InstanceId; }
 
+    [[nodiscard]] bool IsCombatLoggingEnabled() const { return m_combatLoggingEnabled.load(std::memory_order_relaxed); }
+    void SetCombatLoggingEnabled(bool enabled) { m_combatLoggingEnabled.store(enabled, std::memory_order_relaxed); }
+
     // Generic opt-in ephemeral private-map metadata.
     //
     // Native map semantics remain unchanged: ordinary world maps still use
@@ -766,6 +769,7 @@ private:
 
     UpdatableObjectList _updatableObjectList;
     static inline std::atomic<uint32> _simulatedUpdatePhases{0};
+    std::atomic<bool> m_combatLoggingEnabled{false};
     PendingAddUpdatableObjectList _pendingAddUpdatableObjectList;
     IntervalTimer _updatableObjectListRecheckTimer;
     ZoneWideVisibleWorldObjectsMap _zoneWideVisibleWorldObjectsMap;

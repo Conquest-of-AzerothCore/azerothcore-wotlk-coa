@@ -1130,6 +1130,8 @@ namespace
         }
 
         run.state = timed ? STATE_TIMED : STATE_OVERTIME;
+        if (map->IsCombatLoggingEnabled())
+            sScriptMgr->OnCombatLogMythicPlusEnd(map, true, timed, run.elapsedMs, run.forces, run.dungeon.forcesTotal);
         // Out of time: no cache and no coins.
         uint32 caches = upgrade;
         uint32 const newLevel = timed ? std::min(run.level + upgrade, MaxKeystoneLevel())
@@ -1240,6 +1242,9 @@ namespace
             ? "Mythic+: a group member left, the keystone is depleted."
             : "Mythic+: the keystone's owner left, the keystone is depleted.";
         run.state = STATE_INACTIVE;
+        if (!countdown && map->IsCombatLoggingEnabled())
+            sScriptMgr->OnCombatLogMythicPlusEnd(map, false, false, run.elapsedMs, run.forces,
+                run.dungeon.forcesTotal);
         ClearRunSpawns(map);
         Deplete(run);
         LOG_INFO("module", "Mythic+: instance {} map {} +{} bricked after {} s: {}",
@@ -1518,6 +1523,9 @@ public:
                 return;
             }
             run->state = STATE_RUNNING;
+            if (map->IsCombatLoggingEnabled())
+                sScriptMgr->OnCombatLogMythicPlusStart(map, run->lfgId, run->level, run->affixes,
+                    run->dungeon.timeLimitMs, run->dungeon.forcesTotal);
             ForEachPlayer(map, [run](Player* p)
             {
                 p->SetControlled(false, UNIT_STATE_ROOT);

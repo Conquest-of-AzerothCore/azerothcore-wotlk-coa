@@ -365,6 +365,8 @@ SHIPPED_EXCLUSIVE = {'personal-bank-gold-refund-mail', 'personal-bank-gold-refun
                      'mythic-plus-start-window-and-preparation',
                      'mythic-plus-wing-rewards',
                      'coa-prestige-chromie-spawns', 'who-custom-classes',
+                     'ctf-akhen-city-ruins-flag-capture', 'warsong-gulch-flag-capture-unchanged',
+                     'random-battleground-still-starts',
                      'who-hides-bots', 'who-hides-high-risk-and-mercenary', 'who-lists-bots',
                      'wildcard-season-event',
                      'native-fixture-descendant-cleanup-producer', 'native-fixture-descendant-cleanup-consumer',

@@ -420,8 +420,14 @@ bool InstanceScript::SetBossState(uint32 id, EncounterState state)
                     if (minion && minion->isWorldBoss() && minion->IsAlive())
                         return false;
 
+            EncounterState const previousState = bossInfo->state;
             bossInfo->state = state;
             SaveToDB();
+
+            if (instance && instance->IsCombatLoggingEnabled()
+                && (state == IN_PROGRESS || state == DONE
+                    || (previousState == IN_PROGRESS && (state == FAIL || state == NOT_STARTED))))
+                sScriptMgr->OnCombatLogEncounterState(instance, id, 0, nullptr, uint8(state));
         }
 
         for (uint32 type = 0; type < MAX_DOOR_TYPES; ++type)
