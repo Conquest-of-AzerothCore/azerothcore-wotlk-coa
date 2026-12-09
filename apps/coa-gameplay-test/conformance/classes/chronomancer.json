@@ -32433,7 +32433,9 @@
           ]
         ]
       },
-      "observe_source": "804445 Effect[1] aura 319 MOD_HEALING_RECEIVED_PCT? +5 % per stack ($804445s2): 1 stack(s) on the caster before every observed self cast of Fabric of Time 572361 (805..834 x0.8, spread +-1.8 %, sd 1.0 %). 12 non-critical heals per arm: ratio se 0.42 %, 99.9 % half-width 1.4 points inside the 2-point band; the control (1.00) misses 1.05 by over 10 errors."
+      "observe_source": "804445 Effect[1] aura 319 MOD_HEALING_RECEIVED_PCT? +5 % per stack ($804445s2): 1 stack(s) on the caster before every observed self cast of Fabric of Time 572361 (805..834 x0.8, spread +-1.8 %, sd 1.0 %). 12 non-critical heals per arm: ratio se 0.42 %, 99.9 % half-width 1.4 points inside the 2-point band; the control (1.00) misses 1.05 by over 10 errors. Author change (prove b4): the planner entry named no metric, so the damage total was read (0 hits counted, unmeasured); the heal total of the caster's own Fabric of Time cast at itself is read (metric spell_heal_total, caster caster).",
+      "metric": "spell_heal_total",
+      "caster": "caster"
     },
     {
       "spell": 804444,
@@ -32460,7 +32462,9 @@
           ]
         ]
       },
-      "observe_source": "804445 Effect[1] aura 319 MOD_HEALING_RECEIVED_PCT? +5 % per stack ($804445s2): 3 stack(s) on the caster before every observed self cast of Fabric of Time 572361 (805..834 x0.8, spread +-1.8 %, sd 1.0 %). 12 non-critical heals per arm: ratio se 0.42 %, 99.9 % half-width 1.4 points inside the 2-point band; the control (1.00) misses 1.15 by over 10 errors."
+      "observe_source": "804445 Effect[1] aura 319 MOD_HEALING_RECEIVED_PCT? +5 % per stack ($804445s2): 3 stack(s) on the caster before every observed self cast of Fabric of Time 572361 (805..834 x0.8, spread +-1.8 %, sd 1.0 %). 12 non-critical heals per arm: ratio se 0.42 %, 99.9 % half-width 1.4 points inside the 2-point band; the control (1.00) misses 1.15 by over 10 errors. Author change (prove b4): the planner entry named no metric, so the damage total was read (0 hits counted, unmeasured); the heal total of the caster's own Fabric of Time cast at itself is read (metric spell_heal_total, caster caster).",
+      "metric": "spell_heal_total",
+      "caster": "caster"
     },
     {
       "spell": 804444,
@@ -32496,10 +32500,10 @@
       },
       "before_expected": 0,
       "expected": 1,
-      "wait_ms": 2700,
+      "wait_ms": 2400,
       "expire_ms": 500,
       "tolerance": 0,
-      "observe_source": "804445 DurationIndex 27 = 3000 ms ($804445d). crit_stack fixture, read 2700 ms after the strike instead of 200: 1 stack (with expires at 3500: 0, the end lies in (2700, 3500]).",
+      "observe_source": "804445 DurationIndex 27 = 3000 ms ($804445d). crit_stack fixture, read 2700 ms after the strike instead of 200: 1 stack (with expires at 3500: 0, the end lies in (2700, 3500]). Author change (prove b4): the read follows the strike block's own 300 ms wait, so wait_ms 2700 read the stack 3000 ms after the strike (gone: measured 0 in both runs); wait_ms 2400 reads it 2700 ms after the strike (strike wait 300 + 2400), as the entry states.",
       "void_on_cast_failure": true
     },
     {
@@ -32535,7 +32539,8 @@
       ],
       "caster_health_pct": 100,
       "caster_max_health": 100000,
-      "observe_source": "804462 Effect[2] -75 % of Time Out!'s -90 % ($s3): -22.5 %, an integer aura amount of -22 (truncated), so 0.775 by the text and 0.78 by the integer amount (the readback 804462 taken measured 780 for an expected 775); both lie inside the 2-point band around 0.775. Both arms learn 804462; the treatment casts Time Out! before every strike. Fixed strike: residual failure 0. Without 804462 working (0.10) or without Time Out (1.00) the ratio misses by far."
+      "observe_source": "804462 Effect[2] -75 % of Time Out!'s -90 % ($s3): -22.5 %, an integer aura amount of -22 (truncated), so 0.775 by the text and 0.78 by the integer amount (the readback 804462 taken measured 780 for an expected 775); both lie inside the 2-point band around 0.775. Both arms learn 804462; the treatment casts Time Out! before every strike. Fixed strike: residual failure 0. Without 804462 working (0.10) or without Time Out (1.00) the ratio misses by far. Author change (prove b4): with 804462 learned the Time Out! aura no longer breaks on damage, so the next trial's cast (1600 + 300 + 500 ms after the last) was refused while the first aura (6000 ms, DurationIndex 32) still ran: strikes read 857, 857, 1100, 857 (the third fell outside the aura). settle_ms 6000 lets the aura run out between trials.",
+      "settle_ms": 6000
     },
     {
       "spell": 804452,
