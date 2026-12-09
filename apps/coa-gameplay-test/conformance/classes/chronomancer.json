@@ -26154,7 +26154,7 @@
       "critical": true,
       "trials": 20,
       "void_on_cast_failure": true,
-      "expected_source": "Tooltip of 572378 ${($m2+0+$BH*0.85)*((100+$887010ppl3)/100)}: 0.85 x 0.8 = 0.68 per point of healing power; Timeblender 555737 makes every heal critical (Effect[0] +100 critical chance on mask word 2 256), a DmgClass 1 critical heal adds 50%: 0.68 x 1.5 = 1.02. Aura 10030 at 1000 and 3000, critical heals on a grouped ally at 50%; restore_charges (2 charges).",
+      "expected_source": "Tooltip of 572378 ${($m2+0+$BH*0.85)*((100+$887010ppl3)/100)}: 0.85 x 0.8 = 0.68 per point of healing power; Timeblender 555737 makes every heal critical (Effect[0] +100 critical chance on mask word 2 256), a DmgClass 1 critical heal adds 50%: 0.68 x 1.5 = 1.02. The server takes 0.85 from the spell_bonus_data row 572378 (rev_20261209_02, owner card Q-ch-17 = A, class ADR 0038): 572378 is no rank of the 806299 chain and is not in AscensionStockCoefficientData.h, so without the row Spell.dbc EffectBonusMultiplier[1] 1.61 applied (lot P2: 1.93 per point twice). Aura 10030 at 1000 and 3000, critical heals on a grouped ally at 50%; restore_charges (2 charges).",
       "observe_spell": 572378,
       "learn": [
         555737
@@ -26194,13 +26194,64 @@
         "stat": "spell_power",
         "school": 2,
         "coefficient": 1.02,
-        "source": "tooltip of 572378: 0.85 x 0.8 class tuning x 1.5 critical heal"
+        "source": "tooltip of 572378: 0.85 x 0.8 class tuning x 1.5 critical heal; spell_bonus_data row 572378 direct_bonus 0.85 (rev_20261209_02, class ADR 0038)"
       },
       "metric": "spell_heal_total",
       "caster": "caster",
       "target": "ally",
       "target_health_pct": 50,
       "ally_distance": 5
+    },
+    {
+      "spell": 572378,
+      "name": "Timeblender Fabric of Time heals 668 to 692 at 0 bonus healing",
+      "kind": "metric_delta",
+      "variant": "fab_amount",
+      "label_suffix": "fab_amount",
+      "quote": "Alter the fabric of time, healing an ally for ${($m2+0+$BH*0.85)*((100+$887010ppl3)/100)}.",
+      "trigger_spell": 572378,
+      "target": "ally",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 1376,
+      "learn": [
+        572378
+      ],
+      "ally_arm": {
+        "allies": 1,
+        "ally_health": [
+          10000,
+          30000
+        ]
+      },
+      "phase_auras": [
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 572378,
+        "target": "ally"
+      },
+      "before_expected": 0,
+      "expected": 680,
+      "after_at_least": 668,
+      "after_at_most": 692,
+      "wait_ms": 2000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "572378 Effect[1] SPELL_EFFECT_HEAL BasePoints 804 + DieSides 30 = 805..834, RealPointsPerLevel 10 from SpellLevel 57 (+30 at level 60, MaxLevel 64) = 835..864; x 0.8 (887010 Effect[2], -20 % healing at 60) = 668.0..691.2; instant (CastingTimeIndex 1); crits off (16255 -100); 0 bonus healing, so the $BH term (spell_bonus_data 572378 0.85, class ADR 0038) does not enter. Design PL-F row 74 (M-3-14)."
     },
     {
       "spell": 560397,
