@@ -512,6 +512,23 @@ class spell_ascension_time_loop_shard : public SpellScript
     }
 };
 
+class spell_ascension_arc_collision_extra_targets : public SpellScript
+{
+    PrepareSpellScript(spell_ascension_arc_collision_extra_targets);
+
+    void ExcludePrimary(std::list<WorldObject*>& targets)
+    {
+        if (Unit* primary = GetExplTargetUnit())
+            targets.remove(primary);
+    }
+
+    void Register() override
+    {
+        OnObjectAreaTargetSelect += SpellObjectAreaTargetSelectFn(
+            spell_ascension_arc_collision_extra_targets::ExcludePrimary, EFFECT_0, TARGET_UNIT_DEST_AREA_ENEMY);
+    }
+};
+
 class aura_ascension_infinite_keeper_vortex : public AuraScript
 {
     PrepareAuraScript(aura_ascension_infinite_keeper_vortex);
@@ -925,5 +942,6 @@ void AddSC_AscensionChronomancerSecondary()
     RegisterSpellScript(aura_ascension_temporal_anomaly);
     RegisterSpellScript(aura_ascension_aeon_rend);
     RegisterSpellScript(spell_ascension_time_loop_shard);
+    RegisterSpellScript(spell_ascension_arc_collision_extra_targets);
     RegisterSpellScript(aura_ascension_infinite_keeper_vortex);
 }
