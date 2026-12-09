@@ -165,9 +165,11 @@ class SourceSelectionTests(unittest.TestCase):
             self.assertIsNone(check_source.conformance_reruns([no_effect]))
 
     def test_unfinished_class_and_no_effect_files_print_nothing(self):
-        self.assertIsNone(check_source.conformance_reruns([
-            'src/server/coa/AscensionChronomancerTime.cpp', 'src/server/coa/AscensionAccountInfo.cpp',
-            'data/sql/updates/pending_db_world/x.sql']))
+        finished = [entry for entry in check_source.finished_classes() if entry['class_id'] != 22]
+        with patch.object(check_source, 'finished_classes', return_value=finished):
+            self.assertIsNone(check_source.conformance_reruns([
+                'src/server/coa/AscensionChronomancerTime.cpp', 'src/server/coa/AscensionAccountInfo.cpp',
+                'data/sql/updates/pending_db_world/x.sql']))
 
     def test_rerun_invocation_names_selected_classes(self):
         self.assertTrue(check_source.rerun_invocation([23, 19]).endswith(' --class 23 --class 19'))
