@@ -96,6 +96,11 @@ with and without Divine Spirit (lane RL).
   Both texts now end with `*((100+$887010ppl3)/100)`, like the Description of 520457.
 - The ToolTip of 520457 (the ally's buff, `${($520458m1+$BH*0.25)/20} of your maximum health`) is unchanged: it is
   outside card T6 and waits for an owner answer.
+- Lab check (slot 3, C-145 identity hold `diff=0` and all checked `Spell.dbc` records equal, level 60 Human
+  Chronomancer with aura `887010` and wand): `Discovery 704197` Description renders `99` and its buff `ToolTip` renders
+  `99` at 1 stack and `99` at 3 stacks at base stats (`SPIeff=135, RAP=25, spa=0`), rising to `120` at 3 stacks under
+  Divine Spirit `48073` (`SPIeff=218`); `Infinite Shield 520458` renders `152`; `520457` buff `ToolTip` still renders
+  `"10 of your maximum health"`.
 
 ## Consequences
 
