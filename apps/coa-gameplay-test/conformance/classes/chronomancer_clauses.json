@@ -3741,7 +3741,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "i14 pair (lanes T12 WP F43 T13, lots V1a V1b V1c V1d V1e on merged head)"
+    "source_prove": "i15 pair (lot V1f on merged head)"
   },
   {
     "spell": 802790,
@@ -4089,7 +4089,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "i14 pair (lanes T12 WP F43 T13, lots V1a V1b V1c V1d V1e on merged head)"
+    "source_prove": "i15 pair (lot V1f on merged head)"
   },
   {
     "spell": 804478,
@@ -4469,12 +4469,13 @@
       "806165 aura_duration_ms #0",
       "806165 behaviour_metric_delta focus_silence_blocked",
       "806165 behaviour_metric_delta focus_lasts",
-      "806165 behaviour_metric_delta focus_interrupt_blocked"
+      "806165 behaviour_metric_delta focus_interrupt_blocked",
+      "806165 behaviour_metric_delta focus_banish_blocked"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "i14 pair (lanes T12 WP F43 T13, lots V1a V1b V1c V1d V1e on merged head)"
+    "source_prove": "i15 pair (lot V1f on merged head)"
   },
   {
     "spell": 806167,
@@ -4711,12 +4712,10 @@
     "clause": "While Paradox Cannon is active, the chance to trigger this effect is increased by $806203s2%.",
     "labels": [
       "806216 effect_value 806203e1 #2",
-      "806216 behaviour_metric_delta wm_rate_paradox"
+      "806216 behaviour_metric_delta wm_rate_paradox",
+      "806216 behaviour_metric_delta wm_rate_paradox_cb"
     ],
-    "kind": "claim",
-    "evidence": "behaviour",
-    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "i11 pair (nine lots on merged head)"
+    "kind": "claim"
   },
   {
     "spell": 806290,
@@ -5337,12 +5336,10 @@
       "807569 behaviour_metric_delta loop_active_hits",
       "807569 behaviour_metric_delta loop_inactive",
       "807569 behaviour_metric_delta loop_rate",
-      "807569 spell_duration 807571 #1"
+      "807569 spell_duration 807571 #1",
+      "807569 behaviour_metric_delta loop_shard_allowed"
     ],
-    "kind": "claim",
-    "evidence": "behaviour",
-    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "n1fin2"
+    "kind": "claim"
   },
   {
     "spell": 807569,
