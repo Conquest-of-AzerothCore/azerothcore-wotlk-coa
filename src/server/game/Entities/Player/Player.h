@@ -1083,9 +1083,14 @@ struct PendingSpellCastRequest
     WorldPacket requestPacket;
     bool isItem = false;
     bool cancelInProgress = false;
+    uint8 castCount = 0;
+    uint32 clientSpellId = 0;
+    ObjectGuid itemGuid;
 
-    PendingSpellCastRequest(uint32 spellId, uint32 category, WorldPacket&& packet, bool item = false, bool cancel = false)
-        : spellId(spellId), category(category), requestPacket(std::move(packet)), isItem(item) , cancelInProgress(cancel) {}
+    PendingSpellCastRequest(uint32 spellId, uint32 category, WorldPacket&& packet, bool item = false, bool cancel = false,
+        uint8 castCount = 0, uint32 clientSpellId = 0, ObjectGuid itemGuid = ObjectGuid::Empty)
+        : spellId(spellId), category(category), requestPacket(std::move(packet)), isItem(item), cancelInProgress(cancel),
+          castCount(castCount), clientSpellId(clientSpellId ? clientSpellId : spellId), itemGuid(itemGuid) {}
 };
 
 class Player : public Unit, public GridObject<Player>
@@ -2861,6 +2866,8 @@ public:
     PendingSpellCastRequest const* GetCastRequest(uint32 category) const;
     bool CanExecutePendingSpellCastRequest(SpellInfo const* spellInfo);
     void ExecuteOrCancelSpellCastRequest(PendingSpellCastRequest* castRequest, bool isCancel = false);
+    void CancelSpellQueue();
+    void CancelSpellCastRequest(PendingSpellCastRequest const& request);
     bool CanRequestSpellCast(SpellInfo const* spellInfo);
 
 protected:

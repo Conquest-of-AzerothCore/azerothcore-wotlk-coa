@@ -1175,8 +1175,8 @@ void Player::setDeathState(DeathState s, bool /*despawn = false*/)
             return;
         }
 
-        // clear all pending spell cast requests when dying
-        SpellQueue.clear();
+        // cancel all pending spell cast requests when dying
+        CancelSpellQueue();
 
         // drunken state is cleared on death
         SetDrunkValue(0);
@@ -1690,6 +1690,8 @@ bool Player::TeleportTo(uint32 mapid, float x, float y, float z, float orientati
             if (!(options & TELE_TO_SPELL))
                 if (IsNonMeleeSpellCast(true))
                     InterruptNonMeleeSpells(true);
+
+            CancelSpellQueue();
 
             //remove auras before removing from map...
             RemoveAurasWithInterruptFlags(AURA_INTERRUPT_FLAG_CHANGE_MAP | AURA_INTERRUPT_FLAG_MOVE | AURA_INTERRUPT_FLAG_TURNING);
