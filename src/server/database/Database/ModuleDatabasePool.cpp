@@ -479,13 +479,19 @@ bool ModuleDatabasePool::TryDirectCommitTransaction(std::shared_ptr<TransactionB
     if (errorCode == ER_LOCK_DEADLOCK)
     {
         uint8 constexpr loopBreaker = 5;
+        // Retry only while the transaction deadlocks: another error (such as a connection lost during COMMIT)
+        // must not run it again.
         for (uint8 i = 0; i < loopBreaker; ++i)
         {
-            if (!conn->ExecuteTransaction(transaction))
+            int const retryError = conn->ExecuteTransaction(transaction);
+            if (!retryError)
             {
                 committed = true;
                 break;
             }
+
+            if (retryError != ER_LOCK_DEADLOCK)
+                break;
         }
     }
 
