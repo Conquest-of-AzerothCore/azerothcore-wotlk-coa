@@ -182,7 +182,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "i11 pair (nine lots on merged head)"
+    "source_prove": "i11 pair (nine lots on merged head) + ft pair (value labels ok x2)"
   },
   {
     "spell": 500116,
@@ -194,7 +194,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "i11 pair (nine lots on merged head)"
+    "source_prove": "i11 pair (nine lots on merged head) + ft pair (value labels ok x2)"
   },
   {
     "spell": 500116,
@@ -212,7 +212,7 @@
   },
   {
     "spell": 500116,
-    "clause": "your next Wand of Time or Artificer's Wand causes an additional ${$806201m1+$spa*0.212+$spi*0.25+$RAP*0.1} Arcane Damage, scaling with Spirit.",
+    "clause": "your next Wand of Time or Artificer's Wand causes an additional strike for weapon damage plus ${$806201m1+$806201ppl1+$spa*0.212+$spi*0.25+$RAP*0.1} Arcane Damage, scaling with Spirit.",
     "labels": [
       "500116 effect_value 806201e0 #2",
       "704197 behaviour_hit_ratio slope_discovery",
@@ -221,7 +221,10 @@
       "704197 script_hit 806201 disc_base",
       "704197 behaviour_hit_ratio rap_slope"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "ft pair (500116 effect_value 806201e0 #2 and 704197 script_hit disc_base ok x2); behaviour labels as stamped in the i-pairs"
   },
   {
     "spell": 503825,
@@ -679,11 +682,21 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "i14 pair (lanes T12 WP F43 T13, lots V1a V1b V1c V1d V1e on merged head)"
+    "source_prove": "i14 pair (lanes T12 WP F43 T13, lots V1a V1b V1c V1d V1e on merged head) + ft pair (value labels ok x2)",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261209_05_chronomancer_client_spell_descriptions.sql",
+      "commit": "82dba0b116",
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": null,
+      "spell": 520457,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 520457,
-    "clause": "Each time they take damage, they will be healed for ${$520458m1+$520458ppl1+$SP*.25}",
+    "clause": "Each time they take damage, they will be healed for ${($520458m1+$520458ppl1+$SP*.25)*((100+$887010ppl3)/100)}",
     "labels": [
       "520457 behaviour_metric_delta heal_amount",
       "520457 behaviour_metric_delta heal_amount_sp"
@@ -694,7 +707,18 @@
     ],
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "i11 pair (nine lots on merged head)"
+    "source_prove": "i11 pair (nine lots on merged head)",
+    "dbc_clause": "Each time they take damage, they will be healed for ${$520458m1+$520458ppl1+$SP*.25}",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261209_05_chronomancer_client_spell_descriptions.sql",
+      "commit": "82dba0b116",
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": null,
+      "spell": 520457,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 520457,
@@ -707,7 +731,17 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "i9 pair (lots P1 P2 on merged head)"
+    "source_prove": "i9 pair (lots P1 P2 on merged head)",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261209_05_chronomancer_client_spell_descriptions.sql",
+      "commit": "82dba0b116",
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": null,
+      "spell": 520457,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 520457,
@@ -720,7 +754,17 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "h3b:h3b-is + i3e-pair"
+    "source_prove": "h3b:h3b-is + i3e-pair",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261209_05_chronomancer_client_spell_descriptions.sql",
+      "commit": "82dba0b116",
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": null,
+      "spell": 520457,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 520780,
@@ -764,7 +808,7 @@
   },
   {
     "spell": 520855,
-    "clause": "Instantly transform all enemies into a baby, preventing them from acting for $d (8 sec vs players), damage dealt will interrupt this effect.",
+    "clause": "Transform all enemies into a baby, preventing them from acting for $d (8 sec vs players), damage dealt will interrupt this effect.",
     "labels": [],
     "kind": "claim",
     "evidence": "behaviour",
@@ -775,7 +819,7 @@
     ],
     "claims": [
       {
-        "claim": "Instantly transform all enemies into a baby, preventing them from acting for $d",
+        "claim": "Transform all enemies into a baby, preventing them from acting for $d",
         "labels": [
           "520855 behaviour_metric_delta stun",
           "520855 behaviour_metric_delta dummy_held",
@@ -794,7 +838,18 @@
           "520855 behaviour_metric_delta mass_dmg_breaks"
         ]
       }
-    ]
+    ],
+    "dbc_clause": "Instantly transform all enemies into a baby, preventing them from acting for $d (8 sec vs players), damage dealt will interrupt this effect.",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261209_05_chronomancer_client_spell_descriptions.sql",
+      "commit": "82dba0b116",
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": null,
+      "spell": 520855,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 520855,
@@ -805,7 +860,17 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "c1z + i5a-pair"
+    "source_prove": "c1z + i5a-pair",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261209_05_chronomancer_client_spell_descriptions.sql",
+      "commit": "82dba0b116",
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": null,
+      "spell": 520855,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 520855,
@@ -819,7 +884,17 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "i12 pair (lane LH, lot U1 on merged head)"
+    "source_prove": "i12 pair (lane LH, lot U1 on merged head)",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261209_05_chronomancer_client_spell_descriptions.sql",
+      "commit": "82dba0b116",
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": null,
+      "spell": 520855,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 520874,
@@ -915,7 +990,17 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "i20 pair (524853 behaviour labels ok x2)"
+    "source_prove": "i20 pair (524853 behaviour labels ok x2)",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261209_05_chronomancer_client_spell_descriptions.sql",
+      "commit": "82dba0b116",
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": null,
+      "spell": 524853,
+      "dbc_differs": "ToolTip differs from Spell.dbc"
+    }
   },
   {
     "spell": 524853,
@@ -928,7 +1013,17 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "i20 pair (524853 behaviour labels ok x2)"
+    "source_prove": "i20 pair (524853 behaviour labels ok x2)",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261209_05_chronomancer_client_spell_descriptions.sql",
+      "commit": "82dba0b116",
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": null,
+      "spell": 524853,
+      "dbc_differs": "ToolTip differs from Spell.dbc"
+    }
   },
   {
     "spell": 524853,
@@ -943,7 +1038,17 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "i20 pair (524853 behaviour labels ok x2)"
+    "source_prove": "i20 pair (524853 behaviour labels ok x2)",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261209_05_chronomancer_client_spell_descriptions.sql",
+      "commit": "82dba0b116",
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": null,
+      "spell": 524853,
+      "dbc_differs": "ToolTip differs from Spell.dbc"
+    }
   },
   {
     "spell": 524853,
@@ -957,7 +1062,17 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "i20 pair (524853 behaviour labels ok x2)"
+    "source_prove": "i20 pair (524853 behaviour labels ok x2)",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261209_05_chronomancer_client_spell_descriptions.sql",
+      "commit": "82dba0b116",
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": null,
+      "spell": 524853,
+      "dbc_differs": "ToolTip differs from Spell.dbc"
+    }
   },
   {
     "spell": 524856,
@@ -1242,8 +1357,8 @@
     "text_source": {
       "table": "coa_client_spell_description",
       "file": "rev_20261108_790_chronomancer_infinite_horizon_description_11691.sql",
-      "commit": null,
-      "pr": null,
+      "commit": "460ec678f1",
+      "pr": "#11789",
       "basis": "align_to_server",
       "ruling": null,
       "spell": 560528,
@@ -1265,8 +1380,8 @@
     "text_source": {
       "table": "coa_client_spell_description",
       "file": "rev_20261108_790_chronomancer_infinite_horizon_description_11691.sql",
-      "commit": null,
-      "pr": null,
+      "commit": "460ec678f1",
+      "pr": "#11789",
       "basis": "align_to_server",
       "ruling": null,
       "spell": 560528,
@@ -1284,8 +1399,8 @@
     "text_source": {
       "table": "coa_client_spell_description",
       "file": "rev_20261108_790_chronomancer_infinite_horizon_description_11691.sql",
-      "commit": null,
-      "pr": null,
+      "commit": "460ec678f1",
+      "pr": "#11789",
       "basis": "align_to_server",
       "ruling": null,
       "spell": 560528,
@@ -1325,7 +1440,17 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "i11 pair (nine lots on merged head)"
+    "source_prove": "i11 pair (nine lots on merged head)",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261209_05_chronomancer_client_spell_descriptions.sql",
+      "commit": "82dba0b116",
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": null,
+      "spell": 560541,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 560541,
@@ -1338,11 +1463,21 @@
     "promise_of": "Increases the spell haste of all party and raid members by $s1%.",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "i11 pair (nine lots on merged head)"
+    "source_prove": "i11 pair (nine lots on merged head)",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261209_05_chronomancer_client_spell_descriptions.sql",
+      "commit": "82dba0b116",
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": null,
+      "spell": 560541,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 560541,
-    "clause": "Additionally, all healing done now has a $h% chance to grant you Endless Sands.",
+    "clause": "Additionally, all direct healing done now has a $h% chance to grant you Endless Sands.",
     "labels": [
       "560541 behaviour_metric_delta sands_heal_rate"
     ],
@@ -1352,7 +1487,18 @@
     ],
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "i11 pair (nine lots on merged head)"
+    "source_prove": "i11 pair (nine lots on merged head)",
+    "dbc_clause": "Additionally, all healing done now has a $h% chance to grant you Endless Sands.",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261209_05_chronomancer_client_spell_descriptions.sql",
+      "commit": "82dba0b116",
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": null,
+      "spell": 560541,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 560541,
@@ -1367,7 +1513,17 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "i14 pair (lanes T12 WP F43 T13, lots V1a V1b V1c V1d V1e on merged head)"
+    "source_prove": "i14 pair (lanes T12 WP F43 T13, lots V1a V1b V1c V1d V1e on merged head)",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261209_05_chronomancer_client_spell_descriptions.sql",
+      "commit": "82dba0b116",
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": null,
+      "spell": 560541,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 560541,
@@ -1379,7 +1535,17 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "i11 pair (nine lots on merged head)"
+    "source_prove": "i11 pair (nine lots on merged head)",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261209_05_chronomancer_client_spell_descriptions.sql",
+      "commit": "82dba0b116",
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": null,
+      "spell": 560541,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 560948,
@@ -1518,13 +1684,22 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "i8-all (merged head pair)"
+    "source_prove": "i8-all (merged head pair) + ft pair (value labels ok x2)",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261209_05_chronomancer_client_spell_descriptions.sql",
+      "commit": "82dba0b116",
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": null,
+      "spell": 570149,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 570149,
-    "clause": "Your Accelerated Recovery instantly heals the target for $s2% of the total periodic effect.",
+    "clause": "Your Accelerated Recovery instantly heals the target for 12% of the total periodic effect.",
     "labels": [
-      "570149 effect_value e1 #1",
       "570149 behaviour_hit_ratio rapid_heal_slope",
       "570149 behaviour_hit_ratio rapid_tick_p0",
       "570149 behaviour_hit_ratio rapid_heal_p0",
@@ -1534,7 +1709,18 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "i12 pair (lane LH, lot U1 on merged head)"
+    "source_prove": "i12 pair (lane LH, lot U1 on merged head)",
+    "dbc_clause": "Your Accelerated Recovery instantly heals the target for $s2% of the total periodic effect.",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261209_05_chronomancer_client_spell_descriptions.sql",
+      "commit": "82dba0b116",
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": null,
+      "spell": 570149,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 572360,
@@ -1759,7 +1945,7 @@
   },
   {
     "spell": 572722,
-    "clause": "Increases the critical damage of Chromatic Shard and Anomaly Spikes based on your spell critical strike rating.",
+    "clause": "Increases the critical damage of Chromatic Shard and Anomaly Spikes by a percentage equal to your spell critical strike chance, up to a maximum of 100%.",
     "labels": [
       "572723 behaviour_hit_ratio crit_shard_capped"
     ],
@@ -3026,16 +3212,18 @@
   },
   {
     "spell": 707430,
-    "clause": "Rend the fabric of time, dealing $o1 Chromatic Damage over $d.",
+    "clause": "Rend the fabric of time, dealing ${($d*1000/$t1)*($m1+0+$SP*0.19)} Chromatic Damage over $d.",
     "labels": [
       "572578 behaviour_metric_delta timerend_total",
       "572578 behaviour_metric_delta timerend_ticks",
-      "707430 spell_duration 572578 #1"
+      "707430 spell_duration 572578 #1",
+      "560528 behaviour_hit_ratio timerend_slope_base",
+      "560528 behaviour_hit_ratio timerend_r7_slope_base"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p12"
+    "source_prove": "p12 + ft pair (value labels ok x2)"
   },
   {
     "spell": 707430,
@@ -3299,22 +3487,31 @@
   },
   {
     "spell": 802597,
-    "clause": "$?s92120[Distortion Spell\r\n][]Decompose an enemy, dealing $o1 Chromatic Damage over $d.",
+    "clause": "$?s92120[Distortion Spell\r\n][]Decompose an enemy, dealing $s1 Chromatic Damage in each of 10 instances over $d (more with haste).",
     "labels": [
       "802597 behaviour_metric_delta decomp_ticks",
       "802597 behaviour_metric_delta decomp_tick_min",
       "802597 behaviour_metric_delta decomp_tick_max",
       "802597 behaviour_metric_delta decomp_first_gap",
+      "802597 effect_value e0 #0",
+      "802597 aura_amount e0 #0",
       "802597 aura_duration_ms #1"
     ],
     "kind": "claim",
-    "reason": "Q-ch-7 A (owner, 2026-12-08), status 2 text-align: the damage follows the live rhythm of 2026-08-23..29, 10 instances in 21 s without haste (decomp_ticks, ok x2), so the sum of the ticks exceeds the displayed total $o1; the displayed total is a minimum. The text note is written at class end.",
-    "dropped_labels": [
-      "802597 effect_value #0"
-    ],
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "i17 pair (lots V2a V2b V2c, lane F46 and TG on the merged head, F46 build)"
+    "source_prove": "i17 pair (lots V2a V2b V2c, lane F46 and TG on the merged head, F46 build) + ft pair (value labels ok x2)",
+    "dbc_clause": "$?s92120[Distortion Spell\r\n][]Decompose an enemy, dealing $o1 Chromatic Damage over $d.",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261209_05_chronomancer_client_spell_descriptions.sql",
+      "commit": "82dba0b116",
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": null,
+      "spell": 802597,
+      "dbc_differs": "Description and ToolTip differ from Spell.dbc"
+    }
   },
   {
     "spell": 802597,
@@ -3330,7 +3527,17 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "i17 pair (lots V2a V2b V2c, lane F46 and TG on the merged head, F46 build)"
+    "source_prove": "i17 pair (lots V2a V2b V2c, lane F46 and TG on the merged head, F46 build)",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261209_05_chronomancer_client_spell_descriptions.sql",
+      "commit": "82dba0b116",
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": null,
+      "spell": 802597,
+      "dbc_differs": "Description and ToolTip differ from Spell.dbc"
+    }
   },
   {
     "spell": 802597,
@@ -3343,7 +3550,17 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "i17 pair (lots V2a V2b V2c, lane F46 and TG on the merged head, F46 build)"
+    "source_prove": "i17 pair (lots V2a V2b V2c, lane F46 and TG on the merged head, F46 build)",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261209_05_chronomancer_client_spell_descriptions.sql",
+      "commit": "82dba0b116",
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": null,
+      "spell": 802597,
+      "dbc_differs": "Description and ToolTip differ from Spell.dbc"
+    }
   },
   {
     "spell": 802597,
@@ -3359,7 +3576,17 @@
     "source_prove": "i17 pair (lots V2a V2b V2c, lane F46 and TG on the merged head, F46 build)",
     "dropped_labels": [
       "802597 effect_value #2"
-    ]
+    ],
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261209_05_chronomancer_client_spell_descriptions.sql",
+      "commit": "82dba0b116",
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": null,
+      "spell": 802597,
+      "dbc_differs": "Description and ToolTip differ from Spell.dbc"
+    }
   },
   {
     "spell": 501777,
@@ -3497,7 +3724,18 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "i17 pair (lots V2a V2b V2c, lane F46 and TG on the merged head, F46 build)"
+    "source_prove": "i17 pair (lots V2a V2b V2c, lane F46 and TG on the merged head, F46 build)",
+    "dbc_clause": "Place a gravity bomb on the target. After $d they explode for ${($801282m1+$801282ppl1+$SP*1.2+$RAP*0.3)} Chromatic Damage in a $801254a1 yds radius. Directly before the explosion occurs, all enemies within $801254a2 yds are teleported to the initial target. $?s706062[\n\nThe initial target takes $s2% increased damage from you during the delay.][]",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261209_05_chronomancer_client_spell_descriptions.sql",
+      "commit": "82dba0b116",
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": null,
+      "spell": 801281,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 801281,
@@ -3517,7 +3755,18 @@
     "dropped_labels": [
       "801281 aura_duration_ms #0",
       "801281 effect_value 801282e0 #1"
-    ]
+    ],
+    "dbc_clause": "Place a gravity bomb on the target. After $d they explode for ${($801282m1+$801282ppl1+$SP*1.2+$RAP*0.3)} Chromatic Damage in a $801254a1 yds radius. Directly before the explosion occurs, all enemies within $801254a2 yds are teleported to the initial target. $?s706062[\n\nThe initial target takes $s2% increased damage from you during the delay.][]",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261209_05_chronomancer_client_spell_descriptions.sql",
+      "commit": "82dba0b116",
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": null,
+      "spell": 801281,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 801281,
@@ -3529,18 +3778,18 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "i17 pair (lots V2a V2b V2c, lane F46 and TG on the merged head, F46 build)"
-  },
-  {
-    "spell": 801281,
-    "clause": "$?s706062[\n\nThe initial target takes $s2% increased damage from you during the delay.][]",
-    "labels": [
-      "801281 behaviour_hit_ratio darkstar_ratio"
-    ],
-    "kind": "claim",
-    "evidence": "behaviour",
-    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "i17 pair (lots V2a V2b V2c, lane F46 and TG on the merged head, F46 build)"
+    "source_prove": "i17 pair (lots V2a V2b V2c, lane F46 and TG on the merged head, F46 build)",
+    "dbc_clause": "Place a gravity bomb on the target. After $d they explode for ${($801282m1+$801282ppl1+$SP*1.2+$RAP*0.3)} Chromatic Damage in a $801254a1 yds radius. Directly before the explosion occurs, all enemies within $801254a2 yds are teleported to the initial target. $?s706062[\n\nThe initial target takes $s2% increased damage from you during the delay.][]",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261209_05_chronomancer_client_spell_descriptions.sql",
+      "commit": "82dba0b116",
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": null,
+      "spell": 801281,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 567544,
@@ -3704,7 +3953,17 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "fD"
+    "source_prove": "fD",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261209_05_chronomancer_client_spell_descriptions.sql",
+      "commit": "82dba0b116",
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": null,
+      "spell": 801304,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 801304,
@@ -3716,11 +3975,21 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "fD"
+    "source_prove": "fD",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261209_05_chronomancer_client_spell_descriptions.sql",
+      "commit": "82dba0b116",
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": null,
+      "spell": 801304,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 801304,
-    "clause": "$?s706099[\r\n\r\nWhile active the cooldowns of Dimensional Divergence, Backtrack, and Timeguard are reduced by $707312s1% every $712371t1 sec.][]",
+    "clause": "$?s706099[\r\n\r\nWhile active the cooldowns of Dimensional Divergence, Temporal Anomaly, and Temporal Focus are reduced by $707312s1% every $712371t1 sec.][]",
     "labels": [
       "706099 cost_gate 802790 bieko_dd_gate without",
       "706099 cost_gate 802790 bieko_dd_gate with",
@@ -3729,7 +3998,18 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "i12 pair (lane LH, lot U1 on merged head)"
+    "source_prove": "i12 pair (lane LH, lot U1 on merged head)",
+    "dbc_clause": "$?s706099[\r\n\r\nWhile active the cooldowns of Dimensional Divergence, Backtrack, and Timeguard are reduced by $707312s1% every $712371t1 sec.][]",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261209_05_chronomancer_client_spell_descriptions.sql",
+      "commit": "82dba0b116",
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": null,
+      "spell": 801304,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 802829,
@@ -3867,11 +4147,21 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p16"
+    "source_prove": "p16",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261209_05_chronomancer_client_spell_descriptions.sql",
+      "commit": "82dba0b116",
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": null,
+      "spell": 804435,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 804435,
-    "clause": "Empower Wand attacks to affect up to ${$m1-1} additional nearby enemies for 3 sec plus $/1000;804455s2 sec per Echo Fragment.",
+    "clause": "Empower Wand attacks to affect up to ${$m1-1} additional nearby enemies for 5 sec plus $/1000;804455s2 sec per Echo Fragment.",
     "labels": [
       "804435 effect_value e0 #0",
       "804435 aura_amount e0 #0",
@@ -3884,7 +4174,18 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "i11 pair (nine lots on merged head)"
+    "source_prove": "i11 pair (nine lots on merged head)",
+    "dbc_clause": "Empower Wand attacks to affect up to ${$m1-1} additional nearby enemies for 3 sec plus $/1000;804455s2 sec per Echo Fragment.",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261209_05_chronomancer_client_spell_descriptions.sql",
+      "commit": "82dba0b116",
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": null,
+      "spell": 804435,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 804435,
@@ -3895,7 +4196,17 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "t3b1"
+    "source_prove": "t3b1",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261209_05_chronomancer_client_spell_descriptions.sql",
+      "commit": "82dba0b116",
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": null,
+      "spell": 804435,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 804435,
@@ -3906,7 +4217,17 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p17"
+    "source_prove": "p17",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261209_05_chronomancer_client_spell_descriptions.sql",
+      "commit": "82dba0b116",
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": null,
+      "spell": 804435,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 804436,
@@ -3966,11 +4287,21 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p15"
+    "source_prove": "p15",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261209_05_chronomancer_client_spell_descriptions.sql",
+      "commit": "82dba0b116",
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": null,
+      "spell": 804438,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 804438,
-    "clause": "Empower your Wand attacks to deal an additional $804437s2% Ranged Weapon Damage plus ${$804437m1+$SP*0.25+$RAP*0.12} additional Arcane damage for 3 sec plus $/1000;804455s2 sec per Echo Fragment.",
+    "clause": "Empower your Wand attacks to deal an additional $804437s2% Ranged Weapon Damage plus ${$804437m1+$SP*0.25+$RAP*0.12} additional Arcane damage for 5 sec plus $/1000;804455s2 sec per Echo Fragment.",
     "labels": [
       "804438 effect_value 804437e1 #0",
       "804438 effect_value 804437e0 #1",
@@ -3985,7 +4316,18 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "i11 pair (nine lots on merged head)"
+    "source_prove": "i11 pair (nine lots on merged head)",
+    "dbc_clause": "Empower your Wand attacks to deal an additional $804437s2% Ranged Weapon Damage plus ${$804437m1+$SP*0.25+$RAP*0.12} additional Arcane damage for 3 sec plus $/1000;804455s2 sec per Echo Fragment.",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261209_05_chronomancer_client_spell_descriptions.sql",
+      "commit": "82dba0b116",
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": null,
+      "spell": 804438,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 804438,
@@ -3996,7 +4338,17 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p17"
+    "source_prove": "p17",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261209_05_chronomancer_client_spell_descriptions.sql",
+      "commit": "82dba0b116",
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": null,
+      "spell": 804438,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 804441,
@@ -4836,7 +5188,17 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "i9 pair (lots P1 P2 on merged head)"
+    "source_prove": "i9 pair (lots P1 P2 on merged head) + ft pair (value labels ok x2)",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261209_05_chronomancer_client_spell_descriptions.sql",
+      "commit": "82dba0b116",
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": null,
+      "spell": 806290,
+      "dbc_differs": "Description and ToolTip differ from Spell.dbc"
+    }
   },
   {
     "spell": 806290,
@@ -4849,13 +5211,25 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "i11 pair (nine lots on merged head)"
+    "source_prove": "i11 pair (nine lots on merged head) + ft pair (value labels ok x2)",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261209_05_chronomancer_client_spell_descriptions.sql",
+      "commit": "82dba0b116",
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": null,
+      "spell": 806290,
+      "dbc_differs": "Description and ToolTip differ from Spell.dbc"
+    }
   },
   {
     "spell": 806290,
-    "clause": "and Epoch now heals for an additional 75% of the amount healed over $560355d.",
+    "clause": "and Epoch now heals for an additional $s1% of the amount healed every sec for $560355d.",
     "labels": [
-      "806290 spell_duration 560355 #2",
+      "806290 effect_value e0 #2",
+      "806290 aura_amount e0 #2",
+      "806290 spell_duration 560355 #3",
       "806290 behaviour_metric_delta renewal_lasts_held",
       "806290 behaviour_metric_delta renewal_lasts_gone",
       "806290 behaviour_metric_delta renewal_total"
@@ -4863,7 +5237,18 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "i11 pair (nine lots on merged head)"
+    "source_prove": "i11 pair (nine lots on merged head) + ft pair (value labels ok x2)",
+    "dbc_clause": "and Epoch now heals for an additional 75% of the amount healed over $560355d.",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261209_05_chronomancer_client_spell_descriptions.sql",
+      "commit": "82dba0b116",
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": null,
+      "spell": 806290,
+      "dbc_differs": "Description and ToolTip differ from Spell.dbc"
+    }
   },
   {
     "spell": 806290,
@@ -4876,7 +5261,17 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p6"
+    "source_prove": "p6",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261209_05_chronomancer_client_spell_descriptions.sql",
+      "commit": "82dba0b116",
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": null,
+      "spell": 806290,
+      "dbc_differs": "Description and ToolTip differ from Spell.dbc"
+    }
   },
   {
     "spell": 806292,
@@ -4890,7 +5285,17 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "i11 pair (nine lots on merged head)"
+    "source_prove": "i11 pair (nine lots on merged head) + ft pair (value labels ok x2)",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261209_05_chronomancer_client_spell_descriptions.sql",
+      "commit": "82dba0b116",
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": null,
+      "spell": 806292,
+      "dbc_differs": "Description and ToolTip differ from Spell.dbc"
+    }
   },
   {
     "spell": 806292,
@@ -4903,16 +5308,26 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "i9 pair (lots P1 P2 on merged head)"
+    "source_prove": "i9 pair (lots P1 P2 on merged head) + ft pair (value labels ok x2)",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261209_05_chronomancer_client_spell_descriptions.sql",
+      "commit": "82dba0b116",
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": null,
+      "spell": 806292,
+      "dbc_differs": "Description and ToolTip differ from Spell.dbc"
+    }
   },
   {
     "spell": 806292,
-    "clause": "and Epoch now applies a damage absorption shield equal to $s1% of the amount healed for $560374d.",
+    "clause": "and Epoch now applies a damage absorption shield equal to $s1% of the amount healed plus ${$560374ppl1} for $560374d.",
     "labels": [],
     "kind": "claim",
     "claims": [
       {
-        "claim": "and Epoch now applies a damage absorption shield equal to $s1% of the amount healed",
+        "claim": "and Epoch now applies a damage absorption shield equal to $s1% of the amount healed plus ${$560374ppl1}",
         "labels": [
           "806292 effect_value e0 #2",
           "806292 aura_amount e0 #2",
@@ -4923,7 +5338,7 @@
       {
         "claim": "for $560374d.",
         "labels": [
-          "806292 spell_duration 560374 #3",
+          "806292 spell_duration 560374 #4",
           "806292 behaviour_metric_delta protection_held",
           "806292 behaviour_metric_delta protection_gone"
         ]
@@ -4931,7 +5346,21 @@
     ],
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "i14 pair (lanes T12 WP F43 T13, lots V1a V1b V1c V1d V1e on merged head)"
+    "source_prove": "i14 pair (lanes T12 WP F43 T13, lots V1a V1b V1c V1d V1e on merged head) + ft pair (value labels ok x2)",
+    "dbc_clause": "and Epoch now applies a damage absorption shield equal to $s1% of the amount healed for $560374d.",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261209_05_chronomancer_client_spell_descriptions.sql",
+      "commit": "82dba0b116",
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": null,
+      "spell": 806292,
+      "dbc_differs": "Description and ToolTip differ from Spell.dbc"
+    },
+    "dropped_labels": [
+      "806292 effect_value #3"
+    ]
   },
   {
     "spell": 806292,
@@ -4943,7 +5372,17 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p3"
+    "source_prove": "p3",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261209_05_chronomancer_client_spell_descriptions.sql",
+      "commit": "82dba0b116",
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": null,
+      "spell": 806292,
+      "dbc_differs": "Description and ToolTip differ from Spell.dbc"
+    }
   },
   {
     "spell": 806293,
@@ -5126,7 +5565,7 @@
   },
   {
     "spell": 806301,
-    "clause": "Ripple deals periodic damage to enemies within $560388a yds for ${$560387m1+$560387ppl1+$SP*0.385} every $560388t sec.",
+    "clause": "Ripple deals periodic damage to enemies within $560387a yds for ${$560387m1+$560387ppl1+$SP*0.385} every $560388t sec.",
     "labels": [
       "806301 behaviour_metric_delta oblivion_ticks",
       "560386 behaviour_metric_delta ripple_oblivion_tick",
@@ -5193,7 +5632,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "i9 pair (lots P1 P2 on merged head)"
+    "source_prove": "i9 pair (lots P1 P2 on merged head) + ft pair (value labels ok x2)"
   },
   {
     "spell": 806302,
@@ -5223,7 +5662,7 @@
   },
   {
     "spell": 806312,
-    "clause": "Using Unmake on an enemy affected by your Timerend now causes the enemy to erupt in a vortex of sand, dealing ${$806313m1+$806313ppl1)$SP*0.12} Chromatic Damage every $806313t1 sec to up to $806313i enemies for $806313d in an $806313a1 yd radius.",
+    "clause": "Using Unmake on an enemy affected by your Timerend now causes the enemy to erupt in a vortex of sand, dealing ${$806313m1+$806313ppl1+$SP*0.12} Chromatic Damage every $806313t1 sec to up to $806313i enemies for $806313d in an $806313a1 yd radius.",
     "labels": [
       "806312 behaviour_metric_delta keeper_erupts",
       "806312 behaviour_metric_delta keeper_no_timerend",
@@ -5234,15 +5673,26 @@
       "806312 behaviour_metric_delta keeper_cap_eight",
       "806312 behaviour_metric_delta keeper_cap_three",
       "806312 behaviour_metric_delta keeper_interval",
-      "806312 spell_duration 806313 #2",
-      "806312 effect_radius 806313e0 #3",
+      "806312 spell_duration 806313 #3",
+      "806312 effect_radius 806313e0 #4",
       "806312 behaviour_metric_delta keeper_radius_in",
       "806312 behaviour_metric_delta keeper_radius_out"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "i3c-pair + fd-707557-806312 + xb2"
+    "source_prove": "i3c-pair + fd-707557-806312 + xb2 + ft pair (value labels ok x2)",
+    "dbc_clause": "Using Unmake on an enemy affected by your Timerend now causes the enemy to erupt in a vortex of sand, dealing ${$806313m1+$806313ppl1)$SP*0.12} Chromatic Damage every $806313t1 sec to up to $806313i enemies for $806313d in an $806313a1 yd radius.",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261209_05_chronomancer_client_spell_descriptions.sql",
+      "commit": "82dba0b116",
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": null,
+      "spell": 806312,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 806315,
