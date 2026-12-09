@@ -5,8 +5,8 @@
 -- Q-ch-19 T3 Aeon of Protection 806292: the shield adds the level term of Protection 560374 (59 at level 60).
 -- Q-ch-19 T4 Aeon of Renewal 806290 (ADR 0017): every Renewal tick heals $s1% of the Epoch heal.
 -- Q-ch-19 T5 Null Orbs 572723 (ADR 0022): critical hits are multiplied by 1 + the spell critical chance, up to x2.
--- Q-ch-19 T6 Infinite Shield 520457, 520458: the heal carries the class factor of 887010 (both texts of 520458); the
--- coefficient is 0.25.
+-- Q-ch-19 T6 Infinite Shield 520457, 520458: the heal carries the class factor of 887010 (both texts of 520458, plus
+-- 520457 Description and ally-buff ToolTip per owner alignment 2026-12-09); the coefficient is 0.25.
 -- Q-ch-19 T7 Rapid Acceleration 570149 (ADR 0034): the instant heal is 12% (15% x the class factor).
 -- Q-ch-19 T9 Gravity Bomb 801281: the Dark Star sentence is removed (its $s2 is 0).
 -- Q-ch-19 T10 Frayed 510237: the silence lasts $d (4 sec).
@@ -29,7 +29,7 @@ INSERT INTO `coa_client_spell_description` (`ID`, `Description`, `ToolTip`) VALU
 (501834, 'Rend the fabric of time, dealing ${($d*1000/$t1)*($m1+0+$SP*0.19)} Chromatic Damage over $d.\r\n\r\n@ext:Haste does not decrease the duration but increases the total instances of damage.:ext@', NULL),
 (501835, 'Rend the fabric of time, dealing ${($d*1000/$t1)*($m1+0+$SP*0.19)} Chromatic Damage over $d.\r\n\r\n@ext:Haste does not decrease the duration but increases the total instances of damage.:ext@', NULL),
 (510237, 'Stop your enemies'' timeline, interrupting their spell cast for $d.\r\n\r\nSuccessfully interrupting an enemy will additionally silence them for $d.', NULL),
-(520457, 'Shield an ally with 10 charges of |cFFFFFFFFInfinite Shield|r for $d. Each time they take damage, they will be healed for ${($520458m1+$520458ppl1+$SP*.25)*((100+$887010ppl3)/100)} and lose 1 charge.\r\n\r\nCan only occur once per sec and can only affect 1 target at a time.', NULL),
+(520457, 'Shield an ally with 10 charges of |cFFFFFFFFInfinite Shield|r for $d. Each time they take damage, they will be healed for ${($520458m1+$520458ppl1+$SP*.25)*((100+$887010ppl3)/100)} and lose 1 charge.\r\n\r\nCan only occur once per sec and can only affect 1 target at a time.', 'You will heal for ${($520458m1+$520458ppl1+$SP*.25)*((100+$887010ppl3)/100)} health when you take damage.'),
 (520458, 'You will heal for ${($m1+0+$SP*.25)*((100+$887010ppl3)/100)} health when you take damage.', 'You will heal for ${($m1+$ppl1+$SP*.25)*((100+$887010ppl3)/100)} health when you take damage.'),
 (520855, 'Transform all enemies into a baby, preventing them from acting for $d (8 sec vs players), damage dealt will interrupt this effect. \r\n\r\nWhile babified, enemies will rapidly regenerate health. \r\n\r\nScales with modifiers to |cffffffffBabify|r.', NULL),
 (524853, '|cffd480ffDistortion Spell|r\r\nCreate a timestorm around an enemy that causes them and up to $i nearby enemies to take ${($d*1000/$T1)*($m1+0+$SP*0.12)} Arcane damage, repeating over $d. \r\n\r\nDuration increased by $/1000;807711s1 sec for each |cffffffffEcho Fragment|r consumed. ', 'Dealing ${$w1} Arcane Damage to enemies within $a1 yds.'),

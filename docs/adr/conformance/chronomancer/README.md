@@ -1,6 +1,6 @@
 # Chronomancer conformance ADRs
 
-The Chronomancer's (class 22) own conformance decisions: its fixes and its class-scoped method choices. They are numbered inside this folder from 0001, cited as "Chronomancer ADR 00NN" (in JSON strings without a link), and never renumbered once published. Decisions that bind every class stay in `docs/adr/` with the shared numbers ([ADR 0583](../../0583-class-conformance-adrs-live-in-a-per-class-folder.md)); this branch adds shared tool ADRs 1687 to 1703 (`feat/chronomancer-conformance`, branched from `origin/feat/pyromancer-conformance` `e1bcb6663a` and merged with `origin/main` `3138e4bf67`).
+The Chronomancer's (class 22) own conformance decisions: its fixes and its class-scoped method choices. They are numbered inside this folder from 0001, cited as "Chronomancer ADR 00NN" (in JSON strings without a link), and never renumbered once published. Decisions that bind every class stay in `docs/adr/` with the shared numbers ([ADR 0583](../../0583-class-conformance-adrs-live-in-a-per-class-folder.md)); this branch adds shared tool ADRs 1687 to 1703 (`feat/chronomancer-conformance`, branched from `origin/feat/pyromancer-conformance` `e1bcb6663a` and merged with `origin/main` `74fd367af5`).
 
 | ADR | Title | Note |
 |---|---|---|
@@ -93,13 +93,13 @@ Tool changes added on this branch (`docs/adr/1687` through `1703`):
 
 Eight pending world SQL files live under `data/sql/updates/pending_db_world/` (`rev_20261208_01`..`_03`, `rev_20261209_01`..`_05`) and require the maintainer's `sql-change-authorized` PR label (`rev_20261209_05_chronomancer_client_spell_descriptions.sql` holds the approved client text overrides, checked in client lab against the server values).
 
-Client lab checks in D3F (`b7f89cf7b1`, slot 3) verified `704197` spell tooltip (`99`), `704197` buff `ToolTip` invariant to stack count (`99` at 1 and 3 stacks, `120` under Divine Spirit `48073`), and `520458` (`152`); `520457` buff `ToolTip` (`"10 of your maximum health"`) was left untouched pending owner decision.
+Client lab checks in D3F (`b7f89cf7b1`, slot 3) verified `704197` spell tooltip (`99`), `704197` buff `ToolTip` invariant to stack count (`99` at 1 and 3 stacks, `120` under Divine Spirit `48073`), and `520458` (`152`); on owner decision of 2026-12-09, `520457` buff `ToolTip` (previously `"10 of your maximum health"`) was aligned to match `520458` in `rev_20261209_05` (SQL-checked only, not re-deployed to a lab slot).
 
 One engine-wide follow-up (`Unit::CalcAbsorbResist` honouring `SPELL_ATTR5_NO_PARTIAL_RESISTS`, owner card Q-ch-25, shared ADR `1704`) lives on separate branch `fix/coa-no-partial-resists-flag`; Chronomancer's own F48 fix in `src/server/coa/` stands on its own.
 
 ## How to reproduce
 
-From the repository root, with the `4e4ed9ba...` DBC set installed (`coa-verify` wraps `tools/verify_all.py`):
+The full class 22 audit (`20261209-145903`) ran against `Spell.dbc` `4e4ed9ba...`; after merging `origin/main` `74fd367af5` (`#15339`), refreshing `snapshots/chronomancer.json` against the 2026-12-09 `Spell.dbc` (`e264f6855ee33141ba471904545924720df2636d2fe84830428509b151d7ba39`) changed only `manifest.json` (`0` scenario hash changes). From the repository root, with the 2026-12-09 DBC set installed (`coa-verify` wraps `tools/verify_all.py`):
 
 ```sh
 python3 -B apps/coa-gameplay-test/conformance/conformance.py generate --class 22 \

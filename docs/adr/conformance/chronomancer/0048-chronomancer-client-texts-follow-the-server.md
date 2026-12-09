@@ -94,13 +94,12 @@ with and without Divine Spirit (lane RL).
 - Infinite Shield 520458 is the heal the shield casts. Its two texts said 0.25 but left out the class factor, so they
   showed 190 at level 60 with no spell power while the server heals 152 ((190 + 0.25 x SP) x 0.8, card Q-ch-19 T6).
   Both texts now end with `*((100+$887010ppl3)/100)`, like the Description of 520457.
-- The ToolTip of 520457 (the ally's buff, `${($520458m1+$BH*0.25)/20} of your maximum health`) is unchanged: it is
-  outside card T6 and waits for an owner answer.
+- The ToolTip of 520457 (the ally's buff, originally `${($520458m1+$BH*0.25)/20} of your maximum health`) was aligned on
+  owner go of 2026-12-09 to match the 520458 server formula (`You will heal for ${($520458m1+$520458ppl1+$SP*.25)*((100+$887010ppl3)/100)} health when you take damage.`); this final `ToolTip` line edit was SQL-checked only and not re-deployed to a client lab slot.
 - Lab check (slot 3, C-145 identity hold `diff=0` and all checked `Spell.dbc` records equal, level 60 Human
   Chronomancer with aura `887010` and wand): `Discovery 704197` Description renders `99` and its buff `ToolTip` renders
   `99` at 1 stack and `99` at 3 stacks at base stats (`SPIeff=135, RAP=25, spa=0`), rising to `120` at 3 stacks under
-  Divine Spirit `48073` (`SPIeff=218`); `Infinite Shield 520458` renders `152`; `520457` buff `ToolTip` still renders
-  `"10 of your maximum health"`.
+  Divine Spirit `48073` (`SPIeff=218`); `Infinite Shield 520458` renders `152`; prior to the 2026-12-09 alignment, `520457` buff `ToolTip` rendered `"10 of your maximum health"`.
 
 ## Consequences
 
