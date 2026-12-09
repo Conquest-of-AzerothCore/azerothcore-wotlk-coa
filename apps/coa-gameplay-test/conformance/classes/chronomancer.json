@@ -4771,6 +4771,105 @@
     },
     {
       "spell": 680971,
+      "name": "Destabilize Time: a stack gained 10 s in leaves the debuff ending at 20 s (2 stacks at 19 s, none at 21 s)",
+      "kind": "metric_delta",
+      "variant": "no_extend_stacks",
+      "label_suffix": "no_extend_stacks",
+      "quote": "Gaining stacks does not extend the duration of the spell.",
+      "trigger_spell": 680971,
+      "target": "enemy",
+      "measure_actor": "enemy",
+      "enemy_player_race": 2,
+      "enemy_casts": [
+        168
+      ],
+      "enemy_cast_wait_ms": 9000,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 680971,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "tolerance": 0,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "wait_ms": 10000,
+      "expiry_wait_ms": 2000,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          18850,
+          19400
+        ],
+        "expired": [
+          20750,
+          21450
+        ]
+      },
+      "expire_ms": 500,
+      "cast_power": 1376,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 680971 DurationIndex 18 = 20000 ms ($d), StackAmount 10; GainStackOnCast (AscensionChronomancerTalents.cpp) adds one stack per enemy cast. The hostile player (race 2) casts Frost Armor 168 once, 10000 ms after the trigger (wait_ms, then enemy_casts); the reading follows 9000 ms later (enemy_cast_wait_ms) at about 19000 ms of game time after the trigger cast: 2 stacks (the stack was gained, the debuff holds). 2000 ms later (about 21000 ms) the debuff is gone (0): it ended at 20000 ms. A stack that extended the duration would hold it to about 30000 ms and read 2 at 21000 ms. Before: no cast, 0."
+    },
+    {
+      "spell": 680971,
+      "name": "Destabilize Time: the slow after a stack gained 10 s in ends at 20 s (1.2 at 19 s, 1.0 at 21 s)",
+      "kind": "metric_delta",
+      "variant": "no_extend_slow",
+      "label_suffix": "no_extend_slow",
+      "quote": "Gaining stacks does not extend the duration of the spell.",
+      "trigger_spell": 680971,
+      "target": "enemy",
+      "measure_actor": "enemy",
+      "enemy_player_race": 2,
+      "enemy_casts": [
+        168
+      ],
+      "enemy_cast_wait_ms": 9000,
+      "metric": "cast_speed_multiplier",
+      "fields": {},
+      "before_expected": 1.0,
+      "expected": 1.2,
+      "tolerance": 0.005,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "wait_ms": 10000,
+      "expiry_wait_ms": 2000,
+      "after_expiry_expected": 1.0,
+      "game_time": {
+        "after": [
+          18850,
+          19400
+        ],
+        "expired": [
+          20750,
+          21450
+        ]
+      },
+      "expire_ms": 500,
+      "cast_power": 1376,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "As no_extend_stacks, read as the enemy's cast speed multiplier: 570761 aura 65 -10% per stack (BasePoints -11 + 1), two stacks after the one enemy cast at 10000 ms: 1.2 at about 19000 ms after the trigger, 1.0 at about 21000 ms (the debuff ended at 20000 ms, $d). An extension by the stack would hold 1.2 at 21000 ms. Before: no cast, 1.0."
+    },
+    {
+      "spell": 680971,
       "name": "Destabilize Time: an enemy cast adds a stack",
       "kind": "metric_delta",
       "variant": "stack_gain",
@@ -10355,6 +10454,156 @@
     },
     {
       "spell": 570067,
+      "name": "Incarnation of Chaos: a Chromatic Shard recast after it is not refused by the cooldown (67 without)",
+      "kind": "metric_delta",
+      "variant": "ic_reset_cast",
+      "label_suffix": "ic_reset_cast",
+      "quote": "Transform into an Incarnate of Chaos, instantly resetting the cooldown of Chromatic Shard,",
+      "trigger_spell": 567544,
+      "learn": [
+        801292
+      ],
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1376,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 567544
+      },
+      "before_expected": 67,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 570067,
+          "target": "caster",
+          "delay_ms": 3800
+        },
+        {
+          "spell": 567544,
+          "target": "dummy",
+          "delay_ms": 3800,
+          "in_before": true,
+          "reset_cooldown": false
+        }
+      ],
+      "observe_source": "Spell.dbc 567544 Chromatic Shard CastingTimeIndex 22 (3500 ms), Category 888 CategoryRecoveryTime 30000, StartRecoveryTime 1500; 570067 instant, StartRecoveryTime 0, RecoveryTime 180000. Both phases cast the Shard at the dummy and, 3800 ms after each earlier cast (past the 3500 ms cast and the global cooldown), recast it with its cooldown left running (after_trigger_casts reset_cooldown false, ADR 1161). The treatment phase casts Incarnation of Chaos (a real cast, its own cooldown reset) between the two Shards. cast_failure of 567544 reads the recast: SPELL_FAILED_NOT_READY 67 without Incarnation (the 30 s category cooldown runs), 0 with it (the cooldown was reset). Power 1376 (base mana) covers Shard, Incarnation and Shard (23% + 18% + 23% of base mana)."
+    },
+    {
+      "spell": 570067,
+      "name": "Incarnation of Chaos: the next Chromatic Shard starts no cooldown (a recast is not refused; 67 without)",
+      "kind": "metric_delta",
+      "variant": "ic_free_cast",
+      "label_suffix": "ic_free_cast",
+      "quote": "and causing your next cast to not incur a cooldown.",
+      "trigger_spell": 567544,
+      "learn": [
+        801292
+      ],
+      "setup_casts": [
+        570067
+      ],
+      "setup_only_after": true,
+      "setup_target": "caster",
+      "setup_wait_ms": 300,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1376,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 567544
+      },
+      "before_expected": 67,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 567544,
+          "target": "dummy",
+          "delay_ms": 3800,
+          "in_before": true,
+          "reset_cooldown": false
+        }
+      ],
+      "observe_source": "Spell.dbc 567544 (CastingTimeIndex 22 = 3500 ms, CategoryRecoveryTime 30000) and 570067 (instant, no global cooldown). The treatment phase casts Incarnation of Chaos first (setup cast, treatment only); both phases then cast the Shard at the dummy and recast it 3800 ms later with its cooldown left running (ADR 1161). cast_failure of 567544 reads the recast: SPELL_FAILED_NOT_READY 67 without Incarnation, 0 with it (the first Shard after Incarnation started no cooldown)."
+    },
+    {
+      "spell": 570067,
+      "name": "Incarnation of Chaos: only the next Chromatic Shard is free (the Shard after it starts the cooldown)",
+      "kind": "metric_delta",
+      "variant": "ic_once_cast",
+      "label_suffix": "ic_once_cast",
+      "quote": "and causing your next cast to not incur a cooldown.",
+      "trigger_spell": 567544,
+      "learn": [
+        801292
+      ],
+      "setup_casts": [
+        570067
+      ],
+      "setup_only_after": true,
+      "setup_target": "caster",
+      "setup_wait_ms": 300,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1376,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 567544
+      },
+      "before_expected": 67,
+      "expected": 67,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 567544,
+          "target": "dummy",
+          "delay_ms": 3800,
+          "in_before": true,
+          "reset_cooldown": false
+        },
+        {
+          "spell": 567544,
+          "target": "dummy",
+          "delay_ms": 3800,
+          "in_before": true,
+          "reset_cooldown": false
+        }
+      ],
+      "observe_source": "As ic_free_cast with a second recast 3800 ms after the first (both with the cooldown left running). Without Incarnation both recasts are refused (the last read 67). With it the first Shard is free, the first recast is cast and starts the 30000 ms category cooldown, and the second recast is refused with SPELL_FAILED_NOT_READY 67; a lasting free state would read 0. Power 1376 covers Incarnation and three Shards (18% + 3 x 23% of base mana 1376)."
+    },
+    {
+      "spell": 570067,
       "name": "Incarnation of Chaos: Chromatic Shard casts while moving (51 refused without)",
       "kind": "metric_delta",
       "variant": "ic_moving",
@@ -10510,6 +10759,102 @@
       "wait_ms": 7000,
       "expire_ms": 15000,
       "observe_source": "Spell.dbc 592008 Effect[0] aura 23 EffectAmplitude 20000 ms, EffectTriggerSpell 542728 (DurationIndex 1 = 10000 ms). The passive is learned at the start of the second phase and 542728 is read about 22 seconds later (between the first tick at 20 s and its end at 30 s): absent without the passive, present with it."
+    },
+    {
+      "spell": 592008,
+      "name": "Chronological: 542728 is absent 18 s and present 22 s after the learn (first grant at 20 s)",
+      "kind": "metric_delta",
+      "variant": "chron_tick_one",
+      "label_suffix": "chron_tick_one",
+      "quote": "Every $t1 sec,",
+      "trigger_spell": 60229,
+      "gate_spell": 592008,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 542728
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "after_expiry_expected": 1,
+      "tolerance": 0,
+      "wait_ms": 17500,
+      "expiry_wait_ms": 4000,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          17000,
+          19000
+        ],
+        "expired": [
+          20500,
+          24500
+        ]
+      },
+      "game_time_anchor": {
+        "learn": true,
+        "after": [
+          17500,
+          19500
+        ],
+        "expired": [
+          21000,
+          25000
+        ],
+        "source": "592008 EffectAmplitude 20000 ms and 542728 10000 ms: absent over 17500..19500 ms and present over 21000..25000 ms after the learn"
+      },
+      "observe_source": "Spell.dbc 592008 Chronological: passive (Attributes 0x1C0), Effect[0] aura 23 (periodic trigger spell) EffectAmplitude 20000 ms ($t1 = 20), EffectTriggerSpell 542728 (DurationIndex 1 = 10000 ms). The periodic grant starts at the learn: 542728 is on the caster 20..30 s and 40..50 s after it. The passive is learned first (gate_timing start); the before reading follows at once (542728 absent, no grant yet); Greatness 60229 is cast 500 ms after the learn (treatment only) and 542728 is read 18000 ms and 22000 ms after the learn, each reading timed in game time from the learn (game_time_anchor learn) and from the Greatness cast (game_time): absent (18000 ms), present (22000 ms). A period other than about 20 s (or a grant not started by the learn) fails one of the two readings.",
+      "gate_timing": "start",
+      "trigger_only_after": true
+    },
+    {
+      "spell": 592008,
+      "name": "Chronological: 542728 is absent 38 s and present 42 s after the learn (second grant at 40 s)",
+      "kind": "metric_delta",
+      "variant": "chron_tick_two",
+      "label_suffix": "chron_tick_two",
+      "quote": "Every $t1 sec,",
+      "trigger_spell": 60229,
+      "gate_spell": 592008,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 542728
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "after_expiry_expected": 1,
+      "tolerance": 0,
+      "wait_ms": 37500,
+      "expiry_wait_ms": 4000,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          36500,
+          39000
+        ],
+        "expired": [
+          40500,
+          44500
+        ]
+      },
+      "game_time_anchor": {
+        "learn": true,
+        "after": [
+          37000,
+          39500
+        ],
+        "expired": [
+          41000,
+          45000
+        ],
+        "source": "592008 EffectAmplitude 20000 ms and 542728 10000 ms: absent over 37000..39500 ms and present over 41000..45000 ms after the learn"
+      },
+      "observe_source": "Spell.dbc 592008 Chronological: passive (Attributes 0x1C0), Effect[0] aura 23 (periodic trigger spell) EffectAmplitude 20000 ms ($t1 = 20), EffectTriggerSpell 542728 (DurationIndex 1 = 10000 ms). The periodic grant starts at the learn: 542728 is on the caster 20..30 s and 40..50 s after it. The passive is learned first (gate_timing start); the before reading follows at once (542728 absent, no grant yet); Greatness 60229 is cast 500 ms after the learn (treatment only) and 542728 is read 38000 ms and 42000 ms after the learn, each reading timed in game time from the learn (game_time_anchor learn) and from the Greatness cast (game_time): absent (38000 ms), present (42000 ms). A period other than about 20 s (or a grant not started by the learn) fails one of the two readings.",
+      "gate_timing": "start",
+      "trigger_only_after": true
     },
     {
       "spell": 592008,
@@ -12303,6 +12648,44 @@
       "expire_ms": 500,
       "void_on_cast_failure": true,
       "observe_source": "806165 carries SPELL_ATTR1_IMMUNITY_PURGES_EFFECT (AttributesEx 32768) and the mechanic immunity of Effect[0..2]: an existing Silence 15487 set on the caster by the dummy in both phases reads present before the cast and removed after a real cast of Temporal Focus (the spell has no silence prevention and SPELL_ATTR5_ALLOW_WHILE_STUNNED, so it is castable under the aura)."
+    },
+    {
+      "spell": 806165,
+      "name": "Temporal Focus: a Counterspell landing mid-cast does not interrupt the cast (interrupted without)",
+      "kind": "metric_delta",
+      "variant": "focus_interrupt_blocked",
+      "label_suffix": "focus_interrupt_blocked",
+      "quote": "You lock yourself into a perfect moment, removing and becoming immune to banish, silence, and interrupt effects for $d.",
+      "trigger_spell": 567544,
+      "learn": [
+        801292
+      ],
+      "setup_casts": [
+        806165
+      ],
+      "setup_only_after": true,
+      "setup_target": "caster",
+      "setup_wait_ms": 300,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1376,
+      "dummy_casts_at_caster": {
+        "spell": 2139,
+        "casts": 1,
+        "gap_ms": 1000,
+        "lead_ms": 1000,
+        "hit": true
+      },
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 567544
+      },
+      "before_expected": 40,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 300,
+      "expire_ms": 8500,
+      "observe_source": "806165 Effect[1] aura 77 SPELL_AURA_MECHANIC_IMMUNITY MiscValue 26 (MECHANIC_INTERRUPT), instant, no global cooldown, DurationIndex 1 = 10000 ms; Counterspell 2139 Mechanic 26, Effect[0] 68 (interrupt cast), lockout DurationIndex 31 = 8000 ms. Both phases cast Chromatic Shard 567544 (3500 ms cast, InterruptFlags 14 with SPELL_INTERRUPT_FLAG_INTERRUPT) at the dummy; 1000 ms into the cast the dummy casts Counterspell at the caster (dummy_casts_at_caster, hit forced). The treatment phase casts Temporal Focus first (setup cast, treatment only). Without it the Shard is interrupted: Spell::cancel sends SPELL_FAILED_INTERRUPTED 40 as its cast result (Spell.cpp:3836-3838), read by cast_failure; with it the Counterspell does not land and the Shard keeps casting (0). expire_ms 8500 lets the 8000 ms school lockout of the first phase end before the treatment casts."
     },
     {
       "name": "Infinite Keeper vortex strikes an enemy 3 yd from the caster (inside the 8 yd radius): 6 events",
