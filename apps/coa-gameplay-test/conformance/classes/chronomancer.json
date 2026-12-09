@@ -12256,16 +12256,16 @@
         ]
       ],
       "void_on_cast_failure": true,
-      "observe_source": "Spell.dbc 583248 Effect[0] aura 42 -> 801292, ProcChance 25 ($h); aura_ascension_aeon_rend::Restrike (AscensionChronomancerSecondary.cpp) casts the shard rank again as a triggered cast. Time Loop 807571 (Effect[0] aura 23 EffectAmplitude 1000 ms, DurationIndex 27 = 3000 ms) casts the owned shard rank as a triggered cast at 0, 1, 2 and 3 s (spell_ascension_time_loop_shard) with SPELL_ATTR5_EXTRA_INITIAL_PERIOD, so ticks at 0, 1, 2 and 3 s = 4 shards, cast at the dummy in the second phase only; the roll is forced to 100 % (forced_roll mutant) with 583248 learned in that phase. Four shards, each followed by its restrike: 8 hits of 567544 on the dummy (a loop without restrikes reads 4); none before the cast. This is the premise of the two cooldown reads below: the restrikes happen in the same scenario shape."
+      "observe_source": "Spell.dbc 583248 Effect[0] aura 42 -> 801292, ProcChance 25 ($h); aura_ascension_aeon_rend::Restrike (AscensionChronomancerSecondary.cpp) casts the shard rank again as a triggered cast. Time Loop 807571 (Effect[0] aura 23 EffectAmplitude 1000 ms, DurationIndex 27 = 3000 ms) casts the owned shard rank as a triggered cast at 0, 1, 2 and 3 s (spell_ascension_time_loop_shard) with SPELL_ATTR5_EXTRA_INITIAL_PERIOD, so ticks at 0, 1, 2 and 3 s = 4 shards, cast at the dummy in the second phase only; the roll is forced to 100 % (forced_roll mutant) with 583248 learned in that phase. Four shards, each followed by its restrike: 8 hits of 567544 on the dummy (a loop without restrikes reads 4); none before the cast."
     },
     {
       "spell": 583248,
-      "name": "Aeon Rend: the shard rank has no cooldown after a Time Loop of restriking shards",
+      "name": "Aeon Rend: with the roll forced a second real Chromatic Shard inside its 30 s cooldown goes through",
       "kind": "metric_delta",
-      "variant": "aeon_loop_cooldown",
-      "label_suffix": "aeon_loop_cooldown",
+      "variant": "aeon_recast",
+      "label_suffix": "aeon_recast",
       "quote": "Your Chromatic Shard now has a $h% chance to strike again and incur no cooldown.",
-      "trigger_spell": 807571,
+      "trigger_spell": 567544,
       "learn": [
         801292,
         567544
@@ -12275,59 +12275,23 @@
       "target": "dummy",
       "measure_actor": "caster",
       "cast_power": 1376,
-      "metric": "cooldown_ms",
+      "cast_in_before": true,
+      "metric": "spell_damage_count",
       "fields": {
-        "spell": 567544
+        "spell": 567544,
+        "target": "dummy"
       },
-      "before_expected": 0,
-      "expected": 0,
+      "before_expected": 1,
+      "expected": 5,
       "tolerance": 0,
-      "wait_ms": 4000,
+      "wait_ms": 5500,
       "expire_ms": 500,
-      "cast_in_before": false,
-      "phase_auras": [
-        [
-          823764,
-          1,
-          "caster",
-          "caster"
-        ]
-      ],
-      "void_on_cast_failure": true,
-      "observe_source": "Spell.dbc 583248 Effect[0] aura 42 -> 801292, ProcChance 25 ($h); aura_ascension_aeon_rend::Restrike (AscensionChronomancerSecondary.cpp) casts the shard rank again as a triggered cast. Time Loop 807571 (Effect[0] aura 23 EffectAmplitude 1000 ms, DurationIndex 27 = 3000 ms) casts the owned shard rank as a triggered cast at 0, 1, 2 and 3 s (spell_ascension_time_loop_shard, SPELL_ATTR5_EXTRA_INITIAL_PERIOD), cast at the dummy in the second phase only; the roll is forced to 100 % (forced_roll mutant) with 583248 learned in that phase. The remaining cooldown of the shard rank (567544, CategoryRecoveryTime 30000 ms, category 888) 4000 ms after the Time Loop starts: the text says the strike incurs no cooldown, so it reads 0 (a readback, the behaviour read is aeon_loop_second_cast)."
-    },
-    {
-      "spell": 583248,
-      "name": "Aeon Rend: a real Chromatic Shard cast after a Time Loop of restriking shards is not refused",
-      "kind": "metric_delta",
-      "variant": "aeon_loop_second_cast",
-      "label_suffix": "aeon_loop_second_cast",
-      "quote": "Your Chromatic Shard now has a $h% chance to strike again and incur no cooldown.",
-      "trigger_spell": 807571,
-      "learn": [
-        801292,
-        567544
-      ],
-      "gate_spell": 583248,
-      "forced_roll": 583248,
-      "target": "dummy",
-      "measure_actor": "caster",
-      "cast_power": 1376,
-      "metric": "cast_failure",
-      "fields": {
-        "spell": 567544
-      },
-      "before_expected": 0,
-      "expected": 0,
-      "tolerance": 0,
-      "wait_ms": 5000,
-      "expire_ms": 500,
-      "cast_in_before": false,
       "after_trigger_casts": [
         {
           "spell": 567544,
-          "delay_ms": 3600,
+          "delay_ms": 1700,
           "target": "dummy",
+          "in_before": true,
           "reset_cooldown": false
         }
       ],
@@ -12345,7 +12309,7 @@
           "caster"
         ]
       ],
-      "observe_source": "Spell.dbc 583248 Effect[0] aura 42 -> 801292, ProcChance 25 ($h); aura_ascension_aeon_rend::Restrike (AscensionChronomancerSecondary.cpp) casts the shard rank again as a triggered cast. Time Loop 807571 (Effect[0] aura 23 EffectAmplitude 1000 ms, DurationIndex 27 = 3000 ms) casts the owned shard rank as a triggered cast at 0, 1, 2 and 3 s (spell_ascension_time_loop_shard, SPELL_ATTR5_EXTRA_INITIAL_PERIOD), cast at the dummy in the second phase only; the roll is forced to 100 % (forced_roll mutant) with 583248 learned in that phase. 3600 ms after the Time Loop starts (it ended at 3000 ms) the caster casts a real Chromatic Shard at the dummy, its cooldown left running (reset_cooldown false; ten stacks of 503829 make it instant): a cooldown the restriking shards had started would refuse it (cast_failure 1, SPELL_FAILED_NOT_READY), the text says the strike incurs none (0)."
+      "observe_source": "Spell.dbc 567544 (the owned Chromatic Shard rank) Category 888, CategoryRecoveryTime 30000 ms, RecoveryTime 0, StartRecoveryTime 1500, CastingTimeIndex 22 (3500 ms), Speed 40. 583248 Effect[0] aura 42 -> 801292 (aura_ascension_aeon_rend::Restrike casts the shard rank again as a triggered cast) and Effect[1] aura 42 -> 583247 (Effect[0] 195 SPELL_EFFECT_ASCENSION_RESET_COOLDOWN, MiscValue 801292, caster: ModifyAscensionCooldown resets every rank of the 801292 chain that is cooling, 567544 included), ProcChance 25 ($h) forced to 100 % (forced_roll mutant, SPELLMOD_CHANCE_OF_SUCCESS +1000 %). Spell::_cast sends the cast's cooldown before the delayed hit, so the reset of the hit clears it. In both phases a real Chromatic Shard is cast at the dummy (instant with ten stacks of 503829, which the non-triggered cast removes) and a second real one 1700 ms later (after the 1500 ms global cooldown) with its cooldown left running (reset_cooldown false, a 3500 ms cast). The count is a running total over both phases. Without the talent the 30 s cooldown refuses the second cast: 1 hit of 567544 on the dummy. With the talent and the roll forced the first cast lands twice (cast and restrike), 583247 clears the cooldown and the second cast lands twice too: 4 more hits, 5 in all. A restrike without the reset reads 3 in all (second cast refused); a reset without the restrike reads 3 too."
     },
     {
       "spell": 807569,
@@ -12461,6 +12425,43 @@
       ],
       "void_on_cast_failure": true,
       "observe_source": "Spell.dbc 807571 Effect[0] aura 23 (periodic trigger spell) EffectAmplitude 1000 ms ($807571t1 = 1 sec), DurationIndex 27 (3000 ms) -> 807989 -> 801292; the shards are cast at the dummy at 1 s, 2 s and 3 s. Time Loop 807571 is cast at the dummy in both phases and the gaps between the Chromatic Shard 567544 damage events on the dummy since that cast are read (max gap, G-19 band 100 ms): 1000 ms, so three shards in one burst (a gap near 0) or a repeat slower or faster than the text's 1 sec alert."
+    },
+    {
+      "spell": 807569,
+      "name": "Pure Chaos: the Time Loop's Chromatic Shards spend no mana",
+      "kind": "metric_delta",
+      "variant": "loop_free",
+      "label_suffix": "loop_free",
+      "quote": "While active, you cast Chromatic Shard free of cost, repeating every $807571t1 sec.",
+      "trigger_spell": 807571,
+      "learn": [
+        801292,
+        567544
+      ],
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1376,
+      "disable_regeneration": true,
+      "metric": "power",
+      "fields": {
+        "power": 0
+      },
+      "before_expected": 1376,
+      "expected": 1376,
+      "tolerance": 0,
+      "wait_ms": 4000,
+      "expire_ms": 500,
+      "cast_in_before": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Reference caster level 60, base mana 1376 (class 22), regeneration off, mana set to 1376 before each phase's cast (cast_power). Time Loop 807571 has no mana cost (ManaCost and ManaCostPercentage 0) and is cast at the dummy in both phases, the shape of loop_interval_min and loop_interval_max (the shards land 1 s apart in both phases; the Time Loop does not depend on Pure Chaos being learned); spell_ascension_time_loop_shard casts the owned shard rank 567544 (ManaCostPercentage 23 of 1376 = 316, the cost the paradox_spent arm reads for Melt Reality's equal 23 %) as a triggered cast. The caster's mana is read 4000 ms after each cast: 1376 in both phases when the loop's shards are free; three paid shards would leave 428, four 112. A first design cast the loop in the second phase only: the first phase then read the caster's full mana (2971), not the set 1376."
     },
     {
       "spell": 503831,
