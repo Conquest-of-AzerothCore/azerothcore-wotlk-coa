@@ -10047,6 +10047,7 @@ class ScriptHitSpec:
     creature_cast: bool = False
     setup_casts: tuple[tuple[int, str], ...] = ()
     creature_weapon: script_hit_creature.CreatureWeaponEntry | None = None
+    value_overrides: bool = False
 
 
 def script_hit_label(spec: ScriptHitSpec) -> str:
@@ -10086,6 +10087,8 @@ def script_hit_validate(spec: ScriptHitSpec):
         raise ValueError(f'{spec.spell} script_hit multiplier {spec.multiplier} is not a positive factor')
     if spec.effective_school and not spec.normalized_value:
         raise ValueError(f'{spec.spell} script_hit effective_school is a part of normalized_value')
+    if spec.value_overrides and spec.value_spell is None:
+        raise ValueError(f'{spec.spell} script_hit value_overrides reads the points of a value_spell')
     if spec.normalized_percent and not spec.weapon_only:
         raise ValueError(f'{spec.spell} script_hit normalized_percent is a part of weapon_only')
     if spec.hand is not None and (spec.hand not in SCRIPT_HIT_STATED_HANDS or not spec.normalized_percent):
@@ -10247,7 +10250,8 @@ def script_hit_scenario(class_file: dict, spec: ScriptHitSpec) -> tuple[dict, li
                                            spec.effective_school, spec.normalized_percent, spec.value_rolls,
                                            spec.level_points, () if spec.caster_entry else spec.model_auras,
                                            hand=spec.hand, known_auras=not spec.creature_cast,
-                                           creature=spec.creature_weapon.weapon if spec.creature_weapon else None)
+                                           creature=spec.creature_weapon.weapon if spec.creature_weapon else None,
+                                           value_overrides=spec.value_overrides)
     except Unmodelled as error:
         raise NotModelled(f'{spec.spell} script_hit {spec.hit_spell}: {error.reason}') from error
     label = script_hit_label(spec)
@@ -10405,6 +10409,8 @@ def script_hit_scenario(class_file: dict, spec: ScriptHitSpec) -> tuple[dict, li
         record['weapon_only'] = True
     if spec.normalized_value:
         record['normalized_value'] = True
+    if spec.value_overrides:
+        record['value_overrides'] = True
     if spec.effective_school:
         record['effective_school'] = True
     if spec.normalized_percent:
@@ -10429,7 +10435,7 @@ def script_hit_scenario(class_file: dict, spec: ScriptHitSpec) -> tuple[dict, li
 
 def script_hit_spec(entry: dict) -> ScriptHitSpec:
     for flag in ('weapon_only', 'normalized_value', 'effective_school', 'normalized_percent', 'value_rolls',
-                 'level_points', 'creature_cast'):
+                 'level_points', 'creature_cast', 'value_overrides'):
         if type(entry.get(flag, False)) is not bool:
             raise ValueError(f'{entry["spell"]} script_hit {flag} is a boolean, not {entry[flag]!r}')
     return ScriptHitSpec(entry['spell'], entry['name'], entry['quote'], entry['hit_spell'], entry['trials'],
@@ -10464,7 +10470,7 @@ def script_hit_spec(entry: dict) -> ScriptHitSpec:
                          script_hit_trial_position(entry),
                          entry.get('level_points', False) is True, entry.get('hand'), entry.get('target_entry'),
                          entry.get('creature_cast', False) is True, script_hit_creature.setup_casts(entry),
-                         script_hit_creature.parse(entry))
+                         script_hit_creature.parse(entry), entry.get('value_overrides', False) is True)
 
 
 def script_hit_trial_position(entry: dict) -> tuple[int, float, float, float, float] | None:

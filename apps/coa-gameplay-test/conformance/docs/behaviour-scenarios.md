@@ -1992,6 +1992,11 @@ SPELL_EFFECT_NORMALIZED_WEAPON_DMG and no school damage effect: the hand's weapo
 normalized speed, times 0.5 for an off-hand strike (`UNIT_MOD_DAMAGE_OFFHAND` TOTAL_PCT), plus the points the value
 spell's tooltip passes (halved and truncated on the off hand), then the hit's school mask mitigation. A non-physical
 off-hand strike is unmodelled (the engine skips the factor there; the expectation is not settled).
+`value_overrides: true` (ADR 1675, provisional; with `value_spell`) reads the value spell's points with the class
+file's `effect_overrides` base points (as value scenarios do), in the reference and the measured model, for a token
+whose tooltip omits a term the server applies; a `value_spell` effect with no such base point leaves the hit
+unmodelled. Discovery 704197 `disc_base`: the bonus hit 806201 rolls the main-hand staff (DmgClass 1 without
+SPELL_ATTR2_AUTO_REPEAT is BASE_ATTACK) plus `$806201m1` read as 63 (base point 62, ruling G-44) and its stat terms.
 `creature_weapon` (ADR 1603, provisional; with `creature_cast`, `normalized_value` and `caster_entry`) rolls the
 weapon of the casting creature in place of the player's: `{"min_per_level", "max_per_level", "rap", "intellect",
 "attack_time_ms", "source"}` give `Creature::CalculateMinMaxDamage` (level x per-level damage plus attack power / 14,
