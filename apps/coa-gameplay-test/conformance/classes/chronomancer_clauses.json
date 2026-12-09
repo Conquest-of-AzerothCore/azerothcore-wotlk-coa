@@ -907,7 +907,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p24"
+    "source_prove": "i16 pair (lane AT wording, lot V1g and row 14 stamps on merged head)"
   },
   {
     "spell": 524853,
@@ -920,7 +920,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "i14 pair (lanes T12 WP F43 T13, lots V1a V1b V1c V1d V1e on merged head)"
+    "source_prove": "i16 pair (lane AT wording, lot V1g and row 14 stamps on merged head)"
   },
   {
     "spell": 524853,
@@ -935,7 +935,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "i11 pair (nine lots on merged head)"
+    "source_prove": "i16 pair (lane AT wording, lot V1g and row 14 stamps on merged head)"
   },
   {
     "spell": 524853,
@@ -4284,7 +4284,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p15"
+    "source_prove": "i16 pair (lane AT wording, lot V1g and row 14 stamps on merged head)"
   },
   {
     "spell": 572417,
@@ -4292,12 +4292,14 @@
     "labels": [
       "572417 behaviour_hit_ratio slope_se",
       "572417 effect_value e1 #0",
-      "572417 effect_value e0 #1"
+      "572417 effect_value e0 #1",
+      "572417 behaviour_hit_ratio rap_slope",
+      "572417 hit_mean"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "i7-all (merged head pair)"
+    "source_prove": "i16 pair (lane AT wording, lot V1g and row 14 stamps on merged head)"
   },
   {
     "spell": 572417,
@@ -4310,7 +4312,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "i9 pair (lots P1 P2 on merged head)"
+    "source_prove": "i16 pair (lane AT wording, lot V1g and row 14 stamps on merged head)"
   },
   {
     "spell": 804505,

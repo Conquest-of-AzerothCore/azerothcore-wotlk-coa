@@ -18215,7 +18215,7 @@
       ],
       "critical": false,
       "void_on_cast_failure": true,
-      "trials": 31,
+      "trials": 21,
       "expected": 0.18,
       "control": {
         "auras": [
@@ -23937,7 +23937,7 @@
       "expected": 2.1429,
       "cast_power": 1376,
       "critical": false,
-      "trials": 129,
+      "trials": 126,
       "void_on_cast_failure": true,
       "expected_source": "As frag_3 with 5 fragments: 3.0 / 1.4 = 2.1429.",
       "observe_spell": 572417,
