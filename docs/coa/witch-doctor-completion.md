@@ -61,7 +61,7 @@ choices. These are explicit reconstruction decisions and require combat/balance 
 Six new C++ units implement metadata/scaling, completed casts/hits, aura lifetimes, proc events, brewing,
 and summon AI.
 [AscensionWitchDoctorCoefficients.h](../../src/server/coa/AscensionWitchDoctorCoefficients.h)
-contains 148 effect slots. Helpers which forward an
+contains 149 effect slots. Helpers which forward an
 already computed damage/healing amount have no second automatic coefficient or critical multiplier.
 Threads keep their original expiry while collecting damage; Other Side stacks also do not refresh it.
 Beast's direct physical damage debt is paid over five pulses and flushed on removal without losing rounding.
