@@ -1284,9 +1284,6 @@
       "spell": 560528,
       "dbc_differs": "no field differs from Spell.dbc"
     },
-    "evidence": "behaviour",
-    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "i17 pair (Unmake claim ok x2 on unmake_slope_base and unmake_slope_horizon; Timerend claim alert x2, card-bound Q-ch-23)",
     "claims": [
       {
         "claim": "In addition, your Unmake ... gain an additional $s2% bonus spell scaling.",
@@ -1965,17 +1962,16 @@
     "labels": [
       "583248 behaviour_metric_delta aeon_restrike",
       "583248 behaviour_metric_delta aeon_loop_restrike",
-      "583248 behaviour_metric_delta aeon_loop_cooldown",
-      "583248 behaviour_metric_delta aeon_loop_second_cast"
+      "583248 behaviour_metric_delta aeon_recast"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "i17 pair (lots V2a V2b V2c, lane F46 and TG on the merged head, F46 build)",
+    "source_prove": "lane D2B pair (aeon_recast replaces aeon_loop_cooldown and aeon_loop_second_cast, B-C1)",
     "dropped_labels": [
       "583248 effect_value #0"
     ],
-    "reason": "M-1g-10 gaps 1 and 2 (data label, I-17): the 25 % chance stays a data fact of the DBC ProcChance and the spell_proc Chance, 18,575 casts are not run. The generated label 583248 effect_value #0 reads the $h token and compares 'unmodelled' (chance_pct token without a no-combat metric); citing it turns the row unproven (audit of I-17 with the label: 381 behaviour, 12 unproven), so it is recorded here and not cited. The behaviour proof is aeon_restrike, aeon_loop_restrike, aeon_loop_cooldown and aeon_loop_second_cast."
+    "reason": "The 25 % chance is not read: every cited arm forces the roll to 100 % (forced_roll 583248, a SPELLMOD_CHANCE_OF_SUCCESS +1000 % mutant), so the chance stays a data fact of the DBC ProcChance 25 and the spell_proc Chance 25 (M-1g-10 gaps 1 and 2: 18,575 casts are not run). Finished classes accept the same shape, forced-roll arms only with the $h label dropped or absent: Barbarian 706821 and 801782, Guardian 803126. The generated label 583248 effect_value #0 reads the $h token and compares 'unmodelled' (chance_pct token without a no-combat metric); citing it turns the row unproven (audit of I-17 with the label: 381 behaviour, 12 unproven), so it is recorded here and not cited. The behaviour proof is aeon_restrike and aeon_loop_restrike (strike again) and aeon_recast (incur no cooldown: a second real cast inside the 30 s cooldown lands only with the talent)."
   },
   {
     "spell": 583403,
@@ -5440,17 +5436,18 @@
     "clause": "While active, you cast Chromatic Shard free of cost, repeating every $807571t1 sec.",
     "labels": [
       "807569 behaviour_metric_delta loop_casts",
+      "807569 behaviour_metric_delta loop_free",
       "807569 behaviour_metric_delta loop_interval_max",
       "807569 behaviour_metric_delta loop_interval_min"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "i17 pair (lots V2a V2b V2c, lane F46 and TG on the merged head, F46 build)",
+    "source_prove": "lane D2B pair (loop_free added, B-I2)",
     "dropped_labels": [
       "807569 aura_amplitude_ms #2"
     ],
-    "reason": "M-1g-10 gap 4 (data label, I-17): 'free of cost' is the triggered cast of Time Loop 807571 (AscensionChronomancerSecondary.cpp:483-485 as M-1g-10 gives it), no mana arm. The generated label 807569 aura_amplitude_ms #2 reads $807571t1 and compares 'unmodelled' (amplitude of a foreign spell has no scenario); citing it turns the row unproven (audit of I-17 with the label: 381 behaviour, 12 unproven), so it is recorded here and not cited. The interval is read by loop_interval_min and loop_interval_max (V2a)."
+    "reason": "The generated label 807569 aura_amplitude_ms #2 reads $807571t1 and compares 'unmodelled' (amplitude of a foreign spell has no scenario); citing it turns the row unproven (audit of I-17 with the label: 381 behaviour, 12 unproven), so it is recorded here and not cited. The interval is read by loop_interval_min and loop_interval_max (V2a), the casts by loop_casts and 'free of cost' by loop_free (the caster's mana across the Time Loop, B-I2)."
   },
   {
     "spell": 807578,
