@@ -57,9 +57,9 @@ else with `SPELL_FAILED_SPELL_IN_PROGRESS`, the stock code. `Spell.cpp` and `Spe
   `loop_blocks_unmake` 105; `loop_casts`, `loop_rate`, `loop_lasts`, `loop_interval_min`, `loop_interval_max`,
   `loop_free`, `loop_active_hits`, `loop_inactive` ok in both runs.
 - Other aura-263 spells and a second aura 263 on the same player keep the stock flag and lock.
-- Unverified: what the client shows without the player flag (action buttons greyed or not, the refusal error text)
-  and whether the client blocks a hand cast on its own. A `coa-client-check` on the lab client is required before
-  the PR.
+- Client (lab client, level 60, `.aura 807571` without a channel, 2026-12-09): no action button is drawn greyed under
+  the loop, a hand Chromatic Shard starts and completes, and a hand Unmake is refused with "Another action is in
+  progress". The real channel is checked in the amendment below.
 
 ## Amendment: the hand shard keeps the real channel (lane FX, 2026-12-09)
 
@@ -89,3 +89,8 @@ land (diagnostic: three more after the hand cast, 807571 held until its end) and
 `loop_holds_hand_shard` reads 807571 on the caster 1500 ms after the hand cast (1; 0 before the fix) and
 `loop_hand_shard_lands` counts the hand shard; pair `fx-loop` ok in both runs for all twelve 807569 entries, and the
 four scenarios that touch 807571 pass.
+
+Client check on the real path (lab client on a slot running this change, level 60 Chronomancer, Incarnation of Chaos
+then Unmake until Pure Chaos procs, twice): the client shows the Time Loop channel bar, every action button stays in
+full colour, and a hand Chromatic Shard pressed 0.5 to 0.6 s into the channel starts and succeeds 3.4 s later while
+the loop's shards keep landing at 1, 2 and 3 s after the channel start. Neither run logged a channel interruption.

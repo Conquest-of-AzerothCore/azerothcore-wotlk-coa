@@ -74,6 +74,9 @@ Q-ch-18, which took base 1 from the conformance tool: the client shows 63 whenev
 hit only follows a wand cast. The conformance tool ranks 806201 with the class file weapon (the staff) only and reads
 `$806201m1` as 1, so the class file keeps the effect override of 806201 (base points 62) and `disc_base` keeps
 `value_overrides`. Evidence: lane FX report, `disc1`, `disc2` and the `fx-disc` pair, ok in both runs.
+Client check (lab client on a slot running this change, level 60, effective Spirit 135, RAP 25, no spell power): the
+tooltip reads 99; with Divine Spirit (effective Spirit 218) it reads 120 (63 + 54.5 + 2.5). The old text read 162
+with and without Divine Spirit (lane RL).
 
 ## Consequences
 
