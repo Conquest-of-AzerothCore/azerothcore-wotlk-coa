@@ -915,7 +915,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "i16 pair (lane AT wording, lot V1g and row 14 stamps on merged head)"
+    "source_prove": "i20 pair (524853 behaviour labels ok x2)"
   },
   {
     "spell": 524853,
@@ -928,7 +928,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "lane K2 pair k2-arc (F45, card Q-ch-21 = B, class ADR 0047)"
+    "source_prove": "i20 pair (524853 behaviour labels ok x2)"
   },
   {
     "spell": 524853,
@@ -943,7 +943,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "i16 pair (lane AT wording, lot V1g and row 14 stamps on merged head)"
+    "source_prove": "i20 pair (524853 behaviour labels ok x2)"
   },
   {
     "spell": 524853,
@@ -957,7 +957,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "i11 pair (nine lots on merged head)"
+    "source_prove": "i20 pair (524853 behaviour labels ok x2)"
   },
   {
     "spell": 524856,
@@ -1943,7 +1943,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "lane K1 pair (F40 F31 F41 on f303991ef7, owner cards Q-ch-14 B, Q-ch-15 A, Q-ch-16 A)"
+    "source_prove": "i20 pair (583245 behaviour labels ok x2)"
   },
   {
     "spell": 583245,
@@ -1956,7 +1956,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "lane K1 pair (F40 F31 F41 on f303991ef7, owner cards Q-ch-14 B, Q-ch-15 A, Q-ch-16 A)"
+    "source_prove": "i20 pair (583245 behaviour labels ok x2)"
   },
   {
     "spell": 583245,
@@ -1973,7 +1973,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "i14 pair (lanes T12 WP F43 T13, lots V1a V1b V1c V1d V1e on merged head)"
+    "source_prove": "i20 pair (583245 behaviour labels ok x2)"
   },
   {
     "spell": 583248,
@@ -3549,7 +3549,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "i17 pair (lots V2a V2b V2c, lane F46 and TG on the merged head, F46 build)",
+    "source_prove": "i20 pair (567544 behaviour labels ok x2)",
     "claims": [
       {
         "claim": "Fling a shard of chaos at an enemy, dealing ${$m1+0+$SP*2} Chromatic Damage,",
@@ -3592,7 +3592,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "i17 pair (lots V2a V2b V2c, lane F46 and TG on the merged head, F46 build)"
+    "source_prove": "i20 pair (567544 behaviour labels ok x2)"
   },
   {
     "spell": 567544,
@@ -3605,7 +3605,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "i17 pair (lots V2a V2b V2c, lane F46 and TG on the merged head, F46 build)"
+    "source_prove": "i20 pair (567544 behaviour labels ok x2)"
   },
   {
     "spell": 801294,
@@ -3856,7 +3856,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p12"
+    "source_prove": "i20 pair (574345 behaviour labels ok x2)"
   },
   {
     "spell": 804435,
@@ -4097,7 +4097,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "lane K1 pair (F40 F31 F41 on f303991ef7, owner cards Q-ch-14 B, Q-ch-15 A, Q-ch-16 A)"
+    "source_prove": "i20 pair (804452 behaviour labels ok x2)"
   },
   {
     "spell": 804461,
@@ -4714,7 +4714,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "i11 pair (nine lots on merged head)"
+    "source_prove": "i20 pair (572127 behaviour labels ok x2)"
   },
   {
     "spell": 806209,
@@ -4727,7 +4727,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "lane K1 pair (F40 F31 F41 on f303991ef7, owner cards Q-ch-14 B, Q-ch-15 A, Q-ch-16 A)"
+    "source_prove": "i20 pair (572127 behaviour labels ok x2)"
   },
   {
     "spell": 806209,
@@ -4741,7 +4741,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "i7-all (merged head pair)"
+    "source_prove": "i20 pair (572127 behaviour labels ok x2)"
   },
   {
     "spell": 806209,
@@ -4752,7 +4752,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "i7-all (merged head pair)"
+    "source_prove": "i20 pair (572127 behaviour labels ok x2)"
   },
   {
     "spell": 806209,
@@ -4765,7 +4765,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "i11 pair (nine lots on merged head)"
+    "source_prove": "i20 pair (572127 behaviour labels ok x2)"
   },
   {
     "spell": 806209,
@@ -4779,7 +4779,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "i11 pair (nine lots on merged head)"
+    "source_prove": "i20 pair (572127 behaviour labels ok x2)"
   },
   {
     "spell": 806216,
@@ -4793,7 +4793,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "i17 pair (lots V2a V2b V2c, lane F46 and TG on the merged head, F46 build)",
+    "source_prove": "i20 pair (806216 behaviour labels ok x2)",
     "dropped_labels": [
       "806216 effect_value #0"
     ]
@@ -4823,7 +4823,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "lane K1 pair (F40 F31 F41 on f303991ef7, owner cards Q-ch-14 B, Q-ch-15 A, Q-ch-16 A)"
+    "source_prove": "i20 pair (806216 behaviour labels ok x2)"
   },
   {
     "spell": 806290,
@@ -5461,7 +5461,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "lane K2 pair k2-loop (F44, card Q-ch-20 = A, class ADR 0046)"
+    "source_prove": "i20 pair (807569 behaviour labels ok x2)"
   },
   {
     "spell": 807569,
@@ -5475,7 +5475,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "lane D2B pair (loop_free added, B-I2)",
+    "source_prove": "i20 pair (807569 behaviour labels ok x2)",
     "dropped_labels": [
       "807569 aura_amplitude_ms #2"
     ],
