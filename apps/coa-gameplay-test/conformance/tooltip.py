@@ -109,6 +109,7 @@ class CasterStats:
     max_mana: float | None = None
     readers: frozenset[str] = frozenset()
     replacement_ranks: tuple[tuple[int, int], ...] = ()
+    character_level_points: frozenset[int] = frozenset()
 
     def reached_rank(self, spell_id: int) -> int:
         return dict(self.replacement_ranks).get(spell_id, spell_id)
@@ -516,7 +517,9 @@ class Tooltip:
         return self.caster.level
 
     def points_level(self, spell_id: int, named: bool) -> int:
-        if named and self.records.field('Spell', spell_id, 'AttributesEx2') & CHARACTER_LEVEL_ATTRIBUTE_EX2:
+        listed = spell_id == self.spell_id and spell_id in self.caster.character_level_points
+        if listed or (named
+                      and self.records.field('Spell', spell_id, 'AttributesEx2') & CHARACTER_LEVEL_ATTRIBUTE_EX2):
             max_level = self.records.field('Spell', spell_id, 'MaxLevel')
             return max_level if 0 < max_level <= self.caster.level else self.caster.level
         return client_spell_level(self.records, spell_id, self.caster)

@@ -497,10 +497,18 @@ def bonus_healing_label(class_file: dict) -> str | None:
     return None if entry is None else f'healing_power {entry["school"]}'
 
 
+def character_level_points(class_file: dict) -> frozenset[int]:
+    entries = class_file.get('character_level_points', [])
+    if any(not entry.get('citation') for entry in entries):
+        raise ValueError('character_level_points: every entry needs a citation')
+    return frozenset(entry['spell'] for entry in entries)
+
+
 def character_of(class_file: dict, skills: dict[int, float]) -> dict:
     return {'level': class_file['level'], 'skills': skills, 'weapon_subclass': weapon_subclass(class_file),
             'race': class_file.get('race'), 'class_id': class_file.get('class_id'),
             'token_reads': token_reads(class_file), 'readers': frozenset(tooltip_readers(class_file)),
+            'character_level_points': character_level_points(class_file),
             'replacement_ranks': reached_class_ranks(class_file.get('dbc_dir', DBC_DIR), PROGRESSION_HEADER,
                                                      class_file)}
 

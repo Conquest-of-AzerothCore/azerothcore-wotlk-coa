@@ -10902,8 +10902,8 @@
       "disable_regeneration": true,
       "before_expected": 0,
       "expected": 0.5,
-      "tolerance": 0.01,
-      "observe_source": "680199 tooltip: Gore heals 50% of the damage dealt over 3 sec. AscensionXorothAbilities.cpp:427-431 casts the periodic heal 681206 (amplitude 1000 ms) with a sixth of the hit's damage per tick. The heal of 681206 on the caster over the damage of Gore 680944, both as increases over the after phase, with the caster held at 30% health so that no heal is lost to the maximum: 0.5 after the learn, 0 before."
+      "tolerance": 0.015,
+      "observe_source": "680199 tooltip: Gore heals 50% of the damage dealt over 3 sec. AscensionXorothAbilities.cpp:427-431 casts the periodic heal 681206 (amplitude 1000 ms) with a sixth of the hit's damage per tick. The heal of 681206 on the caster over the damage of Gore 680944, both as increases over the after phase, with the caster held at 30% health so that no heal is lost to the maximum: 0.5 after the learn, 0 before. Each tick heals the integer damage / 6 (uint32 division), so the three ticks lose up to 3 x 5/6 = 2.5 health to truncation: 1.14% of the 219-damage Gore the War weapon rolls (reads 108 of 221 and 117 of 239 HP, ratios 0.4887 and 0.4895). The tolerance 0.015 covers that truncation for any hit of 167 damage or more and still rejects a heal short of one tick (0.333)."
     },
     {
       "kind": "metric_delta",
