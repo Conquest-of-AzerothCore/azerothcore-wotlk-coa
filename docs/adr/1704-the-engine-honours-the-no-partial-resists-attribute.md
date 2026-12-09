@@ -1,6 +1,6 @@
 # ADR 1704 — The engine honours the no-partial-resists attribute
 
-- **Status:** proposed (provisional number, renumbered at merge)
+- **Status:** accepted
 - **Date:** 2026-12-09
 - **Decided by:** owner card Q-ch-25 = A (2026-12-09): honour the attribute in the engine for every class, in its own
   issue and PR
