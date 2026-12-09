@@ -102,6 +102,8 @@ class OwnCastPositionTests(unittest.TestCase):
             {'after_at_least': -8935, 'after_at_most': -8930},
             {'after_auras': [[10033, 1, 'caster', 'caster']]},
             {'phase_power': [0, 1000, 2000]},
+            {'before_auras': [[10033, 1, 'caster', 'caster']]},
+            {'before_expected': 100.0, 'expected': 105.0, 'expected_ratio': 1.0, 'tolerance': 0.1},
             {'setup_casts': [804492], 'setup_in_before': True, 'setup_only_before': True},
         ]
         for changes in refused:

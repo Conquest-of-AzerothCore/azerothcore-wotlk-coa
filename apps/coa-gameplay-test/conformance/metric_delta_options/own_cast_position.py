@@ -35,7 +35,8 @@ def check(spec, value):
     phase_differences = [name for name, found in (
         ('before_at_least', 'before_at_least' in present), ('after_at_least', spec.after_at_least is not None),
         ('after_at_most', spec.after_at_most is not None), ('after_auras', bool(spec.after_auras)),
-        ('phase_power', spec.phase_power is not None), ('setup_only_before', 'setup_only_before' in present)) if found]
+        ('phase_power', spec.phase_power is not None), ('setup_only_before', 'setup_only_before' in present),
+        ('before_auras', bool(present.get('before_auras'))), ('expected_ratio', spec.expected_ratio is not None)) if found]
     if phase_differences:
         raise ValueError(f'{spec.spell} {NAME} refuses {", ".join(phase_differences)}: they widen or add a difference '
                          f'between the phases besides the own cast, so the cast would no longer be what the two '
