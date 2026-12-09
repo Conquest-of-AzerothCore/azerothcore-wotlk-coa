@@ -199,6 +199,8 @@ namespace CoAChallenges
                     ActivateChallenge(player, id, level);
             }
             g_suppressSyncBroadcast = false;
+            if (!pending.remove)
+                CompleteAtLevelCap(player);
 
             LOG_INFO("module.coa_challenges", "CMSG 0x59C SYNC_RESPONSE from {}: accepted {} {} challenge(s)",
                 player->GetName(), pending.remove ? "remove" : "add", pending.pairs.size());

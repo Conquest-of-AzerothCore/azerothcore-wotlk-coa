@@ -843,6 +843,13 @@
         "cursed-sickness-picks-helper"
       ],
       "args": []
+    },
+    {
+      "script": "check_barbarian_ancestral_cast_failure_15161.py",
+      "scenarios": [
+        "barbarian-ancestral-cast-failure-15161"
+      ],
+      "args": []
     }
   ]
 }

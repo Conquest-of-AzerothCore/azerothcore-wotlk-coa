@@ -283,11 +283,27 @@ struct LFGMgrStub
 } lfgMgrStub;
 #define sLFGMgr (&lfgMgrStub)
 
+struct ManastormStageMemberReads
+{
+    bool HasCharacterRow = false;
+    uint8 Level = 0;
+    uint32 PlayerFlags = 0;
+};
+
+struct ManastormStageReads
+{
+    ManastormStageMemberReads const& For(ObjectGuid::LowType) const
+    {
+        static ManastormStageMemberReads const empty;
+        return empty;
+    }
+};
+
 class ManastormExperience
 {
 public:
-    bool PrepareCompletion(ManastormRun const& run, CharacterDatabaseTransaction const& transaction,
-        std::string& error) const;
+    bool PrepareCompletion(ManastormRun const& run, ManastormStageReads const& reads,
+        CharacterDatabaseTransaction const& transaction, std::string& error) const;
     bool _loaded = true;
     bool _enabled = true;
     uint32 _dungeonId = 258;
@@ -325,7 +341,7 @@ std::vector<uint64> FloorXP(ManastormExperience const& experience, ManastormRun 
 {
     CharacterDatabaseTransaction transaction = std::make_shared<Transaction>();
     std::string error;
-    CHECK(experience.PrepareCompletion(run, transaction, error));
+    CHECK(experience.PrepareCompletion(run, ManastormStageReads{}, transaction, error));
     std::vector<uint64> grants;
     for (CharacterDatabasePreparedStatement* statement : transaction->statements)
     {

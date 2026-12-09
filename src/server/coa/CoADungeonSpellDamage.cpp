@@ -7,6 +7,7 @@
 #include "Config.h"
 #include "Creature.h"
 #include "DatabaseEnv.h"
+#include "DungeonMode.h"
 #include "Field.h"
 #include "QueryResult.h"
 #include "Log.h"
@@ -21,13 +22,20 @@
 #include <optional>
 #include <unordered_map>
 #include <unordered_set>
+#include <vector>
 
 namespace
 {
     std::unordered_map<uint32, float> Multipliers;
     std::unordered_set<uint32> Bosses;
-    std::unordered_map<uint32, float> CreatureMultipliers;
-    std::map<std::pair<uint32, uint32>, float> CreatureSpellMultipliers;
+    struct ModeMultiplier
+    {
+        uint8 modes = DungeonMode::All;
+        float multiplier = 1.0f;
+    };
+
+    std::unordered_map<uint32, std::vector<ModeMultiplier>> CreatureMultipliers;
+    std::map<std::pair<uint32, uint32>, std::vector<ModeMultiplier>> CreatureSpellMultipliers;
     std::unordered_map<uint32, float> HealShares;
 
     constexpr int32 DefaultTrashCapHeroic = 460;
@@ -79,6 +87,14 @@ namespace
         return itr == Multipliers.end() ? 1.0f : itr->second;
     }
 
+    float ForMode(std::vector<ModeMultiplier> const& rows, uint8 mode)
+    {
+        for (ModeMultiplier const& row : rows)
+            if (DungeonMode::Allows(row.modes, mode))
+                return row.multiplier;
+        return 1.0f;
+    }
+
     float CreatureMultiplier(Unit const* attacker, SpellInfo const* spellInfo = nullptr)
     {
         if ((CreatureMultipliers.empty() && CreatureSpellMultipliers.empty()) || !attacker)
@@ -89,12 +105,13 @@ namespace
         Map const* map = creature->GetMap();
         if (!map || !map->IsDungeon())
             return 1.0f;
+        uint8 const mode = DungeonMode::Of(map);
         auto itr = CreatureMultipliers.find(creature->GetEntry());
-        float multiplier = itr == CreatureMultipliers.end() ? 1.0f : itr->second;
+        float multiplier = itr == CreatureMultipliers.end() ? 1.0f : ForMode(itr->second, mode);
         if (spellInfo)
             if (auto spell = CreatureSpellMultipliers.find({ creature->GetEntry(), spellInfo->Id });
                 spell != CreatureSpellMultipliers.end())
-                multiplier *= spell->second;
+                multiplier *= ForMode(spell->second, mode);
         return multiplier;
     }
 }
@@ -143,20 +160,29 @@ public:
         LOG_INFO("server.loading", ">> Loaded {} CoA dungeon boss entries (trash spell cap exempt)", Bosses.size());
         CreatureMultipliers.clear();
         CreatureSpellMultipliers.clear();
+        uint32 creatureRows = 0;
         if (PreparedQueryResult result = WorldDatabase.Query(WorldDatabase.GetPreparedStatement(WORLD_SEL_COA_DUNGEON_CREATURE_DAMAGE)))
         {
             do
             {
                 Field* fields = result->Fetch();
                 uint32 const entry = fields[0].Get<uint32>();
-                if (uint32 const spellId = fields[1].Get<uint32>())
-                    CreatureSpellMultipliers[{ entry, spellId }] = fields[2].Get<float>();
+                uint32 const spellId = fields[1].Get<uint32>();
+                ModeMultiplier row{ fields[3].Get<uint8>(), fields[2].Get<float>() };
+                if (!DungeonMode::IsValid(row.modes))
+                {
+                    LOG_ERROR("sql.sql", "coa_dungeon_creature_damage entry {} spell {} has invalid modes {}, using all modes",
+                        entry, spellId, row.modes);
+                    row.modes = DungeonMode::All;
+                }
+                if (spellId)
+                    CreatureSpellMultipliers[{ entry, spellId }].push_back(row);
                 else
-                    CreatureMultipliers[entry] = fields[2].Get<float>();
+                    CreatureMultipliers[entry].push_back(row);
+                ++creatureRows;
             } while (result->NextRow());
         }
-        LOG_INFO("server.loading", ">> Loaded {} CoA dungeon creature damage multipliers",
-            CreatureMultipliers.size() + CreatureSpellMultipliers.size());
+        LOG_INFO("server.loading", ">> Loaded {} CoA dungeon creature damage multipliers", creatureRows);
         HealShares.clear();
         if (QueryResult result = WorldDatabase.Query("SELECT entry, heal_pct FROM coa_dungeon_creature_heal"))
         {
