@@ -17,18 +17,8 @@ INSERT INTO `gameobject` (`guid`, `id`, `map`, `zoneId`, `areaId`, `spawnMask`, 
 (9998511, 2302015, 0, 0, 0, 1, 1, -6886.0, -655.0, 433.1, 0, 0, 0, 0, 1, 30, 100, 1, '', 0, 'Thane\'s Seal, Thaurgrim\'s Wound clue by Nagrim (estimated)');
 
 DELETE FROM `smart_scripts` WHERE `entryorguid` BETWEEN 2302012 AND 2302015 AND `source_type` = 1;
-INSERT INTO `smart_scripts` (`entryorguid`, `source_type`, `id`, `link`, `event_type`, `event_phase_mask`, `event_chance`, `event_flags`, `event_param1`, `event_param2`, `event_param3`, `event_param4`, `event_param5`, `event_param6`, `action_type`, `action_param1`, `action_param2`, `action_param3`, `action_param4`, `action_param5`, `action_param6`, `target_type`, `target_param1`, `target_param2`, `target_param3`, `target_param4`, `target_x`, `target_y`, `target_z`, `target_o`, `comment`) VALUES
-(2302012, 1, 0, 0, 64, 0, 100, 0, 1, 0, 0, 0, 0, 0, 33, 165516, 0, 0, 0, 0, 0, 7, 0, 0, 0, 0, 0, 0, 0, 0, 'Guild Orders - On Use - Quest Credit Clues of the plot gathered'),
-(2302013, 1, 0, 0, 64, 0, 100, 0, 1, 0, 0, 0, 0, 0, 33, 165516, 0, 0, 0, 0, 0, 7, 0, 0, 0, 0, 0, 0, 0, 0, 'Shadowburn Ledger - On Use - Quest Credit Clues of the plot gathered'),
-(2302014, 1, 0, 0, 64, 0, 100, 0, 1, 0, 0, 0, 0, 0, 33, 165516, 0, 0, 0, 0, 0, 7, 0, 0, 0, 0, 0, 0, 0, 0, 'Dun Kazad Shipment - On Use - Quest Credit Clues of the plot gathered'),
-(2302015, 1, 0, 0, 64, 0, 100, 0, 1, 0, 0, 0, 0, 0, 33, 165516, 0, 0, 0, 0, 0, 7, 0, 0, 0, 0, 0, 0, 0, 0, 'Thane\'s Seal - On Use - Quest Credit Clues of the plot gathered');
 
 DELETE FROM `conditions` WHERE `SourceTypeOrReferenceId` = 22 AND `SourceGroup` = 1 AND `SourceEntry` BETWEEN 2302012 AND 2302015 AND `SourceId` = 1;
-INSERT INTO `conditions` (`SourceTypeOrReferenceId`, `SourceGroup`, `SourceEntry`, `SourceId`, `ElseGroup`, `ConditionTypeOrReference`, `ConditionTarget`, `ConditionValue1`, `ConditionValue2`, `ConditionValue3`, `NegativeCondition`, `ErrorType`, `ErrorTextId`, `ScriptName`, `Comment`) VALUES
-(22, 1, 2302012, 1, 0, 9, 0, 175190, 0, 0, 0, 0, 0, '', 'Guild Orders - only while Thaurgrim\'s Wound is in progress'),
-(22, 1, 2302013, 1, 0, 9, 0, 175190, 0, 0, 0, 0, 0, '', 'Shadowburn Ledger - only while Thaurgrim\'s Wound is in progress'),
-(22, 1, 2302014, 1, 0, 9, 0, 175190, 0, 0, 0, 0, 0, '', 'Dun Kazad Shipment - only while Thaurgrim\'s Wound is in progress'),
-(22, 1, 2302015, 1, 0, 9, 0, 175190, 0, 0, 0, 0, 0, '', 'Thane\'s Seal - only while Thaurgrim\'s Wound is in progress');
 
 DELETE FROM `quest_poi` WHERE `QuestID` = 175190;
 INSERT INTO `quest_poi` (`QuestID`, `id`, `ObjectiveIndex`, `MapID`, `WorldMapAreaId`, `Floor`, `Priority`, `Flags`) VALUES

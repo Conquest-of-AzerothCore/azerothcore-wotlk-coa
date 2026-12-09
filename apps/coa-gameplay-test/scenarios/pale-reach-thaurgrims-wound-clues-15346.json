@@ -6,23 +6,36 @@
     "gave that credit, so the quest could not be completed. The clue objects 2302012-2302015 (spawns 9998508-9998511,",
     "estimated positions) each give one credit while the quest is in progress. Expected: each clue raises the count",
     "by one, a second use of the same clue does not count, four clues complete the quest, and each clue rests on the",
-    "ground within 0.6 yd. The case joins world phase 1 to see the spawns."
+    "ground within 0.6 yd. Credit goes only to the character who investigates. The case joins world phase 1",
+    "to see the spawns."
   ],
   "timeout_ms": 180000,
   "location": {"map": 0, "x": -6706.0, "y": -645.0, "z": 425.1, "o": 3.1416},
   "players": [
-    {"id": "p", "race": 3, "class": 1, "level": 25}
+    {"id": "p", "race": 3, "class": 1, "level": 25},
+    {"id": "member", "race": 3, "class": 1, "level": 25}
   ],
   "steps": [
     {"action": "set_phase", "label": "Join world phase 1, where the clues are spawned", "actor": "p", "value": 1},
     {"action": "prepare_quest", "actor": "p", "quest": 175190, "complete": false},
     {"action": "teleport", "label": "Walk up to the Guild Orders", "actor": "p", "map": 0, "x": -6706.0, "y": -645.0,
      "z": 425.1, "o": 3.1416},
+    {"action": "set_phase", "actor": "member", "value": 1},
+    {"action": "prepare_quest", "actor": "member", "quest": 175190, "complete": false},
+    {"action": "teleport", "actor": "member", "map": 0, "x": -6706.0, "y": -645.0, "z": 425.1, "o": 3.1416},
+    {"action": "group", "actor": "p", "target": "member"},
     {"action": "assert", "label": "the Guild Orders is active for the quest", "actor": "p",
      "metric": "nearby_gameobject_quest_active", "entry": 2302012, "equals": 1, "within_ms": 5000},
     {"action": "use_nearby_gameobject", "label": "Investigate the Guild Orders", "actor": "p", "entry": 2302012},
     {"action": "assert", "label": "the Guild Orders gives clue 1 of 4", "actor": "p", "metric": "quest_objective_count",
      "quest": 175190, "equals": 1, "within_ms": 2000},
+    {"action": "assert", "label": "the nearby party member gets no credit", "actor": "member",
+     "metric": "quest_objective_count", "quest": 175190, "equals": 0},
+    {"action": "use_nearby_gameobject", "actor": "member", "entry": 2302012},
+    {"action": "assert", "label": "the party member can collect the same clue", "actor": "member",
+     "metric": "quest_objective_count", "quest": 175190, "equals": 1, "within_ms": 2000},
+    {"action": "assert", "label": "the first character still has one credit", "actor": "p",
+     "metric": "quest_objective_count", "quest": 175190, "equals": 1},
     {"action": "use_nearby_gameobject", "label": "Try to investigate the Guild Orders again", "actor": "p",
      "entry": 2302012},
     {"action": "wait", "ms": 1500},

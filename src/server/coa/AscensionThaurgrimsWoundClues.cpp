@@ -5,7 +5,7 @@
 
 namespace
 {
-constexpr Ascension::QuestClues ThaurgrimsWoundClues{ 175190, 2302012, "core.coa_thaurgrims_wound_clues", true };
+constexpr Ascension::QuestClues ThaurgrimsWoundClues{ 175190, 2302012, "core.coa_thaurgrims_wound_clues", true, 165516 };
 
 struct go_coa_thaurgrims_wound_clue : public Ascension::QuestClueAI
 {
