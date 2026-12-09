@@ -1,0 +1,99 @@
+###################################################################################################
+#  mod-coa-combatlog
+#
+#  Server-side combat logging. Every eligible dungeon, raid or world boss instance writes one
+#  NDJSON v1 ("coaclog" v1) stream: instance metadata, player rosters (class, specialization,
+#  role, item level, guild, talents, gear), creatures, encounters, Mythic+ runs and combat events.
+#  Logging is off by default; with CoaCombatLog.Enable = 0 the core combat log hooks never fire.
+#  All keys are read again by ".reload config".
+###################################################################################################
+
+[worldserver]
+
+#    CoaCombatLog.Enable
+#        Description: Turn server-side combat logging on or off. Turning it off with ".reload config"
+#                     stops logging on every active instance at once. Turning it on applies to
+#                     instances created afterwards and to instances a player enters afterwards.
+#        Default:     0 - Off
+#                     1 - On
+
+CoaCombatLog.Enable = 0
+
+#    CoaCombatLog.LogDungeons
+#        Description: Log 5-player dungeons whose spawn mode is at least DungeonMinSpawnMode.
+#        Default:     1
+
+CoaCombatLog.LogDungeons = 1
+
+#    CoaCombatLog.LogRaids
+#        Description: Log raid instances listed in RaidMapIds.
+#        Default:     1
+
+CoaCombatLog.LogRaids = 1
+
+#    CoaCombatLog.LogWorldBosses
+#        Description: Log the world boss maps listed in WorldBossMapIds, whatever their map type.
+#        Default:     1
+
+CoaCombatLog.LogWorldBosses = 1
+
+#    CoaCombatLog.DungeonMinSpawnMode
+#        Description: Lowest dungeon spawn mode that is logged: 0 Normal, 1 Heroic, 2 Mythic (Mythic 0 and
+#                     Mythic+). The default leaves Normal dungeons out.
+#        Default:     1
+
+CoaCombatLog.DungeonMinSpawnMode = 1
+
+#    CoaCombatLog.RealmName
+#        Description: Realm name written in every log ("realm") and, lowercased to ASCII letters, digits and
+#                     dashes (at most 32 characters), at the start of every instance id ("uid").
+#        Default:     "Conquest of Azeroth"
+
+CoaCombatLog.RealmName = "Conquest of Azeroth"
+
+#    CoaCombatLog.SpoolDir
+#        Description: Directory of the local spool (active/, ready/, failed/). A relative path is relative
+#                     to the worldserver working directory.
+#        Default:     "combatlogs"
+
+CoaCombatLog.SpoolDir = "combatlogs"
+
+#    CoaCombatLog.SpoolMaxBytes
+#        Description: Size cap of the spool in bytes. The oldest ready archives are evicted beyond it.
+#        Default:     5368709120 - 5 GiB
+
+CoaCombatLog.SpoolMaxBytes = 5368709120
+
+#    CoaCombatLog.FlushIntervalMs
+#        Description: Longest time in milliseconds before buffered events are written to the spool.
+#        Default:     2000
+
+CoaCombatLog.FlushIntervalMs = 2000
+
+#    CoaCombatLog.QueueCapacity
+#        Description: Events buffered in memory per instance. Events beyond it are dropped and counted,
+#                     combat is never slowed down.
+#        Default:     32768
+
+CoaCombatLog.QueueCapacity = 32768
+
+#    CoaCombatLog.WorldBossMapIds
+#        Description: Comma separated world boss map ids. Their encounters start when the world boss is
+#                     first engaged and end when it dies (kill) or resets (wipe).
+#        Default:     "880,881,882,883,884,889,890"
+
+CoaCombatLog.WorldBossMapIds = "880,881,882,883,884,889,890"
+
+#    CoaCombatLog.RaidMapIds
+#        Description: Comma separated raid map ids that are logged. Empty logs every raid.
+#        Default:     "249,309,409,469,509,531,533"
+
+CoaCombatLog.RaidMapIds = "249,309,409,469,509,531,533"
+
+#    CoaCombatLog.MinSignificantEvents
+#        Description: An instance log is kept only with at least this many significant events (encounter
+#                     starts, and damage dealt by players or their pets to creatures that are not critters
+#                     or totems). Smaller logs are discarded.
+#        Default:     1
+
+CoaCombatLog.MinSignificantEvents = 1

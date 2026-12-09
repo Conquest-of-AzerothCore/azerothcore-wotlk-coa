@@ -18,6 +18,7 @@
 #include "ScriptMgr.h"
 #include "ScriptDefines/AllMapScript.h"
 #include "ScriptDefines/AllSpellScript.h"
+#include "ScriptDefines/CombatLogScript.h"
 #include "ScriptDefines/GlobalScript.h"
 #include "ScriptDefines/MiscScript.h"
 #include "ScriptDefines/PlayerScript.h"
@@ -59,6 +60,7 @@ TestMap::~TestMap()
     // crash on uninitialized vectors during Object/Unit/Map operations
     ScriptRegistry<AllMapScript>::InitEnabledHooksIfNeeded(ALLMAPHOOK_END);
     ScriptRegistry<AllSpellScript>::InitEnabledHooksIfNeeded(ALLSPELLHOOK_END);
+    ScriptRegistry<CombatLogScript>::InitEnabledHooksIfNeeded(COMBATLOGHOOK_END);
     ScriptRegistry<GlobalScript>::InitEnabledHooksIfNeeded(GLOBALHOOK_END);
     ScriptRegistry<MiscScript>::InitEnabledHooksIfNeeded(MISCHOOK_END);
     ScriptRegistry<PlayerScript>::InitEnabledHooksIfNeeded(PLAYERHOOK_END);

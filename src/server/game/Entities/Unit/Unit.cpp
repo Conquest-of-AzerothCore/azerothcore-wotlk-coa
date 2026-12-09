@@ -2479,6 +2479,11 @@ void Unit::DealDamageShieldDamage(Unit* victim)
         data << uint32(i_spellProto->GetSchoolMask());
         victim->SendMessageToSet(&data, true);
 
+        if (Map* map = FindMap(); map && map->IsCombatLoggingEnabled())
+            sScriptMgr->OnCombatLogDamage(map, victim, victim->GetGUID(), this, i_spellProto->Id,
+                i_spellProto->GetSchoolMask(), CombatLogDamageKind::Shield, damage, overkill > 0 ? overkill : 0, absorb,
+                dmgInfo.GetResist(), 0, false);
+
         Unit::DealDamage(victim, this, damage, 0, SPELL_DIRECT_DAMAGE, i_spellProto->GetSchoolMask(), i_spellProto, true);
     }
 }
@@ -7782,6 +7787,11 @@ void Unit::SendSpellNonMeleeDamageLog(SpellNonMeleeDamage* log)
     //    data << float(log->CrushChance);
     //}
     SendMessageToSet(&data, true);
+
+    if (Map* map = FindMap(); map && map->IsCombatLoggingEnabled())
+        sScriptMgr->OnCombatLogDamage(map, log->attacker, log->attacker ? log->attacker->GetGUID() : ObjectGuid::Empty,
+            log->target, log->spellInfo->Id, log->schoolMask, CombatLogDamageKind::Spell, damage,
+            overkill > 0 ? overkill : 0, absorb, log->resist, log->blocked, (log->HitInfo & SPELL_HIT_TYPE_CRIT) != 0);
 }
 
 void Unit::SendSpellNonMeleeDamageLog(Unit* target, SpellInfo const* spellInfo, uint32 Damage, SpellSchoolMask damageSchoolMask, uint32 AbsorbedDamage, uint32 Resist, bool PhysicalDamage, uint32 Blocked, bool CriticalHit /*= false*/, bool Split /*= false*/)
@@ -7867,6 +7877,11 @@ void Unit::SendPeriodicAuraLog(SpellPeriodicAuraLogInfo* pInfo)
                 data << uint32(absorb);                         // absorb
                 data << uint32(pInfo->resist);                  // resist
                 data << uint8(pInfo->critical);                 // new 3.1.2 critical tick
+
+                if (Map* map = FindMap(); map && map->IsCombatLoggingEnabled())
+                    sScriptMgr->OnCombatLogDamage(map, aura->GetCaster(), aura->GetCasterGUID(), this, aura->GetId(),
+                        aura->GetSpellInfo()->GetSchoolMask(), CombatLogDamageKind::Periodic, damage, pInfo->overDamage,
+                        absorb, pInfo->resist, 0, pInfo->critical);
             }
             break;
         case SPELL_AURA_PERIODIC_HEAL:
@@ -7875,11 +7890,17 @@ void Unit::SendPeriodicAuraLog(SpellPeriodicAuraLogInfo* pInfo)
             data << uint32(pInfo->overDamage);              // overheal
             data << uint32(pInfo->absorb);                  // absorb
             data << uint8(pInfo->critical);                 // new 3.1.2 critical tick
+            if (Map* map = FindMap(); map && map->IsCombatLoggingEnabled())
+                sScriptMgr->OnCombatLogHeal(map, aura->GetCaster(), aura->GetCasterGUID(), this, aura->GetId(), true,
+                    pInfo->damage, pInfo->overDamage, pInfo->absorb, pInfo->critical);
             break;
         case SPELL_AURA_OBS_MOD_POWER:
         case SPELL_AURA_PERIODIC_ENERGIZE:
             data << uint32(aura->GetMiscValue());           // power type
             data << uint32(pInfo->damage);                  // damage
+            if (Map* map = FindMap(); map && map->IsCombatLoggingEnabled())
+                sScriptMgr->OnCombatLogEnergize(map, aura->GetCaster(), aura->GetCasterGUID(), this, aura->GetId(),
+                    uint8(aura->GetMiscValue()), pInfo->damage);
             break;
         case SPELL_AURA_PERIODIC_MANA_LEECH:
             data << uint32(aura->GetMiscValue());           // power type
@@ -7906,6 +7927,9 @@ void Unit::SendSpellMiss(Unit* target, uint32 spellID, SpellMissInfo missInfo)
     data << uint8(missInfo);
     // end loop
     SendMessageToSet(&data, true);
+
+    if (Map* map = FindMap(); map && map->IsCombatLoggingEnabled())
+        sScriptMgr->OnCombatLogMiss(map, this, target, spellID, true, uint8(missInfo), 0);
 }
 
 void Unit::SendSpellDamageResist(Unit* target, uint32 spellId)
@@ -7926,6 +7950,41 @@ void Unit::SendSpellDamageImmune(Unit* target, uint32 spellId)
     data << uint32(spellId);
     data << uint8(0); // bool - log format: 0-default, 1-debug
     SendMessageToSet(&data, true);
+
+    if (Map* map = FindMap(); map && map->IsCombatLoggingEnabled())
+        sScriptMgr->OnCombatLogMiss(map, this, target, spellId, true, SPELL_MISS_IMMUNE, 0);
+}
+
+static SpellMissInfo CombatLogSwingMissInfo(CalcDamageInfo const& damageInfo, uint32 damage)
+{
+    if (damageInfo.HitInfo & HITINFO_MISS)
+        return damageInfo.TargetState == VICTIMSTATE_EVADES ? SPELL_MISS_EVADE : SPELL_MISS_MISS;
+
+    switch (damageInfo.TargetState)
+    {
+        case VICTIMSTATE_DODGE:
+            return SPELL_MISS_DODGE;
+        case VICTIMSTATE_PARRY:
+            return SPELL_MISS_PARRY;
+        case VICTIMSTATE_BLOCKS:
+            return SPELL_MISS_BLOCK;
+        case VICTIMSTATE_EVADES:
+            return SPELL_MISS_EVADE;
+        case VICTIMSTATE_IS_IMMUNE:
+            return SPELL_MISS_IMMUNE;
+        case VICTIMSTATE_DEFLECTS:
+            return SPELL_MISS_DEFLECT;
+        default:
+            break;
+    }
+
+    if (damage)
+        return SPELL_MISS_NONE;
+    if (damageInfo.HitInfo & HITINFO_FULL_ABSORB)
+        return SPELL_MISS_ABSORB;
+    if (damageInfo.HitInfo & HITINFO_FULL_RESIST)
+        return SPELL_MISS_RESIST;
+    return SPELL_MISS_NONE;
 }
 
 void Unit::SendAttackStateUpdate(CalcDamageInfo* damageInfo)
@@ -8014,6 +8073,22 @@ void Unit::SendAttackStateUpdate(CalcDamageInfo* damageInfo)
     }
 
     SendMessageToSet(&data, true);
+
+    if (Map* map = FindMap(); map && map->IsCombatLoggingEnabled())
+    {
+        uint32 const damage = tmpDamage[0] + tmpDamage[1];
+        uint32 const absorbed = tmpAbsorb[0] + tmpAbsorb[1];
+        if (SpellMissInfo const missInfo = CombatLogSwingMissInfo(*damageInfo, damage))
+            sScriptMgr->OnCombatLogMiss(map, damageInfo->attacker, damageInfo->target, 0, false, uint8(missInfo),
+                missInfo == SPELL_MISS_ABSORB ? absorbed : 0);
+        else
+            sScriptMgr->OnCombatLogDamage(map, damageInfo->attacker,
+                damageInfo->attacker ? damageInfo->attacker->GetGUID() : ObjectGuid::Empty, damageInfo->target, 0,
+                damageInfo->damages[0].damageSchoolMask | (count > 1 ? damageInfo->damages[1].damageSchoolMask : 0),
+                CombatLogDamageKind::Swing, damage, overkill < 0 ? 0 : overkill, absorbed,
+                damageInfo->damages[0].resist + damageInfo->damages[1].resist, damageInfo->blocked_amount,
+                (damageInfo->HitInfo & HITINFO_CRITICALHIT) != 0);
+    }
 }
 
 void Unit::SendAttackStateUpdate(uint32 HitInfo, Unit* target, uint8 /*SwingType*/, SpellSchoolMask damageSchoolMask, uint32 Damage, uint32 AbsorbDamage, uint32 Resist, VictimState TargetState, uint32 BlockedAmount)
@@ -9430,6 +9505,10 @@ void Unit::SendHealSpellLog(HealInfo const& healInfo, bool critical)
     data << uint8(critical ? 1 : 0);
     data << uint8(0); // unused
     SendMessageToSet(&data, true);
+
+    if (Map* map = FindMap(); map && map->IsCombatLoggingEnabled())
+        sScriptMgr->OnCombatLogHeal(map, this, GetGUID(), healInfo.GetTarget(), healInfo.GetSpellInfo()->Id, false,
+            healInfo.GetHeal(), overheal, healInfo.GetAbsorb(), critical);
 }
 
 int32 Unit::HealBySpell(HealInfo& healInfo, bool critical)
@@ -9459,6 +9538,9 @@ void Unit::SendEnergizeSpellLog(Unit* victim, uint32 spellID, uint32 damage, Pow
     data << uint32(powerType);
     data << uint32(damage);
     SendMessageToSet(&data, true);
+
+    if (Map* map = FindMap(); map && map->IsCombatLoggingEnabled())
+        sScriptMgr->OnCombatLogEnergize(map, this, GetGUID(), victim, spellID, uint8(powerType), damage);
 }
 
 void Unit::EnergizeBySpell(Unit* victim, uint32 spellID, uint32 damage, Powers powerType)
@@ -15914,6 +15996,9 @@ void Unit::Kill(Unit* killer, Unit* victim, bool durabilityLoss, WeaponAttackTyp
         LOG_DEBUG("entities.unit", "SET DeathState::JustDied");
         victim->setDeathState(DeathState::JustDied);
     }
+
+    if (Map* map = victim->FindMap(); map && map->IsCombatLoggingEnabled())
+        sScriptMgr->OnCombatLogDeath(map, victim, killer);
 
     // Inform pets (if any) when player kills target)
     // MUST come after victim->setDeathState(DeathState::JustDied); or pet next target

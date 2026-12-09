@@ -689,6 +689,28 @@ public: /* AllMapScript */
     void OnBeforeCreateInstanceScript(InstanceMap* instanceMap, InstanceScript** instanceData, bool load, std::string data, uint32 completedEncounterMask);
     void OnDestroyInstance(MapInstanced* mapInstanced, Map* map);
 
+public: /* CombatLogScript */
+    void OnCombatLogDamage(Map* map, Unit const* source, ObjectGuid sourceGuid, Unit const* target, uint32 spellId,
+        uint32 schoolMask, CombatLogDamageKind kind, uint32 amount, uint32 overkill, uint32 absorbed, uint32 resisted,
+        uint32 blocked, bool crit);
+    void OnCombatLogMiss(Map* map, Unit const* source, Unit const* target, uint32 spellId, bool isSpell,
+        uint8 missInfo, uint32 absorbed);
+    void OnCombatLogHeal(Map* map, Unit const* source, ObjectGuid sourceGuid, Unit const* target, uint32 spellId,
+        bool isPeriodic, uint32 amount, uint32 overheal, uint32 absorbed, bool crit);
+    void OnCombatLogAura(Map* map, Unit const* caster, ObjectGuid casterGuid, Unit const* target, uint32 spellId,
+        CombatLogAuraOp op, uint16 stacks, bool isDebuff);
+    void OnCombatLogCast(Map* map, Unit const* caster, Unit const* target, uint32 spellId, bool isGo);
+    void OnCombatLogDispel(Map* map, Unit const* caster, Unit const* target, uint32 spellId, uint32 extraSpellId,
+        CombatLogDispelOp op);
+    void OnCombatLogEnergize(Map* map, Unit const* source, ObjectGuid sourceGuid, Unit const* target, uint32 spellId,
+        uint8 powerType, uint32 amount);
+    void OnCombatLogDeath(Map* map, Unit const* victim, Unit const* killer);
+    void OnCombatLogEncounterState(Map* map, uint32 encounterId, uint32 bossEntry, char const* bossName, uint8 state);
+    void OnCombatLogMythicPlusStart(Map* map, uint32 lfgId, uint32 level, std::vector<uint32> const& affixes,
+        uint32 timeLimitMs, uint32 forcesReq);
+    void OnCombatLogMythicPlusEnd(Map* map, bool completed, bool timed, uint32 elapsedMs, uint32 forces,
+        uint32 forcesReq);
+
 public: /* BattlefieldScript */
     void OnBattlefieldPlayerEnterZone(Battlefield* bf, Player* player);
     void OnBattlefieldPlayerLeaveZone(Battlefield* bf, Player* player);

@@ -47,7 +47,8 @@ static constexpr int32 UPDATE_TARGET_MAP_INTERVAL = 500;
 
 AuraApplication::AuraApplication(Unit* target, Unit* caster, Aura* aura, uint8 effMask):
     _target(target), _base(aura), _removeMode(AURA_REMOVE_NONE), _slot(MAX_AURAS),
-    _flags(AFLAG_NONE), _effectsToApply(effMask), _needClientUpdate(false), _disableMask(0)
+    _flags(AFLAG_NONE), _effectsToApply(effMask), _needClientUpdate(false), _combatLogShown(false),
+    _combatLogStacks(0), _disableMask(0)
 {
     ASSERT(GetTarget() && GetBase());
 
@@ -239,6 +240,20 @@ void AuraApplication::ClientUpdate(bool remove)
 
     sScriptMgr->OnSendAuraUpdate(_target, nullptr, this, remove);
     _target->SendMessageToSet(&data, true);
+
+    if (Map* map = _target->FindMap(); map && map->IsCombatLoggingEnabled())
+    {
+        Aura const* aura = GetBase();
+        uint8 const shownCount = aura->GetSpellInfo()->StackAmount ? aura->GetStackAmount() : aura->GetCharges();
+        uint8 const stacks = remove ? 0 : shownCount;
+        CombatLogAuraOp const op = remove ? CombatLogAuraOp::Removed
+            : !_combatLogShown ? CombatLogAuraOp::Applied
+            : stacks != _combatLogStacks ? CombatLogAuraOp::Dose : CombatLogAuraOp::Refreshed;
+        _combatLogShown = !remove;
+        _combatLogStacks = stacks;
+        sScriptMgr->OnCombatLogAura(map, aura->GetCaster(), aura->GetCasterGUID(), _target, aura->GetId(), op, stacks,
+            !IsPositive());
+    }
 }
 
 uint8 Aura::BuildEffectMaskForOwner(SpellInfo const* spellProto, uint8 avalibleEffectMask, WorldObject* owner)

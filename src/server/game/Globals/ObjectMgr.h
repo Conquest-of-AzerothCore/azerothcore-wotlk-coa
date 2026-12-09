@@ -857,6 +857,23 @@ public:
 
     [[nodiscard]] QuestMap const& GetQuestTemplates() const { return _questTemplates; }
 
+    void SetQuestTemplateForTest(uint32 questId, Quest* quest)
+    {
+        if (quest)
+        {
+            _questTemplates[questId] = quest;
+            if (questId >= _questTemplatesFast.size())
+                _questTemplatesFast.resize(questId + 1, nullptr);
+            _questTemplatesFast[questId] = quest;
+        }
+        else
+        {
+            _questTemplates.erase(questId);
+            if (questId < _questTemplatesFast.size())
+                _questTemplatesFast[questId] = nullptr;
+        }
+    }
+
     [[nodiscard]] uint32 GetQuestForAreaTrigger(uint32 Trigger_ID) const
     {
         QuestAreaTriggerContainer::const_iterator itr = _questAreaTriggerStore.find(Trigger_ID);
