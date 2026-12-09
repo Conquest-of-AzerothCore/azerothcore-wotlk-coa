@@ -447,7 +447,6 @@ UPDATE `creature_template` SET `DamageModifier` = 33.463 WHERE `entry` = 239700;
 UPDATE `creature_template` SET `DamageModifier` = 14.926 WHERE `entry` = 113282; -- Noxxion Heroic auto-hit x0.85
 UPDATE `creature_template` SET `DamageModifier` = 32.189 WHERE `entry` = 213282; -- Noxxion Mythic auto-hit x0.85
 
-
 -- Scarlet Monastery: Herod's Mythic health down to 812k; Heroic stays Mythic / 1.3.
 UPDATE `coa_dungeon_health` SET `max_health` = 812000, `evidence` = 'tuning', `source` = 'Herod lowered to 812k on Mythic, tuning round 1'
 WHERE `map_id` = 189 AND `difficulty` = 2 AND `creature_entry` = 3975;
@@ -460,13 +459,14 @@ UPDATE `creature_template` SET `DamageModifier` = 19.7 WHERE `entry` = 107273;
 
 -- Blackfathom Deeps: the Aku'mai Servants had no Heroic or Mythic template and hit for 90 on Mythic. They get the elites'
 -- level 61 templates and DamageModifier (Heroic 4.37, Mythic 11.14), about 950 a hit on Mythic, the dungeon's median.
-DELETE FROM `creature_template` WHERE `entry` IN (104978, 204978);
 DROP TEMPORARY TABLE IF EXISTS `coa_tuning_copy`;
 CREATE TEMPORARY TABLE `coa_tuning_copy` AS SELECT * FROM `creature_template` WHERE `entry` = 4978;
 UPDATE `coa_tuning_copy` SET `entry` = `entry` + 100000;
-INSERT INTO `creature_template` SELECT * FROM `coa_tuning_copy`;
+INSERT INTO `creature_template` SELECT * FROM `coa_tuning_copy`
+ON DUPLICATE KEY UPDATE `name` = VALUES(`name`);
 UPDATE `coa_tuning_copy` SET `entry` = `entry` + 100000;
-INSERT INTO `creature_template` SELECT * FROM `coa_tuning_copy`;
+INSERT INTO `creature_template` SELECT * FROM `coa_tuning_copy`
+ON DUPLICATE KEY UPDATE `name` = VALUES(`name`);
 DROP TEMPORARY TABLE `coa_tuning_copy`;
 UPDATE `creature_template` SET `difficulty_entry_1` = 0, `difficulty_entry_2` = 0, `difficulty_entry_3` = 0, `AIName` = '', `ScriptName` = ''
 WHERE `entry` IN (104978, 204978);
