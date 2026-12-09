@@ -31336,6 +31336,1483 @@
       ],
       "settle_ms": 1600,
       "observe_source": "806201 (the bonus hit of Discovery 500116 Effect[1] aura 42, cast directly as in slope_discovery) Effect[0] SPELL_EFFECT_NORMALIZED_WEAPON_DMG, DmgClass 1 without SPELL_ATTR2_AUTO_REPEAT: BASE_ATTACK (Spell.cpp:616-621), so the main-hand staff 2535 (84.53 to 119.41, normalized speed 3.3) plus attack power / 14 x 3.3, not the wand. Its points: BasePoints 0 + DieSides 1 + RealPointsPerLevel 1.25 x 50 levels (int 62) = 63 at level 60 (class file effect_overrides 806201, ruling G-44: the server follows the DBC value at the cap level), plus the chronomancer_weapon_power_terms terms 0.212 x Arcane spell power + 0.25 x Spirit + 0.1 x ranged attack power (AscensionChronomancerTime.cpp:678-695), read through the 704197 tooltip formula with the measured stats (value_overrides). School Arcane, spell penetration 823764 on the caster: unresisted. 40 casts; the control arm knows 704197 and casts nothing (0 hits of 806201). On Q-ch-18 B (F42 removes the per-level points) the effect_overrides entry and value_overrides go, and the same entry judges the description's base 1."
+    },
+    {
+      "spell": 520875,
+      "name": "Reverse Engineering: the forced proc raises spell haste by 15% (one Unmake)",
+      "kind": "metric_delta",
+      "variant": "re_haste",
+      "label_suffix": "re_haste",
+      "quote": "Periodic damage and healing now has a $h% chance to increase your haste by $520936s1% for $520936d and grant allies Replenishment.",
+      "trigger_spell": 574345,
+      "gate_spell": 520875,
+      "forced_roll": 520875,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1376,
+      "metric": "cast_speed_multiplier",
+      "fields": {},
+      "before_expected": 1.0,
+      "expected": 0.869565,
+      "tolerance": 0.0005,
+      "wait_ms": 1900,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          520936,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "520875 Effect[1] aura 42 -> 520936 (Effect[0] aura 216 SPELL_AURA_HASTE_SPELLS BasePoints 14 + 1 = 15 % = $520936s1, Effect[1] aura 192 melee haste 15 %, DurationIndex 32 = 6000 ms); spell_proc 520875 ProcFlags 262144, Chance 15, forced to 100 % (forced_roll, as re_duration). One Unmake 574345 at the dummy, read 1900 ms after the cast as re_duration: 520936 cleared at each phase start; cast_speed_multiplier 1.0 without the talent and 1 / 1.15 = 0.869565 with it (Unit::ApplyCastTimePercentMod, as 520874 spell_haste)."
+    },
+    {
+      "spell": 520875,
+      "name": "Reverse Engineering: the forced proc raises melee haste by 15% (one Unmake)",
+      "kind": "metric_delta",
+      "variant": "re_melee",
+      "label_suffix": "re_melee",
+      "quote": "Periodic damage and healing now has a $h% chance to increase your haste by $520936s1% for $520936d and grant allies Replenishment.",
+      "trigger_spell": 574345,
+      "gate_spell": 520875,
+      "forced_roll": 520875,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1376,
+      "metric": "attack_time_ms",
+      "fields": {
+        "hand": 0
+      },
+      "before_expected": 3300,
+      "expected": 2869.57,
+      "tolerance": 1,
+      "wait_ms": 1900,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          520936,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "520936 Effect[1] aura 192 MOD_MELEE_RANGED_HASTE BasePoints 14 + 1 = 15 %; the class weapon 2535 swings every 3300 ms: 3300 / 1.15 = 2869.57 ms with the talent, 3300 without (shape of 520874 melee_haste). Same fixture as re_haste."
+    },
+    {
+      "spell": 520875,
+      "name": "Reverse Engineering: the forced proc grants a grouped ally Replenishment",
+      "kind": "metric_delta",
+      "variant": "re_ally_replenish",
+      "label_suffix": "re_ally_replenish",
+      "quote": "Periodic damage and healing now has a $h% chance to increase your haste by $520936s1% for $520936d and grant allies Replenishment.",
+      "trigger_spell": 574345,
+      "gate_spell": 520875,
+      "forced_roll": 520875,
+      "target": "dummy",
+      "measure_actor": "ally",
+      "cast_power": 1376,
+      "ally_arm": {
+        "allies": 1,
+        "ally_auras": [
+          [
+            1257670,
+            0,
+            "ally",
+            "caster"
+          ]
+        ]
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 1257670
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 1900,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "520875 Effect[0] aura 42 -> Replenishment 1257670 (Effect[0] aura 24 periodic energize, TargetA 56 TARGET_UNIT_CASTER_AREA_RAID, radius index 12 = 100 yd, DurationIndex 8 = 15000 ms); roll forced (forced_roll). One Unmake 574345 at the dummy; 1257670 cleared on the grouped ally at each phase start; read on the ally 1900 ms after the cast: 0 without the talent, 1 with it."
+    },
+    {
+      "spell": 520875,
+      "name": "Reverse Engineering: the haste buff 520936 lasts 6 sec (held at 5700 ms, gone at 6300 ms)",
+      "kind": "metric_delta",
+      "variant": "re_lasts",
+      "label_suffix": "re_lasts",
+      "quote": "Periodic damage and healing now has a $h% chance to increase your haste by $520936s1% for $520936d and grant allies Replenishment.",
+      "trigger_spell": 520936,
+      "target": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 520936,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "wait_ms": 5700,
+      "expiry_wait_ms": 600,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          5550,
+          5950
+        ],
+        "expired": [
+          6050,
+          6600
+        ]
+      },
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "520936 DurationIndex 32 = 6000 ms ($520936d); the proc of 520875 casts this spell on the caster (re_rate, re_haste). The buff is cast directly (instant, self) in the second phase only: absent with no cast (0), present 5700 ms after the cast (1), gone 6300 ms after it (0): the end lies in (5700, 6300] ms against the stated 6000 ms."
+    },
+    {
+      "spell": 560129,
+      "name": "Elder Wand: ten stacks of 560128 raise Artificer's Wand damage on the target by 30%",
+      "kind": "hit_ratio",
+      "variant": "elder_aw_bonus",
+      "label_suffix": "elder_aw_bonus",
+      "quote": "Your Wand attacks now have a $h% chance to increase the damage of Artificer's Wand against the target by $560128s1% for $560128d,",
+      "expected": 1.3,
+      "cast_power": 1376,
+      "critical": false,
+      "trials": 17,
+      "parts": 56,
+      "observe_spell": 561064,
+      "cast_spell": 561357,
+      "learn": [
+        804478
+      ],
+      "cast_wait_ms": 3500,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "casts": [
+          {
+            "spell": 560128,
+            "target": "dummy"
+          },
+          {
+            "spell": 560128,
+            "target": "dummy"
+          },
+          {
+            "spell": 560128,
+            "target": "dummy"
+          },
+          {
+            "spell": 560128,
+            "target": "dummy"
+          },
+          {
+            "spell": 560128,
+            "target": "dummy"
+          },
+          {
+            "spell": 560128,
+            "target": "dummy"
+          },
+          {
+            "spell": 560128,
+            "target": "dummy"
+          },
+          {
+            "spell": 560128,
+            "target": "dummy"
+          },
+          {
+            "spell": 560128,
+            "target": "dummy"
+          },
+          {
+            "spell": 560128,
+            "target": "dummy"
+          }
+        ]
+      },
+      "void_on_cast_failure": true,
+      "expected_source": "560128 Effect[0] aura 271 SPELL_AURA_MOD_DAMAGE_FROM_CASTER BasePoints 2 + 1 = 3 % ($560128s1) on class mask word 2 512 = Artificer's Wand damage 561064 (SpellFamilyFlags[2] 512), StackAmount 10 ($560128u), DurationIndex 8 = 15000 ms, instant, no global cooldown (StartRecoveryTime 0). The treatment casts 560128 ten times at the dummy before every observed Artificer's Wand 561357 (cast_spell, 2000 ms, two attacks 561064): the server builds 10 stacks of 3 % = +30 % from the caster; the control has none. Non-critical 561064 hits: 1.30 (band 2 points). 17 trials per part fit one scenario (the generator's limit with the ten casts), 8 parts: 272 hits per arm (first design; prove v1a-i measured a 99 % half-width of 2.52 points, a wand hit varies by about 11 %, not 6.5 %: insufficient_trials, 865 trials per arm needed); a wand hit (weapon 84.53-119.41 normalized plus the flat) varies by about 6.5 %, so the ratio's standard error is about 0.56 points and its 99 % half-width about 1.4 points, inside the 2-point band; a server without the stacks (1.00) or at one stack (1.03) misses 1.30 by more than 25 standard errors. Final design: 56 parts x 17 trials = 952 trials per arm (half-width about 1 point)."
+    },
+    {
+      "spell": 560129,
+      "name": "Elder Wand: the damage debuff 560128 lasts 15 sec (held at 14500 ms, gone at 15500 ms)",
+      "kind": "metric_delta",
+      "variant": "elder_lasts",
+      "label_suffix": "elder_lasts",
+      "quote": "Your Wand attacks now have a $h% chance to increase the damage of Artificer's Wand against the target by $560128s1% for $560128d,",
+      "trigger_spell": 560128,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 560128,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "wait_ms": 14500,
+      "expiry_wait_ms": 1000,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          14200,
+          14800
+        ],
+        "expired": [
+          15300,
+          15900
+        ]
+      },
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "560128 DurationIndex 8 = 15000 ms ($560128d), instant, TargetA 6; the proc of 560129 casts it on the target (elder_rate, elder_wot ...). Cast directly at the dummy in the second phase only: absent with no cast (0), present 14500 ms after the cast (1), gone 15500 ms after it (0)."
+    },
+    {
+      "spell": 706079,
+      "name": "Resonance: one Artificer's Wand (roll forced) cuts Hasten's 90 s cooldown by 1 s (cost gate)",
+      "kind": "cost_gate",
+      "variant": "res_gate",
+      "label_suffix": "res_gate",
+      "quote": "Casting Artificer's Wand or Crystal Cannon now has a $h% chance to reduce the cooldown of Hasten by $/1000;570084s1 sec.",
+      "gated_spell": 801304,
+      "resource": "cooldown",
+      "reduction": 1000,
+      "target": "caster",
+      "cast_power": 1376,
+      "after_casts": [
+        [
+          561357,
+          "dummy"
+        ]
+      ],
+      "after_wait_ms": 3500,
+      "forced_roll": 706079,
+      "learn": [
+        804478
+      ],
+      "cast_auras": [
+        {
+          "spell": 561357,
+          "auras": [
+            823764
+          ],
+          "reason": "spell penetration (aura 123 -9999 all schools) before every damaging cast, as the passing cooldown_ms entries of the same spells"
+        }
+      ],
+      "observe_source": "706079 Effect[0] aura 42 -> 570084 Effect[0] SPELL_EFFECT 165 BasePoints -1001 + 1 = -1000 ms ($/1000;570084s1 = 1 sec) on Hasten 801304 (EffectMiscValue 801304; RecoveryTime 90000, instant, TargetA 21: castable on the caster). Roll forced (forced_roll, as chaos_gate); one roll per completed Artificer's Wand cast (lane LA F25, res_aw reads one 570084 cast). Artificer's Wand 561357 (2000 ms cast, rank of 804478) at the dummy 3500 ms after the priming Hasten. Arms at 89500 ms (refused without, through with) and 88500 ms (refused with): exactly one cut of 1000 ms."
+    },
+    {
+      "spell": 706107,
+      "name": "Unmaker of Realities: Hasty Strike deals 30% of the hit that triggered it (roll forced)",
+      "kind": "metric_delta",
+      "variant": "hasty_share",
+      "label_suffix": "hasty_share",
+      "quote": "While Hasten is active the ally now has a $803382h% chance when they deal damage to strike the target an additional time equal to $803382s1% of the damage dealt.",
+      "trigger_spell": 520707,
+      "gate_spell": 706107,
+      "forced_roll": 801304,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1376,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          801304,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 803706,
+        "target": "dummy"
+      },
+      "ratio_to_metric": {
+        "metric": "spell_damage_total",
+        "fields": {
+          "spell": 520707,
+          "target": "dummy"
+        },
+        "increments": true,
+        "zero_base_before": true
+      },
+      "before_expected": 0,
+      "expected": 0.3,
+      "tolerance": 0.006,
+      "wait_ms": 1500,
+      "expire_ms": 3500,
+      "void_on_cast_failure": true,
+      "observe_source": "803382 Effect[0] aura 354 BasePoints 29 + 1 = 30 ($803382s1), TriggerSpell Hasty Strike 803706; spell_ascension_unmaker_of_realities hangs on Hasten 801304 (spell_proc Chance 25, rev_20260919_40) and casts 803706 with base point 0 = damage x percent / 100 (AscensionChronomancerTalents.cpp:148-157, percent from 803382 Effect[0]). Hasten 801304 set on the caster in both phases, its roll forced (forced_roll 801304, +1000 %: 25 % x 11). One Wand of Time 520707 at the dummy, crits off (16255 -100): the 803706 damage over the 520707 damage of the phase (increments). Before: 706107 unlearned, no Hasty Strike (0). After: 0.30; integer floors move it by at most 1 / hit (tolerance 0.006 for a hit above 170). Live (M-4-11): 199 of 558 paired strikes at 0.295-0.305. An alert is a fix note, not a retune."
+    },
+    {
+      "spell": 801294,
+      "name": "Rewind: the run speed is still raised 5700 ms after the cast",
+      "kind": "metric_delta",
+      "variant": "rewind_speed_held",
+      "label_suffix": "rewind_speed_held",
+      "quote": "and your movement speed is increased by $s3% for $d.",
+      "trigger_spell": 801294,
+      "target": "caster",
+      "setup_casts": [
+        804492
+      ],
+      "setup_in_before": true,
+      "cast_power": 1376,
+      "disable_regeneration": true,
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 1.0,
+      "expected": 1.5,
+      "tolerance": 0.01,
+      "wait_ms": 5700,
+      "game_time": {
+        "after": [
+          5550,
+          5950
+        ]
+      },
+      "expire_ms": 500,
+      "recorded_shift": {
+        "index": 0,
+        "dx": -15
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "801294 Effect[2] aura 31 MOD_INCREASE_SPEED BasePoints 49 + 1 = 50 % ($s3), DurationIndex 32 = 6000 ms ($d) (rewind_speed reads 1.5 at 800 ms). Infinite Clone 804492 set up in both phases (setup_in_before), Rewind cast in the second phase only (cast_in_before false): 1.0 with no Rewind, 1.5 read 5700 ms after the cast (game time 5550-5950). With rewind_speed_gone the end lies in (5700, 6300] ms against the stated 6000 ms.",
+      "cast_in_before": false
+    },
+    {
+      "spell": 801294,
+      "name": "Rewind: the run speed is back to 1.0 6300 ms after the cast",
+      "kind": "metric_delta",
+      "variant": "rewind_speed_gone",
+      "label_suffix": "rewind_speed_gone",
+      "quote": "and your movement speed is increased by $s3% for $d.",
+      "trigger_spell": 801294,
+      "target": "caster",
+      "setup_casts": [
+        804492
+      ],
+      "setup_in_before": true,
+      "cast_power": 1376,
+      "disable_regeneration": true,
+      "metric": "run_speed_rate",
+      "fields": {},
+      "before_expected": 1.0,
+      "expected": 1.0,
+      "tolerance": 0.01,
+      "wait_ms": 6300,
+      "game_time": {
+        "after": [
+          6050,
+          6600
+        ]
+      },
+      "expire_ms": 500,
+      "recorded_shift": {
+        "index": 0,
+        "dx": -15
+      },
+      "void_on_cast_failure": true,
+      "observe_source": "Same fixture as rewind_speed_held, read 6300 ms after the Rewind cast (game time 6050-6600): 1.0 in both phases; with rewind_speed_held at 1.5 at 5700 ms, the 50 % lasts (5700, 6300] ms against $d = 6000 ms (DurationIndex 32). A buff that outlasts $d reads 1.5 here.",
+      "cast_in_before": false
+    },
+    {
+      "spell": 503831,
+      "name": "Unearthed: three Chromatic Shard stacks add 18% crit chance to Chromatic Shard",
+      "kind": "metric_delta",
+      "variant": "unearthed_crit",
+      "label_suffix": "unearthed_crit",
+      "quote": "Damage dealt by Anomaly Spikes now also increases your damage and critical strike chance with Chromatic Shard by $s1% per stack.",
+      "trigger_spell": 60229,
+      "gate_spell": 503831,
+      "target": "caster",
+      "metric": "spell_done_crit_chance",
+      "fields": {
+        "spell": 567544,
+        "target": "caster"
+      },
+      "phase_auras": [
+        [
+          503829,
+          0,
+          "caster",
+          "caster"
+        ],
+        [
+          503829,
+          3,
+          "caster",
+          "caster"
+        ]
+      ],
+      "before_expected": 0,
+      "expected": 18,
+      "expected_gain": 18,
+      "tolerance": 0.01,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "503831 Effect[1] and Effect[2] (SPELLMOD on EFFECT2 and EFFECT3 of 503829) +6 per stack; 503829 Effect[2] SPELLMOD_CRIT base 0 on Chromatic Shard 567544 (DurationIndex 9 = 30000 ms). 503829 cleared then set to three stacks in each phase after the gate learn (so the stack amount is computed with 503831 known): without 503831 the stack adds 0 crit, with it 3 x 6 = 18. Learned contrast (gate 503831); Greatness 60229 is the harmless self cast, as crit_epoch. Readback with a learned contrast counts as behaviour (coverage METRIC_EVIDENCE). Deterministic: tolerance 0.01.",
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 582760,
+      "name": "Discordance: base damage 391-416 at level 60 (no spell power, no crit)",
+      "kind": "metric_delta",
+      "variant": "disc_amount",
+      "label_suffix": "disc_amount",
+      "quote": "Blast an enemy and up to ${$x1-1} nearby enemies for ${$m1+0+$SP*0.250505} Chromatic Damage.",
+      "trigger_spell": 582760,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 1376,
+      "learn": [
+        520166
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 582760,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 403.5,
+      "tolerance": 12.5,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "observe_source": "582760 Effect[0] BasePoints 390, DieSides 26 -> 391..416 at level 60 (no points per level); spell power 0 on the reference character; damage is not class-tuned. One Discordance at the dummy, crits off (16255 at -100), resistances off (823764). Before phase: no cast (0); after: one hit in [391, 416] -> expected 403.5, tolerance 12.5 covers every die roll, so the residual failure of a correct server is 0. A server adding the spell power term at a non-zero base or doubling the base misses the band. The existing 582760 hit_mean read insufficient_trials (c1/i0), so it cannot stand for this part.",
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 524853,
+      "name": "Arcane timestorm: each tick deals 138 at level 60 (no spell power, no crit)",
+      "kind": "metric_delta",
+      "variant": "arc_tick",
+      "label_suffix": "arc_tick",
+      "quote": "Create a timestorm around an enemy that causes them and up to $i nearby enemies to take ${($d*1000/$T1)*($m1+0+$SP*0.12)} Arcane damage,",
+      "trigger_spell": 524853,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 1376,
+      "phase_auras": [
+        [
+          804455,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_damage_max",
+      "fields": {
+        "spell": 524853,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 138,
+      "tolerance": 1,
+      "wait_ms": 4500,
+      "expire_ms": 500,
+      "observe_source": "524853 Effect[0] periodic damage BasePoints 134, RealPointsPerLevel 1.15, SpellLevel 57, DieSides 1: 134 + 1.15 x 3 + 1 = 138.45 -> 138 per tick at level 60 ($m1); amplitude 2000 ms ($T1); the tick count over $d is read by arc_lasts_*. One cast at the dummy with 804455 x1 (its CasterAuraSpell), crits and resistances off. Read the largest tick 4500 ms after the cast: 0 before (no cast), 138 after; tolerance 1 for the float truncation. Deterministic.",
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 560948,
+      "name": "Ahead of the Game: the tenth instance gives +60 spell power (DBC; tooltip formula differs)",
+      "kind": "metric_delta",
+      "variant": "ten_sp",
+      "label_suffix": "ten_sp",
+      "quote": "Every 10th instance of your damage dealt or healing now gives you",
+      "trigger_spell": 520707,
+      "target": "dummy",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "cast_power": 1376,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_power",
+      "fields": {
+        "school": 6
+      },
+      "before_expected": 0,
+      "expected": 60,
+      "expected_gain": 60,
+      "tolerance": 0.5,
+      "wait_ms": 1000,
+      "learn": [
+        520707,
+        560948
+      ],
+      "setup_casts": [
+        520707,
+        520707,
+        520707,
+        520707,
+        520707,
+        520707,
+        520707,
+        520707,
+        520707
+      ],
+      "setup_target": "dummy",
+      "setup_wait_ms": 5200,
+      "expire_ms": 500,
+      "observe_source": "592010 Effect[0] aura 345 ASCENSION_MOD_SPELL_POWER_FLAT BasePoints 9 + 1, RealPointsPerLevel 1.0 from SpellLevel 10: 10 + 50 = 60 at level 60 (M-4-6: the server follows the DBC). Fixture of ten_buff: nine setup hits then the tenth. Before: no trigger (0 gain); after: spell power +60, expected_gain 60, tolerance 0.5. Deterministic. Text lane: the tooltip formula $m1+$ppl1 renders 11, not 60.",
+      "void_on_cast_failure": true,
+      "refill_power_after_setup_casts": {
+        "power": 0
+      }
+    },
+    {
+      "spell": 560948,
+      "name": "Ahead of the Game: the spell power buff lasts 10 s (held 9500, gone 10500)",
+      "kind": "metric_delta",
+      "variant": "ten_lasts",
+      "label_suffix": "ten_lasts",
+      "quote": "Every 10th instance of your damage dealt or healing now gives you",
+      "trigger_spell": 520707,
+      "target": "dummy",
+      "cast_power": 1376,
+      "metric": "aura",
+      "fields": {
+        "spell": 592010,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "wait_ms": 9500,
+      "expiry_wait_ms": 1000,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          9350,
+          9750
+        ],
+        "expired": [
+          10250,
+          10800
+        ]
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "learn": [
+        520707,
+        560948
+      ],
+      "setup_casts": [
+        520707,
+        520707,
+        520707,
+        520707,
+        520707,
+        520707,
+        520707,
+        520707,
+        520707
+      ],
+      "setup_target": "dummy",
+      "setup_wait_ms": 5200,
+      "expire_ms": 500,
+      "tolerance": 0,
+      "observe_source": "592010 DurationIndex 1 = 10000 ms ($592010d); applied by the tenth hit at the trigger cast (ten_duration read 9000 at 1000 ms). Held 9500, gone 10500 ms after the trigger; ten_buff fixture.",
+      "void_on_cast_failure": true,
+      "refill_power_after_setup_casts": {
+        "power": 0
+      }
+    },
+    {
+      "spell": 572360,
+      "name": "Correct the Mistake: base heal 357-445 times the class tuning 0.8",
+      "kind": "metric_delta",
+      "variant": "correct_amount",
+      "label_suffix": "correct_amount",
+      "quote": "healing them for ${($m1+0+$BH*0.42)*((100+$887010ppl3)/100)}.",
+      "trigger_spell": 572360,
+      "target": "caster",
+      "cast_in_before": false,
+      "cast_power": 1376,
+      "caster_health": [
+        20000,
+        500000
+      ],
+      "phase_auras": [
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 572360,
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 321,
+      "tolerance": 36,
+      "wait_ms": 3500,
+      "expire_ms": 500,
+      "observe_source": "572360 Effect[0] SPELL_EFFECT_HEAL BasePoints 349, RealPointsPerLevel 3.697, SpellLevel 58, DieSides 89: 349 + 7.39 + 1..89 = 357..445 at level 60; 887010 healing done -20 % at level 60 (x0.8): 285.9..356.3 -> [285, 357]. BH 0 on the reference character. One cast (CastingTimeIndex 20 = 2500 ms) at the caster held at 20000 of 500000 health (no overheal), crits off. Before: no cast (0); after: expected 321, tolerance 36 covers every roll; residual failure 0. A server without the tuning (357..445) is out of the band above 357 on 87 % of rolls; the 572360 hit_mean is unmodelled (c1/i0).",
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 572357,
+      "name": "Time Means Nothing: the Chromatic Shard debuff raises spell damage taken by 10%",
+      "kind": "hit_ratio",
+      "variant": "tmn_taken",
+      "label_suffix": "tmn_taken",
+      "quote": "and damage dealt by Chromatic Shard now increases the target's spell damage taken by $572405s1% for $572405d.",
+      "expected": 1.1,
+      "cast_power": 1376,
+      "critical": false,
+      "trials": 68,
+      "observe_spell": 582760,
+      "learn": [
+        520166
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "casts": [
+          {
+            "spell": 572405,
+            "target": "dummy"
+          }
+        ]
+      },
+      "observe_source": "572405 Effect[0] aura 87 MOD_DAMAGE_PERCENT_TAKEN MiscValue 126 (magic) +10 % ($572405s1), DurationIndex 9 = 30000 ms. The treatment casts 572405 at the dummy before every observed non-critical Discordance 582760 (school mask 124); control none; 572357 unknown in both (its +3 % is tmn_discordance). One hit spreads +-3.1 % (sd 1.8 %); 30 trials per arm: ratio se 0.46 %, 99.9 % half-width 1.5 points inside the 2-point band; 1.00 or 1.03 miss 1.10 by over 15 errors."
+    },
+    {
+      "spell": 572357,
+      "name": "Time Means Nothing: the debuff lasts 30 s (held 29500, gone 30500)",
+      "kind": "metric_delta",
+      "variant": "tmn_lasts",
+      "label_suffix": "tmn_lasts",
+      "quote": "and damage dealt by Chromatic Shard now increases the target's spell damage taken by $572405s1% for $572405d.",
+      "trigger_spell": 572405,
+      "target": "dummy",
+      "cast_power": 1376,
+      "metric": "aura",
+      "fields": {
+        "spell": 572405,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "wait_ms": 29500,
+      "expiry_wait_ms": 1000,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          29350,
+          29750
+        ],
+        "expired": [
+          30250,
+          30800
+        ]
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "expire_ms": 500,
+      "tolerance": 0,
+      "observe_source": "572405 DurationIndex 9 = 30000 ms; cast directly at the dummy (instant). Before: no cast (0); held 29500, gone 30500 on the dummy.",
+      "void_on_cast_failure": true,
+      "measure_actor": "dummy"
+    },
+    {
+      "spell": 572771,
+      "name": "Mind Melt: primary attribute 0 -3% on an enemy player",
+      "kind": "metric_delta",
+      "variant": "mm_stat_0",
+      "label_suffix": "mm_stat_0",
+      "quote": "Damage dealt by Melt Reality now also reduces the target's primary attributes by $572851s2% for $/1000;s1 sec,",
+      "trigger_spell": 572851,
+      "target": "enemy",
+      "measure_actor": "enemy",
+      "enemy_player_race": 2,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "stat_exact",
+      "fields": {
+        "stat": 0
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "expected_ratio": 0.97,
+      "tolerance": 0.003,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "572851 Effect[1] aura 137 MOD_TOTAL_STAT_PERCENTAGE MiscValue -1 (all stats) BasePoints -4 + 1 = -3 % ($572851s2). Cast directly at a PvP-flagged orc enemy player; stat 0 read on the enemy: before (no cast) the base, after x0.97 (expected_ratio 0.97, tolerance 0.003). All five stats read (ADR 1304, primary attributes). Own-cast contrast.",
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 572771,
+      "name": "Mind Melt: primary attribute 1 -3% on an enemy player",
+      "kind": "metric_delta",
+      "variant": "mm_stat_1",
+      "label_suffix": "mm_stat_1",
+      "quote": "Damage dealt by Melt Reality now also reduces the target's primary attributes by $572851s2% for $/1000;s1 sec,",
+      "trigger_spell": 572851,
+      "target": "enemy",
+      "measure_actor": "enemy",
+      "enemy_player_race": 2,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "stat_exact",
+      "fields": {
+        "stat": 1
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "expected_ratio": 0.97,
+      "tolerance": 0.003,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "572851 Effect[1] aura 137 MOD_TOTAL_STAT_PERCENTAGE MiscValue -1 (all stats) BasePoints -4 + 1 = -3 % ($572851s2). Cast directly at a PvP-flagged orc enemy player; stat 1 read on the enemy: before (no cast) the base, after x0.97 (expected_ratio 0.97, tolerance 0.003). All five stats read (ADR 1304, primary attributes). Own-cast contrast.",
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 572771,
+      "name": "Mind Melt: primary attribute 2 -3% on an enemy player",
+      "kind": "metric_delta",
+      "variant": "mm_stat_2",
+      "label_suffix": "mm_stat_2",
+      "quote": "Damage dealt by Melt Reality now also reduces the target's primary attributes by $572851s2% for $/1000;s1 sec,",
+      "trigger_spell": 572851,
+      "target": "enemy",
+      "measure_actor": "enemy",
+      "enemy_player_race": 2,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "stat_exact",
+      "fields": {
+        "stat": 2
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "expected_ratio": 0.97,
+      "tolerance": 0.003,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "572851 Effect[1] aura 137 MOD_TOTAL_STAT_PERCENTAGE MiscValue -1 (all stats) BasePoints -4 + 1 = -3 % ($572851s2). Cast directly at a PvP-flagged orc enemy player; stat 2 read on the enemy: before (no cast) the base, after x0.97 (expected_ratio 0.97, tolerance 0.003). All five stats read (ADR 1304, primary attributes). Own-cast contrast.",
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 572771,
+      "name": "Mind Melt: primary attribute 3 -3% on an enemy player",
+      "kind": "metric_delta",
+      "variant": "mm_stat_3",
+      "label_suffix": "mm_stat_3",
+      "quote": "Damage dealt by Melt Reality now also reduces the target's primary attributes by $572851s2% for $/1000;s1 sec,",
+      "trigger_spell": 572851,
+      "target": "enemy",
+      "measure_actor": "enemy",
+      "enemy_player_race": 2,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "stat_exact",
+      "fields": {
+        "stat": 3
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "expected_ratio": 0.97,
+      "tolerance": 0.003,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "572851 Effect[1] aura 137 MOD_TOTAL_STAT_PERCENTAGE MiscValue -1 (all stats) BasePoints -4 + 1 = -3 % ($572851s2). Cast directly at a PvP-flagged orc enemy player; stat 3 read on the enemy: before (no cast) the base, after x0.97 (expected_ratio 0.97, tolerance 0.003). All five stats read (ADR 1304, primary attributes). Own-cast contrast.",
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 572771,
+      "name": "Mind Melt: primary attribute 4 -3% on an enemy player",
+      "kind": "metric_delta",
+      "variant": "mm_stat_4",
+      "label_suffix": "mm_stat_4",
+      "quote": "Damage dealt by Melt Reality now also reduces the target's primary attributes by $572851s2% for $/1000;s1 sec,",
+      "trigger_spell": 572851,
+      "target": "enemy",
+      "measure_actor": "enemy",
+      "enemy_player_race": 2,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "stat_exact",
+      "fields": {
+        "stat": 4
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "expected_ratio": 0.97,
+      "tolerance": 0.003,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "572851 Effect[1] aura 137 MOD_TOTAL_STAT_PERCENTAGE MiscValue -1 (all stats) BasePoints -4 + 1 = -3 % ($572851s2). Cast directly at a PvP-flagged orc enemy player; stat 4 read on the enemy: before (no cast) the base, after x0.97 (expected_ratio 0.97, tolerance 0.003). All five stats read (ADR 1304, primary attributes). Own-cast contrast.",
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 572771,
+      "name": "Mind Melt lasts 15 s with 572771 (held 14500, gone 15500)",
+      "kind": "metric_delta",
+      "variant": "mm_lasts",
+      "label_suffix": "mm_lasts",
+      "quote": "Damage dealt by Melt Reality now also reduces the target's primary attributes by $572851s2% for $/1000;s1 sec,",
+      "trigger_spell": 572851,
+      "target": "dummy",
+      "cast_power": 1376,
+      "metric": "aura",
+      "fields": {
+        "spell": 572851,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "wait_ms": 14500,
+      "expiry_wait_ms": 1000,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          14350,
+          14750
+        ],
+        "expired": [
+          15250,
+          15800
+        ]
+      },
+      "learn": [
+        572771
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "expire_ms": 500,
+      "tolerance": 0,
+      "observe_source": "572851 has no DurationIndex; 572771 Effect[0] SPELLMOD_DURATION +15000 ms ($s1/1000 = 15 sec). 572771 learned in both phases, 572851 cast directly at the dummy. Held 14500, gone 15500.",
+      "void_on_cast_failure": true,
+      "measure_actor": "dummy"
+    },
+    {
+      "spell": 706046,
+      "name": "Magic Erosion: attackers' spell hit chance +3% against the target",
+      "kind": "metric_delta",
+      "variant": "me_hit",
+      "label_suffix": "me_hit",
+      "quote": "and applies Magic Erosion to the target, increasing attackers chance to hit the target with spells by $570060s1% for $570060d.",
+      "trigger_spell": 802597,
+      "gate_spell": 706046,
+      "learn": [
+        92120
+      ],
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_hit_bonus_taken",
+      "fields": {
+        "spell": 802597
+      },
+      "before_expected": 0,
+      "expected": 3,
+      "expected_gain": 3,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "570060 Effect[0] aura 186 MOD_ATTACKER_SPELL_HIT_CHANCE +3 % ($570060s1). me_applies fixture (802597 at the dummy, learn 92120); read on the dummy as mind_rot_hit_shadow: 0 before (706046 unknown), 3 after. Learned contrast. Deterministic.",
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 706046,
+      "name": "Magic Erosion lasts 30 s (held 29500, gone 30500)",
+      "kind": "metric_delta",
+      "variant": "me_lasts",
+      "label_suffix": "me_lasts",
+      "quote": "and applies Magic Erosion to the target, increasing attackers chance to hit the target with spells by $570060s1% for $570060d.",
+      "trigger_spell": 802597,
+      "target": "dummy",
+      "cast_power": 1376,
+      "metric": "aura",
+      "fields": {
+        "spell": 570060
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "wait_ms": 29500,
+      "expiry_wait_ms": 1000,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          29350,
+          29750
+        ],
+        "expired": [
+          30250,
+          30800
+        ]
+      },
+      "gate_spell": 706046,
+      "learn": [
+        92120
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "expire_ms": 500,
+      "tolerance": 0,
+      "observe_source": "570060 DurationIndex 9 = 30000 ms (me_duration read 29500 at 500 ms: applied at the cast). Held 29500, gone 30500 on the dummy.",
+      "void_on_cast_failure": true,
+      "measure_actor": "dummy"
+    },
+    {
+      "spell": 567544,
+      "name": "Chromatic Shard: base damage 1312-1399 at level 60",
+      "kind": "metric_delta",
+      "variant": "shard_amount",
+      "label_suffix": "shard_amount",
+      "quote": "Fling a shard of chaos at an enemy, dealing ${$m1+0+$SP*2} Chromatic Damage, piercing immunities and resistances.",
+      "trigger_spell": 567544,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 1376,
+      "learn": [
+        801292,
+        567544
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 567544,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 1355.5,
+      "tolerance": 43.5,
+      "wait_ms": 4500,
+      "expire_ms": 500,
+      "observe_source": "567544 Effect[0] base 1312..1399 at level 60 (Spell.dbc, CastingTimeIndex 22 = 3500 ms, CategoryRecoveryTime 30000); spell power 0; damage not tuned. One cast at the dummy, crits off, resistances off (the spell pierces them anyway). Before: no cast (0); after: expected 1355.5, tolerance 43.5 covers every roll; residual failure 0. The 567544 hit_mean read insufficient_trials (c1/i0).",
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 567544,
+      "name": "Chromatic Shard spell power term: 2.0",
+      "kind": "hit_ratio",
+      "variant": "shard_sp_slope",
+      "label_suffix": "shard_sp_slope",
+      "quote": "Fling a shard of chaos at an enemy, dealing ${$m1+0+$SP*2} Chromatic Damage, piercing immunities and resistances.",
+      "observe_spell": 567544,
+      "cast_power": 1376,
+      "learn": [
+        801292,
+        567544
+      ],
+      "critical": false,
+      "trials": 20,
+      "expected": 2.0,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10030,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10030,
+            0,
+            1000
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10030,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10030,
+            0,
+            3000
+          ]
+        ]
+      },
+      "stat_slope": {
+        "stat": "spell_power",
+        "school": 2,
+        "coefficient": 2.0,
+        "source": "tooltip ${$m1+0+$SP*2} of Chromatic Shard 567544 (school mask 124, the lowest school read, as slope_discordance); spell_bonus_data row 801292 (chain head) 2"
+      },
+      "observe_source": "Slope arms of slope_discordance: +1000 and +3000 spell power (10030). The base roll spreads +-43.5 (sd about 25); 20 non-critical hits per arm give a slope standard error of 25 x sqrt(2/20) / 2000 = 0.004 on 2.0 (0.2 %), the 99.9 % half-width 0.013, inside the band; a server at the bonus_data 0 or 1 misses 2.0 by hundreds of errors."
+    },
+    {
+      "spell": 567544,
+      "name": "Chromatic Shard: one Anomaly stack cuts the 3500 ms cast to 3150 (shard_cut_held)",
+      "kind": "metric_delta",
+      "variant": "shard_cut_held",
+      "label_suffix": "shard_cut_held",
+      "quote": "Dealing damage with Anomaly Spikes reduces the cast time of this ability by $503829s1% for $503829d,",
+      "trigger_spell": 567544,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1376,
+      "learn": [
+        801292,
+        567544
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [
+        [
+          503829,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "casting",
+      "fields": {},
+      "before_expected": 1,
+      "expected": 1,
+      "wait_ms": 3000,
+      "game_time": {
+        "after": [
+          2940,
+          3060
+        ]
+      },
+      "expire_ms": 31000,
+      "tolerance": 0,
+      "observe_source": "503829 Effect[0] SPELLMOD_CASTING_TIME BasePoints -11 + 1 = -10 % per stack ($503829s1): Chromatic Shard 3500 -> 3150 ms with one stack (cast_time_1 readback 3150). Before: no stack, still casting at both reads; after: one stack (after_auras), casting at 3000 and ended at 3300 ms. Game time bracketed.",
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 567544,
+      "name": "Chromatic Shard: one Anomaly stack cuts the 3500 ms cast to 3150 (shard_cut_ended)",
+      "kind": "metric_delta",
+      "variant": "shard_cut_ended",
+      "label_suffix": "shard_cut_ended",
+      "quote": "Dealing damage with Anomaly Spikes reduces the cast time of this ability by $503829s1% for $503829d,",
+      "trigger_spell": 567544,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1376,
+      "learn": [
+        801292,
+        567544
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [
+        [
+          503829,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "casting",
+      "fields": {},
+      "before_expected": 1,
+      "expected": 0,
+      "wait_ms": 3300,
+      "game_time": {
+        "after": [
+          3240,
+          3360
+        ]
+      },
+      "expire_ms": 31000,
+      "tolerance": 0,
+      "observe_source": "503829 Effect[0] SPELLMOD_CASTING_TIME BasePoints -11 + 1 = -10 % per stack ($503829s1): Chromatic Shard 3500 -> 3150 ms with one stack (cast_time_1 readback 3150). Before: no stack, still casting at both reads; after: one stack (after_auras), casting at 3000 and ended at 3300 ms. Game time bracketed.",
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 567544,
+      "name": "Anomaly stacks on Chromatic Shard last 30 s",
+      "kind": "metric_delta",
+      "variant": "shard_stacks_lasts",
+      "label_suffix": "shard_stacks_lasts",
+      "quote": "Dealing damage with Anomaly Spikes reduces the cast time of this ability by $503829s1% for $503829d,",
+      "trigger_spell": 503826,
+      "target": "dummy",
+      "cast_power": 1376,
+      "metric": "aura",
+      "fields": {
+        "spell": 503829
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "wait_ms": 29500,
+      "expiry_wait_ms": 2200,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          29350,
+          29750
+        ],
+        "expired": [
+          31450,
+          32000
+        ]
+      },
+      "gate_spell": 801292,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          503829,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "expire_ms": 500,
+      "tolerance": 0,
+      "observe_source": "503829 DurationIndex 9 = 30000 ms ($503829d). stack_gain fixture: one Anomaly Spike 503826 at the dummy with 801292 known gives one stack within 1600 ms. Held 29500, gone 31700 after the spike cast.",
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 572361,
+      "name": "Fabric of Time: base heal 805-834 times the class tuning 0.8",
+      "kind": "metric_delta",
+      "variant": "fabric_amount",
+      "label_suffix": "fabric_amount",
+      "quote": "Alter the fabric of time, healing an ally for ${($m2+0+$BH*0.85)*((100+$887010ppl3)/100)}.",
+      "trigger_spell": 572361,
+      "target": "caster",
+      "cast_in_before": false,
+      "cast_power": 1376,
+      "caster_health": [
+        20000,
+        500000
+      ],
+      "phase_auras": [
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 572361,
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 655.5,
+      "tolerance": 11.5,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "observe_source": "572361 Effect[1] SPELL_EFFECT_HEAL BasePoints 804, DieSides 30, SpellLevel 60 (no level term at 60): 805..834; x0.8 (887010 at level 60) = 644..667.2 -> [644, 667]. BH 0. Cast at the caster held at 20000 of 500000 (no overheal), crits off. Before: no cast; after: expected 655.5, tolerance 11.5 covers every roll; residual failure 0. 572361 hit_mean is unmodelled on 3 of 4 runs (coverage results_disagree).",
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 572835,
+      "name": "Melt Reality: $o1 = 9 ticks of 779 = 7011 over 36 s",
+      "kind": "metric_delta",
+      "variant": "melt_total",
+      "label_suffix": "melt_total",
+      "quote": "Melt the target's reality, dealing $o1 Chromatic Damage over $d.",
+      "trigger_spell": 572835,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 1376,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 572835,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 7011,
+      "tolerance": 9,
+      "wait_ms": 39500,
+      "expire_ms": 500,
+      "observe_source": "572835 Effect[0] periodic damage BasePoints 770, RealPointsPerLevel 2.2009, SpellLevel 56, DieSides 1: 770 + 8.80 + 1 = 779 per tick at level 60; amplitude 4000, DurationIndex 325 = 36000 ms: 9 ticks, $o1 = 7011. CastingTimeIndex 19 = 2500 ms. Crits and resistances off; read 39500 ms after the cast start (melt_ticks fixture). Before: no cast; after 7011, tolerance 9 (one point per tick). 572835 hit_mean is unreadable (#0).",
+      "void_on_cast_failure": true
     }
   ],
   "player_observations": [],
