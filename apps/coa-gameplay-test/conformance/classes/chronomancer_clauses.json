@@ -5168,14 +5168,17 @@
     "spell": 806216,
     "clause": "While Paradox Cannon is active, the chance to trigger this effect is increased by $806203s2%.",
     "labels": [
-      "806216 effect_value 806203e1 #2",
       "806216 behaviour_metric_delta wm_rate_paradox",
       "806216 behaviour_metric_delta wm_rate_paradox_cb"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "i20 pair (806216 behaviour labels ok x2)"
+    "source_prove": "i20 pair (806216 behaviour labels ok x2)",
+    "dropped_labels": [
+      "806216 effect_value 806203e1 #2"
+    ],
+    "reason": "Effect[1] of Paradox Cannon 806203 is the 0 % Shatter Echo carrier since F31 (lane K1, class ADR 0044: ApplyParadoxCannonShatterEchoContract sets its points to 0), and the +10 % chance moved to Effect[2], so the generated value label reads 0 against $806203s2 = 10 (lane D3F runs p583-1 and p583-2: alert 0 / 10 in both). The clause is carried by its other labels: 806216 wm_rate_paradox (Wand Mastery 35 % per Wand of Time hit with Paradox Cannon active, 25 + 10) and 806216 wm_rate_paradox_cb (the same 35 % with Conduction Burst known)."
   },
   {
     "spell": 806290,

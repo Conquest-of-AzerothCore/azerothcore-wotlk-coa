@@ -268,7 +268,16 @@
   "unmodelled_effects": [],
   "literal_tokens": [],
   "effect_notes": [],
-  "passive_targets": [],
+  "passive_targets": [
+    {
+      "spell": 583245,
+      "effect": 0,
+      "targets": [
+        570067
+      ],
+      "tooltip_words": "Incarnation of Chaos"
+    }
+  ],
   "procs": [],
   "triggers": [],
   "talent_modifiers": [],
