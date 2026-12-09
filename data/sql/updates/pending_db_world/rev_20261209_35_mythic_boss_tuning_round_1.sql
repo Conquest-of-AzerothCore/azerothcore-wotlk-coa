@@ -364,8 +364,8 @@ UPDATE `creature_template` SET `DamageModifier` = 14.815 WHERE `entry` = 262715;
 UPDATE `creature_template` SET `DamageModifier` = 31.86 WHERE `entry` = 362715; -- Drak'math the Sinister King Mythic auto-hit x5
 UPDATE `creature_template` SET `DamageModifier` = 14.394 WHERE `entry` = 262716; -- Chimeric Embryo Heroic auto-hit x3
 UPDATE `creature_template` SET `DamageModifier` = 30.948 WHERE `entry` = 362716; -- Chimeric Embryo Mythic auto-hit x3
-UPDATE `creature_template` SET `DamageModifier` = 14.28 WHERE `entry` = 262988; -- Vol?zeen Heroic auto-hit x10
-UPDATE `creature_template` SET `DamageModifier` = 35.68 WHERE `entry` = 362988; -- Vol?zeen Mythic auto-hit x10
+UPDATE `creature_template` SET `DamageModifier` = 14.28 WHERE `entry` = 262988; -- Vol'zeen Heroic auto-hit x10
+UPDATE `creature_template` SET `DamageModifier` = 35.68 WHERE `entry` = 362988; -- Vol'zeen Mythic auto-hit x10
 UPDATE `creature_template` SET `DamageModifier` = 18.683 WHERE `entry` = 103872; -- Captain Midwinter Heroic auto-hit x0.824
 UPDATE `creature_template` SET `DamageModifier` = 44.052 WHERE `entry` = 203872; -- Captain Midwinter Mythic auto-hit x0.824
 UPDATE `creature_template` SET `DamageModifier` = 11.807 WHERE `entry` = 100644; -- Rhahk'Zor Heroic auto-hit x0.683
