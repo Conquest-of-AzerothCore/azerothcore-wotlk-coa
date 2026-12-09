@@ -22528,7 +22528,7 @@
       "critical": false,
       "trials": 166,
       "void_on_cast_failure": true,
-      "expected_source": "Tooltip of 572127: Wand of Time +30% ($s2: Effect[1] BasePoints 29 + 1). The treatment arm sets 572127 on the dummy with the player as caster (one stack, Effect[1] amount 30 = the DBC value) before every observed Wand of Time 520707, as th_disc_taken does for Discordance; the control arm has no Thread. 806209 is learned in neither arm, so no Wand of Time consumes the Thread (Discordance applying it is th_apply). Both arms carry spell penetration 823764. Shipped DBC: 572127 Effect[1] aura 271 has MiscValue 0 and mask word 0 33554432 (Discordance's SpellFamilyFlags[0]); owner card Q-ch-16 A (follow the text): the class contract sets it to Wand of Time's 16777216 (every rank, rank 1 16781312 included) (class ADR 0045). The earlier 23-trial design (real Discordance with 806209 before each Wand of Time, 6500 ms per trial) read 1.31 / 1.31 with the fix but needs about 950 trials per arm for a judged band: 166 trials x 6 parts.",
+      "expected_source": "Tooltip of 572127: Wand of Time +30% ($s2: Effect[1] BasePoints 29 + 1). The treatment arm sets 572127 on the dummy with the player as caster (one stack; the server computes its Effect[1] amount, 30 from the DBC BasePoints 29 + 1) before every observed Wand of Time 520707, as th_disc_taken does for Discordance; the control arm has no Thread. 806209 is learned in neither arm, so no Wand of Time consumes the Thread (Discordance applying it is th_apply). Both arms carry spell penetration 823764. Shipped DBC: 572127 Effect[1] aura 271 has MiscValue 0 and mask word 0 33554432 (Discordance's SpellFamilyFlags[0]); owner card Q-ch-16 A (follow the text): the class contract sets it to Wand of Time's 16777216 (every rank, rank 1 16781312 included) (class ADR 0045). The earlier 23-trial design (real Discordance with 806209 before each Wand of Time, 6500 ms per trial) read 1.31 / 1.31 with the fix but needs about 950 trials per arm for a judged band: 166 trials x 6 parts.",
       "observe_spell": 520707,
       "learn": [
         520707
@@ -22548,11 +22548,10 @@
             1
           ]
         ],
-        "target_aura_amounts": [
+        "target_auras": [
           [
             572127,
-            1,
-            30
+            1
           ]
         ]
       },
@@ -22586,15 +22585,14 @@
             1
           ]
         ],
-        "target_aura_amounts": [
+        "target_auras": [
           [
             572127,
-            1,
-            30
+            1
           ]
         ]
       },
-      "expected_source": "Tooltip of 572127 and clause of 806209: the +30% ($s2, Effect[1] BasePoints 29 + 1) applies to damage taken from Wand of Time; Discordance is not named, so a Discordance hit on a target carrying the player's own Thread is unchanged: ratio 1.00, band 2 points. Control of 572127 th_wot_taken (M-3-6). The treatment arm sets 572127 on the dummy with the player as caster (one stack, Effect[1] amount 30 = the DBC value) before every observed Discordance 582760 (rank 9, 391-416 at level 60, 1500 ms cast); the control arm has no Thread. 806209 is learned in neither arm. Both arms carry spell penetration 823764. Shipped DBC: Effect[1] aura 271 is masked on word 0 33554432 = Discordance's SpellFamilyFlags[0] (lot R1a read 1.31 / 1.30); owner card Q-ch-16 A: the class contract moves the mask to Wand of Time (class ADR 0045). 60 trials per arm: CV 1.86% per hit, 99% half-width about 0.89 points."
+      "expected_source": "Tooltip of 572127 and clause of 806209: the +30% ($s2, Effect[1] BasePoints 29 + 1) applies to damage taken from Wand of Time; Discordance is not named, so a Discordance hit on a target carrying the player's own Thread is unchanged: ratio 1.00, band 2 points. Control of 572127 th_wot_taken (M-3-6). The treatment arm sets 572127 on the dummy with the player as caster (one stack; the server computes its Effect[1] amount, 30 from the DBC BasePoints 29 + 1) before every observed Discordance 582760 (rank 9, 391-416 at level 60, 1500 ms cast); the control arm has no Thread. 806209 is learned in neither arm. Both arms carry spell penetration 823764. Shipped DBC: Effect[1] aura 271 is masked on word 0 33554432 = Discordance's SpellFamilyFlags[0] (lot R1a read 1.31 / 1.30); owner card Q-ch-16 A: the class contract moves the mask to Wand of Time (class ADR 0045). 60 trials per arm: CV 1.86% per hit, 99% half-width about 0.89 points."
     },
     {
       "spell": 572127,

@@ -29,3 +29,7 @@ Lot R1a (fn-r1a-1, x2): Wand of Time on a marked target 0.992 / 0.999, Discordan
 - `th_wot_taken` now sets the player's own Thread on the dummy before every Wand of Time, as `th_disc_taken` does;
   its earlier design (a real Discordance with `806209` before each hit, 6.5 s per trial, 23 trials) read
   1.3098 / 1.3135 in prove `k1-a` but needs about 950 trials per arm to be judged.
+- Lane D3F (review finding B-I2): `th_wot_taken` and `th_disc_taken` set the Thread with `target_auras` (one stack,
+  the player as caster) instead of forcing Effect[1] to 30, so the server computes the amount the hit reads. Prove
+  `d3f-thread` runs 1 and 2: `th_wot_taken` 1.2923 / 1.2916 (996 hits per arm), `th_disc_taken` 1.0015 / 0.9948;
+  the other Thread entries ok in both runs.
