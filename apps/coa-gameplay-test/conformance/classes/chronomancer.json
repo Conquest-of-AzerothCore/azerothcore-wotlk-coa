@@ -2104,6 +2104,93 @@
       "observe_source": "807036 Effect[0] aura 23 PERIODIC_TRIGGER_SPELL, EffectAmplitude 30000 ms, TriggerSpell 807210 (Spell.dbc). The passive is learned and the applications of 807210 on the caster are read as game-time events: the two applications are one amplitude apart."
     },
     {
+      "spell": 807036,
+      "name": "Ideal Time: the aura 807210 is spent by the next ability (Epoch)",
+      "kind": "metric_delta",
+      "variant": "ideal_consumed",
+      "label_suffix": "ideal_consumed",
+      "quote": "Every $t1 sec, your next ability is guaranteed to critically strike.",
+      "trigger_spell": 504575,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 1376,
+      "caster_health": [
+        20000,
+        500000
+      ],
+      "phase_auras": [
+        [
+          807210,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 807210
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 2600,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 807210 Effect[0] aura 290 MOD_CRIT_PCT BasePoints 99 + 1 (+100 % critical chance), DurationIndex 1 = 10000 ms; AscensionChronomancerTalents.cpp:725-728 gives it ProcCharges 1. 807210 is set on the damaged caster before the phase (read 1 with no cast); one real Epoch 504575 (2000 ms cast) at the caster, read 2600 ms after the cast starts, well inside its 10000 ms: the aura is gone (0)."
+    },
+    {
+      "spell": 807036,
+      "name": "Ideal Time: only the next ability is guaranteed to critically strike (one to three critical Epochs of four)",
+      "kind": "metric_delta",
+      "variant": "ideal_next_only",
+      "label_suffix": "ideal_next_only",
+      "quote": "Every $t1 sec, your next ability is guaranteed to critically strike.",
+      "trigger_spell": 504575,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 1376,
+      "caster_health": [
+        20000,
+        500000
+      ],
+      "phase_auras": [
+        [
+          807210,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 504575,
+        "critical": true
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "tolerance": 1,
+      "wait_ms": 2600,
+      "expire_ms": 500,
+      "after_trigger_casts": [
+        {
+          "spell": 504575,
+          "delay_ms": 2600
+        },
+        {
+          "spell": 504575,
+          "delay_ms": 2600
+        },
+        {
+          "spell": 504575,
+          "delay_ms": 2600
+        }
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Ideal Time 807210 (+100 % critical chance, ProcCharges 1 set in AscensionChronomancerTalents.cpp:725-728) is set on the damaged caster; four real Epochs 504575 (2000 ms casts, 18 % of base mana each) are cast at the caster 2600 ms apart (807210 lasts 10000 ms and is spent by the first) and the critical Epoch heals are counted after the last. The first is guaranteed critical (at least 1); the three after it carry only the natural critical chance, so up to 3 are accepted (all three critical by chance: p cubed, below 0.1 % for a natural spell critical chance below 10 %); a guarantee that survives its first ability would read 4."
+    },
+    {
       "spell": 806290,
       "name": "Aeon of Renewal (Renewal ticks never critically hit)",
       "kind": "metric_delta",
@@ -2855,6 +2942,44 @@
       "expected_ratio": 1.0,
       "cast_target": "ally",
       "threat_unit": "caster"
+    },
+    {
+      "spell": 572631,
+      "name": "Moment's Reprieve lasts 10 s",
+      "kind": "metric_delta",
+      "variant": "mr_lasts",
+      "label_suffix": "mr_lasts",
+      "quote": "reducing their total threat by $578274s1% every $t1 sec for $d.",
+      "trigger_spell": 572631,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 572631,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "wait_ms": 9700,
+      "expiry_wait_ms": 600,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          9550,
+          9950
+        ],
+        "expired": [
+          10050,
+          10600
+        ]
+      },
+      "expire_ms": 500,
+      "cast_power": 1376,
+      "void_on_cast_failure": true,
+      "observe_source": "Moment's Reprieve 572631 DurationIndex 1 = 10000 ms ($d), instant, Effect[0] aura 227 PERIODIC_TRIGGER_SPELL 578274 each 1000 ms on TARGET_UNIT_TARGET_RAID (the caster itself). Read with no cast (0), 9700 ms after the cast starts (1) and 10300 ms after it (0): the end lies in (9700, 10300] ms against the stated 10000 ms."
     },
     {
       "spell": 572632,
@@ -6133,6 +6258,134 @@
       ],
       "void_on_cast_failure": true,
       "observe_source": "Spell.dbc 574345 CastingTimeIndex 5 = 2000 ms; 680947 Effect[1] aura 108 SPELLMOD_CASTING_TIME (misc 10) BasePoints -101 + 1 = -100 % on Unmake (EffectSpellClassMask[4] 0x02000000) and Reverse Wound (mask word 5 bit 1): the calculated cast time of Unmake is 2000 ms without the aura and 0 with it (set in the second phase)."
+    },
+    {
+      "spell": 680946,
+      "name": "Paradox: the next Reverse Wound is instant",
+      "kind": "metric_delta",
+      "variant": "pd_rw_instant",
+      "label_suffix": "pd_rw_instant",
+      "quote": "Casting Melt Reality now causes your next Unmake or Reverse Wound within $680947d to become instant",
+      "trigger_spell": 804436,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "spell_cast_time_ms",
+      "fields": {
+        "spell": 572628
+      },
+      "before_expected": 2500,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 300,
+      "expire_ms": 300,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [
+        [
+          680947,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 680947 Effect[1] aura 108 ADD_PCT_MODIFIER MiscValue 10 (casting time) BasePoints -101 + 1 = -100 % on class mask word 2 0x1 (Reverse Wound 572628, SpellFamilyFlags word 2 = 1); Reverse Wound CastingTimeIndex 19 = 2500 ms (SpellCastTimes). The calculated cast time of Reverse Wound without the aura and with 680947 set on the caster in the second phase."
+    },
+    {
+      "spell": 680946,
+      "name": "Paradox: the Reverse Wound cast consumes the aura",
+      "kind": "metric_delta",
+      "variant": "pd_rw_consumed",
+      "label_suffix": "pd_rw_consumed",
+      "quote": "Casting Melt Reality now causes your next Unmake or Reverse Wound within $680947d to become instant",
+      "trigger_spell": 572628,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 680947
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "cast_power": 1376,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          680947,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "680947 is set on the caster before each phase (1 stack, no cast); the first phase reads it without a cast (1), the second reads it 500 ms after a real Reverse Wound 572628 cast at the caster (instant under the aura): the buff is gone."
+    },
+    {
+      "spell": 680946,
+      "name": "Paradox: the aura granted by Melt Reality lasts 6 s",
+      "kind": "metric_delta",
+      "variant": "pd_lasts",
+      "label_suffix": "pd_lasts",
+      "quote": "Casting Melt Reality now causes your next Unmake or Reverse Wound within $680947d to become instant",
+      "trigger_spell": 572835,
+      "gate_spell": 680946,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1376,
+      "metric": "aura",
+      "fields": {
+        "spell": 680947
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 8200,
+      "expiry_wait_ms": 600,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          8050,
+          8400
+        ],
+        "expired": [
+          8600,
+          9100
+        ]
+      },
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          680947,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Paradox 680947 DurationIndex 32 = 6000 ms ($680947d). It is granted on the HIT of Melt Reality 572835 (spell_proc 680946 SpellPhaseMask 2, rev_20260919_31), whose cast time is CastingTimeIndex 19 = 2500 ms: the aura starts about 2500 ms after the cast starts and ends about 8500 ms after it. Read with no cast (0), 8200 ms after the cast starts (1) and 8800 ms after it (0)."
     },
     {
       "spell": 680946,
@@ -10895,6 +11148,54 @@
     },
     {
       "spell": 592008,
+      "name": "Chronological: the instant-cast buff 542728 granted at 20 s lasts 10 s (present 29.4 s, gone 30.3 s after the learn)",
+      "kind": "metric_delta",
+      "variant": "chron_lasts",
+      "label_suffix": "chron_lasts",
+      "quote": "your next Discordance within $542728d is instant cast.",
+      "trigger_spell": 60229,
+      "gate_spell": 592008,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 542728
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 29400,
+      "expiry_wait_ms": 900,
+      "game_time": {
+        "after": [
+          29100,
+          29900
+        ],
+        "expired": [
+          30000,
+          31000
+        ]
+      },
+      "game_time_anchor": {
+        "learn": true,
+        "after": [
+          29300,
+          29950
+        ],
+        "expired": [
+          30100,
+          30950
+        ],
+        "source": "592008 EffectAmplitude 20000 ms (the first grant) and 542728 DurationIndex 1 = 10000 ms: present over 29300..29950 ms and gone over 30100..30950 ms after the learn (end at 30000 ms)"
+      },
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "expire_ms": 500,
+      "observe_source": "Spell.dbc 592008 EffectAmplitude 20000 ms grants 542728 (DurationIndex 1 = 10000 ms, $542728d): granted 20000 ms after the learn, ended 30000 ms after it. Read with no learn (0), about 29400 ms after the learn (1) and 30300 ms after it (0)."
+    },
+    {
+      "spell": 592008,
       "name": "Chronological: the next Discordance is instant cast (542728 on the caster)",
       "kind": "metric_delta",
       "variant": "chron_instant",
@@ -10921,6 +11222,49 @@
         ]
       ],
       "observe_source": "Spell.dbc 542728 Effect[0] aura 108 SPELLMOD_CASTING_TIME (misc 10) BasePoints -101 + 1 = -100 % on Discordance (class mask word 0 0x02000000): the calculated cast time of Discordance 582760 without the aura and with it set in the second phase."
+    },
+    {
+      "spell": 592008,
+      "name": "Chronological: a real Discordance cast under 542728 is over 200 ms in, without it the cast is still running",
+      "kind": "metric_delta",
+      "variant": "chron_cast_instant",
+      "label_suffix": "chron_cast_instant",
+      "quote": "your next Discordance within $542728d is instant cast.",
+      "trigger_spell": 582760,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1376,
+      "metric": "casting",
+      "fields": {},
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 200,
+      "game_time": {
+        "after": [
+          195,
+          330
+        ]
+      },
+      "expire_ms": 3000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [
+        [
+          542728,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 542728 Effect[0] aura 108 SPELLMOD_CASTING_TIME BasePoints -101 + 1 = -100 % on Discordance (class mask word 0 0x02000000); Discordance 582760 CastingTimeIndex 16 = 1500 ms. A real Discordance cast at the dummy, read 200 ms after the cast starts: still casting without the buff (1), finished with 542728 set on the caster in the second phase (0)."
     },
     {
       "spell": 592008,
@@ -15649,6 +15993,115 @@
     },
     {
       "spell": 804461,
+      "name": "Babify leaves a Humanoid unable to act (stunned)",
+      "kind": "metric_delta",
+      "variant": "babify_stun",
+      "label_suffix": "babify_stun",
+      "quote": "Transform the enemy into a baby, preventing it from acting for $520499d",
+      "trigger_spell": 804461,
+      "target": "dummy",
+      "target_entry": 6,
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "cast_power": 1376,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "stunned",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 2300,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "804461 Babify Effect[0] delayed trigger 300 ms -> 520499 (Effect[0] aura 12 MOD_STUN, Effect[1] aura 56 TRANSFORM, DurationIndex 64 = 40000 ms), CastingTimeIndex 16 = 1500 ms. The Kobold Vermin 6 (Humanoid) is read with no cast (not stunned) and 2300 ms after a real cast (stunned)."
+    },
+    {
+      "spell": 804461,
+      "name": "Babify turns a Humanoid into a baby (the display of Taunka Orphan 26365)",
+      "kind": "metric_delta",
+      "variant": "babify_display",
+      "label_suffix": "babify_display",
+      "quote": "Transform the enemy into a baby, preventing it from acting for $520499d",
+      "trigger_spell": 804461,
+      "target": "dummy",
+      "target_entry": 6,
+      "measure_actor": "dummy",
+      "cast_in_before": false,
+      "cast_power": 1376,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "display_id",
+      "fields": {},
+      "before_expected": 10913,
+      "expected": 23783,
+      "tolerance": 0,
+      "wait_ms": 2300,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "520499 Effect[1] aura 56 SPELL_AURA_TRANSFORM MiscValue 26365 = creature_template 26365 Taunka Orphan, creature_template_model CreatureDisplayID 23783 (world database, read-only query). The Kobold Vermin 6 (creature_template_model CreatureDisplayID 10913) is read with no cast (10913) and 2300 ms after a real Babify cast (23783)."
+    },
+    {
+      "spell": 804461,
+      "name": "Babify lasts 40 s on a creature (held 39.6 s, gone 40.4 s into the aura)",
+      "kind": "metric_delta",
+      "variant": "babify_lasts",
+      "label_suffix": "babify_lasts",
+      "quote": "Transform the enemy into a baby, preventing it from acting for $520499d",
+      "trigger_spell": 804461,
+      "target": "dummy",
+      "target_entry": 6,
+      "measure_actor": "dummy",
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "cast_power": 1376,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura",
+      "fields": {
+        "spell": 520499,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 41400,
+      "expiry_wait_ms": 800,
+      "game_time": {
+        "after": [
+          41100,
+          41650
+        ],
+        "expired": [
+          42000,
+          42600
+        ]
+      },
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "520499 DurationIndex 64 = 40000 ms ($520499d). Babify has a 1500 ms cast and a 300 ms delayed trigger, so the aura lands about 1800 ms after the cast starts (the same timing the player_held entry reads: held 9300 ms, gone 10300 ms around 1800 + 8000 ms) and ends about 41800 ms after it. Read with no cast (0), 41400 ms after the cast starts (1, 39.6 s into the aura) and 42200 ms after it (0, 40.4 s into it) on a Humanoid creature, where the 8 s cap of players does not apply."
+    },
+    {
+      "spell": 804461,
       "name": "Babify transforms a Beast (Stonetusk Boar 113)",
       "kind": "metric_delta",
       "variant": "beast",
@@ -16531,6 +16984,44 @@
       "own_cast_position": true
     },
     {
+      "spell": 802790,
+      "name": "Dimensional Divergence puts the grouped ally where the caster stood",
+      "kind": "metric_delta",
+      "variant": "swap_ally",
+      "label_suffix": "swap_ally",
+      "quote": "Swap places with a target player.",
+      "trigger_spell": 802790,
+      "target": "ally",
+      "measure_actor": "ally",
+      "cast_in_before": false,
+      "cast_power": 1376,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "position_x",
+      "fields": {},
+      "before_expected": -8934.95,
+      "expected": -8949.95,
+      "tolerance": 3,
+      "wait_ms": 800,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "ally_offsets": {
+        "ally": 15
+      },
+      "ally_arm": {
+        "allies": 1,
+        "arms": []
+      },
+      "own_cast_position": true,
+      "observe_source": "AscensionChronomancerTalents.cpp:107 NearTeleportTo(origin) moves the target to the caster's position, as the swap_caster entry reads for the caster. The caster stays at the spawn x -8949.95 and the ally stands 15 yd along x (ally_offsets) at -8934.95; the ally's position_x is read before the cast and 800 ms after it: the ally stands at the caster's start."
+    },
+    {
       "spell": 520855,
       "name": "Mass Babify: the babified dummy regenerates 3% of its health per second",
       "kind": "metric_delta",
@@ -17150,6 +17641,96 @@
       ],
       "void_on_cast_failure": true,
       "observe_source": "Spell.dbc 520386 Effect[0] aura 42 -> 300157 (Effect[0] aura ASCENSION_MOD_ATTACK_POWER_FLAT, BasePoints -24 + 1 = -23, RealPointsPerLevel -3.85, DurationIndex 28); spell_proc 520386 (pending rev_20260918_38): family 28 mask 0/1048576/512 (Wand of Time and Artificer's Wand damage), ProcFlags 256, Chance 100. 300157 Effect[0] BasePoints -24 + DieSides 1 = -23, EffectRealPointsPerLevel -3.85 x (60 - BaseLevel 12 = 48) = -184.8: -207 (int32 truncation). The tooltip token -($300157m1 + $300157ppl1) shows 26.85 (the per-level points not multiplied): a text/DBC divergence, status 2 text-align, G-44 (DBC wins)."
+    },
+    {
+      "spell": 520386,
+      "name": "Erode Armaments: the debuff takes 207 attack power from the enemy (the attack power of the dummy falls by 207)",
+      "kind": "metric_delta",
+      "variant": "erode_ap",
+      "label_suffix": "erode_ap",
+      "quote": "Your Wand attacks now reduce enemy attack power by ${-($300157m1+$300157ppl1)} for $300157d.",
+      "trigger_spell": 520707,
+      "gate_spell": 520386,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "metric": "attack_power",
+      "fields": {},
+      "before_expected": 801,
+      "expected": 594,
+      "expected_gain": -207,
+      "tolerance": 1,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          56412,
+          1,
+          "dummy",
+          "dummy"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "300157 Effect[0] aura 344 ASCENSION_MOD_ATTACK_POWER_FLAT, BasePoints -24 + 1 = -23, RealPointsPerLevel -3.85 x (60 - BaseLevel 12 = 48) = -184.8: -207 attack power (int truncation, as erode_amount). The dummy carries AP Test 56412 (aura 99, +801 attack power, set in both phases) so the metric's floor of 0 cannot hide the fall. Its attack power is read with no cast and 2500 ms after a real Wand of Time 520707 hit that procs 520386: the gain is -207."
+    },
+    {
+      "spell": 520386,
+      "name": "Erode Armaments: the attack power debuff is on 4.6 s after the hit and gone 5.35 s after it",
+      "kind": "metric_delta",
+      "variant": "erode_lasts",
+      "label_suffix": "erode_lasts",
+      "quote": "Your Wand attacks now reduce enemy attack power by ${-($300157m1+$300157ppl1)} for $300157d.",
+      "trigger_spell": 520707,
+      "gate_spell": 520386,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "metric": "aura",
+      "fields": {
+        "spell": 300157,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "after_expiry_expected": 0,
+      "tolerance": 0,
+      "wait_ms": 4600,
+      "expiry_wait_ms": 750,
+      "game_time": {
+        "after": [
+          4500,
+          4850
+        ],
+        "expired": [
+          5150,
+          5600
+        ]
+      },
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          300157,
+          0,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "300157 DurationIndex 28 = 5000 ms ($300157d), applied by the proc of Erode Armaments on the Wand of Time 520707 hit. Read with no cast (0), 4600 ms after the cast starts (1) and 5350 ms after it (0): the end lies in (4600, 5350] ms against the stated 5000 ms (the hit lands within about 150 ms of the cast, as the 6 s read of paradox_lasts on the same trigger)."
     },
     {
       "spell": 560129,
@@ -27297,6 +27878,78 @@
       "void_on_cast_failure": true
     },
     {
+      "spell": 707555,
+      "name": "Slipstream leaves the enemy unable to act (stunned)",
+      "kind": "metric_delta",
+      "variant": "slip_stun",
+      "label_suffix": "slip_stun",
+      "quote": "Target an enemy and slip them into a pocket dimension for $d, banishing them and making them immune to damage.",
+      "trigger_spell": 707555,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "metric": "stunned",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "cast_power": 1376,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 707555 Effect[0] aura 12 MOD_STUN, Mechanic 18 (banish), DurationIndex 28 = 5000 ms. Read with no cast (0) and 1500 ms after a real cast at the dummy (1)."
+    },
+    {
+      "spell": 707555,
+      "name": "Slipstream makes the enemy immune to damage: a Discordance cast during it deals no hit, one without it deals one",
+      "kind": "metric_delta",
+      "variant": "slip_immune",
+      "label_suffix": "slip_immune",
+      "quote": "Target an enemy and slip them into a pocket dimension for $d, banishing them and making them immune to damage.",
+      "trigger_spell": 582760,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1376,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 582760,
+        "target": "dummy"
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "phase_since": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [
+        [
+          707555,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 707555 Effect[1] aura 39 SCHOOL_IMMUNITY MiscValue 127 (every school). Discordance 582760 (1500 ms cast, direct chromatic damage) is cast at the dummy in both phases; the Slipstream aura 707555 is set on the dummy by the caster in the after phase only: one damage hit without it, none with it. Spell penetration 823764 keeps the control hit from being resisted."
+    },
+    {
       "spell": 803897,
       "name": "Time Out!: stasis lasts 6 s",
       "kind": "metric_delta",
@@ -27410,6 +28063,54 @@
       ],
       "observe_source": "Spell.dbc 805847 DurationIndex 35 = 4000 ms ($d), instant, Effect[0] aura 26 MOD_ROOT on the target (chain 8). Read with no cast (0), 3800 ms after the cast starts (1) and 4200 ms after it (0): the end lies in (3800, 4200] ms against the stated 4000 ms.",
       "void_on_cast_failure": true
+    },
+    {
+      "spell": 805847,
+      "name": "Clasp of Infinity bounces to an enemy 5 yd from the target and not to one 25 yd from it",
+      "kind": "metric_delta",
+      "variant": "clasp_bounce",
+      "label_suffix": "clasp_bounce",
+      "quote": "Conjure a magical binding upon an enemy that bounces to nearby enemies, rooting them in place for $d.",
+      "trigger_spell": 805847,
+      "target": "dummy",
+      "dummy_distance": 3,
+      "measure_actor": "dummy",
+      "metric": "rooted",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "cast_power": 1376,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "area_dummies": {
+        "placed": [
+          {
+            "dx": 8.0,
+            "dy": 0.0,
+            "before_expected": 0,
+            "expected": 1
+          },
+          {
+            "dx": 28.0,
+            "dy": 0.0,
+            "before_expected": 0,
+            "expected": 0
+          }
+        ]
+      },
+      "observe_source": "Spell.dbc 805847 Effect[0] aura 26 MOD_ROOT, EffectChainTarget 8, DmgClass 1 (magic). Spell::SearchChainTargets: the jump radius of a magic chain spell is 10 yd (no spell_jump_distance override is read here), measured from the last target plus the object sizes, and a magic chain also searches 10 x 8 yd. The primary dummy stands 3 yd out, area1 5 yd beyond it (8 yd out, inside the jump) and area2 25 yd beyond it (28 yd out, 20 yd from area1, outside the jump of either): area1 is rooted after the cast, area2 is not."
     },
     {
       "spell": 806315,
@@ -29383,6 +30084,78 @@
       "void_on_cast_failure": true
     },
     {
+      "spell": 520188,
+      "name": "Buy Time leaves the enemy unable to move (stunned)",
+      "kind": "metric_delta",
+      "variant": "buytime_stun",
+      "label_suffix": "buytime_stun",
+      "quote": "banishing them for $520186d, making them invulnerable to all effects but unable to move.",
+      "trigger_spell": 520188,
+      "target": "dummy",
+      "measure_actor": "dummy",
+      "metric": "stunned",
+      "fields": {},
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "cast_power": 1376,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Buy Time 520188 Effect[1] TRIGGER_SPELL -> 520186 at the destination; 520186 Effect[2] aura 12 MOD_STUN (mechanic 18 banish). Read with no cast (0) and 1500 ms after a real cast at the dummy (1): the stun state is the tooltip's 'unable to move'."
+    },
+    {
+      "spell": 520188,
+      "name": "Buy Time stasis 520186 makes the enemy immune: a Discordance cast during it deals no hit, one without it deals one",
+      "kind": "metric_delta",
+      "variant": "buytime_immune",
+      "label_suffix": "buytime_immune",
+      "quote": "banishing them for $520186d, making them invulnerable to all effects but unable to move.",
+      "trigger_spell": 582760,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1376,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 582760,
+        "target": "dummy"
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "phase_since": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_auras": [
+        [
+          520186,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Buy Time stasis 520186 Effect[0] aura 40 SCHOOL_IMMUNITY MiscValue 127 (every school). Discordance 582760 (1500 ms cast, direct chromatic damage, no 'piercing' text) is cast at the dummy in both phases; the stasis 520186 is set on the dummy by the caster in the after phase only: one damage hit without it, none with it. Spell penetration 823764 keeps the control hit from being resisted."
+    },
+    {
       "spell": 561310,
       "name": "Desynchronization: Resynchronization starts when Desynchronization ends",
       "kind": "metric_delta",
@@ -29891,6 +30664,82 @@
       "settle_ms": 1500,
       "reach_source": "the dummy entry 36 combat reach 1.275 yd (creature_model_info CombatReach of display 367, world DB; read 1.275 in the Templar 1161 aggro_redirect edge run 20261112-053731); the judge reads each reach again and refuses a layout that does not bracket the edge",
       "observe_source": "Buy Time 520188 Effect[1] TRIGGER_SPELL 520186 (stasis), TargetA 87 TARGET_DEST_DEST, EffectRadiusIndex 14 = 8 yd ($a1); 520186 TargetB 16 TARGET_UNIT_DEST_AREA_ENEMY, radius 8 yd. Cast at the primary dummy: the dummy 8.775 yd from the point holds 520186, the one at 9.775 yd does not. 30% base mana, RecoveryTime 180000 (one cast, gate = cast spell). The ally side (520185) is not part of this read."
+    },
+    {
+      "spell": 520188,
+      "name": "Buy Time (an ally inside 8 yd of the target point is put in stasis 520185, one outside is not)",
+      "kind": "metric_delta",
+      "variant": "buytime_ally",
+      "label_suffix": "buytime_ally",
+      "quote": "Put all enemies and allies in an $a1 yd radius in target area into a stasis,",
+      "trigger_spell": 520188,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "target": "dummy",
+      "dummy_distance": 3,
+      "measure_actor": "ally",
+      "cast_power": 1376,
+      "metric": "aura",
+      "fields": {
+        "spell": 520185
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "ally_offsets": {
+        "ally": 6.0,
+        "ally2": 14.0
+      },
+      "ally_arm": {
+        "allies": 2,
+        "arms": [
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "distance_2d",
+            "fields": {
+              "target": "dummy"
+            },
+            "before_expected": 3.0,
+            "expected": 3.0,
+            "tolerance": 0.25,
+            "precondition": true,
+            "source": "dummy at x=+3.0 (dummy_distance) and ally at x=+6.0 (ally_offsets, dz 0, flat spawn ground): 3.0 yd from the target point, inside the 8 yd of 520185 (Effect[0..2] RadiusIndex 14)"
+          },
+          {
+            "actors": [
+              "ally2"
+            ],
+            "metric": "distance_2d",
+            "fields": {
+              "target": "dummy"
+            },
+            "before_expected": 11.0,
+            "expected": 11.0,
+            "tolerance": 0.25,
+            "precondition": true,
+            "source": "dummy at x=+3.0 and ally2 at x=+14.0 (dz 0): 11.0 yd from the target point, beyond the 8 yd of 520185 and the 2.66 yd party area leeway (10.66 yd)"
+          },
+          {
+            "actors": [
+              "ally2"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 520185
+            },
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "Put all enemies and allies in an 8 yd radius: an ally 11 yd from the target point is outside the radius and holds no stasis 520185"
+          }
+        ]
+      },
+      "observe_source": "Buy Time 520188 Effect[0] TRIGGER_SPELL 520185 (TargetA 87 TARGET_DEST_DEST, EffectRadiusIndex 14 = 8 yd); 520185 Effect[0..2] TargetB 34 TARGET_UNIT_DEST_AREA_PARTY, RadiusIndex 14 (8 yd), aura 40 school immunity (127), aura 283 healing received -100 %, aura 12 stun. Cast at the dummy 3 yd out: the grouped ally 3 yd from that point holds 520185 after the cast, the grouped ally 11 yd from it does not (Spell.cpp WorldObjectSpellAreaTargetCheck: a player is tested at its exact distance from the destination). The enemy side (520186) is read by stasis_radius."
     },
     {
       "spell": 520922,
