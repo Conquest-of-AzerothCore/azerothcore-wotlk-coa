@@ -305,7 +305,7 @@ class SelectionTest(RerunCase):
 
     def test_unfinished_classes_are_refused_and_repeats_dropped(self):
         with self.assertRaises(ValueError) as caught:
-            rerun_entries((22,))
+            rerun_entries((99,))
         self.assertIn(', '.join(map(str, sorted(FINISHED_CLASSES))), str(caught.exception))
         self.assertEqual([entry.name for entry in rerun_entries((23, 23))], ['necromancer-all'])
 
@@ -423,8 +423,8 @@ class JudgementTest(RerunCase):
         self.assertEqual(self.written()['status'], 'failed')
 
     def test_records_name_only_finished_generations_with_verdicts(self):
-        with self.assertRaisesRegex(ValueError, 'chronomancer/all'):
-            self.run_rerun(records={'chronomancer/all': self.record('templar-all')})
+        with self.assertRaisesRegex(ValueError, 'unknown/all'):
+            self.run_rerun(records={'unknown/all': self.record('templar-all')})
         bare = self.root / 'bare'
         bare.mkdir()
         with self.assertRaisesRegex(ValueError, 'verdicts.json'):
