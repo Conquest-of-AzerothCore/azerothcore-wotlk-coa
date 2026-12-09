@@ -4771,6 +4771,105 @@
     },
     {
       "spell": 680971,
+      "name": "Destabilize Time: a stack gained 10 s in leaves the debuff ending at 20 s (2 stacks at 19 s, none at 21 s)",
+      "kind": "metric_delta",
+      "variant": "no_extend_stacks",
+      "label_suffix": "no_extend_stacks",
+      "quote": "Gaining stacks does not extend the duration of the spell.",
+      "trigger_spell": 680971,
+      "target": "enemy",
+      "measure_actor": "enemy",
+      "enemy_player_race": 2,
+      "enemy_casts": [
+        168
+      ],
+      "enemy_cast_wait_ms": 9000,
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 680971,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 2,
+      "tolerance": 0,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "wait_ms": 10000,
+      "expiry_wait_ms": 2000,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          18850,
+          19400
+        ],
+        "expired": [
+          20750,
+          21450
+        ]
+      },
+      "expire_ms": 500,
+      "cast_power": 1376,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 680971 DurationIndex 18 = 20000 ms ($d), StackAmount 10; GainStackOnCast (AscensionChronomancerTalents.cpp) adds one stack per enemy cast. The hostile player (race 2) casts Frost Armor 168 once, 10000 ms after the trigger (wait_ms, then enemy_casts); the reading follows 9000 ms later (enemy_cast_wait_ms) at about 19000 ms of game time after the trigger cast: 2 stacks (the stack was gained, the debuff holds). 2000 ms later (about 21000 ms) the debuff is gone (0): it ended at 20000 ms. A stack that extended the duration would hold it to about 30000 ms and read 2 at 21000 ms. Before: no cast, 0."
+    },
+    {
+      "spell": 680971,
+      "name": "Destabilize Time: the slow after a stack gained 10 s in ends at 20 s (1.2 at 19 s, 1.0 at 21 s)",
+      "kind": "metric_delta",
+      "variant": "no_extend_slow",
+      "label_suffix": "no_extend_slow",
+      "quote": "Gaining stacks does not extend the duration of the spell.",
+      "trigger_spell": 680971,
+      "target": "enemy",
+      "measure_actor": "enemy",
+      "enemy_player_race": 2,
+      "enemy_casts": [
+        168
+      ],
+      "enemy_cast_wait_ms": 9000,
+      "metric": "cast_speed_multiplier",
+      "fields": {},
+      "before_expected": 1.0,
+      "expected": 1.2,
+      "tolerance": 0.005,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "wait_ms": 10000,
+      "expiry_wait_ms": 2000,
+      "after_expiry_expected": 1.0,
+      "game_time": {
+        "after": [
+          18850,
+          19400
+        ],
+        "expired": [
+          20750,
+          21450
+        ]
+      },
+      "expire_ms": 500,
+      "cast_power": 1376,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "As no_extend_stacks, read as the enemy's cast speed multiplier: 570761 aura 65 -10% per stack (BasePoints -11 + 1), two stacks after the one enemy cast at 10000 ms: 1.2 at about 19000 ms after the trigger, 1.0 at about 21000 ms (the debuff ended at 20000 ms, $d). An extension by the stack would hold 1.2 at 21000 ms. Before: no cast, 1.0."
+    },
+    {
+      "spell": 680971,
       "name": "Destabilize Time: an enemy cast adds a stack",
       "kind": "metric_delta",
       "variant": "stack_gain",
