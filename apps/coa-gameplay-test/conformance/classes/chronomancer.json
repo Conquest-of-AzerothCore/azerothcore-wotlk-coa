@@ -11781,6 +11781,134 @@
       "observe_source": "Spell.dbc 583248 Effect[0] aura 42 -> 801292, ProcChance 25 ($h); pending_db_world/rev_20261126_13614: spell_proc Chance 25, SpellFamilyMask 0/4096/33554432, ProcFlags 65536. aura_ascension_aeon_rend::Restrike casts the shard rank again on the target. The roll is forced to 100 % (forced_roll mutant, SPELLMOD_CHANCE_OF_SUCCESS +1000 %): one Chromatic Shard cast (instant with ten cast-time stacks 503829) lands twice (2 hits of 567544 on the dummy) with 583248 learned, none without (the cast is made in the second phase only)."
     },
     {
+      "spell": 583248,
+      "name": "Aeon Rend: with the roll forced, each shard of a Time Loop strikes again",
+      "kind": "metric_delta",
+      "variant": "aeon_loop_restrike",
+      "label_suffix": "aeon_loop_restrike",
+      "quote": "Your Chromatic Shard now has a $h% chance to strike again and incur no cooldown.",
+      "trigger_spell": 807571,
+      "learn": [
+        801292,
+        567544
+      ],
+      "gate_spell": 583248,
+      "forced_roll": 583248,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1376,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 567544,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 8,
+      "tolerance": 0,
+      "wait_ms": 4000,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 583248 Effect[0] aura 42 -> 801292, ProcChance 25 ($h); aura_ascension_aeon_rend::Restrike (AscensionChronomancerSecondary.cpp) casts the shard rank again as a triggered cast. Time Loop 807571 (Effect[0] aura 23 EffectAmplitude 1000 ms, DurationIndex 27 = 3000 ms) casts the owned shard rank as a triggered cast at 0, 1, 2 and 3 s (spell_ascension_time_loop_shard) with SPELL_ATTR5_EXTRA_INITIAL_PERIOD, so ticks at 0, 1, 2 and 3 s = 4 shards, cast at the dummy in the second phase only; the roll is forced to 100 % (forced_roll mutant) with 583248 learned in that phase. Four shards, each followed by its restrike: 8 hits of 567544 on the dummy (a loop without restrikes reads 4); none before the cast. This is the premise of the two cooldown reads below: the restrikes happen in the same scenario shape."
+    },
+    {
+      "spell": 583248,
+      "name": "Aeon Rend: the shard rank has no cooldown after a Time Loop of restriking shards",
+      "kind": "metric_delta",
+      "variant": "aeon_loop_cooldown",
+      "label_suffix": "aeon_loop_cooldown",
+      "quote": "Your Chromatic Shard now has a $h% chance to strike again and incur no cooldown.",
+      "trigger_spell": 807571,
+      "learn": [
+        801292,
+        567544
+      ],
+      "gate_spell": 583248,
+      "forced_roll": 583248,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1376,
+      "metric": "cooldown_ms",
+      "fields": {
+        "spell": 567544
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 4000,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 583248 Effect[0] aura 42 -> 801292, ProcChance 25 ($h); aura_ascension_aeon_rend::Restrike (AscensionChronomancerSecondary.cpp) casts the shard rank again as a triggered cast. Time Loop 807571 (Effect[0] aura 23 EffectAmplitude 1000 ms, DurationIndex 27 = 3000 ms) casts the owned shard rank as a triggered cast at 0, 1, 2 and 3 s (spell_ascension_time_loop_shard, SPELL_ATTR5_EXTRA_INITIAL_PERIOD), cast at the dummy in the second phase only; the roll is forced to 100 % (forced_roll mutant) with 583248 learned in that phase. The remaining cooldown of the shard rank (567544, CategoryRecoveryTime 30000 ms, category 888) 4000 ms after the Time Loop starts: the text says the strike incurs no cooldown, so it reads 0 (a readback, the behaviour read is aeon_loop_second_cast)."
+    },
+    {
+      "spell": 583248,
+      "name": "Aeon Rend: a real Chromatic Shard cast after a Time Loop of restriking shards is not refused",
+      "kind": "metric_delta",
+      "variant": "aeon_loop_second_cast",
+      "label_suffix": "aeon_loop_second_cast",
+      "quote": "Your Chromatic Shard now has a $h% chance to strike again and incur no cooldown.",
+      "trigger_spell": 807571,
+      "learn": [
+        801292,
+        567544
+      ],
+      "gate_spell": 583248,
+      "forced_roll": 583248,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1376,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 567544
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 5000,
+      "expire_ms": 500,
+      "cast_in_before": false,
+      "after_trigger_casts": [
+        {
+          "spell": 567544,
+          "delay_ms": 3600,
+          "target": "dummy",
+          "reset_cooldown": false
+        }
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          503829,
+          10,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "Spell.dbc 583248 Effect[0] aura 42 -> 801292, ProcChance 25 ($h); aura_ascension_aeon_rend::Restrike (AscensionChronomancerSecondary.cpp) casts the shard rank again as a triggered cast. Time Loop 807571 (Effect[0] aura 23 EffectAmplitude 1000 ms, DurationIndex 27 = 3000 ms) casts the owned shard rank as a triggered cast at 0, 1, 2 and 3 s (spell_ascension_time_loop_shard, SPELL_ATTR5_EXTRA_INITIAL_PERIOD), cast at the dummy in the second phase only; the roll is forced to 100 % (forced_roll mutant) with 583248 learned in that phase. 3600 ms after the Time Loop starts (it ended at 3000 ms) the caster casts a real Chromatic Shard at the dummy, its cooldown left running (reset_cooldown false; ten stacks of 503829 make it instant): a cooldown the restriking shards had started would refuse it (cast_failure 1, SPELL_FAILED_NOT_READY), the text says the strike incurs none (0)."
+    },
+    {
       "spell": 807569,
       "name": "Pure Chaos: the Time Loop casts Chromatic Shard every second",
       "kind": "metric_delta",
@@ -12023,6 +12151,68 @@
       ],
       "void_on_cast_failure": true,
       "observe_source": "Spell.dbc 706059 Effect[0] BasePoints 19 + 1 = 20 ($s1); AscensionChronomancerSecondary.cpp ReplicateShiftingChaos: damage x 20 / 100 as 801269 on the target (Effect[0] TargetA 16, MaxAffectedTargets 8, ignores caster modifiers, cannot crit). An Anomaly Spike 503826 deals 159 (about 157-161; proven in the spike_damage entry), so the blast on the second dummy 3 yd from the first is about 31-32. Not learned: no 801269 damage."
+    },
+    {
+      "spell": 706059,
+      "name": "Shifting Chaos: a Chromatic Shard's damage is replicated at 20 % as 801269 on a nearby enemy",
+      "kind": "metric_delta",
+      "variant": "shifting_shard",
+      "label_suffix": "shifting_shard",
+      "quote": "Your Chromatic Shard and Anomaly Spikes now deal an additional $s1% their damage dealt as Chromatic Damage all nearby enemies.",
+      "trigger_spell": 567544,
+      "learn": [
+        801292,
+        567544
+      ],
+      "gate_spell": 706059,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1376,
+      "area_dummies": [
+        3
+      ],
+      "metric": "spell_damage_max",
+      "fields": {
+        "spell": 801269,
+        "target": "area1"
+      },
+      "before_expected": 0,
+      "expected": 270.5,
+      "after_at_least": 262,
+      "after_at_most": 279,
+      "tolerance": 0,
+      "wait_ms": 4500,
+      "expire_ms": 500,
+      "cast_in_before": true,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          503829,
+          10,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 706059 Effect[0] BasePoints 19 + 1 = 20 ($s1); ReplicateShiftingChaos (AscensionChronomancerSecondary.cpp) casts 801269 with damage x 20 / 100 on the target of a Chromatic Shard hit (IsChromaticShardOrAnomalySpike). Chromatic Shard 567544 Effect[0] BasePoints 1311, DieSides 88, level 60: 1312 to 1399 per hit (the shard_amount entry), crits off (16255 -100), instant (ten stacks of 503829), spell penetration 823764: the blast on the second dummy 3 yd from the first is 20 % of 1312 to 1399, 262 to 279 after the integer cut. Not learned: no 801269 damage (the shard is cast in both phases)."
     },
     {
       "spell": 583245,
@@ -14749,6 +14939,138 @@
       "learn": [
         806301
       ]
+    },
+    {
+      "spell": 806301,
+      "name": "Eternity Warper (Aeon of Resilience: an ally at 38 yd carries the delay)",
+      "kind": "metric_delta",
+      "variant": "res_ally_in",
+      "label_suffix": "res_ally_in",
+      "quote": "Your Ripple channel performs a unique effect based on your active Aeon:",
+      "target": "caster",
+      "phase_auras": [
+        [
+          806291,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 1,
+        "arms": [
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 560396
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "ally at 38 yd, radius 40 yd"
+          },
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "distance_2d",
+            "fields": {
+              "target": "caster"
+            },
+            "before_expected": 38,
+            "expected": 38,
+            "tolerance": 0.25,
+            "source": "ally_offsets moves the ally 38 yd along x from the shared spawn, dz 0; the caster stays (the distance premise of the entry, ADR 1196)"
+          }
+        ]
+      },
+      "ally_offsets": {
+        "ally": 38
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 560396,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 1000,
+      "trigger_spell": 806296,
+      "gate_spell": 806301,
+      "cast_power": 1376,
+      "expire_ms": 7000,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "observe_source": "560396 (EffectRadiusIndex[0] 23 = 40 yd, Effect[0] 65 area aura, made the delaying absorb of the Aeon by aura_ascension_ripple_resilience, whose Absorb takes 30 % of an eligible hit only while the unit carries the aura and stands within CalcRadius of the caster): Aeon of Resilience 806291 set, Ripple cast at the caster; 1000 ms into the channel the caster carries 560396 (res_delay measures its 30 % share) and a grouped ally at 38 yd (ally_offsets) carries it."
+    },
+    {
+      "spell": 806301,
+      "name": "Eternity Warper (Aeon of Resilience: an ally at 46 yd, beyond 40 yd, does not carry the delay)",
+      "kind": "metric_delta",
+      "variant": "res_ally_out",
+      "label_suffix": "res_ally_out",
+      "quote": "Your Ripple channel performs a unique effect based on your active Aeon:",
+      "target": "caster",
+      "phase_auras": [
+        [
+          806291,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 1,
+        "arms": [
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 560396
+            },
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "ally at 46 yd, radius 40 yd"
+          },
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "distance_2d",
+            "fields": {
+              "target": "caster"
+            },
+            "before_expected": 46,
+            "expected": 46,
+            "tolerance": 0.25,
+            "source": "ally_offsets moves the ally 46 yd along x from the shared spawn, dz 0; the caster stays (the distance premise of the entry, ADR 1196)"
+          }
+        ]
+      },
+      "ally_offsets": {
+        "ally": 46
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 560396,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 1000,
+      "trigger_spell": 806296,
+      "gate_spell": 806301,
+      "cast_power": 1376,
+      "expire_ms": 7000,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "observe_source": "560396 (EffectRadiusIndex[0] 23 = 40 yd, Effect[0] 65 area aura, made the delaying absorb of the Aeon by aura_ascension_ripple_resilience, whose Absorb takes 30 % of an eligible hit only while the unit carries the aura and stands within CalcRadius of the caster): Aeon of Resilience 806291 set, Ripple cast at the caster; 1000 ms into the channel the caster carries 560396 (res_delay measures its 30 % share) and a grouped ally at 46 yd (ally_offsets) does not carry it."
     },
     {
       "spell": 706083,
@@ -17700,6 +18022,50 @@
       "observe_source": "Spell.dbc 520707 RecoveryTime 5000 ms, CategoryRecoveryTime 5000 ms; 807756 SPELL_EFFECT_ASCENSION_RESET_COOLDOWN misc 520175 (the level-1 Wand of Time; the cast spell at level 60 is 520707). Remaining cooldown of 520707 read 500 ms after the cast: about 4500 ms without the talent, 0 with the roll forced if the reset reaches the rank in use."
     },
     {
+      "spell": 807588,
+      "name": "Temporal Convergence: with the roll forced a second Wand of Time inside its 5 s cooldown goes through",
+      "kind": "metric_delta",
+      "variant": "tc_recast",
+      "label_suffix": "tc_recast",
+      "quote": "Your Wand of Time now has a $h% chance to reset its own cooldown.",
+      "trigger_spell": 520707,
+      "gate_spell": 807588,
+      "forced_roll": 807588,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1376,
+      "cast_in_before": true,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 520707,
+        "target": "dummy"
+      },
+      "before_expected": 1,
+      "expected": 3,
+      "tolerance": 0,
+      "wait_ms": 2000,
+      "expire_ms": 500,
+      "after_trigger_casts": [
+        {
+          "spell": 520707,
+          "delay_ms": 1700,
+          "target": "dummy",
+          "in_before": true,
+          "reset_cooldown": false
+        }
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Spell.dbc 520707 RecoveryTime 5000 ms and CategoryRecoveryTime 5000 ms (category 292); 807588 Effect[0] aura 42 -> 807756 (SPELL_EFFECT_ASCENSION_RESET_COOLDOWN, misc 520175), spell_proc Chance 40 forced to 100 % (forced_roll). Wand of Time is cast at the dummy and cast again 1700 ms later with its cooldown left running (reset_cooldown false, in both phases): the first phase has no talent, the cooldown of 5000 ms refuses the second cast (1 hit on the dummy in all); with the talent and the roll forced the first hit resets the cooldown and category and the second cast goes through (two more hits, 3 in all). The tc_reset entry reads the spell's own cooldown only; this one reads that the whole cooldown is gone."
+    },
+    {
       "spell": 806216,
       "name": "Wand Mastery: 25 % chance per Wand of Time hit to unleash Crystal Cannon",
       "kind": "flat_chance_rate",
@@ -20084,6 +20450,88 @@
       "gate_spell": 574309
     },
     {
+      "spell": 574309,
+      "name": "Unearthed Pools: Artificer's Wand still casting at 1610 ms",
+      "kind": "metric_delta",
+      "variant": "pools_aw_held",
+      "label_suffix": "pools_aw_held",
+      "quote": "Reduces the cast time of $?s804478[Artificer's Wand][Unmake] by $s2%",
+      "trigger_spell": 561357,
+      "learn": [
+        804478,
+        561357
+      ],
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1376,
+      "disable_regeneration": true,
+      "metric": "casting",
+      "fields": {},
+      "before_expected": 1,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 1610,
+      "game_time": {
+        "after": [
+          1605,
+          1690
+        ]
+      },
+      "expire_ms": 2500,
+      "void_on_cast_failure": true,
+      "gate_spell": 574309,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "574309 Effect[1] aura 108 SPELLMOD_CASTING_TIME BasePoints -16 + 1 = -15% ($s2) on class mask word 0 32 / word 1 33554432; with 804478 (Transforms Unmake into Artificer's Wand, learned in both phases with the wand rank 561357) the text names Artificer's Wand 561357 (CastingTimeIndex 5 = 2000 ms): 1700 ms. read 1610 ms after the cast start: still casting without (2000 ms), still casting with it (1700 ms)."
+    },
+    {
+      "spell": 574309,
+      "name": "Unearthed Pools: Artificer's Wand done by 1790 ms",
+      "kind": "metric_delta",
+      "variant": "pools_aw_ended",
+      "label_suffix": "pools_aw_ended",
+      "quote": "Reduces the cast time of $?s804478[Artificer's Wand][Unmake] by $s2%",
+      "trigger_spell": 561357,
+      "learn": [
+        804478,
+        561357
+      ],
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1376,
+      "disable_regeneration": true,
+      "metric": "casting",
+      "fields": {},
+      "before_expected": 1,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 1790,
+      "game_time": {
+        "after": [
+          1785,
+          1870
+        ]
+      },
+      "expire_ms": 2500,
+      "void_on_cast_failure": true,
+      "gate_spell": 574309,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "574309 Effect[1] aura 108 SPELLMOD_CASTING_TIME BasePoints -16 + 1 = -15% ($s2) on class mask word 0 32 / word 1 33554432; with 804478 learned the text names Artificer's Wand 561357 (CastingTimeIndex 5 = 2000 ms): 1700 ms. read 1790 ms after the cast start: still casting without (2000 ms), done with it (1700 ms)."
+    },
+    {
       "spell": 574312,
       "name": "Infinite Guard: Temporal Resilience spends 50% less mana",
       "kind": "metric_delta",
@@ -22093,6 +22541,36 @@
       "after_wait_ms": 1600,
       "caster_health_pct": 50,
       "observe_source": "804505 Effect[0] aura 42 -> 804506 Effect[0] SPELL_EFFECT 165 BasePoints -1001 + 1 = -1000 ms on Fortify Timeline 804491 chain (807458 RecoveryTime 60000, instant). Accelerated Recovery 501777 (DurationIndex 8 = 15000 ms, Effect[0] aura 8 amplitude 1000: 15 ticks, the tooltip's $d*1000/$T1) cast at the caster at 50% health 1600 ms after the priming Fortify: 15 x 1000 ms by 16600 ms (passing src_periodic read 5 ticks at 7100 ms). Arms at 45500 ms (refused without, through with) and 44500 ms (refused with)."
+    },
+    {
+      "spell": 804505,
+      "name": "Timeline Tether: the 7 periodic damage events of one Unmake cut Fortify Timeline by 7 s (cost gate)",
+      "kind": "cost_gate",
+      "variant": "tether_unmake_gate",
+      "label_suffix": "tether_unmake_gate",
+      "quote": "Your periodic damage and healing reduces the cooldown of your Fortify Timeline by $/1000;804506s1 sec.",
+      "gated_spell": 807458,
+      "resource": "cooldown",
+      "reduction": 7000,
+      "target": "caster",
+      "cast_power": 1376,
+      "after_casts": [
+        [
+          574345,
+          "dummy"
+        ]
+      ],
+      "after_wait_ms": 1700,
+      "cast_auras": [
+        {
+          "spell": 574345,
+          "auras": [
+            823764
+          ],
+          "reason": "spell penetration (aura 123 -9999 all schools) before every damaging cast, as the passing cooldown_ms entries of the same spells"
+        }
+      ],
+      "observe_source": "804505 Effect[0] aura 42 -> 804506 Effect[0] SPELL_EFFECT 165 BasePoints -1001 + 1 = -1000 ms on the Fortify Timeline chain (807458 RecoveryTime 60000, instant); aura_ascension_timeline_tether acts on the caster's own periodic events with an amount (PROC_FLAG_DONE_PERIODIC, spell_proc Chance 100, Cooldown 0), damage included. Unmake 574345 (EffectAmplitude 250 ms, DurationIndex 65 = 1500 ms, SPELL_ATTR5_EXTRA_INITIAL_PERIOD: one tick at the cast and six more, the unmake_ticks entry) cast at the dummy 1700 ms after the priming Fortify (cast time 2000 ms): 7 damage ticks, 7 x 1000 ms off a 60000 ms cooldown by 5200 ms. Arms at 53500 ms (refused without, through with) and 52500 ms (refused with, a cut of 6000 or less would end at 54000, one of 8000 ms or more at 52000)."
     },
     {
       "spell": 572361,
@@ -29388,6 +29866,202 @@
       "void_on_cast_failure": true
     },
     {
+      "spell": 806296,
+      "name": "Ripple (a channel of 1.7 sec heals 325-328 x (1 + 6 x 8 %) x 0.8)",
+      "kind": "metric_delta",
+      "variant": "heal_total_1700",
+      "label_suffix": "heal_total_1700",
+      "quote": "When the channel ends, if you channeled for at least 1.5 sec,",
+      "trigger_spell": 806296,
+      "target": "caster",
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 806298,
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 386,
+      "tolerance": 4,
+      "wait_ms": 2500,
+      "expire_ms": 2000,
+      "cast_in_before": false,
+      "cancel_aura_after_ms": {
+        "spell": 806296,
+        "ms": 1700
+      },
+      "phase_auras": [
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Ripple 806296 (DurationIndex 28 = 5000 ms, Effect[1] aura 23 EffectAmplitude 250 ms triggering Ripple in Time 806297: Effect[0] aura 108 SPELLMOD_DAMAGE BasePoints 7 + 1 = 8 per stack on mask word 1 16 = the end heal 806298, StackAmount 40); the end heal 806298 (Effect 10, BasePoints 79, DieSides 4, 5 per level from SpellLevel 11: 79 + 49 x 5 + 1 to 4 = 325 to 328 at level 60) is cast by aura_ascension_ripple_release when the channel ends with at least 6 ticks of 250 ms, and the 806297 stacks are removed after it. Class aura 887010 Effect[2] x0.8 at level 60 (the Renewal entries); crits off (16255 -100), no spell power. Cancelled at 1700 ms: ticks at 250 to 1500 ms = 6 stacks, so (325 to 328) x 1.48 x 0.8 = 384.8 to 388.4; one stack more or fewer reads 405.6 to 409.4 or 364.0 to 367.4, outside the band 382 to 390."
+    },
+    {
+      "spell": 806296,
+      "name": "Ripple (a full channel heals 325-328 x (1 + 19 or 20 x 8 %) x 0.8)",
+      "kind": "metric_delta",
+      "variant": "heal_total_full",
+      "label_suffix": "heal_total_full",
+      "quote": "allies within $806298a1 yds are healed based on the duration of the channel.",
+      "trigger_spell": 806296,
+      "target": "caster",
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 806298,
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 668.5,
+      "tolerance": 14.5,
+      "wait_ms": 6500,
+      "expire_ms": 2000,
+      "cast_in_before": false,
+      "phase_auras": [
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Ripple 806296 (DurationIndex 28 = 5000 ms, Effect[1] aura 23 EffectAmplitude 250 ms triggering Ripple in Time 806297: Effect[0] aura 108 SPELLMOD_DAMAGE BasePoints 7 + 1 = 8 per stack on mask word 1 16 = the end heal 806298, StackAmount 40); the end heal 806298 (Effect 10, BasePoints 79, DieSides 4, 5 per level from SpellLevel 11: 79 + 49 x 5 + 1 to 4 = 325 to 328 at level 60) is cast by aura_ascension_ripple_release when the channel ends with at least 6 ticks of 250 ms, and the 806297 stacks are removed after it. Class aura 887010 Effect[2] x0.8 at level 60 (the Renewal entries); crits off (16255 -100), no spell power. No cancel: the channel runs its 5000 ms, 19 or 20 stacks (the tick at 5000 ms falls on the end of the channel): (325 to 328) x 2.52 x 0.8 = 655.2 to 661.3 for 19, x 2.6 x 0.8 = 676 to 682.2 for 20, band 654 to 683; 18 stacks read 634 to 640 and the 6 stacks of a 1.7 s channel 385."
+    },
+    {
+      "spell": 806296,
+      "name": "Ripple (an ally at 38 yd is healed)",
+      "kind": "metric_delta",
+      "variant": "heal_ally_in",
+      "label_suffix": "heal_ally_in",
+      "quote": "allies within $806298a1 yds are healed based on the duration of the channel.",
+      "trigger_spell": 806296,
+      "target": "caster",
+      "cast_in_before": false,
+      "ally_arm": {
+        "allies": 1,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_heal_count",
+            "fields": {
+              "spell": 806298,
+              "target": "ally"
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "ally at 38 yd, radius 40 yd"
+          },
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "distance_2d",
+            "fields": {
+              "target": "caster"
+            },
+            "before_expected": 38,
+            "expected": 38,
+            "tolerance": 0.25,
+            "source": "ally_offsets moves the ally 38 yd along x from the shared spawn, dz 0; the caster stays (the distance premise of the entry, ADR 1196)"
+          }
+        ]
+      },
+      "ally_offsets": {
+        "ally": 38
+      },
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 806298,
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 6500,
+      "expire_ms": 2000,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "observe_source": "806298 RadiusIndex 23 = 40 yd ($806298a1), TargetA 22 TargetB 56 (the raid area of the caster: the engine leeway 2.66 yd and the ally's combat reach 1.5 yd make the reach 44.16 yd, the measured edge of the Renewal entries, fix-notes/ripple-renewal-radius.md). A full channel heals the caster once (heal_full); a grouped ally at 38 yd (ally_offsets) is healed 1 time(s)."
+    },
+    {
+      "spell": 806296,
+      "name": "Ripple (an ally at 46 yd, beyond 40 yd plus the engine leeway and combat reach, is not healed)",
+      "kind": "metric_delta",
+      "variant": "heal_ally_out",
+      "label_suffix": "heal_ally_out",
+      "quote": "allies within $806298a1 yds are healed based on the duration of the channel.",
+      "trigger_spell": 806296,
+      "target": "caster",
+      "cast_in_before": false,
+      "ally_arm": {
+        "allies": 1,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_heal_count",
+            "fields": {
+              "spell": 806298,
+              "target": "ally"
+            },
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "ally at 46 yd, radius 40 yd"
+          },
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "distance_2d",
+            "fields": {
+              "target": "caster"
+            },
+            "before_expected": 46,
+            "expected": 46,
+            "tolerance": 0.25,
+            "source": "ally_offsets moves the ally 46 yd along x from the shared spawn, dz 0; the caster stays (the distance premise of the entry, ADR 1196)"
+          }
+        ]
+      },
+      "ally_offsets": {
+        "ally": 46
+      },
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 806298,
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 6500,
+      "expire_ms": 2000,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "observe_source": "806298 RadiusIndex 23 = 40 yd ($806298a1), TargetA 22 TargetB 56 (the raid area of the caster: the engine leeway 2.66 yd and the ally's combat reach 1.5 yd make the reach 44.16 yd, the measured edge of the Renewal entries, fix-notes/ripple-renewal-radius.md). A full channel heals the caster once (heal_full); a grouped ally at 46 yd (ally_offsets) is healed 0 time(s)."
+    },
+    {
       "spell": 806290,
       "name": "Aeon of Renewal: Renewal heals 75% of the Epoch heal in total (3 ticks of 25%)",
       "kind": "metric_delta",
@@ -30074,6 +30748,67 @@
       "settle_ms": 8000,
       "reach_source": "the dummy entry 36 combat reach 1.275 yd (creature_model_info CombatReach of display 367, world DB; read 1.275 in the Templar 1161 aggro_redirect edge run 20261112-053731); the judge reads each reach again and refuses a layout that does not bracket the edge",
       "observe_source": "Gravity Bomb 801281 (1500 ms cast): after 5500 ms 801254 (Effect[1] TELEPORT_UNITS_FACE_CASTER, radius index 18 = 15 yd, $801254a2) pulls enemies to the target, then after 6000 ms 801282 explodes in 10 yd (radius index 13). The dummy 15.775 yd from the target is only in the explosion if it was pulled; the one at 16.775 yd stays unhit. settle 8000 ms."
+    },
+    {
+      "spell": 801281,
+      "name": "Gravity Bomb explosion: an enemy 9 yd from the bombed target is struck, one 12 yd away is not (10 yd radius)",
+      "kind": "metric_delta",
+      "variant": "explode_radius",
+      "label_suffix": "explode_radius",
+      "quote": "After $d they explode for ${($801282m1+$801282ppl1+$SP*1.2+$RAP*0.3)} Chromatic Damage in a $801254a1 yds radius.",
+      "trigger_spell": 801281,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 1376,
+      "learn": [
+        801281
+      ],
+      "dummy_distance": 5,
+      "target_entry": 15725,
+      "area_dummies": [
+        14.0,
+        17.0
+      ],
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 801282,
+        "target": "area1"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 8000,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "ally_arm": {
+        "allies": 0,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_damage_count",
+            "fields": {
+              "spell": 801282,
+              "target": "area2"
+            },
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "area2 stands 12 yd from the bombed dummy, beyond the 10 yd explosion radius (801282 RadiusIndex 13) plus the target's combat reach 1 yd; the creature is immune to the pull (GRIP bit of its creature_immunities row), so only the explosion radius can strike it"
+          }
+        ]
+      },
+      "observe_source": "801282 EffectRadiusIndex[0] 13 = 10 yd ($801254a1), TargetA 53 TargetB 16 (destination area enemy) at the bombed target; the 15 yd pull 801254 Effect[1] 43 (EffectMechanic[1] 6 = MECHANIC_GRIP) teleports every enemy within 15 yd to the target directly before the explosion, so the area dummies are Claw Tentacle 15725 (creature_immunities -160, MechanicsMask bit 6 = GRIP set, CombatReach 1, level 60; the Knight of Xoroth drag_immune precedent): the pull skips them and only the explosion radius decides. The bombed dummy stands 5 yd from the caster, area1 14 yd (9 yd from the bomb, inside 10 yd), area2 17 yd (12 yd from the bomb, beyond 10 + 1 yd). 8000 ms after the cast the explosion (6000 ms after the 1500 ms cast) has landed: area1 struck once, area2 not."
     },
     {
       "spell": 802790,
@@ -33001,6 +33736,55 @@
       "void_on_cast_failure": true
     },
     {
+      "spell": 560393,
+      "name": "Ripple (Protection): +1000 bonus healing adds 750 to the absorb",
+      "kind": "metric_delta",
+      "variant": "ripple_protection_bh",
+      "label_suffix": "ripple_protection_bh",
+      "quote": "Ripple now places a damage absorb for ${$560394m1+$560394ppl1+$BH*0.75} on allies within $560394a yds for the duration of its channel.",
+      "target": "caster",
+      "phase_auras": [
+        [
+          806292,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          10030,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "caster_health": [
+        20000,
+        20000
+      ],
+      "after_trigger_strike": {
+        "spell": 41394,
+        "delay_ms": 1000,
+        "count": 2,
+        "wait_ms": 300
+      },
+      "metric": "spell_absorb_total",
+      "fields": {
+        "spell": 41394,
+        "caster": "striker",
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1170,
+      "wait_ms": 500,
+      "trigger_spell": 806296,
+      "gate_spell": 806301,
+      "cast_power": 1376,
+      "expire_ms": 7000,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "observe_source": "560394 BasePoints 149 + 1 plus the points-per-level term 270 at level 60 = 420 (ripple_protection_amount) plus $BH * 0.75 (aura_ascension_ripple_protection::Amount adds SpellBaseHealingBonusDone * 0.75): QA Test +1000 SP 10030 Effect[1] aura 135 MOD_HEALING_DONE +1000 makes it 420 + 750 = 1170; absorbs are not healing done, no 887010 factor. protection_present fixture (Aeon of Protection 806292 set); two strikes 41394 (1100 Holy each) 1000 and 1300 ms into the channel: 1100 absorbed by the first, the 70 left by the second, 1170 in all (with no bonus healing one strike absorbs 420 and two 840). Deterministic."
+    },
+    {
       "spell": 806302,
       "name": "Shimmer: one stack raises healing done by 4%",
       "kind": "hit_ratio",
@@ -33225,6 +34009,63 @@
       ],
       "void_on_cast_failure": true,
       "observe_source": "525050 Effect[1] aura 79 MOD_DAMAGE_PERCENT_DONE MiscValue 126 (schools 1 to 6), BasePoints -11 + 1 = -10 % ($525050s2), Spell.dbc. The harness reads spell_damage_done (the done-modifier probe of Unit::SpellDamageBonusDone, base 1000) on a player, so the debuff is read on the caster as a carrier: set_aura 525050 on the caster in the after phase only, the probe of Chromatic Shard 801292 at the dummy reads 1000 without and 900 with (the aura carries the same MOD_DAMAGE_PERCENT_DONE effect on an enemy). Author change (prove b3): the planner's version had the dummy cast 41394 at the caster and read spell_damage_total on the caster, which counts only the caster's own casts (0 before and 0 after); a creature cannot be a measure_actor of a damage read ('metric needs a player'). That the debuff reaches the enemy at the Clasp end is eot_debuff and clasp_debuff_lasts. Lot V1e (PL-G2, M-5-8): Blessed Resilience 33143 (aura 197 MOD_ATTACKER_SPELL_AND_WEAPON_CRIT_CHANCE, BasePoints -1000, 6000 ms) on the caster in both phases, so that no strike of the dummy (a creature crits spells at 5 %, Unit.cpp:618) can crit; this variant reads the done-modifier probe, which has no crit roll, so the aura is inert here. PL-G2's strike variant (the dummy casts 41394, spell_damage_total on the caster) reads 0 before and 0 after (lot V1c b3), so it is not used."
+    },
+    {
+      "spell": 807690,
+      "name": "End of Time: a striker that carries the damage-reduction debuff 525050 deals 10 % less",
+      "kind": "metric_delta",
+      "variant": "eot_strike_reduced",
+      "label_suffix": "eot_strike_reduced",
+      "quote": "At the end of the duration of Clasp of Infinity, you launch an Anomaly Spike at affected enemies and their damage dealt is reduced by $525050s2% for $525050d.",
+      "trigger_spell": 807458,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_power": 1376,
+      "cast_in_before": true,
+      "strike": {
+        "spell": 41394,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 1,
+        "wait_ms": 500,
+        "after_trigger_ms": 300
+      },
+      "phase_auras": [
+        [
+          16255,
+          1,
+          "striker",
+          "striker"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "after_auras": [
+        [
+          525050,
+          1,
+          "striker",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 41394,
+        "caster": "striker",
+        "target": "caster"
+      },
+      "before_expected": 1100,
+      "expected": 2090,
+      "tolerance": 3,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "525050 Effect[1] aura 79 MOD_DAMAGE_PERCENT_DONE, BasePoints -11 + 1 = -10 % ($525050s2), made to cover every school by chronomancer_ripple_metadata (MiscValue 127) so a Holy hit is reduced. The striker (creature 36, level 60, crits off by 16255 -100) casts Light of the Naaru 41394 (1100 Holy, a flat amount) at the caster once in each phase; the debuff is set on the striker in the second phase only (after_auras, by the caster): the running total of the damage the caster takes is 1100 after the first phase and 1100 + 990 = 2090 after the second (no effect would read 2200, a 5 % cut 2145). The earlier strike variant of lot V1c b3 had the dummy cast at the caster and read the caster's own casts (0 and 0); this one reads the striker's casts on the caster, as the cultist crit_block_damage entry does."
     },
     {
       "spell": 803897,
