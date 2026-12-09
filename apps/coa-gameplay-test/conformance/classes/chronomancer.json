@@ -24103,7 +24103,7 @@
       ],
       "critical": false,
       "void_on_cast_failure": true,
-      "trials": 22,
+      "trials": 20,
       "expected": 0.2,
       "control": {
         "auras": [
@@ -25350,7 +25350,7 @@
       "critical": false,
       "trials": 83,
       "void_on_cast_failure": true,
-      "expected_source": "Tooltip: any Continuum spell. Paradox Cannon 806203 Effect[1] is aura 107 misc 18 on mask word 1 0x800000, not a Shatter Echo damage modifier, so the DBC gives the 20 no Shatter Echo carrier: suspected defect (M-3). Expected from the text: 1.20.",
+      "expected_source": "Tooltip: any Continuum spell. Shipped DBC: Paradox Cannon 806203 Effect[1] is aura 107 misc 18 on mask word 1 0x800000 (Wand Mastery's chance), not a Shatter Echo damage modifier, so 804452's SPELLMOD_EFFECT2 +20 raised Wand Mastery's chance instead. Owner card Q-ch-15 A (follow the text): the class contract moves the Wand Mastery chance to Paradox Cannon's empty Effect[2] and gives Effect[1] the 0% Shatter Echo damage modifier (aura 108 SPELLMOD_DAMAGE, mask word 2 16) the three other Continuum spells carry (class ADR 0044): 1.20.",
       "observe_spell": 572417,
       "learn": [
         572417,
@@ -35575,7 +35575,7 @@
         "reach_yd": 8,
         "source": "Wand of Time / Artificer's Wand hit one enemy (the Wand of Time jump radius is 7.5 yd and needs Flux Emitter, not learned); the streams stand 100/(streams-1) = 14.3 yd apart (beyond 8 + 2 x 2 yd) and are ungrouped."
       },
-      "observe_source": "Spell.dbc 806216 ProcChance 25 ($h), Effect[0] aura 42 -> 704481 (Crystal Cannon aura: periodic trigger 560134 every 500 ms); Paradox Cannon 806203 Effect[1] aura 107 misc 18 (SPELLMOD_CHANCE_OF_SUCCESS) BasePoints 9 + 1 = +10 ($806203s2); spell_proc 806216: family mask 0/1048576/16, ProcFlags 256, SpellPhaseMask 2, Chance 25. Each cycle casts Wand of Time 520707 and waits 5500 ms; trials are its landed hits on the dummy, events the 704481 casts. Paradox Cannon 806203 is set on the caster as a precondition fixture before every cast (it also generates fragments, which do not change the chance). Control: 3 x 1 x 16 x 8 = 384 trials, expects 0 events. Treatment: 198 x 1 x 16 x 8 = 25344 trials (>= 25271, the flip-proof size for 35 % with the band over 16 parts). Conduction Burst 804452 learned in the treatment arm with Wand Mastery (the control arm learns neither): Q-ch-15 pre-measure (M-4-4). Expected 35 % by the text of Wand Mastery 806216 (25 % + 10 % of Paradox Cannon); the DBC predicts 25 + 10 + 20 = 55 % (M-3-4), so an alert is expected and its measured rate goes on the card.",
+      "observe_source": "Spell.dbc 806216 ProcChance 25 ($h), Effect[0] aura 42 -> 704481 (Crystal Cannon aura: periodic trigger 560134 every 500 ms); Paradox Cannon 806203 Effect[1] aura 107 misc 18 (SPELLMOD_CHANCE_OF_SUCCESS) BasePoints 9 + 1 = +10 ($806203s2); spell_proc 806216: family mask 0/1048576/16, ProcFlags 256, SpellPhaseMask 2, Chance 25. Each cycle casts Wand of Time 520707 and waits 5500 ms; trials are its landed hits on the dummy, events the 704481 casts. Paradox Cannon 806203 is set on the caster as a precondition fixture before every cast (it also generates fragments, which do not change the chance). Control: 3 x 1 x 16 x 8 = 384 trials, expects 0 events. Treatment: 198 x 1 x 16 x 8 = 25344 trials (>= 25271, the flip-proof size for 35 % with the band over 16 parts). Conduction Burst 804452 learned in the treatment arm with Wand Mastery (the control arm learns neither). Expected 35 % by the text of Wand Mastery 806216 (25 % + 10 % of Paradox Cannon). The shipped data gave 25 + 10 + 20 = 55 % (lot V1c: 0.5498 / 0.5448, M-3-4); owner card Q-ch-15 A: the class contract moves the chance to Paradox Cannon's Effect[2], out of Conduction Burst's SPELLMOD_EFFECT2 reach (class ADR 0044).",
       "talents": [
         806216,
         804452

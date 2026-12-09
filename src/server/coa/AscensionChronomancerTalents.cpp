@@ -687,6 +687,42 @@ void ApplyChaoticTimeMaskContract(SpellInfo* info)
 
     effect.SpellClassMask = flag96(0, 0, IncarnationOfChaosFamilyFlag2);
 }
+
+constexpr uint32 ParadoxCannon = 806203;
+constexpr uint32 WandMasteryFamilyFlag1 = 0x00800000;
+constexpr uint32 ShatterEchoFamilyFlag2 = 0x00000010;
+
+void ApplyParadoxCannonShatterEchoContract(SpellInfo* info)
+{
+    if (info->Id != ParadoxCannon)
+        return;
+
+    SpellEffectInfo& carrier = info->Effects[EFFECT_1];
+    SpellEffectInfo& chance = info->Effects[EFFECT_2];
+    if (!carrier.IsAura(SPELL_AURA_ADD_FLAT_MODIFIER) || carrier.MiscValue != SPELLMOD_CHANCE_OF_SUCCESS ||
+        carrier.SpellClassMask != flag96(0, WandMasteryFamilyFlag1, 0) || chance.Effect)
+    {
+        LOG_ERROR("coa", "Skipped unexpected Paradox Cannon record {}", info->Id);
+        return;
+    }
+
+    chance.Effect = carrier.Effect;
+    chance.ApplyAuraName = carrier.ApplyAuraName;
+    chance.TargetA = carrier.TargetA;
+    chance.TargetB = carrier.TargetB;
+    chance.MiscValue = carrier.MiscValue;
+    chance.BasePoints = carrier.BasePoints;
+    chance.DieSides = carrier.DieSides;
+    chance.RealPointsPerLevel = carrier.RealPointsPerLevel;
+    chance.SpellClassMask = carrier.SpellClassMask;
+
+    carrier.ApplyAuraName = SPELL_AURA_ADD_PCT_MODIFIER;
+    carrier.MiscValue = SPELLMOD_DAMAGE;
+    carrier.BasePoints = -1;
+    carrier.DieSides = 1;
+    carrier.RealPointsPerLevel = 0.0f;
+    carrier.SpellClassMask = flag96(0, 0, ShatterEchoFamilyFlag2);
+}
 }
 
 void ApplyAscensionChronomancerTalentContracts(SpellInfo* info)
@@ -697,6 +733,7 @@ void ApplyAscensionChronomancerTalentContracts(SpellInfo* info)
     ApplySplittingTimeTargetContract(info);
     ApplyTimewalkingMaskContract(info);
     ApplyChaoticTimeMaskContract(info);
+    ApplyParadoxCannonShatterEchoContract(info);
     if (info->Id == SPELL_ROLL_BACK)
     {
         info->Effects[EFFECT_0].Effect = SPELL_EFFECT_DISPEL;
