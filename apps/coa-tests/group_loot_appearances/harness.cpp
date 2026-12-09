@@ -744,34 +744,43 @@ uint32 StartRollMask(Player const& player)
     return start->Values.back();
 }
 
+void NeedFollowsUsability(RollObserver& observer, bool needBeforeGreed, bool quest, bool gameObject)
+{
+    Player user(1), outsider(2);
+    std::vector<Player*> const players{&user, &outsider};
+    Reset(players, observer);
+    outsider.CanNeed = false;
+    Loot loot;
+    (quest ? loot.quest_items : loot.items).push_back({});
+    Creature creature;
+    GameObject container;
+    WorldObject* source = gameObject ? static_cast<WorldObject*>(&container) : &creature;
+    if (gameObject)
+        loot.sourceGameObject = &container;
+    Group group;
+    group.LootMethod = needBeforeGreed ? NEED_BEFORE_GREED : GROUP_LOOT;
+    group.AddMembers(players);
+    if (needBeforeGreed)
+        group.NeedBeforeGreed(&loot, source);
+    else
+        group.GroupLoot(&loot, source);
+    Require(StartRollMask(user) & ROLL_FLAG_TYPE_NEED, "a member who can use the item keeps Need");
+    Require(!(StartRollMask(outsider) & ROLL_FLAG_TYPE_NEED), "a member who cannot use the item loses Need");
+    outsider.Session.Packets.clear();
+    Map map{&creature};
+    group.SendPendingRollsToPlayer(&outsider, &map);
+    Require(!(StartRollMask(outsider) & ROLL_FLAG_TYPE_NEED), "a replayed roll keeps Need hidden");
+    user.Session.Packets.clear();
+    group.SendPendingRollsToPlayer(&user, &map);
+    Require(StartRollMask(user) & ROLL_FLAG_TYPE_NEED, "a replayed roll keeps Need for a member who can use it");
+}
+
 void NeedFollowsUsability(RollObserver& observer)
 {
     for (bool needBeforeGreed : {false, true})
-    {
-        Player user(1), outsider(2);
-        std::vector<Player*> const players{&user, &outsider};
-        Reset(players, observer);
-        outsider.CanNeed = false;
-        Loot loot;
-        loot.items.push_back({});
-        Creature creature;
-        Group group;
-        group.LootMethod = needBeforeGreed ? NEED_BEFORE_GREED : GROUP_LOOT;
-        group.AddMembers(players);
-        if (needBeforeGreed)
-            group.NeedBeforeGreed(&loot, &creature);
-        else
-            group.GroupLoot(&loot, &creature);
-        Require(StartRollMask(user) & ROLL_FLAG_TYPE_NEED, "a member who can use the item keeps Need");
-        Require(!(StartRollMask(outsider) & ROLL_FLAG_TYPE_NEED), "a member who cannot use the item loses Need");
-        outsider.Session.Packets.clear();
-        Map map{&creature};
-        group.SendPendingRollsToPlayer(&outsider, &map);
-        Require(!(StartRollMask(outsider) & ROLL_FLAG_TYPE_NEED), "a replayed roll keeps Need hidden");
-        user.Session.Packets.clear();
-        group.SendPendingRollsToPlayer(&user, &map);
-        Require(StartRollMask(user) & ROLL_FLAG_TYPE_NEED, "a replayed roll keeps Need for a member who can use it");
-    }
+        for (bool quest : {false, true})
+            for (bool gameObject : {false, true})
+                NeedFollowsUsability(observer, needBeforeGreed, quest, gameObject);
 }
 
 int main()
@@ -789,7 +798,7 @@ int main()
         ScaledAppearances(observer);
         NeedFollowsUsability(observer);
         std::cout << "PASS: real group/need-before-greed regular and quest roll paths; "
-            "per-member Need on roll start and replay; "
+            "per-member Need on roll start and replay for regular and quest items from creatures and chests; "
             "creature and gameobject sources; "
             "roll-start dispatch and registration; losing/passing/capped humans; bot and eligibility filters; "
             "appearance notifications before roll/pass packets; uncommon/rare and epic boundaries; "
