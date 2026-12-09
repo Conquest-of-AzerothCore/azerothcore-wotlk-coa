@@ -83,8 +83,14 @@ with and without Divine Spirit (lane RL).
 - Discovery 704197 is the buff the player carries (`AscensionChronomancerTalents.cpp` casts it on the player), so its
   buff icon shows the ToolTip column, not the Description. The ToolTip was left NULL, which keeps the Spell.dbc
   string `${$806201m1+$806201ppl1+$spa*0.212+$spi*0.25+$RAP*0.1}`: the formula the amendment above replaced in the
-  Description. The ToolTip now carries the same text as the Description, so the buff reads the server value (card
-  Q-ch-18 names the buff tooltip).
+  Description. Moreover, `GameTooltip:SetUnitBuff` multiplies `$806201m1` (63 at level 60) by the buff's live stack
+  count (`63 x 3 = 189`, rendering `225` at Spirit 135 and `246` under Divine Spirit `48073` at 3 stacks), whereas `$ppl1`
+  is never stack-scaled. With `EffectBasePoints[0] = 0`, `EffectDieSides[0] = 1`, `EffectRealPointsPerLevel[0] = 1.25`
+  and `BaseLevel = SpellLevel = 10` (`MaxLevel = 0`) on `806201`, `1+$floor($806201ppl1)` matches
+  `SpellEffectInfo::CalcValue` (`1 + int32((level - 10) * 1.25)` = 63 at level 60) at every stack count `1..4`
+  (same `$floor` pattern as Pyromancer `704275`). The ToolTip now uses
+  `${1+$floor($806201ppl1)+$spa*0.212+$SPI*0.25+$RAP*0.1}`, so the buff reads the server value at 1 and 3 stacks
+  (card Q-ch-18 names the buff tooltip).
 - Infinite Shield 520458 is the heal the shield casts. Its two texts said 0.25 but left out the class factor, so they
   showed 190 at level 60 with no spell power while the server heals 152 ((190 + 0.25 x SP) x 0.8, card Q-ch-19 T6).
   Both texts now end with `*((100+$887010ppl3)/100)`, like the Description of 520457.
