@@ -18062,7 +18062,6 @@
           "caster"
         ]
       ],
-      "void_on_cast_failure": true,
       "observe_source": "Spell.dbc 520707 RecoveryTime 5000 ms and CategoryRecoveryTime 5000 ms (category 292); 807588 Effect[0] aura 42 -> 807756 (SPELL_EFFECT_ASCENSION_RESET_COOLDOWN, misc 520175), spell_proc Chance 40 forced to 100 % (forced_roll). Wand of Time is cast at the dummy and cast again 1700 ms later with its cooldown left running (reset_cooldown false, in both phases): the first phase has no talent, the cooldown of 5000 ms refuses the second cast (1 hit on the dummy in all); with the talent and the roll forced the first hit resets the cooldown and category and the second cast goes through (two more hits, 3 in all). The tc_reset entry reads the spell's own cooldown only; this one reads that the whole cooldown is gone."
     },
     {
