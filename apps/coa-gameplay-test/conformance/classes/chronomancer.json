@@ -18201,6 +18201,82 @@
       "observe_source": ""
     },
     {
+      "spell": 572417,
+      "name": "Shatter Echo ranged attack power: 90% of the normalized wand roll, 0.18 per point",
+      "kind": "hit_ratio",
+      "variant": "rap_slope",
+      "label_suffix": "rap_slope",
+      "quote": "Launch a distorted echo from your wand at an enemy, dealing $s2% Ranged Weapon damage plus ${$cond($gt($spa, $sph), $m1+0+$spa*0.3, $m1+0+$sph*0.3)} Arcane damage.",
+      "observe_spell": 572417,
+      "cast_power": 1376,
+      "learn": [
+        572417
+      ],
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 31,
+      "expected": 0.18,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10031,
+            1
+          ],
+          [
+            804455,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10031,
+            1,
+            1000
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10031,
+            1
+          ],
+          [
+            804455,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10031,
+            1,
+            3000
+          ]
+        ]
+      },
+      "stat_slope": {
+        "stat": "ranged_attack_power",
+        "coefficient": 0.18,
+        "held": [
+          "attack_power",
+          "spell_power"
+        ],
+        "school": 6,
+        "done_factor": true,
+        "source": "tooltip $s2% Ranged Weapon damage of Shatter Echo 572417: Effect[1] SPELL_EFFECT_WEAPON_PERCENT_DAMAGE BasePoints 89 + 1 = 90 % of the normalized wand roll of Effect[0] (SPELL_EFFECT_NORMALIZED_WEAPON_DMG); the roll takes ranged attack power / 14 x 2.8 (wand 5239, InventoryType 26 RANGEDRIGHT, Unit::GetAPMultiplier normalized = 2.8), so 0.9 x 2.8 / 14 = 0.18 per point; the flat $m1 (BasePoints 229 + 1) and the spell power term (class contract chronomancer_weapon_power_terms, spell power only, no ranged attack power term) are added after the percent (chronomancer_weapon_term_contracts, AscensionFlatAfterWeaponPercent, F28) and cancel between the arms. QA Test +1000 Melee and Ranged AP 10031 Effect[1] aura 124 at 1000 (control) and 3000 (treatment), Effect[0] (melee attack power) unchanged and held, spell power held; one Echo Fragment 804455 set in both arms before the read, as slope_se: the done factor of the 1000 probe reads the fragment's +40 % (804455 Effect[2] SPELLMOD_DAMAGE BasePoints 39 + 1; slope_se read 1.4, lane LB), so the judged difference is 0.18 x 2000 x 1.4 = 504 per hit; spell penetration 823764 in both arms."
+      },
+      "expected_source": "tooltip $s2% Ranged Weapon damage of Shatter Echo 572417 (Effect[1] 90 %) on the normalized wand roll RAP / 14 x 2.8: 0.18 per point of ranged attack power, scaled by the done factor read on the probe (one Echo Fragment, x1.4 as slope_se): 504 per hit for +2000; separates no RAP term (0), a 100 % percent (0.2) and the flat inside the percent (still 0.18: the flat has no RAP term, so this entry does not read the order; hit_mean does)",
+      "observe_source": ""
+    },
+    {
       "spell": 582760,
       "name": "Discordance spell power term: 0.250505",
       "kind": "hit_ratio",
@@ -23860,7 +23936,7 @@
       "expected": 2.1429,
       "cast_power": 1376,
       "critical": false,
-      "trials": 165,
+      "trials": 129,
       "void_on_cast_failure": true,
       "expected_source": "As frag_3 with 5 fragments: 3.0 / 1.4 = 2.1429.",
       "observe_spell": 572417,
@@ -35406,7 +35482,17 @@
   "player_tooltip_readings": [],
   "hit_notes": [],
   "conditional_spells": [],
-  "weapon_percent_before_flat": [],
+  "weapon_percent_before_flat": [
+    572417
+  ],
+  "scripted_hit_factors": [
+    {
+      "root": 804503,
+      "factor_per_consumed": 0.4,
+      "consumed": 1,
+      "source": "Spell.dbc 804455 Echo Fragment Effect[2] aura 108 SPELLMOD_DAMAGE BasePoints 39 + 1 = +40 % per stack on Shatter Echo (mask word 2 0x4), tooltip \"Damage increased by $804455s3% for each Echo Fragment consumed\"; the hit scenario sets the CasterAuraSpell 804455 to one stack before every cast (required_aura_steps), the Distortion cast consumes it (class script); the done-factor probe of slope_se reads x1.4 under the same fixture (lane LB). Not a script multiplier: a DBC spell modifier of the precondition aura, which aura_modifiers does not model (MODIFIER_AURAS 79/118/136/341 only)"
+    }
+  ],
   "passive_stat_exact_before": true,
   "token_reads": [
     "known_aura_factors"
