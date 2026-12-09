@@ -142,6 +142,11 @@ uint32 ModuleDatabasePool::OpenConnections(InternalIndex type, uint8 numConnecti
                 "set on the asynchronous connection: pass `queue` to the connection's constructor in the module's "
                 "CreateAsyncConnection(queue, connInfo) override.", _connectionInfo.database);
 
+            // The connection's worker thread is already waiting on its own queue; cancel that too,
+            // or destroying the connection below would block forever joining the worker.
+            if (conn->m_queue)
+                conn->m_queue->Cancel();
+
             _queue->Cancel();
             _connections[type].clear();
             return CR_UNKNOWN_ERROR;
@@ -171,7 +176,10 @@ bool ModuleDatabasePool::PrepareStatements()
     {
         for (auto const& conn : connections)
         {
-            conn->LockIfReady();
+            //! Wait for the connection: an async worker or KeepAlive() may hold it.
+            while (!conn->LockIfReady())
+                std::this_thread::yield();
+
             if (!conn->PrepareStatements())
             {
                 conn->Unlock();
