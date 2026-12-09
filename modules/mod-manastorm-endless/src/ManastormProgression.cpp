@@ -119,6 +119,7 @@ struct PendingStageCompletion
 // Insertion is idempotent, so a read that already saw the committed row is fine.
 std::mutex sCompletedDepthMutex;
 std::unordered_map<ObjectGuid::LowType, ManastormCompletedDepthLists> sCompletedDepthCache;
+uint64 sCompletedDepthGeneration = 0;
 
 std::size_t CompletedDepthIndex(uint8 mode, uint8 track)
 {
@@ -128,6 +129,7 @@ std::size_t CompletedDepthIndex(uint8 mode, uint8 track)
 void AddCachedCompletedDepth(ObjectGuid::LowType characterGuid, std::size_t index, uint32 depth)
 {
     std::lock_guard<std::mutex> lock(sCompletedDepthMutex);
+    ++sCompletedDepthGeneration;
     auto itr = sCompletedDepthCache.find(characterGuid);
     if (itr == sCompletedDepthCache.end())
         return;
@@ -158,6 +160,7 @@ bool ManastormProgression::LoadCompletedDepthLists(
         return false;
     }
 
+    uint64 generation = 0;
     {
         std::lock_guard<std::mutex> lock(sCompletedDepthMutex);
         auto itr = sCompletedDepthCache.find(characterGuid);
@@ -166,6 +169,7 @@ bool ManastormProgression::LoadCompletedDepthLists(
             depths = itr->second;
             return true;
         }
+        generation = sCompletedDepthGeneration;
     }
 
     if (!EnsureCharacterProgressionTables(
@@ -173,10 +177,6 @@ bool ManastormProgression::LoadCompletedDepthLists(
     {
         return false;
     }
-
-    // Only online characters are cached (the entry is dropped at logout).
-    bool const cache = ObjectAccessor::FindConnectedPlayer(
-        ObjectGuid::Create<HighGuid::Player>(characterGuid)) != nullptr;
 
     QueryResult result =
         CharacterDatabase.Query(
@@ -193,20 +193,19 @@ bool ManastormProgression::LoadCompletedDepthLists(
         Field* fields =
             result->Fetch();
 
-        if (!fields[0].Get<uint8>() && !fields[1].Get<uint8>() && !fields[2].Get<uint32>())
+        // The sentinel widens every column to BIGINT: read them as uint64.
+        uint64 const rawMode = fields[0].Get<uint64>();
+        uint64 const rawTrack = fields[1].Get<uint64>();
+        uint64 const rawDepth = fields[2].Get<uint64>();
+        if (!rawMode && !rawTrack && !rawDepth)
         {
             read = true;
             continue;
         }
 
-        uint8 const mode =
-            fields[0].Get<uint8>();
-
-        uint8 const track =
-            fields[1].Get<uint8>();
-
-        uint32 const depth =
-            fields[2].Get<uint32>();
+        uint8 const mode = uint8(rawMode);
+        uint8 const track = uint8(rawTrack);
+        uint32 const depth = uint32(rawDepth);
 
         if (mode < 1 ||
             mode > 4 ||
@@ -239,10 +238,13 @@ bool ManastormProgression::LoadCompletedDepthLists(
             depth);
     } while (result->NextRow());
 
-    if (cache && read)
+    // Only online characters are cached (the entry is dropped at logout). A
+    // commit or logout during the read bumps the generation; skip caching then.
+    if (read && ObjectAccessor::FindConnectedPlayer(ObjectGuid::Create<HighGuid::Player>(characterGuid)))
     {
         std::lock_guard<std::mutex> lock(sCompletedDepthMutex);
-        sCompletedDepthCache.try_emplace(characterGuid, depths);
+        if (sCompletedDepthGeneration == generation)
+            sCompletedDepthCache.try_emplace(characterGuid, depths);
     }
 
     return true;
@@ -252,6 +254,7 @@ void ManastormProgression::ForgetCompletedDepthLists(
     ObjectGuid::LowType characterGuid)
 {
     std::lock_guard<std::mutex> lock(sCompletedDepthMutex);
+    ++sCompletedDepthGeneration;
     sCompletedDepthCache.erase(characterGuid);
 }
 
@@ -855,10 +858,16 @@ bool ManastormProgression::CommitStageCompletion(
 
         pendingCommit->coaTokenClaims.Keep();
         for (ObjectGuid::LowType guid : pendingCommit->members)
-            ManastormRewards::Instance().InvalidateCharacterCache(guid);
-        for (auto const& [guid, state] : pendingCommit->savedRewardStates)
-            ManastormRewards::Instance().StoreCommittedRewardState(
-                guid, pendingCommit->mode, pendingCommit->endgame, state);
+        {
+            auto const saved = std::find_if(pendingCommit->savedRewardStates.begin(),
+                pendingCommit->savedRewardStates.end(),
+                [guid](auto const& entry) { return entry.first == guid; });
+            if (saved == pendingCommit->savedRewardStates.end())
+                ManastormRewards::Instance().InvalidateCharacterCache(guid);
+            else
+                ManastormRewards::Instance().StoreCommittedRewardState(
+                    guid, pendingCommit->mode, pendingCommit->endgame, saved->second);
+        }
         for (auto const& [guid, depth] : pendingCommit->completedDepths)
             AddCachedCompletedDepth(guid, pendingCommit->completedDepthIndex, depth);
 

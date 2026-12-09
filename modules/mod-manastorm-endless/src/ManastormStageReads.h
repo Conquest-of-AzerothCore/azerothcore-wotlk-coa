@@ -23,15 +23,17 @@ struct ManastormStageMemberReads
     bool DepthCompleted = false;   // a row exists for the run's depth
     uint32 MaxCompletedDepth = 0;
 
-    // characters: the stored level and flags, for members who are offline.
+    // characters: the stored level and flags (read for offline members only).
     bool HasCharacterRow = false;
     uint8 Level = 0;
     uint32 PlayerFlags = 0;
 
-    // coa_character_gamemode, used when the online hook has no answer.
+    // coa_character_gamemode, read only when the online hook has no answer;
+    // stays 0 if that read fails.
     uint32 StoredGameModeMask = 0;
 
-    // manastorm_weekly_cache_lockout (loaded for endgame runs with the lockout on).
+    // manastorm_weekly_cache_lockout (loaded for endgame runs with the lockout on
+    // when a member is on normal, non-CoA loot).
     uint32 WeeklyResetAt = 0;
     uint32 WeeklyEarned = 0;
 

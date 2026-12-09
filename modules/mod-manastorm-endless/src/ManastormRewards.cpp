@@ -1059,6 +1059,11 @@ bool ManastormRewards::LoadCoATokenRules()
     return true;
 }
 
+bool ManastormRewards::IsWildcardGameMode(uint32 gameModeMask)
+{
+    return (gameModeMask & GAME_MODE_WILDCARD) != 0;
+}
+
 bool ManastormRewards::IsCoALootMode(ObjectGuid::LowType characterGuid) const
 {
     return _loaded && ManastormModuleConfig::CoALootModeEnabled() &&
@@ -1609,6 +1614,12 @@ void ManastormRewards::StoreCommittedRewardState(ObjectGuid::LowType characterGu
         // Same rule as LoadCachedState: only online characters are cached.
         if (online)
             _characterCaches[characterGuid].RewardStates.insert_or_assign(key, state);
+        return;
+    }
+
+    if (!online)
+    {
+        _characterCaches.erase(itr);
         return;
     }
 

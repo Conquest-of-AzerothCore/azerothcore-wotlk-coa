@@ -632,7 +632,29 @@ def main():
         depth_sql = ''.join(re.findall(r'"([^"]*)"', '"' + depth_query.group(1) + '"')).replace('{}', '?')
         assert db.execute(depth_sql, (2,)).fetchall() == [(0, 0, 0)]
         assert db.execute(depth_sql, (1,)).fetchall() == [(0, 0, 0), (1, 1, 100)]
-        assert 'if (cache && read)' in progression
+        load_lists = method(progression, 'bool ManastormProgression::LoadCompletedDepthLists(')
+        assert 'generation = sCompletedDepthGeneration;' in load_lists
+        store = load_lists[load_lists.index('if (read && ObjectAccessor::FindConnectedPlayer('):]
+        assert store.index('sCompletedDepthGeneration == generation') < store.index('try_emplace')
+        for name in ('void AddCachedCompletedDepth(', 'void ManastormProgression::ForgetCompletedDepthLists('):
+            assert '++sCompletedDepthGeneration;' in method(progression, name)
+        after_commit = progression[progression.index('pendingCommit->coaTokenClaims.Keep();'):
+                                   progression.index('AddCachedCompletedDepth(guid, pendingCommit->completedDepthIndex')]
+        assert after_commit.index('if (saved == pendingCommit->savedRewardStates.end())') < \
+            after_commit.index('InvalidateCharacterCache(guid)') < after_commit.index('StoreCommittedRewardState(')
+        store_state = method(rewards, 'void ManastormRewards::StoreCommittedRewardState(')
+        assert store_state.index('if (!online)') < store_state.index('_characterCaches.erase(itr);') < \
+            store_state.index('CoATokenState.reset()')
+        stage_reads = (MODULE / 'ManastormStageReads.cpp').read_text()
+        assert 'MAX(depth) AS max_depth, MAX(depth = {}) AS depth_completed' in stage_reads
+        load_reads = method(stage_reads, 'bool ManastormStageReads::Load(')
+        assert 'Get<uint32>' not in load_reads and 'Get<uint8>' not in load_reads and 'Get<uint16>' not in load_reads
+        assert load_reads.count('CAST(0 AS UNSIGNED)') == 4
+        assert 'if (!offline.empty() && !ForEachRow(' in load_reads and 'JoinIds(offline)' in load_reads
+        gamemode = load_reads[load_reads.index('if (!unresolvedGameMode.empty())'):
+                              load_reads.index('bool const anyNormalLoot')]
+        assert 'JoinIds(unresolvedGameMode)' in gamemode and 'return false' not in gamemode
+        assert 'WeeklyCacheLockoutEnabled() && anyNormalLoot &&' in load_reads
         clear = sql('CHAR_SEL_MANASTORM_FIRST_CLEAR')
         assert db.execute(clear, (1,1,1,100)).fetchone()[0] == 1
         assert db.execute(clear, (1,2,1,100)).fetchone()[0] == 0

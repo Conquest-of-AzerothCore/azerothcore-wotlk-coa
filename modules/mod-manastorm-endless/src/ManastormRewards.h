@@ -95,6 +95,7 @@ public:
     uint32 CoAEncounterTokens(uint8 source, uint8 quality) const;
     bool IsCoAMaterialCache(uint32 entry) const;
     bool IsCoALootMode(ObjectGuid::LowType characterGuid) const;
+    static bool IsWildcardGameMode(uint32 gameModeMask);
     bool LoadCoATokenState(ObjectGuid::LowType characterGuid, ManastormCoATokenState& state) const;
     bool LoadCachedCoATokenState(ObjectGuid::LowType characterGuid, ManastormCoATokenState& state) const;
     bool IsCoAFirstClear(ManastormCoATokenState const& state, ManastormMode mode, bool endgame, uint32 depth) const;
