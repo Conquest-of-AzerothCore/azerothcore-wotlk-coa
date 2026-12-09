@@ -14568,7 +14568,8 @@
       "trials": 9,
       "settle_ms": 300,
       "caster_health_pct": 100,
-      "caster_max_health": 2000
+      "caster_max_health": 2000,
+      "striker_spell_hit": true
     },
     {
       "spell": 805851,
