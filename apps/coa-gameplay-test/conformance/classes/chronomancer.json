@@ -897,7 +897,7 @@
     },
     {
       "spell": 524853,
-      "name": "Arc Collision strikes the enemy and 2 nearby enemies",
+      "name": "Arc Collision strikes the enemy and at most 2 of 7 nearby enemies",
       "kind": "fixed_count",
       "variant": "arc_targets",
       "label_suffix": "arc_targets",
@@ -923,7 +923,7 @@
       ],
       "count_primary": false,
       "radius_reason": "Arc Collision 524853 MaxAffectedTargets 2 ($i = 2), EffectRadiusIndex 13 = 10 yd (SpellRadius 13); Effect[0] TargetA TARGET_UNIT_TARGET_ENEMY, TargetB TARGET_UNIT_DEST_AREA_ENEMY. The engine strikes the primary by TargetA and keeps 2 of the area list at random (Spell::SelectImplicitAreaTargets, RandomResize), and that list holds the primary too, so a cast strikes 1 extra whenever the random cap keeps the primary: 2/(n+1) of the casts with n extras in the radius. Seven extra dummies stand inside 8 yd of the primary and one beyond it, so a cast strikes 2 extras with probability 3/4; six casts judged on the widest alert only if all six keep the primary: (1/4)^6, about 0.024% per run. One Echo Fragment satisfies CasterAuraSpell 804455.",
-      "observe_source": "Spell.dbc 524853 MaxAffectedTargets = 2 ($i): the periodic damage events of 524853 (first tick 2000 ms after the cast, read 3000 ms after it) are counted on every dummy for each cast; the primary plus exactly 2 nearby enemies are struck (extras counted without the primary), offered one extra beyond the cap and one dummy outside the radius. Six casts, each read after its 6000 ms aura ended (settle 7000 ms) so no earlier cast overlaps it, are judged on the widest one: a single cast strikes 1 extra when the random cap of the area list keeps the primary (c2 lane AT: three casts among 4 candidates alerted [1,1,1] in I-14 g4, (1/2)^3 per run; hit rating 10000 and spell penetration 823764 leave no miss or resist)."
+      "observe_source": "Spell.dbc 524853 MaxAffectedTargets = 2 ($i): the periodic damage events of 524853 (first tick 2000 ms after the cast, read 3000 ms after it) are counted on every dummy for each cast; the primary plus up to 2 nearby enemies are struck (extras counted without the primary), offered seven candidates inside the radius, five beyond the cap, and one dummy outside it. Six casts, each read after its 6000 ms aura ended (settle 7000 ms) so no earlier cast overlaps it, are judged on the widest one: the widest of the six strikes exactly 2 extras and none strikes 3, so the entry reads the cap and that it is reached, not a count per cast. The area list holds the primary, so the engine draw (Spell::SelectImplicitAreaTargets, RandomResize) strikes 2 extras in 3 casts of 4 and 1 otherwise (c2 lane AT: 43 and 17 of 60 casts), and the entry alerts only if all six casts strike 1 (2.4e-4 per run); hit rating 10000 and spell penetration 823764 leave no miss or resist. Live (log of 2026-08-11): three casts of 524853, each with the aura on the primary and one other unit, two units each."
     },
     {
       "spell": 524853,
@@ -33522,7 +33522,7 @@
       "wait_ms": 1500,
       "expire_ms": 1000,
       "tolerance": 0,
-      "observe_source": "Tooltip: Shatter Echo 572417 triggers the Core damage 804437 only with Pulse Driver 706121. Data: 706121 Effect[0] aura 42 -> 707559 (trigger 804437) has ProcFlags 0 and no spell_proc row (dead, watchlist.md:32), while 804438's spell_proc row (rev_20261031_95) is a wildcard on ProcFlags 0x4001C0 including done ranged-class spell damage 0x100, so Shatter Echo (DmgClass 3) already triggers 804437 without the talent. Fixture of pd_se: Core 804438 cast at the caster, one Shatter Echo at the dummy, 804437 hits counted 1500 ms later. Text: 0 before, 1 after.",
+      "observe_source": "Tooltip: Shatter Echo 572417 triggers the Core damage 804437 only with Pulse Driver 706121. Data: 706121 Effect[0] aura 42 -> 707559 (trigger 804437) has ProcFlags 0 and no spell_proc row (dead, watchlist.md:32), while 804438's spell_proc row (rev_20261031_95) is a wildcard on ProcFlags 0x4001C0 including done ranged-class spell damage 0x100, which Shatter Echo (DmgClass 3) satisfies, so the proc check alone lets it trigger 804437 without the talent; the AuraScript of class ADR 0039 on 804438 refuses a Shatter Echo event unless the holder has 706121, so the read is 0 before the talent and 1 after. Fixture of pd_se: Core 804438 cast at the caster, one Shatter Echo at the dummy, 804437 hits counted 1500 ms later. Text: 0 before, 1 after.",
       "void_on_cast_failure": true,
       "refill_power_after_setup_casts": {
         "power": 0

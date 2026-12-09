@@ -218,10 +218,7 @@
       "704197 script_hit 806201 disc_base",
       "704197 behaviour_hit_ratio rap_slope"
     ],
-    "kind": "claim",
-    "evidence": "behaviour",
-    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "i10 pair (lanes T6-T8 T9 LG LF on merged head)"
+    "kind": "claim"
   },
   {
     "spell": 503825,
