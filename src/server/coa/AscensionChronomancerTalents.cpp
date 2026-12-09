@@ -723,6 +723,26 @@ void ApplyParadoxCannonShatterEchoContract(SpellInfo* info)
     carrier.RealPointsPerLevel = 0.0f;
     carrier.SpellClassMask = flag96(0, 0, ShatterEchoFamilyFlag2);
 }
+
+constexpr uint32 ThreadOfEternity = 572127;
+constexpr uint32 WandOfTimeFamilyFlag0 = 0x01000000;
+constexpr uint32 DiscordanceFamilyFlag0 = 0x02000000;
+
+void ApplyThreadOfEternityWandOfTimeContract(SpellInfo* info)
+{
+    if (info->Id != ThreadOfEternity)
+        return;
+
+    SpellEffectInfo& effect = info->Effects[EFFECT_1];
+    if (!effect.IsAura(SPELL_AURA_MOD_DAMAGE_FROM_CASTER) ||
+        effect.SpellClassMask != flag96(DiscordanceFamilyFlag0, 0, 0))
+    {
+        LOG_ERROR("coa", "Skipped unexpected Thread of Eternity record {}", info->Id);
+        return;
+    }
+
+    effect.SpellClassMask = flag96(WandOfTimeFamilyFlag0, 0, 0);
+}
 }
 
 void ApplyAscensionChronomancerTalentContracts(SpellInfo* info)
@@ -734,6 +754,7 @@ void ApplyAscensionChronomancerTalentContracts(SpellInfo* info)
     ApplyTimewalkingMaskContract(info);
     ApplyChaoticTimeMaskContract(info);
     ApplyParadoxCannonShatterEchoContract(info);
+    ApplyThreadOfEternityWandOfTimeContract(info);
     if (info->Id == SPELL_ROLL_BACK)
     {
         info->Effects[EFFECT_0].Effect = SPELL_EFFECT_DISPEL;
