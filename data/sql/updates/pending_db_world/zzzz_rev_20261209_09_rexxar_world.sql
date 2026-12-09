@@ -1,4 +1,5 @@
 DELETE FROM `dungeon_access_template` WHERE `id` IN (141, 142, 143, 172, 173, 174, 175, 176, 177, 178, 179, 180);
+
 INSERT INTO `dungeon_access_template` (`id`, `map_id`, `difficulty`, `min_level`, `max_level`, `min_avg_item_level`, `comment`) VALUES
 (141, 349, 1, 30, 0, 0, 'Maraudon - All wings - Heroic (provisional Normal access)'),
 (142, 389, 1, 8, 0, 0, 'Ragefire Chasm (RF) - Heroic (provisional Normal access)'),
@@ -126,6 +127,7 @@ UPDATE `dungeon_access_template` SET `comment` = 'Scholomance - Mythic (provisio
 UPDATE `dungeon_access_template` SET `comment` = 'Stratholme - Mythic (provisional Normal access)' WHERE `id` IN (171);
 
 DELETE FROM `game_tele` WHERE `id` IN (1997, 1998, 1999, 2000, 19646);
+
 INSERT INTO `game_tele` (`id`, `position_x`, `position_y`, `position_z`, `orientation`, `map`, `name`) VALUES
 (1997, -8093.0, 1663.6, 12.9, 0.0, 880, 'SetisBossMap'),
 (1998, 4410.5, 269.3, 78.0, 0.0, 883, 'SoggothBossMap'),
@@ -133,18 +135,18 @@ INSERT INTO `game_tele` (`id`, `position_x`, `position_y`, `position_z`, `orient
 (2000, 3353.0, -4844.6, 167.4, 0.0, 890, 'AtalzulBossMap'),
 (19646, 2908.36, -447.541, 98.4266, 6.15742, 1199, 'gear');
 
-UPDATE `game_event` SET `end_time` = '2030-12-31 10:00:00' WHERE `eventEntry` IN (18, 53, 54);
+DELETE FROM `game_event` WHERE `eventEntry` IN (18, 53, 54);
+
+INSERT INTO `game_event` (`eventEntry`, `start_time`, `end_time`, `occurence`, `length`, `holiday`, `holidayStage`, `description`, `world_event`, `announce`) VALUES
+(18, '2010-05-07 12:00:00', '2030-12-31 10:00:00', 60480, 6240, 283, 1, 'Call to Arms: Alterac Valley!', 0, 2),
+(53, '2010-04-09 12:00:00', '2030-12-31 10:00:00', 60480, 6240, 400, 1, 'Call to Arms: Strand of the Ancients!', 0, 2),
+(54, '2010-04-16 12:00:00', '2030-12-31 10:00:00', 60480, 6240, 420, 1, 'Call to Arms: Isle of Conquest!', 0, 2);
 
 UPDATE `battleground_template` SET `MinLvl` = 61 WHERE `ID` IN (7);
 
 UPDATE `battleground_template` SET `Weight` = 1 WHERE `ID` IN (2, 3, 7);
 
-UPDATE `spell_target_position` SET `PositionX` = -11708.4 WHERE (`ID`, `EffectIndex`) IN ((966369, 0));
+DELETE FROM `spell_target_position` WHERE (`ID`, `EffectIndex`) IN ((966369, 0));
 
-UPDATE `spell_target_position` SET `PositionY` = -3168.0 WHERE (`ID`, `EffectIndex`) IN ((966369, 0));
-
-UPDATE `spell_target_position` SET `PositionZ` = -5.07 WHERE (`ID`, `EffectIndex`) IN ((966369, 0));
-
-UPDATE `spell_target_position` SET `Orientation` = 3.35103 WHERE (`ID`, `EffectIndex`) IN ((966369, 0));
-
-UPDATE `spell_target_position` SET `VerifiedBuild` = NULL WHERE (`ID`, `EffectIndex`) IN ((966369, 0));
+INSERT INTO `spell_target_position` (`ID`, `EffectIndex`, `MapID`, `PositionX`, `PositionY`, `PositionZ`, `Orientation`, `VerifiedBuild`) VALUES
+(966369, 0, 0, -11708.4, -3168.0, -5.07, 3.35103, NULL);
