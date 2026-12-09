@@ -5,7 +5,7 @@
     "all": {
       "arguments": [],
       "files": {
-        "manifest.json": "a64b68dafaba00b2ab8cd0f16c861a248e78ce013e3aa4867b5db43f17d8fc03",
+        "manifest.json": "e55b0d1ae288ed6fbe602f5ea46fcf96fe6dcc482ef636df21299687cb382d67",
         "scenarios/conformance-templar-behaviour-1397742-cast-applies-aura.json": "9878c434a2c4a03168049ae1b0631fe4da7f4a7016373eb7ad717654c112e8eb",
         "scenarios/conformance-templar-behaviour-1397742-metric-delta-combat.json": "74d6b75cd9da102bca64f091f38724d5931a9215bb711e28ec7086a3082735e5",
         "scenarios/conformance-templar-behaviour-1397742-metric-delta-copies-end.json": "234a64a7fb1e6e3013e3351f99708882be4b9006ae63d465877113e3ec407c1a",
@@ -2346,7 +2346,7 @@
         "--stack"
       ],
       "files": {
-        "manifest.json": "428dd5ddfb1f907077c76ff01ed0d637db2779349c709154d795ae3fe1952f29",
+        "manifest.json": "7dbd13a37c5eb194dd5b479a68a5a824b1cf38b9fbac037f37dc30c049f8f12c",
         "scenarios/conformance-templar-stack-c0-base-pass-1.json": "f40650558452d311fbd0562a6584b53feb26bbf843b0fb944773c0a0ac7838d3",
         "scenarios/conformance-templar-stack-c0-base-pass-2.json": "e28bb9e77b8f8c8513dcb2270d1c3f9da99d32bb500d96cf2bbd44d2a2d8eb1e",
         "scenarios/conformance-templar-stack-c0-base-pass-3.json": "d96dc44c82164d1e5607c51b60237a0e4c68b1a779cf61d8e0189e76af15f818",
