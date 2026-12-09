@@ -3605,7 +3605,9 @@ uint32 Creature::GetScriptId() const
 
     // Cache the resolved id per entry. Re-resolve whenever the entry changes - InitEntry(),
     // UpdateEntry(), or a bare SetEntry() done by transform / entry-swap scripts.
-    if (entry && CachedScriptIdEntry == entry)
+    // ...and whenever a creature template is reloaded (.reload creature_template rewrites ScriptID in place).
+    uint32 const generation = sObjectMgr->GetCreatureTemplateGeneration();
+    if (entry && CachedScriptIdEntry == entry && CachedScriptIdGeneration == generation)
         return CachedScriptId;
 
     uint32 scriptId = 0;
@@ -3619,6 +3621,7 @@ uint32 Creature::GetScriptId() const
 
     CachedScriptId = scriptId;
     CachedScriptIdEntry = entry;
+    CachedScriptIdGeneration = generation;
     return scriptId;
 }
 
