@@ -268,7 +268,14 @@
     }
   ],
   "foreign_aura_grants": [],
-  "effect_overrides": [],
+  "effect_overrides": [
+    {
+      "spell": 803513,
+      "effect": 1,
+      "base_points": 1,
+      "citation": "The Dissonance tooltip reads $803513s2 from the Barbarian spell To The Bone 803513, which AscensionBarbarian::ApplyContracts loads with Effect[1] BasePoints 1 (+2%, owner ruling Q-bb-9 answer A, ADR barbarian 0014, #15261); Spell.dbc has BasePoints -3 (-2). Dissonance itself applies 803721, whose +2% is checked by the damage_taken and magic_taken_ratio entries"
+    }
+  ],
   "item_armor_subclass_effects": [],
   "unmodelled_effects": [],
   "literal_tokens": [],

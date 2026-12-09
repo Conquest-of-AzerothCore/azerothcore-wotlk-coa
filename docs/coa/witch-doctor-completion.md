@@ -45,9 +45,11 @@ choices. These are explicit reconstruction decisions and require combat/balance 
   at most three. Unstable Concoction heals up to five allies and triggers on successful Brew/Bottle use,
   including overhealing. Bottle's damage and copied healing use actual effective healing.
 - Marionette creates five owned copies, waits for its twenty-stack trigger, then transforms and explodes
-  the copies. Fool's Play copies the target's appearance and weapon damage, attacks it, and mirrors native
-  pure offensive damage spells. Mixed summon/teleport/utility effects and encounter-script spells are
-  excluded; generic replication of arbitrary encounter scripts is not reconstructed.
+  the copies. Fool's Play copies the target's appearance (a player through the Clone Me mirror-image aura,
+  without its copy-weapon casts) and weapon damage, attacks it, and mirrors native offensive damage spells,
+  including those whose other effects are harmful auras such as slows and damage over time. Spells with
+  summon/teleport/heal/utility effects and encounter-script spells are excluded; generic replication of
+  arbitrary encounter scripts is not reconstructed.
 - Master of Concoctions captures its caster and percentage at cast start. Its next three successful
   offensive casts retain leech for their direct hits and the lifetime of their applied damage aura.
   An unbuffed reapplication replaces that snapshot; misses do not alter an existing aura. Snapshot data
@@ -61,7 +63,7 @@ choices. These are explicit reconstruction decisions and require combat/balance 
 Six new C++ units implement metadata/scaling, completed casts/hits, aura lifetimes, proc events, brewing,
 and summon AI.
 [AscensionWitchDoctorCoefficients.h](../../src/server/coa/AscensionWitchDoctorCoefficients.h)
-contains 148 effect slots. Helpers which forward an
+contains 149 effect slots. Helpers which forward an
 already computed damage/healing amount have no second automatic coefficient or critical multiplier.
 Threads keep their original expiry while collecting damage; Other Side stacks also do not refresh it.
 Beast's direct physical damage debt is paid over five pulses and flushed on removal without losing rounding.

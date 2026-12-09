@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "name": "Venomancer: the Fungarian stops attacking a stealthed player it cannot detect (#14760)",
+  "contract": "#14760: an enemy Venomancer's Fungarian (45896, summoned by Fungal Assailant 504344) kept attacking a Witch Doctor in Shadowstalker 807040 stealth (Effect[0] SPELL_AURA_MOD_STEALTH, AuraInterruptFlags 0x3000: broken only by the Witch Doctor's own attacks, not by damage taken). The Fungarian AI (AscensionVenomancerSummons.cpp) validated its target only with its owner's IsValidAttackTarget, and the core rule in Unit::_IsValidAttackTarget ignores stealth when the stealthed player is in combat with the attacker, so the Fungarian never checked whether it could detect the target. Owner ruling 2026-12-09 (option b): a CoA summon must itself detect its target; the Fungarian now also requires me->CanSeeOrDetect(target). WorldObject::CanDetect gives an owned unit its owner's stealth detection, measured from the owner, and a player's detection range never exceeds MAX_PLAYER_STEALTH_DETECT_RANGE (30 yd), so the Venomancer is moved 40 yd away (two 20 yd relocations) before the stealth: the Fungarian, which stays on the Witch Doctor, cannot detect it from there. Stealth is applied with set_aura 807040, which applies the aura's MOD_STEALTH effect without the Sanctuary and force-deselect trigger spells, so the players stay in PvP combat (Spore 572869's periodic damage keeps the reference alive; Spore is cast with ignore_gcd because Fungal Assailant's 1500 ms global cooldown, StartRecoveryCategory 133, is still running) and the core in-combat stealth rule holds; the scenario asserts that precondition. Control 1: the visible Witch Doctor is attacked (Fungarian spell 503929 lands). Control 2: after the Venomancer moves 40 yd away the visible Witch Doctor is still attacked, so distance alone does not stop it; each 503929 cast can miss, so both controls wait until a hit lands (up to 8000 ms, four pulses, for control 2) instead of counting one fixed window. Then, with the stealth up, no 503929 hit lands in 6000 ms (three Fungarian pulses of its 2000 ms attack time, after a 2500 ms margin for a pulse already in flight), the Fungarian no longer has the Witch Doctor as its victim, it is still alive (Fungal Assailant lasts 20 s, DurationIndex 18), and the stealth is still on. The unfixed build keeps hitting every pulse. No step is probabilistic.",
+  "timeout_ms": 90000,
+  "players": [
+    {"id": "v", "race": 1, "class": 29, "level": 60, "spell_hit_rating": 10000},
+    {"id": "wd", "race": 5, "class": 13, "level": 60}
+  ],
+  "location": {"map": 0, "x": -9617.06, "y": -288.949, "z": 57.3053, "o": 0},
+  "steps": [
+    {"action": "wait", "label": "Let level scaling settle", "ms": 5000},
+    {"action": "pvp", "actor": "v", "enabled": true},
+    {"action": "pvp", "actor": "wd", "enabled": true},
+    {"action": "set_health", "label": "The Witch Doctor survives the whole fight", "actor": "wd", "value": 100000, "maximum": 100000},
+    {"action": "learn", "actor": "v", "spell": 504344},
+    {"action": "learn", "actor": "v", "spell": 572869},
+    {"action": "cast", "label": "Summon the Fungarian on the Witch Doctor", "actor": "v", "spell": 504344, "target": "wd"},
+    {
+      "action": "assert", "label": "The Fungarian attacks the Witch Doctor", "actor": "v",
+      "metric": "owned_creature_victim", "entry": 45896, "target": "wd", "equals": 1, "within_ms": 3000
+    },
+    {
+      "action": "cast", "label": "Spore keeps the players in PvP combat", "actor": "v", "spell": 572869, "target": "wd",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert", "label": "Spore is on the Witch Doctor", "actor": "wd", "metric": "aura", "spell": 572869,
+      "caster": "v", "equals": 1, "within_ms": 3000
+    },
+    {
+      "action": "assert", "label": "CONTROL: the Fungarian hits the visible Witch Doctor", "actor": "wd",
+      "metric": "spell_damage_count", "spell": 503929, "caster_entry": 45896, "target": "wd", "min": 1,
+      "within_ms": 5000
+    },
+    {"action": "relocate", "label": "The Venomancer moves 20 yd away", "actor": "v", "dx": 20},
+    {"action": "relocate", "label": "The Venomancer moves 40 yd away", "actor": "v", "dx": 20},
+    {
+      "action": "snapshot", "actor": "wd", "metric": "spell_damage_count", "spell": 503929, "caster_entry": 45896,
+      "target": "wd", "save_as": "far_before"
+    },
+    {
+      "action": "assert", "label": "CONTROL: with the owner 40 yd away the visible Witch Doctor is still hit",
+      "actor": "wd", "metric": "spell_damage_count", "spell": 503929, "caster_entry": 45896, "target": "wd",
+      "relative_to": "far_before", "min": 1, "within_ms": 8000
+    },
+    {"action": "set_aura", "label": "The Witch Doctor enters Shadowstalker stealth", "actor": "wd", "spell": 807040, "stacks": 1},
+    {
+      "action": "assert", "label": "Shadowstalker is on the Witch Doctor", "actor": "wd", "metric": "aura",
+      "spell": 807040, "equals": 1, "within_ms": 1000
+    },
+    {
+      "action": "assert", "label": "PRECONDITION: the stealthed Witch Doctor is still in combat", "actor": "wd",
+      "metric": "combat", "equals": 1
+    },
+    {"action": "wait", "label": "Margin for a Fungarian pulse already in flight", "ms": 2500},
+    {
+      "action": "snapshot", "actor": "wd", "metric": "spell_damage_count", "spell": 503929, "caster_entry": 45896,
+      "target": "wd", "save_as": "stealth_before"
+    },
+    {"action": "wait", "label": "Three Fungarian pulses", "ms": 6000},
+    {
+      "action": "assert", "label": "DISCRIMINATING: the Fungarian does not hit the undetected Witch Doctor",
+      "actor": "wd", "metric": "spell_damage_count", "spell": 503929, "caster_entry": 45896, "target": "wd",
+      "relative_to": "stealth_before", "equals": 0
+    },
+    {
+      "action": "assert", "label": "The Fungarian is still out, so the missing hits are not a despawn", "actor": "v",
+      "metric": "owned_creature_count", "entry": 45896, "equals": 1
+    },
+    {
+      "action": "assert", "label": "The Fungarian no longer targets the Witch Doctor", "actor": "v",
+      "metric": "owned_creature_victim", "entry": 45896, "target": "wd", "equals": 0
+    },
+    {
+      "action": "assert", "label": "Shadowstalker is still on the Witch Doctor", "actor": "wd", "metric": "aura",
+      "spell": 807040, "equals": 1
+    }
+  ]
+}

@@ -34,7 +34,8 @@ from values import (ALLY, CAST_MARGIN_MS, CHARGE_OFFSET_YD, DUMMY_DISTANCE, DUMM
                     FORCED_CRIT_RATING, GCD_WAIT_MS, TARGET_STATE_AURAS, Expectation, TARGET, armed_for,
                     cast_distance, closes_distance, cooldown_starts_on_aura_removal, dataset, facts_of,
                     FIXTURE_MAX_HEALTH, fixture_health_step, required_aura_steps,
-                    pay_power_steps, required_target_health_steps)
+                    pay_power_steps, required_target_health_steps, TARGET_HEALTH_FIXTURES,
+                    TARGET_HEALTH_WAIT_MS)
 
 BEHAVIOUR_COUNT = 'behaviour_count'
 BEHAVIOUR_RATIO = 'behaviour_ratio'
@@ -2047,6 +2048,28 @@ def metric_delta_label(spec: MetricDeltaSpec, moment: str) -> str:
     return f'{spec.spell} {spec.metric} {moment}'
 
 
+UNTIMED_PHASE_ACTIONS = frozenset({'add_item', 'reset_cooldown', 'select', 'set_aura', 'set_health', 'set_power'})
+
+
+def settled_health_gates(records, steps: list[dict]) -> list[dict]:
+    settled, unsettled = [], {}
+    for step in steps:
+        if step['action'] == 'set_health_pct':
+            unsettled[step.get('target')] = len(settled)
+        elif step['action'] == 'wait':
+            unsettled.clear()
+        elif (step['action'] == 'cast' and step.get('target') in unsettled
+              and facts_of(records, step['spell']).target_aura_state in TARGET_HEALTH_FIXTURES):
+            health = start = unsettled[step['target']]
+            while start and settled[start - 1]['action'] in UNTIMED_PHASE_ACTIONS:
+                start -= 1
+            settled[start:health + 1] = [settled[health], {'action': 'wait', 'ms': TARGET_HEALTH_WAIT_MS},
+                                         *settled[start:health]]
+            unsettled.clear()
+        settled.append(step)
+    return settled
+
+
 def metric_delta_scenario(class_file: dict, spec: MetricDeltaSpec) -> tuple[dict, list[Expectation]]:
     striker_auras = [aura[0] for aura in (*spec.phase_auras, *spec.after_auras,
                                           *(dict(spec.options).get('before_auras') or ())) if STRIKER in aura[2:]]
@@ -2175,6 +2198,9 @@ def metric_delta_scenario(class_file: dict, spec: MetricDeltaSpec) -> tuple[dict
         return steps
 
     def cast_steps(apply_setup_casts: bool = True, include_cast: bool = True, after: bool = True) -> list[dict]:
+        return settled_health_gates(records, phase_cast_steps(apply_setup_casts, include_cast, after))
+
+    def phase_cast_steps(apply_setup_casts: bool, include_cast: bool, after: bool) -> list[dict]:
         steps = [{'action': 'select', 'actor': CASTER, 'target': TARGET}] if spec.select_dummy else []
         if spec.setup_actor_aura is not None:
             steps.append({'action': 'set_aura', 'actor': CASTER, 'spell': spec.setup_actor_aura, 'stacks': 1})

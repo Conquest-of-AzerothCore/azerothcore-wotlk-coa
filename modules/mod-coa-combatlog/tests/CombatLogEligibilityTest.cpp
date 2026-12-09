@@ -1,0 +1,377 @@
+#include "CombatLogEligibility.h"
+#include "CombatLogEvents.h"
+#include "Player.h"
+#include "SharedDefines.h"
+
+#include "gtest/gtest.h"
+
+#include <string>
+
+using namespace CoaCombatLog;
+
+namespace
+{
+    Config EnabledConfig()
+    {
+        Config cfg;
+        cfg.enabled = true;
+        return cfg;
+    }
+
+    std::string Line(int64 timeMs, CombatLogPayload payload)
+    {
+        return FormatJsonLine(CombatLogEvent{ timeMs, std::move(payload) });
+    }
+}
+
+TEST(CombatLogEligibility, DisabledByDefault)
+{
+    Config const cfg;
+    EXPECT_FALSE(cfg.enabled);
+    EXPECT_FALSE(IsEligibleMap(409, true, false, 0, cfg));
+    EXPECT_FALSE(IsEligibleMap(884, false, false, 0, cfg));
+    EXPECT_FALSE(IsEligibleMap(36, false, true, 2, cfg));
+}
+
+TEST(CombatLogEligibility, NormalDungeonIsNotLogged)
+{
+    EXPECT_FALSE(IsEligibleMap(36, false, true, 0, EnabledConfig()));
+}
+
+TEST(CombatLogEligibility, HeroicMythicZeroAndMythicPlusDungeonsAreLogged)
+{
+    Config const cfg = EnabledConfig();
+    EXPECT_TRUE(IsEligibleMap(36, false, true, 1, cfg));
+    EXPECT_TRUE(IsEligibleMap(230, false, true, 2, cfg));
+}
+
+TEST(CombatLogEligibility, ListedRaidsAreLogged)
+{
+    Config const cfg = EnabledConfig();
+    for (uint32 mapId : { 249u, 309u, 409u, 469u, 509u, 531u, 533u })
+        EXPECT_TRUE(IsEligibleMap(mapId, true, false, 0, cfg)) << mapId;
+    EXPECT_FALSE(IsEligibleMap(603, true, false, 0, cfg));
+}
+
+TEST(CombatLogEligibility, EmptyRaidListLogsEveryRaid)
+{
+    Config cfg = EnabledConfig();
+    cfg.raidMapIds.clear();
+    EXPECT_TRUE(IsEligibleMap(603, true, false, 0, cfg));
+}
+
+TEST(CombatLogEligibility, WorldBossMapIsLoggedWhateverItsMapType)
+{
+    Config const cfg = EnabledConfig();
+    EXPECT_TRUE(IsEligibleMap(884, false, false, 0, cfg));
+    for (uint32 mapId : { 880u, 881u, 882u, 883u, 889u, 890u })
+        EXPECT_TRUE(IsEligibleMap(mapId, true, false, 0, cfg)) << mapId;
+    EXPECT_EQ(ClassifyMap(884, false, cfg), InstanceKind::WorldBoss);
+    EXPECT_EQ(ClassifyMap(880, true, cfg), InstanceKind::WorldBoss);
+    EXPECT_EQ(ClassifyMap(409, true, cfg), InstanceKind::Raid);
+    EXPECT_EQ(ClassifyMap(36, false, cfg), InstanceKind::Dungeon);
+}
+
+TEST(CombatLogEligibility, OpenWorldAndUnlistedMapsAreNotLogged)
+{
+    Config const cfg = EnabledConfig();
+    EXPECT_FALSE(IsEligibleMap(0, false, false, 0, cfg));
+    EXPECT_FALSE(IsEligibleMap(885, false, false, 0, cfg));
+}
+
+TEST(CombatLogEligibility, CategoryTogglesAreIndependent)
+{
+    Config cfg = EnabledConfig();
+    cfg.logDungeons = false;
+    EXPECT_FALSE(IsEligibleMap(36, false, true, 2, cfg));
+    EXPECT_TRUE(IsEligibleMap(409, true, false, 0, cfg));
+    EXPECT_TRUE(IsEligibleMap(884, false, false, 0, cfg));
+
+    cfg = EnabledConfig();
+    cfg.logRaids = false;
+    EXPECT_FALSE(IsEligibleMap(409, true, false, 0, cfg));
+    EXPECT_TRUE(IsEligibleMap(880, true, false, 0, cfg));
+    EXPECT_TRUE(IsEligibleMap(36, false, true, 1, cfg));
+
+    cfg = EnabledConfig();
+    cfg.logWorldBosses = false;
+    EXPECT_FALSE(IsEligibleMap(884, false, false, 0, cfg));
+    EXPECT_FALSE(IsEligibleMap(880, true, false, 0, cfg));
+    EXPECT_TRUE(IsEligibleMap(409, true, false, 0, cfg));
+}
+
+TEST(CombatLogEligibility, DungeonMinSpawnModeIsConfigurable)
+{
+    Config cfg = EnabledConfig();
+    cfg.dungeonMinSpawnMode = 2;
+    EXPECT_FALSE(IsEligibleMap(36, false, true, 1, cfg));
+    EXPECT_TRUE(IsEligibleMap(36, false, true, 2, cfg));
+    cfg.dungeonMinSpawnMode = 0;
+    EXPECT_TRUE(IsEligibleMap(36, false, true, 0, cfg));
+}
+
+TEST(CombatLogEligibility, MapIdListsIgnoreInvalidTokens)
+{
+    EXPECT_EQ(ParseMapIdList("880, 881,,abc,882 \t883"), (std::set<uint32>{ 880, 881, 882, 883 }));
+    EXPECT_TRUE(ParseMapIdList("").empty());
+    EXPECT_EQ(ParseMapIdList("-1,4294967296,12x,7"), (std::set<uint32>{ 7 }));
+}
+
+TEST(CombatLogEligibility, ConfiguredMapIdListsDistinguishBlankFromMalformed)
+{
+    auto const blank = ParseConfiguredMapIdList(" \t");
+    ASSERT_TRUE(blank.has_value());
+    EXPECT_TRUE(blank->empty());
+    EXPECT_FALSE(ParseConfiguredMapIdList("abc").has_value());
+    EXPECT_FALSE(ParseConfiguredMapIdList(" , ").has_value());
+    EXPECT_EQ(ParseConfiguredMapIdList("abc,409"), std::set<uint32>{ 409 });
+}
+
+TEST(CombatLogEligibility, RealmSlugKeepsAsciiLettersAndDigits)
+{
+    EXPECT_EQ(MakeRealmSlug("Conquest of Azeroth"), "conquest-of-azeroth");
+    EXPECT_EQ(MakeRealmSlug("Area 52's \xC3\x89t\xC3\xA9 Realm"), "area-52-s-t-realm");
+    EXPECT_EQ(MakeRealmSlug("  --Kel'Thuzad--  "), "kel-thuzad");
+    EXPECT_EQ(MakeRealmSlug(""), "realm");
+    EXPECT_EQ(MakeRealmSlug("\xC3\x89\xC3\xA9 ..."), "realm");
+    EXPECT_EQ(MakeRealmSlug(std::string(40, 'a') + " b"), std::string(32, 'a'));
+    EXPECT_EQ(MakeRealmSlug(std::string(31, 'a') + " bcd"), std::string(31, 'a'));
+}
+
+TEST(CombatLogEligibility, InstanceUidFollowsTheIngestContract)
+{
+    std::string const realm = "Area 52's \xC3\x89t\xC3\xA9 Realm";
+    std::string const uid = BuildInstanceUid(realm, "0123456789abcdef", 884, 7, 1765200000000ULL);
+    EXPECT_EQ(uid, "area-52-s-t-realm-0123456789abcdef-884-7-1765200000000");
+    EXPECT_TRUE(IsValidInstanceUid(uid));
+
+    std::string const longest = BuildInstanceUid(std::string(300, 'x'), std::string(64, 'F'), 4294967295u,
+        4294967295u, 18446744073709551615ULL);
+    EXPECT_TRUE(IsValidInstanceUid(longest));
+    EXPECT_LE(longest.size(), INSTANCE_UID_MAX_LENGTH);
+    EXPECT_EQ(longest.substr(0, 33), std::string(32, 'x') + "-");
+
+    EXPECT_EQ(BuildInstanceUid("..", "../x", 1, 2, 3), "realm-x-1-2-3");
+    EXPECT_TRUE(IsValidInstanceUid(BuildInstanceUid("..", "../x", 1, 2, 3)));
+}
+
+TEST(CombatLogEligibility, InstanceUidValidationMatchesTheWorker)
+{
+    EXPECT_TRUE(IsValidInstanceUid("a.b_c-D9"));
+    EXPECT_FALSE(IsValidInstanceUid(""));
+    EXPECT_FALSE(IsValidInstanceUid("."));
+    EXPECT_FALSE(IsValidInstanceUid("a..b"));
+    EXPECT_FALSE(IsValidInstanceUid("a/b"));
+    EXPECT_FALSE(IsValidInstanceUid("caf\xC3\xA9"));
+    EXPECT_FALSE(IsValidInstanceUid(std::string(129, 'a')));
+    EXPECT_TRUE(IsValidInstanceUid(std::string(128, 'a')));
+}
+
+TEST(CombatLogEligibility, MetaLineKeepsTheDisplayRealm)
+{
+    MetaEvent meta;
+    meta.realm = "Area 52's \xC3\x89t\xC3\xA9 Realm";
+    meta.boot = "0123456789abcdef";
+    meta.mapId = 884;
+    meta.instanceId = 7;
+    meta.uid = BuildInstanceUid(meta.realm, meta.boot, meta.mapId, meta.instanceId, 1765200000000ULL);
+    meta.kind = InstanceKind::WorldBoss;
+    EXPECT_EQ(Line(1765200000000LL, meta),
+        "{\"v\":1,\"e\":\"meta\",\"t\":1765200000000,"
+        "\"uid\":\"area-52-s-t-realm-0123456789abcdef-884-7-1765200000000\","
+        "\"realm\":\"Area 52's \xC3\x89t\xC3\xA9 Realm\",\"boot\":\"0123456789abcdef\",\"map\":884,\"inst\":7,"
+        "\"diff\":0,\"kind\":\"world_boss\",\"mp\":false,\"ks\":null}");
+
+    meta.kind = InstanceKind::Dungeon;
+    meta.difficulty = 2;
+    meta.mythicPlus = true;
+    meta.keystoneLevel = 12;
+    std::string const line = Line(5, meta);
+    EXPECT_NE(line.find("\"diff\":2,\"kind\":\"dungeon\",\"mp\":true,\"ks\":12}"), std::string::npos) << line;
+}
+
+TEST(CombatLogEligibility, GearSlotsAreOneBased)
+{
+    EXPECT_EQ(GearSlotNumber(EQUIPMENT_SLOT_HEAD), 1);
+    EXPECT_EQ(GearSlotNumber(EQUIPMENT_SLOT_MAINHAND), 16);
+    EXPECT_EQ(GearSlotNumber(EQUIPMENT_SLOT_TABARD), 19);
+    EXPECT_EQ(GearSlotNumber(EQUIPMENT_SLOT_END - 1), 19);
+}
+
+TEST(CombatLogEligibility, RosterLineEscapesNamesAndUsesOneBasedGear)
+{
+    RosterEvent roster;
+    roster.guid = 0x42;
+    roster.name = "Br\xC3\xBBl \"Fang\"\\\t\x01";
+    roster.classId = 12;
+    roster.specialization = 9;
+    roster.role = Role::Tank;
+    roster.level = 60;
+    roster.itemLevel = 63.5f;
+    roster.guild = GuildInfo{ 7, "Les \"Gardiens\"", "Horde" };
+    roster.talents = { { 101, 3 }, { 202, 1 } };
+    roster.gear = {
+        { GearSlotNumber(EQUIPMENT_SLOT_HEAD), 19019, 2564, { 0, 0, 0 } },
+        { GearSlotNumber(EQUIPMENT_SLOT_MAINHAND), 18832, 0, { 3312, 0, 0 } },
+        { GearSlotNumber(EQUIPMENT_SLOT_TABARD), 5976, 0, { 0, 0, 0 } },
+    };
+    EXPECT_EQ(Line(10, roster),
+        "{\"e\":\"roster\",\"t\":10,\"g\":\"0x0000000000000042\",\"n\":\"Br\xC3\xBBl \\\"Fang\\\"\\\\\\t\\u0001\","
+        "\"cls\":12,\"spec\":9,\"role\":\"tank\",\"lvl\":60,\"ilvl\":63.50,"
+        "\"gld\":{\"id\":7,\"n\":\"Les \\\"Gardiens\\\"\",\"f\":\"Horde\"},\"tal\":[[101,3],[202,1]],"
+        "\"gear\":[[1,19019,2564,[0,0,0]],[16,18832,0,[3312,0,0]],[19,5976,0,[0,0,0]]]}");
+
+    RosterEvent unguilded;
+    unguilded.guid = 0x43;
+    unguilded.name = "Solo";
+    unguilded.specialization = 6;
+    unguilded.role = Role::Healer;
+    EXPECT_EQ(Line(11, unguilded),
+        "{\"e\":\"roster\",\"t\":11,\"g\":\"0x0000000000000043\",\"n\":\"Solo\",\"cls\":0,\"spec\":6,"
+        "\"role\":\"healer\",\"lvl\":0,\"ilvl\":0.00,\"gld\":null,\"tal\":[],\"gear\":[]}");
+}
+
+TEST(CombatLogEligibility, StringsStayValidJson)
+{
+    UnitEvent unit;
+    unit.guid = 0xF1300000000000AAULL;
+    unit.entry = 1;
+    unit.name = std::string("a\x1F\b\f\n\r") + "\xFF" + "\x80" + "\xC0\xAF" + "\xED\xA0\x80" + "\xF0\x9F\x98\x80" +
+        std::string(1, '\0');
+    EXPECT_EQ(Line(1, unit),
+        "{\"e\":\"unit\",\"t\":1,\"g\":\"0xF1300000000000AA\",\"ent\":1,"
+        "\"n\":\"a\\u001f\\b\\f\\n\\r\\ufffd\\ufffd\\ufffd\\ufffd\\ufffd\\ufffd\\ufffd\xF0\x9F\x98\x80\\u0000\","
+        "\"own\":null,\"pet\":false,\"boss\":false}");
+}
+
+TEST(CombatLogEligibility, UnitLineCarriesOwnerAndBossFlags)
+{
+    EXPECT_EQ(Line(3, UnitEvent{ 0xF130002CEE000010ULL, 11502, "Ragnaros", 0, false, true }),
+        "{\"e\":\"unit\",\"t\":3,\"g\":\"0xF130002CEE000010\",\"ent\":11502,\"n\":\"Ragnaros\",\"own\":null,"
+        "\"pet\":false,\"boss\":true}");
+    EXPECT_EQ(Line(4, UnitEvent{ 0xF140000001000002ULL, 416, "Imp", 0x7, true, false }),
+        "{\"e\":\"unit\",\"t\":4,\"g\":\"0xF140000001000002\",\"ent\":416,\"n\":\"Imp\","
+        "\"own\":\"0x0000000000000007\",\"pet\":true,\"boss\":false}");
+}
+
+TEST(CombatLogEligibility, DamageFromDepartedSourceKeepsItsGuid)
+{
+    DamageEvent damage{ 0x7, 0xF13000BEEF000123ULL, 133, 4, CombatLogDamageKind::Periodic, 1200, 200, 50, 0, 0, true };
+    EXPECT_EQ(Line(1765200001234LL, damage),
+        "{\"e\":\"dmg\",\"t\":1765200001234,\"s\":\"0x0000000000000007\",\"d\":\"0xF13000BEEF000123\",\"sp\":133,"
+        "\"sch\":4,\"k\":\"dot\",\"amt\":1200,\"ok\":200,\"abs\":50,\"res\":0,\"blk\":0,\"crit\":1}");
+
+    DamageEvent environment{ 0, 0x7, 0, 32, CombatLogDamageKind::Environment, 300, 0, 0, 0, 0, false };
+    EXPECT_EQ(Line(2, environment),
+        "{\"e\":\"dmg\",\"t\":2,\"s\":null,\"d\":\"0x0000000000000007\",\"sp\":0,\"sch\":32,\"k\":\"env\","
+        "\"amt\":300,\"ok\":0,\"abs\":0,\"res\":0,\"blk\":0,\"crit\":0}");
+
+    EXPECT_NE(Line(3, DamageEvent{ 0x7, 0x8, 0, 1, CombatLogDamageKind::Swing }).find("\"k\":\"swing\""),
+        std::string::npos);
+    EXPECT_NE(Line(3, DamageEvent{ 0x7, 0x8, 0, 1, CombatLogDamageKind::Shield }).find("\"k\":\"shield\""),
+        std::string::npos);
+    EXPECT_NE(Line(3, DamageEvent{ 0x7, 0x8, 1, 1, CombatLogDamageKind::Spell }).find("\"k\":\"spell\""),
+        std::string::npos);
+}
+
+TEST(CombatLogEligibility, MissTypesFollowTheContract)
+{
+    EXPECT_EQ(Line(1, MissEvent{ 0x7, 0x8, 116, true, SPELL_MISS_IMMUNE2, 0 }),
+        "{\"e\":\"miss\",\"t\":1,\"s\":\"0x0000000000000007\",\"d\":\"0x0000000000000008\",\"sp\":116,"
+        "\"k\":\"spell\",\"mt\":\"IMMUNE\",\"amt\":0}");
+    EXPECT_EQ(Line(2, MissEvent{ 0, 0x8, 0, false, SPELL_MISS_ABSORB, 77 }),
+        "{\"e\":\"miss\",\"t\":2,\"s\":null,\"d\":\"0x0000000000000008\",\"sp\":0,\"k\":\"swing\","
+        "\"mt\":\"ABSORB\",\"amt\":77}");
+
+    EXPECT_STREQ(MissTypeName(SPELL_MISS_MISS), "MISS");
+    EXPECT_STREQ(MissTypeName(SPELL_MISS_RESIST), "RESIST");
+    EXPECT_STREQ(MissTypeName(SPELL_MISS_DODGE), "DODGE");
+    EXPECT_STREQ(MissTypeName(SPELL_MISS_PARRY), "PARRY");
+    EXPECT_STREQ(MissTypeName(SPELL_MISS_BLOCK), "BLOCK");
+    EXPECT_STREQ(MissTypeName(SPELL_MISS_EVADE), "EVADE");
+    EXPECT_STREQ(MissTypeName(SPELL_MISS_IMMUNE), "IMMUNE");
+    EXPECT_STREQ(MissTypeName(SPELL_MISS_IMMUNE2), "IMMUNE");
+    EXPECT_STREQ(MissTypeName(SPELL_MISS_DEFLECT), "DEFLECT");
+    EXPECT_STREQ(MissTypeName(SPELL_MISS_ABSORB), "ABSORB");
+    EXPECT_STREQ(MissTypeName(SPELL_MISS_REFLECT), "REFLECT");
+}
+
+TEST(CombatLogEligibility, EncounterLinesNeverUseZeroOrNullName)
+{
+    EXPECT_EQ(Line(5, EncounterStartEvent{ 3, std::nullopt, "" }),
+        "{\"e\":\"enc_start\",\"t\":5,\"id\":3,\"ent\":null,\"n\":\"\"}");
+    EXPECT_EQ(Line(6, EncounterEndEvent{ 3, std::nullopt, "", false }),
+        "{\"e\":\"enc_end\",\"t\":6,\"id\":3,\"ent\":null,\"n\":\"\",\"kill\":false}");
+    EXPECT_EQ(Line(7, EncounterStartEvent{ 978080, 978080u, "Kaldros Depthbreaker" }),
+        "{\"e\":\"enc_start\",\"t\":7,\"id\":978080,\"ent\":978080,\"n\":\"Kaldros Depthbreaker\"}");
+    EXPECT_EQ(Line(8, EncounterEndEvent{ 9, 11502u, "Ragnaros", true }),
+        "{\"e\":\"enc_end\",\"t\":8,\"id\":9,\"ent\":11502,\"n\":\"Ragnaros\",\"kill\":true}");
+}
+
+TEST(CombatLogEligibility, RemainingLinesMatchTheContract)
+{
+    EXPECT_EQ(Line(1, HealEvent{ 0x7, 0x7, 48068, true, 900, 300, 25, false }),
+        "{\"e\":\"heal\",\"t\":1,\"s\":\"0x0000000000000007\",\"d\":\"0x0000000000000007\",\"sp\":48068,"
+        "\"k\":\"hot\",\"amt\":900,\"oh\":300,\"abs\":25,\"crit\":0}");
+    EXPECT_EQ(Line(2, AuraEvent{ 0, 0x8, 25218, CombatLogAuraOp::Dose, 3, true }),
+        "{\"e\":\"aura\",\"t\":2,\"s\":null,\"d\":\"0x0000000000000008\",\"sp\":25218,\"op\":\"dose\",\"stk\":3,"
+        "\"debuff\":1}");
+    EXPECT_EQ(Line(3, CastEvent{ 0x7, 0, 2061, false }),
+        "{\"e\":\"cast\",\"t\":3,\"s\":\"0x0000000000000007\",\"d\":null,\"sp\":2061,\"op\":\"start\"}");
+    EXPECT_EQ(Line(4, DispelEvent{ 0x7, 0x8, 2139, 118, CombatLogDispelOp::Interrupt }),
+        "{\"e\":\"dispel\",\"t\":4,\"s\":\"0x0000000000000007\",\"d\":\"0x0000000000000008\",\"sp\":2139,"
+        "\"xsp\":118,\"op\":\"int\"}");
+    EXPECT_EQ(Line(5, PowerEvent{ 0, 0x7, 29166, 0, 2000 }),
+        "{\"e\":\"pwr\",\"t\":5,\"s\":null,\"d\":\"0x0000000000000007\",\"sp\":29166,\"pt\":0,\"amt\":2000}");
+    EXPECT_EQ(Line(6, DeathEvent{ 0x8, 0 }), "{\"e\":\"death\",\"t\":6,\"d\":\"0x0000000000000008\",\"k\":null}");
+    EXPECT_EQ(Line(7, MythicPlusStartEvent{ 1, 15, { 9, 10 }, 1800000, 260 }),
+        "{\"e\":\"mp_start\",\"t\":7,\"lfg\":1,\"lvl\":15,\"aff\":[9,10],\"limit_ms\":1800000,\"forces_req\":260}");
+    EXPECT_EQ(Line(8, MythicPlusEndEvent{ true, false, 1900000, 270, 260 }),
+        "{\"e\":\"mp_end\",\"t\":8,\"ok\":true,\"timed\":false,\"elapsed_ms\":1900000,\"forces\":270,"
+        "\"forces_req\":260}");
+    EXPECT_EQ(Line(9, EndEvent{ EndReason::CrashRecovery, 12, 3 }),
+        "{\"e\":\"end\",\"t\":9,\"reason\":\"crash_recovery\",\"events\":12,\"dropped\":3}");
+}
+
+TEST(CombatLogEligibility, OneWorldBossPullWindowPerMapIgnoresFlaggedAdds)
+{
+    WorldBossPullTracker tracker;
+    EXPECT_FALSE(tracker.IsOpen());
+    EXPECT_TRUE(tracker.TryStart(0xB055, 978080, "Kaldros Depthbreaker"));
+    EXPECT_TRUE(tracker.IsOpen());
+    EXPECT_FALSE(tracker.TryStart(0xB055, 978080, "Kaldros Depthbreaker"));
+
+    // An add carrying the boss flag engages and dies while the main boss window is open.
+    EXPECT_FALSE(tracker.TryStart(0xADD, 978081, "Flagged Add"));
+    EXPECT_FALSE(tracker.End(0xADD).has_value());
+    EXPECT_TRUE(tracker.IsOpen());
+
+    std::optional<ActiveWorldBossPull> const closed = tracker.End(0xB055);
+    ASSERT_TRUE(closed.has_value());
+    EXPECT_EQ(closed->guid, 0xB055u);
+    EXPECT_EQ(closed->entry, 978080u);
+    EXPECT_EQ(closed->name, "Kaldros Depthbreaker");
+    EXPECT_FALSE(tracker.IsOpen());
+    EXPECT_FALSE(tracker.End(0xB055).has_value());
+
+    EXPECT_TRUE(tracker.TryStart(0x5EC0, 978090, "Second Boss"));
+    std::optional<ActiveWorldBossPull> const second = tracker.End(0x5EC0);
+    ASSERT_TRUE(second.has_value());
+    EXPECT_EQ(second->entry, 978090u);
+}
+
+TEST(CombatLogEligibility, WorldBossDetectionAcceptsTypeFlagOrRankThree)
+{
+    // Kaldros Depthbreaker has rank 3 (CREATURE_ELITE_WORLDBOSS) with type_flags 0.
+    EXPECT_TRUE(IsWorldBossTemplate(false, 0, CREATURE_ELITE_WORLDBOSS));
+    // Standard CoA world bosses have both type_flags 44 (includes CREATURE_TYPE_FLAG_BOSS_MOB) and rank 3.
+    EXPECT_TRUE(IsWorldBossTemplate(false, 44, CREATURE_ELITE_WORLDBOSS));
+    EXPECT_TRUE(IsWorldBossTemplate(false, CREATURE_TYPE_FLAG_BOSS_MOB, 0));
+
+    // Adds and elites without boss flag or worldboss rank are ignored.
+    EXPECT_FALSE(IsWorldBossTemplate(false, 0, CREATURE_ELITE_NORMAL));
+    EXPECT_FALSE(IsWorldBossTemplate(false, 0, CREATURE_ELITE_ELITE));
+
+    // Player pets are never treated as world bosses even with spoofed template flags.
+    EXPECT_FALSE(IsWorldBossTemplate(true, 44, CREATURE_ELITE_WORLDBOSS));
+}

@@ -2,6 +2,7 @@
 
 #include "AscensionGlory.h"
 #include "BattlegroundScore.h"
+#include "CtfBattlegroundData.h"
 #include "gtest/gtest.h"
 #include <limits>
 
@@ -79,4 +80,16 @@ TEST(AscensionGlory, UpdateCarriesGuidAndGloryInAddonField35)
     EXPECT_EQ(data.read<uint64>(), guid.GetRawValue());
     EXPECT_EQ(data.read<uint32>(), 35u);
     EXPECT_EQ(data.read<uint32>(), 15000u);
+}
+
+TEST(AscensionGlory, DataDefinedCaptureTheFlagMapsPayTheWarsongRate)
+{
+    Ctf::MapData akhen;
+    akhen.TypeId = BattlegroundTypeId(836);
+    Ctf::ResetForTest();
+    Ctf::RegisterForTest(akhen);
+    EXPECT_EQ(AscensionGlory::ObjectiveReward(BattlegroundTypeId(836), SCORE_FLAG_CAPTURES, 1), 33u);
+    EXPECT_EQ(AscensionGlory::ObjectiveReward(BATTLEGROUND_WS, SCORE_FLAG_CAPTURES, 1), 33u);
+    EXPECT_EQ(AscensionGlory::ObjectiveReward(BATTLEGROUND_EY, SCORE_FLAG_CAPTURES, 1), 5u);
+    Ctf::ResetForTest();
 }

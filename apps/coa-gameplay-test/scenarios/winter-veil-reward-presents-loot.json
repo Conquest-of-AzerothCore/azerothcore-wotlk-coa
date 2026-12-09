@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "name": "Winter Veil: the quest reward presents Stolen Present and Winter's Veil Gift hold the Gaily Wrapped Present loot",
+  "contract": "The Winter Veil quest rewards Stolen Present 499185 (quest 500000) and Winter's Veil Gift 1497885 (quest 200169) are openable (ITEM_FLAG_HAS_LOOT) but had no item_loot_template rows, so they opened empty. Their contents are not captured; as a labelled placeholder both copy the four rows of stock Gaily Wrapped Present 21310 (one of Green Helper Box 21301, Red Helper Box 21305, Jingling Bell 21308 or Snowman Kit 21309, 25% each in group 1), and the Stolen Present adds Minion of Grumpus 499679 at 5%. Each rate is measured over the metric's 10000 loot rolls, where the 25% and 5% bands are many standard deviations wide.",
+  "players": [
+    { "id": "reveler", "race": 1, "class": 1, "level": 30 }
+  ],
+  "steps": [
+    { "action": "wait", "ms": 2000 },
+    { "action": "assert", "label": "DISCRIMINATING: the Stolen Present 499185 gives the Green Helper Box 21301 in about a quarter of openings", "actor": "reveler", "metric": "item_loot_item_rate", "entry": 499185, "item": 21301, "min": 20, "max": 30 },
+    { "action": "assert", "label": "DISCRIMINATING: the Stolen Present 499185 gives the Red Helper Box 21305 in about a quarter of openings", "actor": "reveler", "metric": "item_loot_item_rate", "entry": 499185, "item": 21305, "min": 20, "max": 30 },
+    { "action": "assert", "label": "DISCRIMINATING: the Stolen Present 499185 gives the Jingling Bell 21308 in about a quarter of openings", "actor": "reveler", "metric": "item_loot_item_rate", "entry": 499185, "item": 21308, "min": 20, "max": 30 },
+    { "action": "assert", "label": "DISCRIMINATING: the Stolen Present 499185 gives the Snowman Kit 21309 in about a quarter of openings", "actor": "reveler", "metric": "item_loot_item_rate", "entry": 499185, "item": 21309, "min": 20, "max": 30 },
+    { "action": "assert", "label": "DISCRIMINATING: the Winter's Veil Gift 1497885 gives the Green Helper Box 21301 in about a quarter of openings", "actor": "reveler", "metric": "item_loot_item_rate", "entry": 1497885, "item": 21301, "min": 20, "max": 30 },
+    { "action": "assert", "label": "DISCRIMINATING: the Winter's Veil Gift 1497885 gives the Red Helper Box 21305 in about a quarter of openings", "actor": "reveler", "metric": "item_loot_item_rate", "entry": 1497885, "item": 21305, "min": 20, "max": 30 },
+    { "action": "assert", "label": "DISCRIMINATING: the Winter's Veil Gift 1497885 gives the Jingling Bell 21308 in about a quarter of openings", "actor": "reveler", "metric": "item_loot_item_rate", "entry": 1497885, "item": 21308, "min": 20, "max": 30 },
+    { "action": "assert", "label": "DISCRIMINATING: the Winter's Veil Gift 1497885 gives the Snowman Kit 21309 in about a quarter of openings", "actor": "reveler", "metric": "item_loot_item_rate", "entry": 1497885, "item": 21309, "min": 20, "max": 30 },
+    { "action": "assert", "label": "DISCRIMINATING: the Stolen Present 499185 gives Minion of Grumpus 499679 in about 5% of openings", "actor": "reveler", "metric": "item_loot_item_rate", "entry": 499185, "item": 499679, "min": 3, "max": 7 },
+    { "action": "assert", "label": "the Winter's Veil Gift 1497885 never gives Minion of Grumpus 499679", "actor": "reveler", "metric": "item_loot_item_rate", "entry": 1497885, "item": 499679, "equals": 0 }
+  ]
+}

@@ -19,6 +19,7 @@
 #include "BattlegroundAV.h"
 #include "CellImpl.h"
 #include "CreatureAISelector.h"
+#include "CtfBattlegroundData.h"
 #include "DisableMgr.h"
 #include "GameObjectAI.h"
 #include "GameObjectModel.h"
@@ -2079,7 +2080,7 @@ void GameObject::Use(Unit* user)
                             {
                                 case 179785:                        // Silverwing Flag
                                 case 179786:                        // Warsong Flag
-                                    if (bg->GetBgTypeID(true) == BATTLEGROUND_WS)
+                                    if (Ctf::IsCaptureTheFlagType(bg->GetBgTypeID(true)))
                                         bg->EventPlayerClickedOnFlag(player, this);
                                     break;
                                 case 184142:                        // Netherstorm Flag

@@ -371,7 +371,10 @@ class npc_ascension_witch_doctor : public ScriptedAI
         if (me->GetEntry() == NpcFool)
             if (Unit* target = ObjectAccessor::GetUnit(*me, guid))
             {
-                me->SetDisplayId(target->GetDisplayId());
+                if (target->IsPlayer())
+                    target->AddAura(CloneMe, me);
+                else
+                    me->SetDisplayId(target->GetDisplayId());
                 me->SetReactState(REACT_AGGRESSIVE);
                 me->SetFloatValue(UNIT_FIELD_MINDAMAGE, target->GetFloatValue(UNIT_FIELD_MINDAMAGE));
                 me->SetFloatValue(UNIT_FIELD_MAXDAMAGE, target->GetFloatValue(UNIT_FIELD_MAXDAMAGE));
@@ -684,11 +687,16 @@ bool CanMirrorSpell(SpellInfo const* info)
     auto scripts = sObjectMgr->GetSpellScriptsBounds(info->Id);
     if (scripts.first != scripts.second)
         return false;
-    for (SpellEffectInfo const& effect : info->Effects)
-        if (effect.IsEffect() && effect.Effect != SPELL_EFFECT_SCHOOL_DAMAGE &&
-            effect.Effect != SPELL_EFFECT_WEAPON_PERCENT_DAMAGE && effect.Effect != SPELL_EFFECT_WEAPON_DAMAGE &&
-            effect.Effect != SPELL_EFFECT_NORMALIZED_WEAPON_DMG)
+    for (uint8 index = 0; index < MAX_SPELL_EFFECTS; ++index)
+    {
+        SpellEffectInfo const& effect = info->Effects[index];
+        if (!effect.IsEffect() || effect.Effect == SPELL_EFFECT_SCHOOL_DAMAGE ||
+            effect.Effect == SPELL_EFFECT_WEAPON_PERCENT_DAMAGE || effect.Effect == SPELL_EFFECT_WEAPON_DAMAGE ||
+            effect.Effect == SPELL_EFFECT_NORMALIZED_WEAPON_DMG)
+            continue;
+        if (effect.Effect != SPELL_EFFECT_APPLY_AURA || info->IsPositiveEffect(index))
             return false;
+    }
     return true;
 }
 

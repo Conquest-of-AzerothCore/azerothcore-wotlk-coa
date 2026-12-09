@@ -11612,7 +11612,7 @@
     {
       "spell": 503583,
       "kind": "metric_delta",
-      "name": "Moonlight Ripple (Celestial Aegis mana cost -10%)",
+      "name": "Moonlight Ripple (Celestial Aegis mana cost 30% -> 20% of maximum mana)",
       "variant": "aegis_cost",
       "label_suffix": "aegis_cost",
       "quote": "Reduces the mana cost of your Aegis spells by $s2%.",
@@ -11626,11 +11626,11 @@
       "cast_power": 2000,
       "disable_regeneration": true,
       "before_expected": 1231,
-      "expected": 1308,
+      "expected": 1488,
       "tolerance": 1,
       "wait_ms": 500,
       "expire_ms": 500,
-      "observe_source": "Celestial Aegis 801126 costs 30 percent of the maximum mana (StarcallerCosts 801126 30, AscensionStarcallerData.h:154, UsesMaxManaForCost, Contracts.cpp:59-66); 503583 Effect[1] is rewritten to SPELL_AURA_ADD_PCT_MODIFIER -10 on SPELLMOD_COST for the Aegis family flag 268435456 (Contracts.cpp:98-101), the tooltip's $s2 = 10 percent. Reference character maximum mana 2564 (the Trueshot drain_mana entry's read): 30 percent = 769.2 -> 769, after the modifier 692.28 -> 692. Mana set to 2000 with regeneration off before each cast of Celestial Aegis, read 500 ms later: 2000 - 769 = 1231 before the learn, 2000 - 692 = 1308 after (read 1231 and 1308 in both runs of the discovery pair)."
+      "observe_source": "Celestial Aegis 801126 reads 'Drains $807032s1% Maximum Mana': helper 807032 Effect[0] BasePoints 29 + 1 = 30 percent of the maximum mana (StarcallerCosts 801126 30, AscensionStarcallerData.h, UsesMaxManaForCost). 503583 Effect[1] is aura 107 SPELL_AURA_ADD_FLAT_MODIFIER MiscValue 3 (SPELLMOD_EFFECT1), BasePoints -11 + 1 = -10 on EffectSpellClassMask word 2 0x10000000 = SpellFamilyFlags[2] of 807032 only, so the cost becomes 30 - 10 = 20 percent (owner ruling 2026-12-09, #14166: follow the DBC; replaces the relative -10 percent reading, 27 percent). Reference character maximum mana 2564 (the Trueshot drain_mana entry's read): 30 percent = 769.2 -> 769, 20 percent = 512.8 -> 512. Mana set to 2000 with regeneration off before each cast of Celestial Aegis, read 500 ms later: 2000 - 769 = 1231 before the learn, 2000 - 512 = 1488 after (tolerance 1 covers a maximum mana of 2565 or 2566, 513)."
     },
     {
       "spell": 504694,
