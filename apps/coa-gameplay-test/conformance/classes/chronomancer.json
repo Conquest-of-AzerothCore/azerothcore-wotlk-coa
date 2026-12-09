@@ -11822,10 +11822,23 @@
           1,
           "caster",
           "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
         ]
       ],
       "void_on_cast_failure": true,
-      "observe_source": "Spell.dbc 503826 EffectBasePoints[0] 160 (+1, DieSides 1) = 161 = $m1; $<scalingbp> is SpellDescriptionVariables 182 (0.0267291844060354 + 0.0048541098014737 x $PL + 0.0001859597762293 x $PL^2 = 0.987431 at level 60), so 161 x 0.987431 = 158.98; the spell power term $spa / $sps is 0.25 per point (the larger of arcane and shadow power, all schools alike with QA Test +1000 SP 10030). Spell penetration 823764 on the caster, crits off. Same read with QA Test +1000 SP 10030 on the caster."
+      "observe_source": "Spell.dbc 503826 EffectBasePoints[0] 160 (+1, DieSides 1) = 161 = $m1; $<scalingbp> is SpellDescriptionVariables 182 (0.0267291844060354 + 0.0048541098014737 x $PL + 0.0001859597762293 x $PL^2 = 0.987431 at level 60), so 161 x 0.987431 = 158.98; the spell power term $spa / $sps is 0.25 per point (the larger of arcane and shadow power, all schools alike with QA Test +1000 SP 10030). Spell penetration 823764 on the caster, crit chance removed (16255 at -100 in both phases, as shifting_shard). Same read with QA Test +1000 SP 10030 on the caster.",
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ]
     },
     {
       "spell": 807690,
@@ -13756,7 +13769,7 @@
     },
     {
       "spell": 560528,
-      "name": "Timerend rank 1 spell power term per tick: 0.1 x level factor 0.0667",
+      "name": "Timerend rank 1 spell power term per tick under Q-ch-23 B: 0.1 (0.12 with Infinite Horizon) x level factor 0.0667",
       "kind": "hit_ratio",
       "variant": "timerend_slope_base",
       "label_suffix": "timerend_slope_base",
@@ -13813,17 +13826,17 @@
         "stat": "spell_power",
         "school": 2,
         "coefficient": 0.0066666667,
-        "source": "Timerend rank 1 801291 (Spell.dbc EffectBonusMultiplier[0] 0.1, no spell_bonus_data row, SpellLevel 4, MaxLevel 12) takes its spell power term from Unit::SpellDamageBonusDone (Unit.cpp:10074-10116): per tick coeff x SP x factorMod, with factorMod = CalculateLevelPenalty (Unit.cpp:3725-3744). For a level 60 player with SpellLevel 4 below MaxLevel 12: LvlPenalty (20 - 4) x 3.75 = 60 %, LvlFactor (4 + 6) / 60 = 0.1667 (below 1), AddPct(0.1667, -60) = 0.0667 (the code, not a run). No Infinite Horizon learned: 0.1 x 0.0667 = 0.006667 per tick and point of spell power. The spell power read is that of unmake_slope_base (QA Test +1000 Spell Power 10030 at 1000 and 3000, school 2). Control of the rank-1 pair.",
+        "source": "Card-bound, Q-ch-23: the expected value is the card's answer B, not today's server. Infinite Horizon's text gives Timerend bonus spell scaling. Timerend rank 1 801291 holds EffectBonusMultiplier[0] 0.1 in Spell.dbc, but AscensionStockCoefficients.cpp clears it at load (801291 is in AscensionStockCoefficientData.h) and spell_bonus_data has no row for the chain, so the server applies no spell power term at any rank and this entry alerts (lot V2a: 11 per hit in both arms, twice). Under answer B (a spell_bonus_data row on the chain head 801291, dot_bonus 0.1) the term per tick is 0.1 x SP x CalculateLevelPenalty (Unit.cpp:3725-3744): for a level 60 player, SpellLevel 4 below MaxLevel 12, LvlPenalty (20 - 4) x 3.75 = 60 %, LvlFactor (4 + 6) / 60 = 0.1667, AddPct(0.1667, -60) = 0.0667 (the code, not a run): 0.006667 per tick and point of spell power. No Infinite Horizon learned. The spell power read is that of unmake_slope_base (QA Test +1000 Spell Power 10030 at 1000 and 3000, school 2). Control of the rank-1 pair.",
         "held": [
           "attack_power"
         ]
       },
-      "expected_source": "Timerend rank 1 801291 (Spell.dbc EffectBonusMultiplier[0] 0.1, no spell_bonus_data row, SpellLevel 4, MaxLevel 12) takes its spell power term from Unit::SpellDamageBonusDone (Unit.cpp:10074-10116): per tick coeff x SP x factorMod, with factorMod = CalculateLevelPenalty (Unit.cpp:3725-3744). For a level 60 player with SpellLevel 4 below MaxLevel 12: LvlPenalty (20 - 4) x 3.75 = 60 %, LvlFactor (4 + 6) / 60 = 0.1667 (below 1), AddPct(0.1667, -60) = 0.0667 (the code, not a run). No Infinite Horizon learned: 0.1 x 0.0667 = 0.006667 per tick and point of spell power. The spell power read is that of unmake_slope_base (QA Test +1000 Spell Power 10030 at 1000 and 3000, school 2). Control of the rank-1 pair.",
+      "expected_source": "Card-bound, Q-ch-23: the expected value is the card's answer B, not today's server. Infinite Horizon's text gives Timerend bonus spell scaling. Timerend rank 1 801291 holds EffectBonusMultiplier[0] 0.1 in Spell.dbc, but AscensionStockCoefficients.cpp clears it at load (801291 is in AscensionStockCoefficientData.h) and spell_bonus_data has no row for the chain, so the server applies no spell power term at any rank and this entry alerts (lot V2a: 11 per hit in both arms, twice). Under answer B (a spell_bonus_data row on the chain head 801291, dot_bonus 0.1) the term per tick is 0.1 x SP x CalculateLevelPenalty (Unit.cpp:3725-3744): for a level 60 player, SpellLevel 4 below MaxLevel 12, LvlPenalty (20 - 4) x 3.75 = 60 %, LvlFactor (4 + 6) / 60 = 0.1667, AddPct(0.1667, -60) = 0.0667 (the code, not a run): 0.006667 per tick and point of spell power. No Infinite Horizon learned. The spell power read is that of unmake_slope_base (QA Test +1000 Spell Power 10030 at 1000 and 3000, school 2). Control of the rank-1 pair.",
       "observe_source": ""
     },
     {
       "spell": 560528,
-      "name": "Timerend rank 1 spell power term per tick: 0.12 x level factor 0.0667",
+      "name": "Timerend rank 1 spell power term per tick under Q-ch-23 B, with Infinite Horizon: 0.1 x 1.2 x level factor 0.0667",
       "kind": "hit_ratio",
       "variant": "timerend_slope_horizon",
       "label_suffix": "timerend_slope_horizon",
@@ -13881,12 +13894,12 @@
         "stat": "spell_power",
         "school": 2,
         "coefficient": 0.008,
-        "source": "Timerend rank 1 801291 (Spell.dbc EffectBonusMultiplier[0] 0.1, no spell_bonus_data row, SpellLevel 4, MaxLevel 12) takes its spell power term from Unit::SpellDamageBonusDone (Unit.cpp:10074-10116): per tick coeff x SP x factorMod, with factorMod = CalculateLevelPenalty (Unit.cpp:3725-3744). For a level 60 player with SpellLevel 4 below MaxLevel 12: LvlPenalty (20 - 4) x 3.75 = 60 %, LvlFactor (4 + 6) / 60 = 0.1667 (below 1), AddPct(0.1667, -60) = 0.0667 (the code, not a run). 560528 Effect[1] aura 108 SPELLMOD_BONUS_MULTIPLIER, BasePoints 19 + 1 = +20 % ($s2) on class mask word 1 0x3000000, which Timerend 801291 carries (SpellFamilyFlags[1] 16777216): the coefficient is raised in percent before the level factor (Unit.cpp:10104-10110), 0.1 x 1.2 x 0.0667 = 0.008 per tick and point of spell power.",
+        "source": "Card-bound, Q-ch-23: the expected value is the card's answer B, not today's server. Infinite Horizon's text gives Timerend bonus spell scaling. Timerend rank 1 801291 holds EffectBonusMultiplier[0] 0.1 in Spell.dbc, but AscensionStockCoefficients.cpp clears it at load (801291 is in AscensionStockCoefficientData.h) and spell_bonus_data has no row for the chain, so the server applies no spell power term at any rank and this entry alerts (lot V2a: 11 per hit in both arms, twice). Under answer B (a spell_bonus_data row on the chain head 801291, dot_bonus 0.1) the term per tick is 0.1 x SP x CalculateLevelPenalty (Unit.cpp:3725-3744): for a level 60 player, SpellLevel 4 below MaxLevel 12, LvlPenalty (20 - 4) x 3.75 = 60 %, LvlFactor (4 + 6) / 60 = 0.1667, AddPct(0.1667, -60) = 0.0667 (the code, not a run). 560528 Effect[1] aura 108 SPELLMOD_BONUS_MULTIPLIER, BasePoints 19 + 1 = +20 % ($s2) on class mask word 1 0x3000000, which Timerend 801291 carries (SpellFamilyFlags[1] 16777216): the coefficient is raised in percent before the level factor (Unit.cpp:10104-10110), 0.1 x 1.2 x 0.0667 = 0.008 per tick and point of spell power.",
         "held": [
           "attack_power"
         ]
       },
-      "expected_source": "Timerend rank 1 801291 (Spell.dbc EffectBonusMultiplier[0] 0.1, no spell_bonus_data row, SpellLevel 4, MaxLevel 12) takes its spell power term from Unit::SpellDamageBonusDone (Unit.cpp:10074-10116): per tick coeff x SP x factorMod, with factorMod = CalculateLevelPenalty (Unit.cpp:3725-3744). For a level 60 player with SpellLevel 4 below MaxLevel 12: LvlPenalty (20 - 4) x 3.75 = 60 %, LvlFactor (4 + 6) / 60 = 0.1667 (below 1), AddPct(0.1667, -60) = 0.0667 (the code, not a run). 560528 Effect[1] aura 108 SPELLMOD_BONUS_MULTIPLIER, BasePoints 19 + 1 = +20 % ($s2) on class mask word 1 0x3000000, which Timerend 801291 carries (SpellFamilyFlags[1] 16777216): the coefficient is raised in percent before the level factor (Unit.cpp:10104-10110), 0.1 x 1.2 x 0.0667 = 0.008 per tick and point of spell power.",
+      "expected_source": "Card-bound, Q-ch-23: the expected value is the card's answer B, not today's server. Infinite Horizon's text gives Timerend bonus spell scaling. Timerend rank 1 801291 holds EffectBonusMultiplier[0] 0.1 in Spell.dbc, but AscensionStockCoefficients.cpp clears it at load (801291 is in AscensionStockCoefficientData.h) and spell_bonus_data has no row for the chain, so the server applies no spell power term at any rank and this entry alerts (lot V2a: 11 per hit in both arms, twice). Under answer B (a spell_bonus_data row on the chain head 801291, dot_bonus 0.1) the term per tick is 0.1 x SP x CalculateLevelPenalty (Unit.cpp:3725-3744): for a level 60 player, SpellLevel 4 below MaxLevel 12, LvlPenalty (20 - 4) x 3.75 = 60 %, LvlFactor (4 + 6) / 60 = 0.1667, AddPct(0.1667, -60) = 0.0667 (the code, not a run). 560528 Effect[1] aura 108 SPELLMOD_BONUS_MULTIPLIER, BasePoints 19 + 1 = +20 % ($s2) on class mask word 1 0x3000000, which Timerend 801291 carries (SpellFamilyFlags[1] 16777216): the coefficient is raised in percent before the level factor (Unit.cpp:10104-10110), 0.1 x 1.2 x 0.0667 = 0.008 per tick and point of spell power.",
       "observe_source": ""
     },
     {
@@ -37249,7 +37262,7 @@
       "tolerance": 43.5,
       "wait_ms": 4500,
       "expire_ms": 500,
-      "observe_source": "567544 Effect[0] base 1312..1399 at level 60 (Spell.dbc, CastingTimeIndex 22 = 3500 ms, CategoryRecoveryTime 30000); spell power 0; damage not tuned. One cast at the dummy, crits off, resistances off (the spell pierces them anyway). Before: no cast (0); after: expected 1355.5, tolerance 43.5 covers every roll; residual failure 0. The 567544 hit_mean read insufficient_trials (c1/i0).",
+      "observe_source": "567544 Effect[0] base 1312..1399 at level 60 (Spell.dbc, CastingTimeIndex 22 = 3500 ms, CategoryRecoveryTime 30000); spell power 0; damage not tuned. One cast at the dummy, crits off, resistances off here (the partial resist roll is read by shard_unresisted). Before: no cast (0); after: expected 1355.5, tolerance 43.5 covers every roll; residual failure 0. The 567544 hit_mean read insufficient_trials (c1/i0).",
       "void_on_cast_failure": true
     },
     {
