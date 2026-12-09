@@ -256,14 +256,7 @@
   ],
   "disabled_foreign_effects": [],
   "foreign_aura_grants": [],
-  "effect_overrides": [
-    {
-      "spell": 806201,
-      "effect": 0,
-      "base_points": 62,
-      "citation": "G-44 (the server follows the DBC value at the cap level; the tooltip token omits the per-level points) and 806201 Effect[0] BasePoints 0 + (level 60 with MaxLevel 0 uncapped, minus max(BaseLevel 10, SpellLevel 10) = 50 levels) x RealPointsPerLevel 1.25 = +62 (int32 truncation of 62.5) -> 62; DieSides 1 adds the 1 the client shows, 63 (M-1-2e, C0 measured 63); SpellInfo.cpp:480-498"
-    }
-  ],
+  "effect_overrides": [],
   "item_armor_subclass_effects": [],
   "unmodelled_effects": [],
   "literal_tokens": [],
@@ -4106,7 +4099,7 @@
       "kind": "metric_delta",
       "variant": "timerend_total",
       "label_suffix": "timerend_total",
-      "quote": "Rend the fabric of time, dealing $o1 Chromatic Damage over $d.",
+      "quote": "Rend the fabric of time, dealing ${($d*1000/$t1)*($m1+0+$SP*0.19)} Chromatic Damage over $d.",
       "trigger_spell": 572578,
       "target": "dummy",
       "metric": "spell_damage_total",
@@ -4137,7 +4130,7 @@
       "kind": "metric_delta",
       "variant": "timerend_ticks",
       "label_suffix": "timerend_ticks",
-      "quote": "Rend the fabric of time, dealing $o1 Chromatic Damage over $d.",
+      "quote": "Rend the fabric of time, dealing ${($d*1000/$t1)*($m1+0+$SP*0.19)} Chromatic Damage over $d.",
       "trigger_spell": 572578,
       "target": "dummy",
       "metric": "spell_damage_count",
@@ -5267,7 +5260,7 @@
       "kind": "metric_delta",
       "variant": "keeper_tick",
       "label_suffix": "keeper_tick",
-      "quote": "dealing ${$806313m1+$806313ppl1)$SP*0.12} Chromatic Damage every $806313t1 sec",
+      "quote": "dealing ${$806313m1+$806313ppl1+$SP*0.12} Chromatic Damage every $806313t1 sec",
       "trigger_spell": 574345,
       "gate_spell": 806312,
       "setup_casts": [
@@ -5303,7 +5296,7 @@
       "kind": "metric_delta",
       "variant": "keeper_tick_sp",
       "label_suffix": "keeper_tick_sp",
-      "quote": "dealing ${$806313m1+$806313ppl1)$SP*0.12} Chromatic Damage every $806313t1 sec",
+      "quote": "dealing ${$806313m1+$806313ppl1+$SP*0.12} Chromatic Damage every $806313t1 sec",
       "trigger_spell": 574345,
       "gate_spell": 806312,
       "setup_casts": [
@@ -6812,7 +6805,7 @@
       "kind": "metric_delta",
       "variant": "keeper_interval",
       "label_suffix": "keeper_interval",
-      "quote": "dealing ${$806313m1+$806313ppl1)$SP*0.12} Chromatic Damage every $806313t1 sec",
+      "quote": "dealing ${$806313m1+$806313ppl1+$SP*0.12} Chromatic Damage every $806313t1 sec",
       "trigger_spell": 574345,
       "gate_spell": 806312,
       "setup_casts": [
@@ -9452,7 +9445,7 @@
       "kind": "metric_delta",
       "variant": "heal_amount",
       "label_suffix": "heal_amount",
-      "quote": "Each time they take damage, they will be healed for ${$520458m1+$520458ppl1+$SP*.25}",
+      "quote": "Each time they take damage, they will be healed for ${($520458m1+$520458ppl1+$SP*.25)*((100+$887010ppl3)/100)}",
       "trigger_spell": 520457,
       "target": "caster",
       "cast_power": 1376,
@@ -9505,7 +9498,7 @@
       "kind": "metric_delta",
       "variant": "heal_amount_sp",
       "label_suffix": "heal_amount_sp",
-      "quote": "Each time they take damage, they will be healed for ${$520458m1+$520458ppl1+$SP*.25}",
+      "quote": "Each time they take damage, they will be healed for ${($520458m1+$520458ppl1+$SP*.25)*((100+$887010ppl3)/100)}",
       "trigger_spell": 520457,
       "target": "caster",
       "cast_power": 1376,
@@ -12900,7 +12893,7 @@
       "kind": "hit_ratio",
       "variant": "crit_shard_capped",
       "label_suffix": "crit_shard_capped",
-      "quote": "Increases the critical damage of Chromatic Shard and Anomaly Spikes based on your spell critical strike rating.",
+      "quote": "Increases the critical damage of Chromatic Shard and Anomaly Spikes by a percentage equal to your spell critical strike chance, up to a maximum of 100%.",
       "expected": 2.0,
       "observe_spell": 567544,
       "cast_power": 1376,
@@ -14484,7 +14477,7 @@
       "kind": "hit_ratio",
       "variant": "rapid_heal_slope",
       "label_suffix": "rapid_heal_slope",
-      "quote": "Your Accelerated Recovery instantly heals the target for $s2% of the total periodic effect.",
+      "quote": "Your Accelerated Recovery instantly heals the target for 12% of the total periodic effect.",
       "observe_spell": 804500,
       "cast_power": 1376,
       "learn": [
@@ -14547,7 +14540,7 @@
       "kind": "hit_ratio",
       "variant": "rapid_tick_p0",
       "label_suffix": "rapid_tick_p0",
-      "quote": "Your Accelerated Recovery instantly heals the target for $s2% of the total periodic effect.",
+      "quote": "Your Accelerated Recovery instantly heals the target for 12% of the total periodic effect.",
       "observe_spell": 501777,
       "cast_power": 1376,
       "learn": [
@@ -14606,7 +14599,7 @@
       "kind": "hit_ratio",
       "variant": "rapid_heal_p0",
       "label_suffix": "rapid_heal_p0",
-      "quote": "Your Accelerated Recovery instantly heals the target for $s2% of the total periodic effect.",
+      "quote": "Your Accelerated Recovery instantly heals the target for 12% of the total periodic effect.",
       "observe_spell": 804500,
       "cast_power": 1376,
       "learn": [
@@ -16522,7 +16515,7 @@
       "kind": "metric_delta",
       "variant": "stun",
       "label_suffix": "stun",
-      "quote": "Instantly transform all enemies into a baby, preventing them from acting for $d (8 sec vs players), damage dealt will interrupt this effect.",
+      "quote": "Transform all enemies into a baby, preventing them from acting for $d (8 sec vs players), damage dealt will interrupt this effect.",
       "trigger_spell": 520855,
       "target": "caster",
       "measure_actor": "dummy",
@@ -16552,7 +16545,7 @@
       "kind": "metric_delta",
       "variant": "player_held",
       "label_suffix": "player_held",
-      "quote": "Instantly transform all enemies into a baby, preventing them from acting for $d (8 sec vs players), damage dealt will interrupt this effect.",
+      "quote": "Transform all enemies into a baby, preventing them from acting for $d (8 sec vs players), damage dealt will interrupt this effect.",
       "trigger_spell": 520855,
       "target": "caster",
       "measure_actor": "enemy",
@@ -16600,7 +16593,7 @@
       "kind": "metric_delta",
       "variant": "dummy_held",
       "label_suffix": "dummy_held",
-      "quote": "Instantly transform all enemies into a baby, preventing them from acting for $d (8 sec vs players), damage dealt will interrupt this effect.",
+      "quote": "Transform all enemies into a baby, preventing them from acting for $d (8 sec vs players), damage dealt will interrupt this effect.",
       "trigger_spell": 520855,
       "target": "caster",
       "measure_actor": "dummy",
@@ -19630,7 +19623,7 @@
       "kind": "metric_delta",
       "variant": "flux_duration_1",
       "label_suffix": "flux_duration_1",
-      "quote": "Empower Wand attacks to affect up to ${$m1-1} additional nearby enemies for 3 sec plus $/1000;804455s2 sec per Echo Fragment.",
+      "quote": "Empower Wand attacks to affect up to ${$m1-1} additional nearby enemies for 5 sec plus $/1000;804455s2 sec per Echo Fragment.",
       "trigger_spell": 804435,
       "target": "caster",
       "metric": "aura_duration_ms",
@@ -19653,7 +19646,7 @@
         ]
       ],
       "void_on_cast_failure": true,
-      "observe_source": "Spell.dbc 804435 DurationIndex 28 (5000 ms) + Echo Fragment 804455 Effect[1] 5000 ms per fragment ($/1000;804455s2); one fragment set before the cast: 10000 ms. The text says '3 sec': a text/DBC divergence (M-1c-7 Q-e-1: server = DBC = live, status 2 text-align, claims 265 and 273)."
+      "observe_source": "Spell.dbc 804435 DurationIndex 28 (5000 ms) + Echo Fragment 804455 Effect[1] 5000 ms per fragment ($/1000;804455s2); one fragment set before the cast: 10000 ms. The text said '3 sec' (a text/DBC divergence, M-1c-7 Q-e-1: server = DBC = live); Q-ch-19 T2 aligns it to 5 sec (rev_20261209_05_chronomancer_client_spell_descriptions.sql)."
     },
     {
       "spell": 804438,
@@ -19661,7 +19654,7 @@
       "kind": "metric_delta",
       "variant": "singularity_duration_1",
       "label_suffix": "singularity_duration_1",
-      "quote": "Empower your Wand attacks to deal an additional $804437s2% Ranged Weapon Damage plus ${$804437m1+$SP*0.25+$RAP*0.12} additional Arcane damage for 3 sec plus $/1000;804455s2 sec per Echo Fragment.",
+      "quote": "Empower your Wand attacks to deal an additional $804437s2% Ranged Weapon Damage plus ${$804437m1+$SP*0.25+$RAP*0.12} additional Arcane damage for 5 sec plus $/1000;804455s2 sec per Echo Fragment.",
       "trigger_spell": 804438,
       "target": "caster",
       "metric": "aura_duration_ms",
@@ -19684,7 +19677,7 @@
         ]
       ],
       "void_on_cast_failure": true,
-      "observe_source": "Spell.dbc 804438 DurationIndex 28 (5000 ms) + Echo Fragment 804455 Effect[1] 5000 ms per fragment ($/1000;804455s2); one fragment set before the cast: 10000 ms. The text says '3 sec': a text/DBC divergence (M-1c-7 Q-e-1: server = DBC = live, status 2 text-align, claims 265 and 273)."
+      "observe_source": "Spell.dbc 804438 DurationIndex 28 (5000 ms) + Echo Fragment 804455 Effect[1] 5000 ms per fragment ($/1000;804455s2); one fragment set before the cast: 10000 ms. The text said '3 sec' (a text/DBC divergence, M-1c-7 Q-e-1: server = DBC = live); Q-ch-19 T2 aligns it to 5 sec (rev_20261209_05_chronomancer_client_spell_descriptions.sql)."
     },
     {
       "spell": 524853,
@@ -19979,7 +19972,7 @@
       "kind": "hit_ratio",
       "variant": "slope_discovery",
       "label_suffix": "slope_discovery",
-      "quote": "your next Wand of Time or Artificer's Wand causes an additional ${$806201m1+$spa*0.212+$spi*0.25+$RAP*0.1} Arcane Damage, scaling with Spirit.",
+      "quote": "your next Wand of Time or Artificer's Wand causes an additional strike for weapon damage plus ${$806201m1+$806201ppl1+$spa*0.212+$spi*0.25+$RAP*0.1} Arcane Damage, scaling with Spirit.",
       "observe_spell": 806201,
       "cast_power": 1376,
       "learn": [
@@ -20037,7 +20030,7 @@
         ],
         "done_factor": true
       },
-      "expected_source": "tooltip ${$806201m1+$spa*0.212+$spi*0.25+$RAP*0.1} of Discovery 500116 (the bonus hit 806201, Arcane); only the spell power term is read (Spirit and ranged attack power are not slope stats of this kind); no spell_bonus_data row, bm=0 (coeff-inventory Table 1)",
+      "expected_source": "tooltip ${$806201m1+$806201ppl1+$spa*0.212+$spi*0.25+$RAP*0.1} of Discovery 500116 (the bonus hit 806201, Arcane); only the spell power term is read (Spirit and ranged attack power are not slope stats of this kind); no spell_bonus_data row, bm=0 (coeff-inventory Table 1)",
       "observe_source": ""
     },
     {
@@ -20568,7 +20561,7 @@
       "expire_ms": 1500,
       "void_on_cast_failure": true,
       "gate_spell": 680808,
-      "observe_source": "680808 Life Cycles Effect[0] aura 107 SPELLMOD_CASTING_TIME BasePoints -251 + 1 = -250 ms on class mask word 0 2097152, which Babify 804461 and Mass Babify 520855 both carry: the Babify modifier applies to Mass Babify (CastingTimeIndex 4 = 1000 ms, all effects TargetA 22 source caster, range self, so it is cast at the caster) as the text says. Its tooltip says 'Instantly', the DBC row holds 1000 ms (observation, not a change). read 660 ms after the cast start: still casting without (1000 ms), still casting with it (750 ms)."
+      "observe_source": "680808 Life Cycles Effect[0] aura 107 SPELLMOD_CASTING_TIME BasePoints -251 + 1 = -250 ms on class mask word 0 2097152, which Babify 804461 and Mass Babify 520855 both carry: the Babify modifier applies to Mass Babify (CastingTimeIndex 4 = 1000 ms, all effects TargetA 22 source caster, range self, so it is cast at the caster) as the text says. Its tooltip said 'Instantly' while the DBC row holds 1000 ms; Q-ch-19 T15 removes the word. read 660 ms after the cast start: still casting without (1000 ms), still casting with it (750 ms)."
     },
     {
       "spell": 520855,
@@ -20597,7 +20590,7 @@
       "expire_ms": 1500,
       "void_on_cast_failure": true,
       "gate_spell": 680808,
-      "observe_source": "680808 Life Cycles Effect[0] aura 107 SPELLMOD_CASTING_TIME BasePoints -251 + 1 = -250 ms on class mask word 0 2097152, which Babify 804461 and Mass Babify 520855 both carry: the Babify modifier applies to Mass Babify (CastingTimeIndex 4 = 1000 ms, all effects TargetA 22 source caster, range self, so it is cast at the caster) as the text says. Its tooltip says 'Instantly', the DBC row holds 1000 ms (observation, not a change). read 840 ms after the cast start: still casting without (1000 ms), done with it (750 ms)."
+      "observe_source": "680808 Life Cycles Effect[0] aura 107 SPELLMOD_CASTING_TIME BasePoints -251 + 1 = -250 ms on class mask word 0 2097152, which Babify 804461 and Mass Babify 520855 both carry: the Babify modifier applies to Mass Babify (CastingTimeIndex 4 = 1000 ms, all effects TargetA 22 source caster, range self, so it is cast at the caster) as the text says. Its tooltip said 'Instantly' while the DBC row holds 1000 ms; Q-ch-19 T15 removes the word. read 840 ms after the cast start: still casting without (1000 ms), done with it (750 ms)."
     },
     {
       "spell": 806728,
@@ -24408,7 +24401,7 @@
       "kind": "hit_ratio",
       "variant": "spirit_slope",
       "label_suffix": "spirit_slope",
-      "quote": "your next Wand of Time or Artificer's Wand causes an additional ${$806201m1+$spa*0.212+$spi*0.25+$RAP*0.1} Arcane Damage, scaling with Spirit.",
+      "quote": "your next Wand of Time or Artificer's Wand causes an additional strike for weapon damage plus ${$806201m1+$806201ppl1+$spa*0.212+$spi*0.25+$RAP*0.1} Arcane Damage, scaling with Spirit.",
       "observe_spell": 806201,
       "cast_power": 1376,
       "learn": [
@@ -26725,7 +26718,7 @@
       "kind": "metric_delta",
       "variant": "ra_instant",
       "label_suffix": "ra_instant",
-      "quote": "Your Accelerated Recovery instantly heals the target for $s2% of the total periodic effect.",
+      "quote": "Your Accelerated Recovery instantly heals the target for 12% of the total periodic effect.",
       "cast_power": 1376,
       "void_on_cast_failure": true,
       "observe_source": "Spell.dbc 570149 Effect[1] BasePoints 14 + 1 = 15 ($s2); Accelerated Recovery 501777 15000 ms, 1000 ms amplitude (15 ticks). After phase only: one Accelerated Recovery at a grouped ally at 10000 of 100000 health, crits removed (16255 at -100); heal of 804500 over the sum of the 15 ticks: 0.15 x 0.8 = 0.12 (class ADR 0034, M-3-10: 0.15 x 15 received ticks x the class factor 887010 Effect[2] -20% at level 60 = 1.8 ticks).",
@@ -28013,52 +28006,12 @@
       "observe_source": "801282 BasePoints 966 + 1 = 967 at SpellLevel 58, 6 per level, MaxLevel 60: 979 at 60 (the tooltip's $m1+$ppl1 shows 973; the DBC computation wins, M-2-7); spell_bonus_data 801282 (1.2, 0, 0.3, 0) (coeff-inventory, rev_20260919_45); reference ranged attack power 25 x 0.3 = 7.5: 986.5 at 0 spell power; PEN, crits off."
     },
     {
-      "spell": 801281,
-      "name": "Dark Star: the Gravity Bomb target takes 0% more damage from the caster (as displayed)",
-      "kind": "hit_ratio",
-      "variant": "darkstar_ratio",
-      "label_suffix": "darkstar_ratio",
-      "quote": "The initial target takes $s2% increased damage from you during the delay.",
-      "observe_spell": 520707,
-      "cast_power": 1376,
-      "target_auras": [
-        [
-          801281,
-          1
-        ]
-      ],
-      "control": {
-        "auras": [
-          [
-            823764,
-            1
-          ]
-        ]
-      },
-      "treatment": {
-        "auras": [
-          [
-            823764,
-            1
-          ]
-        ],
-        "learn": [
-          706062
-        ]
-      },
-      "critical": false,
-      "trials": 166,
-      "parts": 4,
-      "expected": 1.0,
-      "expected_source": "801281 Effect[1] SPELL_AURA_DUMMY BasePoints -1 + 1 = 0 ($s2 = 0, M-2-11); Dark Star 706062 Effect[0] SPELLMOD_COOLDOWN -60000 on Gravity Bomb, Effect[1] dummy. Non-critical Wand of Time 520707 hits on the dummy carrying the caster's Gravity Bomb 801281 (target_auras, ADR 0542), without and with Dark Star learned: ratio 1.00. Trials as Barbarian 705214 (83 x 4 parts); the author raises them if the kind's band check refuses at 0.1 % residual."
-    },
-    {
       "spell": 520855,
       "name": "Mass Babify: damage dealt breaks the babify",
       "kind": "metric_delta",
       "variant": "mass_dmg_breaks",
       "label_suffix": "mass_dmg_breaks",
-      "quote": "Instantly transform all enemies into a baby, preventing them from acting for $d (8 sec vs players), damage dealt will interrupt this effect.",
+      "quote": "Transform all enemies into a baby, preventing them from acting for $d (8 sec vs players), damage dealt will interrupt this effect.",
       "trigger_spell": 520855,
       "target": "caster",
       "measure_actor": "dummy",
@@ -28362,7 +28315,7 @@
       "kind": "flat_chance_rate",
       "variant": "sands_heal_rate",
       "label_suffix": "sands_heal_rate",
-      "quote": "Additionally, all healing done now has a $h% chance to grant you Endless Sands.",
+      "quote": "Additionally, all direct healing done now has a $h% chance to grant you Endless Sands.",
       "chance_pct": 10,
       "trigger_spell": 504575,
       "trigger_target": "caster",
@@ -29621,7 +29574,7 @@
       "kind": "metric_delta",
       "variant": "shimmer_lasts_held",
       "label_suffix": "shimmer_lasts_held",
-      "quote": "and healing for $806303d,",
+      "quote": "and $806303s2% increased healing for $806303d,",
       "trigger_spell": 806290,
       "target": "caster",
       "metric": "aura",
@@ -29654,7 +29607,7 @@
       "kind": "metric_delta",
       "variant": "shimmer_lasts_gone",
       "label_suffix": "shimmer_lasts_gone",
-      "quote": "and healing for $806303d,",
+      "quote": "and $806303s2% increased healing for $806303d,",
       "trigger_spell": 806290,
       "target": "caster",
       "metric": "aura",
@@ -30905,7 +30858,7 @@
       "kind": "metric_delta",
       "variant": "renewal_lasts_held",
       "label_suffix": "renewal_lasts_held",
-      "quote": "and Epoch now heals for an additional 75% of the amount healed over $560355d.",
+      "quote": "and Epoch now heals for an additional $s1% of the amount healed every sec for $560355d.",
       "trigger_spell": 504575,
       "target": "caster",
       "metric": "aura",
@@ -30949,7 +30902,7 @@
       "kind": "metric_delta",
       "variant": "renewal_lasts_gone",
       "label_suffix": "renewal_lasts_gone",
-      "quote": "and Epoch now heals for an additional 75% of the amount healed over $560355d.",
+      "quote": "and Epoch now heals for an additional $s1% of the amount healed every sec for $560355d.",
       "trigger_spell": 504575,
       "target": "caster",
       "metric": "aura",
@@ -31437,7 +31390,7 @@
       "kind": "metric_delta",
       "variant": "renewal_total",
       "label_suffix": "renewal_total",
-      "quote": "and Epoch now heals for an additional 75% of the amount healed over $560355d.",
+      "quote": "and Epoch now heals for an additional $s1% of the amount healed every sec for $560355d.",
       "trigger_spell": 504575,
       "gate_spell": 806290,
       "gate_timing": "start",
@@ -32733,7 +32686,7 @@
       "kind": "metric_delta",
       "variant": "flux_lasts_1",
       "label_suffix": "flux_lasts_1",
-      "quote": "Empower Wand attacks to affect up to ${$m1-1} additional nearby enemies for 3 sec plus $/1000;804455s2 sec per Echo Fragment.",
+      "quote": "Empower Wand attacks to affect up to ${$m1-1} additional nearby enemies for 5 sec plus $/1000;804455s2 sec per Echo Fragment.",
       "trigger_spell": 804435,
       "target": "caster",
       "metric": "aura",
@@ -32768,7 +32721,7 @@
           "caster"
         ]
       ],
-      "observe_source": "Spell.dbc 804435 DurationIndex 28 = 5000 ms + 804455 Effect[1] BasePoints 4999 + 1 = 5000 ms per fragment ($/1000;804455s2), 1 fragment(s): 10000 ms. The text says '3 sec': text/DBC divergence settled M-1c-7 Q-e-1 (server = DBC = live, text-align), so the DBC 5000 is the base. Read with no cast (0), 9750 ms after the cast starts (1) and 10250 ms after it (0): the end lies in (9750, 10250] ms against the stated 10000 ms.",
+      "observe_source": "Spell.dbc 804435 DurationIndex 28 = 5000 ms + 804455 Effect[1] BasePoints 4999 + 1 = 5000 ms per fragment ($/1000;804455s2), 1 fragment(s): 10000 ms. The text said '3 sec' (text/DBC divergence settled M-1c-7 Q-e-1: server = DBC = live), now aligned to 5 sec by Q-ch-19 T2, so the DBC 5000 is the base. Read with no cast (0), 9750 ms after the cast starts (1) and 10250 ms after it (0): the end lies in (9750, 10250] ms against the stated 10000 ms.",
       "void_on_cast_failure": true
     },
     {
@@ -32777,7 +32730,7 @@
       "kind": "metric_delta",
       "variant": "flux_lasts_3",
       "label_suffix": "flux_lasts_3",
-      "quote": "Empower Wand attacks to affect up to ${$m1-1} additional nearby enemies for 3 sec plus $/1000;804455s2 sec per Echo Fragment.",
+      "quote": "Empower Wand attacks to affect up to ${$m1-1} additional nearby enemies for 5 sec plus $/1000;804455s2 sec per Echo Fragment.",
       "trigger_spell": 804435,
       "target": "caster",
       "metric": "aura",
@@ -32812,7 +32765,7 @@
           "caster"
         ]
       ],
-      "observe_source": "Spell.dbc 804435 DurationIndex 28 = 5000 ms + 804455 Effect[1] BasePoints 4999 + 1 = 5000 ms per fragment ($/1000;804455s2), 3 fragment(s): 20000 ms. The text says '3 sec': text/DBC divergence settled M-1c-7 Q-e-1 (server = DBC = live, text-align), so the DBC 5000 is the base. Read with no cast (0), 19750 ms after the cast starts (1) and 20250 ms after it (0): the end lies in (19750, 20250] ms against the stated 20000 ms.",
+      "observe_source": "Spell.dbc 804435 DurationIndex 28 = 5000 ms + 804455 Effect[1] BasePoints 4999 + 1 = 5000 ms per fragment ($/1000;804455s2), 3 fragment(s): 20000 ms. The text said '3 sec' (text/DBC divergence settled M-1c-7 Q-e-1: server = DBC = live), now aligned to 5 sec by Q-ch-19 T2, so the DBC 5000 is the base. Read with no cast (0), 19750 ms after the cast starts (1) and 20250 ms after it (0): the end lies in (19750, 20250] ms against the stated 20000 ms.",
       "void_on_cast_failure": true
     },
     {
@@ -32821,7 +32774,7 @@
       "kind": "metric_delta",
       "variant": "flux_targets",
       "label_suffix": "flux_targets",
-      "quote": "Empower Wand attacks to affect up to ${$m1-1} additional nearby enemies for 3 sec plus $/1000;804455s2 sec per Echo Fragment.",
+      "quote": "Empower Wand attacks to affect up to ${$m1-1} additional nearby enemies for 5 sec plus $/1000;804455s2 sec per Echo Fragment.",
       "trigger_spell": 520707,
       "target": "dummy",
       "measure_actor": "caster",
@@ -33079,7 +33032,7 @@
       "kind": "metric_delta",
       "variant": "core_lasts_1",
       "label_suffix": "core_lasts_1",
-      "quote": "Empower your Wand attacks to deal an additional $804437s2% Ranged Weapon Damage plus ${$804437m1+$SP*0.25+$RAP*0.12} additional Arcane damage for 3 sec plus $/1000;804455s2 sec per Echo Fragment.",
+      "quote": "Empower your Wand attacks to deal an additional $804437s2% Ranged Weapon Damage plus ${$804437m1+$SP*0.25+$RAP*0.12} additional Arcane damage for 5 sec plus $/1000;804455s2 sec per Echo Fragment.",
       "trigger_spell": 804438,
       "target": "caster",
       "metric": "aura",
@@ -33114,7 +33067,7 @@
           "caster"
         ]
       ],
-      "observe_source": "Spell.dbc 804438 DurationIndex 28 = 5000 ms + 5000 ms per fragment, 1 fragment(s): 10000 ms. Text '3 sec' = the Q-e-1 text-align divergence. Read with no cast (0), 9750 ms after the cast starts (1) and 10250 ms after it (0): the end lies in (9750, 10250] ms against the stated 10000 ms.",
+      "observe_source": "Spell.dbc 804438 DurationIndex 28 = 5000 ms + 5000 ms per fragment, 1 fragment(s): 10000 ms. The text said '3 sec' (the Q-e-1 divergence), aligned to 5 sec by Q-ch-19 T2. Read with no cast (0), 9750 ms after the cast starts (1) and 10250 ms after it (0): the end lies in (9750, 10250] ms against the stated 10000 ms.",
       "void_on_cast_failure": true
     },
     {
@@ -33123,7 +33076,7 @@
       "kind": "metric_delta",
       "variant": "core_lasts_3",
       "label_suffix": "core_lasts_3",
-      "quote": "Empower your Wand attacks to deal an additional $804437s2% Ranged Weapon Damage plus ${$804437m1+$SP*0.25+$RAP*0.12} additional Arcane damage for 3 sec plus $/1000;804455s2 sec per Echo Fragment.",
+      "quote": "Empower your Wand attacks to deal an additional $804437s2% Ranged Weapon Damage plus ${$804437m1+$SP*0.25+$RAP*0.12} additional Arcane damage for 5 sec plus $/1000;804455s2 sec per Echo Fragment.",
       "trigger_spell": 804438,
       "target": "caster",
       "metric": "aura",
@@ -33158,7 +33111,7 @@
           "caster"
         ]
       ],
-      "observe_source": "Spell.dbc 804438 DurationIndex 28 = 5000 ms + 5000 ms per fragment, 3 fragment(s): 20000 ms. Text '3 sec' = the Q-e-1 text-align divergence. Read with no cast (0), 19750 ms after the cast starts (1) and 20250 ms after it (0): the end lies in (19750, 20250] ms against the stated 20000 ms.",
+      "observe_source": "Spell.dbc 804438 DurationIndex 28 = 5000 ms + 5000 ms per fragment, 3 fragment(s): 20000 ms. The text said '3 sec' (the Q-e-1 divergence), aligned to 5 sec by Q-ch-19 T2. Read with no cast (0), 19750 ms after the cast starts (1) and 20250 ms after it (0): the end lies in (19750, 20250] ms against the stated 20000 ms.",
       "void_on_cast_failure": true
     },
     {
@@ -33167,7 +33120,7 @@
       "kind": "metric_delta",
       "variant": "core_wand_hit",
       "label_suffix": "core_wand_hit",
-      "quote": "Empower your Wand attacks to deal an additional $804437s2% Ranged Weapon Damage plus ${$804437m1+$SP*0.25+$RAP*0.12} additional Arcane damage for 3 sec plus $/1000;804455s2 sec per Echo Fragment.",
+      "quote": "Empower your Wand attacks to deal an additional $804437s2% Ranged Weapon Damage plus ${$804437m1+$SP*0.25+$RAP*0.12} additional Arcane damage for 5 sec plus $/1000;804455s2 sec per Echo Fragment.",
       "trigger_spell": 520707,
       "target": "dummy",
       "measure_actor": "caster",
@@ -34091,7 +34044,7 @@
       "kind": "hit_ratio",
       "variant": "slope_core_sp",
       "label_suffix": "slope_core_sp",
-      "quote": "Empower your Wand attacks to deal an additional $804437s2% Ranged Weapon Damage plus ${$804437m1+$SP*0.25+$RAP*0.12} additional Arcane damage for 3 sec plus $/1000;804455s2 sec per Echo Fragment.",
+      "quote": "Empower your Wand attacks to deal an additional $804437s2% Ranged Weapon Damage plus ${$804437m1+$SP*0.25+$RAP*0.12} additional Arcane damage for 5 sec plus $/1000;804455s2 sec per Echo Fragment.",
       "observe_spell": 804437,
       "cast_power": 1376,
       "learn": [
@@ -34158,7 +34111,7 @@
       "kind": "hit_ratio",
       "variant": "slope_core_rap",
       "label_suffix": "slope_core_rap",
-      "quote": "Empower your Wand attacks to deal an additional $804437s2% Ranged Weapon Damage plus ${$804437m1+$SP*0.25+$RAP*0.12} additional Arcane damage for 3 sec plus $/1000;804455s2 sec per Echo Fragment.",
+      "quote": "Empower your Wand attacks to deal an additional $804437s2% Ranged Weapon Damage plus ${$804437m1+$SP*0.25+$RAP*0.12} additional Arcane damage for 5 sec plus $/1000;804455s2 sec per Echo Fragment.",
       "observe_spell": 804437,
       "cast_power": 1376,
       "learn": [
@@ -34357,16 +34310,15 @@
     },
     {
       "spell": 704197,
-      "name": "Discovery bonus hit 806201: weapon damage plus ${$806201m1+$spa*0.212+$spi*0.25+$RAP*0.1} with the DBC base 63",
+      "name": "Discovery bonus hit 806201: weapon damage plus ${$806201m1+$806201ppl1+$spa*0.212+$spi*0.25+$RAP*0.1} with the DBC base 63",
       "kind": "script_hit",
       "variant": "disc_base",
       "label_suffix": "disc_base",
-      "quote": "your next Wand of Time or Artificer's Wand causes an additional ${$806201m1+$spa*0.212+$spi*0.25+$RAP*0.1} Arcane Damage, scaling with Spirit.",
+      "quote": "your next Wand of Time or Artificer's Wand causes an additional strike for weapon damage plus ${$806201m1+$806201ppl1+$spa*0.212+$spi*0.25+$RAP*0.1} Arcane Damage, scaling with Spirit.",
       "hit_spell": 806201,
       "value_spell": 806201,
       "value_effect": 0,
       "normalized_value": true,
-      "value_overrides": true,
       "unresisted": true,
       "casts": [
         [
@@ -34385,7 +34337,7 @@
         ]
       ],
       "settle_ms": 1600,
-      "observe_source": "806201 (the bonus hit of Discovery 500116 Effect[1] aura 42, cast directly as in slope_discovery) Effect[0] SPELL_EFFECT_NORMALIZED_WEAPON_DMG, DmgClass 1 without SPELL_ATTR2_AUTO_REPEAT: BASE_ATTACK (Spell.cpp:616-621), so the main-hand staff 2535 (84.53 to 119.41, normalized speed 3.3) plus attack power / 14 x 3.3, not the wand. Its points: BasePoints 0 + DieSides 1 + RealPointsPerLevel 1.25 x 50 levels (int 62) = 63 at level 60 (class file effect_overrides 806201, ruling G-44: the server follows the DBC value at the cap level), plus the chronomancer_weapon_power_terms terms 0.212 x Arcane spell power + 0.25 x Spirit + 0.1 x ranged attack power (AscensionChronomancerTime.cpp:678-695), read through the 704197 tooltip formula with the measured stats (value_overrides). School Arcane, spell penetration 823764 on the caster: unresisted. 40 casts; the control arm knows 704197 and casts nothing (0 hits of 806201). On Q-ch-18 B (F42 removes the per-level points) the effect_overrides entry and value_overrides go, and the same entry judges the description's base 1."
+      "observe_source": "806201 (the bonus hit of Discovery 500116 Effect[1] aura 42, cast directly as in slope_discovery) Effect[0] SPELL_EFFECT_NORMALIZED_WEAPON_DMG, DmgClass 1 without SPELL_ATTR2_AUTO_REPEAT: BASE_ATTACK (Spell.cpp:616-621), so the main-hand staff 2535 (84.53 to 119.41, normalized speed 3.3) plus attack power / 14 x 3.3, not the wand. Its points: BasePoints 0 + DieSides 1 + RealPointsPerLevel 1.25 x 50 levels (int 62) = 63 at level 60 (G-44: the server follows the DBC value at the cap level; the description now carries $806201ppl1 as the buff tooltip does, Q-ch-18 A), plus the chronomancer_weapon_power_terms terms 0.212 x Arcane spell power + 0.25 x Spirit + 0.1 x ranged attack power (AscensionChronomancerTime.cpp:678-695), read through the 704197 description formula with the measured stats. School Arcane, spell penetration 823764 on the caster: unresisted. 40 casts; the control arm knows 704197 and casts nothing (0 hits of 806201). Q-ch-18 A (2026-12-09): the description states the per-level points and the weapon damage, so no effect override or value override is needed."
     },
     {
       "spell": 706973,
@@ -34801,7 +34753,7 @@
       "kind": "metric_delta",
       "variant": "ripple_oblivion_tick",
       "label_suffix": "ripple_oblivion_tick",
-      "quote": "Ripple deals periodic damage to enemies within $560388a yds for ${$560387m1+$560387ppl1+$SP*0.385} every $560388t sec.",
+      "quote": "Ripple deals periodic damage to enemies within $560387a yds for ${$560387m1+$560387ppl1+$SP*0.385} every $560388t sec.",
       "target": "dummy",
       "dummy_distance": 8,
       "phase_auras": [
@@ -34862,7 +34814,7 @@
       "kind": "metric_delta",
       "variant": "ripple_oblivion_sp",
       "label_suffix": "ripple_oblivion_sp",
-      "quote": "Ripple deals periodic damage to enemies within $560388a yds for ${$560387m1+$560387ppl1+$SP*0.385} every $560388t sec.",
+      "quote": "Ripple deals periodic damage to enemies within $560387a yds for ${$560387m1+$560387ppl1+$SP*0.385} every $560388t sec.",
       "target": "dummy",
       "dummy_distance": 8,
       "phase_auras": [
@@ -34934,7 +34886,7 @@
       "kind": "metric_delta",
       "variant": "ripple_oblivion_edge",
       "label_suffix": "ripple_oblivion_edge",
-      "quote": "Ripple deals periodic damage to enemies within $560388a yds for ${$560387m1+$560387ppl1+$SP*0.385} every $560388t sec.",
+      "quote": "Ripple deals periodic damage to enemies within $560387a yds for ${$560387m1+$560387ppl1+$SP*0.385} every $560388t sec.",
       "target": "dummy",
       "dummy_distance": 18,
       "phase_auras": [
@@ -34973,7 +34925,7 @@
       "kind": "metric_delta",
       "variant": "ripple_oblivion_out",
       "label_suffix": "ripple_oblivion_out",
-      "quote": "Ripple deals periodic damage to enemies within $560388a yds for ${$560387m1+$560387ppl1+$SP*0.385} every $560388t sec.",
+      "quote": "Ripple deals periodic damage to enemies within $560387a yds for ${$560387m1+$560387ppl1+$SP*0.385} every $560388t sec.",
       "target": "dummy",
       "dummy_distance": 22,
       "phase_auras": [
@@ -35236,7 +35188,7 @@
       "kind": "hit_ratio",
       "variant": "shimmer_heal",
       "label_suffix": "shimmer_heal",
-      "quote": "and healing for $806303d,",
+      "quote": "and $806303s2% increased healing for $806303d,",
       "observe_spell": 504575,
       "cast_power": 1376,
       "learn": [
@@ -35885,7 +35837,7 @@
       "kind": "hit_ratio",
       "variant": "rap_slope",
       "label_suffix": "rap_slope",
-      "quote": "your next Wand of Time or Artificer's Wand causes an additional ${$806201m1+$spa*0.212+$spi*0.25+$RAP*0.1} Arcane Damage, scaling with Spirit.",
+      "quote": "your next Wand of Time or Artificer's Wand causes an additional strike for weapon damage plus ${$806201m1+$806201ppl1+$spa*0.212+$spi*0.25+$RAP*0.1} Arcane Damage, scaling with Spirit.",
       "observe_spell": 806201,
       "cast_power": 1376,
       "learn": [
@@ -36296,7 +36248,7 @@
       "kind": "metric_delta",
       "variant": "dummy_lasts",
       "label_suffix": "dummy_lasts",
-      "quote": "Instantly transform all enemies into a baby, preventing them from acting for $d (8 sec vs players), damage dealt will interrupt this effect.",
+      "quote": "Transform all enemies into a baby, preventing them from acting for $d (8 sec vs players), damage dealt will interrupt this effect.",
       "trigger_spell": 520855,
       "target": "caster",
       "cast_power": 1376,
