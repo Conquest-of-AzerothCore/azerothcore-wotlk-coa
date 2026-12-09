@@ -366,72 +366,72 @@ UPDATE `creature_template` SET `DamageModifier` = 14.394 WHERE `entry` = 262716;
 UPDATE `creature_template` SET `DamageModifier` = 30.948 WHERE `entry` = 362716; -- Chimeric Embryo Mythic auto-hit x3
 UPDATE `creature_template` SET `DamageModifier` = 14.28 WHERE `entry` = 262988; -- Vol?zeen Heroic auto-hit x10
 UPDATE `creature_template` SET `DamageModifier` = 35.68 WHERE `entry` = 362988; -- Vol?zeen Mythic auto-hit x10
-UPDATE `creature_template` SET `DamageModifier` = 20.394 WHERE `entry` = 103872; -- Captain Midwinter Heroic auto-hit x0.9
-UPDATE `creature_template` SET `DamageModifier` = 48.087 WHERE `entry` = 203872; -- Captain Midwinter Mythic auto-hit x0.9
-UPDATE `creature_template` SET `DamageModifier` = 15.561 WHERE `entry` = 100644; -- Rhahk'Zor Heroic auto-hit x0.9
-UPDATE `creature_template` SET `DamageModifier` = 33.48 WHERE `entry` = 200644; -- Rhahk'Zor Mythic auto-hit x0.9
+UPDATE `creature_template` SET `DamageModifier` = 18.683 WHERE `entry` = 103872; -- Captain Midwinter Heroic auto-hit x0.824
+UPDATE `creature_template` SET `DamageModifier` = 44.052 WHERE `entry` = 203872; -- Captain Midwinter Mythic auto-hit x0.824
+UPDATE `creature_template` SET `DamageModifier` = 11.807 WHERE `entry` = 100644; -- Rhahk'Zor Heroic auto-hit x0.683
+UPDATE `creature_template` SET `DamageModifier` = 25.403 WHERE `entry` = 200644; -- Rhahk'Zor Mythic auto-hit x0.683
 UPDATE `creature_template` SET `DamageModifier` = 11.961 WHERE `entry` = 105775; -- Verdan the Everliving Heroic auto-hit x0.9
 UPDATE `creature_template` SET `DamageModifier` = 25.776 WHERE `entry` = 205775; -- Verdan the Everliving Mythic auto-hit x0.9
-UPDATE `creature_template` SET `DamageModifier` = 17.01 WHERE `entry` = 104421; -- Charlga Razorflank Heroic auto-hit x0.9
-UPDATE `creature_template` SET `DamageModifier` = 57.897 WHERE `entry` = 204421; -- Charlga Razorflank Mythic auto-hit x0.9
-UPDATE `creature_template` SET `DamageModifier` = 26.037 WHERE `entry` = 104422; -- Agathelos the Raging Heroic auto-hit x0.9
-UPDATE `creature_template` SET `DamageModifier` = 61.398 WHERE `entry` = 204422; -- Agathelos the Raging Mythic auto-hit x0.9
-UPDATE `creature_template` SET `DamageModifier` = 24.552 WHERE `entry` = 104424; -- Aggem Thorncurse Heroic auto-hit x0.9
-UPDATE `creature_template` SET `DamageModifier` = 57.897 WHERE `entry` = 204424; -- Aggem Thorncurse Mythic auto-hit x0.9
-UPDATE `creature_template` SET `DamageModifier` = 15.804 WHERE `entry` = 104425; -- Blind Hunter Heroic auto-hit x0.9
-UPDATE `creature_template` SET `DamageModifier` = 53.874 WHERE `entry` = 204425; -- Blind Hunter Mythic auto-hit x0.9
-UPDATE `creature_template` SET `DamageModifier` = 17.01 WHERE `entry` = 104428; -- Death Speaker Jargba Heroic auto-hit x0.9
-UPDATE `creature_template` SET `DamageModifier` = 57.897 WHERE `entry` = 204428; -- Death Speaker Jargba Mythic auto-hit x0.9
-UPDATE `creature_template` SET `DamageModifier` = 17.01 WHERE `entry` = 104842; -- Earthcaller Halmgar Heroic auto-hit x0.9
-UPDATE `creature_template` SET `DamageModifier` = 57.897 WHERE `entry` = 204842; -- Earthcaller Halmgar Mythic auto-hit x0.9
-UPDATE `creature_template` SET `DamageModifier` = 17.01 WHERE `entry` = 106168; -- Roogug Heroic auto-hit x0.9
-UPDATE `creature_template` SET `DamageModifier` = 57.897 WHERE `entry` = 206168; -- Roogug Mythic auto-hit x0.9
-UPDATE `creature_template` SET `DamageModifier` = 15.804 WHERE `entry` = 108567; -- Glutton Heroic auto-hit x0.9
-UPDATE `creature_template` SET `DamageModifier` = 34.083 WHERE `entry` = 208567; -- Glutton Mythic auto-hit x0.9
+UPDATE `creature_template` SET `DamageModifier` = 13.979 WHERE `entry` = 104421; -- Charlga Razorflank Heroic auto-hit x0.74
+UPDATE `creature_template` SET `DamageModifier` = 47.58 WHERE `entry` = 204421; -- Charlga Razorflank Mythic auto-hit x0.74
+UPDATE `creature_template` SET `DamageModifier` = 18.988 WHERE `entry` = 104422; -- Agathelos the Raging Heroic auto-hit x0.656
+UPDATE `creature_template` SET `DamageModifier` = 44.776 WHERE `entry` = 204422; -- Agathelos the Raging Mythic auto-hit x0.656
+UPDATE `creature_template` SET `DamageModifier` = 19.31 WHERE `entry` = 104424; -- Aggem Thorncurse Heroic auto-hit x0.708
+UPDATE `creature_template` SET `DamageModifier` = 45.536 WHERE `entry` = 204424; -- Aggem Thorncurse Mythic auto-hit x0.708
+UPDATE `creature_template` SET `DamageModifier` = 12.547 WHERE `entry` = 104425; -- Blind Hunter Heroic auto-hit x0.715
+UPDATE `creature_template` SET `DamageModifier` = 42.772 WHERE `entry` = 204425; -- Blind Hunter Mythic auto-hit x0.715
+UPDATE `creature_template` SET `DamageModifier` = 14.346 WHERE `entry` = 104428; -- Death Speaker Jargba Heroic auto-hit x0.759
+UPDATE `creature_template` SET `DamageModifier` = 48.829 WHERE `entry` = 204428; -- Death Speaker Jargba Mythic auto-hit x0.759
+UPDATE `creature_template` SET `DamageModifier` = 13.112 WHERE `entry` = 104842; -- Earthcaller Halmgar Heroic auto-hit x0.694
+UPDATE `creature_template` SET `DamageModifier` = 44.628 WHERE `entry` = 204842; -- Earthcaller Halmgar Mythic auto-hit x0.694
+UPDATE `creature_template` SET `DamageModifier` = 13.245 WHERE `entry` = 106168; -- Roogug Heroic auto-hit x0.701
+UPDATE `creature_template` SET `DamageModifier` = 45.082 WHERE `entry` = 206168; -- Roogug Mythic auto-hit x0.701
+UPDATE `creature_template` SET `DamageModifier` = 14.552 WHERE `entry` = 108567; -- Glutton Heroic auto-hit x0.829
+UPDATE `creature_template` SET `DamageModifier` = 31.382 WHERE `entry` = 208567; -- Glutton Mythic auto-hit x0.829
 UPDATE `creature_template` SET `DamageModifier` = 16.821 WHERE `entry` = 107272; -- Theka the Martyr Heroic auto-hit x0.9
 UPDATE `creature_template` SET `DamageModifier` = 39.663 WHERE `entry` = 207272; -- Theka the Martyr Mythic auto-hit x0.9
 UPDATE `creature_template` SET `DamageModifier` = 21.699 WHERE `entry` = 107795; -- Hydromancer Velratha Heroic auto-hit x0.9
 UPDATE `creature_template` SET `DamageModifier` = 59.994 WHERE `entry` = 207795; -- Hydromancer Velratha Mythic auto-hit x0.9
-UPDATE `creature_template` SET `DamageModifier` = 12.339 WHERE `entry` = 109196; -- Highlord Omokk Heroic auto-hit x0.9
-UPDATE `creature_template` SET `DamageModifier` = 41.94 WHERE `entry` = 209196; -- Highlord Omokk Mythic auto-hit x0.9
-UPDATE `creature_template` SET `DamageModifier` = 15.57 WHERE `entry` = 109217; -- Wizz'Magg the Magus Heroic auto-hit x0.9
-UPDATE `creature_template` SET `DamageModifier` = 59.175 WHERE `entry` = 209217; -- Wizz'Magg the Magus Mythic auto-hit x0.9
-UPDATE `creature_template` SET `DamageModifier` = 14.706 WHERE `entry` = 109218; -- Razmorg the Decapitator Heroic auto-hit x0.9
-UPDATE `creature_template` SET `DamageModifier` = 49.977 WHERE `entry` = 209218; -- Razmorg the Decapitator Mythic auto-hit x0.9
+UPDATE `creature_template` SET `DamageModifier` = 7.729 WHERE `entry` = 109196; -- Highlord Omokk Heroic auto-hit x0.564
+UPDATE `creature_template` SET `DamageModifier` = 26.27 WHERE `entry` = 209196; -- Highlord Omokk Mythic auto-hit x0.564
+UPDATE `creature_template` SET `DamageModifier` = 11.952 WHERE `entry` = 109217; -- Wizz'Magg the Magus Heroic auto-hit x0.691
+UPDATE `creature_template` SET `DamageModifier` = 45.423 WHERE `entry` = 209217; -- Wizz'Magg the Magus Mythic auto-hit x0.691
+UPDATE `creature_template` SET `DamageModifier` = 12.555 WHERE `entry` = 109218; -- Razmorg the Decapitator Heroic auto-hit x0.768
+UPDATE `creature_template` SET `DamageModifier` = 42.667 WHERE `entry` = 209218; -- Razmorg the Decapitator Mythic auto-hit x0.768
 UPDATE `creature_template` SET `DamageModifier` = 13.887 WHERE `entry` = 109219; -- Chop'gog the Butcher Heroic auto-hit x0.9
 UPDATE `creature_template` SET `DamageModifier` = 47.196 WHERE `entry` = 209219; -- Chop'gog the Butcher Mythic auto-hit x0.9
 UPDATE `creature_template` SET `DamageModifier` = 19.305 WHERE `entry` = 109236; -- Shadow Hunter Vosh'gajin Heroic auto-hit x0.9
 UPDATE `creature_template` SET `DamageModifier` = 73.458 WHERE `entry` = 209236; -- Shadow Hunter Vosh'gajin Mythic auto-hit x0.9
 UPDATE `creature_template` SET `DamageModifier` = 7.398 WHERE `entry` = 109237; -- War Master Voone Heroic auto-hit x0.9
 UPDATE `creature_template` SET `DamageModifier` = 45.801 WHERE `entry` = 209237; -- War Master Voone Mythic auto-hit x0.9
-UPDATE `creature_template` SET `DamageModifier` = 18.783 WHERE `entry` = 109568; -- Overlord Wyrmthalak Heroic auto-hit x0.9
-UPDATE `creature_template` SET `DamageModifier` = 65.52 WHERE `entry` = 209568; -- Overlord Wyrmthalak Mythic auto-hit x0.9
-UPDATE `creature_template` SET `DamageModifier` = 15.165 WHERE `entry` = 109596; -- Bannok Grimaxe Heroic auto-hit x0.9
-UPDATE `creature_template` SET `DamageModifier` = 56.763 WHERE `entry` = 209596; -- Bannok Grimaxe Mythic auto-hit x0.9
+UPDATE `creature_template` SET `DamageModifier` = 12.593 WHERE `entry` = 109568; -- Overlord Wyrmthalak Heroic auto-hit x0.603
+UPDATE `creature_template` SET `DamageModifier` = 43.929 WHERE `entry` = 209568; -- Overlord Wyrmthalak Mythic auto-hit x0.603
+UPDATE `creature_template` SET `DamageModifier` = 11.85 WHERE `entry` = 109596; -- Bannok Grimaxe Heroic auto-hit x0.703
+UPDATE `creature_template` SET `DamageModifier` = 44.356 WHERE `entry` = 209596; -- Bannok Grimaxe Mythic auto-hit x0.703
 UPDATE `creature_template` SET `DamageModifier` = 13.383 WHERE `entry` = 109736; -- Quartermaster Zigris Heroic auto-hit x0.9
 UPDATE `creature_template` SET `DamageModifier` = 45.477 WHERE `entry` = 209736; -- Quartermaster Zigris Mythic auto-hit x0.9
-UPDATE `creature_template` SET `DamageModifier` = 12.222 WHERE `entry` = 110263; -- Xot'hot the Burning Heroic auto-hit x0.9
-UPDATE `creature_template` SET `DamageModifier` = 42.849 WHERE `entry` = 210263; -- Xot'hot the Burning Mythic auto-hit x0.9
+UPDATE `creature_template` SET `DamageModifier` = 10.895 WHERE `entry` = 110263; -- Xot'hot the Burning Heroic auto-hit x0.802
+UPDATE `creature_template` SET `DamageModifier` = 38.198 WHERE `entry` = 210263; -- Xot'hot the Burning Mythic auto-hit x0.802
 UPDATE `creature_template` SET `DamageModifier` = 12.727 WHERE `entry` = 110363; -- General Drakkisath Heroic auto-hit x0.792
 UPDATE `creature_template` SET `DamageModifier` = 48.455 WHERE `entry` = 210363; -- General Drakkisath Mythic auto-hit x0.792
-UPDATE `creature_template` SET `DamageModifier` = 16.722 WHERE `entry` = 110376; -- Crystal Fang Heroic auto-hit x0.9
-UPDATE `creature_template` SET `DamageModifier` = 63.612 WHERE `entry` = 210376; -- Crystal Fang Mythic auto-hit x0.9
-UPDATE `creature_template` SET `DamageModifier` = 13.203 WHERE `entry` = 110429; -- Warchief Rend Blackhand Heroic auto-hit x0.9
-UPDATE `creature_template` SET `DamageModifier` = 50.301 WHERE `entry` = 210429; -- Warchief Rend Blackhand Mythic auto-hit x0.9
-UPDATE `creature_template` SET `DamageModifier` = 14.463 WHERE `entry` = 110430; -- The Beast Heroic auto-hit x0.9
-UPDATE `creature_template` SET `DamageModifier` = 55.062 WHERE `entry` = 210430; -- The Beast Mythic auto-hit x0.9
-UPDATE `creature_template` SET `DamageModifier` = 14.463 WHERE `entry` = 110509; -- Jed Runewatcher Heroic auto-hit x0.9
-UPDATE `creature_template` SET `DamageModifier` = 55.062 WHERE `entry` = 210509; -- Jed Runewatcher Mythic auto-hit x0.9
-UPDATE `creature_template` SET `DamageModifier` = 17.55 WHERE `entry` = 110596; -- Mother Smolderweb Heroic auto-hit x0.9
-UPDATE `creature_template` SET `DamageModifier` = 64.314 WHERE `entry` = 210596; -- Mother Smolderweb Mythic auto-hit x0.9
-UPDATE `creature_template` SET `DamageModifier` = 14.463 WHERE `entry` = 110899; -- Goraluk Anvilcrack Heroic auto-hit x0.9
-UPDATE `creature_template` SET `DamageModifier` = 55.062 WHERE `entry` = 210899; -- Goraluk Anvilcrack Mythic auto-hit x0.9
+UPDATE `creature_template` SET `DamageModifier` = 15.027 WHERE `entry` = 110376; -- Crystal Fang Heroic auto-hit x0.809
+UPDATE `creature_template` SET `DamageModifier` = 57.164 WHERE `entry` = 210376; -- Crystal Fang Mythic auto-hit x0.809
+UPDATE `creature_template` SET `DamageModifier` = 9.586 WHERE `entry` = 110429; -- Warchief Rend Blackhand Heroic auto-hit x0.653
+UPDATE `creature_template` SET `DamageModifier` = 36.521 WHERE `entry` = 210429; -- Warchief Rend Blackhand Mythic auto-hit x0.653
+UPDATE `creature_template` SET `DamageModifier` = 11.762 WHERE `entry` = 110430; -- The Beast Heroic auto-hit x0.732
+UPDATE `creature_template` SET `DamageModifier` = 44.779 WHERE `entry` = 210430; -- The Beast Mythic auto-hit x0.732
+UPDATE `creature_template` SET `DamageModifier` = 11.152 WHERE `entry` = 110509; -- Jed Runewatcher Heroic auto-hit x0.694
+UPDATE `creature_template` SET `DamageModifier` = 42.455 WHERE `entry` = 210509; -- Jed Runewatcher Mythic auto-hit x0.694
+UPDATE `creature_template` SET `DamageModifier` = 15.139 WHERE `entry` = 110596; -- Mother Smolderweb Heroic auto-hit x0.776
+UPDATE `creature_template` SET `DamageModifier` = 55.478 WHERE `entry` = 210596; -- Mother Smolderweb Mythic auto-hit x0.776
+UPDATE `creature_template` SET `DamageModifier` = 11.485 WHERE `entry` = 110899; -- Goraluk Anvilcrack Heroic auto-hit x0.715
+UPDATE `creature_template` SET `DamageModifier` = 43.723 WHERE `entry` = 210899; -- Goraluk Anvilcrack Mythic auto-hit x0.715
 UPDATE `creature_template` SET `DamageModifier` = 20.736 WHERE `entry` = 110436; -- Baroness Anastari Heroic auto-hit x0.9
 UPDATE `creature_template` SET `DamageModifier` = 48.888 WHERE `entry` = 210436; -- Baroness Anastari Mythic auto-hit x0.9
 UPDATE `creature_template` SET `DamageModifier` = 20.646 WHERE `entry` = 110437; -- Nerub'enkan Heroic auto-hit x0.9
 UPDATE `creature_template` SET `DamageModifier` = 42.894 WHERE `entry` = 210437; -- Nerub'enkan Mythic auto-hit x0.9
-UPDATE `creature_template` SET `DamageModifier` = 22.833 WHERE `entry` = 111501; -- King Gordok Heroic auto-hit x0.9
-UPDATE `creature_template` SET `DamageModifier` = 47.961 WHERE `entry` = 211501; -- King Gordok Mythic auto-hit x0.9
+UPDATE `creature_template` SET `DamageModifier` = 19.759 WHERE `entry` = 111501; -- King Gordok Heroic auto-hit x0.779
+UPDATE `creature_template` SET `DamageModifier` = 41.504 WHERE `entry` = 211501; -- King Gordok Mythic auto-hit x0.779
 UPDATE `creature_template` SET `DamageModifier` = 22.518 WHERE `entry` = 114321; -- Guard Fengus Heroic auto-hit x0.9
 UPDATE `creature_template` SET `DamageModifier` = 47.304 WHERE `entry` = 214321; -- Guard Fengus Mythic auto-hit x0.9
 UPDATE `creature_template` SET `DamageModifier` = 22.482 WHERE `entry` = 114322; -- Stomper Kreeg Heroic auto-hit x0.9
