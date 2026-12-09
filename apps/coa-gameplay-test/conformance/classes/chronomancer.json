@@ -897,7 +897,7 @@
     },
     {
       "spell": 524853,
-      "name": "Arc Collision strikes the enemy and at most 2 of 7 nearby enemies",
+      "name": "Arc Collision strikes the enemy and 2 of 7 nearby enemies",
       "kind": "fixed_count",
       "variant": "arc_targets",
       "label_suffix": "arc_targets",
@@ -922,8 +922,8 @@
         ]
       ],
       "count_primary": false,
-      "radius_reason": "Arc Collision 524853 MaxAffectedTargets 2 ($i = 2), EffectRadiusIndex 13 = 10 yd (SpellRadius 13); Effect[0] TargetA TARGET_UNIT_TARGET_ENEMY, TargetB TARGET_UNIT_DEST_AREA_ENEMY. The engine strikes the primary by TargetA and keeps 2 of the area list at random (Spell::SelectImplicitAreaTargets, RandomResize), and that list holds the primary too, so a cast strikes 1 extra whenever the random cap keeps the primary: 2/(n+1) of the casts with n extras in the radius. Seven extra dummies stand inside 8 yd of the primary and one beyond it, so a cast strikes 2 extras with probability 3/4; six casts judged on the widest alert only if all six keep the primary: (1/4)^6, about 0.024% per run. One Echo Fragment satisfies CasterAuraSpell 804455.",
-      "observe_source": "Spell.dbc 524853 MaxAffectedTargets = 2 ($i): the periodic damage events of 524853 (first tick 2000 ms after the cast, read 3000 ms after it) are counted on every dummy for each cast; the primary plus up to 2 nearby enemies are struck (extras counted without the primary), offered seven candidates inside the radius, five beyond the cap, and one dummy outside it. Six casts, each read after its 6000 ms aura ended (settle 7000 ms) so no earlier cast overlaps it, are judged on the widest one: the widest of the six strikes exactly 2 extras and none strikes 3, so the entry reads the cap and that it is reached, not a count per cast. The area list holds the primary, so the engine draw (Spell::SelectImplicitAreaTargets, RandomResize) strikes 2 extras in 3 casts of 4 and 1 otherwise (c2 lane AT: 43 and 17 of 60 casts), and the entry alerts only if all six casts strike 1 (2.4e-4 per run); hit rating 10000 and spell penetration 823764 leave no miss or resist. Live (log of 2026-08-11): three casts of 524853, each with the aura on the primary and one other unit, two units each."
+      "radius_reason": "Arc Collision 524853 MaxAffectedTargets 2 ($i = 2), EffectRadiusIndex 13 = 10 yd (SpellRadius 13); Effect[0] TargetA TARGET_UNIT_TARGET_ENEMY, TargetB TARGET_UNIT_DEST_AREA_ENEMY. The engine strikes the primary by TargetA and keeps 2 of the area list at random (Spell::SelectImplicitAreaTargets, RandomResize); the class script spell_ascension_arc_collision_extra_targets removes the primary from that list before the cap (owner card Q-ch-21 = B, class ADR 0047), so every cast strikes 2 extras when 2 or more stand in the radius. Seven extra dummies stand inside 8 yd of the primary and one beyond it. One Echo Fragment satisfies CasterAuraSpell 804455.",
+      "observe_source": "Spell.dbc 524853 MaxAffectedTargets = 2 ($i): the periodic damage events of 524853 are counted on every dummy for each cast; the primary plus 2 nearby enemies are struck (extras counted without the primary), offered seven candidates inside the radius, five beyond the cap, and one dummy outside it. Six casts, each read after its 6000 ms aura ended (settle 7000 ms) so no earlier cast overlaps it, are judged on the widest one: the widest strikes exactly 2 extras and none strikes 3. Owner card Q-ch-21 = B (class ADR 0047): the class script removes the primary from the area list before the cap, so every cast strikes 2 extras; the count of each cast is read by the regressions chronomancer-arc-collision-extra-targets-seven-enemies (10 casts, target + 2 of 7 each) and -two-enemies (control, 10 casts, target + both). Hit rating 10000 and spell penetration 823764 leave no miss or resist. Live (log of 2026-08-11): three casts of 524853, each with the aura on the primary and one other unit, two units each; the owner ruled the fixed count over that draw."
     },
     {
       "spell": 524853,
@@ -35821,7 +35821,7 @@
       "wait_ms": 500,
       "expire_ms": 31000,
       "tolerance": 0,
-      "observe_source": "Tooltip: Chromatic Shard is the one spell left. Chromatic Shard 567544 cast at the dummy with 807571 set (after_auras): cast_failure 0 in both phases. Code reading (not run): Spell.cpp:5855 refuses every non-triggered player cast under PLAYER_ALLOW_ONLY_ABILITY without a class-mask check, so 105 is predicted: a suspected defect and an expected alert (flag M-5, engine line)."
+      "observe_source": "Tooltip: Chromatic Shard is the one spell left (owner card Q-ch-20 = A, C-165). Chromatic Shard 567544 cast at the dummy with 807571 set (after_auras): cast_failure 0 in both phases. Class ADR 0046: 807571 Effect[2] aura 263 is a dummy aura in the class contract, so the player flag behind Spell.cpp:5855 is never set; chronomancer_time_loop_lock refuses with 105 every hand cast the mask (0, 4096, 0) does not name, and the nine Chromatic Shard ranks carry that bit. Before the fix the engine line refused it with 105 (V1's alert). Deterministic."
     },
     {
       "spell": 807569,
@@ -35861,7 +35861,7 @@
       "wait_ms": 500,
       "expire_ms": 500,
       "tolerance": 0,
-      "observe_source": "807571 Effect[2] aura 263 ALLOW_ONLY_ABILITY. Unmake 574345 cast at the dummy: 0 (cast) without the loop, refused with it (after_auras 807571). The tooltip asks for any refusal (after_at_least 1); the engine's result for aura 263 is SPELL_FAILED_SPELL_IN_PROGRESS 105 (Spell.cpp:5855). Deterministic."
+      "observe_source": "807571 Effect[2] (aura 263 ALLOW_ONLY_ABILITY in the DBC, a dummy aura in the class contract, ADR 0046). Unmake 574345 cast at the dummy: 0 (cast) without the loop, refused with it (after_auras 807571). The tooltip asks for any refusal (after_at_least 1); chronomancer_time_loop_lock refuses every hand cast outside the mask (0, 4096, 0) with SPELL_FAILED_SPELL_IN_PROGRESS 105, the code of the stock line Spell.cpp:5855. Deterministic."
     },
     {
       "spell": 807569,

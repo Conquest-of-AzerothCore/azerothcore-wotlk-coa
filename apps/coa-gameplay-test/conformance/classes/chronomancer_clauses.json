@@ -928,7 +928,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "i16 pair (lane AT wording, lot V1g and row 14 stamps on merged head)"
+    "source_prove": "lane K2 pair k2-arc (F45, card Q-ch-21 = B, class ADR 0047)"
   },
   {
     "spell": 524853,
@@ -5443,9 +5443,13 @@
       "807569 behaviour_metric_delta loop_inactive",
       "807569 behaviour_metric_delta loop_rate",
       "807569 spell_duration 807571 #1",
-      "807569 behaviour_metric_delta loop_shard_allowed"
+      "807569 behaviour_metric_delta loop_shard_allowed",
+      "807569 behaviour_metric_delta loop_blocks_unmake"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "lane K2 pair k2-loop (F44, card Q-ch-20 = A, class ADR 0046)"
   },
   {
     "spell": 807569,
