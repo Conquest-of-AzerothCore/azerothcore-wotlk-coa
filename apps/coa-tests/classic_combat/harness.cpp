@@ -93,6 +93,7 @@ constexpr int SPELL_ATTR7_NO_ATTACK_MISS = 2;
 constexpr int SPELL_ATTR4_NO_CAST_LOG = 4;
 constexpr int SPELL_ATTR0_CU_SCHOOLMASK_NORMAL_WITH_MAGIC = 8;
 constexpr int SPELL_ATTR3_ALWAYS_HIT = 16;
+constexpr int SPELL_ATTR5_NO_PARTIAL_RESISTS = 32;
 constexpr uint32 UNIT_STATE_STUNNED = 2;
 constexpr uint8 MAX_SPELL_EFFECTS = 3;
 constexpr uint32 MAX_SPELL_SCHOOL = 7;
@@ -960,6 +961,8 @@ void CheckLinearMonsterDamage()
     Check(hit(SPELL_SCHOOL_MASK_NORMAL).damage == 1000, "pure physical damage bypasses magic resistance");
     spell.attributes = SPELL_ATTR4_NO_CAST_LOG;
     Check(hit(SPELL_SCHOOL_MASK_FIRE).damage == 1000, "native no-resistance flag remains effective");
+    spell.attributes = SPELL_ATTR5_NO_PARTIAL_RESISTS;
+    Check(hit(SPELL_SCHOOL_MASK_FIRE).damage == 1000, "no-partial-resists flag skips partial resistance");
     spell.attributes = 0;
     spell.AscensionIgnoreAbsorbAndResistance = true;
     Check(hit(SPELL_SCHOOL_MASK_FIRE).damage == 1000, "explicit Ascension resistance bypass is preserved");
