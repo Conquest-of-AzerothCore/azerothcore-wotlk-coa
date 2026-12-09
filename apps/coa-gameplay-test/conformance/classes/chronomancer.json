@@ -12351,6 +12351,131 @@
       "observe_source": "The same Divine Shield on the dummy stops Unmake 574345 (a Chromatic Damage over time spell): no periodic hit in either phase, so the one Chromatic Shard hit above comes from the shard piercing the immunity."
     },
     {
+      "spell": 567544,
+      "name": "Chromatic Shard: no hit is partly resisted without spell penetration (12 casts at the level-60 dummy)",
+      "kind": "metric_delta",
+      "variant": "shard_unresisted",
+      "label_suffix": "shard_unresisted",
+      "quote": "Fling a shard of chaos at an enemy, dealing ${$m1+0+$SP*2} Chromatic Damage, piercing immunities and resistances.",
+      "trigger_spell": 567544,
+      "learn": [
+        801292,
+        567544
+      ],
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 1376,
+      "setup_casts": [
+        567544,
+        567544,
+        567544,
+        567544,
+        567544,
+        567544,
+        567544,
+        567544,
+        567544,
+        567544,
+        567544
+      ],
+      "setup_wait_ms": 3700,
+      "refill_power_after_setup_casts": {
+        "power": 0
+      },
+      "trigger_reset_after_setup": true,
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 567544,
+        "target": "dummy"
+      },
+      "ratio_to_metric": {
+        "metric": "spell_damage_with_resist_total",
+        "fields": {
+          "spell": 567544,
+          "target": "dummy"
+        },
+        "increments": true,
+        "zero_base_before": true
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 4500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Text of the nine ranks: 'piercing immunities and resistances'. Spell.dbc 567544 AttributesEx5 0x00800000 (SPELL_ATTR5_NO_PARTIAL_RESISTS, read nowhere in the engine), SchoolMask 124; the class contract sets SPELL_ATTR4_NO_CAST_LOG on the nine ranks (class ADR 0040), which Unit::CalcAbsorbResist reads to skip the partial resist roll. No spell penetration 823764 here: the level-60 dummy (entry 36) resists the caster's magic schools at 12 % on average (CoA.MonsterResistance, linear, lowest of the five schools of mask 124 = 60; lane WP and decisions C-129: spell_resist_chance 12.0), and the discrete roll of Unit::CalcAbsorbResist at 0.12 leaves a hit unresisted with probability 0.2 (steps 0..3: 0.20, 0.45, 0.30, 0.05). Twelve real casts at the dummy in the after phase only (eleven setup casts 3700 ms apart, over the 3500 ms cast, power set back to 1376 after each, then the trigger cast); none before. Read: landed damage over landed plus resisted damage of the 567544 hits on the dummy (spell_damage_total over spell_damage_with_resist_total, increments): exactly 1, no resisted amount; 0 before (no hit). A server that partly resists the spell passes with probability at most 0.232^12 = 2.4e-8 (a cast lands unresisted or misses with at most 0.04 + 0.96 x 0.2; no landed hit leaves the reading missing). Expectation from the text and the DBC flag, mentor M-7-1."
+    },
+    {
+      "spell": 567544,
+      "name": "Control: Shatter Echo hits are partly resisted without spell penetration (12 casts at the level-60 dummy)",
+      "kind": "metric_delta",
+      "variant": "shard_resist_control",
+      "label_suffix": "shard_resist_control",
+      "quote": "Fling a shard of chaos at an enemy, dealing ${$m1+0+$SP*2} Chromatic Damage, piercing immunities and resistances.",
+      "trigger_spell": 572417,
+      "learn": [
+        801292,
+        567544
+      ],
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 1376,
+      "setup_casts": [
+        572417,
+        572417,
+        572417,
+        572417,
+        572417,
+        572417,
+        572417,
+        572417,
+        572417,
+        572417,
+        572417
+      ],
+      "setup_wait_ms": 3000,
+      "refill_power_after_setup_casts": {
+        "power": 0
+      },
+      "trigger_reset_after_setup": true,
+      "after_setup_auras": {
+        "index": 10,
+        "auras": [
+          [
+            804455,
+            1,
+            "caster",
+            "caster"
+          ]
+        ]
+      },
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 572417,
+        "target": "dummy"
+      },
+      "ratio_to_metric": {
+        "metric": "spell_damage_with_resist_total",
+        "fields": {
+          "spell": 572417,
+          "target": "dummy"
+        },
+        "increments": true,
+        "zero_base_before": true
+      },
+      "before_expected": 0,
+      "expected": 0.88,
+      "tolerance": 0,
+      "after_at_least": 0.7,
+      "after_at_most": 0.999,
+      "wait_ms": 2500,
+      "expire_ms": 500,
+      "void_on_cast_failure": true,
+      "observe_source": "Control of the fixture for shard_unresisted: Shatter Echo 572417 (Chronomancer, Arcane, AttributesEx4 0, AttributesEx5 0, no resist bypass in the class contract) at the same level-60 dummy without spell penetration 823764, twelve real casts in the after phase (eleven setup casts 3000 ms apart, power set back to 1376 after each, then the trigger), none before; Shatter Echo needs Echo Fragment 804455 on the caster (CasterAuraSpell), set before every setup cast and once more after the last one for the trigger (a first pair refused the trigger with SPELL_FAILED_NO_POWER 85 without it). Read as shard_unresisted: landed over landed plus resisted damage of the 572417 hits on the dummy. At a 12 % average resist (Unit::CalcAbsorbResist, steps 0..3 with 0.20, 0.45, 0.30, 0.05; steps 4..10 have probability 0) each landed hit keeps at least 70 %, so the share lies in [0.7, 1); expected 0.88 is the mean, the bounds are judged. One resisted hit h removes at least floor(h / 10) (hits near 400 per cast, lane F43 pd_se 398.5, at most about 900 when critical), so any resisted amount brings the share to 0.996 or below over twelve hits: at most 0.999. The control fails on a conformant fixture with probability at most 0.28^12 = 2.3e-7 (a cast lands unresisted or misses with at most 0.1 + 0.9 x 0.2). Live control: Shatter Echo 269 of 1,327 hits partly resisted (mentor M-7-1)."
+    },
+    {
       "spell": 704489,
       "name": "Erasion: Anomaly Spike damage +20 % (159 -> 191)",
       "kind": "metric_delta",
