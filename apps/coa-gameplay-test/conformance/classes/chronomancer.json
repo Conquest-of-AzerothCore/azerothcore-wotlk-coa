@@ -31648,7 +31648,7 @@
     },
     {
       "spell": 560382,
-      "name": "Ripple (Renewal): an ally at 42 yd is not healed",
+      "name": "Ripple (Renewal): an ally at 46 yd, beyond 40 yd plus the engine leeway and combat reach, is not healed",
       "kind": "metric_delta",
       "variant": "ripple_renewal_out",
       "label_suffix": "ripple_renewal_out",
@@ -31677,7 +31677,7 @@
             "before_expected": 0,
             "expected": 0,
             "tolerance": 0,
-            "source": "ally at 42 yd, radius 40 yd"
+            "source": "ally at 46 yd; heal radius 40 yd + engine leeway 2.66 yd + the ally's combat reach 1.5 yd = 44.16 yd (fix-notes/ripple-renewal-radius.md)"
           },
           {
             "actors": [
@@ -31687,15 +31687,15 @@
             "fields": {
               "target": "caster"
             },
-            "before_expected": 42,
-            "expected": 42,
+            "before_expected": 46,
+            "expected": 46,
             "tolerance": 0.25,
-            "source": "ally_offsets moves the ally 42 yd along x from the shared spawn, dz 0; the caster stays (the distance premise of the entry, ADR 1196)"
+            "source": "ally_offsets moves the ally 46 yd along x from the shared spawn, dz 0; the caster stays (the distance premise of the entry, ADR 1196)"
           }
         ]
       },
       "ally_offsets": {
-        "ally": 42
+        "ally": 46
       },
       "metric": "spell_heal_count",
       "fields": {
@@ -31710,7 +31710,7 @@
       "cast_power": 1376,
       "expire_ms": 7000,
       "tolerance": 0,
-      "observe_source": "560385 RadiusIndex 23 = 40 yd ($560385a). A grouped ally at 42 yd (ally_offsets): 0 heals of 560385 in 2300 ms (4 on the caster, renewal_ticks).",
+      "observe_source": "560385 RadiusIndex 23 = 40 yd ($560385a); TargetA 56 (TARGET_UNIT_CASTER_AREA_RAID) gains the engine leeway 2.66 yd (Spell.cpp:1406-1413) and the ally's combat reach 1.5 yd (IsWithinDist3d), so the reach is 44.16 yd (measured edge between 44.1 and 44.3 yd, lot V1c diag2/diag3). A grouped ally at 46 yd (ally_offsets), 1.84 yd beyond that reach: 0 heals of 560385 in 2300 ms (4 on the caster, renewal_ticks). Author change (lot V1e): the arm was at 42 yd, inside the reach.",
       "void_on_cast_failure": true
     },
     {
@@ -31848,13 +31848,13 @@
     },
     {
       "spell": 560386,
-      "name": "Ripple (Oblivion): dummy at 38 yd",
+      "name": "Ripple (Oblivion): a dummy at 18 yd, inside the 20 yd radius of 560387, takes every tick",
       "kind": "metric_delta",
       "variant": "ripple_oblivion_edge",
       "label_suffix": "ripple_oblivion_edge",
       "quote": "Ripple deals periodic damage to enemies within $560388a yds for ${$560387m1+$560387ppl1+$SP*0.385} every $560388t sec.",
       "target": "dummy",
-      "dummy_distance": 38,
+      "dummy_distance": 18,
       "phase_auras": [
         [
           806293,
@@ -31882,18 +31882,18 @@
       "cast_power": 1376,
       "expire_ms": 7000,
       "tolerance": 0,
-      "observe_source": "oblivion_ticks fixture with the dummy at 38 yd: the tooltip's $560388a reads 560388 RadiusIndex 23 = 40 yd, so a dummy at 38 yd is hit 4 times; 560387 itself has RadiusIndex 9 = 20 yd, so the data predicts 0: an expected alert (text lane).",
+      "observe_source": "Spell.dbc 560387 Effect[0] SCHOOL_DAMAGE, TargetA 22 (source: the caster) / TargetB 16 (TARGET_UNIT_SRC_AREA_ENEMY), EffectRadiusIndex 9 = 20 yd (SpellRadius 9); the tick is triggered every 500 ms by Rippling Oblivion 560388 (aura 23 on the caster, EffectAmplitude 500). Reach of the selection: 20 yd + the dummy's combat reach 1.275 yd (Spell.cpp:9507-9517, creature_model_info of display 367) = 21.275 yd; the engine leeway of 2.66 yd that Spell.cpp:1406-1413 adds for TARGET_UNIT_SRC_AREA_ENEMY does not show: lot V1e diagnostic probes (e1d, e1e, two runs each) read 4 ticks at 19.5, 20.5 and 21.0 yd and 0 ticks at 21.5, 22, 23.5 and 24.5 yd. oblivion_ticks fixture (Aeon of Oblivion 806293 on the caster, spell penetration 823764, Ripple 806296 cast, Eternity Warper 806301 learned between the phases) with the dummy at 18 yd, 3.3 yd inside that reach: before 0, after 4 ticks in 2300 ms (500, 1000, 1500, 2000 ms), as oblivion_ticks reads at 8 yd. The tooltip's $560388a reads 560388 EffectRadiusIndex 23 = 40 yd, the radius field of the self aura that only carries the period; the text is item T18 (20 yd, basis G-44). Deterministic.",
       "void_on_cast_failure": true
     },
     {
       "spell": 560386,
-      "name": "Ripple (Oblivion): dummy at 42 yd",
+      "name": "Ripple (Oblivion): a dummy at 22 yd, outside the 20 yd radius of 560387, takes no tick",
       "kind": "metric_delta",
       "variant": "ripple_oblivion_out",
       "label_suffix": "ripple_oblivion_out",
       "quote": "Ripple deals periodic damage to enemies within $560388a yds for ${$560387m1+$560387ppl1+$SP*0.385} every $560388t sec.",
       "target": "dummy",
-      "dummy_distance": 42,
+      "dummy_distance": 22,
       "phase_auras": [
         [
           806293,
@@ -31921,7 +31921,7 @@
       "cast_power": 1376,
       "expire_ms": 7000,
       "tolerance": 0,
-      "observe_source": "oblivion_ticks fixture with the dummy at 42 yd: outside 40 yd (tooltip) and 20 yd (560387): no tick.",
+      "observe_source": "Pair of ripple_oblivion_edge: the same fixture with the dummy at 22 yd. Reach of the selection: 20 yd + the dummy's combat reach 1.275 yd (Spell.cpp:9507-9517, creature_model_info of display 367) = 21.275 yd; the engine leeway of 2.66 yd that Spell.cpp:1406-1413 adds for TARGET_UNIT_SRC_AREA_ENEMY does not show: lot V1e diagnostic probes (e1d, e1e, two runs each) read 4 ticks at 19.5, 20.5 and 21.0 yd and 0 ticks at 21.5, 22, 23.5 and 24.5 yd; 22 yd is 0.725 yd beyond the reach, so no tick in either phase. PL-G2 kept as written (lot V1e checked the leeway: it does not apply to 560387). With edge (18 yd: 4) it brackets the reach; the tooltip's 40 yd ($560388a, text item T18) would hit at 22 yd.",
       "void_on_cast_failure": true
     },
     {
@@ -32306,6 +32306,12 @@
           1,
           "caster",
           "caster"
+        ],
+        [
+          33143,
+          1,
+          "caster",
+          "caster"
         ]
       ],
       "after_auras": [
@@ -32317,7 +32323,7 @@
         ]
       ],
       "void_on_cast_failure": true,
-      "observe_source": "525050 Effect[1] aura 79 MOD_DAMAGE_PERCENT_DONE MiscValue 126 (schools 1 to 6), BasePoints -11 + 1 = -10 % ($525050s2), Spell.dbc. The harness reads spell_damage_done (the done-modifier probe of Unit::SpellDamageBonusDone, base 1000) on a player, so the debuff is read on the caster as a carrier: set_aura 525050 on the caster in the after phase only, the probe of Chromatic Shard 801292 at the dummy reads 1000 without and 900 with (the aura carries the same MOD_DAMAGE_PERCENT_DONE effect on an enemy). Author change (prove b3): the planner's version had the dummy cast 41394 at the caster and read spell_damage_total on the caster, which counts only the caster's own casts (0 before and 0 after); a creature cannot be a measure_actor of a damage read ('metric needs a player'). That the debuff reaches the enemy at the Clasp end is eot_debuff and clasp_debuff_lasts."
+      "observe_source": "525050 Effect[1] aura 79 MOD_DAMAGE_PERCENT_DONE MiscValue 126 (schools 1 to 6), BasePoints -11 + 1 = -10 % ($525050s2), Spell.dbc. The harness reads spell_damage_done (the done-modifier probe of Unit::SpellDamageBonusDone, base 1000) on a player, so the debuff is read on the caster as a carrier: set_aura 525050 on the caster in the after phase only, the probe of Chromatic Shard 801292 at the dummy reads 1000 without and 900 with (the aura carries the same MOD_DAMAGE_PERCENT_DONE effect on an enemy). Author change (prove b3): the planner's version had the dummy cast 41394 at the caster and read spell_damage_total on the caster, which counts only the caster's own casts (0 before and 0 after); a creature cannot be a measure_actor of a damage read ('metric needs a player'). That the debuff reaches the enemy at the Clasp end is eot_debuff and clasp_debuff_lasts. Lot V1e (PL-G2, M-5-8): Blessed Resilience 33143 (aura 197 MOD_ATTACKER_SPELL_AND_WEAPON_CRIT_CHANCE, BasePoints -1000, 6000 ms) on the caster in both phases, so that no strike of the dummy (a creature crits spells at 5 %, Unit.cpp:618) can crit; this variant reads the done-modifier probe, which has no crit roll, so the aura is inert here. PL-G2's strike variant (the dummy casts 41394, spell_damage_total on the caster) reads 0 before and 0 after (lot V1c b3), so it is not used."
     },
     {
       "spell": 803897,
@@ -32346,7 +32352,8 @@
       ],
       "caster_health_pct": 100,
       "caster_max_health": 100000,
-      "observe_source": "803897 Effect[0] BasePoints -91 + 1 = -90 % ($s1) through the stasis 802228. 41394 (1100 Holy, fixed: BasePoints 1099, DieSides 1, DmgClass magic, instant) strikes the caster once per trial (Holy: inside every school mask, no resistance); the treatment casts Time Out! at itself before every strike (the cast step resets its 180000 ms cooldown), the control not. Non-critical strikes: 110 against 1100, ratio 0.10; fixed damage, no spread: residual failure 0. The break after the strike does not touch the measured hit."
+      "observe_source": "803897 Effect[0] BasePoints -91 + 1 = -90 % ($s1) through the stasis 802228. 41394 (1100 Holy, fixed: BasePoints 1099, DieSides 1, DmgClass magic, instant) strikes the caster once per trial (Holy: inside every school mask, no resistance); the treatment casts Time Out! at itself before every strike (the cast step resets its 180000 ms cooldown), the control not. Non-critical strikes: 110 against 1100, ratio 0.10; fixed damage, no spread: residual failure 0. The break after the strike does not touch the measured hit. settle_ms 4600 (PL-G2): Time Out!'s stasis 802228 is aura 12 MOD_STUN for 6000 ms and Time Out! 803897 has no SPELL_ATTR5_ALLOW_WHILE_STUNNED (AttributesEx5 0), so a recast while an unbroken stasis is up is refused and the next strike can land after the 6000 ms end, unreduced (an unbroken aura after one strike: 30 %); with 1600 + 300 + 4600 = 6500 ms per trial every treatment cast comes after the previous stasis ended.",
+      "settle_ms": 4600
     },
     {
       "spell": 804444,
@@ -32539,8 +32546,8 @@
       ],
       "caster_health_pct": 100,
       "caster_max_health": 100000,
-      "observe_source": "804462 Effect[2] -75 % of Time Out!'s -90 % ($s3): -22.5 %, an integer aura amount of -22 (truncated), so 0.775 by the text and 0.78 by the integer amount (the readback 804462 taken measured 780 for an expected 775); both lie inside the 2-point band around 0.775. Both arms learn 804462; the treatment casts Time Out! before every strike. Fixed strike: residual failure 0. Without 804462 working (0.10) or without Time Out (1.00) the ratio misses by far. Author change (prove b4): with 804462 learned the Time Out! aura no longer breaks on damage, so the next trial's cast (1600 + 300 + 500 ms after the last) was refused while the first aura (6000 ms, DurationIndex 32) still ran: strikes read 857, 857, 1100, 857 (the third fell outside the aura). settle_ms 6000 lets the aura run out between trials.",
-      "settle_ms": 6000
+      "observe_source": "804462 Effect[2] -75 % of Time Out!'s -90 % ($s3): -22.5 %, an integer aura amount of -22 (truncated), so 0.775 by the text and 0.78 by the integer amount (the readback 804462 taken measured 780 for an expected 775); both lie inside the 2-point band around 0.775. Both arms learn 804462; the treatment casts Time Out! before every strike. Fixed strike: residual failure 0. Without 804462 working (0.10) or without Time Out (1.00) the ratio misses by far. settle_ms 4600 (PL-G2): with 804462 Time Out! no longer breaks, so its stasis 802228 (aura 12 MOD_STUN, 6000 ms) stays up for 6000 ms and Time Out! 803897 (AttributesEx5 0) cannot be recast under it; at the default 800 ms per strike the recasts at 2400 and 4800 ms are refused and the third strike (6400 ms) lands after the stasis ended, unreduced. 1600 + 300 + 4600 = 6500 ms per trial puts every recast after the previous stasis.",
+      "settle_ms": 4600
     },
     {
       "spell": 804452,
