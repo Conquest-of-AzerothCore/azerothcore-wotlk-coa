@@ -908,7 +908,8 @@
       "metric": "spell_damage_count",
       "cast_spell": 524853,
       "target_rank": 524853,
-      "repeats": 3,
+      "repeats": 6,
+      "headroom": 5,
       "settle_ms": 7000,
       "auras": [
         [
@@ -921,8 +922,8 @@
         ]
       ],
       "count_primary": false,
-      "radius_reason": "Arc Collision 524853 MaxAffectedTargets 2 ($i = 2), EffectRadiusIndex 13 = 10 yd (SpellRadius 13); the extra dummies stand inside 8 yd of the primary and one beyond it; one Echo Fragment satisfies CasterAuraSpell 804455.",
-      "observe_source": "Spell.dbc 524853 MaxAffectedTargets = 2 ($i): the periodic damage events of 524853 (first tick 2000 ms after the cast, read 3000 ms after it) are counted on every dummy for each cast; the primary plus exactly 2 nearby enemies are struck (extras counted without the primary), offered one extra beyond the cap and one dummy outside the radius. Three casts, each read after its 6000 ms aura ended (settle 7000 ms) so no earlier cast overlaps it, are judged on the widest one: a single cast can miss on a dummy (spell hit roll, p18 run 2 read 1 of 3)."
+      "radius_reason": "Arc Collision 524853 MaxAffectedTargets 2 ($i = 2), EffectRadiusIndex 13 = 10 yd (SpellRadius 13); Effect[0] TargetA TARGET_UNIT_TARGET_ENEMY, TargetB TARGET_UNIT_DEST_AREA_ENEMY. The engine strikes the primary by TargetA and keeps 2 of the area list at random (Spell::SelectImplicitAreaTargets, RandomResize), and that list holds the primary too, so a cast strikes 1 extra whenever the random cap keeps the primary: 2/(n+1) of the casts with n extras in the radius. Seven extra dummies stand inside 8 yd of the primary and one beyond it, so a cast strikes 2 extras with probability 3/4; six casts judged on the widest alert only if all six keep the primary: (1/4)^6, about 0.024% per run. One Echo Fragment satisfies CasterAuraSpell 804455.",
+      "observe_source": "Spell.dbc 524853 MaxAffectedTargets = 2 ($i): the periodic damage events of 524853 (first tick 2000 ms after the cast, read 3000 ms after it) are counted on every dummy for each cast; the primary plus exactly 2 nearby enemies are struck (extras counted without the primary), offered one extra beyond the cap and one dummy outside the radius. Six casts, each read after its 6000 ms aura ended (settle 7000 ms) so no earlier cast overlaps it, are judged on the widest one: a single cast strikes 1 extra when the random cap of the area list keeps the primary (c2 lane AT: three casts among 4 candidates alerted [1,1,1] in I-14 g4, (1/2)^3 per run; hit rating 10000 and spell penetration 823764 leave no miss or resist)."
     },
     {
       "spell": 524853,
