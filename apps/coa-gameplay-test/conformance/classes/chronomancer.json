@@ -10762,6 +10762,102 @@
     },
     {
       "spell": 592008,
+      "name": "Chronological: 542728 is absent 18 s and present 22 s after the learn (first grant at 20 s)",
+      "kind": "metric_delta",
+      "variant": "chron_tick_one",
+      "label_suffix": "chron_tick_one",
+      "quote": "Every $t1 sec,",
+      "trigger_spell": 60229,
+      "gate_spell": 592008,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 542728
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "after_expiry_expected": 1,
+      "tolerance": 0,
+      "wait_ms": 17500,
+      "expiry_wait_ms": 4000,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          17000,
+          19000
+        ],
+        "expired": [
+          20500,
+          24500
+        ]
+      },
+      "game_time_anchor": {
+        "learn": true,
+        "after": [
+          17500,
+          19500
+        ],
+        "expired": [
+          21000,
+          25000
+        ],
+        "source": "592008 EffectAmplitude 20000 ms and 542728 10000 ms: absent over 17500..19500 ms and present over 21000..25000 ms after the learn"
+      },
+      "observe_source": "Spell.dbc 592008 Chronological: passive (Attributes 0x1C0), Effect[0] aura 23 (periodic trigger spell) EffectAmplitude 20000 ms ($t1 = 20), EffectTriggerSpell 542728 (DurationIndex 1 = 10000 ms). The periodic grant starts at the learn: 542728 is on the caster 20..30 s and 40..50 s after it. The passive is learned first (gate_timing start); the before reading follows at once (542728 absent, no grant yet); Greatness 60229 is cast 500 ms after the learn (treatment only) and 542728 is read 18000 ms and 22000 ms after the learn, each reading timed in game time from the learn (game_time_anchor learn) and from the Greatness cast (game_time): absent (18000 ms), present (22000 ms). A period other than about 20 s (or a grant not started by the learn) fails one of the two readings.",
+      "gate_timing": "start",
+      "trigger_only_after": true
+    },
+    {
+      "spell": 592008,
+      "name": "Chronological: 542728 is absent 38 s and present 42 s after the learn (second grant at 40 s)",
+      "kind": "metric_delta",
+      "variant": "chron_tick_two",
+      "label_suffix": "chron_tick_two",
+      "quote": "Every $t1 sec,",
+      "trigger_spell": 60229,
+      "gate_spell": 592008,
+      "target": "caster",
+      "measure_actor": "caster",
+      "metric": "aura",
+      "fields": {
+        "spell": 542728
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "after_expiry_expected": 1,
+      "tolerance": 0,
+      "wait_ms": 37500,
+      "expiry_wait_ms": 4000,
+      "expire_ms": 500,
+      "game_time": {
+        "after": [
+          36500,
+          39000
+        ],
+        "expired": [
+          40500,
+          44500
+        ]
+      },
+      "game_time_anchor": {
+        "learn": true,
+        "after": [
+          37000,
+          39500
+        ],
+        "expired": [
+          41000,
+          45000
+        ],
+        "source": "592008 EffectAmplitude 20000 ms and 542728 10000 ms: absent over 37000..39500 ms and present over 41000..45000 ms after the learn"
+      },
+      "observe_source": "Spell.dbc 592008 Chronological: passive (Attributes 0x1C0), Effect[0] aura 23 (periodic trigger spell) EffectAmplitude 20000 ms ($t1 = 20), EffectTriggerSpell 542728 (DurationIndex 1 = 10000 ms). The periodic grant starts at the learn: 542728 is on the caster 20..30 s and 40..50 s after it. The passive is learned first (gate_timing start); the before reading follows at once (542728 absent, no grant yet); Greatness 60229 is cast 500 ms after the learn (treatment only) and 542728 is read 38000 ms and 42000 ms after the learn, each reading timed in game time from the learn (game_time_anchor learn) and from the Greatness cast (game_time): absent (38000 ms), present (42000 ms). A period other than about 20 s (or a grant not started by the learn) fails one of the two readings.",
+      "gate_timing": "start",
+      "trigger_only_after": true
+    },
+    {
+      "spell": 592008,
       "name": "Chronological: the next Discordance is instant cast (542728 on the caster)",
       "kind": "metric_delta",
       "variant": "chron_instant",
