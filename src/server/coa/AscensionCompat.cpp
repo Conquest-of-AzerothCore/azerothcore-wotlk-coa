@@ -6777,6 +6777,32 @@ public:
     return substitute;
   }
 
+  [[nodiscard]] std::unordered_map<uint32, uint32> DisplayMatchSubstitutes(
+      std::vector<std::array<uint32, 17>> const& patches) const {
+    auto const key = [](ItemEntry const* item) {
+      return (uint64(item->ClassID) << 56) | (uint64(item->InventoryType) << 48) | item->DisplayInfoID;
+    };
+    std::unordered_map<uint64, std::vector<uint32>> wanted;
+    for (auto const& patch : patches)
+      if (ItemEntry const* original = sItemStore.LookupEntry(patch[8]))
+        wanted[key(original)].push_back(patch[8]);
+    std::unordered_map<uint32, uint32> substitutes;
+    if (wanted.empty())
+      return substitutes;
+    for (uint32 id = 0; id < sItemStore.GetNumRows(); ++id) {
+      ItemEntry const* item = sItemStore.LookupEntry(id);
+      if (!item || _itemSetItems.contains(id) ||
+          (item->ClassID != ITEM_CLASS_WEAPON && item->ClassID != ITEM_CLASS_ARMOR))
+        continue;
+      auto const match = wanted.find(key(item));
+      if (match == wanted.end())
+        continue;
+      for (uint32 original : match->second)
+        substitutes.try_emplace(original, id);
+    }
+    return substitutes;
+  }
+
   bool LoadClientData() {
     _appearances.clear();
     _itemAppearances.clear();
@@ -6916,7 +6942,7 @@ public:
         patch[8] = 0;
         _illusionAppearancePatches.push_back(patch);
       }
-    uint32 unsubstitutedItemSetCollisions = 0;
+    std::vector<std::array<uint32, 17>> unsubstituted;
     for (auto& patch : itemSetCollisionCandidates)
       if (_itemSetItems.contains(patch[8]))
       {
@@ -6926,8 +6952,18 @@ public:
           _itemSetCollisionPatches.push_back(patch);
         }
         else
-          ++unsubstitutedItemSetCollisions;
+          unsubstituted.push_back(patch);
       }
+    std::unordered_map<uint32, uint32> const displayMatches = DisplayMatchSubstitutes(unsubstituted);
+    uint32 unsubstitutedItemSetCollisions = 0;
+    for (auto& patch : unsubstituted)
+      if (auto const match = displayMatches.find(patch[8]); match != displayMatches.end())
+      {
+        patch[8] = match->second;
+        _itemSetCollisionPatches.push_back(patch);
+      }
+      else
+        ++unsubstitutedItemSetCollisions;
     LOG_INFO("coa", "Patching {} item appearances whose item is also an item set; {} have no substitute item",
              _itemSetCollisionPatches.size(), unsubstitutedItemSetCollisions);
 
