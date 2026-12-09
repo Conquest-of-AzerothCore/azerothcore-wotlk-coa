@@ -5,7 +5,8 @@
 -- Q-ch-19 T3 Aeon of Protection 806292: the shield adds the level term of Protection 560374 (59 at level 60).
 -- Q-ch-19 T4 Aeon of Renewal 806290 (ADR 0017): every Renewal tick heals $s1% of the Epoch heal.
 -- Q-ch-19 T5 Null Orbs 572723 (ADR 0022): critical hits are multiplied by 1 + the spell critical chance, up to x2.
--- Q-ch-19 T6 Infinite Shield 520457, 520458: the heal carries the class factor of 887010; the coefficient is 0.25.
+-- Q-ch-19 T6 Infinite Shield 520457, 520458: the heal carries the class factor of 887010 (both texts of 520458); the
+-- coefficient is 0.25.
 -- Q-ch-19 T7 Rapid Acceleration 570149 (ADR 0034): the instant heal is 12% (15% x the class factor).
 -- Q-ch-19 T9 Gravity Bomb 801281: the Dark Star sentence is removed (its $s2 is 0).
 -- Q-ch-19 T10 Frayed 510237: the silence lasts $d (4 sec).
@@ -18,7 +19,7 @@
 -- Q-ch-19 T18 Rippling Oblivion 560386: the damage radius is that of 560387 ($560387a, 20 yds).
 -- Q-ch-13 B Wonders of Time 560541: only direct healing grants Endless Sands.
 -- Q-ch-18 A Discovery 704197: the bonus hit shows $806201m1 (63 at level 60 with a wand equipped) and the effective
--- Spirit term ($SPI) the server reads, and names the weapon damage it carries.
+-- Spirit term ($SPI) the server reads, and names the weapon damage it carries, in its description and its buff tooltip.
 -- Q-ch-23 C Timerend 801291, 501831-501835, 572578 (ADR 0041): the damage adds 0.19 x spell power per tick.
 DELETE FROM `coa_client_spell_description` WHERE `ID` IN (501831, 501832, 501833, 501834, 501835, 510237, 520457, 520458, 520855, 524853, 560134, 560386, 560541, 570149, 572578, 572723, 704197, 707312, 707565, 707566, 707567, 801281, 801291, 801304, 802597, 804435, 804438, 806290, 806292, 806312);
 INSERT INTO `coa_client_spell_description` (`ID`, `Description`, `ToolTip`) VALUES
@@ -29,7 +30,7 @@ INSERT INTO `coa_client_spell_description` (`ID`, `Description`, `ToolTip`) VALU
 (501835, 'Rend the fabric of time, dealing ${($d*1000/$t1)*($m1+0+$SP*0.19)} Chromatic Damage over $d.\r\n\r\n@ext:Haste does not decrease the duration but increases the total instances of damage.:ext@', NULL),
 (510237, 'Stop your enemies'' timeline, interrupting their spell cast for $d.\r\n\r\nSuccessfully interrupting an enemy will additionally silence them for $d.', NULL),
 (520457, 'Shield an ally with 10 charges of |cFFFFFFFFInfinite Shield|r for $d. Each time they take damage, they will be healed for ${($520458m1+$520458ppl1+$SP*.25)*((100+$887010ppl3)/100)} and lose 1 charge.\r\n\r\nCan only occur once per sec and can only affect 1 target at a time.', NULL),
-(520458, 'You will heal for ${$m1+0+$SP*.25} health when you take damage.', 'You will heal for ${$m1+$ppl1+$SP*.25} health when you take damage.'),
+(520458, 'You will heal for ${($m1+0+$SP*.25)*((100+$887010ppl3)/100)} health when you take damage.', 'You will heal for ${($m1+$ppl1+$SP*.25)*((100+$887010ppl3)/100)} health when you take damage.'),
 (520855, 'Transform all enemies into a baby, preventing them from acting for $d (8 sec vs players), damage dealt will interrupt this effect. \r\n\r\nWhile babified, enemies will rapidly regenerate health. \r\n\r\nScales with modifiers to |cffffffffBabify|r.', NULL),
 (524853, '|cffd480ffDistortion Spell|r\r\nCreate a timestorm around an enemy that causes them and up to $i nearby enemies to take ${($d*1000/$T1)*($m1+0+$SP*0.12)} Arcane damage, repeating over $d. \r\n\r\nDuration increased by $/1000;807711s1 sec for each |cffffffffEcho Fragment|r consumed. ', 'Dealing ${$w1} Arcane Damage to enemies within $a1 yds.'),
 (560134, '', 'launches 2 wand attacks'),
@@ -38,7 +39,7 @@ INSERT INTO `coa_client_spell_description` (`ID`, `Description`, `ToolTip`) VALU
 (570149, 'Increases the bonus healing scaling of |cffffffffAccelerated Recovery|r by $s1%.\r\n\r\nYour |cffffffffAccelerated Recovery|r instantly heals the target for 12% of the total periodic effect.', NULL),
 (572578, 'Rend the fabric of time, dealing ${($d*1000/$t1)*($m1+0+$SP*0.19)} Chromatic Damage over $d.\r\n\r\n@ext:Haste does not decrease the duration but increases the total instances of damage.:ext@', NULL),
 (572723, 'Increases the critical damage of |cffffffffChromatic Shard|r and |cffffffffAnomaly Spikes|r by a percentage equal to your spell critical strike chance, up to a maximum of 100%.', 'Increases the critical damage of |cffffffffChromatic Shard|r and |cffffffffAnomaly Spikes|r by a percentage equal to your spell critical strike chance, up to a maximum of 100%.'),
-(704197, 'At 3 stacks, your next |cFFFFFFFFWand of Time|r or |cFFFFFFFFArtificer''s Wand|r causes an additional strike for weapon damage plus ${$806201m1+$spa*0.212+$SPI*0.25+$RAP*0.1} Arcane Damage, scaling with Spirit.', NULL),
+(704197, 'At 3 stacks, your next |cFFFFFFFFWand of Time|r or |cFFFFFFFFArtificer''s Wand|r causes an additional strike for weapon damage plus ${$806201m1+$spa*0.212+$SPI*0.25+$RAP*0.1} Arcane Damage, scaling with Spirit.', 'At 3 stacks, your next |cFFFFFFFFWand of Time|r or |cFFFFFFFFArtificer''s Wand|r causes an additional strike for weapon damage plus ${1+$floor($806201ppl1)+$spa*0.212+$SPI*0.25+$RAP*0.1} Arcane Damage, scaling with Spirit.'),
 (707312, 'While |cfffffffHasten|r is active the cooldowns of |cffffffffDimensional Divergence|r, |cffffffffTemporal Anomaly|r, and |cffffffffTemporal Focus|r are reduced by 10% every 2 sec.', NULL),
 (707565, 'Target an enemy and slip them into another dimension for $d, banishing them and making them immune to damage.\r\n\r\nActivate this abilty again before the duration expires to choose a new location to place that enemy within 20 yds.', NULL),
 (707566, 'Activate this abilty before the duration of |cffffffffSlipstream|r on your target expires to choose a new location to place that enemy within 20 yds.', NULL),
