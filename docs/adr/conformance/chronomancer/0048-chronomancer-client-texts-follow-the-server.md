@@ -39,7 +39,8 @@ words below changed (`ToolTip` NULL keeps the client's own):
 - T16 Slipstream 707565-707567: within 20 yds. T18 Rippling Oblivion 560386: `$560387a` (20 yds) in place of
   `$560388a` (40).
 - Q-ch-13 B Wonders of Time 560541: "all direct healing done".
-- Q-ch-18 A Discovery 704197: the bonus hit adds `$806201ppl1` and names the weapon damage it carries.
+- Q-ch-18 A Discovery 704197: `${$806201m1+$spa*0.212+$SPI*0.25+$RAP*0.1}` and the weapon damage the hit carries
+  (amended by lane FX, see below).
 - Q-ch-23 C Timerend 801291, 501831-501835, 572578 (ADR 0041): `${($d*1000/$t1)*($m1+0+$SP*0.19)}`.
 
 T8 (Erode Armaments 520386) is withdrawn: the lab client renders 208 for its formula (lane LR, C-145).
@@ -49,8 +50,33 @@ T17 (Shimmering Shard 806302, "4 % damage and 2 % healing") is withdrawn: the ra
 server delivers 4 % healing: the value scenario reads 806303 Effect[1] = 4 and `806302 shimmer_heal` reads 1.04 (ok x2,
 tooltip first, then effective data). The text "increased damage and healing" is right and stays.
 
-The class file quotes follow the new words; the Discovery effect override and the `value_overrides` of `disc_base`
-go, because the description now states the per-level points the override added.
+The class file quotes follow the new words.
+
+### Amendment: Discovery 704197 (lane FX, 2026-12-09)
+
+The first version of the Discovery text added `$806201ppl1` to `$806201m1`. The lab client rendered it as 162 at
+level 60 (Spirit 135, ranged attack power 25, no spell power), and Divine Spirit (Spirit 135 to 218) left the number
+unchanged (lane RL). The client decompilation explains both:
+
+- `$806201m1` already carries the level points. 806201 asks for a wand (EquippedItemClass 2, subclass mask
+  0x80000), so `CGPlayer_C::SpellUsesWeaponSkill` finds the equipped wand and `Spell_C_GetSpellLevel` takes the Wands
+  skill rank (300 / 5 = level 60); `Spell_C_GetMinMaxPoints` then gives 0 + 1 + 1.25 x 50 = 63.5, floored to 63 for
+  a weapon-damage effect. `$806201ppl1` adds the 62.5 again (the client reads `ppl` as the per-level points times the
+  levels above BaseLevel, as Infinite Shield's `$887010ppl3` = -20 shows).
+- Lowercase `$spi` is the base Spirit (stat minus positive and negative buffs), uppercase `$SPI` the effective Spirit
+  (`MathState::GetVariableValue`). The server reads the effective Spirit (`Player::GetStat`, through
+  `chronomancer_weapon_power_terms`).
+
+So 63 + 62.5 + 135 x 0.25 + 25 x 0.1 = 161.75, shown as 162. The text now reads
+`${$806201m1+$spa*0.212+$SPI*0.25+$RAP*0.1}`: 63 + 33.75 + 2.5 = 99.25 at the same stats, the value the server deals
+(`500116 effect_value 806201e0 #2` reads 99, the int32 truncation of 99.25). This also corrects the premise of card
+Q-ch-18, which took base 1 from the conformance tool: the client shows 63 whenever a wand is equipped, and the Discovery
+hit only follows a wand cast. The conformance tool ranks 806201 with the class file weapon (the staff) only and reads
+`$806201m1` as 1, so the class file keeps the effect override of 806201 (base points 62) and `disc_base` keeps
+`value_overrides`. Evidence: lane FX report, `disc1`, `disc2` and the `fx-disc` pair, ok in both runs.
+Client check (lab client on a slot running this change, level 60, effective Spirit 135, RAP 25, no spell power): the
+tooltip reads 99; with Divine Spirit (effective Spirit 218) it reads 120 (63 + 54.5 + 2.5). The old text read 162
+with and without Divine Spirit (lane RL).
 
 ## Consequences
 
