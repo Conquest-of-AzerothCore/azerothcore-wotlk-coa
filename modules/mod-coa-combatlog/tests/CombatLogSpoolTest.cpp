@@ -283,6 +283,24 @@ TEST_F(CombatLogSpoolTest, RecoversCrashedActiveLogByTruncatingIncompleteLastLin
     EXPECT_TRUE(Contains(lines.back(), "\"events\":6,\"dropped\":0"));
 }
 
+TEST_F(CombatLogSpoolTest, RecoversPlayerAndPetDamageWithoutRoster)
+{
+    MetaEvent const meta = MakeMeta("0ldb00t", 409, 1, 2, InstanceKind::Raid, BASE_MS);
+    fs::path const crashed = _root / "active" / ("0ldb00t_" + meta.uid + ".jsonl");
+    WriteFile(crashed, ToNdjson({ { BASE_MS, meta },
+        { BASE_MS + 1, UnitEvent{ PET_GUID, 7380, "Fang", PlayerGuid(1), true, false } },
+        { BASE_MS + 2, MakeDamage(PlayerGuid(1), LUCIFRON_GUID, 133, 100) },
+        { BASE_MS + 3, MakeDamage(PET_GUID, LUCIFRON_GUID, 0, 50) },
+        { BASE_MS + 4, MakeDamage(PlayerGuid(1), PlayerGuid(2), 133, 100) },
+        { BASE_MS + 5, MakeDamage(PlayerGuid(1), PET_GUID, 133, 100) } }));
+
+    SpoolSettings settings = Settings("newb00t");
+    settings.minSignificantEvents = 2;
+    SpoolManager spool(settings);
+    EXPECT_EQ(spool.RecoverCrashedActiveFiles("newb00t"), 1u);
+    EXPECT_TRUE(fs::exists(spool.ReadyDir() / (meta.uid + ".jsonl.gz")));
+}
+
 TEST_F(CombatLogSpoolTest, RecoveryDeletesCrashedLogsWithoutCombatOrCompleteLine)
 {
     MetaEvent const meta = MakeMeta("0ldb00t", 409, 3, 2, InstanceKind::Raid, BASE_MS);
@@ -349,6 +367,72 @@ TEST_F(CombatLogSpoolTest, EvictsOldestReadyFilesWhenSpoolExceedsMaxBytes)
     EXPECT_LE(SpoolBytes(_root), settings.maxBytes);
 }
 
+TEST_F(CombatLogSpoolTest, EnforcesQuotaOnReloadAndWhileAnOpenStreamGrows)
+{
+    SpoolSettings settings = Settings("b00t");
+    SpoolManager spool(settings);
+    fs::path const oldest = spool.ReadyDir() / "oldest.jsonl.gz";
+    fs::path const newer = spool.ReadyDir() / "newer.jsonl.gz";
+    WriteFile(oldest, std::string(1000, 'a'));
+    WriteFile(newer, std::string(1000, 'b'));
+    fs::last_write_time(oldest, fs::last_write_time(newer) - std::chrono::hours(1));
+
+    auto const waitForEviction = [](fs::path const& path)
+    {
+        for (int attempt = 0; attempt < 200 && fs::exists(path); ++attempt)
+            std::this_thread::sleep_for(std::chrono::milliseconds(10));
+        return !fs::exists(path);
+    };
+
+    spool.Start();
+    Config cfg = SpoolConfig();
+    cfg.spoolMaxBytes = 1100;
+    cfg.flushIntervalMs = settings.flushIntervalMs;
+    spool.UpdateLimits(cfg);
+    ASSERT_TRUE(waitForEviction(oldest));
+    ASSERT_TRUE(fs::exists(newer));
+
+    MetaEvent const meta = MakeMeta("b00t", 409, 1, 2, InstanceKind::Raid, BASE_MS);
+    auto sink = spool.OpenInstance(meta, cfg);
+    ASSERT_TRUE(sink);
+    ASSERT_TRUE(sink->Push({ BASE_MS, meta }));
+    for (int i = 0; i < 5; ++i)
+        ASSERT_TRUE(sink->Push({ BASE_MS + i + 1, MakeDamage(PlayerGuid(1), LUCIFRON_GUID, 133, 100) }));
+
+    EXPECT_TRUE(waitForEviction(newer));
+    EXPECT_TRUE(fs::exists(spool.ActiveDir() / ("b00t_" + meta.uid + ".jsonl")));
+}
+
+#if defined(__linux__)
+TEST_F(CombatLogSpoolTest, QuarantinesAStreamThatCannotFlush)
+{
+    if (!fs::exists("/dev/full"))
+        GTEST_SKIP() << "/dev/full is required to simulate a flush failure";
+
+    SpoolManager spool(Settings("b00t"));
+    MetaEvent const meta = MakeMeta("b00t", 409, 1, 2, InstanceKind::Raid, BASE_MS);
+    std::string const fileName = "b00t_" + meta.uid + ".jsonl";
+    fs::create_directories(spool.ActiveDir());
+    fs::create_symlink("/dev/full", spool.ActiveDir() / fileName);
+
+    auto sink = spool.OpenInstance(meta, SpoolConfig());
+    ASSERT_TRUE(sink);
+    ASSERT_TRUE(sink->Push({ BASE_MS, meta }));
+    spool.Start();
+
+    fs::path const failed = spool.FailedDir() / fileName;
+    for (int attempt = 0; attempt < 200 && !fs::is_symlink(failed); ++attempt)
+        std::this_thread::sleep_for(std::chrono::milliseconds(10));
+    ASSERT_TRUE(fs::is_symlink(failed));
+    EXPECT_FALSE(sink->Push({ BASE_MS + 1, MakeDamage(PlayerGuid(1), LUCIFRON_GUID, 133, 100) }));
+    sink->Close(EndReason::Destroy, false);
+    spool.FlushAndShutdown();
+
+    EXPECT_TRUE(ListFiles(spool.ActiveDir()).empty());
+    EXPECT_TRUE(ListFiles(spool.ReadyDir()).empty());
+}
+#endif
+
 TEST_F(CombatLogSpoolTest, DropsEventsNonBlockinglyWhenQueueIsFull)
 {
     constexpr uint32 Capacity = 8;
@@ -360,9 +444,12 @@ TEST_F(CombatLogSpoolTest, DropsEventsNonBlockinglyWhenQueueIsFull)
     ASSERT_TRUE(sink);
 
     auto const start = std::chrono::steady_clock::now();
-    sink->Push({ BASE_MS, meta });
+    ASSERT_TRUE(sink->Push({ BASE_MS, meta }));
+    uint32 accepted = 1;
     for (uint32 i = 1; i < Pushed; ++i)
-        sink->Push({ BASE_MS + i, MakeDamage(PlayerGuid(1), LUCIFRON_GUID, 133, 100) });
+        if (sink->Push({ BASE_MS + i, MakeDamage(PlayerGuid(1), LUCIFRON_GUID, 133, 100) }))
+            ++accepted;
+    EXPECT_EQ(accepted, Capacity);
     auto const elapsed = std::chrono::steady_clock::now() - start;
     EXPECT_LT(elapsed, std::chrono::seconds(1)) << "a full queue drops events instead of blocking";
 

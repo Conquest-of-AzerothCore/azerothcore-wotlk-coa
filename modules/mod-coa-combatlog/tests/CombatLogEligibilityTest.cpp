@@ -117,6 +117,16 @@ TEST(CombatLogEligibility, MapIdListsIgnoreInvalidTokens)
     EXPECT_EQ(ParseMapIdList("-1,4294967296,12x,7"), (std::set<uint32>{ 7 }));
 }
 
+TEST(CombatLogEligibility, ConfiguredMapIdListsDistinguishBlankFromMalformed)
+{
+    auto const blank = ParseConfiguredMapIdList(" \t");
+    ASSERT_TRUE(blank.has_value());
+    EXPECT_TRUE(blank->empty());
+    EXPECT_FALSE(ParseConfiguredMapIdList("abc").has_value());
+    EXPECT_FALSE(ParseConfiguredMapIdList(" , ").has_value());
+    EXPECT_EQ(ParseConfiguredMapIdList("abc,409"), std::set<uint32>{ 409 });
+}
+
 TEST(CombatLogEligibility, RealmSlugKeepsAsciiLettersAndDigits)
 {
     EXPECT_EQ(MakeRealmSlug("Conquest of Azeroth"), "conquest-of-azeroth");

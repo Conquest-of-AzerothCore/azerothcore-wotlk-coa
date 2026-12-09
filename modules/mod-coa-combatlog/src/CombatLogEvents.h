@@ -243,7 +243,8 @@ namespace CoaCombatLog
     public:
         virtual ~ICombatLogSink() = default;
 
-        virtual void Push(CombatLogEvent&& ev) = 0;
+        // Returns true if the event was accepted.
+        virtual bool Push(CombatLogEvent&& ev) = 0;
 
         // discard is true when the instance recorded fewer significant events than MinSignificantEvents.
         virtual void Close(EndReason reason, bool discard) = 0;

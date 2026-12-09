@@ -227,6 +227,7 @@ namespace
     {
         uint64 digest = 0;
         int64 lastCheckMs = 0;
+        bool retry = false;
     };
 
     struct EncounterIdentity
@@ -258,23 +259,28 @@ namespace
 
         WorldBossPullTracker worldBossPull;
         std::optional<PendingWorldBossEnd> pendingWorldBossEnd;
-        int64 pendingRotateAtMs = 0;
+        std::optional<std::chrono::steady_clock::time_point> pendingRotateAt;
         uint64 significantEvents = 0;
 
-        bool HasPendingWork() const { return pendingWorldBossEnd.has_value() || pendingRotateAtMs != 0; }
+        bool HasPendingWork() const { return pendingWorldBossEnd.has_value() || pendingRotateAt.has_value(); }
 
-        void Push(int64 timeMs, CombatLogPayload&& payload)
+        bool Push(int64 timeMs, CombatLogPayload&& payload)
         {
-            sink->Push(CombatLogEvent{ timeMs, std::move(payload) });
+            return sink->Push(CombatLogEvent{ timeMs, std::move(payload) });
         }
 
-        void EnsureUnit(Unit const* unit, int64 timeMs)
+        bool EnsureUnit(Unit const* unit, int64 timeMs)
         {
-            if (!unit || unit->IsPlayer())
-                return;
+            if (!unit)
+                return true;
             uint64 const guid = unit->GetGUID().GetRawValue();
-            if (!units.insert(guid).second)
-                return;
+            if (unit->IsPlayer())
+            {
+                auto const record = roster.find(guid);
+                return record != roster.end() && !record->second.retry;
+            }
+            if (units.contains(guid))
+                return true;
             UnitEvent ev;
             ev.guid = guid;
             ev.entry = unit->GetEntry();
@@ -283,17 +289,21 @@ namespace
             ev.pet = unit->IsPet();
             if (Creature const* creature = unit->ToCreature())
                 ev.boss = IsWorldBossCreature(creature) || creature->IsDungeonBoss();
-            Push(timeMs, std::move(ev));
+            if (!Push(timeMs, std::move(ev)))
+                return false;
+            units.insert(guid);
+            return true;
         }
 
         void ApplyRoster(RosterSnapshot&& snapshot, int64 timeMs)
         {
             auto [record, inserted] = roster.try_emplace(snapshot.roster.guid);
             record->second.lastCheckMs = timeMs;
-            if (!inserted && record->second.digest == snapshot.digest)
+            if (!inserted && !record->second.retry && record->second.digest == snapshot.digest)
                 return;
-            record->second.digest = snapshot.digest;
-            Push(timeMs, std::move(snapshot.roster));
+            record->second.retry = !Push(timeMs, std::move(snapshot.roster));
+            if (!record->second.retry)
+                record->second.digest = snapshot.digest;
         }
     };
 
@@ -345,7 +355,8 @@ namespace
                     states.push_back(state);
             }
             for (StatePtr const& state : states)
-                if (!IsEligibleMap(state->mapId, state->isRaid, state->isNonRaidDungeon, state->spawnMode, *applied))
+                if (!IsEligibleMap(state->mapId, state->isRaid, state->isNonRaidDungeon, state->spawnMode, *applied) ||
+                    state->worldBossMap != IsWorldBossMap(state->mapId, *applied))
                     Retire(state, EndReason::Destroy, true);
         }
 
@@ -367,7 +378,8 @@ namespace
             if (!factory)
             {
                 if (!_missingFactoryLogged.exchange(true))
-                    LOG_WARN("module", "CoaCombatLog: enabled but no combat log sink is registered, nothing is logged");
+                    LOG_WARN("module.combatlog",
+                        "CoaCombatLog: enabled but no combat log sink is registered, nothing is logged");
                 return;
             }
 
@@ -376,7 +388,11 @@ namespace
             std::unique_ptr<ICombatLogSink> sink = factory(meta, *cfg);
             if (!sink)
                 return;
-            sink->Push(CombatLogEvent{ createdMs, meta });
+            if (!sink->Push(CombatLogEvent{ createdMs, meta }))
+            {
+                sink->Close(EndReason::Destroy, true);
+                return;
+            }
 
             StatePtr state = std::make_shared<InstanceState>();
             state->registryKey = map;
@@ -391,7 +407,8 @@ namespace
             bool inserted = false;
             {
                 std::unique_lock guard(_registryLock);
-                if (IsEligible(map, *_config) && !_states.contains(map))
+                if (IsEligible(map, *_config) && state->worldBossMap == IsWorldBossMap(state->mapId, *_config) &&
+                    !_states.contains(map))
                 {
                     _states.emplace(map, state);
                     _generation.fetch_add(1, std::memory_order_acq_rel);
@@ -491,7 +508,7 @@ namespace
                     bool const known = record != state->roster.end();
                     bool const recheck = known && (check == RosterCheck::Force || (check == RosterCheck::Recheck &&
                         now - record->second.lastCheckMs >= ROSTER_RECHECK_INTERVAL_MS));
-                    if (!known || recheck)
+                    if (!known || record->second.retry || recheck)
                     {
                         if (recheck)
                             record->second.lastCheckMs = now;
@@ -547,8 +564,8 @@ namespace
                 state->ApplyRoster(std::move(roster), now);
             state->EnsureUnit(boss, now);
             state->encounters[encounterId] = identity;
-            ++state->significantEvents;
-            state->Push(now, EncounterStartEvent{ encounterId, identity.entry, identity.name });
+            if (state->Push(now, EncounterStartEvent{ encounterId, identity.entry, identity.name }))
+                ++state->significantEvents;
         }
 
         void EndEncounter(Map* map, uint32 encounterId, uint32 bossEntry, char const* bossName, bool kill)
@@ -592,22 +609,20 @@ namespace
                 std::lock_guard guard(state->lock);
                 if (!state->active)
                     return;
-                if (state->HasPendingWork())
+                if (!map->Instanceable())
                 {
-                    int64 const now = NowMs();
-                    bool ended = false;
-                    MutatePending(*state, [&](InstanceState& s)
+                    if (state->pendingWorldBossEnd)
+                        return;
+                    if (state->pendingRotateAt)
                     {
-                        ended = FlushPendingEndLocked(s, now);
-                        if (s.pendingRotateAtMs != 0)
-                        {
-                            s.pendingRotateAtMs = 0;
-                            rotatePending = !map->Instanceable();
-                        }
-                    });
-                    if (ended && !map->Instanceable())
+                        if (std::chrono::steady_clock::now() < *state->pendingRotateAt)
+                            return;
+                        MutatePending(*state, [](InstanceState& s) { s.pendingRotateAt.reset(); });
                         rotatePending = true;
+                    }
                 }
+                else if (state->pendingWorldBossEnd)
+                    MutatePending(*state, [](InstanceState& s) { FlushPendingEndLocked(s, NowMs()); });
                 owner = state->worldBossPull.OwnerGuid();
                 if (!rotatePending && owner == guid)
                     return;
@@ -640,8 +655,8 @@ namespace
             for (RosterSnapshot& roster : rosters)
                 state->ApplyRoster(std::move(roster), now);
             state->EnsureUnit(boss, now);
-            ++state->significantEvents;
-            state->Push(now, EncounterStartEvent{ boss->GetEntry(), boss->GetEntry(), boss->GetName() });
+            if (state->Push(now, EncounterStartEvent{ boss->GetEntry(), boss->GetEntry(), boss->GetName() }))
+                ++state->significantEvents;
         }
 
         // Defers enc_end and stream rotation to OnMapUpdate so the killing blow dmg emitted after Unit::Kill
@@ -694,12 +709,13 @@ namespace
                 {
                     if (FlushPendingEndLocked(s, now))
                     {
-                        if (!map->Instanceable() && s.pendingRotateAtMs == 0)
-                            s.pendingRotateAtMs = now + WORLD_BOSS_ROTATE_GRACE_MS;
+                        if (!map->Instanceable() && !s.pendingRotateAt)
+                            s.pendingRotateAt = std::chrono::steady_clock::now() +
+                                std::chrono::milliseconds(WORLD_BOSS_ROTATE_GRACE_MS);
                     }
-                    else if (s.pendingRotateAtMs != 0 && now >= s.pendingRotateAtMs)
+                    else if (s.pendingRotateAt && std::chrono::steady_clock::now() >= *s.pendingRotateAt)
                     {
-                        s.pendingRotateAtMs = 0;
+                        s.pendingRotateAt.reset();
                         rotateNow = true;
                     }
                 });
@@ -761,12 +777,13 @@ namespace
             int64 const createdMs = _createdMs.Next(NowMs());
             MetaEvent const meta = BuildMeta(map, *cfg, createdMs);
             std::unique_ptr<ICombatLogSink> sink = factory ? factory(meta, *cfg) : nullptr;
-            if (!sink)
+            if (!sink || !sink->Push(CombatLogEvent{ createdMs, meta }))
             {
+                if (sink)
+                    sink->Close(EndReason::Destroy, true);
                 Retire(state, EndReason::Destroy, true);
                 return false;
             }
-            sink->Push(CombatLogEvent{ createdMs, meta });
 
             std::unique_ptr<ICombatLogSink> previous;
             uint64 previousSignificantEvents = 0;
@@ -806,7 +823,8 @@ namespace
         static void EmitLocked(InstanceState& state, std::array<Unit const*, 2> const& units, int64 now, Emit& emit)
         {
             for (Unit const* unit : units)
-                state.EnsureUnit(unit, now);
+                if (!state.EnsureUnit(unit, now))
+                    return;
             emit(state, now);
         }
 
@@ -828,7 +846,7 @@ namespace
                 MutatePending(*state, [&](InstanceState& s)
                 {
                     FlushPendingEndLocked(s, NowMs());
-                    s.pendingRotateAtMs = 0;
+                    s.pendingRotateAt.reset();
                 });
                 sink = std::move(state->sink);
                 significantEvents = state->significantEvents;
@@ -864,7 +882,7 @@ namespace
             MutatePending(state, [](InstanceState& s)
             {
                 s.pendingWorldBossEnd.reset();
-                s.pendingRotateAtMs = 0;
+                s.pendingRotateAt.reset();
             });
         }
 
@@ -916,8 +934,8 @@ namespace
                 {
                     _spool->UpdateLimits(cfg);
                     if (cfg.spoolDir != _directory)
-                        LOG_WARN("module", "CoaCombatLog: SpoolDir changes apply after a restart, still using \"{}\"",
-                            _directory);
+                        LOG_WARN("module.combatlog",
+                            "CoaCombatLog: SpoolDir changes apply after a restart, still using \"{}\"", _directory);
                     return false;
                 }
                 _spool = std::make_shared<SpoolManager>(SpoolSettings::FromConfig(cfg, BootId()));
@@ -929,7 +947,7 @@ namespace
             {
                 return spool->OpenInstance(meta, current);
             });
-            LOG_INFO("module", "CoaCombatLog: spool started in \"{}\"", cfg.spoolDir);
+            LOG_INFO("module.combatlog", "CoaCombatLog: spool started in \"{}\"", cfg.spoolDir);
             return true;
         }
 
@@ -956,7 +974,7 @@ namespace
                 return;
             SetSinkFactory(nullptr);
             spool->FlushAndShutdown();
-            LOG_INFO("module", "CoaCombatLog: spool flushed and stopped");
+            LOG_INFO("module.combatlog", "CoaCombatLog: spool flushed and stopped");
         }
 
     private:
@@ -965,14 +983,14 @@ namespace
         std::string _directory;
     };
 
-    std::set<uint32> LoadMapIdList(char const* option, char const* fallback, char const* emptyMeaning)
+    std::set<uint32> LoadMapIdList(char const* option, char const* fallback, bool useDefaultOnMalformed = false)
     {
         std::string const text = sConfigMgr->GetOption<std::string>(option, fallback);
-        std::set<uint32> ids = ParseMapIdList(text);
-        if (ids.empty() && text.find_first_not_of(" \t\r\n") != std::string::npos)
-            LOG_WARN("module", "CoaCombatLog: {} \"{}\" holds no valid map id, it is treated as an empty list: {}",
-                option, text, emptyMeaning);
-        return ids;
+        if (auto ids = ParseConfiguredMapIdList(text))
+            return std::move(*ids);
+        LOG_WARN("module.combatlog", "CoaCombatLog: {} \"{}\" holds no valid map id, using {}",
+            option, text, useDefaultOnMalformed ? fallback : "an empty list");
+        return useDefaultOnMalformed ? ParseMapIdList(fallback) : std::set<uint32>{};
     }
 
     Config LoadConfig()
@@ -990,40 +1008,38 @@ namespace
         cfg.spoolMaxBytes = sConfigMgr->GetOption<uint64>("CoaCombatLog.SpoolMaxBytes", defaults.spoolMaxBytes);
         cfg.flushIntervalMs = sConfigMgr->GetOption<uint32>("CoaCombatLog.FlushIntervalMs", defaults.flushIntervalMs);
         cfg.queueCapacity = sConfigMgr->GetOption<uint32>("CoaCombatLog.QueueCapacity", defaults.queueCapacity);
-        cfg.worldBossMapIds = LoadMapIdList("CoaCombatLog.WorldBossMapIds", "880,881,882,883,884,889,890",
-            "no map is logged as a world boss map");
-        cfg.raidMapIds = LoadMapIdList("CoaCombatLog.RaidMapIds", "249,309,409,469,509,531,533",
-            "every raid is logged");
+        cfg.worldBossMapIds = LoadMapIdList("CoaCombatLog.WorldBossMapIds", "880,881,882,883,884,889,890");
+        cfg.raidMapIds = LoadMapIdList("CoaCombatLog.RaidMapIds", "249,309,409,469,509,531,533", true);
         cfg.minSignificantEvents = sConfigMgr->GetOption<uint32>("CoaCombatLog.MinSignificantEvents",
             defaults.minSignificantEvents);
 
         if (cfg.realmName.empty())
         {
-            LOG_WARN("module", "CoaCombatLog: RealmName is empty, using \"{}\"", defaults.realmName);
+            LOG_WARN("module.combatlog", "CoaCombatLog: RealmName is empty, using \"{}\"", defaults.realmName);
             cfg.realmName = defaults.realmName;
         }
         if (cfg.spoolDir.empty())
         {
-            LOG_WARN("module", "CoaCombatLog: SpoolDir is empty, using \"{}\"", defaults.spoolDir);
+            LOG_WARN("module.combatlog", "CoaCombatLog: SpoolDir is empty, using \"{}\"", defaults.spoolDir);
             cfg.spoolDir = defaults.spoolDir;
         }
         if (!cfg.spoolMaxBytes)
         {
-            LOG_WARN("module", "CoaCombatLog: SpoolMaxBytes must be positive, using {}", defaults.spoolMaxBytes);
+            LOG_WARN("module.combatlog", "CoaCombatLog: SpoolMaxBytes must be positive, using {}", defaults.spoolMaxBytes);
             cfg.spoolMaxBytes = defaults.spoolMaxBytes;
         }
         if (!cfg.flushIntervalMs)
         {
-            LOG_WARN("module", "CoaCombatLog: FlushIntervalMs must be positive, using {}", defaults.flushIntervalMs);
+            LOG_WARN("module.combatlog", "CoaCombatLog: FlushIntervalMs must be positive, using {}", defaults.flushIntervalMs);
             cfg.flushIntervalMs = defaults.flushIntervalMs;
         }
         if (!cfg.queueCapacity)
         {
-            LOG_WARN("module", "CoaCombatLog: QueueCapacity must be positive, using {}", defaults.queueCapacity);
+            LOG_WARN("module.combatlog", "CoaCombatLog: QueueCapacity must be positive, using {}", defaults.queueCapacity);
             cfg.queueCapacity = defaults.queueCapacity;
         }
         if (cfg.dungeonMinSpawnMode > 3)
-            LOG_WARN("module", "CoaCombatLog: DungeonMinSpawnMode {} is above every dungeon difficulty, "
+            LOG_WARN("module.combatlog", "CoaCombatLog: DungeonMinSpawnMode {} is above every dungeon difficulty, "
                 "no dungeon is logged", cfg.dungeonMinSpawnMode);
         return cfg;
     }
@@ -1039,7 +1055,7 @@ namespace
         void OnAfterConfigLoad(bool reload) override
         {
             Config cfg = LoadConfig();
-            LOG_INFO("module", "CoaCombatLog: {} (dungeons {} from spawn mode {}, raids {}, world bosses {}), boot {}",
+            LOG_INFO("module.combatlog", "CoaCombatLog: {} (dungeons {} from spawn mode {}, raids {}, world bosses {}), boot {}",
                 cfg.enabled ? "enabled" : "disabled", cfg.logDungeons, cfg.dungeonMinSpawnMode, cfg.logRaids,
                 cfg.logWorldBosses, Collector::Instance().GetBootId());
             bool const enabled = cfg.enabled;
@@ -1051,7 +1067,7 @@ namespace
             if (started && reload)
                 SpoolLifecycle::Instance().RecoverCrashedActiveFiles();
             if (reload)
-                LOG_INFO("module", "CoaCombatLog: configuration reloaded");
+                LOG_INFO("module.combatlog", "CoaCombatLog: configuration reloaded");
         }
 
         void OnStartup() override
@@ -1164,9 +1180,8 @@ namespace
                 absorbed, resisted, blocked, crit };
             collector.Record(map, { source, target }, RosterCheck::FirstSight, [&](InstanceState& state, int64 now)
             {
-                if (significant)
+                if (state.Push(now, std::move(ev)) && significant)
                     ++state.significantEvents;
-                state.Push(now, std::move(ev));
             });
         }
 

@@ -62,7 +62,7 @@ enum class CombatLogDispelOp : uint8
     Interrupt
 };
 
-// Hooks fire only while Map::IsCombatLoggingEnabled() is true for the map of the event.
+// Combat log producers must check Map::IsCombatLoggingEnabled() for the event's map before calling ScriptMgr.
 class CombatLogScript : public ScriptObject
 {
 protected:

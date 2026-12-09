@@ -124,6 +124,14 @@ namespace CoaCombatLog
         return ids;
     }
 
+    inline std::optional<std::set<uint32>> ParseConfiguredMapIdList(std::string_view text)
+    {
+        std::set<uint32> ids = ParseMapIdList(text);
+        if (ids.empty() && text.find_first_not_of(" \t\r\n") != text.npos)
+            return std::nullopt;
+        return ids;
+    }
+
     inline bool IsWorldBossMap(uint32 mapId, Config const& cfg)
     {
         return cfg.worldBossMapIds.contains(mapId);

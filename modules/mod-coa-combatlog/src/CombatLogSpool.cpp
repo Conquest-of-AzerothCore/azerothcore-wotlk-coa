@@ -2,6 +2,7 @@
 
 #include "CompilerDefs.h"
 #include "Log.h"
+#include "ObjectGuid.h"
 
 #include <algorithm>
 #include <array>
@@ -277,7 +278,7 @@ namespace
     class SignificanceCounter
     {
     public:
-        // Same rule as the collector, from the file alone: enc_start, and dmg with amt > 0 from a roster player or a
+        // Same rule as the collector, from the file alone: enc_start, and dmg with amt > 0 from a player or a
         // unit it owns to a target that is neither. Critters and totems cannot be told apart from other creatures
         // in the stream, so damage to them counts here.
         void Add(JsonFields const& fields, ActiveFileScan& scan)
@@ -286,12 +287,10 @@ namespace
             scan.endsWithEnd = type == "end";
             if (type == "meta" && scan.metaUid.empty())
                 scan.metaUid = std::string(Unquote(Field(fields, "uid")));
-            else if (type == "roster")
-                _players.insert(ParseGuid(Field(fields, "g")));
             else if (type == "unit")
             {
                 uint64 const owner = ParseGuid(Field(fields, "own"));
-                if (owner && _players.contains(owner))
+                if (ObjectGuid(owner).IsPlayer())
                     _playerUnits.insert(ParseGuid(Field(fields, "g")));
             }
             else if (type == "enc_start")
@@ -308,10 +307,9 @@ namespace
     private:
         bool IsPlayerSide(uint64 guid) const
         {
-            return guid && (_players.contains(guid) || _playerUnits.contains(guid));
+            return ObjectGuid(guid).IsPlayer() || _playerUnits.contains(guid);
         }
 
-        std::unordered_set<uint64> _players;
         std::unordered_set<uint64> _playerUnits;
     };
 
@@ -380,6 +378,7 @@ struct SpoolManager::Core
         std::mutex lock;
         std::vector<CombatLogEvent> pending;
         bool closed = false;
+        bool broken = false;
         bool finished = false;
         EndReason reason = EndReason::Destroy;
         bool discard = false;
@@ -388,7 +387,6 @@ struct SpoolManager::Core
         // Writer thread only.
         std::vector<CombatLogEvent> spare;
         std::FILE* file = nullptr;
-        bool broken = false;
         uint64 written = 0;
         uint64 lost = 0;
     };
@@ -408,6 +406,7 @@ struct SpoolManager::Core
     std::string const bootId;
     std::function<int64()> const clock;
     std::atomic<uint64> maxBytes;
+    std::atomic<bool> quotaCheckRequested{ true };
     std::atomic<uint32> flushIntervalMs;
     std::atomic<uint32> minSignificantEvents;
 
@@ -465,8 +464,15 @@ struct SpoolManager::Core
                 incoming.clear();
             }
 
+            bool checkQuota = quotaCheckRequested.exchange(false);
             for (ChannelPtr const& channel : channels)
-                Service(*channel, stop);
+                if (Service(*channel, stop))
+                    checkQuota = true;
+            if (checkQuota)
+            {
+                std::lock_guard guard(diskLock);
+                EnforceQuotaLocked();
+            }
             channels.erase(std::remove_if(channels.begin(), channels.end(),
                 [](ChannelPtr const& channel) { return channel->finished; }), channels.end());
 
@@ -480,7 +486,7 @@ struct SpoolManager::Core
     }
 
     // Writes the queued events of one stream; once the stream is closed (or at shutdown) also finalizes it.
-    void Service(Channel& channel, bool shutdown)
+    bool Service(Channel& channel, bool shutdown)
     {
         std::vector<CombatLogEvent> batch = std::move(channel.spare);
         batch.clear();
@@ -499,13 +505,15 @@ struct SpoolManager::Core
                 channel.finished = true;
         }
 
-        if (!batch.empty())
+        bool const hasEvents = !batch.empty();
+        if (hasEvents)
             Write(channel, batch);
         batch.clear();
         channel.spare = std::move(batch);
 
         if (closing)
             Finalize(channel);
+        return hasEvents || closing;
     }
 
     fs::path ActivePath(Channel const& channel) const
@@ -524,7 +532,10 @@ struct SpoolManager::Core
         channel.file = std::fopen(ActivePath(channel).string().c_str(), "ab");
         if (!channel.file)
         {
-            channel.broken = true;
+            {
+                std::lock_guard guard(channel.lock);
+                channel.broken = true;
+            }
             LOG_ERROR("module", "CoaCombatLog: cannot open {}, the events of this instance are dropped",
                 ActivePath(channel).string());
             return false;
@@ -543,16 +554,37 @@ struct SpoolManager::Core
         {
             std::string line = FormatJsonLine(ev);
             line += '\n';
-            if (std::fwrite(line.data(), 1, line.size(), channel.file) == line.size())
-                ++channel.written;
-            else
-                ++channel.lost;
+            if (std::fwrite(line.data(), 1, line.size(), channel.file) != line.size())
+            {
+                Quarantine(channel);
+                return;
+            }
+            ++channel.written;
         }
-        std::fflush(channel.file);
+        if (std::fflush(channel.file) != 0)
+            Quarantine(channel);
+    }
+
+    void Quarantine(Channel& channel)
+    {
+        {
+            std::lock_guard guard(channel.lock);
+            channel.broken = true;
+            channel.pending.clear();
+        }
+        std::fclose(channel.file);
+        channel.file = nullptr;
+
+        fs::path const path = ActivePath(channel);
+        LOG_ERROR("module", "CoaCombatLog: cannot append to {}, moving it to failed/", path.string());
+        std::lock_guard guard(diskLock);
+        MoveToFailed(path);
     }
 
     void Finalize(Channel& channel)
     {
+        if (channel.broken)
+            return;
         uint64 dropped = 0;
         bool discard = false;
         EndReason reason = EndReason::Destroy;
@@ -588,8 +620,7 @@ struct SpoolManager::Core
             MoveToFailed(path);
             return;
         }
-        if (PromoteToReady(path, channel.uid))
-            EnforceQuotaLocked();
+        PromoteToReady(path, channel.uid);
     }
 
     void MoveToFailed(fs::path const& path)
@@ -749,23 +780,24 @@ namespace
             Close(EndReason::Destroy, false);
         }
 
-        void Push(CombatLogEvent&& ev) override
+        bool Push(CombatLogEvent&& ev) override
         {
             bool wake = false;
             {
                 std::lock_guard guard(_channel->lock);
-                if (_channel->closed || _channel->finished)
-                    return;
+                if (_channel->closed || _channel->finished || _channel->broken)
+                    return false;
                 if (_channel->pending.size() >= _channel->capacity)
                 {
                     ++_channel->dropped;
-                    return;
+                    return false;
                 }
                 _channel->pending.push_back(std::move(ev));
                 wake = _channel->pending.size() == WAKE_PENDING_EVENTS;
             }
             if (wake)
                 _core->Wake();
+            return true;
         }
 
         void Close(EndReason reason, bool discard) override
@@ -830,6 +862,8 @@ void SpoolManager::UpdateLimits(Config const& cfg)
     _core->maxBytes.store(cfg.spoolMaxBytes, std::memory_order_relaxed);
     _core->flushIntervalMs.store(std::max<uint32>(1, cfg.flushIntervalMs), std::memory_order_relaxed);
     _core->minSignificantEvents.store(cfg.minSignificantEvents, std::memory_order_relaxed);
+    _core->quotaCheckRequested.store(true);
+    _core->Wake();
 }
 
 std::unique_ptr<ICombatLogSink> SpoolManager::OpenInstance(MetaEvent const& meta, Config const& cfg)
