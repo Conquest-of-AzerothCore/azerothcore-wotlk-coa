@@ -31336,6 +31336,1443 @@
       ],
       "settle_ms": 1600,
       "observe_source": "806201 (the bonus hit of Discovery 500116 Effect[1] aura 42, cast directly as in slope_discovery) Effect[0] SPELL_EFFECT_NORMALIZED_WEAPON_DMG, DmgClass 1 without SPELL_ATTR2_AUTO_REPEAT: BASE_ATTACK (Spell.cpp:616-621), so the main-hand staff 2535 (84.53 to 119.41, normalized speed 3.3) plus attack power / 14 x 3.3, not the wand. Its points: BasePoints 0 + DieSides 1 + RealPointsPerLevel 1.25 x 50 levels (int 62) = 63 at level 60 (class file effect_overrides 806201, ruling G-44: the server follows the DBC value at the cap level), plus the chronomancer_weapon_power_terms terms 0.212 x Arcane spell power + 0.25 x Spirit + 0.1 x ranged attack power (AscensionChronomancerTime.cpp:678-695), read through the 704197 tooltip formula with the measured stats (value_overrides). School Arcane, spell penetration 823764 on the caster: unresisted. 40 casts; the control arm knows 704197 and casts nothing (0 hits of 806201). On Q-ch-18 B (F42 removes the per-level points) the effect_overrides entry and value_overrides go, and the same entry judges the description's base 1."
+    },
+    {
+      "spell": 706973,
+      "name": "Backtrack: the dummy is not yanked before 3.5 s into the aura",
+      "kind": "metric_delta",
+      "variant": "backtrack_before_yank",
+      "label_suffix": "backtrack_before_yank",
+      "quote": "Marks an enemy's location, yanking them back to the location after $d.",
+      "trigger_spell": 706973,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "cast_power": 1376,
+      "learn": [
+        706973
+      ],
+      "dummy_distance": 20,
+      "dummy_walk_out": {
+        "dx": 20,
+        "walk_ms": 3000
+      },
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "distance_2d",
+      "fields": {
+        "target": "dummy"
+      },
+      "before_expected": 40,
+      "expected": 40,
+      "tolerance": 1.5,
+      "wait_ms": 1200,
+      "game_time": {
+        "after": [
+          4050,
+          4450
+        ]
+      },
+      "expire_ms": 500,
+      "observe_source": "706973 DurationIndex 551 = 3500 ms ($d), CastingTimeIndex 10 = 1000 ms: the yank comes 4500 ms after the cast start (backtrack_return fixture: dummy 20 yd out, walked 20 yd more in 3000 ms). A read 4200 ms after the cast start (1200 ms after the walk) finds the dummy still at 40 yd in both phases: the yank is not early. With backtrack_return (after the end) it bounds the 3.5 s from both sides. Tolerance 1.5 yd as backtrack_return.",
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 806165,
+      "name": "Temporal Focus: a silence cast at the caster does not land",
+      "kind": "metric_delta",
+      "variant": "focus_silence_blocked",
+      "label_suffix": "focus_silence_blocked",
+      "quote": "You lock yourself into a perfect moment, removing and becoming immune to banish, silence, and interrupt effects for $d.",
+      "trigger_spell": 806165,
+      "target": "caster",
+      "cast_in_before": false,
+      "cast_power": 1376,
+      "measure_actor": "caster",
+      "select_dummy": true,
+      "dummy_casts_at_caster": {
+        "spell": 15487,
+        "casts": 1,
+        "gap_ms": 1000,
+        "lead_ms": 100,
+        "hit": true
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 15487
+      },
+      "before_expected": 1,
+      "expected": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "tolerance": 0,
+      "observe_source": "806165 Effect[0] aura 77 MECHANIC_IMMUNITY mechanics 9 (silence), 26, 18 (banish). The dummy casts Silence 15487 at the caster once (dummy_casts_at_caster, lead 100 ms). Before: no Temporal Focus, the silence lands (1); after: cast, it does not (0). Own-cast contrast. Deterministic.",
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 806165,
+      "name": "Temporal Focus lasts 10 s (held 9500, gone 10500)",
+      "kind": "metric_delta",
+      "variant": "focus_lasts",
+      "label_suffix": "focus_lasts",
+      "quote": "You lock yourself into a perfect moment, removing and becoming immune to banish, silence, and interrupt effects for $d.",
+      "trigger_spell": 806165,
+      "target": "caster",
+      "cast_power": 1376,
+      "metric": "aura",
+      "fields": {
+        "spell": 806165,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "wait_ms": 9500,
+      "expiry_wait_ms": 1000,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          9350,
+          9750
+        ],
+        "expired": [
+          10250,
+          10800
+        ]
+      },
+      "expire_ms": 500,
+      "tolerance": 0,
+      "observe_source": "806165 DurationIndex 1 = 10000 ms ($d), instant. Held 9500, gone 10500.",
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 560382,
+      "name": "Ripple (Renewal): heal per tick with 0 spell power",
+      "kind": "metric_delta",
+      "variant": "ripple_renewal_tick",
+      "label_suffix": "ripple_renewal_tick",
+      "quote": "Ripple periodically heals allies within $560385a yds for ${$560385m1+$560385ppl1+$SP*0.125} every $560384t sec.",
+      "target": "caster",
+      "phase_auras": [
+        [
+          806290,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "caster_health": [
+        20000,
+        500000
+      ],
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 560385,
+        "target": "caster"
+      },
+      "ratio_to_metric": {
+        "metric": "spell_heal_count",
+        "fields": {
+          "spell": 560385,
+          "target": "caster"
+        },
+        "increments": true,
+        "zero_base_before": true
+      },
+      "before_expected": 0,
+      "expected": 56.5,
+      "tolerance": 0.5,
+      "wait_ms": 2300,
+      "trigger_spell": 806296,
+      "gate_spell": 806301,
+      "cast_power": 1376,
+      "expire_ms": 7000,
+      "observe_source": "560385 BasePoints 35 + 1, RealPointsPerLevel 0.7 x 50 = 71 at level 60 plus 0.125 x SP (0): 71, x0.8 (887010) = 56.8: 56 or 57 per tick after the engine rounding, so the mean heal per tick (total over count) is read against 56.5 with tolerance 0.5. renewal_ticks fixture (Aeon of Renewal set), caster at 20000 of 500000 health, crits off. Deterministic per tick.",
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 560382,
+      "name": "Ripple (Renewal): heal per tick with 1000 spell power",
+      "kind": "metric_delta",
+      "variant": "ripple_renewal_sp",
+      "label_suffix": "ripple_renewal_sp",
+      "quote": "Ripple periodically heals allies within $560385a yds for ${$560385m1+$560385ppl1+$SP*0.125} every $560384t sec.",
+      "target": "caster",
+      "phase_auras": [
+        [
+          806290,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          10030,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ],
+        [
+          10030,
+          0,
+          1000
+        ]
+      ],
+      "caster_health": [
+        20000,
+        500000
+      ],
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 560385,
+        "target": "caster"
+      },
+      "ratio_to_metric": {
+        "metric": "spell_heal_count",
+        "fields": {
+          "spell": 560385,
+          "target": "caster"
+        },
+        "increments": true,
+        "zero_base_before": true
+      },
+      "before_expected": 0,
+      "expected": 156.5,
+      "tolerance": 0.5,
+      "wait_ms": 2300,
+      "trigger_spell": 806296,
+      "gate_spell": 806301,
+      "cast_power": 1376,
+      "expire_ms": 7000,
+      "observe_source": "560385 BasePoints 35 + 1, RealPointsPerLevel 0.7 x 50 = 71 at level 60 plus 0.125 x SP (1000): 196, x0.8 (887010) = 156.8: 56 or 57 per tick after the engine rounding, so the mean heal per tick (total over count) is read against 156.5 with tolerance 0.5. renewal_ticks fixture (Aeon of Renewal set), caster at 20000 of 500000 health, crits off. Deterministic per tick.",
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 560382,
+      "name": "Ripple (Renewal): an ally at 38 yd is healed",
+      "kind": "metric_delta",
+      "variant": "ripple_renewal_reach",
+      "label_suffix": "ripple_renewal_reach",
+      "quote": "Ripple periodically heals allies within $560385a yds for ${$560385m1+$560385ppl1+$SP*0.125} every $560384t sec.",
+      "target": "caster",
+      "phase_auras": [
+        [
+          806290,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 1,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_heal_count",
+            "fields": {
+              "spell": 560385,
+              "target": "ally"
+            },
+            "before_expected": 0,
+            "expected": 4,
+            "tolerance": 0,
+            "source": "ally at 38 yd, radius 40 yd"
+          }
+        ]
+      },
+      "ally_offsets": {
+        "ally": 38
+      },
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 560385,
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 4,
+      "wait_ms": 2300,
+      "trigger_spell": 806296,
+      "gate_spell": 806301,
+      "cast_power": 1376,
+      "expire_ms": 7000,
+      "tolerance": 0,
+      "observe_source": "560385 RadiusIndex 23 = 40 yd ($560385a). A grouped ally at 38 yd (ally_offsets): 4 heals of 560385 in 2300 ms (4 on the caster, renewal_ticks).",
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 560382,
+      "name": "Ripple (Renewal): an ally at 42 yd is not healed",
+      "kind": "metric_delta",
+      "variant": "ripple_renewal_out",
+      "label_suffix": "ripple_renewal_out",
+      "quote": "Ripple periodically heals allies within $560385a yds for ${$560385m1+$560385ppl1+$SP*0.125} every $560384t sec.",
+      "target": "caster",
+      "phase_auras": [
+        [
+          806290,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 1,
+        "arms": [
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "spell_heal_count",
+            "fields": {
+              "spell": 560385,
+              "target": "ally"
+            },
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "ally at 42 yd, radius 40 yd"
+          }
+        ]
+      },
+      "ally_offsets": {
+        "ally": 42
+      },
+      "metric": "spell_heal_count",
+      "fields": {
+        "spell": 560385,
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 4,
+      "wait_ms": 2300,
+      "trigger_spell": 806296,
+      "gate_spell": 806301,
+      "cast_power": 1376,
+      "expire_ms": 7000,
+      "tolerance": 0,
+      "observe_source": "560385 RadiusIndex 23 = 40 yd ($560385a). A grouped ally at 42 yd (ally_offsets): 0 heals of 560385 in 2300 ms (4 on the caster, renewal_ticks).",
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 560386,
+      "name": "Ripple (Oblivion): damage per tick with 0 spell power",
+      "kind": "metric_delta",
+      "variant": "ripple_oblivion_tick",
+      "label_suffix": "ripple_oblivion_tick",
+      "quote": "Ripple deals periodic damage to enemies within $560388a yds for ${$560387m1+$560387ppl1+$SP*0.385} every $560388t sec.",
+      "target": "dummy",
+      "dummy_distance": 8,
+      "phase_auras": [
+        [
+          806293,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 560387,
+        "target": "dummy"
+      },
+      "ratio_to_metric": {
+        "metric": "spell_damage_count",
+        "fields": {
+          "spell": 560387,
+          "target": "dummy"
+        },
+        "increments": true,
+        "zero_base_before": true
+      },
+      "before_expected": 0,
+      "expected": 156,
+      "tolerance": 0.5,
+      "wait_ms": 2300,
+      "trigger_spell": 806296,
+      "gate_spell": 806301,
+      "cast_power": 1376,
+      "expire_ms": 7000,
+      "observe_source": "560387 BasePoints 37 + 1 plus the points-per-level term 118 at level 60 = 156, plus 0.385 x SP (0) = 156; damage not tuned. oblivion_ticks fixture (dummy 8 yd), crits and resistances off; mean damage per tick (total over count) against 156, tolerance 0.5. Deterministic.",
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 560386,
+      "name": "Ripple (Oblivion): damage per tick with 1000 spell power",
+      "kind": "metric_delta",
+      "variant": "ripple_oblivion_sp",
+      "label_suffix": "ripple_oblivion_sp",
+      "quote": "Ripple deals periodic damage to enemies within $560388a yds for ${$560387m1+$560387ppl1+$SP*0.385} every $560388t sec.",
+      "target": "dummy",
+      "dummy_distance": 8,
+      "phase_auras": [
+        [
+          806293,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          10030,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ],
+        [
+          10030,
+          0,
+          1000
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 560387,
+        "target": "dummy"
+      },
+      "ratio_to_metric": {
+        "metric": "spell_damage_count",
+        "fields": {
+          "spell": 560387,
+          "target": "dummy"
+        },
+        "increments": true,
+        "zero_base_before": true
+      },
+      "before_expected": 0,
+      "expected": 541,
+      "tolerance": 0.5,
+      "wait_ms": 2300,
+      "trigger_spell": 806296,
+      "gate_spell": 806301,
+      "cast_power": 1376,
+      "expire_ms": 7000,
+      "observe_source": "560387 BasePoints 37 + 1 plus the points-per-level term 118 at level 60 = 156, plus 0.385 x SP (1000) = 541; damage not tuned. oblivion_ticks fixture (dummy 8 yd), crits and resistances off; mean damage per tick (total over count) against 541, tolerance 0.5. Deterministic.",
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 560386,
+      "name": "Ripple (Oblivion): dummy at 38 yd",
+      "kind": "metric_delta",
+      "variant": "ripple_oblivion_edge",
+      "label_suffix": "ripple_oblivion_edge",
+      "quote": "Ripple deals periodic damage to enemies within $560388a yds for ${$560387m1+$560387ppl1+$SP*0.385} every $560388t sec.",
+      "target": "dummy",
+      "dummy_distance": 38,
+      "phase_auras": [
+        [
+          806293,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 560387,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 4,
+      "wait_ms": 2300,
+      "trigger_spell": 806296,
+      "gate_spell": 806301,
+      "cast_power": 1376,
+      "expire_ms": 7000,
+      "tolerance": 0,
+      "observe_source": "oblivion_ticks fixture with the dummy at 38 yd: the tooltip's $560388a reads 560388 RadiusIndex 23 = 40 yd, so a dummy at 38 yd is hit 4 times; 560387 itself has RadiusIndex 9 = 20 yd, so the data predicts 0: an expected alert (text lane).",
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 560386,
+      "name": "Ripple (Oblivion): dummy at 42 yd",
+      "kind": "metric_delta",
+      "variant": "ripple_oblivion_out",
+      "label_suffix": "ripple_oblivion_out",
+      "quote": "Ripple deals periodic damage to enemies within $560388a yds for ${$560387m1+$560387ppl1+$SP*0.385} every $560388t sec.",
+      "target": "dummy",
+      "dummy_distance": 42,
+      "phase_auras": [
+        [
+          806293,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 560387,
+        "target": "dummy"
+      },
+      "before_expected": 0,
+      "expected": 0,
+      "wait_ms": 2300,
+      "trigger_spell": 806296,
+      "gate_spell": 806301,
+      "cast_power": 1376,
+      "expire_ms": 7000,
+      "tolerance": 0,
+      "observe_source": "oblivion_ticks fixture with the dummy at 42 yd: outside 40 yd (tooltip) and 20 yd (560387): no tick.",
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 560393,
+      "name": "Ripple (Protection): the absorb takes 420 of a strike",
+      "kind": "metric_delta",
+      "variant": "ripple_protection_amount",
+      "label_suffix": "ripple_protection_amount",
+      "quote": "Ripple now places a damage absorb for ${$560394m1+$560394ppl1+$BH*0.75} on allies within $560394a yds for the duration of its channel.",
+      "target": "caster",
+      "phase_auras": [
+        [
+          806292,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "caster_health": [
+        20000,
+        20000
+      ],
+      "after_trigger_strike": {
+        "spell": 41394,
+        "delay_ms": 1000,
+        "count": 1,
+        "wait_ms": 200
+      },
+      "metric": "spell_absorb_total",
+      "fields": {
+        "spell": 41394,
+        "caster": "striker",
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 420,
+      "wait_ms": 500,
+      "trigger_spell": 806296,
+      "gate_spell": 806301,
+      "cast_power": 1376,
+      "expire_ms": 7000,
+      "tolerance": 0,
+      "observe_source": "560394 BasePoints 149 + 1 plus the points-per-level term 270 at level 60 = 420, BH 0 (absorbs are not healing done: no 887010 factor). protection_present fixture (Aeon of Protection 806292 set); one strike 41394 (above 1000 damage, cultist above_80) 1000 ms into the channel: absorbed 420. Before: no Eternity Warper, no absorb (0). Deterministic.",
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 560393,
+      "name": "Ripple (Protection): an ally at 13 yd gets the absorb",
+      "kind": "metric_delta",
+      "variant": "ripple_protection_reach",
+      "label_suffix": "ripple_protection_reach",
+      "quote": "Ripple now places a damage absorb for ${$560394m1+$560394ppl1+$BH*0.75} on allies within $560394a yds for the duration of its channel.",
+      "target": "caster",
+      "phase_auras": [
+        [
+          806292,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 1,
+        "arms": [
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 560394
+            },
+            "before_expected": 0,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "ally at 13 yd, radius 15 yd"
+          }
+        ]
+      },
+      "ally_offsets": {
+        "ally": 13
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 560394,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 1000,
+      "trigger_spell": 806296,
+      "gate_spell": 806301,
+      "cast_power": 1376,
+      "expire_ms": 7000,
+      "tolerance": 0,
+      "observe_source": "560394 RadiusIndex 18 = 15 yd ($560394a). A grouped ally at 13 yd (ally_offsets): 560394 on the ally 1 1000 ms into the channel; the caster's own absorb is protection_present.",
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 560393,
+      "name": "Ripple (Protection): an ally at 17 yd does not get the absorb",
+      "kind": "metric_delta",
+      "variant": "ripple_protection_out",
+      "label_suffix": "ripple_protection_out",
+      "quote": "Ripple now places a damage absorb for ${$560394m1+$560394ppl1+$BH*0.75} on allies within $560394a yds for the duration of its channel.",
+      "target": "caster",
+      "phase_auras": [
+        [
+          806292,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "ally_arm": {
+        "allies": 1,
+        "arms": [
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "aura",
+            "fields": {
+              "spell": 560394
+            },
+            "before_expected": 0,
+            "expected": 0,
+            "tolerance": 0,
+            "source": "ally at 17 yd, radius 15 yd"
+          }
+        ]
+      },
+      "ally_offsets": {
+        "ally": 17
+      },
+      "metric": "aura",
+      "fields": {
+        "spell": 560394,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 1000,
+      "trigger_spell": 806296,
+      "gate_spell": 806301,
+      "cast_power": 1376,
+      "expire_ms": 7000,
+      "tolerance": 0,
+      "observe_source": "560394 RadiusIndex 18 = 15 yd ($560394a). A grouped ally at 17 yd (ally_offsets): 560394 on the ally 0 1000 ms into the channel; the caster's own absorb is protection_present.",
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 806302,
+      "name": "Shimmer: one stack raises healing done by 2%",
+      "kind": "hit_ratio",
+      "variant": "shimmer_heal",
+      "label_suffix": "shimmer_heal",
+      "quote": "and healing for $806303d,",
+      "observe_spell": 504575,
+      "cast_power": 1376,
+      "learn": [
+        504575
+      ],
+      "critical": false,
+      "metric": "spell_heal_total",
+      "caster": "caster",
+      "target": "ally",
+      "target_health_pct": 50,
+      "ally_distance": 5,
+      "trials": 10,
+      "expected": 1.02,
+      "band_points": 1,
+      "control": {
+        "auras": [
+          [
+            10030,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10030,
+            0,
+            10000
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            10030,
+            1
+          ],
+          [
+            806303,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10030,
+            0,
+            10000
+          ]
+        ]
+      },
+      "observe_source": "806303 Effect[1] aura 136 MOD_HEALING_DONE_PERCENT +2 % (Spell.dbc; the quote names healing, its percent is the DBC's). Epoch 504575 (797 + 1..44, 0.5 SP, x0.8) with +10000 spell power: 4638..4673, spread +-0.4 %; 10 non-critical heals per arm: ratio se 0.1 %, 99.9 % half-width 0.33 point inside a 1-point band; the control 1.00 misses 1.02 by 20 errors."
+    },
+    {
+      "spell": 806337,
+      "name": "Hourglass: the forced proc raises haste by 25%",
+      "kind": "metric_delta",
+      "variant": "hourglass_haste",
+      "label_suffix": "hourglass_haste",
+      "quote": "Periodic damage dealt now has a $h% chance to grant you $504726s1% increased haste for $504726d.",
+      "trigger_spell": 574345,
+      "gate_spell": 806337,
+      "forced_roll": 806337,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1376,
+      "metric": "cast_speed_multiplier",
+      "fields": {},
+      "before_expected": 1.0,
+      "expected": 0.8,
+      "tolerance": 0.0005,
+      "wait_ms": 1900,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          504726,
+          0,
+          "caster",
+          "caster"
+        ]
+      ],
+      "expire_ms": 500,
+      "observe_source": "806337 procs 504726 (Effect[0] aura 216 HASTE_SPELLS +25 %, DurationIndex 28 = 5000 ms); roll forced (forced_roll). One Unmake 574345 at the dummy, read 1900 ms after: cast_speed_multiplier 1.0 without the talent, 1/1.25 = 0.8 with it (re_haste fixture). 504726 cleared at phase start. Deterministic.",
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 806337,
+      "name": "Hourglass haste lasts 5 s (held 4700, gone 5300)",
+      "kind": "metric_delta",
+      "variant": "hourglass_lasts",
+      "label_suffix": "hourglass_lasts",
+      "quote": "Periodic damage dealt now has a $h% chance to grant you $504726s1% increased haste for $504726d.",
+      "trigger_spell": 504726,
+      "target": "caster",
+      "cast_power": 1376,
+      "metric": "aura",
+      "fields": {
+        "spell": 504726,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "wait_ms": 4700,
+      "expiry_wait_ms": 600,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          4550,
+          4950
+        ],
+        "expired": [
+          5050,
+          5600
+        ]
+      },
+      "expire_ms": 500,
+      "tolerance": 0,
+      "observe_source": "504726 DurationIndex 28 = 5000 ms; cast directly at the caster. Held 4700, gone 5300.",
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 807690,
+      "name": "End of Time: the damage-reduction debuff lasts 4 s after the Clasp ends",
+      "kind": "metric_delta",
+      "variant": "clasp_debuff_lasts",
+      "label_suffix": "clasp_debuff_lasts",
+      "quote": "At the end of the duration of Clasp of Infinity, you launch an Anomaly Spike at affected enemies and their damage dealt is reduced by $525050s2% for $525050d.",
+      "trigger_spell": 805847,
+      "target": "dummy",
+      "cast_power": 1376,
+      "metric": "aura",
+      "fields": {
+        "spell": 525050,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "wait_ms": 7500,
+      "expiry_wait_ms": 1000,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          7350,
+          7750
+        ],
+        "expired": [
+          8250,
+          8800
+        ]
+      },
+      "gate_spell": 807690,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "expire_ms": 500,
+      "tolerance": 0,
+      "observe_source": "Clasp of Infinity 805847 DurationIndex 35 = 4000 ms, instant; 525050 DurationIndex 35 = 4000 ms, cast at the Clasp end (eot_debuff): present 7500 ms and gone 8500 ms after the Clasp cast on the dummy.",
+      "void_on_cast_failure": true,
+      "measure_actor": "dummy"
+    },
+    {
+      "spell": 807690,
+      "name": "End of Time: the debuffed enemy deals 10% less damage",
+      "kind": "metric_delta",
+      "variant": "clasp_damage_done",
+      "label_suffix": "clasp_damage_done",
+      "quote": "At the end of the duration of Clasp of Infinity, you launch an Anomaly Spike at affected enemies and their damage dealt is reduced by $525050s2% for $525050d.",
+      "trigger_spell": 60229,
+      "target": "caster",
+      "select_dummy": true,
+      "cast_power": 1376,
+      "caster_health": [
+        100000,
+        100000
+      ],
+      "after_auras": [
+        [
+          525050,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ],
+      "dummy_casts_at_caster": {
+        "spell": 41394,
+        "casts": 1,
+        "gap_ms": 1000,
+        "lead_ms": 100,
+        "hit": true
+      },
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 41394,
+        "target": "caster"
+      },
+      "before_expected": 1100,
+      "expected": 990,
+      "expected_ratio": 0.9,
+      "tolerance": 0.002,
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "observe_source": "525050 Effect[1] aura 79 MOD_DAMAGE_PERCENT_DONE MiscValue 126, BasePoints -11 + 1 = -10 % ($525050s2). 525050 set on the dummy in the after phase (after_auras; its arrival at the Clasp end is eot_debuff); the dummy casts 41394 (1100 Holy, fixed, magic: inside MiscValue 126) at the caster once: 1100 before, 990 after (expected_ratio 0.9). A creature spell crit would break the exact ratio: the entry is single-strike, so a crit fails it (not observed in the cultist above_80 strikes of 41394; unverified for this fixture). Deterministic.",
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 803897,
+      "name": "Time Out!: damage taken -90%",
+      "kind": "taken_hit",
+      "variant": "timeout_taken",
+      "label_suffix": "timeout_taken",
+      "quote": "While active, your damage taken is reduced by $s1% but any direct damage taken may end the effect.",
+      "judge": "damage_ratio",
+      "strike_spell": 41394,
+      "trials": 4,
+      "expected": 0.1,
+      "arms": [
+        {
+          "name": "control"
+        },
+        {
+          "name": "treatment",
+          "casts": [
+            [
+              803897,
+              "caster"
+            ]
+          ]
+        }
+      ],
+      "caster_health_pct": 100,
+      "caster_max_health": 100000,
+      "observe_source": "803897 Effect[0] BasePoints -91 + 1 = -90 % ($s1) through the stasis 802228. 41394 (1100 Holy, fixed: BasePoints 1099, DieSides 1, DmgClass magic, instant) strikes the caster once per trial (Holy: inside every school mask, no resistance); the treatment casts Time Out! at itself before every strike (the cast step resets its 180000 ms cooldown), the control not. Non-critical strikes: 110 against 1100, ratio 0.10; fixed damage, no spread: residual failure 0. The break after the strike does not touch the measured hit."
+    },
+    {
+      "spell": 804444,
+      "name": "Persistent Vigilance: 1 stack(s) of 804445 cut damage taken to x0.97",
+      "kind": "taken_hit",
+      "variant": "pv_taken_1",
+      "label_suffix": "pv_taken_1",
+      "quote": "When hit by a damaging critical strike, your damage taken is reduced by $804445s1%,",
+      "judge": "damage_ratio",
+      "strike_spell": 41394,
+      "trials": 4,
+      "expected": 0.97,
+      "arms": [
+        {
+          "name": "control"
+        },
+        {
+          "name": "treatment",
+          "auras": [
+            [
+              804445,
+              1
+            ]
+          ],
+          "refresh": true
+        }
+      ],
+      "caster_health_pct": 100,
+      "caster_max_health": 100000,
+      "observe_source": "804445 Effect[0] -3 % damage taken per stack ($804445s1), StackAmount 3, DurationIndex 27 = 3000 ms: 1 stack(s) set before every strike (refresh, the aura is shorter than the arm); fixed Holy strike 41394 (1100): ratio 0.97. The crit trigger itself is crit_stack/stacks_three. Residual failure 0."
+    },
+    {
+      "spell": 804444,
+      "name": "Persistent Vigilance: 3 stack(s) of 804445 cut damage taken to x0.91",
+      "kind": "taken_hit",
+      "variant": "pv_taken_3",
+      "label_suffix": "pv_taken_3",
+      "quote": "When hit by a damaging critical strike, your damage taken is reduced by $804445s1%,",
+      "judge": "damage_ratio",
+      "strike_spell": 41394,
+      "trials": 4,
+      "expected": 0.91,
+      "arms": [
+        {
+          "name": "control"
+        },
+        {
+          "name": "treatment",
+          "auras": [
+            [
+              804445,
+              3
+            ]
+          ],
+          "refresh": true
+        }
+      ],
+      "caster_health_pct": 100,
+      "caster_max_health": 100000,
+      "observe_source": "804445 Effect[0] -3 % damage taken per stack ($804445s1), StackAmount 3, DurationIndex 27 = 3000 ms: 3 stack(s) set before every strike (refresh, the aura is shorter than the arm); fixed Holy strike 41394 (1100): ratio 0.91. The crit trigger itself is crit_stack/stacks_three. Residual failure 0."
+    },
+    {
+      "spell": 804444,
+      "name": "Persistent Vigilance: 1 stack(s) raise healing received to x1.05",
+      "kind": "hit_ratio",
+      "variant": "pv_heal_1",
+      "label_suffix": "pv_heal_1",
+      "quote": "and healing received is increased by $804445s2% for $804445d,",
+      "observe_spell": 572361,
+      "cast_power": 1376,
+      "critical": false,
+      "trials": 12,
+      "expected": 1.05,
+      "target": "caster",
+      "target_health_pct": 50,
+      "control": {
+        "auras": []
+      },
+      "treatment": {
+        "auras": [
+          [
+            804445,
+            1
+          ]
+        ]
+      },
+      "observe_source": "804445 Effect[1] aura 319 MOD_HEALING_RECEIVED_PCT? +5 % per stack ($804445s2): 1 stack(s) on the caster before every observed self cast of Fabric of Time 572361 (805..834 x0.8, spread +-1.8 %, sd 1.0 %). 12 non-critical heals per arm: ratio se 0.42 %, 99.9 % half-width 1.4 points inside the 2-point band; the control (1.00) misses 1.05 by over 10 errors."
+    },
+    {
+      "spell": 804444,
+      "name": "Persistent Vigilance: 3 stack(s) raise healing received to x1.15",
+      "kind": "hit_ratio",
+      "variant": "pv_heal_3",
+      "label_suffix": "pv_heal_3",
+      "quote": "and healing received is increased by $804445s2% for $804445d,",
+      "observe_spell": 572361,
+      "cast_power": 1376,
+      "critical": false,
+      "trials": 12,
+      "expected": 1.15,
+      "target": "caster",
+      "target_health_pct": 50,
+      "control": {
+        "auras": []
+      },
+      "treatment": {
+        "auras": [
+          [
+            804445,
+            3
+          ]
+        ]
+      },
+      "observe_source": "804445 Effect[1] aura 319 MOD_HEALING_RECEIVED_PCT? +5 % per stack ($804445s2): 3 stack(s) on the caster before every observed self cast of Fabric of Time 572361 (805..834 x0.8, spread +-1.8 %, sd 1.0 %). 12 non-critical heals per arm: ratio se 0.42 %, 99.9 % half-width 1.4 points inside the 2-point band; the control (1.00) misses 1.15 by over 10 errors."
+    },
+    {
+      "spell": 804444,
+      "name": "Persistent Vigilance: the stack is still held 2700 ms after the crit",
+      "kind": "metric_delta",
+      "variant": "pv_held_2700",
+      "label_suffix": "pv_held_2700",
+      "quote": "and healing received is increased by $804445s2% for $804445d,",
+      "trigger_spell": 60235,
+      "target": "caster",
+      "cast_power": 1376,
+      "gate_spell": 804444,
+      "strike": {
+        "spell": 41394,
+        "health": 100000,
+        "max_health": 100000,
+        "count": 1,
+        "wait_ms": 300,
+        "triggered": false,
+        "after_trigger_ms": 500
+      },
+      "phase_auras": [
+        [
+          213,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 804445
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "wait_ms": 2700,
+      "expire_ms": 500,
+      "tolerance": 0,
+      "observe_source": "804445 DurationIndex 27 = 3000 ms ($804445d). crit_stack fixture, read 2700 ms after the strike instead of 200: 1 stack (with expires at 3500: 0, the end lies in (2700, 3500]).",
+      "void_on_cast_failure": true
+    },
+    {
+      "spell": 804462,
+      "name": "Time Out! with 804462: the reduction is cut by 75% (damage taken x0.775)",
+      "kind": "taken_hit",
+      "variant": "to_shared_taken",
+      "label_suffix": "to_shared_taken",
+      "quote": "Your Time Out! no longer breaks on damage, but reduces its damage reduction by $s3%.",
+      "judge": "damage_ratio",
+      "strike_spell": 41394,
+      "trials": 4,
+      "expected": 0.775,
+      "arms": [
+        {
+          "name": "control",
+          "learn": [
+            804462
+          ]
+        },
+        {
+          "name": "treatment",
+          "learn": [
+            804462
+          ],
+          "casts": [
+            [
+              803897,
+              "caster"
+            ]
+          ]
+        }
+      ],
+      "caster_health_pct": 100,
+      "caster_max_health": 100000,
+      "observe_source": "804462 Effect[2] -75 % of Time Out!'s -90 % ($s3): -22.5 %, an integer aura amount of -22 (truncated), so 0.775 by the text and 0.78 by the integer amount (the readback 804462 taken measured 780 for an expected 775); both lie inside the 2-point band around 0.775. Both arms learn 804462; the treatment casts Time Out! before every strike. Fixed strike: residual failure 0. Without 804462 working (0.10) or without Time Out (1.00) the ratio misses by far."
+    },
+    {
+      "spell": 804452,
+      "name": "Conduction Burst: Shatter Echo +20% while Aether Compression is active",
+      "kind": "hit_ratio",
+      "variant": "cb_aether",
+      "label_suffix": "cb_aether",
+      "quote": "Your Shatter Echo now deals $s1% additional damage while a Continuum spell is active.",
+      "expected": 1.2,
+      "cast_power": 1376,
+      "critical": false,
+      "trials": 83,
+      "parts": 6,
+      "void_on_cast_failure": true,
+      "expected_source": "As cb_core with Aether Compression 804436 (SpellFamilyFlags[2] 8, a Continuum spell on 804452's mask; Effect[1] aura 108 SPELLMOD_DAMAGE 0 on mask word 2 16 = Shatter Echo, raised to +20 by 804452 SPELLMOD_EFFECT2): 1.20. Both arms cast Aether Compression before every Shatter Echo; treatment knows 804452.",
+      "observe_spell": 572417,
+      "learn": [
+        572417,
+        804436
+      ],
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "casts": [
+          804436
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ]
+        ],
+        "learn": [
+          804452
+        ],
+        "casts": [
+          804436
+        ]
+      }
+    },
+    {
+      "spell": 583245,
+      "name": "Chaotic Time: every Unmake periodic tick casts the cooldown cut 583258 (21 of 21 over three casts, no forced roll)",
+      "kind": "metric_delta",
+      "variant": "chaotic_time_every_tick",
+      "label_suffix": "chaotic_time_every_tick",
+      "quote": "In addition, periodic damage dealt now reduces the cooldown of Incarnation of Chaos by $/1000;583258S1 sec.",
+      "trigger_spell": 574345,
+      "gate_spell": 583245,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1376,
+      "metric": "spell_cast_count",
+      "fields": {
+        "spell": 583258
+      },
+      "before_expected": 0,
+      "expected": 21,
+      "tolerance": 0,
+      "wait_ms": 4000,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Tooltip of 583245: periodic damage dealt reduces the cooldown (no chance stated): every periodic damage tick. Unmake 574345 DurationIndex 65 = 1500 ms, EffectAmplitude 250, AttributesEx5 0x200 (first tick at apply): 7 ticks on the dummy (spell penetration 823764 so every tick deals damage). 583245 Effect[2] aura 42 -> 583258; spell_proc 583245 Chance 100, ProcFlags 262144 (rev_20260919_50). Without the talent 0 casts of 583258, with it 7. A server rolling 583258's ProcChance 50 would read 7 with probability 0.8 % (alert otherwise). Three Unmake casts 1700 ms apart in both phases (M-4-11): 21 ticks, so a server that rolled 583258's ProcChance 50 would read 21 with probability 0.5^21 = 5e-7.",
+      "after_trigger_casts": [
+        {
+          "spell": 574345,
+          "delay_ms": 1700,
+          "target": "dummy",
+          "in_before": true
+        },
+        {
+          "spell": 574345,
+          "delay_ms": 1700,
+          "target": "dummy",
+          "in_before": true
+        }
+      ]
+    },
+    {
+      "spell": 806216,
+      "name": "Wand Mastery with Paradox Cannon active and Conduction Burst known: 35 % by the text (the DBC predicts 55 %)",
+      "kind": "flat_chance_rate",
+      "variant": "wm_rate_paradox_cb",
+      "label_suffix": "wm_rate_paradox_cb",
+      "quote": "While Paradox Cannon is active, the chance to trigger this effect is increased by $806203s2%.",
+      "chance_pct": 35,
+      "trigger_spell": 520707,
+      "trigger_target": "dummy",
+      "dummy_distance": 3,
+      "cast_power": 1376,
+      "attempt_auras": [
+        {
+          "spell": 823764,
+          "stacks": 1,
+          "source": "precondition fixture: caster aura 823764 (spell penetration, target resistance -9999 on all schools) so every hit lands for damage and enters the proc check (test-only aura, no player cast)"
+        },
+        {
+          "spell": 806203,
+          "stacks": 1,
+          "source": "precondition fixture: Paradox Cannon on the caster (+10 chance of success on Wand Mastery)"
+        }
+      ],
+      "cast_wait_ms": 5500,
+      "trial": {
+        "metric": "spell_damage_count",
+        "spell": 520707,
+        "target": "dummy"
+      },
+      "event": {
+        "metric": "spell_cast_count",
+        "spell": 704481
+      },
+      "cycles": 198,
+      "unlearned_cycles": 3,
+      "trials_per_cycle": 1,
+      "parts": 16,
+      "streams": 8,
+      "isolation": {
+        "reach_yd": 8,
+        "source": "Wand of Time / Artificer's Wand hit one enemy (the Wand of Time jump radius is 7.5 yd and needs Flux Emitter, not learned); the streams stand 100/(streams-1) = 14.3 yd apart (beyond 8 + 2 x 2 yd) and are ungrouped."
+      },
+      "observe_source": "Spell.dbc 806216 ProcChance 25 ($h), Effect[0] aura 42 -> 704481 (Crystal Cannon aura: periodic trigger 560134 every 500 ms); Paradox Cannon 806203 Effect[1] aura 107 misc 18 (SPELLMOD_CHANCE_OF_SUCCESS) BasePoints 9 + 1 = +10 ($806203s2); spell_proc 806216: family mask 0/1048576/16, ProcFlags 256, SpellPhaseMask 2, Chance 25. Each cycle casts Wand of Time 520707 and waits 5500 ms; trials are its landed hits on the dummy, events the 704481 casts. Paradox Cannon 806203 is set on the caster as a precondition fixture before every cast (it also generates fragments, which do not change the chance). Control: 3 x 1 x 16 x 8 = 384 trials, expects 0 events. Treatment: 198 x 1 x 16 x 8 = 25344 trials (>= 25271, the flip-proof size for 35 % with the band over 16 parts). Conduction Burst 804452 learned in the treatment arm with Wand Mastery (the control arm learns neither): Q-ch-15 pre-measure (M-4-4). Expected 35 % by the text of Wand Mastery 806216 (25 % + 10 % of Paradox Cannon); the DBC predicts 25 + 10 + 20 = 55 % (M-3-4), so an alert is expected and its measured rate goes on the card.",
+      "talents": [
+        806216,
+        804452
+      ]
+    },
+    {
+      "spell": 704197,
+      "name": "Discovery bonus hit ranged attack power term: 0.1",
+      "kind": "hit_ratio",
+      "variant": "rap_slope",
+      "label_suffix": "rap_slope",
+      "quote": "your next Wand of Time or Artificer's Wand causes an additional ${$806201m1+$spa*0.212+$spi*0.25+$RAP*0.1} Arcane Damage, scaling with Spirit.",
+      "observe_spell": 806201,
+      "cast_power": 1376,
+      "learn": [
+        806201
+      ],
+      "critical": false,
+      "void_on_cast_failure": true,
+      "trials": 22,
+      "expected": 0.1,
+      "control": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10031,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10031,
+            1,
+            1000
+          ]
+        ]
+      },
+      "treatment": {
+        "auras": [
+          [
+            823764,
+            1
+          ],
+          [
+            10031,
+            1
+          ]
+        ],
+        "aura_amounts": [
+          [
+            10031,
+            1,
+            3000
+          ]
+        ]
+      },
+      "stat_slope": {
+        "stat": "ranged_attack_power",
+        "coefficient": 0.1,
+        "source": "tooltip $RAP*0.1 of Discovery 500116 (the bonus hit 806201, Effect[0] NORMALIZED_WEAPON_DMG, Arcane); lane T12 (report observation 1): DmgClass 1 without SPELL_ATTR2_AUTO_REPEAT is BASE_ATTACK (Spell.cpp:616-621), so the weapon roll follows melee attack power and ranged attack power adds only the 0.1 flat term (M-4-6 item 2 corrected: 0.1, not 0.3). QA Test 10031 Effect[1] aura 124 (ranged attack power only) at 1000 (control) and 3000 (treatment); melee attack power, Arcane spell power and Spirit held; spell penetration 823764 in both arms.",
+        "held": [
+          "attack_power",
+          "spell_power",
+          "spirit"
+        ],
+        "done_factor": true,
+        "school": 6
+      },
+      "expected_source": "tooltip $RAP*0.1 of Discovery 500116 (the bonus hit 806201, Effect[0] NORMALIZED_WEAPON_DMG, Arcane); lane T12 (report observation 1): DmgClass 1 without SPELL_ATTR2_AUTO_REPEAT is BASE_ATTACK (Spell.cpp:616-621), so the weapon roll follows melee attack power and ranged attack power adds only the 0.1 flat term (M-4-6 item 2 corrected: 0.1, not 0.3). QA Test 10031 Effect[1] aura 124 (ranged attack power only) at 1000 (control) and 3000 (treatment); melee attack power, Arcane spell power and Spirit held; spell penetration 823764 in both arms.",
+      "observe_source": ""
+    },
+    {
+      "spell": 806292,
+      "name": "Aeon of Protection: the Epoch shield absorbs 50% of the amount healed plus the level term, with +3000 spell power",
+      "kind": "metric_delta",
+      "variant": "protection_shield_sp",
+      "label_suffix": "protection_shield_sp",
+      "quote": "and Epoch now applies a damage absorption shield equal to $s1% of the amount healed",
+      "cast_power": 1376,
+      "void_on_cast_failure": true,
+      "observe_source": "As protection_shield with +3000 spell power (QA Test 10030 Effect[0] aura 345 at 3000 on the caster in both phases). absorbed = floor(0.50 x H) + 59 (Aeon of Protection 806292 Effect[0] 49 + 1 = 50 % and Protection 560374 EffectRealPointsPerLevel 1.0 at level 60), H the Epoch heal including overhealing, so the ratio is 0.50 + 59 / H (less the floor, at most 1 / H). H by the tooltip ${($m1+0+$SP*0.5)*((100+$887010ppl3)/100)} and 806292 Effect[2] +25 %: (798 to 841 + 0.5 x 3000) x 0.8 x 1.25 = 2298 to 2341, ratio 0.5248 to 0.5257; if the +1000 healing of 10030 Effect[1] (aura 135) also counted, H = 2798 to 2841 and the ratio 0.5208 to 0.5211; expected 0.5233, tolerance 0.003 covers both (0.5203 to 0.5263) and excludes the text's 0.50 and the flat 0.572 of protection_shield (which cannot tell 0.50 + 59 / H from a flat 0.572 at 0 spell power).",
+      "trigger_spell": 504575,
+      "target": "caster",
+      "measure_actor": "caster",
+      "cast_in_before": false,
+      "after_auras": [
+        [
+          806292,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_auras": [
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          10030,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ],
+        [
+          10030,
+          0,
+          3000
+        ]
+      ],
+      "metric": "spell_absorb_total",
+      "fields": {
+        "spell": 41394,
+        "caster": "striker",
+        "target": "caster"
+      },
+      "before_expected": 0,
+      "expected": 0.5233,
+      "tolerance": 0.003,
+      "wait_ms": 1000,
+      "ratio_to_metric": {
+        "metric": "spell_heal_total",
+        "fields": {
+          "spell": 504575,
+          "target": "caster"
+        },
+        "increments": true,
+        "zero_base_before": true
+      },
+      "strike": {
+        "spell": 41394,
+        "health": 500000,
+        "max_health": 500000,
+        "count": 1,
+        "wait_ms": 300,
+        "after_trigger_ms": 2800,
+        "triggered": false
+      },
+      "expire_ms": 1000
     }
   ],
   "player_observations": [],
