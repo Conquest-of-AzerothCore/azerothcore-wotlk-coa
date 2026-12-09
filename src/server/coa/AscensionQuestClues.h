@@ -12,6 +12,7 @@ namespace Ascension
         uint32 FirstClue;
         char const* InvestigatedSetting;
         bool StaysVisible = false;
+        uint32 PersonalCredit = 0;
     };
 
     class QuestClueAI : public SmartGameObjectAI
