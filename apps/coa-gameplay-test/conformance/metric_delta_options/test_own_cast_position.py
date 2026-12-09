@@ -102,7 +102,7 @@ class OwnCastPositionTests(unittest.TestCase):
             {'after_at_least': -8935, 'after_at_most': -8930},
             {'after_auras': [[10033, 1, 'caster', 'caster']]},
             {'phase_power': [0, 1000, 2000]},
-            {'setup_in_before': True, 'setup_only_before': True},
+            {'setup_casts': [804492], 'setup_in_before': True, 'setup_only_before': True},
         ]
         for changes in refused:
             with self.subTest(changes=changes):
