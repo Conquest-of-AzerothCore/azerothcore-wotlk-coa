@@ -10609,17 +10609,24 @@
       "wait_ms": 500,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "802300 Effect[0] aura 4 SPELL_AURA_DUMMY; the effect runs in the class script on a Ram 573211 cast at a rooted target. 806544 Effect[0] SPELL_EFFECT_ASCENSION_MODIFY_COOLDOWN 165, BasePoints -10001 + 1 = -10000 ms ($/1000;806544s1 = 10 sec), MiscValue 802197 Battle Rush (RecoveryTime 30000). 802300 is learned from the start; Assault Formation set, a real Battle Rush at the dummy 16 yd away (the 8 yd minimum range counts the combat reaches: 10 yd read TOO_CLOSE) starts its cooldown, a real Net Throw 802304 roots the dummy, then one real Ram: the cooldown-modify packets of Battle Rush read 1.",
+      "observe_source": "802300 Effect[0] aura 4 SPELL_AURA_DUMMY; the effect runs in the class script on a Ram 573211 cast at a rooted target. 806544 Effect[0] SPELL_EFFECT_ASCENSION_MODIFY_COOLDOWN 165, BasePoints -10001 + 1 = -10000 ms ($/1000;806544s1 = 10 sec), MiscValue 802197 Battle Rush (RecoveryTime 30000). 802300 is learned from the start; Assault Formation set, a real Battle Rush at the dummy 16 yd away (the 8 yd minimum range counts the combat reaches: 10 yd read TOO_CLOSE) starts its cooldown, then one real Ram at the dummy held by the root aura of Net Throw 802304 (SPELL_AURA_MOD_ROOT, 4000 ms, set from the caster at the start of the phase rather than cast: Net Throw is a ranged-class spell that misses 5% of the time against the class reference ratings, which set no ranged hit rating): the cooldown-modify packets of Battle Rush read 1.",
       "gate_timing": "start",
       "trigger_only_after": true,
       "setup_actor_aura": 803417,
       "setup_casts": [
-        802197,
-        802304
+        802197
       ],
       "setup_wait_ms": 1700,
       "dummy_distance": 16,
-      "cast_power": 100
+      "cast_power": 100,
+      "after_auras": [
+        [
+          802304,
+          1,
+          "dummy",
+          "caster"
+        ]
+      ]
     },
     {
       "spell": 802300,

@@ -260,6 +260,12 @@
     }
   ],
   "foreign_aura_grants": [],
+  "character_level_points": [
+    {
+      "spell": 806811,
+      "citation": "Owner ruling of 2026-12-08: the tool counts the points per level the server adds to Starsweep's own $m1 (EffectRealPointsPerLevel[0] 1.0, BaseLevel 58, 2 points at level 60)."
+    }
+  ],
   "effect_overrides": [],
   "item_armor_subclass_effects": [],
   "unmodelled_effects": [],

@@ -19,6 +19,8 @@
     "native-fixture-descendant-cleanup-consumer": "Requires private phase reuse to observe native teardown",
     "lane-leftover-summon-cleanup-producer": "Requires lane phase reuse to observe teardown of an unowned summon",
     "lane-leftover-summon-cleanup-consumer": "Requires lane phase reuse to observe teardown of an unowned summon",
+    "lane-leftover-dead-actor-corpse-producer": "Requires lane phase reuse to observe teardown of a dead actor",
+    "lane-leftover-dead-actor-corpse-consumer": "Requires lane phase reuse to observe teardown of a dead actor",
     "vanilla-dungeons-normal": "Uses phase 1 for real dungeon database spawns and boss loot",
     "vanilla-dungeons-heroic": "Uses phase 1 for real dungeon database spawns and boss loot",
     "vanilla-dungeons-mythic": "Uses phase 1 for real dungeon database spawns and boss loot",

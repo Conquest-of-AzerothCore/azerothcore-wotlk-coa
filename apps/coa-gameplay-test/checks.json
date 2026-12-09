@@ -697,6 +697,14 @@
       "args": []
     },
     {
+      "script": "check_lane_leftover_corpse.py",
+      "scenarios": [
+        "lane-leftover-dead-actor-corpse-producer",
+        "lane-leftover-dead-actor-corpse-consumer"
+      ],
+      "args": []
+    },
+    {
       "script": "check_wildcard_spell_payoffs.py",
       "scenarios": [
         "wildcard-elemental-blast-secondary-6782"
@@ -848,6 +856,13 @@
       "script": "check_barbarian_ancestral_cast_failure_15161.py",
       "scenarios": [
         "barbarian-ancestral-cast-failure-15161"
+      ],
+      "args": []
+    },
+    {
+      "script": "check_tinker_defibrillate_cap.py",
+      "scenarios": [
+        "tinker-defibrillate-explicit-target-cap"
       ],
       "args": []
     }
