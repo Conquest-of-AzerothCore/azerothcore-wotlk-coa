@@ -1,6 +1,6 @@
 UPDATE `quest_template` SET `QuestLevel` = 6 WHERE `ID` IN (1660007, 1660008, 1660039);
 
-DELETE FROM `quest_poi` WHERE `QuestID` IN (17001, 1660059);
+DELETE FROM `quest_poi` WHERE (`QuestID`, `id`) IN ((17001, 0), (17001, 1), (1660059, 0), (1660059, 1), (1660059, 2), (1660059, 3), (1660059, 4));
 
 INSERT INTO `quest_poi` (`QuestID`, `id`, `ObjectiveIndex`, `MapID`, `WorldMapAreaId`, `Floor`, `Priority`, `Flags`, `VerifiedBuild`) VALUES
 (17001, 0, -1, 0, 30, 0, 0, 1, NULL),
@@ -11,7 +11,7 @@ INSERT INTO `quest_poi` (`QuestID`, `id`, `ObjectiveIndex`, `MapID`, `WorldMapAr
 (1660059, 3, 5, 0, 30, 0, 0, 1, NULL),
 (1660059, 4, 6, 0, 30, 0, 0, 1, NULL);
 
-DELETE FROM `quest_poi_points` WHERE (`QuestID`, `Idx1`) IN ((17001, 0), (17001, 1), (1660059, 1), (1660059, 2), (1660059, 3), (1660059, 4));
+DELETE FROM `quest_poi_points` WHERE (`QuestID`, `Idx1`, `Idx2`) IN ((17001, 0, 0), (17001, 0, 1), (17001, 0, 2), (17001, 0, 3), (17001, 0, 4), (17001, 0, 5), (17001, 0, 6), (17001, 1, 0), (17001, 1, 1), (17001, 1, 2), (17001, 1, 3), (1660059, 1, 0), (1660059, 1, 1), (1660059, 1, 2), (1660059, 1, 3), (1660059, 1, 4), (1660059, 1, 5), (1660059, 1, 6), (1660059, 1, 7), (1660059, 2, 0), (1660059, 2, 1), (1660059, 2, 2), (1660059, 2, 3), (1660059, 2, 4), (1660059, 2, 5), (1660059, 2, 6), (1660059, 3, 0), (1660059, 3, 1), (1660059, 3, 2), (1660059, 3, 3), (1660059, 3, 4), (1660059, 3, 5), (1660059, 4, 0), (1660059, 4, 1), (1660059, 4, 2), (1660059, 4, 3));
 
 INSERT INTO `quest_poi_points` (`QuestID`, `Idx1`, `Idx2`, `X`, `Y`, `VerifiedBuild`) VALUES
 (17001, 0, 0, -9494, 84, NULL),
