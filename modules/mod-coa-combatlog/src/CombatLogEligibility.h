@@ -17,6 +17,15 @@ namespace CoaCombatLog
     constexpr std::size_t REALM_SLUG_MAX_LENGTH = 32;
     constexpr std::size_t BOOT_ID_MAX_LENGTH = 32;
     constexpr std::size_t INSTANCE_UID_MAX_LENGTH = 128;
+    inline constexpr uint32 WORLD_BOSS_TYPE_FLAG = 0x00000004U; // CREATURE_TYPE_FLAG_BOSS_MOB
+    inline constexpr uint32 WORLD_BOSS_RANK = 3U;               // CREATURE_ELITE_WORLDBOSS
+    inline constexpr int64 WORLD_BOSS_ROTATE_GRACE_MS = 2000;
+
+    // Matches Creature::IsEngaged/WorldBoss detection on custom CoA bosses such as Kaldros (rank 3, type_flags 0).
+    inline bool IsWorldBossTemplate(bool isPet, uint32 typeFlags, uint32 rank)
+    {
+        return !isPet && ((typeFlags & WORLD_BOSS_TYPE_FLAG) != 0 || rank == WORLD_BOSS_RANK);
+    }
 
     struct ActiveWorldBossPull
     {

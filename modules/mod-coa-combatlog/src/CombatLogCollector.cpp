@@ -153,10 +153,19 @@ namespace
         return rosters;
     }
 
+    static_assert(WORLD_BOSS_TYPE_FLAG == CREATURE_TYPE_FLAG_BOSS_MOB);
+    static_assert(WORLD_BOSS_RANK == CREATURE_ELITE_WORLDBOSS);
+
+    bool IsWorldBossCreature(Creature const* creature)
+    {
+        CreatureTemplate const* tmpl = creature ? creature->GetCreatureTemplate() : nullptr;
+        return tmpl && IsWorldBossTemplate(creature->IsPet(), tmpl->type_flags, tmpl->rank);
+    }
+
     bool IsEngagedBoss(Creature const* creature)
     {
         return creature && creature->IsAlive() && creature->IsInCombat() && !creature->IsCharmedOwnedByPlayerOrPlayer()
-            && (creature->IsDungeonBoss() || creature->isWorldBoss());
+            && (creature->IsDungeonBoss() || IsWorldBossCreature(creature));
     }
 
     struct EngagedBossCollector
@@ -241,8 +250,18 @@ namespace
         std::unordered_set<uint64> units;
         std::unordered_map<uint64, RosterRecord> roster;
         std::unordered_map<uint32, EncounterIdentity> encounters;
+        struct PendingWorldBossEnd
+        {
+            uint64 guid = 0;
+            bool kill = false;
+        };
+
         WorldBossPullTracker worldBossPull;
+        std::optional<PendingWorldBossEnd> pendingWorldBossEnd;
+        int64 pendingRotateAtMs = 0;
         uint64 significantEvents = 0;
+
+        bool HasPendingWork() const { return pendingWorldBossEnd.has_value() || pendingRotateAtMs != 0; }
 
         void Push(int64 timeMs, CombatLogPayload&& payload)
         {
@@ -263,7 +282,7 @@ namespace
             ev.owner = unit->GetCharmerOrOwnerGUID().GetRawValue();
             ev.pet = unit->IsPet();
             if (Creature const* creature = unit->ToCreature())
-                ev.boss = creature->isWorldBoss() || creature->IsDungeonBoss();
+                ev.boss = IsWorldBossCreature(creature) || creature->IsDungeonBoss();
             Push(timeMs, std::move(ev));
         }
 
@@ -557,6 +576,8 @@ namespace
 
         void StartWorldBossPull(Creature const* boss)
         {
+            if (!boss || !boss->IsAlive() || boss->IsInEvadeMode())
+                return;
             Map* map = boss->FindMap();
             if (!map || !map->IsCombatLoggingEnabled())
                 return;
@@ -566,13 +587,37 @@ namespace
 
             uint64 const guid = boss->GetGUID().GetRawValue();
             uint64 owner = 0;
+            bool rotatePending = false;
             {
                 std::lock_guard guard(state->lock);
                 if (!state->active)
                     return;
+                if (state->HasPendingWork())
+                {
+                    int64 const now = NowMs();
+                    bool ended = false;
+                    MutatePending(*state, [&](InstanceState& s)
+                    {
+                        ended = FlushPendingEndLocked(s, now);
+                        if (s.pendingRotateAtMs != 0)
+                        {
+                            s.pendingRotateAtMs = 0;
+                            rotatePending = !map->Instanceable();
+                        }
+                    });
+                    if (ended && !map->Instanceable())
+                        rotatePending = true;
+                }
                 owner = state->worldBossPull.OwnerGuid();
-                if (owner == guid)
+                if (!rotatePending && owner == guid)
                     return;
+            }
+
+            if (rotatePending)
+            {
+                if (!Rotate(state, map))
+                    return;
+                owner = 0;
             }
 
             // The window belongs to another boss: keep it while that boss is still there, otherwise it was removed
@@ -599,15 +644,68 @@ namespace
             state->Push(now, EncounterStartEvent{ boss->GetEntry(), boss->GetEntry(), boss->GetName() });
         }
 
-        void EndWorldBossPull(Creature const* boss, bool kill)
+        // Defers enc_end and stream rotation to OnMapUpdate so the killing blow dmg emitted after Unit::Kill
+        // in the same tick lands inside the fight before enc_end, and trailing ticks land before Rotate().
+        void ScheduleWorldBossEnd(Creature const* boss, bool kill)
         {
-            Map* map = boss->FindMap();
+            Map* map = boss ? boss->FindMap() : nullptr;
             if (!map || !map->IsCombatLoggingEnabled())
                 return;
             StatePtr const state = Find(map);
             if (!state || !state->worldBossMap)
                 return;
-            CloseWorldBossPull(state, map, boss->GetGUID().GetRawValue(), kill);
+            uint64 const guid = boss->GetGUID().GetRawValue();
+            std::lock_guard guard(state->lock);
+            if (!state->active || state->worldBossPull.OwnerGuid() != guid)
+                return;
+            MutatePending(*state, [&](InstanceState& s)
+            {
+                if (s.pendingWorldBossEnd)
+                {
+                    if (kill)
+                        s.pendingWorldBossEnd->kill = true;
+                    return;
+                }
+                s.pendingWorldBossEnd = InstanceState::PendingWorldBossEnd{ guid, kill };
+            });
+        }
+
+        void OnMapUpdate(Map* map)
+        {
+            if (_pendingMapUpdates.load(std::memory_order_relaxed) == 0 || !map || !map->IsCombatLoggingEnabled())
+                return;
+            StatePtr const state = Find(map);
+            if (!state)
+                return;
+
+            int64 const now = NowMs();
+            bool rotateNow = false;
+            {
+                std::lock_guard guard(state->lock);
+                if (!state->active)
+                {
+                    ClearPendingLocked(*state);
+                    return;
+                }
+                if (!state->HasPendingWork())
+                    return;
+
+                MutatePending(*state, [&](InstanceState& s)
+                {
+                    if (FlushPendingEndLocked(s, now))
+                    {
+                        if (!map->Instanceable() && s.pendingRotateAtMs == 0)
+                            s.pendingRotateAtMs = now + WORLD_BOSS_ROTATE_GRACE_MS;
+                    }
+                    else if (s.pendingRotateAtMs != 0 && now >= s.pendingRotateAtMs)
+                    {
+                        s.pendingRotateAtMs = 0;
+                        rotateNow = true;
+                    }
+                });
+            }
+            if (rotateNow)
+                Rotate(state, map);
         }
 
     private:
@@ -683,6 +781,7 @@ namespace
                     state->roster.clear();
                     state->encounters.clear();
                     state->worldBossPull = WorldBossPullTracker();
+                    ClearPendingLocked(*state);
                     state->significantEvents = 0;
                     for (RosterSnapshot& roster : rosters)
                         state->ApplyRoster(std::move(roster), createdMs);
@@ -726,6 +825,11 @@ namespace
                 state->active = false;
                 if (state->map)
                     state->map->SetCombatLoggingEnabled(false);
+                MutatePending(*state, [&](InstanceState& s)
+                {
+                    FlushPendingEndLocked(s, NowMs());
+                    s.pendingRotateAtMs = 0;
+                });
                 sink = std::move(state->sink);
                 significantEvents = state->significantEvents;
             }
@@ -743,11 +847,47 @@ namespace
                 sink->Close(reason, significantEvents < GetConfig()->minSignificantEvents);
         }
 
+        template<class Fn>
+        void MutatePending(InstanceState& state, Fn&& fn)
+        {
+            bool const hadPending = state.HasPendingWork();
+            fn(state);
+            bool const hasPending = state.HasPendingWork();
+            if (!hadPending && hasPending)
+                _pendingMapUpdates.fetch_add(1, std::memory_order_relaxed);
+            else if (hadPending && !hasPending)
+                _pendingMapUpdates.fetch_sub(1, std::memory_order_relaxed);
+        }
+
+        void ClearPendingLocked(InstanceState& state)
+        {
+            MutatePending(state, [](InstanceState& s)
+            {
+                s.pendingWorldBossEnd.reset();
+                s.pendingRotateAtMs = 0;
+            });
+        }
+
+        static bool FlushPendingEndLocked(InstanceState& state, int64 now)
+        {
+            if (!state.pendingWorldBossEnd)
+                return false;
+            InstanceState::PendingWorldBossEnd const pending = *state.pendingWorldBossEnd;
+            state.pendingWorldBossEnd.reset();
+            if (std::optional<ActiveWorldBossPull> const pull = state.worldBossPull.End(pending.guid))
+            {
+                state.Push(now, EncounterEndEvent{ pull->entry, pull->entry, pull->name, pending.kill });
+                return true;
+            }
+            return false;
+        }
+
         mutable std::shared_mutex _registryLock;
         std::shared_ptr<Config const> _config;
         SinkFactory _factory;
         std::unordered_map<Map*, StatePtr> _states;
         std::atomic<uint64> _generation{ 1 };
+        std::atomic<int32> _pendingMapUpdates{ 0 };
         std::string const _bootId;
         std::atomic<bool> _shuttingDown{ false };
         std::atomic<bool> _missingFactoryLogged{ false };
@@ -939,7 +1079,8 @@ namespace
     {
     public:
         coa_combatlog_maps() : AllMapScript("coa_combatlog_maps",
-            { ALLMAPHOOK_ON_CREATE_MAP, ALLMAPHOOK_ON_DESTROY_MAP, ALLMAPHOOK_ON_PLAYER_ENTER_ALL }) { }
+            { ALLMAPHOOK_ON_CREATE_MAP, ALLMAPHOOK_ON_DESTROY_MAP, ALLMAPHOOK_ON_PLAYER_ENTER_ALL,
+              ALLMAPHOOK_ON_MAP_UPDATE }) { }
 
         void OnCreateMap(Map* map) override
         {
@@ -958,6 +1099,11 @@ namespace
             if (map->IsCombatLoggingEnabled())
                 collector.Record(map, { player, nullptr }, RosterCheck::Force, [](InstanceState&, int64) { });
         }
+
+        void OnMapUpdate(Map* map, uint32 /*diff*/) override
+        {
+            Collector::Instance().OnMapUpdate(map);
+        }
     };
 
     class coa_combatlog_world_bosses : public UnitScript
@@ -975,21 +1121,21 @@ namespace
         void OnUnitEnterEvadeMode(Unit* unit, uint8 /*evadeReason*/) override
         {
             if (Creature const* boss = WorldBoss(unit))
-                Collector::Instance().EndWorldBossPull(boss, false);
+                Collector::Instance().ScheduleWorldBossEnd(boss, false);
         }
 
     private:
         static Creature const* WorldBoss(Unit const* unit)
         {
             Creature const* creature = unit ? unit->ToCreature() : nullptr;
-            return creature && creature->isWorldBoss() ? creature : nullptr;
+            return IsWorldBossCreature(creature) ? creature : nullptr;
         }
     };
 
     Creature const* WorldBossOf(Unit const* unit)
     {
         Creature const* creature = unit ? unit->ToCreature() : nullptr;
-        return creature && creature->isWorldBoss() && creature->IsAlive() ? creature : nullptr;
+        return IsWorldBossCreature(creature) && creature->IsAlive() && !creature->IsInEvadeMode() ? creature : nullptr;
     }
 
     class coa_combatlog_events : public CombatLogScript
@@ -1095,8 +1241,8 @@ namespace
                 [&](InstanceState& state, int64 now) { state.Push(now, std::move(ev)); });
 
             Creature const* creature = victim->ToCreature();
-            if (creature && creature->isWorldBoss())
-                collector.EndWorldBossPull(creature, true);
+            if (IsWorldBossCreature(creature))
+                collector.ScheduleWorldBossEnd(creature, true);
         }
 
         void OnCombatLogEncounterState(Map* map, uint32 encounterId, uint32 bossEntry, char const* bossName,

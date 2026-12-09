@@ -349,3 +349,19 @@ TEST(CombatLogEligibility, OneWorldBossPullWindowPerMapIgnoresFlaggedAdds)
     ASSERT_TRUE(second.has_value());
     EXPECT_EQ(second->entry, 978090u);
 }
+
+TEST(CombatLogEligibility, WorldBossDetectionAcceptsTypeFlagOrRankThree)
+{
+    // Kaldros Depthbreaker has rank 3 (CREATURE_ELITE_WORLDBOSS) with type_flags 0.
+    EXPECT_TRUE(IsWorldBossTemplate(false, 0, CREATURE_ELITE_WORLDBOSS));
+    // Standard CoA world bosses have both type_flags 44 (includes CREATURE_TYPE_FLAG_BOSS_MOB) and rank 3.
+    EXPECT_TRUE(IsWorldBossTemplate(false, 44, CREATURE_ELITE_WORLDBOSS));
+    EXPECT_TRUE(IsWorldBossTemplate(false, CREATURE_TYPE_FLAG_BOSS_MOB, 0));
+
+    // Adds and elites without boss flag or worldboss rank are ignored.
+    EXPECT_FALSE(IsWorldBossTemplate(false, 0, CREATURE_ELITE_NORMAL));
+    EXPECT_FALSE(IsWorldBossTemplate(false, 0, CREATURE_ELITE_ELITE));
+
+    // Player pets are never treated as world bosses even with spoofed template flags.
+    EXPECT_FALSE(IsWorldBossTemplate(true, 44, CREATURE_ELITE_WORLDBOSS));
+}
