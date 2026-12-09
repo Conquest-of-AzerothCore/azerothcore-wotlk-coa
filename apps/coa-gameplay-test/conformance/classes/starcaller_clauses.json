@@ -395,7 +395,7 @@
       "503583 behaviour_metric_delta aegis_cost"
     ],
     "kind": "claim",
-    "reason": "The data label 503583 effect_value e1 #0 is ok in the C0 compare (not rejudged in this prove): the integrator confirms it at the re-audit."
+    "reason": "The data label 503583 effect_value e1 #0 is ok in the C0 compare (not rejudged in this prove): the integrator confirms it at the re-audit. Owner ruling 2026-12-09 (#14166): the -10 is a flat change of the helper 807032 (30), so the behaviour label aegis_cost expects 20 percent of maximum mana (2000 - 512 = 1488), not the earlier relative reading (27 percent, 1308)."
   },
   {
     "spell": 503584,

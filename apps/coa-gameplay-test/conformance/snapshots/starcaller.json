@@ -5,7 +5,7 @@
     "all": {
       "arguments": [],
       "files": {
-        "manifest.json": "0455e3953226367a336a51398632bb1520e981208bb62262007d7b499b2913b1",
+        "manifest.json": "18aa1a42ab4485ddf7a6ff42f9bf1481ec1973544fab1ea699d0ebc03e361729",
         "scenarios/conformance-starcaller-behaviour-300237-metric-delta-favor-hand.json": "7334463a3ae3dfa58e398bbca65ceabd3e6435dd42b1ebfff8e5701139a69594",
         "scenarios/conformance-starcaller-behaviour-300237-metric-delta-favor-touch.json": "0a81aef47cdf45a41a17d0f9b521f8377f03ded0bed372acb5e1b110085a95ff",
         "scenarios/conformance-starcaller-behaviour-300249-metric-delta-ranged-haste.json": "1151a7c258a8b3ae2107ac19f070dc8bbeeb6f726a8496016cb247d5a4e2fc4a",
@@ -88,7 +88,7 @@
         "scenarios/conformance-starcaller-behaviour-503027-metric-delta-eclipse-pct.json": "f24a9ee16a22c0e59ed909d89a6e50a11f79761e60b3b476dd197f19ac339358",
         "scenarios/conformance-starcaller-behaviour-503027-metric-delta-heal-base.json": "ccad39ce610ba2568a9cbca630407ba7f59c1d14be7399dc93bcc6a34cab543c",
         "scenarios/conformance-starcaller-behaviour-503027-metric-delta-heal-bh.json": "6ca1bc3a31d98ff7f51a6b265ecc87df62d338f7567f67295b63b797655fdd42",
-        "scenarios/conformance-starcaller-behaviour-503583-metric-delta-aegis-cost.json": "544b0b90e6d5f25c48bb05b7e78cc3c8f60dabf0526adcaedbfde1972fe82069",
+        "scenarios/conformance-starcaller-behaviour-503583-metric-delta-aegis-cost.json": "9bdb68ea953a077a5f69990dcc6521f7cda05afa57239ec901406b862b552c07",
         "scenarios/conformance-starcaller-behaviour-503584-cast-applies-aura-flare-duration.json": "a0be8aeab1b2577dc6e201affc7a70bb126e945edf05cb92bb221cff9b01167f",
         "scenarios/conformance-starcaller-behaviour-503584-metric-delta-flare-cap.json": "a4ac96ed26654c287d29ee226f48b1311d345d433995d76248e7bc6e5aaa2163",
         "scenarios/conformance-starcaller-behaviour-503584-metric-delta-flare-haste.json": "f5aae0f6d81ca2b3217d8a5d8f7a4198666e6363f2b8f3261d654e333d52020e",
