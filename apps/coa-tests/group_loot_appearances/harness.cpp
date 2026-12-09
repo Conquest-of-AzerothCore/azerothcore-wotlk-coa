@@ -156,6 +156,7 @@ struct LootItem
     bool is_blocked = false;
     bool is_underthreshold = false;
     std::set<uint32> Denied;
+    std::vector<uint32> conditions;
     ObjectGuid ExpectedSource{500};
 
     bool AllowedForPlayer(Player const* player, ObjectGuid source) const
@@ -264,7 +265,7 @@ struct Group
 
     void GroupLoot(Loot*, WorldObject*);
     void NeedBeforeGreed(Loot*, WorldObject*);
-    void SendLootStartRoll(uint32, uint32, Roll const&);
+    void SendLootStartRoll(uint32, WorldObject const*, Roll const&);
     void SendLootStartRollToPlayer(uint32, uint32, Player*, bool, Roll const&);
     void SendLootRoll(ObjectGuid, ObjectGuid, uint8, uint8, Roll const&, bool = false);
     void SendPendingRollsToPlayer(Player*, Map*);
@@ -291,6 +292,13 @@ struct ObjectMgr
 } objectMgr;
 
 auto sObjectMgr = &objectMgr;
+
+struct ConditionMgr
+{
+    bool IsObjectMeetToConditions(Player const*, std::vector<uint32> const&) const { return true; }
+} conditionMgr;
+
+auto sConditionMgr = &conditionMgr;
 
 enum class AscensionCompatConfig { ENABLED };
 
@@ -728,6 +736,44 @@ void ScaledAppearances(RollObserver& observer)
     }
 }
 
+uint32 StartRollMask(Player const& player)
+{
+    auto const start = std::find_if(player.Session.Packets.rbegin(), player.Session.Packets.rend(),
+        [](WorldPacket const& packet) { return packet.Opcode == SMSG_LOOT_START_ROLL; });
+    Require(start != player.Session.Packets.rend(), "expected a roll start for player " + std::to_string(player.Id));
+    return start->Values.back();
+}
+
+void NeedFollowsUsability(RollObserver& observer)
+{
+    for (bool needBeforeGreed : {false, true})
+    {
+        Player user(1), outsider(2);
+        std::vector<Player*> const players{&user, &outsider};
+        Reset(players, observer);
+        outsider.CanNeed = false;
+        Loot loot;
+        loot.items.push_back({});
+        Creature creature;
+        Group group;
+        group.LootMethod = needBeforeGreed ? NEED_BEFORE_GREED : GROUP_LOOT;
+        group.AddMembers(players);
+        if (needBeforeGreed)
+            group.NeedBeforeGreed(&loot, &creature);
+        else
+            group.GroupLoot(&loot, &creature);
+        Require(StartRollMask(user) & ROLL_FLAG_TYPE_NEED, "a member who can use the item keeps Need");
+        Require(!(StartRollMask(outsider) & ROLL_FLAG_TYPE_NEED), "a member who cannot use the item loses Need");
+        outsider.Session.Packets.clear();
+        Map map{&creature};
+        group.SendPendingRollsToPlayer(&outsider, &map);
+        Require(!(StartRollMask(outsider) & ROLL_FLAG_TYPE_NEED), "a replayed roll keeps Need hidden");
+        user.Session.Packets.clear();
+        group.SendPendingRollsToPlayer(&user, &map);
+        Require(StartRollMask(user) & ROLL_FLAG_TYPE_NEED, "a replayed roll keeps Need for a member who can use it");
+    }
+}
+
 int main()
 {
     try
@@ -741,7 +787,9 @@ int main()
         EligibilityAndData(observer);
         DeduplicationAndProgress(observer);
         ScaledAppearances(observer);
+        NeedFollowsUsability(observer);
         std::cout << "PASS: real group/need-before-greed regular and quest roll paths; "
+            "per-member Need on roll start and replay; "
             "creature and gameobject sources; "
             "roll-start dispatch and registration; losing/passing/capped humans; bot and eligibility filters; "
             "appearance notifications before roll/pass packets; uncommon/rare and epic boundaries; "

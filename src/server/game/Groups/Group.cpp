@@ -935,19 +935,9 @@ void Group::Disband(bool hideDestroy /* = false */)
 /***                   LOOT SYSTEM                     ***/
 /*********************************************************/
 
-void Group::SendLootStartRoll(uint32 CountDown, uint32 mapid, Roll const& r)
+void Group::SendLootStartRoll(uint32 CountDown, WorldObject const* lootedObject, Roll const& r)
 {
-    WorldPacket data(SMSG_LOOT_START_ROLL, (8 + 4 + 4 + 4 + 4 + 4 + 4 + 1));
-    data << r.itemGUID;                                     // guid of rolled item
-    data << uint32(mapid);                                  // 3.3.3 mapid
-    data << uint32(r.itemSlot);                             // itemslot
-    data << uint32(r.itemid);                               // the itemEntryId for the item that shall be rolled for
-    data << uint32(r.itemRandomSuffix);                     // randomSuffix
-    data << uint32(r.itemRandomPropId);                     // item random property ID
-    data << uint32(r.itemCount);                            // items in stack
-    data << uint32(CountDown);                              // the countdown time to choose "need" or "greed"
-    data << uint8(r.rollVoteMask);                          // roll type mask
-
+    ItemTemplate const* proto = sObjectMgr->GetItemTemplate(r.itemid);
     for (Roll::PlayerVote::const_iterator itr = r.playerVote.begin(); itr != r.playerVote.end(); ++itr)
     {
         Player* p = ObjectAccessor::FindConnectedPlayer(itr->first);
@@ -955,11 +945,8 @@ void Group::SendLootStartRoll(uint32 CountDown, uint32 mapid, Roll const& r)
             continue;
 
         if (itr->second == NOT_EMITED_YET)
-        {
-            if (uint32 level = LocalLevelScaling::RollPreviewLevel(p))
-                r.previewLevels[p->GetGUID()] = level;
-            p->SendDirectMessage(&data);
-        }
+            SendLootStartRollToPlayer(CountDown, lootedObject->GetMapId(), p,
+                p->CanRollForItemInLFG(proto, lootedObject) == EQUIP_ERR_OK, r);
     }
 }
 
@@ -996,12 +983,9 @@ void Group::SendPendingRollsToPlayer(Player* player, Map* map)
         }
 
         bool canNeed = true;
-        if (GetLootMethod() == NEED_BEFORE_GREED)
-        {
-            ItemTemplate const* proto = sObjectMgr->GetItemTemplate(roll->itemid);
-            if (proto && lootedObject)
-                canNeed = (player->CanRollForItemInLFG(proto, lootedObject) == EQUIP_ERR_OK);
-        }
+        ItemTemplate const* proto = sObjectMgr->GetItemTemplate(roll->itemid);
+        if (proto && lootedObject)
+            canNeed = (player->CanRollForItemInLFG(proto, lootedObject) == EQUIP_ERR_OK);
 
         SendLootStartRollToPlayer(remainingTime, map->GetId(), player, canNeed, *roll);
     }
@@ -1218,7 +1202,7 @@ void Group::GroupLoot(Loot* loot, WorldObject* pLootedObject)
                     delete r;
                 else
                 {
-                    SendLootStartRoll(60000, pLootedObject->GetMapId(), *r);
+                    SendLootStartRoll(60000, pLootedObject, *r);
 
                     RollId.push_back(r);
 
@@ -1292,7 +1276,7 @@ void Group::GroupLoot(Loot* loot, WorldObject* pLootedObject)
 
             sScriptMgr->OnGroupLootRollStart(this, *r, *loot, *i);
 
-            SendLootStartRoll(60000, pLootedObject->GetMapId(), *r);
+            SendLootStartRoll(60000, pLootedObject, *r);
 
             RollId.push_back(r);
 
