@@ -1,6 +1,6 @@
 # ADR 1702 — A scripted hit factor can come from a consumed caster aura modifier
 
-- **Status:** proposed (provisional number, renumbered at merge)
+- **Status:** accepted
 - **Date:** 2026-12-09
 - **Decided by:** Chronomancer mentor ruling M-6-2 (row 303, lot V1g); documentation only, under O-12
 - **Extends:** ADR 1513 (`scripted_hit_factors`), ADR 0010 (`weapon_percent_before_flat`)

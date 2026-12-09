@@ -1,6 +1,6 @@
 # 1691. Class files are parsed once per process
 
-- Status: proposed (provisional number, renumbered at merge)
+- Status: accepted
 - Date: 2026-12-08
 - Decided by: Chronomancer cycle 1 tool lane T5
 - Builds on: ADR 0580, ADR 1365

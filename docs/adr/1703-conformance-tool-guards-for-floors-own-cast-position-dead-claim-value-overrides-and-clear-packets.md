@@ -1,6 +1,6 @@
 # 1703. Conformance tool guards for floors, own-cast position, the dead claim, value overrides and clear packets; a ratio band for taken_hit
 
-- Status: accepted (provisional, renumbered by the integrator)
+- Status: accepted
 - Date: 2026-12-09
 - Decided by: Chronomancer cycle 2 tool lane TG (mentor M-7-3 and M-7-4; review findings R4 I-1 to I-4, row 67)
 - Builds on: ADR 1692, ADR 1697, ADR 1698, ADR 1699, ADR 1700

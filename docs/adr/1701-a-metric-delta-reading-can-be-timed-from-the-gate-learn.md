@@ -1,6 +1,6 @@
 # 1701. A metric delta reading can be timed from the gate learn
 
-- Status: accepted (provisional number, renumbered at merge)
+- Status: accepted
 - Date: 2026-12-09
 - Decided by: Chronomancer closing plan tool lane T13 (mentor M-5-3, item d)
 - Builds on: ADR 1389
