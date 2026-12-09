@@ -1213,13 +1213,15 @@ def script_hit_model(class_file: dict, tooltip_spell: int, hit_spell: int, caste
                      effective_school: bool = False, normalized_percent: bool = False,
                      value_rolls: bool = False, taken_auras: Sequence[int] = (),
                      level_points: bool = False, hand: str | None = None,
-                     creature: CreatureWeapon | None = None) -> HitModel:
+                     creature: CreatureWeapon | None = None, value_overrides: bool = False) -> HitModel:
     records = records_of(class_file)
     if creature is not None and not normalized_value:
         raise Unmodelled(f'a creature weapon of {hit_spell} is a part of a normalized value hit')
     facts = facts_of(records, hit_spell)
     from tooltip_corrections import tooltip_readout
-    readout = triggered_readout(tooltip_readout(class_file, records, tooltip_spell, caster), value_spell or hit_spell)
+    readout = (overridden_value_readout(class_file, records, tooltip_spell, caster, value_spell, value_effect)
+               if value_overrides else tooltip_readout(class_file, records, tooltip_spell, caster))
+    readout = triggered_readout(readout, value_spell or hit_spell)
     if hit_effect is not None:
         readout = replace(readout, values=[value for value in readout.values if value.effect_index == hit_effect])
     if level_points and (normalized_percent or normalized_value or weapon_only or value_spell is not None):
@@ -1287,13 +1289,28 @@ def reference_script_hit_model(class_file: dict, tooltip_spell: int, hit_spell: 
                                effective_school: bool = False, normalized_percent: bool = False,
                                value_rolls: bool = False, level_points: bool = False,
                                taken_auras: Sequence[int] = (), hand: str | None = None,
-                               known_auras: bool = True, creature: CreatureWeapon | None = None) -> HitModel:
+                               known_auras: bool = True, creature: CreatureWeapon | None = None,
+                               value_overrides: bool = False) -> HitModel:
     known = class_file.get('known_auras', []) if known_auras else []
     return script_hit_model(class_file, tooltip_spell, hit_spell, reference_caster(class_file), REFERENCE_TARGET,
                             [*known, *model_auras], value_spell, value_effect, unresisted,
                             hit_effect, weapon_only, normalized_value, effective_school,
                             normalized_percent, value_rolls, taken_auras, level_points, hand=hand,
-                            creature=creature)
+                            creature=creature, value_overrides=value_overrides)
+
+
+def overridden_value_readout(class_file: dict, records: Records, tooltip_spell: int, caster: CasterStats,
+                             value_spell: int | None, value_effect: int) -> Readout:
+    from compare import OverriddenPoints
+    from tooltip_corrections import corrected_description
+    overrides = {(entry['spell'], entry['effect']): entry['base_points']
+                 for entry in class_file.get('effect_overrides', []) if 'base_points' in entry}
+    if (value_spell, value_effect) not in overrides:
+        raise Unmodelled(f'value_overrides of {tooltip_spell} reads an effect_overrides base point of value_spell '
+                         f'{value_spell} effect {value_effect}, and the class file has none')
+    text = corrected_description(class_file, records, tooltip_spell)
+    text = records.field('Spell', tooltip_spell, 'Description[enUS]') if text is None else text
+    return Tooltip(OverriddenPoints(records.dbc, overrides), tooltip_spell, caster).read(text)
 
 
 def measured_creature_weapon(model: Mapping, measured: Mapping[str, float]) -> CreatureWeapon | None:
@@ -1337,7 +1354,8 @@ def measured_hit_model(class_file: dict, expectation: Expectation, measured: Map
                                     expectation.model.get('taken_auras', []),
                                     expectation.model.get('level_points', False),
                                     hand=expectation.model.get('hand'),
-                                    creature=measured_creature_weapon(expectation.model, measured))
+                                    creature=measured_creature_weapon(expectation.model, measured),
+                                    value_overrides=expectation.model.get('value_overrides', False))
         factor = expectation.model.get('gate_multiplier', 1.0)
         return scripted if factor == 1.0 else replace(scripted, mean=scripted.mean * factor)
     flat = block_value_terms(class_file, expectation.spell_id, measured)

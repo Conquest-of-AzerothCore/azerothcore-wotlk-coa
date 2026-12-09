@@ -31273,6 +31273,69 @@
       ],
       "void_on_cast_failure": true,
       "observe_source": "As aw_spacing_1, read at 5500 ms: still 2 (2 wand attacks)."
+    },
+    {
+      "spell": 561357,
+      "name": "Artificer's Wand wand attack 561064: Ranged Weapon damage plus ${$m1+0} (52)",
+      "kind": "script_hit",
+      "variant": "aw_flat",
+      "label_suffix": "aw_flat",
+      "quote": "Focus to unleash 2 wand attacks dealing Ranged Weapon damage plus ${$m1+0} over $d.",
+      "hit_spell": 561064,
+      "value_spell": 561357,
+      "value_effect": 0,
+      "normalized_value": true,
+      "unresisted": true,
+      "casts": [
+        [
+          561357,
+          "dummy"
+        ]
+      ],
+      "control_casts": [],
+      "cast_power": 1376,
+      "trials": 20,
+      "minimum_hits": 30,
+      "caster_auras": [
+        [
+          823764,
+          1
+        ]
+      ],
+      "settle_ms": 3500,
+      "observe_source": "561357 (rank 5 of 804478, the rank known at level 60) Effect[0] aura 227 PERIODIC_TRIGGER_SPELL_WITH_VALUE, BasePoints 51 + DieSides 1 = 52 ($m1), amplitude 1000 over DurationIndex 36, triggers 561064 with that value as its base points (CalcBaseValue). 561064: one SPELL_EFFECT_NORMALIZED_WEAPON_DMG, DmgClass 3, EquippedItemSubClassMask 524288 (wand): RANGED_ATTACK (Spell.cpp:613-615), the wand 5239 (39 to 74, normalized speed 2.8) plus ranged attack power / 14 x 2.8, plus 52, school mask 124 (no physical bit: no weapon percent on the flat, SpellEffects.cpp:4706). Spell penetration 823764 (aura 123, -9999 on mask 126) on the caster: unresisted. 20 casts, two wand attacks each; the control arm knows 561357 and casts nothing (0 hits of 561064)."
+    },
+    {
+      "spell": 704197,
+      "name": "Discovery bonus hit 806201: weapon damage plus ${$806201m1+$spa*0.212+$spi*0.25+$RAP*0.1} with the DBC base 63",
+      "kind": "script_hit",
+      "variant": "disc_base",
+      "label_suffix": "disc_base",
+      "quote": "your next Wand of Time or Artificer's Wand causes an additional ${$806201m1+$spa*0.212+$spi*0.25+$RAP*0.1} Arcane Damage, scaling with Spirit.",
+      "hit_spell": 806201,
+      "value_spell": 806201,
+      "value_effect": 0,
+      "normalized_value": true,
+      "value_overrides": true,
+      "unresisted": true,
+      "casts": [
+        [
+          806201,
+          "dummy"
+        ]
+      ],
+      "control_casts": [],
+      "cast_power": 1376,
+      "trials": 40,
+      "minimum_hits": 30,
+      "caster_auras": [
+        [
+          823764,
+          1
+        ]
+      ],
+      "settle_ms": 1600,
+      "observe_source": "806201 (the bonus hit of Discovery 500116 Effect[1] aura 42, cast directly as in slope_discovery) Effect[0] SPELL_EFFECT_NORMALIZED_WEAPON_DMG, DmgClass 1 without SPELL_ATTR2_AUTO_REPEAT: BASE_ATTACK (Spell.cpp:616-621), so the main-hand staff 2535 (84.53 to 119.41, normalized speed 3.3) plus attack power / 14 x 3.3, not the wand. Its points: BasePoints 0 + DieSides 1 + RealPointsPerLevel 1.25 x 50 levels (int 62) = 63 at level 60 (class file effect_overrides 806201, ruling G-44: the server follows the DBC value at the cap level), plus the chronomancer_weapon_power_terms terms 0.212 x Arcane spell power + 0.25 x Spirit + 0.1 x ranged attack power (AscensionChronomancerTime.cpp:678-695), read through the 704197 tooltip formula with the measured stats (value_overrides). School Arcane, spell penetration 823764 on the caster: unresisted. 40 casts; the control arm knows 704197 and casts nothing (0 hits of 806201). On Q-ch-18 B (F42 removes the per-level points) the effect_overrides entry and value_overrides go, and the same entry judges the description's base 1."
     }
   ],
   "player_observations": [],
