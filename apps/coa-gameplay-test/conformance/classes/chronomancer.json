@@ -11850,10 +11850,23 @@
           1,
           "caster",
           "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
         ]
       ],
       "void_on_cast_failure": true,
-      "observe_source": "AscensionChronomancerRipple.cpp chronomancer_expiry_events: when Clasp of Infinity 805847 expires on an enemy of a caster holding 807690, 525050 is cast at it (Spell.dbc 525050 Effect[0] 64 triggers 503826). Clasp is cast at the dummy in both phases: no Anomaly Spike damage without 807690, one of Spell.dbc 503826 EffectBasePoints[0] 160 (+1, DieSides 1) = 161 = $m1 (about 159) with it. The Clasp duration is DurationIndex 35."
+      "observe_source": "AscensionChronomancerRipple.cpp chronomancer_expiry_events: when Clasp of Infinity 805847 expires on an enemy of a caster holding 807690, 525050 is cast at it (Spell.dbc 525050 Effect[0] 64 triggers 503826). Clasp is cast at the dummy in both phases: no Anomaly Spike damage without 807690, one of Spell.dbc 503826 EffectBasePoints[0] 160 (+1, DieSides 1) = 161 = $m1 (about 159) with it. The Clasp duration is DurationIndex 35. Crit chance of the caster removed (16255 at -100 in both phases, as eot_spike_sp and shifting_shard) so that a crit cannot lift the Anomaly Spike above 161.",
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ]
     },
     {
       "spell": 807690,

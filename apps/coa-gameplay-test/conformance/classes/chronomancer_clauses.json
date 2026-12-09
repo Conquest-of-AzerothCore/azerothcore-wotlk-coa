@@ -3374,13 +3374,16 @@
     "clause": "Mend an ally with magic bestowed upon you by the Bronze Dragonflight, healing them for ${($m1+0+$SP*0.5)*((100+$887010ppl3)/100)} and granting you Sands of Time.",
     "labels": [
       "504575 behaviour_hit_ratio sp_coefficient",
-      "504575 effect_value e0 #0",
       "504575 hit_mean"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "i3c-pair + fc-epoch-sp"
+    "source_prove": "i18 pair (hit_mean and sp_coefficient ok x2; effect_value e0 #0 dropped: not_measured x2)",
+    "dropped_labels": [
+      "504575 effect_value e0 #0"
+    ],
+    "reason": "Stale data label (I-18): the ok of 504575 effect_value e0 #0 came from the lot-t1 compare, not from today's generator. Regenerated and run twice on this head (9 scenarios of generate --class 22 --spell 504575), it reads not_measured both times: spell_bonus_data 504575 has terms, but effect 0 is Spell.dbc effect 10, not a direct damage effect, so the row applies outside the modelled path. It is not cited. The row is carried by hit_mean (ok x2: 24 and 23 usable hits against the heal model mean 655.205, with the 887010 modifier of -20 %) and by sp_coefficient (ok x2)."
   },
   {
     "spell": 504575,
@@ -4198,7 +4201,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "i17 pair (ally claim ok x2 on newest_first; enemy claim tool_gap, no label)",
+    "source_prove": "i18 pair (row whole from lane RB fragment: ally claim newest_first and enemy claim rollback_enemy ok x2)",
     "claims": [
       {
         "claim": "Roll back time, dispelling the last harmful effect placed on an ally",
@@ -4208,18 +4211,11 @@
       },
       {
         "claim": "or a positive effect placed on an enemy.",
-        "labels": []
+        "labels": [
+          "804490 behaviour_metric_delta rollback_enemy"
+        ]
       }
-    ],
-    "tool_gap": {
-      "reason": "No fixture holds a dispellable positive aura on a hostile target: the hostile dummy refuses buffs set by set_aura (NOTHING_TO_DISPEL, and stock Dispel Magic 527 is refused the same way), and a hostile player's self-casts of buffs fail with SPELL_FAILED_NOT_READY (reason 67).",
-      "attempts": [
-        {
-          "agent": "lot-v2b author",
-          "report": "c2/lot-v2b/report.md (designs 1 and 2)"
-        }
-      ]
-    }
+    ]
   },
   {
     "spell": 804490,
@@ -4234,7 +4230,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "i17 pair (lots V2a V2b V2c, lane F46 and TG on the merged head, F46 build)"
+    "source_prove": "i18 pair (804490 behaviour labels ok x2)"
   },
   {
     "spell": 807458,
@@ -5523,7 +5519,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "i17 pair (lots V2a V2b V2c, lane F46 and TG on the merged head, F46 build)"
+    "source_prove": "i18 pair (807690 behaviour labels ok x2)"
   },
   {
     "spell": 807690,
