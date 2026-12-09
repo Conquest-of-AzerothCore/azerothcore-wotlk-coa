@@ -335,11 +335,18 @@ not in the table fails the whole run (`EvidenceError`, no default):
   condition, set up by a real killing cast on a corpse fixture, ADR 1413); the effect claim of the same sentence
   still needs its own promised read. `distance_2d` (the distance between two actors) is a state read too: behaviour
   under a learned or own-cast contrast for a clause that promises the move ("location", "hook", "pull", ADR 0584;
-  "knock back", "knockback", ADR 1469; "drag", "drags", "dragged", "dragging", ADR 1506).
+  "knock back", "knockback", ADR 1469; "knock away", ADR 1660; "drag", "drags", "dragged", "dragging", ADR 1506).
   `point_distance_2d` (the distance from a unit to a fixed point) is one as well, for a clause that promises a leap
   or a range ("leap", "range", "yd", ADR 0708).
+  `item_count` is promised by "create", "brew", "conjure" and "receive" (ADR 1669), `temporary_spell_replacement` by
+  "transform" (also the misspelt "tranform"), "replace" and "last ... consumed" (ADR 1669), `position_z` by "teleport"
+  and a knock-up: "knocked up", "into the air", "lift" (ADR 1669). A knock-back on a player is a client-simulated
+  packet: the server `position_z` of a player stays flat, so a player's knock-up is read through `server_packets`
+  and `server_packet_float` of opcode 239 (SMSG_MOVE_KNOCK_BACK), both events.
   `creature_type` (`Unit::GetCreatureType` of the read actor) is a state read for a clause that promises the type
   ("demon", "demons", "creature type", ADR 1507).
+  `mana_regen` (the read actor's mana regeneration per second) is a state read for a clause that promises
+  "mana regeneration" or mana restored every period ("restoring $s1 mana every 5 seconds", ADR 1662).
   A stat read as a
   proxy for another effect stays data. A conformant verdict with `detail['data_only']` (a `passive_delta` the integer floor alone accepted, or
   whose integer stat did not move; ADR 0124) is data whatever its metric.

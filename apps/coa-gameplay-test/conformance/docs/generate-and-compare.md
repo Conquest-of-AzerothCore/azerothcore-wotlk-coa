@@ -615,7 +615,8 @@ from the expectation. A token's value includes its caster stat terms: Argent Bla
   stats is judged as before (ADR 1240, mentor D-292).
 - Periodic damage amounts (`aura_amount` of a fixed-roll effect whose `EffectApplyAuraName` is 3
   PERIODIC_DAMAGE or 53 PERIODIC_LEECH): the expected value is the token times `(100 + percent) / 100` of every
-  `known_modifiers` damage row whose school mask meets the spell's `SchoolMask` and whose `known_aura` read is 1. The
+  `known_modifiers` damage row whose school mask meets the spell's `SchoolMask` and whose `known_aura` read is 1 (a
+  `spell_damage` row, ADR 1659, never: SPELLMOD_DAMAGE skips periodic amounts). The
   server applies `SpellDamageBonusDone` to the amount when the aura is applied (`SpellAuraEffects.cpp:613-616`), and
   `SpellPctDamageModsDone` brings in the class tuning aura (`Unit.cpp:9385`). This is the same fold a hit mean gets
   (`hit-scenarios.md`). The verdict keeps `factor` and `modifiers` in `detail.done_damage_fold`, and its uint32

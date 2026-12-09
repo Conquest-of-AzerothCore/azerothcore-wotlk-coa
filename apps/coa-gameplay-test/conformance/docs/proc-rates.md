@@ -110,6 +110,12 @@ A `procs` entry of the class file describes one proc aura:
 | | separate rolls. Refused without a `source`, without one caster `attempt_auras` fixture of `aura`, with a token |
 | | the tooltip does not show or with `chance_reduction`; `unmodelled` when a caster fixture spell modifies |
 | | `SPELLMOD_MAX_AURA_STACKS` (ADR 1527, provisional) |
+| | With `"mode": "percent_of_base"` the object is `{"mode", "aura", "effect", "added", "source"}`: `effect` is |
+| | the index of a percent `SPELLMOD_CHANCE_OF_SUCCESS` modifier of `aura` (aura 108, misc 18, no dice or level |
+| | term, its class mask meeting the proc aura's family flags in the same family) and the expected chance is the |
+| | chance token x (1 + its DBC points x stacks / 100), capped at 100, the stacks counted as above; `compare` |
+| | re-reads the effect's aura, modifier and points (Stormbringer Static 803102 Effect[1], 5 per stack: |
+| | Electrocutioner 92096 5% -> 17.5% at 50 Static, 30% at 100; owner ruling Q-sb-7 A; ADR 1665, provisional) |
 | `question` | the log query of an `ambiguous_tooltip` entry ([questions](generate-and-compare.md#open-conformance-checks)) |
 
 The trigger comes from the tooltip text only. When the text does not say what triggers the proc, the entry is

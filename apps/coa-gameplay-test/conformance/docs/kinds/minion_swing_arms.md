@@ -20,3 +20,15 @@ The verdict stamps the metric `minion_swing_arm_damage`, an event read (this mod
 
 Necromancer: Rotting Flesh 574138 (573131 at 10 stacks on a Ghoul 50073, claim 147.1) and Fetid Mark 706948 (706949 at
 10 stacks on the dummy, a Skeletal Warrior 50065, claim 198.0).
+
+## The current pet (ADR 1677, provisional)
+
+`summon` (a spell id) replaces `raise_spell` and `command_spell` for a Pet: the caster learns and casts it, `pet_entry`
+must read `minion_entry` within `summon_wait_ms` (default 24000), then after `settle_ms` the pet takes `pet_stance`
+(default 0) and is sent at the dummy (`attack` with `pet: true`). Its plain swings are read by the pet GUID
+(`pet_melee_plain_damage` and `pet_melee_plain_count` without `entry`). `holder` may then be `pet`: the aura is removed
+and, in a treatment window, set again with `set_aura` `pet: true`, and read with `pet_aura_stacks`; `owner` reads it on
+the caster with `aura_stacks`. Refused: `summon` with `raise_spell` or `command_spell`, `pet_stance` and
+`summon_wait_ms` without `summon`, `holder: "pet"` without `summon`. The judge is unchanged. The Air Elemental's melee
+spread is wide (Gift of Air 804033 effect 1, +20%: 43 against 39 swings in 6 windows read +20.5% and +24.2%, and the
+G-19 band asks 484 to 1337 windows), so an entry needs `parts` and many windows.

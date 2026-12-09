@@ -1,6 +1,8 @@
 {
   "schema": 1,
   "exclusive": {
+    "personal-bank-gold-refund-mail": "Mails back and deletes every stored Personal and Realm bank gold row on the server, including rows other cases seed",
+    "personal-bank-gold-refund-trial-account": "Mails back and deletes every stored Personal and Realm bank gold row on the server, including rows other cases seed",
     "setis-world-boss-altar-loot": "Sets the process-global raid release stage (.raidphase) that gates every raid map",
     "snowgrave-world-boss-instance": "Sets the process-global raid release stage (.raidphase) that gates every raid map",
     "ascension-reward-items": "Sets the process-global raid release stage (.raidphase) that gates every raid map",

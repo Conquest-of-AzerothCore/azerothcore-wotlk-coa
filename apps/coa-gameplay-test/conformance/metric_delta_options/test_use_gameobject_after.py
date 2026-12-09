@@ -45,6 +45,32 @@ class UseGameObjectAfterTests(unittest.TestCase):
         self.assertEqual([(step['action'], step['actor'], step.get('owner')) for step in used],
                          [('use_gameobject', 'ally', 'caster'), ('destroy_item', 'ally', None)])
 
+    def test_the_user_then_uses_an_item_the_object_gave_it(self):
+        for user in ('caster', 'ally'):
+            ally = {'grouped_ally': {'dy': -1, 'grouped': True}} if user == 'ally' else {}
+            entry = cauldron_entry(use_gameobject_after={'entry': 129364, 'uses': 1, 'gap_ms': 300, 'user': user,
+                                                         'use_item': {'item': 2000405, 'spell': 808081}}, **ally)
+            scenario, _ = behaviour_scenario(load_fixture_class_file(23), entry)
+            run.validate(scenario)
+            steps = scenario['steps']
+            drink = next(index for index, step in enumerate(steps) if step['action'] == 'use_item')
+            self.assertEqual((steps[drink]['actor'], steps[drink]['item'], steps[drink]['spell']),
+                             (user, 2000405, 808081))
+            self.assertEqual(steps[drink - 1]['ms'], 300)
+            self.assertEqual(steps[drink - 2]['action'], 'use_gameobject')
+            self.assertIn('then uses item 2000405', scenario['contract'])
+
+    def test_use_item_needs_its_pair_and_cannot_be_the_destroyed_item(self):
+        for raw in ({'item': 2000405}, {'item': 0, 'spell': 808081}, {'item': 2000405, 'spell': 808081, 'x': 1},
+                    {'item': 2000405, 'spell': True}, 2000405):
+            with self.subTest(raw=raw), self.assertRaises(ValueError):
+                behaviour_scenario(load_fixture_class_file(23), cauldron_entry(use_gameobject_after={
+                    'entry': 129364, 'uses': 1, 'gap_ms': 300, 'use_item': raw}))
+        with self.assertRaises(ValueError):
+            behaviour_scenario(load_fixture_class_file(23), cauldron_entry(use_gameobject_after={
+                'entry': 129364, 'uses': 1, 'gap_ms': 300, 'destroy_item': 2000405,
+                'use_item': {'item': 2000405, 'spell': 808081}}))
+
     def test_an_ally_user_needs_the_ally(self):
         entry = cauldron_entry(use_gameobject_after={'entry': 129364, 'uses': 1, 'gap_ms': 300, 'user': 'ally'})
         with self.assertRaises(ValueError):

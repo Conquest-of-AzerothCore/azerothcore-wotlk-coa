@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "name": "Stormfury depletes 50 Static like an ordinary Static spender",
+  "contract": "Stormfury 532751 tooltip: 'Depletes 50 Static'; cost rule {16, 532751, 532751, 803102, 50, Fixed} in AscensionCustomResourceData.h. Stormfury carries SPELL_ATTR4_ALLOW_CAST_WHILE_CASTING, so Spell::Spell marks the player's own cast TRIGGERED_IGNORE_CAST_IN_PROGRESS | TRIGGERED_CAST_DIRECTLY and AscensionResourceService::OnSpellCast used to skip it as triggered (Static stayed 100). Static 803102 is seeded to 100 with its 50-Static marker 707050 (Stormfury's CasterAuraSpell) right before a real cast: Static reads exactly 50 after it. Body of Lightning 500041 (Depletes 25 Static, marker 681126, no cast-while-casting attribute) is the ordinary spender control: 100 -> 75.",
+  "timeout_ms": 90000,
+  "players": [
+    { "id": "storm", "race": 1, "class": 16, "level": 60, "spell_hit_rating": 10000 }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let level scaling settle", "ms": 3000 },
+    { "action": "learn", "actor": "storm", "spell": 532751 },
+    { "action": "learn", "actor": "storm", "spell": 500041 },
+    { "action": "set_aura", "actor": "storm", "spell": 803102, "stacks": 100 },
+    { "action": "set_aura", "actor": "storm", "spell": 707050, "stacks": 1 },
+    { "action": "assert", "label": "SETUP: Static seeded to 100",
+      "actor": "storm", "metric": "aura_stacks", "spell": 803102, "equals": 100 },
+    { "action": "cast", "actor": "storm", "spell": 532751, "target": "storm" },
+    { "action": "assert", "label": "SETUP: the Stormfury cast is accepted",
+      "actor": "storm", "metric": "cast_failure", "spell": 532751, "equals": 0, "within_ms": 1500 },
+    { "action": "assert", "label": "DISCRIMINATING: Stormfury depletes exactly 50 Static, 100 -> 50",
+      "actor": "storm", "metric": "aura_stacks", "spell": 803102, "equals": 50, "within_ms": 1500 },
+    { "action": "wait", "label": "Leave the global cooldown", "ms": 1600 },
+    { "action": "set_aura", "actor": "storm", "spell": 803102, "stacks": 100 },
+    { "action": "set_aura", "actor": "storm", "spell": 681126, "stacks": 1 },
+    { "action": "cast", "actor": "storm", "spell": 500041, "target": "storm" },
+    { "action": "assert", "label": "SETUP: the Body of Lightning cast is accepted",
+      "actor": "storm", "metric": "cast_failure", "spell": 500041, "equals": 0, "within_ms": 1500 },
+    { "action": "assert", "label": "CONTROL: Body of Lightning still depletes exactly 25 Static, 100 -> 75",
+      "actor": "storm", "metric": "aura_stacks", "spell": 803102, "equals": 75, "within_ms": 1500 }
+  ]
+}

@@ -11,6 +11,7 @@
 #include "SpellAuras.h"
 #include "SpellMgr.h"
 #include <algorithm>
+#include <array>
 #include <memory>
 #include <mutex>
 #include <unordered_map>
@@ -20,6 +21,33 @@ namespace
 {
 std::unordered_map<ObjectGuid, std::unique_ptr<StarcallerState>> states;
 std::mutex stateMutex;
+struct ClassMount
+{
+    uint32 SpellId;
+    uint32 AuraId;
+    uint32 DisplayId;
+};
+constexpr std::array<ClassMount, 2> ClassMounts = {{{524643, 704772, 9991}, {525075, 707752, 141231}}};
+}
+bool CanLearnMount(Player const* player, uint32 spellId)
+{
+    if (!player)
+        return false;
+    if (std::none_of(ClassMounts.begin(), ClassMounts.end(),
+            [spellId](ClassMount const& mount) { return mount.SpellId == spellId; }))
+        return true;
+    auto const bounds = sSpellMgr->GetSkillLineAbilityMapBounds(spellId);
+    for (auto itr = bounds.first; itr != bounds.second; ++itr)
+        if (itr->second->RaceMask && !(itr->second->RaceMask & player->getRaceMask()))
+            return false;
+    return true;
+}
+uint32 MountDisplay(uint32 auraId)
+{
+    for (ClassMount const& mount : ClassMounts)
+        if (mount.AuraId == auraId)
+            return mount.DisplayId;
+    return 0;
 }
 Player* Owner(Unit const* unit)
 {

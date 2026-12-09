@@ -115,6 +115,19 @@ class RunnerTests(unittest.TestCase):
             with self.subTest(owner=owner), self.assertRaisesRegex(ValueError, 'earlier player'):
                 run.validate(self.scenario)
 
+    def test_trial_account_is_a_boolean_of_the_account_owner(self):
+        self.scenario['players'][0]['trial_account'] = True
+        self.assertIs(run.validate(self.scenario), self.scenario)
+        for value in (1, 'yes', None):
+            self.scenario['players'][0]['trial_account'] = value
+            with self.subTest(value=value), self.assertRaisesRegex(ValueError, 'trial_account must be boolean'):
+                run.validate(self.scenario)
+        self.scenario['players'][0]['trial_account'] = True
+        self.scenario['players'].append({'id': 'alt', 'race': 1, 'class': 1, 'account_of': 'caster',
+                                         'trial_account': False})
+        with self.assertRaisesRegex(ValueError, 'account owner'):
+            run.validate(self.scenario)
+
     def test_a_scenario_admits_sixteen_creatures(self):
         creature = self.scenario['creatures'][0]
         for count, valid in ((16, True), (17, False)):
@@ -471,6 +484,27 @@ class RunnerTests(unittest.TestCase):
                 with self.subTest(metric=metric, steps=steps), self.assertRaises(ValueError):
                     run.validate(scenario)
 
+    def test_client_packet_process_queued_is_boolean(self):
+        step = {'action': 'client_packet', 'actor': 'caster', 'opcode': 1374, 'fields': [{'u32': 3}]}
+        self.scenario['steps'].append(step)
+        step['process_queued'] = True
+        self.assertIs(run.validate(self.scenario), self.scenario)
+        for value in (1, 'true', None):
+            step['process_queued'] = value
+            with self.subTest(value=value), self.assertRaisesRegex(ValueError, 'process_queued must be boolean'):
+                run.validate(self.scenario)
+
+    def test_bank_item_count_needs_a_player_and_an_item(self):
+        step = {'action': 'assert', 'actor': 'caster', 'metric': 'bank_item_count', 'equals': 1}
+        self.scenario['steps'].append(step)
+        with self.assertRaisesRegex(ValueError, 'metric needs item'):
+            run.validate(self.scenario)
+        step['item'] = 2576
+        self.assertIs(run.validate(self.scenario), self.scenario)
+        step['actor'] = 'target'
+        with self.assertRaisesRegex(ValueError, 'bank_item_count needs a player'):
+            run.validate(self.scenario)
+
     def test_player_packet_fields_require_a_player(self):
         step = {'action': 'client_packet', 'actor': 'caster', 'opcode': 364, 'consumed': False}
         self.scenario['steps'].append(step)
@@ -754,6 +788,63 @@ class RunnerTests(unittest.TestCase):
                 with self.subTest(direction=direction, key=key, value=value):
                     with self.assertRaises(ValueError):
                         run.validate(invalid)
+
+    def test_personal_bank_gold_steps(self):
+        scenario = copy.deepcopy(self.scenario)
+        scenario['steps'] += [
+            {'action': 'personal_bank_store_money', 'actor': 'caster', 'bank_kind': 'realm', 'copper': 500,
+             'owner_id': 4000000000},
+            {'action': 'personal_bank_deposit_money', 'actor': 'caster', 'entry': 475001, 'copper': 5000},
+            {'action': 'assert', 'actor': 'caster', 'metric': 'personal_bank_money', 'bank_kind': 'personal',
+             'equals': 0},
+            {'action': 'personal_bank_refund', 'actor': 'caster'},
+            {'action': 'assert', 'actor': 'caster', 'metric': 'mail_money', 'equals': 0},
+            {'action': 'assert', 'actor': 'caster', 'metric': 'mail_min_expire_days', 'min': 364},
+        ]
+        self.assertIs(run.validate(scenario), scenario)
+        tab = copy.deepcopy(scenario)
+        tab['steps'] += [
+            {'action': 'personal_bank_buy_tab', 'actor': 'caster', 'entry': 475001, 'tab': 1},
+            {'action': 'assert', 'actor': 'caster', 'metric': 'personal_bank_tab_rows', 'bank_kind': 'realm',
+             'equals': 0},
+        ]
+        self.assertIs(run.validate(tab), tab)
+        for index, key, value in ((-2, 'tab', 6), (-2, 'tab', None), (-2, 'entry', None), (-1, 'bank_kind', 'guild')):
+            invalid = copy.deepcopy(tab)
+            if value is None:
+                del invalid['steps'][index][key]
+            else:
+                invalid['steps'][index][key] = value
+            with self.subTest(index=index, key=key, value=value):
+                with self.assertRaises(ValueError):
+                    run.validate(invalid)
+        refund = copy.deepcopy(scenario)
+        refund['steps'][-3]['actor'] = 'absent'
+        with self.assertRaises(ValueError):
+            run.validate(refund)
+        for index, key, value in ((-6, 'bank_kind', 'guild'), (-6, 'copper', -1), (-6, 'owner_id', 0),
+                                  (-5, 'copper', -1), (-5, 'copper', 2**32), (-5, 'entry', None),
+                                  (-4, 'bank_kind', 'guild'), (-4, 'bank_kind', None)):
+            invalid = copy.deepcopy(scenario)
+            if value is None:
+                del invalid['steps'][index][key]
+            else:
+                invalid['steps'][index][key] = value
+            with self.subTest(index=index, key=key, value=value):
+                with self.assertRaises(ValueError):
+                    run.validate(invalid)
+
+    def test_personal_bank_deposit_to_null_slot(self):
+        deposit = {'action': 'personal_bank_swap', 'actor': 'caster', 'entry': 475001,
+                   'direction': 'deposit', 'item': 2589, 'slot': 255}
+        scenario = copy.deepcopy(self.scenario)
+        scenario['steps'].append(deposit)
+        self.assertIs(run.validate(scenario), scenario)
+        for direction, slot in (('withdraw', 255), ('deposit', 254)):
+            invalid = copy.deepcopy(scenario)
+            invalid['steps'][-1].update(direction=direction, slot=slot)
+            with self.subTest(direction=direction, slot=slot), self.assertRaises(ValueError):
+                run.validate(invalid)
 
     def setUp(self):
         self.scenario = run.read_json(Path(__file__).parent / 'scenarios' / 'frostbolt.json')

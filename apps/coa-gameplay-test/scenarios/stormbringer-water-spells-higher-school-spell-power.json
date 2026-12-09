@@ -1,0 +1,324 @@
+{
+  "schema": 1,
+  "name": "Brine, Torrential Wrath and Deluge gain the higher of Frost and Nature spell power",
+  "contract": "Owner answer Q-sb-5 A (2026-12-07): Brine 807105-807111, Torrential Wrath 503352-503360 / 804017 and Deluge 806400 / 807713-807717 read ${$cond($gt($spfr, $spn), $m1+0+$spfr*A, $m1+0+$spn*B)}: Frost spell power with coefficient A when it is strictly higher, else Nature spell power with coefficient B (Brine 0.571 / 0.871, Torrential Wrath 1 / 1.5, Deluge 0.3 / 0.3). None had a spell_bonus_data row or a client coefficient, so spell power added nothing (lot M zero slopes). The class script adds the term to Effect[0]'s base value, which spell_effect_value reads (SpellEffectInfo::CalcValue with the caster), so a read is the rolled base plus the term. Base ranges from the server DBC at level 60 (BasePoints + int(2 x RealPointsPerLevel) + 1..DieSides): Brine 807111 670..715, Torrential Wrath 503359 1142..1274, Deluge 807716 390..425; no level penalty (SpellLevel 58). Spell power from QA Test +1000 SP 10030 (all schools), Increase Frost Dam 1 7697 and Increase Nature Dam 1 7690 set to the amounts named. Equal powers take the Nature coefficient ($gt is strict); Frost 3000 over Nature 1000 takes Frost power with the Frost coefficient (Torrential Wrath 3000 against 1500 for Nature). Each window is the base range shifted by the term; an unchanged server stays in the base range.",
+  "timeout_ms": 60000,
+  "players": [
+    {
+      "id": "w",
+      "race": 1,
+      "class": 16,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let level scaling settle",
+      "ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Frost spell power 0",
+      "actor": "w",
+      "metric": "spell_power",
+      "school": 4,
+      "min": -0.5,
+      "max": 0.5,
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Nature spell power 0",
+      "actor": "w",
+      "metric": "spell_power",
+      "school": 3,
+      "min": -0.5,
+      "max": 0.5,
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Brine 807111 base range without spell power",
+      "actor": "w",
+      "metric": "spell_effect_value",
+      "spell": 807111,
+      "effect": 0,
+      "min": 670,
+      "max": 715
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Torrential Wrath 503359 base range without spell power",
+      "actor": "w",
+      "metric": "spell_effect_value",
+      "spell": 503359,
+      "effect": 0,
+      "min": 1142,
+      "max": 1274
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Deluge 807716 base range without spell power",
+      "actor": "w",
+      "metric": "spell_effect_value",
+      "spell": 807716,
+      "effect": 0,
+      "min": 390,
+      "max": 425
+    },
+    {
+      "action": "set_aura",
+      "actor": "w",
+      "spell": 10030,
+      "stacks": 1,
+      "amount": 1000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Frost spell power 1000",
+      "actor": "w",
+      "metric": "spell_power",
+      "school": 4,
+      "min": 999.5,
+      "max": 1000.5,
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Nature spell power 1000",
+      "actor": "w",
+      "metric": "spell_power",
+      "school": 3,
+      "min": 999.5,
+      "max": 1000.5,
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Brine 807111 equal Frost and Nature 1000: Nature coefficient 0.871, +871",
+      "actor": "w",
+      "metric": "spell_effect_value",
+      "spell": 807111,
+      "effect": 0,
+      "min": 1541,
+      "max": 1586
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Torrential Wrath 503359 equal Frost and Nature 1000: Nature coefficient 1.5, +1500",
+      "actor": "w",
+      "metric": "spell_effect_value",
+      "spell": 503359,
+      "effect": 0,
+      "min": 2642,
+      "max": 2774
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Deluge 807716 equal Frost and Nature 1000: Nature coefficient 0.3, +300",
+      "actor": "w",
+      "metric": "spell_effect_value",
+      "spell": 807716,
+      "effect": 0,
+      "min": 690,
+      "max": 725
+    },
+    {
+      "action": "set_aura",
+      "actor": "w",
+      "spell": 10030,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "w",
+      "spell": 7697,
+      "stacks": 1,
+      "amount": 1000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Frost spell power 1000",
+      "actor": "w",
+      "metric": "spell_power",
+      "school": 4,
+      "min": 999.5,
+      "max": 1000.5,
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Nature spell power 0",
+      "actor": "w",
+      "metric": "spell_power",
+      "school": 3,
+      "min": -0.5,
+      "max": 0.5,
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Brine 807111 Frost only 1000: Frost coefficient 0.571, +571",
+      "actor": "w",
+      "metric": "spell_effect_value",
+      "spell": 807111,
+      "effect": 0,
+      "min": 1241,
+      "max": 1286
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Torrential Wrath 503359 Frost only 1000: Frost coefficient 1, +1000",
+      "actor": "w",
+      "metric": "spell_effect_value",
+      "spell": 503359,
+      "effect": 0,
+      "min": 2142,
+      "max": 2274
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Deluge 807716 Frost only 1000: Frost coefficient 0.3, +300",
+      "actor": "w",
+      "metric": "spell_effect_value",
+      "spell": 807716,
+      "effect": 0,
+      "min": 690,
+      "max": 725
+    },
+    {
+      "action": "set_aura",
+      "actor": "w",
+      "spell": 7697,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "w",
+      "spell": 7690,
+      "stacks": 1,
+      "amount": 1000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Frost spell power 0",
+      "actor": "w",
+      "metric": "spell_power",
+      "school": 4,
+      "min": -0.5,
+      "max": 0.5,
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Nature spell power 1000",
+      "actor": "w",
+      "metric": "spell_power",
+      "school": 3,
+      "min": 999.5,
+      "max": 1000.5,
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Brine 807111 Nature only 1000: Nature coefficient 0.871, +871",
+      "actor": "w",
+      "metric": "spell_effect_value",
+      "spell": 807111,
+      "effect": 0,
+      "min": 1541,
+      "max": 1586
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Torrential Wrath 503359 Nature only 1000: Nature coefficient 1.5, +1500",
+      "actor": "w",
+      "metric": "spell_effect_value",
+      "spell": 503359,
+      "effect": 0,
+      "min": 2642,
+      "max": 2774
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Deluge 807716 Nature only 1000: Nature coefficient 0.3, +300",
+      "actor": "w",
+      "metric": "spell_effect_value",
+      "spell": 807716,
+      "effect": 0,
+      "min": 690,
+      "max": 725
+    },
+    {
+      "action": "set_aura",
+      "actor": "w",
+      "spell": 7690,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "w",
+      "spell": 10030,
+      "stacks": 1,
+      "amount": 1000
+    },
+    {
+      "action": "set_aura",
+      "actor": "w",
+      "spell": 7697,
+      "stacks": 1,
+      "amount": 2000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Frost spell power 3000",
+      "actor": "w",
+      "metric": "spell_power",
+      "school": 4,
+      "min": 2999.5,
+      "max": 3000.5,
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Nature spell power 1000",
+      "actor": "w",
+      "metric": "spell_power",
+      "school": 3,
+      "min": 999.5,
+      "max": 1000.5,
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Brine 807111 Frost 3000 over Nature 1000: Frost power with coefficient 0.571, +1713",
+      "actor": "w",
+      "metric": "spell_effect_value",
+      "spell": 807111,
+      "effect": 0,
+      "min": 2383,
+      "max": 2428
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Torrential Wrath 503359 Frost 3000 over Nature 1000: Frost power with coefficient 1, +3000",
+      "actor": "w",
+      "metric": "spell_effect_value",
+      "spell": 503359,
+      "effect": 0,
+      "min": 4142,
+      "max": 4274
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Deluge 807716 Frost 3000 over Nature 1000: Frost power with coefficient 0.3, +900",
+      "actor": "w",
+      "metric": "spell_effect_value",
+      "spell": 807716,
+      "effect": 0,
+      "min": 1290,
+      "max": 1325
+    }
+  ]
+}

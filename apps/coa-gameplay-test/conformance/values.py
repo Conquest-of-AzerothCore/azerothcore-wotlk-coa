@@ -731,6 +731,26 @@ def per_tick_foreign_totals(class_file: dict) -> frozenset[tuple[int, int]]:
     return frozenset((entry['spell'], entry['effect']) for entry in class_file.get(PER_TICK_FOREIGN_TOTALS, []))
 
 
+PER_TICK_COUNT_PRODUCTS = 'per_tick_count_products'
+
+
+def per_tick_count_products(class_file: dict) -> dict[tuple[int, int], tuple[int, int]]:
+    products: dict[tuple[int, int], tuple[int, int]] = {}
+    for entry in class_file.get(PER_TICK_COUNT_PRODUCTS, ()):
+        token = (entry['spell'], entry['effect'])
+        if token in products:
+            raise ValueError(f'{PER_TICK_COUNT_PRODUCTS} lists spell {token[0]} effect {token[1]} twice')
+        products[token] = (entry['ticks_spell'], entry['ticks_effect'])
+    return products
+
+
+def names_tick_count(text: str, spell_id: int, effect: int, ticks_spell: int, ticks_effect: int) -> bool:
+    duration = re.search(rf'\${ticks_spell}d(?!\d)', text)
+    amplitude = re.search(rf'\${ticks_spell}[tT]{ticks_effect + 1}(?!\d)', text)
+    points = re.search(rf'\${spell_id}[mMsS]{effect + 1}(?!\d)', text)
+    return all((duration, amplitude, points))
+
+
 def per_tick_ticks(records: Records, spell_id: int, effect: int) -> float:
     ticks = records.duration_ms(spell_id) / records.amplitude_ms(spell_id, effect)
     return int(ticks) if ticks.is_integer() else ticks
@@ -927,6 +947,7 @@ def value_scenario(class_file: dict, spell: ClassSpell, rank_id: int,
     disabled_effects = disabled_foreign_effects(class_file)
     aura_grants = foreign_aura_grants(class_file)
     per_tick_totals = per_tick_foreign_totals(class_file)
+    tick_products = per_tick_count_products(class_file)
     read_effects = value_read_effects(class_file, records, rank_id)
     read_tokens: set[tuple[int, int]] = set()
     literal_ticks = {effect: literal_total_ticks(records, rank_id, effect)
@@ -1132,6 +1153,21 @@ def value_scenario(class_file: dict, spell: ClassSpell, rank_id: int,
                 expect(label, 'effect_value', None, shown.text,
                        note_rule(f'read {shown.kind} per tick: the total over the {ticks:g} ticks of spell {token[0]} '
                                  f'effect {token[1]} divided by its tick count', note),
+                       {**foreign, PER_TICK_TICKS: ticks})
+                sample_rolled(label, ordinal, shown.text, *token)
+                return
+            if token in tick_products:
+                ticks_spell, ticks_effect = tick_products[token]
+                if periodic or not names_tick_count(shown.text, *token, ticks_spell, ticks_effect):
+                    raise ValueError(f'{PER_TICK_COUNT_PRODUCTS} lists spell {token[0]} effect {token[1]}, but '
+                                     f'{rank_id} token #{ordinal} {shown.text} is no product of its points and the '
+                                     f'tick count of spell {ticks_spell} effect {ticks_effect}')
+                ticks = per_tick_ticks(records, ticks_spell, ticks_effect)
+                measured.extend(effect_measurements(label, *token))
+                expect(label, 'effect_value', None, shown.text,
+                       note_rule(f'read {shown.kind} per tick: the points of spell {token[0]} effect {token[1]} times '
+                                 f'the {ticks:g} ticks of spell {ticks_spell} effect {ticks_effect}, the token '
+                                 f'divided by that tick count', note),
                        {**foreign, PER_TICK_TICKS: ticks})
                 sample_rolled(label, ordinal, shown.text, *token)
                 return

@@ -16,3 +16,9 @@ Named point: `after_trigger_steps`.
 Witch Doctor: Mojo Cauldron 807908 `created`, `lasts`, `mojo_item`, `mojo_cast`, `charges_left` and
 `charges_spent`; `ally_mojo` and `stranger_mojo` with `user: ally`. Barbarian: Ancestral Keg 804748
 `keg_ally_mana` with an `ally_player` mage (class 8, power 0).
+
+`use_item` (`{"item": id, "spell": id}`, ADR 1681, provisional): after the last use of the object (and its
+`destroy_item`),
+`gap_ms` later, the `user` uses that item with that spell (the harness `use_item` with the user as actor). The item may
+not be the `destroy_item`. Stormbringer: Conjure Thunder Ale 808073 `ally_tankard_drink` (the ally
+uses the Thunderkeg 807849, then a tankard 2000405 with 808081; aura 808081 on the ally).

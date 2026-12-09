@@ -249,7 +249,6 @@
       "equals": 60,
       "within_ms": 4000
     },
-    {"action": "wait", "ms": 3500},
     {
       "action": "assert",
       "label": "A fourth cast stays at the cap of 3 stacks",
@@ -260,7 +259,16 @@
     },
     {
       "action": "assert",
-      "label": "SETUP: the buff expires on its own 12 sec after the last cast",
+      "label": "Additional applications do not refresh the duration: under 1600 ms of the first 12000 ms remain",
+      "actor": "storm",
+      "metric": "aura_duration_ms",
+      "spell": 806410,
+      "min": 1,
+      "max": 1600
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the buff expires on its own 12 sec after its first application",
       "actor": "storm",
       "metric": "aura",
       "spell": 806410,

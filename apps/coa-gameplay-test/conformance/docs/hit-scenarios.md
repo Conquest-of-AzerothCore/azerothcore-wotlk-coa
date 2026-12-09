@@ -134,7 +134,13 @@ Each server integer step is then applied to every possible hit, never as a toler
    `Unit::MeleeDamageBonusDone`, `Unit::SpellHealingBonusDone`): aura 341 for damage of its `EffectMiscValue`
    schools, aura 136 for healing, with the amount `SpellEffectInfo::CalcValue` gives at the class level (887007:
    -1 + int(50 x -0.4) + 1 = -20). Only the known auras whose `known_aura` measurement is 1 count, and the model lists
-   them (`Modifier`) by spell and effect;
+   them (`Modifier`) by spell and effect. With `known_aura_spell_modifiers: true` in the class file (opt-in, ADR
+   1659), a known aura's aura 108 effect with `EffectMiscValue` 0 (SPELLMOD_DAMAGE) also multiplies a direct hit
+   whose `SpellFamilyName` and `SpellFamilyFlags` its `EffectSpellClassMask` meets (`SpellInfo::IsAffected`;
+   `Player::ApplySpellMod` multiplies damage percent modifiers). Periodic amounts take SPELLMOD_DOT instead, and a hit
+   spell with `SPELL_ATTR3_IGNORE_CASTER_MODIFIERS` takes none. The manifest's `known_modifiers` carries such an
+   effect as an `applies_to: spell_damage` row with its `family` and `class_mask`, which the school-matched folds
+   (periodic amounts, talent deltas) leave out. Stormbringer 887004 effect 2: +10% on Arm of Thorim 567520 only;
 2. armor, `ceil(hit x kept)` (`Unit::CalcArmorReducedDamage`), or each partial-resist step `i` with its share,
    `hit - floor(hit x i / 10)` (`Unit::CalcAbsorbResist`), from `expected_mitigation` and its `resist_shares`.
 

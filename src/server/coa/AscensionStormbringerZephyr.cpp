@@ -96,7 +96,7 @@ class spell_ascension_raging_zephyr : public SpellScript
         if (!destination || duration <= 0 || !player->HasActiveSpell(SPELL_RAGING_ZEPHYR))
             return;
         TempSummon* zephyr = player->SummonCreature(NPC_RAGING_ZEPHYR, *destination,
-            TEMPSUMMON_TIMED_OR_DEAD_DESPAWN, uint32(duration));
+            TEMPSUMMON_TIMED_DESPAWN, uint32(duration));
         if (!zephyr)
             return;
         zephyr->SetUInt32Value(UNIT_CREATED_BY_SPELL, SPELL_RAGING_ZEPHYR);

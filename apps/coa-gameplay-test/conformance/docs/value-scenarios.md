@@ -162,6 +162,13 @@ sees no total there. The `effect_value` and `aura_amount` reads keep their label
 entry, an effect that is no ticking aura with an integer tick count of at least 2, an effect no token of the rank
 shows, a token with its own periodic route, or a token that is not its per-tick text times that literal (the text
 without its `*<ticks>` factors must read the token's value divided by `ticks`).
+A class file's `per_tick_count_products` (`{spell, effect, ticks_spell, ticks_effect, reason}`, ADR 1664,
+provisional) lists a foreign effect whose token multiplies its points by the tick count of another spell's periodic
+effect, `${($<ticks_spell>d*1000/$<ticks_spell>T<n>)*($<spell>m<n>)}`: the step reads `spell_effect_value` of the
+listed effect once, the model carries `ticks` (duration over amplitude of `ticks_spell` effect `ticks_effect`) and
+`compare` expects the token divided by it, as for a listed per-tick total. A token that does not name the duration,
+the amplitude and the points, a periodic probe reason, or a listing given twice stops generation. Stormbringer lists
+707058 effect 0 with the Shock DoT 560336 effect 0: Shock 504634 shows 2 ticks x 10 = 20, judged as 10.
 A class file's `value_read_effects` (`{spell, token: [spell, effect], read: [spell, effect], reason}`, ADR 1445,
 provisional) moves the read of one token of the rank `spell` to the effect a server contract adds the coefficients
 to: the token is the effect the reader resolved (own `$mN`/`$sN` or `$<id>mN`), `read` the effect `spell_effect_value`

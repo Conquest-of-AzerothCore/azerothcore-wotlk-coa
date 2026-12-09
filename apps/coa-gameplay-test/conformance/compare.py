@@ -63,9 +63,10 @@ from proc_critical import (EXCLUSIONS as CRITICAL_EXCLUSIONS, control_verdict as
 from proc_target_state import missing as target_state_missing
 from proc_stacks import (STACK_EVENTS, baseline_held as stack_baseline_held, capped as stack_capped,
                          part_offset as stack_part_offset)
-from procs import (ADD_FLAT_MODIFIER, AMBIGUOUS_TOOLTIP, CAST, CHANCE_KIND, CHANCE_REDUCTION, DELTA_CHECK,
-                   DELTA_SANITY_FACTOR, PER_STACK_CHANCE, PER_TRIGGER, PERCENT_KIND, PROC_CHECK, PROC_ENERGIZE_CHECK,
-                   SPELL_AURA_DUMMY, SPELLMOD_CHANCE_OF_SUCCESS, STRIKER_SPELL_TRIALS, TAKEN_HIT_BLOCK_GUARDS,
+from procs import (ADD_FLAT_MODIFIER, ADD_PCT_MODIFIER, AMBIGUOUS_TOOLTIP, CAST, CHANCE_KIND, CHANCE_REDUCTION,
+                   DELTA_CHECK, DELTA_SANITY_FACTOR, PER_STACK_CHANCE, PER_STACK_MODE, PERCENT_OF_BASE, PER_TRIGGER,
+                   PERCENT_KIND, PROC_CHECK, PROC_ENERGIZE_CHECK, SPELL_AURA_DUMMY, SPELLMOD_CHANCE_OF_SUCCESS,
+                   STRIKER_SPELL_TRIALS, TAKEN_HIT_BLOCK_GUARDS,
                    UNBLOCKED_DAMAGE, VOLLEY_ICD, VOLLEY_RESIDUAL, chance_of, event_chance, logged_volley_odds,
                    rate_band, residual_note, wilson_interval)
 from profile import (DBC_DIR, WEAPON_REQUIREMENT_FIELDS, armed, caster_stats_from, known_aura_label, probe_aura_label,
@@ -1579,7 +1580,15 @@ def stated_chance(manifest: dict, run: Run, expectation: Expectation, tooltips: 
     if expectation.model.get('chance_modifiers') or expectation.model.get('chance_modifier_points'):
         chance = min(100.0, chance)
     per_stack = expectation.model.get(PER_STACK_CHANCE)
-    if per_stack:
+    if per_stack and per_stack.get(PER_STACK_MODE) == PERCENT_OF_BASE:
+        aura, effect = per_stack['aura'], per_stack['effect']
+        if tooltips.spell_field(aura, f'EffectApplyAuraName[{effect}]') != ADD_PCT_MODIFIER \
+                or tooltips.spell_field(aura, f'EffectMiscValue[{effect}]') != SPELLMOD_CHANCE_OF_SUCCESS:
+            return replace(base, measured=measured, explanation=f'{aura} Effect[{effect}] is no longer a percent '
+                                                                f'SPELLMOD_CHANCE_OF_SUCCESS modifier')
+        base_points, sides = tooltips.effect_points(aura, effect)
+        chance = min(100.0, chance * (1 + (base_points + sides) * per_stack['stacks'] / 100))
+    elif per_stack:
         points = chance_of(tooltips.read(per_stack['tooltip'], caster).values, per_stack['token'], PERCENT_KIND)
         if points is None:
             return replace(base, measured=measured, explanation=f'the tooltip of {per_stack["tooltip"]} no longer '
@@ -6154,6 +6163,11 @@ def taken_counts_arm(run: Run, arm: dict, model: dict) -> tuple[list[dict] | str
                   if delta[a] != delta[b]]
         if wrong:
             faults.append(f'{arm["name"]} trial {trial}: {", ".join(wrong)}')
+    for name, (low, high) in arm.get('sum_bands', {}).items():
+        total = sum(delta[name] for delta in judged)
+        if judged and not low <= total <= high:
+            faults.append(f'{arm["name"]} {name} {total:g} over {len(judged)} judged trials (must be {low:g} to '
+                          f'{high:g})')
     return judged, faults
 
 

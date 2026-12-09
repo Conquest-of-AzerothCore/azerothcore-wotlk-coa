@@ -516,7 +516,7 @@ STATE_PROMISES = {
     'block_chance': r'block', 'block_value': r'block value',
     'melee_crit_chance': CRIT_WORDS, 'melee_crit_chance_refreshed': rf'{CRIT_WORDS}|critically strike',
     'ranged_taken_crit_chance': CRIT_WORDS, 'spell_crit_chance': CRIT_WORDS, 'weapon_damage_min': r'weapon damage', 'resistance': r'resistances?',
-    'mana_regen': r'mana regenerat\w*', 'moving': r'flee\w*|moving', 'threat': r'threat',
+    'mana_regen': r'mana regenerat\w*|restor\w* \S+ mana every', 'moving': r'flee\w*|moving', 'threat': r'threat',
     'owned_creature_attack_time_ms': r'haste|attack speed', 'owned_creature_crit_chance': CRIT_WORDS,
     'owned_creature_armor': r'armou?r', 'owned_creature_run_speed_rate': r'movement speed|run speed|slow\w*',
     'owned_creature_attack_power': r'attack power', 'owned_creature_spell_power': r'spell power|spell damage',
@@ -543,12 +543,12 @@ STATE_PROMISES = {
     'alive': r'\bdie\b|death|dead', 'can_attack': r'\battack',
     'owned_creature_react_state': r'aggres+ive|defensive|passive',
     'casting': r'\bcast\w*|haste|all actions|interrupt\w*',
-    'item_count': r'creat\w*|brew\w*|conjur\w*',
-    'distance_2d': (r'location|hook\w*|pull\w*|knock(?:s|ed|ing)?(?: \w+){0,3} back|knockback\w*'
+    'item_count': r'creat\w*|brew\w*|conjur\w*|receiv\w*',
+    'distance_2d': (r'location|hook\w*|pull\w*|knock(?:s|ed|ing)?(?: \w+){0,3} (?:back|away)|knockback\w*'
                     r'|drag(?:s|ged|ging)?'),
     'point_distance_2d': r'leap\w*|range|yds?',
     'can_detect': r'seen|detect\w*|stealth\w*',
-    'temporary_spell_replacement': r'transform\w*|replac\w*|last \w+ consumed',
+    'temporary_spell_replacement': r'trans?form\w*|replac\w*|last \w+ consumed',
     'owned_creature_remaining_ms': r'lasts?|duration',
     'school_prohibited': r'interrupt\w*|lock(?:s|ed|ing)? out|lockout|for \$\d*d',
     'object_scale': r'\bsize\b|\bscale\b',
@@ -567,7 +567,7 @@ STATE_PROMISES = {
     'forced_forward': r'roll forward|forc(?:e[ds]?|ing)\s+(?:you|the target|them|to move)\s+forward|moves? forward'
                       r'|forc(?:e[ds]?|ing)\s+players\s+to\s+move',
     'position_y': r'teleport\w*',
-    'position_z': r'teleport\w*',
+    'position_z': r'teleport\w*|knock(?:s|ed|ing)?(?: \w+){0,3} up|into the air|lift\w*',
     'viewpoint_entry': r'vision|sight|eye|see through',
     'stealth_detection': r'stealth detection|detect\w*.*stealth|stealth\w*',
     'reputation_gain': r'reputation',

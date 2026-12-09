@@ -10,8 +10,12 @@ MAX_SETTLE_MS = 10000
 MIN_ATTACK_MS = 100
 MAX_ATTACK_MS = 30000
 PASSIVE = 0
+MIN_UNTIL_AURA_MS = 1000
+MAX_UNTIL_AURA_MS = 90000
+UNTIL_AURA_KEYS = frozenset({'spell', 'timeout_ms'})
+UNTIL_AURA_SETTLE_MS = 500
 KEYS = frozenset({'spell', 'entry', 'summon_wait_ms', 'settle_ms', 'pet_stance', 'pet_autocast', 'pet_attack_ms',
-                  'pet_attack_in_before', 'pet_auras', 'pet_health'})
+                  'pet_attack_in_before', 'pet_auras', 'attack_until_aura', 'pet_health'})
 PHASES = ('before', 'after')
 
 
@@ -26,6 +30,7 @@ class SummonedPet:
     pet_attack_ms: int | None = None
     pet_attack_in_before: bool = True
     pet_auras: tuple[tuple[int, int], ...] = ()
+    attack_until_aura: tuple[int, int] | None = None
     pet_health: tuple[int, int | None] | None = None
 
 
@@ -58,6 +63,15 @@ def parse_pet_auras(raw) -> tuple[tuple[int, int], ...]:
     return tuple((item[0], item[1]) for item in raw)
 
 
+def parse_until_aura(raw) -> tuple[int, int] | None:
+    if raw is None:
+        return None
+    if not isinstance(raw, dict) or set(raw) != UNTIL_AURA_KEYS:
+        raise ValueError(f'{NAME} attack_until_aura must be an object with spell and timeout_ms, not {raw!r}')
+    return (int_in(raw['spell'], 1, 2**31 - 1, 'attack_until_aura spell'),
+            int_in(raw['timeout_ms'], MIN_UNTIL_AURA_MS, MAX_UNTIL_AURA_MS, 'attack_until_aura timeout_ms'))
+
+
 def parse(raw) -> SummonedPet:
     from metric_delta_options.tamed_pet import parse_pet_health
     if not isinstance(raw, dict) or not {'spell', 'entry', 'pet_stance'} <= set(raw) <= KEYS:
@@ -66,16 +80,20 @@ def parse(raw) -> SummonedPet:
     attack_ms = raw.get('pet_attack_ms')
     if attack_ms is not None:
         attack_ms = int_in(attack_ms, MIN_ATTACK_MS, MAX_ATTACK_MS, 'pet_attack_ms')
-    in_before = raw.get('pet_attack_in_before', True)
+    until_aura = parse_until_aura(raw.get('attack_until_aura'))
+    in_before = raw.get('pet_attack_in_before', until_aura is None)
     if type(in_before) is not bool:
         raise ValueError(f'{NAME} pet_attack_in_before must be boolean, not {in_before!r}')
+    if until_aura is not None and (in_before or attack_ms is not None):
+        raise ValueError(f'{NAME} attack_until_aura sends the pet in the treatment phase only and replaces '
+                         f'pet_attack_ms, so it takes neither pet_attack_ms nor pet_attack_in_before true')
     return SummonedPet(int_in(raw['spell'], 1, 2**31 - 1, 'spell'), int_in(raw['entry'], 1, 2**31 - 1, 'entry'),
                        int_in(raw['pet_stance'], 0, 2, 'pet_stance'),
                        int_in(raw.get('summon_wait_ms', DEFAULT_SUMMON_WAIT_MS), MIN_SUMMON_WAIT_MS,
                               MAX_SUMMON_WAIT_MS, 'summon_wait_ms'),
                        int_in(raw.get('settle_ms', DEFAULT_SETTLE_MS), 0, MAX_SETTLE_MS, 'settle_ms'),
                        parse_autocast(raw.get('pet_autocast')), attack_ms, in_before,
-                       parse_pet_auras(raw.get('pet_auras')), parse_pet_health(raw.get('pet_health')))
+                       parse_pet_auras(raw.get('pet_auras')), until_aura, parse_pet_health(raw.get('pet_health')))
 
 
 def check(spec, pet: SummonedPet | None):
@@ -92,9 +110,13 @@ def check(spec, pet: SummonedPet | None):
     if spec.attack_swings and pet.pet_attack_ms is not None:
         raise ValueError(f'{spec.spell} {NAME} attacks for the swing window under attack_swings, without '
                          f'pet_attack_ms')
-    if not spec.attack_swings and pet.pet_attack_ms is None:
+    if pet.attack_until_aura is not None and spec.attack_swings:
+        raise ValueError(f'{spec.spell} {NAME} attack_until_aura is read before a trigger cast, not under '
+                         f'attack_swings')
+    if not spec.attack_swings and pet.pet_attack_ms is None and pet.attack_until_aura is None:
         raise ValueError(f'{spec.spell} {NAME} needs pet_attack_ms after a trigger cast')
-    if not spec.attack_swings and pet.pet_attack_in_before and not before_casts_trigger(spec):
+    if not spec.attack_swings and pet.attack_until_aura is None and pet.pet_attack_in_before \
+            and not before_casts_trigger(spec):
         raise ValueError(f'{spec.spell} {NAME} pet_attack_in_before is true but the before phase does not cast the '
                          f'trigger; set pet_attack_in_before to false')
 
@@ -107,6 +129,10 @@ def engaged_label(spec, after: bool) -> str:
     return f'{spec.spell} {NAME} engaged {PHASES[after]}'
 
 
+def aura_label(spec) -> str:
+    return f'{spec.spell} {NAME} aura on the caster'
+
+
 def health_steps(pet: SummonedPet) -> list[dict]:
     from profile import CASTER
     if pet.pet_health is None:
@@ -114,10 +140,6 @@ def health_steps(pet: SummonedPet) -> list[dict]:
     value, maximum = pet.pet_health
     return [{'action': 'set_health', 'actor': CASTER, 'value': value, 'pet': True,
              **({'maximum': maximum} if maximum is not None else {})}]
-
-
-def phase_steps(spec, pet: SummonedPet, after: bool) -> list[dict]:
-    return health_steps(pet)
 
 
 def engage_steps(spec, pet: SummonedPet, after: bool) -> list[dict]:
@@ -129,13 +151,27 @@ def engage_steps(spec, pet: SummonedPet, after: bool) -> list[dict]:
 
 
 def engages(spec, pet: SummonedPet, after: bool) -> bool:
+    if pet.attack_until_aura is not None:
+        return after
     return after or spec.attack_swings or pet.pet_attack_in_before
+
+
+def phase_steps(spec, pet: SummonedPet, after: bool) -> list[dict]:
+    from profile import CASTER
+    if pet.attack_until_aura is None or not after:
+        return health_steps(pet)
+    aura, timeout_ms = pet.attack_until_aura
+    return health_steps(pet) + engage_steps(spec, pet, after) + [
+        {'action': 'assert', 'label': aura_label(spec), 'actor': CASTER, 'metric': 'aura', 'spell': aura,
+         'min': 1, 'within_ms': timeout_ms},
+        {'action': 'pet_stance', 'actor': CASTER, 'stance': PASSIVE},
+        {'action': 'wait', 'label': 'let the passive pet stop swinging', 'ms': UNTIL_AURA_SETTLE_MS}]
 
 
 def after_trigger_steps(spec, pet: SummonedPet, after: bool) -> list[dict]:
     from metric_delta_options.after_trigger_casts import pet_window_steps
     from profile import CASTER
-    if spec.attack_swings or not engages(spec, pet, after):
+    if spec.attack_swings or pet.attack_until_aura is not None or not engages(spec, pet, after):
         return []
     window, waited = pet_window_steps(dict(spec.options).get('after_trigger_casts'), after)
     return engage_steps(spec, pet, after) + window + [
@@ -189,6 +225,12 @@ def fixtures(class_file: dict, spec, pet: SummonedPet, scenario: dict):
         timed(scenario, total_wait, MAX_ACCELERATED_SCENARIO_MS)
     window = 'for the swing window' if spec.attack_swings else f'for {pet.pet_attack_ms} ms after the trigger'
     phases = 'both phases' if spec.attack_swings or pet.pet_attack_in_before else 'the treatment phase'
+    after_window = ', its presence read there, and set passive again after.'
+    if pet.attack_until_aura is not None:
+        aura, timeout_ms = pet.attack_until_aura
+        window = (f'until the caster holds aura {aura} (asserted within {timeout_ms} ms, a run that never gets it '
+                  f'fails), then set passive and left {UNTIL_AURA_SETTLE_MS} ms, all before the trigger cast')
+        after_window = ', its presence read when it is sent.'
     autocast = (f', its autocast set to {[list(item) for item in pet.pet_autocast]}' if pet.pet_autocast else '')
     autocast += (f', the auras {[list(item) for item in pet.pet_auras]} (spell, stacks) set on it'
                  if pet.pet_auras else '')
@@ -200,7 +242,7 @@ def fixtures(class_file: dict, spec, pet: SummonedPet, scenario: dict):
     scenario['contract'] += (f' The pet {pet.entry} is summoned once by a real cast of {pet.spell} after the learns '
                              f'and verified (pet_entry == {pet.entry}) before the phases, then set passive'
                              f'{autocast}; in {phases} the same pet takes stance {pet.pet_stance} and is sent at the '
-                             f'dummy (pet attack) {window}, its presence read there, and set passive again after.'
+                             f'dummy (pet attack) {window}{after_window}'
                              f'{health}')
 
 
@@ -209,6 +251,8 @@ def model(spec, pet: SummonedPet) -> dict:
                    'engaged_labels': [engaged_label(spec, after) for after in (False, True)
                                       if engages(spec, pet, after)],
                    **({'pet_auras': [list(item) for item in pet.pet_auras]} if pet.pet_auras else {}),
+                   **({'attack_until_aura': {'spell': pet.attack_until_aura[0], 'timeout_ms': pet.attack_until_aura[1],
+                                             'label': aura_label(spec)}} if pet.attack_until_aura else {}),
                    **({'pet_health': list(item for item in pet.pet_health if item is not None)}
                       if pet.pet_health is not None else {})}}
 
@@ -220,4 +264,9 @@ def verdict(verdict, run, pet: dict):
         return replace(verdict, status='unmeasured',
                        explanation=f'{verdict.explanation}; {NAME} precondition failed: {"; ".join(missing)} '
                                    f'(expected {pet["entry"]})')
+    until = pet.get('attack_until_aura')
+    if until is not None and not (run.values.get(until['label']) or 0) >= 1:
+        return replace(verdict, status='unmeasured',
+                       explanation=f'{verdict.explanation}; {NAME} precondition failed: aura {until["spell"]} was '
+                                   f'not on the caster within {until["timeout_ms"]} ms of the pet attack')
     return verdict

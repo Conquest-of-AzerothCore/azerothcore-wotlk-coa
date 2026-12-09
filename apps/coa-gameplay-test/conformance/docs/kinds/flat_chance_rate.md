@@ -162,6 +162,21 @@ an entry without `ally` is unchanged. Guardian Hero's March 801774 `ally_sow_rat
 March, the allies swing from 1000 to 14500 ms after the cast (803524 leaves with 801774 at 15000 ms,
 `AscensionGuardianCompletion.cpp`), 6144 trials per run.
 
+`spare` (`{"gap_yd": g, "radius_yd": r, "source": text}`, 0 < g < r, ADR
+[1670](../../../../../docs/adr/1670-a-flat-chance-can-read-its-event-on-a-spare-creature.md), provisional) is for a
+chance whose event lands on another enemy than the trial's target, a copy of an aura on a unit near it: every stream
+adds a creature `spare` (`spare1`, ...), a copy of its dummy `g` yd from it along -x on the dummy line (harness `dx`),
+inside the radius `r` that `source` cites. The event must then be `{"metric": "aura", "spell", "target": "spare"}`:
+the caster's aura on the stream's spare, read at each cycle `start` and `end` (the `aura` segment rules hold:
+`start == 0`), and removed from the spare at the end of each cycle (harness `set_aura` 0), after the setup's
+`stop_aura`. The distance from every caster to its spare is asserted (0.5 yd); with streams, no damage of the trigger
+spells from one stream on another stream's spare is asserted, and the spare's gap counts against the spacing (the
+spacing less `g` must exceed `reach_yd` plus two 2 yd combat reaches). Refused: a spare read without the option, the
+option without that event, `ally`, and more than 16 creatures. An entry without `spare` is unchanged.
+Stormbringer: Lightning Rod 300609 (claims 20 and 21): a real Volt 501409 on the primary each cycle (verified), a
+Forked Lightning 582304 at it, the Volt copy read on the spare 3 yd away (Lightning Rod spread radius 8 yd);
+`spread_rate_static0` (Thunder Ward 800098 held, Static 0, 15%) and `spread_rate_static100` (Static 100, 90%).
+
 ## Streams
 
 `streams` (default 1) runs that many independent copies of the design in one scenario, so a part gathers that many

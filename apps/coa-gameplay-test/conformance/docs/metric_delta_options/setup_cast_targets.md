@@ -1,6 +1,7 @@
 # Setup cast targets (`metric_delta` `setup_cast_targets`, ADR 1256)
 
-`setup_cast_targets` is a list of scenario units (`caster`, `dummy`, `enemy`, `corpse`), one per entry of
+`setup_cast_targets` is a list of scenario units (`caster`, `dummy`, `enemy`, `corpse`, or an area dummy `area1`,
+`area2`, ... that the entry's `area_dummies` creates, ADR 1676, provisional), one per entry of
 `setup_casts`, in the same order. Each setup cast is made at its own unit instead of `setup_target` (or the entry's
 target). The list has the length of `setup_casts`; the option is refused with `setup_target`, `gate_cast` or
 `attack_swings`. A unit the scenario does not otherwise hold needs it there (`select_dummy` for the dummy). Absent, the
