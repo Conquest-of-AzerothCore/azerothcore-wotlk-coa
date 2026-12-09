@@ -418,6 +418,8 @@ void ApplyContracts(SpellInfo* info)
     }
     if (id == ThistleField)
         info->PreventionType = SPELL_PREVENTION_TYPE_NONE;
+    if (id == BonesField)
+        info->SpellFamilyFlags[2] |= 128;
     if (id == Crystal)
         dummy(EFFECT_0);
     if (id == Beast)
