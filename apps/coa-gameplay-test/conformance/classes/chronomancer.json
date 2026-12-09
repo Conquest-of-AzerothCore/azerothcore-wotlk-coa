@@ -12144,7 +12144,28 @@
       "wait_ms": 500,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "536263 Effect[1] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL triggers Temporally Warped 536265 (Effect[0] aura 192 MOD_MELEE_RANGED_HASTE, BasePoints -21 + 1 = -20, DurationIndex 28 = 5000 ms) on the striker; spell_proc 536263 ProcFlags 40 (taken melee auto attack or melee class spell), SpellTypeMask 1, SpellPhaseMask 2, HitMask 3, Chance 0 so the spell's own ProcChance 100 applies. Unit::ApplyAttackTimePercentMod (Unit.cpp:15133-15150): a -20 haste multiplies the base swing time by 1.2, the 20% of the text. The dummy's Impale 34580 (melee class spell, hit bonus 100) strikes the caster 100 ms after the cast."
+      "observe_source": "536263 Effect[1] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL triggers Temporally Warped 536265 (Effect[0] aura 192 MOD_MELEE_RANGED_HASTE, BasePoints -21 + 1 = -20, DurationIndex 28 = 5000 ms) on the striker; spell_proc 536263 ProcFlags 40 (taken melee auto attack or melee class spell), SpellTypeMask 1, SpellPhaseMask 2, HitMask 3, Chance 0 so the spell's own ProcChance 100 applies. Unit::ApplyAttackTimePercentMod (Unit.cpp:15133-15150): a -20 haste multiplies the base swing time by 1.2, the 20% of the text. The dummy's Impale 34580 (melee class spell, hit bonus 100) strikes the caster 100 ms after the cast. Fixtures: the dummy's Impale 34580 (melee class, SPELL_ATTR0_NO_ACTIVE_DEFENSE) still rolls the melee miss (Unit::MeleeSpellMissChance: 5% plus the defence term less the victim's SPELL_AURA_MOD_ATTACKER_MELEE_HIT_CHANCE), so the caster carries 530014 with effect 1 (aura 184) set to 100. Temporally Warped 536265 is a magic class (DmgClass 1) Frost debuff the caster casts at the level 60 creature: a binary spell (SpellMgr SPELL_ATTR0_CU_BINARY_SPELL, aura 192 with a non-zero amount), so Unit::MagicSpellHitResult adds Unit::GetEffectiveResistChance, which under CoA.MonsterResistance (enabled, PerLevel 1, PerPercent 5) gives the dummy 60 Frost resistance = a 12% resist chance (metric spell_resist_chance 12.0); spell penetration 823764 (MOD_TARGET_RESISTANCE -10000, family 33, so its spell modifier misses family 28) brings it to 0. Lane WP diagnosis: 102 landed strikes without 823764 left 15 dummies without 536265, 90 with it left none.",
+      "phase_auras": [
+        [
+          530014,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          530014,
+          1,
+          100
+        ]
+      ]
     },
     {
       "spell": 806165,
@@ -25981,7 +26002,94 @@
       "wait_ms": 500,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "536263 cast in the after phase; the dummy then strikes the caster once (34580, as attacker_slow): Temporally Warped 536265 (aura 192 BasePoints -21 + 1 = -20%, DurationIndex 28) is on the striker. Event read; the magnitude stays in attacker_slow (2000 -> 2400 ms)."
+      "observe_source": "536263 cast in the after phase; the dummy then strikes the caster once (34580, as attacker_slow): Temporally Warped 536265 (aura 192 BasePoints -21 + 1 = -20%, DurationIndex 28) is on the striker. Event read; the magnitude stays in attacker_slow (2000 -> 2400 ms). Fixtures: the dummy's Impale 34580 (melee class, SPELL_ATTR0_NO_ACTIVE_DEFENSE) still rolls the melee miss (Unit::MeleeSpellMissChance: 5% plus the defence term less the victim's SPELL_AURA_MOD_ATTACKER_MELEE_HIT_CHANCE), so the caster carries 530014 with effect 1 (aura 184) set to 100. Temporally Warped 536265 is a magic class (DmgClass 1) Frost debuff the caster casts at the level 60 creature: a binary spell (SpellMgr SPELL_ATTR0_CU_BINARY_SPELL, aura 192 with a non-zero amount), so Unit::MagicSpellHitResult adds Unit::GetEffectiveResistChance, which under CoA.MonsterResistance (enabled, PerLevel 1, PerPercent 5) gives the dummy 60 Frost resistance = a 12% resist chance (metric spell_resist_chance 12.0); spell penetration 823764 (MOD_TARGET_RESISTANCE -10000, family 33, so its spell modifier misses family 28) brings it to 0. Lane WP diagnosis: 102 landed strikes without 823764 left 15 dummies without 536265, 90 with it left none.",
+      "phase_auras": [
+        [
+          530014,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          530014,
+          1,
+          100
+        ]
+      ]
+    },
+    {
+      "spell": 536263,
+      "name": "Temporally Warped on a striking enemy lasts 5 s",
+      "kind": "metric_delta",
+      "variant": "warped_lasts",
+      "label_suffix": "warped_lasts",
+      "quote": "While active, if an enemy strikes you, they will have their time between their attacks increased by $536265s1% for $536265d.",
+      "trigger_spell": 536263,
+      "target": "caster",
+      "cast_power": 1376,
+      "metric": "aura",
+      "fields": {
+        "spell": 536265,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "gate_timing": "start",
+      "trigger_only_after": true,
+      "wait_ms": 3450,
+      "expiry_wait_ms": 1050,
+      "after_expiry_expected": 0,
+      "game_time": {
+        "after": [
+          4600,
+          4950
+        ],
+        "expired": [
+          5700,
+          6100
+        ]
+      },
+      "dummy_casts_at_caster": {
+        "spell": 34580,
+        "casts": 1,
+        "gap_ms": 1000,
+        "lead_ms": 300,
+        "hit": true
+      },
+      "expire_ms": 500,
+      "tolerance": 0,
+      "observe_source": "536265 DurationIndex 28 = 5000 ms ($536265d). slow_applied fixture: the dummy strikes the caster once (34580, lead 300 ms) after 536263 is cast, then 1000 ms of gap, then wait_ms: the aura starts about 300-400 ms after the cast and ends about 5300-5400 ms. Held read about 4770 ms, gone read about 5820 ms after the cast start. Fixtures: the dummy's Impale 34580 (melee class, SPELL_ATTR0_NO_ACTIVE_DEFENSE) still rolls the melee miss (Unit::MeleeSpellMissChance: 5% plus the defence term less the victim's SPELL_AURA_MOD_ATTACKER_MELEE_HIT_CHANCE), so the caster carries 530014 with effect 1 (aura 184) set to 100. Temporally Warped 536265 is a magic class (DmgClass 1) Frost debuff the caster casts at the level 60 creature: a binary spell (SpellMgr SPELL_ATTR0_CU_BINARY_SPELL, aura 192 with a non-zero amount), so Unit::MagicSpellHitResult adds Unit::GetEffectiveResistChance, which under CoA.MonsterResistance (enabled, PerLevel 1, PerPercent 5) gives the dummy 60 Frost resistance = a 12% resist chance (metric spell_resist_chance 12.0); spell penetration 823764 (MOD_TARGET_RESISTANCE -10000, family 33, so its spell modifier misses family 28) brings it to 0. Lane WP diagnosis: 102 landed strikes without 823764 left 15 dummies without 536265, 90 with it left none.",
+      "void_on_cast_failure": true,
+      "measure_actor": "dummy",
+      "phase_auras": [
+        [
+          530014,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          530014,
+          1,
+          100
+        ]
+      ]
     },
     {
       "spell": 706107,
