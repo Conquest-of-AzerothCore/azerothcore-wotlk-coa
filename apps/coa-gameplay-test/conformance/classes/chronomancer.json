@@ -31504,7 +31504,7 @@
       "cast_power": 1376,
       "critical": false,
       "trials": 17,
-      "parts": 8,
+      "parts": 56,
       "observe_spell": 561064,
       "cast_spell": 561357,
       "learn": [
@@ -31570,7 +31570,7 @@
         ]
       },
       "void_on_cast_failure": true,
-      "expected_source": "560128 Effect[0] aura 271 SPELL_AURA_MOD_DAMAGE_FROM_CASTER BasePoints 2 + 1 = 3 % ($560128s1) on class mask word 2 512 = Artificer's Wand damage 561064 (SpellFamilyFlags[2] 512), StackAmount 10 ($560128u), DurationIndex 8 = 15000 ms, instant, no global cooldown (StartRecoveryTime 0). The treatment casts 560128 ten times at the dummy before every observed Artificer's Wand 561357 (cast_spell, 2000 ms, two attacks 561064): the server builds 10 stacks of 3 % = +30 % from the caster; the control has none. Non-critical 561064 hits: 1.30 (band 2 points). 17 trials per part fit one scenario (the generator's limit with the ten casts), 8 parts: 272 hits per arm; a wand hit (weapon 84.53-119.41 normalized plus the flat) varies by about 6.5 %, so the ratio's standard error is about 0.56 points and its 99 % half-width about 1.4 points, inside the 2-point band; a server without the stacks (1.00) or at one stack (1.03) misses 1.30 by more than 25 standard errors."
+      "expected_source": "560128 Effect[0] aura 271 SPELL_AURA_MOD_DAMAGE_FROM_CASTER BasePoints 2 + 1 = 3 % ($560128s1) on class mask word 2 512 = Artificer's Wand damage 561064 (SpellFamilyFlags[2] 512), StackAmount 10 ($560128u), DurationIndex 8 = 15000 ms, instant, no global cooldown (StartRecoveryTime 0). The treatment casts 560128 ten times at the dummy before every observed Artificer's Wand 561357 (cast_spell, 2000 ms, two attacks 561064): the server builds 10 stacks of 3 % = +30 % from the caster; the control has none. Non-critical 561064 hits: 1.30 (band 2 points). 17 trials per part fit one scenario (the generator's limit with the ten casts), 8 parts: 272 hits per arm (first design; prove v1a-i measured a 99 % half-width of 2.52 points, a wand hit varies by about 11 %, not 6.5 %: insufficient_trials, 865 trials per arm needed); a wand hit (weapon 84.53-119.41 normalized plus the flat) varies by about 6.5 %, so the ratio's standard error is about 0.56 points and its 99 % half-width about 1.4 points, inside the 2-point band; a server without the stacks (1.00) or at one stack (1.03) misses 1.30 by more than 25 standard errors. Final design: 56 parts x 17 trials = 952 trials per arm (half-width about 1 point)."
     },
     {
       "spell": 560129,
@@ -32095,7 +32095,7 @@
       "expected": 1.1,
       "cast_power": 1376,
       "critical": false,
-      "trials": 30,
+      "trials": 68,
       "observe_spell": 582760,
       "learn": [
         520166
