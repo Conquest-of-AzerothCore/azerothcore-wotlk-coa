@@ -62,6 +62,7 @@ enum TimeSpells : uint32
     RapidAccelerationHeal = 804500,
     SingularityCoreTrigger = 804437,
     SingularityCore = 804438,
+    PulseDriver = 706121,
     CheatingTimeExtension = 524944,
     FabricOfTimeBuff = 706774,
     ReverseWound = 801303,
@@ -708,6 +709,22 @@ public:
     }
 };
 
+class aura_ascension_singularity_core : public AuraScript
+{
+    PrepareAuraScript(aura_ascension_singularity_core);
+
+    bool CheckProc(ProcEventInfo& event)
+    {
+        SpellInfo const* info = event.GetSpellInfo();
+        return !info || !IsRank(info->Id, ShatterEcho) || GetTarget()->HasAura(PulseDriver);
+    }
+
+    void Register() override
+    {
+        DoCheckProc += AuraCheckProcFn(aura_ascension_singularity_core::CheckProc);
+    }
+};
+
 class chronomancer_time_contracts : public GlobalScript
 {
 public:
@@ -734,4 +751,5 @@ void AddSC_AscensionChronomancerTime()
     RegisterSpellScript(aura_ascension_time_out_break);
     RegisterSpellScript(aura_ascension_borrowed_time);
     RegisterSpellScript(spell_ascension_time_is_a_circle);
+    RegisterSpellScript(aura_ascension_singularity_core);
 }
