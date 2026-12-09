@@ -31397,7 +31397,7 @@
       "measure_actor": "caster",
       "select_dummy": true,
       "dummy_casts_at_caster": {
-        "spell": 15487,
+        "spell": 27559,
         "casts": 1,
         "gap_ms": 1000,
         "lead_ms": 100,
@@ -31405,14 +31405,14 @@
       },
       "metric": "aura",
       "fields": {
-        "spell": 15487
+        "spell": 27559
       },
       "before_expected": 1,
       "expected": 0,
       "wait_ms": 500,
       "expire_ms": 500,
       "tolerance": 0,
-      "observe_source": "806165 Effect[0] aura 77 MECHANIC_IMMUNITY mechanics 9 (silence), 26, 18 (banish). The dummy casts Silence 15487 at the caster once (dummy_casts_at_caster, lead 100 ms). Before: no Temporal Focus, the silence lands (1); after: cast, it does not (0). Own-cast contrast. Deterministic.",
+      "observe_source": "806165 Effect[0] aura 77 MECHANIC_IMMUNITY mechanics 9 (silence), 26, 18 (banish). The dummy casts Silence 27559 (Mechanic 9, ManaCost 0, aura 27, single enemy target) at the caster once (dummy_casts_at_caster, lead 100 ms). Before: no Temporal Focus, the silence lands (1); after: cast, it does not (0). Own-cast contrast. Deterministic. Author change (prove b1): the planner's Silence 15487 costs 225 mana and the dummy has none (cast failed 85, SPELL_FAILED_NO_POWER); 27559 has no cost.",
       "void_on_cast_failure": true
     },
     {
@@ -31611,6 +31611,19 @@
             "expected": 4,
             "tolerance": 0,
             "source": "ally at 38 yd, radius 40 yd"
+          },
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "distance_2d",
+            "fields": {
+              "target": "caster"
+            },
+            "before_expected": 38,
+            "expected": 38,
+            "tolerance": 0.25,
+            "source": "ally_offsets moves the ally 38 yd along x from the shared spawn, dz 0; the caster stays (the distance premise of the entry, ADR 1196)"
           }
         ]
       },
@@ -31665,6 +31678,19 @@
             "expected": 0,
             "tolerance": 0,
             "source": "ally at 42 yd, radius 40 yd"
+          },
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "distance_2d",
+            "fields": {
+              "target": "caster"
+            },
+            "before_expected": 42,
+            "expected": 42,
+            "tolerance": 0.25,
+            "source": "ally_offsets moves the ally 42 yd along x from the shared spawn, dz 0; the caster stays (the distance premise of the entry, ADR 1196)"
           }
         ]
       },
@@ -31972,6 +31998,19 @@
             "expected": 1,
             "tolerance": 0,
             "source": "ally at 13 yd, radius 15 yd"
+          },
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "distance_2d",
+            "fields": {
+              "target": "caster"
+            },
+            "before_expected": 13,
+            "expected": 13,
+            "tolerance": 0.25,
+            "source": "ally_offsets moves the ally 13 yd along x from the shared spawn, dz 0; the caster stays (the distance premise of the entry, ADR 1196)"
           }
         ]
       },
@@ -32025,6 +32064,19 @@
             "expected": 0,
             "tolerance": 0,
             "source": "ally at 17 yd, radius 15 yd"
+          },
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "distance_2d",
+            "fields": {
+              "target": "caster"
+            },
+            "before_expected": 17,
+            "expected": 17,
+            "tolerance": 0.25,
+            "source": "ally_offsets moves the ally 17 yd along x from the shared spawn, dz 0; the caster stays (the distance premise of the entry, ADR 1196)"
           }
         ]
       },
@@ -32049,7 +32101,7 @@
     },
     {
       "spell": 806302,
-      "name": "Shimmer: one stack raises healing done by 2%",
+      "name": "Shimmer: one stack raises healing done by 4%",
       "kind": "hit_ratio",
       "variant": "shimmer_heal",
       "label_suffix": "shimmer_heal",
@@ -32066,7 +32118,7 @@
       "target_health_pct": 50,
       "ally_distance": 5,
       "trials": 10,
-      "expected": 1.02,
+      "expected": 1.04,
       "band_points": 1,
       "control": {
         "auras": [
@@ -32102,7 +32154,7 @@
           ]
         ]
       },
-      "observe_source": "806303 Effect[1] aura 136 MOD_HEALING_DONE_PERCENT +2 % (Spell.dbc; the quote names healing, its percent is the DBC's). Epoch 504575 (797 + 1..44, 0.5 SP, x0.8) with +10000 spell power: 4638..4673, spread +-0.4 %; 10 non-critical heals per arm: ratio se 0.1 %, 99.9 % half-width 0.33 point inside a 1-point band; the control 1.00 misses 1.02 by 20 errors."
+      "observe_source": "806302's text: \"grants you $806303s1% increased damage and healing\", $806303s1 = 4 (Effect[0] BasePoints 3 + 1) for both; the class contract aligns Effect[1] to Effect[0] (AscensionChronomancerTalents.cpp:734-737: Effect[1].BasePoints = Effect[0].BasePoints), so the effective healing percent is 4 although the raw Spell.dbc Effect[1] holds BasePoints 1 (+2 %). Author change (prove b3): the planner's 1.02 read the raw DBC value; the tooltip's 4 % wins (tooltip first, then effective data). Aura 806303 aura 136 mask word; Epoch 504575 (797 + 1..44, 0.5 SP, x0.8) with +10000 spell power: ratio se 0.1 %, 20 non-critical heals per arm inside a 1-point band; the control 1.00 and the raw 1.02 miss 1.04 by 4 and 2 errors."
     },
     {
       "spell": 806337,
@@ -32227,47 +32279,45 @@
     },
     {
       "spell": 807690,
-      "name": "End of Time: the debuffed enemy deals 10% less damage",
+      "name": "End of Time: the damage-reduction debuff 525050 lowers the damage done by 10 % (done modifier of a carrier)",
       "kind": "metric_delta",
       "variant": "clasp_damage_done",
       "label_suffix": "clasp_damage_done",
       "quote": "At the end of the duration of Clasp of Infinity, you launch an Anomaly Spike at affected enemies and their damage dealt is reduced by $525050s2% for $525050d.",
-      "trigger_spell": 60229,
-      "target": "caster",
-      "select_dummy": true,
+      "trigger_spell": 804436,
+      "gate_spell": 807690,
+      "target": "dummy",
+      "measure_actor": "caster",
       "cast_power": 1376,
-      "caster_health": [
-        100000,
-        100000
+      "metric": "spell_damage_done",
+      "fields": {
+        "spell": 801292,
+        "target": "dummy",
+        "periodic": false
+      },
+      "before_expected": 1000,
+      "expected": 900,
+      "tolerance": 3,
+      "wait_ms": 300,
+      "expire_ms": 300,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
       ],
       "after_auras": [
         [
           525050,
           1,
-          "dummy",
+          "caster",
           "caster"
         ]
       ],
-      "dummy_casts_at_caster": {
-        "spell": 41394,
-        "casts": 1,
-        "gap_ms": 1000,
-        "lead_ms": 100,
-        "hit": true
-      },
-      "metric": "spell_damage_total",
-      "fields": {
-        "spell": 41394,
-        "target": "caster"
-      },
-      "before_expected": 1100,
-      "expected": 990,
-      "expected_ratio": 0.9,
-      "tolerance": 0.002,
-      "wait_ms": 1000,
-      "expire_ms": 500,
-      "observe_source": "525050 Effect[1] aura 79 MOD_DAMAGE_PERCENT_DONE MiscValue 126, BasePoints -11 + 1 = -10 % ($525050s2). 525050 set on the dummy in the after phase (after_auras; its arrival at the Clasp end is eot_debuff); the dummy casts 41394 (1100 Holy, fixed, magic: inside MiscValue 126) at the caster once: 1100 before, 990 after (expected_ratio 0.9). A creature spell crit would break the exact ratio: the entry is single-strike, so a crit fails it (not observed in the cultist above_80 strikes of 41394; unverified for this fixture). Deterministic.",
-      "void_on_cast_failure": true
+      "void_on_cast_failure": true,
+      "observe_source": "525050 Effect[1] aura 79 MOD_DAMAGE_PERCENT_DONE MiscValue 126 (schools 1 to 6), BasePoints -11 + 1 = -10 % ($525050s2), Spell.dbc. The harness reads spell_damage_done (the done-modifier probe of Unit::SpellDamageBonusDone, base 1000) on a player, so the debuff is read on the caster as a carrier: set_aura 525050 on the caster in the after phase only, the probe of Chromatic Shard 801292 at the dummy reads 1000 without and 900 with (the aura carries the same MOD_DAMAGE_PERCENT_DONE effect on an enemy). Author change (prove b3): the planner's version had the dummy cast 41394 at the caster and read spell_damage_total on the caster, which counts only the caster's own casts (0 before and 0 after); a creature cannot be a measure_actor of a damage read ('metric needs a player'). That the debuff reaches the enemy at the Clasp end is eot_debuff and clasp_debuff_lasts."
     },
     {
       "spell": 803897,
