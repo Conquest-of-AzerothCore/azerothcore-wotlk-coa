@@ -433,6 +433,7 @@ void AddSC_AscensionNorthshireRuins();
 void AddSC_AscensionStormwindKeepDoor();
 void AddSC_AscensionShadewellClues();
 void AddSC_AscensionIdealsArePoisonClues();
+void AddSC_AscensionThaurgrimsWoundClues();
 void AddSC_AscensionTransformPresets();
 void AddSC_AscensionCosmeticVisualRefresh();
 void AddSC_AscensionAreaQuestOffers();
@@ -755,6 +756,7 @@ void AddCoAScripts()
     AddSC_AscensionStormwindKeepDoor();
     AddSC_AscensionShadewellClues();
     AddSC_AscensionIdealsArePoisonClues();
+    AddSC_AscensionThaurgrimsWoundClues();
     AddSC_AscensionTransformPresets();
     AddSC_AscensionCosmeticVisualRefresh();
     AddSC_AscensionAreaQuestOffers();
