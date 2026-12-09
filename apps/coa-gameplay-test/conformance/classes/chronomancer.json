@@ -32617,17 +32617,17 @@
         ]
       ],
       "void_on_cast_failure": true,
-      "observe_source": "Tooltip of 583245: periodic damage dealt reduces the cooldown (no chance stated): every periodic damage tick. Unmake 574345 DurationIndex 65 = 1500 ms, EffectAmplitude 250, AttributesEx5 0x200 (first tick at apply): 7 ticks on the dummy (spell penetration 823764 so every tick deals damage). 583245 Effect[2] aura 42 -> 583258; spell_proc 583245 Chance 100, ProcFlags 262144 (rev_20260919_50). Without the talent 0 casts of 583258, with it 7. A server rolling 583258's ProcChance 50 would read 7 with probability 0.8 % (alert otherwise). Three Unmake casts 1700 ms apart in both phases (M-4-11): 21 ticks, so a server that rolled 583258's ProcChance 50 would read 21 with probability 0.5^21 = 5e-7.",
+      "observe_source": "Tooltip of 583245: periodic damage dealt reduces the cooldown (no chance stated): every periodic damage tick. Unmake 574345 DurationIndex 65 = 1500 ms, EffectAmplitude 250, AttributesEx5 0x200 (first tick at apply): 7 ticks on the dummy (spell penetration 823764 so every tick deals damage). 583245 Effect[2] aura 42 -> 583258; spell_proc 583245 Chance 100, ProcFlags 262144 (rev_20260919_50). Without the talent 0 casts of 583258, with it 7. A server rolling 583258's ProcChance 50 would read 7 with probability 0.8 % (alert otherwise). Three Unmake casts 3200 ms apart in both phases (M-4-11; Unmake has a 1500 ms cast time (CastingTimeIndex 5) and a 1500 ms aura, so a cast 1700 ms after the last one was refused with SPELL_FAILED_SPELL_IN_PROGRESS in prove b6, and 3200 ms starts each cast after the previous aura ended): 21 ticks, so a server that rolled 583258's ProcChance 50 would read 21 with probability 0.5^21 = 5e-7.",
       "after_trigger_casts": [
         {
           "spell": 574345,
-          "delay_ms": 1700,
+          "delay_ms": 3200,
           "target": "dummy",
           "in_before": true
         },
         {
           "spell": 574345,
-          "delay_ms": 1700,
+          "delay_ms": 3200,
           "target": "dummy",
           "in_before": true
         }
@@ -32760,7 +32760,7 @@
       "quote": "and Epoch now applies a damage absorption shield equal to $s1% of the amount healed",
       "cast_power": 1376,
       "void_on_cast_failure": true,
-      "observe_source": "As protection_shield with +3000 spell power (QA Test 10030 Effect[0] aura 345 at 3000 on the caster in both phases). absorbed = floor(0.50 x H) + 59 (Aeon of Protection 806292 Effect[0] 49 + 1 = 50 % and Protection 560374 EffectRealPointsPerLevel 1.0 at level 60), H the Epoch heal including overhealing, so the ratio is 0.50 + 59 / H (less the floor, at most 1 / H). H by the tooltip ${($m1+0+$SP*0.5)*((100+$887010ppl3)/100)} and 806292 Effect[2] +25 %: (798 to 841 + 0.5 x 3000) x 0.8 x 1.25 = 2298 to 2341, ratio 0.5248 to 0.5257; if the +1000 healing of 10030 Effect[1] (aura 135) also counted, H = 2798 to 2841 and the ratio 0.5208 to 0.5211; expected 0.5233, tolerance 0.003 covers both (0.5203 to 0.5263) and excludes the text's 0.50 and the flat 0.572 of protection_shield (which cannot tell 0.50 + 59 / H from a flat 0.572 at 0 spell power).",
+      "observe_source": "As protection_shield with +3000 spell power (QA Test 10030 Effect[0] aura 345 at 3000 on the caster in both phases). absorbed = floor(0.50 x H) + 59 (Aeon of Protection 806292 Effect[0] 49 + 1 = 50 % and Protection 560374 EffectRealPointsPerLevel 1.0 at level 60), H the Epoch heal including overhealing, so the ratio is 0.50 + 59 / H (less the floor, at most 1 / H). H by the tooltip ${($m1+0+$SP*0.5)*((100+$887010ppl3)/100)} and 806292 Effect[2] +25 %: (798 to 841 + 0.5 x 3000) x 0.8 x 1.25 = 2298 to 2341, ratio 0.5248 to 0.5257; if the +1000 healing of 10030 Effect[1] (aura 135) also counted, H = 2798 to 2841 and the ratio 0.5208 to 0.5211; Two strikes of 41394 (2200 against a shield of about 1230): with one strike the 1100 hit absorbs at most 1100 (prove b6 measured 0.4735 and 0.4787 = 1100 / H), so the absorbed total would be the strike, not the shield. Expected 0.5233, tolerance 0.003 covers both (0.5203 to 0.5263) and excludes the text's 0.50 and the flat 0.572 of protection_shield (which cannot tell 0.50 + 59 / H from a flat 0.572 at 0 spell power).",
       "trigger_spell": 504575,
       "target": "caster",
       "measure_actor": "caster",
@@ -32822,7 +32822,7 @@
         "spell": 41394,
         "health": 500000,
         "max_health": 500000,
-        "count": 1,
+        "count": 2,
         "wait_ms": 300,
         "after_trigger_ms": 2800,
         "triggered": false
