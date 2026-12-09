@@ -8,6 +8,7 @@
 #include <map>
 #include <memory>
 #include <mutex>
+#include <unordered_set>
 #include <utility>
 #include <vector>
 using uint8 = std::uint8_t;
@@ -180,6 +181,8 @@ struct Player : Unit
     std::map<uint32, int> spells;
     std::map<uint32, uint32> m_temporarySpellReplacements;
     std::map<uint32, uint32> m_temporarySpellReplacementOrigins;
+    std::map<uint32, uint8> m_temporarySpellReplacementKeepsCast;
+    std::unordered_set<uint32> m_temporarySpellReplacementServerOnly;
     std::vector<std::unique_ptr<TempSummon>> creatures;
     Session session;
     Player* ToPlayer() override { return this; }
@@ -201,7 +204,7 @@ struct Player : Unit
         if (it != spells.end() && it->second == 1)
             spells.erase(it);
     }
-    void SetTemporarySpellReplacement(uint32 original, uint32 replacement);
+    void SetTemporarySpellReplacement(uint32 original, uint32 replacement, bool redirect = true);
     uint32 GetTemporarySpellReplacement(uint32 original) const;
     Session* GetSession() { return &session; }
     void SendLearnPacket(uint32, bool, bool = false) { }

@@ -2011,6 +2011,31 @@ std::unordered_map<uint32, uint32> const& NativeCustomAttributes()
     return attributes;
 }
 
+std::unordered_map<uint32, uint32> const& NativeNotableAttributes()
+{
+    static std::unordered_map<uint32, uint32> const attributes = []
+    {
+        std::unordered_map<uint32, uint32> thirdDwords;
+        ClientDBC table;
+        if (table.Load(sWorld->GetDataPath() + "dbc/SpellCustomAttr.dbc", 11))
+            for (uint32 index = 0; index < table.GetRecordCount(); ++index)
+            {
+                ClientDBC::Record const row = table.GetRecord(index);
+                thirdDwords[row.GetUInt32(1)] = row.GetUInt32(4);
+            }
+        return thirdDwords;
+    }();
+    return attributes;
+}
+
+bool IsClientNotable(Actor const& actor, uint32 spell)
+{
+    if (auto const found = actor.clientNotable.find(spell); found != actor.clientNotable.end())
+        return found->second;
+    auto const native = NativeNotableAttributes().find(spell);
+    return native != NativeNotableAttributes().end() && (native->second & 0x400) != 0;
+}
+
 std::unordered_map<uint32, uint32> const& NativeCustomAttrRowIds()
 {
     static std::unordered_map<uint32, uint32> const rowIds = []
@@ -2508,8 +2533,7 @@ void ObservePacket(Actor& actor, WorldPacket const& packet)
         actor.clientSpellbookCopies.erase(previous);
         actor.clientSpells.insert(replacement);
         ++actor.clientSpellbookCopies[replacement];
-        auto const notable = actor.clientNotable.find(replacement);
-        if (notable == actor.clientNotable.end() || notable->second)
+        if (IsClientNotable(actor, replacement))
             ++actor.loudSupersedes[replacement];
         if (!isEntry(previous) && !isEntry(replacement) && !flagged(actor.clientSpellHidden, replacement))
             ++actor.chatLines[replacement];
@@ -3199,6 +3223,9 @@ public:
                     player->SpawnCorpseBones();
                 }
                 actor.session->LogoutPlayer(false);
+                actor.clientNotable.clear();
+                actor.clientQuiet.clear();
+                actor.clientNoPlace.clear();
             }
         for (auto& [id, actor] : _actors)
         {
@@ -5277,11 +5304,7 @@ private:
             return hidden == restored ? 1.0 : 0.0;
         }
         if (metric == "spellbook_client_notable")
-        {
-            auto const& notable = _actors.at(step.get<std::string>("actor")).clientNotable;
-            auto const found = notable.find(spell);
-            return found == notable.end() ? -1.0 : double(found->second);
-        }
+            return IsClientNotable(_actors.at(step.get<std::string>("actor")), spell) ? 1.0 : 0.0;
         if (metric == "spellbook_cues_in_last_buy")
             return double(_actors.at(step.get<std::string>("actor")).lastBuyCues);
         if (metric == "spellbook_last_buy_cued")
@@ -8576,6 +8599,9 @@ private:
                 Require(_relogSave->m_future.get(), "Relog save transaction failed");
                 _relogSave.reset();
                 actor.session->LogoutPlayer(false);
+                actor.clientNotable.clear();
+                actor.clientQuiet.clear();
+                actor.clientNoPlace.clear();
                 if (auto race = step.get_optional<uint32>("race"))
                 {
                     CharacterCacheEntry const* cached = sCharacterCache->GetCharacterCacheByGuid(actor.guid);
