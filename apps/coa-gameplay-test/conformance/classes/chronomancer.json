@@ -9476,7 +9476,7 @@
       "wait_ms": 500,
       "expire_ms": 2000,
       "void_on_cast_failure": true,
-      "observe_source": "Infinite Shield 520457 (RecoveryTime 15000, SpellProc rows: spell_proc 520457 Cooldown 1000 ms Charges 10 in the test world) Effect[0] aura 42 PROC_TRIGGER_SPELL TriggerSpell 520458 (heal Effect 10, BasePoints 189 + 1 = 190). Cast at the caster, then Light of the Naaru 41394 (1100 Holy direct damage) strikes the caster. Heal amount of the one proc: the tooltip is m1 190 (BasePoints 189 + 1, no per-level term) + spell power x 0.25; reference character 0 spell power. Re-pointed (M-2-12): x 0.8 of 887010 Effect[2] SPELL_AURA_MOD_HEALING_DONE_PERCENT, -0.4 per level from level 10 = -20 % at 60: 190 x 0.8 = 152.",
+      "observe_source": "Infinite Shield 520457 (RecoveryTime 15000, SpellProc rows: spell_proc 520457 Cooldown 1000 ms Charges 10 in the test world) Effect[0] aura 42 PROC_TRIGGER_SPELL TriggerSpell 520458 (heal Effect 10, BasePoints 189 + 1 = 190). Cast at the caster, then Light of the Naaru 41394 (1100 Holy direct damage) strikes the caster. Heal amount of the one proc: the tooltip is m1 190 (BasePoints 189 + 1, no per-level term) + spell power x 0.25; reference character 0 spell power. Re-pointed (M-2-12): x 0.8 of 887010 Effect[2] SPELL_AURA_MOD_HEALING_DONE_PERCENT, -0.4 per level from level 10 = -20 % at 60: 190 x 0.8 = 152. Crits off (16255 -100).",
       "cast_in_before": false,
       "strike": {
         "spell": 41394,
@@ -9493,6 +9493,13 @@
           1,
           "caster",
           "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
         ]
       ],
       "ally_arm": {
@@ -9537,7 +9544,7 @@
       "wait_ms": 500,
       "expire_ms": 2000,
       "void_on_cast_failure": true,
-      "observe_source": "Infinite Shield 520457 (RecoveryTime 15000, SpellProc rows: spell_proc 520457 Cooldown 1000 ms Charges 10 in the test world) Effect[0] aura 42 PROC_TRIGGER_SPELL TriggerSpell 520458 (heal Effect 10, BasePoints 189 + 1 = 190). Cast at the caster, then Light of the Naaru 41394 (1100 Holy direct damage) strikes the caster. Same read with QA Test +1000 spell power (aura 10030 on the caster): 190 + 1000 x 0.25 = 440 by the tooltip. Re-pointed (M-2-12): (190 + 1000 x 0.25) x 0.8 = 352.",
+      "observe_source": "Infinite Shield 520457 (RecoveryTime 15000, SpellProc rows: spell_proc 520457 Cooldown 1000 ms Charges 10 in the test world) Effect[0] aura 42 PROC_TRIGGER_SPELL TriggerSpell 520458 (heal Effect 10, BasePoints 189 + 1 = 190). Cast at the caster, then Light of the Naaru 41394 (1100 Holy direct damage) strikes the caster. Same read with QA Test +1000 spell power (aura 10030 on the caster): 190 + 1000 x 0.25 = 440 by the tooltip. Re-pointed (M-2-12): (190 + 1000 x 0.25) x 0.8 = 352. Crits off (16255 -100).",
       "cast_in_before": false,
       "strike": {
         "spell": 41394,
@@ -9560,6 +9567,13 @@
           1,
           "caster",
           "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
         ]
       ],
       "ally_arm": {
@@ -11909,10 +11923,23 @@
           1,
           "caster",
           "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
         ]
       ],
       "void_on_cast_failure": true,
-      "observe_source": "Spell.dbc 503826 EffectBasePoints[0] 160 (+1, DieSides 1) = 161 = $m1; $<scalingbp> is SpellDescriptionVariables 182 (0.0267291844060354 + 0.0048541098014737 x $PL + 0.0001859597762293 x $PL^2 = 0.987431 at level 60), so 161 x 0.987431 = 158.98; the spell power term $spa / $sps is 0.25 per point (the larger of arcane and shadow power, all schools alike with QA Test +1000 SP 10030). Spell penetration 823764 on the caster, crits off. One direct Anomaly Spike 503826 cast in the second phase: 0 before, about 159 after."
+      "observe_source": "Spell.dbc 503826 EffectBasePoints[0] 160 (+1, DieSides 1) = 161 = $m1; $<scalingbp> is SpellDescriptionVariables 182 (0.0267291844060354 + 0.0048541098014737 x $PL + 0.0001859597762293 x $PL^2 = 0.987431 at level 60), so 161 x 0.987431 = 158.98; the spell power term $spa / $sps is 0.25 per point (the larger of arcane and shadow power, all schools alike with QA Test +1000 SP 10030). Spell penetration 823764 on the caster, crits off (16255 -100). One direct Anomaly Spike 503826 cast in the second phase: 0 before, about 159 after."
     },
     {
       "spell": 503826,
@@ -11949,10 +11976,23 @@
           1,
           "caster",
           "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
         ]
       ],
       "void_on_cast_failure": true,
-      "observe_source": "Spell.dbc 503826 EffectBasePoints[0] 160 (+1, DieSides 1) = 161 = $m1; $<scalingbp> is SpellDescriptionVariables 182 (0.0267291844060354 + 0.0048541098014737 x $PL + 0.0001859597762293 x $PL^2 = 0.987431 at level 60), so 161 x 0.987431 = 158.98; the spell power term $spa / $sps is 0.25 per point (the larger of arcane and shadow power, all schools alike with QA Test +1000 SP 10030). Spell penetration 823764 on the caster, crits off. With QA Test +1000 SP 10030: 159 + 0.25 x 1000 = 409 (407 to 411)."
+      "observe_source": "Spell.dbc 503826 EffectBasePoints[0] 160 (+1, DieSides 1) = 161 = $m1; $<scalingbp> is SpellDescriptionVariables 182 (0.0267291844060354 + 0.0048541098014737 x $PL + 0.0001859597762293 x $PL^2 = 0.987431 at level 60), so 161 x 0.987431 = 158.98; the spell power term $spa / $sps is 0.25 per point (the larger of arcane and shadow power, all schools alike with QA Test +1000 SP 10030). Spell penetration 823764 on the caster, crits off (16255 -100). With QA Test +1000 SP 10030: 159 + 0.25 x 1000 = 409 (407 to 411)."
     },
     {
       "spell": 807690,
@@ -12721,10 +12761,23 @@
           1,
           "caster",
           "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
         ]
       ],
       "void_on_cast_failure": true,
-      "observe_source": "Spell.dbc 706059 Effect[0] BasePoints 19 + 1 = 20 ($s1); AscensionChronomancerSecondary.cpp ReplicateShiftingChaos: damage x 20 / 100 as 801269 on the target (Effect[0] TargetA 16, MaxAffectedTargets 8, ignores caster modifiers, cannot crit). An Anomaly Spike 503826 deals 159 (about 157-161; proven in the spike_damage entry), so the blast on the second dummy 3 yd from the first is about 31-32. Not learned: no 801269 damage."
+      "observe_source": "Spell.dbc 706059 Effect[0] BasePoints 19 + 1 = 20 ($s1); AscensionChronomancerSecondary.cpp ReplicateShiftingChaos: damage x 20 / 100 as 801269 on the target (Effect[0] TargetA 16, MaxAffectedTargets 8, ignores caster modifiers, cannot crit). An Anomaly Spike 503826 deals 159 (about 157-161; proven in the spike_damage entry), so the blast on the second dummy 3 yd from the first is about 31-32. Not learned: no 801269 damage. Crits off (16255 -100) so the replicated Anomaly Spike hit cannot crit."
     },
     {
       "spell": 706059,
@@ -13342,10 +13395,23 @@
           1,
           "caster",
           "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
         ]
       ],
       "void_on_cast_failure": true,
-      "observe_source": "Spell.dbc 704489 Effect[1] aura 108 SPELLMOD_DAMAGE (misc 0) BasePoints 19 + 1 = +20 % ($s2) on the class mask of Anomaly Spikes (word 0 0x8000000). One Anomaly Spike 503826 cast at the dummy in both phases: about 159 without (157 to 161, the spike_damage entry) and 159 x 1.2 = about 191 with Erasion learned."
+      "observe_source": "Spell.dbc 704489 Effect[1] aura 108 SPELLMOD_DAMAGE (misc 0) BasePoints 19 + 1 = +20 % ($s2) on the class mask of Anomaly Spikes (word 0 0x8000000). One Anomaly Spike 503826 cast at the dummy in both phases: about 159 without (157 to 161, the spike_damage entry) and 159 x 1.2 = about 191 with Erasion learned. Crits off (16255 -100)."
     },
     {
       "spell": 680456,
