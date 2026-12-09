@@ -427,6 +427,8 @@ UPDATE `creature_template` SET `DamageModifier` = 22.518 WHERE `entry` = 114321;
 UPDATE `creature_template` SET `DamageModifier` = 47.304 WHERE `entry` = 214321; -- Guard Fengus Mythic auto-hit x0.9
 UPDATE `creature_template` SET `DamageModifier` = 22.482 WHERE `entry` = 114322; -- Stomper Kreeg Heroic auto-hit x0.9
 UPDATE `creature_template` SET `DamageModifier` = 47.232 WHERE `entry` = 214322; -- Stomper Kreeg Mythic auto-hit x0.9
+UPDATE `creature_template` SET `DamageModifier` = 15.471 WHERE `entry` = 111519; -- Bazzalan Heroic auto-hit x1.19
+UPDATE `creature_template` SET `DamageModifier` = 33.33 WHERE `entry` = 211519; -- Bazzalan Mythic auto-hit x1.19
 
 
 -- Scarlet Monastery: Herod's Mythic health down to 812k; Heroic stays Mythic / 1.3.
