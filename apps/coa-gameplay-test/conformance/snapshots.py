@@ -11,11 +11,12 @@ from profile import DBC_DIR
 SNAPSHOTS_DIR = Path(__file__).resolve().parent / 'snapshots'
 TOOL = 'apps/coa-gameplay-test/conformance/'
 FINISHED_CLASSES = {12: 'barbarian', 13: 'witch_doctor', 14: 'felsworn', 15: 'witch_hunter', 16: 'stormbringer',
-                    17: 'knight_of_xoroth', 18: 'guardian', 19: 'templar', 21: 'ranger', 23: 'necromancer',
+                    17: 'knight_of_xoroth', 18: 'guardian', 19: 'templar', 20: 'bloodmage',
+                    21: 'ranger', 23: 'necromancer',
                     24: 'pyromancer', 25: 'cultist', 26: 'starcaller', 27: 'sun_cleric', 28: 'tinker', 29: 'venomancer',
                     30: 'reaper', 31: 'primalist', 32: 'runemaster'}
 GENERATIONS = {12: {'all': []}, 13: {'all': []}, 14: {'all': []}, 15: {'all': []}, 16: {'all': []}, 17: {'all': []},
-               18: {'all': []}, 19: {'all': [], 'stack': ['--stack']},
+               18: {'all': []}, 19: {'all': [], 'stack': ['--stack']}, 20: {'all': []},
                21: {'all': []}, 23: {'all': []}, 24: {'all': []}, 25: {'all': []}, 26: {'all': []}, 27: {'all': []},
                28: {'all': []}, 29: {'all': []}, 30: {'all': []}, 31: {'all': []}, 32: {'all': []}}
 SHOWN = 20
