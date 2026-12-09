@@ -57,6 +57,7 @@ enum ChronomancerSecondarySpells : uint32
     SPELL_TEMPORAL_ANOMALY_HEAL = 807799,
     SPELL_INFINITE_SHIELD_HEAL = 520458,
     SPELL_AEON_REND = 583248,
+    SPELL_TIME_LOOP = 807571,
     SPELL_TIME_LOOP_SHARD = 807989,
     SPELL_CAVERNS_OF_TIME = 520166,
     SPELL_CHRONOLOGICAL_BUFF = 542728,
@@ -674,6 +675,9 @@ public:
             info->AttributesCu &= ~SPELL_ATTR0_CU_FORCE_AURA_SAVING;
             info->AttributesCu |= SPELL_ATTR0_CU_AURA_CANNOT_BE_SAVED;
         }
+        if (info->Id == SPELL_TIME_LOOP && info->SpellFamilyName == ChronomancerSpellFamily &&
+            info->Effects[EFFECT_2].IsAura(SPELL_AURA_ALLOW_ONLY_ABILITY))
+            info->Effects[EFFECT_2].ApplyAuraName = SPELL_AURA_DUMMY;
         if (IsChromaticShardRank(info->Id))
         {
             info->InterruptFlags |= SPELL_INTERRUPT_FLAG_MOVEMENT;
@@ -686,6 +690,28 @@ public:
                     effect.ApplyAuraName = SPELL_AURA_DUMMY;
                     effect.TriggerSpell = 0;
                 }
+    }
+};
+
+class chronomancer_time_loop_lock : public AllSpellScript
+{
+public:
+    chronomancer_time_loop_lock() : AllSpellScript("chronomancer_time_loop_lock",
+        {ALLSPELLHOOK_ON_SPELL_CHECK_CAST}) { }
+
+    void OnSpellCheckCast(Spell* spell, bool, SpellCastResult& result) override
+    {
+        if (result != SPELL_CAST_OK)
+            return;
+        Player* player = spell->GetCaster()->ToPlayer();
+        AuraEffect const* loop = player ? player->GetAuraEffect(SPELL_TIME_LOOP, EFFECT_2) : nullptr;
+        if (!loop)
+            return;
+        SpellInfo const* info = spell->GetSpellInfo();
+        if (info->HasAttribute(SPELL_ATTR0_PASSIVE) || spell->HasTriggeredCastFlag(TRIGGERED_IGNORE_CASTER_AURASTATE) ||
+            spell->IsNextMeleeSwingSpell() || loop->IsAffectedOnSpell(info))
+            return;
+        result = SPELL_FAILED_SPELL_IN_PROGRESS;
     }
 };
 
@@ -885,6 +911,7 @@ void AddSC_AscensionChronomancerSecondary()
     new chronomancer_secondary_casts();
     new chronomancer_secondary_hits();
     new chronomancer_secondary_metadata();
+    new chronomancer_time_loop_lock();
     new chronomancer_bronze_timeways();
     new chronomancer_converge_the_infinite();
     new chronomancer_hasted_periods();

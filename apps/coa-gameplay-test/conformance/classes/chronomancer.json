@@ -35745,7 +35745,7 @@
       "wait_ms": 500,
       "expire_ms": 31000,
       "tolerance": 0,
-      "observe_source": "Tooltip: Chromatic Shard is the one spell left. Chromatic Shard 567544 cast at the dummy with 807571 set (after_auras): cast_failure 0 in both phases. Code reading (not run): Spell.cpp:5855 refuses every non-triggered player cast under PLAYER_ALLOW_ONLY_ABILITY without a class-mask check, so 105 is predicted: a suspected defect and an expected alert (flag M-5, engine line)."
+      "observe_source": "Tooltip: Chromatic Shard is the one spell left (owner card Q-ch-20 = A, C-165). Chromatic Shard 567544 cast at the dummy with 807571 set (after_auras): cast_failure 0 in both phases. Class ADR 0046: 807571 Effect[2] aura 263 is a dummy aura in the class contract, so the player flag behind Spell.cpp:5855 is never set; chronomancer_time_loop_lock refuses with 105 every hand cast the mask (0, 4096, 0) does not name, and the nine Chromatic Shard ranks carry that bit. Before the fix the engine line refused it with 105 (V1's alert). Deterministic."
     },
     {
       "spell": 807569,
@@ -35785,7 +35785,7 @@
       "wait_ms": 500,
       "expire_ms": 500,
       "tolerance": 0,
-      "observe_source": "807571 Effect[2] aura 263 ALLOW_ONLY_ABILITY. Unmake 574345 cast at the dummy: 0 (cast) without the loop, refused with it (after_auras 807571). The tooltip asks for any refusal (after_at_least 1); the engine's result for aura 263 is SPELL_FAILED_SPELL_IN_PROGRESS 105 (Spell.cpp:5855). Deterministic."
+      "observe_source": "807571 Effect[2] (aura 263 ALLOW_ONLY_ABILITY in the DBC, a dummy aura in the class contract, ADR 0046). Unmake 574345 cast at the dummy: 0 (cast) without the loop, refused with it (after_auras 807571). The tooltip asks for any refusal (after_at_least 1); chronomancer_time_loop_lock refuses every hand cast outside the mask (0, 4096, 0) with SPELL_FAILED_SPELL_IN_PROGRESS 105, the code of the stock line Spell.cpp:5855. Deterministic."
     },
     {
       "spell": 807569,
