@@ -90,8 +90,9 @@ class's spell changes: `SpellFamilyName` 28 is Chronomancer's.
     at runtime.
   - These spells can no longer be fully resisted through those two parts. This goes beyond "no partial resists"; it
     is what `SPELL_ATTR4_NO_CAST_LOG` ("Cannot be resisted") means and what card answer A chose.
-  - The live counts above cover partial resists only. The log index does not split `SPELL_MISSED` events by type, so
-    whether live fully resisted these spells is not known.
+  - Live shows no full resist either, so this side effect matches live: `SPELL_MISSED` with `RESIST` is 0 on 0x7c
+    player hits on creatures in all 279 logs, 0 of 18,116 hits from 2026-05-16 to 2026-08-02 (before the flag) and 0
+    of 34,446 hits from 2026-08-05 to 2026-08-31 (after it) (research-chromatic counter-review, claim (1) table).
   - Rippling Resilience is positive (a self absorb), so the hit-result path does not apply to it.
 - No class-file damage entry on a flagged spell runs without `823764` except the two resist reads (grep of the class
   file: the 16 other entries without it read stacks, cast times, costs and auras), so no other label moves.
