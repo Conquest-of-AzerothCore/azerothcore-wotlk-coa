@@ -32117,7 +32117,7 @@
       "target": "ally",
       "target_health_pct": 50,
       "ally_distance": 5,
-      "trials": 10,
+      "trials": 20,
       "expected": 1.04,
       "band_points": 1,
       "control": {
@@ -32418,7 +32418,7 @@
       "observe_spell": 572361,
       "cast_power": 1376,
       "critical": false,
-      "trials": 12,
+      "trials": 27,
       "expected": 1.05,
       "target": "caster",
       "target_health_pct": 50,
@@ -32447,7 +32447,7 @@
       "observe_spell": 572361,
       "cast_power": 1376,
       "critical": false,
-      "trials": 12,
+      "trials": 41,
       "expected": 1.15,
       "target": "caster",
       "target_health_pct": 50,
@@ -32696,7 +32696,7 @@
       ],
       "critical": false,
       "void_on_cast_failure": true,
-      "trials": 22,
+      "trials": 102,
       "expected": 0.1,
       "control": {
         "auras": [
