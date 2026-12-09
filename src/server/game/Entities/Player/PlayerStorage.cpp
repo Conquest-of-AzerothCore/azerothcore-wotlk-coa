@@ -2470,12 +2470,13 @@ InventoryResult Player::CanRollForItemInLFG(ItemTemplate const* proto, WorldObje
     if (!GetGroup())
         return EQUIP_ERR_OK;    // not in a group
 
-    // check if looted object is inside a dungeon or raid, or the lfg dungeon
+    // check if looted object is inside a dungeon or raid
     Map const* map = lootedObject->GetMap();
+    if (!map->IsDungeon())
+        return EQUIP_ERR_OK;
+
     bool const lfgDungeon = GetGroup()->isLFGGroup(true)
         && sLFGMgr->inLfgDungeonMap(GetGroup()->GetGUID(), map->GetId(), map->GetDifficulty());
-    if (!map->IsDungeon() && !lfgDungeon)
-        return EQUIP_ERR_OK;
 
     if (!proto)
         return EQUIP_ERR_ITEM_NOT_FOUND;
