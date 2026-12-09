@@ -4,6 +4,7 @@
 #define ASCENSION_WILDCARD_H
 
 #include "AscensionCoATalentState.h"
+#include <algorithm>
 #include <array>
 #include <cstddef>
 #include <cstdint>
@@ -345,10 +346,51 @@ struct RapidRoll
     std::optional<Slot> Rolled;
     std::vector<Scroll> Spent;
     std::uint32_t LastSkipped = 0;
+    std::vector<std::uint32_t> Skipped;
     char const* StopCode = "STOP_RAPID_ROLLING_COUNT_DEPLETED";
+};
+
+inline std::uint32_t FullRank(Entry const& entry, std::uint32_t givenRank)
+{
+    return entry.Talent && !entry.RankSpells.empty() ? std::uint32_t(entry.RankSpells.size()) : givenRank;
+}
+
+struct BlockedEntry
+{
+    std::uint32_t EntryId = 0;
+    std::uint32_t Roll = 0;
+};
+
+struct RollHistory
+{
+    std::uint32_t Rolls = 0;
+    std::vector<BlockedEntry> Blocked;
+
+    void Block(std::uint32_t entryId, std::uint32_t window, std::uint32_t atRoll)
+    {
+        if (!window || !entryId)
+            return;
+        std::erase_if(Blocked, [entryId](BlockedEntry const& blocked) { return blocked.EntryId == entryId; });
+        Blocked.push_back({ entryId, atRoll });
+    }
+
+    void Block(std::uint32_t entryId, std::uint32_t window) { Block(entryId, window, Rolls); }
+
+    void Count(std::uint32_t rolls, std::uint32_t window)
+    {
+        Rolls += rolls;
+        std::erase_if(Blocked, [&](BlockedEntry const& blocked) { return !window || Rolls - blocked.Roll >= window; });
+    }
+
+    bool IsBlocked(std::uint32_t entryId, std::uint32_t window) const
+    {
+        return window && std::any_of(Blocked.begin(), Blocked.end(), [&](BlockedEntry const& blocked)
+            { return blocked.EntryId == entryId && Rolls - blocked.Roll < window; });
+    }
 };
 using RandomBelow = std::function<std::uint32_t(std::uint32_t bound)>;
 using SpellFilter = std::function<bool(std::uint32_t spellId)>;
+using RollBlock = std::function<bool(std::uint32_t spellId, std::uint32_t roll)>;
 
 std::vector<Slot> RollStartingAbilities(std::vector<Slot> slots, RandomBelow const& random,
     SpellFilter const& available, std::array<std::uint32_t, STARTING_ABILITY_COUNT> const& chosen = {});
@@ -426,7 +468,8 @@ std::uint32_t RapidRollLimit(std::uint32_t rerolled, bool ability);
 
 RapidRoll RollRapidly(Tables const& tables, std::vector<Slot> const& slots, std::uint32_t level,
     std::uint32_t excludedEntry, RapidRequest const& request, Scrolls scrolls, RandomBelow const& random,
-    SpellFilter const& available, SynergySettings const& synergy = {}, RollTrace* trace = nullptr);
+    SpellFilter const& available, SynergySettings const& synergy = {}, RollTrace* trace = nullptr,
+    RollBlock const& blocked = {});
 
 char const* CheckUnlearn(std::vector<Essence> const& budget, std::vector<Slot> const& slots, std::uint32_t level,
     std::uint32_t entryId);

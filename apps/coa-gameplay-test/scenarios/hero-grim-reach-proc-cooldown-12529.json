@@ -1,0 +1,337 @@
+{
+  "schema": 1,
+  "name": "Hero Grim Reach triggers Grim Strike at most once every 15 seconds (#12529)",
+  "contract": [
+    "Grim Reach rank 3 818219 (Hero warlock talent) carries the capstone 'Dealing periodic Shadow damage to an enemy within melee range has a 33% chance to trigger a Grim Strike ... This effect can only occur once every 15 seconds.' Its spell_proc row (rev_20261023_96) had ProcFlags DONE_PERIODIC, Chance from the DBC (33) and Cooldown 0, so nothing enforced the 15 seconds.",
+    "A level 60 Hero places Corruption 25311, one cast per global cooldown, (Shadow, 3 second ticks, 18 seconds) on seven dummies 2 yards away, inside melee range, and waits until every Corruption has ended. That is more than 30 periodic Shadow events over about 30 seconds. With no cooldown about a third of them proc (about 10+); with the 15 second cooldown at most two can (one near the first tick, one 15 seconds later). The chance of zero procs in 30 events at 33% is below 1e-5.",
+    "The reporter's expected free melee swing is not described by the tooltip or the data and is not tested."
+  ],
+  "timeout_ms": 120000,
+  "players": [
+    {
+      "id": "hero",
+      "race": 1,
+      "class": 10,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "allow_regeneration": false
+    }
+  ],
+  "creatures": [
+    {
+      "id": "d1",
+      "owner": "hero",
+      "entry": 36,
+      "level": 60,
+      "health": 1000000,
+      "distance": 2,
+      "stationary": true
+    },
+    {
+      "id": "d2",
+      "owner": "hero",
+      "entry": 36,
+      "level": 60,
+      "health": 1000000,
+      "distance": 2,
+      "stationary": true
+    },
+    {
+      "id": "d3",
+      "owner": "hero",
+      "entry": 36,
+      "level": 60,
+      "health": 1000000,
+      "distance": 2,
+      "stationary": true
+    },
+    {
+      "id": "d4",
+      "owner": "hero",
+      "entry": 36,
+      "level": 60,
+      "health": 1000000,
+      "distance": 2,
+      "stationary": true
+    },
+    {
+      "id": "d5",
+      "owner": "hero",
+      "entry": 36,
+      "level": 60,
+      "health": 1000000,
+      "distance": 2,
+      "stationary": true
+    },
+    {
+      "id": "d6",
+      "owner": "hero",
+      "entry": 36,
+      "level": 60,
+      "health": 1000000,
+      "distance": 2,
+      "stationary": true
+    },
+    {
+      "id": "d7",
+      "owner": "hero",
+      "entry": 36,
+      "level": 60,
+      "health": 1000000,
+      "distance": 2,
+      "stationary": true
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let login hooks settle",
+      "ms": 4000
+    },
+    {
+      "action": "learn",
+      "actor": "hero",
+      "spell": 818219
+    },
+    {
+      "action": "learn",
+      "actor": "hero",
+      "spell": 25311
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the loaded Grim Reach proc row carries the tooltip's 15 second cooldown",
+      "actor": "hero",
+      "metric": "spell_proc_cooldown_ms",
+      "spell": 818219,
+      "equals": 15000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Grim Reach proc chance is the tooltip's 33%",
+      "actor": "hero",
+      "metric": "spell_proc_chance",
+      "spell": 818219,
+      "min": 33,
+      "max": 33
+    },
+    {
+      "action": "set_power",
+      "actor": "hero",
+      "power": 0,
+      "value": 1500
+    },
+    {
+      "action": "cast",
+      "label": "Corruption on dummy 1 in melee range",
+      "actor": "hero",
+      "spell": 25311,
+      "target": "d1"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Corruption is on dummy 1",
+      "actor": "d1",
+      "metric": "aura",
+      "spell": 25311,
+      "equals": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "wait",
+      "label": "Clear the global cooldown",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "hero",
+      "power": 0,
+      "value": 1500
+    },
+    {
+      "action": "cast",
+      "label": "Corruption on dummy 2 in melee range",
+      "actor": "hero",
+      "spell": 25311,
+      "target": "d2"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Corruption is on dummy 2",
+      "actor": "d2",
+      "metric": "aura",
+      "spell": 25311,
+      "equals": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "wait",
+      "label": "Clear the global cooldown",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "hero",
+      "power": 0,
+      "value": 1500
+    },
+    {
+      "action": "cast",
+      "label": "Corruption on dummy 3 in melee range",
+      "actor": "hero",
+      "spell": 25311,
+      "target": "d3"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Corruption is on dummy 3",
+      "actor": "d3",
+      "metric": "aura",
+      "spell": 25311,
+      "equals": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "wait",
+      "label": "Clear the global cooldown",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "hero",
+      "power": 0,
+      "value": 1500
+    },
+    {
+      "action": "cast",
+      "label": "Corruption on dummy 4 in melee range",
+      "actor": "hero",
+      "spell": 25311,
+      "target": "d4"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Corruption is on dummy 4",
+      "actor": "d4",
+      "metric": "aura",
+      "spell": 25311,
+      "equals": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "wait",
+      "label": "Clear the global cooldown",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "hero",
+      "power": 0,
+      "value": 1500
+    },
+    {
+      "action": "cast",
+      "label": "Corruption on dummy 5 in melee range",
+      "actor": "hero",
+      "spell": 25311,
+      "target": "d5"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Corruption is on dummy 5",
+      "actor": "d5",
+      "metric": "aura",
+      "spell": 25311,
+      "equals": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "wait",
+      "label": "Clear the global cooldown",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "hero",
+      "power": 0,
+      "value": 1500
+    },
+    {
+      "action": "cast",
+      "label": "Corruption on dummy 6 in melee range",
+      "actor": "hero",
+      "spell": 25311,
+      "target": "d6"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Corruption is on dummy 6",
+      "actor": "d6",
+      "metric": "aura",
+      "spell": 25311,
+      "equals": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "wait",
+      "label": "Clear the global cooldown",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "hero",
+      "power": 0,
+      "value": 1500
+    },
+    {
+      "action": "cast",
+      "label": "Corruption on dummy 7 in melee range",
+      "actor": "hero",
+      "spell": 25311,
+      "target": "d7"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Corruption is on dummy 7",
+      "actor": "d7",
+      "metric": "aura",
+      "spell": 25311,
+      "equals": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "wait",
+      "label": "Clear the global cooldown",
+      "ms": 1600
+    },
+    {
+      "action": "wait",
+      "label": "Let every Corruption run its 18 seconds of ticks",
+      "ms": 21000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the Corruptions ticked many times",
+      "actor": "hero",
+      "metric": "spell_damage_count",
+      "spell": 25311,
+      "min": 30
+    },
+    {
+      "action": "assert",
+      "label": "Grim Reach triggered within the window (no proc in 30+ ticks at 33% is below 1e-5)",
+      "actor": "hero",
+      "metric": "spell_proc_count",
+      "spell": 818219,
+      "min": 1
+    },
+    {
+      "action": "assert",
+      "label": "Grim Reach triggered at most once per 15 seconds over the roughly 30 second window",
+      "actor": "hero",
+      "metric": "spell_proc_count",
+      "spell": 818219,
+      "max": 2
+    }
+  ]
+}

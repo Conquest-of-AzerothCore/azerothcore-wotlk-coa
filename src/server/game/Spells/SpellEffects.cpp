@@ -3724,6 +3724,9 @@ void Spell::EffectDispel(SpellEffIndex effIndex)
         return;
 
     WorldPacket dataSuccess(SMSG_SPELLDISPELLOG, 8 + 8 + 4 + 1 + 4 + success_list.size() * 5);
+    Map* combatLogMap = m_caster->FindMap();
+    if (combatLogMap && !combatLogMap->IsCombatLoggingEnabled())
+        combatLogMap = nullptr;
     // Send packet header
     dataSuccess << unitTarget->GetPackGUID();               // Victim GUID
     dataSuccess << m_caster->GetPackGUID();                 // Caster GUID
@@ -3735,6 +3738,9 @@ void Spell::EffectDispel(SpellEffIndex effIndex)
         // Send dispelled spell info
         dataSuccess << uint32(itr->first->GetId());              // Spell Id
         dataSuccess << uint8(0);                        // 0 - dispelled !=0 cleansed
+        if (combatLogMap)
+            sScriptMgr->OnCombatLogDispel(combatLogMap, m_caster, unitTarget, m_spellInfo->Id, itr->first->GetId(),
+                CombatLogDispelOp::Dispel);
         unitTarget->RemoveAurasDueToSpellByDispel(itr->first->GetId(), m_spellInfo->Id, itr->first->GetCasterGUID(), m_caster, itr->second);
     }
     m_caster->SendMessageToSet(&dataSuccess, true);
@@ -6809,6 +6815,9 @@ void Spell::EffectStealBeneficialBuff(SpellEffIndex effIndex)
         return;
 
     WorldPacket dataSuccess(SMSG_SPELLSTEALLOG, 8 + 8 + 4 + 1 + 4 + std::max(damage, 0) * 5);
+    Map* combatLogMap = m_caster->FindMap();
+    if (combatLogMap && !combatLogMap->IsCombatLoggingEnabled())
+        combatLogMap = nullptr;
     dataSuccess << unitTarget->GetPackGUID();       // Victim GUID
     dataSuccess << m_caster->GetPackGUID();         // Caster GUID
     dataSuccess << uint32(m_spellInfo->Id);         // dispel spell id
@@ -6818,6 +6827,9 @@ void Spell::EffectStealBeneficialBuff(SpellEffIndex effIndex)
     {
         dataSuccess << uint32(itr->first);          // Spell Id
         dataSuccess << uint8(0);                    // 0 - steals !=0 transfers
+        if (combatLogMap)
+            sScriptMgr->OnCombatLogDispel(combatLogMap, m_caster, unitTarget, m_spellInfo->Id, itr->first,
+                CombatLogDispelOp::Steal);
         unitTarget->RemoveAurasDueToSpellBySteal(itr->first, itr->second, m_caster);
     }
     m_caster->SendMessageToSet(&dataSuccess, true);
