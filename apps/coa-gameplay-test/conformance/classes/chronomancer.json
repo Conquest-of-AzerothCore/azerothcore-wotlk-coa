@@ -9487,6 +9487,14 @@
         "after_trigger_ms": 500,
         "triggered": false
       },
+      "phase_auras": [
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
       "ally_arm": {
         "allies": 0,
         "arms": [
@@ -9541,6 +9549,12 @@
         "triggered": false
       },
       "phase_auras": [
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ],
         [
           10030,
           1,
@@ -22141,9 +22155,9 @@
         806291
       ],
       "ally_offsets": {
-        "ally": 3.0,
-        "ally2": 4.0,
-        "ally3": 4.5
+        "ally": 10.0,
+        "ally2": 11.0,
+        "ally3": 14.5
       },
       "after_auras": [
         [
@@ -22188,7 +22202,7 @@
             "before_expected": 0,
             "expected": 1,
             "tolerance": 0,
-            "source": "560373 (Resilience, the Aeon's carrier) tooltip: Accelerated Recovery bounces to 1 more target, radius index 9 = 20 yd: exactly one of the two other grouped allies 1-1.5 yd from the healed ally holds the caster's Accelerated Recovery after the Epoch with the Aeon, none without it"
+            "source": "560373 (Resilience, the Aeon's carrier) tooltip: Accelerated Recovery bounces to 1 more target, radius index 9 = 20 yd: exactly one of the two other grouped allies 1 and 4.5 yd from the healed ally (and 7 yd ahead of caster so combat-reach subtraction keeps caster farther) holds the caster's Accelerated Recovery after the Epoch with the Aeon, none without it"
           }
         ]
       },
@@ -36779,7 +36793,7 @@
       "cast_power": 1376,
       "critical": false,
       "trials": 17,
-      "parts": 56,
+      "parts": 64,
       "observe_spell": 561064,
       "cast_spell": 561357,
       "learn": [
@@ -36845,7 +36859,7 @@
         ]
       },
       "void_on_cast_failure": true,
-      "expected_source": "560128 Effect[0] aura 271 SPELL_AURA_MOD_DAMAGE_FROM_CASTER BasePoints 2 + 1 = 3 % ($560128s1) on class mask word 2 512 = Artificer's Wand damage 561064 (SpellFamilyFlags[2] 512), StackAmount 10 ($560128u), DurationIndex 8 = 15000 ms, instant, no global cooldown (StartRecoveryTime 0). The treatment casts 560128 ten times at the dummy before every observed Artificer's Wand 561357 (cast_spell, 2000 ms, two attacks 561064): the server builds 10 stacks of 3 % = +30 % from the caster; the control has none. Non-critical 561064 hits: 1.30 (band 2 points). 17 trials per part fit one scenario (the generator's limit with the ten casts), 8 parts: 272 hits per arm (first design; prove v1a-i measured a 99 % half-width of 2.52 points, a wand hit varies by about 11 %, not 6.5 %: insufficient_trials, 865 trials per arm needed); a wand hit (weapon 84.53-119.41 normalized plus the flat) varies by about 6.5 %, so the ratio's standard error is about 0.56 points and its 99 % half-width about 1.4 points, inside the 2-point band; a server without the stacks (1.00) or at one stack (1.03) misses 1.30 by more than 25 standard errors. Final design: 56 parts x 17 trials = 952 trials per arm (half-width about 1 point)."
+      "expected_source": "560128 Effect[0] aura 271 SPELL_AURA_MOD_DAMAGE_FROM_CASTER BasePoints 2 + 1 = 3 % ($560128s1) on class mask word 2 512 = Artificer's Wand damage 561064 (SpellFamilyFlags[2] 512), StackAmount 10 ($560128u), DurationIndex 8 = 15000 ms, instant, no global cooldown (StartRecoveryTime 0). The treatment casts 560128 ten times at the dummy before every observed Artificer's Wand 561357 (cast_spell, 2000 ms, two attacks 561064): the server builds 10 stacks of 3 % = +30 % from the caster; the control has none. Non-critical 561064 hits: 1.30 (band 2 points). 17 trials per part fit one scenario (the generator's limit with the ten casts), 8 parts: 272 hits per arm (first design; prove v1a-i measured a 99 % half-width of 2.52 points, a wand hit varies by about 11 %, not 6.5 %: insufficient_trials, 865 trials per arm needed); a wand hit (weapon 84.53-119.41 normalized plus the flat) varies by about 6.5 %, so the ratio's standard error is about 0.56 points and its 99 % half-width about 1.4 points, inside the 2-point band; a server without the stacks (1.00) or at one stack (1.03) misses 1.30 by more than 25 standard errors. Final design: 64 parts x 17 trials = 1088 trials per arm (977 needed for half-width <= 1 point)."
     },
     {
       "spell": 560129,

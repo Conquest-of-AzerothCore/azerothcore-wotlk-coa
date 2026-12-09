@@ -1209,7 +1209,7 @@
     "spell": 555737,
     "clause": "Your next Aeon used within $706774d will trigger with no cooldown.",
     "labels": [
-      "555737 spell_duration 706774 #0",
+      "555737 spell_duration 706774 #1",
       "572378 behaviour_metric_delta aeon_ready",
       "572361 behaviour_metric_delta fabric_window_lasts"
     ],
@@ -3593,7 +3593,7 @@
     "clause": "Accelerates the bodies natural healing process, healing the target for ${(($d*1000/$T1)*($m1+0+$bh*0.23))*((100+$887010ppl3)/100)} over $d.",
     "labels": [
       "501777 behaviour_hit_ratio bh_slope",
-      "501777 aura_duration_ms #0",
+      "501777 aura_duration_ms #1",
       "501777 behaviour_metric_delta ar_ticks"
     ],
     "kind": "claim",
@@ -5506,7 +5506,7 @@
     "clause": "Your next Aeon used within $706774d will trigger with no cooldown or cost.",
     "labels": [
       "572361 behaviour_metric_delta aeon_free",
-      "572361 spell_duration 706774 #0",
+      "572361 spell_duration 706774 #1",
       "572361 behaviour_metric_delta aeon_ready",
       "572361 behaviour_metric_delta aeon_no_cost",
       "572361 behaviour_metric_delta fabric_window_lasts"
@@ -5604,7 +5604,7 @@
       "806301 behaviour_taken_hit res_delay",
       "806301 behaviour_taken_hit res_holy",
       "806301 behaviour_hit_ratio res_periodic",
-      "806301 effect_radius 560396e0 #2",
+      "806301 effect_radius 560396e0 #3",
       "806301 behaviour_metric_delta res_ally_in",
       "806301 behaviour_metric_delta res_ally_out"
     ],
