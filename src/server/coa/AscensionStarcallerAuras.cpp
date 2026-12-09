@@ -100,6 +100,8 @@ class aura_ascension_starcaller_lifecycle : public AuraScript
     {
         if (!First(effect))
             return;
+        if (GetId() == 704772)
+            GetTarget()->RemoveAurasDueToSpell(525016);
         Player* player = Owner(GetCaster());
         if (!player)
             return;
@@ -124,8 +126,6 @@ class aura_ascension_starcaller_lifecycle : public AuraScript
             player->RemoveAurasDueToSpell(680847);
         if (MountDisplay(id) && player->GetMountID() == MountDisplay(id))
             player->Dismount();
-        if (id == 704772)
-            player->RemoveAurasDueToSpell(525016);
         if (Named(GetSpellInfo(), 800505))
         {
             player->ApplySpellImmune(id, IMMUNITY_MECHANIC, MECHANIC_SNARE, false);
