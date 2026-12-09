@@ -1648,10 +1648,7 @@ namespace CoAChallenges
             if (!player->GetSession())
                 return;
             if (!player->GetSession()->PlayerLoading())
-            {
-                CompleteAtLevelCap(player);
                 return;
-            }
             PushLoginState(player);
         }
 
@@ -2989,6 +2986,8 @@ namespace CoAChallenges
                                 challengeID, level, 0, "CHALLENGE_START_OK");
                             SendActiveList(player);
                             SendCriteriaState(player);
+                            // A challenge started at the level cap completes now, not at the next login.
+                            CompleteAtLevelCap(player);
                         }
                         else
                         {
