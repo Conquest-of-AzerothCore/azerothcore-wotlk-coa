@@ -1078,10 +1078,17 @@
     "spell": 555737,
     "clause": "Alter the fabric of time, healing an ally for ${($m2+0+$BH*0.85)*((100+$887010ppl3)/100)}.",
     "labels": [
-      "555737 effect_value #1",
-      "572378 behaviour_hit_ratio fab_bh_slope"
+      "572378 behaviour_hit_ratio fab_bh_slope",
+      "572378 behaviour_metric_delta fab_amount"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "dropped_labels": [
+      "555737 effect_value #1"
+    ],
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "lane K3 pair k3-fab (LS, owner card Q-ch-17 = A, class ADR 0038)",
+    "reason": "Base term $m2 read by fab_amount at 0 bonus healing (668..691 after the class tuning); the $BH*0.85 term read by fab_bh_slope (critical heals under Timeblender, 0.85 x 0.8 x 1.5 = 1.02 per point) with the spell_bonus_data row 572378 of rev_20261209_02. The generated 555737 effect_value #1 reads the Timeblender talent's own effect and is unreadable for this clause (M-2-18): both terms carry a behaviour label, so it is dropped."
   },
   {
     "spell": 555737,
@@ -1297,10 +1304,15 @@
         "claim": "In addition, your ... Timerend gain an additional $s2% bonus spell scaling.",
         "labels": [
           "560528 behaviour_hit_ratio timerend_slope_base",
-          "560528 behaviour_hit_ratio timerend_slope_horizon"
+          "560528 behaviour_hit_ratio timerend_slope_horizon",
+          "560528 behaviour_hit_ratio timerend_r7_slope_base",
+          "560528 behaviour_hit_ratio timerend_r7_slope_horizon"
         ]
       }
-    ]
+    ],
+    "evidence": "behaviour",
+    "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
+    "source_prove": "lane K3 pair k3-tr (F47, owner card Q-ch-23 = C with v = 0.19, class ADR 0041)"
   },
   {
     "spell": 560541,

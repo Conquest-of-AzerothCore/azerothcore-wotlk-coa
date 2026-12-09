@@ -696,10 +696,9 @@ public:
             info->Effects[EFFECT_2].IsAura(SPELL_AURA_ALLOW_ONLY_ABILITY))
             info->Effects[EFFECT_2].ApplyAuraName = SPELL_AURA_DUMMY;
         if (IsChromaticShardRank(info->Id))
-        {
             info->InterruptFlags |= SPELL_INTERRUPT_FLAG_MOVEMENT;
+        if (info->SpellFamilyName == ChronomancerSpellFamily && info->HasAttribute(SPELL_ATTR5_NO_PARTIAL_RESISTS))
             info->AttributesEx4 |= SPELL_ATTR4_NO_CAST_LOG;
-        }
         if (info->Id == SPELL_BRONZE_TIMEWAYS && info->SpellFamilyName == ChronomancerSpellFamily)
             for (SpellEffectInfo& effect : info->Effects)
                 if (effect.IsAura(SPELL_AURA_PROC_TRIGGER_SPELL) && effect.TriggerSpell == SPELL_ENDLESS_SANDS)
