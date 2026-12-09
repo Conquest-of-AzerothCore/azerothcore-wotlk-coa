@@ -1494,6 +1494,11 @@ formula's `$RAP` term takes two values from an arm aura that raises melee and ra
 `attack_power` held. Barbarian Maiming Spear 806892 `rap_slope` (0.365, QA Test +1000 Melee and Ranged AP 10031) and
 Puncture Wound 805997 `bleed_rap_slope` (0.055 on the bleed 804143, with `done_factor`).
 
+`spirit` (ADR 1694, provisional) is a sixth stat, read as the caster's `stat` 4 (Spirit): a formula's `$spi` term, or a
+Spirit-to-ranged-attack-power conversion, takes two Spirit values from an arm aura and its `aura_amounts` (QA Test
++1000 Spirit 486). Chronomancer Wand Expert 574308 and Wand Mastery 806216 `spirit_slope` (0.2 per point of Spirit
+through the wand's ranged attack power) and Discovery 704197 `spirit_slope` (0.25).
+
 `armor: true` (ADR 1539, provisional; a Physical observed spell, SchoolMask 1, only) reads the target's `armor` and the
 caster's `view_level` of it before every observed cast (`... stat_slope target_armor <trial>`, `target_level`); both
 must read the same in both arms, and the stated difference is scaled by one minus `mitigation.armor_reduction` of that
@@ -1864,8 +1869,9 @@ a trial with fewer logs than strikes did not land and is left out; each arm need
   be judged.
 
 Strikes the class file uses: Light of the Naaru 41394 (1100 Holy, DmgClass 1 magic), Void Zone 92559 (1000
-Physical, DmgClass 0 none: it neither misses nor crits), Holy Nova 101350 (2000 Holy around the striker, 15 yd, an
-area strike, magic), Lacerating Slash 42395 (1735 Physical every 2 s for 18 s, a periodic strike), Night Slaughter
+Physical, DmgClass 0 none: it rolls the magic hit table, 4% miss against a target of its level, and does not crit),
+Holy Nova 101350 (2000 Holy around the striker, 15 yd, an area strike, magic), Lacerating Slash 42395 (1735 Physical
+every 2 s for 18 s, a periodic strike that rolls the same hit table), Night Slaughter
 23583 (67 Physical, DmgClass 2 melee: it can miss and crit) and Tetanus 8014 (a magic-class disease). A resist rate
 needs a magic-class strike: a melee-class spell goes to `MeleeSpellHitResult`, which reads no debuff resistance. A strike heavier than the caster's health kills it: hold `caster_health_pct` and
 `caster_max_health`.
@@ -1879,6 +1885,11 @@ needs a magic-class strike: a melee-class spell goes to `MeleeSpellHitResult`, w
 - Arm `prime_gap_ms` (ADR 1262, `resist_rate` only) starts each trial with a priming strike, waits that many ms,
   removes the strike's aura and then casts the judged strike: an arm per gap around an internal cooldown (Doomstride
   804613: 9000 and 11000 ms around the 10 s of 706818).
+- `ratio_band_points` (ADR 1703, provisional; `damage_ratio` only, a number above 0 and below 2) narrows the judged band
+  of the damage ratio to that many points of the ratio bonus, as `band_points` does for a `hit_ratio` entry
+  ([Hit-ratio band on the stated value](#hit-ratio-band-on-the-stated-value)): the default band of two points covers a
+  bonus of 0 when the stated one is about 1 point (Hands of Time 524856: -1.05% and +1.53%, both entries 0.5). A
+  `band_points` key on a `taken_hit` entry stays ignored. Absent, the scenario, the model and the judge are unchanged.
 - `striker_spell_hit: true` (ADR 1262) gives the creature striker a spell hit bonus of 100 (no natural spell miss);
   `striker_untriggered: true` casts each strike untriggered, for a script that ignores triggered casts (Felbane 525001).
   Both are creature-striker fixtures, refused with `striker_race`.
@@ -2006,6 +2017,12 @@ SPELL_EFFECT_NORMALIZED_WEAPON_DMG and no school damage effect: the hand's weapo
 normalized speed, times 0.5 for an off-hand strike (`UNIT_MOD_DAMAGE_OFFHAND` TOTAL_PCT), plus the points the value
 spell's tooltip passes (halved and truncated on the off hand), then the hit's school mask mitigation. A non-physical
 off-hand strike is unmodelled (the engine skips the factor there; the expectation is not settled).
+`value_overrides: true` (ADR 1700, provisional; with `value_spell`, and refused without `normalized_value` by ADR
+1703: the rolled values of any other hit read the raw base points) reads the value spell's points with the class
+file's `effect_overrides` base points (as value scenarios do), in the reference and the measured model, for a token
+whose tooltip omits a term the server applies; a `value_spell` effect with no such base point leaves the hit
+unmodelled. Discovery 704197 `disc_base`: the bonus hit 806201 rolls the main-hand staff (DmgClass 1 without
+SPELL_ATTR2_AUTO_REPEAT is BASE_ATTACK) plus `$806201m1` read as 63 (base point 62, ruling G-44) and its stat terms.
 `creature_weapon` (ADR 1603, provisional; with `creature_cast`, `normalized_value` and `caster_entry`) rolls the
 weapon of the casting creature in place of the player's: `{"min_per_level", "max_per_level", "rap", "intellect",
 "attack_time_ms", "source"}` give `Creature::CalculateMinMaxDamage` (level x per-level damage plus attack power / 14,
@@ -2802,6 +2819,8 @@ every module imports, names its kind and has a test file); its page is `docs/kin
 - [`energize_range`](kinds/energize_range.md): an energize amount range read from single-event intervals (ADR 0549)
 - [`extra_strikes`](kinds/extra_strikes.md): the strikes an off-hand proc adds, counted per proc against a control
   without the talent (ADR 0693, provisional)
+- [`extra_target_direction`](kinds/extra_target_direction.md): the non-critical hits of one spell on an extra enemy
+  strictly below the primary's in the same casts, a direction with no amount (ADR 1689, provisional)
 - [`fed_charge_casts`](kinds/fed_charge_casts.md): a proc-granted cast-time aura earned for real, then its charged
   casts timed by stamped polls: the stated cut on the charged casts and none on the next (ADR 1272)
 - [`heal_sum`](kinds/heal_sum.md): one heal's counts summed over the caster, ally players and assistable friendly
@@ -2980,6 +2999,9 @@ Options with a module:
   (ADR 1596, provisional)
 - [`teleport_site`](metric_delta_options/teleport_site.md): the caster teleported once, right after the base steps,
   to cited coordinates, such as a flying area for a flight form (ADR 1474, provisional)
+- [`binder_activate`](metric_delta_options/binder_activate.md): with `teleport_site`, an innkeeper summoned at the
+  site and the caster's home moved to it in the after phase, before a self-cast teleport to the home bind cast 40 yd
+  away in both phases (ADR 1696, provisional)
 - [`submerge_arms`](metric_delta_options/submerge_arms.md): pairs `teleport_site` at surface water with an identical
   `control` player arm, submerges both by `dive_dz` (after casting the form on `caster` only), proves submersion on
   both arms and form survival on `caster`, and checks `SMSG_START_MIRROR_TIMER` (473, `BREATH_TIMER = 1`)
@@ -2989,6 +3011,9 @@ Options with a module:
   strike (ADR 0735)
 - [`expiry_below_after`](metric_delta_options/expiry_below_after.md): the expired reading judged below the after
   reading and at or above its floor, for a decay without a stated rate (ADR 0738)
+- [`before_at_least`](metric_delta_options/before_at_least.md): the before reading judged as at least a floor at or
+  below `before_expected`, the mirror of `after_at_least`, for a before value the tooltip does not state (ADR 1698,
+  provisional)
 - [`refill_power_after_setup_casts`](metric_delta_options/refill_power_after_setup_casts.md): the caster's power set to
   `cast_power` after every setup cast, refused for a claim about a resource (ADR 1207)
 - [`summoned_pet_power`](metric_delta_options/summoned_pet_power.md): the current pet's power set after the last setup
@@ -3114,6 +3139,11 @@ Options with a module:
   read back before each `attack_swings` phase, a read above it unmeasured (ADR 1637, provisional)
 - [`control_wait`](metric_delta_options/control_wait.md): the uncast before phase waits the treatment's interval
   before its reading, a timed no-cast control on the caster without an ally arm (ADR 1611, provisional)
+- [`own_cast_position`](metric_delta_options/own_cast_position.md): a position or map read after the caster's own
+  cast, the uncast before phase its contrast, judged as the state `own_cast_position` (ADR 1692, provisional)
+- [`recorded_shift`](metric_delta_options/recorded_shift.md): the caster moved, and optionally its health and mana
+  set, around a setup cast that records them, so the trigger's restore reads apart from the phase start (ADR 1693,
+  provisional)
 - `single_target` (`target_entry`, `cast_power`, ADR 1328): optional hostile-target mode for `SPELL_ATTR5_LIMIT_N`
   crowd control; when `target_entry` is set, spawns two hostile creatures (`dummy`, `dummy2`) of that entry at 5 yd
   instead of two grouped allies, with optional explicit `cast_power` before each cast. Omitting both reproduces the

@@ -1332,8 +1332,9 @@ class EvidenceTablesTest(unittest.TestCase):
         states = {metric for metric, kind in METRIC_EVIDENCE.items() if kind == STATE}
         self.assertEqual({metric for metric in STATE_PROMISES if metric not in states},
                          {'spell_done_crit_chance', 'spell_done_crit_chance_scripted', 'spell_taken_crit_chance',
-                          'spell_hit_bonus_taken', 'critical_block_chance'})
+                          'spell_hit_bonus_taken', 'critical_block_chance', 'aura_crit_chance'})
         self.assertEqual(METRIC_EVIDENCE['critical_block_chance'], READBACK)
+        self.assertEqual(METRIC_EVIDENCE['aura_crit_chance'], READBACK)
         self.assertEqual(METRIC_EVIDENCE['spell_done_crit_chance'], READBACK)
         self.assertEqual(METRIC_EVIDENCE['spell_done_crit_chance_scripted'], READBACK)
         self.assertEqual(METRIC_EVIDENCE['spell_taken_crit_chance'], READBACK)
@@ -1426,6 +1427,19 @@ class ContrastProofTest(unittest.TestCase):
         self.assertEqual(self.evidence(crit, 'spell_taken_crit_chance', contrast=LEARNED_CONTRAST), [BEHAVIOUR])
         self.assertEqual(self.evidence(crit, 'spell_taken_crit_chance', contrast=CONDITION_CONTRAST), [DATA])
         self.assertEqual(self.evidence(crit, 'spell_taken_crit_chance'), [DATA])
+
+    def test_a_periodic_aura_crit_read_proves_a_crit_claim_only_with_the_learned_contrast(self):
+        self.assertEqual(STATE_PROMISES['aura_crit_chance'], STATE_PROMISES['spell_done_crit_chance'])
+        self.assertEqual(CONTRAST_PROOF['aura_crit_chance'], LEARNED_CONTRAST)
+        for text in ('Increases the critical strike chance of Unmake by $s1%.',
+                     'Your periodic damage and healing effects can now critically strike.'):
+            self.assertEqual(self.evidence(text, 'aura_crit_chance', contrast=LEARNED_CONTRAST), [BEHAVIOUR])
+            self.assertEqual(self.evidence(text, 'aura_crit_chance', contrast=CONDITION_CONTRAST), [DATA])
+            self.assertEqual(self.evidence(text, 'aura_crit_chance'), [DATA])
+
+    def test_a_periodic_aura_crit_read_does_not_prove_a_claim_without_crit_words(self):
+        self.assertEqual(self.evidence('Increases the duration of Unmake by $s1 sec.', 'aura_crit_chance',
+                                       contrast=LEARNED_CONTRAST), [DATA])
 
     def test_a_crit_read_proves_a_critically_strike_or_struck_wording(self):
         cases = {'spell_done_crit_chance': 'and guarantees them to critically strike and deal $s3% more damage.',

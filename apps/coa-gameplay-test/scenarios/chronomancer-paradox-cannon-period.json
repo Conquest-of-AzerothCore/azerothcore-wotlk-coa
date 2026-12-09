@@ -1,0 +1,160 @@
+{
+  "schema": 1,
+  "name": "Paradox Cannon generates an Echo Fragment every 2.5 seconds",
+  "contract": "Paradox Cannon 806203 in the server Spell.dbc: Effect[0] 6 with EffectApplyAuraName[0] 23 (periodic trigger spell) of Echo Fragment 804455, EffectAmplitude[0] 2500 ms, DurationIndex 28 = 5000 ms, AttributesEx5 0 (no tick on apply), CasterAuraSpell 804455; its tooltip reads 'Generate 1 Echo Fragment every $t1 sec for $d, plus an additional $/1000;804455s2 sec per Echo Fragment consumed'. Echo Fragment's effect 1 is SPELLMOD_DURATION 5000 ms per stack (StackAmount 5, DurationIndex 18 = 20000 ms, so no gain expires during the read). AscensionClassMechanics19To25.cpp replaced the amplitude by 3000 ms; the last live Spell.dbc and the live logs give 2500 ms (ADR conformance/chronomancer/0003). With one fixtured fragment consumed by the cast the aura lasts 10000 ms. Each gain is timed by Paradox Cannon's own remaining duration when the stack count first reaches 1, 2 and 3: 7500, 5000 and 2500 ms at a 2500 ms period (7000, 4000 and 1000 ms at 3000 ms), within 150 ms for the world step. The fourth tick lands at expiry, as the last tick of a periodic aura whose duration is a multiple of its amplitude does, so four gains in total, against three at 3000 ms. No other spell is learned or cast, so every stack comes from Paradox Cannon.",
+  "timeout_ms": 60000,
+  "players": [
+    {
+      "id": "chronomancer",
+      "race": 1,
+      "class": 22,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let spawn AI and level scaling settle",
+      "ms": 5000
+    },
+    {
+      "action": "learn",
+      "actor": "chronomancer",
+      "spell": 806203
+    },
+    {
+      "action": "set_aura",
+      "label": "One Echo Fragment satisfies Paradox Cannon's CasterAuraSpell",
+      "actor": "chronomancer",
+      "spell": 804455,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "chronomancer",
+      "spell": 806203
+    },
+    {
+      "action": "assert",
+      "label": "Paradox Cannon is active on the Chronomancer",
+      "actor": "chronomancer",
+      "metric": "aura",
+      "spell": 806203,
+      "caster": "chronomancer",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "One consumed Echo Fragment gives 5000 + 5000 ms",
+      "actor": "chronomancer",
+      "metric": "aura_duration_ms",
+      "spell": 806203,
+      "caster": "chronomancer",
+      "min": 9750,
+      "max": 10000
+    },
+    {
+      "action": "assert",
+      "label": "The cast consumed the Echo Fragment",
+      "actor": "chronomancer",
+      "metric": "aura_stacks",
+      "spell": 804455,
+      "caster": "chronomancer",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Gain 1 arrives",
+      "actor": "chronomancer",
+      "metric": "aura_stacks",
+      "spell": 804455,
+      "caster": "chronomancer",
+      "equals": 1,
+      "within_ms": 3500
+    },
+    {
+      "action": "assert",
+      "label": "Gain 1 lands 2500 ms into the aura",
+      "actor": "chronomancer",
+      "metric": "aura_duration_ms",
+      "spell": 806203,
+      "caster": "chronomancer",
+      "min": 7350,
+      "max": 7650
+    },
+    {
+      "action": "assert",
+      "label": "Gain 2 arrives",
+      "actor": "chronomancer",
+      "metric": "aura_stacks",
+      "spell": 804455,
+      "caster": "chronomancer",
+      "equals": 2,
+      "within_ms": 3500
+    },
+    {
+      "action": "assert",
+      "label": "Gain 2 lands 5000 ms into the aura",
+      "actor": "chronomancer",
+      "metric": "aura_duration_ms",
+      "spell": 806203,
+      "caster": "chronomancer",
+      "min": 4850,
+      "max": 5150
+    },
+    {
+      "action": "assert",
+      "label": "Gain 3 arrives",
+      "actor": "chronomancer",
+      "metric": "aura_stacks",
+      "spell": 804455,
+      "caster": "chronomancer",
+      "equals": 3,
+      "within_ms": 3500
+    },
+    {
+      "action": "assert",
+      "label": "Gain 3 lands 7500 ms into the aura",
+      "actor": "chronomancer",
+      "metric": "aura_duration_ms",
+      "spell": 806203,
+      "caster": "chronomancer",
+      "min": 2350,
+      "max": 2650
+    },
+    {
+      "action": "assert",
+      "label": "Gain 4 arrives with the expiry tick",
+      "actor": "chronomancer",
+      "metric": "aura_stacks",
+      "spell": 804455,
+      "caster": "chronomancer",
+      "equals": 4,
+      "within_ms": 3500
+    },
+    {
+      "action": "wait",
+      "label": "Past the expiry and one more period",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "Paradox Cannon has expired",
+      "actor": "chronomancer",
+      "metric": "aura",
+      "spell": 806203,
+      "caster": "chronomancer",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Four gains in the 10000 ms aura, no fifth",
+      "actor": "chronomancer",
+      "metric": "aura_stacks",
+      "spell": 804455,
+      "caster": "chronomancer",
+      "equals": 4
+    }
+  ]
+}

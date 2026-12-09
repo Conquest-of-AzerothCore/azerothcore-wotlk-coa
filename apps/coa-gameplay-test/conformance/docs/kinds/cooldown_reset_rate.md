@@ -72,3 +72,19 @@ Two-rate contrast with a non-zero baseline (ADR 1305, provisional), all optional
 Cultist: Horrific Visions 707753 on Dark Revelation 300313 (`6%` -> `16%`, 9 pooled parts, `9,000` control and
 `19,800` treatment hits, `residual_target` 0.001, `min_detectable` 4): learned contrast at 41 Insanity and condition
 contrast at 40 vs 41 Insanity.
+
+An optional `cast_target: "caster"` (ADR 1695, provisional) aims the trigger casts and the `prime_casts` at the
+caster instead of the dummy, for a trigger that only accepts a friendly unit (TARGET_UNIT_TARGET_ALLY). It needs
+`trial_casts` (no hit lands on the dummy) and states the target in the contract and in the model; without the key the
+scenario is unchanged. Chronomancer: Orderly Protector 806162 on Fabric of Time 806299 (TargetA 21), 2 % per stack
+of 704482.
+
+An optional `clear_packets_per_reset` (an integer of at least 2, ADR 1699, provisional) is the number of
+`SMSG_CLEAR_COOLDOWN` of `reset_spell` one reset sends, for a reset spell that also clears the reset spell's category
+(`SPELL_EFFECT_ASCENSION_RESET_COOLDOWN` with MiscValueB 1: `ResetAscensionCooldown` sends one packet for the spell and
+`Player::RemoveCategoryCooldown` one more for every spell of the category, the reset spell included). In every case the
+packets beyond the fixture resets must be a multiple of it (else alert), and the judge counts one reset per that many
+packets. The contract and the model state it; without the key the scenario, the model and the judge are unchanged.
+The key is refused (ADR 1703, provisional) unless `reset_spell` has a Category in `Spell.dbc` and some
+`SPELL_EFFECT_ASCENSION_RESET_COOLDOWN` effect (195) of the DBC names it in its MiscValue with MiscValueB 1.
+Chronomancer: Orderly Protector 806162 (`712444` resets 806299 with MiscValueB 1, category 19: 2 packets per reset).

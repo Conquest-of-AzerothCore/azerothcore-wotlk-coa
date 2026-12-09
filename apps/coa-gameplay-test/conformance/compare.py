@@ -175,6 +175,7 @@ DETERMINISTIC_STAT_METRICS = frozenset({'stat', 'stat_exact', 'armor', 'combat_r
 PERCENT_PATH_METRICS = frozenset({'stat', 'armor', 'max_health', 'max_power', 'resistance'})
 PERCENT_PATH_RELATIONS = frozenset({'scale'})
 ENGINE_ROUNDING = 'engine_rounding'
+PASSIVE_STAT_EXACT_BEFORE = 'passive_stat_exact_before'
 PER_LEVEL_ROUNDING = 'per_level_rounding'
 PER_LEVEL_UNMODELLED = 'per-level truncation, engine computation not modelled'
 PER_LEVEL_TERM_TOLERANCE = 1e-3
@@ -3476,6 +3477,33 @@ def engine_rounding_verdict(base: Verdict, model: dict, before: float, delta: fl
                                f'{before + delta:g}, one below the stated {before + stated:g}')
 
 
+def exact_before_verdict(base: Verdict, manifest: dict, run: Run, model: dict, before: float, delta: float,
+                         value: float, context: str) -> Verdict | None:
+    if (manifest['class_file'].get(PASSIVE_STAT_EXACT_BEFORE) is not True or model['metric'] not in TRUNCATED_METRICS
+            or model['relation'] not in PERCENT_PATH_RELATIONS):
+        return None
+    exact_before = run.values.get(model.get('exact_before_label'))
+    exact_after = run.values.get(model.get('exact_after_label'))
+    if exact_before is None or exact_after is None:
+        return None
+    computed = engine_percent_value(exact_before, value)
+    expected = float(math.trunc(computed)) - before
+    exact_expected = exact_before * value / 100
+    exact_delta = exact_after - exact_before
+    reading_ok = abs(delta - expected) <= FLOAT_EPSILON
+    exact_ok = abs(exact_delta - exact_expected) <= FRACTIONAL_FLOOR + FLOAT_EPSILON
+    factor = engine_percent_factor(value)
+    return replace(base, status='ok' if reading_ok and exact_ok else 'alert', measured=delta, expected=expected,
+                   low=expected, high=expected,
+                   explanation=f'{context}; scale of the pre-truncation {model["metric"]} '
+                               f'({PASSIVE_STAT_EXACT_BEFORE}): exact before {exact_before!r} x the float factor '
+                               f'{factor!r} is {computed!r}, truncated to {math.trunc(computed)}, so the integer '
+                               f'reading moves from {before:g} by {expected:+g}: measured {delta:+g}; exact after '
+                               f'{exact_after!r}, exact delta {exact_delta:+.6g} against {exact_expected:+.6g}; '
+                               f'the integer delta must equal the truncated one and |exact delta - expected| <= '
+                               f'{FRACTIONAL_FLOOR:g}')
+
+
 def change(before: float, delta: float) -> str:
     return f'{100 * delta / before:+.4g}%' if before else f'{delta:+.6g}'
 
@@ -4136,7 +4164,8 @@ def judged_metric_delta(base: Verdict, run: Run, model: dict) -> Verdict:
     if 'expected_ratio' in model:
         return metric_ratio_verdict(base, model, before, after, before_expected, float(model['expected_ratio']),
                                     tolerance)
-    before_ok = abs(before - before_expected) <= tolerance
+    floor = model.get('before_at_least')
+    before_ok = before >= float(floor) if floor is not None else abs(before - before_expected) <= tolerance
     at_least = model.get('after_at_least')
     at_most = model.get('after_at_most')
     after_ok = after >= float(at_least) if at_least is not None else abs(after - expected) <= tolerance
@@ -4160,8 +4189,9 @@ def judged_metric_delta(base: Verdict, run: Run, model: dict) -> Verdict:
     after_text = f'at least {float(at_least):g}' if at_least is not None else f'{expected:g}'
     if at_most is not None:
         after_text += f' and at most {float(at_most):g}'
+    before_text = f'at least {float(floor):g}' if floor is not None else f'{before_expected:g}'
     explanation = (f'{model["metric"]} measured {before:g} before the learn (expected '
-                   f'{before_expected:g}) and {after:g} after (expected {after_text}); match within '
+                   f'{before_text}) and {after:g} after (expected {after_text}); match within '
                    f'{tolerance:g} required' + expired_explanation)
     explanation += (', wide enough to absorb IEEE-754 float32 round-trip noise on a ratio metric '
                     '(observed ~1e-7) but far below any real defect in this family of checks, with no '
@@ -6482,6 +6512,9 @@ def passive_verdict(manifest: dict, entry: dict, run: Run | None, expectation: E
         return judge_combined(base, manifest, run, model, partners, readings, before, delta, context,
                               tooltips.read(rank_id, caster).values, tooltips, rank_id)
     if len(readings) == 1:
+        from_exact = exact_before_verdict(base, manifest, run, model, before, delta, value, context)
+        if from_exact is not None:
+            return from_exact
         rounded = engine_rounding_verdict(base, model, before, delta, value, readings[0], context)
         if rounded is not None:
             return rounded

@@ -314,7 +314,10 @@ not in the table fails the whole run (`EvidenceError`, no default):
   chance with the attacker's conditional rules, the same way (ADR 0800), and `spell_hit_bonus_taken`, the target's
   `SPELL_AURA_MOD_ATTACKER_SPELL_HIT_CHANCE` modifier queried by `Unit::MagicSpellHitResult`, with the hit-chance words
   ("hit chance", "chance to hit", "chance for allies to hit", "chance for spells to hit", ADR 1434) and a real learned
-  contrast (ADR 1290). `run_speed_rate` takes "movement speed", "run speed", "mount speed", "mounted speed" (ADR
+  contrast (ADR 1290). `aura_crit_chance`, the crit chance a periodic aura effect snapshots at its creation
+  (`AuraEffect::CalcPeriodicCritChance`), takes the readback row, the learned contrast and the crit words of
+  `spell_done_crit_chance`, which reads 0 for a spell with no direct damage or heal (ADR 1690).
+  `run_speed_rate` takes "movement speed", "run speed", "mount speed", "mounted speed" (ADR
   1485), "slow..." and a bare speed raised or lowered on a unit, "increase(s) / reduce(s) your / their / its speed"
   (ADR 1429); "attack speed", "casting speed" and
   "the speed of" keep their own rows or none. `spell_done_crit_chance_scripted`, the done

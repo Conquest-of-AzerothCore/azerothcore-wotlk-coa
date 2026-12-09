@@ -376,7 +376,8 @@ Expectations, one per measured pair: label `<passive> e<n> <metric> <target>`, c
 token text, `rule` the plan's relation, and `model` with `family`, `effect`, `metric`, `fields` (the step's fields,
 `spell` included), `relation`, `source_label` (the base-step label of a `share` source), `before_label`,
 `after_label`, `exact_before_label` and `exact_after_label` (the parallel `stat_exact` labels, `None` off a `stat`
-metric), `aura_state_label` (the `has_aura_state` label, `None` off aura 303), `target` (the spell measured, else
+metric; the class-file key `passive_stat_exact_before` makes `compare` judge a `scale` stat from them, ADR 1687),
+`aura_state_label` (the `has_aura_state` label, `None` off aura 303), `target` (the spell measured, else
 `None`), `named` and `in_mask` (spell modifier targets, else `None`), `points` (the effect's own signed points),
 `judged` and `aura_label`. Not measured, check `unmodelled`:
 
@@ -388,6 +389,9 @@ metric), `aura_state_label` (the `has_aura_state` label, `None` off aura 303), `
   (ADR 0028): `unmodelled: effect <n> of target <id> is disabled by a server correction (class file
   disabled_foreign_effects)`, checked before the DBC (Starcaller: Aspect of the Warden 801129 effect 1 for Moon Runner
   301236, Scattered Star 804995 effect 1 for 805524; ADR 1441);
+- a target effect the class file's `removed_own_effects` lists: `unmodelled: effect <n> of target <id> is an effect a
+  class contract removes (removed_own_effects)`, checked before the DBC (Chronomancer: Chronicler 706134 effect 0
+  reads Fortify Timeline 807458 effect 1; ADR 1688);
 - a target of a `spell_power_cost` consumer with no plain cost (`ManaCost`, `ManaCostPerlevel` and
   `ManaCostPercentage` all 0): `closed: target <id> has no power cost to modify` (`CalcPowerCost` clamps a
   negative cost to 0, so a flat reduction on a 0-cost target would measure a false 0 → 0 instead of its real

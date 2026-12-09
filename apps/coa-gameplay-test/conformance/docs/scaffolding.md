@@ -52,9 +52,11 @@ python3 -c "import json, scaffold; cf = json.load(open('FILE')); \
 
 `naked_scenario(class_file)` wraps `profile.base_steps`/`player_fixture` into a schema-1 scenario named after the
 class; `reference_stats_from_result(result, class_file)` reads the run's `result.json` with `compare.measured_values`
-and keeps only `attack_power`, `ranged_attack_power`, `spell_power 1`..`6`, `stat 0`..`4` and one `skill <line>` per
-`skill_lines` entry present in the result — the same fields Templar's own `reference_stats` holds, never
-`weapon_damage_min` or an aura label. Run for class 19 on 2026-11-09 (stamp `20261109-140931`): `attack_power` 313,
+and keeps only `attack_power`, `ranged_attack_power`, `spell_power 1`..`6`, `stat 0`..`4`, one `skill <line>` per
+`skill_lines` entry present in the result and, for a class file whose `tooltip_readers` list `BH`, the
+`healing_power <school>` read the naked scenario adds for it (ADR 1688) — the same fields Templar's own
+`reference_stats` holds, never `weapon_damage_min` or an aura label. Run for class 19 on 2026-11-09 (stamp
+`20261109-140931`): `attack_power` 313,
 `ranged_attack_power` 182, `stat 0`..`4` 81/132/79/32/50, `spell_power 1`..`6` all 0 — identical to Templar's own
 measured values (the character's race/class/level are the same; only the weapon and its skill line differ), with
 `skill 43` 300 in place of `skill 136` 300. `conformance.py generate --class 19` ran against this scaffolded file

@@ -486,5 +486,42 @@ class RangedAttackPowerSlopeTests(unittest.TestCase):
             hit_ratio_stat_slope.parse({**self.RAW, 'held': ['ranged_attack_power']})
 
 
+@unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')
+class SpiritSlopeTests(unittest.TestCase):
+    RAW = {'stat': 'spirit', 'coefficient': 0.25, 'source': 'tooltip $spi*0.25', 'held': ['attack_power']}
+
+    def test_a_spirit_slope_reads_the_spirit_stat_before_every_cast(self):
+        scenario, [expectation] = behaviour_scenario(load_class_file(KNIGHT),
+                                                     {**AP_ENTRY, hit_ratio_stat_slope.NAME: dict(self.RAW),
+                                                      'expected': 0.25})
+        option = expectation.model[hit_ratio_stat_slope.NAME]
+        self.assertEqual((option['stat'], option['held']), ('spirit', ['attack_power']))
+        steps = scenario['steps']
+        casts = [index for index, step in enumerate(steps) if step['action'] == 'cast' and step['spell'] == SHIELDGORE]
+        reads = [index for index, step in enumerate(steps) if step['action'] == 'assert'
+                 and f'{hit_ratio_stat_slope.NAME} spirit' in step['label']]
+        self.assertEqual(len(reads), len(casts))
+        self.assertEqual({(steps[read]['metric'], steps[read]['stat'], steps[read]['actor']) for read in reads},
+                         {('stat', 4, 'caster')})
+        for read, cast in zip(reads, casts):
+            self.assertLess(read, cast)
+        self.assertIn('must differ by 0.25 times the spirit difference', scenario['contract'])
+
+    def test_the_judge_scales_the_spirit_difference(self):
+        option = hit_ratio_stat_slope.model(hit_ratio_stat_slope.parse(dict(self.RAW)), 'label', 2)
+        values = {}
+        for arm, spirit in zip(hit_ratio_stat_slope.ARMS, (1135.0, 3135.0)):
+            for read in option['reads'][arm]['spirit']:
+                values[read] = spirit
+            for read in option['reads'][arm]['attack_power']:
+                values[read] = 23.0
+        found = hit_ratio_stat_slope.arm_values([FakeRun(values)], option)
+        self.assertAlmostEqual(hit_ratio_stat_slope.expected_delta(option, found), 500.0)
+
+    def test_a_spirit_slope_cannot_hold_spirit(self):
+        with self.assertRaises(ValueError):
+            hit_ratio_stat_slope.parse({**self.RAW, 'held': ['spirit']})
+
+
 if __name__ == '__main__':
     unittest.main()

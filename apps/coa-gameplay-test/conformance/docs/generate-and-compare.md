@@ -791,6 +791,13 @@ from the expectation. A token's value includes its caster stat terms: Argent Bla
   stated percent (120 to 125 for +5%: +4% gives 124, +6% 127). A one below the emulation does not reproduce (80 to 83
   for +5%, where the float gives 84), two or more away, a zero delta, combined effects and every other metric
   (damage, healing, durations, attack power) never take this rule.
+  Pre-truncation before value (ADR 1687, opt-in): a class file with `passive_stat_exact_before: true` judges a single
+  `stat` reading of relation `scale` from its parallel `stat_exact` reads (`compare.exact_before_verdict`): the
+  expected delta is the truncated float emulation of the exact before value times the stated factor, minus the
+  integer before value, and the exact delta must lie within 0.01 of the exact before value times the stated percent.
+  Both must hold. Chronomancer Artificer's Empowerment 806167: Spirit 135 (exact 135.96, The Human Spirit +3 %) to 146
+  (exact 146.8368) for +8% is `ok` at +11, where the default rule expects +10 from 135. Without the key, or without
+  the exact reads, the rules above apply.
   Spell modifier targets (D5, ADR 0017): a mask spell the tooltip does not name, beside named targets of the same
   effect and metric, is `measured`; beside named targets that are all `unmodelled` for that effect and metric (a
   named spell without the consumer's effect: `target <id> has no effect <n>`) it is `unmodelled`, the reason naming

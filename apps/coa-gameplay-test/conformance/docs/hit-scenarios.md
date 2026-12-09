@@ -250,6 +250,15 @@ every cast (`required_aura_steps`), so every measured hit carries that factor. A
 `CasterAuraSpell` is refused. The tooltip tokens and `tooltip_mean` stay unscaled. A class file without the key, or a
 root it does not list, keeps factor 1 and an unchanged scenario and manifest.
 
+The factor need not come from a class script. When the tooltip states the per-stack increase and the consumed
+precondition aura itself carries it as a DBC spell modifier of the cast spell (aura 107 or 108 on the spell, in the
+`CasterAuraSpell`'s own effect) that `aura_modifiers` does not model, the same entry carries it: `source` then names the
+DBC effect and the tooltip sentence instead of a code line, and `consumed` still equals the stacks the scenario sets.
+First user: Chronomancer Shatter Echo 572417 (root 804503; Echo Fragment 804455 Effect[2], +40 % per stack, "Damage
+increased by $804455s3% for each Echo Fragment consumed"). The condition is that a behaviour label of the class proves
+the per-stack factor on the whole hit (there `572417 behaviour_hit_ratio frag_3` and `frag_5`: 1.5714 and 2.1429
+against one fragment); an entry without such a label stays a script-factor entry only.
+
 ## Target-debuff-gated ranks (`target_aura_gates`, ADRs 0078, 0133 and 0134)
 
 A clause conditioned on the *target* carrying a specific debuff of the caster's ("on enemies affected by your

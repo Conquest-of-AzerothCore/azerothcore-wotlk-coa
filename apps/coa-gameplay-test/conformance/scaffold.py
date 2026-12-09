@@ -6,8 +6,8 @@ import sys
 import tempfile
 
 from classes import CHARACTER_LEVEL, PROGRESSION_HEADER, class_skill_lines, class_spells
-from profile import (EQUIPMENT_SLOT_MAIN_HAND, SPELL_POWER_SCHOOLS, STATS, base_steps, player_fixture, skill_label,
-                     spell_power_label, stat_label)
+from profile import (EQUIPMENT_SLOT_MAIN_HAND, SPELL_POWER_SCHOOLS, STATS, base_steps, bonus_healing_label,
+                     player_fixture, reader_healing_power_steps, skill_label, spell_power_label, stat_label)
 
 ROOT = Path(__file__).resolve().parents[3]
 SHARED_DEFINES = ROOT / 'src/server/shared/SharedDefines.h'
@@ -163,9 +163,10 @@ def naked_scenario(class_file: dict) -> dict:
         'name': f'Conformance naked reference character of {class_file["name"]}',
         'contract': 'No-combat measurement of the base_steps fixture for a freshly scaffolded class file: equips '
                    'the reference weapon, sets each skill line to its cap, and reads attack power, ranged attack '
-                   'power, spell power per school, the five stats and weapon_damage_min with no judgement bounds.',
+                   'power, spell power per school, the five stats, weapon_damage_min and the healing power of a '
+                   'listed $BH tooltip reader with no judgement bounds.',
         'players': [player_fixture(class_file)],
-        'steps': base_steps(class_file),
+        'steps': base_steps(class_file) + reader_healing_power_steps(class_file),
     }
     return run.validate(scenario)
 
@@ -182,6 +183,9 @@ def reference_stats_from_result(result: dict, class_file: dict) -> dict:
         label = skill_label(line)
         if label in measured:
             stats[label] = measured[label]
+    healing_power = bonus_healing_label(class_file)
+    if healing_power in measured:
+        stats[healing_power] = measured[healing_power]
     return stats
 
 

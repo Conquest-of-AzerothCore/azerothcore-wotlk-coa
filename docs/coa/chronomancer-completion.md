@@ -179,8 +179,9 @@ the decisive field.
   Reckless Assault already reads it as `SPELL_AURA_MOD_DECREASE_SPEED`. Since 2026-09-27
   `Unit::HasAuraState` computes `ASCENSION_TARGET_SLOWED` (26) that way and both ranks convert to aura 303,
   so Melt Reality and Unmake gain the bonus
-  (`chronomancer-black-hole-slowed-damage`). The mask `[0,33554944,0]` still omits Chromatic Shard, which the
-  tooltip names; that half has no carrier.
+  (`chronomancer-black-hole-slowed-damage`). The DBC mask `[0,33554944,0]` omits Chromatic Shard, which the
+  tooltip names; since 2026-12-08 (owner answer Q-ch-5 A) the contract adds word-2 bit 33554432, carried by
+  exactly the nine Chromatic Shard ranks, so Chromatic Shard gains the bonus too.
 - **#1987 Timeblender 555737** — the crit half works; "gives it an additional charge" has no carrier.
   `SpellCharges.dbc` holds exactly one row for the Fabric of Time family, `(572378, 328)`, and none of the
   obtainable ranks (570177/570178/570179, 572361/572362/572363, 806299) has one.

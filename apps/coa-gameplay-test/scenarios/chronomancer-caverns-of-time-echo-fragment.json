@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "Caverns of Time generates an Echo Fragment from Discordance (#1943)",
-  "contract": "Caverns of Time 520166 applies aura 42 (proc trigger spell) on Echo Fragment 804455, but Spell.dbc gives it ProcFlags 0 and no spell_proc row existed, so it never procced. With a spell_proc row gated on the magic class damage of Discordance (100% chance), a single Discordance hit should generate one Echo Fragment.",
+  "contract": "Caverns of Time 520166 applies aura 42 (proc trigger spell) on Echo Fragment 804455, but Spell.dbc gives it ProcFlags 0 and no spell_proc row existed, so it never procced. The class files now grant one Echo Fragment per completed Discordance cast instead of the proc (class ADR 0007); a single Discordance cast at one target generates one Echo Fragment.",
   "timeout_ms": 60000,
   "players": [
     {

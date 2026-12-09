@@ -12,6 +12,7 @@
 #include "SpellMgr.h"
 #include "SpellScript.h"
 #include <algorithm>
+#include <cmath>
 #include <limits>
 
 namespace
@@ -61,6 +62,14 @@ enum TimeSpells : uint32
     RapidAccelerationHeal = 804500,
     SingularityCoreTrigger = 804437,
     SingularityCore = 804438,
+    PulseDriver = 706121,
+    CheatingTimeExtension = 524944,
+    FabricOfTimeBuff = 706774,
+    ReverseWound = 801303,
+    ReverseWoundExtension = 804679,
+    Saviour = 706109,
+    ClassTuning = 887010,
+    OrderlyReset = 712444,
     SpellRangeThirtyYards = 4
 };
 
@@ -149,16 +158,62 @@ void ExtendRecovery(Player* player, Unit* target)
     }
 }
 
+void ExtendContinuum(Unit* caster, Unit* target, uint32 continuum, int32 extension)
+{
+    if (!caster || !target || !continuum)
+        return;
+    Aura* aura = target->GetAuraOfRankedSpell(continuum, caster->GetGUID());
+    if (!aura)
+        aura = target->GetAuraOfRankedSpell(continuum);
+    if (!aura)
+        return;
+    int64 duration = int64(aura->GetDuration()) + extension;
+    if (duration <= 0)
+    {
+        aura->Remove();
+        return;
+    }
+    if (aura->GetMaxDuration() > 0)
+        duration = std::min<int64>(duration, aura->GetMaxDuration());
+    aura->SetDuration(int32(std::min<int64>(duration, std::numeric_limits<int32>::max())));
+}
+
+double ClassHealingFactor(Player* player)
+{
+    AuraEffect const* tuning = player->GetAuraEffect(ClassTuning, EFFECT_2);
+    if (!tuning || tuning->GetAuraType() != SPELL_AURA_MOD_HEALING_DONE_PERCENT)
+        return 1.0;
+    return std::max(0.0, 1.0 + tuning->GetAmount() / 100.0);
+}
+
 void ApplyRapidAcceleration(Player* player, Unit* target, Aura* recovery)
 {
     AuraEffect const* periodic = recovery->GetEffect(EFFECT_0);
-    if (!periodic || !player->HasAura(RapidAcceleration))
+    int32 const amplitude = recovery->GetSpellInfo()->Effects[EFFECT_0].Amplitude;
+    if (!periodic || amplitude <= 0 || !player->HasAura(RapidAcceleration))
         return;
-    uint64 total = uint64(std::max(0, periodic->GetAmount())) * uint64(std::max(0, periodic->GetTotalTicks()));
-    uint64 heal = total * uint64(std::clamp(Amount(RapidAcceleration, EFFECT_1), 0, 100)) / 100;
+    uint64 const ticks = uint64(std::max(0, recovery->GetSpellInfo()->GetDuration())) / uint64(amplitude);
+    int32 const tick = int32(float(std::max(0, periodic->GetAmount())) *
+        player->GetTotalAuraMultiplier(SPELL_AURA_MOD_HEALING_DONE_PERCENT));
+    double const total = double(std::max(0, tick)) * double(ticks) * ClassHealingFactor(player);
+    uint64 const heal = uint64(std::llround(total * std::clamp(Amount(RapidAcceleration, EFFECT_1), 0, 100) / 100.0));
     if (heal)
         player->CastCustomSpell(RapidAccelerationHeal, SPELLVALUE_BASE_POINT0,
             int32(std::min<uint64>(heal, uint64(std::numeric_limits<int32>::max()))), target, true);
+}
+
+void RollOrderlyReset(Player* player, SpellInfo const* info)
+{
+    SpellInfo const* orderly = sSpellMgr->GetSpellInfo(Orderly);
+    if (!orderly || !player->HasAura(OrderlyTalent) || info->SpellFamilyName != orderly->SpellFamilyName ||
+        !(info->SpellFamilyFlags & orderly->Effects[EFFECT_0].SpellClassMask))
+        return;
+    Aura const* stacks = player->GetAura(Orderly);
+    AuraEffect const* perStack = stacks ? stacks->GetEffect(EFFECT_1) : nullptr;
+    float chance = perStack ? float(std::max(0, perStack->GetAmount())) : 0.0f;
+    player->ApplySpellMod(OrderlyTalent, SPELLMOD_CHANCE_OF_SUCCESS, chance);
+    if (roll_chance_f(chance))
+        player->CastSpell(player, OrderlyReset, true);
 }
 
 void ApplyEpochAeon(Player* player, Unit* target, uint32 healing, uint32 healingIncludingOverheal)
@@ -170,14 +225,10 @@ void ApplyEpochAeon(Player* player, Unit* target, uint32 healing, uint32 healing
         return;
     if (player->HasAura(RenewalAeon))
     {
-        SpellInfo const* info = sSpellMgr->GetSpellInfo(Renewal);
-        if (!info)
-            return;
-        int32 duration = player->CalcSpellDuration(info);
-        player->ApplySpellMod(Renewal, SPELLMOD_DURATION, duration);
-        uint32 ticks = std::max(1, duration / int32(std::max(1u, info->Effects[EFFECT_0].Amplitude)));
-        int32 tick = int32(std::min<uint64>(uint64(healing) * 75 / 100 / ticks, INT32_MAX));
-        player->CastCustomSpell(Renewal, SPELLVALUE_BASE_POINT0, tick, target, true);
+        uint64 tick = uint64(healing) * uint64(std::max(0, Amount(RenewalAeon))) / 100;
+        if (tick)
+            player->CastCustomSpell(Renewal, SPELLVALUE_BASE_POINT0,
+                int32(std::min<uint64>(tick, INT32_MAX)), target, true);
     }
     else if (player->HasAura(ProtectionAeon))
     {
@@ -259,6 +310,11 @@ public:
         Player* player = Chronomancer(caster);
         if (!player)
             return;
+        if (!spell->IsTriggered())
+            RollOrderlyReset(player, info);
+        if (info->Id == CheatingTimeExtension)
+            ExtendContinuum(player, player, info->Effects[EFFECT_0].MiscValue,
+                spell->CalculateSpellDamage(EFFECT_0, nullptr));
         for (uint32 aeon : {RenewalAeon, ResilienceAeon, ProtectionAeon, OblivionAeon})
             if (info->Id == aeon)
                 for (uint32 other : {RenewalAeon, ResilienceAeon, ProtectionAeon, OblivionAeon})
@@ -301,6 +357,11 @@ public:
             ApplyOvercorrection(player, target, healing, spell->GetScriptHealingIncludingOverheal());
         else if (IsRank(id, Fortify))
             ExtendRecovery(player, target);
+        else if (IsRank(id, ReverseWound))
+        {
+            if (player->HasAura(Saviour))
+                player->CastSpell(target, ReverseWoundExtension, true);
+        }
         else if (IsRank(id, Epoch))
         {
             ApplyEpochAeon(player, target, healing, spell->GetScriptHealingIncludingOverheal());
@@ -427,6 +488,13 @@ void ApplyTimeContracts(SpellInfo* info)
     }
     if (IsRank(info->Id, Fortify))
         info->Effects[EFFECT_1].Effect = 0;
+    if (IsRank(info->Id, ReverseWound) && info->Effects[EFFECT_1].Effect == SPELL_EFFECT_TRIGGER_SPELL &&
+        info->Effects[EFFECT_1].TriggerSpell == ReverseWoundExtension)
+        info->Effects[EFFECT_1].Effect = 0;
+    if (info->Id == FabricOfTimeBuff)
+        info->ProcCharges = 1;
+    if (info->Id == CheatingTimeExtension && info->Effects[EFFECT_0].Effect == SPELL_EFFECT_ASCENSION_REFRESH_AURA)
+        info->Effects[EFFECT_0].Effect = SPELL_EFFECT_DUMMY;
     if (info->Id == Sands)
         info->StackAmount = 5;
     if (info->Id == TimeOut || info->Id == TimeOutRankTwo || info->Id == TimeOutRankThree)
@@ -453,7 +521,7 @@ void ApplyTimeContracts(SpellInfo* info)
     }
     if (info->Id == Renewal)
         info->AttributesCu |= SPELL_ATTR0_CU_AURA_CANNOT_BE_SAVED;
-    if (info->Id == OvercorrectionHeal)
+    if (info->Id == OvercorrectionHeal || info->Id == Renewal)
         info->AscensionInheritsResolvedAmount = true;
     if (info->Id == Protection)
         info->AscensionInheritsPowerScaling = true;
@@ -481,19 +549,20 @@ class spell_ascension_time_is_a_circle : public SpellScript
 {
     PrepareSpellScript(spell_ascension_time_is_a_circle);
 
-    void ExtendSingularityCore(SpellEffIndex)
+    void ExtendContinuumSpells(SpellEffIndex effIndex)
     {
+        PreventHitDefaultEffect(effIndex);
         Unit* caster = GetCaster();
-        if (!Chronomancer(caster))
-            return;
-        if (Aura* core = caster->GetAuraOfRankedSpell(SingularityCore, caster->GetGUID()))
-            core->SetDuration(core->GetDuration() + GetEffectValue());
+        Unit* target = GetHitUnit() ? GetHitUnit() : caster;
+        ExtendContinuum(caster, target, GetSpellInfo()->Effects[effIndex].MiscValue, GetEffectValue());
+        if (effIndex == EFFECT_0 && Chronomancer(caster))
+            ExtendContinuum(caster, caster, SingularityCore, GetEffectValue());
     }
 
     void Register() override
     {
-        OnEffectHitTarget += SpellEffectFn(spell_ascension_time_is_a_circle::ExtendSingularityCore,
-            EFFECT_0, SPELL_EFFECT_ASCENSION_MODIFY_AURA_DURATION);
+        OnEffectHitTarget += SpellEffectFn(spell_ascension_time_is_a_circle::ExtendContinuumSpells,
+            EFFECT_ALL, SPELL_EFFECT_ASCENSION_MODIFY_AURA_DURATION);
     }
 };
 
@@ -518,6 +587,144 @@ public:
     }
 };
 
+enum ThreadSpells : uint32
+{
+    WandOfTime = 520175,
+    ThreadsOfEternity = 806209,
+    ThreadOfEternity = 572127,
+    FluxEmitter = 804435,
+    ParadoxCannon = 806203,
+    ThreadSingularityCoreFirst = 572170,
+    ThreadSingularityCoreLast = 572172,
+    ThreadFluxEmitter = 572167,
+    ThreadFluxEmitterShare = 807628,
+    ThreadFluxEmitterExplosion = 572168,
+    ThreadParadoxCannon = 572165,
+    ThreadParadoxCannonBuff = 572166
+};
+
+uint32 ThreadSingularityCoreInstances()
+{
+    uint32 instances = 0;
+    for (uint32 id : {ThreadSingularityCoreFirst, ThreadSingularityCoreLast})
+        if (SpellInfo const* info = sSpellMgr->GetSpellInfo(id))
+            for (SpellEffectInfo const& effect : info->Effects)
+                if (effect.Effect == SPELL_EFFECT_TRIGGER_SPELL && effect.TriggerSpell == SingularityCoreTrigger)
+                    ++instances;
+    return instances;
+}
+
+class chronomancer_threads_of_eternity : public AllSpellScript
+{
+public:
+    chronomancer_threads_of_eternity() : AllSpellScript("chronomancer_threads_of_eternity",
+        {ALLSPELLHOOK_ON_HIT_RESULT}) { }
+
+    void OnSpellHitResult(Spell* spell, Unit* target, uint8 miss, uint32 damage, uint32, bool) override
+    {
+        Player* player = Chronomancer(spell->GetCaster());
+        if (!player || !target || miss != SPELL_MISS_NONE || !IsRank(spell->GetSpellInfo()->Id, WandOfTime) ||
+            !player->HasAura(ThreadsOfEternity) || !target->HasAura(ThreadOfEternity, player->GetGUID()))
+            return;
+        if (AuraEffect const* core = player->GetAuraEffect(SingularityCore, EFFECT_0, player->GetGUID()))
+        {
+            for (uint32 instance = ThreadSingularityCoreInstances(); instance; --instance)
+                player->CastSpell(target, SingularityCoreTrigger, true, nullptr, core);
+        }
+        else if (player->HasAura(FluxEmitter, player->GetGUID()))
+        {
+            uint64 share = uint64(damage) * uint64(std::clamp(Amount(ThreadFluxEmitterShare), 0, 100)) / 100;
+            player->CastCustomSpell(ThreadFluxEmitter, SPELLVALUE_BASE_POINT0,
+                int32(std::min<uint64>(share, INT32_MAX)), target, true);
+        }
+        else if (player->HasAura(ParadoxCannon, player->GetGUID()))
+            player->CastSpell(target, ThreadParadoxCannon, true);
+        else
+            return;
+        target->RemoveAurasDueToSpell(ThreadOfEternity, player->GetGUID());
+    }
+};
+
+class chronomancer_thread_contracts : public GlobalScript
+{
+public:
+    chronomancer_thread_contracts() : GlobalScript("chronomancer_thread_contracts",
+        {GLOBALHOOK_ON_LOAD_SPELL_CUSTOM_ATTR}) { }
+
+    void OnLoadSpellCustomAttr(SpellInfo* info) override
+    {
+        if (!info || info->SpellFamilyName != 28)
+            return;
+        if (info->Id == ThreadParadoxCannonBuff)
+            info->ProcCharges = 1;
+        if (info->Id == ThreadParadoxCannonBuff || info->Id == ThreadFluxEmitterExplosion)
+            for (SpellEffectInfo& effect : info->Effects)
+                if (effect.Effect == SPELL_EFFECT_REMOVE_AURA && effect.TriggerSpell == ThreadOfEternity)
+                    effect.Effect = 0;
+    }
+};
+
+enum WeaponTermSpells : uint32
+{
+    ShatterEcho = 804503,
+    DiscoveryHit = 806201
+};
+
+class chronomancer_weapon_power_terms : public UnitScript
+{
+public:
+    chronomancer_weapon_power_terms() : UnitScript("chronomancer_weapon_power_terms", true,
+        {UNITHOOK_MODIFY_SPELL_EFFECT_BASE_VALUE}) { }
+
+    void ModifySpellEffectBaseValue(Unit const* caster, SpellInfo const* info, uint8 index, float& value) override
+    {
+        Player* player = caster && caster->IsPlayer() ? caster->GetSpellModOwner() : nullptr;
+        if (!player || player->getClass() != CLASS_CHRONOMANCER || !info || index != EFFECT_0 ||
+            info->Effects[EFFECT_0].Effect != SPELL_EFFECT_NORMALIZED_WEAPON_DMG)
+            return;
+        bool const shatterEcho = IsRank(info->Id, ShatterEcho);
+        if (!shatterEcho && info->Id != DiscoveryHit)
+            return;
+        AscensionBattlegroundCombat::StatTermReader const terms(player, info, index);
+        float const arcane = float(std::max(0, terms.SpellPower(SPELL_SCHOOL_MASK_ARCANE)));
+        if (shatterEcho)
+            value += std::max(arcane, float(std::max(0, terms.SpellPower(SPELL_SCHOOL_MASK_HOLY)))) * 0.3f;
+        else
+            value += arcane * 0.212f + std::max(0.0f, terms.Stat(STAT_SPIRIT)) * 0.25f +
+                std::max(0.0f, terms.AttackPower(RANGED_ATTACK)) * 0.1f;
+        value = std::clamp(value, 0.0f, float(std::numeric_limits<int32>::max() / 2));
+    }
+};
+
+class chronomancer_weapon_term_contracts : public GlobalScript
+{
+public:
+    chronomancer_weapon_term_contracts() : GlobalScript("chronomancer_weapon_term_contracts",
+        {GLOBALHOOK_ON_LOAD_SPELL_CUSTOM_ATTR}) { }
+
+    void OnLoadSpellCustomAttr(SpellInfo* info) override
+    {
+        if (info && info->SpellFamilyName == 28 && IsRank(info->Id, ShatterEcho))
+            info->AscensionFlatAfterWeaponPercent = true;
+    }
+};
+
+class aura_ascension_singularity_core : public AuraScript
+{
+    PrepareAuraScript(aura_ascension_singularity_core);
+
+    bool CheckProc(ProcEventInfo& event)
+    {
+        SpellInfo const* info = event.GetSpellInfo();
+        return !info || !IsRank(info->Id, ShatterEcho) || GetTarget()->HasAura(PulseDriver);
+    }
+
+    void Register() override
+    {
+        DoCheckProc += AuraCheckProcFn(aura_ascension_singularity_core::CheckProc);
+    }
+};
+
 class chronomancer_time_contracts : public GlobalScript
 {
 public:
@@ -536,8 +743,13 @@ void AddSC_AscensionChronomancerTime()
     new chronomancer_time_casts();
     new chronomancer_time_scaling();
     new chronomancer_time_contracts();
+    new chronomancer_threads_of_eternity();
+    new chronomancer_thread_contracts();
+    new chronomancer_weapon_power_terms();
+    new chronomancer_weapon_term_contracts();
     RegisterSpellScript(aura_ascension_timeline_tether);
     RegisterSpellScript(aura_ascension_time_out_break);
     RegisterSpellScript(aura_ascension_borrowed_time);
     RegisterSpellScript(spell_ascension_time_is_a_circle);
+    RegisterSpellScript(aura_ascension_singularity_core);
 }

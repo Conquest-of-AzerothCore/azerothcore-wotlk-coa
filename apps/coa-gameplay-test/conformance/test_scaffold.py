@@ -204,6 +204,14 @@ class NakedScenarioTest(unittest.TestCase):
         labels = [step['label'] for step in scenario['steps'] if step.get('action') == 'assert']
         self.assertIn('attack_power', labels)
         self.assertIn(skill_label(43), labels)
+        self.assertNotIn('healing_power 2', labels)
+
+    def test_a_listed_bonus_healing_reader_adds_its_healing_power_read(self):
+        class_file = {'class_id': 22, 'name': 'Chronomancer', 'race': 1, 'level': 60,
+                      'weapon': scaffold.weapon_entry(MAIN_ITEM_ROW, 7), 'skill_lines': [43],
+                      'tooltip_readers': [{'token': 'BH', 'school': 2, 'reason': 'seeded'}]}
+        step = scaffold.naked_scenario(class_file)['steps'][-1]
+        self.assertEqual((step['label'], step['metric'], step['school']), ('healing_power 2', 'healing_power', 2))
 
 
 class ReferenceStatsFromResultTest(unittest.TestCase):
@@ -239,6 +247,18 @@ class ReferenceStatsFromResultTest(unittest.TestCase):
         stats = scaffold.reference_stats_from_result(result, class_file)
         self.assertIn(skill_label(70), stats)
         self.assertNotIn(skill_label(136), stats)
+
+    def test_the_healing_power_of_a_listed_reader_is_kept(self):
+        result = {'steps': [
+            {'label': 'attack_power', 'actual': '23'},
+            {'label': 'ranged_attack_power', 'actual': '25'},
+            *[{'label': spell_power_label(school), 'actual': '0'} for school in range(1, 7)],
+            *[{'label': stat_label(stat), 'actual': '10'} for stat in range(5)],
+            {'label': 'healing_power 2', 'actual': '0'},
+        ]}
+        listed = {'skill_lines': [], 'tooltip_readers': [{'token': 'BH', 'school': 2, 'reason': 'seeded'}]}
+        self.assertEqual(scaffold.reference_stats_from_result(result, listed)['healing_power 2'], 0)
+        self.assertNotIn('healing_power 2', scaffold.reference_stats_from_result(result, {'skill_lines': []}))
 
 
 class LocalSelectTest(unittest.TestCase):

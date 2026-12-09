@@ -18,6 +18,9 @@ EFFECT_RESURRECT_NEW = 113
 MIN_COA_CLASS = 12
 MAX_COA_CLASS = 32
 NOT_IN_COMBAT_ONLY_PEACEFUL = 0x10000000
+ALLOW_CAST_WHILE_DEAD = 0x00800000
+DEAD_CLAIM = 'dead'
+DEAD_READINGS = ('alive_fighting', 'caster_alive_dead', 'combat_dead', 'cast_failure_dead', 'alive_dead')
 SPELL_FAILED_AFFECTING_COMBAT = 1
 NO_CAST_FAILURE = 0
 READINGS = ('alive_unoffered', 'combat_peaceful', 'cast_failure_peaceful', 'alive_peaceful', 'health_peaceful',
@@ -32,10 +35,11 @@ CLAIM_READINGS = {'health': ('alive_unoffered', 'cast_failure_peaceful', 'alive_
                   'mana': ('alive_unoffered', 'cast_failure_peaceful', 'alive_peaceful', 'mana_peaceful'),
                   AURA_CLAIM: ('alive_unoffered', 'cast_failure_peaceful', 'alive_peaceful', *AURA_READINGS),
                   'refusal': ('combat_peaceful', 'cast_failure_peaceful', 'alive_peaceful', 'combat_fighting',
-                              'alive_fighting', 'cast_failure_fighting')}
+                              'alive_fighting', 'cast_failure_fighting'),
+                  DEAD_CLAIM: DEAD_READINGS}
 PERCENT_MAX_READING = {'health': ('health_peaceful', 'max_health_peaceful'),
                        'mana': ('mana_peaceful', 'max_power_peaceful')}
-PRECONDITIONS = {'combat_peaceful': 0, 'combat_fighting': 1}
+PRECONDITIONS = {'combat_peaceful': 0, 'combat_fighting': 1, 'caster_alive_dead': 0, 'combat_dead': 0}
 COUNT_CLAIM = 'count'
 MAX_DEAD_ALLIES = 6
 OUTSIDE_MARGIN_YD = 3.0
@@ -192,6 +196,9 @@ def peaceful_resurrect_scenario(class_file: dict, spec: PeacefulResurrectSpec) -
     count = count_limits(records, spec) if spec.dead_allies is not None else None
     if not int(records.field('Spell', spec.spell, 'Attributes')) & NOT_IN_COMBAT_ONLY_PEACEFUL:
         raise ValueError(f'{spec.spell} {KIND} needs SPELL_ATTR0_NOT_IN_COMBAT_ONLY_PEACEFUL')
+    dead_arm = any(claim == DEAD_CLAIM for claim, _ in spec.claims)
+    if dead_arm and not int(records.field('Spell', spec.spell, 'Attributes')) & ALLOW_CAST_WHILE_DEAD:
+        raise ValueError(f'{spec.spell} {KIND} claims a cast while dead without SPELL_ATTR0_ALLOW_CAST_WHILE_DEAD')
     facts = facts_of(records, spec.spell)
     effect_id, health, mana = resurrect_effect(records, spec.spell)
     is_percent = effect_id == EFFECT_RESURRECT
@@ -199,7 +206,8 @@ def peaceful_resurrect_scenario(class_file: dict, spec: PeacefulResurrectSpec) -
                    if spec.aura_effect is not None else None)
     aura_ms = aura_duration(records, spec.spell) if aura_points is not None else None
     all_readings = (READINGS + (PERCENT_READINGS if is_percent else ())
-                    + (AURA_READINGS + (AURA_DURATION_READING,) if aura_points is not None else ()))
+                    + (AURA_READINGS + (AURA_DURATION_READING,) if aura_points is not None else ())
+                    + (DEAD_READINGS if dead_arm else ()))
     label = {reading: reading_label(spec, reading) for reading in all_readings}
     if count is not None:
         label.update({f'count_alive {ally}': reading_label(spec, f'count_alive {ally}')
@@ -260,7 +268,8 @@ def peaceful_resurrect_scenario(class_file: dict, spec: PeacefulResurrectSpec) -
                 measurement(label['cast_failure_fighting'], CASTER, 'cast_failure', spell=spec.spell),
                 {'action': 'stop_attack', 'actor': CASTER}]
              + accept('accept after the refused cast in combat')
-             + [measurement(label['alive_fighting'], ALLY, 'alive')])
+             + [measurement(label['alive_fighting'], ALLY, 'alive')]
+             + (dead_steps(spec.spell, label, attempt, facts.cast_time_ms) if dead_arm else []))
     clamp_note = 'clamped to 100%' if spec.clamp_percent else 'unclamped'
     amount_text = (f'{health}% of max_health and {health}% of max_power ({clamp_note})' if is_percent
                    else f'{health} health and {mana} mana')
@@ -290,13 +299,17 @@ def peaceful_resurrect_scenario(class_file: dict, spec: PeacefulResurrectSpec) -
                         f'a remaining duration of at most {aura_ms} ms (SpellDuration.dbc) and at least that less the '
                         f'time elapsed since its {facts.cast_time_ms} ms cast ended.'
                         if aura_points is not None else '')
-                     + (count_contract(spec, count) if count is not None else '')),
+                     + (count_contract(spec, count) if count is not None else '')
+                     + (f' Then, the ally still dead, the caster dies too (self damage, body unreleased: alive 0, '
+                        f'combat 0) and casts the same spell while dead: the cast completes (cast_failure '
+                        f'{NO_CAST_FAILURE}), the ally accepts and is alive.' if dead_arm else '')),
         'players': [player_fixture(class_file), ally] + extra_allies,
         'creatures': [creature_fixture(class_file)],
         'steps': steps}
     expected = {'alive_unoffered': 0, 'combat_peaceful': 0, 'cast_failure_peaceful': NO_CAST_FAILURE,
                 'alive_peaceful': 1, 'health_peaceful': health, 'mana_peaceful': mana, 'combat_fighting': 1,
                 'cast_failure_fighting': SPELL_FAILED_AFFECTING_COMBAT, 'alive_fighting': 0,
+                'caster_alive_dead': 0, 'combat_dead': 0, 'cast_failure_dead': NO_CAST_FAILURE, 'alive_dead': 1,
                 **({'aura_peaceful': 1, 'aura_amount_peaceful': aura_points} if aura_points is not None else {})}
     expectations = []
     for claim, quote in spec.claims:
@@ -332,6 +345,17 @@ def peaceful_resurrect_scenario(class_file: dict, spec: PeacefulResurrectSpec) -
         expectations.append(Expectation(claim_label(spec.spell, spec.label_suffix, claim), BEHAVIOUR_CAST_COMBAT,
                                         spec.spell, spec.spell, None, displayed, prose_rule(quote, spec.spell), model))
     return timed(scenario, waited_ms(steps)), expectations
+
+
+def dead_steps(spell: int, label: dict, attempt, cast_time_ms: int) -> list[dict]:
+    return ([{'action': 'die', 'actor': CASTER},
+             measurement(label['caster_alive_dead'], CASTER, 'alive'),
+             measurement(label['combat_dead'], CASTER, 'combat')]
+            + attempt()
+            + [{'action': 'wait', 'ms': cast_time_ms + CAST_GATE_WAIT_MS},
+               measurement(label['cast_failure_dead'], CASTER, 'cast_failure', spell=spell)]
+            + accept('accept the resurrection cast while dead')
+            + [measurement(label['alive_dead'], ALLY, 'alive')])
 
 
 def count_contract(spec: PeacefulResurrectSpec, count: tuple[int, int, float]) -> str:
