@@ -1,0 +1,467 @@
+{
+  "schema": 1,
+  "name": "A spell with SPELL_ATTR5_NO_PARTIAL_RESISTS is not partly resisted by a resisting creature (Q-ch-25)",
+  "contract": [
+    "Engine regression (owner card Q-ch-25 = A): Unit::CalcAbsorbResist skips the partial resist roll for a spell with",
+    "SPELL_ATTR5_NO_PARTIAL_RESISTS (AttributesEx5 0x00800000), which the engine read nowhere before. Magma Fissure rank 5",
+    "803829 (Primalist, Fire, DmgClass MAGIC, SCHOOL_DAMAGE in a TARGET_UNIT_CONE_ENEMY_24 line) carries the bit in the",
+    "server Spell.dbc and no class contract skips its resist (its own contract sets AscensionIgnoreAbsorb only), so it",
+    "reaches the roll through the bit alone. Live: no partial resist on the 18 flagged non-chromatic magic spells, 0 of",
+    "14,882 hits on resisting targets (research-chromatic counter-review). Each level 60 training dummy 36 holds Dragon",
+    "Skin 681314 with effect 1 (Fire resistance) at 5000; entry 36 uses the linear monster resistance (CoA.MonsterResistance",
+    "defaults: 5 resistance per percent, 75% cap), so the average resist is 75% and the roll draws 10% steps with chances",
+    "0.5 - 2.5 x |0.1 i - 0.75|: 60/70/80/90% resisted with 12.5/37.5/37.5/12.5%, never 0..50%. A hit that goes through",
+    "the roll therefore always carries a resisted amount, and no residual chance lets it read 0. (a) fissure: one cast",
+    "strikes the three dummies standing on the line, 4, 6 and 8 yards ahead (the knockback moves them afterwards, so a",
+    "single cast gives three hits); each log reads 0 resisted (before the change each would read 60..90% resisted).",
+    "(b) control flare: Flare Bolt rank 9 502018, a Fire direct spell without the bit, cast three times by a level 60",
+    "Pyromancer at its own dummy with the same fixture: every log carries a resisted amount and lands under the",
+    "unresisted minimum 452 ((564 + 1..64) x 0.8, class aura 887012, crits off through Cruelty 705109 at -100). The",
+    "control runs first so that the fissure cast, which can also strike the control dummy, cannot move it before it."
+  ],
+  "timeout_ms": 60000,
+  "players": [
+    {
+      "id": "fissure",
+      "race": 1,
+      "class": 31,
+      "level": 60,
+      "spell_hit_rating": 10000
+    },
+    {
+      "id": "flare",
+      "race": 1,
+      "class": 24,
+      "level": 60,
+      "spell_hit_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "near",
+      "owner": "fissure",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "dx": 4,
+      "dy": 0,
+      "stationary": true,
+      "min_level_armor": true
+    },
+    {
+      "id": "middle",
+      "owner": "fissure",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "dx": 6,
+      "dy": 0,
+      "stationary": true,
+      "min_level_armor": true
+    },
+    {
+      "id": "far",
+      "owner": "fissure",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "dx": 8,
+      "dy": 0,
+      "stationary": true,
+      "min_level_armor": true
+    },
+    {
+      "id": "flare_dummy",
+      "owner": "flare",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "dx": 3,
+      "dy": -6,
+      "stationary": true,
+      "min_level_armor": true
+    }
+  ],
+  "location": {
+    "map": 530,
+    "x": 7633.86,
+    "y": -6810.22,
+    "z": 79.5987,
+    "o": 0
+  },
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let spawn AI and level scaling settle",
+      "ms": 5000
+    },
+    {
+      "action": "learn",
+      "actor": "fissure",
+      "spell": 803829
+    },
+    {
+      "action": "set_aura",
+      "actor": "fissure",
+      "spell": 823764,
+      "stacks": 0
+    },
+    {
+      "action": "learn",
+      "actor": "flare",
+      "spell": 502018
+    },
+    {
+      "action": "set_aura",
+      "actor": "flare",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "flare",
+      "spell": 807533,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "flare",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "flare",
+      "spell": 823764,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "flare: Cruelty 705109 at -100 removes critical hits",
+      "actor": "flare",
+      "spell": 705109,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "flare",
+      "spell": 705109,
+      "stacks": 1,
+      "effect": 0,
+      "amount": -100
+    },
+    {
+      "action": "set_aura",
+      "label": "flare_dummy: Dragon Skin on the dummy",
+      "actor": "flare",
+      "target": "flare_dummy",
+      "spell": 681314,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "label": "flare_dummy: 5000 Fire resistance on the dummy (681314 effect 1)",
+      "actor": "flare",
+      "target": "flare_dummy",
+      "spell": 681314,
+      "stacks": 1,
+      "effect": 1,
+      "amount": 5000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP flare_dummy: the dummy resists the caster's Fire at the 75% cap",
+      "actor": "flare",
+      "metric": "spell_resist_chance",
+      "school": 2,
+      "target": "flare_dummy",
+      "min": 74.5,
+      "max": 75.5
+    },
+    {
+      "action": "set_aura",
+      "label": "near: Dragon Skin on the dummy",
+      "actor": "fissure",
+      "target": "near",
+      "spell": 681314,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "label": "near: 5000 Fire resistance on the dummy (681314 effect 1)",
+      "actor": "fissure",
+      "target": "near",
+      "spell": 681314,
+      "stacks": 1,
+      "effect": 1,
+      "amount": 5000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP near: the dummy resists the caster's Fire at the 75% cap",
+      "actor": "fissure",
+      "metric": "spell_resist_chance",
+      "school": 2,
+      "target": "near",
+      "min": 74.5,
+      "max": 75.5
+    },
+    {
+      "action": "set_aura",
+      "label": "middle: Dragon Skin on the dummy",
+      "actor": "fissure",
+      "target": "middle",
+      "spell": 681314,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "label": "middle: 5000 Fire resistance on the dummy (681314 effect 1)",
+      "actor": "fissure",
+      "target": "middle",
+      "spell": 681314,
+      "stacks": 1,
+      "effect": 1,
+      "amount": 5000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP middle: the dummy resists the caster's Fire at the 75% cap",
+      "actor": "fissure",
+      "metric": "spell_resist_chance",
+      "school": 2,
+      "target": "middle",
+      "min": 74.5,
+      "max": 75.5
+    },
+    {
+      "action": "set_aura",
+      "label": "far: Dragon Skin on the dummy",
+      "actor": "fissure",
+      "target": "far",
+      "spell": 681314,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "label": "far: 5000 Fire resistance on the dummy (681314 effect 1)",
+      "actor": "fissure",
+      "target": "far",
+      "spell": 681314,
+      "stacks": 1,
+      "effect": 1,
+      "amount": 5000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP far: the dummy resists the caster's Fire at the 75% cap",
+      "actor": "fissure",
+      "metric": "spell_resist_chance",
+      "school": 2,
+      "target": "far",
+      "min": 74.5,
+      "max": 75.5
+    },
+    {
+      "action": "cast",
+      "label": "flare: Flare Bolt 1",
+      "actor": "flare",
+      "spell": 502018,
+      "target": "flare_dummy"
+    },
+    {
+      "action": "assert",
+      "label": "flare: Flare Bolt 1 was not refused",
+      "actor": "flare",
+      "metric": "cast_failure",
+      "spell": 502018,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "wait",
+      "label": "Let the 2 s cast and its missile land",
+      "ms": 3500
+    },
+    {
+      "action": "cast",
+      "label": "flare: Flare Bolt 2",
+      "actor": "flare",
+      "spell": 502018,
+      "target": "flare_dummy"
+    },
+    {
+      "action": "assert",
+      "label": "flare: Flare Bolt 2 was not refused",
+      "actor": "flare",
+      "metric": "cast_failure",
+      "spell": 502018,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "wait",
+      "label": "Let the 2 s cast and its missile land",
+      "ms": 3500
+    },
+    {
+      "action": "cast",
+      "label": "flare: Flare Bolt 3",
+      "actor": "flare",
+      "spell": 502018,
+      "target": "flare_dummy"
+    },
+    {
+      "action": "assert",
+      "label": "flare: Flare Bolt 3 was not refused",
+      "actor": "flare",
+      "metric": "cast_failure",
+      "spell": 502018,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "wait",
+      "label": "Let the 2 s cast and its missile land",
+      "ms": 3500
+    },
+    {
+      "action": "assert",
+      "label": "flare: three Flare Bolt logs",
+      "actor": "flare",
+      "metric": "spell_log_count",
+      "spell": 502018,
+      "target": "flare_dummy",
+      "equals": 3,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL flare: all three hits carry a resisted amount",
+      "actor": "flare",
+      "metric": "spell_damage_count",
+      "spell": 502018,
+      "target": "flare_dummy",
+      "resisted": true,
+      "equals": 3
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL flare: the largest hit lands under the unresisted minimum 452",
+      "actor": "flare",
+      "metric": "spell_damage_max",
+      "spell": 502018,
+      "target": "flare_dummy",
+      "min": 1,
+      "max": 451
+    },
+    {
+      "action": "cast",
+      "label": "fissure: Magma Fissure along the line of dummies",
+      "actor": "fissure",
+      "spell": 803829
+    },
+    {
+      "action": "assert",
+      "label": "fissure: the cast was not refused",
+      "actor": "fissure",
+      "metric": "cast_failure",
+      "spell": 803829,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "fissure: one Magma Fissure log on near",
+      "actor": "fissure",
+      "metric": "spell_log_count",
+      "spell": 803829,
+      "caster": "fissure",
+      "target": "near",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "fissure: the hit on near dealt damage",
+      "actor": "fissure",
+      "metric": "spell_damage_count",
+      "spell": 803829,
+      "target": "near",
+      "resisted": false,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING fissure: no resisted amount on near",
+      "actor": "fissure",
+      "metric": "spell_resist_total",
+      "spell": 803829,
+      "caster": "fissure",
+      "target": "near",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "fissure: one Magma Fissure log on middle",
+      "actor": "fissure",
+      "metric": "spell_log_count",
+      "spell": 803829,
+      "caster": "fissure",
+      "target": "middle",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "fissure: the hit on middle dealt damage",
+      "actor": "fissure",
+      "metric": "spell_damage_count",
+      "spell": 803829,
+      "target": "middle",
+      "resisted": false,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING fissure: no resisted amount on middle",
+      "actor": "fissure",
+      "metric": "spell_resist_total",
+      "spell": 803829,
+      "caster": "fissure",
+      "target": "middle",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "fissure: one Magma Fissure log on far",
+      "actor": "fissure",
+      "metric": "spell_log_count",
+      "spell": 803829,
+      "caster": "fissure",
+      "target": "far",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "fissure: the hit on far dealt damage",
+      "actor": "fissure",
+      "metric": "spell_damage_count",
+      "spell": 803829,
+      "target": "far",
+      "resisted": false,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING fissure: no resisted amount on far",
+      "actor": "fissure",
+      "metric": "spell_resist_total",
+      "spell": 803829,
+      "caster": "fissure",
+      "target": "far",
+      "equals": 0
+    }
+  ]
+}
