@@ -96,4 +96,8 @@ class's spell changes: `SpellFamilyName` 28 is Chronomancer's.
   - Rippling Resilience is positive (a self absorb), so the hit-result path does not apply to it.
 - No class-file damage entry on a flagged spell runs without `823764` except the two resist reads (grep of the class
   file: the 16 other entries without it read stacks, cast times, costs and auras), so no other label moves.
+- The 17 F48-flagged damage and periodic rank IDs whose generated hit/periodic-total models compare without `823764`
+  are listed in `unresisted_rank_hits` in `classes/chronomancer.json` (`503895`-`503899`, `567544`, `572835`, `582760`,
+  `800856`, `801028`-`801033`, `802597`, `806335`) so the tool removes the creature partial-resist factor from their
+  reference means.
 - An engine change that honours `SPELL_ATTR5_NO_PARTIAL_RESISTS` would make this line redundant.
