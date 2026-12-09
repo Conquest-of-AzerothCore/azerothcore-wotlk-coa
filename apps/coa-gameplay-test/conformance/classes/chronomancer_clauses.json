@@ -108,7 +108,10 @@
     "spell": 92120,
     "clause": "Decomposition is now a Distortion spell, dealing increased damage based on how many Echo Fragments you have.",
     "labels": [
-      "92120 behaviour_metric_delta decomposition_consumes"
+      "92120 behaviour_metric_delta decomposition_consumes",
+      "802597 behaviour_metric_delta decomp_fragments_1",
+      "802597 behaviour_metric_delta decomp_fragments_3",
+      "802597 behaviour_metric_delta decomp_fragments_5"
     ],
     "kind": "claim",
     "evidence": "behaviour",
@@ -610,24 +613,27 @@
     "clause": "Put all enemies and allies in an $a1 yd radius in target area into a stasis,",
     "labels": [
       "520188 effect_radius e0 #0",
-      "520188 behaviour_metric_delta stasis_radius"
+      "520188 behaviour_metric_delta stasis_radius",
+      "520188 behaviour_metric_delta buytime_ally"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "i11 pair (nine lots on merged head)"
+    "source_prove": "i17 pair (lots V2a V2b V2c, lane F46 and TG on the merged head, F46 build)"
   },
   {
     "spell": 520188,
     "clause": "banishing them for $520186d, making them invulnerable to all effects but unable to move.",
     "labels": [
       "520188 spell_duration 520186 #1",
-      "520188 behaviour_metric_delta buytime_lasts"
+      "520188 behaviour_metric_delta buytime_lasts",
+      "520188 behaviour_metric_delta buytime_stun",
+      "520188 behaviour_metric_delta buytime_immune"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "i11 pair (nine lots on merged head)"
+    "source_prove": "i17 pair (lots V2a V2b V2c, lane F46 and TG on the merged head, F46 build)"
   },
   {
     "spell": 520188,
@@ -638,7 +644,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "c1z + i5a-pair"
+    "source_prove": "i17 pair (lots V2a V2b V2c, lane F46 and TG on the merged head, F46 build)"
   },
   {
     "spell": 520386,
@@ -650,12 +656,14 @@
       "520386 behaviour_metric_delta erode_aw",
       "520386 behaviour_metric_delta erode_amount",
       "520386 behaviour_metric_delta erode_duration",
-      "520386 spell_duration 300157 #1"
+      "520386 spell_duration 300157 #1",
+      "520386 behaviour_metric_delta erode_ap",
+      "520386 behaviour_metric_delta erode_lasts"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "i8-all (merged head pair)",
+    "source_prove": "i17 pair (lots V2a V2b V2c, lane F46 and TG on the merged head, F46 build)",
     "dropped_labels": [
       "520386 effect_value 300157e0 #0"
     ]
@@ -965,7 +973,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "i9 pair (lots P1 P2 on merged head)"
+    "source_prove": "i17 pair (lots V2a V2b V2c, lane F46 and TG on the merged head, F46 build)"
   },
   {
     "spell": 524945,
@@ -1236,7 +1244,7 @@
     },
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p12"
+    "source_prove": "i17 pair (lots V2a V2b V2c, lane F46 and TG on the merged head, F46 build)"
   },
   {
     "spell": 560528,
@@ -1259,16 +1267,12 @@
     },
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p12"
+    "source_prove": "i17 pair (lots V2a V2b V2c, lane F46 and TG on the merged head, F46 build)"
   },
   {
     "spell": 560528,
     "clause": "In addition, your Unmake and Timerend gain an additional $s2% bonus spell scaling.",
-    "labels": [
-      "560528 behaviour_hit_ratio unmake_slope_base",
-      "560528 behaviour_hit_ratio unmake_slope_horizon",
-      "560528 effect_value e1 #1"
-    ],
+    "labels": [],
     "kind": "claim",
     "text_source": {
       "table": "coa_client_spell_description",
@@ -1282,7 +1286,24 @@
     },
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "x1:xb1"
+    "source_prove": "i17 pair (Unmake claim ok x2 on unmake_slope_base and unmake_slope_horizon; Timerend claim alert x2, card-bound Q-ch-23)",
+    "claims": [
+      {
+        "claim": "In addition, your Unmake ... gain an additional $s2% bonus spell scaling.",
+        "labels": [
+          "560528 behaviour_hit_ratio unmake_slope_base",
+          "560528 behaviour_hit_ratio unmake_slope_horizon",
+          "560528 effect_value e1 #1"
+        ]
+      },
+      {
+        "claim": "In addition, your ... Timerend gain an additional $s2% bonus spell scaling.",
+        "labels": [
+          "560528 behaviour_hit_ratio timerend_slope_base",
+          "560528 behaviour_hit_ratio timerend_slope_horizon"
+        ]
+      }
+    ]
   },
   {
     "spell": 560541,
@@ -1618,12 +1639,13 @@
       "572631 behaviour_metric_ratio_delta one_tick",
       "572631 behaviour_metric_ratio_delta period",
       "572631 behaviour_metric_ratio_delta ally",
-      "572631 behaviour_metric_ratio_delta ally_caster_control"
+      "572631 behaviour_metric_ratio_delta ally_caster_control",
+      "572631 behaviour_metric_delta mr_lasts"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "fB"
+    "source_prove": "i17 pair (lots V2a V2b V2c, lane F46 and TG on the merged head, F46 build)"
   },
   {
     "spell": 572632,
@@ -1806,12 +1828,14 @@
     "labels": [
       "574309 behaviour_metric_delta unmake_cast",
       "574309 behaviour_metric_delta pools_cast_held",
-      "574309 behaviour_metric_delta pools_cast_ended"
+      "574309 behaviour_metric_delta pools_cast_ended",
+      "574309 behaviour_metric_delta pools_aw_held",
+      "574309 behaviour_metric_delta pools_aw_ended"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "i11 pair (nine lots on merged head)"
+    "source_prove": "i17 pair (lots V2a V2b V2c, lane F46 and TG on the merged head, F46 build)"
   },
   {
     "spell": 574309,
@@ -1823,7 +1847,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "i11 pair (nine lots on merged head)"
+    "source_prove": "i17 pair (lots V2a V2b V2c, lane F46 and TG on the merged head, F46 build)"
   },
   {
     "spell": 574310,
@@ -1939,12 +1963,19 @@
     "spell": 583248,
     "clause": "Your Chromatic Shard now has a $h% chance to strike again and incur no cooldown.",
     "labels": [
-      "583248 behaviour_metric_delta aeon_restrike"
+      "583248 behaviour_metric_delta aeon_restrike",
+      "583248 behaviour_metric_delta aeon_loop_restrike",
+      "583248 behaviour_metric_delta aeon_loop_cooldown",
+      "583248 behaviour_metric_delta aeon_loop_second_cast"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "n1fin2"
+    "source_prove": "i17 pair (lots V2a V2b V2c, lane F46 and TG on the merged head, F46 build)",
+    "dropped_labels": [
+      "583248 effect_value #0"
+    ],
+    "reason": "M-1g-10 gaps 1 and 2 (data label, I-17): the 25 % chance stays a data fact of the DBC ProcChance and the spell_proc Chance, 18,575 casts are not run. The generated label 583248 effect_value #0 reads the $h token and compares 'unmodelled' (chance_pct token without a no-combat metric); citing it turns the row unproven (audit of I-17 with the label: 381 behaviour, 12 unproven), so it is recorded here and not cited. The behaviour proof is aeon_restrike, aeon_loop_restrike, aeon_loop_cooldown and aeon_loop_second_cast."
   },
   {
     "spell": 583403,
@@ -1983,7 +2014,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "i14 pair (lanes T12 WP F43 T13, lots V1a V1b V1c V1d V1e on merged head)"
+    "source_prove": "i17 pair (lots V2a V2b V2c, lane F46 and TG on the merged head, F46 build)"
   },
   {
     "spell": 592008,
@@ -1993,12 +2024,14 @@
       "592008 behaviour_metric_delta chron_consumed",
       "592008 behaviour_metric_delta chron_kept",
       "592008 behaviour_metric_delta chron_second_full",
-      "592008 spell_duration 542728 #1"
+      "592008 spell_duration 542728 #1",
+      "592008 behaviour_metric_delta chron_cast_instant",
+      "592008 behaviour_metric_delta chron_lasts"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "f17-592008 + i3d-pair"
+    "source_prove": "i17 pair (lots V2a V2b V2c, lane F46 and TG on the merged head, F46 build)"
   },
   {
     "spell": 680307,
@@ -2196,7 +2229,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "fa"
+    "source_prove": "i17 pair (lots V2a V2b V2c, lane F46 and TG on the merged head, F46 build)"
   },
   {
     "spell": 680946,
@@ -2205,12 +2238,15 @@
       "680946 behaviour_metric_delta pd_grant",
       "680946 behaviour_metric_delta pd_instant",
       "680946 behaviour_metric_delta pd_consumed",
-      "680946 spell_duration 680947 #0"
+      "680946 spell_duration 680947 #0",
+      "680946 behaviour_metric_delta pd_rw_instant",
+      "680946 behaviour_metric_delta pd_rw_consumed",
+      "680946 behaviour_metric_delta pd_lasts"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p12"
+    "source_prove": "i17 pair (lots V2a V2b V2c, lane F46 and TG on the merged head, F46 build)"
   },
   {
     "spell": 680946,
@@ -2223,7 +2259,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "i11 pair (nine lots on merged head)"
+    "source_prove": "i17 pair (lots V2a V2b V2c, lane F46 and TG on the merged head, F46 build)"
   },
   {
     "spell": 680971,
@@ -2279,7 +2315,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "i14 pair (lanes T12 WP F43 T13, lots V1a V1b V1c V1d V1e on merged head)"
+    "source_prove": "i17 pair (lots V2a V2b V2c, lane F46 and TG on the merged head, F46 build)"
   },
   {
     "spell": 704488,
@@ -2463,12 +2499,13 @@
     "clause": "Your Chromatic Shard and Anomaly Spikes now deal an additional $s1% their damage dealt as Chromatic Damage all nearby enemies.",
     "labels": [
       "706059 behaviour_metric_delta shifting_blast",
-      "706059 effect_value e0 #0"
+      "706059 effect_value e0 #0",
+      "706059 behaviour_metric_delta shifting_shard"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "n1fin2"
+    "source_prove": "i17 pair (lots V2a V2b V2c, lane F46 and TG on the merged head, F46 build)"
   },
   {
     "spell": 706063,
@@ -2647,7 +2684,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "i11 pair (nine lots on merged head)"
+    "source_prove": "i17 pair (lots V2a V2b V2c, lane F46 and TG on the merged head, F46 build)"
   },
   {
     "spell": 706098,
@@ -2708,7 +2745,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "i9 pair (lots P1 P2 on merged head)"
+    "source_prove": "i17 pair (lots V2a V2b V2c, lane F46 and TG on the merged head, F46 build)"
   },
   {
     "spell": 706107,
@@ -3051,12 +3088,14 @@
     "clause": "Target an enemy and slip them into a pocket dimension for $d, banishing them and making them immune to damage.",
     "labels": [
       "707555 aura_duration_ms #0",
-      "707555 behaviour_metric_delta slip_lasts"
+      "707555 behaviour_metric_delta slip_lasts",
+      "707555 behaviour_metric_delta slip_stun",
+      "707555 behaviour_metric_delta slip_immune"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "i11 pair (nine lots on merged head)"
+    "source_prove": "i17 pair (lots V2a V2b V2c, lane F46 and TG on the merged head, F46 build)"
   },
   {
     "spell": 707555,
@@ -3068,7 +3107,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "i10 pair (lanes T6-T8 T9 LG LF on merged head)"
+    "source_prove": "i17 pair (lots V2a V2b V2c, lane F46 and TG on the merged head, F46 build)"
   },
   {
     "spell": 707556,
@@ -3109,12 +3148,13 @@
       "707557 effect_value e0 #0",
       "707557 behaviour_hit_ratio bh_shard_hit",
       "707557 behaviour_hit_ratio bh_shard_unslowed_hit",
-      "707557 behaviour_hit_ratio bh_unmake_hit"
+      "707557 behaviour_hit_ratio bh_unmake_hit",
+      "707557 behaviour_hit_ratio bh_melt_hit"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "i9 pair (lots P1 P2 on merged head)"
+    "source_prove": "i17 pair (lots V2a V2b V2c, lane F46 and TG on the merged head, F46 build)"
   },
   {
     "spell": 707656,
@@ -3259,7 +3299,7 @@
     ],
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "f9-decomp-1 + i3f-pair"
+    "source_prove": "i17 pair (lots V2a V2b V2c, lane F46 and TG on the merged head, F46 build)"
   },
   {
     "spell": 802597,
@@ -3275,7 +3315,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "f9-decomp-1 + i3f-pair"
+    "source_prove": "i17 pair (lots V2a V2b V2c, lane F46 and TG on the merged head, F46 build)"
   },
   {
     "spell": 802597,
@@ -3288,7 +3328,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p16"
+    "source_prove": "i17 pair (lots V2a V2b V2c, lane F46 and TG on the merged head, F46 build)"
   },
   {
     "spell": 802597,
@@ -3301,7 +3341,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "f9-decomp-1 + i3f-pair",
+    "source_prove": "i17 pair (lots V2a V2b V2c, lane F46 and TG on the merged head, F46 build)",
     "dropped_labels": [
       "802597 effect_value #2"
     ]
@@ -3334,7 +3374,8 @@
     "clause": "Mend an ally with magic bestowed upon you by the Bronze Dragonflight, healing them for ${($m1+0+$SP*0.5)*((100+$887010ppl3)/100)} and granting you Sands of Time.",
     "labels": [
       "504575 behaviour_hit_ratio sp_coefficient",
-      "504575 effect_value e0 #0"
+      "504575 effect_value e0 #0",
+      "504575 hit_mean"
     ],
     "kind": "claim",
     "evidence": "behaviour",
@@ -3438,7 +3479,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "c1z + i5a-pair"
+    "source_prove": "i17 pair (lots V2a V2b V2c, lane F46 and TG on the merged head, F46 build)"
   },
   {
     "spell": 801281,
@@ -3448,12 +3489,13 @@
       "801281 behaviour_hit_ratio rap_slope",
       "801281 behaviour_metric_delta explode_timing",
       "801281 behaviour_metric_delta explode_amount",
-      "801281 behaviour_hit_ratio slope_gb_sp"
+      "801281 behaviour_hit_ratio slope_gb_sp",
+      "801281 behaviour_metric_delta explode_radius"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "i12 pair (lane LH, lot U1 on merged head)",
+    "source_prove": "i17 pair (lots V2a V2b V2c, lane F46 and TG on the merged head, F46 build)",
     "dropped_labels": [
       "801281 aura_duration_ms #0",
       "801281 effect_value 801282e0 #1"
@@ -3469,7 +3511,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "i11 pair (nine lots on merged head)"
+    "source_prove": "i17 pair (lots V2a V2b V2c, lane F46 and TG on the merged head, F46 build)"
   },
   {
     "spell": 801281,
@@ -3480,22 +3522,40 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "i12 pair (lane LH, lot U1 on merged head)"
+    "source_prove": "i17 pair (lots V2a V2b V2c, lane F46 and TG on the merged head, F46 build)"
   },
   {
     "spell": 567544,
     "clause": "Fling a shard of chaos at an enemy, dealing ${$m1+0+$SP*2} Chromatic Damage, piercing immunities and resistances.",
-    "labels": [
-      "567544 behaviour_metric_delta pierce_immune",
-      "567544 behaviour_metric_delta immune_control",
-      "567544 effect_value e0 #0",
-      "567544 behaviour_metric_delta shard_amount",
-      "567544 behaviour_hit_ratio shard_sp_slope"
-    ],
+    "labels": [],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "i14 pair (lanes T12 WP F43 T13, lots V1a V1b V1c V1d V1e on merged head)"
+    "source_prove": "i17 pair (lots V2a V2b V2c, lane F46 and TG on the merged head, F46 build)",
+    "claims": [
+      {
+        "claim": "Fling a shard of chaos at an enemy, dealing ${$m1+0+$SP*2} Chromatic Damage,",
+        "labels": [
+          "567544 effect_value e0 #0",
+          "567544 behaviour_metric_delta shard_amount",
+          "567544 behaviour_hit_ratio shard_sp_slope"
+        ]
+      },
+      {
+        "claim": "piercing immunities",
+        "labels": [
+          "567544 behaviour_metric_delta pierce_immune",
+          "567544 behaviour_metric_delta immune_control"
+        ]
+      },
+      {
+        "claim": "and resistances.",
+        "labels": [
+          "567544 behaviour_metric_delta shard_unresisted",
+          "567544 behaviour_metric_delta shard_resist_control"
+        ]
+      }
+    ]
   },
   {
     "spell": 567544,
@@ -3514,7 +3574,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "i14 pair (lanes T12 WP F43 T13, lots V1a V1b V1c V1d V1e on merged head)"
+    "source_prove": "i17 pair (lots V2a V2b V2c, lane F46 and TG on the merged head, F46 build)"
   },
   {
     "spell": 567544,
@@ -3527,7 +3587,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "n1fin2"
+    "source_prove": "i17 pair (lots V2a V2b V2c, lane F46 and TG on the merged head, F46 build)"
   },
   {
     "spell": 801294,
@@ -3744,12 +3804,13 @@
     "spell": 802790,
     "clause": "Swap places with a target player.",
     "labels": [
-      "802790 behaviour_metric_delta swap_caster"
+      "802790 behaviour_metric_delta swap_caster",
+      "802790 behaviour_metric_delta swap_ally"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "i10 pair (lanes T6-T8 T9 LG LF on merged head)"
+    "source_prove": "i17 pair (lots V2a V2b V2c, lane F46 and TG on the merged head, F46 build)"
   },
   {
     "spell": 802790,
@@ -3764,7 +3825,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "i11 pair (nine lots on merged head)"
+    "source_prove": "i17 pair (lots V2a V2b V2c, lane F46 and TG on the merged head, F46 build)"
   },
   {
     "spell": 574345,
@@ -4024,13 +4085,16 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "i12 pair (lane LH, lot U1 on merged head)",
+    "source_prove": "i17 pair (lots V2a V2b V2c, lane F46 and TG on the merged head, F46 build)",
     "claims": [
       {
         "claim": "Transform the enemy into a baby, preventing it from acting for $520499d",
         "labels": [
           "804461 spell_duration 520499 #0",
-          "804461 behaviour_metric_delta humanoid"
+          "804461 behaviour_metric_delta humanoid",
+          "804461 behaviour_metric_delta babify_stun",
+          "804461 behaviour_metric_delta babify_display",
+          "804461 behaviour_metric_delta babify_lasts"
         ]
       },
       {
@@ -4058,7 +4122,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "c1z + i5a-pair"
+    "source_prove": "i17 pair (lots V2a V2b V2c, lane F46 and TG on the merged head, F46 build)"
   },
   {
     "spell": 804461,
@@ -4072,7 +4136,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "c1z + i5a-pair"
+    "source_prove": "i17 pair (lots V2a V2b V2c, lane F46 and TG on the merged head, F46 build)"
   },
   {
     "spell": 804462,
@@ -4130,13 +4194,32 @@
   {
     "spell": 804490,
     "clause": "Roll back time, dispelling the last harmful effect placed on an ally or a positive effect placed on an enemy.",
-    "labels": [
-      "804490 behaviour_metric_delta newest_first"
-    ],
+    "labels": [],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "fc"
+    "source_prove": "i17 pair (ally claim ok x2 on newest_first; enemy claim tool_gap, no label)",
+    "claims": [
+      {
+        "claim": "Roll back time, dispelling the last harmful effect placed on an ally",
+        "labels": [
+          "804490 behaviour_metric_delta newest_first"
+        ]
+      },
+      {
+        "claim": "or a positive effect placed on an enemy.",
+        "labels": []
+      }
+    ],
+    "tool_gap": {
+      "reason": "No fixture holds a dispellable positive aura on a hostile target: the hostile dummy refuses buffs set by set_aura (NOTHING_TO_DISPEL, and stock Dispel Magic 527 is refused the same way), and a hostile player's self-casts of buffs fail with SPELL_FAILED_NOT_READY (reason 67).",
+      "attempts": [
+        {
+          "agent": "lot-v2b author",
+          "report": "c2/lot-v2b/report.md (designs 1 and 2)"
+        }
+      ]
+    }
   },
   {
     "spell": 804490,
@@ -4151,7 +4234,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "i11 pair (nine lots on merged head)"
+    "source_prove": "i17 pair (lots V2a V2b V2c, lane F46 and TG on the merged head, F46 build)"
   },
   {
     "spell": 807458,
@@ -4236,7 +4319,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "i12 pair (lane LH, lot U1 on merged head)"
+    "source_prove": "i17 pair (lots V2a V2b V2c, lane F46 and TG on the merged head, F46 build)"
   },
   {
     "spell": 807949,
@@ -4247,7 +4330,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "c1z + i5a-pair",
+    "source_prove": "i17 pair (lots V2a V2b V2c, lane F46 and TG on the merged head, F46 build)",
     "dropped_labels": [
       "807949 effect_value #1"
     ]
@@ -4273,7 +4356,7 @@
     ],
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "i10 pair (lanes T6-T8 T9 LG LF on merged head)"
+    "source_prove": "i17 pair (lots V2a V2b V2c, lane F46 and TG on the merged head, F46 build)"
   },
   {
     "spell": 572417,
@@ -4323,12 +4406,15 @@
       "804505 effect_value 804506e0 #0",
       "804505 cost_gate 807458 tether_gate beyond",
       "804505 cost_gate 807458 tether_gate with",
-      "804505 cost_gate 807458 tether_gate without"
+      "804505 cost_gate 807458 tether_gate without",
+      "804505 cost_gate 807458 tether_unmake_gate beyond",
+      "804505 cost_gate 807458 tether_unmake_gate with",
+      "804505 cost_gate 807458 tether_unmake_gate without"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "i11 pair (nine lots on merged head)"
+    "source_prove": "i17 pair (lots V2a V2b V2c, lane F46 and TG on the merged head, F46 build)"
   },
   {
     "spell": 804753,
@@ -4360,12 +4446,13 @@
     "clause": "Conjure a magical binding upon an enemy that bounces to nearby enemies, rooting them in place for $d.",
     "labels": [
       "805847 aura_duration_ms #0",
-      "805847 behaviour_metric_delta clasp_root_lasts"
+      "805847 behaviour_metric_delta clasp_root_lasts",
+      "805847 behaviour_metric_delta clasp_bounce"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "i11 pair (nine lots on merged head)"
+    "source_prove": "i17 pair (lots V2a V2b V2c, lane F46 and TG on the merged head, F46 build)"
   },
   {
     "spell": 805847,
@@ -4549,12 +4636,13 @@
     "labels": [
       "806204 spell_duration 704481 #0",
       "806204 behaviour_metric_delta cc_disc_hits",
-      "806204 behaviour_metric_delta cc_disc_mid"
+      "806204 behaviour_metric_delta cc_disc_mid",
+      "806216 behaviour_hit_ratio spirit_slope"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "i11 pair (nine lots on merged head)"
+    "source_prove": "i17 pair (lots V2a V2b V2c, lane F46 and TG on the merged head, F46 build)"
   },
   {
     "spell": 806206,
@@ -4688,7 +4776,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "i5b-pair (f1 f2b f3 f4 f5 f6)",
+    "source_prove": "i17 pair (lots V2a V2b V2c, lane F46 and TG on the merged head, F46 build)",
     "dropped_labels": [
       "806216 effect_value #0"
     ]
@@ -4699,12 +4787,13 @@
     "labels": [
       "806216 spell_duration 704481 #1",
       "806216 behaviour_hit_ratio spirit_slope",
-      "806216 behaviour_metric_delta wm_hits"
+      "806216 behaviour_metric_delta wm_hits",
+      "806204 behaviour_metric_delta cc_disc_mid"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "i11 pair (nine lots on merged head)"
+    "source_prove": "i17 pair (lots V2a V2b V2c, lane F46 and TG on the merged head, F46 build)"
   },
   {
     "spell": 806216,
@@ -4896,7 +4985,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "i11 pair (nine lots on merged head)"
+    "source_prove": "i17 pair (lots V2a V2b V2c, lane F46 and TG on the merged head, F46 build)"
   },
   {
     "spell": 806296,
@@ -4904,24 +4993,28 @@
     "labels": [
       "806296 behaviour_metric_delta heal_short",
       "806296 behaviour_metric_delta heal_1400",
-      "806296 behaviour_metric_delta heal_1700"
+      "806296 behaviour_metric_delta heal_1700",
+      "806296 behaviour_metric_delta heal_total_1700"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "fd"
+    "source_prove": "i17 pair (lots V2a V2b V2c, lane F46 and TG on the merged head, F46 build)"
   },
   {
     "spell": 806296,
     "clause": "allies within $806298a1 yds are healed based on the duration of the channel.",
     "labels": [
       "806296 behaviour_metric_delta heal_full",
-      "806296 effect_radius 806298e0 #1"
+      "806296 effect_radius 806298e0 #1",
+      "806296 behaviour_metric_delta heal_total_full",
+      "806296 behaviour_metric_delta heal_ally_in",
+      "806296 behaviour_metric_delta heal_ally_out"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "fd"
+    "source_prove": "i17 pair (lots V2a V2b V2c, lane F46 and TG on the merged head, F46 build)"
   },
   {
     "spell": 806296,
@@ -4932,7 +5025,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "fd"
+    "source_prove": "i17 pair (lots V2a V2b V2c, lane F46 and TG on the merged head, F46 build)"
   },
   {
     "spell": 572361,
@@ -4994,7 +5087,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "h3b:h3b-fd2 + i3e-pair"
+    "source_prove": "i17 pair (lots V2a V2b V2c, lane F46 and TG on the merged head, F46 build)"
   },
   {
     "spell": 806301,
@@ -5034,12 +5127,13 @@
       "806301 behaviour_metric_delta protection_gone",
       "560393 behaviour_metric_delta ripple_protection_amount",
       "560393 behaviour_metric_delta ripple_protection_reach",
-      "560393 behaviour_metric_delta ripple_protection_out"
+      "560393 behaviour_metric_delta ripple_protection_out",
+      "560393 behaviour_metric_delta ripple_protection_bh"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "i14 pair (lanes T12 WP F43 T13, lots V1a V1b V1c V1d V1e on merged head)"
+    "source_prove": "i17 pair (lots V2a V2b V2c, lane F46 and TG on the merged head, F46 build)"
   },
   {
     "spell": 806301,
@@ -5048,12 +5142,14 @@
       "806301 behaviour_taken_hit res_delay",
       "806301 behaviour_taken_hit res_holy",
       "806301 behaviour_hit_ratio res_periodic",
-      "806301 effect_radius 560396e0 #2"
+      "806301 effect_radius 560396e0 #2",
+      "806301 behaviour_metric_delta res_ally_in",
+      "806301 behaviour_metric_delta res_ally_out"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "h3b:h3b-fd2 + i3e-pair"
+    "source_prove": "i17 pair (lots V2a V2b V2c, lane F46 and TG on the merged head, F46 build)"
   },
   {
     "spell": 806301,
@@ -5064,7 +5160,7 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "h3b:h3b-fd2 + i3e-pair"
+    "source_prove": "i17 pair (lots V2a V2b V2c, lane F46 and TG on the merged head, F46 build)"
   },
   {
     "spell": 806302,
@@ -5280,12 +5376,15 @@
     "spell": 807036,
     "clause": "Every $t1 sec, your next ability is guaranteed to critically strike.",
     "labels": [
-      "807036 behaviour_metric_delta tick_period"
+      "807036 behaviour_metric_delta tick_period",
+      "807036 behaviour_metric_delta ideal_consumed",
+      "807036 behaviour_metric_delta ideal_next_only",
+      "706096 behaviour_metric_delta dmg_crit"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "p9"
+    "source_prove": "i17 pair (lots V2a V2b V2c, lane F46 and TG on the merged head, F46 build)"
   },
   {
     "spell": 807309,
@@ -5344,12 +5443,18 @@
     "spell": 807569,
     "clause": "While active, you cast Chromatic Shard free of cost, repeating every $807571t1 sec.",
     "labels": [
-      "807569 behaviour_metric_delta loop_casts"
+      "807569 behaviour_metric_delta loop_casts",
+      "807569 behaviour_metric_delta loop_interval_max",
+      "807569 behaviour_metric_delta loop_interval_min"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "n1fin2"
+    "source_prove": "i17 pair (lots V2a V2b V2c, lane F46 and TG on the merged head, F46 build)",
+    "dropped_labels": [
+      "807569 aura_amplitude_ms #2"
+    ],
+    "reason": "M-1g-10 gap 4 (data label, I-17): 'free of cost' is the triggered cast of Time Loop 807571 (AscensionChronomancerSecondary.cpp:483-485 as M-1g-10 gives it), no mana arm. The generated label 807569 aura_amplitude_ms #2 reads $807571t1 and compares 'unmodelled' (amplitude of a foreign spell has no scenario); citing it turns the row unproven (audit of I-17 with the label: 381 behaviour, 12 unproven), so it is recorded here and not cited. The interval is read by loop_interval_min and loop_interval_max (V2a)."
   },
   {
     "spell": 807578,
@@ -5372,12 +5477,13 @@
     "clause": "Your Wand of Time now has a $h% chance to reset its own cooldown.",
     "labels": [
       "807588 behaviour_metric_delta tc_rate",
-      "807588 behaviour_metric_delta tc_reset"
+      "807588 behaviour_metric_delta tc_reset",
+      "807588 behaviour_metric_delta tc_recast"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "i5b-pair (f1 f2b f3 f4 f5 f6)",
+    "source_prove": "i17 pair (lots V2a V2b V2c, lane F46 and TG on the merged head, F46 build)",
     "dropped_labels": [
       "807588 effect_value #0"
     ]
@@ -5411,12 +5517,13 @@
       "807690 effect_value 525050e1 #0",
       "807690 spell_duration 525050 #1",
       "807690 behaviour_metric_delta clasp_debuff_lasts",
-      "807690 behaviour_metric_delta clasp_damage_done"
+      "807690 behaviour_metric_delta clasp_damage_done",
+      "807690 behaviour_metric_delta eot_strike_reduced"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "i14 pair (lanes T12 WP F43 T13, lots V1a V1b V1c V1d V1e on merged head)"
+    "source_prove": "i17 pair (lots V2a V2b V2c, lane F46 and TG on the merged head, F46 build)"
   },
   {
     "spell": 807690,
