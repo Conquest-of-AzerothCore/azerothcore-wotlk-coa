@@ -452,7 +452,7 @@ TEST(AscensionWildcardTest, GlyphsAreNeverRolled)
     EXPECT_EQ(RollLevelEntry(tables, Abilities(5), 11, 0, Fixed(0), Any, { TalentSlot(202) })->EntryId, 201u);
 }
 
-TEST(AscensionWildcardTest, TalentRollsGrantARandomRankUpToTheMaximum)
+TEST(AscensionWildcardTest, TalentRollsGrantTheHighestRank)
 {
     Tables const tables{ { Talent(201, 10, 5) }, HeroBudget() };
     for (std::uint32_t pick : { 0u, 2u, 4u, UINT32_MAX })
@@ -460,14 +460,43 @@ TEST(AscensionWildcardTest, TalentRollsGrantARandomRankUpToTheMaximum)
         std::optional<Slot> const rolled = RollLevelEntry(tables, Abilities(5), 11, 0, Fixed(pick), Any);
         ASSERT_TRUE(rolled);
         EXPECT_TRUE(rolled->Talent);
-        EXPECT_EQ(rolled->Rank, std::min(pick, 4u) + 1);
+        EXPECT_EQ(rolled->Rank, 5u);
     }
+    EXPECT_EQ(FullRank(Talent(201, 10, 3), 1), 3u);
+    EXPECT_EQ(FullRank(Ability(101, 1), 1), 1u);
+}
 
-    std::mt19937 rng(5);
-    std::set<std::uint32_t> ranks;
-    for (int roll = 0; roll < 200; ++roll)
-        ranks.insert(RollLevelEntry(tables, Abilities(5), 11, 0, Seeded(rng), Any)->Rank);
-    EXPECT_EQ(ranks, (std::set<std::uint32_t>{ 1, 2, 3, 4, 5 }));
+TEST(AscensionWildcardTest, BadLuckProtectionBlocksARerolledEntryForTheWindow)
+{
+    RollHistory history;
+    history.Block(101, 75);
+    EXPECT_TRUE(history.IsBlocked(101, 75));
+    EXPECT_FALSE(history.IsBlocked(102, 75));
+    history.Count(74, 75);
+    EXPECT_TRUE(history.IsBlocked(101, 75));
+    history.Count(1, 75);
+    EXPECT_FALSE(history.IsBlocked(101, 75));
+    EXPECT_TRUE(history.Blocked.empty());
+
+    history.Block(103, 75);
+    history.Count(10, 75);
+    history.Block(103, 75);  // rerolled away again: the window restarts
+    history.Count(70, 75);
+    EXPECT_TRUE(history.IsBlocked(103, 75));
+    EXPECT_EQ(history.Blocked.size(), 1u);
+
+    RollHistory off;
+    off.Block(101, 0);
+    EXPECT_FALSE(off.IsBlocked(101, 0));
+    EXPECT_TRUE(off.Blocked.empty());
+}
+
+TEST(AscensionWildcardTest, RapidRollsReportEverySkippedEntryInOrder)
+{
+    Tables const tables{ { Ability(101, 1), Ability(102, 1), Ability(103, 1), Ability(104, 1) }, HeroBudget() };
+    RapidRoll const rapid = RollRapidly(tables, Abilities(4), 10, 0, { 5, { 103 }, {} }, { 0, 5, 0 }, Fixed(0), Any);
+    EXPECT_EQ(rapid.Skipped, (std::vector<std::uint32_t>{ 101, 102 }));
+    EXPECT_EQ(rapid.LastSkipped, rapid.Skipped.back());
 }
 
 TEST(AscensionWildcardTest, KnownAndLastUnlearnedEntriesAreNotRolled)
@@ -535,6 +564,7 @@ TEST(AscensionWildcardTest, RapidRollsSpendAScrollPerRerollUntilADesiredEntryIsL
     RapidRoll const rapid = RollRapidly(tables, Abilities(4), 10, 0, { 5, { 103 }, {} }, { 0, 5, 0 }, Fixed(0), Any);
     ASSERT_TRUE(rapid.Rolled);
     EXPECT_EQ(rapid.Rolled->EntryId, 103u);
+    EXPECT_TRUE(rapid.Rolled->Locked);
     EXPECT_STREQ(rapid.StopCode, "STOP_RAPID_ROLLING_DESIRED_ENTRY_LEARNED");
     EXPECT_EQ(rapid.Spent, (std::vector<Scroll>{ SCROLL_ABILITIES, SCROLL_ABILITIES }));
     EXPECT_EQ(rapid.LastSkipped, 102u);
@@ -547,6 +577,7 @@ TEST(AscensionWildcardTest, RapidRollsStopOnAnEntryWithADesiredSpellTag)
     RapidRoll const rapid = RollRapidly(tables, Abilities(4), 10, 0, { 5, {}, { 23 } }, { 0, 5, 0 }, Fixed(0), Any);
     ASSERT_TRUE(rapid.Rolled);
     EXPECT_EQ(rapid.Rolled->EntryId, 102u);
+    EXPECT_TRUE(rapid.Rolled->Locked);
     EXPECT_STREQ(rapid.StopCode, "STOP_RAPID_ROLLING_DESIRED_ENTRY_LEARNED");
     EXPECT_EQ(rapid.Spent.size(), 1u);
 }
@@ -558,6 +589,7 @@ TEST(AscensionWildcardTest, RapidRollsKeepTheLastRollWhenTheCountScrollsOrPoolRu
     RapidRoll const counted = RollRapidly(tables, Abilities(4), 10, 0, request, { 0, 5, 0 }, Fixed(0), Any);
     EXPECT_EQ(counted.Rolled->EntryId, 103u);
     EXPECT_STREQ(counted.StopCode, "STOP_RAPID_ROLLING_COUNT_DEPLETED");
+    EXPECT_FALSE(counted.Rolled->Locked);
     EXPECT_EQ(counted.Spent.size(), 2u);
 
     RapidRoll const broke = RollRapidly(tables, Abilities(4), 10, 0, request, { 1, 0, 0 }, Fixed(0), Any);
@@ -569,6 +601,30 @@ TEST(AscensionWildcardTest, RapidRollsKeepTheLastRollWhenTheCountScrollsOrPoolRu
     EXPECT_EQ(drained.Rolled->EntryId, 103u);
     EXPECT_EQ(drained.Spent.size(), 1u);
     EXPECT_EQ(drained.LastSkipped, 102u);
+}
+
+TEST(AscensionWildcardTest, RapidRollsReleaseABlockThatExpiresDuringTheSequence)
+{
+    Tables const tables{ { Ability(101, 1), Ability(102, 1), Ability(103, 1), Ability(104, 1) }, HeroBudget() };
+    RollBlock const blockedForTwoRolls = [](std::uint32_t spellId, std::uint32_t roll)
+        { return spellId == 1010 && roll < 2; };
+    RapidRoll const rapid = RollRapidly(tables, Abilities(4), 10, 0, { 5, { 101 }, {} }, { 0, 5, 0 }, Fixed(0), Any,
+        {}, nullptr, blockedForTwoRolls);
+    ASSERT_TRUE(rapid.Rolled);
+    EXPECT_EQ(rapid.Rolled->EntryId, 101u);
+    EXPECT_TRUE(rapid.Rolled->Locked);
+    EXPECT_EQ(rapid.Skipped, (std::vector<std::uint32_t>{ 102, 103 }));
+}
+
+TEST(AscensionWildcardTest, RapidRollsIgnoreTheBlockOnASubrollItWouldLeaveEmpty)
+{
+    Tables const tables{ { Ability(101, 1), Ability(102, 1) }, HeroBudget() };
+    RollBlock const alwaysBlocked = [](std::uint32_t spellId, std::uint32_t) { return spellId == 1010; };
+    RapidRoll const rapid = RollRapidly(tables, Abilities(4), 10, 0, { 5, { 101 }, {} }, { 0, 5, 0 }, Fixed(0), Any,
+        {}, nullptr, alwaysBlocked);
+    ASSERT_TRUE(rapid.Rolled);
+    EXPECT_EQ(rapid.Rolled->EntryId, 101u);
+    EXPECT_EQ(rapid.Skipped, (std::vector<std::uint32_t>{ 102 }));
 }
 
 TEST(AscensionWildcardTest, LongerRapidRollsUnlockWithTheRerollsOfTheirKind)
