@@ -65,6 +65,7 @@ def main():
                                  'void OnLootRollStart(Group*, Roll const&, Loot const&,'
                                  ' LootItem const&) override {}')),
         ('CAN_ROLL', method(group, 'bool CanRollOnItem(')),
+        ('SET_LOOT', method_or(group, 'void Roll::setLoot(Loot* loot, WorldObject const& source)', '')),
         ('GROUP_LOOT', method(group, 'void Group::GroupLoot(')),
         ('NEED_BEFORE_GREED', method(group, 'void Group::NeedBeforeGreed(')),
         ('SEND_START', method(group, 'void Group::SendLootStartRoll(')),

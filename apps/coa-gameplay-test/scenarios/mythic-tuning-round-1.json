@@ -1,0 +1,353 @@
+{
+  "schema": 1,
+  "name": "Mythic tuning round 1: creature damage rows per dungeon mode, Gahz'rilla's Mythic template, Herod's health",
+  "contract": [
+    "coa_dungeon_creature_damage rows carry a modes mask. Phalanx (9502) in Blackrock Depths casts Fireball Volley 17203,",
+    "which has no SpellDifficulty variants, so one spell id needs three factors: x6.58 on Mythic (the sheet asks for 2880 per volley, plus 20 % on all tuned spells,",
+    "measured 525 before tuning), Mythic / 1.3 on Heroic and x1.33 on Normal, the Mythic ratio of the volley to his auto-hit at his Normal level.",
+    "An Anvilrage Guardsman (8891) casting the same volley is the unscaled reference in each mode.",
+    "Gahz'rilla (7273) hits about 4k on Mythic, the Aku'mai Servant (4978) gets Heroic and Mythic templates and the Blackfathom elites' damage, and Herod (3975) drops to 812k on Mythic."
+  ],
+  "timeout_ms": 150000,
+  "location": {
+    "map": 0,
+    "x": -8914.0,
+    "y": -133.0,
+    "z": 80.6
+  },
+  "players": [
+    {
+      "id": "normal",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "heroic",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "mythic",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "set_health",
+      "actor": "normal",
+      "value": 10000000,
+      "maximum": 10000000
+    },
+    {
+      "action": "set_phase",
+      "actor": "normal",
+      "value": 1
+    },
+    {
+      "action": "dungeon_difficulty_packet",
+      "actor": "heroic",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "set_health",
+      "actor": "heroic",
+      "value": 10000000,
+      "maximum": 10000000
+    },
+    {
+      "action": "set_phase",
+      "actor": "heroic",
+      "value": 1
+    },
+    {
+      "action": "ascension_dungeon_difficulty_packet",
+      "actor": "mythic",
+      "value": 2
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "set_health",
+      "actor": "mythic",
+      "value": 10000000,
+      "maximum": 10000000
+    },
+    {
+      "action": "set_phase",
+      "actor": "mythic",
+      "value": 1
+    },
+    {
+      "action": "teleport",
+      "actor": "normal",
+      "map": 230,
+      "x": 384.186,
+      "y": -82.2529,
+      "z": -64.1439
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: normal is in Blackrock Depths at difficulty 0",
+      "actor": "normal",
+      "metric": "map_difficulty",
+      "equals": 0
+    },
+    {
+      "action": "summon",
+      "actor": "normal",
+      "entry": 9502,
+      "as": "phalanx_normal",
+      "distance": 5
+    },
+    {
+      "action": "summon",
+      "actor": "normal",
+      "entry": 8891,
+      "as": "guard_normal",
+      "distance": 8
+    },
+    {
+      "action": "snapshot",
+      "actor": "normal",
+      "metric": "script_spell_damage_taken",
+      "target": "guard_normal",
+      "spell": 17203,
+      "save_as": "plain_normal"
+    },
+    {
+      "label": "DISCRIMINATING: on Normal Phalanx' Fireball Volley comes out x1.33: Normal keeps the Mythic ratio of the volley to Phalanx' auto-hit",
+      "action": "assert",
+      "actor": "normal",
+      "metric": "script_spell_damage_taken",
+      "target": "phalanx_normal",
+      "spell": 17203,
+      "ratio_to": "plain_normal",
+      "min": 1.303,
+      "max": 1.356
+    },
+    {
+      "action": "teleport",
+      "actor": "heroic",
+      "map": 230,
+      "x": 384.186,
+      "y": -82.2529,
+      "z": -64.1439
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: heroic is in Blackrock Depths at difficulty 1",
+      "actor": "heroic",
+      "metric": "map_difficulty",
+      "equals": 1
+    },
+    {
+      "action": "summon",
+      "actor": "heroic",
+      "entry": 9502,
+      "as": "phalanx_heroic",
+      "distance": 5
+    },
+    {
+      "action": "summon",
+      "actor": "heroic",
+      "entry": 8891,
+      "as": "guard_heroic",
+      "distance": 8
+    },
+    {
+      "action": "snapshot",
+      "actor": "heroic",
+      "metric": "script_spell_damage_taken",
+      "target": "guard_heroic",
+      "spell": 17203,
+      "save_as": "plain_heroic"
+    },
+    {
+      "label": "DISCRIMINATING: on Heroic Phalanx' Fireball Volley comes out x5.06, Mythic / 1.3",
+      "action": "assert",
+      "actor": "heroic",
+      "metric": "script_spell_damage_taken",
+      "target": "phalanx_heroic",
+      "spell": 17203,
+      "ratio_to": "plain_heroic",
+      "min": 4.961,
+      "max": 5.162
+    },
+    {
+      "action": "teleport",
+      "actor": "mythic",
+      "map": 230,
+      "x": 384.186,
+      "y": -82.2529,
+      "z": -64.1439
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: mythic is in Blackrock Depths at difficulty 2",
+      "actor": "mythic",
+      "metric": "map_difficulty",
+      "equals": 2
+    },
+    {
+      "action": "summon",
+      "actor": "mythic",
+      "entry": 9502,
+      "as": "phalanx_mythic",
+      "distance": 5
+    },
+    {
+      "action": "summon",
+      "actor": "mythic",
+      "entry": 8891,
+      "as": "guard_mythic",
+      "distance": 8
+    },
+    {
+      "action": "snapshot",
+      "actor": "mythic",
+      "metric": "script_spell_damage_taken",
+      "target": "guard_mythic",
+      "spell": 17203,
+      "save_as": "plain_mythic"
+    },
+    {
+      "label": "DISCRIMINATING: on Mythic Phalanx' Fireball Volley comes out x6.58, the sheet's 2880 plus 20 % against the measured volley",
+      "action": "assert",
+      "actor": "mythic",
+      "metric": "script_spell_damage_taken",
+      "target": "phalanx_mythic",
+      "spell": 17203,
+      "ratio_to": "plain_mythic",
+      "min": 6.448,
+      "max": 6.712
+    },
+    {
+      "action": "teleport",
+      "actor": "mythic",
+      "map": 209,
+      "x": 1815.85,
+      "y": 670.392,
+      "z": 15.023
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "summon",
+      "actor": "mythic",
+      "entry": 7273,
+      "as": "gahzrilla",
+      "distance": 6
+    },
+    {
+      "label": "CONTROL: Gahz'rilla fights with his Mythic template 207273",
+      "action": "assert",
+      "actor": "mythic",
+      "metric": "nearby_creature_template",
+      "entry": 7273,
+      "equals": 207273,
+      "within_ms": 3000
+    },
+    {
+      "label": "DISCRIMINATING: his auto-hit lands at about 5.4k before armor, the sheet's 4k after a tank's armor (was 3.7k there)",
+      "action": "assert",
+      "actor": "mythic",
+      "metric": "script_melee_hit_taken",
+      "target": "gahzrilla",
+      "min": 5000,
+      "max": 5800
+    },
+    {
+      "action": "teleport",
+      "actor": "mythic",
+      "map": 48,
+      "x": -799.32,
+      "y": -108.703,
+      "z": -25.7868
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "summon",
+      "actor": "mythic",
+      "entry": 4978,
+      "as": "servant",
+      "distance": 6
+    },
+    {
+      "label": "CONTROL: the Aku'mai Servant fights with its new Mythic template 204978",
+      "action": "assert",
+      "actor": "mythic",
+      "metric": "nearby_creature_template",
+      "entry": 4978,
+      "equals": 204978,
+      "within_ms": 3000
+    },
+    {
+      "label": "DISCRIMINATING: its auto-hit lands at about 1.3k before armor, the dungeon's trash median of about 950 after a tank's armor (was 90 there)",
+      "action": "assert",
+      "actor": "mythic",
+      "metric": "script_melee_hit_taken",
+      "target": "servant",
+      "min": 1100,
+      "max": 1500
+    },
+    {
+      "action": "teleport",
+      "actor": "mythic",
+      "map": 189,
+      "x": 1965.09,
+      "y": -431.607,
+      "z": 6.26076
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "summon",
+      "actor": "mythic",
+      "entry": 3975,
+      "as": "herod",
+      "distance": 6
+    },
+    {
+      "label": "DISCRIMINATING: Herod has 812000 health on Mythic (was 1522007)",
+      "action": "assert",
+      "actor": "mythic",
+      "metric": "nearby_creature_max_health",
+      "entry": 3975,
+      "equals": 812000,
+      "within_ms": 5000
+    }
+  ]
+}

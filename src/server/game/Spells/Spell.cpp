@@ -3588,6 +3588,8 @@ SpellCastResult Spell::prepare(SpellCastTargets const* targets, AuraEffect const
 
     if (!sScriptMgr->CanPrepare(this, targets, triggeredByAura))
     {
+        if (m_cast_count)
+            SendCastResult(SPELL_FAILED_DONT_REPORT);
         finish(false);
         return SPELL_FAILED_UNKNOWN;
     }

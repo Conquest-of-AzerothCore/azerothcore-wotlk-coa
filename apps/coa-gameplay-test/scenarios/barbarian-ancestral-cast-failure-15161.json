@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "name": "Barbarian: dropped or cancelled client casts return SMSG_CAST_FAILED (#15161)",
+  "contract": [
+    "Issue #15161: if the server silently drops CMSG_CAST_SPELL without replying SMSG_CAST_FAILED matching",
+    "(castCount, spellId), the client keeps an orphaned PendingSpellCast in s_pendingSpellCasts, freezing the",
+    "unit in its PrecastKit animation (BattleRoar) and blocking Start Attack when InterruptFlags & 0x8 is set.",
+    "Verify three real server paths for a level-19 Barbarian: (1) client-submitted cast of passive Ancestral Combat",
+    "801782 emits SPELL_FAILED_DONT_REPORT (27); (2) queueing Ancestral Roar 500918 during its 1500 ms global",
+    "cooldown inside SpellQueue.Window (400 ms) and cancelling via CMSG_CANCEL_CAST (303) drains the queue with",
+    "SPELL_FAILED_DONT_REPORT (27); (3) casting superseded Rank 1 Ancestral Roar 500918 after learning Rank 2",
+    "501057 emits SPELL_FAILED_NOT_KNOWN (63)."
+  ],
+  "timeout_ms": 90000,
+  "players": [
+    { "id": "b", "race": 1, "class": 12, "level": 19 }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let login and level scaling settle", "ms": 3000 },
+
+    { "action": "learn", "actor": "b", "spell": 801782 },
+    { "action": "cast", "label": "Case 1: passive Ancestral Combat 801782", "actor": "b", "spell": 801782 },
+    {
+      "action": "assert", "label": "THE FIX: passive cast replies SPELL_FAILED_DONT_REPORT (27)", "actor": "b",
+      "metric": "cast_failure", "spell": 801782, "equals": 27, "within_ms": 1000
+    },
+
+    { "action": "learn", "actor": "b", "spell": 500918 },
+    { "action": "set_aura", "actor": "b", "spell": 705213, "stacks": 1 },
+    { "action": "set_power", "actor": "b", "power": 3, "value": 100 },
+    { "action": "cast", "label": "Open 1500 ms GCD with Ancestral Roar 500918", "actor": "b", "spell": 500918 },
+    {
+      "action": "assert", "label": "SETUP: initial Ancestral Roar cast succeeded", "actor": "b",
+      "metric": "cast_failure", "spell": 500918, "equals": 0
+    },
+    { "action": "reset_cooldown", "actor": "b", "spell": 500918 },
+    { "action": "wait", "label": "Enter 400 ms SpellQueue window before 1500 ms GCD ends", "ms": 1150 },
+    { "action": "cast", "label": "Case 2: queue Ancestral Roar 500918 in SpellQueue", "actor": "b", "spell": 500918 },
+    {
+      "action": "client_packet", "label": "Cancel cast via CMSG_CANCEL_CAST while 500918 is queued", "actor": "b",
+      "opcode": 303, "early": true, "consumed": false,
+      "fields": [{ "u8": 1 }, { "u32": 0 }]
+    },
+    {
+      "action": "assert", "label": "THE FIX: cancel queued cast returns SPELL_FAILED_DONT_REPORT (27)", "actor": "b",
+      "metric": "cast_failure", "spell": 500918, "equals": 27, "within_ms": 1000
+    },
+
+    { "action": "wait", "label": "Let the category 133 GCD expire completely", "ms": 600 },
+    { "action": "learn", "actor": "b", "spell": 501057 },
+    { "action": "cast", "label": "Case 3: cast superseded Rank 1 500918", "actor": "b", "spell": 500918 },
+    {
+      "action": "assert", "label": "THE FIX: superseded rank returns SPELL_FAILED_NOT_KNOWN (63)", "actor": "b",
+      "metric": "cast_failure", "spell": 500918, "equals": 63, "within_ms": 1000
+    }
+  ]
+}

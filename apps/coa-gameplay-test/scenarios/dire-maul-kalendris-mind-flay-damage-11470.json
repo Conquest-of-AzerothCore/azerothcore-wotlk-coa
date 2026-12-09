@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "Dire Maul West: Magister Kalendris' Mind Flay and Mind Blast hit as hard as in the logs (#11470)",
-  "contract": "#11470: Magister Kalendris (11487) channels Mind Flay back to back (kit row 9001, every 2.8-3.3 s, as in Ascension's Mythic+ logs), but the Heroic rank 2100240 ticked for 525 and the Mythic rank 2100241 for 367, while the logs give 230 per tick on Mythic. Mind Blast likewise hit about 1982 (Heroic, 2100199) and 2015 (Mythic, 2100200) against 1159 in the logs. coa_dungeon_creature_damage now scales them for Kalendris: Mythic to the logs, Heroic to Mythic / 1.3 (Mind Flay 0.627 / 0.337, Mind Blast 0.575 / 0.45).",
+  "contract": "#11470: Magister Kalendris (11487) channels Mind Flay back to back (kit row 9001, every 2.8-3.3 s, as in Ascension's Mythic+ logs), but the Heroic rank 2100240 ticked for 525 and the Mythic rank 2100241 for 367, while the logs give 230 per tick on Mythic. Mind Blast likewise hit about 1982 (Heroic, 2100199) and 2015 (Mythic, 2100200) against 1159 in the logs. coa_dungeon_creature_damage now scales them for Kalendris: Mythic to the logs, Heroic to Mythic / 1.3 (Mind Flay 0.627 / 0.337, Mind Blast 0.575 / 0.45). The Mythic tuning round 1 raises them to the sheet's targets, measured against the real casts (x3.28 Mind Flay, x3 Mind Blast, including 20 % on all tuned spells): Mind Flay 2.054 / 1.104, Mind Blast 1.728 / 1.352.",
   "timeout_ms": 60000,
   "location": {
     "map": 0,
@@ -74,21 +74,23 @@
     },
     {
       "action": "assert",
-      "label": "DISCRIMINATING: his Mind Flay ticks deal 33.7% on Heroic",
+      "label": "DISCRIMINATING: his Mind Flay ticks deal 92.0% on Heroic",
       "actor": "heroic",
       "metric": "script_periodic_damage_taken",
       "target": "kalendris1",
       "spell": 2100240,
-      "equals": 337
+      "min": 1102,
+      "max": 1108
     },
     {
       "action": "assert",
-      "label": "His Mind Blast deals 45.0% on Heroic",
+      "label": "His Mind Blast deals 112.7% on Heroic",
       "actor": "heroic",
       "metric": "script_spell_damage_taken",
       "target": "kalendris1",
       "spell": 2100199,
-      "equals": 450
+      "min": 1349,
+      "max": 1355
     },
     {
       "action": "ascension_dungeon_difficulty_packet",
@@ -136,21 +138,23 @@
     },
     {
       "action": "assert",
-      "label": "DISCRIMINATING: his Mind Flay ticks deal 62.7% on Mythic",
+      "label": "DISCRIMINATING: his Mind Flay ticks deal 171.2% on Mythic",
       "actor": "mythic",
       "metric": "script_periodic_damage_taken",
       "target": "kalendris2",
       "spell": 2100241,
-      "equals": 627
+      "min": 2052,
+      "max": 2058
     },
     {
       "action": "assert",
-      "label": "His Mind Blast deals 57.5% on Mythic",
+      "label": "His Mind Blast deals 144.0% on Mythic",
       "actor": "mythic",
       "metric": "script_spell_damage_taken",
       "target": "kalendris2",
       "spell": 2100200,
-      "equals": 575
+      "min": 1724,
+      "max": 1730
     }
   ]
 }

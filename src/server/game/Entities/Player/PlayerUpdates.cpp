@@ -36,6 +36,7 @@
 #include "Player.h"
 #include "ScriptMgr.h"
 #include "SkillDiscovery.h"
+#include "Spell.h"
 #include "SpellAuraEffects.h"
 #include "SpellMgr.h"
 #include "UpdateFieldFlags.h"
@@ -2466,9 +2467,6 @@ bool Player::CanExecutePendingSpellCastRequest(SpellInfo const* spellInfo)
     if (GetGlobalCooldownMgr().HasGlobalCooldown(spellInfo))
         return false;
 
-    if (GetSpellCooldownDelay(spellInfo->Id) > GetSpellQueueWindow())
-        return false;
-
     for (CurrentSpellTypes spellSlot : {CURRENT_MELEE_SPELL, CURRENT_GENERIC_SPELL})
         if (Spell* spell = GetCurrentSpell(spellSlot))
         {
@@ -2512,12 +2510,48 @@ bool Player::CanRequestSpellCast(SpellInfo const* spellInfo)
     return true;
 }
 
+void Player::CancelSpellCastRequest(PendingSpellCastRequest const& request)
+{
+    WorldSession* session = GetSession();
+    if (!session || session->PlayerLogout())
+        return;
+
+    uint32 const clientSpellId = request.clientSpellId ? request.clientSpellId : request.spellId;
+    if (SpellInfo const* spellInfo = sSpellMgr->GetSpellInfo(clientSpellId))
+        Spell::SendCastResult(this, spellInfo, request.castCount, SPELL_FAILED_DONT_REPORT);
+
+    // Send SMSG_CAST_FAILED before SMSG_INVENTORY_CHANGE_FAILURE so the client frees its
+    // PendingSpellCast quietly (without Spell_C_CancelSpellByCaster sending CMSG_CANCEL_CAST)
+    // and then unlocks the item slot.
+    if (request.isItem && request.itemGuid)
+    {
+        if (Item* item = GetItemByGuid(request.itemGuid))
+            SendEquipError(EQUIP_ERR_NONE, item, nullptr);
+    }
+}
+
+void Player::CancelSpellQueue()
+{
+    if (SpellQueue.empty())
+        return;
+
+    std::deque<PendingSpellCastRequest> pending;
+    pending.swap(SpellQueue);
+
+    for (PendingSpellCastRequest const& request : pending)
+        CancelSpellCastRequest(request);
+}
+
 void Player::ExecuteOrCancelSpellCastRequest(PendingSpellCastRequest* request, bool isCancel /* = false*/)
 {
     if (isCancel)
+    {
         request->cancelInProgress = true;
+        CancelSpellCastRequest(*request);
+        return;
+    }
 
-    if (WorldSession* session = GetSession())
+    if (WorldSession* session = GetSession(); session && !session->PlayerLogout())
     {
         if (request->isItem)
             session->HandleUseItemOpcode(request->requestPacket);
@@ -2535,21 +2569,15 @@ void Player::ProcessSpellQueue()
         if (!spellInfo)
         {
             LOG_ERROR("entities.player", "Player::ProcessSpellQueue: Invalid spell {}", request.spellId);
-            SpellQueue.clear();
+            CancelSpellQueue();
             break;
         }
         if (CanExecutePendingSpellCastRequest(spellInfo))
         {
-            ExecuteOrCancelSpellCastRequest(&request);
-
-            // ExecuteOrCancelSpellCastRequest() can lead to clearing the SpellQueue.
-            // Example scenario:
-            //   Handling a spell → Dealing damage to yourself (e.g., spell_pri_vampiric_touch) →
-            //   Killing yourself → Player::setDeathState() → SpellQueue.clear().
-            // Calling std::deque::pop_front() on an empty deque results in undefined behavior,
-            // so an additional check is added.
-            if (!SpellQueue.empty())
-                SpellQueue.pop_front();
+            // Pop before execution so re-entrant death/teleport/cancel only fails later queued entries.
+            PendingSpellCastRequest requestToExecute = std::move(SpellQueue.front());
+            SpellQueue.pop_front();
+            ExecuteOrCancelSpellCastRequest(&requestToExecute);
         }
         else // If the first spell can't execute, stop processing
             break;

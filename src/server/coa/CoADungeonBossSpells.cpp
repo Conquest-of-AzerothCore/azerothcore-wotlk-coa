@@ -37,6 +37,8 @@ namespace
     constexpr float TorrentDummySpeed = 7.0f;
     constexpr uint32 TorrentLaps = 3;
     constexpr uint32 SpellKrastinovGhoulishPotion = 92624;
+    constexpr uint32 SpellNoxxionToxicVolley = 2100914;
+    constexpr uint32 NoxxionToxicVolleyStacks = 3;
 
     class spell_coa_torrent_spin : public AuraScript
     {
@@ -495,6 +497,8 @@ public:
             Load();
         if (info->Id == SpellKrastinovGhoulishPotion)
             info->Effects[EFFECT_1].DieSides = 0;
+        if (info->Id == SpellNoxxionToxicVolley)
+            info->StackAmount = NoxxionToxicVolleyStacks;
         if (auto const radius = _radius.find(info->Id); radius != _radius.end())
             if (SpellRadiusEntry const* entry = sSpellRadiusStore.LookupEntry(radius->second))
                 for (SpellEffectInfo& effect : info->Effects)

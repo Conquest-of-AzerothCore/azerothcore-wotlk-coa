@@ -19,13 +19,13 @@
 #define DBUpdater_h__
 
 #include "DatabaseEnv.h"
+#include "DatabaseUpdatePool.h"
 #include "Define.h"
 #include "QueryResult.h"
 #include <filesystem>
 #include <string>
-
-template <class T>
-class DatabaseWorkerPool;
+#include <string_view>
+#include <vector>
 
 namespace boost
 {
@@ -71,6 +71,16 @@ private:
     static uint32& failed_updates();
 };
 
+// Runtime metadata the updater needs about one database, core or module owned.
+struct DBUpdaterInfo
+{
+    std::string displayName;        // name used in log output
+    std::string sourceDirectory;    // root directory holding the sql tree
+    std::string baseFilesDirectory; // base *.sql files, trailing separator optional
+    std::string dbModuleName;       // update-fetcher module name, must be lowercase
+    std::string baselineManifest;   // CoA world baseline manifest; empty = populate from base files
+};
+
 template <class T>
 class AC_DATABASE_API DBUpdater
 {
@@ -93,12 +103,18 @@ public:
     static std::string GetDBModuleName();
 
 private:
-    static QueryResult Retrieve(DatabaseWorkerPool<T>& pool, std::string const& query);
-    static void Apply(DatabaseWorkerPool<T>& pool, std::string const& query);
-    static bool PopulateFromBaseline(DatabaseWorkerPool<T>& pool, Path const& manifest);
-    static void ApplyFile(DatabaseWorkerPool<T>& pool, Path const& path);
-    static void ApplyFile(DatabaseWorkerPool<T>& pool, std::string const& host, std::string const& user,
-                          std::string const& password, std::string const& port_or_socket, std::string const& database, std::string const& ssl, Path const& path);
+    static DBUpdaterInfo GetUpdaterInfo();
+};
+
+// Non-template updater entry points for module-owned pools (see ModuleDatabasePool).
+// Mirrors the DBUpdater<T> flow: Create the schema when missing, Populate an empty
+// database from the base files, then apply pending updates through the UpdateFetcher.
+class AC_DATABASE_API ModuleDBUpdater
+{
+public:
+    static bool Create(DatabaseUpdatePool& pool);
+    static bool Update(DatabaseUpdatePool& pool, DBUpdaterInfo const& info, std::string_view modulesList = {});
+    static bool Populate(DatabaseUpdatePool& pool, DBUpdaterInfo const& info);
 };
 
 #endif // DBUpdater_h__
