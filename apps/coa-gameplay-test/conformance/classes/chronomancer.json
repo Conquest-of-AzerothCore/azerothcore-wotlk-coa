@@ -10355,6 +10355,156 @@
     },
     {
       "spell": 570067,
+      "name": "Incarnation of Chaos: a Chromatic Shard recast after it is not refused by the cooldown (67 without)",
+      "kind": "metric_delta",
+      "variant": "ic_reset_cast",
+      "label_suffix": "ic_reset_cast",
+      "quote": "Transform into an Incarnate of Chaos, instantly resetting the cooldown of Chromatic Shard,",
+      "trigger_spell": 567544,
+      "learn": [
+        801292
+      ],
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1376,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 567544
+      },
+      "before_expected": 67,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 570067,
+          "target": "caster",
+          "delay_ms": 3800
+        },
+        {
+          "spell": 567544,
+          "target": "dummy",
+          "delay_ms": 3800,
+          "in_before": true,
+          "reset_cooldown": false
+        }
+      ],
+      "observe_source": "Spell.dbc 567544 Chromatic Shard CastingTimeIndex 22 (3500 ms), Category 888 CategoryRecoveryTime 30000, StartRecoveryTime 1500; 570067 instant, StartRecoveryTime 0, RecoveryTime 180000. Both phases cast the Shard at the dummy and, 3800 ms after each earlier cast (past the 3500 ms cast and the global cooldown), recast it with its cooldown left running (after_trigger_casts reset_cooldown false, ADR 1161). The treatment phase casts Incarnation of Chaos (a real cast, its own cooldown reset) between the two Shards. cast_failure of 567544 reads the recast: SPELL_FAILED_NOT_READY 67 without Incarnation (the 30 s category cooldown runs), 0 with it (the cooldown was reset). Power 1376 (base mana) covers Shard, Incarnation and Shard (23% + 18% + 23% of base mana)."
+    },
+    {
+      "spell": 570067,
+      "name": "Incarnation of Chaos: the next Chromatic Shard starts no cooldown (a recast is not refused; 67 without)",
+      "kind": "metric_delta",
+      "variant": "ic_free_cast",
+      "label_suffix": "ic_free_cast",
+      "quote": "and causing your next cast to not incur a cooldown.",
+      "trigger_spell": 567544,
+      "learn": [
+        801292
+      ],
+      "setup_casts": [
+        570067
+      ],
+      "setup_only_after": true,
+      "setup_target": "caster",
+      "setup_wait_ms": 300,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1376,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 567544
+      },
+      "before_expected": 67,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 567544,
+          "target": "dummy",
+          "delay_ms": 3800,
+          "in_before": true,
+          "reset_cooldown": false
+        }
+      ],
+      "observe_source": "Spell.dbc 567544 (CastingTimeIndex 22 = 3500 ms, CategoryRecoveryTime 30000) and 570067 (instant, no global cooldown). The treatment phase casts Incarnation of Chaos first (setup cast, treatment only); both phases then cast the Shard at the dummy and recast it 3800 ms later with its cooldown left running (ADR 1161). cast_failure of 567544 reads the recast: SPELL_FAILED_NOT_READY 67 without Incarnation, 0 with it (the first Shard after Incarnation started no cooldown)."
+    },
+    {
+      "spell": 570067,
+      "name": "Incarnation of Chaos: only the next Chromatic Shard is free (the Shard after it starts the cooldown)",
+      "kind": "metric_delta",
+      "variant": "ic_once_cast",
+      "label_suffix": "ic_once_cast",
+      "quote": "and causing your next cast to not incur a cooldown.",
+      "trigger_spell": 567544,
+      "learn": [
+        801292
+      ],
+      "setup_casts": [
+        570067
+      ],
+      "setup_only_after": true,
+      "setup_target": "caster",
+      "setup_wait_ms": 300,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1376,
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 567544
+      },
+      "before_expected": 67,
+      "expected": 67,
+      "tolerance": 0,
+      "wait_ms": 500,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "after_trigger_casts": [
+        {
+          "spell": 567544,
+          "target": "dummy",
+          "delay_ms": 3800,
+          "in_before": true,
+          "reset_cooldown": false
+        },
+        {
+          "spell": 567544,
+          "target": "dummy",
+          "delay_ms": 3800,
+          "in_before": true,
+          "reset_cooldown": false
+        }
+      ],
+      "observe_source": "As ic_free_cast with a second recast 3800 ms after the first (both with the cooldown left running). Without Incarnation both recasts are refused (the last read 67). With it the first Shard is free, the first recast is cast and starts the 30000 ms category cooldown, and the second recast is refused with SPELL_FAILED_NOT_READY 67; a lasting free state would read 0. Power 1376 covers Incarnation and three Shards (18% + 3 x 23% of base mana 1376)."
+    },
+    {
+      "spell": 570067,
       "name": "Incarnation of Chaos: Chromatic Shard casts while moving (51 refused without)",
       "kind": "metric_delta",
       "variant": "ic_moving",
