@@ -711,6 +711,17 @@ public:
     }
 };
 
+SpellInfo const* ActiveTimeLoop(Player const* player, Spell const* checked)
+{
+    if (AuraEffect const* loop = player->GetAuraEffect(SPELL_TIME_LOOP, EFFECT_2))
+        return loop->GetSpellInfo();
+    Spell const* channel = player->GetCurrentSpell(CURRENT_CHANNELED_SPELL);
+    if (channel && channel != checked && channel->GetSpellInfo()->Id == SPELL_TIME_LOOP &&
+        channel->getState() != SPELL_STATE_FINISHED)
+        return channel->GetSpellInfo();
+    return nullptr;
+}
+
 class chronomancer_time_loop_lock : public AllSpellScript
 {
 public:
@@ -722,12 +733,13 @@ public:
         if (result != SPELL_CAST_OK)
             return;
         Player* player = spell->GetCaster()->ToPlayer();
-        AuraEffect const* loop = player ? player->GetAuraEffect(SPELL_TIME_LOOP, EFFECT_2) : nullptr;
+        SpellInfo const* loop = player ? ActiveTimeLoop(player, spell) : nullptr;
         if (!loop)
             return;
         SpellInfo const* info = spell->GetSpellInfo();
         if (info->HasAttribute(SPELL_ATTR0_PASSIVE) || spell->HasTriggeredCastFlag(TRIGGERED_IGNORE_CASTER_AURASTATE) ||
-            spell->IsNextMeleeSwingSpell() || loop->IsAffectedOnSpell(info))
+            spell->IsNextMeleeSwingSpell() ||
+            info->IsAffected(loop->SpellFamilyName, loop->Effects[EFFECT_2].SpellClassMask))
             return;
         result = SPELL_FAILED_SPELL_IN_PROGRESS;
     }

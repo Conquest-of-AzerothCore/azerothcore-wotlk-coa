@@ -94,3 +94,25 @@ Client check on the real path (lab client on a slot running this change, level 6
 then Unmake until Pure Chaos procs, twice): the client shows the Time Loop channel bar, every action button stays in
 full colour, and a hand Chromatic Shard pressed 0.5 to 0.6 s into the channel starts and succeeds 3.4 s later while
 the loop's shards keep landing at 1, 2 and 3 s after the channel start. Neither run logged a channel interruption.
+
+## Amendment: the lock starts with the channel (lane D3F, 2026-12-09)
+
+A review of the amendment above (D3, counter-check CC-D3 finding A-I2) found a window of one world update. Time Loop
+is channelled with a duration, so `Spell::prepare` makes it the current channeled spell and leaves its `cast()` to the
+spell event of the next update (`Spell.cpp:3780`, `:3606`). Its auras, Effect[2] included, are applied only by that
+`cast()`. With `SPELL_ATTR5_ALLOW_ACTION_DURING_CHANNEL`, the starting channel no longer interrupts a generic cast
+(`Unit.cpp:4983-4988`), and `chronomancer_time_loop_channel` interrupts it only at Time Loop's `ALLSPELLHOOK_ON_CAST`.
+A generic cast whose cast bar ends in that update, or an instant spell the client sends before it, reached
+`chronomancer_time_loop_lock` while no 807571 Effect[2] aura effect existed, and was let through.
+
+Decision: the lock treats Time Loop as active when the player has the 807571 Effect[2] aura effect, as before, or when
+807571 is the player's current channeled spell (not yet finished, and not the spell being checked, so Time Loop's own
+`CheckCast` in its `cast()` is not refused). In both cases the exemptions are unchanged, and the mask test uses the
+Effect[2] class mask of the 807571 SpellInfo (`SpellInfo::IsAffected`, what `AuraEffect::IsAffectedOnSpell` does for
+the dummy aura). `Unit.cpp` and `Spell.cpp` are untouched.
+
+Consequences: a non-Chromatic-Shard cast is refused with 105 from the moment the channel starts, not from the first
+aura update. No scenario can place a cast end inside that single update, so the window itself has no entry; the
+change is proved by the entries it must not break: prove `d3f-loop` (`--behaviour 807569 --behaviour 583248`) ok in
+both runs for the twelve 807569 entries (`loop_shard_allowed` 0, `loop_blocks_unmake` 105, `loop_holds_hand_shard`
+1, `loop_hand_shard_lands` 2 included) and the three 583248 entries (`aeon_loop_restrike` 8).
