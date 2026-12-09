@@ -4,7 +4,7 @@
   "contract": [
     "#15064/#15070: a player revived at Zul'Gurub's Last Checkpoint after a wipe at Jin'do fell through the map. The",
     "checkpoint (zg_coa_checkpoints.cpp, docs/coa/zul-gurub.md) stood at Z 77.48, 0.68 yards under the floor of the",
-    "map 309 vmaps and maps, so the client sometimes dropped the player through it. Each of the eight checkpoints is",
+    "map 309 vmaps and maps, so the client sometimes dropped the player through it. Each of the nine checkpoints is",
     "checked against the floor under it (point_ground_gap): every one stands within 0.05 yards below and 0.1 yards",
     "above it. The other seven measured between -0.005 and +0.022 yards before the fix and are unchanged; Jin'do's",
     "now stands at Z 78.17, his floor. raid-checkpoint-activates-on-pull revives a player there."
@@ -74,6 +74,18 @@
       "x": -11938.061,
       "y": -1841.0674,
       "z": 56.711193,
+      "min": -0.05,
+      "max": 0.1
+    },
+    {
+      "action": "assert",
+      "label": "Venoxis's checkpoint stands on its floor",
+      "actor": "hero",
+      "metric": "point_ground_gap",
+      "map": 309,
+      "x": -11989.372,
+      "y": -1643.4437,
+      "z": 34.173439,
       "min": -0.05,
       "max": 0.1
     },
