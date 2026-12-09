@@ -56,9 +56,12 @@ Roll::~Roll()
 {
 }
 
-void Roll::setLoot(Loot* pLoot)
+void Roll::setLoot(Loot* loot, WorldObject const& source)
 {
-    link(pLoot, this);
+    sourceGuid = source.GetGUID();
+    sourceMapId = source.GetMapId();
+    sourceInstanceId = source.GetInstanceId();
+    link(loot, this);
 }
 
 Loot* Roll::getLoot()
@@ -961,33 +964,35 @@ void Group::SendPendingRollsToPlayer(Player* player, Map* map)
         if (itr->second != NOT_EMITED_YET)
             continue;
 
-        Loot* loot = roll->getLoot();
-        if (!loot)
+        if (!roll->getLoot())
             continue;
+
+        Map* sourceMap = map->GetId() == roll->sourceMapId && map->GetInstanceId() == roll->sourceInstanceId
+            ? map : sMapMgr->FindMap(roll->sourceMapId, roll->sourceInstanceId);
 
         // Get remaining time from the loot source object
         uint32 remainingTime = 60000;
         WorldObject* lootedObject = nullptr;
-        if (GameObject* go = loot->sourceGameObject)
+        if (sourceMap && roll->sourceGuid.IsGameObject())
         {
-            remainingTime = go->m_groupLootTimer;
-            lootedObject = go;
+            if (GameObject* go = sourceMap->GetGameObject(roll->sourceGuid))
+            {
+                remainingTime = go->m_groupLootTimer;
+                lootedObject = go;
+            }
         }
-        else if (!loot->sourceWorldObjectGUID.IsEmpty())
+        else if (sourceMap && roll->sourceGuid.IsCreatureOrVehicle())
         {
-            if (Creature* creature = map->GetCreature(loot->sourceWorldObjectGUID))
+            if (Creature* creature = sourceMap->GetCreature(roll->sourceGuid))
             {
                 remainingTime = creature->m_groupLootTimer;
                 lootedObject = creature;
             }
         }
 
-        bool canNeed = true;
         ItemTemplate const* proto = sObjectMgr->GetItemTemplate(roll->itemid);
-        if (proto && lootedObject)
-            canNeed = (player->CanRollForItemInLFG(proto, lootedObject) == EQUIP_ERR_OK);
-
-        SendLootStartRollToPlayer(remainingTime, map->GetId(), player, canNeed, *roll);
+        bool const canNeed = proto && lootedObject && player->CanRollForItemInLFG(proto, lootedObject) == EQUIP_ERR_OK;
+        SendLootStartRollToPlayer(remainingTime, roll->sourceMapId, player, canNeed, *roll);
     }
 }
 
@@ -1174,7 +1179,7 @@ void Group::GroupLoot(Loot* loot, WorldObject* pLootedObject)
 
             if (r->totalPlayersRolling > 0)
             {
-                r->setLoot(loot);
+                r->setLoot(loot, *pLootedObject);
                 r->itemSlot = itemSlot;
                 if (item->DisenchantID && m_maxEnchantingLevel >= item->RequiredDisenchantSkill)
                     r->rollVoteMask |= ROLL_FLAG_TYPE_DISENCHANT;
@@ -1269,7 +1274,7 @@ void Group::GroupLoot(Loot* loot, WorldObject* pLootedObject)
 
         if (r->totalPlayersRolling > 0)
         {
-            r->setLoot(loot);
+            r->setLoot(loot, *pLootedObject);
             r->itemSlot = itemSlot;
 
             loot->quest_items[itemSlot - loot->items.size()].is_blocked = true;
@@ -1343,7 +1348,7 @@ void Group::NeedBeforeGreed(Loot* loot, WorldObject* lootedObject)
 
             if (r->totalPlayersRolling > 0)
             {
-                r->setLoot(loot);
+                r->setLoot(loot, *lootedObject);
                 r->itemSlot = itemSlot;
                 if (item->DisenchantID && m_maxEnchantingLevel >= item->RequiredDisenchantSkill)
                     r->rollVoteMask |= ROLL_FLAG_TYPE_DISENCHANT;
@@ -1423,7 +1428,7 @@ void Group::NeedBeforeGreed(Loot* loot, WorldObject* lootedObject)
 
         if (r->totalPlayersRolling > 0)
         {
-            r->setLoot(loot);
+            r->setLoot(loot, *lootedObject);
             r->itemSlot = itemSlot;
 
             loot->quest_items[itemSlot - loot->items.size()].is_blocked = true;

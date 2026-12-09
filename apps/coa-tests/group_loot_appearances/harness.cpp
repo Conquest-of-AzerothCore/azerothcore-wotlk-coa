@@ -42,6 +42,7 @@ constexpr uint32 ITEM_QUALITY_EPIC = 4;
 constexpr uint32 ITEM_QUALITY_LEGENDARY = 5;
 constexpr uint32 ITEM_FLAG2_CAN_ONLY_ROLL_GREED = 1;
 constexpr uint8 ROLL_FLAG_TYPE_NEED = 2;
+constexpr uint8 ROLL_FLAG_TYPE_GREED = 4;
 constexpr uint8 ROLL_FLAG_TYPE_DISENCHANT = 8;
 constexpr uint8 ROLL_PASS = 0;
 constexpr uint8 EQUIP_ERR_OK = 0;
@@ -55,6 +56,8 @@ struct ObjectGuid
     uint32 Counter = 0;
     uint32 GetCounter() const { return Counter; }
     bool IsEmpty() const { return !Counter; }
+    bool IsGameObject() const { return Counter == 501; }
+    bool IsCreatureOrVehicle() const { return Counter == 500; }
     auto operator<=>(ObjectGuid const&) const = default;
 
     template<auto>
@@ -172,10 +175,13 @@ struct WorldObject
 {
     std::set<ObjectGuid> AllowedLooters;
     uint32 MapId = 1;
+    uint32 InstanceId = 1;
     virtual ~WorldObject() = default;
     virtual Creature* ToCreature() { return nullptr; }
     virtual GameObject* ToGameObject() { return nullptr; }
     uint32 GetMapId() const { return MapId; }
+    uint32 GetInstanceId() const { return InstanceId; }
+    virtual ObjectGuid GetGUID() const = 0;
     auto const& GetAllowedLooters() const { return AllowedLooters; }
     bool HasAllowedLooter(ObjectGuid guid) const { return AllowedLooters.contains(guid); }
 };
@@ -184,6 +190,7 @@ struct Creature : WorldObject
 {
     uint32 m_groupLootTimer = 0;
     uint32 lootingGroupLowGUID = 0;
+    ObjectGuid GetGUID() const override { return {500}; }
     Creature* ToCreature() override { return this; }
 };
 
@@ -191,15 +198,36 @@ struct GameObject : WorldObject
 {
     uint32 m_groupLootTimer = 0;
     uint32 lootingGroupLowGUID = 0;
+    ObjectGuid GetGUID() const override { return {501}; }
     GameObject* ToGameObject() override { return this; }
 };
 
 struct Map
 {
     Creature* Source;
-    uint32 GetId() const { return 1; }
-    Creature* GetCreature(ObjectGuid) const { return Source; }
+    GameObject* Container = nullptr;
+    uint32 Id = 1;
+    uint32 InstanceId = 1;
+    uint32 GetId() const { return Id; }
+    uint32 GetInstanceId() const { return InstanceId; }
+    Creature* GetCreature(ObjectGuid guid) const { return Source && Source->GetGUID() == guid ? Source : nullptr; }
+    GameObject* GetGameObject(ObjectGuid guid) const
+    {
+        return Container && Container->GetGUID() == guid ? Container : nullptr;
+    }
 };
+
+struct MapMgr
+{
+    Map* SourceMap = nullptr;
+    Map* FindMap(uint32 id, uint32 instance) const
+    {
+        return SourceMap && SourceMap->GetId() == id && SourceMap->GetInstanceId() == instance ? SourceMap : nullptr;
+    }
+};
+
+MapMgr mapMgr;
+MapMgr* sMapMgr = &mapMgr;
 
 struct Loot
 {
@@ -218,7 +246,10 @@ struct Roll
     uint32 itemRandomSuffix = 0;
     uint32 itemRandomPropId = 0;
     uint32 itemCount = 1;
-    uint8 rollVoteMask = ROLL_FLAG_TYPE_NEED;
+    uint8 rollVoteMask = ROLL_FLAG_TYPE_NEED | ROLL_FLAG_TYPE_GREED;
+    ObjectGuid sourceGuid;
+    uint32 sourceMapId = 0;
+    uint32 sourceInstanceId = 0;
     uint32 totalPlayersRolling = 0;
     uint32 totalPass = 0;
     PlayerVote playerVote;
@@ -227,8 +258,12 @@ struct Roll
 
     Roll(ObjectGuid guid, LootItem const& item) : itemGUID(guid), itemid(item.itemid) { }
     void setLoot(Loot* loot) { Source = loot; }
+    void setLoot(Loot*, WorldObject const&);
+    void link(Loot* loot, Roll*) { Source = loot; }
     Loot* getLoot() const { return Source; }
 };
+
+// ACTUAL_SET_LOOT
 
 namespace LocalLevelScaling
 {
@@ -736,12 +771,17 @@ void ScaledAppearances(RollObserver& observer)
     }
 }
 
-uint32 StartRollMask(Player const& player)
+WorldPacket const& StartRollPacket(Player const& player)
 {
     auto const start = std::find_if(player.Session.Packets.rbegin(), player.Session.Packets.rend(),
         [](WorldPacket const& packet) { return packet.Opcode == SMSG_LOOT_START_ROLL; });
     Require(start != player.Session.Packets.rend(), "expected a roll start for player " + std::to_string(player.Id));
-    return start->Values.back();
+    return *start;
+}
+
+uint32 StartRollMask(Player const& player)
+{
+    return StartRollPacket(player).Values.back();
 }
 
 void NeedFollowsUsability(RollObserver& observer, bool needBeforeGreed, bool quest, bool gameObject)
@@ -767,12 +807,25 @@ void NeedFollowsUsability(RollObserver& observer, bool needBeforeGreed, bool que
     Require(StartRollMask(user) & ROLL_FLAG_TYPE_NEED, "a member who can use the item keeps Need");
     Require(!(StartRollMask(outsider) & ROLL_FLAG_TYPE_NEED), "a member who cannot use the item loses Need");
     outsider.Session.Packets.clear();
-    Map map{&creature};
-    group.SendPendingRollsToPlayer(&outsider, &map);
-    Require(!(StartRollMask(outsider) & ROLL_FLAG_TYPE_NEED), "a replayed roll keeps Need hidden");
+    Map origin{&creature, &container};
+    Map otherInstance{nullptr, nullptr, origin.Id, origin.InstanceId + 1};
+    Map otherMap{nullptr, nullptr, origin.Id + 1};
+    (gameObject ? container.m_groupLootTimer : creature.m_groupLootTimer) = 42000;
+    mapMgr.SourceMap = &origin;
+
+    group.SendPendingRollsToPlayer(&outsider, &otherMap);
+    Require(StartRollMask(outsider) == ROLL_FLAG_TYPE_GREED, "a cross-map replay offers Greed without Need");
+    Require(StartRollPacket(outsider).Values.at(1) == origin.Id, "replay uses the loot source map id");
+    Require(StartRollPacket(outsider).Values.at(7) == 42000, "replay uses the loot source timer");
+
     user.Session.Packets.clear();
-    group.SendPendingRollsToPlayer(&user, &map);
-    Require(StartRollMask(user) & ROLL_FLAG_TYPE_NEED, "a replayed roll keeps Need for a member who can use it");
+    group.SendPendingRollsToPlayer(&user, &otherInstance);
+    Require(StartRollMask(user) & ROLL_FLAG_TYPE_NEED, "replay resolves the source instance and preserves usable Need");
+
+    mapMgr.SourceMap = nullptr;
+    user.Session.Packets.clear();
+    group.SendPendingRollsToPlayer(&user, &otherInstance);
+    Require(StartRollMask(user) == ROLL_FLAG_TYPE_GREED, "an unresolved source does not grant Need or remove Greed");
 }
 
 void NeedFollowsUsability(RollObserver& observer)

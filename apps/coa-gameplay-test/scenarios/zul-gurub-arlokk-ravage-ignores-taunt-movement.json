@@ -190,6 +190,26 @@
       "radius": 30
     },
     {
+      "action": "assert",
+      "label": "CONTROL: Ravage is still channeling before the taunt",
+      "actor": "arlokk",
+      "metric": "cast_remaining_ms",
+      "spell": 2118330,
+      "min": 1
+    },
+    {
+      "action": "snapshot",
+      "actor": "arlokk",
+      "metric": "position_x",
+      "save_as": "ravage_x"
+    },
+    {
+      "action": "snapshot",
+      "actor": "arlokk",
+      "metric": "position_y",
+      "save_as": "ravage_y"
+    },
+    {
       "action": "cast_no_target",
       "label": "and taunts her during the Ravage channel",
       "actor": "taunter",
@@ -243,6 +263,50 @@
       "spell": 2118331,
       "target": "taunter",
       "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Wait until just before Ravage ends",
+      "actor": "arlokk",
+      "metric": "cast_remaining_ms",
+      "spell": 2118330,
+      "min": 1,
+      "max": 100,
+      "within_ms": 15000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Arlokk holds her X position until the end of Ravage",
+      "actor": "arlokk",
+      "metric": "position_x",
+      "relative_to": "ravage_x",
+      "min": -0.1,
+      "max": 0.1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Arlokk holds her Y position until the end of Ravage",
+      "actor": "arlokk",
+      "metric": "position_y",
+      "relative_to": "ravage_y",
+      "min": -0.1,
+      "max": 0.1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Arlokk is still stationary as Ravage ends",
+      "actor": "arlokk",
+      "metric": "moving",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Ravage has finished before checking the chase",
+      "actor": "arlokk",
+      "metric": "cast_remaining_ms",
+      "spell": 2118330,
+      "equals": 0,
+      "within_ms": 1000
     },
     {
       "action": "assert",

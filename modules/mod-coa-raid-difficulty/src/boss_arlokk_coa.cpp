@@ -330,6 +330,17 @@ namespace
             return channel && channel->GetSpellInfo()->Id == SPELL_RAVAGE;
         }
 
+        void OnSpellStart(SpellInfo const* spell) override
+        {
+            if (spell->Id != SPELL_RAVAGE)
+                return;
+
+            me->GetMotionMaster()->Clear(false);
+            me->GetMotionMaster()->MoveIdle();
+            me->StopMoving();
+            _chaseAfterRavage = true;
+        }
+
         // Ravage allows movement while channelling; a taunt must not pull her off her Ravage target until it ends.
         void AttackStart(Unit* who) override
         {
@@ -339,8 +350,8 @@ namespace
                 return;
             }
 
-            if (who && me->Attack(who, true))
-                _chaseAfterRavage = true;
+            if (who)
+                me->Attack(who, true);
         }
 
         void SpellHitTarget(Unit* target, SpellInfo const* spell) override

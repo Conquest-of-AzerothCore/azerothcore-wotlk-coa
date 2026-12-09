@@ -152,7 +152,7 @@ class Roll : public LootValidatorRef
 public:
     Roll(ObjectGuid _guid, LootItem const& li);
     ~Roll();
-    void setLoot(Loot* pLoot);
+    void setLoot(Loot* loot, WorldObject const& source);
     Loot* getLoot();
     void targetObjectBuildLink();
 
@@ -169,6 +169,9 @@ public:
     uint8 totalPass;
     uint8 itemSlot;
     uint8 rollVoteMask;
+    ObjectGuid sourceGuid;
+    uint32 sourceMapId = 0;
+    uint32 sourceInstanceId = 0;
     // The item level each roller's frame previewed, filled while the roll is announced (the senders take it as const)
     mutable std::map<ObjectGuid, uint32> previewLevels;
 };
