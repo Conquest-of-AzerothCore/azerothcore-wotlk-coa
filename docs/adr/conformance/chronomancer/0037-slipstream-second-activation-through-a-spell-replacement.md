@@ -55,6 +55,15 @@ In `AscensionChronomancerMovement.cpp`:
 
 Slipstream's cooldown still starts on the first cast, as the DBC gives it.
 
+No live event exists for these four choices (0 in 279 logs); each has its basis in the DBC:
+
+- The banish continues after the placement: nothing in the chain removes `707555` (`712436` Effect[2] removes the
+  marker `707565`).
+- One placement per banish: `707566` RecoveryTime 10000 against a 5000 ms banish.
+- The window ends with the banish: `707567` has the same DurationIndex 28, and the text says "before the duration
+  expires".
+- The cooldown starts at the first cast: `707555` RecoveryTime 120000 with Attributes 0 (no cooldown-on-event bit).
+
 ## Consequences
 
 - The second press reaches the server as `707566` with a ground point (or as `707555`, redirected), inside the

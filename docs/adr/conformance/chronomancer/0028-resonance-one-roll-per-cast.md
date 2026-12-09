@@ -34,8 +34,9 @@ Discovery (class ADR 0027, M-2-1).
 
 - `ApplyAscensionChronomancerTalentContracts` turns `706079` effect 0 into `SPELL_AURA_DUMMY` with no trigger spell.
 - `chronomancer_talent_casts::OnSpellCast` rolls once for a non-triggered Artificer's Wand cast (family 28 word 2
-  `0x400`) and once for each Crystal Cannon launch `704481` (triggered only, by Wand Mastery `806216` and `806204`),
-  when the caster has `706079`: the chance is `706079`'s ProcChance with the caster's `SPELLMOD_CHANCE_OF_SUCCESS`
+  `0x400`) and once for each Crystal Cannon launch `704481` (in game it is launched by Wand Mastery `806216` and
+  Crystal Cannon `806204`; the hook does not test the triggered flag, and the scenario
+  `resonance-crystal-cannon-proc-10371` casts it directly), when the caster has `706079`: the chance is `706079`'s ProcChance with the caster's `SPELLMOD_CHANCE_OF_SUCCESS`
   modifiers, as `Aura::CalcProcChance` applies them; a success casts `570084` on the caster.
 
 ## Consequences
