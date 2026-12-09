@@ -250,8 +250,8 @@ Unit* SlipstreamTarget(Player* player)
     if (!window)
         return nullptr;
     Unit* target = ObjectAccessor::GetUnit(*player, ObjectGuid(window->GetScriptValue(Slipstream)));
-    return target && target != player && target->IsAlive() && target->IsInWorld() && player->InSamePhase(target) &&
-        target->HasAura(Slipstream, player->GetGUID()) ? target : nullptr;
+    return target && target != player && CanRecordPosition(target) && !target->IsImmuneToForcedMovement() &&
+        player->InSamePhase(target) && target->HasAura(Slipstream, player->GetGUID()) ? target : nullptr;
 }
 
 class chronomancer_slipstream_window : public UnitScript
