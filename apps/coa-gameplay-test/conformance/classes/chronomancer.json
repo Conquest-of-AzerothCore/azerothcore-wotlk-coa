@@ -12533,6 +12533,44 @@
       "observe_source": "806165 carries SPELL_ATTR1_IMMUNITY_PURGES_EFFECT (AttributesEx 32768) and the mechanic immunity of Effect[0..2]: an existing Silence 15487 set on the caster by the dummy in both phases reads present before the cast and removed after a real cast of Temporal Focus (the spell has no silence prevention and SPELL_ATTR5_ALLOW_WHILE_STUNNED, so it is castable under the aura)."
     },
     {
+      "spell": 806165,
+      "name": "Temporal Focus: a Counterspell landing mid-cast does not interrupt the cast (interrupted without)",
+      "kind": "metric_delta",
+      "variant": "focus_interrupt_blocked",
+      "label_suffix": "focus_interrupt_blocked",
+      "quote": "You lock yourself into a perfect moment, removing and becoming immune to banish, silence, and interrupt effects for $d.",
+      "trigger_spell": 567544,
+      "learn": [
+        801292
+      ],
+      "setup_casts": [
+        806165
+      ],
+      "setup_only_after": true,
+      "setup_target": "caster",
+      "setup_wait_ms": 300,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1376,
+      "dummy_casts_at_caster": {
+        "spell": 2139,
+        "casts": 1,
+        "gap_ms": 1000,
+        "lead_ms": 1000,
+        "hit": true
+      },
+      "metric": "cast_failure",
+      "fields": {
+        "spell": 567544
+      },
+      "before_expected": 40,
+      "expected": 0,
+      "tolerance": 0,
+      "wait_ms": 300,
+      "expire_ms": 8500,
+      "observe_source": "806165 Effect[1] aura 77 SPELL_AURA_MECHANIC_IMMUNITY MiscValue 26 (MECHANIC_INTERRUPT), instant, no global cooldown, DurationIndex 1 = 10000 ms; Counterspell 2139 Mechanic 26, Effect[0] 68 (interrupt cast), lockout DurationIndex 31 = 8000 ms. Both phases cast Chromatic Shard 567544 (3500 ms cast, InterruptFlags 14 with SPELL_INTERRUPT_FLAG_INTERRUPT) at the dummy; 1000 ms into the cast the dummy casts Counterspell at the caster (dummy_casts_at_caster, hit forced). The treatment phase casts Temporal Focus first (setup cast, treatment only). Without it the Shard is interrupted: Spell::cancel sends SPELL_FAILED_INTERRUPTED 40 as its cast result (Spell.cpp:3836-3838), read by cast_failure; with it the Counterspell does not land and the Shard keeps casting (0). expire_ms 8500 lets the 8000 ms school lockout of the first phase end before the treatment casts."
+    },
+    {
       "name": "Infinite Keeper vortex strikes an enemy 3 yd from the caster (inside the 8 yd radius): 6 events",
       "variant": "keeper_radius_in",
       "label_suffix": "keeper_radius_in",
