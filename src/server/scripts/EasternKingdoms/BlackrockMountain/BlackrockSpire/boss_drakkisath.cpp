@@ -140,6 +140,14 @@ struct boss_drakkisath : public BossAI
                 events.RescheduleEvent(eventId, HeavyHitSpacing);
     }
 
+    bool WaitForSwing(uint32 eventId)
+    {
+        if (me->isAttackReady(BASE_ATTACK))
+            return false;
+        events.RescheduleEvent(eventId, Milliseconds(me->getAttackTimer(BASE_ATTACK)));
+        return true;
+    }
+
     void UpdateAI(uint32 diff) override
     {
         if (!UpdateVictim())
@@ -169,7 +177,10 @@ struct boss_drakkisath : public BossAI
                     SpaceHeavyHits(EVENT_FLAMESTRIKE);
                     break;
                 case EVENT_CLEAVE:
+                    if (WaitForSwing(EVENT_CLEAVE))
+                        break;
                     DoCastVictim(SPELL_CLEAVE);
+                    me->resetAttackTimer(BASE_ATTACK);
                     events.ScheduleEvent(EVENT_CLEAVE, 8s);
                     SpaceHeavyHits(EVENT_CLEAVE);
                     break;
@@ -198,7 +209,10 @@ struct boss_drakkisath : public BossAI
                     events.ScheduleEvent(EVENT_HEATWAVE, 25s, 27s);
                     break;
                 case EVENT_FIERCE_BLOW:
+                    if (WaitForSwing(EVENT_FIERCE_BLOW))
+                        break;
                     DoCastVictim(SPELL_FIERCE_BLOW);
+                    me->resetAttackTimer(BASE_ATTACK);
                     events.ScheduleEvent(EVENT_FIERCE_BLOW, 9s, 10s);
                     SpaceHeavyHits(EVENT_FIERCE_BLOW);
                     break;
