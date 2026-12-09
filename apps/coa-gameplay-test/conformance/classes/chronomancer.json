@@ -36154,6 +36154,107 @@
       "void_on_cast_failure": true
     },
     {
+      "spell": 807569,
+      "name": "Pure Chaos: a hand Chromatic Shard cast during the proc's Time Loop channel leaves the loop running",
+      "kind": "metric_delta",
+      "variant": "loop_holds_hand_shard",
+      "label_suffix": "loop_holds_hand_shard",
+      "quote": "While Incarnation of Chaos is active, all damage dealt now has a $h% chance to lock yourself in a time loop for $807571d, making you unable to cast any spells other than Chromatic Shard.",
+      "trigger_spell": 574345,
+      "forced_roll": 807569,
+      "setup_casts": [
+        570067
+      ],
+      "setup_wait_ms": 1700,
+      "learn": [
+        570067,
+        801292,
+        567544
+      ],
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1376,
+      "metric": "aura",
+      "fields": {
+        "spell": 807571,
+        "caster": "caster"
+      },
+      "before_expected": 0,
+      "expected": 1,
+      "tolerance": 0,
+      "wait_ms": 1500,
+      "expire_ms": 7000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Real path: Incarnation of Chaos 570067 is the setup cast and Unmake 574345 the trigger (2000 ms cast, periodic Arcane damage every 250 ms for 1500 ms) in both phases; Pure Chaos 807569 is learned at the gate and its roll is forced (mutant +1000 %), so every Unmake tick procs Time Loop 807571 (Spell.dbc Effect[0] aura 23 at the enemy, Effect[1] aura 33 and Effect[2] at the caster, SPELL_ATTR1_IS_SELF_CHANNELED, DurationIndex 27 = 3000 ms): the caster channels it (Spell.cpp:3787 current channeled spell, Spell.cpp:4232-4252 channel start), each proc restarting the channel (same spell: Spell::cancel(bySelf) keeps the aura). The loop's own shards do not proc Pure Chaos (lane FX diagnostic: 7 Time Loop casts for 7 Unmake ticks, the last one at most 3500 ms after the Unmake cast). The caster knows Chromatic Shard 801292 and 567544: the loop fires the owned rank 567544 (spell_ascension_time_loop_shard) and the hand cast is rank 1 801292 (after_trigger_casts), cast at the dummy 4000 ms after the Unmake cast, inside the last loop (it ends about 6100 ms after the Unmake cast). Read 1500 ms after the hand cast: 807571 is still on the caster when the hand cast leaves the channel running (1); none in the control phase (no Pure Chaos, no loop). The control phase waits 7000 ms after its reading: Pure Chaos is learned there while that phase's Unmake still ticks, and the loops those ticks start must end before the treatment phase casts Incarnation of Chaos (a first draft with 4000 ms saw that cast refused by the Time Loop lock, 105). Before class ADR 0046 (amended by lane FX) the hand cast broke the channel (Unit.cpp:4952-4957, 807571 has no SPELL_ATTR5_ALLOW_ACTION_DURING_CHANNEL; Spell::cancel removes the aura, Spell.cpp:3849-3855) and the read was 0 (lane FX diagnostic: the loop's 567544 casts stopped at the hand cast).",
+      "after_trigger_casts": [
+        {
+          "spell": 801292,
+          "delay_ms": 4000,
+          "target": "dummy"
+        }
+      ],
+      "gate_spell": 807569
+    },
+    {
+      "spell": 807569,
+      "name": "Pure Chaos: a hand Chromatic Shard cast during the proc's Time Loop channel lands",
+      "kind": "metric_delta",
+      "variant": "loop_hand_shard_lands",
+      "label_suffix": "loop_hand_shard_lands",
+      "quote": "While Incarnation of Chaos is active, all damage dealt now has a $h% chance to lock yourself in a time loop for $807571d, making you unable to cast any spells other than Chromatic Shard.",
+      "trigger_spell": 574345,
+      "forced_roll": 807569,
+      "setup_casts": [
+        570067
+      ],
+      "setup_wait_ms": 1700,
+      "learn": [
+        570067,
+        801292,
+        567544
+      ],
+      "target": "dummy",
+      "measure_actor": "caster",
+      "cast_power": 1376,
+      "metric": "spell_damage_count",
+      "fields": {
+        "spell": 801292,
+        "target": "dummy"
+      },
+      "before_expected": 1,
+      "expected": 2,
+      "tolerance": 0,
+      "wait_ms": 4200,
+      "expire_ms": 4000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "void_on_cast_failure": true,
+      "observe_source": "Real path: Incarnation of Chaos 570067 is the setup cast and Unmake 574345 the trigger (2000 ms cast, periodic Arcane damage every 250 ms for 1500 ms) in both phases; Pure Chaos 807569 is learned at the gate and its roll is forced (mutant +1000 %), so every Unmake tick procs Time Loop 807571 (Spell.dbc Effect[0] aura 23 at the enemy, Effect[1] aura 33 and Effect[2] at the caster, SPELL_ATTR1_IS_SELF_CHANNELED, DurationIndex 27 = 3000 ms): the caster channels it (Spell.cpp:3787 current channeled spell, Spell.cpp:4232-4252 channel start), each proc restarting the channel (same spell: Spell::cancel(bySelf) keeps the aura). The loop's own shards do not proc Pure Chaos (lane FX diagnostic: 7 Time Loop casts for 7 Unmake ticks, the last one at most 3500 ms after the Unmake cast). The caster knows Chromatic Shard 801292 and 567544: the loop fires the owned rank 567544 (spell_ascension_time_loop_shard) and the hand cast is rank 1 801292 (after_trigger_casts), cast at the dummy 4000 ms after the Unmake cast, inside the last loop (it ends about 6100 ms after the Unmake cast). The hand shard 801292 is cast in both phases (in_before) and lands once in each (running total: 1 after the control phase, 2 after the treatment phase), read 4200 ms after its 3500 ms cast starts; the loop's own shards are the 567544 rank and are not counted.",
+      "after_trigger_casts": [
+        {
+          "spell": 801292,
+          "delay_ms": 4000,
+          "target": "dummy",
+          "in_before": true
+        }
+      ],
+      "gate_spell": 807569
+    },
+    {
       "spell": 504602,
       "name": "Warped Reality lasts 10 s (held 9500, gone 10500)",
       "kind": "metric_delta",

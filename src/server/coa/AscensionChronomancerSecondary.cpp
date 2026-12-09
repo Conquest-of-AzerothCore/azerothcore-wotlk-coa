@@ -695,6 +695,8 @@ public:
         if (info->Id == SPELL_TIME_LOOP && info->SpellFamilyName == ChronomancerSpellFamily &&
             info->Effects[EFFECT_2].IsAura(SPELL_AURA_ALLOW_ONLY_ABILITY))
             info->Effects[EFFECT_2].ApplyAuraName = SPELL_AURA_DUMMY;
+        if (info->Id == SPELL_TIME_LOOP && info->SpellFamilyName == ChronomancerSpellFamily && info->IsChanneled())
+            info->AttributesEx5 |= SPELL_ATTR5_ALLOW_ACTION_DURING_CHANNEL;
         if (IsChromaticShardRank(info->Id))
             info->InterruptFlags |= SPELL_INTERRUPT_FLAG_MOVEMENT;
         if (info->SpellFamilyName == ChronomancerSpellFamily && info->HasAttribute(SPELL_ATTR5_NO_PARTIAL_RESISTS))
@@ -728,6 +730,20 @@ public:
             spell->IsNextMeleeSwingSpell() || loop->IsAffectedOnSpell(info))
             return;
         result = SPELL_FAILED_SPELL_IN_PROGRESS;
+    }
+};
+
+class chronomancer_time_loop_channel : public AllSpellScript
+{
+public:
+    chronomancer_time_loop_channel() : AllSpellScript("chronomancer_time_loop_channel", {ALLSPELLHOOK_ON_CAST}) { }
+
+    void OnSpellCast(Spell*, Unit* caster, SpellInfo const* info, bool) override
+    {
+        Player* player = caster && info->Id == SPELL_TIME_LOOP ? caster->ToPlayer() : nullptr;
+        Spell const* generic = player ? player->GetCurrentSpell(CURRENT_GENERIC_SPELL) : nullptr;
+        if (generic && !IsChromaticShardRank(generic->GetSpellInfo()->Id))
+            player->InterruptSpell(CURRENT_GENERIC_SPELL, false);
     }
 };
 
@@ -928,6 +944,7 @@ void AddSC_AscensionChronomancerSecondary()
     new chronomancer_secondary_hits();
     new chronomancer_secondary_metadata();
     new chronomancer_time_loop_lock();
+    new chronomancer_time_loop_channel();
     new chronomancer_bronze_timeways();
     new chronomancer_converge_the_infinite();
     new chronomancer_hasted_periods();

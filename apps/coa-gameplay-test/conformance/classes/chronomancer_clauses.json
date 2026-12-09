@@ -5906,12 +5906,14 @@
       "807569 behaviour_metric_delta loop_rate",
       "807569 spell_duration 807571 #1",
       "807569 behaviour_metric_delta loop_shard_allowed",
-      "807569 behaviour_metric_delta loop_blocks_unmake"
+      "807569 behaviour_metric_delta loop_blocks_unmake",
+      "807569 behaviour_metric_delta loop_holds_hand_shard",
+      "807569 behaviour_metric_delta loop_hand_shard_lands"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "i20 pair (807569 behaviour labels ok x2)"
+    "source_prove": "i20 pair (807569 behaviour labels ok x2) + lane FX pair fx-loop (loop_holds_hand_shard, loop_hand_shard_lands ok x2)"
   },
   {
     "spell": 807569,

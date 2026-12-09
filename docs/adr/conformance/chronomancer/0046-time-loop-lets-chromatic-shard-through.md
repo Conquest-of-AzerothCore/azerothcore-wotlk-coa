@@ -3,7 +3,8 @@
 - Status: accepted
 - Date: 2026-12-09
 - Owner ruling: card Q-ch-20 = A (C-165); mentor decision M-5-2 (lane F44)
-- Claim: row 378, behaviour entries `807569 loop_shard_allowed` and `807569 loop_blocks_unmake`
+- Claim: row 378, behaviour entries `807569 loop_shard_allowed` and `807569 loop_blocks_unmake`; amended by lane FX
+  (`807569 loop_holds_hand_shard`, `807569 loop_hand_shard_lands`)
 
 ## Context
 
@@ -59,3 +60,32 @@ else with `SPELL_FAILED_SPELL_IN_PROGRESS`, the stock code. `Spell.cpp` and `Spe
 - Unverified: what the client shows without the player flag (action buttons greyed or not, the refusal error text)
   and whether the client blocks a hand cast on its own. A `coa-client-check` on the lab client is required before
   the PR.
+
+## Amendment: the hand shard keeps the real channel (lane FX, 2026-12-09)
+
+The entries above set 807571 with `set_aura`, without a channel. On the real path a Pure Chaos proc casts Time Loop
+as a triggered spell, and `SPELL_ATTR1_IS_SELF_CHANNELED` makes the caster channel it (`Spell::prepare` sets it as
+the current channeled spell). A lane FX diagnostic (Incarnation of Chaos, then Unmake with the roll forced, a hand
+Chromatic Shard 4000 ms later) showed the hand cast ending the loop: the channel timer and 807571 on the caster and
+the dummy went to 0 at the hand cast, and the loop's shards stopped (7 casts, against 10 without the hand cast). The
+hand shard itself landed.
+
+Root cause: `Unit::SetCurrentCastedSpell` (`Unit.cpp:4950-4957`) interrupts the current channel when a generic spell
+starts, unless the channel is `IsActionAllowedChannel` (`SPELL_ATTR5_ALLOW_ACTION_DURING_CHANNEL`) or
+`CanCastDuringChannel` names the spell; 807571 has neither, and `Spell::cancel` removes its auras
+(`Spell.cpp:3849-3855`). The same function makes a starting channel interrupt a generic cast in progress
+(`Unit.cpp:4983-4988`), so a proc during a hand Chromatic Shard cast broke that cast.
+
+Decision: the class contract (`chronomancer_secondary_metadata::OnLoadSpellCustomAttr`) adds
+`SPELL_ATTR5_ALLOW_ACTION_DURING_CHANNEL` to the channeled 807571, so neither interrupt happens. To keep the lock for
+everything else, the new AllSpellScript `chronomancer_time_loop_channel` (`ALLSPELLHOOK_ON_CAST`) interrupts, when
+807571 is cast by a player, a generic cast in progress that is not a Chromatic Shard rank, as the stock line did
+(`InterruptSpell(CURRENT_GENERIC_SPELL, false)`). `Unit.cpp` and `Spell.cpp` are untouched. 807571 has no
+ChannelInterruptFlags, so the attribute does not change what movement does to the channel; the other readers of the
+attribute are creature AI paths.
+
+Consequences: a hand Chromatic Shard cast during the loop leaves the channel running, the loop's remaining shards
+land (diagnostic: three more after the hand cast, 807571 held until its end) and the hand shard lands.
+`loop_holds_hand_shard` reads 807571 on the caster 1500 ms after the hand cast (1; 0 before the fix) and
+`loop_hand_shard_lands` counts the hand shard; pair `fx-loop` ok in both runs for all twelve 807569 entries, and the
+four scenarios that touch 807571 pass.
