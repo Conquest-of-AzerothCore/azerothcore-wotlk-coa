@@ -28,6 +28,8 @@ constexpr uint32 EludeCriticalStrike = 524969;
 constexpr uint32 SkullpiercerChain = 802036;
 constexpr uint32 DustToss = 807820;
 constexpr int32 GuaranteedMeleeMiss = 10001;
+constexpr uint32 WeaponCraftDamage[] = {570244, 570245};
+constexpr uint32 WeaponCraftFamilyFlag2 = 262144;
 
 std::mutex neurotoxinSilenceLock;
 std::map<std::pair<ObjectGuid, ObjectGuid>, int32> neurotoxinSilenceBonus;
@@ -204,6 +206,9 @@ public:
             info->ExcludeTargetAuraSpell = 570167;
         if (info->Id == 801935 || info->Id == 586212 || info->Id == 500104 || info->Id == 801472)
             info->UseRangedAttackPowerForDamage = true;
+        for (uint32 id : WeaponCraftDamage)
+            if (info->Id == id && info->SpellFamilyFlags == flag96())
+                info->SpellFamilyFlags = flag96(0, 0, WeaponCraftFamilyFlag2);
         if (info->Id == 705039 && info->Effects[EFFECT_0].ApplyAuraName == SPELL_AURA_MOD_INCREASE_ENERGY_PERCENT &&
             info->Effects[EFFECT_0].MiscValue == POWER_FOCUS)
             info->Effects[EFFECT_0].ApplyAuraName = SPELL_AURA_MOD_INCREASE_ENERGY;
