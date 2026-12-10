@@ -11,12 +11,13 @@
     "SPELL_FAILED_BAD_TARGETS (12), lands no aura and leaves it unflagged. Control: two War Mode players of",
     "opposite factions can still attack each other, and once the PvE Orc's duel with a War Mode Orc starts they",
     "can attack each other. Pets and AoE are covered by the same owner check but are untested here. Damage that",
-    "reaches Unit::DealDamage without an attack check (a swing already under way; by the PR author's ruling of",
-    "2026-12-10 a DoT applied before protection keeps ticking) is vetoed there: 1000 direct damage run through",
-    "the registered damage hooks stays above 0 between the two War Mode players and becomes 0 between the PvE Orc",
-    "and the War Mode Human in either direction. A War Mode Human priest's Dispel Magic 527",
-    "(TARGET_UNIT_TARGET_ANY, so no attack check of its own) on the PvE Orc is refused with",
-    "SPELL_FAILED_BAD_TARGETS (12) and the Orc keeps Power Word: Fortitude 1243."
+    "reaches Unit::DealDamage without an attack check (a swing already under way) is vetoed there: 1000 direct",
+    "damage run through the registered damage hooks stays above 0 between the two War Mode players and becomes 0",
+    "between the PvE Orc and the War Mode Human in either direction. By the PR author's ruling (2026-12-10) a DoT",
+    "applied before protection keeps working, so 1000 periodic damage between the PvE Orc and the War Mode Human",
+    "stays above 0 in either direction. A War Mode Human priest's Dispel Magic 527 (TARGET_UNIT_TARGET_ANY, so no",
+    "attack check of its own) on the PvE Orc is refused with SPELL_FAILED_BAD_TARGETS (12) and the Orc keeps",
+    "Power Word: Fortitude 1243."
   ],
   "timeout_ms": 120000,
   "location": {
@@ -267,6 +268,24 @@
       "metric": "script_damage_dealt",
       "target": "pve",
       "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: a DoT tick from the PvE Orc to the War Mode Human passes (ruling 2026-12-10)",
+      "actor": "pve",
+      "metric": "script_damage_dealt",
+      "target": "war",
+      "periodic": true,
+      "min": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: and a DoT tick from the War Mode Human to the PvE Orc passes",
+      "actor": "war",
+      "metric": "script_damage_dealt",
+      "target": "pve",
+      "periodic": true,
+      "min": 1
     },
     {
       "action": "learn",

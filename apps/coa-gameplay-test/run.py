@@ -1470,7 +1470,8 @@ def validate(scenario, clock=REAL_CLOCK):
                 require(metric in SPELL_DAMAGE_METRICS | {'spell_damage_done', 'spell_damage_taken',
                                                          'spell_healing_done', 'spell_healing_taken',
                                                          'spell_log_count', 'spell_absorb_total',
-                                                         'spell_resist_total', 'spell_damage_with_resist_total'}
+                                                         'spell_resist_total', 'spell_damage_with_resist_total',
+                                                         'script_damage_dealt'}
                         and type(step['periodic']) is bool,
                         f'{where}: periodic requires a damage/healing calculation and a boolean')
             require(metric in METRICS, f'{where}: unknown metric')

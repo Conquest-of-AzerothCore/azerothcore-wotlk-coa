@@ -1018,7 +1018,8 @@ with the actor as the attacker, or `pet: true` to run the hooks with the actor's
 `script_spell_damage_dealt` and `script_periodic_damage_dealt` do the same for a `spell`'s direct damage and periodic
 tick through the registered spell damage-taken and periodic damage hooks.
 `script_damage_dealt` requires `target` as the victim and returns 1000 direct damage after the registered
-`Unit::DealDamage` hooks (`ScriptMgr::DealDamage`) with the actor as the attacker.
+`Unit::DealDamage` hooks (`ScriptMgr::DealDamage`) with the actor as the attacker; `periodic: true` passes it as
+periodic (`DOT`) damage instead.
 `set_health` also accepts a creature actor, or `pet: true` with a player actor to set its current pet's health.
 `cast` also accepts a creature actor: the creature casts `spell` on `target` (itself by default) with
 `TRIGGERED_FULL_MASK`, like `.cast back ... triggered`, and the step fails unless the cast starts. With
