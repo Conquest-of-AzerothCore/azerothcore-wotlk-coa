@@ -187,6 +187,8 @@ void ApplyContracts(SpellInfo* info)
     }
     if (id == 681506 || id == 707517 || id == 300325 || id == 680618 || id == 806458)
         dummy(0);
+    if (id == 561327)
+        info->Effects[EFFECT_0].Effect = SPELL_EFFECT_APPLY_AURA;
     if (id == 300343)
     {
         dummy(0);
