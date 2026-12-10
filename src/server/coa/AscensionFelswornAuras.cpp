@@ -222,6 +222,8 @@ class aura_ascension_felsworn_lifecycle : public AuraScript
             RefreshUnphased(player);
             player->UpdateArmor();
         }
+        if (id == 803478)
+            player->RemoveAurasDueToSpell(801894, player->GetGUID());
         if (id == 806109 && mode != AURA_REMOVE_BY_EXPIRE)
             player->RemoveAurasDueToSpell(807235, player->GetGUID());
         if (id == 806109 && alive)
