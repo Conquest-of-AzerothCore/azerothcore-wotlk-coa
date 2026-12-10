@@ -55,22 +55,10 @@
     },
     {
       "action": "set_aura",
-      "label": "War Mode",
+      "label": "No ruleset",
       "actor": "ally",
       "spell": 9931032,
       "stacks": 0
-    },
-    {
-      "action": "set_aura",
-      "actor": "ally",
-      "spell": 1004019,
-      "stacks": 0
-    },
-    {
-      "action": "set_aura",
-      "actor": "ally",
-      "spell": 1004119,
-      "stacks": 1
     },
     {
       "action": "pvp",
@@ -79,22 +67,10 @@
     },
     {
       "action": "set_aura",
-      "label": "War Mode",
+      "label": "No ruleset",
       "actor": "enemy",
       "spell": 9931032,
       "stacks": 0
-    },
-    {
-      "action": "set_aura",
-      "actor": "enemy",
-      "spell": 1004019,
-      "stacks": 0
-    },
-    {
-      "action": "set_aura",
-      "actor": "enemy",
-      "spell": 1004119,
-      "stacks": 1
     },
     {
       "action": "pvp",
