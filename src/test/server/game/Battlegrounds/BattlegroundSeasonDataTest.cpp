@@ -163,3 +163,33 @@ TEST(BattlegroundSeasonData, ValidateSeasonRejectsBadRows)
     EXPECT_NE(BattlegroundSeason::ValidateSeason({WarsongWinter, BATTLEGROUND_WS, 0}), "");
     EXPECT_NE(BattlegroundSeason::ValidateSeason({BattlegroundTypeId(36), WarsongWinter, WinterVeil}), "");
 }
+
+TEST(BattlegroundSeasonData, PublishRejectsASeasonReplacingASeasonalTypeInEitherRowOrder)
+{
+    auto const yes = [](auto const&) { return true; };
+    BattlegroundSeason::Season const chain{ArathiWinter, WarsongWinter, WinterVeil};
+    BattlegroundSeason::Season const warsong{WarsongWinter, BATTLEGROUND_WS, WinterVeil};
+    for (bool chainFirst : {true, false})
+    {
+        std::vector<BattlegroundSeason::Season> const rows = chainFirst
+            ? std::vector<BattlegroundSeason::Season>{chain, warsong}
+            : std::vector<BattlegroundSeason::Season>{warsong, chain};
+        auto const rejected = BattlegroundSeason::Publish(rows, yes, yes, yes);
+        ASSERT_EQ(rejected.size(), 1u);
+        EXPECT_EQ(rejected[0].first.TypeId, ArathiWinter);
+        EXPECT_FALSE(BattlegroundSeason::IsSeasonal(ArathiWinter));
+        EXPECT_TRUE(BattlegroundSeason::IsSeasonal(WarsongWinter));
+    }
+}
+
+TEST(BattlegroundSeasonData, ASkippedSeasonRowStillMarksItsTypeAsSeasonal)
+{
+    auto const yes = [](auto const&) { return true; };
+    auto const noWarsongTemplate = [](BattlegroundTypeId typeId) { return typeId != BATTLEGROUND_WS; };
+    auto const rejected =
+        BattlegroundSeason::Publish({{WarsongWinter, BATTLEGROUND_WS, WinterVeil}}, noWarsongTemplate, yes, yes);
+    ASSERT_EQ(rejected.size(), 1u);
+    EXPECT_FALSE(BattlegroundSeason::IsSeasonal(WarsongWinter));
+    EXPECT_TRUE(BattlegroundSeason::IsSeasonalRow(WarsongWinter));
+    EXPECT_FALSE(BattlegroundSeason::IsSeasonalRow(BATTLEGROUND_WS));
+}

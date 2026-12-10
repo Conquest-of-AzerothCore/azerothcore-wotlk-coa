@@ -31,6 +31,8 @@
     {"action": "assert", "label": "The match starts and Preparation fades", "actor": "alliance", "metric": "aura", "spell": 44521, "equals": 0, "within_ms": 150000},
     {"action": "assert", "label": "The inner door is gone at the start", "actor": "alliance", "metric": "nearby_gameobject_at_client", "entry": 180322, "equals": 0, "within_ms": 2000},
     {"action": "assert", "label": "The flag-room door opens at the start", "actor": "alliance", "metric": "nearby_gameobject_state", "entry": 179918, "equals": 0, "within_ms": 5000},
+    {"action": "wait", "label": "About 2.5 seconds after the start", "ms": 2500},
+    {"action": "assert", "label": "The open flag-room door is still there before its 5 second despawn", "actor": "alliance", "metric": "nearby_gameobject_at_client", "entry": 179918, "equals": 1},
     {"action": "assert", "label": "The open flag-room door is gone about 5 seconds after the start", "actor": "alliance", "metric": "nearby_gameobject_at_client", "entry": 179918, "equals": 0, "within_ms": 8000},
     {"action": "teleport", "label": "Capture 1: the Alliance player reaches the Horde flag", "actor": "alliance", "map": 1682, "x": 916.0226, "y": 1434.405, "z": 345.413, "o": 0},
     {"action": "assert", "label": "The teleport landed", "actor": "alliance", "metric": "position_x", "min": 915, "max": 917, "within_ms": 5000},

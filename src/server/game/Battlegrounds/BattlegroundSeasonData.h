@@ -6,6 +6,7 @@
 #include "SharedDefines.h"
 #include <functional>
 #include <string>
+#include <utility>
 #include <vector>
 
 namespace BattlegroundSeason
@@ -26,8 +27,12 @@ namespace BattlegroundSeason
         std::function<bool(uint16)> const& eventExists, std::function<bool(Season const&)> const& classFits);
     AC_GAME_API void Load(std::function<bool(BattlegroundTypeId)> const& hasTemplate,
         std::function<bool(uint16)> const& eventExists, std::function<bool(Season const&)> const& classFits);
+    AC_GAME_API std::vector<std::pair<Season, std::string>> Publish(std::vector<Season> const& rows,
+        std::function<bool(BattlegroundTypeId)> const& hasTemplate, std::function<bool(uint16)> const& eventExists,
+        std::function<bool(Season const&)> const& classFits);
     AC_GAME_API Season const* Find(BattlegroundTypeId seasonalTypeId);
     AC_GAME_API bool IsSeasonal(BattlegroundTypeId typeId);
+    AC_GAME_API bool IsSeasonalRow(BattlegroundTypeId typeId);
     AC_GAME_API BattlegroundTypeId CreditType(BattlegroundTypeId typeId);
     AC_GAME_API BattlegroundTypeId ReplacementFor(BattlegroundTypeId typeId, EventActive const& active,
         CanHost const& canHost);

@@ -6,10 +6,12 @@
 #include "StringFormat.h"
 #include "Timer.h"
 #include <map>
+#include <set>
 
 namespace
 {
     std::map<BattlegroundTypeId, BattlegroundSeason::Season> Seasons;
+    std::set<BattlegroundTypeId> SeasonalRows;
 }
 
 std::string BattlegroundSeason::ValidateSeason(Season const& season)
@@ -63,28 +65,51 @@ void BattlegroundSeason::Load(std::function<bool(BattlegroundTypeId)> const& has
         "SELECT TypeId, ReplacesTypeId, GameEventId, Enabled FROM coa_battleground_season");
     if (!result)
     {
+        Publish({}, hasTemplate, eventExists, classFits);
         LOG_INFO("server.loading", ">> Loaded 0 battleground seasons. DB table `coa_battleground_season` is empty.");
         return;
     }
 
+    std::vector<Season> rows;
     do
     {
         Field* fields = result->Fetch();
-        Season const season{BattlegroundTypeId(fields[0].Get<uint32>()), BattlegroundTypeId(fields[1].Get<uint32>()),
-            fields[2].Get<uint16>(), fields[3].Get<bool>()};
-
-        std::string const error = CheckSeason(season, hasTemplate, eventExists, classFits);
-        if (!error.empty())
-        {
-            LOG_ERROR("sql.sql", "Table `coa_battleground_season` row {} skipped: {}.", uint32(season.TypeId), error);
-            continue;
-        }
-
-        Seasons[season.TypeId] = season;
+        rows.push_back({BattlegroundTypeId(fields[0].Get<uint32>()), BattlegroundTypeId(fields[1].Get<uint32>()),
+            fields[2].Get<uint16>(), fields[3].Get<bool>()});
     } while (result->NextRow());
+
+    for (auto const& [season, error] : Publish(rows, hasTemplate, eventExists, classFits))
+        LOG_ERROR("sql.sql", "Table `coa_battleground_season` row {} skipped: {}.", uint32(season.TypeId), error);
 
     LOG_INFO("server.loading", ">> Loaded {} battleground seasons in {} ms", Seasons.size(),
         GetMSTimeDiffToNow(oldMSTime));
+}
+
+std::vector<std::pair<BattlegroundSeason::Season, std::string>> BattlegroundSeason::Publish(
+    std::vector<Season> const& rows, std::function<bool(BattlegroundTypeId)> const& hasTemplate,
+    std::function<bool(uint16)> const& eventExists, std::function<bool(Season const&)> const& classFits)
+{
+    Seasons.clear();
+    SeasonalRows.clear();
+    for (Season const& row : rows)
+        SeasonalRows.insert(row.TypeId);
+
+    std::vector<std::pair<Season, std::string>> rejected;
+    for (Season const& row : rows)
+    {
+        std::string error = SeasonalRows.contains(row.ReplacesTypeId)
+            ? Acore::StringFormat("type {} is itself seasonal", uint32(row.ReplacesTypeId))
+            : CheckSeason(row, hasTemplate, eventExists, classFits);
+        if (!error.empty())
+        {
+            rejected.emplace_back(row, std::move(error));
+            continue;
+        }
+
+        Seasons[row.TypeId] = row;
+    }
+
+    return rejected;
 }
 
 BattlegroundSeason::Season const* BattlegroundSeason::Find(BattlegroundTypeId seasonalTypeId)
@@ -96,6 +121,11 @@ BattlegroundSeason::Season const* BattlegroundSeason::Find(BattlegroundTypeId se
 bool BattlegroundSeason::IsSeasonal(BattlegroundTypeId typeId)
 {
     return Find(typeId) != nullptr;
+}
+
+bool BattlegroundSeason::IsSeasonalRow(BattlegroundTypeId typeId)
+{
+    return SeasonalRows.contains(typeId);
 }
 
 BattlegroundTypeId BattlegroundSeason::CreditType(BattlegroundTypeId typeId)
@@ -148,10 +178,12 @@ std::vector<Ctf::RandomCandidate> BattlegroundSeason::SeasonalPool(std::vector<C
 
 void BattlegroundSeason::RegisterForTest(Season season)
 {
+    SeasonalRows.insert(season.TypeId);
     Seasons[season.TypeId] = season;
 }
 
 void BattlegroundSeason::ResetForTest()
 {
     Seasons.clear();
+    SeasonalRows.clear();
 }

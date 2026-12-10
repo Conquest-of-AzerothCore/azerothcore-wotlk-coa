@@ -92,7 +92,7 @@ namespace
             for (BattlegroundSeason::Season const& season : seasons)
             {
                 BattlegroundSeason::SetEnabled(season.TypeId, enabled);
-                WorldDatabase.Execute("UPDATE `coa_battleground_season` SET `Enabled` = {} WHERE `TypeId` = {}",
+                WorldDatabase.DirectExecute("UPDATE `coa_battleground_season` SET `Enabled` = {} WHERE `TypeId` = {}",
                     enabled ? 1 : 0, uint32(season.TypeId));
                 handler->PSendSysMessage("{} queues start {} from the next game while game event {} runs.",
                     TypeName(season.ReplacesTypeId), enabled ? TypeName(season.TypeId) : "the normal map",
