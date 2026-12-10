@@ -6235,6 +6235,13 @@ class CastStateSpec:
     control_spell: int
     blocked_result: int | None
     kept: bool = False
+    learn: tuple[int, ...] = ()
+
+
+def cast_state_learn_steps(spec: CastStateSpec) -> tuple[list[dict], str]:
+    steps = [{'action': 'learn', 'actor': CASTER, 'spell': spell} for spell in spec.learn]
+    contract = f' Precondition spells {list(spec.learn)} are learned first.' if spec.learn else ''
+    return steps, contract
 
 
 ALLOW_WHILE_STEALTHED_ATTRIBUTE_EX = 0x20
@@ -6279,8 +6286,9 @@ def cast_state_kept_scenario(class_file: dict, spec: CastStateSpec, records: Rec
                          f'{own}, so the state would read present without being kept')
     labels = {moment: cast_state_label(spec.spell, moment)
               for moment in ('control', 'control_state', 'allowed', 'kept')}
+    learns, learn_contract = cast_state_learn_steps(spec)
     state = {'action': 'set_aura', 'actor': CASTER, 'spell': spec.state_aura, 'stacks': 1}
-    steps = (base_steps(class_file)
+    steps = (base_steps(class_file) + learns
              + [{'action': 'learn', 'actor': CASTER, 'spell': spec.spell},
                 {'action': 'learn', 'actor': CASTER, 'spell': spec.control_spell}, state]
              + self_cast_attempt(spec.control_spell, facts_of(records, spec.control_spell), labels['control'])
@@ -6297,7 +6305,7 @@ def cast_state_kept_scenario(class_file: dict, spec: CastStateSpec, records: Rec
                     f'({NO_CAST_FAILURE}) and remove {spec.state_aura} (Spell::prepare removes the '
                     f'AURA_INTERRUPT_FLAG_CAST auras of a spell that breaks stealth); {spec.state_aura} is set '
                     f'again, then {spec.spell} is cast on the caster and must go through and leave {spec.state_aura} '
-                    f'present, proving the "{spec.quote}" clause as a cast that keeps the state.',
+                    f'present, proving the "{spec.quote}" clause as a cast that keeps the state.' + learn_contract,
         'players': [player_fixture(class_file)],
         'steps': steps}
     model = {'kind': 'cast_state', 'quote': entry.quote, 'kept': True}
@@ -6316,7 +6324,8 @@ def cast_state_scenario(class_file: dict, spec: CastStateSpec) -> tuple[dict, li
     control_label = cast_state_label(spec.spell, 'control')
     state_label = cast_state_label(spec.spell, 'state')
     allowed_label = cast_state_label(spec.spell, 'allowed')
-    steps = (base_steps(class_file)
+    learns, learn_contract = cast_state_learn_steps(spec)
+    steps = (base_steps(class_file) + learns
              + [{'action': 'learn', 'actor': CASTER, 'spell': spec.spell},
                 {'action': 'learn', 'actor': CASTER, 'spell': spec.control_spell},
                 {'action': 'set_aura', 'actor': CASTER, 'caster': TARGET, 'spell': spec.state_aura, 'stacks': 1}]
@@ -6329,7 +6338,7 @@ def cast_state_scenario(class_file: dict, spec: CastStateSpec) -> tuple[dict, li
         'contract': f'The dummy applies {spec.state_aura} to the caster; the control spell {spec.control_spell} is '
                     f'attempted on the caster and must be refused with code {spec.blocked_result}, '
                     f'{spec.state_aura} must still be present, then {spec.spell} is attempted on the caster and '
-                    f'must go through ({NO_CAST_FAILURE}), proving the "{spec.quote}" clause.',
+                    f'must go through ({NO_CAST_FAILURE}), proving the "{spec.quote}" clause.' + learn_contract,
         'players': [player_fixture(class_file)],
         'creatures': [creature_fixture(class_file)],
         'steps': steps}
@@ -6354,8 +6363,18 @@ def cast_state_spec(entry: dict) -> CastStateSpec:
     if not isinstance(kept, bool) or kept == ('blocked_result' in entry):
         raise ValueError(f'{entry["spell"]} cast_state takes a blocked_result for a refused control, or kept: true '
                          f'for a control that removes the state, never both')
+    raw_learn = entry.get('learn')
+    if raw_learn is None:
+        learn = ()
+    else:
+        if (not isinstance(raw_learn, list) or not raw_learn
+                or any(type(spell) is not int or spell <= 0 for spell in raw_learn)
+                or len(set(raw_learn)) != len(raw_learn)):
+            raise ValueError(f'{entry["spell"]} cast_state learn must be a non-empty list of distinct positive spell '
+                             f'ids, not {raw_learn!r}')
+        learn = tuple(raw_learn)
     return CastStateSpec(entry['spell'], entry['name'], entry['quote'], entry['state_aura'], entry['control_spell'],
-                         entry.get('blocked_result'), kept)
+                         entry.get('blocked_result'), kept, learn)
 
 
 SPELL_FAILED_CASTER_AURASTATE = 22

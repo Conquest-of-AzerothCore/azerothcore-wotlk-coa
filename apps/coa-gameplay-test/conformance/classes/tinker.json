@@ -17235,7 +17235,14 @@
       "expected": 150,
       "wait_ms": 3200,
       "expire_ms": 500,
-      "void_on_cast_failure": true,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            653234,
+            63
+          ]
+        ]
+      },
       "phase_auras": [
         [
           976,
@@ -17268,7 +17275,7 @@
         "discrimination_share": 0.5,
         "source": "the shift is -(653235 Effect[1]) at caster level 60 (EffectBasePoints -21, EffectRealPointsPerLevel -0.25 from BaseLevel 10: int(50 x -0.25) = -12, one die side: -32); equality within 5% of the control span separates a penetration 10% off the shift under a resist chance linear in resistance, and at least half the span below the control excludes no penetration and any penetration of half the shift or less"
       },
-      "observe_source": "Tooltip 653234: 'grants you ${-($653235m2+$653235ppl2)} spell penetration.' Server DBC set 4e4ed9ba: Piercing Augmentation 653234 puts gun enchantment 9999 whose equip spell is 653235 (AscensionTinkerAugmentations.cpp:35-110); 653235 Effect[1] aura 123 SPELL_AURA_MOD_TARGET_RESISTANCE, MiscValue 126 (every magic school), EffectBasePoints -21 + 1 die side, EffectRealPointsPerLevel -0.25 from BaseLevel 10: -32 at level 60, i.e. 32 penetration. Both phases cast 653234 on the gun and then one Scrap Shot 500549 at the dummy (20 yd); unlearn_before takes 653234 away at the start of the before phase, so that cast is dropped (no cast failure is reported) and adds no augmentation, and 653234 is learned between the phases (learned contrast), so the after cast puts it on the gun. The dummy carries Shadow Protection 976 set to 150 Shadow resistance in both arms; the shifted control (ADR 1281) reads the caster's Shadow resist chance against it (spell_resist_chance, Unit::GetEffectiveResistChance) with the fixture lowered by 32. The treatment (augmentation on) must equal that shifted control: penetration 32, the server's CalcValue reading. The spell-penetration fixture 823764 is left out (it would floor every arm at 0). The tooltip sign question (ambiguous_tooltip: -(m2+ppl2) with m2 = -20 and ppl2 = -0.25 displays 20.25 or the level-scaled 32) stays open for the owner: this entry proves the server value at level 60.",
+      "observe_source": "Tooltip 653234: 'grants you ${-($653235m2+$653235ppl2)} spell penetration.' Server DBC set 4e4ed9ba: Piercing Augmentation 653234 puts gun enchantment 9999 whose equip spell is 653235 (AscensionTinkerAugmentations.cpp:35-110); 653235 Effect[1] aura 123 SPELL_AURA_MOD_TARGET_RESISTANCE, MiscValue 126 (every magic school), EffectBasePoints -21 + 1 die side, EffectRealPointsPerLevel -0.25 from BaseLevel 10: -32 at level 60, i.e. 32 penetration. Both phases cast 653234 on the gun and then one Scrap Shot 500549 at the dummy (20 yd); unlearn_before takes 653234 away at the start of the before phase, so that cast is refused with SPELL_FAILED_NOT_KNOWN (63) (exempted via void_on_cast_failure.except) and adds no augmentation, and 653234 is learned between the phases (learned contrast), so the after cast puts it on the gun. The dummy carries Shadow Protection 976 set to 150 Shadow resistance in both arms; the shifted control (ADR 1281) reads the caster's Shadow resist chance against it (spell_resist_chance, Unit::GetEffectiveResistChance) with the fixture lowered by 32. The treatment (augmentation on) must equal that shifted control: penetration 32, the server's CalcValue reading. The spell-penetration fixture 823764 is left out (it would floor every arm at 0). The tooltip sign question (ambiguous_tooltip: -(m2+ppl2) with m2 = -20 and ppl2 = -0.25 displays 20.25 or the level-scaled 32) stays open for the owner: this entry proves the server value at level 60.",
       "unlearn_before": [
         653234
       ]
@@ -21454,6 +21461,9 @@
       "quote": "stacking $681002u times.",
       "trigger_spell": 807291,
       "gate_spell": 681003,
+      "learn": [
+        801389
+      ],
       "target": "dummy",
       "dummy_distance": 20,
       "cast_power": 1740,

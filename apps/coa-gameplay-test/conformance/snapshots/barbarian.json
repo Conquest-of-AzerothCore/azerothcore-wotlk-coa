@@ -5,7 +5,7 @@
     "all": {
       "arguments": [],
       "files": {
-        "manifest.json": "607fb65a3a7edf049a5d3cd4e9238267d0302ce9104353b85e037143035575d2",
+        "manifest.json": "1d13f8367528568213e0be165a433ff3fe86353c5e148b06a8fc6eead865fef4",
         "scenarios/conformance-barbarian-behaviour-300497-metric-delta-cap-bloodthirsty.json": "7e3e806204e4a9844bd93965d9ca184e28e1170908886ed9c8b25f50e670b4af",
         "scenarios/conformance-barbarian-behaviour-300497-metric-delta-extend-two.json": "43c6f2505c2226d75e16c8ebf71eb88b187c5b8fefc512ebc532b25be926a985",
         "scenarios/conformance-barbarian-behaviour-300499-metric-delta-bleed-gone.json": "2b7461045cfef7c92279e8d2f9da9a139de0372bdca29ea5966fccc5a71682fe",
@@ -1284,7 +1284,7 @@
         "scenarios/conformance-barbarian-behaviour-705235-metric-delta-tick-rate.json": "0ca513f43e305b4dae00a83e34af42c95260b96cb00ad4ea5ff73197df0906bf",
         "scenarios/conformance-barbarian-behaviour-705235-power-term-direction-agility-heal.json": "46e504685d2a4492813387cf3b2a6e472d06a9970b412a2f12f4c94827fddd7a",
         "scenarios/conformance-barbarian-behaviour-705238-metric-delta-entrails-agility.json": "236ae04ecefb801428002e2686ad871604a066f6e24ed75610562878eb216cb7",
-        "scenarios/conformance-barbarian-behaviour-705238-metric-delta-entrails-cap.json": "a579fc27c181455830913fa84fd6598acbbc14425da5f1d9ef8192254808e758",
+        "scenarios/conformance-barbarian-behaviour-705238-metric-delta-entrails-cap.json": "be0a4b7c916010aca76dda3c1f17410ca6daa5450e05ef687a10798473234ade",
         "scenarios/conformance-barbarian-behaviour-705238-metric-delta-entrails-ends.json": "71a2da0f92497af95a328355ed94af9322401203e9781e5abb8c0b339e289683",
         "scenarios/conformance-barbarian-behaviour-705238-metric-delta-entrails-gain.json": "062f421a4bd601d65d83bca5002d49d57188e3df2b44e99f2ae5720854097e22",
         "scenarios/conformance-barbarian-behaviour-705238-metric-delta-entrails-lasts.json": "799df5621c6472c474e9d4e71e8aee3ed30158836a000ce4985065882c8f743e",

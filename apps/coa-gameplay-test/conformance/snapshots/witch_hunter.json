@@ -5,7 +5,7 @@
     "all": {
       "arguments": [],
       "files": {
-        "manifest.json": "2fc724dc43ff10b9faef38131f292405e965000b26be3f22d408888f85ea91b7",
+        "manifest.json": "cd725fc822ed806d2e70459a60b289702de1781f9a9969e1f6b55b31fcce0fcc",
         "scenarios/conformance-witch-hunter-behaviour-1257670-aura-presence-ally.json": "d60dbd0d261b7c1cdb30e18706336406dbdf1669b778240c7d52b95fe932bd1e",
         "scenarios/conformance-witch-hunter-behaviour-1257670-cast-applies-aura-replenish-duration.json": "d506569b44479495095186b1bda07063a6b0ab43e4960489b46b284b68e0e6aa",
         "scenarios/conformance-witch-hunter-behaviour-1257670-metric-delta-replenish-held.json": "cfd27f7262301c71976674ccaa46bed1556fedb920086fe3a981bfc80011b20e",
@@ -2558,10 +2558,7 @@
         "scenarios/conformance-witch-hunter-hit-520217-part-2.json": "45edeec09f61cab81dc0be1055b7a622fe93885e9c27da1ef037c9bb2a12b969",
         "scenarios/conformance-witch-hunter-hit-520217-part-3.json": "f7b04066c5146f062a06aed3cd9d007dafb22399462f7097cfd334a136a0a793",
         "scenarios/conformance-witch-hunter-hit-572298.json": "c198a43563c2328115c61c985b5bd1e5881c397210e2ef10fe276069b3f258c4",
-        "scenarios/conformance-witch-hunter-hit-574343-part-1.json": "d56adbf9a495f14ccaac1e753e35217c5963b2c4c6f822ae2f928ff09d34634c",
-        "scenarios/conformance-witch-hunter-hit-574343-part-2.json": "d31aae14805b94794003308ef682e61369fc7c678b647e7d01cbd68b2c78f3e0",
-        "scenarios/conformance-witch-hunter-hit-574343-part-3.json": "a09137da23202f7f0359fd98542aaecce08163cbe0b5bcfdf3218bc5e58ea421",
-        "scenarios/conformance-witch-hunter-hit-574343-part-4.json": "ad4b1af12309ae4147641f361f50f2c1751d19dbd800431ae6cb429513ded532",
+        "scenarios/conformance-witch-hunter-hit-574343.json": "347ae7084a5640e671fb37ce8e996b70d30836eeee882a61ba63449586e99695",
         "scenarios/conformance-witch-hunter-hit-680230-part-1.json": "6a27a0d711106b9dc0680738d14dafcf6010677f8523cbc4656071f0205fbba7",
         "scenarios/conformance-witch-hunter-hit-680230-part-2.json": "9c00308ef08d1c80707347f3796f218735898f5e04329d6733d858033523e83e",
         "scenarios/conformance-witch-hunter-hit-680230-part-3.json": "0089eb291ad0fc41c3ee6cc15eb310b31aa6c35cf80a2df6d4e98b289618a255",

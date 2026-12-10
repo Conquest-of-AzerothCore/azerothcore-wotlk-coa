@@ -16356,6 +16356,9 @@
       "state_aura": 803183,
       "control_spell": 800841,
       "blocked_result": 68,
+      "learn": [
+        805238
+      ],
       "observe_source": "Mycelial Ring 681056 has no Stances, StancesNot or SPELL_ATTR0_NOT_SHAPESHIFTED restriction in Spell.dbc (the claim words reach 805238 through its @s:681056:0@ pull); the control spell Spider Form 800841 carries SPELL_ATTR0_NOT_SHAPESHIFTED and is refused with SPELL_FAILED_NOT_SHAPESHIFT (68) while the caster holds Beetle Form 803183 (the state aura set through the harness, applied by the dummy): the control reads 68, the state stays on (1) and 681056 goes through (0). Reference search 2026-12-01 (coa-history spell 805238: 0 events in 186 logs, passive or talent-named; ~/CoaServer/reference snapshots carry the tooltip text only); the installed /srv/coa/server-data/dbc Spell.dbc governs."
     },
     {
@@ -16562,6 +16565,9 @@
       "gate_spell": 805238,
       "gate_timing": "start",
       "trigger_only_after": true,
+      "learn": [
+        706940
+      ],
       "cast_power": 1500,
       "setup_casts": [
         804980
@@ -16606,6 +16612,9 @@
       "gate_spell": 805238,
       "gate_timing": "start",
       "trigger_only_after": true,
+      "learn": [
+        504798
+      ],
       "cast_power": 1500,
       "setup_casts": [
         800912

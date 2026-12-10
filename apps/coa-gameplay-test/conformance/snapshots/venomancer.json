@@ -5,7 +5,7 @@
     "all": {
       "arguments": [],
       "files": {
-        "manifest.json": "fcf8a5d6c289a708fcd842af2e40b6103ea8e1bd4e51e3959dd0486790cba794",
+        "manifest.json": "6adbedcfa89058e6b7788e3d648dd90e94082128747d2faae18881cd7021ab60",
         "scenarios/conformance-venomancer-behaviour-1257670-metric-delta-period-5s.json": "571a3d57e40554c7d587b122c56ee57b446ea8a557971ef12198c899fc0f0638",
         "scenarios/conformance-venomancer-behaviour-1257670-metric-delta-replenish-duration.json": "2fe850fa761538ab028745434e1a0f918b61d4cc4a6db2b172c2fd48dc23faa0",
         "scenarios/conformance-venomancer-behaviour-1257670-metric-delta-replenish-share.json": "063e810343afc12e78cae03fbd941a44b2f9706244526085c3aa1b264120fb50",
@@ -800,11 +800,11 @@
         "scenarios/conformance-venomancer-behaviour-681052-metric-delta-spider-speed.json": "37dac3e80682f839532af93b83bebcf929f937af1f13505be23c1db615e50593",
         "scenarios/conformance-venomancer-behaviour-681052-taken-hit-beetle-strike.json": "69d8e1565f11f88bfdd26674f039b8b981353ffa656b7b2437101abca1c273f5",
         "scenarios/conformance-venomancer-behaviour-681054-metric-delta-fungarians.json": "b645a8474461ce3099da25513f2f95ff9031294b400745708824f3467a92ac00",
-        "scenarios/conformance-venomancer-behaviour-681056-cast-state.json": "5519e250d52f0999ae065789458a50a64f29f06eac88c1541027a155141d3a19",
+        "scenarios/conformance-venomancer-behaviour-681056-cast-state.json": "8abf97f7bdbba1b4e158ffc1645c448f8030f51070952939497a96c5a57c2ae4",
         "scenarios/conformance-venomancer-behaviour-681056-metric-delta-form-beetle.json": "9c54e33ddcf2c5a09a947ffbf8bb0d8087aca254f7319eb50bf2557e03e28372",
         "scenarios/conformance-venomancer-behaviour-681056-metric-delta-form-spider.json": "1f0e55c6f4854ff6e2c6a9915d66a1a15409392ac38af7d9ba895b2c1b4751d6",
-        "scenarios/conformance-venomancer-behaviour-681056-metric-delta-form-vizier.json": "e1cd17d3ed8d3a9148ba543c26d67263d8840ae5042694ee6a60bf28a1c82c04",
-        "scenarios/conformance-venomancer-behaviour-681056-metric-delta-form-weaver.json": "6f63737958aed8ad04882ad74a1b978db448fc9660d8470717dbec8fa301c270",
+        "scenarios/conformance-venomancer-behaviour-681056-metric-delta-form-vizier.json": "91fe1cf14a73b93d92b2f35dfd1897eb656363252698da908a15a50d6c2d87af",
+        "scenarios/conformance-venomancer-behaviour-681056-metric-delta-form-weaver.json": "2be96fe8f5deded0d46773b5561ac56ca19113c801f0e0f85b651a9d2ec81a2e",
         "scenarios/conformance-venomancer-behaviour-681057-metric-delta-decay-cast-done.json": "95fd22b89d2cf4fdc6febc39259e81483aadf969578b7c2ae2c85a3f782848df",
         "scenarios/conformance-venomancer-behaviour-681057-metric-delta-decay-cast-held.json": "4d1bddab70890c89d6e3df5613962b9fd347855c6272c0b2bc8ae9c566e478db",
         "scenarios/conformance-venomancer-behaviour-681057-metric-delta-decay-cost-control.json": "ce088bd73e18f87c38192004682a288047061c4633ac2164a90aafda3fedf093",

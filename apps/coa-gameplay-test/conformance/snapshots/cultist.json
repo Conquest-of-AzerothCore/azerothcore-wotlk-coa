@@ -5,7 +5,7 @@
     "all": {
       "arguments": [],
       "files": {
-        "manifest.json": "f52c8aed6932579def6e4246501511da8562aeb5ed6791156cf192813a0531a9",
+        "manifest.json": "93ffed9f8899979d70871feecd5f727631fb17fa77068cbd9ae27c106f792b72",
         "scenarios/conformance-cultist-behaviour-1119892-metric-delta-non-stacking.json": "f169d94f53d41c15a90941267983a25e9926273297391cac66bfff3a1b91567d",
         "scenarios/conformance-cultist-behaviour-1119892-metric-delta-resist-raid.json": "b84e7951db5db2763ad5918246fc903474e5ab98aa3e4e694ee4da7155afce10",
         "scenarios/conformance-cultist-behaviour-1200011-summon-ritual-summon-ritual.json": "0569e8f033e211036ae6bb138bb07c42fd422864938a0e89ada32339fdfa6fa4",
@@ -1138,7 +1138,7 @@
         "scenarios/conformance-cultist-behaviour-805110-metric-delta-damage-sp.json": "52641d1c48d61a39b1dab5fec09d950e48a263af48d64b316b1df4e222154be4",
         "scenarios/conformance-cultist-behaviour-805110-metric-delta-duration.json": "ba56c244e7750bf3a1065c6208a39f891fef40d963ad66f6a17ecb9e5263f7d1",
         "scenarios/conformance-cultist-behaviour-805114-fixed-count-targets.json": "004bdac32e7dc7895cf468c9cc7b9e8769944ab5f675cef3e02c2662ebe1206f",
-        "scenarios/conformance-cultist-behaviour-805114-metric-delta-horrify-duration.json": "441eba86c029ade23362eae10e7cc07232da8c6feebd624290870c13165ad0ee",
+        "scenarios/conformance-cultist-behaviour-805114-metric-delta-horrify-duration.json": "4155cf413708a3fcc0101e664933ae47e88fe392340d1342de62806a7b94f21f",
         "scenarios/conformance-cultist-behaviour-805114-school-lockout-lockout.json": "5ce098f1afd5eae189d290aa4cf9e6e6ef883efe1620a219deb144290d19453a",
         "scenarios/conformance-cultist-behaviour-805115-metric-delta-duration.json": "17d2ba3ecea986d294f9f4d8551f312a28e104f99560cf227348711e0d762f35",
         "scenarios/conformance-cultist-behaviour-805115-metric-delta-mana-blade.json": "159cc10747122de8d4ccfedd483813dd722c6b2eee31aebf952c98d258850d06",

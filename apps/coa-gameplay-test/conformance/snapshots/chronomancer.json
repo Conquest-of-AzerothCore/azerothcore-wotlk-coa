@@ -5,7 +5,7 @@
     "all": {
       "arguments": [],
       "files": {
-        "manifest.json": "4c41a534a5af1c552b914574614d4cfd3b768917a7a6979e2079fbf913f11619",
+        "manifest.json": "969f4b5271c4ee704198464a95976a38e814c2bffd2bdcdb944348617c2ba9ba",
         "scenarios/conformance-chronomancer-behaviour-1200006-summon-ritual-hourglass-ritual.json": "8ec264322141ed2593e86a341dcf929e7310f567c28908e1c82b29016bdbb45a",
         "scenarios/conformance-chronomancer-behaviour-1257670-metric-delta-replenish-ends.json": "61b6a258fa9005f958a644b2e4e6079759eb76b96cc99a2d6c58f7bec995d64c",
         "scenarios/conformance-chronomancer-behaviour-1257670-metric-delta-replenish-lasts.json": "4db5d968cf1ea1e18999b8d4f1a240855fc6272714d3a23380970f1c09bc2b63",
@@ -809,7 +809,7 @@
         "scenarios/conformance-chronomancer-behaviour-706969-metric-delta-slow.json": "23e739b420c9fc76861acf86652aa625628fc860c2f6b5c8674f6a80e57a31b1",
         "scenarios/conformance-chronomancer-behaviour-706973-metric-delta-backtrack-before-yank.json": "cbab94e83c3201f05bb988f60758626919c4ca1ebd1bd231e177109e1cc2b289",
         "scenarios/conformance-chronomancer-behaviour-706973-metric-delta-backtrack-return.json": "ddb6d824d2a13ef88403828b0897e3c0304e2b804e3b0954326798669b9b9616",
-        "scenarios/conformance-chronomancer-behaviour-707430-metric-delta-transform.json": "9d159078a45149442bcb7cfc5bf2c5e7c61d395b6eed7529eab94eb11b0bb7f8",
+        "scenarios/conformance-chronomancer-behaviour-707430-metric-delta-transform.json": "ab07a765ce36f6d5f81bbc7501f97274723e6fbdf30f294ff4004bc8c319514b",
         "scenarios/conformance-chronomancer-behaviour-707551-hit-ratio-wm-aw-hit-part-1.json": "20cd6af670198380c259060a755f9d7f601e8c7b1884b40ed88556da38a71117",
         "scenarios/conformance-chronomancer-behaviour-707551-hit-ratio-wm-aw-hit-part-10.json": "bccf140ef53621fd9d3473c7fd6569c4eae04c90ac63a490d689efdc23d4ba21",
         "scenarios/conformance-chronomancer-behaviour-707551-hit-ratio-wm-aw-hit-part-11.json": "6b12be497395c972996027c7082aef0cbbf6d1268165542295f4d1a73a81dfd6",
@@ -1087,7 +1087,7 @@
         "scenarios/conformance-chronomancer-behaviour-804462-metric-delta-holds-direct.json": "c476bc5a188d53fa093061e6829f45945de283326339c03f17978215653fd186",
         "scenarios/conformance-chronomancer-behaviour-804462-metric-delta-taken.json": "a93fce79b8504c2f75e01dba6250d7a578646018705ee547c3f4907ff3a68e46",
         "scenarios/conformance-chronomancer-behaviour-804462-taken-hit-to-shared-taken.json": "ba9d3c19c5b70ffd1333e68cd7fed8e243cacc8aec26a96df25d812b419eae15",
-        "scenarios/conformance-chronomancer-behaviour-804478-metric-delta-transform.json": "7f45d0beb9e88748fc5b1785462fefa7d24a221c07b186aab2d8422a27c51f06",
+        "scenarios/conformance-chronomancer-behaviour-804478-metric-delta-transform.json": "446b360d5224e037099c13db9d68c18482cc91b0e900f06824a6446537280f7c",
         "scenarios/conformance-chronomancer-behaviour-804488-metric-delta-sands-before-expiry.json": "2f2ae6e3ffe0ff748adfcba6af58683886a742e312ca7e1827505f6eb2200b00",
         "scenarios/conformance-chronomancer-behaviour-804488-metric-delta-sands-cast-ended.json": "89e2235173f0297f9685a75b6d86f2165dd90b01d6fbc5450ecc14378302862f",
         "scenarios/conformance-chronomancer-behaviour-804488-metric-delta-sands-cast-held.json": "ea5647b3972c0c4dc5f5288b992982a2ebfaf803ad06ffe188397e0b73c3d98c",
