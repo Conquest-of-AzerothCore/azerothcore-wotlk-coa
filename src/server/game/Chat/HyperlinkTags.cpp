@@ -262,6 +262,10 @@ bool Acore::Hyperlinks::LinkTags::trade::StoreTo(TradeskillLinkData& val, std::s
 
 bool Acore::Hyperlinks::LinkTags::worldmap::StoreTo(WorldMapLinkData& val, std::string_view text)
 {
+    // the tokenizer accepts a trailing delimiter as end of data
+    if (!text.empty() && text.back() == HYPERLINK_DATA_DELIMITER)
+        return false;
+
     HyperlinkDataTokenizer t(text);
 
     if (!(t.TryConsumeTo(val.Area) && t.TryConsumeTo(val.X) && t.TryConsumeTo(val.Y) && t.IsEmpty()))

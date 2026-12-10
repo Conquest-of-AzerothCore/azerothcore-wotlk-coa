@@ -79,6 +79,7 @@ TEST_P(HyperlinksWorldMapTest, RejectsMalformedData)
     EXPECT_FALSE(Check(L("5:-1:1")));
     EXPECT_FALSE(Check(L("")));
     EXPECT_FALSE(Check(L("5:1:")));
+    EXPECT_FALSE(Check(L("5:1:1:")));
 }
 
 TEST_P(HyperlinksWorldMapTest, RejectsWrongColor)
