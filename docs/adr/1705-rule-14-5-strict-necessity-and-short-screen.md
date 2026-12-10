@@ -68,28 +68,32 @@ other engine files) into four strict-necessity tiers:
     single-spell fix, `--class N --short` for cross-cutting class changes).
   - Shared spells/fixtures (`shared_with` / `shared_class_file_spells`): rerun only the finished classes listing the
     modified spell.
-- **Tier 2 — Cross-class short screen (`conformance.py rerun --short --records <clone>/records.json`).** Strictly
-  required only when an **unguarded** change modifies a universal engine or shared CoA combat pipeline reaching more
-  than 4 finished classes or whose blast radius cannot be bounded cleanly:
+- **Tier 2 — Cross-class short screen (`conformance.py rerun --short --records <clone>/records.json`).** Required
+  when a change (unguarded, or guarded across more than 4 finished classes) modifies a combat, stat, or spell pipeline
+  affecting more than 4 finished classes, or whose blast radius cannot be bounded cleanly:
   - Damage/healing/crit/mitigation/resist/absorb/block/glancing/armor formulas (`Unit::CalcAbsorbResist`,
     `CalculateSpellDamageTaken`, `SpellHealingBonus*`, `RollMeleeOutcomeAgainst`, etc.).
   - Core stat, rating, haste, attack-power, spell-power, or resource regeneration scaling (`StatSystem.cpp`).
   - Core cast, target selection, range/AoE, cost, cooldown, GCD, proc, aura stacking, or periodic tick pipelines
     (`Spell.cpp`, `SpellEffects.cpp`, `SpellAuras.cpp`, `SpellAuraEffects.cpp`, `SpellMgr.*`, `SpellInfo*`).
-  - Shared CoA combat helpers (`src/server/coa/` `shared` list) affecting combat math or procs across classes.
+  - Shared CoA combat helpers (`src/server/coa/` `shared` list) affecting combat math or procs across more than 4
+    finished classes.
   This officially answers owner question O-1 from ADR 1438: per-PR cross-class verification uses `rerun --short` (with
   its automatic long re-confirmation of flagged rate families), never the full long rerun.
 - **Tier 3 — Full long rerun (`conformance.py rerun --records <clone>/records.json`, without `--short`).** Never
-  required per PR. Reserved for refreshing `coa-conformance-records` and periodic or end-of-programme sweeps (a
-  single-class end run still uses the long form for that class alone when recording its count of record).
+  required per PR. Reserved for refreshing `coa-conformance-records` and manual or planned periodic full sweeps
+  (automated periodic scheduling is not yet installed; ADR 1438 question O-5; a single-class end run still uses the
+  long form for that class alone when recording its count of record).
 
 **PR traceability:** whenever `source` prints `conformance_reruns` (or an unflagged engine change touches combat paths),
 the PR's `Tests Performed` section must state the chosen tier (`Tier 0`, `Tier 1`, or `Tier 2`) and the factual
 evidence establishing its scope (gates, spell IDs, DBC/class query, or short-rerun result).
 
-**Tooling:** `tools/check_source.py` switches `rerun_invocation` to emit `--short` and updates `ENGINE_FILE_RULE`,
+**Tooling:** `tools/check_source.py` switches `rerun_invocation` to emit `--short`, updates `ENGINE_FILE_RULE`,
 `SHARED_CLASS_FILE_RULE`, and `CLASS_FILE_RULE` to reference strict-necessity triage in
-`docs/coa/class-conformance.md` 14.5 while keeping `enforced: False` and the existing JSON shape intact.
+`docs/coa/class-conformance.md` 14.5, and sets `advisory: False` for shared CoA files as well as shared engine files
+(leaving `advisory: True` for finished-class own files only) while keeping `enforced: False` and the existing JSON shape
+intact.
 
 ## Consequences
 
@@ -97,5 +101,7 @@ evidence establishing its scope (gates, spell IDs, DBC/class query, or short-rer
   or owner waivers.
 - Cross-class verification moves from multi-hour full reruns to `--short` and only runs when global combat, stat, or
   spell pipelines actually change across classes.
-- Reviewers check the stated Tier 0/1/2 rationale against the diff; the periodic/end-of-programme full long sweep acts
-  as the safety net for any under-scoped triage or short-screen false negative (ADR 1438).
+- Reviewers check the stated Tier 0/1/2 rationale against the diff. The planned periodic full long sweep safety net for
+  under-scoped triage or short-screen false negatives is not yet installed (operator, schedule, and archive remain open
+  under ADR 1438 question O-5 and ADR 1439); until it is automated, full long sweeps are manual owner refreshes of
+  `coa-conformance-records`.

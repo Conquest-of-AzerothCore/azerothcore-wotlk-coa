@@ -303,9 +303,10 @@ source summary's `conformance_reruns`, `conformance.py rerun --short --records <
 1632, ADR 1705), the map being `records.json` of a clone of
 [coa-conformance-records](https://github.com/Conquest-of-AzerothCore/coa-conformance-records). Apply the
 strict-necessity triage in [class conformance guide](class-conformance.md#145-guards-for-finished-classes) (skip Tier 0
-out-of-scope changes, target Tier 1 bounded changes to `<= 4` classes, run `--short` only for Tier 2 global changes, and
-record the tier and rationale in the PR); it never fails the source stage (`enforced: false`, ADR 0591). A changed file
-of a finished class prints an advisory `--class N --short` rerun (ADR 1439, ADR 1705).
+out-of-scope changes, target Tier 1 bounded changes to `<= 4` classes, run `--short` for Tier 2 changes (`> 4` finished
+classes or unbounded combat scope), and record the tier and rationale in the PR); it never fails the source stage
+(`enforced: false`, ADR 0591). A changed file of a finished class prints an advisory `--class N --short` rerun
+(ADR 1439, ADR 1705).
 
 ## Results and exit codes
 

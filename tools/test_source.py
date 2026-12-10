@@ -118,14 +118,17 @@ class SourceSelectionTests(unittest.TestCase):
                                                   'src/server/coa/AscensionNecromancer.h'])
         self.assertTrue(reruns['command'].endswith(' --class 13 --class 23'))
 
-    def test_a_shared_file_prints_the_advisory_rerun_of_every_finished_class(self):
+    def test_a_shared_file_prints_the_triage_rerun_of_every_finished_class(self):
         path = 'src/server/coa/AscensionCompat.cpp'
         reruns = check_source.conformance_reruns([path])
         self.assertEqual(reruns['command'], check_source.rerun_invocation())
         finished = {entry['class_id'] for entry in check_source.finished_classes()}
         self.assertEqual({entry['class_id'] for entry in reruns['classes']}, finished)
-        self.assertTrue(reruns['advisory'])
+        self.assertFalse(reruns['advisory'])
         self.assertEqual(reruns['shared_class_files'], [path])
+        text = check_source.rerun_text(reruns)
+        self.assertIn('strict-necessity triage', text)
+        self.assertNotIn('advisory, not required', text)
 
     def test_shared_and_class_files_print_both_headers_in_order(self):
         reruns = check_source.conformance_reruns(['src/server/coa/AscensionTemplarAuras.cpp',
@@ -135,7 +138,7 @@ class SourceSelectionTests(unittest.TestCase):
         self.assertTrue(lines[1].startswith('Finished-class files changed:'))
         self.assertEqual(reruns['rule'], check_source.SHARED_CLASS_FILE_RULE)
         self.assertEqual(reruns['command'], check_source.rerun_invocation())
-        self.assertTrue(reruns['advisory'])
+        self.assertFalse(reruns['advisory'])
 
     def test_an_engine_file_keeps_the_full_rule_over_class_and_shared_files(self):
         reruns = check_source.conformance_reruns(['src/server/game/Entities/Unit/Unit.cpp',

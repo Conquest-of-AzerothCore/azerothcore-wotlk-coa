@@ -1205,20 +1205,21 @@ in the same commit; the owner assigns the final number at merge.
     - guarded by `CLASS_*`, `SpellFamilyName`, or explicit spell/aura ID(s);
     - guarded by a specific DBC attribute, aura effect, or mechanic whose affected finished classes are enumerated from
       the DBC set and class definitions (for example `#15366` affecting 3 classes).
-  - **Tier 2 — Cross-class short screen (`conformance.py rerun --short --records <clone>/records.json`):** strictly
-    required only when an **unguarded** edit alters a global combat, stat, or spell pipeline affecting more than 4
-    finished classes (or whose scope cannot be bounded cleanly):
+  - **Tier 2 — Cross-class short screen (`conformance.py rerun --short --records <clone>/records.json`):** required
+    when an edit (unguarded, or guarded across more than 4 finished classes) alters a combat, stat, or spell pipeline
+    affecting more than 4 finished classes (or whose scope cannot be bounded cleanly):
     - damage, healing, crit, mitigation, resist, absorb, block, glancing, or armor formulas (`Unit::CalcAbsorbResist`,
       `CalculateSpellDamageTaken`, `SpellHealingBonus*`, `RollMeleeOutcomeAgainst`);
     - global stat, rating, haste, attack-power, spell-power, or resource regeneration scaling (`StatSystem.cpp`);
     - core spell cast, targeting, range/AoE, cost, cooldown, GCD, proc, aura stack, or periodic tick pipelines
       (`Spell.cpp`, `SpellEffects.cpp`, `SpellAuras.cpp`, `SpellAuraEffects.cpp`, `SpellMgr.*`, `SpellInfo*`);
-    - shared CoA combat helpers affecting combat math or procs across multiple classes.
+    - shared CoA combat helpers affecting combat math or procs across more than 4 finished classes.
     Read `rerun`'s `SHORT:` line (ADR 1438): `flagged and confirmed` is the regression signal (`exit 1` with `RERUN:
     REVIEW` happens when unscreened labels differ from older records). Never use `--short` outputs as counts of record.
   - **Tier 3 — Full long rerun (`conformance.py rerun --records ...`, without `--short`):** never required per PR;
-    reserved for refreshing `coa-conformance-records` and periodic/end-of-programme sweeps (a class-end run still uses
-    the long form for that single class to establish its count of record).
+    reserved for refreshing `coa-conformance-records` and manual or planned periodic full sweeps (automated periodic
+    scheduling is not yet installed; ADR 1438 O-5; a class-end run still uses the long form for that single class to
+    establish its count of record).
 - **Finished-class CoA files** (ADR 1439, ADR 1705). Every `.cpp` and `.h` file under `src/server/coa/` is in
   exactly one of three categories. A file is *owned* by a class when its name starts with that class's prefix
   (`Ascension<Class>`, table `CLASS_FILE_PREFIXES` in `tools/check_source.py`, classes 12-32) followed by an
@@ -1275,6 +1276,7 @@ controller included (ADR 0657). That file is the single source; do not copy it i
 - **`cooldown_gate` has no trigger-kind registry.** It still has branches in `conformance.py`'s trigger table,
   `triggers.checked_entry` and `trigger_plan`, the compare part-judge table and the coverage evidence table; a new
   trigger kind edits those shared files until a follow-up gives it a registry like the behaviour kinds.
-- **Conformance triage relies on diff review and periodic full sweeps** (ADR 0591, ADR 1439, ADR 1705). The
-  `conformance_reruns` output is printed rather than enforced (`enforced: false`), Tier 0/1 exemptions are verified in
-  PR review from the stated evidence, and the snapshot check runs only locally (ADR 0590).
+- **Conformance triage relies on diff review; periodic full sweeps are pending** (ADR 0591, ADR 1438 O-5, ADR 1439,
+  ADR 1705). The `conformance_reruns` output is printed rather than enforced (`enforced: false`), Tier 0/1 exemptions
+  are verified in PR review from the stated evidence, the automated periodic full long sweep is not yet installed
+  (manual owner refreshes only until ADR 1438 O-5 is decided), and the snapshot check runs only locally (ADR 0590).

@@ -377,7 +377,8 @@ Starcaller, Sun Cleric, Primalist, Reaper, Runemaster, Stormbringer) keep the SH
 (ADR 0590). The `conformance` suite runs `snapshots.py check --class N` for each: it regenerates the class and names
 the files that differ. It needs the DBC set, so GitHub CI skips it and the local source stage is the guard; run it
 before every PR. When a difference is intended, `python -B snapshots.py write --class N` and commit the digest file
-with the change. A change to a shared engine file (`Unit.cpp`, `Spell.cpp`, ...) does not change the digests; the
-source stage then prints `conformance.py rerun --short` for strict-necessity triage (ADR 0591, ADR 1437, ADR 1705). A
-changed file of a finished class, or a shared CoA file, prints an advisory `--short` rerun the same way (ADR 1439, ADR
-1705).
+with the change. A change to a shared engine file (`Unit.cpp`, `Spell.cpp`, ...) or a shared CoA file does not change
+the digests; the source stage then prints `conformance.py rerun --short` for strict-necessity triage, where Tier 2
+combat changes affecting more than four finished classes require the cross-class short screen (ADR 0591, ADR 1437,
+ADR 1439, ADR 1705). A changed file owned by a finished class prints an advisory `--class N --short` rerun (ADR 1439,
+ADR 1705).

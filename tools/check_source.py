@@ -173,13 +173,14 @@ CLIENT_COMPAT_PATHS = [COA_TESTS + 'client_compat/*', COA_TESTS + 'core_integrat
 
 ENGINE_FILE_RULE = (
     'a shared engine file changed: apply strict-necessity triage (docs/coa/class-conformance.md 14.5, ADR 1705) -- '
-    'skip for Tier 0 out-of-scope changes, narrow to --class N --short for Tier 1 bounded changes (<= 4 classes), or '
-    'run the cross-class short screen below for Tier 2 global combat/stat/spell changes; state the tier and reason in '
-    'the PR')
+    'skip for Tier 0 out-of-scope changes, narrow to --class N --short for Tier 1 bounded changes (<= 4 classes), '
+    'or run the required cross-class short screen below for Tier 2 combat/stat/spell changes (> 4 classes); state '
+    'the tier and reason in the PR')
 SHARED_CLASS_FILE_RULE = (
-    'advisory, not required: a shared CoA file changed; apply strict-necessity triage (docs/coa/class-conformance.md '
-    '14.5, ADR 1705) and run the short screen below only when global combat/stat/spell paths can reach multiple '
-    'finished classes')
+    'a shared CoA file changed: apply strict-necessity triage (docs/coa/class-conformance.md 14.5, ADR 1705) -- '
+    'skip for Tier 0 out-of-scope changes, narrow to --class N --short for Tier 1 bounded changes (<= 4 classes), '
+    'or run the required cross-class short screen below for Tier 2 combat/stat/spell changes (> 4 classes); state '
+    'the tier and reason in the PR')
 CLASS_FILE_RULE = (
     "advisory, not required: a finished class's own files changed; run focused scenarios or the short command below "
     'when the change can move its measurements (docs/coa/class-conformance.md 14.5, ADR 1705)')
@@ -305,7 +306,7 @@ def conformance_reruns(paths, root=ROOT):
                for entry in finished if entry['class_id'] in selected for name in entry['generations']]
     rule = ENGINE_FILE_RULE if engine else SHARED_CLASS_FILE_RULE if shared else CLASS_FILE_RULE
     return {'engine_files': engine, 'shared_class_files': shared, 'class_files': owned,
-            'advisory': not engine, 'enforced': False, 'rule': rule,
+            'advisory': not everything, 'enforced': False, 'rule': rule,
             'command': rerun_invocation() if everything else rerun_invocation(selected), 'classes': classes}
 
 

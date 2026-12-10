@@ -34,8 +34,9 @@
   - Tier 0 (out-of-scope telemetry/opt-in hooks, Battleground/Challenge/instance-only logic, PvP-only items,
     non-combat edits): skip with no owner waiver needed.
   - Tier 1 (guarded/bounded to `<= 4` finished classes): run targeted scenarios or `--class N --short` only.
-  - Tier 2 (unguarded global combat, stat, or spell pipeline affecting `> 4` finished classes): run the printed
-    `conformance.py rerun --short --records <clone>/records.json` screen (never a full long rerun per PR).
+  - Tier 2 (combat, stat, or spell pipeline affecting `> 4` finished classes — unguarded or guarded — or unbounded
+    scope): run the printed `conformance.py rerun --short --records <clone>/records.json` screen (never a full long
+    rerun per PR).
   - Finished-class own CoA files stay advisory (`verify_all` focused filters or `--class N --short`).
   Read `--short`'s `SHORT:` line, not the exit status alone (unchanged code ends `RERUN: REVIEW`); a
   `flagged and confirmed` family is a regression to investigate. Never use short-rerun outputs as a class's count of
