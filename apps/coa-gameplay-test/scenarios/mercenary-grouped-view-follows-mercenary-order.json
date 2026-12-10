@@ -79,6 +79,17 @@
       "stacks": 1
     },
     {
+      "action": "learn",
+      "label": "Both priests know Lesser Heal",
+      "actor": "human",
+      "spell": 2050
+    },
+    {
+      "action": "learn",
+      "actor": "undead",
+      "spell": 2050
+    },
+    {
       "action": "group",
       "label": "The two priests group up",
       "actor": "human",
