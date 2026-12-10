@@ -15,6 +15,7 @@ namespace BattlegroundSeason
         BattlegroundTypeId TypeId = BATTLEGROUND_TYPE_NONE;
         BattlegroundTypeId ReplacesTypeId = BATTLEGROUND_TYPE_NONE;
         uint16 GameEventId = 0;
+        bool Enabled = true;
     };
 
     using EventActive = std::function<bool(uint16)>;
@@ -30,6 +31,8 @@ namespace BattlegroundSeason
     AC_GAME_API BattlegroundTypeId CreditType(BattlegroundTypeId typeId);
     AC_GAME_API BattlegroundTypeId ReplacementFor(BattlegroundTypeId typeId, EventActive const& active,
         CanHost const& canHost);
+    AC_GAME_API bool SetEnabled(BattlegroundTypeId seasonalTypeId, bool enabled);
+    AC_GAME_API std::vector<Season> All();
     AC_GAME_API std::vector<Ctf::RandomCandidate> SeasonalPool(std::vector<Ctf::RandomCandidate> pool,
         std::function<BattlegroundTypeId(BattlegroundTypeId)> const& replacement);
     AC_GAME_API void RegisterForTest(Season season);

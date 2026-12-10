@@ -369,6 +369,7 @@ SHIPPED_EXCLUSIVE = {'personal-bank-gold-refund-mail', 'personal-bank-gold-refun
                      'random-battleground-still-starts', 'winter-warsong-gulch-season',
                      'winter-arathi-basin-season', 'winter-season-off-uses-normal-maps',
                      'random-battleground-winter-season', 'winter-season-gm-fallback',
+                     'winter-season-switch-command',
                      'winter-warsong-gulch-season-groups',
                      'who-hides-bots', 'who-hides-high-risk-and-mercenary', 'who-lists-bots',
                      'wildcard-season-event',

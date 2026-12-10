@@ -59,7 +59,8 @@ void BattlegroundSeason::Load(std::function<bool(BattlegroundTypeId)> const& has
     uint32 oldMSTime = getMSTime();
     Seasons.clear();
 
-    QueryResult result = WorldDatabase.Query("SELECT TypeId, ReplacesTypeId, GameEventId FROM coa_battleground_season");
+    QueryResult result = WorldDatabase.Query(
+        "SELECT TypeId, ReplacesTypeId, GameEventId, Enabled FROM coa_battleground_season");
     if (!result)
     {
         LOG_INFO("server.loading", ">> Loaded 0 battleground seasons. DB table `coa_battleground_season` is empty.");
@@ -70,7 +71,7 @@ void BattlegroundSeason::Load(std::function<bool(BattlegroundTypeId)> const& has
     {
         Field* fields = result->Fetch();
         Season const season{BattlegroundTypeId(fields[0].Get<uint32>()), BattlegroundTypeId(fields[1].Get<uint32>()),
-            fields[2].Get<uint16>()};
+            fields[2].Get<uint16>(), fields[3].Get<bool>()};
 
         std::string const error = CheckSeason(season, hasTemplate, eventExists, classFits);
         if (!error.empty())
@@ -107,10 +108,29 @@ BattlegroundTypeId BattlegroundSeason::ReplacementFor(BattlegroundTypeId typeId,
     CanHost const& canHost)
 {
     for (auto const& [seasonalTypeId, season] : Seasons)
-        if (season.ReplacesTypeId == typeId && active(season.GameEventId) && canHost(seasonalTypeId))
+        if (season.Enabled && season.ReplacesTypeId == typeId && active(season.GameEventId) && canHost(seasonalTypeId))
             return seasonalTypeId;
 
     return BATTLEGROUND_TYPE_NONE;
+}
+
+bool BattlegroundSeason::SetEnabled(BattlegroundTypeId seasonalTypeId, bool enabled)
+{
+    auto itr = Seasons.find(seasonalTypeId);
+    if (itr == Seasons.end())
+        return false;
+
+    itr->second.Enabled = enabled;
+    return true;
+}
+
+std::vector<BattlegroundSeason::Season> BattlegroundSeason::All()
+{
+    std::vector<Season> seasons;
+    for (auto const& [typeId, season] : Seasons)
+        seasons.push_back(season);
+
+    return seasons;
 }
 
 std::vector<Ctf::RandomCandidate> BattlegroundSeason::SeasonalPool(std::vector<Ctf::RandomCandidate> pool,

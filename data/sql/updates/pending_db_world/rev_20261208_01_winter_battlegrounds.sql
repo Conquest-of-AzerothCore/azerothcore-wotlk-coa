@@ -11,13 +11,23 @@ CREATE TABLE IF NOT EXISTS `coa_battleground_season` (
   `TypeId` int unsigned NOT NULL,
   `ReplacesTypeId` int unsigned NOT NULL,
   `GameEventId` smallint unsigned NOT NULL,
+  `Enabled` tinyint unsigned NOT NULL DEFAULT 1,
   PRIMARY KEY (`TypeId`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+SET @has_enabled := (SELECT COUNT(*) FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = DATABASE()
+    AND TABLE_NAME = 'coa_battleground_season' AND COLUMN_NAME = 'Enabled');
+SET @add_enabled := IF(@has_enabled = 0,
+    'ALTER TABLE `coa_battleground_season` ADD COLUMN `Enabled` TINYINT UNSIGNED NOT NULL DEFAULT 1',
+    'DO 0');
+PREPARE add_enabled FROM @add_enabled;
+EXECUTE add_enabled;
+DEALLOCATE PREPARE add_enabled;
+
 DELETE FROM `coa_battleground_season` WHERE `TypeId` IN (34, 35);
-INSERT INTO `coa_battleground_season` (`TypeId`, `ReplacesTypeId`, `GameEventId`) VALUES
-(34, 3, 2),
-(35, 2, 2);
+INSERT INTO `coa_battleground_season` (`TypeId`, `ReplacesTypeId`, `GameEventId`, `Enabled`) VALUES
+(34, 3, 2, 1),
+(35, 2, 2, 1);
 
 DELETE FROM `game_graveyard` WHERE `ID` IN (5821, 5822, 5967, 5968, 5969, 5970, 5971, 5972, 5973, 5974, 5975, 5976, 5977);
 INSERT INTO `game_graveyard` (`ID`, `Map`, `x`, `y`, `z`, `Comment`) VALUES

@@ -84,6 +84,32 @@ TEST(BattlegroundSeasonData, NoReplacementOutsideTheEvent)
         BATTLEGROUND_TYPE_NONE);
 }
 
+TEST(BattlegroundSeasonData, SwitchedOffSeasonLeavesTheNormalTypeWhileItsEventRuns)
+{
+    RegisterWinterSeasons();
+    EXPECT_TRUE(BattlegroundSeason::SetEnabled(ArathiWinter, false));
+    EXPECT_EQ(WinterReplacement(BATTLEGROUND_AB), BATTLEGROUND_TYPE_NONE);
+    EXPECT_EQ(WinterReplacement(BATTLEGROUND_WS), WarsongWinter);
+    EXPECT_TRUE(BattlegroundSeason::IsSeasonal(ArathiWinter));
+    EXPECT_EQ(BattlegroundSeason::CreditType(ArathiWinter), BATTLEGROUND_AB);
+}
+
+TEST(BattlegroundSeasonData, SwitchedBackOnSeasonIsPickedAgain)
+{
+    RegisterWinterSeasons();
+    BattlegroundSeason::SetEnabled(ArathiWinter, false);
+    EXPECT_TRUE(BattlegroundSeason::SetEnabled(ArathiWinter, true));
+    EXPECT_EQ(WinterReplacement(BATTLEGROUND_AB), ArathiWinter);
+}
+
+TEST(BattlegroundSeasonData, SetEnabledRefusesTypesWithoutASeason)
+{
+    RegisterWinterSeasons();
+    EXPECT_FALSE(BattlegroundSeason::SetEnabled(BATTLEGROUND_AB, false));
+    EXPECT_FALSE(BattlegroundSeason::SetEnabled(AkhenCityRuins, false));
+    EXPECT_EQ(WinterReplacement(BATTLEGROUND_AB), ArathiWinter);
+}
+
 TEST(BattlegroundSeasonData, NoReplacementWhenTheSeasonalTypeCannotHost)
 {
     RegisterWinterSeasons();
