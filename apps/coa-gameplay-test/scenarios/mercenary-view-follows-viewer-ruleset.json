@@ -42,6 +42,34 @@
       "ms": 3000
     },
     {
+      "action": "area_trigger",
+      "label": "Enter the Goldshire inn",
+      "actor": "mercenary",
+      "id": 562
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the inn lets the mercenary rest",
+      "actor": "mercenary",
+      "metric": "resting",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "area_trigger",
+      "label": "Enter the Goldshire inn",
+      "actor": "viewer",
+      "id": 562
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the inn lets the viewer rest",
+      "actor": "viewer",
+      "metric": "resting",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
       "action": "assert",
       "label": "SETUP: the viewer starts in PvE Mode",
       "actor": "viewer",
