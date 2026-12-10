@@ -1,5 +1,4 @@
 /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
-#include "AscensionBattlegroundCombat.h"
 #include "AscensionSunCleric.h"
 #include "AscensionSunClericData.h"
 #include "ObjectAccessor.h"
@@ -216,6 +215,21 @@ public:
                     spell->SetScriptValue(key,sunslam->GetScriptValue(key));
             return;
         }
+        if (Named(info, 800617) && player->HasAura(HolyForm) && player->HasAura(300353))
+            if (Unit* primary = spell->m_targets.GetUnitTarget())
+            {
+                uint32 struck = 0;
+                for (Unit* enemy : Nearby(primary, 8))
+                {
+                    if (struck == 5)
+                        break;
+                    if (enemy != primary && player->IsValidAttackTarget(enemy))
+                    {
+                        spell->AddUnitTargetForScript(enemy, 7);
+                        ++struck;
+                    }
+                }
+            }
         for (uint32 id : SunClericFinite)
             if (Select(id, info))
                 if (Aura* aura = player->GetAura(id))
@@ -389,28 +403,8 @@ public:
                 if (player->HasAura(HolyForm) && player->HasAura(300353))
                     Copy(player, player, 805489, copied);
             }
-            if (player->HasAura(HolyForm) && player->HasAura(300353))
-            {
-                if (Named(info, 800614))
-                    Mana(player, CalculatePct(player->GetMaxPower(POWER_MANA), Amount(504722)));
-                if (Named(info, 800617) && !spell->IsTriggered())
-                {
-                    uint32 count = 0;
-                    for (Unit* enemy : Nearby(target, 8))
-                        if (enemy != target && player->IsValidAttackTarget(enemy) && count++ < 5)
-                        {
-                            int32 cleaveDamage = damage
-                                ? std::max<int32>(1, int32(std::llround(double(damage) *
-                                    double(AscensionBattlegroundCombat::UnscaledFactor(player, enemy, info, false)))))
-                                : 0;
-                            SpellNonMeleeDamage extra(player, enemy, info, info->GetSchoolMask());
-                            player->CalculateSpellDamageTaken(&extra, cleaveDamage, info);
-                            Unit::DealDamageMods(enemy, extra.damage, &extra.absorb);
-                            player->SendSpellNonMeleeDamageLog(&extra);
-                            player->DealSpellDamage(&extra, true);
-                        }
-                }
-            }
+            if (Named(info, 800614) && player->HasAura(HolyForm) && player->HasAura(300353))
+                Mana(player, CalculatePct(player->GetMaxPower(POWER_MANA), Amount(504722)));
         }
         if (info->Id == 800691 || info->Id == 802566)
             if (uint32 const dealt = spell->GetScriptHealthLeechDamage())
