@@ -604,8 +604,13 @@ class spell_ascension_sun_cleric_ability : public SpellScript
             {
                 float amount = GetEffectValue() + 1.5f * player->SpellBaseHealingBonusDone(SPELL_SCHOOL_MASK_HOLY);
                 for (Unit* enemy : Nearby(ally, Radius(804252)))
-                    if (player->IsValidAttackTarget(enemy) && ally->HasInArc(float(M_PI), enemy))
-                        Copy(player, enemy, 804252, uint32(std::max(0.0f, amount)));
+                    if (player->IsValidAttackTarget(enemy) && ally->IsValidAttackTarget(enemy) &&
+                        ally->HasInArc(float(M_PI), enemy))
+                    {
+                        Copy(ally, enemy, 804252, uint32(std::max(0.0f, amount)));
+                        if (ally != player && player->HasAura(572885))
+                            Cast(player, enemy, 572886);
+                    }
             }
             else
                 Cast(player, ally, id == 804253 ? 680889 : id == 804254 ? 680888 : 680911);
