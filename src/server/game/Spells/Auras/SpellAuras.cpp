@@ -2076,6 +2076,10 @@ bool Aura::CanStackWith(Aura const* existingAura) const
         // xinef: desecration lag fix - bound this condition to periodics
         if (sameCaster && GetSpellInfo()->Id == existingSpellInfo->Id && GetSpellInfo()->HasAura(SPELL_AURA_PERIODIC_DAMAGE))
             return false;
+        // CoA: a target takes ticks from one Reaper Deathwind (800174, 502989-503000) per caster.
+        uint32 const id = GetSpellInfo()->Id;
+        if (sameCaster && id == existingSpellInfo->Id && (id == 800174 || (id >= 502989 && id <= 503000)))
+            return false;
         return true;
     }
 
