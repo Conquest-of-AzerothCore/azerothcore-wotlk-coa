@@ -38,7 +38,7 @@ void KeepRevelationSide(Player* player, Spell* spell)
         {
             bool const friendly = player->IsFriendlyTo(unit);
             target.effectMask &= ~(1 << (friendly ? EFFECT_0 : EFFECT_1));
-            if (friendly && target.missCondition != SPELL_MISS_IMMUNE)
+            if (friendly && (target.missCondition == SPELL_MISS_MISS || target.missCondition == SPELL_MISS_RESIST))
                 target.missCondition = SPELL_MISS_NONE;
         }
 }
