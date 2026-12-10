@@ -12981,8 +12981,15 @@
       "expected": 1,
       "wait_ms": 1500,
       "expire_ms": 500,
-      "void_on_cast_failure": true,
-      "observe_source": "Stock control for the 800088 radius edge (G-29): Trueshot Aura 19506 (family 9) Effect[1] and Effect[2] are SPELL_EFFECT_APPLY_AREA_AURA_RAID (65) with TargetA 1 and EffectRadiusIndex 12 (100 yd), the shape 800088 takes after Ranger ADR 0022; no CoA code or SQL changes 19506 (only spell_group 2000180 lists it). The caster's aura reaches an ally within 100 yd plus both combat reaches: UnitAura::FillTargetMap (SpellAuras.cpp:2927-2934) searches with CalcRadius 100 (EffectRadiusIndex 12, SpellInfo.cpp:624-638) and AnyGroupedUnitInObjectRangeCheck calls IsWithinDistInMap (GridNotifiers.h:1051), whose defaults add the caster's and the ally's GetObjectSize (Object.h:550, Object.cpp:1257-1264), the combat reach 1.5 each (Object.cpp:2898-2900, measured by t11a prove-03), with a strict test and no leeway: predicted edge 100 + 1.5 + 1.5 = 103.0 yd (dz 0). The same Ranger casts 19506 with a lone grouped ally at 102.75 yd (distance_2d precondition within 0.05); the ally's aura 19506 read 1500 ms after the cast is expected 1. Trueshot Aura 19506 carries SPELL_ATTR0_PASSIVE in the server set, so the harness's learn of the trigger applies it at the scenario start and the ally holds it in both phases: before 1 and after 1."
+      "void_on_cast_failure": {
+        "except": [
+          [
+            19506,
+            27
+          ]
+        ]
+      },
+      "observe_source": "Stock control for the 800088 radius edge (G-29): Trueshot Aura 19506 (family 9) Effect[1] and Effect[2] are SPELL_EFFECT_APPLY_AREA_AURA_RAID (65) with TargetA 1 and EffectRadiusIndex 12 (100 yd), the shape 800088 takes after Ranger ADR 0022; no CoA code or SQL changes 19506 (only spell_group 2000180 lists it). The caster's aura reaches an ally within 100 yd plus both combat reaches: UnitAura::FillTargetMap (SpellAuras.cpp:2927-2934) searches with CalcRadius 100 (EffectRadiusIndex 12, SpellInfo.cpp:624-638) and AnyGroupedUnitInObjectRangeCheck calls IsWithinDistInMap (GridNotifiers.h:1051), whose defaults add the caster's and the ally's GetObjectSize (Object.h:550, Object.cpp:1257-1264), the combat reach 1.5 each (Object.cpp:2898-2900, measured by t11a prove-03), with a strict test and no leeway: predicted edge 100 + 1.5 + 1.5 = 103.0 yd (dz 0). The same Ranger casts 19506 with a lone grouped ally at 102.75 yd (distance_2d precondition within 0.05); the ally's aura 19506 read 1500 ms after the cast is expected 1. Trueshot Aura 19506 carries SPELL_ATTR0_PASSIVE in the server set, so the harness's learn of the trigger applies it at the scenario start (the cast attempt is refused with SPELL_FAILED_DONT_REPORT (27), exempted via void_on_cast_failure.except) and the ally holds it in both phases: before 1 and after 1."
     },
     {
       "spell": 800088,
@@ -13025,8 +13032,15 @@
       "expected": 0,
       "wait_ms": 1500,
       "expire_ms": 500,
-      "void_on_cast_failure": true,
-      "observe_source": "Stock control for the 800088 radius edge (G-29): Trueshot Aura 19506 (family 9) Effect[1] and Effect[2] are SPELL_EFFECT_APPLY_AREA_AURA_RAID (65) with TargetA 1 and EffectRadiusIndex 12 (100 yd), the shape 800088 takes after Ranger ADR 0022; no CoA code or SQL changes 19506 (only spell_group 2000180 lists it). The caster's aura reaches an ally within 100 yd plus both combat reaches: UnitAura::FillTargetMap (SpellAuras.cpp:2927-2934) searches with CalcRadius 100 (EffectRadiusIndex 12, SpellInfo.cpp:624-638) and AnyGroupedUnitInObjectRangeCheck calls IsWithinDistInMap (GridNotifiers.h:1051), whose defaults add the caster's and the ally's GetObjectSize (Object.h:550, Object.cpp:1257-1264), the combat reach 1.5 each (Object.cpp:2898-2900, measured by t11a prove-03), with a strict test and no leeway: predicted edge 100 + 1.5 + 1.5 = 103.0 yd (dz 0). The same Ranger casts 19506 with a lone grouped ally at 103.25 yd (distance_2d precondition within 0.05); the ally's aura 19506 read 1500 ms after the cast is expected 0. Trueshot Aura 19506 carries SPELL_ATTR0_PASSIVE in the server set, so it is on the caster from the scenario start; the ally at 103.25 yd reads 0 in both phases."
+      "void_on_cast_failure": {
+        "except": [
+          [
+            19506,
+            27
+          ]
+        ]
+      },
+      "observe_source": "Stock control for the 800088 radius edge (G-29): Trueshot Aura 19506 (family 9) Effect[1] and Effect[2] are SPELL_EFFECT_APPLY_AREA_AURA_RAID (65) with TargetA 1 and EffectRadiusIndex 12 (100 yd), the shape 800088 takes after Ranger ADR 0022; no CoA code or SQL changes 19506 (only spell_group 2000180 lists it). The caster's aura reaches an ally within 100 yd plus both combat reaches: UnitAura::FillTargetMap (SpellAuras.cpp:2927-2934) searches with CalcRadius 100 (EffectRadiusIndex 12, SpellInfo.cpp:624-638) and AnyGroupedUnitInObjectRangeCheck calls IsWithinDistInMap (GridNotifiers.h:1051), whose defaults add the caster's and the ally's GetObjectSize (Object.h:550, Object.cpp:1257-1264), the combat reach 1.5 each (Object.cpp:2898-2900, measured by t11a prove-03), with a strict test and no leeway: predicted edge 100 + 1.5 + 1.5 = 103.0 yd (dz 0). The same Ranger casts 19506 with a lone grouped ally at 103.25 yd (distance_2d precondition within 0.05); the ally's aura 19506 read 1500 ms after the cast is expected 0. Trueshot Aura 19506 carries SPELL_ATTR0_PASSIVE in the server set, so it is on the caster from the scenario start (the cast attempt is refused with SPELL_FAILED_DONT_REPORT (27), exempted via void_on_cast_failure.except); the ally at 103.25 yd reads 0 in both phases."
     },
     {
       "spell": 707319,
@@ -19109,7 +19123,14 @@
       },
       "wait_ms": 1500,
       "expire_ms": 500,
-      "void_on_cast_failure": true,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            562301,
+            27
+          ]
+        ]
+      },
       "gate_spell": 562301,
       "gate_timing": "start",
       "setup_casts": [
@@ -19118,6 +19139,13 @@
       "setup_target": "dummy",
       "setup_wait_ms": 1600,
       "trigger_reset_after_setup": true,
+      "after_setup_stacks": [
+        {
+          "spell": 562301,
+          "actor": "dummy",
+          "stacks": 1
+        }
+      ],
       "name": "Befriend Beast (a second beast is not befriended while the first is held)",
       "kind": "metric_delta",
       "variant": "second_refused",
@@ -19125,7 +19153,7 @@
       "before_expected": 0,
       "expected": 0,
       "measure_actor": "area1",
-      "observe_source": "Befriend Beast 562301 Effect[0] aura 2 SPELL_AURA_MOD_POSSESS, TargetCreatureType Beast. Two Timber Wolf 69 creatures (creature_template type 1 = Beast, level 60 fixtures) stand 10 yd (the dummy, beast A) and 12 yd (area1, beast B) from the caster. Befriend is cast at A (setup, 1600 ms), the possess aura on A is read to be present, then Befriend is cast at B and the possess aura on B is read: 0 (at most one beast held). The caster possessing A cannot send a cast of its own (SpellHandler.cpp:510-514, 533-536 drop the packet), so the read is the outcome state, not a refusal code. Control: second_control reads 1 on B when nothing is held."
+      "observe_source": "Befriend Beast 562301 Effect[0] aura 2 SPELL_AURA_MOD_POSSESS, TargetCreatureType Beast. Two Timber Wolf 69 creatures (creature_template type 1 = Beast, level 60 fixtures) stand 10 yd (the dummy, beast A) and 12 yd (area1, beast B) from the caster. Befriend is cast at A (setup, 1600 ms), the possess aura on A is read at 1 stack (after_setup_stacks), then Befriend is cast at B and the possess aura on B is read: 0 (at most one beast held). The caster possessing A cannot send a cast of its own (SpellHandler.cpp refuses it with SPELL_FAILED_DONT_REPORT (27), exempted via void_on_cast_failure.except). Control: second_control reads 1 on B when nothing is held."
     },
     {
       "spell": 562301,
@@ -19146,7 +19174,14 @@
       },
       "wait_ms": 1500,
       "expire_ms": 500,
-      "void_on_cast_failure": true,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            562301,
+            27
+          ]
+        ]
+      },
       "gate_spell": 562301,
       "gate_timing": "start",
       "setup_casts": [
@@ -19162,7 +19197,7 @@
       "before_expected": 0,
       "expected": 1,
       "measure_actor": "dummy",
-      "observe_source": "Befriend Beast 562301 Effect[0] aura 2 SPELL_AURA_MOD_POSSESS, TargetCreatureType Beast. Two Timber Wolf 69 creatures (creature_template type 1 = Beast, level 60 fixtures) stand 10 yd (the dummy, beast A) and 12 yd (area1, beast B) from the caster. The same two casts as second_refused; the possess aura on A reads 1 after the second cast (A 1 / B 0 is the stock outcome)."
+      "observe_source": "Befriend Beast 562301 Effect[0] aura 2 SPELL_AURA_MOD_POSSESS, TargetCreatureType Beast. Two Timber Wolf 69 creatures (creature_template type 1 = Beast, level 60 fixtures) stand 10 yd (the dummy, beast A) and 12 yd (area1, beast B) from the caster. The same two casts as second_refused (second cast refused with SPELL_FAILED_DONT_REPORT (27), exempted via void_on_cast_failure.except); the possess aura on A reads 1 after the second cast (A 1 / B 0 is the stock outcome)."
     },
     {
       "spell": 804669,
@@ -21196,7 +21231,14 @@
       "before_expected": 0,
       "wait_ms": 100,
       "expire_ms": 500,
-      "void_on_cast_failure": true,
+      "void_on_cast_failure": {
+        "except": [
+          [
+            557328,
+            63
+          ]
+        ]
+      },
       "after_trigger_casts": [
         {
           "spell": 557328,
@@ -21211,7 +21253,7 @@
           8800
         ]
       },
-      "observe_source": "Outmaneuver 557325 applies the window 557326 (DurationIndex 31, 8000 ms, $557326d) and teaches Decoy Strike 557328 (spell_ascension_outmaneuver::Begin); ranger_decoy_target forces the strike onto the marked unit while the window, a live owned decoy and the mark hold. The window's end (aura_ascension_decoy_window::Clear) unlearns 557328, so a later cast packet is dropped by WorldSession::HandleCastSpellOpcode (spell not in the spellbook) with no SMSG_CAST_FAILED. Reactivation is a direct cast of 557328 (mentor M-r35 item 5). The same cast with the strike 8500 ms later: no 557328 damage event (0 and 0). The reading is stamped in game time [8150, 8800] ms after the cast, 100 ms after the attempt, so the attempt comes after the 8000 ms window ended; with strike_in_window the end lies in (7400, 8700] ms. A refused Outmaneuver or strike (SMSG_CAST_FAILED) voids the run."
+      "observe_source": "Outmaneuver 557325 applies the window 557326 (DurationIndex 31, 8000 ms, $557326d) and teaches Decoy Strike 557328 (spell_ascension_outmaneuver::Begin); ranger_decoy_target forces the strike onto the marked unit while the window, a live owned decoy and the mark hold. The window's end (aura_ascension_decoy_window::Clear) unlearns 557328, so a later cast attempt is refused with SPELL_FAILED_NOT_KNOWN (63), exempted via void_on_cast_failure.except. Reactivation is a direct cast of 557328 (mentor M-r35 item 5). The same cast with the strike 8500 ms later: no 557328 damage event (0 and 0). The reading is stamped in game time [8150, 8800] ms after the cast, 100 ms after the attempt, so the attempt comes after the 8000 ms window ended; with strike_in_window the end lies in (7400, 8700] ms. Any other cast refusal (e.g. Outmaneuver itself) voids the run."
     },
     {
       "spell": 557325,

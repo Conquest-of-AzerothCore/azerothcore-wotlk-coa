@@ -5,7 +5,7 @@
     "all": {
       "arguments": [],
       "files": {
-        "manifest.json": "1bc10c598999f77c3f8514813ae897def6dda6d8f2e24b5390f4251f0194a2a6",
+        "manifest.json": "85a288ef814f10f7de842e71f02e48c9b91765ca6c080fc691931b003dc6f796",
         "scenarios/conformance-tinker-behaviour-300636-metric-delta-heavy-bomb.json": "d58178f5b897004031c98b43294b3057e4173edf6decac937a4630608ab76ccd",
         "scenarios/conformance-tinker-behaviour-300636-metric-delta-heavy-slow-lasts.json": "c6fe89a7e821db5d4a3dab30c09691b1b81ed373bbde49fbfbb85cd263e58ca1",
         "scenarios/conformance-tinker-behaviour-300636-metric-delta-heavy-slow-speed.json": "b69802feda0a5a600606c456bde6290198a91b2714fb22ae29f7e0a9cd9bf035",
@@ -909,7 +909,7 @@
         "scenarios/conformance-tinker-behaviour-653234-metric-delta-arm-auto.json": "b58c113dedcf539b856a6a93348a409cc0947406290bf538dae8059c0a42fca2",
         "scenarios/conformance-tinker-behaviour-653234-metric-delta-arm-scrap.json": "0d6db9031b10d4a5ae13ea7cfdef003774102edbd87dc84c0292d328b63f40a2",
         "scenarios/conformance-tinker-behaviour-653234-metric-delta-exact.json": "7e6a5dfb243fb4b3790208d6b4f1606eb182e601b355e1b08a169455da69aab7",
-        "scenarios/conformance-tinker-behaviour-653234-metric-delta-spell-pen.json": "9248cff8a5b010a9808cd65ba9a7afd48026b9cf35dbdb7ed6c881f4453510ee",
+        "scenarios/conformance-tinker-behaviour-653234-metric-delta-spell-pen.json": "f563d915745a90db0c047602568b3fdd8b913e87661b001f471cfd1459a9ecb0",
         "scenarios/conformance-tinker-behaviour-653234-script-hit-hit.json": "bf3fd0e287cd996dff9109ff30e3fa2bc870c6e871a311353759d545ed04b7ac",
         "scenarios/conformance-tinker-behaviour-653236-metric-delta-add.json": "4c78fb932c7aa291dced2f42aaba99c439c468c38be1f56c69413a29d414a79c",
         "scenarios/conformance-tinker-behaviour-653236-metric-delta-arm-auto.json": "f290eff5f0509e5ab650002e1ad8ecf8c0f713b2c1885ba3588efe3494765ab5",
@@ -968,7 +968,7 @@
         "scenarios/conformance-tinker-behaviour-680315-metric-delta-one-module.json": "48405b9214c5ad8cfd5e3515f3e752d6f955ff32364329607c4a9084205fd6ab",
         "scenarios/conformance-tinker-behaviour-681001-taken-hit-suit-taken.json": "492e322a112d17c8cf4587ec858b8753bcd58b1038330bf551de98321558e431",
         "scenarios/conformance-tinker-behaviour-681003-metric-delta-extender-amount.json": "df193af9a94d83c8f325434709d6c41ddd571706051c1452d8f11dee5879662e",
-        "scenarios/conformance-tinker-behaviour-681003-metric-delta-extender-cap.json": "8a4518b42e966886320507178944aa0aaa3b166e2b825a73f66aea7e3207e9d2",
+        "scenarios/conformance-tinker-behaviour-681003-metric-delta-extender-cap.json": "052b9b2bacc090b5cbb33a7a2963b71a2096083636a9fac0327beea9082fab27",
         "scenarios/conformance-tinker-behaviour-681003-metric-delta-extender-lasts-event-gone.json": "ee81a7b0a770b489d41319c5eddd89c7b1163a9db6ae07db936da76e7b524a49",
         "scenarios/conformance-tinker-behaviour-681003-metric-delta-extender-lasts-event-held.json": "33f41a62166ad819fbfb8c0869709cb0ce96ba5ee03a675d74aa2bcda5e11880",
         "scenarios/conformance-tinker-behaviour-681003-metric-delta-extender-lasts.json": "727a4242502893fbc9d7ca6210f2903534e55eeb565ccceeafa6609b742f845c",
