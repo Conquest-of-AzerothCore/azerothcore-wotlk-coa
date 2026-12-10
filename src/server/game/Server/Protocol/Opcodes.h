@@ -1424,6 +1424,10 @@ enum Opcodes : uint16
     // Reset Instances list entry (C_LootLockout.ResetInstanceDifficulty(), u32 map, u8 difficulty).
     CMSG_RESET_INSTANCE                             = 0x58C,
     CMSG_COA_SET_DUNGEON_DIFFICULTY                  = 0x773,
+    // Death window Last Checkpoint: the client offers it while the server has checkpoints on (u8 enabled) and
+    // the button sends the request (u8 1). Above NUM_MSG_TYPES; the client hash-dispatches the SMSG.
+    SMSG_COA_CHECKPOINTS_ENABLED                    = 0x767,
+    CMSG_COA_RESPAWN_AT_CHECKPOINT                  = 0x774,
     // Spell Activation Overlay (the "proc glow" the client paints on the
     // action button of the marked spell). Client handlers: 0x9B1 -> 0x10235A90
     // (fires Lua SPELL_ACTIVATION_SHOW), 0x9B2 -> 0x10235840 (SPELL_ACTIVATION_HIDE).

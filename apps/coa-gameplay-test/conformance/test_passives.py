@@ -11,11 +11,12 @@ from unittest import mock
 import compare
 from classes import PROGRESSION_HEADER as HEADER, ClassSpell, class_spells, table_rows
 from passives import (ALIASED_REASON_MARKER, AURA_STATE_METRIC, FAMILIES, MAX_SPELLMOD, PARRY_CHANCE, PASSIVE_DELTA,
-                      PHRASES, STAT_EXACT_METRIC, STAT_METRIC, MetricPlan, NotModelled, PassiveTarget,
-                      active_class_ranks, classify, crit_plans, effect_override, family_of, literal_token,
-                      named_targets, own_token, passive_effects, passive_scenario, reference_spell, stat_after_token)
+                      PHRASES, REMOVED_EFFECT, STAT_EXACT_METRIC, STAT_METRIC, MetricPlan, NotModelled, PassiveTarget,
+                      active_class_ranks, class_code_chains, class_level_ranks, classify, crit_plans, effect_override,
+                      family_of, literal_token, named_targets, own_token, passive_effects, passive_scenario,
+                      reached_ranks, reference_spell, stat_after_token)
 from procs import proc_scenario
-from profile import CASTER, load_fixture_class_file, spell_power_label, stat_label
+from profile import CASTER, load_class_file, load_fixture_class_file, spell_power_label, stat_label
 from tooltip import Displayed, Records
 from values import TARGET, dataset
 import schemas
@@ -1047,6 +1048,24 @@ class PassiveScenarioTest(unittest.TestCase):
         with self.assertRaises(NotModelled):
             reference_spell(self.class_file, Records(dataset(DBC_DIR)), 'spell_healing_taken', 0)
 
+    def test_reference_spell_honors_dmg_class_mask_for_crit_damage_bonus(self):
+        witch_hunter_path = Path(__file__).resolve().parent / 'classes' / 'witch_hunter.json'
+        witch_hunter = json.loads(witch_hunter_path.read_text(encoding='utf-8'))
+        records = Records(dataset(DBC_DIR))
+        self.assertEqual(reference_spell(witch_hunter, records, 'spell_critical_damage', 1), 681350)
+        self.assertEqual(reference_spell(witch_hunter, records, 'spell_critical_damage', 1, 8), 802269)
+        extra_spells = tuple(entry['spell'] for entry in witch_hunter.get('extra_spells', []))
+        heartless = next(spell for spell in class_spells(DBC_DIR, witch_hunter['class_id'], HEADER,
+                                                         witch_hunter['level'], extra_spells)
+                         if spell.max_rank == 680327)
+        scenario, expectations = passive_scenario(witch_hunter, heartless)
+        probe = next(step for step in scenario['steps'] if step.get('metric') == 'spell_critical_damage')
+        self.assertEqual(probe['spell'], 802269)
+        self.assertEqual(expectations[0].model['target'], 802269)
+        run.validate(scenario)
+        with self.assertRaises(NotModelled):
+            reference_spell(witch_hunter, records, 'spell_critical_damage', 1, 1)
+
     def test_points_only_effect_override_keeps_the_spell_dbc_misc_value(self):
         class_file = {'effect_overrides': [{'spell': UPHEAVE, 'effect': 0, 'base_points': 9, 'citation': 'points'}]}
         self.assertIsNone(effect_override(class_file, {UPHEAVE}, 0))
@@ -1210,6 +1229,116 @@ class RangedHasteModelTest(unittest.TestCase):
         self.assertIsNone(self.model(self.HEARTSEEKING_BOLT, armed={'weapon_set': 'Bow',
                                                                     'weapon_sets': {'Bow': {'ranged': None}}}))
         self.assertIsNone(self.model(self.HEARTSEEKING_BOLT, armed={}))
+
+
+class DisabledForeignEffectProbeTest(unittest.TestCase):
+    TARGET_SPELL = 43
+
+    class EveryEffectExists:
+        def field(self, table_name, identity, name):
+            return 64
+
+    def probes(self, disabled, effect=1, removed=()):
+        from passives import PassiveEffect, plan_probes
+        passive = PassiveEffect(spell_id=42, effect=0, aura=108, misc=0, misc_b=0, family='P1', token=None, plans=(),
+                                targets=(PassiveTarget(self.TARGET_SPELL, 'Target', True, True),), reason='')
+        class_file = {'disabled_foreign_effects': [{'spell': spell, 'effect': index, 'reason': 'seeded'}
+                                                   for spell, index in disabled],
+                      'removed_own_effects': [{'spell': spell, 'effect': index, 'reason': 'seeded'}
+                                              for spell, index in removed]}
+        return plan_probes(class_file, self.EveryEffectExists(), passive,
+                           MetricPlan('spell_effect_value', {'effect': effect}, 'add'))
+
+    def test_a_listed_target_effect_is_not_read(self):
+        (probe,) = self.probes({(self.TARGET_SPELL, 1)})
+        self.assertEqual(probe.reason, f'unmodelled: effect 1 of target {self.TARGET_SPELL} is disabled by a server '
+                                       'correction (class file disabled_foreign_effects)')
+
+    def test_without_the_entry_the_target_effect_is_read(self):
+        for disabled in (set(), {(self.TARGET_SPELL, 2)}, {(self.TARGET_SPELL + 1, 1)}):
+            with self.subTest(disabled=disabled):
+                (probe,) = self.probes(disabled, removed=disabled)
+                self.assertEqual(probe.reason, '')
+                self.assertEqual(probe.fields, {'effect': 1, 'spell': self.TARGET_SPELL})
+
+    def test_a_removed_target_effect_is_not_read(self):
+        (probe,) = self.probes(set(), removed={(self.TARGET_SPELL, 1)})
+        self.assertEqual(probe.reason, f'unmodelled: effect 1 of target {self.TARGET_SPELL} is an ' + REMOVED_EFFECT)
+
+
+
+@unittest.skipUnless(DBC_DIR.is_dir(), f'client DBC set not found at {DBC_DIR}')
+class RemovedOwnEffectPassiveTest(unittest.TestCase):
+    CHOP_SHOP = 704953
+    BOUNDLESS_FURY = 704954
+
+    @classmethod
+    def setUpClass(cls):
+        cls.class_file = load_class_file(17)
+
+    def without(self, spell_id: int, effect: int) -> dict:
+        kept = [entry for entry in self.class_file['removed_own_effects']
+                if (entry['spell'], entry['effect']) != (spell_id, effect)]
+        return {**self.class_file, 'removed_own_effects': kept}
+
+    def effect(self, class_file: dict, spell_id: int, effect: int):
+        spell = ClassSpell(spell_id, '', (spell_id,), spell_id, 1, True)
+        return next(found for found in passive_effects(class_file, spell) if found.effect == effect)
+
+    def test_a_removed_own_effect_is_unmodelled_with_no_plan(self):
+        for spell_id in (self.CHOP_SHOP, self.BOUNDLESS_FURY):
+            with self.subTest(spell=spell_id):
+                effect = self.effect(self.class_file, spell_id, 1)
+                self.assertEqual(effect.reason, 'unmodelled: ' + REMOVED_EFFECT)
+                self.assertEqual(effect.plans, ())
+
+    def test_without_the_entry_the_effect_is_read_as_a_spell_modifier(self):
+        for spell_id in (self.CHOP_SHOP, self.BOUNDLESS_FURY):
+            with self.subTest(spell=spell_id):
+                effect = self.effect(self.without(spell_id, 1), spell_id, 1)
+                self.assertEqual(effect.family, 'P1')
+                self.assertTrue(effect.plans)
+
+    def test_an_already_unmodelled_removed_effect_keeps_its_reason(self):
+        witch_hunter = load_class_file(15)
+        evil_doers = 681328
+        self.assertIn((evil_doers, 0), {(entry['spell'], entry['effect'])
+                                        for entry in witch_hunter['removed_own_effects']})
+        effect = self.effect(witch_hunter, evil_doers, 0)
+        self.assertEqual(effect.reason, 'unmodelled: no own token and no sibling token with equal points')
+
+    def test_chop_shop_keeps_no_passive_scenario(self):
+        spell = ClassSpell(self.CHOP_SHOP, '', (self.CHOP_SHOP,), self.CHOP_SHOP, 1, True)
+        scenario, expectations = passive_scenario(self.class_file, spell)
+        self.assertIsNone(scenario)
+        self.assertEqual({(expectation.label, expectation.check) for expectation in expectations},
+                         {(f'{self.CHOP_SHOP} e0', 'unmodelled'), (f'{self.CHOP_SHOP} e1', 'unmodelled')})
+        mutant, checks = passive_scenario(self.without(self.CHOP_SHOP, 1), spell)
+        self.assertIsNotNone(mutant)
+        self.assertIn(PASSIVE_DELTA, {expectation.check for expectation in checks})
+
+
+@unittest.skipUnless(DBC_DIR.is_dir(), f'client DBC set not found at {DBC_DIR}')
+class CodeRankChainTargetTest(unittest.TestCase):
+    ECHO_OF_NOZDORMU_RANKS = {802174, 803407, 803408, 803409, 803410, 578307, 578308, 578309, 567589, 567590}
+    ECHO_HELPER = 802804
+
+    def test_a_modifier_naming_echo_of_nozdormu_targets_the_rank_the_pyromancer_casts(self):
+        chains = class_code_chains(load_class_file(24))
+        self.assertEqual(class_level_ranks(self.ECHO_OF_NOZDORMU_RANKS, 60, chains), [567590])
+        self.assertEqual(class_level_ranks(self.ECHO_OF_NOZDORMU_RANKS, 18, chains), [803407])
+        self.assertEqual(reached_ranks(self.ECHO_OF_NOZDORMU_RANKS | {self.ECHO_HELPER}, 60, chains),
+                         {567590, self.ECHO_HELPER})
+
+    def test_the_spells_triggered_by_chained_cast_ranks_follow_the_character_level(self):
+        arcane_missiles = ((5143, ((5144, 16),)),)
+        self.assertEqual(class_level_ranks({7268, 7269}, 60, arcane_missiles), [7269])
+        self.assertEqual(class_level_ranks({7268, 7269}, 10, arcane_missiles), [7268])
+        self.assertEqual(class_level_ranks({7268, 7269}, 60), [7268, 7269])
+
+    def test_without_the_class_file_chain_every_echo_of_nozdormu_rank_stays_a_target(self):
+        self.assertEqual(class_level_ranks(self.ECHO_OF_NOZDORMU_RANKS, 60), sorted(self.ECHO_OF_NOZDORMU_RANKS))
+        self.assertEqual(class_code_chains(load_class_file(19)), ())
 
 
 if __name__ == '__main__':

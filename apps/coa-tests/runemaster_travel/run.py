@@ -32,7 +32,7 @@ def main():
     native = load("travel_compile", args.workspace_tools / "Test-LocalLoginCollections.py")
     enums = []
     for path, names in [
-        ("src/server/shared/SharedDefines.h", ["Classes", "SpellEffects", "Targets", "SpellCastResult"]),
+        ("src/server/shared/SharedDefines.h", ["Classes", "SpellAttr1", "SpellEffects", "Targets", "SpellCastResult"]),
         ("src/server/game/Spells/Auras/SpellAuraDefines.h", ["AuraRemoveMode"]),
         ("src/server/game/Movement/MotionMaster.h", ["ForcedMovement"]),
         ("src/server/game/Entities/Object/Object.h", ["TempSummonType"]),

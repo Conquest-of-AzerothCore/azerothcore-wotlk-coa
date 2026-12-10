@@ -17,6 +17,7 @@
 #include "Nytharos.h"
 #include "Vaelthara.h"
 #include "Spell.h"
+#include "SpellAuras.h"
 #include "TemporarySummon.h"
 #include "Timer.h"
 #include "UnitScript.h"
@@ -66,6 +67,8 @@ namespace
     // ids used before the quest moved onto client-tracked ids; honoured so a log
     // entry accepted under them keeps tracking until it is re-accepted
     constexpr std::array<uint32, 4> APEX_HUNT_QUEST_IDS = {17839, 17844, 9916201, 9916211};
+    constexpr uint32 APEX_SKIN_PEELER = 190191;
+    constexpr uint32 SPELL_SKIN_PEELER_BONUS = 16718;
     constexpr uint32 APEX_PELT_STORMFANG = 1009302;
     constexpr uint32 APEX_PELT_OWLCAT = 1009303;
     constexpr uint32 APEX_PELT_TIDE = 1009304;
@@ -77,7 +80,7 @@ namespace
     // Item.dbc rows are only streamed for ids registered here. Without this the
     // client never learns the item, so the bag draws a question mark.
     constexpr std::array<uint32, 4> APEX_CLIENT_ITEMS = {
-        APEX_PELT_STORMFANG, APEX_PELT_OWLCAT, APEX_PELT_TIDE};
+        APEX_SKIN_PEELER, APEX_PELT_STORMFANG, APEX_PELT_OWLCAT, APEX_PELT_TIDE};
 
     // Stormfang has no CreatureAI of its own: its brain is the creature update below.
     // The probe therefore lives in a map the unit script can feed from the damage hook.
@@ -697,6 +700,44 @@ namespace
         }
     };
 
+    void SyncSkinpeelerBagBonus(Player* player, bool allowRemoveOnMissingItem = true)
+    {
+        if (!player)
+            return;
+
+        Aura* bagAura = nullptr;
+        bool hasEquippedItemAura = false;
+        auto const range = player->GetOwnedAuras().equal_range(SPELL_SKIN_PEELER_BONUS);
+        for (auto itr = range.first; itr != range.second; ++itr)
+        {
+            Aura* aura = itr->second;
+            if (!aura)
+                continue;
+            if (aura->GetCastItemGUID().IsEmpty())
+            {
+                if (aura->GetCasterGUID() == player->GetGUID())
+                    bagAura = aura;
+            }
+            else
+                hasEquippedItemAura = true;
+        }
+
+        if (hasEquippedItemAura)
+        {
+            if (bagAura)
+                player->RemoveAura(bagAura);
+            return;
+        }
+
+        if (player->HasItemCount(APEX_SKIN_PEELER, 1, false))
+        {
+            if (!bagAura && player->IsAlive())
+                player->AddAura(SPELL_SKIN_PEELER_BONUS, player);
+        }
+        else if (allowRemoveOnMissingItem && bagAura)
+            player->RemoveAura(bagAura);
+    }
+
     class SkinpeelerTrackScript : public PlayerScript
     {
     public:
@@ -741,6 +782,8 @@ namespace
 
             track.timer = 0;
 
+            SyncSkinpeelerBagBonus(player);
+
             for (std::size_t index = 0; index < APEX_ICON_NPCS.size(); ++index)
             {
                 ApexIconNpc const& npc = APEX_ICON_NPCS[index];
@@ -783,6 +826,69 @@ namespace
 
             std::lock_guard<std::mutex> lock(g_apexIconTrackMutex);
             g_apexIconTracks[guid] = track;
+        }
+    };
+
+    class SkinpeelerBagBonusScript : public PlayerScript
+    {
+    public:
+        SkinpeelerBagBonusScript() : PlayerScript("SkinpeelerBagBonusScript",
+            {PLAYERHOOK_ON_LOGIN, PLAYERHOOK_ON_STORE_NEW_ITEM, PLAYERHOOK_ON_AFTER_STORE_OR_EQUIP_NEW_ITEM,
+             PLAYERHOOK_CAN_APPLY_EQUIP_SPELL, PLAYERHOOK_ON_EQUIP, PLAYERHOOK_ON_UNEQUIP_ITEM,
+             PLAYERHOOK_ON_AFTER_APPLY_ITEM_MODS, PLAYERHOOK_ON_AFTER_MOVE_ITEM_FROM_INVENTORY,
+             PLAYERHOOK_ON_AFTER_DESTROY_ITEM, PLAYERHOOK_ON_AFTER_SELL_ITEM,
+             PLAYERHOOK_ON_AFTER_BUY_BACK_ITEM, PLAYERHOOK_ON_AFTER_TAKE_MAIL_ITEM,
+             PLAYERHOOK_ON_AFTER_TRADE_ITEM}) { }
+
+        void OnPlayerLogin(Player* player) override { SyncSkinpeelerBagBonus(player); }
+        void OnPlayerStoreNewItem(Player* player, Item*, uint32) override { SyncSkinpeelerBagBonus(player); }
+        void OnPlayerAfterStoreOrEquipNewItem(Player* player, uint32, Item*, uint8, uint8, uint8,
+            ItemTemplate const*, Creature*, VendorItem const*, bool) override { SyncSkinpeelerBagBonus(player); }
+        [[nodiscard]] bool OnPlayerCanApplyEquipSpell(Player* player, SpellInfo const* spellInfo,
+            Item* item, bool apply, bool) override
+        {
+            if (apply && player && spellInfo && item &&
+                spellInfo->Id == SPELL_SKIN_PEELER_BONUS && item->GetEntry() == APEX_SKIN_PEELER)
+            {
+                SyncSkinpeelerBagBonus(player, false);
+                return false;
+            }
+            return true;
+        }
+        void OnPlayerEquip(Player* player, Item*, uint8, uint8, bool) override
+        {
+            SyncSkinpeelerBagBonus(player, false);
+        }
+        void OnPlayerUnequip(Player* player, Item*) override
+        {
+            SyncSkinpeelerBagBonus(player, false);
+        }
+        void OnPlayerAfterApplyItemMods(Player* player, Item*, uint8, bool) override
+        {
+            SyncSkinpeelerBagBonus(player, false);
+        }
+        void OnPlayerAfterMoveItemFromInventory(Player* player, Item*, uint8, uint8, bool) override
+        {
+            SyncSkinpeelerBagBonus(player);
+        }
+        void OnPlayerAfterDestroyItem(Player* player, uint32, ObjectGuid::LowType, uint32) override
+        {
+            SyncSkinpeelerBagBonus(player);
+        }
+        void OnPlayerAfterSellItem(Player* player, uint32, ObjectGuid::LowType, uint32, uint32, Creature*) override
+        {
+            SyncSkinpeelerBagBonus(player);
+        }
+        void OnPlayerAfterBuyBackItem(Player* player, uint32, ObjectGuid::LowType, uint32, uint32, Creature*) override
+        {
+            SyncSkinpeelerBagBonus(player);
+        }
+        void OnPlayerAfterTakeMailItem(Player* player, Mail const*, uint32, ObjectGuid::LowType, uint32,
+            CharacterDatabaseTransaction) override { SyncSkinpeelerBagBonus(player); }
+        void OnPlayerAfterTradeItem(Player* receiver, Player* giver, uint32, ObjectGuid::LowType, uint32) override
+        {
+            SyncSkinpeelerBagBonus(receiver);
+            SyncSkinpeelerBagBonus(giver);
         }
     };
 
@@ -877,6 +983,7 @@ void Addmod_skinpeelerquestScripts()
     new SkinpeelerStormfangUnitScript();
     new ApexPullScript();
     new SkinpeelerTrackScript();
+    new SkinpeelerBagBonusScript();
     new SkinpeelerIconTriggerScript();
     AddVaeltharaScripts();
     AddNytharosScripts();

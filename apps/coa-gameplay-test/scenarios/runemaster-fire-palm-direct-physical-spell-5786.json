@@ -3,7 +3,8 @@
   "name": "Fire Palm Sigil copies a direct physical damaging spell, distinct from auto attacks (#5786)",
   "contract": [
     "Original 534803 and db.exil.es/spell/534803 say next direct damaging spell, without the Magic-only restriction stated by Frost, Earth, Water, Wind and Arcane. Rank 1 copies 70% of the actual damage as Fire.",
-    "Use normal Heroic Throw 57755, a zero-cost direct physical damaging spell, with trained weapon skill, hit rating and expertise. Measure the actual physical hit after armor, require a copied Fire hit and consume one charge. The percentage range allows less than one point of integer truncation for a trigger hit of at least 20 damage."
+    "Use normal Heroic Throw 57755, a zero-cost direct physical damaging spell, with trained weapon skill, hit rating and expertise. Measure the actual physical hit after armor, require a copied Fire hit and consume one charge. The percentage range allows less than one point of integer truncation for a trigger hit of at least 20 damage.",
+    "Spell penetration 823764 removes the monster resistance roll."
   ],
   "timeout_ms": 120000,
   "players": [
@@ -22,6 +23,8 @@
       "action": "wait",
       "ms": 3000
     },
+    {"action": "set_aura", "label": "SETUP: spell penetration 823764 removes the monster resistance roll",
+      "actor": "rm", "spell": 823764, "stacks": 1},
     {
       "action": "learn",
       "actor": "rm",

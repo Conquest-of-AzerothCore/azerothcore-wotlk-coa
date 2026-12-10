@@ -1,0 +1,103 @@
+{
+  "schema": 1,
+  "name": "Worldforged Bleakfang Handwraps lie on the Browman Mill floor instead of under it (#14083)",
+  "contract": "#14083 reported the Bleakfang Handwraps pickup (gameobject entry 90620, guid 6940133, drops item 410171) in the Browman Mill, Eastern Plaguelands, as unreachable. rev_20261006_65 set its z to the terrain height under the mill (73.6125), 2.5 yd below the Duskwoodabandoned_Lumbermill floor (76.11). The floor search of #10394 starts 2 yd above the object, below that floor, so it measured the terrain and missed it. rev_20261207_14083 restores the realm dump height 76.114 at the realm-map pin. Expected: the crate lies on the mill floor with the next floor far above it, and opens with loot.",
+  "timeout_ms": 60000,
+  "location": {
+    "map": 0,
+    "x": 2495.2,
+    "y": -5191.3,
+    "z": 76.3,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the pickup is in the area",
+      "actor": "p",
+      "metric": "nearby_gameobject_count",
+      "entry": 90620,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the crate is at the realm dump height on the mill floor (2495.2, -5191.3, 76.114) instead of 2.5 yd below it",
+      "actor": "p",
+      "metric": "spawn_distance",
+      "x": 2495.2,
+      "y": -5191.3,
+      "z": 76.114,
+      "max": 0.3,
+      "guid": 6940133,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the mill floor is not above it, only the upper floor far overhead",
+      "actor": "p",
+      "metric": "spawn_headroom",
+      "min": 5,
+      "guid": 6940133,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "assert",
+      "label": "it rests on the mill floor",
+      "actor": "p",
+      "metric": "spawn_ground_gap",
+      "min": -0.3,
+      "max": 0.3,
+      "guid": 6940133,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 642,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "p",
+      "spell": 3365,
+      "target_gameobject": 90620
+    },
+    {
+      "action": "wait",
+      "ms": 5500
+    },
+    {
+      "action": "assert",
+      "label": "the pickup is within reach and opens",
+      "actor": "p",
+      "metric": "cast_failure",
+      "spell": 3365,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "its loot is shown",
+      "actor": "p",
+      "metric": "loot_count",
+      "min": 1,
+      "within_ms": 3000
+    }
+  ]
+}

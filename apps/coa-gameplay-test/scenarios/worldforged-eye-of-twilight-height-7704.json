@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "name": "Worldforged Eye of Twilight stands within reach of the ground in Searing Gorge (#7704)",
-  "contract": "The Eye of Twilight pickup (158333, guid 6940452) stood 6.8 yd above the terrain at its spawn XY, out of the 5 yd interaction range from a character standing on the ground beside it. rev_20261028_01 restores it to the stock terrain height (287.094) that 2026_09_23_05_worldforged_map.sql used before 2026_09_23_06_worldforged_recorded_heights.sql lifted it to an unreachable client sighting.",
+  "name": "Worldforged Eye of Twilight rests on the Searing Gorge hilltop within reach (#7704, #13938)",
+  "contract": "The Eye of Twilight pickup (158333, guid 6940452) stood 6.8 yd above the terrain at its spawn XY, out of the 5 yd interaction range from a character standing on the ground beside it. rev_20261028_01 restored it to the stock terrain height (287.094) that 2026_09_23_05_worldforged_map.sql used before 2026_09_23_06_worldforged_recorded_heights.sql lifted it to an unreachable client sighting. The 8bl_cultist_eye01 model is centred on its origin (display box z -0.713 .. 0.715), so at terrain height its lower half sank into the hill (#13938). rev_20261207_13938 lifts it to 287.900, the highest terrain under its footprint (287.185) plus the half-height. Expected: the eye rests about 0.8 yd above the ground at its origin, neither sunk (0.0) nor floating (6.8), and opens with loot.",
   "timeout_ms": 60000,
   "location": { "map": 0, "x": -6677.74, "y": -902.75, "z": 287.08, "o": 0 },
   "players": [ { "id": "p", "race": 1, "class": 12, "level": 20 } ],
@@ -9,7 +9,7 @@
     { "action": "set_phase", "actor": "p", "value": 1 },
     { "action": "wait", "ms": 3000 },
     { "action": "assert", "label": "SETUP: the Eye of Twilight is in the area", "actor": "p", "metric": "nearby_gameobject_count", "entry": 158333, "equals": 1 },
-    { "action": "assert", "label": "DISCRIMINATING: the pickup stands within a yard of the ground", "actor": "p", "metric": "spawn_ground_gap", "guid": 6940452, "spawn_type": "gameobject", "min": -1, "max": 1 },
+    { "action": "assert", "label": "DISCRIMINATING: the eye rests on the hilltop, neither sunk into it nor floating", "actor": "p", "metric": "spawn_ground_gap", "guid": 6940452, "spawn_type": "gameobject", "min": 0.6, "max": 1.0 },
     { "action": "cast", "actor": "p", "spell": 3365, "target_gameobject": 158333 },
     { "action": "wait", "ms": 5500 },
     { "action": "assert", "label": "the Eye of Twilight is within reach and opens", "actor": "p", "metric": "cast_failure", "spell": 3365, "equals": 0 },

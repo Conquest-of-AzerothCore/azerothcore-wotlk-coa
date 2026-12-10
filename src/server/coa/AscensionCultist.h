@@ -34,7 +34,7 @@ struct CultistState
     std::set<ObjectGuid> summons, dashHits;
     std::vector<std::pair<int32, uint32>> embodimentGrants;
     Position dashPrevious;
-    uint32 dashMs = 0, shockInsanity = 0;
+    uint32 dashMs = 0, shockInsanity = 0, removingAura = 0;
     uint64 sequence = 0;
     bool event = false, refreshing = false, hourOfTwilightCorruptMind = false;
 };

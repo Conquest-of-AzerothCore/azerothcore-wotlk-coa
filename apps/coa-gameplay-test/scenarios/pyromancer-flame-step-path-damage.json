@@ -1,0 +1,294 @@
+{
+  "schema": 1,
+  "name": "Pyromancer Flame Step's path hit uses the tooltip's numbers (lane F26)",
+  "contract": "Lane F26 (mentor M-2g-4, claim 289): Flame Step 801911 reads \"... dealing ${$801929m2+$801929ppl2+$spfi*.4} Fire Damage to enemies in your path\": the numbers of 801929 effect 1 (Spell.dbc sha 4e4ed9ba: BasePoints 10, DieSides 1, 2.52 per level, SpellLevel 1), 159.68 at level 60. The class code casts 803459, whose effect 0 has 1.8 per level (117.2): lot C1 measured 93 and 413. The class contract now copies 801929 effect 1's BasePoints, DieSides and RealPointsPerLevel to 803459 effect 0 at load (803459 stays the carrier; both spells have SpellLevel 1, BaseLevel 1, MaxLevel 0 and the same 0.4 coefficient row). One level 60 Pyromancer facing +X (spell penetration 823764, crits off through Cruelty 705109 at -100, Heat, Ember and Flamecasting cleared), dummies 36 at 5 and 12 yd ahead (inside the 24 degree, 20 yd cone 803459 casts at the dash start, lane F37) and one 8 yd ahead and 6 yd to the side (36.87 degrees, outside the cone's 12 degree half-angle). Dash 1 at 0 spell power: one 803459 hit on each path dummy, 159.68 x 0.8 (class aura) = 127 (band 126..129; the old carrier gives 93), none on the side dummy. The caster is moved back 20 yd, the 20 s cooldown reset and QA Test +1000 SP 10030 applied (+1000 spell power, all schools). Dash 2: one more hit per path dummy, (159.68 + 0.4 x 1000) x 0.8 = 447 (band 446..449; the old carrier gives 413).",
+  "timeout_ms": 60000,
+  "players": [
+    {
+      "id": "caster",
+      "race": 1,
+      "class": 24,
+      "level": 60,
+      "spell_hit_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "near",
+      "owner": "caster",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "stationary": true,
+      "min_level_armor": true,
+      "dx": 5,
+      "dy": 0
+    },
+    {
+      "id": "far",
+      "owner": "caster",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "stationary": true,
+      "min_level_armor": true,
+      "dx": 12,
+      "dy": 0
+    },
+    {
+      "id": "side",
+      "owner": "caster",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "stationary": true,
+      "min_level_armor": true,
+      "dx": 8,
+      "dy": 6
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let spawn AI and level scaling settle",
+      "ms": 5000
+    },
+    {
+      "action": "learn",
+      "actor": "caster",
+      "spell": 801911
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 807533,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "label": "caster: Cruelty 705109 at -100 removes critical hits",
+      "actor": "caster",
+      "spell": 705109,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 705109,
+      "stacks": 1,
+      "effect": 0,
+      "amount": -100
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_damage_total",
+      "save_as": "near_before1",
+      "spell": 803459,
+      "target": "near"
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_damage_total",
+      "save_as": "far_before1",
+      "spell": 803459,
+      "target": "far"
+    },
+    {
+      "action": "cast_no_target",
+      "label": "caster: Flame Step dash 1 at 0 spell power",
+      "actor": "caster",
+      "spell": 801911
+    },
+    {
+      "action": "assert",
+      "label": "caster: the cast of 801911 succeeded",
+      "actor": "caster",
+      "metric": "cast_failure",
+      "spell": 801911,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "wait",
+      "label": "Let the dash run its 2 s window",
+      "ms": 2500
+    },
+    {
+      "action": "assert",
+      "label": "near: one path hit per dash (1)",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 803459,
+      "target": "near",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING near: dash 1 hit at 0 spell power (126..129)",
+      "actor": "caster",
+      "metric": "spell_damage_total",
+      "spell": 803459,
+      "target": "near",
+      "relative_to": "near_before1",
+      "min": 126,
+      "max": 129
+    },
+    {
+      "action": "assert",
+      "label": "far: one path hit per dash (1)",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 803459,
+      "target": "far",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING far: dash 1 hit at 0 spell power (126..129)",
+      "actor": "caster",
+      "metric": "spell_damage_total",
+      "spell": 803459,
+      "target": "far",
+      "relative_to": "far_before1",
+      "min": 126,
+      "max": 129
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL side: no hit outside the path (1)",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 803459,
+      "target": "side",
+      "equals": 0
+    },
+    {
+      "action": "relocate",
+      "label": "Move the caster back to the start",
+      "actor": "caster",
+      "dx": -20
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 801911
+    },
+    {
+      "action": "set_aura",
+      "label": "QA Test +1000 SP 10030 on the caster",
+      "actor": "caster",
+      "spell": 10030,
+      "stacks": 1
+    },
+    {
+      "action": "wait",
+      "label": "Let the position and the aura settle",
+      "ms": 500
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_damage_total",
+      "save_as": "near_before2",
+      "spell": 803459,
+      "target": "near"
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_damage_total",
+      "save_as": "far_before2",
+      "spell": 803459,
+      "target": "far"
+    },
+    {
+      "action": "cast_no_target",
+      "label": "caster: Flame Step dash 2 at 1000 spell power",
+      "actor": "caster",
+      "spell": 801911
+    },
+    {
+      "action": "assert",
+      "label": "caster: the cast of 801911 succeeded",
+      "actor": "caster",
+      "metric": "cast_failure",
+      "spell": 801911,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "wait",
+      "label": "Let the dash run its 2 s window",
+      "ms": 2500
+    },
+    {
+      "action": "assert",
+      "label": "near: one path hit per dash (2)",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 803459,
+      "target": "near",
+      "equals": 2
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING near: dash 2 hit at 1000 spell power (446..449)",
+      "actor": "caster",
+      "metric": "spell_damage_total",
+      "spell": 803459,
+      "target": "near",
+      "relative_to": "near_before2",
+      "min": 446,
+      "max": 449
+    },
+    {
+      "action": "assert",
+      "label": "far: one path hit per dash (2)",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 803459,
+      "target": "far",
+      "equals": 2
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING far: dash 2 hit at 1000 spell power (446..449)",
+      "actor": "caster",
+      "metric": "spell_damage_total",
+      "spell": 803459,
+      "target": "far",
+      "relative_to": "far_before2",
+      "min": 446,
+      "max": 449
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL side: no hit outside the path (2)",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 803459,
+      "target": "side",
+      "equals": 0
+    }
+  ]
+}

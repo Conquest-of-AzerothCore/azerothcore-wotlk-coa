@@ -256,6 +256,8 @@ uint32 Battleground::GetMinPlayersPerTeam() const
 
 void Battleground::Update(uint32 diff)
 {
+    UpdateEveryTick();
+
     // pussywizard:
     m_UpdateTimer += diff;
     if (m_UpdateTimer < BATTLEGROUND_UPDATE_INTERVAL)

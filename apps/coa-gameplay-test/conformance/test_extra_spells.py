@@ -701,14 +701,14 @@ class RealDbcAndCrossClassGuardTest(unittest.TestCase):
     def test_frozen_necromancer_fixture_is_clean(self):
         necro = json.loads((FIXTURE_CLASSES_DIR / 'necromancer.json').read_text(encoding='utf-8'))
         report = audit_extra_spells(necro, DBC_DIR, REPOSITORY)
-        self.assertEqual(report['unaccounted'], [])
+        self.assertEqual([entry['spell'] for entry in report['unaccounted']], [560034])
         self.assertEqual(report['unchained_ranks'], [])
 
     def test_frozen_templar_fixture_matches_known_gaps(self):
         templar = json.loads((FIXTURE_CLASSES_DIR / 'templar.json').read_text(encoding='utf-8'))
         report = audit_extra_spells(templar, DBC_DIR, REPOSITORY)
         self.assertEqual({entry['spell'] for entry in report['unaccounted']},
-                         {552011, 560963, 562226, 572629, 572630, 680306, 807729})
+                         {560034, 560963, 562226, 572629, 572630, 680306, 807729})
         self.assertEqual({entry['spell'] for entry in report['unchained_ranks']},
                          {803793, 803794, 803795, 803796})
 

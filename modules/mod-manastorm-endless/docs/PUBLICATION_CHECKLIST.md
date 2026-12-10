@@ -17,8 +17,6 @@ The publication diff must include:
 - `src/server/coa/AscensionCompat.cpp`: trusted native Manastorm addon.
 - `src/server/apps/authserver/Server/AuthSession.cpp`: per-realm card mode override.
 - `modules/mod-manastorm-endless/data/sql/db-world/updates/zz_manastorm_private_creature_restoration.sql`.
-- All four canonical files under `modules/mod-manastorm-endless/client/overlay/Interface/`,
-  the updated `build_keybind_patch.py`, and `client/Readme.txt`.
 - `tests/test_manastorm_integration.py`, `test_manastorm_interface.py`,
   `test_manastorm_ironaya.py`, and `test_manastorm_dual_realm.py` under the module.
 - The module README, installation guide, this checklist and root `.gitignore`.
@@ -30,13 +28,8 @@ fails when those files no longer match the exports.
 ## Exclude
 
 Root `.gitignore` excludes `ManastormTestRepack/`, build directories and local
-`.agents/plans/`. It also excludes the duplicate client staging folder
-`Corrected Addons Needs to get added to patch b/`; publish `client/overlay/` instead.
-Do not force-add ignored repack files, configs, passwords, logs, assets or DB dumps.
-The local legacy `client/overlay/Interface/FrameXML/StaticPopup.lua` override is
-also excluded; it is not one of the four verified client fixes.
-The old tracked `client/patch-ZZ.MPQ` is a historical two-file binary, not the full
-current package. Use the four loose files or regenerate a new archive as documented.
+`.agents/plans/`. Do not force-add ignored repack files, configs, passwords, logs, assets
+or DB dumps. Client files are not part of this repository.
 
 ## Before the separately authorized commit/push
 

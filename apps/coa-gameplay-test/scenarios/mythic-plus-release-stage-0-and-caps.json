@@ -1,0 +1,268 @@
+{
+  "schema": 1,
+  "name": "Mythic+ release stages: stage 0 turns Mythic+ off and Edrim only talks, stages cap keys and upgrades",
+  "contract": [
+    "MythicPlus.ReleaseStage 0: Edrim Skysong (416000) shows only his not-yet text (npc_text 9416001) without options,",
+    "and a keystone cannot be used, even inside its own dungeon on Mythic. Stage 1 releases keystones and Edrim's",
+    "upgrades up to level 10: the +10 Armory key (1233153) opens the socket, the +11 key (1233164) does not and says",
+    "why, and Edrim offers no upgrade of Mythic 10 Robes of Arugal (400177) although the best completed level is 12.",
+    "Stage 2 opens both."
+  ],
+  "timeout_ms": 90000,
+  "location": {
+    "map": 0,
+    "x": -8914.0,
+    "y": -133.0,
+    "z": 80.6
+  },
+  "players": [
+    {
+      "id": "hero",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "console",
+      "label": "SETUP: release stage 0",
+      "command": "mythic stage 0",
+      "restore": "mythic stage"
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "set_health",
+      "actor": "hero",
+      "value": 5000000,
+      "maximum": 5000000
+    },
+    {
+      "action": "ascension_dungeon_difficulty_packet",
+      "actor": "hero",
+      "value": 2
+    },
+    {
+      "action": "wait",
+      "ms": 250
+    },
+    {
+      "action": "teleport",
+      "actor": "hero",
+      "map": 189,
+      "x": 1630.3,
+      "y": -333.9,
+      "z": 18.6
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Mythic Scarlet Monastery",
+      "actor": "hero",
+      "metric": "map_difficulty",
+      "equals": 2
+    },
+    {
+      "action": "summon",
+      "actor": "hero",
+      "entry": 416000,
+      "as": "edrim",
+      "distance": 3
+    },
+    {
+      "action": "add_item",
+      "actor": "hero",
+      "item": 400177,
+      "count": 1
+    },
+    {
+      "action": "add_item",
+      "actor": "hero",
+      "item": 1414500,
+      "count": 1000
+    },
+    {
+      "action": "console",
+      "command": "mythic setbest 12 Harnessa"
+    },
+    {
+      "action": "gossip_hello",
+      "actor": "hero",
+      "target": "edrim"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: at stage 0 Edrim offers nothing",
+      "actor": "hero",
+      "metric": "gossip_options",
+      "equals": 0,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: ... and shows his not-yet text",
+      "actor": "hero",
+      "metric": "server_packet_u32",
+      "opcode": 381,
+      "index": 3,
+      "equals": 9416001
+    },
+    {
+      "action": "add_item",
+      "actor": "hero",
+      "item": 1233153,
+      "count": 1
+    },
+    {
+      "action": "use_item",
+      "actor": "hero",
+      "item": 1233153,
+      "spell": 161
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: at stage 0 the +10 key opens no socket",
+      "actor": "hero",
+      "metric": "server_packets",
+      "opcode": 2310,
+      "equals": 0,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "... and the player is told",
+      "actor": "hero",
+      "metric": "system_message_contains",
+      "text": "keystones cannot be used yet",
+      "equals": 1
+    },
+    {
+      "action": "console",
+      "label": "SETUP: release stage 1",
+      "command": "mythic stage 1"
+    },
+    {
+      "action": "gossip_hello",
+      "actor": "hero",
+      "target": "edrim"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: at stage 1 Edrim has his menu",
+      "actor": "hero",
+      "metric": "gossip_options",
+      "min": 7,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: ... with his usual text",
+      "actor": "hero",
+      "metric": "server_packet_u32",
+      "opcode": 381,
+      "index": 3,
+      "equals": 9416000
+    },
+    {
+      "action": "gossip_select",
+      "actor": "hero",
+      "option": 4
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: at stage 1 no upgrade of the Mythic 10 robes (three info lines and Back)",
+      "actor": "hero",
+      "metric": "gossip_options",
+      "equals": 4,
+      "within_ms": 1000
+    },
+    {
+      "action": "use_item",
+      "actor": "hero",
+      "item": 1233153,
+      "spell": 161
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: at stage 1 the +10 key opens the socket",
+      "actor": "hero",
+      "metric": "server_packets",
+      "opcode": 2310,
+      "equals": 1,
+      "within_ms": 1000
+    },
+    {
+      "action": "add_item",
+      "actor": "hero",
+      "item": 1233164,
+      "count": 1
+    },
+    {
+      "action": "use_item",
+      "actor": "hero",
+      "item": 1233164,
+      "spell": 161
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: at stage 1 the +11 key opens no socket",
+      "actor": "hero",
+      "metric": "server_packets",
+      "opcode": 2310,
+      "equals": 1,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "... and says how far keys go",
+      "actor": "hero",
+      "metric": "system_message_contains",
+      "text": "Keystones only go up to level 10",
+      "equals": 1
+    },
+    {
+      "action": "console",
+      "label": "SETUP: release stage 2",
+      "command": "mythic stage 2"
+    },
+    {
+      "action": "use_item",
+      "actor": "hero",
+      "item": 1233164,
+      "spell": 161
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: at stage 2 the +11 key opens the socket",
+      "actor": "hero",
+      "metric": "server_packets",
+      "opcode": 2310,
+      "equals": 2,
+      "within_ms": 1000
+    },
+    {
+      "action": "gossip_hello",
+      "actor": "hero",
+      "target": "edrim"
+    },
+    {
+      "action": "gossip_select",
+      "actor": "hero",
+      "option": 4
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: at stage 2 Edrim offers the robes' upgrade to Mythic 11",
+      "actor": "hero",
+      "metric": "gossip_options",
+      "equals": 5,
+      "within_ms": 1000
+    }
+  ]
+}

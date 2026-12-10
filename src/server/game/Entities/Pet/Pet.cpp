@@ -137,6 +137,7 @@ void Pet::RemoveFromWorld()
     ///- Remove the pet from the accessor
     if (IsInWorld())
     {
+        UnregisterGameEventHook();
         ///- Don't call the function for Creature, normal mobs + totems go in a different storage
         Unit::RemoveFromWorld();
         GetMap()->GetObjectsStore().Remove<Creature>(GetGUID());
@@ -359,6 +360,7 @@ bool Pet::LoadPetFromDB(Player* owner, uint32 petEntry, uint32 petnumber, bool c
     }
 
     SetReactState(petInfo->ReactState);
+    m_charmInfo->SetPlayerReactState(petInfo->ReactState);
     SetCanModifyStats(true);
 
     // set current pet as current

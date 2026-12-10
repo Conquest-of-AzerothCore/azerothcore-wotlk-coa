@@ -104,6 +104,14 @@ reviews:
         - Every INSERT must be preceded by a matching DELETE for idempotency, and that DELETE must include a WHERE clause scoped precisely to the intended rows. A predicate that is too broad will remove unrelated data, so confirm it matches exactly what the INSERT will re-add.
         - 4-space indent (no tabs), trailing newline, no double semicolons, no multiple blank lines.
         - Tables must use the InnoDB engine.
+    - path: "**/{client,client-addons,client-art,Interface}/**"
+      instructions: |
+        Client files never enter this repository (.agents/rules/client-files.md). Flag any
+        added or modified file here as blocking; the client half belongs in the CoA64 repository.
+    - path: "**/*.{blp,toc,m2,skin,anim,wmo,adt,wdt,mpq}"
+      instructions: |
+        Client asset or addon manifest. Client files never enter this repository
+        (.agents/rules/client-files.md); flag as blocking.
     - path: "data/sql/base/**"
       instructions: |
         This SQL directory is immutable. Changes here should not happen in a normal PR —
@@ -126,6 +134,7 @@ knowledge_base:
     # full guideline doc is always pulled into review context.
     filePatterns:
       - "AGENTS.md"
+      - ".agents/rules/*.md"
       - ".agents/docs/code-review.md"
 
 chat:

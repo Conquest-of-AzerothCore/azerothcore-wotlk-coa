@@ -2,8 +2,9 @@
   "schema": 1,
   "name": "Barbarian: Outrage is extended by critical hits on training dummies (#12836)",
   "contract": [
-    "Outrage 803499 lasts 10 seconds; each critical physical hit extends it by \"Outrage - Increase Duration\" 560016",
-    "(1000 ms) up to 20 seconds in total with Bloodthirsty 300497, which doubles the step to 2000 ms (#7605).",
+    "Outrage 803499 lasts 12 seconds; each critical physical hit extends it by \"Outrage - Increase Duration\" 560016",
+    "(1000 ms) within a cumulative 20-second extension budget with Bloodthirsty 300497, which doubles the step to",
+    "2000 ms (#7605, owner ruling Q-bb-1 A).",
     "The dummy AI zeroes health damage too late to affect the proc event, so each dummy has a Power Word: Shield",
     "with enough capacity to absorb its entire Whirling Advance hit before proc evaluation. Five physical crits",
     "with zero proc damage must grant five 2000 ms extensions through the training dummy exception (#12836)."

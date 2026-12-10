@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "name": "Witch Doctor: Fool's Play mirrors a player target's look and its damage-and-debuff spells (#14866)",
+  "contract": "#14866: Fool's Play 681007 (\"Target an enemy and summon a copy of them for $d that attacks them and replicates their spells back on them\", DurationIndex 18 = 20 s) summons creature 300660. Against a player the copy only took the player's bare display id (npc_ascension_witch_doctor::SetGUID), so it rendered white, and the mirror filter CanMirrorSpell accepted only spells whose every effect is damage, so Frostbolt-like spells were never replicated. Owner ruling 2026-12-09: (1) give a player's copy the Clone Me 45204 mirror image like Mirage and Marionette; (2) also mirror damaging spells that carry harmful aura effects (slows, damage over time), still excluding summon, teleport, heal and other non-damage spells. (1) The fix applies only the aura of Clone Me (Effect[0] SPELL_AURA_CLONE_CASTER 247) with the player as caster through Unit::AddAura, which sets UNIT_FLAG2_MIRROR_IMAGE so the client requests SMSG_MIRRORIMAGE_DATA (skin, face, hair, equipment). The server-side display id equals the player's display in both builds, so the proof is owned_creature_aura_type_count 247 on the copy: 1 fixed, 0 unfixed. Clone Me's Effect[1] and Effect[2] are SCRIPT_EFFECT (spell_gen_clone) with values 41055 Copy Weapon and 45206 Copy Off-hand Weapon, which a cast would make the copy cast at the hostile player; AddAura applies aura effects only, and the scenario asserts that the copy never casts 41055 or 45206. (2) Frostbolt 42842 (Effect[0] APPLY_AURA MOD_DECREASE_SPEED, Effect[1] SCHOOL_DAMAGE, Effect[2] APPLY_AURA MOD_HEALING_PCT, all at TARGET_UNIT_TARGET_ENEMY, so every aura effect is harmful) cast by the opponent at the Witch Doctor is now replicated: the copy casts it back and the opponent carries the Frostbolt slow, which its own Frostbolt never puts on itself. The opponent repeats Frostbolt (cast_until_aura, at most four casts) so that a miss of the copy's triggered cast cannot fail the case (same-level miss chance about 4%, four misses about 3e-6). Death Coil 47860 (SPELL_EFFECT_HEALTH_LEECH plus a fear aura, no damage effect) is a damage-and-heal spell and stays unmirrored: the Witch Doctor takes it and the copy never casts it.",
+  "timeout_ms": 90000,
+  "players": [
+    {"id": "wd", "race": 1, "class": 13, "level": 80, "spell_hit_rating": 10000},
+    {"id": "opponent", "race": 5, "class": 8, "level": 80, "spell_hit_rating": 10000}
+  ],
+  "location": {"map": 0, "x": -9617.06, "y": -288.949, "z": 57.3053, "o": 0},
+  "steps": [
+    {"action": "wait", "label": "Let level scaling settle", "ms": 5000},
+    {"action": "pvp", "actor": "wd", "enabled": true},
+    {"action": "pvp", "actor": "opponent", "enabled": true},
+    {"action": "set_health", "label": "Room for the whole exchange", "actor": "wd", "value": 200000, "maximum": 200000},
+    {"action": "set_health", "actor": "opponent", "value": 200000, "maximum": 200000},
+    {
+      "action": "assert", "label": "CONTROL: no copy before Fool's Play", "actor": "wd",
+      "metric": "owned_creature_count", "entry": 300660, "equals": 0
+    },
+    {"action": "learn", "actor": "wd", "spell": 681007},
+    {"action": "cast", "label": "Fool's Play on the enemy player", "actor": "wd", "spell": 681007, "target": "opponent"},
+    {
+      "action": "assert", "label": "The copy of the enemy player is out", "actor": "wd",
+      "metric": "owned_creature_count", "entry": 300660, "equals": 1, "within_ms": 2000
+    },
+    {
+      "action": "assert", "label": "DISCRIMINATING: the copy carries the mirror-image clone aura", "actor": "wd",
+      "metric": "owned_creature_aura_type_count", "entry": 300660, "aura_type": 247, "equals": 1, "within_ms": 1000
+    },
+    {"action": "wait", "label": "Room for any copy-weapon cast to happen", "ms": 1000},
+    {
+      "action": "assert", "label": "The copy never casts Copy Weapon at the enemy player", "actor": "wd",
+      "metric": "owned_creature_spell_cast_count", "entry": 300660, "spell": 41055, "equals": 0
+    },
+    {
+      "action": "assert", "label": "The copy never casts Copy Off-hand Weapon at the enemy player", "actor": "wd",
+      "metric": "owned_creature_spell_cast_count", "entry": 300660, "spell": 45206, "equals": 0
+    },
+    {"action": "learn", "actor": "opponent", "spell": 42842},
+    {
+      "action": "cast_until_aura", "label": "The opponent Frostbolts the Witch Doctor until its copy slows it back",
+      "actor": "opponent", "spell": 42842, "target": "wd", "aura": 42842, "stop_target": "opponent",
+      "every_ms": 3000, "max_casts": 4
+    },
+    {
+      "action": "assert", "label": "DISCRIMINATING: the copy replicated Frostbolt's slow on the opponent",
+      "actor": "opponent", "metric": "aura", "spell": 42842, "equals": 1, "within_ms": 2000
+    },
+    {
+      "action": "assert", "label": "DISCRIMINATING: the copy's Frostbolt hit the opponent", "actor": "opponent",
+      "metric": "spell_damage_count", "spell": 42842, "caster_entry": 300660, "target": "opponent", "min": 1
+    },
+    {"action": "learn", "actor": "opponent", "spell": 47860},
+    {"action": "cast", "label": "The opponent Death Coils the Witch Doctor", "actor": "opponent", "spell": 47860, "target": "wd"},
+    {
+      "action": "assert", "label": "CONTROL: Death Coil hit the Witch Doctor", "actor": "wd",
+      "metric": "spell_damage_count", "spell": 47860, "caster": "opponent", "target": "wd", "min": 1, "within_ms": 3000
+    },
+    {"action": "wait", "label": "Room for a wrongly mirrored Death Coil", "ms": 1500},
+    {
+      "action": "assert", "label": "Death Coil (damage and heal) is not mirrored", "actor": "wd",
+      "metric": "owned_creature_spell_cast_count", "entry": 300660, "spell": 47860, "equals": 0
+    }
+  ]
+}

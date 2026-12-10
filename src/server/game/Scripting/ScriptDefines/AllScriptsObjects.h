@@ -35,6 +35,7 @@
 #include "BattlefieldScript.h"
 #include "BattlegroundMapScript.h"
 #include "BattlegroundScript.h"
+#include "CombatLogScript.h"
 #include "CommandScript.h"
 #include "ConditionScript.h"
 #include "CreatureScript.h"

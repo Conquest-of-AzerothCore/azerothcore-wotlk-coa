@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "name": "Barbarian: Hunting for Sport 706558 ignores 20% of the target's armor only during Unbridled Rage (#14185)",
+  "contract": [
+    "Hunting for Sport: \"While Unbridled Rage is active, your attacks now ignore $s1% of the target's Armor.\"",
+    "Spell.dbc 706558 Effect[0] BasePoints 19 + 1 = 20. The dummy (entry 36 at its template's minimum armor) has 528",
+    "armor, read here. Unit::CalcArmorReducedDamage at a level 60 attacker against a level 60 target uses the classic",
+    "constant 85 x 60 + 400 = 5500: 528 armor gives 1000 x (1 - (528/5500) / (1 + 528/5500)) = 912.4, ceiled to 913.",
+    "Ignoring 20% of the armor leaves 422.4 (the armor penetration cap min((528 + 5500) / 3, 528) is the whole 528):",
+    "1000 x (1 - (422.4/5500) / (1 + 422.4/5500)) = 928.7, ceiled to 929. Smash 501034 reads 913 with Unbridled Rage",
+    "and no talent, 913 with the talent and no Unbridled Rage, 929 with both, and 913 again once Unbridled Rage's 8 s",
+    "(SpellDuration 31) elapse. Unbridled Rage 801761 is really cast."
+  ],
+  "timeout_ms": 90000,
+  "players": [
+    { "id": "b", "race": 1, "class": 12, "level": 60, "allow_regeneration": false }
+  ],
+  "creatures": [
+    { "id": "dummy", "owner": "b", "entry": 36, "level": 60, "health": 1000000, "distance": 3, "stationary": true,
+      "min_level_armor": true }
+  ],
+  "steps": [
+    { "action": "wait", "ms": 3000 },
+    { "action": "learn", "actor": "b", "spell": 801761 },
+    { "action": "assert", "label": "SETUP: the dummy has 528 armor", "actor": "dummy", "metric": "armor",
+      "equals": 528 },
+    { "action": "assert", "label": "SETUP: Smash on 528 armor at rest leaves 913 of 1000", "actor": "b",
+      "metric": "armor_reduced_damage", "spell": 501034, "target": "dummy", "equals": 913 },
+
+    { "action": "cast", "actor": "b", "spell": 801761 },
+    { "action": "assert", "label": "SETUP: Unbridled Rage is active (cast, talent not known)", "actor": "b",
+      "metric": "aura", "spell": 801761, "equals": 1, "within_ms": 3000 },
+    { "action": "assert", "label": "Unbridled Rage without Hunting for Sport ignores no armor", "actor": "b",
+      "metric": "armor_reduced_damage", "spell": 501034, "target": "dummy", "equals": 913 },
+
+    { "action": "set_aura", "actor": "b", "spell": 801761, "stacks": 0 },
+    { "action": "assert", "label": "SETUP: Unbridled Rage removed", "actor": "b", "metric": "aura", "spell": 801761,
+      "equals": 0 },
+    { "action": "learn", "actor": "b", "spell": 706558 },
+    { "action": "assert", "label": "SETUP: Hunting for Sport 706558 is active", "actor": "b", "metric": "aura",
+      "spell": 706558, "equals": 1, "within_ms": 3000 },
+    { "action": "assert", "label": "Hunting for Sport without Unbridled Rage ignores no armor", "actor": "b",
+      "metric": "armor_reduced_damage", "spell": 501034, "target": "dummy", "equals": 913 },
+
+    { "action": "reset_cooldown", "actor": "b", "spell": 801761 },
+    { "action": "cast", "actor": "b", "spell": 801761 },
+    { "action": "assert", "label": "SETUP: Unbridled Rage is active (cast, talent known)", "actor": "b",
+      "metric": "aura", "spell": 801761, "equals": 1, "within_ms": 3000 },
+    { "action": "assert", "label": "DISCRIMINATING: Hunting for Sport with Unbridled Rage ignores 20% of the armor",
+      "actor": "b", "metric": "armor_reduced_damage", "spell": 501034, "target": "dummy", "equals": 929 },
+    { "action": "assert", "label": "The dummy's own armor is unchanged", "actor": "dummy", "metric": "armor",
+      "equals": 528 },
+
+    { "action": "assert", "label": "SETUP: Unbridled Rage ended after its 8 s", "actor": "b", "metric": "aura",
+      "spell": 801761, "equals": 0, "within_ms": 10000 },
+    { "action": "assert", "label": "After Unbridled Rage ends, Hunting for Sport ignores no armor", "actor": "b",
+      "metric": "armor_reduced_damage", "spell": 501034, "target": "dummy", "equals": 913 }
+  ]
+}

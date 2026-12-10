@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "name": "Witch Doctor: Cauldron effectiveness modifiers reach the Frog Bones Cauldron field (#15216)",
+  "contract": "#15216: Spice: Earthroot 504424 (\"Increases effectiveness of all Cauldron effects and Ingredients by $s1%\", Effect[0] SPELL_AURA_ADD_PCT_MODIFIER MiscValue 8 SPELLMOD_ALL_EFFECTS, BasePoints 29 = +30%) and Master Mixologist 705864 (same text, Effect[0] the same modifier at BasePoints 99 = +100%, DurationIndex 1 = 10000 ms) both use EffectSpellClassMask word2 4224 (4096 | 128). The Frog Bones Cauldron field 803697 (SPELL_EFFECT_APPLY_AREA_AURA_RAID, SPELL_AURA_MOD_DAMAGE_PERCENT_TAKEN, BasePoints -4 with DieSides 1 = -3) carries SpellFamilyFlags word2 0x40000 only, so neither modifier reached it, unlike the Jungle Shrooms, Fish Oil and Bloodthistle fields (word2 bit 128). Owner ruling 2026-12-09: follow the tooltip, both apply to 803697. The fix adds word2 bit 128 to 803697 in the Witch Doctor spell contracts. Ingredient: Frog Bones 801663 triggers 803697 on the Witch Doctor every 1500 ms (first tick at once, SPELL_ATTR5_EXTRA_INITIAL_PERIOD). (1) Control: the field reduces damage taken by 3 (aura_amount -3). (2) spell_modifier for 803697 with SPELLMOD_ALL_EFFECTS at base 1000 reads 1000 before Earthroot and 1300 after it (1000 x 1.30, exact in float); the unfixed build keeps 1000. (3) Master Mixologist adds +100%: with Earthroot also known the two percentages add to +130%, so -3 x 2.30 = -6.9, which SpellEffectInfo::CalcValue truncates to the integer amount -6 (the 2300 spell_modifier read is bounded to 2299..2301 for float rounding of 1 + 0.3 + 1.0); the field aura is removed after the cast so the next tick applies the modified amount, and the unfixed build reads -3. Earthroot alone gives -3 x 1.30 = -3.9, which the same truncation turns back into -3: that value is not asserted here (open owner question in the batch report). No step is probabilistic.",
+  "timeout_ms": 60000,
+  "players": [
+    {"id": "doctor", "race": 1, "class": 13, "level": 60}
+  ],
+  "steps": [
+    {"action": "wait", "label": "Let level scaling settle", "ms": 3000},
+    {
+      "action": "assert", "label": "CONTROL: no Cauldron modifier reaches the Frog Bones field yet", "actor": "doctor",
+      "metric": "spell_modifier", "spell": 803697, "op": 8, "base": 1000, "equals": 1000
+    },
+    {"action": "learn", "actor": "doctor", "spell": 92085},
+    {"action": "learn", "actor": "doctor", "spell": 801663},
+    {"action": "cast", "label": "Brew Frog Bones into the Cauldron", "actor": "doctor", "spell": 801663},
+    {
+      "action": "assert", "label": "The Frog Bones Cauldron field is on the Witch Doctor", "actor": "doctor",
+      "metric": "aura", "spell": 803697, "equals": 1, "within_ms": 2500
+    },
+    {
+      "action": "assert", "label": "CONTROL: the field reduces damage taken by 3%", "actor": "doctor",
+      "metric": "aura_amount", "spell": 803697, "equals": -3
+    },
+    {"action": "learn", "actor": "doctor", "spell": 504424},
+    {
+      "action": "assert", "label": "Spice: Earthroot is active", "actor": "doctor", "metric": "aura", "spell": 504424,
+      "equals": 1, "within_ms": 1000
+    },
+    {
+      "action": "assert", "label": "DISCRIMINATING: Spice: Earthroot raises the Frog Bones field's effect by 30%",
+      "actor": "doctor", "metric": "spell_modifier", "spell": 803697, "op": 8, "base": 1000, "equals": 1300
+    },
+    {"action": "learn", "actor": "doctor", "spell": 705864},
+    {"action": "cast", "label": "Cast Master Mixologist", "actor": "doctor", "spell": 705864},
+    {
+      "action": "assert", "label": "Master Mixologist's buff is up", "actor": "doctor", "metric": "aura",
+      "spell": 705864, "equals": 1, "within_ms": 2000
+    },
+    {
+      "action": "assert", "label": "Earthroot and Master Mixologist together raise the field's effect by 130%",
+      "actor": "doctor", "metric": "spell_modifier", "spell": 803697, "op": 8, "base": 1000, "min": 2299, "max": 2301
+    },
+    {
+      "action": "set_aura", "label": "Drop the current field so the next tick applies the modified amount",
+      "actor": "doctor", "spell": 803697, "stacks": 0
+    },
+    {
+      "action": "assert", "label": "DISCRIMINATING: the reapplied field reduces damage taken by 6% (-6.9 truncated)",
+      "actor": "doctor", "metric": "aura_amount", "spell": 803697, "equals": -6, "within_ms": 3000
+    }
+  ]
+}

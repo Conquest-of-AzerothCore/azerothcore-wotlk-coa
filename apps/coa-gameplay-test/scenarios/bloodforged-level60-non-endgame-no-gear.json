@@ -1,0 +1,99 @@
+{
+  "schema": 1,
+  "name": "Level-60 High-Risk kill outside endgame zones drops keys and regular loot without Bloodforged gear",
+  "contract": "Requires Bloodforged.Enable = 1, Bloodforged.Level60EndgameZonesOnly = 1, Bloodforged.Rates55 = \"0.00 99.99 0.00\", Bloodforged.DropRate.Rare = 1, Bloodforged.DropRate.Epic = 1, Bloodforged.EphemeralKeyPercent = \"100 100 100 100\", PvpPower.Enable = 1 and the catalogue SQL. A level-60 High-Risk (1004019) character kills a natural Deadwind Brute (7369, level 55-56, non-grey to 60) in Deadwind Pass (outside the eight endgame zones) and still receives regular loot and an Ephemeral Key (967680), while receiving zero Bloodforged gear.",
+  "players": [
+    {
+      "id": "h",
+      "race": 2,
+      "class": 1,
+      "level": 60,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    }
+  ],
+  "location": {
+    "map": 0,
+    "x": -10860.2,
+    "y": -2279.32,
+    "z": 117.256,
+    "o": 0
+  },
+  "timeout_ms": 180000,
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "set_aura",
+      "actor": "h",
+      "spell": 1004019,
+      "stacks": 1
+    },
+    {
+      "action": "set_health",
+      "actor": "h",
+      "maximum": 100000,
+      "value": 100000
+    },
+    {
+      "action": "set_phase",
+      "actor": "h",
+      "value": 1
+    },
+    {
+      "action": "teleport_to_spawn",
+      "actor": "h",
+      "guid": 3962
+    },
+    {
+      "action": "assert",
+      "actor": "h",
+      "metric": "nearby_creature_count",
+      "entry": 7369,
+      "min": 1,
+      "within_ms": 10000
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "h",
+      "entry": 7369,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "actor": "h",
+      "metric": "alive",
+      "equals": 1
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "loot_nearby",
+      "actor": "h",
+      "entry": 7369
+    },
+    {
+      "action": "assert",
+      "actor": "h",
+      "metric": "loot_gold",
+      "min": 1
+    },
+    {
+      "action": "assert",
+      "actor": "h",
+      "metric": "loot_offered_item_count",
+      "item": 967680,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "actor": "h",
+      "metric": "loot_bloodforged",
+      "equals": 0
+    }
+  ]
+}

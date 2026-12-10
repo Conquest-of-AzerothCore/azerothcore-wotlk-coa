@@ -15,7 +15,9 @@
 #include "SpellMgr.h"
 #include "SpellScript.h"
 #include <algorithm>
+#include <array>
 #include <cmath>
+#include <utility>
 
 namespace AscensionBarbarian
 {
@@ -81,6 +83,23 @@ void Extend(Unit* owner, uint32 id, int32 amount, int32 cap)
         aura->SetMaxDuration(std::max(aura->GetMaxDuration(), duration));
         aura->SetDuration(duration);
     }
+}
+
+static bool FlatAfterWeaponPercent(uint32 id)
+{
+    static constexpr std::array<std::pair<uint32, uint32>, 20> smashThrowSwingDecapitateAndSpears =
+    {{
+        {801755, 801755}, {501027, 501035}, {570724, 570724}, {578277, 578285},
+        {804136, 804136}, {806876, 806881}, {572614, 572614},
+        {500913, 500913}, {500996, 501002},
+        {804414, 804414}, {806905, 806908}, {573228, 573228},
+        {804137, 804137}, {503402, 503407}, {504712, 504712},
+        {560881, 560881}, {560555, 560559},
+        {500984, 500984}, {503088, 503093},
+        {504217, 504217}
+    }};
+    return std::any_of(smashThrowSwingDecapitateAndSpears.begin(), smashThrowSwingDecapitateAndSpears.end(),
+        [id](std::pair<uint32, uint32> const& ranks) { return id >= ranks.first && id <= ranks.second; });
 }
 
 void ApplyContracts(SpellInfo* info)
@@ -180,7 +199,27 @@ void ApplyContracts(SpellInfo* info)
         info->AttributesCu |= SPELL_ATTR0_CU_IGNORE_ARMOR;
     }
     if (id == 707410)
-        info->Effects[EFFECT_0].ApplyAuraName = SPELL_AURA_DUMMY;
+    {
+        SpellEffectInfo& cost = info->Effects[EFFECT_0];
+        cost.ApplyAuraName = SPELL_AURA_ADD_PCT_MODIFIER;
+        cost.MiscValue = SPELLMOD_COST;
+        cost.SpellClassMask = flag96(65536, 0, 0);
+        cost.TargetA = SpellImplicitTargetInfo(TARGET_UNIT_CASTER);
+    }
+    if (id == 560441)
+    {
+        SpellEffectInfo& critDamage = info->Effects[EFFECT_0];
+        critDamage.ApplyAuraName = SPELL_AURA_MOD_CRIT_DAMAGE_BONUS;
+        critDamage.MiscValue = SPELL_SCHOOL_MASK_ALL;
+        critDamage.SpellClassMask = flag96(0, 0, 0);
+    }
+    if (id == 706558)
+    {
+        SpellEffectInfo& armorPenetration = info->Effects[EFFECT_0];
+        armorPenetration.ApplyAuraName = SPELL_AURA_MOD_ARMOR_PENETRATION_PCT;
+        armorPenetration.MiscValue = 0;
+        armorPenetration.SpellClassMask = flag96(0, 0, 0);
+    }
     if (id == 800401)
         info->AttributesCu &= ~SPELL_ATTR0_CU_NEGATIVE;
     if (id == 712681)
@@ -206,13 +245,17 @@ void ApplyContracts(SpellInfo* info)
         if (SpellRangeEntry const* range = sSpellRangeStore.LookupEntry(13))
             info->RangeEntry = range;
     if (id == 801761)
-    {
-        SpellEffectInfo& cost = info->Effects[EFFECT_1];
-        cost.ApplyAuraName = SPELL_AURA_ADD_PCT_MODIFIER;
-        cost.MiscValue = SPELLMOD_COST;
-        cost.SpellClassMask = flag96(65536, 0, 0);
-        cost.TargetA = SpellImplicitTargetInfo(TARGET_UNIT_CASTER);
-    }
+        info->Effects[EFFECT_1].TargetA = SpellImplicitTargetInfo(TARGET_UNIT_CASTER);
+    if (id == 560521)
+        info->Effects[EFFECT_0].RealPointsPerLevel = 0.0f;
+    if (id == 803513)
+        info->Effects[EFFECT_1].BasePoints = 1;
+    if (id == 805813 && info->Effects[EFFECT_0].ApplyAuraName == SPELL_AURA_ADD_PCT_MODIFIER &&
+        info->Effects[EFFECT_1].ApplyAuraName == SPELL_AURA_MOD_DAMAGE_PERCENT_TAKEN &&
+        info->Effects[EFFECT_2].ApplyAuraName == SPELL_AURA_MOD_DAMAGE_PERCENT_DONE)
+        info->AttributesEx3 &= ~SPELL_ATTR3_IGNORE_CASTER_MODIFIERS;
+    if (FlatAfterWeaponPercent(id))
+        info->AscensionFlatAfterWeaponPercent = true;
 }
 }
 
@@ -221,6 +264,17 @@ namespace
 using namespace AscensionBarbarian;
 
 constexpr uint32 SPELL_BARBARIC_RAGE = 804337;
+constexpr uint32 SPELL_SAVAGE = 560441;
+constexpr uint32 SPELL_HUNTING_FOR_SPORT = 706558;
+constexpr uint32 SPELL_UNBRIDLED_RAGE = 801761;
+constexpr uint32 SPELL_SKULL_SMASH = 560532;
+constexpr uint32 SPELL_PLUGGING_THE_HOLE = 561314;
+constexpr uint32 SPELL_ANCESTRAL_KEG_DRINK = 570762;
+constexpr uint32 SPELL_FROZEN_TANKARD_STUN = 800280;
+constexpr uint32 SPELL_BARBED_SPEAR_HEALING_DEBUFF = 560879;
+constexpr uint32 SPELL_NO_SURVIVORS = 805864;
+constexpr uint32 SPELL_SENJINS_GUIDANCE = 707661;
+constexpr uint32 SPELL_JAVELIN_TOSS = 504217;
 
 bool EnrageSource(SpellInfo const* info)
 {
@@ -261,10 +315,77 @@ private:
     }
 };
 
+class barbarian_frozen_tankard : public UnitScript
+{
+public:
+    barbarian_frozen_tankard() : UnitScript("barbarian_frozen_tankard", true, { UNITHOOK_ON_AURA_APPLY,
+        UNITHOOK_ON_AURA_REMOVE }) { }
+
+    void OnAuraApply(Unit* unit, Aura* aura) override
+    {
+        if (!unit || !aura || aura->GetId() != SPELL_FROZEN_TANKARD_STUN)
+            return;
+        if (AuraApplication const* application = aura->GetApplicationOfTarget(unit->GetGUID()))
+            if (StunApplied(application))
+                unit->ModifyAuraState(AURA_STATE_FROZEN, true);
+    }
+
+    void OnAuraRemove(Unit* unit, AuraApplication* application, AuraRemoveMode) override
+    {
+        if (!unit || !application)
+            return;
+        SpellInfo const* removed = application->GetBase()->GetSpellInfo();
+        if (removed->Id == SPELL_FROZEN_TANKARD_STUN || removed->GetAuraState() == AURA_STATE_FROZEN)
+            unit->ModifyAuraState(AURA_STATE_FROZEN, StillFrozen(unit));
+    }
+
+private:
+    static bool StunApplied(AuraApplication const* application)
+    {
+        return !application->GetRemoveMode() && application->HasEffect(EFFECT_0);
+    }
+
+    static bool StillFrozen(Unit const* unit)
+    {
+        for (auto const& [id, application] : unit->GetAppliedAuras())
+        {
+            bool const tankardStun = id == SPELL_FROZEN_TANKARD_STUN && StunApplied(application);
+            if (tankardStun || (!application->GetRemoveMode() &&
+                application->GetBase()->GetSpellInfo()->GetAuraState() == AURA_STATE_FROZEN))
+                return true;
+        }
+        return false;
+    }
+};
+
+class barbarian_senjins_guidance_javelin : public GlobalScript
+{
+public:
+    barbarian_senjins_guidance_javelin() : GlobalScript("barbarian_senjins_guidance_javelin",
+        { GLOBALHOOK_ON_SPELL_MOD_FAMILY_MASK }) { }
+
+    void OnSpellModFamilyMask(SpellInfo const* affect, SpellInfo const* check, SpellModifier const*,
+        bool& affected) override
+    {
+        if (affect->Id == SPELL_SENJINS_GUIDANCE && check->Id == SPELL_JAVELIN_TOSS)
+            affected = true;
+    }
+};
+
 class barbarian_scaling : public UnitScript
 {
 public:
-    barbarian_scaling() : UnitScript("barbarian_scaling", true, { UNITHOOK_MODIFY_SPELL_EFFECT_BASE_VALUE }) { }
+    barbarian_scaling() : UnitScript("barbarian_scaling", true, { UNITHOOK_MODIFY_SPELL_EFFECT_BASE_VALUE,
+        UNITHOOK_ON_AFTER_AURA_EFFECT_CALCULATE_AMOUNT }) { }
+
+    void OnAfterAuraEffectCalculateAmount(AuraEffect const* effect, Unit*, int32& amount) override
+    {
+        if ((effect->GetId() == SPELL_SAVAGE || effect->GetId() == SPELL_HUNTING_FOR_SPORT) &&
+            effect->GetEffIndex() == EFFECT_0 &&
+            effect->GetBase()->GetType() == UNIT_AURA_TYPE &&
+            !effect->GetBase()->GetUnitOwner()->HasAura(SPELL_UNBRIDLED_RAGE))
+            amount = 0;
+    }
 
     void ModifySpellEffectBaseValue(Unit const* caster, SpellInfo const* info, uint8 index, float& value) override
     {
@@ -279,14 +400,16 @@ public:
             value += terms.Stat(STAT_STRENGTH) * 0.3f;
         if (!index && info->Id == 560521 && player->HasAura(705235))
             value += player->GetStat(STAT_AGILITY) * 0.1f;
+        if (!index && info->Id == 560521)
+            value += terms.AttackPower(BASE_ATTACK) * 0.05f;
         if (info->Id == 255846 && index == 1)
             value += terms.AttackPower(RANGED_ATTACK) * 0.15f;
         if (info->Id == 804143 && !index)
             value += player->GetTotalAttackPowerValue(RANGED_ATTACK) * 0.055f;
         if ((info->Id == 801753 || info->Id == 803908) && index == 1)
             value += player->GetTotalAttackPowerValue(BASE_ATTACK);
-        if (info->Id == 801761 && index == 1)
-            value = player->HasAura(707410) ? -100.0f : 0.0f;
+        if (info->Id == 707410 && !index)
+            value = player->HasAura(801761) ? -100.0f : 0.0f;
     }
 };
 
@@ -333,8 +456,37 @@ class aura_ascension_barbarian_lifecycle : public AuraScript
 {
     PrepareAuraScript(aura_ascension_barbarian_lifecycle);
 
-    void Apply(AuraEffect const* effect, AuraEffectHandleModes)
+    std::array<int32, 2> _bornInBloodNextTick = {};
+
+    void KeepBornInBloodRhythm(AuraEffect const* effect, AuraEffectHandleModes mode)
     {
+        if (GetId() != 560521 || effect->GetEffIndex() > EFFECT_1)
+            return;
+        int32 next = std::exchange(_bornInBloodNextTick[effect->GetEffIndex()], 0);
+        if (next > 0 && (mode & AURA_EFFECT_HANDLE_REAPPLY) && !(mode & AURA_EFFECT_HANDLE_REAL))
+            GetEffect(effect->GetEffIndex())->SetPeriodicTimer(next);
+    }
+
+    void LetBrutalFormCritBornInBlood(AuraEffect const* effect)
+    {
+        if (GetId() != 560521 || effect->GetEffIndex() != EFFECT_0 ||
+            effect->GetAuraType() != SPELL_AURA_PERIODIC_HEAL)
+            return;
+        Player* caster = GetCaster() ? GetCaster()->ToPlayer() : nullptr;
+        if (!caster || !caster->GetAuraEffect(705235, EFFECT_0))
+            return;
+        SpellInfo const* info = GetSpellInfo();
+        float chance = caster->GetFloatValue(PLAYER_CRIT_PERCENTAGE);
+        caster->ApplySpellMod(info->Id, SPELLMOD_CRITICAL_CHANCE, chance);
+        if (chance > 0.0f)
+            chance = GetTarget()->SpellTakenCritChance(caster, info, info->GetSchoolMask(), chance, BASE_ATTACK, true);
+        GetEffect(EFFECT_0)->SetCritChance(std::max(0.0f, chance));
+    }
+
+    void Apply(AuraEffect const* effect, AuraEffectHandleModes mode)
+    {
+        KeepBornInBloodRhythm(effect, mode);
+        LetBrutalFormCritBornInBlood(effect);
         if (Spirit(GetId()) && GetTarget() == GetCaster())
             if (Player* self = Owner(GetTarget()))
                 for (uint32 spirit : { 707763, 707764, 707775, 712467, 712468 })
@@ -358,13 +510,24 @@ class aura_ascension_barbarian_lifecycle : public AuraScript
         uint32 id = GetId();
         if (id == 801761 && player->HasAura(707410))
             player->CastSpell(player, 521240, true);
-        if (id == 707410)
-            if (AuraEffect* cost = player->GetAuraEffect(801761, EFFECT_1))
+        if (id == 801761)
+            if (AuraEffect const* frostCritical = player->GetAuraEffect(705168, EFFECT_1))
+                player->CastCustomSpell(801762, SPELLVALUE_BASE_POINT0, frostCritical->GetAmount(), player, true);
+        if (id == 801761)
+        {
+            if (AuraEffect* cost = player->GetAuraEffect(707410, EFFECT_0))
                 cost->RecalculateAmount();
+            for (uint32 talent : { SPELL_SAVAGE, SPELL_HUNTING_FOR_SPORT })
+                if (AuraEffect* gated = player->GetAuraEffect(talent, EFFECT_0))
+                    gated->RecalculateAmount();
+        }
         if (id == 560521)
             ReadyToKill(player);
         if (id == 560933 && player->HasAura(560910))
+        {
+            player->RemoveMovementImpairingAuras(true);
             player->CastSpell(player, 560909, true);
+        }
         if (id == 705198 && !player->HasSpell(807482))
             player->learnSpell(807482, true);
         if (id == 706487)
@@ -406,19 +569,26 @@ class aura_ascension_barbarian_lifecycle : public AuraScript
             player->removeSpell(807482, SPEC_MASK_ALL, true);
         if (id == 804141)
             player->RemoveAurasDueToSpell(572531);
-        if (id == 707410)
-            if (AuraEffect* cost = player->GetAuraEffect(801761, EFFECT_1))
+        if (id == 801761)
+        {
+            if (AuraEffect* cost = player->GetAuraEffect(707410, EFFECT_0))
                 cost->RecalculateAmount();
+            for (uint32 talent : { SPELL_SAVAGE, SPELL_HUNTING_FOR_SPORT })
+                if (AuraEffect* gated = player->GetAuraEffect(talent, EFFECT_0))
+                    gated->RecalculateAmount();
+        }
         if (id == 800637 || id == 355562)
             player->RemoveAurasDueToSpell(800645);
     }
 
     void Periodic(AuraEffect const* effect, bool&, int32& amplitude)
     {
-        if (GetId() == 560521 && effect->GetEffIndex() <= EFFECT_1)
-            if (Unit* caster = GetCaster())
-                if (caster->HasAura(705235))
-                    amplitude = int32(amplitude / 1.25f);
+        if (GetId() != 560521 || effect->GetEffIndex() > EFFECT_1)
+            return;
+        _bornInBloodNextTick[effect->GetEffIndex()] = effect->GetPeriodicTimer();
+        if (Unit* caster = GetCaster())
+            if (caster->HasAura(705235))
+                amplitude = int32(amplitude / 1.25f);
     }
 
     void Register() override
@@ -437,12 +607,27 @@ class barbarian_casts : public AllSpellScript
 public:
     barbarian_casts() : AllSpellScript("barbarian_casts", { ALLSPELLHOOK_ON_CAST, ALLSPELLHOOK_ON_CALCULATED_TARGET,
         ALLSPELLHOOK_ON_SUCCESSFUL_INTERRUPT, ALLSPELLHOOK_ON_SPELL_CHECK_CAST, ALLSPELLHOOK_ON_BEFORE_EFFECTS,
-        ALLSPELLHOOK_ON_CALC_MAX_DURATION }) { }
+        ALLSPELLHOOK_ON_CALC_MAX_DURATION, ALLSPELLHOOK_ON_GLOBAL_COOLDOWN }) { }
+
+    void OnSpellGlobalCooldown(Spell* spell, int32& duration) override
+    {
+        Player* player = Owner(spell->GetCaster());
+        SpellInfo const* info = spell->GetSpellInfo();
+        if (!player || spell->IsTriggered() || !Family(info, 1, 524288) || !info->StartRecoveryTime)
+            return;
+        if (AuraEffect const* rage = player->GetAuraEffect(SPELL_BARBARIC_RAGE, EFFECT_0, player->GetGUID()))
+            if (rage->GetAmount() < 0 && rage->IsAffectedOnSpell(info))
+                duration = std::min(duration, std::max(0, int32(info->StartRecoveryTime) + rage->GetAmount()));
+    }
 
     void OnCalcMaxDuration(Aura const* aura, int32& duration) override
     {
         if (aura && aura->GetId() == 705170)
             duration = -1;
+        if (aura && aura->GetId() == SPELL_BARBED_SPEAR_HEALING_DEBUFF && duration > 0)
+            if (Player* player = Owner(aura->GetCaster()))
+                if (AuraEffect const* noSurvivors = player->GetAuraEffect(SPELL_NO_SURVIVORS, EFFECT_0))
+                    duration += noSurvivors->GetAmount();
     }
 
     void OnSpellBeforeEffects(Spell* spell, Unit* caster, SpellInfo const* info) override
@@ -514,7 +699,10 @@ public:
             player->AddSpellCooldown(712429, 0, 90000);
         }
         if (Family(info, 1, 536870912))
+        {
             talent(705162, 560946);
+            talent(500061, 805813);
+        }
         if (Family(info, 0, 268435456))
         {
             uint32 chance = player->HasAura(681466) ? 60 : player->HasAura(681063) ? 30 : 0;
@@ -525,6 +713,8 @@ public:
 
     void OnSpellCalculatedTarget(Spell* spell, Unit* target, TargetInfo& hit) override
     {
+        if (spell->GetSpellInfo()->Id == SPELL_SKULL_SMASH && !spell->GetCaster()->HasAura(SPELL_PLUGGING_THE_HOLE))
+            hit.effectMask &= ~(1 << EFFECT_2);
         Player* player = Owner(spell->GetCaster());
         if (!player || !target || target == player)
             return;
@@ -561,6 +751,18 @@ public:
     }
 };
 
+class barbarian_ancestral_keg_combat : public PlayerScript
+{
+public:
+    barbarian_ancestral_keg_combat() : PlayerScript("barbarian_ancestral_keg_combat",
+        { PLAYERHOOK_ON_PLAYER_ENTER_COMBAT }) { }
+
+    void OnPlayerEnterCombat(Player* player, Unit*) override
+    {
+        player->RemoveAurasDueToSpell(SPELL_ANCESTRAL_KEG_DRINK);
+    }
+};
+
 class spell_ascension_spirit_of_bloodshed_aura : public SpellScript
 {
     PrepareSpellScript(spell_ascension_spirit_of_bloodshed_aura);
@@ -587,8 +789,11 @@ void AddAscensionBarbarianCompletionScripts()
 {
     new barbarian_ancestor_appearance();
     new barbarian_barbaric_rage();
+    new barbarian_frozen_tankard();
+    new barbarian_senjins_guidance_javelin();
     new barbarian_scaling();
     new barbarian_casts();
+    new barbarian_ancestral_keg_combat();
     RegisterSpellScript(aura_ascension_barbarian_tankard);
     RegisterSpellScript(aura_ascension_barbarian_lifecycle);
     RegisterSpellScript(spell_ascension_spirit_of_bloodshed_aura);

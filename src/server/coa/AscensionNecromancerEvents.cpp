@@ -170,8 +170,12 @@ class aura_ascension_necromancer_event : public AuraScript
                 Cast(actor, actor, 504022);
             if (melee && actor->GetEntry() == 50078 && roll_chance_i(sSpellMgr->GetSpellInfo(805023)->ProcChance))
                 Cast(actor, target, 805024);
-            if (melee && actor->GetEntry() == 503200 && actor->HasAura(531133))
-                Cast(actor, target, 531132);
+            if (melee && actor->GetEntry() == 503200)
+                if (Aura* hidden = actor->GetAura(531133); hidden && !hidden->GetScriptValue(531132))
+                {
+                    hidden->SetScriptValue(531132, 1);
+                    Cast(actor, target, 531132);
+                }
             if (critical && info && (info->SchoolMask & SPELL_SCHOOL_MASK_FROST) && player->HasAura(707562))
                 Cast(player, player, 712434);
             if (critical && Chance(player, 537208, 1, 1000))

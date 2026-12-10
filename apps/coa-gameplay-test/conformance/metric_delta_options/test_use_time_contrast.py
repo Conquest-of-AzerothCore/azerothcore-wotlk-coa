@@ -119,6 +119,35 @@ class UseTimeContrastTests(unittest.TestCase):
                                            'kind': 'claim', 'labels': labels}],
                                          [v_cost, v_zero], BUILD).evidence[0][1], DATA)
 
+    def cost_model(self, class_changes: dict, **changes):
+        class_file = {**load_fixture_class_file(19), **class_changes}
+        entry = cast_time_entry(metric='spell_power_cost', before_expected=200, expected=190, expected_gain=-10,
+                                tolerance=0, **changes)
+        return behaviour_scenario(class_file, entry)
+
+    def test_the_plain_cost_class_key_marks_a_cost_read(self):
+        scenario, [expectation] = self.cost_model({'use_time_plain_cost': True})
+        plain, [unmarked] = self.cost_model({})
+        self.assertEqual(expectation.model['use_time_contrast'],
+                         {'arms': ['712678 behaviour_metric_delta cooldown'], 'gain': -10.0, 'plain_cost': True})
+        self.assertNotIn('plain_cost', unmarked.model['use_time_contrast'])
+        self.assertEqual(scenario, plain)
+
+    def test_the_plain_cost_class_key_leaves_other_reads_unmarked(self):
+        _, [cast_time] = behaviour_scenario({**load_fixture_class_file(19), 'use_time_plain_cost': True},
+                                            cast_time_entry())
+        self.assertNotIn('plain_cost', cast_time.model['use_time_contrast'])
+        unopted = {key: value for key, value in cast_time_entry(metric='spell_power_cost', before_expected=200,
+                                                                 expected=190, expected_gain=-10, tolerance=0).items()
+                   if key != 'use_time_contrast'}
+        _, [plain] = behaviour_scenario({**load_fixture_class_file(19), 'use_time_plain_cost': True}, unopted)
+        self.assertNotIn('use_time_contrast', plain.model)
+
+    def test_the_plain_cost_class_key_is_a_boolean(self):
+        for value in ('yes', 1, ['cost']):
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                self.cost_model({'use_time_plain_cost': value})
+
 
 if __name__ == '__main__':
     unittest.main()

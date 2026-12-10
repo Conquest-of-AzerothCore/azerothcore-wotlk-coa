@@ -9,6 +9,7 @@
 #include "SpellScript.h"
 #include <algorithm>
 #include <array>
+#include <vector>
 
 namespace
 {
@@ -45,12 +46,54 @@ uint32 ReapReplacement(Player* player, uint32 ending)
     return DecimateReady(player) ? SPELL_DECIMATE : 0;
 }
 
+bool HasSpellOnActionBar(Player* player, uint32 spellId)
+{
+    for (uint8 button = 0; button < MAX_ACTION_BUTTONS; ++button)
+        if (ActionButton const* action = player->GetActionButton(button);
+            action && action->GetType() == ACTION_BUTTON_SPELL && action->GetAction() == spellId)
+            return true;
+    return false;
+}
+
+void ApplyReapReplacement(Player* player, uint32 replacement, bool includeHeal, uint32 onlyIfCurrent = 0)
+{
+    std::vector<uint32> matched;
+    matched.reserve(ReapRanks.size());
+    uint32 highestNonHeal = 0;
+    for (uint32 rank : ReapRanks)
+    {
+        if (!includeHeal && rank == SPELL_REAP_HEAL)
+            continue;
+        if (!player->HasActiveSpell(rank))
+            continue;
+        if (onlyIfCurrent && player->GetTemporarySpellReplacement(rank) != onlyIfCurrent)
+            continue;
+        matched.push_back(rank);
+        if (rank != SPELL_REAP_HEAL)
+            highestNonHeal = rank;
+    }
+    if (matched.empty())
+        return;
+
+    uint32 const clientRank = highestNonHeal ? highestNonHeal : matched.back();
+    std::vector<Player::TemporarySpellReplacementChange> batch;
+    batch.reserve(matched.size());
+    for (uint32 rank : matched)
+    {
+        if (rank == clientRank)
+            continue;
+        bool const alreadyClientSwapped = player->GetTemporarySpellReplacement(rank) != rank &&
+            !player->IsTemporarySpellReplacementServerOnly(rank);
+        bool const clientSwap = !replacement || alreadyClientSwapped || HasSpellOnActionBar(player, rank);
+        batch.push_back({ rank, replacement, true, clientSwap });
+    }
+    batch.push_back({ clientRank, replacement, true, true });
+    player->SetTemporarySpellReplacements(batch);
+}
+
 void ReplaceReap(Player* player, uint32 ending = 0)
 {
-    uint32 const replacement = ReapReplacement(player, ending);
-    for (uint32 rank : ReapRanks)
-        if (rank != SPELL_REAP_HEAL && player->HasActiveSpell(rank))
-            player->SetTemporarySpellReplacement(rank, replacement);
+    ApplyReapReplacement(player, ReapReplacement(player, ending), false);
 }
 
 class aura_ascension_reaper_decimation_counter : public AuraScript
@@ -75,17 +118,13 @@ class aura_ascension_reaper_decimation_counter : public AuraScript
             player->addSpell(SPELL_DECIMATE, player->GetActiveSpecMask(), true, true, true);
         if (player->HasAura(SPELL_THRESH_DUMMY) || player->HasAura(SPELL_BLOODSHATTER_DUMMY))
             return;
-        for (uint32 rank : ReapRanks)
-            if (player->HasActiveSpell(rank))
-                player->SetTemporarySpellReplacement(rank, SPELL_DECIMATE);
+        ApplyReapReplacement(player, SPELL_DECIMATE, true);
     }
 
     void Remove(AuraEffect const*, AuraEffectHandleModes)
     {
         Player* player = GetTarget()->ToPlayer();
-        for (uint32 rank : ReapRanks)
-            if (player->GetTemporarySpellReplacement(rank) == SPELL_DECIMATE)
-                player->SetTemporarySpellReplacement(rank, 0);
+        ApplyReapReplacement(player, 0, true, SPELL_DECIMATE);
     }
 
     void Register() override
@@ -161,9 +200,7 @@ public:
         unit->RemoveAurasDueToSpell(SPELL_DECIMATION_COUNTER, unit->GetGUID());
         if (Player* player = unit->ToPlayer())
         {
-            for (uint32 rank : ReapRanks)
-                if (player->GetTemporarySpellReplacement(rank) == SPELL_DECIMATE)
-                    player->SetTemporarySpellReplacement(rank, 0);
+            ApplyReapReplacement(player, 0, true, SPELL_DECIMATE);
             player->removeSpell(SPELL_DECIMATE, SPEC_MASK_ALL, true);
         }
     }

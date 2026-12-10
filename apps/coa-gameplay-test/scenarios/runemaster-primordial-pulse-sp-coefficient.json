@@ -1,0 +1,200 @@
+{
+  "schema": 1,
+  "name": "Runemaster Primordial Pulse ticks scale with 0.3 of spell power",
+  "contract": "Primordial Pulse 563206 tooltip: 'dealing ${$m1+0+$SP*0.3} Elemental Damage every $t1 sec to up to $520111i enemies inside'. 563206 effect 0 is aura 227 (periodic trigger with value, 499 ms over 2000 ms) that casts the direct-damage child 520111 with $m1 = 115; 520111 has EffectBonusMultiplier 0, no rank chain and MaxLevel 0 (no level penalty). The spell_bonus_data row 520111 direct 0.3 gives the stated term. One cast at the dummy 5 yd away: at spell power 0 every one of the 4 ticks is 115 x 1.11 = 127 (class tuning aura 887020 effect 0, +11% against creatures); at spell power 20000 every tick is (115 + 0.3 x 20000) x 1.11 = 6787, where no row gave 127. Penetration 823764 removes partial resists; 984954 removes spell crits and its effect 0 is set to -100 so no melee crit is forced.",
+  "timeout_ms": 60000,
+  "players": [
+    {
+      "id": "caster",
+      "race": 1,
+      "class": 32,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "spell_power": 20000
+    },
+    {
+      "id": "caster_zero",
+      "race": 1,
+      "class": 32,
+      "level": 60,
+      "spell_hit_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "dummy",
+      "owner": "caster",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "distance": 5,
+      "stationary": true,
+      "min_level_armor": true
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let spawn AI and level scaling settle",
+      "ms": 5000
+    },
+    {
+      "action": "learn",
+      "actor": "caster_zero",
+      "spell": 563206
+    },
+    {
+      "action": "learn",
+      "actor": "caster",
+      "spell": 563206
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster_zero",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster_zero",
+      "spell": 984954,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster_zero",
+      "spell": 984954,
+      "stacks": 1,
+      "effect": 0,
+      "amount": -100
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 984954,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 984954,
+      "stacks": 1,
+      "effect": 0,
+      "amount": -100
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: spell power 0",
+      "actor": "caster_zero",
+      "metric": "spell_power",
+      "school": 2,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: spell power 20000",
+      "actor": "caster",
+      "metric": "spell_power",
+      "school": 2,
+      "equals": 20000
+    },
+    {
+      "action": "set_power",
+      "actor": "caster_zero",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "cast",
+      "label": "Primordial Pulse at spell power 0",
+      "actor": "caster_zero",
+      "spell": 563206,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: four ticks of 520111 at spell power 0",
+      "actor": "caster_zero",
+      "metric": "spell_damage_count",
+      "spell": 520111,
+      "target": "dummy",
+      "equals": 4
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: every tick is 127 at spell power 0 (115 x 1.11)",
+      "actor": "caster_zero",
+      "metric": "spell_damage_min",
+      "spell": 520111,
+      "target": "dummy",
+      "min": 125,
+      "max": 130
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: largest tick is 127 at spell power 0",
+      "actor": "caster_zero",
+      "metric": "spell_damage_max",
+      "spell": 520111,
+      "target": "dummy",
+      "min": 125,
+      "max": 130
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 0,
+      "value": 1480
+    },
+    {
+      "action": "cast",
+      "label": "Primordial Pulse at spell power 20000",
+      "actor": "caster",
+      "spell": 563206,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: four ticks of 520111 at spell power 20000",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 520111,
+      "target": "dummy",
+      "equals": 4
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: every tick carries 0.3 of spell power, (115 + 6000) x 1.11 = 6787 (127 without the term)",
+      "actor": "caster",
+      "metric": "spell_damage_min",
+      "spell": 520111,
+      "target": "dummy",
+      "min": 6780,
+      "max": 6795
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: largest tick 6787",
+      "actor": "caster",
+      "metric": "spell_damage_max",
+      "spell": 520111,
+      "target": "dummy",
+      "min": 6780,
+      "max": 6795
+    }
+  ]
+}

@@ -4,13 +4,17 @@
 #include "CreatureAI.h"
 #include "DBCStores.h"
 #include "DynamicObject.h"
-#include "MotionMaster.h"
 #include "Player.h"
 #include "ScriptMgr.h"
 #include "SpellInfo.h"
+#include "SpellAuraEffects.h"
 #include "SpellAuras.h"
 #include "SpellMgr.h"
 #include "SpellScript.h"
+#include <algorithm>
+#include <array>
+#include <list>
+#include <memory>
 
 namespace
 {
@@ -26,13 +30,19 @@ constexpr uint32 SPELL_DEATHBRINGER = 573040;
 constexpr uint32 SPELL_APPARITION = 705389;
 constexpr uint32 SPELL_SOULS_FOR_SLAUGHTER_DAMAGE = 575847;
 constexpr uint32 SPELL_HARVESTING_GROUNDS = 705413;
+constexpr uint32 SPELL_HARVESTING_GROUNDS_PULL = 707231;
 constexpr uint32 SPELL_HARVESTING_GROUNDS_SLOW = 707591;
 constexpr uint32 NPC_HARVESTING_GROUNDS = 300662;
 constexpr uint32 SPELL_LIMBO = 800845;
+constexpr uint32 SPELL_SINISTER_LITANY = 805185;
+constexpr uint32 SPELL_RELIQUARY_SOUL_BOLT = 500627;
+constexpr std::array<uint32, 3> ReliquaryProjectiles = {500635, 500636, 500637};
 constexpr uint32 SPELL_SOULBENDER = 804004;
 constexpr uint32 SPELL_SOULBENDER_ENERGIZE = 355463;
 constexpr uint32 SPELL_DECIMATE = 500523;
 constexpr uint32 SPELL_WRAITHBLADE = 805258;
+constexpr uint32 SPELL_GHOST_FORM = 561083;
+constexpr std::array<uint32, 3> BattlegroundFlagAuras = {23333, 23335, 34976};
 
 class reaper_spell_contracts : public GlobalScript
 {
@@ -88,6 +98,22 @@ public:
         if (info->Id == SPELL_LIMBO && info->Effects[EFFECT_0].Effect == SPELL_EFFECT_DUMMY)
             info->Effects[EFFECT_0].Effect = SPELL_EFFECT_HEAL_PCT;
 
+        if (std::find(ReliquaryProjectiles.begin(), ReliquaryProjectiles.end(), info->Id) !=
+                ReliquaryProjectiles.end() &&
+            info->Effects[EFFECT_0].Effect == SPELL_EFFECT_TRIGGER_MISSILE &&
+            info->Effects[EFFECT_0].TriggerSpell == SPELL_RELIQUARY_SOUL_BOLT)
+            info->Effects[EFFECT_0].TriggerSpell = 0;
+
+        if (info->Id == SPELL_SINISTER_LITANY &&
+            info->Effects[EFFECT_2].ApplyAuraName == SPELL_AURA_MOD_DAMAGE_PERCENT_DONE &&
+            info->Effects[EFFECT_2].MiscValue == SPELL_SCHOOL_MASK_ALL)
+        {
+            info->Effects[EFFECT_2].ApplyAuraName = SPELL_AURA_ADD_PCT_MODIFIER;
+            info->Effects[EFFECT_2].MiscValue = SPELLMOD_DAMAGE;
+            info->Effects[EFFECT_2].SpellClassMask = flag96(UINT32_MAX, UINT32_MAX, UINT32_MAX);
+            info->ProcCharges = 1;
+        }
+
         if (info->Id == SPELL_THRESH)
         {
             info->CasterAuraSpell = SPELL_THRESH_TRANSFORM;
@@ -106,9 +132,35 @@ public:
     }
 };
 
+Creature* FindHarvestingGroundsAnchor(DynamicObject const* ground, Unit const* owner)
+{
+    std::list<Creature*> anchors;
+    ground->GetCreatureListWithEntryInGrid(anchors, NPC_HARVESTING_GROUNDS, 5.0f);
+    Creature* best = nullptr;
+    float bestDistSq = 0.0f;
+    for (Creature* candidate : anchors)
+    {
+        if (!candidate || !candidate->IsAlive() || !candidate->InSamePhase(ground) ||
+            candidate->GetOwnerGUID() != owner->GetGUID())
+            continue;
+        float const distSq = ground->GetExactDistSq(candidate);
+        if (!best || distSq < bestDistSq)
+        {
+            best = candidate;
+            bestDistSq = distSq;
+        }
+    }
+    return best;
+}
+
 class aura_ascension_reaper_harvesting_grounds : public AuraScript
 {
     PrepareAuraScript(aura_ascension_reaper_harvesting_grounds);
+
+    bool Validate(SpellInfo const*) override
+    {
+        return ValidateSpellInfo({SPELL_HARVESTING_GROUNDS_PULL});
+    }
 
     void Leave(AuraEffect const*, AuraEffectHandleModes)
     {
@@ -117,14 +169,16 @@ class aura_ascension_reaper_harvesting_grounds : public AuraScript
         Unit* caster = GetCaster();
         if (aura->GetType() != DYNOBJ_AURA_TYPE || aura->IsRemoved() || aura->GetDuration() <= 0 ||
             !target || !target->IsAlive() || !caster || caster->IsFriendlyTo(target) ||
-            target->IsImmuneToForcedMovement())
+            target->IsImmuneToForcedMovement() || target->HasAura(SPELL_HARVESTING_GROUNDS_PULL))
             return;
         DynamicObject* ground = aura->GetDynobjOwner();
         if (!ground->IsInWorld() || !ground->IsInMap(target) || !ground->InSamePhase(target) ||
             ground->IsWithinDistInMap(target, ground->GetRadius(), true, false))
             return;
-        target->GetMotionMaster()->MoveJump(ground->GetPositionX(), ground->GetPositionY(),
-            ground->GetPositionZ(), 20.0f, 5.0f);
+        Creature* anchor = FindHarvestingGroundsAnchor(ground, caster);
+        if (!anchor)
+            return;
+        anchor->CastSpell(target, SPELL_HARVESTING_GROUNDS_PULL, true);
     }
 
     void Register() override
@@ -151,6 +205,13 @@ public:
             me->SetOwnerGUID(owner->GetGUID());
             me->SetCreatorGUID(owner->GetGUID());
             me->SetFaction(owner->GetFaction());
+            if (owner->HasUnitFlag(UNIT_FLAG_PLAYER_CONTROLLED))
+            {
+                me->m_ControlledByPlayer = true;
+                me->SetUnitFlag(UNIT_FLAG_PLAYER_CONTROLLED);
+            }
+            me->SetByteValue(UNIT_FIELD_BYTES_2, 1, owner->GetByteValue(UNIT_FIELD_BYTES_2, 1));
+            me->SetIsCombatDisallowed(true);
             me->SetReactState(REACT_PASSIVE);
             me->SetCombatMovement(false);
         }
@@ -198,12 +259,81 @@ public:
     }
 };
 
+class reaper_ghost_form_flag_carrier : public UnitScript
+{
+public:
+    reaper_ghost_form_flag_carrier() : UnitScript("reaper_ghost_form_flag_carrier", true,
+        {UNITHOOK_ON_AURA_APPLY}) { }
+
+    void OnAuraApply(Unit* unit, Aura* aura) override
+    {
+        if (!unit || !aura || !unit->IsPlayer())
+            return;
+        if (aura->GetId() == SPELL_GHOST_FORM)
+        {
+            for (uint32 flag : BattlegroundFlagAuras)
+                unit->RemoveAurasDueToSpell(flag);
+        }
+        else if (std::find(BattlegroundFlagAuras.begin(), BattlegroundFlagAuras.end(), aura->GetId()) !=
+            BattlegroundFlagAuras.end())
+            unit->RemoveAurasDueToSpell(SPELL_GHOST_FORM);
+    }
+};
+
+class aura_ascension_reaper_sinister_litany : public AuraScript
+{
+    PrepareAuraScript(aura_ascension_reaper_sinister_litany);
+
+    bool Validate(SpellInfo const* spellInfo) override
+    {
+        return spellInfo->Id == SPELL_SINISTER_LITANY &&
+            spellInfo->Effects[EFFECT_2].ApplyAuraName == SPELL_AURA_ADD_PCT_MODIFIER &&
+            spellInfo->Effects[EFFECT_2].MiscValue == SPELLMOD_DAMAGE;
+    }
+
+    void AddPeriodicBonus(AuraEffect const* aurEff, AuraEffectHandleModes)
+    {
+        Player* player = GetTarget()->ToPlayer();
+        if (!player || _periodicBonus)
+            return;
+
+        _periodicBonus = std::make_unique<SpellModifier>(GetAura());
+        _periodicBonus->op = SPELLMOD_DOT;
+        _periodicBonus->type = SPELLMOD_PCT;
+        _periodicBonus->value = aurEff->GetAmount();
+        _periodicBonus->mask = aurEff->GetSpellInfo()->Effects[EFFECT_2].SpellClassMask;
+        _periodicBonus->spellId = SPELL_SINISTER_LITANY;
+        player->AddSpellMod(_periodicBonus.get(), true);
+    }
+
+    void RemovePeriodicBonus(AuraEffect const*, AuraEffectHandleModes)
+    {
+        if (!_periodicBonus)
+            return;
+
+        if (Player* player = GetTarget()->ToPlayer())
+            player->AddSpellMod(_periodicBonus.get(), false);
+        _periodicBonus.reset();
+    }
+
+    void Register() override
+    {
+        AfterEffectApply += AuraEffectApplyFn(aura_ascension_reaper_sinister_litany::AddPeriodicBonus, EFFECT_2,
+            SPELL_AURA_ADD_PCT_MODIFIER, AURA_EFFECT_HANDLE_REAL);
+        AfterEffectRemove += AuraEffectRemoveFn(aura_ascension_reaper_sinister_litany::RemovePeriodicBonus, EFFECT_2,
+            SPELL_AURA_ADD_PCT_MODIFIER, AURA_EFFECT_HANDLE_REAL);
+    }
+
+    std::unique_ptr<SpellModifier> _periodicBonus;
+};
 }
 
 void AddSC_AscensionReaperSpellContracts()
 {
     new reaper_spell_contracts();
+    RegisterSpellScript(aura_ascension_reaper_sinister_litany);
     RegisterSpellScript(aura_ascension_reaper_harvesting_grounds);
     new npc_ascension_reaper_harvesting_grounds();
     new npc_ascension_reaper_soulstone_lure();
+    new reaper_ghost_form_flag_carrier();
 }

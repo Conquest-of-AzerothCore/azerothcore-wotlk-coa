@@ -1,0 +1,686 @@
+{
+  "schema": 1,
+  "name": "Chronomancer: Threads of Eternity consumed by Wand of Time with Flux Emitter explodes for 50% within 8 yd",
+  "contract": [
+    "Thread of Eternity 572127 reads \"Flux Emitter: Explodes on the enemy, dealing 50% of the damage dealt to all",
+    "enemies within 8 yds.\" The class hit hook casts 572167 (trigger with value) with 50% (807628 Effect[0]) of the",
+    "Wand of Time damage dealt to the marked target; 572167 triggers 572168 (school damage at the target, area",
+    "radius index 14 = 8 yd, removes 572127) (class ADR 0030). Enemies at 0, 5 and 5 yd from the marked dummy take",
+    "one explosion each, the one at 12 yd none; the explosion amount on the marked dummy and on an enemy 5 yd away",
+    "is 0.49-0.51 of the Wand of Time damage on the marked dummy (integer halving). Without the talent no",
+    "explosion and the Thread stays; with the talent and no Continuum spell no explosion and the Thread stays. A",
+    "second Chronomancer's Thread on one enemy 5 yd away and the caster's own Thread on the other stay: the class",
+    "contract drops 572168's area-wide remove-aura effect and the hook removes only the consuming caster's",
+    "Thread on the struck target."
+  ],
+  "timeout_ms": 120000,
+  "players": [
+    {
+      "id": "chrono",
+      "race": 1,
+      "class": 22,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000,
+      "ranged_hit_rating": 10000
+    },
+    {
+      "id": "chrono2",
+      "race": 1,
+      "class": 22,
+      "level": 60
+    }
+  ],
+  "creatures": [
+    {
+      "id": "dummy",
+      "owner": "chrono",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "stationary": true,
+      "min_level_armor": true,
+      "dx": 10,
+      "dy": 0
+    },
+    {
+      "id": "near1",
+      "owner": "chrono",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "stationary": true,
+      "min_level_armor": true,
+      "dx": 10,
+      "dy": 5
+    },
+    {
+      "id": "near2",
+      "owner": "chrono",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "stationary": true,
+      "min_level_armor": true,
+      "dx": 10,
+      "dy": -5
+    },
+    {
+      "id": "far",
+      "owner": "chrono",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "stationary": true,
+      "min_level_armor": true,
+      "dx": 10,
+      "dy": 12
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let spawn AI and level scaling settle",
+      "ms": 5000
+    },
+    {
+      "action": "add_item",
+      "actor": "chrono",
+      "item": 2535
+    },
+    {
+      "action": "equip",
+      "actor": "chrono",
+      "item": 2535,
+      "slot": 15
+    },
+    {
+      "action": "add_item",
+      "actor": "chrono",
+      "item": 5239
+    },
+    {
+      "action": "equip",
+      "actor": "chrono",
+      "item": 5239,
+      "slot": 17
+    },
+    {
+      "action": "set_skill",
+      "actor": "chrono",
+      "skill": 79,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "chrono",
+      "skill": 80,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "chrono",
+      "skill": 81,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "chrono",
+      "skill": 136,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "chrono",
+      "skill": 228,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "learn",
+      "actor": "chrono",
+      "spell": 520707
+    },
+    {
+      "action": "learn",
+      "actor": "chrono",
+      "spell": 804435
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 572127,
+      "stacks": 0,
+      "target": "dummy",
+      "caster": "chrono"
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 572127,
+      "stacks": 1,
+      "target": "dummy",
+      "caster": "chrono"
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 804455,
+      "stacks": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "chrono",
+      "spell": 804435
+    },
+    {
+      "action": "cast",
+      "label": "Flux Emitter",
+      "actor": "chrono",
+      "spell": 804435,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 1700
+    },
+    {
+      "action": "assert",
+      "label": "Flux Emitter: the Continuum aura is on the caster",
+      "actor": "chrono",
+      "metric": "aura",
+      "spell": 804435,
+      "equals": 1
+    },
+    {
+      "action": "snapshot",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 572168,
+      "target": "dummy",
+      "save_as": "x1_dummy"
+    },
+    {
+      "action": "snapshot",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 572168,
+      "target": "near1",
+      "save_as": "x1_near1"
+    },
+    {
+      "action": "snapshot",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 572168,
+      "target": "near2",
+      "save_as": "x1_near2"
+    },
+    {
+      "action": "snapshot",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 572168,
+      "target": "far",
+      "save_as": "x1_far"
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1376
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "chrono",
+      "spell": 520707
+    },
+    {
+      "action": "cast",
+      "label": "Wand of Time at the marked dummy without Threads of Eternity",
+      "actor": "chrono",
+      "spell": 520707,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 2500
+    },
+    {
+      "action": "assert",
+      "label": "Thread explosion hits on dummy: 0",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 572168,
+      "target": "dummy",
+      "relative_to": "x1_dummy",
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "Thread explosion hits on near1: 0",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 572168,
+      "target": "near1",
+      "relative_to": "x1_near1",
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "Thread explosion hits on near2: 0",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 572168,
+      "target": "near2",
+      "relative_to": "x1_near2",
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "Thread explosion hits on far: 0",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 572168,
+      "target": "far",
+      "relative_to": "x1_far",
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "Without the talent the Thread stays",
+      "actor": "dummy",
+      "metric": "aura_stacks",
+      "spell": 572127,
+      "caster": "chrono",
+      "equals": 1
+    },
+    {
+      "action": "learn",
+      "actor": "chrono",
+      "spell": 806209
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 572127,
+      "stacks": 0,
+      "target": "dummy",
+      "caster": "chrono"
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 572127,
+      "stacks": 1,
+      "target": "dummy",
+      "caster": "chrono"
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 572127,
+      "stacks": 0,
+      "target": "near1",
+      "caster": "chrono2"
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 572127,
+      "stacks": 1,
+      "target": "near1",
+      "caster": "chrono2"
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 572127,
+      "stacks": 0,
+      "target": "near2",
+      "caster": "chrono"
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 572127,
+      "stacks": 1,
+      "target": "near2",
+      "caster": "chrono"
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 804455,
+      "stacks": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "chrono",
+      "spell": 804435
+    },
+    {
+      "action": "cast",
+      "label": "Flux Emitter",
+      "actor": "chrono",
+      "spell": 804435,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 1700
+    },
+    {
+      "action": "assert",
+      "label": "Flux Emitter: the Continuum aura is on the caster",
+      "actor": "chrono",
+      "metric": "aura",
+      "spell": 804435,
+      "equals": 1
+    },
+    {
+      "action": "snapshot",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 572168,
+      "target": "dummy",
+      "save_as": "x2_dummy"
+    },
+    {
+      "action": "snapshot",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 572168,
+      "target": "near1",
+      "save_as": "x2_near1"
+    },
+    {
+      "action": "snapshot",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 572168,
+      "target": "near2",
+      "save_as": "x2_near2"
+    },
+    {
+      "action": "snapshot",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 572168,
+      "target": "far",
+      "save_as": "x2_far"
+    },
+    {
+      "action": "snapshot",
+      "actor": "chrono",
+      "metric": "spell_damage_total",
+      "spell": 520707,
+      "target": "dummy",
+      "save_as": "wot_total_2"
+    },
+    {
+      "action": "snapshot",
+      "actor": "chrono",
+      "metric": "spell_damage_total",
+      "spell": 572168,
+      "target": "near1",
+      "save_as": "near1_total_2"
+    },
+    {
+      "action": "snapshot",
+      "actor": "chrono",
+      "metric": "spell_damage_total",
+      "spell": 572168,
+      "target": "dummy",
+      "save_as": "dummy_total_2"
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1376
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "chrono",
+      "spell": 520707
+    },
+    {
+      "action": "cast",
+      "label": "Wand of Time at the marked dummy with Threads of Eternity",
+      "actor": "chrono",
+      "spell": 520707,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 2500
+    },
+    {
+      "action": "assert",
+      "label": "Thread explosion hits on dummy: 1",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 572168,
+      "target": "dummy",
+      "relative_to": "x2_dummy",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "Thread explosion hits on near1: 1",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 572168,
+      "target": "near1",
+      "relative_to": "x2_near1",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "Thread explosion hits on near2: 1",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 572168,
+      "target": "near2",
+      "relative_to": "x2_near2",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "Thread explosion hits on far: 0",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 572168,
+      "target": "far",
+      "relative_to": "x2_far",
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "The Wand of Time consumed the Thread",
+      "actor": "dummy",
+      "metric": "aura_stacks",
+      "spell": 572127,
+      "caster": "chrono",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "A second Chronomancer's Thread on near1 stays",
+      "actor": "near1",
+      "metric": "aura_stacks",
+      "spell": 572127,
+      "caster": "chrono2",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The caster's own Thread on an enemy 5 yd away stays (only the struck target's is consumed)",
+      "actor": "near2",
+      "metric": "aura_stacks",
+      "spell": 572127,
+      "caster": "chrono",
+      "equals": 1
+    },
+    {
+      "action": "snapshot",
+      "actor": "chrono",
+      "metric": "spell_damage_total",
+      "spell": 520707,
+      "target": "dummy",
+      "save_as": "wot_hit",
+      "relative_to": "wot_total_2"
+    },
+    {
+      "action": "assert",
+      "label": "The explosion on an enemy 5 yd away deals 50% of the Wand of Time damage",
+      "actor": "chrono",
+      "metric": "spell_damage_total",
+      "spell": 572168,
+      "target": "near1",
+      "relative_to": "near1_total_2",
+      "ratio_to": "wot_hit",
+      "min": 0.49,
+      "max": 0.51
+    },
+    {
+      "action": "assert",
+      "label": "The explosion on the marked enemy deals 50% of the Wand of Time damage",
+      "actor": "chrono",
+      "metric": "spell_damage_total",
+      "spell": 572168,
+      "target": "dummy",
+      "relative_to": "dummy_total_2",
+      "ratio_to": "wot_hit",
+      "min": 0.49,
+      "max": 0.51
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 804435,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 572127,
+      "stacks": 0,
+      "target": "dummy",
+      "caster": "chrono"
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 572127,
+      "stacks": 1,
+      "target": "dummy",
+      "caster": "chrono"
+    },
+    {
+      "action": "snapshot",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 572168,
+      "target": "dummy",
+      "save_as": "x3_dummy"
+    },
+    {
+      "action": "snapshot",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 572168,
+      "target": "near1",
+      "save_as": "x3_near1"
+    },
+    {
+      "action": "snapshot",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 572168,
+      "target": "near2",
+      "save_as": "x3_near2"
+    },
+    {
+      "action": "snapshot",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 572168,
+      "target": "far",
+      "save_as": "x3_far"
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1376
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "chrono",
+      "spell": 520707
+    },
+    {
+      "action": "cast",
+      "label": "Wand of Time at the marked dummy with the talent and no Continuum spell",
+      "actor": "chrono",
+      "spell": 520707,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 2500
+    },
+    {
+      "action": "assert",
+      "label": "Thread explosion hits on dummy: 0",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 572168,
+      "target": "dummy",
+      "relative_to": "x3_dummy",
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "Thread explosion hits on near1: 0",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 572168,
+      "target": "near1",
+      "relative_to": "x3_near1",
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "No Continuum spell: the Thread stays",
+      "actor": "dummy",
+      "metric": "aura_stacks",
+      "spell": 572127,
+      "caster": "chrono",
+      "equals": 1
+    }
+  ]
+}

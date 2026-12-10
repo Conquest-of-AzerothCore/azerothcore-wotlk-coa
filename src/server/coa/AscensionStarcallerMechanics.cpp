@@ -6,9 +6,29 @@
 #include "Spell.h"
 #include "SpellAuraEffects.h"
 #include "SpellAuras.h"
+#include "SpellMgr.h"
+#include <algorithm>
 namespace
 {
 using namespace AscensionStarcaller;
+void ShiftAegisCost(Player* player, uint32 maxMana)
+{
+    Aura* ripple = player->GetAura(503583);
+    AuraEffect* shift = ripple ? ripple->GetEffect(EFFECT_2) : nullptr;
+    SpellInfo const* helper = sSpellMgr->GetSpellInfo(807032);
+    if (!shift || !helper)
+        return;
+    int32 const base = helper->Effects[EFFECT_0].CalcValue();
+    int32 percent = base;
+    player->ApplySpellMod(helper->Id, SPELLMOD_EFFECT1, percent);
+    if (AuraApplication const* application = ripple->GetApplicationOfTarget(player->GetGUID()))
+        for (uint8 i = 0; i < MAX_SPELL_EFFECTS; ++i)
+            if (AuraEffect const* pending = ripple->GetEffect(i); pending && !application->HasEffect(i))
+                if (SpellModifier const* mod = pending->GetSpellModifier(); mod && mod->op == SPELLMOD_EFFECT1 &&
+                    mod->type == SPELLMOD_FLAT && helper->IsAffectedBySpellMod(mod))
+                    percent += mod->value;
+    shift->ChangeAmount(int32(CalculatePct(maxMana, std::max(percent, 0))) - int32(CalculatePct(maxMana, base)));
+}
 class starcaller_reflect : public AllSpellScript
 {
   public:
@@ -61,6 +81,19 @@ class starcaller_resources : public PlayerScript
                 value *= 1.1f;
                 break;
             }
+        if (power == POWER_MANA)
+            ShiftAegisCost(player, uint32(value));
+    }
+};
+class starcaller_aegis_cost : public UnitScript
+{
+  public:
+    starcaller_aegis_cost() : UnitScript("starcaller_aegis_cost", true, {UNITHOOK_ON_AURA_APPLY}) {}
+    void OnAuraApply(Unit* unit, Aura* aura) override
+    {
+        if (aura->GetId() == 503583)
+            if (Player* player = unit->ToPlayer())
+                ShiftAegisCost(player, player->GetMaxPower(POWER_MANA));
     }
 };
 }
@@ -69,4 +102,5 @@ void AddSC_AscensionStarcallerMechanics()
     new starcaller_reflect();
     new starcaller_periodic();
     new starcaller_resources();
+    new starcaller_aegis_cost();
 }

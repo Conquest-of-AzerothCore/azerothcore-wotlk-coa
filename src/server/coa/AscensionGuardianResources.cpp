@@ -9,6 +9,8 @@
 
 namespace
 {
+thread_local uint32 WarDrumsEchoDepth = 0;
+
 bool IsGuardianBalladCast(uint32 id)
 {
     return id == 801776 || id == 801772 || (id >= 501066 && id <= 501074) ||
@@ -67,11 +69,6 @@ void ApplyAscensionGuardianResourceContracts(SpellInfo* info)
         info->Effects[EFFECT_1].TriggerSpell == 504721)
         info->Effects[EFFECT_1].Effect = 0;
 
-    if (info->Id == 504383 && info->Effects[EFFECT_1].IsAura(SPELL_AURA_ADD_FLAT_MODIFIER) &&
-        info->Effects[EFFECT_1].MiscValue == SPELLMOD_CRITICAL_CHANCE &&
-        info->Effects[EFFECT_1].BasePoints == 24 && info->Effects[EFFECT_1].DieSides == 1)
-        info->Effects[EFFECT_1].BasePoints = -26;
-
     if (info->Id == 504383 && info->Effects[EFFECT_0].IsAura(SPELL_AURA_ADD_FLAT_MODIFIER) &&
         info->Effects[EFFECT_0].MiscValue == SPELLMOD_COOLDOWN &&
         info->Effects[EFFECT_0].BasePoints == -4001 && info->Effects[EFFECT_0].DieSides == 1 &&
@@ -105,10 +102,12 @@ void HandleAscensionGuardianResourceCast(Spell* spell)
     uint32 id = spell->GetSpellInfo()->Id;
     if (id == 572612)
     {
+        SpellInfo const* source = spell->GetTriggeredByAuraSpellInfo();
+        if (WarDrumsEchoDepth || (source && source->Id == 803524))
+            return;
         if (player->HasAura(504782))
             player->CastSpell(player, 505198, true);
-        SpellInfo const* source = spell->GetTriggeredByAuraSpellInfo();
-        if (player->HasAura(704525) && (!source || (source->Id != 801774 && source->Id != 803524 &&
+        if (player->HasAura(704525) && (!source || (source->Id != 801774 &&
             source->Id != 803956 && source->Id != 570759)))
             player->CastSpell(player, 707904, true);
         if (player->HasAura(705350))
@@ -178,4 +177,14 @@ void RemoveAscensionGuardianResourceTalent(Player* player, std::uint32_t id)
         default:
             break;
     }
+}
+
+ScopedAscensionGuardianWarDrumsEcho::ScopedAscensionGuardianWarDrumsEcho()
+{
+    ++WarDrumsEchoDepth;
+}
+
+ScopedAscensionGuardianWarDrumsEcho::~ScopedAscensionGuardianWarDrumsEcho()
+{
+    --WarDrumsEchoDepth;
 }

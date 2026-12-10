@@ -22,8 +22,8 @@ TEST(CoACurses, PoolHasFortyFiveCursesByTier)
 {
     EXPECT_EQ(Pool().size(), 45u);
     EXPECT_EQ(CountTier(Tier::Nuisance), 12u);
-    EXPECT_EQ(CountTier(Tier::Hindrance), 13u);
-    EXPECT_EQ(CountTier(Tier::Control), 13u);
+    EXPECT_EQ(CountTier(Tier::Hindrance), 11u);
+    EXPECT_EQ(CountTier(Tier::Control), 15u);
     EXPECT_EQ(CountTier(Tier::Lethal), 7u);
 
     ASSERT_NE(FindCurse(901871), nullptr);
@@ -38,6 +38,13 @@ TEST(CoACurses, PoolHasFortyFiveCursesByTier)
     EXPECT_EQ(FindCurse(901907), nullptr);
 }
 
+TEST(CoACurses, FeeblenessThatCanLeaveHealthBelowDoomIsControl)
+{
+    EXPECT_EQ(FindCurse(901806)->tier, Tier::Control);
+    EXPECT_EQ(FindCurse(901807)->tier, Tier::Control);
+    EXPECT_EQ(FindCurse(901808)->tier, Tier::Nuisance);
+}
+
 TEST(CoACurses, FamilyIncludesHelpers)
 {
     EXPECT_TRUE(InFamily(*FindCurse(901866), 901867));
@@ -48,23 +55,79 @@ TEST(CoACurses, FamilyIncludesHelpers)
     EXPECT_FALSE(InFamily(*FindCurse(901841), 0));
 }
 
-TEST(CoACurses, BandsUnlockTiers)
+TEST(CoACurses, TracksHoldTheirTiers)
+{
+    EXPECT_EQ(LaneOf(Tier::Nuisance), Lane::Nuisance);
+    EXPECT_EQ(LaneOf(Tier::Hindrance), Lane::Hindrance);
+    EXPECT_EQ(LaneOf(Tier::Control), Lane::Major);
+    EXPECT_EQ(LaneOf(Tier::Lethal), Lane::Major);
+}
+
+TEST(CoACurses, TiersUnlockByLevel)
 {
     for (uint32_t roll = 0; roll < 100; ++roll)
     {
+        EXPECT_EQ(PickTier(1, Lane::Nuisance, roll), Tier::Nuisance);
+        EXPECT_FALSE(PickTier(9, Lane::Hindrance, roll).has_value());
         EXPECT_FALSE(PickTier(9, Lane::Major, roll).has_value());
-        EXPECT_EQ(PickTier(15, Lane::Major, roll), Tier::Control);
+        EXPECT_EQ(PickTier(10, Lane::Hindrance, roll), Tier::Hindrance);
+        EXPECT_EQ(PickTier(10, Lane::Major, roll), Tier::Control);
+        EXPECT_EQ(PickTier(19, Lane::Major, roll), Tier::Control);
     }
+    EXPECT_EQ(TierWeight(9, Tier::Hindrance), 0u);
+    EXPECT_EQ(TierWeight(9, Tier::Control), 0u);
     EXPECT_EQ(TierWeight(19, Tier::Lethal), 0u);
-    EXPECT_EQ(TierWeight(20, Tier::Lethal), 10u);
-    EXPECT_EQ(TierWeight(39, Tier::Nuisance), 35u);
-    EXPECT_EQ(TierWeight(40, Tier::Nuisance), 25u);
-    EXPECT_EQ(PickTier(80, Lane::Minor, 24), Tier::Nuisance);
-    EXPECT_EQ(PickTier(80, Lane::Minor, 25), Tier::Hindrance);
-    EXPECT_EQ(PickTier(80, Lane::Major, 24), Tier::Control);
-    EXPECT_EQ(PickTier(80, Lane::Major, 25), Tier::Lethal);
-    EXPECT_EQ(PickTier(1, Lane::Minor, 69), Tier::Nuisance);
-    EXPECT_EQ(PickTier(1, Lane::Minor, 70), Tier::Hindrance);
+    EXPECT_NE(TierWeight(20, Tier::Lethal), 0u);
+}
+
+TEST(CoACurses, LethalShareGrowsEveryFiveLevelsFromTwenty)
+{
+    struct Row
+    {
+        uint8_t level;
+        uint32_t lethal;
+    };
+    for (Row row : { Row{ 20, 15 }, Row{ 24, 15 }, Row{ 25, 20 }, Row{ 29, 20 }, Row{ 30, 25 }, Row{ 35, 30 },
+             Row{ 40, 35 }, Row{ 45, 40 }, Row{ 50, 45 }, Row{ 54, 45 }, Row{ 55, 50 }, Row{ 80, 50 } })
+    {
+        EXPECT_EQ(PickTier(row.level, Lane::Major, 99 - row.lethal), Tier::Control) << int(row.level);
+        EXPECT_EQ(PickTier(row.level, Lane::Major, 100 - row.lethal), Tier::Lethal) << int(row.level);
+        EXPECT_EQ(PickTier(row.level, Lane::Major, 99), Tier::Lethal) << int(row.level);
+    }
+}
+
+TEST(CoACurses, MajorWeightsAreWholePercentages)
+{
+    for (uint32_t level = 10; level <= 255; ++level)
+        EXPECT_EQ(TierWeight(uint8_t(level), Tier::Control) + TierWeight(uint8_t(level), Tier::Lethal), 100u)
+            << level;
+}
+
+TEST(CoACurses, GapShrinksByLevelBand)
+{
+    struct Row
+    {
+        uint8_t level;
+        uint32_t ms;
+    };
+    for (Row row : { Row{ 1, 30000 }, Row{ 9, 30000 }, Row{ 10, 30000 }, Row{ 24, 30000 }, Row{ 25, 25000 },
+             Row{ 34, 25000 }, Row{ 35, 20000 }, Row{ 39, 20000 }, Row{ 40, 15000 }, Row{ 44, 15000 },
+             Row{ 45, 10000 }, Row{ 49, 10000 }, Row{ 50, 5000 }, Row{ 54, 5000 }, Row{ 55, 0 }, Row{ 80, 0 },
+             Row{ 255, 0 } })
+        EXPECT_EQ(GapMsFor(row.level), row.ms) << int(row.level);
+}
+
+TEST(CoACurses, CapSumsBothOtherTracks)
+{
+    Curse const& starvation = *FindCurse(901871);
+    Curse const& hemophilia = *FindCurse(901827);
+    Curse const& overgrowth = *FindCurse(901843);
+
+    EXPECT_FALSE(CapAllows(starvation, uint32_t(hemophilia.damagePct) + overgrowth.damagePct));
+    EXPECT_TRUE(CapAllows(starvation, uint32_t(overgrowth.damagePct)));
+    EXPECT_FALSE(CapAllows(overgrowth, 100u));
+    EXPECT_TRUE(CapAllows(overgrowth, 99u));
+    EXPECT_FALSE(CapAllows(starvation, 256u));
 }
 
 TEST(CoACurses, CapBlocksOnlyStarvationWithHemophilia)

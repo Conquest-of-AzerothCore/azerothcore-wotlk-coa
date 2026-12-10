@@ -3,6 +3,8 @@
 #include "GameTime.h"
 #include "LocalLevelScaling.h"
 #include "Random.h"
+#include <optional>
+#include <string_view>
 
 namespace CoAChallenges
 {
@@ -38,8 +40,8 @@ namespace CoAChallenges
 
         struct CursedState
         {
-            std::array<CoACurses::LaneClock, 2> lanes;
-            std::array<uint32, 2> forced = { 0, 0 };
+            std::array<CoACurses::LaneClock, CoACurses::LANE_COUNT> lanes;
+            std::array<uint32, CoACurses::LANE_COUNT> forced = {};
             CoACurses::ProbeTracker probes;
             PresenceOverride presence = PresenceOverride::Auto;
             bool initialised = false;
@@ -71,7 +73,7 @@ namespace CoAChallenges
         struct ProofTarget
         {
             uint32 guid = 0;
-            CoACurses::Lane lane = CoACurses::Lane::Minor;
+            CoACurses::Lane lane = CoACurses::Lane::Nuisance;
             bool active = false;
         };
 
@@ -84,12 +86,27 @@ namespace CoAChallenges
 
         size_t LaneIndex(CoACurses::Lane lane)
         {
-            return lane == CoACurses::Lane::Minor ? 0 : 1;
+            return static_cast<size_t>(lane);
         }
 
         CoACurses::Lane LaneAt(size_t index)
         {
-            return index == 0 ? CoACurses::Lane::Minor : CoACurses::Lane::Major;
+            return static_cast<CoACurses::Lane>(index);
+        }
+
+        constexpr std::array<std::string_view, CoACurses::LANE_COUNT> LANE_NAMES = { "nuisance", "hindrance", "major" };
+
+        std::string_view LaneName(CoACurses::Lane lane)
+        {
+            return LANE_NAMES[LaneIndex(lane)];
+        }
+
+        std::optional<CoACurses::Lane> LaneByName(std::string_view name)
+        {
+            for (size_t index = 0; index < LANE_NAMES.size(); ++index)
+                if (LANE_NAMES[index] == name)
+                    return LaneAt(index);
+            return std::nullopt;
         }
 
         uint64 NowMs()
@@ -102,17 +119,18 @@ namespace CoAChallenges
             return uint64(std::chrono::duration_cast<Milliseconds>(GameTime::SteadyNow().time_since_epoch()).count());
         }
 
-        uint32 RandomGapMs()
+        uint32 GapMs(Player const* player)
         {
-            return urand(CoACurses::GAP_MIN_MS, CoACurses::GAP_MAX_MS);
+            return CoACurses::GapMsFor(player->GetLevel());
         }
 
         bool IsCursedRun(Player* player)
         {
             if (!player->HasAura(CURSED_TRIAL_AURA))
                 return false;
-            std::set<uint32> const active = ActiveChallenges(player->GetGUID().GetCounter());
-            return active.count(CURSED_CHALLENGE) || active.count(CURSED_PRESTIGE_CHALLENGE);
+            uint32 const guid = player->GetGUID().GetCounter();
+            return HasActiveChallenge(guid, CURSED_CHALLENGE)
+                || HasActiveChallenge(guid, CURSED_PRESTIGE_CHALLENGE);
         }
 
         bool HasOwnedFamilyAura(Player* player, CoACurses::Curse const& curse)
@@ -132,10 +150,40 @@ namespace CoAChallenges
             return clock.curse->damagePct;
         }
 
-        void InitialiseLanes(Player* player, CursedState& state)
+        std::vector<uint32> DisplacedCurseAuras(Player* player, CursedState const& state)
+        {
+            std::vector<uint32> displaced;
+            for (CoACurses::Curse const& curse : CoACurses::Pool())
+            {
+                CoACurses::LaneClock const& clock = state.lanes[LaneIndex(CoACurses::LaneOf(curse.tier))];
+                if (clock.phase != CoACurses::Phase::Active || !clock.curse || clock.curse == &curse)
+                    continue;
+                auto const claimed = [&](uint32 spell)
+                {
+                    for (CoACurses::LaneClock const& lane : state.lanes)
+                    {
+                        bool const active = lane.phase == CoACurses::Phase::Active && lane.curse;
+                        if (active && CoACurses::InFamily(*lane.curse, spell))
+                            return true;
+                    }
+                    return false;
+                };
+                auto const displace = [&](uint32 spell)
+                {
+                    if (spell && !claimed(spell) && player->GetAura(spell, player->GetGUID()))
+                        displaced.push_back(spell);
+                };
+                displace(curse.spell);
+                for (uint32 helper : curse.helpers)
+                    displace(helper);
+            }
+            return displaced;
+        }
+
+        std::vector<uint32> InitialiseLanes(Player* player, CursedState& state)
         {
             for (size_t index = 0; index < state.lanes.size(); ++index)
-                state.lanes[index].StartGap(RandomGapMs());
+                state.lanes[index].StartGap(GapMs(player));
             for (int pass = 0; pass < 3; ++pass)
             {
                 for (CoACurses::Curse const& curse : CoACurses::Pool())
@@ -155,12 +203,16 @@ namespace CoAChallenges
                 }
             }
             state.initialised = true;
+            return DisplacedCurseAuras(player, state);
         }
 
         CoACurses::Curse const* RollCurse(Player* player, CursedState& state, size_t index)
         {
             CoACurses::Lane const lane = LaneAt(index);
-            uint8 const otherDamage = LaneDamage(state.lanes[1 - index]);
+            uint32 otherDamage = 0;
+            for (size_t other = 0; other < state.lanes.size(); ++other)
+                if (other != index)
+                    otherDamage += LaneDamage(state.lanes[other]);
             uint8 const level = player->GetLevel();
 
             if (uint32 const forced = state.forced[index])
@@ -174,7 +226,7 @@ namespace CoAChallenges
                     return CoACurses::PickCurse(curse->tier, otherDamage, urand(0, 0xFFFF));
             }
 
-            std::optional<CoACurses::Tier> const tier = CoACurses::PickTier(level, lane, urand(0, 0xFFFF));
+            std::optional<CoACurses::Tier> const tier = CoACurses::PickTier(level, lane, urand(0, 99));
             if (!tier)
                 return nullptr;
             return CoACurses::PickCurse(*tier, otherDamage, urand(0, 0xFFFF));
@@ -376,7 +428,13 @@ namespace CoAChallenges
         {
             if (!target || target != attacker || !spellInfo || !target->IsPlayer())
                 return false;
-            if (CursesStateCount.load(std::memory_order_relaxed) == 0 || !IsCurseFamilySpell(spellInfo->Id))
+            if (CursesStateCount.load(std::memory_order_relaxed) == 0)
+                return false;
+            uint32 const guid = target->GetGUID().GetCounter();
+            if (guid < CoAFastFlags::GuidFlagTable::MAX_GUID
+                && !CoAFastFlags::HasCursesTracked(FastFlagsLoad(guid)))
+                return false;
+            if (!IsCurseFamilySpell(spellInfo->Id))
                 return false;
             return CursesPlayerAbsent(target->ToPlayer());
         }
@@ -438,25 +496,34 @@ namespace CoAChallenges
         if (!ChallengesEnabled())
             return;
         uint32 const guid = player->GetGUID().GetCounter();
+        uint8 const bits = FastFlagsLoad(guid);
+        if (CoAFastFlags::HasNoChallenge(bits) && !CoAFastFlags::HasCursesTracked(bits))
+            return;
         if (!IsCursedRun(player))
         {
             if (CursesStateCount.load(std::memory_order_relaxed) == 0)
                 return;
+            if (guid < CoAFastFlags::GuidFlagTable::MAX_GUID
+                && !CoAFastFlags::HasCursesTracked(FastFlagsLoad(guid)))
+                return;
             std::lock_guard<std::mutex> lock(CursesMutex);
             CursesStates.erase(guid);
             CursesStateCount.store(CursesStates.size(), std::memory_order_relaxed);
+            FastFlagsUpdateBits(guid, CoAFastFlags::FLAG_CURSES_TRACKED, 0);
             return;
         }
 
         std::vector<CurseAction> actions;
         std::vector<int32> reflections;
+        std::vector<uint32> displaced;
         {
             std::lock_guard<std::mutex> lock(CursesMutex);
             CursedState& state = CursesStates[guid];
             CursesStateCount.store(CursesStates.size(), std::memory_order_relaxed);
+            FastFlagsUpdateBits(guid, CoAFastFlags::FLAG_CURSES_TRACKED, CoAFastFlags::FLAG_CURSES_TRACKED);
             if (!state.initialised)
             {
-                InitialiseLanes(player, state);
+                displaced = InitialiseLanes(player, state);
                 state.mapId = player->GetMapId();
                 state.instanceId = player->GetInstanceId();
             }
@@ -482,7 +549,7 @@ namespace CoAChallenges
                 if (clock.phase == CoACurses::Phase::Active)
                 {
                     if (!clock.curse || !HasOwnedFamilyAura(player, *clock.curse))
-                        clock.OnEnded(RandomGapMs());
+                        clock.OnEnded(GapMs(player));
                     continue;
                 }
 
@@ -494,7 +561,7 @@ namespace CoAChallenges
                     if (CoACurses::Curse const* curse = RollCurse(player, state, index))
                         Append(actions, index, clock.Begin(curse, now), clock);
                     else
-                        clock.StartGap(RandomGapMs());
+                        clock.StartGap(GapMs(player));
                 }
                 Append(actions, index, events, clock);
             }
@@ -503,6 +570,8 @@ namespace CoAChallenges
             if (state.absentForDamage)
                 reflections.clear();
         }
+        for (uint32 spell : displaced)
+            player->RemoveAurasDueToSpell(spell, player->GetGUID());
         std::vector<AnnouncementSent> const announced = Execute(player, actions);
         if (!announced.empty())
         {
@@ -518,20 +587,57 @@ namespace CoAChallenges
 
     void CursesOnLogin(Player* player)
     {
+        if (!player)
+            return;
+        uint32 const guid = player->GetGUID().GetCounter();
+        bool const cursed = ChallengesEnabled() && (HasActiveChallenge(guid, CURSED_CHALLENGE)
+            || HasActiveChallenge(guid, CURSED_PRESTIGE_CHALLENGE));
+        if (!cursed)
+        {
+            if (CursesStateCount.load(std::memory_order_relaxed) != 0
+                && (guid >= CoAFastFlags::GuidFlagTable::MAX_GUID
+                    || CoAFastFlags::HasCursesTracked(FastFlagsLoad(guid))))
+            {
+                std::lock_guard<std::mutex> lock(CursesMutex);
+                CursesStates.erase(guid);
+                CursesStateCount.store(CursesStates.size(), std::memory_order_relaxed);
+                FastFlagsUpdateBits(guid, CoAFastFlags::FLAG_CURSES_TRACKED, 0);
+            }
+            return;
+        }
         std::lock_guard<std::mutex> lock(CursesMutex);
-        CursedState& state = CursesStates[player->GetGUID().GetCounter()];
+        CursedState& state = CursesStates[guid];
         CursesStateCount.store(CursesStates.size(), std::memory_order_relaxed);
+        FastFlagsUpdateBits(guid, CoAFastFlags::FLAG_CURSES_TRACKED, CoAFastFlags::FLAG_CURSES_TRACKED);
         state.loginReady = false;
         state.wasPresent = false;
         state.session = player->GetSession();
         state.probes.OnRequestSent(0, NowMs());
     }
 
+    void CursesOnDelete(uint32 guid)
+    {
+        if (CursesStateCount.load(std::memory_order_relaxed) == 0)
+            return;
+        if (guid < CoAFastFlags::GuidFlagTable::MAX_GUID
+            && !CoAFastFlags::HasCursesTracked(FastFlagsLoad(guid)))
+            return;
+        std::lock_guard<std::mutex> lock(CursesMutex);
+        CursesStates.erase(guid);
+        CursesStateCount.store(CursesStates.size(), std::memory_order_relaxed);
+        FastFlagsUpdateBits(guid, CoAFastFlags::FLAG_CURSES_TRACKED, 0);
+    }
+
     void CursesOnPacketSent(WorldSession* session, WorldPacket const& packet)
     {
+        if (CursesStateCount.load(std::memory_order_relaxed) == 0)
+            return;
         if (packet.GetOpcode() != SMSG_TIME_SYNC_REQ || packet.size() < 4 || !session || !session->GetPlayer())
             return;
         uint32 const guid = session->GetPlayer()->GetGUID().GetCounter();
+        if (guid < CoAFastFlags::GuidFlagTable::MAX_GUID
+            && !CoAFastFlags::HasCursesTracked(FastFlagsLoad(guid)))
+            return;
         uint32 const counter = packet.read<uint32>(0);
         std::lock_guard<std::mutex> lock(CursesMutex);
         auto it = CursesStates.find(guid);
@@ -549,13 +655,19 @@ namespace CoAChallenges
 
     void CursesOnPacketReceived(WorldSession* session, WorldPacket const& packet)
     {
+        if (CursesStateCount.load(std::memory_order_relaxed) == 0)
+            return;
         uint16 const opcode = packet.GetOpcode();
         if (opcode != CMSG_TIME_SYNC_RESP && opcode != CMSG_SET_ACTIVE_MOVER)
             return;
         if (!session || !session->GetPlayer())
             return;
+        uint32 const guid = session->GetPlayer()->GetGUID().GetCounter();
+        if (guid < CoAFastFlags::GuidFlagTable::MAX_GUID
+            && !CoAFastFlags::HasCursesTracked(FastFlagsLoad(guid)))
+            return;
         std::lock_guard<std::mutex> lock(CursesMutex);
-        auto it = CursesStates.find(session->GetPlayer()->GetGUID().GetCounter());
+        auto it = CursesStates.find(guid);
         if (it == CursesStates.end())
             return;
         NoteSession(it->second, session);
@@ -611,9 +723,14 @@ namespace CoAChallenges
             && CursesStateCount.load(std::memory_order_relaxed) != 0)
         {
             Player* player = attacker->ToPlayer();
-            for (auto const& [spell, pct] : REFLECTION_SHARES)
-                if (player->GetAura(spell, player->GetGUID()))
-                    share = std::max(share, pct);
+            uint32 const guid = player->GetGUID().GetCounter();
+            if (guid >= CoAFastFlags::GuidFlagTable::MAX_GUID
+                || CoAFastFlags::HasCursesTracked(FastFlagsLoad(guid)))
+            {
+                for (auto const& [spell, pct] : REFLECTION_SHARES)
+                    if (player->GetAura(spell, player->GetGUID()))
+                        share = std::max(share, pct);
+            }
         }
         t_hitNotes.Push({ attacker, victim, share, damage });
     }
@@ -697,7 +814,7 @@ namespace CoAChallenges
             handler->SendErrorMessage("Cursed: '{}' is not on a Cursed! run.", target.GetName());
             return false;
         }
-        handler->PSendSysMessage("Cursed: next {} roll for {} is {}.", index == 0 ? "minor" : "major",
+        handler->PSendSysMessage("Cursed: next {} roll for {} is {}.", LaneName(LaneAt(index)),
             target.GetName(), spell);
         return true;
     }
@@ -724,8 +841,10 @@ namespace CoAChallenges
         }
         {
             std::lock_guard<std::mutex> lock(CursesMutex);
-            CursesStates[player->GetGUID().GetCounter()].presence = wanted;
+            uint32 const guid = player->GetGUID().GetCounter();
+            CursesStates[guid].presence = wanted;
             CursesStateCount.store(CursesStates.size(), std::memory_order_relaxed);
+            FastFlagsUpdateBits(guid, CoAFastFlags::FLAG_CURSES_TRACKED, CoAFastFlags::FLAG_CURSES_TRACKED);
         }
         handler->PSendSysMessage("Cursed: presence for {} is {}.", target.GetName(), mode);
         return true;
@@ -739,9 +858,10 @@ namespace CoAChallenges
             handler->SendErrorMessage("Cursed: player '{}' is not online.", target.GetName());
             return false;
         }
-        if (which != "minor" && which != "major" && which != "unrelated")
+        std::optional<CoACurses::Lane> const lane = LaneByName(which);
+        if (!lane && which != "unrelated")
         {
-            handler->SendErrorMessage("Cursed: reply must be minor, major or unrelated.");
+            handler->SendErrorMessage("Cursed: reply must be nuisance, hindrance, major or unrelated.");
             return false;
         }
         bool tracked = false;
@@ -776,7 +896,7 @@ namespace CoAChallenges
                                 requested = false;
                     }
                 }
-                else if (CoACurses::LaneClock const& clock = state->lanes[which == "minor" ? 0 : 1];
+                else if (CoACurses::LaneClock const& clock = state->lanes[LaneIndex(*lane)];
                     clock.proofCounter && clock.proofSequence == state->probes.sequence)
                 {
                     counter = *clock.proofCounter;
@@ -804,9 +924,11 @@ namespace CoAChallenges
         std::string phase, Optional<std::string> detail)
     {
         Player* player = target.GetConnectedPlayer();
-        if (!player || (lane != "minor" && lane != "major"))
+        std::optional<CoACurses::Lane> const track = LaneByName(lane);
+        if (!player || !track)
         {
-            handler->SendErrorMessage("Cursed: expect needs an online player and the minor or major lane.");
+            handler->SendErrorMessage(
+                "Cursed: expect needs an online player and the nuisance, hindrance or major track.");
             return false;
         }
         CoACurses::Phase wanted;
@@ -826,14 +948,16 @@ namespace CoAChallenges
         CoACurses::Phase actual = CoACurses::Phase::Gap;
         CoACurses::Curse const* curse = nullptr;
         bool requested = false;
+        uint32 forced = 0;
         {
             std::lock_guard<std::mutex> lock(CursesMutex);
             if (CursedState* state = FindState(player))
             {
                 found = true;
-                CoACurses::LaneClock const& clock = state->lanes[lane == "minor" ? 0 : 1];
+                CoACurses::LaneClock const& clock = state->lanes[LaneIndex(*track)];
                 actual = clock.phase;
                 curse = clock.curse;
+                forced = state->forced[LaneIndex(*track)];
                 requested = clock.proofCounter && clock.proofSequence == state->probes.sequence;
             }
         }
@@ -846,6 +970,8 @@ namespace CoAChallenges
         bool matches = actual == wanted;
         if (matches && detail && (*detail == "requested" || *detail == "unrequested"))
             matches = requested == (*detail == "requested");
+        else if (matches && detail && *detail == "unforced")
+            matches = forced == 0;
         else if (matches && detail)
         {
             static std::array<std::pair<char const*, CoACurses::Tier>, 4> const TIERS = {{

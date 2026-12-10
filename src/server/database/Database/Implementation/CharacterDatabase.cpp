@@ -657,8 +657,8 @@ void CharacterDatabaseConnection::DoPrepareStatements()
     PrepareStatement(CHAR_UPD_GLOBAL_INSTANCE_RESETTIME, "UPDATE instance_reset SET resettime = ? WHERE mapid = ? AND difficulty = ?", CONNECTION_ASYNC);
     PrepareStatement(CHAR_UPD_CHAR_ONLINE, "UPDATE characters SET online = 1 WHERE guid = ?", CONNECTION_ASYNC);
     PrepareStatement(CHAR_UPD_CHAR_NAME_AT_LOGIN, "UPDATE characters set name = ?, at_login = ? WHERE guid = ?", CONNECTION_ASYNC);
-    PrepareStatement(CHAR_UPD_WORLDSTATE, "UPDATE worldstates SET value = ? WHERE entry = ?", CONNECTION_ASYNC);
-    PrepareStatement(CHAR_INS_WORLDSTATE, "INSERT INTO worldstates (entry, value) VALUES (?, ?)", CONNECTION_ASYNC);
+    PrepareStatement(CHAR_UPSERT_WORLDSTATE, "INSERT INTO worldstates (entry, value) VALUES (?, ?) "
+        "ON DUPLICATE KEY UPDATE value = ?", CONNECTION_ASYNC);
     PrepareStatement(CHAR_DEL_CHAR_INSTANCE_BY_INSTANCE, "DELETE FROM character_instance WHERE instance = ?", CONNECTION_ASYNC);
     PrepareStatement(CHAR_DEL_CHAR_INSTANCE_BY_INSTANCE_NOT_EXTENDED, "DELETE FROM character_instance WHERE instance = ? AND extended = 0", CONNECTION_ASYNC);
     PrepareStatement(CHAR_UPD_CHAR_INSTANCE_SET_NOT_EXTENDED, "UPDATE character_instance SET extended = 0 WHERE instance = ?", CONNECTION_ASYNC);
@@ -930,7 +930,7 @@ void CharacterDatabaseConnection::DoPrepareStatements()
     PrepareStatement(CHAR_SEL_ACCOUNT_REPUTATIONS,
         "SELECT c.race, c.class, r.faction, r.standing FROM character_reputation r "
         "JOIN characters c ON c.guid = r.guid "
-        "WHERE c.account = ? AND c.guid <> ? AND c.deleteDate IS NULL", CONNECTION_SYNCH);
+        "WHERE c.account = ? AND c.guid <> ? AND c.deleteDate IS NULL", CONNECTION_BOTH);
 
     // Instance saved data. Stores the states of gameobjects in instances to be loaded on server start
     PrepareStatement(CHAR_SELECT_INSTANCE_SAVED_DATA, "SELECT guid, state FROM instance_saved_go_state_data WHERE id = ?", CONNECTION_SYNCH);
@@ -957,7 +957,9 @@ void CharacterDatabaseConnection::DoPrepareStatements()
     PrepareStatement(CHAR_SEL_MANASTORM_BONUS, "SELECT mode, pity, caches FROM ascension_manastorm_bonus WHERE guid = ? UNION ALL SELECT 255, 0, 0", CONNECTION_SYNCH);
     PrepareStatement(CHAR_REP_MANASTORM_BONUS, "REPLACE INTO ascension_manastorm_bonus (guid, mode, pity, caches) VALUES (?, ?, ?, ?)", CONNECTION_ASYNC);
     PrepareStatement(CHAR_DEL_MANASTORM_BONUS, "DELETE FROM ascension_manastorm_bonus WHERE guid = ?", CONNECTION_ASYNC);
-    PrepareStatement(CHAR_SEL_MANASTORM_LOADOUT, "SELECT slot, spell FROM ascension_manastorm_loadout WHERE guid = ? UNION ALL SELECT 255, 0", CONNECTION_SYNCH);
+    PrepareStatement(CHAR_SEL_MANASTORM_LOADOUT,
+        "SELECT slot, spell FROM ascension_manastorm_loadout WHERE guid = ? UNION ALL SELECT 255, 0",
+        CONNECTION_BOTH);
     PrepareStatement(CHAR_REP_MANASTORM_LOADOUT, "REPLACE INTO ascension_manastorm_loadout (guid, slot, spell) VALUES (?, ?, ?)", CONNECTION_ASYNC);
     PrepareStatement(CHAR_DEL_MANASTORM_LOADOUT, "DELETE FROM ascension_manastorm_loadout WHERE guid = ?", CONNECTION_ASYNC);
     // Mixing unsigned BIGINT with signed zero can yield DECIMAL; Field::Get<uint64>() needs binary BIGINT.
@@ -1015,6 +1017,17 @@ void CharacterDatabaseConnection::DoPrepareStatements()
         "REPLACE INTO character_appearance_outfit (guid, name, appearances) VALUES (?, ?, ?)", CONNECTION_ASYNC);
     PrepareStatement(CHAR_DEL_APPEARANCE_OUTFIT,
         "DELETE FROM character_appearance_outfit WHERE guid = ? AND name = ?", CONNECTION_ASYNC);
+    PrepareStatement(CHAR_SEL_ACCOUNT_APPEARANCE_COLLECTION,
+        "SELECT `appearance_id` FROM `account_appearance_collection` WHERE `account_id` = ?", CONNECTION_ASYNC);
+    PrepareStatement(CHAR_SEL_CHARACTER_APPEARANCE,
+        "SELECT `category_id`, `appearance_id` FROM `character_appearance` WHERE `guid` = ?", CONNECTION_ASYNC);
+    PrepareStatement(CHAR_SEL_CHARACTER_APPEARANCE_OUTFIT,
+        "SELECT `name`, `appearances` FROM `character_appearance_outfit` WHERE `guid` = ?", CONNECTION_ASYNC);
+    PrepareStatement(CHAR_SEL_CHARACTER_APPEARANCE_SETTINGS,
+        "SELECT `can_see_item`, `can_see_spell` FROM `character_appearance_settings` WHERE `guid` = ?",
+        CONNECTION_ASYNC);
+    PrepareStatement(CHAR_SEL_ACCOUNT_VANITY_COLLECTION,
+        "SELECT `item_id` FROM `account_vanity_collection` WHERE `account_id` = ?", CONNECTION_ASYNC);
 
     PrepareStatement(CHAR_SEL_ACCOUNT_FRIENDS,
         "SELECT friend_account, original_guid, original_name, note FROM account_friend WHERE account = ? "

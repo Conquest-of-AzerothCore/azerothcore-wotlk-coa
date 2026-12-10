@@ -1,0 +1,155 @@
+{
+  "schema": 1,
+  "name": "Runemaster Glacial Rune freezes a player for 8 sec and a creature for 40 sec",
+  "contract": "Glacial Rune freeze 805730 tooltip: '(8 sec vs players)'. Spell.dbc DurationIndex 64 = 40000 ms; on players the stock root diminishing-returns limit left 10 s, so the 8000 ms player cap of Permafrost applies to the Glacial Rune freeze too. The rune 807842 cast at an enemy player explodes about 2 sec later; the player's freeze then starts at 8000 ms or less. Cast at a creature far from the player, the freeze starts above 35000 ms. Penetration 823764 removes the resist roll.",
+  "timeout_ms": 120000,
+  "location": {
+    "map": 0,
+    "x": -9617.06,
+    "y": -288.949,
+    "z": 57.3053,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "caster",
+      "race": 1,
+      "class": 32,
+      "level": 60,
+      "spell_hit_rating": 10000
+    },
+    {
+      "id": "caster_pve",
+      "race": 1,
+      "class": 32,
+      "level": 60,
+      "spell_hit_rating": 10000
+    },
+    {
+      "id": "enemy",
+      "race": 2,
+      "class": 32,
+      "level": 60
+    }
+  ],
+  "creatures": [
+    {
+      "id": "dummy",
+      "owner": "caster_pve",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "distance": 30,
+      "stationary": true
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let spawn AI and level scaling settle",
+      "ms": 5000
+    },
+    {
+      "action": "pvp",
+      "actor": "caster",
+      "enabled": true
+    },
+    {
+      "action": "pvp",
+      "actor": "enemy",
+      "enabled": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "learn",
+      "actor": "caster",
+      "spell": 807842
+    },
+    {
+      "action": "learn",
+      "actor": "caster_pve",
+      "spell": 807842
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster_pve",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 0,
+      "value": 1000
+    },
+    {
+      "action": "set_power",
+      "actor": "caster_pve",
+      "power": 0,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "label": "Glacial Rune at the enemy player",
+      "actor": "caster",
+      "spell": 807842,
+      "target": "enemy"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the rune explodes and freezes the enemy player",
+      "actor": "enemy",
+      "metric": "aura",
+      "spell": 805730,
+      "caster": "caster",
+      "equals": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the player's freeze lasts at most 8 sec",
+      "actor": "enemy",
+      "metric": "aura_duration_ms",
+      "spell": 805730,
+      "caster": "caster",
+      "min": 7000,
+      "max": 8000
+    },
+    {
+      "action": "cast",
+      "label": "Glacial Rune at the creature",
+      "actor": "caster_pve",
+      "spell": 807842,
+      "target": "dummy"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the rune explodes and freezes the creature",
+      "actor": "dummy",
+      "metric": "aura",
+      "spell": 805730,
+      "caster": "caster_pve",
+      "equals": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the creature's freeze keeps its 40 sec",
+      "actor": "dummy",
+      "metric": "aura_duration_ms",
+      "spell": 805730,
+      "caster": "caster_pve",
+      "min": 35000,
+      "max": 40000
+    }
+  ]
+}

@@ -22,11 +22,13 @@
 #include "BattlefieldMgr.h"
 #include "Battleground.h"
 #include "BossControlTargeting.h"
+#include "ClassDeviceTargeting.h"
 #include "CharmInfo.h"
 #include "CellImpl.h"
 #include "Common.h"
 #include "ConditionMgr.h"
 #include "DisableMgr.h"
+#include "DungeonSpellReach.h"
 #include "DynamicObject.h"
 #include "GameObjectAI.h"
 #include "GameTime.h"
@@ -571,6 +573,12 @@ SpellValue::SpellValue(SpellInfo const* proto)
     AuraStackAmount = 1;
     AuraDuration = 0;
     ForcedCritResult = false;
+}
+
+static bool IgnoresLineOfSight(Unit const* caster, SpellInfo const* spellInfo)
+{
+    return spellInfo->HasAttribute(SPELL_ATTR2_IGNORE_LINE_OF_SIGHT)
+        && !DungeonSpellReach::RequiresSight(caster, spellInfo);
 }
 
 Spell::Spell(Unit* caster, SpellInfo const* info, TriggerCastFlags triggerFlags, ObjectGuid originalCasterGUID, bool skipCheck) :
@@ -1311,6 +1319,9 @@ void Spell::SelectImplicitConeTargets(SpellEffIndex effIndex, SpellImplicitTarge
         Acore::WorldObjectListSearcher<Acore::WorldObjectSpellConeTargetCheck> searcher(m_caster, targets, check, containerTypeMask);
         SearchTargets<Acore::WorldObjectListSearcher<Acore::WorldObjectSpellConeTargetCheck> >(searcher, containerTypeMask, m_caster, m_caster, radius);
 
+        if (m_spellValue->MaxAffectedTargets)
+            ClassDevice::RemoveIgnored(m_caster, targets);
+
         CallScriptObjectAreaTargetSelectHandlers(targets, effIndex, targetType);
 
         if (!targets.empty())
@@ -1337,6 +1348,22 @@ void Spell::SelectImplicitConeTargets(SpellEffIndex effIndex, SpellImplicitTarge
             }
         }
     }
+}
+
+// SelectEffectTypeImplicitTargets adds the explicit target of a corpse effect (resurrection) after its area
+// targets, so an area resurrection's MaxAffectedTargets must count that target when it is dead.
+static Unit* DeadExplicitCorpseEffectTarget(SpellInfo const* spellInfo, SpellCastTargets const& targets,
+    uint8 effIndex)
+{
+    SpellEffectInfo const& effect = spellInfo->Effects[effIndex];
+    if (effect.GetImplicitTargetType() != EFFECT_IMPLICIT_TARGET_EXPLICIT ||
+        !(effect.GetMissingTargetMask() & TARGET_FLAG_CORPSE_MASK))
+        return nullptr;
+    Unit* target = targets.GetUnitTarget();
+    if (!target)
+        if (Corpse* corpse = targets.GetCorpseTarget())
+            target = ObjectAccessor::FindPlayer(corpse->GetOwnerGUID());
+    return target && !target->IsAlive() ? target : nullptr;
 }
 
 void Spell::SelectImplicitAreaTargets(SpellEffIndex effIndex, SpellImplicitTargetInfo const& targetType, uint32 effMask)
@@ -1407,6 +1434,9 @@ void Spell::SelectImplicitAreaTargets(SpellEffIndex effIndex, SpellImplicitTarge
 
     SearchAreaTargets(targets, radius, center, referer, targetType.GetObjectType(), targetType.GetCheckType(), m_spellInfo->Effects[effIndex].ImplicitTargetConditions, Acore::WorldObjectSpellAreaTargetSearchReason::Area, targetType.GetReferenceType());
 
+    if (m_spellValue->MaxAffectedTargets)
+        ClassDevice::RemoveIgnored(m_caster, targets);
+
     CallScriptObjectAreaTargetSelectHandlers(targets, effIndex, targetType);
 
     if (!targets.empty())
@@ -1417,6 +1447,11 @@ void Spell::SelectImplicitAreaTargets(SpellEffIndex effIndex, SpellImplicitTarge
             maxTargets += m_caster->GetTotalAuraModifierByAffectMask(SPELL_AURA_MOD_MAX_AFFECTED_TARGETS, m_spellInfo);
             if (Player* modOwner = m_caster->GetSpellModOwner())
                 modOwner->ApplySpellMod(m_spellInfo->Id, SPELLMOD_MAX_TARGETS, maxTargets, this);
+            if (Unit* explicitTarget = DeadExplicitCorpseEffectTarget(m_spellInfo, m_targets, effIndex))
+            {
+                targets.remove(explicitTarget);
+                maxTargets = maxTargets ? maxTargets - 1 : 0;
+            }
             Acore::Containers::RandomResize(targets, maxTargets);
         }
 
@@ -2253,6 +2288,7 @@ void Spell::SearchChainTargets(std::list<WorldObject*>& targets, uint32 chainTar
     std::list<WorldObject*> tempTargets;
     SearchAreaTargets(tempTargets, searchRadius, chainSource, m_caster, objectType, selectType, condList, Acore::WorldObjectSpellAreaTargetSearchReason::Chain);
     tempTargets.remove(target);
+    ClassDevice::RemoveIgnored(m_caster, tempTargets);
 
     // remove targets which are always invalid for chain spells
     // for some spells allow only chain targets in front of caster (swipe for example)
@@ -2894,6 +2930,7 @@ void Spell::DoAllEffectOnTarget(TargetInfo* target)
         // Fill base damage struct (unitTarget - is real spell target)
         SpellNonMeleeDamage damageInfo(caster, unitTarget, m_spellInfo, m_spellSchoolMask);
         damageInfo.reflected = reflectionSource != nullptr;
+        damageInfo.reflectionSource = reflectionSource;
 
         // Check damage immunity
         if (unitTarget->IsImmunedToDamage(caster, m_spellInfo))
@@ -3560,6 +3597,8 @@ SpellCastResult Spell::prepare(SpellCastTargets const* targets, AuraEffect const
 
     if (!sScriptMgr->CanPrepare(this, targets, triggeredByAura))
     {
+        if (m_cast_count)
+            SendCastResult(SPELL_FAILED_DONT_REPORT);
         finish(false);
         return SPELL_FAILED_UNKNOWN;
     }
@@ -4925,6 +4964,10 @@ void Spell::SendSpellStart()
 
     m_caster->SendMessageToSet(&data, true);
 
+    // The client combat log only shows SPELL_CAST_START for spells with a cast time.
+    if (Map* map = m_caster->FindMap(); m_casttime > 0 && map && map->IsCombatLoggingEnabled())
+        sScriptMgr->OnCombatLogCast(map, m_caster, m_targets.GetUnitTarget(), m_spellInfo->Id, false);
+
     if (!m_spellInfo->IsChanneled() && m_caster->IsPlayer() && m_caster->ToPlayer()->NeedSendSpectatorData())
         ArenaSpectator::SendCommand_Spell(m_caster->FindMap(), m_caster->GetGUID(), "SPE", m_spellInfo->Id, m_timer);
 }
@@ -5058,6 +5101,16 @@ void Spell::SendSpellGo()
     }
 
     m_caster->SendMessageToSet(&data, true);
+
+    if (Map* map = m_caster->FindMap(); map && map->IsCombatLoggingEnabled())
+    {
+        sScriptMgr->OnCombatLogCast(map, m_caster, m_targets.GetUnitTarget(), m_spellInfo->Id, true);
+        for (TargetInfo const& targetInfo : m_UniqueTargetInfo)
+            if (targetInfo.missCondition != SPELL_MISS_NONE)
+                if (Unit const* target = ObjectAccessor::GetUnit(*m_caster, targetInfo.targetGUID))
+                    sScriptMgr->OnCombatLogMiss(map, m_caster, target, m_spellInfo->Id, true,
+                        uint8(targetInfo.missCondition), 0);
+    }
 }
 
 void Spell::WriteAmmoToPacket(WorldPacket* data)
@@ -5273,6 +5326,9 @@ void Spell::ExecuteLogEffectInterruptCast(uint8 effIndex, Unit* victim, uint32 s
     InitEffectExecuteData(effIndex);
     *m_effectExecuteData[effIndex] << victim->GetPackGUID();
     *m_effectExecuteData[effIndex] << uint32(spellId);
+
+    if (Map* map = m_caster->FindMap(); map && map->IsCombatLoggingEnabled())
+        sScriptMgr->OnCombatLogDispel(map, m_caster, victim, m_spellInfo->Id, spellId, CombatLogDispelOp::Interrupt);
 }
 
 void Spell::ExecuteLogEffectDurabilityDamage(uint8 effIndex, Unit* victim, int32 itemId, int32 slot)
@@ -6102,7 +6158,7 @@ SpellCastResult Spell::CheckCast(bool strict, uint32* /*param1*/, uint32* /*para
             if (m_spellInfo->HasAttribute(SPELL_ATTR0_CU_REQ_TARGET_FACING_CASTER) && !target->HasInArc(static_cast<float>(M_PI), m_caster))
                 return SPELL_FAILED_NOT_INFRONT;
 
-            if ((!m_caster->IsTotem() || !m_spellInfo->IsPositive()) && !m_spellInfo->HasAttribute(SPELL_ATTR2_IGNORE_LINE_OF_SIGHT) &&
+            if ((!m_caster->IsTotem() || !m_spellInfo->IsPositive()) && !IgnoresLineOfSight(m_caster, m_spellInfo) &&
                 !m_spellInfo->HasAttribute(SPELL_ATTR5_ALWAYS_AOE_LINE_OF_SIGHT) && !(m_spellFlags & SPELL_FLAG_REDIRECTED))
             {
                 bool castedByGameobject = false;
@@ -6139,7 +6195,7 @@ SpellCastResult Spell::CheckCast(bool strict, uint32* /*param1*/, uint32* /*para
         float x, y, z;
         m_targets.GetDstPos()->GetPosition(x, y, z);
 
-        if ((!m_caster->IsTotem() || !m_spellInfo->IsPositive()) && !m_spellInfo->HasAttribute(SPELL_ATTR2_IGNORE_LINE_OF_SIGHT) &&
+        if ((!m_caster->IsTotem() || !m_spellInfo->IsPositive()) && !IgnoresLineOfSight(m_caster, m_spellInfo) &&
             !m_spellInfo->HasAttribute(SPELL_ATTR5_ALWAYS_AOE_LINE_OF_SIGHT))
         {
             bool castedByGameobject = false;
@@ -6248,7 +6304,8 @@ SpellCastResult Spell::CheckCast(bool strict, uint32* /*param1*/, uint32* /*para
     if (m_caster->IsMounted() && m_caster->IsPlayer() && !HasTriggeredCastFlag(TRIGGERED_IGNORE_CASTER_MOUNTED_OR_ON_VEHICLE) &&
             !m_spellInfo->IsPassive() && !m_spellInfo->HasAttribute(SPELL_ATTR0_ALLOW_WHILE_MOUNTED) && !divineSteed &&
             !tinkerMechsuit &&
-            !(m_caster->getClass() == CLASS_STARCALLER && m_caster->HasAura(704772) && !m_caster->IsInFlight()))
+            !(m_caster->getClass() == CLASS_STARCALLER && (m_caster->HasAura(704772) || m_caster->HasAura(707752)) &&
+                !m_caster->IsInFlight()))
     {
         if (m_caster->IsInFlight())
             return SPELL_FAILED_NOT_ON_TAXI;
@@ -7186,6 +7243,9 @@ SpellCastResult Spell::CheckCasterAuras(bool preventionOnly) const
                 // Hand of Freedom, can be used while sapped and while under fear-mechanic stuns (e.g. Intimidating Shout primary target)
                 if (sSpellMgr->GetSpellTwinSource(m_spellInfo->Id) == 1044)
                     mask |= (1ULL << MECHANIC_SAPPED) | (1ULL << MECHANIC_FEAR);
+                // Burning Rage (Knight of Xoroth), usable under Gouge-type knockout stuns
+                if (sSpellMgr->GetFirstSpellInChain(m_spellInfo->Id) == 520295)
+                    mask |= 1ULL << MECHANIC_KNOCKOUT;
                 Unit::AuraEffectList const& stunAuras = m_caster->GetAuraEffectsByType(SPELL_AURA_MOD_STUN);
                 for (Unit::AuraEffectList::const_iterator i = stunAuras.begin(); i != stunAuras.end(); ++i)
                 {
@@ -7251,6 +7311,9 @@ SpellCastResult Spell::CheckCasterAuras(bool preventionOnly) const
                                     // Hand of Freedom, can be used while sapped and while under fear-mechanic stuns (e.g. Intimidating Shout primary target)
                                     if (sSpellMgr->GetSpellTwinSource(m_spellInfo->Id) == 1044)
                                         mask |= (1ULL << MECHANIC_SAPPED) | (1ULL << MECHANIC_FEAR);
+                                    // Burning Rage (Knight of Xoroth), usable under Gouge-type knockout stuns
+                                    if (sSpellMgr->GetFirstSpellInChain(m_spellInfo->Id) == 520295)
+                                        mask |= 1ULL << MECHANIC_KNOCKOUT;
 
                                     if (!usableInStun || !(auraInfo->GetAllEffectsMechanicMask() & mask))
                                         return SPELL_FAILED_STUNNED;
@@ -7349,21 +7412,23 @@ SpellCastResult Spell::CheckRange(bool strict)
     if (!strict && m_casttime == 0)
         return SPELL_CAST_OK;
 
+    SpellRangeEntry const* castRange = DungeonSpellReach::CastRange(m_caster, m_spellInfo);
+    SpellRangeEntry const* range = castRange ? castRange : m_spellInfo->RangeEntry;
     uint32 range_type = 0;
 
-    if (m_spellInfo->RangeEntry)
+    if (range)
     {
         // check needed by 68766 51693 - both spells are cast on enemies and have 0 max range
         // these are triggered by other spells - possibly we should omit range check in that case?
-        if (m_spellInfo->RangeEntry->ID == 1)
+        if (range->ID == 1)
             return SPELL_CAST_OK;
 
-        range_type = m_spellInfo->RangeEntry->Flags;
+        range_type = range->Flags;
     }
 
     Unit* target = m_targets.GetUnitTarget();
-    float max_range = m_caster->GetSpellMaxRangeForTarget(target, m_spellInfo);
-    float min_range = m_caster->GetSpellMinRangeForTarget(target, m_spellInfo);
+    float max_range = m_caster->GetSpellMaxRangeForTarget(target, m_spellInfo, castRange);
+    float min_range = m_caster->GetSpellMinRangeForTarget(target, m_spellInfo, castRange);
 
     // xinef: hack for npc shooters
     if (min_range && GetCaster()->IsCreature() && !GetCaster()->GetOwnerGUID().IsPlayer() && min_range <= 6.0f)
@@ -7406,7 +7471,7 @@ SpellCastResult Spell::CheckRange(bool strict)
         }
 
         // Check min range - for ranged spells, min range is the spell's min range + melee range (no leeway)
-        if (range_type == SPELL_RANGE_RANGED && !m_caster->IgnoresSpellMinRange(m_spellInfo))
+        if (range_type == SPELL_RANGE_RANGED && !m_caster->IgnoresSpellMinRange(m_spellInfo, castRange))
         {
             float minRangeCombined = min_range + m_caster->GetMeleeRange(target);
             if (m_caster->IsWithinRange(target, minRangeCombined))
@@ -8303,7 +8368,7 @@ bool Spell::CheckEffectTarget(Unit const* target, uint32 eff) const
 
     // xinef: skip los checking if spell has appropriate attribute, or target requires specific entry
     // this is only for target addition and target has to have unselectable flag, this is valid for FLAG_EXTRA_TRIGGER and quest triggers however there are some without this flag, used not_selectable
-    if (m_spellInfo->HasAttribute(SPELL_ATTR2_IGNORE_LINE_OF_SIGHT) || (target->IsCreature() && target->HasUnitFlag(UNIT_FLAG_NOT_SELECTABLE) && (m_spellInfo->Effects[eff].TargetA.GetCheckType() == TARGET_CHECK_ENTRY || m_spellInfo->Effects[eff].TargetB.GetCheckType() == TARGET_CHECK_ENTRY)))
+    if (IgnoresLineOfSight(m_caster, m_spellInfo) || (target->IsCreature() && target->HasUnitFlag(UNIT_FLAG_NOT_SELECTABLE) && (m_spellInfo->Effects[eff].TargetA.GetCheckType() == TARGET_CHECK_ENTRY || m_spellInfo->Effects[eff].TargetB.GetCheckType() == TARGET_CHECK_ENTRY)))
         return true;
 
      // if spell is triggered, need to check for LOS disable on the aura triggering it and inherit that behaviour
@@ -8765,7 +8830,8 @@ SpellCastResult Spell::CanOpenLock(uint32 effIndex, uint32 lockId, SkillType& sk
                         // skill bonus provided by casting spell (mostly item spells)
                         // add the effect base points modifier from the spell casted (cheat lock / skeleton key etc.)
                         SpellEffectInfo const& effect = m_spellInfo->Effects[effIndex];
-                        bool const hasClassLockBonus = m_spellInfo->Id == 570122 || m_spellInfo->Id == 804662;
+                        bool const hasClassLockBonus = m_spellInfo->Id == 570122 || m_spellInfo->Id == 804662 ||
+                                                       m_spellInfo->Id == 804154;
                         if ((effect.TargetA.GetTarget() == TARGET_GAMEOBJECT_ITEM_TARGET ||
                             effect.TargetB.GetTarget() == TARGET_GAMEOBJECT_ITEM_TARGET) &&
                             (!m_spellInfo->IsAbilityOfSkillType(SKILL_LOCKPICKING) || hasClassLockBonus))

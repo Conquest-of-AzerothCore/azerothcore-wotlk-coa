@@ -254,6 +254,65 @@ class DebuffResistRateAddedTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             debuff_resist_rate_spec({**RATE_ENTRY, 'added_chance_pct': 25})
 
+    def test_treatment_auras_are_held_before_every_strike_after_the_learn(self):
+        entry = {**ADDED_ENTRY, 'treatment_auras': [[802630, 1]]}
+        scenario, [expectation] = behaviour_scenario(load_class_file(21), entry)
+        steps = run.validate(scenario)['steps']
+        learn = next(index for index, step in enumerate(steps)
+                     if step['action'] == 'learn' and step.get('spell') == 705044)
+        held, strikes = [], []
+        for index, step in enumerate(steps):
+            if step['action'] == 'set_aura' and step['spell'] == 802630:
+                self.assertEqual((step['actor'], step['stacks']), (CASTER, 1))
+                held.append(index)
+            elif step['action'] == 'cast' and step['actor'] == STRIKER:
+                strikes.append(index)
+        self.assertTrue(held and min(held) > learn)
+        after = [index for index in strikes if index > learn]
+        self.assertEqual(len(held), len(after))
+        previous = [max([learn, *(index for index in strikes if index < strike)]) for strike in after]
+        self.assertTrue(all(any(start < index < strike for index in held) for start, strike in zip(previous, after)))
+        self.assertIn('[[802630, 1]] (spell, stacks) are set on the caster before every strike', scenario['contract'])
+        plain, [plain_expectation] = self.scenario()
+        self.assertFalse([step for step in plain['steps'] if step['action'] == 'set_aura' and step['spell'] == 802630])
+        self.assertNotIn('After the learn', plain['contract'])
+        self.assertEqual(expectation.model, plain_expectation.model)
+        for wrong in ([[802630, 0]], [[802630]], [802630], [[802630, 1], [802630, 2]], [[993738, 1]], 802630):
+            with self.subTest(treatment_auras=wrong), self.assertRaises(ValueError):
+                debuff_resist_rate_spec({**ADDED_ENTRY, 'treatment_auras': wrong})
+
+
+@unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')
+class DebuffResistRateFixtureTests(unittest.TestCase):
+    FEAR = {**ADDED_ENTRY, 'strike_spell': 6215, 'parts': 20, 'clear_diminishing': True, 'return_to_striker': True}
+
+    def test_every_strike_follows_a_diminishing_clear_and_a_return_to_the_striker(self):
+        scenario, [expectation] = behaviour_scenario(load_class_file(21), self.FEAR)
+        steps = run.validate(scenario)['steps']
+        strikes = [index for index, step in enumerate(steps) if step['action'] == 'cast' and step['actor'] == STRIKER]
+        self.assertEqual(len(strikes), sum(expectation.model['trials'].values()))
+        for index in strikes:
+            self.assertEqual([step['action'] for step in steps[index - 4:index]],
+                             ['set_aura', 'clear_diminishing', 'relocate_to_creature', 'set_health'])
+            self.assertEqual(steps[index - 2]['entry'], 36)
+        self.assertIn("the caster's diminishing returns are cleared", scenario['contract'])
+        self.assertIn('moved back onto the striker', scenario['contract'])
+
+    def test_each_fixture_is_optional_and_absent_leaves_the_scenario_unchanged(self):
+        scenario, _ = behaviour_scenario(load_class_file(21), {**self.FEAR, 'return_to_striker': False})
+        actions = {step['action'] for step in scenario['steps']}
+        self.assertIn('clear_diminishing', actions)
+        self.assertNotIn('relocate_to_creature', actions)
+        plain, _ = behaviour_scenario(load_class_file(21), ADDED_ENTRY)
+        self.assertFalse({'clear_diminishing', 'relocate_to_creature'} & {step['action'] for step in plain['steps']})
+        self.assertNotIn('diminishing returns are cleared', plain['contract'])
+
+    def test_the_fixtures_are_booleans(self):
+        for name in ('clear_diminishing', 'return_to_striker'):
+            for raw in (1, 'yes', None):
+                with self.subTest(name=name, raw=raw), self.assertRaises(ValueError):
+                    debuff_resist_rate_spec({**ADDED_ENTRY, name: raw})
+
 
 if __name__ == '__main__':
     unittest.main()

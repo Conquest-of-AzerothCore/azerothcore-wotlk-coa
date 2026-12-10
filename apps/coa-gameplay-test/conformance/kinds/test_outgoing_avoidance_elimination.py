@@ -134,3 +134,63 @@ class OutgoingAvoidanceEliminationTests(unittest.TestCase):
                     {'haste_auras': [62531, 62531]}, {'learn': [805607]}, {'unknown_key': 1}):
             with self.subTest(bad=bad), self.assertRaises(ValueError):
                 outgoing_avoidance_spec({**ENTRY, **bad})
+
+
+SPIDER_FORM = 800841
+
+
+def with_form(run: FakeRun, model: dict, value: float = 1.0) -> FakeRun:
+    for arm in (CONTROL, TREATMENT):
+        for moment in ('start_state', 'end_state'):
+            run.values[model['arms'][arm][moment]['form']] = value
+    return run
+
+
+@unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')
+class SelectedOutcomesTests(unittest.TestCase):
+    def selected(self, **changes):
+        _, [exp] = build_entry(outcomes=['dodges', 'parries'], form_spell=SPIDER_FORM, min_swings=170, **changes)
+        return exp
+
+    def test_selected_outcomes_size_by_their_count_and_cast_the_form_before_both_arms(self):
+        self.assertEqual(required_min_swings(0.05, 0.001, 2), 162)
+        scenario, [exp] = build_entry(outcomes=['parries', 'dodges'], form_spell=SPIDER_FORM, min_swings=162)
+        run.validate(scenario)
+        steps = scenario['steps']
+        form_cast = next(index for index, step in enumerate(steps)
+                         if step['action'] == 'cast' and step.get('spell') == SPIDER_FORM)
+        first_attack = next(index for index, step in enumerate(steps) if step['action'] == 'attack')
+        self.assertLess(form_cast, first_attack)
+        self.assertEqual(steps[form_cast]['target'], 'caster')
+        self.assertEqual(exp.model['outcomes'], ['dodges', 'parries'])
+        self.assertEqual(exp.model['form_spell'], SPIDER_FORM)
+        self.assertIn('Only dodges, parries are judged', scenario['contract'])
+
+    def test_misses_left_in_the_treatment_pass_and_a_dodge_or_parry_alerts(self):
+        exp = self.selected()
+        ok = with_form(seeded_run(exp.model, treat_counts={'hits': 209, 'misses': 11}), exp.model)
+        self.assertEqual(outgoing_avoidance_verdict(base_verdict(exp), ok, exp.model).status, 'ok')
+        for counts in ({'hits': 219, 'dodges': 1}, {'hits': 219, 'parries': 1}):
+            with self.subTest(counts=counts):
+                bad = with_form(seeded_run(exp.model, treat_counts=counts), exp.model)
+                self.assertEqual(outgoing_avoidance_verdict(base_verdict(exp), bad, exp.model).status, 'alert')
+        missing = with_form(seeded_run(exp.model, ctrl_counts={'dodges': 0, 'hits': 198}), exp.model)
+        self.assertEqual(outgoing_avoidance_verdict(base_verdict(exp), missing, exp.model).status, 'alert')
+        no_misses = with_form(seeded_run(exp.model, ctrl_counts={'misses': 0, 'hits': 198}), exp.model)
+        self.assertEqual(outgoing_avoidance_verdict(base_verdict(exp), no_misses, exp.model).status, 'ok')
+
+    def test_a_dropped_form_voids_the_trial(self):
+        exp = self.selected()
+        dropped = with_form(seeded_run(exp.model), exp.model, 0.0)
+        verdict = outgoing_avoidance_verdict(base_verdict(exp), dropped, exp.model)
+        self.assertEqual(verdict.status, 'unmeasured')
+        self.assertIn('form aura', verdict.explanation)
+
+    def test_bad_outcomes_or_form_are_refused_and_the_default_model_is_unchanged(self):
+        for bad in ({'outcomes': []}, {'outcomes': ['blocks']}, {'outcomes': ['dodges', 'dodges']},
+                    {'outcomes': 'dodges'}, {'form_spell': 0}, {'form_spell': True}):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                outgoing_avoidance_spec({**ENTRY, **bad})
+        _, [plain] = build_entry()
+        self.assertFalse({'outcomes', 'form_spell'} & set(plain.model))
+        self.assertNotIn('form', plain.model['arms'][CONTROL]['start_state'])

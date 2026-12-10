@@ -45,6 +45,7 @@
 #include "WorldSession.h"
 #include <set>
 #include <string>
+#include <unordered_set>
 #include <vector>
 
 struct CreatureTemplate;
@@ -1083,9 +1084,14 @@ struct PendingSpellCastRequest
     WorldPacket requestPacket;
     bool isItem = false;
     bool cancelInProgress = false;
+    uint8 castCount = 0;
+    uint32 clientSpellId = 0;
+    ObjectGuid itemGuid;
 
-    PendingSpellCastRequest(uint32 spellId, uint32 category, WorldPacket&& packet, bool item = false, bool cancel = false)
-        : spellId(spellId), category(category), requestPacket(std::move(packet)), isItem(item) , cancelInProgress(cancel) {}
+    PendingSpellCastRequest(uint32 spellId, uint32 category, WorldPacket&& packet, bool item = false, bool cancel = false,
+        uint8 castCount = 0, uint32 clientSpellId = 0, ObjectGuid itemGuid = ObjectGuid::Empty)
+        : spellId(spellId), category(category), requestPacket(std::move(packet)), isItem(item), cancelInProgress(cancel),
+          castCount(castCount), clientSpellId(clientSpellId ? clientSpellId : spellId), itemGuid(itemGuid) {}
 };
 
 class Player : public Unit, public GridObject<Player>
@@ -1728,7 +1734,8 @@ public:
     void SendProficiency(ItemClass itemClass, uint32 itemSubclassMask);
     void SendInitialSpells();
     void SendLearnPacket(uint32 spellId, bool learn, bool keepActionButtons = false);
-    bool addSpell(uint32 spellId, uint8 addSpecMask, bool updateActive, bool temporary = false, bool learnFromSkill = false);
+    bool addSpell(uint32 spellId, uint8 addSpecMask, bool updateActive, bool temporary = false,
+        bool learnFromSkill = false, bool announce = true);
     bool _addSpell(uint32 spellId, uint8 addSpecMask, bool temporary, bool learnFromSkill = false);
     void _learnSpell(uint32 spellId, bool temporary, bool learnFromSkill, bool announce);
     void learnSpell(uint32 spellId, bool temporary = false, bool learnFromSkill = false);
@@ -1815,8 +1822,17 @@ public:
 
     [[nodiscard]] PlayerSpellMap const& GetSpellMap() const { return m_spells; }
     PlayerSpellMap&       GetSpellMap()       { return m_spells; }
+    struct TemporarySpellReplacementChange
+    {
+        uint32 Original = 0;
+        uint32 Replacement = 0;
+        bool Redirect = true;
+        bool ClientSwap = true;
+    };
+
     // Transient action replacements; never written to character spell ownership.
     void SetTemporarySpellReplacement(uint32 original, uint32 replacement, bool redirect = true);
+    void SetTemporarySpellReplacements(std::vector<TemporarySpellReplacementChange> const& changes);
     [[nodiscard]] uint32 GetTemporarySpellReplacement(uint32 original) const;
     [[nodiscard]] uint32 GetClientShownSupersededSpell(uint32 superseded) const;
     // Replacement the server casts in place of a client request. Aliases published with `redirect = false`
@@ -1824,6 +1840,7 @@ public:
     [[nodiscard]] uint32 GetCastReplacement(uint32 original) const;
     [[nodiscard]] uint32 GetSavedActionButtonSpell(uint32 action);
     [[nodiscard]] bool IsTemporarySpellReplacementStandIn(uint32 spellId) const;
+    [[nodiscard]] bool IsTemporarySpellReplacementServerOnly(uint32 original) const;
     [[nodiscard]] bool CanUseTwoHandWithShield(ItemTemplate const* main, ItemTemplate const* off) const;
     [[nodiscard]] float GetMeleeAbilityRangeBonus() const;
 
@@ -2286,6 +2303,8 @@ public:
     bool isHonorOrXPTarget(Unit* victim) const;
 
     bool GetsRecruitAFriendBonus(bool forXP);
+    bool GetsRecruitAFriendXPBonus(PlayerXPSource xpSource);
+    [[nodiscard]] static uint32 RecruitAFriendBonusXP(uint32 xp) { return xp / 2; }
     uint8 GetGrantableLevels() const { return m_grantableLevels; }
     void SetGrantableLevels(uint8 val);
 
@@ -2859,6 +2878,8 @@ public:
     PendingSpellCastRequest const* GetCastRequest(uint32 category) const;
     bool CanExecutePendingSpellCastRequest(SpellInfo const* spellInfo);
     void ExecuteOrCancelSpellCastRequest(PendingSpellCastRequest* castRequest, bool isCancel = false);
+    void CancelSpellQueue();
+    void CancelSpellCastRequest(PendingSpellCastRequest const& request);
     bool CanRequestSpellCast(SpellInfo const* spellInfo);
 
 protected:
@@ -3052,6 +3073,7 @@ protected:
     std::map<uint32, uint32> m_temporarySpellReplacements;
     std::map<uint32, uint32> m_temporarySpellReplacementOrigins;
     std::map<uint32, uint8> m_temporarySpellReplacementKeepsCast; // aliases whose cast stays the original
+    std::unordered_set<uint32> m_temporarySpellReplacementServerOnly; // server map only, not client spellbook
     PlayerTalentMap m_talents;
     uint32 m_lastPotionId;                              // last used health/mana potion in combat, that block next potion use
 

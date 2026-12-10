@@ -2,8 +2,8 @@ from dataclasses import replace
 
 NAME = 'game_time_anchor'
 ORDER = 46
-REQUIRED_KEYS = {'setup_spell', 'after', 'source'}
-KEYS = REQUIRED_KEYS | {'expired'}
+REQUIRED_KEYS = {'after', 'source'}
+KEYS = REQUIRED_KEYS | {'expired', 'setup_spell', 'learn'}
 
 
 def parsed_window(raw, moment: str) -> list[int]:
@@ -14,10 +14,11 @@ def parsed_window(raw, moment: str) -> list[int]:
 
 
 def parse(raw) -> dict:
-    if not isinstance(raw, dict) or not REQUIRED_KEYS <= set(raw) <= KEYS:
-        raise ValueError(f'game_time_anchor is {{"setup_spell": id, "after": [low, high], optional "expired": '
-                         f'[low, high], "source": text}}, not {raw!r}')
-    if type(raw['setup_spell']) is not int or raw['setup_spell'] <= 0:
+    if (not isinstance(raw, dict) or not REQUIRED_KEYS <= set(raw) <= KEYS or ('setup_spell' in raw) == ('learn' in raw)
+            or raw.get('learn', True) is not True):
+        raise ValueError(f'game_time_anchor is {{"setup_spell": id or "learn": true, "after": [low, high], optional '
+                         f'"expired": [low, high], "source": text}}, not {raw!r}')
+    if 'learn' not in raw and (type(raw['setup_spell']) is not int or raw['setup_spell'] <= 0):
         raise ValueError(f'game_time_anchor setup_spell must be a spell id, not {raw["setup_spell"]!r}')
     if not isinstance(raw['source'], str) or not raw['source'].strip():
         raise ValueError('game_time_anchor source cites the duration the windows bracket')
@@ -25,7 +26,8 @@ def parse(raw) -> dict:
     expired = parsed_window(raw['expired'], 'expired') if 'expired' in raw else None
     if expired is not None and expired[0] <= after[1]:
         raise ValueError(f'game_time_anchor expired window {expired} must open after the after window {after}')
-    return {'setup_spell': raw['setup_spell'], 'after': after, 'expired': expired, 'source': raw['source']}
+    anchor = {'setup_spell': raw.get('setup_spell'), 'after': after, 'expired': expired, 'source': raw['source']}
+    return {**anchor, 'learn': True} if 'learn' in raw else anchor
 
 
 def check(spec, anchor):
@@ -36,12 +38,21 @@ def check(spec, anchor):
                          f'trigger cast')
     if (anchor['expired'] is None) != (spec.expiry_wait_ms is None):
         raise ValueError(f'{spec.spell} game_time_anchor has an expired window exactly when the entry reads an expiry')
-    if anchor['setup_spell'] not in spec.setup_casts or anchor['setup_spell'] == spec.trigger_spell:
+    if anchor.get('learn') and spec.setup_only_after:
+        raise ValueError(f'{spec.spell} game_time_anchor learn needs a gate learn, not setup_only_after')
+    if not anchor.get('learn') and (anchor['setup_spell'] not in spec.setup_casts
+                                    or anchor['setup_spell'] == spec.trigger_spell):
         raise ValueError(f'{spec.spell} game_time_anchor anchors on one of its setup casts, not on the trigger')
 
 
+def anchored_step(spec, anchor: dict) -> tuple[str, int]:
+    return ('learn', spec.spell if spec.gate_spell is None else spec.gate_spell) if anchor.get('learn') else \
+        ('cast', anchor['setup_spell'])
+
+
 def anchor_label(spec, anchor: dict) -> str:
-    return f'{spec.spell} game_time setup {anchor["setup_spell"]}'
+    action, spell = anchored_step(spec, anchor)
+    return f'{spec.spell} game_time {"learn" if action == "learn" else "setup"} {spell}'
 
 
 def fixtures(class_file: dict, spec, anchor: dict, scenario: dict):
@@ -51,17 +62,19 @@ def fixtures(class_file: dict, spec, anchor: dict, scenario: dict):
     labels = [step.get('label') for step in steps]
     stamp = labels.index(game_time_labels(spec)[0])
     before = labels.index(metric_delta_label(spec, BEFORE))
-    setups = [index for index in range(before + 1, stamp) if steps[index].get('action') == 'cast'
-              and steps[index].get('actor') == CASTER and steps[index].get('spell') == anchor['setup_spell']]
+    action, spell = anchored_step(spec, anchor)
+    first = 0 if action == 'learn' else before + 1
+    setups = [index for index in range(first, stamp) if steps[index].get('action') == action
+              and steps[index].get('actor') == CASTER and steps[index].get('spell') == spell]
     if not setups:
-        raise ValueError(f'{spec.spell} game_time_anchor finds no treatment cast of {anchor["setup_spell"]} before '
-                         f'the trigger')
+        raise ValueError(f'{spec.spell} game_time_anchor finds no treatment {action} of {spell} before the trigger')
     steps.insert(setups[-1], measurement(anchor_label(spec, anchor), CASTER, 'game_time_ms'))
     windows = f'the after reading {anchor["after"][0]}..{anchor["after"][1]} ms' + (
         f' and the expired reading {anchor["expired"][0]}..{anchor["expired"][1]} ms'
         if anchor['expired'] is not None else '')
-    scenario['contract'] += (f' The game time is also read right before the treatment phase\'s last setup cast of '
-                             f'{anchor["setup_spell"]}, and {windows} after that cast must hold ({anchor["source"]}).')
+    moment = 'the learn' if action == 'learn' else 'the treatment phase\'s last setup cast'
+    scenario['contract'] += (f' The game time is also read right before {moment} of {spell}, and {windows} after '
+                             f'that {action} must hold ({anchor["source"]}).')
 
 
 def model(spec, anchor: dict) -> dict:
@@ -70,26 +83,30 @@ def model(spec, anchor: dict) -> dict:
     reads = [('after', after_stamp, anchor['after'])]
     if anchor['expired'] is not None:
         reads.append(('expired', expired_stamp, anchor['expired']))
+    learned = {'learn': True, 'anchor_text': f'the learn of {anchored_step(spec, anchor)[1]}'} \
+        if anchor.get('learn') else {}
     return {NAME: {'setup_spell': anchor['setup_spell'], 'anchor_label': anchor_label(spec, anchor),
-                   'reads': [list(read) for read in reads], 'source': anchor['source']}}
+                   'reads': [list(read) for read in reads], 'source': anchor['source'], **learned}}
 
 
 def verdict(verdict, run, anchor: dict):
     if verdict.status == 'unmeasured':
         return verdict
+    origin = anchor.get('anchor_text') or f'the setup cast of {anchor["setup_spell"]}'
     start = run.values.get(anchor['anchor_label'])
     if start is None or any(run.values.get(label) is None for _, label, _ in anchor['reads']):
         return replace(verdict, status='unmeasured',
-                       explanation=f'{verdict.explanation}; a game-time stamp from the setup cast of '
-                                   f'{anchor["setup_spell"]} is missing, so the reading\'s time after it is not known')
+                       explanation=f'{verdict.explanation}; a game-time stamp from {origin} is missing, so the '
+                                   f'reading\'s time after it is not known')
     texts, inside = [], True
     for moment, label, (low, high) in anchor['reads']:
         elapsed = run.values[label] - start
         inside = inside and low <= elapsed <= high
-        texts.append(f'the {moment} reading at {elapsed:g} ms of game time after the setup cast of '
-                     f'{anchor["setup_spell"]} (window {low:g}..{high:g} ms)')
+        texts.append(f'the {moment} reading at {elapsed:g} ms of game time after {origin} (window {low:g}..{high:g} '
+                     f'ms)')
     explanation = f'{verdict.explanation}; {", ".join(texts)}'
     if not inside:
         return replace(verdict, status='alert', explanation=f'{explanation}: a reading falls outside its window '
-                                                            f'from the setup cast, so the bracket is not proven')
+                                                            f'from {origin.rsplit(" of ", 1)[0]}, so the bracket is '
+                                                            f'not proven')
     return replace(verdict, explanation=explanation)

@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "name": "A Worldforged upgrade at the Guardian of Time keeps the item's enchant (#12657)",
+  "contract": [
+    "#12657: an upgrade destroyed the item and created its next rank from scratch, so a permanent enchant was lost.",
+    "The Worldforged store (CMSG 0x6BB {u32 key, u32 quantity}, SMSG 0x6BC result string) now carries the permanent",
+    "enchant over. Blessed Robes 354104 get a Light Armor Kit (item 2304, spell 2831, enchant 15) and are",
+    "upgraded through key 4388102, which is always open, into their item level 60 rank 1388102 for 10650 Runes of",
+    "Ascension; the upgraded robes keep enchant 15 in the permanent slot."
+  ],
+  "timeout_ms": 60000,
+  "location": {"map": 0, "x": -8914.0, "y": -133.0, "z": 80.6},
+  "players": [
+    {"id": "hero", "race": 1, "class": 1, "level": 60}
+  ],
+  "steps": [
+    {"action": "wait", "ms": 1000},
+    {"action": "add_item", "actor": "hero", "item": 354104, "count": 1},
+    {"action": "add_item", "actor": "hero", "item": 375250, "count": 10650},
+    {"action": "add_item", "actor": "hero", "item": 2304, "count": 1},
+    {"action": "use_item", "label": "Enchant the robes", "actor": "hero", "item": 2304, "spell": 2831,
+     "target_item": 354104},
+    {"action": "assert", "label": "The robes carry the armor kit", "actor": "hero", "metric": "item_enchantment",
+     "item": 354104, "slot": 0, "equals": 15, "within_ms": 8000},
+    {"action": "client_packet", "label": "Upgrade the Blessed Robes", "actor": "hero", "opcode": 1723,
+     "fields": [{"u32": 4388102}, {"u32": 1}]},
+    {"action": "assert", "label": "The upgrade is sold", "actor": "hero", "metric": "item_count", "item": 1388102,
+     "equals": 1, "within_ms": 2000},
+    {"action": "assert", "label": "in place of the base robes", "actor": "hero", "metric": "item_count",
+     "item": 354104, "equals": 0},
+    {"action": "assert", "label": "for 10650 runes", "actor": "hero", "metric": "item_count", "item": 375250,
+     "equals": 0},
+    {"action": "assert", "label": "DISCRIMINATING: the upgraded robes keep the armor kit", "actor": "hero",
+     "metric": "item_enchantment", "item": 1388102, "slot": 0, "equals": 15}
+  ]
+}

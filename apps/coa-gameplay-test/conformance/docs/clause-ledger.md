@@ -281,7 +281,8 @@ not in the table fails the whole run (`EvidenceError`, no default):
   `event` (hits, heals, energizes, casts, procs, auras on a unit including `water_walk`, which reads
   `HasAuraType(SPELL_AURA_WATER_WALK)`, owned creatures, timeline events, the event times of ADR 0119, the server
   packet reads `server_packets`, `server_packet_u32` and `server_packet_float`, ADR 1384) is behaviour;
-  `readback` (spell definitions, live aura values, cooldowns and the charge count `spell_charges`, ADR 1411, and the
+  `readback` (spell definitions, live aura values including the tick interval of a pet's aura
+  `pet_aura_amplitude_ms`, ADR 1508, cooldowns and the charge count `spell_charges`, ADR 1411, and the
   in-process damage, healing and crit probes such as `spell_damage_done`, `aoe_damage_taken`, `spell_damage_taken`
   or `melee_damage_taken`) is data. An internal damage read is behaviour only when its value comes from a damage
   event applied in the run (the amount a unit lost,
@@ -296,9 +297,12 @@ not in the table fails the whole run (`EvidenceError`, no default):
   only the entry's own spell, ADR 0553; not the other `setup_only_after` condition contrast; a
   `stat_gain` verdict gets it from its judge under attribution reads and names its read, ADR 0258), and the clause
   text names the stat (`coverage.STATE_PROMISES`, for example `armor` needs "armor", `spell_power` "spell power" or
-  "spell damage"; `max_power` takes the power names of `passives.POWER_NAMES` and `combat_rating` "rating" or a
+  "spell damage", `max_health` "maximum health" or "total health", ADR 1521; `stat` and `stat_exact` a primary
+  attribute name, "total stats" or "all stats", ADR 1626; `max_power` takes the power names of
+  `passives.POWER_NAMES` and `combat_rating` "rating" or a
   `passives.RATING_NAMES` phrase such as "armor penetration", ADR 0190; `loot_count`, the unlooted items of the
-  caster's open loot window, "pocket" or "loot", ADR 1378). A `stat_exact` read in a learned or
+  caster's open loot window, "pocket", "loot" or "unlock", ADR 1378 and ADR 1655, opening something locked, or
+  "smash ... open", ADR 1644). A `stat_exact` read in a learned or
   own-cast `behaviour_metric_delta` contrast also counts as behaviour for a clause naming `primary attributes`
   (`coverage.PRIMARY_ATTRIBUTES_WORDS`, ADR 1304), only when the claim's own conformant `stat_exact` verdicts cover
   all five primary attributes (`0..4`: Strength, Agility, Stamina, Intellect, Spirit) via stamped `detail.stat`; a
@@ -310,8 +314,12 @@ not in the table fails the whole run (`EvidenceError`, no default):
   chance with the attacker's conditional rules, the same way (ADR 0800), and `spell_hit_bonus_taken`, the target's
   `SPELL_AURA_MOD_ATTACKER_SPELL_HIT_CHANCE` modifier queried by `Unit::MagicSpellHitResult`, with the hit-chance words
   ("hit chance", "chance to hit", "chance for allies to hit", "chance for spells to hit", ADR 1434) and a real learned
-  contrast (ADR 1290). `run_speed_rate` takes "movement speed", "run speed", "slow..." and a bare speed raised or
-  lowered on a unit, "increase(s) / reduce(s) your / their / its speed" (ADR 1429); "attack speed", "casting speed" and
+  contrast (ADR 1290). `aura_crit_chance`, the crit chance a periodic aura effect snapshots at its creation
+  (`AuraEffect::CalcPeriodicCritChance`), takes the readback row, the learned contrast and the crit words of
+  `spell_done_crit_chance`, which reads 0 for a spell with no direct damage or heal (ADR 1690).
+  `run_speed_rate` takes "movement speed", "run speed", "mount speed", "mounted speed" (ADR
+  1485), "slow..." and a bare speed raised or lowered on a unit, "increase(s) / reduce(s) your / their / its speed"
+  (ADR 1429); "attack speed", "casting speed" and
   "the speed of" keep their own rows or none. `spell_done_crit_chance_scripted`, the done
   chance passed through the CoA crit hook (`ScriptMgr::OnSpellCritChance`), takes the same row and crit words plus a
   partner gate (`coverage.PARTNERED_CONTRASTS`, ADR 1188): its learned verdict is behaviour only when the ledger row's
@@ -329,9 +337,19 @@ not in the table fails the whole run (`EvidenceError`, no default):
   "While", "Whenever", "As long as" (`coverage.CONDITION_WORDS`, ADR 0548) or "After killing" (a kill as the
   condition, set up by a real killing cast on a corpse fixture, ADR 1413); the effect claim of the same sentence
   still needs its own promised read. `distance_2d` (the distance between two actors) is a state read too: behaviour
-  under a learned or own-cast contrast for a clause that promises the move ("location", "hook", "pull", ADR 0584).
+  under a learned or own-cast contrast for a clause that promises the move ("location", "hook", "pull", ADR 0584;
+  "knock back", "knockback", ADR 1469; "knock away", ADR 1660; "drag", "drags", "dragged", "dragging", ADR 1506).
   `point_distance_2d` (the distance from a unit to a fixed point) is one as well, for a clause that promises a leap
   or a range ("leap", "range", "yd", ADR 0708).
+  `item_count` is promised by "create", "brew", "conjure" and "receive" (ADR 1669), `temporary_spell_replacement` by
+  "transform" (also the misspelt "tranform"), "replace" and "last ... consumed" (ADR 1669), `position_z` by "teleport"
+  and a knock-up: "knocked up", "into the air", "lift" (ADR 1669). A knock-back on a player is a client-simulated
+  packet: the server `position_z` of a player stays flat, so a player's knock-up is read through `server_packets`
+  and `server_packet_float` of opcode 239 (SMSG_MOVE_KNOCK_BACK), both events.
+  `creature_type` (`Unit::GetCreatureType` of the read actor) is a state read for a clause that promises the type
+  ("demon", "demons", "creature type", ADR 1507).
+  `mana_regen` (the read actor's mana regeneration per second) is a state read for a clause that promises
+  "mana regeneration" or mana restored every period ("restoring $s1 mana every 5 seconds", ADR 1662).
   A stat read as a
   proxy for another effect stays data. A conformant verdict with `detail['data_only']` (a `passive_delta` the integer floor alone accepted, or
   whose integer stat did not move; ADR 0124) is data whatever its metric.

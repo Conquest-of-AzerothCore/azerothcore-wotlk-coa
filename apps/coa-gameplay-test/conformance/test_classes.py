@@ -4,9 +4,11 @@ import struct
 import tempfile
 import unittest
 
-from classes import (ClassSpell, DataSet, advancement_levels, class_skill_lines, class_spells, ranks_above_level,
-                     table_rows)
-from profile import load_fixture_class_file
+from classes import (PROGRESSION_HEADER, ClassSpell, DataSet, advancement_levels, class_skill_lines, class_spells,
+                     code_rank_chains, dataset, progression_chains, ranks_above_level, reached_class_ranks,
+                     reached_replacement_ranks, replacement_header_for, table_rows, talent_replacement_chains)
+from profile import load_class_file, load_fixture_class_file
+from snapshots import FINISHED_CLASSES
 import schemas
 
 DBC_DIR = Path('/srv/coa/server-data/dbc')
@@ -37,6 +39,14 @@ CITATION = re.compile(r'^\d{4}-\d\d-\d\d \d\d:\d\d:\d\d\.\d{3}, spell (\d+) (.+)
                       r'Ascension combat log, private archive$')
 TEMPLE_GUARDIAN = 801165
 TEMPLE_GUARDIAN_RANK_6 = 803796
+KNIGHT_OF_XOROTH_CLASS_ID = 17
+WARBRINGER_CHAIN = [(802582, 18), (802583, 28), (802584, 36), (802585, 44), (802586, 52)]
+SHIELDGORE_CHAIN = [(806869, 18), (806870, 26), (806871, 34), (806872, 42), (806873, 50), (806874, 58)]
+SINGLE_RANK_REPLACEMENT_CLASSES = (12, 14, 15, 20, 30, 32)
+FINISHED_CLASS_IDS = (12, 13, 14, 15, 19, 21, 23, 25, 26, 27, 30, 31)
+PYROMANCER_CLASS_ID = 24
+ECHO_OF_NOZDORMU_RANKS = [802174, 803407, 803408, 803409, 803410, 578307, 578308, 578309, 567589, 567590]
+ECHO_OF_NOZDORMU_LEVELS = [11, 18, 24, 30, 34, 40, 44, 50, 56, 60]
 
 
 def wdbc(rows, fields, size, strings):
@@ -95,6 +105,11 @@ def write_fixture(directory: Path, header: Path):
         '    { 19, 200, 201, 30 },', '    { 19, 200, 202, 58 },', '    { 19, 200, 203, 64 },',
         '    { 19, 999, 998, 12 },', '    { 20, 400, 401, 10 },', '    { 21, 600, 601, 20 },',
         '    { 21, 800, 801, 20 },', '}};', '']), encoding='utf-8')
+    replacement_header_for(header).write_text('\n'.join([
+        'inline constexpr std::array<TalentReplacement, 4> TalentReplacements =', '{{',
+        '    { 22, 7, 900, 400, {{', '        { 500, 0 }, { 501, 18 },', '        { 502, 52 }', '    }} },',
+        '    { 22, 7, 901, 300, {{ { 600, 0 } }} },', '    { 19, 5, 902, 100, {{ { 200, 0 }, { 204, 40 } }} },',
+        '    { 32, 0, 903, 101, {{ { 700, 0 }, { 701, 10 } }}, true, 3 }', '}};', '']), encoding='utf-8')
 
 
 class FixtureClassSpellTest(unittest.TestCase):
@@ -136,6 +151,32 @@ class FixtureClassSpellTest(unittest.TestCase):
         self.assertEqual(ranks_above_level(self.directory, 19, self.header, 64), set())
         self.assertEqual(ranks_above_level(self.directory, 19, self.header, 20), {201, 202, 203})
         self.assertEqual(ranks_above_level(self.directory, 20, self.header, 9), {401})
+
+    def test_ranks_above_level_include_the_ranks_a_class_file_chains(self):
+        chains = {100: [(101, 30)]}
+        self.assertEqual(ranks_above_level(self.directory, 19, self.header, 20, chains), {101, 201, 202, 203})
+        self.assertEqual(ranks_above_level(self.directory, 19, self.header, 60, chains), {203})
+
+    def test_multi_rank_talent_replacements_of_the_class_chain_from_their_first_rank(self):
+        replacements = replacement_header_for(self.header)
+        self.assertEqual(talent_replacement_chains(replacements, 22), {500: [(501, 18), (502, 52)]})
+        self.assertEqual(talent_replacement_chains(replacements, 32), {700: [(701, 10)]})
+        self.assertEqual(progression_chains(dataset(self.directory), self.header, 22), {500: [(501, 18), (502, 52)]})
+        self.assertEqual(progression_chains(dataset(self.directory), self.header, 20), {400: [(401, 10)]})
+
+    def test_a_progression_header_row_wins_over_a_replacement_chain_of_the_same_first_rank(self):
+        chains = progression_chains(dataset(self.directory), self.header, 19)
+        self.assertEqual(chains[200], [(201, 30), (202, 58), (203, 64)])
+
+    def test_a_missing_replacement_header_adds_no_chain(self):
+        replacement_header_for(self.header).unlink()
+        self.assertEqual(progression_chains(dataset(self.directory), self.header, 22), {})
+
+    def test_a_replaced_spell_resolves_to_the_rank_reached_at_the_caster_level(self):
+        self.assertEqual([reached_replacement_ranks(self.header, 22, level) for level in (17, 18, 52, 60)],
+                         [((500, 500),), ((500, 501),), ((500, 502),), ((500, 502),)])
+        self.assertEqual(reached_replacement_ranks(self.header, 21, 60), ())
+        self.assertEqual(reached_replacement_ranks(self.header, None, 60), ())
 
     def test_extra_spells_join_with_their_progression_ranks_and_base_level(self):
         spells = {spell.spell_id: spell for spell in class_spells(self.directory, 19, self.header,
@@ -274,3 +315,72 @@ def class_spells_of_class_type(class_type: int):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class TalentReplacementChainTest(unittest.TestCase):
+    def setUp(self):
+        self.header = replacement_header_for(PROGRESSION_HEADER)
+
+    def test_knight_of_xoroth_warbringer_and_shieldgore_chain_their_replacement_ranks(self):
+        self.assertEqual(talent_replacement_chains(self.header, KNIGHT_OF_XOROTH_CLASS_ID),
+                         {802581: WARBRINGER_CHAIN, 804353: SHIELDGORE_CHAIN})
+        self.assertEqual(reached_replacement_ranks(PROGRESSION_HEADER, KNIGHT_OF_XOROTH_CLASS_ID, 60),
+                         ((802581, 802586), (804353, 806874)))
+
+    def test_single_rank_replacements_never_chain(self):
+        for class_id in SINGLE_RANK_REPLACEMENT_CLASSES:
+            self.assertEqual(talent_replacement_chains(self.header, class_id), {}, class_id)
+
+    def test_no_finished_class_reads_a_replacement_chain(self):
+        for class_id in FINISHED_CLASS_IDS:
+            self.assertEqual(reached_replacement_ranks(PROGRESSION_HEADER, class_id, 60), (), class_id)
+
+
+@unittest.skipUnless(DBC_DIR.is_dir(), f'client DBC set not found at {DBC_DIR}')
+class CodeRankChainTest(unittest.TestCase):
+    def setUp(self):
+        self.pyromancer = load_class_file(PYROMANCER_CLASS_ID)
+
+    def declared(self, **entry):
+        return {'level': 60, 'code_rank_chains': [{'first': ECHO_OF_NOZDORMU_RANKS[0],
+                                                   'ranks': ECHO_OF_NOZDORMU_RANKS, 'citation': 'code', **entry}]}
+
+    def test_the_pyromancer_chains_the_echo_of_nozdormu_ranks_at_their_spell_levels(self):
+        self.assertEqual(code_rank_chains(DBC_DIR, self.pyromancer),
+                         {802174: list(zip(ECHO_OF_NOZDORMU_RANKS[1:], ECHO_OF_NOZDORMU_LEVELS[1:]))})
+
+    def test_the_reached_echo_of_nozdormu_rank_follows_the_class_file_level(self):
+        reached = [reached_class_ranks(DBC_DIR, PROGRESSION_HEADER, {**self.pyromancer, 'level': level})
+                   for level in (10, 17, 18, 59, 60)]
+        self.assertEqual(reached, [((802174, 802174),), ((802174, 802174),), ((802174, 803407),),
+                                   ((802174, 567589),), ((802174, 567590),)])
+
+    def test_a_declared_chain_needs_its_first_rank_distinct_ranks_in_spell_level_order_and_a_citation(self):
+        invalid = [{'first': 567590, 'ranks': list(reversed(ECHO_OF_NOZDORMU_RANKS))}, {'citation': ''},
+                   {'first': 803407}, {'ranks': [802174, 802174]}, {'ranks': [802174]},
+                   {'ranks': [802174, 1999999999]}]
+        for entry in invalid:
+            with self.subTest(entry=entry), self.assertRaises(ValueError):
+                code_rank_chains(DBC_DIR, self.declared(**entry))
+
+    def test_a_boolean_is_not_a_declared_rank(self):
+        with self.assertRaisesRegex(ValueError, 'two or more distinct "ranks"'):
+            code_rank_chains(DBC_DIR, self.declared(ranks=[ECHO_OF_NOZDORMU_RANKS[0], True]))
+
+    def test_a_declared_chain_cannot_take_a_rank_that_a_server_header_chains(self):
+        with self.assertRaises(ValueError):
+            progression_chains(dataset(DBC_DIR), PROGRESSION_HEADER, KNIGHT_OF_XOROTH_CLASS_ID,
+                               {802582: [(802583, 28)]})
+
+    def test_the_declared_chain_joins_the_progression_chains_of_its_class(self):
+        chains = progression_chains(dataset(DBC_DIR), PROGRESSION_HEADER, PYROMANCER_CLASS_ID,
+                                    code_rank_chains(DBC_DIR, self.pyromancer))
+        self.assertEqual(chains[802174], list(zip(ECHO_OF_NOZDORMU_RANKS[1:], ECHO_OF_NOZDORMU_LEVELS[1:])))
+        self.assertNotIn(802174, progression_chains(dataset(DBC_DIR), PROGRESSION_HEADER, PYROMANCER_CLASS_ID))
+
+    def test_no_finished_class_declares_a_code_rank_chain(self):
+        for class_id in FINISHED_CLASSES:
+            class_file = load_class_file(class_id)
+            self.assertNotIn('code_rank_chains', class_file, class_id)
+            self.assertEqual(reached_class_ranks(DBC_DIR, PROGRESSION_HEADER, class_file),
+                             reached_replacement_ranks(PROGRESSION_HEADER, class_id, class_file['level']), class_id)

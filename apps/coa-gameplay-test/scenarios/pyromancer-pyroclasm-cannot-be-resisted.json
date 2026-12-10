@@ -1,0 +1,855 @@
+{
+  "schema": 1,
+  "name": "Pyromancer Pyroclasm cannot be resisted (lane F23)",
+  "contract": "Lane F23 (mentor M-2g-1, claim 68): Pyroclasm 520019 reads \"... deal the two times total periodic damage plus an additional ${$PL*35} to ${$PL*35+$PL*2} over $520826d, piercing absorption effects and resistances.\" Spell.dbc 520019 (sha 4e4ed9ba) is Fire with one dummy effect on the enemy (BasePoints 0, DieSides 1), so SpellMgr flags it binary; it deals no damage itself, so entry 36's linear monster resistance does not exempt it and Unit::MagicSpellHitResult rolled the whole cast against the target's resist chance. A resisted cast never builds 520826. The class contract now gives 520019 SPELL_ATTR4_NO_CAST_LOG, which skips the debuff and binary resist rolls and keeps the hit roll (spell hit rating 10000). Two level 60 Pyromancers, each with a level 60 dummy 36 carrying Dragon Skin 681314 with effect 1 (Fire resistance) at 5000: spell_resist_chance reads the 75% cap, so before the change each cast was resisted whole with probability 0.75 and an unfixed server lands 8 of 8 with probability 0.25^8 = 1.5e-5. 'fixed' has no spell penetration 823764; 'pen' (control) has it. Heat, Ember and Flamecasting are cleared, then one Ember is set and the 60 s cooldown reset before each cast. Eight casts, 10.5 s apart so each lands on a dummy without a running 520826 (a cast consumes the previous one as a Burning effect): each cast applies 520826, and the eight 520826 totals sum to 8 x (2100..2220) = 16800..17760 (the flat part at level 60; the copy ignores caster modifiers and the class aura). The control sums the same.",
+  "timeout_ms": 150000,
+  "players": [
+    {
+      "id": "fixed",
+      "race": 1,
+      "class": 24,
+      "level": 60,
+      "spell_hit_rating": 10000
+    },
+    {
+      "id": "pen",
+      "race": 1,
+      "class": 24,
+      "level": 60,
+      "spell_hit_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "fixed_dummy",
+      "owner": "fixed",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "distance": 3,
+      "stationary": true,
+      "min_level_armor": true
+    },
+    {
+      "id": "pen_dummy",
+      "owner": "pen",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "distance": 3,
+      "stationary": true,
+      "min_level_armor": true
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let spawn AI and level scaling settle",
+      "ms": 5000
+    },
+    {
+      "action": "learn",
+      "actor": "fixed",
+      "spell": 520019
+    },
+    {
+      "action": "set_aura",
+      "actor": "fixed",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "fixed",
+      "spell": 807533,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "fixed",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "fixed",
+      "spell": 823764,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "fixed: Cruelty 705109 at -100 removes critical hits",
+      "actor": "fixed",
+      "spell": 705109,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "fixed",
+      "spell": 705109,
+      "stacks": 1,
+      "effect": 0,
+      "amount": -100
+    },
+    {
+      "action": "set_aura",
+      "label": "fixed: Dragon Skin on the dummy",
+      "actor": "fixed",
+      "spell": 681314,
+      "stacks": 1,
+      "target": "fixed_dummy"
+    },
+    {
+      "action": "set_aura",
+      "label": "fixed: 5000 Fire resistance on the dummy (681314 effect 1)",
+      "actor": "fixed",
+      "spell": 681314,
+      "stacks": 1,
+      "target": "fixed_dummy",
+      "effect": 1,
+      "amount": 5000
+    },
+    {
+      "action": "learn",
+      "actor": "pen",
+      "spell": 520019
+    },
+    {
+      "action": "set_aura",
+      "actor": "pen",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "pen",
+      "spell": 807533,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "pen",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "pen",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "label": "pen: Cruelty 705109 at -100 removes critical hits",
+      "actor": "pen",
+      "spell": 705109,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "pen",
+      "spell": 705109,
+      "stacks": 1,
+      "effect": 0,
+      "amount": -100
+    },
+    {
+      "action": "set_aura",
+      "label": "pen: Dragon Skin on the dummy",
+      "actor": "pen",
+      "spell": 681314,
+      "stacks": 1,
+      "target": "pen_dummy"
+    },
+    {
+      "action": "set_aura",
+      "label": "pen: 5000 Fire resistance on the dummy (681314 effect 1)",
+      "actor": "pen",
+      "spell": 681314,
+      "stacks": 1,
+      "target": "pen_dummy",
+      "effect": 1,
+      "amount": 5000
+    },
+    {
+      "action": "assert",
+      "label": "fixed: the dummy resists Fire at the 75% cap",
+      "actor": "fixed",
+      "metric": "spell_resist_chance",
+      "school": 2,
+      "target": "fixed_dummy",
+      "min": 74.5,
+      "max": 75.5
+    },
+    {
+      "action": "set_aura",
+      "actor": "fixed",
+      "spell": 807533,
+      "stacks": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "fixed",
+      "spell": 520019
+    },
+    {
+      "action": "cast",
+      "label": "fixed: Pyroclasm 1",
+      "actor": "fixed",
+      "spell": 520019,
+      "target": "fixed_dummy"
+    },
+    {
+      "action": "set_aura",
+      "actor": "pen",
+      "spell": 807533,
+      "stacks": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "pen",
+      "spell": 520019
+    },
+    {
+      "action": "cast",
+      "label": "pen: Pyroclasm 1",
+      "actor": "pen",
+      "spell": 520019,
+      "target": "pen_dummy"
+    },
+    {
+      "action": "assert",
+      "label": "fixed: Pyroclasm 1 was cast",
+      "actor": "fixed",
+      "metric": "cast_failure",
+      "spell": 520019,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING fixed: Pyroclasm 1 applies 520826",
+      "actor": "fixed_dummy",
+      "metric": "aura",
+      "spell": 520826,
+      "caster": "fixed",
+      "equals": 1,
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "pen: Pyroclasm 1 was cast",
+      "actor": "pen",
+      "metric": "cast_failure",
+      "spell": 520019,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "pen: Pyroclasm 1 applies 520826",
+      "actor": "pen_dummy",
+      "metric": "aura",
+      "spell": 520826,
+      "caster": "pen",
+      "equals": 1,
+      "within_ms": 1500
+    },
+    {
+      "action": "wait",
+      "label": "Let 520826 1 run its 10 s",
+      "ms": 10500
+    },
+    {
+      "action": "set_aura",
+      "actor": "fixed",
+      "spell": 807533,
+      "stacks": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "fixed",
+      "spell": 520019
+    },
+    {
+      "action": "cast",
+      "label": "fixed: Pyroclasm 2",
+      "actor": "fixed",
+      "spell": 520019,
+      "target": "fixed_dummy"
+    },
+    {
+      "action": "set_aura",
+      "actor": "pen",
+      "spell": 807533,
+      "stacks": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "pen",
+      "spell": 520019
+    },
+    {
+      "action": "cast",
+      "label": "pen: Pyroclasm 2",
+      "actor": "pen",
+      "spell": 520019,
+      "target": "pen_dummy"
+    },
+    {
+      "action": "assert",
+      "label": "fixed: Pyroclasm 2 was cast",
+      "actor": "fixed",
+      "metric": "cast_failure",
+      "spell": 520019,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING fixed: Pyroclasm 2 applies 520826",
+      "actor": "fixed_dummy",
+      "metric": "aura",
+      "spell": 520826,
+      "caster": "fixed",
+      "equals": 1,
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "pen: Pyroclasm 2 was cast",
+      "actor": "pen",
+      "metric": "cast_failure",
+      "spell": 520019,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "pen: Pyroclasm 2 applies 520826",
+      "actor": "pen_dummy",
+      "metric": "aura",
+      "spell": 520826,
+      "caster": "pen",
+      "equals": 1,
+      "within_ms": 1500
+    },
+    {
+      "action": "wait",
+      "label": "Let 520826 2 run its 10 s",
+      "ms": 10500
+    },
+    {
+      "action": "set_aura",
+      "actor": "fixed",
+      "spell": 807533,
+      "stacks": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "fixed",
+      "spell": 520019
+    },
+    {
+      "action": "cast",
+      "label": "fixed: Pyroclasm 3",
+      "actor": "fixed",
+      "spell": 520019,
+      "target": "fixed_dummy"
+    },
+    {
+      "action": "set_aura",
+      "actor": "pen",
+      "spell": 807533,
+      "stacks": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "pen",
+      "spell": 520019
+    },
+    {
+      "action": "cast",
+      "label": "pen: Pyroclasm 3",
+      "actor": "pen",
+      "spell": 520019,
+      "target": "pen_dummy"
+    },
+    {
+      "action": "assert",
+      "label": "fixed: Pyroclasm 3 was cast",
+      "actor": "fixed",
+      "metric": "cast_failure",
+      "spell": 520019,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING fixed: Pyroclasm 3 applies 520826",
+      "actor": "fixed_dummy",
+      "metric": "aura",
+      "spell": 520826,
+      "caster": "fixed",
+      "equals": 1,
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "pen: Pyroclasm 3 was cast",
+      "actor": "pen",
+      "metric": "cast_failure",
+      "spell": 520019,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "pen: Pyroclasm 3 applies 520826",
+      "actor": "pen_dummy",
+      "metric": "aura",
+      "spell": 520826,
+      "caster": "pen",
+      "equals": 1,
+      "within_ms": 1500
+    },
+    {
+      "action": "wait",
+      "label": "Let 520826 3 run its 10 s",
+      "ms": 10500
+    },
+    {
+      "action": "set_aura",
+      "actor": "fixed",
+      "spell": 807533,
+      "stacks": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "fixed",
+      "spell": 520019
+    },
+    {
+      "action": "cast",
+      "label": "fixed: Pyroclasm 4",
+      "actor": "fixed",
+      "spell": 520019,
+      "target": "fixed_dummy"
+    },
+    {
+      "action": "set_aura",
+      "actor": "pen",
+      "spell": 807533,
+      "stacks": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "pen",
+      "spell": 520019
+    },
+    {
+      "action": "cast",
+      "label": "pen: Pyroclasm 4",
+      "actor": "pen",
+      "spell": 520019,
+      "target": "pen_dummy"
+    },
+    {
+      "action": "assert",
+      "label": "fixed: Pyroclasm 4 was cast",
+      "actor": "fixed",
+      "metric": "cast_failure",
+      "spell": 520019,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING fixed: Pyroclasm 4 applies 520826",
+      "actor": "fixed_dummy",
+      "metric": "aura",
+      "spell": 520826,
+      "caster": "fixed",
+      "equals": 1,
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "pen: Pyroclasm 4 was cast",
+      "actor": "pen",
+      "metric": "cast_failure",
+      "spell": 520019,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "pen: Pyroclasm 4 applies 520826",
+      "actor": "pen_dummy",
+      "metric": "aura",
+      "spell": 520826,
+      "caster": "pen",
+      "equals": 1,
+      "within_ms": 1500
+    },
+    {
+      "action": "wait",
+      "label": "Let 520826 4 run its 10 s",
+      "ms": 10500
+    },
+    {
+      "action": "set_aura",
+      "actor": "fixed",
+      "spell": 807533,
+      "stacks": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "fixed",
+      "spell": 520019
+    },
+    {
+      "action": "cast",
+      "label": "fixed: Pyroclasm 5",
+      "actor": "fixed",
+      "spell": 520019,
+      "target": "fixed_dummy"
+    },
+    {
+      "action": "set_aura",
+      "actor": "pen",
+      "spell": 807533,
+      "stacks": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "pen",
+      "spell": 520019
+    },
+    {
+      "action": "cast",
+      "label": "pen: Pyroclasm 5",
+      "actor": "pen",
+      "spell": 520019,
+      "target": "pen_dummy"
+    },
+    {
+      "action": "assert",
+      "label": "fixed: Pyroclasm 5 was cast",
+      "actor": "fixed",
+      "metric": "cast_failure",
+      "spell": 520019,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING fixed: Pyroclasm 5 applies 520826",
+      "actor": "fixed_dummy",
+      "metric": "aura",
+      "spell": 520826,
+      "caster": "fixed",
+      "equals": 1,
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "pen: Pyroclasm 5 was cast",
+      "actor": "pen",
+      "metric": "cast_failure",
+      "spell": 520019,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "pen: Pyroclasm 5 applies 520826",
+      "actor": "pen_dummy",
+      "metric": "aura",
+      "spell": 520826,
+      "caster": "pen",
+      "equals": 1,
+      "within_ms": 1500
+    },
+    {
+      "action": "wait",
+      "label": "Let 520826 5 run its 10 s",
+      "ms": 10500
+    },
+    {
+      "action": "set_aura",
+      "actor": "fixed",
+      "spell": 807533,
+      "stacks": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "fixed",
+      "spell": 520019
+    },
+    {
+      "action": "cast",
+      "label": "fixed: Pyroclasm 6",
+      "actor": "fixed",
+      "spell": 520019,
+      "target": "fixed_dummy"
+    },
+    {
+      "action": "set_aura",
+      "actor": "pen",
+      "spell": 807533,
+      "stacks": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "pen",
+      "spell": 520019
+    },
+    {
+      "action": "cast",
+      "label": "pen: Pyroclasm 6",
+      "actor": "pen",
+      "spell": 520019,
+      "target": "pen_dummy"
+    },
+    {
+      "action": "assert",
+      "label": "fixed: Pyroclasm 6 was cast",
+      "actor": "fixed",
+      "metric": "cast_failure",
+      "spell": 520019,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING fixed: Pyroclasm 6 applies 520826",
+      "actor": "fixed_dummy",
+      "metric": "aura",
+      "spell": 520826,
+      "caster": "fixed",
+      "equals": 1,
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "pen: Pyroclasm 6 was cast",
+      "actor": "pen",
+      "metric": "cast_failure",
+      "spell": 520019,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "pen: Pyroclasm 6 applies 520826",
+      "actor": "pen_dummy",
+      "metric": "aura",
+      "spell": 520826,
+      "caster": "pen",
+      "equals": 1,
+      "within_ms": 1500
+    },
+    {
+      "action": "wait",
+      "label": "Let 520826 6 run its 10 s",
+      "ms": 10500
+    },
+    {
+      "action": "set_aura",
+      "actor": "fixed",
+      "spell": 807533,
+      "stacks": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "fixed",
+      "spell": 520019
+    },
+    {
+      "action": "cast",
+      "label": "fixed: Pyroclasm 7",
+      "actor": "fixed",
+      "spell": 520019,
+      "target": "fixed_dummy"
+    },
+    {
+      "action": "set_aura",
+      "actor": "pen",
+      "spell": 807533,
+      "stacks": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "pen",
+      "spell": 520019
+    },
+    {
+      "action": "cast",
+      "label": "pen: Pyroclasm 7",
+      "actor": "pen",
+      "spell": 520019,
+      "target": "pen_dummy"
+    },
+    {
+      "action": "assert",
+      "label": "fixed: Pyroclasm 7 was cast",
+      "actor": "fixed",
+      "metric": "cast_failure",
+      "spell": 520019,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING fixed: Pyroclasm 7 applies 520826",
+      "actor": "fixed_dummy",
+      "metric": "aura",
+      "spell": 520826,
+      "caster": "fixed",
+      "equals": 1,
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "pen: Pyroclasm 7 was cast",
+      "actor": "pen",
+      "metric": "cast_failure",
+      "spell": 520019,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "pen: Pyroclasm 7 applies 520826",
+      "actor": "pen_dummy",
+      "metric": "aura",
+      "spell": 520826,
+      "caster": "pen",
+      "equals": 1,
+      "within_ms": 1500
+    },
+    {
+      "action": "wait",
+      "label": "Let 520826 7 run its 10 s",
+      "ms": 10500
+    },
+    {
+      "action": "set_aura",
+      "actor": "fixed",
+      "spell": 807533,
+      "stacks": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "fixed",
+      "spell": 520019
+    },
+    {
+      "action": "cast",
+      "label": "fixed: Pyroclasm 8",
+      "actor": "fixed",
+      "spell": 520019,
+      "target": "fixed_dummy"
+    },
+    {
+      "action": "set_aura",
+      "actor": "pen",
+      "spell": 807533,
+      "stacks": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "pen",
+      "spell": 520019
+    },
+    {
+      "action": "cast",
+      "label": "pen: Pyroclasm 8",
+      "actor": "pen",
+      "spell": 520019,
+      "target": "pen_dummy"
+    },
+    {
+      "action": "assert",
+      "label": "fixed: Pyroclasm 8 was cast",
+      "actor": "fixed",
+      "metric": "cast_failure",
+      "spell": 520019,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING fixed: Pyroclasm 8 applies 520826",
+      "actor": "fixed_dummy",
+      "metric": "aura",
+      "spell": 520826,
+      "caster": "fixed",
+      "equals": 1,
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "pen: Pyroclasm 8 was cast",
+      "actor": "pen",
+      "metric": "cast_failure",
+      "spell": 520019,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "pen: Pyroclasm 8 applies 520826",
+      "actor": "pen_dummy",
+      "metric": "aura",
+      "spell": 520826,
+      "caster": "pen",
+      "equals": 1,
+      "within_ms": 1500
+    },
+    {
+      "action": "wait",
+      "label": "Let 520826 8 run its 10 s",
+      "ms": 11000
+    },
+    {
+      "action": "assert",
+      "label": "fixed: 520826 ticked 5 times per cast (40)",
+      "actor": "fixed",
+      "metric": "spell_damage_count",
+      "spell": 520826,
+      "target": "fixed_dummy",
+      "equals": 40
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING fixed: eight flat parts, 16800..17760",
+      "actor": "fixed",
+      "metric": "spell_damage_total",
+      "spell": 520826,
+      "target": "fixed_dummy",
+      "min": 16800,
+      "max": 17760
+    },
+    {
+      "action": "assert",
+      "label": "pen: 520826 ticked 5 times per cast (40)",
+      "actor": "pen",
+      "metric": "spell_damage_count",
+      "spell": 520826,
+      "target": "pen_dummy",
+      "equals": 40
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL pen: eight flat parts, 16800..17760",
+      "actor": "pen",
+      "metric": "spell_damage_total",
+      "spell": 520826,
+      "target": "pen_dummy",
+      "min": 16800,
+      "max": 17760
+    }
+  ]
+}

@@ -232,7 +232,7 @@ class AllyArmScenarioTests(unittest.TestCase):
 
     def test_a_malformed_option_or_an_arm_without_its_stated_expectation_is_refused(self):
         readback = next(metric for metric, kind in metric_evidence().items() if kind == READBACK)
-        options = [True, {}, {'allies': 0}, {'allies': 17}, {'control_wait': False}, {'ally_health': [0, 10]},
+        options = [True, {}, {'allies': 0}, {'allies': 22}, {'control_wait': False}, {'ally_health': [0, 10]},
                    {'ally_health': [11, 10]}, {'ally_casts': ['x']}, {'surplus': 1}]
         options += [{'arms': [{key: value for key, value in HEALTH_ARM.items() if key != missing}]}
                     for missing in ('actors', 'metric', 'before_expected', 'expected', 'tolerance', 'source')]
@@ -341,6 +341,18 @@ class AllyArmScenarioTests(unittest.TestCase):
                 self.scenario(steed_entry(ally_arm={'allies': 11, 'arms': [arm]}))
         scenario, _ = self.scenario(steed_entry(measure_actor='ally11', ally_arm={'allies': 11, 'reach_source': REACH}))
         self.assertIn(f'The main reading reaches raid subgroup 3 ({REACH}).', scenario['contract'])
+
+    def test_twenty_one_allies_take_schema_two_and_the_last_two_stand_in_raid_subgroup_five(self):
+        scenario, _ = self.scenario(steed_entry(ally_arm={'allies': 21}))
+        run.validate(scenario)
+        self.assertEqual((scenario['schema'], len(scenario['players'])), (2, 22))
+        self.assertEqual(scenario['players'][-1]['id'], 'ally21')
+        self.assertIn('With 22 players the scenario takes schema 2', scenario['contract'])
+        for unit, text in (('ally19', 'raid subgroup 4, outside'), ('ally20', 'raid subgroup 5, outside'),
+                           ('ally21', 'raid subgroup 5, outside')):
+            arm = {**HEALTH_ARM, 'actors': [unit]}
+            with self.subTest(unit=unit), self.assertRaisesRegex(ValueError, text):
+                self.scenario(steed_entry(ally_arm={'allies': 21, 'arms': [arm]}))
 
     def test_allies_eight_and_nine_stand_in_raid_subgroup_two(self):
         for unit in ('ally8', 'ally9'):

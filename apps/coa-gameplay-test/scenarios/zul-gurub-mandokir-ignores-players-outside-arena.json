@@ -1,0 +1,251 @@
+{
+  "schema": 1,
+  "name": "Zul'Gurub: Mandokir neither charges nor stares at a player outside his arena",
+  "contract": [
+    "Round 13 (2026-12-01) closes Bloodlord Mandokir's (11382) arena with a circle of 85 yards around the Chained",
+    "Spirit ring (-12219.7, -1945.0). His Berserker Charge (2118406, 100 yd reach) chose any player out of melee",
+    "range in his sight and his Threatening Gaze (2118422) any player within 100 yards, so a player standing",
+    "just outside the circle drew him out of it and the boundary check reset the fight. The tank holds him at",
+    "the arena entrance (-12274.7, -1913.96, 63 yards from the centre); an archer stands on the path behind",
+    "it, at a Gurubashi Champion spawn (-12294.9, -1902.0), 86.6 yards from the centre: outside the circle,",
+    "in his sight and out of his melee range, so before this change the archer was the only charge",
+    "target and the first charge about 10 s in carried him out and reset him. Now the charges at about 10 s and",
+    "35 s find no one and he whirls instead, both gazes at about 15 s and 35 s fall on the tank, and he never",
+    "evades."
+  ],
+  "timeout_ms": 120000,
+  "location": {
+    "map": 0,
+    "x": -8914.0,
+    "y": -133.0,
+    "z": 80.6
+  },
+  "players": [
+    {
+      "id": "tank",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    },
+    {
+      "id": "archer",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "set_health",
+      "actor": "tank",
+      "value": 10000000,
+      "maximum": 10000000
+    },
+    {
+      "action": "set_health",
+      "actor": "archer",
+      "value": 10000000,
+      "maximum": 10000000
+    },
+    {
+      "action": "group",
+      "label": "Both heroes share one Zul'Gurub instance",
+      "actor": "tank",
+      "target": "archer"
+    },
+    {
+      "action": "teleport",
+      "label": "The tank stands at the arena entrance",
+      "actor": "tank",
+      "map": 309,
+      "x": -12274.7,
+      "y": -1913.96,
+      "z": 133.34,
+      "o": 5.92,
+      "ignore_access": true
+    },
+    {
+      "action": "teleport",
+      "label": "The archer stands on the entrance path, outside the arena circle",
+      "actor": "archer",
+      "map": 309,
+      "x": -12294.9,
+      "y": -1902.0,
+      "z": 130.4,
+      "o": 0.0,
+      "ignore_access": true
+    },
+    {
+      "action": "wait",
+      "label": "Let both transfers finish",
+      "ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the heroes are in Zul'Gurub on Normal",
+      "actor": "tank",
+      "metric": "map_difficulty",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the archer stands outside the 85 yard arena circle",
+      "actor": "archer",
+      "metric": "point_distance_2d",
+      "x": -12219.7,
+      "y": -1945.0,
+      "min": 86
+    },
+    {
+      "action": "summon",
+      "actor": "tank",
+      "entry": 11382,
+      "as": "mandokir",
+      "distance": 4
+    },
+    {
+      "action": "encounter_start",
+      "actor": "tank",
+      "boss_entry": 11382
+    },
+    {
+      "action": "attack",
+      "label": "The tank engages Mandokir",
+      "actor": "tank",
+      "target": "mandokir"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Mandokir fights",
+      "actor": "mandokir",
+      "metric": "combat",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "stop_attack",
+      "actor": "tank"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the archer is out of his melee range and within his 100 yard charge reach",
+      "actor": "archer",
+      "metric": "distance",
+      "target": "mandokir",
+      "min": 12,
+      "max": 95
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Mandokir sees the archer's spot",
+      "actor": "mandokir",
+      "metric": "point_line_of_sight",
+      "x": -12294.9,
+      "y": -1902.0,
+      "z": 130.4,
+      "equals": 1
+    },
+    {
+      "action": "wait",
+      "label": "Past the first charge slot at about 10 s",
+      "ms": 13000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the first charge slot fired as a Whirlwind",
+      "actor": "tank",
+      "metric": "spell_go_count",
+      "entry": 11382,
+      "spell": 2118408,
+      "min": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: no charge at the archer outside the arena",
+      "actor": "archer",
+      "metric": "spell_go_count",
+      "entry": 11382,
+      "spell": 2118406,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the first gaze falls on the tank, the only player inside the arena",
+      "actor": "tank",
+      "metric": "aura",
+      "spell": 2118422,
+      "equals": 1,
+      "within_ms": 8000
+    },
+    {
+      "action": "assert",
+      "label": "The archer is not stared at",
+      "actor": "archer",
+      "metric": "aura",
+      "spell": 2118422,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "The first gaze ends",
+      "actor": "tank",
+      "metric": "aura",
+      "spell": 2118422,
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the second gaze falls on the tank as well",
+      "actor": "tank",
+      "metric": "aura",
+      "spell": 2118422,
+      "equals": 1,
+      "within_ms": 22000
+    },
+    {
+      "action": "assert",
+      "label": "The archer is not stared at the second time either",
+      "actor": "archer",
+      "metric": "aura",
+      "spell": 2118422,
+      "equals": 0
+    },
+    {
+      "action": "wait",
+      "label": "Past the second charge slot at about 35 s",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: no charge at the archer in either charge slot",
+      "actor": "archer",
+      "metric": "spell_go_count",
+      "entry": 11382,
+      "spell": 2118406,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Mandokir is still fighting",
+      "actor": "mandokir",
+      "metric": "combat",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Mandokir never evades",
+      "actor": "tank",
+      "metric": "timeline_count",
+      "event": "evade",
+      "source_entry": 11382,
+      "equals": 0
+    }
+  ]
+}

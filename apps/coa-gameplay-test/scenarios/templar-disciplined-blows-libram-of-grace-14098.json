@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "name": "Handler-cast heals trigger Disciplined Blows (#14098)",
+  "contract": "Disciplined Blows 680397 reads \"Your healing done triggers a holy pulse around healed targets ... Only occurs once every 0.5 sec.\" (pulse 680398). #14098: it 'can only trigger when casting benediction' and 'cannot trigger via other healing sources', naming Libram of Grace among them. Heals that the Templar code casts from inside its own handlers never reached it: the event aura check refused them for the event flag the handler holds and again as Templar derived spells, and only the Uther's Legacy copy 707302 was exempt (#8927). Two such heals: Argent Blade's self-heal 807414 (a copy of its damage, AscensionTemplarAbilities) and Libram of Grace's Grace 804150. The fix lets every effective heal reach 680397; its proc casts damage, not healing, and its 0.5 s cooldown still applies. A Templar at full health overheals, so Argent Blade alone gives no pulse (control). Wounded, its self-heal pulses. A second Templar at full health with Libram of Grace active heals a wounded grouped ally through Grace, and that heal pulses. Discriminating metric: spell_damage_count of 680398 cast by each Templar, zero before the fix.",
+  "timeout_ms": 120000,
+  "players": [
+    { "id": "blade", "race": 1, "class": 19, "level": 60, "spell_hit_rating": 10000, "melee_hit_rating": 10000, "expertise_rating": 10000, "allow_regeneration": false },
+    { "id": "libram", "race": 1, "class": 19, "level": 60, "spell_hit_rating": 10000, "melee_hit_rating": 10000, "expertise_rating": 10000, "allow_regeneration": false },
+    { "id": "ally", "race": 1, "class": 19, "level": 60, "allow_regeneration": false }
+  ],
+  "creatures": [
+    { "id": "blade_dummy", "owner": "blade", "entry": 36, "level": 60, "health": 50000000, "distance": 3.0, "stationary": true },
+    { "id": "libram_dummy", "owner": "libram", "entry": 36, "level": 60, "health": 50000000, "distance": 3.0, "stationary": true }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let spawn AI and level scaling settle", "ms": 5000 },
+    { "action": "add_item", "actor": "blade", "item": 2495 },
+    { "action": "equip", "actor": "blade", "item": 2495, "slot": 15 },
+    { "action": "add_item", "actor": "libram", "item": 2495 },
+    { "action": "equip", "actor": "libram", "item": 2495, "slot": 15 },
+    { "action": "learn", "actor": "blade", "spell": 807268 },
+    { "action": "learn", "actor": "blade", "spell": 680397 },
+    { "action": "learn", "actor": "libram", "spell": 807268 },
+    { "action": "learn", "actor": "libram", "spell": 801463 },
+    { "action": "learn", "actor": "libram", "spell": 680397 },
+    { "action": "relocate", "actor": "ally", "dx": 3.0 },
+    { "action": "group", "actor": "libram", "target": "ally" },
+    { "action": "set_health", "label": "Wound the ally so Grace heals it effectively", "actor": "ally", "value": 1000 },
+
+    { "action": "set_power", "actor": "blade", "power": 3, "value": 50 },
+    { "action": "reset_cooldown", "actor": "blade", "spell": 807268 },
+    { "action": "cast", "actor": "blade", "spell": 807268, "target": "blade_dummy" },
+    { "action": "wait", "ms": 1100 },
+    { "action": "assert", "label": "CONTROL: Argent Blade hit the dummy", "actor": "blade", "metric": "spell_damage_count", "spell": 807268, "target": "blade_dummy", "equals": 1 },
+    { "action": "assert", "label": "CONTROL: at full health its self-heal is overheal and gives no pulse", "actor": "blade", "metric": "spell_damage_count", "spell": 680398, "equals": 0 },
+
+    { "action": "set_health", "actor": "blade", "value": 1000 },
+    { "action": "set_power", "actor": "blade", "power": 3, "value": 50 },
+    { "action": "reset_cooldown", "actor": "blade", "spell": 807268 },
+    { "action": "cast", "actor": "blade", "spell": 807268, "target": "blade_dummy" },
+    { "action": "assert", "label": "Argent Blade heals the wounded Templar", "actor": "blade", "metric": "spell_effective_heal_total", "spell": 807414, "target": "blade", "min": 1, "within_ms": 3000 },
+    { "action": "assert", "label": "DISCRIMINATING: Argent Blade's self-heal triggers a Disciplined Blows pulse", "actor": "blade", "metric": "spell_damage_count", "spell": 680398, "min": 1, "within_ms": 3000 },
+
+    { "action": "set_power", "actor": "libram", "power": 3, "value": 50 },
+    { "action": "reset_cooldown", "actor": "libram", "spell": 807268 },
+    { "action": "cast", "actor": "libram", "spell": 807268, "target": "libram_dummy" },
+    { "action": "wait", "ms": 1100 },
+    { "action": "assert", "label": "CONTROL: without the Libram the full-health Templar gives no pulse", "actor": "libram", "metric": "spell_damage_count", "spell": 680398, "equals": 0 },
+    { "action": "cast", "actor": "libram", "spell": 801463, "target": "libram" },
+    { "action": "wait", "ms": 1100 },
+    { "action": "assert", "label": "SETUP: Libram of Grace is active", "actor": "libram", "metric": "aura", "spell": 801463, "equals": 1 },
+    { "action": "set_power", "actor": "libram", "power": 3, "value": 50 },
+    { "action": "reset_cooldown", "actor": "libram", "spell": 807268 },
+    { "action": "cast", "actor": "libram", "spell": 807268, "target": "libram_dummy" },
+    { "action": "assert", "label": "Grace heals the wounded ally", "actor": "libram", "metric": "spell_effective_heal_total", "spell": 804150, "target": "ally", "min": 1, "within_ms": 3000 },
+    { "action": "assert", "label": "DISCRIMINATING: Libram of Grace's heal triggers a Disciplined Blows pulse", "actor": "libram", "metric": "spell_damage_count", "spell": 680398, "min": 1, "within_ms": 3000 }
+  ]
+}

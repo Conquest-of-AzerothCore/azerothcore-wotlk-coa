@@ -680,7 +680,9 @@ class npc_ascension_necromancer : public ScriptedAI
             return;
         if (_command == 504316)
         {
-            if (!target->IsImmuneToForcedMovement())
+            if (!target->IsImmuneToForcedMovement() &&
+                !target->m_spellImmune[IMMUNITY_EFFECT].count(SPELL_EFFECT_PULL_TOWARDS) &&
+                !target->IsImmunedToSpellEffect(sSpellMgr->GetSpellInfo(800043), EFFECT_1, me))
                 target->GetMotionMaster()->MoveJump(me->GetPosition(), 24.0f, 8.0f);
             Cast(me, target, 800043);
             return;
@@ -745,7 +747,8 @@ class npc_ascension_necromancer : public ScriptedAI
             Cast(me, target, 801518);
             break;
         case 50076:
-            Cast(me, target, 801516);
+            if (_command == 504319)
+                Cast(me, target, 801516);
             break;
         case 50323:
             Cast(me, target, 822074);

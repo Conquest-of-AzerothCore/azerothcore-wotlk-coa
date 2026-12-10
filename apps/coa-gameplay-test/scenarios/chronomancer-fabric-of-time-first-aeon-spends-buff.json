@@ -1,0 +1,449 @@
+{
+  "schema": 1,
+  "name": "Chronomancer: Fabric of Time's buff is spent by the first Aeon",
+  "contract": [
+    "Fabric of Time (572361 Rank 5, 572378 Timeblender) reads \"Your next Aeon used within $706774d will trigger with",
+    "no cooldown (or cost)\"; its buff 706774 reads \"Your next Aeon incurs no cooldown and is free of cost.\" 706774 is",
+    "two aura 108 modifiers (op 11 cooldown and op 14 cost, BasePoints -101, class mask word1 64 = the Aeons) for",
+    "8000 ms with no ProcCharges in Spell.dbc, so a second Aeon inside the 8 s was free too (lot H2). Live: 35 of 35",
+    "windows with an Aeon end within 0.05 s of it and none holds two Aeons (mentor M-1e-3, H2-2). The class contract",
+    "gives 706774 one charge (class ADR 0009); Player::RemoveSpellMods spends it once for the Aeon whose cost and",
+    "cooldown it modified. Arms: an Aeon without the buff (5000 ms cooldown, 165 mana = 12% of base mana 1376); with",
+    "the buff the first Aeon has no cooldown and costs nothing, the buff is gone, and a second Aeon 1600 ms later",
+    "has its cooldown and cost; the same with Timeblender, whose own second charge stays; an unused buff lasts 8 s."
+  ],
+  "timeout_ms": 90000,
+  "location": {
+    "map": 0,
+    "x": -9617.06,
+    "y": -288.949,
+    "z": 57.3053,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "chrono",
+      "race": 1,
+      "class": 22,
+      "level": 60,
+      "allow_regeneration": false
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 5000,
+      "label": "Let spawn AI and level scaling settle"
+    },
+    {
+      "action": "learn",
+      "actor": "chrono",
+      "spell": 572361
+    },
+    {
+      "action": "learn",
+      "actor": "chrono",
+      "spell": 572378
+    },
+    {
+      "action": "learn",
+      "actor": "chrono",
+      "spell": 806290
+    },
+    {
+      "action": "learn",
+      "actor": "chrono",
+      "spell": 806291
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "chrono",
+      "spell": 806290
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "chrono",
+      "spell": 806291
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1376
+    },
+    {
+      "action": "cast",
+      "actor": "chrono",
+      "spell": 806290,
+      "target": "chrono",
+      "label": "CONTROL: Aeon of Renewal without Fabric of Time"
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the Aeon starts its 5000 ms cooldown",
+      "actor": "chrono",
+      "metric": "cooldown_ms",
+      "spell": 806290,
+      "min": 4000,
+      "max": 5000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the Aeon costs 12% of base mana 1376 (165)",
+      "actor": "chrono",
+      "metric": "power",
+      "power": 0,
+      "min": 1206,
+      "max": 1216
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 706774,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 806290,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 806291,
+      "stacks": 0
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "chrono",
+      "spell": 806290
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "chrono",
+      "spell": 806291
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "chrono",
+      "spell": 572361
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1376
+    },
+    {
+      "action": "cast",
+      "actor": "chrono",
+      "spell": 572361,
+      "target": "chrono",
+      "label": "Fabric of Time Rank 5 on self"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Fabric of Time's buff is up",
+      "actor": "chrono",
+      "metric": "aura",
+      "spell": 706774,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the buff holds one charge (the next Aeon only)",
+      "actor": "chrono",
+      "metric": "aura_charges",
+      "spell": 706774,
+      "equals": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1376
+    },
+    {
+      "action": "cast",
+      "actor": "chrono",
+      "spell": 806290,
+      "target": "chrono",
+      "label": "First Aeon (Renewal) under the buff"
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "First Aeon has no cooldown",
+      "actor": "chrono",
+      "metric": "cooldown_ms",
+      "spell": 806290,
+      "max": 100
+    },
+    {
+      "action": "assert",
+      "label": "First Aeon is free of cost",
+      "actor": "chrono",
+      "metric": "power",
+      "power": 0,
+      "equals": 1376
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the first Aeon spends the buff",
+      "actor": "chrono",
+      "metric": "aura",
+      "spell": 706774,
+      "equals": 0
+    },
+    {
+      "action": "wait",
+      "ms": 1100
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1376
+    },
+    {
+      "action": "cast",
+      "actor": "chrono",
+      "spell": 806291,
+      "target": "chrono",
+      "label": "Second Aeon (Resilience) 1600 ms after the first"
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the second Aeon has its normal cooldown",
+      "actor": "chrono",
+      "metric": "cooldown_ms",
+      "spell": 806291,
+      "min": 4000,
+      "max": 5000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the second Aeon costs mana again",
+      "actor": "chrono",
+      "metric": "power",
+      "power": 0,
+      "min": 1206,
+      "max": 1216
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 706774,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 806290,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 806291,
+      "stacks": 0
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "chrono",
+      "spell": 806290
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "chrono",
+      "spell": 806291
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "chrono",
+      "spell": 572378
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1376
+    },
+    {
+      "action": "cast",
+      "actor": "chrono",
+      "spell": 572378,
+      "target": "chrono",
+      "label": "Timeblender Fabric of Time on self"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "Timeblender keeps its second charge (claim 73)",
+      "actor": "chrono",
+      "metric": "spell_charges",
+      "spell": 572378,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the Timeblender buff holds one charge",
+      "actor": "chrono",
+      "metric": "aura_charges",
+      "spell": 706774,
+      "equals": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1376
+    },
+    {
+      "action": "cast",
+      "actor": "chrono",
+      "spell": 806290,
+      "target": "chrono",
+      "label": "First Aeon under the Timeblender buff"
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "First Aeon has no cooldown (Timeblender)",
+      "actor": "chrono",
+      "metric": "cooldown_ms",
+      "spell": 806290,
+      "max": 100
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the first Aeon spends the Timeblender buff",
+      "actor": "chrono",
+      "metric": "aura",
+      "spell": 706774,
+      "equals": 0
+    },
+    {
+      "action": "wait",
+      "ms": 1100
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1376
+    },
+    {
+      "action": "cast",
+      "actor": "chrono",
+      "spell": 806291,
+      "target": "chrono",
+      "label": "Second Aeon 1600 ms after the first (Timeblender)"
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the second Aeon has its normal cooldown (Timeblender)",
+      "actor": "chrono",
+      "metric": "cooldown_ms",
+      "spell": 806291,
+      "min": 4000,
+      "max": 5000
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 706774,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 806290,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 806291,
+      "stacks": 0
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "chrono",
+      "spell": 806290
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "chrono",
+      "spell": 806291
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "chrono",
+      "spell": 572361
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1376
+    },
+    {
+      "action": "cast",
+      "actor": "chrono",
+      "spell": 572361,
+      "target": "chrono",
+      "label": "Fabric of Time without an Aeon"
+    },
+    {
+      "action": "wait",
+      "ms": 7000
+    },
+    {
+      "action": "assert",
+      "label": "Without an Aeon the buff is still up 7000 ms after the cast",
+      "actor": "chrono",
+      "metric": "aura",
+      "spell": 706774,
+      "equals": 1
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "Without an Aeon the buff expires after its 8000 ms",
+      "actor": "chrono",
+      "metric": "aura",
+      "spell": 706774,
+      "equals": 0
+    }
+  ]
+}

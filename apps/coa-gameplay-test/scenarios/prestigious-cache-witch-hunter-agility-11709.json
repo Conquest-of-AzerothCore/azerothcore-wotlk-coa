@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "A Prestigious Cache gives a Witch Hunter Agility gear, not Intellect or Spirit cloth (#11709)",
-  "contract": "Report #11709: a Witch Hunter received cloth with spell power from a Prestigious Cache. ChrSpecs.dbc lists a specialization's primary stats in priority order (fields 8-10): Witch Hunter spec 11 lists Agility, then Intellect. A Prestigious Cache must prefer gear whose strongest of Strength, Agility, Intellect and Spirit is the first listed attribute, as every other CoA cache does, so after ten opens at the maximum level (a Prestigious Cache opens only at maximum level) of the Heroic Dungeons cache (1287304) no reward may have a stronger attribute than Agility. About 27 percent of the Witch Hunter-wearable preferred rewards were Agility-dominant when every Spirit and Misc row counted as a match, so the old selection fails this check in virtually every run.",
+  "contract": "Report #11709: a Witch Hunter received cloth with spell power from a Prestigious Cache. ChrSpecs.dbc lists a specialization's primary stats in priority order (fields 8-10): Witch Hunter spec 11 lists Agility, then Intellect. A Prestigious Cache must prefer gear whose strongest of Strength, Agility, Intellect and Spirit is the first listed attribute, as every other CoA cache does, so after two opens at the maximum level (a Prestigious Cache opens only at maximum level) of the Heroic Dungeons cache (1287304), each paying four to six pieces (#12497), no reward may have a stronger attribute than Agility. About 27 percent of the Witch Hunter-wearable preferred rewards were Agility-dominant when every Spirit and Misc row counted as a match, so the old selection fails this check in virtually every run.",
   "timeout_ms": 180000,
   "location": {
     "map": 0,
@@ -37,119 +37,7 @@
       "action": "add_item",
       "actor": "hunter",
       "item": 1287304,
-      "count": 10
-    },
-    {
-      "action": "use_item",
-      "actor": "hunter",
-      "item": 1287304,
-      "spell": 93461
-    },
-    {
-      "action": "assert",
-      "actor": "hunter",
-      "metric": "item_count",
-      "item": 1287304,
-      "equals": 9,
-      "within_ms": 3000
-    },
-    {
-      "action": "use_item",
-      "actor": "hunter",
-      "item": 1287304,
-      "spell": 93461
-    },
-    {
-      "action": "assert",
-      "actor": "hunter",
-      "metric": "item_count",
-      "item": 1287304,
-      "equals": 8,
-      "within_ms": 3000
-    },
-    {
-      "action": "use_item",
-      "actor": "hunter",
-      "item": 1287304,
-      "spell": 93461
-    },
-    {
-      "action": "assert",
-      "actor": "hunter",
-      "metric": "item_count",
-      "item": 1287304,
-      "equals": 7,
-      "within_ms": 3000
-    },
-    {
-      "action": "use_item",
-      "actor": "hunter",
-      "item": 1287304,
-      "spell": 93461
-    },
-    {
-      "action": "assert",
-      "actor": "hunter",
-      "metric": "item_count",
-      "item": 1287304,
-      "equals": 6,
-      "within_ms": 3000
-    },
-    {
-      "action": "use_item",
-      "actor": "hunter",
-      "item": 1287304,
-      "spell": 93461
-    },
-    {
-      "action": "assert",
-      "actor": "hunter",
-      "metric": "item_count",
-      "item": 1287304,
-      "equals": 5,
-      "within_ms": 3000
-    },
-    {
-      "action": "use_item",
-      "actor": "hunter",
-      "item": 1287304,
-      "spell": 93461
-    },
-    {
-      "action": "assert",
-      "actor": "hunter",
-      "metric": "item_count",
-      "item": 1287304,
-      "equals": 4,
-      "within_ms": 3000
-    },
-    {
-      "action": "use_item",
-      "actor": "hunter",
-      "item": 1287304,
-      "spell": 93461
-    },
-    {
-      "action": "assert",
-      "actor": "hunter",
-      "metric": "item_count",
-      "item": 1287304,
-      "equals": 3,
-      "within_ms": 3000
-    },
-    {
-      "action": "use_item",
-      "actor": "hunter",
-      "item": 1287304,
-      "spell": 93461
-    },
-    {
-      "action": "assert",
-      "actor": "hunter",
-      "metric": "item_count",
-      "item": 1287304,
-      "equals": 2,
-      "within_ms": 3000
+      "count": 2
     },
     {
       "action": "use_item",
@@ -186,7 +74,8 @@
       "metric": "carried_pool_item_count",
       "cache": 1287304,
       "table": "prestigious",
-      "equals": 10
+      "min": 8,
+      "max": 12
     },
     {
       "action": "assert",

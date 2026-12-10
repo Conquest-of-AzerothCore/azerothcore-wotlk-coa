@@ -25,6 +25,7 @@
 #include "CharacterCache.h"
 #include "CharacterPackets.h"
 #include "Chat.h"
+#include "CoALoginPrefetch.h"
 #include "Common.h"
 #include "Config.h"
 #include "DatabaseEnv.h"
@@ -66,13 +67,23 @@
 #include "WorldSession.h"
 #include "WorldSessionMgr.h"
 
+namespace
+{
+    constexpr std::size_t PLAYER_LOGIN_QUERY_COA_ACCOUNT_REPUTATIONS = MAX_PLAYER_LOGIN_QUERY + 0;
+    constexpr std::size_t PLAYER_LOGIN_QUERY_COA_ACCOUNT_APPEARANCES = MAX_PLAYER_LOGIN_QUERY + 1;
+    constexpr std::size_t PLAYER_LOGIN_QUERY_COA_CHARACTER_APPEARANCES = MAX_PLAYER_LOGIN_QUERY + 2;
+    constexpr std::size_t PLAYER_LOGIN_QUERY_COA_CHARACTER_APPEARANCE_OUTFITS = MAX_PLAYER_LOGIN_QUERY + 3;
+    constexpr std::size_t PLAYER_LOGIN_QUERY_COA_CHARACTER_APPEARANCE_SETTINGS = MAX_PLAYER_LOGIN_QUERY + 4;
+    constexpr std::size_t PLAYER_LOGIN_QUERY_COA_ACCOUNT_VANITY_ITEMS = MAX_PLAYER_LOGIN_QUERY + 5;
+}
+
 LoginQueryHolder::LoginQueryHolder(uint32 accountId, ObjectGuid guid) : m_accountId(accountId), m_guid(guid)
 {
 }
 
 bool LoginQueryHolder::Initialize()
 {
-    SetSize(MAX_PLAYER_LOGIN_QUERY);
+    SetSize(MAX_PLAYER_LOGIN_QUERY + 6);
 
     bool res = true;
     uint64 rawGUID = m_guid.GetRawValue();
@@ -216,6 +227,33 @@ bool LoginQueryHolder::Initialize()
     stmt = CharacterDatabase.GetPreparedStatement(CHAR_SEL_CHAR_ACHIEVEMENT_OFFLINE_UPDATES);
     stmt->SetData(0, rawGUID);
     res &= SetPreparedQuery(PLAYER_LOGIN_QUERY_LOAD_OFFLINE_ACHIEVEMENTS_UPDATES, stmt);
+
+    uint32 const guidCounter = m_guid.GetCounter();
+
+    stmt = CharacterDatabase.GetPreparedStatement(CHAR_SEL_ACCOUNT_REPUTATIONS);
+    stmt->SetData(0, m_accountId);
+    stmt->SetData(1, guidCounter);
+    res &= SetPreparedQuery(PLAYER_LOGIN_QUERY_COA_ACCOUNT_REPUTATIONS, stmt);
+
+    stmt = CharacterDatabase.GetPreparedStatement(CHAR_SEL_ACCOUNT_APPEARANCE_COLLECTION);
+    stmt->SetData(0, m_accountId);
+    res &= SetPreparedQuery(PLAYER_LOGIN_QUERY_COA_ACCOUNT_APPEARANCES, stmt);
+
+    stmt = CharacterDatabase.GetPreparedStatement(CHAR_SEL_CHARACTER_APPEARANCE);
+    stmt->SetData(0, guidCounter);
+    res &= SetPreparedQuery(PLAYER_LOGIN_QUERY_COA_CHARACTER_APPEARANCES, stmt);
+
+    stmt = CharacterDatabase.GetPreparedStatement(CHAR_SEL_CHARACTER_APPEARANCE_OUTFIT);
+    stmt->SetData(0, guidCounter);
+    res &= SetPreparedQuery(PLAYER_LOGIN_QUERY_COA_CHARACTER_APPEARANCE_OUTFITS, stmt);
+
+    stmt = CharacterDatabase.GetPreparedStatement(CHAR_SEL_CHARACTER_APPEARANCE_SETTINGS);
+    stmt->SetData(0, guidCounter);
+    res &= SetPreparedQuery(PLAYER_LOGIN_QUERY_COA_CHARACTER_APPEARANCE_SETTINGS, stmt);
+
+    stmt = CharacterDatabase.GetPreparedStatement(CHAR_SEL_ACCOUNT_VANITY_COLLECTION);
+    stmt->SetData(0, m_accountId);
+    res &= SetPreparedQuery(PLAYER_LOGIN_QUERY_COA_ACCOUNT_VANITY_ITEMS, stmt);
 
     return res;
 }
@@ -835,6 +873,30 @@ void WorldSession::HandlePlayerLoginFromDB(LoginQueryHolder const& holder)
         delete pCurrChar; // delete it manually
         m_playerLoading = false;
         return;
+    }
+
+    struct CoALoginPrefetchGuard
+    {
+        Player* player;
+        ~CoALoginPrefetchGuard()
+        {
+            if (player)
+                player->CustomData.Erase(CoALoginPrefetchKey);
+        }
+    } coaLoginPrefetchGuard{ pCurrChar };
+
+    if (CoALoginPrefetchData* prefetch =
+            pCurrChar->CustomData.GetDefault<CoALoginPrefetchData>(CoALoginPrefetchKey))
+    {
+        prefetch->accountReputations = holder.GetPreparedResult(PLAYER_LOGIN_QUERY_COA_ACCOUNT_REPUTATIONS);
+        prefetch->accountAppearances = holder.GetPreparedResult(PLAYER_LOGIN_QUERY_COA_ACCOUNT_APPEARANCES);
+        prefetch->characterAppearances = holder.GetPreparedResult(PLAYER_LOGIN_QUERY_COA_CHARACTER_APPEARANCES);
+        prefetch->characterAppearanceOutfits =
+            holder.GetPreparedResult(PLAYER_LOGIN_QUERY_COA_CHARACTER_APPEARANCE_OUTFITS);
+        prefetch->characterAppearanceSettings =
+            holder.GetPreparedResult(PLAYER_LOGIN_QUERY_COA_CHARACTER_APPEARANCE_SETTINGS);
+        prefetch->accountVanityItems = holder.GetPreparedResult(PLAYER_LOGIN_QUERY_COA_ACCOUNT_VANITY_ITEMS);
+        prefetch->loaded = true;
     }
 
     pCurrChar->GetMotionMaster()->Initialize();
@@ -2123,26 +2185,7 @@ void WorldSession::HandleCharFactionOrRaceChangeCallback(std::shared_ptr<Charact
         }
 
         // check auctions, current packet is processed single-threaded way, so not a problem
-        bool has_auctions = false;
-
-        for (uint8 i = 0; i < 2; ++i) // check both neutral and faction-specific AH
-        {
-            AuctionHouseObject* auctionHouse = sAuctionMgr->GetAuctionsMap(i == 0 ? 0 : (((1 << (playerData->Race - 1)) & sRaceMgr->GetAllianceRaceMask()) ? 12 : 29));
-
-            for (auto const& [auID, Aentry] : auctionHouse->GetAuctions())
-            {
-                if (Aentry && (Aentry->owner == factionChangeInfo->Guid || Aentry->bidder == factionChangeInfo->Guid))
-                {
-                    has_auctions = true;
-                    break;
-                }
-            }
-
-            if (has_auctions)
-                break;
-        }
-
-        if (has_auctions)
+        if (sAuctionMgr->HasAuctionsBlockingFactionChange(factionChangeInfo->Guid, playerData->Race))
         {
             SendCharFactionChange(CHAR_CREATE_ERROR, factionChangeInfo.get());
             return;

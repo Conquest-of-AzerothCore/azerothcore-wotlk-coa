@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "name": "Destiny Weaver: Scarlet creatures are re-sent at the scaled view when a disguise ends (#15347)",
+  "contract": [
+    "Requires DestinyWeaver.Enable=1 and DestinyWeaver.LevelScaling=1 with map 0 scaled. Lieutenant Sanders Disguise",
+    "(355169) forces a friendly reaction to the Scarlet Crusade (faction 56) for 10 minutes. The Weaver shows a",
+    "friendly creature at its authored level, so a Scarlet Zealot (1537, level 8-9, faction template 67) that comes",
+    "into view during the disguise arrives in an authored create block. #15347 reports Scarlets staying unscaled after",
+    "the disguise. Nothing re-sent the view fields when the forced reaction changed, because the creature's own",
+    "faction never changed. Applying or removing a FORCE_REACTION aura now refreshes the character's creature view, so",
+    "the client is sent the scaled level once the disguise ends. sent_level observes only values updates, so it reads",
+    "zero until such a resend happens; the zealot is summoned during the disguise so that the only level it is sent",
+    "afterwards comes from that refresh."
+  ],
+  "timeout_ms": 90000,
+  "location": {"map": 0, "x": 2684.67, "y": -673.31, "z": 113.91, "o": 0},
+  "players": [
+    {"id": "scout", "race": 1, "class": 1, "level": 53}
+  ],
+  "steps": [
+    {"action": "level_scaling_packet", "actor": "scout", "value": 1},
+    {"action": "set_health", "actor": "scout", "value": 5000000, "maximum": 5000000},
+    {"action": "wait", "label": "Let the login and choice refresh windows close", "ms": 6000},
+    {"action": "set_aura", "label": "Put on Lieutenant Sanders Disguise", "actor": "scout", "spell": 355169,
+     "stacks": 1},
+    {"action": "wait", "label": "Let the disguise's own refresh window close", "ms": 6000},
+    {"action": "summon", "label": "A Scarlet Zealot comes into view during the disguise", "actor": "scout",
+     "entry": 1537, "as": "zealot", "distance": 5},
+    {"action": "assert", "label": "CONTROL: the disguised character sees the zealot at its authored level",
+     "actor": "scout", "metric": "view_level", "target": "zealot", "max": 9, "within_ms": 2000},
+    {"action": "cancel_aura", "label": "Take the disguise off", "actor": "scout", "spell": 355169},
+    {"action": "assert", "label": "the disguise is gone", "actor": "scout", "metric": "aura",
+     "spell": 355169, "equals": 0, "within_ms": 2000},
+    {"action": "assert", "label": "SETUP: without the disguise the zealot is viewed above its authored level",
+     "actor": "scout", "metric": "view_level", "target": "zealot", "min": 40, "within_ms": 2000},
+    {"action": "snapshot", "actor": "scout", "metric": "view_level", "target": "zealot", "save_as": "scaled"},
+    {"action": "assert", "label": "DISCRIMINATING: the client is sent the zealot's scaled level", "actor": "scout",
+     "metric": "sent_level", "target": "zealot", "ratio_to": "scaled", "min": 0.999, "max": 1.001,
+     "within_ms": 8000}
+  ]
+}

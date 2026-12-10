@@ -34,6 +34,7 @@ VINDICATION = 573324
 RETRIBUTION = 707391
 ARGENT_BLADE_MAX_RANK = 807268
 SCOURGEBANE_STRIKE = 801832
+UPPER_HAND = 802295
 CHANCE_TOKEN = '$520007h'
 PROC_LABEL = '92111 proc_rate'
 PROC_KEY = 'conformance-templar-proc-92111-part-1'
@@ -150,6 +151,17 @@ class TrialsTest(unittest.TestCase):
         self.assertLess(high, 0.20)
         self.assertGreater(low, 0.0)
 
+    def test_attempt_trials_count_strikers_of_an_avoided_proc_and_trials_per_attempt_otherwise(self):
+        from proc_avoided import AVOIDED
+        from procs import attempt_trials
+        self.assertEqual(attempt_trials({'aura': 1, 'trigger': {'action': 'cast', 'spell': 2}}), 1)
+        self.assertEqual(
+            attempt_trials({'aura': 1, 'trigger': {'action': 'cast', 'spell': 2}, 'trials_per_attempt': 2}), 2)
+        self.assertEqual(attempt_trials({'aura': 1, 'trigger': {'action': AVOIDED, 'strikers': 3}}), 3)
+        for invalid in (0, True, False, 2.0):
+            with self.subTest(invalid=invalid), self.assertRaises(ValueError):
+                attempt_trials({'aura': 1, 'trigger': {'action': 'cast', 'spell': 2}, 'trials_per_attempt': invalid})
+
 
 def first_step(steps, action):
     return next(index for index, step in enumerate(steps) if step['action'] == action)
@@ -196,6 +208,21 @@ class ProcCompareTest(unittest.TestCase):
         verdict = self.verdict()
         self.assertEqual(verdict.status, 'insufficient_trials')
         self.assertIn('1 of 2 parts', verdict.explanation)
+
+    def test_a_short_manifest_judges_its_kept_parts_against_the_scaled_minimum(self):
+        from compare import compare
+        from short import SHORT_KEY
+        self.workspace.scenario(PROC_KEY, 'proc', [proc_expectation(parts=2)], steps=proc_steps(850, 170))
+        manifest, results = self.workspace.manifest()
+        document = json.loads(manifest.read_text(encoding='utf-8'))
+        document[SHORT_KEY] = {'budget': 850, 'families': {PROC_LABEL: {'check': PROC_CHECK, 'parts': 2, 'kept': 1,
+                                                                        'part_trials': 850, 'keys': [PROC_KEY]}},
+                               'unchanged': {}}
+        manifest.write_text(json.dumps(document), encoding='utf-8')
+        verdict = next(verdict for verdict in compare(manifest, results, tooltips=chance_reader())
+                       if verdict.check == PROC_CHECK)
+        self.assertEqual(verdict.status, 'ok')
+        self.assertIn('1 of 1 parts', verdict.explanation)
 
     def test_several_events_per_proc_count_one_proc(self):
         self.workspace.scenario(PROC_KEY, 'proc', [proc_expectation(events_per_proc=2)],
@@ -281,6 +308,22 @@ class ProcCompareTest(unittest.TestCase):
         self.assertIn('player casts only: 340 procs in 1699 trials', verdict.explanation)
         self.assertIn('every strike: 340 procs in 2039 trials', verdict.explanation)
         self.assertIn(f'minus the completed player casts of {ARGENT_BLADE_MAX_RANK}', verdict.explanation)
+
+    def test_extra_attacks_subtracted_per_event_leave_the_primary_swings(self):
+        primary = [{'name': 'primary swings', 'labels': [LABELS['trials']], 'minus_events': True,
+                    'minus_events_factor': 2}]
+        self.workspace.scenario(PROC_KEY, 'proc', [proc_expectation(readings=primary)], steps=proc_steps(2400, 340))
+        verdict = self.verdict()
+        self.assertEqual(verdict.status, 'ok')
+        self.assertAlmostEqual(verdict.measured, 340 / 1720)
+        self.assertIn('primary swings: 340 procs in 1720 trials', verdict.explanation)
+
+    def test_one_swing_subtracted_per_extra_attack_proc_alerts(self):
+        one = [{'name': 'primary swings', 'labels': [LABELS['trials']], 'minus_events': True}]
+        self.workspace.scenario(PROC_KEY, 'proc', [proc_expectation(readings=one)], steps=proc_steps(2400, 340))
+        verdict = self.verdict()
+        self.assertEqual(verdict.status, 'alert')
+        self.assertAlmostEqual(verdict.measured, 340 / 2060)
 
     def test_readings_that_agree_on_an_alert_stay_an_alert(self):
         self.workspace.scenario(PROC_KEY, 'proc', [proc_expectation(readings=READINGS)],
@@ -541,6 +584,27 @@ class WholeProcsPerTriggerCompareTest(unittest.TestCase):
 
 @unittest.skipUnless(DBC_DIR.is_dir(), f'client DBC set not found at {DBC_DIR}')
 class ProcScenarioTest(unittest.TestCase):
+    def test_an_extra_attacks_reading_takes_its_factor_from_the_proc_spell(self):
+        from profile import load_class_file
+        guardian = load_class_file(18)
+        entry = next(proc for proc in guardian['procs'] if proc['aura'] == UPPER_HAND)
+        self.assertEqual(entry['trial_readings'][0]['minus_events'], 'extra_attacks')
+        _, expectations = proc_scenario(guardian, entry)
+        [rate] = [expectation for expectation in expectations if expectation.check == PROC_CHECK]
+        self.assertEqual(rate.model['readings'], [{'name': 'primary swings', 'labels': ['802295 proc trials'],
+                                                   'minus_events': True, 'minus_events_factor': 2}])
+        plain = {key: value for key, value in entry.items() if key != 'trial_readings'}
+        _, expectations = proc_scenario(guardian, plain)
+        [rate] = [expectation for expectation in expectations if expectation.check == PROC_CHECK]
+        self.assertEqual(rate.model['readings'], [{'name': 'triggering hits only', 'labels': ['802295 proc trials'],
+                                                   'minus_events': False}])
+        with self.assertRaisesRegex(ValueError, 'one event per proc'):
+            proc_scenario(guardian, {**entry, 'events_per_proc': 2})
+        with self.assertRaisesRegex(ValueError, 'not true, false'):
+            proc_scenario(guardian, {**entry, 'trial_readings': [{'name': 'swings', 'minus_events': 'swings'}]})
+        with self.assertRaisesRegex(ValueError, 'SPELL_EFFECT_ADD_EXTRA_ATTACKS'):
+            proc_scenario(guardian, {**entry, 'proc_spell': UPPER_HAND})
+
     def test_min_parts_adds_parts_of_the_same_size(self):
         entry = templar_proc(SCOURGEBANE)
         base = proc_plan(CLASS_FILE, entry)
@@ -1469,9 +1533,11 @@ class SpearsOfGloryScenarioTest(unittest.TestCase):
                          {added: f'{SPEARS_OF_GLORY} proc baseline trials {RADIANT_FLAME_TICK}'})
         self.assertIs(expectation.model['trigger_lands_no_hit'], True)
 
-from test_proc_avoided import (AvoidedProcJudgeTest, AvoidedProcLabelTest, AvoidedProcMissesTest,  # noqa: E402,F401
-                               AvoidedProcPreconditionTest, AvoidedProcScenarioTest, AvoidedProcStackEventsTest)
+from test_proc_avoided import (AvoidedProcBlocksTest, AvoidedProcJudgeTest, AvoidedProcLabelTest,  # noqa: E402,F401
+                               AvoidedProcMissesTest, AvoidedProcPreconditionTest, AvoidedProcScenarioTest,
+                               AvoidedProcStackEventsTest)
 from test_proc_target_state import ProcTargetStateJudgeTests, ProcTargetStateScenarioTests  # noqa: E402,F401
+from test_proc_pet_energize import PetEnergizeJudgeTests, PetEnergizeStepTests  # noqa: E402,F401
 
 
 @unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')
@@ -1527,6 +1593,38 @@ class ChanceModifierTests(unittest.TestCase):
                 judged, low, high, why = rate_judgement(procs, 18665.0, plan.needed, expected)
                 judged, *_ = banded_rate(judged, low, high, expected, why)
                 self.assertEqual(judged, status)
+
+
+@unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')
+class AppliedChanceTokenTests(unittest.TestCase):
+    JAGGED_AURA = 653281
+    JAGGED_ENCHANT = 653279
+
+    def entry(self, **changes) -> dict:
+        from profile import load_class_file
+        entry = next(entry for entry in load_class_file(18)['procs'] if entry['aura'] == self.JAGGED_AURA)
+        return {**entry, **changes}
+
+    def class_file(self, entry: dict) -> dict:
+        from profile import load_class_file
+        class_file = load_class_file(18)
+        return {**class_file, 'procs': [*(other for other in class_file['procs'] if other['aura'] != entry['aura']),
+                                        entry]}
+
+    def test_an_applied_aura_may_show_its_chance_as_its_own_h_token(self):
+        entry = self.entry()
+        self.assertEqual(proc_plan(self.class_file(entry), entry).chance_pct, 30.0)
+        scenario, [expectation, *_] = proc_scenario(self.class_file(entry), entry)
+        self.assertEqual((expectation.model['chance_spell'], expectation.model['chance_kind']),
+                         (self.JAGGED_ENCHANT, 'chance_pct'))
+        steps = run.validate(scenario)['steps']
+        self.assertFalse([step for step in steps if step['action'] == 'learn' and step['spell'] == self.JAGGED_AURA])
+        self.assertEqual([step['spell'] for step in steps if step['action'] == 'set_aura'], [self.JAGGED_AURA])
+
+    def test_an_applied_aura_with_another_token_is_refused(self):
+        entry = self.entry(chance_token='$653281s2')
+        with self.assertRaises(ValueError):
+            proc_plan(self.class_file(entry), entry)
 
 
 @unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')
@@ -2291,11 +2389,69 @@ class TakenHitStackEventsTest(unittest.TestCase):
             with self.subTest(change=change), self.assertRaises(ValueError):
                 proc_plan(load_fixture_class_file(23), self.entry(**change))
 
-    def test_attempt_auras_on_a_taken_hit_trigger_need_stack_events(self):
+    def test_attempt_auras_on_a_taken_hit_trigger_take_any_event_metric(self):
         from procs import attempt_auras
         self.assertEqual([step['spell'] for step in attempt_auras(self.entry())], [self.STACK, self.CONDITION])
+        self.assertEqual([step['spell'] for step in attempt_auras(self.entry(event_metric='spell_cast_count'))],
+                         [self.STACK, self.CONDITION])
         with self.assertRaises(ValueError):
-            attempt_auras(self.entry(event_metric='spell_cast_count'))
+            attempt_auras({**self.entry(), 'trigger': {'action': 'attack', 'spell': 0}})
+
+    @unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')
+    def test_an_attack_trigger_can_count_summon_events(self):
+        entry = {**templar_proc(WARRIOR_OF_DAWN), 'event_metric': 'owned_creature_summon_count', 'event_entry': 999299}
+        scenario, [expectation] = proc_scenario(CLASS_FILE, entry)
+        run.validate(scenario, run.SIMULATED_CLOCK)
+        reads = [step for step in scenario['steps'] if step.get('metric') == 'owned_creature_summon_count']
+        self.assertEqual(len(reads), 1)
+        self.assertEqual(reads[0]['entry'], 999299)
+        self.assertEqual(expectation.model['event_metric'], 'owned_creature_summon_count')
+
+
+class TakenHitCastEventsTest(unittest.TestCase):
+    BLOODRIDER = 92122
+    STRIKER_SPELL = 41394
+    PATH = 804787
+    LOSS = 805746
+    FIXTURES = [{'spell': PATH, 'stacks': 1, 'source': 'one stack to lose'},
+                {'spell': LOSS, 'stacks': 0, 'source': 'no loss carried from the previous strike'}]
+
+    def entry(self, **changes) -> dict:
+        from profile import load_fixture_class_file
+        entry = next(entry for entry in load_fixture_class_file(23)['procs'] if entry['aura'] == self.BLOODRIDER)
+        entry = {**entry, 'trigger': {'action': 'taken_hit', 'spell': self.STRIKER_SPELL, 'striker_entry': 36},
+                 'baseline': True, 'event_metric': 'spell_cast_count', 'proc_spell': self.LOSS,
+                 'attempt_auras': self.FIXTURES, **changes}
+        return {key: value for key, value in entry.items() if value is not None}
+
+    @unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')
+    def test_the_fixtures_precede_every_strike_in_both_arms_and_the_cast_count_is_the_event(self):
+        from profile import load_fixture_class_file
+        scenario, [expectation] = proc_scenario(load_fixture_class_file(23), self.entry())
+        steps = run.validate(scenario)['steps']
+        strikes = [index for index, step in enumerate(steps)
+                   if step['action'] == 'cast' and step['actor'] == 'striker']
+        learn = next(index for index, step in enumerate(steps)
+                     if step['action'] == 'learn' and step.get('spell') == self.BLOODRIDER)
+        self.assertTrue([strike for strike in strikes if strike < learn])
+        self.assertTrue([strike for strike in strikes if strike > learn])
+        for strike in strikes:
+            self.assertEqual([(steps[strike - offset]['spell'], steps[strike - offset]['stacks'])
+                              for offset in (2, 1)], [(self.PATH, 1), (self.LOSS, 0)])
+        events = [step for step in steps if step.get('metric') == 'spell_cast_count' and step.get('spell') == self.LOSS]
+        self.assertEqual(len(events), 2)
+        self.assertFalse([step for step in steps if step.get('metric') == 'aura_stacks'])
+        self.assertEqual(expectation.model['event_metric'], 'spell_cast_count')
+
+    @unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')
+    def test_without_attempt_auras_the_taken_hit_scenario_sets_no_aura_before_a_strike(self):
+        from profile import load_fixture_class_file
+        scenario, _ = proc_scenario(load_fixture_class_file(23), self.entry(attempt_auras=None))
+        steps = scenario['steps']
+        strikes = [index for index, step in enumerate(steps)
+                   if step['action'] == 'cast' and step['actor'] == 'striker']
+        self.assertTrue(strikes)
+        self.assertFalse([strike for strike in strikes if steps[strike - 1]['action'] == 'set_aura'])
 
 
 class TakenHitStackCompareTest(unittest.TestCase):
@@ -2423,5 +2579,105 @@ class ActiveSelfBuffAttackProcTests(unittest.TestCase):
                 proc_scenario(PRIMALIST_FIXTURE, {**self.entry(), **bad})
 
 
+def load_tests(loader, tests, pattern):
+    from importlib import import_module
+    for name in ('test_striker_spell_trials', 'test_taken_hit_block', 'test_per_stack_chance',
+                 'test_taken_hit_volley', 'test_proc_restore_charges', 'test_proc_critical_exclude_spells',
+                 'test_proc_suppressed_rolls', 'test_chance_modifier_points', 'test_chance_modifier_cap',
+                 'test_chance_modifier_dummy_points'):
+        tests.addTests(loader.loadTestsFromModule(import_module(name)))
+    return tests
+
+
+@unittest.skipUnless(DBC_DIR.is_dir(), f'client DBC set not found at {DBC_DIR}')
+class EventMinionTest(unittest.TestCase):
+    RAISED = {'spell': TEMPLE_GUARDIAN, 'entry': 50999, 'source': 'pet raised once'}
+
+    def entry(self, **changes):
+        return {**effective_heal_entry(event_metric='spell_go_count', event_actor='minion', baseline=True,
+                                       event_minion=dict(self.RAISED)), **changes}
+
+    def test_the_minion_is_raised_before_the_baseline_and_its_casts_are_the_events(self):
+        entry = self.entry()
+        scenario, [expectation] = proc_scenario(CLASS_FILE, entry, 0)
+        run.validate(scenario)
+        steps = scenario['steps']
+        raised = next(index for index, step in enumerate(steps) if step.get('metric') == 'owned_creature_count')
+        self.assertEqual((steps[raised]['entry'], steps[raised]['equals']), (50999, 1))
+        first_ally_cast = next(index for index, step in enumerate(steps)
+                               if step['action'] == 'cast' and step.get('target') == 'ally')
+        learn = next(index for index, step in enumerate(steps)
+                     if step['action'] == 'learn' and step['spell'] == TRANSCENDENT_GUARDIAN)
+        self.assertLess(raised, first_ally_cast)
+        self.assertLess(raised, learn)
+        events = [step for step in steps if step.get('label') in (GUARDIAN_LABELS['events'],
+                                                                  '804571 proc baseline events')]
+        self.assertEqual(len(events), 2)
+        self.assertEqual({(step['metric'], step['spell'], step['entry']) for step in events},
+                         {('spell_go_count', SCOURGEBANE_STRIKE, 50999)})
+        self.assertIn(f'casts of {SCOURGEBANE_STRIKE} by the owned creature 50999, raised once by {TEMPLE_GUARDIAN}',
+                      expectation.rule)
+
+    def test_without_event_minion_a_cast_trigger_reads_no_minion_events(self):
+        entry = {key: value for key, value in self.entry().items() if key != 'event_minion'}
+        with self.assertRaises(ValueError):
+            proc_scenario(CLASS_FILE, entry, 0)
+
+    def test_event_minion_is_refused_off_its_shape_or_its_trigger(self):
+        for entry in (self.entry(event_actor=None), self.entry(event_minion={'spell': TEMPLE_GUARDIAN, 'entry': 1}),
+                      self.entry(event_minion={**self.RAISED, 'entry': 0}),
+                      self.entry(event_minion={**self.RAISED, 'learn': ['x']})):
+            with self.subTest(entry=entry['event_minion']), self.assertRaises(ValueError):
+                proc_plan(CLASS_FILE, {key: value for key, value in entry.items() if value is not None})
+
+
 if __name__ == '__main__':
     unittest.main()
+
+
+@unittest.skipUnless(DBC_DIR.is_dir(), f'client DBC set not found at {DBC_DIR}')
+class ChargeSpendTest(unittest.TestCase):
+    def entry(self, **changes):
+        return {**effective_heal_entry(event_metric='spell_charges', proc_spell=SCOURGEBANE_STRIKE,
+                                       charge_spend={'spell': SCOURGEBANE_STRIKE}), **changes}
+
+    def test_each_attempt_spends_one_charge_of_the_other_pool_before_the_trigger_and_reads_that_pool(self):
+        entry = self.entry()
+        plan = proc_plan(CLASS_FILE, entry)
+        scenario, [expectation] = proc_scenario(CLASS_FILE, entry, 0)
+        run.validate(scenario)
+        steps = scenario['steps']
+        self.assertTrue(any(step['action'] == 'learn' and step['spell'] == SCOURGEBANE_STRIKE for step in steps))
+        triggers = [index for index, step in enumerate(steps)
+                    if step['action'] == 'cast' and step['spell'] == TEMPLE_GUARDIAN]
+        self.assertEqual(len(triggers), plan.per_part)
+        for index in triggers:
+            self.assertEqual(steps[index]['target'], 'ally')
+            before = steps[index - 6:index]
+            restore = next(step for step in before if step['action'] == 'restore_charges')
+            spend = next(step for step in before if step['action'] == 'cast')
+            self.assertEqual((restore['spell'], spend['spell']), (SCOURGEBANE_STRIKE, SCOURGEBANE_STRIKE))
+            self.assertNotIn('target', spend)
+            self.assertEqual(steps[index + 2]['metric'], 'spell_charges')
+            self.assertEqual(steps[index + 2]['spell'], SCOURGEBANE_STRIKE)
+        spends = next(step for step in steps if step.get('label') == '804571 proc charge spends')
+        self.assertEqual((spends['metric'], spends['spell']), ('spell_cast_count', SCOURGEBANE_STRIKE))
+        self.assertEqual(expectation.model['charge_spends'], '804571 proc charge spends')
+
+    def test_the_spends_replace_the_trigger_casts_in_the_refund(self):
+        from types import SimpleNamespace
+        from compare import refund_offset
+        model = {'charge_pool': 'pool', 'charge_spends': 'spends', 'measurements': {'attempts': 'casts'},
+                 'part_attempts': 10}
+        values = SimpleNamespace(values={'pool': 3.0, 'spends': 9.0, 'casts': 10.0})
+        self.assertEqual(refund_offset(model, values), -21.0)
+        self.assertEqual(refund_offset({key: value for key, value in model.items() if key != 'charge_spends'},
+                                       values), -20.0)
+
+    def test_a_charge_spend_is_another_spell_named_as_the_proc_spell_of_a_charges_event(self):
+        for changes in ({'charge_spend': {'spell': TEMPLE_GUARDIAN}, 'proc_spell': TEMPLE_GUARDIAN},
+                        {'proc_spell': TEMPLE_GUARDIAN}, {'charge_spend': SCOURGEBANE_STRIKE},
+                        {'charge_spend': {'spell': SCOURGEBANE_STRIKE, 'target': 'ally'}},
+                        {'event_metric': 'spell_cast_count'}):
+            with self.subTest(changes=changes), self.assertRaises(ValueError):
+                proc_scenario(CLASS_FILE, self.entry(**changes), 0)

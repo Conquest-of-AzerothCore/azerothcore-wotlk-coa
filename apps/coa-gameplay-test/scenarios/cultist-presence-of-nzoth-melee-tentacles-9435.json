@@ -1,0 +1,147 @@
+{
+  "schema": 1,
+  "name": "Cultist: Presence of N'Zoth back tentacles melee instead of silencing (#9435, #14527, #12525, #14513)",
+  "contract": [
+    "Presence of N'Zoth 803037 (Spell.dbc) reads 'summon Tentacles on your back that attack a nearby enemy for",
+    "$500707d'; its ToolTip says they 'deal damage to enemies in melee range'. Eldritch Tentacle 500707 says its",
+    "Tentacle 'will attack nearby enemies'. Neither names a silence: Thoughtseize 806596 ('Silence the target.')",
+    "belongs to Tentacle of N'Zoth 572103 and its creature 501464 only. The PR author's review on 2026-12-01 of",
+    "original Ascension footage shows two tentacles on the back, each auto attacking: four swings of two hits per",
+    "8 sec proc. So one proc summons two Eldritch Tentacles 500464 that melee every 2000 ms (BaseAttackTime 2000,",
+    "8 sec lifetime: four swings each, eight in all, one tentacle would make four) and never apply Thoughtseize.",
+    "Their melee damage is the creature damage of the owner's level, the AscensionLevelDamageSummons path:",
+    "creature_classlevelstats level 80 class 1 gives damage_base 47.2377 and attackpower 642, so",
+    "Guardian::UpdateDamagePhysical sets the minimum to 47.2377 + 642 / 14 x 2.0 = 138.95. A spell_mod_mutant",
+    "raises 803037's roll by 1000% so the single Void Zone 92559 hit (1000 Shadow, instant) procs it for certain;",
+    "the tentacles' own melee is not the player's damage and cannot proc it again. A proc while both tentacles",
+    "live refreshes their lifetime and adds none (PR author's ruling 2026-12-01): a second hit about 3 sec in keeps",
+    "two tentacles until about 11 sec, each swinging at 0.1, 2.1 ... 10.1 sec, 12 swings in all; stacking would",
+    "add two more (20 swings) and no refresh would end them at 8 sec (8 swings). Coverage limit: the attached",
+    "back visual and the client's damage text colour are client rendering this harness cannot observe. The",
+    "tentacles follow the cultist's target while it is a valid enemy in combat (PR author's ruling 2026-12-01):",
+    "the second proc lands on a second golem while the first stays selected, and they stay on the first; after",
+    "the cultist selects the second golem (4 yd) they turn to it at their next 2 sec pulse. When the selected",
+    "enemy is out of their melee reach (a far golem at 15 yd, brought into combat after Presence is removed so",
+    "it cannot proc), they attack the closest eligible enemy within their melee reach instead: the first golem",
+    "at 3 yd."
+  ],
+  "timeout_ms": 90000,
+  "players": [
+    { "id": "cultist", "race": 1, "class": 25, "level": 80 }
+  ],
+  "creatures": [
+    {
+      "id": "golem", "owner": "cultist", "entry": 36, "level": 80, "health": 5000000, "distance": 3,
+      "stationary": true
+    },
+    {
+      "id": "second_golem", "owner": "cultist", "entry": 36, "level": 80, "health": 5000000, "dx": 0, "dy": 4,
+      "stationary": true
+    },
+    {
+      "id": "far_golem", "owner": "cultist", "entry": 36, "level": 80, "health": 5000000, "dx": -15, "dy": 0,
+      "stationary": true
+    }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let spawn AI and level scaling settle", "ms": 5000 },
+    { "action": "learn", "actor": "cultist", "spell": 803037 },
+    { "action": "learn", "actor": "cultist", "spell": 92559 },
+    {
+      "action": "spell_mod_mutant", "label": "Force Presence of N'Zoth's proc roll", "actor": "cultist",
+      "spell": 803037, "op": 18, "percent": 1000
+    },
+    {
+      "action": "assert", "label": "SETUP: no Eldritch Tentacle exists yet",
+      "actor": "cultist", "metric": "owned_creature_count", "entry": 500464, "equals": 0
+    },
+    { "action": "cast", "label": "Assume Presence of N'Zoth", "actor": "cultist", "spell": 803037 },
+    {
+      "action": "assert", "label": "SETUP: Presence of N'Zoth is active",
+      "actor": "cultist", "metric": "aura", "spell": 803037, "equals": 1, "within_ms": 2000
+    },
+    { "action": "wait", "label": "Let Presence's global cooldown expire", "ms": 1700 },
+    { "action": "select", "label": "The cultist targets the first golem", "actor": "cultist", "target": "golem" },
+    { "action": "cast", "label": "One Void Zone hit procs Presence once", "actor": "cultist", "spell": 92559,
+      "target": "golem" },
+    {
+      "action": "assert", "label": "One proc summons two back tentacles",
+      "actor": "cultist", "metric": "owned_creature_count", "entry": 500464, "equals": 2, "within_ms": 2000
+    },
+    {
+      "action": "assert", "label": "Each tentacle's minimum weapon damage is the level 80 creature damage 138.95",
+      "actor": "cultist", "metric": "owned_creature_weapon_damage_min", "entry": 500464, "min": 138.5,
+      "max": 139.5
+    },
+    {
+      "action": "assert", "label": "The tentacles attack the enemy the cultist hit",
+      "actor": "cultist", "metric": "owned_creature_victim", "entry": 500464, "target": "golem", "equals": 1,
+      "within_ms": 1000
+    },
+    { "action": "wait", "label": "Pass the tentacles' first pulse and first swing", "ms": 1500 },
+    {
+      "action": "assert", "label": "DISCRIMINATING: the living tentacles leave the enemy without Thoughtseize",
+      "actor": "golem", "metric": "aura", "spell": 806596, "equals": 0
+    },
+    { "action": "wait", "label": "Reach about 3 sec into the first proc", "ms": 1300 },
+    { "action": "cast", "label": "A second Void Zone hit on the second golem procs Presence again",
+      "actor": "cultist", "spell": 92559, "target": "second_golem" },
+    { "action": "wait", "label": "Let the second proc resolve", "ms": 1000 },
+    {
+      "action": "assert", "label": "DISCRIMINATING: the second proc keeps two tentacles instead of adding two more",
+      "actor": "cultist", "metric": "owned_creature_count", "entry": 500464, "equals": 2
+    },
+    { "action": "wait", "label": "Pass the tentacles' next 2 sec pulse", "ms": 1500 },
+    {
+      "action": "assert", "label": "DISCRIMINATING: the tentacles stay on the cultist's target, not the proc's enemy",
+      "actor": "cultist", "metric": "owned_creature_victim", "entry": 500464, "target": "golem", "equals": 1
+    },
+    { "action": "select", "label": "The cultist switches target to the second golem", "actor": "cultist",
+      "target": "second_golem" },
+    {
+      "action": "assert", "label": "DISCRIMINATING: the tentacles follow the cultist's new target",
+      "actor": "cultist", "metric": "owned_creature_victim", "entry": 500464, "target": "second_golem",
+      "equals": 1, "within_ms": 2500
+    },
+    {
+      "action": "set_aura", "label": "Remove Presence so the next hit cannot proc", "actor": "cultist",
+      "spell": 803037, "stacks": 0
+    },
+    { "action": "cast", "label": "Bring the far golem into combat without a proc", "actor": "cultist",
+      "spell": 92559, "target": "far_golem" },
+    { "action": "select", "label": "The cultist targets the far golem, 15 yd away", "actor": "cultist",
+      "target": "far_golem" },
+    {
+      "action": "assert", "label": "DISCRIMINATING: with the target out of reach they attack the closest golem",
+      "actor": "cultist", "metric": "owned_creature_victim", "entry": 500464, "target": "golem", "equals": 1,
+      "within_ms": 2500
+    },
+    { "action": "wait", "label": "Pass the first proc's 8 sec end", "ms": 1300 },
+    {
+      "action": "assert", "label": "DISCRIMINATING: the second proc refreshed the tentacles' 8 sec lifetime",
+      "actor": "cultist", "metric": "owned_creature_count", "entry": 500464, "equals": 2
+    },
+    { "action": "wait", "label": "Outlast 8 sec after the second proc", "ms": 2500 },
+    {
+      "action": "assert", "label": "The tentacles expire 8 sec after the last proc",
+      "actor": "cultist", "metric": "owned_creature_count", "entry": 500464, "equals": 0
+    },
+    {
+      "action": "assert", "label": "DISCRIMINATING: one swing per tentacle every 2 sec across both procs, 12 in all",
+      "actor": "cultist", "metric": "owned_creature_attack_count", "entry": 500464, "min": 11, "max": 13
+    },
+    {
+      "action": "assert", "label": "Their swings land melee damage",
+      "actor": "cultist", "metric": "owned_creature_damage_count", "entry": 500464, "min": 1
+    },
+    {
+      "action": "assert", "label": "DISCRIMINATING: the back tentacles never silence with Thoughtseize",
+      "actor": "cultist", "metric": "spell_damage_count", "spell": 806596, "target": "golem", "equals": 0
+    },
+    {
+      "action": "assert", "label": "DISCRIMINATING: no tentacle cast Thoughtseize either",
+      "actor": "cultist", "metric": "spell_damage_count", "spell": 806596, "caster_entry": 500464,
+      "target": "golem", "equals": 0
+    }
+  ]
+}

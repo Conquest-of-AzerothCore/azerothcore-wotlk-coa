@@ -69,12 +69,6 @@ class aura_ascension_tinker_lifecycle : public AuraScript
                         aura->Remove();
                 }
         }
-        for (uint32 module : TinkerModules)
-            if (id == module)
-            {
-                auto& state = State(player);
-                state.moduleTargets.insert(target->GetGUID());
-            }
         if (id == 808008)
             for (uint8 slot : {uint8(0),uint8(1)})
                 if (AuraEffect* amount = GetAura()->GetEffect(slot))
@@ -122,18 +116,28 @@ class aura_ascension_tinker_lifecycle : public AuraScript
     void Tick(AuraEffect const* effect)
     {
         Player* player = Owner(GetCaster());
+        if (GetId() == 806778 && effect->GetEffIndex() == EFFECT_0)
+        {
+            PreventDefaultAction();
+            if (player)
+                Cast(GetTarget(),GetTarget(),806782);
+            return;
+        }
         if (!player)
             return;
         if (Named(GetSpellInfo(),801709) && effect->GetEffIndex() == EFFECT_0)
         {
             PreventDefaultAction();
-            auto targets = Nearby(GetTarget(),Radius(573054));
-            targets.remove_if([player](Unit* enemy) { return !player->IsValidAttackTarget(enemy); });
+            Unit* ally = GetTarget();
+            auto targets = Nearby(ally,Radius(573054));
+            targets.remove_if([ally](Unit* enemy) { return !ally->IsValidAttackTarget(enemy); });
             if (SpellInfo const* helper = sSpellMgr->GetSpellInfo(573054); helper && helper->MaxAffectedTargets &&
                 targets.size() > helper->MaxAffectedTargets)
                 targets.resize(helper->MaxAffectedTargets);
+            ScopedNanobotSource scope(player);
             for (Unit* enemy : targets)
-                player->CastCustomSpell(573054,SPELLVALUE_BASE_POINT0,effect->GetAmount(),enemy,true);
+                ally->CastCustomSpell(573054,SPELLVALUE_BASE_POINT0,effect->GetAmount(),enemy,
+                    TRIGGERED_FULL_MASK,nullptr,effect,ally->GetGUID());
         }
         if ((Named(GetSpellInfo(),500232) || GetId() == 504667 || GetId() == 500612) &&
             effect->GetEffIndex() == EFFECT_1)

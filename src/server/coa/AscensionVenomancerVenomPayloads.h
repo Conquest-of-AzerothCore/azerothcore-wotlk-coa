@@ -7,7 +7,7 @@ class Unit;
 
 namespace AscensionVenomancer
 {
-void ScaleRejuvenatingVenomBaseValue(Unit const* caster, SpellInfo const* info, float& value);
+void ScaleVenomPeriodicBaseValue(Unit const* caster, SpellInfo const* info, float& value);
 }
 
 void AddAscensionVenomancerVenomPayloadScripts();

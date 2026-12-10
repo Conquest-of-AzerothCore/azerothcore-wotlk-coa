@@ -53,6 +53,7 @@
 #include "SpellInfo.h"
 #include "SpellScript.h"
 #include "SpellScriptLoader.h"
+#include "UnitScript.h"
 #include "../../../src/server/scripts/EasternKingdoms/ZulGurub/zulgurub.h"
 #include "zg_coa_common.h"
 
@@ -147,6 +148,7 @@ namespace
             _summonCountB = 0;
             _marking = false;
             _drained = false;
+            _chaseAfterRavage = false;
             _avatar.Restore(me);
             me->SetReactState(REACT_AGGRESSIVE);
             me->RemoveAurasDueToSpell(SPELL_VANISH);
@@ -252,6 +254,11 @@ namespace
             events.ScheduleEvent(EVENT_STEP_TO_RAVAGE, FIRST_PANTHER_STEP, 0, PHASE_TWO);
         }
 
+        bool CanBeSeen(Player const* /*seer*/) override
+        {
+            return !me->HasAura(SPELL_VANISH);
+        }
+
         void Vanish()
         {
             me->AttackStop();
@@ -317,6 +324,36 @@ namespace
             }
         }
 
+        bool Ravaging() const
+        {
+            Spell const* channel = me->GetCurrentSpell(CURRENT_CHANNELED_SPELL);
+            return channel && channel->GetSpellInfo()->Id == SPELL_RAVAGE;
+        }
+
+        void OnSpellStart(SpellInfo const* spell) override
+        {
+            if (spell->Id != SPELL_RAVAGE)
+                return;
+
+            me->GetMotionMaster()->Clear(false);
+            me->GetMotionMaster()->MoveIdle();
+            me->StopMoving();
+            _chaseAfterRavage = true;
+        }
+
+        // Ravage allows movement while channelling; a taunt must not pull her off her Ravage target until it ends.
+        void AttackStart(Unit* who) override
+        {
+            if (!Ravaging())
+            {
+                BossAI::AttackStart(who);
+                return;
+            }
+
+            if (who)
+                me->Attack(who, true);
+        }
+
         void SpellHitTarget(Unit* target, SpellInfo const* spell) override
         {
             if (target && spell->Id == SPELL_RAVAGE_HIT)
@@ -352,6 +389,12 @@ namespace
 
             if (_avatar.Consumed(me))
                 BecomePanther();
+
+            if (_chaseAfterRavage && !Ravaging())
+            {
+                _chaseAfterRavage = false;
+                me->GetMotionMaster()->MoveChase(me->GetVictim());
+            }
 
             events.Update(diff);
 
@@ -454,6 +497,7 @@ namespace
         uint8 _summonCountB = 0;
         bool _marking = false;
         bool _drained = false;
+        bool _chaseAfterRavage = false;
         LoaAvatar _avatar{ NPC_AVATAR_OF_BETHEKK, SPELL_DRAIN_POWER };
         ObjectGuid _sideA[5];
         ObjectGuid _sideB[5];
@@ -493,6 +537,19 @@ namespace
         }
     };
 
+    class ArlokkVanishedOutOfReach final : public UnitScript
+    {
+    public:
+        ArlokkVanishedOutOfReach()
+            : UnitScript("ArlokkVanishedOutOfReach", true, { UNITHOOK_CAN_UNIT_ATTACK }) { }
+
+        bool CanUnitAttack(Unit const* attacker, Unit const* target, SpellInfo const* /*spell*/) override
+        {
+            return !target->IsCreature() || !target->HasAura(SPELL_VANISH)
+                || !attacker->GetCharmerOrOwnerPlayerOrPlayerItself();
+        }
+    };
+
     class ArlokkVanishSurvivesSpellHits final : public GlobalScript
     {
     public:
@@ -513,4 +570,5 @@ void AddCoaArlokkScripts()
     RegisterSpellScript(spell_arlokk_coa_razor_claws);
     new ArlokkRazorClawsBleedsEndOnDeath();
     new ArlokkVanishSurvivesSpellHits();
+    new ArlokkVanishedOutOfReach();
 }

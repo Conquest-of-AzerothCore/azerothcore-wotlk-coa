@@ -18,12 +18,23 @@ constexpr std::array<Chapter, 4> Chapters = {{{525327, 525601}, {525363, 525516}
 constexpr uint32 TRANSCRIBING = 525609;
 constexpr uint32 SELECTED_CHAPTER = 524952;
 constexpr uint32 CHAPTER_FIRED = 525616;
+constexpr uint32 WATER_TATTOO_ENERGIZE = 504679;
+
+bool IsWaterTattoo(uint32 id)
+{
+    return id == 801107 || (id >= 803783 && id <= 803785) || (id >= 807834 && id <= 807839);
+}
+
+bool IsPrimordialBlast(uint32 id)
+{
+    return id == 800732 || (id >= 502823 && id <= 502827);
+}
 
 uint32 TattooChapter(uint32 id)
 {
     if (id == 801106 || (id >= 803749 && id <= 803753))
         return 525327;
-    if (id == 801107 || (id >= 803783 && id <= 803785) || (id >= 807834 && id <= 807839))
+    if (IsWaterTattoo(id))
         return 525363;
     if (id == 801094 || (id >= 803754 && id <= 803758) || id == 802630)
         return 525387;
@@ -142,6 +153,32 @@ public:
         }
     }
 };
+
+class runemaster_water_tattoo_primordial_blast : public AllSpellScript
+{
+public:
+    runemaster_water_tattoo_primordial_blast() : AllSpellScript("runemaster_water_tattoo_primordial_blast",
+        {ALLSPELLHOOK_ON_HIT_RESULT}) { }
+
+    static bool HoldsWaterTattoo(Player* player)
+    {
+        for (auto const& [id, application] : player->GetAppliedAuras())
+            if (IsWaterTattoo(id))
+                return true;
+        return false;
+    }
+
+    void OnSpellHitResult(Spell* spell, Unit* target, uint8 miss, uint32, uint32, bool) override
+    {
+        Player* player = spell->GetCaster()->ToPlayer();
+        if (!player || player->getClass() != CLASS_SPIRIT_MAGE || !IsPrimordialBlast(spell->GetSpellInfo()->Id) ||
+            miss != SPELL_MISS_NONE || !target || target == player || spell->GetScriptValue(WATER_TATTOO_ENERGIZE) ||
+            !HoldsWaterTattoo(player))
+            return;
+        spell->SetScriptValue(WATER_TATTOO_ENERGIZE, 1);
+        player->CastSpell(player, WATER_TATTOO_ENERGIZE, true);
+    }
+};
 }
 
 void ApplyAscensionManuscriptionContracts(SpellInfo* info)
@@ -167,4 +204,5 @@ void ApplyAscensionManuscriptionContracts(SpellInfo* info)
 void AddSC_AscensionRunemasterManuscription()
 {
     new runemaster_manuscription_casts();
+    new runemaster_water_tattoo_primordial_blast();
 }

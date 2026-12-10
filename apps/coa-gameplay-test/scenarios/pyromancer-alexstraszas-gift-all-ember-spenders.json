@@ -1,0 +1,940 @@
+{
+  "schema": 1,
+  "name": "Pyromancer Alexstrasza's Gift and Fire and Brimstone reach every Ember spender (lane F10)",
+  "contract": "Lane F10 (owner answer Q-py-5 B, mentor M-2b-4, claim 19): Alexstrasza's Gift 300956 (\"Increases the damage and healing of your Ember spenders by $s1%\", 15) and Fire and Brimstone 707480 (2% per stack, 5 stacks) apply to every Ember spender. The class contract gives both talents the spender mask that Fired Up! 704823 already receives (Explode, Blaze, Ember Touch, Ignis Ultimatus, Echo of Nozdormu, Flames of Neltharion, Roaring Pyre, Pyroclasm) and copies their damage modifier as a periodic one (SPELLMOD_DOT), because the engine applies SPELLMOD_DAMAGE to direct damage and healing only. Level 60 Pyromancers, level 60 dummies 36, spell penetration 823764, crits off (Cruelty 705109 effect 0 at -100), Heat 807389 0, Ember 807533 3, Flamecasting 804301 0, 0 spell power. (a) query: the native outgoing calculation from base 1000 (class aura 887012 x0.8: 800 for Explode) gains 15% under 300956 for Explode, the Blaze tick (periodic path), Flames of Neltharion and the Ember Touch heal, and 0% for Lava Shard (an Ember generator); under 707480 at 5 stacks Explode, the Blaze tick and Flames of Neltharion gain 10% and Lava Shard 0%. (b) real hits, one player per arm: Explode rank 570750 (838 + 1..43) x 0.8 = 671..705 plain, x1.15 = 772..810 with 300956, x1.10 = 738..775 with 707480 x5; Blaze 572160 ticks 346 x 0.8 = 277 plain, x1.15 = 318 with 300956, x1.10 = 304 with 707480 x5 (bounds allow integer rounding). Before the change: Explode and the Blaze tick +0.00% under 300956 (lot D2b), the Blaze tick +0% under 707480.",
+  "timeout_ms": 60000,
+  "players": [
+    {
+      "id": "query",
+      "race": 1,
+      "class": 24,
+      "level": 60,
+      "spell_hit_rating": 10000
+    },
+    {
+      "id": "plain",
+      "race": 1,
+      "class": 24,
+      "level": 60,
+      "spell_hit_rating": 10000
+    },
+    {
+      "id": "gift",
+      "race": 1,
+      "class": 24,
+      "level": 60,
+      "spell_hit_rating": 10000
+    },
+    {
+      "id": "brimstone",
+      "race": 1,
+      "class": 24,
+      "level": 60,
+      "spell_hit_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "query_dummy",
+      "owner": "query",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "distance": 3,
+      "stationary": true,
+      "min_level_armor": true
+    },
+    {
+      "id": "plain_dummy",
+      "owner": "plain",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "distance": 3,
+      "stationary": true,
+      "min_level_armor": true
+    },
+    {
+      "id": "gift_dummy",
+      "owner": "gift",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "distance": 3,
+      "stationary": true,
+      "min_level_armor": true
+    },
+    {
+      "id": "brimstone_dummy",
+      "owner": "brimstone",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "distance": 3,
+      "stationary": true,
+      "min_level_armor": true
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let spawn AI and level scaling settle",
+      "ms": 5000
+    },
+    {
+      "action": "set_aura",
+      "actor": "query",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "query",
+      "spell": 807533,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "query",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "query: spell penetration 823764 removes the dummy's resistance",
+      "actor": "query",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "label": "query: Cruelty 705109 at -100 removes critical hits",
+      "actor": "query",
+      "spell": 705109,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "query",
+      "spell": 705109,
+      "stacks": 1,
+      "effect": 0,
+      "amount": -100
+    },
+    {
+      "action": "set_aura",
+      "actor": "query",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "query",
+      "spell": 807533,
+      "stacks": 3
+    },
+    {
+      "action": "set_aura",
+      "actor": "query",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "snapshot",
+      "label": "query: explode from base 1000 without talents",
+      "save_as": "explode",
+      "actor": "query",
+      "metric": "spell_damage_done",
+      "spell": 570750,
+      "target": "query_dummy"
+    },
+    {
+      "action": "snapshot",
+      "label": "query: blaze tick from base 1000 without talents",
+      "save_as": "blaze_tick",
+      "actor": "query",
+      "metric": "spell_damage_done",
+      "spell": 572160,
+      "target": "query_dummy",
+      "periodic": true
+    },
+    {
+      "action": "snapshot",
+      "label": "query: lava shard from base 1000 without talents",
+      "save_as": "lava_shard",
+      "actor": "query",
+      "metric": "spell_damage_done",
+      "spell": 503237,
+      "target": "query_dummy"
+    },
+    {
+      "action": "snapshot",
+      "label": "query: neltharion from base 1000 without talents",
+      "save_as": "neltharion",
+      "actor": "query",
+      "metric": "spell_damage_done",
+      "spell": 572622,
+      "target": "query_dummy"
+    },
+    {
+      "action": "snapshot",
+      "label": "query: ember touch heal from base 1000 without talents",
+      "save_as": "ember_touch_heal",
+      "actor": "query",
+      "metric": "spell_healing_done",
+      "spell": 572894,
+      "target": "query"
+    },
+    {
+      "action": "assert",
+      "label": "query: Explode from base 1000 carries the class aura 887012 (x0.8)",
+      "min": 798,
+      "max": 802,
+      "actor": "query",
+      "metric": "spell_damage_done",
+      "spell": 570750,
+      "target": "query_dummy"
+    },
+    {
+      "action": "set_aura",
+      "label": "query: Alexstrasza's Gift 300956",
+      "actor": "query",
+      "spell": 300956,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING gift: explode +15%",
+      "ratio_to": "explode",
+      "min": 1.148,
+      "max": 1.152,
+      "actor": "query",
+      "metric": "spell_damage_done",
+      "spell": 570750,
+      "target": "query_dummy"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING gift: blaze tick +15%",
+      "ratio_to": "blaze_tick",
+      "min": 1.148,
+      "max": 1.152,
+      "actor": "query",
+      "metric": "spell_damage_done",
+      "spell": 572160,
+      "target": "query_dummy",
+      "periodic": true
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL gift: lava shard unchanged (not an Ember spender)",
+      "ratio_to": "lava_shard",
+      "min": 0.998,
+      "max": 1.002,
+      "actor": "query",
+      "metric": "spell_damage_done",
+      "spell": 503237,
+      "target": "query_dummy"
+    },
+    {
+      "action": "assert",
+      "label": "gift: neltharion +15%",
+      "ratio_to": "neltharion",
+      "min": 1.148,
+      "max": 1.152,
+      "actor": "query",
+      "metric": "spell_damage_done",
+      "spell": 572622,
+      "target": "query_dummy"
+    },
+    {
+      "action": "assert",
+      "label": "gift: ember touch heal +15%",
+      "ratio_to": "ember_touch_heal",
+      "min": 1.148,
+      "max": 1.152,
+      "actor": "query",
+      "metric": "spell_healing_done",
+      "spell": 572894,
+      "target": "query"
+    },
+    {
+      "action": "set_aura",
+      "label": "query: remove Alexstrasza's Gift",
+      "actor": "query",
+      "spell": 300956,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "query: Fire and Brimstone 707480 at 5 stacks",
+      "actor": "query",
+      "spell": 707480,
+      "stacks": 5
+    },
+    {
+      "action": "assert",
+      "label": "brimstone x5: explode +10%",
+      "ratio_to": "explode",
+      "min": 1.098,
+      "max": 1.102,
+      "actor": "query",
+      "metric": "spell_damage_done",
+      "spell": 570750,
+      "target": "query_dummy"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING brimstone x5: blaze tick +10%",
+      "ratio_to": "blaze_tick",
+      "min": 1.098,
+      "max": 1.102,
+      "actor": "query",
+      "metric": "spell_damage_done",
+      "spell": 572160,
+      "target": "query_dummy",
+      "periodic": true
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL brimstone x5: lava shard unchanged (not an Ember spender)",
+      "ratio_to": "lava_shard",
+      "min": 0.998,
+      "max": 1.002,
+      "actor": "query",
+      "metric": "spell_damage_done",
+      "spell": 503237,
+      "target": "query_dummy"
+    },
+    {
+      "action": "assert",
+      "label": "brimstone x5: neltharion +10%",
+      "ratio_to": "neltharion",
+      "min": 1.098,
+      "max": 1.102,
+      "actor": "query",
+      "metric": "spell_damage_done",
+      "spell": 572622,
+      "target": "query_dummy"
+    },
+    {
+      "action": "learn",
+      "actor": "plain",
+      "spell": 570750
+    },
+    {
+      "action": "learn",
+      "actor": "plain",
+      "spell": 572160
+    },
+    {
+      "action": "set_aura",
+      "actor": "plain",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "plain",
+      "spell": 807533,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "plain",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "plain: spell penetration 823764 removes the dummy's resistance",
+      "actor": "plain",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "label": "plain: Cruelty 705109 at -100 removes critical hits",
+      "actor": "plain",
+      "spell": 705109,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "plain",
+      "spell": 705109,
+      "stacks": 1,
+      "effect": 0,
+      "amount": -100
+    },
+    {
+      "action": "learn",
+      "actor": "gift",
+      "spell": 570750
+    },
+    {
+      "action": "learn",
+      "actor": "gift",
+      "spell": 572160
+    },
+    {
+      "action": "set_aura",
+      "actor": "gift",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "gift",
+      "spell": 807533,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "gift",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "gift: spell penetration 823764 removes the dummy's resistance",
+      "actor": "gift",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "label": "gift: Cruelty 705109 at -100 removes critical hits",
+      "actor": "gift",
+      "spell": 705109,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "gift",
+      "spell": 705109,
+      "stacks": 1,
+      "effect": 0,
+      "amount": -100
+    },
+    {
+      "action": "set_aura",
+      "label": "gift: 300956 at 1",
+      "actor": "gift",
+      "spell": 300956,
+      "stacks": 1
+    },
+    {
+      "action": "learn",
+      "actor": "brimstone",
+      "spell": 570750
+    },
+    {
+      "action": "learn",
+      "actor": "brimstone",
+      "spell": 572160
+    },
+    {
+      "action": "set_aura",
+      "actor": "brimstone",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "brimstone",
+      "spell": 807533,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "brimstone",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "brimstone: spell penetration 823764 removes the dummy's resistance",
+      "actor": "brimstone",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "label": "brimstone: Cruelty 705109 at -100 removes critical hits",
+      "actor": "brimstone",
+      "spell": 705109,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "brimstone",
+      "spell": 705109,
+      "stacks": 1,
+      "effect": 0,
+      "amount": -100
+    },
+    {
+      "action": "set_aura",
+      "label": "brimstone: 707480 at 5",
+      "actor": "brimstone",
+      "spell": 707480,
+      "stacks": 5
+    },
+    {
+      "action": "set_aura",
+      "actor": "plain",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "plain",
+      "spell": 807533,
+      "stacks": 3
+    },
+    {
+      "action": "set_aura",
+      "actor": "plain",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "gift",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "gift",
+      "spell": 807533,
+      "stacks": 3
+    },
+    {
+      "action": "set_aura",
+      "actor": "gift",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "brimstone",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "brimstone",
+      "spell": 807533,
+      "stacks": 3
+    },
+    {
+      "action": "set_aura",
+      "actor": "brimstone",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "cast",
+      "label": "plain: cast 570750",
+      "actor": "plain",
+      "spell": 570750,
+      "target": "plain_dummy"
+    },
+    {
+      "action": "cast",
+      "label": "gift: cast 570750",
+      "actor": "gift",
+      "spell": 570750,
+      "target": "gift_dummy"
+    },
+    {
+      "action": "cast",
+      "label": "brimstone: cast 570750",
+      "actor": "brimstone",
+      "spell": 570750,
+      "target": "brimstone_dummy"
+    },
+    {
+      "action": "assert",
+      "label": "plain: 570750 was cast",
+      "actor": "plain",
+      "metric": "cast_failure",
+      "spell": 570750,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "gift: 570750 was cast",
+      "actor": "gift",
+      "metric": "cast_failure",
+      "spell": 570750,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "brimstone: 570750 was cast",
+      "actor": "brimstone",
+      "metric": "cast_failure",
+      "spell": 570750,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "plain: the 2.5 s Explode landed",
+      "actor": "plain",
+      "metric": "spell_damage_count",
+      "spell": 570750,
+      "target": "plain_dummy",
+      "periodic": false,
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "gift: the 2.5 s Explode landed",
+      "actor": "gift",
+      "metric": "spell_damage_count",
+      "spell": 570750,
+      "target": "gift_dummy",
+      "periodic": false,
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "brimstone: the 2.5 s Explode landed",
+      "actor": "brimstone",
+      "metric": "spell_damage_count",
+      "spell": 570750,
+      "target": "brimstone_dummy",
+      "periodic": false,
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "set_aura",
+      "actor": "plain",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "plain",
+      "spell": 807533,
+      "stacks": 3
+    },
+    {
+      "action": "set_aura",
+      "actor": "plain",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "gift",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "gift",
+      "spell": 807533,
+      "stacks": 3
+    },
+    {
+      "action": "set_aura",
+      "actor": "gift",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "brimstone",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "brimstone",
+      "spell": 807533,
+      "stacks": 3
+    },
+    {
+      "action": "set_aura",
+      "actor": "brimstone",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "cast",
+      "label": "plain: cast 572160",
+      "actor": "plain",
+      "spell": 572160,
+      "target": "plain_dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "label": "gift: cast 572160",
+      "actor": "gift",
+      "spell": 572160,
+      "target": "gift_dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "cast",
+      "label": "brimstone: cast 572160",
+      "actor": "brimstone",
+      "spell": 572160,
+      "target": "brimstone_dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "label": "plain: 572160 was cast",
+      "actor": "plain",
+      "metric": "cast_failure",
+      "spell": 572160,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "gift: 572160 was cast",
+      "actor": "gift",
+      "metric": "cast_failure",
+      "spell": 572160,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "brimstone: 572160 was cast",
+      "actor": "brimstone",
+      "metric": "cast_failure",
+      "spell": 572160,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "wait",
+      "label": "Let Blaze tick at application and once more",
+      "ms": 4000
+    },
+    {
+      "action": "assert",
+      "label": "plain: one Explode hit",
+      "actor": "plain",
+      "metric": "spell_damage_count",
+      "spell": 570750,
+      "target": "plain_dummy",
+      "periodic": false,
+      "critical": false,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "plain: Explode min in 670..706",
+      "actor": "plain",
+      "metric": "spell_damage_min",
+      "spell": 570750,
+      "target": "plain_dummy",
+      "periodic": false,
+      "critical": false,
+      "min": 670,
+      "max": 706
+    },
+    {
+      "action": "assert",
+      "label": "plain: Explode max in 670..706",
+      "actor": "plain",
+      "metric": "spell_damage_max",
+      "spell": 570750,
+      "target": "plain_dummy",
+      "periodic": false,
+      "critical": false,
+      "min": 670,
+      "max": 706
+    },
+    {
+      "action": "assert",
+      "label": "plain: Blaze ticked",
+      "actor": "plain",
+      "metric": "spell_damage_count",
+      "spell": 572160,
+      "target": "plain_dummy",
+      "periodic": true,
+      "critical": false,
+      "min": 1
+    },
+    {
+      "action": "assert",
+      "label": "plain: Blaze tick min in 275..279",
+      "actor": "plain",
+      "metric": "spell_damage_min",
+      "spell": 572160,
+      "target": "plain_dummy",
+      "periodic": true,
+      "critical": false,
+      "min": 275,
+      "max": 279
+    },
+    {
+      "action": "assert",
+      "label": "plain: Blaze tick max in 275..279",
+      "actor": "plain",
+      "metric": "spell_damage_max",
+      "spell": 572160,
+      "target": "plain_dummy",
+      "periodic": true,
+      "critical": false,
+      "min": 275,
+      "max": 279
+    },
+    {
+      "action": "assert",
+      "label": "gift: one Explode hit",
+      "actor": "gift",
+      "metric": "spell_damage_count",
+      "spell": 570750,
+      "target": "gift_dummy",
+      "periodic": false,
+      "critical": false,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING gift: Explode min in 770..812",
+      "actor": "gift",
+      "metric": "spell_damage_min",
+      "spell": 570750,
+      "target": "gift_dummy",
+      "periodic": false,
+      "critical": false,
+      "min": 770,
+      "max": 812
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING gift: Explode max in 770..812",
+      "actor": "gift",
+      "metric": "spell_damage_max",
+      "spell": 570750,
+      "target": "gift_dummy",
+      "periodic": false,
+      "critical": false,
+      "min": 770,
+      "max": 812
+    },
+    {
+      "action": "assert",
+      "label": "gift: Blaze ticked",
+      "actor": "gift",
+      "metric": "spell_damage_count",
+      "spell": 572160,
+      "target": "gift_dummy",
+      "periodic": true,
+      "critical": false,
+      "min": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING gift: Blaze tick min in 316..321",
+      "actor": "gift",
+      "metric": "spell_damage_min",
+      "spell": 572160,
+      "target": "gift_dummy",
+      "periodic": true,
+      "critical": false,
+      "min": 316,
+      "max": 321
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING gift: Blaze tick max in 316..321",
+      "actor": "gift",
+      "metric": "spell_damage_max",
+      "spell": 572160,
+      "target": "gift_dummy",
+      "periodic": true,
+      "critical": false,
+      "min": 316,
+      "max": 321
+    },
+    {
+      "action": "assert",
+      "label": "brimstone: one Explode hit",
+      "actor": "brimstone",
+      "metric": "spell_damage_count",
+      "spell": 570750,
+      "target": "brimstone_dummy",
+      "periodic": false,
+      "critical": false,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING brimstone: Explode min in 737..777",
+      "actor": "brimstone",
+      "metric": "spell_damage_min",
+      "spell": 570750,
+      "target": "brimstone_dummy",
+      "periodic": false,
+      "critical": false,
+      "min": 737,
+      "max": 777
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING brimstone: Explode max in 737..777",
+      "actor": "brimstone",
+      "metric": "spell_damage_max",
+      "spell": 570750,
+      "target": "brimstone_dummy",
+      "periodic": false,
+      "critical": false,
+      "min": 737,
+      "max": 777
+    },
+    {
+      "action": "assert",
+      "label": "brimstone: Blaze ticked",
+      "actor": "brimstone",
+      "metric": "spell_damage_count",
+      "spell": 572160,
+      "target": "brimstone_dummy",
+      "periodic": true,
+      "critical": false,
+      "min": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING brimstone: Blaze tick min in 302..307",
+      "actor": "brimstone",
+      "metric": "spell_damage_min",
+      "spell": 572160,
+      "target": "brimstone_dummy",
+      "periodic": true,
+      "critical": false,
+      "min": 302,
+      "max": 307
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING brimstone: Blaze tick max in 302..307",
+      "actor": "brimstone",
+      "metric": "spell_damage_max",
+      "spell": 572160,
+      "target": "brimstone_dummy",
+      "periodic": true,
+      "critical": false,
+      "min": 302,
+      "max": 307
+    }
+  ]
+}

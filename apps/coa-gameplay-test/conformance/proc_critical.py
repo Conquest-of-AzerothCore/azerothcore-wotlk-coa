@@ -5,6 +5,8 @@ from profile import CASTER, measurement
 from values import FORCE_CRIT_RATINGS, FORCED_CRIT_RATING, TARGET
 
 KEY = 'critical_trials'
+EXCLUDE = 'exclude_spells'
+EXCLUSIONS = 'critical_exclusions'
 RATINGS = ('melee', 'spell')
 SUPPRESSOR = 34640
 SUPPRESSED_EFFECTS = (0, 1)
@@ -17,14 +19,72 @@ def critical_rating(entry: dict) -> str | None:
     raw = entry.get(KEY)
     if raw is None:
         return None
-    if not isinstance(raw, dict) or set(raw) != {'rating', 'source'} or raw['rating'] not in RATINGS \
+    if not isinstance(raw, dict) or set(raw) - {EXCLUDE} != {'rating', 'source'} or raw['rating'] not in RATINGS \
             or not isinstance(raw['source'], str) or not raw['source'].strip():
-        raise ValueError(f'Proc {entry["aura"]} {KEY} is {{"rating": {"|".join(RATINGS)}, "source": text}}, '
-                         f'not {raw!r}')
+        raise ValueError(f'Proc {entry["aura"]} {KEY} is {{"rating": {"|".join(RATINGS)}, "source": text}} with an '
+                         f'optional {EXCLUDE} list, not {raw!r}')
     if entry['trigger']['action'] != 'cast' or entry.get('trial_casts') or entry.get('trial_readings') \
             or entry.get('most_procs_per_trigger') is not None or entry.get('event_actor'):
         raise ValueError(f'Proc {entry["aura"]} {KEY} counts the landed hits of a cast trigger on the dummy')
     return raw['rating']
+
+
+def excluded_spells(entry: dict) -> list[int]:
+    if critical_rating(entry) is None:
+        return []
+    spells = entry[KEY].get(EXCLUDE)
+    if spells is None:
+        return []
+    trigger = entry['trigger']['spell']
+    if not isinstance(spells, list) or not spells or len(set(spells)) != len(spells) \
+            or any(isinstance(spell, bool) or not isinstance(spell, int) or spell <= 0 or spell == trigger
+                   for spell in spells):
+        raise ValueError(f'Proc {entry["aura"]} {KEY} {EXCLUDE} lists, once each, the spells other than the trigger '
+                         f'{trigger} whose casts cast it again, not {spells!r}')
+    return spells
+
+
+def exclusion_label(aura: int, spell: int) -> str:
+    return f'{aura} proc critical excluded casts {spell}'
+
+
+def exclusion_steps(entry: dict) -> list[dict]:
+    return [measurement(exclusion_label(entry['aura'], spell), CASTER, 'spell_cast_count', spell=spell)
+            for spell in excluded_spells(entry)]
+
+
+def exclusion_model(entry: dict, casts_label: str, steps: list[dict]) -> dict:
+    trigger = entry['trigger']['spell']
+    return {'casts': casts_label,
+            'direct_casts': sum(1 for step in steps if step['action'] == 'cast' and step.get('spell') == trigger),
+            'excluded': [exclusion_label(entry['aura'], spell) for spell in excluded_spells(entry)]}
+
+
+def echo_casts(model: dict, values: dict, refused: int) -> float | str | None:
+    exclusions = model.get(EXCLUSIONS)
+    if not exclusions:
+        return None
+    casts = values.get(exclusions['casts'])
+    excluded = [values.get(label) for label in exclusions['excluded']]
+    if casts is None or None in excluded:
+        return 'an excluded cast reading is missing'
+    completed = exclusions['direct_casts'] - refused
+    echoes = casts - completed
+    if echoes < 0 or echoes > sum(excluded):
+        return (f'{casts:g} casts of the trigger against {completed:g} completed direct casts and {sum(excluded):g} '
+                f'casts of the excluded spells: the extra casts are not the excluded echoes')
+    return echoes
+
+
+def exclusion_rule(entry: dict) -> str:
+    spells = excluded_spells(entry)
+    if not spells:
+        return ''
+    trigger = entry['trigger']['spell']
+    return (f'; {EXCLUDE} {spells}: a cast of {" or ".join(map(str, spells))} casts {trigger} again, whose critical '
+            f'landed hit is not a trial; the casts of {trigger} beyond its completed direct casts (the scheduled casts '
+            f'less the refused ones) are those echoes and leave the trials; a part whose extra casts are negative or '
+            f'exceed the casts of the excluded spells is not counted')
 
 
 def critical_fields(entry: dict) -> dict:
@@ -91,7 +151,7 @@ def rule(entry: dict, plan) -> str:
             f'{list(SUPPRESSED_EFFECTS)} at {SUPPRESSED_AMOUNT}%) and must read no critical hit (else unmeasured), at '
             f'least {control_hits(plan.chance_pct)} non-critical hits (else unmeasured) and no event (else alert), '
             f'which a crit-blind {plan.chance_pct:g}% roll passes with under {CONTROL_RISK:g} probability '
-            f'({entry[KEY]["source"]})')
+            f'({entry[KEY]["source"]})' + exclusion_rule(entry))
 
 
 def control_verdict(verdict, parts: list):

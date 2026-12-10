@@ -120,6 +120,8 @@ struct SpellScript
 #define SpellCheckCastFn(...) 0
 #define SpellEffectFn(...) 0
 #define RegisterSpellScript(name)
+std::vector<Player*> earthshapingGrants;
+void GrantAscensionPrimalistEarthshaping(Player* player) { earthshapingGrants.push_back(player); }
 // ACTUAL_SOURCE
 int main()
 {
@@ -146,6 +148,16 @@ int main()
         assert(player.casts.size() == tick + 1);
         assert((player.casts.back() == std::tuple<Unit*, uint32, bool>{&player, 802885, true}));
     }
+    assert(earthshapingGrants.empty());
+    player.auras.insert(92149);
+    for (uint32 stoneHit = 1; stoneHit <= 3; ++stoneHit)
+    {
+        stone.values.clear();
+        geode.OnSpellHitResult(&stone, &enemy, 0, 10, 0, false);
+        geode.OnSpellHitResult(&stone, &enemy, 0, 10, 0, false);
+        assert(earthshapingGrants.size() == stoneHit && earthshapingGrants.back() == &player);
+    }
+    player.auras.erase(92149);
     player.casts.clear();
     stone.values.clear();
     for (uint32 id : {500402u, 502770u, 802885u, 803244u})

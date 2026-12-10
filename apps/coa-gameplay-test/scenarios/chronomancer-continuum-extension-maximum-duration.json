@@ -1,0 +1,484 @@
+{
+  "schema": 1,
+  "name": "Chronomancer: Continuum extensions stop at the aura's maximum duration",
+  "contract": [
+    "Time Is A Circle 806206 reads \"Continuum spells cannot be extended beyond their maximum duration\" and",
+    "Cheating Time 524945 \"Cannot be extended beyond maximum duration\". Time Is A Circle triggers Wand Master",
+    "524962 on each Wand of Time cast (three effects 177, +3000 ms on Paradox Cannon 806203, Flux Emitter 804435",
+    "and Aether Compression 804436, Singularity Core 804438 through the class script); Cheating Time triggers",
+    "524944 on each Shatter Echo cast (effect 173 with MiscValueB 1, +4000 ms on Flux Emitter). The engine",
+    "handlers add without a cap and effect 173 raises the aura's maximum. Rule (class ADR 0006): remaining =",
+    "min(remaining + extension, maximum duration of the running aura), the maximum is never raised. Flux Emitter",
+    "cast with one Echo Fragment lasts 10000 ms (DurationIndex 28 = 5000 ms, plus Echo Fragment's 5000 ms",
+    "SPELLMOD_DURATION). Wand of Time 2000 ms after the cast (about 8000 ms left) reads at most the starting",
+    "duration 300 ms later, where the uncapped server read about 10700; 5000 ms later it adds the full 3000 ms.",
+    "Shatter Echo at about 6500 ms left stops at the starting duration, and a second one 3000 ms later still does",
+    "(a raised maximum would let it pass); at about 4000 ms left it adds the full 4000 ms. Singularity Core and",
+    "Aether Compression get one capped Wand of Time arm each, read against their own starting duration (no",
+    "assumption on their maximum). Tolerance 600 ms covers the read delay and clock steps."
+  ],
+  "timeout_ms": 120000,
+  "players": [
+    {
+      "id": "chrono",
+      "race": 1,
+      "class": 22,
+      "level": 60,
+      "ranged_hit_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "dummy",
+      "owner": "chrono",
+      "entry": 36,
+      "health": 1000000,
+      "distance": 3
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 5000,
+      "label": "Let spawn AI and level scaling settle"
+    },
+    {
+      "action": "learn",
+      "actor": "chrono",
+      "spell": 806206
+    },
+    {
+      "action": "learn",
+      "actor": "chrono",
+      "spell": 524945
+    },
+    {
+      "action": "learn",
+      "actor": "chrono",
+      "spell": 804435
+    },
+    {
+      "action": "learn",
+      "actor": "chrono",
+      "spell": 804436
+    },
+    {
+      "action": "learn",
+      "actor": "chrono",
+      "spell": 804438
+    },
+    {
+      "action": "learn",
+      "actor": "chrono",
+      "spell": 520707
+    },
+    {
+      "action": "learn",
+      "actor": "chrono",
+      "spell": 572417
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 804455,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "label": "Flux Emitter with one Echo Fragment (maximum 10000 ms)",
+      "actor": "chrono",
+      "spell": 804435
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "aura_duration_ms",
+      "spell": 804435,
+      "caster": "chrono",
+      "label": "Flux Emitter starts at its maximum",
+      "min": 9400,
+      "max": 10000,
+      "within_ms": 3000
+    },
+    {
+      "action": "snapshot",
+      "actor": "chrono",
+      "metric": "aura_duration_ms",
+      "spell": 804435,
+      "caster": "chrono",
+      "save_as": "flux_start"
+    },
+    {
+      "action": "wait",
+      "ms": 2000,
+      "label": "About 8000 ms left"
+    },
+    {
+      "action": "cast",
+      "label": "Wand of Time at about 8000 ms left",
+      "actor": "chrono",
+      "spell": 520707,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "aura_duration_ms",
+      "spell": 804435,
+      "caster": "chrono",
+      "label": "DISCRIMINATING: Wand of Time stops at the maximum duration (uncapped about 10700)",
+      "relative_to": "flux_start",
+      "min": -600,
+      "max": 0
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "aura_duration_ms",
+      "spell": 804435,
+      "caster": "chrono",
+      "label": "Flux Emitter never above its 10000 ms maximum after Wand of Time",
+      "min": 9400,
+      "max": 10000
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "cooldown_ms",
+      "spell": 520707,
+      "equals": 0,
+      "within_ms": 6000
+    },
+    {
+      "action": "snapshot",
+      "actor": "chrono",
+      "metric": "aura_duration_ms",
+      "spell": 804435,
+      "caster": "chrono",
+      "save_as": "flux_before_full"
+    },
+    {
+      "action": "cast",
+      "label": "Wand of Time at about 5000 ms left",
+      "actor": "chrono",
+      "spell": 520707,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "aura_duration_ms",
+      "spell": 804435,
+      "caster": "chrono",
+      "label": "Below the cap Wand of Time still adds the full 3000 ms",
+      "relative_to": "flux_before_full",
+      "min": 2400,
+      "max": 3000
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "cooldown_ms",
+      "spell": 804435,
+      "equals": 0,
+      "within_ms": 12000
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 804455,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "label": "Fresh Flux Emitter with one Echo Fragment",
+      "actor": "chrono",
+      "spell": 804435
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "aura_duration_ms",
+      "spell": 804435,
+      "caster": "chrono",
+      "label": "Fresh Flux Emitter at its maximum",
+      "min": 9400,
+      "max": 10000,
+      "within_ms": 3000
+    },
+    {
+      "action": "snapshot",
+      "actor": "chrono",
+      "metric": "aura_duration_ms",
+      "spell": 804435,
+      "caster": "chrono",
+      "save_as": "flux_shatter_start"
+    },
+    {
+      "action": "wait",
+      "ms": 3500,
+      "label": "About 6500 ms left"
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 804455,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "label": "Shatter Echo at about 6500 ms left",
+      "actor": "chrono",
+      "spell": 572417,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "aura_duration_ms",
+      "spell": 804435,
+      "caster": "chrono",
+      "label": "DISCRIMINATING: Cheating Time stops at the maximum duration (uncapped about 10200)",
+      "relative_to": "flux_shatter_start",
+      "min": -600,
+      "max": 0
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "cooldown_ms",
+      "spell": 572417,
+      "equals": 0,
+      "within_ms": 4000
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 804455,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "label": "Second Shatter Echo at about 6700 ms left",
+      "actor": "chrono",
+      "spell": 572417,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "aura_duration_ms",
+      "spell": 804435,
+      "caster": "chrono",
+      "label": "DISCRIMINATING: a second capped Shatter Echo still stops at 10000 (the maximum was not raised)",
+      "relative_to": "flux_shatter_start",
+      "min": -600,
+      "max": 0
+    },
+    {
+      "action": "wait",
+      "ms": 5400,
+      "label": "About 4000 ms left"
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 804455,
+      "stacks": 1
+    },
+    {
+      "action": "snapshot",
+      "actor": "chrono",
+      "metric": "aura_duration_ms",
+      "spell": 804435,
+      "caster": "chrono",
+      "save_as": "flux_before_shatter_full"
+    },
+    {
+      "action": "cast",
+      "label": "Shatter Echo at about 4000 ms left",
+      "actor": "chrono",
+      "spell": 572417,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "aura_duration_ms",
+      "spell": 804435,
+      "caster": "chrono",
+      "label": "Below the cap Cheating Time still adds the full 4000 ms",
+      "relative_to": "flux_before_shatter_full",
+      "min": 3400,
+      "max": 4000
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "cooldown_ms",
+      "spell": 804438,
+      "equals": 0,
+      "within_ms": 5000
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 804455,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "global_cooldown_ms",
+      "spell": 804438,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "cast",
+      "label": "Singularity Core with one Echo Fragment (replaces Flux Emitter)",
+      "actor": "chrono",
+      "spell": 804438
+    },
+    {
+      "action": "assert",
+      "label": "Singularity Core is active",
+      "actor": "chrono",
+      "metric": "aura",
+      "spell": 804438,
+      "caster": "chrono",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "snapshot",
+      "actor": "chrono",
+      "metric": "aura_duration_ms",
+      "spell": 804438,
+      "caster": "chrono",
+      "save_as": "core_start"
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "cast",
+      "label": "Wand of Time 2000 ms into Singularity Core",
+      "actor": "chrono",
+      "spell": 520707,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "aura_duration_ms",
+      "spell": 804438,
+      "caster": "chrono",
+      "label": "DISCRIMINATING: Singularity Core is not extended above its starting maximum (uncapped +700)",
+      "relative_to": "core_start",
+      "min": -600,
+      "max": 0
+    },
+    {
+      "action": "wait",
+      "ms": 3300
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 804455,
+      "stacks": 0
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "global_cooldown_ms",
+      "spell": 804436,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "cast",
+      "label": "Aether Compression without Echo Fragments (its own maximum)",
+      "actor": "chrono",
+      "spell": 804436
+    },
+    {
+      "action": "assert",
+      "label": "Aether Compression is active",
+      "actor": "chrono",
+      "metric": "aura",
+      "spell": 804436,
+      "caster": "chrono",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "snapshot",
+      "actor": "chrono",
+      "metric": "aura_duration_ms",
+      "spell": 804436,
+      "caster": "chrono",
+      "save_as": "aether_start"
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "cooldown_ms",
+      "spell": 520707,
+      "equals": 0,
+      "within_ms": 1000
+    },
+    {
+      "action": "cast",
+      "label": "Wand of Time 2000 ms into Aether Compression",
+      "actor": "chrono",
+      "spell": 520707,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "aura_duration_ms",
+      "spell": 804436,
+      "caster": "chrono",
+      "label": "DISCRIMINATING: Aether Compression is not extended above its starting maximum (uncapped +700)",
+      "relative_to": "aether_start",
+      "min": -600,
+      "max": 0
+    }
+  ]
+}

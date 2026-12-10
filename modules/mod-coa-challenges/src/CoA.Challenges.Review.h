@@ -31,6 +31,7 @@
 #include "CoA.Prestige.API.h"
 #include "CoAChallengeParse.h"
 #include "CoAChallengeInternal.h"
+#include "CoAChallengeFastFlags.h"
 #include "MiscScript.h"
 #include "TaskScheduler.h"
 #include "StringFormat.h"
@@ -42,12 +43,14 @@
 #include <cctype>
 #include <chrono>
 #include <ctime>
+#include <functional>
+#include <limits>
 #include <memory>
 #include <map>
 #include <mutex>
 #include <set>
+#include <string_view>
 #include <thread>
-#include <utility>
 #include <unordered_map>
 #include <unordered_set>
 #include <utility>
@@ -210,8 +213,25 @@ namespace CoAChallenges
         bool isFirst = true;
     };
 
+    struct RuleStringHash
+    {
+        using is_transparent = void;
+        std::size_t operator()(std::string_view sv) const noexcept
+        {
+            return std::hash<std::string_view>{}(sv);
+        }
+        std::size_t operator()(std::string const& s) const noexcept
+        {
+            return std::hash<std::string_view>{}(s);
+        }
+        std::size_t operator()(char const* s) const noexcept
+        {
+            return std::hash<std::string_view>{}(s ? std::string_view(s) : std::string_view());
+        }
+    };
+
     // Per-challenge definition, DB-first (coa_challenge_definition +
-    // coa_challenge_spell + coa_challenge_reward). Loaded into DefCache at
+    // coa_challenge_spell + coa_challenge_reward). Loaded into DefSnapshot at
     // startup / `.coa challenges reload`; the world DB is the single source of
     // truth (no generated-.conf fallback).
     struct ChallengeDef
@@ -231,14 +251,17 @@ namespace CoAChallenges
         bool sharedFate = false;
         bool survivalist = false;
         std::string rules;
+        std::unordered_set<std::string, RuleStringHash, std::equal_to<>> ruleSet;
         std::string conditions;
         std::string objectives;
         std::map<uint32, std::string> spells; // level -> "a;b" PvE auras (0 = union)
         std::map<uint32, std::vector<RewardDef>> rewards; // level -> reward list
     };
 
-    extern std::mutex DefMutex; // defined in CoA.Challenges.Definitions.cpp
-    extern std::unordered_map<uint32, ChallengeDef> DefCache;
+    using DefMap = std::unordered_map<uint32, ChallengeDef>;
+    std::shared_ptr<DefMap const> GetDefSnapshot();
+    bool ChallengeHasRule(DefMap const& defs, uint32 challengeID, std::string_view rule);
+    bool ChallengeHasRule(uint32 challengeID, std::string_view rule);
 
     bool DefHas(uint32 challengeID);
     uint32 DefCount();
@@ -249,42 +272,41 @@ namespace CoAChallenges
     // definitions (there is no generated-conf fallback). Misses return the
     // caller's default.
     template <typename T>
-    T DefField(uint32 challengeID, T ChallengeDef::*member, std::string const& /*confKey*/, T def)
+    T DefField(uint32 challengeID, T ChallengeDef::*member, T def)
     {
-        std::lock_guard<std::mutex> lock(DefMutex);
-        auto it = DefCache.find(challengeID);
-        if (it != DefCache.end())
+        std::shared_ptr<DefMap const> const defs = GetDefSnapshot();
+        auto it = defs->find(challengeID);
+        if (it != defs->end())
             return it->second.*member;
         return def;
     }
 
+    template <typename T>
+    T DefField(uint32 challengeID, T ChallengeDef::*member, std::string const& /*confKey*/, T def)
+    {
+        return DefField<T>(challengeID, member, std::move(def));
+    }
+
     inline std::string ChallengeRules(uint32 challengeID)
     {
-        return DefField<std::string>(challengeID, &ChallengeDef::rules,
-            "CoAChallenges.Rules." + std::to_string(challengeID), "");
+        return DefField<std::string>(challengeID, &ChallengeDef::rules, "");
     }
 
     inline std::string ChallengeConditions(uint32 challengeID)
     {
-        return DefField<std::string>(challengeID, &ChallengeDef::conditions,
-            "CoAChallenges.Conditions." + std::to_string(challengeID), "");
+        return DefField<std::string>(challengeID, &ChallengeDef::conditions, "");
     }
 
 // Namespace-scope state (defined once in the domain file noted).
 extern std::mutex PendingFailMutex; // defined in CoA.Challenges.Core.cpp
 extern std::unordered_map<uint32, PendingFail> PendingFailBroadcast; // defined in CoA.Challenges.Core.cpp
+extern std::atomic<uint32> PendingFailCount; // defined in CoA.Challenges.Core.cpp
     extern std::mutex LastKillerMutex; // defined in CoA.Challenges.Core.cpp
     extern std::unordered_map<uint32, PendingKiller> LastKiller; // defined in CoA.Challenges.Core.cpp
     extern std::atomic<bool> g_testQuiet; // defined in CoA.Challenges.Core.cpp
 extern std::mutex HungerMutex; // defined in CoA.Challenges.Hunger.cpp
 extern std::unordered_map<uint32, HungerClock> HungerAccum; // defined in CoA.Challenges.Hunger.cpp
 extern std::unordered_set<uint32> HungerGuids; // defined in CoA.Challenges.Hunger.cpp
-extern std::unordered_map<uint32, uint32> GameModeBase; // guarded by GameModeBaseMutex; iterate via GameModeBaseSnapshot()
-extern std::mutex CharChallengeMutex; // defined in CoA.Challenges.Lifecycle.cpp
-// guid -> the character's active challenges, as (challengeId, level)
-extern std::unordered_map<uint32, std::vector<std::pair<uint32, uint32>>> CharChallengeCache;
-extern std::mutex GameModeMaskMutex; // defined in CoA.Challenges.GameModes.cpp
-extern std::unordered_map<uint32, uint32> GameModeMaskCache; // defined in CoA.Challenges.GameModes.cpp
 extern std::mutex FatigueMutex; // defined in CoA.Challenges.Fatigue.cpp
 extern std::unordered_map<uint32, FatigueState> FatigueStates; // defined in CoA.Challenges.Fatigue.cpp
 extern std::mutex ObjectiveCacheMutex; // defined in CoA.Challenges.Lifecycle.cpp
@@ -329,11 +351,13 @@ bool GameModesEnabled();
 uint32 RealmGameModeMask();
 void BuildGameModeBaseMap();
 uint32 GameModeBaseForBit(uint32 bit);
-std::unordered_map<uint32, uint32> GameModeBaseSnapshot();
+using GameModeBaseList = std::vector<std::pair<uint32, uint32>>;
+std::shared_ptr<GameModeBaseList const> GameModeBaseSnapshot();
 uint32 PlayerToggleMaskFor(uint32 guid);
 void ClearPlayerToggleBit(uint32 guid, uint32 bit);
 uint32 LoadGameModeMask(uint32 guid);
 bool CacheGenerationGuardEnabled();
+std::vector<std::pair<uint32, uint32>> LoadCharChallenges(uint32 guid);
 std::vector<std::pair<uint32, uint32>> CachedCharChallenges(uint32 guid);
 void ClearCharChallengeCache(uint32 guid);
 struct ActiveChallengeRow
@@ -344,11 +368,36 @@ struct ActiveChallengeRow
     int32 thirst = 0;
 };
 std::vector<ActiveChallengeRow> LoadActiveChallengeRows(uint32 guid);
-uint64 CharChallengeCacheGeneration();
+uint64 CharChallengeCacheGeneration(uint32 guid);
 void SeedCharChallengeCache(uint32 guid, uint64 generation, std::vector<ActiveChallengeRow> const& rows);
 void PreloadLoginChallengeRows(uint32 guid);
 std::vector<ActiveChallengeRow> TakeLoginChallengeRows(uint32 guid);
 void ForgetLoginChallengeRows(uint32 guid);
+uint8 FastFlagsLoad(uint32 guid) noexcept;
+void FastFlagsUpdateBits(uint32 guid, uint8 mask, uint8 value) noexcept;
+bool AnyAdventureModeActive() noexcept;
+bool PlayerHasAnyChallenge(uint32 guid);
+bool PlayerHasAnyChallengeOrRuleMode(uint32 guid);
+bool HasActiveChallenge(uint32 guid, uint32 challengeID);
+void ClearPermaDeathFailureCache(uint32 guid);
+void ClearAllPermaDeathFailureCache();
+uint64 PermaDeathFailureCacheGeneration(uint32 guid);
+void SeedPermaDeathFailureCache(uint32 guid, uint64 generation, bool hasPermaDeath);
+void CursesOnDelete(uint32 guid);
+bool RespondToDeathEnabled();
+extern std::atomic<uint32> HungerFoodSpellSetting;
+extern std::atomic<uint32> HungerDrinkSpellSetting;
+extern std::atomic<uint32> FatigueMaxSetting;
+extern std::atomic<uint32> FatigueFillSecondsSetting;
+extern std::atomic<uint32> HighRiskAuraSetting;
+uint32 HungerMaxConfig();
+uint32 FoodRestoreConfig();
+uint32 DrinkRestoreConfig();
+uint32 ThirstMsConfig();
+uint32 HungerMsConfig();
+uint32 FoodTickMsConfig();
+uint32 DrinkTickMsConfig();
+uint32 FatigueSafeGraceMs();
 uint32 CachedGameModeMask(uint32 guid);
 void ClearGameModeMaskCache(uint32 guid);
 void ApplyGameModeSpells(Player* player, uint32 oldMask, uint32 newMask);

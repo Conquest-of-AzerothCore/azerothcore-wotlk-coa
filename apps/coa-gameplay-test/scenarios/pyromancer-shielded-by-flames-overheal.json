@@ -1,0 +1,354 @@
+{
+  "schema": 1,
+  "name": "Pyromancer: Shielded by Flames counts the whole critical heal, overheal included",
+  "contract": "Shielded by Flames 704275 (Spell.dbc /srv/coa/server-data/dbc, sha 4e4ed9ba): 'Healing critical strikes now apply an absorption shield to allies equal to $s1% of the healing done for $704277d.' ($s1 = 30). 704277 effect 0 is SPELL_AURA_SCHOOL_ABSORB with BasePoints -1, DieSides 1, RealPointsPerLevel 1.5, BaseLevel 29: its own level term is 46 at level 60 and stays (ruling Q-py-2 A, G-44); the scenario reads it from a fixture 704277 applied without a heal. Owner answer Q-py-7 A (ADR 0038) adds int(0.30 x caster total Spirit): the caster's Spirit is pinned at 130.x by controls, so the share is 39 and the fixture is then set to 46 + 39 = 85 as the reference. Live logs (M-2c-5: 4,844 single-hit broken shields, 2,334 of them after a critical heal that was entirely overheal) size the shield on the whole logged heal. The caster has 100000 spell critical strike rating; the second healer carries 705109 at -100 so its heal cannot crit. All three players are grouped. Arm 1: a critical Ember Touch 572894 on the full-health ally (effective heal 0) applies 704277 with (absorb - 85) / heal between 0.298 and 0.3001, i.e. 30% of the whole heal within 1. Arm 2: the same on the damaged ally gives the same ratio. Arm 3: a non-critical heal on the damaged ally gives no shield. Before the fix the class sized the proc on the effective heal, so arm 1 gave no shield.",
+  "timeout_ms": 60000,
+  "players": [
+    {
+      "id": "caster",
+      "race": 1,
+      "class": 24,
+      "level": 60,
+      "spell_crit_rating": 100000
+    },
+    {
+      "id": "ally",
+      "race": 1,
+      "class": 24,
+      "level": 60
+    },
+    {
+      "id": "healer",
+      "race": 1,
+      "class": 24,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let spawn AI and level scaling settle",
+      "ms": 5000
+    },
+    {
+      "action": "group",
+      "actor": "caster",
+      "target": "ally"
+    },
+    {
+      "action": "group",
+      "actor": "caster",
+      "target": "healer"
+    },
+    {
+      "action": "learn",
+      "actor": "caster",
+      "spell": 572894
+    },
+    {
+      "action": "learn",
+      "actor": "caster",
+      "spell": 704275
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the caster's Spirit is 130",
+      "actor": "caster",
+      "metric": "stat",
+      "stat": 4,
+      "equals": 130
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the caster's exact Spirit lies in [130, 130.99], so int(0.30 x Spirit) is 39",
+      "actor": "caster",
+      "metric": "stat_exact",
+      "stat": 4,
+      "min": 130,
+      "max": 130.99
+    },
+    {
+      "action": "learn",
+      "actor": "healer",
+      "spell": 572894
+    },
+    {
+      "action": "learn",
+      "actor": "healer",
+      "spell": 704275
+    },
+    {
+      "action": "set_aura",
+      "actor": "healer",
+      "spell": 705109,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "healer",
+      "spell": 705109,
+      "stacks": 1,
+      "effect": 0,
+      "amount": -100
+    },
+    {
+      "action": "set_aura",
+      "actor": "healer",
+      "spell": 704277,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: 704277 applied without a heal holds its own level term, 46 at level 60 (BasePoints -1, DieSides 1, 1.5 per level from 29)",
+      "actor": "healer",
+      "metric": "aura_amount",
+      "spell": 704277,
+      "effect": 0,
+      "equals": 46
+    },
+    {
+      "action": "set_aura",
+      "label": "Reference: level term 46 + int(0.30 x 130.x Spirit) = 46 + 39",
+      "actor": "healer",
+      "spell": 704277,
+      "stacks": 1,
+      "effect": 0,
+      "amount": 85
+    },
+    {
+      "action": "snapshot",
+      "label": "level_and_spirit",
+      "actor": "healer",
+      "metric": "aura_amount",
+      "spell": 704277,
+      "effect": 0,
+      "save_as": "level_and_spirit"
+    },
+    {
+      "action": "set_aura",
+      "actor": "healer",
+      "spell": 704277,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 807533,
+      "stacks": 3
+    },
+    {
+      "action": "set_health",
+      "actor": "ally",
+      "value": 30000,
+      "maximum": 30000
+    },
+    {
+      "action": "cast",
+      "label": "Ember Touch on the full-health ally",
+      "actor": "caster",
+      "spell": 572894,
+      "target": "ally"
+    },
+    {
+      "action": "wait",
+      "label": "Let the heal land and the 1.5 s global cooldown end",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the Ember Touch on the full-health ally is critical",
+      "actor": "caster",
+      "metric": "spell_heal_count",
+      "spell": 572894,
+      "target": "ally",
+      "critical": true,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the heal on the full-health ally is all overheal",
+      "actor": "caster",
+      "metric": "spell_effective_heal_total",
+      "spell": 572894,
+      "target": "ally",
+      "equals": 0
+    },
+    {
+      "action": "snapshot",
+      "label": "effective_full",
+      "actor": "caster",
+      "metric": "spell_effective_heal_total",
+      "spell": 572894,
+      "target": "ally",
+      "save_as": "effective_full"
+    },
+    {
+      "action": "snapshot",
+      "label": "heal_full",
+      "actor": "caster",
+      "metric": "spell_heal_total",
+      "save_as": "heal_full",
+      "spell": 572894,
+      "target": "ally"
+    },
+    {
+      "action": "assert",
+      "label": "A critical heal that only overheals applies Shielded by Flames",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 704277,
+      "caster": "caster",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The shield is 30% of the whole heal plus the level term and 30% of the caster's Spirit (within 1)",
+      "actor": "ally",
+      "metric": "aura_amount",
+      "spell": 704277,
+      "effect": 0,
+      "relative_to": "level_and_spirit",
+      "ratio_to": "heal_full",
+      "min": 0.298,
+      "max": 0.3001
+    },
+    {
+      "action": "set_aura",
+      "actor": "ally",
+      "spell": 704277,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 807533,
+      "stacks": 3
+    },
+    {
+      "action": "set_health",
+      "actor": "ally",
+      "value": 1000,
+      "maximum": 30000
+    },
+    {
+      "action": "cast",
+      "label": "Ember Touch on the damaged ally",
+      "actor": "caster",
+      "spell": 572894,
+      "target": "ally"
+    },
+    {
+      "action": "wait",
+      "label": "Let the heal land and the 1.5 s global cooldown end",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the Ember Touch on the damaged ally is critical",
+      "actor": "caster",
+      "metric": "spell_heal_count",
+      "spell": 572894,
+      "target": "ally",
+      "critical": true,
+      "equals": 2
+    },
+    {
+      "action": "snapshot",
+      "label": "heal_damaged",
+      "actor": "caster",
+      "metric": "spell_heal_total",
+      "save_as": "heal_damaged",
+      "spell": 572894,
+      "target": "ally",
+      "relative_to": "heal_full"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the heal on the damaged ally is fully effective",
+      "actor": "caster",
+      "metric": "spell_effective_heal_total",
+      "spell": 572894,
+      "target": "ally",
+      "relative_to": "effective_full",
+      "equals": 1,
+      "ratio_to": "heal_damaged"
+    },
+    {
+      "action": "assert",
+      "label": "The damaged ally gets the shield too",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 704277,
+      "caster": "caster",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The same heal on a damaged ally gives the same shield: 30% of the heal plus the level term and 30% of the caster's Spirit",
+      "actor": "ally",
+      "metric": "aura_amount",
+      "spell": 704277,
+      "effect": 0,
+      "relative_to": "level_and_spirit",
+      "ratio_to": "heal_damaged",
+      "min": 0.298,
+      "max": 0.3001
+    },
+    {
+      "action": "set_aura",
+      "actor": "ally",
+      "spell": 704277,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "healer",
+      "spell": 807533,
+      "stacks": 3
+    },
+    {
+      "action": "set_health",
+      "actor": "ally",
+      "value": 1000,
+      "maximum": 30000
+    },
+    {
+      "action": "cast",
+      "label": "Non-critical Ember Touch on the damaged ally",
+      "actor": "healer",
+      "spell": 572894,
+      "target": "ally"
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the second healer's Ember Touch landed",
+      "actor": "healer",
+      "metric": "spell_heal_count",
+      "spell": 572894,
+      "target": "ally",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the second healer's Ember Touch is not critical",
+      "actor": "healer",
+      "metric": "spell_heal_count",
+      "spell": 572894,
+      "target": "ally",
+      "critical": true,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "A non-critical heal applies no shield",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 704277,
+      "equals": 0
+    }
+  ]
+}

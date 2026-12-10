@@ -21,6 +21,8 @@ enum RunemasterRunicTalentSpells : uint32
 };
 
 constexpr uint32 ASCENSION_EFFECT_REDUCE_COOLDOWN_PCT = 192;
+constexpr float GRANITE_SHIELD_ATTACK_POWER = 0.1f;
+constexpr float GRANITE_SHIELD_SPELL_POWER = 0.3f;
 
 bool HasOwnEarthTattoo(Unit const* unit)
 {
@@ -54,6 +56,23 @@ class aura_ascension_runemaster_granite_shield : public AuraScript
     {
         OnEffectPeriodic += AuraEffectPeriodicFn(aura_ascension_runemaster_granite_shield::RequireEarthTattoo,
             EFFECT_0, SPELL_AURA_PERIODIC_TRIGGER_SPELL);
+    }
+};
+
+class runemaster_granite_shield_scaling : public UnitScript
+{
+public:
+    runemaster_granite_shield_scaling() : UnitScript("runemaster_granite_shield_scaling", true,
+        {UNITHOOK_MODIFY_SPELL_EFFECT_BASE_VALUE}) { }
+
+    void ModifySpellEffectBaseValue(Unit const* caster, SpellInfo const* info, uint8 index, float& value) override
+    {
+        if (!caster || info->Id != SPELL_GRANITE_SHIELD || index != EFFECT_0 || !caster->IsPlayer() ||
+            caster->getClass() != CLASS_SPIRIT_MAGE)
+            return;
+        int32 const spellPower = const_cast<Unit*>(caster)->SpellBaseDamageBonusDone(info->GetSchoolMask());
+        value += std::max(0.0f, caster->GetTotalAttackPowerValue(BASE_ATTACK)) * GRANITE_SHIELD_ATTACK_POWER +
+            float(std::max(0, spellPower)) * GRANITE_SHIELD_SPELL_POWER;
     }
 };
 
@@ -139,6 +158,7 @@ class spell_ascension_runemaster_protective_warding : public SpellScript
 void AddSC_AscensionRunemasterRunicTalents()
 {
     RegisterSpellScript(aura_ascension_runemaster_granite_shield);
+    new runemaster_granite_shield_scaling();
     RegisterSpellScript(aura_ascension_runemaster_wind_walker);
     RegisterSpellScript(aura_ascension_runemaster_speed_rune_stealth);
     RegisterSpellScript(spell_ascension_runemaster_protective_warding);

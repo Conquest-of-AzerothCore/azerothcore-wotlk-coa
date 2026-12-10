@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "Vaults of the Inquisition and Road to De Other Side Heroic/Mythic templates hit a level 60 player as their logs",
-  "contract": "The Heroic/Mythic templates (+100000/+200000) of both custom dungeons are level 60 and take no DestinyWeaver or dungeon multiplier, so their blow is the DamageModifier times 118.3 per point for class 1 and 112.4 for class 2 (open world, level 60 viewer, before armor). Mythic follows the 2026-08-05 Mythic logs: Inquisitorial Torturer (362733) 479, Merciless Echo (362700) 1261, The Deceiver's Presence (362704, class 2) 1921, Interstitial Wanderer (362765) 805. Heroic is Mythic / 2.5 for trash: Torturer (262733) 192. Before this, c = 857.1 per point was assumed and the Deceiver hit a level 60 player for 63 on Heroic (#10053).",
+  "contract": "The Heroic/Mythic templates (+100000/+200000) of both custom dungeons are level 60 and take no DestinyWeaver or dungeon multiplier, so their blow is the DamageModifier times 118.3 per point for class 1 and 112.4 for class 2 (open world, level 60 viewer, before armor). Mythic follows the 2026-08-05 Mythic logs: Inquisitorial Torturer (362733) 479, Interstitial Wanderer (362765) 805. Mythic boss tuning round 1 raised two bosses over their logs: Merciless Echo (362700) x3 from 1261 to 3783, The Deceiver's Presence (362704, class 2) x2 from 1921 to 3842. Heroic is Mythic / 2.5 for trash: Torturer (262733) 192. Before this, c = 857.1 per point was assumed and the Deceiver hit a level 60 player for 63 on Heroic (#10053).",
   "timeout_ms": 60000,
   "location": {
     "map": 0,
@@ -82,21 +82,21 @@
     },
     {
       "action": "assert",
-      "label": "Mythic Merciless Echo hits for about 1261, as in the Mythic log",
+      "label": "Mythic Merciless Echo hits for about 3783, three times the Mythic log after tuning round 1",
       "actor": "tank",
       "metric": "script_melee_hit_taken",
       "target": "echo_m",
-      "min": 1185.3,
-      "max": 1336.7
+      "min": 3556.0,
+      "max": 4010.0
     },
     {
       "action": "assert",
-      "label": "Mythic The Deceiver's Presence hits for about 1921, as in the Mythic log",
+      "label": "Mythic The Deceiver's Presence hits for about 3842, twice the Mythic log after tuning round 1",
       "actor": "tank",
       "metric": "script_melee_hit_taken",
       "target": "deceiver_m",
-      "min": 1805.7,
-      "max": 2036.3
+      "min": 3611.4,
+      "max": 4072.6
     },
     {
       "action": "assert",

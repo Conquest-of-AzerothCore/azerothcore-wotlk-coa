@@ -1,0 +1,122 @@
+{
+  "schema": 1,
+  "name": "Storm Alert Rank 3 continues the Storm Alert chain",
+  "contract": "Owner answer Q-sb-1 A (2026-12-07): Storm Alert Rank 3 707906 continues the Storm Alert chain after Rank 2 707905. Server DBC: 707044 SpellLevel 8 DurationIndex 1 (10000 ms), 707905 SpellLevel 32 DurationIndex 8 (15000 ms), 707906 SpellLevel 56 DurationIndex 18 (20000 ms), all aura 7 MOD_FEAR on TARGET_UNIT_TARGET_ENEMY, CastingTimeIndex 90 (1700 ms) for 707906. spell_ranks held only 707044 rank 1 and 707905 rank 2, and AscensionSpellProgressionData.h chained only 707905 to 707044, so Rank 3 stood alone as rank 1 of its own chain. After rev_20261207_06_stormbringer_storm_alert_rank_3.sql and the progression row {16, 707044, 707906, 56}, a level-60 Stormbringer that learns Ranks 1, 2 and 3 holds 707906 as rank 3 of the 707044 chain with 707906 active, and its Rank 3 cast fears a hostile creature (entry 38, faction 14, not fear-immune) for 20000 ms. Storm Alert is a non-passive mana spell, so SpellInfo::IsStackableWithRanks is true and native Player::addSpell keeps its lower ranks active, as for every such chain; the scenario does not read them. No random term other than the spell hit roll, removed by spell hit rating 10000.",
+  "timeout_ms": 60000,
+  "players": [
+    {
+      "id": "storm",
+      "race": 1,
+      "class": 16,
+      "level": 60,
+      "spell_hit_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "feared",
+      "owner": "storm",
+      "entry": 38,
+      "faction": 14,
+      "level": 60,
+      "health": 50000000,
+      "distance": 8,
+      "stationary": true
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let level scaling settle",
+      "ms": 5000
+    },
+    {
+      "action": "learn",
+      "actor": "storm",
+      "spell": 707044
+    },
+    {
+      "action": "learn",
+      "actor": "storm",
+      "spell": 707905
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Rank 2 707905 is the active Storm Alert",
+      "actor": "storm",
+      "metric": "spell_active",
+      "spell": 707905,
+      "equals": 1
+    },
+    {
+      "action": "learn",
+      "actor": "storm",
+      "spell": 707906
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: 707906 is rank 3 of its chain (rank 1 when unchained)",
+      "actor": "storm",
+      "metric": "spell_rank",
+      "spell": 707906,
+      "equals": 3
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the chain of 707906 starts at Storm Alert 707044",
+      "actor": "storm",
+      "metric": "first_rank_spell",
+      "spell": 707906,
+      "equals": 707044
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the caster knows Rank 3 707906",
+      "actor": "storm",
+      "metric": "knows_spell",
+      "spell": 707906,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Rank 3 707906 is the active Storm Alert",
+      "actor": "storm",
+      "metric": "spell_active",
+      "spell": 707906,
+      "equals": 1
+    },
+    {
+      "action": "cast",
+      "actor": "storm",
+      "spell": 707906,
+      "target": "feared"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Storm Alert Rank 3 cast is accepted",
+      "actor": "storm",
+      "metric": "cast_failure",
+      "spell": 707906,
+      "equals": 0,
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Storm Alert Rank 3 fears the hostile creature",
+      "actor": "feared",
+      "metric": "aura",
+      "spell": 707906,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the Rank 3 fear lasts 20000 ms (Rank 2 lasts 15000)",
+      "actor": "feared",
+      "metric": "aura_duration_ms",
+      "spell": 707906,
+      "min": 19000,
+      "max": 20000
+    }
+  ]
+}

@@ -13,7 +13,8 @@
     "Flame Salvo and no Frost Salvo, and every salvo carries 6% of spell power (Drink Fel Infusion 44505 supplies",
     "+2000). The 'all enemies' wording against the salvos' MaxAffectedTargets 4 is not covered. The gain per",
     "point of spell power is 0.06 times the caster's own percentage damage-done multipliers (1.11 for this fixture:",
-    "the unmodified salvo reads 1110 of 1000), hence windows of 0.059-0.07; before the fix it read 0 and 0.8."
+    "the unmodified salvo reads 1110 of 1000), hence windows of 0.059-0.07; before the fix it read 0 and 0.8.",
+    "Spell penetration 823764 removes the monster resistance roll."
   ],
   "timeout_ms": 120000,
   "location": {"map": 0, "x": -8949.95, "y": -132.493, "z": 83.5312, "o": 0},
@@ -27,6 +28,8 @@
   ],
   "steps": [
     {"action": "wait", "label": "Let spawn AI settle", "ms": 3000},
+    {"action": "set_aura", "label": "SETUP: spell penetration 823764 removes the monster resistance roll",
+      "actor": "rm", "spell": 823764, "stacks": 1},
     {"action": "learn", "actor": "rm", "spell": 804550},
 
     {"action": "snapshot", "actor": "rm", "metric": "spell_damage_done", "spell": 800730, "target": "target",

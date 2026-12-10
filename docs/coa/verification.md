@@ -133,6 +133,12 @@ worktree's worldserver reads module configs from its own `<CONF_DIR>/modules`, s
 `server_modules_dir` to it. Run `--plan` in the worktree to see what is still missing, or verify from the
 primary checkout when that is possible.
 
+An existing build directory does not pick up source files that a merge of `main` added. After such a merge, rerun
+the CMake configure step (`cmake -S . -B <build directory>`) and delete the stale precompiled headers
+(`find <build directory> -name 'cmake_pch.hxx.gch' -delete`) before building. Seen on 2026-12-01: first
+`'AscensionBattlegroundBracketsPolicy' has not been declared` from a stale `cmake_pch.hxx.gch`, then undefined
+`AddSC_*` and `Add*Scripts` symbols at link from a `build.ninja` older than the merge.
+
 The first build of a worktree can reuse another worktree's objects through ccache when both use the same cache
 and `CCACHE_BASEDIR` covers both checkouts. Outside the paths `CCACHE_BASEDIR` rewrites, only `Config.cpp` and
 `GitRevision.cpp` embed the checkout path, so precompiled headers and the unit tests also hit with GCC. Clang
@@ -147,10 +153,13 @@ Stages run in this order. Each reports `passed`, `failed`, `unavailable` (a prer
    registrations and the tooling test suites. See [Source comparison base](#source-comparison-base). Its
    commands run concurrently (`--jobs N`, default the CPU count; each command isolates its own temp directories
    and mocked tools, so none of them share state); the stage's wall time is close to its single slowest command.
-   Every command times out after 120 s, except the heavy ones (`test_kinds.py`, `test_coverage.py` and the
-   `snapshots.py check` commands), which get 240 s because they take 50 to 120 s on a quiet machine and pass the
-   120 s limit when other builds or gameplay runs share the CPU. At most `--heavy-jobs N` of those run at the same
-   time (default 6); the others wait for a slot, and the timeout counts only from the moment a command starts.
+   Every command times out after 300 s, except the heavy ones (`test_kinds.py`, `test_coverage.py` and the
+   `snapshots.py check` commands), which get 600 s. A command that runs past its limit fails, even while it is
+   still making progress, so the limits leave room for a loaded machine. On 2026-12-07, `test_behaviours.py` took
+   101 to 118 s and `test_kinds.py` 216 to 230 s on a quiet machine; when other builds or gameplay runs shared the
+   CPU they took up to 123 s and 262 s, past the former 120 s and 240 s limits. At most `--heavy-jobs N` of those
+   run at the same time (default 6); the others wait for a slot, and the timeout counts only from the moment a
+   command starts.
    The snapshot checks write their generated scenarios under the system temp directory: when `/tmp` is small or
    under a quota (a failure reads `Disk quota exceeded`), set `TMPDIR` to a directory on a larger disk before
    running `verify_all.py` or `coa-verify`.
@@ -200,8 +209,9 @@ disable the others, so pair it with `--stages`; a filter for a stage that is not
   only, is reported separately, is excluded from registered numerical checks and is never labeled combined
   verification. It must still pass for the gameplay stage to pass, and a selection of exploratory files only
   leaves the stage `unavailable` (`INCOMPLETE`) even when they pass. `@FILE` reads arguments from a file, one per
-  line, so a selection of thousands of files fits one run; on Windows a selection beyond the command-line limit
-  reaches the gameplay runner through `gameplay-scenarios.txt` in the output directory.
+  line, so a selection of thousands of files fits one run; a selection beyond the command-line limit (Windows:
+  32,767 characters; elsewhere: half of the system's `ARG_MAX`) reaches the gameplay runner through
+  `gameplay-scenarios.txt` in the output directory.
 - `--spell ID`, `--quest ID`, `--query TEXT`: select gameplay scenarios through the catalog, as
   `apps/coa-gameplay-test/catalog.py` does.
 - `--harness NAME ...`: harness scripts by directory name or file stem.
@@ -213,13 +223,23 @@ disable the others, so pair it with `--stages`; a filter for a stage that is not
 - `--gameplay-clock simulated|real` (default `simulated`), `--gameplay-lanes N` (1-15, default 15, simulated
   only) and `--gameplay-db-workers N` (1-32, default `gameplay_db_workers`, simulated only): see
   [Gameplay queue mode](#gameplay-queue-mode) and [Character database](#character-database).
+- `--gameplay-cpu-spread` (default off, simulated only, Linux): starts simulated worldserver `k` pinned to the CPUs
+  of L3 cache group `k` mod the number of groups when the runner's CPUs span at least two readable groups, and pins
+  nothing otherwise; see [Several simulated servers](#several-simulated-servers).
 
 Companion scenarios required by a registered numerical check are added to any gameplay selection. All selected
-definitions are validated before a server starts. `--jobs N` sets build, unit and harness parallelism;
+definitions are validated before a server starts: `verify_all.py` refuses an invalid scenario file before any stage
+runs, validating 64 files or more in `--jobs` worker processes (the first invalid file in selection order is
+reported), and writes `validated-scenarios.json` in the output directory, a receipt with the SHA-256 of each
+exploratory file's validated bytes. It passes the receipt as `batch.py --validated`; the runner still reads every
+file and skips its own validation only for a file whose current bytes match its receipt entry, so a file changed in
+between is validated again. `batch.py` run without `--validated` validates every file itself. `--jobs N` sets
+build, unit and harness parallelism and the scenario-file validation workers;
 `--gameplay-jobs N` sets the number of gameplay worldservers: 1 by default on the simulated clock
 ([several simulated servers](#several-simulated-servers)), `gameplay_jobs` on the real clock. When the gameplay
-stage is selected, a `--gameplay-lanes` or `--gameplay-db-workers` above 1 is rejected with the real clock; the
-`gameplay_jobs` setting applies only to the real clock and `gameplay_db_workers` only to the simulated clock.
+stage is selected, a `--gameplay-lanes` or `--gameplay-db-workers` above 1, or `--gameplay-cpu-spread`, is rejected
+with the real clock; the `gameplay_jobs` setting applies only to the real clock and `gameplay_db_workers` only to
+the simulated clock.
 
 ```sh
 python -B tools/verify_all.py --stages source --base origin/main
@@ -278,10 +298,15 @@ The `conformance` suite also regenerates every finished class and compares it wi
 (`conformance/snapshots/<class>.json`, ADR 0590); without the DBC set, as in GitHub CI, that check is skipped, so the
 local source stage is mandatory before a PR. When the diff touches a shared engine file (`ENGINE_FILES` in
 `tools/check_source.py`: `Unit.cpp`, `StatSystem.cpp`, `Spell.cpp`, `SpellEffects.cpp`, `SpellAuraEffects.cpp`,
-`SpellInfo.cpp`, `SpellMgr.cpp`, ...), the source stage prints, and `report.json` keeps under the source summary's
-`conformance_reruns`, the gameplay rerun each finished class needs: generate, `--stages build,gameplay --scenario`,
-`compare`, and `diff` against the class's count of record. It does not fail the stage (ADR 0591); the rerun is still
-required ([class conformance guide](class-conformance.md#145-guards-for-finished-classes)).
+`SpellInfo.cpp`, `SpellMgr.cpp`, ...) or a shared CoA file, the source stage prints, and `report.json` keeps under the
+source summary's `conformance_reruns`, `conformance.py rerun --short --records <count-of-record map>` (ADR 1437, ADR
+1632, ADR 1705), the map being `records.json` of a clone of
+[coa-conformance-records](https://github.com/Conquest-of-AzerothCore/coa-conformance-records). Apply the
+strict-necessity triage in [class conformance guide](class-conformance.md#145-guards-for-finished-classes) (skip Tier 0
+out-of-scope changes, target Tier 1 bounded changes to `<= 4` classes, run `--short` for Tier 2 changes (`> 4` finished
+classes or unbounded combat scope), and record the tier and rationale in the PR); it never fails the source stage
+(`enforced: false`, ADR 0591). A changed file of a finished class prints an advisory `--class N --short` rerun
+(ADR 1439, ADR 1705).
 
 ## Results and exit codes
 
@@ -289,10 +314,15 @@ Output defaults to a new `.cache/verify-all/<UTC YYYYmmdd-HHMMSS>/` directory (w
 that exists); `--output DIR` selects another, which must be new or empty.
 
 - `report.json`: `schema`, overall `status`, `stages` (each with `status`, `seconds`, `summary` and `log`), the
-  resolved settings (paths only), `output` and the total `seconds`. The gameplay summary repeats the batch
+  resolved settings (paths only), `output`, the total `seconds` and `machine`: `start` (taken before the first stage,
+  so every worldserver counted there is foreign) and `end` (taken after the stages, also on interrupt), each with the
+  `load_average`, the number of running `worldserver` processes and the `cpus`. The gameplay summary repeats the batch
   `counts`, the `verification` status, `clock`, `lanes`, `failed_cases`, `acceleration_sensitive`,
   `batch_sensitive`, `isolated_only`, `exploratory` and the `batch_failures` that belong to no case.
 - `<stage>.log`: the output of each stage.
+- `gameplay-scenarios.txt`: the selection list file, written only when the selection exceeds the command-line limit.
+- `validated-scenarios.json`: the validation receipt (`schema` 1, `clock`, `files`: resolved scenario path to the
+  SHA-256 of the bytes `verify_all.py` validated), written when the gameplay selection holds exploratory files.
 - `gameplay/`: the gameplay stage's result tree, described below.
 
 The console prints one line per stage and finishes with `VERIFY ALL: PASSED|FAILED|INCOMPLETE <report path>`.
@@ -402,9 +432,10 @@ the `batch.py` defaults (`--step-ms`, `--active-wait-cap-ms`, `--poll-cap-ms`), 
 change. `wait`, `within_ms` and step `elapsed_ms` use game time on both clocks; on the real clock it follows the
 wall clock at world-tick resolution. `timeout_ms` covers the real setup time until every actor is ready plus the
 game time after that, and the server fails a case that runs three times `timeout_ms` of real time from admission.
-An accelerated case may set `timeout_ms` up to one hour of game time under either schema; at real pace (the real
+An accelerated case may set `timeout_ms` up to two hours of game time under either schema; at real pace (the real
 clock, single mode and a `pace: real` diagnostic) the cap stays 10 minutes under schema 1 and 20 minutes under
-schema 2 ([ADR 0139](../adr/0139-accelerated-scenarios-may-run-an-hour-of-game-time.md)). Catalog definitions keep
+schema 2 ([ADR 0139](../adr/0139-accelerated-scenarios-may-run-an-hour-of-game-time.md),
+[ADR 1552](../adr/1552-accelerated-scenarios-may-run-two-hours-of-game-time.md)). Catalog definitions keep
 the real-pace cap so that they run on both clocks; only a `--scenario` file outside the catalog can use the longer
 one, and `verify_all.py --gameplay-clock real` rejects such a file before any stage. The hang rule below scales
 with the case's own `timeout_ms`, so only a case that asks for more time waits longer before it counts as hung.
@@ -439,6 +470,10 @@ A simulated verdict can differ from a real-clock one for these reasons:
   its result, fails the batch. With one case running on a server that has not returned a result yet, it fails
   only that case. A real-pace retry is available only through the explicit diagnostic option. See
   [Server failures](#server-failures).
+- Simulated-only engine shortcuts: on the simulated clock, non-player objects on a map's update list that share
+  no phase with a lane or its actors are not updated (`CoAGameplayTest.FreezeUnseenWorld`, on by default), and
+  each map clears its marked-cells bitset only on the 30 s update-list recheck instead of on every update. Neither
+  shortcut runs on the real clock ([ADR 1440](../adr/1440-simulated-clock-tick-cuts-stay-behind-the-test-mode.md)).
 
 ### Accelerated verdicts and optional diagnostics
 
@@ -511,6 +546,33 @@ A simulated server that exits before it becomes ready fails the batch when the r
 servers; a run that starts one server restarts it as before. Its slot's world copy is dropped, since the SQL
 updater may already have changed it before the startup barrier, and the next run copies it again.
 
+On a CPU with several L3 caches, the kernel can place the world thread of every server on the same L3, where the
+servers evict each other's data. `--gameplay-cpu-spread` (`batch.py --cpu-spread`, default off) reads the L3 groups
+from `/sys/devices/system/cpu/cpu*/cache/index*/` (the `level` 3 entry's `shared_cpu_list`), keeps the CPUs the
+runner may run on (`os.sched_getaffinity(0)`), orders the groups by their lowest CPU and starts the server of slot
+`k` with its CPU affinity set to group `k` mod the number of groups; the server's threads inherit it. The runner
+sets the affinity on the thread that starts the server just before the start and restores it right after; if the
+restore fails, the runner thread keeps the group mask (recorded as `cpu_affinity_error`) and the processes it starts
+later for that slot inherit it. Single-mode reruns start unpinned. Nothing is pinned on a host other than Linux, with
+fewer than two groups or when the topology cannot be read; a failed affinity call starts that server unpinned.
+Neither fails the run: `gameplay.json` records each server's `cpu_affinity` (the CPU list, or null) with a
+`cpu_affinity_error` when a call failed, and `simulation` records `cpu_spread` (asked or not), `cpu_groups` and
+`cpu_spread_skipped` (why nothing was pinned). The gameplay log prints a `CPU SPREAD` line.
+
+Measured on a Ryzen 9 5950X (two 8-core chiplets with one 32 MiB L3 each) on 2026-11-30, Necromancer, 3,734 cases
+(`.agents/plans/faster-test-execution/scaling/results.md`, `diagnosis.md`, `measurements/baseline-results.md`):
+gameplay took 609.6 and 627.6 s with 2 servers, 537.9 and 521.0 s with 4 unpinned servers (1.15x and 1.19x faster than
+the mean of the two 2-server runs, 618.6 s; derived) and 360.8 s with 4 servers spread by `--gameplay-cpu-spread`
+(one run, 1.71x faster than 2 servers; derived). In the diagnosis, the kernel kept 96-100% of the world-thread samples
+on one chiplet with 4 unpinned servers. On a 934-case subset measured live, instructions per cycle were 1.33 at 2
+servers, 0.745 at 4 unpinned and 1.24 at 4 pinned two per chiplet with `taskset`; the subset's per-tick slowdown at 4
+unpinned servers was 1.80x (1.708x over the full reruns). With two L3 groups, a fifth server puts three world threads
+on one L3 again. On a CPU with one L3 the option pins nothing.
+
+A measured run compares a before and an after run made in one session on the same machine state, with nothing else
+running meanwhile (no build, no other gameplay run, no other agent's work), and with `--gameplay-cpu-spread` when it
+starts several simulated servers. `conformance.py rerun` records the machine load in `rerun.json`.
+
 Every server costs memory and MySQL resources. Measured on one workstation on 2026-10-25 with the vanilla dungeon
 set and the default 16 character database workers (measurements, not guarantees): about 7,700 prepared statements
 on the MySQL server and a peak of 5.1 GB RSS per worldserver, plus a full world copy on first use of each slot.
@@ -575,8 +637,9 @@ report both outcomes and repair the discrepancy. A slower pass does not qualify 
   runner allows `timeout_ms / 1000 + 60` seconds before it treats the case as hung.
 - Invalid scenario data fails only that case. Proc counters, regeneration suppression, snapshots, actors and
   every other per-scenario record start empty for each case.
-- After every case, pass or fail, the server despawns the fixture creatures, leaves the case's groups, logs
-  out its players and drops pending harness queries. When a character name can be reused (one lane, or an
+- After every case, pass or fail, the server despawns the fixture creatures, their summons and every summon
+  without a summoner left in the lane's phase on the fixtures' maps, leaves the case's groups, logs out its
+  players and drops pending harness queries. When a character name can be reused (one lane, or an
   explicit fixture `name`), it then deletes the case accounts with their characters and checks every 50 ms whether
   the accounts and character names are gone, deleting again whatever is still visible. The first check that
   finds none releases the lane; teardown does not wait for character writes still queued at that moment, so a

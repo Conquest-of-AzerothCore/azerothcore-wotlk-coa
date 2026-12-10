@@ -111,6 +111,15 @@ void UndoOne(Player* player, Item* item, uint32 count)
 }
 }
 
+bool CanWield(Player const* player, ItemTemplate const* proto)
+{
+    if (!proto || player->CanUseItem(proto) != EQUIP_ERR_OK)
+        return false;
+    if (proto->GetSkill() && !player->GetSkillValue(proto->GetSkill()))
+        return false;
+    return proto->InventoryType != INVTYPE_WEAPONOFFHAND || player->CanDualWield();
+}
+
 bool Deliver(Player* player, std::vector<Reward> const& rewards, Item* cache, CoAEconomyRow const* tag)
 {
     if (rewards.empty())

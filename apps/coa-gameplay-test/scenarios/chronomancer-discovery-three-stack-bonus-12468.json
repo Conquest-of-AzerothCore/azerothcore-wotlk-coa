@@ -6,8 +6,8 @@
     "EFFECT_1 triggers the bonus Arcane hit 806201. The tooltip grants that hit only 'At 3 stacks, your next Wand of",
     "Time or Artificer's Wand', which then consumes Discovery through Discovery Trigger 524963 (REMOVE_AURA 704197).",
     "Before the fix every wand hit also fired 806201 and nothing removed the stacks (#12468). Three Artificer's Wand",
-    "561064 hits build three stacks with no bonus hit; the fourth hit deals exactly one 806201 hit and removes",
-    "Discovery; the fifth starts a new stack without another bonus hit. Hit rating makes every hit land."
+    "561357 casts build three stacks (one per cast) with no bonus hit; the fourth cast deals exactly one 806201 hit and",
+    "removes Discovery; the fifth starts a new stack without another bonus hit. Hit rating makes every hit land."
   ],
   "timeout_ms": 90000,
   "players": [
@@ -28,9 +28,10 @@
     { "action": "add_item", "actor": "chronomancer", "item": 5069 },
     { "action": "equip", "actor": "chronomancer", "item": 5069, "slot": 17 },
     { "action": "learn", "actor": "chronomancer", "spell": 500116 },
-    { "action": "learn", "actor": "chronomancer", "spell": 561064 },
+    { "action": "learn", "actor": "chronomancer", "spell": 561357 },
+    { "action": "learn", "actor": "chronomancer", "spell": 804478 },
     { "action": "wait", "ms": 1000 },
-    { "action": "cast", "actor": "chronomancer", "spell": 561064, "target": "dummy" },
+    { "action": "cast", "actor": "chronomancer", "spell": 561357, "target": "dummy" },
     {
       "action": "assert",
       "label": "First wand hit grants one Discovery stack",
@@ -41,8 +42,8 @@
       "equals": 1,
       "within_ms": 5000
     },
-    { "action": "wait", "ms": 500 },
-    { "action": "cast", "actor": "chronomancer", "spell": 561064, "target": "dummy" },
+    { "action": "wait", "ms": 3500 },
+    { "action": "cast", "actor": "chronomancer", "spell": 561357, "target": "dummy" },
     {
       "action": "assert",
       "label": "Second wand hit grants a second stack",
@@ -53,8 +54,8 @@
       "equals": 2,
       "within_ms": 5000
     },
-    { "action": "wait", "ms": 500 },
-    { "action": "cast", "actor": "chronomancer", "spell": 561064, "target": "dummy" },
+    { "action": "wait", "ms": 3500 },
+    { "action": "cast", "actor": "chronomancer", "spell": 561357, "target": "dummy" },
     {
       "action": "assert",
       "label": "Third wand hit grants a third stack",
@@ -75,7 +76,7 @@
       "target": "dummy",
       "equals": 0
     },
-    { "action": "cast", "actor": "chronomancer", "spell": 561064, "target": "dummy" },
+    { "action": "cast", "actor": "chronomancer", "spell": 561357, "target": "dummy" },
     {
       "action": "assert",
       "label": "The wand hit at three stacks deals the Discovery bonus hit",
@@ -96,8 +97,8 @@
       "equals": 0,
       "within_ms": 5000
     },
-    { "action": "wait", "ms": 500 },
-    { "action": "cast", "actor": "chronomancer", "spell": 561064, "target": "dummy" },
+    { "action": "wait", "ms": 3500 },
+    { "action": "cast", "actor": "chronomancer", "spell": 561357, "target": "dummy" },
     {
       "action": "assert",
       "label": "The next wand hit starts a new stack",

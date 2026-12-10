@@ -1,0 +1,447 @@
+{
+  "schema": 1,
+  "name": "Bronze Timeways grants 2 Endless Sands per Correct the Mistake cast, whatever the targets healed (class ADR 0012)",
+  "contract": [
+    "Bronze Timeways 807309 reads \"Casting Correct the Mistake now grants 2 stacks of Endless Sands.\" Spell.dbc:",
+    "two aura 42 effects, both triggering Endless Sands 806728 (StackAmount 5, 15 s). The hit-phase spell_proc",
+    "row (rev_20260919_74) fired both effects once per healed unit: 2 / 4 / 5 / 5 stacks for 0 / 1 / 2 / 3 allies",
+    "(lot H2). Live log 94 (2026-08-08) shows casts healing 5 units end at 4 stacks from 2 and from 1, never at",
+    "the cap. The class contract turns both proc effects into dummies and the class cast hook casts Endless Sands",
+    "once per neutralised effect (two) after each completed, non-triggered Correct the Mistake cast (every rank",
+    "of the 572352 chain) by a caster who has the talent (class ADR 0012). Arms: no talent 0; 1 ally 2; 3 allies",
+    "2; from 4 stacks 5 (cap). Each arm checks that every grouped ally was healed; the caster is healed too. The",
+    "0-ally cast (2) is chronomancer-bronze-timeways-endless-sands."
+  ],
+  "timeout_ms": 90000,
+  "players": [
+    {
+      "id": "caster",
+      "race": 1,
+      "class": 22,
+      "level": 60,
+      "spell_hit_rating": 10000
+    },
+    {
+      "id": "ally",
+      "race": 1,
+      "class": 22,
+      "level": 60,
+      "spell_hit_rating": 10000
+    },
+    {
+      "id": "ally2",
+      "race": 1,
+      "class": 22,
+      "level": 60,
+      "spell_hit_rating": 10000
+    },
+    {
+      "id": "ally3",
+      "race": 1,
+      "class": 22,
+      "level": 60,
+      "spell_hit_rating": 10000
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let spawn AI and level scaling settle",
+      "ms": 5000
+    },
+    {
+      "action": "group",
+      "actor": "caster",
+      "target": "ally"
+    },
+    {
+      "action": "relocate",
+      "actor": "ally",
+      "dx": 3.0
+    },
+    {
+      "action": "relocate",
+      "actor": "ally2",
+      "dx": 4.0
+    },
+    {
+      "action": "relocate",
+      "actor": "ally3",
+      "dx": 4.5
+    },
+    {
+      "action": "learn",
+      "actor": "caster",
+      "spell": 572360
+    },
+    {
+      "action": "set_health",
+      "actor": "caster",
+      "value": 1000
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 806728,
+      "stacks": 0
+    },
+    {
+      "action": "set_health",
+      "actor": "ally",
+      "value": 1000
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_heal_count",
+      "spell": 572360,
+      "target": "ally",
+      "save_as": "heals_0_ally"
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 0,
+      "value": 1376
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 572360,
+      "target": "caster",
+      "ignore_gcd": true,
+      "label": "Correct the Mistake (1 grouped allies, 2500 ms cast)"
+    },
+    {
+      "action": "wait",
+      "ms": 3500
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the cast healed ally",
+      "actor": "caster",
+      "metric": "spell_heal_count",
+      "spell": 572360,
+      "target": "ally",
+      "relative_to": "heals_0_ally",
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "Without Bronze Timeways Correct the Mistake grants no Endless Sands",
+      "actor": "caster",
+      "metric": "aura_stacks",
+      "spell": 806728,
+      "caster": "caster",
+      "equals": 0
+    },
+    {
+      "action": "learn",
+      "actor": "caster",
+      "spell": 807309
+    },
+    {
+      "action": "assert",
+      "label": "Bronze Timeways applies its passive",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 807309,
+      "caster": "caster",
+      "equals": 1,
+      "within_ms": 1000
+    },
+    {
+      "action": "set_health",
+      "actor": "caster",
+      "value": 1000
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 806728,
+      "stacks": 0
+    },
+    {
+      "action": "set_health",
+      "actor": "ally",
+      "value": 1000
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_heal_count",
+      "spell": 572360,
+      "target": "ally",
+      "save_as": "heals_1_ally"
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 0,
+      "value": 1376
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 572360,
+      "target": "caster",
+      "ignore_gcd": true,
+      "label": "Correct the Mistake (1 grouped allies, 2500 ms cast)"
+    },
+    {
+      "action": "wait",
+      "ms": 3500
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the cast healed ally",
+      "actor": "caster",
+      "metric": "spell_heal_count",
+      "spell": 572360,
+      "target": "ally",
+      "relative_to": "heals_1_ally",
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: one cast healing the caster and 1 ally grants 2 stacks (4 with the per-target proc)",
+      "actor": "caster",
+      "metric": "aura_stacks",
+      "spell": 806728,
+      "caster": "caster",
+      "equals": 2
+    },
+    {
+      "action": "group",
+      "actor": "caster",
+      "target": "ally2"
+    },
+    {
+      "action": "group",
+      "actor": "caster",
+      "target": "ally3"
+    },
+    {
+      "action": "set_health",
+      "actor": "caster",
+      "value": 1000
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 806728,
+      "stacks": 0
+    },
+    {
+      "action": "set_health",
+      "actor": "ally",
+      "value": 1000
+    },
+    {
+      "action": "set_health",
+      "actor": "ally2",
+      "value": 1000
+    },
+    {
+      "action": "set_health",
+      "actor": "ally3",
+      "value": 1000
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_heal_count",
+      "spell": 572360,
+      "target": "ally",
+      "save_as": "heals_3_ally"
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_heal_count",
+      "spell": 572360,
+      "target": "ally2",
+      "save_as": "heals_3_ally2"
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_heal_count",
+      "spell": 572360,
+      "target": "ally3",
+      "save_as": "heals_3_ally3"
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 0,
+      "value": 1376
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 572360,
+      "target": "caster",
+      "ignore_gcd": true,
+      "label": "Correct the Mistake (3 grouped allies, 2500 ms cast)"
+    },
+    {
+      "action": "wait",
+      "ms": 3500
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the cast healed ally",
+      "actor": "caster",
+      "metric": "spell_heal_count",
+      "spell": 572360,
+      "target": "ally",
+      "relative_to": "heals_3_ally",
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the cast healed ally2",
+      "actor": "caster",
+      "metric": "spell_heal_count",
+      "spell": 572360,
+      "target": "ally2",
+      "relative_to": "heals_3_ally2",
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the cast healed ally3",
+      "actor": "caster",
+      "metric": "spell_heal_count",
+      "spell": 572360,
+      "target": "ally3",
+      "relative_to": "heals_3_ally3",
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: one cast healing the caster and 3 allies still grants 2 stacks (5 with the per-target proc)",
+      "actor": "caster",
+      "metric": "aura_stacks",
+      "spell": 806728,
+      "caster": "caster",
+      "equals": 2
+    },
+    {
+      "action": "set_health",
+      "actor": "caster",
+      "value": 1000
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 806728,
+      "stacks": 4
+    },
+    {
+      "action": "set_health",
+      "actor": "ally",
+      "value": 1000
+    },
+    {
+      "action": "set_health",
+      "actor": "ally2",
+      "value": 1000
+    },
+    {
+      "action": "set_health",
+      "actor": "ally3",
+      "value": 1000
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_heal_count",
+      "spell": 572360,
+      "target": "ally",
+      "save_as": "heals_4_ally"
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_heal_count",
+      "spell": 572360,
+      "target": "ally2",
+      "save_as": "heals_4_ally2"
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_heal_count",
+      "spell": 572360,
+      "target": "ally3",
+      "save_as": "heals_4_ally3"
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 0,
+      "value": 1376
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 572360,
+      "target": "caster",
+      "ignore_gcd": true,
+      "label": "Correct the Mistake (3 grouped allies, 2500 ms cast)"
+    },
+    {
+      "action": "wait",
+      "ms": 3500
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the cast healed ally",
+      "actor": "caster",
+      "metric": "spell_heal_count",
+      "spell": 572360,
+      "target": "ally",
+      "relative_to": "heals_4_ally",
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the cast healed ally2",
+      "actor": "caster",
+      "metric": "spell_heal_count",
+      "spell": 572360,
+      "target": "ally2",
+      "relative_to": "heals_4_ally2",
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the cast healed ally3",
+      "actor": "caster",
+      "metric": "spell_heal_count",
+      "spell": 572360,
+      "target": "ally3",
+      "relative_to": "heals_4_ally3",
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "From 4 stacks the cast reaches the cap of 5",
+      "actor": "caster",
+      "metric": "aura_stacks",
+      "spell": 806728,
+      "caster": "caster",
+      "equals": 5
+    }
+  ]
+}

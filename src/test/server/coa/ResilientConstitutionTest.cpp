@@ -3,16 +3,24 @@
 
 using ResilientConstitution::Apply;
 
-TEST(ResilientConstitution, DefaultsHalveHitsAndTakeAFurtherFifthFromCriticals)
+TEST(ResilientConstitution, DefaultsHalveHitsAndTakeAFurtherQuarterFromCriticals)
 {
-    EXPECT_EQ(Apply(1000, false, 50, 20, 100), 500);
-    EXPECT_EQ(Apply(1000, true, 50, 20, 100), 400);
+    EXPECT_EQ(Apply(1000, false, 50, 25, 100), 500);
+    EXPECT_EQ(Apply(1000, true, 50, 25, 100), 375);
 }
 
 TEST(ResilientConstitution, PetsReceiveTheirShareOfBothReductions)
 {
-    EXPECT_EQ(Apply(1000, false, 50, 20, 85), 575);
-    EXPECT_EQ(Apply(1000, true, 50, 20, 85), 477);
+    EXPECT_EQ(Apply(1000, false, 50, 25, 85), 575);
+    EXPECT_EQ(Apply(1000, true, 50, 25, 85), 452);
+}
+
+TEST(ResilientConstitution, ConstantsMatchCoaPassive)
+{
+    EXPECT_EQ(ResilientConstitution::Aura, 560034u);
+    EXPECT_EQ(ResilientConstitution::LegacyAura, 552011u);
+    EXPECT_EQ(ResilientConstitution::DefaultCriticalReductionPct, 25u);
+    EXPECT_EQ(ResilientConstitution::MeleeAvoidanceReductionPct, 8);
 }
 
 TEST(ResilientConstitution, PreviousTenPercentPolicyIsReproducible)

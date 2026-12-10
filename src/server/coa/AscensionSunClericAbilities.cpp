@@ -30,6 +30,13 @@ constexpr uint32 VowOfGrace = 803719;
 constexpr uint32 VowOfGraceArbiterShare = 807446;
 constexpr uint32 Calm = 804057;
 constexpr uint32 CalmUndeadOrDemon = 807778;
+constexpr uint32 Revelation = 503651;
+void KeepRevelationSide(Player* player, Spell* spell)
+{
+    for (TargetInfo& target : *spell->GetUniqueTargetInfo())
+        if (Unit* unit = ObjectAccessor::GetUnit(*player, target.targetGUID))
+            target.effectMask &= ~(1 << (player->IsFriendlyTo(unit) ? EFFECT_0 : EFFECT_1));
+}
 bool SilenceImmune(Unit const* target)
 {
     return target->m_spellImmune[IMMUNITY_MECHANIC].count(MECHANIC_SILENCE) > 0;
@@ -171,6 +178,8 @@ public:
         Player* player = Owner(caster);
         if (!player || caster != player || info->SpellFamilyName != 33)
             return;
+        if (info->Id == Revelation)
+            KeepRevelationSide(player, spell);
         if (spell->IsTriggered())
         {
             if (info->Id == 570034)
@@ -324,7 +333,8 @@ public:
             return;
         if (info->Id == 707774 && damage)
             Copy(player,player,707522,damage / 10);
-        if (info->Id == 707522 && spell->GetCaster() == player && target == player && healing &&
+        uint32 const grossHealing = spell->GetScriptHealingIncludingOverheal();
+        if (info->Id == 707522 && spell->GetCaster() == player && target == player && grossHealing &&
             State(player).gavelHealing && player->HasAura(301011))
         {
             auto allies = Allies(player, player, Radius(301012));
@@ -332,7 +342,7 @@ public:
             if (allies.size() > 5)
                 allies.resize(5);
             bool const appraised = player->HasAura(HolyForm) && player->HasAura(300353);
-            uint32 const shared = CalculatePct(healing, Amount(301011));
+            uint32 const shared = CalculatePct(grossHealing, Amount(301011));
             for (Unit* ally : allies)
             {
                 Copy(player, ally, 301012, shared);

@@ -1,0 +1,128 @@
+{
+  "schema": 1,
+  "name": "Necromancer: Command: Undead does not fire Command: Skeletal Archer (#14830)",
+  "contract": "Command: Undead (504868) reads 'Command your Undead minions to perform a unique attack on your target. Refer to individual Raise spells for their Command effect.' Animate: Skeletal Archer (805040, triggering 500330 to summon 3 Skeletal Archers entry 50076) has no Command clause in its tooltip, whereas Command: Skeletal Archers (504319) and Command: Skeletal Archer (801516) are unobtainable remnants and have 0 events across all 186 live Ascension combat logs (May-Aug 2026: 454 casts of 805040, 28032 casts of Skeletal Arrow 800609, 30413 hits of Command: Skeletal Warriors 570042). Raise a Crypt Fiend (504859, entry 50323) as positive control alongside 3 Skeletal Archers (805040, entry 50076), then cast Command: Undead (504868) twice at a golem: the Crypt Fiend fires Frost-Congealed Barbs (822074) twice while the Skeletal Archers fire 801516 zero times (both spell_go_count and spell_damage_count stay 0) and still fire autonomous Skeletal Arrow (800609).",
+  "timeout_ms": 60000,
+  "location": { "map": 0, "x": -8917.41, "y": -115.853, "z": 82.3711, "o": 0 },
+  "players": [
+    { "id": "n", "race": 5, "class": 23, "level": 60, "spell_hit_rating": 10000 }
+  ],
+  "creatures": [
+    { "id": "golem", "owner": "n", "entry": 36, "level": 60, "health": 1000000, "distance": 15 }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let spawn AI and the Life Force aura settle", "ms": 3000 },
+    {
+      "action": "assert",
+      "label": "SETUP: Command accuracy does not drop casts",
+      "actor": "n",
+      "metric": "spell_hit_chance",
+      "min": 100
+    },
+    { "action": "learn", "actor": "n", "spell": 504859 },
+    { "action": "learn", "actor": "n", "spell": 805040 },
+    { "action": "learn", "actor": "n", "spell": 504868 },
+    { "action": "cast", "label": "Raise: Crypt Fiend", "actor": "n", "spell": 504859 },
+    {
+      "action": "assert",
+      "label": "SETUP: Crypt Fiend raised",
+      "actor": "n",
+      "metric": "owned_creature_count",
+      "entry": 50323,
+      "equals": 1,
+      "within_ms": 8000
+    },
+    { "action": "wait", "label": "Clear GCD after Raise: Crypt Fiend", "ms": 1600 },
+    { "action": "cast", "label": "Animate: Skeletal Archer", "actor": "n", "spell": 805040 },
+    {
+      "action": "assert",
+      "label": "SETUP: three Skeletal Archers animated",
+      "actor": "n",
+      "metric": "owned_creature_count",
+      "entry": 50076,
+      "equals": 3,
+      "within_ms": 3000
+    },
+    { "action": "wait", "label": "Clear GCD and let minions settle", "ms": 1600 },
+    {
+      "action": "assert",
+      "label": "CONTROL: no Frost-Congealed Barbs before Command: Undead",
+      "actor": "n",
+      "metric": "spell_go_count",
+      "spell": 822074,
+      "entry": 50323,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: no Command: Skeletal Archer before Command: Undead",
+      "actor": "n",
+      "metric": "spell_go_count",
+      "spell": 801516,
+      "entry": 50076,
+      "equals": 0
+    },
+    { "action": "set_power", "actor": "n", "power": 6, "value": 1000 },
+    { "action": "cast", "label": "First Command: Undead on the golem", "actor": "n", "spell": 504868, "target": "golem" },
+    {
+      "action": "assert",
+      "label": "POSITIVE CONTROL: Crypt Fiend fires Frost-Congealed Barbs once",
+      "actor": "n",
+      "metric": "spell_go_count",
+      "spell": 822074,
+      "entry": 50323,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    { "action": "wait", "label": "Clear GCD before second Command: Undead", "ms": 1600 },
+    { "action": "cast", "label": "Second Command: Undead on the golem", "actor": "n", "spell": 504868, "target": "golem" },
+    {
+      "action": "assert",
+      "label": "POSITIVE CONTROL: Crypt Fiend fires Frost-Congealed Barbs twice",
+      "actor": "n",
+      "metric": "spell_go_count",
+      "spell": 822074,
+      "entry": 50323,
+      "equals": 2,
+      "within_ms": 2000
+    },
+    { "action": "wait", "label": "Allow any instant Command cast window to settle", "ms": 1000 },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Skeletal Archers never cast Command: Skeletal Archer (spell_go_count)",
+      "actor": "n",
+      "metric": "spell_go_count",
+      "spell": 801516,
+      "entry": 50076,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Command: Skeletal Archer deals zero damage to the golem",
+      "actor": "n",
+      "metric": "spell_damage_count",
+      "spell": 801516,
+      "target": "golem",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "POSITIVE CONTROL: Skeletal Archers focus the target and fire Skeletal Arrow autonomously",
+      "actor": "n",
+      "metric": "spell_go_count",
+      "spell": 800609,
+      "entry": 50076,
+      "min": 1,
+      "within_ms": 6000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Skeletal Archers still have zero Command: Skeletal Archer casts",
+      "actor": "n",
+      "metric": "spell_go_count",
+      "spell": 801516,
+      "entry": 50076,
+      "equals": 0
+    }
+  ]
+}

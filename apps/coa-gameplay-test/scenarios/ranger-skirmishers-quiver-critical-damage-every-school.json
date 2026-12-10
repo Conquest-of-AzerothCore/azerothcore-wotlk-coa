@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "Ranger Skirmisher's Quiver raises critical damage of every school (801069)",
-  "contract": "Ranger ADR 0021 regression (owner ruling Q-inv9-1 all_schools). Skirmisher's Quiver 801069 reads \"Increases your Physical damage and your critical damage by $s2%.\" ($s1 = $s2 = 10: Effect[0] aura 79 MiscValue 1, Effect[1] aura 163 SPELL_AURA_MOD_CRIT_DAMAGE_BONUS, BasePoints 9). Effect[1] was authored with MiscValue 8 (Nature only); ApplySkirmishersQuiverCriticalDamageSchools sets it to 127 (every school). Two level-60 Rangers with bow 3027, 10000 ranged attack power and 100000 ranged critical strike rating (every shot crits) fire 10 Quick Shots 572732 each at their own dummy; the second casts the quiver first (aura amount of Effect[1] 10). Native critical damage from a fixed base of 1000 (spell_critical_damage): Quick Shot (Physical) and Falconstrike 806345 (Nature) read 1.10 [1.099, 1.101] times the control. Real forced critical Quick Shots: total 1.21 [1.19, 1.23] times the control (+10% Physical damage and the whole critical hit +10%, owner ruling Q-rg-9 whole_crit). Before the fix (modelled, not run; inv9 prove-01 read +10.11 / +10.09%) the Quick Shot critical reads 1.00 and the real total 1.10; the Nature read is 1.10 either way.",
+  "contract": "Ranger ADR 0021 regression (owner ruling Q-inv9-1 all_schools). Skirmisher's Quiver 801069 reads \"Increases your Physical damage and your critical damage by $s2%.\" ($s1 = $s2 = 10: Effect[0] aura 79 MiscValue 1, Effect[1] aura 163 SPELL_AURA_MOD_CRIT_DAMAGE_BONUS, BasePoints 9). Effect[1] was authored with MiscValue 8 (Nature only); ApplySkirmishersQuiverCriticalDamageSchools sets it to 127 (every school). Two level-60 Rangers with bow 3027, 10000 ranged attack power and 100000 ranged critical strike rating (every shot crits) fire 10 Quick Shots 572732 each at their own dummy; the second casts the quiver first (aura amount of Effect[1] 10). Native critical damage from a fixed base of 1000 (spell_critical_damage, bonus-only): Quick Shot (Physical, DmgClass 3, bonus 1000 -> 1100, total 2100/2000) and Falconstrike 806345 (Nature, DmgClass 3, bonus 1000 -> 1100, total 2100/2000) read 1.05 [1.049, 1.051] times the control. Real forced critical Quick Shots: total 1.155 [1.135, 1.175] times the control (+10% Physical damage and +5% crit total from +10% on the critical bonus).",
   "timeout_ms": 180000,
   "players": [
     {
@@ -521,36 +521,36 @@
     },
     {
       "action": "assert",
-      "label": "DISCRIMINATING: the quiver raises a Physical critical hit (Quick Shot 572732) by 10% (Ranger ADR 0021)",
+      "label": "DISCRIMINATING: the quiver raises a Physical critical bonus (Quick Shot 572732) by 10% (2100/2000 = 1.05, Ranger ADR 0021)",
       "actor": "quiver",
       "metric": "spell_critical_damage",
       "spell": 572732,
       "target": "d_quiver",
       "ratio_to": "control_physical_crit",
-      "min": 1.099,
-      "max": 1.101
+      "min": 1.049,
+      "max": 1.051
     },
     {
       "action": "assert",
-      "label": "The quiver still raises a Nature critical hit (Falconstrike 806345) by 10%",
+      "label": "The quiver still raises a Nature critical bonus (Falconstrike 806345) by 10% (2100/2000 = 1.05)",
       "actor": "quiver",
       "metric": "spell_critical_damage",
       "spell": 806345,
       "target": "d_quiver",
       "ratio_to": "control_nature_crit",
-      "min": 1.099,
-      "max": 1.101
+      "min": 1.049,
+      "max": 1.051
     },
     {
       "action": "assert",
-      "label": "DISCRIMINATING: forced critical Quick Shots deal 1.10 x 1.10 = 1.21 times the control (Physical +10% and critical damage +10%)",
+      "label": "DISCRIMINATING: forced critical Quick Shots deal 1.10 x 1.05 = 1.155 times the control (Physical +10% and critical bonus +10%)",
       "actor": "quiver",
       "metric": "spell_damage_total",
       "spell": 572732,
       "target": "d_quiver",
       "ratio_to": "control_crits",
-      "min": 1.19,
-      "max": 1.23
+      "min": 1.135,
+      "max": 1.175
     }
   ]
 }

@@ -32,8 +32,20 @@ blocks strictly twice the normal shield block value (`2 * B` against `B`).
   requires `other == 0` and exact `normal_total == B * normal`, `critical_total == 2 * B * critical` (exact `2.0x`
   ratio; any deviation alerts), and judges `critical / all` with its 99% Wilson interval inside the G-20 band.
 
+## Setup casts (`setup_casts`, ADR 1509)
+
+- Optional `setup_casts` `{"spells": [...], "wait_ms": N, "creature": {"entry": E, "count": C}, "gap_ms": G?}`:
+  before every combat window of both arms the caster waits `gap_ms` (default 0, for the previous window's creatures to
+  expire), then casts each spell at itself after a cooldown reset, waiting `wait_ms` after each; the spells are learned
+  with `learn`. The count of owned creatures of entry `E` (`owned_creature_count`) is read right before and right
+  after every window and must equal `C`: any other count or a missing read voids the arm as `unmeasured`. For a rate
+  that scales with live summons (Demonic Bulwark 573066: +3% per Hellfire Imp; two Call: Hellfire Imp 804883 casts
+  per window, `expected_pct` 36).
+- Without the key the scenario, model and contract are unchanged.
+
 ## Refusals
 
 Refuses unknown fields, `expected_pct` outside `(0, 100)`, `strikers` outside `1..10`, non-offhand `shield_slot`,
-`gate_spell` in `learn`, `residual` outside `(0, 1)`, negative `setup_wait_ms`, and non-caster `phase_auras` or
-`after_setup_stacks`.
+`gate_spell` in `learn`, `residual` outside `(0, 1)`, negative `setup_wait_ms`, non-caster `phase_auras` or
+`after_setup_stacks`, and a `setup_casts` without spells, `wait_ms` or `creature`, with unknown keys, negative waits,
+a non-positive spell or creature entry, a negative count, or `gate_spell` among its spells.

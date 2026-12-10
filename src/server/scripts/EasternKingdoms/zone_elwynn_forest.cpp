@@ -170,6 +170,8 @@ struct npc_cameron : public ScriptedAI
         }
     }
 
+    bool HasGameEventHooks() const override { return true; }
+
     void UpdateAI(uint32 diff) override
     {
         if (!_started)

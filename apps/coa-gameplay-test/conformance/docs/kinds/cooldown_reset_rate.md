@@ -23,8 +23,8 @@ Pooled cases (ADR 0720): with `parts` N (the behaviour generator's identical cas
 case casts `casts` times and the judge sums the control and treatment hits and resets over every part; `casts` x N
 must reach the band's trials. A control reset in any part alerts, and a missing part leaves the claim unmeasured
 (`compare` runs the pooled judge only when every part ran). The contract states the pooled count and its residual
-failure probability (at most 1%, the Wilson 99% interval). The case limit is the accelerated one hour, so a 1.5 s
-global cooldown trigger holds about 2200 casts per case.
+failure probability (at most 1%, the Wilson 99% interval). The case limit is the accelerated cap (two hours since
+ADR 1552), so a 1.5 s global cooldown trigger holds fewer than 4,760 casts per case.
 
 An optional `dummy_distance` (0 to 100 yd) places the dummy at that distance, for a ranged trigger with a minimum range
 (Witch Hunter: Expulsion of Evil 139778, Shadowblast 680269 at 17.5 yd; claim 8.0, 2 pooled parts).
@@ -41,6 +41,16 @@ Options for a trigger with a cooldown and a percent cost (ADR 1192, provisional)
   (`hits.base_mana_steps`); it lifts the refusal of a percent-cost trigger and is refused without such a cost.
 - `trial_casts`: the trials are the trigger's completed casts (`spell_cast_count`), for a handler that rolls on the
   cast, hit or not.
+
+- `prime_casts` and `prime_wait_ms` (ADR 1646, provisional): a non-empty list of distinct spell ids other than the
+  trigger, and a positive wait. Before every trigger cast (control and treatment) the harness resets each prime's
+  cooldown and the caster casts it at the dummy, `prime_wait_ms` after the previous step, then the power and aura
+  refills and the trigger follow; the primes are learned with the trigger. Use it for a handler that resets only a
+  spell already in the cooldown map. Each fixture reset sends one `SMSG_CLEAR_COOLDOWN` of the prime, so when
+  `reset_spell` is a prime the control must read exactly one packet per fixture reset (else alert) and the treatment
+  fixture resets are subtracted, as for `reset_between_attempts`. Refused without `trial_casts`. Each cast then takes
+  three more steps per prime, inside the 10000-step limit. Barbarian: Spear Thrower 574321 (Throw Weapon 572614
+  priming Headhunter's Spear 503406, 30%, 9 pooled parts).
 
 Sun Cleric: Piety 300367 on Horusath Blast 572801 (11 parts) and Rapture 806477 (19 parts), 20%, with all four,
 `residual_target` 0.001 and `min_detectable` 4 (twice the 2-point band).
@@ -62,3 +72,19 @@ Two-rate contrast with a non-zero baseline (ADR 1305, provisional), all optional
 Cultist: Horrific Visions 707753 on Dark Revelation 300313 (`6%` -> `16%`, 9 pooled parts, `9,000` control and
 `19,800` treatment hits, `residual_target` 0.001, `min_detectable` 4): learned contrast at 41 Insanity and condition
 contrast at 40 vs 41 Insanity.
+
+An optional `cast_target: "caster"` (ADR 1695, provisional) aims the trigger casts and the `prime_casts` at the
+caster instead of the dummy, for a trigger that only accepts a friendly unit (TARGET_UNIT_TARGET_ALLY). It needs
+`trial_casts` (no hit lands on the dummy) and states the target in the contract and in the model; without the key the
+scenario is unchanged. Chronomancer: Orderly Protector 806162 on Fabric of Time 806299 (TargetA 21), 2 % per stack
+of 704482.
+
+An optional `clear_packets_per_reset` (an integer of at least 2, ADR 1699, provisional) is the number of
+`SMSG_CLEAR_COOLDOWN` of `reset_spell` one reset sends, for a reset spell that also clears the reset spell's category
+(`SPELL_EFFECT_ASCENSION_RESET_COOLDOWN` with MiscValueB 1: `ResetAscensionCooldown` sends one packet for the spell and
+`Player::RemoveCategoryCooldown` one more for every spell of the category, the reset spell included). In every case the
+packets beyond the fixture resets must be a multiple of it (else alert), and the judge counts one reset per that many
+packets. The contract and the model state it; without the key the scenario, the model and the judge are unchanged.
+The key is refused (ADR 1703, provisional) unless `reset_spell` has a Category in `Spell.dbc` and some
+`SPELL_EFFECT_ASCENSION_RESET_COOLDOWN` effect (195) of the DBC names it in its MiscValue with MiscValueB 1.
+Chronomancer: Orderly Protector 806162 (`712444` resets 806299 with MiscValueB 1, category 19: 2 packets per reset).

@@ -49,11 +49,10 @@ active native previews use committed history and the same resolver. Normal level
 Caches, weekly allowance, cache contents and already-owned items remain unchanged. TBC rows remain disabled.
 The regular-cache trigger is unchanged: crossing a bracket boundary alone does not grant a cache.
 
-With `Manastorm.FollowReleaseStage = 1`, Heroic Dungeons require stage 1, all five mapped Mythic dungeon tiers
-require stage 2, and each mapped raid family requires its raid release. Combined Onyxia/MC requires Onyxia
+With `Manastorm.FollowReleaseStage = 1`, Heroic Dungeons (`1278051`) require stage 1, Mythic Dungeons (`1278054`) require stage 2, the four ranked Mythic+ dungeon tiers follow their aligned raid release stages (`1278059` Molten Core stage 4, `1278064` Onyxia stage 5, `1278073` Ahn'Qiraj stage 7, `1278082` Naxxramas stage 8) matching their item-level bands (`65–72`, `71–79`, `77–87`, `83–95`), and each mapped raid family requires its raid release. Combined Onyxia/MC requires Onyxia
 (stage 5), so both raids are open. Closed tiers fall back to the highest eligible lower DB bracket, including
-existing depth requirements. Greedy Demon uses the item-level ceiling derived from released enabled cache
-brackets; it does not check every item's original raid. Segment selection is unchanged.
+existing depth requirements. Greedy Demon enforces the Classic release-stage item-level and raid-tag policy derived from released enabled cache
+brackets. Segment selection is unchanged.
 
 The native pre-run Potential Rewards UI retains generic identity 97884; it has no server-side selected-depth
 request for an exact physical cache preview. Active native state carries the resolved physical cache ID.

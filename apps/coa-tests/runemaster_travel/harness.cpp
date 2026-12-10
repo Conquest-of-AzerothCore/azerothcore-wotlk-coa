@@ -8,6 +8,7 @@
 #include <map>
 #include <memory>
 #include <mutex>
+#include <unordered_set>
 #include <utility>
 #include <vector>
 using uint8 = std::uint8_t;
@@ -45,7 +46,7 @@ struct SpellImplicitTargetInfo
 struct SpellEffectInfo { uint32 Effect = 0; SpellImplicitTargetInfo TargetA, TargetB; };
 struct SpellInfo
 {
-    uint32 Id = 0, SpellFamilyName = 38;
+    uint32 Id = 0, SpellFamilyName = 38, AttributesEx = 0;
     int32 duration = 20000;
     SpellEffectInfo Effects[3];
     bool maskInitialized = false;
@@ -180,6 +181,8 @@ struct Player : Unit
     std::map<uint32, int> spells;
     std::map<uint32, uint32> m_temporarySpellReplacements;
     std::map<uint32, uint32> m_temporarySpellReplacementOrigins;
+    std::map<uint32, uint8> m_temporarySpellReplacementKeepsCast;
+    std::unordered_set<uint32> m_temporarySpellReplacementServerOnly;
     std::vector<std::unique_ptr<TempSummon>> creatures;
     Session session;
     Player* ToPlayer() override { return this; }
@@ -201,7 +204,7 @@ struct Player : Unit
         if (it != spells.end() && it->second == 1)
             spells.erase(it);
     }
-    void SetTemporarySpellReplacement(uint32 original, uint32 replacement);
+    void SetTemporarySpellReplacement(uint32 original, uint32 replacement, bool redirect = true);
     uint32 GetTemporarySpellReplacement(uint32 original) const;
     Session* GetSession() { return &session; }
     void SendLearnPacket(uint32, bool, bool = false) { }
@@ -446,22 +449,32 @@ int main()
     assert(!StartTravel(&player, 500270));
     SpellInfo info;
     info.Id = 500495;
+    info.AttributesEx = SPELL_ATTR1_ALLOW_WHILE_STEALTHED;
     ApplyAscensionRunemasterTravelContracts(&info);
     assert(info.Effects[0].TargetA.target == TARGET_DEST_DEST);
     assert(info.Effects[0].TargetB.target == TARGET_UNIT_DEST_AREA_ENEMY && info.maskInitialized);
+    assert(!(info.AttributesEx & SPELL_ATTR1_ALLOW_WHILE_STEALTHED));
     info.Id = 500272;
     info.Effects[0].Effect = SPELL_EFFECT_HEAL;
     info.Effects[1].Effect = SPELL_EFFECT_TRIGGER_SPELL;
     ApplyAscensionRunemasterTravelContracts(&info);
     assert(info.Effects[0].Effect == SPELL_EFFECT_HEAL && !info.Effects[1].Effect);
     info.Id = 500587;
+    info.AttributesEx = SPELL_ATTR1_ALLOW_WHILE_STEALTHED;
     info.Effects[0].Effect = SPELL_EFFECT_SCRIPT_EFFECT;
     info.Effects[1].Effect = SPELL_EFFECT_REMOVE_AURA;
     info.Effects[2].Effect = SPELL_EFFECT_DUMMY;
     ApplyAscensionRunemasterTravelContracts(&info);
     assert(info.Effects[0].Effect == SPELL_EFFECT_DUMMY && !info.Effects[1].Effect && !info.Effects[2].Effect);
+    assert(!(info.AttributesEx & SPELL_ATTR1_ALLOW_WHILE_STEALTHED));
+    info.Id = 500287;
+    info.AttributesEx = SPELL_ATTR1_ALLOW_WHILE_STEALTHED;
+    ApplyAscensionRunemasterTravelContracts(&info);
+    assert(info.AttributesEx & SPELL_ATTR1_ALLOW_WHILE_STEALTHED);
+    info.Id = 500587;
     info.SpellFamilyName = 27;
+    info.AttributesEx = SPELL_ATTR1_ALLOW_WHILE_STEALTHED;
     info.Effects[1].Effect = 123;
     ApplyAscensionRunemasterTravelContracts(&info);
-    assert(info.Effects[1].Effect == 123);
+    assert(info.Effects[1].Effect == 123 && (info.AttributesEx & SPELL_ATTR1_ALLOW_WHILE_STEALTHED));
 }

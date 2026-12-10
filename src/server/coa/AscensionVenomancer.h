@@ -65,6 +65,7 @@ uint32 ClearExposed(Player* player);
 float BroodMultiplier(uint32 count, int32 effectiveness);
 void Refresh(Player* player);
 void UpdateSpiderLordDisplay(Player* player);
+bool Roll(Player* player, SpellInfo const* info);
 bool Chance(Player* player, uint32 id, uint32 cooldown = 0);
 std::list<Unit*> Nearby(Unit* center, float radius);
 std::list<Unit*> Allies(Player* player, Unit* center, float radius, uint32 count = 0);

@@ -1,0 +1,673 @@
+{
+  "schema": 1,
+  "name": "Chronomancer: Aeon of Renewal ticks for 25% of the Epoch heal on every tick of its duration",
+  "contract": [
+    "Owner answer Q-ch-1 = B (follow live, mentor M-1b-1; class ADR 0017). Aeon of Renewal 806290 Effect[0] is",
+    "EffectBasePoints 24 + 1 = 25. Every live Renewal 560355 tick at level 60 heals floor(25% of the gross Epoch heal),",
+    "and Time Beacon (574310 +4000 ms, 574362 +8000 ms, SPELLMOD_DURATION) adds ticks of that size: Renewal's",
+    "DurationIndex 27 = 3000 ms with a 1000 ms amplitude gives 3, 7 and 11 ticks. A level 60 Chronomancer with",
+    "Aeon of Renewal casts Epoch Rank 8 504575 at an ally: the ally's Renewal aura amount ratio_to the gross Epoch",
+    "heal (overheal included) of the same cast lies in [0.2475, 0.2501], floor(H / 4) / H for heals above 400; the",
+    "old 75% / ticks split reads 0.107 and 0.068 with the two Time Beacon ranks and is excluded. After two ticks,",
+    "with the aura still running, their summed healing ratio_to the aura amount is 2 within 0.01: the class aura 887010",
+    "(-20% healing done, aura 136) and any other caster healing done aura reach the tick once, through the Epoch heal,",
+    "and are not applied again at the tick (the old 0.8 x would read 1.6). The tick count is read after the aura ends:",
+    "exactly 3, 7 or 11 in every application (class ADR 0023: the aura duration follows the script's clock). The",
+    "full-health arm reads the gross heal, as live does; Blessing of Eonar 520537 (+10% healing done, 15 s) on the",
+    "caster raises the heal and leaves the tick equal to the aura amount."
+  ],
+  "timeout_ms": 120000,
+  "location": {
+    "map": 0,
+    "x": -9617.06,
+    "y": -288.949,
+    "z": 57.3053,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "chrono",
+      "race": 1,
+      "class": 22,
+      "level": 60,
+      "allow_regeneration": false
+    },
+    {
+      "id": "ally",
+      "race": 1,
+      "class": 20,
+      "level": 60,
+      "allow_regeneration": false
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let spawn AI and level scaling settle",
+      "ms": 5000
+    },
+    {
+      "action": "learn",
+      "actor": "chrono",
+      "spell": 504575
+    },
+    {
+      "action": "set_aura",
+      "label": "Aeon of Renewal active",
+      "actor": "chrono",
+      "spell": 806290,
+      "stacks": 1
+    },
+    {
+      "action": "set_health",
+      "label": "Damaged ally, no Time Beacon",
+      "actor": "ally",
+      "value": 10000,
+      "maximum": 500000
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1500
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 804488,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "ally",
+      "spell": 560355,
+      "stacks": 0
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "global_cooldown_ms",
+      "spell": 504575,
+      "equals": 0,
+      "within_ms": 2000
+    },
+    {
+      "action": "snapshot",
+      "actor": "chrono",
+      "metric": "spell_heal_total",
+      "spell": 504575,
+      "save_as": "heal_a_before"
+    },
+    {
+      "action": "snapshot",
+      "actor": "chrono",
+      "metric": "spell_heal_count",
+      "spell": 560355,
+      "save_as": "ticks_a_before"
+    },
+    {
+      "action": "snapshot",
+      "actor": "chrono",
+      "metric": "spell_heal_total",
+      "spell": 560355,
+      "save_as": "renewal_a_before"
+    },
+    {
+      "action": "cast",
+      "label": "Epoch Rank 8 on the ally (damaged ally, no time beacon)",
+      "actor": "chrono",
+      "spell": 504575,
+      "target": "ally"
+    },
+    {
+      "action": "assert",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 560355,
+      "caster": "chrono",
+      "equals": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "snapshot",
+      "actor": "chrono",
+      "metric": "spell_heal_total",
+      "spell": 504575,
+      "relative_to": "heal_a_before",
+      "save_as": "heal_a"
+    },
+    {
+      "action": "snapshot",
+      "actor": "ally",
+      "metric": "aura_amount",
+      "spell": 560355,
+      "caster": "chrono",
+      "save_as": "amount_a"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Renewal tick = floor(25% of the gross Epoch heal), not 75% / 3",
+      "actor": "ally",
+      "metric": "aura_amount",
+      "spell": 560355,
+      "caster": "chrono",
+      "ratio_to": "heal_a",
+      "min": 0.2475,
+      "max": 0.2501
+    },
+    {
+      "action": "assert",
+      "label": "Two Renewal ticks have landed",
+      "actor": "chrono",
+      "metric": "spell_heal_count",
+      "spell": 560355,
+      "relative_to": "ticks_a_before",
+      "equals": 2,
+      "within_ms": 4000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: each tick heals the aura amount, no second healing done multiplier (2 x amount, not 1.6 x)",
+      "actor": "chrono",
+      "metric": "spell_heal_total",
+      "spell": 560355,
+      "relative_to": "renewal_a_before",
+      "ratio_to": "amount_a",
+      "min": 1.99,
+      "max": 2.01
+    },
+    {
+      "action": "assert",
+      "label": "Renewal runs out",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 560355,
+      "caster": "chrono",
+      "equals": 0,
+      "within_ms": 6000
+    },
+    {
+      "action": "assert",
+      "label": "Renewal ticks exactly 3 times (duration / 1000 ms amplitude), the final tick included",
+      "actor": "chrono",
+      "metric": "spell_heal_count",
+      "spell": 560355,
+      "relative_to": "ticks_a_before",
+      "equals": 3
+    },
+    {
+      "action": "set_health",
+      "label": "Full-health ally, no Time Beacon, Blessing of Eonar on the caster",
+      "actor": "ally",
+      "value": 500000,
+      "maximum": 500000
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1500
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 804488,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "ally",
+      "spell": 560355,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "Blessing of Eonar 520537: +10% healing done on the caster (aura 136), 15 s",
+      "actor": "chrono",
+      "spell": 520537,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "global_cooldown_ms",
+      "spell": 504575,
+      "equals": 0,
+      "within_ms": 2000
+    },
+    {
+      "action": "snapshot",
+      "actor": "chrono",
+      "metric": "spell_heal_total",
+      "spell": 504575,
+      "save_as": "heal_b_before"
+    },
+    {
+      "action": "snapshot",
+      "actor": "chrono",
+      "metric": "spell_heal_count",
+      "spell": 560355,
+      "save_as": "ticks_b_before"
+    },
+    {
+      "action": "snapshot",
+      "actor": "chrono",
+      "metric": "spell_heal_total",
+      "spell": 560355,
+      "save_as": "renewal_b_before"
+    },
+    {
+      "action": "cast",
+      "label": "Epoch Rank 8 on the ally (full-health ally, no time beacon, blessing of eonar on the caster)",
+      "actor": "chrono",
+      "spell": 504575,
+      "target": "ally"
+    },
+    {
+      "action": "assert",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 560355,
+      "caster": "chrono",
+      "equals": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "snapshot",
+      "actor": "chrono",
+      "metric": "spell_heal_total",
+      "spell": 504575,
+      "relative_to": "heal_b_before",
+      "save_as": "heal_b"
+    },
+    {
+      "action": "snapshot",
+      "actor": "ally",
+      "metric": "aura_amount",
+      "spell": 560355,
+      "caster": "chrono",
+      "save_as": "amount_b"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Renewal tick = floor(25% of the gross Epoch heal), not 75% / 3",
+      "actor": "ally",
+      "metric": "aura_amount",
+      "spell": 560355,
+      "caster": "chrono",
+      "ratio_to": "heal_b",
+      "min": 0.2475,
+      "max": 0.2501
+    },
+    {
+      "action": "assert",
+      "label": "Two Renewal ticks have landed",
+      "actor": "chrono",
+      "metric": "spell_heal_count",
+      "spell": 560355,
+      "relative_to": "ticks_b_before",
+      "equals": 2,
+      "within_ms": 4000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: each tick heals the aura amount, no second healing done multiplier (2 x amount, not 1.6 x)",
+      "actor": "chrono",
+      "metric": "spell_heal_total",
+      "spell": 560355,
+      "relative_to": "renewal_b_before",
+      "ratio_to": "amount_b",
+      "min": 1.99,
+      "max": 2.01
+    },
+    {
+      "action": "assert",
+      "label": "Renewal runs out",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 560355,
+      "caster": "chrono",
+      "equals": 0,
+      "within_ms": 6000
+    },
+    {
+      "action": "assert",
+      "label": "Renewal ticks exactly 3 times (duration / 1000 ms amplitude), the final tick included",
+      "actor": "chrono",
+      "metric": "spell_heal_count",
+      "spell": 560355,
+      "relative_to": "ticks_b_before",
+      "equals": 3
+    },
+    {
+      "action": "assert",
+      "label": "Blessing of Eonar was still active for every tick",
+      "actor": "chrono",
+      "metric": "aura",
+      "spell": 520537,
+      "equals": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 520537,
+      "stacks": 0
+    },
+    {
+      "action": "learn",
+      "label": "Time Beacon Rank 1 (+4000 ms)",
+      "actor": "chrono",
+      "spell": 574310
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "aura",
+      "spell": 574310,
+      "caster": "chrono",
+      "equals": 1
+    },
+    {
+      "action": "set_health",
+      "label": "Damaged ally, Time Beacon Rank 1",
+      "actor": "ally",
+      "value": 10000,
+      "maximum": 500000
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1500
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 804488,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "ally",
+      "spell": 560355,
+      "stacks": 0
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "global_cooldown_ms",
+      "spell": 504575,
+      "equals": 0,
+      "within_ms": 2000
+    },
+    {
+      "action": "snapshot",
+      "actor": "chrono",
+      "metric": "spell_heal_total",
+      "spell": 504575,
+      "save_as": "heal_c_before"
+    },
+    {
+      "action": "snapshot",
+      "actor": "chrono",
+      "metric": "spell_heal_count",
+      "spell": 560355,
+      "save_as": "ticks_c_before"
+    },
+    {
+      "action": "snapshot",
+      "actor": "chrono",
+      "metric": "spell_heal_total",
+      "spell": 560355,
+      "save_as": "renewal_c_before"
+    },
+    {
+      "action": "cast",
+      "label": "Epoch Rank 8 on the ally (damaged ally, time beacon rank 1)",
+      "actor": "chrono",
+      "spell": 504575,
+      "target": "ally"
+    },
+    {
+      "action": "assert",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 560355,
+      "caster": "chrono",
+      "equals": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "snapshot",
+      "actor": "chrono",
+      "metric": "spell_heal_total",
+      "spell": 504575,
+      "relative_to": "heal_c_before",
+      "save_as": "heal_c"
+    },
+    {
+      "action": "snapshot",
+      "actor": "ally",
+      "metric": "aura_amount",
+      "spell": 560355,
+      "caster": "chrono",
+      "save_as": "amount_c"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Renewal tick = floor(25% of the gross Epoch heal), not 75% / 7",
+      "actor": "ally",
+      "metric": "aura_amount",
+      "spell": 560355,
+      "caster": "chrono",
+      "ratio_to": "heal_c",
+      "min": 0.2475,
+      "max": 0.2501
+    },
+    {
+      "action": "assert",
+      "label": "Two Renewal ticks have landed",
+      "actor": "chrono",
+      "metric": "spell_heal_count",
+      "spell": 560355,
+      "relative_to": "ticks_c_before",
+      "equals": 2,
+      "within_ms": 4000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: each tick heals the aura amount, no second healing done multiplier (2 x amount, not 1.6 x)",
+      "actor": "chrono",
+      "metric": "spell_heal_total",
+      "spell": 560355,
+      "relative_to": "renewal_c_before",
+      "ratio_to": "amount_c",
+      "min": 1.99,
+      "max": 2.01
+    },
+    {
+      "action": "assert",
+      "label": "Renewal runs out",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 560355,
+      "caster": "chrono",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "Renewal ticks exactly 7 times (duration / 1000 ms amplitude), the final tick included",
+      "actor": "chrono",
+      "metric": "spell_heal_count",
+      "spell": 560355,
+      "relative_to": "ticks_c_before",
+      "equals": 7
+    },
+    {
+      "action": "unlearn",
+      "label": "Only one Time Beacon rank at a time",
+      "actor": "chrono",
+      "spell": 574310
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "aura",
+      "spell": 574310,
+      "caster": "chrono",
+      "equals": 0
+    },
+    {
+      "action": "learn",
+      "label": "Time Beacon Rank 2 (+8000 ms)",
+      "actor": "chrono",
+      "spell": 574362
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "aura",
+      "spell": 574362,
+      "caster": "chrono",
+      "equals": 1
+    },
+    {
+      "action": "set_health",
+      "label": "Damaged ally, Time Beacon Rank 2",
+      "actor": "ally",
+      "value": 10000,
+      "maximum": 500000
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1500
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 804488,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "ally",
+      "spell": 560355,
+      "stacks": 0
+    },
+    {
+      "action": "assert",
+      "actor": "chrono",
+      "metric": "global_cooldown_ms",
+      "spell": 504575,
+      "equals": 0,
+      "within_ms": 2000
+    },
+    {
+      "action": "snapshot",
+      "actor": "chrono",
+      "metric": "spell_heal_total",
+      "spell": 504575,
+      "save_as": "heal_d_before"
+    },
+    {
+      "action": "snapshot",
+      "actor": "chrono",
+      "metric": "spell_heal_count",
+      "spell": 560355,
+      "save_as": "ticks_d_before"
+    },
+    {
+      "action": "snapshot",
+      "actor": "chrono",
+      "metric": "spell_heal_total",
+      "spell": 560355,
+      "save_as": "renewal_d_before"
+    },
+    {
+      "action": "cast",
+      "label": "Epoch Rank 8 on the ally (damaged ally, time beacon rank 2)",
+      "actor": "chrono",
+      "spell": 504575,
+      "target": "ally"
+    },
+    {
+      "action": "assert",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 560355,
+      "caster": "chrono",
+      "equals": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "snapshot",
+      "actor": "chrono",
+      "metric": "spell_heal_total",
+      "spell": 504575,
+      "relative_to": "heal_d_before",
+      "save_as": "heal_d"
+    },
+    {
+      "action": "snapshot",
+      "actor": "ally",
+      "metric": "aura_amount",
+      "spell": 560355,
+      "caster": "chrono",
+      "save_as": "amount_d"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Renewal tick = floor(25% of the gross Epoch heal), not 75% / 11",
+      "actor": "ally",
+      "metric": "aura_amount",
+      "spell": 560355,
+      "caster": "chrono",
+      "ratio_to": "heal_d",
+      "min": 0.2475,
+      "max": 0.2501
+    },
+    {
+      "action": "assert",
+      "label": "Two Renewal ticks have landed",
+      "actor": "chrono",
+      "metric": "spell_heal_count",
+      "spell": 560355,
+      "relative_to": "ticks_d_before",
+      "equals": 2,
+      "within_ms": 4000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: each tick heals the aura amount, no second healing done multiplier (2 x amount, not 1.6 x)",
+      "actor": "chrono",
+      "metric": "spell_heal_total",
+      "spell": 560355,
+      "relative_to": "renewal_d_before",
+      "ratio_to": "amount_d",
+      "min": 1.99,
+      "max": 2.01
+    },
+    {
+      "action": "assert",
+      "label": "Renewal runs out",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 560355,
+      "caster": "chrono",
+      "equals": 0,
+      "within_ms": 14000
+    },
+    {
+      "action": "assert",
+      "label": "Renewal ticks exactly 11 times (duration / 1000 ms amplitude), the final tick included",
+      "actor": "chrono",
+      "metric": "spell_heal_count",
+      "spell": 560355,
+      "relative_to": "ticks_d_before",
+      "equals": 11
+    }
+  ]
+}

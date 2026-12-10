@@ -5,7 +5,7 @@
     "With the economy log on, a cache that skips the loot window writes one cache_open row per item it gives (and one for its gold), with the cache entry as source; a store or upgrade writes its own row.",
     "Heroic Dungeon Callboard Cache 1615001 (open packet) gives one gear piece and 1 to 15 gold: two rows.",
     "Adventurer's Cache 1397886 at level 12 gives one green item and supplies: at least two rows.",
-    "Prestigious Cache (Heroic Dungeons) 1287304 gives one gear piece and sometimes one or two tokens: one to three rows.",
+    "Prestigious Cache (Heroic Dungeons) 1287304 gives four to six gear pieces (#12497) and sometimes one or two tokens: four to eight rows.",
     "Cache of the Fire Lord 2400040 gives one raid item: one row.",
     "Rune of Descension Pouch (12,500) 509872 pays 12500 Rune of Descension 375250: one row with that count.",
     "The Ethereal Tool Dispenser 8263501 with a Runed Arcanite Rod 16207 becomes Ethereal Tool Dispenser I 8263502: one reward row with the old dispenser as cost item and source 9 (tool dispenser).",
@@ -437,8 +437,8 @@
       "metric": "economy_log_rows",
       "economy_event": "cache_open",
       "economy_source": 1287304,
-      "min": 1,
-      "max": 3,
+      "min": 4,
+      "max": 8,
       "within_ms": 2000
     },
     {
