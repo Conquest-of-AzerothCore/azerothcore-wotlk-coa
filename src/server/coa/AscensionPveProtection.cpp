@@ -7,6 +7,7 @@
 #include "AscensionRulesets.h"
 #include "AscensionTerritory.h"
 #include "Battlefield.h"
+#include "Chat.h"
 #include "Map.h"
 #include "ObjectAccessor.h"
 #include "Player.h"
@@ -34,6 +35,8 @@ bool IsStateAura(uint32 spellId)
 }
 
 constexpr Milliseconds TeamBattleSettleDelay = 1s;
+
+constexpr char const* ManualPvPRefusedMessage = "You can't turn on PvP while in PvE Mode.";
 
 constexpr char const* PveAssistRefusedMessage =
     "You can't heal or buff War Mode or High-Risk players in the open world while in PvE Mode.";
@@ -229,7 +232,7 @@ class AscensionPveProtectionPlayer final : public PlayerScript
 {
 public:
     AscensionPveProtectionPlayer() : PlayerScript("AscensionPveProtectionPlayer",
-        {PLAYERHOOK_CAN_BE_PVP_FLAGGED, PLAYERHOOK_ON_UPDATE_AREA}) { }
+        {PLAYERHOOK_CAN_BE_PVP_FLAGGED, PLAYERHOOK_ON_UPDATE_AREA, PLAYERHOOK_ON_PLAYER_PVP_FLAG_CHANGE}) { }
 
     void OnPlayerUpdateArea(Player* player, uint32, uint32) override
     {
@@ -239,6 +242,16 @@ public:
     bool OnPlayerCanBePvPFlagged(Player* player) override
     {
         return !IsPveProtected(player);
+    }
+
+    void OnPlayerPVPFlagChange(Player* player, bool state) override
+    {
+        if (!state || !player->HasAura(SPELL_PVE) || !player->HasPlayerFlag(PLAYER_FLAGS_IN_PVP))
+            return;
+
+        player->RemovePlayerFlag(PLAYER_FLAGS_IN_PVP);
+        SyncTerritoryPvP(player);
+        ChatHandler(player->GetSession()).SendNotification(ManualPvPRefusedMessage);
     }
 };
 }
