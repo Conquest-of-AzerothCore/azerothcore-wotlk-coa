@@ -12,8 +12,10 @@
     "while Entering Town 999119 still runs. Any PvP damage resets it to 5 s and its expiry ends the fight",
     "(the PR author's review of original Ascension footage), so the Mercenary hits back at once, and both",
     "have capped hit and no dodge or parry so the hits land. The second Mercenary stays in the city: its",
-    "own attack flags it again. Before any fight the Mercenary is not sent the other Orc's free-for-all",
-    "flag. Once that Orc attacks, the Mercenary is sent the Orc with the hostile Mercenary faction 1163",
+    "own attack flags it again. Before any fight the Mercenary is already sent the flagged Orc's",
+    "free-for-all flag (the PR author's ruling, 2026-12-10: a Mercenary can attack a player while that",
+    "player is PvP flagged). Once that Orc attacks, the Mercenary is sent the Orc with the hostile",
+    "Mercenary faction 1163",
     "while they are in combat, the server lets the Mercenary attack back and its swings land. The hostile",
     "view lasts until the Orc leaves combat altogether: once the first Mercenary's fight has ended while",
     "a second Mercenary keeps the Orc in combat, the Orc's attack on that second Mercenary resends its",
@@ -110,8 +112,8 @@
     },
     {
       "action": "assert",
-      "label": "SETUP: before any fight the Mercenary is not sent the High-Risk Orc with free-for-all PvP",
-      "actor": "mercenary", "metric": "sent_free_for_all_pvp", "target": "highrisk", "equals": 0, "within_ms": 3000
+      "label": "SETUP: before any fight the Mercenary is sent the flagged High-Risk Orc with free-for-all PvP",
+      "actor": "mercenary", "metric": "sent_free_for_all_pvp", "target": "highrisk", "equals": 1, "within_ms": 3000
     },
     { "action": "assert", "label": "SETUP: the High-Risk Orc can attack the Mercenary", "actor": "highrisk", "metric": "can_attack", "target": "mercenary", "equals": 1 },
     { "action": "set_combat_avoidance", "actor": "highrisk", "dodge": 0, "parry": 0 },

@@ -140,8 +140,8 @@ void ExposeToMercenary(Unit* attacker, Unit* victim)
 
 bool ShowsFreeForAllTo(Player const* player, Player const* viewer)
 {
-    if (!player || !viewer || player->HasAura(SPELL_MERCENARY) || !IsPvPRuleset(player) ||
-        player->pvpInfo.IsInNoPvPArea || player->IsGameMaster() || InTeamBattle(player))
+    if (!player || !viewer || player->HasAura(SPELL_MERCENARY) || !IsPvPRuleset(player) || !player->IsPvP() ||
+        player->IsGameMaster() || InTeamBattle(player))
         return false;
     return ActiveMercenary(viewer);
 }
