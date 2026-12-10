@@ -1,0 +1,422 @@
+{
+  "schema": 1,
+  "name": "Mercenary: a Mercenary stands down in a dungeon, so its group can heal it",
+  "contract": [
+    "The PR author's in-game report and ruling (2026-12-10): Mercenary for Hire! 9930874 says 'You can only be",
+    "healed or buffed by other Mercenaries while active.', and a Mercenary stands down inside dungeons and raids as",
+    "it already does in battlegrounds, arenas and Wintergrasp (mercenary-battleground-team-faction): it keeps the",
+    "aura but is a normal member of its own faction there, and is a Mercenary again on leaving. The limit comes",
+    "from the Mercenary's free-for-all PvP flag: the core and the client refuse a heal from a player without that",
+    "flag on a player with it (Unit::_IsValidAssistTarget), and a Mercenary carried it in dungeons too, so a",
+    "grouped High-Risk player who was not a Mercenary could not heal a Mercenary there ('Invalid Target'). A",
+    "High-Risk Human priest groups a High-Risk Human and a High-Risk Undead who take up Mercenary in Elwynn. In the",
+    "Deadmines both keep the aura but carry their race factions (Human 1, Undead 5) and no free-for-all flag, and",
+    "the priest's heals land on both. Back in Elwynn the Human Mercenary has the Outlaw faction 1163 and the",
+    "free-for-all flag again, and the priest's heal on it is refused, as the tooltip says. The client's own target",
+    "check is not observed; a player arriving in the dungeon receives create blocks, which the harness does not",
+    "record."
+  ],
+  "timeout_ms": 180000,
+  "location": {
+    "map": 0,
+    "x": -9617.06,
+    "y": -288.949,
+    "z": 57.3053,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "healer",
+      "race": 1,
+      "class": 5,
+      "level": 60
+    },
+    {
+      "id": "merc_human",
+      "race": 1,
+      "class": 5,
+      "level": 60
+    },
+    {
+      "id": "merc_undead",
+      "race": 5,
+      "class": 5,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let login scripts settle",
+      "ms": 3000
+    },
+    {
+      "action": "set_aura",
+      "actor": "healer",
+      "spell": 9931032,
+      "stacks": 0,
+      "label": "High-Risk for all three"
+    },
+    {
+      "action": "set_aura",
+      "actor": "healer",
+      "spell": 1004119,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "healer",
+      "spell": 1004019,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "merc_human",
+      "spell": 9931032,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "merc_human",
+      "spell": 1004119,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "merc_human",
+      "spell": 1004019,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "merc_undead",
+      "spell": 9931032,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "merc_undead",
+      "spell": 1004119,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "merc_undead",
+      "spell": 1004019,
+      "stacks": 1
+    },
+    {
+      "action": "learn",
+      "label": "The priest knows Lesser Heal",
+      "actor": "healer",
+      "spell": 2050
+    },
+    {
+      "action": "group",
+      "label": "The priest groups both",
+      "actor": "healer",
+      "target": "merc_human"
+    },
+    {
+      "action": "group",
+      "actor": "healer",
+      "target": "merc_undead"
+    },
+    {
+      "action": "cast",
+      "actor": "merc_human",
+      "spell": 9930874
+    },
+    {
+      "action": "cast",
+      "actor": "merc_undead",
+      "spell": 9930874
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Human takes up Mercenary for Hire!",
+      "actor": "merc_human",
+      "metric": "aura",
+      "spell": 9930874,
+      "equals": 1,
+      "within_ms": 15000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: and so does the Undead",
+      "actor": "merc_undead",
+      "metric": "aura",
+      "spell": 9930874,
+      "equals": 1,
+      "within_ms": 15000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: in Elwynn the Human Mercenary is free-for-all",
+      "actor": "merc_human",
+      "metric": "free_for_all_pvp",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "teleport",
+      "label": "All three enter the Deadmines",
+      "actor": "healer",
+      "map": 36,
+      "x": -16.4,
+      "y": -383.07,
+      "z": 61.78,
+      "o": 0,
+      "ignore_access": true
+    },
+    {
+      "action": "teleport",
+      "actor": "merc_human",
+      "map": 36,
+      "x": -16.4,
+      "y": -383.07,
+      "z": 61.78,
+      "o": 0,
+      "ignore_access": true
+    },
+    {
+      "action": "teleport",
+      "actor": "merc_undead",
+      "map": 36,
+      "x": -16.4,
+      "y": -383.07,
+      "z": 61.78,
+      "o": 0,
+      "ignore_access": true
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: all three are in the Deadmines",
+      "actor": "merc_undead",
+      "metric": "map_id",
+      "equals": 36,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "In the Deadmines the Human Mercenary keeps Mercenary for Hire!",
+      "actor": "merc_human",
+      "metric": "aura",
+      "spell": 9930874,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "but stands down to the Human race faction",
+      "actor": "merc_human",
+      "metric": "faction",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "and the Undead Mercenary to the Undead race faction",
+      "actor": "merc_undead",
+      "metric": "faction",
+      "equals": 5,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "In the Deadmines the Human Mercenary is not free-for-all",
+      "actor": "merc_human",
+      "metric": "free_for_all_pvp",
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "nor the Undead Mercenary",
+      "actor": "merc_undead",
+      "metric": "free_for_all_pvp",
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "set_power",
+      "actor": "healer",
+      "power": 0,
+      "value": 2500
+    },
+    {
+      "action": "set_health",
+      "actor": "merc_human",
+      "maximum": 100000,
+      "value": 50000
+    },
+    {
+      "action": "snapshot",
+      "actor": "healer",
+      "metric": "spell_heal_count",
+      "spell": 2050,
+      "target": "merc_human",
+      "save_as": "dm_human"
+    },
+    {
+      "action": "cast",
+      "label": "The priest, not a Mercenary, heals the Human Mercenary in the Deadmines",
+      "actor": "healer",
+      "spell": 2050,
+      "target": "merc_human",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "label": "Give the heal its cast window",
+      "ms": 4000
+    },
+    {
+      "action": "assert",
+      "label": "The heal on the Human Mercenary lands in the dungeon",
+      "actor": "healer",
+      "metric": "spell_heal_count",
+      "spell": 2050,
+      "target": "merc_human",
+      "relative_to": "dm_human",
+      "min": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "healer",
+      "power": 0,
+      "value": 2500
+    },
+    {
+      "action": "set_health",
+      "actor": "merc_undead",
+      "maximum": 100000,
+      "value": 50000
+    },
+    {
+      "action": "snapshot",
+      "actor": "healer",
+      "metric": "spell_heal_count",
+      "spell": 2050,
+      "target": "merc_undead",
+      "save_as": "dm_undead"
+    },
+    {
+      "action": "cast",
+      "label": "and heals the Undead Mercenary",
+      "actor": "healer",
+      "spell": 2050,
+      "target": "merc_undead",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "label": "Give the heal its cast window",
+      "ms": 4000
+    },
+    {
+      "action": "assert",
+      "label": "The cross-faction heal on the Undead Mercenary lands in the dungeon",
+      "actor": "healer",
+      "metric": "spell_heal_count",
+      "spell": 2050,
+      "target": "merc_undead",
+      "relative_to": "dm_undead",
+      "min": 1
+    },
+    {
+      "action": "teleport",
+      "label": "All three return to Elwynn",
+      "actor": "healer",
+      "map": 0,
+      "x": -9617.06,
+      "y": -288.949,
+      "z": 57.3053,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "actor": "merc_human",
+      "map": 0,
+      "x": -9617.06,
+      "y": -288.949,
+      "z": 57.3053,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "actor": "merc_undead",
+      "map": 0,
+      "x": -9617.06,
+      "y": -288.949,
+      "z": 57.3053,
+      "o": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: back in Elwynn",
+      "actor": "merc_human",
+      "metric": "map_id",
+      "equals": 0,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "Outside the dungeon the Human Mercenary takes up the Outlaw faction again",
+      "actor": "merc_human",
+      "metric": "faction",
+      "equals": 1163,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "Outside the dungeon the Human Mercenary is free-for-all again",
+      "actor": "merc_human",
+      "metric": "free_for_all_pvp",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "set_power",
+      "actor": "healer",
+      "power": 0,
+      "value": 2500
+    },
+    {
+      "action": "set_health",
+      "actor": "merc_human",
+      "maximum": 100000,
+      "value": 50000
+    },
+    {
+      "action": "snapshot",
+      "actor": "healer",
+      "metric": "spell_heal_count",
+      "spell": 2050,
+      "target": "merc_human",
+      "save_as": "elwynn_human"
+    },
+    {
+      "action": "cast",
+      "label": "The priest tries to heal the Human Mercenary in Elwynn",
+      "actor": "healer",
+      "spell": 2050,
+      "target": "merc_human",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "label": "Give the heal its cast window",
+      "ms": 4000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: outside dungeons the priest's heal on the Mercenary is refused, as the tooltip says",
+      "actor": "healer",
+      "metric": "spell_heal_count",
+      "spell": 2050,
+      "target": "merc_human",
+      "relative_to": "elwynn_human",
+      "equals": 0
+    }
+  ]
+}

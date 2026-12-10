@@ -39,9 +39,20 @@ bool IsPvPRuleset(Unit const* unit)
 
 using AscensionRulesets::InTeamBattle;
 
+bool InDungeon(Player const* player)
+{
+    Map const* map = player->FindMap();
+    return map && map->Instanceable() && !map->IsBattlegroundOrArena();
+}
+
+bool StandsDown(Player const* player)
+{
+    return InTeamBattle(player) || InDungeon(player);
+}
+
 bool ActiveMercenary(Player const* player)
 {
-    return player->HasAura(SPELL_MERCENARY) && !InTeamBattle(player);
+    return player->HasAura(SPELL_MERCENARY) && !StandsDown(player);
 }
 
 class spell_ascension_mercenary : public SpellScript
@@ -56,7 +67,7 @@ class spell_ascension_mercenary : public SpellScript
         if (!player || player->GetLevel() < MERCENARY_MIN_LEVEL)
             return SPELL_FAILED_LEVEL_REQUIREMENT;
 
-        return IsPvPRuleset(player) && !InTeamBattle(player) ? SPELL_CAST_OK : SPELL_FAILED_NOT_HERE;
+        return IsPvPRuleset(player) && !StandsDown(player) ? SPELL_CAST_OK : SPELL_FAILED_NOT_HERE;
     }
 
     void Register() override { OnCheckCast += SpellCheckCastFn(spell_ascension_mercenary::CheckCast); }
@@ -208,7 +219,7 @@ void ReleaseMercenaryFaction(Player* player)
     SetMercenaryFaction(player, player->GetFaction());
 }
 
-void StandDownForTeamBattle(Player* player)
+void StandDown(Player* player)
 {
     ReleaseMercenaryFaction(player);
     standingDown = player;
@@ -226,8 +237,8 @@ void SyncMercenaryState(Player* player)
 {
     if (!player->HasAura(SPELL_MERCENARY))
         return;
-    if (InTeamBattle(player))
-        StandDownForTeamBattle(player);
+    if (StandsDown(player))
+        StandDown(player);
     else
         TakeUpMercenaryState(player);
 }
@@ -276,7 +287,7 @@ class spell_ascension_mercenary_aura : public AuraScript
 
     void HandleApply(AuraEffect const*, AuraEffectHandleModes)
     {
-        if (Player* player = GetTarget()->ToPlayer(); player && !InTeamBattle(player))
+        if (Player* player = GetTarget()->ToPlayer(); player && !StandsDown(player))
             TakeUpMercenaryState(player);
     }
 
@@ -479,7 +490,7 @@ public:
     void OnBattlefieldPlayerJoinWar(Battlefield*, Player* player) override
     {
         if (player->HasAura(SPELL_MERCENARY))
-            StandDownForTeamBattle(player);
+            StandDown(player);
         RecheckAfterTeamBattleChange(player);
     }
 
