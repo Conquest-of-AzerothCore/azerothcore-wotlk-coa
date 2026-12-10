@@ -30,6 +30,8 @@ constexpr uint32 VowOfGraceArbiterShare = 807446;
 constexpr uint32 Calm = 804057;
 constexpr uint32 CalmUndeadOrDemon = 807778;
 constexpr uint32 Revelation = 503651;
+constexpr uint32 HeavensAppraisal = 300353;
+constexpr uint32 HeavensAppraisalExtraStrikePct = 60;
 void KeepRevelationSide(Player* player, Spell* spell)
 {
     for (TargetInfo& target : *spell->GetUniqueTargetInfo())
@@ -215,9 +217,10 @@ public:
                     spell->SetScriptValue(key,sunslam->GetScriptValue(key));
             return;
         }
-        if (Named(info, 800617) && player->HasAura(HolyForm) && player->HasAura(300353))
+        if (Named(info, 800617) && player->HasAura(HolyForm) && player->HasAura(HeavensAppraisal))
             if (Unit* primary = spell->m_targets.GetUnitTarget())
             {
+                spell->SetScriptValue(HeavensAppraisal, 1);
                 uint32 struck = 0;
                 for (Unit* enemy : Nearby(primary, 8))
                 {
@@ -337,8 +340,14 @@ public:
         Finish(player, spell);
         Refresh(player);
     }
-    void OnSpellCalculatedTarget(Spell* spell, Unit* target, TargetInfo&) override
+    void OnSpellCalculatedTarget(Spell* spell, Unit* target, TargetInfo& hit) override
     {
+        if (spell->GetScriptValue(HeavensAppraisal) && target && target != spell->m_targets.GetUnitTarget() &&
+            Named(spell->GetSpellInfo(), 800617))
+        {
+            hit.damage = CalculatePct(hit.damage, HeavensAppraisalExtraStrikePct);
+            hit.damageBeforeTakenMods = CalculatePct(hit.damageBeforeTakenMods, HeavensAppraisalExtraStrikePct);
+        }
         if (spell->GetSpellInfo()->Id == Calm && target)
             spell->GetCaster()->CastSpell(target, CalmUndeadOrDemon,
                 TriggerCastFlags(TRIGGERED_FULL_MASK & ~TRIGGERED_NO_PERIODIC_RESET), nullptr, nullptr,

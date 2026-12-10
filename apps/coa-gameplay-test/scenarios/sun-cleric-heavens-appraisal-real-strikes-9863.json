@@ -5,19 +5,23 @@
     "Owner ruling Q-scl-1 = B (2026-12-10) for #9863: under Holy Form 805301, Heaven's Appraisal 300353 ('Gavel",
     "of Wrath: Strikes 5 additional nearby enemies.') gives up to 5 enemies within 8 yd of the primary target",
     "their own Gavel of Wrath strike: own damage roll, own critical roll, own dispel, armor applied once, and the",
-    "procs (Vow of Radiance 803489 -> 803490) on each of them. The extra targets join the cast's own target list,",
-    "so the engine resolves each hit. Six eligible extras stand within 5 yd of the primary; Nearby() orders by",
+    "procs (Vow of Radiance 803489 -> 803490) on each of them. Owner ruling (2026-12-10, live median 59%): an",
+    "extra strike deals 60% of the damage the strike would deal; the primary target keeps 100%. The extra targets",
+    "join the cast's own target list, so the engine resolves each hit and scales the extra targets' launch damage",
+    "before armor. Six eligible extras stand within 5 yd of the primary; Nearby() orders by",
     "GUID (entry, then counter), so the Flesh Eater (entry 3) and the four Harvest Golems (entry 36) are",
     "struck and the Lesser Succubus (entry 49) is the one left out by the cap: 6 Gavel hits per cast.",
     "Critical rolls are forced, not sampled: a -100% SPELLMOD_CRITICAL_CHANCE mutant zeroes Gavel of Wrath's",
     "own crit chance, and Judgement 680645 ('guaranteed to critically strike against Undead enemies') sets it",
     "to 100 per target through OnSpellCritChance, so the Undead extra crits on all 10 casts while the primary",
-    "and the golems never crit. The Test Polearm deals 1-1, so a strike varies only with Gavel's 223-272 roll and",
-    "the creatures' 5% block: over 10 casts each golem's total is within 15% of the primary's (same level and",
-    "armor, asserted), while the replaced copy took the primary's armored damage through armor a second time",
-    "(at most 75% of it with the asserted 2000+ armor at level 60). min_level_armor pins every fixture to its",
-    "template's lowest-level armor, and Armor 8091 with an amount override adds 3000 to the primary and golems.",
-    "The copy never crit and never procced, so the Undead crit and Vow counts fail on it."
+    "and the golems never crit: the damage ratio compares non-critical strikes only. The Test Polearm deals 1-1,",
+    "so a strike varies only with Gavel's 223-272 roll (about +/-10% per hit, about 2.5% for the ratio of two",
+    "10-hit totals; 24 golem ratios over 6 runs at 100% read 0.960-1.033), the 60% truncation to an integer",
+    "(under 0.5%) and the creatures' 5% block. Each golem's total is asserted within 15% of 60% of the",
+    "primary's (0.51-0.69, same level and armor): an unscaled strike reads about 1.0, and a copied hit armored",
+    "a second time reads at most 0.75 of 60% (0.45 with the asserted 2000+ armor at level 60). min_level_armor",
+    "pins every fixture to its template's lowest-level armor, and Armor 8091 with an amount override adds 3000",
+    "to the primary and golems. A copy never crits and never procs, so the Undead crit and Vow counts fail on it."
   ],
   "timeout_ms": 120000,
   "players": [
@@ -563,47 +567,47 @@
     },
     {
       "action": "assert",
-      "label": "DISCRIMINATING: armor once - golem1's own strikes total the primary's within 15% (a copied hit armored twice reads at most 75%)",
+      "label": "DISCRIMINATING: 60% extra strike, armor once - golem1's non-critical strikes total 60% of the primary's within 15% (unscaled reads 1.0, armored twice at most 0.45)",
       "actor": "cleric",
       "metric": "spell_damage_total",
       "spell": 802561,
       "target": "golem1",
       "ratio_to": "primary_damage",
-      "min": 0.85,
-      "max": 1.15
+      "min": 0.51,
+      "max": 0.69
     },
     {
       "action": "assert",
-      "label": "DISCRIMINATING: armor once - golem2's own strikes total the primary's within 15% (a copied hit armored twice reads at most 75%)",
+      "label": "DISCRIMINATING: 60% extra strike, armor once - golem2's non-critical strikes total 60% of the primary's within 15% (unscaled reads 1.0, armored twice at most 0.45)",
       "actor": "cleric",
       "metric": "spell_damage_total",
       "spell": 802561,
       "target": "golem2",
       "ratio_to": "primary_damage",
-      "min": 0.85,
-      "max": 1.15
+      "min": 0.51,
+      "max": 0.69
     },
     {
       "action": "assert",
-      "label": "DISCRIMINATING: armor once - golem3's own strikes total the primary's within 15% (a copied hit armored twice reads at most 75%)",
+      "label": "DISCRIMINATING: 60% extra strike, armor once - golem3's non-critical strikes total 60% of the primary's within 15% (unscaled reads 1.0, armored twice at most 0.45)",
       "actor": "cleric",
       "metric": "spell_damage_total",
       "spell": 802561,
       "target": "golem3",
       "ratio_to": "primary_damage",
-      "min": 0.85,
-      "max": 1.15
+      "min": 0.51,
+      "max": 0.69
     },
     {
       "action": "assert",
-      "label": "DISCRIMINATING: armor once - golem4's own strikes total the primary's within 15% (a copied hit armored twice reads at most 75%)",
+      "label": "DISCRIMINATING: 60% extra strike, armor once - golem4's non-critical strikes total 60% of the primary's within 15% (unscaled reads 1.0, armored twice at most 0.45)",
       "actor": "cleric",
       "metric": "spell_damage_total",
       "spell": 802561,
       "target": "golem4",
       "ratio_to": "primary_damage",
-      "min": 0.85,
-      "max": 1.15
+      "min": 0.51,
+      "max": 0.69
     },
     {
       "action": "assert",
