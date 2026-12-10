@@ -199,7 +199,11 @@ class aura_ascension_cultist_lifecycle : public AuraScript
             player->RemoveAurasDueToSpell(807124);
             player->RemoveAurasDueToSpell(804277);
         }
+        uint32 const outerRemoval = State(player).removingAura;
+        if (!expired)
+            State(player).removingAura = id;
         Refresh(player);
+        State(player).removingAura = outerRemoval;
     }
     void Tick(AuraEffect const* effect)
     {
