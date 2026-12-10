@@ -14,6 +14,7 @@
 #include "AscensionRemovedSpellActionBars.h"
 #include "AscensionRulesets.h"
 #include "AscensionStarcaller.h"
+#include "AscensionStarcallerData.h"
 #include "AscensionItemScaling.h"
 #include "AscensionPyromancer.h"
 #include "AscensionCultist.h"
@@ -4682,6 +4683,7 @@ public:
     _sentItemRows.erase(guid);
     _sentItemSpellRows.erase(guid);
     _onDemandItemRows.erase(guid);
+    _starcallerCostMana.erase(guid);
     _fallbackTimers[guid] = DISPLAY_PATCH_FALLBACK_DELAY_MS;
     std::lock_guard entries(_swapEntryMutex);
     _sentSwapEntries.erase(guid);
@@ -4696,6 +4698,7 @@ public:
       std::lock_guard lock(_mutex);
       _sentItemRows.erase(guid);
       _sentItemSpellRows.erase(guid);
+      _starcallerCostMana.erase(guid);
       _fallbackTimers.erase(guid);
       if (auto node = _onDemandItemRows.extract(guid))
         onDemand = node.mapped();
@@ -4764,6 +4767,33 @@ public:
         if (hidden)
             row->Values[SPELL_ATTRIBUTES_FIELD] |= SPELL_ATTR0_DO_NOT_DISPLAY;
         SendSpellRow(player, *row);
+    }
+
+    void SendStarcallerCostRows(Player* player, uint32 maxMana, uint32 spellId)
+    {
+        if (!ReceivesPatchRows(player) || !player->IsInWorld() ||
+            player->GetSession()->GetAscensionPatchStreamGuid() != player->GetGUID().GetCounter())
+            return;
+
+        std::vector<uint32> learned;
+        for (StarcallerCost const& cost : StarcallerCosts)
+            if ((!spellId || cost.spell == spellId) && player->HasSpell(cost.spell))
+                learned.push_back(cost.spell);
+        if (learned.empty())
+            return;
+
+        if (!spellId)
+        {
+            std::lock_guard lock(_mutex);
+            uint32& sent = _starcallerCostMana[player->GetGUID().GetCounter()];
+            if (sent == maxMana)
+                return;
+            sent = maxMana;
+        }
+
+        for (uint32 learnedSpell : learned)
+            if (std::optional<SpellPatchRow> const row = ClientSpellRow(player, learnedSpell))
+                SendSpellRow(player, *row, maxMana);
     }
 
     void SendSwapPlacementRow(Player* player, uint32 spellId, bool hold)
@@ -4867,6 +4897,7 @@ public:
       player->GetSession()->SetAscensionPatchStreamGuid(guid);
       _sentItemRows.erase(guid);
       _sentItemSpellRows.erase(guid);
+      _starcallerCostMana.erase(guid);
       _fallbackTimers.erase(guid);
     }
     WorldSession* session = player->GetSession();
@@ -4916,6 +4947,7 @@ public:
         bytes += SendSpellRow(player, active);
         ++sentSpells;
       }
+    SendStarcallerCostRows(player, player->GetMaxPower(POWER_MANA), 0);
 
     for (SuperTrackPatchRow const &row : rows.SuperTracks)
       bytes += SendSuperTrackRow(player, row);
@@ -5125,6 +5157,7 @@ private:
       680220, 680586, 680587, 680588, 680589,
       801978, 804463, 804464, 804465, 804466, 804467, 804468, 804469};
   static constexpr uint32 SPELL_LEVEL_FIELD = 39;
+  static constexpr uint32 SPELL_MANA_COST_FIELD = 42;
   static constexpr uint32 SPELL_RANGE_INDEX_FIELD = 46;
   static constexpr uint32 SPELL_VISUAL_FIELD = 131;
   static constexpr uint32 VAULT_CLIENT_SPELL = 500085;
@@ -5698,10 +5731,18 @@ private:
   }
 
   std::size_t SendSpellRow(Player *player, SpellPatchRow const &row) const {
+    return SendSpellRow(player, row, player->GetMaxPower(POWER_MANA));
+  }
+
+  std::size_t SendSpellRow(Player *player, SpellPatchRow const &row, uint32 maxMana) const {
     WorldPacket packet(SMSG_PATCH_SPELL,
                        row.Values.size() * sizeof(uint32) + 1024);
     for (uint32 value : row.Values)
       packet << value;
+    for (StarcallerCost const& cost : StarcallerCosts)
+      if (cost.spell == row.Values[0])
+        packet.put<uint32>(SPELL_WIRE_SLOT(SPELL_MANA_COST_FIELD) * sizeof(uint32),
+                           CalculatePct(maxMana, cost.percent));
     for (std::string const &text : row.Strings)
       AppendSizedString(packet, text);
     return SendRowPacket(player, packet);
@@ -6730,6 +6771,7 @@ private:
   std::unordered_map<uint32, std::unordered_set<uint32>> _sentItemSpellRows;
   std::unordered_map<uint32, PatchRowTally> _onDemandItemRows;
   std::unordered_map<uint32, uint32> _fallbackTimers;
+  std::unordered_map<uint32, uint32> _starcallerCostMana;
 
   std::mutex _cacheMutex;
   bool _rowsPrepared = false;
@@ -12652,6 +12694,16 @@ uint32 GetAscensionActiveSpecialization(Player const* player)
         return active;
 
     return const_cast<Player*>(player)->GetPlayerSetting(ASCENSION_ACTIVE_SPEC_SETTING, 0).value;
+}
+
+void AscensionStarcaller::SendClientCosts(Player* player, uint32 maxMana)
+{
+    AscensionDisplayPatchService::Instance().SendStarcallerCostRows(player, maxMana, 0);
+}
+
+void AscensionStarcaller::SendClientCost(Player* player, uint32 spellId)
+{
+    AscensionDisplayPatchService::Instance().SendStarcallerCostRows(player, player->GetMaxPower(POWER_MANA), spellId);
 }
 
 uint32 AscensionWitchHunter::GetShadowhoundDisplay(Player* player)
