@@ -270,12 +270,14 @@ class felsworn_casts : public AllSpellScript
         if (uint32 refund = spell->GetScriptValue(800355))
             player->EnergizeBySpell(player, 800355, refund, POWER_ENERGY);
         if (Spender(info) || info->Id == 804216)
-            talent(807431, 521234);
-        if (Spender(info))
         {
+            talent(807431, 521234);
             if (player->HasAura(520240))
                 for (uint32 root : {705129, 800209, 805239})
                     Reduce(player, root, 500);
+        }
+        if (Spender(info))
+        {
             if (Inner(player) && player->HasAura(560637) &&
                 (Named(info, 801895) || Named(info, 520236) || info->Id == 705121))
                 Cast(player, player, 521243);
