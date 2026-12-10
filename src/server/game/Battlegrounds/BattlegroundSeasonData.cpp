@@ -5,6 +5,7 @@
 #include "QueryResult.h"
 #include "StringFormat.h"
 #include "Timer.h"
+#include <algorithm>
 #include <map>
 #include <set>
 
@@ -62,7 +63,7 @@ void BattlegroundSeason::Load(std::function<bool(BattlegroundTypeId)> const& has
     Seasons.clear();
 
     QueryResult result = WorldDatabase.Query(
-        "SELECT TypeId, ReplacesTypeId, GameEventId, Enabled FROM coa_battleground_season");
+        "SELECT TypeId, ReplacesTypeId, GameEventId, Enabled, InRandom FROM coa_battleground_season");
     if (!result)
     {
         Publish({}, hasTemplate, eventExists, classFits);
@@ -75,7 +76,7 @@ void BattlegroundSeason::Load(std::function<bool(BattlegroundTypeId)> const& has
     {
         Field* fields = result->Fetch();
         rows.push_back({BattlegroundTypeId(fields[0].Get<uint32>()), BattlegroundTypeId(fields[1].Get<uint32>()),
-            fields[2].Get<uint16>(), fields[3].Get<bool>()});
+            fields[2].Get<uint16>(), fields[3].Get<bool>(), fields[4].Get<bool>()});
     } while (result->NextRow());
 
     for (auto const& [season, error] : Publish(rows, hasTemplate, eventExists, classFits))
@@ -154,6 +155,16 @@ bool BattlegroundSeason::SetEnabled(BattlegroundTypeId seasonalTypeId, bool enab
     return true;
 }
 
+bool BattlegroundSeason::SetInRandom(BattlegroundTypeId seasonalTypeId, bool inRandom)
+{
+    auto itr = Seasons.find(seasonalTypeId);
+    if (itr == Seasons.end())
+        return false;
+
+    itr->second.InRandom = inRandom;
+    return true;
+}
+
 std::vector<BattlegroundSeason::Season> BattlegroundSeason::All()
 {
     std::vector<Season> seasons;
@@ -171,6 +182,25 @@ std::vector<Ctf::RandomCandidate> BattlegroundSeason::SeasonalPool(std::vector<C
         BattlegroundTypeId const seasonal = replacement(candidate.TypeId);
         if (seasonal != BATTLEGROUND_TYPE_NONE)
             candidate.TypeId = seasonal;
+    }
+
+    return pool;
+}
+
+std::vector<Ctf::RandomCandidate> BattlegroundSeason::AllYearPool(std::vector<Ctf::RandomCandidate> pool,
+    std::function<uint32(BattlegroundTypeId)> const& weight)
+{
+    for (auto const& [seasonalTypeId, season] : Seasons)
+    {
+        if (!season.InRandom)
+            continue;
+
+        if (std::any_of(pool.begin(), pool.end(),
+            [seasonalTypeId](Ctf::RandomCandidate const& candidate) { return candidate.TypeId == seasonalTypeId; }))
+            continue;
+
+        if (uint32 const seasonalWeight = weight(seasonalTypeId))
+            pool.push_back({seasonalTypeId, seasonalWeight});
     }
 
     return pool;

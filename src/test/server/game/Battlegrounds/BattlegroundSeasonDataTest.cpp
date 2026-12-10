@@ -36,6 +36,16 @@ namespace
         return BATTLEGROUND_TYPE_NONE;
     }
 
+    uint32 WinterWeightFive(BattlegroundTypeId typeId)
+    {
+        return typeId == ArathiWinter ? 5 : 0;
+    }
+
+    uint32 NoWeight(BattlegroundTypeId)
+    {
+        return 0;
+    }
+
     void ExpectPool(std::vector<Ctf::RandomCandidate> const& pool,
         std::vector<std::pair<BattlegroundTypeId, uint32>> const& expected)
     {
@@ -140,6 +150,56 @@ TEST(BattlegroundSeasonData, SeasonalPoolKeepsTypeWithoutReplacement)
     RegisterWinterSeasons();
     std::vector<Ctf::RandomCandidate> pool = {{BATTLEGROUND_WS, 13}, {BATTLEGROUND_AB, 8}};
     ExpectPool(BattlegroundSeason::SeasonalPool(pool, &NoReplacement), {{BATTLEGROUND_WS, 13}, {BATTLEGROUND_AB, 8}});
+}
+
+TEST(BattlegroundSeasonData, AllYearPoolAddsTheWinterTypeNextToTheNormalOne)
+{
+    BattlegroundSeason::ResetForTest();
+    BattlegroundSeason::RegisterForTest({ArathiWinter, BATTLEGROUND_AB, WinterVeil, true, true});
+    ExpectPool(BattlegroundSeason::AllYearPool({{BATTLEGROUND_AB, 8}}, &WinterWeightFive),
+        {{BATTLEGROUND_AB, 8}, {ArathiWinter, 5}});
+}
+
+TEST(BattlegroundSeasonData, AllYearPoolLeavesThePoolAloneWhenTheSwitchIsOff)
+{
+    RegisterWinterSeasons();
+    ExpectPool(BattlegroundSeason::AllYearPool({{BATTLEGROUND_AB, 8}}, &WinterWeightFive), {{BATTLEGROUND_AB, 8}});
+}
+
+TEST(BattlegroundSeasonData, AllYearPoolAddsNoSecondWinterEntryDuringTheEvent)
+{
+    BattlegroundSeason::ResetForTest();
+    BattlegroundSeason::RegisterForTest({ArathiWinter, BATTLEGROUND_AB, WinterVeil, true, true});
+    std::vector<Ctf::RandomCandidate> pool =
+        BattlegroundSeason::SeasonalPool({{BATTLEGROUND_AB, 8}}, &WinterReplacement);
+    ExpectPool(BattlegroundSeason::AllYearPool(std::move(pool), &WinterWeightFive), {{ArathiWinter, 8}});
+}
+
+TEST(BattlegroundSeasonData, SwitchedOffSeasonWithRandomOnOffersBothDuringTheEvent)
+{
+    BattlegroundSeason::ResetForTest();
+    BattlegroundSeason::RegisterForTest({ArathiWinter, BATTLEGROUND_AB, WinterVeil, false, true});
+    std::vector<Ctf::RandomCandidate> pool =
+        BattlegroundSeason::SeasonalPool({{BATTLEGROUND_AB, 8}}, &WinterReplacement);
+    ExpectPool(BattlegroundSeason::AllYearPool(std::move(pool), &WinterWeightFive),
+        {{BATTLEGROUND_AB, 8}, {ArathiWinter, 5}});
+}
+
+TEST(BattlegroundSeasonData, AllYearPoolSkipsATypeItCannotHost)
+{
+    BattlegroundSeason::ResetForTest();
+    BattlegroundSeason::RegisterForTest({ArathiWinter, BATTLEGROUND_AB, WinterVeil, true, true});
+    ExpectPool(BattlegroundSeason::AllYearPool({{BATTLEGROUND_AB, 8}}, &NoWeight), {{BATTLEGROUND_AB, 8}});
+}
+
+TEST(BattlegroundSeasonData, SetInRandomSwitchesOnlySeasonRows)
+{
+    RegisterWinterSeasons();
+    EXPECT_FALSE(BattlegroundSeason::SetInRandom(BATTLEGROUND_AB, true));
+    EXPECT_FALSE(BattlegroundSeason::SetInRandom(AkhenCityRuins, true));
+    EXPECT_TRUE(BattlegroundSeason::SetInRandom(ArathiWinter, true));
+    EXPECT_TRUE(BattlegroundSeason::Find(ArathiWinter)->InRandom);
+    EXPECT_FALSE(BattlegroundSeason::Find(WarsongWinter)->InRandom);
 }
 
 TEST(BattlegroundSeasonData, CheckSeasonRejectsAClassThatDoesNotPlayTheReplacedType)
