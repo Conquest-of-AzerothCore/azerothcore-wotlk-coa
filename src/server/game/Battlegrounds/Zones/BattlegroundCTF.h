@@ -3,6 +3,8 @@
 
 #include "BattlegroundWS.h"
 #include "CtfBattlegroundData.h"
+#include <utility>
+#include <vector>
 
 class AC_GAME_API BattlegroundCTF : public BattlegroundWS
 {
@@ -17,6 +19,7 @@ public:
     void StartingEventOpenDoors() override;
     GraveyardStruct const* GetClosestGraveyard(Player* player) override;
     bool UpdatePlayerScore(Player* player, uint32 type, uint32 value, bool doAddHonor = true) override;
+    [[nodiscard]] bool CountsAsWarsong() const;
 
 protected:
     void PostUpdateImpl(uint32 diff) override;
@@ -29,7 +32,7 @@ private:
     void CaptureFlagsAtStands();
 
     Ctf::MapData const* _data;
-    uint32 _gateDespawnMs;
+    std::vector<std::pair<uint32, uint32>> _pendingGateDespawns;
 };
 
 #endif

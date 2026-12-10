@@ -2469,6 +2469,7 @@ public:
     BGData& GetBGData() { return m_bgData; }
     void SetBGData(BGData& bgdata) { m_bgData = bgdata; }
     [[nodiscard]] Battleground* GetBattleground(bool create = false) const;
+    [[nodiscard]] uint32 GetBattlegroundCreditMapId() const;
 
     [[nodiscard]] bool InBattlegroundQueue(bool ignoreArena = false) const;
     [[nodiscard]] bool IsDeserter() const { return HasAura(26013); }

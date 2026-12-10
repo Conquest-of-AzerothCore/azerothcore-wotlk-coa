@@ -430,7 +430,7 @@ bool BattlegroundWS::SetupBattleground()
 {
     _wsReputationRate = sWorld->getRate(RATE_REPUTATION_GAIN_WSG);
 
-    if (sBattlegroundMgr->IsBGWeekend(GetBgTypeID(true)))
+    if (sBattlegroundMgr->IsBGWeekend(GetCreditTypeID()))
     {
         _reputationCapture = uint32(45 * _wsReputationRate);
         _honorWinKills = 3;

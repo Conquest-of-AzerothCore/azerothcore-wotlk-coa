@@ -33,7 +33,7 @@ public:
     bool OnCheck(Player* source, Unit* /*target*/, uint32 /*criteria_id*/) override
     {
         Battleground* bg = source->GetBattleground();
-        return bg && bg->GetBgTypeID(true) == BATTLEGROUND_AB && bg->ToBattlegroundAB()->IsTeamScores500Disadvantage(source->GetTeamId());
+        return bg && bg->GetCreditTypeID() == BATTLEGROUND_AB && bg->ToBattlegroundAB()->IsTeamScores500Disadvantage(source->GetTeamId());
     }
 };
 
@@ -62,7 +62,7 @@ public:
         if (Player const* player = target->ToPlayer())
         {
             Battleground* bg = source->GetBattleground();
-            return bg && bg->GetBgTypeID(true) == BATTLEGROUND_WS && bg->ToBattlegroundWS()->GetFlagState(player->GetTeamId()) == BG_WS_FLAG_STATE_ON_BASE;
+            return bg && bg->GetCreditTypeID() == BATTLEGROUND_WS && bg->ToBattlegroundWS()->GetFlagState(player->GetTeamId()) == BG_WS_FLAG_STATE_ON_BASE;
         }
         return false;
     }

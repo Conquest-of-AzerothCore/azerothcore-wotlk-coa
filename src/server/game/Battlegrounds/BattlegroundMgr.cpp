@@ -19,6 +19,7 @@
 #include "ArenaTeam.h"
 #include "ArenaTeamMgr.h"
 #include "BattlegroundAB.h"
+#include "BattlegroundABWinter.h"
 #include "BattlegroundAV.h"
 #include "BattlegroundBE.h"
 #include "BattlegroundCTF.h"
@@ -30,6 +31,7 @@
 #include "BattlegroundRL.h"
 #include "BattlegroundRV.h"
 #include "BattlegroundSA.h"
+#include "BattlegroundSeasonData.h"
 #include "BattlegroundWS.h"
 #include "Chat.h"
 #include "Common.h"
@@ -430,6 +432,10 @@ Battleground* BattlegroundMgr::CreateBattlegroundInstance(BattlegroundTypeId ori
         : pickedType != BATTLEGROUND_TYPE_NONE ? pickedType
         : GetRandomBG(originalBgTypeId, bracketEntry->minLevel);
 
+    if (!isWargame && pickedType == BATTLEGROUND_TYPE_NONE)
+        if (BattlegroundTypeId const seasonal = SeasonalReplacement(originalBgTypeId); seasonal != BATTLEGROUND_TYPE_NONE)
+            bgTypeId = seasonal;
+
     if (originalBgTypeId == BATTLEGROUND_AA)
         originalBgTypeId = bgTypeId;
 
@@ -451,7 +457,7 @@ Battleground* BattlegroundMgr::CreateBattlegroundInstance(BattlegroundTypeId ori
 
     bg = BattlegroundMgr::bgTypeToTemplate[bgTypeId](bg_template);
 
-    bool isRandom = bgTypeId != originalBgTypeId && !bg->isArena();
+    bool isRandom = originalBgTypeId == BATTLEGROUND_RB && !bg->isArena();
 
     bg->SetBracket(bracketEntry);
     bg->SetInstanceID(sMapMgr->GenerateInstanceId());
@@ -706,6 +712,7 @@ void BattlegroundMgr::LoadBattlegroundTemplates()
 {
     Ctf::Load();
     BattlegroundCTF::RegisterLoadedMaps();
+    BattlegroundABWinter::Register();
 
     uint32 oldMSTime = getMSTime();
 
@@ -802,6 +809,47 @@ void BattlegroundMgr::LoadBattlegroundTemplates()
 
     LOG_INFO("server.loading", ">> Loaded {} battlegrounds in {} ms", _battlegroundTemplates.size(), GetMSTimeDiffToNow(oldMSTime));
     LOG_INFO("server.loading", " ");
+
+    BattlegroundSeason::Load(
+        [this](BattlegroundTypeId typeId) { return GetBattlegroundTemplateByTypeId(typeId) != nullptr; },
+        [](uint16 eventId)
+        {
+            auto const& events = sGameEventMgr->GetEventMap();
+            return eventId < events.size() && events[eventId].isValid();
+        },
+        [this](BattlegroundSeason::Season const& season)
+        {
+            Battleground* seasonal = GetBattlegroundTemplate(season.TypeId);
+            switch (season.ReplacesTypeId)
+            {
+                case BATTLEGROUND_WS:
+                    return dynamic_cast<BattlegroundWS*>(seasonal) != nullptr;
+                case BATTLEGROUND_AB:
+                    return dynamic_cast<BattlegroundAB*>(seasonal) != nullptr;
+                default:
+                    return seasonal != nullptr;
+            }
+        });
+}
+
+bool BattlegroundMgr::CanHostSeasonal(BattlegroundTypeId typeId)
+{
+    return GetBattlegroundTemplate(typeId) && bgTypeToTemplate.contains(typeId)
+        && !sDisableMgr->IsDisabledFor(DISABLE_TYPE_BATTLEGROUND, typeId, nullptr)
+        && (!Ctf::Find(typeId) || Ctf::IsEnabled(typeId));
+}
+
+BattlegroundTypeId BattlegroundMgr::SeasonalReplacement(BattlegroundTypeId typeId)
+{
+    return BattlegroundSeason::ReplacementFor(typeId,
+        [](uint16 eventId) { return sGameEventMgr->IsActiveEvent(eventId); },
+        [this](BattlegroundTypeId seasonalTypeId) { return CanHostSeasonal(seasonalTypeId); });
+}
+
+uint32 BattlegroundMgr::GetCreditMapId(BattlegroundTypeId typeId)
+{
+    BattlegroundTemplate const* credit = GetBattlegroundTemplateByTypeId(BattlegroundSeason::CreditType(typeId));
+    return credit && credit->BattlemasterEntry->mapid[0] >= 0 ? uint32(credit->BattlemasterEntry->mapid[0]) : 0;
 }
 
 void BattlegroundMgr::InitAutomaticArenaPointDistribution()
@@ -1177,6 +1225,9 @@ std::vector<BattlegroundTypeId> BattlegroundMgr::RandomBattlegroundOrder(uint32 
                 pool.push_back({bg->Id, bg->Weight});
         }
     }
+
+    pool = BattlegroundSeason::SeasonalPool(std::move(pool),
+        [this](BattlegroundTypeId typeId) { return SeasonalReplacement(typeId); });
 
     for (Ctf::RandomCandidate const& candidate : Ctf::RandomCandidates())
         if (BattlegroundTemplate const* bg = GetBattlegroundTemplateByTypeId(candidate.TypeId))
