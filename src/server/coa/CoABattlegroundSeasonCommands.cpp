@@ -132,7 +132,7 @@ namespace
             for (BattlegroundSeason::Season const& season : seasons)
             {
                 BattlegroundSeason::SetInRandom(season.TypeId, inRandom);
-                WorldDatabase.Execute("UPDATE `coa_battleground_season` SET `InRandom` = {} WHERE `TypeId` = {}",
+                WorldDatabase.DirectExecute("UPDATE `coa_battleground_season` SET `InRandom` = {} WHERE `TypeId` = {}",
                     inRandom ? 1 : 0, uint32(season.TypeId));
                 if (inRandom)
                     handler->PSendSysMessage("Random Battleground also picks {} all year.", TypeName(season.TypeId));
