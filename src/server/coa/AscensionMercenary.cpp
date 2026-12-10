@@ -156,6 +156,26 @@ void RefreshRulesetPlayersFor(Player* mercenary)
         });
 }
 
+void ResendMercenariesTo(Player* viewer)
+{
+    if (!viewer->IsInWorld())
+        return;
+
+    if (Map* map = viewer->FindMap())
+        map->DoForAllPlayers([viewer](Player* mercenary)
+        {
+            if (mercenary == viewer || !ActiveMercenary(mercenary))
+                return;
+            ResendFaction(mercenary);
+            mercenary->ForceValuesUpdateAtIndex(UNIT_FIELD_BYTES_2);
+        });
+}
+
+bool IsRulesetAura(uint32 spellId)
+{
+    return spellId == SPELL_HIGH_RISK || spellId == SPELL_WAR_MODE || spellId == SPELL_PVE;
+}
+
 void SetMercenaryFreeForAll(Player* player)
 {
     if (player->pvpInfo.IsInNoPvPArea || player->IsGameMaster() || player->IsFFAPvP())
@@ -402,6 +422,25 @@ public:
     }
 };
 
+class ascension_mercenary_viewer_ruleset : public UnitScript
+{
+public:
+    ascension_mercenary_viewer_ruleset()
+        : UnitScript("ascension_mercenary_viewer_ruleset", true, {UNITHOOK_ON_AURA_APPLY, UNITHOOK_ON_AURA_REMOVE}) { }
+
+    void OnAuraApply(Unit* unit, Aura* aura) override
+    {
+        if (Player* player = unit->ToPlayer(); player && IsRulesetAura(aura->GetId()))
+            ResendMercenariesTo(player);
+    }
+
+    void OnAuraRemove(Unit* unit, AuraApplication* application, AuraRemoveMode) override
+    {
+        if (Player* player = unit->ToPlayer(); player && IsRulesetAura(application->GetBase()->GetId()))
+            ResendMercenariesTo(player);
+    }
+};
+
 class ascension_mercenary_player : public PlayerScript
 {
 public:
@@ -509,6 +548,7 @@ void AddSC_AscensionMercenary()
     new ascension_mercenary_reaction();
     new ascension_mercenary_view();
     new ascension_mercenary_retaliation();
+    new ascension_mercenary_viewer_ruleset();
     new ascension_mercenary_player();
     new ascension_mercenary_battlefield();
     new ascension_mercenary_arena_metadata();
