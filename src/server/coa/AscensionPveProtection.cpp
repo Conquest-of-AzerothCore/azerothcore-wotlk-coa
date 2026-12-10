@@ -3,6 +3,7 @@
 #include "AscensionAssistTarget.h"
 #include "AscensionAuraController.h"
 #include "AscensionInvalidAttacks.h"
+#include "AscensionRulesetAuras.h"
 #include "AscensionRulesets.h"
 #include "AscensionTerritory.h"
 #include "Battlefield.h"
@@ -84,6 +85,26 @@ bool PvPBlocked(Unit const* attacker, Unit const* target)
     return IsPveProtected(attackerPlayer) || IsPveProtected(targetPlayer);
 }
 
+bool SourceProtected(ObjectGuid const& source)
+{
+    auto const state = AscensionAuraController::Current(source);
+    return state && state->PveProtected;
+}
+
+bool HelpfulTickBlocked(AuraApplication const* aurApp, Unit const* caster)
+{
+    Unit const* target = aurApp->GetTarget();
+    if (caster)
+        return AssistBlocked(caster, target);
+
+    Player const* targetPlayer = OwnerPlayer(target);
+    ObjectGuid const source = AscensionAuraController::Source(aurApp->GetBase(), caster);
+    if (!targetPlayer || source.IsEmpty() || source == targetPlayer->GetGUID())
+        return false;
+    Map const* map = target->FindMap();
+    return map && !map->Instanceable() && SourceProtected(source) && InPvPRuleset(targetPlayer);
+}
+
 bool HostileSpellBlocked(Spell const* spell)
 {
     Unit* caster = spell->GetCaster();
@@ -119,7 +140,10 @@ void SyncTerritoryPvPAfterUpdate(Player* player, Milliseconds delay = 0ms)
     player->m_Events.AddEventAtOffset([guid]()
     {
         if (Player* player = ObjectAccessor::FindPlayer(guid); player && player->IsInWorld())
+        {
             SyncTerritoryPvP(player);
+            AscensionRulesetAuras::Reconcile(player);
+        }
     }, delay);
 }
 
@@ -221,6 +245,7 @@ public:
 
 void AddSC_AscensionPveProtection()
 {
+    AscensionRulesetAuras::RegisterHelpfulRule(HelpfulTickBlocked);
     new AscensionPveProtectionUnit();
     new AscensionPveProtectionSpells();
     new AscensionPveProtectionPlayer();

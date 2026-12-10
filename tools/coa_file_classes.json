@@ -255,6 +255,8 @@
     "src/server/coa/AscensionResourceTalents.cpp",
     "src/server/coa/AscensionRestingBuff.cpp",
     "src/server/coa/AscensionRoamingCreatureGrids.cpp",
+    "src/server/coa/AscensionRulesetAuras.cpp",
+    "src/server/coa/AscensionRulesetAuras.h",
     "src/server/coa/AscensionRulesets.cpp",
     "src/server/coa/AscensionRulesets.h",
     "src/server/coa/AscensionRunSpeed.cpp",

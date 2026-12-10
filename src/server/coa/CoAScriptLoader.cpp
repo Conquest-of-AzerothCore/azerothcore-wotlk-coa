@@ -34,6 +34,7 @@ void AddSC_AscensionAuraController();
 void AddSC_AscensionEnteringTown();
 void AddSC_AscensionTerritory();
 void AddSC_AscensionCrossFactionAssist();
+void AddSC_AscensionRulesetAuras();
 void AddSC_AscensionFelCommutation();
 void AddSC_AscensionQuestLogOverflow();
 void AddSC_AscensionQuestLogExtended();
@@ -924,6 +925,7 @@ void AddCoAScripts()
     AddSC_AscensionEnteringTown();
     AddSC_AscensionTerritory();
     AddSC_AscensionCrossFactionAssist();
+    AddSC_AscensionRulesetAuras();
     AddSC_AscensionFelCommutation();
     AddSC_AscensionQuestLogOverflow();
     AddSC_AscensionQuestLogExtended();

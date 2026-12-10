@@ -1,6 +1,7 @@
 /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
 
 #include "AscensionAuraController.h"
+#include "AscensionRulesetAuras.h"
 #include "Player.h"
 #include "ScriptMgr.h"
 #include "SpellAuras.h"
@@ -80,8 +81,11 @@ void AscensionAuraController::Publish(Player const* player, bool pveProtected)
         if (known != States.end() && SameState(known->second, state))
             return;
     }
-    std::unique_lock lock(StatesLock);
-    States[player->GetGUID()] = state;
+    {
+        std::unique_lock lock(StatesLock);
+        States[player->GetGUID()] = state;
+    }
+    AscensionRulesetAuras::Bump();
 }
 
 void AddSC_AscensionAuraController()

@@ -1,11 +1,15 @@
 /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
 
 #include "AscensionAssistTarget.h"
+#include "AscensionAuraController.h"
+#include "AscensionRulesetAuras.h"
 #include "AscensionRulesets.h"
+#include "Group.h"
 #include "Map.h"
 #include "Player.h"
 #include "ScriptMgr.h"
 #include "Spell.h"
+#include "SpellAuras.h"
 #include "SpellInfo.h"
 
 namespace
@@ -43,6 +47,28 @@ bool CrossFactionAssistBlocked(Unit const* assister, Unit const* target)
         && !(Both(assisterPlayer, targetPlayer, SPELL_MERCENARY) && assisterPlayer->IsInSameRaidWith(targetPlayer));
 }
 
+bool AbsentCasterTickBlocked(AuraApplication const* aurApp)
+{
+    Player* targetPlayer = aurApp->GetTarget()->GetCharmerOrOwnerPlayerOrPlayerItself();
+    ObjectGuid const source = AscensionAuraController::Source(aurApp->GetBase(), nullptr);
+    auto const controller = source.IsEmpty() ? std::nullopt : AscensionAuraController::Current(source);
+    if (!targetPlayer || !controller || controller->Team == targetPlayer->GetTeamId(true))
+        return false;
+
+    Map const* map = targetPlayer->FindMap();
+    Group const* group = targetPlayer->GetGroup();
+    return map && !map->Instanceable() && !AscensionRulesets::InTeamBattle(targetPlayer)
+        && !(controller->Pve && targetPlayer->HasAura(SPELL_PVE))
+        && !(controller->Mercenary && targetPlayer->HasAura(SPELL_MERCENARY) && group && group->IsMember(source));
+}
+
+bool HelpfulTickBlocked(AuraApplication const* aurApp, Unit const* caster)
+{
+    if (!aurApp->IsPositive())
+        return false;
+    return caster ? CrossFactionAssistBlocked(caster, aurApp->GetTarget()) : AbsentCasterTickBlocked(aurApp);
+}
+
 class AscensionCrossFactionAssistUnit final : public UnitScript
 {
 public:
@@ -72,6 +98,7 @@ public:
 
 void AddSC_AscensionCrossFactionAssist()
 {
+    AscensionRulesetAuras::RegisterHelpfulRule(HelpfulTickBlocked);
     new AscensionCrossFactionAssistUnit();
     new AscensionCrossFactionAssistSpells();
 }
