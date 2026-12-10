@@ -146,6 +146,11 @@ bool ShowsFreeForAllTo(Player const* player, Player const* viewer)
     return ActiveMercenary(viewer);
 }
 
+bool SeesOwnFreeForAll(Unit const* unit, Player const* viewer)
+{
+    return unit == viewer && ActiveMercenary(viewer) && !viewer->IsGameMaster();
+}
+
 void RefreshRulesetPlayersFor(Player* mercenary)
 {
     if (Map* map = mercenary->FindMap())
@@ -391,7 +396,7 @@ public:
         uint32 const freeForAll = uint32(UNIT_BYTE2_FLAG_FFA_PVP) << 8;
         if (allied)
             data.put(pos.UnitFieldBytes2Pos, bytes & ~freeForAll);
-        else if (ShowsFreeForAllTo(unit->ToPlayer(), target))
+        else if (ShowsFreeForAllTo(unit->ToPlayer(), target) || SeesOwnFreeForAll(unit, target))
             data.put(pos.UnitFieldBytes2Pos, bytes | freeForAll);
     }
 };
