@@ -7,7 +7,10 @@
     "In Elwynn a PvE Mode Human's PvP toggle request leaves it unflagged and shows the centre-screen notice \"You",
     "can't turn on PvP while in PvE Mode.\". Where PvE Mode already flags it, in Stonard (area 75, a Horde town),",
     "it stays flagged whether it switches PvP on or off by hand. A War Mode Human's toggle still flags it and",
-    "shows no such notice."
+    "shows no such notice. The refusal only applies when PvE Mode is the player's ruleset: a PvE Mode Human that",
+    "is given High-Risk 1004019 as well (as some fixtures leave it) is flagged by High-Risk and keeps that flag,",
+    "also after switching PvP on by hand; refusing it there made Entering Town and the refusal flip the flag back",
+    "and forth without end and froze the server."
   ],
   "timeout_ms": 60000,
   "location": {
@@ -185,6 +188,52 @@
       "metric": "notification_contains",
       "text": "You can't turn on PvP while in PvE Mode.",
       "equals": 0
+    },
+    {
+      "action": "teleport",
+      "label": "The PvE Mode Human returns to Elwynn",
+      "actor": "pve",
+      "map": 0,
+      "x": -9617.06,
+      "y": -288.949,
+      "z": 57.3053,
+      "o": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: outside the enemy town the Human is unflagged",
+      "actor": "pve",
+      "metric": "pvp_flagged",
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "set_aura",
+      "label": "High-Risk is added while PvE Mode stays on, as some fixtures leave it",
+      "actor": "pve",
+      "spell": 1004019,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: High-Risk flags the Human; the refusal leaves a ruleset flag alone",
+      "actor": "pve",
+      "metric": "pvp_flagged",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "pvp",
+      "label": "The High-Risk Human switches PvP on by hand",
+      "actor": "pve",
+      "enabled": true
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: and keeps the flag",
+      "actor": "pve",
+      "metric": "pvp_flagged",
+      "equals": 1
     }
   ]
 }

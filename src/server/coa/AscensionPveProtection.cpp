@@ -246,7 +246,8 @@ public:
 
     void OnPlayerPVPFlagChange(Player* player, bool state) override
     {
-        if (!state || !player->HasAura(SPELL_PVE) || !player->HasPlayerFlag(PLAYER_FLAGS_IN_PVP))
+        if (!state || !player->HasAura(SPELL_PVE) || InPvPRuleset(player)
+            || !player->HasPlayerFlag(PLAYER_FLAGS_IN_PVP))
             return;
 
         player->RemovePlayerFlag(PLAYER_FLAGS_IN_PVP);
