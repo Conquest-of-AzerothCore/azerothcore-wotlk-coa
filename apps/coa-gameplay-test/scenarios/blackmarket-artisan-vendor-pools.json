@@ -1,0 +1,194 @@
+{
+  "schema": 1,
+  "name": "Black Market Artisan Supplies pools load and rotate 2 vendors on each continent",
+  "contract": [
+    "Pool 970000 holds the 20 Eastern Kingdoms Black Market Artisan Supplies vendors (map 0, max_limit 2) and pool 970001 holds the 23 Kalimdor vendors (map 1, max_limit 2), both linked to game_event 196.",
+    "When game_event 196 is active, both continents have 2 active spawns (including when Kalimdor loads lazily).",
+    "Stopping game_event 196 despawns both pools to 0 active spawns, and starting game_event 196 again respawns 2 active vendors on each continent."
+  ],
+  "timeout_ms": 60000,
+  "location": {
+    "map": 0,
+    "x": -4336.058,
+    "y": -3317.288,
+    "z": 232.184,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "gm",
+      "race": 1,
+      "class": 12,
+      "level": 60,
+      "security": 3
+    },
+    {
+      "id": "scout",
+      "race": 1,
+      "class": 12,
+      "level": 60,
+      "security": 3
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "game_event",
+      "label": "Ensure Blackmarket Artisan Supplies event 196 is active",
+      "event": 196,
+      "active": true
+    },
+    {
+      "action": "teleport",
+      "label": "Load Kalimdor (map 1) so its pooled spawns initialize",
+      "actor": "scout",
+      "map": 1,
+      "x": -6896.2,
+      "y": -4827.2,
+      "z": 8.382
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "command",
+      "label": "Inspect Eastern Kingdoms pool while event 196 is active",
+      "actor": "gm",
+      "command": ".pool info 970000"
+    },
+    {
+      "action": "command",
+      "label": "Inspect Kalimdor pool while event 196 is active",
+      "actor": "gm",
+      "command": ".pool info 970001"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Eastern Kingdoms pool 970000 spawns 2 vendors",
+      "actor": "gm",
+      "metric": "system_message_contains",
+      "text": "=== Pool 970000 | Blackmarket Artisan Supplies - Eastern Kingdoms | max active: 2 | spawned: 2 ===",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "Eastern Kingdoms pool 970000 holds all 20 spawns",
+      "actor": "gm",
+      "metric": "system_message_contains",
+      "text": "  Creatures (20 total):",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Kalimdor pool 970001 spawns 2 vendors",
+      "actor": "gm",
+      "metric": "system_message_contains",
+      "text": "=== Pool 970001 | Blackmarket Artisan Supplies - Kalimdor | max active: 2 | spawned: 2 ===",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Kalimdor pool 970001 holds all 23 spawns",
+      "actor": "gm",
+      "metric": "system_message_contains",
+      "text": "  Creatures (23 total):",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "game_event",
+      "label": "Stop event 196 to rotate vendors out",
+      "event": 196,
+      "active": false
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "command",
+      "label": "Inspect Eastern Kingdoms pool while event 196 is inactive",
+      "actor": "gm",
+      "command": ".pool info 970000"
+    },
+    {
+      "action": "command",
+      "label": "Inspect Kalimdor pool while event 196 is inactive",
+      "actor": "gm",
+      "command": ".pool info 970001"
+    },
+    {
+      "action": "assert",
+      "label": "Eastern Kingdoms pool 970000 despawns to 0",
+      "actor": "gm",
+      "metric": "system_message_contains",
+      "text": "=== Pool 970000 | Blackmarket Artisan Supplies - Eastern Kingdoms | max active: 2 | spawned: 0 ===",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "Kalimdor pool 970001 despawns to 0",
+      "actor": "gm",
+      "metric": "system_message_contains",
+      "text": "=== Pool 970001 | Blackmarket Artisan Supplies - Kalimdor | max active: 2 | spawned: 0 ===",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "game_event",
+      "label": "Restart event 196 to roll new vendors",
+      "event": 196,
+      "active": true
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "command",
+      "label": "Inspect Eastern Kingdoms pool after event 196 restarts",
+      "actor": "scout",
+      "command": ".pool info 970000"
+    },
+    {
+      "action": "command",
+      "label": "Inspect Kalimdor pool after event 196 restarts",
+      "actor": "scout",
+      "command": ".pool info 970001"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Eastern Kingdoms pool 970000 respawns 2 vendors on restart",
+      "actor": "scout",
+      "metric": "system_message_contains",
+      "text": "=== Pool 970000 | Blackmarket Artisan Supplies - Eastern Kingdoms | max active: 2 | spawned: 2 ===",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Kalimdor pool 970001 respawns 2 vendors on restart",
+      "actor": "scout",
+      "metric": "system_message_contains",
+      "text": "=== Pool 970001 | Blackmarket Artisan Supplies - Kalimdor | max active: 2 | spawned: 2 ===",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "Neither pool reports 0 spawned after restart",
+      "actor": "scout",
+      "metric": "system_message_contains",
+      "text": "spawned: 0",
+      "equals": 0
+    }
+  ]
+}
