@@ -89,12 +89,13 @@ class SourceSelectionTests(unittest.TestCase):
         self.assertEqual(reruns['class_files'], [])
         self.assertEqual(reruns['shared_class_files'], [])
         self.assertEqual(reruns['command'], 'python -B apps/coa-gameplay-test/conformance/conformance.py rerun '
-                                            '--records <count-of-record map>')
+                                            '--short --records <count-of-record map>')
         self.assertTrue({(19, 'all'), (19, 'stack'), (23, 'all')}
                         <= {(entry['class_id'], entry['generation']) for entry in reruns['classes']})
         self.assertNotIn('commands', reruns['classes'][0])
         text = check_source.rerun_text(reruns)
         self.assertIn(reruns['command'], text)
+        self.assertIn('strict-necessity triage', text)
         self.assertIn('necromancer (23) all', text)
         self.assertEqual(len(text.splitlines()), 4)
 
@@ -109,7 +110,7 @@ class SourceSelectionTests(unittest.TestCase):
         self.assertEqual({(entry['class_id'], entry['generation']) for entry in reruns['classes']},
                          {(19, 'all'), (19, 'stack')})
         text = check_source.rerun_text(reruns)
-        for expected in ['advisory, not required', 'under 5 minutes', '(templar 19)', reruns['command']]:
+        for expected in ['advisory, not required', '--short', '(templar 19)', reruns['command']]:
             self.assertIn(expected, text)
 
     def test_class_files_of_two_classes_select_both_in_id_order(self):
@@ -172,7 +173,9 @@ class SourceSelectionTests(unittest.TestCase):
                 'data/sql/updates/pending_db_world/x.sql']))
 
     def test_rerun_invocation_names_selected_classes(self):
-        self.assertTrue(check_source.rerun_invocation([23, 19]).endswith(' --class 23 --class 19'))
+        command = check_source.rerun_invocation([23, 19])
+        self.assertIn('--short --records <count-of-record map>', command)
+        self.assertTrue(command.endswith(' --class 23 --class 19'))
 
     def test_the_rerun_listing_reaches_the_json_result_without_failing_it(self):
         output = io.StringIO()

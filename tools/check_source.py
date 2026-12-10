@@ -172,17 +172,17 @@ CLIENT_COMPAT_PATHS = [COA_TESTS + 'client_compat/*', COA_TESTS + 'core_integrat
 
 
 ENGINE_FILE_RULE = (
-    'a shared engine file changed: run the command below (one build and one gameplay run over every finished class, '
-    "then compare and diff per class) and record each class's diff against its count of record before a PR "
-    '(docs/coa/class-conformance.md)')
+    'a shared engine file changed: apply strict-necessity triage (docs/coa/class-conformance.md 14.5, ADR 1705) -- '
+    'skip for Tier 0 out-of-scope changes, narrow to --class N --short for Tier 1 bounded changes (<= 4 classes), or '
+    'run the cross-class short screen below for Tier 2 global combat/stat/spell changes; state the tier and reason in '
+    'the PR')
 SHARED_CLASS_FILE_RULE = (
-    'advisory, not required: a shared CoA file changed; it runs for every finished class, so the command below '
-    'reruns all of them (docs/coa/class-conformance.md 14.5)')
+    'advisory, not required: a shared CoA file changed; apply strict-necessity triage (docs/coa/class-conformance.md '
+    '14.5, ADR 1705) and run the short screen below only when global combat/stat/spell paths can reach multiple '
+    'finished classes')
 CLASS_FILE_RULE = (
-    "advisory, not required: a finished class's own files changed; run the command below (one build and one "
-    'gameplay run of those classes only, then compare and diff per class) when the change can move their '
-    'measurements; it becomes required per class only after a measured per-class rerun takes under 5 minutes '
-    '(docs/coa/class-conformance.md 14.5)')
+    "advisory, not required: a finished class's own files changed; run focused scenarios or the short command below "
+    'when the change can move its measurements (docs/coa/class-conformance.md 14.5, ADR 1705)')
 
 
 def matches(paths, patterns):
@@ -276,7 +276,7 @@ def snapshot_commands(root=ROOT):
 
 
 def rerun_invocation(class_ids=()):
-    command = 'python -B ' + CONFORMANCE + 'conformance.py rerun --records <count-of-record map>'
+    command = 'python -B ' + CONFORMANCE + 'conformance.py rerun --short --records <count-of-record map>'
     return command + ''.join(f' --class {class_id}' for class_id in class_ids)
 
 
