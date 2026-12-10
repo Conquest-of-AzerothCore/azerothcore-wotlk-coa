@@ -35,7 +35,12 @@ void KeepRevelationSide(Player* player, Spell* spell)
 {
     for (TargetInfo& target : *spell->GetUniqueTargetInfo())
         if (Unit* unit = ObjectAccessor::GetUnit(*player, target.targetGUID))
-            target.effectMask &= ~(1 << (player->IsFriendlyTo(unit) ? EFFECT_0 : EFFECT_1));
+        {
+            bool const friendly = player->IsFriendlyTo(unit);
+            target.effectMask &= ~(1 << (friendly ? EFFECT_0 : EFFECT_1));
+            if (friendly && target.missCondition != SPELL_MISS_IMMUNE)
+                target.missCondition = SPELL_MISS_NONE;
+        }
 }
 bool SilenceImmune(Unit const* target)
 {
