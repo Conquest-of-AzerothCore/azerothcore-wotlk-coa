@@ -12,6 +12,7 @@
 #include "SpellMgr.h"
 #include "SpellScript.h"
 #include "TemporarySummon.h"
+#include <bit>
 
 namespace
 {
@@ -24,6 +25,33 @@ enum OutmaneuverIds : uint32
     SPELL_CLONE_APPEARANCE = 45204,
     NPC_OUTMANEUVER_DECOY = 50171
 };
+
+enum DecoyWindowKeys : uint32
+{
+    KEY_DECOY_SPOT_XY = 1,
+    KEY_DECOY_SPOT_ZO = 2
+};
+
+uint64 PackFloats(float high, float low)
+{
+    return (uint64(std::bit_cast<uint32>(high)) << 32) | std::bit_cast<uint32>(low);
+}
+
+float HighFloat(uint64 packed) { return std::bit_cast<float>(uint32(packed >> 32)); }
+float LowFloat(uint64 packed) { return std::bit_cast<float>(uint32(packed)); }
+
+void RememberDecoySpot(Aura* window, Position const& spot)
+{
+    window->SetScriptValue(KEY_DECOY_SPOT_XY, PackFloats(spot.GetPositionX(), spot.GetPositionY()));
+    window->SetScriptValue(KEY_DECOY_SPOT_ZO, PackFloats(spot.GetPositionZ(), spot.GetOrientation()));
+}
+
+Position DecoySpot(Aura const* window)
+{
+    uint64 xy = window->GetScriptValue(KEY_DECOY_SPOT_XY);
+    uint64 zo = window->GetScriptValue(KEY_DECOY_SPOT_ZO);
+    return Position(HighFloat(xy), LowFloat(xy), HighFloat(zo), LowFloat(zo));
+}
 
 Player* ManeuverRanger(Unit* unit)
 {
@@ -53,7 +81,7 @@ Unit* ManeuverTarget(Player* player)
     if (!CanManeuver(player))
         return nullptr;
     Aura* window = player->GetAura(SPELL_DECOY_WINDOW, player->GetGUID());
-    if (!FindDecoy(player, window))
+    if (!window || !window->GetScriptValue(NPC_OUTMANEUVER_DECOY))
         return nullptr;
     Unit* target = ObjectAccessor::GetUnit(*player, ObjectGuid(window->GetScriptValue(SPELL_OUTMANEUVER)));
     return target && target->IsAlive() && player->InSamePhase(target) && player->IsValidAttackTarget(target) &&
@@ -79,10 +107,29 @@ class aura_ascension_decoy_window : public AuraScript
             decoy->DespawnOrUnsummon();
     }
 
+    void Watch(AuraEffect const*, bool& isPeriodic, int32& amplitude)
+    {
+        isPeriodic = true;
+        amplitude = 250;
+    }
+
+    void Check(AuraEffect const*)
+    {
+        Player* player = ManeuverRanger(GetTarget());
+        Unit* target = player ?
+            ObjectAccessor::GetUnit(*player, ObjectGuid(GetAura()->GetScriptValue(SPELL_OUTMANEUVER))) : nullptr;
+        if (!player || !player->IsAlive() || !player->HasActiveSpell(SPELL_OUTMANEUVER) || !target ||
+            !player->InSamePhase(target))
+            Remove();
+    }
+
     void Register() override
     {
         AfterEffectRemove += AuraEffectRemoveFn(aura_ascension_decoy_window::Clear,
             EFFECT_1, SPELL_AURA_DUMMY, AURA_EFFECT_HANDLE_REAL);
+        DoEffectCalcPeriodic += AuraEffectCalcPeriodicFn(aura_ascension_decoy_window::Watch,
+            EFFECT_1, SPELL_AURA_DUMMY);
+        OnEffectPeriodic += AuraEffectPeriodicFn(aura_ascension_decoy_window::Check, EFFECT_1, SPELL_AURA_DUMMY);
     }
 };
 
@@ -112,17 +159,31 @@ struct npc_ascension_outmaneuver_decoy : ScriptedAI
         me->CastSpell(me, SPELL_DECOY_ROOT, true);
     }
 
+    Aura* OwnerWindow()
+    {
+        Player* player = me->GetCharmerOrOwnerPlayerOrPlayerItself();
+        Aura* window = player ? player->GetAura(SPELL_DECOY_WINDOW, player->GetGUID()) : nullptr;
+        return window && window->GetScriptValue(NPC_OUTMANEUVER_DECOY) == me->GetGUID().GetRawValue() ?
+            window : nullptr;
+    }
+
     void End()
     {
-        if (Player* player = me->GetCharmerOrOwnerPlayerOrPlayerItself())
-            if (Aura* window = player->GetAura(SPELL_DECOY_WINDOW, player->GetGUID()))
-                if (window->GetScriptValue(NPC_OUTMANEUVER_DECOY) == me->GetGUID().GetRawValue())
-                    player->RemoveAurasDueToSpell(SPELL_DECOY_WINDOW, player->GetGUID());
+        if (OwnerWindow())
+            if (Player* player = me->GetCharmerOrOwnerPlayerOrPlayerItself())
+                player->RemoveAurasDueToSpell(SPELL_DECOY_WINDOW, player->GetGUID());
         me->DespawnOrUnsummon();
     }
 
-    void JustDied(Unit*) override { End(); }
-    void EnterEvadeMode(EvadeReason) override { End(); }
+    void Fall()
+    {
+        if (Aura* window = OwnerWindow())
+            RememberDecoySpot(window, me->GetPosition());
+        me->DespawnOrUnsummon();
+    }
+
+    void JustDied(Unit*) override { Fall(); }
+    void EnterEvadeMode(EvadeReason) override { Fall(); }
 
     void UpdateAI(uint32 diff) override
     {
@@ -179,6 +240,7 @@ class spell_ascension_outmaneuver : public SpellScript
         }
         window->SetScriptValue(NPC_OUTMANEUVER_DECOY, decoy->GetGUID().GetRawValue());
         window->SetScriptValue(SPELL_OUTMANEUVER, target->GetGUID().GetRawValue());
+        RememberDecoySpot(window, decoy->GetPosition());
         if (player->GetSpellMap().find(SPELL_DECOY_STRIKE) == player->GetSpellMap().end())
             player->learnSpell(SPELL_DECOY_STRIKE, true);
         player->SetTemporarySpellReplacement(SPELL_OUTMANEUVER, SPELL_DECOY_STRIKE);
@@ -279,12 +341,12 @@ class spell_ascension_decoy_strike : public SpellScript
     {
         Player* player = ManeuverRanger(GetCaster());
         Aura* window = player ? player->GetAura(SPELL_DECOY_WINDOW, player->GetGUID()) : nullptr;
-        if (Creature* decoy = FindDecoy(player, window))
-        {
-            _departure = decoy->GetPosition();
-            _return = true;
-            window->SetScriptValue(SPELL_DECOY_STRIKE, 1);
-        }
+        if (!window || !window->GetScriptValue(NPC_OUTMANEUVER_DECOY))
+            return;
+        Creature* decoy = FindDecoy(player, window);
+        _departure = decoy ? decoy->GetPosition() : DecoySpot(window);
+        _return = true;
+        window->SetScriptValue(SPELL_DECOY_STRIKE, 1);
     }
 
     void Return()

@@ -36,8 +36,10 @@
 #include <algorithm>
 #include <fstream>
 #include <iterator>
+#include <mutex>
 #include <optional>
 #include <unordered_map>
+#include <unordered_set>
 #include <vector>
 
 namespace
@@ -59,6 +61,7 @@ namespace
     /// The bit of the fourth attribute dword that makes Extensions.dll skip the client's automatic placement of a
     /// newly learned spell on an empty action button (the client places one only up to level 10).
     constexpr uint32 NO_AUTOPLACE_BIT = 0x1000000;
+    constexpr uint8 CLIENT_AUTOPLACE_MAX_LEVEL = 10;
 
     /// A row as the client's reader consumes it: eleven dwords, no length prefix, no count.
     constexpr std::size_t ROW_FIELDS = 11;
@@ -177,13 +180,31 @@ namespace
         return Table().Complete ? FindTableRow(spellId) : nullptr;
     }
 
-    /// The row Quiet sends and Unquiet puts back: the client table's own, else the book's, else a spare row of our
-    /// own with every attribute zero, which the client reads exactly as "no row" once it is put back.
-    /// A row the client already learns quietly, unplaced and without the toast needs no push at all.
-    bool IsQuietAlready(SpellbookNotifyData::Row const &row)
+    /// Every spell in a session starts with the client's DBC SpellCustomAttr table (or Book rows pushed in the
+    /// current client process), so tracking inserted fresh rows, active mutes, and pushed notable spells lets
+    /// swaps stay silent without rebuilding the client's 58,652-row hash map on every combat proc.
+    struct SessionState
     {
-        return (row.Field5 & (QUIET_LEARN_BIT | NO_AUTOPLACE_BIT)) == (QUIET_LEARN_BIT | NO_AUTOPLACE_BIT) &&
-               !(row.Field4 & NOTABLE_BIT);
+        std::unordered_set<uint32> FreshRows;
+        std::unordered_set<uint32> MutedSpells;
+        std::unordered_map<uint32, SpellbookNotifyData::Row> QuietedRestore;
+    };
+
+    std::mutex g_stateMutex;
+    std::unordered_map<ObjectGuid, SessionState> g_sessions;
+    std::unordered_map<uint32, std::unordered_set<uint32>> g_accountPushedNotable;
+
+    bool AccountHasPushedLocked(uint32 accountId, uint32 spellId)
+    {
+        auto const found = g_accountPushedNotable.find(accountId);
+        return found != g_accountPushedNotable.end() && found->second.contains(spellId);
+    }
+
+    bool IsNativeNotable(uint32 spellId)
+    {
+        if (SpellbookNotifyData::Row const *row = FindTableRow(spellId))
+            return (row->Field4 & NOTABLE_BIT) != 0;
+        return !Table().Complete && FindRow(spellId) != nullptr;
     }
 
     std::optional<SpellbookNotifyData::Row> QuietableRow(uint32 spellId)
@@ -220,19 +241,61 @@ namespace SpellbookNotify
         if (!row)
             return;
 
+        uint32 const accountId = player->GetSession()->GetAccountId();
+        bool needsRefresh = false;
+        {
+            std::lock_guard<std::mutex> lock(g_stateMutex);
+            SessionState &state = g_sessions[player->GetGUID()];
+            state.MutedSpells.erase(spellId);
+            state.QuietedRestore.erase(spellId);
+            g_accountPushedNotable[accountId].insert(spellId);
+            needsRefresh = AddsRow(*row) && state.FreshRows.insert(row->RowId).second;
+        }
+
         SendRow(player, *row);
 
-        if (AddsRow(*row))
+        if (needsRefresh)
             SendRow(player, SpellbookNotifyData::RefreshRow);
 
         LOG_DEBUG("module.spellbook", "Pushed the SpellCustomAttr row for {} (row {}, {}) to {}",
-                  spellId, row->RowId, AddsRow(*row) ? "added" : "updated", player->GetName());
+                  spellId, row->RowId, needsRefresh ? "added" : "updated", player->GetName());
     }
 
     void Push(Player *player, std::vector<uint32> const &spellIds)
     {
+        if (!player || !player->GetSession() || !Enabled())
+            return;
+
+        std::vector<SpellbookNotifyData::Row const *> rows;
+        rows.reserve(spellIds.size());
         for (uint32 spellId : spellIds)
-            Push(player, spellId);
+            if (SpellbookNotifyData::Row const *row = FindRow(spellId))
+                rows.push_back(row);
+
+        if (rows.empty())
+            return;
+
+        uint32 const accountId = player->GetSession()->GetAccountId();
+        bool needsRefresh = false;
+        {
+            std::lock_guard<std::mutex> lock(g_stateMutex);
+            SessionState &state = g_sessions[player->GetGUID()];
+            std::unordered_set<uint32> &pushed = g_accountPushedNotable[accountId];
+            for (SpellbookNotifyData::Row const *row : rows)
+            {
+                state.MutedSpells.erase(row->SpellId);
+                state.QuietedRestore.erase(row->SpellId);
+                pushed.insert(row->SpellId);
+                if (AddsRow(*row) && state.FreshRows.insert(row->RowId).second)
+                    needsRefresh = true;
+            }
+        }
+
+        for (SpellbookNotifyData::Row const *row : rows)
+            SendRow(player, *row);
+
+        if (needsRefresh)
+            SendRow(player, SpellbookNotifyData::RefreshRow);
     }
 
     void Mute(Player *player, uint32 spellId)
@@ -244,11 +307,27 @@ namespace SpellbookNotify
         if (!row || !(row->Field4 & NOTABLE_BIT))
             return;
 
+        uint32 const accountId = player->GetSession()->GetAccountId();
+        bool needsRefresh = false;
+        {
+            std::lock_guard<std::mutex> lock(g_stateMutex);
+            auto const existing = g_sessions.find(player->GetGUID());
+            if (existing != g_sessions.end() && existing->second.MutedSpells.contains(spellId))
+                return;
+
+            if (!AccountHasPushedLocked(accountId, spellId) && !IsNativeNotable(spellId))
+                return;
+
+            SessionState &state = existing != g_sessions.end() ? existing->second : g_sessions[player->GetGUID()];
+            state.MutedSpells.insert(spellId);
+            needsRefresh = AddsRow(*row) && state.FreshRows.insert(row->RowId).second;
+        }
+
         SpellbookNotifyData::Row muted = *row;
         muted.Field4 &= ~NOTABLE_BIT;
         SendRow(player, muted);
 
-        if (AddsRow(*row))
+        if (needsRefresh)
             SendRow(player, SpellbookNotifyData::RefreshRow);
     }
 
@@ -261,10 +340,52 @@ namespace SpellbookNotify
         if (!row || !(row->Field4 & NOTABLE_BIT))
             return;
 
+        bool needsRefresh = false;
+        {
+            std::lock_guard<std::mutex> lock(g_stateMutex);
+            SessionState &state = g_sessions[player->GetGUID()];
+            state.MutedSpells.erase(spellId);
+            needsRefresh = AddsRow(*row) && state.FreshRows.insert(row->RowId).second;
+        }
+
         SendRow(player, *row);
 
-        if (AddsRow(*row))
+        if (needsRefresh)
             SendRow(player, SpellbookNotifyData::RefreshRow);
+    }
+
+    void OnForgotSpell(Player *player, uint32 spellId)
+    {
+        if (!player || !player->GetSession() || !Enabled())
+            return;
+
+        SpellbookNotifyData::Row const *row = MutableRow(spellId);
+        if (!row || !(row->Field4 & NOTABLE_BIT))
+            return;
+
+        bool needsRefresh = false;
+        {
+            std::lock_guard<std::mutex> lock(g_stateMutex);
+            auto it = g_sessions.find(player->GetGUID());
+            if (it == g_sessions.end() || !it->second.MutedSpells.erase(spellId))
+                return;
+
+            needsRefresh = AddsRow(*row) && it->second.FreshRows.insert(row->RowId).second;
+        }
+
+        SendRow(player, *row);
+
+        if (needsRefresh)
+            SendRow(player, SpellbookNotifyData::RefreshRow);
+    }
+
+    void OnLogout(Player *player)
+    {
+        if (!player)
+            return;
+
+        std::lock_guard<std::mutex> lock(g_stateMutex);
+        g_sessions.erase(player->GetGUID());
     }
 
     void Quiet(Player *player, uint32 spellId)
@@ -272,16 +393,41 @@ namespace SpellbookNotify
         if (!player || !player->GetSession() || !Enabled() || !IsAscensionClass(player->getClass()))
             return;
 
-        std::optional<SpellbookNotifyData::Row> const row = QuietableRow(spellId);
-        if (!row || IsQuietAlready(*row))
+        std::optional<SpellbookNotifyData::Row> const base = QuietableRow(spellId);
+        if (!base)
             return;
 
-        SpellbookNotifyData::Row quiet = *row;
-        quiet.Field5 |= QUIET_LEARN_BIT | NO_AUTOPLACE_BIT;
-        quiet.Field4 &= ~NOTABLE_BIT;
+        uint32 const requiredField5 = player->GetLevel() > CLIENT_AUTOPLACE_MAX_LEVEL
+            ? QUIET_LEARN_BIT
+            : (QUIET_LEARN_BIT | NO_AUTOPLACE_BIT);
+        uint32 const accountId = player->GetSession()->GetAccountId();
+
+        SpellbookNotifyData::Row quiet{};
+        bool needsRefresh = false;
+        {
+            std::lock_guard<std::mutex> lock(g_stateMutex);
+            SessionState &state = g_sessions[player->GetGUID()];
+            SpellbookNotifyData::Row restore = *base;
+            bool const clientNotable = !state.MutedSpells.contains(spellId) &&
+                (IsNativeNotable(spellId) || (AccountHasPushedLocked(accountId, spellId) && FindRow(spellId)));
+            if (clientNotable)
+                restore.Field4 |= NOTABLE_BIT;
+            else
+                restore.Field4 &= ~NOTABLE_BIT;
+
+            if ((restore.Field5 & requiredField5) == requiredField5 && !(restore.Field4 & NOTABLE_BIT))
+                return;
+
+            quiet = restore;
+            quiet.Field5 |= requiredField5;
+            quiet.Field4 &= ~NOTABLE_BIT;
+            state.QuietedRestore.try_emplace(spellId, restore);
+            needsRefresh = AddsRow(quiet) && state.FreshRows.insert(quiet.RowId).second;
+        }
+
         SendRow(player, quiet);
 
-        if (AddsRow(quiet))
+        if (needsRefresh)
             SendRow(player, SpellbookNotifyData::RefreshRow);
     }
 
@@ -290,13 +436,26 @@ namespace SpellbookNotify
         if (!player || !player->GetSession() || !Enabled() || !IsAscensionClass(player->getClass()))
             return;
 
-        std::optional<SpellbookNotifyData::Row> const row = QuietableRow(spellId);
-        if (!row || IsQuietAlready(*row))
-            return;
+        SpellbookNotifyData::Row restore{};
+        bool needsRefresh = false;
+        {
+            std::lock_guard<std::mutex> lock(g_stateMutex);
+            auto sessionIt = g_sessions.find(player->GetGUID());
+            if (sessionIt == g_sessions.end())
+                return;
 
-        SendRow(player, *row);
+            auto restoreIt = sessionIt->second.QuietedRestore.find(spellId);
+            if (restoreIt == sessionIt->second.QuietedRestore.end())
+                return;
 
-        if (AddsRow(*row))
+            restore = restoreIt->second;
+            sessionIt->second.QuietedRestore.erase(restoreIt);
+            needsRefresh = AddsRow(restore) && sessionIt->second.FreshRows.insert(restore.RowId).second;
+        }
+
+        SendRow(player, restore);
+
+        if (needsRefresh)
             SendRow(player, SpellbookNotifyData::RefreshRow);
     }
 }

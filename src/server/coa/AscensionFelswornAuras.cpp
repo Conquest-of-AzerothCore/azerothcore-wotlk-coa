@@ -222,6 +222,8 @@ class aura_ascension_felsworn_lifecycle : public AuraScript
             RefreshUnphased(player);
             player->UpdateArmor();
         }
+        if (id == 803478)
+            player->RemoveAurasDueToSpell(801894, player->GetGUID());
         if (id == 806109 && mode != AURA_REMOVE_BY_EXPIRE)
             player->RemoveAurasDueToSpell(807235, player->GetGUID());
         if (id == 806109 && alive)
@@ -313,6 +315,7 @@ class aura_ascension_felsworn_stagger : public AuraScript
             state.debt.push_back({amount, 5});
             if (!state.timers.HasTimeUntilEvent(StaggerTick))
                 state.timers.ScheduleEvent(StaggerTick, 1s);
+            ShowStagger(player);
         }
     }
     void Register() override

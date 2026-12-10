@@ -7399,6 +7399,21 @@ class CastStateScenarioTests(unittest.TestCase):
         verdict = judge_behaviour(base_verdict(allowed), FakeRun({allowed.label: 0.0}), allowed)
         self.assertEqual(verdict.status, 'ok')
 
+    def test_precondition_learn_spells_are_learned_first_and_omitted_keeps_default(self):
+        entry = {**class_entry(TESTAMENT_OF_RESOLVE, 'cast_state'), 'learn': [FAITH]}
+        learned, _ = behaviour_scenario(CLASS_FILE, entry)
+        run.validate(learned)
+        learns = [step['spell'] for step in learned['steps'] if step['action'] == 'learn']
+        self.assertEqual(learns, [FAITH, TESTAMENT_OF_RESOLVE, TESTAMENT_OF_STRENGTH])
+        self.assertIn(f'Precondition spells [{FAITH}] are learned first.', learned['contract'])
+        self.assertNotIn('Precondition spells', self.scenario['contract'])
+
+    def test_invalid_cast_state_learn_is_refused(self):
+        base = class_entry(TESTAMENT_OF_RESOLVE, 'cast_state')
+        for bad in ([], [0], [-1], [FAITH, FAITH], str(FAITH), [True]):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                behaviour_scenario(CLASS_FILE, {**base, 'learn': bad})
+
 
 @unittest.skipUnless(DBC_DIR.is_dir(), f'client DBC set not found at {DBC_DIR}')
 class ImmunityScenarioTests(unittest.TestCase):
@@ -15556,6 +15571,13 @@ class CastStateKeptTests(unittest.TestCase):
                     expectation = next(expectation for expectation in expectations if expectation.label == label)
                     verdict = judge_behaviour(base_verdict(expectation), FakeRun(values), expectation)
                     self.assertEqual(verdict.status, status)
+
+    def test_kept_form_accepts_precondition_learn_spells_first(self):
+        scenario, _ = behaviour_scenario(CLASS_FILE, guise_kept_entry(learn=[FAITH]))
+        run.validate(scenario)
+        learns = [step['spell'] for step in scenario['steps'] if step['action'] == 'learn']
+        self.assertEqual(learns, [FAITH, GUISE, BATTLE_SCREECH])
+        self.assertIn(f'Precondition spells [{FAITH}] are learned first.', scenario['contract'])
 
 
 NATURES_CALL = 800146

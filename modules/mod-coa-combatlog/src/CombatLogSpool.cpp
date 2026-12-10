@@ -289,9 +289,15 @@ namespace
                 scan.metaUid = std::string(Unquote(Field(fields, "uid")));
             else if (type == "unit")
             {
-                uint64 const owner = ParseGuid(Field(fields, "own"));
-                if (ObjectGuid(owner).IsPlayer())
-                    _playerUnits.insert(ParseGuid(Field(fields, "g")));
+                uint64 const guid = ParseGuid(Field(fields, "g"));
+                if (guid)
+                {
+                    uint64 const owner = ParseGuid(Field(fields, "own"));
+                    if (ObjectGuid(owner).IsPlayer())
+                        _playerUnits.insert(guid);
+                    else
+                        _playerUnits.erase(guid);
+                }
             }
             else if (type == "enc_start")
                 ++scan.significantEvents;

@@ -11,6 +11,7 @@
 #include <set>
 #include <string>
 #include <string_view>
+#include <unordered_map>
 
 namespace CoaCombatLog
 {
@@ -26,6 +27,39 @@ namespace CoaCombatLog
     {
         return !isPet && ((typeFlags & WORLD_BOSS_TYPE_FLAG) != 0 || rank == WORLD_BOSS_RANK);
     }
+
+    struct UnitSnapshot
+    {
+        uint32 entry = 0;
+        uint64 owner = 0;
+        bool pet = false;
+        bool boss = false;
+
+        bool operator==(UnitSnapshot const&) const = default;
+    };
+
+    class UnitRegistry
+    {
+    public:
+        bool NeedsEmit(uint64 guid, UnitSnapshot const& snapshot) const
+        {
+            auto const itr = _known.find(guid);
+            return itr == _known.end() || itr->second != snapshot;
+        }
+
+        void MarkEmitted(uint64 guid, UnitSnapshot const& snapshot)
+        {
+            _known.insert_or_assign(guid, snapshot);
+        }
+
+        void Clear()
+        {
+            _known.clear();
+        }
+
+    private:
+        std::unordered_map<uint64, UnitSnapshot> _known;
+    };
 
     struct ActiveWorldBossPull
     {

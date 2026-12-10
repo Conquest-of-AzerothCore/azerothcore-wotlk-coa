@@ -2978,7 +2978,9 @@ void Player::SendInitialSpells()
             continue;
 
         // Several ranks of one spell can share a temporary replacement; the client lists each spell once.
-        uint32 const listed = GetTemporarySpellReplacement(itr->first);
+        uint32 const listed = IsTemporarySpellReplacementServerOnly(itr->first)
+            ? itr->first
+            : GetTemporarySpellReplacement(itr->first);
         if (!listedSpells.insert(listed).second)
             continue;
 
@@ -3326,7 +3328,8 @@ void Player::SendLearnPacket(uint32 spellId, bool learn, bool keepActionButtons 
     }
 }
 
-bool Player::addSpell(uint32 spellId, uint8 addSpecMask, bool updateActive, bool temporary /*= false*/, bool learnFromSkill /*= false*/)
+bool Player::addSpell(uint32 spellId, uint8 addSpecMask, bool updateActive, bool temporary /*= false*/,
+    bool learnFromSkill /*= false*/, bool announce /*= true*/)
 {
     if (!_addSpell(spellId, addSpecMask, temporary, learnFromSkill))
         return false;
@@ -3353,18 +3356,21 @@ bool Player::addSpell(uint32 spellId, uint8 addSpecMask, bool updateActive, bool
                     if (!isBeingLoaded() && IsUnlearnNeededForSpell(spellId))
                         SendUnlearnSpells();
 
-                    if (IsInWorld() && IsKeptInClientSpellbookWhenSuperseded(nextSpellInfo->Id))
+                    if (announce)
                     {
-                        SendLearnPacket(spellInfo->Id, true);
-                        ReplaceSpellOnActionButtons(this, nextSpellInfo->Id, spellInfo->Id);
-                    }
-                    else if (IsInWorld())
-                    {
-                        // The client holds a rank shown as its temporary replacement only under that replacement.
-                        WorldPacket data(SMSG_SUPERCEDED_SPELL, 4 + 4);
-                        data << uint32(GetClientShownSupersededSpell(nextSpellInfo->Id));
-                        data << uint32(spellInfo->Id);
-                        SendDirectMessage(&data);
+                        if (IsInWorld() && IsKeptInClientSpellbookWhenSuperseded(nextSpellInfo->Id))
+                        {
+                            SendLearnPacket(spellInfo->Id, true);
+                            ReplaceSpellOnActionButtons(this, nextSpellInfo->Id, spellInfo->Id);
+                        }
+                        else if (IsInWorld())
+                        {
+                            // The client holds a rank shown as its temporary replacement only under that replacement.
+                            WorldPacket data(SMSG_SUPERCEDED_SPELL, 4 + 4);
+                            data << uint32(GetClientShownSupersededSpell(nextSpellInfo->Id));
+                            data << uint32(spellInfo->Id);
+                            SendDirectMessage(&data);
+                        }
                     }
                     return false;
                 }
@@ -3634,7 +3640,7 @@ void Player::_learnSpell(uint32 spellId, bool temporary, bool learnFromSkill, bo
     // neither announcement site to send it, or the client holds the spell twice: its spellbook is a
     // list of slots that every announcement appends to, and the highest-rank view it draws over that
     // list only collapses a spell that has ranks.
-    bool const added = addSpell(spellId, specMask, true, temporary, learnFromSkill || !announce);
+    bool const added = addSpell(spellId, specMask, true, temporary, learnFromSkill || !announce, announce);
     if (added)
     {
         uint32 const replacementBeforeHook = GetTemporarySpellReplacement(spellId);
@@ -3648,7 +3654,8 @@ void Player::_learnSpell(uint32 spellId, bool temporary, bool learnFromSkill, bo
         // spellbook entry behind duplicates and keeps the client believing a revoked spell is still known.
         // A temporary replacement that the learn hook sets up reaches the client as SMSG_SUPERCEDED_SPELL;
         // announcing the original as well leaves both rows in the spellbook until relog.
-        bool const supersededByHook = replacementAfterHook != spellId && replacementAfterHook != replacementBeforeHook;
+        bool const supersededByHook = !IsTemporarySpellReplacementServerOnly(spellId) &&
+            replacementAfterHook != spellId && replacementAfterHook != replacementBeforeHook;
         if (announce && IsInWorld() && (!temporary || learnFromSkill) && !supersededByHook)
             SendLearnPacket(spellId, true);
     }
@@ -14321,27 +14328,32 @@ bool Player::CanTitanGrip(ItemTemplate const* weapon) const
 void Player::SetTemporarySpellReplacement(uint32 original, uint32 replacement, bool redirect)
 {
     auto itr = m_temporarySpellReplacements.find(original);
-    uint32 previous = itr == m_temporarySpellReplacements.end() ? original : itr->second;
+    bool const wasServerOnly = m_temporarySpellReplacementServerOnly.count(original) != 0;
+    uint32 previous = itr == m_temporarySpellReplacements.end() || wasServerOnly ? original : itr->second;
     bool const sharedReplacement = replacement && std::any_of(m_temporarySpellReplacements.begin(),
         m_temporarySpellReplacements.end(), [this, original, replacement](auto const& entry)
         {
-            return entry.first != original && entry.second == replacement && HasActiveSpell(entry.first);
+            return entry.first != original && entry.second == replacement &&
+                !m_temporarySpellReplacementServerOnly.count(entry.first) && HasActiveSpell(entry.first);
         });
     bool const previousShared = previous != original && std::any_of(m_temporarySpellReplacements.begin(),
         m_temporarySpellReplacements.end(), [this, original, previous](auto const& entry)
         {
-            return entry.first != original && entry.second == previous && HasActiveSpell(entry.first);
+            return entry.first != original && entry.second == previous &&
+                !m_temporarySpellReplacementServerOnly.count(entry.first) && HasActiveSpell(entry.first);
         });
     if (!replacement)
     {
         m_temporarySpellReplacements.erase(original);
         m_temporarySpellReplacementKeepsCast.erase(original);
+        m_temporarySpellReplacementServerOnly.erase(original);
         replacement = original;
     }
     else
     {
         if (!HasActiveSpell(original) || !HasActiveSpell(replacement))
             return;
+        m_temporarySpellReplacementServerOnly.erase(original);
         m_temporarySpellReplacements[original] = replacement;
         m_temporarySpellReplacementOrigins[replacement] = original;
         if (redirect)
@@ -14375,8 +14387,162 @@ void Player::SetTemporarySpellReplacement(uint32 original, uint32 replacement, b
     }
 }
 
+void Player::SetTemporarySpellReplacements(std::vector<TemporarySpellReplacementChange> const& changes)
+{
+    if (changes.empty())
+        return;
+
+    std::vector<TemporarySpellReplacementChange> effective;
+    effective.reserve(changes.size());
+    std::unordered_map<uint32, std::size_t> lastIndex;
+    for (std::size_t i = 0; i < changes.size(); ++i)
+        lastIndex[changes[i].Original] = i;
+    for (std::size_t i = 0; i < changes.size(); ++i)
+        if (lastIndex[changes[i].Original] == i)
+            effective.push_back(changes[i]);
+
+    std::erase_if(effective, [this](TemporarySpellReplacementChange const& c)
+    {
+        return c.Replacement && (!HasActiveSpell(c.Original) || !HasActiveSpell(c.Replacement));
+    });
+    if (effective.empty())
+        return;
+
+    std::unordered_map<uint32, uint32> beforeClientOwners;
+    for (auto const& [orig, repl] : m_temporarySpellReplacements)
+        if (!m_temporarySpellReplacementServerOnly.count(orig) && HasActiveSpell(orig) &&
+            (HasActiveSpell(repl) || HasSpell(repl)))
+            ++beforeClientOwners[repl];
+
+    std::unordered_map<uint32, uint32> oldShown;
+    for (TemporarySpellReplacementChange const& c : effective)
+    {
+        if (!HasActiveSpell(c.Original))
+            continue;
+        auto const itr = m_temporarySpellReplacements.find(c.Original);
+        uint32 shown = c.Original;
+        if (itr != m_temporarySpellReplacements.end() && !m_temporarySpellReplacementServerOnly.count(c.Original))
+            shown = itr->second;
+        oldShown[c.Original] = shown;
+    }
+
+    for (TemporarySpellReplacementChange const& c : effective)
+    {
+        if (!c.Replacement)
+        {
+            m_temporarySpellReplacements.erase(c.Original);
+            m_temporarySpellReplacementKeepsCast.erase(c.Original);
+            m_temporarySpellReplacementServerOnly.erase(c.Original);
+            continue;
+        }
+
+        m_temporarySpellReplacements[c.Original] = c.Replacement;
+        if (c.ClientSwap)
+        {
+            m_temporarySpellReplacementServerOnly.erase(c.Original);
+            m_temporarySpellReplacementOrigins[c.Replacement] = c.Original;
+        }
+        else
+        {
+            m_temporarySpellReplacementServerOnly.insert(c.Original);
+            m_temporarySpellReplacementOrigins.try_emplace(c.Replacement, c.Original);
+        }
+
+        if (c.Redirect)
+            m_temporarySpellReplacementKeepsCast.erase(c.Original);
+        else
+            m_temporarySpellReplacementKeepsCast[c.Original] = 1;
+    }
+
+    if (!IsInWorld())
+        return;
+
+    std::vector<std::pair<uint32, uint32>> rawTransitions;
+    rawTransitions.reserve(effective.size());
+    std::unordered_set<uint32> transitioningOriginals;
+    for (TemporarySpellReplacementChange const& c : effective)
+    {
+        if (!HasActiveSpell(c.Original))
+            continue;
+        uint32 const oldS = oldShown[c.Original];
+        uint32 const newS = (c.Replacement && c.ClientSwap) ? c.Replacement : c.Original;
+        if (oldS != newS)
+        {
+            rawTransitions.emplace_back(oldS, newS);
+            transitioningOriginals.insert(c.Original);
+        }
+    }
+    if (rawTransitions.empty())
+        return;
+
+    // Collapse identical multi-rank transitions (e.g. 8x Thresh -> Bloodshatter) into a single wire swap,
+    // keeping the last occurrence so rank order matches lowest-to-highest ordering.
+    std::vector<std::pair<uint32, uint32>> transitions;
+    transitions.reserve(rawTransitions.size());
+    for (std::size_t i = 0; i < rawTransitions.size(); ++i)
+    {
+        bool duplicateLater = false;
+        for (std::size_t j = i + 1; j < rawTransitions.size(); ++j)
+            if (rawTransitions[j] == rawTransitions[i])
+            {
+                duplicateLater = true;
+                break;
+            }
+        if (!duplicateLater)
+            transitions.push_back(rawTransitions[i]);
+    }
+
+    std::unordered_map<uint32, uint32> activeNewOwners;
+    for (auto const& [orig, repl] : m_temporarySpellReplacements)
+        if (!transitioningOriginals.count(orig) && !m_temporarySpellReplacementServerOnly.count(orig) &&
+            HasActiveSpell(orig) && (HasActiveSpell(repl) || HasSpell(repl)))
+            ++activeNewOwners[repl];
+
+    std::unordered_map<uint32, bool> clientHas;
+    for (auto const& [spell, count] : beforeClientOwners)
+        if (count > 0)
+            clientHas[spell] = true;
+    for (TemporarySpellReplacementChange const& c : effective)
+        if (HasActiveSpell(c.Original) && oldShown[c.Original] == c.Original)
+            clientHas[c.Original] = true;
+
+    for (std::size_t i = 0; i < transitions.size(); ++i)
+    {
+        auto const [oldS, newS] = transitions[i];
+        bool const keepOld = activeNewOwners[oldS] > 0 || std::any_of(transitions.begin() + i + 1, transitions.end(),
+            [oldS](auto const& next) { return next.first == oldS; });
+        if (clientHas[newS])
+        {
+            sScriptMgr->OnPlayerTemporarySpellRemoveNotice(this, newS, false);
+            SendLearnPacket(newS, false, true);
+            sScriptMgr->OnPlayerTemporarySpellRemoveNotice(this, newS, true);
+            clientHas[newS] = false;
+        }
+        sScriptMgr->OnPlayerTemporarySpellReplacementNotice(this, oldS, newS, false);
+        if (keepOld || !clientHas[oldS])
+        {
+            sScriptMgr->OnPlayerTemporarySpellRemoveNotice(this, newS, false);
+            SendLearnPacket(newS, true);
+            sScriptMgr->OnPlayerTemporarySpellRemoveNotice(this, newS, true);
+        }
+        else
+        {
+            WorldPacket packet(SMSG_SUPERCEDED_SPELL, 8);
+            packet << oldS << newS;
+            GetSession()->SendPacket(&packet);
+            clientHas[oldS] = false;
+        }
+        clientHas[newS] = true;
+        ++activeNewOwners[newS];
+        sScriptMgr->OnPlayerTemporarySpellReplacementNotice(this, oldS, newS, true);
+    }
+}
+
 uint32 Player::GetClientShownSupersededSpell(uint32 superseded) const
 {
+    if (m_temporarySpellReplacementServerOnly.count(superseded))
+        return superseded;
+
     auto itr = m_temporarySpellReplacements.find(superseded);
     if (itr == m_temporarySpellReplacements.end() || !HasActiveSpell(itr->second))
         return superseded;
@@ -14385,7 +14551,8 @@ uint32 Player::GetClientShownSupersededSpell(uint32 superseded) const
     bool const shownByAnother = std::any_of(m_temporarySpellReplacements.begin(), m_temporarySpellReplacements.end(),
         [this, superseded, replacement](auto const& entry)
         {
-            return entry.first != superseded && entry.second == replacement && HasActiveSpell(entry.first);
+            return entry.first != superseded && entry.second == replacement &&
+                !m_temporarySpellReplacementServerOnly.count(entry.first) && HasActiveSpell(entry.first);
         });
     return shownByAnother ? superseded : replacement;
 }
@@ -14408,6 +14575,11 @@ bool Player::IsTemporarySpellReplacementStandIn(uint32 spellId) const
 {
     auto const origin = m_temporarySpellReplacementOrigins.find(spellId);
     return origin != m_temporarySpellReplacementOrigins.end() && origin->second != spellId;
+}
+
+bool Player::IsTemporarySpellReplacementServerOnly(uint32 original) const
+{
+    return m_temporarySpellReplacementServerOnly.count(original) != 0;
 }
 
 uint32 Player::GetSavedActionButtonSpell(uint32 action)

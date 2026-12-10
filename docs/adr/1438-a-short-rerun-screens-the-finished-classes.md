@@ -1,6 +1,6 @@
 # 1438. A short rerun screens the finished classes
 
-- Status: accepted (provisional number, renumbered at merge)
+- Status: accepted (provisional number, renumbered at merge); owner question O-1 answered by ADR 1705
 - Date: 2026-12-01
 - Decided by: the owner (budget of 1,500 trials per rate family and the go to build the screen as tooling only,
   2026-12-01; more trials for low-chance proc families, 2026-12-01) and the mentor of this work (design and plan

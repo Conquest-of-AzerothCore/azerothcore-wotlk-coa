@@ -35,6 +35,7 @@ enum CombatLogHook
     COMBATLOGHOOK_ON_ENCOUNTER_STATE,
     COMBATLOGHOOK_ON_MYTHIC_PLUS_START,
     COMBATLOGHOOK_ON_MYTHIC_PLUS_END,
+    COMBATLOGHOOK_ON_ABSORB,
     COMBATLOGHOOK_END
 };
 
@@ -144,6 +145,10 @@ public:
 
     virtual void OnCombatLogMythicPlusEnd(Map* /*map*/, bool /*completed*/, bool /*timed*/, uint32 /*elapsedMs*/,
         uint32 /*forces*/, uint32 /*forcesReq*/) { }
+
+    virtual void OnCombatLogAbsorb(Map* /*map*/, Unit const* /*shieldCaster*/, ObjectGuid /*shieldCasterGuid*/,
+        Unit const* /*victim*/, uint32 /*shieldSpellId*/, uint32 /*absorbed*/, Unit const* /*attacker*/,
+        ObjectGuid /*attackerGuid*/, uint32 /*attackSpellId*/) { }
 };
 
 #endif

@@ -5,7 +5,7 @@
     "all": {
       "arguments": [],
       "files": {
-        "manifest.json": "ae7e5b9edf167313292680e9f7c932060ae1674cf133534692d3dc796907593e",
+        "manifest.json": "9bd1d2dd6022fa13b5aefeddb5d6966521c4f55bf45fea09bf0f8c82ec5dd4e5",
         "scenarios/conformance-stormbringer-behaviour-300593-metric-delta-ds-cap.json": "9599ab560d22de974da269e71ace3680f116440f9bb44dffe4bf0b4d96063832",
         "scenarios/conformance-stormbringer-behaviour-300593-metric-delta-ds-crit-removes.json": "19a4b3c28371aa1aa659083d0e58fe26d8f33f7b22eed9c2f6e648811ea488df",
         "scenarios/conformance-stormbringer-behaviour-300593-metric-delta-ds-stack.json": "d10f62f861e1c1ce30561256f981ad752d61b577da3c31645156f9fde7132576",
@@ -80,8 +80,8 @@
         "scenarios/conformance-stormbringer-behaviour-300619-hit-ratio-conductive-stacks-part-6.json": "04cbb4be97bfa12b39d88c260113984c2dc83e423d8e097b9595516073a8c672",
         "scenarios/conformance-stormbringer-behaviour-300827-metric-delta-cut-gale.json": "e46595bdd77bc63f42fd2f7407c9a4efe947b585398e1868a7dfc4b84ec53f03",
         "scenarios/conformance-stormbringer-behaviour-300827-metric-delta-cut-shock.json": "c4f688c2eb46d155948e3e169763764d4897f3544da784b406285efd83ec7918",
-        "scenarios/conformance-stormbringer-behaviour-300834-metric-delta-extend-gone.json": "dfbfafb830d8bf194d363d97a42d9a8a35c4d0614dd67525e83ce6b2577bbc7f",
-        "scenarios/conformance-stormbringer-behaviour-300834-metric-delta-extend-held.json": "4f93acd8a0b754985e8c092959c4b07de9c8dde989be2919c032e4cc2ad934a0",
+        "scenarios/conformance-stormbringer-behaviour-300834-metric-delta-extend-gone.json": "9049c0381657a8ab279b3bf518e405869ca030620ffd92839d739e205e0b931d",
+        "scenarios/conformance-stormbringer-behaviour-300834-metric-delta-extend-held.json": "c79063161d11785b40ab2049ff922ef6e96fcf32d64c14229313a9c09f7f2509",
         "scenarios/conformance-stormbringer-behaviour-300839-metric-delta-hurricane-aura.json": "15051640928ced5ed162e427b7e21dfb75788bdfbdfc0394a899889c7c47b7b8",
         "scenarios/conformance-stormbringer-behaviour-300839-metric-delta-hurricane-gone.json": "505ce485336e835c026a258a2a77dfc68300c69a18d410603650a01e156c5134",
         "scenarios/conformance-stormbringer-behaviour-300839-metric-delta-hurricane-held.json": "fc53686243e2f66f5d5ab3a87c35d9e7b083a9d5f55ab673de4938340e4eab84",

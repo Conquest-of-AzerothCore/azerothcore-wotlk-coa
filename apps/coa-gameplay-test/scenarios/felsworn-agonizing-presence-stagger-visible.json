@@ -1,0 +1,211 @@
+{
+  "schema": 1,
+  "name": "Agonizing Presence shows its staggered damage as Physical Stagger",
+  "contract": [
+    "Agonizing Presence 807727: 'Stagger 25% of Physical damage taken from monsters, distributing it over 5",
+    "seconds.' With the aura on, a Felsworn tank saw part of each hit absorbed and nothing else: no",
+    "debuff for the pending damage and no staggered damage in the combat log, Details or the scrolling text.",
+    "Expected: while staggered damage is pending, the Felsworn carries the Physical Stagger debuff 887201",
+    "('Staggered damage is being taken every second.'), a harmful aura, and every 1 s payment reaches the client as",
+    "Physical Stagger damage on the Felsworn. Once the monster is dead the debuff ends within the 5 s of its last",
+    "stagger. Before the fix the debuff never appeared and the client received no Physical Stagger damage.",
+    "Once every payment has landed, the health the Felsworn lost equals the full monster damage (75% taken at once plus the staggered 25%), so the Physical Stagger total divided by that loss is -0.25 (the loss is negative); a doubled or missing repayment moves it to -0.4 or 0.",
+    "The striker is the unscripted Flamewaker Guardian 12142 (DamageModifier 10), whose swings are large enough that each hit leaves a debt of many points and the 25% split is not lost to integer rounding."
+  ],
+  "timeout_ms": 90000,
+  "location": {
+    "map": 0,
+    "x": -8949.95,
+    "y": -132.493,
+    "z": 83.5312,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "tank",
+      "race": 1,
+      "class": 14,
+      "level": 60,
+      "allow_regeneration": false
+    }
+  ],
+  "creatures": [
+    {
+      "id": "striker",
+      "owner": "tank",
+      "entry": 12142,
+      "faction": 14,
+      "level": 60,
+      "health": 1000000,
+      "distance": 3,
+      "reaction": 1
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let spawn AI settle",
+      "ms": 5000
+    },
+    {
+      "action": "set_health",
+      "label": "Room for several monster swings and their staggered damage",
+      "actor": "tank",
+      "value": 300000,
+      "maximum": 300000
+    },
+    {
+      "action": "snapshot",
+      "label": "Felsworn health before any hit",
+      "actor": "tank",
+      "metric": "health",
+      "save_as": "health_before_fight"
+    },
+    {
+      "action": "set_aura",
+      "label": "Agonizing Presence is on before any hit lands",
+      "actor": "tank",
+      "spell": 807727,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Agonizing Presence is active",
+      "actor": "tank",
+      "metric": "aura",
+      "spell": 807727,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: no Physical Stagger before the fight",
+      "actor": "tank",
+      "metric": "aura",
+      "spell": 887201,
+      "equals": 0
+    },
+    {
+      "action": "attack",
+      "label": "Pull the striker into melee",
+      "actor": "tank",
+      "target": "striker"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the striker, a monster, attacks the Felsworn",
+      "actor": "striker",
+      "metric": "victim",
+      "target": "tank",
+      "equals": 1,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: a monster hit puts the Physical Stagger debuff on the Felsworn",
+      "actor": "tank",
+      "metric": "aura",
+      "spell": 887201,
+      "equals": 1,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "Physical Stagger is a harmful aura",
+      "actor": "tank",
+      "metric": "aura_positive",
+      "spell": 887201,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Physical Stagger carries the pending damage of the next payment",
+      "actor": "tank",
+      "metric": "aura_amount",
+      "spell": 887201,
+      "min": 1
+    },
+    {
+      "action": "wait",
+      "label": "Let several payments land",
+      "ms": 4000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the client receives the staggered damage as Physical Stagger damage every second",
+      "actor": "tank",
+      "metric": "spell_damage_count",
+      "spell": 887201,
+      "target": "tank",
+      "min": 3
+    },
+    {
+      "action": "set_health",
+      "label": "Bring the striker to the brink so the next swing finishes it",
+      "actor": "striker",
+      "value": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Felsworn finishes the striker off",
+      "actor": "striker",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 6000
+    },
+    {
+      "action": "snapshot",
+      "label": "Physical Stagger damage paid while the striker was alive",
+      "actor": "tank",
+      "metric": "spell_damage_total",
+      "spell": 887201,
+      "target": "tank",
+      "save_as": "paid_in_fight"
+    },
+    {
+      "action": "assert",
+      "label": "Physical Stagger ends within 5 s once no monster hits the Felsworn",
+      "actor": "tank",
+      "metric": "aura",
+      "spell": 887201,
+      "equals": 0,
+      "within_ms": 6000
+    },
+    {
+      "action": "assert",
+      "label": "The rest of the pending damage reached the client after the last hit",
+      "actor": "tank",
+      "metric": "spell_damage_total",
+      "spell": 887201,
+      "target": "tank",
+      "relative_to": "paid_in_fight",
+      "min": 1
+    },
+    {
+      "action": "snapshot",
+      "label": "Health lost over the whole fight: the landed 75% of each hit plus every stagger payment",
+      "actor": "tank",
+      "metric": "health",
+      "relative_to": "health_before_fight",
+      "save_as": "health_lost"
+    },
+    {
+      "action": "assert",
+      "label": "BOUNDED: the Physical Stagger payments add up to 25% of the monster damage taken, no more and no less",
+      "actor": "tank",
+      "metric": "spell_damage_total",
+      "spell": 887201,
+      "target": "tank",
+      "ratio_to": "health_lost",
+      "min": -0.26,
+      "max": -0.24
+    },
+    {
+      "action": "assert",
+      "label": "The Felsworn survived the exchange",
+      "actor": "tank",
+      "metric": "health",
+      "min": 1
+    }
+  ]
+}

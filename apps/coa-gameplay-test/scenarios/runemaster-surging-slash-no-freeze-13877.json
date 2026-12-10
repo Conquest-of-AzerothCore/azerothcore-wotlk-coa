@@ -1,0 +1,233 @@
+{
+  "schema": 1,
+  "name": "Runemaster: Surging Slash proc/revert across all 11 Runeblade ranks sends zero 0x5F4 rebuilds (#13877, #13028)",
+  "contract": [
+    "Surging Slash (572358 at 3 stacks -> 803736) replaces all 11 active Runeblade ranks (707141..573447) server-side,",
+    "while keeping lower ranks unchanged on the client (ClientSwap = false) and swapping only the highest rank (573447)",
+    "plus any bar-placed lower rank. Over two full proc/revert cycles on a level-60 Runemaster knowing all 11 ranks,",
+    "every proc and revert emits exactly 1 SMSG_SUPERCEDED_SPELL, 0 SMSG_PATCH_SPELL_CUSTOM_ATTR rows, 0 lower-rank",
+    "SMSG_LEARNED_SPELL packets, 0 loud supersedes, and keeps 573447 persisted on action button 0."
+  ],
+  "timeout_ms": 90000,
+  "players": [
+    {
+      "id": "rm",
+      "race": 1,
+      "class": 32,
+      "level": 60
+    }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let login state settle", "ms": 3000 },
+    { "action": "learn", "actor": "rm", "spell": 707141 },
+    { "action": "learn", "actor": "rm", "spell": 707143 },
+    { "action": "learn", "actor": "rm", "spell": 707144 },
+    { "action": "learn", "actor": "rm", "spell": 707145 },
+    { "action": "learn", "actor": "rm", "spell": 707146 },
+    { "action": "learn", "actor": "rm", "spell": 707147 },
+    { "action": "learn", "actor": "rm", "spell": 707148 },
+    { "action": "learn", "actor": "rm", "spell": 573444 },
+    { "action": "learn", "actor": "rm", "spell": 573445 },
+    { "action": "learn", "actor": "rm", "spell": 573446 },
+    { "action": "learn", "actor": "rm", "spell": 573447 },
+    {
+      "action": "assert",
+      "label": "SETUP: lower Runeblade rank 1 stays active alongside rank 11",
+      "actor": "rm",
+      "metric": "spell_active",
+      "spell": 707141,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: top Runeblade rank 11 is active",
+      "actor": "rm",
+      "metric": "spell_active",
+      "spell": 573447,
+      "equals": 1
+    },
+    {
+      "action": "set_action_button",
+      "label": "Place top Runeblade rank 11 on button 0",
+      "actor": "rm",
+      "button": 0,
+      "spell": 573447
+    },
+    {
+      "action": "set_action_button",
+      "label": "Replace starter Runeblade rank 1 on button 2 with rank 11",
+      "actor": "rm",
+      "button": 2,
+      "spell": 573447
+    },
+    { "action": "wait", "ms": 1200 },
+    { "action": "snapshot", "actor": "rm", "metric": "spellbook_notify_rows", "save_as": "notify_start" },
+    { "action": "snapshot", "actor": "rm", "metric": "spellbook_superseded_packets", "save_as": "sup_c1_proc_before" },
+    { "action": "snapshot", "actor": "rm", "metric": "spellbook_learned_alerts", "spell": 707141, "save_as": "lrn_r1_before" },
+    { "action": "snapshot", "actor": "rm", "metric": "spellbook_learned_alerts", "spell": 573446, "save_as": "lrn_r10_before" },
+
+    { "action": "set_aura", "label": "Cycle 1 proc: 3 stacks of Surging Slash", "actor": "rm", "spell": 572358, "stacks": 3 },
+    {
+      "action": "assert",
+      "label": "Top Runeblade rank 11 turns into Surging Slash",
+      "actor": "rm",
+      "metric": "temporary_spell_replacement",
+      "spell": 573447,
+      "equals": 803736,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "Lower Runeblade rank 1 redirects to Surging Slash on the server",
+      "actor": "rm",
+      "metric": "temporary_spell_replacement",
+      "spell": 707141,
+      "equals": 803736
+    },
+    {
+      "action": "assert",
+      "label": "Proc across all 11 active ranks emits 1 supersede packet",
+      "actor": "rm",
+      "metric": "spellbook_superseded_packets",
+      "relative_to": "sup_c1_proc_before",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "Proc emits 0 0x5F4 SpellCustomAttr rows",
+      "actor": "rm",
+      "metric": "spellbook_notify_rows",
+      "relative_to": "notify_start",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Persisted action button stays top rank 573447 during proc",
+      "actor": "rm",
+      "metric": "persisted_action_button",
+      "button": 0,
+      "equals": 573447
+    },
+    { "action": "snapshot", "actor": "rm", "metric": "spellbook_superseded_packets", "save_as": "sup_c1_revert_before" },
+
+    { "action": "set_aura", "label": "Cycle 1 revert: Surging Slash ends", "actor": "rm", "spell": 572358, "stacks": 0 },
+    {
+      "action": "assert",
+      "label": "Top Runeblade rank 11 returns",
+      "actor": "rm",
+      "metric": "temporary_spell_replacement",
+      "spell": 573447,
+      "equals": 573447,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "Revert across all 11 active ranks emits 1 supersede packet",
+      "actor": "rm",
+      "metric": "spellbook_superseded_packets",
+      "relative_to": "sup_c1_revert_before",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "Revert emits 0 0x5F4 SpellCustomAttr rows",
+      "actor": "rm",
+      "metric": "spellbook_notify_rows",
+      "relative_to": "notify_start",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "No lower-rank SMSG_LEARNED_SPELL for rank 1",
+      "actor": "rm",
+      "metric": "spellbook_learned_alerts",
+      "spell": 707141,
+      "relative_to": "lrn_r1_before",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "No lower-rank SMSG_LEARNED_SPELL for rank 10",
+      "actor": "rm",
+      "metric": "spellbook_learned_alerts",
+      "spell": 573446,
+      "relative_to": "lrn_r10_before",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "No loud supersede toast for rank 11",
+      "actor": "rm",
+      "metric": "spellbook_loud_supersedes_for",
+      "spell": 573447,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Persisted action button stays top rank 573447 after revert",
+      "actor": "rm",
+      "metric": "persisted_action_button",
+      "button": 0,
+      "equals": 573447
+    },
+
+    { "action": "snapshot", "actor": "rm", "metric": "spellbook_superseded_packets", "save_as": "sup_c2_proc_before" },
+    { "action": "set_aura", "label": "Cycle 2 proc", "actor": "rm", "spell": 572358, "stacks": 3 },
+    {
+      "action": "assert",
+      "actor": "rm",
+      "metric": "temporary_spell_replacement",
+      "spell": 573447,
+      "equals": 803736,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "actor": "rm",
+      "metric": "spellbook_superseded_packets",
+      "relative_to": "sup_c2_proc_before",
+      "equals": 1
+    },
+    { "action": "snapshot", "actor": "rm", "metric": "spellbook_superseded_packets", "save_as": "sup_c2_revert_before" },
+    { "action": "set_aura", "label": "Cycle 2 revert", "actor": "rm", "spell": 572358, "stacks": 0 },
+    {
+      "action": "assert",
+      "actor": "rm",
+      "metric": "temporary_spell_replacement",
+      "spell": 573447,
+      "equals": 573447,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "actor": "rm",
+      "metric": "spellbook_superseded_packets",
+      "relative_to": "sup_c2_revert_before",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "Two full proc/revert cycles emit zero 0x5F4 SpellCustomAttr rebuild rows",
+      "actor": "rm",
+      "metric": "spellbook_notify_rows",
+      "relative_to": "notify_start",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "actor": "rm",
+      "metric": "spellbook_learned_alerts",
+      "spell": 707141,
+      "relative_to": "lrn_r1_before",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "actor": "rm",
+      "metric": "spellbook_learned_alerts",
+      "spell": 573446,
+      "relative_to": "lrn_r10_before",
+      "equals": 0
+    }
+  ]
+}

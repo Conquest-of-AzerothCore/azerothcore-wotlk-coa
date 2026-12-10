@@ -1314,9 +1314,19 @@ public:
         if (!cls)
             return 0;
 
+        auto hasSpellOnActionBar = [](Player* target, uint32 spellId)
+        {
+            for (uint8 button = 0; button < MAX_ACTION_BUTTONS; ++button)
+                if (ActionButton const* action = target->GetActionButton(button);
+                    action && action->GetType() == ACTION_BUTTON_SPELL && action->GetAction() == spellId)
+                    return true;
+            return false;
+        };
+
         uint32 const specializationId = GetActiveSpecialization(player);
         std::set<uint32> candidates;
         std::map<uint32, uint32> replacements;
+        std::map<uint32, bool> clientSwap;
         for (AscensionCompatData::TalentReplacement const* entry : cls->talentReplacements)
         {
             std::vector<uint32> reachedRanks;
@@ -1348,9 +1358,17 @@ public:
             {
                 return sSpellMgr->GetSpellRank(left) > sSpellMgr->GetSpellRank(right);
             });
+            bool const singleAuraProc = entry->RequiresAura && reachedRanks.size() == 1;
             for (std::size_t index = 0; index < activeOriginals.size(); ++index)
-                replacements[activeOriginals[index]] =
+            {
+                uint32 const orig = activeOriginals[index];
+                replacements[orig] =
                     reachedRanks[reachedRanks.size() - 1 - std::min(index, reachedRanks.size() - 1)];
+                bool const alreadyClientSwapped = player->GetTemporarySpellReplacement(orig) != orig &&
+                    !player->IsTemporarySpellReplacementServerOnly(orig);
+                clientSwap[orig] = !singleAuraProc || index == 0 || alreadyClientSwapped ||
+                    hasSpellOnActionBar(player, orig);
+            }
         }
 
         std::vector<std::pair<uint32, uint32>> byRank(replacements.begin(), replacements.end());
@@ -1361,28 +1379,53 @@ public:
 
         std::set<uint32> desired;
         for (auto const& [id, replacement] : replacements)
-        {
             if (replacement)
                 desired.insert(replacement);
-        }
-        for (auto const& [id, replacement] : byRank)
-        {
-            uint32 const current = player->GetTemporarySpellReplacement(id);
-            if (current != replacement && (!replacement || !desired.count(current)))
-                player->SetTemporarySpellReplacement(id, 0);
-        }
 
-        for (uint32 id : candidates)
+        auto isNeededByHigherRank = [&desired](uint32 id)
         {
-            if (desired.count(id))
-                continue;
-            bool const neededByHigherRank = std::any_of(desired.begin(), desired.end(), [id](uint32 rank)
+            return std::any_of(desired.begin(), desired.end(), [id](uint32 rank)
             {
                 return sSpellMgr->GetFirstSpellInChain(id) == sSpellMgr->GetFirstSpellInChain(rank) &&
                     sSpellMgr->GetSpellRank(id) < sSpellMgr->GetSpellRank(rank);
             });
-            if (!neededByHigherRank)
-                player->removeSpell(id, SPEC_MASK_ALL, true);
+        };
+
+        bool hasHigherRankToRemove = false;
+        for (uint32 id : candidates)
+        {
+            if (desired.count(id) || isNeededByHigherRank(id) || !player->HasSpell(id))
+                continue;
+            if (std::any_of(desired.begin(), desired.end(), [id](uint32 rank)
+            {
+                return sSpellMgr->GetFirstSpellInChain(id) == sSpellMgr->GetFirstSpellInChain(rank) &&
+                    sSpellMgr->GetSpellRank(id) > sSpellMgr->GetSpellRank(rank);
+            }))
+            {
+                hasHigherRankToRemove = true;
+                break;
+            }
+        }
+
+        auto removeObsolete = [&]()
+        {
+            for (uint32 id : candidates)
+                if (!desired.count(id) && !isNeededByHigherRank(id))
+                    player->removeSpell(id, SPEC_MASK_ALL, true);
+        };
+
+        if (hasHigherRankToRemove)
+        {
+            std::vector<Player::TemporarySpellReplacementChange> clearBatch;
+            clearBatch.reserve(byRank.size());
+            for (auto const& [id, replacement] : byRank)
+            {
+                uint32 const current = player->GetTemporarySpellReplacement(id);
+                if (current != replacement && (!replacement || !desired.count(current)))
+                    clearBatch.push_back({ id, 0, true, true });
+            }
+            player->SetTemporarySpellReplacements(clearBatch);
+            removeObsolete();
         }
 
         uint32 learned = 0;
@@ -1395,11 +1438,20 @@ public:
                     ++learned;
             }
         }
+
+        std::vector<Player::TemporarySpellReplacementChange> applyBatch;
+        applyBatch.reserve(byRank.size());
+        for (auto const& [id, replacement] : byRank)
+            applyBatch.push_back({ id, replacement, true, replacement ? clientSwap[id] : true });
+        player->SetTemporarySpellReplacements(applyBatch);
+
+        if (!hasHigherRankToRemove)
+            removeObsolete();
+
         bool barChanged = false;
         for (auto const& [id, replacement] : byRank)
         {
-            player->SetTemporarySpellReplacement(id, replacement);
-            if (!replacement)
+            if (!replacement || !clientSwap[id])
                 continue;
             for (uint8 button = 0; button < MAX_ACTION_BUTTONS; ++button)
             {
@@ -4916,9 +4968,9 @@ public:
 
 private:
   static bool ReceivesPatchRows(Player const *player) {
-    return ascensionCompatConfig.GetConfigValue<bool>(
-               AscensionCompatConfig::SEND_DISPLAY_PATCHES) &&
-           !player->GetSession()->IsBot();
+    return player && player->GetSession() && !player->GetSession()->IsBot() &&
+           ascensionCompatConfig.GetConfigValue<bool>(
+               AscensionCompatConfig::SEND_DISPLAY_PATCHES);
   }
 
   static constexpr std::size_t ITEM_DISPLAY_INFO_FIELD_COUNT = 25;
