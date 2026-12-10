@@ -375,3 +375,53 @@ TEST(CombatLogEligibility, WorldBossDetectionAcceptsTypeFlagOrRankThree)
     // Player pets are never treated as world bosses even with spoofed template flags.
     EXPECT_FALSE(IsWorldBossTemplate(true, 44, CREATURE_ELITE_WORLDBOSS));
 }
+
+TEST(CombatLogEligibility, AbsorbLineMatchesServerNdjsonContract)
+{
+    AbsorbEvent const spellAbsorb{ 0x7, 0x8, 48066, 1250, 0xF130002CEE000010ULL, 20475 };
+    EXPECT_EQ(Line(10, spellAbsorb),
+        "{\"e\":\"abs\",\"t\":10,\"s\":\"0x0000000000000007\",\"d\":\"0x0000000000000008\",\"sp\":48066,"
+        "\"amt\":1250,\"src\":\"0xF130002CEE000010\",\"asp\":20475}");
+
+    AbsorbEvent const meleeAbsorb{ 0, 0x8, 17, 410, 0, 0 };
+    EXPECT_EQ(Line(11, meleeAbsorb),
+        "{\"e\":\"abs\",\"t\":11,\"s\":null,\"d\":\"0x0000000000000008\",\"sp\":17,\"amt\":410,\"src\":null,"
+        "\"asp\":0}");
+}
+
+TEST(CombatLogEligibility, UnitRegistryEmitsOnFirstSightAndIdentityChange)
+{
+    UnitRegistry registry;
+    uint64 const guid = 0xF130002A3C000001ULL;
+    UnitSnapshot const dathrohan{ 10812, 0, false, true };
+    EXPECT_TRUE(registry.NeedsEmit(guid, dathrohan));
+
+    // Do not mark emitted on Push failure: the next attempt retries.
+    EXPECT_TRUE(registry.NeedsEmit(guid, dathrohan));
+
+    registry.MarkEmitted(guid, dathrohan);
+    EXPECT_FALSE(registry.NeedsEmit(guid, dathrohan));
+
+    UnitSnapshot const balnazzar{ 10813, 0, false, true };
+    EXPECT_TRUE(registry.NeedsEmit(guid, balnazzar));
+    registry.MarkEmitted(guid, balnazzar);
+    EXPECT_FALSE(registry.NeedsEmit(guid, balnazzar));
+
+    uint64 const summonGuid = 0xF13000019E000002ULL;
+    UnitSnapshot const wildSummon{ 416, 0, false, false };
+    registry.MarkEmitted(summonGuid, wildSummon);
+    EXPECT_FALSE(registry.NeedsEmit(summonGuid, wildSummon));
+
+    UnitSnapshot const ownedSummon{ 416, 0x7, false, false };
+    EXPECT_TRUE(registry.NeedsEmit(summonGuid, ownedSummon));
+    registry.MarkEmitted(summonGuid, ownedSummon);
+    EXPECT_FALSE(registry.NeedsEmit(summonGuid, ownedSummon));
+
+    UnitSnapshot const petSummon{ 416, 0x7, true, false };
+    EXPECT_TRUE(registry.NeedsEmit(summonGuid, petSummon));
+    registry.MarkEmitted(summonGuid, petSummon);
+
+    registry.Clear();
+    EXPECT_TRUE(registry.NeedsEmit(guid, balnazzar));
+    EXPECT_TRUE(registry.NeedsEmit(summonGuid, petSummon));
+}

@@ -17,6 +17,7 @@
 #include "ObjectMgr.h"
 #include "Player.h"
 #include "ScriptMgr.h"
+#include "TemporarySummon.h"
 #include "TypeContainerVisitor.h"
 #include "UnitScript.h"
 #include "WorldScript.h"
@@ -29,7 +30,6 @@
 #include <random>
 #include <shared_mutex>
 #include <unordered_map>
-#include <unordered_set>
 
 namespace CoaCombatLog
 {
@@ -215,12 +215,29 @@ namespace
         return unit ? unit->GetGUID().GetRawValue() : 0;
     }
 
+    ObjectGuid ResolveUnitOwnerGuid(Unit const* unit)
+    {
+        if (!unit)
+            return ObjectGuid::Empty;
+        ObjectGuid const self = unit->GetGUID();
+        if (ObjectGuid const owner = unit->GetCharmerOrOwnerGUID(); owner && owner != self)
+            return owner;
+        if (ObjectGuid const creator = unit->GetCreatorGUID(); creator && creator != self)
+            return creator;
+        if (TempSummon const* summon = unit->ToTempSummon())
+            if (ObjectGuid const summoner = summon->GetSummonerGUID(); summoner && summoner != self)
+                return summoner;
+        return ObjectGuid::Empty;
+    }
+
     bool IsSignificantDamage(Unit const* source, ObjectGuid sourceGuid, Unit const* target, uint32 amount)
     {
         Creature const* enemy = target ? target->ToCreature() : nullptr;
-        if (!amount || !enemy || enemy->IsCharmedOwnedByPlayerOrPlayer() || enemy->IsCritter() || enemy->IsTotem())
+        if (!amount || !enemy || enemy->IsCharmedOwnedByPlayerOrPlayer() || ResolveUnitOwnerGuid(enemy).IsPlayer()
+            || enemy->IsCritter() || enemy->IsTotem())
             return false;
-        return sourceGuid.IsPlayer() || (source && source->IsCharmedOwnedByPlayerOrPlayer());
+        return sourceGuid.IsPlayer()
+            || (source && (source->IsCharmedOwnedByPlayerOrPlayer() || ResolveUnitOwnerGuid(source).IsPlayer()));
     }
 
     struct RosterRecord
@@ -248,7 +265,7 @@ namespace
         bool worldBossMap = false;
         bool active = true;
         std::unique_ptr<ICombatLogSink> sink;
-        std::unordered_set<uint64> units;
+        UnitRegistry units;
         std::unordered_map<uint64, RosterRecord> roster;
         std::unordered_map<uint32, EncounterIdentity> encounters;
         struct PendingWorldBossEnd
@@ -279,19 +296,23 @@ namespace
                 auto const record = roster.find(guid);
                 return record != roster.end() && !record->second.retry;
             }
-            if (units.contains(guid))
+            ObjectGuid const ownerGuid = ResolveUnitOwnerGuid(unit);
+            bool boss = false;
+            if (Creature const* creature = unit->ToCreature())
+                boss = IsWorldBossCreature(creature) || creature->IsDungeonBoss();
+            UnitSnapshot const snapshot{ unit->GetEntry(), ownerGuid.GetRawValue(), unit->IsPet(), boss };
+            if (!units.NeedsEmit(guid, snapshot))
                 return true;
             UnitEvent ev;
             ev.guid = guid;
-            ev.entry = unit->GetEntry();
+            ev.entry = snapshot.entry;
             ev.name = unit->GetName();
-            ev.owner = unit->GetCharmerOrOwnerGUID().GetRawValue();
-            ev.pet = unit->IsPet();
-            if (Creature const* creature = unit->ToCreature())
-                ev.boss = IsWorldBossCreature(creature) || creature->IsDungeonBoss();
+            ev.owner = snapshot.owner;
+            ev.pet = snapshot.pet;
+            ev.boss = snapshot.boss;
             if (!Push(timeMs, std::move(ev)))
                 return false;
-            units.insert(guid);
+            units.MarkEmitted(guid, snapshot);
             return true;
         }
 
@@ -486,14 +507,14 @@ namespace
         // Records one combat event: roster lines for the players involved are built outside the instance lock, then
         // the unit lines and the event itself are pushed under it.
         template<class Emit>
-        void Record(Map* map, std::array<Unit const*, 2> units, RosterCheck check, Emit&& emit)
+        void Record(Map* map, std::array<Unit const*, 3> units, RosterCheck check, Emit&& emit)
         {
             StatePtr const state = map ? Find(map) : nullptr;
             if (!state)
                 return;
 
             int64 const now = NowMs();
-            std::array<Player const*, 2> due = { };
+            std::array<Player const*, 3> due = { };
             std::size_t dueCount = 0;
             {
                 std::lock_guard guard(state->lock);
@@ -502,7 +523,7 @@ namespace
                 for (Unit const* unit : units)
                 {
                     Player const* player = unit ? unit->ToPlayer() : nullptr;
-                    if (!player || (dueCount && due[0] == player))
+                    if (!player || std::find(due.begin(), due.begin() + dueCount, player) != due.begin() + dueCount)
                         continue;
                     auto const record = state->roster.find(player->GetGUID().GetRawValue());
                     bool const known = record != state->roster.end();
@@ -522,7 +543,7 @@ namespace
                 }
             }
 
-            std::array<RosterSnapshot, 2> snapshots;
+            std::array<RosterSnapshot, 3> snapshots;
             for (std::size_t i = 0; i < dueCount; ++i)
                 snapshots[i] = BuildRoster(due[i]);
 
@@ -794,7 +815,7 @@ namespace
                     previous = std::move(state->sink);
                     previousSignificantEvents = state->significantEvents;
                     state->sink = std::move(sink);
-                    state->units.clear();
+                    state->units.Clear();
                     state->roster.clear();
                     state->encounters.clear();
                     state->worldBossPull = WorldBossPullTracker();
@@ -820,7 +841,7 @@ namespace
         }
 
         template<class Emit>
-        static void EmitLocked(InstanceState& state, std::array<Unit const*, 2> const& units, int64 now, Emit& emit)
+        static void EmitLocked(InstanceState& state, std::array<Unit const*, 3> const& units, int64 now, Emit& emit)
         {
             for (Unit const* unit : units)
                 if (!state.EnsureUnit(unit, now))
@@ -1161,7 +1182,7 @@ namespace
             { COMBATLOGHOOK_ON_DAMAGE, COMBATLOGHOOK_ON_MISS, COMBATLOGHOOK_ON_HEAL, COMBATLOGHOOK_ON_AURA,
               COMBATLOGHOOK_ON_CAST, COMBATLOGHOOK_ON_DISPEL, COMBATLOGHOOK_ON_ENERGIZE, COMBATLOGHOOK_ON_DEATH,
               COMBATLOGHOOK_ON_ENCOUNTER_STATE, COMBATLOGHOOK_ON_MYTHIC_PLUS_START,
-              COMBATLOGHOOK_ON_MYTHIC_PLUS_END }) { }
+              COMBATLOGHOOK_ON_MYTHIC_PLUS_END, COMBATLOGHOOK_ON_ABSORB }) { }
 
         void OnCombatLogDamage(Map* map, Unit const* source, ObjectGuid sourceGuid, Unit const* target, uint32 spellId,
             uint32 schoolMask, CombatLogDamageKind kind, uint32 amount, uint32 overkill, uint32 absorbed,
@@ -1204,6 +1225,18 @@ namespace
             HealEvent ev{ sourceGuid.GetRawValue(), RawGuid(target), spellId, isPeriodic, amount, overheal, absorbed,
                 crit };
             Collector::Instance().Record(map, { source, target }, RosterCheck::FirstSight,
+                [&](InstanceState& state, int64 now) { state.Push(now, std::move(ev)); });
+        }
+
+        void OnCombatLogAbsorb(Map* map, Unit const* shieldCaster, ObjectGuid shieldCasterGuid, Unit const* victim,
+            uint32 shieldSpellId, uint32 absorbed, Unit const* attacker, ObjectGuid attackerGuid,
+            uint32 attackSpellId) override
+        {
+            if (!victim || !absorbed)
+                return;
+            AbsorbEvent ev{ shieldCasterGuid.GetRawValue(), RawGuid(victim), shieldSpellId, absorbed,
+                attackerGuid.GetRawValue(), attackSpellId };
+            Collector::Instance().Record(map, { shieldCaster, victim, attacker }, RosterCheck::FirstSight,
                 [&](InstanceState& state, int64 now) { state.Push(now, std::move(ev)); });
         }
 

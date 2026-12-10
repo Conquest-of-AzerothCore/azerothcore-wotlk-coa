@@ -165,6 +165,16 @@ namespace CoaCombatLog
         bool crit = false;
     };
 
+    struct AbsorbEvent
+    {
+        uint64 source = 0;
+        uint64 target = 0;
+        uint32 spellId = 0;
+        uint32 amount = 0;
+        uint64 attacker = 0;
+        uint32 attackSpellId = 0;
+    };
+
     struct AuraEvent
     {
         uint64 source = 0;
@@ -215,8 +225,8 @@ namespace CoaCombatLog
     };
 
     using CombatLogPayload = std::variant<MetaEvent, RosterEvent, UnitEvent, MythicPlusStartEvent, MythicPlusEndEvent,
-        EncounterStartEvent, EncounterEndEvent, DamageEvent, MissEvent, HealEvent, AuraEvent, CastEvent, DispelEvent,
-        PowerEvent, DeathEvent, EndEvent>;
+        EncounterStartEvent, EncounterEndEvent, DamageEvent, MissEvent, HealEvent, AbsorbEvent, AuraEvent,
+        CastEvent, DispelEvent, PowerEvent, DeathEvent, EndEvent>;
 
     struct CombatLogEvent
     {

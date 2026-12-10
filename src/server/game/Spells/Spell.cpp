@@ -2922,6 +2922,7 @@ void Spell::DoAllEffectOnTarget(TargetInfo* target)
         // Fill base damage struct (unitTarget - is real spell target)
         SpellNonMeleeDamage damageInfo(caster, unitTarget, m_spellInfo, m_spellSchoolMask);
         damageInfo.reflected = reflectionSource != nullptr;
+        damageInfo.reflectionSource = reflectionSource;
 
         // Check damage immunity
         if (unitTarget->IsImmunedToDamage(caster, m_spellInfo))
