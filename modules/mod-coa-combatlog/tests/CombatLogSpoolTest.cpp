@@ -301,6 +301,35 @@ TEST_F(CombatLogSpoolTest, RecoversPlayerAndPetDamageWithoutRoster)
     EXPECT_TRUE(fs::exists(spool.ReadyDir() / (meta.uid + ".jsonl.gz")));
 }
 
+TEST_F(CombatLogSpoolTest, RecoversDamageToReleasedCharmedCreature)
+{
+    MetaEvent const droppedMeta = MakeMeta("0ldb00t", 409, 11, 2, InstanceKind::Raid, BASE_MS);
+    fs::path const dropped = _root / "active" / ("0ldb00t_" + droppedMeta.uid + ".jsonl");
+    WriteFile(dropped, ToNdjson({ { BASE_MS, droppedMeta },
+        { BASE_MS + 1, UnitEvent{ BOSS_ADD_GUID, 12119, "Flamewaker", 0, false, false } },
+        { BASE_MS + 2, UnitEvent{ BOSS_ADD_GUID, 12119, "Flamewaker", PlayerGuid(1), false, false } },
+        { BASE_MS + 3, MakeDamage(PlayerGuid(1), BOSS_ADD_GUID, 133, 100) },
+        { BASE_MS + 4, UnitEvent{ BOSS_ADD_GUID, 12119, "Flamewaker", 0, false, false } },
+        { BASE_MS + 5, MakeDamage(BOSS_ADD_GUID, LUCIFRON_GUID, 0, 50) } }));
+
+    MetaEvent const keptMeta = MakeMeta("0ldb00t", 409, 12, 2, InstanceKind::Raid, BASE_MS + 100);
+    fs::path const kept = _root / "active" / ("0ldb00t_" + keptMeta.uid + ".jsonl");
+    WriteFile(kept, ToNdjson({ { BASE_MS + 100, keptMeta },
+        { BASE_MS + 101, UnitEvent{ BOSS_ADD_GUID, 12119, "Flamewaker", 0, false, false } },
+        { BASE_MS + 102, UnitEvent{ BOSS_ADD_GUID, 12119, "Flamewaker", PlayerGuid(1), false, false } },
+        { BASE_MS + 103, MakeDamage(PlayerGuid(1), BOSS_ADD_GUID, 133, 100) },
+        { BASE_MS + 104, UnitEvent{ BOSS_ADD_GUID, 12119, "Flamewaker", 0, false, false } },
+        { BASE_MS + 105, MakeDamage(PlayerGuid(1), BOSS_ADD_GUID, 133, 100) } }));
+
+    SpoolSettings settings = Settings("newb00t");
+    settings.minSignificantEvents = 1;
+    SpoolManager spool(settings);
+    EXPECT_EQ(spool.RecoverCrashedActiveFiles("newb00t"), 1u);
+    EXPECT_FALSE(fs::exists(dropped));
+    EXPECT_FALSE(fs::exists(spool.ReadyDir() / (droppedMeta.uid + ".jsonl.gz")));
+    EXPECT_TRUE(fs::exists(spool.ReadyDir() / (keptMeta.uid + ".jsonl.gz")));
+}
+
 TEST_F(CombatLogSpoolTest, RecoveryDeletesCrashedLogsWithoutCombatOrCompleteLine)
 {
     MetaEvent const meta = MakeMeta("0ldb00t", 409, 3, 2, InstanceKind::Raid, BASE_MS);
