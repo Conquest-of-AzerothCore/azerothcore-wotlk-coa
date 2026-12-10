@@ -1,0 +1,688 @@
+{
+  "schema": 1,
+  "name": "PvE Mode: enemy capitals, enemy towns and FFA areas are the only open-world PvP",
+  "contract": [
+    "The PR author's ruling (2026-12-02), made to stop PvE Mode players from killing quest NPCs in an enemy town",
+    "without risk: a PvE Mode 9931032 player is PvP flagged and attackable only in an enemy capital, in a town",
+    "that coa_entering_town gives only to the enemy faction, or in a free-for-all area, and the flag drops as",
+    "soon as they leave instead of after the usual five minutes. A PvE Orc in Sentinel Hill (area 108, Alliance)",
+    "is flagged within 3 s and stays flagged 8 s later. A War Mode Human, unflagged there by its own Entering",
+    "Town, can attack it, and once it does the Orc can fight back; in open Westfall the flag is gone within 3 s,",
+    "the Human's attack begun in the town lands no more swings, and the Human cannot attack. A PvE Human is",
+    "flagged in Stonard (area 75, Horde) but not in Gadgetzan (area 976, both factions); in Orgrimmar it is, and",
+    "it is unflagged within 3 s of stepping into Durotar. On the Gurubashi Arena floor (area 2177,",
+    "AREA_FLAG_ARENA) two PvE players can attack each other. Leaving the town without leaving combat (teleport",
+    "keep_combat), the Human's and the Orc's swings stop at the boundary, and, by the PR author's ruling",
+    "(2026-12-10, after reviewing original Ascension footage) that a debuff applied before protection keeps",
+    "working, a Rend the Human put on the Orc in the town keeps eating the Orc's Power Word: Shield 17 once the",
+    "Orc is protected, with the Human nearby or on another map (the aura's caster is then unavailable), while no",
+    "swing reaches its health. A Rend the PvE Orc put on the War Mode Human in Sentinel Hill keeps eating the",
+    "Human's shield once the Orc is protected in Durotar, on another map. On the arena floor a PvE Undead mage's",
+    "Frostbolt 116 slows the PvE Human. The mage has 2000 spell hit rating, so its Frostbolt cannot miss."
+  ],
+  "timeout_ms": 210000,
+  "location": {
+    "map": 0,
+    "x": -10235.2,
+    "y": 1222.47,
+    "z": 43.6252,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "pve_horde",
+      "race": 2,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "pve_ally",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "war_ally",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "mage",
+      "race": 5,
+      "class": 8,
+      "level": 60,
+      "spell_hit_rating": 2000
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let login scripts settle",
+      "ms": 3000
+    },
+    {
+      "action": "set_aura",
+      "actor": "pve_horde",
+      "spell": 9931032,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "pve_horde",
+      "spell": 1004119,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "pve_horde",
+      "spell": 1004019,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "pve_ally",
+      "spell": 9931032,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "pve_ally",
+      "spell": 1004119,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "pve_ally",
+      "spell": 1004019,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "war_ally",
+      "spell": 9931032,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "war_ally",
+      "spell": 1004119,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "war_ally",
+      "spell": 1004019,
+      "stacks": 0
+    },
+    {
+      "action": "pvp",
+      "actor": "war_ally",
+      "enabled": true
+    },
+    {
+      "action": "teleport",
+      "actor": "pve_horde",
+      "map": 0,
+      "x": -10624.5,
+      "y": 1096.66,
+      "z": 33.7641,
+      "o": 0,
+      "label": "The PvE Orc enters Sentinel Hill, a town in Alliance Westfall"
+    },
+    {
+      "action": "teleport",
+      "actor": "war_ally",
+      "map": 0,
+      "x": -10624.5,
+      "y": 1096.66,
+      "z": 33.7641,
+      "o": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the PvE Orc is PvP flagged in the enemy town",
+      "actor": "pve_horde",
+      "metric": "pvp_flagged",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "wait",
+      "label": "Stay in the town",
+      "ms": 8000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: and stays flagged while it remains there",
+      "actor": "pve_horde",
+      "metric": "pvp_flagged",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the War Mode Human can attack the PvE Orc in Sentinel Hill",
+      "actor": "war_ally",
+      "metric": "can_attack",
+      "target": "pve_horde",
+      "equals": 1
+    },
+    {
+      "action": "attack",
+      "label": "The Human, unflagged by Entering Town in its own town, attacks the Orc",
+      "actor": "war_ally",
+      "target": "pve_horde"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: attacking flags the Human again",
+      "actor": "war_ally",
+      "metric": "pvp_flagged",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: and the PvE Orc can fight back",
+      "actor": "pve_horde",
+      "metric": "can_attack",
+      "target": "war_ally",
+      "equals": 1
+    },
+    {
+      "action": "set_combat_avoidance",
+      "actor": "war_ally",
+      "dodge": 0,
+      "parry": 0
+    },
+    {
+      "action": "attack",
+      "label": "The Orc fights back",
+      "actor": "pve_horde",
+      "target": "war_ally"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Human is swinging at the Orc",
+      "actor": "war_ally",
+      "metric": "victim",
+      "target": "pve_horde",
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: and the Orc at the Human",
+      "actor": "pve_horde",
+      "metric": "victim",
+      "target": "war_ally",
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "set_aura",
+      "label": "The Human's Rend, a 15 s bleed ticking every 3 s, is on the Orc",
+      "actor": "pve_horde",
+      "spell": 772,
+      "caster": "war_ally",
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "label": "and the Orc has a Power Word: Shield that absorbs any damage",
+      "actor": "pve_horde",
+      "spell": 17,
+      "stacks": 1,
+      "amount": 100000
+    },
+    {
+      "action": "teleport",
+      "label": "The PvE Orc leaves for open Westfall without leaving combat",
+      "actor": "pve_horde",
+      "keep_combat": true,
+      "map": 0,
+      "x": -10235.2,
+      "y": 1222.47,
+      "z": 43.6252,
+      "o": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the flag drops at once outside the town",
+      "actor": "pve_horde",
+      "metric": "pvp_flagged",
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the Human's swing on the Orc stops at the boundary",
+      "actor": "war_ally",
+      "metric": "victim",
+      "target": "pve_horde",
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: and so does the Orc's swing on the Human",
+      "actor": "pve_horde",
+      "metric": "victim",
+      "target": "war_ally",
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "teleport",
+      "actor": "war_ally",
+      "keep_combat": true,
+      "map": 0,
+      "x": -10235.2,
+      "y": 1222.47,
+      "z": 43.6252,
+      "o": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the War Mode Human is flagged in open Westfall",
+      "actor": "war_ally",
+      "metric": "pvp_flagged",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the War Mode Human can no longer attack the PvE Orc",
+      "actor": "war_ally",
+      "metric": "can_attack",
+      "target": "pve_horde",
+      "equals": 0
+    },
+    {
+      "action": "snapshot",
+      "actor": "pve_horde",
+      "metric": "health",
+      "save_as": "orc_health"
+    },
+    {
+      "action": "snapshot",
+      "actor": "pve_horde",
+      "metric": "aura_amount",
+      "spell": 17,
+      "save_as": "orc_shield"
+    },
+    {
+      "action": "wait",
+      "label": "Give the Rend a tick and any leftover swing time to land",
+      "ms": 4000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Rend is still on the Orc",
+      "actor": "pve_horde",
+      "metric": "aura",
+      "spell": 772,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: no swing takes health once the Orc is protected (the shield takes Rend)",
+      "actor": "pve_horde",
+      "metric": "health",
+      "relative_to": "orc_health",
+      "min": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Rend keeps eating the protected Orc's shield (ruling 2026-12-10)",
+      "actor": "pve_horde",
+      "metric": "aura_amount",
+      "spell": 17,
+      "relative_to": "orc_shield",
+      "max": -1
+    },
+    {
+      "action": "teleport",
+      "label": "The Human goes to Kalimdor, so the Rend's caster is no longer on the Orc's map",
+      "actor": "war_ally",
+      "map": 1,
+      "x": 1007.78,
+      "y": -4446.22,
+      "z": 11.2022,
+      "o": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Human is on Kalimdor",
+      "actor": "war_ally",
+      "metric": "map_id",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "snapshot",
+      "actor": "pve_horde",
+      "metric": "health",
+      "save_as": "orc_health_alone"
+    },
+    {
+      "action": "snapshot",
+      "actor": "pve_horde",
+      "metric": "aura_amount",
+      "spell": 17,
+      "save_as": "orc_shield_alone"
+    },
+    {
+      "action": "wait",
+      "label": "Give the Rend another tick",
+      "ms": 4000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Rend is still on the Orc with its caster gone",
+      "actor": "pve_horde",
+      "metric": "aura",
+      "spell": 772,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the shield keeps the Orc's health untouched with Rend's caster on another map",
+      "actor": "pve_horde",
+      "metric": "health",
+      "relative_to": "orc_health_alone",
+      "min": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Rend keeps eating the shield with its caster on another map",
+      "actor": "pve_horde",
+      "metric": "aura_amount",
+      "spell": 17,
+      "relative_to": "orc_shield_alone",
+      "max": -1
+    },
+    {
+      "action": "teleport",
+      "label": "Both return to Sentinel Hill",
+      "actor": "war_ally",
+      "map": 0,
+      "x": -10624.5,
+      "y": 1096.66,
+      "z": 33.7641,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "actor": "pve_horde",
+      "map": 0,
+      "x": -10624.5,
+      "y": 1096.66,
+      "z": 33.7641,
+      "o": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the PvE Orc is flagged in the enemy town again",
+      "actor": "pve_horde",
+      "metric": "pvp_flagged",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "set_aura",
+      "label": "The PvE Orc's Rend is on the War Mode Human",
+      "actor": "war_ally",
+      "spell": 772,
+      "caster": "pve_horde",
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "label": "and the Human has a Power Word: Shield that absorbs any damage",
+      "actor": "war_ally",
+      "spell": 17,
+      "stacks": 1,
+      "amount": 100000
+    },
+    {
+      "action": "teleport",
+      "label": "The PvE Orc goes home to Durotar, another map, where it is protected",
+      "actor": "pve_horde",
+      "map": 1,
+      "x": 1007.78,
+      "y": -4446.22,
+      "z": 11.2022,
+      "o": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Orc is on Kalimdor and unflagged",
+      "actor": "pve_horde",
+      "metric": "pvp_flagged",
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "snapshot",
+      "actor": "war_ally",
+      "metric": "aura_amount",
+      "spell": 17,
+      "save_as": "human_shield"
+    },
+    {
+      "action": "wait",
+      "label": "Give the Rend a tick",
+      "ms": 4000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Orc's Rend is still on the Human",
+      "actor": "war_ally",
+      "metric": "aura",
+      "spell": 772,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: a protected PvE player's Rend keeps eating the Human's shield, caster on another map",
+      "actor": "war_ally",
+      "metric": "aura_amount",
+      "spell": 17,
+      "relative_to": "human_shield",
+      "max": -1
+    },
+    {
+      "action": "set_aura",
+      "actor": "war_ally",
+      "spell": 772,
+      "stacks": 0
+    },
+    {
+      "action": "teleport",
+      "actor": "pve_horde",
+      "map": 0,
+      "x": -10235.2,
+      "y": 1222.47,
+      "z": 43.6252,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "actor": "war_ally",
+      "map": 0,
+      "x": -10235.2,
+      "y": 1222.47,
+      "z": 43.6252,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "actor": "pve_ally",
+      "map": 0,
+      "x": -10446.9,
+      "y": -3261.91,
+      "z": 20.1795,
+      "o": 0,
+      "label": "The PvE Human enters Stonard, a Horde town"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: an enemy town flags the PvE Human",
+      "actor": "pve_ally",
+      "metric": "pvp_flagged",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "teleport",
+      "actor": "pve_ally",
+      "map": 1,
+      "x": -7177.15,
+      "y": -3785.34,
+      "z": 8.36981,
+      "o": 0,
+      "label": "The PvE Human goes to Gadgetzan, a town of both factions"
+    },
+    {
+      "action": "wait",
+      "label": "Give any PvP flag time to apply",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: a town of both factions flags nobody",
+      "actor": "pve_ally",
+      "metric": "pvp_flagged",
+      "equals": 0
+    },
+    {
+      "action": "teleport",
+      "actor": "pve_ally",
+      "map": 1,
+      "x": 1629.85,
+      "y": -4373.64,
+      "z": 31.5573,
+      "o": 0,
+      "label": "The PvE Human enters Orgrimmar"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: an enemy capital flags the PvE Human",
+      "actor": "pve_ally",
+      "metric": "pvp_flagged",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "teleport",
+      "actor": "pve_ally",
+      "map": 1,
+      "x": 1007.78,
+      "y": -4446.22,
+      "z": 11.2022,
+      "o": 0,
+      "label": "The PvE Human steps out into Durotar"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the capital's flag drops at once instead of after five minutes",
+      "actor": "pve_ally",
+      "metric": "pvp_flagged",
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "teleport",
+      "actor": "pve_horde",
+      "map": 0,
+      "x": -13210.4,
+      "y": 294.518,
+      "z": 21.8575,
+      "o": 0,
+      "label": "Both PvE players enter the Gurubashi Arena floor"
+    },
+    {
+      "action": "teleport",
+      "actor": "pve_ally",
+      "map": 0,
+      "x": -13210.4,
+      "y": 294.518,
+      "z": 21.8575,
+      "o": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the arena gives the free-for-all flag",
+      "actor": "pve_ally",
+      "metric": "free_for_all_pvp",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: two PvE players can fight in a free-for-all area",
+      "actor": "pve_horde",
+      "metric": "can_attack",
+      "target": "pve_ally",
+      "equals": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "mage",
+      "spell": 9931032,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "mage",
+      "spell": 1004119,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "mage",
+      "spell": 1004019,
+      "stacks": 0
+    },
+    {
+      "action": "learn",
+      "actor": "mage",
+      "spell": 116
+    },
+    {
+      "action": "teleport",
+      "label": "A PvE Undead mage stands 25 yards across the arena floor from the PvE Human, inside Frostbolt's 30 yard range",
+      "actor": "mage",
+      "map": 0,
+      "x": -13185.4,
+      "y": 294.518,
+      "z": 21.8575,
+      "o": 3.14
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the arena floor makes the mage free-for-all",
+      "actor": "mage",
+      "metric": "free_for_all_pvp",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "cast",
+      "label": "The mage's Frostbolt hits the PvE Human on the arena floor",
+      "actor": "mage",
+      "spell": 116,
+      "target": "pve_ally"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: inside the arena the Frostbolt slows the PvE Human",
+      "actor": "pve_ally",
+      "metric": "aura",
+      "spell": 116,
+      "equals": 1,
+      "within_ms": 5000
+    }
+  ]
+}

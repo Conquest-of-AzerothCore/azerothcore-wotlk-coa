@@ -11,9 +11,31 @@
   "steps": [
     { "action": "wait", "ms": 3000 },
     {
+      "action": "set_aura",
+      "label": "War Mode",
+      "actor": "cultist",
+      "spell": 9931032,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "cultist",
+      "spell": 1004019,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "cultist",
+      "spell": 1004119,
+      "stacks": 1
+    },
+    {
       "action": "pvp", "actor": "cultist", "enabled": true,
       "label": "SETUP: same-faction players can't hit each other with a harmful spell (SpellInfo::CheckExplicitTarget -> Unit::_IsValidAttackTarget); the warlock fixture is Horde (race 5) so both need PvP flags for Curse of Weakness to land"
     },
+    { "action": "set_aura", "label": "War Mode", "actor": "warlock", "spell": 9931032, "stacks": 0 },
+    { "action": "set_aura", "actor": "warlock", "spell": 1004019, "stacks": 0 },
+    { "action": "set_aura", "actor": "warlock", "spell": 1004119, "stacks": 1 },
     { "action": "pvp", "actor": "warlock", "enabled": true },
     { "action": "learn", "actor": "warlock", "spell": 702 },
     {

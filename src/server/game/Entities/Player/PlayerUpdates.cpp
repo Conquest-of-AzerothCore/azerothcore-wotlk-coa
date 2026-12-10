@@ -1654,6 +1654,13 @@ void Player::UpdateFFAPvPState(bool reset /*= true*/)
 
 void Player::UpdatePvP(bool state, bool _override)
 {
+    // CoA: rulesets can refuse a new combat flag; manual toggles, zones and login pass override
+    if (state && !_override && !IsPvP() && !sScriptMgr->OnPlayerCanBePvPFlagged(this))
+    {
+        ResetContestedPvP();
+        return;
+    }
+
     if (!state || _override)
     {
         SetPvP(state);

@@ -9,7 +9,13 @@
   ],
   "steps": [
     { "action": "wait", "label": "Let level scaling settle", "ms": 3000 },
+    { "action": "set_aura", "label": "War Mode", "actor": "n", "spell": 9931032, "stacks": 0 },
+    { "action": "set_aura", "actor": "n", "spell": 1004019, "stacks": 0 },
+    { "action": "set_aura", "actor": "n", "spell": 1004119, "stacks": 1 },
     { "action": "pvp", "actor": "n", "enabled": true },
+    { "action": "set_aura", "label": "War Mode", "actor": "enemy", "spell": 9931032, "stacks": 0 },
+    { "action": "set_aura", "actor": "enemy", "spell": 1004019, "stacks": 0 },
+    { "action": "set_aura", "actor": "enemy", "spell": 1004119, "stacks": 1 },
     { "action": "pvp", "actor": "enemy", "enabled": true },
     { "action": "teleport", "actor": "n", "map": 0, "x": -9617.06, "y": -288.949, "z": 57.3053, "o": 0 },
     { "action": "teleport", "actor": "enemy", "map": 0, "x": -9612.06, "y": -288.949, "z": 57.3053, "o": 3.14159265 },

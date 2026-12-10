@@ -41,6 +41,7 @@ enum PlayerHook
     PLAYERHOOK_ON_PLAYER_COMPLETE_QUEST,
     PLAYERHOOK_ON_PVP_KILL,
     PLAYERHOOK_ON_PLAYER_PVP_FLAG_CHANGE,
+    PLAYERHOOK_CAN_BE_PVP_FLAGGED,
     PLAYERHOOK_ON_CREATURE_KILL,
     PLAYERHOOK_ON_CREATURE_KILLED_BY_PET,
     PLAYERHOOK_ON_PLAYER_KILLED_BY_CREATURE,
@@ -348,6 +349,9 @@ public:
 
     // Called when a player toggles pvp
     virtual void OnPlayerPVPFlagChange(Player* /*player*/, bool /*state*/) { }
+
+    // Called before UpdatePvP newly flags a player without override
+    [[nodiscard]] virtual bool OnPlayerCanBePvPFlagged(Player* /*player*/) { return true; }
 
     // Called when a player kills a creature
     virtual void OnPlayerCreatureKill(Player* /*killer*/, Creature* /*killed*/) { }
