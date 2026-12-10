@@ -24,6 +24,13 @@ void ApplyContracts(SpellInfo* info)
             info->Effects[0].MiscValue = rift.entry;
     if (info->Id == 805240)
         info->AscensionTargetAuraStateOnlyPrimary = true;
+    if (info->Id == PhysicalStagger)
+    {
+        info->Effects[EFFECT_0].ApplyAuraName = SPELL_AURA_PERIODIC_DUMMY;
+        info->ProcFlags = 0;
+        info->AttributesEx2 |= SPELL_ATTR2_CANT_CRIT;
+        info->AttributesEx3 |= SPELL_ATTR3_IGNORE_CASTER_MODIFIERS;
+    }
     if (info->SpellFamilyName != 20)
         return;
     uint32 id = info->Id;
