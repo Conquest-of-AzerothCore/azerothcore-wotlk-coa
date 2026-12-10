@@ -147,9 +147,8 @@ void PayStagger(Player* player, uint64 amount)
     {
         uint32 const payment = uint32(std::min<uint64>(amount, INT32_MAX));
         amount -= payment;
-        uint32 const dealt = Unit::DealDamage(player, player, payment, nullptr, NODAMAGE, SPELL_SCHOOL_MASK_NORMAL,
-                                              info, false);
-        player->SendSpellNonMeleeDamageLog(player, info, dealt, SPELL_SCHOOL_MASK_NORMAL, 0, 0, false, 0);
+        player->SendSpellNonMeleeDamageLog(player, info, payment, SPELL_SCHOOL_MASK_NORMAL, 0, 0, false, 0);
+        Unit::DealDamage(player, player, payment, nullptr, NODAMAGE, SPELL_SCHOOL_MASK_NORMAL, info, false);
     }
 }
 bool Direct(SpellInfo const* info)

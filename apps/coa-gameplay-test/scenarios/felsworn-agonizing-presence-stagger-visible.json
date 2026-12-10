@@ -8,7 +8,9 @@
     "Expected: while staggered damage is pending, the Felsworn carries the Physical Stagger debuff 887201",
     "('Staggered damage is being taken every second.'), a harmful aura, and every 1 s payment reaches the client as",
     "Physical Stagger damage on the Felsworn. Once the monster is dead the debuff ends within the 5 s of its last",
-    "stagger. Before the fix the debuff never appeared and the client received no Physical Stagger damage."
+    "stagger. Before the fix the debuff never appeared and the client received no Physical Stagger damage.",
+    "Once every payment has landed, the health the Felsworn lost equals the full monster damage (75% taken at once plus the staggered 25%), so the Physical Stagger total divided by that loss is -0.25 (the loss is negative); a doubled or missing repayment moves it to -0.4 or 0.",
+    "The striker is the unscripted Flamewaker Guardian 12142 (DamageModifier 10), whose swings are large enough that each hit leaves a debt of many points and the 25% split is not lost to integer rounding."
   ],
   "timeout_ms": 90000,
   "location": {
@@ -31,7 +33,7 @@
     {
       "id": "striker",
       "owner": "tank",
-      "entry": 36,
+      "entry": 12142,
       "faction": 14,
       "level": 60,
       "health": 1000000,
@@ -51,6 +53,13 @@
       "actor": "tank",
       "value": 300000,
       "maximum": 300000
+    },
+    {
+      "action": "snapshot",
+      "label": "Felsworn health before any hit",
+      "actor": "tank",
+      "metric": "health",
+      "save_as": "health_before_fight"
     },
     {
       "action": "set_aura",
@@ -171,6 +180,25 @@
       "target": "tank",
       "relative_to": "paid_in_fight",
       "min": 1
+    },
+    {
+      "action": "snapshot",
+      "label": "Health lost over the whole fight: the landed 75% of each hit plus every stagger payment",
+      "actor": "tank",
+      "metric": "health",
+      "relative_to": "health_before_fight",
+      "save_as": "health_lost"
+    },
+    {
+      "action": "assert",
+      "label": "BOUNDED: the Physical Stagger payments add up to 25% of the monster damage taken, no more and no less",
+      "actor": "tank",
+      "metric": "spell_damage_total",
+      "spell": 887201,
+      "target": "tank",
+      "ratio_to": "health_lost",
+      "min": -0.26,
+      "max": -0.24
     },
     {
       "action": "assert",

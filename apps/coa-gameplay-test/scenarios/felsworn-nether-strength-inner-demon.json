@@ -4,8 +4,8 @@
   "contract": [
     "Nether Strength 520240: 'Casting Felfury spenders now reduces the cooldown of Burning Hatred, Hateforged Barrier, and Demonic Will by $/1000;520830S1 sec.' 520830 effects 0-2 hold -500 ms for 705129, 800209 and 805239.",
     "Inner Demon 804216 reads 'Consumes Felfury' (CasterAuraSpell 800058), so its cast is a Felfury spender cast.",
-    "Each cooldown is snapshotted just before the Inner Demon cast and read right after it: with the talent it drops by 500 ms (450..600 allows for the world ticks between the reads); a 1500 ms cut, as if the 6 Felfury mattered, fails the bound.",
-    "Control: without the talent the same cast moves each cooldown by at most the elapsed ticks (0..-100 ms)."
+    "Each cooldown is snapshotted just before the Inner Demon cast and read right after it: with the talent it drops by 500 ms (450..650 allows for up to 150 ms of world ticks between the reads); a 1500 ms cut, as if the 6 Felfury mattered, fails the bound.",
+    "Control: without the talent the same cast moves each cooldown by at most the elapsed ticks (0..-150 ms), well short of a 500 ms cut."
   ],
   "timeout_ms": 90000,
   "players": [
@@ -36,9 +36,9 @@
     { "action": "snapshot", "actor": "f", "metric": "cooldown_ms", "spell": 800209, "save_as": "dw_control" },
     { "action": "cast", "label": "CONTROL: Inner Demon without the talent", "actor": "f", "spell": 804216 },
     { "action": "assert", "label": "SETUP: Inner Demon is active", "actor": "f", "metric": "aura", "spell": 804216, "equals": 1 },
-    { "action": "assert", "label": "CONTROL: Burning Hatred is not cut", "actor": "f", "metric": "cooldown_ms", "spell": 805239, "relative_to": "bh_control", "min": -100, "max": 0 },
-    { "action": "assert", "label": "CONTROL: Hateforged Barrier is not cut", "actor": "f", "metric": "cooldown_ms", "spell": 705129, "relative_to": "hb_control", "min": -100, "max": 0 },
-    { "action": "assert", "label": "CONTROL: Demonic Will is not cut", "actor": "f", "metric": "cooldown_ms", "spell": 800209, "relative_to": "dw_control", "min": -100, "max": 0 },
+    { "action": "assert", "label": "CONTROL: Burning Hatred is not cut", "actor": "f", "metric": "cooldown_ms", "spell": 805239, "relative_to": "bh_control", "min": -150, "max": 0 },
+    { "action": "assert", "label": "CONTROL: Hateforged Barrier is not cut", "actor": "f", "metric": "cooldown_ms", "spell": 705129, "relative_to": "hb_control", "min": -150, "max": 0 },
+    { "action": "assert", "label": "CONTROL: Demonic Will is not cut", "actor": "f", "metric": "cooldown_ms", "spell": 800209, "relative_to": "dw_control", "min": -150, "max": 0 },
 
     { "action": "set_aura", "actor": "f", "spell": 804216, "stacks": 0 },
     { "action": "learn", "actor": "f", "spell": 520240 },
@@ -63,8 +63,8 @@
     { "action": "snapshot", "actor": "f", "metric": "cooldown_ms", "spell": 800209, "save_as": "dw_talent" },
     { "action": "cast", "label": "Inner Demon with Nether Strength at 6 Felfury", "actor": "f", "spell": 804216 },
     { "action": "assert", "label": "SETUP: Inner Demon is active again", "actor": "f", "metric": "aura", "spell": 804216, "equals": 1 },
-    { "action": "assert", "label": "Inner Demon cuts Burning Hatred by a flat 0.5 sec", "actor": "f", "metric": "cooldown_ms", "spell": 805239, "relative_to": "bh_talent", "min": -600, "max": -450 },
-    { "action": "assert", "label": "Inner Demon cuts Hateforged Barrier by a flat 0.5 sec", "actor": "f", "metric": "cooldown_ms", "spell": 705129, "relative_to": "hb_talent", "min": -600, "max": -450 },
-    { "action": "assert", "label": "Inner Demon cuts Demonic Will by a flat 0.5 sec", "actor": "f", "metric": "cooldown_ms", "spell": 800209, "relative_to": "dw_talent", "min": -600, "max": -450 }
+    { "action": "assert", "label": "Inner Demon cuts Burning Hatred by a flat 0.5 sec", "actor": "f", "metric": "cooldown_ms", "spell": 805239, "relative_to": "bh_talent", "min": -650, "max": -450 },
+    { "action": "assert", "label": "Inner Demon cuts Hateforged Barrier by a flat 0.5 sec", "actor": "f", "metric": "cooldown_ms", "spell": 705129, "relative_to": "hb_talent", "min": -650, "max": -450 },
+    { "action": "assert", "label": "Inner Demon cuts Demonic Will by a flat 0.5 sec", "actor": "f", "metric": "cooldown_ms", "spell": 800209, "relative_to": "dw_talent", "min": -650, "max": -450 }
   ]
 }
