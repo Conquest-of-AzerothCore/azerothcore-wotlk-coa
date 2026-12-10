@@ -180,6 +180,7 @@ def main():
             method(player, "void Player::_learnSpell("),
             method(player, "bool Player::HasSpell("), method(player, "bool Player::HasActiveSpell("),
             method(storage, "void Player::_SaveSpells("), method(player, "void Player::SetTemporarySpellReplacement("),
+            method(player, "void Player::SetTemporarySpellReplacements("),
             method(player, "uint32 Player::GetTemporarySpellReplacement(")))),
     ):
         harness = harness.replace("// ACTUAL_" + marker, code)

@@ -1115,9 +1115,10 @@ another worker is still running when the marker returns can remain uncommitted.
 button, or zero if it holds no spell.
 
 `spellbook_loud_supersedes_for` requires `spell` and counts the `SMSG_SUPERCEDED_SPELL` notices that swapped that spell in
-while the client still held it notable, the bit of its `SpellCustomAttr` row the "New Spell Learned" toast tests: no row
-pushed yet, or the last one pushed carrying the bit. `spellbook_client_notable` reports the last pushed row's bit for
-`spell`: 1, 0, or -1 when none was pushed.
+while the client still held it notable (bit `0x400` of field 4 in `SpellCustomAttr`, which the "New Spell Learned"
+toast tests): reading either the last pushed `SMSG_PATCH_SPELL_CUSTOM_ATTR` row for `spell` or, when none was pushed
+yet, `SpellCustomAttr.dbc` itself (matching `Extensions.dll`). `spellbook_client_notable` reports `1` or `0` from the
+same state. `relog` clears pushed `SpellCustomAttr` overrides.
 `client_chat_lines_for` requires `spell` and counts the spell notices for it that the client prints to chat, following
 Extensions.dll. A learned notice (299) is silent while the spell's last `SpellCustomAttr` row carries the quiet-learn
 bit (0x40000 of the fourth attribute dword). A learned or superseded notice (300) is silent while a spell in it, or its

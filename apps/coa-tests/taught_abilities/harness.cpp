@@ -12,8 +12,13 @@
 
 using uint8 = std::uint8_t;
 using uint32 = std::uint32_t;
-constexpr uint8 SPEC_MASK_ALL = 3, MAX_SPELL_EFFECTS = 3;
+constexpr uint8 SPEC_MASK_ALL = 3, MAX_SPELL_EFFECTS = 3, MAX_ACTION_BUTTONS = 144, ACTION_BUTTON_SPELL = 0;
 constexpr uint32 SPELL_ATTR0_PASSIVE = 64, SPELL_ATTR0_DO_NOT_DISPLAY = 128, SPELL_EFFECT_LEARN_SPELL = 36;
+struct ActionButton
+{
+    uint8 GetType() const { return ACTION_BUTTON_SPELL; }
+    uint32 GetAction() const { return 0; }
+};
 using SpellAttr0 = uint32;
 #define LOG_INFO(...) ((void)0)
 #define LOG_DEBUG(...) ((void)0)
@@ -123,11 +128,21 @@ struct Session
 struct Aura
 {
     bool Removed = false;
+    uint32 Stacks = 1;
     bool IsRemoved() const { return Removed; }
+    uint8 GetStackAmount() const { return uint8(Stacks); }
 };
 
 struct Player
 {
+    struct TemporarySpellReplacementChange
+    {
+        uint32 Original = 0;
+        uint32 Replacement = 0;
+        bool Redirect = true;
+        bool ClientSwap = true;
+    };
+
     uint32 cls = 16, level = 80, learnPackets = 0;
     bool dualWield = false;
     uint32 offhandChecks = 0;
@@ -135,6 +150,8 @@ struct Player
     PlayerSpellMap m_spells;
     std::map<uint32, uint32> m_temporarySpellReplacements;
     std::map<uint32, uint32> m_temporarySpellReplacementOrigins;
+    std::map<uint32, uint8> m_temporarySpellReplacementKeepsCast;
+    std::unordered_set<uint32> m_temporarySpellReplacementServerOnly;
     std::map<uint32, Aura> auras;
     Session session;
     Player() = default;
@@ -168,14 +185,22 @@ struct Player
     void learnSpellWithoutAnnouncement(uint32, bool = true);
     void _learnSpell(uint32, bool, bool, bool);
     void removeSpell(uint32, uint8, bool);
-    bool addSpell(uint32 id, uint8 mask, bool, bool temporary, bool skill)
+    bool addSpell(uint32 id, uint8 mask, bool, bool temporary, bool skill, bool = true)
     {
         return _addSpell(id, mask, temporary, skill);
     }
     void SendLearnPacket(uint32, bool, bool = false) { ++learnPackets; }
+    ActionButton const* GetActionButton(uint8) { return nullptr; }
+    void addActionButton(uint8, uint32, uint8) { }
+    void SendInitialActionButtons() const { }
     void _SaveSpells(CharacterDatabaseTransaction);
-    void SetTemporarySpellReplacement(uint32, uint32);
+    void SetTemporarySpellReplacement(uint32, uint32, bool = true);
+    void SetTemporarySpellReplacements(std::vector<TemporarySpellReplacementChange> const& changes);
     uint32 GetTemporarySpellReplacement(uint32) const;
+    bool IsTemporarySpellReplacementServerOnly(uint32 original) const
+    {
+        return m_temporarySpellReplacementServerOnly.count(original) != 0;
+    }
     void Put(uint32 id, PlayerSpellState state = PLAYERSPELL_UNCHANGED, uint8 mask = 3)
     {
         assert(!m_spells.contains(id));
@@ -416,7 +441,7 @@ void CheckReplacements()
         player.learnSpell(original);
         assert(!player.HasSpell(child));
         assert(player.GetTemporarySpellReplacement(original) == original);
-        player.auras[parent] = {};
+        player.auras[parent] = {false, std::max<uint32>(1u, entry.MinAuraStacks)};
         service.SynchronizeTalentReplacements(&player);
         assert(player.HasSpell(child));
         assert(player.GetTemporarySpellReplacement(original) == child);
@@ -434,7 +459,7 @@ void CheckReplacements()
         service.SynchronizeTalentReplacements(&player);
         assert(!player.HasSpell(child));
         player.Put(child);
-        player.auras[parent] = {};
+        player.auras[parent] = {false, std::max<uint32>(1u, entry.MinAuraStacks)};
         service.SynchronizeTalentReplacements(&player);
         player.auras.erase(parent);
         service.SynchronizeTalentReplacements(&player);
