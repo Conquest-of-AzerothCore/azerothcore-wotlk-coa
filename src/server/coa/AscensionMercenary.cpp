@@ -176,11 +176,6 @@ void ResendMercenariesTo(Player* viewer)
         });
 }
 
-bool IsRulesetAura(uint32 spellId)
-{
-    return spellId == SPELL_HIGH_RISK || spellId == SPELL_WAR_MODE || spellId == SPELL_PVE;
-}
-
 void SetMercenaryFreeForAll(Player* player)
 {
     if (player->pvpInfo.IsInNoPvPArea || player->IsGameMaster() || player->IsFFAPvP())
@@ -197,6 +192,7 @@ void TakeUpMercenaryState(Player* player)
     SetMercenaryFaction(player, MERCENARY_FACTION_TEMPLATE);
     SetMercenaryFreeForAll(player);
     RefreshRulesetPlayersFor(player);
+    ResendMercenariesTo(player);
 }
 
 void ReleaseMercenaryFaction(Player* player)
@@ -223,6 +219,7 @@ void StandDownForTeamBattle(Player* player)
         if (controlled->GetOwnerGUID() == player->GetGUID())
             controlled->ForceValuesUpdateAtIndex(UNIT_FIELD_FACTIONTEMPLATE);
     RefreshRulesetPlayersFor(player);
+    ResendMercenariesTo(player);
 }
 
 void SyncMercenaryState(Player* player)
@@ -290,6 +287,7 @@ class spell_ascension_mercenary_aura : public AuraScript
             ReleaseMercenaryFaction(player);
             player->UpdateFFAPvPState(true);
             RefreshRulesetPlayersFor(player);
+            ResendMercenariesTo(player);
         }
     }
 
@@ -427,25 +425,6 @@ public:
     }
 };
 
-class ascension_mercenary_viewer_ruleset : public UnitScript
-{
-public:
-    ascension_mercenary_viewer_ruleset()
-        : UnitScript("ascension_mercenary_viewer_ruleset", true, {UNITHOOK_ON_AURA_APPLY, UNITHOOK_ON_AURA_REMOVE}) { }
-
-    void OnAuraApply(Unit* unit, Aura* aura) override
-    {
-        if (Player* player = unit->ToPlayer(); player && IsRulesetAura(aura->GetId()))
-            ResendMercenariesTo(player);
-    }
-
-    void OnAuraRemove(Unit* unit, AuraApplication* application, AuraRemoveMode) override
-    {
-        if (Player* player = unit->ToPlayer(); player && IsRulesetAura(application->GetBase()->GetId()))
-            ResendMercenariesTo(player);
-    }
-};
-
 class ascension_mercenary_player : public PlayerScript
 {
 public:
@@ -553,7 +532,6 @@ void AddSC_AscensionMercenary()
     new ascension_mercenary_reaction();
     new ascension_mercenary_view();
     new ascension_mercenary_retaliation();
-    new ascension_mercenary_viewer_ruleset();
     new ascension_mercenary_player();
     new ascension_mercenary_battlefield();
     new ascension_mercenary_arena_metadata();
