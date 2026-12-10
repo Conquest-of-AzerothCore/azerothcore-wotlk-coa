@@ -5,7 +5,7 @@
     "all": {
       "arguments": [],
       "files": {
-        "manifest.json": "461bf8a5f803af429cc98da383ecc3edc3e760cb8bee7c40b666dda5685d2e9e",
+        "manifest.json": "1ef0a8e5bf8de1bdc91dae963a08104d884e7b860bc1c3778c50e62b29a7c01f",
         "scenarios/conformance-venomancer-behaviour-1257670-metric-delta-period-5s.json": "571a3d57e40554c7d587b122c56ee57b446ea8a557971ef12198c899fc0f0638",
         "scenarios/conformance-venomancer-behaviour-1257670-metric-delta-replenish-duration.json": "2fe850fa761538ab028745434e1a0f918b61d4cc4a6db2b172c2fd48dc23faa0",
         "scenarios/conformance-venomancer-behaviour-1257670-metric-delta-replenish-share.json": "063e810343afc12e78cae03fbd941a44b2f9706244526085c3aa1b264120fb50",
@@ -1244,7 +1244,7 @@
         "scenarios/conformance-venomancer-behaviour-707874-metric-delta-cost-hivebreak.json": "a4546baf672392a0f8c42ea80e79715d7677ad7a07f6970c6254b2bda9333599",
         "scenarios/conformance-venomancer-behaviour-707874-metric-delta-melee-hit.json": "da05e4a8a38e447570df11929fed1902ff003b46d8ce9738821964249fc9d435",
         "scenarios/conformance-venomancer-behaviour-707874-metric-delta-spell-hit.json": "cc5b120fe24ee56fe02a29e7a996e29dd6e961a65108347408dfc9d0b73ed866",
-        "scenarios/conformance-venomancer-behaviour-712459-metric-delta-sp-ally.json": "0565a099dacdf04c59e781861c996a0de0017e6d3f10300a73b5da8bf48e1d8f",
+        "scenarios/conformance-venomancer-behaviour-712459-metric-delta-sp-ally.json": "c12055636684fa4726ae2bae21730409c40167deeaf313ccd9529ceeeef53531",
         "scenarios/conformance-venomancer-behaviour-712480-hit-ratio-damage.json": "26f426b649cf248c6c05832f96f2184f04dd2a2cecd74177d7926fced98d0596",
         "scenarios/conformance-venomancer-behaviour-712480-metric-delta-crit-chance.json": "01643612a85c388bbf922aa1c8b9e8373b75b8b9399b47ccbf4adf7cec6f9436",
         "scenarios/conformance-venomancer-behaviour-800841-immunity-polymorph.json": "daa6dadba9cad85bf26a7fc6f9d27449e8411964e79c7a0458d869e374f9d436",

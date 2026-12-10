@@ -32915,7 +32915,7 @@
     },
     {
       "spell": 712459,
-      "name": "Greater Toxic Pheromones (+62 spell power on the ally)",
+      "name": "Greater Toxic Pheromones (+62 spell power on party and raid members within 20 yd)",
       "kind": "metric_delta",
       "variant": "sp_ally",
       "label_suffix": "sp_ally",
@@ -32924,8 +32924,110 @@
       "target": "caster",
       "measure_actor": "ally",
       "cast_in_before": false,
+      "ally_offsets": {
+        "ally": 10.0,
+        "ally5": 18.0,
+        "ally2": 28.0
+      },
       "ally_arm": {
-        "allies": 1
+        "allies": 5,
+        "arms": [
+          {
+            "actors": [
+              "ally5"
+            ],
+            "metric": "spell_power",
+            "fields": {
+              "school": 5
+            },
+            "before_expected": 0.0,
+            "expected": 62.0,
+            "tolerance": 0.01,
+            "source": "ally5 stands in raid subgroup 2, outside the caster's party, 18 yd from the caster, inside the 20 yd radius: +62 spell power ($s1)",
+            "reach_source": "Greater Toxic Pheromones 712459 Effect[0] TARGET_UNIT_CASTER_AREA_RAID (56), radius index 9 (20.0 yd): the area search adds GetLeewayBonusRadius 2.66 yd (Spell.cpp:1423-1430, ObjectDefines.h:51), keeps raid members through TARGET_CHECK_RAID IsInRaidWith (Spell.cpp:9492-9500), not only the party, and bounds them with IsWithinDist3d plus the member's object size (Spell.cpp:9573-9574, Object.cpp:1355-1358); src/server/coa names 712459 only in AscensionCustomClassData.h:743, no script filters its targets"
+          },
+          {
+            "actors": [
+              "ally3",
+              "ally4"
+            ],
+            "metric": "spell_power",
+            "fields": {
+              "school": 5
+            },
+            "before_expected": 0.0,
+            "expected": 124.0,
+            "tolerance": 0.02,
+            "source": "two more party members at the caster's spawn each gain +62 spell power ($s1): 2 x 62"
+          },
+          {
+            "actors": [
+              "ally2"
+            ],
+            "metric": "spell_power",
+            "fields": {
+              "school": 5
+            },
+            "before_expected": 0.0,
+            "expected": 0.0,
+            "tolerance": 0.01,
+            "source": "ally2 is in the caster's party but 28 yd away, outside the 24.16 yd edge (20 + 2.66 leeway + 1.5 combat reach): no spell power; it would read 62 if the radius did not bound the buff"
+          },
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "distance_2d",
+            "fields": {
+              "target": "caster"
+            },
+            "before_expected": 10,
+            "expected": 10,
+            "tolerance": 0.25,
+            "source": "ally_offsets moves ally 10 yd along x from the shared spawn, dz 0; the caster stays",
+            "precondition": true
+          },
+          {
+            "actors": [
+              "ally5"
+            ],
+            "metric": "distance_2d",
+            "fields": {
+              "target": "caster"
+            },
+            "before_expected": 18,
+            "expected": 18,
+            "tolerance": 0.25,
+            "source": "ally_offsets moves ally5 18 yd along x from the shared spawn, dz 0; the caster stays",
+            "reach_source": "Greater Toxic Pheromones 712459 Effect[0] TARGET_UNIT_CASTER_AREA_RAID (56), radius index 9 (20.0 yd): the area search adds GetLeewayBonusRadius 2.66 yd (Spell.cpp:1423-1430, ObjectDefines.h:51), keeps raid members through TARGET_CHECK_RAID IsInRaidWith (Spell.cpp:9492-9500), not only the party, and bounds them with IsWithinDist3d plus the member's object size (Spell.cpp:9573-9574, Object.cpp:1355-1358); src/server/coa names 712459 only in AscensionCustomClassData.h:743, no script filters its targets",
+            "precondition": true
+          },
+          {
+            "actors": [
+              "ally2"
+            ],
+            "metric": "distance_2d",
+            "fields": {
+              "target": "caster"
+            },
+            "before_expected": 28,
+            "expected": 28,
+            "tolerance": 0.25,
+            "source": "ally_offsets moves ally2 28 yd along x from the shared spawn, dz 0; the caster stays",
+            "precondition": true
+          },
+          {
+            "actors": [
+              "ally2"
+            ],
+            "metric": "combat_reach",
+            "before_expected": 1.5,
+            "expected": 1.5,
+            "tolerance": 0.01,
+            "precondition": true,
+            "source": "the ally2's combat reach, the object size term of the edge (GetObjectSize = UNIT_FIELD_COMBATREACH, Object.cpp:2898-2901): 1.5 for the class file player (Player.h:1116); a read off 1.5 voids the trial (mentor D-169), it is not judged"
+          }
+        ]
       },
       "metric": "spell_power",
       "fields": {
@@ -32938,7 +33040,7 @@
       "wait_ms": 500,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "Greater Toxic Pheromones 712459 Effect[0] aura 345 SPELL_AURA_ASCENSION_MOD_SPELL_POWER_FLAT, MiscValue 127, BasePoints 61 + 1 = 62 ($s1), target TARGET_UNIT_CASTER_AREA_RAID (radius index 9): a real cast at the caster raises the spell power (school 5) of the grouped ally from 0 to 62 (the before phase makes no cast). Reference search 2026-12-01: coa-history spell 712459 (186 logs): 99 SPELL_AURA_APPLIED and 111 SPELL_AURA_REFRESH events in 13 logs; ~/CoaServer/reference snapshots (ascension-data advancement.tsv / bindmysoul, older state, lowest trust) list the talent and its tooltip text only, no figure; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+      "observe_source": "Greater Toxic Pheromones 712459 Effect[0] aura 345 SPELL_AURA_ASCENSION_MOD_SPELL_POWER_FLAT, MiscValue 127, BasePoints 61 + 1 = 62 ($s1), target TARGET_UNIT_CASTER_AREA_RAID, radius index 9 (SpellRadius 20.0 yd, $a1). Edge: TARGET_UNIT_CASTER_AREA_RAID (56) searches around the caster with radius index 9 (20.0 yd) plus GetLeewayBonusRadius 2.66 yd (Spell.cpp:1423-1430, ObjectDefines.h:51) and keeps a raid member (TARGET_CHECK_RAID, IsInRaidWith, Spell.cpp:9492-9500) within that range plus its own object size (IsWithinDist3d, Spell.cpp:9573-9574, Object.cpp:1355-1358), so 20 + 2.66 + 1.5 = 24.16 yd for a player. A real cast at the caster, five grouped allies (ally to ally4 in the caster's party, ally5 in raid subgroup 2): ally at 10 yd (main reading), ally3 and ally4 at the spawn and ally5 at 18 yd each gain 62 spell power (school 5); ally2 at 28 yd, past the edge, gains none. A build that buffs only one ally, only the party or every raid member regardless of range fails an arm. The before phase makes no cast. Reference search 2026-12-01: coa-history spell 712459 (186 logs): 99 SPELL_AURA_APPLIED and 111 SPELL_AURA_REFRESH events in 13 logs; ~/CoaServer/reference snapshots (ascension-data advancement.tsv / bindmysoul, older state, lowest trust) list the talent and its tooltip text only, no figure; the installed /srv/coa/server-data/dbc Spell.dbc governs."
     },
     {
       "spell": 705961,
