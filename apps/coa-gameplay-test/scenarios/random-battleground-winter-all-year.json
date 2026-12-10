@@ -17,6 +17,7 @@
     {"action": "client_packet", "label": "The Alliance player enters", "actor": "alliance", "opcode": 725, "consumed": false, "fields": [{"u8": 0}, {"u8": 0}, {"invited_battleground_type": "alliance"}, {"u8": 144}, {"u8": 31}, {"u8": 1}]},
     {"action": "client_packet", "label": "The Horde player enters", "actor": "horde", "opcode": 725, "consumed": false, "fields": [{"u8": 0}, {"u8": 0}, {"invited_battleground_type": "horde"}, {"u8": 144}, {"u8": 31}, {"u8": 1}]},
     {"action": "assert", "label": "The Alliance player is in a battleground", "actor": "alliance", "metric": "battleground_status", "min": 2, "within_ms": 30000},
+    {"action": "assert", "label": "The Horde player is in a battleground too", "actor": "horde", "metric": "battleground_status", "min": 2, "within_ms": 30000},
     {"action": "assert", "label": "The picked map is in the battleground map range 489-1682", "actor": "alliance", "metric": "map_id", "min": 489, "max": 1682, "within_ms": 30000},
     {"action": "assert", "label": "The game leaves preparation", "actor": "alliance", "metric": "battleground_status", "equals": 3, "within_ms": 180000}
   ]

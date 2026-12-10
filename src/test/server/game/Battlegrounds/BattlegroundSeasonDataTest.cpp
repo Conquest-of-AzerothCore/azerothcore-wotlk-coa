@@ -268,3 +268,10 @@ TEST(BattlegroundSeasonData, ASkippedSeasonRowStillMarksItsTypeAsSeasonal)
     EXPECT_TRUE(BattlegroundSeason::IsSeasonalRow(WarsongWinter));
     EXPECT_FALSE(BattlegroundSeason::IsSeasonalRow(BATTLEGROUND_WS));
 }
+
+TEST(BattlegroundSeasonData, WithoutSeasonalTypesKeepsCtfCandidatesOutOfTheSeasonSwitch)
+{
+    RegisterWinterSeasons();
+    ExpectPool(BattlegroundSeason::WithoutSeasonalTypes({{AkhenCityRuins, 13}, {WarsongWinter, 1}}),
+        {{AkhenCityRuins, 13}});
+}

@@ -1232,10 +1232,12 @@ std::vector<BattlegroundTypeId> BattlegroundMgr::RandomBattlegroundOrder(uint32 
     pool = BattlegroundSeason::AllYearPool(std::move(pool), [this, minLevel](BattlegroundTypeId typeId) -> uint32
         {
             BattlegroundTemplate const* bg = GetBattlegroundTemplateByTypeId(typeId);
-            return bg ? BattlegroundSeason::AllYearWeight(bg->MinLevel, bg->Weight, minLevel, CanHostSeasonal(typeId)) : 0;
+            return bg
+                ? BattlegroundSeason::AllYearWeight(bg->MinLevel, bg->Weight, minLevel, CanHostSeasonal(typeId))
+                : 0;
         });
 
-    for (Ctf::RandomCandidate const& candidate : Ctf::RandomCandidates())
+    for (Ctf::RandomCandidate const& candidate : BattlegroundSeason::WithoutSeasonalTypes(Ctf::RandomCandidates()))
         if (BattlegroundTemplate const* bg = GetBattlegroundTemplateByTypeId(candidate.TypeId))
             if (bg->MinLevel <= minLevel)
                 pool.push_back(candidate);

@@ -212,6 +212,13 @@ uint32 BattlegroundSeason::AllYearWeight(uint8 templateMinLevel, uint8 templateW
     return canHost && templateMinLevel <= bracketMinLevel ? templateWeight : 0;
 }
 
+std::vector<Ctf::RandomCandidate> BattlegroundSeason::WithoutSeasonalTypes(std::vector<Ctf::RandomCandidate> candidates)
+{
+    std::erase_if(candidates,
+        [](Ctf::RandomCandidate const& candidate) { return IsSeasonalRow(candidate.TypeId); });
+    return candidates;
+}
+
 void BattlegroundSeason::RegisterForTest(Season season)
 {
     SeasonalRows.insert(season.TypeId);
