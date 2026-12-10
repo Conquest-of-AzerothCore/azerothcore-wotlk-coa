@@ -121,7 +121,8 @@ class aura_ascension_sun_cleric_event : public AuraScript
             return false;
         switch (id)
         {
-            case 803489: case 803491: case 803719: case 807435: return direct && (damage || healing);
+            case 803489: case 803491: case 803719: case 807435:
+                return direct && (damage || healing) && !ValkyrSwing(info);
             case 807749: return !ValkyrSwing(info) && ((automatic && damage) || (direct && melee && damage));
             case 300369: case 804629: return damage && info && info->Id == 807058 && Chance(player, id);
             case 301239: case 560861: case 806024: return damage && info && info->Id == 807058;
