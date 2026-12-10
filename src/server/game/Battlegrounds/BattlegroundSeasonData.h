@@ -44,6 +44,8 @@ namespace BattlegroundSeason
         std::function<BattlegroundTypeId(BattlegroundTypeId)> const& replacement);
     AC_GAME_API std::vector<Ctf::RandomCandidate> AllYearPool(std::vector<Ctf::RandomCandidate> pool,
         std::function<uint32(BattlegroundTypeId)> const& weight);
+    AC_GAME_API uint32 AllYearWeight(uint8 templateMinLevel, uint8 templateWeight, uint32 bracketMinLevel,
+        bool canHost);
     AC_GAME_API void RegisterForTest(Season season);
     AC_GAME_API void ResetForTest();
 }

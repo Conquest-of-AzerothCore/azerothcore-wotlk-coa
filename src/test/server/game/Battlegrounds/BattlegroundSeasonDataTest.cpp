@@ -192,6 +192,21 @@ TEST(BattlegroundSeasonData, AllYearPoolSkipsATypeItCannotHost)
     ExpectPool(BattlegroundSeason::AllYearPool({{BATTLEGROUND_AB, 8}}, &NoWeight), {{BATTLEGROUND_AB, 8}});
 }
 
+TEST(BattlegroundSeasonData, AllYearWeightIsTheTemplateWeightWhenTheTypeCanRun)
+{
+    EXPECT_EQ(BattlegroundSeason::AllYearWeight(20, 5, 20, true), 5u);
+}
+
+TEST(BattlegroundSeasonData, AllYearWeightIsZeroBelowTheTemplateMinimumLevel)
+{
+    EXPECT_EQ(BattlegroundSeason::AllYearWeight(20, 5, 10, true), 0u);
+}
+
+TEST(BattlegroundSeasonData, AllYearWeightIsZeroWhenTheTypeCannotBeHosted)
+{
+    EXPECT_EQ(BattlegroundSeason::AllYearWeight(10, 5, 30, false), 0u);
+}
+
 TEST(BattlegroundSeasonData, SetInRandomSwitchesOnlySeasonRows)
 {
     RegisterWinterSeasons();

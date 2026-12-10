@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "random-battleground-winter-all-year",
-  "contract": ["Outside Winter Veil (game_event 2 stopped), a GM's `.bgseason random on all` is accepted and Random Battleground (type 32) still forms a game for a level 15 Alliance and Horde player. At level 15 Arathi Basin, Arathi Basin (Winter) and Eye of the Storm (minimum level 20) are out of range and Akhen City Ruins is disabled for the case, so the game is on Warsong Gulch (489) or Warsong Gulch (Winter) (1682), and it leaves preparation. Which of the two is picked is random by weight; the pool rule is pinned by the BattlegroundSeasonData unit tests."],
+  "contract": ["Outside Winter Veil (game_event 2 stopped), a GM's `.bgseason random on all` is accepted and Random Battleground (type 32) still forms a game for a level 15 Alliance and Horde player, and the game leaves preparation. At level 15 the pool holds Warsong Gulch (489) and Warsong Gulch (Winter) (1682) only (Arathi Basin, Arathi Basin (Winter) and Eye of the Storm start at 20; Akhen City Ruins is disabled for the case), but the map assert only checks the battleground map range 489-1682. Which map is picked is random by weight; the pool rule, including the minimum level and hostability checks, is pinned by the BattlegroundSeasonData unit tests."],
   "timeout_ms": 300000,
   "location": {"map": 0, "x": -8914, "y": -133, "z": 80.6},
   "players": [{"id": "alliance", "race": 1, "class": 1, "level": 15}, {"id": "horde", "race": 2, "class": 1, "level": 15}],
@@ -17,7 +17,7 @@
     {"action": "client_packet", "label": "The Alliance player enters", "actor": "alliance", "opcode": 725, "consumed": false, "fields": [{"u8": 0}, {"u8": 0}, {"invited_battleground_type": "alliance"}, {"u8": 144}, {"u8": 31}, {"u8": 1}]},
     {"action": "client_packet", "label": "The Horde player enters", "actor": "horde", "opcode": 725, "consumed": false, "fields": [{"u8": 0}, {"u8": 0}, {"invited_battleground_type": "horde"}, {"u8": 144}, {"u8": 31}, {"u8": 1}]},
     {"action": "assert", "label": "The Alliance player is in a battleground", "actor": "alliance", "metric": "battleground_status", "min": 2, "within_ms": 30000},
-    {"action": "assert", "label": "The picked map is Warsong Gulch or Warsong Gulch (Winter)", "actor": "alliance", "metric": "map_id", "min": 489, "max": 1682, "within_ms": 30000},
+    {"action": "assert", "label": "The picked map is in the battleground map range 489-1682", "actor": "alliance", "metric": "map_id", "min": 489, "max": 1682, "within_ms": 30000},
     {"action": "assert", "label": "The game leaves preparation", "actor": "alliance", "metric": "battleground_status", "equals": 3, "within_ms": 180000}
   ]
 }

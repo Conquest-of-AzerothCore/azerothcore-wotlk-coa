@@ -206,6 +206,12 @@ std::vector<Ctf::RandomCandidate> BattlegroundSeason::AllYearPool(std::vector<Ct
     return pool;
 }
 
+uint32 BattlegroundSeason::AllYearWeight(uint8 templateMinLevel, uint8 templateWeight, uint32 bracketMinLevel,
+    bool canHost)
+{
+    return canHost && templateMinLevel <= bracketMinLevel ? templateWeight : 0;
+}
+
 void BattlegroundSeason::RegisterForTest(Season season)
 {
     SeasonalRows.insert(season.TypeId);
