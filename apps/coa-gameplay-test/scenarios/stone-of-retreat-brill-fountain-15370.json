@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "name": "Stone of Retreat: Brill lands in front of the town fountain (#15370)",
+  "contract": [
+    "#15370: spell 1777085 says Returns you to Brill in Tirisfal Glades. Its spell_target_position row",
+    "(2259.25, 290.43, 34.1137, orientation 0) left players stuck in the Brill fountain. The PR author's in-game",
+    "position in front of the fountain on 2026-12-09 is (2262.8618, 290.4741, 34.153294, orientation 0.15709773).",
+    "A Horde player learns the spell from item 1780050 through the native item-use handler, casts it, and must",
+    "land within 0.5 yd of that point on map 0 (Eastern Kingdoms); the old point is 3.6 yd away."
+  ],
+  "timeout_ms": 60000,
+  "players": [
+    {"id": "horde", "race": 5, "class": 1, "level": 60}
+  ],
+  "steps": [
+    {"action": "wait", "ms": 3000},
+    {"action": "add_item", "actor": "horde", "item": 1780050},
+    {"action": "use_item", "actor": "horde", "item": 1780050, "spell": 55884},
+    {"action": "assert", "actor": "horde", "metric": "knows_spell", "spell": 1777085, "equals": 1,
+     "within_ms": 3000},
+    {"action": "wait", "ms": 2000},
+    {"action": "cast", "actor": "horde", "spell": 1777085, "target": "horde"},
+    {"action": "assert", "actor": "horde", "metric": "map_id", "equals": 0, "within_ms": 15000},
+    {"action": "assert", "label": "DISCRIMINATING: lands at the new point in front of the fountain",
+     "actor": "horde", "metric": "point_distance_2d", "x": 2262.8618, "y": 290.4741, "max": 0.5,
+     "within_ms": 15000},
+    {"action": "assert", "label": "Lands at the new height", "actor": "horde", "metric": "position_z",
+     "min": 33.9, "max": 34.7}
+  ]
+}
