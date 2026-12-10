@@ -11,6 +11,10 @@
   "steps": [
     { "action": "wait", "ms": 5000 },
     { "action": "start_challenge", "actor": "adventurer", "challenge": 211, "level": 1 },
+    { "action": "set_aura", "label": "The bystander uses War Mode, the ruleset players fight in", "actor": "bystander",
+      "spell": 9931032, "stacks": 0 },
+    { "action": "set_aura", "actor": "bystander", "spell": 1004019, "stacks": 0 },
+    { "action": "set_aura", "actor": "bystander", "spell": 1004119, "stacks": 1 },
     { "action": "pvp", "actor": "bystander", "enabled": true },
     { "action": "wait", "ms": 1500 },
     { "action": "assert", "label": "Adventure Mode starts", "actor": "adventurer", "metric": "challenge_start_code",

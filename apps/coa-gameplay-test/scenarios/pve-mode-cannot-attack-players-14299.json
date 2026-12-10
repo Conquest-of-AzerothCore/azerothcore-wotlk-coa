@@ -6,14 +6,15 @@
     "the PR author's ruling (2026-12-02): outside a duel, a PvE Mode player can neither attack nor be attacked by",
     "any player, PvP flagged or not, and trying gives no PvP flag. In Winterspring at #14299's reported position",
     "(neutral zone, no FFA, no town) a PvE Orc and a War Mode Human with PvP on cannot attack each other in",
-    "either direction, nor can the Orc and a PvE Human who toggled PvP on. The Orc's Hamstring 1715 on the Human",
-    "is refused with SPELL_FAILED_BAD_TARGETS (12), lands no aura and leaves it unflagged. Control: two War Mode",
-    "players of opposite factions can still attack each other, and once the PvE Orc's duel with a War Mode Orc",
-    "starts they can attack each other. Pets and AoE are covered by the same owner check but are untested here.",
-    "Damage that reaches Unit::DealDamage without an attack check (a swing already under way; by the PR author's",
-    "ruling of 2026-12-10 a DoT applied before protection keeps ticking) is vetoed there: 1000 direct damage run",
-    "through the registered damage hooks stays above 0 between the two War Mode players and becomes 0 between the",
-    "PvE Orc and the War Mode Human in either direction. A War Mode Human priest's Dispel Magic 527",
+    "either direction, nor can the Orc and a PvE Human who tried to switch PvP on by hand (refused, by the PR",
+    "author's ruling of 2026-12-10). The Orc's Hamstring 1715 on the Human is refused with",
+    "SPELL_FAILED_BAD_TARGETS (12), lands no aura and leaves it unflagged. Control: two War Mode players of",
+    "opposite factions can still attack each other, and once the PvE Orc's duel with a War Mode Orc starts they",
+    "can attack each other. Pets and AoE are covered by the same owner check but are untested here. Damage that",
+    "reaches Unit::DealDamage without an attack check (a swing already under way; by the PR author's ruling of",
+    "2026-12-10 a DoT applied before protection keeps ticking) is vetoed there: 1000 direct damage run through",
+    "the registered damage hooks stays above 0 between the two War Mode players and becomes 0 between the PvE Orc",
+    "and the War Mode Human in either direction. A War Mode Human priest's Dispel Magic 527",
     "(TARGET_UNIT_TARGET_ANY, so no attack check of its own) on the PvE Orc is refused with",
     "SPELL_FAILED_BAD_TARGETS (12) and the Orc keeps Power Word: Fortitude 1243."
   ],
@@ -166,8 +167,10 @@
     },
     {
       "action": "pvp",
+      "label": "The PvE Human tries to switch PvP on by hand",
       "actor": "pve_ally",
-      "enabled": true
+      "enabled": true,
+      "expect_flag": false
     },
     {
       "action": "pvp",
@@ -189,11 +192,10 @@
     },
     {
       "action": "assert",
-      "label": "SETUP: the PvE Human with PvP toggled on is PvP flagged",
+      "label": "SETUP: PvE Mode refuses the PvE Human's manual PvP (ruling 2026-12-10)",
       "actor": "pve_ally",
       "metric": "pvp_flagged",
-      "equals": 1,
-      "within_ms": 2000
+      "equals": 0
     },
     {
       "action": "assert",
