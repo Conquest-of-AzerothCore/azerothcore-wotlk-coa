@@ -5,7 +5,7 @@
     "all": {
       "arguments": [],
       "files": {
-        "manifest.json": "68e1ee363a1574b680c63e451c80131476f4fe6f131c9f66c41e0a4db9b44039",
+        "manifest.json": "4fdaa35877c923107144990ccc4246ead99dcdb4cbb6813df07f5cb8c287a5a8",
         "scenarios/conformance-ranger-behaviour-300460-metric-delta-periodic-crit.json": "297f0e9d1e9475b171b2a723b7d72e4037f4e5d3a96ce1e3fe8b953ff790ba21",
         "scenarios/conformance-ranger-behaviour-300700-metric-delta-auto-shot-capped.json": "dbd6d5dfdde4682e056c9c825c983daa3aa585274554370d17c9313e1078ec06",
         "scenarios/conformance-ranger-behaviour-300700-metric-delta-auto-shot-extended.json": "8e6501270de379eedc77d9a2d0c1d789ad8529dc62353b4d27a308f29dc1d472",
@@ -426,7 +426,7 @@
         "scenarios/conformance-ranger-behaviour-562301-metric-delta-befriend-held.json": "e3b17ceb7d269fe96213df9323e59d701b5f415cf39fcc86cc6436835b7b9e4e",
         "scenarios/conformance-ranger-behaviour-562301-metric-delta-first-held.json": "ad65d59817102dc553077211c9f036103ea130564a8e2ae55e16d701c94c196a",
         "scenarios/conformance-ranger-behaviour-562301-metric-delta-second-control.json": "6715340d41a93b531f30ca8859c49af9a0876350bb8cd8e5f72df554572169ed",
-        "scenarios/conformance-ranger-behaviour-562301-metric-delta-second-refused.json": "1ef19eb5bdfd9c911ce94ee988b2ebb7b2762f1643d33dd0ddffc1511e9032ba",
+        "scenarios/conformance-ranger-behaviour-562301-metric-delta-second-refused.json": "01ca53a5f99c3bb525df08cd414128f670a23a96ce21ce826e711116ecaf0f40",
         "scenarios/conformance-ranger-behaviour-570014-crit-rate-skirmish-crit.json": "0f92ac9904ba6494bc5a144cf853f8bb21d8b537618cb5091c5a11eab60ae771",
         "scenarios/conformance-ranger-behaviour-570014-hit-ratio-rap.json": "aaa59354e4888658893bb0f74b4a968453d39290038bcb3fdf05e62a9861f3f9",
         "scenarios/conformance-ranger-behaviour-570015-cast-applies-aura-duration.json": "d06e149800b30420be13d8ac881bfca4d2e96365d45c03e3aba890ad486cfb0b",

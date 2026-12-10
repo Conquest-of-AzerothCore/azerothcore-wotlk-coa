@@ -19139,6 +19139,13 @@
       "setup_target": "dummy",
       "setup_wait_ms": 1600,
       "trigger_reset_after_setup": true,
+      "after_setup_stacks": [
+        {
+          "spell": 562301,
+          "actor": "dummy",
+          "stacks": 1
+        }
+      ],
       "name": "Befriend Beast (a second beast is not befriended while the first is held)",
       "kind": "metric_delta",
       "variant": "second_refused",
@@ -19146,7 +19153,7 @@
       "before_expected": 0,
       "expected": 0,
       "measure_actor": "area1",
-      "observe_source": "Befriend Beast 562301 Effect[0] aura 2 SPELL_AURA_MOD_POSSESS, TargetCreatureType Beast. Two Timber Wolf 69 creatures (creature_template type 1 = Beast, level 60 fixtures) stand 10 yd (the dummy, beast A) and 12 yd (area1, beast B) from the caster. Befriend is cast at A (setup, 1600 ms), the possess aura on A is read to be present, then Befriend is cast at B and the possess aura on B is read: 0 (at most one beast held). The caster possessing A cannot send a cast of its own (SpellHandler.cpp refuses it with SPELL_FAILED_DONT_REPORT (27), exempted via void_on_cast_failure.except). Control: second_control reads 1 on B when nothing is held."
+      "observe_source": "Befriend Beast 562301 Effect[0] aura 2 SPELL_AURA_MOD_POSSESS, TargetCreatureType Beast. Two Timber Wolf 69 creatures (creature_template type 1 = Beast, level 60 fixtures) stand 10 yd (the dummy, beast A) and 12 yd (area1, beast B) from the caster. Befriend is cast at A (setup, 1600 ms), the possess aura on A is read at 1 stack (after_setup_stacks), then Befriend is cast at B and the possess aura on B is read: 0 (at most one beast held). The caster possessing A cannot send a cast of its own (SpellHandler.cpp refuses it with SPELL_FAILED_DONT_REPORT (27), exempted via void_on_cast_failure.except). Control: second_control reads 1 on B when nothing is held."
     },
     {
       "spell": 562301,
