@@ -5615,10 +5615,11 @@ private:
             }
             return 100.0 * hits / rolls;
         }
-        if (metric == "gameobject_loot_item_rate")
+        if (metric == "gameobject_loot_item_rate" || metric == "gameobject_loot_visible_item_rate")
         {
             uint32 const lootId = step.get<uint32>("entry");
             uint32 const wanted = step.get<uint32>("item");
+            bool const visibleOnly = metric == "gameobject_loot_visible_item_rate";
             Require(LootTemplates_Gameobject.HaveLootFor(lootId), "Unknown gameobject loot template");
             uint32 constexpr rolls = 10000;
             uint32 hits = 0;
@@ -5626,9 +5627,11 @@ private:
             {
                 Loot loot;
                 loot.FillLoot(lootId, LootTemplates_Gameobject, player, true, true);
-                hits += std::any_of(loot.items.begin(), loot.items.end(), [wanted](LootItem const& item)
+                hits += std::any_of(loot.items.begin(), loot.items.end(),
+                    [wanted, visibleOnly, player](LootItem const& item)
                 {
-                    return item.itemid == wanted;
+                    return item.itemid == wanted &&
+                        (!visibleOnly || item.AllowedForPlayer(player, ObjectGuid::Empty));
                 });
             }
             return 100.0 * hits / rolls;
@@ -8814,6 +8817,26 @@ private:
         return false;
     }
 
+    static void AddFixtureItem(std::string const& action, Player* player, Tree const& step)
+    {
+        uint32 const entry = step.get<uint32>("item");
+        uint32 const count = step.get<uint32>("count", 1);
+        if (action == "add_item")
+        {
+            Require(player->AddItem(entry, count), "Item grant failed");
+            return;
+        }
+        Item* item = Item::CreateItem(entry, count, player);
+        Require(item != nullptr, "Bank item creation failed");
+        ItemPosCountVec dest;
+        if (player->CanBankItem(NULL_BAG, NULL_SLOT, dest, item, false) != EQUIP_ERR_OK)
+        {
+            delete item;
+            Require(false, "The bank has no room for the item");
+        }
+        player->BankItem(dest, item, true);
+    }
+
     void RunPersonalBankStep(std::string const& action, Player* player, Tree const& step, Tree& record)
     {
         if (action == "personal_bank_store_money")
@@ -10402,8 +10425,8 @@ private:
             player->SendLoot(objects.front()->GetGUID(), LOOT_SKINNING);
             Require(player->GetLootGUID() == objects.front()->GetGUID(), "The chest did not open its loot");
         }
-        else if (action == "add_item")
-            Require(player->AddItem(step.get<uint32>("item"), step.get<uint32>("count", 1)), "Item grant failed");
+        else if (action == "add_item" || action == "add_bank_item")
+            AddFixtureItem(action, player, step);
         else if (action == "set_item_random_property")
         {
             Item* item = player->GetItemByEntry(step.get<uint32>("item"));
