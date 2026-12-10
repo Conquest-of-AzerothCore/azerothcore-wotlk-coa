@@ -5,7 +5,7 @@ from pathlib import Path
 from behaviours import (BEHAVIOUR_METRIC_DELTA, ENEMY_PLAYER_SETTLE_MS, TAKEN_HIT_PVP_LOCATION, behaviour_entry,
                         prose_rule, required_aura_steps, waited_ms)
 from hits import base_mana_steps, timed
-from profile import CASTER, DBC_DIR, base_steps, measurement, player_fixture
+from profile import CASTER, DBC_DIR, base_steps, measurement, player_fixture, pvp_steps
 from tooltip import Records
 from values import Expectation, dataset, facts_of
 
@@ -142,8 +142,7 @@ def summon_edge_scenario(class_file: dict, spec: SummonEdgeSpec) -> tuple[dict, 
     if spec.role == 'ally':
         steps += [{'action': 'group', 'actor': CASTER, 'target': unit_id(spec, side)} for side in sides]
     elif spec.role == 'enemy':
-        steps += [{'action': 'pvp', 'actor': actor, 'enabled': True}
-                  for actor in (CASTER, *(unit_id(spec, side) for side in sides))]
+        steps += [step for actor in (CASTER, *(unit_id(spec, side) for side in sides)) for step in pvp_steps(actor)]
         steps.append({'action': 'wait', 'label': 'pvp settle', 'ms': ENEMY_PLAYER_SETTLE_MS})
     steps += [{'action': 'learn', 'actor': CASTER, 'spell': spell}
               for spell in dict.fromkeys((*spec.learn, spec.summon_spell))]
