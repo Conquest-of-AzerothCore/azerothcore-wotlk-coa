@@ -89,6 +89,8 @@ void ApplyContracts(SpellInfo* info)
         info->SchoolMask = SPELL_SCHOOL_MASK_NORMAL;
     if (id == 680556)
         info->Effects[0].MiscValue = 250043;
+    if (id == 680556 || id == 681476)
+        info->Attributes |= SPELL_ATTR0_NO_AURA_CANCEL;
     if (id == 806769)
         info->Effects[2].MiscValue = 250044;
     if (Any(info, {805116, 804152}))
