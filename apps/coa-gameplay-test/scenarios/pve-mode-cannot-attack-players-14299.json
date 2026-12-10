@@ -15,9 +15,11 @@
     "damage run through the registered damage hooks stays above 0 between the two War Mode players and becomes 0",
     "between the PvE Orc and the War Mode Human in either direction. By the PR author's ruling (2026-12-10) a DoT",
     "applied before protection keeps working, so 1000 periodic damage between the PvE Orc and the War Mode Human",
-    "stays above 0 in either direction. A War Mode Human priest's Dispel Magic 527 (TARGET_UNIT_TARGET_ANY, so no",
-    "attack check of its own) on the PvE Orc is refused with SPELL_FAILED_BAD_TARGETS (12) and the Orc keeps",
-    "Power Word: Fortitude 1243."
+    "stays above 0 in either direction. PvE Mode protects only as the player's ruleset: real ruleset selection",
+    "never leaves PvE Mode next to High-Risk, but an Orc given High-Risk 1004019 while still carrying PvE Mode is",
+    "treated as High-Risk, and the War Mode Human can attack it. A War Mode Human priest's Dispel Magic 527",
+    "(TARGET_UNIT_TARGET_ANY, so no attack check of its own) on the PvE Orc is refused with",
+    "SPELL_FAILED_BAD_TARGETS (12) and the Orc keeps Power Word: Fortitude 1243."
   ],
   "timeout_ms": 120000,
   "location": {
@@ -400,6 +402,29 @@
       "metric": "aura",
       "spell": 1243,
       "equals": 1
+    },
+    {
+      "action": "set_aura",
+      "label": "The PvE Orc is given High-Risk while PvE Mode stays on, as some fixtures leave it",
+      "actor": "pve",
+      "spell": 1004019,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: High-Risk outranks PvE Mode, so the War Mode Human can attack the Orc",
+      "actor": "war",
+      "metric": "can_attack",
+      "target": "pve",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "set_aura",
+      "label": "High-Risk is removed again",
+      "actor": "pve",
+      "spell": 1004019,
+      "stacks": 0
     },
     {
       "action": "cast",

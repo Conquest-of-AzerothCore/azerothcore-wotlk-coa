@@ -43,8 +43,8 @@ constexpr char const* PveAssistRefusedMessage =
 
 bool IsPveProtected(Player const* player)
 {
-    return player->HasAura(SPELL_PVE) && !player->pvpInfo.IsInFFAPvPArea && !InEnemyTerritory(player)
-        && !AscensionRulesets::InTeamBattle(player);
+    return player->HasAura(SPELL_PVE) && !player->HasAura(SPELL_HIGH_RISK) && !player->pvpInfo.IsInFFAPvPArea
+        && !InEnemyTerritory(player) && !AscensionRulesets::InTeamBattle(player);
 }
 
 Player const* OwnerPlayer(Unit const* unit)
