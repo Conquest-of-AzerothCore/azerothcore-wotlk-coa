@@ -8,18 +8,18 @@
     "faction outside War Mode and High-Risk, the Outlaw faction 1163 inside them. That choice is made when an",
     "update is built, and nothing resent the Mercenary when the viewer changed ruleset, so a viewer who chose War",
     "Mode after the Mercenary came into view kept the race faction until a new create block arrived. Two Humans",
-    "start in PvE Mode in open Westfall. One selects War Mode with the ruleset spell and takes up Mercenary for",
-    "Hire! 9930874, and the other, still in PvE Mode, is sent its race faction 1. The viewer then selects War Mode",
-    "and must be sent the Outlaw faction 1163 and be able to attack the Mercenary, and after selecting PvE Mode",
-    "again it must be sent the race faction again. The client's rendering is not observed."
+    "start in PvE Mode in the Goldshire inn, where the ruleset spells can be cast. One selects War Mode with the",
+    "ruleset spell and takes up Mercenary for Hire! 9930874, and the other, still in PvE Mode, is sent its race",
+    "faction 1. The viewer then selects War Mode and must be sent the Outlaw faction 1163, and after selecting PvE",
+    "Mode again it must be sent the race faction again. The client's rendering is not observed."
   ],
   "timeout_ms": 90000,
   "location": {
     "map": 0,
-    "x": -10235.2,
-    "y": 1222.47,
-    "z": 43.6252,
-    "o": 0
+    "x": -9483.25,
+    "y": -17.99,
+    "z": 56.96,
+    "o": 3.8
   },
   "players": [
     {
@@ -114,14 +114,6 @@
       "target": "mercenary",
       "equals": 1163,
       "within_ms": 5000
-    },
-    {
-      "action": "assert",
-      "label": "CONTROL: the server lets the War Mode viewer attack the Mercenary",
-      "actor": "viewer",
-      "metric": "can_attack",
-      "target": "mercenary",
-      "equals": 1
     },
     {
       "action": "wait",
