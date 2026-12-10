@@ -10,8 +10,8 @@
     "position, an open neutral zone with no FFA area and no town, like the reported part of Tanaris, and a",
     "Warlock's Imp 416 as the minion. A PvE Mode Undead Warlock summons its Imp; a flagged War Mode Human Warrior's",
     "Hamstring 1715 on the Imp is refused as an invalid target (12) and leaves no aura, the Warrior cannot attack",
-    "the Warlock, the Imp's attack on the Warrior deals no damage, and the Warlock stays unflagged. Once the",
-    "Warlock switches to War Mode and turns PvP on, the same Hamstring on the Imp is accepted."
+    "the Warlock, the Imp cannot attack the Warrior, and the Warlock stays unflagged. Once the Warlock switches to",
+    "War Mode and turns PvP on, the same Hamstring on the Imp is accepted and the Imp can attack the Warrior."
   ],
   "timeout_ms": 90000,
   "location": {
@@ -154,30 +154,13 @@
       "equals": 0
     },
     {
-      "action": "set_health",
-      "label": "SETUP: the Warrior at a known health",
-      "actor": "war",
-      "maximum": 100000,
-      "value": 100000
-    },
-    {
-      "action": "attack",
-      "label": "The Imp is sent at the Warrior",
-      "actor": "pve",
-      "target": "war",
-      "pet": true
-    },
-    {
-      "action": "wait",
-      "label": "Give the Imp time to fight",
-      "ms": 5000
-    },
-    {
       "action": "assert",
-      "label": "The Imp deals the Warrior no damage",
-      "actor": "war",
-      "metric": "health",
-      "equals": 100000
+      "label": "The Imp cannot attack the War Mode Warrior",
+      "actor": "pve",
+      "metric": "can_attack",
+      "pet": true,
+      "target": "war",
+      "equals": 0
     },
     {
       "action": "assert",
@@ -235,6 +218,15 @@
       "spell": 1715,
       "equals": 0,
       "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: and the Imp can attack the Warrior",
+      "actor": "pve",
+      "metric": "can_attack",
+      "pet": true,
+      "target": "war",
+      "equals": 1
     }
   ]
 }
