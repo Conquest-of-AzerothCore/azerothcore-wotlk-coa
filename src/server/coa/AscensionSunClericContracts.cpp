@@ -194,7 +194,7 @@ void ApplyContracts(SpellInfo* info)
     }
     if (id == 707767)
         dummy(0);
-    if (id == 804032 || id == 680650)
+    if (id == 804032)
         dummy(1);
     if (id == 300353)
     {
