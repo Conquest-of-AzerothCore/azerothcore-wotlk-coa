@@ -14,18 +14,8 @@
   ],
   "timeout_ms": 120000,
   "players": [
-    {
-      "id": "mercenary",
-      "race": 2,
-      "class": 1,
-      "level": 60
-    },
-    {
-      "id": "highrisk",
-      "race": 2,
-      "class": 1,
-      "level": 60
-    }
+    { "id": "mercenary", "race": 2, "class": 1, "level": 60 },
+    { "id": "highrisk", "race": 2, "class": 1, "level": 60 }
   ],
   "location": {
     "map": 1,
@@ -35,11 +25,7 @@
     "o": 3.0
   },
   "steps": [
-    {
-      "action": "wait",
-      "label": "Let login scripts settle",
-      "ms": 3000
-    },
+    { "action": "wait", "label": "Let login scripts settle", "ms": 3000 },
     {
       "action": "assert",
       "label": "SETUP: the Orgrimmar gate lets both characters rest",
@@ -48,11 +34,7 @@
       "equals": 1,
       "within_ms": 3000
     },
-    {
-      "action": "cast",
-      "actor": "highrisk",
-      "spell": 84421
-    },
+    { "action": "cast", "actor": "highrisk", "spell": 84421 },
     {
       "action": "assert",
       "label": "SETUP: one character is in High-Risk",
@@ -62,11 +44,7 @@
       "equals": 1,
       "within_ms": 3000
     },
-    {
-      "action": "cast",
-      "actor": "mercenary",
-      "spell": 84421
-    },
+    { "action": "cast", "actor": "mercenary", "spell": 84421 },
     {
       "action": "assert",
       "label": "SETUP: the other is in High-Risk too",
@@ -76,16 +54,8 @@
       "equals": 1,
       "within_ms": 3000
     },
-    {
-      "action": "wait",
-      "label": "Let the ruleset spell's global cooldown pass",
-      "ms": 2000
-    },
-    {
-      "action": "cast",
-      "actor": "mercenary",
-      "spell": 9930874
-    },
+    { "action": "wait", "label": "Let the ruleset spell's global cooldown pass", "ms": 2000 },
+    { "action": "cast", "actor": "mercenary", "spell": 9930874 },
     {
       "action": "assert",
       "label": "SETUP: and takes up Mercenary for Hire! in Orgrimmar",
@@ -95,19 +65,8 @@
       "equals": 1,
       "within_ms": 15000
     },
-    {
-      "action": "teleport",
-      "actor": "highrisk",
-      "map": 1,
-      "x": 1380.18,
-      "y": -4367.96,
-      "z": 26.0744
-    },
-    {
-      "action": "wait",
-      "label": "Let the area change and its resend land",
-      "ms": 3000
-    },
+    { "action": "teleport", "actor": "highrisk", "map": 1, "x": 1380.18, "y": -4367.96, "z": 26.0744 },
+    { "action": "wait", "label": "Let the area change and its resend land", "ms": 3000 },
     {
       "action": "assert",
       "label": "CONTROL: the watching Mercenary is sent the High-Risk Orc with free-for-all PvP",
@@ -138,14 +97,7 @@
       "metric": "free_for_all_pvp",
       "equals": 0
     },
-    {
-      "action": "teleport",
-      "actor": "mercenary",
-      "map": 1,
-      "x": 1374.79,
-      "y": -4356.54,
-      "z": 26.3583
-    },
+    { "action": "teleport", "actor": "mercenary", "map": 1, "x": 1374.79, "y": -4356.54, "z": 26.3583 },
     {
       "action": "assert",
       "label": "CONTROL: out in Durotar the Mercenary is in free-for-all PvP on the server",
