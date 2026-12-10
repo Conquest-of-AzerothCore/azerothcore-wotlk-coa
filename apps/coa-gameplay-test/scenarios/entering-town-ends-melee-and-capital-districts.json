@@ -1,0 +1,310 @@
+{
+  "schema": 1,
+  "name": "Entering Town: expiry ends melee and capital districts are one town",
+  "contract": [
+    "The PR author's Entering Town 999119 rulings (2026-12-02/03) and the 2026-12-03 code review: when Entering Town",
+    "runs out the fight is over, and a player who attacks after being made safe waits for combat to end before it",
+    "starts again. In Stormwind's Trade District (area 10221) a War Mode Human gets Entering Town; a War Mode Orc",
+    "swings at it, but a Power Word: Shield 17 absorbs every hit, so no damage resets the aura and it runs out. The",
+    "Orc's melee target clears at once (the core's free-for-all cleanup skips a player who was never free-for-all)",
+    "and the Orc cannot attack the Human. The Human then attacks the Orc and is flagged again; teleporting without",
+    "leaving combat into the Dwarven District (area 10226, same Stormwind zone 1519) is not a new arrival, so",
+    "Entering Town does not start until the Human's PvP combat ends. Area IDs were read from the client maps and",
+    "AreaTable at the scenario's positions. Before that the Human is in Goldshire with about 1.5 s of Entering Town",
+    "left; arriving flagged in Stormwind restarts the full five seconds."
+  ],
+  "timeout_ms": 120000,
+  "location": {
+    "map": 0,
+    "x": -9617.06,
+    "y": -288.949,
+    "z": 57.3053,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "human",
+      "race": 1,
+      "class": 1,
+      "level": 80,
+      "melee_hit_rating": 600,
+      "expertise_rating": 600
+    },
+    {
+      "id": "orc",
+      "race": 2,
+      "class": 1,
+      "level": 80,
+      "melee_hit_rating": 600,
+      "expertise_rating": 600
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let login scripts settle",
+      "ms": 3000
+    },
+    {
+      "action": "set_aura",
+      "actor": "human",
+      "spell": 9931032,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "human",
+      "spell": 1004119,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "human",
+      "spell": 1004019,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "orc",
+      "spell": 9931032,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "orc",
+      "spell": 1004119,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "orc",
+      "spell": 1004019,
+      "stacks": 0
+    },
+    {
+      "action": "pvp",
+      "actor": "human",
+      "enabled": true
+    },
+    {
+      "action": "pvp",
+      "actor": "orc",
+      "enabled": true
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the War Mode Human is PvP flagged in Elwynn",
+      "actor": "human",
+      "metric": "pvp_flagged",
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "teleport",
+      "label": "The Human first enters Goldshire, a starter town",
+      "actor": "human",
+      "map": 0,
+      "x": -9448.55,
+      "y": 68.236,
+      "z": 56.3225,
+      "o": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Goldshire starts Entering Town",
+      "actor": "human",
+      "metric": "aura",
+      "spell": 999119,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "wait",
+      "label": "Let most of the five seconds run out",
+      "ms": 3500
+    },
+    {
+      "action": "teleport",
+      "label": "The Human enters Stormwind's Trade District",
+      "actor": "human",
+      "map": 0,
+      "x": -8835.7,
+      "y": 620.485,
+      "z": 93.2388,
+      "o": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: arriving flagged in Stormwind restarts the five seconds instead of keeping Goldshire's last second",
+      "actor": "human",
+      "metric": "aura_duration_ms",
+      "spell": 999119,
+      "min": 3500,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: arriving in its own capital starts Entering Town",
+      "actor": "human",
+      "metric": "aura",
+      "spell": 999119,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "set_aura",
+      "label": "The Human carries a Power Word: Shield that absorbs every hit",
+      "actor": "human",
+      "spell": 17,
+      "stacks": 1,
+      "amount": 10000000
+    },
+    {
+      "action": "set_combat_avoidance",
+      "actor": "human",
+      "dodge": 0,
+      "parry": 0
+    },
+    {
+      "action": "teleport",
+      "label": "A War Mode Orc follows",
+      "actor": "orc",
+      "map": 0,
+      "x": -8835.7,
+      "y": 620.485,
+      "z": 93.2388,
+      "o": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Orc is PvP flagged in an enemy capital",
+      "actor": "orc",
+      "metric": "pvp_flagged",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "attack",
+      "label": "The Orc swings at the Human",
+      "actor": "orc",
+      "target": "human"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Orc is swinging at the Human",
+      "actor": "orc",
+      "metric": "victim",
+      "target": "human",
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: fully absorbed hits deal no damage, so Entering Town runs out and unflags the Human",
+      "actor": "human",
+      "metric": "pvp_flagged",
+      "equals": 0,
+      "within_ms": 8000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the Orc's swing on the now unflagged Human stops",
+      "actor": "orc",
+      "metric": "victim",
+      "target": "human",
+      "equals": 0,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: and the Orc cannot attack it",
+      "actor": "orc",
+      "metric": "can_attack",
+      "target": "human",
+      "equals": 0
+    },
+    {
+      "action": "set_combat_avoidance",
+      "actor": "orc",
+      "dodge": 0,
+      "parry": 0
+    },
+    {
+      "action": "snapshot",
+      "actor": "human",
+      "metric": "melee_damage_count",
+      "save_as": "human_swings"
+    },
+    {
+      "action": "attack",
+      "label": "The safe Human attacks the Orc",
+      "actor": "human",
+      "target": "orc"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: attacking flags the Human again",
+      "actor": "human",
+      "metric": "pvp_flagged",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Human's hits land",
+      "actor": "human",
+      "metric": "melee_damage_count",
+      "relative_to": "human_swings",
+      "min": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: a player who attacks after being made safe waits for combat to end",
+      "actor": "human",
+      "metric": "aura",
+      "spell": 999119,
+      "equals": 0
+    },
+    {
+      "action": "teleport",
+      "label": "Mid-fight the Human crosses into the Dwarven District of the same capital",
+      "actor": "human",
+      "keep_combat": true,
+      "map": 0,
+      "x": -8448.88,
+      "y": 591.945,
+      "z": 93.7917,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "label": "Give a new arrival time to start Entering Town",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: another district of the same capital is no new arrival, so Entering Town still waits",
+      "actor": "human",
+      "metric": "aura",
+      "spell": 999119,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Human is still flagged",
+      "actor": "human",
+      "metric": "pvp_flagged",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: once its PvP combat ends Entering Town starts",
+      "actor": "human",
+      "metric": "aura",
+      "spell": 999119,
+      "equals": 1,
+      "within_ms": 10000
+    }
+  ]
+}

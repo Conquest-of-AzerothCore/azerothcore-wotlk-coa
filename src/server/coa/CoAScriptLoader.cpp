@@ -31,6 +31,7 @@ void AddSC_AscensionPresencePrivacy();
 void AddSC_AscensionHonorableCombat();
 void AddSC_AscensionPveProtection();
 void AddSC_AscensionAuraController();
+void AddSC_AscensionEnteringTown();
 void AddSC_AscensionTerritory();
 void AddSC_AscensionCrossFactionAssist();
 void AddSC_AscensionFelCommutation();
@@ -920,6 +921,7 @@ void AddCoAScripts()
     AddSC_AscensionHonorableCombat();
     AddSC_AscensionPveProtection();
     AddSC_AscensionAuraController();
+    AddSC_AscensionEnteringTown();
     AddSC_AscensionTerritory();
     AddSC_AscensionCrossFactionAssist();
     AddSC_AscensionFelCommutation();

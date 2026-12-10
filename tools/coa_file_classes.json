@@ -117,6 +117,7 @@
     "src/server/coa/AscensionDummySystemTime.cpp",
     "src/server/coa/AscensionDungeonRelease.cpp",
     "src/server/coa/AscensionDungeonRelease.h",
+    "src/server/coa/AscensionEnteringTown.cpp",
     "src/server/coa/AscensionEquippedGearLoot.cpp",
     "src/server/coa/AscensionExperimentalTeleporter.cpp",
     "src/server/coa/AscensionFeatherOfAncients.cpp",

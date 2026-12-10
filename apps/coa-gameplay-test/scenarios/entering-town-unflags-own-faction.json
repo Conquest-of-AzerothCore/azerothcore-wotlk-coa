@@ -1,0 +1,833 @@
+{
+  "schema": 1,
+  "name": "Entering Town: own capitals and towns unflag War Mode and High-Risk after 5 s",
+  "contract": [
+    "Entering Town 999119 (\"You are entering a safe zone. If you are not attacked before this duration ends, your",
+    "PvP Flag will be removed.\") and the PR author's rulings (2026-12-02; the DBC gives no duration, 5 s is the",
+    "ruling): a PvP flagged War Mode 1004119 or High-Risk 1004019 player in their own capital, or in a town that",
+    "coa_entering_town gives to their faction (towns of both factions count for both), gets Entering Town for 5",
+    "s, refreshed by any player damage. When it runs out the player sees \"PvP combat toggled off\", loses the PvP",
+    "flag, and the town counts as a no-PvP area for them (no free-for-all) until they leave; Criminal: Blood On",
+    "Your Hands 9930873 (and Crow's Spite 1005000, untested here) keeps it off until it ends; leaving re-flags",
+    "both rulesets at once. Five Orcs enter Orgrimmar: War Mode and High-Risk get the aura, the Criminal and an",
+    "unflagged PvE Orc do not. The War Mode Orc is unflagged 5 s later and a War Mode Human there can no longer",
+    "attack it, while the Human's hits keep the High-Risk Orc's aura and flag until 5 s after the Human leaves.",
+    "Once the Human has left for Elwynn Forest, another map, the ticks of its Rend 772 on a fifth War Mode Orc no",
+    "longer reset that Orc's aura: by the PR author's ruling (2026-12-10; the PR author's review on 2026-12-10 of",
+    "original Ascension footage: https://youtu.be/ayE2RPitzJs?si=CzqfbLDfHuhJfgho&t=8) the Orc loses the flag",
+    "while the Rend is still on it. Removing Criminal starts the aura and unflags. Stepping into Durotar re-flags",
+    "War Mode, and the Crossroads (area 380, Horde) gives the High-Risk Orc the aura and unflags it again. In",
+    "Gadgetzan (area 976, both factions) a Mercenary Orc and the War Mode Human both get the aura; when it runs",
+    "out the Mercenary is neither free-for-all nor flagged and the Human cannot attack it, and in open Tanaris",
+    "the Mercenary is both again. Sanctuaries are left alone by ruling: in Ratchet (area 392, sanctuary) the",
+    "Mercenary gets no Entering Town and keeps its flag. The starter towns count too: Razor Hill (area 362)",
+    "unflags the High-Risk Orc and Goldshire (area 87) the War Mode Human through Entering Town, and switching",
+    "PvP on by hand in Goldshire starts it again."
+  ],
+  "timeout_ms": 240000,
+  "location": {
+    "map": 1,
+    "x": 1007.78,
+    "y": -4446.22,
+    "z": 11.2022,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "war",
+      "race": 2,
+      "class": 1,
+      "level": 80
+    },
+    {
+      "id": "risk",
+      "race": 2,
+      "class": 1,
+      "level": 80
+    },
+    {
+      "id": "criminal",
+      "race": 2,
+      "class": 1,
+      "level": 80
+    },
+    {
+      "id": "pve",
+      "race": 2,
+      "class": 1,
+      "level": 80
+    },
+    {
+      "id": "dotted",
+      "race": 2,
+      "class": 1,
+      "level": 80
+    },
+    {
+      "id": "merc",
+      "race": 2,
+      "class": 1,
+      "level": 80
+    },
+    {
+      "id": "foe",
+      "race": 1,
+      "class": 1,
+      "level": 80,
+      "melee_hit_rating": 600,
+      "expertise_rating": 600
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let login scripts settle",
+      "ms": 3000
+    },
+    {
+      "action": "set_aura",
+      "actor": "war",
+      "spell": 9931032,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "war",
+      "spell": 1004119,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "war",
+      "spell": 1004019,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "risk",
+      "spell": 9931032,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "risk",
+      "spell": 1004119,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "risk",
+      "spell": 1004019,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "criminal",
+      "spell": 9931032,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "criminal",
+      "spell": 1004119,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "criminal",
+      "spell": 1004019,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "pve",
+      "spell": 9931032,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "pve",
+      "spell": 1004119,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "pve",
+      "spell": 1004019,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "foe",
+      "spell": 9931032,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "foe",
+      "spell": 1004119,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "foe",
+      "spell": 1004019,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "dotted",
+      "spell": 9931032,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "dotted",
+      "spell": 1004119,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "dotted",
+      "spell": 1004019,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "merc",
+      "spell": 9931032,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "merc",
+      "spell": 1004119,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "merc",
+      "spell": 1004019,
+      "stacks": 1
+    },
+    {
+      "action": "pvp",
+      "actor": "war",
+      "enabled": true
+    },
+    {
+      "action": "pvp",
+      "actor": "risk",
+      "enabled": true
+    },
+    {
+      "action": "pvp",
+      "actor": "criminal",
+      "enabled": true
+    },
+    {
+      "action": "pvp",
+      "actor": "foe",
+      "enabled": true
+    },
+    {
+      "action": "pvp",
+      "actor": "dotted",
+      "enabled": true
+    },
+    {
+      "action": "pvp",
+      "actor": "merc",
+      "enabled": true
+    },
+    {
+      "action": "set_aura",
+      "actor": "criminal",
+      "spell": 9930873,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "merc",
+      "spell": 9930874,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the War Mode Orc is PvP flagged in Durotar",
+      "actor": "war",
+      "metric": "pvp_flagged",
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "teleport",
+      "actor": "war",
+      "map": 1,
+      "x": 1629.85,
+      "y": -4373.64,
+      "z": 31.5573,
+      "o": 0,
+      "label": "Five Orcs enter Orgrimmar"
+    },
+    {
+      "action": "teleport",
+      "actor": "risk",
+      "map": 1,
+      "x": 1629.85,
+      "y": -4373.64,
+      "z": 31.5573,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "actor": "criminal",
+      "map": 1,
+      "x": 1629.85,
+      "y": -4373.64,
+      "z": 31.5573,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "actor": "pve",
+      "map": 1,
+      "x": 1629.85,
+      "y": -4373.64,
+      "z": 31.5573,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "actor": "dotted",
+      "map": 1,
+      "x": 1629.85,
+      "y": -4373.64,
+      "z": 31.5573,
+      "o": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the War Mode Orc gets Entering Town",
+      "actor": "war",
+      "metric": "aura",
+      "equals": 1,
+      "spell": 999119,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: so does the High-Risk Orc",
+      "actor": "risk",
+      "metric": "aura",
+      "equals": 1,
+      "spell": 999119,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the Criminal Orc does not",
+      "actor": "criminal",
+      "metric": "aura",
+      "equals": 0,
+      "spell": 999119
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: an unflagged PvE Orc does not need it",
+      "actor": "pve",
+      "metric": "aura",
+      "equals": 0,
+      "spell": 999119
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: while it runs the War Mode Orc is still flagged",
+      "actor": "war",
+      "metric": "pvp_flagged",
+      "equals": 1
+    },
+    {
+      "action": "teleport",
+      "actor": "foe",
+      "map": 1,
+      "x": 1629.85,
+      "y": -4373.64,
+      "z": 31.5573,
+      "o": 0,
+      "label": "A War Mode Human follows into Orgrimmar"
+    },
+    {
+      "action": "set_combat_avoidance",
+      "actor": "risk",
+      "dodge": 0,
+      "parry": 0
+    },
+    {
+      "action": "set_combat_avoidance",
+      "actor": "dotted",
+      "dodge": 0,
+      "parry": 0
+    },
+    {
+      "action": "learn",
+      "actor": "foe",
+      "spell": 772
+    },
+    {
+      "action": "set_power",
+      "actor": "foe",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "label": "The Human puts Rend, a 15 s bleed ticking every 3 s, on a fifth War Mode Orc",
+      "actor": "foe",
+      "spell": 772,
+      "target": "dotted"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Rend is ticking on the Orc",
+      "actor": "dotted",
+      "metric": "aura",
+      "equals": 1,
+      "spell": 772,
+      "within_ms": 2000
+    },
+    {
+      "action": "snapshot",
+      "actor": "foe",
+      "metric": "melee_damage_count",
+      "save_as": "foe_swings"
+    },
+    {
+      "action": "attack",
+      "label": "The Human keeps hitting the High-Risk Orc",
+      "actor": "foe",
+      "target": "risk"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Human's hits land",
+      "actor": "foe",
+      "metric": "melee_damage_count",
+      "relative_to": "foe_swings",
+      "min": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: five seconds after arriving the War Mode Orc is unflagged",
+      "actor": "war",
+      "metric": "pvp_flagged",
+      "equals": 0,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: and Entering Town has run out",
+      "actor": "war",
+      "metric": "aura",
+      "equals": 0,
+      "spell": 999119
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the Human can no longer attack the War Mode Orc",
+      "actor": "foe",
+      "metric": "can_attack",
+      "equals": 0,
+      "target": "war"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: player damage keeps the High-Risk Orc's Entering Town running",
+      "actor": "risk",
+      "metric": "aura",
+      "equals": 1,
+      "spell": 999119
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: so the High-Risk Orc stays flagged under attack",
+      "actor": "risk",
+      "metric": "pvp_flagged",
+      "equals": 1
+    },
+    {
+      "action": "teleport",
+      "actor": "foe",
+      "map": 0,
+      "x": -9617.06,
+      "y": -288.949,
+      "z": 57.3053,
+      "o": 0,
+      "label": "The Human leaves Orgrimmar and the fight for Elwynn Forest, another map"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: five seconds after the last hit the High-Risk Orc is unflagged",
+      "actor": "risk",
+      "metric": "pvp_flagged",
+      "equals": 0,
+      "within_ms": 8000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: with Rend's caster on another map its ticks no longer reset the aura: unflagged",
+      "actor": "dotted",
+      "metric": "pvp_flagged",
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: while the Rend is still on it (ruling 2026-12-10)",
+      "actor": "dotted",
+      "metric": "aura",
+      "equals": 1,
+      "spell": 772
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the Criminal Orc is still flagged",
+      "actor": "criminal",
+      "metric": "pvp_flagged",
+      "equals": 1
+    },
+    {
+      "action": "set_aura",
+      "label": "Criminal ends",
+      "actor": "criminal",
+      "spell": 9930873,
+      "stacks": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Entering Town starts once Criminal is gone",
+      "actor": "criminal",
+      "metric": "aura",
+      "equals": 1,
+      "spell": 999119,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: and the Orc is unflagged when it runs out",
+      "actor": "criminal",
+      "metric": "pvp_flagged",
+      "equals": 0,
+      "within_ms": 7000
+    },
+    {
+      "action": "teleport",
+      "actor": "war",
+      "map": 1,
+      "x": 1007.78,
+      "y": -4446.22,
+      "z": 11.2022,
+      "o": 0,
+      "label": "The War Mode Orc steps out into Durotar"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: leaving the town flags War Mode again at once",
+      "actor": "war",
+      "metric": "pvp_flagged",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "teleport",
+      "actor": "risk",
+      "map": 1,
+      "x": 1007.78,
+      "y": -4446.22,
+      "z": 11.2022,
+      "o": 0,
+      "label": "The High-Risk Orc steps out into Durotar too"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: leaving the town flags High-Risk again at once",
+      "actor": "risk",
+      "metric": "pvp_flagged",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "teleport",
+      "actor": "risk",
+      "map": 1,
+      "x": -452.84,
+      "y": -2650.76,
+      "z": 95.5209,
+      "o": 0,
+      "label": "The High-Risk Orc goes to the Crossroads, a Horde town"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: a town of its own faction starts Entering Town",
+      "actor": "risk",
+      "metric": "aura",
+      "equals": 1,
+      "spell": 999119,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: which unflags it there too",
+      "actor": "risk",
+      "metric": "pvp_flagged",
+      "equals": 0,
+      "within_ms": 7000
+    },
+    {
+      "action": "teleport",
+      "actor": "merc",
+      "map": 1,
+      "x": -7177.15,
+      "y": -3785.34,
+      "z": 8.36981,
+      "o": 0,
+      "label": "A Mercenary Orc and the War Mode Human enter neutral Gadgetzan"
+    },
+    {
+      "action": "teleport",
+      "actor": "foe",
+      "map": 1,
+      "x": -7177.15,
+      "y": -3785.34,
+      "z": 8.36981,
+      "o": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Mercenary arrives free-for-all",
+      "actor": "merc",
+      "metric": "free_for_all_pvp",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: a neutral town starts Entering Town for the Mercenary",
+      "actor": "merc",
+      "metric": "aura",
+      "equals": 1,
+      "spell": 999119,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: and for the Alliance War Mode Human",
+      "actor": "foe",
+      "metric": "aura",
+      "equals": 1,
+      "spell": 999119,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: when it runs out the Mercenary is no longer free-for-all",
+      "actor": "merc",
+      "metric": "free_for_all_pvp",
+      "equals": 0,
+      "within_ms": 7000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: nor PvP flagged",
+      "actor": "merc",
+      "metric": "pvp_flagged",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the Human is unflagged too",
+      "actor": "foe",
+      "metric": "pvp_flagged",
+      "equals": 0,
+      "within_ms": 7000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: so the Human cannot attack the Mercenary in Gadgetzan",
+      "actor": "foe",
+      "metric": "can_attack",
+      "equals": 0,
+      "target": "merc"
+    },
+    {
+      "action": "teleport",
+      "actor": "merc",
+      "map": 1,
+      "x": -7931.2,
+      "y": -3414.28,
+      "z": 80.7365,
+      "o": 0,
+      "label": "The Mercenary leaves for open Tanaris"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: outside the town it is free-for-all again",
+      "actor": "merc",
+      "metric": "free_for_all_pvp",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: and PvP flagged",
+      "actor": "merc",
+      "metric": "pvp_flagged",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "teleport",
+      "actor": "merc",
+      "map": 1,
+      "x": -956.664,
+      "y": -3754.71,
+      "z": 5.33239,
+      "o": 0,
+      "label": "The Mercenary enters Ratchet, a sanctuary town"
+    },
+    {
+      "action": "wait",
+      "label": "Give Entering Town time to start and run out",
+      "ms": 7000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: sanctuaries do not use Entering Town",
+      "actor": "merc",
+      "metric": "aura",
+      "equals": 0,
+      "spell": 999119
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: and leave the PvP flag as the core sets it",
+      "actor": "merc",
+      "metric": "pvp_flagged",
+      "equals": 1
+    },
+    {
+      "action": "teleport",
+      "actor": "risk",
+      "map": 1,
+      "x": 1007.78,
+      "y": -4446.22,
+      "z": 11.2022,
+      "o": 0,
+      "label": "The High-Risk Orc steps back out into Durotar"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: flagged again in open Durotar",
+      "actor": "risk",
+      "metric": "pvp_flagged",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "teleport",
+      "actor": "risk",
+      "map": 1,
+      "x": 326.81,
+      "y": -4706.65,
+      "z": 15.3665,
+      "o": 0,
+      "label": "and goes to Razor Hill, a starter town"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the Horde starter town starts Entering Town",
+      "actor": "risk",
+      "metric": "aura",
+      "equals": 1,
+      "spell": 999119,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: and unflags the Orc",
+      "actor": "risk",
+      "metric": "pvp_flagged",
+      "equals": 0,
+      "within_ms": 7000
+    },
+    {
+      "action": "teleport",
+      "actor": "foe",
+      "map": 0,
+      "x": -10235.2,
+      "y": 1222.47,
+      "z": 43.6252,
+      "o": 0,
+      "label": "The War Mode Human goes to open Westfall"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: flagged again outside a town",
+      "actor": "foe",
+      "metric": "pvp_flagged",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "teleport",
+      "actor": "foe",
+      "map": 0,
+      "x": -9448.55,
+      "y": 68.236,
+      "z": 56.3225,
+      "o": 0,
+      "label": "and on to Goldshire, a starter town"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the Alliance starter town starts Entering Town",
+      "actor": "foe",
+      "metric": "aura",
+      "equals": 1,
+      "spell": 999119,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: and unflags the Human",
+      "actor": "foe",
+      "metric": "pvp_flagged",
+      "equals": 0,
+      "within_ms": 7000
+    },
+    {
+      "action": "pvp",
+      "label": "The Human turns PvP on by hand while standing in Goldshire",
+      "actor": "foe",
+      "enabled": true
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: switching PvP on in a safe town starts Entering Town",
+      "actor": "foe",
+      "metric": "aura",
+      "equals": 1,
+      "spell": 999119,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: which unflags the Human again",
+      "actor": "foe",
+      "metric": "pvp_flagged",
+      "equals": 0,
+      "within_ms": 7000
+    }
+  ]
+}
