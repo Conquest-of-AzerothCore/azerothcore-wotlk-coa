@@ -30,6 +30,16 @@ constexpr uint32 Fortuitous = 561328;
 constexpr uint32 FortuitousHelper = 561396;
 std::unordered_map<ObjectGuid, std::unique_ptr<SunClericState>> states;
 std::mutex stateMutex;
+void ResyncClientCooldown(Player* player, uint32 id)
+{
+    player->SendClearCooldown(id, player);
+    if (uint32 const remaining = player->GetSpellCooldownDelay(id))
+    {
+        WorldPacket data;
+        player->BuildCooldownPacket(data, SPELL_COOLDOWN_FLAG_NONE, id, remaining);
+        player->SendDirectMessage(&data);
+    }
+}
 }
 Player* Owner(Unit const* unit)
 {
@@ -252,6 +262,8 @@ void Extend(Player* player, uint32 id, int32 milliseconds)
         Cast(player, player, id);
         if (!wasOnCooldown)
             player->RemoveSpellCooldown(id, true);
+        else
+            ResyncClientCooldown(player, id);
         aura = player->GetAura(id);
         if (aura)
             aura->SetDuration(milliseconds);
