@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "name": "ctf-akhen-city-ruins-collision-walls",
+  "contract": ["Every Akhen City Ruins game (BattlemasterList 836, map 1911) has the invisible walls (gameobject 188215 Collision PC Size, static spawns on map 1911) where players could clip out of the map: a player in a game stands within reach of one in each of the three places they were set (the east edge near (4333, 1607) and (4369, 1679), the north-west edge near (4020, 1951), and the south edge near (4190, 1595)).", "Players are moved into phase 1 after entering: battleground objects and the map's static spawns are in phase 1 and the nearby_gameobject metrics search the actor's phase."],
+  "timeout_ms": 300000,
+  "location": {"map": 0, "x": -8914, "y": -133, "z": 80.6},
+  "players": [{"id": "alliance", "race": 1, "class": 1, "level": 80}, {"id": "horde", "race": 2, "class": 1, "level": 80}],
+  "steps": [
+    {"action": "wait", "label": "Let the characters settle", "ms": 3000},
+    {"action": "console", "label": "Akhen City Ruins is enabled", "command": "ctfbattleground enable 836", "restore": "ctfbattleground enable 836"},
+    {"action": "client_packet", "label": "The Alliance player queues for Akhen City Ruins", "actor": "alliance", "opcode": 750, "consumed": false, "fields": [{"u64": 0}, {"u32": 836}, {"u32": 0}, {"u8": 0}]},
+    {"action": "wait", "label": "A distinct join time, so cross-faction balancing keeps native sides", "ms": 200},
+    {"action": "client_packet", "label": "The Horde player queues for Akhen City Ruins", "actor": "horde", "opcode": 750, "consumed": false, "fields": [{"u64": 0}, {"u32": 836}, {"u32": 0}, {"u8": 0}]},
+    {"action": "wait", "label": "Let the queue invite both players", "ms": 5000},
+    {"action": "client_packet", "label": "The Alliance player enters", "actor": "alliance", "opcode": 725, "consumed": false, "fields": [{"u8": 0}, {"u8": 0}, {"invited_battleground_type": "alliance"}, {"u8": 144}, {"u8": 31}, {"u8": 1}]},
+    {"action": "client_packet", "label": "The Horde player enters", "actor": "horde", "opcode": 725, "consumed": false, "fields": [{"u8": 0}, {"u8": 0}, {"invited_battleground_type": "horde"}, {"u8": 144}, {"u8": 31}, {"u8": 1}]},
+    {"action": "assert", "label": "The Alliance player is in Akhen City Ruins", "actor": "alliance", "metric": "map_id", "equals": 1911, "within_ms": 30000},
+    {"action": "set_phase", "label": "The Alliance player shares the battleground's phase", "actor": "alliance", "value": 1},
+    {"action": "teleport", "label": "The Alliance player goes to the east edge", "actor": "alliance", "map": 1911, "x": 4336, "y": 1610, "z": 8.4, "o": 0},
+    {"action": "assert", "label": "The teleport landed", "actor": "alliance", "metric": "position_x", "min": 4335, "max": 4337, "within_ms": 5000},
+    {"action": "assert", "label": "An invisible wall stands at the east edge", "actor": "alliance", "metric": "nearby_gameobject_at_client", "entry": 188215, "equals": 1, "within_ms": 5000},
+    {"action": "teleport", "label": "The Alliance player goes further along the east edge", "actor": "alliance", "map": 1911, "x": 4366, "y": 1676, "z": 8.4, "o": 0},
+    {"action": "assert", "label": "The teleport landed", "actor": "alliance", "metric": "position_x", "min": 4365, "max": 4367, "within_ms": 5000},
+    {"action": "assert", "label": "An invisible wall stands further along the east edge", "actor": "alliance", "metric": "nearby_gameobject_at_client", "entry": 188215, "equals": 1, "within_ms": 5000},
+    {"action": "teleport", "label": "The Alliance player goes to the north-west edge", "actor": "alliance", "map": 1911, "x": 4020, "y": 1948, "z": 8.0, "o": 0},
+    {"action": "assert", "label": "The teleport landed", "actor": "alliance", "metric": "position_x", "min": 4019, "max": 4021, "within_ms": 5000},
+    {"action": "assert", "label": "An invisible wall stands at the north-west edge", "actor": "alliance", "metric": "nearby_gameobject_at_client", "entry": 188215, "equals": 1, "within_ms": 5000},
+    {"action": "teleport", "label": "The Alliance player goes to the south edge", "actor": "alliance", "map": 1911, "x": 4190, "y": 1598, "z": 8.2, "o": 0},
+    {"action": "assert", "label": "The teleport landed", "actor": "alliance", "metric": "position_x", "min": 4189, "max": 4191, "within_ms": 5000},
+    {"action": "assert", "label": "An invisible wall stands at the south edge", "actor": "alliance", "metric": "nearby_gameobject_at_client", "entry": 188215, "equals": 1, "within_ms": 5000}
+  ]
+}
