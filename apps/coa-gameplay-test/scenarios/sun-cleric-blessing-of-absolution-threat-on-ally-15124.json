@@ -11,7 +11,11 @@
     "by the cleric), the enemy's threat on the ally is at least 1.1 times the damage taken (1.15 x damage + 15 with no",
     "threat modifier on a level-60 ally), and the cleric's threat on it stays 0. The ally stays at full health, so the",
     "periodic Bless heal creates no healing threat. Touch of Light 572885 ('Enemies struck by Blessing of Absolution",
-    "now deal $572886s1% reduced damage') stays the cleric's: the struck enemy carries 572886 cast by the cleric."
+    "now deal $572886s1% reduced damage') stays the cleric's: the struck enemy carries 572886 cast by the cleric.",
+    "Amount: the class script passes 503505 effect 0 (BasePoints 403 + 1..53 at level 60, no per-level gain) plus 1.5",
+    "x the cleric's Holy healing power (fixture 200) as 804252's base, which the ally's done modifiers (x 1.06, read",
+    "through spell_damage_done) scale: 746 to 802 per hit, 1119 to 1203 if critical; with_resist adds any partial",
+    "resist back. A doubled burst (1492+) or a missing or doubled healing-power term (484- or 1064+) fails."
   ],
   "timeout_ms": 60000,
   "location": {
@@ -22,7 +26,7 @@
     "o": 0
   },
   "players": [
-    { "id": "cleric", "race": 1, "class": 27, "level": 60, "spell_hit_rating": 10000 },
+    { "id": "cleric", "race": 1, "class": 27, "level": 60, "spell_hit_rating": 10000, "spell_power": 200 },
     { "id": "ally", "race": 1, "class": 12, "level": 60, "spell_hit_rating": 10000 }
   ],
   "creatures": [
@@ -34,6 +38,16 @@
     { "action": "learn", "actor": "cleric", "spell": 804247 },
     { "action": "learn", "actor": "cleric", "spell": 503505 },
     { "action": "learn", "actor": "cleric", "spell": 572885 },
+    { "action": "assert", "label": "SETUP: the cleric's Holy healing power is the fixture's 200", "actor": "cleric",
+      "metric": "healing_power", "school": 1, "equals": 200 },
+    { "action": "assert", "label": "SETUP: the ally has no Holy spell power to add", "actor": "ally",
+      "metric": "spell_power", "school": 1, "equals": 0 },
+    { "action": "assert", "label": "SETUP: rank 9 effect 0 rolls BasePoints 403 + 1..53", "actor": "cleric",
+      "metric": "spell_effect_value", "spell": 503505, "effect": 0, "min": 404, "max": 456 },
+    { "action": "assert", "label": "SETUP: the ally's done modifiers multiply 804252 by 1.06", "actor": "ally",
+      "metric": "spell_damage_done", "spell": 804252, "target": "enemy", "min": 1059.9, "max": 1060.1 },
+    { "action": "assert", "label": "SETUP: the enemy takes 804252 unmodified", "actor": "enemy",
+      "metric": "spell_damage_taken", "spell": 804252, "target": "ally", "equals": 1000 },
     { "action": "assert", "label": "SETUP: Touch of Light is active", "actor": "cleric", "metric": "aura", "spell": 572885,
       "equals": 1, "within_ms": 2000 },
     { "action": "cast", "label": "Bless the ally", "actor": "cleric", "spell": 804247, "target": "ally" },
@@ -49,6 +63,12 @@
       "metric": "cast_failure", "spell": 503505, "equals": 0 },
     { "action": "assert", "label": "DISCRIMINATING: the ally deals the burst", "actor": "ally",
       "metric": "spell_damage_count", "spell": 804252, "target": "enemy", "equals": 1 },
+    { "action": "assert", "label": "DISCRIMINATING: the burst is at least (404 + 1.5 x 200) x 1.06", "actor": "ally",
+      "metric": "spell_damage_with_resist_total", "spell": 804252, "target": "enemy", "min": 746 },
+    { "action": "assert", "label": "DISCRIMINATING: a non-critical burst is at most (456 + 1.5 x 200) x 1.06", "actor": "ally",
+      "metric": "spell_damage_with_resist_total", "spell": 804252, "target": "enemy", "critical": false, "max": 802 },
+    { "action": "assert", "label": "DISCRIMINATING: a critical burst is at most 1.5 x (456 + 1.5 x 200) x 1.06", "actor": "ally",
+      "metric": "spell_damage_with_resist_total", "spell": 804252, "target": "enemy", "critical": true, "max": 1203 },
     { "action": "assert", "label": "DISCRIMINATING: the cleric deals no burst", "actor": "cleric",
       "metric": "spell_damage_count", "spell": 804252, "equals": 0 },
     { "action": "assert", "label": "DISCRIMINATING: the burst's threat lands on the ally", "actor": "enemy",
