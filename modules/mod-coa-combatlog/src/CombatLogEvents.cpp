@@ -455,6 +455,12 @@ namespace
             .Unsigned("abs", ev.absorbed).Bit("crit", ev.crit);
     }
 
+    void Write(JsonWriter& json, AbsorbEvent const& ev)
+    {
+        json.OptionalGuid("s", ev.source).Guid("d", ev.target).Unsigned("sp", ev.spellId)
+            .Unsigned("amt", ev.amount).OptionalGuid("src", ev.attacker).Unsigned("asp", ev.attackSpellId);
+    }
+
     void Write(JsonWriter& json, AuraEvent const& ev)
     {
         json.OptionalGuid("s", ev.source).Guid("d", ev.target).Unsigned("sp", ev.spellId)
@@ -512,6 +518,8 @@ namespace
             return "miss";
         else if constexpr (std::is_same_v<T, HealEvent>)
             return "heal";
+        else if constexpr (std::is_same_v<T, AbsorbEvent>)
+            return "abs";
         else if constexpr (std::is_same_v<T, AuraEvent>)
             return "aura";
         else if constexpr (std::is_same_v<T, CastEvent>)
