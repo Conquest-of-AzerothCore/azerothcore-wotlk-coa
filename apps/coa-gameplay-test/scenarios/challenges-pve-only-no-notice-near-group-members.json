@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "Adventure Mode does not show the PvE-only notice when an area spell passes over group members",
-  "contract": "An area spell tests every unit in its radius with IsValidAttackTarget, so it also tests nearby players the caster could never fight. A Human warrior in Adventure Mode (211, PVE_ONLY) with PvP enabled casts Thunder Clap (6343) next to a PvP-enabled Orc in the same group and an ungrouped Human. The group keeps the Orc friendly and the Human shares the warrior's faction, so neither can be attacked by the warrior with or without Adventure Mode, and 'Your challenge is PvE only: you cannot fight players.' must not appear for them: the notice belongs to a player the warrior could otherwise fight.",
+  "contract": "An area spell tests every unit in its radius with IsValidAttackTarget, so it also tests nearby players the caster could never fight. A Human warrior in Adventure Mode (211, PVE_ONLY), whose manual PvP request PvE Mode refuses (the PR author's ruling, 2026-12-10), casts Thunder Clap (6343) next to a PvP-enabled War Mode Orc in the same group and an ungrouped Human. The group keeps the Orc friendly and the Human shares the warrior's faction, so neither can be attacked by the warrior with or without Adventure Mode, and 'Your challenge is PvE only: you cannot fight players.' must not appear for them: the notice belongs to a player the warrior could otherwise fight.",
   "timeout_ms": 120000,
   "location": { "map": 0, "x": -9617.06, "y": -288.949, "z": 57.3053 },
   "players": [
@@ -18,7 +18,10 @@
     { "action": "teleport", "actor": "adventurer", "map": 0, "x": -9617.06, "y": -288.949, "z": 57.3053, "o": 0 },
     { "action": "teleport", "actor": "groupmate", "map": 0, "x": -9615.06, "y": -288.949, "z": 57.3053, "o": 0 },
     { "action": "teleport", "actor": "bystander", "map": 0, "x": -9617.06, "y": -286.949, "z": 57.3053, "o": 0 },
-    { "action": "pvp", "actor": "adventurer", "enabled": true },
+    { "action": "pvp", "actor": "adventurer", "enabled": true, "expect_flag": false },
+    { "action": "set_aura", "label": "War Mode", "actor": "groupmate", "spell": 9931032, "stacks": 0 },
+    { "action": "set_aura", "actor": "groupmate", "spell": 1004019, "stacks": 0 },
+    { "action": "set_aura", "actor": "groupmate", "spell": 1004119, "stacks": 1 },
     { "action": "pvp", "actor": "groupmate", "enabled": true },
     { "action": "group", "actor": "adventurer", "target": "groupmate" },
     { "action": "learn", "actor": "adventurer", "spell": 6343 },

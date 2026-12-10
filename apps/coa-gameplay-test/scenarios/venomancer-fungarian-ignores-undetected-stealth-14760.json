@@ -10,7 +10,13 @@
   "location": {"map": 0, "x": -9617.06, "y": -288.949, "z": 57.3053, "o": 0},
   "steps": [
     {"action": "wait", "label": "Let level scaling settle", "ms": 5000},
+    { "action": "set_aura", "label": "War Mode", "actor": "v", "spell": 9931032, "stacks": 0 },
+    { "action": "set_aura", "actor": "v", "spell": 1004019, "stacks": 0 },
+    { "action": "set_aura", "actor": "v", "spell": 1004119, "stacks": 1 },
     {"action": "pvp", "actor": "v", "enabled": true},
+    { "action": "set_aura", "label": "War Mode", "actor": "wd", "spell": 9931032, "stacks": 0 },
+    { "action": "set_aura", "actor": "wd", "spell": 1004019, "stacks": 0 },
+    { "action": "set_aura", "actor": "wd", "spell": 1004119, "stacks": 1 },
     {"action": "pvp", "actor": "wd", "enabled": true},
     {"action": "set_health", "label": "The Witch Doctor survives the whole fight", "actor": "wd", "value": 100000, "maximum": 100000},
     {"action": "learn", "actor": "v", "spell": 504344},
