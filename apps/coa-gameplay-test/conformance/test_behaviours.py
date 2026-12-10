@@ -10881,8 +10881,8 @@ class EnemyPlayerMetricDeltaTests(unittest.TestCase):
                      if entry['spell'] == 503640 and entry.get('label_suffix') == 'cured')
         scenario, _ = metric_delta_scenario(load_fixture_class_file(23), metric_delta_spec(entry))
         run.validate(scenario)
-        self.assertEqual(dict(rulesets_before_pvp(scenario['steps'])),
-                         {CASTER: WAR_MODE_RULESET, 'enemy': WAR_MODE_RULESET, 'enemy_helper': WAR_MODE_RULESET})
+        self.assertEqual(sorted(rulesets_before_pvp(scenario['steps'])),
+                         [(CASTER, WAR_MODE_RULESET), ('enemy', WAR_MODE_RULESET), ('enemy_helper', WAR_MODE_RULESET)])
 
     def test_an_enemy_target_without_a_race_is_refused(self):
         entry = {**r1a_entry(801205, 'metric_delta', 'sleep_player')}
