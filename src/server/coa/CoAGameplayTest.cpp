@@ -9,6 +9,7 @@
 #include "ArenaTeamMgr.h"
 #include "AscensionBattlegroundCatchUp.h"
 #include "AscensionBattlegroundCombat.h"
+#include "AscensionCacheRewards.h"
 #include "AscensionCoATalentState.h"
 #include "AscensionEquippedGearLoot.h"
 #include "AscensionHighRiskMaterials.h"
@@ -7597,7 +7598,7 @@ private:
                 Require(false, "The cache has no reward pool to check against");
             return double(retired);
         }
-        if (metric == "pool_row_count" || metric == "pool_item_present")
+        if (metric == "pool_row_count" || metric == "pool_item_present" || metric == "pool_wieldable_item_count")
         {
             uint32 cache = step.get<uint32>("cache");
             std::string table = step.get<std::string>("table", "prestigious");
@@ -7609,20 +7610,29 @@ private:
                 std::string("SELECT `ItemEntry` FROM `coa_mc_fire_lord_cache_pool`") :
                 "SELECT `RewardItemId` FROM `ascension_" + table + "_cache_reward` WHERE `CacheItemId` = " +
                     std::to_string(cache);
+            auto inventoryType = step.get_optional<uint32>("inventory_type");
             uint32 rows = 0;
+            uint32 wieldable = 0;
             bool present = false;
             if (QueryResult result = WorldDatabase.Query(query.c_str()))
                 do
                 {
                     ++rows;
-                    if (wanted && result->Fetch()[0].Get<uint32>() == wanted)
+                    uint32 const itemId = result->Fetch()[0].Get<uint32>();
+                    if (wanted && itemId == wanted)
                         present = true;
+                    ItemTemplate const* proto = sObjectMgr->GetItemTemplate(itemId);
+                    if (proto && (!inventoryType || proto->InventoryType == *inventoryType) &&
+                        AscensionCacheRewards::CanWield(player, proto))
+                        ++wieldable;
                 } while (result->NextRow());
             else
                 Require(false, "The cache has no reward pool to check against");
             Require(rows > 0, "The cache has an empty reward pool");
             if (metric == "pool_row_count")
                 return double(rows);
+            if (metric == "pool_wieldable_item_count")
+                return double(wieldable);
             Require(wanted != 0, "pool_item_present needs an item to look for");
             return present ? 1.0 : 0.0;
         }

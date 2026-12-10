@@ -1,15 +1,18 @@
 {
   "schema": 1,
-  "name": "Item appearances whose item id is also an item set id are patched at login (#12344, #12572)",
+  "name": "Item appearances whose item id is also an item set id are patched at login (#12344, #12572, #15148, #15241)",
   "contract": [
     "The client's IsCollected reads an ITEM appearance's field 8 (its item) as an ItemSet.dbc id when one exists and",
     "then requires every piece of that set, so a collected appearance whose item id collides with a set id shows as",
     "uncollected. Appearance 9837 names item 4700, which is also item set 4700; appearance 17630 names item 2283,",
     "also item set 2283. At login the server now sends SMSG_PATCH_APPEARANCES (0x0692, opcode 1682) for those rows,",
     "field 8 replaced by the lowest item with the same appearance, item class and inventory type that is not a set",
-    "id: 2061110 for 9837 and 157234 for 17630 (Item.dbc and ItemAppearances.dbc). Appearance 10276 has no such item",
-    "and is not patched. CoA.UnlockLocalAppearanceCatalog collects every appearance locally, so the client's",
-    "collected state itself is not observed here."
+    "id: 2061110 for 9837 and 157234 for 17630 (Item.dbc and ItemAppearances.dbc). When no other item shares the",
+    "appearance, the lowest non-set Item.dbc item with the same class, inventory type and display stands in:",
+    "Knitted Tunic 795 (appearance 9585, display 10874, item set 795 Earthshatter Battlegear, #15148) becomes",
+    "427119, Kobold Excavation Pick 778 (appearance 40470, display 3738, item set 778, #15241) becomes 2089165 and",
+    "appearance 10276 (item 210, display 11160) becomes 49248. CoA.UnlockLocalAppearanceCatalog collects every",
+    "appearance locally, so the client's collected state itself is not observed here."
   ],
   "timeout_ms": 60000,
   "players": [
@@ -30,7 +33,18 @@
     { "action": "assert", "label": "The patched row keeps its display type", "actor": "collector",
       "metric": "server_packet_contains", "opcode": 1682, "row": 17630, "text": "APPEARANCE_DISPLAY_TYPE_ITEM",
       "equals": 1 },
-    { "action": "assert", "label": "Appearance 10276 has no substitute item and is not patched",
-      "actor": "collector", "metric": "server_packets", "opcode": 1682, "row": 10276, "equals": 0 }
+    { "action": "assert", "label": "DISCRIMINATING: Knitted Tunic appearance 9585 is patched at login",
+      "actor": "collector", "metric": "server_packets", "opcode": 1682, "row": 9585, "equals": 1 },
+    { "action": "assert", "label": "Appearance 9585 names item 427119 instead of item set 795",
+      "actor": "collector", "metric": "server_packet_u32", "opcode": 1682, "row": 9585, "index": 8,
+      "equals": 427119 },
+    { "action": "assert", "label": "DISCRIMINATING: Kobold Excavation Pick appearance 40470 is patched at login",
+      "actor": "collector", "metric": "server_packets", "opcode": 1682, "row": 40470, "equals": 1 },
+    { "action": "assert", "label": "Appearance 40470 names item 2089165 instead of item set 778",
+      "actor": "collector", "metric": "server_packet_u32", "opcode": 1682, "row": 40470, "index": 8,
+      "equals": 2089165 },
+    { "action": "assert", "label": "Appearance 10276 names item 49248 instead of item set 210",
+      "actor": "collector", "metric": "server_packet_u32", "opcode": 1682, "row": 10276, "index": 8,
+      "equals": 49248 }
   ]
 }

@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "name": "An Azurelode Silver Crate pays out Azurelode Silver for A Gift of Silver (#15231)",
+  "contract": [
+    "A Gift of Silver (1357, from 991521) wants 10 Azurelode Silver 201083, which drops at 100% quest-required from",
+    "the Azurelode Silver Crate 1000028 (gameobject_loot_template 1000028). #15231 reports that a crate glows, gives",
+    "nothing and despawns. The client MysticEnchant.dbc row 1235834 names 201083 as its item, so the mystic scroll",
+    "roll filter, which zeroes catalog items on a realm without Mystic Enchanting altars (the default CoA class model),",
+    "zeroed the quest item too. The filter now applies only to consumable catalog items. A player on 1357 opens a",
+    "summoned copy of the crate and receives Azurelode Silver. prepare_quest grants the required silver, so the",
+    "scenario destroys it first to put 1357 back in progress."
+  ],
+  "timeout_ms": 90000,
+  "location": {"map": 0, "x": -836.7, "y": 155.1, "z": 36.8, "o": 0},
+  "players": [
+    {"id": "quester", "race": 1, "class": 1, "level": 25}
+  ],
+  "steps": [
+    {"action": "wait", "label": "Let the grid and the login stream settle", "ms": 2000},
+    {"action": "set_health", "actor": "quester", "value": 5000000, "maximum": 5000000},
+    {"action": "prepare_quest", "label": "Take A Gift of Silver (1357)", "actor": "quester", "quest": 1357,
+     "complete": false},
+    {"action": "destroy_item", "label": "Destroy the fixture's silver so the quest is back in progress",
+     "actor": "quester", "item": 201083},
+    {"action": "assert", "label": "A Gift of Silver is in the log and incomplete", "actor": "quester",
+     "metric": "quest_status", "quest": 1357, "equals": 3, "within_ms": 4000},
+    {"action": "assert", "label": "CONTROL: the bags hold no Azurelode Silver yet", "actor": "quester",
+     "metric": "item_count", "item": 201083, "equals": 0},
+    {"action": "summon_gameobject", "label": "Stand in a crate the loot actions can open", "actor": "quester",
+     "entry": 1000028, "distance": 2, "duration_s": 300},
+    {"action": "assert", "label": "the copy is the only crate the loot actions can see", "actor": "quester",
+     "metric": "owned_gameobject_count", "entry": 1000028, "equals": 1, "within_ms": 4000},
+    {"action": "wait", "label": "Let the copy become ready", "ms": 1000},
+    {"action": "loot_gameobject", "label": "Open the crate's loot window", "actor": "quester", "entry": 1000028},
+    {"action": "loot_slot", "label": "Take the Azurelode Silver", "actor": "quester", "item": 201083},
+    {"action": "close_loot", "label": "Close the crate's loot window", "actor": "quester"},
+    {"action": "assert", "label": "DISCRIMINATING: the crate pays out Azurelode Silver", "actor": "quester",
+     "metric": "item_count", "item": 201083, "min": 1, "within_ms": 8000}
+  ]
+}

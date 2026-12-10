@@ -129,7 +129,7 @@ METRICS = TIMELINE_METRICS | EVENT_TIME_METRICS | SPELL_DAMAGE_METRICS | SPELL_H
     'client_cooldown_blocked_casts', 'initial_spells_at', 'learned_spell_at',
     'skill_line_ability', 'skill_line_ability_at', 'skill_line_after_initial', 'skill_line_after_learned',
     'pool_variant_count', 'pool_retired_item_count', 'pool_row_count', 'pool_item_present',
-    'cache_token_count', 'cache_token_stage', 'cache_token_present',
+    'pool_wieldable_item_count', 'cache_token_count', 'cache_token_stage', 'cache_token_present',
     'free_inventory_slots', 'mail_count', 'mail_item_count', 'mail_has_item', 'chat_log_rows', 'chat_log_dropped',
     'economy_log_rows', 'economy_log_queued', 'mail_money', 'mail_min_expire_days',
     'account_character_count', 'account_other_item_count', 'account_other_bank_item_count',
@@ -314,7 +314,7 @@ METRIC_FIELDS = {'actor', 'metric', 'notice', 'spell', 'power', 'field', 'mask',
                  'phase_mask', 'trigger_spell', 'trials', 'incoming', 'heal', 'quality', 'heroic',
                  'row', 'offset', 'skip_strings', 'from_end', 'x', 'y', 'min_required_level', 'max_required_level',
                  'flat_coefficient_modifier', 'dominant_stat', 'off_stat', 'below_armor_class', 'unwearable', 'spells',
-                 'min_level', 'max_level', 'min_home_distance', 'spawn', 'entries', 'dead', 'radius',
+                 'inventory_type', 'min_level', 'max_level', 'min_home_distance', 'spawn', 'entries', 'dead', 'radius',
                  'chat_type', 'chat_text', 'chat_target', 'chat_channel', 'chat_subject', 'chat_emote', 'chat_name',
                  'chat_target_name', *CHAT_LOG_FLAGS,
                  'economy_event',
@@ -1822,6 +1822,10 @@ def validate(scenario, clock=REAL_CLOCK):
                 require('cache' in step, f'{where}: metric needs the cache item it checks against')
             if metric == 'pool_row_count':
                 require('cache' in step, f'{where}: metric needs the cache item it checks against')
+            if metric == 'pool_wieldable_item_count':
+                require('cache' in step, f'{where}: metric needs the cache item it checks against')
+                if 'inventory_type' in step:
+                    number(step['inventory_type'], f'{where}.inventory_type', 0, 28, True)
             if metric == 'pool_item_present':
                 require('cache' in step, f'{where}: metric needs the cache item it checks against')
                 require('item' in step, f'{where}: metric needs the item to look for')
