@@ -32,7 +32,11 @@ namespace
             if (std::optional<AzzarFaire::PendingStart> start = AzzarFaire::ClaimStartFor(player->GetGUID(), instance->GetId()))
             {
                 if (!_session)
+                {
                     _session = AzzarFaire::CreateSession(instance->ToInstanceMap(), std::move(*start));
+                    if (_session)
+                        _session->SetPhaseMask(player->GetPhaseMask());
+                }
                 if (_session && _session->IsMember(player->GetGUID()))
                 {
                     _session->OnPlayerEnter(player);

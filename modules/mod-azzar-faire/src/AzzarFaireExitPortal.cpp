@@ -4,6 +4,8 @@
 #include "Player.h"
 #include "ScriptedGossip.h"
 #include "ScriptMgr.h"
+#include "SpellScript.h"
+#include "SpellScriptLoader.h"
 
 namespace
 {
@@ -40,7 +42,28 @@ public:
     }
 };
 
+class spell_azzar_faire_minigame_return : public SpellScript
+{
+    PrepareSpellScript(spell_azzar_faire_minigame_return);
+
+    void HandleReturn()
+    {
+        Unit* caster = GetCaster();
+        if (!caster)
+            return;
+
+        if (AzzarFaire::GameSession* session = AzzarFaire::FindGameSession(caster->GetMap()))
+            session->OnReturnSpell(caster);
+    }
+
+    void Register() override
+    {
+        AfterCast += SpellCastFn(spell_azzar_faire_minigame_return::HandleReturn);
+    }
+};
+
 void AddSC_azzar_faire_minigame_portal()
 {
     new npc_azzar_faire_minigame_portal();
+    RegisterSpellScript(spell_azzar_faire_minigame_return);
 }

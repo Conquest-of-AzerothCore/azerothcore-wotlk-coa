@@ -15,6 +15,7 @@ class GameObject;
 class InstanceMap;
 class Map;
 class Player;
+class Unit;
 
 namespace AzzarFaire
 {
@@ -69,6 +70,21 @@ namespace AzzarFaire
         virtual bool IsFinished() const = 0;
         virtual bool OnPortalHello(Player* /*player*/, Creature* /*portal*/) { return false; }
         virtual bool OnPortalSelect(Player* /*player*/, Creature* /*portal*/, uint32 /*action*/) { return false; }
+        virtual void OnReturnSpell(Unit* /*caster*/) { }
+
+        void SetPhaseMask(uint32 phaseMask) { _phaseMask = phaseMask; }
+
+    protected:
+        template <typename T>
+        T* InSessionPhase(T* object) const
+        {
+            if (object)
+                object->SetPhaseMask(_phaseMask, true);
+            return object;
+        }
+
+    private:
+        uint32 _phaseMask = 1;
     };
 
     using SessionFactory = std::unique_ptr<GameSession> (*)(InstanceMap* map, PendingStart start);
@@ -89,6 +105,7 @@ namespace AzzarFaire
     }
 
     void SendHome(Player* player);
+    void GiveItem(Player* player, uint32 itemId, uint32 count);
 }
 
 #endif

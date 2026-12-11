@@ -3774,6 +3774,8 @@ private:
     {
         auto itr = _actors.find(id);
         Require(itr != _actors.end(), "Unknown player: " + id);
+        if (itr->second.session && itr->second.stage == ActorStage::Ready)
+            CompleteTransfer(itr->second);
         Player* player = ObjectAccessor::FindPlayer(itr->second.guid);
         Require(player && player->FindMap() && !player->IsBeingTeleported(), "Player unavailable: " + id);
         return player;

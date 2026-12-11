@@ -115,6 +115,12 @@ namespace AzzarFaire
         return claimed;
     }
 
+    void GiveItem(Player* player, uint32 itemId, uint32 count)
+    {
+        if (!player->AddItem(itemId, count))
+            player->SendItemRetrievalMail(itemId, count);
+    }
+
     void SendHome(Player* player)
     {
         player->TeleportTo(FaireMapId, FaireHome.GetPositionX(), FaireHome.GetPositionY(), FaireHome.GetPositionZ(),
