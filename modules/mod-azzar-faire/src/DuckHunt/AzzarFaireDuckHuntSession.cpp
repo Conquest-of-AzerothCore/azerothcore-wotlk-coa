@@ -923,11 +923,11 @@ namespace AzzarFaire::DuckHunt
                 creature->DespawnOrUnsummon();
         _cannons.clear();
         _fixed.clear();
-        for (Member const& member : _members)
+        std::vector<Member> const leaving = std::exchange(_members, {});
+        _finished = true;
+        for (Member const& member : leaving)
             if (Player* player = GetPlayer(member))
                 SendHome(player);
-        _members.clear();
-        _finished = true;
     }
 
     void Session::Update(uint32 diff)
@@ -954,7 +954,14 @@ namespace AzzarFaire::DuckHunt
         }
 
         if (_now > PendingTimeoutMs)
-            std::erase_if(_members, [](Member const& member) { return !member.present; });
+        {
+            std::vector<ObjectGuid> absent;
+            for (Member const& member : _members)
+                if (!member.present)
+                    absent.push_back(member.guid);
+            for (ObjectGuid const& guid : absent)
+                RemoveMember(guid, false);
+        }
 
         if (!_built)
         {
