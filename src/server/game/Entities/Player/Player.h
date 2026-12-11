@@ -1954,6 +1954,13 @@ public:
     [[nodiscard]] bool HasDeferredActionButtons() const { return !m_deferredActionButtons.empty(); }
     void SetDeferActionButtonFinalization(bool defer) { m_deferActionButtonFinalization = defer; }
     [[nodiscard]] bool IsActionButtonFinalizationDeferred() const { return m_deferActionButtonFinalization; }
+    [[nodiscard]] uint32 GetDeferredActionButtonPacked(uint8 button) const
+    {
+        auto itr = m_deferredActionButtons.find(button);
+        if (itr == m_deferredActionButtons.end())
+            return 0;
+        return itr->second.originalAction | (uint32(itr->second.type) << 24);
+    }
 
     PvPInfo pvpInfo;
     void UpdatePvPState();

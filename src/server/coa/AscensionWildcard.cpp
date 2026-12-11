@@ -1988,6 +1988,8 @@ void SaveActionBars(Player* player, uint32 spec)
         if (action && action->GetType() == ACTION_BUTTON_SPELL)
             packed = player->GetSavedActionButtonSpell(action->GetAction()) |
                 (uint32(ACTION_BUTTON_SPELL) << 24);
+        else if (!action && player->IsActionButtonFinalizationDeferred())
+            packed = player->GetDeferredActionButtonPacked(button);
         player->UpdatePlayerSetting(source, button, packed);
     }
 }

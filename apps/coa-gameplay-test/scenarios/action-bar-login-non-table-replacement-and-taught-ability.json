@@ -185,6 +185,15 @@
       "spell": 1715
     },
     {
+      "action": "snapshot",
+      "label": "Count Guardian SMSG_ACTION_BUTTONS(1) packets before unlearn",
+      "actor": "guardian",
+      "metric": "server_packets",
+      "opcode": 297,
+      "row": 1690369,
+      "save_as": "guardian_bars_before_unlearn"
+    },
+    {
       "action": "unlearn",
       "actor": "guardian",
       "spell": 1715,
@@ -193,6 +202,16 @@
     {
       "action": "wait",
       "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "Unlearn emits a fresh SMSG_ACTION_BUTTONS(1) packet",
+      "actor": "guardian",
+      "metric": "server_packets",
+      "opcode": 297,
+      "row": 1690369,
+      "relative_to": "guardian_bars_before_unlearn",
+      "equals": 1
     },
     {
       "action": "assert",

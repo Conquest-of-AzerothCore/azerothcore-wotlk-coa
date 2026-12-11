@@ -393,9 +393,11 @@ TEST_F(ActionBarPersistenceTest, DeferredActionButtonsFinalizeMarksUnresolvableD
     player->SetDeferredActionButtonForTest(8, SPELL_BATCH_OLD, ACTION_BUTTON_SPELL);
     player->SetDeferredActionButtonForTest(9, SPELL_DEFERRED, ACTION_BUTTON_SPELL);
     player->SetDeferActionButtonFinalization(true);
+    EXPECT_EQ(player->GetDeferredActionButtonPacked(8), SPELL_BATCH_OLD | (uint32(ACTION_BUTTON_SPELL) << 24));
 
     EXPECT_TRUE(player->RestoreDeferredActionButtons(true));
     EXPECT_FALSE(player->IsActionButtonFinalizationDeferred());
+    EXPECT_EQ(player->GetDeferredActionButtonPacked(8), 0u);
     EXPECT_FALSE(player->HasDeferredActionButtonForTest(9));
     ActionButton const* live = player->GetActionButton(9);
     ASSERT_NE(live, nullptr);

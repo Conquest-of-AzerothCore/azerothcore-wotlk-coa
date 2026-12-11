@@ -3194,10 +3194,15 @@ public:
                 break;
         }
         for (uint8 button = 0; button < MAX_ACTION_BUTTONS; ++button)
+        {
             if (ActionButton const* action = player->GetActionButton(button))
                 slot.Actions.emplace_back(button, action->GetType() == ACTION_BUTTON_SPELL ?
                     player->GetSavedActionButtonSpell(action->GetAction()) | (uint32(ACTION_BUTTON_SPELL) << 24) :
                     action->packedData);
+            else if (player->IsActionButtonFinalizationDeferred())
+                if (uint32 const deferred = player->GetDeferredActionButtonPacked(button))
+                    slot.Actions.emplace_back(button, deferred);
+        }
         return slot;
     }
 
@@ -7613,6 +7618,7 @@ public:
     void QueueOwnedCompanionSpells(Player* player, PlayerCollectionState& state) const
     {
         state.PendingCompanionSpells = GetMissingOwnedCompanionSpells(player, state);
+        state.NextCompanionSpell = 0;
         state.CompanionSpellTimer = 5000;
         if (!state.PendingCompanionSpells.empty())
         {
@@ -7649,7 +7655,7 @@ public:
                     learnedAny = true;
             }
         }
-        bool const completed = state->NextCompanionSpell == state->PendingCompanionSpells.size();
+        bool const completed = state->NextCompanionSpell >= state->PendingCompanionSpells.size();
         if (completed)
         {
             player->SetDeferActionButtonFinalization(false);
