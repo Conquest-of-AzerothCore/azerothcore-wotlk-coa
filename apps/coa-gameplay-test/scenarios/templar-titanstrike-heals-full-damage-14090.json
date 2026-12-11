@@ -6,6 +6,7 @@
     "Live combat logs (Ascension, 2026-08) heal for the full damage including overkill, e.g. damage 2921 with overkill 2884 followed by a heal of 2563 (#14090, #11476, #15247, #15508).",
     "The native leech heal stops at the target's real health before the hit (Spell.cpp, Unit::GetHealthGain), so a killing blow healed only the target's last hit points and a hit on a Destiny Weaver scaled creature healed only its small real pool. spell_ascension_templar_titanstrike adds the rest from the hit's damage packet through the same healing bonuses.",
     "The expected heal is calibrated on a control hit that leaves its target alive, so the native uncapped leech with every healing modifier of this character sets the heal per point of damage; each later hit must heal that same ratio of its damage packet (broken: the heal stays at the 20 or 30 real health left, a few percent).",
+    "The control is bounded on its own first. The Templar class tuning aura 887007 effect 2 is SPELL_AURA_MOD_HEALING_DONE_PERCENT with EffectBasePoints -1, EffectDieSides 1, EffectRealPointsPerLevel -0.4, BaseLevel and SpellLevel 10, MaxLevel 60 (the conformance record's -20% healing modifier at level 60), so SpellEffectInfo::CalcValue gives -1 + int32(49 * -0.4) + 1 = -19 at level 59. With EffectValueMultiplier 1.0 and no other healing modifier, the control heal is 0.81 of its damage, truncated to whole points (at most 0.002 lower for a hit above 500).",
     "Arm overkill: a 2000-health level-59 creature left at 20 health dies to the hit. Arm scaled: requires DestinyWeaver.Enable=1, DestinyWeaver.LevelScaling=1 and CoA.QuestLevelScaling=1 as witch-hunter-noctis-blade-scaled-heal does; the 100-health level-1 creature keeps 30 real health while the level-59 Templar sees it at level 55."
   ],
   "timeout_ms": 180000,
@@ -39,6 +40,9 @@
     {"action": "wait", "ms": 1000},
     {"action": "snapshot", "actor": "templar", "metric": "spell_heal_total", "spell": 806835, "target": "templar", "relative_to": "control_heal_before", "save_as": "control_heal"},
     {"action": "assert", "label": "SETUP: the control hit heals", "actor": "templar", "metric": "spell_heal_total", "spell": 806835, "target": "templar", "relative_to": "control_heal_before", "min": 1},
+    {"action": "assert", "label": "SETUP: the class tuning lowers this level-59 Templar's healing done by 19%", "actor": "templar", "metric": "aura_amount", "spell": 887007, "effect": 2, "equals": -19},
+    {"action": "snapshot", "actor": "templar", "metric": "spell_damage_total", "spell": 806835, "target": "healthy", "relative_to": "control_damage_before", "save_as": "control_damage"},
+    {"action": "assert", "label": "CONTROL: the uncapped leech heals 0.81 of its damage, as 887007 sets independently of the calibration", "actor": "templar", "metric": "spell_heal_total", "spell": 806835, "target": "templar", "relative_to": "control_heal_before", "ratio_to": "control_damage", "min": 0.805, "max": 0.811},
     {"action": "snapshot", "label": "The uncapped native leech's damage per point healed, after every healing modifier", "actor": "templar", "metric": "spell_damage_total", "spell": 806835, "target": "healthy", "relative_to": "control_damage_before", "ratio_to": "control_heal", "save_as": "control_damage_per_heal"},
     {"action": "reset_cooldown", "actor": "templar", "spell": 806835},
     {"action": "set_power", "actor": "templar", "power": 3, "value": 100},
