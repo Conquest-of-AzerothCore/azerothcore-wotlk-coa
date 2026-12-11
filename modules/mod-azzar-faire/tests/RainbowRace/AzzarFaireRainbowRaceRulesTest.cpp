@@ -160,11 +160,22 @@ TEST(AzzarFaireRainbowRace, FinishRewardsMatchTheLua)
     EXPECT_FALSE(second.winner);
 }
 
-TEST(AzzarFaireRainbowRace, LeaversDoNotCountForTheWinnerAchievement)
+TEST(AzzarFaireRainbowRace, ASoloRaceHasNoWin)
+{
+    FinishReward const solo = FinishRewards(1, 0, 1);
+    EXPECT_EQ(solo.tickets, 300u);
+    EXPECT_EQ(solo.runes, 0u);
+    EXPECT_FALSE(solo.winner);
+    EXPECT_TRUE(solo.firstMatch);
+    EXPECT_TRUE(solo.safeRoad);
+}
+
+TEST(AzzarFaireRainbowRace, ARaceLeftWithOneRacerHasNoWin)
 {
     EXPECT_TRUE(FinishRewards(1, 0, 2).winner);
+    EXPECT_EQ(FinishRewards(1, 0, 2).runes, 4000u);
     EXPECT_FALSE(FinishRewards(1, 0, 1).winner);
-    EXPECT_EQ(FinishRewards(1, 0, 1).tickets, 500u);
+    EXPECT_EQ(FinishRewards(1, 0, 1).runes, 0u);
 }
 
 TEST(AzzarFaireRainbowRace, NitroStagesStepDown)

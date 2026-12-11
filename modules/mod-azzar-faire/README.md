@@ -39,7 +39,7 @@ rewards that do not fit in the bags arrive by mail.
 | Duck Hunt | Takk (371936) | 960 | Cannons against ducks, frogs and bears; the team reaches a points target per round. |
 | Vertical Ascent | Belle (371937) | 960 | A lobby with nine course portals; climb a course in a suit to the goal before the time runs out. |
 | Wonka Wonka! | Otto Wonka (99730) | 960 | Mounted rounds collecting wonkas while dodging hydras, storms and bombs; the round reward is paid at round end. |
-| Rainbow Race | Brumm (371923) | 960 | Three-lap kart race with items, coins and speed pads; places 1 to 3 earn tickets and runes. |
+| Rainbow Race | Brumm (371923) | 960 | Three-lap kart race with items, coins and speed pads; finishers earn tickets, and the winner's tickets, runes and Winner need a second racer from another address still in the race. |
 | Bullet Romper | Rikky (371921) | 960 | Mechas against the Fel Reaver; its health scales with the players still in the fight. |
 | Shadow Eye | Snagg (371922) | 960 | Seven rounds collecting Light Crystals on dwarf mounts while dodging the void. |
 | A.B.Y.S.S. | Mizzle (371920) | 968 | Survive the serpent's phases on a breaking floor; out-of-lives tickets are paid at match end. |

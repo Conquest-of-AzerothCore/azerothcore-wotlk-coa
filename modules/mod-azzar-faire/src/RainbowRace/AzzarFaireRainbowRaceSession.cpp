@@ -17,6 +17,7 @@
 #include <algorithm>
 #include <cmath>
 #include <numbers>
+#include <set>
 
 namespace AzzarFaire::RainbowRace
 {
@@ -1353,7 +1354,11 @@ namespace AzzarFaire::RainbowRace
             member.name, PlaceName(member.place), FormatClock(_now - _startedAt), member.falls);
         ClearItems(member);
 
-        FinishReward const reward = FinishRewards(member.place, member.falls, uint32(_members.size()));
+        std::set<std::string> addresses;
+        for (Member const& racer : _members)
+            if (Player* present = GetPlayer(racer))
+                addresses.insert(present->GetSession()->GetRemoteAddress());
+        FinishReward const reward = FinishRewards(member.place, member.falls, uint32(addresses.size()));
         AzzarFaire::GiveItem(player, ItemTicket, reward.tickets);
         if (reward.runes)
             AzzarFaire::GiveItem(player, ItemRune, reward.runes);

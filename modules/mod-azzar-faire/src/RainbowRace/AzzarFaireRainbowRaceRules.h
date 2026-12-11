@@ -955,14 +955,15 @@ namespace AzzarFaire::RainbowRace
         bool winner = false;
     };
 
-    constexpr FinishReward FinishRewards(uint32_t place, uint32_t falls, uint32_t racersPresent)
+    constexpr FinishReward FinishRewards(uint32_t place, uint32_t falls, uint32_t distinctRacers)
     {
+        bool const won = place == 1 && distinctRacers >= 2;
         FinishReward reward;
-        reward.tickets = place == 1 ? WinTickets : Tickets;
-        reward.runes = place == 1 ? WinRunes : 0;
+        reward.tickets = won ? WinTickets : Tickets;
+        reward.runes = won ? WinRunes : 0;
         reward.firstMatch = true;
         reward.safeRoad = falls == 0;
-        reward.winner = place == 1 && racersPresent >= 2;
+        reward.winner = won;
         return reward;
     }
 
