@@ -400,7 +400,8 @@ ACTIONS = {
     'remove_friend': ({'actor', 'target'}, {'actor', 'target'}),
     'die': ({'actor'}, {'actor', 'revived', 'pet'}),
     'release_spirit': ({'actor'}, {'actor', 'refused'}),
-    'cast_charm': ({'actor', 'spell'}, {'actor', 'spell', 'target', 'pet', 'destination', 'destination_unit'}),
+    'cast_charm': ({'actor', 'spell'}, {'actor', 'spell', 'target', 'pet', 'destination', 'destination_unit',
+                                        'trajectory'}),
     'gossip_hello': ({'actor'}, {'actor', 'target', 'entry'}),
     'banker_activate': ({'actor'}, {'actor', 'target', 'owner', 'entry'}),
     'personal_bank_open': ({'actor', 'entry'}, {'actor', 'entry'}),
@@ -963,6 +964,10 @@ def validate(scenario, clock=REAL_CLOCK):
         if 'destination_unit' in step:
             require(step['destination_unit'] in actor_ids and 'destination' not in step,
                     f'{where}: destination_unit names a scenario unit, in place of destination')
+        if 'trajectory' in step:
+            keys(step['trajectory'], {'elevation', 'speed'}, {'elevation', 'speed'}, f'{where}.trajectory')
+            number(step['trajectory']['elevation'], f'{where}.trajectory.elevation', -1.6, 1.6)
+            number(step['trajectory']['speed'], f'{where}.trajectory.speed', 0.1, 1000)
         if 'destination' in step:
             destination = step['destination']
             keys(destination, {'x', 'y', 'z'}, {'x', 'y', 'z'}, f'{where}.destination')

@@ -10351,6 +10351,7 @@ private:
                 record.put("destination_x", unit->GetPositionX());
                 record.put("destination_y", unit->GetPositionY());
             }
+            auto const trajectory = step.get_child_optional("trajectory");
             record.put("spell_active", caster->IsPlayer() ? caster->ToPlayer()->HasActiveSpell(spell) :
                 caster->HasSpell(spell));
             record.put("line_of_sight", caster->IsWithinLOSInMap(target));
@@ -10366,7 +10367,7 @@ private:
             {
                 if (action == "cast_charm")
                     packet << caster->GetGUID();
-                packet << uint8(++_castCount) << spell << uint8(0);
+                packet << uint8(++_castCount) << spell << uint8(trajectory ? 0x02 : 0);
             }
             else
             {
@@ -10376,6 +10377,8 @@ private:
                 packet << item->GetGUID() << uint32(0) << uint8(0);
             }
             targets.Write(packet);
+            if (trajectory && action != "use_item")
+                packet << trajectory->get<float>("elevation") << trajectory->get<float>("speed") << uint8(0);
             if (action == "cast" || action == "cast_no_target")
             {
                 Actor& actor = _actors.at(step.get<std::string>("actor"));
