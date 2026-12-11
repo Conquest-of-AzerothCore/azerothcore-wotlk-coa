@@ -32,12 +32,21 @@
     { "action": "use_item", "actor": "eater", "item": 558789, "spell": 255944 },
     {
       "action": "assert",
-      "label": "Exactly one side effect after eating",
+      "label": "A side effect after eating",
       "actor": "eater",
       "metric": "carried_aura_count",
       "spells": [255939, 255940, 255941, 255947],
       "equals": 1,
       "within_ms": 3000
+    },
+    { "action": "wait", "label": "Wait through the side effect window", "ms": 1000 },
+    {
+      "action": "assert",
+      "label": "Still exactly one side effect",
+      "actor": "eater",
+      "metric": "carried_aura_count",
+      "spells": [255939, 255940, 255941, 255947],
+      "equals": 1
     }
   ]
 }

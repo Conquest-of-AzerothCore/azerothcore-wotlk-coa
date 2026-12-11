@@ -196,7 +196,7 @@ METRICS = TIMELINE_METRICS | EVENT_TIME_METRICS | SPELL_DAMAGE_METRICS | SPELL_H
     'voidportal_group',
     'carried_money', 'equipped_durability',
     'channel_object_entry',
-    'quest_rewarded', 'has_achievement', 'has_title', 'spell_damage_taken', 'melee_damage_taken', 'spell_healing_taken',
+    'quest_rewarded', 'has_achievement', 'achievement_criteria_progress', 'has_title', 'spell_damage_taken', 'melee_damage_taken', 'spell_healing_taken',
     'spell_hit_bonus_taken', 'rooted', 'stunned', 'distracted', 'school_prohibited', 'spell_cast_count',
     'spell_go_count',
     'cast_failure', 'guid_counter', 'game_time_ms',
@@ -309,7 +309,7 @@ METRIC_FIELDS = {'actor', 'metric', 'notice', 'spell', 'power', 'field', 'mask',
                  'base', 'key', 'index', 'pet', 'critical', 'target_pet', 'periodic', 'name', 'text',
                  'min_distance', 'owner_display', 'creator_only', 'caster_entry', 'ranged_weapon_subclass',
                  'sheath_state', 'skill', 'amount', 'healing', 'absorb',
-                 'cache', 'table', 'exclude', 'dungeon', 'source', 'opcode', 'from', 'slot', 'achievement', 'title',
+                 'cache', 'table', 'exclude', 'dungeon', 'source', 'opcode', 'from', 'slot', 'achievement', 'criteria', 'title',
                  'type_mask', 'hit_mask', 'spell_type_mask', 'items',
                  'phase_mask', 'trigger_spell', 'trials', 'incoming', 'heal', 'quality', 'heroic',
                  'row', 'offset', 'skip_strings', 'from_end', 'x', 'y', 'min_required_level', 'max_required_level',
@@ -981,7 +981,7 @@ def validate(scenario, clock=REAL_CLOCK):
                     number(step[key], f'{where}.{key}', -17000, 17000)
             require(type(step.get('ignore_access', False)) is bool, f'{where}: ignore_access must be boolean')
         for key in ('spell', 'item', 'talent', 'count', 'entry', 'quest', 'id', 'challenge', 'level',
-                    'target_item', 'target_gameobject', 'achievement', 'title'):
+                    'target_item', 'target_gameobject', 'achievement', 'criteria', 'title'):
             if key in step:
                 number(step[key], f'{where}.{key}', 1, 2**31 - 1, True)
         for key, maximum in (('rank', 4), ('effect', 2), ('slot', 22),('power', 6), ('choice', 5),
@@ -1848,6 +1848,8 @@ def validate(scenario, clock=REAL_CLOCK):
                 require('quest' in step, f'{where}: metric needs quest')
             if metric == 'has_achievement':
                 require('achievement' in step, f'{where}: metric needs achievement')
+            if metric == 'achievement_criteria_progress':
+                require('criteria' in step, f'{where}: metric needs criteria')
             if metric == 'has_title':
                 require('title' in step, f'{where}: metric needs title')
             if metric == 'who_class':
@@ -2072,7 +2074,7 @@ def validate(scenario, clock=REAL_CLOCK):
                           'spell_damage_done', 'melee_damage_done',
                           'who_count', 'who_class', 'friend_status', 'friend_area', 'friend_notices',
                           'loot_count', 'loot_entry', 'loot_required_level', 'loot_item_level', 'loot_received',
-                          'loot_offered_item_count', 'quest_rewarded', 'has_achievement',
+                          'loot_offered_item_count', 'quest_rewarded', 'has_achievement', 'achievement_criteria_progress',
                           'loot_base_entry', 'loot_item_armor',
                           'carried_item_level', 'carried_item_required_level', 'carried_item_armor',
                           'carried_item_scaling_level', 'carried_item_stat',

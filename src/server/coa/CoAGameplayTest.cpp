@@ -7640,6 +7640,13 @@ private:
             return double(player->GetFreeInventorySpace());
         if (metric == "has_achievement")
             return player->HasAchieved(step.get<uint32>("achievement")) ? 1.0 : 0.0;
+        if (metric == "achievement_criteria_progress")
+        {
+            AchievementCriteriaEntry const* criteria = sAchievementCriteriaStore.LookupEntry(step.get<uint32>("criteria"));
+            Require(criteria != nullptr, "achievement_criteria_progress needs a criteria from Achievement_Criteria.dbc");
+            CriteriaProgress const* progress = player->GetAchievementMgr()->GetCriteriaProgress(criteria);
+            return progress ? double(progress->counter) : 0.0;
+        }
         if (metric == "has_title")
         {
             CharTitlesEntry const* title = sCharTitlesStore.LookupEntry(step.get<uint32>("title"));

@@ -1,6 +1,7 @@
 # mod-azzar-faire
 
-The Azzar Faire on Dawnrise Island (map 909) and its mini-games.
+The Azzar Faire on Dawnrise Island (map 909): the city portal switch and the Noggenfogger Candy. The Faire's world data
+is in the world database updates; its mini-games are not playable yet.
 
 ## Configuration
 
