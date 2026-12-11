@@ -475,9 +475,46 @@ class spell_ascension_templar_ability : public SpellScript
                                                SPELL_EFFECT_ASCENSION_MODIFY_COOLDOWN);
     }
 };
+
+class spell_ascension_templar_titanstrike : public SpellScript
+{
+    PrepareSpellScript(spell_ascension_templar_titanstrike);
+    uint32 _healthBeforeHit = 0;
+    void NoteHealthBeforeHit(SpellMissInfo)
+    {
+        Unit* target = GetHitUnit();
+        _healthBeforeHit = target ? target->GetHealth() : 0;
+    }
+    void HealOverkill()
+    {
+        Unit* caster = GetCaster();
+        int32 const dealt = GetHitDamage();
+        if (!caster || !caster->IsAlive() || dealt <= int32(_healthBeforeHit))
+            return;
+        SpellInfo const* info = GetSpellInfo();
+        float const multiplier = info->Effects[EFFECT_0].CalcValueMultiplier(GetOriginalCaster(), GetSpell());
+        auto leechHeal = [caster, info, multiplier](uint32 drained) {
+            uint32 const done =
+                caster->SpellHealingBonusDone(caster, info, uint32(drained * multiplier), HEAL, EFFECT_0);
+            return caster->SpellHealingBonusTaken(caster, info, done, HEAL);
+        };
+        uint32 const full = leechHeal(uint32(dealt));
+        uint32 const capped = leechHeal(_healthBeforeHit);
+        if (full <= capped)
+            return;
+        HealInfo healInfo(caster, caster, full - capped, info, info->GetSchoolMask());
+        caster->HealBySpell(healInfo);
+    }
+    void Register() override
+    {
+        BeforeHit += BeforeSpellHitFn(spell_ascension_templar_titanstrike::NoteHealthBeforeHit);
+        AfterHit += SpellHitFn(spell_ascension_templar_titanstrike::HealOverkill);
+    }
+};
 }
 void AddSC_AscensionTemplarAbilities()
 {
     new templar_casts();
     RegisterSpellScript(spell_ascension_templar_ability);
+    RegisterSpellScript(spell_ascension_templar_titanstrike);
 }
