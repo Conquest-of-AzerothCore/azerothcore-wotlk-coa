@@ -444,6 +444,7 @@ constexpr std::array<std::pair<uint32, uint32>, 1> REAPER_ONE_SOUL_CONSUMERS =
 constexpr std::size_t APPEARANCE_CATEGORY_COUNT = 69;
 constexpr uint32 APPEARANCE_CATEGORY_AMMUNITION = 32;
 constexpr uint32 APPEARANCE_CATEGORY_ITEM_SET = 55;
+constexpr uint32 ITEM_SET_ROSETHORN_RITES_OF_THE_HEXFLAME_COVEN = 61212;
 constexpr uint32 APPEARANCE_CATEGORY_SHADOWHOUND = 68;
 constexpr uint32 APPEARANCE_CATEGORY_NECROMANCER_LICH_FORM = 67;
 constexpr uint32 APPEARANCE_CATEGORY_AQUATIC_FORM = 20;
@@ -6909,6 +6910,7 @@ public:
     _serverPetAppearancePatches.clear();
     _illusionAppearancePatches.clear();
     _itemSetCollisionPatches.clear();
+    _setPieceCategoryPatches.clear();
     _incarnationCategories.clear();
     _petCategories.clear();
     _petTokens.clear();
@@ -7029,6 +7031,18 @@ public:
         if (itemId)
           items.push_back(itemId);
       }
+    }
+    for (std::array<uint32, 17> patch : itemSetCollisionCandidates)
+    {
+      ItemTemplate const* item = sObjectMgr->GetItemTemplate(patch[8]);
+      if (!item || item->ItemSet != ITEM_SET_ROSETHORN_RITES_OF_THE_HEXFLAME_COVEN)
+        continue;
+      uint32 const category = AscensionItemAppearanceAliases::CategoryFromInventoryType(item->InventoryType);
+      if (!category || category == patch[5])
+        continue;
+      patch[5] = category;
+      _appearances[patch[0]].PrimaryCategory = category;
+      _setPieceCategoryPatches.push_back(patch);
     }
     for (auto& patch : illusionCandidates)
       if (_itemSetItems.contains(patch[8]))
@@ -7188,6 +7202,7 @@ public:
     SendWoodworkingAppearanceCatalog(player);
     SendAppearancePatches(player, _illusionAppearancePatches, "APPEARANCE_DISPLAY_TYPE_ITEM_ENCHANT");
     SendAppearancePatches(player, _itemSetCollisionPatches, "APPEARANCE_DISPLAY_TYPE_ITEM");
+    SendAppearancePatches(player, _setPieceCategoryPatches, "APPEARANCE_DISPLAY_TYPE_ITEM");
 
     std::shared_ptr<PlayerCollectionState> state = TakeLoginState(player);
     if (!state)
@@ -9795,6 +9810,7 @@ private:
   std::vector<std::array<uint32, 17>> _serverPetAppearancePatches;
     std::vector<std::array<uint32, 17>> _illusionAppearancePatches;
     std::vector<std::array<uint32, 17>> _itemSetCollisionPatches;
+    std::vector<std::array<uint32, 17>> _setPieceCategoryPatches;
     std::vector<std::array<uint32, 3>> _woodworkingItemAppearancePatches;
     std::mutex _woodworkingRowMutex;
     std::unordered_map<uint32, std::unordered_set<uint32>> _sentWoodworkingItems;
