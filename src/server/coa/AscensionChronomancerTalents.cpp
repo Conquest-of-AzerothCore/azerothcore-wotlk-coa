@@ -810,6 +810,8 @@ void ApplyAscensionChronomancerTalentContracts(SpellInfo* info)
         info->AttributesEx2 |= SPELL_ATTR2_CANT_CRIT;
         info->AscensionInheritsResolvedAmount = true;
     }
+    if (info->Id == SPELL_HASTEN)
+        info->AttributesEx2 |= SPELL_ATTR2_ALLOW_LOW_LEVEL_BUFF;
     if (info->Id != SPELL_SHIMMER)
         return;
     info->Effects[EFFECT_1].BasePoints = info->Effects[EFFECT_0].BasePoints;
