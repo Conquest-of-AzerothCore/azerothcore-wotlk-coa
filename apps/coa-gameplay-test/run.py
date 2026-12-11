@@ -135,7 +135,7 @@ METRICS = TIMELINE_METRICS | EVENT_TIME_METRICS | SPELL_DAMAGE_METRICS | SPELL_H
     'account_character_count', 'account_other_item_count', 'account_other_bank_item_count',
     'personal_bank_money', 'personal_bank_money_row', 'personal_bank_tab_rows',
     'account_other_mail_count', 'account_other_foreign_mail_count', 'account_other_at_login_flag',
-    'mail_pool_item_count', 'notifications', 'notification_contains',
+    'mail_pool_item_count', 'notifications', 'notification_contains', 'area_message_contains',
     'bank_bag_slots', 'bank_shows', 'bank_item_count', 'guild_bank_tabs',
     'system_messages',
     'system_message_contains', 'whispers_received', 'whisper_contains', 'challenge_start_responses',
@@ -1841,7 +1841,7 @@ def validate(scenario, clock=REAL_CLOCK):
                     number(step['owner_id'], f'{where}.owner_id', 1, 2**63 - 1, True)
             if metric == 'mail_pool_item_count':
                 require('cache' in step, f'{where}: metric needs the cache item it checks against')
-            if metric == 'notification_contains':
+            if metric in ('notification_contains', 'area_message_contains'):
                 require(isinstance(step.get('text'), str) and step['text'].strip(),
                         f'{where}: metric needs the text to look for')
             if metric == 'quest_rewarded':

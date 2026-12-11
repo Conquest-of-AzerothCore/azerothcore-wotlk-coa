@@ -1569,6 +1569,7 @@ struct Actor
     std::vector<std::pair<ObjectGuid, std::string>> whispers;
     uint32 notifications = 0;
     std::vector<std::string> notificationTexts;
+    std::vector<std::string> areaMessageTexts;
     uint32 challengeStartResponses = 0;
     uint32 challengeStartLastCode = 0;
     std::map<uint64, std::map<uint16, uint32>> unitValues;
@@ -2209,6 +2210,15 @@ void ObservePacket(Actor& actor, WorldPacket const& packet)
         std::string text;
         notice >> text;
         actor.notificationTexts.push_back(text);
+    }
+    if (packet.GetOpcode() == SMSG_AREA_TRIGGER_MESSAGE)
+    {
+        WorldPacket notice(packet);
+        uint32 length = 0;
+        notice >> length;
+        std::string text;
+        notice >> text;
+        actor.areaMessageTexts.push_back(text);
     }
     if (packet.GetOpcode() == SMSG_COA_CHALLENGE_START_RESPONSE)
     {
@@ -7214,6 +7224,13 @@ private:
         }
         if (metric == "notifications")
             return double(_actors.at(step.get<std::string>("actor")).notifications);
+        if (metric == "area_message_contains")
+        {
+            std::string const needle = step.get<std::string>("text");
+            auto const& lines = _actors.at(step.get<std::string>("actor")).areaMessageTexts;
+            return std::any_of(lines.begin(), lines.end(), [&needle](std::string const& line)
+                { return line.find(needle) != std::string::npos; }) ? 1.0 : 0.0;
+        }
         if (metric == "notification_contains")
         {
             std::string const needle = step.get<std::string>("text");

@@ -726,7 +726,8 @@ whose sender is not the receiver. `account_other_at_login_flag` takes an `AtLogi
 those characters that carry it in the database. `notifications` counts the
 centre-screen notices a session has been sent and `notification_contains` takes `text` and returns
 whether one carried it, which is how a test proves a player was told something in the middle of the
-screen and not only in chat. The cache metrics are `carried_pool_item_count` (needs `cache`,
+screen and not only in chat. `area_message_contains` takes `text` the same way for the yellow centre-screen
+area messages (`SMSG_AREA_TRIGGER_MESSAGE`) a session has been sent. The cache metrics are `carried_pool_item_count` (needs `cache`,
 optional `table`: `prestigious`, `callboard`, or `loot` for the cache's item loot and its references, and
 optional `min_required_level`/`max_required_level` that keep only carried items in that range; optional
 `dominant_stat` keeps items whose strongest of Agility 3, Strength 4, Intellect 5 and Spirit 6 is that stat,

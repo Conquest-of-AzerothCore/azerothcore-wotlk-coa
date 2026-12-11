@@ -1,4 +1,5 @@
 #include "AzzarFairePortal.h"
+#include "AzzarFaireDuckHuntSession.h"
 #include "Chat.h"
 #include "CommandScript.h"
 #include <string_view>
@@ -61,6 +62,7 @@ public:
         static ChatCommandTable azzarTable =
         {
             { "portal", portalTable },
+            { "duckhunt", AzzarFaire::DuckHunt::CommandTable() },
         };
         static ChatCommandTable commandTable =
         {
