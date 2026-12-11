@@ -327,6 +327,8 @@ namespace
             if (Creature const* creature = unit->ToCreature())
                 boss = IsWorldBossCreature(creature) || creature->IsDungeonBoss();
             UnitSnapshot const snapshot{ unit->GetEntry(), ownerGuid.GetRawValue(), unit->IsPet(), boss };
+            if (snapshot.boss && std::find(bossGuids.begin(), bossGuids.end(), guid) == bossGuids.end())
+                bossGuids.push_back(guid);
             if (!units.NeedsEmit(guid, snapshot))
                 return true;
             UnitEvent ev;
@@ -339,8 +341,6 @@ namespace
             if (!Push(timeMs, std::move(ev)))
                 return false;
             units.MarkEmitted(guid, snapshot);
-            if (snapshot.boss && std::find(bossGuids.begin(), bossGuids.end(), guid) == bossGuids.end())
-                bossGuids.push_back(guid);
             return true;
         }
 
@@ -394,7 +394,7 @@ namespace
                     encounterBossGuids.push_back(guid);
                     engaged = true;
                 }
-                if (engaged)
+                if (engaged && EnsureUnit(boss, timeMs))
                     sample(boss);
             }
         }
