@@ -304,8 +304,6 @@ class templar_casts : public AllSpellScript
                         Cast(player, target, SPELL_DISCIPLINED_MIND_DISPEL);
                     break;
                 }
-        if (hit && damage && Named(info, 804929))
-            Copy(player, player, 807414, damage);
         if (Named(info, 804929) && spell->GetScriptValue(801832))
             Cast(player, target, 801832);
         if (info->Id == 801832)
@@ -476,6 +474,20 @@ class spell_ascension_templar_ability : public SpellScript
     }
 };
 
+class spell_ascension_templar_argent_blade : public SpellScript
+{
+    PrepareSpellScript(spell_ascension_templar_argent_blade);
+    void HealDealt()
+    {
+        if (Player* player = Owner(GetCaster()); player && GetHitDamage() > 0)
+            Copy(player, player, 807414, uint32(GetHitDamage()));
+    }
+    void Register() override
+    {
+        AfterHit += SpellHitFn(spell_ascension_templar_argent_blade::HealDealt);
+    }
+};
+
 class spell_ascension_templar_titanstrike : public SpellScript
 {
     PrepareSpellScript(spell_ascension_templar_titanstrike);
@@ -516,5 +528,6 @@ void AddSC_AscensionTemplarAbilities()
 {
     new templar_casts();
     RegisterSpellScript(spell_ascension_templar_ability);
+    RegisterSpellScript(spell_ascension_templar_argent_blade);
     RegisterSpellScript(spell_ascension_templar_titanstrike);
 }
