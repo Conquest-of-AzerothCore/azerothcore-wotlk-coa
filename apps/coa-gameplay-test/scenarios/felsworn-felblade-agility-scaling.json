@@ -1,0 +1,143 @@
+{
+  "schema": 1,
+  "name": "Felblade adds Agility to Fel Fireball, Sargeron Smite and Twin Slice",
+  "contract": [
+    "Felblade 574146 (level 40 passive) makes Fel Fireball, Sargeron Smite and Twin Slice additionally scale with Agility; its client aura 804105 only carries placeholder 1-point modifiers, so the amount is server side.",
+    "Recorded Ascension combat logs put level 60 Fel Fireball 501288 non-critical hits at 1.4k-1.6k median against a 499-532 base and no spell power conversion; the per-Agility factors 2.5 (Fel Fireball), 1.0 (Sargeron Smite) and 0.5 (each Twin Slice strike) are estimates from those logs.",
+    "With Agility raised to about 1000 through the Agility aura 8115, the effect-0 value gained by learning Felblade, divided by Agility, must match each factor within the spell's random die range."
+  ],
+  "timeout_ms": 60000,
+  "players": [
+    {
+      "id": "f",
+      "race": 1,
+      "class": 14,
+      "level": 60,
+      "allow_regeneration": false
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "learn",
+      "actor": "f",
+      "spell": 501288
+    },
+    {
+      "action": "learn",
+      "actor": "f",
+      "spell": 501321
+    },
+    {
+      "action": "learn",
+      "actor": "f",
+      "spell": 801901
+    },
+    {
+      "action": "assert",
+      "actor": "f",
+      "metric": "aura",
+      "spell": 574146,
+      "equals": 0,
+      "label": "The fixture starts without Felblade"
+    },
+    {
+      "action": "set_aura",
+      "actor": "f",
+      "spell": 8115,
+      "stacks": 1,
+      "amount": 1000
+    },
+    {
+      "action": "assert",
+      "actor": "f",
+      "metric": "stat",
+      "stat": 1,
+      "min": 1000,
+      "label": "Agility is raised to at least 1000"
+    },
+    {
+      "action": "snapshot",
+      "actor": "f",
+      "metric": "stat",
+      "stat": 1,
+      "save_as": "agility"
+    },
+    {
+      "action": "snapshot",
+      "actor": "f",
+      "metric": "spell_effect_value",
+      "spell": 501288,
+      "effect": 0,
+      "save_as": "fireball_before"
+    },
+    {
+      "action": "snapshot",
+      "actor": "f",
+      "metric": "spell_effect_value",
+      "spell": 501321,
+      "effect": 0,
+      "save_as": "smite_before"
+    },
+    {
+      "action": "snapshot",
+      "actor": "f",
+      "metric": "spell_effect_value",
+      "spell": 808303,
+      "effect": 0,
+      "save_as": "twin_before"
+    },
+    {
+      "action": "learn",
+      "actor": "f",
+      "spell": 574146
+    },
+    {
+      "action": "assert",
+      "actor": "f",
+      "metric": "aura",
+      "spell": 574146,
+      "equals": 1,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "actor": "f",
+      "metric": "spell_effect_value",
+      "spell": 501288,
+      "effect": 0,
+      "relative_to": "fireball_before",
+      "ratio_to": "agility",
+      "min": 2.46,
+      "max": 2.54,
+      "label": "Felblade adds 2.5 x Agility to Fel Fireball"
+    },
+    {
+      "action": "assert",
+      "actor": "f",
+      "metric": "spell_effect_value",
+      "spell": 501321,
+      "effect": 0,
+      "relative_to": "smite_before",
+      "ratio_to": "agility",
+      "min": 0.96,
+      "max": 1.04,
+      "label": "Felblade adds 1.0 x Agility to Sargeron Smite"
+    },
+    {
+      "action": "assert",
+      "actor": "f",
+      "metric": "spell_effect_value",
+      "spell": 808303,
+      "effect": 0,
+      "relative_to": "twin_before",
+      "ratio_to": "agility",
+      "min": 0.49,
+      "max": 0.51,
+      "label": "Felblade adds 0.5 x Agility to each Twin Slice strike"
+    }
+  ]
+}

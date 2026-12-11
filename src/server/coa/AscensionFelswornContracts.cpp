@@ -567,8 +567,12 @@ class felsworn_scaling : public UnitScript
             value = player->GetStat(STAT_SPIRIT);
         if (info->Id == 500531)
             value = player->GetTotalAttackPowerValue(BASE_ATTACK) * (index == 0 ? .5f : .05f);
-        if (player->HasAura(574146) && index == 0 && (Named(info, 801312) || Named(info, 802060) || Twin(info)))
-            value += terms.Stat(STAT_AGILITY) * .20f;
+        if (player->HasAura(574146) && index == 0 && Named(info, 801312))
+            value += terms.Stat(STAT_AGILITY) * 2.5f;
+        if (player->HasAura(574146) && index == 0 && Named(info, 802060))
+            value += terms.Stat(STAT_AGILITY);
+        if (player->HasAura(574146) && index == 0 && Twin(info))
+            value += terms.Stat(STAT_AGILITY) * .5f;
         if (player->HasAura(574145) && index == 0 && (Named(info, 802060) || Twin(info)))
             value += terms.Stat(STAT_AGILITY) * .15f;
         if (Named(info, HATEFORGED_BARRIER) && index == 0 && player->HasAura(PURE_HATRED))
