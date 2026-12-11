@@ -178,6 +178,7 @@ class aura_ascension_venomancer_lifecycle : public AuraScript
         if (!First(effect))
             return;
         bool expired = GetTargetApplication()->GetRemoveMode() == AURA_REMOVE_BY_EXPIRE;
+        bool broken = GetTargetApplication()->GetRemoveMode() == AURA_REMOVE_BY_DEFAULT;
         if (id == Weaver || id == 800912)
             target->ApplySpellImmune(id,IMMUNITY_MECHANIC,MECHANIC_POLYMORPH,false);
         if (Named(GetSpellInfo(),804983))
@@ -204,7 +205,7 @@ class aura_ascension_venomancer_lifecycle : public AuraScript
                     value->SetAmount(stored);
             }
         }
-        if (id == 504867 && expired)
+        if (id == 504867 && (expired || broken))
             Copy(player,target,504869,uint32(std::max(0,GetAura()->GetEffect(EFFECT_1)->GetAmount())));
         if (id == 800921)
             ExitParasite(player);
