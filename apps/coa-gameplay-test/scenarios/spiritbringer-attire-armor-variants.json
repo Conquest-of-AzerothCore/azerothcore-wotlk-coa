@@ -1,0 +1,124 @@
+{
+  "schema": 1,
+  "name": "Spiritbringer Attire hands out the five alternative armor pieces of its item set",
+  "contract": "Item set 5009 (Spiritbringer Attire) has 14 armor pieces, but Spiritbringer Attire (299774) listed only the nine from its VanityCollection row in ethereal_bazaar_set_cache. rev_20261211_30 adds the Mantle, Buckle, Halter, Cape and Leggings (idx 9-13). The Leggings are #11600. Expected: opening 299774 hands out all 14 pieces and consumes the box.",
+  "timeout_ms": 60000,
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 29,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let login hooks settle",
+      "ms": 3000
+    },
+    {
+      "action": "add_item",
+      "actor": "p",
+      "item": 299774
+    },
+    {
+      "action": "add_item",
+      "label": "An 18-slot bag for the pieces",
+      "actor": "p",
+      "item": 14156
+    },
+    {
+      "action": "equip",
+      "actor": "p",
+      "item": 14156,
+      "slot": 19
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: at least 14 slots are free",
+      "actor": "p",
+      "metric": "free_inventory_slots",
+      "min": 14
+    },
+    {
+      "action": "use_item",
+      "label": "Open Spiritbringer Attire",
+      "actor": "p",
+      "item": 299774,
+      "spell": 60034
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "the box opens without being refused",
+      "actor": "p",
+      "metric": "cast_failure",
+      "spell": 60034,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "the original Spiritbringer Vestments 295320 is handed out",
+      "actor": "p",
+      "metric": "item_count",
+      "item": 295320,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Spiritbringer Mantle 295325 (shoulders) is handed out",
+      "actor": "p",
+      "metric": "item_count",
+      "item": 295325,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Spiritbringer Buckle 295326 (waist) is handed out",
+      "actor": "p",
+      "metric": "item_count",
+      "item": 295326,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Spiritbringer Halter 295327 (shirt) is handed out",
+      "actor": "p",
+      "metric": "item_count",
+      "item": 295327,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Spiritbringer Cape 295328 (back) is handed out",
+      "actor": "p",
+      "metric": "item_count",
+      "item": 295328,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Spiritbringer Leggings 295368 (legs) is handed out",
+      "actor": "p",
+      "metric": "item_count",
+      "item": 295368,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "the box itself is consumed",
+      "actor": "p",
+      "metric": "item_count",
+      "item": 299774,
+      "equals": 0
+    }
+  ]
+}
