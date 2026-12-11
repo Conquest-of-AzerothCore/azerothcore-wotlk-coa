@@ -8,7 +8,12 @@
     "it running (#1473, witch-hunter-channels-break-on-other-abilities). The report: the dash only happened after",
     "Frenzy ended. Expected: the Vault dash covers its ground at once, so the caster is at least 10 yd closer to a",
     "dummy 35 yd ahead within 1.5 s of the Vault cast, while Twilight Frenzy is still channelling. A dash held",
-    "until the channel ends moves the caster only about 5 s after the Frenzy cast and fails the distance read."
+    "until the channel ends moves the caster only about 5 s after the Frenzy cast and fails the distance read.",
+    "Dash length: the Vault script (AscensionWitchHunterAbilities.cpp, id 500085) leaps 15 * run speed rate yd;",
+    "Vault's Spell.dbc effects carry no movement, and Twilight Frenzy's SPELL_AURA_MOD_INCREASE_SPEED amount is 0",
+    "(EffectBasePoints[1] -1 + EffectDieSides[1] 1), so the rate stays 1 and one dash is 15 yd. Once the dash has",
+    "settled and again after the channel ends, the caster is 13.5 to 16.5 yd closer than before the Vault: a",
+    "doubled dash (30 yd) or a second leg relaunched after the channel fails the endpoint."
   ],
   "timeout_ms": 90000,
   "players": [
@@ -33,6 +38,11 @@
     {"action": "assert", "label": "SETUP: Vault was cast", "actor": "hunter", "metric": "cooldown_ms", "spell": 500085, "min": 1, "within_ms": 1000},
     {"action": "assert", "label": "DISCRIMINATING: the Vault dash moves the caster at least 10 yd at once", "actor": "hunter", "metric": "distance_2d", "target": "dummy", "relative_to": "before_vault", "max": -10, "within_ms": 1500},
     {"action": "assert", "label": "Twilight Frenzy is still channelling after the dash", "actor": "hunter", "metric": "cast_remaining_ms", "spell": 805751, "min": 1},
-    {"action": "assert", "label": "The Twilight Frenzy aura is still up after the dash", "actor": "hunter", "metric": "aura", "spell": 805751, "equals": 1}
+    {"action": "assert", "label": "The Twilight Frenzy aura is still up after the dash", "actor": "hunter", "metric": "aura", "spell": 805751, "equals": 1},
+    {"action": "wait", "label": "Let the dash settle", "ms": 1000},
+    {"action": "assert", "label": "DISCRIMINATING: one Vault dash of 15 yd, not more", "actor": "hunter", "metric": "distance_2d", "target": "dummy", "relative_to": "before_vault", "min": -16.5, "max": -13.5},
+    {"action": "assert", "label": "SETUP: Twilight Frenzy has ended", "actor": "hunter", "metric": "cast_remaining_ms", "spell": 805751, "equals": 0, "within_ms": 6000},
+    {"action": "wait", "label": "Leave time for a dash leg held until the channel ends", "ms": 1000},
+    {"action": "assert", "label": "DISCRIMINATING: no second dash after the channel ends", "actor": "hunter", "metric": "distance_2d", "target": "dummy", "relative_to": "before_vault", "min": -16.5, "max": -13.5}
   ]
 }
