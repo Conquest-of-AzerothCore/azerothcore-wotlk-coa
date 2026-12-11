@@ -186,15 +186,27 @@ void ReplicateShiftingChaos(Player* player, Unit* target, uint32 damage)
             int32(std::min<uint64>(amount, std::numeric_limits<int32>::max())), target, true, nullptr, chaos);
 }
 
+void ReplicateMeltReality(Player* player, Unit* target, uint32 damage)
+{
+    SpellInfo const* value = sSpellMgr->GetSpellInfo(SPELL_MELT_COPY_VALUE);
+    if (!value || !player || player->GetMap() != target->GetMap() || !player->InSamePhase(target) ||
+        !player->IsValidAttackTarget(target))
+        return;
+    uint64 amount = uint64(damage) * std::max(0, value->Effects[EFFECT_0].CalcValue(player)) / 100;
+    if (amount)
+        player->CastCustomSpell(SPELL_MELT_COPY, SPELLVALUE_BASE_POINT0,
+            int32(std::min<uint64>(amount, std::numeric_limits<int32>::max())), target, true);
+}
+
 class chronomancer_melt_periodic : public UnitScript
 {
 public:
     chronomancer_melt_periodic() : UnitScript("chronomancer_melt_periodic", true,
         {UNITHOOK_ON_PERIODIC_DAMAGE_RESULT}) { }
 
-    void OnPeriodicDamageResult(Unit* target, Unit*, uint32 damage, SpellInfo const*) override
+    void OnPeriodicDamageResult(Unit* target, Unit* attacker, uint32 damage, SpellInfo const*) override
     {
-        if (!target || !target->IsInWorld() || !damage)
+        if (attacker || !target || !target->IsInWorld() || !damage)
             return;
         std::vector<ObjectGuid> owners;
         for (auto const& pair : target->GetAppliedAuras())
@@ -204,19 +216,31 @@ public:
                 std::find(owners.begin(), owners.end(), aura->GetCasterGUID()) == owners.end())
                 owners.push_back(aura->GetCasterGUID());
         }
-        SpellInfo const* value = sSpellMgr->GetSpellInfo(SPELL_MELT_COPY_VALUE);
-        if (!value)
-            return;
         for (ObjectGuid const& guid : owners)
-            if (Player* player = SecondaryChronomancer(ObjectAccessor::GetUnit(*target, guid));
-                player && player->GetMap() == target->GetMap() && player->InSamePhase(target) &&
-                player->IsValidAttackTarget(target))
-            {
-                uint64 amount = uint64(damage) * std::max(0, value->Effects[EFFECT_0].CalcValue(player)) / 100;
-                if (amount)
-                    player->CastCustomSpell(SPELL_MELT_COPY, SPELLVALUE_BASE_POINT0,
-                        int32(std::min<uint64>(amount, std::numeric_limits<int32>::max())), target, true);
-            }
+            ReplicateMeltReality(SecondaryChronomancer(ObjectAccessor::GetUnit(*target, guid)), target, damage);
+    }
+};
+
+class aura_ascension_melt_reality_replication : public AuraScript
+{
+    PrepareAuraScript(aura_ascension_melt_reality_replication);
+
+    bool CheckProc(ProcEventInfo& event)
+    {
+        DamageInfo const* damage = event.GetDamageInfo();
+        return !event.GetProcSpell() && damage && damage->GetDamage() && GetTarget()->IsInWorld();
+    }
+
+    void Replicate(ProcEventInfo& event)
+    {
+        PreventDefaultAction();
+        ReplicateMeltReality(SecondaryChronomancer(GetCaster()), GetTarget(), event.GetDamageInfo()->GetDamage());
+    }
+
+    void Register() override
+    {
+        DoCheckProc += AuraCheckProcFn(aura_ascension_melt_reality_replication::CheckProc);
+        OnProc += AuraProcFn(aura_ascension_melt_reality_replication::Replicate);
     }
 };
 
@@ -995,6 +1019,7 @@ void AddSC_AscensionChronomancerSecondary()
     new chronomancer_hasted_periods();
     new chronomancer_timerend_lifespan();
     RegisterSpellScript(spell_ascension_melt_copy);
+    RegisterSpellScript(aura_ascension_melt_reality_replication);
     RegisterSpellScript(aura_ascension_desynchronization);
     RegisterSpellScript(aura_ascension_infinite_shield);
     RegisterSpellScript(aura_ascension_ahead_of_the_game);
