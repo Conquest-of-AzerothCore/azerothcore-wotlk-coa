@@ -2,7 +2,7 @@
 #define AZZAR_FAIRE_DUCK_HUNT_SESSION_H
 
 #include "AzzarFaireDuckHuntRules.h"
-#include "AzzarFaireDuckHuntStarts.h"
+#include "AzzarFaireGame.h"
 #include "ChatCommand.h"
 #include "ObjectGuid.h"
 #include "Position.h"
@@ -47,24 +47,25 @@ namespace AzzarFaire::DuckHunt
     constexpr uint32 SpellRide = 46598;
     constexpr uint32 EmoteBearThrow = 35;
 
-    class Session
+    class Session final : public GameSession
     {
     public:
         Session(InstanceMap* map, PendingStart start);
 
-        void Update(uint32 diff);
-        void OnPlayerEnter(Player* player);
-        void OnPlayerLeave(Player* player);
-        void OnCreatureRemove(Creature* creature);
+        Game GetGame() const override { return Game::DuckHunt; }
+        void Update(uint32 diff) override;
+        void OnPlayerEnter(Player* player) override;
+        void OnPlayerLeave(Player* player) override;
+        void OnCreatureRemove(Creature* creature) override;
         void OnShotHit(Creature* target, Unit* caster);
-        void OnPlayerShot(Unit* caster, Position const& dest);
+        void OnPlayerShot(Unit* caster, Position const& dest, uint32 flightMs);
         void SetReady(Player* player);
         void Leave(Player* player);
 
-        bool IsMember(ObjectGuid player) const;
+        bool IsMember(ObjectGuid player) const override;
         bool IsReady(ObjectGuid player) const;
         Phase GetPhase() const { return _phase; }
-        bool IsFinished() const { return _finished; }
+        bool IsFinished() const override { return _finished; }
 
         bool SkipCountdown();
         bool SetTimeLeft(uint32 seconds);
@@ -119,6 +120,17 @@ namespace AzzarFaire::DuckHunt
             uint32 hitAt = 0;
             ObjectGuid hitCannon;
         };
+
+        struct Shot
+        {
+            ObjectGuid cannon;
+            Point muzzle = {};
+            Point aim = {};
+            uint32 landsAt = 0;
+        };
+
+        void ResolveShot(Shot const& shot);
+        void LandShots();
 
         Member* FindMember(ObjectGuid player);
         Member const* FindMember(ObjectGuid player) const;
@@ -175,6 +187,7 @@ namespace AzzarFaire::DuckHunt
         std::unordered_map<ObjectGuid, Cannon> _cannons;
         std::unordered_map<ObjectGuid, Target> _targets;
         std::vector<ObjectGuid> _fixed;
+        std::vector<Shot> _shots;
         std::vector<std::pair<Point, float>> _bushes;
         ObjectGuid _takk;
         Phase _phase = Phase::Lobby;
@@ -200,6 +213,7 @@ namespace AzzarFaire::DuckHunt
     };
 
     Session* FindSession(Map* map);
+    bool StartGame(Player* starter);
     Acore::ChatCommands::ChatCommandTable const& CommandTable();
 }
 

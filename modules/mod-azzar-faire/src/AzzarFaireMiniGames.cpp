@@ -1,4 +1,4 @@
-#include "AzzarFaireDuckHuntSession.h"
+#include "AzzarFaireGame.h"
 #include "Chat.h"
 #include "InstanceMapScript.h"
 #include "InstanceScript.h"
@@ -9,40 +9,40 @@
 #include "WorldSession.h"
 #include <memory>
 
-class instance_azzar_faire_minigames final : public InstanceMapScript
+namespace
 {
-public:
-    instance_azzar_faire_minigames() : InstanceMapScript("instance_azzar_faire_minigames", AzzarFaire::DuckHunt::MapId) { }
+    constexpr uint32 MiniGamesMapId = 960;
 
-    struct Instance final : public InstanceScript
+    struct MiniGamesInstance final : public InstanceScript
     {
-        explicit Instance(InstanceMap* map) : InstanceScript(map) { }
+        explicit MiniGamesInstance(InstanceMap* map) : InstanceScript(map) { }
 
-        AzzarFaire::DuckHunt::Session* DuckHunt() const
+        AzzarFaire::GameSession* Session() const
         {
-            return _duckHunt.get();
+            return _session.get();
         }
 
         void OnPlayerEnter(Player* player) override
         {
             InstanceScript::OnPlayerEnter(player);
-            if (_duckHunt && _duckHunt->IsMember(player->GetGUID()))
+            if (_session && _session->IsMember(player->GetGUID()))
             {
-                _duckHunt->OnPlayerEnter(player);
+                _session->OnPlayerEnter(player);
                 return;
             }
 
-            if (std::optional<AzzarFaire::DuckHunt::PendingStart> start = AzzarFaire::DuckHunt::ClaimStartFor(player->GetGUID()))
+            if (std::optional<AzzarFaire::PendingStart> start = AzzarFaire::ClaimStartFor(player->GetGUID(), instance->GetId()))
             {
-                if (_duckHunt)
+                if (!_session)
+                    _session = AzzarFaire::CreateSession(instance->ToInstanceMap(), std::move(*start));
+                if (_session && _session->IsMember(player->GetGUID()))
                 {
-                    ChatHandler(player->GetSession()).SendSysMessage("|cffffd200[Duck Hunt]|r A game is already running in this arena.");
-                    _sendHome.push_back(player->GetGUID());
+                    _session->OnPlayerEnter(player);
                     return;
                 }
 
-                _duckHunt = std::make_unique<AzzarFaire::DuckHunt::Session>(instance->ToInstanceMap(), std::move(*start));
-                _duckHunt->OnPlayerEnter(player);
+                ChatHandler(player->GetSession()).SendSysMessage("|cffffd200[Azzar Faire]|r A game is already running here.");
+                _sendHome.push_back(player->GetGUID());
                 return;
             }
 
@@ -53,15 +53,22 @@ public:
         void OnPlayerLeave(Player* player) override
         {
             InstanceScript::OnPlayerLeave(player);
-            if (_duckHunt)
-                _duckHunt->OnPlayerLeave(player);
+            if (_session)
+                _session->OnPlayerLeave(player);
         }
 
         void OnCreatureRemove(Creature* creature) override
         {
             InstanceScript::OnCreatureRemove(creature);
-            if (_duckHunt)
-                _duckHunt->OnCreatureRemove(creature);
+            if (_session)
+                _session->OnCreatureRemove(creature);
+        }
+
+        void OnGameObjectRemove(GameObject* gameObject) override
+        {
+            InstanceScript::OnGameObjectRemove(gameObject);
+            if (_session)
+                _session->OnGameObjectRemove(gameObject);
         }
 
         void Update(uint32 diff) override
@@ -69,38 +76,40 @@ public:
             InstanceScript::Update(diff);
             for (ObjectGuid const& guid : std::exchange(_sendHome, {}))
                 if (Player* player = ObjectAccessor::GetPlayer(instance, guid))
-                    player->TeleportTo(AzzarFaire::DuckHunt::FaireMap, AzzarFaire::DuckHunt::TakkSpot[0],
-                        AzzarFaire::DuckHunt::TakkSpot[1], AzzarFaire::DuckHunt::TakkSpot[2], AzzarFaire::DuckHunt::TakkSpot[3]);
+                    AzzarFaire::SendHome(player);
 
-            if (!_duckHunt)
+            if (!_session)
                 return;
 
-            _duckHunt->Update(diff);
-            if (_duckHunt->IsFinished())
-                _duckHunt.reset();
+            _session->Update(diff);
+            if (_session->IsFinished())
+                _session.reset();
         }
 
     private:
-        std::unique_ptr<AzzarFaire::DuckHunt::Session> _duckHunt;
+        std::unique_ptr<AzzarFaire::GameSession> _session;
         std::vector<ObjectGuid> _sendHome;
     };
 
-    InstanceScript* GetInstanceScript(InstanceMap* map) const override
+    class instance_azzar_faire_minigames final : public InstanceMapScript
     {
-        return new Instance(map);
-    }
-};
+    public:
+        instance_azzar_faire_minigames() : InstanceMapScript("instance_azzar_faire_minigames", MiniGamesMapId) { }
 
-namespace AzzarFaire::DuckHunt
+        InstanceScript* GetInstanceScript(InstanceMap* map) const override
+        {
+            return new MiniGamesInstance(map);
+        }
+    };
+}
+
+namespace AzzarFaire
 {
-    Session* FindSession(Map* map)
+    GameSession* FindGameSession(Map* map)
     {
-        if (!map || map->GetId() != MapId)
-            return nullptr;
-
-        InstanceMap* instanceMap = map->ToInstanceMap();
-        auto* script = instanceMap ? dynamic_cast<instance_azzar_faire_minigames::Instance*>(instanceMap->GetInstanceScript()) : nullptr;
-        return script ? script->DuckHunt() : nullptr;
+        InstanceMap* instanceMap = map ? map->ToInstanceMap() : nullptr;
+        auto* script = instanceMap ? dynamic_cast<MiniGamesInstance*>(instanceMap->GetInstanceScript()) : nullptr;
+        return script ? script->Session() : nullptr;
     }
 }
 

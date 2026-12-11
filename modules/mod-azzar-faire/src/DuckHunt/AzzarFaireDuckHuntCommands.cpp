@@ -31,7 +31,7 @@ namespace
     bool HandleSessionStart(ChatHandler* handler)
     {
         Player* player = handler->GetSession()->GetPlayer();
-        if (AzzarFaire::DuckHunt::HasPendingStart(player->GetGUID()) || !AzzarFaire::DuckHunt::RegisterStart(player))
+        if (!AzzarFaire::DuckHunt::StartGame(player))
         {
             handler->SendErrorMessage("A Duck Hunt start is already pending for you or your group.");
             return false;

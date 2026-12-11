@@ -5,6 +5,7 @@
 #include "Player.h"
 #include "ScriptedGossip.h"
 #include "ScriptMgr.h"
+#include "Spell.h"
 #include "SpellScript.h"
 #include "SpellScriptLoader.h"
 #include "WorldSession.h"
@@ -39,7 +40,7 @@ public:
             return false;
 
         CloseGossipMenuFor(player);
-        if (HasPendingStart(player->GetGUID()) || !RegisterStart(player))
+        if (!StartGame(player))
         {
             ChatHandler(player->GetSession()).SendSysMessage("|cffffd200[Duck Hunt]|r You are already in a game.");
             return true;
@@ -117,7 +118,7 @@ class spell_azzar_duck_hunt_shot : public SpellScript
             return;
 
         if (Session* session = FindSession(caster->GetMap()))
-            session->OnPlayerShot(caster, *dest);
+            session->OnPlayerShot(caster, *dest, uint32(GetSpell()->GetDelayMoment()));
     }
 
     void Register() override
@@ -148,6 +149,11 @@ class spell_azzar_duck_hunt_shot_hit : public SpellScript
 
 void AddSC_azzar_faire_duck_hunt()
 {
+    AzzarFaire::RegisterGame(AzzarFaire::Game::DuckHunt, [](InstanceMap* map, AzzarFaire::PendingStart start)
+        -> std::unique_ptr<AzzarFaire::GameSession>
+    {
+        return std::make_unique<AzzarFaire::DuckHunt::Session>(map, std::move(start));
+    });
     new npc_azzar_takk_faire();
     new npc_azzar_takk_arena();
     RegisterSpellScript(spell_azzar_duck_hunt_shot);

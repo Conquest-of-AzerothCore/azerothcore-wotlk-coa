@@ -315,7 +315,7 @@ namespace AzzarFaire::DuckHunt
         Kill(creature, caster);
     }
 
-    void Session::OnPlayerShot(Unit* caster, Position const& dest)
+    void Session::OnPlayerShot(Unit* caster, Position const& dest, uint32 flightMs)
     {
         if (_phase != Phase::Play || !caster)
             return;
@@ -334,8 +334,40 @@ namespace AzzarFaire::DuckHunt
         if (!passenger || !passenger->IsPlayer() || !IsMember(passenger->GetGUID()))
             return;
 
-        Point const muzzle = { cannon->GetPositionX(), cannon->GetPositionY(), cannon->GetPositionZ() + MuzzleHeight };
-        Point const aim = { dest.GetPositionX(), dest.GetPositionY(), dest.GetPositionZ() };
+        Shot shot;
+        shot.cannon = cannon->GetGUID();
+        shot.muzzle = { cannon->GetPositionX(), cannon->GetPositionY(), cannon->GetPositionZ() + MuzzleHeight };
+        shot.aim = { dest.GetPositionX(), dest.GetPositionY(), dest.GetPositionZ() };
+        shot.landsAt = _now + flightMs;
+        if (flightMs)
+            _shots.push_back(shot);
+        else
+            ResolveShot(shot);
+    }
+
+    void Session::LandShots()
+    {
+        if (_shots.empty())
+            return;
+
+        std::vector<Shot> landed;
+        std::erase_if(_shots, [this, &landed](Shot const& shot)
+        {
+            if (_now < shot.landsAt)
+                return false;
+            landed.push_back(shot);
+            return true;
+        });
+        for (Shot const& shot : landed)
+            ResolveShot(shot);
+    }
+
+    void Session::ResolveShot(Shot const& shot)
+    {
+        Creature* cannon = GetCreature(shot.cannon);
+        if (_phase != Phase::Play || !cannon)
+            return;
+
         Creature* best = nullptr;
         float bestAlong = 0.0f;
         for (auto const& [guid, target] : _targets)
@@ -345,7 +377,7 @@ namespace AzzarFaire::DuckHunt
             Creature* creature = GetCreature(guid);
             if (!creature || !creature->IsAlive())
                 continue;
-            if (std::optional<float> const along = ShotLineHit(muzzle, aim, PointOf(creature)); along && (!best || *along < bestAlong))
+            if (std::optional<float> const along = ShotLineHit(shot.muzzle, shot.aim, PointOf(creature)); along && (!best || *along < bestAlong))
             {
                 best = creature;
                 bestAlong = *along;
@@ -809,6 +841,7 @@ namespace AzzarFaire::DuckHunt
     void Session::ClearSky()
     {
         std::unordered_map<ObjectGuid, Target> const cleared = std::exchange(_targets, {});
+        _shots.clear();
         _ducksAlive = 0;
         for (auto const& [guid, target] : cleared)
             if (Creature* creature = GetCreature(guid))
@@ -933,6 +966,7 @@ namespace AzzarFaire::DuckHunt
     void Session::Update(uint32 diff)
     {
         _now += diff;
+        LandShots();
         _tickAccumulator += diff;
         if (_tickAccumulator < TickMs)
             return;
@@ -1150,5 +1184,27 @@ namespace AzzarFaire::DuckHunt
     void Session::Stop()
     {
         BeginLeaving();
+    }
+
+    Session* FindSession(Map* map)
+    {
+        return AzzarFaire::FindSession<Session>(map);
+    }
+
+    bool StartGame(Player* starter)
+    {
+        StartOptions options;
+        options.game = Game::DuckHunt;
+        options.mapId = MapId;
+        options.maxPlayers = MaxPlayers;
+        options.joinRange = JoinRange;
+        options.timeoutMs = PendingTimeoutMs;
+        options.arrival = [](uint8 slot)
+        {
+            float const angle = CannonAngle(slot);
+            Point const spot = Polar(CannonRadius - 2.5f, angle, Centre.z + 0.3f);
+            return Position(spot.x, spot.y, spot.z, angle);
+        };
+        return !HasPendingStart(starter->GetGUID()) && RegisterStart(starter, options);
     }
 }
