@@ -13,7 +13,7 @@ INSERT INTO `creature_loot_template` (`Entry`, `Item`, `Reference`, `Chance`, `Q
 (643, 7365, 0, 100, 1, 1, 0, 1, 1, 'Sneed - Gnoam Sprecklesprocket'),
 (643, 406010, 0, 35, 0, 1, 0, 1, 1, 'Sneed - Sneeds Sawed-Off');
 
-DELETE FROM `creature_loot_template` WHERE `Entry` IN (100643, 200643) AND `Item` IN (1551937, 1552169, 1651937, 1652169);
+DELETE FROM `creature_loot_template` WHERE (`Entry` = 100643 AND `Item` IN (1551937, 1552169)) OR (`Entry` = 200643 AND `Item` IN (1651937, 1652169));
 INSERT INTO `creature_loot_template` (`Entry`, `Item`, `Reference`, `Chance`, `QuestRequired`, `LootMode`, `GroupId`, `MinCount`, `MaxCount`, `Comment`) VALUES
 (100643, 1551937, 0, 0, 0, 1, 1, 1, 1, 'Sneed (Heroic) - Buzz Saw'),
 (100643, 1552169, 0, 0, 0, 1, 1, 1, 1, 'Sneed (Heroic) - Buzzer Blade'),
