@@ -492,6 +492,25 @@ class spell_ascension_templar_argent_blade : public SpellScript
     }
 };
 
+class spell_ascension_templar_ascetic_teachings : public SpellScript
+{
+    PrepareSpellScript(spell_ascension_templar_ascetic_teachings);
+    void KeepEnemiesThreatenedByHolder(std::list<WorldObject*>& targets)
+    {
+        Unit* holder = GetCaster();
+        targets.remove_if([holder](WorldObject* target) {
+            Unit* enemy = target->ToUnit();
+            return !holder || !enemy || !enemy->IsThreatenedBy(holder);
+        });
+    }
+    void Register() override
+    {
+        OnObjectAreaTargetSelect += SpellObjectAreaTargetSelectFn(
+            spell_ascension_templar_ascetic_teachings::KeepEnemiesThreatenedByHolder, EFFECT_0,
+            TARGET_UNIT_DEST_AREA_ENEMY);
+    }
+};
+
 class spell_ascension_templar_titanstrike : public SpellScript
 {
     PrepareSpellScript(spell_ascension_templar_titanstrike);
@@ -533,5 +552,6 @@ void AddSC_AscensionTemplarAbilities()
     new templar_casts();
     RegisterSpellScript(spell_ascension_templar_ability);
     RegisterSpellScript(spell_ascension_templar_argent_blade);
+    RegisterSpellScript(spell_ascension_templar_ascetic_teachings);
     RegisterSpellScript(spell_ascension_templar_titanstrike);
 }
