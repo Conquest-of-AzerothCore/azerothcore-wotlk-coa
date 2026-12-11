@@ -284,8 +284,10 @@ namespace
         std::unique_ptr<ICombatLogSink> sink;
         UnitRegistry units;
         std::vector<uint64> bossGuids;
+        std::vector<uint64> encounterBossGuids;
         UnitStateTracker unitStates;
-        int64 nextStateSampleMs = 0;
+        int64 lastStateSampleMs = 0;
+        std::atomic<bool> needsMapUpdates{ false };
         std::unordered_map<uint64, RosterRecord> roster;
         std::unordered_map<uint32, EncounterIdentity> encounters;
         struct PendingWorldBossEnd
@@ -346,7 +348,13 @@ namespace
         {
             units.Clear();
             bossGuids.clear();
+            encounterBossGuids.clear();
             unitStates.Clear();
+        }
+
+        bool IsStateSampleDue(int64 timeMs, uint32 intervalMs) const
+        {
+            return intervalMs && HasOpenEncounter() && timeMs - lastStateSampleMs >= int64(intervalMs);
         }
 
         // Writes the state of the players of the map and of its engaged bosses that differs from their last line.
@@ -355,7 +363,7 @@ namespace
         {
             if (!intervalMs || !map)
                 return;
-            nextStateSampleMs = timeMs + intervalMs;
+            lastStateSampleMs = timeMs;
             auto const sample = [&](Unit const* unit)
             {
                 uint64 const guid = unit->GetGUID().GetRawValue();
@@ -365,21 +373,39 @@ namespace
                         unitStates.MarkEmitted(guid, state);
             };
             for (auto const& reference : map->GetPlayers())
-                if (Player const* player = reference.GetSource(); player && EnsureUnit(player, timeMs))
+            {
+                Player const* player = reference.GetSource();
+                if (!player)
+                    continue;
+                if (!EnsureUnit(player, timeMs))
+                    ApplyRoster(BuildRoster(player), timeMs);
+                if (EnsureUnit(player, timeMs))
                     sample(player);
+            }
             for (uint64 guid : bossGuids)
             {
                 Creature const* boss = map->GetCreature(ObjectGuid(guid));
-                if (boss && (unitStates.Knows(guid) || (boss->IsAlive() && boss->IsInCombat())))
+                if (!boss)
+                    continue;
+                bool engaged = std::find(encounterBossGuids.begin(), encounterBossGuids.end(), guid)
+                    != encounterBossGuids.end();
+                if (!engaged && boss->IsAlive() && boss->IsInCombat())
+                {
+                    encounterBossGuids.push_back(guid);
+                    engaged = true;
+                }
+                if (engaged)
                     sample(boss);
             }
         }
 
-        // Every encounter starts from a full line per unit, so that a fight never depends on an earlier one.
-        void BeginUnitStates(Map* map, int64 timeMs, uint32 intervalMs)
+        // Every encounter starts from a full line per unit, so that a fight never depends on an earlier one. The
+        // bosses engaged so far are kept while another encounter is still open.
+        void BeginUnitStates(Map* map, int64 timeMs, uint32 intervalMs, bool otherEncounterOpen)
         {
             unitStates.Clear();
-            nextStateSampleMs = 0;
+            if (!otherEncounterOpen)
+                encounterBossGuids.clear();
             SampleUnitStates(map, timeMs, intervalMs);
         }
 
@@ -659,8 +685,7 @@ namespace
             MutatePending(*state, [&](InstanceState& s) { s.encounters[encounterId] = std::move(identity); });
             if (state->Push(now, std::move(start)))
                 ++state->significantEvents;
-            if (!wasOpen)
-                state->BeginUnitStates(map, now, StateSampleIntervalMs());
+            state->BeginUnitStates(map, now, StateSampleIntervalMs(), wasOpen);
         }
 
         void EndEncounter(Map* map, uint32 encounterId, uint32 bossEntry, char const* bossName, bool kill)
@@ -762,7 +787,7 @@ namespace
             state->EnsureUnit(boss, now);
             if (state->Push(now, EncounterStartEvent{ boss->GetEntry(), boss->GetEntry(), boss->GetName() }))
                 ++state->significantEvents;
-            state->BeginUnitStates(map, now, StateSampleIntervalMs());
+            state->BeginUnitStates(map, now, StateSampleIntervalMs(), false);
         }
 
         // Defers enc_end and stream rotation to OnMapUpdate so the killing blow dmg emitted after Unit::Kill
@@ -796,7 +821,7 @@ namespace
             if (_pendingMapUpdates.load(std::memory_order_relaxed) == 0 || !map || !map->IsCombatLoggingEnabled())
                 return;
             StatePtr const state = Find(map);
-            if (!state)
+            if (!state || !state->needsMapUpdates.load(std::memory_order_relaxed))
                 return;
 
             int64 const now = NowMs();
@@ -808,8 +833,8 @@ namespace
                     ClearPendingLocked(*state);
                     return;
                 }
-                if (state->HasOpenEncounter() && now >= state->nextStateSampleMs)
-                    state->SampleUnitStates(map, now, StateSampleIntervalMs());
+                if (uint32 const intervalMs = StateSampleIntervalMs(); state->IsStateSampleDue(now, intervalMs))
+                    state->SampleUnitStates(map, now, intervalMs);
                 if (!state->HasPendingWork())
                     return;
 
@@ -989,6 +1014,7 @@ namespace
             bool const hadPending = state.NeedsMapUpdates();
             fn(state);
             bool const hasPending = state.NeedsMapUpdates();
+            state.needsMapUpdates.store(hasPending, std::memory_order_relaxed);
             if (!hadPending && hasPending)
                 _pendingMapUpdates.fetch_add(1, std::memory_order_relaxed);
             else if (hadPending && !hasPending)
