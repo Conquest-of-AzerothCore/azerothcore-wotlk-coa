@@ -1,0 +1,148 @@
+{
+  "schema": 1,
+  "name": "Sickly Banshee's Collection hands out the eight alternative armor pieces of its item set",
+  "contract": "Item set 4737 (Sickly Banshee's) has 17 armor pieces, but Sickly Banshee's Collection (720637) listed only the nine from its VanityCollection row in ethereal_bazaar_set_cache. rev_20261210_40 adds the Epaulet, Garment, Adornment, Flowers, Belt, Skirt, Leglets and Shorts (idx 9-16). Expected: opening 720637 hands out all 17 pieces and consumes the box.",
+  "timeout_ms": 60000,
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 29,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let login hooks settle",
+      "ms": 3000
+    },
+    {
+      "action": "add_item",
+      "actor": "p",
+      "item": 720637
+    },
+    {
+      "action": "add_item",
+      "label": "An 18-slot bag for the seventeen pieces",
+      "actor": "p",
+      "item": 14156
+    },
+    {
+      "action": "equip",
+      "actor": "p",
+      "item": 14156,
+      "slot": 19
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: at least seventeen slots are free",
+      "actor": "p",
+      "metric": "free_inventory_slots",
+      "min": 17
+    },
+    {
+      "action": "use_item",
+      "label": "Open Sickly Banshee's Collection",
+      "actor": "p",
+      "item": 720637,
+      "spell": 60034
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "the box opens without being refused",
+      "actor": "p",
+      "metric": "cast_failure",
+      "spell": 60034,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "the original Sickly Banshee's Chestplate 720642 is handed out",
+      "actor": "p",
+      "metric": "item_count",
+      "item": 720642,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Sickly Banshee's Epaulet 720647 (shoulders) is handed out",
+      "actor": "p",
+      "metric": "item_count",
+      "item": 720647,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Sickly Banshee's Garment 720649 (shirt) is handed out",
+      "actor": "p",
+      "metric": "item_count",
+      "item": 720649,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Sickly Banshee's Adornment 720686 (shirt) is handed out",
+      "actor": "p",
+      "metric": "item_count",
+      "item": 720686,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Sickly Banshee's Flowers 720648 (waist) is handed out",
+      "actor": "p",
+      "metric": "item_count",
+      "item": 720648,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Sickly Banshee's Belt 720681 (waist) is handed out",
+      "actor": "p",
+      "metric": "item_count",
+      "item": 720681,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Sickly Banshee's Skirt 720677 (legs) is handed out",
+      "actor": "p",
+      "metric": "item_count",
+      "item": 720677,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Sickly Banshee's Leglets 720689 (legs) is handed out",
+      "actor": "p",
+      "metric": "item_count",
+      "item": 720689,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Sickly Banshee's Shorts 720693 (legs) is handed out",
+      "actor": "p",
+      "metric": "item_count",
+      "item": 720693,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "the box itself is consumed",
+      "actor": "p",
+      "metric": "item_count",
+      "item": 720637,
+      "equals": 0
+    }
+  ]
+}
