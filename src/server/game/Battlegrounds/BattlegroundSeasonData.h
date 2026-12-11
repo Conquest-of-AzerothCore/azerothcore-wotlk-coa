@@ -17,6 +17,7 @@ namespace BattlegroundSeason
         BattlegroundTypeId ReplacesTypeId = BATTLEGROUND_TYPE_NONE;
         uint16 GameEventId = 0;
         bool Enabled = true;
+        bool InRandom = false;
     };
 
     using EventActive = std::function<bool(uint16)>;
@@ -37,9 +38,15 @@ namespace BattlegroundSeason
     AC_GAME_API BattlegroundTypeId ReplacementFor(BattlegroundTypeId typeId, EventActive const& active,
         CanHost const& canHost);
     AC_GAME_API bool SetEnabled(BattlegroundTypeId seasonalTypeId, bool enabled);
+    AC_GAME_API bool SetInRandom(BattlegroundTypeId seasonalTypeId, bool inRandom);
     AC_GAME_API std::vector<Season> All();
     AC_GAME_API std::vector<Ctf::RandomCandidate> SeasonalPool(std::vector<Ctf::RandomCandidate> pool,
         std::function<BattlegroundTypeId(BattlegroundTypeId)> const& replacement);
+    AC_GAME_API std::vector<Ctf::RandomCandidate> AllYearPool(std::vector<Ctf::RandomCandidate> pool,
+        std::function<uint32(BattlegroundTypeId)> const& weight);
+    AC_GAME_API uint32 AllYearWeight(uint8 templateMinLevel, uint8 templateWeight, uint32 bracketMinLevel,
+        bool canHost);
+    AC_GAME_API std::vector<Ctf::RandomCandidate> WithoutSeasonalTypes(std::vector<Ctf::RandomCandidate> candidates);
     AC_GAME_API void RegisterForTest(Season season);
     AC_GAME_API void ResetForTest();
 }

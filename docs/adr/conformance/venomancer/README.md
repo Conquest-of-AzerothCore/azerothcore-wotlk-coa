@@ -41,6 +41,7 @@ never renumbered once published. Decisions that bind every class stay in `docs/a
 | [0032](0032-venomancer-lethargy-drops-sporelord-trigger.md) | Lethargy no longer triggers Sporelord | accepted |
 | [0033](0033-venomancer-brood-mark-spenders-require-spider-form.md) | Brood Mark spenders require Spider Form | accepted |
 | [0034](0034-venomancer-client-texts-o25.md) | Venomancer client texts aligned under O-25 and lab render verification | accepted |
+| [0035](0035-venomancer-beetle-slime-entries-measure-the-carapace-crash-pool.md) | Beetle Slime entries measure the Carapace Crash pool | proposed; regression setup, amends ADR 0018 |
 
 ## Count of record
 

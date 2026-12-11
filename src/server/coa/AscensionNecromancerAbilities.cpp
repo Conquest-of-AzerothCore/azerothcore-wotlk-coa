@@ -438,8 +438,6 @@ class spell_ascension_necromancer_ability : public SpellScript
         if (id == 500443 && target && Diseases(player, target))
         {
             Cast(player, target, 573233);
-            if (player->HasAura(300236))
-                ExtendWorms(player, target, Amount(300236) * 1000);
             if (target->HealthBelowPct(20) && player->HasAura(704598))
                 Spread(player, target, false, false, 3);
         }
