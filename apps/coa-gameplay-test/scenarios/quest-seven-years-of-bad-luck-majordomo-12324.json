@@ -1,18 +1,47 @@
 {
   "schema": 1,
-  "name": "Seven Years of Bad Luck: the Spada majordomo Aldia Crayon wears a male display (#12324)",
-  "contract": "#12324 reported Aldia Crayon 162802, giver and ender of 1660057 'Seven Years of Bad Luck', drawn as a woman while the quest texts call him a man (questcache WDB: 'Return to the butler.', offer reward 'As he speaks...'). Display 8632 is a human female (CreatureDisplayInfoExtra 5905, sex 1; creature_model_info Gender 1). rev_20261117_12324 moves him to 11591, the human male servant display of Servant of Weldon Barov 11636 (model 49, extra 8185, sex 0; creature_model_info Gender 0). Expected: a spawned Aldia Crayon carries display 11591. Client rendering is not tested.",
+  "name": "Seven Years of Bad Luck: the Spada majordomo Aldia Crayon is a dressed human man (#12324, #8026)",
+  "contract": [
+    "#12324 reported Aldia Crayon 162802, giver and ender of 1660057 'Seven Years of Bad Luck', drawn as a woman while",
+    "the quest texts call him a man ('Return to the butler.', 'As he speaks...'); live footage (YouTube 9SCXkTQ4uYA)",
+    "shows an old human man in a long dark green coat. His stand-in 11591 has creature_model_info",
+    "DisplayID_Other_Gender 11592, a night elf male, which ObjectMgr::GetCreatureModelRandomGender picks for half of",
+    "the spawns. Expected: he spawns on plain human male display 49 (Gender 0, no other gender), carries",
+    "UNIT_FLAG2_MIRROR_IMAGE (0x10) from his creature_display_preset row, and the mirror image answer (SMSG 1026) names",
+    "display 49 (word 2), the Gilneas noble coat 55514 as chest (word 9) and its long skirt 59490 as legs (word 11).",
+    "Five spawns must all be display 49. Client rendering is not tested."
+  ],
   "timeout_ms": 30000,
   "location": {"map": 0, "x": -9275.25, "y": 469.16, "z": 89.87, "o": 0},
   "players": [
     {"id": "hero", "race": 1, "class": 1, "level": 10}
   ],
   "creatures": [
-    {"id": "aldia", "owner": "hero", "entry": 162802, "distance": 3, "faction": 12}
+    {"id": "aldia", "owner": "hero", "entry": 162802, "distance": 3, "faction": 12},
+    {"id": "aldia2", "owner": "hero", "entry": 162802, "distance": 4, "faction": 12},
+    {"id": "aldia3", "owner": "hero", "entry": 162802, "distance": 5, "faction": 12},
+    {"id": "aldia4", "owner": "hero", "entry": 162802, "distance": 6, "faction": 12},
+    {"id": "aldia5", "owner": "hero", "entry": 162802, "distance": 7, "faction": 12}
   ],
   "steps": [
     {"action": "wait", "ms": 1000},
-    {"label": "DISCRIMINATING: Aldia Crayon wears the male servant display 11591, not the female 8632",
-     "action": "assert", "actor": "aldia", "metric": "display_id", "equals": 11591, "within_ms": 3000}
+    {"label": "DISCRIMINATING: Aldia Crayon wears plain human male display 49",
+     "action": "assert", "actor": "aldia", "metric": "display_id", "equals": 49, "within_ms": 3000},
+    {"label": "Second spawn stays human", "action": "assert", "actor": "aldia2", "metric": "display_id", "equals": 49},
+    {"label": "Third spawn stays human", "action": "assert", "actor": "aldia3", "metric": "display_id", "equals": 49},
+    {"label": "Fourth spawn stays human", "action": "assert", "actor": "aldia4", "metric": "display_id", "equals": 49},
+    {"label": "Fifth spawn stays human", "action": "assert", "actor": "aldia5", "metric": "display_id", "equals": 49},
+    {"label": "His preset makes the client ask for his outfit", "action": "assert", "actor": "hero",
+     "metric": "unit_flag_set", "target": "aldia", "field": 2, "mask": 16, "equals": 1},
+    {"action": "client_packet", "label": "Request Aldia's mirror image", "actor": "hero", "opcode": 1025,
+     "early": false, "consumed": true, "fields": [{"nearest_creature_guid": 162802}]},
+    {"label": "SETUP: one mirror image answer arrives", "action": "assert", "actor": "hero",
+     "metric": "server_packets", "opcode": 1026, "equals": 1},
+    {"label": "The answer draws the human male body", "action": "assert", "actor": "hero",
+     "metric": "server_packet_u32", "opcode": 1026, "index": 2, "equals": 49},
+    {"label": "He wears the Gilneas noble coat", "action": "assert", "actor": "hero",
+     "metric": "server_packet_u32", "opcode": 1026, "index": 9, "equals": 55514},
+    {"label": "and its long skirt", "action": "assert", "actor": "hero",
+     "metric": "server_packet_u32", "opcode": 1026, "index": 11, "equals": 59490}
   ]
 }
