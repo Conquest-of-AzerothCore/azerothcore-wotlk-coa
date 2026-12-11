@@ -4,9 +4,10 @@
   "contract": [
     "Blessing of Aggramar 300502 Description[enUS]: 'Casting an Oath Breaker with 10 stacks of your Oath Chain now refreshes the duration of Blade of Faith on all nearby enemies.'",
     "AscensionTemplarAbilities.cpp OnSpellCast: Breaker(info) && player->HasAura(300502) && spell->GetScriptValue(704576) >= 10 refreshes every nearby (40 yd) Blade of Faith (803872) aura the player owns to its max duration; the stack count is captured at cast start. Righteous Upheaval 501562 has SpellFamilyName 25, FamilyFlags[2] 128, so Breaker(501562) is true.",
-    "No merged PR and no scenario cover #7806. A prior investigation comment reported 10 stacks refreshed the Blade and 9 did not, matching the tooltip; this scenario proves that already-working threshold with an independent expected value: the duration recorded right after Blade of Faith is first cast (its own max duration), not a number taken from the implementation."
+    "No merged PR and no scenario cover #7806. A prior investigation comment reported 10 stacks refreshed the Blade and 9 did not, matching the tooltip; this scenario proves that already-working threshold with an independent expected value: the duration recorded right after Blade of Faith is first cast (its own max duration), not a number taken from the implementation.",
+    "Blade of Faith 803872 ticks every 3000 ms (effect 0, PERIODIC_DAMAGE) over $d = 30 s: ten ticks. AuraEffect::Update stops a DoT once its tick counter reaches GetTotalTicks, and Aura::SetDuration does not reset that counter, so a refresh after k ticks left only 10 - k ticks for the refreshed 30 s (#13105). Live logs show 20 further ticks after a refresh that came after 15-18 ticks. The refresh now resets the DoT's tick counter as well, so a late refresh after the first ten-stack refresh and eight more ticks still delivers ten ticks (at least nine are required, allowing for a tick that straddles the window; the uncleared counter left at most two)."
   ],
-  "timeout_ms": 90000,
+  "timeout_ms": 150000,
   "location": { "map": 0, "x": -8917.41, "y": -115.853, "z": 82.3711, "o": 0 },
   "players": [
     { "id": "templar", "race": 1, "class": 19, "level": 60 }
@@ -59,6 +60,30 @@
     {
       "action": "assert", "label": "10 stacks returns the Blade to (near) its own recorded max duration", "actor": "target",
       "metric": "aura_duration_ms", "spell": 803872, "caster": "templar", "relative_to": "max_duration", "min": -500
+    },
+    { "action": "wait", "label": "Let eight of the refreshed Blade's ticks land", "ms": 25000 },
+    {
+      "action": "assert", "label": "SETUP: the refreshed Blade is still up", "actor": "target",
+      "metric": "aura", "spell": 803872, "caster": "templar", "equals": 1
+    },
+    {
+      "action": "snapshot", "actor": "templar", "metric": "spell_damage_count", "spell": 803872, "target": "target",
+      "periodic": true, "save_as": "ticks_before_late_refresh"
+    },
+    { "action": "reset_cooldown", "actor": "templar", "spell": 501562 },
+    { "action": "set_power", "actor": "templar", "power": 3, "value": 100 },
+    { "action": "set_aura", "actor": "templar", "spell": 704576, "stacks": 10 },
+    { "action": "cast", "label": "A late refresh after eight more ticks (#13105)", "actor": "templar", "spell": 501562, "target": "target" },
+    { "action": "assert", "actor": "templar", "metric": "cast_failure", "spell": 501562, "equals": 0 },
+    {
+      "action": "assert", "label": "The late refresh restores the Blade's duration", "actor": "target",
+      "metric": "aura_duration_ms", "spell": 803872, "caster": "templar", "relative_to": "max_duration", "min": -500
+    },
+    { "action": "wait", "label": "Let the refreshed duration run out", "ms": 31000 },
+    {
+      "action": "assert", "label": "DISCRIMINATING (#13105): the refreshed Blade ticks for its whole refreshed duration", "actor": "templar",
+      "metric": "spell_damage_count", "spell": 803872, "target": "target", "periodic": true,
+      "relative_to": "ticks_before_late_refresh", "min": 9
     }
   ]
 }

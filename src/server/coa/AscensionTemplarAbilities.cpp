@@ -202,7 +202,11 @@ class templar_casts : public AllSpellScript
                     for (auto const& pair : enemy->GetAppliedAuras())
                         if (Aura* aura = pair.second->GetBase();
                             Named(aura->GetSpellInfo(), 803872) && aura->GetCasterGUID() == player->GetGUID())
+                        {
                             aura->SetDuration(aura->GetMaxDuration());
+                            if (AuraEffect* dot = aura->GetEffect(EFFECT_0))
+                                dot->ResetTicks();
+                        }
             if (!player->HasAura(92109) && !player->HasAura(803149) && !Named(info, 805409))
                 ClearOaths(player);
             if (Named(info, 501562))
