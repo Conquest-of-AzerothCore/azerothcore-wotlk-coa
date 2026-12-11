@@ -11,8 +11,6 @@
 
 namespace
 {
-    constexpr uint32 MiniGamesMapId = 960;
-
     struct MiniGamesInstance final : public InstanceScript
     {
         explicit MiniGamesInstance(InstanceMap* map) : InstanceScript(map) { }
@@ -94,7 +92,7 @@ namespace
     class instance_azzar_faire_minigames final : public InstanceMapScript
     {
     public:
-        instance_azzar_faire_minigames() : InstanceMapScript("instance_azzar_faire_minigames", MiniGamesMapId) { }
+        instance_azzar_faire_minigames(char const* name, uint32 mapId) : InstanceMapScript(name, mapId) { }
 
         InstanceScript* GetInstanceScript(InstanceMap* map) const override
         {
@@ -115,5 +113,6 @@ namespace AzzarFaire
 
 void AddSC_azzar_faire_minigames()
 {
-    new instance_azzar_faire_minigames();
+    new instance_azzar_faire_minigames("instance_azzar_faire_minigames", AzzarFaire::MiniGamesMapId);
+    new instance_azzar_faire_minigames("instance_azzar_faire_abyss", AzzarFaire::AbyssMapId);
 }

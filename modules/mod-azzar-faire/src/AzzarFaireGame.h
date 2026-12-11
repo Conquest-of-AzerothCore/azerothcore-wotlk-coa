@@ -19,6 +19,8 @@ class Player;
 namespace AzzarFaire
 {
     constexpr uint32 FaireMapId = 909;
+    constexpr uint32 MiniGamesMapId = 960;
+    constexpr uint32 AbyssMapId = 968;
     inline Position const FaireHome = { -1795.91f, -11999.08f, 61.68f, 2.90f };
 
     enum class Game : uint8
@@ -65,6 +67,8 @@ namespace AzzarFaire
         virtual void OnGameObjectRemove(GameObject* /*gameObject*/) { }
         virtual bool IsMember(ObjectGuid player) const = 0;
         virtual bool IsFinished() const = 0;
+        virtual bool OnPortalHello(Player* /*player*/, Creature* /*portal*/) { return false; }
+        virtual bool OnPortalSelect(Player* /*player*/, Creature* /*portal*/, uint32 /*action*/) { return false; }
     };
 
     using SessionFactory = std::unique_ptr<GameSession> (*)(InstanceMap* map, PendingStart start);
