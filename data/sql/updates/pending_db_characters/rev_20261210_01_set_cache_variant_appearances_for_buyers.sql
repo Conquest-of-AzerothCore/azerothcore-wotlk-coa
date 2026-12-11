@@ -1,7 +1,8 @@
 -- Accounts that already own or opened a set cache get the appearances of the armor pieces added to it later: the
 -- Banshee's Collections and Rites of the Hexflame Coven (world rev_20261210_40) and the witch Attires (#9802).
--- An account owns a cache when account_vanity_collection lists it; coa_economy_log event 8 (cache_open) with the cache
--- as source covers the last 90 days. Appearance ids are ItemAppearances.dbc's. INSERT IGNORE keeps a reapply harmless.
+-- An account owns a cache when account_vanity_collection lists it or coa_economy_log holds a cache_open (event 8) of
+-- it. Any logged open proves ownership; the log only reaches back CoA.EconomyLog.KeepDays (90 by default), so the
+-- collection rows cover older buyers. Appearance ids are ItemAppearances.dbc's. INSERT IGNORE keeps a reapply harmless.
 INSERT IGNORE INTO `account_appearance_collection` (`account_id`, `appearance_id`, `source_item`)
 SELECT DISTINCT `o`.`account_id`, `p`.`appearance_id`, `p`.`item`
 FROM (VALUES
