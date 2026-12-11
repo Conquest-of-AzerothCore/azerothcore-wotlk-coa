@@ -25,6 +25,7 @@ enum ReaperTalentSpells : uint32
     SPELL_HARVESTER_AMOUNT = 500283,
     SPELL_BLOOD_HARVEST = 504565,
     SPELL_UNDERWALK = 800797,
+    SPELL_REAPER_STEALTH_GHOST_VISUAL = 414054,
     SPELL_BEYOND_THE_VEIL = 804053,
     SPELL_BEYOND_THE_VEIL_BUFF = 560591,
     SPELL_FROM_THE_SHADOWS = 561099,
@@ -645,6 +646,13 @@ public:
             (aura->GetId() != SPELL_UNDERWALK && aura->GetId() != SPELL_BEYOND_THE_VEIL))
             return;
 
+        if (aura->GetId() == SPELL_UNDERWALK)
+            if (Aura* spiritWorld = player->AddAura(SPELL_REAPER_STEALTH_GHOST_VISUAL, player))
+            {
+                spiritWorld->SetMaxDuration(-1);
+                spiritWorld->SetDuration(-1);
+            }
+
         if (player->HasAura(SPELL_UNDERWALK, player->GetGUID()) &&
             player->HasAura(SPELL_BEYOND_THE_VEIL, player->GetGUID()) &&
             !player->HasAura(SPELL_BEYOND_THE_VEIL_BUFF, player->GetGUID()))
@@ -662,6 +670,8 @@ public:
 
         if (aura->GetId() == SPELL_UNDERWALK || aura->GetId() == SPELL_BEYOND_THE_VEIL)
             player->RemoveAurasDueToSpell(SPELL_BEYOND_THE_VEIL_BUFF, player->GetGUID());
+        if (aura->GetId() == SPELL_UNDERWALK)
+            player->RemoveAurasDueToSpell(SPELL_REAPER_STEALTH_GHOST_VISUAL, player->GetGUID());
 
         if (!player->IsAlive() || !player->IsInWorld() || mode == AURA_REMOVE_BY_DEATH)
             return;
