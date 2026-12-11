@@ -1,5 +1,11 @@
 #include "AzzarFairePortal.h"
 #include "AzzarFaireDuckHuntSession.h"
+#include "AzzarFaireVerticalAscentSession.h"
+#include "AzzarFaireWonkaWonkaSession.h"
+#include "AzzarFaireRainbowRaceSession.h"
+#include "AzzarFaireShadowEyeSession.h"
+#include "AzzarFaireAbyssSession.h"
+#include "AzzarFaireBulletRomperSession.h"
 #include "Chat.h"
 #include "CommandScript.h"
 #include <string_view>
@@ -63,6 +69,12 @@ public:
         {
             { "portal", portalTable },
             { "duckhunt", AzzarFaire::DuckHunt::CommandTable() },
+            { "verticalascent", AzzarFaire::VerticalAscent::CommandTable() },
+            { "wonkawonka", AzzarFaire::WonkaWonka::CommandTable() },
+            { "rainbowrace", AzzarFaire::RainbowRace::CommandTable() },
+            { "shadoweye", AzzarFaire::ShadowEye::CommandTable() },
+            { "abyss", AzzarFaire::Abyss::CommandTable() },
+            { "bulletromper", AzzarFaire::BulletRomper::CommandTable() },
         };
         static ChatCommandTable commandTable =
         {
