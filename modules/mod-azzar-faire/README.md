@@ -8,7 +8,7 @@ The Azzar Faire on Dawnrise Island (map 909) and its mini-games.
 
 | Option | Default | Effect |
 |---|---|---|
-| `AzzarFaire.Enable` | `1` | `0` hides the Faire tent portals in Stormwind and Orgrimmar (gameobject entry 2300600). The island, its NPCs and other ways in stay. Portals already spawned keep their state until a restart. |
+| `AzzarFaire.Enable` | `1` | `0` hides the Faire tent portals in Stormwind and Orgrimmar (gameobject entry 2300600). The island, its NPCs and other ways in stay. `.reload config` shows or hides the portals at once. |
 
 ## Data
 

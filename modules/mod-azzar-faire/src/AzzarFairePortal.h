@@ -12,6 +12,11 @@ namespace AzzarFaire
     {
         return !enabled && entry == CityPortalEntry;
     }
+
+    constexpr uint32_t CityPortalPhaseMask(bool enabled, uint32_t spawnPhaseMask)
+    {
+        return enabled ? spawnPhaseMask : HiddenPhaseMask;
+    }
 }
 
 #endif

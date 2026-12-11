@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "name": "Azzar Faire Noggenfogger Candy applies one of its four side effects",
+  "contract": "Eating Noggenfogger Candy 558789 casts 255944, a dummy; the server then casts exactly one of the four side effects of achievement 90085 on the eater: 255939 Too spicy!, 255940 Wonkaverse, 255941 Mushroomorphosis or 255947 Hypnagogic effect. The assertion counts all four, so whichever one is rolled passes.",
+  "timeout_ms": 30000,
+  "location": {
+    "map": 0,
+    "x": -8816.5,
+    "y": 627.0,
+    "z": 94.1,
+    "o": 3.8
+  },
+  "players": [
+    {
+      "id": "eater",
+      "race": 1,
+      "class": 1,
+      "level": 80
+    }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let the fixture settle", "ms": 1000 },
+    { "action": "add_item", "actor": "eater", "item": 558789, "count": 1 },
+    {
+      "action": "assert",
+      "label": "No side effect before eating",
+      "actor": "eater",
+      "metric": "carried_aura_count",
+      "spells": [255939, 255940, 255941, 255947],
+      "equals": 0
+    },
+    { "action": "use_item", "actor": "eater", "item": 558789, "spell": 255944 },
+    {
+      "action": "assert",
+      "label": "Exactly one side effect after eating",
+      "actor": "eater",
+      "metric": "carried_aura_count",
+      "spells": [255939, 255940, 255941, 255947],
+      "equals": 1,
+      "within_ms": 3000
+    }
+  ]
+}

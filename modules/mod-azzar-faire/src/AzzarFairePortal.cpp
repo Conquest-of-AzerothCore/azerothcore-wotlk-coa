@@ -1,11 +1,26 @@
 #include "AzzarFairePortal.h"
 #include "Config.h"
 #include "GameObject.h"
+#include "Log.h"
 #include "ScriptMgr.h"
+#include <atomic>
 
 namespace
 {
-    bool FaireEnabled = true;
+    std::atomic<bool> FaireEnabled = true;
+
+    void ApplyCityPortalPhase(GameObject* portal)
+    {
+        GameObjectData const* spawn = portal->GetGameObjectData();
+        uint32 const spawnPhaseMask = spawn && spawn->phaseMask ? spawn->phaseMask : PHASEMASK_NORMAL;
+        bool const enabled = FaireEnabled.load(std::memory_order_relaxed);
+        uint32 const phaseMask = AzzarFaire::CityPortalPhaseMask(enabled, spawnPhaseMask);
+        if (portal->GetPhaseMask() == phaseMask)
+            return;
+
+        portal->SetPhaseMask(phaseMask, true);
+        LOG_INFO("module", "Azzar Faire city portal {} {}.", portal->GetSpawnId(), enabled ? "shown" : "hidden");
+    }
 }
 
 class AzzarFaireConfig final : public WorldScript
@@ -15,7 +30,7 @@ public:
 
     void OnAfterConfigLoad(bool /*reload*/) override
     {
-        FaireEnabled = sConfigMgr->GetOption<bool>("AzzarFaire.Enable", true);
+        FaireEnabled.store(sConfigMgr->GetOption<bool>("AzzarFaire.Enable", true), std::memory_order_relaxed);
     }
 };
 
@@ -26,8 +41,14 @@ public:
 
     void OnGameObjectAddWorld(GameObject* object) override
     {
-        if (AzzarFaire::IsCityPortalHidden(FaireEnabled, object->GetEntry()))
-            object->SetPhaseMask(AzzarFaire::HiddenPhaseMask, true);
+        if (object->GetEntry() == AzzarFaire::CityPortalEntry)
+            ApplyCityPortalPhase(object);
+    }
+
+    void OnGameObjectUpdate(GameObject* object, uint32 /*diff*/) override
+    {
+        if (object->GetEntry() == AzzarFaire::CityPortalEntry)
+            ApplyCityPortalPhase(object);
     }
 };
 

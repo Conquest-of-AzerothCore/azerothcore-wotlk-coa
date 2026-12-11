@@ -15,3 +15,10 @@ TEST(AzzarFaire, OtherPortalsStayWhenTheFaireIsDisabled)
     EXPECT_FALSE(IsCityPortalHidden(false, 9997186));
     EXPECT_FALSE(IsCityPortalHidden(true, 9997186));
 }
+
+TEST(AzzarFaire, CityPortalTakesTheHiddenPhaseWhenDisabledAndItsSpawnPhaseWhenEnabled)
+{
+    EXPECT_EQ(CityPortalPhaseMask(false, 1), HiddenPhaseMask);
+    EXPECT_EQ(CityPortalPhaseMask(true, 1), 1u);
+    EXPECT_EQ(CityPortalPhaseMask(true, 3), 3u);
+}
