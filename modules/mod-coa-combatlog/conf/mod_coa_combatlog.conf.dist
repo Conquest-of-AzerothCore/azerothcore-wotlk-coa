@@ -97,3 +97,11 @@ CoaCombatLog.RaidMapIds = "249,309,409,469,509,531,533"
 #        Default:     1
 
 CoaCombatLog.MinSignificantEvents = 1
+
+#    CoaCombatLog.StateSampleIntervalMs
+#        Description: While an encounter is open, health and every power type of the players and engaged
+#                     bosses are sampled at this interval in milliseconds, and written only when they
+#                     changed. 0 disables the samples; other values below 100 are raised to 100.
+#        Default:     500
+
+CoaCombatLog.StateSampleIntervalMs = 500
