@@ -1835,23 +1835,11 @@ public:
     RepairStarterKit(player, false);
     QueueCharacterAdvancementState(player);
 
-    CharacterDatabasePreparedStatement* actionsStmt =
-        CharacterDatabase.GetPreparedStatement(CHAR_SEL_CHARACTER_ACTIONS_SPEC);
-    actionsStmt->SetData(0, player->GetGUID().GetRawValue());
-    actionsStmt->SetData(1, player->GetActiveSpec());
-
-    WorldSession* session = player->GetSession();
-    uint32 const slot = ActiveSlot(player);
-    session->GetQueryProcessor().AddCallback(CharacterDatabase.AsyncQuery(actionsStmt)
-        .WithPreparedCallback([this, session, slot](PreparedQueryResult result)
-        {
-            if (Player* owner = session->GetPlayer(); owner && ActiveSlot(owner) == slot)
-            {
-                owner->LoadActions(result, false);
-                SynchronizeTalentReplacements(owner);
-                owner->SendInitialActionButtons();
-            }
-        }));
+    if (player->RestoreDeferredActionButtons(false))
+    {
+      SynchronizeTalentReplacements(player);
+      player->SendInitialActionButtons();
+    }
   }
 
   void PrepareTaughtAbilitiesBeforeMap(Player* player)
@@ -2588,6 +2576,10 @@ public:
 
     bool const activeSpecMissing = !activeSpecialization;
     DeferredSwitchCompletion deferredCompletion;
+    std::optional<Player::ActionButtonsBatchScope> actionBarBatch;
+    if (switching && activeSpecialization &&
+        SpecializationSwitchRefusal(player, activeSpecialization, targetSpec).empty())
+      actionBarBatch.emplace(player);
     ProgressionBatchScope batch(*this, player, true);
     if (std::string reason;
         switching && !SwitchSpecialization(player, targetSpec, &reason, false, !callerPlacesBar,
@@ -2883,10 +2875,14 @@ public:
     for (uint8 button = 0; button < MAX_ACTION_BUTTONS; ++button)
     {
       ActionButton const* action = player->GetActionButton(button);
-      if (!action || action->GetType() != ACTION_BUTTON_SPELL || !spells.contains(action->GetAction()))
+      if (!action || action->GetType() != ACTION_BUTTON_SPELL)
         continue;
 
-      bar.emplace_back(button, action->GetAction());
+      uint32 const saved = player->GetSavedActionButtonSpell(action->GetAction());
+      if (!spells.contains(action->GetAction()) && !spells.contains(saved))
+        continue;
+
+      bar.emplace_back(button, saved);
       player->removeActionButton(button);
     }
     StoreBar(player, specializationId, bar);
@@ -2896,9 +2892,14 @@ public:
   {
     uint32 const source = player->FindPlayerSettings(BarSetting(player, specializationId))
         ? specializationId : previousSpecialization;
-    for (auto const& [button, spell] : StoredBar(player, source))
+    for (auto const& [button, storedSpell] : StoredBar(player, source))
+    {
+      uint32 spell = storedSpell;
+      sScriptMgr->OnPlayerNormalizeActionButtonSpell(player, spell, true);
+      spell = player->ResolveClientActionButtonSpell(spell);
       if (player->HasSpell(spell) && !player->GetActionButton(button))
         player->addActionButton(button, spell, ACTION_BUTTON_SPELL);
+    }
 
     player->SendInitialActionButtons();
   }
@@ -3109,6 +3110,10 @@ public:
     if (Pet* pet = player->GetPet())
       player->RemovePet(pet, PET_SAVE_NOT_IN_SLOT);
 
+    std::optional<Player::ActionButtonsBatchScope> actionBarBatch;
+    if (!nestedBatch)
+      actionBarBatch.emplace(player);
+
     std::unordered_set<uint32> visitedSpellIds;
     uint32 removed = 0;
     std::set<uint32> barSpellsBefore;
@@ -3279,31 +3284,33 @@ public:
 
         uint32 const previousIndex = ActiveSlot(player);
         auto const previous = LiveSlot(player, GetActiveSpecialization(player));
-        UpdateEntriesRefusal refusal;
-        if (!ApplyKnownEntriesUpload(player, target.Entries, refusal, target.SpecId))
         {
-            error = refusal.Detail;
-            return false;
-        }
-
-        StoreSlot(player, previousIndex, previous);
-        player->SendActionButtons(2);
-        for (uint8 button = 0; button < MAX_ACTION_BUTTONS; ++button)
-            player->removeActionButton(button);
-        for (auto const& [button, action] : target.Actions)
-        {
-            uint8 const type = uint8(ACTION_BUTTON_TYPE(action));
-            uint32 spell = ACTION_BUTTON_ACTION(action);
-            if (type == ACTION_BUTTON_SPELL)
+            Player::ActionButtonsBatchScope actionBarBatch(player);
+            UpdateEntriesRefusal refusal;
+            if (!ApplyKnownEntriesUpload(player, target.Entries, refusal, target.SpecId))
             {
-                sScriptMgr->OnPlayerNormalizeActionButtonSpell(player, spell, true);
-                spell = player->GetTemporarySpellReplacement(spell);
+                error = refusal.Detail;
+                return false;
             }
-            player->addActionButton(uint8(button), spell, type);
+
+            StoreSlot(player, previousIndex, previous);
+            player->ClearDeferredActionButtons(true);
+            for (uint8 button = 0; button < MAX_ACTION_BUTTONS; ++button)
+                player->removeActionButton(button);
+            for (auto const& [button, action] : target.Actions)
+            {
+                uint8 const type = uint8(ACTION_BUTTON_TYPE(action));
+                uint32 spell = ACTION_BUTTON_ACTION(action);
+                if (type == ACTION_BUTTON_SPELL)
+                {
+                    sScriptMgr->OnPlayerNormalizeActionButtonSpell(player, spell, true);
+                    spell = player->ResolveClientActionButtonSpell(spell);
+                }
+                player->addActionButton(uint8(button), spell, type);
+            }
+            player->UpdatePlayerSetting("core.ascension_slot.active", 0, index);
+            player->SaveToDB(false, false);
         }
-        player->UpdatePlayerSetting("core.ascension_slot.active", 0, index);
-        player->SaveToDB(false, false);
-        player->SendActionButtons(1);
         SendCharacterAdvancementState(player);
         return true;
     }
@@ -7621,12 +7628,19 @@ public:
         state->CompanionSpellTimer = COMPANION_SPELL_BATCH_INTERVAL_MS;
         std::size_t const end = std::min(state->NextCompanionSpell + COMPANION_SPELLS_PER_BATCH,
             state->PendingCompanionSpells.size());
+        bool learnedAny = false;
         while (state->NextCompanionSpell < end)
         {
             uint32 const spellId = state->PendingCompanionSpells[state->NextCompanionSpell++];
             if (!player->HasSpell(spellId))
+            {
                 player->learnSpell(spellId, false);
+                if (player->HasSpell(spellId))
+                    learnedAny = true;
+            }
         }
+        if (learnedAny && player->RestoreDeferredActionButtons(false))
+            player->SendInitialActionButtons();
 
         if (state->NextCompanionSpell == state->PendingCompanionSpells.size())
         {
@@ -12751,6 +12765,7 @@ uint32 ForgetAscensionClassTalents(Player* player)
     if (!cls)
         return 0;
 
+    Player::ActionButtonsBatchScope actionBarBatch(player);
     AscensionClassService::ProgressionBatchScope batch(AscensionClassService::Instance(), player, false);
     uint32 removed = 0;
     for (AscensionCompatData::CoATalentEntry const* entry : cls->allTalents)

@@ -1,0 +1,238 @@
+{
+  "schema": 1,
+  "name": "Specialization slot switching emits a single state-1 action bar packet and keeps bars intact",
+  "contract": [
+    "Switching between unlocked specialization slots (SwitchSlot in AscensionCompat.cpp) removes the outgoing slot's talent spells and loads target.Actions. Previously Player::removeSpell and ApplyKnownEntriesUpload's deferred completion sent multiple intermediate SMSG_ACTION_BUTTONS(state=1) packets before target.Actions replaced m_actionButtons; in Wow.exe 3.3.5a (Packet_SMSG_ACTION_BUTTONS 0x006D8750), every premature state-1 packet resets m_actionButtonsPending and causes the client to emit CMSG_SET_ACTION_BUTTON(slot, 0) for every empty/removed slot, which arrives server-side milliseconds later and wipes the incoming slot's bars.",
+    "Both slot I (Incineration entry 5187 -> 520485 on button 2) and slot II (Incineration entry 6985 -> 800791 on button 2) hold Attack (6603) on button 0 so every SMSG_ACTION_BUTTONS(1) packet carries leading dword 0x0019CB01 (1690369). Each slot switch (II -> I and I -> II) must emit exactly 1 SMSG_ACTION_BUTTONS(1) packet carrying the incoming slot's spell on button 2 (offset 9) and survive a relog."
+  ],
+  "timeout_ms": 120000,
+  "players": [
+    {
+      "id": "pyromancer",
+      "race": 1,
+      "class": 24,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let login state settle",
+      "ms": 5000
+    },
+    {
+      "action": "specialization",
+      "label": "Choose Incineration on slot I",
+      "actor": "pyromancer",
+      "id": 38
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "learn",
+      "actor": "pyromancer",
+      "spell": 6603
+    },
+    {
+      "action": "set_action_button",
+      "label": "Bind Attack to button 0 on slot I",
+      "actor": "pyromancer",
+      "button": 0,
+      "spell": 6603
+    },
+    {
+      "action": "advancement_rank",
+      "label": "Buy entry 5187 -> 520485 on slot I",
+      "actor": "pyromancer",
+      "entry": 5187,
+      "rank": 1
+    },
+    {
+      "action": "set_action_button",
+      "actor": "pyromancer",
+      "button": 2,
+      "spell": 520485
+    },
+    {
+      "action": "learn",
+      "label": "Unlock specialization slot II",
+      "actor": "pyromancer",
+      "spell": 979994
+    },
+    {
+      "action": "cast",
+      "label": "Switch to blank slot II",
+      "actor": "pyromancer",
+      "spell": 979994
+    },
+    {
+      "action": "wait",
+      "ms": 6000
+    },
+    {
+      "action": "specialization",
+      "label": "Choose Incineration on slot II",
+      "actor": "pyromancer",
+      "id": 38
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "learn",
+      "actor": "pyromancer",
+      "spell": 6603
+    },
+    {
+      "action": "set_action_button",
+      "label": "Bind Attack to button 0 on slot II",
+      "actor": "pyromancer",
+      "button": 0,
+      "spell": 6603
+    },
+    {
+      "action": "advancement_rank",
+      "label": "Buy entry 6985 -> 800791 on slot II",
+      "actor": "pyromancer",
+      "entry": 6985,
+      "rank": 1
+    },
+    {
+      "action": "set_action_button",
+      "actor": "pyromancer",
+      "button": 2,
+      "spell": 800791
+    },
+    {
+      "action": "snapshot",
+      "label": "Count SMSG_ACTION_BUTTONS(1) packets before slot II -> slot I switch",
+      "actor": "pyromancer",
+      "metric": "server_packets",
+      "opcode": 297,
+      "row": 1690369,
+      "save_as": "bars_before_switch_to_slot_1"
+    },
+    {
+      "action": "cast",
+      "label": "Switch back to slot I",
+      "actor": "pyromancer",
+      "spell": 979993
+    },
+    {
+      "action": "wait",
+      "ms": 6000
+    },
+    {
+      "action": "assert",
+      "label": "Switch II -> I emits exactly one SMSG_ACTION_BUTTONS(1) packet",
+      "actor": "pyromancer",
+      "metric": "server_packets",
+      "opcode": 297,
+      "row": 1690369,
+      "relative_to": "bars_before_switch_to_slot_1",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "Slot I packet sends 520485 on button 2",
+      "actor": "pyromancer",
+      "metric": "server_packet_u32",
+      "opcode": 297,
+      "row": 1690369,
+      "offset": 9,
+      "equals": 520485
+    },
+    {
+      "action": "assert",
+      "label": "Slot I server bar holds 520485 on button 2",
+      "actor": "pyromancer",
+      "metric": "action_button",
+      "button": 2,
+      "equals": 520485
+    },
+    {
+      "action": "snapshot",
+      "label": "Count SMSG_ACTION_BUTTONS(1) packets before slot I -> slot II switch",
+      "actor": "pyromancer",
+      "metric": "server_packets",
+      "opcode": 297,
+      "row": 1690369,
+      "save_as": "bars_before_switch_to_slot_2"
+    },
+    {
+      "action": "cast",
+      "label": "Switch back to slot II",
+      "actor": "pyromancer",
+      "spell": 979994
+    },
+    {
+      "action": "wait",
+      "ms": 6000
+    },
+    {
+      "action": "assert",
+      "label": "Switch I -> II emits exactly one SMSG_ACTION_BUTTONS(1) packet",
+      "actor": "pyromancer",
+      "metric": "server_packets",
+      "opcode": 297,
+      "row": 1690369,
+      "relative_to": "bars_before_switch_to_slot_2",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "Slot II packet sends 800791 on button 2",
+      "actor": "pyromancer",
+      "metric": "server_packet_u32",
+      "opcode": 297,
+      "row": 1690369,
+      "offset": 9,
+      "equals": 800791
+    },
+    {
+      "action": "assert",
+      "label": "Slot II server bar holds 800791 on button 2",
+      "actor": "pyromancer",
+      "metric": "action_button",
+      "button": 2,
+      "equals": 800791
+    },
+    {
+      "action": "relog",
+      "actor": "pyromancer"
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "Slot II button 2 survives relog",
+      "actor": "pyromancer",
+      "metric": "action_button",
+      "button": 2,
+      "equals": 800791
+    },
+    {
+      "action": "cast",
+      "label": "Switch back to slot I after relog",
+      "actor": "pyromancer",
+      "spell": 979993
+    },
+    {
+      "action": "wait",
+      "ms": 6000
+    },
+    {
+      "action": "assert",
+      "label": "Slot I button 2 still holds 520485 after relog",
+      "actor": "pyromancer",
+      "metric": "action_button",
+      "button": 2,
+      "equals": 520485
+    }
+  ]
+}

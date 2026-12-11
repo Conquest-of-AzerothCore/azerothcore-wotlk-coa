@@ -1996,11 +1996,18 @@ void LoadActionBars(Player* player, uint32 spec, std::unordered_set<uint32> cons
         RemoveFromActionBars(player, released);
         return;
     }
+    player->ClearDeferredActionButtons(true);
     for (uint8 button = 0; button < MAX_ACTION_BUTTONS; ++button)
     {
         uint32 const packed = button < stored->size() ? (*stored)[button].value : 0;
         if (packed)
-            player->addActionButton(button, ACTION_BUTTON_ACTION(packed), ACTION_BUTTON_TYPE(packed));
+        {
+            uint32 action = ACTION_BUTTON_ACTION(packed);
+            uint8 const type = uint8(ACTION_BUTTON_TYPE(packed));
+            if (type == ACTION_BUTTON_SPELL)
+                action = player->ResolveClientActionButtonSpell(action);
+            player->addActionButton(button, action, type);
+        }
         else if (player->GetActionButton(button))
             player->removeActionButton(button);
     }
@@ -2020,28 +2027,32 @@ bool SwitchSpecialization(Player* player, uint32 spec)
     }
 
     std::unordered_map<uint32, uint32> const before = RankSpells(Slots(player), PrimaryStat(player));
-    SaveActionBars(player, active);
-    player->UpdatePlayerSetting(ACTIVE_SPEC_SETTING, 0, spec);
-    std::vector<Slot> const slots = Slots(player);
-    std::unordered_map<uint32, uint32> const after = RankSpells(slots, PrimaryStat(player));
-
-    std::unordered_set<uint32> released;
-    for (auto const& [entryId, spellId] : before)
+    std::vector<Slot> slots;
     {
-        auto const kept = after.find(entryId);
-        if (kept != after.end() && kept->second == spellId)
-            continue;
-        std::vector<std::uint32_t> const ranks = RankSpellsOf(entryId);
-        released.insert(ranks.begin(), ranks.end());
-        released.insert(spellId);
-    }
-    for (uint32 spellId : released)
-        player->removeSpell(spellId, SPEC_MASK_ALL, false);
-    for (auto const& [entryId, spellId] : after)
-        if (!player->HasSpell(spellId))
-            player->learnSpell(spellId);
+        Player::ActionButtonsBatchScope actionBarBatch(player);
+        SaveActionBars(player, active);
+        player->UpdatePlayerSetting(ACTIVE_SPEC_SETTING, 0, spec);
+        slots = Slots(player);
+        std::unordered_map<uint32, uint32> const after = RankSpells(slots, PrimaryStat(player));
 
-    LoadActionBars(player, spec, released);
+        std::unordered_set<uint32> released;
+        for (auto const& [entryId, spellId] : before)
+        {
+            auto const kept = after.find(entryId);
+            if (kept != after.end() && kept->second == spellId)
+                continue;
+            std::vector<std::uint32_t> const ranks = RankSpellsOf(entryId);
+            released.insert(ranks.begin(), ranks.end());
+            released.insert(spellId);
+        }
+        for (uint32 spellId : released)
+            player->removeSpell(spellId, SPEC_MASK_ALL, false);
+        for (auto const& [entryId, spellId] : after)
+            if (!player->HasSpell(spellId))
+                player->learnSpell(spellId);
+
+        LoadActionBars(player, spec, released);
+    }
     SendActiveSpec(player);
     SendKnownEntries(player, slots);
     SendSkillCards(player);

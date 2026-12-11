@@ -1932,6 +1932,26 @@ public:
     void SendActionButtons(uint32 state) const;
     bool IsActionButtonDataValid(uint8 button, uint32 action, uint8 type);
 
+    class ActionButtonsBatchScope
+    {
+    public:
+        explicit ActionButtonsBatchScope(Player* player);
+        ~ActionButtonsBatchScope();
+        ActionButtonsBatchScope(ActionButtonsBatchScope const&) = delete;
+        ActionButtonsBatchScope& operator=(ActionButtonsBatchScope const&) = delete;
+
+    private:
+        Player* _player = nullptr;
+    };
+
+    void BeginActionButtonsBatch();
+    void EndActionButtonsBatch();
+    [[nodiscard]] bool IsActionButtonsBatchActive() const { return m_actionButtonsBatchDepth > 0; }
+    [[nodiscard]] uint32 ResolveActiveActionButtonSpell(uint32 spellId) const;
+    [[nodiscard]] uint32 ResolveClientActionButtonSpell(uint32 spellId) const;
+    bool RestoreDeferredActionButtons(bool finalize = false);
+    void ClearDeferredActionButtons(bool markDeleted = false);
+
     PvPInfo pvpInfo;
     void UpdatePvPState();
     void UpdateFFAPvPState(bool reset = true);
@@ -3086,6 +3106,15 @@ protected:
     uint32 m_Glyphs[MAX_TALENT_SPECS][MAX_GLYPH_SLOT_INDEX];
 
     ActionButtonList m_actionButtons;
+    struct DeferredActionButton
+    {
+        uint32 originalAction = 0;
+        uint8 type = 0;
+    };
+    std::map<uint8, DeferredActionButton> m_deferredActionButtons;
+    uint32 m_actionButtonsBatchDepth = 0;
+    bool m_actionButtonsBatchSentClear = false;
+    void SendActionButtonsNow(uint32 state) const;
 
     float m_auraBaseFlatMod[BASEMOD_END];
     float m_auraBasePctMod[BASEMOD_END];

@@ -220,6 +220,7 @@ void RemoveFromActionBars(Player* player, std::unordered_set<uint32> const& spel
 void ClearActionBars(Player* player)
 {
     player->SendActionButtons(2);
+    player->ClearDeferredActionButtons(true);
     for (uint8 button = 0; button < MAX_ACTION_BUTTONS; ++button)
         player->removeActionButton(button);
 }
@@ -425,12 +426,15 @@ bool SwitchSpecialization(Player* player, std::uint32_t index, std::string& erro
     player->ClearAllReactives();
     player->UnsummonAllTotems();
     player->RemoveAllControlled();
-    ClearActionBars(player);
-    Store(player, next.Entries());
-    player->UpdatePlayerSetting(ACTIVE_SPECIALIZATION_SETTING, 0, index);
-    SyncSpells(player, before, next.Entries(), false);
-    RestoreActionBars(player, index);
-    player->SaveToDB(false, false);
+    {
+        Player::ActionButtonsBatchScope actionBarBatch(player);
+        ClearActionBars(player);
+        Store(player, next.Entries());
+        player->UpdatePlayerSetting(ACTIVE_SPECIALIZATION_SETTING, 0, index);
+        SyncSpells(player, before, next.Entries(), false);
+        RestoreActionBars(player, index);
+        player->SaveToDB(false, false);
+    }
     SendSpecializationState(player);
     LOG_INFO("coa", "{} switched free-pick specialization {} -> {} ({} entries)", player->GetName(), previous + 1,
         index + 1, next.Entries().size());

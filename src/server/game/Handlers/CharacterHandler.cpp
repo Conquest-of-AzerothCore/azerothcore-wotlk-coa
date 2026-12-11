@@ -1213,6 +1213,8 @@ void WorldSession::HandlePlayerLoginFromDB(LoginQueryHolder const& holder)
     _rafRewardsNextUpdate = 0;
     UpdateRecruitAFriendRewards(true);
     sScriptMgr->OnPlayerLogin(pCurrChar);
+    if (pCurrChar->RestoreDeferredActionButtons(false))
+        pCurrChar->SendInitialActionButtons();
 
     if (pCurrChar->HasAtLoginFlag(AT_LOGIN_FIRST))
     {
