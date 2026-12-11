@@ -5869,6 +5869,7 @@ void Player::_LoadActions(PreparedQueryResult result)
 {
     m_actionButtons.clear();
     m_deferredActionButtons.clear();
+    m_deferActionButtonFinalization = false;
 
     if (result)
     {

@@ -6155,6 +6155,9 @@ uint32 Player::ResolveActiveActionButtonSpell(uint32 spellId) const
 
 uint32 Player::ResolveClientActionButtonSpell(uint32 spellId) const
 {
+    if (spellId)
+        spellId = ResolveTemporaryReplacementOrigin(spellId);
+
     spellId = ResolveActiveActionButtonSpell(spellId);
     if (!IsTemporarySpellReplacementServerOnly(spellId))
     {
@@ -6169,7 +6172,10 @@ uint32 Player::ResolveClientActionButtonSpell(uint32 spellId) const
 bool Player::RestoreDeferredActionButtons(bool finalize)
 {
     if (m_deferredActionButtons.empty())
+    {
+        m_deferActionButtonFinalization = false;
         return false;
+    }
 
     bool restored = false;
     for (auto itr = m_deferredActionButtons.begin(); itr != m_deferredActionButtons.end();)
@@ -6206,6 +6212,9 @@ bool Player::RestoreDeferredActionButtons(bool finalize)
         }
     }
 
+    if (finalize || m_deferredActionButtons.empty())
+        m_deferActionButtonFinalization = false;
+
     return restored;
 }
 
@@ -6217,6 +6226,7 @@ void Player::ClearDeferredActionButtons(bool markDeleted)
                 m_actionButtons[button].uState = ACTIONBUTTON_DELETED;
 
     m_deferredActionButtons.clear();
+    m_deferActionButtonFinalization = false;
 }
 
 void Player::SendActionButtons(uint32 state) const
@@ -14741,44 +14751,59 @@ bool Player::IsTemporarySpellReplacementServerOnly(uint32 original) const
     return m_temporarySpellReplacementServerOnly.count(original) != 0;
 }
 
-uint32 Player::GetSavedActionButtonSpell(uint32 action)
+uint32 Player::ResolveTemporaryReplacementOrigin(uint32 action) const
 {
-    // A temporary replacement is never saved, so the next login would drop a button holding it: save the spell it
-    // replaces, which the replacement takes over again once its owner re-applies it. A timed replacement may already
-    // be unlearned while a button still holds it, which the next login would drop just the same.
+    // A temporary replacement is never saved and may already be unlearned (expired or upgraded)
+    // while an action button still holds it; unwrap back to its underlying learned spell.
     for (uint8 depth = 0; depth < 4; ++depth)
     {
         auto spell = m_spells.find(action);
-        auto origin = m_temporarySpellReplacementOrigins.find(action);
         bool const unsaved = spell == m_spells.end() || spell->second->State == PLAYERSPELL_TEMPORARY ||
             spell->second->State == PLAYERSPELL_REMOVED;
         if (!unsaved)
             break;
 
-        uint32 bestOrigin = 0;
-        if (origin != m_temporarySpellReplacementOrigins.end() && HasSpell(origin->second))
-            bestOrigin = origin->second;
+        auto const origin = m_temporarySpellReplacementOrigins.find(action);
+        uint32 const recordedOrigin = origin != m_temporarySpellReplacementOrigins.end() && HasSpell(origin->second)
+            ? origin->second : 0;
+        uint32 const recordedRoot = recordedOrigin ? sSpellMgr->GetFirstSpellInChain(recordedOrigin) : 0;
 
-        uint8 bestRank = bestOrigin ? sSpellMgr->GetSpellRank(bestOrigin) : 0;
-        uint32 const bestRoot = bestOrigin ? sSpellMgr->GetFirstSpellInChain(bestOrigin) : 0;
+        uint32 livePreferredOrigin = 0;
+        uint8 livePreferredRank = 0;
+        uint32 liveAnyOrigin = 0;
+        uint8 liveAnyRank = 0;
         for (auto const& [orig, repl] : m_temporarySpellReplacements)
         {
             if (repl != action || !HasActiveSpell(orig))
                 continue;
-            if (bestRoot && sSpellMgr->GetFirstSpellInChain(orig) != bestRoot)
-                continue;
             uint8 const rank = sSpellMgr->GetSpellRank(orig);
-            if (!bestOrigin || rank > bestRank || (rank == bestRank && orig > bestOrigin))
+            if (!liveAnyOrigin || rank > liveAnyRank || (rank == liveAnyRank && orig > liveAnyOrigin))
             {
-                bestOrigin = orig;
-                bestRank = rank;
+                liveAnyOrigin = orig;
+                liveAnyRank = rank;
+            }
+            if (recordedRoot && sSpellMgr->GetFirstSpellInChain(orig) == recordedRoot &&
+                (!livePreferredOrigin || rank > livePreferredRank ||
+                 (rank == livePreferredRank && orig > livePreferredOrigin)))
+            {
+                livePreferredOrigin = orig;
+                livePreferredRank = rank;
             }
         }
 
-        if (!bestOrigin)
+        uint32 const bestOrigin = livePreferredOrigin ? livePreferredOrigin :
+            (liveAnyOrigin ? liveAnyOrigin : recordedOrigin);
+        if (!bestOrigin || bestOrigin == action)
             break;
         action = bestOrigin;
     }
+
+    return action;
+}
+
+uint32 Player::GetSavedActionButtonSpell(uint32 action)
+{
+    action = ResolveTemporaryReplacementOrigin(action);
     if (HasSpell(action) && !HasStoredActiveSpell(action) && !IsKeptInClientSpellbookWhenSuperseded(action))
         action = ResolveActiveActionButtonSpell(action);
     sScriptMgr->OnPlayerNormalizeActionButtonSpell(this, action, false);

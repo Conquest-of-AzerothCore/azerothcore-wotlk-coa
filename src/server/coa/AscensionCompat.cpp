@@ -1306,7 +1306,7 @@ public:
         return GetProgressionTables().replacementOriginalRoots.contains(sSpellMgr->GetFirstSpellInChain(spellId));
     }
 
-    uint32 SynchronizeTalentReplacements(Player* player)
+    uint32 SynchronizeTalentReplacements(Player* player, bool* sentActionButtons = nullptr)
     {
         if (!IsAscensionCustomClass(player))
             return 0;
@@ -1465,7 +1465,11 @@ public:
             }
         }
         if (barChanged)
+        {
+            if (sentActionButtons && !player->IsActionButtonsBatchActive())
+                *sentActionButtons = true;
             player->SendInitialActionButtons();
+        }
         return learned;
     }
 
@@ -1837,8 +1841,10 @@ public:
 
     if (player->RestoreDeferredActionButtons(false))
     {
-      SynchronizeTalentReplacements(player);
-      player->SendInitialActionButtons();
+      bool sentActionButtons = false;
+      SynchronizeTalentReplacements(player, &sentActionButtons);
+      if (!sentActionButtons)
+        player->SendInitialActionButtons();
     }
   }
 
@@ -2288,6 +2294,7 @@ public:
       return 0;
 
     StorePurchasedRanks(player);
+    Player::ActionButtonsBatchScope actionBarBatch(player);
     ProgressionBatchScope batch(*this, player, true);
     uint32 removed = 0;
     for (AscensionCompatData::CoATalentEntry const* entry : cls->paidTalents)
@@ -2896,7 +2903,7 @@ public:
     {
       uint32 spell = storedSpell;
       sScriptMgr->OnPlayerNormalizeActionButtonSpell(player, spell, true);
-      spell = player->ResolveClientActionButtonSpell(spell);
+      spell = player->ResolveActiveActionButtonSpell(spell);
       if (player->HasSpell(spell) && !player->GetActionButton(button))
         player->addActionButton(button, spell, ACTION_BUTTON_SPELL);
     }
@@ -3110,9 +3117,8 @@ public:
     if (Pet* pet = player->GetPet())
       player->RemovePet(pet, PET_SAVE_NOT_IN_SLOT);
 
-    std::optional<Player::ActionButtonsBatchScope> actionBarBatch;
-    if (!nestedBatch)
-      actionBarBatch.emplace(player);
+    Player::ActionButtonsBatchScope actionBarBatch(player);
+    player->ClearDeferredActionButtons(true);
 
     std::unordered_set<uint32> visitedSpellIds;
     uint32 removed = 0;
@@ -3123,7 +3129,6 @@ public:
         for (uint32 spellId : entry->SpellIds)
           if (spellId && player->HasSpell(spellId))
             talentSpells.insert(spellId);
-      player->SendActionButtons(2);
       if (rememberBar)
         RememberBarButtons(player, previousSpecialization, talentSpells);
       barSpellsBefore = AscensionRemovedSpellActionBars::Capture(player);
@@ -3304,10 +3309,11 @@ public:
                 if (type == ACTION_BUTTON_SPELL)
                 {
                     sScriptMgr->OnPlayerNormalizeActionButtonSpell(player, spell, true);
-                    spell = player->ResolveClientActionButtonSpell(spell);
+                    spell = player->ResolveActiveActionButtonSpell(spell);
                 }
                 player->addActionButton(uint8(button), spell, type);
             }
+            SynchronizeTalentReplacements(player);
             player->UpdatePlayerSetting("core.ascension_slot.active", 0, index);
             player->SaveToDB(false, false);
         }
@@ -7609,8 +7615,12 @@ public:
         state.PendingCompanionSpells = GetMissingOwnedCompanionSpells(player, state);
         state.CompanionSpellTimer = 5000;
         if (!state.PendingCompanionSpells.empty())
+        {
+            if (player->HasDeferredActionButtons())
+                player->SetDeferActionButtonFinalization(true);
             LOG_INFO("coa", "Queued {} owned mount/companion spells for {} (4 per 200 ms)",
                 state.PendingCompanionSpells.size(), player->GetName());
+        }
     }
 
     void ProcessPendingCompanionSpells(Player* player, uint32 diff)
@@ -7639,15 +7649,16 @@ public:
                     learnedAny = true;
             }
         }
-        if (learnedAny && player->RestoreDeferredActionButtons(false))
-            player->SendInitialActionButtons();
-
-        if (state->NextCompanionSpell == state->PendingCompanionSpells.size())
+        bool const completed = state->NextCompanionSpell == state->PendingCompanionSpells.size();
+        if (completed)
         {
+            player->SetDeferActionButtonFinalization(false);
             LOG_INFO("coa", "Completed owned mount/companion spell synchronization for {}", player->GetName());
             state->PendingCompanionSpells.clear();
             state->NextCompanionSpell = 0;
         }
+        if ((learnedAny || completed) && player->RestoreDeferredActionButtons(completed))
+            player->SendInitialActionButtons();
     }
 
     void OnCarriedItemObtained(Player* player, uint32 itemId)

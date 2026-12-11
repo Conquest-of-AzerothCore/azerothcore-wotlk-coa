@@ -39,6 +39,8 @@ constexpr uint32 SPELL_CHAIN_2 = 996110;
 constexpr uint32 SPELL_CHAIN_3 = 996111;
 constexpr uint32 SPELL_TEMP_SHARED_REP = 996112;
 constexpr uint32 SPELL_DEFERRED = 996113;
+constexpr uint32 SPELL_SKULLPIERCER_R2 = 996114;
+constexpr uint32 SPELL_REP_UPGRADED = 996115;
 
 struct RecordedActionButtonsPacket
 {
@@ -112,6 +114,8 @@ protected:
         EnsureTestSpell(SPELL_CHAIN_3);
         EnsureTestSpell(SPELL_TEMP_SHARED_REP);
         EnsureTestSpell(SPELL_DEFERRED);
+        EnsureTestSpell(SPELL_SKULLPIERCER_R2);
+        EnsureTestSpell(SPELL_REP_UPGRADED);
         EnsureTestChains();
     }
 
@@ -184,7 +188,8 @@ private:
     {
         return {
             { SPELL_RANK_1, SPELL_RANK_2 },
-            { SPELL_CHAIN_1, SPELL_CHAIN_2, SPELL_CHAIN_3 }
+            { SPELL_CHAIN_1, SPELL_CHAIN_2, SPELL_CHAIN_3 },
+            { SPELL_SKULLPIERCER_R1, SPELL_SKULLPIERCER_R2 }
         };
     }
 
@@ -241,6 +246,8 @@ TEST_F(ActionBarPersistenceTest, SendActionButtonsResolvesInactiveRankAndClientR
     player->AddSpellForTest(SPELL_ORIG_SERVER_ONLY, PLAYERSPELL_UNCHANGED, true);
     player->AddSpellForTest(SPELL_REP_SERVER_ONLY, PLAYERSPELL_TEMPORARY, true);
     player->AddSpellForTest(SPELL_SKULLPIERCER_R1, PLAYERSPELL_UNCHANGED, false);
+    player->AddSpellForTest(SPELL_SKULLPIERCER_R2, PLAYERSPELL_UNCHANGED, true);
+    ASSERT_EQ(sSpellMgr->GetNextSpellInChain(SPELL_SKULLPIERCER_R1), SPELL_SKULLPIERCER_R2);
 
     player->SetTemporarySpellReplacements({
         { SPELL_ORIG_CLIENT_SWAP, SPELL_REP_CLIENT_SWAP, true, true },
@@ -316,4 +323,90 @@ TEST_F(ActionBarPersistenceTest, DeferredActionButtonsSurviveEmptyRemoveAndResto
     ActionButton const* deleted = player->GetRawActionButtonForTest(7);
     ASSERT_NE(deleted, nullptr);
     EXPECT_EQ(deleted->uState, ACTIONBUTTON_DELETED);
+}
+
+TEST_F(ActionBarPersistenceTest, ResolveClientActionButtonSpellUnwrapsExpiredAndUpgradedReplacements)
+{
+    std::vector<RecordedActionButtonsPacket> log;
+    ActionBarTestPlayer* player = CreateActionBarPlayer(log);
+    player->AddSpellForTest(SPELL_ORIG_CLIENT_SWAP, PLAYERSPELL_UNCHANGED, true);
+    player->AddSpellForTest(SPELL_REP_CLIENT_SWAP, PLAYERSPELL_TEMPORARY, true);
+    player->AddSpellForTest(SPELL_RANK_1, PLAYERSPELL_UNCHANGED, true);
+    player->AddSpellForTest(SPELL_REP_SERVER_ONLY, PLAYERSPELL_TEMPORARY, true);
+
+    player->SetTemporarySpellReplacement(SPELL_ORIG_CLIENT_SWAP, SPELL_REP_CLIENT_SWAP);
+    player->SetTemporarySpellReplacement(SPELL_RANK_1, SPELL_REP_SERVER_ONLY);
+    player->AddSpellForTest(SPELL_RANK_2, PLAYERSPELL_UNCHANGED, true);
+    player->SetSpellActiveForTest(SPELL_RANK_1, false);
+    ASSERT_NE(player->addActionButton(1, SPELL_REP_CLIENT_SWAP, ACTION_BUTTON_SPELL), nullptr);
+    ASSERT_NE(player->addActionButton(2, SPELL_REP_SERVER_ONLY, ACTION_BUTTON_SPELL), nullptr);
+
+    player->SetTemporarySpellReplacement(SPELL_ORIG_CLIENT_SWAP, 0);
+    player->removeSpell(SPELL_REP_CLIENT_SWAP, SPEC_MASK_ALL, true);
+    player->SetTemporarySpellReplacement(SPELL_RANK_1, 0);
+    player->removeSpell(SPELL_REP_SERVER_ONLY, SPEC_MASK_ALL, true);
+
+    ASSERT_NE(player->GetActionButton(1), nullptr);
+    EXPECT_EQ(player->GetActionButton(1)->GetAction(), SPELL_REP_CLIENT_SWAP);
+    ASSERT_NE(player->GetActionButton(2), nullptr);
+    EXPECT_EQ(player->GetActionButton(2)->GetAction(), SPELL_REP_SERVER_ONLY);
+
+    log.clear();
+    player->SendActionButtons(1);
+    ASSERT_EQ(log.size(), 1u);
+    EXPECT_EQ(log[0].buttons[1], SPELL_ORIG_CLIENT_SWAP | (uint32(ACTION_BUTTON_SPELL) << 24));
+    EXPECT_EQ(log[0].buttons[2], SPELL_RANK_2 | (uint32(ACTION_BUTTON_SPELL) << 24));
+
+    player->AddSpellForTest(SPELL_REP_UPGRADED, PLAYERSPELL_TEMPORARY, true);
+    player->SetTemporarySpellReplacement(SPELL_ORIG_CLIENT_SWAP, SPELL_REP_UPGRADED);
+
+    log.clear();
+    player->SendActionButtons(1);
+    ASSERT_EQ(log.size(), 1u);
+    EXPECT_EQ(log[0].buttons[1], SPELL_REP_UPGRADED | (uint32(ACTION_BUTTON_SPELL) << 24));
+}
+
+TEST_F(ActionBarPersistenceTest, GetSavedActionButtonSpellPrefersLiveReplacementOverStaleOrigin)
+{
+    std::vector<RecordedActionButtonsPacket> log;
+    ActionBarTestPlayer* player = CreateActionBarPlayer(log);
+    player->AddSpellForTest(SPELL_ORIG_CLIENT_SWAP, PLAYERSPELL_UNCHANGED, true);
+    player->AddSpellForTest(SPELL_ORIG_SERVER_ONLY, PLAYERSPELL_UNCHANGED, true);
+    player->AddSpellForTest(SPELL_TEMP_SHARED_REP, PLAYERSPELL_TEMPORARY, true);
+
+    player->SetTemporarySpellReplacement(SPELL_ORIG_CLIENT_SWAP, SPELL_TEMP_SHARED_REP);
+    player->SetTemporarySpellReplacement(SPELL_ORIG_CLIENT_SWAP, 0);
+
+    player->SetTemporarySpellReplacements({
+        { SPELL_ORIG_SERVER_ONLY, SPELL_TEMP_SHARED_REP, true, false }
+    });
+
+    EXPECT_EQ(player->GetSavedActionButtonSpell(SPELL_TEMP_SHARED_REP), SPELL_ORIG_SERVER_ONLY);
+}
+
+TEST_F(ActionBarPersistenceTest, DeferredActionButtonsFinalizeMarksUnresolvableDeleted)
+{
+    std::vector<RecordedActionButtonsPacket> log;
+    ActionBarTestPlayer* player = CreateActionBarPlayer(log);
+    player->AddSpellForTest(SPELL_DEFERRED, PLAYERSPELL_UNCHANGED, true);
+
+    player->SetDeferredActionButtonForTest(8, SPELL_BATCH_OLD, ACTION_BUTTON_SPELL);
+    player->SetDeferredActionButtonForTest(9, SPELL_DEFERRED, ACTION_BUTTON_SPELL);
+    player->SetDeferActionButtonFinalization(true);
+
+    EXPECT_TRUE(player->RestoreDeferredActionButtons(true));
+    EXPECT_FALSE(player->IsActionButtonFinalizationDeferred());
+    EXPECT_FALSE(player->HasDeferredActionButtonForTest(9));
+    ActionButton const* live = player->GetActionButton(9);
+    ASSERT_NE(live, nullptr);
+    EXPECT_EQ(live->GetAction(), SPELL_DEFERRED);
+
+    EXPECT_FALSE(player->HasDeferredActionButtonForTest(8));
+    ActionButton const* deleted = player->GetRawActionButtonForTest(8);
+    ASSERT_NE(deleted, nullptr);
+    EXPECT_EQ(deleted->uState, ACTIONBUTTON_DELETED);
+
+    player->AddSpellForTest(SPELL_BATCH_OLD, PLAYERSPELL_UNCHANGED, true);
+    EXPECT_FALSE(player->RestoreDeferredActionButtons(false));
+    EXPECT_EQ(player->GetActionButton(8), nullptr);
 }

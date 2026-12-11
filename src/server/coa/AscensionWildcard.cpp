@@ -1984,19 +1984,23 @@ void SaveActionBars(Player* player, uint32 spec)
     for (uint8 button = 0; button < MAX_ACTION_BUTTONS; ++button)
     {
         ActionButton const* action = player->GetActionButton(button);
-        player->UpdatePlayerSetting(source, button, action ? action->packedData : 0);
+        uint32 packed = action ? action->packedData : 0;
+        if (action && action->GetType() == ACTION_BUTTON_SPELL)
+            packed = player->GetSavedActionButtonSpell(action->GetAction()) |
+                (uint32(ACTION_BUTTON_SPELL) << 24);
+        player->UpdatePlayerSetting(source, button, packed);
     }
 }
 
 void LoadActionBars(Player* player, uint32 spec, std::unordered_set<uint32> const& released)
 {
+    player->ClearDeferredActionButtons(true);
     PlayerSettingVector const* stored = player->FindPlayerSettings(SpecSettingSource(ACTION_BARS_SETTING, spec));
     if (!stored)
     {
         RemoveFromActionBars(player, released);
         return;
     }
-    player->ClearDeferredActionButtons(true);
     for (uint8 button = 0; button < MAX_ACTION_BUTTONS; ++button)
     {
         uint32 const packed = button < stored->size() ? (*stored)[button].value : 0;
@@ -2005,7 +2009,10 @@ void LoadActionBars(Player* player, uint32 spec, std::unordered_set<uint32> cons
             uint32 action = ACTION_BUTTON_ACTION(packed);
             uint8 const type = uint8(ACTION_BUTTON_TYPE(packed));
             if (type == ACTION_BUTTON_SPELL)
-                action = player->ResolveClientActionButtonSpell(action);
+            {
+                sScriptMgr->OnPlayerNormalizeActionButtonSpell(player, action, true);
+                action = player->ResolveActiveActionButtonSpell(action);
+            }
             player->addActionButton(button, action, type);
         }
         else if (player->GetActionButton(button))

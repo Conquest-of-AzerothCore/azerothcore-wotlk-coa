@@ -1951,6 +1951,9 @@ public:
     [[nodiscard]] uint32 ResolveClientActionButtonSpell(uint32 spellId) const;
     bool RestoreDeferredActionButtons(bool finalize = false);
     void ClearDeferredActionButtons(bool markDeleted = false);
+    [[nodiscard]] bool HasDeferredActionButtons() const { return !m_deferredActionButtons.empty(); }
+    void SetDeferActionButtonFinalization(bool defer) { m_deferActionButtonFinalization = defer; }
+    [[nodiscard]] bool IsActionButtonFinalizationDeferred() const { return m_deferActionButtonFinalization; }
 
     PvPInfo pvpInfo;
     void UpdatePvPState();
@@ -3112,9 +3115,11 @@ protected:
         uint8 type = 0;
     };
     std::map<uint8, DeferredActionButton> m_deferredActionButtons;
+    bool m_deferActionButtonFinalization = false;
     uint32 m_actionButtonsBatchDepth = 0;
     bool m_actionButtonsBatchSentClear = false;
     void SendActionButtonsNow(uint32 state) const;
+    [[nodiscard]] uint32 ResolveTemporaryReplacementOrigin(uint32 action) const;
 
     float m_auraBaseFlatMod[BASEMOD_END];
     float m_auraBasePctMod[BASEMOD_END];
