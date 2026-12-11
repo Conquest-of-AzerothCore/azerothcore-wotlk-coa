@@ -17,6 +17,30 @@ namespace AzzarFaire
     {
         return enabled ? spawnPhaseMask : HiddenPhaseMask;
     }
+
+    enum class PortalOverride : uint8_t
+    {
+        None,
+        Shown,
+        Hidden
+    };
+
+    constexpr bool EffectivePortalEnabled(bool configured, PortalOverride portalOverride)
+    {
+        switch (portalOverride)
+        {
+            case PortalOverride::Shown:
+                return true;
+            case PortalOverride::Hidden:
+                return false;
+            default:
+                return configured;
+        }
+    }
+
+    void SetPortalOverride(PortalOverride portalOverride);
+    PortalOverride GetPortalOverride();
+    bool GetConfiguredPortalEnabled();
 }
 
 #endif

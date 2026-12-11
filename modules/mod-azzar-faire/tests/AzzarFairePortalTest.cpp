@@ -22,3 +22,11 @@ TEST(AzzarFaire, CityPortalTakesTheHiddenPhaseWhenDisabledAndItsSpawnPhaseWhenEn
     EXPECT_EQ(CityPortalPhaseMask(true, 1), 1u);
     EXPECT_EQ(CityPortalPhaseMask(true, 3), 3u);
 }
+
+TEST(AzzarFaire, PortalOverrideWinsOverTheConfiguredSwitch)
+{
+    EXPECT_FALSE(EffectivePortalEnabled(true, PortalOverride::Hidden));
+    EXPECT_TRUE(EffectivePortalEnabled(false, PortalOverride::Shown));
+    EXPECT_TRUE(EffectivePortalEnabled(true, PortalOverride::None));
+    EXPECT_FALSE(EffectivePortalEnabled(false, PortalOverride::None));
+}
