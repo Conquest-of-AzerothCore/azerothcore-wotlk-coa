@@ -889,6 +889,7 @@ namespace AzzarFaire::Abyss
     void Session::PutOut(Player* player, Member& member)
     {
         member.out = true;
+        member.playedMs = _now - _playStartedAt;
         ClearAuras(player);
         Spot const spot = LobbySpot(member.slot);
         player->NearTeleportTo(spot.x, spot.y, spot.z, spot.o);
@@ -1067,6 +1068,7 @@ namespace AzzarFaire::Abyss
             {
                 member.lives = Lives;
                 member.out = false;
+                member.playedMs = 0;
                 member.falls = 0;
                 player->AddAura(SpellVortex, player);
                 player->AddAura(SpellPreGame, player);
@@ -1100,6 +1102,7 @@ namespace AzzarFaire::Abyss
     void Session::StartPlaying()
     {
         _state = State::Playing;
+        _playStartedAt = _now;
         _endAt = _now + GameSeconds * 1000;
         _cycleAt = _now;
         _phase = 0;
@@ -1200,7 +1203,7 @@ namespace AzzarFaire::Abyss
                 continue;
 
             ClearAuras(player);
-            Reward const reward = RewardAtFinish({ true, member.out, member.falls });
+            Reward const reward = RewardAtFinish({ true, member.out, member.falls, member.playedMs });
             if (reward.tickets)
                 GiveItem(player, ItemTicket, reward.tickets);
             if (reward.win)

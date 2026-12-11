@@ -160,13 +160,21 @@ TEST(AzzarFaireAbyss, SurvivorsWinTicketsAndAchievements)
     EXPECT_FALSE(fallen.untouched);
 }
 
-TEST(AzzarFaireAbyss, OutOfLivesPaysFiftyAtTheEnd)
+TEST(AzzarFaireAbyss, OutOfLivesAfterAFullCyclePaysFiftyAtTheEnd)
 {
-    Reward const out = RewardAtFinish({ true, true, 3 });
+    Reward const out = RewardAtFinish({ true, true, 3, 150000 });
     EXPECT_EQ(out.tickets, 50u);
     EXPECT_FALSE(out.win);
     EXPECT_FALSE(out.untouched);
     EXPECT_TRUE(out.questCredit);
+}
+
+TEST(AzzarFaireAbyss, OutOfLivesWithinTheFirstCyclePaysNothing)
+{
+    Reward const early = RewardAtFinish({ true, true, 3, 149999 });
+    EXPECT_EQ(early.tickets, 0u);
+    EXPECT_FALSE(early.win);
+    EXPECT_FALSE(early.questCredit);
 }
 
 TEST(AzzarFaireAbyss, LeaversGetNothingAndDoNotCount)

@@ -42,7 +42,7 @@ rewards that do not fit in the bags arrive by mail.
 | Rainbow Race | Brumm (371923) | 960 | Three-lap kart race with items, coins and speed pads; finishers earn tickets, and the winner's tickets, runes and Winner need a second racer from another address still in the race. |
 | Bullet Romper | Rikky (371921) | 960 | Mechas against the Fel Reaver; its health scales with the players still in the fight. |
 | Shadow Eye | Snagg (371922) | 960 | Seven rounds collecting Light Crystals on dwarf mounts while dodging the void. |
-| A.B.Y.S.S. | Mizzle (371920) | 968 | Survive the serpent's phases on a breaking floor; out-of-lives tickets are paid at match end. |
+| A.B.Y.S.S. | Mizzle (371920) | 968 | Survive the serpent's phases on a breaking floor; a player out of lives after a full 150 s serpent cycle gets the out-of-lives tickets at match end, earlier drop-outs get nothing. |
 
 Vertical Ascent, Wonka Wonka!, Rainbow Race, Bullet Romper and Shadow Eye give their Faire quest givers back their two
 quest starters. A.B.Y.S.S. keeps the original quest credit calls; its quests are not in the database.

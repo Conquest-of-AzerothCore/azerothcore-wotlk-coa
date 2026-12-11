@@ -360,6 +360,7 @@ namespace AzzarFaire::Abyss
         bool present = false;
         bool out = false;
         uint32_t falls = 0;
+        uint32_t playedMs = 0;
     };
 
     struct Reward
@@ -373,6 +374,8 @@ namespace AzzarFaire::Abyss
     constexpr Reward RewardAtFinish(Standing standing)
     {
         if (!standing.present)
+            return {};
+        if (standing.out && standing.playedMs < CycleSeconds * 1000)
             return {};
         if (standing.out)
             return { TicketsOut, false, false, true };

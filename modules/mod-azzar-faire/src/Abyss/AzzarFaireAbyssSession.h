@@ -51,6 +51,7 @@ namespace AzzarFaire::Abyss
             uint32 safeUntil = 0;
             bool present = false;
             bool out = false;
+            uint32 playedMs = 0;
         };
 
         struct Tile
@@ -199,6 +200,7 @@ namespace AzzarFaire::Abyss
         uint32 _countAt = 0;
         int32 _lastCount = CountdownSeconds + 1;
         uint32 _endAt = 0;
+        uint32 _playStartedAt = 0;
         uint32 _doneAt = 0;
         uint32 _cycle = 1;
         uint32 _cycleAt = 0;
