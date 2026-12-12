@@ -1,0 +1,266 @@
+{
+  "schema": 1,
+  "name": "Winter Veil Greench: phase 1 abilities (Lump of Coal, Heart Shrink and the tree, Suspicious Presents, Belly Flop, Snowball Barrage)",
+  "contract": "Design phase 2 (on the ground, after the sleigh crash): Lump of Coal applies stacking Coal Dust (9426001); Heart Shrink (9426002) grows every 10 seconds and stays until the player reaches a Winter Veil tree (GO 9426000, 5 yd); Suspicious Presents spawn goblin bomb-bots (9426008) and presents (GO 9426002) that give Festive Cheer (9426004) when opened; Belly Flop (9426010) and Snowball Barrage (9426011) damage the raid, and Avalanche (9426008) starts stacking on the raid. p1 is the only attacker so every targeted ability lands on p1; p2 stays out of combat for the tree check. Melee is tuned to 0% (.greench tune melee) because the fixtures' raised health does not survive the fight; spell damage is tuned to 20% (.greench tune spells) so four 60% bomb-bot explosions do not end the case. A tree only helps when the Greench is more than 20 yards from it, so he cannot be tanked under one.",
+  "timeout_ms": 120000,
+  "location": {
+    "map": 1,
+    "x": 6753.0,
+    "y": -3047.6,
+    "z": 572.4,
+    "o": 0.0
+  },
+  "players": [
+    {
+      "id": "p1",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "p2",
+      "race": 2,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "console",
+      "command": ".greench tune melee 0",
+      "restore": ".greench tune melee 100"
+    },
+    {
+      "action": "console",
+      "command": ".greench tune spells 20",
+      "restore": ".greench tune spells 100"
+    },
+    {
+      "action": "summon",
+      "actor": "p1",
+      "as": "greench",
+      "entry": 9426000,
+      "distance": 6,
+      "unowned": true
+    },
+    {
+      "action": "set_health",
+      "actor": "p1",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_health",
+      "actor": "p2",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "console",
+      "command": ".greench pull"
+    },
+    {
+      "action": "set_health_pct",
+      "actor": "p1",
+      "target": "greench",
+      "pct": 99
+    },
+    {
+      "action": "assert",
+      "actor": "greench",
+      "label": "CONTROL: after Greatfather Winter's call a hit pulls the Greench in his sleigh",
+      "metric": "combat",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "console",
+      "command": ".greench crash"
+    },
+    {
+      "action": "assert",
+      "actor": "greench",
+      "label": "CONTROL: the crash puts the Greench on the ground in the middle of the arena",
+      "metric": "position_z",
+      "max": 580.0,
+      "within_ms": 3000
+    },
+    {
+      "action": "attack",
+      "actor": "p1",
+      "target": "greench"
+    },
+    {
+      "action": "assert",
+      "actor": "greench",
+      "label": "CONTROL: the Greench fights on the ground",
+      "metric": "combat",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "actor": "p1",
+      "label": "DISCRIMINATING: Avalanche starts stacking as soon as the Greench is on the ground",
+      "metric": "aura",
+      "spell": 9426008,
+      "min": 1,
+      "within_ms": 15000
+    },
+    {
+      "action": "assert",
+      "actor": "p1",
+      "label": "DISCRIMINATING: Lump of Coal leaves Coal Dust on the only attacker",
+      "metric": "aura",
+      "spell": 9426001,
+      "within_ms": 20000,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "actor": "p1",
+      "label": "DISCRIMINATING: Heart Shrink lands on the only attacker",
+      "metric": "aura",
+      "spell": 9426002,
+      "within_ms": 35000,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "actor": "p1",
+      "label": "DISCRIMINATING: Snowball Barrage hits the only attacker",
+      "metric": "spell_damage_count",
+      "spell": 9426011,
+      "caster": "greench",
+      "min": 1,
+      "within_ms": 25000
+    },
+    {
+      "action": "assert",
+      "actor": "p1",
+      "label": "DISCRIMINATING: Belly Flop hits everyone within 40 yards",
+      "metric": "spell_damage_count",
+      "spell": 9426010,
+      "caster": "greench",
+      "min": 1,
+      "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "actor": "p1",
+      "label": "DISCRIMINATING: Snowball Barrage deals a share of max health, not its DBC base of 1",
+      "metric": "spell_damage_min",
+      "spell": 9426011,
+      "caster": "greench",
+      "min": 50
+    },
+    {
+      "action": "assert",
+      "actor": "p1",
+      "label": "DISCRIMINATING: Belly Flop deals a share of max health, not its DBC base of 1",
+      "metric": "spell_damage_min",
+      "spell": 9426010,
+      "caster": "greench",
+      "min": 50
+    },
+    {
+      "action": "set_health",
+      "actor": "p1",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "assert",
+      "actor": "p1",
+      "label": "DISCRIMINATING: Suspicious Presents bring goblin bomb-bots",
+      "metric": "nearby_creature_count",
+      "entry": 9426008,
+      "min": 1,
+      "within_ms": 40000
+    },
+    {
+      "action": "set_health",
+      "actor": "p1",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_health",
+      "actor": "p2",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "assert",
+      "actor": "p1",
+      "label": "DISCRIMINATING: Suspicious Presents also leave presents to open",
+      "metric": "nearby_gameobject_count",
+      "entry": 9426002,
+      "min": 1,
+      "within_ms": 40000
+    },
+    {
+      "action": "use_nearby_gameobject",
+      "actor": "p1",
+      "entry": 9426002
+    },
+    {
+      "action": "assert",
+      "actor": "p1",
+      "label": "DISCRIMINATING: an opened present is gone",
+      "metric": "nearby_gameobject_count",
+      "entry": 9426002,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "actor": "p1",
+      "label": "DISCRIMINATING: an opened present gives Festive Cheer",
+      "metric": "aura",
+      "spell": 9426004,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "actor": "p1",
+      "label": "DISCRIMINATING: the bomb-bots walk up to the raid and blow up well before their 30 s timer",
+      "metric": "nearby_creature_count",
+      "entry": 9426008,
+      "equals": 0,
+      "within_ms": 20000
+    },
+    {
+      "action": "relocate",
+      "actor": "p2",
+      "dx": 20,
+      "dy": 20
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "summon_gameobject",
+      "actor": "p2",
+      "entry": 9426000,
+      "distance": 2
+    },
+    {
+      "action": "set_aura",
+      "actor": "p2",
+      "spell": 9426002,
+      "stacks": 3
+    },
+    {
+      "action": "assert",
+      "actor": "p2",
+      "label": "DISCRIMINATING: standing at a Winter Veil tree removes Heart Shrink",
+      "metric": "aura",
+      "spell": 9426002,
+      "equals": 0,
+      "within_ms": 5000
+    }
+  ]
+}

@@ -1,0 +1,137 @@
+{
+  "schema": 1,
+  "name": "Winter Veil Greench: a raid wipe during the sleigh flight resets the fight",
+  "contract": "Design wipe: when the raid dies during the sleigh fight the Greench leaves combat, returns to base health, his goons and the old sleigh go away and he boards a new sleigh to fly his loop again.",
+  "timeout_ms": 120000,
+  "location": {
+    "map": 1,
+    "x": 6753.0,
+    "y": -3047.6,
+    "z": 572.4,
+    "o": 0.0
+  },
+  "players": [
+    {
+      "id": "p1",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "p2",
+      "race": 2,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "console",
+      "command": ".greench tune melee 0",
+      "restore": ".greench tune melee 100"
+    },
+    {
+      "action": "console",
+      "command": ".greench tune minplayers 1",
+      "restore": ".greench tune minplayers 10"
+    },
+    {
+      "action": "summon",
+      "actor": "p1",
+      "as": "greench",
+      "entry": 9426000,
+      "distance": 6,
+      "unowned": true
+    },
+    {
+      "action": "set_health",
+      "actor": "p1",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_health",
+      "actor": "p2",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "console",
+      "command": ".greench pull"
+    },
+    {
+      "action": "set_health_pct",
+      "actor": "p1",
+      "target": "greench",
+      "pct": 99
+    },
+    {
+      "action": "assert",
+      "actor": "greench",
+      "label": "CONTROL: after Greatfather Winter's call a hit pulls the Greench in his sleigh",
+      "metric": "combat",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "actor": "p2",
+      "label": "CONTROL: Blizzard pulls the bystander into the fight",
+      "metric": "spell_damage_count",
+      "spell": 9426012,
+      "caster": "greench",
+      "min": 1,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "actor": "p1",
+      "label": "CONTROL: a wave of the Greench's goons attacks",
+      "metric": "nearby_creature_count",
+      "entry": 9426013,
+      "min": 1,
+      "within_ms": 10000
+    },
+    {
+      "action": "die",
+      "actor": "p1"
+    },
+    {
+      "action": "die",
+      "actor": "p2"
+    },
+    {
+      "action": "assert",
+      "actor": "greench",
+      "label": "DISCRIMINATING: with the raid dead the Greench leaves combat",
+      "metric": "combat",
+      "equals": 0,
+      "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "actor": "greench",
+      "label": "DISCRIMINATING: he is back at full base health",
+      "metric": "health",
+      "equals": 33220000,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "actor": "p1",
+      "label": "DISCRIMINATING: the goons leave with the reset",
+      "metric": "nearby_creature_count",
+      "entry": 9426013,
+      "equals": 0,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "actor": "greench",
+      "label": "DISCRIMINATING: he boards his sleigh again and flies off",
+      "metric": "position_z",
+      "min": 590.0,
+      "within_ms": 20000
+    }
+  ]
+}

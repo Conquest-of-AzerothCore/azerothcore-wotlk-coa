@@ -1,0 +1,254 @@
+{
+  "schema": 1,
+  "name": "Winter Veil Greench: health scales with the players fighting him above the minimum, never down",
+  "contract": "Design: built for a minimum number of players (CoA.WinterVeilGreench.MinPlayers, 10 on the realm, set to 4 here with the GM command because a scenario has at most 8 players); health grows 10% per player above the minimum (HealthPerExtraPlayerPct, base BaseHealth 33220000) and never goes down during the fight. Melee is tuned to 0% (.greench tune melee) because the fixtures' raised health does not survive the fight; spell damage is unchanged.",
+  "timeout_ms": 90000,
+  "location": {
+    "map": 1,
+    "x": 6753.0,
+    "y": -3047.6,
+    "z": 572.4,
+    "o": 0.0
+  },
+  "players": [
+    {
+      "id": "p1",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "p2",
+      "race": 2,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "p3",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "p4",
+      "race": 2,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "p5",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "p6",
+      "race": 2,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "p7",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "console",
+      "command": ".greench tune melee 0",
+      "restore": ".greench tune melee 100"
+    },
+    {
+      "action": "console",
+      "command": ".greench tune minplayers 4",
+      "restore": ".greench tune minplayers 10"
+    },
+    {
+      "action": "summon",
+      "actor": "p1",
+      "as": "greench",
+      "entry": 9426000,
+      "distance": 6,
+      "unowned": true
+    },
+    {
+      "action": "set_health",
+      "actor": "p1",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_health",
+      "actor": "p2",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_health",
+      "actor": "p3",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_health",
+      "actor": "p4",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_health",
+      "actor": "p5",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_health",
+      "actor": "p6",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_health",
+      "actor": "p7",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "actor": "p1",
+      "label": "CONTROL: the Greench starts at the base health",
+      "metric": "nearby_creature_max_health",
+      "entry": 9426000,
+      "equals": 33220000
+    },
+    {
+      "action": "console",
+      "command": ".greench pull"
+    },
+    {
+      "action": "set_health_pct",
+      "actor": "p1",
+      "target": "greench",
+      "pct": 99
+    },
+    {
+      "action": "assert",
+      "actor": "greench",
+      "label": "CONTROL: after Greatfather Winter's call a hit pulls the Greench in his sleigh",
+      "metric": "combat",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "console",
+      "command": ".greench crash"
+    },
+    {
+      "action": "assert",
+      "actor": "greench",
+      "label": "CONTROL: the crash puts the Greench on the ground in the middle of the arena",
+      "metric": "position_z",
+      "max": 580.0,
+      "within_ms": 3000
+    },
+    {
+      "action": "attack",
+      "actor": "p1",
+      "target": "greench"
+    },
+    {
+      "action": "attack",
+      "actor": "p2",
+      "target": "greench"
+    },
+    {
+      "action": "attack",
+      "actor": "p3",
+      "target": "greench"
+    },
+    {
+      "action": "assert",
+      "actor": "greench",
+      "label": "CONTROL: the Greench is in combat",
+      "metric": "combat",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "actor": "p1",
+      "label": "DISCRIMINATING: fewer players than the minimum keep the base health",
+      "metric": "nearby_creature_max_health",
+      "entry": 9426000,
+      "equals": 33220000
+    },
+    {
+      "action": "attack",
+      "actor": "p4",
+      "target": "greench"
+    },
+    {
+      "action": "attack",
+      "actor": "p5",
+      "target": "greench"
+    },
+    {
+      "action": "attack",
+      "actor": "p6",
+      "target": "greench"
+    },
+    {
+      "action": "assert",
+      "actor": "p1",
+      "label": "DISCRIMINATING: two players above the minimum raise his health by 2 x 10%",
+      "metric": "nearby_creature_max_health",
+      "entry": 9426000,
+      "equals": 39864000,
+      "within_ms": 5000
+    },
+    {
+      "action": "die",
+      "actor": "p5"
+    },
+    {
+      "action": "die",
+      "actor": "p6"
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "actor": "p1",
+      "label": "DISCRIMINATING: two deaths do not scale him back down",
+      "metric": "nearby_creature_max_health",
+      "entry": 9426000,
+      "equals": 39864000
+    },
+    {
+      "action": "attack",
+      "actor": "p7",
+      "target": "greench"
+    },
+    {
+      "action": "assert",
+      "actor": "p1",
+      "label": "DISCRIMINATING: a late joiner above the peak raises it again (7 seen -> 3 x 10%)",
+      "metric": "nearby_creature_max_health",
+      "entry": 9426000,
+      "equals": 43186000,
+      "within_ms": 5000
+    }
+  ]
+}

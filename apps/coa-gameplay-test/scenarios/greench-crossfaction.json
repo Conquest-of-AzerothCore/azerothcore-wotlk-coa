@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "name": "Winter Veil Greench: Alliance and Horde in one raid can heal each other in Winterspring",
+  "contract": "Design: cross-faction raid members fighting the Greench can heal each other. The engine already treats raid members as friendly (Unit::GetReactionTo) with AllowTwoSide.Interaction.Group, so the fight needs no truce aura. A Horde priest (Flash Heal 2061) cannot heal an Alliance warrior at the Greench arena outside a raid and can once they share a raid. The Greench itself is left out: the fixtures' raised health does not survive his engagement (stat updates reset it), which made the case flaky.",
+  "two_side": {
+    "group": true
+  },
+  "timeout_ms": 60000,
+  "location": {
+    "map": 1,
+    "x": 6753.0,
+    "y": -3047.6,
+    "z": 572.4,
+    "o": 0.0
+  },
+  "players": [
+    {
+      "id": "p1",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "allow_regeneration": false
+    },
+    {
+      "id": "healer",
+      "race": 5,
+      "class": 5,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "learn",
+      "actor": "healer",
+      "spell": 2061
+    },
+    {
+      "action": "set_health",
+      "actor": "p1",
+      "value": 1000,
+      "maximum": 1000000
+    },
+    {
+      "action": "cast",
+      "actor": "healer",
+      "spell": 2061,
+      "target": "p1"
+    },
+    {
+      "action": "assert",
+      "actor": "healer",
+      "label": "CONTROL: outside a raid the Horde priest cannot heal the Alliance warrior",
+      "metric": "cast_failure",
+      "spell": 2061,
+      "equals": 12,
+      "within_ms": 3000
+    },
+    {
+      "action": "group",
+      "actor": "p1",
+      "target": "healer",
+      "raid": true
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "healer",
+      "spell": 2061,
+      "target": "p1",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "healer",
+      "label": "DISCRIMINATING: in one raid the Horde priest heals the Alliance warrior",
+      "metric": "spell_heal_count",
+      "spell": 2061,
+      "min": 1,
+      "within_ms": 5000
+    }
+  ]
+}

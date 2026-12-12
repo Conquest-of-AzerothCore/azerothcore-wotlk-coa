@@ -1,0 +1,169 @@
+/* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
+
+#include "CoAGreenchRules.h"
+#include <gtest/gtest.h>
+#include <set>
+
+namespace
+{
+time_t LocalTime(int day, int hour, int minute, int second)
+{
+    std::tm tm{};
+    tm.tm_year = 2026 - 1900;
+    tm.tm_mon = 11;
+    tm.tm_mday = day;
+    tm.tm_hour = hour;
+    tm.tm_min = minute;
+    tm.tm_sec = second;
+    tm.tm_isdst = -1;
+    return std::mktime(&tm);
+}
+}
+
+TEST(GreenchRules, HealthStaysAtBaseUpToTenPlayers)
+{
+    EXPECT_FLOAT_EQ(CoAGreench::HealthMultiplier(10, 10.0f), 1.0f);
+    EXPECT_FLOAT_EQ(CoAGreench::HealthMultiplier(8, 10.0f), 1.0f);
+    EXPECT_FLOAT_EQ(CoAGreench::HealthMultiplier(0, 10.0f), 1.0f);
+}
+
+TEST(GreenchRules, HealthGrowsPerPlayerAboveTen)
+{
+    EXPECT_FLOAT_EQ(CoAGreench::HealthMultiplier(20, 10.0f), 2.0f);
+    EXPECT_FLOAT_EQ(CoAGreench::HealthMultiplier(40, 10.0f), 4.0f);
+}
+
+TEST(GreenchRules, ScaledHealthIsExactForLargeBases)
+{
+    EXPECT_EQ(CoAGreench::ScaledHealth(45000000, 11, 10.0f), 49500000u);
+    EXPECT_EQ(CoAGreench::ScaledHealth(45000000, 12, 10.0f), 54000000u);
+    EXPECT_EQ(CoAGreench::ScaledHealth(34000000, 20, 10.0f), 68000000u);
+    EXPECT_EQ(CoAGreench::ScaledHealth(34000000, 9, 10.0f), 34000000u);
+}
+
+TEST(GreenchRules, TheMinimumCanBeLoweredForTests)
+{
+    EXPECT_FLOAT_EQ(CoAGreench::HealthMultiplier(6, 10.0f, 4), 1.2f);
+    EXPECT_FLOAT_EQ(CoAGreench::HealthMultiplier(3, 10.0f, 4), 1.0f);
+    EXPECT_EQ(CoAGreench::MechanicCount(1, 9, 5, 4), 2u);
+}
+
+TEST(GreenchRules, MechanicCountGrowsWithPlayers)
+{
+    EXPECT_EQ(CoAGreench::MechanicCount(3, 25, 5), 6u);
+    EXPECT_EQ(CoAGreench::MechanicCount(3, 10, 5), 3u);
+    EXPECT_EQ(CoAGreench::MechanicCount(3, 4, 5), 3u);
+}
+
+TEST(GreenchRules, EligibleNeedsLevelSixtyAHitAndTenSeconds)
+{
+    EXPECT_TRUE(CoAGreench::IsEligible(60, true, 10000));
+    EXPECT_FALSE(CoAGreench::IsEligible(59, true, 60000));
+    EXPECT_FALSE(CoAGreench::IsEligible(60, false, 60000));
+    EXPECT_FALSE(CoAGreench::IsEligible(60, true, 9999));
+}
+
+TEST(GreenchRules, NextSlotIsTheNextFullHourDivisibleByTheInterval)
+{
+    EXPECT_EQ(CoAGreench::NextSlot(LocalTime(15, 2, 59, 59), 3), LocalTime(15, 3, 0, 0));
+    EXPECT_EQ(CoAGreench::NextSlot(LocalTime(15, 3, 0, 0), 3), LocalTime(15, 6, 0, 0));
+    EXPECT_EQ(CoAGreench::NextSlot(LocalTime(15, 23, 30, 0), 3), LocalTime(16, 0, 0, 0));
+}
+
+TEST(GreenchRules, AnnouncementComesTwentyMinutesBeforeTheSlot)
+{
+    time_t const slot = LocalTime(15, 6, 0, 0);
+    EXPECT_EQ(CoAGreench::AnnounceTime(slot, 20), LocalTime(15, 5, 40, 0));
+}
+
+TEST(GreenchRules, ScalingNeverGoesDown)
+{
+    EXPECT_EQ(CoAGreench::ScaledUp(15, 12), 15u);
+    EXPECT_EQ(CoAGreench::ScaledUp(15, 18), 18u);
+}
+
+TEST(GreenchRules, AreaDamageIsAShareOfMaxHealth)
+{
+    EXPECT_EQ(CoAGreench::PctOfMaxHealth(20000, 15.0f), 3000u);
+    EXPECT_EQ(CoAGreench::PctOfMaxHealth(100000, 0.5f), 500u);
+    EXPECT_EQ(CoAGreench::PctOfMaxHealth(10, 3.0f), 1u);
+}
+
+TEST(GreenchRules, GiftPeriodsAreTwoDayBlocksFromTheStart)
+{
+    EXPECT_EQ(CoAGreench::GiftPeriod(0, 2), 0);
+    EXPECT_EQ(CoAGreench::GiftPeriod(1, 2), 0);
+    EXPECT_EQ(CoAGreench::GiftPeriod(2, 2), 1);
+    EXPECT_EQ(CoAGreench::GiftPeriod(3, 2), 1);
+    EXPECT_EQ(CoAGreench::GiftPeriod(4, 2), 2);
+    EXPECT_EQ(CoAGreench::GiftPeriod(-1, 2), -1);
+    EXPECT_EQ(CoAGreench::GiftPeriod(-2, 2), -1);
+    EXPECT_EQ(CoAGreench::GiftPeriod(-3, 2), -2);
+}
+
+TEST(GreenchRules, OneWavePerSwoopForTheFirstThreeReindeerTwoForTheLast)
+{
+    EXPECT_EQ(CoAGreench::WavesBeforeSwoop(0), 1u);
+    EXPECT_EQ(CoAGreench::WavesBeforeSwoop(1), 1u);
+    EXPECT_EQ(CoAGreench::WavesBeforeSwoop(2), 1u);
+    EXPECT_EQ(CoAGreench::WavesBeforeSwoop(3), 2u);
+}
+
+TEST(GreenchRules, BellyFlopFallsOffWithDistance)
+{
+    EXPECT_FLOAT_EQ(CoAGreench::FalloffPct(5.0f, 12.0f, 6.0f, 10.0f, 40.0f), 12.0f);
+    EXPECT_FLOAT_EQ(CoAGreench::FalloffPct(25.0f, 12.0f, 6.0f, 10.0f, 40.0f), 9.0f);
+    EXPECT_FLOAT_EQ(CoAGreench::FalloffPct(40.0f, 12.0f, 6.0f, 10.0f, 40.0f), 6.0f);
+    EXPECT_FLOAT_EQ(CoAGreench::FalloffPct(55.0f, 12.0f, 6.0f, 10.0f, 40.0f), 6.0f);
+}
+
+TEST(GreenchRules, TankSpecListsStamina)
+{
+    EXPECT_TRUE(CoAGreench::IsTankSpec({ 3, 7, 0 }));
+    EXPECT_FALSE(CoAGreench::IsTankSpec({ 5, 0, 0 }));
+    EXPECT_FALSE(CoAGreench::IsTankSpec({ 0, 0, 0 }));
+}
+
+TEST(GreenchRules, TankStatsAreDefenseDodgeParryBlock)
+{
+    EXPECT_TRUE(CoAGreench::HasTankStats({ { 13, 10 } }));
+    EXPECT_TRUE(CoAGreench::HasTankStats({ { 3, 20 }, { 48, 5 } }));
+    EXPECT_FALSE(CoAGreench::HasTankStats({ { 7, 20 }, { 3, 10 } }));
+    EXPECT_FALSE(CoAGreench::HasTankStats({ { 14, 0 } }));
+}
+
+namespace
+{
+std::set<int> const TankItems = { 2, 4 };
+bool IsTankItem(int item) { return TankItems.count(item) > 0; }
+}
+
+TEST(GreenchRules, NonTankNeverGetsTankItems)
+{
+    EXPECT_EQ(CoAGreench::FilterForRole(false, std::vector<int>{ 1, 2, 3, 4 }, IsTankItem), (std::vector<int>{ 1, 3 }));
+    EXPECT_TRUE(CoAGreench::FilterForRole(false, std::vector<int>{ 2, 4 }, IsTankItem).empty());
+}
+
+TEST(GreenchRules, TankPrefersTankItems)
+{
+    EXPECT_EQ(CoAGreench::FilterForRole(true, std::vector<int>{ 1, 2, 3, 4 }, IsTankItem), (std::vector<int>{ 2, 4 }));
+}
+
+TEST(GreenchRules, TankWithoutTankItemsGetsAll)
+{
+    EXPECT_EQ(CoAGreench::FilterForRole(true, std::vector<int>{ 1, 3 }, IsTankItem), (std::vector<int>{ 1, 3 }));
+}
+
+TEST(GreenchRules, EmptyPoolGivesNothing)
+{
+    EXPECT_TRUE(CoAGreench::FilterForRole(true, std::vector<int>{}, IsTankItem).empty());
+    EXPECT_TRUE(CoAGreench::FilterForRole(false, std::vector<int>{}, IsTankItem).empty());
+    EXPECT_TRUE(CoAGreench::WithoutTaken(std::vector<int>{}, [](int) { return false; }).empty());
+}
+
+TEST(GreenchRules, TakenItemsAreSkipped)
+{
+    EXPECT_EQ(CoAGreench::WithoutTaken(std::vector<int>{ 1, 2, 3 }, [](int item) { return item == 2; }),
+        (std::vector<int>{ 1, 3 }));
+    EXPECT_TRUE(CoAGreench::WithoutTaken(std::vector<int>{ 5 }, [](int item) { return item == 5; }).empty());
+}

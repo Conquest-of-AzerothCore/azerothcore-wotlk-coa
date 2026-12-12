@@ -1,0 +1,228 @@
+{
+  "schema": 1,
+  "name": "Winter Veil Greench: GM start, single active boss, arena clearing and despawn at the configured arena",
+  "contract": "Design spawn: .greench start brings the Greench to CoA.WinterVeilGreench.Arena, where he flies his sleigh loop with Greatfather Winter (9426001) 40 yards away and a server-wide announcement; the arena gets Winter Veil trees (GO 9426000) 30 yards out from the centre; only one Greench can be active (Review Focus 2/5: the schedule uses the same landing, which refuses while one is active); .greench despawn removes the boss, Greatfather Winter and the arena. While the Greench is there, spawned creatures without an NPC flag within CoA.WinterVeilGreench.ClearRadius (50 yards) of the arena are despawned (the Anguished Highborne 7524, spawn 42179, 45 yards from the arena) and they respawn CoA.WinterVeilGreench.ClearRespawnMinutes after he is gone; .greench tune respawn shortens that delay to 20 seconds so the case does not wait 5 minutes. The slot and announcement times are covered by GreenchRulesTest.",
+  "timeout_ms": 90000,
+  "location": {
+    "map": 1,
+    "x": 6514.18,
+    "y": -3990.95,
+    "z": 658.42,
+    "o": 1.38
+  },
+  "players": [
+    {
+      "id": "p1",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p1",
+      "value": 1
+    },
+    {
+      "action": "console",
+      "command": ".greench tune respawn 20",
+      "restore": ".greench tune respawn 0"
+    },
+    {
+      "action": "assert",
+      "actor": "p1",
+      "label": "CONTROL: an Anguished Highborne haunts the lake before the Greench lands",
+      "metric": "nearby_creature_count",
+      "entry": 7524,
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "console",
+      "command": ".greench start",
+      "restore": ".greench despawn"
+    },
+    {
+      "action": "relocate_to_creature",
+      "actor": "p1",
+      "entry": 9426000,
+      "radius": 60
+    },
+    {
+      "action": "assert",
+      "actor": "p1",
+      "label": "DISCRIMINATING: .greench start lands the Greench at the arena",
+      "metric": "nearby_creature_count",
+      "entry": 9426000,
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "teleport",
+      "actor": "p1",
+      "map": 1,
+      "x": 6514.18,
+      "y": -3990.95,
+      "z": 658.42
+    },
+    {
+      "action": "assert",
+      "actor": "p1",
+      "label": "DISCRIMINATING: Greatfather Winter waits 40 yards from the arena centre",
+      "metric": "nearby_creature_count",
+      "entry": 9426001,
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "actor": "p1",
+      "label": "DISCRIMINATING: creatures within 50 yards of the arena are despawned while the Greench is there",
+      "metric": "nearby_creature_count",
+      "entry": 7524,
+      "equals": 0,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "actor": "p1",
+      "label": "DISCRIMINATING: the landing is announced server-wide",
+      "metric": "system_messages",
+      "min": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "actor": "p1",
+      "label": "DISCRIMINATING: the Winter Veil trees stand out from the middle of the arena",
+      "metric": "nearby_gameobject_count",
+      "entry": 9426000,
+      "equals": 0,
+      "within_ms": 5000
+    },
+    {
+      "action": "teleport",
+      "actor": "p1",
+      "map": 1,
+      "x": 6535.39,
+      "y": -3969.74,
+      "z": 660.0
+    },
+    {
+      "action": "assert",
+      "actor": "p1",
+      "label": "DISCRIMINATING: a Winter Veil tree stands 30 yards out from the arena centre",
+      "metric": "nearby_gameobject_count",
+      "entry": 9426000,
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "teleport",
+      "actor": "p1",
+      "map": 1,
+      "x": 6514.18,
+      "y": -3990.95,
+      "z": 658.42
+    },
+    {
+      "action": "console",
+      "command": ".greench start"
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "relocate_to_creature",
+      "actor": "p1",
+      "entry": 9426000,
+      "radius": 60
+    },
+    {
+      "action": "assert",
+      "actor": "p1",
+      "label": "DISCRIMINATING: a second start while one is active lands no second Greench",
+      "metric": "nearby_creature_count",
+      "entry": 9426000,
+      "equals": 1
+    },
+    {
+      "action": "teleport",
+      "actor": "p1",
+      "map": 1,
+      "x": 6514.18,
+      "y": -3990.95,
+      "z": 658.42
+    },
+    {
+      "action": "console",
+      "command": ".greench despawn"
+    },
+    {
+      "action": "assert",
+      "actor": "p1",
+      "label": "DISCRIMINATING: .greench despawn removes the Greench",
+      "metric": "nearby_creature_count",
+      "entry": 9426000,
+      "equals": 0,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "actor": "p1",
+      "label": "DISCRIMINATING: and Greatfather Winter",
+      "metric": "nearby_creature_count",
+      "entry": 9426001,
+      "equals": 0,
+      "within_ms": 5000
+    },
+    {
+      "action": "teleport",
+      "actor": "p1",
+      "map": 1,
+      "x": 6535.39,
+      "y": -3969.74,
+      "z": 660.0
+    },
+    {
+      "action": "assert",
+      "actor": "p1",
+      "label": "DISCRIMINATING: and the arena trees",
+      "metric": "nearby_gameobject_count",
+      "entry": 9426000,
+      "equals": 0,
+      "within_ms": 5000
+    },
+    {
+      "action": "teleport",
+      "actor": "p1",
+      "map": 1,
+      "x": 6514.18,
+      "y": -3990.95,
+      "z": 658.42
+    },
+    {
+      "action": "wait",
+      "ms": 10000
+    },
+    {
+      "action": "assert",
+      "actor": "p1",
+      "label": "DISCRIMINATING: they stay away until the respawn delay has passed",
+      "metric": "nearby_creature_count",
+      "entry": 7524,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "actor": "p1",
+      "label": "DISCRIMINATING: and respawn once the delay after the Greench left has passed",
+      "metric": "nearby_creature_count",
+      "entry": 7524,
+      "equals": 1,
+      "within_ms": 30000
+    }
+  ]
+}

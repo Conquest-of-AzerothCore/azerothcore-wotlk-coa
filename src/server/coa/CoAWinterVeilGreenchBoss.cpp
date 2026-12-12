@@ -1,0 +1,1078 @@
+/* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
+
+#include "CoAWinterVeilGreench.h"
+#include "Containers.h"
+#include "CreatureScript.h"
+#include "GameObject.h"
+#include "GameObjectAI.h"
+#include "GameTime.h"
+#include "Map.h"
+#include "MotionMaster.h"
+#include "ObjectAccessor.h"
+#include "ObjectMgr.h"
+#include "Player.h"
+#include "PoolMgr.h"
+#include "Random.h"
+#include "ScriptedCreature.h"
+#include "SpellAuras.h"
+#include "TemporarySummon.h"
+#include "ThreatManager.h"
+#include <algorithm>
+#include <cmath>
+
+using namespace Greench;
+
+namespace
+{
+enum Events : uint32
+{
+    EVENT_SCALE = 1,
+    EVENT_LUMP_OF_COAL,
+    EVENT_HEART_SHRINK,
+    EVENT_HEART_SHRINK_GROW,
+    EVENT_PRESENTS,
+    EVENT_BELLY_FLOP,
+    EVENT_SNOWBALL_BARRAGE,
+    EVENT_BLIZZARD,
+    EVENT_PRESENT_BOMBS,
+    EVENT_STOCKING_STUFFERS,
+    EVENT_WIPE_CHECK,
+    EVENT_GIFT_WRAP,
+    EVENT_AVALANCHE,
+    EVENT_IDLE_DESPAWN,
+    EVENT_NEXT_WAVE,
+    EVENT_WAVE_CHECK,
+};
+
+constexpr float TREE_DISTANCE = 30.0f;
+constexpr float SACK_TREE_OFFSET = 8.0f;
+constexpr uint32 SACKS_PER_TREE = 4;
+constexpr float BOMB_BOT_TREE_OFFSET = 4.0f;
+constexpr float WINTERS_WEIGHT_PCT = 35.0f;
+constexpr float PULL_FLOOR_PCT = 95.0f;
+constexpr float REINDEER_HEALTH_PCT = 5.0f;
+constexpr uint32 AUTO_PULL_MS = 10000;
+constexpr uint32 AUTO_PULL_RETRY_MS = 5000;
+constexpr Milliseconds WAVE_DELAY = 5s;
+constexpr float WAVE_SPREAD = 4.0f;
+constexpr float SURRENDER_PCT = 1.0f;
+constexpr float TANTRUM_FIRST_PCT = 20.0f;
+constexpr float TANTRUM_SECOND_PCT = 10.0f;
+constexpr uint32 GREENCH_SURRENDER_FACTION = 35;
+constexpr uint8 GIFT_LEVEL = 60;
+constexpr uint32 CLEAR_HOLD_SECONDS = 600;
+constexpr uint32 CLEAR_REFRESH_MS = 30000;
+
+uint32 NowMs()
+{
+    return uint32(GameTime::GetGameTimeMS().count());
+}
+
+uint32 PctOf(uint32 maxHealth, float pct)
+{
+    return std::max<uint32>(1, CalculatePct(maxHealth, pct));
+}
+
+std::vector<ObjectGuid::LowType> ArenaSpawns(Map const* map, Position const& center, float radius)
+{
+    std::vector<ObjectGuid::LowType> spawns;
+    if (radius <= 0.0f)
+        return spawns;
+
+    for (auto const& [spawnId, data] : sObjectMgr->GetAllCreatureData())
+    {
+        if (data.mapid != map->GetId() || center.GetExactDist2d(data.posX, data.posY) > radius)
+            continue;
+        if (sPoolMgr->IsPartOfAPool<Creature>(spawnId))
+            continue;
+        CreatureTemplate const* info = sObjectMgr->GetCreatureTemplate(data.id);
+        if (!info || info->npcflag || data.npcflag)
+            continue;
+        spawns.push_back(spawnId);
+    }
+    return spawns;
+}
+
+void SetArenaRespawn(Map* map, std::vector<ObjectGuid::LowType> const& spawns, uint32 seconds, bool despawnLiving)
+{
+    for (ObjectGuid::LowType spawnId : spawns)
+    {
+        GuidVector guids;
+        auto const bounds = map->GetCreatureBySpawnIdStore().equal_range(spawnId);
+        for (auto itr = bounds.first; itr != bounds.second; ++itr)
+            guids.push_back(itr->second->GetGUID());
+
+        bool const inWorld = !guids.empty();
+        for (ObjectGuid const& guid : guids)
+        {
+            Creature* creature = map->GetCreature(guid);
+            if (!creature || !creature->IsInWorld())
+                continue;
+            if (creature->IsAlive() && !despawnLiving)
+                continue;
+            if (creature->getDeathState() != DeathState::Dead)
+                creature->DespawnOrUnsummon();
+            creature->SetRespawnTime(seconds);
+            creature->SaveRespawnTime();
+        }
+
+        if (!inWorld && map->GetCreatureRespawnTime(spawnId))
+        {
+            time_t respawnTime = GameTime::GetGameTime().count() + seconds;
+            map->SaveCreatureRespawnTime(spawnId, respawnTime);
+        }
+    }
+}
+}
+
+struct boss_winter_veil_greench : public ScriptedAI
+{
+    explicit boss_winter_veil_greench(Creature* creature) : ScriptedAI(creature), _summons(creature) { }
+
+    ~boss_winter_veil_greench() override
+    {
+        if (Active().guid == me->GetGUID())
+            Active() = ActiveBoss();
+    }
+
+    void InitializeAI() override
+    {
+        _settings = LoadSettings();
+        ApplyMaxHealth(_settings.baseHealth, true);
+        Active() = ActiveBoss{ me->GetGUID(), me->GetMapId() };
+        ScriptedAI::InitializeAI();
+    }
+
+    void Reset() override
+    {
+        _events.Reset();
+        _participants.Reset();
+        _phase = PHASE_PATROL;
+        _waveNumber = 0;
+        _wavesSinceSwoop = 0;
+        _reindeerFreed = 0;
+        _waveCleared = true;
+        _waveMobs.clear();
+        me->SetImmuneToPC(!_pullAllowed);
+        _tantrumFirst = false;
+        _tantrumSecond = false;
+        _settings = LoadSettings();
+        ApplyMaxHealth(_settings.baseHealth, true);
+        _events.ScheduleEvent(EVENT_IDLE_DESPAWN, Minutes(_settings.despawnMinutes));
+    }
+
+    void JustEngagedWith(Unit*) override
+    {
+        Engage();
+    }
+
+    void Engage()
+    {
+        if (_engaged)
+            return;
+        _settings = LoadSettings();
+        _engaged = true;
+        _events.Reset();
+        Talk(SAY_AGGRO);
+        _events.ScheduleEvent(EVENT_SCALE, 1s);
+        if (_phase == PHASE_PATROL)
+            StartSleighFight();
+        else
+            ScheduleGroundPhase();
+    }
+
+    void EnterEvadeMode(EvadeReason why) override
+    {
+        if (_phase == PHASE_DONE)
+            return;
+
+        ClearRaidAuras();
+        if (Creature* sleigh = ObjectAccessor::GetCreature(*me, _sleighGuid))
+            sleigh->AI()->DoAction(ACTION_RESET);
+        _summons.DespawnAll();
+        _sleighGuid.Clear();
+        me->RemoveUnitFlag(UNIT_FLAG_NOT_SELECTABLE);
+        me->SetReactState(REACT_AGGRESSIVE);
+        me->SetCanFly(false);
+        me->SetDisableGravity(false);
+        me->GetMotionMaster()->Clear();
+        if (_phase == PHASE_SLEIGH || _phase == PHASE_PATROL)
+        {
+            Position home = me->GetHomePosition();
+            me->NearTeleportTo(home);
+        }
+        RestoreGroundScale();
+        ReleaseFlopRoot();
+        _phase = PHASE_PATROL;
+        _engaged = false;
+        _boardPending = true;
+        _pullAllowed = false;
+        _autoPullTimer = 0;
+        ScriptedAI::EnterEvadeMode(why);
+        _events.Reset();
+        _participants.Reset();
+        _tantrumFirst = false;
+        _tantrumSecond = false;
+        ApplyMaxHealth(_settings.baseHealth, true);
+        _events.ScheduleEvent(EVENT_IDLE_DESPAWN, Minutes(_settings.despawnMinutes));
+    }
+
+    void JustDied(Unit*) override
+    {
+        if (Creature* sleigh = ObjectAccessor::GetCreature(*me, _sleighGuid))
+            sleigh->AI()->DoAction(ACTION_RESET);
+        if (Creature* winter = ObjectAccessor::GetCreature(*me, _winterGuid))
+            winter->DespawnOrUnsummon();
+        _summons.DespawnAll();
+        ClearRaidAuras();
+        _phase = PHASE_DONE;
+        ReleaseArenaSpawns();
+        DespawnLooseObjects();
+    }
+
+    void JustSummoned(Creature* summon) override
+    {
+        if (summon->GetEntry() == NPC_GREATFATHER_WINTER)
+        {
+            _winterGuid = summon->GetGUID();
+            return;
+        }
+        _summons.Summon(summon);
+    }
+
+    void SummonedCreatureDespawn(Creature* summon) override
+    {
+        _summons.Despawn(summon);
+    }
+
+    void DamageTaken(Unit* attacker, uint32& damage, DamageEffectType, SpellSchoolMask) override
+    {
+        if (attacker)
+            if (Player* player = attacker->GetCharmerOrOwnerPlayerOrPlayerItself())
+                _participants.OnDamage(player->GetGUID(), NowMs());
+
+        uint32 floor = 0;
+        switch (_phase)
+        {
+            case PHASE_GROUND:
+                floor = PctOf(me->GetMaxHealth(), WINTERS_WEIGHT_PCT);
+                break;
+            case PHASE_CRASH:
+                floor = PctOf(me->GetMaxHealth(), SURRENDER_PCT);
+                break;
+            case PHASE_PATROL:
+                floor = PctOf(me->GetMaxHealth(), PULL_FLOOR_PCT);
+                break;
+            default:
+                damage = 0;
+                return;
+        }
+
+        uint32 const health = me->GetHealth();
+        if (health <= floor)
+            damage = 0;
+        else if (health - floor < damage)
+            damage = health - floor;
+    }
+
+    bool CanAIAttack(Unit const* target) const override
+    {
+        return target->IsPlayer() || target->IsControlledByPlayer();
+    }
+
+    void AttackStart(Unit* who) override
+    {
+        if (_phase == PHASE_SLEIGH || _phase == PHASE_PATROL)
+            return;
+        ScriptedAI::AttackStart(who);
+    }
+
+    void DamageDealt(Unit*, uint32& damage, DamageEffectType type, SpellSchoolMask) override
+    {
+        if (type == DIRECT_DAMAGE && MeleeDamagePct() != 100)
+            damage = uint32(uint64(damage) * MeleeDamagePct() / 100);
+    }
+
+    void DoAction(int32 action) override
+    {
+        switch (action)
+        {
+            case ACTION_CRASH:
+                if (_phase == PHASE_SLEIGH)
+                    Crash();
+                break;
+            case ACTION_SWOOP_START:
+                if (Creature* sleigh = ObjectAccessor::GetCreature(*me, _sleighGuid))
+                    sleigh->AI()->DoAction(ACTION_SWOOP_START);
+                break;
+            case ACTION_DESPAWN:
+                DespawnAll();
+                break;
+            case ACTION_ALLOW_PULL:
+                _pullAllowed = true;
+                if (_phase == PHASE_PATROL)
+                {
+                    me->SetImmuneToPC(false);
+                    _autoPullTimer = AUTO_PULL_MS;
+                }
+                break;
+            case ACTION_REINDEER_FREED:
+                if (_phase == PHASE_SLEIGH)
+                {
+                    ++_reindeerFreed;
+                    uint32 const loss = PctOf(me->GetMaxHealth(), REINDEER_HEALTH_PCT);
+                    me->SetHealth(me->GetHealth() > loss ? me->GetHealth() - loss : 1);
+                }
+                break;
+            case ACTION_FORCE_CRASH:
+                if (_phase != PHASE_SLEIGH)
+                    break;
+                if (Creature* sleigh = ObjectAccessor::GetCreature(*me, _sleighGuid))
+                    sleigh->AI()->DoAction(ACTION_RESET);
+                Crash();
+                break;
+            default:
+                break;
+        }
+    }
+
+    uint32 GetData(uint32 type) const override
+    {
+        if (type == DATA_PHASE)
+            return _phase;
+        if (type == DATA_PEAK)
+            return _participants.PeakCount();
+        if (type == DATA_MIN_PLAYERS)
+            return _settings.minPlayers;
+        if (type == DATA_PULL_ALLOWED)
+            return _pullAllowed ? 1 : 0;
+        if (type == DATA_WAVE)
+            return _waveNumber;
+        return 0;
+    }
+
+    void UpdateAI(uint32 diff) override
+    {
+        if (!_arenaSpawned)
+        {
+            _arenaSpawned = true;
+            SpawnArena();
+            _clearedSpawns = ArenaSpawns(me->GetMap(), me->GetHomePosition(), _settings.clearRadius);
+            Board();
+        }
+
+        if (_phase == PHASE_DONE)
+            return;
+
+        if (_clearTimer <= diff)
+        {
+            SetArenaRespawn(me->GetMap(), _clearedSpawns, CLEAR_HOLD_SECONDS, true);
+            _clearTimer = CLEAR_REFRESH_MS;
+        }
+        else
+            _clearTimer -= diff;
+
+        if (_engaged && !me->IsInCombat())
+        {
+            EnterEvadeMode(EVADE_REASON_NO_HOSTILES);
+            return;
+        }
+
+        if (!me->IsInCombat())
+        {
+            if (_boardPending && !me->HasUnitState(UNIT_STATE_EVADE))
+                Board();
+            if (_autoPullTimer && _phase == PHASE_PATROL)
+            {
+                if (_autoPullTimer <= diff)
+                {
+                    _autoPullTimer = AUTO_PULL_RETRY_MS;
+                    for (Player* player : ArenaPlayers())
+                    {
+                        _autoPullTimer = 0;
+                        me->EngageWithTarget(player);
+                    }
+                }
+                else
+                    _autoPullTimer -= diff;
+            }
+            _events.Update(diff);
+            if (_events.ExecuteEvent() == EVENT_IDLE_DESPAWN)
+                DespawnAll();
+            return;
+        }
+
+        if (!_engaged)
+            Engage();
+
+        if (_phase == PHASE_SLEIGH)
+        {
+            UpdateFlight(diff);
+            return;
+        }
+
+        if (ThreatPlayers().empty())
+        {
+            EnterEvadeMode(EVADE_REASON_NO_HOSTILES);
+            return;
+        }
+
+        if (!UpdateVictim())
+            return;
+
+        if (CheckHealthThresholds())
+            return;
+
+        _events.Update(diff);
+
+        if (_flopRooted && !me->HasUnitState(UNIT_STATE_CASTING))
+            ReleaseFlopRoot();
+
+        if (me->HasUnitState(UNIT_STATE_CASTING))
+            return;
+
+        while (uint32 eventId = _events.ExecuteEvent())
+        {
+            switch (eventId)
+            {
+                case EVENT_SCALE:
+                    UpdateScaling();
+                    _events.Repeat(1s);
+                    break;
+                case EVENT_WIPE_CHECK:
+                    if (ThreatPlayers().empty())
+                    {
+                        EnterEvadeMode(EVADE_REASON_NO_HOSTILES);
+                        return;
+                    }
+                    _events.Repeat(1s);
+                    break;
+                case EVENT_LUMP_OF_COAL:
+                    if (Unit* tank = me->GetVictim())
+                        me->CastSpell(tank, SPELL_LUMP_OF_COAL, true);
+                    _events.Repeat(8s);
+                    break;
+                case EVENT_HEART_SHRINK:
+                    for (Unit* target : RandomPlayers(MechanicCount(2, 5)))
+                        me->CastSpell(target, SPELL_HEART_SHRINK, true);
+                    _events.Repeat(25s);
+                    break;
+                case EVENT_HEART_SHRINK_GROW:
+                    GrowHeartShrink();
+                    _events.Repeat(10s);
+                    break;
+                case EVENT_PRESENTS:
+                    SpawnPresents(MechanicCount(1, 10));
+                    SpawnBombBots();
+                    _events.Repeat(30s);
+                    break;
+                case EVENT_BELLY_FLOP:
+                    _events.Repeat(25s);
+                    me->StopMoving();
+                    me->SetControlled(true, UNIT_STATE_ROOT);
+                    _flopRooted = true;
+                    DoCastSelf(SPELL_BELLY_FLOP);
+                    return;
+                case EVENT_SNOWBALL_BARRAGE:
+                    for (Unit* target : RandomPlayers(MechanicCount(3, 5)))
+                        me->CastSpell(target, SPELL_SNOWBALL_BARRAGE, true);
+                    _events.Repeat(20s);
+                    break;
+                case EVENT_GIFT_WRAP:
+                    for (Unit* target : RandomPlayers(MechanicCount(3, 5)))
+                        WrapPlayer(target);
+                    _events.Repeat(30s);
+                    break;
+                case EVENT_AVALANCHE:
+                    for (Player* player : ThreatPlayers())
+                        me->CastSpell(player, SPELL_AVALANCHE, true);
+                    _events.Repeat(10s);
+                    break;
+                default:
+                    break;
+            }
+
+            if (me->HasUnitState(UNIT_STATE_CASTING))
+                return;
+        }
+
+        DoMeleeAttackIfReady();
+    }
+
+private:
+    void ScheduleGroundPhase()
+    {
+        _events.ScheduleEvent(EVENT_WIPE_CHECK, 1s);
+        _events.ScheduleEvent(EVENT_AVALANCHE, 10s);
+        _events.ScheduleEvent(EVENT_LUMP_OF_COAL, 8s);
+        _events.ScheduleEvent(EVENT_SNOWBALL_BARRAGE, 10s);
+        _events.ScheduleEvent(EVENT_BELLY_FLOP, 15s);
+        _events.ScheduleEvent(EVENT_HEART_SHRINK, 25s);
+        _events.ScheduleEvent(EVENT_HEART_SHRINK_GROW, 5s);
+        _events.ScheduleEvent(EVENT_PRESENTS, 30s);
+    }
+
+    bool CheckHealthThresholds()
+    {
+        float const pct = me->GetHealthPct();
+        if (_phase == PHASE_GROUND && pct <= WINTERS_WEIGHT_PCT)
+        {
+            StartWintersWeight();
+            return true;
+        }
+
+        if (_phase != PHASE_CRASH)
+            return false;
+
+        if (pct <= SURRENDER_PCT + 0.01f)
+        {
+            Surrender();
+            return true;
+        }
+
+        uint32 tantrums = 0;
+        if (!_tantrumFirst && pct <= TANTRUM_FIRST_PCT)
+        {
+            _tantrumFirst = true;
+            ++tantrums;
+        }
+        if (!_tantrumSecond && pct <= TANTRUM_SECOND_PCT)
+        {
+            _tantrumSecond = true;
+            ++tantrums;
+        }
+        if (tantrums)
+            me->InterruptNonMeleeSpells(false);
+        for (uint32 i = 0; i < tantrums; ++i)
+            DoCastSelf(SPELL_TANTRUM, true);
+        return false;
+    }
+
+    void Board()
+    {
+        _boardPending = false;
+        _phase = PHASE_PATROL;
+        me->SetReactState(REACT_PASSIVE);
+        me->SetImmuneToPC(!_pullAllowed);
+        me->SetCanFly(true);
+        me->SetDisableGravity(true);
+        me->SetDisplayId(DISPLAY_INVISIBLE);
+        _inSleigh = true;
+        me->GetMotionMaster()->Clear();
+
+        if (Creature* sleigh = me->SummonCreature(NPC_SLEIGH, me->GetPositionX(), me->GetPositionY(), me->GetPositionZ() + 2.0f,
+            me->GetOrientation(), TEMPSUMMON_MANUAL_DESPAWN))
+            _sleighGuid = sleigh->GetGUID();
+    }
+
+    void StartSleighFight()
+    {
+        _phase = PHASE_SLEIGH;
+        _waveNumber = 0;
+        _wavesSinceSwoop = 0;
+        _reindeerFreed = 0;
+        _waveCleared = true;
+        _events.ScheduleEvent(EVENT_BLIZZARD, 3s);
+        _events.ScheduleEvent(EVENT_PRESENT_BOMBS, 8s);
+        _events.ScheduleEvent(EVENT_STOCKING_STUFFERS, 20s);
+        _events.ScheduleEvent(EVENT_WIPE_CHECK, 1s);
+        _events.ScheduleEvent(EVENT_NEXT_WAVE, WAVE_DELAY);
+        _events.ScheduleEvent(EVENT_WAVE_CHECK, 1s);
+
+        me->InterruptNonMeleeSpells(false);
+        me->AttackStop();
+        me->SetUnitFlag(UNIT_FLAG_NOT_SELECTABLE);
+        Talk(SAY_FLIGHT);
+        if (Creature* sleigh = ObjectAccessor::GetCreature(*me, _sleighGuid))
+            sleigh->AI()->DoAction(ACTION_SLEIGH_ENGAGE);
+    }
+
+    void StartWintersWeight()
+    {
+        _phase = PHASE_CRASH;
+        Talk(SAY_WINTERS_WEIGHT);
+        _events.Reset();
+        _events.ScheduleEvent(EVENT_SCALE, 1s);
+        _events.ScheduleEvent(EVENT_LUMP_OF_COAL, 8s);
+        _events.ScheduleEvent(EVENT_SNOWBALL_BARRAGE, 10s);
+        _events.ScheduleEvent(EVENT_BELLY_FLOP, 15s);
+        _events.ScheduleEvent(EVENT_GIFT_WRAP, 20s);
+        _events.ScheduleEvent(EVENT_AVALANCHE, 10s);
+        _events.ScheduleEvent(EVENT_WIPE_CHECK, 1s);
+    }
+
+    void SpawnWave()
+    {
+        ++_waveNumber;
+        _waveCleared = false;
+        _waveMobs.clear();
+        if (_bombBotSpots.empty())
+            return;
+
+        auto spawn = [this](uint32 entry, uint32 count)
+        {
+            for (uint32 i = 0; i < count; ++i)
+            {
+                Position const& spot = Acore::Containers::SelectRandomContainerElement(_bombBotSpots);
+                float const angle = frand(0.0f, 2.0f * float(M_PI));
+                float const distance = frand(0.0f, WAVE_SPREAD);
+                float x = spot.GetPositionX() + distance * std::cos(angle);
+                float y = spot.GetPositionY() + distance * std::sin(angle);
+                float z = spot.GetPositionZ();
+                me->UpdateGroundPositionZ(x, y, z);
+                if (Creature* mob = me->SummonCreature(entry, x, y, z, spot.GetOrientation(), TEMPSUMMON_CORPSE_TIMED_DESPAWN, 2000))
+                    _waveMobs.push_back(mob->GetGUID());
+            }
+        };
+        spawn(NPC_WAVE_BRUTE, MechanicCount(1, 10));
+        spawn(NPC_WAVE_GREMLIN, MechanicCount(4, 5));
+        spawn(NPC_WAVE_SNOWMAN, MechanicCount(2, 10));
+    }
+
+    void CheckWave()
+    {
+        if (_waveCleared || !_waveNumber)
+            return;
+        for (ObjectGuid const& guid : _waveMobs)
+            if (Creature* mob = ObjectAccessor::GetCreature(*me, guid))
+                if (mob->IsAlive())
+                    return;
+
+        _waveCleared = true;
+        if (++_wavesSinceSwoop >= CoAGreench::WavesBeforeSwoop(_reindeerFreed))
+        {
+            _wavesSinceSwoop = 0;
+            if (Creature* sleigh = ObjectAccessor::GetCreature(*me, _sleighGuid))
+                sleigh->AI()->DoAction(ACTION_SWOOP_START);
+        }
+        _events.ScheduleEvent(EVENT_NEXT_WAVE, WAVE_DELAY);
+    }
+
+    void UpdateFlight(uint32 diff)
+    {
+        _events.Update(diff);
+        while (uint32 eventId = _events.ExecuteEvent())
+        {
+            switch (eventId)
+            {
+                case EVENT_SCALE:
+                    UpdateScaling();
+                    _events.Repeat(1s);
+                    break;
+                case EVENT_BLIZZARD:
+                    for (Player* player : ArenaPlayers())
+                        me->EngageWithTarget(player);
+                    for (Unit* target : RandomPlayers(MechanicCount(3, 5), Tanks()))
+                    {
+                        me->CastSpell(target, SPELL_BLIZZARD_SHARDS, true);
+                        me->CastSpell(target, SPELL_BLIZZARD, true);
+                    }
+                    _events.Repeat(3s);
+                    break;
+                case EVENT_PRESENT_BOMBS:
+                    for (Unit* target : RandomPlayers(MechanicCount(3, 5)))
+                        me->SummonCreature(NPC_PRESENT_BOMB, target->GetPosition(), TEMPSUMMON_TIMED_DESPAWN, 6000);
+                    _events.Repeat(8s);
+                    break;
+                case EVENT_STOCKING_STUFFERS:
+                    SpawnBombBots();
+                    _events.Repeat(20s);
+                    break;
+                case EVENT_NEXT_WAVE:
+                    SpawnWave();
+                    break;
+                case EVENT_WAVE_CHECK:
+                    CheckWave();
+                    _events.Repeat(1s);
+                    break;
+                case EVENT_WIPE_CHECK:
+                    if (ThreatPlayers().empty())
+                    {
+                        EnterEvadeMode(EVADE_REASON_NO_HOSTILES);
+                        return;
+                    }
+                    _events.Repeat(1s);
+                    break;
+                default:
+                    break;
+            }
+        }
+    }
+
+    void Crash()
+    {
+        _phase = PHASE_GROUND;
+        Talk(SAY_CRASH);
+        _sleighGuid.Clear();
+        me->GetMotionMaster()->Clear();
+        me->SetCanFly(false);
+        me->SetDisableGravity(false);
+        RestoreGroundScale();
+        Position const& home = me->GetHomePosition();
+        float x = home.GetPositionX();
+        float y = home.GetPositionY();
+        float z = home.GetPositionZ();
+        me->UpdateGroundPositionZ(x, y, z);
+        me->NearTeleportTo(x, y, z, me->GetOrientation());
+        me->RemoveUnitFlag(UNIT_FLAG_NOT_SELECTABLE);
+        me->SetReactState(REACT_AGGRESSIVE);
+
+        for (ObjectGuid const& guid : _waveMobs)
+            if (Creature* mob = ObjectAccessor::GetCreature(*me, guid))
+                mob->DespawnOrUnsummon();
+        _waveMobs.clear();
+        _waveCleared = true;
+
+        _events.Reset();
+        _events.ScheduleEvent(EVENT_SCALE, 1s);
+        ScheduleGroundPhase();
+    }
+
+    void Surrender()
+    {
+        _phase = PHASE_DONE;
+        _events.Reset();
+        me->InterruptNonMeleeSpells(false);
+        me->AttackStop();
+        me->SetReactState(REACT_PASSIVE);
+        me->SetUnitFlag(UNIT_FLAG_NON_ATTACKABLE);
+        me->SetFaction(GREENCH_SURRENDER_FACTION);
+        Talk(SAY_SURRENDER);
+
+        GrantRewards(me, _participants);
+        ReleaseArenaSpawns();
+        DespawnLooseObjects(15s);
+        ClearRaidAuras();
+        me->CombatStop(true);
+        _summons.DespawnAll();
+
+        Creature* winter = ObjectAccessor::GetCreature(*me, _winterGuid);
+        if (!winter)
+            winter = me->SummonCreature(NPC_GREATFATHER_WINTER, me->GetPositionX() + 4.0f, me->GetPositionY(), me->GetPositionZ(),
+                me->GetOrientation(), TEMPSUMMON_MANUAL_DESPAWN);
+        if (winter)
+        {
+            if (winter->AI())
+                winter->AI()->Talk(1, nullptr, 4s);
+            winter->DespawnOrUnsummon(30s);
+        }
+
+        me->DespawnOrUnsummon(15s);
+    }
+
+    void DespawnAll()
+    {
+        if (Creature* sleigh = ObjectAccessor::GetCreature(*me, _sleighGuid))
+            sleigh->AI()->DoAction(ACTION_RESET);
+        if (Creature* winter = ObjectAccessor::GetCreature(*me, _winterGuid))
+            winter->DespawnOrUnsummon();
+        _summons.DespawnAll();
+        _phase = PHASE_DONE;
+        ReleaseArenaSpawns();
+        DespawnLooseObjects();
+        me->DespawnOrUnsummon();
+    }
+
+    void ReleaseFlopRoot()
+    {
+        if (_flopRooted)
+            me->SetControlled(false, UNIT_STATE_ROOT);
+        _flopRooted = false;
+    }
+
+    void RestoreGroundScale()
+    {
+        if (_inSleigh)
+        {
+            uint32 const display = me->GetNativeDisplayId();
+            CreatureModel const* model = me->GetCreatureTemplate()->GetModelWithDisplayId(display);
+            me->SetDisplayId(display, model ? model->DisplayScale : 1.0f);
+        }
+        _inSleigh = false;
+    }
+
+    GameObject* SummonUsableObject(uint32 entry, float x, float y, float z, float angle, uint32 respawnTime)
+    {
+        std::erase_if(_looseObjects, [this](ObjectGuid const& guid) { return !me->GetMap()->GetGameObject(guid); });
+        GameObject* go = me->GetMap()->SummonGameObject(entry, x, y, z, angle, 0.0f, 0.0f, 0.0f, 0.0f, respawnTime);
+        if (!go)
+            return nullptr;
+        go->SetPhaseMask(me->GetPhaseMask(), true);
+        if (go->AI())
+            go->AI()->SetGUID(me->GetGUID(), 0);
+        _looseObjects.push_back(go->GetGUID());
+        return go;
+    }
+
+    void DespawnLooseObjects(Milliseconds delay = 0ms)
+    {
+        for (ObjectGuid const& guid : _looseObjects)
+            if (GameObject* go = me->GetMap()->GetGameObject(guid))
+                go->DespawnOrUnsummon(delay);
+        _looseObjects.clear();
+    }
+
+    void SpawnBombBots()
+    {
+        for (Position const& spot : _bombBotSpots)
+            me->SummonCreature(NPC_BOMB_BOT, spot, TEMPSUMMON_TIMED_DESPAWN, 30000);
+    }
+
+    void ReleaseArenaSpawns()
+    {
+        SetArenaRespawn(me->GetMap(), _clearedSpawns, _settings.clearRespawnSeconds, false);
+        _clearedSpawns.clear();
+    }
+
+    void WrapPlayer(Unit* target)
+    {
+        me->CastSpell(target, SPELL_GIFT_WRAP, true);
+        if (Creature* present = me->SummonCreature(NPC_WRAPPED_PRESENT, target->GetPosition(), TEMPSUMMON_TIMED_DESPAWN, 30000))
+            present->AI()->SetGUID(target->GetGUID());
+    }
+
+    void ClearRaidAuras()
+    {
+        for (ObjectGuid const& guid : _participants.All())
+        {
+            if (Player* player = ObjectAccessor::GetPlayer(*me, guid))
+            {
+                player->RemoveAurasDueToSpell(SPELL_AVALANCHE);
+                player->RemoveAurasDueToSpell(SPELL_GIFT_WRAP);
+                player->RemoveAurasDueToSpell(SPELL_HEART_SHRINK);
+                player->RemoveAurasDueToSpell(SPELL_COAL_DUST);
+            }
+        }
+    }
+
+    uint32 MechanicCount(uint32 base, uint32 playersPerExtra) const
+    {
+        return CoAGreench::MechanicCount(base, _participants.PeakCount(), playersPerExtra, _settings.minPlayers);
+    }
+
+    std::vector<Player*> ThreatPlayers() const
+    {
+        std::vector<Player*> players;
+        for (ThreatReference const* ref : me->GetThreatMgr().GetUnsortedThreatList())
+            if (Player* player = ref->GetVictim()->ToPlayer())
+                if (player->IsAlive() && !player->IsGameMaster())
+                    players.push_back(player);
+        return players;
+    }
+
+    std::vector<Player*> ArenaPlayers() const
+    {
+        std::vector<Player*> players;
+        Position const& home = me->GetHomePosition();
+        me->GetMap()->DoForAllPlayers([&](Player* player)
+        {
+            if (player->IsAlive() && !player->IsGameMaster() && player->GetLevel() >= GIFT_LEVEL && player->InSamePhase(me)
+                && player->GetExactDist2d(home.GetPositionX(), home.GetPositionY()) <= ARENA_RADIUS)
+                players.push_back(player);
+        });
+        return players;
+    }
+
+    std::vector<Unit*> RandomPlayers(uint32 count, GuidSet const& exclude = {}) const
+    {
+        std::vector<Player*> players = ThreatPlayers();
+        Acore::Containers::RandomShuffle(players);
+        std::vector<Unit*> targets;
+        for (Player* player : players)
+        {
+            if (targets.size() >= count)
+                break;
+            if (!exclude.count(player->GetGUID()))
+                targets.push_back(player);
+        }
+        return targets;
+    }
+
+    GuidSet Tanks() const
+    {
+        GuidSet tanks;
+        if (Unit* victim = me->GetVictim())
+            tanks.insert(victim->GetGUID());
+        for (ObjectGuid const& guid : _waveMobs)
+            if (Creature* mob = ObjectAccessor::GetCreature(*me, guid))
+                if (mob->IsAlive())
+                    if (Unit* victim = mob->GetVictim())
+                        tanks.insert(victim->GetGUID());
+        return tanks;
+    }
+
+    void UpdateScaling()
+    {
+        std::vector<Player*> players = ThreatPlayers();
+        for (Player* player : players)
+            _participants.OnThreat(player->GetGUID());
+        uint32 const peak = _participants.UpdatePeak(uint32(_participants.All().size()));
+        ApplyMaxHealth(CoAGreench::ScaledHealth(_settings.baseHealth, peak, _settings.healthPerExtraPlayerPct, _settings.minPlayers), false);
+    }
+
+    void ApplyMaxHealth(uint32 maxHealth, bool full)
+    {
+        maxHealth = std::max<uint32>(1, maxHealth);
+        if (!full && me->GetMaxHealth() == maxHealth)
+            return;
+        float const pct = full ? 100.0f : me->GetHealthPct();
+        me->SetCreateHealth(maxHealth);
+        me->SetStatFlatModifier(UNIT_MOD_HEALTH, BASE_VALUE, float(maxHealth));
+        me->SetMaxHealth(maxHealth);
+        me->SetHealth(std::max<uint32>(1, uint32(double(maxHealth) * pct / 100.0 + 0.5)));
+    }
+
+    void GrowHeartShrink()
+    {
+        for (ObjectGuid const& guid : _participants.All())
+            if (Player* player = ObjectAccessor::GetPlayer(*me, guid))
+                if (Aura* aura = player->GetAura(SPELL_HEART_SHRINK))
+                    aura->ModStackAmount(1);
+    }
+
+    void SpawnPresents(uint32 presents)
+    {
+        for (Unit* target : RandomPlayers(presents))
+        {
+            float const angle = frand(0.0f, 2.0f * float(M_PI));
+            float const distance = frand(3.0f, 6.0f);
+            float x = target->GetPositionX() + distance * std::cos(angle);
+            float y = target->GetPositionY() + distance * std::sin(angle);
+            float z = target->GetPositionZ();
+            me->UpdateGroundPositionZ(x, y, z);
+            SummonUsableObject(GO_SUSPICIOUS_PRESENT, x, y, z, angle, 40);
+        }
+    }
+
+    void SpawnArena()
+    {
+        Position const& home = me->GetHomePosition();
+        for (uint32 i = 0; i < 4; ++i)
+        {
+            float const angle = float(M_PI) / 4.0f + float(i) * float(M_PI) / 2.0f;
+            float x = home.GetPositionX() + TREE_DISTANCE * std::cos(angle);
+            float y = home.GetPositionY() + TREE_DISTANCE * std::sin(angle);
+            float z = home.GetPositionZ();
+            me->UpdateGroundPositionZ(x, y, z);
+            me->SummonGameObject(GO_TREE, x, y, z, angle, 0.0f, 0.0f, 0.0f, 0.0f, 0);
+
+            for (uint32 sack = 0; sack < SACKS_PER_TREE; ++sack)
+            {
+                float const around = angle + float(M_PI) + float(sack) * 2.0f * float(M_PI) / SACKS_PER_TREE;
+                float sx = x + SACK_TREE_OFFSET * std::cos(around);
+                float sy = y + SACK_TREE_OFFSET * std::sin(around);
+                float sz = z;
+                me->UpdateGroundPositionZ(sx, sy, sz);
+                SummonUsableObject(GO_LASSO_SACK, sx, sy, sz, angle, 0);
+            }
+
+            float bx = home.GetPositionX() + (TREE_DISTANCE - BOMB_BOT_TREE_OFFSET) * std::cos(angle);
+            float by = home.GetPositionY() + (TREE_DISTANCE - BOMB_BOT_TREE_OFFSET) * std::sin(angle);
+            float bz = z;
+            me->UpdateGroundPositionZ(bx, by, bz);
+            _bombBotSpots.emplace_back(bx, by, bz, angle + float(M_PI));
+        }
+    }
+
+    Settings _settings;
+    Participants _participants;
+    EventMap _events;
+    SummonList _summons;
+    ObjectGuid _sleighGuid;
+    ObjectGuid _winterGuid;
+    std::vector<ObjectGuid::LowType> _clearedSpawns;
+    std::vector<Position> _bombBotSpots;
+    GuidVector _looseObjects;
+    GuidVector _waveMobs;
+    uint32 _waveNumber = 0;
+    uint32 _wavesSinceSwoop = 0;
+    uint32 _reindeerFreed = 0;
+    bool _waveCleared = true;
+    bool _pullAllowed = false;
+    uint32 _autoPullTimer = 0;
+    bool _boardPending = false;
+    bool _inSleigh = false;
+    bool _flopRooted = false;
+    uint32 _clearTimer = 0;
+    uint32 _phase = PHASE_PATROL;
+    bool _arenaSpawned = false;
+    bool _engaged = false;
+    bool _tantrumFirst = false;
+    bool _tantrumSecond = false;
+};
+
+struct npc_greench_wrapped_present : public ScriptedAI
+{
+    explicit npc_greench_wrapped_present(Creature* creature) : ScriptedAI(creature) { }
+
+    void InitializeAI() override
+    {
+        me->SetReactState(REACT_PASSIVE);
+        ScriptedAI::InitializeAI();
+    }
+
+    void SetGUID(ObjectGuid const& guid, int32) override
+    {
+        _wrapped = guid;
+    }
+
+    void JustDied(Unit*) override
+    {
+        Release();
+        me->DespawnOrUnsummon(1s);
+    }
+
+    void UpdateAI(uint32) override
+    {
+        if (!_wrapped)
+            return;
+        Player* player = ObjectAccessor::GetPlayer(*me, _wrapped);
+        if (!player || !player->IsAlive() || !player->HasAura(SPELL_GIFT_WRAP))
+            me->DespawnOrUnsummon();
+    }
+
+private:
+    void Release()
+    {
+        if (Player* player = ObjectAccessor::GetPlayer(*me, _wrapped))
+            player->RemoveAurasDueToSpell(SPELL_GIFT_WRAP);
+    }
+
+    ObjectGuid _wrapped;
+};
+
+struct npc_greench_present_bomb : public ScriptedAI
+{
+    explicit npc_greench_present_bomb(Creature* creature) : ScriptedAI(creature) { }
+
+    void InitializeAI() override
+    {
+        me->SetReactState(REACT_PASSIVE);
+        ScriptedAI::InitializeAI();
+    }
+
+    void UpdateAI(uint32 diff) override
+    {
+        if (_exploded)
+            return;
+        if (_timer > diff)
+        {
+            _timer -= diff;
+            return;
+        }
+        _exploded = true;
+        DoCastSelf(SPELL_PRESENT_BOMB, true);
+        me->DespawnOrUnsummon(1s);
+    }
+
+private:
+    uint32 _timer = 3000;
+    bool _exploded = false;
+};
+
+void AddSC_CoAWinterVeilGreenchBoss()
+{
+    RegisterCreatureAI(boss_winter_veil_greench);
+    RegisterCreatureAI(npc_greench_wrapped_present);
+    RegisterCreatureAI(npc_greench_present_bomb);
+}
