@@ -476,6 +476,14 @@ class ProcAuditDbcTests(unittest.TestCase):
             self.assertEqual(len(h7_mismatched), 1)
 
             (root / 'src/server/coa/AscensionFelswornEvents.cpp').write_text(
+                'bool c(){ switch(id){ case 92087: uint32 x = DancingBladesCooldown; return true; } }\n'
+                'void p(){ switch(id){ case 92087: uint32 y = DancingBladesCooldown; Cast(player, enemy, 800598); break; } }\n',
+                encoding='utf-8',
+            )
+            h7_uncalled = [f for f in audit.audit_dbc(root, dbc_dir) if f.heuristic == 'H7']
+            self.assertEqual(len(h7_uncalled), 1)
+
+            (root / 'src/server/coa/AscensionFelswornEvents.cpp').write_text(
                 'bool c(){ switch(id){ case 92087: if (state.timers.HasTimeUntilEvent(DancingBladesCooldown)) return false; return true; } }\n'
                 'void p(){ switch(id){ case 92087: state.timers.ScheduleEvent(DancingBladesCooldown, 500); Cast(player, enemy, 800598); break; } }\n',
                 encoding='utf-8',

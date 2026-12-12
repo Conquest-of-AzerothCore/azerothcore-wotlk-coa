@@ -1745,10 +1745,8 @@ def check_h1_h2_dbc(
     for blk in blocks_92087:
         if 'return' in blk:
             gate_timers.update(re.findall(r'\b(?:HasTimeUntilEvent|HasSpellCooldown)\s*\(\s*([A-Za-z_]\w*)\s*\)', blk))
-            gate_timers.update(re.findall(r'\b([A-Za-z_]\w*[Cc]ooldown[A-Za-z0-9_]*)\b', blk))
         if '800598' in blk:
             sched_timers.update(re.findall(r'\b(?:ScheduleEvent|AddCooldown)\s*\(\s*([A-Za-z_]\w*)\b', blk))
-            sched_timers.update(re.findall(r'\b([A-Za-z_]\w*[Cc]ooldown[A-Za-z0-9_]*)\b', blk))
     if 800598 not in suppressed or not (gate_timers & sched_timers):
         if 92087 in spells and 800598 in spells:
             findings.append(Finding(
