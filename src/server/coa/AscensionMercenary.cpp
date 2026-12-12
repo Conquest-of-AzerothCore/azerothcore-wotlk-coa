@@ -152,14 +152,14 @@ void ExposeToMercenary(Unit* attacker, Unit* victim)
 bool ShowsFreeForAllTo(Player const* player, Player const* viewer)
 {
     if (!player || !viewer || player->HasAura(SPELL_MERCENARY) || !IsPvPRuleset(player) || !player->Unit::IsPvP() ||
-        player->IsGameMaster() || InTeamBattle(player))
+        player->IsGameMaster() || InTeamBattle(player) || player->IsInSanctuary() || viewer->IsInSanctuary())
         return false;
     return ActiveMercenary(viewer);
 }
 
 bool SeesOwnFreeForAll(Unit const* unit, Player const* viewer)
 {
-    return unit == viewer && ActiveMercenary(viewer) && !viewer->IsGameMaster();
+    return unit == viewer && ActiveMercenary(viewer) && !viewer->IsGameMaster() && !viewer->IsInSanctuary();
 }
 
 void RefreshRulesetPlayersFor(Player* mercenary)
@@ -260,11 +260,15 @@ void RecheckAfterTeamBattleChange(Player* player)
 void RestoreFreeForAllOnceAreaSettles(Player* player)
 {
     ObjectGuid const guid = player->GetGUID();
-    player->m_Events.AddEventAtOffset([guid]()
+    bool const wasInSanctuary = player->IsInSanctuary();
+    player->m_Events.AddEventAtOffset([guid, wasInSanctuary]()
     {
         Player* player = ObjectAccessor::FindPlayer(guid);
-        if (player && player->IsInWorld() && ActiveMercenary(player))
-            SetMercenaryFreeForAll(player);
+        if (!player || !player->IsInWorld() || !ActiveMercenary(player))
+            return;
+        SetMercenaryFreeForAll(player);
+        if (player->IsInSanctuary() != wasInSanctuary)
+            RefreshRulesetPlayersFor(player);
     }, 0ms);
 }
 
