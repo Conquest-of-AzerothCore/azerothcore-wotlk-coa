@@ -733,7 +733,8 @@ optional `min_required_level`/`max_required_level` that keep only carried items 
 and `off_stat` keeps items that carry one of those four but whose strongest is not that stat; optional `quality`
 keeps items of that exact quality; optional `below_armor_class` (2 leather, 3 mail, 4 plate) keeps only cloth,
 leather or mail body armor of a lower armor class, cloaks excluded; optional `unwearable: true` keeps only armor
-and weapons whose skill the player lacks), `pool_variant_count`, `pool_retired_item_count`, `pool_row_count`,
+and weapons whose skill the player lacks; optional `tank_stats: true` keeps only items with positive defense,
+dodge, parry, block rating or block value), `pool_variant_count`, `pool_retired_item_count`, `pool_row_count`,
 `pool_item_present` (needs `item`; `table` `fire_lord` with `cache` 2400040 reads Cache of the Fire Lord's
 pool across every raid difficulty), `pool_wieldable_item_count` (needs `cache`; counts the pool rows the
 player could be paid, by the same usable-item check the Prestigious Cache applies, optionally only those of one
@@ -1033,7 +1034,8 @@ creature passive. Its swings are read with `melee_attacks_taken` on the victim, 
 `open_item` takes `actor` and `item` and submits the native container-open packet, offering it to the
 packet hooks first as `WorldSession::Update` does. `close_loot` takes `actor`
 and closes its current loot window. `collect_loot` takes `actor`, collects slot zero, verifies that its full rolled
-quantity reached inventory and records the item/count. It supports ordinary container loot, not quest-only slots.
+quantity reached inventory and records the item/count. With `all: true` it collects every unlooted slot in order, verifying each, and
+records how many it collected. It supports ordinary container loot, not quest-only slots.
 `loot_count` and `loot_entry` report the actor's current uncollected item slots and first entry; `loot_received`
 reports the inventory increase from its last successful `collect_loot`. Closed windows return zero slots/entry.
 The `loot_*` item metrics accept an optional `item` that keeps only the slots holding that item or a level-scaled

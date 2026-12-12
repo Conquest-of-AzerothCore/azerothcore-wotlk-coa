@@ -1,0 +1,365 @@
+{
+  "schema": 1,
+  "name": "Winter Veil Greench: personal gift on surrender, once per 2-day gift period",
+  "contract": "Design rewards: when the Greench surrenders, every participant who is level 60, has damaged him and whose first hit was at least 10 s before the surrender gets Greench's Returned Present (9426001), 500 Bazaar Tokens (975001, stored directly, not through the hourly cap) and 100 Marks of Triumph (1414502), once per 2-day gift period (CoA.WinterVeilGreench.GiftPeriodDays, tracked in the characters table coa_greench_gift). Full bags send all three by mail (Review Focus 3). A second fight in the same reset gives nothing (Review Focus 4). Melee is tuned to 0% (.greench tune melee) because the fixtures' raised health does not survive the fight; spell damage is unchanged.",
+  "timeout_ms": 180000,
+  "location": {
+    "map": 1,
+    "x": 6753.0,
+    "y": -3047.6,
+    "z": 572.4,
+    "o": 0.0
+  },
+  "players": [
+    {
+      "id": "p1",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "low",
+      "race": 2,
+      "class": 1,
+      "level": 59
+    },
+    {
+      "id": "late",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "full",
+      "race": 2,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "console",
+      "command": ".greench tune melee 0",
+      "restore": ".greench tune melee 100"
+    },
+    {
+      "action": "console",
+      "command": ".greench tune spells 20",
+      "restore": ".greench tune spells 100"
+    },
+    {
+      "action": "console",
+      "command": ".greench tune minplayers 1",
+      "restore": ".greench tune minplayers 10"
+    },
+    {
+      "action": "fill_bags",
+      "actor": "full"
+    },
+    {
+      "action": "summon",
+      "actor": "p1",
+      "as": "greench",
+      "entry": 9426000,
+      "distance": 6,
+      "unowned": true
+    },
+    {
+      "action": "set_health",
+      "actor": "p1",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_health",
+      "actor": "low",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_health",
+      "actor": "full",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "console",
+      "command": ".greench pull"
+    },
+    {
+      "action": "set_health_pct",
+      "actor": "p1",
+      "target": "greench",
+      "pct": 99
+    },
+    {
+      "action": "assert",
+      "actor": "greench",
+      "label": "CONTROL: after Greatfather Winter's call a hit pulls the Greench in his sleigh",
+      "metric": "combat",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "console",
+      "command": ".greench crash"
+    },
+    {
+      "action": "assert",
+      "actor": "greench",
+      "label": "CONTROL: the crash puts the Greench on the ground in the middle of the arena",
+      "metric": "position_z",
+      "max": 580.0,
+      "within_ms": 3000
+    },
+    {
+      "action": "attack",
+      "actor": "p1",
+      "target": "greench"
+    },
+    {
+      "action": "attack",
+      "actor": "low",
+      "target": "greench"
+    },
+    {
+      "action": "attack",
+      "actor": "full",
+      "target": "greench"
+    },
+    {
+      "action": "assert",
+      "actor": "greench",
+      "label": "CONTROL: the Greench is in combat",
+      "metric": "combat",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "set_health_pct",
+      "actor": "low",
+      "target": "greench",
+      "pct": 98
+    },
+    {
+      "action": "set_health_pct",
+      "actor": "full",
+      "target": "greench",
+      "pct": 97
+    },
+    {
+      "action": "wait",
+      "ms": 11000
+    },
+    {
+      "action": "set_health",
+      "actor": "late",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "attack",
+      "actor": "late",
+      "target": "greench"
+    },
+    {
+      "action": "set_health_pct",
+      "actor": "late",
+      "target": "greench",
+      "pct": 35
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "set_health",
+      "actor": "p1",
+      "value": 1000000
+    },
+    {
+      "action": "set_health",
+      "actor": "low",
+      "value": 1000000
+    },
+    {
+      "action": "set_health",
+      "actor": "full",
+      "value": 1000000
+    },
+    {
+      "action": "set_health_pct",
+      "actor": "p1",
+      "target": "greench",
+      "pct": 1
+    },
+    {
+      "action": "assert",
+      "actor": "greench",
+      "label": "CONTROL: the Greench surrenders",
+      "metric": "combat",
+      "equals": 0,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "actor": "p1",
+      "label": "DISCRIMINATING: a level 60 who fought 10+ s gets Greench's Returned Present",
+      "metric": "item_count",
+      "item": 9426001,
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "actor": "p1",
+      "label": "DISCRIMINATING: the gift brings 500 Bazaar Tokens",
+      "metric": "item_count",
+      "item": 975001,
+      "equals": 500
+    },
+    {
+      "action": "assert",
+      "actor": "p1",
+      "label": "DISCRIMINATING: the gift brings 100 Marks of Triumph",
+      "metric": "item_count",
+      "item": 1414502,
+      "equals": 100
+    },
+    {
+      "action": "assert",
+      "actor": "low",
+      "label": "DISCRIMINATING: a level 59 gets no gift",
+      "metric": "item_count",
+      "item": 9426001,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "actor": "late",
+      "label": "DISCRIMINATING: a player who joined less than 10 s before the end gets no gift",
+      "metric": "item_count",
+      "item": 9426001,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "actor": "full",
+      "label": "DISCRIMINATING: with full bags the gift, tokens and marks arrive by mail",
+      "metric": "mail_item_count",
+      "equals": 3,
+      "within_ms": 5000
+    },
+    {
+      "action": "wait",
+      "ms": 16000
+    },
+    {
+      "action": "summon",
+      "actor": "p1",
+      "as": "greench2",
+      "entry": 9426000,
+      "distance": 6,
+      "unowned": true
+    },
+    {
+      "action": "set_health",
+      "actor": "p1",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "console",
+      "command": ".greench pull"
+    },
+    {
+      "action": "set_health_pct",
+      "actor": "p1",
+      "target": "greench2",
+      "pct": 99
+    },
+    {
+      "action": "assert",
+      "actor": "greench2",
+      "label": "CONTROL: after Greatfather Winter's call a hit pulls the Greench in his sleigh",
+      "metric": "combat",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "console",
+      "command": ".greench crash"
+    },
+    {
+      "action": "assert",
+      "actor": "greench2",
+      "label": "CONTROL: the crash puts the Greench on the ground in the middle of the arena",
+      "metric": "position_z",
+      "max": 580.0,
+      "within_ms": 3000
+    },
+    {
+      "action": "attack",
+      "actor": "p1",
+      "target": "greench2"
+    },
+    {
+      "action": "assert",
+      "actor": "greench2",
+      "label": "CONTROL: the Greench is in combat",
+      "metric": "combat",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "wait",
+      "ms": 11000
+    },
+    {
+      "action": "set_health",
+      "actor": "p1",
+      "value": 1000000
+    },
+    {
+      "action": "set_health_pct",
+      "actor": "p1",
+      "target": "greench2",
+      "pct": 35
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "set_health_pct",
+      "actor": "p1",
+      "target": "greench2",
+      "pct": 1
+    },
+    {
+      "action": "assert",
+      "actor": "greench2",
+      "label": "CONTROL: the Greench surrenders",
+      "metric": "combat",
+      "equals": 0,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "actor": "p1",
+      "label": "DISCRIMINATING: a second Greench in the same 2-day gift period gives no second gift",
+      "metric": "item_count",
+      "item": 9426001,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "actor": "p1",
+      "label": "DISCRIMINATING: and no second set of tokens",
+      "metric": "item_count",
+      "item": 975001,
+      "equals": 500
+    }
+  ]
+}

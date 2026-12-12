@@ -19,6 +19,7 @@
 #include "AscensionPersonalBank.h"
 #include "AscensionPingConfig.h"
 #include "AscensionQuestLog.h"
+#include "AscensionSpecLoot.h"
 #include "AscensionSpecialization.h"
 #include "AscensionVanityOwnership.h"
 #include "AscensionVoidPortal.h"
@@ -39,6 +40,7 @@
 #include "CoADungeonSpellDamage.h"
 #include "CoADungeonTuning.h"
 #include "CoAEconomyLog.h"
+#include "CoAGreenchRules.h"
 #include "CoAPtrCharacterCopy.h"
 #include "Config.h"
 #include "Creature.h"
@@ -7859,6 +7861,7 @@ private:
             auto quality = step.get_optional<uint32>("quality");
             auto belowArmorClass = step.get_optional<uint32>("below_armor_class");
             bool const unwearable = step.get<bool>("unwearable", false);
+            bool const tankStats = step.get<bool>("tank_stats", false);
             auto strongestAttributes = [](ItemTemplate const* proto)
             {
                 std::array<int32, ITEM_MOD_SPIRIT + 1> attributes{};
@@ -7877,9 +7880,11 @@ private:
             };
             uint32 count = 0;
             auto countItem = [player, pool, &count, &excluded, minRequiredLevel, maxRequiredLevel, &dominantStat,
-                &offStat, &quality, &belowArmorClass, unwearable, &strongestAttributes](Item* item)
+                &offStat, &quality, &belowArmorClass, unwearable, tankStats, &strongestAttributes](Item* item)
             {
                 if (excluded && item->GetEntry() == *excluded)
+                    return;
+                if (tankStats && !CoAGreench::HasTankStats(AscensionSpecLoot::TemplateStats(item->GetTemplate())))
                     return;
                 if (unwearable && (!item->GetSkill() || player->GetSkillValue(item->GetSkill())))
                     return;
@@ -9865,19 +9870,45 @@ private:
         {
             Item* container = player->GetItemByGuid(player->GetLootGUID());
             Require(container && !container->loot.items.empty(), "No open item loot");
-            LootItem const& loot = container->loot.items.front();
-            Require(!loot.is_looted && loot.count, "First loot slot is unavailable");
-            uint32 entry = loot.itemid;
-            uint32 expected = loot.count;
-            uint32 before = player->GetItemCount(entry);
-            WorldPacket request(CMSG_AUTOSTORE_LOOT_ITEM, 1);
-            request << uint8(0);
-            player->GetSession()->HandleAutostoreLootItemOpcode(request);
-            uint32 after = player->GetItemCount(entry);
-            Require(after == before + expected, "Loot did not reach the player's inventory");
-            _actors.at(id).lootReceived = after - before;
-            record.put("item", entry);
-            record.put("received", after - before);
+            if (step.get<bool>("all", false))
+            {
+                uint32 collected = 0;
+                for (uint8 slot = 0; slot < container->loot.items.size(); ++slot)
+                {
+                    LootItem const& loot = container->loot.items[slot];
+                    if (loot.is_looted || !loot.count)
+                        continue;
+                    uint32 const entry = loot.itemid;
+                    uint32 const expected = loot.count;
+                    uint32 const before = player->GetItemCount(entry);
+                    WorldPacket request(CMSG_AUTOSTORE_LOOT_ITEM, 1);
+                    request << slot;
+                    player->GetSession()->HandleAutostoreLootItemOpcode(request);
+                    Require(player->GetItemCount(entry) == before + expected, "Loot did not reach the player's inventory");
+                    ++collected;
+                    container = player->GetItemByGuid(player->GetLootGUID());
+                    if (!container)
+                        break;
+                }
+                Require(collected > 0, "No loot slot was available");
+                record.put("collected", collected);
+            }
+            else
+            {
+                LootItem const& loot = container->loot.items.front();
+                Require(!loot.is_looted && loot.count, "First loot slot is unavailable");
+                uint32 entry = loot.itemid;
+                uint32 expected = loot.count;
+                uint32 before = player->GetItemCount(entry);
+                WorldPacket request(CMSG_AUTOSTORE_LOOT_ITEM, 1);
+                request << uint8(0);
+                player->GetSession()->HandleAutostoreLootItemOpcode(request);
+                uint32 after = player->GetItemCount(entry);
+                Require(after == before + expected, "Loot did not reach the player's inventory");
+                _actors.at(id).lootReceived = after - before;
+                record.put("item", entry);
+                record.put("received", after - before);
+            }
         }
         else if (action == "area_trigger")
         {

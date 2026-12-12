@@ -459,6 +459,7 @@
     "src/server/coa/CoACtfBattlegroundCommands.cpp": "capture-the-flag battleground command and queue switch",
     "src/server/coa/CoAEconomyLog.cpp": "writes the auction, mail and vendor economy log",
     "src/server/coa/CoAEconomyLog.h": "writes the auction, mail and vendor economy log",
+    "src/server/coa/CoAGreenchRules.h": "Winter Veil world boss The Abominable Greench; no class mechanics",
     "src/server/coa/CoAOtherSideDrakmath.cpp": "encounter scripts of one dungeon's creatures, spells and doors",
     "src/server/coa/CoAOtherSideEmbryo.cpp": "encounter scripts of one dungeon's creatures, spells and doors",
     "src/server/coa/CoAOtherSideMuzah.cpp": "encounter scripts of one dungeon's creatures, spells and doors",
@@ -468,6 +469,12 @@
     "src/server/coa/CoAProbeRelay.cpp": "client lab addon-message relay: chat hook and line parsing",
     "src/server/coa/CoAProbeRelay.h": "client lab addon-message relay: chat hook and line parsing",
     "src/server/coa/CoAProbeRelayCore.cpp": "client lab addon-message relay: chat hook and line parsing",
-    "src/server/coa/CoAStatisticQuery.cpp": "answers the client's statistic query packet"
+    "src/server/coa/CoAStatisticQuery.cpp": "answers the client's statistic query packet",
+    "src/server/coa/CoAWinterVeilGreench.h": "Winter Veil world boss The Abominable Greench; no class mechanics",
+    "src/server/coa/CoAWinterVeilGreenchAdds.cpp": "Winter Veil world boss The Abominable Greench; no class mechanics",
+    "src/server/coa/CoAWinterVeilGreenchBoss.cpp": "Winter Veil world boss The Abominable Greench; no class mechanics",
+    "src/server/coa/CoAWinterVeilGreenchEvent.cpp": "Winter Veil world boss The Abominable Greench; no class mechanics",
+    "src/server/coa/CoAWinterVeilGreenchRewards.cpp": "Winter Veil world boss The Abominable Greench; no class mechanics",
+    "src/server/coa/CoAWinterVeilGreenchSleigh.cpp": "Winter Veil world boss The Abominable Greench; no class mechanics"
   }
 }

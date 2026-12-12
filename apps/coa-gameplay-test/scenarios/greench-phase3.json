@@ -1,0 +1,295 @@
+{
+  "schema": 1,
+  "name": "Winter Veil Greench: phase 3 crash, Avalanche, Gift Wrap, Tantrum and surrender at 1%",
+  "contract": "Design phase 3: below 35% on the ground the Greench turns to phase 3; Avalanche (9426008) stacks on every participant every 10 s; Gift Wrap (3 players plus 1 per 5 above 10; 9426007) stuns a player inside a Wrapped Present (9426009) until it is broken; Tantrum (9426013) fires once at 20% and once at 10%; at 1% he surrenders: no death, combat ends, raid debuffs are cleared, Greatfather Winter (9426001) arrives and the Greench leaves within 20 s. .greench crash skips the lasso part (covered by greench-phase2). Melee is tuned to 0% (.greench tune melee) because the fixtures' raised health does not survive the fight; spell damage is unchanged.",
+  "timeout_ms": 180000,
+  "location": {
+    "map": 1,
+    "x": 6753.0,
+    "y": -3047.6,
+    "z": 572.4,
+    "o": 0.0
+  },
+  "players": [
+    {
+      "id": "p1",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "p2",
+      "race": 2,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "console",
+      "command": ".greench tune melee 0",
+      "restore": ".greench tune melee 100"
+    },
+    {
+      "action": "console",
+      "command": ".greench tune minplayers 1",
+      "restore": ".greench tune minplayers 10"
+    },
+    {
+      "action": "summon",
+      "actor": "p1",
+      "as": "greench",
+      "entry": 9426000,
+      "distance": 6,
+      "unowned": true
+    },
+    {
+      "action": "set_health",
+      "actor": "p1",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_health",
+      "actor": "p2",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "console",
+      "command": ".greench pull"
+    },
+    {
+      "action": "set_health_pct",
+      "actor": "p1",
+      "target": "greench",
+      "pct": 99
+    },
+    {
+      "action": "assert",
+      "actor": "greench",
+      "label": "CONTROL: after Greatfather Winter's call a hit pulls the Greench in his sleigh",
+      "metric": "combat",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "console",
+      "command": ".greench crash"
+    },
+    {
+      "action": "assert",
+      "actor": "greench",
+      "label": "CONTROL: the crash puts the Greench on the ground in the middle of the arena",
+      "metric": "position_z",
+      "max": 580.0,
+      "within_ms": 3000
+    },
+    {
+      "action": "attack",
+      "actor": "p1",
+      "target": "greench"
+    },
+    {
+      "action": "attack",
+      "actor": "p2",
+      "target": "greench"
+    },
+    {
+      "action": "assert",
+      "actor": "greench",
+      "label": "CONTROL: two attackers scale the Greench to 110%",
+      "metric": "max_health",
+      "equals": 36542000,
+      "within_ms": 3000
+    },
+    {
+      "action": "set_health_pct",
+      "actor": "p1",
+      "target": "greench",
+      "pct": 35
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "actor": "p1",
+      "label": "DISCRIMINATING: the wrecked sleigh and its reindeer are gone",
+      "metric": "nearby_creature_count",
+      "entry": 9426015,
+      "equals": 0,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "actor": "greench",
+      "label": "CONTROL: the Greench fights on",
+      "metric": "combat",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "actor": "p1",
+      "label": "DISCRIMINATING: Avalanche stacks on the raid",
+      "metric": "aura_stacks",
+      "spell": 9426008,
+      "min": 1,
+      "within_ms": 15000
+    },
+    {
+      "action": "assert",
+      "actor": "p1",
+      "label": "DISCRIMINATING: Avalanche keeps stacking",
+      "metric": "aura_stacks",
+      "spell": 9426008,
+      "min": 2,
+      "within_ms": 15000
+    },
+    {
+      "action": "assert",
+      "actor": "p1",
+      "label": "DISCRIMINATING: Gift Wrap leaves a present to break",
+      "metric": "nearby_creature_count",
+      "entry": 9426009,
+      "min": 1,
+      "within_ms": 25000
+    },
+    {
+      "action": "set_health",
+      "actor": "p1",
+      "value": 1000000
+    },
+    {
+      "action": "set_health",
+      "actor": "p2",
+      "value": 1000000
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p1",
+      "entry": 9426009,
+      "kill": true
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p1",
+      "entry": 9426009,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "actor": "p1",
+      "label": "DISCRIMINATING: breaking the present frees the wrapped player (p1)",
+      "metric": "aura",
+      "spell": 9426007,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "actor": "p2",
+      "label": "DISCRIMINATING: breaking the present frees the wrapped player (p2)",
+      "metric": "aura",
+      "spell": 9426007,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "set_health_pct",
+      "actor": "p1",
+      "target": "greench",
+      "pct": 19
+    },
+    {
+      "action": "assert",
+      "actor": "p1",
+      "label": "DISCRIMINATING: at 20% the Greench throws a Tantrum",
+      "metric": "spell_damage_count",
+      "spell": 9426013,
+      "caster": "greench",
+      "min": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "set_health",
+      "actor": "p1",
+      "value": 1000000
+    },
+    {
+      "action": "set_health",
+      "actor": "p2",
+      "value": 1000000
+    },
+    {
+      "action": "set_health_pct",
+      "actor": "p1",
+      "target": "greench",
+      "pct": 9
+    },
+    {
+      "action": "assert",
+      "actor": "p1",
+      "label": "DISCRIMINATING: at 10% he throws a second Tantrum",
+      "metric": "spell_damage_count",
+      "spell": 9426013,
+      "caster": "greench",
+      "min": 2,
+      "within_ms": 5000
+    },
+    {
+      "action": "set_health",
+      "actor": "p1",
+      "value": 1000000
+    },
+    {
+      "action": "set_health_pct",
+      "actor": "p1",
+      "target": "greench",
+      "pct": 1
+    },
+    {
+      "action": "assert",
+      "actor": "greench",
+      "label": "DISCRIMINATING: at 1% the Greench surrenders instead of dying",
+      "metric": "combat",
+      "equals": 0,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "actor": "greench",
+      "label": "DISCRIMINATING: he is still alive",
+      "metric": "alive",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "actor": "p1",
+      "label": "DISCRIMINATING: Greatfather Winter arrives",
+      "metric": "nearby_creature_count",
+      "entry": 9426001,
+      "min": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "actor": "p1",
+      "label": "DISCRIMINATING: the surrender clears Avalanche",
+      "metric": "aura",
+      "spell": 9426008,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "actor": "p1",
+      "label": "DISCRIMINATING: the Greench leaves after his speech",
+      "metric": "nearby_creature_count",
+      "entry": 9426000,
+      "equals": 0,
+      "within_ms": 20000
+    }
+  ]
+}

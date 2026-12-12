@@ -76,12 +76,6 @@ enum RewardKind : uint8
 
 using RewardPools = std::array<std::vector<LootStoreItem*>, RewardKindCount>;
 
-bool HasWearableStats(ItemTemplate const* item)
-{
-    return item->StatsCount > 0 || item->ScalingStatDistribution != 0 ||
-        item->RandomProperty != 0 || item->RandomSuffix != 0;
-}
-
 bool IsGear(ItemTemplate const* item)
 {
     return item->Class == ITEM_CLASS_WEAPON || item->Class == ITEM_CLASS_ARMOR;
@@ -199,7 +193,7 @@ RewardPools SortRewards(Player const* player, std::list<LootStoreItem*> const& e
         uint32 ceiling = player->GetLevel() + (kind == Material ? 5 : 0);
         if (level > ceiling || (kind != Material && player->CanUseItem(item) != EQUIP_ERR_OK) ||
             (kind == Armor && item->GetSkill() && !player->GetSkillValue(item->GetSkill())) ||
-            (kind == Armor && !HasWearableStats(item)))
+            (kind == Armor && !AscensionSpecLoot::HasWearableStats(item)))
             continue;
         rewards[kind].push_back(entry);
         bestLevel[kind] = std::max(bestLevel[kind], level);
@@ -255,7 +249,7 @@ void AddGear(Player const* player, std::list<LootStoreItem*> const& entries, uin
         ItemTemplate const* item = sObjectMgr->GetItemTemplate(entry->itemid);
         if (!item || entry->reference || !IsGear(item) || player->CanUseItem(item) != EQUIP_ERR_OK ||
             (item->GetSkill() && !player->GetSkillValue(item->GetSkill())) ||
-            (item->Class == ITEM_CLASS_ARMOR && !HasWearableStats(item)))
+            (item->Class == ITEM_CLASS_ARMOR && !AscensionSpecLoot::HasWearableStats(item)))
             continue;
         candidates.push_back(entry);
         gear.push_back({ item->Quality, item->RequiredLevel, BodyArmorClass(item) });

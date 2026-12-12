@@ -139,6 +139,14 @@
     "mythic-plus-wing-rewards": "Sets the process-global Mythic+ release stage (.mythic stage) that other cases read",
     "mythic-plus-release-stage-0-and-caps": "Sets the process-global Mythic+ release stage (.mythic stage), which would change concurrent cases",
     "mythic-plus-release-stage-keystone-stays-at-cap": "Sets the process-global Mythic+ release stage (.mythic stage), which would change concurrent cases",
-    "mythic-plus-pack-tactics-ends-with-run": "Sets the process-global Mythic+ release stage and affix week (.mythic stage, .mythic week) that other cases read"
+    "mythic-plus-pack-tactics-ends-with-run": "Sets the process-global Mythic+ release stage and affix week (.mythic stage, .mythic week) that other cases read",
+    "greench-scaling": "Changes the process-global Greench tuning and drives the one active Greench through .greench console commands",
+    "greench-phase1": "Changes the process-global Greench tuning and drives the one active Greench through .greench console commands",
+    "greench-phase2": "Changes the process-global Greench tuning and drives the one active Greench through .greench console commands",
+    "greench-phase3": "Changes the process-global Greench tuning and drives the one active Greench through .greench console commands",
+    "greench-phase2-wipe": "Changes the process-global Greench tuning and drives the one active Greench through .greench console commands",
+    "greench-rewards": "Changes the process-global Greench tuning and drives the one active Greench through .greench console commands",
+    "greench-schedule": "Changes the process-global Greench tuning and drives the one active Greench through .greench console commands",
+    "greench-pet-mount": "Drives the one active Greench test world through shared Winter Veil data; kept with the other Greench cases"
   }
 }
