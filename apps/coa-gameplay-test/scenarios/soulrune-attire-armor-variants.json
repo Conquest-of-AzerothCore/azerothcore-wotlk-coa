@@ -1,0 +1,116 @@
+{
+  "schema": 1,
+  "name": "Soulrune Attire hands out the four alternative armor pieces of its item set",
+  "contract": "Item set 5012 (Soulrune Attire) has 13 armor pieces, but Soulrune Attire (299777) listed only the nine from its VanityCollection row in ethereal_bazaar_set_cache. rev_20261211_30 adds the Mantle, Sash, Halter and Cape (idx 9-12). Expected: opening 299777 hands out all 13 pieces and consumes the box.",
+  "timeout_ms": 60000,
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 29,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let login hooks settle",
+      "ms": 3000
+    },
+    {
+      "action": "add_item",
+      "actor": "p",
+      "item": 299777
+    },
+    {
+      "action": "add_item",
+      "label": "An 18-slot bag for the pieces",
+      "actor": "p",
+      "item": 14156
+    },
+    {
+      "action": "equip",
+      "actor": "p",
+      "item": 14156,
+      "slot": 19
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: at least 13 slots are free",
+      "actor": "p",
+      "metric": "free_inventory_slots",
+      "min": 13
+    },
+    {
+      "action": "use_item",
+      "label": "Open Soulrune Attire",
+      "actor": "p",
+      "item": 299777,
+      "spell": 60034
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "the box opens without being refused",
+      "actor": "p",
+      "metric": "cast_failure",
+      "spell": 60034,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "the original Soulrune Vestments 295359 is handed out",
+      "actor": "p",
+      "metric": "item_count",
+      "item": 295359,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Soulrune Mantle 295364 (shoulders) is handed out",
+      "actor": "p",
+      "metric": "item_count",
+      "item": 295364,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Soulrune Sash 295365 (waist) is handed out",
+      "actor": "p",
+      "metric": "item_count",
+      "item": 295365,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Soulrune Halter 295366 (shirt) is handed out",
+      "actor": "p",
+      "metric": "item_count",
+      "item": 295366,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Soulrune Cape 295367 (back) is handed out",
+      "actor": "p",
+      "metric": "item_count",
+      "item": 295367,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "the box itself is consumed",
+      "actor": "p",
+      "metric": "item_count",
+      "item": 299777,
+      "equals": 0
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "name": "Azzar Faire tent portals stand in Stormwind and Orgrimmar",
+  "contract": "With AzzarFaire.Enable = 1 (the default) the Faire tent portal 2300600 is visible beside its spawn in Stormwind (-8966.22, 409.075, 72.2352) and in Orgrimmar (1289.59, -4338.29, 33.1648), one in each city. With AzzarFaire.Enable = 0 the module moves both to an unused phase, and this scenario then fails with a count of 0.",
+  "timeout_ms": 60000,
+  "location": {
+    "map": 0,
+    "x": -8962.0,
+    "y": 407.0,
+    "z": 72.3,
+    "o": 0.0
+  },
+  "players": [
+    {
+      "id": "visitor",
+      "race": 1,
+      "class": 1,
+      "level": 80
+    }
+  ],
+  "steps": [
+    { "action": "set_phase", "label": "Join the normal world phase the portals spawn in", "actor": "visitor", "value": 1 },
+    { "action": "wait", "label": "Let the grid load", "ms": 2000 },
+    {
+      "action": "assert",
+      "label": "The Stormwind tent portal is there",
+      "actor": "visitor",
+      "metric": "nearby_gameobject_count",
+      "entry": 2300600,
+      "equals": 1,
+      "within_ms": 5000
+    },
+    { "action": "teleport", "label": "Travel to the Orgrimmar tent", "actor": "visitor", "map": 1, "x": 1285.0, "y": -4336.0, "z": 33.2, "o": 0 },
+    { "action": "assert", "label": "Arrived in Orgrimmar", "actor": "visitor", "metric": "map_id", "equals": 1, "within_ms": 12000 },
+    {
+      "action": "assert",
+      "label": "The Orgrimmar tent portal is there",
+      "actor": "visitor",
+      "metric": "nearby_gameobject_count",
+      "entry": 2300600,
+      "equals": 1,
+      "within_ms": 5000
+    }
+  ]
+}

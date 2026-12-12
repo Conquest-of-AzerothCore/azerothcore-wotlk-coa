@@ -2368,7 +2368,17 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "fE"
+    "source_prove": "fE",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261211_11_chronomancer_temporal_restoration_buff_text.sql",
+      "commit": null,
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": null,
+      "spell": 680456,
+      "dbc_differs": "ToolTip differs from Spell.dbc"
+    }
   },
   {
     "spell": 680456,
@@ -2381,7 +2391,17 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "x1:xa1"
+    "source_prove": "x1:xa1",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261211_11_chronomancer_temporal_restoration_buff_text.sql",
+      "commit": null,
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": null,
+      "spell": 680456,
+      "dbc_differs": "ToolTip differs from Spell.dbc"
+    }
   },
   {
     "spell": 680456,
@@ -2392,7 +2412,17 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "fE"
+    "source_prove": "fE",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261211_11_chronomancer_temporal_restoration_buff_text.sql",
+      "commit": null,
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": null,
+      "spell": 680456,
+      "dbc_differs": "ToolTip differs from Spell.dbc"
+    }
   },
   {
     "spell": 680808,

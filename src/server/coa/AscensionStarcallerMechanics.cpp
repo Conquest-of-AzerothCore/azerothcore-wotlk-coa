@@ -63,7 +63,8 @@ class starcaller_resources : public PlayerScript
   public:
     starcaller_resources()
         : PlayerScript("starcaller_resources",
-                       {PLAYERHOOK_ON_AFTER_UPDATE_MAX_POWER, PLAYERHOOK_ON_PLAYER_HAS_ACTIVE_POWER_TYPE})
+                       {PLAYERHOOK_ON_AFTER_UPDATE_MAX_POWER, PLAYERHOOK_ON_PLAYER_HAS_ACTIVE_POWER_TYPE,
+                        PLAYERHOOK_ON_LEARN_SPELL})
     {
     }
     bool OnPlayerHasActivePowerType(Player const* player, Powers power) override
@@ -82,7 +83,14 @@ class starcaller_resources : public PlayerScript
                 break;
             }
         if (power == POWER_MANA)
+        {
             ShiftAegisCost(player, uint32(value));
+            SendClientCosts(player, uint32(value));
+        }
+    }
+    void OnPlayerLearnSpell(Player* player, uint32 spellId) override
+    {
+        SendClientCost(player, spellId);
     }
 };
 class starcaller_aegis_cost : public UnitScript

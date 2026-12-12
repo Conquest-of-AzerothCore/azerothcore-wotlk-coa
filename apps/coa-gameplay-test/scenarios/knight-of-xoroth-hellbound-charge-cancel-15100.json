@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "name": "Cancelling Hellbound Charge dismounts the Knight of Xoroth (#15100)",
+  "contract": [
+    "Issue #15100: Hellbound Charge 807247 could not be cancelled. The cast applies the visible buff 807247 (a",
+    "dummy aura) and the script adds the hidden aura 807248, which mounts the knight (SPELL_AURA_MOUNTED, creature",
+    "914505) and carries the speed; both last 3 s. 807248 has no icon, so the buff is the only thing a player can",
+    "cancel, and nothing tied the two: right-clicking the buff left the knight mounted, and a dismount left the",
+    "buff up. spell_linked_spell now removes each with the other. First ride: the client cancels the buff",
+    "(CMSG_CANCEL_AURA) and the knight is dismounted at once. Second ride: the client dismounts",
+    "(CMSG_CANCEL_MOUNT_AURA) and the buff is gone. Third ride, control: left alone, both run out by themselves."
+  ],
+  "timeout_ms": 90000,
+  "players": [
+    {"id": "k", "race": 1, "class": 17, "level": 60}
+  ],
+  "steps": [
+    {"action": "wait", "ms": 3000},
+    {"action": "learn", "actor": "k", "spell": 807247},
+
+    {"action": "cast", "actor": "k", "spell": 807247, "label": "first Hellbound Charge"},
+    {"action": "assert", "actor": "k", "metric": "aura", "spell": 807248, "equals": 1, "within_ms": 1000,
+     "label": "SETUP: the charge mounts the knight"},
+    {"action": "assert", "actor": "k", "metric": "mount_display_id", "min": 1,
+     "label": "SETUP: the knight shows a mount"},
+    {"action": "cancel_aura", "actor": "k", "spell": 807247, "label": "right-click the Hellbound Charge buff"},
+    {"action": "assert", "actor": "k", "metric": "aura", "spell": 807247, "equals": 0, "within_ms": 500,
+     "label": "SETUP: the buff is cancelled"},
+    {"action": "assert", "actor": "k", "metric": "aura", "spell": 807248, "equals": 0, "within_ms": 500,
+     "label": "cancelling the buff removes the mount aura"},
+    {"action": "assert", "actor": "k", "metric": "mount_display_id", "equals": 0,
+     "label": "cancelling the buff dismounts the knight"},
+
+    {"action": "wait", "ms": 2000},
+    {"action": "cast", "actor": "k", "spell": 807247, "label": "second Hellbound Charge"},
+    {"action": "assert", "actor": "k", "metric": "aura", "spell": 807248, "equals": 1, "within_ms": 1000,
+     "label": "SETUP: the second charge mounts the knight"},
+    {"action": "cancel_mount", "actor": "k", "label": "the client dismounts"},
+    {"action": "assert", "actor": "k", "metric": "mount_display_id", "equals": 0, "within_ms": 500,
+     "label": "SETUP: the knight is dismounted"},
+    {"action": "assert", "actor": "k", "metric": "aura", "spell": 807247, "equals": 0, "within_ms": 500,
+     "label": "a dismount removes the buff"},
+
+    {"action": "restore_charges", "actor": "k", "spell": 807247},
+    {"action": "wait", "ms": 2000},
+    {"action": "cast", "actor": "k", "spell": 807247, "label": "third Hellbound Charge, left alone"},
+    {"action": "assert", "actor": "k", "metric": "aura", "spell": 807248, "equals": 1, "within_ms": 1000,
+     "label": "CONTROL: the third charge mounts the knight"},
+    {"action": "assert", "actor": "k", "metric": "aura", "spell": 807247, "equals": 1,
+     "label": "CONTROL: the buff stays while the knight rides"},
+    {"action": "wait", "ms": 1500},
+    {"action": "assert", "actor": "k", "metric": "aura", "spell": 807248, "equals": 1,
+     "label": "CONTROL: the ride is not cut short"},
+    {"action": "assert", "actor": "k", "metric": "aura", "spell": 807248, "equals": 0, "within_ms": 5000,
+     "label": "CONTROL: the ride runs out by itself"},
+    {"action": "assert", "actor": "k", "metric": "mount_display_id", "equals": 0,
+     "label": "CONTROL: the knight is dismounted when it runs out"}
+  ]
+}

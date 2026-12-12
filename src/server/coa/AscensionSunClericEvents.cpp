@@ -28,6 +28,10 @@ bool Vow(uint32 id)
 {
     return std::find(std::begin(SunClericVows), std::end(SunClericVows), id) != std::end(SunClericVows);
 }
+bool ValkyrSwing(SpellInfo const* info)
+{
+    return info && (info->Id == 506824 || info->Id == 506823);
+}
 bool AllowOverhealVow(uint32 id)
 {
     return id == 803489 || id == 803491 || id == 803719 || id == 807547;
@@ -60,7 +64,8 @@ class aura_ascension_sun_cleric_event : public AuraScript
             Spell const* proc = event.GetProcSpell();
             SpellInfo const* trigger = proc ? proc->GetTriggeredByAuraSpellInfo() : nullptr;
             if (trigger && trigger->Id != 805629 && trigger->Id != 807970 && trigger->Id != 807971 &&
-                trigger->Id != 807972 && trigger->Id != 807973 && trigger->Id != 807974 && !Named(trigger, 806060))
+                trigger->Id != 807972 && trigger->Id != 807973 && trigger->Id != 807974 && !Named(trigger, 806060) &&
+                trigger->Id != 800054)
                 for (uint8 i = 0; i < MAX_SPELL_EFFECTS; ++i)
                     if ((trigger->Effects[i].ApplyAuraName == SPELL_AURA_PERIODIC_TRIGGER_SPELL ||
                          trigger->Effects[i].ApplyAuraName == SPELL_AURA_PERIODIC_TRIGGER_SPELL_WITH_VALUE) &&
@@ -117,8 +122,9 @@ class aura_ascension_sun_cleric_event : public AuraScript
             return false;
         switch (id)
         {
-            case 803489: case 803491: case 803719: case 807435: return direct && (damage || healing);
-            case 807749: return (automatic && damage) || (direct && melee && damage);
+            case 803489: case 803491: case 803719: case 807435:
+                return direct && (damage || healing) && !ValkyrSwing(info);
+            case 807749: return !ValkyrSwing(info) && ((automatic && damage) || (direct && melee && damage));
             case 300369: case 804629: return damage && info && info->Id == 807058 && Chance(player, id);
             case 301239: case 560861: case 806024: return damage && info && info->Id == 807058;
             case 300943: case 704928: return (damage || healing) && critical && done;
@@ -146,7 +152,7 @@ class aura_ascension_sun_cleric_event : public AuraScript
             case 534267: return healing && done && (Any(info,{500143,800357,500147}) || (info && info->Id == 807994));
             case 704903: return damage && info && info->Id == 806980;
             case 704936: return healing && done && Named(info,500143);
-            case 800612: return damage && automatic;
+            case 800612: return damage && (automatic || ValkyrSwing(info));
             case 300339: return healing && critical && done;
             default: return false;
         }
@@ -265,13 +271,13 @@ class aura_ascension_sun_cleric_event : public AuraScript
                     Copy(player, ally, 505197,
                         CalculatePct(amount, Amount(807750, 0, player) * (fulfillment ? 2 : 1)));
             }
+            State(player).event = old;
+            State(player).dawnEvent = oldDawn;
             if (id == 807749 && fulfillment && !automatic && !tickGuard->GetScriptValue(807749))
             {
                 tickGuard->SetScriptValue(807749, 1);
                 Cast(player, target, 506821);
             }
-            State(player).event = old;
-            State(player).dawnEvent = oldDawn;
             return;
         }
         switch (id)

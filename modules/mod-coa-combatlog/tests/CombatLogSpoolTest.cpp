@@ -13,6 +13,7 @@
 #include <iterator>
 #include <memory>
 #include <random>
+#include <sstream>
 #include <string>
 #include <thread>
 #include <vector>
@@ -107,6 +108,39 @@ uint64 SpoolBytes(fs::path const& root)
             if (file.filename().string().rfind(".tmp-", 0) != 0)
                 total += fs::file_size(file);
     return total;
+}
+
+std::string DescribeSpoolState(fs::path const& root, uint64 limit)
+{
+    std::ostringstream out;
+    std::ostringstream dirs;
+    uint64 total = 0;
+    for (char const* name : { "active", "ready", "failed" })
+    {
+        uint64 dirBytes = 0;
+        std::ostringstream files;
+        bool first = true;
+        for (fs::path const& file : ListFiles(root / name))
+        {
+            std::string const fileName = file.filename().string();
+            std::error_code error;
+            bool const symlink = fs::is_symlink(file, error);
+            uint64 const size = !error && !symlink && fs::is_regular_file(file, error)
+                ? fs::file_size(file, error)
+                : 0;
+            if (!error && !symlink && fileName.rfind(".tmp-", 0) != 0)
+                dirBytes += size;
+            if (!first)
+                files << ", ";
+            first = false;
+            files << fileName << '('
+                  << (symlink ? "symlink" : (error ? error.message() : std::to_string(size))) << ')';
+        }
+        total += dirBytes;
+        dirs << ' ' << name << '=' << dirBytes << " [" << files.str() << ']';
+    }
+    out << "limit=" << limit << " total=" << total << dirs.str();
+    return out.str();
 }
 
 void WriteFile(fs::path const& path, std::string const& content)
@@ -347,7 +381,8 @@ TEST_F(CombatLogSpoolTest, RecoveryDeletesCrashedLogsWithoutCombatOrCompleteLine
 
 TEST_F(CombatLogSpoolTest, DropsZeroCombatInstanceWithoutWritingToReady)
 {
-    SpoolManager spool(Settings("b00t"));
+    SpoolSettings settings = Settings("b00t");
+    SpoolManager spool(settings);
     spool.Start();
     MetaEvent const meta = MakeMeta("b00t", 33, 5, 1, InstanceKind::Dungeon, BASE_MS);
     std::unique_ptr<ICombatLogSink> sink = spool.OpenInstance(meta, SpoolConfig());
@@ -358,14 +393,15 @@ TEST_F(CombatLogSpoolTest, DropsZeroCombatInstanceWithoutWritingToReady)
     fs::path const active = _root / "active" / ("b00t_" + meta.uid + ".jsonl");
     for (int attempt = 0; attempt < 200 && !fs::exists(active); ++attempt)
         std::this_thread::sleep_for(std::chrono::milliseconds(10));
-    EXPECT_TRUE(fs::exists(active)) << "the writer streams the instance to active/ before it closes";
+    EXPECT_TRUE(fs::exists(active)) << "the writer streams the instance to active/ before it closes ("
+        << DescribeSpoolState(_root, settings.maxBytes) << ")";
 
     sink->Close(EndReason::Destroy, true);
     spool.FlushAndShutdown();
 
-    EXPECT_FALSE(fs::exists(active));
-    EXPECT_TRUE(ListFiles(_root / "active").empty());
-    EXPECT_TRUE(ListFiles(_root / "ready").empty());
+    EXPECT_FALSE(fs::exists(active)) << DescribeSpoolState(_root, settings.maxBytes);
+    EXPECT_TRUE(ListFiles(_root / "active").empty()) << DescribeSpoolState(_root, settings.maxBytes);
+    EXPECT_TRUE(ListFiles(_root / "ready").empty()) << DescribeSpoolState(_root, settings.maxBytes);
 }
 
 TEST_F(CombatLogSpoolTest, EvictsOldestReadyFilesWhenSpoolExceedsMaxBytes)
@@ -418,8 +454,8 @@ TEST_F(CombatLogSpoolTest, EnforcesQuotaOnReloadAndWhileAnOpenStreamGrows)
     cfg.spoolMaxBytes = 1100;
     cfg.flushIntervalMs = settings.flushIntervalMs;
     spool.UpdateLimits(cfg);
-    ASSERT_TRUE(waitForEviction(oldest));
-    ASSERT_TRUE(fs::exists(newer));
+    ASSERT_TRUE(waitForEviction(oldest)) << DescribeSpoolState(_root, cfg.spoolMaxBytes);
+    ASSERT_TRUE(fs::exists(newer)) << DescribeSpoolState(_root, cfg.spoolMaxBytes);
 
     MetaEvent const meta = MakeMeta("b00t", 409, 1, 2, InstanceKind::Raid, BASE_MS);
     auto sink = spool.OpenInstance(meta, cfg);
@@ -428,8 +464,41 @@ TEST_F(CombatLogSpoolTest, EnforcesQuotaOnReloadAndWhileAnOpenStreamGrows)
     for (int i = 0; i < 5; ++i)
         ASSERT_TRUE(sink->Push({ BASE_MS + i + 1, MakeDamage(PlayerGuid(1), LUCIFRON_GUID, 133, 100) }));
 
-    EXPECT_TRUE(waitForEviction(newer));
-    EXPECT_TRUE(fs::exists(spool.ActiveDir() / ("b00t_" + meta.uid + ".jsonl")));
+    EXPECT_TRUE(waitForEviction(newer)) << DescribeSpoolState(_root, cfg.spoolMaxBytes);
+    EXPECT_TRUE(fs::exists(spool.ActiveDir() / ("b00t_" + meta.uid + ".jsonl")))
+        << DescribeSpoolState(_root, cfg.spoolMaxBytes);
+}
+
+TEST_F(CombatLogSpoolTest, DiscardedOpenStreamDoesNotInflateFutureQuota)
+{
+    SpoolSettings settings = Settings("b00t");
+    settings.maxBytes = 1500;
+    SpoolManager spool(settings);
+    spool.Start();
+
+    MetaEvent const meta = MakeMeta("b00t", 409, 2, 2, InstanceKind::Raid, BASE_MS);
+    auto sink = spool.OpenInstance(meta, SpoolConfig());
+    ASSERT_TRUE(sink);
+    ASSERT_TRUE(sink->Push({ BASE_MS, meta }));
+    for (int i = 0; i < 15; ++i)
+        ASSERT_TRUE(sink->Push({ BASE_MS + i + 1, MakeDamage(PlayerGuid(1), LUCIFRON_GUID, 133, 100) }));
+
+    fs::path const active = spool.ActiveDir() / ("b00t_" + meta.uid + ".jsonl");
+    for (int attempt = 0; attempt < 200 && !fs::exists(active); ++attempt)
+        std::this_thread::sleep_for(std::chrono::milliseconds(10));
+    ASSERT_TRUE(fs::exists(active)) << DescribeSpoolState(_root, settings.maxBytes);
+
+    sink->Close(EndReason::Destroy, true);
+    for (int attempt = 0; attempt < 200 && fs::exists(active); ++attempt)
+        std::this_thread::sleep_for(std::chrono::milliseconds(10));
+    ASSERT_FALSE(fs::exists(active)) << DescribeSpoolState(_root, settings.maxBytes);
+
+    fs::path const kept = spool.ReadyDir() / "kept.jsonl.gz";
+    WriteFile(kept, std::string(1000, 'k'));
+    spool.EnforceQuota();
+    EXPECT_TRUE(fs::exists(kept)) << DescribeSpoolState(_root, settings.maxBytes);
+
+    spool.FlushAndShutdown();
 }
 
 #if defined(__linux__)
@@ -438,7 +507,8 @@ TEST_F(CombatLogSpoolTest, QuarantinesAStreamThatCannotFlush)
     if (!fs::exists("/dev/full"))
         GTEST_SKIP() << "/dev/full is required to simulate a flush failure";
 
-    SpoolManager spool(Settings("b00t"));
+    SpoolSettings settings = Settings("b00t");
+    SpoolManager spool(settings);
     MetaEvent const meta = MakeMeta("b00t", 409, 1, 2, InstanceKind::Raid, BASE_MS);
     std::string const fileName = "b00t_" + meta.uid + ".jsonl";
     fs::create_directories(spool.ActiveDir());
@@ -452,13 +522,13 @@ TEST_F(CombatLogSpoolTest, QuarantinesAStreamThatCannotFlush)
     fs::path const failed = spool.FailedDir() / fileName;
     for (int attempt = 0; attempt < 200 && !fs::is_symlink(failed); ++attempt)
         std::this_thread::sleep_for(std::chrono::milliseconds(10));
-    ASSERT_TRUE(fs::is_symlink(failed));
+    ASSERT_TRUE(fs::is_symlink(failed)) << DescribeSpoolState(_root, settings.maxBytes);
     EXPECT_FALSE(sink->Push({ BASE_MS + 1, MakeDamage(PlayerGuid(1), LUCIFRON_GUID, 133, 100) }));
     sink->Close(EndReason::Destroy, false);
     spool.FlushAndShutdown();
 
-    EXPECT_TRUE(ListFiles(spool.ActiveDir()).empty());
-    EXPECT_TRUE(ListFiles(spool.ReadyDir()).empty());
+    EXPECT_TRUE(ListFiles(spool.ActiveDir()).empty()) << DescribeSpoolState(_root, settings.maxBytes);
+    EXPECT_TRUE(ListFiles(spool.ReadyDir()).empty()) << DescribeSpoolState(_root, settings.maxBytes);
 }
 #endif
 

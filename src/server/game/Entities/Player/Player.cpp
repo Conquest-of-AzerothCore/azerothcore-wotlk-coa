@@ -6092,7 +6092,154 @@ int16 Player::GetSkillTempBonusValue(uint32 skill) const
     return SKILL_TEMP_BONUS(GetUInt32Value(PLAYER_SKILL_BONUS_INDEX(itr->second.pos)));
 }
 
+Player::ActionButtonsBatchScope::ActionButtonsBatchScope(Player* player) : _player(player)
+{
+    if (_player)
+        _player->BeginActionButtonsBatch();
+}
+
+Player::ActionButtonsBatchScope::~ActionButtonsBatchScope()
+{
+    if (_player)
+        _player->EndActionButtonsBatch();
+}
+
+void Player::BeginActionButtonsBatch()
+{
+    if (m_actionButtonsBatchDepth == 0)
+    {
+        m_actionButtonsBatchSentClear = IsInWorld();
+        if (m_actionButtonsBatchSentClear)
+            SendActionButtonsNow(2);
+    }
+
+    ++m_actionButtonsBatchDepth;
+}
+
+void Player::EndActionButtonsBatch()
+{
+    if (!m_actionButtonsBatchDepth)
+        return;
+
+    --m_actionButtonsBatchDepth;
+    if (m_actionButtonsBatchDepth == 0 && m_actionButtonsBatchSentClear)
+    {
+        m_actionButtonsBatchSentClear = false;
+        if (IsInWorld())
+            SendActionButtonsNow(1);
+    }
+}
+
+uint32 Player::ResolveActiveActionButtonSpell(uint32 spellId) const
+{
+    if (!spellId || HasStoredActiveSpell(spellId) || IsKeptInClientSpellbookWhenSuperseded(spellId) || !HasSpell(spellId))
+        return spellId;
+
+    SpellInfo const* firstSpell = sSpellMgr->GetSpellInfo(sSpellMgr->GetFirstSpellInChain(spellId));
+    if (!firstSpell)
+        return spellId;
+
+    uint32 activeSpellId = spellId;
+    uint8 activeRank = 0;
+    for (SpellInfo const* rankInfo = firstSpell; rankInfo; rankInfo = rankInfo->GetNextRankSpell())
+    {
+        if (HasStoredActiveSpell(rankInfo->Id) && rankInfo->GetRank() >= activeRank)
+        {
+            activeSpellId = rankInfo->Id;
+            activeRank = rankInfo->GetRank();
+        }
+    }
+
+    return activeSpellId;
+}
+
+uint32 Player::ResolveClientActionButtonSpell(uint32 spellId) const
+{
+    if (spellId)
+        spellId = ResolveTemporaryReplacementOrigin(spellId);
+
+    spellId = ResolveActiveActionButtonSpell(spellId);
+    if (!IsTemporarySpellReplacementServerOnly(spellId))
+    {
+        uint32 const replacement = GetTemporarySpellReplacement(spellId);
+        if (replacement != spellId)
+            spellId = replacement;
+    }
+
+    return spellId;
+}
+
+bool Player::RestoreDeferredActionButtons(bool finalize)
+{
+    if (m_deferredActionButtons.empty())
+    {
+        m_deferActionButtonFinalization = false;
+        return false;
+    }
+
+    bool restored = false;
+    for (auto itr = m_deferredActionButtons.begin(); itr != m_deferredActionButtons.end();)
+    {
+        auto current = itr++;
+        uint8 const button = current->first;
+        DeferredActionButton const deferred = current->second;
+        if (GetActionButton(button))
+        {
+            m_deferredActionButtons.erase(current);
+            continue;
+        }
+
+        uint32 action = deferred.originalAction;
+        if (deferred.type == ACTION_BUTTON_SPELL)
+        {
+            sScriptMgr->OnPlayerNormalizeActionButtonSpell(this, action, true);
+            action = ResolveActiveActionButtonSpell(action);
+        }
+
+        if (ActionButton* ab = addActionButton(button, action, deferred.type))
+        {
+            uint32 persistenceAction = action;
+            if (deferred.type == ACTION_BUTTON_SPELL)
+                sScriptMgr->OnPlayerNormalizeActionButtonSpell(this, persistenceAction, false);
+            ab->uState = persistenceAction == deferred.originalAction ? ACTIONBUTTON_UNCHANGED : ACTIONBUTTON_CHANGED;
+            restored = true;
+        }
+        else if (finalize)
+        {
+            LOG_ERROR("entities.player", "ActionButton loading problem, will be deleted from db. player: {}, guid: {}, button: {}, action: {}, type: {}", GetName(), GetGUID().GetCounter(), button, action, deferred.type);
+            m_actionButtons[button].uState = ACTIONBUTTON_DELETED;
+            m_deferredActionButtons.erase(current);
+        }
+    }
+
+    if (finalize || m_deferredActionButtons.empty())
+        m_deferActionButtonFinalization = false;
+
+    return restored;
+}
+
+void Player::ClearDeferredActionButtons(bool markDeleted)
+{
+    if (markDeleted)
+        for (auto const& [button, deferred] : m_deferredActionButtons)
+            if (m_actionButtons.find(button) == m_actionButtons.end())
+                m_actionButtons[button].uState = ACTIONBUTTON_DELETED;
+
+    m_deferredActionButtons.clear();
+    m_deferActionButtonFinalization = false;
+}
+
 void Player::SendActionButtons(uint32 state) const
+{
+    // Suppress intermediate state-1/state-2 packets while an atomic spec switch owns the client's bar state;
+    // any premature state-1 causes the 3.3.5a client to send CMSG_SET_ACTION_BUTTON(slot, 0) for every empty slot.
+    if (m_actionButtonsBatchDepth > 0)
+        return;
+
+    SendActionButtonsNow(state);
+}
+
+void Player::SendActionButtonsNow(uint32 state) const
 {
     LOG_DEBUG("entities.player", "Sending Action Buttons for {} spec {}", GetGUID().ToString(), m_activeSpec);
 
@@ -6110,7 +6257,16 @@ void Player::SendActionButtons(uint32 state) const
         {
             ActionButtonList::const_iterator itr = m_actionButtons.find(button);
             if (itr != m_actionButtons.end() && itr->second.uState != ACTIONBUTTON_DELETED)
-                data << uint32(itr->second.packedData);
+            {
+                uint32 packedData = itr->second.packedData;
+                if (itr->second.GetType() == ACTION_BUTTON_SPELL)
+                {
+                    uint32 const resolved = ResolveClientActionButtonSpell(itr->second.GetAction());
+                    if (resolved)
+                        packedData = resolved | (uint32(ACTION_BUTTON_SPELL) << 24);
+                }
+                data << uint32(packedData);
+            }
             else
                 data << uint32(0);
         }
@@ -6167,6 +6323,8 @@ ActionButton* Player::addActionButton(uint8 button, uint32 action, uint8 type)
 {
     if (!IsActionButtonDataValid(button, action, type))
         return nullptr;
+
+    m_deferredActionButtons.erase(button);
 
     // it create new button (NEW state) if need or return existed
     ActionButton& ab = m_actionButtons[button];
@@ -9164,7 +9322,7 @@ void Player::SendInitWorldStates(uint32 zoneId, uint32 areaId)
                 }
                 break;
             case AREA_WARSONG_GULCH:
-                if (battleground && battleground->GetBgTypeID(true) == BATTLEGROUND_WS)
+                if (battleground && battleground->GetCreditTypeID() == BATTLEGROUND_WS)
                     battleground->FillInitialWorldStates(packet);
                 else
                 {
@@ -9180,7 +9338,7 @@ void Player::SendInitWorldStates(uint32 zoneId, uint32 areaId)
                 }
                 break;
             case AREA_ARATHI_BASIN:
-                if (battleground && battleground->GetBgTypeID(true) == BATTLEGROUND_AB)
+                if (battleground && battleground->GetCreditTypeID() == BATTLEGROUND_AB)
                     battleground->FillInitialWorldStates(packet);
                 else
                 {
@@ -12614,6 +12772,8 @@ void Player::SendInitialPacketsBeforeAddToMap()
     SetMover(this);
 
     sScriptMgr->OnPlayerSendInitialPacketsBeforeAddToMap(this, data);
+    if (RestoreDeferredActionButtons(false))
+        SendInitialActionButtons();
 }
 
 void Player::SendInitialPacketsAfterAddToMap()
@@ -13258,6 +13418,15 @@ Battleground* Player::GetBattleground(bool create) const
 
     Battleground* bg = sBattlegroundMgr->GetBattleground(GetBattlegroundId(), GetBattlegroundTypeId());
     return (create || (bg && bg->FindBgMap()) ? bg : nullptr);
+}
+
+uint32 Player::GetBattlegroundCreditMapId() const
+{
+    if (Battleground* bg = GetBattleground())
+        if (bg->GetMapId() == GetMapId())
+            return bg->GetCreditMapId();
+
+    return GetMapId();
 }
 
 bool Player::InBattlefield() const
@@ -14582,21 +14751,61 @@ bool Player::IsTemporarySpellReplacementServerOnly(uint32 original) const
     return m_temporarySpellReplacementServerOnly.count(original) != 0;
 }
 
-uint32 Player::GetSavedActionButtonSpell(uint32 action)
+uint32 Player::ResolveTemporaryReplacementOrigin(uint32 action) const
 {
-    // A temporary replacement is never saved, so the next login would drop a button holding it: save the spell it
-    // replaces, which the replacement takes over again once its owner re-applies it. A timed replacement may already
-    // be unlearned while a button still holds it, which the next login would drop just the same.
+    // A temporary replacement is never saved and may already be unlearned (expired or upgraded)
+    // while an action button still holds it; unwrap back to its underlying learned spell.
     for (uint8 depth = 0; depth < 4; ++depth)
     {
         auto spell = m_spells.find(action);
-        auto origin = m_temporarySpellReplacementOrigins.find(action);
         bool const unsaved = spell == m_spells.end() || spell->second->State == PLAYERSPELL_TEMPORARY ||
             spell->second->State == PLAYERSPELL_REMOVED;
-        if (!unsaved || origin == m_temporarySpellReplacementOrigins.end() || !HasSpell(origin->second))
+        if (!unsaved)
             break;
-        action = origin->second;
+
+        auto const origin = m_temporarySpellReplacementOrigins.find(action);
+        uint32 const recordedOrigin = origin != m_temporarySpellReplacementOrigins.end() && HasSpell(origin->second)
+            ? origin->second : 0;
+        uint32 const recordedRoot = recordedOrigin ? sSpellMgr->GetFirstSpellInChain(recordedOrigin) : 0;
+
+        uint32 livePreferredOrigin = 0;
+        uint8 livePreferredRank = 0;
+        uint32 liveAnyOrigin = 0;
+        uint8 liveAnyRank = 0;
+        for (auto const& [orig, repl] : m_temporarySpellReplacements)
+        {
+            if (repl != action || !HasActiveSpell(orig))
+                continue;
+            uint8 const rank = sSpellMgr->GetSpellRank(orig);
+            if (!liveAnyOrigin || rank > liveAnyRank || (rank == liveAnyRank && orig > liveAnyOrigin))
+            {
+                liveAnyOrigin = orig;
+                liveAnyRank = rank;
+            }
+            if (recordedRoot && sSpellMgr->GetFirstSpellInChain(orig) == recordedRoot &&
+                (!livePreferredOrigin || rank > livePreferredRank ||
+                 (rank == livePreferredRank && orig > livePreferredOrigin)))
+            {
+                livePreferredOrigin = orig;
+                livePreferredRank = rank;
+            }
+        }
+
+        uint32 const bestOrigin = livePreferredOrigin ? livePreferredOrigin :
+            (liveAnyOrigin ? liveAnyOrigin : recordedOrigin);
+        if (!bestOrigin || bestOrigin == action)
+            break;
+        action = bestOrigin;
     }
+
+    return action;
+}
+
+uint32 Player::GetSavedActionButtonSpell(uint32 action)
+{
+    action = ResolveTemporaryReplacementOrigin(action);
+    if (HasSpell(action) && !HasStoredActiveSpell(action) && !IsKeptInClientSpellbookWhenSuperseded(action))
+        action = ResolveActiveActionButtonSpell(action);
     sScriptMgr->OnPlayerNormalizeActionButtonSpell(this, action, false);
     return action;
 }
@@ -16711,6 +16920,7 @@ void Player::ActivateSpec(uint8 spec)
     RemoveAllControlled();
 
     // xinef: let client clear his current Actions
+    ClearDeferredActionButtons(false);
     SendActionButtons(2);
     uint8 oldSpec = GetActiveSpec();
 

@@ -1,0 +1,667 @@
+{
+  "schema": 1,
+  "name": "Heaven's Appraisal extra targets take real Gavel of Wrath strikes (#9863)",
+  "contract": [
+    "Owner ruling Q-scl-1 = B (2026-12-10) for #9863: under Holy Form 805301, Heaven's Appraisal 300353 ('Gavel",
+    "of Wrath: Strikes 5 additional nearby enemies.') gives up to 5 enemies within 8 yd of the primary target",
+    "their own Gavel of Wrath strike: own damage roll, own critical roll, own dispel, armor applied once, and the",
+    "procs (Vow of Radiance 803489 -> 803490) on each of them. Owner ruling (2026-12-10, live median 59%): an",
+    "extra strike deals 60% of the damage the strike would deal; the primary target keeps 100%. The extra targets",
+    "join the cast's own target list, so the engine resolves each hit and scales the extra targets' launch damage",
+    "before armor. Six eligible extras stand within 5 yd of the primary; Nearby() orders by",
+    "GUID (entry, then counter), so the Flesh Eater (entry 3) and the four Harvest Golems (entry 36) are",
+    "struck and the Lesser Succubus (entry 49) is the one left out by the cap: 6 Gavel hits per cast.",
+    "Critical rolls are forced, not sampled: a -100% SPELLMOD_CRITICAL_CHANCE mutant zeroes Gavel of Wrath's",
+    "own crit chance, and Judgement 680645 ('guaranteed to critically strike against Undead enemies') sets it",
+    "to 100 per target through OnSpellCritChance, so the Undead extra crits on all 10 casts while the primary",
+    "and the golems never crit: the damage ratio compares non-critical strikes only. The Test Polearm deals 1-1,",
+    "so a strike varies only with Gavel's 223-272 roll (about +/-10% per hit, about 2.5% for the ratio of two",
+    "10-hit totals; 24 golem ratios over 6 runs at 100% read 0.960-1.033), the 60% truncation to an integer",
+    "(under 0.5%) and the creatures' 5% block. Each golem's total is asserted within 15% of 60% of the",
+    "primary's (0.51-0.69, same level and armor): an unscaled strike reads about 1.0, and a copied hit armored",
+    "a second time reads at most 0.75 of 60% (0.45 with the asserted 2000+ armor at level 60). min_level_armor",
+    "pins every fixture to its template's lowest-level armor, and Armor 8091 with an amount override adds 3000",
+    "to the primary and golems. A copy never crits and never procs, so the Undead crit and Vow counts fail on it."
+  ],
+  "timeout_ms": 120000,
+  "players": [
+    {
+      "id": "cleric",
+      "race": 1,
+      "class": 27,
+      "level": 60,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "target",
+      "owner": "cleric",
+      "entry": 36,
+      "level": 60,
+      "health": 1000000,
+      "dx": 3,
+      "dy": 0,
+      "stationary": true,
+      "min_level_armor": true
+    },
+    {
+      "id": "undead",
+      "owner": "cleric",
+      "entry": 3,
+      "level": 60,
+      "health": 1000000,
+      "dx": 3,
+      "dy": 4,
+      "stationary": true,
+      "min_level_armor": true
+    },
+    {
+      "id": "golem1",
+      "owner": "cleric",
+      "entry": 36,
+      "level": 60,
+      "health": 1000000,
+      "dx": 3,
+      "dy": -4,
+      "stationary": true,
+      "min_level_armor": true
+    },
+    {
+      "id": "golem2",
+      "owner": "cleric",
+      "entry": 36,
+      "level": 60,
+      "health": 1000000,
+      "dx": 7,
+      "dy": 0,
+      "stationary": true,
+      "min_level_armor": true
+    },
+    {
+      "id": "golem3",
+      "owner": "cleric",
+      "entry": 36,
+      "level": 60,
+      "health": 1000000,
+      "dx": 6,
+      "dy": 3,
+      "stationary": true,
+      "min_level_armor": true
+    },
+    {
+      "id": "golem4",
+      "owner": "cleric",
+      "entry": 36,
+      "level": 60,
+      "health": 1000000,
+      "dx": 6,
+      "dy": -3,
+      "stationary": true,
+      "min_level_armor": true
+    },
+    {
+      "id": "spare",
+      "owner": "cleric",
+      "entry": 49,
+      "level": 60,
+      "health": 1000000,
+      "dx": 7,
+      "dy": 3,
+      "stationary": true,
+      "min_level_armor": true
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let spawn AI and level scaling settle",
+      "ms": 3000
+    },
+    {
+      "action": "learn",
+      "actor": "cleric",
+      "spell": 802561
+    },
+    {
+      "action": "learn",
+      "actor": "cleric",
+      "spell": 300353
+    },
+    {
+      "action": "set_aura",
+      "actor": "cleric",
+      "spell": 805301,
+      "stacks": 1,
+      "label": "Holy Form active"
+    },
+    {
+      "action": "set_aura",
+      "actor": "cleric",
+      "spell": 680645,
+      "stacks": 1,
+      "label": "Judgement: Gavels always critically strike Undead"
+    },
+    {
+      "action": "spell_mod_mutant",
+      "actor": "cleric",
+      "spell": 802561,
+      "op": 7,
+      "percent": -100,
+      "label": "Gavel of Wrath's own crit chance is zero, so only Judgement's Undead override crits"
+    },
+    {
+      "action": "learn",
+      "actor": "cleric",
+      "spell": 803489
+    },
+    {
+      "action": "cast",
+      "actor": "cleric",
+      "spell": 803489,
+      "label": "Take Vow of Radiance"
+    },
+    {
+      "action": "add_item",
+      "actor": "cleric",
+      "item": 4901
+    },
+    {
+      "action": "equip",
+      "label": "Test Polearm (1-1 damage) in the main hand",
+      "actor": "cleric",
+      "item": 4901,
+      "slot": 15
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Holy Form is active",
+      "actor": "cleric",
+      "metric": "aura",
+      "spell": 805301,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Heaven's Appraisal is known",
+      "actor": "cleric",
+      "metric": "knows_spell",
+      "spell": 300353,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Vow of Radiance is active",
+      "actor": "cleric",
+      "metric": "aura",
+      "spell": 803489,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Flesh Eater is Undead",
+      "actor": "undead",
+      "metric": "creature_type",
+      "equals": 6
+    },
+    {
+      "action": "set_aura",
+      "label": "Raise target's armor by 3000 (Armor 8091, amount override)",
+      "actor": "cleric",
+      "spell": 8091,
+      "stacks": 1,
+      "target": "target",
+      "amount": 3000
+    },
+    {
+      "action": "set_aura",
+      "label": "Raise golem1's armor by 3000 (Armor 8091, amount override)",
+      "actor": "cleric",
+      "spell": 8091,
+      "stacks": 1,
+      "target": "golem1",
+      "amount": 3000
+    },
+    {
+      "action": "set_aura",
+      "label": "Raise golem2's armor by 3000 (Armor 8091, amount override)",
+      "actor": "cleric",
+      "spell": 8091,
+      "stacks": 1,
+      "target": "golem2",
+      "amount": 3000
+    },
+    {
+      "action": "set_aura",
+      "label": "Raise golem3's armor by 3000 (Armor 8091, amount override)",
+      "actor": "cleric",
+      "spell": 8091,
+      "stacks": 1,
+      "target": "golem3",
+      "amount": 3000
+    },
+    {
+      "action": "set_aura",
+      "label": "Raise golem4's armor by 3000 (Armor 8091, amount override)",
+      "actor": "cleric",
+      "spell": 8091,
+      "stacks": 1,
+      "target": "golem4",
+      "amount": 3000
+    },
+    {
+      "action": "snapshot",
+      "label": "Primary target armor",
+      "actor": "target",
+      "metric": "armor",
+      "save_as": "primary_armor"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the primary carries enough armor that a second armor pass would cut an extra strike below 75%",
+      "actor": "target",
+      "metric": "armor",
+      "min": 2000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: golem1 has the primary target's armor",
+      "actor": "golem1",
+      "metric": "armor",
+      "relative_to": "primary_armor",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: golem2 has the primary target's armor",
+      "actor": "golem2",
+      "metric": "armor",
+      "relative_to": "primary_armor",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: golem3 has the primary target's armor",
+      "actor": "golem3",
+      "metric": "armor",
+      "relative_to": "primary_armor",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: golem4 has the primary target's armor",
+      "actor": "golem4",
+      "metric": "armor",
+      "relative_to": "primary_armor",
+      "equals": 0
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "cleric",
+      "spell": 802561
+    },
+    {
+      "action": "cast",
+      "label": "Gavel of Wrath 1/10",
+      "actor": "cleric",
+      "spell": 802561,
+      "target": "target",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "cleric",
+      "spell": 802561
+    },
+    {
+      "action": "cast",
+      "label": "Gavel of Wrath 2/10",
+      "actor": "cleric",
+      "spell": 802561,
+      "target": "target",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "cleric",
+      "spell": 802561
+    },
+    {
+      "action": "cast",
+      "label": "Gavel of Wrath 3/10",
+      "actor": "cleric",
+      "spell": 802561,
+      "target": "target",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "cleric",
+      "spell": 802561
+    },
+    {
+      "action": "cast",
+      "label": "Gavel of Wrath 4/10",
+      "actor": "cleric",
+      "spell": 802561,
+      "target": "target",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "cleric",
+      "spell": 802561
+    },
+    {
+      "action": "cast",
+      "label": "Gavel of Wrath 5/10",
+      "actor": "cleric",
+      "spell": 802561,
+      "target": "target",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "cleric",
+      "spell": 802561
+    },
+    {
+      "action": "cast",
+      "label": "Gavel of Wrath 6/10",
+      "actor": "cleric",
+      "spell": 802561,
+      "target": "target",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "cleric",
+      "spell": 802561
+    },
+    {
+      "action": "cast",
+      "label": "Gavel of Wrath 7/10",
+      "actor": "cleric",
+      "spell": 802561,
+      "target": "target",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "cleric",
+      "spell": 802561
+    },
+    {
+      "action": "cast",
+      "label": "Gavel of Wrath 8/10",
+      "actor": "cleric",
+      "spell": 802561,
+      "target": "target",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "cleric",
+      "spell": 802561
+    },
+    {
+      "action": "cast",
+      "label": "Gavel of Wrath 9/10",
+      "actor": "cleric",
+      "spell": 802561,
+      "target": "target",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "cleric",
+      "spell": 802561
+    },
+    {
+      "action": "cast",
+      "label": "Gavel of Wrath 10/10",
+      "actor": "cleric",
+      "spell": 802561,
+      "target": "target",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "Every Gavel of Wrath was cast",
+      "actor": "cleric",
+      "metric": "cast_failure",
+      "spell": 802561,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Primary target takes every Gavel of Wrath, never critically",
+      "actor": "cleric",
+      "metric": "spell_damage_count",
+      "spell": 802561,
+      "target": "target",
+      "critical": false,
+      "equals": 10
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: cap - six eligible extras, five struck per cast (6 hits per cast)",
+      "actor": "cleric",
+      "metric": "spell_damage_count",
+      "spell": 802561,
+      "equals": 60
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: cap - the sixth eligible extra (highest GUID) is never struck",
+      "actor": "cleric",
+      "metric": "spell_damage_count",
+      "spell": 802561,
+      "target": "spare",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: own crit - the Undead extra crits on every cast while the primary never crits",
+      "actor": "cleric",
+      "metric": "spell_damage_count",
+      "spell": 802561,
+      "target": "undead",
+      "critical": true,
+      "equals": 10
+    },
+    {
+      "action": "assert",
+      "label": "golem1 takes a non-critical Gavel of Wrath strike on every cast",
+      "actor": "cleric",
+      "metric": "spell_damage_count",
+      "spell": 802561,
+      "target": "golem1",
+      "critical": false,
+      "equals": 10
+    },
+    {
+      "action": "assert",
+      "label": "golem2 takes a non-critical Gavel of Wrath strike on every cast",
+      "actor": "cleric",
+      "metric": "spell_damage_count",
+      "spell": 802561,
+      "target": "golem2",
+      "critical": false,
+      "equals": 10
+    },
+    {
+      "action": "assert",
+      "label": "golem3 takes a non-critical Gavel of Wrath strike on every cast",
+      "actor": "cleric",
+      "metric": "spell_damage_count",
+      "spell": 802561,
+      "target": "golem3",
+      "critical": false,
+      "equals": 10
+    },
+    {
+      "action": "assert",
+      "label": "golem4 takes a non-critical Gavel of Wrath strike on every cast",
+      "actor": "cleric",
+      "metric": "spell_damage_count",
+      "spell": 802561,
+      "target": "golem4",
+      "critical": false,
+      "equals": 10
+    },
+    {
+      "action": "snapshot",
+      "label": "Primary target's Gavel of Wrath damage",
+      "actor": "cleric",
+      "metric": "spell_damage_total",
+      "spell": 802561,
+      "target": "target",
+      "save_as": "primary_damage"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: 60% extra strike, armor once - golem1's non-critical strikes total 60% of the primary's within 15% (unscaled reads 1.0, armored twice at most 0.45)",
+      "actor": "cleric",
+      "metric": "spell_damage_total",
+      "spell": 802561,
+      "target": "golem1",
+      "ratio_to": "primary_damage",
+      "min": 0.51,
+      "max": 0.69
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: 60% extra strike, armor once - golem2's non-critical strikes total 60% of the primary's within 15% (unscaled reads 1.0, armored twice at most 0.45)",
+      "actor": "cleric",
+      "metric": "spell_damage_total",
+      "spell": 802561,
+      "target": "golem2",
+      "ratio_to": "primary_damage",
+      "min": 0.51,
+      "max": 0.69
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: 60% extra strike, armor once - golem3's non-critical strikes total 60% of the primary's within 15% (unscaled reads 1.0, armored twice at most 0.45)",
+      "actor": "cleric",
+      "metric": "spell_damage_total",
+      "spell": 802561,
+      "target": "golem3",
+      "ratio_to": "primary_damage",
+      "min": 0.51,
+      "max": 0.69
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: 60% extra strike, armor once - golem4's non-critical strikes total 60% of the primary's within 15% (unscaled reads 1.0, armored twice at most 0.45)",
+      "actor": "cleric",
+      "metric": "spell_damage_total",
+      "spell": 802561,
+      "target": "golem4",
+      "ratio_to": "primary_damage",
+      "min": 0.51,
+      "max": 0.69
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Vow of Radiance procs from the strike on target",
+      "actor": "cleric",
+      "metric": "spell_damage_count",
+      "spell": 803490,
+      "target": "target",
+      "min": 5
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Vow of Radiance procs from the strike on undead",
+      "actor": "cleric",
+      "metric": "spell_damage_count",
+      "spell": 803490,
+      "target": "undead",
+      "min": 5
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Vow of Radiance procs from the strike on golem1",
+      "actor": "cleric",
+      "metric": "spell_damage_count",
+      "spell": 803490,
+      "target": "golem1",
+      "min": 5
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Vow of Radiance procs from the strike on golem2",
+      "actor": "cleric",
+      "metric": "spell_damage_count",
+      "spell": 803490,
+      "target": "golem2",
+      "min": 5
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Vow of Radiance procs from the strike on golem3",
+      "actor": "cleric",
+      "metric": "spell_damage_count",
+      "spell": 803490,
+      "target": "golem3",
+      "min": 5
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Vow of Radiance procs from the strike on golem4",
+      "actor": "cleric",
+      "metric": "spell_damage_count",
+      "spell": 803490,
+      "target": "golem4",
+      "min": 5
+    }
+  ]
+}

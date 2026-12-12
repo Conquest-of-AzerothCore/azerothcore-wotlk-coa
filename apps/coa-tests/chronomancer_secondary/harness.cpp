@@ -158,12 +158,15 @@ Unit* GetUnit(Unit&, ObjectGuid guid) { auto it = world.find(guid); return it ==
 }
 struct DamageInfo { uint32 damage = 100; uint32 GetDamage() const { return damage; } };
 struct HealInfo { uint32 effective = 100; uint32 GetEffectiveHeal() const { return effective; } };
+struct Spell;
 struct ProcEventInfo
 {
     Unit* actor = nullptr;
     DamageInfo* damage = nullptr;
     HealInfo* heal = nullptr;
+    Spell* spell = nullptr;
     Unit* GetActor() const { return actor; }
+    Spell const* GetProcSpell() const { return spell; }
     DamageInfo* GetDamageInfo() const { return damage; }
     HealInfo* GetHealInfo() const { return heal; }
 };
@@ -184,7 +187,7 @@ struct AuraScript
     AuraEffect fixtureTimer;
     uint8 fixtureStacks = 1;
     bool prevented = false;
-    Hook AfterEffectApply, AfterEffectRemove, OnEffectProc, DoCheckProc;
+    Hook AfterEffectApply, AfterEffectRemove, OnEffectProc, OnProc, DoCheckProc;
     virtual bool Load() { return true; }
     virtual bool Validate(SpellInfo const*) { return true; }
     virtual void Register() { }
@@ -218,6 +221,7 @@ struct GlobalScript
 #define AuraEffectRemoveFn(...) 0
 #define AuraEffectProcFn(...) 0
 #define AuraCheckProcFn(...) 0
+#define AuraProcFn(...) 0
 #define SpellObjectAreaTargetSelectFn(...) 0
 #define RegisterSpellScript(name)
 // SOURCE
@@ -234,6 +238,8 @@ int main()
     manager.roots[503895] = manager.roots[572835] = 806335;
     enemy.applied = {{1, &mark}, {2, &duplicate}, {3, &other}};
     periodic.OnPeriodicDamageResult(&enemy, &ally, 109, nullptr);
+    assert(player.casts.empty() && ally.casts.empty());
+    periodic.OnPeriodicDamageResult(&enemy, nullptr, 109, nullptr);
     assert(player.casts.size() == 1 && ally.casts.size() == 1 && player.casts.back().amount == 21);
     assert(player.casts.back().target == &enemy && player.casts.back().id == 807570);
     for (int guard = 0; guard < 6; ++guard)
@@ -241,7 +247,28 @@ int main()
         player.casts.clear();
         player.cls = guard == 0 ? 1 : 22; player.alive = guard != 1; player.inWorld = guard != 2;
         player.phase = guard != 3; player.map = guard == 4 ? 2 : 1;
-        periodic.OnPeriodicDamageResult(&enemy, &ally, guard == 5 ? 0 : 100, nullptr);
+        periodic.OnPeriodicDamageResult(&enemy, nullptr, guard == 5 ? 0 : 100, nullptr);
+        assert(player.casts.empty());
+    }
+    player.cls = 22; player.alive = player.inWorld = player.phase = true; player.map = 1;
+    aura_ascension_melt_reality_replication replication;
+    replication.fixtureCaster = &player; replication.fixtureTarget = &enemy;
+    DamageInfo shown; shown.damage = 109;
+    ProcEventInfo tick; tick.actor = &ally; tick.damage = &shown;
+    player.casts.clear();
+    assert(replication.CheckProc(tick)); replication.Replicate(tick); assert(replication.prevented);
+    assert(player.casts.size() == 1 && player.casts.back().id == 807570 && player.casts.back().amount == 21);
+    assert(player.casts.back().target == &enemy);
+    Spell spellTaggedPeriodic; tick.spell = &spellTaggedPeriodic; assert(!replication.CheckProc(tick)); tick.spell = nullptr;
+    shown.damage = 0; assert(!replication.CheckProc(tick)); shown.damage = 109;
+    tick.damage = nullptr; assert(!replication.CheckProc(tick)); tick.damage = &shown;
+    enemy.inWorld = false; assert(!replication.CheckProc(tick)); enemy.inWorld = true;
+    for (int guard = 0; guard < 5; ++guard)
+    {
+        player.casts.clear();
+        player.cls = guard == 0 ? 1 : 22; player.alive = guard != 1; player.inWorld = guard != 2;
+        player.phase = guard != 3; player.map = guard == 4 ? 2 : 1;
+        replication.Replicate(tick);
         assert(player.casts.empty());
     }
     player.cls = 22; player.alive = player.inWorld = player.phase = true; player.map = 1;

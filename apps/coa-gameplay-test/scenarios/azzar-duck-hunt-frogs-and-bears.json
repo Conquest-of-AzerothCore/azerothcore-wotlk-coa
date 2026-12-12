@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "name": "Azzar Duck Hunt GM commands send frogs that poison the cannon and a bear that throws the player out",
+  "contract": "An administrator (security 3) starts Duck Hunt with .azzar duckhunt session start, readies at arena Takk and skips the countdown. .azzar duckhunt spawn frogs sends a frog group that hops to its ring and spits poison 255641, which takes 2% of the cannon's health per bolt. .azzar duckhunt spawn bear sends a bear in round 1 that hops to the cannon and throws the player out with a centre-screen notice; the player climbs back in with the cannon's spell click. .azzar duckhunt round end win ends the round without quest credit for a player without the quest, and .azzar duckhunt session stop sends everyone back to the Faire.",
+  "timeout_ms": 150000,
+  "location": {
+    "map": 909,
+    "x": -1795.91,
+    "y": -11999.08,
+    "z": 61.68,
+    "o": 2.90
+  },
+  "players": [
+    {
+      "id": "gm",
+      "race": 1,
+      "class": 1,
+      "level": 80,
+      "security": 3
+    }
+  ],
+  "steps": [
+    { "action": "command", "label": "Start Duck Hunt without Takk", "actor": "gm", "command": ".azzar duckhunt session start" },
+    { "action": "assert", "label": "Arrived in the arena", "actor": "gm", "metric": "map_id", "equals": 960, "within_ms": 15000 },
+    { "action": "assert", "label": "Arena Takk is on the platform", "actor": "gm", "metric": "nearby_creature_count", "entry": 99532, "equals": 1, "within_ms": 5000 },
+    { "action": "gossip_hello", "label": "Talk to arena Takk", "actor": "gm", "entry": 99532 },
+    { "action": "gossip_select", "label": "Ready", "actor": "gm", "option": 0 },
+    { "action": "command", "label": "Skip the countdown", "actor": "gm", "command": ".azzar duckhunt round countdown skip" },
+    { "action": "assert", "label": "Seated in the cannon", "actor": "gm", "metric": "vehicle_base_entry", "equals": 99530, "within_ms": 5000 },
+    { "action": "bind_nearby", "label": "Watch the cannon", "actor": "gm", "as": "cannon", "entry": 99530, "radius": 20 },
+    { "action": "snapshot", "label": "Cannon health before the frogs", "actor": "cannon", "metric": "health", "save_as": "full" },
+    { "action": "command", "label": "Send frogs", "actor": "gm", "command": ".azzar duckhunt spawn frogs" },
+    { "action": "assert", "label": "Frog poison hurts the cannon", "actor": "cannon", "metric": "health", "relative_to": "full", "max": -1, "within_ms": 25000 },
+    { "action": "command", "label": "Send a bear", "actor": "gm", "command": ".azzar duckhunt spawn bear" },
+    { "action": "assert", "label": "The bear throws the player out", "actor": "gm", "metric": "vehicle_base_entry", "equals": 0, "within_ms": 30000 },
+    { "action": "assert", "label": "The player is told why", "actor": "gm", "metric": "area_message_contains", "text": "The bear threw you out of your cannon! Click it to climb back in.", "equals": 1, "within_ms": 3000 },
+    { "action": "spell_click_nearby", "label": "Climb back in", "actor": "gm", "entry": 99530 },
+    { "action": "assert", "label": "Back in the cannon", "actor": "gm", "metric": "vehicle_base_entry", "equals": 99530, "within_ms": 3000 },
+    { "action": "command", "label": "End the round as a win", "actor": "gm", "command": ".azzar duckhunt round end win" },
+    { "action": "assert", "label": "Game over", "actor": "gm", "metric": "area_message_contains", "text": "Game Over.", "equals": 1, "within_ms": 3000 },
+    { "action": "command", "label": "Stop the session", "actor": "gm", "command": ".azzar duckhunt session stop" },
+    { "action": "assert", "label": "Back at the Faire", "actor": "gm", "metric": "map_id", "equals": 909, "within_ms": 15000 }
+  ]
+}

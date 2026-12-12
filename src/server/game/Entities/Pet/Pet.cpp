@@ -2008,6 +2008,8 @@ bool Pet::removeSpell(uint32 spell_id, bool learn_prev, bool clear_ab)
     else
         itr->second.state = PETSPELL_REMOVED;
 
+    std::erase(m_autospells, spell_id);
+
     RemoveAurasDueToSpell(spell_id);
 
     uint32 talentCost = GetTalentSpellCost(spell_id);

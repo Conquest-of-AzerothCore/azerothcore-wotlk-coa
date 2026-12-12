@@ -38,7 +38,10 @@ constexpr uint32 SPELL_UNLEARNED = 995163;
 constexpr uint32 SPELL_ORIG = 995164;
 constexpr uint32 SPELL_REP = 995165;
 constexpr uint32 SPELL_CAN_PREPARE = 995166;
+constexpr uint32 SPELL_WARP_THROW = 995167;
+constexpr uint32 SPELL_WARP_RETURN = 995168;
 constexpr uint32 GCD_CATEGORY_NORMAL = 133;
+constexpr uint32 GCD_CATEGORY_WARPDAGGER = 233;
 
 class TestRejectCanPrepareScript : public AllSpellScript
 {
@@ -95,6 +98,8 @@ protected:
         EnsureTestSpell(SPELL_ORIG, 0, GCD_CATEGORY_NORMAL, 1500);
         EnsureTestSpell(SPELL_REP, 0, GCD_CATEGORY_NORMAL, 1500);
         EnsureTestSpell(SPELL_CAN_PREPARE, 0, 0, 0);
+        EnsureTestSpell(SPELL_WARP_THROW, 0, GCD_CATEGORY_WARPDAGGER, 500);
+        EnsureTestSpell(SPELL_WARP_RETURN, 0, GCD_CATEGORY_WARPDAGGER, 1000);
 
         TestRejectCanPrepareScript::EnsureRegistered();
         TestRejectCanPrepareScript::RejectedSpellId = 0;
@@ -339,5 +344,37 @@ TEST_F(SpellCastFailureResponseTest, UseItemWhileRemoteControlledRepliesWithDont
     EXPECT_EQ(packet.rpos(), packet.wpos());
     ASSERT_EQ(_failures.size(), 1u);
     EXPECT_EQ(_failures[0], (ObservedCastFailure{ 18, SPELL_ACTIVE, SPELL_FAILED_DONT_REPORT }));
+}
+
+TEST_F(SpellCastFailureResponseTest, WarpdaggerCategoryGcdIsNotQueuedForAutoReactivation)
+{
+    ASSERT_TRUE(_player->addSpell(SPELL_WARP_THROW, SPEC_MASK_ALL, true));
+    ASSERT_TRUE(_player->addSpell(SPELL_WARP_RETURN, SPEC_MASK_ALL, true));
+    _player->SetTemporarySpellReplacement(SPELL_WARP_THROW, SPELL_WARP_RETURN, true);
+
+    SpellInfo const* returnInfo = sSpellMgr->GetSpellInfo(SPELL_WARP_RETURN);
+    ASSERT_NE(returnInfo, nullptr);
+    _player->GetGlobalCooldownMgr().AddGlobalCooldown(returnInfo, 300);
+    _failures.clear();
+
+    SendCastSpell(20, SPELL_WARP_RETURN);
+
+    EXPECT_TRUE(_player->SpellQueue.empty());
+    ASSERT_EQ(_failures.size(), 1u);
+    EXPECT_EQ(_failures[0], (ObservedCastFailure{ 20, SPELL_WARP_RETURN, SPELL_FAILED_NOT_READY }));
+
+    _failures.clear();
+    SendCastSpell(21, SPELL_WARP_THROW);
+
+    EXPECT_TRUE(_player->SpellQueue.empty());
+    ASSERT_EQ(_failures.size(), 1u);
+    EXPECT_EQ(_failures[0], (ObservedCastFailure{ 21, SPELL_WARP_RETURN, SPELL_FAILED_NOT_READY }));
+
+    ASSERT_EQ(GameTime::TakeStep(600ms, 1ms), 600ms);
+    GameTime::UpdateGameTimers();
+    _player->ProcessSpellQueue();
+
+    EXPECT_TRUE(_player->SpellQueue.empty());
+    EXPECT_TRUE(_player->CanRequestSpellCast(returnInfo));
 }
 }

@@ -1932,6 +1932,36 @@ public:
     void SendActionButtons(uint32 state) const;
     bool IsActionButtonDataValid(uint8 button, uint32 action, uint8 type);
 
+    class ActionButtonsBatchScope
+    {
+    public:
+        explicit ActionButtonsBatchScope(Player* player);
+        ~ActionButtonsBatchScope();
+        ActionButtonsBatchScope(ActionButtonsBatchScope const&) = delete;
+        ActionButtonsBatchScope& operator=(ActionButtonsBatchScope const&) = delete;
+
+    private:
+        Player* _player = nullptr;
+    };
+
+    void BeginActionButtonsBatch();
+    void EndActionButtonsBatch();
+    [[nodiscard]] bool IsActionButtonsBatchActive() const { return m_actionButtonsBatchDepth > 0; }
+    [[nodiscard]] uint32 ResolveActiveActionButtonSpell(uint32 spellId) const;
+    [[nodiscard]] uint32 ResolveClientActionButtonSpell(uint32 spellId) const;
+    bool RestoreDeferredActionButtons(bool finalize = false);
+    void ClearDeferredActionButtons(bool markDeleted = false);
+    [[nodiscard]] bool HasDeferredActionButtons() const { return !m_deferredActionButtons.empty(); }
+    void SetDeferActionButtonFinalization(bool defer) { m_deferActionButtonFinalization = defer; }
+    [[nodiscard]] bool IsActionButtonFinalizationDeferred() const { return m_deferActionButtonFinalization; }
+    [[nodiscard]] uint32 GetDeferredActionButtonPacked(uint8 button) const
+    {
+        auto itr = m_deferredActionButtons.find(button);
+        if (itr == m_deferredActionButtons.end())
+            return 0;
+        return itr->second.originalAction | (uint32(itr->second.type) << 24);
+    }
+
     PvPInfo pvpInfo;
     void UpdatePvPState();
     void UpdateFFAPvPState(bool reset = true);
@@ -2469,6 +2499,7 @@ public:
     BGData& GetBGData() { return m_bgData; }
     void SetBGData(BGData& bgdata) { m_bgData = bgdata; }
     [[nodiscard]] Battleground* GetBattleground(bool create = false) const;
+    [[nodiscard]] uint32 GetBattlegroundCreditMapId() const;
 
     [[nodiscard]] bool InBattlegroundQueue(bool ignoreArena = false) const;
     [[nodiscard]] bool IsDeserter() const { return HasAura(26013); }
@@ -3085,6 +3116,17 @@ protected:
     uint32 m_Glyphs[MAX_TALENT_SPECS][MAX_GLYPH_SLOT_INDEX];
 
     ActionButtonList m_actionButtons;
+    struct DeferredActionButton
+    {
+        uint32 originalAction = 0;
+        uint8 type = 0;
+    };
+    std::map<uint8, DeferredActionButton> m_deferredActionButtons;
+    bool m_deferActionButtonFinalization = false;
+    uint32 m_actionButtonsBatchDepth = 0;
+    bool m_actionButtonsBatchSentClear = false;
+    void SendActionButtonsNow(uint32 state) const;
+    [[nodiscard]] uint32 ResolveTemporaryReplacementOrigin(uint32 action) const;
 
     float m_auraBaseFlatMod[BASEMOD_END];
     float m_auraBasePctMod[BASEMOD_END];
