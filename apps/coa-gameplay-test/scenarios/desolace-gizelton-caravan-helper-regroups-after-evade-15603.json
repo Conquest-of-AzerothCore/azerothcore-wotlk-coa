@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "name": "Desolace: a Gizelton Caravan helper rejoins Cork after it leaves combat (#15603)",
+  "contract": [
+    "#15603: after escorting the Gizelton Caravan (5943) through the Mannoroc Coven ambushes, the caravan stopped at Kormek's Hut and the quest could not be completed. Cork Gizelton (11625, npc_cork_gizelton) walks script path 11625 with Rigger Gizelton (11626) and two Gizelton Caravan Kodos (11564) following him. The ambushes at waypoints 221, 228 and 233 make the helpers fight. A helper that evades on its own walks to its home position, the last waypoint Cork reached, and stays there, because only Cork's own evade restored the follow movement. At waypoint 235 CheckCaravan requires every helper within 25 yd of Cork; otherwise the quest fails instead of completing.",
+    "Cork now regroups his helpers 2 s after one of them evades, once none of them is still in combat (azerothcore/azerothcore-wotlk#28651).",
+    "The case spawns Cork at his Desolace spawn, so he summons his helpers and starts his path. A kodo is given the hostile faction 14 for the fight, damaged by p and left without a target with .combatstop, so it evades while Cork walks on. CONTROL: Rigger, who did not fight, stays with Cork. DISCRIMINATING: 20 s later the kodo is within 25 yd of Cork; before the fix it stayed at its home position while Cork walked away."
+  ],
+  "timeout_ms": 120000,
+  "location": { "map": 1, "x": -1290.56, "y": 1230.96, "z": 109.39, "o": 0.0 },
+  "players": [ { "id": "p", "race": 1, "class": 1, "level": 40, "security": 3 } ],
+  "creatures": [
+    { "id": "cork", "owner": "p", "entry": 11625, "faction": 35, "level": 38, "distance": 3 }
+  ],
+  "steps": [
+    { "action": "assert", "label": "SETUP: Cork starts his caravan path", "actor": "cork", "metric": "moving", "equals": 1, "within_ms": 5000 },
+    { "action": "wait", "ms": 1000 },
+    { "action": "bind_nearby", "label": "SETUP: the kodo that will fight", "actor": "p", "as": "kodo", "entry": 11564, "radius": 40 },
+    { "action": "bind_nearby", "label": "SETUP: Rigger, who does not fight", "actor": "p", "as": "rigger", "entry": 11626, "radius": 40 },
+    { "action": "assert", "label": "CONTROL: the kodo follows Cork", "actor": "kodo", "metric": "distance", "target": "cork", "max": 25 },
+    { "action": "select", "actor": "p", "target": "kodo" },
+    { "action": "command", "label": "The kodo turns hostile for the fight, as an ambush makes the caravan fight", "actor": "p", "command": ".npc set faction temp 14" },
+    { "action": "command", "label": "p hits the kodo", "actor": "p", "command": ".damage 1" },
+    { "action": "assert", "label": "CONTROL: the kodo is in combat", "actor": "kodo", "metric": "combat", "equals": 1, "within_ms": 3000 },
+    { "action": "command", "label": "p drops out of the fight, so the kodo has no target left and evades", "actor": "p", "command": ".combatstop" },
+    { "action": "assert", "label": "CONTROL: the kodo leaves combat", "actor": "kodo", "metric": "combat", "equals": 0, "within_ms": 5000 },
+    { "action": "wait", "label": "Cork walks on along his path", "ms": 20000 },
+    { "action": "assert", "label": "CONTROL: Cork is still walking his path", "actor": "cork", "metric": "moving", "equals": 1, "within_ms": 5000 },
+    { "action": "assert", "label": "CONTROL: Rigger stays with Cork", "actor": "rigger", "metric": "distance", "target": "cork", "max": 25 },
+    { "action": "assert", "label": "DISCRIMINATING: the kodo rejoined Cork after its evade", "actor": "kodo", "metric": "distance", "target": "cork", "max": 25 }
+  ]
+}
