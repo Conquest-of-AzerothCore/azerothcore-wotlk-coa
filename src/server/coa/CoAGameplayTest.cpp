@@ -5049,13 +5049,33 @@ private:
         {
             Require(metric == "aura" || metric == "aura_stacks" || metric == "aura_charges"
                 || metric == "aura_duration_ms" || metric == "aura_amount" || metric == "aura_positive"
-                || metric == "aura_visible"
+                || metric == "aura_visible" || metric == "aura_sent_icons" || metric == "aura_sent_count"
                 || metric == "aura_amplitude_ms" || metric == "aura_crit_chance" || metric == "aura_script_value",
                 "Unknown aura metric");
             Require(sSpellMgr->GetSpellInfo(spell) != nullptr, "Unknown aura spell");
             ObjectGuid caster;
             if (auto id = step.get_optional<std::string>("caster"))
                 caster = GetUnit(*id)->GetGUID();
+            if (metric == "aura_sent_icons" || metric == "aura_sent_count")
+            {
+                uint32 icons = 0;
+                uint32 sentCount = 0;
+                for (auto const& [slot, application] : *unit->GetVisibleAuras())
+                {
+                    (void)slot;
+                    if (application->GetBase()->GetId() != spell)
+                        continue;
+                    ByteBuffer data;
+                    application->BuildUpdatePacket(data, false);
+                    data.read_skip<uint8>();
+                    if (!data.read<uint32>())
+                        continue;
+                    data.read_skip<uint16>();
+                    ++icons;
+                    sentCount = data.read<uint8>();
+                }
+                return metric == "aura_sent_icons" ? icons : sentCount;
+            }
             Aura* aura = unit->GetAura(spell, caster);
             if (metric == "aura")
                 return aura != nullptr;

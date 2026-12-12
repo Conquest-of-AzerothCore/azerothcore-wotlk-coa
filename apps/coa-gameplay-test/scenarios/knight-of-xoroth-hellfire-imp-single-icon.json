@@ -1,0 +1,240 @@
+{
+  "schema": 1,
+  "name": "Knight of Xoroth Hellfire Imp auras show as one buff icon that counts the imps",
+  "contract": "Every Hellfire Imp (creature 50301) puts its own Hellfire Imp aura (805916, three SPELL_EFFECT_APPLY_AREA_AURA_OWNER effects, cost modifier flat -150 on Call: Hellfire Abyssal 805074) on the knight, and those auras stay separate applications so every per-imp effect keeps adding up. Requested display: the buff bar shows one Hellfire Imp icon with the number of imps as its stack count instead of one icon per imp (which is what Ascension shows, see #12329). Expected: the aura update entries the server builds for the knight's 805916 applications contain exactly one icon whatever the number of imps, and its count equals the number of imps (1, then 2, then 1 again once the first imp's 12 sec run out about 5 sec before the second's); the knight's applied auras still grow by exactly 1 with the second imp, and Call: Hellfire Abyssal costs 850 with one imp, 700 with two, 850 with one left and 1000 with none. With no imp no icon is sent. Deterministic: no proc or roll is involved.",
+  "timeout_ms": 60000,
+  "players": [
+    {
+      "id": "knight",
+      "race": 1,
+      "class": 17,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let spawn AI and level scaling settle",
+      "ms": 5000
+    },
+    {
+      "action": "learn",
+      "actor": "knight",
+      "spell": 804883
+    },
+    {
+      "action": "set_power",
+      "actor": "knight",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: no imps are out yet",
+      "actor": "knight",
+      "metric": "owned_creature_count",
+      "entry": 50301,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: no Hellfire Imp aura without imps",
+      "actor": "knight",
+      "metric": "aura",
+      "spell": 805916,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Call: Hellfire Abyssal costs its full 100 Rage without imps",
+      "actor": "knight",
+      "metric": "spell_power_cost",
+      "spell": 805074,
+      "equals": 1000
+    },
+    {
+      "action": "cast",
+      "label": "Call: Hellfire Imp (first imp)",
+      "actor": "knight",
+      "spell": 804883
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the knight has one imp",
+      "actor": "knight",
+      "metric": "owned_creature_count",
+      "entry": 50301,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: the imp puts Hellfire Imp on the knight",
+      "actor": "knight",
+      "metric": "aura",
+      "spell": 805916,
+      "equals": 1,
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: one imp sends one Hellfire Imp icon",
+      "actor": "knight",
+      "metric": "aura_sent_icons",
+      "spell": 805916,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: one imp sends a count of 1, which the client draws without a number",
+      "actor": "knight",
+      "metric": "aura_sent_count",
+      "spell": 805916,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: one imp lowers Call: Hellfire Abyssal by 15 Rage",
+      "actor": "knight",
+      "metric": "spell_power_cost",
+      "spell": 805074,
+      "equals": 850,
+      "within_ms": 1500
+    },
+    {
+      "action": "snapshot",
+      "actor": "knight",
+      "metric": "applied_aura_count",
+      "save_as": "one_imp_auras"
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "knight",
+      "spell": 804883
+    },
+    {
+      "action": "wait",
+      "label": "Space the two imps 5 sec apart",
+      "ms": 5000
+    },
+    {
+      "action": "set_power",
+      "actor": "knight",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "label": "Call: Hellfire Imp (second imp)",
+      "actor": "knight",
+      "spell": 804883
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the knight has two imps",
+      "actor": "knight",
+      "metric": "owned_creature_count",
+      "entry": 50301,
+      "equals": 2,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: the second imp adds its own Hellfire Imp aura",
+      "actor": "knight",
+      "metric": "applied_aura_count",
+      "relative_to": "one_imp_auras",
+      "min": 0.99,
+      "max": 1.01,
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: two imps still send one Hellfire Imp icon",
+      "actor": "knight",
+      "metric": "aura_sent_icons",
+      "spell": 805916,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: the icon counts both imps",
+      "actor": "knight",
+      "metric": "aura_sent_count",
+      "spell": 805916,
+      "equals": 2
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: two imps lower Call: Hellfire Abyssal by 30 Rage",
+      "actor": "knight",
+      "metric": "spell_power_cost",
+      "spell": 805074,
+      "equals": 700,
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the first imp expires before the second",
+      "actor": "knight",
+      "metric": "owned_creature_count",
+      "entry": 50301,
+      "equals": 1,
+      "within_ms": 15000
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: the remaining imp's aura takes over the icon",
+      "actor": "knight",
+      "metric": "aura_sent_icons",
+      "spell": 805916,
+      "equals": 1,
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: the icon counts the one imp left",
+      "actor": "knight",
+      "metric": "aura_sent_count",
+      "spell": 805916,
+      "equals": 1,
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: one imp left lowers the cost by 15 Rage",
+      "actor": "knight",
+      "metric": "spell_power_cost",
+      "spell": 805074,
+      "equals": 850,
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the last imp expires",
+      "actor": "knight",
+      "metric": "owned_creature_count",
+      "entry": 50301,
+      "equals": 0,
+      "within_ms": 15000
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: no Hellfire Imp icon is sent without imps",
+      "actor": "knight",
+      "metric": "aura_sent_icons",
+      "spell": 805916,
+      "equals": 0,
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: without imps Call: Hellfire Abyssal costs 100 Rage again",
+      "actor": "knight",
+      "metric": "spell_power_cost",
+      "spell": 805074,
+      "equals": 1000,
+      "within_ms": 1500
+    }
+  ]
+}
