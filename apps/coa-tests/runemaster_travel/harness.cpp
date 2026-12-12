@@ -453,7 +453,7 @@ int main()
     ApplyAscensionRunemasterTravelContracts(&info);
     assert(info.Effects[0].TargetA.target == TARGET_DEST_DEST);
     assert(info.Effects[0].TargetB.target == TARGET_UNIT_DEST_AREA_ENEMY && info.maskInitialized);
-    assert(!(info.AttributesEx & SPELL_ATTR1_ALLOW_WHILE_STEALTHED));
+    assert(info.AttributesEx & SPELL_ATTR1_ALLOW_WHILE_STEALTHED);
     info.Id = 500272;
     info.Effects[0].Effect = SPELL_EFFECT_HEAL;
     info.Effects[1].Effect = SPELL_EFFECT_TRIGGER_SPELL;
@@ -466,7 +466,7 @@ int main()
     info.Effects[2].Effect = SPELL_EFFECT_DUMMY;
     ApplyAscensionRunemasterTravelContracts(&info);
     assert(info.Effects[0].Effect == SPELL_EFFECT_DUMMY && !info.Effects[1].Effect && !info.Effects[2].Effect);
-    assert(!(info.AttributesEx & SPELL_ATTR1_ALLOW_WHILE_STEALTHED));
+    assert(info.AttributesEx & SPELL_ATTR1_ALLOW_WHILE_STEALTHED);
     info.Id = 500287;
     info.AttributesEx = SPELL_ATTR1_ALLOW_WHILE_STEALTHED;
     ApplyAscensionRunemasterTravelContracts(&info);

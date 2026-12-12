@@ -1,9 +1,11 @@
 /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
 #include "AscensionRunemasterTalents.h"
 #include "Creature.h"
+#include "Duration.h"
 #include "EventMap.h"
 #include "Map.h"
 #include "MotionMaster.h"
+#include "ObjectAccessor.h"
 #include "Player.h"
 #include "ScriptMgr.h"
 #include "ScriptedCreature.h"
@@ -12,6 +14,7 @@
 #include "SpellMgr.h"
 #include "SpellScript.h"
 #include "TemporarySummon.h"
+#include "WorldPacket.h"
 #include <map>
 #include <mutex>
 
@@ -248,9 +251,26 @@ class spell_ascension_runemaster_travel : public SpellScript
     void ApplyShroudwalker()
     {
         Player* player = GetCaster()->ToPlayer();
-        if (GetSpellInfo()->Id == SPELL_WARPDAGGER && player && player->HasAura(SPELL_SHROUDWALKER) &&
-            player->HasAura(SPELL_RUNESHROUD, player->GetGUID()))
-            player->RemoveSpellCooldown(SPELL_WARPDAGGER, true);
+        if (GetSpellInfo()->Id != SPELL_WARPDAGGER || !player || !player->HasAura(SPELL_SHROUDWALKER) ||
+            !player->HasAura(SPELL_RUNESHROUD, player->GetGUID()))
+            return;
+        player->RemoveSpellCooldown(SPELL_WARPDAGGER, true);
+        ObjectGuid const owner = player->GetGUID();
+        player->m_Events.AddEventAtOffset([owner]()
+        {
+            Player* target = ObjectAccessor::FindPlayer(owner);
+            if (!target || !target->HasActiveSpell(SPELL_WARP) || target->HasSpellCooldown(SPELL_WARP))
+                return;
+            SpellInfo const* info = sSpellMgr->GetSpellInfo(SPELL_WARP);
+            if (!info)
+                return;
+            if (uint32 remaining = target->GetGlobalCooldownMgr().GetGlobalCooldown(info))
+            {
+                WorldPacket data;
+                target->BuildCooldownPacket(data, SPELL_COOLDOWN_FLAG_NONE, SPELL_WARP, remaining);
+                target->SendDirectMessage(&data);
+            }
+        }, 0ms);
     }
 
     void Register() override
@@ -364,6 +384,25 @@ public:
                 ClearTravel(player, spell);
     }
 };
+
+class runemaster_warp_damage_stealth : public AllSpellScript
+{
+public:
+    runemaster_warp_damage_stealth() : AllSpellScript("runemaster_warp_damage_stealth",
+        {ALLSPELLHOOK_ON_HIT_RESULT}) { }
+
+    void OnSpellHitResult(Spell* spell, Unit* target, uint8 miss, uint32 damage, uint32, bool) override
+    {
+        if (!spell || spell->GetSpellInfo()->Id != SPELL_WARP_DAMAGE || !damage || miss != SPELL_MISS_NONE)
+            return;
+        Player* player = spell->GetCaster() ? spell->GetCaster()->ToPlayer() : nullptr;
+        if (!player || player->getClass() != CLASS_SPIRIT_MAGE || !target || target == player ||
+            player->IsFriendlyTo(target))
+            return;
+        player->RemoveAurasWithInterruptFlags(AURA_INTERRUPT_FLAG_CAST, 0, false, spell->GetSpellInfo());
+        player->RemoveAurasWithInterruptFlags(AURA_INTERRUPT_FLAG_SPELL_ATTACK, 0, false, spell->GetSpellInfo());
+    }
+};
 }
 
 void ApplyAscensionRunemasterTravelContracts(SpellInfo* info)
@@ -377,14 +416,12 @@ void ApplyAscensionRunemasterTravelContracts(SpellInfo* info)
         info->Effects[EFFECT_0].Effect = SPELL_EFFECT_DUMMY;
         info->Effects[EFFECT_1].Effect = 0;
         info->Effects[EFFECT_2].Effect = 0;
-        info->AttributesEx &= ~SPELL_ATTR1_ALLOW_WHILE_STEALTHED;
     }
     if (info->Id == SPELL_WARP_DAMAGE)
     {
         info->Effects[EFFECT_0].TargetA = SpellImplicitTargetInfo(TARGET_DEST_DEST);
         info->Effects[EFFECT_0].TargetB = SpellImplicitTargetInfo(TARGET_UNIT_DEST_AREA_ENEMY);
         info->_InitializeExplicitTargetMask();
-        info->AttributesEx &= ~SPELL_ATTR1_ALLOW_WHILE_STEALTHED;
     }
 }
 
@@ -395,4 +432,5 @@ void AddSC_AscensionRunemasterTravel()
     RegisterSpellScript(spell_ascension_runemaster_return);
     new runemaster_travel_auras();
     new runemaster_travel_lifecycle();
+    new runemaster_warp_damage_stealth();
 }
