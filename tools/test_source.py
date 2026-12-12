@@ -231,11 +231,17 @@ class SourceSelectionTests(unittest.TestCase):
 
     def test_proc_audit_changes_select_proc_audit_suite(self):
         for path in ['tools/coa_proc_audit.py', 'tools/test_coa_proc_audit.py',
+                     'apps/coa-dbc/client_dbc.py', 'apps/coa-gameplay-test/conformance/streamed.py',
                      'src/server/coa/AscensionAreaPoolCap.h',
+                     'src/server/coa/AscensionFoo.h',
                      'src/server/coa/AscensionWorldforgedItemProcs.cpp',
                      'src/server/coa/AscensionStarcallerEvents.cpp',
                      'src/server/coa/AscensionPvpPower.cpp',
                      'src/server/coa/AscensionTemplarContracts.cpp',
+                     'data/sql/base/db_world/spell_proc.sql',
+                     'data/sql/base/db_world/spell_script_names.sql',
+                     'data/sql/base/db_world/spell_ranks.sql',
+                     'data/sql/updates/db_world/2026_01_01_00_world.sql',
                      'data/sql/updates/pending_db_world/rev_20261201_00_later.sql']:
             with self.subTest(path=path):
                 self.assertIn('proc-audit', check_source.select([path])['checks'])

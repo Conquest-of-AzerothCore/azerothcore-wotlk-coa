@@ -180,6 +180,7 @@ LIVE_VERIFIED_ALLOWLIST = {
     84506: 'Non-CoA RE Unbounded Deathbringer',
     413312: 'Stock Shard of the Scale normal proc',
     413313: 'Stock Shard of the Scale heroic proc',
+    806559: 'Primalist Rexxar\'s Might passive triggers 806561 RexxarReady guarded by aura_ascension_rexxar_ready with Charges = 1',
 }
 
 KNOWN_HIGH_FOLLOWUPS = {
@@ -240,8 +241,8 @@ def read_coa_sources(root: Path) -> dict[str, str]:
     if not coa_dir.is_dir():
         return {}
     return {
-        path.name: path.read_text(encoding='utf-8', errors='replace')
-        for path in sorted(coa_dir.glob('*'))
+        path.relative_to(coa_dir).as_posix(): path.read_text(encoding='utf-8', errors='replace')
+        for path in sorted(coa_dir.rglob('*'))
         if path.is_file() and path.suffix in ('.cpp', '.h')
     }
 
@@ -258,7 +259,7 @@ def extract_spell_constants(text: str) -> dict[str, int]:
 def sql_files_for_tables(root: Path) -> list[Path]:
     files: list[Path] = []
     base_dir = root / 'data' / 'sql' / 'base' / 'db_world'
-    for name in ('spell_proc.sql', 'spell_script_names.sql'):
+    for name in ('spell_proc.sql', 'spell_script_names.sql', 'spell_ranks.sql'):
         candidate = base_dir / name
         if candidate.is_file():
             files.append(candidate)
@@ -274,6 +275,8 @@ def parse_sql_int(value: str | None) -> int:
     if value is None:
         return 0
     raw = str(value).strip().strip("'")
+    if not raw or raw.upper() in ('NULL', 'DEFAULT'):
+        return 0
     if raw.lower().startswith('0x'):
         return int(raw, 16)
     if '.' in raw:
@@ -283,8 +286,81 @@ def parse_sql_int(value: str | None) -> int:
 
 def parse_sql_number(col: str, value: str | None) -> int | float:
     if col in ('ProcsPerMinute', 'Chance'):
-        return 0.0 if value is None else float(str(value).strip().strip("'"))
+        if value is None:
+            return 0.0
+        raw = str(value).strip().strip("'")
+        if not raw or raw.upper() in ('NULL', 'DEFAULT'):
+            return 0.0
+        return float(raw)
     return parse_sql_int(value)
+
+
+def _strip_outer_parens(expr: str) -> str:
+    expr = expr.strip()
+    while expr.startswith('(') and expr.endswith(')'):
+        depth, quote, ok, escaped = 0, None, True, False
+        for idx, ch in enumerate(expr):
+            if quote:
+                if escaped:
+                    escaped = False
+                    continue
+                if ch == '\\':
+                    escaped = True
+                    continue
+                if ch == quote:
+                    quote = None
+                continue
+            if ch in ("'", '"', '`'):
+                quote = ch
+            elif ch == '(':
+                depth += 1
+            elif ch == ')':
+                depth -= 1
+                if depth == 0 and idx < len(expr) - 1:
+                    ok = False
+                    break
+        if not ok or depth != 0:
+            break
+        expr = expr[1:-1].strip()
+    return expr
+
+
+def _split_sql_logical(expr: str, keyword: str) -> list[str]:
+    expr = _strip_outer_parens(expr)
+    parts: list[str] = []
+    depth, quote, start, i = 0, None, 0, 0
+    kw = keyword.upper()
+    kw_len = len(kw)
+    while i < len(expr):
+        ch = expr[i]
+        if quote:
+            if ch == '\\':
+                i += 2
+                continue
+            if ch == quote:
+                quote = None
+            i += 1
+            continue
+        if ch in ("'", '"', '`'):
+            quote = ch
+        elif ch == '(':
+            depth += 1
+        elif ch == ')' and depth > 0:
+            depth -= 1
+        elif depth == 0 and expr[i:i + kw_len].upper() == kw:
+            before_ok = i == 0 or expr[i - 1].isspace() or expr[i - 1] in '()'
+            after_pos = i + kw_len
+            after_ok = after_pos >= len(expr) or expr[after_pos].isspace() or expr[after_pos] in '()'
+            if before_ok and after_ok:
+                parts.append(expr[start:i].strip())
+                start = after_pos
+                i = after_pos
+                continue
+        i += 1
+    tail = expr[start:].strip()
+    if tail:
+        parts.append(tail)
+    return parts or [expr]
 
 
 def update_targets(where_part: str) -> list[int]:
@@ -295,6 +371,45 @@ def update_targets(where_part: str) -> list[int]:
     if m_eq:
         return [int(m_eq.group(1))]
     return []
+
+
+def _eval_proc_atom(rec: dict, atom: str) -> bool:
+    atom = _strip_outer_parens(atom)
+    m_in = re.match(r'(?is)^(?:`?\w+`?\.)?`?(\w+)`?\s+(NOT\s+)?IN\s*\(([^)]+)\)$', atom)
+    if m_in:
+        col, negate, raw_list = m_in.group(1), bool(m_in.group(2)), m_in.group(3)
+        if col not in rec:
+            return False
+        try:
+            vals = {parse_sql_number(col, tok.strip()) for tok in raw_list.split(',') if tok.strip()}
+        except ValueError:
+            return False
+        hit = rec[col] in vals
+        return (not hit) if negate else hit
+    m_cmp = re.match(r'(?is)^(?:`?\w+`?\.)?`?(\w+)`?\s*(=|!=|<>)\s*(.+)$', atom)
+    if m_cmp:
+        col, op, val_raw = m_cmp.group(1), m_cmp.group(2), m_cmp.group(3).strip()
+        if col not in rec:
+            return False
+        try:
+            val = parse_sql_number(col, val_raw)
+        except ValueError:
+            return False
+        return rec[col] == val if op == '=' else rec[col] != val
+    if re.match(r'^@\w+$', atom):
+        return True
+    return False
+
+
+def matches_proc_where(rec: dict, where_part: str) -> bool:
+    expr = _strip_outer_parens(where_part)
+    or_parts = _split_sql_logical(expr, 'OR')
+    if len(or_parts) > 1:
+        return any(matches_proc_where(rec, part) for part in or_parts)
+    and_parts = _split_sql_logical(expr, 'AND')
+    if len(and_parts) > 1:
+        return all(matches_proc_where(rec, part) for part in and_parts)
+    return _eval_proc_atom(rec, expr)
 
 
 def apply_sql_update(rec: dict, set_part: str) -> None:
@@ -320,47 +435,50 @@ def apply_sql_update(rec: dict, set_part: str) -> None:
                 pass
 
 
-def _delete_spell_script_names(script_rows: dict[int, set[str]], where: str, env: dict[str, str]) -> None:
-    if not where:
-        script_rows.clear()
-        return
-    spell_ids: list[int] = []
-    m_in = re.search(r'(?is)`?spell_id`?\s+IN\s*\(([^)]+)\)', where)
-    if m_in:
-        spell_ids = [int(x) for x in re.findall(r'-?\d+', m_in.group(1))]
-    else:
-        m_eq = re.search(r'(?is)`?spell_id`?\s*=\s*(-?\d+)', where)
+def _delete_spell_script_disjunct(script_rows: dict[int, set[str]], disjunct: str, env: dict[str, str]) -> None:
+    conjuncts = _split_sql_logical(disjunct, 'AND')
+    spell_ids: list[int] | None = None
+    script_names: set[str] | None = None
+    for clause in conjuncts:
+        clause = _strip_outer_parens(clause)
+        if len(_split_sql_logical(clause, 'OR')) > 1:
+            continue
+        m_in = re.match(r'(?is)^`?spell_id`?\s+IN\s*\(([^)]+)\)$', clause)
+        if m_in:
+            spell_ids = [int(x) for x in re.findall(r'-?\d+', m_in.group(1))]
+            continue
+        m_eq = re.match(r'(?is)^`?spell_id`?\s*=\s*(-?\d+)$', clause)
         if m_eq:
             spell_ids = [int(m_eq.group(1))]
-
-    script_names: set[str] = set()
-    m_sin = re.search(r'(?is)`?ScriptName`?\s+IN\s*\(([^)]+)\)', where)
-    if m_sin:
-        for tok in m_sin.group(1).split(','):
-            name = tok.strip().strip("'")
-            if name.startswith('@'):
-                name = env.get(name.lower(), name)
-            if name:
-                script_names.add(name)
-    else:
-        m_seq = re.search(r"(?is)`?ScriptName`?\s*=\s*\(?\s*('[^']+'|@\w+)\s*\)?", where)
+            continue
+        m_sin = re.match(r'(?is)^`?ScriptName`?\s+IN\s*\(([^)]+)\)$', clause)
+        if m_sin:
+            script_names = set()
+            for tok in m_sin.group(1).split(','):
+                name = tok.strip().strip("'")
+                if name.startswith('@'):
+                    name = env.get(name.lower(), name)
+                if name:
+                    script_names.add(name)
+            continue
+        m_seq = re.match(r"(?is)^`?ScriptName`?\s*=\s*\(?\s*('[^']+'|@\w+)\s*\)?$", clause)
         if m_seq:
             name = m_seq.group(1).strip("'")
             if name.startswith('@'):
                 name = env.get(name.lower(), name)
             if name:
-                script_names.add(name)
+                script_names = {name}
 
-    if spell_ids and script_names:
+    if spell_ids is not None and script_names is not None:
         for sid in spell_ids:
             if sid in script_rows:
                 script_rows[sid].difference_update(script_names)
                 if not script_rows[sid]:
                     script_rows.pop(sid, None)
-    elif spell_ids:
+    elif spell_ids is not None and len(conjuncts) == 1:
         for sid in spell_ids:
             script_rows.pop(sid, None)
-    elif script_names:
+    elif script_names is not None and len(conjuncts) == 1:
         empty = []
         for sid, names in script_rows.items():
             names.difference_update(script_names)
@@ -370,15 +488,65 @@ def _delete_spell_script_names(script_rows: dict[int, set[str]], where: str, env
             script_rows.pop(sid, None)
 
 
-def replay_proc_and_scripts(root: Path) -> tuple[dict[int, dict], dict[int, set[str]]]:
+def _delete_spell_script_names(script_rows: dict[int, set[str]], where: str, env: dict[str, str]) -> None:
+    if not where:
+        script_rows.clear()
+        return
+    for disjunct in _split_sql_logical(where, 'OR'):
+        _delete_spell_script_disjunct(script_rows, disjunct, env)
+
+
+def _delete_spell_ranks(first_rank_of: dict[int, int], where: str) -> None:
+    if not where:
+        first_rank_of.clear()
+        return
+    for disjunct in _split_sql_logical(where, 'OR'):
+        d = _strip_outer_parens(disjunct)
+        for sub in _split_sql_logical(d, 'AND'):
+            s = _strip_outer_parens(sub)
+            or_nested = _split_sql_logical(s, 'OR')
+            if len(or_nested) > 1:
+                _delete_spell_ranks(first_rank_of, s)
+                continue
+            m_fin = re.match(r'(?is)^(?:`?\w+`?\.)?`?first_spell_id`?\s+IN\s*\(([^)]+)\)$', s)
+            if m_fin:
+                targets = {int(x) for x in re.findall(r'\d+', m_fin.group(1))}
+                for spell_id in [k for k, v in first_rank_of.items() if v in targets]:
+                    first_rank_of.pop(spell_id, None)
+                continue
+            m_feq = re.match(r'(?is)^(?:`?\w+`?\.)?`?first_spell_id`?\s*=\s*(\d+)$', s)
+            if m_feq:
+                target = int(m_feq.group(1))
+                for spell_id in [k for k, v in first_rank_of.items() if v == target]:
+                    first_rank_of.pop(spell_id, None)
+                continue
+            m_sin = re.match(r'(?is)^(?:`?\w+`?\.)?`?spell_id`?\s+IN\s*\(([^)]+)\)$', s)
+            if m_sin:
+                for spell_id in re.findall(r'\d+', m_sin.group(1)):
+                    first_rank_of.pop(int(spell_id), None)
+                continue
+            m_seq = re.match(r'(?is)^(?:`?\w+`?\.)?`?spell_id`?\s*=\s*(\d+)$', s)
+            if m_seq:
+                first_rank_of.pop(int(m_seq.group(1)), None)
+                continue
+            m_sbet = re.match(r'(?is)^(?:`?\w+`?\.)?`?spell_id`?\s+BETWEEN\s+(\d+)\s+AND\s+(\d+)$', s)
+            if m_sbet:
+                lo, hi = int(m_sbet.group(1)), int(m_sbet.group(2))
+                for spell_id in [k for k in first_rank_of if lo <= k <= hi]:
+                    first_rank_of.pop(spell_id, None)
+
+
+def replay_all_tables(root: Path) -> tuple[dict[int, dict], dict[int, set[str]], dict[int, int]]:
     proc_rows: dict[int, dict] = {}
     script_rows: dict[int, set[str]] = {}
+    first_rank_of: dict[int, int] = {}
     for sql_file in sql_files_for_tables(root):
         text = sql_file.read_text(encoding='utf-8', errors='replace')
         lower = text.lower()
         has_proc = 'spell_proc' in lower
         has_script = 'spell_script_names' in lower
-        if not has_proc and not has_script:
+        has_ranks = 'spell_ranks' in lower
+        if not has_proc and not has_script and not has_ranks:
             continue
         rel = sql_file.relative_to(root).as_posix() if sql_file.is_relative_to(root) else str(sql_file)
         env: dict[str, str] = {}
@@ -389,6 +557,35 @@ def replay_proc_and_scripts(root: Path) -> tuple[dict[int, dict], dict[int, set[
                 if m_var:
                     env[m_var.group(1).lower()] = m_var.group(2).strip().strip("'")
                 continue
+            if has_ranks and 'spell_ranks' in sl:
+                m_rdel = re.match(r'(?is)^DELETE\s+(?:`?\w+`?\s+)?FROM\s+`?spell_ranks`?(?:\s+`?\w+`?)?(?:\s+WHERE\s+(.*))?$', stmt)
+                if m_rdel:
+                    _delete_spell_ranks(first_rank_of, m_rdel.group(1) or '')
+                    continue
+                m_rins = re.match(
+                    r'(?is)^(?:INSERT|REPLACE)\s+(?:IGNORE\s+)?INTO\s+`?spell_ranks`?\s*(?:\(([^)]*)\))?\s*VALUES\s*(.*)$',
+                    stmt,
+                )
+                if m_rins:
+                    cols = (
+                        tuple(c.strip(' `\r\n\t') for c in m_rins.group(1).split(','))
+                        if m_rins.group(1)
+                        else ('first_spell_id', 'spell_id', 'rank')
+                    )
+                    ignore = 'ignore' in stmt[:20].lower()
+                    for row in streamed.rows(m_rins.group(2)):
+                        if len(row) != len(cols):
+                            continue
+                        fields = dict(zip(cols, row))
+                        try:
+                            first_id = int(fields['first_spell_id'])
+                            sid = int(fields['spell_id'])
+                        except (KeyError, ValueError, TypeError):
+                            continue
+                        if ignore and sid in first_rank_of:
+                            continue
+                        first_rank_of[sid] = first_id
+                    continue
             if has_script and 'spell_script_names' in sl:
                 m_del = re.match(r'(?is)^DELETE\s+FROM\s+`?spell_script_names`?(?:\s+WHERE\s+(.*))?$', stmt)
                 if m_del:
@@ -418,8 +615,10 @@ def replay_proc_and_scripts(root: Path) -> tuple[dict[int, dict], dict[int, set[
                     if not where:
                         proc_rows.clear()
                     else:
-                        for n in update_targets(where):
-                            proc_rows.pop(n, None)
+                        cands = update_targets(where) or list(proc_rows)
+                        for n in cands:
+                            if n in proc_rows and matches_proc_where(proc_rows[n], where):
+                                proc_rows.pop(n, None)
                     continue
                 m_ins = re.match(
                     r'(?is)^(?:INSERT|REPLACE)\s+(?:IGNORE\s+)?INTO\s+`?spell_proc`?\s*(?:\(([^)]*)\))?\s*VALUES\s*(.*)$',
@@ -453,20 +652,132 @@ def replay_proc_and_scripts(root: Path) -> tuple[dict[int, dict], dict[int, set[
                 if m_upd:
                     set_part, where_part = m_upd.group(1), m_upd.group(2)
                     for sid in update_targets(where_part):
-                        if sid in proc_rows:
+                        if sid in proc_rows and matches_proc_where(proc_rows[sid], where_part):
                             apply_sql_update(proc_rows[sid], set_part)
+    return proc_rows, script_rows, first_rank_of
+
+
+def replay_proc_and_scripts(root: Path) -> tuple[dict[int, dict], dict[int, set[str]]]:
+    proc_rows, script_rows, _ = replay_all_tables(root)
     return proc_rows, script_rows
 
 
+def resolve_proc_row(proc_rows: dict[int, dict], first_rank_of: dict[int, int], sid: int) -> dict | None:
+    sp = proc_rows.get(sid)
+    if sp is not None:
+        return sp
+    sp = proc_rows.get(-sid)
+    if sp is not None:
+        return sp
+    first_id = first_rank_of.get(sid)
+    if first_id:
+        return proc_rows.get(-first_id)
+    return None
+
+
+def resolve_scripts(script_rows: dict[int, set[str]], first_rank_of: dict[int, int], sid: int) -> set[str]:
+    scripts = set(script_rows.get(sid, ())) | set(script_rows.get(-sid, ()))
+    first_id = first_rank_of.get(sid)
+    if first_id:
+        scripts.update(script_rows.get(first_id, ()))
+        scripts.update(script_rows.get(-first_id, ()))
+    return scripts
+
+
+def _extract_case_span(text: str, start: int, after_colon: int) -> str:
+    pos = after_colon
+    while True:
+        m_next_case = re.match(r'\s*case\s+[A-Za-z0-9_]+\s*:', text[pos:])
+        if not m_next_case:
+            break
+        pos += m_next_case.end()
+    depth = 0
+    end = len(text)
+    idx = pos
+    while idx < len(text):
+        ch = text[idx]
+        if ch == '{':
+            depth += 1
+        elif ch == '}':
+            if depth == 0:
+                end = idx
+                break
+            depth -= 1
+        elif depth == 0:
+            rest = text[idx:]
+            if re.match(r'(?:break|return)\b', rest) and (idx == pos or not text[idx - 1].isalnum()):
+                semi = text.find(';', idx)
+                end = semi + 1 if semi != -1 else idx
+                break
+            if re.match(r'(?:case\s+[A-Za-z0-9_]+\s*:|default\s*:)', rest) and (idx == pos or not text[idx - 1].isalnum()):
+                end = idx
+                break
+        idx += 1
+    return text[start:end]
+
+
+def extract_all_case_blocks(text: str, spell_label: str) -> list[str]:
+    return [
+        _extract_case_span(text, m_case.start(), m_case.end())
+        for m_case in re.finditer(rf'\bcase\s+{re.escape(spell_label)}\s*:', text)
+    ]
+
+
 def extract_contract_block(text: str, spell_label: str) -> str:
-    patterns = (
-        rf'case\s+{re.escape(spell_label)}\s*:',
-        rf'==\s*{re.escape(spell_label)}\b',
-    )
-    for pat in patterns:
-        match = re.search(pat, text)
-        if match:
-            return text[match.start():min(len(text), match.start() + 600)]
+    m_case = re.search(rf'\bcase\s+{re.escape(spell_label)}\s*:', text)
+    if m_case:
+        return _extract_case_span(text, m_case.start(), m_case.end())
+
+    for m_eq in re.finditer(rf'==\s*{re.escape(spell_label)}\b', text):
+        open_paren = -1
+        paren = 0
+        stmt_start = 0
+        for cur in range(m_eq.start() - 1, -1, -1):
+            ch = text[cur]
+            if ch == ')':
+                paren += 1
+            elif ch == '(':
+                if paren > 0:
+                    paren -= 1
+                else:
+                    m_if = re.search(r'\bif\s*$', text[max(0, cur - 16):cur])
+                    if m_if:
+                        open_paren = cur
+                        stmt_start = cur - len(m_if.group(0))
+                    else:
+                        stmt_start = cur + 1
+                    break
+            elif paren == 0 and ch in ';{}':
+                stmt_start = cur + 1
+                break
+        if open_paren >= 0:
+            depth, end_paren = 0, len(text)
+            for cur in range(open_paren, len(text)):
+                if text[cur] == '(':
+                    depth += 1
+                elif text[cur] == ')':
+                    depth -= 1
+                    if depth == 0:
+                        end_paren = cur
+                        break
+            body_start = end_paren + 1
+            while body_start < len(text) and text[body_start].isspace():
+                body_start += 1
+            if body_start < len(text) and text[body_start] == '{':
+                depth, end_brace = 0, len(text)
+                for cur in range(body_start, len(text)):
+                    if text[cur] == '{':
+                        depth += 1
+                    elif text[cur] == '}':
+                        depth -= 1
+                        if depth == 0:
+                            end_brace = cur + 1
+                            break
+                return text[stmt_start:end_brace]
+            semi = text.find(';', body_start)
+            return text[stmt_start:(semi + 1 if semi != -1 else len(text))]
+        semi = text.find(';', m_eq.end())
+        return text[stmt_start:(semi + 1 if semi != -1 else len(text))]
     return ''
 
 
@@ -503,7 +814,7 @@ def check_h5_source(sources: dict[str, str], absorb_spells: set[int] | None = No
             ))
 
     for filename, txt in sources.items():
-        if not filename.endswith('.cpp') or filename in SAFE_SHIELD_READBACK_EXCLUSIONS:
+        if not filename.endswith('.cpp') or Path(filename).name in SAFE_SHIELD_READBACK_EXCLUSIONS:
             continue
         for match in re.finditer(r'GetAuraEffect(?:OfRankedSpell)?\s*\(\s*([^,)]+)[^;]{0,180}GetAmount\s*\(', txt):
             token = match.group(1).strip()
@@ -587,17 +898,22 @@ def check_critical_guards(sources: dict[str, str]) -> list[Finding]:
             'SPELL_BLOOD_SCENT_LEECH (807300) missing AscensionInheritsPowerScaling or SUPPRESS_CASTER_PROCS',
         ))
 
-    pool_holders = extract_area_pool_holders(sources)
+    pool_holders, unguarded_pool_casts = analyze_area_pools(sources, {805180, 704347, 681089})
     for filename, sid, name in (
         ('AscensionCultistEvents.cpp', 805180, 'Despoiled Ground'),
         ('AscensionVenomancerEvents.cpp', 704347, 'Beetle Slime'),
         ('AscensionPrimalistSecondary.cpp', 681089, 'Raging Earth'),
     ):
-        if filename not in pool_holders.get(sid, set()):
+        if filename not in pool_holders.get(sid, set()) or sid in unguarded_pool_casts:
+            detail = (
+                f'Unguarded area pool cast for {name} ({sid}) in src/server/coa/{unguarded_pool_casts[sid][0]}'
+                if sid in unguarded_pool_casts
+                else f'Missing AscensionAreaPool::PreparePool cap for {name} ({sid})'
+            )
             findings.append(Finding(
                 'H3', 'critical', sid, name, sid, name,
-                f'src/server/coa/{filename}',
-                f'Missing AscensionAreaPool::PreparePool cap for {name} ({sid})',
+                f'src/server/coa/{unguarded_pool_casts[sid][0] if sid in unguarded_pool_casts else filename}',
+                detail,
             ))
 
     cleared_can, suppressed, _ = collect_cpp_attr_overrides(sources)
@@ -628,7 +944,26 @@ def check_critical_guards(sources: dict[str, str]) -> list[Finding]:
     return findings
 
 
-def check_sql_broad_procs(proc_rows: dict[int, dict], script_rows: dict[int, set[str]]) -> list[Finding]:
+def extract_proc_guard_scripts(root: Path, sources: dict[str, str]) -> set[str]:
+    texts = list(sources.values())
+    spells_dir = root / 'src' / 'server' / 'scripts' / 'Spells'
+    if spells_dir.is_dir():
+        for path in sorted(spells_dir.rglob('*')):
+            if path.is_file() and path.suffix in ('.cpp', '.h'):
+                texts.append(path.read_text(encoding='utf-8', errors='replace'))
+    guarded: set[str] = set()
+    pattern = re.compile(r'\bAura(?:CheckProc|CheckEffectProc|PrepareProc)Fn\s*\(\s*([A-Za-z_]\w*)\s*::')
+    for txt in texts:
+        guarded.update(pattern.findall(txt))
+    return guarded
+
+
+def check_sql_broad_procs(
+    proc_rows: dict[int, dict],
+    script_rows: dict[int, set[str]],
+    proc_guard_scripts: set[str] | None = None,
+    first_rank_of: dict[int, int] | None = None,
+) -> list[Finding]:
     findings: list[Finding] = []
     for sid, rec in sorted(proc_rows.items()):
         attr = int(rec.get('AttributesMask', 0))
@@ -651,24 +986,27 @@ def check_sql_broad_procs(proc_rows: dict[int, dict], script_rows: dict[int, set
         if not broad:
             continue
         abs_id = abs(sid)
-        if script_rows.get(abs_id) or abs_id in LIVE_VERIFIED_ALLOWLIST or abs_id in WORLDFORGED_CLEARED_AURAS:
+        scripts = resolve_scripts(script_rows, first_rank_of or {}, abs_id)
+        guarded = any(s in proc_guard_scripts for s in scripts) if proc_guard_scripts is not None else bool(scripts)
+        if guarded or abs_id in LIVE_VERIFIED_ALLOWLIST or abs_id in WORLDFORGED_CLEARED_AURAS:
             continue
         severity = 'high' if abs_id in KNOWN_HIGH_FOLLOWUPS else 'critical'
         findings.append(Finding(
             'H1', severity, abs_id, f'SQL spell_proc {sid}', 0, '',
             str(rec.get('_file', 'spell_proc')),
-            f'Broad spell_proc (ProcFlags=0x{pf:x}, AttributesMask={attr}, Cooldown=0) without spell_script_names entry',
+            f'Broad spell_proc (ProcFlags=0x{pf:x}, AttributesMask={attr}, Cooldown=0) without proc-guard script entry',
         ))
     return findings
 
 
 def audit_source(root: Path = ROOT) -> list[Finding]:
     sources = read_coa_sources(root)
-    proc_rows, script_rows = replay_proc_and_scripts(root)
+    proc_rows, script_rows, first_rank_of = replay_all_tables(root)
+    proc_guard_scripts = extract_proc_guard_scripts(root, sources)
     findings = []
     findings.extend(check_h5_source(sources))
     findings.extend(check_critical_guards(sources))
-    findings.extend(check_sql_broad_procs(proc_rows, script_rows))
+    findings.extend(check_sql_broad_procs(proc_rows, script_rows, proc_guard_scripts, first_rank_of))
     findings.extend(extract_event_script_guards(sources))
     dedup: dict[tuple[str, str, int, int], Finding] = {}
     for item in findings:
@@ -849,7 +1187,7 @@ def collect_cpp_attr_overrides(sources: dict[str, str]) -> tuple[set[int], set[i
 def collect_coa_relevant_ids(sources: dict[str, str]) -> set[int]:
     relevant: set[int] = set()
     for name, txt in sources.items():
-        if name in PURE_DATA_COA_FILES:
+        if Path(name).name in PURE_DATA_COA_FILES:
             continue
         relevant.update(int(x) for x in re.findall(r'\b\d{4,7}\b', txt))
     return relevant
@@ -871,7 +1209,8 @@ def extract_event_script_guards(sources: dict[str, str]) -> list[Finding]:
             full_stmt = m_id.group(0)
             if ('Derived' in ret_expr or 'info->Id ==' in ret_expr or 'GetCaster()' in full_stmt
                     or 'event.GetActionTarget() == GetTarget()' in ret_expr
-                    or 'cooldown' in ret_expr.lower()):
+                    or 'cooldown' in ret_expr.lower()
+                    or ret_expr.strip() == 'false'):
                 continue
             for raw_id in re.findall(r'\bid\s*==\s*(\d{4,7})', cond_expr):
                 sid = int(raw_id)
@@ -907,17 +1246,80 @@ def _split_call_args(txt: str, open_paren: int) -> list[str]:
     return args
 
 
-def extract_area_pool_holders(sources: dict[str, str]) -> dict[int, set[str]]:
-    consts: dict[str, int] = {}
+def _has_same_branch_prepare_pool(txt: str, cast_pos: int, prep_spans: list[tuple[int, int]]) -> bool:
+    if not prep_spans:
+        return False
+    limit = max(0, cast_pos - 700)
+    depth = 0
+    prefix_start = limit
+    for idx in range(cast_pos - 1, limit - 1, -1):
+        ch = txt[idx]
+        if ch == '}':
+            depth += 1
+        elif ch == '{':
+            depth = max(0, depth - 1)
+        elif depth == 0:
+            if ch == ';' and re.search(r'\bbreak\s*$', txt[max(limit, idx - 12):idx]):
+                prefix_start = idx + 1
+                break
+            if ch == ':' and re.search(r'(?:case\s+[A-Za-z0-9_]+|default)\s*$', txt[max(limit, idx - 32):idx]):
+                prefix_start = idx + 1
+                break
+    for p_start, p_end in prep_spans:
+        if p_start < prefix_start or p_end > cast_pos:
+            continue
+        rel_depth = 0
+        valid = True
+        for idx in range(p_end, cast_pos):
+            ch = txt[idx]
+            if ch == '{':
+                rel_depth += 1
+            elif ch == '}':
+                rel_depth -= 1
+                if rel_depth < 0:
+                    valid = False
+                    break
+            elif rel_depth == 0 and ch == 'e' and re.match(r'else\b', txt[idx:]) and (idx == p_end or not txt[idx - 1].isalnum()):
+                valid = False
+                break
+        if valid:
+            return True
+    return False
+
+
+def _inside_function_named(txt: str, pos: int, func_name: str) -> bool:
+    cur = pos
+    for _ in range(4):
+        brace = _enclosing_open_brace(txt, cur)
+        if brace < 0:
+            break
+        hdr_start = _statement_delimiter_left(txt, brace - 1)
+        if re.search(rf'\b{re.escape(func_name)}\b', txt[hdr_start:brace]):
+            return True
+        cur = hdr_start
+    return False
+
+
+def analyze_area_pools(
+    sources: dict[str, str], target_pool_ids: set[int] | None = None
+) -> tuple[dict[int, set[str]], dict[int, list[str]]]:
+    global_consts: dict[str, int] = {}
     for txt in sources.values():
-        consts.update(extract_spell_constants(txt))
+        global_consts.update(extract_spell_constants(txt))
     pool_holders: dict[int, set[str]] = {}
+    global_hook_pools: set[int] = set()
+    prep_by_file_sid: dict[tuple[str, int], list[tuple[int, int]]] = {}
+    file_consts: dict[str, dict[str, int]] = {}
     for fn, txt in sources.items():
         if not fn.endswith('.cpp'):
             continue
+        consts = dict(global_consts)
+        consts.update(extract_spell_constants(txt))
+        file_consts[fn] = consts
         if re.search(r'\bspell_ascension_bloodmage_blood_trail\b', txt) and re.search(r'\bMaxBloodTrailPools\b', txt):
             sid = consts.get('SPELL_BLOOD_TRAIL', 804857)
             pool_holders.setdefault(sid, set()).add(fn)
+            global_hook_pools.add(sid)
         for m in re.finditer(r'\bAscensionAreaPool::PreparePool\s*\(', txt):
             args = _split_call_args(txt, m.end() - 1)
             if len(args) < 3:
@@ -926,7 +1328,34 @@ def extract_area_pool_holders(sources: dict[str, str]) -> dict[int, set[str]]:
             sid = int(token) if token.isdigit() else consts.get(token, 0)
             if sid:
                 pool_holders.setdefault(sid, set()).add(fn)
-    return pool_holders
+                prep_by_file_sid.setdefault((fn, sid), []).append((m.start(), m.end()))
+                if _inside_function_named(txt, m.start(), 'OnSpellBeforeEffects'):
+                    global_hook_pools.add(sid)
+    tracked_ids = set(pool_holders) if target_pool_ids is None else (set(pool_holders) | set(target_pool_ids))
+    unguarded_casts: dict[int, list[str]] = {}
+    cast_pat = re.compile(r'(?:->|\.|(?<![A-Za-z0-9_]))(?:Cast|CastSpell|CastCustomSpell|DoCast|DoCastAOE|DoCastVictim|DoCastSelf)\s*\(')
+    for fn, txt in sources.items():
+        if not fn.endswith('.cpp'):
+            continue
+        consts = file_consts.get(fn, global_consts)
+        for m_cast in cast_pat.finditer(txt):
+            args = _split_call_args(txt, m_cast.end() - 1)
+            for arg in args:
+                tok = arg.strip()
+                if not tok:
+                    continue
+                cast_sid = int(tok) if tok.isdigit() else consts.get(tok, 0)
+                if cast_sid in tracked_ids and cast_sid not in global_hook_pools:
+                    if not _has_same_branch_prepare_pool(txt, m_cast.start(), prep_by_file_sid.get((fn, cast_sid), [])):
+                        files = unguarded_casts.setdefault(cast_sid, [])
+                        if fn not in files:
+                            files.append(fn)
+                    break
+    return pool_holders, unguarded_casts
+
+
+def extract_area_pool_holders(sources: dict[str, str]) -> dict[int, set[str]]:
+    return analyze_area_pools(sources)[0]
 
 
 def check_h3_area_pools(
@@ -935,55 +1364,144 @@ def check_h3_area_pools(
     sources: dict[str, str],
     coa_ids: set[int],
     learnable_ids: set[int],
+    first_rank_of: dict[int, int] | None = None,
 ) -> list[Finding]:
     findings: list[Finding] = []
-    pool_holders = extract_area_pool_holders(sources)
+    pool_ids = {
+        tr
+        for row in spells.values()
+        for tr in (row[14], row[15], row[16])
+        if tr in spells and PERSISTENT_AREA_AURA_EFFECT in (spells[tr][8], spells[tr][9], spells[tr][10])
+    }
+    pool_holders, unguarded_pool_casts = analyze_area_pools(sources, pool_ids)
+    ranks = first_rank_of or {}
 
     for sid, row in sorted(spells.items()):
-        sp = proc_rows.get(sid) or proc_rows.get(-sid)
+        sp = resolve_proc_row(proc_rows, ranks, sid)
         pf = int(sp['ProcFlags']) if (sp and sp.get('ProcFlags')) else row[5]
         if pf == 0:
             continue
         fam = row[18]
-        if fam < 18 and sid not in proc_rows and sid not in coa_ids:
+        if fam < 18 and sp is None and sid not in coa_ids:
             continue
         if learnable_ids and sid not in learnable_ids and sid not in coa_ids and sp is None:
             continue
-        for tr in (row[14], row[15], row[16]):
+        disabled_mask = int(sp.get('DisableEffectsMask', 0)) if sp is not None else 0
+        for eff_idx, tr in enumerate((row[14], row[15], row[16])):
+            if disabled_mask & (1 << eff_idx):
+                continue
             tr_row = spells.get(tr)
             if not tr_row or PERSISTENT_AREA_AURA_EFFECT not in (tr_row[8], tr_row[9], tr_row[10]):
                 continue
-            if tr in pool_holders or sid in LIVE_VERIFIED_ALLOWLIST:
+            if (tr in pool_holders and tr not in unguarded_pool_casts) or sid in LIVE_VERIFIED_ALLOWLIST:
                 continue
             if fam < 18 and sid not in coa_ids:
                 continue
-            if sid in KNOWN_HIGH_FOLLOWUPS:
+            if tr in unguarded_pool_casts:
+                sev = 'high' if (sp and (sp.get('Cooldown', 0) > 0 or sp.get('Chance', 100) < 50)) else 'critical'
+                detail = f'Unguarded area pool cast for {tr_row[17]} ({tr}) in src/server/coa/{unguarded_pool_casts[tr][0]}'
+                loc = f'src/server/coa/{unguarded_pool_casts[tr][0]}'
+            elif sid in KNOWN_HIGH_FOLLOWUPS:
                 sev = 'high'
                 detail = KNOWN_HIGH_FOLLOWUPS[sid][1]
+                loc = str(sp.get('_file', 'Spell.dbc')) if sp else 'Spell.dbc'
             else:
                 sev = 'high' if (sp and (sp.get('Cooldown', 0) > 0 or sp.get('Chance', 100) < 50)) else 'critical'
                 detail = f'Proc spell {sid} triggers persistent area pool {tr} without PreparePool cap'
-            findings.append(Finding(
-                'H3', sev, sid, row[17], tr, tr_row[17],
-                str(sp.get('_file', 'Spell.dbc')) if sp else 'Spell.dbc', detail,
-            ))
+                loc = str(sp.get('_file', 'Spell.dbc')) if sp else 'Spell.dbc'
+            findings.append(Finding('H3', sev, sid, row[17], tr, tr_row[17], loc, detail))
     return findings
 
 
+def _matching_close_brace(txt: str, open_pos: int, limit: int = 4000) -> int:
+    depth = 0
+    end = min(len(txt), open_pos + limit)
+    for idx in range(open_pos, end):
+        if txt[idx] == '{':
+            depth += 1
+        elif txt[idx] == '}':
+            depth -= 1
+            if depth == 0:
+                return idx + 1
+    return end
+
+
+def extract_capped_summons(sources: dict[str, str], script_rows: dict[int, set[str]]) -> set[int]:
+    global_consts: dict[str, int] = {}
+    for txt in sources.values():
+        global_consts.update(extract_spell_constants(txt))
+    script_to_sids: dict[str, set[int]] = {}
+    for sid, names in script_rows.items():
+        abs_id = abs(sid)
+        for name in names:
+            script_to_sids.setdefault(name, set()).add(abs_id)
+
+    cap_loop_pat = re.compile(
+        r'\.size\(\)\s*(?:>=|>)\s*[A-Za-z0-9_]+|\+\s*[A-Za-z0-9_]+\s*<=\s*[A-Za-z_]\w*\.size\(\)'
+    )
+    capped: set[int] = set()
+    for fn, txt in sources.items():
+        if not fn.endswith('.cpp'):
+            continue
+        consts = dict(global_consts)
+        consts.update(extract_spell_constants(txt))
+        for m in re.finditer(r'\b(?:DespawnOrUnsummon|UnSummon)\s*\(', txt):
+            cur = m.start()
+            cap_span: tuple[int, int] | None = None
+            outer_start = cur
+            outer_end = cur
+            for _ in range(4):
+                brace = _enclosing_open_brace(txt, cur)
+                if brace < 0:
+                    break
+                close_pos = _matching_close_brace(txt, brace)
+                hdr_start = _statement_delimiter_left(txt, brace - 1)
+                candidate = txt[hdr_start:close_pos]
+                if len(candidate) > 4000:
+                    break
+                outer_start, outer_end = hdr_start, close_pos
+                if cap_loop_pat.search(candidate):
+                    cap_span = (outer_start, outer_end)
+                cur = hdr_start
+            if cap_span is None:
+                continue
+            block = txt[outer_start:outer_end]
+            for raw_id in re.findall(r'\b\d{4,7}\b', block):
+                capped.add(int(raw_id))
+            for tok in re.findall(r'\b[A-Za-z_]\w*\b', block):
+                if tok in consts:
+                    capped.add(consts[tok])
+            class_ctx = txt[max(0, outer_start - 1200):outer_start]
+            for sname in re.findall(r'\bPrepare(?:Spell|Aura)Script\s*\(\s*(\w+)\s*\)', class_ctx):
+                capped.update(script_to_sids.get(sname, ()))
+    return capped
+
+
 def check_h4_summons(
-    spells: dict[int, tuple], proc_rows: dict[int, dict], coa_ids: set[int], learnable_ids: set[int]
+    spells: dict[int, tuple],
+    proc_rows: dict[int, dict],
+    coa_ids: set[int],
+    learnable_ids: set[int],
+    sources: dict[str, str] | None = None,
+    script_rows: dict[int, set[str]] | None = None,
+    first_rank_of: dict[int, int] | None = None,
 ) -> list[Finding]:
     findings: list[Finding] = []
     seen: set[tuple[int, int]] = set()
+    ranks = first_rank_of or {}
+    capped_summons = extract_capped_summons(sources or {}, script_rows or {})
     for sid, row in sorted(spells.items()):
-        sp = proc_rows.get(sid) or proc_rows.get(-sid)
+        sp = resolve_proc_row(proc_rows, ranks, sid)
         pf = int(sp['ProcFlags']) if (sp and sp.get('ProcFlags')) else row[5]
         if pf == 0:
             continue
         if learnable_ids and sid not in learnable_ids and sid not in coa_ids and sp is None:
             continue
         fam = row[18]
-        for tr in (row[14], row[15], row[16]):
+        disabled_mask = int(sp.get('DisableEffectsMask', 0)) if sp is not None else 0
+        for eff_idx, tr in enumerate((row[14], row[15], row[16])):
+            if disabled_mask & (1 << eff_idx):
+                continue
             tr_row = spells.get(tr)
             if not tr_row or SUMMON_EFFECT not in (tr_row[8], tr_row[9], tr_row[10]):
                 continue
@@ -993,6 +1511,8 @@ def check_h4_summons(
                 continue
             seen.add((sid, tr))
             if sid in LIVE_VERIFIED_ALLOWLIST or tr in LIVE_VERIFIED_ALLOWLIST:
+                continue
+            if sid in capped_summons or tr in capped_summons:
                 continue
             if sid in KNOWN_HIGH_FOLLOWUPS:
                 sev = 'high'
@@ -1004,7 +1524,9 @@ def check_h4_summons(
                 sev = 'critical'
                 detail = f'Proc spell {sid} triggers summon {tr} without active summon cap'
             findings.append(Finding('H4', sev, sid, row[17], tr, tr_row[17], 'Spell.dbc', detail))
-    for sid in (806536, 681425, 706247, 705075):
+    for sid, cap_key in ((806536, 572853), (681425, 397771), (706247, 707434), (705075, 520588)):
+        if sid in capped_summons or cap_key in capped_summons:
+            continue
         if sid in spells and sid in KNOWN_HIGH_FOLLOWUPS and all(f.spell_id != sid for f in findings):
             findings.append(Finding('H4', 'high', sid, spells[sid][17], 0, '', 'src/server/coa/', KNOWN_HIGH_FOLLOWUPS[sid][1]))
     return findings
@@ -1017,30 +1539,33 @@ def check_h1_h2_dbc(
     sources: dict[str, str],
     coa_ids: set[int],
     learnable_ids: set[int],
+    first_rank_of: dict[int, int] | None = None,
 ) -> list[Finding]:
     findings: list[Finding] = []
     cleared_can, suppressed, event_guarded = collect_cpp_attr_overrides(sources)
+    ranks = first_rank_of or {}
 
     edges: dict[int, list[int]] = {}
     for sid, row in spells.items():
-        sp = proc_rows.get(sid) or proc_rows.get(-sid)
+        sp = resolve_proc_row(proc_rows, ranks, sid)
         pf = int(sp['ProcFlags']) if (sp and sp.get('ProcFlags')) else row[5]
         if pf == 0:
             continue
         if learnable_ids and sid not in learnable_ids and sid not in coa_ids and sp is None:
             continue
-        for a, tr in ((row[11], row[14]), (row[12], row[15]), (row[13], row[16])):
-            if a in PROC_AURA_TYPES and tr in spells:
+        disabled_mask = int(sp.get('DisableEffectsMask', 0)) if sp is not None else 0
+        for eff_idx, (a, tr) in enumerate(((row[11], row[14]), (row[12], row[15]), (row[13], row[16]))):
+            if (disabled_mask & (1 << eff_idx)) == 0 and a in PROC_AURA_TYPES and tr in spells:
                 edges.setdefault(sid, []).append(tr)
 
     for sid, row in sorted(spells.items()):
-        sp = proc_rows.get(sid) or proc_rows.get(-sid)
+        sp = resolve_proc_row(proc_rows, ranks, sid)
         pf = int(sp['ProcFlags']) if (sp and sp.get('ProcFlags')) else row[5]
         dbc_can = bool(row[2] & ATTR3_CAN_PROC_FROM_PROCS)
         sql_can = bool(sp and (int(sp.get('AttributesMask', 0)) & PROC_ATTR_TRIGGERED_CAN_PROC))
         can_from_procs = (dbc_can and sid not in cleared_can) or sql_can
         audit_cleared_payloads = sid in cleared_can and dbc_can
-        cd = int(sp['Cooldown']) if sp is not None else max(row[3], row[4])
+        cd = int(sp['Cooldown']) if sp is not None else 0
         charges = int(sp['Charges']) if sp is not None else row[7]
         fam = row[18]
         in_pending_sql = bool(sp and 'pending_db_world' in str(sp.get('_file', '')))
@@ -1053,13 +1578,15 @@ def check_h1_h2_dbc(
         if sid in LIVE_VERIFIED_ALLOWLIST:
             continue
         sp_narrow = bool(sp and any((sp.get('SpellFamilyMask0', 0), sp.get('SpellFamilyMask1', 0), sp.get('SpellFamilyMask2', 0))))
+        sp_scripts = resolve_scripts(script_rows, ranks, sid)
         has_cpp_event_script = sid in event_guarded or any(
             s == 'spell_ascension_mystic_enchant_proc'
             or (s.startswith('aura_ascension_') and (s.endswith('_event') or s.endswith('_lifecycle')))
-            for s in script_rows.get(sid, ())
+            for s in sp_scripts
         )
-        for a, tr in ((row[11], row[14]), (row[12], row[15]), (row[13], row[16])):
-            if a not in PROC_AURA_TYPES or tr not in spells:
+        disabled_mask = int(sp.get('DisableEffectsMask', 0)) if sp is not None else 0
+        for eff_idx, (a, tr) in enumerate(((row[11], row[14]), (row[12], row[15]), (row[13], row[16]))):
+            if (disabled_mask & (1 << eff_idx)) or a not in PROC_AURA_TYPES or tr not in spells:
                 continue
             tr_row = spells[tr]
             tr_suppressed = bool(tr_row[2] & ATTR3_SUPPRESS_CASTER_PROCS) or tr in suppressed
@@ -1099,11 +1626,16 @@ def check_h1_h2_dbc(
                 ))
 
     felsworn_events = sources.get('AscensionFelswornEvents.cpp', '')
-    felsworn_h = sources.get('AscensionFelsworn.h', '')
-    m_92087 = re.search(r'case\s+92087\s*:(.*?)break;', felsworn_events, re.S)
-    if 800598 not in suppressed or not m_92087 or (
-        'Cooldown' not in felsworn_h and 'cooldown' not in m_92087.group(1).lower() and 'GameTime' not in m_92087.group(1)
-    ):
+    blocks_92087 = extract_all_case_blocks(felsworn_events, '92087')
+    has_92087_gate = any(
+        'return' in blk and re.search(r'\b(?:HasTimeUntilEvent|HasSpellCooldown|GetGameTime|cooldown|Cooldown)\b', blk)
+        for blk in blocks_92087
+    )
+    has_92087_schedule = any(
+        '800598' in blk and re.search(r'\b(?:ScheduleEvent|AddCooldown|GetGameTime|cooldown|Cooldown)\b', blk)
+        for blk in blocks_92087
+    )
+    if 800598 not in suppressed or not has_92087_gate or not has_92087_schedule:
         if 92087 in spells and 800598 in spells:
             findings.append(Finding(
                 'H7', 'high', 92087, spells[92087][17], 800598, spells[800598][17],
@@ -1112,8 +1644,13 @@ def check_h1_h2_dbc(
             ))
 
     venom = sources.get('AscensionVenomancerEvents.cpp', '')
-    m_804963 = re.search(r'case\s+804963\s*:(.*?)(?:break;|return\s+)', venom, re.S)
-    if m_804963 and 'event.GetActor() != player' not in m_804963.group(1) and '!=' not in m_804963.group(1):
+    block_804963 = extract_contract_block(venom, '804963')
+    has_self_guard = bool(re.search(
+        r'\b(?:event\.GetActor\(\)|actor)\s*!=\s*(?:player|GetTarget\(\))'
+        r'|\b(?:player|GetTarget\(\))\s*!=\s*(?:event\.GetActor\(\)|actor)\b',
+        block_804963,
+    ))
+    if block_804963 and not has_self_guard:
         if 804963 in spells:
             findings.append(Finding(
                 'H6', 'high', 804963, spells[804963][17], 630869, spells.get(630869, ('',) * 19)[17],
@@ -1133,7 +1670,8 @@ def check_h1_h2_dbc(
 
 def audit_dbc(root: Path = ROOT, dbc_dir: Path = DEFAULT_DBC_DIR) -> list[Finding]:
     sources = read_coa_sources(root)
-    proc_rows, script_rows = replay_proc_and_scripts(root)
+    proc_rows, script_rows, first_rank_of = replay_all_tables(root)
+    proc_guard_scripts = extract_proc_guard_scripts(root, sources)
     spells = load_dbc_spells(dbc_dir)
     absorb_spells = {sid for sid, r in spells.items() if any(a in ABSORB_AURA_TYPES for a in (r[11], r[12], r[13]))}
     coa_ids = collect_coa_relevant_ids(sources)
@@ -1142,10 +1680,10 @@ def audit_dbc(root: Path = ROOT, dbc_dir: Path = DEFAULT_DBC_DIR) -> list[Findin
     findings: list[Finding] = []
     findings.extend(check_h5_source(sources, absorb_spells))
     findings.extend(check_critical_guards(sources))
-    findings.extend(check_sql_broad_procs(proc_rows, script_rows))
-    findings.extend(check_h1_h2_dbc(spells, proc_rows, script_rows, sources, coa_ids, learnable_ids))
-    findings.extend(check_h3_area_pools(spells, proc_rows, sources, coa_ids, learnable_ids))
-    findings.extend(check_h4_summons(spells, proc_rows, coa_ids, learnable_ids))
+    findings.extend(check_sql_broad_procs(proc_rows, script_rows, proc_guard_scripts, first_rank_of))
+    findings.extend(check_h1_h2_dbc(spells, proc_rows, script_rows, sources, coa_ids, learnable_ids, first_rank_of))
+    findings.extend(check_h3_area_pools(spells, proc_rows, sources, coa_ids, learnable_ids, first_rank_of))
+    findings.extend(check_h4_summons(spells, proc_rows, coa_ids, learnable_ids, sources, script_rows, first_rank_of))
     findings.extend(extract_event_script_guards(sources))
 
     dedup: dict[tuple[str, str, int, int], Finding] = {}

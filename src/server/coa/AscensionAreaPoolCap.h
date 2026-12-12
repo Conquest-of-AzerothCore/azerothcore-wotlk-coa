@@ -84,8 +84,15 @@ inline bool PreparePool(Unit* caster, Position const& dest, uint32 spellId, uint
 
     while (remaining.size() >= maxPools)
     {
-        auto oldest = std::min_element(remaining.begin(), remaining.end(),
-            [](DynamicObject const* a, DynamicObject const* b) { return a->GetDuration() < b->GetDuration(); });
+        auto oldest = std::max_element(remaining.begin(), remaining.end(),
+            [nowMs](DynamicObject const* a, DynamicObject const* b)
+            {
+                uint32 const ageA = getMSTimeDiff(a->GetUInt32Value(DYNAMICOBJECT_CASTTIME), nowMs);
+                uint32 const ageB = getMSTimeDiff(b->GetUInt32Value(DYNAMICOBJECT_CASTTIME), nowMs);
+                if (ageA != ageB)
+                    return ageA < ageB;
+                return a->GetGUID().GetCounter() > b->GetGUID().GetCounter();
+            });
         toRemove.push_back(*oldest);
         remaining.erase(oldest);
     }

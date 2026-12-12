@@ -781,7 +781,8 @@
       "actor": "talent",
       "metric": "spell_cast_count",
       "spell": 805508,
-      "min": 16
+      "min": 16,
+      "max": 20
     },
     {
       "action": "snapshot",

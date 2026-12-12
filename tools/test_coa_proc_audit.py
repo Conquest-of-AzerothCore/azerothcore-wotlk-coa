@@ -244,7 +244,79 @@ class ProcAuditSourceTests(unittest.TestCase):
                 encoding='utf-8',
             )
             findings = [item for item in audit.audit_source(root) if item.spell_id == 999111]
+            self.assertEqual(len(findings), 1)
+
+            (root / 'src/server/coa/AscensionTestGuard.cpp').write_text(
+                'class aura_guarded_script : public AuraScript { void Register() override { DoCheckProc += AuraCheckProcFn(aura_guarded_script::Check); } };\n',
+                encoding='utf-8',
+            )
+            sql_file.write_text(
+                'DELETE FROM `spell_proc` WHERE `SpellId` = 999111;\n'
+                'INSERT INTO `spell_proc` VALUES (999111, 0, 0, 0, 0, 0, 1048575, 0, 0, 0, 2, 0, 0, 100, 0, 0);\n'
+                "INSERT INTO `spell_script_names` VALUES (999111, 'aura_guarded_script');\n",
+                encoding='utf-8',
+            )
+            findings = [item for item in audit.audit_source(root) if item.spell_id == 999111]
             self.assertEqual(findings, [])
+
+    def test_nested_coa_events_scanned_and_data_headers_excluded(self):
+        with tempfile.TemporaryDirectory() as raw:
+            root = Path(raw)
+            make_clean_root(root)
+            nested = root / 'src/server/coa/nested'
+            nested.mkdir(parents=True, exist_ok=True)
+            (nested / 'AscensionNestedEvents.cpp').write_text(
+                'bool Check() {\n'
+                '    if (id == 990082) return outgoing && damage;\n'
+                '    if (State(player).event) return false;\n'
+                '    return false;\n'
+                '}\n',
+                encoding='utf-8',
+            )
+            findings = audit.audit_source(root)
+            self.assertTrue(any(
+                f.heuristic == 'H8' and f.spell_id == 990082
+                and f.file == 'src/server/coa/nested/AscensionNestedEvents.cpp'
+                for f in findings
+            ))
+
+    def test_sql_replay_or_disjuncts_default_null_and_where_predicates(self):
+        with tempfile.TemporaryDirectory() as raw:
+            root = Path(raw)
+            make_clean_root(root)
+            sql_file = root / 'data/sql/updates/pending_db_world/rev_99999999_03_sql.sql'
+            sql_file.write_text(
+                "INSERT INTO `spell_script_names` VALUES (999111, 'a'), (999111, 'b'), (999112, 'a'), (999112, 'b');\n"
+                "DELETE FROM `spell_script_names` WHERE (spell_id=999111 AND ScriptName='a') OR (spell_id=999112 AND ScriptName='b');\n"
+                'INSERT INTO `spell_proc` (`SpellId`, `Cooldown`) VALUES (999111, DEFAULT), (999112, NULL);\n'
+                'UPDATE `spell_proc` SET `Cooldown` = 1000 WHERE `SpellId` = 999111 AND `Cooldown` = 500;\n'
+                'UPDATE `spell_proc` SET `Cooldown` = 2000 WHERE `SpellId` = 999112 AND `Cooldown` = 0;\n',
+                encoding='utf-8',
+            )
+            procs, scripts = audit.replay_proc_and_scripts(root)
+            self.assertEqual(scripts.get(999111), {'b'})
+            self.assertEqual(scripts.get(999112), {'a'})
+            self.assertEqual(procs[999111]['Cooldown'], 0)
+            self.assertEqual(procs[999112]['Cooldown'], 2000)
+
+    def test_h5_extract_contract_block_does_not_bleed_into_adjacent_case(self):
+        with tempfile.TemporaryDirectory() as raw:
+            root = Path(raw)
+            make_clean_root(root)
+            (root / 'src/server/coa/AscensionDummyFixDeathKnight.cpp').write_text(
+                'void f(SpellInfo* spellInfo) {\n'
+                '    switch (id) {\n'
+                '    case SPELL_BLOOD_SHIELD_ABSORB: break;\n'
+                '    case 999999:\n'
+                '        spellInfo->AscensionInheritsPowerScaling = true;\n'
+                '        spellInfo->Effects[0].BonusMultiplier = 0.0f;\n'
+                '        break;\n'
+                '    }\n'
+                '}\n',
+                encoding='utf-8',
+            )
+            findings = audit.audit_source(root)
+            self.assertTrue(any(f.heuristic == 'H5' and f.spell_id == 288805 and f.severity == 'critical' for f in findings))
 
 
 class ProcAuditDbcTests(unittest.TestCase):
@@ -347,9 +419,9 @@ class ProcAuditDbcTests(unittest.TestCase):
             self.assertIn(('H1', 990041), by_id)
             self.assertIn(('H1', 201168), by_id)
 
-            (root / 'src/server/coa/AscensionFelsworn.h').write_text('struct FelswornState { uint32 dancingBladesCooldown; };\n', encoding='utf-8')
+            (root / 'src/server/coa/AscensionFelsworn.h').write_text('struct FelswornState { uint32 meleeCooldown; };\n', encoding='utf-8')
             (root / 'src/server/coa/AscensionFelswornEvents.cpp').write_text(
-                'void p(){ case 92087: if (ready) { Cast(player, enemy, 800598); } break; }\n',
+                'void p(){ case 92087: Cast(player, enemy, 800598); break; }\n',
                 encoding='utf-8',
             )
             (root / 'src/server/coa/AscensionFelswornContracts.cpp').write_text(
@@ -366,8 +438,176 @@ class ProcAuditDbcTests(unittest.TestCase):
                 {'id': 92087, 'name': 'Dancing Blades', 'family': 20, 'proc_flags': 0x10},
                 {'id': 800598, 'name': 'Dancing Blades Hit', 'family': 20, 'e0': 2},
             ])
+            h7_before_gate = [f for f in audit.audit_dbc(root, dbc_dir) if f.heuristic == 'H7']
+            self.assertEqual(len(h7_before_gate), 1)
+
+            (root / 'src/server/coa/AscensionFelswornEvents.cpp').write_text(
+                'bool c(){ switch(id){ case 92087: if (state.timers.HasTimeUntilEvent(DancingBladesCooldown)) return false; return true; } }\n'
+                'void p(){ switch(id){ case 92087: state.timers.ScheduleEvent(DancingBladesCooldown, 500); Cast(player, enemy, 800598); break; } }\n',
+                encoding='utf-8',
+            )
             h7_after_fix = [f for f in audit.audit_dbc(root, dbc_dir) if f.heuristic == 'H7']
             self.assertEqual(h7_after_fix, [])
+
+    def test_load_dbc_spells_independent_layout_fixture(self):
+        with tempfile.TemporaryDirectory() as raw:
+            dbc_dir = Path(raw) / 'dbc'
+            dbc_dir.mkdir(parents=True, exist_ok=True)
+            strings = bytearray(b'\x00')
+            name_off = len(strings)
+            strings.extend(b'Independent Layout Spell\x00')
+            buf = bytearray(234 * 4)
+            col_values = {
+                0: 999501,
+                4: 0x11,
+                7: 0x22,
+                29: 1500,
+                30: 2500,
+                34: 0x44,
+                35: 35,
+                36: 3,
+                71: 6,
+                72: 2,
+                73: 3,
+                95: 42,
+                96: 69,
+                97: 4,
+                116: 999502,
+                117: 999503,
+                118: 999504,
+                136: name_off,
+                208: 47,
+            }
+            for col, val in col_values.items():
+                struct.pack_into('<I', buf, col * 4, val)
+            header = struct.pack('<4s4I', b'WDBC', 1, 234, 234 * 4, len(strings))
+            (dbc_dir / 'Spell.dbc').write_bytes(header + buf + strings)
+
+            spells = audit.load_dbc_spells(dbc_dir)
+            self.assertEqual(spells[999501], (
+                999501, 0x11, 0x22, 1500, 2500, 0x44, 35, 3,
+                6, 2, 3, 42, 69, 4, 999502, 999503, 999504,
+                'Independent Layout Spell', 47,
+            ))
+
+    def test_h8_allows_explicit_false_and_h6_requires_actor_self_guard(self):
+        with tempfile.TemporaryDirectory() as raw:
+            root = Path(raw)
+            dbc_dir = root / 'dbc'
+            make_clean_root(root)
+            (root / 'src/server/coa/AscensionTestEvents.cpp').write_text(
+                'bool Check(ProcEventInfo& e) {\n'
+                '    if (id == 990081) return false;\n'
+                '    if (id == 990082) return outgoing && damage;\n'
+                '    if (State(player).event) return false;\n'
+                '    return false;\n'
+                '}\n',
+                encoding='utf-8',
+            )
+            (root / 'src/server/coa/AscensionVenomancerEvents.cpp').write_text(
+                'bool c(){ switch(id){ case 804963: return x != y; } }\n'
+                'void p(){ AscensionAreaPool::PreparePool(player, target->GetPosition(), 704347, 8, 2.5f, 1200); }\n',
+                encoding='utf-8',
+            )
+            write_test_spell_dbc(dbc_dir, [
+                {'id': 804963, 'name': 'Lifeblood', 'family': 35, 'proc_flags': 0x10},
+            ])
+            findings = audit.audit_dbc(root, dbc_dir)
+            self.assertFalse(any(f.heuristic == 'H8' and f.spell_id == 990081 for f in findings))
+            self.assertTrue(any(f.heuristic == 'H8' and f.spell_id == 990082 for f in findings))
+            self.assertTrue(any(f.heuristic == 'H6' and f.spell_id == 804963 for f in findings))
+
+            (root / 'src/server/coa/AscensionVenomancerEvents.cpp').write_text(
+                'bool c(){ switch(id){ case 804963: return event.GetActor() != player; } }\n'
+                'void p(){ AscensionAreaPool::PreparePool(player, target->GetPosition(), 704347, 8, 2.5f, 1200); }\n',
+                encoding='utf-8',
+            )
+            self.assertFalse(any(f.heuristic == 'H6' for f in audit.audit_dbc(root, dbc_dir)))
+
+    def test_h3_flags_partial_unguarded_pool_cast_across_cases(self):
+        with tempfile.TemporaryDirectory() as raw:
+            root = Path(raw)
+            dbc_dir = root / 'dbc'
+            make_clean_root(root)
+            (root / 'src/server/coa/AscensionVenomancerEvents.cpp').write_text(
+                'void p() {\n'
+                '    switch (id) {\n'
+                '    case 705998:\n'
+                '        if (AscensionAreaPool::PreparePool(player, actor->GetPosition(), 704347, 8, 2.5f, 1200))\n'
+                '            Cast(player, actor, 704347);\n'
+                '        break;\n'
+                '    case 706001:\n'
+                '        player->CastSpell(target, 704347, true);\n'
+                '        break;\n'
+                '    }\n'
+                '}\n',
+                encoding='utf-8',
+            )
+            write_test_spell_dbc(dbc_dir, [
+                {'id': 705998, 'name': 'Pool Proc', 'family': 30, 'proc_flags': 0x10, 'e0': 6, 'a0': 42, 't0': 704347},
+                {'id': 704347, 'name': 'Beetle Slime', 'family': 30, 'e0': audit.PERSISTENT_AREA_AURA_EFFECT},
+            ])
+            src_findings = audit.audit_source(root)
+            dbc_findings = audit.audit_dbc(root, dbc_dir)
+            self.assertTrue(any(f.heuristic == 'H3' and f.spell_id == 704347 for f in src_findings))
+            self.assertTrue(any(f.heuristic == 'H3' and f.trigger_id == 704347 for f in dbc_findings))
+
+    def test_h4_distinguishes_capped_summon_loop_from_single_despawn(self):
+        with tempfile.TemporaryDirectory() as raw:
+            root = Path(raw)
+            dbc_dir = root / 'dbc'
+            make_clean_root(root)
+            (root / 'src/server/coa/AscensionTestSummon.cpp').write_text(
+                'void Collect(Creature* orb) { uint32 id = 990032; orb->DespawnOrUnsummon(); }\n',
+                encoding='utf-8',
+            )
+            write_test_spell_dbc(dbc_dir, [
+                {'id': 990031, 'name': 'Summon Aura', 'family': 30, 'proc_flags': 0x10, 'e0': 6, 'a0': 42, 't0': 990032},
+                {'id': 990032, 'name': 'Summon Add', 'family': 30, 'e0': audit.SUMMON_EFFECT},
+            ])
+            self.assertTrue(any(f.heuristic == 'H4' and f.spell_id == 990031 for f in audit.audit_dbc(root, dbc_dir)))
+
+            (root / 'src/server/coa/AscensionTestSummon.cpp').write_text(
+                'void EnforceCap() { uint32 id = 990032; while (active.size() > MaxTest) active.front()->DespawnOrUnsummon(); }\n',
+                encoding='utf-8',
+            )
+            self.assertFalse(any(f.heuristic == 'H4' and f.spell_id == 990031 for f in audit.audit_dbc(root, dbc_dir)))
+
+    def test_h1_h2_disable_effects_mask_spell_ranks_and_recovery_cd(self):
+        with tempfile.TemporaryDirectory() as raw:
+            root = Path(raw)
+            dbc_dir = root / 'dbc'
+            make_clean_root(root)
+            sql_file = root / 'data/sql/updates/pending_db_world/rev_99999999_04_ranks.sql'
+            sql_file.write_text(
+                'INSERT INTO `spell_ranks` VALUES (990061, 990061, 1), (990061, 990062, 2);\n'
+                'INSERT INTO `spell_proc` (`SpellId`, `ProcFlags`, `AttributesMask`, `DisableEffectsMask`) VALUES (-990061, 16, 2, 0);\n'
+                'INSERT INTO `spell_proc` (`SpellId`, `ProcFlags`, `DisableEffectsMask`) VALUES (990011, 16, 1), (990012, 16, 1);\n',
+                encoding='utf-8',
+            )
+            write_test_spell_dbc(dbc_dir, [
+                {'id': 990011, 'name': 'Cycle A', 'family': 30, 'proc_flags': 0x10, 'e0': 6, 'a0': 42, 't0': 990012},
+                {'id': 990012, 'name': 'Cycle B', 'family': 30, 'proc_flags': 0x10, 'e0': 6, 'a0': 42, 't0': 990011},
+                {'id': 990061, 'name': 'Ranked Proc 1', 'family': 30, 'proc_flags': 0x10, 'e0': 6, 'a0': 42, 't0': 990063},
+                {'id': 990062, 'name': 'Ranked Proc 2', 'family': 30, 'proc_flags': 0x10, 'e0': 6, 'a0': 42, 't0': 990063},
+                {'id': 990063, 'name': 'Ranked Payload', 'family': 30, 'e0': 2},
+                {
+                    'id': 990071, 'name': 'Recovery Not Proc CD', 'family': 30,
+                    'attr3': audit.ATTR3_CAN_PROC_FROM_PROCS, 'rec': 1000, 'cat_rec': 1000,
+                    'proc_flags': 0x10, 'e0': 6, 'a0': 42, 't0': 990072,
+                },
+                {'id': 990072, 'name': 'Recovery Payload', 'family': 30, 'e0': 2},
+            ])
+            findings = audit.audit_dbc(root, dbc_dir)
+            self.assertFalse(any(f.heuristic == 'H2' and f.spell_id in (990011, 990012) for f in findings))
+            self.assertTrue(any(f.heuristic == 'H1' and f.spell_id == 990062 for f in findings))
+            self.assertTrue(any(f.heuristic == 'H1' and f.spell_id == 990071 for f in findings))
+
+            sql_file.write_text(
+                'INSERT INTO `spell_proc` (`SpellId`, `ProcFlags`, `DisableEffectsMask`) VALUES (990011, 16, 0), (990012, 16, 0);\n',
+                encoding='utf-8',
+            )
+            self.assertTrue(any(f.heuristic == 'H2' and f.spell_id == 990011 for f in audit.audit_dbc(root, dbc_dir)))
 
     def test_explicit_missing_dbc_exits_two(self):
         with tempfile.TemporaryDirectory() as raw:
