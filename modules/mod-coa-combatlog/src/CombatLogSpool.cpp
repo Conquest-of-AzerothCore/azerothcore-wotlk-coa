@@ -15,6 +15,7 @@
 #include <functional>
 #include <functional>
 #include <optional>
+#include <unordered_map>
 #include <unordered_set>
 #include <utility>
 #include <vector>
@@ -394,6 +395,7 @@ struct SpoolManager::Core
         std::vector<CombatLogEvent> spare;
         std::FILE* file = nullptr;
         uint64 written = 0;
+        uint64 bytesWritten = 0;
         uint64 lost = 0;
     };
 
@@ -425,6 +427,7 @@ struct SpoolManager::Core
 
     // Serializes promotion to ready/, crash recovery and quota enforcement.
     std::mutex diskLock;
+    std::unordered_map<std::string, uint64> openActiveBytes;
 
     std::vector<ChannelPtr> channels;
 
@@ -535,7 +538,10 @@ struct SpoolManager::Core
             return false;
         std::error_code error;
         fs::create_directories(active, error);
-        channel.file = std::fopen(ActivePath(channel).string().c_str(), "ab");
+        fs::path const path = ActivePath(channel);
+        std::error_code sizeError;
+        uint64 const existing = fs::file_size(path, sizeError);
+        channel.file = std::fopen(path.string().c_str(), "ab");
         if (!channel.file)
         {
             {
@@ -543,8 +549,13 @@ struct SpoolManager::Core
                 channel.broken = true;
             }
             LOG_ERROR("module", "CoaCombatLog: cannot open {}, the events of this instance are dropped",
-                ActivePath(channel).string());
+                path.string());
             return false;
+        }
+        channel.bytesWritten = sizeError ? 0 : existing;
+        {
+            std::lock_guard guard(diskLock);
+            openActiveBytes[channel.fileName] = channel.bytesWritten;
         }
         return true;
     }
@@ -566,9 +577,17 @@ struct SpoolManager::Core
                 return;
             }
             ++channel.written;
+            channel.bytesWritten += line.size();
         }
         if (std::fflush(channel.file) != 0)
+        {
             Quarantine(channel);
+            return;
+        }
+        {
+            std::lock_guard guard(diskLock);
+            openActiveBytes[channel.fileName] = channel.bytesWritten;
+        }
     }
 
     void Quarantine(Channel& channel)
@@ -584,6 +603,7 @@ struct SpoolManager::Core
         fs::path const path = ActivePath(channel);
         LOG_ERROR("module", "CoaCombatLog: cannot append to {}, moving it to failed/", path.string());
         std::lock_guard guard(diskLock);
+        openActiveBytes.erase(channel.fileName);
         MoveToFailed(path);
     }
 
@@ -608,6 +628,8 @@ struct SpoolManager::Core
                 std::fclose(channel.file);
             channel.file = nullptr;
             std::error_code error;
+            std::lock_guard guard(diskLock);
+            openActiveBytes.erase(channel.fileName);
             fs::remove(path, error);
             return;
         }
@@ -620,6 +642,7 @@ struct SpoolManager::Core
         channel.file = nullptr;
 
         std::lock_guard guard(diskLock);
+        openActiveBytes.erase(channel.fileName);
         if (!ended || !closed)
         {
             LOG_ERROR("module", "CoaCombatLog: cannot finish {}, moving it to failed/", path.string());
@@ -676,26 +699,50 @@ struct SpoolManager::Core
 
         uint64 total = 0;
         std::vector<Archive> archives;
+        std::unordered_set<std::string> seenActive;
         std::error_code error;
+        // On Windows/NTFS, directory_entry metadata from FindNextFileW caches stale sizes and timestamps for
+        // open files even after fflush, so query paths directly and count open active/ streams from bytesWritten.
         for (fs::path const* directory : { &active, &ready, &failed })
         {
             for (fs::directory_iterator itr(*directory, error), end; !error && itr != end; itr.increment(error))
             {
-                std::string const name = itr->path().filename().string();
+                fs::path const path = itr->path();
+                std::string const name = path.filename().string();
                 if (StartsWith(name, TMP_PREFIX))
                     continue;
                 std::error_code entryError;
-                if (!itr->is_regular_file(entryError))
+                if (!fs::is_regular_file(path, entryError) || entryError)
                     continue;
-                uint64 const size = itr->file_size(entryError);
-                if (entryError)
+                uint64 size = 0;
+                bool hasTrackedSize = false;
+                if (directory == &active)
+                {
+                    if (auto const open = openActiveBytes.find(name); open != openActiveBytes.end())
+                    {
+                        seenActive.insert(name);
+                        size = open->second;
+                        hasTrackedSize = true;
+                    }
+                }
+                uint64 const diskSize = fs::file_size(path, entryError);
+                if (!entryError)
+                    size = std::max(size, diskSize);
+                else if (!hasTrackedSize)
                     continue;
                 total += size;
                 if (directory == &ready && EndsWith(name, READY_SUFFIX))
-                    archives.push_back({ itr->path(), itr->last_write_time(entryError), size });
+                {
+                    fs::file_time_type const mtime = fs::last_write_time(path, entryError);
+                    if (!entryError)
+                        archives.push_back({ path, mtime, size });
+                }
             }
             error.clear();
         }
+        for (auto const& [name, bytes] : openActiveBytes)
+            if (!seenActive.contains(name))
+                total += bytes;
 
         uint64 const limit = maxBytes.load(std::memory_order_relaxed);
         if (total <= limit)
