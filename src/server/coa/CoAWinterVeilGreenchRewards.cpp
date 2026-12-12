@@ -49,17 +49,15 @@ std::int64_t CurrentGiftPeriod(Settings const& settings)
     return CoAGreench::GiftPeriod(today - anchor, settings.giftPeriodDays);
 }
 
-bool ClaimGift(Player* player, std::int64_t period)
+bool HasClaimed(Player* player, std::int64_t period)
 {
     uint32 const guid = player->GetGUID().GetCounter();
     if (QueryResult result = CharacterDatabase.Query("SELECT `period` FROM `coa_greench_gift` WHERE `guid` = {}", guid))
-        if ((*result)[0].Get<int64>() == period)
-            return false;
-    CharacterDatabase.Execute("REPLACE INTO `coa_greench_gift` (`guid`, `period`) VALUES ({}, {})", guid, period);
-    return true;
+        return (*result)[0].Get<int64>() == period;
+    return false;
 }
 
-void GiveOrMail(Player* player, uint32 itemId, uint32 count)
+void GiveOrMail(Player* player, uint32 itemId, uint32 count, CharacterDatabaseTransaction trans)
 {
     ItemPosCountVec dest;
     if (player->CanStoreNewItem(NULL_BAG, NULL_SLOT, dest, itemId, count) == EQUIP_ERR_OK)
@@ -71,12 +69,10 @@ void GiveOrMail(Player* player, uint32 itemId, uint32 count)
 
     if (Item* item = Item::CreateItem(itemId, count, player))
     {
-        CharacterDatabaseTransaction trans = CharacterDatabase.BeginTransaction();
         item->SaveToDB(trans);
         MailDraft("Greench's Returned Present", "Your bags were full, so Greatfather Winter sent your gift by mail.")
             .AddItem(item)
             .SendMailTo(trans, MailReceiver(player), MailSender(MAIL_CREATURE, NPC_GREATFATHER_WINTER));
-        CharacterDatabase.CommitTransaction(trans);
     }
 }
 }
@@ -97,12 +93,16 @@ void Greench::GrantRewards(Creature* boss, Participants const& participants)
             continue;
         if (!CoAGreench::IsEligible(player->GetLevel(), true, msSinceFirstHit))
             continue;
-        if (!ClaimGift(player, period))
+        if (HasClaimed(player, period))
             continue;
 
-        GiveOrMail(player, ITEM_RETURNED_PRESENT, 1);
-        GiveOrMail(player, ITEM_BAZAAR_TOKEN, GIFT_TOKENS);
-        GiveOrMail(player, ITEM_MARK_OF_TRIUMPH, GIFT_MARKS);
+        CharacterDatabaseTransaction trans = CharacterDatabase.BeginTransaction();
+        trans->Append("REPLACE INTO `coa_greench_gift` (`guid`, `period`) VALUES ({}, {})", player->GetGUID().GetCounter(), period);
+        GiveOrMail(player, ITEM_RETURNED_PRESENT, 1, trans);
+        GiveOrMail(player, ITEM_BAZAAR_TOKEN, GIFT_TOKENS, trans);
+        GiveOrMail(player, ITEM_MARK_OF_TRIUMPH, GIFT_MARKS, trans);
+        player->SaveInventoryAndGoldToDB(trans);
+        CharacterDatabase.CommitTransaction(trans);
         CoAEconomyLog::AddTokensEarned(player, int32(GIFT_TOKENS), CoATokenSource::Other);
         ++given;
     }

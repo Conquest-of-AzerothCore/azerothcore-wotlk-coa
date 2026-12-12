@@ -1,4 +1,3 @@
-DELETE FROM `creature_template` WHERE `entry` BETWEEN 9426000 AND 9426099;
 INSERT INTO `creature_template` (`entry`, `name`, `subname`, `gossip_menu_id`, `minlevel`, `maxlevel`, `exp`, `faction`, `npcflag`,
   `speed_walk`, `speed_run`, `speed_flight`, `rank`, `DamageModifier`, `BaseAttackTime`, `unit_class`, `unit_flags`, `type`,
   `HealthModifier`, `RegenHealth`, `type_flags`, `flags_extra`, `ScriptName`, `CreatureImmunitiesId`) VALUES
@@ -17,7 +16,7 @@ INSERT INTO `creature_template` (`entry`, `name`, `subname`, `gossip_menu_id`, `
 (9426012, 'Greench Gremlin', '', 0, 61, 61, 0, 14, 0, 1.2, 1.6, 1, 0, 1, 1500, 1, 0, 3, 1, 1, 0, 0, 'npc_greench_wave_mob', 0),
 (9426013, 'Abominable Brute', '', 0, 62, 62, 0, 14, 0, 1, 1.14286, 1, 1, 1, 2000, 1, 0, 1, 1, 1, 0, 0, 'npc_greench_wave_mob', 0),
 (9426014, 'Grumpy Snowman', '', 0, 61, 61, 0, 14, 0, 1, 1.14286, 1, 0, 1, 2000, 8, 0, 4, 1, 1, 0, 0, 'npc_greench_wave_mob', 0),
-(9426015, 'Stolen Sleigh', '', 0, 63, 63, 0, 35, 0, 1, 1.14286, 2.5, 0, 1, 2000, 1, 33554434, 10, 1, 1, 0, 2, 'npc_greench_sleigh_body', 0);
+(9426015, 'Stolen Sleigh', '', 0, 63, 63, 0, 35, 0, 1, 1.14286, 2.5, 0, 1, 2000, 1, 33554434, 10, 1, 1, 0, 2, 'npc_greench_sleigh_body', 0) ON DUPLICATE KEY UPDATE `name` = VALUES(`name`), `subname` = VALUES(`subname`), `gossip_menu_id` = VALUES(`gossip_menu_id`), `minlevel` = VALUES(`minlevel`), `maxlevel` = VALUES(`maxlevel`), `exp` = VALUES(`exp`), `faction` = VALUES(`faction`), `npcflag` = VALUES(`npcflag`), `speed_walk` = VALUES(`speed_walk`), `speed_run` = VALUES(`speed_run`), `speed_flight` = VALUES(`speed_flight`), `rank` = VALUES(`rank`), `DamageModifier` = VALUES(`DamageModifier`), `BaseAttackTime` = VALUES(`BaseAttackTime`), `unit_class` = VALUES(`unit_class`), `unit_flags` = VALUES(`unit_flags`), `type` = VALUES(`type`), `HealthModifier` = VALUES(`HealthModifier`), `RegenHealth` = VALUES(`RegenHealth`), `type_flags` = VALUES(`type_flags`), `flags_extra` = VALUES(`flags_extra`), `ScriptName` = VALUES(`ScriptName`), `CreatureImmunitiesId` = VALUES(`CreatureImmunitiesId`);
 
 DELETE FROM `npc_text` WHERE `ID` = 9426000;
 INSERT INTO `npc_text` (`ID`, `text0_0`, `Probability0`) VALUES
@@ -87,23 +86,21 @@ INSERT INTO `creature_text` (`CreatureID`, `GroupID`, `ID`, `Text`, `Type`, `Lan
 (9426001, 1, 0, 'Thank you, friends. Winter Veil is saved! Take these gifts, you have more than earned them.', 14, 0, 100, 0, 0, 0, 0, 2, 'Winter Veil Greench'),
 (9426001, 2, 0, 'There he is! Knock him out of the sky, heroes, and free my reindeer!', 14, 0, 100, 0, 0, 0, 0, 2, 'Winter Veil Greench');
 
-DELETE FROM `gameobject_template` WHERE `entry` BETWEEN 9426000 AND 9426099;
 INSERT INTO `gameobject_template` (`entry`, `type`, `displayId`, `name`, `IconName`, `castBarCaption`, `unk1`, `size`, `AIName`, `ScriptName`, `VerifiedBuild`) VALUES
 (9426000, 5, 5253, 'Winter Veil Tree', '', '', '', 1, '', 'go_greench_tree', 0),
 (9426001, 10, 178207, 'Candy Cane Lasso', '', '', '', 1.5, '', 'go_greench_candy_cane_pile', 0),
-(9426002, 10, 5254, 'Suspicious Present', '', '', '', 1.5, '', 'go_greench_suspicious_present', 0);
+(9426002, 10, 5254, 'Suspicious Present', '', '', '', 1.5, '', 'go_greench_suspicious_present', 0) ON DUPLICATE KEY UPDATE `type` = VALUES(`type`), `displayId` = VALUES(`displayId`), `name` = VALUES(`name`), `IconName` = VALUES(`IconName`), `castBarCaption` = VALUES(`castBarCaption`), `unk1` = VALUES(`unk1`), `size` = VALUES(`size`), `AIName` = VALUES(`AIName`), `ScriptName` = VALUES(`ScriptName`), `VerifiedBuild` = VALUES(`VerifiedBuild`);
 
-DELETE FROM `item_template` WHERE `entry` BETWEEN 9426000 AND 9426099;
 INSERT INTO `item_template` (`entry`, `class`, `subclass`, `SoundOverrideSubclass`, `name`, `displayid`, `Quality`, `Flags`, `BuyCount`,
   `InventoryType`, `ItemLevel`, `RequiredLevel`, `maxcount`, `stackable`, `spellid_1`, `spelltrigger_1`, `spellcharges_1`,
   `spellcooldown_1`, `bonding`, `description`, `Material`, `ScriptName`) VALUES
 (9426000, 0, 8, -1, 'Candy Cane Lasso', 140904, 1, 64, 1, 0, 60, 60, 1, 1, 9426006, 0, -1, 1500, 1, 'Use on a harnessed reindeer while the sleigh swoops low.', 4, ''),
-(9426001, 15, 0, -1, 'Greench''s Returned Present', 23742, 4, 4, 1, 0, 60, 60, 0, 1, 0, 0, 0, -1, 1, 'Stolen by the Greench, returned with interest.', 4, '');
+(9426001, 15, 0, -1, 'Greench''s Returned Present', 23742, 4, 4, 1, 0, 60, 60, 0, 1, 0, 0, 0, -1, 1, 'Stolen by the Greench, returned with interest.', 4, '') ON DUPLICATE KEY UPDATE `class` = VALUES(`class`), `subclass` = VALUES(`subclass`), `SoundOverrideSubclass` = VALUES(`SoundOverrideSubclass`), `name` = VALUES(`name`), `displayid` = VALUES(`displayid`), `Quality` = VALUES(`Quality`), `Flags` = VALUES(`Flags`), `BuyCount` = VALUES(`BuyCount`), `InventoryType` = VALUES(`InventoryType`), `ItemLevel` = VALUES(`ItemLevel`), `RequiredLevel` = VALUES(`RequiredLevel`), `maxcount` = VALUES(`maxcount`), `stackable` = VALUES(`stackable`), `spellid_1` = VALUES(`spellid_1`), `spelltrigger_1` = VALUES(`spelltrigger_1`), `spellcharges_1` = VALUES(`spellcharges_1`), `spellcooldown_1` = VALUES(`spellcooldown_1`), `bonding` = VALUES(`bonding`), `description` = VALUES(`description`), `Material` = VALUES(`Material`), `ScriptName` = VALUES(`ScriptName`);
 
 INSERT INTO `item_template` (`entry`, `class`, `subclass`, `SoundOverrideSubclass`, `name`, `displayid`, `Quality`, `Flags`, `BuyCount`,
   `InventoryType`, `ItemLevel`, `RequiredLevel`, `maxcount`, `stackable`, `spellid_1`, `spelltrigger_1`, `spellid_2`, `spelltrigger_2`,
   `bonding`, `description`, `Material`, `ScriptName`) VALUES
-(9426002, 15, 2, -1, 'Little Greench', 27333, 3, 0, 1, 0, 20, 0, 0, 1, 55884, 0, 9426014, 6, 1, 'Grumpy, small and green.', -1, '');
+(9426002, 15, 2, -1, 'Little Greench', 27333, 3, 0, 1, 0, 20, 0, 0, 1, 55884, 0, 9426014, 6, 1, 'Grumpy, small and green.', -1, '') ON DUPLICATE KEY UPDATE `class` = VALUES(`class`), `subclass` = VALUES(`subclass`), `SoundOverrideSubclass` = VALUES(`SoundOverrideSubclass`), `name` = VALUES(`name`), `displayid` = VALUES(`displayid`), `Quality` = VALUES(`Quality`), `Flags` = VALUES(`Flags`), `BuyCount` = VALUES(`BuyCount`), `InventoryType` = VALUES(`InventoryType`), `ItemLevel` = VALUES(`ItemLevel`), `RequiredLevel` = VALUES(`RequiredLevel`), `maxcount` = VALUES(`maxcount`), `stackable` = VALUES(`stackable`), `spellid_1` = VALUES(`spellid_1`), `spelltrigger_1` = VALUES(`spelltrigger_1`), `spellid_2` = VALUES(`spellid_2`), `spelltrigger_2` = VALUES(`spelltrigger_2`), `bonding` = VALUES(`bonding`), `description` = VALUES(`description`), `Material` = VALUES(`Material`), `ScriptName` = VALUES(`ScriptName`);
 
 DELETE FROM `item_dbc` WHERE `ID` BETWEEN 9426000 AND 9426099;
 INSERT INTO `item_dbc` (`ID`, `ClassID`, `SubclassID`, `Sound_Override_Subclassid`, `Material`, `DisplayInfoID`,
@@ -120,13 +117,9 @@ INSERT INTO `item_loot_template` (`Entry`, `Item`, `Reference`, `Chance`, `Quest
 
 DELETE FROM `reference_loot_template` WHERE `Entry` = 9426000;
 INSERT INTO `reference_loot_template` (`Entry`, `Item`, `Reference`, `Chance`, `QuestRequired`, `LootMode`, `GroupId`, `MinCount`, `MaxCount`, `Comment`)
-SELECT DISTINCT 9426000, v.`mythic_item`, 0, 0, 0, 1, 1, 1, 1, 'Greench Mythic 0 pool'
-FROM `coa_dungeon_loot_variant` v JOIN `item_template` it ON it.`entry` = v.`mythic_item`
-WHERE v.`mythic_item` <> 0 AND it.`Quality` >= 4;
-
-DELETE FROM `quest_template` WHERE `ID` BETWEEN 9426000 AND 9426099;
-
-DELETE FROM `quest_template_addon` WHERE `ID` BETWEEN 9426000 AND 9426099;
+SELECT DISTINCT 9426000, `coa_dungeon_loot_variant`.`mythic_item`, 0, 0, 0, 1, 1, 1, 1, 'Greench Mythic 0 pool'
+FROM `coa_dungeon_loot_variant` JOIN `item_template` ON `item_template`.`entry` = `coa_dungeon_loot_variant`.`mythic_item`
+WHERE `coa_dungeon_loot_variant`.`mythic_item` <> 0 AND `item_template`.`Quality` >= 4;
 
 DELETE FROM `spell_dbc` WHERE `ID` BETWEEN 9426000 AND 9426099;
 INSERT INTO `spell_dbc` VALUES
@@ -143,9 +136,7 @@ INSERT INTO `spell_dbc` VALUES
 (9426011, 0, 0, 0, 0, 0, 536870916, 262144, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 27, 0, 0, 0, 0, 0, 6, 25, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 0, 0, 2, 6, 0, 1, 1, 0, 0, 0, 0, 0, -51, 0, 0, 0, 0, 53, 53, 0, 16, 16, 0, 14, 14, 0, 0, 33, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6042, 0, 1665, 0, 0, 'Snowball Barrage', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', 16712190, '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', 16712190, 'Hurls a giant snowball that deals Frost damage and slows enemies within 8 yards.', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', 16712190, 'Movement speed reduced by $s2%.', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', 16712190, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 16, 0, 0, 0, 1, 1, 1, 0, 0),
 (9426012, 0, 0, 0, 0, 0, 536870916, 262144, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 0, 0, 2, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 53, 0, 0, 16, 0, 0, 14, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 9490, 0, 285, 0, 0, 'Blizzard', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', 16712190, '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', 16712190, 'Snow pelts everyone below the sleigh.', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', 16712190, '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', 16712190, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 16, 0, 0, 0, 1, 1, 1, 0, 0),
 (9426013, 0, 0, 0, 0, 0, 536870916, 262144, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 0, 0, 2, 98, 0, 1, 1, 0, 0, 0, 0, 0, 99, 0, 0, 0, 0, 22, 22, 0, 15, 15, 0, 27, 27, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 200, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5719, 0, 50, 0, 0, 'Tantrum', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', 16712190, '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', 16712190, 'Stomps in a rage, dealing Frost damage to enemies within 50 yards and knocking them back.', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', 16712190, '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', 16712190, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 16, 0, 0, 0, 1, 1, 1, 0, 0),
-(9426014, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 21, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 0, 0, 28, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 32, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 9426010, 0, 0, 41, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 353, 0, 1582, 0, 0, 'Little Greench', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', 16712190, '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', 16712190, 'Summons a Little Greench. He is not happy about it.', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', 16712190, '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', 16712190, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1, 0, 0);
-
-INSERT INTO `spell_dbc` VALUES
+(9426014, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 21, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 0, 0, 28, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 32, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 9426010, 0, 0, 41, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 353, 0, 1582, 0, 0, 'Little Greench', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', 16712190, '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', 16712190, 'Summons a Little Greench. He is not happy about it.', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', 16712190, '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', 16712190, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1, 0, 0),
 (9426016, 0, 0, 0, 0, 0, 536870916, 262144, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 27, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 0, 0, 27, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 53, 0, 0, 0, 0, 0, 14, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 9490, 0, 285, 0, 0, 'Blizzard', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', 16712190, '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', 16712190, 'Snow pelts everyone below the sleigh.', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', 16712190, '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', 16712190, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 16, 0, 0, 0, 1, 1, 1, 0, 0);
 
 DELETE FROM `coa_client_spell_description` WHERE `ID` BETWEEN 9426000 AND 9426099;

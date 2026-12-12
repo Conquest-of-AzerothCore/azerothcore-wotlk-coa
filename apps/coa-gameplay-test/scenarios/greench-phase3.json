@@ -98,9 +98,9 @@
     {
       "action": "assert",
       "actor": "greench",
-      "label": "CONTROL: two attackers scale the Greench to 110%",
+      "label": "CONTROL: two attackers scale the Greench to base + 1993200",
       "metric": "max_health",
-      "equals": 36542000,
+      "equals": 35213200,
       "within_ms": 3000
     },
     {

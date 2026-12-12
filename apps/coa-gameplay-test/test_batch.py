@@ -342,6 +342,8 @@ DEFAULT_DATABASES = {'LoginDatabase.WorkerThreads': '1', 'CharacterDatabase.Work
                      'WorldDatabase.TransactionIsolation': ''}
 SHIPPED_EXCLUSIVE = {'personal-bank-gold-refund-mail', 'personal-bank-gold-refund-trial-account',
                      'bloodforged-high-risk-drop', 'mythic-plus-release-stage-0-and-caps',
+                     'greench-scaling', 'greench-phase1', 'greench-phase2', 'greench-phase3',
+                     'greench-phase2-wipe', 'greench-rewards', 'greench-schedule', 'greench-pet-mount',
                      'mythic-plus-release-stage-keystone-stays-at-cap',
                      'mythic-plus-pack-tactics-ends-with-run',
                      'deadmines-sneed-gives-the-credit-12662',

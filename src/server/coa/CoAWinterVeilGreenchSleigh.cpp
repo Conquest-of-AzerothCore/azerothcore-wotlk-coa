@@ -24,6 +24,7 @@ enum SleighEvents : uint32
     EVENT_SWOOP_START = 1,
     EVENT_SWOOP_END,
     EVENT_NEXT_POINT,
+    EVENT_HARNESS,
 };
 
 enum SleighPoints : uint32
@@ -96,17 +97,26 @@ struct npc_greench_sleigh : public ScriptedAI
         me->SetReactState(REACT_PASSIVE);
         me->SetDisplayId(DISPLAY_INVISIBLE);
         _speed = me->GetSpeed(MOVE_RUN);
-        for (FormationSlot const& slot : FORMATION)
-            me->SummonCreature(slot.entry, me->GetPosition(), TEMPSUMMON_MANUAL_DESPAWN);
-        if (Creature* body = me->SummonCreature(NPC_SLEIGH_BODY, me->GetPosition(), TEMPSUMMON_MANUAL_DESPAWN))
-        {
-            body->SetCanFly(true);
-            body->SetDisableGravity(true);
-            body->SetReactState(REACT_PASSIVE);
-            body->SetDisplayId(DISPLAY_SLEIGH_WITH_GREENCH, SLEIGH_SCALE);
-            _bodyGuid = body->GetGUID();
-        }
+        Harness();
         MoveToNextPoint();
+    }
+
+    void Harness()
+    {
+        for (size_t i = 0; i < FORMATION.size(); ++i)
+            if (!_harnessed[i] && me->SummonCreature(FORMATION[i].entry, me->GetPosition(), TEMPSUMMON_MANUAL_DESPAWN))
+                _harnessed[i] = true;
+        if (!_bodyGuid)
+            if (Creature* body = me->SummonCreature(NPC_SLEIGH_BODY, me->GetPosition(), TEMPSUMMON_MANUAL_DESPAWN))
+            {
+                body->SetCanFly(true);
+                body->SetDisableGravity(true);
+                body->SetReactState(REACT_PASSIVE);
+                body->SetDisplayId(DISPLAY_SLEIGH_WITH_GREENCH, SLEIGH_SCALE);
+                _bodyGuid = body->GetGUID();
+            }
+        if (!_bodyGuid || std::find(_harnessed.begin(), _harnessed.end(), false) != _harnessed.end())
+            _events.ScheduleEvent(EVENT_HARNESS, 1s);
     }
 
     void JustSummoned(Creature* summon) override
@@ -219,6 +229,9 @@ struct npc_greench_sleigh : public ScriptedAI
                 case EVENT_NEXT_POINT:
                     MoveToNextPoint();
                     break;
+                case EVENT_HARNESS:
+                    Harness();
+                    break;
                 default:
                     break;
             }
@@ -324,6 +337,7 @@ private:
     Position _center;
     uint32 _point = 0;
     uint32 _freed = 0;
+    std::array<bool, REINDEER_COUNT> _harnessed{};
     float _speed = 0.0f;
     uint32 _formationTimer = 0;
     bool _swooping = false;
