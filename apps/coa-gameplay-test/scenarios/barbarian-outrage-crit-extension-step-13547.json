@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "name": "Barbarian: one critical strike extends Outrage by 1 second, 2 seconds with Bloodthirsty (#13547)",
+  "contract": [
+    "Outrage 801759: \"Physical critical strikes extend this effect by $/1000;560016s1 sec\". 560016 Effect[0]",
+    "BasePoints 999, DieSides 1 = 1000 ms. Bloodthirsty 300497 is a +100% SPELLMOD_EFFECT1 modifier whose class mask",
+    "covers 560016, so the step becomes 2000 ms. The modifier must apply once: a doubled modifier would read 4000 ms.",
+    "One Whirling Advance 504915 that critically hits a single enemy grants one extension. Without Bloodthirsty the",
+    "step is +1000 ms (the old total cap granted 0); with Bloodthirsty it is +2000 ms. No auto-attack may land, so",
+    "the single Whirling Advance crit is the only extension source."
+  ],
+  "timeout_ms": 60000,
+  "location": { "map": 0, "x": -9617.06, "y": -288.949, "z": 57.3053, "o": 0 },
+  "players": [
+    {
+      "id": "b", "race": 1, "class": 12, "level": 60,
+      "melee_hit_rating": 10000, "expertise_rating": 10000, "melee_crit_rating": 100000
+    }
+  ],
+  "creatures": [
+    { "id": "e1", "owner": "b", "entry": 1601, "level": 60, "health": 500000, "distance": 3, "stationary": true }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let spawn AI settle", "ms": 3000 },
+    { "action": "learn", "actor": "b", "spell": 504915 },
+    { "action": "set_power", "actor": "b", "power": 3, "value": 100 },
+    { "action": "set_aura", "actor": "b", "spell": 801759, "stacks": 1 },
+    { "action": "assert", "label": "SETUP: Outrage is on the Barbarian (no Bloodthirsty)", "actor": "b", "metric": "aura", "spell": 801759, "equals": 1, "within_ms": 2000 },
+    { "action": "snapshot", "actor": "b", "metric": "aura_duration_ms", "spell": 801759, "save_as": "base_before" },
+    { "action": "cast", "actor": "b", "spell": 504915, "ignore_gcd": true },
+    { "action": "assert", "label": "SETUP: Whirling Advance critically hits the single enemy", "actor": "b", "metric": "spell_damage_count", "spell": 504915, "critical": true, "equals": 1, "within_ms": 3000 },
+    { "action": "assert", "label": "CONTROL: no auto-attack lands (no base extension source)", "actor": "b", "metric": "melee_attack_count", "equals": 0 },
+    {
+      "action": "assert", "label": "DISCRIMINATING: one crit without Bloodthirsty extends Outrage by 1000 ms",
+      "actor": "b", "metric": "aura_duration_ms", "spell": 801759, "relative_to": "base_before",
+      "min": 700, "max": 1100
+    },
+
+    { "action": "learn", "actor": "b", "spell": 300497 },
+    { "action": "set_aura", "actor": "b", "spell": 801759, "stacks": 0 },
+    { "action": "set_aura", "actor": "b", "spell": 801759, "stacks": 1 },
+    { "action": "assert", "label": "SETUP: Outrage is on the Barbarian (Bloodthirsty)", "actor": "b", "metric": "aura", "spell": 801759, "equals": 1, "within_ms": 2000 },
+    { "action": "teleport", "actor": "b", "map": 0, "x": -9617.06, "y": -288.949, "z": 57.3053, "o": 0 },
+    { "action": "reset_cooldown", "actor": "b", "spell": 504915 },
+    { "action": "set_power", "actor": "b", "power": 3, "value": 100 },
+    { "action": "snapshot", "actor": "b", "metric": "aura_duration_ms", "spell": 801759, "save_as": "bt_before" },
+    { "action": "cast", "actor": "b", "spell": 504915, "ignore_gcd": true },
+    { "action": "assert", "label": "SETUP: the second Whirling Advance critically hits the single enemy", "actor": "b", "metric": "spell_damage_count", "spell": 504915, "critical": true, "equals": 2, "within_ms": 3000 },
+    { "action": "assert", "label": "CONTROL: no auto-attack lands (no Bloodthirsty extension source)", "actor": "b", "metric": "melee_attack_count", "equals": 0 },
+    {
+      "action": "assert", "label": "DISCRIMINATING: one crit with Bloodthirsty extends Outrage by 2000 ms, not 4000 ms",
+      "actor": "b", "metric": "aura_duration_ms", "spell": 801759, "relative_to": "bt_before",
+      "min": 1500, "max": 2100
+    }
+  ]
+}

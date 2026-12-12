@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "name": "random-battleground-still-starts",
+  "contract": ["Random Battleground (type 32) now picks its map before matching and sizes the match for that map. With the data-defined CTF maps disabled (.ctfbattleground disable 836 turns off Akhen City Ruins, which ships enabled) a level 30 Alliance and Horde player who queue for Random are matched into one of the stock maps (Warsong Gulch or Arathi Basin at level 30), enter it and the match leaves preparation, as before the change."],
+  "timeout_ms": 400000,
+  "location": {"map": 0, "x": -8914, "y": -133, "z": 80.6},
+  "players": [{"id": "alliance", "race": 1, "class": 1, "level": 30}, {"id": "horde", "race": 2, "class": 1, "level": 30}],
+  "steps": [
+    {"action": "wait", "label": "Let the characters settle", "ms": 3000},
+    {"action": "console", "command": "ctfbattleground disable 836", "restore": "ctfbattleground enable 836"},
+    {"action": "client_packet", "label": "The Alliance player queues for Random Battleground", "actor": "alliance", "opcode": 750, "consumed": false, "fields": [{"u64": 0}, {"u32": 32}, {"u32": 0}, {"u8": 0}]},
+    {"action": "client_packet", "label": "The Horde player queues for Random Battleground", "actor": "horde", "opcode": 750, "consumed": false, "fields": [{"u64": 0}, {"u32": 32}, {"u32": 0}, {"u8": 0}]},
+    {"action": "wait", "label": "Let the queue pick a map and invite both players", "ms": 5000},
+    {"action": "client_packet", "label": "The Alliance player enters", "actor": "alliance", "opcode": 725, "consumed": false, "fields": [{"u8": 0}, {"u8": 0}, {"invited_battleground_type": "alliance"}, {"u8": 144}, {"u8": 31}, {"u8": 1}]},
+    {"action": "client_packet", "label": "The Horde player enters", "actor": "horde", "opcode": 725, "consumed": false, "fields": [{"u8": 0}, {"u8": 0}, {"invited_battleground_type": "horde"}, {"u8": 144}, {"u8": 31}, {"u8": 1}]},
+    {"action": "assert", "label": "The Alliance player is in the picked battleground", "actor": "alliance", "metric": "battleground_status", "min": 2, "within_ms": 30000},
+    {"action": "assert", "label": "The match leaves preparation", "actor": "alliance", "metric": "battleground_status", "equals": 3, "within_ms": 180000}
+  ]
+}

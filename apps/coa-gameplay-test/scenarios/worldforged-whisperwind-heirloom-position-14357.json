@@ -1,0 +1,103 @@
+{
+  "schema": 1,
+  "name": "Worldforged Whisperwind Heirloom stands at the Rut'theran inn entrance (#14357)",
+  "contract": "#14357 reported the Whisperwind Heirloom pickup (gameobject entry 515436, guid 6942419) in the wrong place in Rut'theran Village. 2026_09_23_05 put it on the realm-map marker Teldrassil (56.0, 91.0) on the terrain at (8742.5, 963, 22.188), 24 yd from where live players saw it. rev_20261207_14357 restores first-pass row 6900443 (8736.67, 986.457, 11.67), the AscensionDB sighting at the foot of the inn entrance. The reporter's bench in the upper room has no record and is not asserted. Expected: the pickup stands at the sighting, just above the ground, not under water, and opens with loot.",
+  "timeout_ms": 60000,
+  "location": {
+    "map": 1,
+    "x": 8735.0,
+    "y": 985.0,
+    "z": 11.8,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 4,
+      "class": 1,
+      "level": 20
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the pickup is in the area",
+      "actor": "p",
+      "metric": "nearby_gameobject_count",
+      "entry": 515436,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the pickup stands at the live sighting instead of 24 yd away",
+      "actor": "p",
+      "metric": "spawn_distance",
+      "x": 8736.67,
+      "y": 986.457,
+      "z": 11.67,
+      "max": 0.3,
+      "guid": 6942419,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "assert",
+      "label": "it stands just above the ground",
+      "actor": "p",
+      "metric": "spawn_ground_gap",
+      "min": 0,
+      "max": 0.6,
+      "guid": 6942419,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "assert",
+      "label": "it is not under water",
+      "actor": "p",
+      "metric": "spawn_submerged",
+      "equals": 0,
+      "guid": 6942419,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 642,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "p",
+      "spell": 3365,
+      "target_gameobject": 515436
+    },
+    {
+      "action": "wait",
+      "ms": 5500
+    },
+    {
+      "action": "assert",
+      "label": "the pickup is within reach and opens",
+      "actor": "p",
+      "metric": "cast_failure",
+      "spell": 3365,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "its loot is shown",
+      "actor": "p",
+      "metric": "loot_count",
+      "min": 1,
+      "within_ms": 3000
+    }
+  ]
+}

@@ -12,7 +12,7 @@ from typing import Sequence
 
 from behaviours import (behaviour_entries, behaviour_scenario, generated_trial_ceiling, hit_ratio_entry_label,
                         pooled_pilot_size, sized_behaviour)
-from classes import CHARACTER_LEVEL, PROGRESSION_HEADER, ClassSpell, class_spells, ranks_above_level
+from classes import CHARACTER_LEVEL, PROGRESSION_HEADER, ClassSpell, class_spells, code_rank_chains, ranks_above_level
 from compare import (ALERTS_FILE, LEVERS_FILE, REPORT_FILE, STATUSES, SUPERSEDED_BY, VERDICTS_FILE, BuildMismatch,
                      ScenarioDrift, evaluate, literal_values, write_levers, write_outputs)
 from coverage import (COVERAGE_FILE, EvidenceError, clause_coverage, clause_coverage_lines, fragment_entries,
@@ -24,14 +24,16 @@ from extra_spells import REPOSITORY, UPDATES_ROOT, ExtraSpellsError, audit_extra
 from packets import PacketError, write_packets
 from passives import passive_scenario
 from hits import (CLOSED, REFERENCE_TARGET, UNMODELLED, Unmodelled, aura_modifiers, casts_needed, floored_casts,
+                  known_spell_damage_modifiers,
                   gate_stacks, MELEE_LABEL, hit_parts, melee_parts, rank_hit, records_of, reference_caster, reference_hit_model,
                   reference_melee_model)
 from ledger import ledger, parse_text_bases, write_ledger
+from metric_delta_options import same_arm_ratio
 from procs import (DELTA_CHECK, delta_proc_plan, delta_proc_scenario, modifier_key, proc_entries, proc_plan,
                    proc_scenario, proc_status_expectation, proc_unmodelled_expectation, shares_aura, shares_proc_spell,
                    trigger_key)
 from profile import (DBC_DIR, DbcSetMismatch, check_weapon_set_relearns, control_entries, for_entry,
-                     ledger_consumption_path, load_class_file, server_dbc_dir, spell_dbc_sha256)
+                     hoisted_forms, ledger_consumption_path, load_class_file, server_dbc_dir, spell_dbc_sha256)
 from questions import QUESTIONS_FILE
 from sample import SampleError, load_buckets, parse_minimums, sample_document
 from scaffold import LIVE_BASELINE_HEADER, SHARED_DEFINES, scaffold_class
@@ -82,7 +84,7 @@ class ManifestWriter:
         file, sha = None, None
         if scenario is not None:
             check_weapon_set_relearns(self.class_file, key, scenario)
-            scenario = pinned_fixture_armor(scenario)
+            scenario = hoisted_forms(self.class_file, pinned_fixture_armor(scenario))
             text = json.dumps(run.validate(scenario, run.SIMULATED_CLOCK), indent=2) + '\n'
             file = f'{SCENARIO_DIR}/{key}.json'
             (self.out / file).write_text(text, encoding='utf-8', newline='\n')
@@ -241,15 +243,59 @@ def refreshed_skill_stats(scenario: dict | None, entry: dict, class_file: dict) 
                         f'(refresh_stats), so ratings that depend on the weapon skill follow the set skill.'}
 
 
+AURA_RECIPIENT_FIELDS = ('pet', 'owned_entry', 'target', 'caster')
+
+
+def aura_removal(step: dict) -> dict:
+    return {'action': 'set_aura', 'actor': step['actor'], 'spell': step['spell'], 'stacks': 0,
+            **{key: step[key] for key in AURA_RECIPIENT_FIELDS if key in step}}
+
+
+def same_aura_fixture(step: dict, other: dict) -> bool:
+    return (other['action'] == 'set_aura'
+            and all(other.get(key) == step.get(key) for key in ('actor', 'spell') + AURA_RECIPIENT_FIELDS))
+
+
+def restarted_auras(scenario: dict | None, entry: dict) -> dict | None:
+    auras = entry.get('restart_auras')
+    if auras is None or scenario is None:
+        return scenario
+    if (type(auras) is not list or not auras or len(set(auras)) != len(auras)
+            or any(type(aura) is not int or aura <= 0 for aura in auras)):
+        raise ValueError(f'{entry["spell"]} restart_auras is a list of distinct aura spell ids, not {auras!r}')
+    steps = []
+    for step in scenario['steps']:
+        if step['action'] == 'set_aura' and step['spell'] in auras and step['stacks'] > 0 and not (
+                steps and same_aura_fixture(step, steps[-1])):
+            steps.append(aura_removal(step))
+        steps.append(step)
+    restarted = {step['spell'] for step in scenario['steps']
+                 if step['action'] == 'set_aura' and step['stacks'] > 0 and step['spell'] in auras}
+    if restarted != set(auras):
+        raise ValueError(f'{entry["spell"]} restart_auras {sorted(set(auras) - restarted)} has no aura fixture '
+                         f'step to restart')
+    names = ', '.join(str(aura) for aura in auras)
+    return {**scenario, 'steps': steps,
+            'contract': f'{scenario["contract"]} Every fixture set of aura {names} removes that aura first '
+                        f'(restart_auras), so each set starts its full duration instead of keeping the running '
+                        f'timer of an aura still present.'}
+
+
 def add_behaviour(writer: ManifestWriter, entry: dict):
     class_file = (writer.class_file if option_weapon_set(entry)
                   else for_entry(writer.class_file, entry['spell'], entry.get('weapon_set')))
     scenario, expectations = behaviour_scenario(class_file, entry)
     require_generated_metric_evidence(expectations)
-    scenario = refreshed_skill_stats(worn_weapon_set(scenario, entry), entry, class_file)
+    scenario = restarted_auras(refreshed_skill_stats(worn_weapon_set(scenario, entry), entry, class_file), entry)
     key = scenario_key(class_file['name'], 'behaviour', entry['spell'], entry.get('kind', ''),
                         entry.get('variant', ''))
     parts = int(entry.get('parts', 1))
+    pooled = [expectation.model[same_arm_ratio.NAME]['pooled_parts'] for expectation in expectations
+              if same_arm_ratio.pooled(expectation.model)]
+    if pooled:
+        if 'parts' in entry:
+            raise ValueError(f'{entry["spell"]} states its parts in {same_arm_ratio.NAME}, not at the entry')
+        parts = max(pooled)
     if parts > 1:
         expectations = [replace(expectation, model={**(expectation.model or {}), 'parts': parts})
                         for expectation in expectations]
@@ -452,12 +498,19 @@ def known_modifiers(class_file: dict) -> list[dict]:
              'base_points': records.field('Spell', modifier.spell_id, f'EffectBasePoints[{modifier.effect_index}]'),
              'real_points_per_level': records.field('Spell', modifier.spell_id,
                                                     f'EffectRealPointsPerLevel[{modifier.effect_index}]')}
-            for modifier in aura_modifiers(records, class_file.get('known_auras', []), class_file['level'])]
+            for modifier in aura_modifiers(records, class_file.get('known_auras', []), class_file['level'])] + [
+        {**asdict(modifier),
+         'base_points': records.field('Spell', modifier.spell_id, f'EffectBasePoints[{modifier.effect_index}]'),
+         'real_points_per_level': records.field('Spell', modifier.spell_id,
+                                                f'EffectRealPointsPerLevel[{modifier.effect_index}]'),
+         'family': records.field('Spell', modifier.spell_id, 'SpellFamilyName'), 'class_mask': mask}
+        for modifier, mask in known_spell_damage_modifiers(class_file, records)]
 
 
 def selected_spells(class_file: dict, dbc_dir: Path, spell_ids: list[int] | None) -> list[ClassSpell]:
     spells = class_spells(dbc_dir, class_file['class_id'], PROGRESSION_HEADER, class_file['level'],
-                          [entry['spell'] for entry in class_file.get('extra_spells', [])])
+                          [entry['spell'] for entry in class_file.get('extra_spells', [])],
+                          code_rank_chains(dbc_dir, class_file))
     if spell_ids is None:
         return spells
     chosen = [spell for spell in spells if spell.spell_id in spell_ids or set(spell.ranks) & set(spell_ids)]
@@ -501,7 +554,8 @@ def generate(class_id: int, out: Path, spells: list[int] | None = None, procs: l
     chosen_learned_hits = learned_hit_entries(class_file, learned_hits) \
         if everything or learned_hits is not None else []
     generated_passives: set[int] = set()
-    skipped_ranks = (ranks_above_level(dbc_dir, class_file['class_id'], PROGRESSION_HEADER, class_file['level'])
+    skipped_ranks = (ranks_above_level(dbc_dir, class_file['class_id'], PROGRESSION_HEADER, class_file['level'],
+                                       code_rank_chains(dbc_dir, class_file))
                      if skip_ranks_above_level(class_file) else frozenset())
     if everything or spells is not None:
         for spell in selected_spells(class_file, dbc_dir, spells):
@@ -803,6 +857,8 @@ def main(argv=None) -> int:
     batch_handlers = add_batch_commands(commands)
     from cost import add_cost_command
     batch_handlers.update(add_cost_command(commands))
+    from rerun import add_rerun_command
+    batch_handlers.update(add_rerun_command(commands))
     scaffolding = commands.add_parser('scaffold', help='write a minimal classes/<name>.json for a CoA class')
     scaffolding.add_argument('--class', dest='class_id', type=int, required=True)
     scaffolding.add_argument('--out', type=Path, required=True)

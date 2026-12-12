@@ -1,0 +1,144 @@
+{
+  "schema": 1,
+  "name": "Disenchant: the rare cloak rewards of the start-zone elite quests can be disenchanted (#15007)",
+  "contract": "Cloak of the Seven Virtues 559182 and Cloak of the Apostate 559183, rare rewards of quests 1660038-1660043 at item level 3 and 7, are disenchantable on live (the item cache sends RequiredDisenchantSkill 25) but kept DisenchantID 0, so Disenchant failed. They now use bracket 41, the rare cloak bracket for item level 18-25, which always drops one Small Glimmering Shard 10978. A character with Enchanting 300 disenchants each cloak: exactly one Small Glimmering Shard, and the cloak is consumed.",
+  "players": [
+    {
+      "id": "enchanter",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "location": {
+    "map": 0,
+    "x": -8949.95,
+    "y": -132.493,
+    "z": 83.5312,
+    "o": 0
+  },
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "set_skill",
+      "actor": "enchanter",
+      "skill": 333,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "learn",
+      "actor": "enchanter",
+      "spell": 13262
+    },
+    {
+      "action": "add_item",
+      "actor": "enchanter",
+      "item": 559182
+    },
+    {
+      "action": "cast",
+      "label": "Disenchant Cloak of the Seven Virtues 559182",
+      "actor": "enchanter",
+      "spell": 13262,
+      "target_item": 559182
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Cloak of the Seven Virtues 559182 opens a disenchant loot window with one item",
+      "actor": "enchanter",
+      "metric": "loot_count",
+      "equals": 1,
+      "within_ms": 6000
+    },
+    {
+      "action": "assert",
+      "label": "Cloak of the Seven Virtues 559182 drops from its bracket",
+      "actor": "enchanter",
+      "metric": "loot_entry",
+      "min": 10978,
+      "max": 10978
+    },
+    {
+      "action": "collect_loot",
+      "actor": "enchanter"
+    },
+    {
+      "action": "assert",
+      "label": "Cloak of the Seven Virtues 559182 gives the bracket's stack size",
+      "actor": "enchanter",
+      "metric": "loot_received",
+      "min": 1,
+      "max": 1
+    },
+    {
+      "action": "close_loot",
+      "actor": "enchanter"
+    },
+    {
+      "action": "assert",
+      "label": "closing the loot window consumes Cloak of the Seven Virtues 559182",
+      "actor": "enchanter",
+      "metric": "item_count",
+      "item": 559182,
+      "equals": 0,
+      "within_ms": 2000
+    },
+    {
+      "action": "add_item",
+      "actor": "enchanter",
+      "item": 559183
+    },
+    {
+      "action": "cast",
+      "label": "Disenchant Cloak of the Apostate 559183",
+      "actor": "enchanter",
+      "spell": 13262,
+      "target_item": 559183
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Cloak of the Apostate 559183 opens a disenchant loot window with one item",
+      "actor": "enchanter",
+      "metric": "loot_count",
+      "equals": 1,
+      "within_ms": 6000
+    },
+    {
+      "action": "assert",
+      "label": "Cloak of the Apostate 559183 drops from its bracket",
+      "actor": "enchanter",
+      "metric": "loot_entry",
+      "min": 10978,
+      "max": 10978
+    },
+    {
+      "action": "collect_loot",
+      "actor": "enchanter"
+    },
+    {
+      "action": "assert",
+      "label": "Cloak of the Apostate 559183 gives the bracket's stack size",
+      "actor": "enchanter",
+      "metric": "loot_received",
+      "min": 1,
+      "max": 1
+    },
+    {
+      "action": "close_loot",
+      "actor": "enchanter"
+    },
+    {
+      "action": "assert",
+      "label": "closing the loot window consumes Cloak of the Apostate 559183",
+      "actor": "enchanter",
+      "metric": "item_count",
+      "item": 559183,
+      "equals": 0,
+      "within_ms": 2000
+    }
+  ]
+}

@@ -3565,7 +3565,8 @@ enum ChatLinkColors
     CHAT_LINK_COLOR_SPELL       = 0xff71d5ff,   // bright blue
     CHAT_LINK_COLOR_ENCHANT     = 0xffffd000,   // orange
     CHAT_LINK_COLOR_ACHIEVEMENT = 0xffffff00,
-    CHAT_LINK_COLOR_GLYPH       = 0xff66bbff
+    CHAT_LINK_COLOR_GLYPH       = 0xff66bbff,
+    CHAT_LINK_COLOR_WORLDMAP    = 0xffffff00    // yellow
 };
 
 // Values from ItemPetFood (power of (value-1) used for compare with CreatureFamilyEntry.petDietMask
@@ -3851,7 +3852,7 @@ inline TeamId GetTeamId(PvPTeamId teamId)
 }
 
 // indexes of BattlemasterList.dbc
-enum BattlegroundTypeId : uint8
+enum BattlegroundTypeId : uint32
 {
     BATTLEGROUND_TYPE_NONE     = 0, // None
     BATTLEGROUND_AV            = 1, // Alterac Valley
@@ -4005,7 +4006,8 @@ enum BattlegroundQueueTypeId : uint8
     BATTLEGROUND_QUEUE_3v3       = 9,
     BATTLEGROUND_QUEUE_5v5       = 10,
     BATTLEGROUND_QUEUE_1v1       = 11,
-    MAX_BATTLEGROUND_QUEUE_TYPES = 20,
+    BATTLEGROUND_QUEUE_CUSTOM_FIRST = 20,
+    MAX_BATTLEGROUND_QUEUE_TYPES = 64,
 };
 
 enum GroupJoinBattlegroundResult

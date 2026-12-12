@@ -1,20 +1,72 @@
 {
   "schema": 1,
-  "name": "End of Time increases periodic damage the Chronomancer deals to a Mind Melt target (#2292)",
-  "contract": "End of Time 704490's tooltip reads \"Mind Melt now also increases the target's periodic damage taken from you by $s1% per stack.\" In Spell.dbc the talent is a single SPELL_AURA_ADD_FLAT_MODIFIER (107) with EffectMiscValue 3 (SPELLMOD_EFFECT1), EffectBasePoints 5 + DieSides 1 = +6, EffectSpellClassMask [0,0,262144], which inside SpellFamilyName 28 selects the Mind Melt debuff 572851. 572851's Effect[0] is aura 214 with EffectMiscValue 127 (all schools) and EffectBasePoints -1 + DieSides 1 = 0, and its own AuraDescription confirms the wiring: \"$?s704490[ Periodic damage taken by the Chronomancer increased by $704490s1%.][]\". Its StackAmount is 5, and AuraEffect::CalculateAmount ends with amount *= GetStackAmount(), so the capped amount is 30. The modifier lands, but SpellAuraEffects.cpp maps aura 214 to AuraEffect::HandleNULL and nothing in src/ or modules/ reads it, so the promise is not delivered; the same gap is recorded for aura 214 in .agents/docs/systems/ascension-spell-parity.md. The clause is delivered instead in src/server/coa/AscensionChronomancerSecondary.cpp through the periodic damage taken hook, filtered on the debuff's caster GUID for \"from you\" and on EffectMiscValue's school mask, the same shape Templar's Light's Ward uses for its own periodic damage taken clause. The harness reads that hook with script_periodic_damage_taken, whose victim must be a player, so the debuff is fixtured with set_aura, which makes the holder its own caster; the cross-caster assertion below is what proves the \"from you\" restriction.",
-  "timeout_ms": 60000,
+  "name": "End of Time adds 6 % periodic damage taken per Mind Melt stack once (#2292, class ADR 0011)",
+  "contract": [
+    "End of Time 704490 reads \"Mind Melt now also increases the target's periodic damage taken from you by $s1% per",
+    "stack.\" Spell.dbc: 704490 effect 0 is aura 107 (MiscValue 3, BasePoints 5 + 1 = 6) on class mask word 2 262144,",
+    "the Mind Melt debuff 572851, whose effect 0 is aura 214 (MiscValue 127, MiscValueB 1, BasePoints -1 + 1 = 0),",
+    "StackAmount 5: five stacks carry 30 with the talent, 0 without. The engine reader of aura 214",
+    "(Unit::SpellDamageBonusTaken, DOT branch: MiscValueB 1, the tick's caster owns the aura, school match) applies",
+    "it to every periodic damage tick. The class script chronomancer_mind_melt_taken (#2292) added the same amount a",
+    "second time; it was removed (class ADR 0011), so the 30 % counts once: Timerend 572578's 131 tick becomes 170 at",
+    "five stacks (220 with the duplicate), 138 or 139 at one stack. Another caster's stacks do not count. Melt",
+    "Reality 572835's first tick (779 at level 60) grows to 1012-1013 on the same five-stack target: periodic damage,",
+    "not only Timerend. Anomaly Spike 503826 (no die roll) is a direct hit: its smallest of three hits on the five-",
+    "stack target equals the reference read on the baseline target before the talent. Each arm uses its own training",
+    "dummy so the running maximum of one arm never carries into another; spell penetration 823764 keeps every tick",
+    "unresisted. The Melt Reality copy (repl_tick) and the other Mind Melt reads stay with the class conformance",
+    "entries of 572835 and 704490."
+  ],
+  "timeout_ms": 120000,
   "players": [
     {
-      "id": "control",
+      "id": "caster",
       "race": 1,
       "class": 22,
-      "level": 80
+      "level": 60,
+      "spell_hit_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "base",
+      "owner": "caster",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "distance": 3,
+      "stationary": true,
+      "min_level_armor": true
     },
     {
-      "id": "talent",
-      "race": 1,
-      "class": 22,
-      "level": 80
+      "id": "five",
+      "owner": "caster",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "distance": 6,
+      "stationary": true,
+      "min_level_armor": true
+    },
+    {
+      "id": "one",
+      "owner": "caster",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "distance": 9,
+      "stationary": true,
+      "min_level_armor": true
+    },
+    {
+      "id": "other",
+      "owner": "caster",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "distance": 12,
+      "stationary": true,
+      "min_level_armor": true
     }
   ],
   "steps": [
@@ -25,143 +77,482 @@
     },
     {
       "action": "learn",
-      "actor": "control",
-      "spell": 572771
+      "actor": "caster",
+      "spell": 572578
     },
     {
       "action": "learn",
-      "actor": "talent",
-      "spell": 572771
+      "actor": "caster",
+      "spell": 572835
     },
     {
-      "action": "snapshot",
-      "label": "The debuff's periodic damage taken effect before the talent",
-      "actor": "talent",
-      "metric": "spell_effect_value",
+      "action": "learn",
+      "actor": "caster",
+      "spell": 503826
+    },
+    {
+      "action": "set_aura",
+      "label": "Spell penetration so no tick is partially resisted",
+      "actor": "caster",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
       "spell": 572851,
-      "effect": 0,
-      "save_as": "melt_periodic"
+      "stacks": 5,
+      "target": "base",
+      "caster": "caster"
     },
     {
       "action": "assert",
-      "label": "Without End of Time the effect resolves to zero",
-      "actor": "talent",
-      "metric": "spell_effect_value",
+      "label": "Without End of Time five stacks carry 0",
+      "actor": "base",
+      "metric": "aura_amount",
       "spell": 572851,
+      "caster": "caster",
       "effect": 0,
       "equals": 0
     },
     {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 0,
+      "value": 1376
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 572578
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 572578,
+      "target": "base",
+      "ignore_gcd": true,
+      "label": "Timerend on the five-stack target without End of Time"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "Baseline Timerend tick without End of Time is 131",
+      "actor": "caster",
+      "metric": "spell_damage_max",
+      "spell": 572578,
+      "target": "base",
+      "min": 131,
+      "max": 131
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 0,
+      "value": 1376
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 572835
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 572835,
+      "target": "base",
+      "ignore_gcd": true,
+      "label": "Melt Reality on the five-stack target without End of Time (2500 ms cast, first tick 4000 ms later)"
+    },
+    {
+      "action": "wait",
+      "ms": 7200
+    },
+    {
+      "action": "assert",
+      "label": "Baseline Melt Reality first tick without End of Time is 779",
+      "actor": "caster",
+      "metric": "spell_damage_max",
+      "spell": 572835,
+      "target": "base",
+      "min": 779,
+      "max": 779
+    },
+    {
+      "action": "set_aura",
+      "label": "Remove Melt Reality from the baseline target",
+      "actor": "caster",
+      "spell": 572835,
+      "stacks": 0,
+      "target": "base"
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 0,
+      "value": 1376
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 503826,
+      "target": "base",
+      "ignore_gcd": true,
+      "label": "Reference Anomaly Spike 1 of 3 on the baseline target"
+    },
+    {
+      "action": "wait",
+      "ms": 700
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 0,
+      "value": 1376
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 503826,
+      "target": "base",
+      "ignore_gcd": true,
+      "label": "Reference Anomaly Spike 2 of 3 on the baseline target"
+    },
+    {
+      "action": "wait",
+      "ms": 700
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 0,
+      "value": 1376
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 503826,
+      "target": "base",
+      "ignore_gcd": true,
+      "label": "Reference Anomaly Spike 3 of 3 on the baseline target"
+    },
+    {
+      "action": "wait",
+      "ms": 700
+    },
+    {
+      "action": "assert",
+      "label": "Anomaly Spike struck the baseline target three times",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 503826,
+      "target": "base",
+      "equals": 3,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "Reference: the smallest of three direct hits without End of Time is at most the DBC's 161",
+      "actor": "caster",
+      "metric": "spell_damage_min",
+      "spell": 503826,
+      "target": "base",
+      "min": 140,
+      "max": 161
+    },
+    {
       "action": "learn",
-      "actor": "talent",
+      "actor": "caster",
       "spell": 704490
     },
     {
       "action": "assert",
-      "label": "End of Time self-applies its passive",
-      "actor": "talent",
+      "label": "End of Time applies its passive",
+      "actor": "caster",
       "metric": "aura",
       "spell": 704490,
-      "caster": "talent",
-      "equals": 1
+      "caster": "caster",
+      "equals": 1,
+      "within_ms": 1000
     },
     {
-      "action": "assert",
-      "label": "The effect resolves to 6 per stack with the talent",
-      "actor": "talent",
-      "metric": "spell_effect_value",
-      "spell": 572851,
-      "effect": 0,
-      "equals": 6
-    },
-    {
-      "action": "assert",
-      "label": "That is exactly +6 against the baseline",
-      "actor": "talent",
-      "metric": "spell_effect_value",
-      "spell": 572851,
-      "effect": 0,
-      "relative_to": "melt_periodic",
-      "equals": 6
+      "action": "wait",
+      "label": "Let the baseline Timerend expire",
+      "ms": 5000
     },
     {
       "action": "set_aura",
-      "label": "Fixture the Mind Melt debuff at its five-stack cap",
-      "actor": "talent",
+      "actor": "caster",
       "spell": 572851,
-      "stacks": 5
-    },
-    {
-      "action": "set_aura",
-      "label": "The same five stacks on the untalented control",
-      "actor": "control",
-      "spell": 572851,
-      "stacks": 5
+      "stacks": 5,
+      "target": "five",
+      "caster": "caster"
     },
     {
       "action": "assert",
-      "label": "The talented holder carries five stacks",
-      "actor": "talent",
-      "metric": "aura_stacks",
-      "spell": 572851,
-      "caster": "talent",
-      "equals": 5
-    },
-    {
-      "action": "assert",
-      "label": "The control carries five stacks too",
-      "actor": "control",
-      "metric": "aura_stacks",
-      "spell": 572851,
-      "caster": "control",
-      "equals": 5
-    },
-    {
-      "action": "assert",
-      "label": "Five stacks carry 30% with the talent",
-      "actor": "talent",
+      "label": "Five stacks carry 30 with End of Time (6 per stack)",
+      "actor": "five",
       "metric": "aura_amount",
       "spell": 572851,
-      "caster": "talent",
+      "caster": "caster",
       "effect": 0,
       "equals": 30
     },
     {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 0,
+      "value": 1376
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 572578
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 572578,
+      "target": "five",
+      "ignore_gcd": true,
+      "label": "Timerend on the target carrying five of the caster's Mind Melt stacks"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
       "action": "assert",
-      "label": "Five stacks carry nothing without the talent",
-      "actor": "control",
+      "label": "DISCRIMINATING: the tick grows by 30 % once: 131 -> 170 (220 with the duplicate class script)",
+      "actor": "caster",
+      "metric": "spell_damage_max",
+      "spell": 572578,
+      "target": "five",
+      "min": 169,
+      "max": 171
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 572851,
+      "stacks": 1,
+      "target": "one",
+      "caster": "caster"
+    },
+    {
+      "action": "assert",
+      "label": "One stack carries 6",
+      "actor": "one",
       "metric": "aura_amount",
       "spell": 572851,
-      "caster": "control",
+      "caster": "caster",
       "effect": 0,
-      "equals": 0
+      "equals": 6
+    },
+    {
+      "action": "wait",
+      "label": "Timerend's 20 s category cooldown is reset below; let the GCD settle",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 0,
+      "value": 1376
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 572578
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 572578,
+      "target": "one",
+      "ignore_gcd": true,
+      "label": "Timerend on the target carrying one Mind Melt stack"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
     },
     {
       "action": "assert",
-      "label": "A 1000 damage Melt Reality tick becomes 1300 against the debuffed target",
-      "actor": "talent",
-      "metric": "script_periodic_damage_taken",
-      "spell": 503895,
-      "target": "talent",
-      "equals": 1300
+      "label": "One stack: 131 x 1.06 = 138.86 (147 with the duplicate class script)",
+      "actor": "caster",
+      "metric": "spell_damage_max",
+      "spell": 572578,
+      "target": "one",
+      "min": 138,
+      "max": 139
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 572851,
+      "stacks": 5,
+      "target": "other",
+      "caster": "other"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 0,
+      "value": 1376
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 572578
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 572578,
+      "target": "other",
+      "ignore_gcd": true,
+      "label": "Timerend on a target whose five Mind Melt stacks belong to another caster"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
     },
     {
       "action": "assert",
-      "label": "Without End of Time the same tick stays at 1000",
-      "actor": "control",
-      "metric": "script_periodic_damage_taken",
-      "spell": 503895,
-      "target": "control",
-      "equals": 1000
+      "label": "Another caster's stacks do not boost the Chronomancer's tick (from you): 131",
+      "actor": "caster",
+      "metric": "spell_damage_max",
+      "spell": 572578,
+      "target": "other",
+      "min": 131,
+      "max": 131
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 572851,
+      "stacks": 5,
+      "target": "five",
+      "caster": "caster"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 0,
+      "value": 1376
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 572835
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 572835,
+      "target": "five",
+      "ignore_gcd": true,
+      "label": "Melt Reality on the five-stack target with End of Time"
+    },
+    {
+      "action": "wait",
+      "ms": 7200
     },
     {
       "action": "assert",
-      "label": "Another caster's tick is not boosted: the clause is \"from you\"",
-      "actor": "talent",
-      "metric": "script_periodic_damage_taken",
-      "spell": 503895,
-      "target": "control",
-      "equals": 1000
+      "label": "Periodic damage, not only Timerend: Melt Reality's first tick 779 x 1.30 = 1012.7",
+      "actor": "caster",
+      "metric": "spell_damage_max",
+      "spell": 572835,
+      "target": "five",
+      "min": 1012,
+      "max": 1013
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 0,
+      "value": 1376
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 503826,
+      "target": "five",
+      "ignore_gcd": true,
+      "label": "Anomaly Spike 1 of 3 on the five-stack target (direct damage control)"
+    },
+    {
+      "action": "wait",
+      "ms": 700
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 0,
+      "value": 1376
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 503826,
+      "target": "five",
+      "ignore_gcd": true,
+      "label": "Anomaly Spike 2 of 3 on the five-stack target (direct damage control)"
+    },
+    {
+      "action": "wait",
+      "ms": 700
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 0,
+      "value": 1376
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 503826,
+      "target": "five",
+      "ignore_gcd": true,
+      "label": "Anomaly Spike 3 of 3 on the five-stack target (direct damage control)"
+    },
+    {
+      "action": "wait",
+      "ms": 700
+    },
+    {
+      "action": "assert",
+      "label": "Anomaly Spike struck the five-stack target three times",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 503826,
+      "target": "five",
+      "equals": 3,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "Control: a direct hit is not a periodic tick: the smallest of three stays at most 161 (x 1.30 would give at least 182)",
+      "actor": "caster",
+      "metric": "spell_damage_min",
+      "spell": 503826,
+      "target": "five",
+      "min": 140,
+      "max": 161
     }
   ]
 }

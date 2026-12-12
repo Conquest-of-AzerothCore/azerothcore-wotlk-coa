@@ -5,8 +5,10 @@ import tempfile
 import unittest
 from unittest import mock
 
-from tooltip import (MAX_EXPANSION_DEPTH, PER_TICK, CasterStats, DataSet, Displayed, ForcedPoints, Records, Tooltip,
-                     Unreadable, client_spell_level, period_reading, read_tooltip, weapon_skill_spells)
+from tooltip import KNOWN_AURA_FACTORS
+from tooltip import (MAX_EXPANSION_DEPTH, PER_LEVEL_MAX_LEVEL, PER_TICK, TOKEN_READS, CasterStats, DataSet, Displayed, ForcedPoints,
+                     Readout, Records, Tooltip, Unreadable, client_spell_level, period_reading, read_tooltip,
+                     weapon_skill_spells)
 from compare import banded_status, margin_of
 import schemas
 from streamed import streamed_field, streamed_texts
@@ -38,6 +40,15 @@ OUTMANEUVER_STACK_AMOUNT = 20
 OUTMANEUVER_BASE_POINTS_3 = 29
 DECOY_STRIKE_BASE_POINTS = 850
 VEILED_IN_DARKNESS = 524854
+ECHO_OF_NOZDORMU_TALENT = 520937
+ECHO_OF_NOZDORMU_RANK_1 = 802174
+ECHO_OF_NOZDORMU_RANK_10 = 567590
+WARBRINGER_TALENT = 570727
+WARBRINGER_RANK_1 = 802581
+WARBRINGER_RANK_6 = 802586
+SHIELDGORE_TALENT = 301302
+SHIELDGORE_RANK_1 = 804353
+SHIELDGORE_RANK_7 = 806874
 HOLY_CONSTITUTION = 706323
 HOLY_CONSTITUTION_BASE_POINTS_2 = 29
 VEILED_IN_DARKNESS_RADIUS_YARDS = 100.0
@@ -89,6 +100,15 @@ CHAKRA_OF_LIGHT_BASE_POINTS = 49
 ARMOR_OF_FAITH = 804930
 ARMOR_OF_FAITH_FORMULA = 801546
 ARMOR_OF_FAITH_BASE_POINTS, ARMOR_OF_FAITH_PER_LEVEL, ARMOR_OF_FAITH_BASE_LEVEL = 165, 1.4, 31
+SERPENTS_FANG = 552783
+EPOCH, CHRONOMANCER_CLASS_AURA = 504575, 887010
+EPOCH_HEAL_TEXT = '${($m1+0+$SP*0.5)*((100+$887010ppl3)/100)}'
+HUMAN, CHRONOMANCER, EPOCH_SKILL_LINE, REFERENCE_SKILL = 1, 22, 81, 300.0
+LEVEL_60_CHRONOMANCER = replace(LEVEL_60_TEMPLAR, race=HUMAN, class_id=CHRONOMANCER,
+                                skills={EPOCH_SKILL_LINE: REFERENCE_SKILL})
+SERPENTS_FANG_HEAL_TEXT = '${$560202m1+$560202ppl1}'
+SERPENTS_FANG_HEAL_BASE_POINTS, SERPENTS_FANG_HEAL_PER_LEVEL = 44, 1.89
+SERPENTS_FANG_HEAL_BASE_LEVEL, SERPENTS_FANG_HEAL_MAX_LEVEL = 4, 10
 RIGHTEOUS_TEMPEST = 807274
 RIGHTEOUS_TEMPEST_PERIOD_MS = 1000
 BLADE_OF_FAITH = 803880
@@ -252,6 +272,13 @@ class ClientDbcTooltipTest(unittest.TestCase):
                          + DIVINE_FORCE_PER_LEVEL_3 * (LEVEL_60_SKILL // 5 - DIVINE_FORCE_BASE_LEVEL) + 0.55 * 313)
         self.assertEqual((value.effect_index, value.spell_id), (2, DIVINE_FORCE))
 
+    def test_a_listed_spell_reads_its_own_points_at_the_character_level(self):
+        listed = replace(SKILLED_TEMPLAR, weapon_subclass=STAFF_SUBCLASS,
+                         character_level_points=frozenset({RECKONING}))
+        self.assertEqual(displayed(self.read(RECKONING, listed), '${$m1+0+$AP*0.175+$STA*0.5}').value,
+                         RECKONING_BASE_POINTS + 1 + RECKONING_PER_LEVEL * (60 - RECKONING_BASE_LEVEL)
+                         + 0.175 * 313 + 0.5 * SKILLED_TEMPLAR.stats[2])
+
     def test_unmeasured_skill_keeps_the_token_unreadable(self):
         readout = self.read(DIVINE_FORCE, replace(SKILLED_TEMPLAR, skills={}))
         self.assertEqual(readout.unreadable, ['${$m3+0+$SP*1+$AP*.55} [EffectRealPointsPerLevel[2] of spell 807805: '
@@ -332,6 +359,46 @@ class ClientDbcTooltipTest(unittest.TestCase):
         self.assertNotEqual(scaled, flat + 0.2 * SKILLED_TEMPLAR.ap)
         self.assertAlmostEqual(reading.value, scaled, places=4)
         self.assertEqual(readout.unreadable, [])
+
+    def test_ppl_runs_to_the_caster_level_without_the_class_switch(self):
+        reading = Tooltip(Records(self.dbc), SERPENTS_FANG, LEVEL_60_TEMPLAR).read(SERPENTS_FANG_HEAL_TEXT)
+        expected = (SERPENTS_FANG_HEAL_BASE_POINTS + 1
+                    + SERPENTS_FANG_HEAL_PER_LEVEL * (60 - SERPENTS_FANG_HEAL_BASE_LEVEL))
+        self.assertAlmostEqual(reading.values[0].value, expected, places=3)
+
+    def test_ppl_stops_at_the_max_level_with_the_class_switch(self):
+        capped = replace(LEVEL_60_TEMPLAR, token_reads=frozenset({PER_LEVEL_MAX_LEVEL}))
+        reading = Tooltip(Records(self.dbc), SERPENTS_FANG, capped).read(SERPENTS_FANG_HEAL_TEXT)
+        expected = (SERPENTS_FANG_HEAL_BASE_POINTS + 1
+                    + SERPENTS_FANG_HEAL_PER_LEVEL * (SERPENTS_FANG_HEAL_MAX_LEVEL - SERPENTS_FANG_HEAL_BASE_LEVEL))
+        self.assertAlmostEqual(reading.values[0].value, expected, places=3)
+        self.assertEqual(reading.unreadable, [])
+
+    def test_ppl_below_the_max_level_keeps_the_caster_level_with_the_class_switch(self):
+        low = replace(LEVEL_60_TEMPLAR, level=8, token_reads=frozenset({PER_LEVEL_MAX_LEVEL}))
+        reading = Tooltip(Records(self.dbc), SERPENTS_FANG, low).read(SERPENTS_FANG_HEAL_TEXT)
+        expected = (SERPENTS_FANG_HEAL_BASE_POINTS + 1
+                    + SERPENTS_FANG_HEAL_PER_LEVEL * (8 - SERPENTS_FANG_HEAL_BASE_LEVEL))
+        self.assertAlmostEqual(reading.values[0].value, expected, places=3)
+
+    def epoch_heal(self, caster):
+        return displayed(self.read(EPOCH, caster), EPOCH_HEAL_TEXT).value
+
+    def test_known_aura_factor_reads_one_with_the_class_switch(self):
+        known = replace(LEVEL_60_CHRONOMANCER, token_reads=frozenset({KNOWN_AURA_FACTORS}),
+                        known_auras=frozenset({CHRONOMANCER_CLASS_AURA}))
+        per_level = Tooltip(Records(self.dbc), EPOCH, LEVEL_60_CHRONOMANCER).per_level_points(
+            CHRONOMANCER_CLASS_AURA, 2)
+        self.assertLess(per_level, 0)
+        self.assertAlmostEqual(self.epoch_heal(LEVEL_60_CHRONOMANCER),
+                               self.epoch_heal(known) * (100 + per_level) / 100, places=3)
+
+    def test_known_aura_factor_needs_both_the_switch_and_the_known_aura(self):
+        plain = self.epoch_heal(LEVEL_60_CHRONOMANCER)
+        switch_only = replace(LEVEL_60_CHRONOMANCER, token_reads=frozenset({KNOWN_AURA_FACTORS}))
+        aura_only = replace(LEVEL_60_CHRONOMANCER, known_auras=frozenset({CHRONOMANCER_CLASS_AURA}))
+        self.assertEqual(self.epoch_heal(switch_only), plain)
+        self.assertEqual(self.epoch_heal(aura_only), plain)
 
     def test_amplitude_tokens(self):
         tempest = self.read(RIGHTEOUS_TEMPEST, SKILLED_TEMPLAR)
@@ -458,7 +525,7 @@ def write_fixture(directory: Path, spells: dict[int, dict], variables: dict[int,
         for name, value in fields.items():
             if name in ('Description[enUS]', 'ToolTip[enUS]'):
                 struct.pack_into('<I', row, offsets[name], strings.add(value))
-            elif name.startswith('EffectRealPointsPerLevel'):
+            elif name.startswith(('EffectRealPointsPerLevel', 'EffectDamageMultiplier')):
                 struct.pack_into('<f', row, offsets[name], value)
             else:
                 struct.pack_into('<i', row, offsets[name], value)
@@ -540,6 +607,14 @@ FIXTURE_SPELLS = {
          'EffectChainTarget[0]': 4},
     85: {'Description[enUS]': 'Heals for ${$m1+$bh*0.5}, ${$m1+$BH*0.5}, and ${$m1+$Bh*0.5}.',
          'EffectBasePoints[0]': 99, 'EffectDieSides[0]': 1},
+    86: {'Description[enUS]': 'Strikes for ${$m1+$POWER1*0.1}, ${$POWER1*.45} and ${$m1+$power1*0.1}.',
+         'EffectBasePoints[0]': 99, 'EffectDieSides[0]': 1},
+    87: {'Description[enUS]': 'Each bounce is reduced by ${($f1-1)*100* -1}%, then ${$86f1*10}, $f1 and ${$F1}.',
+         'EffectBasePoints[0]': 99, 'EffectDieSides[0]': 1, 'EffectDamageMultiplier[0]': 0.75},
+    88: {'Description[enUS]': 'Revives with $q1 mana, $89q2%, ${$q1/10} and $q; hits $x targets within $a yds '
+                              'and $89a yds, $n charges. $?a90[|cffffffff][|cffff3232]Coloured|r.',
+         'EffectMiscValue[0]': 1030, 'EffectChainTarget[0]': 3, 'EffectRadiusIndex[0]': 7, 'ProcCharges': 2},
+    89: {'Description[enUS]': 'Helper.', 'EffectMiscValue[1]': 500, 'EffectRadiusIndex[0]': 7},
 }
 FIXTURE_VARIABLES = {
     1: '$bonus=${$m1*2+$PL}\r\n',
@@ -781,6 +856,79 @@ class FixtureTooltipTest(unittest.TestCase):
         ])
         self.assertEqual(readout.unreadable, ['${$m1+$Bh*0.5}'])
 
+    def test_power1_reads_the_caster_maximum_mana_only_when_supplied(self):
+        default_readout = read_tooltip(self.dbc, 86, FIXTURE_CASTER)
+        self.assertEqual(default_readout.values, [])
+        self.assertEqual(default_readout.unreadable,
+                         ['${$m1+$POWER1*0.1}', '${$POWER1*.45}', '${$m1+$power1*0.1}'])
+        readout = read_tooltip(self.dbc, 86, replace(FIXTURE_CASTER, max_mana=1000.0))
+        self.assertEqual(readout.values, [
+            Displayed('${$m1+$POWER1*0.1}', 200.0, 0, 'flat', 86),
+            Displayed('${$POWER1*.45}', 450.0, None, 'flat', None),
+        ])
+        self.assertEqual(readout.unreadable, ['${$m1+$power1*0.1}'])
+        richer = read_tooltip(self.dbc, 86, replace(FIXTURE_CASTER, max_mana=2000.0))
+        self.assertEqual([shown.value for shown in richer.values], [300.0, 900.0])
+
+    def test_damage_multiplier_reads_effect_damage_multiplier_only_for_an_opted_in_caster(self):
+        default_readout = read_tooltip(self.dbc, 87, FIXTURE_CASTER)
+        self.assertEqual(default_readout.values, [])
+        self.assertEqual(default_readout.unreadable, ['${($f1-1)*100* -1}', '${$86f1*10}', '$f1', '${$F1}'])
+        readout = read_tooltip(self.dbc, 87, replace(FIXTURE_CASTER, readers=frozenset({'f'})))
+        self.assertEqual(readout.values, [
+            Displayed('${($f1-1)*100* -1}', 25.0, None, 'percent', None),
+            Displayed('${$86f1*10}', 0.0, None, 'flat', None),
+        ])
+        self.assertEqual(readout.unreadable, ['$f1', '${$F1}'])
+
+    def test_damage_multiplier_follows_the_records(self):
+        spells = {**FIXTURE_SPELLS, 87: {**FIXTURE_SPELLS[87], 'EffectDamageMultiplier[0]': 0.5}}
+        with tempfile.TemporaryDirectory() as directory:
+            write_fixture(Path(directory), spells, FIXTURE_VARIABLES)
+            readout = read_tooltip(DataSet(Path(directory)), 87, replace(FIXTURE_CASTER, readers=frozenset({'f'})))
+        self.assertEqual(readout.values[0].value, 50.0)
+
+
+    def test_client_token_reads_stay_unreadable_without_the_class_switches(self):
+        readout = read_tooltip(self.dbc, 88, FIXTURE_CASTER)
+        self.assertEqual(readout.values, [])
+        self.assertEqual(readout.unreadable, [
+            '$q1', '$89q2', '${$q1/10}', '$q', '$x', '$a', '$89a', '$n',
+            '$?a90[|cffffffff][|cffff3232] [$?a90[|cffffffff][|cffff3232] uses an unhandled $? operator (only a '
+            'single sN/SN atom is read)]'])
+
+    def test_client_token_reads_follow_the_class_switches(self):
+        reader = replace(FIXTURE_CASTER, token_reads=frozenset(TOKEN_READS))
+        readout = read_tooltip(self.dbc, 88, reader)
+        self.assertEqual(readout.values, [
+            Displayed('$q1', 1030.0, None, 'misc_value', None),
+            Displayed('$89q2', 500.0, None, 'misc_value', None),
+            Displayed('${$q1/10}', 103.0, None, 'flat', None),
+            Displayed('$q', 1030.0, None, 'misc_value', None),
+            Displayed('$x', 3.0, None, 'count', None),
+            Displayed('$a', 8.0, 0, 'radius_yards', 88),
+            Displayed('$89a', 8.0, None, 'radius_yards', 89),
+            Displayed('$n', 2.0, None, 'count', None),
+        ])
+        self.assertEqual(readout.unreadable, [])
+
+    def test_each_client_token_read_is_its_own_switch(self):
+        misc_only = replace(FIXTURE_CASTER, token_reads=frozenset({'misc_value'}))
+        readout = read_tooltip(self.dbc, 88, misc_only)
+        self.assertEqual([value.text for value in readout.values], ['$q1', '$89q2', '${$q1/10}'])
+        self.assertEqual(readout.unreadable[:5], ['$q', '$x', '$a', '$89a', '$n'])
+        chain_only = replace(FIXTURE_CASTER, token_reads=frozenset({'chain_targets', 'first_effect'}))
+        readout = read_tooltip(self.dbc, 88, chain_only)
+        self.assertEqual([value.text for value in readout.values], ['$x', '$a', '$89a'])
+
+    def test_a_conditional_with_a_number_in_a_branch_is_not_numberless(self):
+        reader = replace(FIXTURE_CASTER, token_reads=frozenset({'numberless_conditionals'}))
+        tooltip = Tooltip(Records(self.dbc), 10, reader)
+        readout = tooltip.read('Deals $?a90[$s2][no] damage.')
+        self.assertEqual(readout.values, [])
+        self.assertEqual(len(readout.unreadable), 1)
+        self.assertEqual(tooltip.read('Deals $?a90[|cffffffff][]damage.'), Readout([], []))
+
 
 class StreamedTextTests(unittest.TestCase):
     def updates(self, files: dict[str, str]) -> Path:
@@ -870,6 +1018,16 @@ class WitchHunterExtraTooltipTest(unittest.TestCase):
         self.assertEqual(readout.unreadable, [])
         self.assertEqual(readout.values, [Displayed('$d', -1.0, None, 'duration_ms')])
 
+    def test_lower_case_spirit_reads_the_effective_spirit_like_upper_case(self):
+        with tempfile.TemporaryDirectory() as directory:
+            write_fixture(Path(directory), {
+                10: {'Description[enUS]': 'Deals ${$m1+0+$spi*0.1} and ${$m1+0+$SPI*0.1}.', 'EffectBasePoints[0]': 9,
+                     'EffectDieSides[0]': 1},
+            }, {})
+            readout = read_tooltip(DataSet(Path(directory)), 10, FIXTURE_CASTER)
+            self.assertEqual(readout.unreadable, [])
+            self.assertEqual([value.value for value in readout.values], [10 + 40 * 0.1, 10 + 40 * 0.1])
+
     def test_zero_duration_token_stays_unreadable(self):
         with tempfile.TemporaryDirectory() as directory:
             write_fixture(Path(directory), {
@@ -878,6 +1036,39 @@ class WitchHunterExtraTooltipTest(unittest.TestCase):
             readout = read_tooltip(DataSet(Path(directory)), 10, FIXTURE_CASTER)
             self.assertEqual(readout.values, [])
             self.assertEqual(readout.unreadable, ['$d'])
+
+
+@unittest.skipUnless(DBC_DIR.is_dir(), f'client DBC set not found at {DBC_DIR}')
+class ReplacementRankTooltipTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.dbc = DataSet(DBC_DIR)
+
+    def read(self, spell_id, replacement_ranks=()):
+        caster = replace(LEVEL_60_TEMPLAR, ap=0.0, replacement_ranks=replacement_ranks)
+        values = read_tooltip(self.dbc, spell_id, caster).values
+        return [(value.text, value.value, value.spell_id) for value in values]
+
+    def test_an_embedded_replacement_reads_the_rank_reached_at_the_caster_level(self):
+        self.assertEqual(self.read(WARBRINGER_TALENT, ((WARBRINGER_RANK_1, WARBRINGER_RANK_6),))[:2],
+                         [('$s2', 65.0, WARBRINGER_RANK_6), ('${$m1+0}', 83.0, WARBRINGER_RANK_6)])
+        self.assertEqual(self.read(SHIELDGORE_TALENT, ((SHIELDGORE_RANK_1, SHIELDGORE_RANK_7),)),
+                         [('${$m2+0+$AP*.35}', 171.0, SHIELDGORE_RANK_7)])
+
+    def test_an_embedded_code_chained_rank_reads_the_rank_reached_at_the_caster_level(self):
+        def damage_source(replacement_ranks):
+            caster = replace(LEVEL_60_TEMPLAR, ap=0.0, replacement_ranks=replacement_ranks)
+            return [entry for entry in read_tooltip(self.dbc, ECHO_OF_NOZDORMU_TALENT, caster).unreadable
+                    if entry.startswith('${$m1+0+$SP*1.05}')]
+
+        self.assertIn(f'of spell {ECHO_OF_NOZDORMU_RANK_1}:', damage_source(())[0])
+        self.assertIn(f'of spell {ECHO_OF_NOZDORMU_RANK_10}:',
+                      damage_source(((ECHO_OF_NOZDORMU_RANK_1, ECHO_OF_NOZDORMU_RANK_10),))[0])
+
+    def test_without_a_replacement_chain_the_embedded_rank_one_is_read(self):
+        self.assertEqual(self.read(WARBRINGER_TALENT)[:2],
+                         [('$s2', 65.0, WARBRINGER_RANK_1), ('${$m1+0}', 2.0, WARBRINGER_RANK_1)])
+        self.assertEqual(self.read(SHIELDGORE_TALENT), [('${$m2+0+$AP*.35}', 23.0, SHIELDGORE_RANK_1)])
 
 
 if __name__ == '__main__':

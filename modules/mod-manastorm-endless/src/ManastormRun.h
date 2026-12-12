@@ -6,7 +6,11 @@
 
 #include <array>
 #include <algorithm>
+#include <cstddef>
+#include <deque>
 #include <limits>
+#include <mutex>
+#include <optional>
 #include <unordered_set>
 #include <vector>
 #include <unordered_map>
@@ -81,6 +85,10 @@ public:
 
     ObjectGuid::LowType GetOwnerGuid() const { return _ownerGuid; }
     std::vector<ObjectGuid::LowType> const& GetMembers() const { return _members; }
+    bool HasMember(ObjectGuid::LowType guid) const
+    {
+        return std::find(_members.begin(), _members.end(), guid) != _members.end();
+    }
 
     struct MemberStageXPState
     {
@@ -416,10 +424,21 @@ public:
         ObjectGuid::LowType guid,
         GadgetSlots const& slots)
     {
-        _memberGadgetLoadouts[guid] = slots;
+        auto const itr = _memberGadgetLoadouts.find(guid);
+        if (itr != _memberGadgetLoadouts.end())
+            itr->second = slots;
+        else
+            _memberGadgetLoadouts.emplace(guid, slots);
     }
 
-    bool IsGadgetEquipped(
+    bool HasMemberGadgetLoadout(
+        ObjectGuid::LowType guid) const
+    {
+        return _memberGadgetLoadouts.find(guid) !=
+            _memberGadgetLoadouts.end();
+    }
+
+    std::optional<bool> TryIsGadgetEquipped(
         ObjectGuid::LowType guid,
         uint32 spellId) const
     {
@@ -427,16 +446,23 @@ public:
             _memberGadgetLoadouts.find(guid);
 
         if (itr == _memberGadgetLoadouts.end())
-            return false;
+            return std::nullopt;
 
-        for (uint32 slotSpell :
-            itr->second)
+        for (uint32 slotSpell : itr->second)
         {
             if (slotSpell == spellId)
                 return true;
         }
 
         return false;
+    }
+
+    bool IsGadgetEquipped(
+        ObjectGuid::LowType guid,
+        uint32 spellId) const
+    {
+        return TryIsGadgetEquipped(guid, spellId)
+            .value_or(false);
     }
 
     uint8 GetResurrectionCharges() const
@@ -658,6 +684,112 @@ public:
         _objectiveCreatureGuid.Clear();
     }
 
+    struct GridAnchor
+    {
+        float X = 0.0f;
+        float Y = 0.0f;
+        uint32 GridId = 0;
+    };
+
+    void ClearStageGridPreload()
+    {
+        _pendingPreloadGrids.clear();
+        _queuedPreloadGridIds.clear();
+    }
+
+    bool EnqueuePreloadGrid(GridAnchor const& anchor)
+    {
+        if (!_queuedPreloadGridIds.insert(anchor.GridId).second)
+            return false;
+
+        _pendingPreloadGrids.push_back(anchor);
+        return true;
+    }
+
+    bool PopPreloadGrid(GridAnchor& anchor)
+    {
+        if (_pendingPreloadGrids.empty())
+            return false;
+
+        anchor = _pendingPreloadGrids.front();
+        _pendingPreloadGrids.pop_front();
+        _queuedPreloadGridIds.erase(anchor.GridId);
+        return true;
+    }
+
+    bool HasPendingPreloadGrids() const
+    {
+        return !_pendingPreloadGrids.empty();
+    }
+
+    std::size_t GetPendingPreloadGridCount() const
+    {
+        return _pendingPreloadGrids.size();
+    }
+
+    void ClearPendingActivationCreatures()
+    {
+        _pendingActivationCreatures.clear();
+        _queuedActivationCreatures.clear();
+    }
+
+    void ClearStageActivationState()
+    {
+        _scaledStageCreatures.clear();
+        _stageCompletionPending = false;
+        ClearPendingActivationCreatures();
+    }
+
+    bool IsStageCompletionPending() const { return _stageCompletionPending; }
+    void SetStageCompletionPending(bool pending) { _stageCompletionPending = pending; }
+
+    bool MarkStageCreatureScaled(ObjectGuid guid)
+    {
+        if (guid.IsEmpty())
+            return false;
+
+        return _scaledStageCreatures.insert(guid).second;
+    }
+
+    bool IsStageCreatureScaled(ObjectGuid guid) const
+    {
+        return _scaledStageCreatures.find(guid) != _scaledStageCreatures.end();
+    }
+
+    bool EnqueuePendingActivationCreature(ObjectGuid guid)
+    {
+        if (guid.IsEmpty() ||
+            IsStageCreatureScaled(guid) ||
+            !_queuedActivationCreatures.insert(guid).second)
+        {
+            return false;
+        }
+
+        _pendingActivationCreatures.push_back(guid);
+        return true;
+    }
+
+    bool PopPendingActivationCreature(ObjectGuid& guid)
+    {
+        if (_pendingActivationCreatures.empty())
+            return false;
+
+        guid = _pendingActivationCreatures.front();
+        _pendingActivationCreatures.pop_front();
+        _queuedActivationCreatures.erase(guid);
+        return true;
+    }
+
+    bool HasPendingActivationCreatures() const
+    {
+        return !_pendingActivationCreatures.empty();
+    }
+
+    std::size_t GetPendingActivationCreatureCount() const
+    {
+        return _pendingActivationCreatures.size();
+    }
+
     bool RegisterStageCreature(ObjectGuid guid)
     {
         return _stageCreatureGuids.insert(guid).second;
@@ -666,6 +798,8 @@ public:
     void UnregisterStageCreature(ObjectGuid guid)
     {
         _stageCreatureGuids.erase(guid);
+        _scaledStageCreatures.erase(guid);
+        _queuedActivationCreatures.erase(guid);
     }
 
     bool TryMarkTrashHeartRoll(ObjectGuid guid)
@@ -711,6 +845,91 @@ public:
     std::unordered_map<ObjectGuid, uint32> const& GetActiveHeartGuids() const
     {
         return _activeHeartGuids;
+    }
+
+    void RegisterActiveAffixHelper(
+        ObjectGuid const& guid,
+        uint32 entry)
+    {
+        if (guid.IsEmpty() || entry == 0)
+        {
+            return;
+        }
+
+        std::lock_guard<std::mutex> guard(_affixHelperLock.Mutex);
+        auto [it, inserted] =
+            _activeAffixHelperEntries.emplace(guid, entry);
+        if (inserted)
+        {
+            ++_activeAffixHelperCounts[entry];
+        }
+        else if (it->second != entry)
+        {
+            auto prevIt = _activeAffixHelperCounts.find(it->second);
+            if (prevIt != _activeAffixHelperCounts.end())
+            {
+                if (prevIt->second <= 1)
+                {
+                    _activeAffixHelperCounts.erase(prevIt);
+                }
+                else
+                {
+                    --prevIt->second;
+                }
+            }
+            it->second = entry;
+            ++_activeAffixHelperCounts[entry];
+        }
+    }
+
+    void UnregisterActiveAffixHelper(
+        ObjectGuid const& guid)
+    {
+        if (guid.IsEmpty())
+        {
+            return;
+        }
+
+        std::lock_guard<std::mutex> guard(_affixHelperLock.Mutex);
+        auto it = _activeAffixHelperEntries.find(guid);
+        if (it == _activeAffixHelperEntries.end())
+        {
+            return;
+        }
+
+        auto countIt = _activeAffixHelperCounts.find(it->second);
+        if (countIt != _activeAffixHelperCounts.end())
+        {
+            if (countIt->second <= 1)
+            {
+                _activeAffixHelperCounts.erase(countIt);
+            }
+            else
+            {
+                --countIt->second;
+            }
+        }
+        _activeAffixHelperEntries.erase(it);
+    }
+
+    std::size_t GetActiveAffixHelperCount() const
+    {
+        std::lock_guard<std::mutex> guard(_affixHelperLock.Mutex);
+        return _activeAffixHelperEntries.size();
+    }
+
+    std::size_t GetActiveAffixHelperCount(uint32 entry) const
+    {
+        std::lock_guard<std::mutex> guard(_affixHelperLock.Mutex);
+        auto it = _activeAffixHelperCounts.find(entry);
+        return it != _activeAffixHelperCounts.end() ? it->second : 0;
+    }
+
+    void ClearActiveAffixHelpers()
+    {
+        std::lock_guard<std::mutex> guard(_affixHelperLock.Mutex);
+        _activeAffixHelperEntries.clear();
+        _activeAffixHelperCounts.clear();
     }
 
     uint32 IncrementTreasureTrashKills()
@@ -1067,6 +1286,12 @@ private:
     bool _startRequested = false;
     ObjectGuid _objectiveCreatureGuid;
     std::unordered_set<ObjectGuid> _stageCreatureGuids;
+    std::deque<GridAnchor> _pendingPreloadGrids;
+    std::unordered_set<uint32> _queuedPreloadGridIds;
+    std::unordered_set<ObjectGuid> _scaledStageCreatures;
+    std::deque<ObjectGuid> _pendingActivationCreatures;
+    std::unordered_set<ObjectGuid> _queuedActivationCreatures;
+    bool _stageCompletionPending = false;
     std::unordered_set<ObjectGuid> _trashHeartRolls;
 
     // Treasure Keeper is a separate special-encounter reward path.
@@ -1104,9 +1329,23 @@ private:
         std::unordered_set<uint32>>
         _creatureAffixIds;
 
+    struct AffixHelperLock
+    {
+        mutable std::mutex Mutex;
+
+        AffixHelperLock() = default;
+        AffixHelperLock(AffixHelperLock const&) noexcept {}
+        AffixHelperLock& operator=(AffixHelperLock const&) noexcept { return *this; }
+        AffixHelperLock(AffixHelperLock&&) noexcept {}
+        AffixHelperLock& operator=(AffixHelperLock&&) noexcept { return *this; }
+    };
+
     // Exact runtime Heart GUIDs mapped to remaining pickup arm time in ms.
     // A Heart cannot be consumed until this countdown reaches 0.
     std::unordered_map<ObjectGuid, uint32> _activeHeartGuids;
+    AffixHelperLock _affixHelperLock;
+    std::unordered_map<ObjectGuid, uint32> _activeAffixHelperEntries;
+    std::unordered_map<uint32, std::size_t> _activeAffixHelperCounts;
 
     // Bits 0..8 represent boss thresholds 10%..90%.
     uint16 _bossHeartThresholdMask = 0;

@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "Consuming Blade raises Gore's crit chance and expertise (#898)",
-  "contract": "Consuming Blade 707388 reads 'Increases the critical strike chance of Gore by 25% and your expertise by 5' (bindmysoul.com/conquest/talents.normalized.json, fetchedAt 2026-07-22T23:10:31.369Z). Effect 0 is aura 107 (SPELL_AURA_ADD_FLAT_MODIFIER), MiscValue 7 (SPELLMOD_CRITICAL_CHANCE), BasePoints 25, classmask (0,64,0) matching Gore's own family flags. Effect 1 is the native aura 240 (SPELL_AURA_MOD_EXPERTISE), BasePoints 5. At level 60 the owned Gore rank is 680944 (AscensionSpellProgressionData.h).",
+  "contract": "Consuming Blade 707388 reads 'Increases the critical strike chance of Gore by $s1%'; server Spell.dbc (/srv/coa/server-data/dbc, sha256 4e4ed9ba) Effect[0] aura 107 MiscValue 7, BasePoints 29 + DieSides 1 = 30, and Effect[1] aura 240 BasePoints 4 + 1 = 5. The installed DBC wins over the older community text '25%' (bindmysoul 2026-07-22). The class contract keeps effect 0 as aura 107 (SPELL_AURA_ADD_FLAT_MODIFIER), MiscValue 7 (SPELLMOD_CRITICAL_CHANCE), amount 30, classmask (0,64,0) matching Gore's own family flags, and effect 1 as SPELL_AURA_MOD_EXPERTISE 5. At level 60 the owned Gore rank is 680944 (AscensionSpellProgressionData.h).",
   "timeout_ms": 90000,
   "players": [
     {
@@ -26,8 +26,8 @@
       "actor": "knight", "metric": "aura", "spell": 707388, "equals": 1
     },
     {
-      "action": "assert", "label": "CONTRACT: Gore gains 25 crit percentage points",
-      "actor": "knight", "metric": "spell_modifier", "spell": 680944, "op": 7, "base": 0, "equals": 25
+      "action": "assert", "label": "CONTRACT: Gore gains 30 crit percentage points",
+      "actor": "knight", "metric": "spell_modifier", "spell": 680944, "op": 7, "base": 0, "equals": 30
     },
     {
       "action": "assert", "label": "REGRESSION: an unrelated family spell is untouched",

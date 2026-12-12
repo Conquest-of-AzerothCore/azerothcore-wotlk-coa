@@ -1,0 +1,180 @@
+{
+  "schema": 1,
+  "name": "Necropile 6-piece stacks Swift Harvest on nearby deaths",
+  "contract": [
+    "The Necropile 6-piece bonus 823715 reads 'Whenever a nearby enemy dies, your haste increases by $823703s1%.",
+    "Stacks up to $823703u times and lasts $823703d.' CoA's tier set harvest (AscensionTierSetHarvest) already",
+    "grants each listed bonus's trigger spell to every player within 40 yards when a hostile creature dies; the",
+    "Magister bonus 823711 uses the same Swift Harvest buff 823703, but 823715 was not listed, so the Necropile",
+    "kill buff never appeared. A Mage kills a dummy before the bonus is applied",
+    "(CONTROL: no stack), then two dummies with only 823715 on: the first kill gives one stack of 823703 and the",
+    "second two. Before the repair both kills with the bonus leave 823703 absent, so the discriminating checks",
+    "fail."
+  ],
+  "timeout_ms": 60000,
+  "players": [
+    {
+      "id": "m",
+      "race": 1,
+      "class": 8,
+      "level": 80,
+      "spell_hit_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "control",
+      "owner": "m",
+      "entry": 36,
+      "level": 80,
+      "health": 10,
+      "distance": 6,
+      "stationary": true
+    },
+    {
+      "id": "first",
+      "owner": "m",
+      "entry": 36,
+      "level": 80,
+      "health": 10,
+      "distance": 8,
+      "stationary": true
+    },
+    {
+      "id": "second",
+      "owner": "m",
+      "entry": 36,
+      "level": 80,
+      "health": 10,
+      "distance": 10,
+      "stationary": true
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let spawn AI settle",
+      "ms": 4000
+    },
+    {
+      "action": "learn",
+      "actor": "m",
+      "spell": 116
+    },
+    {
+      "action": "set_power",
+      "actor": "m",
+      "power": 0,
+      "value": 2000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: no Swift Harvest yet",
+      "actor": "m",
+      "metric": "aura",
+      "spell": 823703,
+      "equals": 0
+    },
+    {
+      "action": "cast",
+      "label": "Kill the control dummy before the bonus is on",
+      "actor": "m",
+      "spell": 116,
+      "target": "control"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the control dummy dies",
+      "actor": "control",
+      "metric": "health",
+      "equals": 0,
+      "within_ms": 6000
+    },
+    {
+      "action": "wait",
+      "label": "Let a harvest that should not happen land",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: a kill without the 6-piece bonus grants no stack",
+      "actor": "m",
+      "metric": "aura",
+      "spell": 823703,
+      "equals": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "Necropile 6-piece bonus",
+      "actor": "m",
+      "spell": 823715,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the 6-piece bonus is active",
+      "actor": "m",
+      "metric": "aura",
+      "spell": 823715,
+      "equals": 1
+    },
+    {
+      "action": "wait",
+      "label": "Global cooldown",
+      "ms": 1600
+    },
+    {
+      "action": "cast",
+      "label": "Kill the first nearby dummy",
+      "actor": "m",
+      "spell": 116,
+      "target": "first"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the first dummy dies",
+      "actor": "first",
+      "metric": "health",
+      "equals": 0,
+      "within_ms": 6000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the first nearby death gives one stack",
+      "actor": "m",
+      "metric": "aura_stacks",
+      "spell": 823703,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "wait",
+      "label": "Global cooldown",
+      "ms": 1600
+    },
+    {
+      "action": "cast",
+      "label": "Kill the second nearby dummy",
+      "actor": "m",
+      "spell": 116,
+      "target": "second"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the second dummy dies",
+      "actor": "second",
+      "metric": "health",
+      "equals": 0,
+      "within_ms": 6000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the second nearby death stacks it to two",
+      "actor": "m",
+      "metric": "aura_stacks",
+      "spell": 823703,
+      "equals": 2,
+      "within_ms": 2000
+    }
+  ]
+}

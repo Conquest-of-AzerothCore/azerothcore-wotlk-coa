@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "name": "Noctis Blade heals for the percent its tooltip reads from the passive (#4578)",
-  "contract": "Every Noctis Blade rank's tooltip reads 'healing you for ${$574336m1}% of the damage dealt'. In the client's Spell.dbc (2026-09-17) spell 574336 'Noctis Blade Heal Passive' effect 0 has BasePoints 99 and DieSides 1, so $m1 is 100: the heal equals the damage dealt. Heal spell 574337 is SPELL_DAMAGE_CLASS_NONE, which SpellHealingBonusDone and the crit calculation both leave untouched, so the caster's health gain is exactly the cast's dealt damage times the passive's percent. The scenario measures the enemy's health loss and the caster's health gain with the same 'health' metric and asserts gain / loss = 1.0; a hardcoded 50% (the pre-2026-09-17 value) reads 0.5.",
+  "name": "Noctis Blade heals for 100% of the damage dealt (#4578)",
+  "contract": "Every Noctis Blade rank's Spell.dbc tooltip reads 'healing you for ${$574336m1}% of the damage dealt'. 574336 ('Noctis Blade Heal Passive') effect 0 has BasePoints 99 + DieSides 1 = 100 in Spell.dbc. Heal spell 574337 is SPELL_DAMAGE_CLASS_NONE, which SpellHealingBonusDone and the crit calculation both leave untouched, so the caster's health gain is 100% of the cast's dealt damage. The scenario measures the enemy's health loss and the caster's health gain with the same 'health' metric and asserts gain / loss = -1.00.",
   "timeout_ms": 60000,
   "players": [
     {

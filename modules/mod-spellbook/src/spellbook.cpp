@@ -59,6 +59,7 @@
 #include "AscensionFelsworn.h"
 #include "AscensionGuardianCompletion.h"
 #include "AscensionPyromancerData.h"
+#include "AscensionStarcaller.h"
 #include "AscensionSpellProgressionData.h"
 #include "AscensionTalentReplacementData.h"
 #include "AscensionTrainerProficiency.h"
@@ -247,6 +248,33 @@ namespace
             sSpellMgr->GetFirstSpellInChain(spellId) == 800792;
     }
 
+    /// Whether a held Witch Doctor ladder is shown to the client under a temporary
+    /// replacement (Shadowhunting's Malefic Arrow over Malefic Wrath). The client's spellbook
+    /// then lacks the held ranks and would redraw their rows as learnable.
+    bool HeldUnderTemporaryReplacement(Player* player, uint32 spellId)
+    {
+        if (!player || player->getClass() != CLASS_WITCH_DOCTOR || !HasRankOrBetter(player, spellId))
+            return false;
+
+        if (player->GetTemporarySpellReplacement(spellId) != spellId)
+            return true;
+
+        for (SpellInfo const* rank = sSpellMgr->GetSpellInfo(sSpellMgr->GetFirstSpellInChain(spellId)); rank;
+             rank = rank->GetNextRankSpell())
+            if (player->HasSpell(rank->Id) && player->GetTemporarySpellReplacement(rank->Id) != rank->Id)
+                return true;
+
+        return false;
+    }
+
+    /// The prerequisite as the client's spellbook holds it.
+    uint32 ClientRequiredAbility(Player* player, uint32 requiredAbility)
+    {
+        if (!requiredAbility || player->getClass() != CLASS_WITCH_DOCTOR)
+            return requiredAbility;
+        return player->GetTemporarySpellReplacement(requiredAbility);
+    }
+
     bool CanLearnTalentReplacement(Player* player, uint32 spellId)
     {
         if (player->getClass() == CLASS_PYROMANCER &&
@@ -288,7 +316,8 @@ namespace
                 return;
             if (windowView && requiredLevel > maxPlayerLevel)
                 return;
-            if (!AscensionFelsworn::CanLearnRift(player, spellId))
+            if (!AscensionFelsworn::CanLearnRift(player, spellId) ||
+                !AscensionStarcaller::CanLearnMount(player, spellId))
                 return;
             if (windowView && classId == CLASS_FLESHWARDEN && player->HasAura(301302) &&
                 sSpellMgr->GetFirstSpellInChain(spellId) == 801016)
@@ -311,6 +340,9 @@ namespace
             // A spell a talent currently replaces is held under its replacement, which the
             // client's own spellbook shows instead, so it would draw the row as learnable.
             if (windowView && AscensionTrainerProficiency::ReplacedByTalent(player, spellId))
+                return;
+
+            if (windowView && HeldUnderTemporaryReplacement(player, spellId))
                 return;
 
             if (windowView && !CanLearnTalentReplacement(player, spellId))
@@ -541,7 +573,7 @@ namespace
             data << uint8(row.RequiredLevel);
             data << int32(row.SkillLine);
             data << int32(0);                // no skill value requirement, see above
-            data << uint32(row.RequiredAbility) << uint32(0) << uint32(0);
+            data << uint32(ClientRequiredAbility(player, row.RequiredAbility)) << uint32(0) << uint32(0);
         }
 
         data << std::string(GREETING);
@@ -684,6 +716,7 @@ namespace
         if (found == rows.end())
         {
             if (!AscensionFelsworn::CanLearnRift(player, wanted) ||
+                !AscensionStarcaller::CanLearnMount(player, wanted) ||
                 !CanLearnTalentReplacement(player, wanted) ||
                 ReplacedByEchoOfNozdormu(player, wanted) ||
                 AscensionTrainerProficiency::ReplacedByTalent(player, wanted) ||
@@ -879,21 +912,32 @@ namespace
 /// SMSG_SUPERCEDED_SPELL is how a temporary spell replacement swaps the client's bars, and the client
 /// announces the spell it swaps in as "learned" when that spell is notable. A talent's variant (Spirit
 /// Volley, Falconstrike) carries no notable bit, but the book spell it hands back when it ends
-/// (Reclamation, Quick Shot) does, so every revert drew the "New Spell Learned" toast. The spell is
-/// muted for exactly that one notice and made notable again right after it.
+/// (Reclamation, Quick Shot) does, so every revert drew the "New Spell Learned" toast. Muting it once for
+/// the session keeps repeated combat swaps free of client SpellCustomAttr rebuilds, and forgetting the spell
+/// restores its notable bit so a later genuine learn still announces.
 class spellbook_swap_notice final : public PlayerScript
 {
 public:
     spellbook_swap_notice() : PlayerScript("spellbook_swap_notice",
-                                           {PLAYERHOOK_ON_TEMPORARY_SPELL_REPLACEMENT_NOTICE}) { }
+                                           {PLAYERHOOK_ON_TEMPORARY_SPELL_REPLACEMENT_NOTICE,
+                                            PLAYERHOOK_ON_FORGOT_SPELL,
+                                            PLAYERHOOK_ON_LOGOUT}) { }
 
     void OnPlayerTemporarySpellReplacementNotice(Player *player, uint32 /*previous*/, uint32 replacement,
                                                  bool sent) override
     {
-        if (sent)
-            SpellbookNotify::Unmute(player, replacement);
-        else
+        if (!sent)
             SpellbookNotify::Mute(player, replacement);
+    }
+
+    void OnPlayerForgotSpell(Player *player, uint32 spellId) override
+    {
+        SpellbookNotify::OnForgotSpell(player, spellId);
+    }
+
+    void OnPlayerLogout(Player *player) override
+    {
+        SpellbookNotify::OnLogout(player);
     }
 };
 

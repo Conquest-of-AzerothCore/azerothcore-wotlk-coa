@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "name": "Case teardown removes an unowned summon moved into the lane phase: consumer",
+  "contract": [
+    "The producer leaves a living Faceless Destroyer 50263, summoned without a summoner and moved into its lane",
+    "phase, at the lane's start position. Its teardown must remove it. A fresh Cultist reusing the same lane phase",
+    "must find no Destroyer within 60 yards and must start out of combat. The mandatory companion checker requires",
+    "both completed cases in order, on the same server batch and phase."
+  ],
+  "timeout_ms": 90000,
+  "players": [
+    { "id": "cultist", "race": 1, "class": 25, "level": 60 }
+  ],
+  "steps": [
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the reused lane phase holds no Faceless Destroyer from the previous case",
+      "actor": "cultist",
+      "metric": "nearby_creature_count",
+      "entry": 50263,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "The fresh character starts out of combat",
+      "actor": "cultist",
+      "metric": "combat",
+      "equals": 0
+    }
+  ]
+}

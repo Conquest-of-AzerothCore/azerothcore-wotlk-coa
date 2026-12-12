@@ -10,6 +10,9 @@
 class Player;
 class Unit;
 class Spell;
+class Aura;
+class AuraEffect;
+struct SpellModifier;
 namespace AscensionTemplar
 {
 struct TemplarState
@@ -21,7 +24,10 @@ struct TemplarState
     uint32 argent = 0;
     bool event = false;
     bool oath = false;
+    SpellModifier* breakerDamageMod = nullptr;
+    SpellModifier* upheavalDamageMod = nullptr;
 };
+constexpr uint32 TEMPLAR_NON_UPHEAVAL_BREAKER_MASK_WORD2 = 1u << 12;
 Player* Owner(Unit const* unit);
 TemplarState& State(Player* player);
 bool Named(SpellInfo const* info, uint32 root);
@@ -49,6 +55,9 @@ void Replacement(Player* player, uint32 root, uint32 replacement);
 void GrantOath(Player* player, uint32 oath);
 void SyncOaths(Player* player);
 void ClearOaths(Player* player);
+bool IsBreakerDamageAura(uint32 spellId);
+void SyncBreakerDamageMods(Player* player, AuraEffect const* overrideEff = nullptr, int32 overrideAmount = 0);
+void ClearBreakerDamageMods(Player* player);
 void Delay(Player* player, uint32 amount);
 void ReduceDebt(Player* player, uint32 percent, bool oneTick = false);
 void Zealotry(Player* player, Unit* target, bool repeat = false);

@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "name": "Honor gear bought from Lieutenant Thorne is refundable, not sold for gold",
+  "contract": [
+    "#12881: the Corporal's and Grunt's honor gear lacked ITEM_FLAG_ITEM_PURCHASE_RECORD, so a bought piece was not",
+    "refundable and a right click sold it to the vendor for gold. rev_20261207_12881 sets the flag on all 79 pieces",
+    "of Lieutenant Thorne 48051 and Captain Korgash 49050, as on live. Corporal's Mooncloth Boots 861931 cost 1500",
+    "honor (ItemExtendedCost 28002). With the flag the purchase keeps a refund record: a sell request is refused",
+    "(the boots stay and no gold is paid) and a refund returns the 1500 honor."
+  ],
+  "timeout_ms": 60000,
+  "location": {"map": 0, "x": -8771.9, "y": 412.5, "z": 103.921, "o": 1.57},
+  "players": [
+    {"id": "hero", "race": 1, "class": 5, "level": 60}
+  ],
+  "creatures": [
+    {"id": "corporal", "owner": "hero", "entry": 48051, "faction": 35, "level": 60, "distance": 2}
+  ],
+  "steps": [
+    {"action": "wait", "ms": 500},
+    {"action": "set_honor", "actor": "hero", "value": 1500},
+    {"action": "set_money", "actor": "hero", "value": 0},
+    {"action": "client_packet", "actor": "hero", "opcode": 414, "fields": [{"actor_guid": "corporal"}],
+     "consumed": false},
+    {"action": "assert", "label": "Corporal's Mooncloth Boots cost 1500 honor", "actor": "hero",
+     "metric": "vendor_extended_cost", "item": 861931, "equals": 28002, "within_ms": 2000},
+    {"action": "client_packet", "label": "Buy Corporal's Mooncloth Boots", "actor": "hero", "opcode": 418,
+     "consumed": false,
+     "fields": [{"actor_guid": "corporal"}, {"u32": 861931}, {"vendor_slot": 861931}, {"u32": 1}, {"u8": 0}]},
+    {"action": "assert", "label": "The purchase is made", "actor": "hero", "metric": "item_count", "item": 861931,
+     "equals": 1, "within_ms": 2000},
+    {"action": "assert", "label": "The 1500 honor is spent", "actor": "hero", "metric": "honor_points",
+     "equals": 0},
+
+    {"action": "client_packet", "label": "Sell the boots back", "actor": "hero", "opcode": 416, "consumed": false,
+     "fields": [{"actor_guid": "corporal"}, {"item_guid": 861931}, {"u32": 1}]},
+    {"action": "wait", "ms": 1000},
+    {"action": "assert", "label": "DISCRIMINATING: the refundable boots are not sold", "actor": "hero",
+     "metric": "item_count", "item": 861931, "equals": 1},
+    {"action": "assert", "label": "DISCRIMINATING: no gold is paid for them", "actor": "hero",
+     "metric": "carried_money", "equals": 0},
+
+    {"action": "client_packet", "label": "Refund the boots", "actor": "hero", "opcode": 1204, "consumed": false,
+     "fields": [{"item_guid": 861931}]},
+    {"action": "assert", "label": "The boots are gone", "actor": "hero", "metric": "item_count", "item": 861931,
+     "equals": 0, "within_ms": 2000},
+    {"action": "assert", "label": "The 1500 honor is back", "actor": "hero", "metric": "honor_points",
+     "equals": 1500}
+  ]
+}

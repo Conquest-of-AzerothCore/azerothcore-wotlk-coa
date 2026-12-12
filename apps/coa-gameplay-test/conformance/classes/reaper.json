@@ -215,7 +215,7 @@
   ],
   "excluded_extra_spells": [
     {
-      "spell": 552011,
+      "spell": 560034,
       "name": "Resilient Constitution",
       "reason": "Shared stock passive granted to every class (ClassSpells L1, LiveBaseline, trainer_spell L1); its tooltip is class-neutral and the Reaper kit listing does not hold it; Necromancer owner ruling Q-n1 covers Necromancer only"
     }
@@ -2084,7 +2084,7 @@
       "label_suffix": "crit_damage",
       "quote": "Increases your critical stike damage by $s1%.",
       "observe_spell": 573303,
-      "expected": 1.1,
+      "expected": 1.05,
       "critical": true,
       "force_crit": "melee",
       "control": {},
@@ -2095,7 +2095,7 @@
       },
       "trials": 117,
       "void_on_cast_failure": true,
-      "expected_source": "504560 Effect[0] aura 163 SPELL_AURA_MOD_CRIT_DAMAGE_BONUS, MiscValue 127 (all schools), BasePoints 9 + 1 = 10 ($s1). Unit::SpellCriticalDamageBonus (Unit.cpp) applies AddPct(crit_bonus, 10) to the whole crit total (2x of a melee hit), so a crit does 2.2x instead of 2.0x: whole-hit ratio 1.1 (Felsworn Elemental Bane 704607 crit_damage shape). Forced melee crits of Reap 573303, critical hits only, without and with 504560 learned; a same-spell ratio run under M-r1-10.",
+      "expected_source": "504560 Effect[0] aura 163 SPELL_AURA_MOD_CRIT_DAMAGE_BONUS, MiscValue 127 (all schools), BasePoints 9 + 1 = 10 ($s1). Live Ascension CoA combat logs behind ADR 1441 establish bonus-only scaling on the 100% melee crit bonus (applied for forced melee crits of Reap 573303 in Unit::CalculateSpellDamageTaken's melee branch), so +10% raises a crit from 2.00x to 2.10x: ratio 1.05. Forced melee crits of Reap 573303, critical hits only, without and with 504560 learned; a same-spell ratio run under M-r1-10.",
       "min_trials": 117,
       "parts": 2
     },
@@ -2107,7 +2107,7 @@
       "label_suffix": "crit_damage",
       "quote": "Increases your critical stike damage by $s1%.",
       "observe_spell": 573303,
-      "expected": 1.2,
+      "expected": 1.1,
       "critical": true,
       "force_crit": "melee",
       "control": {},
@@ -2118,7 +2118,7 @@
       },
       "trials": 133,
       "void_on_cast_failure": true,
-      "expected_source": "504880 Effect[0] aura 163 SPELL_AURA_MOD_CRIT_DAMAGE_BONUS, MiscValue 127 (all schools), BasePoints 19 + 1 = 20 ($s1). Unit::SpellCriticalDamageBonus (Unit.cpp) applies AddPct(crit_bonus, 20) to the whole crit total (2x of a melee hit), so a crit does 2.4x instead of 2.0x: whole-hit ratio 1.2 (Felsworn Elemental Bane 704607 crit_damage shape). Forced melee crits of Reap 573303, critical hits only, without and with 504880 learned; a same-spell ratio run under M-r1-10.",
+      "expected_source": "504880 Effect[0] aura 163 SPELL_AURA_MOD_CRIT_DAMAGE_BONUS, MiscValue 127 (all schools), BasePoints 19 + 1 = 20 ($s1). Live Ascension CoA combat logs behind ADR 1441 establish bonus-only scaling on the 100% melee crit bonus (applied for forced melee crits of Reap 573303 in Unit::CalculateSpellDamageTaken's melee branch), so +20% raises a crit from 2.00x to 2.20x: ratio 1.10. Forced melee crits of Reap 573303, critical hits only, without and with 504880 learned; a same-spell ratio run under M-r1-10.",
       "min_trials": 133,
       "parts": 2
     },
@@ -4470,7 +4470,7 @@
       "variant": "crit_damage",
       "label_suffix": "crit_damage",
       "quote": "Your Reliquary of the Lost is now guaranteed to critically strike for $s2% increased damage on enemies below 20% health.",
-      "expected": 1.25,
+      "expected": 1.083333,
       "observe_spell": 500627,
       "cast_spell": 500631,
       "cast_wait_ms": 5600,
@@ -4507,7 +4507,7 @@
       },
       "trials": 12,
       "void_on_cast_failure": true,
-      "expected_source": "706785 Effect[1] aura 112 MiscValue 20001 MiscValueB 2 becomes ASCENSION_STATE_MASKED_CRIT_DAMAGE 21007 (AscensionConditionalCombatData.h:80), BasePoints 24 + 1 = 25 ($s2), Soul Bolt 500627 mask; Unit::SpellCriticalDamageBonus adds it to crit_mod and applies AddPct to the whole crit total (Unit.cpp:10764-10776): a magic crit of 1.5x becomes 1.875x, whole-hit ratio 1.25. Reliquary of the Lost 500631 (CasterAuraSpell Reaped Soul 500363, set before every cast) launches its bolts over 5000 ms (AscensionReaperReliquary.cpp:12-35); critical Soul Bolt hits at the dummy held at 15% health, spell crits forced in both arms, 823764 against partial resists."
+      "expected_source": "706785 Effect[1] aura 112 MiscValue 20001 MiscValueB 2 becomes ASCENSION_STATE_MASKED_CRIT_DAMAGE 21007 (AscensionConditionalCombatData.h:80), BasePoints 24 + 1 = 25 ($s2), Soul Bolt 500627 mask; Unit::SpellCriticalDamageBonus scales only the 50% magic critical bonus by +25%, so a magic crit of 1.50x becomes 1.625x (ratio 1.625 / 1.50 = 1.083333). Reliquary of the Lost 500631 (CasterAuraSpell Reaped Soul 500363, set before every cast) launches its bolts over 5000 ms (AscensionReaperReliquary.cpp:12-35); critical Soul Bolt hits at the dummy held at 15% health, spell crits forced in both arms, 823764 against partial resists."
     },
     {
       "spell": 803995,
@@ -6310,7 +6310,7 @@
           "caster"
         ]
       ],
-      "observe_source": "spell_reaper_reliquary_of_the_lost (AscensionReaperReliquary.cpp): AfterCast starts ReliquaryBolts, which casts the attack bolts 500618, 500619, 500620 2500 ms apart (BOLT_INTERVAL_MS), one per Reaped Soul stack remembered before the cast (Reaper ADR 0013, owner rule 2026-11-30: live first; live 1 soul -> 1 bolt in 13 casts, 2 -> 2 in 16, 3 -> 3 in 203). Reaped Souls set on the caster (precondition fixture, CasterAuraSpell 500363); no cast before (0 Soul Bolt hits), one real Reliquary of the Lost after."
+      "observe_source": "spell_reaper_reliquary_of_the_lost (AscensionReaperReliquary.cpp): AfterCast starts ReliquaryBolts, which casts the attack bolts 500618, 500619, 500620, the first 1500 ms after the cast and then 1750 ms apart (FIRST_BOLT_MS, BOLT_INTERVAL_MS), one per Reaped Soul stack remembered before the cast (Reaper ADR 0013, owner rule 2026-11-30: live first; live 1 soul -> 1 bolt in 13 casts, 2 -> 2 in 16, 3 -> 3 in 203). Reaped Souls set on the caster (precondition fixture, CasterAuraSpell 500363); no cast before (0 Soul Bolt hits), one real Reliquary of the Lost after."
     },
     {
       "spell": 500631,
@@ -6341,7 +6341,7 @@
           "caster"
         ]
       ],
-      "observe_source": "spell_reaper_reliquary_of_the_lost (AscensionReaperReliquary.cpp): AfterCast starts ReliquaryBolts, which casts the attack bolts 500618, 500619, 500620 2500 ms apart (BOLT_INTERVAL_MS), one per Reaped Soul stack remembered before the cast (Reaper ADR 0013, owner rule 2026-11-30: live first; live 1 soul -> 1 bolt in 13 casts, 2 -> 2 in 16, 3 -> 3 in 203). Reaped Souls set on the caster (precondition fixture, CasterAuraSpell 500363); no cast before (0 Soul Bolt hits), one real Reliquary of the Lost after."
+      "observe_source": "spell_reaper_reliquary_of_the_lost (AscensionReaperReliquary.cpp): AfterCast starts ReliquaryBolts, which casts the attack bolts 500618, 500619, 500620, the first 1500 ms after the cast and then 1750 ms apart (FIRST_BOLT_MS, BOLT_INTERVAL_MS), one per Reaped Soul stack remembered before the cast (Reaper ADR 0013, owner rule 2026-11-30: live first; live 1 soul -> 1 bolt in 13 casts, 2 -> 2 in 16, 3 -> 3 in 203). Reaped Souls set on the caster (precondition fixture, CasterAuraSpell 500363); no cast before (0 Soul Bolt hits), one real Reliquary of the Lost after."
     },
     {
       "spell": 500631,
@@ -6372,7 +6372,7 @@
           "caster"
         ]
       ],
-      "observe_source": "spell_reaper_reliquary_of_the_lost (AscensionReaperReliquary.cpp): AfterCast starts ReliquaryBolts, which casts the attack bolts 500618, 500619, 500620 2500 ms apart (BOLT_INTERVAL_MS), one per Reaped Soul stack remembered before the cast (Reaper ADR 0013, owner rule 2026-11-30: live first; live 1 soul -> 1 bolt in 13 casts, 2 -> 2 in 16, 3 -> 3 in 203). Reaped Souls set on the caster (precondition fixture, CasterAuraSpell 500363); no cast before (0 Soul Bolt hits), one real Reliquary of the Lost after."
+      "observe_source": "spell_reaper_reliquary_of_the_lost (AscensionReaperReliquary.cpp): AfterCast starts ReliquaryBolts, which casts the attack bolts 500618, 500619, 500620, the first 1500 ms after the cast and then 1750 ms apart (FIRST_BOLT_MS, BOLT_INTERVAL_MS), one per Reaped Soul stack remembered before the cast (Reaper ADR 0013, owner rule 2026-11-30: live first; live 1 soul -> 1 bolt in 13 casts, 2 -> 2 in 16, 3 -> 3 in 203). Reaped Souls set on the caster (precondition fixture, CasterAuraSpell 500363); no cast before (0 Soul Bolt hits), one real Reliquary of the Lost after."
     },
     {
       "spell": 803998,
@@ -6769,7 +6769,7 @@
       "dummy_walk_out": {
         "dx": 0,
         "dy": 25,
-        "walk_ms": 9000
+        "walk_ms": 4200
       },
       "wait_ms": 500,
       "expire_ms": 500,
@@ -6781,7 +6781,7 @@
           "caster"
         ]
       ],
-      "observe_source": "Design 2 (lot A author 5): cycle-bounded escape test. Harvesting Grounds 705413 Effect[0] persistent area aura at the dummy (TARGET_DEST_DYNOBJ_ENEMY), radius index 18 = 15 yd, DurationIndex 8 = 15000 ms; aura_ascension_reaper_harvesting_grounds::Leave (AscensionReaperSpellContracts.cpp:100-115) MoveJumps an enemy that leaves the radius to the DynamicObject position, the ground's center. The harness MovePoint resumes after each jump (diag-197 series, .cache/verify-all/20261130-151909: walk out at 6.4 yd/s, aura kept to 17.36 yd, jump lands 3.10 / 3.15 yd from the caster = the center, walk resumes), so a single read samples a cycle. Control (no ground): the dummy walks 25 yd sideways from 3 yd in front of the caster, 25.18 yd. Treatment: the dummy can never get farther from the center than 15 yd + its 1.275 yd object size (AnyAoETargetUnitInObjectRangeCheck, GridNotifiers.h:1132; creature_model_info 367 CombatReach 1.275) + one 500 ms target-map refresh (SpellAuras.cpp:46) of its slowed run (8.0 x 0.8 = 6.4 yd/s, 707591 -20%) = 19.475 yd, plus a tick margin: 2..20.5 yd from the caster. A missing pull reads 25.18. walk_ms 9000 + wait 500: read 9.5 s after the cast, inside $d."
+      "observe_source": "Design 2 (lot A author 5): cycle-bounded escape test updated for the 5-second pull lockout (707231). Harvesting Grounds 705413 Effect[0] persistent area aura at the dummy (TARGET_DEST_DYNOBJ_ENEMY), radius index 18 = 15 yd, DurationIndex 8 = 15000 ms; aura_ascension_reaper_harvesting_grounds::Leave (AscensionReaperSpellContracts.cpp) casts Harvesting Grounds Pull 707231 (15.0 yd/s, 5000 ms lockout debuff 707231 with ExcludeTargetAuraSpell 707231) from the ground anchor (NPC 300662) when an enemy leaves the radius without 707231. Control (no ground): the dummy walks 25 yd sideways at 8.0 yd/s from 3 yd in front of the caster, reaching 25.18 yd in 3125 ms -> 25.18 yd at 4700 ms (and returns in 3125 ms <= 4200 ms). Treatment: slowed run (8.0 x 0.8 = 6.4 yd/s, 707591 -20%) exits the 16.275..19.475 yd threshold around 2.54..3.04 s, triggers 707231 (15.0 yd/s, ~1.1..1.3 s jump), lands near the center around 3.63..4.34 s, and reads ~3.8..8.2 yd at 4700 ms (well inside 2..20.5 yd and before any second exit while 707231 is active). A missing pull reaches 25.18 yd in 3634 ms < 4700 ms. walk_ms 4200 + wait 500: read 4.7 s after the cast, inside $d."
     },
     {
       "spell": 705414,
@@ -14552,10 +14552,10 @@
     },
     {
       "spell": 500631,
-      "name": "Reliquary of the Lost (2 Soul Bolt hits 4000 ms after the cast)",
+      "name": "Reliquary of the Lost (2 Soul Bolt hits 5000 ms after the cast)",
       "kind": "metric_delta",
-      "variant": "bolts_by_4s",
-      "label_suffix": "bolts_by_4s",
+      "variant": "bolts_by_5s",
+      "label_suffix": "bolts_by_5s",
       "quote": "Soul Bolts launch forward over 5 seconds,",
       "trigger_spell": 500631,
       "cast_in_before": false,
@@ -14568,7 +14568,7 @@
       "before_expected": 0,
       "expected": 2,
       "tolerance": 0,
-      "wait_ms": 4000,
+      "wait_ms": 5000,
       "expire_ms": 500,
       "void_on_cast_failure": true,
       "phase_auras": [
@@ -14579,7 +14579,7 @@
           "caster"
         ]
       ],
-      "observe_source": "spell_reaper_reliquary_of_the_lost (AscensionReaperReliquary.cpp): AfterCast starts ReliquaryBolts, which casts the attack bolts 500618, 500619, 500620 one after another 2500 ms apart (BOLT_INTERVAL_MS), each a TRIGGER_MISSILE of Soul Bolt 500627 on the enemies of a cone; the visual bolts follow the remembered Reaped Soul stacks. Reaped Souls set on the caster (precondition fixture, CasterAuraSpell 500363); no cast before (0 Soul Bolt hits), one real Reliquary of the Lost after. Bolts at about 0, 2500 and 5000 ms after the cast (plus missile travel): 2 hits by 4000 ms, 3 by 7000 ms, so the launches span about 5 seconds."
+      "observe_source": "spell_reaper_reliquary_of_the_lost (AscensionReaperReliquary.cpp): AfterCast starts ReliquaryBolts, which casts the attack bolts 500618, 500619, 500620 one after another, the first 1500 ms after the cast and then 1750 ms apart (FIRST_BOLT_MS, BOLT_INTERVAL_MS), each a TRIGGER_MISSILE of Soul Bolt 500627 on the enemies of a cone; the visual bolts follow the remembered Reaped Soul stacks. Reaped Souls set on the caster (precondition fixture, CasterAuraSpell 500363); no cast before (0 Soul Bolt hits), one real Reliquary of the Lost after. Bolts launch 1500, 3250 and 5000 ms after the cast (FIRST_BOLT_MS, #15250), plus missile travel: 2 hits by 5000 ms, 3 by 7000 ms, so the launches span about 5 seconds."
     },
     {
       "spell": 500631,
@@ -14610,7 +14610,7 @@
           "caster"
         ]
       ],
-      "observe_source": "spell_reaper_reliquary_of_the_lost (AscensionReaperReliquary.cpp): AfterCast starts ReliquaryBolts, which casts the attack bolts 500618, 500619, 500620 one after another 2500 ms apart (BOLT_INTERVAL_MS), each a TRIGGER_MISSILE of Soul Bolt 500627 on the enemies of a cone; the visual bolts follow the remembered Reaped Soul stacks. Reaped Souls set on the caster (precondition fixture, CasterAuraSpell 500363); no cast before (0 Soul Bolt hits), one real Reliquary of the Lost after."
+      "observe_source": "spell_reaper_reliquary_of_the_lost (AscensionReaperReliquary.cpp): AfterCast starts ReliquaryBolts, which casts the attack bolts 500618, 500619, 500620 one after another, the first 1500 ms after the cast and then 1750 ms apart (FIRST_BOLT_MS, BOLT_INTERVAL_MS), each a TRIGGER_MISSILE of Soul Bolt 500627 on the enemies of a cone; the visual bolts follow the remembered Reaped Soul stacks. Reaped Souls set on the caster (precondition fixture, CasterAuraSpell 500363); no cast before (0 Soul Bolt hits), one real Reliquary of the Lost after."
     },
     {
       "spell": 801337,
@@ -17205,7 +17205,7 @@
       },
       "critical": false,
       "trials": 10,
-      "expected_source": "Soul Bolt 500627 Effect[0] SCHOOL_DAMAGE BasePoints 649 + 1..5 = 650-654 ($500627m1), SchoolMask 32, DmgClass 1; AscensionScalingBaseData.h:125 lists 500627 effect 0, so ascension_scaling_base (AscensionScalingBase.cpp:13-16, 36-53) multiplies the base by ScalingBase(60) = 0.0267292 + 0.0048541 x 60 + 0.00018596 x 3600 = 0.98743 ($<scalingbp>): 641-645, mean 643. spell_bonus_data (500627, ap_bonus 0.4) of rev_20260919_34_reaper_reliquary_of_the_lost.sql adds int32(0.4 x AP): 157 at the reference 394, 557 at 1394 (QA Test +1000 Melee and Ranged AP 10031 in the treatment arm only): 800 against 1200, ratio 1.5 (+50%, band 2.5 points). Without the term 1.0; without the scaling (652 base) 1.4944. One Reliquary 500631 per trial with 3 Reaped Souls set before it (CasterAuraSpell 500363) launches its Soul Bolts 2500 ms apart (AscensionReaperReliquary.cpp:17-37); the per-hit mean is judged, so the bolt count (claim 56, Q-r3-1) does not enter. beeg spellpen 823764 in both arms (no partial resists). Non-critical hits on the dummy."
+      "expected_source": "Soul Bolt 500627 Effect[0] SCHOOL_DAMAGE BasePoints 649 + 1..5 = 650-654 ($500627m1), SchoolMask 32, DmgClass 1; AscensionScalingBaseData.h:125 lists 500627 effect 0, so ascension_scaling_base (AscensionScalingBase.cpp:13-16, 36-53) multiplies the base by ScalingBase(60) = 0.0267292 + 0.0048541 x 60 + 0.00018596 x 3600 = 0.98743 ($<scalingbp>): 641-645, mean 643. spell_bonus_data (500627, ap_bonus 0.4) of rev_20260919_34_reaper_reliquary_of_the_lost.sql adds int32(0.4 x AP): 157 at the reference 394, 557 at 1394 (QA Test +1000 Melee and Ranged AP 10031 in the treatment arm only): 800 against 1200, ratio 1.5 (+50%, band 2.5 points). Without the term 1.0; without the scaling (652 base) 1.4944. One Reliquary 500631 per trial with 3 Reaped Souls set before it (CasterAuraSpell 500363) launches its Soul Bolts 1750 ms apart, the first at 1500 ms (AscensionReaperReliquary.cpp); the per-hit mean is judged, so the bolt count (claim 56, Q-r3-1) does not enter. beeg spellpen 823764 in both arms (no partial resists). Non-critical hits on the dummy."
     },
     {
       "spell": 805719,
@@ -21266,7 +21266,7 @@
       "tolerance": 7,
       "wait_ms": 2000,
       "expire_ms": 16000,
-      "observe_source": "Expected written before the run from the tooltip formula through the engine chain. 570097 Effect[0] SCHOOL_DAMAGE on the caster, BasePoints 419 + 1 = 420, RealPointsPerLevel 8.0 from SpellLevel 30 (+240 at 60): 660, plus $AP*0.36 = 141.84 at the reference attack power 394 (spell_bonus_data ap_bonus 0.36, Reaper ADR 0014): 801.84 done before tuning. Player victim: class tuning aura 887118 aura 322 -10% (Unit::GetAscensionPvpTuningDamageMultiplier): x0.9 = 721.66. Physical school, caster armor 274 at level 60: x 5500 / (5500 + 274) = 0.95255: 687.41. Resilient Constitution 552011 no longer halves a self-inflicted hit (ADR 1424). SpellAttr2 CANT_CRIT, DieSides 1: one deterministic hit. Before phase: no cast, 0. Tolerance 7 = 1% (integer truncation between the done, tuning and armor steps)."
+      "observe_source": "Expected written before the run from the tooltip formula through the engine chain. 570097 Effect[0] SCHOOL_DAMAGE on the caster, BasePoints 419 + 1 = 420, RealPointsPerLevel 8.0 from SpellLevel 30 (+240 at 60): 660, plus $AP*0.36 = 141.84 at the reference attack power 394 (spell_bonus_data ap_bonus 0.36, Reaper ADR 0014): 801.84 done before tuning. Player victim: class tuning aura 887118 aura 322 -10% (Unit::GetAscensionPvpTuningDamageMultiplier): x0.9 = 721.66. Physical school, caster armor 274 at level 60: x 5500 / (5500 + 274) = 0.95255: 687.41. Resilient Constitution 560034 no longer halves a self-inflicted hit (ADR 1424). SpellAttr2 CANT_CRIT, DieSides 1: one deterministic hit. Before phase: no cast, 0. Tolerance 7 = 1% (integer truncation between the done, tuning and armor steps)."
     },
     {
       "spell": 500481,

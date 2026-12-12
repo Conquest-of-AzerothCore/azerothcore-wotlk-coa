@@ -1,0 +1,618 @@
+{
+  "schema": 1,
+  "name": "Chronomancer: Threads of Eternity consumed by Wand of Time with Paradox Cannon empowers the next Shatter Echo",
+  "contract": [
+    "Thread of Eternity 572127 reads \"Paradox Cannon: Increases the damage of your next Shatter Echo within 6 sec",
+    "by 25%.\" The class hit hook casts 572165, which triggers 572166 (caster: aura 108 SPELLMOD_DAMAGE +25 on family",
+    "28 word 2 0x10, exactly the six Shatter Echo ranks; DurationIndex 32 = 6000 ms; target: removes 572127). The",
+    "class contract gives 572166 one charge so the next Shatter Echo spends it (class ADR 0030). Paradox Cannon and",
+    "Echo Fragments are cleared before each damage-done read (fragments add 40% each to Shatter Echo). The read is",
+    "the Shatter Echo damage-done factor of the caster (MeleeDamageBonusDone on a 1000 probe, the function the",
+    "Shatter Echo hit uses): x1.25 with the buff; one Shatter Echo hit removes it while more than 3000 ms of it",
+    "remain, x1.00 after; an unused buff is gone 6 s after it was applied. Without the talent or without a",
+    "Continuum spell: no buff and the Thread stays. The class contract drops 572166's unscoped remove-aura",
+    "effect; the hook removes only the consuming caster's Thread."
+  ],
+  "timeout_ms": 120000,
+  "players": [
+    {
+      "id": "chrono",
+      "race": 1,
+      "class": 22,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000,
+      "ranged_hit_rating": 10000
+    },
+    {
+      "id": "chrono2",
+      "race": 1,
+      "class": 22,
+      "level": 60
+    }
+  ],
+  "creatures": [
+    {
+      "id": "dummy",
+      "owner": "chrono",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "stationary": true,
+      "min_level_armor": true,
+      "distance": 3
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let spawn AI and level scaling settle",
+      "ms": 5000
+    },
+    {
+      "action": "add_item",
+      "actor": "chrono",
+      "item": 2535
+    },
+    {
+      "action": "equip",
+      "actor": "chrono",
+      "item": 2535,
+      "slot": 15
+    },
+    {
+      "action": "add_item",
+      "actor": "chrono",
+      "item": 5239
+    },
+    {
+      "action": "equip",
+      "actor": "chrono",
+      "item": 5239,
+      "slot": 17
+    },
+    {
+      "action": "set_skill",
+      "actor": "chrono",
+      "skill": 79,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "chrono",
+      "skill": 80,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "chrono",
+      "skill": 81,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "chrono",
+      "skill": 136,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "chrono",
+      "skill": 228,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "learn",
+      "actor": "chrono",
+      "spell": 520707
+    },
+    {
+      "action": "learn",
+      "actor": "chrono",
+      "spell": 806203
+    },
+    {
+      "action": "learn",
+      "actor": "chrono",
+      "spell": 572417
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 804455,
+      "stacks": 0
+    },
+    {
+      "action": "snapshot",
+      "actor": "chrono",
+      "metric": "melee_spell_damage_done",
+      "spell": 572417,
+      "target": "dummy",
+      "save_as": "base"
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 572127,
+      "stacks": 0,
+      "target": "dummy",
+      "caster": "chrono"
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 572127,
+      "stacks": 1,
+      "target": "dummy",
+      "caster": "chrono"
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 804455,
+      "stacks": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "chrono",
+      "spell": 806203
+    },
+    {
+      "action": "cast",
+      "label": "Paradox Cannon",
+      "actor": "chrono",
+      "spell": 806203,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 1700
+    },
+    {
+      "action": "assert",
+      "label": "Paradox Cannon: the Continuum aura is on the caster",
+      "actor": "chrono",
+      "metric": "aura",
+      "spell": 806203,
+      "equals": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1376
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "chrono",
+      "spell": 520707
+    },
+    {
+      "action": "cast",
+      "label": "Wand of Time at the marked dummy without Threads of Eternity",
+      "actor": "chrono",
+      "spell": 520707,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 2500
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 806203,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 804455,
+      "stacks": 0
+    },
+    {
+      "action": "assert",
+      "label": "Without the talent no Paradox Cannon buff",
+      "actor": "chrono",
+      "metric": "aura",
+      "spell": 572166,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Without the talent the Thread stays",
+      "actor": "dummy",
+      "metric": "aura_stacks",
+      "spell": 572127,
+      "caster": "chrono",
+      "equals": 1
+    },
+    {
+      "action": "learn",
+      "actor": "chrono",
+      "spell": 806209
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 572127,
+      "stacks": 0,
+      "target": "dummy",
+      "caster": "chrono"
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 572127,
+      "stacks": 1,
+      "target": "dummy",
+      "caster": "chrono"
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 804455,
+      "stacks": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "chrono",
+      "spell": 806203
+    },
+    {
+      "action": "cast",
+      "label": "Paradox Cannon",
+      "actor": "chrono",
+      "spell": 806203,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 1700
+    },
+    {
+      "action": "assert",
+      "label": "Paradox Cannon: the Continuum aura is on the caster",
+      "actor": "chrono",
+      "metric": "aura",
+      "spell": 806203,
+      "equals": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1376
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "chrono",
+      "spell": 520707
+    },
+    {
+      "action": "cast",
+      "label": "Wand of Time at the marked dummy with Threads of Eternity",
+      "actor": "chrono",
+      "spell": 520707,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 2500
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 806203,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 804455,
+      "stacks": 0
+    },
+    {
+      "action": "assert",
+      "label": "The Wand of Time consumed the Thread",
+      "actor": "dummy",
+      "metric": "aura_stacks",
+      "spell": 572127,
+      "caster": "chrono",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "The caster has the Paradox Cannon buff 572166",
+      "actor": "chrono",
+      "metric": "aura",
+      "spell": 572166,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The buff holds one charge (your next Shatter Echo)",
+      "actor": "chrono",
+      "metric": "aura_charges",
+      "spell": 572166,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The buff has at least 3000 ms of its 6000 ms left",
+      "actor": "chrono",
+      "metric": "aura_duration_ms",
+      "spell": 572166,
+      "min": 3000,
+      "max": 6000
+    },
+    {
+      "action": "assert",
+      "label": "Shatter Echo damage done x1.25 with the buff",
+      "actor": "chrono",
+      "metric": "melee_spell_damage_done",
+      "spell": 572417,
+      "target": "dummy",
+      "ratio_to": "base",
+      "min": 1.249,
+      "max": 1.251
+    },
+    {
+      "action": "snapshot",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 572417,
+      "target": "dummy",
+      "save_as": "shatter_1"
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 804455,
+      "stacks": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "chrono",
+      "spell": 572417
+    },
+    {
+      "action": "cast",
+      "label": "Shatter Echo at the dummy with the buff",
+      "actor": "chrono",
+      "spell": 572417,
+      "target": "dummy"
+    },
+    {
+      "action": "assert",
+      "label": "Shatter Echo struck the dummy",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 572417,
+      "target": "dummy",
+      "relative_to": "shatter_1",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "The Shatter Echo hit spent the buff before its duration ended",
+      "actor": "chrono",
+      "metric": "aura",
+      "spell": 572166,
+      "equals": 0,
+      "within_ms": 2900
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 804455,
+      "stacks": 0
+    },
+    {
+      "action": "assert",
+      "label": "Shatter Echo damage done x1.00 after the buff is spent",
+      "actor": "chrono",
+      "metric": "melee_spell_damage_done",
+      "spell": 572417,
+      "target": "dummy",
+      "ratio_to": "base",
+      "min": 0.999,
+      "max": 1.001
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 572127,
+      "stacks": 0,
+      "target": "dummy",
+      "caster": "chrono"
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 572127,
+      "stacks": 1,
+      "target": "dummy",
+      "caster": "chrono"
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 804455,
+      "stacks": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "chrono",
+      "spell": 806203
+    },
+    {
+      "action": "cast",
+      "label": "Paradox Cannon",
+      "actor": "chrono",
+      "spell": 806203,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 1700
+    },
+    {
+      "action": "assert",
+      "label": "Paradox Cannon: the Continuum aura is on the caster",
+      "actor": "chrono",
+      "metric": "aura",
+      "spell": 806203,
+      "equals": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1376
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "chrono",
+      "spell": 520707
+    },
+    {
+      "action": "cast",
+      "label": "Wand of Time at the marked dummy with Threads of Eternity (expiry arm)",
+      "actor": "chrono",
+      "spell": 520707,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 2500
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 806203,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 804455,
+      "stacks": 0
+    },
+    {
+      "action": "assert",
+      "label": "The caster has the Paradox Cannon buff 572166 again",
+      "actor": "chrono",
+      "metric": "aura",
+      "spell": 572166,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "Shatter Echo damage done x1.25 with the new buff",
+      "actor": "chrono",
+      "metric": "melee_spell_damage_done",
+      "spell": 572417,
+      "target": "dummy",
+      "ratio_to": "base",
+      "min": 1.249,
+      "max": 1.251
+    },
+    {
+      "action": "wait",
+      "ms": 3500
+    },
+    {
+      "action": "assert",
+      "label": "The unused buff is gone about 6 s after it was applied",
+      "actor": "chrono",
+      "metric": "aura",
+      "spell": 572166,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "Shatter Echo damage done x1.00 after the unused buff expired",
+      "actor": "chrono",
+      "metric": "melee_spell_damage_done",
+      "spell": 572417,
+      "target": "dummy",
+      "ratio_to": "base",
+      "min": 0.999,
+      "max": 1.001
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 572127,
+      "stacks": 0,
+      "target": "dummy",
+      "caster": "chrono"
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 572127,
+      "stacks": 1,
+      "target": "dummy",
+      "caster": "chrono"
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1376
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "chrono",
+      "spell": 520707
+    },
+    {
+      "action": "cast",
+      "label": "Wand of Time at the marked dummy with the talent and no Continuum spell",
+      "actor": "chrono",
+      "spell": 520707,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 2500
+    },
+    {
+      "action": "assert",
+      "label": "No Continuum spell: no Paradox Cannon buff",
+      "actor": "chrono",
+      "metric": "aura",
+      "spell": 572166,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "No Continuum spell: the Thread stays",
+      "actor": "dummy",
+      "metric": "aura_stacks",
+      "spell": 572127,
+      "caster": "chrono",
+      "equals": 1
+    }
+  ]
+}

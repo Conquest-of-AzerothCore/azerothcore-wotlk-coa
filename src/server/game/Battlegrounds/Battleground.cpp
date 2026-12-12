@@ -19,6 +19,7 @@
 #include "ArenaSpectator.h"
 #include "ArenaTeam.h"
 #include "BattlegroundMgr.h"
+#include "BattlegroundSeasonData.h"
 #include "BattlegroundUtils.h"
 #include "Chat.h"
 #include "ChatTextBuilder.h"
@@ -256,6 +257,8 @@ uint32 Battleground::GetMinPlayersPerTeam() const
 
 void Battleground::Update(uint32 diff)
 {
+    UpdateEveryTick();
+
     // pussywizard:
     m_UpdateTimer += diff;
     if (m_UpdateTimer < BATTLEGROUND_UPDATE_INTERVAL)
@@ -902,7 +905,7 @@ void Battleground::EndBattleground(PvPTeamId winnerTeamId)
         // Reward winner team
         if (bgTeamId == GetTeamId(winnerTeamId))
         {
-            if (IsRandom() || BattlegroundMgr::IsBGWeekend(GetBgTypeID(true)))
+            if (IsRandom() || BattlegroundMgr::IsBGWeekend(GetCreditTypeID()))
             {
                 UpdatePlayerScore(player, SCORE_BONUS_HONOR, GetBonusHonorFromKill(winner_kills));
 
@@ -914,7 +917,7 @@ void Battleground::EndBattleground(PvPTeamId winnerTeamId)
                     player->SetRandomWinner(true);
 
                 // Achievement 908 / 909 "Call to Arms!"
-                switch (GetBgTypeID(true))
+                switch (GetCreditTypeID())
                 {
                     case BATTLEGROUND_AB:
                         // Call to Arms: Arathi Basin
@@ -941,11 +944,11 @@ void Battleground::EndBattleground(PvPTeamId winnerTeamId)
                 }
             }
 
-            player->UpdateAchievementCriteria(ACHIEVEMENT_CRITERIA_TYPE_WIN_BG, player->GetMapId());
+            player->UpdateAchievementCriteria(ACHIEVEMENT_CRITERIA_TYPE_WIN_BG, player->GetBattlegroundCreditMapId());
         }
         else
         {
-            if (IsRandom() || BattlegroundMgr::IsBGWeekend(GetBgTypeID(true)))
+            if (IsRandom() || BattlegroundMgr::IsBGWeekend(GetCreditTypeID()))
                 UpdatePlayerScore(player, SCORE_BONUS_HONOR, GetBonusHonorFromKill(loser_kills));
         }
 
@@ -992,7 +995,7 @@ void Battleground::EndBattleground(PvPTeamId winnerTeamId)
         sBattlegroundMgr->BuildBattlegroundStatusPacket(&data, this, player->GetCurrentBattlegroundQueueSlot(), STATUS_IN_PROGRESS, TIME_TO_AUTOREMOVE, GetStartTime(), GetArenaType(), player->GetBgTeamId());
         player->SendDirectMessage(&data);
 
-        player->UpdateAchievementCriteria(ACHIEVEMENT_CRITERIA_TYPE_COMPLETE_BATTLEGROUND, player->GetMapId());
+        player->UpdateAchievementCriteria(ACHIEVEMENT_CRITERIA_TYPE_COMPLETE_BATTLEGROUND, player->GetBattlegroundCreditMapId());
     }
 
     if (IsEventActive(EVENT_SPIRIT_OF_COMPETITION) && isBattleground())
@@ -1957,4 +1960,15 @@ void Battleground::SetStatus(BattlegroundStatus Status)
 
     if (sToCloud9Sidecar->ClusterModeEnabled() && GetInstanceID() != 0)
         sToCloud9Sidecar->OnBattlegroundStatusChanged(GetInstanceID(), Status);
+}
+
+BattlegroundTypeId Battleground::GetCreditTypeID() const
+{
+    return BattlegroundSeason::CreditType(GetBgTypeID(true));
+}
+
+uint32 Battleground::GetCreditMapId() const
+{
+    BattlegroundTypeId const typeId = GetBgTypeID(true);
+    return BattlegroundSeason::IsSeasonal(typeId) ? sBattlegroundMgr->GetCreditMapId(typeId) : GetMapId();
 }

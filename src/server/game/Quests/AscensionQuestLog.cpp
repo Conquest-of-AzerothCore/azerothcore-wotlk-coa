@@ -26,6 +26,8 @@ uint32 RewardXPForDisplay(Player* player, Quest const* quest)
     sScriptMgr->OnPlayerQuestComputeXP(player, quest, xp);
     // The award's own rate hooks (global rate, .xp, test zone, challenges), so the preview matches it.
     sScriptMgr->OnPlayerGiveXP(player, xp, nullptr, XPSOURCE_QUEST);
+    if (player->GetsRecruitAFriendXPBonus(XPSOURCE_QUEST))
+        xp += Player::RecruitAFriendBonusXP(xp);
     return xp;
 }
 

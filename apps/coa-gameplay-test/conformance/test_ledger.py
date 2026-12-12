@@ -18,6 +18,9 @@ DEPRAVITY = 638403
 GHOUL_FRENZY = 503740
 FRENZIED_GHOUL = 707014
 TUNDRA_WARRIORS_TALENT = 92122
+WARBRINGER_TALENT = 570727
+WARBRINGER_RANK_1 = 802581
+WARBRINGER_RANK_6 = 802586
 TEMPLAR_LEDGER = FIXTURE_CLASSES_DIR / 'templar_clauses.json'
 NECROMANCER_LEDGER = FIXTURE_CLASSES_DIR / 'necromancer_clauses.json'
 OWNER_RULING_NO_CLAIM = 805410
@@ -207,6 +210,16 @@ class ClassLedgerTests(unittest.TestCase):
         self.assertEqual({clause.spell for clause in clauses[1:]}, {FRENZIED_GHOUL})
         self.assertEqual(''.join(piece.text for piece in pieces if piece.spell == FRENZIED_GHOUL),
                          records.field('Spell', FRENZIED_GHOUL, 'Description[enUS]'))
+
+    def test_a_pulled_replacement_unfolds_at_its_reached_rank(self):
+        records = Records(dataset(DBC_DIR))
+        raws = raw_clauses(records.field('Spell', WARBRINGER_TALENT, 'Description[enUS]'))
+        clauses, pieces = pulled_clauses(records, WARBRINGER_TALENT, raws, frozenset(),
+                                         ((WARBRINGER_RANK_1, WARBRINGER_RANK_6),))
+        self.assertEqual({clause.spell for clause in clauses[1:]}, {WARBRINGER_RANK_6})
+        self.assertEqual({piece.spell for piece in pieces} - {WARBRINGER_TALENT}, {WARBRINGER_RANK_6})
+        clauses, _ = pulled_clauses(records, WARBRINGER_TALENT, raws, frozenset())
+        self.assertEqual({clause.spell for clause in clauses[1:]}, {WARBRINGER_RANK_1})
 
     def test_the_generation_is_deterministic(self):
         necromancer_hand = json.loads(NECROMANCER_LEDGER.read_text(encoding='utf-8'))

@@ -49,8 +49,23 @@ SYMBIOSIS_ABOVE_60_ENTRY = {
     ]}
 
 
+BULWARK_IMPS_ENTRY = {
+    'spell': 573066, 'kind': KIND, 'variant': 'crit_block_rate_imps', 'label_suffix': 'crit_block_rate_imps',
+    'name': 'Demonic Bulwark (36% critical block rate with two Hellfire Imps active)',
+    'quote': 'Chance to trigger is increased by $805916s3% for each Hellfire Imp you have active.',
+    'gate_spell': 573066, 'expected_pct': 36, 'shield_item': 2451, 'striker_entry': 36, 'strikers': 10,
+    'striker_auras': [42716, 62531, 2116852, 35785, 35786, 35868, 35866],
+    'window_ms': 6000, 'control_windows': 1, 'treatment_windows': 30, 'parts': 8, 'setup_wait_ms': 1000,
+    'setup_casts': {'spells': [804883, 804883], 'wait_ms': 1600, 'creature': {'entry': 50301, 'count': 2},
+                    'gap_ms': 3000}}
+
+
 def scenario_of(entry: dict):
     return behaviour_scenario(load_class_file(25), entry)
+
+
+def knight_scenario_of(entry: dict):
+    return behaviour_scenario(load_class_file(17), entry)
 
 
 def seeded_runs(model: dict, ctrl_blocks: int = 100, ctrl_crits: int = 0, treat_blocks: int = 2600,
@@ -67,7 +82,7 @@ def seeded_runs(model: dict, ctrl_blocks: int = 100, ctrl_crits: int = 0, treat_
                 (TREATMENT, treat_blocks, treat_crits, treat_other, treat_full)):
             am = model['arms'][arm]
             values[am['shield']] = float(model['shield_item'])
-            for stack in (*am['stacks'], *am['window_stacks'], *am['end_stacks']):
+            for stack in (*am['stacks'], *am['window_stacks'], *am['end_stacks'], *am.get('creatures', ())):
                 values[stack['label']] = float(stack['expected'])
             values[am['start']['block_value']] = float(block_value)
             values[am['start']['count_all']] = float(cum_all)
@@ -215,3 +230,78 @@ class CriticalBlockRateTests(unittest.TestCase):
             with self.subTest(bad=bad):
                 with self.assertRaises(ValueError):
                     critical_block_spec(bad)
+
+
+@unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')
+class CriticalBlockSetupCastsTests(unittest.TestCase):
+    def test_casts_before_every_window_of_both_arms_and_reads_the_creatures_around_it(self):
+        scenario, [exp] = knight_scenario_of(BULWARK_IMPS_ENTRY)
+        run.validate(scenario)
+        steps = scenario['steps']
+        self.assertIn({'action': 'learn', 'actor': 'caster', 'spell': 804883}, steps)
+        gate = steps.index({'action': 'learn', 'actor': 'caster', 'spell': 573066})
+        self.assertLess(steps.index({'action': 'learn', 'actor': 'caster', 'spell': 804883}), gate)
+        windows = [index for index, step in enumerate(steps) if step.get('label', '').startswith(('control window',
+                                                                                                    'treatment window'))
+                   and step['action'] == 'wait' and not step['label'].endswith('setup gap')]
+        self.assertEqual(len(windows), 1 + 30)
+        for index in windows:
+            before = steps[index - 20:index]
+            self.assertTrue(before[0]['label'].endswith('setup gap'))
+            self.assertEqual(before[0]['ms'], 3000)
+            casts = [step for step in before if step['action'] == 'cast']
+            self.assertEqual([step['spell'] for step in casts], [804883, 804883])
+            self.assertEqual(sum(step['action'] == 'reset_cooldown' for step in before), 2)
+            self.assertEqual(before[7]['metric'], 'owned_creature_count')
+        for arm, count in ((CONTROL, 1), (TREATMENT, 30)):
+            reads = exp.model['arms'][arm]['creatures']
+            self.assertEqual(len(reads), 2 * count)
+            self.assertTrue(all(read['expected'] == 2 for read in reads))
+            for read in reads:
+                [step] = [step for step in steps if step.get('label') == read['label']]
+                self.assertEqual((step['metric'], step['entry']), ('owned_creature_count', 50301))
+        self.assertIn('casts [804883, 804883] at itself', scenario['contract'])
+        self.assertIn('entry 50301', scenario['contract'])
+
+    def test_without_the_key_the_scenario_and_model_are_unchanged(self):
+        plain = {key: value for key, value in BULWARK_IMPS_ENTRY.items() if key != 'setup_casts'}
+        scenario, [exp] = knight_scenario_of(plain)
+        self.assertNotIn(804883, [step.get('spell') for step in scenario['steps']])
+        self.assertNotIn('owned creatures', scenario['contract'])
+        self.assertTrue(all('creatures' not in arm for arm in exp.model['arms'].values()))
+        cultist, _ = scenario_of(SYMBIOSIS_BASE_ENTRY)
+        self.assertNotIn('owned_creature_count', [step.get('metric') for step in cultist['steps']])
+
+    def test_the_rate_is_judged_with_the_creatures_and_voided_without_them(self):
+        _, [exp] = knight_scenario_of(BULWARK_IMPS_ENTRY)
+        verdict = critical_block_rate_verdict(base_verdict(exp), seeded_runs(exp.model, treat_blocks=2700,
+                                                                             treat_crits=972), exp.model)
+        self.assertEqual(verdict.status, 'ok', verdict.explanation)
+        for name, crits in (('imps_ignored_30', 810), ('one_imp_33', 891), ('three_imps_39', 1053)):
+            with self.subTest(mutant=name):
+                runs = seeded_runs(exp.model, treat_blocks=2700, treat_crits=crits)
+                self.assertEqual(critical_block_rate_verdict(base_verdict(exp), runs, exp.model).status, 'alert')
+        treat = exp.model['arms'][TREATMENT]['creatures']
+        ctrl = exp.model['arms'][CONTROL]['creatures']
+        for name, patch in (('imp_died_mid_window', {treat[5]['label']: 1.0}),
+                            ('old_imp_still_out', {treat[4]['label']: 3.0}),
+                            ('control_without_imps', {ctrl[0]['label']: 0.0})):
+            with self.subTest(case=name):
+                runs = seeded_runs(exp.model, treat_blocks=2700, treat_crits=972, overrides={2: patch})
+                verdict = critical_block_rate_verdict(base_verdict(exp), runs, exp.model)
+                self.assertEqual(verdict.status, 'unmeasured', verdict.explanation)
+                self.assertIn('owned creatures', verdict.explanation)
+        runs = seeded_runs(exp.model, treat_blocks=2700, treat_crits=972)
+        del runs[0].values[treat[0]['label']]
+        self.assertEqual(critical_block_rate_verdict(base_verdict(exp), runs, exp.model).status, 'unmeasured')
+
+    def test_refuses_bad_setup_casts(self):
+        setup = BULWARK_IMPS_ENTRY['setup_casts']
+        for bad in ([804883], {**setup, 'spells': []}, {**setup, 'spells': [0]}, {**setup, 'spells': [573066]},
+                    {**setup, 'wait_ms': -1}, {**setup, 'gap_ms': -1}, {**setup, 'wait_ms': True},
+                    {key: value for key, value in setup.items() if key != 'creature'},
+                    {**setup, 'creature': {'entry': 50301}}, {**setup, 'creature': {'entry': 0, 'count': 2}},
+                    {**setup, 'creature': {'entry': 50301, 'count': -1}}, {**setup, 'extra': 1}):
+            with self.subTest(bad=bad):
+                with self.assertRaises(ValueError):
+                    critical_block_spec({**BULWARK_IMPS_ENTRY, 'setup_casts': bad})

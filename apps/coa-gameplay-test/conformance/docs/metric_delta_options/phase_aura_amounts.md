@@ -8,6 +8,8 @@ is refused.
 
 The module adds its steps at the named point `phase_steps(spec, value, after)`, called by `cast_steps` after the
 phase and after aura steps (`metric_delta_options.option_phase_steps`).
+An `attack_swings` flow does not call `cast_steps`, so it sets the phase aura without its amount unless the entry
+also sets [`swing_phase_aura_amounts`](swing_phase_aura_amounts.md) (ADR 1470).
 
 Use: a capacity fixture for the Necromancer Life Force rig. Summoning Adept 92123 Effect[2] is a
 SPELLMOD_MAX_AURA_STACKS modifier on Life Force 805011 (+1); with amount 4 the capacity is 2 + 4 = 6, read by the

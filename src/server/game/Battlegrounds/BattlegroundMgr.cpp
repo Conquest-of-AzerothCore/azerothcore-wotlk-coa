@@ -19,8 +19,10 @@
 #include "ArenaTeam.h"
 #include "ArenaTeamMgr.h"
 #include "BattlegroundAB.h"
+#include "BattlegroundABWinter.h"
 #include "BattlegroundAV.h"
 #include "BattlegroundBE.h"
+#include "BattlegroundCTF.h"
 #include "BattlegroundDS.h"
 #include "BattlegroundEY.h"
 #include "BattlegroundIC.h"
@@ -29,9 +31,11 @@
 #include "BattlegroundRL.h"
 #include "BattlegroundRV.h"
 #include "BattlegroundSA.h"
+#include "BattlegroundSeasonData.h"
 #include "BattlegroundWS.h"
 #include "Chat.h"
 #include "Common.h"
+#include "CtfBattlegroundData.h"
 #include "DisableMgr.h"
 #include "Formulas.h"
 #include "GameEventMgr.h"
@@ -45,6 +49,7 @@
 #include "ObjectMgr.h"
 #include "Opcodes.h"
 #include "Player.h"
+#include "Random.h"
 #include "ScriptMgr.h"
 #include "SharedDefines.h"
 #include "World.h"
@@ -81,6 +86,33 @@ BattlegroundMgr* BattlegroundMgr::instance()
 {
     static BattlegroundMgr instance;
     return &instance;
+}
+
+BattlegroundQueueTypeId BattlegroundMgr::RegisterCustomBattlegroundType(BattlegroundTypeId typeId,
+    Battleground* templateInstance, bgRef clone)
+{
+    auto existing = bgToQueue.find(typeId);
+    if (existing != bgToQueue.end())
+    {
+        delete templateInstance;
+        return existing->second;
+    }
+
+    for (uint32 queueId = BATTLEGROUND_QUEUE_CUSTOM_FIRST; queueId < MAX_BATTLEGROUND_QUEUE_TYPES; ++queueId)
+    {
+        if (queueToBg.contains(queueId))
+            continue;
+
+        BattlegroundQueueTypeId const queueTypeId = BattlegroundQueueTypeId(queueId);
+        bgToQueue[typeId] = queueTypeId;
+        queueToBg[queueId] = typeId;
+        bgtypeToBattleground[typeId] = templateInstance;
+        bgTypeToTemplate[typeId] = clone;
+        return queueTypeId;
+    }
+
+    delete templateInstance;
+    return BATTLEGROUND_QUEUE_NONE;
 }
 
 void BattlegroundMgr::DeleteAllBattlegrounds()
@@ -137,18 +169,15 @@ void BattlegroundMgr::Update(uint32 diff)
     // update using scheduled tasks (used only for rated arenas, initial opponent search works differently than periodic queue update)
     if (!m_QueueUpdateScheduler.empty())
     {
-        std::vector<uint64> scheduled;
+        std::vector<BattlegroundQueueUpdateRequest> scheduled;
         std::swap(scheduled, m_QueueUpdateScheduler);
 
-        for (uint8 i = 0; i < scheduled.size(); i++)
+        for (BattlegroundQueueUpdateRequest const& request : scheduled)
         {
-            uint32 arenaMMRating = scheduled[i] >> 32;
-            uint8 arenaType = scheduled[i] >> 24 & 255;
-            BattlegroundQueueTypeId bgQueueTypeId = BattlegroundQueueTypeId(scheduled[i] >> 16 & 255);
-            BattlegroundTypeId bgTypeId = BattlegroundTypeId((scheduled[i] >> 8) & 255);
-            BattlegroundBracketId bracket_id = BattlegroundBracketId(scheduled[i] & 255);
-            m_BattlegroundQueues[bgQueueTypeId].BattlegroundQueueUpdate(diff, bgTypeId, bracket_id, arenaType, arenaMMRating > 0, arenaMMRating);
-            m_BattlegroundQueues[bgQueueTypeId].BattlegroundQueueAnnouncerUpdate(diff, bgQueueTypeId, bracket_id);
+            m_BattlegroundQueues[request.QueueTypeId].BattlegroundQueueUpdate(diff, request.TypeId, request.BracketId,
+                request.ArenaType, request.ArenaMatchmakerRating > 0, request.ArenaMatchmakerRating);
+            m_BattlegroundQueues[request.QueueTypeId].BattlegroundQueueAnnouncerUpdate(diff, request.QueueTypeId,
+                request.BracketId);
         }
     }
 
@@ -162,6 +191,9 @@ void BattlegroundMgr::Update(uint32 diff)
         // for rated arenas
         for (uint32 qtype = BATTLEGROUND_QUEUE_2v2; qtype < MAX_BATTLEGROUND_QUEUE_TYPES; ++qtype)
         {
+            if (!IsArenaQueue(BattlegroundQueueTypeId(qtype)))
+                continue;
+
             for (uint32 bracket = BG_BRACKET_ID_FIRST; bracket < MAX_BATTLEGROUND_BRACKETS; ++bracket)
             {
                 m_BattlegroundQueues[qtype].BattlegroundQueueUpdate(m_NextPeriodicQueueUpdateTime, BATTLEGROUND_AA, BattlegroundBracketId(bracket), BattlegroundMgr::BGArenaType(BattlegroundQueueTypeId(qtype)), true, 0);
@@ -383,19 +415,26 @@ uint32 BattlegroundMgr::CreateClientVisibleInstanceId(BattlegroundTypeId bgTypeI
 }
 
 // create a new battleground that will really be used to play
-Battleground* BattlegroundMgr::CreateNewBattleground(BattlegroundTypeId originalBgTypeId, PvPDifficultyEntry const* bracketEntry, uint8 arenaType, bool isRated)
+Battleground* BattlegroundMgr::CreateNewBattleground(BattlegroundTypeId originalBgTypeId,
+    PvPDifficultyEntry const* bracketEntry, uint8 arenaType, bool isRated, BattlegroundTypeId pickedType)
 {
-    return CreateBattlegroundInstance(originalBgTypeId, bracketEntry, arenaType, isRated, false);
+    return CreateBattlegroundInstance(originalBgTypeId, bracketEntry, arenaType, isRated, false, pickedType);
 }
 
 Battleground* BattlegroundMgr::CreateBattlegroundInstance(BattlegroundTypeId originalBgTypeId,
-    PvPDifficultyEntry const* bracketEntry, uint8 arenaType, bool isRated, bool isWargame)
+    PvPDifficultyEntry const* bracketEntry, uint8 arenaType, bool isRated, bool isWargame,
+    BattlegroundTypeId pickedType)
 {
     if (!bracketEntry)
         return nullptr;
 
     BattlegroundTypeId bgTypeId = isWargame ? originalBgTypeId
+        : pickedType != BATTLEGROUND_TYPE_NONE ? pickedType
         : GetRandomBG(originalBgTypeId, bracketEntry->minLevel);
+
+    if (!isWargame && pickedType == BATTLEGROUND_TYPE_NONE)
+        if (BattlegroundTypeId const seasonal = SeasonalReplacement(originalBgTypeId); seasonal != BATTLEGROUND_TYPE_NONE)
+            bgTypeId = seasonal;
 
     if (originalBgTypeId == BATTLEGROUND_AA)
         originalBgTypeId = bgTypeId;
@@ -418,7 +457,7 @@ Battleground* BattlegroundMgr::CreateBattlegroundInstance(BattlegroundTypeId ori
 
     bg = BattlegroundMgr::bgTypeToTemplate[bgTypeId](bg_template);
 
-    bool isRandom = bgTypeId != originalBgTypeId && !bg->isArena();
+    bool isRandom = originalBgTypeId == BATTLEGROUND_RB && !bg->isArena();
 
     bg->SetBracket(bracketEntry);
     bg->SetInstanceID(sMapMgr->GenerateInstanceId());
@@ -623,9 +662,15 @@ bool BattlegroundMgr::CreateBattleground(BattlegroundTemplate const* bgTemplate)
 
     if (!bg)
     {
-        bg = BattlegroundMgr::bgtypeToBattleground[bgTemplate->Id];
+        auto registered = BattlegroundMgr::bgtypeToBattleground.find(bgTemplate->Id);
+        if (registered == BattlegroundMgr::bgtypeToBattleground.end() || !registered->second)
+        {
+            LOG_ERROR("bg.battleground", "No battleground class registered for type {}. Battleground not created.",
+                bgTemplate->Id);
+            return false;
+        }
 
-        ASSERT(bg);
+        bg = registered->second;
 
         if (bgTemplate->Id == BATTLEGROUND_RB)
             bg->SetRandom(true);
@@ -665,6 +710,10 @@ bool BattlegroundMgr::CreateBattleground(BattlegroundTemplate const* bgTemplate)
 
 void BattlegroundMgr::LoadBattlegroundTemplates()
 {
+    Ctf::Load();
+    BattlegroundCTF::RegisterLoadedMaps();
+    BattlegroundABWinter::Register();
+
     uint32 oldMSTime = getMSTime();
 
     _battlegroundMapTemplates.clear();
@@ -760,6 +809,47 @@ void BattlegroundMgr::LoadBattlegroundTemplates()
 
     LOG_INFO("server.loading", ">> Loaded {} battlegrounds in {} ms", _battlegroundTemplates.size(), GetMSTimeDiffToNow(oldMSTime));
     LOG_INFO("server.loading", " ");
+
+    BattlegroundSeason::Load(
+        [this](BattlegroundTypeId typeId) { return GetBattlegroundTemplateByTypeId(typeId) != nullptr; },
+        [](uint16 eventId)
+        {
+            auto const& events = sGameEventMgr->GetEventMap();
+            return eventId < events.size() && events[eventId].isValid();
+        },
+        [this](BattlegroundSeason::Season const& season)
+        {
+            Battleground* seasonal = GetBattlegroundTemplate(season.TypeId);
+            switch (season.ReplacesTypeId)
+            {
+                case BATTLEGROUND_WS:
+                    return dynamic_cast<BattlegroundWS*>(seasonal) != nullptr;
+                case BATTLEGROUND_AB:
+                    return dynamic_cast<BattlegroundAB*>(seasonal) != nullptr;
+                default:
+                    return seasonal != nullptr;
+            }
+        });
+}
+
+bool BattlegroundMgr::CanHostSeasonal(BattlegroundTypeId typeId)
+{
+    return GetBattlegroundTemplate(typeId) && bgTypeToTemplate.contains(typeId)
+        && !sDisableMgr->IsDisabledFor(DISABLE_TYPE_BATTLEGROUND, typeId, nullptr)
+        && (!Ctf::Find(typeId) || Ctf::IsEnabled(typeId));
+}
+
+BattlegroundTypeId BattlegroundMgr::SeasonalReplacement(BattlegroundTypeId typeId)
+{
+    return BattlegroundSeason::ReplacementFor(typeId,
+        [](uint16 eventId) { return sGameEventMgr->IsActiveEvent(eventId); },
+        [this](BattlegroundTypeId seasonalTypeId) { return CanHostSeasonal(seasonalTypeId); });
+}
+
+uint32 BattlegroundMgr::GetCreditMapId(BattlegroundTypeId typeId)
+{
+    BattlegroundTemplate const* credit = GetBattlegroundTemplateByTypeId(BattlegroundSeason::CreditType(typeId));
+    return credit && credit->BattlemasterEntry->mapid[0] >= 0 ? uint32(credit->BattlemasterEntry->mapid[0]) : 0;
 }
 
 void BattlegroundMgr::InitAutomaticArenaPointDistribution()
@@ -920,6 +1010,11 @@ BattlegroundTypeId BattlegroundMgr::BGTemplateId(BattlegroundQueueTypeId bgQueue
     return BattlegroundMgr::queueToBg[bgQueueTypeId];
 }
 
+bool BattlegroundMgr::IsArenaQueue(BattlegroundQueueTypeId queueTypeId)
+{
+    return QueueToArenaType.contains(queueTypeId);
+}
+
 uint8 BattlegroundMgr::BGArenaType(BattlegroundQueueTypeId bgQueueTypeId)
 {
     uint8 arenaType = 0;
@@ -976,10 +1071,10 @@ void BattlegroundMgr::SetHolidayWeekends(uint32 mask)
 void BattlegroundMgr::ScheduleQueueUpdate(uint32 arenaMatchmakerRating, uint8 arenaType, BattlegroundQueueTypeId bgQueueTypeId, BattlegroundTypeId bgTypeId, BattlegroundBracketId bracket_id)
 {
     //This method must be atomic, @todo add mutex
-    //we will use only 1 number created of bgTypeId and bracket_id
-    uint64 const scheduleId = ((uint64)arenaMatchmakerRating << 32) | ((uint64)arenaType << 24) | ((uint64)bgQueueTypeId << 16) | ((uint64)bgTypeId << 8) | (uint64)bracket_id;
-    if (std::find(m_QueueUpdateScheduler.begin(), m_QueueUpdateScheduler.end(), scheduleId) == m_QueueUpdateScheduler.end())
-        m_QueueUpdateScheduler.emplace_back(scheduleId);
+    BattlegroundQueueUpdateRequest const request{arenaMatchmakerRating, arenaType, bgQueueTypeId, bgTypeId, bracket_id};
+    if (std::find(m_QueueUpdateScheduler.begin(), m_QueueUpdateScheduler.end(), request)
+        == m_QueueUpdateScheduler.end())
+        m_QueueUpdateScheduler.emplace_back(request);
 }
 
 uint32 BattlegroundMgr::GetMaxRatingDifference() const
@@ -1115,6 +1210,41 @@ bool BattlegroundMgr::IsBGWeekend(BattlegroundTypeId bgTypeId)
     return IsHolidayActive(BGTypeToWeekendHolidayId(bgTypeId));
 }
 
+std::vector<BattlegroundTypeId> BattlegroundMgr::RandomBattlegroundOrder(uint32 minLevel)
+{
+    std::vector<Ctf::RandomCandidate> pool;
+    if (BattlegroundTemplate const* random = GetBattlegroundTemplateByTypeId(BATTLEGROUND_RB))
+    {
+        for (int32 mapId : random->BattlemasterEntry->mapid)
+        {
+            if (mapId == -1)
+                break;
+
+            BattlegroundTemplate const* bg = GetBattlegroundTemplateByMapId(mapId);
+            if (bg && bg->MinLevel <= minLevel && bg->Weight && !Ctf::Find(bg->Id))
+                pool.push_back({bg->Id, bg->Weight});
+        }
+    }
+
+    pool = BattlegroundSeason::SeasonalPool(std::move(pool),
+        [this](BattlegroundTypeId typeId) { return SeasonalReplacement(typeId); });
+
+    pool = BattlegroundSeason::AllYearPool(std::move(pool), [this, minLevel](BattlegroundTypeId typeId) -> uint32
+        {
+            BattlegroundTemplate const* bg = GetBattlegroundTemplateByTypeId(typeId);
+            return bg
+                ? BattlegroundSeason::AllYearWeight(bg->MinLevel, bg->Weight, minLevel, CanHostSeasonal(typeId))
+                : 0;
+        });
+
+    for (Ctf::RandomCandidate const& candidate : BattlegroundSeason::WithoutSeasonalTypes(Ctf::RandomCandidates()))
+        if (BattlegroundTemplate const* bg = GetBattlegroundTemplateByTypeId(candidate.TypeId))
+            if (bg->MinLevel <= minLevel)
+                pool.push_back(candidate);
+
+    return Ctf::OrderWeighted(std::move(pool), [](uint32 total) { return urand(0, total - 1); });
+}
+
 BattlegroundTypeId BattlegroundMgr::GetRandomBG(BattlegroundTypeId bgTypeId, uint32 minLevel)
 {
     if (BattlegroundTemplate const* bgTemplate = GetBattlegroundTemplateByTypeId(bgTypeId))
@@ -1131,7 +1261,7 @@ BattlegroundTypeId BattlegroundMgr::GetRandomBG(BattlegroundTypeId bgTypeId, uin
 
             if (BattlegroundTemplate const* bg = GetBattlegroundTemplateByMapId(mapId))
             {
-                if (bg->MinLevel <= minLevel)
+                if (bg->MinLevel <= minLevel && !Ctf::Find(bg->Id))
                 {
                     ids.push_back(bg->Id);
                     weights.push_back(bg->Weight);

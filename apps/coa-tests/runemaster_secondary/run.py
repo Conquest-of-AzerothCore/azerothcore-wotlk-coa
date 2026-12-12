@@ -32,10 +32,14 @@ bool fixtureRoll=true;
 uint32 lastChance=0;
 bool roll_chance_i(uint32 chance) { lastChance=chance; return fixtureRoll; }
 struct Unit;''', 1)
-    code = code.replace('struct Effect\n', '''uint32 AttributesEx2=0, AttributesEx3=0, AttributesEx4=0, ProcChance=100;
+    code = code.replace('struct Effect\n', '''uint32 Category=0, AttributesEx2=0, AttributesEx3=0, AttributesEx4=0, ProcChance=100;
     bool AscensionInheritsResolvedAmount=false;
+    uint32 GetCategory() const { return Category; }
     struct Effect
 ''')
+    code = code.replace('std::map<uint32, uint32> roots;', '''std::map<uint32, uint32> roots;
+    std::map<uint32, uint8> ranks;
+    uint8 GetSpellRank(uint32 id) { auto it=ranks.find(id); return it==ranks.end()?0:it->second; }''')
     code = code.replace('int32 value=0;', 'int32 value=0, BasePoints=0; float BonusMultiplier=1.0f;')
     code = code.replace('uint32 ApplyAuraName=42;', '''uint32 ApplyAuraName=42, TriggerSpell=0;
         bool IsAura(uint32 type) const { return ApplyAuraName==type; }''')
@@ -75,6 +79,7 @@ struct Unit
     uint32 guid=1;''')
     code = code.replace('struct Cast { uint32 id; Unit* target; int32 amount; };',
                         'struct Cast { uint32 id; Unit* target; int32 amount; int32 hand=0; };')
+    code = code.replace('if (id==561093) AddAura(id,target);', 'if (id==561093 || id==801512) AddAura(id,target);')
     code = code.replace('if (id==807416)', 'if (id==807416 || id==500468)')
     code = code.replace('std::min(uint8(5),uint8(aura->stacks+1))',
                         'std::min(uint8(id==500468?3:5),uint8(aura->stacks+1))')
@@ -138,8 +143,9 @@ int main()
 {
     Player player, other; other.guid=2;
     Unit enemy; enemy.guid=3;
-    player.spells={{707148,1},{502632,1}};
-    manager.roots[707148]=707141; manager.roots[502632]=801087;
+    player.spells={{707141,1},{707148,1},{502632,1}};
+    manager.roots[707141]=707141; manager.roots[707148]=707141; manager.roots[502632]=801087;
+    manager.ranks[707141]=1; manager.ranks[707148]=7;
     manager.roots[803749]=801106; manager.roots[807839]=801107;
     manager.rows[802661].ProcChance=20;
     manager.rows[801511].ProcChance=100;
@@ -163,8 +169,11 @@ int main()
     Spell spell; spell.caster=&player; spell.info.Id=707148;
     for (int i=0;i<6;++i) casts.OnSpellCast(&spell,&player,&spell.info,false);
     assert(std::count_if(player.casts.begin(),player.casts.end(),[](auto const& cast){return cast.id==500466;})==2);
-    assert(!player.HasAura(500468,1)); assert(lastChance==20 && player.cleared.size()==6);
+    assert(!player.HasAura(500468,1));
+    assert(lastChance==20 && player.cleared.empty() && player.HasAura(801512,1));
+    assert(std::count_if(player.casts.begin(),player.casts.end(),[](auto const& cast){return cast.id==801512;})==6);
     spell.info.Id=500287; casts.OnSpellCast(&spell,&player,&spell.info,false); assert(lastChance==100);
+    assert(std::count_if(player.casts.begin(),player.casts.end(),[](auto const& cast){return cast.id==801512;})==7);
     spell.info.Id=502632; casts.OnSpellCast(&spell,&player,&spell.info,false);
     assert(player.restored.back()==707148 && !player.HasAura(801512,1));
     spell.info.Id=800732; casts.OnSpellCast(&spell,&player,&spell.info,false); assert(player.restored.size()==2);
@@ -187,6 +196,12 @@ int main()
     auto const withoutMagic=player.restored.size();
     spell.info.Id=712668; casts.OnSpellCast(&spell,&player,&spell.info,false);
     assert(player.restored.size()==withoutMagic+1 && player.restoredCounts.back()==1);
+    player.CastSpell(&player,801512,true); assert(player.HasAura(801512,1));
+    auto const beforeSmolder10=player.restored.size();
+    spell.info.Id=502631; spell.info.SpellFamilyName=38; spell.info.Category=2688;
+    casts.OnSpellCast(&spell,&player,&spell.info,false);
+    assert(player.restored.size()==beforeSmolder10+1 && player.restored.back()==707148 && !player.HasAura(801512,1));
+    spell.info.Category=0;
     player.AddAura(92153,&player); spell.info.Id=707148; player.casts.clear();
     casts.OnSpellHitResult(&spell,&enemy,0,301,0,false);
     assert(player.casts.size()==1 && player.casts.back().id==712298 && player.casts.back().amount==150);
@@ -239,10 +254,11 @@ int main()
 ''')
     raw = (dbc_dir() / 'Spell.dbc').read_bytes()
     count = struct.unpack_from('<I', raw, 4)[0]
-    ids = {500462, 500466, 500468, 802645, 802661, 801511, 807377, 807378, 807819, 808020, 653210, 653211, 653212}
+    ids = {500462, 500466, 500468, 802645, 802661, 801511, 801512, 807377, 807378, 807819, 808020, 653210, 653211, 653212}
     rows = {r[0]: r for r in struct.iter_unpack('<234I', raw[20:20+count*936]) if r[0] in ids}
     assert rows[500462][80] + rows[500462][74] == 50 and rows[500468][49] == 3
     assert rows[802661][35] == 20 and rows[801511][35] == 100
+    assert rows[801512][71] == 6 and rows[801512][72] == 195 and rows[801512][111] == 801087 and rows[801512][114] == 1
     assert rows[802645][82] + rows[802645][76] == 20
     assert rows[807377][110] == 15 and rows[807378][110] == 14
     assert rows[807819][95] == 3 and rows[807819][98] == 3000 and rows[808020][95] == 27

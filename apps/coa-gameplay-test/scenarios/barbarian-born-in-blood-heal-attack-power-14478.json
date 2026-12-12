@@ -1,0 +1,445 @@
+{
+  "schema": 1,
+  "name": "Barbarian: Born in Blood heal follows its tooltip, 5 + 5% attack power per tick (#14478)",
+  "contract": "Born in Blood (560521) tooltip: 'restoring ${($d*1000/$T1)*($m1+$AP*0.05)} health and $o2 Energy over $d'. Spell.dbc: Effect[0] SPELL_AURA_PERIODIC_HEAL, BasePoints 4, DieSides 1, amplitude 1000, 4000 ms duration; Effect[1] periodic Energy 3 per tick. Per tick the heal is $m1 + 0.05 x melee attack power, computed once per application in SpellEffectInfo::CalcValue and truncated to an integer, then multiplied by the stack count. AP Test (56412) adds 801 melee attack power (BasePoints 800, DieSides 1), so the AP Test arm heals int(f + 0.05 x AP_high) - int(f + 0.05 x AP_low) = 40 or 41 more per tick (0.05 x 801 = 40.05), 160..164 over 4 ticks, whatever the flat part f. The server before the fix healed 30 per tick at any attack power (difference 0). Bloody Fighter (570235) allows two stacks; the second stack doubles the per-tick amount. The Energy half stays 3 x 4 = 12. Two level 60 reference Barbarians (gear 2531 and 29010) at 50% health, Born in Blood from Berserker Rush (561013) with Vengeance For Zul'jin (560205) learned. Owner ruling Q-bb-4 A: the flat part is the displayed $m1 = 5 (no per-level points, ADR 0014), so the reference arm (AP 379) heals 4 x int(23.95) = 92 (95.8 before truncation) and the AP Test arm (AP 1180) 4 x 64 = 256; the server before the fix gave 120 for both.",
+  "timeout_ms": 90000,
+  "players": [
+    {
+      "id": "low",
+      "race": 1,
+      "class": 12,
+      "level": 60,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000,
+      "ranged_hit_rating": 10000,
+      "spell_hit_rating": 10000
+    },
+    {
+      "id": "high",
+      "race": 1,
+      "class": 12,
+      "level": 60,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000,
+      "ranged_hit_rating": 10000,
+      "spell_hit_rating": 10000
+    },
+    {
+      "id": "stacked",
+      "race": 1,
+      "class": 12,
+      "level": 60,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000,
+      "ranged_hit_rating": 10000,
+      "spell_hit_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "dummy_low",
+      "owner": "low",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "distance": 15.0,
+      "stationary": true,
+      "min_level_armor": true
+    },
+    {
+      "id": "dummy_high",
+      "owner": "high",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "distance": 15.0,
+      "stationary": true,
+      "min_level_armor": true
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "settle",
+      "ms": 5000
+    },
+    {
+      "action": "add_item",
+      "actor": "low",
+      "item": 2531
+    },
+    {
+      "action": "equip",
+      "actor": "low",
+      "item": 2531,
+      "slot": 15
+    },
+    {
+      "action": "add_item",
+      "actor": "low",
+      "item": 29010
+    },
+    {
+      "action": "equip",
+      "actor": "low",
+      "item": 29010,
+      "slot": 17
+    },
+    {
+      "action": "set_skill",
+      "actor": "low",
+      "skill": 41,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "low",
+      "skill": 42,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "low",
+      "skill": 47,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "low",
+      "skill": 172,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "low",
+      "skill": 176,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "learn",
+      "actor": "low",
+      "spell": 561013
+    },
+    {
+      "action": "learn",
+      "actor": "low",
+      "spell": 560205
+    },
+    {
+      "action": "add_item",
+      "actor": "high",
+      "item": 2531
+    },
+    {
+      "action": "equip",
+      "actor": "high",
+      "item": 2531,
+      "slot": 15
+    },
+    {
+      "action": "add_item",
+      "actor": "high",
+      "item": 29010
+    },
+    {
+      "action": "equip",
+      "actor": "high",
+      "item": 29010,
+      "slot": 17
+    },
+    {
+      "action": "set_skill",
+      "actor": "high",
+      "skill": 41,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "high",
+      "skill": 42,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "high",
+      "skill": 47,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "high",
+      "skill": 172,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "high",
+      "skill": 176,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "learn",
+      "actor": "high",
+      "spell": 561013
+    },
+    {
+      "action": "learn",
+      "actor": "high",
+      "spell": 560205
+    },
+    {
+      "action": "set_aura",
+      "label": "AP Test (+801 melee attack power) on the high arm",
+      "actor": "high",
+      "spell": 56412,
+      "stacks": 1
+    },
+    {
+      "action": "snapshot",
+      "label": "reference melee attack power",
+      "actor": "low",
+      "metric": "attack_power",
+      "save_as": "ap_low"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: reference melee attack power",
+      "actor": "low",
+      "metric": "attack_power",
+      "min": 379,
+      "max": 379.999
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: AP Test raises melee attack power by 801",
+      "actor": "high",
+      "metric": "attack_power",
+      "relative_to": "ap_low",
+      "min": 800.999,
+      "max": 801.001
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: high arm melee attack power",
+      "actor": "high",
+      "metric": "attack_power",
+      "min": 1180,
+      "max": 1180.999
+    },
+    {
+      "action": "set_power",
+      "actor": "low",
+      "power": 3,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "low",
+      "spell": 561013
+    },
+    {
+      "action": "set_health",
+      "actor": "low",
+      "value": 5000,
+      "maximum": 10000
+    },
+    {
+      "action": "set_power",
+      "actor": "high",
+      "power": 3,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "high",
+      "spell": 561013
+    },
+    {
+      "action": "set_health",
+      "actor": "high",
+      "value": 5000,
+      "maximum": 10000
+    },
+    {
+      "action": "cast",
+      "actor": "low",
+      "spell": 561013,
+      "target": "dummy_low"
+    },
+    {
+      "action": "cast",
+      "actor": "high",
+      "spell": 561013,
+      "target": "dummy_high"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Berserker Rush grants Born in Blood (reference arm)",
+      "actor": "low",
+      "metric": "aura",
+      "spell": 560521,
+      "equals": 1,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Berserker Rush grants Born in Blood (AP Test arm)",
+      "actor": "high",
+      "metric": "aura",
+      "spell": 560521,
+      "equals": 1,
+      "within_ms": 1000
+    },
+    {
+      "action": "snapshot",
+      "label": "reference per-tick heal",
+      "actor": "low",
+      "metric": "aura_amount",
+      "spell": 560521,
+      "effect": 0,
+      "save_as": "tick_low"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: per-tick heal rises by 0.05 x 801 AP, truncated per tick",
+      "actor": "high",
+      "metric": "aura_amount",
+      "spell": 560521,
+      "effect": 0,
+      "relative_to": "tick_low",
+      "min": 40,
+      "max": 41
+    },
+    {
+      "action": "wait",
+      "label": "four 1000 ms ticks of the 4000 ms aura",
+      "ms": 5200
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: four heal ticks (reference arm)",
+      "actor": "low",
+      "metric": "spell_heal_count",
+      "spell": 560521,
+      "equals": 4
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: four heal ticks (AP Test arm)",
+      "actor": "high",
+      "metric": "spell_heal_count",
+      "spell": 560521,
+      "equals": 4
+    },
+    {
+      "action": "snapshot",
+      "label": "reference heal total",
+      "actor": "low",
+      "metric": "spell_heal_total",
+      "spell": 560521,
+      "save_as": "heal_low"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: heal total rises by 4 x 0.05 x 801 AP (160.2) within per-tick truncation",
+      "actor": "high",
+      "metric": "spell_heal_total",
+      "spell": 560521,
+      "relative_to": "heal_low",
+      "min": 160,
+      "max": 164
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: reference heal total 4 x int(5 + 0.05 x AP 379) = 92",
+      "actor": "low",
+      "metric": "spell_heal_total",
+      "spell": 560521,
+      "min": 92,
+      "max": 92
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: AP Test heal total 4 x int(5 + 0.05 x AP 1180) = 256",
+      "actor": "high",
+      "metric": "spell_heal_total",
+      "spell": 560521,
+      "min": 256,
+      "max": 256
+    },
+    {
+      "action": "assert",
+      "label": "Energy half unchanged: $o2 = 3 x 4 ticks",
+      "actor": "low",
+      "metric": "spell_energize_total",
+      "spell": 560521,
+      "power": 3,
+      "equals": 12
+    },
+    {
+      "action": "assert",
+      "label": "Energy half unchanged with AP Test",
+      "actor": "high",
+      "metric": "spell_energize_total",
+      "spell": 560521,
+      "power": 3,
+      "equals": 12
+    },
+    {
+      "action": "learn",
+      "label": "Bloody Fighter lets Born in Blood stack twice",
+      "actor": "stacked",
+      "spell": 570235
+    },
+    {
+      "action": "set_aura",
+      "actor": "stacked",
+      "spell": 560521,
+      "stacks": 1
+    },
+    {
+      "action": "snapshot",
+      "label": "one-stack per-tick heal",
+      "actor": "stacked",
+      "metric": "aura_amount",
+      "spell": 560521,
+      "effect": 0,
+      "save_as": "tick_one_stack"
+    },
+    {
+      "action": "set_aura",
+      "actor": "stacked",
+      "spell": 560521,
+      "stacks": 2
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: two stacks",
+      "actor": "stacked",
+      "metric": "aura_stacks",
+      "spell": 560521,
+      "equals": 2
+    },
+    {
+      "action": "assert",
+      "label": "Two stacks double the per-tick heal, attack power term included",
+      "actor": "stacked",
+      "metric": "aura_amount",
+      "spell": 560521,
+      "effect": 0,
+      "ratio_to": "tick_one_stack",
+      "min": 1.999,
+      "max": 2.001
+    }
+  ]
+}

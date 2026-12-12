@@ -1,0 +1,693 @@
+{
+  "schema": 2,
+  "name": "Pyromancer: Phoenix Dive shields at most 10 holders and its shields do not chain",
+  "contract": "Phoenix Dive 706854 reads 'swoop to the target ally, shielding up to $706855x1 allies in its path' (Spell.dbc /srv/coa/server-data/dbc, sha 4e4ed9ba). Phoenix Shield 706855 is a single-ally aura 69 (TargetA 21) with EffectChainTarget 10, so $706855x1 = 10. The Phoenix AI casts 706855 on each party or raid member within 3 yd of its dive segment, lowest health first, and caps the casts; each cast used to chain natively to 10 more allies, which gave 13 holders of 13 and a shield on an ally 10 yd beyond the target (lot W2, mentor record M-2g-7). Live (45 logs): 10 holders is the most frequent multi-target count and the Phoenix itself may hold one of them. The class contract now moves the 10 to MaxAffectedTargets, where the AI reads its cap, and clears the chain. Arm 1: target 20 yd away, one ally at 10 yd in the path, one 10 yd beyond the target, the nine others 15 yd off the path: target and path ally hold it, the ally beyond does not; the amount stays 392-396 (lot W2 absorb_sp0, 333 x 0.98743 + 0.5 x Spirit 130, same equipment). Arm 2: everyone back on the caster's spot, the target at 0.5% health, nine allies at 1%, two at 90%: 10 casts, the target holds it, and the two healthy allies and the caster (sorted after ten wounded allies) hold none. Holders equal casts once nothing chains; whether the Phoenix takes one of the 10 is not asserted.",
+  "timeout_ms": 120000,
+  "players": [
+    {
+      "id": "caster",
+      "race": 1,
+      "class": 24,
+      "level": 60
+    },
+    {
+      "id": "ally",
+      "race": 1,
+      "class": 24,
+      "level": 60
+    },
+    {
+      "id": "ally2",
+      "race": 1,
+      "class": 24,
+      "level": 60
+    },
+    {
+      "id": "ally3",
+      "race": 1,
+      "class": 24,
+      "level": 60
+    },
+    {
+      "id": "ally4",
+      "race": 1,
+      "class": 24,
+      "level": 60
+    },
+    {
+      "id": "ally5",
+      "race": 1,
+      "class": 24,
+      "level": 60
+    },
+    {
+      "id": "ally6",
+      "race": 1,
+      "class": 24,
+      "level": 60
+    },
+    {
+      "id": "ally7",
+      "race": 1,
+      "class": 24,
+      "level": 60
+    },
+    {
+      "id": "ally8",
+      "race": 1,
+      "class": 24,
+      "level": 60
+    },
+    {
+      "id": "ally9",
+      "race": 1,
+      "class": 24,
+      "level": 60
+    },
+    {
+      "id": "ally10",
+      "race": 1,
+      "class": 24,
+      "level": 60
+    },
+    {
+      "id": "ally11",
+      "race": 1,
+      "class": 24,
+      "level": 60
+    },
+    {
+      "id": "ally12",
+      "race": 1,
+      "class": 24,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let spawn AI and level scaling settle",
+      "ms": 5000
+    },
+    {
+      "action": "add_item",
+      "actor": "caster",
+      "item": 2535
+    },
+    {
+      "action": "equip",
+      "actor": "caster",
+      "item": 2535,
+      "slot": 15
+    },
+    {
+      "action": "add_item",
+      "actor": "caster",
+      "item": 5239
+    },
+    {
+      "action": "equip",
+      "actor": "caster",
+      "item": 5239,
+      "slot": 17
+    },
+    {
+      "action": "group",
+      "actor": "caster",
+      "target": "ally"
+    },
+    {
+      "action": "group",
+      "actor": "caster",
+      "target": "ally2"
+    },
+    {
+      "action": "group",
+      "actor": "caster",
+      "target": "ally3"
+    },
+    {
+      "action": "group",
+      "actor": "caster",
+      "target": "ally4"
+    },
+    {
+      "action": "group",
+      "actor": "caster",
+      "target": "ally5"
+    },
+    {
+      "action": "group",
+      "actor": "caster",
+      "target": "ally6"
+    },
+    {
+      "action": "group",
+      "actor": "caster",
+      "target": "ally7"
+    },
+    {
+      "action": "group",
+      "actor": "caster",
+      "target": "ally8"
+    },
+    {
+      "action": "group",
+      "actor": "caster",
+      "target": "ally9"
+    },
+    {
+      "action": "group",
+      "actor": "caster",
+      "target": "ally10"
+    },
+    {
+      "action": "group",
+      "actor": "caster",
+      "target": "ally11"
+    },
+    {
+      "action": "group",
+      "actor": "caster",
+      "target": "ally12"
+    },
+    {
+      "action": "learn",
+      "actor": "caster",
+      "spell": 800796
+    },
+    {
+      "action": "learn",
+      "actor": "caster",
+      "spell": 706854
+    },
+    {
+      "action": "relocate",
+      "label": "Dive target 20 yd away",
+      "actor": "ally",
+      "dx": 20
+    },
+    {
+      "action": "relocate",
+      "label": "Path ally 10 yd away",
+      "actor": "ally2",
+      "dx": 10
+    },
+    {
+      "action": "relocate",
+      "actor": "ally3",
+      "dx": 20
+    },
+    {
+      "action": "relocate",
+      "label": "Ally 10 yd beyond the target",
+      "actor": "ally3",
+      "dx": 10
+    },
+    {
+      "action": "relocate",
+      "label": "Out of the dive path",
+      "actor": "ally4",
+      "dy": -15
+    },
+    {
+      "action": "relocate",
+      "label": "Out of the dive path",
+      "actor": "ally5",
+      "dy": -15
+    },
+    {
+      "action": "relocate",
+      "label": "Out of the dive path",
+      "actor": "ally6",
+      "dy": -15
+    },
+    {
+      "action": "relocate",
+      "label": "Out of the dive path",
+      "actor": "ally7",
+      "dy": -15
+    },
+    {
+      "action": "relocate",
+      "label": "Out of the dive path",
+      "actor": "ally8",
+      "dy": -15
+    },
+    {
+      "action": "relocate",
+      "label": "Out of the dive path",
+      "actor": "ally9",
+      "dy": -15
+    },
+    {
+      "action": "relocate",
+      "label": "Out of the dive path",
+      "actor": "ally10",
+      "dy": -15
+    },
+    {
+      "action": "relocate",
+      "label": "Out of the dive path",
+      "actor": "ally11",
+      "dy": -15
+    },
+    {
+      "action": "relocate",
+      "label": "Out of the dive path",
+      "actor": "ally12",
+      "dy": -15
+    },
+    {
+      "action": "set_health",
+      "actor": "ally",
+      "value": 1000,
+      "maximum": 100000
+    },
+    {
+      "action": "set_health",
+      "actor": "ally2",
+      "value": 1000,
+      "maximum": 100000
+    },
+    {
+      "action": "set_health",
+      "actor": "ally3",
+      "value": 1000,
+      "maximum": 100000
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 807533,
+      "stacks": 3
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 0,
+      "value": 1213
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 800796
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 800796,
+      "target": "caster"
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the caster owns one Phoenix",
+      "actor": "caster",
+      "metric": "owned_creature_count",
+      "entry": 50258,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "cast",
+      "label": "Dive to the target 20 yd away",
+      "actor": "caster",
+      "spell": 706854,
+      "target": "ally"
+    },
+    {
+      "action": "wait",
+      "ms": 2500
+    },
+    {
+      "action": "assert",
+      "label": "The dive target holds the shield",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 706855,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The ally in the path holds the shield",
+      "actor": "ally2",
+      "metric": "aura",
+      "spell": 706855,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the ally 10 yd beyond the target holds no shield (no chain jump)",
+      "actor": "ally3",
+      "metric": "aura",
+      "spell": 706855,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "The shield amount is unchanged: 333 x 0.98743 + 0.5 x Spirit",
+      "actor": "ally",
+      "metric": "aura_amount",
+      "spell": 706855,
+      "min": 392,
+      "max": 396
+    },
+    {
+      "action": "wait",
+      "label": "Let the Phoenix return to its owner",
+      "ms": 4000
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 706855,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "ally",
+      "spell": 706855,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "ally2",
+      "spell": 706855,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "ally3",
+      "spell": 706855,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "ally4",
+      "spell": 706855,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "ally5",
+      "spell": 706855,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "ally6",
+      "spell": 706855,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "ally7",
+      "spell": 706855,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "ally8",
+      "spell": 706855,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "ally9",
+      "spell": 706855,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "ally10",
+      "spell": 706855,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "ally11",
+      "spell": 706855,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "ally12",
+      "spell": 706855,
+      "stacks": 0
+    },
+    {
+      "action": "relocate",
+      "actor": "ally",
+      "dx": -20
+    },
+    {
+      "action": "relocate",
+      "actor": "ally2",
+      "dx": -10
+    },
+    {
+      "action": "relocate",
+      "actor": "ally3",
+      "dx": -20
+    },
+    {
+      "action": "relocate",
+      "actor": "ally3",
+      "dx": -10
+    },
+    {
+      "action": "relocate",
+      "label": "Back into the dive path",
+      "actor": "ally4",
+      "dy": 15
+    },
+    {
+      "action": "relocate",
+      "label": "Back into the dive path",
+      "actor": "ally5",
+      "dy": 15
+    },
+    {
+      "action": "relocate",
+      "label": "Back into the dive path",
+      "actor": "ally6",
+      "dy": 15
+    },
+    {
+      "action": "relocate",
+      "label": "Back into the dive path",
+      "actor": "ally7",
+      "dy": 15
+    },
+    {
+      "action": "relocate",
+      "label": "Back into the dive path",
+      "actor": "ally8",
+      "dy": 15
+    },
+    {
+      "action": "relocate",
+      "label": "Back into the dive path",
+      "actor": "ally9",
+      "dy": 15
+    },
+    {
+      "action": "relocate",
+      "label": "Back into the dive path",
+      "actor": "ally10",
+      "dy": 15
+    },
+    {
+      "action": "relocate",
+      "label": "Back into the dive path",
+      "actor": "ally11",
+      "dy": 15
+    },
+    {
+      "action": "relocate",
+      "label": "Back into the dive path",
+      "actor": "ally12",
+      "dy": 15
+    },
+    {
+      "action": "set_health",
+      "actor": "ally",
+      "value": 500,
+      "maximum": 100000
+    },
+    {
+      "action": "set_health",
+      "actor": "ally2",
+      "value": 1000,
+      "maximum": 100000
+    },
+    {
+      "action": "set_health",
+      "actor": "ally3",
+      "value": 1000,
+      "maximum": 100000
+    },
+    {
+      "action": "set_health",
+      "actor": "ally4",
+      "value": 1000,
+      "maximum": 100000
+    },
+    {
+      "action": "set_health",
+      "actor": "ally5",
+      "value": 1000,
+      "maximum": 100000
+    },
+    {
+      "action": "set_health",
+      "actor": "ally6",
+      "value": 1000,
+      "maximum": 100000
+    },
+    {
+      "action": "set_health",
+      "actor": "ally7",
+      "value": 1000,
+      "maximum": 100000
+    },
+    {
+      "action": "set_health",
+      "actor": "ally8",
+      "value": 1000,
+      "maximum": 100000
+    },
+    {
+      "action": "set_health",
+      "actor": "ally9",
+      "value": 1000,
+      "maximum": 100000
+    },
+    {
+      "action": "set_health",
+      "actor": "ally10",
+      "value": 1000,
+      "maximum": 100000
+    },
+    {
+      "action": "set_health",
+      "actor": "ally11",
+      "value": 90000,
+      "maximum": 100000
+    },
+    {
+      "action": "set_health",
+      "actor": "ally12",
+      "value": 90000,
+      "maximum": 100000
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_cast_count",
+      "spell": 706855,
+      "save_as": "casts0"
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 807533,
+      "stacks": 3
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 0,
+      "value": 1213
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 706854
+    },
+    {
+      "action": "cast",
+      "label": "Dive to the target with 12 allies and the caster in the path",
+      "actor": "caster",
+      "spell": 706854,
+      "target": "ally"
+    },
+    {
+      "action": "wait",
+      "ms": 2500
+    },
+    {
+      "action": "assert",
+      "label": "The dive casts 10 shields ($706855x1, read from the DBC)",
+      "actor": "caster",
+      "metric": "spell_cast_count",
+      "spell": 706855,
+      "relative_to": "casts0",
+      "equals": 10
+    },
+    {
+      "action": "assert",
+      "label": "The most wounded ally, the dive target, holds the shield",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 706855,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: caster past the cap holds no shield (no chain jump)",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 706855,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: ally11 past the cap holds no shield (no chain jump)",
+      "actor": "ally11",
+      "metric": "aura",
+      "spell": 706855,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: ally12 past the cap holds no shield (no chain jump)",
+      "actor": "ally12",
+      "metric": "aura",
+      "spell": 706855,
+      "equals": 0
+    }
+  ]
+}

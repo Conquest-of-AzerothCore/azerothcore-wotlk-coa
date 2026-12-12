@@ -31,6 +31,7 @@ the reference that holds this repository's procedure. Creating or editing this s
 | Issue queue, topic batch, triage table, resuming a batch | [issue-queue](references/issue-queue.md) and [batch-scheduling](references/batch-scheduling.md) |
 | Gameplay scenario design or runtime validation | [gameplay-test](references/gameplay-test.md) |
 | Expected behavior, missing values, Ascension facts | [sources](references/sources.md), [knowledge-mcp](references/knowledge-mcp.md) |
+| Conformance rerun printed by the source stage | `docs/coa/class-conformance.md` 14.5, `apps/coa-gameplay-test/conformance/README.md` |
 | PR title and description | [pr-description](references/pr-description.md) |
 | Linux slot servers, Ghost e2e tests, client-visible symptoms | [guide-tooling](references/guide-tooling.md) |
 

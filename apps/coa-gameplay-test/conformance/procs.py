@@ -11,7 +11,8 @@ from proc_stacks import (STACK_EVENTS, baseline_casts_step, baseline_model as st
                          drain_steps as stack_drain_steps, drained_label, read_label, read_step, rule as stack_rule,
                          stack_model)
 import proc_target_state
-from proc_critical import (KEY as CRITICAL_KEY, control_model, control_steps, critical_fields, critical_rating,
+from proc_critical import (EXCLUSIONS as CRITICAL_EXCLUSIONS, KEY as CRITICAL_KEY, control_model, control_steps,
+                           critical_fields, critical_rating, excluded_spells, exclusion_model, exclusion_steps,
                            forced_player, rule as critical_rule)
 from profile import (CASTER, EQUIPMENT_SLOT_MAIN_HAND, INVTYPE_WEAPON, INVTYPE_WEAPON_MAIN_HAND, SETTLE_MS,
                      measurement, player_fixture, weapon_set_spells)
@@ -28,7 +29,20 @@ BAND_RELATIVE = 0.05
 BAND_POINTS = 0.02
 CHANCE_KIND = 'chance_pct'
 ADD_FLAT_MODIFIER = 107
+ADD_PCT_MODIFIER = 108
 SPELLMOD_CHANCE_OF_SUCCESS = 18
+SPELL_AURA_DUMMY = 4
+DUMMY_POINTS_KEYS = frozenset({'spell', 'points_spell', 'effect', 'while_held'})
+SPELLMOD_MAX_AURA_STACKS = 31
+PER_STACK_CHANCE = 'per_stack_chance'
+PER_STACK_MODE = 'mode'
+PERCENT_OF_BASE = 'percent_of_base'
+PER_STACK_POINTS_KEYS = frozenset({'token', 'aura', 'added', 'source'})
+PER_STACK_PERCENT_KEYS = frozenset({PER_STACK_MODE, 'aura', 'effect', 'added', 'source'})
+EVENT_MINION = 'event_minion'
+MINION_LIFETIME = 'minion_lifetime_ms'
+MINION_LIFETIME_SOURCE = 'minion_lifetime_source'
+MINION_LIFETIME_MARGIN_MS = 5000
 PERCENT_KIND = 'percent'
 ATTACK = 'attack'
 CAST = 'cast'
@@ -36,22 +50,29 @@ MINION = 'minion'
 TAKEN_HIT = 'taken_hit'
 TAKEN_HIT_STRIKER = 'striker'
 TAKEN_HIT_MIN_INTERVAL_MS = 500
+TAKEN_HIT_BLOCK_GUARDS = 'taken_hit_block_guards'
+FIERCE_BLOW = 975011
 MINION_PROC_TRIALS = frozenset({'pet_melee_crits', 'owned_creature_damage_count'})
 MINION_BASELINE_ATTEMPTS = 20
 BASELINE_MISS_RISK = 0.01
 CAST_COUNT = 'spell_cast_count'
 MELEE_EVENTS = 'melee_attack_count'
 MINION_PROC_COUNT = 'owned_creature_spell_proc_count'
+MINION_TOTAL_CASTS = 'owned_creature_total_cast_count'
 ENERGIZE_EVENTS = 'spell_energize_count'
 EVENT_METRICS = frozenset({CAST_COUNT, 'spell_damage_count', MELEE_EVENTS, MINION_PROC_COUNT, ENERGIZE_EVENTS})
 SUMMON_EVENTS = 'owned_creature_summon_count'
 CHARGES = 'spell_charges'
+CHARGE_SPEND = 'charge_spend'
 SELF = 'self'
 TRIGGER_TARGETS = frozenset({TARGET, ALLY, SELF})
 PERIODIC_DAMAGE_AURA = 3
 PERIODIC_LEECH_AURA = 53
 TICKS_PER_ATTEMPT = 2
 TRIGGERING_HITS = 'triggering hits only'
+EXTRA_ATTACKS = 'extra_attacks'
+MINUS_EVENTS_FACTOR = 'minus_events_factor'
+SPELL_EFFECT_ADD_EXTRA_ATTACKS = 19
 TRIGGER_SPELLS = 'trigger_spells'
 TRIGGER_SPELLS_SOURCE = 'trigger_spells_source'
 LANDED_HIT_METRIC = 'spell_damage_count'
@@ -80,6 +101,11 @@ RESIDUAL_TARGET = 'residual_target'
 MIN_DETECTABLE = 'min_detectable'
 SIZED_ATTEMPTS = 'sized_attempts'
 EVENTS_BASELINE = 'events_baseline_per_attempt'
+CHANCE_REDUCTION = 'chance_reduction'
+STRIKER_SPELL_TRIALS = 'striker_spell_trials'
+UNBLOCKED_DAMAGE = 'unblocked_damage_count'
+ABSORB_AURAS = (69, 97)
+PRESENCE_READ = 'presence_read'
 TRIAL_FIELD = 'trial'
 EFFECTIVE_HEAL = 'effective_heal'
 HEAL_POOL = 2000000000
@@ -87,6 +113,11 @@ HEAL_COUNT = 'spell_heal_count'
 TARGET_UNIT_TARGET_CHAINHEAL_ALLY = 45
 CAST_SELF_BUFF = 'cast_self_buff'
 CAST_SELF_BUFF_POWER = 'cast_self_buff_power'
+VOLLEY_ICD = 'volley_icd'
+VOLLEY_KEYS = frozenset({'strikes', 'volleys', 'inside_ms', 'logged_trials'})
+VOLLEY_RESIDUAL = 1e-3
+VOLLEY_LABEL = 'volley'
+RESTORE_CHARGES = 'restore_charges'
 
 
 @dataclass(frozen=True)
@@ -103,7 +134,14 @@ def rate_band(p: float) -> float:
     return max(BAND_RELATIVE * p, BAND_POINTS)
 
 
+def certain_trials(z: float) -> int:
+    band = rate_band(1.0)
+    return math.ceil(z ** 2 * (1 - band) / band)
+
+
 def band_trials_needed(p: float) -> int:
+    if p >= 1:
+        return certain_trials(Z_99)
     return math.ceil(Z_99 ** 2 * p * (1 - p) / (rate_band(p) / 2) ** 2)
 
 
@@ -143,7 +181,7 @@ def residual_sizing(entry: dict, chance_pct: float) -> dict | None:
     if room <= 0:
         raise ValueError(f'Proc {aura} is under-sized: {MIN_DETECTABLE} {detectable:g} points equals the band, so '
                          f'no trial count leaves room for an interval')
-    trials = math.ceil(z ** 2 * p * (1 - p) / room ** 2)
+    trials = certain_trials(z) if p >= 1 else math.ceil(z ** 2 * p * (1 - p) / room ** 2)
     return {'target': float(target), 'z': z, 'confidence': 1 - target / 2, 'min_detectable': shift,
             'trials': trials, 'attempts': math.ceil(trials * EXCLUDED_OUTCOME_MARGIN)}
 
@@ -180,6 +218,8 @@ def proc_measurements(aura: int) -> dict[str, str]:
 
 
 def baseline_attempts(chance_pct: float) -> int:
+    if chance_pct >= 100:
+        return MINION_BASELINE_ATTEMPTS
     return max(MINION_BASELINE_ATTEMPTS, math.ceil(math.log(BASELINE_MISS_RISK) / math.log(1 - chance_pct / 100)))
 
 
@@ -294,9 +334,13 @@ def cast_baseline_steps(class_file: dict, entry: dict, plan: ProcPlan) -> list[d
 
 
 def same_roll(entry: dict, other: dict) -> bool:
-    from proc_avoided import is_avoided, learned
+    from proc_avoided import blocks, is_avoided, learned
     return other['aura'] == entry['aura'] and chance_modifiers(other) == chance_modifiers(entry) \
-        and is_avoided(other) == is_avoided(entry) and (not is_avoided(entry) or learned(other) == learned(entry))
+        and per_stack_held(other) == per_stack_held(entry) \
+        and is_avoided(other) == is_avoided(entry) \
+        and (not is_avoided(entry) or learned(other) == learned(entry) and blocks(other) == blocks(entry)) \
+        and taken_hit_blocks(other) == taken_hit_blocks(entry) \
+        and (other.get(VOLLEY_ICD) is None) == (entry.get(VOLLEY_ICD) is None)
 
 
 def shares_aura(class_file: dict, entry: dict) -> bool:
@@ -310,20 +354,95 @@ def shares_proc_spell(class_file: dict, entry: dict) -> bool:
               if same_roll(entry, other) and other.get('proc_spell') == entry['proc_spell']) > 1
 
 
-def chance_modifiers(entry: dict) -> tuple[tuple[int, str], ...]:
+def dummy_points_item(item) -> bool:
+    return isinstance(item, dict) and set(item) == DUMMY_POINTS_KEYS \
+        and all(type(item[key]) is int and item[key] > 0 for key in ('spell', 'points_spell', 'while_held')) \
+        and type(item['effect']) is int and item['effect'] in EFFECTS
+
+
+def chance_modifier_item(item) -> bool:
+    if isinstance(item, dict):
+        return dummy_points_item(item)
+    if not isinstance(item, list | tuple):
+        return False
+    if len(item) == 2:
+        return isinstance(item[0], int) and isinstance(item[1], str)
+    return len(item) == 3 and all(type(part) is int and part > 0 for part in item[:2]) \
+        and type(item[2]) is int and item[2] in EFFECTS
+
+
+def chance_modifier(item) -> tuple[int, str | tuple[int, ...]]:
+    if isinstance(item, dict):
+        return item['spell'], (item['points_spell'], item['effect'], item['while_held'])
+    return (item[0], item[1]) if len(item) == 2 else (item[0], (item[1], item[2]))
+
+
+def chance_modifiers(entry: dict) -> tuple[tuple[int, str | tuple[int, ...]], ...]:
     raw = entry.get('chance_modifiers', ())
-    if not isinstance(raw, list | tuple) or not all(
-            isinstance(pair, list | tuple) and len(pair) == 2 and isinstance(pair[0], int)
-            and isinstance(pair[1], str) for pair in raw):
-        raise ValueError(f'Proc {entry["aura"]} chance_modifiers must list [spell, tooltip token] pairs')
-    return tuple((spell, token) for spell, token in raw)
+    if not isinstance(raw, list | tuple) or not all(chance_modifier_item(item) for item in raw):
+        raise ValueError(f'Proc {entry["aura"]} chance_modifiers must list [spell, tooltip token] pairs, [held or '
+                         f'learned spell, points spell, effect index] triples or {{spell, points_spell, effect, '
+                         f'while_held}} dummy points')
+    return tuple(chance_modifier(item) for item in raw)
+
+
+def token_modifiers(entry: dict) -> tuple[tuple[int, str], ...]:
+    return tuple((spell, source) for spell, source in chance_modifiers(entry) if isinstance(source, str))
+
+
+def held_modifier_stacks(entry: dict, spell: int) -> int | None:
+    return next((aura['stacks'] for aura in entry.get('attempt_auras', [])
+                 if aura['spell'] == spell and 'target' not in aura), None)
+
+
+def learned_modifiers(entry: dict) -> list[int]:
+    return [spell for spell, source in chance_modifiers(entry)
+            if isinstance(source, str) or held_modifier_stacks(entry, spell) is None]
+
+
+def dbc_modifier_points(class_file: dict, entry: dict, spell: int, points_spell: int, effect: int,
+                        while_held: int | None = None) -> dict:
+    from hits import effect_points
+    records = records_of(class_file)
+    where = f'Proc {entry["aura"]} chance modifier {spell}: {points_spell} Effect[{effect}]'
+    aura = records.field('Spell', points_spell, f'EffectApplyAuraName[{effect}]')
+    modifier = records.field('Spell', points_spell, f'EffectMiscValue[{effect}]')
+    if while_held is not None:
+        if aura != SPELL_AURA_DUMMY:
+            raise ValueError(f'{where} is aura {aura}, not the dummy aura {SPELL_AURA_DUMMY} the dummy points form '
+                             f'reads')
+        if held_modifier_stacks(entry, while_held) is None:
+            raise ValueError(f'{where} counts while {while_held} is held, which needs a caster attempt_auras fixture '
+                             f'of {while_held}')
+    elif aura != ADD_FLAT_MODIFIER or modifier != SPELLMOD_CHANCE_OF_SUCCESS:
+        raise ValueError(f'{where} is aura {aura} on modifier {modifier}, not a flat SPELLMOD_CHANCE_OF_SUCCESS '
+                         f'modifier')
+    if records.field('Spell', points_spell, f'EffectRealPointsPerLevel[{effect}]') \
+            or records.field('Spell', points_spell, f'EffectDieSides[{effect}]') > 1:
+        raise ValueError(f'{where} scales with level or rolls dice; its points are not one DBC value')
+    stacks = held_modifier_stacks(entry, spell)
+    limit = records.field('Spell', spell, 'StackAmount')
+    if stacks is not None and (stacks < 1 or (limit and stacks > limit)):
+        raise ValueError(f'{where}: the attempt aura holds {spell} at {stacks} stacks, not 1 to its StackAmount')
+    points = effect_points(records, points_spell, effect, reference_caster(class_file).level)
+    return {'spell': spell, 'points_spell': points_spell, 'effect': effect, 'stacks': stacks or 1,
+            'held': stacks is not None, 'points': points * (stacks or 1),
+            **({'while_held': while_held} if while_held is not None else {})}
+
+
+def dbc_modifiers(class_file: dict, entry: dict) -> list[dict]:
+    return [dbc_modifier_points(class_file, entry, spell, *source) for spell, source in chance_modifiers(entry)
+            if not isinstance(source, str)]
 
 
 def modifier_key(entry: dict) -> tuple:
-    from proc_avoided import AVOIDED, is_avoided, learned
+    from proc_avoided import AVOIDED, BLOCKED, blocks, is_avoided, learned
     return tuple(part for spell, _ in chance_modifiers(entry) for part in ('with', spell)) \
         + ((AVOIDED,) if is_avoided(entry) else ()) \
-        + (tuple(part for spell in learned(entry) for part in ('learn', spell)) if is_avoided(entry) else ())
+        + ((BLOCKED,) if is_avoided(entry) and blocks(entry) or taken_hit_blocks(entry) else ()) \
+        + (tuple(part for spell in learned(entry) for part in ('learn', spell)) if is_avoided(entry) else ()) \
+        + (('held', per_stack_held(entry)) if per_stack_chance(entry) else ()) \
+        + ((VOLLEY_LABEL,) if volley_icd(entry) else ())
 
 
 def entry_proc_label(class_file: dict, entry: dict) -> str:
@@ -350,8 +469,8 @@ def modifier_shown(class_file: dict, entry: dict, spell: int, token: str) -> tup
 
 def modifier_points(class_file: dict, entry: dict) -> float:
     records = records_of(class_file)
-    points = 0.0
-    for spell, token in chance_modifiers(entry):
+    points = float(sum(modifier['points'] for modifier in dbc_modifiers(class_file, entry)))
+    for spell, token in token_modifiers(entry):
         value, effect, _ = modifier_shown(class_file, entry, spell, token)
         aura = records.field('Spell', spell, f'EffectApplyAuraName[{effect}]')
         modifier = records.field('Spell', spell, f'EffectMiscValue[{effect}]')
@@ -363,7 +482,7 @@ def modifier_points(class_file: dict, entry: dict) -> float:
 
 
 def modifier_tooltips(class_file: dict, entry: dict) -> dict:
-    shown = {str(spell): modifier_shown(class_file, entry, spell, token)[2] for spell, token in chance_modifiers(entry)}
+    shown = {str(spell): modifier_shown(class_file, entry, spell, token)[2] for spell, token in token_modifiers(entry)}
     borrowed = {spell: tooltip for spell, tooltip in shown.items() if tooltip != int(spell)}
     return {'chance_modifier_tooltips': borrowed} if borrowed else {}
 
@@ -386,12 +505,30 @@ def applied_by(entry: dict) -> int | None:
     return applied['spell']
 
 
+def reduces_chance(entry: dict) -> bool:
+    if CHANCE_REDUCTION not in entry:
+        return False
+    if entry[CHANCE_REDUCTION] is not True:
+        raise ValueError(f'Proc {entry["aura"]} {CHANCE_REDUCTION} is true or absent, not {entry[CHANCE_REDUCTION]!r}')
+    if entry['trigger']['action'] != TAKEN_HIT or not entry.get('baseline') or applied_by(entry) is not None \
+            or chance_modifiers(entry) or entry['event_metric'] not in EVENT_METRICS or counts_stacks(entry) \
+            or entry.get('events_per_proc', 1) != 1:
+        raise ValueError(f'Proc {entry["aura"]} sets {CHANCE_REDUCTION}, which needs a taken_hit trigger, a measured '
+                         f'baseline arm, one counted event per proc and no applied_by or chance_modifiers')
+    return True
+
+
 def chance_source(entry: dict) -> tuple[int, str]:
+    if reduces_chance(entry):
+        return entry['aura'], PERCENT_KIND
     granted = applied_by(entry)
     if granted is None:
         return entry['aura'], CHANCE_KIND
+    if entry['chance_token'] == f'${entry["aura"]}h':
+        return granted, CHANCE_KIND
     if entry['chance_token'] != f'${entry["aura"]}s1':
-        raise ValueError(f'Proc {entry["aura"]} applied by {granted} must show its chance as ${entry["aura"]}s1')
+        raise ValueError(f'Proc {entry["aura"]} applied by {granted} must show its chance as ${entry["aura"]}s1 or '
+                         f'${entry["aura"]}h')
     return granted, PERCENT_KIND
 
 
@@ -401,10 +538,139 @@ def proc_chance(class_file: dict, entry: dict) -> float:
     chance = chance_of(readout.values, entry['chance_token'], kind)
     if chance is None:
         raise ValueError(f'The tooltip of {shown} shows no chance token {entry["chance_token"]}')
-    return chance + modifier_points(class_file, entry) if chance_modifiers(entry) else chance
+    if reduces_chance(entry):
+        return event_chance(chance)
+    chance = min(100.0, chance + modifier_points(class_file, entry)) if chance_modifiers(entry) else chance
+    if percent_of_base(entry):
+        chance = min(100.0, chance * (1 + per_stack_points(class_file, entry) * per_stack_count(class_file, entry)
+                                      / 100))
+    elif per_stack_chance(entry):
+        chance = min(100.0, chance + per_stack_points(class_file, entry) * per_stack_count(class_file, entry))
+    return chance
+
+
+def per_stack_chance(entry: dict) -> dict | None:
+    added = entry.get(PER_STACK_CHANCE)
+    if added is None:
+        return None
+    where = f'Proc {entry["aura"]} {PER_STACK_CHANCE}'
+    percent = isinstance(added, dict) and added.get(PER_STACK_MODE) is not None
+    if percent and (set(added) != PER_STACK_PERCENT_KEYS or added[PER_STACK_MODE] != PERCENT_OF_BASE
+                    or type(added['effect']) is not int or added['effect'] not in EFFECTS):
+        raise ValueError(f'{where} in mode {PERCENT_OF_BASE!r} is {{"mode", "aura", "effect", "added", "source"}}: '
+                         f'the stack aura, its percent SPELLMOD_CHANCE_OF_SUCCESS effect index, the whole stacks the '
+                         f'trigger adds before the roll and where that count comes from')
+    if not isinstance(added, dict) or (not percent and set(added) != PER_STACK_POINTS_KEYS) \
+            or (not percent and (not isinstance(added['token'], str) or not added['token'].strip())) \
+            or type(added['aura']) is not int or added['aura'] <= 0 \
+            or type(added['added']) is not int or added['added'] < 0 \
+            or not isinstance(added['source'], str) or not added['source'].strip():
+        raise ValueError(f'{where} is {{"token", "aura", "added", "source"}}: a percent token, the stack aura, the '
+                         f'whole stacks the trigger adds before the roll and where that count comes from')
+    if CHANCE_REDUCTION in entry:
+        raise ValueError(f'{where} cannot combine with {CHANCE_REDUCTION}')
+    held = [aura for aura in entry.get('attempt_auras', []) if aura.get('spell') == added['aura']]
+    if len(held) != 1 or 'target' in held[0]:
+        raise ValueError(f'{where} needs one attempt_auras fixture of {added["aura"]} on the caster, which holds the '
+                         f'stacks before every attempt')
+    return added
+
+
+def per_stack_held(entry: dict) -> int | None:
+    added = per_stack_chance(entry)
+    if added is None:
+        return None
+    return next(aura['stacks'] for aura in entry['attempt_auras'] if aura['spell'] == added['aura'])
+
+
+def per_stack_count(class_file: dict, entry: dict) -> int:
+    added = per_stack_chance(entry)
+    records = records_of(class_file)
+    raising = [spell for spell in caster_fixture_spells(entry) for effect in EFFECTS
+               if records.has_spell(spell)
+               and records.field('Spell', spell, f'EffectApplyAuraName[{effect}]') in (ADD_FLAT_MODIFIER,
+                                                                                        ADD_PCT_MODIFIER)
+               and records.field('Spell', spell, f'EffectMiscValue[{effect}]') == SPELLMOD_MAX_AURA_STACKS]
+    if raising:
+        raise Unmodelled(f'{sorted(set(raising))} modify the maximum stacks, so the cap of {added["aura"]} is not its '
+                         f'StackAmount')
+    cap = records.field('Spell', added['aura'], 'StackAmount')
+    return min(per_stack_held(entry) + added['added'], cap) if cap > 0 else per_stack_held(entry) + added['added']
+
+
+def percent_of_base(entry: dict) -> bool:
+    added = per_stack_chance(entry)
+    return added is not None and added.get(PER_STACK_MODE) == PERCENT_OF_BASE
+
+
+def per_stack_percent(class_file: dict, entry: dict) -> float:
+    from hits import effect_points
+    added = per_stack_chance(entry)
+    records = records_of(class_file)
+    aura, effect = added['aura'], added['effect']
+    where = f'Proc {entry["aura"]} {PER_STACK_CHANCE}: {aura} Effect[{effect}]'
+    applied = records.field('Spell', aura, f'EffectApplyAuraName[{effect}]')
+    modifier = records.field('Spell', aura, f'EffectMiscValue[{effect}]')
+    if applied != ADD_PCT_MODIFIER or modifier != SPELLMOD_CHANCE_OF_SUCCESS:
+        raise ValueError(f'{where} is aura {applied} on modifier {modifier}, not a percent SPELLMOD_CHANCE_OF_SUCCESS '
+                         f'modifier')
+    if records.field('Spell', aura, f'EffectRealPointsPerLevel[{effect}]') \
+            or records.field('Spell', aura, f'EffectDieSides[{effect}]') > 1:
+        raise ValueError(f'{where} scales with level or rolls dice; its points are not one DBC value')
+    same_family = records.field('Spell', aura, 'SpellFamilyName') == records.field('Spell', entry['aura'],
+                                                                                    'SpellFamilyName')
+    if not same_family or not any(records.field('Spell', aura, f'EffectSpellClassMask[{effect * 3 + word}]')
+                                  & records.field('Spell', entry['aura'], f'SpellFamilyFlags[{word}]')
+                                  for word in range(3)):
+        raise ValueError(f'{where} does not modify {entry["aura"]}: its class mask meets none of the proc aura\'s '
+                         f'family flags')
+    return float(effect_points(records, aura, effect, reference_caster(class_file).level))
+
+
+def per_stack_points(class_file: dict, entry: dict) -> float:
+    if percent_of_base(entry):
+        return per_stack_percent(class_file, entry)
+    token = per_stack_chance(entry)['token']
+    shown, _ = chance_source(entry)
+    points = chance_of(read_tooltip(records_of(class_file).dbc, shown, reference_caster(class_file)).values, token,
+                       PERCENT_KIND)
+    if points is None:
+        raise ValueError(f'The tooltip of {shown} shows no percent token {token} for {PER_STACK_CHANCE}')
+    return points
+
+
+def per_stack_model(class_file: dict, entry: dict) -> dict:
+    if not per_stack_chance(entry):
+        return {}
+    if percent_of_base(entry):
+        added = per_stack_chance(entry)
+        return {PER_STACK_CHANCE: {PER_STACK_MODE: PERCENT_OF_BASE, 'aura': added['aura'], 'effect': added['effect'],
+                                   'stacks': per_stack_count(class_file, entry)}}
+    return {PER_STACK_CHANCE: {'tooltip': chance_source(entry)[0], 'token': per_stack_chance(entry)['token'],
+                               'stacks': per_stack_count(class_file, entry)}}
+
+
+def per_stack_rule(class_file: dict, entry: dict) -> str:
+    added = per_stack_chance(entry)
+    if percent_of_base(entry):
+        return (f'; the expected chance is {entry["chance_token"]} times (1 + {per_stack_points(class_file, entry):g}% '
+                f'for each {added["aura"]} stack at the roll), the percent SPELLMOD_CHANCE_OF_SUCCESS of '
+                f'{added["aura"]} Effect[{added["effect"]}] multiplied by its stacks: {per_stack_held(entry)} held by '
+                f'attempt_auras plus {added["added"]} the trigger adds before the roll ({added["source"]}), capped at '
+                f'the StackAmount of {added["aura"]}, {per_stack_count(class_file, entry)} stacks in all')
+    return (f'; the expected chance is {entry["chance_token"]} plus {added["token"]} for each {added["aura"]} stack '
+            f'at the roll: {per_stack_held(entry)} held by attempt_auras plus {added["added"]} the trigger adds '
+            f'before the roll ({added["source"]}), capped at the StackAmount of {added["aura"]}, '
+            f'{per_stack_count(class_file, entry)} stacks in all')
+
+
+def event_chance(reduction: float) -> float:
+    return 100 - abs(reduction)
 
 
 def chance_model(entry: dict) -> dict:
+    if reduces_chance(entry):
+        return {'chance_kind': PERCENT_KIND, CHANCE_REDUCTION: True}
     if applied_by(entry) is None:
         return {}
     shown, kind = chance_source(entry)
@@ -465,18 +731,17 @@ def attack_baseline_steps(class_file: dict, entry: dict, plan: ProcPlan) -> list
     if entry.get('extra_event_terms'):
         raise ValueError(f'Proc {entry["aura"]} attack baseline cannot combine with extra_event_terms')
     labels = baseline_labels(entry['aura'])
+    from proc_held import swing_block
     return (attempt_auras(entry)
-            + [{'action': 'attack', 'actor': CASTER, 'target': TARGET},
-               {'action': 'wait', 'label': 'baseline swings',
-                'ms': baseline_attempts(plan.chance_pct) * plan.attempt_ms},
-               {'action': 'stop_attack', 'actor': CASTER},
-               {'action': 'wait', 'label': 'baseline drain', 'ms': DRAIN_MS},
-               measurement(labels['trials'], CASTER, 'melee_damage_count', **hand_fields(entry)),
+            + swing_block(entry, 'baseline swings', baseline_attempts(plan.chance_pct) * plan.attempt_ms,
+                          hand_fields(entry), 'after the baseline swings',
+                          [{'action': 'wait', 'label': 'baseline drain', 'ms': DRAIN_MS}])
+            + [measurement(labels['trials'], CASTER, 'melee_damage_count', **hand_fields(entry)),
                {**event_steps(entry)[0], 'label': labels['events']}])
 
 
 def aura_steps(entry: dict, class_file: dict | None = None) -> list[dict]:
-    modifiers = [{'action': 'learn', 'actor': CASTER, 'spell': spell} for spell, _ in chance_modifiers(entry)]
+    modifiers = [{'action': 'learn', 'actor': CASTER, 'spell': spell} for spell in learned_modifiers(entry)]
     if applied_by(entry) is not None:
         return [{'action': 'set_aura', 'actor': CASTER, 'spell': entry['aura'], 'stacks': 1}] + modifiers
     steps = [{'action': 'learn', 'actor': CASTER, 'spell': entry['aura']}] + modifiers
@@ -531,6 +796,72 @@ def minion_entry(entry: dict) -> int | None:
     return entry['trigger']['entry'] if entry['trigger']['action'] == MINION else None
 
 
+def minion_lifetime_ms(entry: dict) -> int | None:
+    lifetime = entry.get(MINION_LIFETIME)
+    if lifetime is None:
+        return None
+    floor = DRAIN_MS + MINION_LIFETIME_MARGIN_MS
+    if entry['trigger']['action'] != MINION or type(lifetime) is not int or lifetime <= floor \
+            or not str(entry.get(MINION_LIFETIME_SOURCE, '')).strip():
+        raise ValueError(f'Proc {entry["aura"]} {MINION_LIFETIME} is a whole number of milliseconds above {floor}, '
+                         f'with its {MINION_LIFETIME_SOURCE}, on a minion trigger')
+    return lifetime
+
+
+def part_budget_ms(entry: dict) -> int:
+    lifetime = minion_lifetime_ms(entry)
+    return PART_BUDGET_MS if lifetime is None else min(PART_BUDGET_MS,
+                                                       lifetime - DRAIN_MS - MINION_LIFETIME_MARGIN_MS)
+
+
+def minion_lifetime_rule(entry: dict) -> str:
+    lifetime = minion_lifetime_ms(entry)
+    if lifetime is None:
+        return ''
+    return (f'; each part ends, its reads included, inside the {lifetime} ms the minion lives '
+            f'({entry[MINION_LIFETIME_SOURCE]}): the baseline arm, the attempts and the drain fit in '
+            f'{part_budget_ms(entry) + DRAIN_MS} ms from the summon')
+
+
+def event_minion(entry: dict) -> dict | None:
+    raw = entry.get(EVENT_MINION)
+    if raw is None:
+        return None
+    if entry['trigger']['action'] != CAST or entry.get('event_actor') != MINION or not isinstance(raw, dict) \
+            or set(raw) - {'learn'} != {'spell', 'entry', 'source'} \
+            or any(type(raw[key]) is not int or raw[key] <= 0 for key in ('spell', 'entry')) \
+            or not str(raw['source']).strip() or any(type(spell) is not int for spell in raw.get('learn', [])):
+        raise ValueError(f'Proc {entry["aura"]} {EVENT_MINION} is {{"spell", "entry", "source", "learn" (optional)}} '
+                         f'with positive spell and entry, on a cast trigger with event_actor {MINION!r}')
+    return raw
+
+
+def event_creature(entry: dict) -> int | None:
+    raised = event_minion(entry)
+    return raised['entry'] if raised else minion_entry(entry)
+
+
+def event_minion_steps(class_file: dict, entry: dict) -> list[dict]:
+    raised = event_minion(entry)
+    if raised is None:
+        return []
+    from triggers import minion_setup_steps
+    return minion_setup_steps(class_file, {'spell': raised['spell'], 'entry': raised['entry'],
+                                           'learn': raised.get('learn', [])})
+
+
+def event_minion_ms(class_file: dict, entry: dict) -> int:
+    return sum(step['ms'] for step in event_minion_steps(class_file, entry) if step['action'] == 'wait')
+
+
+def event_minion_rule(entry: dict) -> str:
+    raised = event_minion(entry)
+    if raised is None:
+        return ''
+    return (f'; events: casts of {entry["proc_spell"]} by the owned creature {raised["entry"]}, raised once by '
+            f'{raised["spell"]} before the baseline and the learn and present at the start ({raised["source"]})')
+
+
 def trigger_target(entry: dict) -> str:
     target = entry['trigger'].get('target', TARGET)
     if target not in TRIGGER_TARGETS:
@@ -554,10 +885,64 @@ def checked_self_trigger(entry: dict, facts) -> None:
 
 def counts_charges(entry: dict) -> bool:
     if entry['event_metric'] != CHARGES:
+        if CHARGE_SPEND in entry:
+            raise ValueError(f'Proc {entry["aura"]} {CHARGE_SPEND} goes with the {CHARGES} event')
         return False
-    if entry['trigger']['action'] != CAST or entry['proc_spell'] != entry['trigger']['spell']:
+    if entry['trigger']['action'] != CAST or (entry['proc_spell'] != entry['trigger']['spell']
+                                              and charge_spend(entry) != entry['proc_spell']):
         raise ValueError(f'Proc {entry["aura"]} counts charges of {entry["proc_spell"]}, not of a cast trigger')
     return True
+
+
+def restores_charges(entry: dict) -> bool:
+    restore = entry.get(RESTORE_CHARGES, False)
+    if type(restore) is not bool:
+        raise ValueError(f'Proc {entry["aura"]} {RESTORE_CHARGES} is true or false, not {restore!r}')
+    if restore and (entry['trigger']['action'] != CAST or counts_charges(entry)):
+        raise ValueError(f'Proc {entry["aura"]} {RESTORE_CHARGES} restores the charges of a cast trigger whose '
+                         f'events are not its charges (a spell_charges entry restores them already)')
+    return restore
+
+
+def restore_charges_rule(entry: dict) -> str:
+    return (f'; before every cast of {trigger_spell(entry)} (baseline, control and trials) its native charges are '
+            f'restored ({RESTORE_CHARGES}), so no attempt is refused for a spent charge')
+
+
+def charge_spend(entry: dict) -> int | None:
+    spend = entry.get(CHARGE_SPEND)
+    if spend is None:
+        return None
+    if not isinstance(spend, dict) or set(spend) != {'spell'} or type(spend['spell']) is not int \
+            or spend['spell'] < 1 or spend['spell'] == entry['trigger'].get('spell') \
+            or spend['spell'] != entry['proc_spell'] or entry['trigger']['action'] != CAST:
+        raise ValueError(f'Proc {entry["aura"]} {CHARGE_SPEND} is {{"spell": the proc_spell whose charge pool a '
+                         f'cast trigger refreshes, other than the trigger}}, not {spend!r}')
+    return spend['spell']
+
+
+def charge_spell(entry: dict) -> int:
+    return charge_spend(entry) or trigger_spell(entry)
+
+
+def charge_spend_ms(class_file: dict, entry: dict) -> int:
+    spend = charge_spend(entry) if entry['event_metric'] == CHARGES else None
+    return cast_interval(class_file, spend) if spend else 0
+
+
+def charge_spend_steps(class_file: dict, entry: dict) -> list[dict]:
+    spend = charge_spend(entry) if entry['event_metric'] == CHARGES else None
+    if not spend:
+        return []
+    from values import required_aura_steps
+    facts = facts_of(records_of(class_file), spend)
+    return (base_mana_steps(class_file, facts) + [{**step, 'actor': CASTER} for step in required_aura_steps(facts)]
+            + [{'action': 'cast', 'actor': CASTER, 'spell': spend},
+               {'action': 'wait', 'ms': charge_spend_ms(class_file, entry)}])
+
+
+def charge_spends_label(aura: int) -> str:
+    return f'{aura} proc charge spends'
 
 
 def charge_label(aura: int, attempt: int) -> str:
@@ -683,7 +1068,8 @@ def attempt_interval(class_file: dict, entry: dict) -> int:
         checked_self_trigger(entry, facts)
     elif facts.passive or not (is_hostile(facts) or events_baseline(entry)):
         raise Unmodelled(f'trigger spell {trigger["spell"]} is not cast at an enemy')
-    return max(cast_interval(class_file, trigger['spell'], cooldown), tick_spacing(class_file, facts, trigger['spell']))
+    return (max(cast_interval(class_file, trigger['spell'], cooldown),
+                tick_spacing(class_file, facts, trigger['spell'])) + charge_spend_ms(class_file, entry))
 
 
 def sized_attempts(entry: dict, default: int) -> int:
@@ -696,10 +1082,21 @@ def sized_attempts(entry: dict, default: int) -> int:
     return sized
 
 
+def attempt_trials(entry: dict) -> int:
+    from proc_avoided import is_avoided, strikers
+    per_attempt = strikers(entry) if is_avoided(entry) else entry.get('trials_per_attempt', 1)
+    if type(per_attempt) is not int or per_attempt < 1:
+        raise ValueError(f'Proc {entry["aura"]} needs a positive integer trials_per_attempt')
+    return per_attempt
+
+
 def proc_plan(class_file: dict, entry: dict, attempts: int | None = None) -> ProcPlan:
     if entry.get('status'):
         raise ValueError(f'Proc {entry["aura"]} is {entry["status"]}: {entry.get("reason", "")}')
-    minion_cast_events = entry.get('event_actor') == MINION and entry['event_metric'] == 'spell_go_count'
+    if volley_icd(entry):
+        return volley_plan(class_file, entry)
+    minion_cast_events = entry.get('event_actor') == MINION and entry['event_metric'] in ('spell_go_count',
+                                                                                         MINION_TOTAL_CASTS)
     events_baseline(entry)
     if counts_summons(entry):
         checked_summon_entry(entry)
@@ -713,23 +1110,30 @@ def proc_plan(class_file: dict, entry: dict, attempts: int | None = None) -> Pro
     per_trigger_limit(entry)
     trigger_spells(entry)
     trigger_lands_no_hit(entry)
+    restores_charges(entry)
     counts_effective_heals(entry)
+    if striker_spell_trials(entry) and striker_spell_guard_labels(entry):
+        refuse_absorb_fixtures(class_file, entry, STRIKER_SPELL_TRIALS)
+    if taken_hit_blocks(entry):
+        refuse_absorb_fixtures(class_file, entry, 'taken_hit block')
     chance = proc_chance(class_file, entry)
     needed = band_trials_needed(chance / 100) if entry.get('band') else trials_needed(chance / 100)
-    from proc_avoided import is_avoided, strikers
+    if chance >= 100 and residual_sizing(entry, chance):
+        needed = max(needed, residual_sizing(entry, chance)['trials'])
+    from proc_avoided import is_avoided
     avoided = is_avoided(entry)
     if avoided:
         attempt_interval(class_file, entry)
-    per_attempt = strikers(entry) if avoided else entry.get('trials_per_attempt', 1)
-    if not isinstance(per_attempt, int) or per_attempt < 1:
-        raise ValueError(f'Proc {entry["aura"]} needs a positive integer trials_per_attempt')
+    per_attempt = attempt_trials(entry)
     scheduled = math.ceil(needed * EXCLUDED_OUTCOME_MARGIN / per_attempt) if attempts is None else attempts
     if attempts is None and SIZED_ATTEMPTS in entry:
         scheduled = sized_attempts(entry, scheduled)
     if scheduled * per_attempt < needed:
         raise ValueError(f'{scheduled} attempts are fewer than the {needed} trials a {chance:g}% proc needs')
     interval = attempt_interval(class_file, entry)
-    attack_baseline = entry['trigger']['action'] == ATTACK and casts_self_buff(entry) and entry.get('baseline')
+    from proc_held import held_cast_ms, held_casts, modifier_cast, modifier_plan
+    attack_baseline = (entry['trigger']['action'] == ATTACK and (casts_self_buff(entry) or bool(held_casts(entry)))
+                       and entry.get('baseline'))
     held = baseline_attempts(chance) * interval + DRAIN_MS \
         if (entry['trigger']['action'] in (MINION, CAST, TAKEN_HIT) and entry.get('baseline')) or attack_baseline \
         else 0
@@ -737,10 +1141,15 @@ def proc_plan(class_file: dict, entry: dict, attempts: int | None = None) -> Pro
         from proc_avoided import engage_ms
         held = engage_ms(entry) + (baseline_attempts(chance) * interval + DRAIN_MS if entry.get('baseline') else 0)
     held += control_weapon_ms(class_file, entry, chance) + self_buff_wait_ms(class_file, entry)
-    held += held_target_state_ms(class_file, entry)
-    capacity = (PART_BUDGET_MS - held) // interval
+    held += held_cast_ms(class_file, entry) + held_target_state_ms(class_file, entry)
+    held += event_minion_ms(class_file, entry)
+    budget_interval = interval
+    if modifier_cast(entry) is not None:
+        _, modifier_wait, block = modifier_plan(class_file, entry, interval)
+        budget_interval = interval + math.ceil(modifier_wait / block)
+    capacity = (part_budget_ms(entry) - held) // budget_interval
     if capacity < 1:
-        raise Unmodelled(f'one attempt of {interval} ms exceeds the scenario budget of {PART_BUDGET_MS} ms')
+        raise Unmodelled(f'one attempt of {interval} ms exceeds the scenario budget of {part_budget_ms(entry)} ms')
     parts = math.ceil(scheduled / capacity)
     per_part = math.ceil(scheduled / parts)
     minimum_parts = entry.get('min_parts', 1)
@@ -796,8 +1205,8 @@ def heal_trial_rule(entry: dict) -> str:
 def trial_rule(entry: dict) -> str:
     trigger = entry['trigger']
     if trigger['action'] == MINION:
-        from triggers import MINION_GRANT_READ_MS, minion_command_note
-        fixtures = minion_command_note(trigger) + ''.join(
+        from triggers import MINION_GRANT_READ_MS, minion_caster_aura_note, minion_command_note
+        fixtures = minion_command_note(trigger) + minion_caster_aura_note(entry) + ''.join(
             f'; minion aura {aura["spell"]} granted every {entry["minion_aura_refresh_ms"]} ms by a real '
             f'{aura["grant_cast"]} cast at the dummy, its presence on the creature {trigger["entry"]} read '
             f'{MINION_GRANT_READ_MS} ms after each cast ({aura["source"]})' if 'grant_cast' in aura
@@ -818,6 +1227,8 @@ def trial_rule(entry: dict) -> str:
     from proc_avoided import is_avoided, trial_rule as avoided_trial_rule
     if is_avoided(entry):
         return avoided_trial_rule(entry)
+    if taken_hit_blocks(entry):
+        return taken_hit_block_rule(entry)
     if entry['trigger']['action'] == TAKEN_HIT:
         return (f'trials: damage events of {trigger["spell"]} cast by the striker {trigger["striker_entry"]} at the '
                 f'caster (spell_damage_count, caster striker, target caster)')
@@ -851,11 +1262,10 @@ def trials_step(entry: dict, label: str) -> dict:
 def attempt_auras(entry: dict) -> list[dict]:
     auras = entry.get('attempt_auras', [])
     from proc_avoided import AVOIDED
-    stacked_taken_hit = entry['trigger']['action'] == TAKEN_HIT and entry.get('event_metric') == 'aura_stacks'
     active_attack = entry['trigger']['action'] == ATTACK and casts_self_buff(entry)
-    if auras and entry['trigger']['action'] not in (CAST, AVOIDED) and not stacked_taken_hit and not active_attack:
+    if auras and entry['trigger']['action'] not in (CAST, AVOIDED, TAKEN_HIT) and not active_attack:
         raise ValueError(f'Proc {entry["aura"]} sets attempt_auras without a cast, an avoided trigger, an active '
-                         f'attack self-buff or a taken_hit trigger with aura_stacks events')
+                         f'attack self-buff or a taken_hit trigger')
     for aura in auras:
         if set(aura) - {'target'} != {'spell', 'stacks', 'source'} or not isinstance(aura['stacks'], int) \
                 or aura['stacks'] < 0:
@@ -867,9 +1277,11 @@ def attempt_auras(entry: dict) -> list[dict]:
             for aura in auras]
 
 
-def attempt_fixtures(entry: dict) -> list[dict]:
-    spell = trigger_spell(entry)
-    fixtures = [{'action': 'restore_charges', 'actor': CASTER, 'spell': spell}] if counts_charges(entry) else []
+def attempt_fixtures(entry: dict, class_file: dict | None = None) -> list[dict]:
+    spell = charge_spell(entry)
+    restored = counts_charges(entry) or restores_charges(entry)
+    fixtures = [{'action': 'restore_charges', 'actor': CASTER, 'spell': spell}] if restored else []
+    fixtures += charge_spend_steps(class_file, entry) if class_file is not None else []
     fixtures += attempt_auras(entry)
     if counts_effective_heals(entry):
         fixtures.append({'action': 'set_health', 'actor': ALLY, 'value': 1, 'maximum': HEAL_POOL})
@@ -896,23 +1308,34 @@ def cast_attempts(class_file: dict, entry: dict, plan: ProcPlan) -> list[dict]:
     spell, target = trigger_spell(entry), trigger_target(entry)
     facts = facts_of(records_of(class_file), spell)
     steps = []
+    from proc_held import modifier_steps
     for attempt in range(1, plan.per_part + 1):
+        steps += modifier_steps(class_file, entry, plan.attempt_ms, attempt, False)
         steps += attempt_power_steps(class_file, entry, facts)
-        steps += [aimed(step, target) for step in cast_steps(facts, spell, cast_target(entry), plan.attempt_ms, 1,
-                                                             attempt_fixtures(entry))]
+        steps += [aimed(step, target) if step.get('spell') == spell else step
+                  for step in cast_steps(facts, spell, cast_target(entry),
+                                         plan.attempt_ms - charge_spend_ms(class_file, entry), 1,
+                                         attempt_fixtures(entry, class_file))]
         if counts_charges(entry):
-            steps.append(measurement(charge_label(entry['aura'], attempt), CASTER, CHARGES, spell=spell))
+            steps.append(measurement(charge_label(entry['aura'], attempt), CASTER, CHARGES, spell=charge_spell(entry)))
         if counts_stacks(entry):
             steps.append(read_step(entry, read_label(entry['aura'], attempt)))
-    return steps
+    return steps + modifier_steps(class_file, entry, plan.attempt_ms, plan.per_part, True)
 
 
 def charge_pool_steps(entry: dict) -> list[dict]:
     if not counts_charges(entry):
         return []
-    spell = trigger_spell(entry)
-    return [{'action': 'restore_charges', 'actor': CASTER, 'spell': spell},
-            measurement(charge_pool_label(entry['aura']), CASTER, CHARGES, spell=spell)]
+    spell = charge_spell(entry)
+    learn = [{'action': 'learn', 'actor': CASTER, 'spell': spell}] if charge_spend(entry) else []
+    return learn + [{'action': 'restore_charges', 'actor': CASTER, 'spell': spell},
+                    measurement(charge_pool_label(entry['aura']), CASTER, CHARGES, spell=spell)]
+
+
+def charge_spend_reads(entry: dict) -> list[dict]:
+    if not counts_charges(entry) or not charge_spend(entry):
+        return []
+    return [measurement(charge_spends_label(entry['aura']), CASTER, CAST_COUNT, spell=charge_spend(entry))]
 
 
 def trigger_boundary(entry: dict, index: int) -> dict:
@@ -954,14 +1377,13 @@ def attempt_steps(class_file: dict, entry: dict, plan: ProcPlan, labels: dict[st
                    measurement(labels['trials'], CASTER, entry['trial_metric'], entry=creature),
                    measurement(labels['attempts'], CASTER, 'pet_melee_swings', entry=creature)])
     if entry['trigger']['action'] == ATTACK:
+        from proc_held import swing_block
         return (attempt_auras(entry)
-                + [{'action': 'attack', 'actor': CASTER, 'target': TARGET},
-                   {'action': 'wait', 'label': 'swings', 'ms': plan.per_part * plan.attempt_ms},
-                   {'action': 'stop_attack', 'actor': CASTER},
-                   {'action': 'wait', 'label': 'drain', 'ms': DRAIN_MS},
-                   measurement(labels['trials'], CASTER, 'melee_damage_count', **hand_fields(entry)),
+                + swing_block(entry, 'swings', plan.per_part * plan.attempt_ms, hand_fields(entry), 'after the swings',
+                              [{'action': 'wait', 'label': 'drain', 'ms': DRAIN_MS}])
+                + [measurement(labels['trials'], CASTER, 'melee_damage_count', **hand_fields(entry)),
                    measurement(labels['attempts'], CASTER, 'melee_attack_count', **hand_fields(entry))])
-    from proc_avoided import (attempt_steps as avoided_attempts, counts_misses, guard_steps, is_avoided,
+    from proc_avoided import (attempt_steps as avoided_attempts, blocks, counts_misses, guard_steps, is_avoided,
                               pause_steps, trial_steps)
     if is_avoided(entry):
         drain = {'action': 'wait', 'label': 'drain', 'ms': DRAIN_MS}
@@ -972,7 +1394,7 @@ def attempt_steps(class_file: dict, entry: dict, plan: ProcPlan, labels: dict[st
         else:
             swings = unpause + avoided_attempts(entry, plan.per_part, plan.attempt_ms) + [drain]
         return (swings + pause_steps(entry, True) + guard_steps(entry)
-                + trial_steps(labels['trials'], labels['attempts'], counts_misses(entry)))
+                + trial_steps(labels['trials'], labels['attempts'], counts_misses(entry), blocks(entry)))
     if entry['trigger']['action'] == TAKEN_HIT:
         drain = {'action': 'wait', 'label': 'drain', 'ms': DRAIN_MS}
         return (taken_hit_attempts(entry, plan, plan.per_part)
@@ -983,22 +1405,70 @@ def attempt_steps(class_file: dict, entry: dict, plan: ProcPlan, labels: dict[st
     return ([{'action': 'learn', 'actor': CASTER, 'spell': spell}] + charge_pool_steps(entry)
             + cast_attempts(class_file, entry, plan)
             + (stack_drain_steps(entry, drain) if counts_stacks(entry) else [drain])
-            + [trials_step(entry, labels['trials']), measurement(labels['attempts'], CASTER, CAST_COUNT, spell=spell)])
+            + [trials_step(entry, labels['trials']), measurement(labels['attempts'], CASTER, CAST_COUNT, spell=spell)]
+            + charge_spend_reads(entry))
 
 
 def taken_hit_attempts(entry: dict, plan: ProcPlan, attempts: int, baseline: bool = False) -> list[dict]:
     from values import fixture_health_step
     stacks = counts_stacks(entry)
     return [step for attempt in range(1, attempts + 1) for step in (
-        [fixture_health_step(CASTER, 100)] + attempt_auras(entry)
+        [fixture_health_step(CASTER, 100)] + attempt_auras(entry) + taken_hit_block_avoidance(entry)
         + [{'action': 'cast', 'actor': TAKEN_HIT_STRIKER, 'spell': entry['trigger']['spell'], 'target': CASTER},
            {'action': 'wait', 'ms': plan.attempt_ms}]
         + ([read_step(entry, read_label(entry['aura'], attempt, baseline))] if stacks else []))]
 
 
 def taken_hit_trials(entry: dict, label: str) -> dict:
-    return measurement(label, CASTER, 'spell_damage_count', spell=entry['trigger']['spell'], target=CASTER,
+    metric = 'spell_log_count' if taken_hit_blocks(entry) else 'spell_damage_count'
+    return measurement(label, CASTER, metric, spell=entry['trigger']['spell'], target=CASTER,
                        caster=TAKEN_HIT_STRIKER)
+
+
+def taken_hit_blocks(entry: dict) -> bool:
+    from proc_avoided import AVOIDED
+    trigger = entry['trigger']
+    if 'block' not in trigger or trigger['action'] == AVOIDED:
+        return False
+    if trigger['action'] != TAKEN_HIT or trigger['block'] is not True or counts_stacks(entry):
+        raise ValueError(f'Proc {entry["aura"]} trigger block takes only true, on an avoided trigger or on a taken_hit '
+                         f'trigger without stack events')
+    return True
+
+
+def taken_hit_block_avoidance(entry: dict) -> list[dict]:
+    if not taken_hit_blocks(entry):
+        return []
+    from proc_avoided import BLOCK_PCT
+    return [{'action': 'set_combat_avoidance', 'actor': CASTER, 'dodge': 0, 'parry': 0, 'block': BLOCK_PCT}]
+
+
+def taken_hit_block_guards(entry: dict) -> dict[str, dict]:
+    if not taken_hit_blocks(entry):
+        return {}
+    aura, spell = entry['aura'], entry['trigger']['spell']
+    striker = {'caster': TAKEN_HIT_STRIKER, 'target': CASTER}
+    return {
+        f'{aura} taken_hit block {spell} unblocked spell_damage_count': {
+            'metric': 'spell_damage_count', 'spell': spell, **striker, 'blocked': False},
+        f'{aura} taken_hit block melee swings taken': {'metric': 'melee_attacks_taken', 'target': TAKEN_HIT_STRIKER},
+        f'{aura} taken_hit block {FIERCE_BLOW} logs': {'metric': 'spell_log_count', 'spell': FIERCE_BLOW, **striker}}
+
+
+def taken_hit_block_guard_steps(entry: dict) -> list[dict]:
+    return [measurement(label, CASTER, read.pop('metric'), **read)
+            for label, read in ((label, dict(read)) for label, read in taken_hit_block_guards(entry).items())]
+
+
+def taken_hit_block_rule(entry: dict) -> str:
+    from proc_avoided import BLOCK_PCT
+    spell = entry['trigger']['spell']
+    return (f'trials: logs of {spell} cast by the striker {entry["trigger"]["striker_entry"]} at the caster '
+            f'(spell_log_count, caster striker, target caster), since a fully blocked hit logs no damage event; '
+            f'before every strike the caster\'s dodge and parry are set to 0% and its block chance to {BLOCK_PCT}% '
+            f'(set_combat_avoidance), so every hit that lands is blocked, fully or partially; the part is unmeasured '
+            f'unless the striker\'s unblocked damage events of {spell} (spell_damage_count, blocked false), its melee '
+            f'swings at the caster (melee_attacks_taken) and its logs of {FIERCE_BLOW} at the caster all read 0')
 
 
 def taken_hit_baseline_steps(entry: dict, plan: ProcPlan) -> list[dict]:
@@ -1010,6 +1480,169 @@ def taken_hit_baseline_steps(entry: dict, plan: ProcPlan) -> list[dict]:
     return (taken_hit_attempts(entry, plan, baseline_attempts(plan.chance_pct))
             + [{'action': 'wait', 'label': 'baseline drain', 'ms': DRAIN_MS},
                taken_hit_trials(entry, labels['trials']), {**event_steps(entry)[0], 'label': labels['events']}])
+
+
+def volley_icd(entry: dict) -> dict | None:
+    raw = entry.get(VOLLEY_ICD)
+    if raw is None:
+        return None
+    where = f'Proc {entry["aura"]} {VOLLEY_ICD}'
+    if not isinstance(raw, dict) or not {'strikes', 'volleys'} <= set(raw) <= VOLLEY_KEYS \
+            or any(type(raw[key]) is not int for key in raw if key != 'logged_trials') or raw['strikes'] < 2 \
+            or raw['volleys'] < 1 or raw.get('inside_ms', 1) < 1 or raw.get('logged_trials', True) is not True:
+        raise ValueError(f'{where} is {{"strikes": at least 2, "volleys": at least 1, optional "inside_ms": a positive '
+                         f'whole number of ms, optional "logged_trials": true}}, not {raw!r}')
+    cooldown = entry.get('internal_cooldown_ms')
+    if entry['trigger']['action'] != TAKEN_HIT or type(cooldown) is not int or cooldown <= 0:
+        raise ValueError(f'{where} needs a taken_hit trigger and a positive internal_cooldown_ms')
+    if entry.get('baseline') or CHANCE_REDUCTION in entry or chance_modifiers(entry) or per_stack_chance(entry) \
+            or applied_by(entry) is not None or entry.get('events_per_proc', 1) != 1 \
+            or entry['event_metric'] not in EVENT_METRICS or counts_stacks(entry) or counts_charges(entry) \
+            or len(event_steps(entry)) != 1 or stream_count(entry) != 1 or PER_TRIGGER in entry \
+            or proc_target_state.KEY in entry:
+        raise ValueError(f'{where} counts one event metric per proc, with no baseline, chance reduction, chance '
+                         f'modifiers, per-stack chance, applied_by, streams, per-trigger limit or target state')
+    return raw
+
+
+def volley_odds(chance_pct: float, strikes: int, volleys: int) -> dict[str, float]:
+    p = chance_pct / 100
+    at_most_one = (1 - p) ** strikes + strikes * p * (1 - p) ** (strikes - 1)
+    return {'per_volley_at_most_one': at_most_one, 'all_at_most_one': at_most_one ** volleys,
+            'silent': (1 - p) ** (strikes * volleys)}
+
+
+def logged_volley_odds(chance_pct: float, trials: Sequence[float]) -> dict[str, float]:
+    p = chance_pct / 100
+    return {'all_at_most_one': math.prod((1 - p) ** n + n * p * (1 - p) ** (n - 1) for n in trials if n > 0),
+            'silent': math.prod((1 - p) ** n for n in trials)}
+
+
+def volley_labels(aura: int, volley: int, inside: bool = False) -> dict[str, str]:
+    where = f'{aura} proc volley {volley}' + (' inside' if inside else '')
+    return {'events': f'{where} events', 'trials': f'{where} trials'}
+
+
+def volley_reads(entry: dict, labels: dict[str, str]) -> list[dict]:
+    return [{**event_steps(entry)[0], 'label': labels['events']}, taken_hit_trials(entry, labels['trials'])]
+
+
+def volley_strikes(entry: dict) -> list[dict]:
+    from values import fixture_health_step
+    strike = {'action': 'cast', 'actor': TAKEN_HIT_STRIKER, 'spell': entry['trigger']['spell'], 'target': CASTER}
+    return attempt_auras(entry) + taken_hit_block_avoidance(entry) + [
+        step for _ in range(volley_icd(entry)['strikes']) for step in (fixture_health_step(CASTER, 100), strike)]
+
+
+def volley_steps(entry: dict, gap_ms: int, volley: int) -> list[dict]:
+    inside = volley_icd(entry).get('inside_ms')
+    steps = volley_strikes(entry)
+    if inside is not None:
+        steps += ([{'action': 'wait', 'label': f'volley {volley} inside the cooldown', 'ms': inside}]
+                  + volley_reads(entry, volley_labels(entry['aura'], volley)) + volley_strikes(entry))
+    steps += [{'action': 'wait', 'label': f'volley {volley} beyond the cooldown', 'ms': gap_ms}]
+    return steps + volley_reads(entry, volley_labels(entry['aura'], volley, inside is not None))
+
+
+def volley_window_ms(entry: dict, gap_ms: int) -> int:
+    steps = volley_steps(entry, gap_ms, 1)
+    strikes = [index for index, step in enumerate(steps) if step['action'] == 'cast']
+    between = steps[strikes[0]:strikes[-1] + 1]
+    return sum(step['ms'] if step['action'] == 'wait' else READ_STEP_MS for step in between)
+
+
+def volley_plan(class_file: dict, entry: dict) -> ProcPlan:
+    volley = volley_icd(entry)
+    chance = proc_chance(class_file, entry)
+    odds = volley_odds(chance, volley['strikes'], volley['volleys'])
+    if odds['all_at_most_one'] >= VOLLEY_RESIDUAL or odds['silent'] >= VOLLEY_RESIDUAL:
+        raise ValueError(f'Proc {entry["aura"]} {VOLLEY_ICD} of {volley["volleys"]} volleys of {volley["strikes"]} '
+                         f'strikes at {chance:g}% leaves P(every volley <= 1 event | no cooldown) = '
+                         f'{odds["all_at_most_one"]:.3g} and P(no event) = {odds["silent"]:.3g}; both must be under '
+                         f'{VOLLEY_RESIDUAL:g}')
+    gap = attempt_interval(class_file, entry)
+    window = volley_window_ms(entry, gap)
+    if window >= entry['internal_cooldown_ms']:
+        raise ValueError(f'Proc {entry["aura"]} {VOLLEY_ICD} strikes span {window} ms from the first strike to the '
+                         f'last, not inside the {entry["internal_cooldown_ms"]} ms cooldown')
+    steps = volley_steps(entry, gap, 1)
+    volley_ms = sum(step['ms'] if step['action'] == 'wait' else READ_STEP_MS for step in steps)
+    capacity = PART_BUDGET_MS // volley_ms
+    if capacity < 1:
+        raise Unmodelled(f'one volley of {volley_ms} ms exceeds the scenario budget of {PART_BUDGET_MS} ms')
+    parts = math.ceil(volley['volleys'] / capacity)
+    per_part = math.ceil(volley['volleys'] / parts)
+    return ProcPlan(chance_pct=chance, needed=volley['volleys'], scheduled=per_part * parts, attempt_ms=volley_ms,
+                    parts=parts, per_part=per_part)
+
+
+def volley_rule(entry: dict, plan: ProcPlan, window_ms: int, gap_ms: int) -> str:
+    volley = volley_icd(entry)
+    k, cooldown = volley['strikes'], entry['internal_cooldown_ms']
+    odds = volley_odds(plan.chance_pct, k, plan.scheduled)
+    inside = volley.get('inside_ms')
+    rule = (f'volleys of {k} strikes of {entry["trigger"]["spell"]} by the striker at the caster, every strike of a '
+            f'volley inside the {cooldown} ms cooldown (the first to the last strike planned at {window_ms} ms), the '
+            f'last strike of a volley followed by {gap_ms} ms, beyond it, before the next; the events and trials are '
+            f'read after every volley; '
+            + (f'every volley is judged on the trials it logged (n_v of {k}, more than {k} or a part of a trial is '
+               f'unmeasured, a volley with none adds nothing to the odds), gives at most 1 event, and at least one '
+               f'volley must give 1; P(every volley <= 1 | no cooldown) = prod_v [(1-p)^n_v + n_v p (1-p)^(n_v-1)] '
+               f'and P(no event) = prod_v (1-p)^n_v are recomputed from the logged trials and must both stay under '
+               f'{VOLLEY_RESIDUAL:g} (else unmeasured with both figures); as planned, without'
+               if volley.get('logged_trials') else
+               f'every volley must log {k} trials (else unmeasured), give at most 1 event, and at least one volley '
+               f'must give 1; without')
+            + f' a cooldown a {plan.chance_pct:g}% roll gives at most 1 event in a volley with '
+            f'q = (1-p)^k + k p (1-p)^(k-1) = {odds["per_volley_at_most_one"]:.4f}, so every one of the '
+            f'{plan.scheduled} volleys with q^V = {odds["all_at_most_one"]:.3g}, and no event at all with '
+            f'(1-p)^(kV) = {odds["silent"]:.3g}, both under {VOLLEY_RESIDUAL:g}')
+    if inside is not None:
+        rule += (f'; {inside} ms after each volley a second volley of {k} strikes still inside the cooldown must give '
+                 f'0 events when the first gave 1, while the next volley beyond the cooldown rolls again')
+    if taken_hit_blocks(entry):
+        rule += '; ' + taken_hit_block_rule(entry)
+    return rule
+
+
+def volley_scenario(class_file: dict, entry: dict, part: int = 0) -> tuple[dict, list[Expectation]]:
+    plan = volley_plan(class_file, entry)
+    if not 0 <= part < plan.parts:
+        raise ValueError(f'Proc {entry["aura"]} has parts 0 to {plan.parts - 1}, not {part}')
+    aura, volley = entry['aura'], volley_icd(entry)
+    inside = volley.get('inside_ms') is not None
+    gap = attempt_interval(class_file, entry)
+    labels = proc_measurements(aura)
+    marks = [{**volley_labels(aura, 0), 'inside': False}]
+    steps = aura_steps(entry, class_file) + volley_reads(entry, volley_labels(aura, 0))
+    for index in range(1, plan.per_part + 1):
+        steps += volley_steps(entry, gap, index)
+        marks.append({**volley_labels(aura, index), 'inside': False})
+        if inside:
+            marks.append({**volley_labels(aura, index, True), 'inside': True})
+    steps += taken_hit_block_guard_steps(entry) + [measurement(labels['aura'], CASTER, 'aura', spell=aura)]
+    window = volley_window_ms(entry, gap)
+    name = f'Conformance proc {class_file["name"]} {entry["name"]} {aura} volley part {part + 1} of {plan.parts}'
+    contract = (f'Internal cooldown of a taken-hit proc by volleys: {plan.per_part} volleys of {volley["strikes"]} '
+                f'strikes in this part, each volley inside the {entry["internal_cooldown_ms"]} ms cooldown and the '
+                f'volleys beyond it, the events counted per volley.')
+    scenario = scenario_shell(class_file, name, contract, steps)
+    scenario['creatures'] = [taken_hit_striker(class_file, entry)]
+    model = {'part': part, 'parts': plan.parts, 'chance_pct': plan.chance_pct, 'minimum_trials': plan.needed,
+             'scheduled_attempts': plan.scheduled, 'part_attempts': plan.per_part, 'attempt_ms': plan.attempt_ms,
+             'trigger': dict(entry['trigger']), 'proc_spell': entry['proc_spell'],
+             'event_metric': entry['event_metric'], 'events_per_proc': 1, 'measurements': labels,
+             VOLLEY_ICD: {'strikes': volley['strikes'], 'volleys': plan.scheduled, 'part_volleys': plan.per_part,
+                          'inside_ms': volley.get('inside_ms'), 'internal_cooldown_ms': entry['internal_cooldown_ms'],
+                          'window_ms': window, 'gap_ms': gap, 'marks': marks,
+                          **volley_odds(plan.chance_pct, volley['strikes'], plan.scheduled),
+                          **({'logged_trials': True} if volley.get('logged_trials') else {})}}
+    if taken_hit_blocks(entry):
+        model[TAKEN_HIT_BLOCK_GUARDS] = list(taken_hit_block_guards(entry))
+    expectation = Expectation(entry_proc_label(class_file, entry), PROC_CHECK, aura, aura, None, entry['chance_token'],
+                              f'{volley_rule(entry, plan, window, gap)}{handler_note(entry)}', model)
+    waited = sum(step['ms'] for step in steps if step['action'] == 'wait')
+    return timed(scenario, SETTLE_MS + waited + DRAIN_MS), [expectation]
 
 
 def taken_hit_striker(class_file: dict, entry: dict) -> dict:
@@ -1049,8 +1682,9 @@ def counts_summons(entry: dict) -> bool:
 
 
 def checked_summon_entry(entry: dict) -> None:
-    if entry['trigger']['action'] != CAST or entry.get('event_actor') or entry.get('extra_event_terms'):
-        raise ValueError(f'Proc {entry["aura"]} counts summons, which needs a cast trigger and no other event terms')
+    if entry['trigger']['action'] not in (CAST, ATTACK) or entry.get('event_actor') or entry.get('extra_event_terms'):
+        raise ValueError(f'Proc {entry["aura"]} counts summons, which needs a cast or attack trigger and no other '
+                         f'event terms')
     if not isinstance(entry.get('event_entry'), int) or entry['event_entry'] <= 0:
         raise ValueError(f'Proc {entry["aura"]} counts summons of a positive creature event_entry')
 
@@ -1077,6 +1711,16 @@ def events_baseline_rule(entry: dict, plan: 'ProcPlan') -> str:
             f'part')
 
 
+def chance_reduction_rule(entry: dict, plan: 'ProcPlan') -> str:
+    strikes = baseline_attempts(plan.chance_pct)
+    return (f'; {entry["chance_token"]} reduces by its absolute value the chance of an event that every trial gives '
+            f'without the aura: the expected event rate is 100 - |{entry["chance_token"]}| = {plan.chance_pct:g}%; '
+            f'the baseline arm of {strikes} strikes before the passive is learned must read exactly one event per '
+            f'trial (a missing or empty arm leaves the rate unmeasured, another count alerts; a server that already '
+            f'reduces the chance there passes with probability {(plan.chance_pct / 100) ** strikes:.2g}), and its '
+            f'events and trials are subtracted from the part')
+
+
 def event_steps(entry: dict) -> list[dict]:
     if counts_charges(entry) or counts_stacks(entry):
         return []
@@ -1084,14 +1728,15 @@ def event_steps(entry: dict) -> list[dict]:
         return [measurement(proc_measurements(entry['aura'])['events'], CASTER, SUMMON_EVENTS,
                             entry=entry['event_entry'])]
     if entry.get('event_actor') == MINION:
-        if entry['event_metric'] not in ('spell_damage_count', 'spell_go_count', MINION_PROC_COUNT) \
-                or minion_entry(entry) is None:
-            raise ValueError(f'Proc {entry["aura"]} reads minion events other than damage, casts or '
-                             f'{MINION_PROC_COUNT} of a minion')
+        if entry['event_metric'] not in ('spell_damage_count', 'spell_go_count', MINION_PROC_COUNT,
+                                         MINION_TOTAL_CASTS) or event_creature(entry) is None:
+            raise ValueError(f'Proc {entry["aura"]} reads minion events other than damage, casts, '
+                             f'{MINION_TOTAL_CASTS} or {MINION_PROC_COUNT} of a minion')
         on_target = {'target': TARGET} \
             if entry['event_metric'] == 'spell_damage_count' and not entry.get('extra_dummies') else {}
-        return [measurement(label, CASTER, term['metric'], spell=term['spell'], entry=minion_entry(entry),
-                            **on_target) for label, term in event_terms(entry)]
+        return [measurement(label, CASTER, term['metric'], spell=term['spell'], entry=event_creature(entry),
+                            **on_target, **({'cumulative': True} if term['metric'] == MINION_TOTAL_CASTS else {}))
+                for label, term in event_terms(entry)]
     return [spell_count_step(label, term['metric'], term['spell']) for label, term in event_terms(entry)]
 
 
@@ -1126,11 +1771,124 @@ def trial_readings(entry: dict) -> list[dict]:
             for reading in readings]
 
 
+def extra_attacks_per_proc(records, entry: dict) -> int:
+    spell = entry['proc_spell']
+    effects = [effect for effect in EFFECTS
+               if records.field('Spell', spell, f'Effect[{effect}]') == SPELL_EFFECT_ADD_EXTRA_ATTACKS]
+    if len(effects) != 1:
+        raise ValueError(f'Proc {entry["aura"]} subtracts the extra attacks of {spell}, which needs exactly one '
+                         f'SPELL_EFFECT_ADD_EXTRA_ATTACKS effect, not {len(effects)}')
+    effect = effects[0]
+    sides = int(records.field('Spell', spell, f'EffectDieSides[{effect}]') or 0)
+    if sides not in (0, 1) or float(records.field('Spell', spell, f'EffectRealPointsPerLevel[{effect}]') or 0):
+        raise ValueError(f'Proc {entry["aura"]} subtracts the extra attacks of {spell} effect {effect}, whose count '
+                         f'is not fixed')
+    attacks = int(records.field('Spell', spell, f'EffectBasePoints[{effect}]')) + sides
+    if attacks < 1:
+        raise ValueError(f'Proc {entry["aura"]}: {spell} effect {effect} grants {attacks} extra attacks')
+    return attacks
+
+
+def reading_model(class_file: dict, entry: dict, reading: dict) -> dict:
+    model = {key: reading[key] for key in ('name', 'labels', 'minus_events')}
+    if reading['minus_events'] == EXTRA_ATTACKS:
+        if entry.get('events_per_proc', 1) != 1:
+            raise ValueError(f'Proc {entry["aura"]} subtracts extra attacks per event, which needs one event per proc')
+        model.update({'minus_events': True,
+                      MINUS_EVENTS_FACTOR: extra_attacks_per_proc(records_of(class_file), entry)})
+    elif not isinstance(reading['minus_events'], bool):
+        raise ValueError(f'Reading {reading["name"]!r} of proc {entry["aura"]} sets minus_events to '
+                         f'{reading["minus_events"]!r}, not true, false or {EXTRA_ATTACKS!r}')
+    return model
+
+
 def added_trial_steps(entry: dict) -> list[dict]:
     terms = {added_trials_label(entry['aura'], term): term
              for reading in trial_readings(entry) for term in reading['adds']}
     return [{**spell_count_step(label, term['metric'], term['spell']),
              **(critical_fields(entry) if term['metric'] == LANDED_HIT_METRIC else {})} for label, term in terms.items()]
+
+
+def striker_spell_trials(entry: dict) -> dict | None:
+    added = entry.get(STRIKER_SPELL_TRIALS)
+    if added is None:
+        return None
+    from proc_avoided import is_avoided
+    spell = added.get('spell') if isinstance(added, dict) else None
+    if not isinstance(added, dict) or not is_avoided(entry) or counts_stacks(entry) \
+            or set(added) != {'spell', 'source'} or isinstance(spell, bool) or not isinstance(spell, int) \
+            or spell <= 0 or not isinstance(added['source'], str) or not added['source'].strip():
+        raise ValueError(f'Proc {entry["aura"]} {STRIKER_SPELL_TRIALS} is {{"spell", "source"}} on an avoided trigger '
+                         f'without stack events')
+    return added
+
+
+def caster_fixture_spells(entry: dict) -> list[int]:
+    return ([entry['aura']] + [aura['spell'] for aura in entry.get('attempt_auras', [])]
+            + list(entry['trigger'].get('learn', [])) + [spell for spell, _ in chance_modifiers(entry)])
+
+
+def refuse_absorb_fixtures(class_file: dict, entry: dict, key: str) -> None:
+    records = records_of(class_file)
+    spells = caster_fixture_spells(entry)
+    unread = [spell for spell in spells if not records.has_spell(spell)]
+    if unread:
+        raise ValueError(f'Proc {entry["aura"]} {key} needs every caster fixture spell in Spell.dbc to rule out an '
+                         f'absorb, and {unread} is not there')
+    absorbing = [spell for spell in spells for effect in EFFECTS
+                 if records.field('Spell', spell, f'EffectApplyAuraName[{effect}]') in ABSORB_AURAS]
+    if absorbing:
+        raise ValueError(f'Proc {entry["aura"]} {key} reads unblocked hits as damage events, but the caster holds the '
+                         f'absorb {sorted(set(absorbing))}: a fully absorbed unblocked hit would log no damage')
+
+
+def striker_spell_log_label(entry: dict, striker: str, baseline: bool = False) -> str:
+    trials = baseline_labels(entry['aura'])['trials'] if baseline else proc_measurements(entry['aura'])['trials']
+    return f'{trials} {striker_spell_trials(entry)["spell"]} logs {striker}'
+
+
+def striker_spell_guard_labels(entry: dict) -> dict[str, str]:
+    from proc_avoided import blocks
+    if not blocks(entry):
+        return {}
+    spell = striker_spell_trials(entry)['spell']
+    return {UNBLOCKED_DAMAGE: f'{entry["aura"]} proc {spell} unblocked spell_damage_count'}
+
+
+def striker_spell_steps(entry: dict, baseline: bool = False) -> list[dict]:
+    if striker_spell_trials(entry) is None:
+        return []
+    from proc_avoided import striker_ids
+    spell = striker_spell_trials(entry)['spell']
+    steps = [measurement(striker_spell_log_label(entry, striker, baseline), CASTER, 'spell_log_count', spell=spell,
+                         caster=striker, target=CASTER) for striker in striker_ids(entry)]
+    if baseline:
+        return steps
+    return steps + [measurement(label, CASTER, 'spell_damage_count', spell=spell,
+                                caster_entry=entry['trigger']['striker_entry'], target=CASTER, blocked=False)
+                    for label in striker_spell_guard_labels(entry).values()]
+
+
+def striker_spell_model(entry: dict) -> dict:
+    from proc_avoided import striker_ids
+    return {'spell': striker_spell_trials(entry)['spell'],
+            'logs': [striker_spell_log_label(entry, striker) for striker in striker_ids(entry)],
+            'guard': striker_spell_guard_labels(entry)}
+
+
+def striker_spell_rule(entry: dict) -> str:
+    added = striker_spell_trials(entry)
+    trigger = entry['trigger']
+    rule = (f'; the {added["spell"]} hits of every striker {trigger["striker_entry"]} at the caster are trials too '
+            f'({added["source"]}): spell_log_count of {added["spell"]} per striker, added to the trials of the '
+            f'reading, its held baseline subtracted like the swings')
+    from proc_avoided import blocks
+    if blocks(entry):
+        rule += (f'; no {added["spell"]} hit may deal unblocked damage (spell_damage_count of {added["spell"]} '
+                 f'from strikers {trigger["striker_entry"]} with blocked false is 0: a full block logs no damage '
+                 f'event and a partial block a blocked one, both successful blocks), otherwise the part is '
+                 f'unmeasured')
+    return rule
 
 
 STREAMS_FIELD = 'streams'
@@ -1205,7 +1963,7 @@ def stream_proc_scenario(class_file: dict, entry: dict, scenario: dict, model: d
     isolation_steps = placement_steps(isolation, streams, mark)
     crossing = crossing_steps(isolation, streams, mark, damage, ())
     scenario['steps'] = stream_base_steps(class_file, streams) + isolation_steps + body + crossing
-    scenario = stream_scenario(scenario, class_file, isolation, streams)
+    scenario = stream_scenario(scenario, isolation, streams)
     model[STREAMS_FIELD] = isolation.streams
     model['stream_suffixes'] = [stream.suffix for stream in streams]
     model['summed_labels'] = list(dict.fromkeys(step['label'] for step in steps if step['action'] == 'assert'))
@@ -1218,6 +1976,8 @@ def stream_proc_scenario(class_file: dict, entry: dict, scenario: dict, model: d
 
 def proc_scenario(class_file: dict, entry: dict, part: int = 0, *,
                   attempts: int | None = None) -> tuple[dict, list[Expectation]]:
+    if volley_icd(entry):
+        return volley_scenario(class_file, entry, part)
     plan = proc_plan(class_file, entry, attempts)
     streams = stream_count(entry)
     if streams > 1:
@@ -1231,7 +1991,8 @@ def proc_scenario(class_file: dict, entry: dict, part: int = 0, *,
     minion = entry['trigger']['action'] == MINION
     cast_baseline = entry['trigger']['action'] == CAST and part == 0 and entry.get('baseline', False)
     taken_baseline = entry['trigger']['action'] == TAKEN_HIT and part == 0 and entry.get('baseline', False)
-    attack_baseline = (entry['trigger']['action'] == ATTACK and casts_self_buff(entry)
+    from proc_held import held_cast_ms, held_cast_steps, held_casts, modifier_ms, rule as held_rule
+    attack_baseline = (entry['trigger']['action'] == ATTACK and (casts_self_buff(entry) or bool(held_casts(entry)))
                        and part == 0 and entry.get('baseline', False))
     baseline = ((minion and part == 0 and entry.get('baseline', False))
                 or cast_baseline or taken_baseline or attack_baseline)
@@ -1245,17 +2006,20 @@ def proc_scenario(class_file: dict, entry: dict, part: int = 0, *,
         steps += aura_steps(entry, class_file)
     elif avoided:
         from proc_avoided import baseline_steps
-        steps = baseline_steps(entry, plan, entry.get('baseline', False) and part == 0) + aura_steps(entry, class_file)
+        steps = (baseline_steps(entry, plan, entry.get('baseline', False) and part == 0)
+                 + striker_spell_steps(entry, baseline=True) + aura_steps(entry, class_file))
     elif taken_baseline:
         steps = taken_hit_baseline_steps(entry, plan) + aura_steps(entry, class_file)
     elif attack_baseline:
         steps = attack_baseline_steps(class_file, entry, plan) + aura_steps(entry, class_file)
     else:
-        steps = (cast_baseline_steps(class_file, entry, plan) if cast_baseline else []) + aura_steps(entry, class_file)
+        steps = event_minion_steps(class_file, entry)
+        steps += (cast_baseline_steps(class_file, entry, plan) if cast_baseline else []) + aura_steps(entry, class_file)
         steps += control_weapon_steps(class_file, entry, plan) if control else []
     target_state = held_target_state(class_file, entry)
     if target_state:
         steps = proc_target_state.start_steps(aura, target_state) + steps
+    steps = held_cast_steps(class_file, entry) + steps
     limit = per_trigger_limit(entry)
     critical = critical_rating(entry) is not None
     hit_spells = [trigger_spell(entry)] + trigger_spells(entry)[1:] if critical else []
@@ -1263,9 +2027,15 @@ def proc_scenario(class_file: dict, entry: dict, part: int = 0, *,
     steps += attempt_steps(class_file, entry, plan, labels)
     if limit is None:
         steps += added_trial_steps(entry) + event_steps(entry) + energize_steps(entry) + excluded_trial_steps(entry)
+        steps += exclusion_steps(entry)
+        steps += striker_spell_steps(entry) + taken_hit_block_guard_steps(entry)
         steps += heal_guard_steps(entry)
     steps += proc_target_state.end_steps(aura, target_state) if target_state else []
-    if entry.get('aura_on_minion'):
+    if presence_read(entry):
+        read = presence_read(entry)
+        steps += [measurement(labels['aura'], CASTER, 'owned_creature_count', entry=read['entry'], spell=read['spell'],
+                              caster=CASTER)]
+    elif entry.get('aura_on_minion'):
         if minion_entry(entry) is None:
             raise ValueError(f'Proc {aura} reads its aura on a minion without a minion trigger')
         steps += [measurement(labels['aura'], CASTER, 'owned_creature_count', entry=minion_entry(entry), spell=aura,
@@ -1280,6 +2050,10 @@ def proc_scenario(class_file: dict, entry: dict, part: int = 0, *,
     if trigger_lands_no_hit(entry):
         contract += f' The trigger {trigger_spell(entry)} lands no hit of its own: {entry[TRIGGER_LANDS_NO_HIT]}'
     scenario = scenario_shell(class_file, name, contract, steps)
+    from proc_suppressed import apply as suppress_rolls, rule as suppressed_rule
+    if streams > 1 and entry.get('suppressed_rolls') is not None:
+        raise ValueError(f'Proc {aura} suppressed_rolls runs in one stream, not {streams}')
+    suppress_rolls(class_file, entry, scenario)
     if trigger_target(entry) == ALLY:
         scenario['players'].append({**player_fixture(class_file), 'id': ALLY})
     elif avoided:
@@ -1298,17 +2072,25 @@ def proc_scenario(class_file: dict, entry: dict, part: int = 0, *,
              'scheduled_attempts': plan.scheduled, 'part_attempts': plan.per_part * streams,
              'attempt_ms': plan.attempt_ms,
              'trigger': dict(entry['trigger']), 'proc_spell': entry['proc_spell'],
-             **chance_model(entry), **({'chance_modifiers': [list(pair) for pair in chance_modifiers(entry)]}
-                                        if chance_modifiers(entry) else {}), **modifier_tooltips(class_file, entry),
+             **chance_model(entry), **({'chance_modifiers': [list(pair) for pair in token_modifiers(entry)]}
+                                        if token_modifiers(entry) else {}), **modifier_tooltips(class_file, entry),
+             **({'chance_modifier_points': dbc_modifiers(class_file, entry)} if dbc_modifiers(class_file, entry)
+                else {}),
+             **per_stack_model(class_file, entry),
              'event_metric': entry['event_metric'], 'events_per_proc': entry.get('events_per_proc', 1),
              'measurements': labels, 'event_labels': event_labels(entry, plan),
              'exclude_trigger_casts': excludes_trigger_casts(entry),
              **({TRIGGER_LANDS_NO_HIT: True} if trigger_lands_no_hit(entry) else {}),
              **({EVENTS_BASELINE: events_baseline(entry)} if events_baseline(entry) else {}),
-             'readings': [{key: reading[key] for key in ('name', 'labels', 'minus_events')}
-                          for reading in trial_readings(entry)]}
+             'readings': [reading_model(class_file, entry, reading) for reading in trial_readings(entry)]}
+    if presence_read(entry):
+        model[PRESENCE_READ] = dict(presence_read(entry))
+    if taken_hit_blocks(entry):
+        model[TAKEN_HIT_BLOCK_GUARDS] = list(taken_hit_block_guards(entry))
     if counts_charges(entry):
         model['charge_pool'] = charge_pool_label(aura)
+        if charge_spend(entry):
+            model['charge_spends'] = charge_spends_label(aura)
     if counts_stacks(entry):
         model[STACK_EVENTS] = stack_model(entry, labels['attempts'])
     if minion:
@@ -1331,14 +2113,21 @@ def proc_scenario(class_file: dict, entry: dict, part: int = 0, *,
                 added_trials_label(aura, term): baseline_trigger_label(aura, term['spell'])
                 for term in trigger_spell_terms(entry)}
     if avoided:
-        from proc_avoided import (ATTACK_BALANCE, attack_balance, avoided_baseline_model, counts_misses,
-                                  miss_exclusion_model, reading)
-        model['readings'] = [reading(labels['trials'], counts_misses(entry))]
+        from proc_avoided import (ATTACK_BALANCE, attack_balance, avoided_baseline_model, balances_attacks, blocks,
+                                  counts_misses, miss_exclusion_model, reading)
+        model['readings'] = [reading(labels['trials'], counts_misses(entry), blocks(entry))]
         model['baseline'] = avoided_baseline_model(entry, plan, part)
-        if counts_misses(entry):
-            model[ATTACK_BALANCE] = attack_balance(labels['trials'], labels['attempts'])
+        if balances_attacks(entry):
+            model[ATTACK_BALANCE] = attack_balance(labels['trials'], labels['attempts'], blocks(entry))
         if miss_exclusion_model(entry, labels['trials']):
             model['miss_exclusion'] = miss_exclusion_model(entry, labels['trials'])
+        if striker_spell_trials(entry):
+            from proc_avoided import striker_ids
+            model['readings'][0]['labels'] += striker_spell_model(entry)['logs']
+            model['baseline']['added_trials'].update({
+                striker_spell_log_label(entry, striker): striker_spell_log_label(entry, striker, baseline=True)
+                for striker in striker_ids(entry)})
+            model[STRIKER_SPELL_TRIALS] = striker_spell_model(entry)
     if control:
         model['baseline'] = {**baseline_labels(aura), 'attempts': baseline_attempts(plan.chance_pct),
                              CONTROL_WEAPON: entry[CONTROL_WEAPON], 'control_item': control['item'],
@@ -1347,6 +2136,10 @@ def proc_scenario(class_file: dict, entry: dict, part: int = 0, *,
         model['band'] = rate_band(plan.chance_pct / 100)
     if critical and part == 0:
         model[CRITICAL_KEY] = control_model(entry, plan, hit_spells, event_steps(entry))
+    if excluded_spells(entry):
+        if streams > 1:
+            raise ValueError(f'Proc {aura} {CRITICAL_KEY} excludes echo casts, which needs a single stream')
+        model[CRITICAL_EXCLUSIONS] = exclusion_model(entry, labels['attempts'], scenario['steps'])
     residual = residual_sizing(entry, plan.chance_pct)
     if residual:
         model['residual'] = residual
@@ -1367,6 +2160,9 @@ def proc_scenario(class_file: dict, entry: dict, part: int = 0, *,
                  f'{residual["min_detectable"] * 100:g} points is outside the band')
     if critical:
         rule += critical_rule(entry, plan)
+    if restores_charges(entry):
+        rule += restore_charges_rule(entry)
+    rule += suppressed_rule(entry)
     if entry.get('trial_excluded_spells'):
         rule += (f'; the minion hits of {entry["trial_excluded_spells"]} are left out of the trials '
                  f'({entry["trial_excluded_reason"]})')
@@ -1375,16 +2171,27 @@ def proc_scenario(class_file: dict, entry: dict, part: int = 0, *,
                  f'events counted on every dummy')
     if counts_stacks(entry):
         rule += stack_rule(entry, baseline_attempts(plan.chance_pct))
+    if striker_spell_trials(entry):
+        rule += striker_spell_rule(entry)
+    if per_stack_chance(entry):
+        rule += per_stack_rule(class_file, entry)
     if events_baseline(entry):
         rule += events_baseline_rule(entry, plan)
+    elif reduces_chance(entry):
+        rule += chance_reduction_rule(entry, plan)
     elif entry.get('baseline') and (entry['trigger']['action'] in (MINION, CAST)
-                                    or (entry['trigger']['action'] == ATTACK and casts_self_buff(entry))):
+                                    or (entry['trigger']['action'] == ATTACK
+                                        and (casts_self_buff(entry) or bool(held_casts(entry))))):
         beyond = ' beyond their own completed casts' if excludes_trigger_casts(entry) else ''
         source = 'active self-buff is cast' if casts_self_buff(entry) else 'passive is learned'
         rule += (f'; no event{beyond} in the {baseline_attempts(plan.chance_pct)} baseline attempts before the {source}'
                  f', which a {plan.chance_pct:g}% roll passes with under {BASELINE_MISS_RISK:g} probability')
     if casts_self_buff(entry):
         rule += f'; active self-buff {aura} is cast on the caster before trials'
+    if presence_read(entry):
+        read = presence_read(entry)
+        rule += (f'; the aura read is the owned creature {read["entry"]} holding {read["spell"]} at the end of the '
+                 f'part, in place of {aura} (absent: the part is not counted)')
     if target_state:
         rule += proc_target_state.rule(target_state)
     if control_weapon(class_file, entry):
@@ -1397,6 +2204,7 @@ def proc_scenario(class_file: dict, entry: dict, part: int = 0, *,
         model[PER_TRIGGER] = limit
         model['trigger_boundaries'] = trigger_boundaries(entry, plan.per_part)
         rule = f'{rule}; {PER_TRIGGER_RULE} ({limit})'
+    rule += held_rule(entry) + event_minion_rule(entry) + minion_lifetime_rule(entry)
     label = entry_proc_label(class_file, entry)
     expectation = Expectation(label, PROC_CHECK, aura, aura, None, entry['chance_token'],
                               f'{rule}{handler_note(entry)}', model)
@@ -1409,7 +2217,9 @@ def proc_scenario(class_file: dict, entry: dict, part: int = 0, *,
     if streams > 1:
         scenario = stream_proc_scenario(class_file, entry, scenario, model, steps)
     return (timed(scenario, SETTLE_MS + self_buff_wait_ms(class_file, entry) + baseline_ms
-                  + plan.per_part * plan.attempt_ms + DRAIN_MS),
+                  + plan.per_part * plan.attempt_ms + DRAIN_MS + held_cast_ms(class_file, entry)
+                  + event_minion_ms(class_file, entry)
+                  + modifier_ms(class_file, entry, plan.attempt_ms, plan.per_part)),
             [expectation] + energize_expectations(entry, part, plan.parts))
 
 
@@ -1417,36 +2227,59 @@ def energize_labels(aura: int, power: int) -> dict[str, str]:
     return {part: f'{aura} proc energize {power} {part}' for part in ('total', 'count', 'max_power')}
 
 
+ENERGIZE_RECIPIENTS = ('pet',)
+
+
 def energize_steps(entry: dict) -> list[dict]:
     steps = []
     for amount in entry.get('energize_amounts', []):
         labels = energize_labels(entry['aura'], amount['power'])
+        pet = {'pet': True} if amount.get('recipient') == 'pet' else {}
         steps += [measurement(labels['total'], CASTER, 'spell_energize_total', spell=entry['proc_spell'],
-                              power=amount['power']),
+                              power=amount['power'], **pet),
                   measurement(labels['count'], CASTER, 'spell_energize_count', spell=entry['proc_spell'],
-                              power=amount['power'])]
+                              power=amount['power'], **pet)]
         if 'percent_of_max' in amount:
-            steps.append(measurement(labels['max_power'], CASTER, 'max_power', power=amount['power']))
+            steps.append(measurement(labels['max_power'], CASTER, 'pet_max_power' if pet else 'max_power',
+                                     power=amount['power']))
     return steps
 
 
 def energize_expectations(entry: dict, part: int, parts: int) -> list[Expectation]:
     expectations = []
     for amount in entry.get('energize_amounts', []):
-        if set(amount) - {'power', 'expected', 'percent_of_max', 'source'} or ('expected' in amount) == \
-                ('percent_of_max' in amount) or not amount.get('source'):
+        if set(amount) - {'power', 'expected', 'percent_of_max', 'source', 'recipient'} or ('expected' in amount) == \
+                ('percent_of_max' in amount) or not amount.get('source') \
+                or amount.get('recipient', 'pet') not in ENERGIZE_RECIPIENTS:
             raise ValueError(f'Proc {entry["aura"]} energize amount is {{"power", "expected" or "percent_of_max", '
-                             f'"source"}}')
+                             f'"source", optional "recipient": "pet"}}')
+        pet = amount.get('recipient') == 'pet'
+        owner = "pet's " if pet else ''
         stated = (f'{amount["expected"]:g}' if 'expected' in amount
-                  else f'{amount["percent_of_max"]:g}% of the maximum')
-        rule = (f'every energize of power {amount["power"]} by {entry["proc_spell"]} restores {stated}, summed over '
-                f'the proc parts ({amount["source"]})')
+                  else f'{amount["percent_of_max"]:g}% of the {owner}maximum')
+        recipient = (' cast by the caster\'s pet (energize logs whose caster is the current pet; its maximum is read '
+                     'as pet_max_power)' if pet else '')
+        rule = (f'every energize of power {amount["power"]} by {entry["proc_spell"]}{recipient} restores {stated}, '
+                f'summed over the proc parts ({amount["source"]})')
         model = {'part': part, 'parts': parts, 'power': amount['power'], 'expected': amount.get('expected'),
                  'percent_of_max': amount.get('percent_of_max'),
                  'measurements': energize_labels(entry['aura'], amount['power'])}
         expectations.append(Expectation(f'{entry["aura"]} {PROC_ENERGIZE_CHECK} {amount["power"]}',
                                         PROC_ENERGIZE_CHECK, entry['aura'], entry['aura'], None, stated, rule, model))
     return expectations
+
+
+def presence_read(entry: dict) -> dict | None:
+    read = entry.get(PRESENCE_READ)
+    if read is None:
+        return None
+    if not isinstance(read, dict) or set(read) != {'entry', 'spell'} or any(
+            isinstance(read[key], bool) or not isinstance(read[key], int) or read[key] <= 0 for key in read):
+        raise ValueError(f'Proc {entry["aura"]} {PRESENCE_READ} is {{"entry", "spell"}}, two positive ids')
+    if entry['trigger']['action'] != MINION or not entry.get('aura_on_minion'):
+        raise ValueError(f'Proc {entry["aura"]} {PRESENCE_READ} replaces the minion aura read of a minion trigger '
+                         f'with aura_on_minion')
+    return read
 
 
 def proc_dummy_distance(entry: dict) -> float:

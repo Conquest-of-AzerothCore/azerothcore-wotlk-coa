@@ -1,0 +1,115 @@
+{
+  "schema": 1,
+  "name": "Worldforged Murloc Tool lies in the Shadewell Spring hut, not in midair (#14483)",
+  "contract": "#14483 reported the dagger pickup at Shadewell Spring, Elwynn Forest (gameobject entry 520066 Murloc Tool, guid 6975024) hovering in midair. rev_20261024_90 re-added it on a loot pin outside the murloc hut with the height 146.44 of the live object 3.1 yd away inside it, so it hovered about 1.7 yd over the terrain. rev_20261207_14483 restores the first-pass observed spot and yaw in the hut (-8545.82, -514.623, 146.444). Expected: the pickup lies there in the hut, 0.32 yd above the Waterhut01 floor (146.121) and under its shelf (147.55), and opens with loot. The ground-gap search starts 2 yd above the spawn, so for the spawn it meets the shelf; the floor is measured from a point just under the lower shelf (147.04). worldforged-shadewell-stabber-once-6829 keeps asserting that it is the only one.",
+  "timeout_ms": 60000,
+  "location": {
+    "map": 0,
+    "x": -8545.0,
+    "y": -519.0,
+    "z": 145.5,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 1,
+      "level": 8
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the pickup is in the area",
+      "actor": "p",
+      "metric": "nearby_gameobject_count",
+      "entry": 520066,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the pickup lies at its observed spot in the hut instead of 3.1 yd away",
+      "actor": "p",
+      "metric": "spawn_distance",
+      "x": -8545.82,
+      "y": -514.623,
+      "z": 146.444,
+      "max": 0.3,
+      "guid": 6975024,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the hut shelf lies over it, instead of open air 1.7 yd over the terrain",
+      "actor": "p",
+      "metric": "spawn_ground_gap",
+      "min": -1.25,
+      "max": -0.95,
+      "guid": 6975024,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "assert",
+      "label": "the hut floor lies just under it (146.444 is 0.04 to 0.54 yd above it)",
+      "actor": "p",
+      "metric": "point_ground_gap",
+      "map": 0,
+      "x": -8545.82,
+      "y": -514.623,
+      "z": 144.95,
+      "min": -1.45,
+      "max": -0.95
+    },
+    {
+      "action": "assert",
+      "label": "it is not under water",
+      "actor": "p",
+      "metric": "spawn_submerged",
+      "equals": 0,
+      "guid": 6975024,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 642,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "p",
+      "spell": 3365,
+      "target_gameobject": 520066
+    },
+    {
+      "action": "wait",
+      "ms": 5500
+    },
+    {
+      "action": "assert",
+      "label": "the pickup is within reach and opens",
+      "actor": "p",
+      "metric": "cast_failure",
+      "spell": 3365,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "its loot is shown",
+      "actor": "p",
+      "metric": "loot_count",
+      "min": 1,
+      "within_ms": 3000
+    }
+  ]
+}

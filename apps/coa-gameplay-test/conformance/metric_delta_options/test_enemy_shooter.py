@@ -151,5 +151,78 @@ class EnemyShooterTests(unittest.TestCase):
         self.assertNotIn(('cast', 'enemy'), [(step['action'], step.get('actor')) for step in scenario['steps']])
 
 
+    def lair_entry(self, **changes) -> dict:
+        entry = shooter_entry('shooter_ability', target='caster')
+        return shooter(entry, trigger_on='caster', **changes)
+
+    def lair_judged(self, values, entry):
+        _, [expectation] = behaviour_scenario(class_file(), entry)
+        model = expectation.model
+        shot = model['enemy_shooter']
+        reads = {model['before_label']: 1.0, model['after_label']: 1.0, shot['distance_label']: 2.0,
+                 shot['applied_label']: 1.0}
+        if 'relocated' in shot:
+            reads[shot['relocated']['label']] = 16.0
+        fake = FakeRun({**reads, **values})
+        fake.cast_failures = {572848: [29]}
+        return judge_behaviour(base_verdict(expectation), fake, expectation)
+
+    def test_a_trigger_on_the_caster_is_cast_at_the_caster_and_read_where_stated(self):
+        entry = self.lair_entry(applied_on='caster', caster_relocate=[-12, 0], relocated_yd=[14, 18])
+        scenario, [expectation] = behaviour_scenario(class_file(), entry)
+        run.validate(scenario)
+        steps = scenario['steps']
+        trigger = next(index for index, step in enumerate(steps)
+                       if step['action'] == 'cast' and step.get('actor') == 'caster' and step['spell'] == CALM)
+        self.assertEqual(steps[trigger]['target'], 'caster')
+        shot = expectation.model['enemy_shooter']
+        moved = next(index for index, step in enumerate(steps)
+                     if step['action'] == 'relocate' and step.get('actor') == 'caster')
+        applied = next(index for index, step in enumerate(steps) if step.get('label') == shot['applied_label'])
+        enemy_casts = [index for index, step in enumerate(steps)
+                       if step['action'] == 'cast' and step.get('actor') == 'enemy']
+        self.assertTrue(trigger < moved < applied < enemy_casts[-1])
+        self.assertEqual(steps[applied]['actor'], 'caster')
+        self.assertEqual((shot['applied_on'], shot['relocated']['yd']), ('caster', [14.0, 18.0]))
+        self.assertIn('cast at the caster', scenario['contract'])
+        self.assertEqual(self.lair_judged({}, entry).status, 'ok')
+
+    def test_a_relocated_caster_out_of_its_range_or_unread_voids_the_trial(self):
+        entry = self.lair_entry(caster_relocate=[-12, 0], relocated_yd=[14, 18])
+        _, [expectation] = behaviour_scenario(class_file(), entry)
+        label = expectation.model['enemy_shooter']['relocated']['label']
+        for read in (4.0, 30.0):
+            with self.subTest(read=read):
+                verdict = self.lair_judged({label: read}, entry)
+                self.assertEqual(verdict.status, 'unmeasured')
+                self.assertIn('relocated caster', verdict.explanation)
+
+    def test_a_refused_cast_after_a_trigger_on_the_caster_is_judged_and_an_absent_aura_voids(self):
+        entry = self.lair_entry(applied_on='caster')
+        _, [expectation] = behaviour_scenario(class_file(), entry)
+        shot = expectation.model['enemy_shooter']
+        self.assertEqual(self.lair_judged({expectation.model['after_label']: 2.0}, entry).status, 'alert')
+        verdict = self.lair_judged({shot['applied_label']: 0.0}, entry)
+        self.assertEqual(verdict.status, 'unmeasured')
+        self.assertIn('on the caster', verdict.explanation)
+
+    def test_the_lair_keys_are_refused_when_malformed_or_inconsistent(self):
+        good = shooter_entry('shooter_ability')['enemy_shooter']
+        for changes in ({'trigger_on': 'dummy'}, {'applied_on': 'ally'}, {'caster_relocate': [-12, 0]},
+                        {'relocated_yd': [14, 18]}, {'caster_relocate': [-12], 'relocated_yd': [14, 18]},
+                        {'caster_relocate': [-12, 0], 'relocated_yd': [18, 14]}):
+            with self.subTest(changes=changes), self.assertRaises(ValueError):
+                parse({**good, **changes})
+        with self.assertRaises(ValueError):
+            behaviour_scenario(class_file(), shooter(shooter_entry('shooter_ability'), trigger_on='caster'))
+
+    def test_without_the_lair_keys_the_ability_scenario_and_model_are_unchanged(self):
+        scenario, [expectation] = behaviour_scenario(class_file(), shooter_entry('shooter_ability'))
+        shot = expectation.model['enemy_shooter']
+        self.assertFalse({'applied_on', 'relocated'} & set(shot))
+        self.assertEqual(shot['applied_label'], '804057 enemy_shooter trigger aura on the enemy')
+        self.assertNotIn(('relocate', 'caster'), [(step['action'], step.get('actor')) for step in scenario['steps']])
+
+
 if __name__ == '__main__':
     unittest.main()

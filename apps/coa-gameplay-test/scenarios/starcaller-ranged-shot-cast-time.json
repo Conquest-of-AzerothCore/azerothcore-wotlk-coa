@@ -1,24 +1,15 @@
 {
   "schema": 1,
-  "name": "Huntress Shot, Moon Arrow and Starfire Shot cast in the client's 2.5/2.5/3.0 s, scaled by ranged haste (#1324)",
+  "name": "Huntress Shot, Moon Arrow and Starfire Shot cast at their 2.0/2.0/2.5 s base scaled by Auto Shot (+33%) and ranged haste (#1324)",
   "contract": [
-    "The report (level 26 Starcaller) says Huntress Shot, Moon Arrow and Starfire Shot used to cast in 1.25 s and",
-    "now take 1.85 s. Shipped client data: Huntress Shot 680220 and Moon Arrow 801972 have CastingTimeIndex 5",
-    "(SpellCastTimes 2000 ms, PerLevel 0, Minimum 2000); Starfire Shot 801978 has index 19 (2500 ms). All three carry",
-    "SPELL_ATTR0_USES_RANGED_SLOT (Attributes 0x10012), DmgClass 3 (ranged) and StartRecoveryTime 1250 in",
-    "category 133, so 1250 ms is their global cooldown, not a cast time. The CoA client's own cast-time routine",
-    "(Ascension.exe, Spell_C.cpp function at VA 0x7ff180, called by the spell tooltip before SPELL_CAST_TIME_SEC at",
-    "0x624471) takes the SpellCastTimes base, applies SPELLMOD_CASTING_TIME, applies UNIT_MOD_CAST_SPEED only to",
-    "spells without IS_ABILITY/TRADESPELL, then 'test byte [spell+0x10], 2' adds 500 ms for ranged-slot spells and",
-    "scales by UNIT_FIELD_RANGEDATTACKTIME over the ranged weapon's delay (ranged haste). The client therefore shows",
-    "2.5, 2.5 and 3.0 s unhasted. The server matches: SpellInfo::CalcCastTime adds the same 500 ms and",
-    "Unit::ModSpellCastTime multiplies ranged-class casts by m_modAttackSpeedPct[RANGED_ATTACK]. Expected on an",
-    "unhasted level-26 fixture: 2500, 2500 and 3000 ms. Starbarian rank 1 704778 (SPELL_AURA_MOD_MELEE_RANGED_HASTE",
-    "4) divides them by 1.04: 2403.8 and 2884.6 ms. A real Huntress Shot on a hostile golem 15 yd ahead (Worn",
-    "Shortbow 2504 in the ranged slot, as in starcaller-moon-priest-huntress-shot-stars) starts with 2200..2500 ms",
-    "on its cast timer and a 1050..1250 ms global cooldown, has 150..530 ms left after a 2000 ms wait, completes",
-    "within 1 s and damages the target. Nothing in the shipped data gives a 1.25 s cast; the report's 1.85 s",
-    "depends on the reporter's ranged haste and talents, which the report does not include."
+    "Huntress Shot 680220 and Moon Arrow 801972 have live CastTimeEntry 5 (2000 ms, restored over patch-ZG.MPQ);",
+    "Starfire Shot 801978 has CastTimeEntry 19 (2500 ms). All three carry SPELL_ATTR0_USES_RANGED_SLOT (Attributes 0x10012),",
+    "DmgClass 3 (ranged) and StartRecoveryTime 1250 in category 133 (GCD). Neither client (Ascension.exe) nor server",
+    "adds a 500 ms ranged preparation, and Auto Shot 75 gives Starcaller +33% ranged attack speed (AscensionAutoShotHaste).",
+    "Unit::ModSpellCastTime multiplies ranged casts by m_modAttackSpeedPct[RANGED_ATTACK]: baseline level-26 Starcaller",
+    "casts take 1503 ms (2000 / 1.33) and 1879 ms (2500 / 1.33). Starbarian rank 1 704778 (+4% multiplicative ranged haste)",
+    "shortens them to 1445 ms and 1807 ms. A live Huntress Shot on a hostile golem 15 yd ahead (Worn Shortbow 2504) starts",
+    "around 1200..1503 ms cast time with a 1050..1250 ms GCD, has 150..530 ms left after 1000 ms, completes and hits."
   ],
   "timeout_ms": 60000,
   "players": [
@@ -108,27 +99,27 @@
     },
     {
       "action": "assert",
-      "label": "Huntress Shot: 2000 ms base plus the 500 ms ranged-slot time the client also adds",
+      "label": "Huntress Shot: 2000 ms live base with Auto Shot (+33%): int(2000 / 1.33) = 1503 ms",
       "actor": "shooter",
       "metric": "spell_cast_time_ms",
       "spell": 680220,
-      "equals": 2500
+      "equals": 1503
     },
     {
       "action": "assert",
-      "label": "Moon Arrow: 2000 ms base plus 500 ms",
+      "label": "Moon Arrow: 2000 ms base with Auto Shot (+33%): 1503 ms",
       "actor": "shooter",
       "metric": "spell_cast_time_ms",
       "spell": 801972,
-      "equals": 2500
+      "equals": 1503
     },
     {
       "action": "assert",
-      "label": "Starfire Shot: 2500 ms base plus 500 ms",
+      "label": "Starfire Shot: 2500 ms base with Auto Shot (+33%): 1879 ms",
       "actor": "shooter",
       "metric": "spell_cast_time_ms",
       "spell": 801978,
-      "equals": 3000
+      "equals": 1879
     },
     {
       "action": "assert",
@@ -141,21 +132,21 @@
     },
     {
       "action": "assert",
-      "label": "4% ranged haste shortens Huntress Shot to 2500/1.04",
+      "label": "4% ranged haste shortens Huntress Shot to 2000 / 1.33 / 1.04 = 1445 ms",
       "actor": "hasted",
       "metric": "spell_cast_time_ms",
       "spell": 680220,
-      "min": 2400,
-      "max": 2410
+      "min": 1440,
+      "max": 1450
     },
     {
       "action": "assert",
-      "label": "4% ranged haste shortens Starfire Shot to 3000/1.04",
+      "label": "4% ranged haste shortens Starfire Shot to 2500 / 1.33 / 1.04 = 1807 ms",
       "actor": "hasted",
       "metric": "spell_cast_time_ms",
       "spell": 801978,
-      "min": 2880,
-      "max": 2890
+      "min": 1802,
+      "max": 1812
     },
     {
       "action": "cast",
@@ -166,12 +157,12 @@
     },
     {
       "action": "assert",
-      "label": "The real cast starts with its 2500 ms timer",
+      "label": "The real cast starts with its 1503 ms timer",
       "actor": "shooter",
       "metric": "cast_remaining_ms",
       "spell": 680220,
-      "min": 2200,
-      "max": 2500
+      "min": 1200,
+      "max": 1503
     },
     {
       "action": "assert",
@@ -185,7 +176,7 @@
     {
       "action": "wait",
       "label": "Wait most of the cast",
-      "ms": 2000
+      "ms": 1000
     },
     {
       "action": "assert",

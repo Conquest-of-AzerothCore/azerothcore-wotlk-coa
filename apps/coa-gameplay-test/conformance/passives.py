@@ -3,7 +3,8 @@ from functools import lru_cache
 from pathlib import Path
 import re
 
-from classes import PROGRESSION_HEADER, ClassSpell, class_spells, progression_chains, table_rows
+from classes import (PROGRESSION_HEADER, ClassSpell, class_spells, code_rank_chains, progression_chains, table_rows,
+                     triggered_chains)
 from hits import creature_fixture
 from kinds import kind_labels
 from procs import entry_proc_label
@@ -12,11 +13,13 @@ from stack import class_mask, family_flags
 from tooltip import COLOR_CODE, Displayed, Records, Unreadable, read_tooltip
 from triggers import (COOLDOWN_DELTA_KIND, DURATION_DELTA_KIND, cooldown_label, duration_label,
                       shares_cooldown_aura, trigger_label)
-from values import EFFECT_KINDS, EFFECTS, TARGET, Expectation, armed_for, dataset, facts_of, structure_stats
+from values import (EFFECT_KINDS, EFFECTS, TARGET, Expectation, armed_for, dataset, disabled_foreign_effects,
+                    facts_of, structure_stats)
 
 UNMODELLED = 'unmodelled: '
 CLOSED = 'closed: '
 ALIASED_REASON_MARKER = ' reused from effect '
+REMOVED_EFFECT = 'effect a class contract removes (removed_own_effects)'
 UNKNOWN = 'unknown'
 SCRIPTED = 'P6'
 EFFECT_DUMMY = 3
@@ -35,6 +38,7 @@ SCHOOL_DAMAGE_EFFECT = 2
 HEAL_EFFECT = 10
 VERSUS_AURA_STATE = 303
 DAMAGE_DONE_PERCENT = 79
+CRIT_DAMAGE_BONUS_AURA = 163
 PARRY_CHANCE = 'parry_chance'
 STAT_METRIC = 'stat'
 STAT_EXACT_METRIC = 'stat_exact'
@@ -92,6 +96,7 @@ BEHAVIOUR_LABELS = {
     'health_ratio': lambda entry: [f"{entry['spell']} {pct} behaviour_ratio" for pct, _ in entry['levels']],
     'crit_guarantee': lambda entry: [f"{entry['spell']} behaviour_crit_guarantee {entry['trial_spell']}"],
     'aura_grant': lambda entry: [f"{entry['spell']} behaviour_aura_grant"],
+    'group_stack_cap': lambda entry: [f"{entry['spell']} behaviour_group_stack_cap"],
     'oath_consumption': lambda entry: [f"{entry['spell']} behaviour_oath_consumption"],
     'oath_consumption_removal': lambda entry: [f"{entry['spell']} behaviour_oath_consumption_removal"],
     'internal_cooldown_gate': lambda entry: [f"{entry['spell']} behaviour_internal_cooldown_gate"],
@@ -288,8 +293,32 @@ def progression_ranks(header: Path, dbc_dir: Path = DBC_DIR) -> dict[int, tuple[
     return ranks
 
 
-def class_level_ranks(spell_ids: set[int], level: int) -> list[int]:
+CodeChains = tuple[tuple[int, tuple[tuple[int, int], ...]], ...]
+
+
+def class_code_chains(class_file: dict) -> CodeChains:
+    return tuple((first, tuple(chain)) for first, chain in
+                 sorted(code_rank_chains(class_file.get('dbc_dir', DBC_DIR), class_file).items()))
+
+
+@lru_cache(maxsize=None)
+def chained_ranks(code_chains: CodeChains) -> dict[int, tuple[int, tuple[tuple[int, int], ...]]]:
     ranks = progression_ranks(PROGRESSION_HEADER)
+    if not code_chains:
+        return ranks
+    ranks = dict(ranks)
+    casts = {first_spell: list(chain) for first_spell, chain in code_chains}
+    for first_spell, chain in triggered_chains(dataset(DBC_DIR), casts).items():
+        for spell in [first_spell] + [rank for rank, _ in chain]:
+            ranks.setdefault(spell, (first_spell, tuple(chain)))
+    for first_spell, chain in code_chains:
+        for spell in [first_spell] + [rank for rank, _ in chain]:
+            ranks[spell] = (first_spell, chain)
+    return ranks
+
+
+def class_level_ranks(spell_ids: set[int], level: int, code_chains: CodeChains = ()) -> list[int]:
+    ranks = chained_ranks(code_chains)
     chains = {ranks[spell] for spell in spell_ids if spell in ranks}
     if not chains:
         return sorted(spell_ids)
@@ -329,10 +358,10 @@ def name_patterns(records_dbc, family_name: int) -> tuple[tuple[str, frozenset[i
                  for name in sorted(names, key=lambda candidate: (-len(candidate), candidate)))
 
 
-def reached_ranks(spell_ids: set[int], level: int) -> set[int]:
-    ranks = progression_ranks(PROGRESSION_HEADER)
+def reached_ranks(spell_ids: set[int], level: int, code_chains: CodeChains = ()) -> set[int]:
+    ranks = chained_ranks(code_chains)
     chained = {spell for spell in spell_ids if spell in ranks}
-    reached = set(class_level_ranks(chained, level)) if chained else set()
+    reached = set(class_level_ranks(chained, level, code_chains)) if chained else set()
     return (reached | (spell_ids - chained)) & spell_ids
 
 
@@ -345,7 +374,7 @@ def without_counted_names(text: str) -> str:
 
 
 def named_targets(records: Records, family_name: int, text: str, level: int, in_mask: frozenset[int] = frozenset(),
-                  sibling_mask: frozenset[int] = frozenset()) -> list[PassiveTarget]:
+                  sibling_mask: frozenset[int] = frozenset(), code_chains: CodeChains = ()) -> list[PassiveTarget]:
     text = without_counted_names(text)
     claimed: list[tuple[int, int]] = []
     targets = []
@@ -358,12 +387,12 @@ def named_targets(records: Records, family_name: int, text: str, level: int, in_
         if not free:
             continue
         claimed += free
-        masked = reached_ranks(set(spell_ids) & in_mask, level)
+        masked = reached_ranks(set(spell_ids) & in_mask, level, code_chains)
         if masked:
             targets += [PassiveTarget(spell_id, name, True, True) for spell_id in sorted(masked)]
         elif not spell_ids & sibling_mask:
             targets += [PassiveTarget(spell_id, name, True, spell_id in in_mask)
-                        for spell_id in class_level_ranks(set(spell_ids), level)]
+                        for spell_id in class_level_ranks(set(spell_ids), level, code_chains)]
     return targets
 
 
@@ -396,7 +425,7 @@ def mask_spells(spells: dict[int, tuple[str, tuple[int, ...]]], mask: list[int])
 
 def modifier_targets(records: Records, rank_id: int, effect: int, text: str, level: int,
                      override: dict | None, siblings: tuple[int, ...] = (),
-                     token: str | None = None) -> tuple[tuple[PassiveTarget, ...], str]:
+                     token: str | None = None, code_chains: CodeChains = ()) -> tuple[tuple[PassiveTarget, ...], str]:
     family_name = records.field('Spell', rank_id, 'SpellFamilyName')
     spells = family_spells(records.dbc, family_name)
     in_mask = mask_spells(spells, class_mask(records, rank_id, effect))
@@ -406,14 +435,15 @@ def modifier_targets(records: Records, rank_id: int, effect: int, text: str, lev
         named = [replace(target, in_mask=target.spell_id in in_mask)
                  for target in overridden_targets(records, override, text)]
     else:
-        named = (named_targets(records, family_name, token_sentence(text, token), level, in_mask, sibling_mask)
-                 or named_targets(records, family_name, text, level, in_mask, sibling_mask))
+        named = (named_targets(records, family_name, token_sentence(text, token), level, in_mask, sibling_mask,
+                               code_chains)
+                 or named_targets(records, family_name, text, level, in_mask, sibling_mask, code_chains))
     names = spells_by_name(spells)
     claimed = {identity for target in named for identity in names.get(target.name, ())}
     claimed |= {target.spell_id for target in named}
     mask_names = spells_by_name({identity: spells[identity] for identity in in_mask - claimed})
     mask_only = [PassiveTarget(spell_id, name, False, True) for name in sorted(mask_names)
-                 for spell_id in class_level_ranks(mask_names[name], level)]
+                 for spell_id in class_level_ranks(mask_names[name], level, code_chains)]
     targets = tuple(named + mask_only)
     all_mask_names = sorted(spells_by_name({identity: spells[identity] for identity in in_mask}))
     if named or category_holds(all_mask_names, text):
@@ -655,6 +685,11 @@ def effect_note(class_file: dict, spell_ids: set[int], effect: int) -> str | Non
     return entry['reason'] if entry else None
 
 
+def effect_removed(class_file: dict, spell_ids: set[int], effect: int) -> bool:
+    return any(entry['spell'] in spell_ids and entry['effect'] == effect
+               for entry in class_file.get('removed_own_effects', []))
+
+
 def effect_unmodelled(class_file: dict, spell_ids: set[int], effect: int) -> str | None:
     entry = next((entry for entry in class_file.get('unmodelled_effects', [])
                  if entry['spell'] in spell_ids and entry['effect'] == effect), None)
@@ -748,7 +783,8 @@ def classify(class_file: dict, records: Records, spell_id: int, rank_id: int, ef
     if family == 'P1' or override:
         siblings = tuple(sibling for sibling in effects if sibling != effect)
         targets, reason = modifier_targets(records, rank_id, effect, text, class_file['level'],
-                                           override, siblings, token.text if token else None)
+                                           override, siblings, token.text if token else None,
+                                           class_code_chains(class_file))
     try:
         forced = effect_unmodelled(class_file, {spell_id, rank_id}, effect)
         if forced is not None:
@@ -783,6 +819,8 @@ def classify(class_file: dict, records: Records, spell_id: int, rank_id: int, ef
         plans, reason = (), CLOSED + str(closed)
     except NotModelled as error:
         plans, reason = (), UNMODELLED + str(error)
+    if plans and effect_removed(class_file, {spell_id, rank_id}, effect):
+        plans, reason = (), UNMODELLED + REMOVED_EFFECT
     if not reason:
         reason = alias_reason
     if reason.startswith(UNMODELLED):
@@ -839,17 +877,32 @@ def reference_school_mask(effect: PassiveEffect) -> int:
     return effect.misc or ALL_SCHOOLS_MASK
 
 
-def reference_spell(class_file: dict, records: Records, metric: str, school_mask: int) -> int:
+def reference_dmg_class_mask(effect: PassiveEffect) -> int:
+    return effect.misc_b if effect.aura == CRIT_DAMAGE_BONUS_AURA else 0
+
+
+def reference_spell(class_file: dict, records: Records, metric: str, school_mask: int,
+                    dmg_class_mask: int = 0) -> int:
     kind = REFERENCE_KINDS[metric]
     dbc_dir = Path(class_file.get('dbc_dir', DBC_DIR))
+
+    def matches_dmg_class(rank_id: int) -> bool:
+        if not dmg_class_mask:
+            return True
+        dmg_class = records.field('Spell', rank_id, 'DmgClass')
+        return 0 <= dmg_class < 32 and bool((1 << dmg_class) & dmg_class_mask)
+
     for rank_id in active_class_ranks(dbc_dir, class_file['class_id'], class_file['level']):
-        if records.field('Spell', rank_id, 'SchoolMask') & school_mask and serves(records, rank_id, kind):
+        if (records.field('Spell', rank_id, 'SchoolMask') & school_mask and matches_dmg_class(rank_id)
+                and serves(records, rank_id, kind)):
             return rank_id
     extra_spells = tuple(entry['spell'] for entry in class_file.get('extra_spells', []))
     for rank_id in active_class_ranks(dbc_dir, class_file['class_id'], class_file['level'], extra_spells):
-        if records.field('Spell', rank_id, 'SchoolMask') & school_mask and serves(records, rank_id, kind):
+        if (records.field('Spell', rank_id, 'SchoolMask') & school_mask and matches_dmg_class(rank_id)
+                and serves(records, rank_id, kind)):
             return rank_id
-    raise NotModelled(f'no active class spell with {kind} in school mask {school_mask}')
+    raise NotModelled(f'no active class spell with {kind} in school mask {school_mask}'
+                      + (f' and dmg class mask {dmg_class_mask}' if dmg_class_mask else ''))
 
 
 def probe_label(rank_id: int, effect: int, metric: str, qualifiers) -> str:
@@ -869,9 +922,17 @@ def plan_probes(class_file: dict, records: Records, effect: PassiveEffect, plan:
         return [probe(None)]
     if effect.targets:
         probes = []
+        disabled = disabled_foreign_effects(class_file)
         for target in effect.targets:
             reason = ''
-            if plan.metric == 'spell_effect_value' and not records.field(
+            if plan.metric == 'spell_effect_value' and (target.spell_id, plan.fields['effect']) in disabled:
+                reason = UNMODELLED + (f'effect {plan.fields["effect"]} of target {target.spell_id} is disabled by a '
+                                       'server correction (class file disabled_foreign_effects)')
+            elif plan.metric == 'spell_effect_value' and effect_removed(class_file, {target.spell_id},
+                                                                        plan.fields['effect']):
+                reason = (UNMODELLED
+                          + f'effect {plan.fields["effect"]} of target {target.spell_id} is an {REMOVED_EFFECT}')
+            elif plan.metric == 'spell_effect_value' and not records.field(
                     'Spell', target.spell_id, f'Effect[{plan.fields["effect"]}]'):
                 reason = UNMODELLED + f'target {target.spell_id} has no effect {plan.fields["effect"]}'
             elif plan.metric == 'spell_power_cost':
@@ -881,7 +942,8 @@ def plan_probes(class_file: dict, records: Records, effect: PassiveEffect, plan:
             probes.append(probe(target.spell_id, target.named, target.in_mask, reason))
         return probes
     try:
-        return [probe(reference_spell(class_file, records, plan.metric, reference_school_mask(effect)))]
+        return [probe(reference_spell(class_file, records, plan.metric, reference_school_mask(effect),
+                                      reference_dmg_class_mask(effect)))]
     except NotModelled as error:
         return [probe(None, reason=UNMODELLED + str(error))]
 

@@ -202,6 +202,68 @@ int main()
     g_raidReleaseStage = 0;
     g_mapTopDifficulty = DUNGEON_DIFFICULTY_NORMAL;
     assert(Enter(hook, 36, DUNGEON_DIFFICULTY_EPIC));
+
+    static_assert(RaidRelease::MaxClassicLootItemLevel(0) == 65);
+    static_assert(RaidRelease::MaxClassicLootItemLevel(RaidRelease::StageHeroicDungeons) == 65);
+    static_assert(RaidRelease::MaxClassicLootItemLevel(RaidRelease::StageMythicDungeons) == 70);
+    static_assert(RaidRelease::MaxClassicLootItemLevel(RaidRelease::StageZulGurub) == 78);
+    static_assert(RaidRelease::MaxClassicLootItemLevel(RaidRelease::StageMoltenCore) == 83);
+    static_assert(RaidRelease::MaxClassicLootItemLevel(RaidRelease::StageOnyxiasLair) == 83);
+    static_assert(RaidRelease::MaxClassicLootItemLevel(RaidRelease::StageBlackwingLair) == 91);
+    static_assert(RaidRelease::MaxClassicLootItemLevel(RaidRelease::StageAhnQiraj) == 98);
+    static_assert(RaidRelease::MaxClassicLootItemLevel(RaidRelease::StageNaxxramas) == 0xFFFFFFFFu);
+
+    static_assert(RaidRelease::ItemRequiredStageFromDescription("") == 0);
+    static_assert(RaidRelease::ItemRequiredStageFromDescription("@Worldforged@") == 0);
+    static_assert(RaidRelease::ItemRequiredStageFromDescription("@Heroic@") == RaidRelease::StageHeroicDungeons);
+    static_assert(RaidRelease::ItemRequiredStageFromDescription("@Heroic Dungeon@") == RaidRelease::StageHeroicDungeons);
+    static_assert(RaidRelease::ItemRequiredStageFromDescription("@Mythic@") == RaidRelease::StageMythicDungeons);
+    static_assert(RaidRelease::ItemRequiredStageFromDescription("@Mythic Dungeon@") == RaidRelease::StageMythicDungeons);
+    static_assert(RaidRelease::ItemRequiredStageFromDescription("@Mythic 1@") == RaidRelease::StageMythicDungeons);
+    static_assert(RaidRelease::ItemRequiredStageFromDescription("@Mythic 40@") == RaidRelease::StageMythicDungeons);
+    static_assert(RaidRelease::ItemRequiredStageFromDescription("@Heroic Zul'Gurub@") == RaidRelease::StageZulGurub);
+    static_assert(RaidRelease::ItemRequiredStageFromDescription("@Ascended Zul'Gurub@") == RaidRelease::StageZulGurub);
+    static_assert(RaidRelease::ItemRequiredStageFromDescription("@Heroic Raid@") == RaidRelease::StageZulGurub);
+    static_assert(RaidRelease::ItemRequiredStageFromDescription("@Heroic Molten Core@") == RaidRelease::StageMoltenCore);
+    static_assert(RaidRelease::ItemRequiredStageFromDescription("@Ascended Onyxia@\\nflavor") == RaidRelease::StageOnyxiasLair);
+    static_assert(RaidRelease::ItemRequiredStageFromDescription("@Mythic Blackwing Lair@") == RaidRelease::StageBlackwingLair);
+    static_assert(RaidRelease::ItemRequiredStageFromDescription("@Heroic Ruins of Ahn'Qiraj@") == RaidRelease::StageAhnQiraj);
+    static_assert(RaidRelease::ItemRequiredStageFromDescription("@Ascended Temple of Ahn'Qiraj@") == RaidRelease::StageAhnQiraj);
+    static_assert(RaidRelease::ItemRequiredStageFromDescription("@Heroic Naxxramas@") == RaidRelease::StageNaxxramas);
+    static_assert(RaidRelease::ItemRequiredStageFromDescription("This Token is a Global Token for Tier 1 Chest Slot items.") == RaidRelease::StageMoltenCore);
+    static_assert(RaidRelease::ItemRequiredStageFromDescription("This Token is a Global Token for Tier 2 Leg Slot items.") == RaidRelease::StageMoltenCore);
+    static_assert(RaidRelease::ItemRequiredStageFromDescription("This Token is a Global Token for Tier 2 Head Slot items.") == RaidRelease::StageOnyxiasLair);
+    static_assert(RaidRelease::ItemRequiredStageFromDescription("This Token is a Global Token for Tier 2 Chest Slot items.") == RaidRelease::StageBlackwingLair);
+    static_assert(RaidRelease::ItemRequiredStageFromDescription("This Token is a Global Token for Tier 2.5 Boots Slot items.") == RaidRelease::StageAhnQiraj);
+    static_assert(RaidRelease::ItemRequiredStageFromDescription("This Token is a Global Token for Tier 3 Chest Slot items.") == RaidRelease::StageNaxxramas);
+
+    static_assert(RaidRelease::SpecialRaidItemStage(2400040) == RaidRelease::StageMoltenCore);
+    static_assert(RaidRelease::SpecialRaidItemStage(17204) == RaidRelease::StageMoltenCore);
+    static_assert(RaidRelease::SpecialRaidItemStage(18563) == RaidRelease::StageMoltenCore);
+    static_assert(RaidRelease::SpecialRaidItemStage(18564) == RaidRelease::StageMoltenCore);
+    static_assert(RaidRelease::SpecialRaidItemStage(217204) == RaidRelease::StageMoltenCore);
+    static_assert(RaidRelease::SpecialRaidItemStage(318564) == RaidRelease::StageMoltenCore);
+    static_assert(RaidRelease::SpecialRaidItemStage(1317204) == RaidRelease::StageMoltenCore);
+    static_assert(RaidRelease::SpecialRaidItemStage(21232) == RaidRelease::StageAhnQiraj);
+    static_assert(RaidRelease::SpecialRaidItemStage(21237) == RaidRelease::StageAhnQiraj);
+    static_assert(RaidRelease::SpecialRaidItemStage(11885) == 0);
+
+    static_assert(RaidRelease::IsClassicCombatGear(2, 13, 4, 60));
+    static_assert(!RaidRelease::IsClassicCombatGear(2, 13, 4, 70));
+    static_assert(!RaidRelease::IsClassicCombatGear(12, 0, 1, 0));
+    static_assert(!RaidRelease::IsClassicCombatGear(4, 19, 4, 60));
+
+    static_assert(RaidRelease::IsItemAllowedForReleaseStage(RaidRelease::StageHeroicDungeons, 61, true, RaidRelease::StageHeroicDungeons));
+    static_assert(RaidRelease::IsItemAllowedForReleaseStage(0, 64, true, RaidRelease::StageHeroicDungeons));
+    static_assert(RaidRelease::IsItemAllowedForReleaseStage(0, 65, true, RaidRelease::StageHeroicDungeons));
+    static_assert(RaidRelease::IsItemAllowedForReleaseStage(0, 66, false, RaidRelease::StageHeroicDungeons));
+    static_assert(!RaidRelease::IsItemAllowedForReleaseStage(0, 66, true, RaidRelease::StageHeroicDungeons));
+    static_assert(!RaidRelease::IsItemAllowedForReleaseStage(RaidRelease::StageMoltenCore, 60, false, RaidRelease::StageHeroicDungeons));
+    static_assert(!RaidRelease::IsItemAllowedForReleaseStage(RaidRelease::StageMoltenCore, 65, true, RaidRelease::StageHeroicDungeons));
+    static_assert(RaidRelease::IsItemAllowedForReleaseStage(RaidRelease::StageMoltenCore, 83, true, RaidRelease::StageMoltenCore));
+    static_assert(!RaidRelease::IsItemAllowedForReleaseStage(RaidRelease::StageBlackwingLair, 87, true, RaidRelease::StageMoltenCore));
+    static_assert(!RaidRelease::IsItemAllowedForReleaseStage(0, 84, true, RaidRelease::StageMoltenCore));
+    static_assert(RaidRelease::IsItemAllowedForReleaseStage(RaidRelease::StageNaxxramas, 104, true, RaidRelease::AllReleased));
     return 0;
 }}
 '''

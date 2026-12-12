@@ -29,7 +29,6 @@ constexpr std::uint32_t SPELL_PYROMANCER_ADD_FIVE_HEAT = 807392;
 constexpr std::uint32_t CHRONOMANCER_FAMILY = 28;
 constexpr std::uint32_t PYROMANCER_FAMILY = 30;
 constexpr std::uint32_t INFINITE_SHIELD_CHARGES = 10;
-constexpr std::uint32_t PARADOX_CANNON_PERIOD_MS = 3000;
 
 bool IsTemplarReckoning(std::uint32_t spellId)
 {
@@ -77,17 +76,12 @@ void ApplyAscensionClassMechanics19To25(SpellInfo* spellInfo)
 
     if (spellInfo->Id == SPELL_CHRONOMANCER_PARADOX_CANNON)
     {
-        SpellEffectInfo& effect = spellInfo->Effects[EFFECT_0];
-        if (spellInfo->SpellFamilyName == CHRONOMANCER_FAMILY &&
-            effect.Effect == SPELL_EFFECT_APPLY_AURA &&
-            effect.ApplyAuraName == SPELL_AURA_PERIODIC_TRIGGER_SPELL &&
-            effect.TriggerSpell == SPELL_CHRONOMANCER_ECHO_FRAGMENT &&
-            (effect.Amplitude == 2500 ||
-                effect.Amplitude == PARADOX_CANNON_PERIOD_MS))
-        {
-            effect.Amplitude = PARADOX_CANNON_PERIOD_MS;
-        }
-        else
+        SpellEffectInfo const& effect = spellInfo->Effects[EFFECT_0];
+        if (spellInfo->SpellFamilyName != CHRONOMANCER_FAMILY ||
+            effect.Effect != SPELL_EFFECT_APPLY_AURA ||
+            effect.ApplyAuraName != SPELL_AURA_PERIODIC_TRIGGER_SPELL ||
+            effect.TriggerSpell != SPELL_CHRONOMANCER_ECHO_FRAGMENT ||
+            effect.Amplitude != 2500)
         {
             LOG_ERROR("coa",
                 "Skipped unexpected Paradox Cannon record {}",

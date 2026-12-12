@@ -36,34 +36,9 @@ service when the configured spell is incompatible. While enabled, that spell is 
 ownership and cannot be saved as a character aura. Logout removes it; login and presence checks
 restore it only when appropriate. No DBC or Extensions.dll replacement is included.
 
-### Shared client package
+### Client map extension
 
-Use Python 3.11+ and [mpqcli](https://github.com/thegraydot/mpqcli), already used by the repository's
-DBC extraction tools. The packaging path was developed against **mpqcli v0.12.0**. Its official
-Windows x86-64 executable has SHA-256
-`20dc64097026a1535c8586f618f3acfb0f4a9e96270ad6f959ac5d2fa4db9179`.
-
-```powershell
-python tools/package_hotspot_client.py `
-  --baseline "C:/Client/Data/patch-B.MPQ" `
-  --output "C:/Staging/patch-B.MPQ" `
-  --mpqcli "C:/Tools/mpqcli.exe"
-```
-
-Supply the release's **effective archive containing FrameXML.toc**, including its existing realm
-overlays. The tool copies that archive, adds `Interface/FrameXML/XPHotspots.lua`, and appends one
-loader entry without replacing any other loader content. It extracts and compares every member
-before returning the candidate and its hash report. It refuses in-place writes or existing output.
-It requires no private Area 52 packaging library. Rebuild from the final combined baseline when
-other client changes are being released at the same time.
-
-Distribute the resulting archive through the client release's ordinary hash-checked launcher
-manifest, alongside the matching server. A source merge does not distribute this archive. Close
-the client before installing it, preserve the previous archive for rollback, and update the release
-manifest hash using the launcher's normal release process. The client source and build tool belong
-in this PR; proprietary baseline archives do not.
-
-The extension reuses `hotspot-xp`, `C_WorldMap` coordinate conversion and `C_Serialize` from the
+The client map extension is not kept in this repository; it ships with the client release. It reuses `hotspot-xp`, `C_WorldMap` coordinate conversion and `C_Serialize` from the
 existing shared client. It hides its controls when the connected server reports the feature disabled.
 Normal players cannot open the GM editor or mutate server state by forging UI requests.
 
@@ -173,17 +148,16 @@ hash and objective count and produces location JSON, migration SQL and provenanc
 
 ## Qualification
 
-Install Lua test dependencies with `python -m pip install -r client/requirements-test.txt`. Run checks
-through the repository verifier:
+Run checks through the repository verifier:
 
 ```text
-python -B tools/verify_all.py --base BASE --stages source,build,unit,harness --harness xp_hotspots --harness test_hotspots --harness test_hotspot_data
+python -B tools/verify_all.py --base BASE --stages source,build,unit,harness --harness xp_hotspots --harness test_hotspot_data
 python apps/codestyle/codestyle-cpp.py --files src/server/coa/XPHotspots.cpp src/server/coa/XPHotspotRules.h
 python apps/codestyle/codestyle-sql.py --files data/sql/updates/pending_db_world/rev_20261011_00_hotspots.sql
 ```
 
 Before the upstream PR, run the required full verifier against the pinned upstream base and reconcile
-any failures with that base. Unit geometry and mocked Lua results do not establish rendered-client
+any failures with that base. Unit geometry results do not establish rendered-client
 or multiplayer acceptance. The in-game checklist is in [xp-hotspots-acceptance.md](xp-hotspots-acceptance.md).
 
 The optional `test_hotspot_database` harness requires an empty disposable MySQL 8 database named
@@ -219,5 +193,5 @@ private realm snapshots or replay that deployment on another realm. The migratio
 original public seed, not a replacement for a realm's current GM-edited catalog. Existing IDs are
 preserved by INSERT IGNORE. Source merge, client distribution and live data migration are distinct.
 
-The latest painting source is prepared and offline-qualified; its inclusion here does not assert
-that its activation or tester certification has occurred. No DLL or companion addon is included.
+The painting UI is part of the client map extension and is not kept in this repository. Nothing here
+asserts its activation or tester certification. No DLL or companion addon is included.

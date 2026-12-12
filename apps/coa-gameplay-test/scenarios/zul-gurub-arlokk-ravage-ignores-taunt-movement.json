@@ -1,0 +1,321 @@
+{
+  "schema": 1,
+  "name": "Zul'Gurub: a taunt during Ravage does not drag High Priestess Arlokk off her Ravage target",
+  "contract": [
+    "The tester of round 16 (2026-12-09): taunting Arlokk (14515) while she channels Ravage (2118330, hits 2118331)",
+    "makes her run to the taunter, although the Ravage still hits the right player. Ravage allows actions while it",
+    "channels (AttributesEx5 0x1), so the taunt's new chase moved her. She must keep her spot on the Ravage target",
+    "until the channel ends, then chase the taunter. The tank wounds her below half health and holds by far the most",
+    "threat, so Ravage goes to the tank; a second warrior 10 yards in front of the tank taunts her during the channel."
+  ],
+  "timeout_ms": 180000,
+  "location": {
+    "map": 0,
+    "x": -8914.0,
+    "y": -133.0,
+    "z": 80.6
+  },
+  "players": [
+    {
+      "id": "hero",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    },
+    {
+      "id": "taunter",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "melee_hit_rating": 10000,
+      "spell_hit_rating": 10000
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "set_health",
+      "actor": "hero",
+      "value": 10000000,
+      "maximum": 10000000
+    },
+    {
+      "action": "set_health",
+      "actor": "taunter",
+      "value": 10000000,
+      "maximum": 10000000
+    },
+    {
+      "action": "learn",
+      "actor": "taunter",
+      "spell": 71
+    },
+    {
+      "action": "learn",
+      "actor": "taunter",
+      "spell": 355
+    },
+    {
+      "action": "group",
+      "label": "The heroes share one Zul'Gurub instance",
+      "actor": "hero",
+      "target": "taunter"
+    },
+    {
+      "action": "teleport",
+      "actor": "hero",
+      "map": 309,
+      "x": -12326.5,
+      "y": -1577.11,
+      "z": 133.588,
+      "o": 4.817,
+      "ignore_access": true
+    },
+    {
+      "action": "teleport",
+      "label": "The taunter stands 10 yards in front of the tank",
+      "actor": "taunter",
+      "map": 309,
+      "x": -12325.46,
+      "y": -1587.06,
+      "z": 134.588,
+      "o": 1.676,
+      "ignore_access": true
+    },
+    {
+      "action": "wait",
+      "label": "Let the transfers finish",
+      "ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the heroes are in Zul'Gurub",
+      "actor": "taunter",
+      "metric": "map_id",
+      "equals": 309
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the taunter stands on the path, not below it",
+      "actor": "taunter",
+      "metric": "position_z",
+      "min": 130.6,
+      "max": 136.6
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the taunter is 8 to 12 yards from the tank",
+      "actor": "taunter",
+      "metric": "distance",
+      "target": "hero",
+      "min": 8,
+      "max": 12
+    },
+    {
+      "action": "cast",
+      "label": "The taunter enters Defensive Stance",
+      "actor": "taunter",
+      "spell": 71,
+      "target": "taunter"
+    },
+    {
+      "action": "summon",
+      "actor": "hero",
+      "entry": 14515,
+      "as": "arlokk",
+      "distance": 4
+    },
+    {
+      "action": "attack",
+      "label": "Pull Arlokk before she walks back to her temple",
+      "actor": "hero",
+      "target": "arlokk"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Arlokk fights",
+      "actor": "arlokk",
+      "metric": "combat",
+      "equals": 1,
+      "within_ms": 10000
+    },
+    {
+      "action": "stop_attack",
+      "actor": "hero"
+    },
+    {
+      "action": "set_health_pct",
+      "label": "The tank wounds Arlokk below half health",
+      "actor": "hero",
+      "entry": 14515,
+      "pct": 45
+    },
+    {
+      "action": "set_health_pct",
+      "label": "The taunter wounds her for 1 %",
+      "actor": "taunter",
+      "entry": 14515,
+      "pct": 44
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: she takes panther form",
+      "actor": "arlokk",
+      "metric": "aura",
+      "spell": 2118323,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Ravage lands on the tank 11 s after the change",
+      "actor": "hero",
+      "metric": "spell_damage_count",
+      "caster": "arlokk",
+      "spell": 2118331,
+      "target": "hero",
+      "min": 1,
+      "within_ms": 15000
+    },
+    {
+      "action": "select_nearby",
+      "label": "The taunter targets Arlokk",
+      "actor": "taunter",
+      "entry": 14515,
+      "radius": 30
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Ravage is still channeling before the taunt",
+      "actor": "arlokk",
+      "metric": "cast_remaining_ms",
+      "spell": 2118330,
+      "min": 1
+    },
+    {
+      "action": "snapshot",
+      "actor": "arlokk",
+      "metric": "position_x",
+      "save_as": "ravage_x"
+    },
+    {
+      "action": "snapshot",
+      "actor": "arlokk",
+      "metric": "position_y",
+      "save_as": "ravage_y"
+    },
+    {
+      "action": "cast_no_target",
+      "label": "and taunts her during the Ravage channel",
+      "actor": "taunter",
+      "spell": 355
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the Taunt lands",
+      "actor": "taunter",
+      "metric": "cast_failure",
+      "spell": 355,
+      "equals": 0
+    },
+    {
+      "action": "wait",
+      "label": "Give a chase two seconds to cover the 10 yards",
+      "ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Arlokk has not run to the taunter",
+      "actor": "arlokk",
+      "metric": "distance",
+      "target": "taunter",
+      "min": 7
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: she stays on the tank she Ravages",
+      "actor": "arlokk",
+      "metric": "distance",
+      "target": "hero",
+      "max": 5
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Ravage keeps hitting the tank",
+      "actor": "hero",
+      "metric": "spell_damage_count",
+      "caster": "arlokk",
+      "spell": 2118331,
+      "target": "hero",
+      "min": 2
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Ravage never hits the taunter",
+      "actor": "taunter",
+      "metric": "spell_damage_count",
+      "caster": "arlokk",
+      "spell": 2118331,
+      "target": "taunter",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Wait until just before Ravage ends",
+      "actor": "arlokk",
+      "metric": "cast_remaining_ms",
+      "spell": 2118330,
+      "min": 1,
+      "max": 100,
+      "within_ms": 15000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Arlokk holds her X position until the end of Ravage",
+      "actor": "arlokk",
+      "metric": "position_x",
+      "relative_to": "ravage_x",
+      "min": -0.1,
+      "max": 0.1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Arlokk holds her Y position until the end of Ravage",
+      "actor": "arlokk",
+      "metric": "position_y",
+      "relative_to": "ravage_y",
+      "min": -0.1,
+      "max": 0.1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Arlokk is still stationary as Ravage ends",
+      "actor": "arlokk",
+      "metric": "moving",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Ravage has finished before checking the chase",
+      "actor": "arlokk",
+      "metric": "cast_remaining_ms",
+      "spell": 2118330,
+      "equals": 0,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: after the channel she chases the taunter",
+      "actor": "arlokk",
+      "metric": "distance",
+      "target": "taunter",
+      "max": 5,
+      "within_ms": 15000
+    }
+  ]
+}

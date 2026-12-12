@@ -40,8 +40,8 @@ replaces z_99. At the stated chance the arm's 99% interval then crosses each ban
 of the Witch Doctor proof `prove-c2r`). Below 10 parts 75% needs 5,284 casts, 60% 10,568 and 5% 4,706; at 13 parts
 (t 3.055, 12 degrees of freedom) 5% needs 5,449. An entry with fewer casts over its `parts` is refused, unless
 `pilot` is true (300 casts per arm, G-20 step 1, at best `measured`). An arm whose total reaches 100% is refused.
-`parts` pool identical scenarios through `POOLED_JUDGE`. Each part uses the accelerated cap (one hour of game time,
-ADR 0139) and at most 10,000 steps. G-20 step 3 applies per claim: when one counted pair of the sized entry would take
+`parts` pool identical scenarios through `POOLED_JUDGE`. Each part uses the accelerated cap (two hours of game time,
+ADRs 0139 and 1552) and at most 10,000 steps. G-20 step 3 applies per claim: when one counted pair of the sized entry would take
 more than 90 minutes of wall time on the simulated clock, the claim keeps the pilot's `measured` interval and the cast
 count the band needs (status 5). The class ADR states the game time, the acceleration it assumes and the wall time.
 

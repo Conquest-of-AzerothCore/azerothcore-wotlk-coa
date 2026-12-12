@@ -4,6 +4,7 @@
 #include "ManastormDefines.h"
 
 #include <array>
+#include <functional>
 #include <string>
 #include <unordered_set>
 #include <vector>
@@ -64,19 +65,27 @@ public:
         ManastormProgressionSnapshot& snapshot,
         std::string& error);
 
+    // Served from a per-character cache while the character is online; the
+    // stage-completion commit adds its depth to the cached lists.
     static bool LoadCompletedDepthLists(
         ObjectGuid::LowType characterGuid,
         ManastormCompletedDepthLists& depths,
         std::string& error);
+
+    static void ForgetCompletedDepthLists(
+        ObjectGuid::LowType characterGuid);
 
     static bool LoadBestCompletedDepths(
         ObjectGuid::LowType characterGuid,
         ManastormBestCompletedDepths& depths,
         std::string& error);
 
-    static bool RecordStageCompletion(
+    using ManastormStageCompletionCallback =
+        std::function<void(bool, std::vector<ManastormProgressionToastEvent> const&)>;
+
+    static bool CommitStageCompletion(
         ManastormRun const& run,
-        std::vector<ManastormProgressionToastEvent>& toastEvents,
+        ManastormStageCompletionCallback onComplete,
         std::string& error);
 
     //

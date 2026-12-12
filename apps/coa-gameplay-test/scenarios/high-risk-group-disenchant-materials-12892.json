@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "name": "Group disenchant rolls on Bloodforged equipment drop Echoes of Blood and mail overflow materials (#12892)",
+  "contract": [
+    "Issue #12892: Group DISENCHANT rolls call Group::CountTheRoll -> Loot::FillLoot(DisenchantID, LootTemplates_Disenchant) without an inventory item GUID, so Echoes of Blood (1303734) must resolve sourceItemEntry and preserve any overflow material via retrieval mail.",
+    "With high_risk_materials_guaranteed enabled in a Group Loot party (loot_method 3) outside High-Risk (Elwynn Forest, zone 12): (1) winning a DISENCHANT roll on Bloodforged Spritecaster Cape (6311623, DisenchantID 65) with free bags delivers 1-2 Nexus Crystals (20725) and Echoes of Blood (1303734) into bags; (2) with 1 free bag slot and no matching stacks, Nexus Crystal takes the free slot while Echoes of Blood is delivered via retrieval mail instead of being dropped; (3) disenchant-rolling non-Bloodforged Spritecaster Cape (11623, DisenchantID 47) yields Small Brilliant Shard (14343) and zero Echoes of Blood."
+  ],
+  "high_risk_materials_guaranteed": true,
+  "timeout_ms": 120000,
+  "location": {
+    "map": 0,
+    "x": -8949.95,
+    "y": -132.493,
+    "z": 83.5312,
+    "o": 0
+  },
+  "players": [
+    { "id": "roller", "race": 1, "class": 17, "level": 60, "melee_hit_rating": 10000, "expertise_rating": 10000 },
+    { "id": "enchanter", "race": 1, "class": 17, "level": 60, "melee_hit_rating": 10000, "expertise_rating": 10000 }
+  ],
+  "creatures": [
+    { "id": "mob_bag", "owner": "roller", "entry": 5194, "level": 60, "health": 1, "faction": 14, "distance": 2, "stationary": true, "reaction": 2 },
+    { "id": "mob_overflow", "owner": "roller", "entry": 5194, "level": 60, "health": 1, "faction": 14, "distance": 2, "stationary": true, "reaction": 2 },
+    { "id": "mob_control", "owner": "roller", "entry": 5194, "level": 60, "health": 1, "faction": 14, "distance": 2, "stationary": true, "reaction": 2 }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let login scripts settle", "ms": 3000 },
+
+    { "action": "set_aura", "actor": "roller", "spell": 1004019, "stacks": 0 },
+    { "action": "set_aura", "actor": "roller", "spell": 1004119, "stacks": 0 },
+    { "action": "set_aura", "actor": "roller", "spell": 9931032, "stacks": 1 },
+
+    { "action": "set_aura", "actor": "enchanter", "spell": 1004019, "stacks": 0 },
+    { "action": "set_aura", "actor": "enchanter", "spell": 1004119, "stacks": 0 },
+    { "action": "set_aura", "actor": "enchanter", "spell": 9931032, "stacks": 1 },
+
+    { "action": "learn", "actor": "enchanter", "spell": 13262 },
+    { "action": "set_skill", "actor": "enchanter", "skill": 333, "value": 300, "maximum": 300 },
+    { "action": "group", "actor": "roller", "target": "enchanter", "loot_method": 3 },
+
+    { "action": "attack", "actor": "roller", "target": "mob_bag" },
+    { "action": "assert", "label": "Party kills first fixture wolf", "actor": "mob_bag", "metric": "alive", "equals": 0, "within_ms": 10000 },
+    { "action": "wait", "ms": 500 },
+    { "action": "snapshot", "actor": "roller", "metric": "item_count", "item": 20725, "save_as": "nexus_before_group_bag" },
+    { "action": "start_group_loot", "actor": "roller", "target": "mob_bag", "item": 6311623 },
+    { "action": "loot_roll", "actor": "roller", "item": 6311623, "vote": 3 },
+    { "action": "loot_roll", "actor": "enchanter", "item": 6311623, "vote": 0 },
+    { "action": "assert", "label": "Group disenchant delivers 1-2 Nexus Crystals into roller's bags", "actor": "roller", "metric": "item_count", "item": 20725, "relative_to": "nexus_before_group_bag", "min": 1, "max": 2, "within_ms": 3000 },
+    { "action": "assert", "label": "Group disenchant delivers Echoes of Blood into roller's bags", "actor": "roller", "metric": "item_count", "item": 1303734, "equals": 1, "within_ms": 3000 },
+
+    { "action": "destroy_item", "actor": "roller", "item": 20725 },
+    { "action": "destroy_item", "actor": "roller", "item": 1303734 },
+    { "action": "assert", "actor": "roller", "metric": "item_count", "item": 20725, "equals": 0 },
+    { "action": "assert", "actor": "roller", "metric": "item_count", "item": 1303734, "equals": 0 },
+    { "action": "fill_bags", "actor": "roller", "slots": 1 },
+    { "action": "wait", "ms": 1000 },
+    { "action": "fill_bags", "label": "Refill a slot freed by a filler item that vanished", "actor": "roller", "slots": 1 },
+    { "action": "assert", "label": "SETUP: roller has exactly 1 free inventory slot", "actor": "roller", "metric": "free_inventory_slots", "equals": 1 },
+
+    { "action": "attack", "actor": "roller", "target": "mob_overflow" },
+    { "action": "assert", "label": "Party kills second fixture wolf", "actor": "mob_overflow", "metric": "alive", "equals": 0, "within_ms": 10000 },
+    { "action": "wait", "ms": 500 },
+    { "action": "start_group_loot", "actor": "roller", "target": "mob_overflow", "item": 6311623 },
+    { "action": "loot_roll", "actor": "roller", "item": 6311623, "vote": 3 },
+    { "action": "loot_roll", "actor": "enchanter", "item": 6311623, "vote": 0 },
+    { "action": "assert", "label": "With 1 free slot, Nexus Crystal fills the free slot", "actor": "roller", "metric": "item_count", "item": 20725, "min": 1, "max": 2, "within_ms": 3000 },
+    { "action": "assert", "label": "Roller has no remaining free inventory slots", "actor": "roller", "metric": "free_inventory_slots", "equals": 0 },
+    { "action": "assert", "label": "Overflow Echoes of Blood is not stored in full bags", "actor": "roller", "metric": "item_count", "item": 1303734, "equals": 0 },
+    { "action": "assert", "label": "DISCRIMINATING: overflow Echoes of Blood is preserved by retrieval mail", "actor": "roller", "metric": "mail_has_item", "item": 1303734, "equals": 1, "within_ms": 3000 },
+
+    { "action": "attack", "actor": "roller", "target": "mob_control" },
+    { "action": "assert", "label": "Party kills third fixture wolf", "actor": "mob_control", "metric": "alive", "equals": 0, "within_ms": 10000 },
+    { "action": "wait", "ms": 500 },
+    { "action": "start_group_loot", "actor": "roller", "target": "mob_control", "item": 11623 },
+    { "action": "loot_roll", "actor": "enchanter", "item": 11623, "vote": 3 },
+    { "action": "loot_roll", "actor": "roller", "item": 11623, "vote": 0 },
+    { "action": "assert", "label": "CONTROL: non-Bloodforged group disenchant delivers Small Brilliant Shard", "actor": "enchanter", "metric": "item_count", "item": 14343, "equals": 1, "within_ms": 3000 },
+    { "action": "assert", "label": "CONTROL: non-Bloodforged group disenchant gives no Echoes in bags", "actor": "enchanter", "metric": "item_count", "item": 1303734, "equals": 0 },
+    { "action": "assert", "label": "CONTROL: non-Bloodforged group disenchant mails no Echoes", "actor": "enchanter", "metric": "mail_has_item", "item": 1303734, "equals": 0 }
+  ]
+}

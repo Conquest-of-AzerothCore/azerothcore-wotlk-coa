@@ -24,13 +24,20 @@ struct TinkerState
     EventMap timers;
     TaskScheduler scheduler;
     std::set<ObjectGuid> summons;
-    std::set<ObjectGuid> moduleTargets;
     ObjectGuid focus, observedVictim, observedAutoRepeatTarget, reconstruction;
-    uint32 module = 0;
     uint64 sequence = 0;
     bool event = false, refreshing = false;
 };
 Player* Owner(Unit const* unit);
+struct ScopedNanobotSource
+{
+    explicit ScopedNanobotSource(Player* source);
+    ~ScopedNanobotSource();
+    ScopedNanobotSource(ScopedNanobotSource const&) = delete;
+    ScopedNanobotSource& operator=(ScopedNanobotSource const&) = delete;
+    Player* previous;
+};
+Player* ActiveNanobotSource();
 TinkerState& State(Player* player);
 bool NotifyAttack(Player* player, Unit* target);
 bool NotifySpellAttack(Player* player, SpellInfo const* spellInfo, Unit* target);
@@ -55,8 +62,7 @@ void Mana(Unit* target, uint32 amount, Player* source);
 bool Resource(Player* player, uint32 id, int32 delta);
 bool Chance(Player* player, uint32 id, uint32 cooldown = 0);
 void Refresh(Player* player);
-void ActivateModule(Player* player, uint32 id);
-void ReconcileModules(Player* player);
+void ActivateModule(Player* player);
 void ExitMechsuit(Player* player);
 std::list<Unit*> Nearby(Unit* center, float range);
 std::list<Unit*> Allies(Player* player, Unit* center, float range, uint32 count = 0);

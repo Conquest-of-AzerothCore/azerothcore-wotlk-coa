@@ -13,9 +13,9 @@
     "level-80 character owns per AscensionSpellProgressionData.h, is SpellFamilyName 26 with Dispel 3",
     "(DISPEL_DISEASE) and applies its aura to nearby enemies, so it supplies the caster-owned disease.",
     "spell_critical_damage calculates a critical hit from a fixed base of 1000 through",
-    "Unit::SpellCriticalDamageBonus, which is where ASCENSION_CONDITIONAL_CRIT_DAMAGE is added; Ravenous Strike",
-    "501679 is DmgClass 2, so its critical bonus is the full 1000 and a 10-point critical damage modifier moves",
-    "the result by exactly 200. The critical strike chance half of the same record shares the identical",
+    "Unit::SpellCriticalDamageBonus, which adds ASCENSION_CONDITIONAL_CRIT_DAMAGE to the critical bonus portion only;",
+    "Ravenous Strike 501679 is DmgClass 2, so its critical bonus is 1000 and a 10-point critical damage modifier",
+    "moves the result by exactly 100. The critical strike chance half of the same record shares the identical",
     "selector and condition evaluation but is added inside Unit::SpellTakenCritChance, which no harness metric",
     "reaches."
   ],
@@ -106,8 +106,8 @@
       "spell": 501679,
       "target": "enemy",
       "relative_to": "clean_crit",
-      "min": 199,
-      "max": 201
+      "min": 99,
+      "max": 101
     },
     {
       "action": "unlearn",

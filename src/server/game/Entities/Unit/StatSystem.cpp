@@ -736,7 +736,7 @@ void Player::CalculateMinMaxDamageWithStatTerms(WeaponAttackType attType, bool n
     float const attackPowerTerm = attType == RANGED_ATTACK ? statTerms.rangedAttackPower : statTerms.attackPower;
     float baseValue  = GetFlatModifierValue(unitMod, BASE_VALUE) + GetTotalAttackPowerValue(attType) * attackPowerTerm / 14.0f * attackSpeedMod;
     if (getClass() == CLASS_STARCALLER && HasAura(805828) && CanUseAttackType(attType))
-        baseValue += std::max(0, SpellBaseDamageBonusDone(SPELL_SCHOOL_MASK_ARCANE)) * statTerms.spellPower * .2f;
+        baseValue += std::max(0, SpellBaseDamageBonusDone(SPELL_SCHOOL_MASK_ARCANE)) * statTerms.spellPower;
     float basePct    = GetPctModifierValue(unitMod, BASE_PCT);
     float totalValue = GetFlatModifierValue(unitMod, TOTAL_VALUE);
     float totalPct   = addTotalPct ? GetPctModifierValue(unitMod, TOTAL_PCT) : 1.0f;

@@ -171,7 +171,7 @@ void Summon(Player* player, Unit* target, uint32 spell, Position const* destinat
                 old->DespawnOrUnsummon();
                 return;
             }
-    Position origin = destination ? *destination : player->GetPosition();
+    Position origin = destination && spell != 500236 ? *destination : player->GetPosition();
     int32 modifiedDuration = info->GetDuration();
     player->ApplySpellMod(spell, SPELLMOD_DURATION, modifiedDuration);
     uint32 duration = uint32(std::max(1000, modifiedDuration));
@@ -398,7 +398,11 @@ struct npc_ascension_tinker_device : ScriptedAI
             me->GetEntry() == 226312 ? 806074 : 801982;
         auto* info = sSpellMgr->GetSpellInfo(id);
         auto targets = Nearby(me,Radius(id));
-        targets.remove_if([player](Unit* enemy) { return !player->IsValidAttackTarget(enemy); });
+        targets.remove_if([this, player, id](Unit* enemy)
+        {
+            return !player->IsValidAttackTarget(enemy) ||
+                (id == 500601 && !me->IsWithinLOSInMap(enemy, VMAP::ModelIgnoreFlags::M2));
+        });
         if (info->MaxAffectedTargets && targets.size() > info->MaxAffectedTargets)
             targets.resize(info->MaxAffectedTargets);
         explosionTargets = uint32(targets.size());
@@ -425,7 +429,10 @@ struct npc_ascension_tinker_device : ScriptedAI
     {
         auto* info = sSpellMgr->GetSpellInfo(500601);
         auto targets = Nearby(me,Radius(500601));
-        targets.remove_if([player](Unit* enemy) { return !player->IsValidAttackTarget(enemy); });
+        targets.remove_if([this, player](Unit* enemy)
+        {
+            return !player->IsValidAttackTarget(enemy) || !me->IsWithinLOSInMap(enemy, VMAP::ModelIgnoreFlags::M2);
+        });
         if (info->MaxAffectedTargets && targets.size() > info->MaxAffectedTargets)
             targets.resize(info->MaxAffectedTargets);
         for (Unit* enemy : targets)

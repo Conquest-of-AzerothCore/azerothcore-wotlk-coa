@@ -1,0 +1,1221 @@
+{
+  "schema": 1,
+  "name": "Pyromancer Supernova's explosion cannot be resisted by a hostile player (lane F42)",
+  "contract": "Lane F42 (mentor M-2i-1, claim 325): Supernova 803546 reads \"After $t3 sec, you deal ${$803547m1+$803547ppl1+$spfi*3} Fire damage to nearby enemies, ignoring absorption effects, resistances, and immunities.\" Spell.dbc 803547 (sha 4e4ed9ba): school damage plus two aura 232 effects, so SpellMgr marks it SPELL_ATTR0_CU_BINARY_SPELL; Unit::MagicSpellHitResult adds the victim's full resist chance (Unit::GetEffectiveResistChance) to a binary spell unless the victim is a creature not controlled by a player or the spell has SPELL_ATTR4_NO_CAST_LOG. AscensionIgnoreAbsorbAndResistance (lane F28) covers the partial resist only, so a player or a player's pet with Fire resistance could resist the whole explosion. The class contract now adds 803547 to its SPELL_ATTR4_NO_CAST_LOG line. One level 60 Pyromancer (spell hit rating 10000, no spell penetration 823764, crits off through Cruelty 705109 at -100, Heat, Ember and Flamecasting cleared, mana 1213 before each cast) and a hostile level 60 Horde player of class 24 at the same spot, both PvP flagged, its maximum health raised by Commanding Shout 47440 at 100000 and its health set to 100000 before each cast. CONTROL: one Supernova on the enemy without resistance lands one explosion; its amount is the reference: 774 measured (2214 x 0.35; on a creature the explosion reads 1771, the class aura's PvE x0.8; a player victim carries other modifiers, not decomposed here, so the control amount is read, not predicted, and asserted at most 2214). Then Dragon Skin 681314 effect 1 at 20000 gives the player the 75% Fire resist chance cap (read through spell_resist_chance; for a player victim the binary roll uses min(R / (R + 150), 0.75) = 0.75 at level 60). 10 Supernova casts with the cooldown reset each land one explosion with the control's amount (ratio 0.999..1.001) and nothing resisted. An unfixed server lands all 10 with probability (1 - 0.75)^10 = 9.5e-7, under 1e-4. The two stored Supernova defence regressions keep creature 36.",
+  "timeout_ms": 150000,
+  "location": {
+    "map": 0,
+    "x": -9617.06,
+    "y": -288.949,
+    "z": 57.3053,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "caster",
+      "race": 1,
+      "class": 24,
+      "level": 60,
+      "spell_hit_rating": 10000
+    },
+    {
+      "id": "enemy",
+      "race": 2,
+      "class": 24,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let spawn and level scaling settle",
+      "ms": 5000
+    },
+    {
+      "action": "learn",
+      "actor": "caster",
+      "spell": 803546
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 807533,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "caster: no spell penetration 823764",
+      "actor": "caster",
+      "spell": 823764,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "caster: Cruelty 705109 at -100 removes critical hits",
+      "actor": "caster",
+      "spell": 705109,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 705109,
+      "stacks": 1,
+      "effect": 0,
+      "amount": -100
+    },
+    {
+      "action": "set_aura",
+      "label": "enemy: Commanding Shout 47440 (aura 230, maximum health)",
+      "actor": "enemy",
+      "spell": 47440,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "label": "enemy: +100000 maximum health keeps the player alive through eleven explosions",
+      "actor": "enemy",
+      "spell": 47440,
+      "stacks": 1,
+      "effect": 0,
+      "amount": 100000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP enemy: maximum health above 100000",
+      "actor": "enemy",
+      "metric": "max_health",
+      "min": 100001
+    },
+    {
+      "action": "set_health",
+      "actor": "enemy",
+      "value": 100000
+    },
+    {
+      "action": "pvp",
+      "actor": "caster",
+      "enabled": true
+    },
+    {
+      "action": "pvp",
+      "actor": "enemy",
+      "enabled": true
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the enemy player is a valid attack target of the caster",
+      "actor": "caster",
+      "metric": "can_attack",
+      "target": "enemy",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the enemy player has no Fire resistance yet",
+      "actor": "caster",
+      "metric": "spell_resist_chance",
+      "school": 2,
+      "target": "enemy",
+      "equals": 0
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 803547,
+      "target": "enemy",
+      "save_as": "count_control"
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_damage_total",
+      "spell": 803547,
+      "target": "enemy",
+      "save_as": "total_control"
+    },
+    {
+      "action": "set_health",
+      "actor": "enemy",
+      "value": 100000
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 807533,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 0,
+      "value": 1213
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 803546
+    },
+    {
+      "action": "cast_no_target",
+      "label": "CONTROL no resistance: Supernova",
+      "actor": "caster",
+      "spell": 803546
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL no resistance: the cast of 803546 succeeded",
+      "actor": "caster",
+      "metric": "cast_failure",
+      "spell": 803546,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING CONTROL no resistance: one Supernova explosion lands on the enemy player",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 803547,
+      "target": "enemy",
+      "relative_to": "count_control",
+      "equals": 1,
+      "within_ms": 6500
+    },
+    {
+      "action": "wait",
+      "label": "Let the explosion logs and the channel end settle",
+      "ms": 600
+    },
+    {
+      "action": "snapshot",
+      "label": "CONTROL: the explosion's amount on the enemy player without resistance",
+      "actor": "caster",
+      "metric": "spell_damage_total",
+      "spell": 803547,
+      "target": "enemy",
+      "relative_to": "total_control",
+      "save_as": "control_hit"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the explosion lands on the enemy player at most at its unmodified 2214",
+      "actor": "caster",
+      "metric": "spell_damage_total",
+      "spell": 803547,
+      "target": "enemy",
+      "relative_to": "total_control",
+      "min": 1,
+      "max": 2214
+    },
+    {
+      "action": "set_aura",
+      "label": "enemy: Dragon Skin 681314",
+      "actor": "caster",
+      "spell": 681314,
+      "stacks": 1,
+      "target": "enemy"
+    },
+    {
+      "action": "set_aura",
+      "label": "enemy: 20000 Fire resistance (681314 effect 1)",
+      "actor": "caster",
+      "spell": 681314,
+      "stacks": 1,
+      "target": "enemy",
+      "effect": 1,
+      "amount": 20000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the enemy player resists Fire at the 75% cap",
+      "actor": "caster",
+      "metric": "spell_resist_chance",
+      "school": 2,
+      "target": "enemy",
+      "min": 74.5,
+      "max": 75.5
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 803547,
+      "target": "enemy",
+      "save_as": "count_r1"
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_damage_total",
+      "spell": 803547,
+      "target": "enemy",
+      "save_as": "total_r1"
+    },
+    {
+      "action": "set_health",
+      "actor": "enemy",
+      "value": 100000
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 807533,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 0,
+      "value": 1213
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 803546
+    },
+    {
+      "action": "cast_no_target",
+      "label": "resist cast 1 of 10: Supernova",
+      "actor": "caster",
+      "spell": 803546
+    },
+    {
+      "action": "assert",
+      "label": "resist cast 1 of 10: the cast of 803546 succeeded",
+      "actor": "caster",
+      "metric": "cast_failure",
+      "spell": 803546,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING resist cast 1 of 10: one Supernova explosion lands on the enemy player",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 803547,
+      "target": "enemy",
+      "relative_to": "count_r1",
+      "equals": 1,
+      "within_ms": 6500
+    },
+    {
+      "action": "wait",
+      "label": "Let the explosion logs and the channel end settle",
+      "ms": 600
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING resist cast 1 of 10: the explosion's amount equals the control (no partial resist)",
+      "actor": "caster",
+      "metric": "spell_damage_total",
+      "spell": 803547,
+      "target": "enemy",
+      "relative_to": "total_r1",
+      "ratio_to": "control_hit",
+      "min": 0.999,
+      "max": 1.001
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 803547,
+      "target": "enemy",
+      "save_as": "count_r2"
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_damage_total",
+      "spell": 803547,
+      "target": "enemy",
+      "save_as": "total_r2"
+    },
+    {
+      "action": "set_health",
+      "actor": "enemy",
+      "value": 100000
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 807533,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 0,
+      "value": 1213
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 803546
+    },
+    {
+      "action": "cast_no_target",
+      "label": "resist cast 2 of 10: Supernova",
+      "actor": "caster",
+      "spell": 803546
+    },
+    {
+      "action": "assert",
+      "label": "resist cast 2 of 10: the cast of 803546 succeeded",
+      "actor": "caster",
+      "metric": "cast_failure",
+      "spell": 803546,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING resist cast 2 of 10: one Supernova explosion lands on the enemy player",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 803547,
+      "target": "enemy",
+      "relative_to": "count_r2",
+      "equals": 1,
+      "within_ms": 6500
+    },
+    {
+      "action": "wait",
+      "label": "Let the explosion logs and the channel end settle",
+      "ms": 600
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING resist cast 2 of 10: the explosion's amount equals the control (no partial resist)",
+      "actor": "caster",
+      "metric": "spell_damage_total",
+      "spell": 803547,
+      "target": "enemy",
+      "relative_to": "total_r2",
+      "ratio_to": "control_hit",
+      "min": 0.999,
+      "max": 1.001
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 803547,
+      "target": "enemy",
+      "save_as": "count_r3"
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_damage_total",
+      "spell": 803547,
+      "target": "enemy",
+      "save_as": "total_r3"
+    },
+    {
+      "action": "set_health",
+      "actor": "enemy",
+      "value": 100000
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 807533,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 0,
+      "value": 1213
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 803546
+    },
+    {
+      "action": "cast_no_target",
+      "label": "resist cast 3 of 10: Supernova",
+      "actor": "caster",
+      "spell": 803546
+    },
+    {
+      "action": "assert",
+      "label": "resist cast 3 of 10: the cast of 803546 succeeded",
+      "actor": "caster",
+      "metric": "cast_failure",
+      "spell": 803546,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING resist cast 3 of 10: one Supernova explosion lands on the enemy player",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 803547,
+      "target": "enemy",
+      "relative_to": "count_r3",
+      "equals": 1,
+      "within_ms": 6500
+    },
+    {
+      "action": "wait",
+      "label": "Let the explosion logs and the channel end settle",
+      "ms": 600
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING resist cast 3 of 10: the explosion's amount equals the control (no partial resist)",
+      "actor": "caster",
+      "metric": "spell_damage_total",
+      "spell": 803547,
+      "target": "enemy",
+      "relative_to": "total_r3",
+      "ratio_to": "control_hit",
+      "min": 0.999,
+      "max": 1.001
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 803547,
+      "target": "enemy",
+      "save_as": "count_r4"
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_damage_total",
+      "spell": 803547,
+      "target": "enemy",
+      "save_as": "total_r4"
+    },
+    {
+      "action": "set_health",
+      "actor": "enemy",
+      "value": 100000
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 807533,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 0,
+      "value": 1213
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 803546
+    },
+    {
+      "action": "cast_no_target",
+      "label": "resist cast 4 of 10: Supernova",
+      "actor": "caster",
+      "spell": 803546
+    },
+    {
+      "action": "assert",
+      "label": "resist cast 4 of 10: the cast of 803546 succeeded",
+      "actor": "caster",
+      "metric": "cast_failure",
+      "spell": 803546,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING resist cast 4 of 10: one Supernova explosion lands on the enemy player",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 803547,
+      "target": "enemy",
+      "relative_to": "count_r4",
+      "equals": 1,
+      "within_ms": 6500
+    },
+    {
+      "action": "wait",
+      "label": "Let the explosion logs and the channel end settle",
+      "ms": 600
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING resist cast 4 of 10: the explosion's amount equals the control (no partial resist)",
+      "actor": "caster",
+      "metric": "spell_damage_total",
+      "spell": 803547,
+      "target": "enemy",
+      "relative_to": "total_r4",
+      "ratio_to": "control_hit",
+      "min": 0.999,
+      "max": 1.001
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 803547,
+      "target": "enemy",
+      "save_as": "count_r5"
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_damage_total",
+      "spell": 803547,
+      "target": "enemy",
+      "save_as": "total_r5"
+    },
+    {
+      "action": "set_health",
+      "actor": "enemy",
+      "value": 100000
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 807533,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 0,
+      "value": 1213
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 803546
+    },
+    {
+      "action": "cast_no_target",
+      "label": "resist cast 5 of 10: Supernova",
+      "actor": "caster",
+      "spell": 803546
+    },
+    {
+      "action": "assert",
+      "label": "resist cast 5 of 10: the cast of 803546 succeeded",
+      "actor": "caster",
+      "metric": "cast_failure",
+      "spell": 803546,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING resist cast 5 of 10: one Supernova explosion lands on the enemy player",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 803547,
+      "target": "enemy",
+      "relative_to": "count_r5",
+      "equals": 1,
+      "within_ms": 6500
+    },
+    {
+      "action": "wait",
+      "label": "Let the explosion logs and the channel end settle",
+      "ms": 600
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING resist cast 5 of 10: the explosion's amount equals the control (no partial resist)",
+      "actor": "caster",
+      "metric": "spell_damage_total",
+      "spell": 803547,
+      "target": "enemy",
+      "relative_to": "total_r5",
+      "ratio_to": "control_hit",
+      "min": 0.999,
+      "max": 1.001
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 803547,
+      "target": "enemy",
+      "save_as": "count_r6"
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_damage_total",
+      "spell": 803547,
+      "target": "enemy",
+      "save_as": "total_r6"
+    },
+    {
+      "action": "set_health",
+      "actor": "enemy",
+      "value": 100000
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 807533,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 0,
+      "value": 1213
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 803546
+    },
+    {
+      "action": "cast_no_target",
+      "label": "resist cast 6 of 10: Supernova",
+      "actor": "caster",
+      "spell": 803546
+    },
+    {
+      "action": "assert",
+      "label": "resist cast 6 of 10: the cast of 803546 succeeded",
+      "actor": "caster",
+      "metric": "cast_failure",
+      "spell": 803546,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING resist cast 6 of 10: one Supernova explosion lands on the enemy player",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 803547,
+      "target": "enemy",
+      "relative_to": "count_r6",
+      "equals": 1,
+      "within_ms": 6500
+    },
+    {
+      "action": "wait",
+      "label": "Let the explosion logs and the channel end settle",
+      "ms": 600
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING resist cast 6 of 10: the explosion's amount equals the control (no partial resist)",
+      "actor": "caster",
+      "metric": "spell_damage_total",
+      "spell": 803547,
+      "target": "enemy",
+      "relative_to": "total_r6",
+      "ratio_to": "control_hit",
+      "min": 0.999,
+      "max": 1.001
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 803547,
+      "target": "enemy",
+      "save_as": "count_r7"
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_damage_total",
+      "spell": 803547,
+      "target": "enemy",
+      "save_as": "total_r7"
+    },
+    {
+      "action": "set_health",
+      "actor": "enemy",
+      "value": 100000
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 807533,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 0,
+      "value": 1213
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 803546
+    },
+    {
+      "action": "cast_no_target",
+      "label": "resist cast 7 of 10: Supernova",
+      "actor": "caster",
+      "spell": 803546
+    },
+    {
+      "action": "assert",
+      "label": "resist cast 7 of 10: the cast of 803546 succeeded",
+      "actor": "caster",
+      "metric": "cast_failure",
+      "spell": 803546,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING resist cast 7 of 10: one Supernova explosion lands on the enemy player",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 803547,
+      "target": "enemy",
+      "relative_to": "count_r7",
+      "equals": 1,
+      "within_ms": 6500
+    },
+    {
+      "action": "wait",
+      "label": "Let the explosion logs and the channel end settle",
+      "ms": 600
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING resist cast 7 of 10: the explosion's amount equals the control (no partial resist)",
+      "actor": "caster",
+      "metric": "spell_damage_total",
+      "spell": 803547,
+      "target": "enemy",
+      "relative_to": "total_r7",
+      "ratio_to": "control_hit",
+      "min": 0.999,
+      "max": 1.001
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 803547,
+      "target": "enemy",
+      "save_as": "count_r8"
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_damage_total",
+      "spell": 803547,
+      "target": "enemy",
+      "save_as": "total_r8"
+    },
+    {
+      "action": "set_health",
+      "actor": "enemy",
+      "value": 100000
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 807533,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 0,
+      "value": 1213
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 803546
+    },
+    {
+      "action": "cast_no_target",
+      "label": "resist cast 8 of 10: Supernova",
+      "actor": "caster",
+      "spell": 803546
+    },
+    {
+      "action": "assert",
+      "label": "resist cast 8 of 10: the cast of 803546 succeeded",
+      "actor": "caster",
+      "metric": "cast_failure",
+      "spell": 803546,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING resist cast 8 of 10: one Supernova explosion lands on the enemy player",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 803547,
+      "target": "enemy",
+      "relative_to": "count_r8",
+      "equals": 1,
+      "within_ms": 6500
+    },
+    {
+      "action": "wait",
+      "label": "Let the explosion logs and the channel end settle",
+      "ms": 600
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING resist cast 8 of 10: the explosion's amount equals the control (no partial resist)",
+      "actor": "caster",
+      "metric": "spell_damage_total",
+      "spell": 803547,
+      "target": "enemy",
+      "relative_to": "total_r8",
+      "ratio_to": "control_hit",
+      "min": 0.999,
+      "max": 1.001
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 803547,
+      "target": "enemy",
+      "save_as": "count_r9"
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_damage_total",
+      "spell": 803547,
+      "target": "enemy",
+      "save_as": "total_r9"
+    },
+    {
+      "action": "set_health",
+      "actor": "enemy",
+      "value": 100000
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 807533,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 0,
+      "value": 1213
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 803546
+    },
+    {
+      "action": "cast_no_target",
+      "label": "resist cast 9 of 10: Supernova",
+      "actor": "caster",
+      "spell": 803546
+    },
+    {
+      "action": "assert",
+      "label": "resist cast 9 of 10: the cast of 803546 succeeded",
+      "actor": "caster",
+      "metric": "cast_failure",
+      "spell": 803546,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING resist cast 9 of 10: one Supernova explosion lands on the enemy player",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 803547,
+      "target": "enemy",
+      "relative_to": "count_r9",
+      "equals": 1,
+      "within_ms": 6500
+    },
+    {
+      "action": "wait",
+      "label": "Let the explosion logs and the channel end settle",
+      "ms": 600
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING resist cast 9 of 10: the explosion's amount equals the control (no partial resist)",
+      "actor": "caster",
+      "metric": "spell_damage_total",
+      "spell": 803547,
+      "target": "enemy",
+      "relative_to": "total_r9",
+      "ratio_to": "control_hit",
+      "min": 0.999,
+      "max": 1.001
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 803547,
+      "target": "enemy",
+      "save_as": "count_r10"
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_damage_total",
+      "spell": 803547,
+      "target": "enemy",
+      "save_as": "total_r10"
+    },
+    {
+      "action": "set_health",
+      "actor": "enemy",
+      "value": 100000
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 807533,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 0,
+      "value": 1213
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 803546
+    },
+    {
+      "action": "cast_no_target",
+      "label": "resist cast 10 of 10: Supernova",
+      "actor": "caster",
+      "spell": 803546
+    },
+    {
+      "action": "assert",
+      "label": "resist cast 10 of 10: the cast of 803546 succeeded",
+      "actor": "caster",
+      "metric": "cast_failure",
+      "spell": 803546,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING resist cast 10 of 10: one Supernova explosion lands on the enemy player",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 803547,
+      "target": "enemy",
+      "relative_to": "count_r10",
+      "equals": 1,
+      "within_ms": 6500
+    },
+    {
+      "action": "wait",
+      "label": "Let the explosion logs and the channel end settle",
+      "ms": 600
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING resist cast 10 of 10: the explosion's amount equals the control (no partial resist)",
+      "actor": "caster",
+      "metric": "spell_damage_total",
+      "spell": 803547,
+      "target": "enemy",
+      "relative_to": "total_r10",
+      "ratio_to": "control_hit",
+      "min": 0.999,
+      "max": 1.001
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: 11 explosions on the enemy player in all",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 803547,
+      "target": "enemy",
+      "relative_to": "count_control",
+      "equals": 11
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: nothing resisted on any explosion",
+      "actor": "caster",
+      "metric": "spell_resist_total",
+      "spell": 803547,
+      "target": "enemy",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the enemy player is alive",
+      "actor": "enemy",
+      "metric": "alive",
+      "equals": 1
+    }
+  ]
+}

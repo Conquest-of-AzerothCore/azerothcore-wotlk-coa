@@ -1,0 +1,243 @@
+{
+  "schema": 1,
+  "name": "Action bars keep taught abilities across relog and resolve non-table temporary replacements on the wire",
+  "contract": [
+    "Covers two client-desync action-bar fixes across relog and runtime updates:",
+    "1) A Stormbringer Wind specialization (class 16, spec 13, level 30) grants Summon: Air Elemental (804019) from Wind passive 92097 via AscensionTaughtAbilityData as a temporary spell never written to character_spell. During LoadFromDB, _LoadActions defers unknown valid spells instead of marking them ACTIONBUTTON_DELETED so RestoreDeferredActionButtons restores button 3 before AddPlayerToMap and sends 804019 on SMSG_ACTION_BUTTONS(1) across consecutive relogs (#12820).",
+    "2) A Guardian Inspiration (class 18, spec 20, level 18) has Pulverize (800311) replaced with Ballad of the Conqueror (501068) by AscensionGuardianTalents (outside AscensionTalentReplacementData). Ballad of the Conqueror is saved as 800311, survives two relogs, and when SMSG_ACTION_BUTTONS(1) is emitted while the replacement is active, SendActionButtonsNow resolves button 2 (offset 9) to the client-known replacement 501068."
+  ],
+  "timeout_ms": 120000,
+  "players": [
+    {
+      "id": "guardian",
+      "race": 1,
+      "class": 18,
+      "level": 18
+    },
+    {
+      "id": "stormbringer",
+      "race": 8,
+      "class": 16,
+      "level": 30
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let login state settle",
+      "ms": 3000
+    },
+    {
+      "action": "specialization",
+      "label": "Stormbringer chooses Wind",
+      "actor": "stormbringer",
+      "id": 13
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Stormbringer knows Summon: Air Elemental",
+      "actor": "stormbringer",
+      "metric": "knows_spell",
+      "spell": 804019,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "learn",
+      "actor": "stormbringer",
+      "spell": 6603
+    },
+    {
+      "action": "set_action_button",
+      "actor": "stormbringer",
+      "button": 0,
+      "spell": 6603
+    },
+    {
+      "action": "set_action_button",
+      "actor": "stormbringer",
+      "button": 3,
+      "spell": 804019
+    },
+    {
+      "action": "specialization",
+      "label": "Guardian chooses Inspiration",
+      "actor": "guardian",
+      "id": 20
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Inspiring Leader active",
+      "actor": "guardian",
+      "metric": "aura",
+      "spell": 505344,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "learn",
+      "actor": "guardian",
+      "spell": 6603
+    },
+    {
+      "action": "learn",
+      "actor": "guardian",
+      "spell": 800311
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Ballad of the Conqueror replaces Pulverize",
+      "actor": "guardian",
+      "metric": "temporary_spell_replacement",
+      "spell": 800311,
+      "equals": 501068,
+      "within_ms": 3000
+    },
+    {
+      "action": "set_action_button",
+      "actor": "guardian",
+      "button": 0,
+      "spell": 6603
+    },
+    {
+      "action": "set_action_button",
+      "actor": "guardian",
+      "button": 2,
+      "spell": 501068
+    },
+    {
+      "action": "relog",
+      "actor": "stormbringer"
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "Summon: Air Elemental survives first relog on button 3",
+      "actor": "stormbringer",
+      "metric": "action_button",
+      "button": 3,
+      "equals": 804019
+    },
+    {
+      "action": "assert",
+      "label": "Relog packet includes 804019 on button 3",
+      "actor": "stormbringer",
+      "metric": "server_packet_u32",
+      "opcode": 297,
+      "row": 1690369,
+      "offset": 13,
+      "equals": 804019
+    },
+    {
+      "action": "relog",
+      "actor": "stormbringer"
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "Summon: Air Elemental survives second relog on button 3",
+      "actor": "stormbringer",
+      "metric": "action_button",
+      "button": 3,
+      "equals": 804019
+    },
+    {
+      "action": "relog",
+      "actor": "guardian"
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "Guardian replacement is active after relog",
+      "actor": "guardian",
+      "metric": "temporary_spell_replacement",
+      "spell": 800311,
+      "equals": 501068,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "Guardian button 2 stays non-empty and saved as Pulverize after relog",
+      "actor": "guardian",
+      "metric": "persisted_action_button",
+      "button": 2,
+      "equals": 800311
+    },
+    {
+      "action": "learn",
+      "label": "Add temporary bar spell 1715 to trigger bar resend via unlearn",
+      "actor": "guardian",
+      "spell": 1715
+    },
+    {
+      "action": "set_action_button",
+      "actor": "guardian",
+      "button": 9,
+      "spell": 1715
+    },
+    {
+      "action": "snapshot",
+      "label": "Count Guardian SMSG_ACTION_BUTTONS(1) packets before unlearn",
+      "actor": "guardian",
+      "metric": "server_packets",
+      "opcode": 297,
+      "row": 1690369,
+      "save_as": "guardian_bars_before_unlearn"
+    },
+    {
+      "action": "unlearn",
+      "actor": "guardian",
+      "spell": 1715,
+      "all_specs": true
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "Unlearn emits a fresh SMSG_ACTION_BUTTONS(1) packet",
+      "actor": "guardian",
+      "metric": "server_packets",
+      "opcode": 297,
+      "row": 1690369,
+      "relative_to": "guardian_bars_before_unlearn",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: wire SMSG_ACTION_BUTTONS(1) resolves Guardian button 2 to Ballad 501068",
+      "actor": "guardian",
+      "metric": "server_packet_u32",
+      "opcode": 297,
+      "row": 1690369,
+      "offset": 9,
+      "equals": 501068
+    },
+    {
+      "action": "relog",
+      "actor": "guardian"
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "Guardian button 2 survives second relog",
+      "actor": "guardian",
+      "metric": "persisted_action_button",
+      "button": 2,
+      "equals": 800311
+    }
+  ]
+}

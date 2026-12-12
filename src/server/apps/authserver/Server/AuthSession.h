@@ -19,14 +19,18 @@
 #define __AUTHSESSION_H__
 
 #include "AsyncCallbackProcessor.h"
+#include "AuthCodes.h"
 #include "BigNumber.h"
 #include "ByteBuffer.h"
 #include "Common.h"
 #include "CryptoHash.h"
+#include "DatabaseEnvFwd.h"
+#include "HwidTrailer.h"
 #include "Optional.h"
 #include "QueryResult.h"
 #include "SRP6.h"
 #include "Socket.h"
+#include "Transaction.h"
 #include <boost/asio/ip/tcp.hpp>
 
 using boost::asio::ip::tcp;
@@ -88,7 +92,19 @@ private:
     void CheckIpCallback(PreparedQueryResult result);
     void LogonChallengeCallback(PreparedQueryResult result);
     void ReconnectChallengeCallback(PreparedQueryResult result);
+    void ContinueLogonChallenge(PreparedQueryResult result);
     void RealmListCallback(PreparedQueryResult result);
+
+    bool ReadHwidTrailer(uint8 const* tail, int32 tailLength);
+    bool RefuseUnacceptedTrailer(uint8 challengeCmd, std::string const& login);
+    void CheckHwidThen(uint8 challengeCmd, std::function<void()> proceed);
+    void HwidMatchCallback(uint8 challengeCmd, PreparedQueryResult result, std::function<void()> const& proceed);
+    void SendChallengeFailure(uint8 challengeCmd, AuthResult error);
+    void AppendHwidRecords(LoginDatabaseTransaction& trans);
+    LoginDatabasePreparedStatement* HwidSessionStatement(uint32 loginTime, std::vector<uint8> const& hashes) const;
+    void ClearHwidSession() const;
+    void SendLogonProofSuccess(Acore::Crypto::SHA1::Digest const& M2);
+    void SendReconnectProofSuccess();
 
     bool VerifyVersion(uint8 const* a, int32 aLength, Acore::Crypto::SHA1::Digest const& versionProof, bool isReconnect);
 
@@ -106,8 +122,12 @@ private:
     uint8 _expversion;
     bool _loggedInitialPacket = false;
     bool _isAscensionLocalClient = false;
+    bool _hwidActive = false;
+    Acore::Hwid::TailDecision _hwidTailDecision = Acore::Hwid::TailDecision::Accept;
+    std::optional<Acore::Hwid::Trailer> _hwid;
 
     QueryCallbackProcessor _queryProcessor;
+    AsyncCallbackProcessor<TransactionCallback> _transactionCallbacks;
 };
 
 #pragma pack(push, 1)

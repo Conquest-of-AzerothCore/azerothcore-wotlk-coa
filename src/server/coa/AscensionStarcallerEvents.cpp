@@ -261,7 +261,6 @@ class aura_ascension_starcaller_event : public AuraScript
             }
             State(player).chargeReady = false;
             Cast(player, target, 805006);
-            State(player).chargeDistance = 0;
             break;
         }
         State(player).event = old;

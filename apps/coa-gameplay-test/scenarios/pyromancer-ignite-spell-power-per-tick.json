@@ -1,0 +1,199 @@
+{
+  "schema": 1,
+  "name": "Pyromancer Ignite ticks add 0.09 x Fire spell power (owner ruling Q-py-3 B)",
+  "contract": "Owner ruling Q-py-3 B: each Ignite tick adds 0.09 x Fire spell power. Ignite rank 11 502029: periodic damage, BasePoints 181, DieSides 57 (182..238 per tick), 7 ticks of 3 s. The level 60 class aura multiplies player damage by 0.8. Without spell power a tick reads 145..191 ((182..238) x 0.8). With aura 10030 (+1000 spell power) the class coefficient row adds 90 before the class aura: (272..328) x 0.8 = 217..263, so the two ranges do not overlap. Before the ruling Ignite had no coefficient and both arms read 145..191. Critical ticks are filtered out; spell penetration 823764 removes resists.",
+  "timeout_ms": 60000,
+  "players": [
+    {
+      "id": "plain",
+      "race": 1,
+      "class": 24,
+      "level": 60,
+      "spell_hit_rating": 10000
+    },
+    {
+      "id": "empowered",
+      "race": 1,
+      "class": 24,
+      "level": 60,
+      "spell_hit_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "plain_dummy",
+      "owner": "plain",
+      "entry": 36,
+      "level": 60,
+      "health": 1000000,
+      "distance": 10
+    },
+    {
+      "id": "empowered_dummy",
+      "owner": "empowered",
+      "entry": 36,
+      "level": 60,
+      "health": 1000000,
+      "distance": 10
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let spawn AI and level scaling settle",
+      "ms": 5000
+    },
+    {
+      "action": "learn",
+      "actor": "plain",
+      "spell": 502029
+    },
+    {
+      "action": "set_aura",
+      "label": "plain: spell penetration 823764 removes resists",
+      "actor": "plain",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "learn",
+      "actor": "empowered",
+      "spell": 502029
+    },
+    {
+      "action": "set_aura",
+      "label": "empowered: spell penetration 823764 removes resists",
+      "actor": "empowered",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "label": "QA Test +1000 SP 10030",
+      "actor": "empowered",
+      "spell": 10030,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "The reference character has no Fire spell power",
+      "actor": "plain",
+      "metric": "spell_power",
+      "school": 2,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Aura 10030 gives 1000 Fire spell power",
+      "actor": "empowered",
+      "metric": "spell_power",
+      "school": 2,
+      "equals": 1000
+    },
+    {
+      "action": "cast",
+      "label": "plain: Ignite rank 11",
+      "actor": "plain",
+      "spell": 502029,
+      "target": "plain_dummy"
+    },
+    {
+      "action": "cast",
+      "label": "empowered: Ignite rank 11",
+      "actor": "empowered",
+      "spell": 502029,
+      "target": "empowered_dummy"
+    },
+    {
+      "action": "assert",
+      "label": "plain: Ignite cast succeeded",
+      "actor": "plain",
+      "metric": "cast_failure",
+      "spell": 502029,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "empowered: Ignite cast succeeded",
+      "actor": "empowered",
+      "metric": "cast_failure",
+      "spell": 502029,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "wait",
+      "label": "Let all seven 3 s ticks land",
+      "ms": 23000
+    },
+    {
+      "action": "assert",
+      "label": "plain: Ignite ticked",
+      "actor": "plain",
+      "metric": "spell_damage_count",
+      "spell": 502029,
+      "target": "plain_dummy",
+      "periodic": true,
+      "min": 6
+    },
+    {
+      "action": "assert",
+      "label": "plain: smallest noncritical tick",
+      "actor": "plain",
+      "metric": "spell_damage_min",
+      "spell": 502029,
+      "target": "plain_dummy",
+      "periodic": true,
+      "critical": false,
+      "min": 145,
+      "max": 191
+    },
+    {
+      "action": "assert",
+      "label": "plain: largest noncritical tick",
+      "actor": "plain",
+      "metric": "spell_damage_max",
+      "spell": 502029,
+      "target": "plain_dummy",
+      "periodic": true,
+      "critical": false,
+      "min": 145,
+      "max": 191
+    },
+    {
+      "action": "assert",
+      "label": "empowered: Ignite ticked",
+      "actor": "empowered",
+      "metric": "spell_damage_count",
+      "spell": 502029,
+      "target": "empowered_dummy",
+      "periodic": true,
+      "min": 6
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: smallest noncritical tick with +1000 spell power is above every 0 spell power tick",
+      "actor": "empowered",
+      "metric": "spell_damage_min",
+      "spell": 502029,
+      "target": "empowered_dummy",
+      "periodic": true,
+      "critical": false,
+      "min": 217,
+      "max": 263
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: largest noncritical tick with +1000 spell power",
+      "actor": "empowered",
+      "metric": "spell_damage_max",
+      "spell": 502029,
+      "target": "empowered_dummy",
+      "periodic": true,
+      "critical": false,
+      "min": 217,
+      "max": 263
+    }
+  ]
+}

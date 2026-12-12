@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "Primalist Hand of a God native Rage cost",
-  "contract": "The authored flat cost modifier subtracts exactly 50 internal Rage units (five Rage) from first/highest Hand of the Earthmother. An unrelated Mountain Hammer is unchanged, and removal restores both costs.",
+  "contract": "The authored flat cost modifier subtracts exactly 50 internal Rage units (five Rage) from first/highest Hand of the Earthmother. Seismic Wave 572878 (SpellFamilyFlags[1] 0x100, which the DBC mask 0x108 also covers) and an unrelated Mountain Hammer are unchanged, and removal restores every cost.",
   "players": [
     {
       "id": "primalist",
@@ -64,6 +64,13 @@
       "save_as": "base_681130"
     },
     {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_power_cost",
+      "spell": 572878,
+      "save_as": "base_572878"
+    },
+    {
       "action": "learn",
       "actor": "primalist",
       "spell": 561208
@@ -93,6 +100,14 @@
       "equals": 0
     },
     {
+      "action": "assert",
+      "actor": "primalist",
+      "metric": "spell_power_cost",
+      "spell": 572878,
+      "relative_to": "base_572878",
+      "equals": 0
+    },
+    {
       "action": "unlearn",
       "actor": "primalist",
       "spell": 561208
@@ -119,6 +134,14 @@
       "metric": "spell_power_cost",
       "spell": 681130,
       "relative_to": "base_681130",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "actor": "primalist",
+      "metric": "spell_power_cost",
+      "spell": 572878,
+      "relative_to": "base_572878",
       "equals": 0
     }
   ]

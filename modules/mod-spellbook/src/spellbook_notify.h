@@ -25,19 +25,23 @@ namespace SpellbookNotify
     /// each learn arrives announced exactly as a single purchase is.
     void Push(Player *player, std::vector<std::uint32_t> const &spellIds);
 
-    /// Takes the notable bit off one spell's row, so the client does not announce it, until Unmute
-    /// puts it back. A temporary spell replacement tells the client it "learned" the spell it swaps
-    /// in; wrapped in Mute and Unmute, that notice stays silent while a genuine learn of the same
-    /// spell is still announced. The row is the book's, else the client table's own.
+    /// Takes the notable bit off one spell's row when the client holds it notable, and remembers that the
+    /// swap-in spell is muted for this session until forgotten or explicitly Unmuted. The row is the book's,
+    /// else the client table's own.
     void Mute(Player *player, std::uint32_t spellId);
 
-    /// Sends back the row Mute changed, notable bit included.
+    /// Sends back the row Mute changed, notable bit included, and clears its session mute.
     void Unmute(Player *player, std::uint32_t spellId);
 
-    /// Sends one spell's row with the client's quiet-learn and no-placement bits set and the notable bit
-    /// cleared, so the next SMSG_LEARNED_SPELL for it prints no chat line, shows no toast and places no
-    /// button. A spell
-    /// with no row in the book data or the client's table borrows one spare row id.
+    /// Restores the notable row when a session-muted spell is forgotten so a later genuine learn still toasts.
+    void OnForgotSpell(Player *player, std::uint32_t spellId);
+
+    /// Clears per-character SpellCustomAttr session tracking on logout.
+    void OnLogout(Player *player);
+
+    /// Sends one spell's row with the client's quiet-learn bit (and no-placement bit up to level 10) set
+    /// and the notable bit cleared, so the next SMSG_LEARNED_SPELL prints no chat line, shows no toast and
+    /// places no button. A spell with no row in the book data or the client's table borrows one spare row id.
     void Quiet(Player *player, std::uint32_t spellId);
 
     /// Reads Spellbook.Notify.Enable; called once at startup and on every config reload.

@@ -39,7 +39,9 @@ belongs to one checkout: a separate worktree needs its own build and a `--settin
 
 - Adding a module `.cpp` can require reconfiguring the existing CMake build to refresh source discovery.
   A successful incremental build does not prove the new file was compiled. Reconfigure when discovery is needed;
-  `verify_all.py` does not reconfigure an existing build for this.
+  `verify_all.py` does not reconfigure an existing build for this. A merge of `main` that added source files needs
+  the same reconfigure and stale precompiled headers removed
+  ([separate worktrees](../../docs/coa/verification.md#separate-worktrees)).
 - CoA client DBCs belong in `env/dist/data/dbc`; point the worldserver `DataDir` at `env/dist/data` (Docker does).
   CoA tests in `apps/coa-tests/` read the same directory, or `COA_DBC_DIR` when set. The harness stage sets
   `COA_DBC_DIR` to the `dbc_directory` setting, otherwise to the first of an inherited `COA_DBC_DIR`, the

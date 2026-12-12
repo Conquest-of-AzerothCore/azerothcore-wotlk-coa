@@ -17,6 +17,7 @@
 
 #include "AllBattlegroundScript.h"
 #include "AllSpellScript.h"
+#include "AscensionAsyncCharacterSave.h"
 #include "AscensionFreepick.h"
 #include "AscensionHighRiskPolicy.h"
 #include "AscensionMysticEnchant.h"
@@ -42,6 +43,7 @@
 #include "Log.h"
 #include "Mail.h"
 #include "Map.h"
+#include "MapMgr.h"
 #include "ObjectAccessor.h"
 #include "ObjectMgr.h"
 #include "Pet.h"
@@ -61,6 +63,8 @@
 #include "WorldSession.h"
 
 #include <atomic>
+#include <cmath>
+#include <memory>
 #include <mutex>
 #include <unordered_map>
 #include <unordered_set>
@@ -86,6 +90,43 @@ namespace
 
     std::mutex g_rewardsLock;
     std::vector<RewardItem> g_rewards;
+
+    std::mutex g_deferredPrestigeSavedLock;
+    std::unordered_set<ObjectGuid::LowType> g_deferredPrestigeSaved;
+    std::atomic<bool> g_hasDeferredPrestigeSaved{ false };
+
+    void QueueDeferredPrestigeSaved(ObjectGuid::LowType guid)
+    {
+        std::lock_guard<std::mutex> guard(g_deferredPrestigeSavedLock);
+        g_deferredPrestigeSaved.insert(guid);
+        g_hasDeferredPrestigeSaved.store(true, std::memory_order_release);
+    }
+
+    void ClearDeferredPrestigeSaved(ObjectGuid::LowType guid)
+    {
+        std::lock_guard<std::mutex> guard(g_deferredPrestigeSavedLock);
+        g_deferredPrestigeSaved.erase(guid);
+        g_hasDeferredPrestigeSaved.store(!g_deferredPrestigeSaved.empty(), std::memory_order_release);
+    }
+
+    void FlushDeferredPrestigeSaved(Player* player)
+    {
+        if (!player || !player->GetSession() || !player->IsInWorld() || player->IsBeingTeleportedFar())
+            return;
+
+        ObjectGuid::LowType const lowGuid = player->GetGUID().GetCounter();
+        bool shouldRun = false;
+        {
+            std::lock_guard<std::mutex> guard(g_deferredPrestigeSavedLock);
+            if (g_deferredPrestigeSaved.erase(lowGuid) > 0)
+            {
+                shouldRun = true;
+                g_hasDeferredPrestigeSaved.store(!g_deferredPrestigeSaved.empty(), std::memory_order_release);
+            }
+        }
+        if (shouldRun)
+            sScriptMgr->OnPlayerCoAPrestigeSaved(player);
+    }
 
     std::mutex g_accountLock;
     std::unordered_map<ObjectGuid::LowType, uint32> g_otherCharactersPrestige;
@@ -506,20 +547,80 @@ namespace
         }
     }
 
-    void MailItems(Player* player, std::vector<Item*> const& items, CharacterDatabaseTransaction trans)
+    struct StagedPrestigeMail
     {
+        std::unique_ptr<MailDraft> draft;
+        StagedMail staged;
+        bool finalized = false;
+
+        StagedPrestigeMail(std::unique_ptr<MailDraft> mailDraft, StagedMail stagedMail)
+            : draft(std::move(mailDraft)), staged(std::move(stagedMail)) { }
+
+        StagedPrestigeMail(StagedPrestigeMail&& other) noexcept
+            : draft(std::move(other.draft)), staged(std::move(other.staged)), finalized(other.finalized)
+        {
+            other.finalized = true;
+        }
+
+        StagedPrestigeMail& operator=(StagedPrestigeMail&& other) noexcept
+        {
+            if (this != &other)
+            {
+                if (!finalized && draft)
+                    draft->DiscardItems();
+                draft = std::move(other.draft);
+                staged = std::move(other.staged);
+                finalized = other.finalized;
+                other.finalized = true;
+            }
+            return *this;
+        }
+
+        StagedPrestigeMail(StagedPrestigeMail const&) = delete;
+        StagedPrestigeMail& operator=(StagedPrestigeMail const&) = delete;
+
+        ~StagedPrestigeMail()
+        {
+            if (!finalized && draft)
+                draft->DiscardItems();
+        }
+    };
+
+    std::vector<StagedPrestigeMail> StagePrestigeMail(Player* player, std::vector<Item*> const& items,
+                                                      CharacterDatabaseTransaction trans)
+    {
+        std::vector<StagedPrestigeMail> stagedMails;
         for (std::size_t first = 0; first < items.size(); first += MAX_MAIL_ITEMS)
         {
-            MailDraft draft("Prestige Mode", "Chromie has returned your equipped gear and any overflow Prestige rewards.");
+            auto draft = std::make_unique<MailDraft>("Prestige Mode",
+                "Chromie has returned your equipped gear and any overflow Prestige rewards.");
             for (std::size_t index = first; index < std::min(items.size(), first + MAX_MAIL_ITEMS); ++index)
-                draft.AddItem(items[index]);
-            draft.SendMailTo(trans, MailReceiver(player), MailSender(MAIL_CREATURE, ChromieEntry),
-                MAIL_CHECK_MASK_COPIED);
+                draft->AddItem(items[index]);
+            Optional<StagedMail> staged = draft->StageMailTo(trans, player->GetGUID().GetCounter(),
+                MailSender(MAIL_CREATURE, ChromieEntry), MAIL_CHECK_MASK_COPIED);
+            if (!staged)
+            {
+                draft->DiscardItems();
+                continue;
+            }
+            stagedMails.emplace_back(std::move(draft), std::move(*staged));
         }
+        return stagedMails;
     }
 
     bool Activate(Player* player)
     {
+        if (!player || !player->GetSession() || !player->IsInWorld() || player->IsBeingTeleported())
+            return false;
+
+        CoAAsyncSave::Reservation reservation = CoAAsyncSave::TryReserve(player->GetGUID(),
+            CoAAsyncSave::Tag::Prestige);
+        if (!reservation)
+        {
+            ChatHandler(player->GetSession()).SendSysMessage("Your Prestige save is already in progress.");
+            return false;
+        }
+
         State state = LoadState(player);
         uint32 const requiredLevel = g_requiredLevel;
         bool const wildcard = AscensionWildcard::IsWildcardHero(player);
@@ -573,6 +674,9 @@ namespace
             return false;
         }
 
+        if (player->GetTradeData())
+            player->TradeCancel(true);
+
         RememberActionBar(player);
         DismissPets(player);
         sLFGMgr->LeaveLfg(player->GetGUID());
@@ -624,31 +728,85 @@ namespace
         player->SetHomebind(WorldLocation(start->mapId, start->positionX, start->positionY, start->positionZ,
             start->orientation), start->areaId);
 
-        MailItems(player, mailed, trans);
+        WorldLocation const startLocation(start->mapId, start->positionX, start->positionY, start->positionZ,
+            start->orientation);
+        uint32 startZone = start->areaId;
+        if (Map const* startMap = sMapMgr->FindBaseMap(startLocation.GetMapId()))
+            if (uint32 const zone = startMap->GetZoneId(PHASEMASK_NORMAL, startLocation.GetPositionX(),
+                    startLocation.GetPositionY(), startLocation.GetPositionZ()))
+                startZone = zone;
+
+        auto stagedMails = std::make_shared<std::vector<StagedPrestigeMail>>(
+            StagePrestigeMail(player, mailed, trans));
         player->SaveToDB(trans, false, false);
+        trans->Append("UPDATE characters SET map = {}, instance_id = 0, position_x = {}, position_y = {}, "
+            "position_z = {}, orientation = {}, zone = {} WHERE guid = {}",
+            startLocation.GetMapId(),
+            std::isfinite(startLocation.GetPositionX()) ? startLocation.GetPositionX() : 0.0f,
+            std::isfinite(startLocation.GetPositionY()) ? startLocation.GetPositionY() : 0.0f,
+            std::isfinite(startLocation.GetPositionZ()) ? startLocation.GetPositionZ() : 0.0f,
+            std::isfinite(startLocation.GetOrientation()) ? startLocation.GetOrientation() : 0.0f,
+            startZone, player->GetGUID().GetCounter());
         sScriptMgr->OnPlayerCoAPrestige(player, trans);
-        if (!CharacterDatabase.AsyncCommitTransaction(trans).m_future.get())
+
+        ObjectGuid const guid = player->GetGUID();
+        std::string playerName = player->GetName();
+        uint32 const prestigeLevel = state.level;
+        std::size_t const chainCount = chains.size();
+        bool const hasMailed = !mailed.empty();
+
+        reservation.Commit(trans, [guid, stagedMails = std::move(stagedMails), playerName = std::move(playerName),
+            prestigeLevel, requiredLevel, specialization, talents, chainCount, enchants, hasMailed](bool saved)
         {
-            LOG_ERROR("module.coa_prestige", "The prestige save of {} ({}) was rolled back by the character database.",
-                player->GetName(), player->GetGUID().ToString());
-            chat.SendSysMessage("Chromie's magic faltered and your prestige could not be saved. "
-                "Contact a game master.");
-            return false;
-        }
-        sScriptMgr->OnPlayerCoAPrestigeSaved(player);
+            Player* online = ObjectAccessor::FindConnectedPlayer(guid);
+            if (!saved)
+            {
+                for (StagedPrestigeMail& entry : *stagedMails)
+                {
+                    entry.finalized = true;
+                    if (entry.draft)
+                        entry.draft->DiscardItems();
+                }
+                LOG_ERROR("module.coa_prestige", "The prestige save of {} ({}) was rolled back by the "
+                    "character database.", online ? online->GetName() : playerName, guid.ToString());
+                if (online && online->GetSession())
+                    ChatHandler(online->GetSession()).SendSysMessage("Chromie's magic faltered and your prestige "
+                        "could not be saved. Contact a game master.");
+                return;
+            }
 
-        SendPrestigeLevels(player);
-        chat.PSendSysMessage("Chromie winds back time. Prestige {}: reach level {} again to unlock your "
-            "specialization.", state.level, requiredLevel);
-        if (!mailed.empty())
-            chat.SendSysMessage("Your equipped gear and any overflow Prestige rewards were sent to your mailbox.");
+            for (StagedPrestigeMail& entry : *stagedMails)
+            {
+                entry.finalized = true;
+                if (entry.draft)
+                    entry.draft->PublishStagedMail(entry.staged, online);
+            }
 
-        LOG_INFO("module.coa_prestige", "{} ({}) activated Prestige {} in specialization {}: {} talent spell(s), "
-            "{} ability chain(s) and {} mystic enchant(s) removed.", player->GetName(), player->GetGUID().ToString(),
-            state.level, specialization, talents, chains.size(), enchants);
+            LOG_INFO("module.coa_prestige", "{} ({}) activated Prestige {} in specialization {}: {} talent "
+                "spell(s), {} ability chain(s) and {} mystic enchant(s) removed.",
+                online ? online->GetName() : playerName, guid.ToString(), prestigeLevel, specialization, talents,
+                chainCount, enchants);
 
-        if (!player->TeleportTo(start->mapId, start->positionX, start->positionY, start->positionZ,
-                start->orientation))
+            if (!online || !online->GetSession())
+                return;
+
+            WorldSession* session = online->GetSession();
+            SendPrestigeLevels(online);
+            ChatHandler onlineChat(session);
+            onlineChat.PSendSysMessage("Chromie winds back time. Prestige {}: reach level {} again to "
+                "unlock your specialization.", prestigeLevel, requiredLevel);
+            if (hasMailed)
+                onlineChat.SendSysMessage("Your equipped gear and any overflow Prestige rewards were sent "
+                    "to your mailbox.");
+
+            if (online->IsInWorld() && !online->IsBeingTeleportedFar())
+                sScriptMgr->OnPlayerCoAPrestigeSaved(online);
+            else
+                QueueDeferredPrestigeSaved(guid.GetCounter());
+        });
+
+        if (!player->TeleportTo(startLocation.GetMapId(), startLocation.GetPositionX(),
+                startLocation.GetPositionY(), startLocation.GetPositionZ(), startLocation.GetOrientation()))
             LOG_ERROR("module.coa_prestige", "{} prestiged but could not be sent to the starting zone.",
                 player->GetName());
         return true;
@@ -796,10 +954,10 @@ public:
 class coa_prestige_player : public PlayerScript
 {
 public:
-    coa_prestige_player() : PlayerScript("coa_prestige_player", { PLAYERHOOK_ON_LOGIN, PLAYERHOOK_ON_LOGOUT,
-        PLAYERHOOK_ON_LEVEL_CHANGED, PLAYERHOOK_ON_PLAYER_COMPLETE_QUEST, PLAYERHOOK_ON_QUEST_ABANDON,
-        PLAYERHOOK_ON_LEARN_SPELL, PLAYERHOOK_ON_MAP_CHANGED,
-        PLAYERHOOK_ON_SEND_INITIAL_PACKETS_BEFORE_ADD_TO_MAP,
+    coa_prestige_player() : PlayerScript("coa_prestige_player", { PLAYERHOOK_ON_LOGIN,
+        PLAYERHOOK_ON_BEFORE_LOGOUT, PLAYERHOOK_ON_LOGOUT, PLAYERHOOK_ON_UPDATE, PLAYERHOOK_ON_LEVEL_CHANGED,
+        PLAYERHOOK_ON_PLAYER_COMPLETE_QUEST, PLAYERHOOK_ON_QUEST_ABANDON, PLAYERHOOK_ON_LEARN_SPELL,
+        PLAYERHOOK_ON_MAP_CHANGED, PLAYERHOOK_ON_SEND_INITIAL_PACKETS_BEFORE_ADD_TO_MAP,
         PLAYERHOOK_CAN_GIVE_MAIL_REWARD_AT_GIVE_LEVEL }) { }
 
     // A prestige cycle relevels the character through thresholds it already passed in a
@@ -842,8 +1000,27 @@ public:
         SendPrestigeLevels(player);
     }
 
+    void OnPlayerBeforeLogout(Player* player) override
+    {
+        if (player)
+        {
+            CoAAsyncSave::Drain(player->GetGUID());
+            FlushDeferredPrestigeSaved(player);
+        }
+    }
+
+    void OnPlayerUpdate(Player* player, uint32 /*diff*/) override
+    {
+        if (g_hasDeferredPrestigeSaved.load(std::memory_order_acquire))
+            FlushDeferredPrestigeSaved(player);
+    }
+
     void OnPlayerLogout(Player* player) override
     {
+        if (!player)
+            return;
+
+        ClearDeferredPrestigeSaved(player->GetGUID().GetCounter());
         std::lock_guard<std::mutex> guard(g_accountLock);
         g_otherCharactersPrestige.erase(player->GetGUID().GetCounter());
     }
@@ -916,6 +1093,7 @@ public:
 
     void OnPlayerMapChanged(Player* player) override
     {
+        FlushDeferredPrestigeSaved(player);
         if (!g_enabled)
             return;
 

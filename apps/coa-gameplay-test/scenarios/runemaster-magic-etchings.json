@@ -10,7 +10,8 @@
     "Primordial Blast 800732 is a magic-class family 38 spell whose mask1 0x100000 it shares only with its ranks,",
     "its elemental versions and two non-damaging helpers. Expected: without the talent a Primordial Blast hit",
     "applies nothing; with it each hit adds one Leybreaker stack owned by the Runemaster, armor falls to 96% after",
-    "one hit and to 80% after five, a sixth hit keeps 5 stacks, and each application lasts 12 sec."
+    "one hit and to 80% after five, a sixth hit keeps 5 stacks, and each application lasts 12 sec.",
+    "Spell penetration 823764 removes the monster resistance roll."
   ],
   "timeout_ms": 120000,
   "location": {"map": 0, "x": -8949.95, "y": -132.493, "z": 83.5312, "o": 0},
@@ -22,6 +23,8 @@
   ],
   "steps": [
     {"action": "wait", "label": "Let spawn AI settle", "ms": 3000},
+    {"action": "set_aura", "label": "SETUP: spell penetration 823764 removes the monster resistance roll",
+      "actor": "rm", "spell": 823764, "stacks": 1},
     {"action": "learn", "actor": "rm", "spell": 800732},
     {"action": "assert", "label": "SETUP: the target has armor to reduce", "actor": "golem", "metric": "armor",
       "min": 100},

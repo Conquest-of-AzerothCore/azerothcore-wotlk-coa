@@ -25,3 +25,17 @@ pushback suffered from taking damage") is promised the casting state the kind re
 `caster_auras` (`[[spell, stacks]]`, ADR 1278) hold a condition on the caster in every phase: right before each cast
 every aura is removed and set again (harness `set_aura`), so the cast starts under a fresh application and the contrast
 stays the reducer. Unphased 803645 ("while Inner Demon is active"): Inner Demon 804216 held, the talent learned.
+`co_learn` (`[spell, ...]`, ADR 1479) learns more spells with `cast_spell` before the first cast, so every phase holds
+them; without it the scenario is unchanged. For a reducer that only stays known while its talent is known: Weaver Form
+804980 is unlearned by the Venomancer refresh unless the talent 706940 is known, so its entry co-learns 706940.
+`reducer_each: true` (ADR 1495, provisional) casts the reducer for real, and waits `reducer_wait_ms`, before every
+reduced repeat instead of once before them, for a reducer aura shorter than the repeats; it needs a cast reducer (no
+`reducer_learn`) and at least two repeats. Absent, the scenario is unchanged. Lifeblood 804963 (10 s aura, 10 repeats
+of a Mycosis cast) `pushback_game_time`.
+`dummy_distance` (yards, (0, 100], ADR 1444, provisional) places the dummy that far from the caster instead of the
+default 3 yd, for a ranged cast refused at melee range (`SPELL_FAILED_TOO_CLOSE`, 128). `target_auras`
+(`[[spell, stacks]]`, stacks 1 or more) are set on the dummy (harness `set_aura` with the dummy as target and no
+`caster`, so the dummy holds them as its own, as `cost_gate`'s `target_auras`) right before each cast, after the
+`caster_auras`, so a cast that needs an aura or aura state on its target is not
+refused for its absence. Without either field the scenario is unchanged. Tyrande's Vigilance 680801 (Moon Arrow 803925
+refused 128 at 3 yd; Starfire Shot 804469 refused 111 without a Scattered Star on the target) is the first user.

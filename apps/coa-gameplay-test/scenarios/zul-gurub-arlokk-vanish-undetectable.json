@@ -1,0 +1,380 @@
+{
+  "schema": 1,
+  "name": "Zul'Gurub: a vanished High Priestess Arlokk cannot be seen, targeted or hit",
+  "contract": [
+    "Round 14 (tester, 2026-12-04): players can still see, target and hit Arlokk while she is vanished. Stealth",
+    "detection let a player close to her, or one with detection auras, find her, and area spells ignore stealth.",
+    "The user decided (2026-12-04) that while her Vanish (2118312) lasts no player, pet, guardian or area spell",
+    "may reach her. A Warlock with Invisibility and Stealth Detection (18950), its Imp (416) and a Mage's Mirror",
+    "Images (31216) stand beside her on Mythic: none may detect or attack her, and Arcane Explosion (1449) does",
+    "no damage to her. When she steps out and Ravages, all of them can reach her again."
+  ],
+  "timeout_ms": 150000,
+  "location": {
+    "map": 0,
+    "x": -8914.0,
+    "y": -133.0,
+    "z": 80.6
+  },
+  "players": [
+    {
+      "id": "warlock",
+      "race": 1,
+      "class": 9,
+      "level": 60
+    },
+    {
+      "id": "mage",
+      "race": 1,
+      "class": 8,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "group",
+      "label": "The Warlock and the Mage share one Zul'Gurub instance",
+      "actor": "warlock",
+      "target": "mage"
+    },
+    {
+      "action": "raid_difficulty_packet",
+      "actor": "warlock",
+      "value": 2
+    },
+    {
+      "action": "wait",
+      "ms": 250
+    },
+    {
+      "action": "teleport",
+      "actor": "warlock",
+      "map": 309,
+      "x": -12326.5,
+      "y": -1577.11,
+      "z": 133.588,
+      "o": 4.817,
+      "ignore_access": true
+    },
+    {
+      "action": "assert",
+      "actor": "warlock",
+      "metric": "map_id",
+      "equals": 309,
+      "within_ms": 15000
+    },
+    {
+      "action": "teleport",
+      "actor": "mage",
+      "map": 309,
+      "x": -12326.5,
+      "y": -1577.11,
+      "z": 133.588,
+      "o": 4.817,
+      "ignore_access": true
+    },
+    {
+      "action": "assert",
+      "actor": "mage",
+      "metric": "map_id",
+      "equals": 309,
+      "within_ms": 15000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the instance is Mythic",
+      "actor": "warlock",
+      "metric": "map_difficulty",
+      "equals": 2
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "set_health",
+      "actor": "warlock",
+      "value": 10000000,
+      "maximum": 10000000
+    },
+    {
+      "action": "set_health",
+      "actor": "mage",
+      "value": 10000000,
+      "maximum": 10000000
+    },
+    {
+      "action": "learn",
+      "label": "Summon Imp",
+      "actor": "warlock",
+      "spell": 688
+    },
+    {
+      "action": "cast",
+      "label": "The Warlock summons the Imp",
+      "actor": "warlock",
+      "spell": 688
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Imp is summoned",
+      "actor": "warlock",
+      "metric": "pet_entry",
+      "equals": 416,
+      "within_ms": 15000
+    },
+    {
+      "action": "set_health",
+      "actor": "warlock",
+      "pet": true,
+      "value": 10000000,
+      "maximum": 10000000
+    },
+    {
+      "action": "set_aura",
+      "label": "Invisibility and Stealth Detection on the Warlock",
+      "actor": "warlock",
+      "spell": 18950,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Warlock carries the detection",
+      "actor": "warlock",
+      "metric": "aura",
+      "spell": 18950,
+      "equals": 1
+    },
+    {
+      "action": "learn",
+      "label": "Mirror Image",
+      "actor": "mage",
+      "spell": 55342
+    },
+    {
+      "action": "learn",
+      "label": "Arcane Explosion",
+      "actor": "mage",
+      "spell": 1449
+    },
+    {
+      "action": "summon",
+      "actor": "warlock",
+      "entry": 14515,
+      "as": "arlokk",
+      "distance": 4
+    },
+    {
+      "action": "attack",
+      "label": "Pull Arlokk before she walks back to her temple",
+      "actor": "warlock",
+      "target": "arlokk"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Arlokk fights",
+      "actor": "arlokk",
+      "metric": "combat",
+      "equals": 1,
+      "within_ms": 10000
+    },
+    {
+      "action": "stop_attack",
+      "actor": "warlock"
+    },
+    {
+      "action": "set_health_pct",
+      "label": "Wound Arlokk below half health",
+      "actor": "warlock",
+      "entry": 14515,
+      "pct": 45
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: she takes panther form",
+      "actor": "arlokk",
+      "metric": "aura",
+      "spell": 2118323,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: she vanishes with the change",
+      "actor": "arlokk",
+      "metric": "aura",
+      "spell": 2118312,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "cast",
+      "label": "The Mage casts Mirror Image",
+      "actor": "mage",
+      "spell": 55342
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Mirror Images are summoned",
+      "actor": "mage",
+      "metric": "owned_creature_count",
+      "entry": 31216,
+      "min": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the Warlock's detection does not find her",
+      "actor": "warlock",
+      "metric": "can_detect",
+      "target": "arlokk",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the Warlock's client does not show her",
+      "actor": "warlock",
+      "metric": "nearby_creature_at_client",
+      "entry": 14515,
+      "equals": 0,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: no reach while vanished: the Warlock",
+      "actor": "warlock",
+      "metric": "can_attack",
+      "target": "arlokk",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: no reach while vanished: the Warlock's Imp",
+      "actor": "warlock",
+      "metric": "can_attack",
+      "target": "arlokk",
+      "pet": true,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: no reach while vanished: the Mage's Mirror Image",
+      "actor": "mage",
+      "metric": "can_attack",
+      "target": "arlokk",
+      "owned_entry": 31216,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: no reach while vanished: the Mage's Arcane Explosion",
+      "actor": "mage",
+      "metric": "can_attack",
+      "target": "arlokk",
+      "spell": 1449,
+      "equals": 0
+    },
+    {
+      "action": "cast",
+      "label": "Arcane Explosion around the Mage, where Arlokk stands vanished",
+      "actor": "mage",
+      "spell": 1449,
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Arcane Explosion is cast",
+      "actor": "mage",
+      "metric": "cast_failure",
+      "spell": 1449,
+      "equals": 0
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Arcane Explosion does not hit her",
+      "actor": "mage",
+      "metric": "spell_damage_count",
+      "spell": 1449,
+      "target": "arlokk",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: she is still vanished",
+      "actor": "arlokk",
+      "metric": "aura",
+      "spell": 2118312,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: she steps out and Ravages",
+      "actor": "arlokk",
+      "metric": "spell_cast_count",
+      "spell": 2118331,
+      "min": 1,
+      "within_ms": 12000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Vanish is gone",
+      "actor": "arlokk",
+      "metric": "aura",
+      "spell": 2118312,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the Warlock finds her again",
+      "actor": "warlock",
+      "metric": "can_detect",
+      "target": "arlokk",
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: reach returns after Vanish: the Warlock",
+      "actor": "warlock",
+      "metric": "can_attack",
+      "target": "arlokk",
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: reach returns after Vanish: the Warlock's Imp",
+      "actor": "warlock",
+      "metric": "can_attack",
+      "target": "arlokk",
+      "pet": true,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: reach returns after Vanish: the Mage's Mirror Image",
+      "actor": "mage",
+      "metric": "can_attack",
+      "target": "arlokk",
+      "owned_entry": 31216,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: reach returns after Vanish: the Mage's Arcane Explosion",
+      "actor": "mage",
+      "metric": "can_attack",
+      "target": "arlokk",
+      "spell": 1449,
+      "equals": 1
+    }
+  ]
+}

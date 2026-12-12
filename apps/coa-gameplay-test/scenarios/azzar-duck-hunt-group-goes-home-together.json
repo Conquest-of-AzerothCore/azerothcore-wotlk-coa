@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "name": "Azzar Duck Hunt sends every player of a three-player group home when the session ends",
+  "contract": "A group of three within 60 yards starts Duck Hunt together (.azzar duckhunt session start by the administrator leader, security 3): all three enter the same map 960 instance and get one cannon each. When the session is stopped, every member is taken back to the Faire (map 909); sending one member home must not skip the next.",
+  "timeout_ms": 90000,
+  "location": {
+    "map": 909,
+    "x": -1795.91,
+    "y": -11999.08,
+    "z": 61.68,
+    "o": 2.90
+  },
+  "players": [
+    { "id": "lead", "race": 1, "class": 1, "level": 80, "security": 3 },
+    { "id": "second", "race": 1, "class": 1, "level": 80 },
+    { "id": "third", "race": 1, "class": 1, "level": 80 }
+  ],
+  "steps": [
+    { "action": "group", "label": "Second joins the party", "actor": "lead", "target": "second" },
+    { "action": "group", "label": "Third joins the party", "actor": "lead", "target": "third" },
+    { "action": "command", "label": "Start Duck Hunt for the group", "actor": "lead", "command": ".azzar duckhunt session start" },
+    { "action": "assert", "label": "Lead arrived", "actor": "lead", "metric": "map_id", "equals": 960, "within_ms": 15000 },
+    { "action": "assert", "label": "Second arrived", "actor": "second", "metric": "map_id", "equals": 960, "within_ms": 15000 },
+    { "action": "assert", "label": "Third arrived", "actor": "third", "metric": "map_id", "equals": 960, "within_ms": 15000 },
+    { "action": "assert", "label": "One cannon per player", "actor": "lead", "metric": "nearby_creature_count", "entry": 99530, "equals": 3, "within_ms": 5000 },
+    { "action": "command", "label": "Stop the session", "actor": "lead", "command": ".azzar duckhunt session stop" },
+    { "action": "assert", "label": "Lead is back at the Faire", "actor": "lead", "metric": "map_id", "equals": 909, "within_ms": 15000 },
+    { "action": "assert", "label": "Second is back at the Faire", "actor": "second", "metric": "map_id", "equals": 909, "within_ms": 15000 },
+    { "action": "assert", "label": "Third is back at the Faire", "actor": "third", "metric": "map_id", "equals": 909, "within_ms": 15000 }
+  ]
+}

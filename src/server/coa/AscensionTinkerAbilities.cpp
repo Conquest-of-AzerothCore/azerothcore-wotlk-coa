@@ -114,7 +114,7 @@ public:
             if (!spell->IsTriggered())
                 for (uint32 module : TinkerModules)
                     if (info->Id == module)
-                        ActivateModule(player,info->Id);
+                        ActivateModule(player);
         }
     }
     void OnSpellCritChance(Spell* spell, Unit* target, float& chance) override
@@ -286,7 +286,7 @@ public:
             }
         if (damage && brilliance)
             player->CastCustomSpell(653244,SPELLVALUE_BASE_POINT0,
-                Amount(653244,0,player) + int32(player->GetTotalAttackPowerValue(RANGED_ATTACK) * .1f),target,true);
+                Amount(653244) + int32(player->GetTotalAttackPowerValue(RANGED_ATTACK) * .1f),target,true);
     }
 };
 class spell_ascension_tinker_ability : public SpellScript
@@ -426,9 +426,27 @@ class spell_ascension_tinker_ability : public SpellScript
         OnHit += SpellHitFn(spell_ascension_tinker_ability::Hit);
     }
 };
+class spell_ascension_tinker_defibrillate : public SpellScript
+{
+    PrepareSpellScript(spell_ascension_tinker_defibrillate);
+    void Select(std::list<WorldObject*>& targets)
+    {
+        targets.remove_if([](WorldObject* object)
+        {
+            Unit* unit = object ? object->ToUnit() : nullptr;
+            return !unit || unit->IsAlive();
+        });
+    }
+    void Register() override
+    {
+        OnObjectAreaTargetSelect += SpellObjectAreaTargetSelectFn(spell_ascension_tinker_defibrillate::Select,
+            EFFECT_0,TARGET_UNIT_SRC_AREA_ALLY);
+    }
+};
 }
 void AddSC_AscensionTinkerAbilities()
 {
     new tinker_spells();
     RegisterSpellScript(spell_ascension_tinker_ability);
+    RegisterSpellScript(spell_ascension_tinker_defibrillate);
 }

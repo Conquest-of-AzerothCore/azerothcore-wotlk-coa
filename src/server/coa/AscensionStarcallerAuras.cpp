@@ -49,20 +49,21 @@ class aura_ascension_starcaller_lifecycle : public AuraScript
             Cast(player, player, 800393);
         if (id == 800393)
             Cast(player, player, 800391);
-        if (id == 704772)
+        if (id == 800394)
+            Cast(player, player, 800385);
+        if (uint32 display = MountDisplay(id))
         {
             player->RemoveAurasByType(SPELL_AURA_MOD_DECREASE_SPEED);
-            player->Mount(9991);
+            player->Mount(display);
+            if (id == 704772)
+                Cast(player, player, 525016);
         }
         if (Named(GetSpellInfo(), 800505))
         {
             player->RemoveAurasByType(SPELL_AURA_MOD_DECREASE_SPEED);
             player->ApplySpellImmune(id, IMMUNITY_MECHANIC, MECHANIC_SNARE, true);
-            State(player).chargeX = player->GetPositionX();
-            State(player).chargeY = player->GetPositionY();
             State(player).chargeAura = id;
             State(player).chargeReady = false;
-            State(player).chargeDistance = 0;
         }
         if (id == 802681)
         {
@@ -99,6 +100,8 @@ class aura_ascension_starcaller_lifecycle : public AuraScript
     {
         if (!First(effect))
             return;
+        if (GetId() == 704772)
+            GetTarget()->RemoveAurasDueToSpell(525016);
         Player* player = Owner(GetCaster());
         if (!player)
             return;
@@ -117,9 +120,11 @@ class aura_ascension_starcaller_lifecycle : public AuraScript
             player->RemoveAurasDueToSpell(800393), player->RemoveAurasDueToSpell(800394);
         if (id == 800393)
             player->RemoveAurasDueToSpell(800391);
+        if (id == 800394)
+            player->RemoveAurasDueToSpell(800385);
         if (id == 680822)
             player->RemoveAurasDueToSpell(680847);
-        if (id == 704772 && player->GetMountID() == 9991)
+        if (MountDisplay(id) && player->GetMountID() == MountDisplay(id))
             player->Dismount();
         if (Named(GetSpellInfo(), 800505))
         {

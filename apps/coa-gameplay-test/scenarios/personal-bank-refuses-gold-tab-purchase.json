@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "name": "Personal and Realm Bank: buying a tab with gold is refused, the gold stays in the bags and no tab is added",
+  "contract": "Only the guild bank uses gold. Personal and Realm Bank tabs are unlocked with the Personal Bank Tab Voucher (110002, 134986) and the Realm Bank Tab Voucher (1180485); the patch-B GuildBankFrame already hides the purchase button for those banks. The banks reuse the guild bank packets, so a client can still send CMSG_GUILD_BANK_BUY_TAB (Banker guid, u8 BankTab) to a summoned vault. The server must refuse it and name the voucher instead of charging Guild.BankTabCost (tab 1 costs 2,500,000 copper with the shipped config). The expected result follows from the request, not from the current code: the player carries 10,000,000 copper, asks for tab 1 (the next tab of a new bank, which starts with one tab), and afterwards still carries every copper while mod_ascension_bank_tab has no row for the bank. The Personal and the Realm Bank are checked the same way.",
+  "timeout_ms": 120000,
+  "location": { "map": 0, "x": -8949.95, "y": -132.49, "z": 83.53, "o": 0 },
+  "players": [
+    { "id": "banker", "race": 1, "class": 1, "level": 60 }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let the fixture settle", "ms": 3000 },
+    { "action": "money", "label": "Carry 1,000 gold, more than the tab price", "actor": "banker", "copper": 10000000 },
+    { "action": "add_item", "label": "Acquire the Personal Bank", "actor": "banker", "item": 134985, "count": 1 },
+    { "action": "use_item", "label": "Summon the Personal Bank vault", "actor": "banker", "item": 134985, "spell": 100702 },
+    { "action": "wait", "label": "Let the vault summon land in the world", "ms": 3000 },
+    { "action": "personal_bank_open", "label": "Open the Personal Bank vault", "actor": "banker", "entry": 475001 },
+    { "action": "assert", "label": "SETUP: the new Personal Bank has no stored tab row", "actor": "banker", "metric": "personal_bank_tab_rows", "bank_kind": "personal", "equals": 0 },
+    { "action": "personal_bank_buy_tab", "label": "Try to buy the second Personal Bank tab with gold", "actor": "banker", "entry": 475001, "tab": 1 },
+    { "action": "assert", "label": "DISCRIMINATING: the refused purchase leaves every copper in the bags", "actor": "banker", "metric": "carried_money", "equals": 10000000, "within_ms": 2000 },
+    { "action": "assert", "label": "DISCRIMINATING: no Personal Bank tab was added", "actor": "banker", "metric": "personal_bank_tab_rows", "bank_kind": "personal", "equals": 0 },
+    { "action": "assert", "label": "The player is pointed to the Personal Bank Tab Voucher", "actor": "banker", "metric": "system_message_contains", "text": "Personal Bank tabs are unlocked with a Personal Bank Tab Voucher.", "equals": 1, "within_ms": 2000 },
+    { "action": "add_item", "label": "Acquire the Realm Bank", "actor": "banker", "item": 1180097, "count": 1 },
+    { "action": "cast", "label": "Summon the Realm Bank vault", "actor": "banker", "spell": 92078 },
+    { "action": "wait", "label": "Let the vault summon land in the world", "ms": 3000 },
+    { "action": "personal_bank_open", "label": "Open the Realm Bank vault", "actor": "banker", "entry": 80159 },
+    { "action": "assert", "label": "SETUP: the new Realm Bank has no stored tab row", "actor": "banker", "metric": "personal_bank_tab_rows", "bank_kind": "realm", "equals": 0 },
+    { "action": "personal_bank_buy_tab", "label": "Try to buy the second Realm Bank tab with gold", "actor": "banker", "entry": 80159, "tab": 1 },
+    { "action": "assert", "label": "DISCRIMINATING: the refused Realm Bank purchase leaves every copper in the bags", "actor": "banker", "metric": "carried_money", "equals": 10000000, "within_ms": 2000 },
+    { "action": "assert", "label": "DISCRIMINATING: no Realm Bank tab was added", "actor": "banker", "metric": "personal_bank_tab_rows", "bank_kind": "realm", "equals": 0 },
+    { "action": "assert", "label": "The player is pointed to the Realm Bank Tab Voucher", "actor": "banker", "metric": "system_message_contains", "text": "Realm Bank tabs are unlocked with a Realm Bank Tab Voucher.", "equals": 1, "within_ms": 2000 }
+  ]
+}

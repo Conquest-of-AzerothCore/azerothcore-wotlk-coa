@@ -16,7 +16,10 @@ HERE = Path(__file__).resolve().parent
 
 def main():
     method = runpy.run_path(str(HERE.parent / 'client_compat/run.py'))['method']
-    code = '#include <algorithm>\n' + (HERE.parent / 'runemaster_travel/harness.cpp').read_text().split('// ACTUAL_SOURCE')[0]
+    base = (HERE.parent / 'runemaster_travel/harness.cpp').read_text().split('// ACTUAL_SOURCE')[0]
+    code = '#include <algorithm>\n#include <bit>\n' + base
+    code = code.replace('float GetPositionZ() const { return z; }',
+                        'float GetPositionZ() const { return z; }\n    float GetOrientation() const { return o; }', 1)
     code = code.replace('using uint8 =', 'using uint64 = std::uint64_t;\nusing AuraEffectHandleModes = uint32_t;\nusing uint8 =')
     code = code.replace('uint32 value = 0;', '''uint64 value = 0;
     ObjectGuid(uint64 raw = 0) : value(raw) { }
@@ -71,6 +74,9 @@ struct Spell
     WorldLocation const* GetExplTargetDest() { return &fixtureDestination; }
     Aura* GetHitAura() { return hitAura; }
     Hook BeforeCast, AfterCast, OnHit, OnCheckCast, OnEffectHit, OnEffectHitTarget, OnEffectLaunchTarget;''')
+    code = code.replace('    void SetTemporarySpellReplacement(uint32 original, uint32 replacement);', '''
+    std::map<uint32, uint8> m_temporarySpellReplacementKeepsCast;
+    void SetTemporarySpellReplacement(uint32 original, uint32 replacement, bool redirect = true);''', 1)
     code += (HERE / 'support.cpp').read_text()
     source = (ROOT / 'src/server/coa/AscensionRangerOutmaneuver.cpp').read_text()
     source = re.sub(r'^#include.*\n', '', source, flags=re.M)

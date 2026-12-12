@@ -1,0 +1,88 @@
+{
+  "schema": 1,
+  "name": "Unequip to Bank moves an equipped item into the open character bank",
+  "contract": "#14233: the character sheet's Unequip to Bank sends the Ascension extension opcode 0x55E (CMSG_EQUIPMENTSET_ITEM_PLACE_IN_BANK, 1374) with a u32 equipment slot. Nothing claimed it, so the early hook consumed it as unknown and the item stayed equipped. Expected: with a bank open, the item in that slot leaves the equipment and lands in the character bank, under the stock auto-bank rules (CMSG_AUTOBANK_ITEM): without an open bank nothing moves, and an item the player may not unequip right now (here a weapon while disarmed by Disarm 676) stays equipped.",
+  "timeout_ms": 120000,
+  "location": {
+    "map": 0,
+    "x": -9458.0,
+    "y": 42.0,
+    "z": 55.5
+  },
+  "players": [
+    { "id": "banker", "race": 1, "class": 1, "level": 60 }
+  ],
+  "steps": [
+    { "action": "learn", "actor": "banker", "spell": 985356 },
+    { "action": "wait", "label": "Let spawn AI and level scaling settle", "ms": 2000 },
+    { "action": "add_item", "label": "Acquire a shirt", "actor": "banker", "item": 2576, "count": 1 },
+    { "action": "equip", "label": "Equip the shirt in the shirt slot", "actor": "banker", "item": 2576, "slot": 3 },
+    { "action": "add_item", "label": "Acquire a sword", "actor": "banker", "item": 25, "count": 1 },
+    { "action": "equip", "label": "Equip the sword in the main hand", "actor": "banker", "item": 25, "slot": 15 },
+    {
+      "action": "assert", "label": "SETUP: the shirt is equipped", "actor": "banker",
+      "metric": "equipped_item", "slot": 3, "equals": 2576, "within_ms": 2000
+    },
+    {
+      "action": "assert", "label": "SETUP: the sword is equipped", "actor": "banker",
+      "metric": "equipped_item", "slot": 15, "equals": 25, "within_ms": 2000
+    },
+    {
+      "action": "client_packet", "label": "CONTROL: Unequip to Bank for the shirt with no bank open", "actor": "banker",
+      "opcode": 1374, "fields": [ { "u32": 3 } ], "process_queued": true
+    },
+    { "action": "wait", "ms": 500 },
+    {
+      "action": "assert", "label": "Without an open bank the shirt stays equipped", "actor": "banker",
+      "metric": "equipped_item", "slot": 3, "equals": 2576
+    },
+    {
+      "action": "assert", "label": "and nothing reaches the bank", "actor": "banker",
+      "metric": "bank_item_count", "item": 2576, "equals": 0
+    },
+    { "action": "cast", "actor": "banker", "spell": 985356 },
+    {
+      "action": "assert", "label": "SETUP: the Treasure Keeper is out as a banker", "actor": "banker",
+      "metric": "pet_is_banker", "equals": 1, "within_ms": 4000
+    },
+    { "action": "banker_activate", "actor": "banker" },
+    {
+      "action": "assert", "label": "SETUP: the character bank is open", "actor": "banker",
+      "metric": "bank_shows", "equals": 1, "within_ms": 4000
+    },
+    {
+      "action": "client_packet", "label": "DISCRIMINATING: Unequip to Bank for the shirt", "actor": "banker",
+      "opcode": 1374, "fields": [ { "u32": 3 } ], "process_queued": true
+    },
+    {
+      "action": "assert", "label": "The shirt leaves the shirt slot", "actor": "banker",
+      "metric": "equipped_item", "slot": 3, "equals": 0, "within_ms": 2000
+    },
+    {
+      "action": "assert", "label": "and lands in the character bank", "actor": "banker",
+      "metric": "bank_item_count", "item": 2576, "equals": 1, "within_ms": 2000
+    },
+    {
+      "action": "assert", "label": "not in the bags", "actor": "banker",
+      "metric": "item_count", "item": 2576, "equals": 0
+    },
+    { "action": "set_aura", "label": "Disarm the player", "actor": "banker", "spell": 676, "stacks": 1 },
+    {
+      "action": "assert", "label": "SETUP: the player is disarmed", "actor": "banker",
+      "metric": "aura", "spell": 676, "equals": 1, "within_ms": 2000
+    },
+    {
+      "action": "client_packet", "label": "Unequip to Bank for the disarmed main hand", "actor": "banker",
+      "opcode": 1374, "fields": [ { "u32": 15 } ], "process_queued": true
+    },
+    { "action": "wait", "ms": 500 },
+    {
+      "action": "assert", "label": "A disarmed weapon cannot be unequipped, so it stays in the main hand", "actor": "banker",
+      "metric": "equipped_item", "slot": 15, "equals": 25
+    },
+    {
+      "action": "assert", "label": "and does not reach the bank", "actor": "banker",
+      "metric": "bank_item_count", "item": 25, "equals": 0
+    }
+  ]
+}

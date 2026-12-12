@@ -1,0 +1,116 @@
+{
+  "schema":  1,
+  "name":  "Hemet Nesingwary Jr. and Barnil Stonepot stand in the rebuilt Nesingwary\u0027s Camp (#14387)",
+  "contract":  [
+           "#14387: the NPCs at Nesingwary\u0027s Camp stood on the old layout. The camp is rebuilt in patch-WB1.MPQ, and the",
+           "client\u0027s QuestSuperTrack turn-in points (patch-M.MPQ) put Hemet Nesingwary Jr. (guid 532) at SuperTrack 695",
+           "(-11646.30, -44.67, 11.02) and Barnil Stonepot (guid 531) at SuperTrack 1260 (-11637.20, -67.17, 11.26), 20 and",
+           "24 yd from their old spots. Expected: both stand within 0.3 yd of those points, on the ground."
+         ],
+  "timeout_ms":  60000,
+  "location":  {
+           "map":  0,
+           "x":  -11637,
+           "y":  -55,
+           "z":  12,
+           "o":  0
+         },
+  "players":  [
+          {
+            "id":  "p",
+            "race":  1,
+            "class":  1,
+            "level":  40
+          }
+        ],
+  "steps":  [
+          {
+            "action":  "set_phase",
+            "actor":  "p",
+            "value":  1
+          },
+          {
+            "action":  "wait",
+            "ms":  2000
+          },
+          {
+            "action":  "assert",
+            "label":  "SETUP: Hemet is in the camp",
+            "actor":  "p",
+            "metric":  "nearby_creature_count",
+            "entry":  715,
+            "equals":  1,
+            "within_ms":  5000
+          },
+          {
+            "action":  "assert",
+            "label":  "SETUP: Barnil is in the camp",
+            "actor":  "p",
+            "metric":  "nearby_creature_count",
+            "entry":  716,
+            "equals":  1
+          },
+          {
+            "action":  "assert",
+            "label":  "DISCRIMINATING: Hemet stands at his SuperTrack 695 turn-in point instead of 20 yd away",
+            "actor":  "p",
+            "metric":  "spawn_distance",
+            "x":  -11646.3,
+            "y":  -44.67,
+            "z":  11.02,
+            "max":  0.3,
+            "guid":  532,
+            "spawn_type":  "creature"
+          },
+          {
+            "action":  "assert",
+            "label":  "DISCRIMINATING: Barnil stands at his SuperTrack 1260 turn-in point instead of 24 yd away",
+            "actor":  "p",
+            "metric":  "spawn_distance",
+            "x":  -11637.2,
+            "y":  -67.17,
+            "z":  11.26,
+            "max":  0.3,
+            "guid":  531,
+            "spawn_type":  "creature"
+          },
+          {
+            "action":  "assert",
+            "label":  "Hemet stands on the ground",
+            "actor":  "p",
+            "metric":  "spawn_ground_gap",
+            "min":  -0.5,
+            "max":  0.5,
+            "guid":  532,
+            "spawn_type":  "creature"
+          },
+          {
+            "action":  "assert",
+            "label":  "Barnil stands on the ground",
+            "actor":  "p",
+            "metric":  "spawn_ground_gap",
+            "min":  -0.5,
+            "max":  0.5,
+            "guid":  531,
+            "spawn_type":  "creature"
+          },
+          {
+            "action":  "assert",
+            "label":  "Hemet has no roof close above him",
+            "actor":  "p",
+            "metric":  "spawn_headroom",
+            "min":  2,
+            "guid":  532,
+            "spawn_type":  "creature"
+          },
+          {
+            "action":  "assert",
+            "label":  "Barnil has no roof close above him",
+            "actor":  "p",
+            "metric":  "spawn_headroom",
+            "min":  2,
+            "guid":  531,
+            "spawn_type":  "creature"
+          }
+        ]
+}

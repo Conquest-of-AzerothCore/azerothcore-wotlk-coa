@@ -43,8 +43,11 @@
 #include <bitset>
 #include <list>
 #include <memory>
+#include <mutex>
 #include <set>
 #include <shared_mutex>
+#include <unordered_set>
+#include <vector>
 
 class Unit;
 class WorldPacket;
@@ -270,6 +273,9 @@ public:
 
     [[nodiscard]] uint32 GetInstanceId() const { return i_InstanceId; }
 
+    [[nodiscard]] bool IsCombatLoggingEnabled() const { return m_combatLoggingEnabled.load(std::memory_order_relaxed); }
+    void SetCombatLoggingEnabled(bool enabled) { m_combatLoggingEnabled.store(enabled, std::memory_order_relaxed); }
+
     // Generic opt-in ephemeral private-map metadata.
     //
     // Native map semantics remain unchanged: ordinary world maps still use
@@ -389,6 +395,13 @@ public:
     Pet* GetPet(ObjectGuid const& guid);
 
     MapStoredObjectTypesContainer& GetObjectsStore() { return _objectsStore; }
+
+    void RegisterGameEventCreature(ObjectGuid const& guid);
+    void UnregisterGameEventCreature(ObjectGuid const& guid);
+    void RegisterGameEventGameObject(ObjectGuid const& guid);
+    void UnregisterGameEventGameObject(ObjectGuid const& guid);
+    void SnapshotGameEventSubscribers(std::vector<ObjectGuid>& creatures,
+        std::vector<ObjectGuid>& gameObjects) const;
 
     typedef std::unordered_multimap<ObjectGuid::LowType, Creature*> CreatureBySpawnIdContainer;
     CreatureBySpawnIdContainer& GetCreatureBySpawnIdStore() { return _creatureBySpawnIdStore; }
@@ -748,10 +761,15 @@ private:
     std::unordered_map<ObjectGuid, Corpse*> _corpsesByPlayer;
     std::unordered_set<Corpse*> _corpseBones;
 
+    mutable std::mutex _gameEventSubscribersMutex;
+    std::unordered_set<ObjectGuid> _gameEventCreatures;
+    std::unordered_set<ObjectGuid> _gameEventGameObjects;
+
     std::unordered_set<Object*> _updateObjects;
 
     UpdatableObjectList _updatableObjectList;
     static inline std::atomic<uint32> _simulatedUpdatePhases{0};
+    std::atomic<bool> m_combatLoggingEnabled{false};
     PendingAddUpdatableObjectList _pendingAddUpdatableObjectList;
     IntervalTimer _updatableObjectListRecheckTimer;
     ZoneWideVisibleWorldObjectsMap _zoneWideVisibleWorldObjectsMap;
@@ -811,6 +829,7 @@ public:
 
     bool AddPlayerToMap(Player*) override;
     void RemovePlayerFromMap(Player*, bool) override;
+    void AfterPlayerUnlinkFromMap() override;
     EnterState CannotEnter(Player* player, bool loginCheck = false) override;
     void SetUnload();
     //void UnloadAll(bool pForce);

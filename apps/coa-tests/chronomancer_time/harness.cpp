@@ -94,6 +94,8 @@ struct SpellInfo
     uint32 AttributesCu = 0, AttributesEx2 = 0, AttributesEx3 = 0, AttributesEx4 = 0, AttributesEx6 = 0;
     int32 duration = 0;
     uint32 SchoolMask = 0;
+    bool AscensionInheritsResolvedAmount = false;
+    bool AscensionInheritsPowerScaling = false;
     SpellRangeEntry const *RangeEntry = nullptr;
     std::array<uint32, 3> flags{}, SpellFamilyFlags{};
     std::array<SpellEffectInfo, 3> Effects;

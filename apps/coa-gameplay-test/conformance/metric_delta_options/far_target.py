@@ -7,6 +7,7 @@ FAR = 'far'
 MAX_OFFSET_YD = 100.0
 MOVE_LIMIT_YD = 20.0
 REACH_YD = 5.0
+MAX_REACH_YD = 40.0
 
 
 @dataclass(frozen=True)
@@ -14,6 +15,7 @@ class FarTarget:
     dx: float
     moves: tuple[float, ...]
     entry: int | None = None
+    reach: float | None = None
 
     @property
     def end_gap(self) -> float:
@@ -25,10 +27,10 @@ def finite_yards(value) -> bool:
 
 
 def parse(raw) -> FarTarget:
-    if not isinstance(raw, dict) or not {'dx', 'moves'} <= set(raw) <= {'dx', 'moves', 'entry'}:
-        raise ValueError(f'far_target is {{"dx": yards, "moves": [yards, ...], "entry"?: creature entry}}, '
-                         f'not {raw!r}')
-    dx, moves, entry = raw['dx'], raw['moves'], raw.get('entry')
+    if not isinstance(raw, dict) or not {'dx', 'moves'} <= set(raw) <= {'dx', 'moves', 'entry', 'reach'}:
+        raise ValueError(f'far_target is {{"dx": yards, "moves": [yards, ...], "entry"?: creature entry, '
+                         f'"reach"?: yards}}, not {raw!r}')
+    dx, moves, entry, reach = raw['dx'], raw['moves'], raw.get('entry'), raw.get('reach')
     if not finite_yards(dx) or not 0 < abs(dx) <= MAX_OFFSET_YD:
         raise ValueError(f'far_target dx is nonzero and at most {MAX_OFFSET_YD:g} yd, not {dx!r}')
     if not isinstance(moves, list) or not moves or any(
@@ -37,9 +39,13 @@ def parse(raw) -> FarTarget:
                          f'not {moves!r}')
     if entry is not None and (type(entry) is not int or entry < 1):
         raise ValueError(f'far_target entry is a positive creature entry, not {entry!r}')
-    far = FarTarget(float(dx), tuple(float(move) for move in moves), entry)
-    if far.end_gap > REACH_YD:
-        raise ValueError(f'far_target moves end {far.end_gap:g} yd from the far creature, over {REACH_YD:g} yd')
+    if reach is not None and (not finite_yards(reach) or not REACH_YD < reach <= MAX_REACH_YD):
+        raise ValueError(f'far_target reach is over {REACH_YD:g} and at most {MAX_REACH_YD:g} yd, not {reach!r}')
+    far = FarTarget(float(dx), tuple(float(move) for move in moves), entry,
+                    None if reach is None else float(reach))
+    limit = REACH_YD if far.reach is None else far.reach
+    if far.end_gap > limit:
+        raise ValueError(f'far_target moves end {far.end_gap:g} yd from the far creature, over {limit:g} yd')
     return far
 
 
@@ -84,4 +90,5 @@ def fixtures(class_file: dict, spec, far: FarTarget, scenario: dict):
 
 
 def model(spec, far: FarTarget) -> dict:
-    return {NAME: {'dx': far.dx, 'moves': list(far.moves), **({'entry': far.entry} if far.entry is not None else {})}}
+    return {NAME: {'dx': far.dx, 'moves': list(far.moves), **({'entry': far.entry} if far.entry is not None else {}),
+                   **({'reach': far.reach} if far.reach is not None else {})}}

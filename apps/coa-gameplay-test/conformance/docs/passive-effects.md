@@ -238,6 +238,13 @@ effect 0 a Holy-school `SPELL_AURA_MOD_SPELL_CRIT_CHANCE_SCHOOL` aura, the entry
 chance 0 and 6%), Scourgebane (Holy, magic) 14 and 45 (2.93% and 8.93%), Physical Argent Blade 0 and 0;
 `templar-aggramars-rage-holy-crit-rolls` forces effect 0 to 100 so every Chastise and Scourgebane crits.
 
+An effect listed in the class file's `removed_own_effects` (ADR 0364, the effect a class contract sets to
+`Effect = 0`) that `classify` would otherwise give a plan is `unmodelled: effect a class contract removes
+(removed_own_effects)` with no plan (ADR 1503): the DBC still describes it, the live `SpellInfo` does not, so no
+probe reads it. An effect already unmodelled or closed keeps its own reason. Knight of
+Xoroth: Chop Shop 704953 and Boundless Fury 704954, effect 1. An effect whose aura a contract only replaces (Boundless
+Fury effect 0 turned into `SPELL_AURA_DUMMY`) stays an `unmodelled_effects` entry.
+
 A class file's `effect_notes` list (`[{"spell": <id>, "effect": <n>, "reason": "..."}]`) substitutes a specific
 explanation for `classify`'s own generic `unmodelled: ` reason, the same `{spell_id or rank_id, effect}` lookup as
 `effect_overrides`, applied only when the generic reason already starts with `unmodelled: ` (it never turns a
@@ -298,8 +305,8 @@ longer reads as an open gap.
    (D2: Grace of Aman'thul's effect 1 takes Sacred Swing, not Righteous Lunge; Final Prayer 705268's effect 0,
    `SPELLMOD_EFFECT1`, does not claim Testament of Faith 501606/801478 because effect 1, `MOD_HEALING_RECEIVED`
    and not itself a `P1` effect, already claims it — round 5's `705268 e0 * 501606` fix). Otherwise a named spell
-   resolves to its rank at the class level through the chains of `AscensionSpellProgressionData.h` and the chains
-   their cast ranks trigger ([spell sets](spell-sets.md))
+   resolves to its rank at the class level through the chains of `AscensionSpellProgressionData.h`, the multi-rank
+   talent replacements and the chains their cast ranks trigger ([spell sets](spell-sets.md))
    (Righteous Lunge → 570233, Argent Blade → 807268), else to every record of that name, outside the mask.
    `named_targets(records, family_name, text, level, in_mask, sibling_mask)` returns them; `sibling_mask` is built
    from every other effect index of the rank (`classify`'s `siblings`), regardless of that effect's own family. A
@@ -369,7 +376,8 @@ Expectations, one per measured pair: label `<passive> e<n> <metric> <target>`, c
 token text, `rule` the plan's relation, and `model` with `family`, `effect`, `metric`, `fields` (the step's fields,
 `spell` included), `relation`, `source_label` (the base-step label of a `share` source), `before_label`,
 `after_label`, `exact_before_label` and `exact_after_label` (the parallel `stat_exact` labels, `None` off a `stat`
-metric), `aura_state_label` (the `has_aura_state` label, `None` off aura 303), `target` (the spell measured, else
+metric; the class-file key `passive_stat_exact_before` makes `compare` judge a `scale` stat from them, ADR 1687),
+`aura_state_label` (the `has_aura_state` label, `None` off aura 303), `target` (the spell measured, else
 `None`), `named` and `in_mask` (spell modifier targets, else `None`), `points` (the effect's own signed points),
 `judged` and `aura_label`. Not measured, check `unmodelled`:
 
@@ -377,6 +385,13 @@ metric), `aura_state_label` (the `has_aura_state` label, `None` off aura 303), `
   effect 1, op 40: no step is generated);
 - a target without the effect a `spell_effect_value` consumer reads: `unmodelled: target <id> has no effect <n>`
   (the harness would stop the scenario);
+- a target effect a class contract removes at load time, listed in the class file's `disabled_foreign_effects`
+  (ADR 0028): `unmodelled: effect <n> of target <id> is disabled by a server correction (class file
+  disabled_foreign_effects)`, checked before the DBC (Starcaller: Aspect of the Warden 801129 effect 1 for Moon Runner
+  301236, Scattered Star 804995 effect 1 for 805524; ADR 1441);
+- a target effect the class file's `removed_own_effects` lists: `unmodelled: effect <n> of target <id> is an effect a
+  class contract removes (removed_own_effects)`, checked before the DBC (Chronomancer: Chronicler 706134 effect 0
+  reads Fortify Timeline 807458 effect 1; ADR 1688);
 - a target of a `spell_power_cost` consumer with no plain cost (`ManaCost`, `ManaCostPerlevel` and
   `ManaCostPercentage` all 0): `closed: target <id> has no power cost to modify` (`CalcPowerCost` clamps a
   negative cost to 0, so a flat reduction on a 0-cost target would measure a false 0 → 0 instead of its real

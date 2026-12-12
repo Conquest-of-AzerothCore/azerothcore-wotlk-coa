@@ -8,6 +8,7 @@
 #include <map>
 #include <memory>
 #include <mutex>
+#include <unordered_set>
 #include <utility>
 #include <vector>
 using uint8 = std::uint8_t;
@@ -45,7 +46,7 @@ struct SpellImplicitTargetInfo
 struct SpellEffectInfo { uint32 Effect = 0; SpellImplicitTargetInfo TargetA, TargetB; };
 struct SpellInfo
 {
-    uint32 Id = 0, SpellFamilyName = 38;
+    uint32 Id = 0, SpellFamilyName = 38, AttributesEx = 0;
     int32 duration = 20000;
     SpellEffectInfo Effects[3];
     bool maskInitialized = false;
@@ -180,6 +181,8 @@ struct Player : Unit
     std::map<uint32, int> spells;
     std::map<uint32, uint32> m_temporarySpellReplacements;
     std::map<uint32, uint32> m_temporarySpellReplacementOrigins;
+    std::map<uint32, uint8> m_temporarySpellReplacementKeepsCast;
+    std::unordered_set<uint32> m_temporarySpellReplacementServerOnly;
     std::vector<std::unique_ptr<TempSummon>> creatures;
     Session session;
     Player* ToPlayer() override { return this; }
@@ -201,7 +204,7 @@ struct Player : Unit
         if (it != spells.end() && it->second == 1)
             spells.erase(it);
     }
-    void SetTemporarySpellReplacement(uint32 original, uint32 replacement);
+    void SetTemporarySpellReplacement(uint32 original, uint32 replacement, bool redirect = true);
     uint32 GetTemporarySpellReplacement(uint32 original) const;
     Session* GetSession() { return &session; }
     void SendLearnPacket(uint32, bool, bool = false) { }
@@ -446,22 +449,71 @@ int main()
     assert(!StartTravel(&player, 500270));
     SpellInfo info;
     info.Id = 500495;
+    info.AttributesEx = SPELL_ATTR1_ALLOW_WHILE_STEALTHED;
     ApplyAscensionRunemasterTravelContracts(&info);
     assert(info.Effects[0].TargetA.target == TARGET_DEST_DEST);
     assert(info.Effects[0].TargetB.target == TARGET_UNIT_DEST_AREA_ENEMY && info.maskInitialized);
+    assert(info.AttributesEx & SPELL_ATTR1_ALLOW_WHILE_STEALTHED);
     info.Id = 500272;
     info.Effects[0].Effect = SPELL_EFFECT_HEAL;
     info.Effects[1].Effect = SPELL_EFFECT_TRIGGER_SPELL;
     ApplyAscensionRunemasterTravelContracts(&info);
     assert(info.Effects[0].Effect == SPELL_EFFECT_HEAL && !info.Effects[1].Effect);
     info.Id = 500587;
+    info.AttributesEx = SPELL_ATTR1_ALLOW_WHILE_STEALTHED;
     info.Effects[0].Effect = SPELL_EFFECT_SCRIPT_EFFECT;
     info.Effects[1].Effect = SPELL_EFFECT_REMOVE_AURA;
     info.Effects[2].Effect = SPELL_EFFECT_DUMMY;
     ApplyAscensionRunemasterTravelContracts(&info);
     assert(info.Effects[0].Effect == SPELL_EFFECT_DUMMY && !info.Effects[1].Effect && !info.Effects[2].Effect);
+    assert(info.AttributesEx & SPELL_ATTR1_ALLOW_WHILE_STEALTHED);
+    info.Id = 500287;
+    info.AttributesEx = SPELL_ATTR1_ALLOW_WHILE_STEALTHED;
+    ApplyAscensionRunemasterTravelContracts(&info);
+    assert(info.AttributesEx & SPELL_ATTR1_ALLOW_WHILE_STEALTHED);
+    info.Id = 500587;
     info.SpellFamilyName = 27;
+    info.AttributesEx = SPELL_ATTR1_ALLOW_WHILE_STEALTHED;
     info.Effects[1].Effect = 123;
     ApplyAscensionRunemasterTravelContracts(&info);
-    assert(info.Effects[1].Effect == 123);
+    assert(info.Effects[1].Effect == 123 && (info.AttributesEx & SPELL_ATTR1_ALLOW_WHILE_STEALTHED));
+
+    player.cls = CLASS_SPIRIT_MAGE;
+    ObjectAccessor::players[player.guid] = &player;
+    manager.spells[500587].Id = 500587;
+    player.auras[705563] = {705563, player.guid};
+    player.auras[500288] = {500288, player.guid};
+    player.spells[500587] = 1;
+    player.spellCooldowns.insert(500287);
+    player.gcdMgr.gcds[500587] = 450;
+    cast.info.Id = 500287;
+    cast.ApplyShroudwalker();
+    player.m_Events.RunPending();
+    assert(!player.HasSpellCooldown(500287));
+    assert(player.directPackets.size() == 1 && player.directPackets.back().spellId == 500587 &&
+        player.directPackets.back().cooldownMs == 450);
+
+    Unit enemy;
+    enemy.guid = {2};
+    Unit friendUnit;
+    friendUnit.guid = {3};
+    friendUnit.friendly = true;
+    Spell hitSpell;
+    hitSpell.caster = &player;
+    SpellInfo warpDmg;
+    warpDmg.Id = 500495;
+    hitSpell.info = &warpDmg;
+    runemaster_warp_damage_stealth hitHook;
+    hitHook.OnSpellHitResult(&hitSpell, &enemy, SPELL_MISS_NONE, 0, 0, false);
+    hitHook.OnSpellHitResult(&hitSpell, &enemy, 1, 100, 0, false);
+    hitHook.OnSpellHitResult(&hitSpell, &friendUnit, SPELL_MISS_NONE, 100, 0, false);
+    hitHook.OnSpellHitResult(&hitSpell, &player, SPELL_MISS_NONE, 100, 0, false);
+    SpellInfo otherSpell;
+    otherSpell.Id = 500587;
+    hitSpell.info = &otherSpell;
+    hitHook.OnSpellHitResult(&hitSpell, &enemy, SPELL_MISS_NONE, 100, 0, false);
+    assert(player.interruptedFlags.empty());
+    hitSpell.info = &warpDmg;
+    hitHook.OnSpellHitResult(&hitSpell, &enemy, SPELL_MISS_NONE, 100, 0, false);
+    assert(player.interruptedFlags == std::vector<uint32>({AURA_INTERRUPT_FLAG_CAST, AURA_INTERRUPT_FLAG_SPELL_ATTACK}));
 }

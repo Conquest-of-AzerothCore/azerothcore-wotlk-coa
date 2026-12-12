@@ -2,13 +2,12 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from behaviours import (BEHAVIOUR_CAST_GATE, CAST_GATE_WAIT_MS, NO_CAST_FAILURE, SPELL_FAILED_CASTER_AURASTATE,
-                        behaviour_entry, cast_gate_power_step, dummy_placement, hit_ratio_cast, prose_rule,
-                        waited_ms)
+                        behaviour_entry, cast_gate_power_step, hit_ratio_cast, prose_rule, relocate_steps, waited_ms)
 from hits import creature_fixture, timed
 from profile import CASTER, DBC_DIR, base_steps, measurement, player_fixture
 from tooltip import Records
-from values import (FORCE_CRIT_RATINGS, FORCED_CRIT_RATING, GCD_WAIT_MS, Expectation, TARGET, armed_for, dataset,
-                    facts_of, missile_wait_ms)
+from values import (ALLY, FORCE_CRIT_RATINGS, FORCED_CRIT_RATING, GCD_WAIT_MS, Expectation, TARGET, armed_for,
+                    cast_distance, dataset, facts_of, is_hostile, missile_wait_ms, targets_ally)
 
 KIND = 'caster_aura_gate'
 ORDER = 45
@@ -26,6 +25,17 @@ class CasterAuraGateSpec:
     earned_learn: tuple[int, ...] = ()
     known_probes: tuple[int, ...] = ()
     blocked_reason: int = SPELL_FAILED_CASTER_AURASTATE
+    gate_auras: tuple[tuple[int, int], ...] = ()
+
+
+def gate_auras_of(entry: dict) -> tuple[tuple[int, int], ...]:
+    raw = entry.get('gate_auras', [])
+    if not isinstance(raw, list) or not all(
+            isinstance(pair, list) and len(pair) == 2 and all(type(value) is int and value > 0 for value in pair)
+            for pair in raw) or len({spell for spell, _ in raw}) != len(raw):
+        raise ValueError(f'{entry["spell"]} {KIND} gate_auras is a list of distinct [spell, stacks] pairs, not '
+                         f'{raw!r}')
+    return tuple((spell, stacks) for spell, stacks in raw)
 
 
 def caster_aura_gate_spec(entry: dict) -> CasterAuraGateSpec:
@@ -36,7 +46,8 @@ def caster_aura_gate_spec(entry: dict) -> CasterAuraGateSpec:
     spec = CasterAuraGateSpec(int(entry['spell']), entry['name'], entry['quote'],
                               None if entry.get('crit_ability') is None else int(entry['crit_ability']),
                               entry.get('force_crit'), tuple(int(spell) for spell in entry.get('earned_learn', ())),
-                              tuple(int(spell) for spell in entry.get('known_probes', ())), blocked_reason)
+                              tuple(int(spell) for spell in entry.get('known_probes', ())), blocked_reason,
+                              gate_auras_of(entry))
     if (spec.crit_ability is None) != (spec.force_crit is None):
         raise ValueError(f'{spec.spell} {KIND} earns the aura by a crit_ability with a force_crit, or not at all')
     if spec.force_crit is not None and spec.force_crit not in FORCE_CRIT_RATINGS:
@@ -46,6 +57,8 @@ def caster_aura_gate_spec(entry: dict) -> CasterAuraGateSpec:
         raise ValueError(f'{spec.spell} {KIND} learns and probes spells for the earned arm only')
     if spec.crit_ability == spec.spell:
         raise ValueError(f'{spec.spell} {KIND} earns its aura by another ability than the gated spell')
+    if spec.gate_auras and spec.crit_ability is not None:
+        raise ValueError(f'{spec.spell} {KIND} sets gate_auras for the fixture arms only, not with an earned arm')
     return spec
 
 
@@ -57,9 +70,13 @@ def probe_label(spell: int, read: str, stage: str) -> str:
     return f'{spell} {BEHAVIOUR_CAST_GATE} probe {read} {stage}'
 
 
+def gate_target(facts) -> str:
+    return ALLY if targets_ally(facts) and not is_hostile(facts) else TARGET
+
+
 def attempt(spell: int, facts, moment: str) -> list[dict]:
     return ([{'action': 'reset_cooldown', 'actor': CASTER, 'spell': spell}] + cast_gate_power_step(facts)
-            + [{'action': 'cast', 'actor': CASTER, 'spell': spell, 'target': TARGET},
+            + [{'action': 'cast', 'actor': CASTER, 'spell': spell, 'target': gate_target(facts)},
                {'action': 'wait', 'ms': CAST_GATE_WAIT_MS},
                measurement(gate_label(spell, moment), CASTER, 'cast_failure', spell=spell)])
 
@@ -88,21 +105,30 @@ def caster_aura_gate_scenario(class_file: dict, spec: CasterAuraGateSpec) -> tup
     if not aura:
         raise ValueError(f'{spec.spell} has no CasterAuraSpell to gate on')
     class_file = armed_for(class_file, records, spec.spell)
-    distance = dummy_placement(records, spec.spell, None, spec.spell)
+    distance = cast_distance(records, spec.spell, min_range=True)
+    target = gate_target(facts)
     learned = (spec.spell,) + (() if spec.crit_ability is None else (spec.crit_ability,))
     steps = (base_steps(class_file) + [{'action': 'learn', 'actor': CASTER, 'spell': spell} for spell in learned]
-             + known_reads(spec, 'rank_only'))
+             + (relocate_steps(ALLY, distance) if target == ALLY else []) + known_reads(spec, 'rank_only'))
     if spec.crit_ability is not None:
         steps += crit_steps(records, spec, aura, distance, probe_label(spec.spell, f'aura {aura}', 'rank_only'))
-    steps += ([aura_step(aura, 0)] + attempt(spec.spell, facts, MOMENTS[0])
+    if aura in {spell for spell, _ in spec.gate_auras}:
+        raise ValueError(f'{spec.spell} {KIND} gate_auras holds the CasterAuraSpell {aura} itself')
+    steps += ([aura_step(aura, 0)] + [aura_step(spell, 0) for spell, _ in spec.gate_auras]
+              + attempt(spec.spell, facts, MOMENTS[0])
+              + [aura_step(spell, stacks) for spell, stacks in spec.gate_auras]
               + [aura_step(aura, 1)] + attempt(spec.spell, facts, MOMENTS[1]))
     expected = {MOMENTS[0]: spec.blocked_reason, MOMENTS[1]: NO_CAST_FAILURE}
     reason_text = (f'SPELL_FAILED_CASTER_AURASTATE ({SPELL_FAILED_CASTER_AURASTATE})'
                    if spec.blocked_reason == SPELL_FAILED_CASTER_AURASTATE
                    else f'SpellCastResult {spec.blocked_reason}')
-    contract = (f'{spec.spell} is attempted at the dummy without its CasterAuraSpell {aura} on the caster and must be '
+    aimed_at = 'a friendly player' if target == ALLY else 'the dummy'
+    contract = (f'{spec.spell} is attempted at {aimed_at} without its CasterAuraSpell {aura} on the caster and must be '
                 f'refused with {reason_text}; with {aura} set '
                 f'(harness set_aura, the gate fixture) the same attempt must succeed.')
+    if spec.gate_auras:
+        contract += (f' The gate auras {[list(pair) for pair in spec.gate_auras]} ([spell, stacks]) are cleared with '
+                     f'{aura} in the blocked arm and set right before {aura} in the allowed arm.')
     if spec.crit_ability is not None:
         steps += ([{'action': 'wait', 'label': f'{spec.spell} cast and global cooldown',
                     'ms': facts.cast_time_ms + GCD_WAIT_MS}]
@@ -120,11 +146,14 @@ def caster_aura_gate_scenario(class_file: dict, spec: CasterAuraGateSpec) -> tup
     player = player_fixture(class_file)
     if spec.force_crit is not None:
         player = {**player, FORCE_CRIT_RATINGS[spec.force_crit]: FORCED_CRIT_RATING}
+    allies = [{**player_fixture(class_file), 'id': ALLY}] if target == ALLY else []
+    placement = (f' The dummy stands {distance:g} yd from the caster'
+                 + (', and the friendly player is relocated to the same distance.' if target == ALLY else '.'))
     scenario = {
         'schema': 1,
         'name': f'Conformance {class_file["name"]} {spec.name} {spec.spell} behaviour caster aura gate',
-        'contract': contract + f' The dummy stands {distance:g} yd from the caster.',
-        'players': [player],
+        'contract': contract + placement,
+        'players': [player] + allies,
         'creatures': [creature_fixture(class_file, distance)],
         'steps': steps}
     model = {'kind': KIND, 'quote': entry.quote, 'aura': aura}

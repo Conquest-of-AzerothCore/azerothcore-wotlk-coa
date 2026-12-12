@@ -774,6 +774,7 @@ namespace CoAChallenges
         SetActiveCustomTrial(player, trialID);
         SendActiveList(player);
         SendCriteriaState(player);
+        CompleteAtLevelCap(player);
     }
 
     // CMSG 0x5AF DeactivateTrial: NO payload. The server deactivates the

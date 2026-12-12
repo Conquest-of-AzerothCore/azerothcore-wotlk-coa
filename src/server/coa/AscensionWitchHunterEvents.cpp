@@ -22,6 +22,8 @@ namespace
 {
 using namespace AscensionWitchHunter;
 
+constexpr uint8 SHADOWSTORM_POMMEL_EVENT = 9;
+
 bool Damage(ProcEventInfo const& event)
 {
     return event.GetDamageInfo() && event.GetDamageInfo()->GetDamage();
@@ -182,7 +184,8 @@ class aura_ascension_witch_hunter_event : public AuraScript
             case 680538:
                 return outgoing && Direct(event) && (Dusk(info) || (info && info->Id == 803502));
             case 520277:
-                return outgoing && Direct(event) && Family(info, 2, 33554432);
+                return outgoing && Direct(event) && Family(info, 2, 33554432) && event.GetProcSpell() &&
+                       event.GetProcSpell()->TryMarkScriptEventHandled(SHADOWSTORM_POMMEL_EVENT);
             case 681092:
                 return !outgoing && Direct(event) && (event.GetSchoolMask() & 126);
             case 680497:
@@ -364,7 +367,7 @@ class aura_ascension_witch_hunter_event : public AuraScript
                 self(680539);
                 break;
             case 520277:
-                Cast(owner, other, 520278);
+                self(520278);
                 break;
             case 681092:
             {

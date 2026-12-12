@@ -6,7 +6,9 @@ Stages run in order: source, build, unit, harness, gameplay. --stages and --skip
 Gameplay runs by default in one worldserver on a simulated clock, with --gameplay-lanes concurrent cases and
 --gameplay-db-workers character database workers at READ-COMMITTED isolation; --gameplay-jobs N runs N such
 worldservers, each with its own world-cache slot, and spreads exclusive cases over them. Accelerated failures
-remain failed; --gameplay-real-pace-rerun explicitly enables slower same-server diagnostics. --gameplay-clock real
+remain failed; --gameplay-real-pace-rerun explicitly enables slower same-server diagnostics; --gameplay-cpu-spread
+pins each simulated worldserver to one L3 cache group of the CPU (Linux, at least two readable groups among the
+runner's CPUs; otherwise nothing is pinned). --gameplay-clock real
 runs the real-clock reference instead: --gameplay-jobs parallel worldservers, one case at a time each, with one
 character database worker and isolated single-mode reruns.
 Settings come from the optional conf/verify-all.json plus auto-detection. --plan prints the resolved plan as JSON
@@ -17,9 +19,10 @@ failed but some scope was unavailable (a gameplay selection of exploratory scena
 
 import argparse
 import ast
-from concurrent.futures import ThreadPoolExecutor
-from dataclasses import dataclass
+from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
+from dataclasses import dataclass, field
 from datetime import datetime, timezone
+import hashlib
 import importlib.util
 import itertools
 import json
@@ -61,6 +64,7 @@ WINDOWS = os.name == 'nt'
 PROCESS_GROUP_FLAG = getattr(subprocess, 'CREATE_NEW_PROCESS_GROUP', 0x200)
 BREAK_SIGNAL = getattr(signal, 'CTRL_BREAK_EVENT', None)
 WINDOWS_COMMAND_LIMIT = 32767
+WINDOWS_PROCESS_POOL_LIMIT = 61
 COMMAND_MARGIN = 1024
 HARNESS_TIMEOUT = 900
 STOP_GRACE = 300
@@ -83,6 +87,8 @@ MAXIMUM_GAMEPLAY_DB_WORKERS = 32
 MAXIMUM_GAMEPLAY_COPY_WORKERS = 32
 USAGE_ERROR = 2
 GAMEPLAY_EXPLORATORY_EXIT = 3
+PARALLEL_VALIDATION_MINIMUM = 64
+VALIDATION_CHUNKS_PER_WORKER = 8
 EXPLORATORY_ONLY = 'only exploratory scenarios ran; they passed natively, without combined verification'
 STOPPING = threading.Event()
 ACTIVE = set()
@@ -120,6 +126,8 @@ class Context:
     gameplay_db_workers: int = 1
     gameplay_real_pace_rerun: bool = False
     gameplay_copy_workers: int | None = None
+    gameplay_cpu_spread: bool = False
+    validated: dict = field(default_factory=dict)
 
 
 def absolute(value, base):
@@ -860,42 +868,91 @@ def stage_harness(context, log):
     return status, {'counts': counts, 'scripts': dict(sorted(results.items()))}
 
 
-def resolve_scenarios(args):
+def resolve_scenarios(args, jobs=1):
     requested = list(args.scenario or [])
     filtered = args.spell is not None or args.quest is not None or bool(args.query)
     if not requested and not filtered:
-        return []
+        return [], {}
     catalog = load_catalog()
     rows = catalog.catalog()
     known = {row['id'] for row in rows}
-    selected = []
+    paths = catalog_paths(rows)
+    selected, files, unknown = [], {}, None
     for value in requested:
         if value in known:
             selected.append(value)
         elif Path(value).is_file():
-            selected.append(scenario_file(value, rows, args.gameplay_clock))
+            resolved = Path(value).resolve()
+            selected.append(paths.get(resolved) or str(resolved))
+            if resolved not in paths:
+                files.setdefault(resolved, value)
         else:
-            raise ValueError(f'Unknown scenario (neither a catalog id nor a file): {value}')
+            unknown = value
+            break
+    digests = validate_scenario_files(files, args.gameplay_clock, jobs)
+    if unknown is not None:
+        raise ValueError(f'Unknown scenario (neither a catalog id nor a file): {unknown}')
     if filtered:
         matches = catalog.select(rows, args.query or '', args.spell, args.quest)
         if not matches:
             raise ValueError('No catalog scenario matches the --spell/--quest/--query filters')
         selected += [row['id'] for row in matches]
     selected = list(dict.fromkeys(selected))
-    return [] if set(selected) == known else selected
+    return ([], {}) if set(selected) == known else (selected, digests)
 
 
-def scenario_file(value, rows, clock=REAL_CLOCK):
-    resolved = Path(value).resolve()
-    catalog_id = next((row['id'] for row in rows if (ROOT / row['path']).resolve() == resolved), None)
-    if catalog_id:
-        return catalog_id
+def catalog_paths(rows):
+    return {(ROOT / row['path']).resolve(): row['id'] for row in rows}
+
+
+def scenario_digest(value, resolved, clock):
     runner = gameplay_module('run')
     try:
-        runner.validate(runner.read_json(resolved), clock)
+        data = resolved.read_bytes()
+        runner.validate(runner.decode_json(data), clock)
     except (OSError, ValueError, KeyError, TypeError) as error:
-        raise ValueError(f'Invalid scenario file {value}: {error}') from None
-    return str(resolved)
+        return None, f'Invalid scenario file {value}: {error}'
+    return hashlib.sha256(data).hexdigest(), None
+
+
+def validation_pool(workers):
+    return ProcessPoolExecutor(max_workers=workers)
+
+
+def validate_scenario_files(files, clock, jobs):
+    if not files:
+        return {}
+    resolved, values = list(files), list(files.values())
+    workers = min(jobs, len(files), WINDOWS_PROCESS_POOL_LIMIT if WINDOWS else len(files))
+    if workers < 2 or len(files) < PARALLEL_VALIDATION_MINIMUM:
+        outcomes = map(scenario_digest, values, resolved, itertools.repeat(clock))
+        return collect_digests(resolved, outcomes)
+    chunk = max(1, len(files) // (workers * VALIDATION_CHUNKS_PER_WORKER))
+    executor = validation_pool(workers)
+    try:
+        outcomes = executor.map(scenario_digest, values, resolved, itertools.repeat(clock), chunksize=chunk)
+        return collect_digests(resolved, outcomes)
+    finally:
+        executor.shutdown(wait=True, cancel_futures=True)
+
+
+def collect_digests(resolved, outcomes):
+    digests = {}
+    for path, (digest, error) in zip(resolved, outcomes):
+        if error:
+            raise ValueError(error)
+        digests[str(path)] = digest
+    return digests
+
+
+def validation_receipt_path(context):
+    return context.output / 'validated-scenarios.json'
+
+
+def write_validation_receipt(context):
+    if context.validated:
+        receipt = {'schema': 1, 'clock': context.gameplay_clock, 'files': context.validated}
+        validation_receipt_path(context).write_text(json.dumps(receipt, indent=1) + '\n', encoding='utf-8')
 
 
 def inactive_module_scenarios(context, rows=None):
@@ -1001,15 +1058,20 @@ def gameplay_command(context):
     if context.gameplay_clock == SIMULATED_CLOCK:
         command += ['--clock', SIMULATED_CLOCK, '--lanes', context.gameplay_lanes,
                     '--character-db-workers', context.gameplay_db_workers]
+        if context.gameplay_cpu_spread:
+            command.append('--cpu-spread')
     if context.gameplay_copy_workers:
         command += ['--copy-workers', context.gameplay_copy_workers]
     if context.gameplay_real_pace_rerun:
         command.append('--real-pace-rerun')
     if context.world_databases:
         command.append(WORLD_DATABASE_FLAGS[context.world_databases])
+    if context.validated:
+        command += ['--validated', validation_receipt_path(context)]
     if context.scenarios:
         inline = [*command, '--scenario', *context.scenarios]
-        command = inline if fits_command_line(inline) else [*command, f'@{scenario_list_path(context)}']
+        listed = [*command, f'@{scenario_list_path(context)}']
+        command = inline if fits_command_line(inline, child_environment(context.environment)) else listed
     else:
         skipped = inactive_module_scenarios(context)
         if skipped:
@@ -1017,9 +1079,17 @@ def gameplay_command(context):
     return [str(part) for part in command]
 
 
-def fits_command_line(command):
-    length = len(subprocess.list2cmdline([str(part) for part in command]))
-    return not WINDOWS or length + COMMAND_MARGIN <= WINDOWS_COMMAND_LIMIT
+def posix_argument_limit():
+    return os.sysconf('SC_ARG_MAX')
+
+
+def fits_command_line(command, environment):
+    if WINDOWS:
+        length = len(subprocess.list2cmdline([str(part) for part in command]))
+        return length + COMMAND_MARGIN <= WINDOWS_COMMAND_LIMIT
+    entries = [str(part) for part in command] + [f'{key}={value}' for key, value in environment.items()]
+    size = sum(len(os.fsencode(entry)) + 1 for entry in entries)
+    return size + COMMAND_MARGIN <= posix_argument_limit() // 2
 
 
 def scenario_list_path(context):
@@ -1035,7 +1105,7 @@ def write_scenario_list(context, command):
 def check_command_length(context):
     if not (WINDOWS and 'gameplay' in context.stages and context.scenarios):
         return
-    if not fits_command_line(gameplay_command(context)):
+    if not fits_command_line(gameplay_command(context), child_environment(context.environment)):
         raise ValueError(f'The gameplay selection of {len(context.scenarios)} scenarios exceeds the Windows '
                          'command-line limit; narrow --scenario/--spell/--quest/--query or select the whole catalog')
 
@@ -1047,6 +1117,7 @@ def stage_gameplay(context, log):
                                'problems': problems}
     command = gameplay_command(context)
     write_scenario_list(context, command)
+    write_validation_receipt(context)
     returncode = run_logged(command, log, child_environment(context.environment), context.root)
     report = context.output / 'gameplay' / 'gameplay.json'
     summary = {'returncode': returncode, 'report': str(report), 'selection': context.scenarios or 'all'}
@@ -1161,9 +1232,37 @@ def interrupted_records(context, records, current, printed):
         report_line(name, records[name], printed)
 
 
+def worldserver_count(proc=Path('/proc')):
+    try:
+        if not proc.is_dir():
+            return None
+        entries = list(proc.iterdir())
+    except OSError:
+        return None
+    count = 0
+    for entry in entries:
+        if not entry.name.isdigit():
+            continue
+        try:
+            if (entry / 'comm').read_text(encoding='utf-8', errors='replace').strip() == 'worldserver':
+                count += 1
+        except OSError:
+            continue
+    return count
+
+
+def machine_state():
+    try:
+        load = [round(value, 2) for value in os.getloadavg()]
+    except (OSError, AttributeError):
+        load = None
+    return {'load_average': load, 'worldservers': worldserver_count(), 'cpus': os.cpu_count()}
+
+
 def run(context):
     context.output.mkdir(parents=True, exist_ok=True)
     started = time.monotonic()
+    machine_start = machine_state()
     records = {}
     printed = set()
     current = None
@@ -1181,10 +1280,12 @@ def run(context):
         STOPPING.set()
         stop_active()
         interrupted_records(context, records, current, printed)
+    machine_end = machine_state()
     stages = {name: records.get(name, plain_record(context, name, 'skipped', {})) for name in STAGES}
     status = overall_status(records)
     report = {'schema': 1, 'status': status, 'stages': stages, 'settings': settings_report(context.settings),
-              'output': str(context.output), 'seconds': round(time.monotonic() - started, 3)}
+              'output': str(context.output), 'seconds': round(time.monotonic() - started, 3),
+              'machine': {'start': machine_start, 'end': machine_end}}
     path = context.output / 'report.json'
     path.write_text(json.dumps(report, indent=2) + '\n', encoding='utf-8')
     print(f'VERIFY ALL: {status.upper()} {path}', flush=True)
@@ -1247,6 +1348,7 @@ def stage_plan(name, context):
         plan['clock'] = context.gameplay_clock
         plan['lanes'] = context.gameplay_lanes
         plan['db_workers'] = context.gameplay_db_workers
+        plan['cpu_spread'] = context.gameplay_cpu_spread
     return plan
 
 
@@ -1303,7 +1405,8 @@ def parser():
     result.add_argument('--harness', nargs='+', action='extend', metavar='NAME',
                         help='Harness scripts by directory name or file stem')
     result.add_argument('--base', help='Source checks for the diff against this Git ref instead of --all')
-    result.add_argument('--jobs', type=positive_integer, help='Build, unit and harness parallelism')
+    result.add_argument('--jobs', type=positive_integer,
+                        help='Build, unit, harness and scenario-file validation parallelism')
     result.add_argument('--gameplay-clock', choices=GAMEPLAY_CLOCKS, default=SIMULATED_CLOCK,
                         help='Gameplay clock: accelerated worldservers with lanes, or the real-clock reference '
                              f'(default: {SIMULATED_CLOCK})')
@@ -1319,6 +1422,10 @@ def parser():
                         help='Asynchronous character database workers of the simulated-clock worldserver '
                              f'(default: settings gameplay_db_workers or {DEFAULT_GAMEPLAY_DB_WORKERS}; the real clock '
                              'keeps 1)')
+    result.add_argument('--gameplay-cpu-spread', action='store_true',
+                        help='Pin simulated-clock worldserver k to the CPUs of L3 cache group k mod <groups> '
+                             'when the runner\'s CPUs span at least two readable groups, else pin nothing '
+                             '(default: off; Linux; requires --gameplay-clock simulated)')
     result.add_argument('--output', type=Path, help='New or empty result directory')
     world = result.add_mutually_exclusive_group()
     world.add_argument('--fresh-databases', dest='world_databases', action='store_const', const='fresh',
@@ -1373,6 +1480,9 @@ def check_gameplay_concurrency(args):
     if args.gameplay_clock == REAL_CLOCK and args.gameplay_db_workers not in (None, 1):
         raise ValueError('--gameplay-db-workers above 1 requires --gameplay-clock simulated; real-clock worldservers '
                          'keep one character database worker')
+    if args.gameplay_clock == REAL_CLOCK and args.gameplay_cpu_spread:
+        raise ValueError('--gameplay-cpu-spread requires --gameplay-clock simulated; real-clock worldservers '
+                         'start unpinned')
 
 
 def gameplay_concurrency(args, raw, cpu):
@@ -1407,10 +1517,11 @@ def prepare(args, root, environment):
     if 'harness' in stages:
         names = filter_harness(harness_scripts(repository_files(root), registered_scripts(), root), args.harness)
         harness = [classify_harness(name, settings, environment, root) for name in names]
-    scenarios = resolve_scenarios(args) if 'gameplay' in stages else []
+    scenarios, validated = resolve_scenarios(args, jobs) if 'gameplay' in stages else ([], {})
     context = Context(root, raw, settings, output, stages, jobs, gameplay_jobs, args.gameplay_clock, gameplay_lanes,
                       args.base, scenarios, harness, environment, args.world_databases,
-                      gameplay_db_workers(args, raw), args.gameplay_real_pace_rerun, raw.get('gameplay_copy_workers'))
+                      gameplay_db_workers(args, raw), args.gameplay_real_pace_rerun, raw.get('gameplay_copy_workers'),
+                      args.gameplay_cpu_spread, validated)
     check_command_length(context)
     if not args.plan:
         context.output = claim_output(requested, root)

@@ -1,0 +1,250 @@
+{
+  "schema": 1,
+  "name": "Pyromancer: Burning Crescendo speeds up the Phoenix Egg only, not Infernus",
+  "contract": "Burning Crescendo 805378 reads 'Increases the tick rate of your Phoenix Egg by $/1000;s1 sec.' (Spell.dbc /srv/coa/server-data/dbc, sha 4e4ed9ba): aura 107 SPELLMOD_ACTIVATION_TIME -2000 on class mask word 2 0x40000000. Phoenix Egg 712290 (amplitude 5000) and Infernus 706874 (amplitude 3000) both carry exactly that flag, so the talent also made Infernus tick every 1 s (lot W2, mentor record M-2g-9; live is silent on the pair). SpellAffect.dbc names one target for 805378: 712290. The class contract empties the talent's mask, so the engine applies the modifier to its SpellAffect target only: op 19 on base 5000 for 712290 reads 3000, on base 3000 for 706874 reads 3000. The caster reads its Egg heals 707110 on a grouped ally at 1000 of 100000 health: without the talent their interval median is 5000 ms, with it 3000 ms (a second Egg replaces the first Phoenix; since_spell keeps the heals after the latest Egg cast). With the talent known, Infernus cast on entry 36 with spell penetration 823764 ticks once within 4 s and its tick interval median is 3000 ms (1000 ms on the unfixed server).",
+  "timeout_ms": 120000,
+  "players": [
+    {
+      "id": "caster",
+      "race": 1,
+      "class": 24,
+      "level": 60
+    },
+    {
+      "id": "ally",
+      "race": 1,
+      "class": 24,
+      "level": 60
+    }
+  ],
+  "creatures": [
+    {
+      "id": "dummy",
+      "owner": "caster",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "distance": 3,
+      "stationary": true,
+      "min_level_armor": true
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let spawn AI and level scaling settle",
+      "ms": 5000
+    },
+    {
+      "action": "group",
+      "actor": "caster",
+      "target": "ally"
+    },
+    {
+      "action": "learn",
+      "actor": "caster",
+      "spell": 800796
+    },
+    {
+      "action": "learn",
+      "actor": "caster",
+      "spell": 706874
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 807533,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "set_health",
+      "actor": "ally",
+      "value": 1000,
+      "maximum": 100000
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 0,
+      "value": 1213
+    },
+    {
+      "action": "cast",
+      "label": "Phoenix Egg without Burning Crescendo",
+      "actor": "caster",
+      "spell": 800796,
+      "target": "caster",
+      "destination_unit": "caster"
+    },
+    {
+      "action": "wait",
+      "ms": 14000
+    },
+    {
+      "action": "assert",
+      "label": "Without the talent the Phoenix Egg heals 5 s apart",
+      "actor": "caster",
+      "min": 4850,
+      "max": 5150,
+      "metric": "event_interval_median_ms",
+      "stream": "spell_heal",
+      "spell": 707110,
+      "target": "ally",
+      "since_spell": 800796
+    },
+    {
+      "action": "learn",
+      "actor": "caster",
+      "spell": 805378
+    },
+    {
+      "action": "assert",
+      "label": "The talent shortens the Phoenix Egg period to 3000 ms",
+      "actor": "caster",
+      "metric": "spell_modifier",
+      "spell": 712290,
+      "op": 19,
+      "base": 5000,
+      "equals": 3000,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the talent leaves the Infernus period at 3000 ms",
+      "actor": "caster",
+      "metric": "spell_modifier",
+      "spell": 706874,
+      "op": 19,
+      "base": 3000,
+      "equals": 3000
+    },
+    {
+      "action": "set_health",
+      "actor": "ally",
+      "value": 1000,
+      "maximum": 100000
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 0,
+      "value": 1213
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 800796
+    },
+    {
+      "action": "cast",
+      "label": "Phoenix Egg with Burning Crescendo",
+      "actor": "caster",
+      "spell": 800796,
+      "target": "caster",
+      "destination_unit": "caster"
+    },
+    {
+      "action": "wait",
+      "ms": 12000
+    },
+    {
+      "action": "assert",
+      "label": "With the talent the Phoenix Egg heals 3 s apart (5000 - 2000 ms)",
+      "actor": "caster",
+      "min": 2850,
+      "max": 3150,
+      "metric": "event_interval_median_ms",
+      "stream": "spell_heal",
+      "spell": 707110,
+      "target": "ally",
+      "since_spell": 800796
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 807533,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 0,
+      "value": 1213
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 706874,
+      "target": "dummy",
+      "save_as": "infernus0"
+    },
+    {
+      "action": "cast",
+      "label": "Infernus with Burning Crescendo known",
+      "actor": "caster",
+      "spell": 706874,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 4000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: one Infernus tick within 4 s (3 s period kept)",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 706874,
+      "target": "dummy",
+      "relative_to": "infernus0",
+      "equals": 1
+    },
+    {
+      "action": "wait",
+      "ms": 6000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Infernus ticks 3 s apart",
+      "actor": "caster",
+      "metric": "event_interval_median_ms",
+      "stream": "spell_damage",
+      "spell": 706874,
+      "target": "dummy",
+      "since_spell": 706874,
+      "min": 2940,
+      "max": 3060
+    }
+  ]
+}

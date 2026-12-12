@@ -103,9 +103,28 @@ constexpr bool WithinItemLevelCap(unsigned quality, unsigned itemLevel, unsigned
     return quality == 3 ? itemLevel <= blueCap : quality == 4 ? itemLevel <= epicCap : true;
 }
 
-constexpr bool AllowedInZone(unsigned requiredLevel, bool endgameZone, bool level60EndgameOnly)
+constexpr unsigned EndgameZoneMinItemLevel = MinimumBlueMaxItemLevel;
+
+constexpr bool AllowedInZone(unsigned requiredLevel, unsigned itemLevel, bool endgameZone, bool level60EndgameOnly)
 {
-    return endgameZone || !level60EndgameOnly || requiredLevel < 60;
+    return endgameZone || !level60EndgameOnly
+        || (requiredLevel < 60 && itemLevel < EndgameZoneMinItemLevel);
+}
+
+constexpr bool UsesScaledCreatureLevel(unsigned playerLevel, bool endgameZone)
+{
+    return playerLevel < 60 || endgameZone;
+}
+
+constexpr unsigned EffectiveCreatureLevel(unsigned nativeLevel, unsigned scaledLevel, unsigned playerLevel,
+    bool endgameZone)
+{
+    return UsesScaledCreatureLevel(playerLevel, endgameZone) && scaledLevel > nativeLevel ? scaledLevel : nativeLevel;
+}
+
+constexpr bool DropsGearInZone(unsigned targetLevel, bool endgameZone, bool level60EndgameOnly)
+{
+    return endgameZone || !level60EndgameOnly || targetLevel < 60;
 }
 
 constexpr unsigned Band(unsigned level)
@@ -124,11 +143,20 @@ constexpr float EntryChance(unsigned rate, std::size_t poolSize)
     return poolSize ? static_cast<float>(rate) / 100.0f / static_cast<float>(poolSize) : 0.0f;
 }
 
+constexpr unsigned MaxEligibleItemLevel(unsigned targetLevel)
+{
+    if (targetLevel == 60)
+        return 92;
+    if (targetLevel >= 55)
+        return 59;
+    return std::min(targetLevel + 10, EndgameZoneMinItemLevel - 1);
+}
+
 constexpr bool EligibleItem(unsigned requiredLevel, unsigned itemLevel, unsigned targetLevel)
 {
     return targetLevel >= 15 && targetLevel <= 60
         && requiredLevel <= targetLevel && requiredLevel <= 60
-        && itemLevel > 0 && itemLevel <= (targetLevel == 60 ? 92 : targetLevel + 10);
+        && itemLevel > 0 && itemLevel <= MaxEligibleItemLevel(targetLevel);
 }
 
 constexpr bool InGearTier(unsigned itemLevel, unsigned targetLevel, unsigned highestAvailable)

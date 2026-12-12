@@ -1,0 +1,180 @@
+{
+  "schema": 1,
+  "name": "Runemaster Unleashed Flame Glyph direct hit scales with 0.35 of spell power",
+  "contract": "Flame Glyph 520091 / Unleashed Flame Glyph 520097 tooltip: 'Deals ${$520097m1*$<scalingbp>+$spfi*0.35} Fire Damage'; the live spell export and the server DBC text agree on 0.35 direct and .1 periodic. One Thaumaturgy 804550 unleashes the glyph on the dummy: at spell power 0 the direct hit is 273 = int(250 x 0.98743) x 1.11 (class tuning aura 887020 effect 0, +11% against creatures); at spell power 20000 it is (246 + 0.35 x 20000) x 1.11 = 8043, where the former 0.65 row gave 14703. Penetration 823764 removes partial resists; 984954 effect 1 removes spell crits. One direct hit is read, before any periodic tick.",
+  "timeout_ms": 120000,
+  "players": [
+    {
+      "id": "caster",
+      "race": 1,
+      "class": 32,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "spell_power": 20000
+    },
+    {
+      "id": "caster_zero",
+      "race": 1,
+      "class": 32,
+      "level": 60,
+      "spell_hit_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "dummy",
+      "owner": "caster",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "distance": 10,
+      "stationary": true,
+      "min_level_armor": true
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let spawn AI and level scaling settle",
+      "ms": 5000
+    },
+    {
+      "action": "add_item",
+      "actor": "caster",
+      "item": 2535
+    },
+    {
+      "action": "equip",
+      "actor": "caster",
+      "item": 2535,
+      "slot": 15
+    },
+    {
+      "action": "add_item",
+      "actor": "caster_zero",
+      "item": 2535
+    },
+    {
+      "action": "equip",
+      "actor": "caster_zero",
+      "item": 2535,
+      "slot": 15
+    },
+    {
+      "action": "learn",
+      "actor": "caster",
+      "spell": 804550
+    },
+    {
+      "action": "learn",
+      "actor": "caster_zero",
+      "spell": 804550
+    },
+    {
+      "action": "learn",
+      "actor": "caster",
+      "spell": 520091
+    },
+    {
+      "action": "learn",
+      "actor": "caster_zero",
+      "spell": 520091
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 520091,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 984954,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster_zero",
+      "spell": 520091,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster_zero",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster_zero",
+      "spell": 984954,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "label": "Thaumaturgy unleashes the Flame Glyph at spell power 0",
+      "actor": "caster_zero",
+      "spell": 804550,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 1100
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: one direct Unleashed Flame Glyph hit at spell power 0",
+      "actor": "caster_zero",
+      "metric": "spell_damage_count",
+      "spell": 520097,
+      "target": "dummy",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the base part is 273 at spell power 0",
+      "actor": "caster_zero",
+      "metric": "spell_damage_total",
+      "spell": 520097,
+      "target": "dummy",
+      "min": 270,
+      "max": 276
+    },
+    {
+      "action": "cast",
+      "label": "Thaumaturgy unleashes the Flame Glyph at spell power 20000",
+      "actor": "caster",
+      "spell": 804550,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 1100
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: one direct Unleashed Flame Glyph hit at spell power 20000",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 520097,
+      "target": "dummy",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: 0.35 of spell power, 8043 (0.65 gave 14703)",
+      "actor": "caster",
+      "metric": "spell_damage_total",
+      "spell": 520097,
+      "target": "dummy",
+      "min": 7900,
+      "max": 8200
+    }
+  ]
+}

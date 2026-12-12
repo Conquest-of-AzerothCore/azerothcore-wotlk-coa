@@ -16,6 +16,7 @@
  */
 
 #include "ArenaSpectator.h"
+#include "AscensionMergedAuraIcons.h"
 #include "CellImpl.h"
 #include "Common.h"
 #include "GameTime.h"
@@ -47,7 +48,8 @@ static constexpr int32 UPDATE_TARGET_MAP_INTERVAL = 500;
 
 AuraApplication::AuraApplication(Unit* target, Unit* caster, Aura* aura, uint8 effMask):
     _target(target), _base(aura), _removeMode(AURA_REMOVE_NONE), _slot(MAX_AURAS),
-    _flags(AFLAG_NONE), _effectsToApply(effMask), _needClientUpdate(false), _disableMask(0)
+    _flags(AFLAG_NONE), _effectsToApply(effMask), _needClientUpdate(false), _combatLogShown(false),
+    _combatLogStacks(0), _disableMask(0)
 {
     ASSERT(GetTarget() && GetBase());
 
@@ -82,6 +84,7 @@ AuraApplication::AuraApplication(Unit* target, Unit* caster, Aura* aura, uint8 e
             _slot = slot;
             GetTarget()->SetVisibleAura(slot, this);
             SetNeedClientUpdate();
+            Ascension::MergedAuraIcons::RefreshShownIcon(*this);
             LOG_DEBUG("spells.aura", "Aura: {} Effect: {} put to unit visible auras slot: {}", GetBase()->GetId(), GetEffectMask(), slot);
         }
         else
@@ -119,6 +122,7 @@ void AuraApplication::_Remove()
     {
         GetTarget()->RemoveVisibleAura(slot);
         ClientUpdate(true);
+        Ascension::MergedAuraIcons::RefreshShownIcon(*this);
     }
 }
 
@@ -198,6 +202,13 @@ void AuraApplication::BuildUpdatePacket(ByteBuffer& data, bool remove) const
     ASSERT(_target->GetVisibleAura(_slot));
 
     Aura const* aura = GetBase();
+    // CoA: auras that share one buff icon send it once, with the number of applications as its stack count.
+    Ascension::MergedAuraIcons::SentIcon const mergedIcon = Ascension::MergedAuraIcons::Resolve(*this);
+    if (mergedIcon.hidden)
+    {
+        data << uint32(0);
+        return;
+    }
     data << uint32(aura->GetId());
     uint32 flags = _flags;
     if (aura->GetMaxDuration() > 0 && !aura->GetSpellInfo()->HasAttribute(SPELL_ATTR5_DO_NOT_DISPLAY_DURATION))
@@ -211,7 +222,8 @@ void AuraApplication::BuildUpdatePacket(ByteBuffer& data, bool remove) const
     data << uint8(aura->GetCasterLevel());
     // send stack amount for aura which could be stacked (never 0 - causes incorrect display) or charges
     // stack amount has priority over charges (checked on retail with spell 50262)
-    data << uint8(aura->GetSpellInfo()->StackAmount ? aura->GetStackAmount() : aura->GetCharges());
+    data << uint8(mergedIcon.merged ? mergedIcon.count
+        : aura->GetSpellInfo()->StackAmount ? aura->GetStackAmount() : aura->GetCharges());
 
     if (!(flags & AFLAG_CASTER))
         data << aura->GetCasterGUID().WriteAsPacked();
@@ -239,6 +251,20 @@ void AuraApplication::ClientUpdate(bool remove)
 
     sScriptMgr->OnSendAuraUpdate(_target, nullptr, this, remove);
     _target->SendMessageToSet(&data, true);
+
+    if (Map* map = _target->FindMap(); map && map->IsCombatLoggingEnabled())
+    {
+        Aura const* aura = GetBase();
+        uint8 const shownCount = aura->GetSpellInfo()->StackAmount ? aura->GetStackAmount() : aura->GetCharges();
+        uint8 const stacks = remove ? 0 : shownCount;
+        CombatLogAuraOp const op = remove ? CombatLogAuraOp::Removed
+            : !_combatLogShown ? CombatLogAuraOp::Applied
+            : stacks != _combatLogStacks ? CombatLogAuraOp::Dose : CombatLogAuraOp::Refreshed;
+        _combatLogShown = !remove;
+        _combatLogStacks = stacks;
+        sScriptMgr->OnCombatLogAura(map, aura->GetCaster(), aura->GetCasterGUID(), _target, aura->GetId(), op, stacks,
+            !IsPositive());
+    }
 }
 
 uint8 Aura::BuildEffectMaskForOwner(SpellInfo const* spellProto, uint8 avalibleEffectMask, WorldObject* owner)
@@ -960,7 +986,17 @@ bool Aura::ModCharges(int32 num, AuraRemoveMode removeMode)
 
 void Aura::SetStackAmount(uint8 stackAmount)
 {
+    uint8 const oldStackAmount = m_stackAmount;
     m_stackAmount = stackAmount;
+    if (oldStackAmount != stackAmount)
+    {
+        std::list<AuraApplication*> changed;
+        GetApplicationList(changed);
+        for (AuraApplication* application : changed)
+            if (!application->GetRemoveMode())
+                sScriptMgr->OnAuraStackAmountChange(application->GetTarget(), this, oldStackAmount);
+    }
+
     Unit* caster = GetCaster();
 
     if (!caster)
@@ -2050,6 +2086,10 @@ bool Aura::CanStackWith(Aura const* existingAura) const
     {
         // xinef: desecration lag fix - bound this condition to periodics
         if (sameCaster && GetSpellInfo()->Id == existingSpellInfo->Id && GetSpellInfo()->HasAura(SPELL_AURA_PERIODIC_DAMAGE))
+            return false;
+        // CoA: a target takes ticks from one Reaper Deathwind (800174, 502989-503000) per caster.
+        uint32 const id = GetSpellInfo()->Id;
+        if (sameCaster && id == existingSpellInfo->Id && (id == 800174 || (id >= 502989 && id <= 503000)))
             return false;
         return true;
     }

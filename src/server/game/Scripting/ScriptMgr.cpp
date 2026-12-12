@@ -57,6 +57,7 @@ namespace
         ScriptTypeInfo<BGScript,                  ALLBATTLEGROUNDHOOK_END, false,     true>,
         ScriptTypeInfo<BattlegroundMapScript,     0,                       true,      true>,
         ScriptTypeInfo<BattlegroundScript,        0,                       true,      true>,
+        ScriptTypeInfo<CombatLogScript,           COMBATLOGHOOK_END>,
         ScriptTypeInfo<CommandSC,                 ALLCOMMANDHOOK_END,      false,     true>,
         ScriptTypeInfo<CommandScript,             0,                       false,     true>,
         ScriptTypeInfo<ConditionScript,           0,                       true,      true>,
@@ -95,8 +96,8 @@ namespace
     // These counts mirror the four hand-maintained lists this consolidation
     // replaced. If a flag is mistyped or a type is added without its metadata,
     // the build fails here instead of silently drifting.
-    static_assert(Acore::size_v<ScriptRegistryTypes> == 49, "Update count when adding a script registry type");
-    static_assert(Acore::count_if<ScriptRegistryTypes>([]<typename Info>() { return Info::HasEnabledHooks; }) == 27, "Enabled-hook script type count changed");
+    static_assert(Acore::size_v<ScriptRegistryTypes> == 50, "Update count when adding a script registry type");
+    static_assert(Acore::count_if<ScriptRegistryTypes>([]<typename Info>() { return Info::HasEnabledHooks; }) == 28, "Enabled-hook script type count changed");
     static_assert(Acore::count_if<ScriptRegistryTypes>([]<typename Info>() { return Info::PromotedAfterDbLoad; }) == 14, "After-load script type count changed");
     static_assert(Acore::count_if<ScriptRegistryTypes>([]<typename Info>() { return Info::LegacyDbValidationCandidate; }) == 35, "Database-check script type count changed");
 }

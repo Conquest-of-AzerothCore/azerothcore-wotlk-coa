@@ -25,6 +25,7 @@ enum ReaperTalentSpells : uint32
     SPELL_HARVESTER_AMOUNT = 500283,
     SPELL_BLOOD_HARVEST = 504565,
     SPELL_UNDERWALK = 800797,
+    SPELL_REAPER_STEALTH_GHOST_VISUAL = 414054,
     SPELL_BEYOND_THE_VEIL = 804053,
     SPELL_BEYOND_THE_VEIL_BUFF = 560591,
     SPELL_FROM_THE_SHADOWS = 561099,
@@ -64,6 +65,7 @@ enum ReaperTalentSpells : uint32
     SPELL_TORMENTED_SOULS = 500483,
     SPELL_WEAKENED_SOUL = 803433,
     SPELL_LIFE_TAP = 706788,
+    SPELL_SPECTRAL_SMASH = 500492,
     SPELL_DOMINION = 803999,
     SPELL_DOMINION_ARMOR = 804000,
     SPELL_DARK_SOUL_STAMINA = 707091,
@@ -474,6 +476,17 @@ struct npc_ascension_reaper_spectral_warden : public ScriptedAI
 {
     explicit npc_ascension_reaper_spectral_warden(Creature* creature) : ScriptedAI(creature) { }
 
+    void UpdateAI(uint32) override
+    {
+        if (!UpdateVictim())
+            return;
+
+        if (!me->GetCurrentSpell(CURRENT_MELEE_SPELL) && !me->HasUnitState(UNIT_STATE_CASTING))
+            me->CastSpell(me->GetVictim(), SPELL_SPECTRAL_SMASH, false);
+
+        DoMeleeAttackIfReady();
+    }
+
     void DamageDealt(Unit*, uint32& damage, DamageEffectType, SpellSchoolMask) override
     {
         if (!damage)
@@ -645,6 +658,13 @@ public:
             (aura->GetId() != SPELL_UNDERWALK && aura->GetId() != SPELL_BEYOND_THE_VEIL))
             return;
 
+        if (aura->GetId() == SPELL_UNDERWALK)
+            if (Aura* spiritWorld = player->AddAura(SPELL_REAPER_STEALTH_GHOST_VISUAL, player))
+            {
+                spiritWorld->SetMaxDuration(-1);
+                spiritWorld->SetDuration(-1);
+            }
+
         if (player->HasAura(SPELL_UNDERWALK, player->GetGUID()) &&
             player->HasAura(SPELL_BEYOND_THE_VEIL, player->GetGUID()) &&
             !player->HasAura(SPELL_BEYOND_THE_VEIL_BUFF, player->GetGUID()))
@@ -662,6 +682,8 @@ public:
 
         if (aura->GetId() == SPELL_UNDERWALK || aura->GetId() == SPELL_BEYOND_THE_VEIL)
             player->RemoveAurasDueToSpell(SPELL_BEYOND_THE_VEIL_BUFF, player->GetGUID());
+        if (aura->GetId() == SPELL_UNDERWALK)
+            player->RemoveAurasDueToSpell(SPELL_REAPER_STEALTH_GHOST_VISUAL, player->GetGUID());
 
         if (!player->IsAlive() || !player->IsInWorld() || mode == AURA_REMOVE_BY_DEATH)
             return;

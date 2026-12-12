@@ -1,0 +1,298 @@
+{
+  "schema": 1,
+  "name": "Zul'Gurub: a Shade of Jin'do aims its Seeking Shadow Bolts at a player, never at a pet or guardian",
+  "contract": [
+    "The tester of 2026-12-01 (round 13): the Shades of Jin'do (14986) target pets, always the Pyromancer's",
+    "Phoenix. The shade's Seeking Shadow Bolts bar (2118556, 4 s) picked a random unit from its threat list, which",
+    "DoZoneInCombat fills with every player and the player's pets and guardians; the bar's cast focus sets the",
+    "shade's target (UNIT_FIELD_TARGET) to that unit and the bar's missile flies to it. On live every Seeking",
+    "Shadow Bolt lands on a player. A Warlock with an Imp (416) and three Mirror Images (31216, learned 55342)",
+    "summons a shade; in each of 8 bars the shade's target is the Warlock. Before the fix a bar picked the",
+    "Warlock 1 time in 5 while the images lived (30 s) and 1 in 2 after, so 8 player bars came by chance with",
+    "a probability below 4e-3 even without the images, about 2e-5 with them."
+  ],
+  "timeout_ms": 150000,
+  "location": {
+    "map": 0,
+    "x": -8914.0,
+    "y": -133.0,
+    "z": 80.6
+  },
+  "players": [
+    {
+      "id": "warlock",
+      "race": 1,
+      "class": 9,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "teleport",
+      "actor": "warlock",
+      "map": 309,
+      "x": -11515.8,
+      "y": -1275.48,
+      "z": 79.6621,
+      "o": 3.15905,
+      "ignore_access": true
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the Warlock is in Zul'Gurub",
+      "actor": "warlock",
+      "metric": "map_id",
+      "equals": 309,
+      "within_ms": 15000
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "set_health",
+      "actor": "warlock",
+      "value": 10000000,
+      "maximum": 10000000
+    },
+    {
+      "action": "learn",
+      "label": "Summon Imp",
+      "actor": "warlock",
+      "spell": 688
+    },
+    {
+      "action": "cast",
+      "label": "The Warlock summons the Imp",
+      "actor": "warlock",
+      "spell": 688
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Imp is summoned",
+      "actor": "warlock",
+      "metric": "pet_entry",
+      "equals": 416,
+      "within_ms": 15000
+    },
+    {
+      "action": "set_health",
+      "actor": "warlock",
+      "pet": true,
+      "value": 10000000,
+      "maximum": 10000000
+    },
+    {
+      "action": "learn",
+      "label": "Mirror Image",
+      "actor": "warlock",
+      "spell": 55342
+    },
+    {
+      "action": "cast",
+      "label": "The Warlock casts Mirror Image",
+      "actor": "warlock",
+      "spell": 55342
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the three Mirror Images are summoned",
+      "actor": "warlock",
+      "metric": "owned_creature_count",
+      "entry": 31216,
+      "min": 3,
+      "within_ms": 3000
+    },
+    {
+      "action": "summon",
+      "label": "The Warlock summons a Shade of Jin'do",
+      "actor": "warlock",
+      "entry": 14986,
+      "as": "shade",
+      "distance": 5
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the shade fights",
+      "actor": "shade",
+      "metric": "combat",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the shade casts Seeking Shadow Bolts (bar 1)",
+      "actor": "shade",
+      "metric": "cast_remaining_ms",
+      "spell": 2118556,
+      "min": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: bar 1 aims at the Warlock",
+      "actor": "shade",
+      "metric": "unit_target",
+      "target": "warlock",
+      "equals": 1
+    },
+    {
+      "action": "wait",
+      "label": "Let this bar end",
+      "ms": 4200
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the shade casts Seeking Shadow Bolts (bar 2)",
+      "actor": "shade",
+      "metric": "cast_remaining_ms",
+      "spell": 2118556,
+      "min": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: bar 2 aims at the Warlock",
+      "actor": "shade",
+      "metric": "unit_target",
+      "target": "warlock",
+      "equals": 1
+    },
+    {
+      "action": "wait",
+      "label": "Let this bar end",
+      "ms": 4200
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the shade casts Seeking Shadow Bolts (bar 3)",
+      "actor": "shade",
+      "metric": "cast_remaining_ms",
+      "spell": 2118556,
+      "min": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: bar 3 aims at the Warlock",
+      "actor": "shade",
+      "metric": "unit_target",
+      "target": "warlock",
+      "equals": 1
+    },
+    {
+      "action": "wait",
+      "label": "Let this bar end",
+      "ms": 4200
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the shade casts Seeking Shadow Bolts (bar 4)",
+      "actor": "shade",
+      "metric": "cast_remaining_ms",
+      "spell": 2118556,
+      "min": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: bar 4 aims at the Warlock",
+      "actor": "shade",
+      "metric": "unit_target",
+      "target": "warlock",
+      "equals": 1
+    },
+    {
+      "action": "wait",
+      "label": "Let this bar end",
+      "ms": 4200
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the shade casts Seeking Shadow Bolts (bar 5)",
+      "actor": "shade",
+      "metric": "cast_remaining_ms",
+      "spell": 2118556,
+      "min": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: bar 5 aims at the Warlock",
+      "actor": "shade",
+      "metric": "unit_target",
+      "target": "warlock",
+      "equals": 1
+    },
+    {
+      "action": "wait",
+      "label": "Let this bar end",
+      "ms": 4200
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the shade casts Seeking Shadow Bolts (bar 6)",
+      "actor": "shade",
+      "metric": "cast_remaining_ms",
+      "spell": 2118556,
+      "min": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: bar 6 aims at the Warlock",
+      "actor": "shade",
+      "metric": "unit_target",
+      "target": "warlock",
+      "equals": 1
+    },
+    {
+      "action": "wait",
+      "label": "Let this bar end",
+      "ms": 4200
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the shade casts Seeking Shadow Bolts (bar 7)",
+      "actor": "shade",
+      "metric": "cast_remaining_ms",
+      "spell": 2118556,
+      "min": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: bar 7 aims at the Warlock",
+      "actor": "shade",
+      "metric": "unit_target",
+      "target": "warlock",
+      "equals": 1
+    },
+    {
+      "action": "wait",
+      "label": "Let this bar end",
+      "ms": 4200
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the shade casts Seeking Shadow Bolts (bar 8)",
+      "actor": "shade",
+      "metric": "cast_remaining_ms",
+      "spell": 2118556,
+      "min": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: bar 8 aims at the Warlock",
+      "actor": "shade",
+      "metric": "unit_target",
+      "target": "warlock",
+      "equals": 1
+    }
+  ]
+}

@@ -107,7 +107,7 @@ namespace coa_zg
         SpellNonMeleeDamage log(caster, target, info, school);
         log.absorb = dmg.GetAbsorb();
         log.resist = dmg.GetResist();
-        log.damage = std::min<uint32>(dmg.GetDamage(), target->GetHealth());
+        log.damage = dmg.GetDamage();
         caster->SendSpellNonMeleeDamageLog(&log);
         Unit::DealDamage(caster, target, log.damage, nullptr, SPELL_DIRECT_DAMAGE, school, info, false);
     }

@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "name": "Ghost Form shows the ghost model, not the placeholder pig (#1492)",
+  "contract": [
+    "Issue #1492: Ghost Form 561083 turned the Reaper into a pig. Its effect 0 is SPELL_AURA_TRANSFORM to creature",
+    "841213, which had no creature_template, so the transform fell back to display 16358, the pig. PR #1417 added",
+    "the template with creature_template_model display 5430 (Creature\\Ghost\\Ghost.mdx). A level 24 Reaper",
+    "outdoors casts Ghost Form: the display is 5430. Cancelling the form returns the Reaper's own display."
+  ],
+  "timeout_ms": 90000,
+  "players": [
+    {"id": "reaper", "race": 1, "class": 30, "level": 24}
+  ],
+  "steps": [
+    {"action": "wait", "ms": 3000},
+    {"action": "learn", "actor": "reaper", "spell": 561083},
+    {"action": "snapshot", "actor": "reaper", "metric": "display_id", "save_as": "own_display"},
+    {"action": "assert", "actor": "reaper", "metric": "aura", "spell": 561083, "equals": 0,
+     "label": "SETUP: no Ghost Form yet"},
+    {"action": "cast", "actor": "reaper", "spell": 561083},
+    {"action": "assert", "actor": "reaper", "metric": "aura", "spell": 561083, "equals": 1, "within_ms": 4000,
+     "label": "SETUP: Ghost Form is up"},
+    {"action": "assert", "actor": "reaper", "metric": "display_id", "equals": 5430,
+     "label": "the Reaper wears the ghost display"},
+    {"action": "cancel_aura", "actor": "reaper", "spell": 561083},
+    {"action": "assert", "actor": "reaper", "metric": "aura", "spell": 561083, "equals": 0, "within_ms": 2000,
+     "label": "Ghost Form ends"},
+    {"action": "assert", "actor": "reaper", "metric": "display_id", "relative_to": "own_display", "equals": 0,
+     "label": "the Reaper's own display returns"}
+  ]
+}

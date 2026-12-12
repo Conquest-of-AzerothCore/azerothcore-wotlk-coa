@@ -33,3 +33,18 @@ ranged mode. In the ability mode a refusal after the trigger is the effect under
 
 Sun Cleric: Calm 804057 `shooter_ranged` (Auto Shot of a Witch Hunter enemy) and `shooter_ability` (Justice 572848 of a
 Sun Cleric enemy, the positive control).
+
+## A trigger on the caster and a moved caster (ADR 1497, provisional)
+
+Four optional keys, absent by default (the scenario and model are then unchanged):
+
+- `trigger_on`: `"enemy"` (default) or `"caster"`. With `"caster"` the entry's `target` is `caster`: a trigger the
+  caster casts on itself or on the ground around it (an area), with the enemy still the measuring actor.
+- `applied_on`: `"enemy"` (default) or `"caster"`: the unit on which the trigger aura (cast by the caster) is read
+  1000 ms after the trigger; its absence voids the trial.
+- `caster_relocate` (`[dx, dy]`) with `relocated_yd` (`[least, most]`), both or neither: after the trigger has landed
+  the caster moves by `[dx, dy]` yards (an area it left stays where it was cast) and the enemy's `distance_2d` to it
+  is read; outside `relocated_yd` the trial is void. The applied read and the enemy's ability cast follow the move.
+
+Venomancer: Shadra's Lair 804978 `lair_into` (enemy outside, aura read on the caster), `lair_out` (enemy inside, the
+caster moved out) and `lair_inside` (both inside, the cast goes), an enemy Venomancer's Serpent's Fang 800946.

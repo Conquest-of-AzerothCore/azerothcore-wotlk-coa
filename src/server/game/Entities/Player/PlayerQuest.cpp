@@ -720,7 +720,8 @@ void Player::IncompleteQuest(uint32 quest_id)
 
 // A quest item is of no use once its quest is handed in. A drop stack can overshoot what the quest asks for, so the
 // whole lot goes, unless the item does something on its own (starts a quest, is used or is opened) or any other
-// quest asks for or hands out the same item, as the next quest of a chain may need it.
+// quest asks for or hands out the same item, as the next quest of a chain may need it. An unbound page keeps its
+// surplus, as it can still be read, sold or traded.
 static bool IsDiscardableQuestItem(ItemTemplate const* proto, uint32 questId)
 {
     bool const doesSomething = proto->StartQuest || proto->HasFlag(ITEM_FLAG_HAS_LOOT) ||
@@ -733,7 +734,7 @@ static bool IsDiscardableQuestItem(ItemTemplate const* proto, uint32 questId)
     if (proto->Bonding == BIND_QUEST_ITEM)
         return true;
 
-    if (proto->Class != ITEM_CLASS_QUEST)
+    if (proto->Class != ITEM_CLASS_QUEST || proto->PageText)
         return false;
 
     for (auto const& [otherId, other] : sObjectMgr->GetQuestTemplates())

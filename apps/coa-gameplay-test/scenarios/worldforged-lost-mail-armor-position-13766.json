@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "name": "Worldforged Lost Mail Armor stands on the Searing Gorge slope instead of under it (#13766)",
+  "contract": "#13766 reported the Lost Mail Armor pickup (gameobject entry 158307, guid 6941028) in Searing Gorge unreachable. 2026_09_23_05_worldforged_map.sql moved it 2.6 yd to the realm-map pin (-6914.6, -1172.4) and kept the height 145.953, which lies about 5.6 yd under the terrain there. rev_20261207_13766 restores the x/y of first-pass row 6900010 (2026_09_16_00, -6912.311, -1171.072), where that height stands on the ground. Expected: the pickup stands at that spot on the ground, is not covered and not under water.",
+  "timeout_ms": 60000,
+  "players": [
+    {
+      "id": "auditor",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the pickup stands at its first-pass realm spot instead of the pin 2.6 yd away",
+      "actor": "auditor",
+      "metric": "spawn_distance",
+      "guid": 6941028,
+      "spawn_type": "gameobject",
+      "x": -6912.311,
+      "y": -1171.072,
+      "z": 145.953,
+      "max": 0.1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the pickup stands on the ground instead of 5.6 yd under it",
+      "actor": "auditor",
+      "metric": "spawn_ground_gap",
+      "guid": 6941028,
+      "spawn_type": "gameobject",
+      "min": -0.5,
+      "max": 1.6
+    },
+    {
+      "action": "assert",
+      "label": "nothing solid covers the pickup",
+      "actor": "auditor",
+      "metric": "spawn_headroom",
+      "guid": 6941028,
+      "spawn_type": "gameobject",
+      "min": 3
+    },
+    {
+      "action": "assert",
+      "label": "the pickup is not under water",
+      "actor": "auditor",
+      "metric": "spawn_submerged",
+      "guid": 6941028,
+      "spawn_type": "gameobject",
+      "equals": 0
+    }
+  ]
+}

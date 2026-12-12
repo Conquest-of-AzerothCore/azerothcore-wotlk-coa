@@ -28,6 +28,8 @@ void ApplyContracts(SpellInfo* info)
         info->AttributesEx &= ~SPELL_ATTR1_NO_THREAT;
     if (id == 803493)
         info->Effects[EFFECT_0].ChainTarget = 0;
+    if (id == 805639 || id == 807447 || id == 570034 || id == 804252 || id == 680701)
+        info->AttributesEx3 |= SPELL_ATTR3_NOT_A_PROC;
     if (id == ValianceExtraAttack)
         info->ExcludeTargetAuraSpell = 0;
     if (id == ValianceMarker)
@@ -185,6 +187,8 @@ void ApplyContracts(SpellInfo* info)
     }
     if (id == 681506 || id == 707517 || id == 300325 || id == 680618 || id == 806458)
         dummy(0);
+    if (id == 561327)
+        info->Effects[EFFECT_0].Effect = SPELL_EFFECT_APPLY_AURA;
     if (id == 300343)
     {
         dummy(0);
@@ -192,7 +196,7 @@ void ApplyContracts(SpellInfo* info)
     }
     if (id == 707767)
         dummy(0);
-    if (id == 804032 || id == 680650)
+    if (id == 804032)
         dummy(1);
     if (id == 300353)
     {

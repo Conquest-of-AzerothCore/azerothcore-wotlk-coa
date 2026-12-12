@@ -130,9 +130,13 @@ void ArmedEventIsSingleUse()
 {
     PlayerEventState state;
     assert(!state.TakeArmed(7));
+    assert(!state.IsArmed(7));
     state.Arm(7, Row(EventType::HostilePull, 735));
+    assert(state.IsArmed(7));
+    assert(!state.IsArmed(8));
     std::optional<EventRow> armed = state.TakeArmed(7);
     assert(armed && armed->entry == 735);
+    assert(!state.IsArmed(7));
     assert(!state.TakeArmed(7));
 }
 
@@ -219,6 +223,20 @@ void PendingKillsKeepSameGuidOnOtherMapsApart()
     assert(easternKill && easternKill->first == 99 && easternKill->second.entry == 735);
     assert(kills.Size() == 0);
 }
+
+void IsValidDurationRules()
+{
+    static_assert(MaxDurationSeconds == 4294967);
+    assert(IsValidDuration(EventType::GiantFish, 0));
+    for (EventType const type : { EventType::HostilePull, EventType::RarePool })
+    {
+        assert(!IsValidDuration(type, 0));
+        assert(IsValidDuration(type, 1));
+        assert(IsValidDuration(type, MaxDurationSeconds));
+        assert(std::uint64_t(MaxDurationSeconds) * 1000 <= std::numeric_limits<std::uint32_t>::max());
+        assert(!IsValidDuration(type, MaxDurationSeconds + 1));
+    }
+}
 }
 
 int main()
@@ -234,6 +252,7 @@ int main()
     RollHitsRules();
     ResolveLootOwnerRules();
     IsValidEventTypeRules();
+    IsValidDurationRules();
     FilterGiantFishDropsFishTheCatchAreaLacks();
     ArmedEventIsSingleUse();
     LogoutKeepsARunningCooldown();

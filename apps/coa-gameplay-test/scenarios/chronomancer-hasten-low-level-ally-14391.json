@@ -1,0 +1,117 @@
+{
+  "schema": 1,
+  "name": "Hasten can be cast on allies more than 10 levels below it (#14391)",
+  "contract": "Hasten 801304 is a single-rank level-36 ally buff (SpellLevel 36, AscensionCustomClassData.h {22, 36, 801304}) with three positive auras 31/192/216 on TARGET_UNIT_TARGET_ALLY and EffectBasePoints 19 + 1 = 20 for each, no per-level points. The native aura scaling rule (Spell::prepare fills m_auraScaleMask for a player's positive aura without SPELL_ATTR2_ALLOW_LOW_LEVEL_BUFF; Spell::AddUnitTarget keeps a non-caster target only when its level + 10 >= 36) refused it on any ally below level 26 with SPELL_FAILED_LOWLEVEL. Owner ruling for #14391: Hasten may be cast on such allies, so the Chronomancer talent contracts set SPELL_ATTR2_ALLOW_LOW_LEVEL_BUFF on 801304. A level-60 Chronomancer casts Hasten on a level-30 ally (control, inside the rule) and, after a cooldown reset, on a level-20 ally: the second cast is not refused and the level-20 ally carries Hasten with the same 20% movement speed amount as the control.",
+  "timeout_ms": 60000,
+  "players": [
+    {
+      "id": "chrono",
+      "race": 1,
+      "class": 22,
+      "level": 60
+    },
+    {
+      "id": "level30",
+      "race": 1,
+      "class": 22,
+      "level": 30
+    },
+    {
+      "id": "level20",
+      "race": 1,
+      "class": 22,
+      "level": 20
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let login hooks settle",
+      "ms": 5000
+    },
+    {
+      "action": "learn",
+      "actor": "chrono",
+      "spell": 801304
+    },
+    {
+      "action": "cast",
+      "label": "Control: Hasten on the level-30 ally, within 10 levels of Hasten's level 36",
+      "actor": "chrono",
+      "spell": 801304,
+      "target": "level30"
+    },
+    {
+      "action": "assert",
+      "label": "Control: the level-30 ally receives Hasten",
+      "actor": "level30",
+      "metric": "aura",
+      "spell": 801304,
+      "caster": "chrono",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "snapshot",
+      "label": "Control: Hasten's movement speed amount on the level-30 ally",
+      "actor": "level30",
+      "metric": "aura_amount",
+      "spell": 801304,
+      "caster": "chrono",
+      "effect": 0,
+      "save_as": "control_speed"
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "chrono",
+      "spell": 801304
+    },
+    {
+      "action": "cast",
+      "label": "Hasten on the level-20 ally, 16 levels below Hasten's level 36",
+      "actor": "chrono",
+      "spell": 801304,
+      "target": "level20"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the cast is not refused as SPELL_FAILED_LOWLEVEL",
+      "actor": "chrono",
+      "metric": "cast_failure",
+      "spell": 801304,
+      "equals": 0,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the level-20 ally receives Hasten",
+      "actor": "level20",
+      "metric": "aura",
+      "spell": 801304,
+      "caster": "chrono",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "The level-20 ally gets the same movement speed amount as the level-30 ally (not scaled down)",
+      "actor": "level20",
+      "metric": "aura_amount",
+      "spell": 801304,
+      "caster": "chrono",
+      "effect": 0,
+      "relative_to": "control_speed",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "The amount is Hasten's own 20% (EffectBasePoints 19 + 1)",
+      "actor": "level20",
+      "metric": "aura_amount",
+      "spell": 801304,
+      "caster": "chrono",
+      "effect": 0,
+      "equals": 20
+    }
+  ]
+}

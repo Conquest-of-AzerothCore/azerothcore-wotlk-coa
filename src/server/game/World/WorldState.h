@@ -19,9 +19,11 @@
 #define WORLD_STATE_H
 
 #include "AreaDefines.h"
+#include "DatabaseEnvFwd.h"
 #include "Player.h"
 #include "WorldStateDefines.h"
 #include <atomic>
+#include <mutex>
 
 enum WorldStateCondition
 {
@@ -289,6 +291,7 @@ class WorldState
         void Load();
         void LoadWorldStates();
         void setWorldState(uint32 index, uint64 value);
+        void clearWorldStateIfPresent(uint32 index);
         [[nodiscard]] uint64 getWorldState(uint32 index) const;
         void Save(WorldStateSaveIds saveId);
         void SaveHelper(std::string& stringToSave, WorldStateSaveIds saveId);
@@ -309,7 +312,10 @@ class WorldState
         void SetSunwellGateCounter(SunwellGateCounters index, uint32 value);
     private:
         typedef std::map<uint32, uint64> WorldStatesMap;
+        mutable std::mutex _worldStatesMutex;
         WorldStatesMap _worldstates;
+        std::map<uint32, TransactionFuture> _worldStateWrites;
+        void setWorldStateUnlocked(uint32 index, uint64 value);
         void SendWorldstateUpdate(std::mutex& mutex, GuidVector const& guids, uint32 value, uint32 worldStateId);
         void StopSunsReachPhase(bool forward);
         void StartSunsReachPhase(bool initial = false);

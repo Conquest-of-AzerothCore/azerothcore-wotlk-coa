@@ -8,6 +8,11 @@ total) of the control phase then does not enter the treatment reading, so a rati
 events with one cast's events. Both phases must cast the trigger, and no setup cast may repeat it (the trigger cast
 marks the phase). It cannot difference a summed or windowed reading. Absent, the scenario is unchanged.
 
+A setup cast may repeat the trigger (ADR 1667, provisional): each phase then starts at its last trigger cast before its
+judged reading, so the setup cast's own events stay out of the reading. Without such a setup cast the first trigger
+cast of each phase still marks it. Stormbringer: Predictable Weather 807233 `second_not_instant` (Storm Alert 707905
+goes off within 600 ms once with the talent known, +1, and a later one, cast after a setup Storm Alert, does not, +0).
+
 Named point: `fixtures` (the snapshots and the relative reads; it runs after `ratio_to_metric` has added the bases).
 
 Witch Doctor: Puppeteer's Threads 92084 `stored_share` (the released 572837 hit over the Malefic Wrath hit that fed

@@ -6,6 +6,8 @@
 #include "Mail.h"
 #include "Random.h"
 #include "AllCreatureScript.h"
+#include "Pet.h"
+#include "PetScript.h"
 #include "AccountScript.h"
 #include "AscensionPersonalBank.h"
 #include "AscensionHighRisk.h"
@@ -47,15 +49,16 @@ namespace CoAChallenges
 
     bool UsesCoreProfessionXP(Player* player)
     {
-        return player && ActiveChallenges(player->GetGUID().GetCounter()).contains(167);
+        return player && HasActiveChallenge(player->GetGUID().GetCounter(), 167);
     }
 
     bool EarnsHalfExperience(Player* player)
     {
         if (!player)
             return false;
-        std::set<uint32> const active = ActiveChallenges(player->GetGUID().GetCounter());
-        return active.contains(CHALLENGE_SLOW_AND_STEADY) || active.contains(CHALLENGE_PRESTIGE_SLOW_AND_STEADY);
+        uint32 const guid = player->GetGUID().GetCounter();
+        return HasActiveChallenge(guid, CHALLENGE_SLOW_AND_STEADY)
+            || HasActiveChallenge(guid, CHALLENGE_PRESTIGE_SLOW_AND_STEADY);
     }
 
     // Heal-path helpers (defined below, used by HealBlocked earlier in this TU).
@@ -84,6 +87,7 @@ namespace CoAChallenges
 
     std::mutex SpellbindMutex;
     std::unordered_map<uint32, SpellbindMark> SpellbindState;
+    std::atomic<uint32> SpellbindStateCount{0};
 
     // Mark death queued from the spell CheckCast hook and applied on the
     // player's next update, so no world mutation happens inside Spell::CheckCast.
@@ -95,6 +99,7 @@ namespace CoAChallenges
         std::string name;
     };
     std::unordered_map<uint32, SpellbindPendingKill> SpellbindPendingKills;
+    std::atomic<uint32> SpellbindPendingCount{0};
 
     void SpellbindClear(uint32 guid);
     void SendSpellActivationShow(Player* player, uint32 spellId);
@@ -268,6 +273,7 @@ namespace CoAChallenges
         SpellbindMark& m = SpellbindState[guid];
         m.challengeId = cid; m.level = level; m.intervalMs = interval;
         m.failable = failable; m.ms = 0; m.spellId = 0;
+        SpellbindStateCount.store(uint32(SpellbindState.size()), std::memory_order_relaxed);
     }
 
     // Called on activation with the challenge just started.
@@ -287,8 +293,12 @@ namespace CoAChallenges
     {
         if (!player)
             return;
+        if (SpellbindStateCount.load(std::memory_order_relaxed) == 0
+            && SpellbindPendingCount.load(std::memory_order_relaxed) == 0)
+            return;
         uint32 guid = player->GetGUID().GetCounter();
         uint32 spell = 0;
+        if (SpellbindStateCount.load(std::memory_order_relaxed) != 0)
         {
             std::lock_guard<std::mutex> lock(SpellbindMutex);
             auto it = SpellbindState.find(guid);
@@ -302,7 +312,11 @@ namespace CoAChallenges
 
     void SpellbindUpdate(Player* player, uint32 diff)
     {
+        if (!player || SpellbindStateCount.load(std::memory_order_relaxed) == 0)
+            return;
         uint32 guid = player->GetGUID().GetCounter();
+        if (CoAFastFlags::HasNoChallenge(FastFlagsLoad(guid)))
+            return;
         uint32 newMark = 0;
         uint32 oldMark = 0;
         {
@@ -368,16 +382,23 @@ namespace CoAChallenges
     // the interval rerolls it (otherwise the player could reroll it at will).
     bool SpellbindConsumeMark(uint32 guid, uint32 spellId, SpellbindMark& out, bool consume)
     {
-        // A sibling spell id with the same display name counts (Ascension
-        // abilities like "Darkslayer" have several internal ids).
-        SpellInfo const* castInfo = sSpellMgr->GetSpellInfo(spellId);
-        std::string const castName = (castInfo && castInfo->SpellName[0]) ? castInfo->SpellName[0] : "";
+        if (SpellbindStateCount.load(std::memory_order_relaxed) == 0)
+            return false;
+        if (CoAFastFlags::HasNoChallenge(FastFlagsLoad(guid)))
+            return false;
         std::lock_guard<std::mutex> lock(SpellbindMutex);
         auto it = SpellbindState.find(guid);
         if (it == SpellbindState.end() || !it->second.spellId)
             return false;
-        bool const match = (it->second.spellId == spellId)
-            || (!it->second.name.empty() && it->second.name == castName);
+        bool match = (it->second.spellId == spellId);
+        if (!match && !it->second.name.empty())
+        {
+            // A sibling spell id with the same display name counts (Ascension
+            // abilities like "Darkslayer" have several internal ids).
+            SpellInfo const* castInfo = sSpellMgr->GetSpellInfo(spellId);
+            if (castInfo && castInfo->SpellName[0])
+                match = (std::string_view(it->second.name) == std::string_view(castInfo->SpellName[0]));
+        }
         if (!match)
             return false;
         out = it->second;
@@ -403,24 +424,32 @@ namespace CoAChallenges
 
     void SpellbindClear(uint32 guid)
     {
+        if (SpellbindStateCount.load(std::memory_order_relaxed) == 0
+            && SpellbindPendingCount.load(std::memory_order_relaxed) == 0)
+            return;
         std::lock_guard<std::mutex> lock(SpellbindMutex);
         SpellbindState.erase(guid);
         SpellbindPendingKills.erase(guid);
+        SpellbindStateCount.store(uint32(SpellbindState.size()), std::memory_order_relaxed);
+        SpellbindPendingCount.store(uint32(SpellbindPendingKills.size()), std::memory_order_relaxed);
     }
 
     void SpellbindQueueKill(uint32 guid, SpellbindPendingKill const& kill)
     {
         std::lock_guard<std::mutex> lock(SpellbindMutex);
         SpellbindPendingKills[guid] = kill;
+        SpellbindPendingCount.store(uint32(SpellbindPendingKills.size()), std::memory_order_relaxed);
     }
 
     // Applies a mark death queued by the cast hook, on the player's own update
     // (map thread). FailChallenge + lethal damage run here, not inside CheckCast.
     void SpellbindProcessPending(Player* player)
     {
-        if (!player)
+        if (!player || SpellbindPendingCount.load(std::memory_order_relaxed) == 0)
             return;
         uint32 guid = player->GetGUID().GetCounter();
+        if (CoAFastFlags::HasNoChallenge(FastFlagsLoad(guid)))
+            return;
         SpellbindPendingKill kill;
         {
             std::lock_guard<std::mutex> lock(SpellbindMutex);
@@ -429,6 +458,7 @@ namespace CoAChallenges
                 return;
             kill = it->second;
             SpellbindPendingKills.erase(it);
+            SpellbindPendingCount.store(uint32(SpellbindPendingKills.size()), std::memory_order_relaxed);
         }
         // Attribute the death to the mechanic (otherwise the recap/broadcast
         // shows "Unknown"), then fail the challenge and apply the lethal damage.
@@ -517,6 +547,7 @@ namespace CoAChallenges
     // hook stays cheap).
     std::mutex BreathMutex;
     std::unordered_set<uint32> InvertedBreathGuids;
+    std::atomic<uint32> InvertedBreathCount{0};
 
     void RefreshInvertedBreathTracking(Player* player)
     {
@@ -530,24 +561,27 @@ namespace CoAChallenges
             InvertedBreathGuids.insert(guid);
         else
             InvertedBreathGuids.erase(guid);
+        InvertedBreathCount.store(uint32(InvertedBreathGuids.size()), std::memory_order_relaxed);
     }
 
     void TrackInvertedBreath(Player* player, uint32 challengeID)
     {
         if (!player)
             return;
-        if (!RuleListContains(ChallengeRules(challengeID), "CHALLENGE_RULES_TYPE_INVERTED_BREATH"))
+        if (!ChallengeHasRule(challengeID, "CHALLENGE_RULES_TYPE_INVERTED_BREATH"))
             return;
         std::lock_guard<std::mutex> lock(BreathMutex);
         InvertedBreathGuids.insert(player->GetGUID().GetCounter());
+        InvertedBreathCount.store(uint32(InvertedBreathGuids.size()), std::memory_order_relaxed);
     }
 
     void UntrackInvertedBreath(Player* player)
     {
-        if (!player)
+        if (!player || InvertedBreathCount.load(std::memory_order_relaxed) == 0)
             return;
         std::lock_guard<std::mutex> lock(BreathMutex);
         InvertedBreathGuids.erase(player->GetGUID().GetCounter());
+        InvertedBreathCount.store(uint32(InvertedBreathGuids.size()), std::memory_order_relaxed);
     }
 
     // ---- Regeneration rules (Inn-Sane family) ------------------------------
@@ -557,6 +591,7 @@ namespace CoAChallenges
     // other trackers. "UNLESS_RESTED" variants allow regen inside a rest area.
     std::mutex RegenMutex;
     std::unordered_map<uint32, uint32> RegenRuleMask; // guid -> bitmask
+    std::atomic<uint32> RegenRuleCount{0};
 
     enum RegenRuleBit : uint32
     {
@@ -608,32 +643,39 @@ namespace CoAChallenges
                 RegenRuleMask[guid] = mask;
             else
                 RegenRuleMask.erase(guid);
+            RegenRuleCount.store(uint32(RegenRuleMask.size()), std::memory_order_relaxed);
         }
         player->UpdateManaRegen();
     }
 
     void UntrackRegen(Player* player)
     {
-        if (!player)
+        if (!player || RegenRuleCount.load(std::memory_order_relaxed) == 0)
             return;
         std::lock_guard<std::mutex> lock(RegenMutex);
         RegenRuleMask.erase(player->GetGUID().GetCounter());
+        RegenRuleCount.store(uint32(RegenRuleMask.size()), std::memory_order_relaxed);
+    }
+
+    uint32 RegenRuleMaskFor(Player* player)
+    {
+        if (!player || RegenRuleCount.load(std::memory_order_relaxed) == 0)
+            return 0;
+        uint32 const guid = player->GetGUID().GetCounter();
+        if (CoAFastFlags::HasNoChallenge(FastFlagsLoad(guid)))
+            return 0;
+        std::lock_guard<std::mutex> lock(RegenMutex);
+        auto it = RegenRuleMask.find(guid);
+        return it == RegenRuleMask.end() ? 0 : it->second;
     }
 
     // Called from the core regen tick (Player::Regenerate / RegenerateHealth).
     // Must stay DB-free: only reads the cached mask + the resting flag.
     bool RegenBlocked(Player* player, int32 power)
     {
-        if (!player)
+        uint32 const mask = RegenRuleMaskFor(player);
+        if (!mask)
             return false;
-        uint32 mask;
-        {
-            std::lock_guard<std::mutex> lock(RegenMutex);
-            auto it = RegenRuleMask.find(player->GetGUID().GetCounter());
-            if (it == RegenRuleMask.end())
-                return false;
-            mask = it->second;
-        }
         bool const rested = player->HasPlayerFlag(PLAYER_FLAGS_RESTING);
         if (power == POWER_HEALTH)
             return (mask & REGEN_HEALTH) != 0
@@ -650,16 +692,9 @@ namespace CoAChallenges
     // Cache-only so it stays cheap in the heal path.
     bool HealBlocked(Player* player)
     {
-        if (!player)
+        uint32 const mask = RegenRuleMaskFor(player);
+        if (!mask)
             return false;
-        uint32 mask;
-        {
-            std::lock_guard<std::mutex> lock(RegenMutex);
-            auto it = RegenRuleMask.find(player->GetGUID().GetCounter());
-            if (it == RegenRuleMask.end())
-                return false;
-            mask = it->second;
-        }
         bool const rested = player->HasPlayerFlag(PLAYER_FLAGS_RESTING);
         bool blocked = (mask & REGEN_NO_HEALING) != 0
             || (!rested && (mask & REGEN_HEAL_RESTED) != 0);
@@ -674,11 +709,7 @@ namespace CoAChallenges
     // safe in the per-spell-cast hook.
     bool RuleMaskHas(Player* player, uint32 bit)
     {
-        if (!player)
-            return false;
-        std::lock_guard<std::mutex> lock(RegenMutex);
-        auto it = RegenRuleMask.find(player->GetGUID().GetCounter());
-        return it != RegenRuleMask.end() && (it->second & bit) != 0;
+        return (RegenRuleMaskFor(player) & bit) != 0;
     }
 
     // NO_ENERGIZING (always) / NO_ENERGIZING_UNLESS_RESTED (outside rest):
@@ -686,16 +717,9 @@ namespace CoAChallenges
     // passive regeneration. Called from Unit::EnergizeBySpell.
     bool EnergizeBlocked(Player* player)
     {
-        if (!player)
+        uint32 const mask = RegenRuleMaskFor(player);
+        if (!mask)
             return false;
-        uint32 mask;
-        {
-            std::lock_guard<std::mutex> lock(RegenMutex);
-            auto it = RegenRuleMask.find(player->GetGUID().GetCounter());
-            if (it == RegenRuleMask.end())
-                return false;
-            mask = it->second;
-        }
         bool const rested = player->HasPlayerFlag(PLAYER_FLAGS_RESTING);
         return (mask & REGEN_ENERGIZE) != 0
             || (!rested && (mask & REGEN_ENERGIZE_RESTED) != 0);
@@ -711,22 +735,27 @@ namespace CoAChallenges
         uint32 power[5] = {};   // POWER_MANA .. POWER_HAPPINESS
     };
     std::unordered_map<uint32, LevelUpSnapshot> LevelUpSnapshots;
+    std::atomic<uint32> LevelUpSnapshotCount{0};
 
     void SnapshotLevelUp(Player* player)
     {
-        if (!player)
+        if (!player || !ChallengesEnabled())
+            return;
+        uint32 const guid = player->GetGUID().GetCounter();
+        if (!PlayerHasAnyChallengeOrRuleMode(guid))
             return;
         LevelUpSnapshot s;
         s.health = player->GetHealth();
         for (uint32 p = POWER_MANA; p <= POWER_HAPPINESS; ++p)
             s.power[p] = player->GetPower(Powers(p));
         std::lock_guard<std::mutex> lock(LevelUpMutex);
-        LevelUpSnapshots[player->GetGUID().GetCounter()] = s;
+        LevelUpSnapshots[guid] = s;
+        LevelUpSnapshotCount.store(uint32(LevelUpSnapshots.size()), std::memory_order_relaxed);
     }
 
     void RestoreLevelUpRegen(Player* player)
     {
-        if (!player)
+        if (!player || LevelUpSnapshotCount.load(std::memory_order_relaxed) == 0)
             return;
         uint32 guid = player->GetGUID().GetCounter();
         LevelUpSnapshot s;
@@ -737,6 +766,7 @@ namespace CoAChallenges
                 return;
             s = it->second;
             LevelUpSnapshots.erase(it);
+            LevelUpSnapshotCount.store(uint32(LevelUpSnapshots.size()), std::memory_order_relaxed);
         }
         if (PlayerHasRule(player, "CHALLENGE_RULES_TYPE_NO_HEALTH_REGENERATION_ON_LEVEL_UP"))
             player->SetHealth(std::min(s.health, player->GetMaxHealth()));
@@ -749,10 +779,11 @@ namespace CoAChallenges
 
     void UntrackLevelUp(Player* player)
     {
-        if (!player)
+        if (!player || LevelUpSnapshotCount.load(std::memory_order_relaxed) == 0)
             return;
         std::lock_guard<std::mutex> lock(LevelUpMutex);
         LevelUpSnapshots.erase(player->GetGUID().GetCounter());
+        LevelUpSnapshotCount.store(uint32(LevelUpSnapshots.size()), std::memory_order_relaxed);
     }
 
     // ---- HIGH_RISK_ONLY -----------------------------------------------------
@@ -763,10 +794,11 @@ namespace CoAChallenges
     // deactivate/complete/fail) so the hot path stays DB-free.
     std::mutex HighRiskMutex;
     std::unordered_set<uint32> HighRiskGuids;
+    std::atomic<uint32> HighRiskCount{0};
 
     uint32 HighRiskAura()
     {
-        return sConfigMgr->GetOption<uint32>("CoAChallenges.HighRisk.Aura", 1004019);
+        return HighRiskAuraSetting.load(std::memory_order_relaxed);
     }
 
     void RefreshHighRiskTracking(Player* player)
@@ -781,18 +813,24 @@ namespace CoAChallenges
             HighRiskGuids.insert(guid);
         else
             HighRiskGuids.erase(guid);
+        HighRiskCount.store(uint32(HighRiskGuids.size()), std::memory_order_relaxed);
     }
 
     void UntrackHighRisk(Player* player)
     {
-        if (!player)
+        if (!player || HighRiskCount.load(std::memory_order_relaxed) == 0)
             return;
         std::lock_guard<std::mutex> lock(HighRiskMutex);
         HighRiskGuids.erase(player->GetGUID().GetCounter());
+        HighRiskCount.store(uint32(HighRiskGuids.size()), std::memory_order_relaxed);
     }
 
     bool HighRiskTracked(uint32 guid)
     {
+        if (HighRiskCount.load(std::memory_order_relaxed) == 0)
+            return false;
+        if (CoAFastFlags::HasNoChallenge(FastFlagsLoad(guid)))
+            return false;
         std::lock_guard<std::mutex> lock(HighRiskMutex);
         return HighRiskGuids.find(guid) != HighRiskGuids.end();
     }
@@ -810,8 +848,11 @@ namespace CoAChallenges
     {
         if (!player || !LevelScalingMaskCount.load(std::memory_order_relaxed))
             return 0;
+        uint32 const guid = player->GetGUID().GetCounter();
+        if (CoAFastFlags::HasNoChallenge(FastFlagsLoad(guid)))
+            return 0;
         std::lock_guard<std::mutex> lock(LevelScalingMutex);
-        auto const it = LevelScalingMasks.find(player->GetGUID().GetCounter());
+        auto const it = LevelScalingMasks.find(guid);
         return it == LevelScalingMasks.end() ? 0 : it->second;
     }
 
@@ -901,11 +942,15 @@ namespace CoAChallenges
     // the rule is active. `INSERT IGNORE` keeps the loot path idempotent.
     std::mutex LootedMutex;
     std::unordered_map<uint32, std::unordered_set<uint32>> LootedItems;
+    std::atomic<uint32> LootedItemsCount{0};
 
     void UntrackLootedItems(uint32 guid)
     {
+        if (LootedItemsCount.load(std::memory_order_relaxed) == 0)
+            return;
         std::lock_guard<std::mutex> lock(LootedMutex);
         LootedItems.erase(guid);
+        LootedItemsCount.store(uint32(LootedItems.size()), std::memory_order_relaxed);
     }
 
     void LoadLootedItems(uint32 guid)
@@ -916,6 +961,7 @@ namespace CoAChallenges
             do { items.insert(r->Fetch()[0].Get<uint32>()); } while (r->NextRow());
         std::lock_guard<std::mutex> lock(LootedMutex);
         LootedItems[guid] = std::move(items);
+        LootedItemsCount.store(uint32(LootedItems.size()), std::memory_order_relaxed);
     }
 
     void RefreshLootedTracking(Player* player)
@@ -935,9 +981,11 @@ namespace CoAChallenges
     // free of per-loot inserts for the rest of the realm).
     void MarkLootedItem(Player* player, Item* item)
     {
-        if (!player || !item)
+        if (!player || !item || LootedItemsCount.load(std::memory_order_relaxed) == 0)
             return;
         uint32 guid = player->GetGUID().GetCounter();
+        if (CoAFastFlags::HasNoChallenge(FastFlagsLoad(guid)))
+            return;
         uint32 itemGuid = item->GetGUID().GetCounter();
         if (!itemGuid)
             return;
@@ -956,6 +1004,10 @@ namespace CoAChallenges
 
     bool ItemWasLooted(uint32 guid, uint32 itemGuid)
     {
+        if (LootedItemsCount.load(std::memory_order_relaxed) == 0)
+            return false;
+        if (CoAFastFlags::HasNoChallenge(FastFlagsLoad(guid)))
+            return false;
         std::lock_guard<std::mutex> lock(LootedMutex);
         auto it = LootedItems.find(guid);
         return it != LootedItems.end() && it->second.count(itemGuid) != 0;
@@ -1169,7 +1221,10 @@ namespace CoAChallenges
     {
         if (!player || !ChallengesEnabled())
             return 0;
-        for (auto const& [cid, level] : CachedCharChallenges(player->GetGUID().GetCounter()))
+        uint32 const guid = player->GetGUID().GetCounter();
+        if (CoAFastFlags::HasNoAdventureMode(FastFlagsLoad(guid)))
+            return 0;
+        for (auto const& [cid, level] : CachedCharChallenges(guid))
             if (cid == 211 || cid == 425)
                 return std::max<uint32>(level, 1);
         return 0;
@@ -1190,10 +1245,13 @@ namespace CoAChallenges
         return 100;
     }
 
-    constexpr char const* AdventureHealthKey = "coa_challenges.adventure_health";
+    static std::string const AdventureHealthKey = "coa_challenges.adventure_health";
+    std::atomic<uint32> ScaledAdventureCreatureCount{0};
 
     struct AdventureHealth : DataMap::Base
     {
+        AdventureHealth() { ScaledAdventureCreatureCount.fetch_add(1, std::memory_order_relaxed); }
+        ~AdventureHealth() override { ScaledAdventureCreatureCount.fetch_sub(1, std::memory_order_relaxed); }
         float extra = 0.0f;
     };
 
@@ -1227,6 +1285,8 @@ namespace CoAChallenges
 
     void RestoreAdventureHealth(Unit* unit)
     {
+        if (ScaledAdventureCreatureCount.load(std::memory_order_relaxed) == 0)
+            return;
         Creature* creature = unit ? unit->ToCreature() : nullptr;
         if (!creature)
             return;
@@ -1275,33 +1335,27 @@ namespace CoAChallenges
     // health changes: send its maximum health again so their bar is rebuilt from the real pool.
     void ResendMaxHealthOnTap(Unit* victim)
     {
+        if (!AnyAdventureModeActive())
+            return;
         Creature* creature = victim->ToCreature();
         if (creature && !creature->hasLootRecipient() && !creature->CustomData.Get<AdventureHealth>(AdventureHealthKey))
             creature->ForceValuesUpdateAtIndex(UNIT_FIELD_MAXHEALTH);
     }
 
-    constexpr char const* AdventurePreviewKey = "coa_challenges.adventure_preview";
+    static std::string const AdventurePreviewKey = "coa_challenges.adventure_preview";
     constexpr uint32 AdventurePreviewRefreshMs = 1000;
+    std::atomic<uint32> AdventurePreviewActiveCount{0};
 
     struct AdventurePreview : DataMap::Base
     {
+        AdventurePreview() { AdventurePreviewActiveCount.fetch_add(1, std::memory_order_relaxed); }
+        ~AdventurePreview() override { AdventurePreviewActiveCount.fetch_sub(1, std::memory_order_relaxed); }
         uint32 tier = 0;
         uint32 timer = 0;
     };
 
-    void UpdateAdventureHealthPreview(Player* player, uint32 diff)
+    void ForceVisibleCreatureHealthUpdate(Player* player)
     {
-        AdventurePreview* preview = player->CustomData.GetDefault<AdventurePreview>(AdventurePreviewKey);
-        if (preview->timer > diff)
-        {
-            preview->timer -= diff;
-            return;
-        }
-        preview->timer = AdventurePreviewRefreshMs;
-        uint32 const tier = AdventureModeTier(player);
-        if (tier == preview->tier)
-            return;
-        preview->tier = tier;
         player->DoForAllVisibleWorldObjects([](WorldObject* object)
         {
             if (Creature* creature = object->ToCreature())
@@ -1312,6 +1366,57 @@ namespace CoAChallenges
         });
     }
 
+    void UpdateAdventureHealthPreview(Player* player, uint32 diff)
+    {
+        uint32 const guid = player->GetGUID().GetCounter();
+        if (CoAFastFlags::HasNoAdventureMode(FastFlagsLoad(guid)))
+        {
+            if (AdventurePreviewActiveCount.load(std::memory_order_relaxed) == 0)
+                return;
+            AdventurePreview* preview = player->CustomData.Get<AdventurePreview>(AdventurePreviewKey);
+            if (!preview)
+                return;
+            if (preview->timer > diff)
+            {
+                preview->timer -= diff;
+                return;
+            }
+            if (preview->tier != 0)
+                ForceVisibleCreatureHealthUpdate(player);
+            player->CustomData.Erase(AdventurePreviewKey);
+            return;
+        }
+
+        AdventurePreview* preview = player->CustomData.Get<AdventurePreview>(AdventurePreviewKey);
+        if (!preview)
+        {
+            uint32 const tier = AdventureModeTier(player);
+            if (!tier)
+                return;
+            preview = player->CustomData.GetDefault<AdventurePreview>(AdventurePreviewKey);
+            preview->timer = AdventurePreviewRefreshMs;
+            preview->tier = tier;
+            ForceVisibleCreatureHealthUpdate(player);
+            return;
+        }
+        if (preview->timer > diff)
+        {
+            preview->timer -= diff;
+            return;
+        }
+        preview->timer = AdventurePreviewRefreshMs;
+        uint32 const tier = AdventureModeTier(player);
+        if (tier == preview->tier)
+            return;
+        ForceVisibleCreatureHealthUpdate(player);
+        if (!tier)
+        {
+            player->CustomData.Erase(AdventurePreviewKey);
+            return;
+        }
+        preview->tier = tier;
+    }
+
     // ---- STRICT_CHALLENGE_RESTRICTED_TAPPING -----------------------------------
     // A monster's kill rewards (experience, reputation, quest credit and loot)
     // go only to group members in the same restricted challenge as the player
@@ -1319,8 +1424,20 @@ namespace CoAChallenges
     // other.
     uint32 RestrictedTappingChallenge(ObjectGuid guid)
     {
-        for (auto const& [cid, unusedLevel] : CachedCharChallenges(guid.GetCounter()))
-            if (RuleListContains(ChallengeRules(cid), "CHALLENGE_RULES_TYPE_STRICT_CHALLENGE_RESTRICTED_TAPPING"))
+        uint32 const counter = guid.GetCounter();
+        uint8 const bits = FastFlagsLoad(counter);
+        if (CoAFastFlags::HasNoChallenge(bits))
+            return 0;
+        if ((bits & CoAFastFlags::FLAG_CHAR_MASK) == CoAFastFlags::FLAG_CHAR_UNKNOWN
+            && !ObjectAccessor::FindConnectedPlayer(guid))
+        {
+            for (auto const& [cid, unusedLevel] : LoadCharChallenges(counter))
+                if (ChallengeHasRule(cid, "CHALLENGE_RULES_TYPE_STRICT_CHALLENGE_RESTRICTED_TAPPING"))
+                    return cid;
+            return 0;
+        }
+        for (auto const& [cid, unusedLevel] : CachedCharChallenges(counter))
+            if (ChallengeHasRule(cid, "CHALLENGE_RULES_TYPE_STRICT_CHALLENGE_RESTRICTED_TAPPING"))
                 return cid;
         return 0;
     }
@@ -1335,10 +1452,13 @@ namespace CoAChallenges
         return RestrictedTappingChallenge(player->GetGUID()) == RestrictedTappingChallenge(tapper);
     }
 
-    constexpr char const* DeniedKillRewardKey = "coa_challenges.denied_kill_reward";
+    static std::string const DeniedKillRewardKey = "coa_challenges.denied_kill_reward";
+    std::atomic<uint32> DeniedKillRewardCount{0};
 
     struct DeniedKillReward : DataMap::Base
     {
+        DeniedKillReward() { DeniedKillRewardCount.fetch_add(1, std::memory_order_relaxed); }
+        ~DeniedKillReward() override { DeniedKillRewardCount.fetch_sub(1, std::memory_order_relaxed); }
         bool denied = false;
     };
 
@@ -1387,7 +1507,9 @@ namespace CoAChallenges
     bool SendWithCosmeticEliteRank(WorldSession* session, WorldPacket const& packet)
     {
         Player* player = session ? session->GetPlayer() : nullptr;
-        if (!player || packet.size() < sizeof(uint32))
+        if (!player || !ChallengesEnabled() || packet.size() < sizeof(uint32))
+            return false;
+        if (CoAFastFlags::HasNoChallengeOrRuleMode(FastFlagsLoad(player->GetGUID().GetCounter())))
             return false;
         uint32 const entry = packet.read<uint32>(0);
         if (entry & CreatureQueryRankUnknownEntry)
@@ -1410,13 +1532,17 @@ namespace CoAChallenges
         return true;
     }
 
-    constexpr char const* CosmeticEliteKey = "coa_challenges.cosmetic_elite";
+    static std::string const CosmeticEliteKey = "coa_challenges.cosmetic_elite";
     constexpr uint32 CosmeticEliteRefreshMs = 1000;
+    std::atomic<uint32> CosmeticEliteEntryCount{0};
 
     struct CosmeticEliteDisplay : DataMap::Base
     {
+        CosmeticEliteDisplay() { CosmeticEliteEntryCount.fetch_add(1, std::memory_order_relaxed); }
+        ~CosmeticEliteDisplay() override { CosmeticEliteEntryCount.fetch_sub(1, std::memory_order_relaxed); }
         std::unordered_set<uint32> entries;
         uint32 timer = 0;
+        bool active = false;
     };
 
     void ResendCreatureQuery(WorldSession* session, uint32 entry)
@@ -1431,27 +1557,27 @@ namespace CoAChallenges
         WorldSession* session = player->GetSession();
         if (!session)
             return;
-        CosmeticEliteDisplay* display = player->CustomData.Get<CosmeticEliteDisplay>(CosmeticEliteKey);
-        if (display && display->timer > diff)
+        CosmeticEliteDisplay* display = player->CustomData.GetDefault<CosmeticEliteDisplay>(CosmeticEliteKey);
+        if (display->timer > diff)
         {
             display->timer -= diff;
             return;
         }
+        display->timer = CosmeticEliteRefreshMs;
 
         if (!PlayerHasRule(player, "CHALLENGE_RULES_TYPE_COSMETIC_ELITE_ENEMIES"))
         {
-            if (!display)
+            if (!display->active)
                 return;
+            display->active = false;
             std::unordered_set<uint32> const shown = std::move(display->entries);
-            player->CustomData.Erase(CosmeticEliteKey);
+            display->entries.clear();
             for (uint32 entry : shown)
                 ResendCreatureQuery(session, entry);
             return;
         }
 
-        if (!display)
-            display = player->CustomData.GetDefault<CosmeticEliteDisplay>(CosmeticEliteKey);
-        display->timer = CosmeticEliteRefreshMs;
+        display->active = true;
         std::vector<uint32> added;
         player->DoForAllVisibleWorldObjects([display, &added](WorldObject* object)
         {
@@ -1482,6 +1608,7 @@ namespace CoAChallenges
                 return;
             uint32 guid = player->GetGUID().GetCounter();
             trans->Append("DELETE FROM coa_challenge_failure WHERE guid = {}", guid);
+            trans->Append("DELETE FROM coa_challenge_failure_snapshot WHERE guid = {}", guid);
             for (uint32 challengeId : ActiveChallenges(guid))
                 if (IsPrestigeChallenge(challengeId))
                     trans->Append("DELETE FROM coa_character_objective WHERE guid = {} AND challengeId = {}",
@@ -1492,9 +1619,8 @@ namespace CoAChallenges
         {
             if (player)
             {
-                auto* snapshots = CharacterDatabase.GetPreparedStatement(CHAR_DEL_COA_CHALLENGE_FAILURE_SNAPSHOTS);
-                snapshots->SetData(0, player->GetGUID().GetCounter());
-                CharacterDatabase.DirectExecute(snapshots);
+                uint32 const guid = player->GetGUID().GetCounter();
+                ClearPermaDeathFailureCache(guid);
                 SendFailureList(player);
                 SendCriteriaState(player);
             }
@@ -1513,10 +1639,16 @@ namespace CoAChallenges
             PreloadLoginChallengeRows(player->GetGUID().GetCounter());
         }
 
-        // Runs on BOTH login paths (full + re-login-to-in-world; see
-        // CharacterHandler.cpp:901 and :1215). Batch is idempotent.
+        // Runs on BOTH login paths (full + re-login-to-in-world). Batch is idempotent.
+        // The core also calls this hook on every far teleport (HandleMoveWorldportAck),
+        // where nothing changed: skip it there, or every dungeon entry and every
+        // Manastorm floor re-reads the challenge tables and re-sends all lists.
         void OnPlayerSendInitialPacketsBeforeAddToMap(Player* player, WorldPacket& /*data*/) override
         {
+            if (!player->GetSession())
+                return;
+            if (!player->GetSession()->PlayerLoading())
+                return;
             PushLoginState(player);
         }
 
@@ -1551,10 +1683,13 @@ namespace CoAChallenges
         // flip the native breath timer (drown on land, recover underwater).
         bool OnPlayerBreathInverted(Player* player) override
         {
-            if (!player)
+            if (!player || InvertedBreathCount.load(std::memory_order_relaxed) == 0)
+                return false;
+            uint32 const guid = player->GetGUID().GetCounter();
+            if (CoAFastFlags::HasNoChallenge(FastFlagsLoad(guid)))
                 return false;
             std::lock_guard<std::mutex> lock(BreathMutex);
-            return InvertedBreathGuids.find(player->GetGUID().GetCounter()) != InvertedBreathGuids.end();
+            return InvertedBreathGuids.find(guid) != InvertedBreathGuids.end();
         }
 
         // NO_FLAG_PVE (Bring it On!): the PvP flag can never be turned off.
@@ -1705,6 +1840,10 @@ namespace CoAChallenges
                 return true;
             MarkOutsideInteraction(player, "OUTSIDE_TRADE");
             MarkOutsideInteraction(target, "OUTSIDE_TRADE");
+            if (!ChallengesEnabled()
+                || (!PlayerHasAnyChallengeOrRuleMode(player->GetGUID().GetCounter())
+                    && !PlayerHasAnyChallengeOrRuleMode(target->GetGUID().GetCounter())))
+                return true;
             if (PlayerHasRule(player, "CHALLENGE_RULES_TYPE_NO_TRADE")
                 || PlayerHasRule(target, "CHALLENGE_RULES_TYPE_NO_TRADE")
                 || NoOutsideInteraction(player)
@@ -1730,13 +1869,17 @@ namespace CoAChallenges
         // ---- Rules: grouping / professions / quests --------------------------
         bool OnPlayerCanGroupInvite(Player* player, std::string& membername) override
         {
+            if (!player || !ChallengesEnabled())
+                return true;
+            Player* target = ObjectAccessor::FindPlayerByName(membername);
+            if (!PlayerHasAnyChallengeOrRuleMode(player->GetGUID().GetCounter())
+                && (!target || !PlayerHasAnyChallengeOrRuleMode(target->GetGUID().GetCounter())))
+                return true;
             if (PlayerHasRule(player, "CHALLENGE_RULES_TYPE_NO_GROUP"))
             {
                 NotifyPlayer(player, "Your challenge forbids joining a group.");
                 return false;
             }
-
-            Player* target = ObjectAccessor::FindPlayerByName(membername);
 
             if (NoOutsideInteraction(player) || (target && NoOutsideInteraction(target)))
             {
@@ -1777,13 +1920,17 @@ namespace CoAChallenges
 
         bool OnPlayerCanGroupAccept(Player* player, Group* group) override
         {
+            if (!player || !ChallengesEnabled())
+                return true;
+            Player* leader = group ? ObjectAccessor::FindPlayer(group->GetLeaderGUID()) : nullptr;
+            if (!PlayerHasAnyChallengeOrRuleMode(player->GetGUID().GetCounter())
+                && (!leader || !PlayerHasAnyChallengeOrRuleMode(leader->GetGUID().GetCounter())))
+                return true;
             if (PlayerHasRule(player, "CHALLENGE_RULES_TYPE_NO_GROUP"))
             {
                 NotifyPlayer(player, "Your challenge forbids joining a group.");
                 return false;
             }
-
-            Player* leader = group ? ObjectAccessor::FindPlayer(group->GetLeaderGUID()) : nullptr;
 
             if (NoOutsideInteraction(player) || (leader && NoOutsideInteraction(leader)))
             {
@@ -1935,48 +2082,56 @@ namespace CoAChallenges
 
         void OnPlayerGiveXP(Player* player, uint32& amount, Unit* victim, uint8 xpSource) override
         {
-            if (PlayerHasRule(player, "CHALLENGE_RULES_TYPE_NO_EXPERIENCE_EXCEPT_QUESTS"))
-            {
-                if (xpSource != XPSOURCE_QUEST && xpSource != XPSOURCE_QUEST_DF)
-                    amount = 0;
-            }
-            else if (PlayerHasRule(player, "CHALLENGE_RULES_TYPE_NO_EXPERIENCE_EXCEPT_CREATURES"))
-            {
-                // XPSOURCE_KILL is shared by creature and player kills; only a
-                // creature victim counts.
-                if (xpSource != XPSOURCE_KILL || !victim || !victim->IsCreature())
-                    amount = 0;
-            }
-            else if (PlayerHasRule(player, "CHALLENGE_RULES_TYPE_NO_EXPERIENCE_EXCEPT_PVP"))
-            {
-                // PvP = battlegrounds, or a kill whose victim is a player.
-                bool const pvp = (xpSource == XPSOURCE_BATTLEGROUND)
-                    || (xpSource == XPSOURCE_KILL && victim && victim->IsPlayer());
-                if (!pvp)
-                    amount = 0;
-            }
-            else if (PlayerHasRule(player, "CHALLENGE_RULES_TYPE_NO_EXPERIENCE_EXCEPT_PROFESSIONS"))
-            {
-                uint8 const professionSource = UsesCoreProfessionXP(player)
-                    ? XPSOURCE_PROFESSION : XPSOURCE_PROFESSION_SKILL;
-                if (xpSource != professionSource)
-                    amount = 0;
-            }
+            bool const enabled = ChallengesEnabled();
+            uint32 const guid = player ? player->GetGUID().GetCounter() : 0;
+            bool const hasChallenges = enabled && player && PlayerHasAnyChallenge(guid);
+            bool const anyActive = hasChallenges || (enabled && player && PlayerHasAnyChallengeOrRuleMode(guid));
 
-            if ((xpSource == XPSOURCE_PROFESSION || xpSource == XPSOURCE_PROFESSION_SKILL)
-                && PlayerHasRule(player, "CHALLENGE_RULES_TYPE_NO_PROFESSION_EXPERIENCE"))
-                amount = 0;
+            if (anyActive)
+            {
+                if (PlayerHasRule(player, "CHALLENGE_RULES_TYPE_NO_EXPERIENCE_EXCEPT_QUESTS"))
+                {
+                    if (xpSource != XPSOURCE_QUEST && xpSource != XPSOURCE_QUEST_DF)
+                        amount = 0;
+                }
+                else if (PlayerHasRule(player, "CHALLENGE_RULES_TYPE_NO_EXPERIENCE_EXCEPT_CREATURES"))
+                {
+                    // XPSOURCE_KILL is shared by creature and player kills; only a
+                    // creature victim counts.
+                    if (xpSource != XPSOURCE_KILL || !victim || !victim->IsCreature())
+                        amount = 0;
+                }
+                else if (PlayerHasRule(player, "CHALLENGE_RULES_TYPE_NO_EXPERIENCE_EXCEPT_PVP"))
+                {
+                    // PvP = battlegrounds, or a kill whose victim is a player.
+                    bool const pvp = (xpSource == XPSOURCE_BATTLEGROUND)
+                        || (xpSource == XPSOURCE_KILL && victim && victim->IsPlayer());
+                    if (!pvp)
+                        amount = 0;
+                }
+                else if (PlayerHasRule(player, "CHALLENGE_RULES_TYPE_NO_EXPERIENCE_EXCEPT_PROFESSIONS"))
+                {
+                    uint8 const professionSource = UsesCoreProfessionXP(player)
+                        ? XPSOURCE_PROFESSION : XPSOURCE_PROFESSION_SKILL;
+                    if (xpSource != professionSource)
+                        amount = 0;
+                }
 
-            // NO_KILL_CREDIT_UNLESS_AT_DISADVANTAGE ("Punching Up" / Overwhelming
-            // Odds): only monsters above the player's level grant kill credit.
-            if (amount
-                && PlayerHasRule(player, "CHALLENGE_RULES_TYPE_NO_KILL_CREDIT_UNLESS_AT_DISADVANTAGE")
-                && xpSource == XPSOURCE_KILL && victim && victim->IsCreature()
-                && victim->GetLevel() <= player->GetLevel())
-                amount = 0;
+                if ((xpSource == XPSOURCE_PROFESSION || xpSource == XPSOURCE_PROFESSION_SKILL)
+                    && PlayerHasRule(player, "CHALLENGE_RULES_TYPE_NO_PROFESSION_EXPERIENCE"))
+                    amount = 0;
 
-            if (amount && EarnsHalfExperience(player))
-                amount = std::max(1u, amount / 2);
+                // NO_KILL_CREDIT_UNLESS_AT_DISADVANTAGE ("Punching Up" / Overwhelming
+                // Odds): only monsters above the player's level grant kill credit.
+                if (amount
+                    && PlayerHasRule(player, "CHALLENGE_RULES_TYPE_NO_KILL_CREDIT_UNLESS_AT_DISADVANTAGE")
+                    && xpSource == XPSOURCE_KILL && victim && victim->IsCreature()
+                    && victim->GetLevel() <= player->GetLevel())
+                    amount = 0;
+
+                if (amount && hasChallenges && EarnsHalfExperience(player))
+                    amount = std::max(1u, amount / 2);
+            }
 
             // Prestige experience bonus: while a prestige cycle is in progress
             // the character earns the module's configured experience (the single
@@ -1985,16 +2140,15 @@ namespace CoAChallenges
             // is flat, not per-cycle, and only below the cap. A challenge carrying
             // NO_BONUS_EXPERIENCE (Prestige - Resolute, Slow and Steady, Resolute
             // Mode) ignores it.
-            if (amount && CoAPrestige::IsActive(player)
-                && !PlayerHasRule(player, "CHALLENGE_RULES_TYPE_NO_BONUS_EXPERIENCE"))
-            {
+            bool const noBonusExp = anyActive && amount
+                && PlayerHasRule(player, "CHALLENGE_RULES_TYPE_NO_BONUS_EXPERIENCE");
+            if (amount && CoAPrestige::IsActive(player) && !noBonusExp)
                 amount = uint32(uint64(amount) * CoAPrestige::ExperienceBonusPercent() / 100);
-            }
 
             // Prestige daily bonus: the content the held Prestige daily names earns extra
             // experience while it is played (Open World / Battlegrounds / Dungeons). A
             // challenge carrying NO_BONUS_EXPERIENCE ignores it too.
-            if (amount && !PlayerHasRule(player, "CHALLENGE_RULES_TYPE_NO_BONUS_EXPERIENCE"))
+            if (amount && !noBonusExp)
                 if (uint32 const daily = CoAPrestige::DailyExperienceBonusPercent(player, xpSource))
                     amount = uint32(uint64(amount) * (100 + daily) / 100);
 
@@ -2004,7 +2158,7 @@ namespace CoAChallenges
             // that gate, jump to one point short of the gate level and ZERO the
             // gain: Player::GiveXP early-returns on xp < 1, so the rested pool
             // is NOT spent on experience the player never actually keeps.
-            if (amount)
+            if (amount && hasChallenges)
             {
                 uint32 gate = NextGatedLevel(player);
                 if (gate)
@@ -2314,9 +2468,11 @@ namespace CoAChallenges
         // hitter is not the only one who progresses).
         static void CreditKill(Player* player, Creature* killed)
         {
-            if (!player || !killed)
+            if (!player || !killed || !ChallengesEnabled())
                 return;
             Group* group = player->GetGroup();
+            if (!group && !PlayerHasAnyChallenge(player->GetGUID().GetCounter()))
+                return;
             LOG_DEBUG("module.coa_challenges",
                 "Kill credit: {} killed creature {} (obj KILL_CREATURE_BEFORE_LEVEL), group={}",
                 player->GetName(), killed->GetEntry(), group ? group->GetMembersCount() : 1);
@@ -2331,15 +2487,22 @@ namespace CoAChallenges
             if (group)
                 for (Group::MemberSlot const& slot : group->GetMemberSlots())
                     if (slot.guid != player->GetGUID())
+                    {
+                        if (CoAFastFlags::HasNoChallenge(FastFlagsLoad(slot.guid.GetCounter())))
+                            continue;
                         if (Player* member = ObjectAccessor::FindPlayer(slot.guid))
                         {
+                            if (!PlayerHasAnyChallenge(member->GetGUID().GetCounter()))
+                                continue;
                             if (!KillCreditAllowed(member, killed))
                                 continue;
-                            LOG_INFO("module.coa_challenges",
+                            LOG_DEBUG("module.coa_challenges",
                                 "Kill credit shared: {} -> member {} (creature {})",
                                 player->GetName(), member->GetName(), killed->GetEntry());
-                            MarkObjectives(member, "CHALLENGE_REQUIREMENT_TYPE_KILL_CREATURE_BEFORE_LEVEL", killed->GetEntry());
+                            MarkObjectives(member, "CHALLENGE_REQUIREMENT_TYPE_KILL_CREATURE_BEFORE_LEVEL",
+                                killed->GetEntry());
                         }
+                    }
         }
 
         // FAILABLE_NO_KILL_BEASTS (D.E.H.T.A, 209/423) and
@@ -2475,7 +2638,20 @@ namespace CoAChallenges
             SpellbindUpdate(player, diff);
             CursesUpdate(player, diff);
             EnforceHighRisk(player);
-            UpdateCosmeticElite(player, diff);
+            uint8 const bits = FastFlagsLoad(player->GetGUID().GetCounter());
+            if (!CoAFastFlags::HasNoChallengeOrRuleMode(bits))
+                UpdateCosmeticElite(player, diff);
+            else if (CosmeticEliteEntryCount.load(std::memory_order_relaxed) != 0)
+            {
+                if (CosmeticEliteDisplay const* display =
+                        player->CustomData.Get<CosmeticEliteDisplay>(CosmeticEliteKey))
+                {
+                    if (display->active)
+                        UpdateCosmeticElite(player, diff);
+                    else
+                        player->CustomData.Erase(CosmeticEliteKey);
+                }
+            }
             UpdateAdventureHealthPreview(player, diff);
         }
 
@@ -2483,15 +2659,21 @@ namespace CoAChallenges
             float& rate) override
         {
             bool const denied = !TappingAllowsRewards(player, rewarder->GetVictim()->ToCreature());
-            player->CustomData.GetDefault<DeniedKillReward>(DeniedKillRewardKey)->denied = denied;
             if (denied)
+            {
+                player->CustomData.GetDefault<DeniedKillReward>(DeniedKillRewardKey)->denied = true;
                 rate = 0.0f;
+            }
+            else if (DeniedKillRewardCount.load(std::memory_order_relaxed) != 0)
+            {
+                player->CustomData.Erase(DeniedKillRewardKey);
+            }
         }
 
         void OnPlayerGiveReputation(Player* player, int32 /*factionID*/, float& amount,
             ReputationSource repSource) override
         {
-            if (repSource != REPUTATION_SOURCE_KILL)
+            if (repSource != REPUTATION_SOURCE_KILL || DeniedKillRewardCount.load(std::memory_order_relaxed) == 0)
                 return;
             if (DeniedKillReward const* reward = player->CustomData.Get<DeniedKillReward>(DeniedKillRewardKey))
                 if (reward->denied)
@@ -2521,6 +2703,7 @@ namespace CoAChallenges
             UntrackOutsideInteraction(player->GetGUID().GetCounter());
             ClearGameModeMaskCache(player->GetGUID().GetCounter());
             ClearCharChallengeCache(player->GetGUID().GetCounter());
+            ClearPermaDeathFailureCache(player->GetGUID().GetCounter());
             ForgetLoginChallengeRows(player->GetGUID().GetCounter());
             // Not reset elsewhere; a stale craft multiplier / killer label would
             // otherwise survive into the next session.
@@ -2551,6 +2734,10 @@ namespace CoAChallenges
             for (char const* table : kCharTables)
                 trans->Append("DELETE FROM {} WHERE guid = {}", table, guid);
             ForgetConditionFlags(guid);
+            CursesOnDelete(guid);
+            ClearGameModeMaskCache(guid);
+            ClearCharChallengeCache(guid);
+            ClearPermaDeathFailureCache(guid);
         }
 
         // Personal / realm bank withdrawal (CoA fires this core
@@ -2799,6 +2986,8 @@ namespace CoAChallenges
                                 challengeID, level, 0, "CHALLENGE_START_OK");
                             SendActiveList(player);
                             SendCriteriaState(player);
+                            // A challenge started at the level cap completes now, not at the next login.
+                            CompleteAtLevelCap(player);
                         }
                         else
                         {
@@ -3048,6 +3237,7 @@ namespace CoAChallenges
             CharacterDatabase.DirectExecute(
                 "DELETE FROM coa_challenge_failure WHERE guid = {} AND challengeId = {}",
                 guid, challengeId);
+            ClearPermaDeathFailureCache(guid);
             ForgetFailureSnapshot(guid, challengeId);
 
             if (had)
@@ -3080,7 +3270,12 @@ namespace CoAChallenges
 
             uint32 const guid = player->GetGUID().GetCounter();
             Player* online = player->GetConnectedPlayer();
-            std::set<uint32> const actives = ActiveChallenges(guid);
+            std::set<uint32> actives;
+            if (online)
+                actives = ActiveChallenges(guid);
+            else
+                for (auto const& [cid, unusedLevel] : LoadCharChallenges(guid))
+                    actives.insert(cid);
             if (online)
                 handler->PSendSysMessage("{}, level {}, {} active challenge(s):",
                     player->GetName(), online->GetLevel(), actives.size());
@@ -3929,47 +4124,9 @@ namespace CoAChallenges
             if (!info)
                 return;
 
-            bool summons = false;
-            bool companion = false;
-            bool professionSpell = false;
-            bool unlearnSpec = false;
-            for (uint8 i = 0; i < MAX_SPELL_EFFECTS; ++i)
-            {
-                switch (info->Effects[i].Effect)
-                {
-                    case SPELL_EFFECT_SUMMON_PET:   // 56: hunter/warlock pets, demons
-                    case SPELL_EFFECT_SUMMON:       // 28: guardians/minions
-                        summons = true;
-                        if (CreatureTemplate const* ct = sObjectMgr->GetCreatureTemplate(uint32(info->Effects[i].MiscValue)))
-                            if (ct->type == CREATURE_TYPE_NON_COMBAT_PET || ct->type == CREATURE_TYPE_CRITTER)
-                                companion = true;
-                        break;
-                    case SPELL_EFFECT_SKILL_STEP:   // 44: learn a profession rank
-                    case SPELL_EFFECT_SKILL:        // 118: learn a skill
-                        if (IsProfessionSkill(uint32(info->Effects[i].MiscValue)))
-                            professionSpell = true;
-                        break;
-                    case SPELL_EFFECT_UNLEARN_SPECIALIZATION: // 133: unlearn a profession specialty
-                        unlearnSpec = true;
-                        break;
-                    default:
-                        break;
-                }
-            }
-            // Also catch pets/tames hidden behind a triggered spell.
-            if (!summons && SpellIsPetSummon(info, 0, companion))
-                summons = true;
-            if (!professionSpell)
-            {
-                // Profession ability casts (craft/gather/learn via trainer)
-                // belong to a profession skill line.
-                SkillLineAbilityMapBounds bounds = sSpellMgr->GetSkillLineAbilityMapBounds(info->Id);
-                for (auto it = bounds.first; it != bounds.second && !professionSpell; ++it)
-                    if (IsProfessionSkill(it->second->SkillLine))
-                        professionSpell = true;
-            }
-
             Player* pl = caster->ToPlayer();
+            if (!ChallengesEnabled() || !PlayerHasAnyChallengeOrRuleMode(pl->GetGUID().GetCounter()))
+                return;
 
             // Spellbind Roulette: casting the marked spell fails the challenge
             // (FAILABLE variants) or is blocked (plain). Only the player's own
@@ -4014,9 +4171,11 @@ namespace CoAChallenges
                 }
             }
 
+            uint32 const regenMask = RegenRuleMaskFor(pl);
+
             // NO_PORTALS ("Not Thinking with Portals"): no player-cast portals or
             // teleports (mage Teleport/Portal and similar map-changing spells).
-            if (RuleMaskHas(pl, REGEN_NO_PORTALS))
+            if (regenMask & REGEN_NO_PORTALS)
             {
                 bool portal = false;
                 for (uint8 i = 0; i < MAX_SPELL_EFFECTS && !portal; ++i)
@@ -4042,7 +4201,7 @@ namespace CoAChallenges
 
             // CAST_RANGE_LIMITED_TO_MELEE ("Shortsighted"): no cast whose reach
             // exceeds melee range.
-            if (RuleMaskHas(pl, REGEN_CAST_RANGE))
+            if (regenMask & REGEN_CAST_RANGE)
             {
                 float const maxRange = std::max(info->GetMaxRange(false, pl, spell),
                                                 info->GetMaxRange(true, pl, spell));
@@ -4052,6 +4211,46 @@ namespace CoAChallenges
                     res = SPELL_FAILED_OUT_OF_RANGE;
                     return;
                 }
+            }
+
+            bool summons = false;
+            bool companion = false;
+            bool professionSpell = false;
+            bool unlearnSpec = false;
+            for (uint8 i = 0; i < MAX_SPELL_EFFECTS; ++i)
+            {
+                switch (info->Effects[i].Effect)
+                {
+                    case SPELL_EFFECT_SUMMON_PET:   // 56: hunter/warlock pets, demons
+                    case SPELL_EFFECT_SUMMON:       // 28: guardians/minions
+                        summons = true;
+                        if (CreatureTemplate const* ct = sObjectMgr->GetCreatureTemplate(uint32(info->Effects[i].MiscValue)))
+                            if (ct->type == CREATURE_TYPE_NON_COMBAT_PET || ct->type == CREATURE_TYPE_CRITTER)
+                                companion = true;
+                        break;
+                    case SPELL_EFFECT_SKILL_STEP:   // 44: learn a profession rank
+                    case SPELL_EFFECT_SKILL:        // 118: learn a skill
+                        if (IsProfessionSkill(uint32(info->Effects[i].MiscValue)))
+                            professionSpell = true;
+                        break;
+                    case SPELL_EFFECT_UNLEARN_SPECIALIZATION: // 133: unlearn a profession specialty
+                        unlearnSpec = true;
+                        break;
+                    default:
+                        break;
+                }
+            }
+            // Also catch pets/tames hidden behind a triggered spell.
+            if (!summons && SpellIsPetSummon(info, 0, companion))
+                summons = true;
+            if (!professionSpell)
+            {
+                // Profession ability casts (craft/gather/learn via trainer)
+                // belong to a profession skill line.
+                SkillLineAbilityMapBounds bounds = sSpellMgr->GetSkillLineAbilityMapBounds(info->Id);
+                for (auto it = bounds.first; it != bounds.second && !professionSpell; ++it)
+                    if (IsProfessionSkill(it->second->SkillLine))
+                        professionSpell = true;
             }
 
             // NO_PROFESSIONS: unable to learn or use professions of any kind.
@@ -4135,7 +4334,7 @@ namespace CoAChallenges
     // a mismatched-challenge player cannot fight the mob at all (Ascension
     // parity), throttled per player so repeated validity checks do not spam chat.
     constexpr uint32 TappingNoticeIntervalMs = 3000;
-    constexpr char const* TappingNoticeKey = "coa_challenges.tapping_notice";
+    static std::string const TappingNoticeKey = "coa_challenges.tapping_notice";
 
     struct TappingNotice : DataMap::Base
     {
@@ -4147,7 +4346,7 @@ namespace CoAChallenges
     // often than by an actual attack attempt, so the PVE_ONLY refusal below is
     // throttled per player like mod-scrolls-of-retreat's own refusal notice.
     constexpr uint32 PveOnlyNoticeIntervalMs = 3000;
-    constexpr char const* PveOnlyNoticeKey = "coa_challenges.pve_only_notice";
+    static std::string const PveOnlyNoticeKey = "coa_challenges.pve_only_notice";
 
     struct PveOnlyNotice : DataMap::Base
     {
@@ -4172,7 +4371,8 @@ namespace CoAChallenges
     {
     public:
         CoAChallengesUnit() : UnitScript("CoAChallengesUnit", true,
-            { UNITHOOK_ON_DAMAGE, UNITHOOK_ON_HEAL, UNITHOOK_MODIFY_HEAL_RECEIVED, UNITHOOK_ON_BEFORE_ROLL_MELEE_OUTCOME_AGAINST, UNITHOOK_CAN_UNIT_ATTACK,
+            { UNITHOOK_ON_DAMAGE, UNITHOOK_DEAL_DAMAGE, UNITHOOK_ON_HEAL, UNITHOOK_MODIFY_HEAL_RECEIVED,
+              UNITHOOK_ON_BEFORE_ROLL_MELEE_OUTCOME_AGAINST, UNITHOOK_CAN_UNIT_ATTACK,
               UNITHOOK_ON_UNIT_EXIT_COMBAT, UNITHOOK_SHOULD_TRACK_VALUES_UPDATE_POS_BY_INDEX,
               UNITHOOK_ON_PATCH_VALUES_UPDATE, UNITHOOK_ON_UNIT_DEATH, UNITHOOK_MODIFY_SPELL_DAMAGE_TAKEN,
               UNITHOOK_MODIFY_PERIODIC_DAMAGE_AURAS_TICK }) { }
@@ -4214,7 +4414,8 @@ namespace CoAChallenges
 
         bool ShouldTrackValuesUpdatePosByIndex(Unit const* unit, uint8 /*updateType*/, uint16 index) override
         {
-            return unit && unit->IsCreature() && (index == UNIT_FIELD_MAXHEALTH || index == UNIT_FIELD_HEALTH);
+            return AnyAdventureModeActive() && unit && unit->IsCreature()
+                && (index == UNIT_FIELD_MAXHEALTH || index == UNIT_FIELD_HEALTH);
         }
 
         void OnPatchValuesUpdate(Unit const* unit, ByteBuffer& data, BuildValuesCachePosPointers& pos,
@@ -4236,7 +4437,7 @@ namespace CoAChallenges
             if (!attacker || !target || CoreAttackProbeActive)
                 return true;
             Player* a = attacker->GetCharmerOrOwnerPlayerOrPlayerItself();
-            if (!a)
+            if (!a || !ChallengesEnabled())
                 return true;
 
             // STRICT_CHALLENGE_RESTRICTED_TAPPING: a mismatched-challenge player
@@ -4263,6 +4464,9 @@ namespace CoAChallenges
 
             Player* t = target->GetCharmerOrOwnerPlayerOrPlayerItself();
             if (!t || a == t)
+                return true;
+            if (!PlayerHasAnyChallengeOrRuleMode(a->GetGUID().GetCounter())
+                && !PlayerHasAnyChallengeOrRuleMode(t->GetGUID().GetCounter()))
                 return true;
 
             // PVE_ONLY (Adventure Mode): cannot fight other players at all.
@@ -4317,13 +4521,18 @@ namespace CoAChallenges
 
         void ApplyDamageRules(Unit* attacker, Unit* victim, uint32& damage)
         {
-            if (!attacker || !victim || !damage)
+            if (!attacker || !victim || !damage || !ChallengesEnabled())
                 return;
             // Resolve the controlling player: a pet/guardian must not be able to
             // bypass NO_DAMAGE / NO_KILL_* by dealing the damage itself.
             Player* pl = attacker->GetCharmerOrOwnerPlayerOrPlayerItself();
             if (!pl)
                 return;
+            if (!PlayerHasAnyChallengeOrRuleMode(pl->GetGUID().GetCounter()))
+            {
+                ResendMaxHealthOnTap(victim);
+                return;
+            }
 
             // NO_DAMAGE: the player deals no damage at all.
             if (PlayerHasRule(pl, "CHALLENGE_RULES_TYPE_NO_DAMAGE"))
@@ -4361,11 +4570,17 @@ namespace CoAChallenges
         // quirk in Unit::HealBySpell, (healer, target): flag both players.
         void ModifyHealReceived(Unit* target, Unit* healer, uint32& /*heal*/, SpellInfo const* spellInfo) override
         {
-            if (!IsBandageSpell(spellInfo))
+            if (RegenRuleCount.load(std::memory_order_relaxed) == 0)
                 return;
-            if (target && target->IsPlayer())
+            bool const targetCandidate = target && target->IsPlayer()
+                && !CoAFastFlags::HasNoChallenge(FastFlagsLoad(target->GetGUID().GetCounter()));
+            bool const healerCandidate = healer && healer->IsPlayer()
+                && !CoAFastFlags::HasNoChallenge(FastFlagsLoad(healer->GetGUID().GetCounter()));
+            if ((!targetCandidate && !healerCandidate) || !IsBandageSpell(spellInfo))
+                return;
+            if (targetCandidate)
                 AllowBandageHeal(target->GetGUID().GetCounter());
-            if (healer && healer->IsPlayer())
+            if (healerCandidate)
                 AllowBandageHeal(healer->GetGUID().GetCounter());
         }
 
@@ -4375,9 +4590,11 @@ namespace CoAChallenges
             int32& /*victimDefenseSkill*/, int32& crit_chance, int32& /*miss_chance*/,
             int32& dodge_chance, int32& parry_chance, int32& block_chance) override
         {
-            if (!victim || !victim->IsPlayer())
+            if (!victim || !victim->IsPlayer() || !ChallengesEnabled())
                 return;
             Player* pl = const_cast<Player*>(victim->ToPlayer());
+            if (!PlayerHasAnyChallengeOrRuleMode(pl->GetGUID().GetCounter()))
+                return;
             if (PlayerHasRule(pl, "CHALLENGE_RULES_TYPE_CANNOT_DODGE_BLOCK_OR_PARRY"))
             {
                 dodge_chance = 0;
@@ -4402,6 +4619,21 @@ namespace CoAChallenges
         }
     };
 
+    void ApplyActiveChallengeSpellsToSummon(Creature* creature)
+    {
+        if (!creature)
+            return;
+
+        Player* owner = GetPlayerOwner(creature);
+        if (!owner)
+            return;
+
+        if (!owner->IsFriendlyTo(creature))
+            return;
+
+        ApplyActiveChallengeSpellsToCreature(owner, creature);
+    }
+
     class CoAChallengesAllCreature : public AllCreatureScript
     {
     public:
@@ -4409,17 +4641,18 @@ namespace CoAChallenges
 
         void OnCreatureAddWorld(Creature* creature) override
         {
-            if (!creature)
-                return;
+            ApplyActiveChallengeSpellsToSummon(creature);
+        }
+    };
 
-            Player* owner = GetPlayerOwner(creature);
-            if (!owner)
-                return;
+    class CoAChallengesPet : public PetScript
+    {
+    public:
+        CoAChallengesPet() : PetScript("CoAChallengesPet", {PETHOOK_ON_PET_ADD_TO_WORLD}) { }
 
-            if (!owner->IsFriendlyTo(creature))
-                return;
-
-            ApplyActiveChallengeSpellsToCreature(owner, creature);
+        void OnPetAddToWorld(Pet* pet) override
+        {
+            ApplyActiveChallengeSpellsToSummon(pet);
         }
     };
 
@@ -4445,5 +4678,6 @@ void Addmod_coa_challengesScripts()
     new CoAChallenges::CoAChallengesGroup();
     new CoAChallenges::CoAChallengesSpells();
     new CoAChallenges::CoAChallengesAllCreature();
+    new CoAChallenges::CoAChallengesPet();
     new CoAChallenges::CoAChallengesAccount();
 }

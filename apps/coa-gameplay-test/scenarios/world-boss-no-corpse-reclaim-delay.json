@@ -1,0 +1,244 @@
+{
+  "schema": 1,
+  "name": "World boss maps have no corpse reclaim delay: three deaths in Lord Kazzak's map can be reclaimed at once",
+  "contract": [
+    "Death.CorpseReclaimDelay.PvE normally makes a player wait 30, 60 and then 120 seconds (SMSG_CORPSE_RECLAIM_DELAY,",
+    "opcode 617, milliseconds) after the first, second and third death within five minutes. In Lord Kazzak's map (882)",
+    "no delay is sent and the corpse can be reclaimed straight after releasing, on each of three deaths in a row."
+  ],
+  "timeout_ms": 120000,
+  "location": {
+    "map": 882,
+    "x": -12540.0,
+    "y": -2373.3,
+    "z": 53.6
+  },
+  "players": [
+    {
+      "id": "raider",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "control",
+      "race": 2,
+      "class": 4,
+      "level": 30
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "teleport",
+      "actor": "raider",
+      "map": 882,
+      "x": -12540.0,
+      "y": -2373.3,
+      "z": 53.6
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "die",
+      "actor": "raider"
+    },
+    {
+      "action": "assert",
+      "label": "Death 1: no corpse reclaim delay is sent",
+      "actor": "raider",
+      "metric": "server_packet_u32",
+      "opcode": 617,
+      "offset": 0,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "release_spirit",
+      "actor": "raider"
+    },
+    {
+      "action": "assert",
+      "label": "Death 1: the released ghost is told no delay either",
+      "actor": "raider",
+      "metric": "server_packet_u32",
+      "opcode": 617,
+      "offset": 0,
+      "equals": 0,
+      "within_ms": 2000
+    },
+    {
+      "action": "client_packet",
+      "label": "Death 1: reclaim the corpse at once",
+      "actor": "raider",
+      "opcode": 466,
+      "consumed": false,
+      "fields": [
+        {
+          "u64": 0
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "Death 1: the player is alive again without waiting",
+      "actor": "raider",
+      "metric": "alive",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "teleport",
+      "actor": "raider",
+      "map": 882,
+      "x": -12540.0,
+      "y": -2373.3,
+      "z": 53.6
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "die",
+      "actor": "raider"
+    },
+    {
+      "action": "assert",
+      "label": "Death 2: no corpse reclaim delay is sent",
+      "actor": "raider",
+      "metric": "server_packet_u32",
+      "opcode": 617,
+      "offset": 0,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "release_spirit",
+      "actor": "raider"
+    },
+    {
+      "action": "assert",
+      "label": "Death 2: the released ghost is told no delay either",
+      "actor": "raider",
+      "metric": "server_packet_u32",
+      "opcode": 617,
+      "offset": 0,
+      "equals": 0,
+      "within_ms": 2000
+    },
+    {
+      "action": "client_packet",
+      "label": "Death 2: reclaim the corpse at once",
+      "actor": "raider",
+      "opcode": 466,
+      "consumed": false,
+      "fields": [
+        {
+          "u64": 0
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "Death 2: the player is alive again without waiting",
+      "actor": "raider",
+      "metric": "alive",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "teleport",
+      "actor": "raider",
+      "map": 882,
+      "x": -12540.0,
+      "y": -2373.3,
+      "z": 53.6
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "die",
+      "actor": "raider"
+    },
+    {
+      "action": "assert",
+      "label": "Death 3: no corpse reclaim delay is sent",
+      "actor": "raider",
+      "metric": "server_packet_u32",
+      "opcode": 617,
+      "offset": 0,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "release_spirit",
+      "actor": "raider"
+    },
+    {
+      "action": "assert",
+      "label": "Death 3: the released ghost is told no delay either",
+      "actor": "raider",
+      "metric": "server_packet_u32",
+      "opcode": 617,
+      "offset": 0,
+      "equals": 0,
+      "within_ms": 2000
+    },
+    {
+      "action": "client_packet",
+      "label": "Death 3: reclaim the corpse at once",
+      "actor": "raider",
+      "opcode": 466,
+      "consumed": false,
+      "fields": [
+        {
+          "u64": 0
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "Death 3: the player is alive again without waiting",
+      "actor": "raider",
+      "metric": "alive",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "teleport",
+      "label": "CONTROL: a different player goes to an ordinary map",
+      "actor": "control",
+      "map": 0,
+      "x": -9464.0,
+      "y": 62.0,
+      "z": 56.0
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "die",
+      "actor": "control"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: outside the world boss maps the first death still delays the corpse",
+      "actor": "control",
+      "metric": "server_packet_u32",
+      "opcode": 617,
+      "offset": 0,
+      "min": 1,
+      "max": 120000,
+      "within_ms": 3000
+    }
+  ]
+}

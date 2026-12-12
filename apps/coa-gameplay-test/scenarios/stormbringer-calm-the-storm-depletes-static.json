@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "name": "Calm the Storm depletes 10 Static",
+  "contract": "Calm the Storm 572303 tooltip: 'Depletes 10 Static / Calm an enemy, removing $s1 enrage effect from them.' DBC: CasterAuraSpell 706668 (the 10-Static threshold marker, ResourceThresholdRules {16, 803102, 10, 706668}), Effect[0] SPELL_EFFECT_DISPEL misc 9 (enrage), no Static effect of its own. The cost rule {16, 572303, 572303, 803102, 10, Fixed} was missing from ResourceCostRules, so the cast removed the enrage and left Static at 100. Static 803102 is seeded to 100 with the marker right before a real cast at a hostile creature holding stock Enrage 8599 (Dispel 9): the enrage is gone and Static reads exactly 90. With Static set to 5 the server drops the marker and the cost rule refuses the cast with 85 SPELL_FAILED_NO_POWER (the cost-row check in AscensionResourceService::CheckCast, which only a matching row reaches): Static stays 5 and the enrage stays. The scenario starts in Elwynn outside Northshire, where Spell::CheckCast refuses a dispel at a hostile target (lot X fix note 01).",
+  "timeout_ms": 90000,
+  "location": {
+    "map": 0,
+    "x": -9617.06,
+    "y": -288.949,
+    "z": 57.3053,
+    "o": 0
+  },
+  "players": [
+    { "id": "storm", "race": 1, "class": 16, "level": 60, "spell_hit_rating": 10000 }
+  ],
+  "creatures": [
+    { "id": "dummy", "owner": "storm", "entry": 36, "level": 60, "health": 50000000, "distance": 3,
+      "stationary": true }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let spawn AI and level scaling settle", "ms": 5000 },
+    { "action": "learn", "actor": "storm", "spell": 572303 },
+    { "action": "set_aura", "actor": "storm", "target": "dummy", "spell": 8599, "stacks": 1 },
+    { "action": "assert", "label": "SETUP: the creature holds the stock Enrage",
+      "actor": "dummy", "metric": "aura", "spell": 8599, "equals": 1 },
+    { "action": "set_aura", "actor": "storm", "spell": 803102, "stacks": 100 },
+    { "action": "set_aura", "actor": "storm", "spell": 706668, "stacks": 1 },
+    { "action": "assert", "label": "SETUP: Static seeded to 100",
+      "actor": "storm", "metric": "aura_stacks", "spell": 803102, "equals": 100 },
+    { "action": "cast", "actor": "storm", "spell": 572303, "target": "dummy" },
+    { "action": "assert", "label": "SETUP: the Calm the Storm cast is accepted",
+      "actor": "storm", "metric": "cast_failure", "spell": 572303, "equals": 0, "within_ms": 1500 },
+    { "action": "assert", "label": "SETUP: the enrage is removed",
+      "actor": "dummy", "metric": "aura", "spell": 8599, "equals": 0, "within_ms": 1500 },
+    { "action": "assert", "label": "DISCRIMINATING: Calm the Storm depletes exactly 10 Static, 100 -> 90",
+      "actor": "storm", "metric": "aura_stacks", "spell": 803102, "equals": 90, "within_ms": 1500 },
+    { "action": "wait", "label": "Leave the global cooldown", "ms": 1600 },
+    { "action": "set_aura", "actor": "storm", "target": "dummy", "spell": 8599, "stacks": 1 },
+    { "action": "set_aura", "actor": "storm", "spell": 803102, "stacks": 5 },
+    { "action": "assert", "label": "SETUP: under 10 Static the threshold marker leaves the caster",
+      "actor": "storm", "metric": "aura", "spell": 706668, "equals": 0, "within_ms": 1500 },
+    { "action": "cast", "actor": "storm", "spell": 572303, "target": "dummy" },
+    { "action": "assert", "label": "DISCRIMINATING: under 10 Static the cost rule refuses the cast (85 NO_POWER)",
+      "actor": "storm", "metric": "cast_failure", "spell": 572303, "equals": 85, "within_ms": 1500 },
+    { "action": "assert", "label": "CONTROL: the refused cast leaves Static at 5",
+      "actor": "storm", "metric": "aura_stacks", "spell": 803102, "equals": 5 },
+    { "action": "assert", "label": "CONTROL: the refused cast leaves the enrage",
+      "actor": "dummy", "metric": "aura", "spell": 8599, "equals": 1 }
+  ]
+}

@@ -1,0 +1,3744 @@
+{
+  "schema": 1,
+  "name": "Shadowstorm 100% heal capped at 25% max HP avoids PvE Power double-scaling, Noctis 100%, no Desecrate ICD, and 1-roll Guardbreaker cap",
+  "contract": "Inside Deadmines (map 36, PvE Power HealingMaps active): (A0) equipping +114 PvE Power (24585/24583/24602) raises an ordinary non-inheriting heal (Gift of Life 23783, base 1500) by ~2.28% (ratio in [1.018, 1.028]); (A) hitting 3 enemies at high max HP (20000 -> cap 5000) yields exactly 1 Shadowstorm 520278 hit on each of e1, e2, and e3 (total 3 hits, ~1977 damage) and 1 single aggregated 520793 heal event at 100% of total damage ([0.995, 1.003], no PvE Power double-scaling); (A_cap) lowering max HP to 4000 (25% cap = 1000, while per-target damage ~659 < 1000 and 3-target sum ~1977 > 1000 across 1 hit each on e1, e2, e3) yields 1 single 520793 heal equal to 1000, proving the cap applies to the cast's total heal rather than per target; (A2) Noctis Blade 680615 heal 574337 / damage lies in [0.995, 1.003] (100%, no PvE Power double-scaling); (B0) with gear/stats fixed, Bloody Sacrifice 705742 (+50% healing received) increases ordinary heal 23783 by +50% ([1.49, 1.51]) as a positive control; (B) under that active +50% bonus, 520793 ignores the positive bonus (SPELL_ATTR6_IGNORE_HEALTH_MODIFIERS) in both uncapped ([0.995, 1.003]) and capped (equals 1000) states; (C) Mortal Strike 12294 (-50% healing taken) halves both the uncapped heal ([0.495, 0.505]) and the capped 25% max HP heal (1000 -> 500); (D1) four rapid Desecrate casts spaced 1600 ms apart all trigger Shadowstorm (confirming removal of the 3s Desecrate ICD); (D3) 150 consecutive Pommel Smash + Guardbreaker R2 casts hitting all 3 enemies yield [12, 50] Shadowstorm casts (single 20% roll mean 30 vs 3-target retry-on-miss mean 73.2).",
+  "timeout_ms": 540000,
+  "location": {
+    "map": 36,
+    "x": -30.55,
+    "y": -792.89,
+    "z": 19.12,
+    "o": 0.0,
+    "ignore_access": true
+  },
+  "players": [
+    {
+      "id": "wh",
+      "race": 1,
+      "class": 15,
+      "level": 60,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000,
+      "spell_hit_rating": 10000,
+      "allow_regeneration": false
+    }
+  ],
+  "creatures": [
+    {
+      "id": "e1",
+      "owner": "wh",
+      "entry": 36,
+      "level": 60,
+      "health": 5000000,
+      "distance": 3,
+      "reaction": 0,
+      "stationary": true
+    },
+    {
+      "id": "e2",
+      "owner": "wh",
+      "entry": 36,
+      "level": 60,
+      "health": 5000000,
+      "distance": 4,
+      "reaction": 0,
+      "stationary": true
+    },
+    {
+      "id": "e3",
+      "owner": "wh",
+      "entry": 36,
+      "level": 60,
+      "health": 5000000,
+      "distance": 5,
+      "reaction": 0,
+      "stationary": true
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let Deadmines and level scaling settle",
+      "ms": 6000
+    },
+    {
+      "action": "assert",
+      "label": "In The Deadmines so PvE Power healing hooks are active",
+      "actor": "wh",
+      "metric": "map_id",
+      "equals": 36
+    },
+    {
+      "action": "set_aura",
+      "actor": "wh",
+      "spell": 16255,
+      "stacks": 1,
+      "amount": -100
+    },
+    {
+      "action": "learn",
+      "actor": "wh",
+      "spell": 23783
+    },
+    {
+      "action": "set_health",
+      "actor": "wh",
+      "value": 1
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_heal_total",
+      "spell": 23783,
+      "target": "wh",
+      "save_as": "pve_ctrl_0"
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 23783,
+      "target": "wh"
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "Phase A0 baseline: ordinary heal 23783 heals 1500 without PvE Power gear",
+      "actor": "wh",
+      "metric": "spell_heal_total",
+      "spell": 23783,
+      "target": "wh",
+      "relative_to": "pve_ctrl_0",
+      "equals": 1500
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_heal_total",
+      "spell": 23783,
+      "target": "wh",
+      "relative_to": "pve_ctrl_0",
+      "save_as": "ctrl_pve_heal_0"
+    },
+    {
+      "action": "learn",
+      "actor": "wh",
+      "spell": 202
+    },
+    {
+      "action": "add_item",
+      "actor": "wh",
+      "item": 1194
+    },
+    {
+      "action": "equip",
+      "actor": "wh",
+      "item": 1194,
+      "slot": 15
+    },
+    {
+      "action": "add_item",
+      "actor": "wh",
+      "item": 24585
+    },
+    {
+      "action": "add_item",
+      "actor": "wh",
+      "item": 24583
+    },
+    {
+      "action": "add_item",
+      "actor": "wh",
+      "item": 24602
+    },
+    {
+      "action": "equip",
+      "actor": "wh",
+      "item": 24585,
+      "slot": 0
+    },
+    {
+      "action": "equip",
+      "actor": "wh",
+      "item": 24583,
+      "slot": 4
+    },
+    {
+      "action": "equip",
+      "actor": "wh",
+      "item": 24602,
+      "slot": 6
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "set_health",
+      "actor": "wh",
+      "value": 1
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_heal_total",
+      "spell": 23783,
+      "target": "wh",
+      "save_as": "pve_ctrl_1"
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 23783,
+      "target": "wh"
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "Phase A0: PvE Power +114 increases ordinary heal 23783 by ~2.28% in Deadmines",
+      "actor": "wh",
+      "metric": "spell_heal_total",
+      "spell": 23783,
+      "target": "wh",
+      "relative_to": "pve_ctrl_1",
+      "ratio_to": "ctrl_pve_heal_0",
+      "min": 1.018,
+      "max": 1.028
+    },
+    {
+      "action": "learn",
+      "actor": "wh",
+      "spell": 681211
+    },
+    {
+      "action": "learn",
+      "actor": "wh",
+      "spell": 520277
+    },
+    {
+      "action": "set_aura",
+      "actor": "wh",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "wh",
+      "spell": 10030,
+      "stacks": 1,
+      "amount": 1500
+    },
+    {
+      "action": "stop_attack",
+      "actor": "wh"
+    },
+    {
+      "action": "set_health",
+      "actor": "wh",
+      "value": 1,
+      "maximum": 20000
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_damage_total",
+      "spell": 520278,
+      "save_as": "dmg_a0"
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_damage_count",
+      "spell": 520278,
+      "save_as": "cnt_a0"
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_damage_count",
+      "spell": 520278,
+      "target": "e1",
+      "save_as": "cnt_a_e1_0"
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_damage_count",
+      "spell": 520278,
+      "target": "e2",
+      "save_as": "cnt_a_e2_0"
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_damage_count",
+      "spell": 520278,
+      "target": "e3",
+      "save_as": "cnt_a_e3_0"
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_heal_count",
+      "spell": 520793,
+      "target": "wh",
+      "save_as": "hcnt_a0"
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_heal_total",
+      "spell": 520793,
+      "target": "wh",
+      "save_as": "heal_a0"
+    },
+    {
+      "action": "set_aura",
+      "actor": "wh",
+      "spell": 803166,
+      "stacks": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "wh",
+      "spell": 681211
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "label": "Phase A: Desecrate in Deadmines with PvE Power +114 (uncapped max HP 20000)",
+      "actor": "wh",
+      "spell": 681211,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "Phase A: Shadowstorm hits e1 exactly once",
+      "actor": "wh",
+      "metric": "spell_damage_count",
+      "spell": 520278,
+      "target": "e1",
+      "relative_to": "cnt_a_e1_0",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "Phase A: Shadowstorm hits e2 exactly once",
+      "actor": "wh",
+      "metric": "spell_damage_count",
+      "spell": 520278,
+      "target": "e2",
+      "relative_to": "cnt_a_e2_0",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "Phase A: Shadowstorm hits e3 exactly once",
+      "actor": "wh",
+      "metric": "spell_damage_count",
+      "spell": 520278,
+      "target": "e3",
+      "relative_to": "cnt_a_e3_0",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "Phase A: Shadowstorm hits all 3 enemies",
+      "actor": "wh",
+      "metric": "spell_damage_count",
+      "spell": 520278,
+      "relative_to": "cnt_a0",
+      "equals": 3
+    },
+    {
+      "action": "assert",
+      "label": "Phase A: Shadowstorm fires 1 single aggregated heal event",
+      "actor": "wh",
+      "metric": "spell_heal_count",
+      "spell": 520793,
+      "target": "wh",
+      "relative_to": "hcnt_a0",
+      "equals": 1
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_damage_total",
+      "spell": 520278,
+      "relative_to": "dmg_a0",
+      "save_as": "dmg_a"
+    },
+    {
+      "action": "assert",
+      "label": "Phase A: Shadowstorm heals 100% of total damage without PvE Power double-scaling",
+      "actor": "wh",
+      "metric": "spell_heal_total",
+      "spell": 520793,
+      "target": "wh",
+      "relative_to": "heal_a0",
+      "ratio_to": "dmg_a",
+      "min": 0.995,
+      "max": 1.003
+    },
+    {
+      "action": "wait",
+      "label": "Clear GCD before Phase A_cap",
+      "ms": 600
+    },
+    {
+      "action": "set_health",
+      "actor": "wh",
+      "value": 1,
+      "maximum": 4000
+    },
+    {
+      "action": "assert",
+      "label": "Phase A_cap: caster max HP is 4000 (25% cap = 1000)",
+      "actor": "wh",
+      "metric": "max_health",
+      "equals": 4000
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_damage_total",
+      "spell": 520278,
+      "save_as": "dmg_acap0"
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_damage_count",
+      "spell": 520278,
+      "target": "e1",
+      "save_as": "cnt_acap_e1_0"
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_damage_count",
+      "spell": 520278,
+      "target": "e2",
+      "save_as": "cnt_acap_e2_0"
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_damage_count",
+      "spell": 520278,
+      "target": "e3",
+      "save_as": "cnt_acap_e3_0"
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_heal_count",
+      "spell": 520793,
+      "target": "wh",
+      "save_as": "hcnt_acap0"
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_heal_total",
+      "spell": 520793,
+      "target": "wh",
+      "save_as": "heal_acap0"
+    },
+    {
+      "action": "set_aura",
+      "actor": "wh",
+      "spell": 803166,
+      "stacks": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "wh",
+      "spell": 681211
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "label": "Phase A_cap: Desecrate AoE exceeding 25% max HP cap (total ~1977 > 1000, per-target ~659 < 1000)",
+      "actor": "wh",
+      "spell": 681211,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "Phase A_cap: Shadowstorm hits e1 exactly once",
+      "actor": "wh",
+      "metric": "spell_damage_count",
+      "spell": 520278,
+      "target": "e1",
+      "relative_to": "cnt_acap_e1_0",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "Phase A_cap: Shadowstorm hits e2 exactly once",
+      "actor": "wh",
+      "metric": "spell_damage_count",
+      "spell": 520278,
+      "target": "e2",
+      "relative_to": "cnt_acap_e2_0",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "Phase A_cap: Shadowstorm hits e3 exactly once",
+      "actor": "wh",
+      "metric": "spell_damage_count",
+      "spell": 520278,
+      "target": "e3",
+      "relative_to": "cnt_acap_e3_0",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "Phase A_cap: total AoE damage exceeds the 1000 heal cap",
+      "actor": "wh",
+      "metric": "spell_damage_total",
+      "spell": 520278,
+      "relative_to": "dmg_acap0",
+      "min": 1800
+    },
+    {
+      "action": "assert",
+      "label": "Phase A_cap: Shadowstorm fires 1 single heal event",
+      "actor": "wh",
+      "metric": "spell_heal_count",
+      "spell": 520793,
+      "target": "wh",
+      "relative_to": "hcnt_acap0",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "Phase A_cap: Shadowstorm heal is capped at 1000 (25% max HP) across total cast damage",
+      "actor": "wh",
+      "metric": "spell_heal_total",
+      "spell": 520793,
+      "target": "wh",
+      "relative_to": "heal_acap0",
+      "equals": 1000
+    },
+    {
+      "action": "wait",
+      "label": "Clear GCD before Noctis Blade",
+      "ms": 600
+    },
+    {
+      "action": "learn",
+      "actor": "wh",
+      "spell": 680615
+    },
+    {
+      "action": "set_health",
+      "actor": "wh",
+      "value": 1,
+      "maximum": 20000
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 0,
+      "value": 2000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "wh",
+      "spell": 680615
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_damage_total",
+      "spell": 680615,
+      "target": "e1",
+      "save_as": "nb_dmg_0"
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_heal_total",
+      "spell": 574337,
+      "target": "wh",
+      "save_as": "nb_heal_0"
+    },
+    {
+      "action": "cast",
+      "label": "Phase A2: Noctis Blade in Deadmines with PvE Power +114",
+      "actor": "wh",
+      "spell": 680615,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_damage_total",
+      "spell": 680615,
+      "target": "e1",
+      "relative_to": "nb_dmg_0",
+      "save_as": "nb_dmg"
+    },
+    {
+      "action": "assert",
+      "label": "Phase A2: Noctis Blade heals for 100% of damage without PvE Power double-scaling",
+      "actor": "wh",
+      "metric": "spell_heal_total",
+      "spell": 574337,
+      "target": "wh",
+      "relative_to": "nb_heal_0",
+      "ratio_to": "nb_dmg",
+      "min": 0.995,
+      "max": 1.003
+    },
+    {
+      "action": "set_health",
+      "actor": "wh",
+      "value": 1,
+      "maximum": 20000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "wh",
+      "spell": 23783
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_heal_total",
+      "spell": 23783,
+      "target": "wh",
+      "save_as": "ctrl_b0_pre"
+    },
+    {
+      "action": "cast",
+      "label": "Phase B0 baseline: ordinary heal 23783 at fixed gear without 705742",
+      "actor": "wh",
+      "spell": 23783,
+      "target": "wh"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "Phase B0: baseline ordinary heal lands at fixed gear (>= 1500)",
+      "actor": "wh",
+      "metric": "spell_heal_total",
+      "spell": 23783,
+      "target": "wh",
+      "relative_to": "ctrl_b0_pre",
+      "min": 1500
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_heal_total",
+      "spell": 23783,
+      "target": "wh",
+      "relative_to": "ctrl_b0_pre",
+      "save_as": "ctrl_b0_base"
+    },
+    {
+      "action": "set_aura",
+      "actor": "wh",
+      "spell": 705742,
+      "stacks": 1,
+      "amount": 50
+    },
+    {
+      "action": "set_health",
+      "actor": "wh",
+      "value": 1,
+      "maximum": 20000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "wh",
+      "spell": 23783
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_heal_total",
+      "spell": 23783,
+      "target": "wh",
+      "save_as": "ctrl_b0_post"
+    },
+    {
+      "action": "cast",
+      "label": "Phase B0 treatment: ordinary heal 23783 at fixed gear with 705742 (+50%)",
+      "actor": "wh",
+      "spell": 23783,
+      "target": "wh"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "Phase B0 positive control: Bloody Sacrifice 705742 increases ordinary heal 23783 by +50%",
+      "actor": "wh",
+      "metric": "spell_heal_total",
+      "spell": 23783,
+      "target": "wh",
+      "relative_to": "ctrl_b0_post",
+      "ratio_to": "ctrl_b0_base",
+      "min": 1.49,
+      "max": 1.51
+    },
+    {
+      "action": "set_health",
+      "actor": "wh",
+      "value": 1,
+      "maximum": 20000
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_damage_total",
+      "spell": 520278,
+      "save_as": "dmg_b1_0"
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_heal_total",
+      "spell": 520793,
+      "target": "wh",
+      "save_as": "heal_b1_0"
+    },
+    {
+      "action": "set_aura",
+      "actor": "wh",
+      "spell": 803166,
+      "stacks": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "wh",
+      "spell": 681211
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "label": "Phase B1: Desecrate uncapped with +50% healing received buff",
+      "actor": "wh",
+      "spell": 681211,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_damage_total",
+      "spell": 520278,
+      "relative_to": "dmg_b1_0",
+      "save_as": "dmg_b1"
+    },
+    {
+      "action": "assert",
+      "label": "Phase B1: positive healing received buff leaves uncapped Shadowstorm at 100%",
+      "actor": "wh",
+      "metric": "spell_heal_total",
+      "spell": 520793,
+      "target": "wh",
+      "relative_to": "heal_b1_0",
+      "ratio_to": "dmg_b1",
+      "min": 0.995,
+      "max": 1.003
+    },
+    {
+      "action": "set_health",
+      "actor": "wh",
+      "value": 1,
+      "maximum": 4000
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_heal_total",
+      "spell": 520793,
+      "target": "wh",
+      "save_as": "heal_b2_0"
+    },
+    {
+      "action": "set_aura",
+      "actor": "wh",
+      "spell": 803166,
+      "stacks": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "wh",
+      "spell": 681211
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "label": "Phase B2: Desecrate capped with +50% healing received buff",
+      "actor": "wh",
+      "spell": 681211,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "Phase B2: positive healing received buff does not push Shadowstorm past 1000 cap",
+      "actor": "wh",
+      "metric": "spell_heal_total",
+      "spell": 520793,
+      "target": "wh",
+      "relative_to": "heal_b2_0",
+      "equals": 1000
+    },
+    {
+      "action": "set_aura",
+      "actor": "wh",
+      "spell": 705742,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "wh",
+      "caster": "e1",
+      "spell": 12294,
+      "stacks": 1
+    },
+    {
+      "action": "set_health",
+      "actor": "wh",
+      "value": 1,
+      "maximum": 20000
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_damage_total",
+      "spell": 520278,
+      "save_as": "dmg_c1_0"
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_heal_total",
+      "spell": 520793,
+      "target": "wh",
+      "save_as": "heal_c1_0"
+    },
+    {
+      "action": "set_aura",
+      "actor": "wh",
+      "spell": 803166,
+      "stacks": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "wh",
+      "spell": 681211
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "label": "Phase C1: Desecrate uncapped with -50% Mortal Strike",
+      "actor": "wh",
+      "spell": 681211,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_damage_total",
+      "spell": 520278,
+      "relative_to": "dmg_c1_0",
+      "save_as": "dmg_c1"
+    },
+    {
+      "action": "assert",
+      "label": "Phase C1: Mortal Strike halves uncapped Shadowstorm heal to 50%",
+      "actor": "wh",
+      "metric": "spell_heal_total",
+      "spell": 520793,
+      "target": "wh",
+      "relative_to": "heal_c1_0",
+      "ratio_to": "dmg_c1",
+      "min": 0.495,
+      "max": 0.505
+    },
+    {
+      "action": "set_health",
+      "actor": "wh",
+      "value": 1,
+      "maximum": 4000
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_heal_total",
+      "spell": 520793,
+      "target": "wh",
+      "save_as": "heal_c2_0"
+    },
+    {
+      "action": "set_aura",
+      "actor": "wh",
+      "spell": 803166,
+      "stacks": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "wh",
+      "spell": 681211
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "label": "Phase C2: Desecrate capped with -50% Mortal Strike",
+      "actor": "wh",
+      "spell": 681211,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "Phase C2: Mortal Strike halves 25% max HP cap (1000 -> 500)",
+      "actor": "wh",
+      "metric": "spell_heal_total",
+      "spell": 520793,
+      "target": "wh",
+      "relative_to": "heal_c2_0",
+      "equals": 500
+    },
+    {
+      "action": "set_aura",
+      "actor": "wh",
+      "caster": "e1",
+      "spell": 12294,
+      "stacks": 0
+    },
+    {
+      "action": "set_health",
+      "actor": "wh",
+      "value": 20000,
+      "maximum": 20000
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_damage_count",
+      "spell": 681211,
+      "target": "e1",
+      "save_as": "noicd_dd_1"
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "save_as": "noicd_go_1"
+    },
+    {
+      "action": "set_aura",
+      "actor": "wh",
+      "spell": 803166,
+      "stacks": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "wh",
+      "spell": 681211
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "label": "Phase D1: rapid Desecrate cast 1 (1600 ms spacing, no ICD)",
+      "actor": "wh",
+      "spell": 681211,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "Phase D1 cast 1: Desecrate hits e1",
+      "actor": "wh",
+      "metric": "spell_damage_count",
+      "spell": 681211,
+      "target": "e1",
+      "relative_to": "noicd_dd_1",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "Phase D1 cast 1: Desecrate triggers Shadowstorm without 3s ICD",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "relative_to": "noicd_go_1",
+      "equals": 1
+    },
+    {
+      "action": "wait",
+      "label": "Clear 1500 ms GCD before next rapid cast",
+      "ms": 1300
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_damage_count",
+      "spell": 681211,
+      "target": "e1",
+      "save_as": "noicd_dd_2"
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "save_as": "noicd_go_2"
+    },
+    {
+      "action": "set_aura",
+      "actor": "wh",
+      "spell": 803166,
+      "stacks": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "wh",
+      "spell": 681211
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "label": "Phase D1: rapid Desecrate cast 2 (1600 ms spacing, no ICD)",
+      "actor": "wh",
+      "spell": 681211,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "Phase D1 cast 2: Desecrate hits e1",
+      "actor": "wh",
+      "metric": "spell_damage_count",
+      "spell": 681211,
+      "target": "e1",
+      "relative_to": "noicd_dd_2",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "Phase D1 cast 2: Desecrate triggers Shadowstorm without 3s ICD",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "relative_to": "noicd_go_2",
+      "equals": 1
+    },
+    {
+      "action": "wait",
+      "label": "Clear 1500 ms GCD before next rapid cast",
+      "ms": 1300
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_damage_count",
+      "spell": 681211,
+      "target": "e1",
+      "save_as": "noicd_dd_3"
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "save_as": "noicd_go_3"
+    },
+    {
+      "action": "set_aura",
+      "actor": "wh",
+      "spell": 803166,
+      "stacks": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "wh",
+      "spell": 681211
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "label": "Phase D1: rapid Desecrate cast 3 (1600 ms spacing, no ICD)",
+      "actor": "wh",
+      "spell": 681211,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "Phase D1 cast 3: Desecrate hits e1",
+      "actor": "wh",
+      "metric": "spell_damage_count",
+      "spell": 681211,
+      "target": "e1",
+      "relative_to": "noicd_dd_3",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "Phase D1 cast 3: Desecrate triggers Shadowstorm without 3s ICD",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "relative_to": "noicd_go_3",
+      "equals": 1
+    },
+    {
+      "action": "wait",
+      "label": "Clear 1500 ms GCD before next rapid cast",
+      "ms": 1300
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_damage_count",
+      "spell": 681211,
+      "target": "e1",
+      "save_as": "noicd_dd_4"
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "save_as": "noicd_go_4"
+    },
+    {
+      "action": "set_aura",
+      "actor": "wh",
+      "spell": 803166,
+      "stacks": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "wh",
+      "spell": 681211
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "label": "Phase D1: rapid Desecrate cast 4 (1600 ms spacing, no ICD)",
+      "actor": "wh",
+      "spell": 681211,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "Phase D1 cast 4: Desecrate hits e1",
+      "actor": "wh",
+      "metric": "spell_damage_count",
+      "spell": 681211,
+      "target": "e1",
+      "relative_to": "noicd_dd_4",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "Phase D1 cast 4: Desecrate triggers Shadowstorm without 3s ICD",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "relative_to": "noicd_go_4",
+      "equals": 1
+    },
+    {
+      "action": "wait",
+      "label": "Clear 1500 ms GCD before next rapid cast",
+      "ms": 1300
+    },
+    {
+      "action": "learn",
+      "actor": "wh",
+      "spell": 680515
+    },
+    {
+      "action": "learn",
+      "actor": "wh",
+      "spell": 681493
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "save_as": "d3_go_0"
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_damage_count",
+      "spell": 680515,
+      "target": "e1",
+      "save_as": "d3_e1_0"
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_damage_count",
+      "spell": 680515,
+      "target": "e2",
+      "save_as": "d3_e2_0"
+    },
+    {
+      "action": "snapshot",
+      "actor": "wh",
+      "metric": "spell_damage_count",
+      "spell": 680515,
+      "target": "e3",
+      "save_as": "d3_e3_0"
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "wh",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "wh",
+      "spell": 680515,
+      "target": "e1"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "Phase D3: all 150 Pommel Smash casts hit e1",
+      "actor": "wh",
+      "metric": "spell_damage_count",
+      "spell": 680515,
+      "target": "e1",
+      "relative_to": "d3_e1_0",
+      "equals": 150
+    },
+    {
+      "action": "assert",
+      "label": "Phase D3: all 150 Guardbreaker R2 Pommel Smash casts hit e2",
+      "actor": "wh",
+      "metric": "spell_damage_count",
+      "spell": 680515,
+      "target": "e2",
+      "relative_to": "d3_e2_0",
+      "equals": 150
+    },
+    {
+      "action": "assert",
+      "label": "Phase D3: all 150 Guardbreaker R2 Pommel Smash casts hit e3",
+      "actor": "wh",
+      "metric": "spell_damage_count",
+      "spell": 680515,
+      "target": "e3",
+      "relative_to": "d3_e3_0",
+      "equals": 150
+    },
+    {
+      "action": "assert",
+      "label": "Phase D3: 150 Guardbreaker Pommel Smashes roll once at 20% ([12, 50]), rejecting 3-target retry-on-miss (~73.2)",
+      "actor": "wh",
+      "metric": "spell_go_count",
+      "spell": 520278,
+      "relative_to": "d3_go_0",
+      "min": 12,
+      "max": 50
+    }
+  ]
+}

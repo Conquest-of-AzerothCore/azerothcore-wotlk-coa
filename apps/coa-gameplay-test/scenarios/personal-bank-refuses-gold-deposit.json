@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "name": "Personal and Realm Bank: a gold deposit is refused, the gold stays in the bags and the stored amount is unchanged",
+  "contract": "The Personal, Celestial and Realm banks no longer store gold. They reuse the guild bank packets, so the client still sends CMSG_GUILD_BANK_DEPOSIT_MONEY (Banker guid, uint32 Money) to a summoned vault; the server now refuses it with the system message 'This bank does not store gold.' instead of moving the copper into mod_ascension_bank_money. The expected result follows from the request, not from the current code: after a deposit attempt the player still carries every copper, and the stored row (seeded with 500 copper so a refused deposit is distinguishable from an empty bank) keeps exactly its seeded value. The Realm Bank (owner_kind 1, keyed by the account id) is checked the same way and must stay without a row. The deposit packet is sent through ScriptMgr::CanPacketReceive, the same entry point the vault packets use in play.",
+  "timeout_ms": 90000,
+  "location": { "map": 0, "x": -8949.95, "y": -132.49, "z": 83.53, "o": 0 },
+  "players": [
+    { "id": "banker", "race": 1, "class": 1, "level": 60 }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let the fixture settle", "ms": 3000 },
+    { "action": "money", "label": "Carry 1 gold", "actor": "banker", "copper": 10000 },
+    { "action": "personal_bank_store_money", "label": "SETUP: the Personal Bank holds 500 copper from before", "actor": "banker", "bank_kind": "personal", "copper": 500 },
+    { "action": "personal_bank_store_money", "label": "SETUP: the Realm Bank holds no gold", "actor": "banker", "bank_kind": "realm", "copper": 0 },
+    { "action": "assert", "label": "SETUP: the Personal Bank row holds 500 copper", "actor": "banker", "metric": "personal_bank_money", "bank_kind": "personal", "equals": 500 },
+    { "action": "add_item", "label": "Acquire the Personal Bank", "actor": "banker", "item": 134985, "count": 1 },
+    { "action": "use_item", "label": "Summon the Personal Bank vault", "actor": "banker", "item": 134985, "spell": 100702 },
+    { "action": "wait", "label": "Let the vault summon land in the world", "ms": 3000 },
+    { "action": "assert", "label": "SETUP: the Personal Bank vault was summoned", "actor": "banker", "metric": "nearby_gameobject_count", "entry": 475001, "min": 1 },
+    { "action": "personal_bank_open", "label": "Open the Personal Bank vault", "actor": "banker", "entry": 475001 },
+    { "action": "personal_bank_deposit_money", "label": "Try to deposit 50 silver into the Personal Bank", "actor": "banker", "entry": 475001, "copper": 5000 },
+    { "action": "assert", "label": "DISCRIMINATING: the refused deposit leaves every copper in the bags", "actor": "banker", "metric": "carried_money", "equals": 10000, "within_ms": 2000 },
+    { "action": "assert", "label": "DISCRIMINATING: the Personal Bank still holds exactly its 500 copper", "actor": "banker", "metric": "personal_bank_money", "bank_kind": "personal", "equals": 500 },
+    { "action": "assert", "label": "The player is told the bank does not store gold", "actor": "banker", "metric": "system_message_contains", "text": "This bank does not store gold.", "equals": 1, "within_ms": 2000 },
+    { "action": "add_item", "label": "Acquire the Realm Bank", "actor": "banker", "item": 1180097, "count": 1 },
+    { "action": "cast", "label": "Summon the Realm Bank vault", "actor": "banker", "spell": 92078 },
+    { "action": "wait", "label": "Let the vault summon land in the world", "ms": 3000 },
+    { "action": "assert", "label": "SETUP: the Alliance Realm Bank vault was summoned", "actor": "banker", "metric": "nearby_gameobject_count", "entry": 80159, "min": 1 },
+    { "action": "personal_bank_open", "label": "Open the Realm Bank vault", "actor": "banker", "entry": 80159 },
+    { "action": "personal_bank_deposit_money", "label": "Try to deposit 50 silver into the Realm Bank", "actor": "banker", "entry": 80159, "copper": 5000 },
+    { "action": "assert", "label": "DISCRIMINATING: the refused Realm Bank deposit leaves every copper in the bags", "actor": "banker", "metric": "carried_money", "equals": 10000, "within_ms": 2000 },
+    { "action": "assert", "label": "DISCRIMINATING: the Realm Bank gained no gold row", "actor": "banker", "metric": "personal_bank_money_row", "bank_kind": "realm", "equals": 0 },
+    { "action": "personal_bank_store_money", "label": "CLEANUP: empty the seeded Personal Bank row", "actor": "banker", "bank_kind": "personal", "copper": 0 }
+  ]
+}

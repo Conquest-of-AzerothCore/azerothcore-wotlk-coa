@@ -56,9 +56,12 @@ Roll::~Roll()
 {
 }
 
-void Roll::setLoot(Loot* pLoot)
+void Roll::setLoot(Loot* loot, WorldObject const& source)
 {
-    link(pLoot, this);
+    sourceGuid = source.GetGUID();
+    sourceMapId = source.GetMapId();
+    sourceInstanceId = source.GetInstanceId();
+    link(loot, this);
 }
 
 Loot* Roll::getLoot()
@@ -66,9 +69,9 @@ Loot* Roll::getLoot()
     return getTarget();
 }
 
-static void SendRollWonItemViaMail(Player* player, LootItem const* lootItem, uint32 itemId)
+static void SendRollWonItemViaMail(Player* player, LootItem const* lootItem, Roll const& roll)
 {
-    Item* mailItem = Item::CreateItem(itemId, lootItem->count, player, false, lootItem->randomPropertyId);
+    Item* mailItem = Item::CreateItem(roll.itemid, lootItem->count, player, false, lootItem->randomPropertyId);
     if (!mailItem)
         return;
 
@@ -96,6 +99,11 @@ static void SendRollWonItemViaMail(Player* player, LootItem const* lootItem, uin
         stmt->SetData(1, lootersStr);
         CharacterDatabase.Execute(stmt);
     }
+
+    uint32 previewBase = 0;
+    if (auto const previewed = roll.previewLevels.find(player->GetGUID()); previewed != roll.previewLevels.end())
+        previewBase = previewed->second;
+    LocalLevelScaling::NotifyMailedRollReward(player, mailItem, previewBase);
 
     player->SendItemRetrievalMail(mailItem);
 }
@@ -930,19 +938,9 @@ void Group::Disband(bool hideDestroy /* = false */)
 /***                   LOOT SYSTEM                     ***/
 /*********************************************************/
 
-void Group::SendLootStartRoll(uint32 CountDown, uint32 mapid, Roll const& r)
+void Group::SendLootStartRoll(uint32 CountDown, WorldObject const* lootedObject, Roll const& r)
 {
-    WorldPacket data(SMSG_LOOT_START_ROLL, (8 + 4 + 4 + 4 + 4 + 4 + 4 + 1));
-    data << r.itemGUID;                                     // guid of rolled item
-    data << uint32(mapid);                                  // 3.3.3 mapid
-    data << uint32(r.itemSlot);                             // itemslot
-    data << uint32(r.itemid);                               // the itemEntryId for the item that shall be rolled for
-    data << uint32(r.itemRandomSuffix);                     // randomSuffix
-    data << uint32(r.itemRandomPropId);                     // item random property ID
-    data << uint32(r.itemCount);                            // items in stack
-    data << uint32(CountDown);                              // the countdown time to choose "need" or "greed"
-    data << uint8(r.rollVoteMask);                          // roll type mask
-
+    ItemTemplate const* proto = sObjectMgr->GetItemTemplate(r.itemid);
     for (Roll::PlayerVote::const_iterator itr = r.playerVote.begin(); itr != r.playerVote.end(); ++itr)
     {
         Player* p = ObjectAccessor::FindConnectedPlayer(itr->first);
@@ -950,11 +948,8 @@ void Group::SendLootStartRoll(uint32 CountDown, uint32 mapid, Roll const& r)
             continue;
 
         if (itr->second == NOT_EMITED_YET)
-        {
-            if (uint32 level = LocalLevelScaling::RollPreviewLevel(p))
-                r.previewLevels[p->GetGUID()] = level;
-            p->SendDirectMessage(&data);
-        }
+            SendLootStartRollToPlayer(CountDown, lootedObject->GetMapId(), p,
+                p->CanRollForItemInLFG(proto, lootedObject) == EQUIP_ERR_OK, r);
     }
 }
 
@@ -969,36 +964,35 @@ void Group::SendPendingRollsToPlayer(Player* player, Map* map)
         if (itr->second != NOT_EMITED_YET)
             continue;
 
-        Loot* loot = roll->getLoot();
-        if (!loot)
+        if (!roll->getLoot())
             continue;
+
+        Map* sourceMap = map->GetId() == roll->sourceMapId && map->GetInstanceId() == roll->sourceInstanceId
+            ? map : sMapMgr->FindMap(roll->sourceMapId, roll->sourceInstanceId);
 
         // Get remaining time from the loot source object
         uint32 remainingTime = 60000;
         WorldObject* lootedObject = nullptr;
-        if (GameObject* go = loot->sourceGameObject)
+        if (sourceMap && roll->sourceGuid.IsGameObject())
         {
-            remainingTime = go->m_groupLootTimer;
-            lootedObject = go;
+            if (GameObject* go = sourceMap->GetGameObject(roll->sourceGuid))
+            {
+                remainingTime = go->m_groupLootTimer;
+                lootedObject = go;
+            }
         }
-        else if (!loot->sourceWorldObjectGUID.IsEmpty())
+        else if (sourceMap && roll->sourceGuid.IsCreatureOrVehicle())
         {
-            if (Creature* creature = map->GetCreature(loot->sourceWorldObjectGUID))
+            if (Creature* creature = sourceMap->GetCreature(roll->sourceGuid))
             {
                 remainingTime = creature->m_groupLootTimer;
                 lootedObject = creature;
             }
         }
 
-        bool canNeed = true;
-        if (GetLootMethod() == NEED_BEFORE_GREED)
-        {
-            ItemTemplate const* proto = sObjectMgr->GetItemTemplate(roll->itemid);
-            if (proto && lootedObject)
-                canNeed = (player->CanRollForItemInLFG(proto, lootedObject) == EQUIP_ERR_OK);
-        }
-
-        SendLootStartRollToPlayer(remainingTime, map->GetId(), player, canNeed, *roll);
+        ItemTemplate const* proto = sObjectMgr->GetItemTemplate(roll->itemid);
+        bool const canNeed = proto && lootedObject && player->CanRollForItemInLFG(proto, lootedObject) == EQUIP_ERR_OK;
+        SendLootStartRollToPlayer(remainingTime, roll->sourceMapId, player, canNeed, *roll);
     }
 }
 
@@ -1185,7 +1179,7 @@ void Group::GroupLoot(Loot* loot, WorldObject* pLootedObject)
 
             if (r->totalPlayersRolling > 0)
             {
-                r->setLoot(loot);
+                r->setLoot(loot, *pLootedObject);
                 r->itemSlot = itemSlot;
                 if (item->DisenchantID && m_maxEnchantingLevel >= item->RequiredDisenchantSkill)
                     r->rollVoteMask |= ROLL_FLAG_TYPE_DISENCHANT;
@@ -1213,7 +1207,7 @@ void Group::GroupLoot(Loot* loot, WorldObject* pLootedObject)
                     delete r;
                 else
                 {
-                    SendLootStartRoll(60000, pLootedObject->GetMapId(), *r);
+                    SendLootStartRoll(60000, pLootedObject, *r);
 
                     RollId.push_back(r);
 
@@ -1280,14 +1274,14 @@ void Group::GroupLoot(Loot* loot, WorldObject* pLootedObject)
 
         if (r->totalPlayersRolling > 0)
         {
-            r->setLoot(loot);
+            r->setLoot(loot, *pLootedObject);
             r->itemSlot = itemSlot;
 
             loot->quest_items[itemSlot - loot->items.size()].is_blocked = true;
 
             sScriptMgr->OnGroupLootRollStart(this, *r, *loot, *i);
 
-            SendLootStartRoll(60000, pLootedObject->GetMapId(), *r);
+            SendLootStartRoll(60000, pLootedObject, *r);
 
             RollId.push_back(r);
 
@@ -1354,7 +1348,7 @@ void Group::NeedBeforeGreed(Loot* loot, WorldObject* lootedObject)
 
             if (r->totalPlayersRolling > 0)
             {
-                r->setLoot(loot);
+                r->setLoot(loot, *lootedObject);
                 r->itemSlot = itemSlot;
                 if (item->DisenchantID && m_maxEnchantingLevel >= item->RequiredDisenchantSkill)
                     r->rollVoteMask |= ROLL_FLAG_TYPE_DISENCHANT;
@@ -1434,7 +1428,7 @@ void Group::NeedBeforeGreed(Loot* loot, WorldObject* lootedObject)
 
         if (r->totalPlayersRolling > 0)
         {
-            r->setLoot(loot);
+            r->setLoot(loot, *lootedObject);
             r->itemSlot = itemSlot;
 
             loot->quest_items[itemSlot - loot->items.size()].is_blocked = true;
@@ -1696,7 +1690,7 @@ void Group::CountTheRoll(Rolls::iterator rollI)
                             roll->getLoot()->NotifyItemRemoved(roll->itemSlot);
                             roll->getLoot()->unlootedCount--;
                             player->SendEquipError(msg, nullptr, nullptr, roll->itemid);
-                            SendRollWonItemViaMail(player, item, roll->itemid);
+                            SendRollWonItemViaMail(player, item, *roll);
                         }
                         else
                         {
@@ -1780,7 +1774,7 @@ void Group::CountTheRoll(Rolls::iterator rollI)
                                 roll->getLoot()->NotifyItemRemoved(roll->itemSlot);
                                 roll->getLoot()->unlootedCount--;
                                 player->SendEquipError(msg, nullptr, nullptr, roll->itemid);
-                                SendRollWonItemViaMail(player, item, roll->itemid);
+                                SendRollWonItemViaMail(player, item, *roll);
                             }
                             else
                             {
@@ -1798,22 +1792,26 @@ void Group::CountTheRoll(Rolls::iterator rollI)
                         ItemTemplate const* pProto = sObjectMgr->GetItemTemplate(roll->itemid);
                         player->UpdateAchievementCriteria(ACHIEVEMENT_CRITERIA_TYPE_CAST_SPELL, 13262); // Disenchant
 
-                        ItemPosCountVec dest;
-                        InventoryResult msg = player->CanStoreNewItem(NULL_BAG, NULL_SLOT, dest, roll->itemid, item->count);
+                        Loot loot;
+                        loot.sourceItemEntry = roll->itemid;
+                        loot.FillLoot(pProto->DisenchantID, LootTemplates_Disenchant, player, true);
 
-                        if (msg == EQUIP_ERR_OK)
+                        uint32 max_slot = loot.GetMaxSlotInLootFor(player);
+                        for (uint32 i = 0; i < max_slot; ++i)
                         {
-                            player->AutoStoreLoot(pProto->DisenchantID, LootTemplates_Disenchant, true);
-                        }
-                        else
-                        {
-                            Loot loot;
-                            loot.FillLoot(pProto->DisenchantID, LootTemplates_Disenchant, player, true);
+                            LootItem* lootItem = loot.LootItemInSlot(i, player);
+                            if (!lootItem)
+                                continue;
 
-                            uint32 max_slot = loot.GetMaxSlotInLootFor(player);
-                            for(uint32 i = 0; i < max_slot; i++)
+                            ItemPosCountVec dest;
+                            InventoryResult msg = player->CanStoreNewItem(NULL_BAG, NULL_SLOT, dest, lootItem->itemid, lootItem->count);
+                            if (msg == EQUIP_ERR_OK)
                             {
-                                LootItem* lootItem = loot.LootItemInSlot(i, player);
+                                Item* pItem = player->StoreNewItem(dest, lootItem->itemid, true, lootItem->randomPropertyId);
+                                player->SendNewItem(pItem, lootItem->count, false, false, true);
+                            }
+                            else
+                            {
                                 player->SendEquipError(msg, nullptr, nullptr, lootItem->itemid);
                                 player->SendItemRetrievalMail(lootItem->itemid, lootItem->count);
                             }

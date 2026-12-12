@@ -2,7 +2,7 @@ import unittest
 
 from behaviours import behaviour_scenario
 from compare import judge_behaviour
-from profile import DBC_DIR, load_fixture_class_file
+from profile import DBC_DIR, load_class_file, load_fixture_class_file
 import run
 from test_behaviours import FakeRun, base_verdict
 
@@ -357,3 +357,153 @@ class CooldownResetRateTwoRateTests(unittest.TestCase):
         self.assertNotIn('control_chance_pct', expectation.model)
         self.assertNotIn('control_minimum_trials', expectation.model)
         self.assertNotIn('disjoint G-20', scenario['contract'])
+
+
+@unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')
+class CooldownResetRatePrimeCastTests(unittest.TestCase):
+    PRIMED = {**ENTRY, 'casts': 800, 'parts': 4, 'trial_casts': True, 'prime_casts': [ENTRY['reset_spell']],
+              'prime_wait_ms': 1600}
+
+    def judged(self, resets: float, control_resets: float):
+        from kinds.cooldown_reset_rate import POOLED_JUDGE
+        _, [expectation] = behaviour_scenario(load_fixture_class_file(23), self.PRIMED)
+        reads = expectation.model['reads']
+        runs = [FakeRun({reads['control hits']: 200.0, reads['control resets']: control_resets,
+                         reads['treatment hits']: 1000.0, reads['treatment resets']: control_resets + resets})
+                for _ in range(4)]
+        return POOLED_JUDGE(base_verdict(expectation), runs, expectation.model)
+
+    def test_every_trigger_cast_follows_a_fixture_reset_and_a_cast_of_each_prime(self):
+        scenario, [expectation] = behaviour_scenario(load_fixture_class_file(23), self.PRIMED)
+        run.validate(scenario, run.SIMULATED_CLOCK)
+        steps = scenario['steps']
+        triggers = [index for index, step in enumerate(steps)
+                    if step['action'] == 'cast' and step['spell'] == ENTRY['trigger_spell']]
+        self.assertEqual(len(triggers), 1000)
+        for index in triggers:
+            self.assertEqual([(step['action'], step.get('spell')) for step in steps[index - 3:index]],
+                             [('reset_cooldown', 533236), ('cast', 533236), ('wait', None)])
+            self.assertEqual(steps[index - 1]['ms'], 1600)
+        self.assertEqual(expectation.model['fixture_resets'], {'control': 200, 'treatment': 800})
+        self.assertIn('so they are on cooldown when', scenario['contract'])
+
+    def test_the_fixture_packets_of_a_primed_reset_spell_are_subtracted(self):
+        self.assertEqual(self.judged(40.0 + 800.0, control_resets=200.0).status, 'ok')
+        self.assertEqual(self.judged(40.0 + 800.0, control_resets=199.0).status, 'alert')
+
+    def test_a_prime_that_is_not_the_reset_spell_adds_no_fixture_packets(self):
+        entry = {**self.PRIMED, 'prime_casts': [FLAT_COST_TRIGGER]}
+        scenario, [expectation] = behaviour_scenario(load_fixture_class_file(23), entry)
+        self.assertNotIn('fixture_resets', expectation.model)
+        self.assertIn({'action': 'learn', 'actor': 'caster', 'spell': FLAT_COST_TRIGGER}, scenario['steps'])
+
+    def test_prime_casts_need_trial_casts_a_wait_and_spells_other_than_the_trigger(self):
+        bad = [{**self.PRIMED, 'trial_casts': False}, {**self.PRIMED, 'prime_wait_ms': 0},
+               {key: value for key, value in self.PRIMED.items() if key != 'prime_wait_ms'},
+               {**self.PRIMED, 'prime_casts': []}, {**self.PRIMED, 'prime_casts': [ENTRY['trigger_spell']]},
+               {**self.PRIMED, 'prime_casts': [533236, 533236]}, {**ENTRY, 'prime_wait_ms': 1600}]
+        for entry in bad:
+            with self.subTest(entry=entry), self.assertRaises(ValueError):
+                behaviour_scenario(load_fixture_class_file(23), entry)
+
+    def test_without_prime_casts_no_prime_step_is_added(self):
+        scenario, _ = behaviour_scenario(load_fixture_class_file(23), ENTRY)
+        self.assertFalse(any(step.get('label') == 'prime' for step in scenario['steps']))
+        self.assertNotIn('on cooldown when', scenario['contract'])
+
+
+@unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')
+class CooldownResetRateCastTargetTests(unittest.TestCase):
+    AT_CASTER = {**ENTRY, 'casts': 800, 'parts': 4, 'trial_casts': True, 'prime_casts': [FLAT_COST_TRIGGER],
+                 'prime_wait_ms': 1600, 'cast_target': 'caster'}
+
+    def test_the_trigger_and_prime_casts_target_the_caster(self):
+        scenario, [expectation] = behaviour_scenario(load_fixture_class_file(23), self.AT_CASTER)
+        run.validate(scenario, run.SIMULATED_CLOCK)
+        casts = [step for step in scenario['steps'] if step['action'] == 'cast']
+        self.assertEqual(len(casts), 2000)
+        self.assertEqual({step['target'] for step in casts}, {'caster'})
+        self.assertEqual(expectation.model['cast_target'], 'caster')
+        self.assertIn('is cast at the caster itself', scenario['contract'])
+        self.assertIn('casts them at the caster itself', scenario['contract'])
+
+    def test_without_the_key_the_scenario_and_model_are_unchanged(self):
+        plain = {key: value for key, value in self.AT_CASTER.items() if key != 'cast_target'}
+        scenario, [expectation] = behaviour_scenario(load_fixture_class_file(23), plain)
+        at_caster, _ = behaviour_scenario(load_fixture_class_file(23), self.AT_CASTER)
+        self.assertNotIn('cast_target', expectation.model)
+        self.assertEqual({step['target'] for step in scenario['steps'] if step['action'] == 'cast'}, {'dummy'})
+        self.assertEqual([{**step, 'target': 'dummy'} if step['action'] == 'cast' else step
+                          for step in at_caster['steps']], scenario['steps'])
+
+    def test_cast_target_is_the_caster_with_trial_casts(self):
+        bad = [{**self.AT_CASTER, 'cast_target': 'dummy'}, {**self.AT_CASTER, 'cast_target': 'ally'},
+               {**self.AT_CASTER, 'cast_target': True}, {**ENTRY, 'cast_target': 'caster'}]
+        for entry in bad:
+            with self.subTest(entry=entry), self.assertRaises(ValueError):
+                behaviour_scenario(load_fixture_class_file(23), entry)
+
+
+def fabric_reset_entry() -> dict:
+    return next(entry for entry in load_class_file(22)['behaviours']
+                if entry['spell'] == 806162 and entry.get('label_suffix') == 'fabric_reset_rate')
+
+
+@unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')
+class CooldownResetRateClearPacketsPerResetTests(unittest.TestCase):
+    PARTS = 12
+    CASTS = 1700
+    CONTROL_CASTS = 100
+
+    def judged(self, entry: dict, treatment_packets: float):
+        from kinds.cooldown_reset_rate import POOLED_JUDGE
+        _, [expectation] = behaviour_scenario(load_class_file(22), entry)
+        reads = expectation.model['reads']
+        values = {reads['control hits']: float(self.CONTROL_CASTS), reads['control resets']: float(self.CONTROL_CASTS),
+                  reads['treatment hits']: float(self.CONTROL_CASTS + self.CASTS),
+                  reads['treatment resets']: float(self.CONTROL_CASTS) + treatment_packets}
+        return POOLED_JUDGE(base_verdict(expectation), [FakeRun(dict(values)) for _ in range(self.PARTS)],
+                            expectation.model)
+
+    def test_the_packets_beyond_the_fixture_count_one_reset_per_stated_packets(self):
+        verdict = self.judged(fabric_reset_entry(), self.CASTS + 2 * 340.0)
+        self.assertEqual(verdict.status, 'ok')
+        self.assertEqual((verdict.detail['resets'], verdict.detail['hits']),
+                         (340.0 * self.PARTS, float(self.CASTS * self.PARTS)))
+        self.assertIn('2 clear-cooldown packets per reset', verdict.explanation)
+
+    def test_mutant_one_packet_per_reset_read_at_twice_the_rate_alerts(self):
+        plain = {key: value for key, value in fabric_reset_entry().items() if key != 'clear_packets_per_reset'}
+        self.assertEqual(self.judged(plain, self.CASTS + 2 * 340.0).status, 'alert')
+
+    def test_packets_not_a_multiple_of_one_reset_alert(self):
+        verdict = self.judged(fabric_reset_entry(), self.CASTS + 2 * 340.0 + 1)
+        self.assertEqual(verdict.status, 'alert')
+        self.assertIn('not a multiple', verdict.explanation)
+
+    def test_the_contract_and_model_state_the_packets_per_reset(self):
+        scenario, [expectation] = behaviour_scenario(load_class_file(22), fabric_reset_entry())
+        self.assertEqual(expectation.model['clear_packets_per_reset'], 2)
+        self.assertIn('Each reset sends 2 SMSG_CLEAR_COOLDOWN of 806299', scenario['contract'])
+        run.validate(scenario, run.SIMULATED_CLOCK)
+
+    def test_without_the_key_the_scenario_and_model_are_unchanged(self):
+        plain_entry = {key: value for key, value in fabric_reset_entry().items() if key != 'clear_packets_per_reset'}
+        plain, [plain_expectation] = behaviour_scenario(load_class_file(22), plain_entry)
+        keyed, _ = behaviour_scenario(load_class_file(22), fabric_reset_entry())
+        self.assertNotIn('clear_packets_per_reset', plain_expectation.model)
+        self.assertNotIn('SMSG_CLEAR_COOLDOWN of 806299:', plain['contract'])
+        self.assertEqual(plain['steps'], keyed['steps'])
+
+    def test_clear_packets_per_reset_is_an_integer_of_at_least_two(self):
+        for value in (1, 0, -2, 2.0, True, '2'):
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                behaviour_scenario(load_class_file(22), {**fabric_reset_entry(), 'clear_packets_per_reset': value})
+
+    def test_a_reset_spell_without_a_category_is_refused(self):
+        with self.assertRaisesRegex(ValueError, 'has no Category'):
+            behaviour_scenario(load_class_file(22), {**fabric_reset_entry(), 'reset_spell': 806162})
+
+    def test_a_category_no_reset_effect_clears_is_refused(self):
+        with self.assertRaisesRegex(ValueError, 'MiscValueB 1'):
+            behaviour_scenario(load_class_file(22), {**fabric_reset_entry(), 'reset_spell': 572578})

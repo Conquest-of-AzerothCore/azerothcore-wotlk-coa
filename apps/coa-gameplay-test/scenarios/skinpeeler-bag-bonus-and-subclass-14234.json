@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "name": "The Skin-Peeler 9000 works from bags and equips without Dagger proficiency (#14234)",
+  "contract": [
+    "#14234: Primalist (class 31) lacks Dagger proficiency (1180), and The Skin-Peeler 9000 (190191) was item class 2 subclass 15 (Dagger) with TotemCategory 0 and On Equip spell 16718 (+10 Skinning).",
+    "rev_20261202_00_skinpeeler_bag_knife.sql moves 190191 to subclass 14 (Miscellaneous weapon, Item.GetSkill() == 0 so any class can equip it), TotemCategory 166 (Skinning Knife, matching Spell.dbc Skinning 8613 via Player::HasItemTotemCategory across equipment and bags), and BagFamily 8, updating both item_template and item_dbc (streamed via APEX_CLIENT_ITEMS).",
+    "SkinpeelerQuest.cpp uses PLAYERHOOK_CAN_APPLY_EQUIP_SPELL to suppress 190191's duplicate equip aura and maintains a single passive 16718 aura across bag carry, equip, and two-item weapon swaps without double-stacking to +20, removing it cleanly when destroyed.",
+    "At Skinning skill 300, a level-62 Black Riding Wolf (5194, empty corpse on death, required skill 62 * 5 = 310) fails with 130 (SPELL_FAILED_TOTEM_CATEGORY) without a knife, fails with 49 (SPELL_FAILED_LOW_CASTLEVEL) with Skinning Knife 7005 in bags, and succeeds with The Skin-Peeler 9000 (190191) carried unequipped in bags."
+  ],
+  "timeout_ms": 120000,
+  "location": { "map": 0, "x": -9465, "y": 64, "z": 56, "o": 0 },
+  "players": [
+    { "id": "primalist", "race": 1, "class": 31, "level": 60, "melee_hit_rating": 10000, "expertise_rating": 10000 }
+  ],
+  "creatures": [
+    { "id": "wolf", "owner": "primalist", "entry": 5194, "level": 62, "health": 1, "distance": 2 }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let spawn AI settle", "ms": 2000 },
+    { "action": "learn", "actor": "primalist", "spell": 8613 },
+    { "action": "set_skill", "actor": "primalist", "skill": 393, "value": 300, "maximum": 300 },
+    { "action": "attack", "actor": "primalist", "target": "wolf" },
+    { "action": "assert", "actor": "wolf", "metric": "alive", "equals": 0, "within_ms": 30000 },
+    { "action": "wait", "ms": 500 },
+
+    { "action": "assert", "label": "BASELINE: no skinning bonus without Skin-Peeler", "actor": "primalist", "metric": "skill_bonus", "skill": 393, "equals": 0 },
+    { "action": "cast", "actor": "primalist", "spell": 8613, "target": "wolf" },
+    { "action": "assert", "label": "BASELINE: Skinning fails without a skinning knife (SPELL_FAILED_TOTEM_CATEGORY = 130)",
+      "actor": "primalist", "metric": "cast_failure", "spell": 8613, "equals": 130, "within_ms": 2000 },
+
+    { "action": "add_item", "actor": "primalist", "item": 7005, "count": 1 },
+    { "action": "cast", "actor": "primalist", "spell": 8613, "target": "wolf" },
+    { "action": "assert", "label": "BASELINE: Skinning Knife 7005 satisfies TotemCategory 166 but 300 skill fails level 62 requirement 310 (SPELL_FAILED_LOW_CASTLEVEL = 49)",
+      "actor": "primalist", "metric": "cast_failure", "spell": 8613, "equals": 49, "within_ms": 2000 },
+    { "action": "destroy_item", "actor": "primalist", "item": 7005 },
+
+    { "action": "add_item", "label": "Add The Skin-Peeler 9000 (190191) to bags only", "actor": "primalist", "item": 190191, "count": 1 },
+    { "action": "assert", "label": "DISCRIMINATING: +10 Skinning applies immediately from bags without equipping",
+      "actor": "primalist", "metric": "skill_bonus", "skill": 393, "equals": 10, "within_ms": 2000 },
+    { "action": "cast", "actor": "primalist", "spell": 8613, "target": "wolf" },
+    { "action": "assert", "label": "DISCRIMINATING: Skinning 8613 succeeds with Skin-Peeler carried in bags",
+      "actor": "primalist", "metric": "spell_cast_count", "spell": 8613, "equals": 1, "within_ms": 5000 },
+    { "action": "assert", "label": "Skinning had no cast failure",
+      "actor": "primalist", "metric": "cast_failure", "spell": 8613, "equals": 0 },
+    { "action": "assert", "label": "Skinning loot opens on wolf",
+      "actor": "primalist", "metric": "loot_count", "min": 1, "within_ms": 5000 },
+    { "action": "close_loot", "actor": "primalist" },
+
+    { "action": "equip", "label": "DISCRIMINATING: Primalist without Dagger skill can equip 190191 in main hand (subclass 14)",
+      "actor": "primalist", "item": 190191, "slot": 15 },
+    { "action": "assert", "label": "DISCRIMINATING: Equipping 190191 does not double-stack the +10 Skinning bonus",
+      "actor": "primalist", "metric": "skill_bonus", "skill": 393, "equals": 10 },
+
+    { "action": "add_item", "actor": "primalist", "item": 36, "count": 1 },
+    { "action": "equip", "label": "Swap Worn Mace (36) into main hand to move 190191 back to bags",
+      "actor": "primalist", "item": 36, "slot": 15 },
+    { "action": "assert", "label": "DISCRIMINATING: +10 Skinning remains active when 190191 returns to bags",
+      "actor": "primalist", "metric": "skill_bonus", "skill": 393, "equals": 10 },
+    { "action": "wait", "ms": 1200 },
+    { "action": "assert", "label": "DISCRIMINATING: +10 Skinning persists across the 1 s sync tick with 190191 in bags",
+      "actor": "primalist", "metric": "skill_bonus", "skill": 393, "equals": 10 },
+
+    { "action": "destroy_item", "label": "Destroy 190191 from bags", "actor": "primalist", "item": 190191 },
+    { "action": "assert", "label": "DISCRIMINATING: +10 Skinning is removed cleanly after destroying 190191",
+      "actor": "primalist", "metric": "skill_bonus", "skill": 393, "equals": 0, "within_ms": 2000 }
+  ]
+}

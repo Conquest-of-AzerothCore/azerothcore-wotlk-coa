@@ -1,0 +1,378 @@
+{
+  "schema": 1,
+  "name": "Zul'Gurub: Venoxis has a wipe checkpoint and three checkpoints face the right way",
+  "contract": [
+    "Round 16 (tester, 2026-12-09): the Venoxis checkpoint did not work (a Venoxis wipe sent the raid to Jeklik's)",
+    "and the Gri'lek, Thekal and Mandokir checkpoints faced the wrong way. Venoxis gets the tester's .gps point",
+    "(-11989.372, -1643.4437, 34.173439, o 4.4133735); a Jeklik then Venoxis wipe must move Last Checkpoint",
+    "(CMSG 0x774) to it. Mandokir, Edge of Madness and Thekal revive facing their old orientation turned by pi."
+  ],
+  "timeout_ms": 150000,
+  "location": {
+    "map": 0,
+    "x": -8914.0,
+    "y": -133.0,
+    "z": 80.6
+  },
+  "players": [
+    {
+      "id": "raider",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "security": 2
+    },
+    {
+      "id": "partner",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "group",
+      "label": "One raid shares one Zul'Gurub instance",
+      "actor": "raider",
+      "target": "partner",
+      "raid": true
+    },
+    {
+      "action": "teleport",
+      "actor": "raider",
+      "map": 309,
+      "x": -12326.5,
+      "y": -1577.11,
+      "z": 133.588,
+      "o": 4.817,
+      "ignore_access": true
+    },
+    {
+      "action": "wait",
+      "label": "Let the raider create the instance first",
+      "ms": 2000
+    },
+    {
+      "action": "teleport",
+      "actor": "partner",
+      "map": 309,
+      "x": -12326.5,
+      "y": -1577.11,
+      "z": 133.588,
+      "o": 4.817,
+      "ignore_access": true
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: both players share Zul'Gurub",
+      "actor": "partner",
+      "metric": "map_id",
+      "equals": 309,
+      "within_ms": 8000
+    },
+    {
+      "action": "command",
+      "label": "Jeklik's fight starts",
+      "actor": "raider",
+      "command": ".instance setbossstate 0 1"
+    },
+    {
+      "action": "command",
+      "label": "Jeklik's fight ends in a wipe",
+      "actor": "raider",
+      "command": ".instance setbossstate 0 0"
+    },
+    {
+      "action": "die",
+      "actor": "partner"
+    },
+    {
+      "action": "client_packet",
+      "label": "Last Checkpoint",
+      "actor": "partner",
+      "opcode": 1908,
+      "fields": [
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Last Checkpoint revives the player",
+      "actor": "partner",
+      "metric": "alive",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the checkpoint is Jeklik's",
+      "actor": "partner",
+      "metric": "position_x",
+      "min": -12094.36,
+      "max": -12090.36,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "on the same spot",
+      "actor": "partner",
+      "metric": "position_y",
+      "min": -1479.7301,
+      "max": -1475.7301
+    },
+    {
+      "action": "command",
+      "label": "Venoxis's fight starts",
+      "actor": "raider",
+      "command": ".instance setbossstate 1 1"
+    },
+    {
+      "action": "command",
+      "label": "Venoxis's fight ends in a wipe",
+      "actor": "raider",
+      "command": ".instance setbossstate 1 0"
+    },
+    {
+      "action": "die",
+      "actor": "partner"
+    },
+    {
+      "action": "client_packet",
+      "label": "Last Checkpoint",
+      "actor": "partner",
+      "opcode": 1908,
+      "fields": [
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Last Checkpoint revives the player",
+      "actor": "partner",
+      "metric": "alive",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Venoxis's pull moves the checkpoint off Jeklik's to his own",
+      "actor": "partner",
+      "metric": "position_x",
+      "min": -11991.372,
+      "max": -11987.372,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "on the same spot",
+      "actor": "partner",
+      "metric": "position_y",
+      "min": -1645.4437,
+      "max": -1641.4437
+    },
+    {
+      "action": "assert",
+      "label": "facing the tester's .gps orientation",
+      "actor": "partner",
+      "metric": "position_o",
+      "min": 4.3134,
+      "max": 4.5134
+    },
+    {
+      "action": "assert",
+      "label": "at the tester's height",
+      "actor": "partner",
+      "metric": "position_z",
+      "min": 32.767,
+      "max": 36.767
+    },
+    {
+      "action": "command",
+      "label": "Mandokir's fight starts",
+      "actor": "raider",
+      "command": ".instance setbossstate 6 1"
+    },
+    {
+      "action": "command",
+      "label": "Mandokir's fight ends in a wipe",
+      "actor": "raider",
+      "command": ".instance setbossstate 6 0"
+    },
+    {
+      "action": "die",
+      "actor": "partner"
+    },
+    {
+      "action": "client_packet",
+      "label": "Last Checkpoint",
+      "actor": "partner",
+      "opcode": 1908,
+      "fields": [
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Last Checkpoint revives the player",
+      "actor": "partner",
+      "metric": "alive",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the checkpoint is Mandokir's",
+      "actor": "partner",
+      "metric": "position_x",
+      "min": -12293.713,
+      "max": -12289.713,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "on the same spot",
+      "actor": "partner",
+      "metric": "position_y",
+      "min": -1900.7659,
+      "max": -1896.7659
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Mandokir's checkpoint faces the other way (old facing + pi)",
+      "actor": "partner",
+      "metric": "position_o",
+      "min": 5.2442,
+      "max": 5.4442
+    },
+    {
+      "action": "command",
+      "label": "Gri'lek (Edge of Madness)'s fight starts",
+      "actor": "raider",
+      "command": ".instance setbossstate 9 1"
+    },
+    {
+      "action": "command",
+      "label": "Gri'lek (Edge of Madness)'s fight ends in a wipe",
+      "actor": "raider",
+      "command": ".instance setbossstate 9 0"
+    },
+    {
+      "action": "die",
+      "actor": "partner"
+    },
+    {
+      "action": "client_packet",
+      "label": "Last Checkpoint",
+      "actor": "partner",
+      "opcode": 1908,
+      "fields": [
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Last Checkpoint revives the player",
+      "actor": "partner",
+      "metric": "alive",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the checkpoint is Gri'lek (Edge of Madness)'s",
+      "actor": "partner",
+      "metric": "position_x",
+      "min": -11940.061,
+      "max": -11936.061,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "on the same spot",
+      "actor": "partner",
+      "metric": "position_y",
+      "min": -1843.0674,
+      "max": -1839.0674
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Gri'lek (Edge of Madness)'s checkpoint faces the other way (old facing + pi)",
+      "actor": "partner",
+      "metric": "position_o",
+      "min": 5.8157,
+      "max": 6.0157
+    },
+    {
+      "action": "command",
+      "label": "Thekal's fight starts",
+      "actor": "raider",
+      "command": ".instance setbossstate 4 1"
+    },
+    {
+      "action": "command",
+      "label": "Thekal's fight ends in a wipe",
+      "actor": "raider",
+      "command": ".instance setbossstate 4 0"
+    },
+    {
+      "action": "die",
+      "actor": "partner"
+    },
+    {
+      "action": "client_packet",
+      "label": "Last Checkpoint",
+      "actor": "partner",
+      "opcode": 1908,
+      "fields": [
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Last Checkpoint revives the player",
+      "actor": "partner",
+      "metric": "alive",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the checkpoint is Thekal's",
+      "actor": "partner",
+      "metric": "position_x",
+      "min": -11718.114,
+      "max": -11714.114,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "on the same spot",
+      "actor": "partner",
+      "metric": "position_y",
+      "min": -1905.292,
+      "max": -1901.292
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Thekal's checkpoint faces the other way (old facing + pi)",
+      "actor": "partner",
+      "metric": "position_o",
+      "min": 4.2646,
+      "max": 4.4646
+    }
+  ]
+}

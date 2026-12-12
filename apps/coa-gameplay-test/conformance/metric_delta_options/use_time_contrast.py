@@ -4,6 +4,22 @@ NAME = 'use_time_contrast'
 ORDER = 25
 METRICS = frozenset({'spell_cast_time_ms', 'spell_power_cost'})
 STATE_PROMISES = {'spell_cast_time_ms': r'cast time|instant|casting time', 'spell_power_cost': r'costs?|mana|free'}
+PLAIN_COST_CLASS_KEY = 'use_time_plain_cost'
+PLAIN_COST = 'plain_cost'
+COST_METRIC = 'spell_power_cost'
+
+
+def plain_cost_class(class_file: dict) -> bool:
+    value = class_file.get(PLAIN_COST_CLASS_KEY, False)
+    if type(value) is not bool:
+        raise ValueError(f'{PLAIN_COST_CLASS_KEY} is true or false, not {value!r}')
+    return value
+
+
+def class_model(class_file: dict, spec, model: dict) -> dict:
+    if NAME not in model or spec.metric != COST_METRIC or not plain_cost_class(class_file):
+        return model
+    return {**model, NAME: {**model[NAME], PLAIN_COST: True}}
 
 
 def parse(raw) -> tuple[str, ...]:

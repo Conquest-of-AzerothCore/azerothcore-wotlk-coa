@@ -69,6 +69,19 @@ int32 Amount(uint32 id, uint8 slot, Unit* caster)
     SpellInfo const* info = sSpellMgr->GetSpellInfo(id);
     return info ? info->Effects[slot].CalcValue(caster) : 0;
 }
+int32 LevelPoints(Unit const* caster, uint32 id, uint8 slot)
+{
+    SpellInfo const* info = sSpellMgr->GetSpellInfo(id);
+    if (!caster || !info || info->Effects[slot].RealPointsPerLevel == 0.0f)
+        return 0;
+    int32 level = int32(caster->GetLevel());
+    if (info->MaxLevel > 0 && level > int32(info->MaxLevel))
+        level = int32(info->MaxLevel);
+    else if (level < int32(info->BaseLevel))
+        level = int32(info->BaseLevel);
+    level -= int32(std::max(info->BaseLevel, info->SpellLevel));
+    return int32(level * info->Effects[slot].RealPointsPerLevel);
+}
 void Cast(Unit* caster, Unit* target, uint32 id)
 {
     if (caster && target && target->IsAlive() && caster->IsInWorld())
@@ -108,12 +121,21 @@ void Reduce(Player* player, uint32 root, int32 milliseconds)
                 player->ModifySpellCooldown(pair.first, -milliseconds);
         }
 }
+void ReduceShareOfFullCooldown(Player* player, uint32 spell, uint32 percent)
+{
+    SpellCooldowns const& cooldowns = player->GetSpellCooldownMap();
+    auto const cooldown = cooldowns.find(spell);
+    if (cooldown == cooldowns.end())
+        return;
+    uint32 const share = CalculatePct(cooldown->second.maxduration, percent);
+    if (share)
+        player->ModifySpellCooldown(spell, -int32(std::min<uint32>(share, INT32_MAX)));
+}
 void ReducePercent(Player* player, uint32 root, uint32 percent)
 {
     for (auto const& pair : player->GetSpellMap())
         if (player->HasSpell(pair.first) && Named(sSpellMgr->GetSpellInfo(pair.first), root))
-            player->ModifySpellCooldown(pair.first,
-                                        -int32(CalculatePct(player->GetSpellCooldownDelay(pair.first), percent)));
+            ReduceShareOfFullCooldown(player, pair.first, percent);
 }
 uint32 Highest(Player* player, uint32 root)
 {
@@ -225,8 +247,8 @@ bool Resource(Player* player, uint32 id, int32 delta)
     after = Count(player, id);
     if (id == EmberAura)
     {
-        if (after > before)
-            Generated(player, after - before);
+        if (delta > 0 && !State(player).invoking)
+            Generated(player, uint32(delta));
         if (after < before)
             Spent(player, before - after);
         Refresh(player);
@@ -473,11 +495,9 @@ void Refresh(Player* player)
 void StartDash(Player* player)
 {
     auto& state = State(player);
-    state.dashPrevious = player->GetPosition();
-    state.dashMs = 2000;
-    state.dashHits.clear();
     player->RemoveMovementImpairingAuras(true);
     player->RemoveAurasByType(SPELL_AURA_MOD_STUN);
+    Cast(player, player, 803459);
     float forward = player->HasUnitMovementFlag(MOVEMENTFLAG_BACKWARD)  ? -1
                     : player->HasUnitMovementFlag(MOVEMENTFLAG_FORWARD) ? 1
                                                                         : 0;
@@ -516,27 +536,6 @@ void UpdateDash(Player* player, uint32 diff)
         if (!state.surgeMs)
             player->UpdateSpeed(MOVE_RUN, true);
     }
-    if (!state.dashMs)
-        return;
-    float dx = player->GetPositionX() - state.dashPrevious.GetPositionX();
-    float dy = player->GetPositionY() - state.dashPrevious.GetPositionY();
-    float length = dx * dx + dy * dy;
-    if (player->IsAlive() && length > .0001f && length < 2500)
-        for (Unit* target : Nearby(player, std::sqrt(length) + 3))
-        {
-            float t = length ? std::clamp(((target->GetPositionX() - state.dashPrevious.GetPositionX()) * dx +
-                                           (target->GetPositionY() - state.dashPrevious.GetPositionY()) * dy) /
-                                              length,
-                                          0.0f, 1.0f)
-                             : 0;
-            if (target->GetExactDist2d(state.dashPrevious.GetPositionX() + dx * t,
-                                       state.dashPrevious.GetPositionY() + dy * t) <= 2 &&
-                std::abs(target->GetPositionZ() - player->GetPositionZ()) < 4 && player->IsValidAttackTarget(target) &&
-                player->IsWithinLOSInMap(target) && state.dashHits.insert(target->GetGUID()).second)
-                Cast(player, target, 803459);
-        }
-    state.dashPrevious = player->GetPosition();
-    state.dashMs = state.dashMs > diff && player->IsAlive() ? state.dashMs - diff : 0;
 }
 }
 namespace

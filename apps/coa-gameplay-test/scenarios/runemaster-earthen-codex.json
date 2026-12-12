@@ -11,8 +11,8 @@
     "807323, Water 500639, Frost 805381, Wind 807013) carries SpellFamilyName 38 and SpellFamilyFlags word 2",
     "0x2000; they need the Runeshroud marker 808089. Expected: activating Palm Sigil: Earth with the talent",
     "applies 707730 for 10 sec with 3 charges; the critical strike chance of Primordial Blast 800732 (magic, school",
-    "28) against the enemy is at least 100 and its critical damage on a 1000 base (1500) rises by exactly 20% to",
-    "1800; each of the next three landed Primordial Blasts is a critical strike and spends one charge, and the third",
+    "28) against the enemy is at least 100 and its critical bonus (500 on a 1000 base) rises by 20% from 1500 to",
+    "1600 (ratio 1.0667); each of the next three landed Primordial Blasts is a critical strike and spends one charge, and the third",
     "removes the buff. The same sigil without the talent grants nothing."
   ],
   "timeout_ms": 90000,
@@ -59,9 +59,9 @@
       "metric": "aura", "spell": 707730, "equals": 0},
     {"action": "assert", "label": "Primordial Blast is guaranteed to critically strike", "actor": "rm",
       "metric": "spell_taken_crit_chance", "spell": 800732, "target": "enemy", "min": 100},
-    {"action": "assert", "label": "Primordial Blast critical damage is 20% higher", "actor": "rm",
+    {"action": "assert", "label": "Primordial Blast critical bonus is 20% higher (1500 -> 1600)", "actor": "rm",
       "metric": "spell_critical_damage", "spell": 800732, "target": "enemy", "ratio_to": "crit_damage_before",
-      "min": 1.199, "max": 1.201},
+      "min": 1.065, "max": 1.068},
 
     {"action": "snapshot", "actor": "rm", "metric": "spell_damage_count", "spell": 800732, "target": "enemy",
       "save_as": "blasts"},

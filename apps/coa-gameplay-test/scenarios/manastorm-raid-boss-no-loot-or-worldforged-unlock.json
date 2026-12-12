@@ -1,0 +1,465 @@
+{
+  "schema": 1,
+  "name": "Manastorm raid bosses drop no raid loot and grant no Worldforged upgrade unlocks or runes",
+  "contract": [
+    "Inside a Manastorm private raid instance, BossAI::_Reset() must not restore m_LootMode so a real raid boss such as Magmadar drops zero items and zero gold on death.",
+    "Defeating Ragnaros inside a Manastorm Molten Core private instance (map 409 == MapMoltenCore) must drop zero loot/gold and must not unlock the Worldforged Ragnaros tier.",
+    "Defeating Hakkar inside a private Zul'Gurub instance (map 309, where instance_zulgurub and boss_hakkar_coa attach) must block his loot, 2500 Runes of Ascension, commendations, and Worldforged Hakkar tier unlock, while defeating Hakkar in non-private Zul'Gurub (309) still grants 2500 Runes of Ascension."
+  ],
+  "timeout_ms": 120000,
+  "players": [
+    {
+      "id": "hero",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "security": 2,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_health",
+      "actor": "hero",
+      "value": 10000000,
+      "maximum": 10000000
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "add_item",
+      "actor": "hero",
+      "item": 1388061
+    },
+    {
+      "action": "add_item",
+      "actor": "hero",
+      "item": 1378061
+    },
+    {
+      "action": "add_item",
+      "actor": "hero",
+      "item": 375250,
+      "count": 110000
+    },
+    {
+      "action": "command",
+      "actor": "hero",
+      "command": ".manastorm segment test 609"
+    },
+    {
+      "action": "assert",
+      "label": "The player entered a private Manastorm Molten Core instance",
+      "actor": "hero",
+      "metric": "private_instance",
+      "within_ms": 10000,
+      "equals": 1
+    },
+    {
+      "action": "set_phase",
+      "label": "Match the native phase 1 room so DB-spawned Magmadar is visible",
+      "actor": "hero",
+      "value": 1
+    },
+    {
+      "action": "teleport_to_spawn",
+      "actor": "hero",
+      "guid": 56683
+    },
+    {
+      "action": "assert",
+      "label": "Leaving the preparation bubble clears its safety aura",
+      "actor": "hero",
+      "metric": "aura",
+      "spell": 93307,
+      "within_ms": 3000,
+      "equals": 0
+    },
+    {
+      "action": "wait",
+      "label": "Allow JustRespawned and BossAI::_Reset() to tick before killing Magmadar",
+      "ms": 2000
+    },
+    {
+      "action": "attack_nearby",
+      "label": "Kill DB-spawned Magmadar inside Manastorm",
+      "actor": "hero",
+      "entry": 11982,
+      "kill": true
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "loot_nearby",
+      "actor": "hero",
+      "entry": 11982
+    },
+    {
+      "action": "assert",
+      "label": "Manastorm Magmadar corpse holds zero items",
+      "actor": "hero",
+      "metric": "loot_count",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Manastorm Magmadar corpse holds zero gold",
+      "actor": "hero",
+      "metric": "loot_gold",
+      "equals": 0
+    },
+    {
+      "action": "summon",
+      "label": "Summon Ragnaros on his canonical Molten Core map inside Manastorm",
+      "actor": "hero",
+      "as": "ms_ragnaros",
+      "entry": 11502,
+      "distance": 5,
+      "unowned": true
+    },
+    {
+      "action": "select",
+      "actor": "hero",
+      "target": "ms_ragnaros"
+    },
+    {
+      "action": "command",
+      "label": "Kill Ragnaros inside Manastorm Molten Core",
+      "actor": "hero",
+      "command": ".die"
+    },
+    {
+      "action": "assert",
+      "label": "Ragnaros falls",
+      "actor": "ms_ragnaros",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 15000
+    },
+    {
+      "action": "loot_nearby",
+      "actor": "hero",
+      "entry": 11502
+    },
+    {
+      "action": "assert",
+      "label": "Ragnaros corpse inside Manastorm holds zero items",
+      "actor": "hero",
+      "metric": "loot_count",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Ragnaros corpse inside Manastorm holds zero gold",
+      "actor": "hero",
+      "metric": "loot_gold",
+      "equals": 0
+    },
+    {
+      "action": "client_packet",
+      "label": "Attempt to upgrade ilvl 64 Rusty Blunderbuss after killing Ragnaros on Manastorm MC",
+      "actor": "hero",
+      "opcode": 1723,
+      "fields": [
+        { "u32": 1380061 },
+        { "u32": 1 }
+      ]
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "Worldforged Ragnaros tier stays locked after a same-map Manastorm kill",
+      "actor": "hero",
+      "metric": "server_packet_contains",
+      "opcode": 1724,
+      "text": "Defeat Ragnaros",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "Ragnaros-tier ilvl 70 item was not granted",
+      "actor": "hero",
+      "metric": "item_count",
+      "item": 1380061,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Hakkar-tier ilvl 64 item remains at 1",
+      "actor": "hero",
+      "metric": "item_count",
+      "item": 1378061,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "Runes unchanged after Ragnaros kill",
+      "actor": "hero",
+      "metric": "item_count",
+      "item": 375250,
+      "equals": 110000
+    },
+    {
+      "action": "command",
+      "label": "Leave the Manastorm Molten Core run before starting a genuine Manastorm Zul'Gurub segment",
+      "actor": "hero",
+      "command": ".manastorm stop"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "Hero returned from the Manastorm Molten Core private instance",
+      "actor": "hero",
+      "metric": "private_instance",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "Stopping Manastorm run 1 settles its 900 Runes of Ascension completion reward",
+      "actor": "hero",
+      "metric": "item_count",
+      "item": 375250,
+      "equals": 110900,
+      "within_ms": 3000
+    },
+    {
+      "action": "command",
+      "label": "Bind Zul'Gurub entry game_tele 1371 onto disabled segment 607",
+      "actor": "hero",
+      "command": ".manastorm segment runtime 607 0 1371"
+    },
+    {
+      "action": "command",
+      "label": "Enable Zul'Gurub Hakkar segment 607",
+      "actor": "hero",
+      "command": ".manastorm segment enable 607 1"
+    },
+    {
+      "action": "command",
+      "label": "Start Manastorm Zul'Gurub segment 607",
+      "actor": "hero",
+      "command": ".manastorm segment test 607"
+    },
+    {
+      "action": "assert",
+      "label": "Hero is on map 309 (Zul'Gurub)",
+      "actor": "hero",
+      "metric": "map_id",
+      "equals": 309,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "Hero is in a scripted private Zul'Gurub Manastorm instance",
+      "actor": "hero",
+      "metric": "private_instance",
+      "equals": 1,
+      "within_ms": 10000
+    },
+    {
+      "action": "command",
+      "label": "Restore segment 607 disabled state while active run keeps its snapshot",
+      "actor": "hero",
+      "command": ".manastorm segment enable 607 0"
+    },
+    {
+      "action": "command",
+      "label": "Restore segment 607 start_game_tele_id to 0",
+      "actor": "hero",
+      "command": ".manastorm segment runtime 607 0 0"
+    },
+    {
+      "action": "teleport",
+      "label": "Teleport within private Zul'Gurub to Hakkar's altar and clear the safety bubble",
+      "actor": "hero",
+      "map": 309,
+      "x": -11787.4,
+      "y": -1649.34,
+      "z": 54.1017,
+      "o": 4.76475,
+      "ignore_access": true
+    },
+    {
+      "action": "assert",
+      "label": "Leaving the preparation bubble clears its safety aura",
+      "actor": "hero",
+      "metric": "aura",
+      "spell": 93307,
+      "within_ms": 3000,
+      "equals": 0
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "attack_nearby",
+      "label": "Kill Hakkar inside Manastorm Zul'Gurub",
+      "actor": "hero",
+      "entry": 14834,
+      "kill": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "boss_hakkar_coa::GrantRunes() is suppressed inside a Manastorm Zul'Gurub instance",
+      "actor": "hero",
+      "metric": "item_count",
+      "item": 375250,
+      "equals": 110900
+    },
+    {
+      "action": "assert",
+      "label": "Manastorm Zul'Gurub Hakkar grants no Raider's Commendations",
+      "actor": "hero",
+      "metric": "item_count",
+      "item": 400750,
+      "equals": 0
+    },
+    {
+      "action": "loot_nearby",
+      "actor": "hero",
+      "entry": 14834
+    },
+    {
+      "action": "assert",
+      "label": "Hakkar corpse inside Manastorm Zul'Gurub holds zero items",
+      "actor": "hero",
+      "metric": "loot_count",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Hakkar corpse inside Manastorm Zul'Gurub holds zero gold",
+      "actor": "hero",
+      "metric": "loot_gold",
+      "equals": 0
+    },
+    {
+      "action": "client_packet",
+      "label": "Attempt to upgrade Rusty Blunderbuss after killing Hakkar in Manastorm Zul'Gurub",
+      "actor": "hero",
+      "opcode": 1723,
+      "fields": [
+        { "u32": 1 },
+        { "u32": 1 }
+      ]
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "Worldforged Hakkar tier stays locked after a Manastorm Zul'Gurub kill",
+      "actor": "hero",
+      "metric": "server_packet_contains",
+      "opcode": 1724,
+      "text": "Defeat Hakkar",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "Upgraded ilvl 64 item was not granted by private Hakkar",
+      "actor": "hero",
+      "metric": "item_count",
+      "item": 1378061,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "Base ilvl 60 item remains in bag",
+      "actor": "hero",
+      "metric": "item_count",
+      "item": 1388061,
+      "equals": 1
+    },
+    {
+      "action": "command",
+      "label": "Stop the Manastorm Zul'Gurub run before testing the non-private control",
+      "actor": "hero",
+      "command": ".manastorm stop"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "actor": "hero",
+      "metric": "private_instance",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "Stopping Manastorm run 2 settles its 1000 Runes of Ascension repeat-clear reward",
+      "actor": "hero",
+      "metric": "item_count",
+      "item": 375250,
+      "equals": 111900,
+      "within_ms": 3000
+    },
+    {
+      "action": "teleport",
+      "label": "CONTROL: enter non-private Zul'Gurub (309)",
+      "actor": "hero",
+      "map": 309,
+      "x": -11787.4,
+      "y": -1649.34,
+      "z": 54.1017,
+      "o": 4.76475,
+      "ignore_access": true
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Hero is on map 309 in non-private Zul'Gurub",
+      "actor": "hero",
+      "metric": "map_id",
+      "equals": 309,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "actor": "hero",
+      "metric": "private_instance",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "attack_nearby",
+      "label": "CONTROL: kill Hakkar in non-private Zul'Gurub",
+      "actor": "hero",
+      "entry": 14834,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: non-private boss_hakkar_coa::GrantRunes() adds 2500 Runes of Ascension",
+      "actor": "hero",
+      "metric": "item_count",
+      "item": 375250,
+      "equals": 114400,
+      "within_ms": 3000
+    }
+  ]
+}

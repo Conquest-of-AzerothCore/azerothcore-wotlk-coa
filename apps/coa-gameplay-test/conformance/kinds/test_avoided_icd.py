@@ -131,5 +131,65 @@ class AvoidedIcdTests(unittest.TestCase):
                 self.generated({**ENTRY, **change})
 
 
+BLOCK_ENTRY = {**ENTRY, 'block': True}
+BLOCK_ENGAGE = (52, 4)
+
+
+@unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')
+class AvoidedIcdBlockTests(unittest.TestCase):
+    def generated(self, entry=BLOCK_ENTRY):
+        scenario, [expectation] = behaviour_scenario(load_fixture_class_file(23), entry)
+        return scenario, expectation
+
+    def verdict(self, hits=30, shortest=1010.0, blocked=300, missed=12, extra_attacks=0):
+        _, expectation = self.generated()
+        reads = expectation.model['reads']
+        [start_blocked], [blocked_label] = reads['start_avoided'], reads['avoided']
+        missed_label = next(label for label in reads['balance'] if label != blocked_label)
+        values = {start_blocked: BLOCK_ENGAGE[0], blocked_label: BLOCK_ENGAGE[0] + blocked,
+                  missed_label: BLOCK_ENGAGE[1] + missed}
+        values[reads['attacks']] = sum(BLOCK_ENGAGE) + blocked + missed + extra_attacks
+        values[reads['attacks_first']] = values[reads['attacks']]
+        values.update({label: 17.0 for label in reads['quiet_distances']})
+        values.update({reads['control_hits']: 0, reads['hits']: hits, reads['shortest']: shortest,
+                       reads['median']: shortest + 30})
+        fake = FakeRun(values)
+        fake.cast_failures = {}
+        return judge_behaviour(base_verdict(expectation), fake, expectation)
+
+    def test_blocked_swings_load_the_timer_and_misses_only_balance_the_attacks(self):
+        scenario, expectation = self.generated()
+        run.validate(scenario)
+        avoidance = [step for step in scenario['steps'] if step['action'] == 'set_combat_avoidance']
+        self.assertTrue(avoidance)
+        self.assertTrue(all((step['dodge'], step['parry'], step['block']) == (0, 0, 100) for step in avoidance))
+        reads = expectation.model['reads']
+        self.assertEqual(len(reads['avoided']), 1)
+        self.assertEqual(reads['balance'][0], reads['avoided'][0])
+        self.assertTrue(reads['balance'][1].endswith('missed'))
+        blocked = [step for step in scenario['steps'] if step.get('label') in reads['avoided'] + reads['start_avoided']]
+        self.assertEqual({(step['metric'], step['block_kind']) for step in blocked},
+                         {('melee_blocks_taken_count', 'all')})
+        self.assertIn('blocked (fully or partially) or missed', scenario['contract'])
+
+    def test_the_block_option_is_off_by_default(self):
+        scenario, expectation = self.generated(ENTRY)
+        self.assertNotIn('balance', expectation.model['reads'])
+        self.assertFalse([step for step in scenario['steps'] if 'block' in step])
+
+    def test_a_shortest_interval_at_the_timer_is_ok_and_a_900_ms_mutant_alerts(self):
+        self.assertEqual(self.verdict().status, 'ok')
+        self.assertEqual(self.verdict(shortest=905.0).status, 'alert')
+
+    def test_too_few_blocks_per_hit_or_an_unblocked_swing_is_void(self):
+        for change in ({'blocked': 299}, {'extra_attacks': 1}):
+            with self.subTest(change=change):
+                self.assertEqual(self.verdict(**change).status, 'unmeasured')
+
+    def test_a_non_boolean_block_is_refused(self):
+        with self.assertRaises(ValueError):
+            self.generated({**ENTRY, 'block': 1})
+
+
 if __name__ == '__main__':
     unittest.main()

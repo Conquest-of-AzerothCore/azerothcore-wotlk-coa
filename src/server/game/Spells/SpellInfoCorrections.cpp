@@ -5563,6 +5563,47 @@ void SpellMgr::LoadSpellInfoCorrections()
                     effect.MiscValue = SPELLMOD_RANGE;
         });
 
+    // Resilient Constitution: neutralize DBC auras so Bronzebeard 552011 never alters spell modifiers and CoA 560034
+    // never leaks PvP-only avoidance reductions (aura 248) into PvE; Unit.cpp handles 560034 against players.
+    ApplySpellFix({ 552011 }, [](SpellInfo* spellInfo)
+    {
+        spellInfo->Effects[EFFECT_0].ApplyAuraName = SPELL_AURA_DUMMY;
+        spellInfo->Effects[EFFECT_1].ApplyAuraName = SPELL_AURA_DUMMY;
+    });
+    ApplySpellFix({ 560034 }, [](SpellInfo* spellInfo)
+    {
+        for (SpellEffectInfo& effect : spellInfo->Effects)
+            if (effect.Effect)
+                effect.ApplyAuraName = SPELL_AURA_DUMMY;
+        spellInfo->AttributesEx3 |= SPELL_ATTR3_ALLOW_AURA_WHILE_DEAD;
+    });
+
+    // Descension's patch-ZG.MPQ baked +500 ms into 39 CoA ranged-slot spells compared to final live Ascension
+    // (ascension-last-live-patch-T, 2026-09-03). Restore their exact live CastTimeEntry here and stream it to clients.
+    ApplySpellFix({ 500075, 572108, 572109, 572110, 572111, 572112, 572113 }, [](SpellInfo* spellInfo)
+    {
+        if (SpellCastTimesEntry const* entry = sSpellCastTimesStore.LookupEntry(14))
+            spellInfo->CastTimeEntry = entry; // Precision Shot R1-R7: 3000 ms
+    });
+    ApplySpellFix({ 504582, 806288, 680902, 680903, 680904, 680905, 572343, 572344, 572345, 572383 },
+        [](SpellInfo* spellInfo)
+        {
+            if (SpellCastTimesEntry const* entry = sSpellCastTimesStore.LookupEntry(23))
+                spellInfo->CastTimeEntry = entry; // Spirit Volley & Reclamation R1-R9: 1800 ms
+        });
+    ApplySpellFix({ 524870, 804136, 806876, 806877, 806878, 806879, 806880, 806881, 572614,
+                    680220, 680586, 680587, 680588, 680589 },
+        [](SpellInfo* spellInfo)
+        {
+            if (SpellCastTimesEntry const* entry = sSpellCastTimesStore.LookupEntry(5))
+                spellInfo->CastTimeEntry = entry; // Incendiary Shot, Throw Weapon R1-R8, Huntress Shot R1-R5: 2000 ms
+        });
+    ApplySpellFix({ 801978, 804463, 804464, 804465, 804466, 804467, 804468, 804469 }, [](SpellInfo* spellInfo)
+    {
+        if (SpellCastTimesEntry const* entry = sSpellCastTimesStore.LookupEntry(19))
+            spellInfo->CastTimeEntry = entry; // Starfire Shot R1-R8: 2500 ms
+    });
+
     for (uint32 i = 0; i < GetSpellInfoStoreSize(); ++i)
     {
         SpellInfo* spellInfo = mSpellInfoMap[i];

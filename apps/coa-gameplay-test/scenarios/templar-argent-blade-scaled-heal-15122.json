@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "name": "Argent Blade heals for its displayed damage against a level-scaled creature (#15122)",
+  "contract": [
+    "Argent Blade 807267 Description[enUS]: 'dealing $s2% Weapon Damage plus ..., healing you equal to the damage dealt'. The heal is 807414 (SPELL_EFFECT_HEAL on the caster).",
+    "Live combat logs (Ascension, 2026-08) heal 807414 for the damage packet including overkill, e.g. damage 4779 with overkill 4502 followed by a heal of 4858; median heal/damage over 3589 heals 1.0 (#15122, #13084).",
+    "Destiny Weaver's damage hook converts a hit on a scaled creature to the real pool, so the heal copied from Unit::DealDamage's result was a small fraction of the displayed damage. spell_ascension_templar_argent_blade copies the hit's damage packet instead.",
+    "Requires DestinyWeaver.Enable=1, DestinyWeaver.LevelScaling=1 and CoA.QuestLevelScaling=1 as witch-hunter-noctis-blade-scaled-heal does: the level-59 Templar sees the level-1 creature at level 55. The overkill arm kills a 2000-health level-59 creature left at 20 health."
+  ],
+  "timeout_ms": 180000,
+  "location": {"map": 0, "x": -9465, "y": 64, "z": 56, "o": 0},
+  "players": [
+    {"id": "templar", "race": 1, "class": 19, "level": 59, "melee_hit_rating": 10000, "spell_hit_rating": 10000, "expertise_rating": 10000, "allow_regeneration": false}
+  ],
+  "creatures": [
+    {"id": "low", "owner": "templar", "entry": 1501, "level": 1, "health": 100000, "distance": 3},
+    {"id": "weak", "owner": "templar", "entry": 36, "level": 59, "health": 2000, "distance": 3}
+  ],
+  "steps": [
+    {"action": "wait", "label": "Let spawn AI and level scaling settle", "ms": 5000},
+    {"action": "level_scaling_packet", "actor": "templar", "value": 1},
+    {"action": "assert", "label": "SETUP: the low target is scaled to the viewer's level", "actor": "templar", "metric": "view_level", "target": "low", "equals": 55, "within_ms": 3000},
+    {"action": "learn", "actor": "templar", "spell": 807267},
+    {"action": "add_item", "actor": "templar", "item": 2495},
+    {"action": "equip", "actor": "templar", "item": 2495, "slot": 15},
+    {"action": "set_power", "actor": "templar", "power": 3, "value": 100},
+    {"action": "set_health", "actor": "templar", "value": 100, "maximum": 100000},
+    {"action": "set_health", "label": "The weak target keeps 20 health", "actor": "weak", "value": 20},
+    {"action": "wait", "ms": 1000},
+    {"action": "snapshot", "actor": "templar", "metric": "spell_damage_total", "spell": 807267, "target": "low", "save_as": "scaled_damage_before"},
+    {"action": "snapshot", "actor": "templar", "metric": "spell_heal_total", "spell": 807414, "target": "templar", "save_as": "scaled_heal_before"},
+    {"action": "cast", "label": "Scaled: Argent Blade on the level-scaled creature", "actor": "templar", "spell": 807267, "target": "low"},
+    {"action": "assert", "label": "SETUP: Argent Blade is accepted on the scaled target", "actor": "templar", "metric": "cast_failure", "spell": 807267, "equals": 0},
+    {"action": "assert", "label": "SETUP: the hit produces a positive damage packet", "actor": "templar", "metric": "spell_damage_total", "spell": 807267, "target": "low", "relative_to": "scaled_damage_before", "min": 1, "within_ms": 5000},
+    {"action": "wait", "ms": 1000},
+    {"action": "snapshot", "actor": "templar", "metric": "spell_damage_total", "spell": 807267, "target": "low", "relative_to": "scaled_damage_before", "save_as": "scaled_damage"},
+    {"action": "assert", "label": "DISCRIMINATING: the heal equals the displayed damage, not the scaled-down real pool loss", "actor": "templar", "metric": "spell_heal_total", "spell": 807414, "target": "templar", "relative_to": "scaled_heal_before", "ratio_to": "scaled_damage", "min": 0.99, "max": 1.01},
+    {"action": "reset_cooldown", "actor": "templar", "spell": 807267},
+    {"action": "set_power", "actor": "templar", "power": 3, "value": 100},
+    {"action": "assert", "label": "Wait for the global cooldown", "actor": "templar", "metric": "global_cooldown_ms", "spell": 807267, "equals": 0, "within_ms": 3000},
+    {"action": "snapshot", "actor": "templar", "metric": "spell_damage_total", "spell": 807267, "target": "weak", "save_as": "overkill_damage_before"},
+    {"action": "snapshot", "actor": "templar", "metric": "spell_heal_total", "spell": 807414, "target": "templar", "save_as": "overkill_heal_before"},
+    {"action": "cast", "label": "Overkill: a killing blow on 20 health", "actor": "templar", "spell": 807267, "target": "weak"},
+    {"action": "assert", "label": "SETUP: Argent Blade is accepted on the weak target", "actor": "templar", "metric": "cast_failure", "spell": 807267, "equals": 0},
+    {"action": "assert", "label": "SETUP: the hit deals more than the health left", "actor": "templar", "metric": "spell_damage_total", "spell": 807267, "target": "weak", "relative_to": "overkill_damage_before", "min": 21, "within_ms": 5000},
+    {"action": "assert", "label": "SETUP: the hit kills the weak target", "actor": "weak", "metric": "health", "equals": 0, "within_ms": 2000},
+    {"action": "wait", "ms": 1000},
+    {"action": "snapshot", "actor": "templar", "metric": "spell_damage_total", "spell": 807267, "target": "weak", "relative_to": "overkill_damage_before", "save_as": "overkill_damage"},
+    {"action": "assert", "label": "A killing blow heals for its full damage packet, overkill included", "actor": "templar", "metric": "spell_heal_total", "spell": 807414, "target": "templar", "relative_to": "overkill_heal_before", "ratio_to": "overkill_damage", "min": 0.99, "max": 1.01}
+  ]
+}

@@ -13,6 +13,8 @@ references below.
 - Investigating reported defects → @.agents/rules/defects.md
 - Verification through `tools/verify_all.py` → @.agents/rules/verification.md
 - Git safety, branches, worktrees and ownership → @.agents/rules/git-safety.md
+- Client files never enter this repository (UI Lua/XML, assets, client packaging tools) →
+  @.agents/rules/client-files.md
 
 ## Skill
 
@@ -45,6 +47,9 @@ Read the relevant sections when needed for the work. Do not read every guide or 
   `apps/coa-mechanics/README.md` (compact mechanic maps)
 - Finding gameplay regression scenarios or checking recorded results → `apps/coa-gameplay-test/README.md`
 - Class conformance (tooltip → behaviour proof per class) → `docs/coa/class-conformance.md`
+- Source stage prints a conformance rerun, or a change touches a shared engine file, a shared CoA file or a finished
+  class's files → `docs/coa/class-conformance.md` 14.5, `apps/coa-gameplay-test/conformance/README.md` (Rerun of the
+  finished classes, Short rerun)
 - Scoped source checks (boundaries, registrations, tooling regressions) →
   `python -B tools/verify_all.py --stages source --base <ref>`; `report.json` and `source.log` list the suites
   it selected (`--plan` shows only the command).

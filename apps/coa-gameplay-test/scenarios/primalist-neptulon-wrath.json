@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "Primalist Neptulon Wrath caster AP and direct-damage procs",
-  "contract": "Allied players receive fifteen seconds of direct-hit and white-hit Froststorm damage based on thirty-five percent of the caster attack power, even when recipients have different AP. Periodic Seismic damage does not trigger it. The sixty-second Exhaustion excludes both recasting and receipt from another caster. Specialization 58 (Life) grants Douse (807558) automatically at level 40, and each Seismic Crash tick then triggers a direct Douse hit, which Neptulon's Wrath answers as direct damage; the scenario removes Douse so only the periodic Seismic damage is measured. The level-80 dummy's linear monster magic resistance (CoA.MonsterResistance) partially resists the Froststorm hit in tenths, so it is read with spell_damage_with_resist_total, the amount before that resist.",
+  "contract": "Allied players receive fifteen seconds of direct-hit and white-hit Froststorm damage based on thirty-five percent of the caster attack power, even when recipients have different AP. Allied direct hits credit Froststorm damage (537252) and threat to the proccing ally rather than the Primalist, while still using 35% of the Primalist's AP. Periodic Seismic damage does not trigger it. The sixty-second Exhaustion excludes both recasting and receipt from another caster. Specialization 58 (Life) grants Douse (807558) automatically at level 40, and each Seismic Crash tick then triggers a direct Douse hit, which Neptulon's Wrath answers as direct damage; the scenario removes Douse so only the periodic Seismic damage is measured. The level-80 dummy's linear monster magic resistance (CoA.MonsterResistance) partially resists the Froststorm hit in tenths, so it is read with spell_damage_with_resist_total, the amount before that resist.",
   "players": [
     {
       "id": "primalist",
@@ -344,10 +344,31 @@
     },
     {
       "action": "snapshot",
-      "actor": "primalist",
+      "actor": "ally",
       "metric": "spell_damage_with_resist_total",
       "spell": 537252,
       "save_as": "before_ally_hit"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_count",
+      "spell": 537252,
+      "save_as": "primalist_count_before_ally"
+    },
+    {
+      "action": "snapshot",
+      "actor": "target",
+      "metric": "threat",
+      "target": "primalist",
+      "save_as": "primalist_threat_before_ally"
+    },
+    {
+      "action": "snapshot",
+      "actor": "target",
+      "metric": "threat",
+      "target": "ally",
+      "save_as": "ally_threat_before_ally"
     },
     {
       "action": "cast",
@@ -357,15 +378,39 @@
     },
     {
       "action": "assert",
-      "actor": "primalist",
+      "actor": "ally",
       "metric": "spell_damage_count",
       "spell": 537252,
-      "equals": 2,
+      "equals": 1,
       "within_ms": 1000
     },
     {
-      "action": "snapshot",
+      "action": "assert",
       "actor": "primalist",
+      "metric": "spell_damage_count",
+      "spell": 537252,
+      "relative_to": "primalist_count_before_ally",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "actor": "target",
+      "metric": "threat",
+      "target": "primalist",
+      "relative_to": "primalist_threat_before_ally",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "actor": "target",
+      "metric": "threat",
+      "target": "ally",
+      "relative_to": "ally_threat_before_ally",
+      "min": 1
+    },
+    {
+      "action": "snapshot",
+      "actor": "ally",
       "metric": "spell_damage_with_resist_total",
       "spell": 537252,
       "save_as": "ally_hit",

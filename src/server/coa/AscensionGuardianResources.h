@@ -12,4 +12,13 @@ void ApplyAscensionGuardianResourceContracts(SpellInfo* info);
 void HandleAscensionGuardianResourceCast(Spell* spell);
 void RemoveAscensionGuardianResourceTalent(Player* player, std::uint32_t id);
 
+class ScopedAscensionGuardianWarDrumsEcho
+{
+public:
+    ScopedAscensionGuardianWarDrumsEcho();
+    ~ScopedAscensionGuardianWarDrumsEcho();
+    ScopedAscensionGuardianWarDrumsEcho(ScopedAscensionGuardianWarDrumsEcho const&) = delete;
+    ScopedAscensionGuardianWarDrumsEcho& operator=(ScopedAscensionGuardianWarDrumsEcho const&) = delete;
+};
+
 #endif

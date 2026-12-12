@@ -11,6 +11,7 @@
 namespace
 {
 using namespace AscensionPyromancer;
+constexpr float ShieldedByFlamesSpiritShare = 0.30f;
 class aura_ascension_pyromancer_event : public AuraScript
 {
     PrepareAuraScript(aura_ascension_pyromancer_event);
@@ -19,17 +20,25 @@ class aura_ascension_pyromancer_event : public AuraScript
         return (GetId() == 524624 || GetId() == 680378 || Named(GetSpellInfo(), 504380)) ? Owner(GetCaster())
                                                                                          : Owner(GetTarget());
     }
+    static uint32 HealAmount(ProcEventInfo& e, uint32 id)
+    {
+        if (!e.GetHealInfo())
+            return 0;
+        return id == 704275 ? e.GetHealInfo()->GetHeal() : e.GetHealInfo()->GetEffectiveHeal();
+    }
     bool Check(ProcEventInfo& e)
     {
         Player* player = GetOwner();
         if (!player || !e.GetActor() || !e.GetActionTarget() || State(player).event)
+            return false;
+        if (e.GetActor() == e.GetActionTarget() && (e.GetTypeMask() & TAKEN_HIT_PROC_FLAG_MASK))
             return false;
         uint32 id = GetId();
         SpellInfo const* info = e.GetSpellInfo();
         bool periodic = e.GetTypeMask() & (PROC_FLAG_DONE_PERIODIC | PROC_FLAG_TAKEN_PERIODIC);
         bool critical = e.GetHitMask() & PROC_HIT_CRITICAL;
         uint32 damage = e.GetDamageInfo() ? e.GetDamageInfo()->GetDamage() : 0;
-        uint32 healing = e.GetHealInfo() ? e.GetHealInfo()->GetEffectiveHeal() : 0;
+        uint32 healing = HealAmount(e, id);
         bool outgoing = e.GetActor() == GetTarget() || (GetTarget() == player && Owner(e.GetActor()) == player);
         if (Derived(info) || (info && Any(info, {524623, 680366, 802173, 801687})))
             return false;
@@ -69,9 +78,10 @@ class aura_ascension_pyromancer_event : public AuraScript
         case 704863:
             return healing && info && Any(info, {707110, 706856});
         case 524624:
-            return damage && !periodic && roll_chance_i(GetSpellInfo()->ProcChance);
+            return damage && e.GetActionTarget() != GetTarget() && e.GetActionTarget()->IsAlive() &&
+                   roll_chance_i(GetSpellInfo()->ProcChance);
         case 680378:
-            return damage && !periodic;
+            return damage && !periodic && e.GetActionTarget() != GetTarget() && e.GetActionTarget()->IsAlive();
         case 538441:
             return damage && periodic && Chance(player, id);
         case 572582:
@@ -116,14 +126,31 @@ class aura_ascension_pyromancer_event : public AuraScript
         State(player).event = true;
         uint32 id = GetId();
         uint32 damage = e.GetDamageInfo() ? e.GetDamageInfo()->GetDamage() : 0;
-        uint32 healing = e.GetHealInfo() ? e.GetHealInfo()->GetEffectiveHeal() : 0;
+        uint32 healing = HealAmount(e, id);
         Unit* target =
             e.GetActionTarget() == GetTarget() && e.GetActor() != GetTarget() ? e.GetActor() : e.GetActionTarget();
         if (Named(GetSpellInfo(), 504380))
         {
             float retaliation = GetSpellInfo()->Effects[1].CalcValue(player) + player->GetStat(STAT_SPIRIT) * .1f;
-            player->ApplySpellMod(id, SPELLMOD_DAMAGE, retaliation);
-            Copy(player, target, 524623, uint32(std::clamp(retaliation, 0.0f, float(INT32_MAX / 2))));
+            Unit* shielded = GetTarget();
+            uint32 amount = uint32(std::clamp(retaliation, 0.0f, float(INT32_MAX / 2)));
+            if (shielded && target && target->IsAlive() && amount)
+            {
+                if (target->IsImmunedToDamage(shielded, GetSpellInfo()))
+                {
+                    shielded->SendSpellDamageImmune(target, GetSpellInfo()->Id);
+                }
+                else
+                {
+                    SpellNonMeleeDamage damageInfo(shielded, target, GetSpellInfo(), GetSpellInfo()->SchoolMask);
+                    uint32 dealt = player->SpellDamageBonusDone(target, GetSpellInfo(), amount, SPELL_DIRECT_DAMAGE, EFFECT_1);
+                    dealt = target->SpellDamageBonusTaken(shielded, GetSpellInfo(), dealt, SPELL_DIRECT_DAMAGE);
+                    shielded->CalculateSpellDamageTaken(&damageInfo, dealt, GetSpellInfo());
+                    Unit::DealDamageMods(damageInfo.target, damageInfo.damage, &damageInfo.absorb);
+                    shielded->SendSpellNonMeleeDamageLog(&damageInfo);
+                    shielded->DealSpellDamage(&damageInfo, true);
+                }
+            }
         }
         switch (id)
         {
@@ -153,10 +180,12 @@ class aura_ascension_pyromancer_event : public AuraScript
             Resource(player, HeatAura, 5);
             break;
         case 524624:
-            GetTarget()->CastSpell(target, 524623, true, nullptr, nullptr, player->GetGUID());
+            if (Unit* ally = GetTarget(); ally && target && target->IsAlive())
+                ally->CastSpell(target, 524623, true, nullptr, GetEffect(EFFECT_0), ally->GetGUID());
             break;
         case 680378:
-            Cast(player, target, 680366);
+            if (Unit* ally = GetTarget(); ally && target && target->IsAlive())
+                ally->CastSpell(target, 680366, true, nullptr, GetEffect(EFFECT_2), ally->GetGUID());
             break;
         case 538441:
             Cast(player, player, 800103);
@@ -171,13 +200,15 @@ class aura_ascension_pyromancer_event : public AuraScript
             break;
         case 680387:
             Copy(player, target, 524623,
-                 uint32(std::clamp(Amount(id, 1, player) +
+                 uint32(std::clamp(Amount(id, 1, player) - LevelPoints(player, 524623) +
                                        .05f * std::max(0, player->SpellBaseDamageBonusDone(SPELL_SCHOOL_MASK_FIRE)),
                                    0.0f, float(INT32_MAX / 2))));
             Resource(player, HeatAura, urand(1, 3));
             break;
         case 704275:
-            Copy(player, e.GetActionTarget(), 704277, CalculatePct(healing, Amount(id)));
+            Copy(player, e.GetActionTarget(), 704277,
+                 CalculatePct(healing, Amount(id)) +
+                     uint32(ShieldedByFlamesSpiritShare * std::max(0.0f, player->GetStat(STAT_SPIRIT))));
             break;
         case 704800:
             Cast(player, player, 503803);

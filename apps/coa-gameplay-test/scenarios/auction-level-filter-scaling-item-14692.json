@@ -1,0 +1,392 @@
+{
+  "schema": 1,
+  "name": "Auction house: level range and Usable filters use a scaled item's required level (#14691, #14692)",
+  "contract": [
+    "#14691/#14692: the auction house filtered scaling items on the authored required level while the client shows",
+    "the auction at its stored scaling level (the flags field of SMSG_AUCTION_LIST_RESULT), so a level 8-10 search",
+    "listed an item that showed \"Requires Level 14\" and the Usable filter offered items the searcher could not use.",
+    "Lionfur Armor 17922 has item level 10 and required level 5; its ItemStat.dbc row at key 12 requires level 11.",
+    "A level 10 looter stores key 10 + 2 = 12 on the copy it loots from Rake 5807. Once that copy is listed, a",
+    "search for required level 5 lists nothing, a search for level 11 lists it, the Usable filter hides it from a",
+    "level 8 warrior (who meets the authored 5 but not 11) and shows it to a level 12 warrior. The name filter",
+    "\"lionfur\" keeps other auctions out of the counts."
+  ],
+  "timeout_ms": 120000,
+  "two_side": {
+    "auction": true
+  },
+  "location": {
+    "map": 0,
+    "x": -9465,
+    "y": 64,
+    "z": 56,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "seller",
+      "race": 1,
+      "class": 1,
+      "level": 10,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    },
+    {
+      "id": "searcher",
+      "race": 1,
+      "class": 1,
+      "level": 8
+    },
+    {
+      "id": "veteran",
+      "race": 1,
+      "class": 1,
+      "level": 12
+    }
+  ],
+  "creatures": [
+    {
+      "id": "rake",
+      "owner": "seller",
+      "entry": 5807,
+      "level": 10,
+      "health": 1,
+      "distance": 2
+    },
+    {
+      "id": "auctioneer",
+      "owner": "seller",
+      "entry": 8719,
+      "faction": 35,
+      "distance": 2
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let spawn AI settle",
+      "ms": 2000
+    },
+    {
+      "action": "attack",
+      "actor": "seller",
+      "target": "rake"
+    },
+    {
+      "action": "assert",
+      "actor": "rake",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 30000
+    },
+    {
+      "action": "loot_creature",
+      "actor": "seller",
+      "target": "rake"
+    },
+    {
+      "action": "loot_slot",
+      "actor": "seller",
+      "item": 17922
+    },
+    {
+      "action": "close_loot",
+      "actor": "seller"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the looted armor stores key 12",
+      "actor": "seller",
+      "metric": "carried_item_scaling_level",
+      "item": 17922,
+      "equals": 12,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: at key 12 it requires level 11, not the authored 5",
+      "actor": "seller",
+      "metric": "carried_item_required_level",
+      "item": 17922,
+      "equals": 11
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the fight is over",
+      "actor": "seller",
+      "metric": "combat",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "money",
+      "label": "fixture: the deposit",
+      "actor": "seller",
+      "copper": 10000
+    },
+    {
+      "action": "client_packet",
+      "label": "List the scaled armor: bid 100, buyout 500, 12 hours",
+      "actor": "seller",
+      "opcode": 598,
+      "consumed": false,
+      "fields": [
+        {
+          "actor_guid": "auctioneer"
+        },
+        {
+          "u32": 1
+        },
+        {
+          "item_guid": 17922
+        },
+        {
+          "u32": 1
+        },
+        {
+          "u32": 100
+        },
+        {
+          "u32": 500
+        },
+        {
+          "u32": 720
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the armor is listed",
+      "actor": "seller",
+      "metric": "item_count",
+      "item": 17922,
+      "equals": 0,
+      "within_ms": 2000
+    },
+    {
+      "action": "wait",
+      "label": "Let the searcher threads index the auction",
+      "ms": 1500
+    },
+    {
+      "action": "client_packet",
+      "label": "Search required level 5 to 5",
+      "actor": "searcher",
+      "opcode": 600,
+      "consumed": false,
+      "fields": [
+        {
+          "actor_guid": "auctioneer"
+        },
+        {
+          "u32": 0
+        },
+        {
+          "string": "lionfur"
+        },
+        {
+          "u8": 5
+        },
+        {
+          "u8": 5
+        },
+        {
+          "u32": 4294967295
+        },
+        {
+          "u32": 4294967295
+        },
+        {
+          "u32": 4294967295
+        },
+        {
+          "u32": 4294967295
+        },
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the authored required level 5 no longer lists it",
+      "actor": "searcher",
+      "metric": "server_packet_u32",
+      "opcode": 604,
+      "index": 0,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "client_packet",
+      "label": "Search required level 11 to 11",
+      "actor": "searcher",
+      "opcode": 600,
+      "consumed": false,
+      "fields": [
+        {
+          "actor_guid": "auctioneer"
+        },
+        {
+          "u32": 0
+        },
+        {
+          "string": "lionfur"
+        },
+        {
+          "u8": 11
+        },
+        {
+          "u8": 11
+        },
+        {
+          "u32": 4294967295
+        },
+        {
+          "u32": 4294967295
+        },
+        {
+          "u32": 4294967295
+        },
+        {
+          "u32": 4294967295
+        },
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: its scaled required level 11 lists it",
+      "actor": "searcher",
+      "metric": "server_packet_u32",
+      "opcode": 604,
+      "index": 0,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "client_packet",
+      "label": "The level 8 warrior searches usable items",
+      "actor": "searcher",
+      "opcode": 600,
+      "consumed": false,
+      "fields": [
+        {
+          "actor_guid": "auctioneer"
+        },
+        {
+          "u32": 0
+        },
+        {
+          "string": "lionfur"
+        },
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        },
+        {
+          "u32": 4294967295
+        },
+        {
+          "u32": 4294967295
+        },
+        {
+          "u32": 4294967295
+        },
+        {
+          "u32": 4294967295
+        },
+        {
+          "u8": 1
+        },
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the Usable filter hides it from level 8, under its required level 11",
+      "actor": "searcher",
+      "metric": "server_packet_u32",
+      "opcode": 604,
+      "index": 0,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "client_packet",
+      "label": "The level 12 warrior searches usable items",
+      "actor": "veteran",
+      "opcode": 600,
+      "consumed": false,
+      "fields": [
+        {
+          "actor_guid": "auctioneer"
+        },
+        {
+          "u32": 0
+        },
+        {
+          "string": "lionfur"
+        },
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        },
+        {
+          "u32": 4294967295
+        },
+        {
+          "u32": 4294967295
+        },
+        {
+          "u32": 4294967295
+        },
+        {
+          "u32": 4294967295
+        },
+        {
+          "u8": 1
+        },
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the Usable filter shows it to level 12",
+      "actor": "veteran",
+      "metric": "server_packet_u32",
+      "opcode": 604,
+      "index": 0,
+      "equals": 1,
+      "within_ms": 3000
+    }
+  ]
+}

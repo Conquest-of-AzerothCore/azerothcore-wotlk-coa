@@ -8,7 +8,7 @@ KIND = 'effectiveness_delta'
 ORDER = 27
 EFFECTIVENESS_PREFIX = 'effectiveness_'
 READ_METRICS = ('spell_power', 'stat', 'dodge_chance', 'parry_chance', 'run_speed_rate', 'resistance', 'attack_power',
-                'attack_time_ms')
+                'attack_time_ms', 'armor', 'cast_speed_multiplier', 'spell_crit_chance', 'mana_regen')
 
 
 def checked_entry(entry: dict) -> dict:

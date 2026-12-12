@@ -1,0 +1,103 @@
+{
+  "schema": 1,
+  "name": "Worldforged Ogre Cleaver lies on the Gordunni Outpost butcher's table (#14674)",
+  "contract": "#14674 reported the Ogre Cleaver pickup (gameobject entry 96106, guid 6941999) at the Gordunni Outpost, Feralas, floating in midair. 2026_09_23_05 moved it 10.4 yd off the butcher's table to a rounded map marker (-3728.9, 238.3) and kept the table-top height 122.781, about 1.6 yd over the terrain there. rev_20261207_14674 restores the first-pass realm-dump spot on the table (-3732.3, 248.09, 122.781). Expected: the axe lies there and opens with loot.",
+  "timeout_ms": 60000,
+  "location": {
+    "map": 1,
+    "x": -3731.5,
+    "y": 246.0,
+    "z": 121.2,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 2,
+      "class": 1,
+      "level": 45
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the pickup is in the area",
+      "actor": "p",
+      "metric": "nearby_gameobject_count",
+      "entry": 96106,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the axe lies on the butcher's table instead of 10.4 yd away",
+      "actor": "p",
+      "metric": "spawn_distance",
+      "x": -3732.3,
+      "y": 248.09,
+      "z": 122.781,
+      "max": 0.3,
+      "guid": 6941999,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "assert",
+      "label": "it lies on the table top, above the ground under the table",
+      "actor": "p",
+      "metric": "spawn_ground_gap",
+      "min": 0.5,
+      "max": 1.1,
+      "guid": 6941999,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "assert",
+      "label": "it is not under water",
+      "actor": "p",
+      "metric": "spawn_submerged",
+      "equals": 0,
+      "guid": 6941999,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 642,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "p",
+      "spell": 3365,
+      "target_gameobject": 96106
+    },
+    {
+      "action": "wait",
+      "ms": 5500
+    },
+    {
+      "action": "assert",
+      "label": "the pickup is within reach and opens",
+      "actor": "p",
+      "metric": "cast_failure",
+      "spell": 3365,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "its loot is shown",
+      "actor": "p",
+      "metric": "loot_count",
+      "min": 1,
+      "within_ms": 3000
+    }
+  ]
+}

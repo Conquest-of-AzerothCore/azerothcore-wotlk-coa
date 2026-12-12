@@ -47,17 +47,28 @@ neither is used as a health target.
 | `lfg_dungeon_template` | none | unknown; nothing shows live ZG in RDF | — |
 | release gate | `StageZulGurub` 4, dist `ReleaseStage` 3: closed by default | config decision | — |
 
-Release Spirit checkpoints (tester, 2026-11-20): a player who releases is revived at the nearest checkpoint whose boss
-is dead, otherwise at the entrance as before. Arlokk's checkpoint is the tester's; Venoxis has none yet.
+Last Checkpoint (tester, 2026-12-04, round 14): the first pull of each boss makes its checkpoint the instance's Last
+Checkpoint, and the client's death window offers the button (SMSG 0x767). Its request (CMSG 0x774) revives a dead
+player there, corpse or ghost, except while an encounter is in progress or for Ironman, Survivalist and Felforged
+characters. Only a pull activates a checkpoint, whether the raid then kills the boss or wipes; a boss that is dead
+without a pull recorded since the instance loaded (after a server restart) activates none, and pulling an earlier
+boss again does not move it back. Release Spirit is refused during an encounter and otherwise takes the stock path to
+the graveyard. The positions are the tester's per-boss `.gps` screenshots, which replace the round-11 spots; Jeklik's
+is the later Altar of Hir'eek screenshot. Venoxis's checkpoint (round 16) is the tester's temple stairs screenshot,
+0.61 yards lower to stand on the measured floor; Mandokir's, Gri'lek's (Edge of Madness) and Thekal's face the
+other way since round 16, toward their boss.
 
 | boss (id) | checkpoint (x, y, z, o) |
 |---|---|
-| Mar'li (2), Mandokir (6) | -12111.865, -1794.2035, 80.478745, 2.6665816 |
-| Arlokk (3) | -11617.389, -1617.7999, 38.90633, 1.5104696 |
-| Edge of Madness (9) | -11945.865, -1813.931, 52.090435, 0.07633516 |
-| Jeklik (0) | -11940.951, -1549.5022, 39.647, 4.4934187 |
-| Jin'do (7) | -11657.934, -1516.3619, 39.839127, 2.8283699 |
-| Thekal (4) | -11714.241, -1851.3381, 40.527004, 5.9236217 |
+| Mar'li (2) | -12314.134, -1649.9927, 130.26102, 1.0714598 |
+| Mandokir (6) | -12291.713, -1898.7659, 130.28117, 5.3442239 |
+| Arlokk (3) | -11535.33, -1622.0432, 71.32377, 6.2315106 |
+| Edge of Madness (9) | -11938.061, -1841.0674, 56.711193, 5.9157417 |
+| Jeklik (0) | -12092.36, -1477.7301, 123.008354, 3.0606945 |
+| Venoxis (1) | -11989.372, -1643.4437, 34.173439, 4.4133735 |
+| Jin'do (7) | -11589.544, -1324.3002, 78.167824, 1.1056631 |
+| Thekal (4) | -11716.114, -1903.292, 54.995417, 4.3646051 |
+| Hakkar (5) | -11791.329, -1555.1622, 19.605633, 4.760431 |
 
 ## 4. Bosses
 
@@ -206,6 +217,10 @@ Left as is unless decided otherwise: quests 580290 and 580295 carry local Path t
 | tester feedback of 2026-11-16, round 10 (CoA PTR): Mandokir sits on Ohgan's back as a vehicle passenger (vehicle 485, a stand-in seat; no mount display of his own) instead of riding Ohgan's display while Ohgan fights beside him; he mounts no earlier than 55 s into the fight and only with Ohgan within 15 yards (testers; the video mounts 57 s after the pull), rides 30 s and mounts again 45 s after he dismounts (estimated); he casts Berserker Charge himself, on foot, 10 s into the fight and then 25 and 50 s apart in turn while Ohgan lives, as all six charges in the live log of 2026-08-02 do while Ohgan keeps hitting his own tank, and a charge due while he rides dismounts him first (user decision); every third 25 s slot, or every slot once Ohgan is dead or nobody stands out of melee, is a Whirlwind alone, so he still whirls every 25 s as that log shows; Jin'do resets once no living player within 250 yards (estimated) is in combat, whatever his ward, totems or shades still do (testers: he stayed in the fight after a wipe with a ward up; why is not reproduced); a Delusions curse is the vision 2118511 and one damage aura as in the live logs, and the vision itself reveals the Shade of Jin'do, so vanilla's 24306 no longer lands as a third debuff; the shade's own Seeking Shadow Bolts cast 2118556 ended its invisibility 24307 (an invisibility aura ends on a cast that breaks stealth), so every shade showed to everyone, which likely explains the shades dead testers saw (a retest without GM mode confirms it); it now casts without ending its auras; the Blood Orb 92008 is three times its size and the Spider Eggs 14915 1.5 times theirs (user request); Hakkar's Sons, bats and prowlers come up the stairs from the two platforms below him, taking turns (tester positions; the turn order is estimated); the Heart of Hakkar's missing nameplate is an uncertain expectation and unchanged | `boss_mandokir_coa.cpp`, `boss_jindo_coa.cpp`, `boss_hakkar_coa.cpp`, `rev_20261116_40` | tester, live log, dbc, user decision |
 | tester feedback of 2026-11-20, round 11: each boss resets once the 2.5 s boundary check finds it past the line the tester marked across its way out, a straight line through the mark at right angles to the direction from the boss's home to the mark (Jeklik from her cave home; Mar'li's, Venoxis's, Thekal's, Mandokir's and Jin'do's homes are their spawns; the Edge of Madness line runs from the summon spot): Jeklik (-12104.9, -1478.3), Venoxis (-11992.4, -1657.1), Mar'li (-12240.4, -1680.8), Thekal (-11716.1, -1864.6), Mandokir (-12285.6, -1905.0), Jin'do (-11614.6, -1360.5) and Gri'lek (-11939.5, -1843.1); Hazza'rah, Renataki and Wushoolay keep their stock scripts and no line, Arlokk's mark is still awaited, and Hakkar keeps his platform height check | `zg_coa_leash.h`, the seven boss scripts | tester |
 | tester feedback of 2026-11-20, round 11: Release Spirit revives the player at the nearest checkpoint whose boss is dead (§3), exact 3D distance; with no boss dead the player goes to the entrance as before. Mar'li and Mandokir share one spot, so the most recent kill never has to break a tie; Venoxis has no checkpoint yet | `AscensionDungeonRelease.cpp`, `zg_coa_checkpoints.cpp` | tester, user decision (nearest) |
+| tester feedback of 2026-12-01, round 13: Mandokir also resets once he leaves a circle of 85 yards (estimated, between the ledge at 54.8 and the north plateau at 101.2) around the Chained Spirit ring (-12219.7, -1945.0), so a pull down the north-east ramp no longer keeps him in the fight; a Shade of Jin'do aims its Seeking Shadow Bolts bar 2118556 at a player carrying the Delusions vision 2118511, otherwise at a random player, never at a pet or guardian (live bolts hit players only); Razzashi Venombrood's Poison Volley 2118914 applies its poison 2118915 to each target it hits, with Heroic, Mythic and Ascended tiers 2118916-2118918 (live log of 2026-08-02; the volley's two effects are dummies, so it hit for nothing) | `zg_coa_leash.h`, `boss_jindo_coa.cpp`, `rev_20261201_00` | tester, live log, dbc |
+| tester feedback of 2026-12-04, round 14: raid rules for every raid and the world boss maps 880-883 and 885-891: battle resurrections 1 up to 15 players, 2 for 16-24 and 3 from 25 (Mandokir 100), shown in the combat resurrection frame (world states 6000/6001) while an encounter is in progress; no free revive when a fight ends; Release Spirit refused during an encounter and otherwise to the graveyard; Last Checkpoint from the client's death window (§3), activated only by a boss's first pull, at the tester's per-boss `.gps` positions, Hakkar included, Jeklik's on the Altar of Hir'eek path; while Arlokk is vanished (2118312) no player detection finds her and no player, pet, guardian or area spell reaches her, which reverses the round-6 area hit by user decision; the leash lines stay as in round 11; Hakkar's room check evades him below Z 40.2 instead of 52, half a yard under the lower wooden stairs (.gps Z 40.73); the Delusions vision's +350% damage against undead also raises the melee, spell and periodic damage of the cursed player's pets and guardians | `AscensionBattleResurrection.cpp`, `AscensionRaidEncounter.cpp`, `AscensionDungeonRelease.cpp`, `zg_coa_checkpoints.cpp`, `zg_coa_leash.h`, `boss_arlokk_coa.cpp`, `boss_hakkar_coa.cpp`, `boss_jindo_coa.cpp` | tester, user decisions |
+| tester feedback of 2026-12-06, round 15: Gri'lek's Relentless Pursuit 2118801 fixates him on the hunted player (threat no longer decides), so a tank no longer takes him back (#15067); Delusions of Jin'do 2118510 skips players in a healer specialization while another player within 100 yards is free of the vision 2118511 (user decision; the live logs curse anyone; #15066); Jin'do's Last Checkpoint moves from Z 77.48, 0.68 yards under the floor, to the measured floor at 78.17 (#15064, #15070) | `boss_grilek_coa.cpp`, `boss_jindo_coa.cpp`, `zg_coa_checkpoints.cpp` | tester, user, vmaps |
+| tester feedback of 2026-12-09, round 16: Venoxis gets his own Last Checkpoint at the temple stairs, so his pull replaces Jeklik's; the Mandokir, Gri'lek (Edge of Madness) and Thekal checkpoints turn 180° to face their boss; a taunt while Arlokk channels Ravage 2118330 no longer drags her after the taunter, she chases her new target once the channel ends | `zg_coa_checkpoints.cpp`, `boss_arlokk_coa.cpp` | tester |
 
 Normal boss health is unchanged except Gri'lek's and the Heart of Hakkar's. Knockdown 520871 is not added: it is a player ability, and the bosses are immune
 to it in the log.
@@ -348,3 +363,57 @@ to it in the log.
       (801411) never selected it. The shades stay immune to area damage (user decision, 2026-11-21); only the
       target of Command: Undead 504868 is added to its minions' area and cone command attacks, when it stands
       within the effect's radius, arc and line of sight. A second shade beside it takes no damage.
+22. Tester feedback of 2026-12-01 (round 13):
+    - Already works, no change: Arlokk's temple Zulian Panthers' Ravage 24333 stun diminishes (3, 1.5, 0.75 s,
+      reset after 15 s) as on live, and her Zulian Prowlers have no stun; Soul Tap 24619 is a 10 s banish into the
+      Blood Realm with no damage effect in any source and no damage in 66 live casts; Intoxicating Venom 24596 has no
+      damage effect in any source either.
+    - Kept on a decision: Jin'do's Delusions curse stays on a random player, tanks and healers included, as in the
+      live logs. Replaced in round 15: the curse spares players in a healer specialization while
+      another player can take it (#15066).
+    - Decided with the arena circle: Mandokir's Berserker Charge and Threatening Gaze pick only players inside it,
+      and his Sentence leap skips a player outside it, so his own 100 yard abilities cannot carry him out and reset
+      the fight. If no eligible player is inside the circle, he uses Whirlwind in the charge's slot. He can still
+      charge an eligible player inside the circle when another player is outside it.
+    - Uncertain expectation, the tester is asked: Bloodvine 19726 drops at 15 % from the 19 pooled herbs per
+      instance only while the herbalist carries Blood Scythe 19727, as in vanilla; no data removes the herbs. The
+      Flask of Supreme Power 13512/17628 keeps through death (AttributesEx3 0x100000 in every source, no override,
+      no removal in about 330 live holder deaths); the tester is asked about elixirs and the flask's remaining time.
+      Thekal has no Whirlwind: his tiger-phase area spells are Speed Slash 2118233 (5 yards) and War Stomp 2118228
+      (50 yards), with the live radii; the tester is asked which spell. Gri'lek's release point follows the round-11
+      nearest dead boss rule: with Gri'lek alive, Mar'li's spot is the nearest; the tester is asked whether Gri'lek
+      was already dead.
+    - The shades' Seeking Shadow Bolt 2118551 has no visual in any source, live 2118553 included; only the bar's
+      missile shows, and only to cursed players, who now are its target. The tester is asked to look again.
+23. Tester feedback of 2026-12-04 (round 14):
+    - A Witch Hunter's Shadowhound 50124, a Wildwalker Primalist's spirit beast 1188 and a Warlock's Imp 416 see a
+      Shade of Jin'do while their owner carries the Delusions vision 2118511, may attack it and a Sacrificed Troll
+      14826, and wound the shade. The vision's damage bonus against undead sat on the owner only, so the companions
+      hit for plain damage; it now applies to the owner's pets and guardians as well.
+    - The per-boss `.gps` screenshots are checkpoints, not leash marks (user, 2026-12-04); only Hakkar's two
+      screenshots set a boundary. Jeklik has two: the first (-12239.66, -1680.64, Z 129.78) lies about 300 yards south
+      of her cave home, beside Mar'li's, and the one labelled "Jeklik Checkpoint if you wipe" is on the Altar of
+      Hir'eek path (-12092.36, -1477.7301, Z 123.008354); the latter is used.
+    - Mar'li's and Gri'lek's first screenshots were blurred, and their orientations were misread (1.57146 and
+      2.3741); the tester's sharper screenshots give 1.0714598 and 2.774149, and Gri'lek's Z 56.711193.
+    - World boss maps 885-888 and 891 have no creature spawns, so their raid rules do nothing until content exists.
+24. Tester feedback of 2026-12-06 (round 15):
+    - Gri'lek's Relentless Pursuit gave the hunted player 1,000,000 bonus threat, which a tank could out-threat
+      (#15067). The hunted player is now his fixate target (`ThreatManager::FixateTarget`), lifted when the next
+      pursuit starts or the fight ends.
+    - Jin'do's Last Checkpoint stood 0.68 yards under the floor of the map 309 vmaps and maps (`point_ground_gap`),
+      and players revived there fell through the map (#15064, #15070). It moves to the measured floor at
+      Z 78.167824; the other seven checkpoints measured within 0.03 yards of their floor and are unchanged.
+    - Decided by the user against the live logs: Delusions of Jin'do skips players in a healer specialization
+      (`BossControlRoles::HealerSpecializations`) while another player within 100 yards is free of the vision, since
+      healers cannot kill the shades (#15066); with only healers left, it curses one of them.
+25. Tester feedback of 2026-12-09 (round 16):
+    - Venoxis had no checkpoint, so a wipe on him left Jeklik's active, or none, and Last Checkpoint stayed greyed
+      out. The tester's screenshot stood 0.61 yards above the floor; the checkpoint uses the measured floor.
+    - A wipe on Venoxis with his cobras alive, in troll or snake form, ends the encounter and brings him back home
+      with four cobras in the scenarios. What kept the tester's fight going (a player or pet still alive, or out of
+      reach) is not known; the tester is to be asked.
+    - Ravage allows actions while it channels, so a taunt made Arlokk follow the taunter while Ravage kept hitting
+      its target. A new victim during the channel is now only attacked, and chased after it.
+    - Not changed: the boss respawn time after a leash or wipe (the tester is to be asked which boss and how long),
+      and the off-center battle resurrection text, which the client draws (a CoA64 client change).

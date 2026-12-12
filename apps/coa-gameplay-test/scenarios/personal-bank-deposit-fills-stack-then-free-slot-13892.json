@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "name": "A Personal Bank deposit tops up a partial stack and stores the rest in a free slot (#13892)",
+  "contract": [
+    "Right-clicking a bag item with the Personal Bank open sends CMSG_GUILD_BANK_SWAP_ITEMS with bank slot NULL_SLOT",
+    "(255). DepositToBank picked the first partial stack of the entry and moved only what fitted there, leaving the",
+    "rest in the bags although the tab had free slots (#13892, #13961). The stock guild bank",
+    "(Guild::BankMoveItemData::CanStore) fills the given stack, then other stacks, then free slots.",
+    "Expected: with 16 Silk Cloth (4306, stack 20) in bank slot 0, depositing a stack of 20 leaves no silk in the bags;",
+    "slot 0 then holds a full 20 and slot 1 the remaining 16."
+  ],
+  "timeout_ms": 60000,
+  "location": {"map": 0, "x": -9465, "y": 64, "z": 56, "o": 0},
+  "players": [
+    {"id": "hero", "race": 1, "class": 1, "level": 60}
+  ],
+  "steps": [
+    {"action": "wait", "label": "Let spawn AI settle", "ms": 2000},
+    {"action": "add_item", "label": "Acquire the Personal Bank", "actor": "hero", "item": 134985},
+    {"action": "use_item", "label": "Place the Personal Bank vault", "actor": "hero", "item": 134985, "spell": 100702},
+    {"action": "wait", "label": "Let the vault summon land in the world", "ms": 3000},
+    {"action": "personal_bank_open", "label": "Open the Personal Bank", "actor": "hero", "entry": 475001},
+    {"action": "add_item", "label": "Carry 16 Silk Cloth", "actor": "hero", "item": 4306, "count": 16},
+    {"action": "personal_bank_swap", "label": "Bank the 16 Silk Cloth in slot 0", "actor": "hero", "entry": 475001,
+     "direction": "deposit", "item": 4306, "slot": 0},
+    {"action": "assert", "label": "SETUP: bank slot 0 holds the partial stack", "actor": "hero",
+     "metric": "item_count", "item": 4306, "equals": 0, "within_ms": 2000},
+    {"action": "add_item", "label": "Carry a full stack of 20 Silk Cloth", "actor": "hero", "item": 4306,
+     "count": 20},
+    {"action": "assert", "label": "SETUP: 20 silk in the bags", "actor": "hero", "metric": "item_count",
+     "item": 4306, "equals": 20},
+    {"action": "personal_bank_swap", "label": "Right-click deposit (bank slot NULL_SLOT)", "actor": "hero",
+     "entry": 475001, "direction": "deposit", "item": 4306, "slot": 255},
+    {"action": "assert", "label": "DISCRIMINATING: the whole stack leaves the bags", "actor": "hero",
+     "metric": "item_count", "item": 4306, "equals": 0, "within_ms": 2000},
+    {"action": "personal_bank_swap", "label": "Withdraw slot 0", "actor": "hero", "entry": 475001,
+     "direction": "withdraw", "slot": 0},
+    {"action": "assert", "label": "slot 0 was topped up to a full stack", "actor": "hero", "metric": "item_count",
+     "item": 4306, "equals": 20, "within_ms": 2000},
+    {"action": "personal_bank_swap", "label": "Withdraw slot 1", "actor": "hero", "entry": 475001,
+     "direction": "withdraw", "slot": 1},
+    {"action": "assert", "label": "the remainder was stored in free slot 1, nothing lost", "actor": "hero",
+     "metric": "item_count", "item": 4306, "equals": 36, "within_ms": 2000}
+  ]
+}

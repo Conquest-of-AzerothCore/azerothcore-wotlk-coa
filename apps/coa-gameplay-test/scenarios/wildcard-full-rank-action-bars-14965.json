@@ -1,0 +1,702 @@
+{
+ "schema": 1,
+ "name": "Wildcard: raising a talent to full rank moves its action buttons (#14965)",
+ "contract": [
+  "A level 80 Wildcard Hero (fixture build from a real roll) holds talent 40321 (rank spells 11119..12848) at rank 1 in specialization 1 and in specialization 2. Specialization 1 has the rank 1 spell on live action button 5; specialization 2's stored bars (core.wildcard.bars.spec2) hold it on button 7 and Fireball on button 8.",
+  "At the next login the talent is raised to rank 5 in both specializations and the active one swaps the learned spell. Every button that held the rank 1 spell must now hold rank 5 (12848), in the live bars and in the stored bars restored at a specialization switch; an unrelated button is untouched."
+ ],
+ "timeout_ms": 180000,
+ "location": {
+  "map": 0,
+  "x": -8816.5,
+  "y": 627.0,
+  "z": 94.1,
+  "o": 3.8
+ },
+ "players": [
+  {
+   "id": "h",
+   "race": 1,
+   "class": 10,
+   "level": 1
+  }
+ ],
+ "steps": [
+  {
+   "action": "wait",
+   "ms": 3000
+  },
+  {
+   "action": "console",
+   "command": "coa gamemode WildCard on Harnessa"
+  },
+  {
+   "action": "login_hooks",
+   "actor": "h"
+  },
+  {
+   "action": "wait",
+   "ms": 2000
+  },
+  {
+   "action": "set_level",
+   "actor": "h",
+   "value": 80
+  },
+  {
+   "action": "set_player_setting",
+   "actor": "h",
+   "source": "core.wildcard",
+   "index": 0,
+   "value": 42083
+  },
+  {
+   "action": "set_player_setting",
+   "actor": "h",
+   "source": "core.wildcard",
+   "index": 1,
+   "value": 50024
+  },
+  {
+   "action": "set_player_setting",
+   "actor": "h",
+   "source": "core.wildcard",
+   "index": 2,
+   "value": 40020
+  },
+  {
+   "action": "set_player_setting",
+   "actor": "h",
+   "source": "core.wildcard",
+   "index": 3,
+   "value": 41932
+  },
+  {
+   "action": "set_player_setting",
+   "actor": "h",
+   "source": "core.wildcard",
+   "index": 4,
+   "value": 43033
+  },
+  {
+   "action": "set_player_setting",
+   "actor": "h",
+   "source": "core.wildcard",
+   "index": 5,
+   "value": 8428929
+  },
+  {
+   "action": "set_player_setting",
+   "actor": "h",
+   "source": "core.wildcard",
+   "index": 6,
+   "value": 43007
+  },
+  {
+   "action": "set_player_setting",
+   "actor": "h",
+   "source": "core.wildcard",
+   "index": 7,
+   "value": 8429608
+  },
+  {
+   "action": "set_player_setting",
+   "actor": "h",
+   "source": "core.wildcard",
+   "index": 8,
+   "value": 40225
+  },
+  {
+   "action": "set_player_setting",
+   "actor": "h",
+   "source": "core.wildcard",
+   "index": 9,
+   "value": 8425986
+  },
+  {
+   "action": "set_player_setting",
+   "actor": "h",
+   "source": "core.wildcard",
+   "index": 10,
+   "value": 41944
+  },
+  {
+   "action": "set_player_setting",
+   "actor": "h",
+   "source": "core.wildcard",
+   "index": 11,
+   "value": 8429094
+  },
+  {
+   "action": "set_player_setting",
+   "actor": "h",
+   "source": "core.wildcard",
+   "index": 12,
+   "value": 50030
+  },
+  {
+   "action": "set_player_setting",
+   "actor": "h",
+   "source": "core.wildcard",
+   "index": 13,
+   "value": 9478019
+  },
+  {
+   "action": "set_player_setting",
+   "actor": "h",
+   "source": "core.wildcard",
+   "index": 14,
+   "value": 50077
+  },
+  {
+   "action": "set_player_setting",
+   "actor": "h",
+   "source": "core.wildcard",
+   "index": 15,
+   "value": 8425793
+  },
+  {
+   "action": "set_player_setting",
+   "actor": "h",
+   "source": "core.wildcard",
+   "index": 16,
+   "value": 43009
+  },
+  {
+   "action": "set_player_setting",
+   "actor": "h",
+   "source": "core.wildcard",
+   "index": 17,
+   "value": 9478200
+  },
+  {
+   "action": "set_player_setting",
+   "actor": "h",
+   "source": "core.wildcard",
+   "index": 18,
+   "value": 40204
+  },
+  {
+   "action": "set_player_setting",
+   "actor": "h",
+   "source": "core.wildcard",
+   "index": 19,
+   "value": 8429235
+  },
+  {
+   "action": "set_player_setting",
+   "actor": "h",
+   "source": "core.wildcard",
+   "index": 20,
+   "value": 50033
+  },
+  {
+   "action": "set_player_setting",
+   "actor": "h",
+   "source": "core.wildcard",
+   "index": 21,
+   "value": 8429442
+  },
+  {
+   "action": "set_player_setting",
+   "actor": "h",
+   "source": "core.wildcard",
+   "index": 22,
+   "value": 40592
+  },
+  {
+   "action": "set_player_setting",
+   "actor": "h",
+   "source": "core.wildcard",
+   "index": 23,
+   "value": 8429302
+  },
+  {
+   "action": "set_player_setting",
+   "actor": "h",
+   "source": "core.wildcard",
+   "index": 24,
+   "value": 138216
+  },
+  {
+   "action": "set_player_setting",
+   "actor": "h",
+   "source": "core.wildcard",
+   "index": 25,
+   "value": 8425957
+  },
+  {
+   "action": "set_player_setting",
+   "actor": "h",
+   "source": "core.wildcard",
+   "index": 26,
+   "value": 40021
+  },
+  {
+   "action": "set_player_setting",
+   "actor": "h",
+   "source": "core.wildcard",
+   "index": 27,
+   "value": 9478167
+  },
+  {
+   "action": "set_player_setting",
+   "actor": "h",
+   "source": "core.wildcard",
+   "index": 28,
+   "value": 36714
+  },
+  {
+   "action": "set_player_setting",
+   "actor": "h",
+   "source": "core.wildcard",
+   "index": 29,
+   "value": 9477860
+  },
+  {
+   "action": "set_player_setting",
+   "actor": "h",
+   "source": "core.wildcard",
+   "index": 30,
+   "value": 50059
+  },
+  {
+   "action": "set_player_setting",
+   "actor": "h",
+   "source": "core.wildcard",
+   "index": 31,
+   "value": 8425783
+  },
+  {
+   "action": "set_player_setting",
+   "actor": "h",
+   "source": "core.wildcard",
+   "index": 32,
+   "value": 50067
+  },
+  {
+   "action": "set_player_setting",
+   "actor": "h",
+   "source": "core.wildcard",
+   "index": 33,
+   "value": 8429187
+  },
+  {
+   "action": "set_player_setting",
+   "actor": "h",
+   "source": "core.wildcard",
+   "index": 34,
+   "value": 41956
+  },
+  {
+   "action": "set_player_setting",
+   "actor": "h",
+   "source": "core.wildcard",
+   "index": 35,
+   "value": 8430741
+  },
+  {
+   "action": "set_player_setting",
+   "actor": "h",
+   "source": "core.wildcard",
+   "index": 36,
+   "value": 36660
+  },
+  {
+   "action": "set_player_setting",
+   "actor": "h",
+   "source": "core.wildcard",
+   "index": 37,
+   "value": 9477570
+  },
+  {
+   "action": "set_player_setting",
+   "actor": "h",
+   "source": "core.wildcard",
+   "index": 38,
+   "value": 40754
+  },
+  {
+   "action": "set_player_setting",
+   "actor": "h",
+   "source": "core.wildcard",
+   "index": 39,
+   "value": 8429488
+  },
+  {
+   "action": "set_player_setting",
+   "actor": "h",
+   "source": "core.wildcard",
+   "index": 40,
+   "value": 40017
+  },
+  {
+   "action": "set_player_setting",
+   "actor": "h",
+   "source": "core.wildcard",
+   "index": 41,
+   "value": 8429665
+  },
+  {
+   "action": "set_player_setting",
+   "actor": "h",
+   "source": "core.wildcard",
+   "index": 42,
+   "value": 36784
+  },
+  {
+   "action": "set_player_setting",
+   "actor": "h",
+   "source": "core.wildcard",
+   "index": 43,
+   "value": 9477680
+  },
+  {
+   "action": "set_player_setting",
+   "actor": "h",
+   "source": "core.wildcard",
+   "index": 44,
+   "value": 50087
+  },
+  {
+   "action": "set_player_setting",
+   "actor": "h",
+   "source": "core.wildcard",
+   "index": 45,
+   "value": 9477890
+  },
+  {
+   "action": "set_player_setting",
+   "actor": "h",
+   "source": "core.wildcard",
+   "index": 46,
+   "value": 138271
+  },
+  {
+   "action": "set_player_setting",
+   "actor": "h",
+   "source": "core.wildcard",
+   "index": 47,
+   "value": 10526819
+  },
+  {
+   "action": "set_player_setting",
+   "actor": "h",
+   "source": "core.wildcard",
+   "index": 48,
+   "value": 50039
+  },
+  {
+   "action": "set_player_setting",
+   "actor": "h",
+   "source": "core.wildcard",
+   "index": 49,
+   "value": 9477859
+  },
+  {
+   "action": "set_player_setting",
+   "actor": "h",
+   "source": "core.wildcard",
+   "index": 50,
+   "value": 50018
+  },
+  {
+   "action": "set_player_setting",
+   "actor": "h",
+   "source": "core.wildcard",
+   "index": 51,
+   "value": 8429110
+  },
+  {
+   "action": "set_player_setting",
+   "actor": "h",
+   "source": "core.wildcard",
+   "index": 52,
+   "value": 40283
+  },
+  {
+   "action": "set_player_setting",
+   "actor": "h",
+   "source": "core.wildcard",
+   "index": 53,
+   "value": 8425362
+  },
+  {
+   "action": "set_player_setting",
+   "actor": "h",
+   "source": "core.wildcard",
+   "index": 54,
+   "value": 40464
+  },
+  {
+   "action": "set_player_setting",
+   "actor": "h",
+   "source": "core.wildcard",
+   "index": 55,
+   "value": 10526175
+  },
+  {
+   "action": "set_player_setting",
+   "actor": "h",
+   "source": "core.wildcard",
+   "index": 56,
+   "value": 50043
+  },
+  {
+   "action": "set_player_setting",
+   "actor": "h",
+   "source": "core.wildcard",
+   "index": 57,
+   "value": 8425596
+  },
+  {
+   "action": "set_player_setting",
+   "actor": "h",
+   "source": "core.wildcard",
+   "index": 58,
+   "value": 50064
+  },
+  {
+   "action": "set_player_setting",
+   "actor": "h",
+   "source": "core.wildcard",
+   "index": 59,
+   "value": 8425156
+  },
+  {
+   "action": "set_player_setting",
+   "actor": "h",
+   "source": "core.wildcard",
+   "index": 60,
+   "value": 40132
+  },
+  {
+   "action": "set_player_setting",
+   "actor": "h",
+   "source": "core.wildcard",
+   "index": 61,
+   "value": 9477881
+  },
+  {
+   "action": "set_player_setting",
+   "actor": "h",
+   "source": "core.wildcard",
+   "index": 62,
+   "value": 50088
+  },
+  {
+   "action": "set_player_setting",
+   "actor": "h",
+   "source": "core.wildcard",
+   "index": 63,
+   "value": 9478040
+  },
+  {
+   "action": "set_player_setting",
+   "actor": "h",
+   "source": "core.wildcard",
+   "index": 64,
+   "value": 40039
+  },
+  {
+   "action": "set_player_setting",
+   "actor": "h",
+   "source": "core.wildcard",
+   "index": 65,
+   "value": 8429713
+  },
+  {
+   "action": "set_player_setting",
+   "actor": "h",
+   "source": "core.wildcard",
+   "index": 66,
+   "value": 40063
+  },
+  {
+   "action": "set_player_setting",
+   "actor": "h",
+   "source": "core.wildcard",
+   "index": 67,
+   "value": 8425803
+  },
+  {
+   "action": "set_player_setting",
+   "actor": "h",
+   "source": "core.wildcard",
+   "index": 68,
+   "value": 37652
+  },
+  {
+   "action": "set_player_setting",
+   "actor": "h",
+   "source": "core.wildcard",
+   "index": 69,
+   "value": 9478136
+  },
+  {
+   "action": "set_player_setting",
+   "actor": "h",
+   "source": "core.wildcard",
+   "index": 70,
+   "value": 40154
+  },
+  {
+   "action": "set_player_setting",
+   "actor": "h",
+   "source": "core.wildcard",
+   "index": 71,
+   "value": 8425717
+  },
+  {
+   "action": "set_player_setting",
+   "actor": "h",
+   "source": "core.wildcard",
+   "index": 72,
+   "value": 41937
+  },
+  {
+   "action": "set_player_setting",
+   "actor": "h",
+   "source": "core.wildcard",
+   "index": 73,
+   "value": 50072
+  },
+  {
+   "action": "set_player_setting",
+   "actor": "h",
+   "source": "core.wildcard",
+   "index": 74,
+   "value": 8430445
+  },
+  {
+   "action": "learn",
+   "label": "Talent 40321 rank 1 of 5 is learned",
+   "actor": "h",
+   "spell": 11119
+  },
+  {
+   "action": "client_packet",
+   "label": "Put talent 40321's rank 1 spell on action button 5",
+   "actor": "h",
+   "opcode": 296,
+   "fields": [
+    {
+     "u8": 5
+    },
+    {
+     "u32": 11119
+    }
+   ],
+   "early": true,
+   "consumed": false
+  },
+  {
+   "action": "assert",
+   "label": "SETUP: button 5 holds the rank 1 spell",
+   "actor": "h",
+   "metric": "action_button_packed",
+   "button": 5,
+   "equals": 11119,
+   "within_ms": 2000
+  },
+  {
+   "action": "set_player_setting",
+   "label": "Specialization 2 holds talent 40321 at rank 1",
+   "actor": "h",
+   "source": "core.wildcard.spec2",
+   "index": 0,
+   "value": 8428929
+  },
+  {
+   "action": "set_player_setting",
+   "label": "Specialization 2's stored bar has the rank 1 spell on button 7",
+   "actor": "h",
+   "source": "core.wildcard.bars.spec2",
+   "index": 7,
+   "value": 11119
+  },
+  {
+   "action": "set_player_setting",
+   "label": "CONTROL: specialization 2's stored bar has Fireball on button 8",
+   "actor": "h",
+   "source": "core.wildcard.bars.spec2",
+   "index": 8,
+   "value": 133
+  },
+  {
+   "action": "relog",
+   "label": "Log in again",
+   "actor": "h"
+  },
+  {
+   "action": "wait",
+   "ms": 2000
+  },
+  {
+   "action": "console",
+   "command": "coa gamemode WildCard on Harnessa"
+  },
+  {
+   "action": "login_hooks",
+   "label": "The Wildcard login hooks run",
+   "actor": "h"
+  },
+  {
+   "action": "wait",
+   "ms": 2000
+  },
+  {
+   "action": "assert",
+   "label": "SETUP: stored talent 40321 rank 1 is raised to rank 5",
+   "actor": "h",
+   "metric": "player_setting",
+   "source": "core.wildcard",
+   "index": 5,
+   "equals": 12623233,
+   "within_ms": 3000
+  },
+  {
+   "action": "assert",
+   "label": "SETUP: the rank 1 spell is gone",
+   "actor": "h",
+   "metric": "knows_spell",
+   "spell": 11119,
+   "equals": 0
+  },
+  {
+   "action": "assert",
+   "label": "Button 5 now holds the rank 5 spell",
+   "actor": "h",
+   "metric": "action_button_packed",
+   "button": 5,
+   "equals": 12848
+  },
+  {
+   "action": "assert",
+   "label": "SETUP: specialization 2's talent 40321 is raised to rank 5",
+   "actor": "h",
+   "metric": "player_setting",
+   "source": "core.wildcard.spec2",
+   "index": 0,
+   "equals": 12623233
+  },
+  {
+   "action": "assert",
+   "label": "Specialization 2's stored button 7 now holds the rank 5 spell",
+   "actor": "h",
+   "metric": "player_setting",
+   "source": "core.wildcard.bars.spec2",
+   "index": 7,
+   "equals": 12848
+  },
+  {
+   "action": "assert",
+   "label": "CONTROL: specialization 2's unrelated button 8 is unchanged",
+   "actor": "h",
+   "metric": "player_setting",
+   "source": "core.wildcard.bars.spec2",
+   "index": 8,
+   "equals": 133
+  }
+ ]
+}

@@ -4,7 +4,8 @@
   "contract": [
     "ChrSpecs 15 is the STORMBRINGER/LIGHTNING specialization. Original Updraft 570166 is rank 6 and requires level 58.",
     "The reported held spell is explicit fixture setup, not a claim that Lightning currently grants this Wind replacement.",
-    "Use normal Chromie gossip prestige and prove the held high rank is forgotten, inactive and absent again at level 10."
+    "Use normal Chromie gossip prestige and prove the held high rank is forgotten, inactive and absent again at level 10.",
+    "Prestige requires the realm level cap: the module reads MaxPlayerLevel once at config load (CoAPrestige.cpp LoadConfig, ResolveRequiredLevel), 80 in the harness, so a per-case max_player_level would not reach it; the fixture is level 80 as in #9931 and still holds the level-58 rank."
   ],
   "timeout_ms": 120000,
   "players": [
@@ -12,7 +13,7 @@
       "id": "prestiger",
       "race": 1,
       "class": 16,
-      "level": 60
+      "level": 80
     }
   ],
   "steps": [

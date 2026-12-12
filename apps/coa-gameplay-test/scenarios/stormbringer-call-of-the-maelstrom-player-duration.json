@@ -1,0 +1,144 @@
+{
+  "schema": 1,
+  "name": "Call of the Maelstrom banishes players for 8 seconds and elementals for 40",
+  "contract": "Call of the Maelstrom 654545 (DurationIndex 64 = 40000 ms, TargetCreatureType 8 Elemental) reads 'Banish the target hostile elemental for up to $d (8 sec vs players)'. Nothing in the DBC carries the player limit, so GetDiminishingReturnsLimitDuration (SpellMgr.cpp) fell through to its generic 10 s for players (lot X fix note 04, mentor M-10 F-22). The function now returns 8 s for family 22 id 654545, as for the other CoA spells whose tooltips name eight seconds against players. A creature target is not limited and keeps 40 s (control: an elemental, entry 5889). The player target is an enemy Tauren in Tree of Life form 33891, whose shapeshift form has creature type Elemental (Unit::GetCreatureType), so the spell accepts it. Reg's Test Aura 823764 on the caster removes the level-based binary resist. Windows: 7000..8000 ms right after the cast (precedent: Gaze of Ysera #880).",
+  "timeout_ms": 60000,
+  "players": [
+    {
+      "id": "sb",
+      "race": 1,
+      "class": 16,
+      "level": 60,
+      "spell_hit_rating": 10000
+    },
+    {
+      "id": "enemy",
+      "race": 6,
+      "class": 16,
+      "level": 60
+    }
+  ],
+  "creatures": [
+    {
+      "id": "elemental",
+      "owner": "sb",
+      "entry": 5889,
+      "health": 500000,
+      "distance": 8
+    }
+  ],
+  "location": {
+    "map": 0,
+    "x": -9617.06,
+    "y": -288.949,
+    "z": 57.3053,
+    "o": 0
+  },
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let spawn AI and level scaling settle",
+      "ms": 5000
+    },
+    {
+      "action": "learn",
+      "actor": "sb",
+      "spell": 654545
+    },
+    {
+      "action": "set_aura",
+      "actor": "sb",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "sb",
+      "spell": 654545,
+      "target": "elemental"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the elemental creature is banished",
+      "actor": "elemental",
+      "metric": "aura",
+      "spell": 654545,
+      "caster": "sb",
+      "equals": 1,
+      "within_ms": 3500
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: a creature keeps the DBC 40 s duration (no player limit)",
+      "actor": "elemental",
+      "metric": "aura_duration_ms",
+      "spell": 654545,
+      "min": 39000,
+      "max": 40000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "sb",
+      "spell": 654545
+    },
+    {
+      "action": "pvp",
+      "actor": "sb",
+      "enabled": true
+    },
+    {
+      "action": "pvp",
+      "actor": "enemy",
+      "enabled": true
+    },
+    {
+      "action": "learn",
+      "actor": "enemy",
+      "spell": 33891
+    },
+    {
+      "action": "cast",
+      "actor": "enemy",
+      "spell": 33891
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the enemy Tauren is in Tree of Life form (creature type Elemental)",
+      "actor": "enemy",
+      "metric": "aura",
+      "spell": 33891,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "wait",
+      "label": "pvp settle",
+      "ms": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "sb",
+      "spell": 654545,
+      "target": "enemy"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the enemy player is banished",
+      "actor": "enemy",
+      "metric": "aura",
+      "spell": 654545,
+      "caster": "sb",
+      "equals": 1,
+      "within_ms": 3500
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: against a player the banish lasts 8 s as the tooltip states, not the generic 10 s player limit",
+      "actor": "enemy",
+      "metric": "aura_duration_ms",
+      "spell": 654545,
+      "min": 7000,
+      "max": 8000
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "name": "ToggleXP.Enabled 0 hides the experience lock and unlocks locked characters at login",
+  "contract": "With ToggleXP.Enabled = 0, the Experience Eliminator Behsten 35365 (npc_experience, gossip menu 10638) offers no 'I no longer wish to gain experience.' option to a character that gains experience, still offers 'I wish to start gaining experience again.' to a locked one, and a character saved with the native XP lock flag PLAYER_FLAGS_NO_XP_GAIN gains experience again after its next login.",
+  "timeout_ms": 90000,
+  "toggle_xp_disabled": true,
+  "location": { "map": 0, "x": -8914, "y": -133, "z": 80.6, "o": 0 },
+  "players": [
+    { "id": "player", "race": 1, "class": 1, "level": 30 }
+  ],
+  "creatures": [
+    { "id": "behsten", "owner": "player", "entry": 35365, "distance": 2, "faction": 35 }
+  ],
+  "steps": [
+    { "action": "wait", "ms": 2000 },
+    { "action": "money", "actor": "player", "copper": 200000 },
+    { "action": "gossip_hello", "actor": "player", "target": "behsten" },
+    { "action": "assert", "label": "DISCRIMINATING: no lock option while ToggleXP.Enabled is 0", "actor": "player", "metric": "gossip_options", "equals": 0, "within_ms": 2000 },
+
+    { "action": "set_xp_enabled", "actor": "player", "enabled": false },
+    { "action": "snapshot", "actor": "player", "metric": "xp", "save_as": "locked" },
+    { "action": "give_xp", "actor": "player", "amount": 100 },
+    { "action": "assert", "label": "SETUP: the saved lock blocks experience", "actor": "player", "metric": "xp", "relative_to": "locked", "equals": 0 },
+    { "action": "gossip_hello", "actor": "player", "target": "behsten" },
+    { "action": "assert", "label": "A locked character can still unlock", "actor": "player", "metric": "gossip_option_text", "index": 0, "text": "I wish to start gaining experience again.", "equals": 1, "within_ms": 2000 },
+    { "action": "assert", "actor": "player", "metric": "gossip_options", "equals": 1 },
+
+    { "action": "relog", "actor": "player" },
+    { "action": "snapshot", "actor": "player", "metric": "xp", "save_as": "after_login" },
+    { "action": "give_xp", "actor": "player", "amount": 100 },
+    { "action": "assert", "label": "DISCRIMINATING: the login unlocks the character", "actor": "player", "metric": "xp", "relative_to": "after_login", "min": 100 },
+    { "action": "assert", "label": "The unlock is free", "actor": "player", "metric": "carried_money", "equals": 200000 }
+  ]
+}

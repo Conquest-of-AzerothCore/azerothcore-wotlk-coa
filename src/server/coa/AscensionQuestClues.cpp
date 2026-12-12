@@ -68,7 +68,13 @@ namespace Ascension
             return true;
 
         uint32 const earlier = CluesCounted(player) ? InvestigatedClues(player) : 0;
-        SmartGameObjectAI::GossipHello(player, reportUse);
+        if (_clues.PersonalCredit)
+        {
+            if (player->GetQuestStatus(_clues.Quest) == QUEST_STATUS_INCOMPLETE)
+                player->KilledMonsterCredit(_clues.PersonalCredit);
+        }
+        else
+            SmartGameObjectAI::GossipHello(player, reportUse);
         player->UpdatePlayerSetting(_clues.InvestigatedSetting, 0, earlier | ClueBit());
         ShowInvestigated(player);
         return false;

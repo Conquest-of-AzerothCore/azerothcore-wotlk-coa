@@ -47,7 +47,9 @@ Position ImpPosition(Player* player)
 {
     float distance, angle;
     ImpFormation(uint32(State(player).imps.size()), distance, angle);
-    return player->GetNearPosition(distance, angle);
+    Position pos = player->GetPosition();
+    player->MovePositionToFirstCollision(pos, distance, angle);
+    return pos;
 }
 }
 namespace
@@ -61,8 +63,12 @@ void Scale(Creature* unit, Player* player)
         health *= 1.3f;
     if (imp && player->HasAura(804879))
         health *= 1.5f;
-    if (Aura* grit = player->GetAuraOfRankedSpell(805678))
-        health *= 1 + Amount(grit->GetId()) / 100.0f;
+    for (uint32 grit : {807898u, 805678u})
+        if (player->GetOwnedAura(grit, player->GetGUID()))
+        {
+            health *= 1 + Amount(grit) / 100.0f;
+            break;
+        }
     uint32 maximum = std::max(1u, uint32(health));
     float percent = unit->GetHealthPct() / 100.0f;
     unit->SetLevel(player->GetLevel());

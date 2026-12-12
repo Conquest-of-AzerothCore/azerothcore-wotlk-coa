@@ -31,6 +31,13 @@ For two reads a and b, the excess e = (before_a - after_b) - (time_b - time_a) i
   `expected_period_ms` +- b, and no gap between two ticks may lie wholly outside the band;
 - fewer than `min_ticks` (default 3) ticks: none alerts, some are `unmeasured`.
 
+A flat cut per tick ("every 1 sec you reduce the cooldown of Burrow by 1 sec", ADR 1482, provisional) states
+`expected_cut_ms` instead of `expected_pct`, with an optional `cut_source` (`[spell, effect]`, its points must equal
+the cut); both targets at once, or `pct_source` with a flat cut, are refused. The `amount` judge then brackets each
+tick's excess in `[e - jitter, e + jitter]` against `expected_cut_ms` +- b (b the G-19 band, 5% of the value), and a
+control excess above the jitter alerts; the model carries `unit: "ms"`. The `period` judge is unchanged. Venomancer:
+Ambush Predator 800878 on Burrow 806154 (1000 ms per 1000 ms tick under Skulk).
+
 The metric `cooldown_cut_series` is event class (`METRIC_EVIDENCE` of the module): a stamped series under a real aura
 against a control series is behaviour evidence; a single `cooldown_ms` read stays data (ADR 0342).
 

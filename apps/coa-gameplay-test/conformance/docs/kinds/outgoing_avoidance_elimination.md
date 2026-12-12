@@ -38,3 +38,13 @@ facing target, contrasted against an unlearned control arm where all three outco
   metrics (zero edits to `coverage.py`).
 
 Cultist: Shadow Training `805607` row 408 (`min_swings: 200`, `window_ms: 180000`, `haste_auras: [62531, 2116852]`).
+
+## Selected outcomes and a held form (ADR 1499, provisional)
+
+- `outcomes` (default all three): a non-empty list among `misses`, `dodges`, `parries`. Only those are judged: the
+  control must record at least 1 of each, the treatment 0 of each; the other outcomes are still counted, allowed, and
+  every swing must be accounted for. The sizing uses their count (one outcome at 4%: 187 swings per arm per run).
+- `form_spell`: learned and cast for real at the caster before both arms; its aura must be on the caster at the start
+  and end of every arm, else `unmeasured`. For a claim that holds only in a form.
+
+Venomancer: Reinforced Shell 705966 `shell_parry` and `shell_dodge` (Spider Form 800841, one outcome each).

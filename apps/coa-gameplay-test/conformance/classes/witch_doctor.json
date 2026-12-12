@@ -257,7 +257,7 @@
   ],
   "excluded_extra_spells": [
     {
-      "spell": 552011,
+      "spell": 560034,
       "name": "Resilient Constitution",
       "reason": "Generic 21-class PvP passive granted via AscensionCustomClassData.h / AscensionLiveBaselineData.h / trainer_spell with 0 Witch Doctor overrides; already conformance-proved on Necromancer (class 23, owner ruling Q-n1 2026-11-13)."
     }
@@ -9959,7 +9959,7 @@
       "target": "dummy",
       "dummy_distance": 15,
       "cast_power": 1000,
-      "wait_ms": 12950,
+      "wait_ms": 11950,
       "expire_ms": 500,
       "name": "Umbral Glaive (the ready buff lasts 10 sec)",
       "variant": "ready_lasts",
@@ -9979,12 +9979,12 @@
       "trigger_only_after": true,
       "game_time": {
         "after": [
-          12730,
-          13230
+          11730,
+          12230
         ],
         "expired": [
-          13230,
-          13730
+          12230,
+          12730
         ]
       }
     },
@@ -15146,11 +15146,12 @@
     {
       "spell": 560748,
       "kind": "hit_ratio",
-      "name": "Frenzied Spirits (critical damage +5% per Spirit consumed: five Spirits, 1.25)",
+      "name": "Frenzied Spirits (critical damage +5% per Spirit consumed: five Spirits, 1.0833)",
       "variant": "crit_damage_spirits",
       "label_suffix": "crit_damage_spirits",
       "quote": "Consumes your Spirits",
-      "expected": 1.25,
+      "expected": 1.083333,
+      "band_points": 1.0,
       "observe_spell": 807037,
       "force_crit": "spell",
       "control": {
@@ -15185,7 +15186,7 @@
       },
       "cast_power": 1000,
       "cast_wait_ms": 2500,
-      "observe_source": "Frenzied Spirits 560748 (instant, CastingTimeIndex 1, StartRecoveryTime 0, RecoveryTime 20000 reset before every cast by hit_ratio_cast, 14% base mana, CasterAuraSpell Spirit 561136): AscensionWitchDoctorAuras.cpp:155-162 (Calculate, recalculate false: Effect[1] aura 163 SPELL_AURA_MOD_CRIT_DAMAGE_BONUS misc 127 = 5 x the Spirits counted, $561137s3 = 4 + 1 = 5 per Spirit), Abilities.cpp:154-155 (4000 ms per Spirit, 20000 ms with five) and :337-341 (the Spirit aura is removed after the amounts are counted, as the rating entry reads 30 with three). Unit::SpellCriticalDamageBonus (Unit.cpp:10624-10663) multiplies the whole spell crit (1.5 x the hit) by 1 + crit_mod/100, so five Spirits give every critical Malefic Wrath 1.25 times the control's, as the Juju Spirits 807296 crit_damage entry reads 2.0 for +100%. The treatment arm casts a real Frenzied Spirits before every trial (the arm cast, cost reason: the aura amounts are counted once per cast, so every trial needs its own cast); its CasterAuraSpell step sets one Spirit (a precondition fixture of the cast, refused without Spirits at Abilities.cpp:76), and the arm's auras_after_required set the Spirit aura to five stacks after that step and before the cast (a precondition fixture under guide 3.4: the subject is the crit damage the consumed Spirits give, not the Spirits; the cost reason, as in the 705894 arrow_spirits entry: five real Spirits take five Reclamations per trial against a 20000 ms cooldown). The observed Malefic Wrath 807037 (CastingTimeIndex 5 = 2000 ms, 11% base mana, cast_power 1000) lands about 3700 ms after the Frenzied Spirits cast, inside its 20000 ms. Control: no Frenzied Spirits cast (a plain Wrath). Forced spell crits (spell_crit_rating) and critical hits only in both arms, 20000 spell power so the stat term dominates the 21-26 die, 823764 on the caster in both arms (no partial resists), 20 trials per arm. The mean critical hit ratio must be 1.25 inside the G-19 band; a Frenzy that adds a flat 5% (1.05) or no crit damage (1.0) alerts. Clause 110 'critical damage by $561137s3%,'. Cast timing checked: Frenzied Spirits instant with the 1600 ms cast wait, Wrath 2000 ms plus the 1600 ms wait and cast_wait_ms 2500 (the Ritual Hexing wrath entries). Player reports: none."
+      "observe_source": "Frenzied Spirits 560748 (instant, CastingTimeIndex 1, StartRecoveryTime 0, RecoveryTime 20000 reset before every cast by hit_ratio_cast, 14% base mana, CasterAuraSpell Spirit 561136): AscensionWitchDoctorAuras.cpp:155-162 (Calculate, recalculate false: Effect[1] aura 163 SPELL_AURA_MOD_CRIT_DAMAGE_BONUS misc 127 = 5 x the Spirits counted, $561137s3 = 4 + 1 = 5 per Spirit), Abilities.cpp:154-155 (4000 ms per Spirit, 20000 ms with five) and :337-341 (the Spirit aura is removed after the amounts are counted, as the rating entry reads 30 with three). Live Ascension CoA combat logs behind ADR 1441 establish bonus-only scaling on the 50% magic critical bonus (500 on 1000 base), so five Spirits (+25%) make every critical Malefic Wrath 1.625x / 1.50x = 1.083333 times the control's, as the Juju Spirits 807296 crit_damage entry reads 1.333333 for +100%. The treatment arm casts a real Frenzied Spirits before every trial (the arm cast, cost reason: the aura amounts are counted once per cast, so every trial needs its own cast); its CasterAuraSpell step sets one Spirit (a precondition fixture of the cast, refused without Spirits at Abilities.cpp:76), and the arm's auras_after_required set the Spirit aura to five stacks after that step and before the cast (a precondition fixture under guide 3.4: the subject is the crit damage the consumed Spirits give, not the Spirits; the cost reason, as in the 705894 arrow_spirits entry: five real Spirits take five Reclamations per trial against a 20000 ms cooldown). The observed Malefic Wrath 807037 (CastingTimeIndex 5 = 2000 ms, 11% base mana, cast_power 1000) lands about 3700 ms after the Frenzied Spirits cast, inside its 20000 ms. Control: no Frenzied Spirits cast (a plain Wrath). Forced spell crits (spell_crit_rating) and critical hits only in both arms, 20000 spell power so the stat term dominates the 21-26 die, 823764 on the caster in both arms (no partial resists), 20 trials per arm. The mean critical hit ratio must be 1.083333 inside the narrowed band (+-1 point); a four-Spirit undercount (1.0667), single-Spirit bonus (+5% -> 1.0167), or no crit damage (1.0) alerts. Clause 110 'critical damage by $561137s3%,'. Cast timing checked: Frenzied Spirits instant with the 1600 ms cast wait, Wrath 2000 ms plus the 1600 ms wait and cast_wait_ms 2500 (the Ritual Hexing wrath entries). Player reports: none."
     },
     {
       "spell": 705841,
@@ -17320,7 +17321,7 @@
       "label_suffix": "crit_damage",
       "name": "Juju Spirits (spell critical damage +100%: Malefic Wrath)",
       "quote": "Increases your spell critical damage by $s2%",
-      "expected": 2.0,
+      "expected": 1.333333,
       "observe_spell": 807037,
       "force_crit": "spell",
       "control": {
@@ -17349,7 +17350,7 @@
       },
       "cast_power": 1000,
       "cast_wait_ms": 2500,
-      "observe_source": "Juju Spirits 807296 Effect[1] aura 163 SPELL_AURA_MOD_CRIT_DAMAGE_BONUS misc 126 (the six magic schools), BasePoints 99 + 1 = +100% ($s2). Read as the Chivalric 705272 aura 163 entries are: the whole critical hit times (1 + 100%), expected 2.0 (the passive readback of that class agrees: 1500 before and 1725 after for +15%). Malefic Wrath 807037 (Nature, DmgClass 1 magic, CastingTimeIndex 5, GCD 1500, 11% mana, ${$m1+0+$spn*.625}) is cast at the dummy; forced spell crits (spell_crit_rating) and only critical hits compared; 30 trials per arm, 20000 spell power so the stat part dominates the die, beeg spellpen 823764 on the caster in both arms (no partial resists). Control: 807296 not learned; treatment: a real learn. The mean critical hit of the treatment over the control must be 2.0 inside the G-19 band (5 points, 1.95 to 2.05), so +90% or +110% and a modifier that never applies (1.0) are excluded. Clause 376. Cast timing checked: Wrath cast time plus the global cooldown wait, then cast_wait_ms 2500 (the Loa's Strength nature entry). Player reports: none of the open reports of cycles 5 and 6 names this spell."
+      "observe_source": "Juju Spirits 807296 Effect[1] aura 163 SPELL_AURA_MOD_CRIT_DAMAGE_BONUS misc 126 (the six magic schools), MiscValueB 2 (Magic DmgClass), BasePoints 99 + 1 = +100% ($s2). Unit::SpellCriticalDamageBonus scales only the 50% magic critical bonus (500 on 1000 base) by +100%, giving 2.00x / 1.50x = 1.333333. Malefic Wrath 807037 (Nature, DmgClass 1 magic, CastingTimeIndex 5, GCD 1500, 11% mana, ${$m1+0+$spn*.625}) is cast at the dummy; forced spell crits (spell_crit_rating) and only critical hits compared; 30 trials per arm, 20000 spell power so the stat part dominates the die, beeg spellpen 823764 on the caster in both arms (no partial resists). Control: 807296 not learned; treatment: a real learn. The mean critical hit of the treatment over the control must be 1.333333 inside the G-19 band (+-2 points). Clause 376. Cast timing checked: Wrath cast time plus the global cooldown wait, then cast_wait_ms 2500 (the Loa's Strength nature entry). Player reports: none of the open reports of cycles 5 and 6 names this spell."
     },
     {
       "spell": 807296,
@@ -27435,7 +27436,15 @@
       "wait_ms": 1500,
       "expire_ms": 500,
       "player_spell_power": 20000,
-      "observe_source": "Bloodthistle potion 802975 (aura 354, BasePoints 4 + 1 = 5, $802975s1, 15000 ms) on the caster: AscensionWitchDoctorEvents.cpp:68-69 (Check: outgoing damage, not Derived) and :199-205 (Proc: Copy of Bloodthistle 803287 on the owner for uint64(damage) x 5 / 100, the damage of the proc's DamageInfo, after resist and absorb, as the hit's log). 803287 is made a HEAL at the caster with BonusMultiplier 0, CANT_CRIT and IGNORE_CASTER_MODIFIERS (Completion.cpp:396-401, :595-605). The potion is real: Cauldron Brewer 92085 is the gate, learned throughout (setup_only_after); in the treatment phase Ingredient: Bloodthistle 801664, Potion Toss 801661 at the caster (PotionEffects casts 802975, Brewing.cpp:86-107; the 801702 caster aura by required_aura_steps), then Ingredient: Frog Bones 801663, each 2100 ms apart. Frog Bones takes the one Ingredient slot (Brewing.cpp:31-37), so Bloodthistle's +8% healing taken 802771 (2000 ms, refreshed every 1500 ms by the Ingredient) runs out before the Arrow, and the leech heal is not multiplied (Frog Bones' own cauldron aura 803697 is damage taken only). The trigger is one real Malefic Arrow 801674 at the dummy (instant ranged shot, Speed 40, one damage event, a DONE_SPELL_RANGED_DMG_CLASS proc; its 8000 ms cooldown reset), 6300 ms after the Ingredient, inside the 15000 ms potion; the spell power fixture 20000 makes the hit about 5000, so the floor of 5% costs at most 0.0002 of the ratio. The reading is the 803287 heal total over the 801674 damage total on the dummy (ratio_to_metric, increments: the after reading is the phase's increment of each), before_expected 0 (no potion: no leech heal) and expected 0.05 within 0.0005. A 4% or 6% leech reads 0.04 or 0.06, the +8% cauldron left on 0.054. Control: the before phase casts the Arrow with no Ingredient or potion and reads 0. Cast timing checked: Ingredients and Potion Toss instant (GCD 1500), the Arrow lands in about 0.5 s, read 1500 ms after it. Triage repair (cycle 11 sweep 20261121-231523, build 014aabf4, commit 9ebe6527de): (run group B sweep 20261121-235946) the compare found no \"801664 spell_heal_total before\": the read was in the result (0), but both ratio bases read 0, and ratio_to_metric drops a reading whose base is 0 (metric_delta_options/ratio_to_metric.py run_values: \"/ divisor if divisor else None\"), so the label had no value. The Malefic Arrow 801674 never dealt damage: its cast gate refuses an Arrow without Shadowhunter 92086 or Malefic Arrow 707854 (AscensionWitchDoctorAbilities.cpp:87, SPELL_FAILED_CASTER_AURASTATE; the entry learns only the Brewer gate 92085), and the dummy stood 3 yd away, inside the melee range the ranged slot refuses (Spell.cpp:7355-7360). The entry now learns 707854 at the start (the arrow_heal and heal_cut precedent) and stands the dummy 15 yd away (dummy_distance, the one_stack layout, where the Arrow lands inside the 1500 ms read wait).",
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "observe_source": "Bloodthistle potion 802975 (aura 354, BasePoints 4 + 1 = 5, $802975s1, 15000 ms) on the caster: AscensionWitchDoctorEvents.cpp:68-82 (Check: outgoing damage, non-self live target, not Derived, not external triggered non-auto proc unless Eclipse/Puppet/Shadowflare, and non-zero 5% amount) and :214-224 (Proc: Bloodthistle 803287 on the enemy for uint64(damage) x 5 / 100, using the proc's post-resist/absorb damage). 803287 keeps native SPELL_EFFECT_HEALTH_LEECH at the enemy with BonusMultiplier 0, CANT_CRIT, IGNORE_CASTER_MODIFIERS, and IGNORE_DAMAGE_TAKEN_MODIFIERS (Completion.cpp:395, :599-615), so phase_auras adds 823764 (-9999 target resistance) on the caster to remove level-60 Nature partial resists when measuring the 5% leech ratio. The potion is real: Cauldron Brewer 92085 is the gate, learned throughout (setup_only_after); in the treatment phase Ingredient: Bloodthistle 801664, Potion Toss 801661 at the caster (PotionEffects casts 802975, Brewing.cpp:86-107; the 801702 caster aura by required_aura_steps), then Ingredient: Frog Bones 801663, each 2100 ms apart. Frog Bones takes the one Ingredient slot (Brewing.cpp:31-37), so Bloodthistle's +8% healing taken 802771 (2000 ms, refreshed every 1500 ms by the Ingredient) runs out before the Arrow, and the leech heal is not multiplied (Frog Bones' own cauldron aura 803697 is damage taken only). The trigger is one real Malefic Arrow 801674 at the dummy (instant ranged shot, Speed 40, one damage event, a DONE_SPELL_RANGED_DMG_CLASS proc; its 8000 ms cooldown reset), 6300 ms after the Ingredient, inside the 15000 ms potion; the spell power fixture 20000 makes the hit about 5000, so the floor of 5% costs at most 0.0002 of the ratio. The reading is the 803287 heal total over the 801674 damage total on the dummy (ratio_to_metric, increments: the after reading is the phase's increment of each), before_expected 0 (no potion: no leech heal) and expected 0.05 within 0.0005. A 4% or 6% leech reads 0.04 or 0.06, the +8% cauldron left on 0.054. Control: the before phase casts the Arrow with no Ingredient or potion and reads 0. Cast timing checked: Ingredients and Potion Toss instant (GCD 1500), the Arrow lands in about 0.5 s, read 1500 ms after it. Triage repair (cycle 11 sweep 20261121-231523, build 014aabf4, commit 9ebe6527de): (run group B sweep 20261121-235946) the compare found no \"801664 spell_heal_total before\": the read was in the result (0), but both ratio bases read 0, and ratio_to_metric drops a reading whose base is 0 (metric_delta_options/ratio_to_metric.py run_values: \"/ divisor if divisor else None\"), so the label had no value. The Malefic Arrow 801674 never dealt damage: its cast gate refuses an Arrow without Shadowhunter 92086 or Malefic Arrow 707854 (AscensionWitchDoctorAbilities.cpp:87, SPELL_FAILED_CASTER_AURASTATE; the entry learns only the Brewer gate 92085), and the dummy stood 3 yd away, inside the melee range the ranged slot refuses (Spell.cpp:7355-7360). The entry now learns 707854 at the start (the arrow_heal and heal_cut precedent) and stands the dummy 15 yd away (dummy_distance, the one_stack layout, where the Arrow lands inside the 1500 ms read wait).",
       "learn": [
         707854
       ],
@@ -27544,11 +27553,12 @@
     {
       "spell": 560748,
       "kind": "hit_ratio",
-      "name": "Frenzied Spirits (critical damage +5% per Spirit consumed: two Spirits, 1.10)",
+      "name": "Frenzied Spirits (critical damage +5% per Spirit consumed: two Spirits, 1.0333)",
       "variant": "crit_damage_two",
       "label_suffix": "crit_damage_two",
       "quote": "Consumes your Spirits",
-      "expected": 1.1,
+      "expected": 1.033333,
+      "band_points": 1.0,
       "observe_spell": 807037,
       "force_crit": "spell",
       "control": {
@@ -27583,7 +27593,7 @@
       },
       "cast_power": 1000,
       "cast_wait_ms": 2500,
-      "observe_source": "The crit_damage_spirits layout with two Spirits instead of five: AscensionWitchDoctorAuras.cpp:155-162 (Calculate, recalculate false: Effect[1] aura 163 SPELL_AURA_MOD_CRIT_DAMAGE_BONUS misc 127 = 5 x the Spirits counted, $561137s3 = 4 + 1 = 5 per Spirit), Abilities.cpp:154-155 (4000 ms per Spirit, 8000 ms with two) and :337-341 (the Spirit aura is removed after the amounts are counted). Unit::SpellCriticalDamageBonus (Unit.cpp:10624-10663) multiplies the whole spell crit by 1 + crit_mod/100, so two Spirits give every critical Malefic Wrath 1.10 times the control's. The treatment arm casts a real Frenzied Spirits before every trial; its CasterAuraSpell step sets one Spirit (a precondition fixture of the cast, refused without Spirits at Abilities.cpp:76) and auras_after_required set the Spirit aura to two stacks after that step and before the cast (a precondition fixture under guide 3.4, the crit_damage_spirits cost reason). The observed Malefic Wrath 807037 lands about 3700 ms after the Frenzied Spirits cast, inside its 8000 ms. Control: no Frenzied Spirits cast. Forced spell crits and critical hits only in both arms, 20000 spell power, 823764 on the caster in both arms (no partial resists), 20 trials per arm. The mean critical hit ratio must be 1.10 inside the G-19 band (+-2 points); with crit_damage_spirits (five Spirits, 1.25) it shows the 5% per Spirit at two counts: a flat +25% reads 1.25 here, a flat +5% 1.05, no crit damage 1.0, and each alerts. Clause 110 'critical damage by $561137s3%,'. Cast timing checked: as crit_damage_spirits. Player reports: none."
+      "observe_source": "The crit_damage_spirits layout with two Spirits instead of five: AscensionWitchDoctorAuras.cpp:155-162 (Calculate, recalculate false: Effect[1] aura 163 SPELL_AURA_MOD_CRIT_DAMAGE_BONUS misc 127 = 5 x the Spirits counted, $561137s3 = 4 + 1 = 5 per Spirit), Abilities.cpp:154-155 (4000 ms per Spirit, 8000 ms with two) and :337-341 (the Spirit aura is removed after the amounts are counted). Live Ascension CoA combat logs behind ADR 1441 establish bonus-only scaling on the 50% magic critical bonus (500 on 1000 base), so two Spirits (+10%) give every critical Malefic Wrath 1.55x / 1.50x = 1.033333 times the control's. The treatment arm casts a real Frenzied Spirits before every trial; its CasterAuraSpell step sets one Spirit (a precondition fixture of the cast, refused without Spirits at Abilities.cpp:76) and auras_after_required set the Spirit aura to two stacks after that step and before the cast (a precondition fixture under guide 3.4, the crit_damage_spirits cost reason). The observed Malefic Wrath 807037 lands about 3700 ms after the Frenzied Spirits cast, inside its 8000 ms. Control: no Frenzied Spirits cast. Forced spell crits and critical hits only in both arms, 20000 spell power, 823764 on the caster in both arms (no partial resists), 20 trials per arm. The mean critical hit ratio must be 1.033333 inside the narrowed band (+-1 point, rejecting a one-Spirit undercount at 1.0167); with crit_damage_spirits (five Spirits, 1.083333) it shows linear scaling per Spirit. Clause 110 'critical damage by $561137s3%,'. Cast timing checked: as crit_damage_spirits. Player reports: none."
     },
     {
       "spell": 801690,

@@ -34,7 +34,9 @@ FIELDS = frozenset({
     'spell', 'name', 'kind', 'variant', 'label_suffix', 'quote', 'gate_spell', 'expected_pct',
     'shield_item', 'shield_slot', 'striker_entry', 'strikers', 'striker_auras', 'window_ms',
     'control_windows', 'treatment_windows', 'parts', 'residual', 'phase_auras', 'setup_wait_ms',
-    'after_setup_stacks', 'learn', 'observe_source'})
+    'after_setup_stacks', 'learn', 'observe_source', 'setup_casts'})
+SETUP_CAST_FIELDS = frozenset({'spells', 'wait_ms', 'creature', 'gap_ms'})
+OWNED_CREATURE_METRIC = 'owned_creature_count'
 
 
 @dataclass(frozen=True)
@@ -59,6 +61,16 @@ class CriticalBlockSpec:
     setup_wait_ms: int
     after_setup_stacks: tuple[tuple[int, int], ...]
     learn: tuple[int, ...]
+    setup_casts: 'SetupCasts | None' = None
+
+
+@dataclass(frozen=True)
+class SetupCasts:
+    spells: tuple[int, ...]
+    wait_ms: int
+    creature_entry: int
+    creature_count: int
+    gap_ms: int
 
 
 def residual_z(residual: float) -> float:
@@ -158,6 +170,35 @@ def parse_after_setup_stacks(raw, spell: int) -> tuple[tuple[int, int], ...]:
     return tuple(parsed)
 
 
+def positive_id(value) -> bool:
+    return not isinstance(value, bool) and isinstance(value, int) and value > 0
+
+
+def non_negative_int(value) -> bool:
+    return not isinstance(value, bool) and isinstance(value, int) and value >= 0
+
+
+def parse_setup_casts(raw, spell: int, gate_spell: int) -> SetupCasts | None:
+    if raw is None:
+        return None
+    where = f'{spell} {KIND} setup_casts'
+    if not isinstance(raw, dict) or not {'spells', 'wait_ms', 'creature'} <= set(raw) <= SETUP_CAST_FIELDS:
+        raise ValueError(f'{where} is {{"spells", "wait_ms", "creature", "gap_ms"?}}, not {raw!r}')
+    spells = raw['spells']
+    if not isinstance(spells, list) or not spells or not all(positive_id(cast) for cast in spells):
+        raise ValueError(f'{where} spells must be a non-empty list of positive spell ids')
+    if gate_spell in spells:
+        raise ValueError(f'{where} casts gate_spell {gate_spell}; it is learned only between control and treatment')
+    creature = raw['creature']
+    if not isinstance(creature, dict) or set(creature) != {'entry', 'count'} or not positive_id(creature['entry']) \
+            or not non_negative_int(creature['count']):
+        raise ValueError(f'{where} creature is {{"entry": positive id, "count": non-negative int}}')
+    for key in ('wait_ms', 'gap_ms'):
+        if not non_negative_int(raw.get(key, 0)):
+            raise ValueError(f'{where} {key} must be a non-negative int')
+    return SetupCasts(tuple(spells), raw['wait_ms'], creature['entry'], creature['count'], raw.get('gap_ms', 0))
+
+
 def critical_block_spec(entry: dict) -> CriticalBlockSpec:
     unknown = set(entry) - FIELDS
     if unknown:
@@ -200,7 +241,8 @@ def critical_block_spec(entry: dict) -> CriticalBlockSpec:
         int(entry['strikers']), tuple(auras_raw), int(entry['window_ms']), int(entry['control_windows']),
         int(entry['treatment_windows']), int(entry['parts']), residual,
         parse_phase_auras(entry.get('phase_auras'), spell), setup_wait_ms,
-        parse_after_setup_stacks(entry.get('after_setup_stacks'), spell), learn)
+        parse_after_setup_stacks(entry.get('after_setup_stacks'), spell), learn,
+        parse_setup_casts(entry.get('setup_casts'), spell, gate_spell))
 
 
 def check_label(spec: CriticalBlockSpec) -> str:
@@ -253,12 +295,23 @@ def critical_block_scenario(class_file: dict, spec: CriticalBlockSpec) -> tuple[
         start_steps, start_names = block_reads(prefix, arm, 'start')
         steps += start_steps
         window_stacks = []
+        creature_reads = []
         for window in range(1, windows + 1):
+            if spec.setup_casts is not None:
+                casts, reads = setup_cast_steps(spec.setup_casts, prefix, arm, window)
+                steps += casts
+                creature_reads += reads
             steps += [{'action': 'set_health', 'actor': CASTER, 'value': STRIKE_HEALTH, 'maximum': STRIKE_HEALTH},
                       {'action': 'set_combat_avoidance', 'actor': CASTER, 'dodge': 0, 'parry': 0, 'block': 100},
                       *pause_steps(strikers, False),
                       {'action': 'wait', 'label': f'{arm} window {window}', 'ms': spec.window_ms},
                       *pause_steps(strikers, True)]
+            if spec.setup_casts is not None:
+                label_name = f'{prefix} {arm} window {window} creatures end'
+                steps.append(measurement(label_name, CASTER, OWNED_CREATURE_METRIC,
+                                         entry=spec.setup_casts.creature_entry))
+                creature_reads.append({'label': label_name, 'expected': spec.setup_casts.creature_count,
+                                       'moment': f'window {window} end'})
             if window < windows:
                 for aura_id, expected_stacks in spec.after_setup_stacks:
                     label_name = f'{prefix} {arm} window {window} stack {aura_id}'
@@ -272,10 +325,14 @@ def critical_block_scenario(class_file: dict, spec: CriticalBlockSpec) -> tuple[
             label_name = f'{prefix} {arm} end stack {aura_id}'
             steps.append(measurement(label_name, CASTER, 'aura_stacks', spell=aura_id))
             end_stacks.append({'spell': aura_id, 'expected': expected_stacks, 'label': label_name, 'moment': 'end'})
-        return steps, {'shield': shield_label, 'stacks': stack_reads, 'window_stacks': window_stacks,
-                       'end_stacks': end_stacks, 'start': start_names, 'end': end_names}
+        model = {'shield': shield_label, 'stacks': stack_reads, 'window_stacks': window_stacks,
+                 'end_stacks': end_stacks, 'start': start_names, 'end': end_names}
+        if spec.setup_casts is not None:
+            model['creatures'] = creature_reads
+        return steps, model
 
-    learn_spells = tuple(dict.fromkeys((BLOCK_SPELL, *spec.learn)))
+    setup_spells = spec.setup_casts.spells if spec.setup_casts is not None else ()
+    learn_spells = tuple(dict.fromkeys((BLOCK_SPELL, *spec.learn, *setup_spells)))
     engage = [{'action': 'set_aura', 'actor': CASTER, 'target': sid, 'caster': sid, 'spell': aura_id, 'stacks': 1}
               for sid in strikers for aura_id in spec.striker_auras]
     for sid in strikers:
@@ -325,7 +382,7 @@ def critical_block_scenario(class_file: dict, spec: CriticalBlockSpec) -> tuple[
                      f'run as unmeasured and any non-1x/2x block amount alerts. Residual per counted pair of '
                      f'{PAIR_RUNS} runs (exact binomial at minimum sample): conformant false-fail {ff_pair:.1e}, '
                      f'control false-pass {fp_ctrl_pair:.1e}, treatment false-pass at 0% {fp_treat_pair:.1e} '
-                     f'(target <= {spec.residual:.1e}).'),
+                     f'(target <= {spec.residual:.1e}).{setup_cast_sentence(spec.setup_casts)}'),
         'players': [player_fixture(class_file)],
         'creatures': creatures,
         'steps': steps}
@@ -337,6 +394,29 @@ def critical_block_scenario(class_file: dict, spec: CriticalBlockSpec) -> tuple[
     expectation = Expectation(prefix, BEHAVIOUR_METRIC_DELTA, spec.spell, spec.gate_spell, None,
                               f'{rate:.4f}', prose_rule(entry.quote, spec.spell), model)
     return timed(scenario, waited_ms(steps), MAX_ACCELERATED_SCENARIO_MS), [expectation]
+
+
+def setup_cast_steps(setup: SetupCasts, prefix: str, arm: str, window: int) -> tuple[list[dict], list[dict]]:
+    steps = [{'action': 'wait', 'label': f'{arm} window {window} setup gap', 'ms': setup.gap_ms}] \
+        if setup.gap_ms else []
+    for cast in setup.spells:
+        steps += [{'action': 'reset_cooldown', 'actor': CASTER, 'spell': cast},
+                  {'action': 'cast', 'actor': CASTER, 'spell': cast, 'target': CASTER}]
+        if setup.wait_ms:
+            steps.append({'action': 'wait', 'ms': setup.wait_ms})
+    label_name = f'{prefix} {arm} window {window} creatures start'
+    steps.append(measurement(label_name, CASTER, OWNED_CREATURE_METRIC, entry=setup.creature_entry))
+    return steps, [{'label': label_name, 'expected': setup.creature_count, 'moment': f'window {window} start'}]
+
+
+def setup_cast_sentence(setup: SetupCasts | None) -> str:
+    if setup is None:
+        return ''
+    gap = f' (after a {setup.gap_ms} ms wait for the previous creatures to expire)' if setup.gap_ms else ''
+    return (f' Before every combat window of both arms{gap}, the caster casts {list(setup.spells)} at itself, each '
+            f'after a cooldown reset and followed by {setup.wait_ms} ms; the count of owned creatures of entry '
+            f'{setup.creature_entry} is read right before and right after every window and must be '
+            f'{setup.creature_count} (any other count voids the arm as unmeasured).')
 
 
 def extract_arm(run: Run, arm_model: dict, shield_item: int, arm_name: str) -> tuple[dict | None, str | None,
@@ -354,6 +434,13 @@ def extract_arm(run: Run, arm_model: dict, shield_item: int, arm_name: str) -> t
             moment = stack.get('moment', 'start')
             return None, 'unmeasured', (f'{arm_name} {moment} aura {stack["spell"]} stacks read {val:g}, expected '
                                         f'{stack["expected"]}')
+    for read in arm_model.get('creatures', ()):
+        val = run.values.get(read['label'])
+        if val is None:
+            return None, 'unmeasured', missing_measurement(run, read['label'])
+        if int(round(float(val))) != int(read['expected']):
+            return None, 'unmeasured', (f'{arm_name} {read["moment"]} owned creatures read {val:g}, expected '
+                                        f'{read["expected"]}')
     start_vals, end_vals = {}, {}
     for moment, bucket in (('start', start_vals), ('end', end_vals)):
         for key, label_name in arm_model[moment].items():

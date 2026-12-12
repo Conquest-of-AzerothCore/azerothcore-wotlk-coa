@@ -1,0 +1,112 @@
+{
+  "schema": 1,
+  "name": "Worldforged Pilfered Bloodhoof Bow rests on the Bael'dun Digsite ground (#15322)",
+  "contract": "#15322 reported the Pilfered Bloodhoof Bow pickup (entry 1345106, guid 6941669) sunk into the ground at Bael'dun Digsite. 2026_09_23_05 moved it to the realm-map marker (-1897.6, 349.3) and kept the old height 105.507, 0.76 yd under the terrain. rev_20261209_15322 sets the height to the surface at that spot, 106.271. Expected: the pickup rests on the ground under the tent roof and opens with loot.",
+  "timeout_ms": 60000,
+  "location": {
+    "map": 1,
+    "x": -1897.55,
+    "y": 347.2,
+    "z": 106.1,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "SETUP: the pickup is in the area",
+      "metric": "nearby_gameobject_count",
+      "entry": 1345106,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "DISCRIMINATING: the pickup stands at its corrected spot",
+      "metric": "spawn_distance",
+      "x": -1897.6,
+      "y": 349.3,
+      "z": 106.271,
+      "max": 0.3,
+      "guid": 6941669,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "the pickup rests on the ground",
+      "metric": "spawn_ground_gap",
+      "min": -0.1,
+      "max": 0.3,
+      "guid": 6941669,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "it has headroom",
+      "metric": "spawn_headroom",
+      "min": 4,
+      "guid": 6941669,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "it is not submerged",
+      "metric": "spawn_submerged",
+      "equals": 0,
+      "guid": 6941669,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 642,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "p",
+      "spell": 3365,
+      "target_gameobject": 1345106
+    },
+    {
+      "action": "wait",
+      "ms": 5500
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "the pickup is within reach and opens",
+      "metric": "cast_failure",
+      "spell": 3365,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "its loot is shown",
+      "metric": "loot_count",
+      "min": 1,
+      "within_ms": 3000
+    }
+  ]
+}

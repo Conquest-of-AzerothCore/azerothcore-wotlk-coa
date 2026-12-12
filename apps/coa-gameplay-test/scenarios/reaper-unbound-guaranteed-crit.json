@@ -8,7 +8,7 @@
     "Before the fix neither raw selector (20000/20001) is remapped by AscensionConditionalCombatRules, so",
     "Unit::GetAscensionConditionalCombatModifier falls through its default case and both effects are inert.",
     "After the fix, spell_taken_crit_chance for Soul Bolt against a sub-20%-health target reads 100, and",
-    "spell_critical_damage for Soul Bolt against that target is 25 points higher than against a full-health target."
+    "spell_critical_damage for Soul Bolt (DmgClass 1 magic) adds 25% to the 500 critical bonus (1500 -> 1625, ratio 1.0833)."
   ],
   "timeout_ms": 60000,
   "players": [
@@ -100,14 +100,14 @@
     },
     {
       "action": "assert",
-      "label": "Below 20% health, Soul Bolt's critical damage carries Unbound's +25%",
+      "label": "Below 20% health, Soul Bolt's critical bonus carries Unbound's +25% (1500 -> 1625)",
       "actor": "reaper",
       "metric": "spell_critical_damage",
       "spell": 500627,
       "target": "victim",
       "ratio_to": "full_health_crit",
-      "min": 1.24,
-      "max": 1.26
+      "min": 1.075,
+      "max": 1.092
     },
     {
       "action": "unlearn",
