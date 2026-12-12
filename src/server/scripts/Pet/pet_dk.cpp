@@ -280,7 +280,8 @@ struct npc_pet_dk_ghoul : public CombatAI
             return;
 
         // Remember the owner's target so we can attack it after the rising stun expires.
-        if (Unit* victim = summoner->ToPlayer()->GetVictim())
+        Player* player = summoner->ToPlayer();
+        if (Unit* victim = player->GetVictim(); victim && player->IsInCombatWith(victim))
             _summonTargetGUID = victim->GetGUID();
     }
 

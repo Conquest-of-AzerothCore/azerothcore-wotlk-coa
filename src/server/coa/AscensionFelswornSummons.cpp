@@ -81,8 +81,13 @@ struct npc_ascension_felsworn_infernal : public ScriptedAI
         if (!me->GetVictim())
         {
             Unit* target = player->GetVictim();
+            if (!target || !player->IsInCombatWith(target))
+                target = nullptr;
             if (!target)
-                target = player->GetSelectedUnit();
+                if (Unit* selected = player->GetSelectedUnit(); selected && player->IsInCombatWith(selected))
+                    target = selected;
+            if (!target)
+                target = player->getAttackerForHelper();
             if (target && player->IsValidAttackTarget(target))
                 AttackStart(target);
             else if (me->GetMotionMaster()->GetCurrentMovementGeneratorType() != FOLLOW_MOTION_TYPE)

@@ -7,7 +7,7 @@
     { "id": "caster", "race": 1, "class": 20, "level": 80 }
   ],
   "creatures": [
-    { "id": "enemy", "owner": "caster", "entry": 36, "level": 80, "health": 100000, "distance": 10 }
+    { "id": "enemy", "owner": "caster", "entry": 36, "level": 80, "health": 100000, "distance": 3 }
   ],
   "steps": [
     { "action": "wait", "label": "Let level scaling settle", "ms": 5000 },
