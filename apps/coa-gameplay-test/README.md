@@ -591,7 +591,7 @@ assert stable maximums and final levels when testing damage coefficients.
 | `remove_friend` | Player `actor`, player `target`: sends `CMSG_DEL_FRIEND` for the target through the native handler. |
 | `die` | Player `actor`: fixture death through self damage equal to current health; the body stays unreleased. `pet: true` kills the actor's current pet the same way. |
 | `release_spirit` | Player `actor`: native `CMSG_REPOP_REQUEST` for an unreleased body; fails if the player is neither a ghost nor alive afterwards. |
-| `cast_charm` | Same fields: native pet-cast handler, with the charmed unit as the default target. `pet: true` casts from the player's pet instead. |
+| `cast_charm` | Same fields: native pet-cast handler, with the charmed unit as the default target. `pet: true` casts from the player's pet instead. Optional `trajectory` (`elevation`, `speed`) sends the client's projectile data (cast flag 0x02) as a vehicle aims a `TARGET_DEST_TRAJ` shot. |
 | `gossip_hello` | `actor`, optional `target` or `entry`: native gossip handler; defaults to the actor's summoned companion. `entry` picks the nearest living creature of that entry within 40 yards, such as one the server spawned, and walks the actor up to it first. |
 | `banker_activate` | `actor`, optional `target`, or optional `owner` + `entry`: native banker click (`CMSG_BANKER_ACTIVATE`); defaults to the actor's summoned companion, and `owner` aims it at a companion another actor summoned, walking up to it first. |
 | `personal_bank_open` | `actor`, bank object `entry`: native Personal Bank open (`CMSG_GUILD_BANKER_ACTIVATE`) on the nearest vault of that entry within 20 yards. |
@@ -726,7 +726,8 @@ whose sender is not the receiver. `account_other_at_login_flag` takes an `AtLogi
 those characters that carry it in the database. `notifications` counts the
 centre-screen notices a session has been sent and `notification_contains` takes `text` and returns
 whether one carried it, which is how a test proves a player was told something in the middle of the
-screen and not only in chat. The cache metrics are `carried_pool_item_count` (needs `cache`,
+screen and not only in chat. `area_message_contains` takes `text` the same way for the yellow centre-screen
+area messages (`SMSG_AREA_TRIGGER_MESSAGE`) a session has been sent. The cache metrics are `carried_pool_item_count` (needs `cache`,
 optional `table`: `prestigious`, `callboard`, or `loot` for the cache's item loot and its references, and
 optional `min_required_level`/`max_required_level` that keep only carried items in that range; optional
 `dominant_stat` keeps items whose strongest of Agility 3, Strength 4, Intellect 5 and Spirit 6 is that stat,
@@ -1063,6 +1064,7 @@ slots, then submits the native pickup request. Without it, `slot` defaults to ze
 fixture creature's remaining death-time respawn timer in seconds; summoned fixtures still use corpse-based timing.
 `quest_rewarded` requires `quest` and reads the player's native rewarded status.
 `has_achievement` requires `achievement` and reads whether the player has completed it.
+`achievement_criteria_progress` requires `criteria` (an Achievement_Criteria.dbc id) and reads the player's counter for it.
 `has_title` requires `title` (a CharTitles.dbc id) and reads whether the player has earned it.
 `prepare_quest` takes `actor` and `quest`, adds the quest and required delivery items, then completes its objectives (unless `complete` is false, which leaves the quest in progress)
 as fixture setup. `reward_quest` takes the same fields and optional zero-based `choice` (default 0); it checks normal

@@ -1569,6 +1569,7 @@ struct Actor
     std::vector<std::pair<ObjectGuid, std::string>> whispers;
     uint32 notifications = 0;
     std::vector<std::string> notificationTexts;
+    std::vector<std::string> areaMessageTexts;
     uint32 challengeStartResponses = 0;
     uint32 challengeStartLastCode = 0;
     std::map<uint64, std::map<uint16, uint32>> unitValues;
@@ -2209,6 +2210,15 @@ void ObservePacket(Actor& actor, WorldPacket const& packet)
         std::string text;
         notice >> text;
         actor.notificationTexts.push_back(text);
+    }
+    if (packet.GetOpcode() == SMSG_AREA_TRIGGER_MESSAGE)
+    {
+        WorldPacket notice(packet);
+        uint32 length = 0;
+        notice >> length;
+        std::string text;
+        notice >> text;
+        actor.areaMessageTexts.push_back(text);
     }
     if (packet.GetOpcode() == SMSG_COA_CHALLENGE_START_RESPONSE)
     {
@@ -3764,6 +3774,8 @@ private:
     {
         auto itr = _actors.find(id);
         Require(itr != _actors.end(), "Unknown player: " + id);
+        if (itr->second.session && itr->second.stage == ActorStage::Ready)
+            CompleteTransfer(itr->second);
         Player* player = ObjectAccessor::FindPlayer(itr->second.guid);
         Require(player && player->FindMap() && !player->IsBeingTeleported(), "Player unavailable: " + id);
         return player;
@@ -7214,6 +7226,13 @@ private:
         }
         if (metric == "notifications")
             return double(_actors.at(step.get<std::string>("actor")).notifications);
+        if (metric == "area_message_contains")
+        {
+            std::string const needle = step.get<std::string>("text");
+            auto const& lines = _actors.at(step.get<std::string>("actor")).areaMessageTexts;
+            return std::any_of(lines.begin(), lines.end(), [&needle](std::string const& line)
+                { return line.find(needle) != std::string::npos; }) ? 1.0 : 0.0;
+        }
         if (metric == "notification_contains")
         {
             std::string const needle = step.get<std::string>("text");
@@ -7640,6 +7659,13 @@ private:
             return double(player->GetFreeInventorySpace());
         if (metric == "has_achievement")
             return player->HasAchieved(step.get<uint32>("achievement")) ? 1.0 : 0.0;
+        if (metric == "achievement_criteria_progress")
+        {
+            AchievementCriteriaEntry const* criteria = sAchievementCriteriaStore.LookupEntry(step.get<uint32>("criteria"));
+            Require(criteria != nullptr, "achievement_criteria_progress needs a criteria from Achievement_Criteria.dbc");
+            CriteriaProgress const* progress = player->GetAchievementMgr()->GetCriteriaProgress(criteria);
+            return progress ? double(progress->counter) : 0.0;
+        }
         if (metric == "has_title")
         {
             CharTitlesEntry const* title = sCharTitlesStore.LookupEntry(step.get<uint32>("title"));
@@ -10327,6 +10353,7 @@ private:
                 record.put("destination_x", unit->GetPositionX());
                 record.put("destination_y", unit->GetPositionY());
             }
+            auto const trajectory = step.get_child_optional("trajectory");
             record.put("spell_active", caster->IsPlayer() ? caster->ToPlayer()->HasActiveSpell(spell) :
                 caster->HasSpell(spell));
             record.put("line_of_sight", caster->IsWithinLOSInMap(target));
@@ -10342,7 +10369,7 @@ private:
             {
                 if (action == "cast_charm")
                     packet << caster->GetGUID();
-                packet << uint8(++_castCount) << spell << uint8(0);
+                packet << uint8(++_castCount) << spell << uint8(trajectory ? 0x02 : 0);
             }
             else
             {
@@ -10352,6 +10379,8 @@ private:
                 packet << item->GetGUID() << uint32(0) << uint8(0);
             }
             targets.Write(packet);
+            if (trajectory && action != "use_item")
+                packet << trajectory->get<float>("elevation") << trajectory->get<float>("speed") << uint8(0);
             if (action == "cast" || action == "cast_no_target")
             {
                 Actor& actor = _actors.at(step.get<std::string>("actor"));

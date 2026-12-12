@@ -135,7 +135,7 @@ METRICS = TIMELINE_METRICS | EVENT_TIME_METRICS | SPELL_DAMAGE_METRICS | SPELL_H
     'account_character_count', 'account_other_item_count', 'account_other_bank_item_count',
     'personal_bank_money', 'personal_bank_money_row', 'personal_bank_tab_rows',
     'account_other_mail_count', 'account_other_foreign_mail_count', 'account_other_at_login_flag',
-    'mail_pool_item_count', 'notifications', 'notification_contains',
+    'mail_pool_item_count', 'notifications', 'notification_contains', 'area_message_contains',
     'bank_bag_slots', 'bank_shows', 'bank_item_count', 'guild_bank_tabs',
     'system_messages',
     'system_message_contains', 'whispers_received', 'whisper_contains', 'challenge_start_responses',
@@ -196,7 +196,7 @@ METRICS = TIMELINE_METRICS | EVENT_TIME_METRICS | SPELL_DAMAGE_METRICS | SPELL_H
     'voidportal_group',
     'carried_money', 'equipped_durability',
     'channel_object_entry',
-    'quest_rewarded', 'has_achievement', 'has_title', 'spell_damage_taken', 'melee_damage_taken', 'spell_healing_taken',
+    'quest_rewarded', 'has_achievement', 'achievement_criteria_progress', 'has_title', 'spell_damage_taken', 'melee_damage_taken', 'spell_healing_taken',
     'spell_hit_bonus_taken', 'rooted', 'stunned', 'distracted', 'school_prohibited', 'spell_cast_count',
     'spell_go_count',
     'cast_failure', 'guid_counter', 'game_time_ms',
@@ -309,7 +309,7 @@ METRIC_FIELDS = {'actor', 'metric', 'notice', 'spell', 'power', 'field', 'mask',
                  'base', 'key', 'index', 'pet', 'critical', 'target_pet', 'periodic', 'name', 'text',
                  'min_distance', 'owner_display', 'creator_only', 'caster_entry', 'ranged_weapon_subclass',
                  'sheath_state', 'skill', 'amount', 'healing', 'absorb',
-                 'cache', 'table', 'exclude', 'dungeon', 'source', 'opcode', 'from', 'slot', 'achievement', 'title',
+                 'cache', 'table', 'exclude', 'dungeon', 'source', 'opcode', 'from', 'slot', 'achievement', 'criteria', 'title',
                  'type_mask', 'hit_mask', 'spell_type_mask', 'items',
                  'phase_mask', 'trigger_spell', 'trials', 'incoming', 'heal', 'quality', 'heroic',
                  'row', 'offset', 'skip_strings', 'from_end', 'x', 'y', 'min_required_level', 'max_required_level',
@@ -400,7 +400,8 @@ ACTIONS = {
     'remove_friend': ({'actor', 'target'}, {'actor', 'target'}),
     'die': ({'actor'}, {'actor', 'revived', 'pet'}),
     'release_spirit': ({'actor'}, {'actor', 'refused'}),
-    'cast_charm': ({'actor', 'spell'}, {'actor', 'spell', 'target', 'pet', 'destination', 'destination_unit'}),
+    'cast_charm': ({'actor', 'spell'}, {'actor', 'spell', 'target', 'pet', 'destination', 'destination_unit',
+                                        'trajectory'}),
     'gossip_hello': ({'actor'}, {'actor', 'target', 'entry'}),
     'banker_activate': ({'actor'}, {'actor', 'target', 'owner', 'entry'}),
     'personal_bank_open': ({'actor', 'entry'}, {'actor', 'entry'}),
@@ -963,6 +964,10 @@ def validate(scenario, clock=REAL_CLOCK):
         if 'destination_unit' in step:
             require(step['destination_unit'] in actor_ids and 'destination' not in step,
                     f'{where}: destination_unit names a scenario unit, in place of destination')
+        if 'trajectory' in step:
+            keys(step['trajectory'], {'elevation', 'speed'}, {'elevation', 'speed'}, f'{where}.trajectory')
+            number(step['trajectory']['elevation'], f'{where}.trajectory.elevation', -1.6, 1.6)
+            number(step['trajectory']['speed'], f'{where}.trajectory.speed', 0.1, 1000)
         if 'destination' in step:
             destination = step['destination']
             keys(destination, {'x', 'y', 'z'}, {'x', 'y', 'z'}, f'{where}.destination')
@@ -981,7 +986,7 @@ def validate(scenario, clock=REAL_CLOCK):
                     number(step[key], f'{where}.{key}', -17000, 17000)
             require(type(step.get('ignore_access', False)) is bool, f'{where}: ignore_access must be boolean')
         for key in ('spell', 'item', 'talent', 'count', 'entry', 'quest', 'id', 'challenge', 'level',
-                    'target_item', 'target_gameobject', 'achievement', 'title'):
+                    'target_item', 'target_gameobject', 'achievement', 'criteria', 'title'):
             if key in step:
                 number(step[key], f'{where}.{key}', 1, 2**31 - 1, True)
         for key, maximum in (('rank', 4), ('effect', 2), ('slot', 22),('power', 6), ('choice', 5),
@@ -1841,13 +1846,15 @@ def validate(scenario, clock=REAL_CLOCK):
                     number(step['owner_id'], f'{where}.owner_id', 1, 2**63 - 1, True)
             if metric == 'mail_pool_item_count':
                 require('cache' in step, f'{where}: metric needs the cache item it checks against')
-            if metric == 'notification_contains':
+            if metric in ('notification_contains', 'area_message_contains'):
                 require(isinstance(step.get('text'), str) and step['text'].strip(),
                         f'{where}: metric needs the text to look for')
             if metric == 'quest_rewarded':
                 require('quest' in step, f'{where}: metric needs quest')
             if metric == 'has_achievement':
                 require('achievement' in step, f'{where}: metric needs achievement')
+            if metric == 'achievement_criteria_progress':
+                require('criteria' in step, f'{where}: metric needs criteria')
             if metric == 'has_title':
                 require('title' in step, f'{where}: metric needs title')
             if metric == 'who_class':
@@ -2072,7 +2079,7 @@ def validate(scenario, clock=REAL_CLOCK):
                           'spell_damage_done', 'melee_damage_done',
                           'who_count', 'who_class', 'friend_status', 'friend_area', 'friend_notices',
                           'loot_count', 'loot_entry', 'loot_required_level', 'loot_item_level', 'loot_received',
-                          'loot_offered_item_count', 'quest_rewarded', 'has_achievement',
+                          'loot_offered_item_count', 'quest_rewarded', 'has_achievement', 'achievement_criteria_progress',
                           'loot_base_entry', 'loot_item_armor',
                           'carried_item_level', 'carried_item_required_level', 'carried_item_armor',
                           'carried_item_scaling_level', 'carried_item_stat',

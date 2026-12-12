@@ -1,0 +1,149 @@
+{
+  "schema": 1,
+  "name": "Azzar A.B.Y.S.S. pays the 50 out-of-lives tickets at the end to a player who lasted a full serpent cycle",
+  "contract": "The administrator starts A.B.Y.S.S. alone (.azzar abyss session start), skips the lobby wait and waits for the match to start. After a full 150 s serpent cycle (kept alive with .azzar abyss round lives 99), with one life left (.azzar abyss round lives 1) a fall below the tiles (z 60, under the abyss line at z 79) costs the last life: the player is announced as out of the game and put back on the temple. With nobody left in the match it ends at once with 'Nobody survived the A.B.Y.S.S.'; the out player receives the 50 Azzar Faire Tickets 558530 then, not the survivor's 500 and not achievement 90248, and is sent back to the Faire.",
+  "timeout_ms": 400000,
+  "location": {
+    "map": 909,
+    "x": -1718.23,
+    "y": -12136.0,
+    "z": 62.91,
+    "o": 0.0
+  },
+  "players": [
+    {
+      "id": "diver",
+      "race": 1,
+      "class": 1,
+      "level": 80,
+      "security": 3
+    }
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "label": "Start A.B.Y.S.S. alone",
+      "actor": "diver",
+      "command": ".azzar abyss session start"
+    },
+    {
+      "action": "assert",
+      "label": "Arrived on map 968",
+      "actor": "diver",
+      "metric": "map_id",
+      "equals": 968,
+      "within_ms": 15000
+    },
+    {
+      "action": "assert",
+      "label": "The lobby opens",
+      "actor": "diver",
+      "metric": "system_message_contains",
+      "text": "Game will start in 20 seconds with the current players.",
+      "equals": 1,
+      "within_ms": 10000
+    },
+    {
+      "action": "command",
+      "label": "Skip the lobby wait",
+      "actor": "diver",
+      "command": ".azzar abyss round skip"
+    },
+    {
+      "action": "assert",
+      "label": "Silenced during the countdown",
+      "actor": "diver",
+      "metric": "aura",
+      "spell": 255876,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "The match starts",
+      "actor": "diver",
+      "metric": "aura",
+      "spell": 255876,
+      "equals": 0,
+      "within_ms": 15000
+    },
+    {
+      "action": "command",
+      "label": "Enough lives to outlast the first cycle",
+      "actor": "diver",
+      "command": ".azzar abyss round lives 99"
+    },
+    {
+      "action": "wait",
+      "label": "Play one full serpent cycle",
+      "ms": 151000
+    },
+    {
+      "action": "command",
+      "label": "One life left",
+      "actor": "diver",
+      "command": ".azzar abyss round lives 1"
+    },
+    {
+      "action": "teleport",
+      "label": "Fall into the abyss",
+      "actor": "diver",
+      "map": 968,
+      "x": 766.4,
+      "y": 800.0,
+      "z": 60.0,
+      "o": 0.0
+    },
+    {
+      "action": "assert",
+      "label": "Out of the game",
+      "actor": "diver",
+      "metric": "system_message_contains",
+      "text": "is out of the game.",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "Nobody survived",
+      "actor": "diver",
+      "metric": "area_message_contains",
+      "text": "Nobody survived the A.B.Y.S.S.",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "50 out-of-lives tickets at the end",
+      "actor": "diver",
+      "metric": "item_count",
+      "item": 558530,
+      "equals": 50,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "No win achievement",
+      "actor": "diver",
+      "metric": "has_achievement",
+      "achievement": 90248,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Back at the Faire",
+      "actor": "diver",
+      "metric": "map_id",
+      "equals": 909,
+      "within_ms": 20000
+    },
+    {
+      "action": "assert",
+      "label": "Still 50 tickets",
+      "actor": "diver",
+      "metric": "item_count",
+      "item": 558530,
+      "equals": 50
+    }
+  ]
+}

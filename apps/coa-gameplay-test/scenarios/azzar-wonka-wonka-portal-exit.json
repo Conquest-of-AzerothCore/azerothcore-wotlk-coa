@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "name": "Azzar Wonka Wonka! portal offers Exit! and takes the player back to the Faire",
+  "contract": "After .azzar wonkawonka session start (administrator, security 3) the player arrives on the road in the map 960 tent, next to the Azzar Faire Portal 9997810. While a Wonka Wonka! session runs the portal shows 'Exit!'; choosing it removes the player from the game and takes them back to the Faire (map 909).",
+  "timeout_ms": 90000,
+  "location": {
+    "map": 909,
+    "x": -1602.83,
+    "y": -11968.30,
+    "z": 61.6,
+    "o": 0.55
+  },
+  "players": [
+    { "id": "rider", "race": 1, "class": 1, "level": 80, "security": 3 }
+  ],
+  "steps": [
+    { "action": "command", "label": "Start Wonka Wonka!", "actor": "rider", "command": ".azzar wonkawonka session start" },
+    { "action": "assert", "label": "Arrived in the tent", "actor": "rider", "metric": "map_id", "equals": 960, "within_ms": 15000 },
+    { "action": "assert", "label": "The portal stands by the road", "actor": "rider", "metric": "nearby_creature_count", "entry": 9997810, "equals": 1, "within_ms": 10000 },
+    { "action": "gossip_hello", "label": "Talk to the portal", "actor": "rider", "entry": 9997810 },
+    { "action": "assert", "label": "The portal offers Exit!", "actor": "rider", "metric": "gossip_option_text", "index": 0, "text": "Exit!", "equals": 1 },
+    { "action": "gossip_select", "label": "Exit", "actor": "rider", "option": 0 },
+    { "action": "assert", "label": "Back at the Faire", "actor": "rider", "metric": "map_id", "equals": 909, "within_ms": 15000 }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "name": "Azzar Duck Hunt scores a cannon shot when the shell lands, not when it is fired",
+  "contract": "Quacktastic Shot (255638) is a TARGET_DEST_TRAJ missile with speed 90. Fired from the cannon at a frog that has landed on the grass (past its 20 s ground shield), the frog must still be alive right after the cast and die only when the shell arrives, the spell's own delay later. The administrator (security 3) uses .azzar duckhunt to start, skip the countdown and send the frogs.",
+  "timeout_ms": 120000,
+  "location": {
+    "map": 909,
+    "x": -1795.91,
+    "y": -11999.08,
+    "z": 61.68,
+    "o": 2.90
+  },
+  "players": [
+    { "id": "gm", "race": 1, "class": 1, "level": 80, "security": 3 }
+  ],
+  "steps": [
+    { "action": "command", "label": "Start Duck Hunt", "actor": "gm", "command": ".azzar duckhunt session start" },
+    { "action": "assert", "label": "Arrived in the arena", "actor": "gm", "metric": "map_id", "equals": 960, "within_ms": 15000 },
+    { "action": "gossip_hello", "label": "Talk to arena Takk", "actor": "gm", "entry": 99532 },
+    { "action": "gossip_select", "label": "Ready", "actor": "gm", "option": 0 },
+    { "action": "command", "label": "Skip the countdown", "actor": "gm", "command": ".azzar duckhunt round countdown skip" },
+    { "action": "assert", "label": "Seated in the cannon", "actor": "gm", "metric": "vehicle_base_entry", "equals": 99530, "within_ms": 5000 },
+    { "action": "command", "label": "Send frogs", "actor": "gm", "command": ".azzar duckhunt spawn frogs" },
+    { "action": "assert", "label": "A frog is out", "actor": "gm", "metric": "nearby_creature_count", "entry": 99546, "min": 1, "within_ms": 5000 },
+    { "action": "wait", "label": "Let the frog land and its shield run out", "ms": 22000 },
+    { "action": "bind_nearby", "label": "Pick the frog", "actor": "gm", "as": "frog", "entry": 99546, "radius": 80 },
+    { "action": "cast_charm", "label": "Fire the cannon at the frog", "actor": "gm", "spell": 255638, "destination_unit": "frog", "trajectory": { "elevation": 0.1, "speed": 90 } },
+    { "action": "assert", "label": "Not scored while the shell flies", "actor": "frog", "metric": "health", "min": 1 },
+    { "action": "assert", "label": "Scored when the shell lands", "actor": "frog", "metric": "health", "equals": 0, "within_ms": 3000 },
+    { "action": "command", "label": "Stop the session", "actor": "gm", "command": ".azzar duckhunt session stop" }
+  ]
+}

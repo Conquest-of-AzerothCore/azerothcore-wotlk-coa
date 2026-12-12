@@ -1,0 +1,192 @@
+{
+  "schema": 1,
+  "name": "Azzar Rainbow Race pays the win only when another racer is still in the race",
+  "contract": "A two-player group on two addresses (198.51.100.7 and 198.51.100.8) starts the race (.azzar rainbowrace session start by the administrator leader, security 3), is readied and seated in one kart 99550 each, and the countdown is skipped. The leader finishes first while the second racer is still racing: they get the winner's 500 Azzar Faire Tickets 558530, 4000 runes 375250 and Winner 90150. The second racer then finishes and gets 300 tickets and no runes.",
+  "timeout_ms": 120000,
+  "location": {
+    "map": 909,
+    "x": -1783.32,
+    "y": -12080.17,
+    "z": 62.6,
+    "o": 3.61
+  },
+  "players": [
+    {
+      "id": "lead",
+      "race": 1,
+      "class": 1,
+      "level": 80,
+      "security": 3,
+      "address": "198.51.100.7"
+    },
+    {
+      "id": "second",
+      "race": 1,
+      "class": 1,
+      "level": 80,
+      "security": 3,
+      "address": "198.51.100.8"
+    }
+  ],
+  "steps": [
+    {
+      "action": "group",
+      "label": "Second joins the party",
+      "actor": "lead",
+      "target": "second"
+    },
+    {
+      "action": "command",
+      "label": "Start the race for the group",
+      "actor": "lead",
+      "command": ".azzar rainbowrace session start"
+    },
+    {
+      "action": "assert",
+      "label": "Lead arrived",
+      "actor": "lead",
+      "metric": "map_id",
+      "equals": 960,
+      "within_ms": 15000
+    },
+    {
+      "action": "assert",
+      "label": "Second arrived",
+      "actor": "second",
+      "metric": "map_id",
+      "equals": 960,
+      "within_ms": 15000
+    },
+    {
+      "action": "assert",
+      "label": "The lobby opens",
+      "actor": "lead",
+      "metric": "area_message_contains",
+      "text": "Talk to Brumm when you are ready!",
+      "equals": 1,
+      "within_ms": 15000
+    },
+    {
+      "action": "command",
+      "label": "Ready everyone",
+      "actor": "lead",
+      "command": ".azzar rainbowrace round ready"
+    },
+    {
+      "action": "assert",
+      "label": "Lead seated",
+      "actor": "lead",
+      "metric": "vehicle_base_entry",
+      "equals": 99550,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "Second seated",
+      "actor": "second",
+      "metric": "vehicle_base_entry",
+      "equals": 99550,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "One kart per racer",
+      "actor": "lead",
+      "metric": "nearby_creature_count",
+      "entry": 99550,
+      "equals": 2
+    },
+    {
+      "action": "command",
+      "label": "Skip the countdown",
+      "actor": "lead",
+      "command": ".azzar rainbowrace round countdown skip"
+    },
+    {
+      "action": "assert",
+      "label": "The race starts",
+      "actor": "lead",
+      "metric": "area_message_contains",
+      "text": "Countdown finished!",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "command",
+      "label": "Lead crosses the finish line",
+      "actor": "lead",
+      "command": ".azzar rainbowrace racer finish"
+    },
+    {
+      "action": "assert",
+      "label": "Lead wins",
+      "actor": "lead",
+      "metric": "area_message_contains",
+      "text": "Winner: ",
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "500 tickets for the winner",
+      "actor": "lead",
+      "metric": "item_count",
+      "item": 558530,
+      "equals": 500,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "4000 runes for the winner",
+      "actor": "lead",
+      "metric": "item_count",
+      "item": 375250,
+      "equals": 4000
+    },
+    {
+      "action": "assert",
+      "label": "Winner against a present racer",
+      "actor": "lead",
+      "metric": "has_achievement",
+      "achievement": 90150,
+      "equals": 1
+    },
+    {
+      "action": "command",
+      "label": "Second crosses the finish line",
+      "actor": "second",
+      "command": ".azzar rainbowrace racer finish"
+    },
+    {
+      "action": "assert",
+      "label": "300 tickets for second place",
+      "actor": "second",
+      "metric": "item_count",
+      "item": 558530,
+      "equals": 300,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "No runes for second place",
+      "actor": "second",
+      "metric": "item_count",
+      "item": 375250,
+      "equals": 0
+    },
+    {
+      "action": "command",
+      "label": "Close the race",
+      "actor": "lead",
+      "command": ".azzar rainbowrace session stop"
+    },
+    {
+      "action": "assert",
+      "label": "Lead is back at the Faire",
+      "actor": "lead",
+      "metric": "map_id",
+      "equals": 909,
+      "within_ms": 15000
+    }
+  ]
+}

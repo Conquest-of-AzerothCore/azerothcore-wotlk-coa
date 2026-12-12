@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "name": "Azzar A.B.Y.S.S. takes a party into one private copy and gives nothing to a member who leaves through the exit portal",
+  "contract": "A party of two within 40 yards starts A.B.Y.S.S. together (.azzar abyss session start by the administrator leader, security 3) without converting the party to a raid: both reach raid map 968 and the same match, which announces the opponent to both after the lobby wait is skipped. During the match the second player talks to the exit portal 9997810, which offers 'Exit!'; choosing it removes them from the match at once and sends them back to the Faire with 'Back to the Faire you go!'. The match goes on for the leader. When the time runs out the leader alone receives the survivor's 500 Azzar Faire Tickets 558530 and achievement 90248; the leaver receives no tickets and no achievement.",
+  "timeout_ms": 120000,
+  "location": {
+    "map": 909,
+    "x": -1718.23,
+    "y": -12136.0,
+    "z": 62.91,
+    "o": 0.0
+  },
+  "players": [
+    { "id": "lead", "race": 1, "class": 1, "level": 80, "security": 3 },
+    { "id": "second", "race": 1, "class": 1, "level": 80 }
+  ],
+  "steps": [
+    { "action": "group", "label": "Second joins the party", "actor": "lead", "target": "second" },
+    { "action": "command", "label": "Start A.B.Y.S.S. for the party", "actor": "lead", "command": ".azzar abyss session start" },
+    { "action": "assert", "label": "Lead arrived", "actor": "lead", "metric": "map_id", "equals": 968, "within_ms": 15000 },
+    { "action": "assert", "label": "Second arrived", "actor": "second", "metric": "map_id", "equals": 968, "within_ms": 15000 },
+    { "action": "assert", "label": "Both share the lobby", "actor": "second", "metric": "system_message_contains", "text": "Game will start in 20 seconds with the current players.", "equals": 1, "within_ms": 10000 },
+    { "action": "command", "label": "Skip the lobby wait", "actor": "lead", "command": ".azzar abyss round skip" },
+    { "action": "assert", "label": "The lead faces the serpent", "actor": "lead", "metric": "system_message_contains", "text": "Your opponent:", "equals": 1, "within_ms": 3000 },
+    { "action": "assert", "label": "The second faces the same serpent", "actor": "second", "metric": "system_message_contains", "text": "Your opponent:", "equals": 1, "within_ms": 3000 },
+    { "action": "assert", "label": "The match starts", "actor": "second", "metric": "aura", "spell": 255876, "equals": 0, "within_ms": 15000 },
+    { "action": "teleport", "label": "Second walks back onto the temple", "actor": "second", "map": 968, "x": 681.4, "y": 800.0, "z": 111.6, "o": 0.0 },
+    { "action": "gossip_hello", "label": "Talk to the portal", "actor": "second", "entry": 9997810 },
+    { "action": "assert", "label": "The portal offers the exit", "actor": "second", "metric": "gossip_option_text", "index": 0, "text": "Exit!", "equals": 1 },
+    { "action": "gossip_select", "label": "Exit", "actor": "second", "option": 0 },
+    { "action": "assert", "label": "Sent back", "actor": "second", "metric": "system_message_contains", "text": "Back to the Faire you go!", "equals": 1, "within_ms": 3000 },
+    { "action": "assert", "label": "Second is back on the Faire map", "actor": "second", "metric": "map_id", "equals": 909, "within_ms": 15000 },
+    { "action": "command", "label": "Run the clock out", "actor": "lead", "command": ".azzar abyss round time 1" },
+    { "action": "assert", "label": "The lead survives", "actor": "lead", "metric": "area_message_contains", "text": "Survivors win: ", "equals": 1, "within_ms": 5000 },
+    { "action": "assert", "label": "500 tickets for the lead", "actor": "lead", "metric": "item_count", "item": 558530, "equals": 500, "within_ms": 3000 },
+    { "action": "assert", "label": "Into the Abyss for the lead", "actor": "lead", "metric": "has_achievement", "achievement": 90248, "equals": 1, "within_ms": 3000 },
+    { "action": "assert", "label": "No tickets for the leaver", "actor": "second", "metric": "item_count", "item": 558530, "equals": 0 },
+    { "action": "assert", "label": "No achievement for the leaver", "actor": "second", "metric": "has_achievement", "achievement": 90248, "equals": 0 },
+    { "action": "assert", "label": "Lead is back at the Faire", "actor": "lead", "metric": "map_id", "equals": 909, "within_ms": 20000 }
+  ]
+}
