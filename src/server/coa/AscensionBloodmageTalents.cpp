@@ -879,7 +879,7 @@ class aura_ascension_bloodmage_blood_scent : public AuraScript
         PreventDefaultAction();
         if (int32 amount = BloodmageProcShare(effect, event))
             GetTarget()->CastCustomSpell(SPELL_BLOOD_SCENT_LEECH, SPELLVALUE_BASE_POINT0, amount,
-                event.GetActionTarget(), TRIGGERED_FULL_MASK);
+                event.GetActionTarget(), TRIGGERED_FULL_MASK, nullptr, effect);
     }
 
     void Register() override
@@ -2340,7 +2340,8 @@ public:
             info->Effects[EFFECT_0].Effect == SPELL_EFFECT_HEALTH_LEECH)
         {
             info->AscensionInheritsResolvedAmount = true;
-            info->AttributesEx3 |= SPELL_ATTR3_IGNORE_CASTER_MODIFIERS;
+            info->AscensionInheritsPowerScaling = true;
+            info->AttributesEx3 |= SPELL_ATTR3_IGNORE_CASTER_MODIFIERS | SPELL_ATTR3_SUPPRESS_CASTER_PROCS;
         }
 
         if (info->Id == SPELL_ATHERANNS_ANGUISH && info->Effects[EFFECT_1].IsAura(SPELL_AURA_SCHOOL_ABSORB) &&

@@ -210,7 +210,7 @@ class SourceSelectionTests(unittest.TestCase):
     def test_new_or_deleted_module_sources_require_registration_check(self):
         for path in ['src/server/coa/AscensionExample.cpp',
                      'src/server/coa/nested/Example.cpp']:
-            self.assertEqual(check_source.select([path])['checks'], ['registrations', 'class-files'])
+            self.assertEqual(check_source.select([path])['checks'], ['proc-audit', 'registrations', 'class-files'])
 
     def test_native_spell_layout_sources_select_dbc_and_mechanic_checks(self):
         for path in ['src/server/shared/DataStores/DBCStructure.h', 'src/server/shared/DataStores/DBCfmt.h']:
@@ -228,6 +228,21 @@ class SourceSelectionTests(unittest.TestCase):
             with self.subTest(path=path):
                 self.assertIn('class-buffs', check_source.select([path])['checks'])
         self.assertEqual(check_source.SUITES['class-buffs']['commands'], [['tools/test_coa_class_buffs.py']])
+
+    def test_proc_audit_changes_select_proc_audit_suite(self):
+        for path in ['tools/coa_proc_audit.py', 'tools/test_coa_proc_audit.py',
+                     'src/server/coa/AscensionAreaPoolCap.h',
+                     'src/server/coa/AscensionWorldforgedItemProcs.cpp',
+                     'src/server/coa/AscensionStarcallerEvents.cpp',
+                     'src/server/coa/AscensionPvpPower.cpp',
+                     'src/server/coa/AscensionTemplarContracts.cpp',
+                     'data/sql/updates/pending_db_world/rev_20261201_00_later.sql']:
+            with self.subTest(path=path):
+                self.assertIn('proc-audit', check_source.select([path])['checks'])
+        self.assertEqual(
+            check_source.SUITES['proc-audit']['commands'],
+            [['tools/test_coa_proc_audit.py'], ['tools/coa_proc_audit.py', '--no-dbc', '--check']],
+        )
 
     def test_test_selection_changes_run_all_fast_suites(self):
         for path in check_source.CONTROL_FILES:

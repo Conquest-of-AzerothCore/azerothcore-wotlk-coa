@@ -1,4 +1,5 @@
 /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
+#include "AscensionAreaPoolCap.h"
 #include "AscensionBattlegroundCombat.h"
 #include "AscensionCultist.h"
 #include "AscensionCultistData.h"
@@ -267,7 +268,8 @@ class aura_ascension_cultist_event : public AuraScript
             case 800463: Cast(player, player, 502133); break;
             case 802043: Cast(player, player, 572613); break;
             case 803035:
-                if (target && target->IsAlive())
+                if (target && target->IsAlive() &&
+                    AscensionAreaPool::PreparePool(player, target->GetPosition(), DespoiledGround, 8, 2.5f, 1200))
                     player->CastCustomSpell(DespoiledGround, SPELLVALUE_AURA_DURATION,
                         ModifiedDuration(player, YshaarjCurse), target, true);
                 break;

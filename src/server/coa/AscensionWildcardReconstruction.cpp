@@ -1294,6 +1294,14 @@ public:
         {
             info->Effects[EFFECT_0].TargetA = SpellImplicitTargetInfo(TARGET_DEST_TARGET_ENEMY);
             info->Effects[EFFECT_0].TargetB = SpellImplicitTargetInfo(TARGET_UNIT_DEST_AREA_ENEMY);
+            info->AttributesEx3 |= SPELL_ATTR3_SUPPRESS_CASTER_PROCS;
+        }
+        if (info->Id == 276069 || info->Id == 270272)
+            info->AttributesEx3 &= ~SPELL_ATTR3_CAN_PROC_FROM_PROCS;
+        if (info->Id == 277787 || info->Id == 276075 || info->Id == 270279 || info->Id == 270280 || info->Id == 270281)
+        {
+            info->AttributesEx3 &= ~SPELL_ATTR3_CAN_PROC_FROM_PROCS;
+            info->AttributesEx3 |= SPELL_ATTR3_SUPPRESS_CASTER_PROCS;
         }
         if (info->Id == 271315 && info->Effects[EFFECT_1].IsAura(SPELL_AURA_MOD_DAMAGE_FROM_CASTER))
             info->Effects[EFFECT_1].ApplyAuraName = SPELL_AURA_MOD_HEALING_RECEIVED;
