@@ -2490,6 +2490,13 @@ bool Player::CanRequestSpellCast(SpellInfo const* spellInfo)
     if (!sWorld->getBoolConfig(CONFIG_SPELL_QUEUE_ENABLED))
         return false;
 
+    // Category 233 is Warpdagger/Warp's dedicated 500 ms anti-double-tap lockout; queuing during
+    // that GCD defeats the guard and auto-teleports the player on reactivation.
+    constexpr uint32 WARPDAGGER_RECOVERY_CATEGORY = 233;
+    if (spellInfo->StartRecoveryCategory == WARPDAGGER_RECOVERY_CATEGORY &&
+        GetGlobalCooldownMgr().HasGlobalCooldown(spellInfo))
+        return false;
+
     // Check for existing cast request with the same category
     if (GetCastRequest(spellInfo->GetCategory()))
         return false;

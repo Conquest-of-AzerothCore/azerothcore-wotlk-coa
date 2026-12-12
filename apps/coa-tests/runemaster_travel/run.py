@@ -24,6 +24,144 @@ def load(name, path):
     return result
 
 
+def build_harness(enums, replacements, source):
+    code = (HERE / "harness.cpp").read_text()
+    code = code.replace(
+        "using Milliseconds = std::chrono::milliseconds;",
+        "using Milliseconds = std::chrono::milliseconds;\nusing namespace std::chrono_literals;",
+        1,
+    )
+    code = code.replace(
+        "constexpr uint32 REACT_PASSIVE = 0, SMSG_SUPERCEDED_SPELL = 1;",
+        "constexpr uint32 REACT_PASSIVE = 0, SMSG_SUPERCEDED_SPELL = 1;\n"
+        "constexpr uint32 SPELL_COOLDOWN_FLAG_NONE = 0, SPELL_MISS_NONE = 0, AURA_INTERRUPT_FLAG_CAST = 4,\n"
+        "    AURA_INTERRUPT_FLAG_SPELL_ATTACK = 0x2000;",
+        1,
+    )
+    code = code.replace(
+        "constexpr int UNITHOOK_ON_AURA_REMOVE = 1,",
+        "constexpr int ALLSPELLHOOK_ON_HIT_RESULT = 1, UNITHOOK_ON_AURA_REMOVE = 1,",
+        1,
+    )
+    code = code.replace(
+        "struct Spell { bool triggered = false; bool IsTriggered() const { return triggered; } };",
+        "struct Unit;\nstruct Spell\n{\n"
+        "    Unit* caster = nullptr;\n"
+        "    SpellInfo const* info = nullptr;\n"
+        "    bool triggered = false;\n"
+        "    Unit* GetCaster() const { return caster; }\n"
+        "    SpellInfo const* GetSpellInfo() const { return info; }\n"
+        "    bool IsTriggered() const { return triggered; }\n"
+        "};",
+        1,
+    )
+    code = code.replace(
+        "    bool alive = true, inWorld = true, samePhase = true, los = true;",
+        "    bool alive = true, inWorld = true, samePhase = true, los = true, stealth = false, friendly = false;\n"
+        "    std::vector<uint32> interruptedFlags;",
+        1,
+    )
+    code = code.replace(
+        "    bool HasAura(uint32 id, ObjectGuid caster) const",
+        "    bool HasStealthAura() const { return stealth; }\n"
+        "    bool HasAura(uint32 id) const { return auras.contains(id); }\n"
+        "    bool IsFriendlyTo(Unit const* other) const { return other == this || other->friendly; }\n"
+        "    void RemoveAurasWithInterruptFlags(uint32 flag, uint32 = 0, bool = false, SpellInfo const* = nullptr)\n"
+        "    {\n"
+        "        interruptedFlags.push_back(flag);\n"
+        "    }\n"
+        "    bool HasAura(uint32 id, ObjectGuid caster) const",
+        1,
+    )
+    code = code.replace(
+        "    WorldPacket(uint32, uint32) { }",
+        "    uint32 flags = 0, spellId = 0, cooldownMs = 0;\n"
+        "    WorldPacket() = default;\n"
+        "    WorldPacket(uint32, uint32) { }",
+        1,
+    )
+    code = code.replace(
+        "struct Player : Unit",
+        "struct EventProcessor\n{\n"
+        "    std::vector<std::function<void()>> pending;\n"
+        "    void AddEventAtOffset(std::function<void()> fn, Milliseconds) { pending.push_back(std::move(fn)); }\n"
+        "    void RunPending()\n"
+        "    {\n"
+        "        auto copy = std::move(pending);\n"
+        "        pending.clear();\n"
+        "        for (auto& fn : copy)\n"
+        "            fn();\n"
+        "    }\n"
+        "};\n"
+        "struct GlobalCooldownMgr\n{\n"
+        "    std::map<uint32, uint32> gcds;\n"
+        "    uint32 GetGlobalCooldown(SpellInfo const* info) const\n"
+        "    {\n"
+        "        auto it = gcds.find(info->Id);\n"
+        "        return it == gcds.end() ? 0 : it->second;\n"
+        "    }\n"
+        "};\n"
+        "struct Player : Unit",
+        1,
+    )
+    code = code.replace(
+        "    Session session;",
+        "    EventProcessor m_Events;\n"
+        "    GlobalCooldownMgr gcdMgr;\n"
+        "    std::unordered_set<uint32> spellCooldowns;\n"
+        "    std::vector<uint32> clearedCooldowns;\n"
+        "    std::vector<WorldPacket> directPackets;\n"
+        "    Session session;",
+        1,
+    )
+    code = code.replace(
+        "    void CastSpell(float x, float y, float z, uint32 id, bool triggered)",
+        "    void RemoveSpellCooldown(uint32 id, bool) { spellCooldowns.erase(id); clearedCooldowns.push_back(id); }\n"
+        "    bool HasSpellCooldown(uint32 id) const { return spellCooldowns.contains(id); }\n"
+        "    GlobalCooldownMgr& GetGlobalCooldownMgr() { return gcdMgr; }\n"
+        "    void BuildCooldownPacket(WorldPacket& data, uint32 flags, uint32 spellId, uint32 cooldownMs)\n"
+        "    {\n"
+        "        data.flags = flags;\n"
+        "        data.spellId = spellId;\n"
+        "        data.cooldownMs = cooldownMs;\n"
+        "    }\n"
+        "    void SendDirectMessage(WorldPacket const* data) { directPackets.push_back(*data); }\n"
+        "    void CastSpell(float x, float y, float z, uint32 id, bool triggered)",
+        1,
+    )
+    code = code.replace(
+        "struct ScriptMgr",
+        "namespace ObjectAccessor\n{\n"
+        "inline std::map<ObjectGuid, Player*> players;\n"
+        "inline Player* FindPlayer(ObjectGuid guid)\n"
+        "{\n"
+        "    auto it = players.find(guid);\n"
+        "    return it == players.end() ? nullptr : it->second;\n"
+        "}\n"
+        "}\n"
+        "struct ScriptMgr",
+        1,
+    )
+    code = code.replace(
+        "    Hook OnCheckCast, OnEffectHit, OnEffectHitTarget, OnEffectLaunchTarget;",
+        "    Hook OnCheckCast, OnEffectHit, OnEffectHitTarget, OnEffectLaunchTarget, AfterCast;",
+        1,
+    )
+    code = code.replace(
+        "#define SpellCheckCastFn(...) 0",
+        "struct AllSpellScript\n{\n"
+        "    AllSpellScript(char const*, std::initializer_list<int>) { }\n"
+        "    virtual ~AllSpellScript() = default;\n"
+        "    virtual void OnSpellHitResult(Spell*, Unit*, uint8, uint32, uint32, bool) { }\n"
+        "};\n"
+        "#define SpellCastFn(...) 0\n"
+        "#define SpellCheckCastFn(...) 0",
+        1,
+    )
+    return code.replace("// NATIVE_ENUMS", enums).replace("// NATIVE_REPLACEMENTS", replacements).replace(
+        "// ACTUAL_SOURCE", source)
+
+
 def main():
     parser = argparse.ArgumentParser(description=CLI_DESCRIPTION)
     parser.add_argument("--workspace-tools", type=Path, default=ROOT.parent / "tools")
@@ -45,8 +183,7 @@ def main():
     player = (ROOT / "src/server/game/Entities/Player/Player.cpp").read_text()
     replacements = "\n".join(native.extractor.extract(player, pattern) for pattern in [
         r"void Player::SetTemporarySpellReplacement\(", r"uint32 Player::GetTemporarySpellReplacement\("])
-    code = (HERE / "harness.cpp").read_text().replace("// NATIVE_ENUMS", "\n".join(enums))
-    code = code.replace("// NATIVE_REPLACEMENTS", replacements).replace("// ACTUAL_SOURCE", source)
+    code = build_harness("\n".join(enums), replacements, source)
     with tempfile.TemporaryDirectory(prefix="coa-runemaster-travel-") as directory:
         native.OUT = Path(directory)
         result = native.compile_run(code, "runemaster-travel")

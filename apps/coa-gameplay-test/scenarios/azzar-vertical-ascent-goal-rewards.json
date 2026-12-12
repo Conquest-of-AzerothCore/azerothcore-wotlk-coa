@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "name": "Azzar Vertical Ascent runs a round from Belle's gossip and rewards the goal",
+  "contract": "Belle 371937 at the Faire offers 'Let's climb! (start Vertical Ascent with my group)' after her three database options; choosing it sends the player to the map 960 lobby, where lobby Belle 99640 and the nine course portals are summoned. The administrator forces the Mechagnome course (.azzar verticalascent round pick mechagnome) and turns on test mode (.azzar verticalascent test, checkpoints count without the suit). Lobby Belle's 'I'm ready!' starts the roulette, which ends with 'Step into the glowing portal!'. Walking onto the Mechagnome portal (5707.2, -4677.3) moves the player to the course arrival and starts 'Round 1'. Touching checkpoints 1-3 in order and then the goal gives 'First place', 300 Azzar Faire Tickets 558530, the Mechagnome achievement 90166 and Jumps and Friends 90173, the kill credit 379180 for a holder of quest 1650231, no Winner! 90198 for a solo run, and ends the round because every racer finished.",
+  "timeout_ms": 150000,
+  "location": {
+    "map": 909,
+    "x": -1795.91,
+    "y": -11999.08,
+    "z": 61.68,
+    "o": 2.90
+  },
+  "players": [
+    {
+      "id": "climber",
+      "race": 1,
+      "class": 1,
+      "level": 80,
+      "security": 3
+    }
+  ],
+  "steps": [
+    { "action": "summon", "label": "Belle stands at the Faire", "actor": "climber", "as": "belle", "entry": 371937, "distance": 3 },
+    { "action": "prepare_quest", "label": "Hold the Vertical Ascent quest", "actor": "climber", "quest": 1650231, "complete": false },
+    { "action": "gossip_hello", "label": "Talk to Belle", "actor": "climber", "entry": 371937 },
+    { "action": "assert", "label": "Belle offers the game after her own options", "actor": "climber", "metric": "gossip_option_text", "index": 3, "text": "Let's climb! (start Vertical Ascent with my group)", "equals": 1 },
+    { "action": "gossip_select", "label": "Start Vertical Ascent", "actor": "climber", "option": 3 },
+    { "action": "assert", "label": "Arrived in the lobby", "actor": "climber", "metric": "map_id", "equals": 960, "within_ms": 15000 },
+    { "action": "assert", "label": "Lobby Belle is summoned", "actor": "climber", "metric": "nearby_creature_count", "entry": 99640, "equals": 1, "within_ms": 5000 },
+    { "action": "assert", "label": "The Mechagnome portal stands in the lobby", "actor": "climber", "metric": "nearby_creature_count", "entry": 99642, "equals": 1, "within_ms": 5000 },
+    { "action": "command", "label": "Force the Mechagnome course", "actor": "climber", "command": ".azzar verticalascent round pick mechagnome" },
+    { "action": "command", "label": "Count checkpoints without the suit", "actor": "climber", "command": ".azzar verticalascent test" },
+    { "action": "gossip_hello", "label": "Talk to lobby Belle", "actor": "climber", "entry": 99640 },
+    { "action": "assert", "label": "Lobby Belle asks for ready", "actor": "climber", "metric": "gossip_option_text", "index": 0, "text": "I'm ready!", "equals": 1 },
+    { "action": "gossip_select", "label": "Ready", "actor": "climber", "option": 0 },
+    { "action": "assert", "label": "The roulette picks a scenario", "actor": "climber", "metric": "area_message_contains", "text": "A random scenario is being selected...", "equals": 1, "within_ms": 3000 },
+    { "action": "assert", "label": "The Mechagnome portal opens", "actor": "climber", "metric": "area_message_contains", "text": "Step into the glowing portal!", "equals": 1, "within_ms": 20000 },
+    { "action": "command", "label": "Walk onto the Mechagnome portal", "actor": "climber", "command": ".go xyz 5707.2 -4677.3 9.95" },
+    { "action": "assert", "label": "The round starts", "actor": "climber", "metric": "area_message_contains", "text": "Round 1 is starting!", "equals": 1, "within_ms": 5000 },
+    { "action": "assert", "label": "Moved to the course arrival", "actor": "climber", "metric": "position_x", "min": 5277.0, "max": 5284.0, "within_ms": 3000 },
+    { "action": "assert", "label": "No tickets before the goal", "actor": "climber", "metric": "item_count", "item": 558530, "equals": 0 },
+    { "action": "command", "label": "Reach checkpoint 1", "actor": "climber", "command": ".go xyz 5175.96 -4708.35 26.23" },
+    { "action": "assert", "label": "Checkpoint 1 counts", "actor": "climber", "metric": "area_message_contains", "text": "Checkpoint 1/3", "equals": 1, "within_ms": 3000 },
+    { "action": "command", "label": "Reach checkpoint 2", "actor": "climber", "command": ".go xyz 5227.48 -4747.63 34.51" },
+    { "action": "assert", "label": "Checkpoint 2 counts", "actor": "climber", "metric": "area_message_contains", "text": "Checkpoint 2/3", "equals": 1, "within_ms": 3000 },
+    { "action": "command", "label": "Reach checkpoint 3", "actor": "climber", "command": ".go xyz 5256.11 -4717.08 36.00" },
+    { "action": "assert", "label": "Checkpoint 3 counts", "actor": "climber", "metric": "area_message_contains", "text": "Checkpoint 3/3", "equals": 1, "within_ms": 3000 },
+    { "action": "command", "label": "Reach the goal", "actor": "climber", "command": ".go xyz 5250.21 -4685.33 19.02" },
+    { "action": "assert", "label": "First place", "actor": "climber", "metric": "area_message_contains", "text": "First place: ", "equals": 1, "within_ms": 3000 },
+    { "action": "assert", "label": "300 Azzar Faire Tickets", "actor": "climber", "metric": "item_count", "item": 558530, "equals": 300, "within_ms": 2000 },
+    { "action": "assert", "label": "Mechagnome course achievement", "actor": "climber", "metric": "has_achievement", "achievement": 90166, "equals": 1 },
+    { "action": "assert", "label": "Jumps and Friends", "actor": "climber", "metric": "has_achievement", "achievement": 90173, "equals": 1 },
+    { "action": "assert", "label": "No Winner! alone", "actor": "climber", "metric": "has_achievement", "achievement": 90198, "equals": 0 },
+    { "action": "assert", "label": "Quest credit", "actor": "climber", "metric": "quest_objective_count", "quest": 1650231, "index": 0, "equals": 1 },
+    { "action": "assert", "label": "Every racer finished", "actor": "climber", "metric": "area_message_contains", "text": "Everyone reached the goal! End of game.", "equals": 1, "within_ms": 3000 }
+  ]
+}

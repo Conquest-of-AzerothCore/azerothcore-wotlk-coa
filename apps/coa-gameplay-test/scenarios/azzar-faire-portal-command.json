@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "name": "Azzar Faire portal command hides and shows the city portals",
+  "contract": "A game master (security 2) hides the Stormwind tent portal 2300600 with .azzar portal hide and shows it again with .azzar portal show; .azzar portal info answers with a line. The override applies to the loaded portals at once. A console restore shows the portals again if the scenario stops early.",
+  "timeout_ms": 60000,
+  "location": {
+    "map": 0,
+    "x": -8962.0,
+    "y": 407.0,
+    "z": 72.3,
+    "o": 0.0
+  },
+  "players": [
+    {
+      "id": "gm",
+      "race": 1,
+      "class": 1,
+      "level": 80,
+      "security": 2
+    }
+  ],
+  "steps": [
+    { "action": "console", "label": "Show the portals again when the scenario ends", "command": ".azzar portal info", "restore": ".azzar portal show" },
+    { "action": "set_phase", "label": "Join the normal world phase the portals spawn in", "actor": "gm", "value": 1 },
+    { "action": "wait", "label": "Let the grid load", "ms": 2000 },
+    { "action": "assert", "label": "The Stormwind tent portal is there", "actor": "gm", "metric": "nearby_gameobject_count", "entry": 2300600, "equals": 1, "within_ms": 5000 },
+    { "action": "command", "label": "Hide the portals", "actor": "gm", "command": ".azzar portal hide" },
+    { "action": "assert", "label": "The portal is gone", "actor": "gm", "metric": "nearby_gameobject_count", "entry": 2300600, "equals": 0, "within_ms": 3000 },
+    { "action": "snapshot", "label": "Count chat lines before info", "actor": "gm", "metric": "system_messages", "save_as": "before_info" },
+    { "action": "command", "label": "Ask for the portal state", "actor": "gm", "command": ".azzar portal info" },
+    { "action": "assert", "label": "Info answered", "actor": "gm", "metric": "system_messages", "relative_to": "before_info", "min": 1, "within_ms": 3000 },
+    { "action": "command", "label": "Show the portals", "actor": "gm", "command": ".azzar portal show" },
+    { "action": "assert", "label": "The portal is back", "actor": "gm", "metric": "nearby_gameobject_count", "entry": 2300600, "equals": 1, "within_ms": 3000 }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "schema": 1,
+  "name": "Runemaster Warpdagger does not queue auto-reactivation during its 500 ms lockout and resends GCD under Shroudwalker (#15439)",
+  "contract": [
+    "Warpdagger 500287 (StartRecoveryCategory 233, StartRecoveryTime 500 ms) swaps to Warp 500587 (category 233,",
+    "1000 ms). Under SpellQueue.Window 400 ms, a second CMSG_CAST_SPELL arriving 100..499 ms after the throw —",
+    "whether 500587 directly or 500287 redirected via GetCastReplacement — used to queue into SpellQueue and",
+    "auto-teleport the player at 500 ms. In addition, ApplyShroudwalker cleared 500287's cooldown during",
+    "AfterCast (before TriggerGlobalCooldown), emitting SMSG_CLEAR_COOLDOWN and wiping the client's 500 ms",
+    "category-233 GCD sweep while holdToCast repeat ticks fired every 50 ms. Expected: under Runeshroud 500288 +",
+    "Shroudwalker 705563, throwing 500287 clears its 30 s cooldown and resends the remaining 1..500 ms",
+    "category-233 GCD packet for 500587; a reactivation cast (either 500587 directly or 500287 redirected) inside",
+    "that 500 ms lockout fails immediately with SPELL_FAILED_NOT_READY (67) without queuing or auto-teleporting",
+    "once the 500 ms expires, while an intentional 500587 cast after 500 ms warps cleanly and keeps Runeshroud."
+  ],
+  "timeout_ms": 90000,
+  "location": {
+    "map": 0,
+    "x": -8949.95,
+    "y": -132.493,
+    "z": 83.5312,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "rm",
+      "race": 1,
+      "class": 32,
+      "level": 80,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000,
+      "spell_hit_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "enemy",
+      "owner": "rm",
+      "entry": 36,
+      "level": 80,
+      "health": 2000000,
+      "distance": 3
+    }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let spawn AI settle", "ms": 3000 },
+    { "action": "learn", "actor": "rm", "spell": 197 },
+    { "action": "add_item", "actor": "rm", "item": 12784 },
+    { "action": "equip", "actor": "rm", "item": 12784, "slot": 15 },
+    { "action": "learn", "actor": "rm", "spell": 500288 },
+    { "action": "learn", "actor": "rm", "spell": 500287 },
+    { "action": "learn", "actor": "rm", "spell": 705563 },
+    { "action": "assert", "label": "SETUP: Shroudwalker is active", "actor": "rm", "metric": "aura", "spell": 705563, "equals": 1, "within_ms": 1000 },
+    { "action": "set_aura", "actor": "rm", "spell": 500288, "stacks": 1 },
+    { "action": "assert", "label": "SETUP: Runeshroud is active", "actor": "rm", "metric": "aura", "spell": 500288, "equals": 1, "within_ms": 1000 },
+    { "action": "assert", "label": "SETUP: no prior SMSG_SPELL_COOLDOWN for Warp 500587", "actor": "rm", "metric": "spell_cooldown_packet_ms", "spell": 500587, "equals": -1 },
+
+    { "action": "cast", "label": "Throw Warpdagger 1 from stealth", "actor": "rm", "spell": 500287 },
+    { "action": "wait", "label": "Advance inside the 500 ms lockout (and let 0 ms GCD resend run)", "ms": 150 },
+    { "action": "assert", "label": "SETUP: category-233 lockout is still running inside SpellQueue.Window", "actor": "rm", "metric": "global_cooldown_ms", "spell": 500587, "min": 1 },
+    { "action": "cast", "label": "Submit premature Warp 500587 during lockout", "actor": "rm", "spell": 500587 },
+
+    { "action": "assert", "label": "DISCRIMINATING: premature Warp 500587 failed immediately with SPELL_FAILED_NOT_READY (not queued)", "actor": "rm", "metric": "cast_failure", "spell": 500587, "equals": 67 },
+    { "action": "assert", "label": "Shroudwalker cleared Warpdagger 30 s cooldown", "actor": "rm", "metric": "cooldown_ms", "spell": 500287, "equals": 0 },
+    { "action": "assert", "label": "ApplyShroudwalker resent remaining category-233 GCD for Warp 500587 to client", "actor": "rm", "metric": "spell_cooldown_packet_ms", "spell": 500587, "min": 1, "max": 500 },
+    { "action": "wait", "label": "Wait past the 500 ms lockout so any queued Warp would execute", "ms": 500 },
+    { "action": "assert", "label": "Warp Ready stays active (no auto-teleport occurred after lockout)", "actor": "rm", "metric": "aura", "spell": 500289, "equals": 1 },
+    { "action": "assert", "label": "Runeshroud stealth remains intact", "actor": "rm", "metric": "aura", "spell": 500288, "equals": 1 },
+
+    { "action": "cast", "label": "Intentionally reactivate Warp after lockout expires", "actor": "rm", "spell": 500587 },
+    { "action": "assert", "label": "Intentional Warp succeeded", "actor": "rm", "metric": "cast_failure", "spell": 500587, "equals": 0 },
+    { "action": "assert", "label": "Warp Ready consumed by intentional Warp", "actor": "rm", "metric": "aura", "spell": 500289, "equals": 0, "within_ms": 2000 },
+    { "action": "assert", "label": "Runeshroud stealth remains intact after Warp", "actor": "rm", "metric": "aura", "spell": 500288, "equals": 1 },
+
+    { "action": "assert", "label": "Wait for Warp's 1000 ms category-233 GCD to expire", "actor": "rm", "metric": "global_cooldown_ms", "spell": 500287, "equals": 0, "within_ms": 2000 },
+    { "action": "cast", "label": "Throw Warpdagger 2 from stealth", "actor": "rm", "spell": 500287 },
+    { "action": "wait", "label": "Advance inside the 500 ms lockout", "ms": 150 },
+    { "action": "assert", "label": "SETUP: category-233 lockout is active before redirected throw cast", "actor": "rm", "metric": "global_cooldown_ms", "spell": 500587, "min": 1 },
+    { "action": "cast", "label": "Submit premature Warpdagger 500287 (redirected to 500587 via GetCastReplacement)", "actor": "rm", "spell": 500287 },
+
+    { "action": "assert", "label": "DISCRIMINATING: redirected cast failed immediately with SPELL_FAILED_NOT_READY", "actor": "rm", "metric": "cast_failure", "spell": 500587, "equals": 67 },
+    { "action": "wait", "label": "Wait past the 500 ms lockout so any queued redirected Warp would execute", "ms": 500 },
+    { "action": "assert", "label": "Warp Ready stays active after redirected premature cast (no auto-teleport)", "actor": "rm", "metric": "aura", "spell": 500289, "equals": 1 },
+
+    { "action": "cast", "label": "Finish Throw 2 with intentional Warp after lockout", "actor": "rm", "spell": 500587 },
+    { "action": "assert", "label": "Second intentional Warp succeeded", "actor": "rm", "metric": "cast_failure", "spell": 500587, "equals": 0 },
+    { "action": "assert", "label": "Second Warp Ready consumed", "actor": "rm", "metric": "aura", "spell": 500289, "equals": 0, "within_ms": 2000 },
+    { "action": "assert", "label": "Runeshroud stealth still intact", "actor": "rm", "metric": "aura", "spell": 500288, "equals": 1 }
+  ]
+}

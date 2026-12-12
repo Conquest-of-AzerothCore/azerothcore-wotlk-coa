@@ -2398,13 +2398,13 @@
       {
         "claim": "Activate a Fetid Ward on yourself",
         "labels": [
-          "680388 trigger_count 25307"
+          "680388 trigger_count"
         ]
       },
       {
         "claim": "and your Undead minions",
         "labels": [
-          "680388 trigger_count 500971"
+          "680388 behaviour_metric_delta minion_aura"
         ]
       },
       {
@@ -2425,14 +2425,14 @@
       {
         "claim": "While active, $s1% of your damage dealt heals you",
         "labels": [
-          "680388 trigger_count 25307",
+          "680388 trigger_count",
           "680388 trigger_magnitude_ratio"
         ]
       },
       {
         "claim": "and your minions,",
         "labels": [
-          "680388 trigger_count 500971"
+          "680388 behaviour_metric_delta minion_heals"
         ]
       }
     ],
@@ -2446,7 +2446,8 @@
       {
         "claim": "split evenly amongst them,",
         "labels": [
-          "680388 trigger_magnitude_ratio split"
+          "680388 behaviour_metric_delta split",
+          "680388 behaviour_metric_delta split_minion"
         ]
       },
       {
@@ -4532,7 +4533,7 @@
     "clause": "causing you to replicate 20% of your periodic damage dealt as direct damage.",
     "labels": [
       "805675 behaviour_metric_delta copy",
-      "805675 behaviour_metric_delta blight",
+      "805675 behaviour_metric_delta crypt_plague",
       "805675 behaviour_metric_delta ftw",
       "805675 behaviour_metric_delta copies"
     ],

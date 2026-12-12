@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "name": "Azzar Shadow Eye removes a player who leaves the arena at once, despawns his dwarf and pays him nothing",
+  "contract": "A group of two within 40 yards starts Shadow Eye (.azzar shadoweye session start by the administrator leader, security 3); both enter the same map 960 instance. The leader starts the countdown from the lobby (.azzar shadoweye round countdown skip); both are put on an archaeologist dwarf 99735 and the HUD timer world state 3564 is shown. When the second player leaves the map, the session drops him at once: session info reports one member and one dwarf left. The round then starts with 'RUN!' and is ended as survived: the leader gets the 500 tickets 558530, the leaver gets none.",
+  "timeout_ms": 90000,
+  "location": {
+    "map": 909,
+    "x": -1795.91,
+    "y": -11999.08,
+    "z": 61.68,
+    "o": 2.90
+  },
+  "players": [
+    { "id": "lead", "race": 1, "class": 1, "level": 80, "security": 3 },
+    { "id": "leaver", "race": 1, "class": 1, "level": 80 }
+  ],
+  "steps": [
+    { "action": "group", "label": "The leaver joins the party", "actor": "lead", "target": "leaver" },
+    { "action": "command", "label": "Start Shadow Eye for the group", "actor": "lead", "command": ".azzar shadoweye session start" },
+    { "action": "assert", "label": "Lead arrived", "actor": "lead", "metric": "map_id", "equals": 960, "within_ms": 15000 },
+    { "action": "assert", "label": "Leaver arrived", "actor": "leaver", "metric": "map_id", "equals": 960, "within_ms": 15000 },
+    { "action": "assert", "label": "The lobby is open", "actor": "lead", "metric": "nearby_creature_count", "entry": 371922, "equals": 1, "within_ms": 10000 },
+    { "action": "command", "label": "Start the countdown", "actor": "lead", "command": ".azzar shadoweye round countdown skip" },
+    { "action": "assert", "label": "Round 1 starts its countdown", "actor": "lead", "metric": "system_message_contains", "text": "Round 1 is starting!", "equals": 1, "within_ms": 3000 },
+    { "action": "assert", "label": "Lead rides a dwarf", "actor": "lead", "metric": "vehicle_base_entry", "equals": 99735, "within_ms": 5000 },
+    { "action": "assert", "label": "Leaver rides a dwarf", "actor": "leaver", "metric": "vehicle_base_entry", "equals": 99735, "within_ms": 5000 },
+    { "action": "assert", "label": "The HUD timer is shown", "actor": "lead", "metric": "world_state", "variable": 3564, "equals": 1 },
+    { "action": "teleport", "label": "The leaver walks out to the Faire", "actor": "leaver", "map": 909, "x": -1795.91, "y": -11999.08, "z": 61.68, "o": 2.90 },
+    { "action": "assert", "label": "The leaver is gone", "actor": "leaver", "metric": "map_id", "equals": 909, "within_ms": 15000 },
+    { "action": "wait", "label": "Let the leaver's dwarf despawn", "ms": 1000 },
+    { "action": "command", "label": "Inspect the session", "actor": "lead", "command": ".azzar shadoweye session info" },
+    { "action": "assert", "label": "One dwarf and one member left", "actor": "lead", "metric": "system_message_contains", "text": "dwarfs 1, members 1:", "equals": 1, "within_ms": 3000 },
+    { "action": "assert", "label": "The round starts", "actor": "lead", "metric": "area_message_contains", "text": "RUN!", "equals": 1, "within_ms": 8000 },
+    { "action": "command", "label": "End the round as survived", "actor": "lead", "command": ".azzar shadoweye round end win" },
+    { "action": "assert", "label": "The lead is paid", "actor": "lead", "metric": "item_count", "item": 558530, "equals": 500, "within_ms": 3000 },
+    { "action": "assert", "label": "The leaver is not paid", "actor": "leaver", "metric": "item_count", "item": 558530, "equals": 0 }
+  ]
+}
