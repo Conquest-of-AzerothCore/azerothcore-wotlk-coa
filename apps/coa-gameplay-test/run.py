@@ -248,7 +248,8 @@ METRICS = TIMELINE_METRICS | EVENT_TIME_METRICS | SPELL_DAMAGE_METRICS | SPELL_H
     'temporary_spell_replacement',
     'aura_apply_count',
     'spell_family_flags',
-    'creature_loot_quality_rate', 'creature_loot_item_rate', 'fishing_loot_item_rate', 'item_loot_item_rate', 'gameobject_loot_item_rate', 'equipped_gear_loot_rate', 'forced_loot_count',
+    'creature_loot_quality_rate', 'creature_loot_item_rate', 'fishing_loot_item_rate', 'item_loot_item_rate', 'gameobject_loot_item_rate',
+    'gameobject_loot_visible_item_rate', 'equipped_gear_loot_rate', 'forced_loot_count',
     'quest_menu_items', 'quest_menu_has', 'player_setting', 'world_state', 'server_packets', 'server_packet_u8', 'server_packet_u32',
     'server_packet_float', 'server_packet_contains', 'server_packet_u16', 'server_packet_guid_of',
     'server_packet_position_of',
@@ -463,6 +464,7 @@ ACTIONS = {
     'talent': ({'actor', 'talent', 'rank'}, {'actor', 'talent', 'rank', 'command'}),
     'reset_talents': ({'actor'}, {'actor'}),
     'add_item': ({'actor', 'item'}, {'actor', 'item', 'count'}),
+    'add_bank_item': ({'actor', 'item'}, {'actor', 'item', 'count'}),
     'set_item_random_property': ({'actor', 'item', 'property'}, {'actor', 'item', 'property'}),
     'fill_bags': ({'actor'}, {'actor', 'slots'}),
     'equip': ({'actor', 'item', 'slot'}, {'actor', 'item', 'slot', 'rejected'}),
@@ -1963,7 +1965,7 @@ def validate(scenario, clock=REAL_CLOCK):
                 require('entry' in step and 'item' in step, f'{where}: metric needs a creature loot entry and an item')
             if metric == 'fishing_loot_item_rate':
                 require('entry' in step and 'item' in step, f'{where}: metric needs a fishing loot area or zone and an item')
-            if metric == 'gameobject_loot_item_rate':
+            if metric in ('gameobject_loot_item_rate', 'gameobject_loot_visible_item_rate'):
                 require('entry' in step and 'item' in step,
                         f'{where}: metric needs a gameobject loot entry and an item')
             if metric == 'taxi_node':
