@@ -135,7 +135,7 @@
     },
     {
       "action": "assert",
-      "label": "DISCRIMINATING: arriving flagged in Stormwind restarts the five seconds instead of keeping Goldshire's last second",
+      "label": "DISCRIMINATING: arriving flagged in Stormwind restarts the five seconds, not Goldshire's last one",
       "actor": "human",
       "metric": "aura_duration_ms",
       "spell": 999119,
