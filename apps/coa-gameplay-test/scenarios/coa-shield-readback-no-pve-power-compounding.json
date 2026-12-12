@@ -1,0 +1,400 @@
+{
+  "schema": 1,
+  "name": "Crystal Water and Blood Shield readbacks do not compound PvE Power",
+  "contract": [
+    "In an instance (Deadmines, map 36) with Starfire +234 PvE Power pieces equipped (+4.68% on Power Word: Shield 25218 as positive control, ratio in [1.044, 1.050]), derived absorb readbacks that accumulate prior aura amounts must not reapply PvE Power to the read-back remainder.",
+    "Witch Doctor Base: Crystal Water 500962 -> Crystal Water 547574 accumulates 20% of effective Flash Heal 2061 on the damaged caster across 4 casts; ratio of aura_amount(547574) to cumulative Flash Heal stays in [0.190, 0.205] without geometric (1+PvE)^4 compounding, and reducing caster MaxHP to 100 clamps accumulated 547574 to 100.",
+    "Reaper Blood Shield 288804 + Frost Presence 48263 -> Blood Shield 288805 accumulates 100% of Death Strike 45470 heal across 4 casts; ratio of aura_amount(288805) to cumulative 45470 heal stays in [0.98, 1.02] without geometric compounding, and a 1000 maxHP fixture clamps 288805 to 20% MaxHP in [198, 202]."
+  ],
+  "timeout_ms": 120000,
+  "location": {
+    "map": 0,
+    "x": -8914,
+    "y": -133,
+    "z": 80.6,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "wd",
+      "race": 1,
+      "class": 13,
+      "level": 60,
+      "allow_regeneration": false,
+      "spell_hit_rating": 10000
+    },
+    {
+      "id": "reaper",
+      "race": 1,
+      "class": 30,
+      "level": 60,
+      "allow_regeneration": false,
+      "spell_hit_rating": 10000
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let initial fixtures settle",
+      "ms": 3000
+    },
+    { "action": "learn", "actor": "wd", "spell": 9078 },
+    { "action": "learn", "actor": "reaper", "spell": 9078 },
+    { "action": "add_item", "actor": "wd", "item": 24601 },
+    { "action": "add_item", "actor": "wd", "item": 24603 },
+    { "action": "add_item", "actor": "wd", "item": 24599 },
+    { "action": "add_item", "actor": "wd", "item": 24597 },
+    { "action": "add_item", "actor": "wd", "item": 24602 },
+    { "action": "add_item", "actor": "wd", "item": 24598 },
+    { "action": "add_item", "actor": "wd", "item": 24604 },
+    { "action": "add_item", "actor": "wd", "item": 24600 },
+    { "action": "equip", "actor": "wd", "item": 24601, "slot": 0 },
+    { "action": "equip", "actor": "wd", "item": 24603, "slot": 2 },
+    { "action": "equip", "actor": "wd", "item": 24599, "slot": 4 },
+    { "action": "equip", "actor": "wd", "item": 24597, "slot": 5 },
+    { "action": "equip", "actor": "wd", "item": 24602, "slot": 6 },
+    { "action": "equip", "actor": "wd", "item": 24598, "slot": 7 },
+    { "action": "equip", "actor": "wd", "item": 24604, "slot": 8 },
+    { "action": "equip", "actor": "wd", "item": 24600, "slot": 9 },
+    { "action": "add_item", "actor": "reaper", "item": 24601 },
+    { "action": "add_item", "actor": "reaper", "item": 24603 },
+    { "action": "add_item", "actor": "reaper", "item": 24599 },
+    { "action": "add_item", "actor": "reaper", "item": 24597 },
+    { "action": "add_item", "actor": "reaper", "item": 24602 },
+    { "action": "add_item", "actor": "reaper", "item": 24598 },
+    { "action": "add_item", "actor": "reaper", "item": 24604 },
+    { "action": "add_item", "actor": "reaper", "item": 24600 },
+    { "action": "equip", "actor": "reaper", "item": 24601, "slot": 0 },
+    { "action": "equip", "actor": "reaper", "item": 24603, "slot": 2 },
+    { "action": "equip", "actor": "reaper", "item": 24599, "slot": 4 },
+    { "action": "equip", "actor": "reaper", "item": 24597, "slot": 5 },
+    { "action": "equip", "actor": "reaper", "item": 24602, "slot": 6 },
+    { "action": "equip", "actor": "reaper", "item": 24598, "slot": 7 },
+    { "action": "equip", "actor": "reaper", "item": 24604, "slot": 8 },
+    { "action": "equip", "actor": "reaper", "item": 24600, "slot": 9 },
+    { "action": "wait", "ms": 1000 },
+    { "action": "learn", "actor": "wd", "spell": 25218 },
+    { "action": "set_power", "actor": "wd", "power": 0, "value": 500 },
+    { "action": "cast", "actor": "wd", "spell": 25218, "target": "wd" },
+    {
+      "action": "assert",
+      "label": "SETUP: Open-world Power Word: Shield baseline applies",
+      "actor": "wd",
+      "metric": "aura",
+      "spell": 25218,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "snapshot",
+      "actor": "wd",
+      "metric": "aura_amount",
+      "spell": 25218,
+      "save_as": "pws_open"
+    },
+    { "action": "set_aura", "actor": "wd", "spell": 25218, "stacks": 0 },
+    { "action": "set_aura", "actor": "wd", "spell": 6788, "stacks": 0 },
+    { "action": "reset_cooldown", "actor": "wd", "spell": 25218 },
+    {
+      "action": "teleport",
+      "actor": "wd",
+      "map": 36,
+      "x": -16.4,
+      "y": -383.07,
+      "z": 61.78,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "actor": "reaper",
+      "map": 36,
+      "x": -14.4,
+      "y": -383.07,
+      "z": 61.78,
+      "o": 0
+    },
+    {
+      "action": "assert",
+      "actor": "wd",
+      "metric": "map_id",
+      "equals": 36,
+      "within_ms": 15000
+    },
+    {
+      "action": "assert",
+      "actor": "reaper",
+      "metric": "map_id",
+      "equals": 36,
+      "within_ms": 15000
+    },
+    { "action": "wait", "ms": 1500 },
+    { "action": "set_power", "actor": "wd", "power": 0, "value": 500 },
+    { "action": "cast", "actor": "wd", "spell": 25218, "target": "wd", "ignore_gcd": true },
+    {
+      "action": "assert",
+      "label": "CONTROL: Power Word: Shield inside Deadmines receives +4.68% PvE Power",
+      "actor": "wd",
+      "metric": "aura",
+      "spell": 25218,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: PvE Power is active inside Deadmines ([1.044, 1.050])",
+      "actor": "wd",
+      "metric": "aura_amount",
+      "spell": 25218,
+      "ratio_to": "pws_open",
+      "min": 1.044,
+      "max": 1.050
+    },
+    { "action": "set_aura", "actor": "wd", "spell": 25218, "stacks": 0 },
+    { "action": "set_aura", "actor": "wd", "spell": 6788, "stacks": 0 },
+    { "action": "set_health", "actor": "wd", "value": 10000, "maximum": 500000 },
+    { "action": "learn", "actor": "wd", "spell": 500962 },
+    { "action": "set_power", "actor": "wd", "power": 0, "value": 1000 },
+    { "action": "cast", "actor": "wd", "spell": 500962, "target": "wd", "ignore_gcd": true },
+    {
+      "action": "assert",
+      "actor": "wd",
+      "metric": "aura",
+      "spell": 500962,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    { "action": "learn", "actor": "wd", "spell": 2061 },
+    {
+      "action": "snapshot",
+      "actor": "wd",
+      "metric": "spell_heal_total",
+      "spell": 2061,
+      "target": "wd",
+      "save_as": "fh_base"
+    },
+    { "action": "set_power", "actor": "wd", "power": 0, "value": 500 },
+    { "action": "cast", "actor": "wd", "spell": 2061, "target": "wd", "ignore_gcd": true },
+    {
+      "action": "assert",
+      "actor": "wd",
+      "metric": "spell_heal_count",
+      "spell": 2061,
+      "target": "wd",
+      "equals": 1,
+      "within_ms": 4000
+    },
+    { "action": "set_health", "actor": "wd", "value": 10000 },
+    { "action": "set_power", "actor": "wd", "power": 0, "value": 500 },
+    { "action": "cast", "actor": "wd", "spell": 2061, "target": "wd", "ignore_gcd": true },
+    {
+      "action": "assert",
+      "actor": "wd",
+      "metric": "spell_heal_count",
+      "spell": 2061,
+      "target": "wd",
+      "equals": 2,
+      "within_ms": 4000
+    },
+    { "action": "set_health", "actor": "wd", "value": 10000 },
+    { "action": "set_power", "actor": "wd", "power": 0, "value": 500 },
+    { "action": "cast", "actor": "wd", "spell": 2061, "target": "wd", "ignore_gcd": true },
+    {
+      "action": "assert",
+      "actor": "wd",
+      "metric": "spell_heal_count",
+      "spell": 2061,
+      "target": "wd",
+      "equals": 3,
+      "within_ms": 4000
+    },
+    { "action": "set_health", "actor": "wd", "value": 10000 },
+    { "action": "set_power", "actor": "wd", "power": 0, "value": 500 },
+    { "action": "cast", "actor": "wd", "spell": 2061, "target": "wd", "ignore_gcd": true },
+    {
+      "action": "assert",
+      "actor": "wd",
+      "metric": "spell_heal_count",
+      "spell": 2061,
+      "target": "wd",
+      "equals": 4,
+      "within_ms": 4000
+    },
+    {
+      "action": "assert",
+      "actor": "wd",
+      "metric": "aura",
+      "spell": 547574,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "snapshot",
+      "actor": "wd",
+      "metric": "spell_heal_total",
+      "spell": 2061,
+      "target": "wd",
+      "relative_to": "fh_base",
+      "save_as": "fh_total"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Crystal Water 547574 remains 20% of cumulative Flash Heal without PvE Power compounding",
+      "actor": "wd",
+      "metric": "aura_amount",
+      "spell": 547574,
+      "ratio_to": "fh_total",
+      "min": 0.190,
+      "max": 0.205
+    },
+    { "action": "set_health", "actor": "wd", "value": 1, "maximum": 100 },
+    { "action": "set_power", "actor": "wd", "power": 0, "value": 1000 },
+    { "action": "cast", "actor": "wd", "spell": 2061, "target": "wd", "ignore_gcd": true },
+    {
+      "action": "assert",
+      "actor": "wd",
+      "metric": "spell_heal_count",
+      "spell": 2061,
+      "target": "wd",
+      "equals": 5,
+      "within_ms": 4000
+    },
+    {
+      "action": "assert",
+      "label": "Crystal Water 547574 is clamped at caster MaxHP (100)",
+      "actor": "wd",
+      "metric": "aura_amount",
+      "spell": 547574,
+      "equals": 100,
+      "within_ms": 2000
+    },
+    { "action": "set_aura", "actor": "reaper", "spell": 288804, "stacks": 1 },
+    { "action": "set_aura", "actor": "reaper", "spell": 48263, "stacks": 1 },
+    {
+      "action": "assert",
+      "actor": "reaper",
+      "metric": "aura",
+      "spell": 288804,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "actor": "reaper",
+      "metric": "aura",
+      "spell": 48263,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    { "action": "learn", "actor": "reaper", "spell": 45470 },
+    { "action": "set_health", "actor": "reaper", "value": 10000, "maximum": 500000 },
+    {
+      "action": "snapshot",
+      "actor": "reaper",
+      "metric": "spell_heal_total",
+      "spell": 45470,
+      "target": "reaper",
+      "save_as": "ds_base"
+    },
+    { "action": "cast", "actor": "reaper", "spell": 45470, "target": "reaper", "ignore_gcd": true },
+    {
+      "action": "assert",
+      "actor": "reaper",
+      "metric": "spell_heal_count",
+      "spell": 45470,
+      "target": "reaper",
+      "equals": 1,
+      "within_ms": 2000
+    },
+    { "action": "set_health", "actor": "reaper", "value": 10000 },
+    { "action": "cast", "actor": "reaper", "spell": 45470, "target": "reaper", "ignore_gcd": true },
+    {
+      "action": "assert",
+      "actor": "reaper",
+      "metric": "spell_heal_count",
+      "spell": 45470,
+      "target": "reaper",
+      "equals": 2,
+      "within_ms": 2000
+    },
+    { "action": "set_health", "actor": "reaper", "value": 10000 },
+    { "action": "cast", "actor": "reaper", "spell": 45470, "target": "reaper", "ignore_gcd": true },
+    {
+      "action": "assert",
+      "actor": "reaper",
+      "metric": "spell_heal_count",
+      "spell": 45470,
+      "target": "reaper",
+      "equals": 3,
+      "within_ms": 2000
+    },
+    { "action": "set_health", "actor": "reaper", "value": 10000 },
+    { "action": "cast", "actor": "reaper", "spell": 45470, "target": "reaper", "ignore_gcd": true },
+    {
+      "action": "assert",
+      "actor": "reaper",
+      "metric": "spell_heal_count",
+      "spell": 45470,
+      "target": "reaper",
+      "equals": 4,
+      "within_ms": 2000
+    },
+    { "action": "wait", "ms": 300 },
+    {
+      "action": "assert",
+      "label": "Blood Shield 288805 does not apply Weakened Soul 6788",
+      "actor": "reaper",
+      "metric": "aura",
+      "spell": 6788,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "actor": "reaper",
+      "metric": "aura",
+      "spell": 288805,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "snapshot",
+      "actor": "reaper",
+      "metric": "spell_heal_total",
+      "spell": 45470,
+      "target": "reaper",
+      "relative_to": "ds_base",
+      "save_as": "ds_total"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Blood Shield 288805 remains 100% of cumulative Death Strike heal without PvE Power compounding",
+      "actor": "reaper",
+      "metric": "aura_amount",
+      "spell": 288805,
+      "ratio_to": "ds_total",
+      "min": 0.98,
+      "max": 1.02
+    },
+    { "action": "set_aura", "actor": "reaper", "spell": 288805, "stacks": 0 },
+    { "action": "set_health", "actor": "reaper", "value": 100, "maximum": 1000 },
+    { "action": "cast", "actor": "reaper", "spell": 45470, "target": "reaper", "ignore_gcd": true },
+    {
+      "action": "assert",
+      "actor": "reaper",
+      "metric": "spell_heal_count",
+      "spell": 45470,
+      "target": "reaper",
+      "equals": 5,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "Blood Shield 288805 is clamped to 20% MaxHP ([198, 202])",
+      "actor": "reaper",
+      "metric": "aura_amount",
+      "spell": 288805,
+      "min": 198,
+      "max": 202,
+      "within_ms": 2000
+    }
+  ]
+}
