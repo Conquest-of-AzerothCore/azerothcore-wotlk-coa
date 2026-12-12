@@ -35,6 +35,7 @@
     { "action": "learn", "actor": "bm", "spell": 801960 },
     { "action": "learn", "actor": "bm", "spell": 705732 },
     { "action": "learn", "actor": "bm", "spell": 704625 },
+    { "action": "learn", "actor": "bm", "spell": 801955 },
     {
       "action": "set_aura",
       "label": "Fixture the Cursed Form marker Night Hunter's Howl requires",
@@ -61,13 +62,14 @@
     { "action": "cast", "label": "Cast Bloodfang Bite", "actor": "bm", "spell": 572551, "target": "dummy" },
     { "action": "assert", "label": "The Bite was accepted", "actor": "bm", "metric": "cast_failure", "spell": 572551, "equals": 0 },
     {
-      "action": "snapshot",
-      "label": "Shadow Bats gained (crit and Darkwing proof)",
+      "action": "assert",
+      "label": "Darkwing summoned Shadow Bats (crit and proc proof)",
       "actor": "bm",
       "metric": "owned_creature_count",
       "entry": 50069,
       "relative_to": "bats_before",
-      "save_as": "bats_delta"
+      "min": 1,
+      "within_ms": 2000
     },
     {
       "action": "assert",
