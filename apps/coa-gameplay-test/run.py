@@ -185,6 +185,7 @@ METRICS = TIMELINE_METRICS | EVENT_TIME_METRICS | SPELL_DAMAGE_METRICS | SPELL_H
     'who_count', 'who_class', 'friend_status', 'friend_area', 'friend_notices',
     'player_name', 'name_lookup', 'loot_count', 'loot_entry', 'loot_received',
     'loot_offered_item_count', 'loot_unlooted_count', 'loot_source_entry', 'fishing_event_armed',
+    'fishing_event_misses',
     'loot_gold', 'loot_bloodforged', 'loot_required_level', 'loot_item_level', 'loot_base_entry', 'loot_item_armor',
     'carried_item_level', 'carried_item_required_level', 'carried_item_armor', 'carried_item_scaling_level',
     'carried_item_stat',
@@ -692,7 +693,7 @@ def validate(scenario, clock=REAL_CLOCK):
           'chat_log', 'chat_log_max_pending',
           'battleground_kill_xp', 'battleground_rank_catch_up', 'battleground_class_tuning_follow_lift',
           'battleground_stat_term_parity', 'economy_log', 'dungeon_difficulty', 'ping_enabled',
-          'toggle_xp_disabled', 'high_risk_materials_guaranteed'},
+          'toggle_xp_disabled', 'high_risk_materials_guaranteed', 'fishing_events'},
          'scenario')
     schema = scenario['schema']
     require(type(schema) is int and schema in MAX_PLAYERS, 'Unsupported scenario schema')
@@ -710,6 +711,15 @@ def validate(scenario, clock=REAL_CLOCK):
     require(type(scenario.get('high_risk_materials_guaranteed', False)) is bool,
             'high_risk_materials_guaranteed must be boolean')
     require(type(scenario.get('toggle_xp_disabled', False)) is bool, 'toggle_xp_disabled must be boolean')
+    if 'fishing_events' in scenario:
+        fishing = scenario['fishing_events']
+        keys(fishing, set(), {'enable', 'chance', 'contest_chance', 'cooldown_seconds', 'pity_catches'},
+             'fishing_events')
+        require(type(fishing.get('enable', False)) is bool, 'fishing_events.enable must be boolean')
+        for name in ('chance', 'contest_chance'):
+            number(fishing.get(name, 0), f'fishing_events.{name}', 0, 100)
+        for name in ('cooldown_seconds', 'pity_catches'):
+            number(fishing.get(name, 0), f'fishing_events.{name}', 0, 2**32 - 1, True)
     if 'battleground_rank_catch_up' in scenario:
         rank_catch_up = scenario['battleground_rank_catch_up']
         keys(rank_catch_up, set(), {'raise_below_top', 'lower_above_top'}, 'battleground_rank_catch_up')
@@ -2090,7 +2100,8 @@ def validate(scenario, clock=REAL_CLOCK):
                           'who_count', 'who_class', 'friend_status', 'friend_area', 'friend_notices',
                           'loot_count', 'loot_entry', 'loot_required_level', 'loot_item_level', 'loot_received',
                           'loot_offered_item_count', 'loot_unlooted_count', 'loot_source_entry',
-                          'fishing_event_armed', 'quest_rewarded', 'has_achievement', 'achievement_criteria_progress',
+                          'fishing_event_armed', 'fishing_event_misses',
+                          'quest_rewarded', 'has_achievement', 'achievement_criteria_progress',
                           'loot_base_entry', 'loot_item_armor',
                           'carried_item_level', 'carried_item_required_level', 'carried_item_armor',
                           'carried_item_scaling_level', 'carried_item_stat',

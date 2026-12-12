@@ -13,6 +13,7 @@
 #include "DBCStores.h"
 #include "DatabaseEnv.h"
 #include "Field.h"
+#include "GameEventMgr.h"
 #include "GameObject.h"
 #include "GameTime.h"
 #include "Item.h"
@@ -110,28 +111,53 @@ namespace
             ChatHandler(fisher->GetSession()).PSendSysMessage("You earned {} {}.", paid, item->Name1);
     }
 
-    uint32 CooldownSeconds()
+    std::mutex SettingsOverrideLock;
+    std::optional<CoAFishingEvents::Settings> SettingsOverride;
+
+    CoAFishingEvents::Settings CurrentSettings()
     {
-        return sConfigMgr->GetOption<uint32>("CoA.FishingEvents.CooldownSeconds", 0);
+        {
+            std::lock_guard lock(SettingsOverrideLock);
+            if (SettingsOverride)
+                return *SettingsOverride;
+        }
+        return CoAFishingEvents::Settings{
+            sConfigMgr->GetOption<bool>("CoA.FishingEvents.Enable", false),
+            sConfigMgr->GetOption<float>("CoA.FishingEvents.Chance", 0.0f),
+            sConfigMgr->GetOption<float>("CoA.FishingEvents.ContestChance", 0.0f),
+            sConfigMgr->GetOption<uint32>("CoA.FishingEvents.CooldownSeconds", 0),
+            sConfigMgr->GetOption<uint32>("CoA.FishingEvents.PityCatches", 0) };
     }
 
-    std::optional<EventRow> RollEvent(Player* player, uint32 areaId, uint32 zoneId, int32 zoneSkill, uint64 now)
+    bool IsGameEventActive(uint16 eventId)
     {
-        if (!sConfigMgr->GetOption<bool>("CoA.FishingEvents.Enable", false)
-            || !PlayerState.IsReady(player->GetGUID().GetRawValue(), now, CooldownSeconds()))
-            return std::nullopt;
-        if (!CoAFishingEventsPolicy::RollHits(sConfigMgr->GetOption<float>("CoA.FishingEvents.Chance", 0.0f),
-            frand(0.0f, 100.0f)))
+        return sGameEventMgr->IsActiveEvent(eventId);
+    }
+
+    std::optional<EventRow> RollEvent(Player* player, uint32 areaId, uint32 zoneId, int32 zoneSkill, uint64 now,
+        CoAFishingEvents::Settings const& settings)
+    {
+        uint64 const guid = player->GetGUID().GetRawValue();
+        if (!settings.enable || !PlayerState.IsReady(guid, now, settings.cooldownSeconds))
             return std::nullopt;
 
         std::vector<EventRow> candidates;
+        bool contest = false;
         {
             std::shared_lock lock(EventsLock);
             std::vector<EventRow> const* rows = CoAFishingEventsPolicy::SelectRows(Events, areaId, zoneId);
             if (!rows)
                 return std::nullopt;
-            candidates = CoAFishingEventsPolicy::FilterBySkill(*rows, player->GetSkillValue(SKILL_FISHING), zoneSkill);
+            contest = CoAFishingEventsPolicy::HasActiveContest(*rows, IsGameEventActive);
+            candidates = CoAFishingEventsPolicy::FilterByContest(*rows, IsGameEventActive);
         }
+
+        float const chance = CoAFishingEventsPolicy::EffectiveChance(settings.chance, settings.contestChance, contest);
+        if (!CoAFishingEventsPolicy::PityDue(PlayerState.CatchesWithoutEvent(guid), settings.pityCatches)
+            && !CoAFishingEventsPolicy::RollHits(chance, frand(0.0f, 100.0f)))
+            return std::nullopt;
+
+        candidates = CoAFishingEventsPolicy::FilterBySkill(candidates, player->GetSkillValue(SKILL_FISHING), zoneSkill);
         candidates = CoAFishingEventsPolicy::FilterGiantFish(candidates, [areaId, zoneId](uint32 itemId)
             {
                 return CoAFishingEvents::IsGiantFishAllowed(areaId, zoneId, itemId);
@@ -260,12 +286,21 @@ namespace
         return "unknown event_type";
     }
 
-    char const* InvalidReason(uint32 zoneOrArea, uint32 typeValue, uint32 entry, uint32 weight, uint32 durationSeconds)
+    bool GameEventExists(uint32 eventId)
+    {
+        GameEventMgr::GameEventDataMap const& events = sGameEventMgr->GetEventMap();
+        return eventId < events.size() && events[eventId].isValid();
+    }
+
+    char const* InvalidReason(uint32 zoneOrArea, uint32 typeValue, uint32 entry, uint32 weight, uint32 durationSeconds,
+        uint32 gameEvent)
     {
         if (!CoAFishingEventsPolicy::IsValidEventType(typeValue))
             return "unknown event_type";
         if (!weight)
             return "weight 0";
+        if (gameEvent && !GameEventExists(gameEvent))
+            return "game_event does not exist";
 
         EventType const type = static_cast<EventType>(typeValue);
         if (char const* problem = TemplateProblem(type, entry))
@@ -301,7 +336,7 @@ namespace
             }
 
             _untilPrune = MINUTE * IN_MILLISECONDS;
-            PlayerState.PruneLoggedOut(GameTime::GetGameTime().count(), CooldownSeconds());
+            PlayerState.PruneLoggedOut(GameTime::GetGameTime().count(), CurrentSettings().cooldownSeconds);
         }
 
     private:
@@ -321,7 +356,8 @@ namespace
 
         void OnPlayerLogout(Player* player) override
         {
-            PlayerState.Logout(player->GetGUID().GetRawValue(), GameTime::GetGameTime().count(), CooldownSeconds());
+            PlayerState.Logout(player->GetGUID().GetRawValue(), GameTime::GetGameTime().count(),
+                CurrentSettings().cooldownSeconds);
         }
     };
 
@@ -415,8 +451,8 @@ void CoAFishingEvents::Load()
     std::size_t count = 0;
 
     if (QueryResult result = WorldDatabase.Query(
-        "SELECT `zone_or_area`, `event_type`, `entry`, `weight`, `duration_s`, `reward_tokens`, `reward_runes` "
-        "FROM `coa_fishing_event`"))
+        "SELECT `zone_or_area`, `event_type`, `entry`, `weight`, `duration_s`, `reward_tokens`, `reward_runes`, "
+        "`game_event` FROM `coa_fishing_event`"))
     {
         do
         {
@@ -426,16 +462,18 @@ void CoAFishingEvents::Load()
             uint32 const entry = fields[2].Get<uint32>();
             uint32 const weight = fields[3].Get<uint32>();
             uint32 const durationSeconds = fields[4].Get<uint32>();
+            uint16 const gameEvent = fields[7].Get<uint16>();
 
-            if (char const* reason = InvalidReason(zoneOrArea, type, entry, weight, durationSeconds))
+            if (char const* reason = InvalidReason(zoneOrArea, type, entry, weight, durationSeconds, gameEvent))
             {
-                LOG_ERROR("sql.sql", "Table `coa_fishing_event`: zone_or_area {} event_type {} entry {} skipped: {}",
-                    zoneOrArea, type, entry, reason);
+                LOG_ERROR("sql.sql",
+                    "Table `coa_fishing_event`: zone_or_area {} event_type {} entry {} game_event {} skipped: {}",
+                    zoneOrArea, type, entry, gameEvent, reason);
                 continue;
             }
 
             events[zoneOrArea].push_back({ static_cast<EventType>(type), entry, weight, durationSeconds,
-                fields[5].Get<uint32>(), fields[6].Get<uint32>() });
+                fields[5].Get<uint32>(), fields[6].Get<uint32>(), gameEvent });
             ++count;
         } while (result->NextRow());
     }
@@ -468,13 +506,30 @@ void CoAFishingEvents::OnOpenWaterCatch(Player* player, GameObject* bobber, int3
     uint32 areaId = 0;
     bobber->GetZoneAndAreaId(zoneId, areaId);
     uint64 const now = GameTime::GetGameTime().count();
+    uint64 const guid = player->GetGUID().GetRawValue();
+    Settings const settings = CurrentSettings();
 
-    std::optional<EventRow> event = PlayerState.TakeArmed(player->GetGUID().GetRawValue());
+    std::optional<EventRow> event = PlayerState.TakeArmed(guid);
     if (!event)
-        event = RollEvent(player, areaId, zoneId, zoneSkill, now);
+        event = RollEvent(player, areaId, zoneId, zoneSkill, now, settings);
 
     if (event && RunEvent(player, bobber, *event, areaId, zoneId))
-        PlayerState.Record(player->GetGUID().GetRawValue(), now);
+        PlayerState.Record(guid, now);
+    else if (settings.enable)
+        PlayerState.CountMiss(guid);
+}
+
+std::optional<CoAFishingEvents::Settings> CoAFishingEvents::SetSettingsOverride(std::optional<Settings> settings)
+{
+    std::lock_guard lock(SettingsOverrideLock);
+    std::optional<Settings> previous = SettingsOverride;
+    SettingsOverride = settings;
+    return previous;
+}
+
+uint32 CoAFishingEvents::CatchesWithoutEvent(ObjectGuid player)
+{
+    return PlayerState.CatchesWithoutEvent(player.GetRawValue());
 }
 
 void CoAFishingEvents::Arm(ObjectGuid player, EventRow row)

@@ -30,6 +30,7 @@ struct EventRow
     std::uint32_t durationSeconds;
     std::uint32_t rewardTokens = 0;
     std::uint32_t rewardRunes = 0;
+    std::uint16_t gameEvent = 0;
 };
 
 enum class Currency : std::uint8_t
@@ -97,6 +98,41 @@ std::vector<EventRow> FilterGiantFish(std::vector<EventRow> const& rows, LivesHe
         if (row.type != EventType::GiantFish || livesHere(row.entry))
             allowed.push_back(row);
     return allowed;
+}
+
+template <typename IsActive>
+bool HasActiveContest(std::vector<EventRow> const& rows, IsActive isActive)
+{
+    for (EventRow const& row : rows)
+        if (row.gameEvent && isActive(row.gameEvent))
+            return true;
+    return false;
+}
+
+template <typename IsActive>
+std::vector<EventRow> FilterByContest(std::vector<EventRow> const& rows, IsActive isActive)
+{
+    bool const contest = HasActiveContest(rows, isActive);
+    std::vector<EventRow> allowed;
+    for (EventRow const& row : rows)
+        if (contest ? row.gameEvent && isActive(row.gameEvent) : !row.gameEvent)
+            allowed.push_back(row);
+    return allowed;
+}
+
+inline float EffectiveChance(float chance, float contestChance, bool contestActive)
+{
+    return contestActive && contestChance > 0.0f ? contestChance : chance;
+}
+
+inline bool PityDue(std::uint32_t catchesWithoutEvent, std::uint32_t pityCatches)
+{
+    return pityCatches && std::uint64_t(catchesWithoutEvent) + 1 >= pityCatches;
+}
+
+inline std::uint32_t NextMissCount(std::uint32_t misses)
+{
+    return misses == std::numeric_limits<std::uint32_t>::max() ? misses : misses + 1;
 }
 
 inline std::optional<EventRow> PickEvent(std::vector<EventRow> const& rows, std::uint64_t roll)
@@ -174,12 +210,28 @@ public:
     {
         std::lock_guard lock(_lock);
         _lastEventTimes[player] = { now, false };
+        _misses.erase(player);
+    }
+
+    void CountMiss(std::uint64_t player)
+    {
+        std::lock_guard lock(_lock);
+        std::uint32_t& misses = _misses[player];
+        misses = NextMissCount(misses);
+    }
+
+    std::uint32_t CatchesWithoutEvent(std::uint64_t player) const
+    {
+        std::lock_guard lock(_lock);
+        auto const found = _misses.find(player);
+        return found == _misses.end() ? 0 : found->second;
     }
 
     void Logout(std::uint64_t player, std::uint64_t now, std::uint32_t cooldownSeconds)
     {
         std::lock_guard lock(_lock);
         _armed.erase(player);
+        _misses.erase(player);
         auto const found = _lastEventTimes.find(player);
         if (found == _lastEventTimes.end())
             return;
@@ -206,6 +258,9 @@ public:
         for (auto const& [player, row] : _armed)
             if (!_lastEventTimes.contains(player))
                 ++count;
+        for (auto const& [player, misses] : _misses)
+            if (!_lastEventTimes.contains(player) && !_armed.contains(player))
+                ++count;
         return count;
     }
 
@@ -219,6 +274,7 @@ private:
     mutable std::mutex _lock;
     std::unordered_map<std::uint64_t, LastEvent> _lastEventTimes;
     std::unordered_map<std::uint64_t, EventRow> _armed;
+    std::unordered_map<std::uint64_t, std::uint32_t> _misses;
 };
 
 class PendingKills

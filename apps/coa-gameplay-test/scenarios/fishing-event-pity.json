@@ -1,0 +1,144 @@
+{
+  "schema": 1,
+  "name": "Fishing events: bad-luck protection starts an event on the third catch without one",
+  "contract": [
+    "With Chance 0 no catch starts an event by chance, so each open-water catch in Elwynn Forest raises the bad-luck count: 1, then 2.",
+    "PityCatches 3 makes the third catch in a row skip the chance roll and start one of Elwynn's events, which resets the count to 0.",
+    "The angler fishes at Eastvale Logging Camp (Elwynn Forest), away from the Goldshire spot of the other fishing-event scenarios, because the event it starts (a hostile pull or a pool) can outlast the case.",
+    "hook_fish summons an owned, ready Fishing Bobber (35591) in front of the angler and use_gameobject runs the native catch in GameObject::Use, so the Fishing cast and the water check are not tested."
+  ],
+  "timeout_ms": 90000,
+  "fishing_events": {
+    "enable": true,
+    "chance": 0,
+    "pity_catches": 3
+  },
+  "location": {
+    "map": 0,
+    "x": -9466.5,
+    "y": -1286.0,
+    "z": 41.19,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "angler",
+      "race": 1,
+      "class": 22,
+      "level": 10,
+      "security": 2
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let login scripts settle",
+      "ms": 3000
+    },
+    {
+      "action": "set_skill",
+      "label": "SETUP: Fishing 75/75 makes every Elwynn catch succeed",
+      "actor": "angler",
+      "skill": 356,
+      "value": 75,
+      "maximum": 75
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: a fresh angler has no misses",
+      "actor": "angler",
+      "metric": "fishing_event_misses",
+      "equals": 0
+    },
+    {
+      "action": "hook_fish",
+      "actor": "angler"
+    },
+    {
+      "action": "use_gameobject",
+      "actor": "angler",
+      "entry": 35591
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the catch succeeded and opened stock fishing loot",
+      "actor": "angler",
+      "metric": "loot_count",
+      "min": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the first catch without an event counts 1",
+      "actor": "angler",
+      "metric": "fishing_event_misses",
+      "equals": 1
+    },
+    {
+      "action": "close_loot",
+      "actor": "angler"
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "hook_fish",
+      "actor": "angler"
+    },
+    {
+      "action": "use_gameobject",
+      "actor": "angler",
+      "entry": 35591
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the catch succeeded and opened stock fishing loot",
+      "actor": "angler",
+      "metric": "loot_count",
+      "min": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the second catch without an event counts 2",
+      "actor": "angler",
+      "metric": "fishing_event_misses",
+      "equals": 2
+    },
+    {
+      "action": "close_loot",
+      "actor": "angler"
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "hook_fish",
+      "actor": "angler"
+    },
+    {
+      "action": "use_gameobject",
+      "actor": "angler",
+      "entry": 35591
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the third catch starts an event despite Chance 0 and resets the count",
+      "actor": "angler",
+      "metric": "fishing_event_misses",
+      "equals": 0
+    }
+  ]
+}
