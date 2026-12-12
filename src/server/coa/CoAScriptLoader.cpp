@@ -190,6 +190,7 @@ void AddAscensionWarcraftRebornWarlockScripts();
 void AddAscensionWarcraftRebornDruidScripts();
 void AddAscensionTamingScripts();
 void AddAscensionBarnabusWhistleScripts();
+void AddCoANatsFishingChairScripts();
 void AddAscensionThunderkegScripts();
 void AddAscensionPepeVanityScripts();
 void AddAscensionRaidMarkerScripts();
@@ -898,6 +899,7 @@ void AddCoAScripts()
     AddAscensionWarcraftRebornDruidScripts();
     AddAscensionTamingScripts();
     AddAscensionBarnabusWhistleScripts();
+    AddCoANatsFishingChairScripts();
     AddAscensionThunderkegScripts();
     AddAscensionPepeVanityScripts();
     AddAscensionRaidMarkerScripts();
