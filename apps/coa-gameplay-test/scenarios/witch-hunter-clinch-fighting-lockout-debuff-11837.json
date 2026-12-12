@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "name": "Clinch Fighting applies its 2 min lockout debuff when it saves the Witch Hunter (#11837)",
+  "contract": [
+    "Clinch Fighting 680492: 'Attacks which would otherwise kill you now heal you for $680493s1% maximum health ...",
+    "Can only occur once every 2 min.' The server Spell.dbc holds the lockout debuff 572182 'Clinch Fighting'",
+    "(ToolTip 'Cannot benefit from Clinch Fighting.', SPELL_ATTR0_AURA_IS_DEBUFF, DurationIndex 4 = 120000 ms,",
+    "TARGET_UNIT_CASTER), and an archived live combat log (2026-08-02) shows 572182 as a DEBUFF on a Witch Hunter.",
+    "Expected: before any lethal hit the caster has no 572182; a strike of a flat 1000 Physical (32247, always hits)",
+    "on the caster at 100 of 10000 health is survived and leaves 572182 on the caster with about 120 s left."
+  ],
+  "timeout_ms": 90000,
+  "players": [
+    {"id": "hunter", "race": 1, "class": 15, "level": 60}
+  ],
+  "creatures": [
+    {"id": "striker", "owner": "hunter", "entry": 36, "level": 60, "health": 1000000, "distance": 5, "reaction": 1, "spell_hit_bonus": 100, "stationary": true}
+  ],
+  "steps": [
+    {"action": "wait", "label": "Let spawn AI and level scaling settle", "ms": 5000},
+    {"action": "learn", "label": "Clinch Fighting", "actor": "hunter", "spell": 680492},
+    {"action": "assert", "label": "SETUP: the Clinch Fighting passive is up", "actor": "hunter", "metric": "aura", "spell": 680492, "equals": 1},
+    {"action": "assert", "label": "Control: no lockout debuff before a lethal hit", "actor": "hunter", "metric": "aura", "spell": 572182, "equals": 0},
+    {"action": "set_health", "label": "SETUP: the caster is at 100 of 10000 health", "actor": "hunter", "value": 100, "maximum": 10000},
+    {"action": "cast", "label": "A lethal 1000 Physical strike", "actor": "striker", "spell": 32247, "target": "hunter"},
+    {"action": "wait", "ms": 500},
+    {"action": "assert", "label": "SETUP: Clinch Fighting saves the caster", "actor": "hunter", "metric": "alive", "equals": 1},
+    {"action": "assert", "label": "DISCRIMINATING: the lockout debuff is on the caster", "actor": "hunter", "metric": "aura", "spell": 572182, "equals": 1},
+    {"action": "assert", "label": "The lockout lasts 2 min", "actor": "hunter", "metric": "aura_duration_ms", "spell": 572182, "min": 115000, "max": 120000}
+  ]
+}

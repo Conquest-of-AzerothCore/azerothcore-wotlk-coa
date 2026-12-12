@@ -5209,7 +5209,7 @@ bool Unit::CanCastSpellWhileMoving(SpellInfo const* info) const
         ((info->SpellFamilyFlags[1] & 4) || (info->SpellFamilyFlags[0] & 33554432)))
         return true;
     if (info->SpellFamilyName == 21 && info->IsChanneled() &&
-        ((info->SpellFamilyFlags[0] & 2) || info->Id == 807364))
+        ((info->SpellFamilyFlags[0] & 2) || info->Id == 807364 || info->Id == 805751))
         return true;
     if (IsPlayer() && getClass() == CLASS_TINKER && info->SpellFamilyName == 34 &&
         (info->Id == 500213 || info->Id == 504594 ||
