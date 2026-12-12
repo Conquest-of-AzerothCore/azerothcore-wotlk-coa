@@ -1,0 +1,849 @@
+{
+  "schema": 1,
+  "name": "Winter Veil Greench: phase 1 sleigh fight, goon waves, Blizzard, reindeer lasso and crash",
+  "contract": "Design phase 1: the Greench flies his loop in the Stolen Sleigh (9426002) pulled by Metzen (9426003) and three Harnessed Reindeer and cannot be attacked until Greatfather Winter calls for help (.greench pull stands in for the gossip); ten seconds later he pulls everyone in the arena and the sleigh circles the Winter Veil trees. Blizzard (9426012) engages everyone in the arena, which scales the boss; waves of goons (Abominable Brute 9426013, Greench Gremlins 9426012, Grumpy Snowmen 9426014) attack, and the next wave comes once the last one is dead. After every wave for the first three reindeer, and after every second wave for the last, the sleigh swoops low (.greench swoop forces it so the case does not clear three waves); a Candy Cane Lasso only works during a swoop, frees a reindeer (Freed Reindeer 9426007) and costs the Greench 5% of his health; four freed reindeer crash the sleigh and he lands at about 80%. Melee is tuned to 0% and spell damage to 20% because the fixtures' raised health does not survive the fight. The lasso only works on the harnessed reindeer, never on a player, and no reindeer can be damaged. Only one reindeer comes free per swoop: the sleigh climbs again as soon as one is freed.",
+  "timeout_ms": 240000,
+  "location": {
+    "map": 1,
+    "x": 6753.0,
+    "y": -3047.6,
+    "z": 572.4,
+    "o": 0.0
+  },
+  "players": [
+    {
+      "id": "p1",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "p2",
+      "race": 2,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "console",
+      "command": ".greench tune melee 0",
+      "restore": ".greench tune melee 100"
+    },
+    {
+      "action": "console",
+      "command": ".greench tune minplayers 1",
+      "restore": ".greench tune minplayers 10"
+    },
+    {
+      "action": "console",
+      "command": ".greench tune spells 20",
+      "restore": ".greench tune spells 100"
+    },
+    {
+      "action": "summon",
+      "actor": "p1",
+      "as": "greench",
+      "entry": 9426000,
+      "distance": 6,
+      "unowned": true
+    },
+    {
+      "action": "set_health",
+      "actor": "p1",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_health",
+      "actor": "p2",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "bind_nearby",
+      "actor": "p1",
+      "as": "sleigh",
+      "entry": 9426002,
+      "radius": 80
+    },
+    {
+      "action": "wait",
+      "ms": 8000
+    },
+    {
+      "action": "assert",
+      "actor": "greench",
+      "label": "DISCRIMINATING: before anyone pulls him the Greench rides his sleigh high over the lake",
+      "metric": "position_z",
+      "min": 590.0
+    },
+    {
+      "action": "assert",
+      "actor": "greench",
+      "label": "CONTROL: nobody is fighting him yet",
+      "metric": "combat",
+      "equals": 0
+    },
+    {
+      "action": "console",
+      "command": ".greench pull"
+    },
+    {
+      "action": "wait",
+      "ms": 5000
+    },
+    {
+      "action": "assert",
+      "actor": "greench",
+      "label": "CONTROL: he does not pull anyone right away",
+      "metric": "combat",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "actor": "greench",
+      "label": "DISCRIMINATING: ten seconds after Greatfather Winter's call the Greench pulls the raid in",
+      "metric": "combat",
+      "equals": 1,
+      "within_ms": 13000
+    },
+    {
+      "action": "wait",
+      "ms": 15000
+    },
+    {
+      "action": "assert",
+      "actor": "sleigh",
+      "label": "DISCRIMINATING: the sleigh keeps circling the trees",
+      "metric": "spline_remaining_ms",
+      "min": 1,
+      "within_ms": 1500
+    },
+    {
+      "action": "bind_nearby",
+      "actor": "p1",
+      "as": "body",
+      "entry": 9426015,
+      "radius": 80
+    },
+    {
+      "action": "assert",
+      "actor": "body",
+      "label": "DISCRIMINATING: the sleigh the raid sees stays with the team after the pull",
+      "metric": "alive",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "actor": "greench",
+      "label": "DISCRIMINATING: the Greench rides in the sleigh, high above the arena",
+      "metric": "position_z",
+      "min": 590.0
+    },
+    {
+      "action": "bind_nearby",
+      "actor": "p1",
+      "as": "metzen",
+      "entry": 9426003,
+      "radius": 80
+    },
+    {
+      "action": "set_health",
+      "actor": "p1",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_health",
+      "actor": "p2",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "assert",
+      "actor": "p2",
+      "label": "DISCRIMINATING: Blizzard hits players under the sleigh",
+      "metric": "spell_damage_count",
+      "spell": 9426012,
+      "caster": "greench",
+      "min": 1,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "actor": "greench",
+      "label": "DISCRIMINATING: everyone Blizzard engages is counted and scales the boss",
+      "metric": "max_health",
+      "equals": 35213200,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "actor": "p1",
+      "label": "DISCRIMINATING: a wave brings an Abominable Brute",
+      "metric": "nearby_creature_count",
+      "entry": 9426013,
+      "min": 1,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "actor": "p1",
+      "label": "DISCRIMINATING: the wave brings Greench Gremlins",
+      "metric": "nearby_creature_count",
+      "entry": 9426012,
+      "min": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "actor": "p1",
+      "label": "DISCRIMINATING: the wave brings Grumpy Snowmen",
+      "metric": "nearby_creature_count",
+      "entry": 9426014,
+      "min": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "add_item",
+      "actor": "p1",
+      "item": 9426000
+    },
+    {
+      "action": "assert",
+      "actor": "p1",
+      "label": "CONTROL: p1 carries a Candy Cane Lasso",
+      "metric": "item_count",
+      "item": 9426000,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "use_item",
+      "actor": "p1",
+      "item": 9426000,
+      "spell": 9426006,
+      "target": "metzen"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "actor": "p1",
+      "label": "DISCRIMINATING: the lasso does nothing while the sleigh is high",
+      "metric": "nearby_creature_count",
+      "entry": 9426007,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "actor": "p1",
+      "label": "CONTROL: a failed throw keeps the lasso",
+      "metric": "item_count",
+      "item": 9426000,
+      "equals": 1
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p1",
+      "entry": 9426013,
+      "radius": 60,
+      "kill": true
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p1",
+      "entry": 9426012,
+      "radius": 60,
+      "kill": true
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p1",
+      "entry": 9426012,
+      "radius": 60,
+      "kill": true
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p1",
+      "entry": 9426012,
+      "radius": 60,
+      "kill": true
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p1",
+      "entry": 9426012,
+      "radius": 60,
+      "kill": true
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p1",
+      "entry": 9426014,
+      "radius": 60,
+      "kill": true
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p1",
+      "entry": 9426014,
+      "radius": 60,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "actor": "p1",
+      "label": "CONTROL: the first wave is dead",
+      "metric": "nearby_creature_count",
+      "entry": 9426013,
+      "equals": 0
+    },
+    {
+      "action": "set_health",
+      "actor": "p1",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_health",
+      "actor": "p2",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "assert",
+      "actor": "p1",
+      "label": "DISCRIMINATING: the next wave comes once the last one is dead",
+      "metric": "nearby_creature_count",
+      "entry": 9426013,
+      "min": 1,
+      "within_ms": 15000
+    },
+    {
+      "action": "console",
+      "command": ".greench swoop"
+    },
+    {
+      "action": "set_health",
+      "actor": "p1",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_health",
+      "actor": "p2",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "wait",
+      "ms": 3250
+    },
+    {
+      "action": "use_item",
+      "actor": "p1",
+      "item": 9426000,
+      "spell": 9426006,
+      "target": "p2"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "actor": "p1",
+      "label": "DISCRIMINATING: even during a swoop the lasso does not work on a player",
+      "metric": "item_count",
+      "item": 9426000,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "actor": "p1",
+      "label": "CONTROL: throwing at a player frees no reindeer",
+      "metric": "nearby_creature_count",
+      "entry": 9426007,
+      "equals": 0
+    },
+    {
+      "action": "wait",
+      "ms": 6000
+    },
+    {
+      "action": "set_health",
+      "actor": "p1",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_health",
+      "actor": "p2",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "wait",
+      "ms": 6000
+    },
+    {
+      "action": "set_health",
+      "actor": "p1",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_health",
+      "actor": "p2",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "console",
+      "command": ".greench swoop"
+    },
+    {
+      "action": "set_health",
+      "actor": "p1",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_health",
+      "actor": "p2",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "wait",
+      "ms": 3250
+    },
+    {
+      "action": "set_health",
+      "actor": "p1",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_health",
+      "actor": "p2",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "wait",
+      "ms": 3250
+    },
+    {
+      "action": "set_health",
+      "actor": "p1",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_health",
+      "actor": "p2",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "use_item",
+      "actor": "p1",
+      "item": 9426000,
+      "spell": 9426006,
+      "target": "metzen"
+    },
+    {
+      "action": "assert",
+      "actor": "p1",
+      "label": "DISCRIMINATING: during a swoop the lasso pulls reindeer 1 free",
+      "metric": "nearby_creature_count",
+      "entry": 9426007,
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "actor": "greench",
+      "label": "DISCRIMINATING: each freed reindeer costs the Greench 5% (95%)",
+      "metric": "health_pct",
+      "min": 94.5,
+      "max": 95.5
+    },
+    {
+      "action": "bind_nearby",
+      "actor": "p1",
+      "as": "deer1",
+      "entry": 9426004,
+      "radius": 80
+    },
+    {
+      "action": "add_item",
+      "actor": "p1",
+      "item": 9426000
+    },
+    {
+      "action": "use_item",
+      "actor": "p1",
+      "item": 9426000,
+      "spell": 9426006,
+      "target": "deer1"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "actor": "p1",
+      "label": "DISCRIMINATING: only one reindeer comes free per swoop",
+      "metric": "nearby_creature_count",
+      "entry": 9426007,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "actor": "p1",
+      "label": "CONTROL: the second throw in the same swoop keeps the lasso",
+      "metric": "item_count",
+      "item": 9426000,
+      "equals": 1
+    },
+    {
+      "action": "console",
+      "command": ".greench swoop"
+    },
+    {
+      "action": "set_health",
+      "actor": "p1",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_health",
+      "actor": "p2",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "wait",
+      "ms": 3250
+    },
+    {
+      "action": "set_health",
+      "actor": "p1",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_health",
+      "actor": "p2",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "wait",
+      "ms": 3250
+    },
+    {
+      "action": "set_health",
+      "actor": "p1",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_health",
+      "actor": "p2",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "use_item",
+      "actor": "p1",
+      "item": 9426000,
+      "spell": 9426006,
+      "target": "deer1"
+    },
+    {
+      "action": "assert",
+      "actor": "p1",
+      "label": "DISCRIMINATING: during a swoop the lasso pulls reindeer 2 free",
+      "metric": "nearby_creature_count",
+      "entry": 9426007,
+      "equals": 2,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "actor": "greench",
+      "label": "DISCRIMINATING: each freed reindeer costs the Greench 5% (90%)",
+      "metric": "health_pct",
+      "min": 89.5,
+      "max": 90.5
+    },
+    {
+      "action": "bind_nearby",
+      "actor": "p1",
+      "as": "deer2",
+      "entry": 9426005,
+      "radius": 80
+    },
+    {
+      "action": "add_item",
+      "actor": "p1",
+      "item": 9426000
+    },
+    {
+      "action": "console",
+      "command": ".greench swoop"
+    },
+    {
+      "action": "set_health",
+      "actor": "p1",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_health",
+      "actor": "p2",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "wait",
+      "ms": 3250
+    },
+    {
+      "action": "set_health",
+      "actor": "p1",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_health",
+      "actor": "p2",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "wait",
+      "ms": 3250
+    },
+    {
+      "action": "set_health",
+      "actor": "p1",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_health",
+      "actor": "p2",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "use_item",
+      "actor": "p1",
+      "item": 9426000,
+      "spell": 9426006,
+      "target": "deer2"
+    },
+    {
+      "action": "assert",
+      "actor": "p1",
+      "label": "DISCRIMINATING: during a swoop the lasso pulls reindeer 3 free",
+      "metric": "nearby_creature_count",
+      "entry": 9426007,
+      "equals": 3,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "actor": "greench",
+      "label": "DISCRIMINATING: each freed reindeer costs the Greench 5% (85%)",
+      "metric": "health_pct",
+      "min": 84.5,
+      "max": 85.5
+    },
+    {
+      "action": "bind_nearby",
+      "actor": "p1",
+      "as": "deer3",
+      "entry": 9426006,
+      "radius": 80
+    },
+    {
+      "action": "add_item",
+      "actor": "p1",
+      "item": 9426000
+    },
+    {
+      "action": "console",
+      "command": ".greench swoop"
+    },
+    {
+      "action": "set_health",
+      "actor": "p1",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_health",
+      "actor": "p2",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "wait",
+      "ms": 3250
+    },
+    {
+      "action": "set_health",
+      "actor": "p1",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_health",
+      "actor": "p2",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "wait",
+      "ms": 3250
+    },
+    {
+      "action": "set_health",
+      "actor": "p1",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_health",
+      "actor": "p2",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "use_item",
+      "actor": "p1",
+      "item": 9426000,
+      "spell": 9426006,
+      "target": "deer3"
+    },
+    {
+      "action": "assert",
+      "actor": "p1",
+      "label": "DISCRIMINATING: during a swoop the lasso pulls reindeer 4 free",
+      "metric": "nearby_creature_count",
+      "entry": 9426007,
+      "equals": 4,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "actor": "p1",
+      "label": "CONTROL: a successful throw uses the lasso",
+      "metric": "item_count",
+      "item": 9426000,
+      "equals": 0
+    },
+    {
+      "action": "set_health",
+      "actor": "p1",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_health",
+      "actor": "p2",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "assert",
+      "actor": "greench",
+      "label": "DISCRIMINATING: with all four reindeer free the sleigh crashes and the Greench lands at 80%",
+      "metric": "position_z",
+      "max": 580.0,
+      "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "actor": "greench",
+      "label": "DISCRIMINATING: he lands with 20% of his health lost to the freed reindeer",
+      "metric": "health_pct",
+      "min": 79.5,
+      "max": 80.5
+    },
+    {
+      "action": "assert",
+      "actor": "greench",
+      "label": "DISCRIMINATING: the Greench fights on the ground again",
+      "metric": "combat",
+      "equals": 1
+    },
+    {
+      "action": "bind_nearby",
+      "actor": "p1",
+      "as": "freed",
+      "entry": 9426007,
+      "radius": 80
+    },
+    {
+      "action": "assert",
+      "actor": "freed",
+      "label": "DISCRIMINATING: freed reindeer fight on the raid's side",
+      "metric": "combat",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "wait",
+      "ms": 8000
+    },
+    {
+      "action": "set_health",
+      "actor": "p1",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_health",
+      "actor": "p2",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "wait",
+      "ms": 8000
+    },
+    {
+      "action": "set_health",
+      "actor": "p1",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_health",
+      "actor": "p2",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "assert",
+      "actor": "p1",
+      "label": "DISCRIMINATING: the wrecked sleigh is cleared away",
+      "metric": "nearby_creature_count",
+      "entry": 9426015,
+      "equals": 0,
+      "within_ms": 15000
+    }
+  ]
+}

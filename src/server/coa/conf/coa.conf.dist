@@ -1565,3 +1565,33 @@ CoA.Ping.DurationMs = 5000
 CoA.Ping.ActionDurationMs = 4000
 # MaxPointDistance: yards from the sender within which a point ping is accepted.
 CoA.Ping.MaxPointDistance = 300
+
+# Winter Veil world boss The Abominable Greench in Winterspring.
+# Enable: 1 lands the Greench every IntervalHours hours while Winter Veil (game event 2) is active.
+# GMs can always start him with .greench start.
+CoA.WinterVeilGreench.Enable = 1
+# BaseHealth: the Greench's health for up to MinPlayers players.
+CoA.WinterVeilGreench.BaseHealth = 33220000
+# HealthPerExtraPlayer: extra health for each player above MinPlayers.
+CoA.WinterVeilGreench.HealthPerExtraPlayer = 1993200
+# MinPlayers: the fight is tuned for at least this many players and never scales below it.
+CoA.WinterVeilGreench.MinPlayers = 10
+# WarningMinutes: minutes before the landing that the server-wide announcement goes out.
+CoA.WinterVeilGreench.WarningMinutes = 20
+# IntervalHours: hours between landings, counted from midnight server time (3 = 00:00, 03:00, 06:00, ...).
+CoA.WinterVeilGreench.IntervalHours = 3
+# DespawnMinutes: minutes the Greench waits for a fight before he leaves again.
+CoA.WinterVeilGreench.DespawnMinutes = 60
+# Arena: where the Greench lands, as "map x y z orientation" (Lake Kel'Theril, Winterspring).
+CoA.WinterVeilGreench.Arena = "1 6514.18 -3990.95 658.42 1.38"
+# GreatfatherWinter: where Greatfather Winter stands on the arena map, as "x y z orientation".
+CoA.WinterVeilGreench.GreatfatherWinter = "6523.51 -3943.39 658.56 4.47"
+# GiftPeriodDays: days between gift resets; each character can earn the gift once per period.
+CoA.WinterVeilGreench.GiftPeriodDays = 2
+# GiftPeriodStart: the first day of the first gift period, as "year month day" (server time, from midnight).
+CoA.WinterVeilGreench.GiftPeriodStart = "2026 12 15"
+# ClearRadius: yards around the arena in which spawned creatures without an NPC flag (no vendors, quest givers or
+# flight masters) are despawned while the Greench is there. 0 leaves them alone.
+CoA.WinterVeilGreench.ClearRadius = 50
+# ClearRespawnMinutes: minutes after the Greench is gone (defeated, died or left) before those creatures respawn.
+CoA.WinterVeilGreench.ClearRespawnMinutes = 5

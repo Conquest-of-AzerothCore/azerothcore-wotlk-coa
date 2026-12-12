@@ -1,0 +1,440 @@
+{
+  "schema": 1,
+  "name": "Winter Veil Greench: presents give gear for the opener's role and main stat",
+  "contract": "Design (christmas_models/design.md, Pitho 12-12): Greench's Returned Present (9426001) always gives two different Mythic 0 items the opener's class can use (CanUseItem, weapon/armor skill known, armor with wearable stats), with no best-armor-type limit. A spec is a tank when its ChrSpecs primary stats list Stamina; items with defense, dodge, parry, block rating or block value never go to other specs. The spec's main stat (its first listed attribute, never Stamina) has priority, then a shared stat, then anything usable; among those, a tank gets the items with tank stats first. Black Knight (ChrSpecs 97: Agility, Stamina) is a tank whose main stat is Agility, because Agility gives attack power and parry and attack power gives a Witch Hunter more health, so it gets Agility tank gear; a Venom Venomancer (54: Intellect) gets Intellect gear and never tank gear; a character without a specialization still gets two usable items from every present.",
+  "timeout_ms": 180000,
+  "location": {
+    "map": 0,
+    "x": -8914.0,
+    "y": -133.0,
+    "z": 80.6
+  },
+  "players": [
+    {
+      "id": "blackknight",
+      "race": 1,
+      "class": 15,
+      "level": 60
+    },
+    {
+      "id": "venom",
+      "race": 1,
+      "class": 29,
+      "level": 60
+    },
+    {
+      "id": "nospec",
+      "race": 1,
+      "class": 29,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let level scaling settle",
+      "ms": 3000
+    },
+    {
+      "action": "specialization",
+      "actor": "blackknight",
+      "id": 97,
+      "label": "blackknight picks Black Knight (ChrSpecs 97 WITCHHUNTER WITCHKNIGHT: Agility, Stamina)"
+    },
+    {
+      "action": "specialization",
+      "actor": "venom",
+      "id": 54,
+      "label": "venom picks Venom (ChrSpecs 54 PROPHET VENOM: Intellect)"
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "add_item",
+      "actor": "blackknight",
+      "item": 9426001,
+      "count": 3
+    },
+    {
+      "action": "open_item",
+      "actor": "blackknight",
+      "item": 9426001
+    },
+    {
+      "action": "assert",
+      "label": "blackknight's present offers at least two items",
+      "actor": "blackknight",
+      "metric": "loot_count",
+      "min": 2,
+      "within_ms": 3000
+    },
+    {
+      "action": "collect_loot",
+      "actor": "blackknight",
+      "all": true
+    },
+    {
+      "action": "close_loot",
+      "actor": "blackknight"
+    },
+    {
+      "action": "assert",
+      "actor": "blackknight",
+      "metric": "item_count",
+      "item": 9426001,
+      "equals": 2,
+      "within_ms": 3000
+    },
+    {
+      "action": "open_item",
+      "actor": "blackknight",
+      "item": 9426001
+    },
+    {
+      "action": "assert",
+      "label": "blackknight's present offers at least two items",
+      "actor": "blackknight",
+      "metric": "loot_count",
+      "min": 2,
+      "within_ms": 3000
+    },
+    {
+      "action": "collect_loot",
+      "actor": "blackknight",
+      "all": true
+    },
+    {
+      "action": "close_loot",
+      "actor": "blackknight"
+    },
+    {
+      "action": "assert",
+      "actor": "blackknight",
+      "metric": "item_count",
+      "item": 9426001,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "open_item",
+      "actor": "blackknight",
+      "item": 9426001
+    },
+    {
+      "action": "assert",
+      "label": "blackknight's present offers at least two items",
+      "actor": "blackknight",
+      "metric": "loot_count",
+      "min": 2,
+      "within_ms": 3000
+    },
+    {
+      "action": "collect_loot",
+      "actor": "blackknight",
+      "all": true
+    },
+    {
+      "action": "close_loot",
+      "actor": "blackknight"
+    },
+    {
+      "action": "assert",
+      "actor": "blackknight",
+      "metric": "item_count",
+      "item": 9426001,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "blackknight carries at least six items from the present",
+      "actor": "blackknight",
+      "metric": "carried_pool_item_count",
+      "cache": 9426001,
+      "table": "loot",
+      "min": 6
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: blackknight got nothing its class cannot use",
+      "actor": "blackknight",
+      "metric": "carried_pool_item_count",
+      "cache": 9426001,
+      "table": "loot",
+      "unwearable": true,
+      "equals": 0
+    },
+    {
+      "action": "add_item",
+      "actor": "venom",
+      "item": 9426001,
+      "count": 3
+    },
+    {
+      "action": "open_item",
+      "actor": "venom",
+      "item": 9426001
+    },
+    {
+      "action": "assert",
+      "label": "venom's present offers at least two items",
+      "actor": "venom",
+      "metric": "loot_count",
+      "min": 2,
+      "within_ms": 3000
+    },
+    {
+      "action": "collect_loot",
+      "actor": "venom",
+      "all": true
+    },
+    {
+      "action": "close_loot",
+      "actor": "venom"
+    },
+    {
+      "action": "assert",
+      "actor": "venom",
+      "metric": "item_count",
+      "item": 9426001,
+      "equals": 2,
+      "within_ms": 3000
+    },
+    {
+      "action": "open_item",
+      "actor": "venom",
+      "item": 9426001
+    },
+    {
+      "action": "assert",
+      "label": "venom's present offers at least two items",
+      "actor": "venom",
+      "metric": "loot_count",
+      "min": 2,
+      "within_ms": 3000
+    },
+    {
+      "action": "collect_loot",
+      "actor": "venom",
+      "all": true
+    },
+    {
+      "action": "close_loot",
+      "actor": "venom"
+    },
+    {
+      "action": "assert",
+      "actor": "venom",
+      "metric": "item_count",
+      "item": 9426001,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "open_item",
+      "actor": "venom",
+      "item": 9426001
+    },
+    {
+      "action": "assert",
+      "label": "venom's present offers at least two items",
+      "actor": "venom",
+      "metric": "loot_count",
+      "min": 2,
+      "within_ms": 3000
+    },
+    {
+      "action": "collect_loot",
+      "actor": "venom",
+      "all": true
+    },
+    {
+      "action": "close_loot",
+      "actor": "venom"
+    },
+    {
+      "action": "assert",
+      "actor": "venom",
+      "metric": "item_count",
+      "item": 9426001,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "venom carries at least six items from the present",
+      "actor": "venom",
+      "metric": "carried_pool_item_count",
+      "cache": 9426001,
+      "table": "loot",
+      "min": 6
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: venom got nothing its class cannot use",
+      "actor": "venom",
+      "metric": "carried_pool_item_count",
+      "cache": 9426001,
+      "table": "loot",
+      "unwearable": true,
+      "equals": 0
+    },
+    {
+      "action": "add_item",
+      "actor": "nospec",
+      "item": 9426001,
+      "count": 3
+    },
+    {
+      "action": "open_item",
+      "actor": "nospec",
+      "item": 9426001
+    },
+    {
+      "action": "assert",
+      "label": "nospec's present offers at least two items",
+      "actor": "nospec",
+      "metric": "loot_count",
+      "min": 2,
+      "within_ms": 3000
+    },
+    {
+      "action": "collect_loot",
+      "actor": "nospec",
+      "all": true
+    },
+    {
+      "action": "close_loot",
+      "actor": "nospec"
+    },
+    {
+      "action": "assert",
+      "actor": "nospec",
+      "metric": "item_count",
+      "item": 9426001,
+      "equals": 2,
+      "within_ms": 3000
+    },
+    {
+      "action": "open_item",
+      "actor": "nospec",
+      "item": 9426001
+    },
+    {
+      "action": "assert",
+      "label": "nospec's present offers at least two items",
+      "actor": "nospec",
+      "metric": "loot_count",
+      "min": 2,
+      "within_ms": 3000
+    },
+    {
+      "action": "collect_loot",
+      "actor": "nospec",
+      "all": true
+    },
+    {
+      "action": "close_loot",
+      "actor": "nospec"
+    },
+    {
+      "action": "assert",
+      "actor": "nospec",
+      "metric": "item_count",
+      "item": 9426001,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "open_item",
+      "actor": "nospec",
+      "item": 9426001
+    },
+    {
+      "action": "assert",
+      "label": "nospec's present offers at least two items",
+      "actor": "nospec",
+      "metric": "loot_count",
+      "min": 2,
+      "within_ms": 3000
+    },
+    {
+      "action": "collect_loot",
+      "actor": "nospec",
+      "all": true
+    },
+    {
+      "action": "close_loot",
+      "actor": "nospec"
+    },
+    {
+      "action": "assert",
+      "actor": "nospec",
+      "metric": "item_count",
+      "item": 9426001,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "nospec carries at least six items from the present",
+      "actor": "nospec",
+      "metric": "carried_pool_item_count",
+      "cache": 9426001,
+      "table": "loot",
+      "min": 6
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: nospec got nothing its class cannot use",
+      "actor": "nospec",
+      "metric": "carried_pool_item_count",
+      "cache": 9426001,
+      "table": "loot",
+      "unwearable": true,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: no Black Knight item has a strongest attribute other than Agility",
+      "actor": "blackknight",
+      "metric": "carried_pool_item_count",
+      "cache": 9426001,
+      "table": "loot",
+      "off_stat": 3,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the Black Knight tank gets tank gear",
+      "actor": "blackknight",
+      "metric": "carried_pool_item_count",
+      "cache": 9426001,
+      "table": "loot",
+      "tank_stats": true,
+      "min": 4
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: no Venom Venomancer item has a strongest attribute other than Intellect",
+      "actor": "venom",
+      "metric": "carried_pool_item_count",
+      "cache": 9426001,
+      "table": "loot",
+      "off_stat": 5,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the Venom Venomancer gets no tank gear",
+      "actor": "venom",
+      "metric": "carried_pool_item_count",
+      "cache": 9426001,
+      "table": "loot",
+      "tank_stats": true,
+      "equals": 0
+    }
+  ]
+}

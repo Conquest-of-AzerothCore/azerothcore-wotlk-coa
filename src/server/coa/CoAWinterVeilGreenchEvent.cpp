@@ -1,0 +1,369 @@
+/* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
+
+#include "CoAWinterVeilGreench.h"
+#include "AscensionClientSpellPatches.h"
+#include "Chat.h"
+#include "ChatCommand.h"
+#include "CommandScript.h"
+#include "Creature.h"
+#include "CreatureAI.h"
+#include "DBCStores.h"
+#include "GameEventMgr.h"
+#include "GameTime.h"
+#include "Log.h"
+#include "StringFormat.h"
+#include "Map.h"
+#include "MapMgr.h"
+#include "ObjectAccessor.h"
+#include "Opcodes.h"
+#include "Player.h"
+#include "PlayerScript.h"
+#include "WorldPacket.h"
+#include <atomic>
+#include <shared_mutex>
+#include "TemporarySummon.h"
+#include "WorldScript.h"
+#include <cmath>
+
+using namespace Acore::ChatCommands;
+using namespace Greench;
+
+namespace
+{
+constexpr uint8 SAY_WINTER_ARRIVAL = 0;
+constexpr uint32 SCHEDULE_CHECK_MS = 10000;
+constexpr std::time_t LATE_LANDING_SECONDS = 60;
+constexpr uint32 PIN_CACHE_ID = 9426000;
+constexpr uint32 PIN_FLAGS = 0x10;
+constexpr uint32 PIN_CHECK_MS = 1000;
+
+std::atomic<bool>& PinShown()
+{
+    static std::atomic<bool> shown{false};
+    return shown;
+}
+
+std::string PinPayload(Settings const& settings, bool visible)
+{
+    if (!visible)
+        return "{\"Apply\":false,\"ID\":\"winter-veil-greench\"}";
+    uint32 const zone = sMapMgr->GetZoneId(PHASEMASK_NORMAL, WorldLocation(settings.arenaMap, settings.arenaX, settings.arenaY,
+        settings.arenaZ));
+    return Acore::StringFormat(
+        "{{\"Apply\":true,\"ZoneId\":{},\"ID\":\"winter-veil-greench\",\"Name\":\"The Abominable Greench\","
+        "\"Description\":\"Winter Veil world boss: talk to Greatfather Winter, then knock the Greench out of the sky.\","
+        "\"X\":{:.4f},\"Y\":{:.4f},\"Z\":{:.4f},\"TextureId\":\"elementalstorm-boss-water\",\"Scale\":0.35,\"POIFlags\":{}}}",
+        zone, settings.arenaX, settings.arenaY, settings.arenaZ, PIN_FLAGS);
+}
+
+void SendPin(Player* player, std::string const& payload)
+{
+    WorldPacket packet(SMSG_COA_AREA_POI_PAYLOAD, 4 + payload.size() + 1);
+    packet << uint32(PIN_CACHE_ID);
+    packet << payload;
+    player->SendDirectMessage(&packet);
+}
+
+void BroadcastPin(bool visible)
+{
+    PinShown() = visible;
+    std::string const payload = PinPayload(LoadSettings(), visible);
+    std::shared_lock lock(*HashMapHolder<Player>::GetLock());
+    for (auto const& [guid, player] : ObjectAccessor::GetPlayers())
+        if (player->IsInWorld())
+            SendPin(player, payload);
+}
+
+std::string WarningText(uint32 minutes)
+{
+    return Acore::StringFormat("Greatfather Winter's sleigh has been spotted over Winterspring! The Abominable Greench lands in {} minutes.",
+        minutes);
+}
+
+Creature* Land(Settings const& settings)
+{
+    if (FindActiveBoss())
+        return nullptr;
+
+    if (!sMapStore.LookupEntry(settings.arenaMap))
+    {
+        LOG_ERROR("scripts", "The Abominable Greench cannot land: map {} in CoA.WinterVeilGreench.Arena does not exist.", settings.arenaMap);
+        return nullptr;
+    }
+
+    Map* map = sMapMgr->CreateBaseMap(settings.arenaMap);
+    if (!map || map->Instanceable())
+        return nullptr;
+
+    map->LoadGrid(settings.arenaX, settings.arenaY);
+    Position const pos(settings.arenaX, settings.arenaY, settings.arenaZ, settings.arenaO);
+    TempSummon* boss = map->SummonCreature(NPC_GREENCH, pos);
+    if (!boss)
+        return nullptr;
+
+    boss->setActive(true);
+    float x = settings.winterX;
+    float y = settings.winterY;
+    float z = settings.winterZ;
+    boss->UpdateGroundPositionZ(x, y, z);
+    Creature* winter = boss->SummonCreature(NPC_GREATFATHER_WINTER, x, y, z, settings.winterO, TEMPSUMMON_MANUAL_DESPAWN);
+    if (!winter)
+    {
+        LOG_ERROR("scripts", "The Abominable Greench did not land: Greatfather Winter could not be summoned.");
+        boss->DespawnOrUnsummon();
+        return nullptr;
+    }
+    if (winter->AI())
+        winter->AI()->Talk(SAY_WINTER_ARRIVAL);
+
+    ChatHandler(nullptr).SendWorldText("The Abominable Greench has landed in Winterspring!");
+    BroadcastPin(true);
+    LOG_INFO("scripts", "The Abominable Greench landed at map {} ({}, {}, {}).", settings.arenaMap, settings.arenaX,
+        settings.arenaY, settings.arenaZ);
+    return boss;
+}
+}
+
+Creature* Greench::FindActiveBoss()
+{
+    ActiveBoss const& active = Active();
+    if (!active.guid)
+        return nullptr;
+    Map* map = sMapMgr->FindBaseNonInstanceMap(active.mapId);
+    Creature* boss = map ? map->GetCreature(active.guid) : nullptr;
+    return boss && boss->IsInWorld() ? boss : nullptr;
+}
+
+class winter_veil_greench_schedule : public WorldScript
+{
+public:
+    winter_veil_greench_schedule() : WorldScript("winter_veil_greench_schedule") { }
+
+    void OnUpdate(uint32 diff) override
+    {
+        _pinTimer += diff;
+        if (_pinTimer >= PIN_CHECK_MS)
+        {
+            _pinTimer = 0;
+            if (PinShown() && !FindActiveBoss())
+                BroadcastPin(false);
+        }
+
+        _timer += diff;
+        if (_timer < SCHEDULE_CHECK_MS)
+            return;
+        _timer = 0;
+
+        Settings const settings = LoadSettings();
+        std::time_t const now = std::time_t(GameTime::GetGameTime().count());
+        if (_pendingSlot && now >= _pendingSlot)
+        {
+            _landedSlot = _pendingSlot;
+            _pendingSlot = 0;
+            if (settings.enabled)
+                Land(settings);
+        }
+
+        if (!settings.enabled || !sGameEventMgr->IsActiveEvent(GAME_EVENT_WINTER_VEIL))
+        {
+            _pendingSlot = 0;
+            return;
+        }
+
+        std::time_t const currentSlot = CoAGreench::NextSlot(now, settings.intervalHours) - std::time_t(settings.intervalHours) * 3600;
+        if (currentSlot != _landedSlot && now - currentSlot < LATE_LANDING_SECONDS)
+        {
+            _landedSlot = currentSlot;
+            Land(settings);
+        }
+
+        std::time_t const slot = CoAGreench::NextSlot(now, settings.intervalHours);
+        if (slot != _announcedSlot && now >= CoAGreench::AnnounceTime(slot, settings.warningMinutes))
+        {
+            _announcedSlot = slot;
+            _pendingSlot = slot;
+            if (!FindActiveBoss())
+                ChatHandler(nullptr).SendWorldText(WarningText(uint32((slot - now + 59) / 60)));
+        }
+    }
+
+private:
+    uint32 _timer = 0;
+    uint32 _pinTimer = 0;
+    std::time_t _announcedSlot = 0;
+    std::time_t _pendingSlot = 0;
+    std::time_t _landedSlot = 0;
+};
+
+class winter_veil_greench_commands : public CommandScript
+{
+public:
+    winter_veil_greench_commands() : CommandScript("winter_veil_greench_commands") { }
+
+    ChatCommandTable GetCommands() const override
+    {
+        static ChatCommandTable tuneTable =
+        {
+            { "minplayers", HandleTuneMinPlayers, SEC_GAMEMASTER, Console::Yes },
+            { "melee",      HandleTuneMelee,      SEC_GAMEMASTER, Console::Yes },
+            { "respawn",    HandleTuneRespawn,    SEC_GAMEMASTER, Console::Yes },
+            { "spells",     HandleTuneSpells,     SEC_GAMEMASTER, Console::Yes },
+        };
+        static ChatCommandTable greenchTable =
+        {
+            { "start",   HandleStart,   SEC_GAMEMASTER, Console::Yes },
+            { "status",  HandleStatus,  SEC_GAMEMASTER, Console::Yes },
+            { "despawn", HandleDespawn, SEC_GAMEMASTER, Console::Yes },
+            { "tune",    tuneTable },
+            { "swoop",   HandleSwoop,   SEC_GAMEMASTER, Console::Yes },
+            { "crash",   HandleCrash,   SEC_GAMEMASTER, Console::Yes },
+            { "pull",    HandlePull,    SEC_GAMEMASTER, Console::Yes },
+        };
+        static ChatCommandTable commandTable =
+        {
+            { "greench", greenchTable },
+        };
+        return commandTable;
+    }
+
+    static bool HandleStart(ChatHandler* handler)
+    {
+        if (FindActiveBoss())
+        {
+            handler->SendSysMessage("The Greench is already in Winterspring.");
+            return true;
+        }
+        if (!Land(LoadSettings()))
+        {
+            handler->SendErrorMessage("The Greench could not land.");
+            return false;
+        }
+        handler->SendSysMessage("The Greench has landed.");
+        return true;
+    }
+
+    static bool HandleStatus(ChatHandler* handler)
+    {
+        Settings const settings = LoadSettings();
+        std::time_t const now = std::time_t(GameTime::GetGameTime().count());
+        std::time_t const slot = CoAGreench::NextSlot(now, settings.intervalHours);
+        handler->PSendSysMessage("Greench: {} | Winter Veil {} | next landing in {} minutes | minimum players {}.",
+            settings.enabled ? "enabled" : "disabled",
+            sGameEventMgr->IsActiveEvent(GAME_EVENT_WINTER_VEIL) ? "active" : "inactive",
+            uint32((slot - now + 59) / 60), settings.minPlayers);
+        if (Creature* boss = FindActiveBoss())
+            handler->PSendSysMessage("Active Greench: phase {}, health {}/{} ({:.1f}%).", boss->AI()->GetData(DATA_PHASE),
+                boss->GetHealth(), boss->GetMaxHealth(), boss->GetHealthPct());
+        else
+            handler->SendSysMessage("No Greench is active.");
+        return true;
+    }
+
+    static bool HandleDespawn(ChatHandler* handler)
+    {
+        Creature* boss = FindActiveBoss();
+        if (!boss)
+        {
+            handler->SendSysMessage("No Greench is active.");
+            return true;
+        }
+        boss->AI()->DoAction(ACTION_DESPAWN);
+        handler->SendSysMessage("The Greench has left.");
+        return true;
+    }
+
+    static bool HandleTuneMinPlayers(ChatHandler* handler, uint32 minPlayers)
+    {
+        MinPlayersOverride() = minPlayers;
+        handler->PSendSysMessage("Greench minimum players: {}.", LoadSettings().minPlayers);
+        return true;
+    }
+
+    static bool HandleTuneMelee(ChatHandler* handler, uint32 pct)
+    {
+        MeleeDamagePct() = pct;
+        handler->PSendSysMessage("Greench melee damage: {}%.", pct);
+        return true;
+    }
+
+    static bool HandleTuneSpells(ChatHandler* handler, uint32 pct)
+    {
+        SpellDamagePct() = pct;
+        handler->PSendSysMessage("Greench spell damage: {}%.", pct);
+        return true;
+    }
+
+    static bool HandleTuneRespawn(ChatHandler* handler, uint32 seconds)
+    {
+        ClearRespawnSecondsOverride() = seconds;
+        handler->PSendSysMessage("Creatures around the arena respawn {} seconds after the Greench is gone.",
+            LoadSettings().clearRespawnSeconds);
+        return true;
+    }
+
+    static bool HandleSwoop(ChatHandler* handler)
+    {
+        Creature* boss = FlyingBoss(handler);
+        if (!boss)
+            return false;
+        boss->AI()->DoAction(ACTION_SWOOP_START);
+        handler->SendSysMessage("The sleigh swoops low.");
+        return true;
+    }
+
+    static bool HandlePull(ChatHandler* handler)
+    {
+        Creature* boss = FindActiveBoss();
+        if (!boss || !boss->AI())
+        {
+            handler->SendErrorMessage("No Greench is active.");
+            return false;
+        }
+        boss->AI()->DoAction(ACTION_ALLOW_PULL);
+        handler->SendSysMessage("The Greench can be pulled.");
+        return true;
+    }
+
+    static bool HandleCrash(ChatHandler* handler)
+    {
+        Creature* boss = FlyingBoss(handler);
+        if (!boss)
+            return false;
+        boss->AI()->DoAction(ACTION_FORCE_CRASH);
+        handler->SendSysMessage("The sleigh crashes.");
+        return true;
+    }
+
+private:
+    static Creature* FlyingBoss(ChatHandler* handler)
+    {
+        Creature* boss = FindActiveBoss();
+        if (!boss || !boss->AI() || boss->AI()->GetData(DATA_PHASE) != PHASE_SLEIGH)
+        {
+            handler->SendErrorMessage("The Greench is not in the air.");
+            return nullptr;
+        }
+        return boss;
+    }
+};
+
+class winter_veil_greench_pin : public PlayerScript
+{
+public:
+    winter_veil_greench_pin() : PlayerScript("winter_veil_greench_pin", { PLAYERHOOK_ON_LOGIN }) { }
+
+    void OnPlayerLogin(Player* player) override
+    {
+        if (PinShown())
+            SendPin(player, PinPayload(LoadSettings(), true));
+    }
+};
+
+void AddSC_CoAWinterVeilGreench()
+{
+    for (uint32 item : { ITEM_CANDY_CANE_LASSO, ITEM_RETURNED_PRESENT, ITEM_LITTLE_GREENCH })
+        Ascension::ClientItemPatches::Instance().Register(item);
+    new winter_veil_greench_schedule();
+    new winter_veil_greench_pin();
+    new winter_veil_greench_commands();
+}
