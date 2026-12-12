@@ -2,16 +2,16 @@
   "schema": 1,
   "name": "CoA Templar Downfall/Redemption recursion guard and derived power scaling",
   "contract": [
-    "Templar Downfall (801482) and Redemption (801483) honor State(player).event and Derived(info), and TemplarCopies set AscensionInheritsPowerScaling = true plus SPELL_ATTR3_SUPPRESS_CASTER_PROCS on damage copies (525028, 707720, 801456; heal copies 707302, 803331, 807414 stay unsuppressed for Disciplined Blows 680397): Righteous Lunge (801443) critting with Deliverance (704116 -> 801456) yields exactly 1 Downfall/Redemption heal (803331) instead of double-proccing off 801456.",
-    "With Starfire +234 PvE Power gear, script_spell_damage_dealt increases base Righteous Lunge (801443) damage while skipping derived Retribution copy (525028) at 1000. (AscensionPvpPower offensive/defensive parity with PvpPower.Enable = 1 is covered separately by pvp-power-derived-spell-skip.)",
+    "Templar Downfall (801482) and Redemption (801483) honor State(player).event and Derived(info), and TemplarCopies set AscensionInheritsPowerScaling = true plus SPELL_ATTR4_SUPPRESS_WEAPON_PROCS without SPELL_ATTR3_SUPPRESS_CASTER_PROCS so attacker-side weapon/re-procs remain blocked while victim-side defensive procs (such as Mending Ward 806353 -> 806352 when triggered TemplarCopy Sacred Defense 707720 hits a <35% HP Templar victim) are preserved.",
+    "With Starfire +234 PvE Power gear (+234 * 5 bps = +11.7%), script_spell_damage_dealt on base Righteous Lunge (801443) equals Scale(1000, 234, 5) = 1117 (catching unscaled 1000 and double-scaled 1247) while skipping derived Retribution copy (525028) at 1000. (AscensionPvpPower offensive/defensive parity with PvpPower.Enable = 1 is covered separately by pvp-power-derived-spell-skip.)",
     "Inside Deadmines (map 36), positive control Power Word: Shield (25218) gains ~4.68% over open world (map 0), while Pyromancer Shielded by Flames (704277) stays uncompounded at ~1.00x open world and Tinker Cybernetic Shield (653283) stays uncompounded at 0.50x of its Stim Heal (653241)."
   ],
   "timeout_ms": 120000,
   "location": {
     "map": 0,
-    "x": -8914,
-    "y": -133,
-    "z": 80.6,
+    "x": -9617.06,
+    "y": -288.949,
+    "z": 57.3053,
     "o": 0
   },
   "players": [
@@ -45,6 +45,16 @@
       "race": 1,
       "class": 28,
       "level": 60,
+      "allow_regeneration": false
+    },
+    {
+      "id": "victim_templar",
+      "race": 10,
+      "class": 19,
+      "level": 60,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000,
+      "melee_crit_rating": 100000,
       "allow_regeneration": false
     }
   ],
@@ -80,12 +90,12 @@
 
     {
       "action": "assert",
-      "label": "PvE Power scales non-inherited Righteous Lunge 801443",
+      "label": "PvE Power scales non-inherited Righteous Lunge 801443 once to 1117",
       "actor": "templar",
       "metric": "script_spell_damage_dealt",
       "target": "dummy",
       "spell": 801443,
-      "min": 1040
+      "equals": 1117
     },
     {
       "action": "assert",
@@ -138,6 +148,54 @@
       "relative_to": "heal_before_redemption",
       "equals": 1,
       "within_ms": 1500
+    },
+
+    { "action": "pvp", "actor": "templar", "enabled": true },
+    { "action": "pvp", "actor": "victim_templar", "enabled": true },
+    { "action": "wait", "ms": 500 },
+    { "action": "learn", "actor": "templar", "spell": 705306 },
+    { "action": "learn", "actor": "victim_templar", "spell": 198 },
+    { "action": "set_skill", "actor": "victim_templar", "skill": 54, "value": 300, "maximum": 300 },
+    { "action": "add_item", "actor": "victim_templar", "item": 2259 },
+    { "action": "equip", "actor": "victim_templar", "item": 2259, "slot": 15 },
+    { "action": "learn", "actor": "victim_templar", "spell": 801443 },
+    { "action": "set_aura", "actor": "templar", "spell": 801483, "stacks": 0 },
+    { "action": "set_aura", "actor": "templar", "spell": 801482, "stacks": 1 },
+    { "action": "set_health", "actor": "templar", "value": 1000 },
+    { "action": "set_health", "actor": "victim_templar", "value": 500, "maximum": 5000 },
+    { "action": "set_aura", "actor": "victim_templar", "spell": 806353, "stacks": 1 },
+    { "action": "set_power", "actor": "victim_templar", "power": 3, "value": 100 },
+    { "action": "snapshot", "actor": "templar", "metric": "spell_heal_count", "spell": 803331, "target": "templar", "save_as": "downfall_before_sacred_defense" },
+    { "action": "cast", "actor": "victim_templar", "spell": 801443, "target": "templar", "ignore_gcd": true },
+    {
+      "action": "assert",
+      "label": "TemplarCopy Sacred Defense 707720 hits PvP Templar victim once",
+      "actor": "templar",
+      "metric": "spell_damage_count",
+      "spell": 707720,
+      "target": "victim_templar",
+      "equals": 1,
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "Victim Templar Mending Ward 806353 still procs 806352 off triggered TemplarCopy 707720",
+      "actor": "victim_templar",
+      "metric": "spell_heal_count",
+      "spell": 806352,
+      "target": "victim_templar",
+      "equals": 1,
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "Attacker Downfall 801482 still does not re-proc off triggered TemplarCopy 707720",
+      "actor": "templar",
+      "metric": "spell_heal_count",
+      "spell": 803331,
+      "target": "templar",
+      "relative_to": "downfall_before_sacred_defense",
+      "equals": 0
     },
 
     { "action": "learn", "actor": "pyromancer", "spell": 9078 },

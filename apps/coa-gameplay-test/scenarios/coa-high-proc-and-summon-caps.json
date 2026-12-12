@@ -2,7 +2,7 @@
   "schema": 1,
   "name": "CoA high-risk proc bursts, self-damage guard, and summon caps",
   "contract": [
-    "Active proc summons are capped at 6 per owner (evicting oldest first): Primalist Spirits of Life (572853 -> 840002), Cultist Eldritch Entities (681425 -> 397771), Bloodmage Blood Orb (707434 -> 315303: 712418 has SPELL_ATTR5_EXTRA_INITIAL_PERIOD so m_periodicTimer=0 runs pickup on the next Creature::Update rather than inside SummonCreature; 30 casts are spaced by 50 ms waits totaling 1.5 s << 15 s orb duration so each in-range orb collects before later spawns, keeping active count in [5, 6] once 5+ outside orbs exist with P(< 5 | capped) < 10^-6, P(> 6 | capped) = 0, and P(<= 6 | uncapped) < 10^-4 at ~2.4 yd pickup vs [0, 6] yd uniform radial spawn), and Ranger War Falcon (520588 + sibling 520558 Phoenix Plumes -> 50393 capped at 6 total).",
+    "Active proc summons are capped at 6 per owner (evicting oldest first): Primalist Spirits of Life (572853 -> 840002), Cultist Eldritch Entities (681425 -> 397771), Bloodmage Blood Orb (707434 -> 315303: 712418 has SPELL_ATTR5_EXTRA_INITIAL_PERIOD so m_periodicTimer=0 runs pickup on the next Creature::Update rather than inside SummonCreature; 30 ground-level casts are spaced by 50 ms waits totaling 1.5 s << 15 s orb duration so each in-range orb collects before later spawns keeping active count in [5, 6], paired with an elevated bloodmage_ctrl control at dz=8.0 whose ground-snapped orbs stay outside pickup radius to prove exact 5 -> 6 -> 6 retention at 5, 6, and 8 casts), and Ranger War Falcon (520588 + sibling 520558 Phoenix Plumes -> 50393 capped at 6 total).",
     "Venomancer Lifeblood (804963) guards against self-damage (event.GetActor() != player): periodic self-damage from Poison Mushroom (6727) damages the Venomancer without proccing Rejuvenating Venom (630869), while an enemy attack still procs 630869.",
     "Felsworn Dancing Blades (92087) preserves Twin Slice (801901 -> 808303 + 808304) two-wave parity and Perpetual Fury (520244) cooldown reduction on 800598 hits while throttling multi-target Fury Unleashed (555738 -> 555739 + 806097) crits across 5 dummies to at most 2 waves (<= 10 casts of 800598 instead of 50)."
   ],
@@ -31,6 +31,12 @@
     },
     {
       "id": "bloodmage",
+      "race": 1,
+      "class": 20,
+      "level": 60
+    },
+    {
+      "id": "bloodmage_ctrl",
       "race": 1,
       "class": 20,
       "level": 60
@@ -261,6 +267,58 @@
       "entry": 315303,
       "min": 5,
       "max": 6
+    },
+
+    { "action": "learn", "actor": "bloodmage_ctrl", "spell": 707434 },
+    { "action": "relocate", "actor": "bloodmage_ctrl", "dz": 8.0 },
+    { "action": "cast", "actor": "bloodmage_ctrl", "spell": 707434, "ignore_gcd": true },
+    { "action": "wait", "ms": 50 },
+    { "action": "cast", "actor": "bloodmage_ctrl", "spell": 707434, "ignore_gcd": true },
+    { "action": "wait", "ms": 50 },
+    { "action": "cast", "actor": "bloodmage_ctrl", "spell": 707434, "ignore_gcd": true },
+    { "action": "wait", "ms": 50 },
+    { "action": "cast", "actor": "bloodmage_ctrl", "spell": 707434, "ignore_gcd": true },
+    { "action": "wait", "ms": 50 },
+    { "action": "cast", "actor": "bloodmage_ctrl", "spell": 707434, "ignore_gcd": true },
+    { "action": "wait", "ms": 50 },
+    {
+      "action": "assert",
+      "label": "Zero-pickup Blood Orb control retains 5 orbs after 5 casts",
+      "actor": "bloodmage_ctrl",
+      "metric": "owned_creature_count",
+      "entry": 315303,
+      "equals": 5
+    },
+    { "action": "cast", "actor": "bloodmage_ctrl", "spell": 707434, "ignore_gcd": true },
+    { "action": "wait", "ms": 50 },
+    {
+      "action": "assert",
+      "label": "Zero-pickup Blood Orb control reaches 6 retained orbs (distinguishing cap 6 from 5)",
+      "actor": "bloodmage_ctrl",
+      "metric": "owned_creature_count",
+      "entry": 315303,
+      "equals": 6
+    },
+    { "action": "cast", "actor": "bloodmage_ctrl", "spell": 707434, "ignore_gcd": true },
+    { "action": "wait", "ms": 50 },
+    { "action": "cast", "actor": "bloodmage_ctrl", "spell": 707434, "ignore_gcd": true },
+    { "action": "wait", "ms": 200 },
+    {
+      "action": "assert",
+      "label": "Zero-pickup Blood Orb control summoned 8 orbs total",
+      "actor": "bloodmage_ctrl",
+      "metric": "owned_creature_summon_count",
+      "entry": 315303,
+      "equals": 8,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "Zero-pickup Blood Orb control caps active orbs at 6 after 8 casts",
+      "actor": "bloodmage_ctrl",
+      "metric": "owned_creature_count",
+      "entry": 315303,
+      "equals": 6
     },
 
     { "action": "learn", "actor": "ranger", "spell": 520588 },
