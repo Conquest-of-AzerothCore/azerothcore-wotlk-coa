@@ -137,6 +137,11 @@ namespace
         {
             if (info->Id == 2119373 || info->Id == 2119384)
                 info->InterruptFlags &= ~SPELL_INTERRUPT_FLAG_INTERRUPT;
+            else if (info->Id == 2119361 || info->Id == 2119371 || info->Id == 2119381 || info->Id == 254454)
+            {
+                info->InterruptFlags |= SPELL_INTERRUPT_FLAG_INTERRUPT;
+                info->ChannelInterruptFlags |= CHANNEL_INTERRUPT_FLAG_INTERRUPT;
+            }
         }
     };
 }
