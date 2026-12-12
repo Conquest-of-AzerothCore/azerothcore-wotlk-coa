@@ -14697,17 +14697,22 @@
       "variant": "minion_heals",
       "label_suffix": "minion_heals",
       "quote": "While active, $s1% of your damage dealt heals you and your minions,",
-      "expected": 2,
+      "expected": 1,
       "before_expected": 0,
       "gate_spell": 680388,
       "gate_timing": "start",
+      "bind_owned": {
+        "entry": 50073,
+        "as": "owned_ghoul",
+        "summon": 500971,
+        "summon_wait_ms": 3100
+      },
       "setup_casts": [
-        500971,
         680388
       ],
       "setup_only_after": true,
       "setup_target": "caster",
-      "setup_wait_ms": 3100,
+      "setup_wait_ms": 1600,
       "cast_power": 1373,
       "refill_power_after_setup_casts": {
         "power": 0
@@ -14730,11 +14735,12 @@
       "target": "dummy",
       "wait_ms": 1000,
       "expire_ms": 500,
-      "metric": "spell_cast_count",
+      "metric": "spell_heal_count",
       "fields": {
-        "spell": 681463
+        "spell": 681463,
+        "target": "owned_ghoul"
       },
-      "observe_source": "Effect[0] aura 354 is rewritten to SPELL_AURA_DUMMY (AscensionNecromancerContracts.cpp:57-61); LeechArmy (AscensionNecromancerEvents.cpp:47-54, called at :91-93 for own damage only) casts Fetid Ward 681463 once on the caster and once on each minion: 2 casts for one own Blight 500237 hit when one Ghoul 50073 is raised and warded, 0 without the setup casts (control)."
+      "observe_source": "Effect[0] aura 354 is rewritten to SPELL_AURA_DUMMY (AscensionNecromancerContracts.cpp:57-61); LeechArmy (AscensionNecromancerEvents.cpp:47-54, called at :91-93 for own damage only) casts Fetid Ward 681463 once on the caster and once on each minion. bind_owned raises and binds the Ghoul 50073 as owned_ghoul before the control read, and spell_heal_count targeting owned_ghoul verifies the Ghoul itself receives 681463 (0 without 680388, 1 with 680388; any wrong recipient leaves it at 0)."
     },
     {
       "spell": 680388,
@@ -14793,6 +14799,69 @@
         "source": "680388 Effect[0] 30% split across caster and 1 Ghoul (15% each) x Effect[1] 1.10 healing received = 0.165; integer truncation on 306 Blight damage gives floor(306*30/200)=45, floor(45*1.10)=49, 49/306=0.1601"
       },
       "observe_source": "EffectTriggerSpell[0] of 680388; LeechArmy (AscensionNecromancerEvents.cpp:47-54, called at :91-93 for own damage only) heals the caster and each minion for damage x 30 / (100 x (minions + 1)). With one Ghoul 50073 raised and warded, Blight 500237's 306 hit yields floor(306 x 30 / 200) = 45, raised by 680388 Effect[1] +10% healing received to floor(45 x 1.10) = 49 on the caster (ratio 49 / 306 = 0.1601 against 0.165 within 0.01)."
+    },
+    {
+      "spell": 680388,
+      "name": "Fetid Ward (split minion share)",
+      "kind": "metric_delta",
+      "variant": "split_minion",
+      "label_suffix": "split_minion",
+      "quote": "split evenly amongst them, and healing received is increased by $s2%.",
+      "expected": 49,
+      "before_expected": 0,
+      "gate_spell": 680388,
+      "gate_timing": "start",
+      "bind_owned": {
+        "entry": 50073,
+        "as": "owned_ghoul",
+        "summon": 500971,
+        "summon_wait_ms": 3100
+      },
+      "setup_casts": [
+        680388
+      ],
+      "setup_only_after": true,
+      "setup_target": "caster",
+      "setup_wait_ms": 1600,
+      "cast_power": 1373,
+      "refill_power_after_setup_casts": {
+        "power": 0
+      },
+      "phase_auras": [
+        [
+          984954,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "trigger_spell": 500237,
+      "target": "dummy",
+      "wait_ms": 1000,
+      "expire_ms": 500,
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 681463,
+        "target": "owned_ghoul"
+      },
+      "same_arm_ratio": {
+        "metric": "spell_damage_total",
+        "fields": {
+          "spell": 500237,
+          "target": "dummy"
+        },
+        "ratio": 0.165,
+        "tolerance": 0.01,
+        "least": 1,
+        "source": "680388 Effect[0] 30% split across caster and 1 Ghoul (15% each) x copied Effect[1] 1.10 healing received (WardMinionEffectMask) = 0.165; integer truncation on 306 Blight damage gives floor(306*30/200)=45, floor(45*1.10)=49, 49/306=0.1601"
+      },
+      "observe_source": "Companion to split checking the Ghoul's own bounded share: bind_owned raises and binds the Ghoul 50073 as owned_ghoul before the control read, and spell_heal_total targeting owned_ghoul verifies the warded Ghoul itself receives floor(floor(306 x 30 / 200) x 1.10) = 49 from 681463 (ratio 49 / 306 = 0.1601 against 0.165 within 0.01)."
     },
     {
       "spell": 704676,

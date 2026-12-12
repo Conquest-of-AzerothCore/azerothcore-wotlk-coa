@@ -5,7 +5,7 @@
     "all": {
       "arguments": [],
       "files": {
-        "manifest.json": "9dbd77b26f0fb1edfb1f104386f2f3686e9b633af6a77feefdfa8abcf21eac91",
+        "manifest.json": "b7197fab9b6b9e7c1f0c645328fe54c0b226b7163d2fdcdf18220aab83d74555",
         "scenarios/conformance-necromancer-behaviour-300233-metric-delta-root-ends.json": "565b202272304c9a89483e2022245f456d6645b9fd6c9f89c593d4560eff86cc",
         "scenarios/conformance-necromancer-behaviour-300233-metric-delta-root-held.json": "c5914c57831809801bd20bda350cf202c37e074e187dd802347d4b0cbf97f3cd",
         "scenarios/conformance-necromancer-behaviour-300233-metric-delta-slow-ends.json": "5f2e29ae6f63beca4f43a2b950c7d509164f46ec125c1e7678d4e6d14850b17d",
@@ -1226,7 +1226,8 @@
         "scenarios/conformance-necromancer-behaviour-680388-hit-ratio-healing-received-part-8.json": "b740ad29fbe0d22cd96a8ea6a3cc17583a0071bb02a0faeb591e02348e0bfeda",
         "scenarios/conformance-necromancer-behaviour-680388-hit-ratio-healing-received-part-9.json": "e69783e152a9d780ffbd3fcb91bae5e4d57efc9fcf4bc306ad1dd032925c98a3",
         "scenarios/conformance-necromancer-behaviour-680388-metric-delta-minion-aura.json": "290eba3b3fa905bb7cc7fe5859a11eabb4fa03e98e65fe2851d360043759ec7a",
-        "scenarios/conformance-necromancer-behaviour-680388-metric-delta-minion-heals.json": "91015c54cbb3ef3670486253458bca60c521a5154a6347f5da79c0790505f18a",
+        "scenarios/conformance-necromancer-behaviour-680388-metric-delta-minion-heals.json": "e94c22a8b036d8fcf418199b4f3f6c229b359d08eb255c7e53ee9dd184bd0f0d",
+        "scenarios/conformance-necromancer-behaviour-680388-metric-delta-split-minion.json": "001700614e521698598c8a2c225fe765e67d079e7718fded279966511b3d5bf1",
         "scenarios/conformance-necromancer-behaviour-680388-metric-delta-split.json": "5b32b665b6237f61fb1efcd49b0560ad93f9193ed5e76d3ffd4824ebbf92a89c",
         "scenarios/conformance-necromancer-behaviour-681460-metric-delta-duration.json": "d65918d92d8aabb481c28c0dd24648171f00e5f7ad22de012c1bb5a86ef06f88",
         "scenarios/conformance-necromancer-behaviour-681460-metric-delta-intellect.json": "5e3e29df02023a974bb8e329f50532139bf5be11c7bcdab12b7d98ef62d0b0eb",
@@ -1806,7 +1807,7 @@
         "scenarios/conformance-necromancer-behaviour-805675-metric-delta-ftw.json": "f0025b6de1120b985e671c7eb6b57f895441581c37c7f084fc5b2e278873aae4",
         "scenarios/conformance-necromancer-behaviour-805675-metric-delta-held.json": "42ed3a6ae52fb0b2e775a285ba5007352b68f422bc7757eb4281e2f45d475ec5",
         "scenarios/conformance-necromancer-behaviour-806086-spawn-fuse.json": "944b935c5d48cf77b483cea6cda95c42f9d803ff22995a518c0ada7939d57b90",
-        "scenarios/conformance-necromancer-behaviour-806086-summon-chase.json": "a63233dca8f4a8adeb9677460ab82606bf08b9e0bb64d4a0e5246cbd682c0557",
+        "scenarios/conformance-necromancer-behaviour-806086-summon-chase.json": "ae908939170abfbf6f51b65768488652869d81e9dd3a8ea04e4cdf3f2130417b",
         "scenarios/conformance-necromancer-behaviour-806149-hit-ratio-below-35.json": "a2290be179b15f6718c0baa8096a5816fc6581dfbbff41082b856e9999c36700",
         "scenarios/conformance-necromancer-behaviour-806149-hit-ratio-shadow.json": "b9b0f647567df01c6e43f8bc052df2b2b4cd3765b6a8792f04f25392d69d48e9",
         "scenarios/conformance-necromancer-behaviour-806321-metric-delta.json": "b77aad3c93dfb75c1bbd46df5c22f8e119ccb18b8579070b11c0a4159c7ce44e",

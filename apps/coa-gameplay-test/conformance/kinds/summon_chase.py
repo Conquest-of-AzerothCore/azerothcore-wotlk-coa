@@ -18,6 +18,7 @@ NOMINAL_MELEE_RANGE_YD = 5.0
 ENEMY_MOVE_SHARE = 0.75
 MINIMUM_MOVE_YD = 8.0
 MAXIMUM_MOVE_YD = 20.0
+PERIODIC_SPAWN_MARGIN_MS = 500
 
 
 @dataclass(frozen=True)
@@ -60,7 +61,7 @@ def summon_chase_spec(entry: dict) -> SummonChaseSpec:
     if spec.spawn_wait_ms > 0:
         if spec.casts != 1 or spec.control_casts != 1:
             raise ValueError(f'{spec.spell} {KIND} periodic spawn mode needs casts=1 and control_casts=1')
-        if spec.window_ms >= spec.fuse_ms:
+        if spec.window_ms + PERIODIC_SPAWN_MARGIN_MS >= spec.fuse_ms:
             raise ValueError(f'{spec.spell} {KIND} reads the summons before their {spec.fuse_ms} ms fuse ends them')
     elif spec.casts * spec.cast_gap_ms + spec.window_ms >= spec.fuse_ms:
         raise ValueError(f'{spec.spell} {KIND} reads the summons before their {spec.fuse_ms} ms fuse ends them')
@@ -109,7 +110,8 @@ def summon_chase_scenario(class_file: dict, spec: SummonChaseSpec) -> tuple[dict
                      'percent': FORCED_CHANCE_PERCENT}]
                  + apply_dots()
                  + [{'action': 'wait', 'label': 'control periodic ticks', 'ms': spec.spawn_wait_ms},
-                    measurement(chase_mark(spec, 'control summons'), CASTER, 'owned_creature_count', entry=spec.entry)]
+                    measurement(chase_mark(spec, 'control summons'), CASTER, 'owned_creature_summon_count',
+                                entry=spec.entry)]
                  + apply_dots()
                  + [{'action': 'learn', 'actor': CASTER, 'spell': spec.talent},
                     {'action': 'assert', 'label': 'wait for a summon to spawn', 'actor': CASTER,

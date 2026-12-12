@@ -61,6 +61,7 @@
       "level": 60,
       "health": 1000000,
       "distance": 22,
+      "spell_hit_bonus": 100,
       "stationary": true
     },
     {
@@ -153,6 +154,12 @@
       "entry": 50073,
       "equals": 1,
       "within_ms": 3000
+    },
+    {
+      "action": "bind_nearby",
+      "actor": "ward_necro",
+      "as": "ward_ghoul",
+      "entry": 50073
     },
     {
       "action": "wait",
@@ -264,8 +271,33 @@
       "equals": 49
     },
     {
+      "action": "assert",
+      "label": "Ghoul receives one split Fetid Ward heal",
+      "actor": "ward_necro",
+      "metric": "spell_heal_count",
+      "spell": 681463,
+      "target": "ward_ghoul",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "Ghoul receives split Fetid Ward heal boosted by +10%",
+      "actor": "ward_necro",
+      "metric": "spell_heal_total",
+      "spell": 681463,
+      "target": "ward_ghoul",
+      "equals": 49
+    },
+    {
       "action": "set_aura",
       "actor": "putricide_necro",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "putricide_necro",
+      "target": "put_d1",
       "spell": 823764,
       "stacks": 1
     },
@@ -602,21 +634,21 @@
       "actor": "periodic_necro",
       "spell": 806086,
       "op": 18,
-      "percent": 1000
+      "percent": 10000
     },
     {
       "action": "spell_mod_mutant",
       "actor": "periodic_necro",
       "spell": 807700,
       "op": 18,
-      "percent": 1000
+      "percent": 10000
     },
     {
       "action": "spell_mod_mutant",
       "actor": "periodic_necro",
       "spell": 561353,
       "op": 18,
-      "percent": 1000
+      "percent": 10000
     },
     {
       "action": "set_power",
