@@ -114,3 +114,14 @@ Wildcard.Synergy.LogRolls = 1
 #                     1 - (Enabled)
 
 Wildcard.FreeScrolls = 0
+
+#    Wildcard.BadLuckProtection.Rolls
+#        Description: An ability or talent rerolled away (unlearned with a Scroll of Fortune, or
+#                     skipped by Rapid Rolling) cannot be rolled again by the same specialization until
+#                     this many further rolls have been made, so the same entries do not come back
+#                     within a few rolls. Every level, scroll and rapid roll counts. A roll whose pool
+#                     would be empty because of the protection ignores it.
+#        Default:     75
+#                     0 - (Disabled)
+
+Wildcard.BadLuckProtection.Rolls = 75

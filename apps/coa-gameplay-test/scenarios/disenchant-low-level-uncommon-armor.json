@@ -1,0 +1,462 @@
+{
+  "schema": 1,
+  "name": "Disenchant: low-level uncommon armor can be disenchanted (#15003 #15004 #15008 #15010 #15014 #15019 #15025 #15027)",
+  "contract": "These uncommon armor pieces of item level 1 to 8 are disenchantable on live (the item cache sends RequiredDisenchantSkill 1) but kept DisenchantID 0, because no stock donor bracket exists below item level 5 for their slot, so Disenchant failed with 'cannot be disenchanted'. They now use bracket 1, the uncommon armor bracket for item level 5-15, which drops one stack of one or two Strange Dust 10940 or Lesser Magic Essence 10938. A character with Enchanting 300 disenchants each piece: one loot item between 10938 and 10940, one or two received, and the piece is consumed.",
+  "players": [
+    {
+      "id": "enchanter",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "location": {
+    "map": 0,
+    "x": -8949.95,
+    "y": -132.493,
+    "z": 83.5312,
+    "o": 0
+  },
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "set_skill",
+      "actor": "enchanter",
+      "skill": 333,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "learn",
+      "actor": "enchanter",
+      "spell": 13262
+    },
+    {
+      "action": "add_item",
+      "actor": "enchanter",
+      "item": 2065409
+    },
+    {
+      "action": "cast",
+      "label": "Disenchant Marauder's Belt 2065409",
+      "actor": "enchanter",
+      "spell": 13262,
+      "target_item": 2065409
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Marauder's Belt 2065409 opens a disenchant loot window with one item",
+      "actor": "enchanter",
+      "metric": "loot_count",
+      "equals": 1,
+      "within_ms": 6000
+    },
+    {
+      "action": "assert",
+      "label": "Marauder's Belt 2065409 drops from its bracket",
+      "actor": "enchanter",
+      "metric": "loot_entry",
+      "min": 10938,
+      "max": 10940
+    },
+    {
+      "action": "collect_loot",
+      "actor": "enchanter"
+    },
+    {
+      "action": "assert",
+      "label": "Marauder's Belt 2065409 gives the bracket's stack size",
+      "actor": "enchanter",
+      "metric": "loot_received",
+      "min": 1,
+      "max": 2
+    },
+    {
+      "action": "close_loot",
+      "actor": "enchanter"
+    },
+    {
+      "action": "assert",
+      "label": "closing the loot window consumes Marauder's Belt 2065409",
+      "actor": "enchanter",
+      "metric": "item_count",
+      "item": 2065409,
+      "equals": 0,
+      "within_ms": 2000
+    },
+    {
+      "action": "add_item",
+      "actor": "enchanter",
+      "item": 824385
+    },
+    {
+      "action": "cast",
+      "label": "Disenchant Forsaken Tome 824385",
+      "actor": "enchanter",
+      "spell": 13262,
+      "target_item": 824385
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Forsaken Tome 824385 opens a disenchant loot window with one item",
+      "actor": "enchanter",
+      "metric": "loot_count",
+      "equals": 1,
+      "within_ms": 6000
+    },
+    {
+      "action": "assert",
+      "label": "Forsaken Tome 824385 drops from its bracket",
+      "actor": "enchanter",
+      "metric": "loot_entry",
+      "min": 10938,
+      "max": 10940
+    },
+    {
+      "action": "collect_loot",
+      "actor": "enchanter"
+    },
+    {
+      "action": "assert",
+      "label": "Forsaken Tome 824385 gives the bracket's stack size",
+      "actor": "enchanter",
+      "metric": "loot_received",
+      "min": 1,
+      "max": 2
+    },
+    {
+      "action": "close_loot",
+      "actor": "enchanter"
+    },
+    {
+      "action": "assert",
+      "label": "closing the loot window consumes Forsaken Tome 824385",
+      "actor": "enchanter",
+      "metric": "item_count",
+      "item": 824385,
+      "equals": 0,
+      "within_ms": 2000
+    },
+    {
+      "action": "add_item",
+      "actor": "enchanter",
+      "item": 824383
+    },
+    {
+      "action": "cast",
+      "label": "Disenchant Old Gardening Gloves 824383",
+      "actor": "enchanter",
+      "spell": 13262,
+      "target_item": 824383
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Old Gardening Gloves 824383 opens a disenchant loot window with one item",
+      "actor": "enchanter",
+      "metric": "loot_count",
+      "equals": 1,
+      "within_ms": 6000
+    },
+    {
+      "action": "assert",
+      "label": "Old Gardening Gloves 824383 drops from its bracket",
+      "actor": "enchanter",
+      "metric": "loot_entry",
+      "min": 10938,
+      "max": 10940
+    },
+    {
+      "action": "collect_loot",
+      "actor": "enchanter"
+    },
+    {
+      "action": "assert",
+      "label": "Old Gardening Gloves 824383 gives the bracket's stack size",
+      "actor": "enchanter",
+      "metric": "loot_received",
+      "min": 1,
+      "max": 2
+    },
+    {
+      "action": "close_loot",
+      "actor": "enchanter"
+    },
+    {
+      "action": "assert",
+      "label": "closing the loot window consumes Old Gardening Gloves 824383",
+      "actor": "enchanter",
+      "metric": "item_count",
+      "item": 824383,
+      "equals": 0,
+      "within_ms": 2000
+    },
+    {
+      "action": "add_item",
+      "actor": "enchanter",
+      "item": 450512
+    },
+    {
+      "action": "cast",
+      "label": "Disenchant Defias Special Bucket 450512",
+      "actor": "enchanter",
+      "spell": 13262,
+      "target_item": 450512
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Defias Special Bucket 450512 opens a disenchant loot window with one item",
+      "actor": "enchanter",
+      "metric": "loot_count",
+      "equals": 1,
+      "within_ms": 6000
+    },
+    {
+      "action": "assert",
+      "label": "Defias Special Bucket 450512 drops from its bracket",
+      "actor": "enchanter",
+      "metric": "loot_entry",
+      "min": 10938,
+      "max": 10940
+    },
+    {
+      "action": "collect_loot",
+      "actor": "enchanter"
+    },
+    {
+      "action": "assert",
+      "label": "Defias Special Bucket 450512 gives the bracket's stack size",
+      "actor": "enchanter",
+      "metric": "loot_received",
+      "min": 1,
+      "max": 2
+    },
+    {
+      "action": "close_loot",
+      "actor": "enchanter"
+    },
+    {
+      "action": "assert",
+      "label": "closing the loot window consumes Defias Special Bucket 450512",
+      "actor": "enchanter",
+      "metric": "item_count",
+      "item": 450512,
+      "equals": 0,
+      "within_ms": 2000
+    },
+    {
+      "action": "add_item",
+      "actor": "enchanter",
+      "item": 450675
+    },
+    {
+      "action": "cast",
+      "label": "Disenchant Lily Corsage 450675",
+      "actor": "enchanter",
+      "spell": 13262,
+      "target_item": 450675
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Lily Corsage 450675 opens a disenchant loot window with one item",
+      "actor": "enchanter",
+      "metric": "loot_count",
+      "equals": 1,
+      "within_ms": 6000
+    },
+    {
+      "action": "assert",
+      "label": "Lily Corsage 450675 drops from its bracket",
+      "actor": "enchanter",
+      "metric": "loot_entry",
+      "min": 10938,
+      "max": 10940
+    },
+    {
+      "action": "collect_loot",
+      "actor": "enchanter"
+    },
+    {
+      "action": "assert",
+      "label": "Lily Corsage 450675 gives the bracket's stack size",
+      "actor": "enchanter",
+      "metric": "loot_received",
+      "min": 1,
+      "max": 2
+    },
+    {
+      "action": "close_loot",
+      "actor": "enchanter"
+    },
+    {
+      "action": "assert",
+      "label": "closing the loot window consumes Lily Corsage 450675",
+      "actor": "enchanter",
+      "metric": "item_count",
+      "item": 450675,
+      "equals": 0,
+      "within_ms": 2000
+    },
+    {
+      "action": "add_item",
+      "actor": "enchanter",
+      "item": 450514
+    },
+    {
+      "action": "cast",
+      "label": "Disenchant Deadman Walkers 450514",
+      "actor": "enchanter",
+      "spell": 13262,
+      "target_item": 450514
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Deadman Walkers 450514 opens a disenchant loot window with one item",
+      "actor": "enchanter",
+      "metric": "loot_count",
+      "equals": 1,
+      "within_ms": 6000
+    },
+    {
+      "action": "assert",
+      "label": "Deadman Walkers 450514 drops from its bracket",
+      "actor": "enchanter",
+      "metric": "loot_entry",
+      "min": 10938,
+      "max": 10940
+    },
+    {
+      "action": "collect_loot",
+      "actor": "enchanter"
+    },
+    {
+      "action": "assert",
+      "label": "Deadman Walkers 450514 gives the bracket's stack size",
+      "actor": "enchanter",
+      "metric": "loot_received",
+      "min": 1,
+      "max": 2
+    },
+    {
+      "action": "close_loot",
+      "actor": "enchanter"
+    },
+    {
+      "action": "assert",
+      "label": "closing the loot window consumes Deadman Walkers 450514",
+      "actor": "enchanter",
+      "metric": "item_count",
+      "item": 450514,
+      "equals": 0,
+      "within_ms": 2000
+    },
+    {
+      "action": "add_item",
+      "actor": "enchanter",
+      "item": 450657
+    },
+    {
+      "action": "cast",
+      "label": "Disenchant Water Wraps 450657",
+      "actor": "enchanter",
+      "spell": 13262,
+      "target_item": 450657
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Water Wraps 450657 opens a disenchant loot window with one item",
+      "actor": "enchanter",
+      "metric": "loot_count",
+      "equals": 1,
+      "within_ms": 6000
+    },
+    {
+      "action": "assert",
+      "label": "Water Wraps 450657 drops from its bracket",
+      "actor": "enchanter",
+      "metric": "loot_entry",
+      "min": 10938,
+      "max": 10940
+    },
+    {
+      "action": "collect_loot",
+      "actor": "enchanter"
+    },
+    {
+      "action": "assert",
+      "label": "Water Wraps 450657 gives the bracket's stack size",
+      "actor": "enchanter",
+      "metric": "loot_received",
+      "min": 1,
+      "max": 2
+    },
+    {
+      "action": "close_loot",
+      "actor": "enchanter"
+    },
+    {
+      "action": "assert",
+      "label": "closing the loot window consumes Water Wraps 450657",
+      "actor": "enchanter",
+      "metric": "item_count",
+      "item": 450657,
+      "equals": 0,
+      "within_ms": 2000
+    },
+    {
+      "action": "add_item",
+      "actor": "enchanter",
+      "item": 660053
+    },
+    {
+      "action": "cast",
+      "label": "Disenchant Fleshsewn Robes 660053",
+      "actor": "enchanter",
+      "spell": 13262,
+      "target_item": 660053
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Fleshsewn Robes 660053 opens a disenchant loot window with one item",
+      "actor": "enchanter",
+      "metric": "loot_count",
+      "equals": 1,
+      "within_ms": 6000
+    },
+    {
+      "action": "assert",
+      "label": "Fleshsewn Robes 660053 drops from its bracket",
+      "actor": "enchanter",
+      "metric": "loot_entry",
+      "min": 10938,
+      "max": 10940
+    },
+    {
+      "action": "collect_loot",
+      "actor": "enchanter"
+    },
+    {
+      "action": "assert",
+      "label": "Fleshsewn Robes 660053 gives the bracket's stack size",
+      "actor": "enchanter",
+      "metric": "loot_received",
+      "min": 1,
+      "max": 2
+    },
+    {
+      "action": "close_loot",
+      "actor": "enchanter"
+    },
+    {
+      "action": "assert",
+      "label": "closing the loot window consumes Fleshsewn Robes 660053",
+      "actor": "enchanter",
+      "metric": "item_count",
+      "item": 660053,
+      "equals": 0,
+      "within_ms": 2000
+    }
+  ]
+}

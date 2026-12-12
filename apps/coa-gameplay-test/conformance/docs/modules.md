@@ -21,7 +21,9 @@
   with; `spell_dbc_sha256(dbc_dir)` hashes a set's `Spell.dbc` and `server_dbc_dir(dbc_dir)` /
   `require_server_sha(sha, source)` raise `DbcSetMismatch` for a set other than the server's (`load_class_file`
   applies it to a class file's `dbc_dir`); `load_fixture_class_file` reads the frozen copies of `fixtures/classes/`
-  that the tool tests use (ADR 0580). Its name shadows the standard library `profile`: run the package from its own directory.
+  that the tool tests use (ADR 0580). Both parse each class file once per process while its text is unchanged and
+  return a fresh copy on every call (ADR 1691). Its name shadows the standard library `profile`: run the package
+  from its own directory.
 - `kinds/`: one module per behaviour kind that is not built into `behaviours.py`, found at run time
   (`kinds.kind_modules()`); see [Behaviour kind modules](behaviour-scenarios.md#behaviour-kind-modules) (ADR 0581).
 - `metric_delta_options/`: one module per `metric_delta` option that is not a `MetricDeltaSpec` field

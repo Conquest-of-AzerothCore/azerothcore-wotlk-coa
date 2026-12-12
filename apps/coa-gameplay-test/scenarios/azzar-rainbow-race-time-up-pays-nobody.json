@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "name": "Azzar Rainbow Race closed by time pays racers who did not finish nothing and opens the exit portal",
+  "contract": "A two-player group starts the race (.azzar rainbowrace session start by the administrator leader, security 3), is readied, seated and released. The race is ended with .azzar rainbowrace round end, which announces 'Time's up!' and closes it without finishers: neither racer gets an Azzar Faire Ticket 558530, First Match 90142 or Rainbow Race credit 379171 on quest 1650229, and both stay held in their karts for the podium. Skipping the podium drops the karts and summons the exit portal 9997810; .azzar rainbowrace session stop sends both racers back to the Faire.",
+  "timeout_ms": 120000,
+  "location": {
+    "map": 909,
+    "x": -1783.32,
+    "y": -12080.17,
+    "z": 62.6,
+    "o": 3.61
+  },
+  "players": [
+    { "id": "lead", "race": 1, "class": 1, "level": 80, "security": 3 },
+    { "id": "second", "race": 1, "class": 1, "level": 80 }
+  ],
+  "steps": [
+    { "action": "group", "label": "Second joins the party", "actor": "lead", "target": "second" },
+    { "action": "prepare_quest", "label": "Second holds the Rainbow Race quest", "actor": "second", "quest": 1650229, "complete": false },
+    { "action": "command", "label": "Start the race for the group", "actor": "lead", "command": ".azzar rainbowrace session start" },
+    { "action": "assert", "label": "Lead arrived", "actor": "lead", "metric": "map_id", "equals": 960, "within_ms": 15000 },
+    { "action": "assert", "label": "Second arrived", "actor": "second", "metric": "map_id", "equals": 960, "within_ms": 15000 },
+    { "action": "assert", "label": "The lobby opens", "actor": "lead", "metric": "area_message_contains", "text": "Talk to Brumm when you are ready!", "equals": 1, "within_ms": 15000 },
+    { "action": "command", "label": "Ready everyone", "actor": "lead", "command": ".azzar rainbowrace round ready" },
+    { "action": "assert", "label": "Lead seated", "actor": "lead", "metric": "vehicle_base_entry", "equals": 99550, "within_ms": 5000 },
+    { "action": "command", "label": "Skip the countdown", "actor": "lead", "command": ".azzar rainbowrace round countdown skip" },
+    { "action": "assert", "label": "The race starts", "actor": "second", "metric": "area_message_contains", "text": "Countdown finished!", "equals": 1, "within_ms": 3000 },
+    { "action": "command", "label": "End the race", "actor": "lead", "command": ".azzar rainbowrace round end" },
+    { "action": "assert", "label": "Time is up", "actor": "second", "metric": "area_message_contains", "text": "Time's up!", "equals": 1, "within_ms": 2000 },
+    { "action": "assert", "label": "Lead gets no tickets", "actor": "lead", "metric": "item_count", "item": 558530, "equals": 0 },
+    { "action": "assert", "label": "Second gets no tickets", "actor": "second", "metric": "item_count", "item": 558530, "equals": 0 },
+    { "action": "assert", "label": "Second gets no First Match", "actor": "second", "metric": "has_achievement", "achievement": 90142, "equals": 0 },
+    { "action": "assert", "label": "Second gets no quest credit", "actor": "second", "metric": "quest_objective_count", "quest": 1650229, "index": 0, "equals": 0 },
+    { "action": "assert", "label": "Second is held in the kart", "actor": "second", "metric": "vehicle_base_entry", "equals": 99550 },
+    { "action": "command", "label": "Skip the podium", "actor": "lead", "command": ".azzar rainbowrace round podium skip" },
+    { "action": "assert", "label": "Second is out of the kart", "actor": "second", "metric": "vehicle_base_entry", "equals": 0, "within_ms": 3000 },
+    { "action": "assert", "label": "The exit portal is up", "actor": "lead", "metric": "nearby_creature_count", "entry": 9997810, "equals": 1, "within_ms": 3000 },
+    { "action": "command", "label": "Close the race", "actor": "lead", "command": ".azzar rainbowrace session stop" },
+    { "action": "assert", "label": "Lead is back at the Faire", "actor": "lead", "metric": "map_id", "equals": 909, "within_ms": 15000 },
+    { "action": "assert", "label": "Second is back at the Faire", "actor": "second", "metric": "map_id", "equals": 909, "within_ms": 15000 }
+  ]
+}

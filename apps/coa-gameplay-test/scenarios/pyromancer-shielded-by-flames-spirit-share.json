@@ -1,0 +1,416 @@
+{
+  "schema": 1,
+  "name": "Pyromancer: Shielded by Flames adds 30% of the caster's Spirit to the shield",
+  "contract": "Shielded by Flames 704275 (Spell.dbc /srv/coa/server-data/dbc): 'Healing critical strikes now apply an absorption shield to allies equal to $s1% of the healing done for $704277d.' ($s1 = 30). 704277 effect 0 is SPELL_AURA_SCHOOL_ABSORB, BasePoints -1, DieSides 1, RealPointsPerLevel 1.5, BaseLevel 29: level term 46 at level 60 (ruling Q-py-2 A). Live logs (R-2 and its counter-review, mentor M-2e-1) size the shield as int(30% x whole heal) + 46 + int(k x caster total Spirit); owner answer Q-py-7 A (2026-12-07) sets k = 0.30 (ADR 0038). The caster (Human, 100000 spell critical strike rating) heals a grouped damaged ally with Ember Touch 572894 three times: at its own Spirit (130.x), with Divine Spirit 48073 raised to +1000 (Spirit 1160.x), and with spell power aura 10030 (+1000 spell and healing power, Spirit back to 130.x). Controls pin the whole and exact Spirit, so int(0.30 x Spirit) is 39 and 348; a reference unit holds 704277 at 46 + 39 = 85 and 46 + 348 = 394. Each arm asserts (shield - reference) / heal between 0.298 and 0.3001, i.e. 30% of the heal within 1. Before the fix the shield had no Spirit term: arm 1 gave (shield - 85) / heal near 0.26 and arm 2 near 0.17.",
+  "timeout_ms": 60000,
+  "players": [
+    {
+      "id": "caster",
+      "race": 1,
+      "class": 24,
+      "level": 60,
+      "spell_crit_rating": 100000
+    },
+    {
+      "id": "ally",
+      "race": 1,
+      "class": 24,
+      "level": 60
+    },
+    {
+      "id": "reference",
+      "race": 1,
+      "class": 24,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let spawn AI and level scaling settle",
+      "ms": 5000
+    },
+    {
+      "action": "group",
+      "actor": "caster",
+      "target": "ally"
+    },
+    {
+      "action": "learn",
+      "actor": "caster",
+      "spell": 572894
+    },
+    {
+      "action": "learn",
+      "actor": "caster",
+      "spell": 704275
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the caster's Spirit is 130 without a Spirit aura",
+      "actor": "caster",
+      "metric": "stat",
+      "stat": 4,
+      "equals": 130
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the caster's exact Spirit lies in [130, 130.99], so int(0.30 x Spirit) is fixed",
+      "actor": "caster",
+      "metric": "stat_exact",
+      "stat": 4,
+      "min": 130,
+      "max": 130.99
+    },
+    {
+      "action": "set_aura",
+      "actor": "reference",
+      "spell": 704277,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: 704277 applied without a heal holds its own level term, 46 at level 60",
+      "actor": "reference",
+      "metric": "aura_amount",
+      "spell": 704277,
+      "effect": 0,
+      "equals": 46
+    },
+    {
+      "action": "set_aura",
+      "actor": "reference",
+      "spell": 704277,
+      "stacks": 1,
+      "effect": 0,
+      "amount": 85,
+      "label": "Reference: level term 46 + int(0.30 x 130.x Spirit) = 46 + 39"
+    },
+    {
+      "action": "snapshot",
+      "label": "fixed_s1",
+      "actor": "reference",
+      "metric": "aura_amount",
+      "spell": 704277,
+      "effect": 0,
+      "save_as": "fixed_s1"
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 807533,
+      "stacks": 3
+    },
+    {
+      "action": "set_health",
+      "actor": "ally",
+      "value": 1000,
+      "maximum": 30000
+    },
+    {
+      "action": "cast",
+      "label": "Ember Touch on the damaged ally (Spirit 130)",
+      "actor": "caster",
+      "spell": 572894,
+      "target": "ally"
+    },
+    {
+      "action": "wait",
+      "label": "Let the heal land and the 1.5 s global cooldown end",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Ember Touch 1 is critical",
+      "actor": "caster",
+      "metric": "spell_heal_count",
+      "spell": 572894,
+      "target": "ally",
+      "critical": true,
+      "equals": 1
+    },
+    {
+      "action": "snapshot",
+      "label": "heal_1",
+      "actor": "caster",
+      "metric": "spell_heal_total",
+      "spell": 572894,
+      "target": "ally",
+      "save_as": "heal_1"
+    },
+    {
+      "action": "snapshot",
+      "label": "heal_total_1",
+      "actor": "caster",
+      "metric": "spell_heal_total",
+      "spell": 572894,
+      "target": "ally",
+      "save_as": "heal_total_1"
+    },
+    {
+      "action": "assert",
+      "label": "Ember Touch 1 applies Shielded by Flames",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 704277,
+      "caster": "caster",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The shield is int(30% x heal) + 46 + int(0.30 x Spirit) (within 1)",
+      "actor": "ally",
+      "metric": "aura_amount",
+      "spell": 704277,
+      "effect": 0,
+      "relative_to": "fixed_s1",
+      "ratio_to": "heal_1",
+      "min": 0.298,
+      "max": 0.3001
+    },
+    {
+      "action": "set_aura",
+      "actor": "ally",
+      "spell": 704277,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 48073,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 48073,
+      "stacks": 1,
+      "effect": 0,
+      "amount": 1000,
+      "label": "Divine Spirit raised to +1000 Spirit"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the caster's Spirit is 1160 with +1000 Spirit (the Human +3% Spirit applies)",
+      "actor": "caster",
+      "metric": "stat",
+      "stat": 4,
+      "equals": 1160
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the caster's exact Spirit lies in [1160, 1160.99], so int(0.30 x Spirit) is fixed",
+      "actor": "caster",
+      "metric": "stat_exact",
+      "stat": 4,
+      "min": 1160,
+      "max": 1160.99
+    },
+    {
+      "action": "set_aura",
+      "actor": "reference",
+      "spell": 704277,
+      "stacks": 1,
+      "effect": 0,
+      "amount": 394,
+      "label": "Reference: level term 46 + int(0.30 x 1160.x Spirit) = 46 + 348"
+    },
+    {
+      "action": "snapshot",
+      "label": "fixed_s2",
+      "actor": "reference",
+      "metric": "aura_amount",
+      "spell": 704277,
+      "effect": 0,
+      "save_as": "fixed_s2"
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 807533,
+      "stacks": 3
+    },
+    {
+      "action": "set_health",
+      "actor": "ally",
+      "value": 1000,
+      "maximum": 30000
+    },
+    {
+      "action": "cast",
+      "label": "Ember Touch on the damaged ally (Spirit 1160)",
+      "actor": "caster",
+      "spell": 572894,
+      "target": "ally"
+    },
+    {
+      "action": "wait",
+      "label": "Let the heal land and the 1.5 s global cooldown end",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Ember Touch 2 is critical",
+      "actor": "caster",
+      "metric": "spell_heal_count",
+      "spell": 572894,
+      "target": "ally",
+      "critical": true,
+      "equals": 2
+    },
+    {
+      "action": "snapshot",
+      "label": "heal_2",
+      "actor": "caster",
+      "metric": "spell_heal_total",
+      "spell": 572894,
+      "target": "ally",
+      "save_as": "heal_2",
+      "relative_to": "heal_total_1"
+    },
+    {
+      "action": "snapshot",
+      "label": "heal_total_2",
+      "actor": "caster",
+      "metric": "spell_heal_total",
+      "spell": 572894,
+      "target": "ally",
+      "save_as": "heal_total_2"
+    },
+    {
+      "action": "assert",
+      "label": "Ember Touch 2 applies Shielded by Flames",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 704277,
+      "caster": "caster",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "With more Spirit the shield grows by int(0.30 x 1160.x) - int(0.30 x 130.x) = 309 beyond 30% of the heal (within 1)",
+      "actor": "ally",
+      "metric": "aura_amount",
+      "spell": 704277,
+      "effect": 0,
+      "relative_to": "fixed_s2",
+      "ratio_to": "heal_2",
+      "min": 0.298,
+      "max": 0.3001
+    },
+    {
+      "action": "set_aura",
+      "actor": "ally",
+      "spell": 704277,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 48073,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 10030,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the caster's Spirit is 130 with +1000 spell power",
+      "actor": "caster",
+      "metric": "stat",
+      "stat": 4,
+      "equals": 130
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the caster's exact Spirit lies in [130, 130.99], so int(0.30 x Spirit) is fixed",
+      "actor": "caster",
+      "metric": "stat_exact",
+      "stat": 4,
+      "min": 130,
+      "max": 130.99
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the caster has at least 1000 Fire healing power",
+      "actor": "caster",
+      "metric": "healing_power",
+      "school": 2,
+      "min": 1000
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 807533,
+      "stacks": 3
+    },
+    {
+      "action": "set_health",
+      "actor": "ally",
+      "value": 1000,
+      "maximum": 30000
+    },
+    {
+      "action": "cast",
+      "label": "Ember Touch on the damaged ally (+1000 spell power)",
+      "actor": "caster",
+      "spell": 572894,
+      "target": "ally"
+    },
+    {
+      "action": "wait",
+      "label": "Let the heal land and the 1.5 s global cooldown end",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Ember Touch 3 is critical",
+      "actor": "caster",
+      "metric": "spell_heal_count",
+      "spell": 572894,
+      "target": "ally",
+      "critical": true,
+      "equals": 3
+    },
+    {
+      "action": "snapshot",
+      "label": "heal_3",
+      "actor": "caster",
+      "metric": "spell_heal_total",
+      "spell": 572894,
+      "target": "ally",
+      "save_as": "heal_3",
+      "relative_to": "heal_total_2"
+    },
+    {
+      "action": "assert",
+      "label": "Ember Touch 3 applies Shielded by Flames",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 704277,
+      "caster": "caster",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "Spell power changes the heal only: the part beyond 30% of the heal stays 46 + int(0.30 x Spirit) (within 1)",
+      "actor": "ally",
+      "metric": "aura_amount",
+      "spell": 704277,
+      "effect": 0,
+      "relative_to": "fixed_s1",
+      "ratio_to": "heal_3",
+      "min": 0.298,
+      "max": 0.3001
+    },
+    {
+      "action": "set_aura",
+      "actor": "ally",
+      "spell": 704277,
+      "stacks": 0
+    }
+  ]
+}

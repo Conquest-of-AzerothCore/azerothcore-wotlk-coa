@@ -9,15 +9,23 @@ class Map;
 
 namespace Ascension::BattleResurrection
 {
-constexpr std::uint32_t LargeRaidPlayers = 20;
+constexpr std::uint32_t MediumRaidPlayers = 16;
+constexpr std::uint32_t LargeRaidPlayers = 25;
 constexpr std::uint32_t SmallRaidCharges = 1;
-constexpr std::uint32_t LargeRaidCharges = 2;
+constexpr std::uint32_t MediumRaidCharges = 2;
+constexpr std::uint32_t LargeRaidCharges = 3;
 constexpr std::uint32_t MythicPlusCharges = 1;
 
 constexpr std::uint32_t RaidCharges(std::uint32_t players)
 {
-    return players >= LargeRaidPlayers ? LargeRaidCharges : SmallRaidCharges;
+    if (players >= LargeRaidPlayers)
+        return LargeRaidCharges;
+
+    return players >= MediumRaidPlayers ? MediumRaidCharges : SmallRaidCharges;
 }
+
+void SetEncounterCharges(std::uint32_t mapId, std::uint32_t bossId, std::uint32_t charges);
+std::uint32_t EncounterCharges(std::uint32_t mapId, std::uint32_t bossId, std::uint32_t players);
 
 class Budget
 {
@@ -48,6 +56,7 @@ private:
 };
 
 void StartMythicPlusRun(Map* map);
+void StartEncounter(Map* map, std::uint32_t bossId);
 }
 
 #endif

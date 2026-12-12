@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "Splitting Time adds 2 additional targets to Crystal Cannon (#1089)",
-  "contract": "Splitting Time 706130 carries SPELL_AURA_ADD_FLAT_MODIFIER (107) with EffectMiscValue SpellModOp SPELLMOD_JUMP_TARGETS (17) and EffectSpellClassMask word2 bit 0x1000, matching Crystal Cannon 560134's own SpellFamilyFlags word2 (4096). EffectBasePoints 1 resolves to 2 with DieSides 1.",
+  "contract": "Splitting Time 706130 carries SPELL_AURA_ADD_FLAT_MODIFIER (107) with EffectMiscValue SpellModOp SPELLMOD_JUMP_TARGETS (17) and EffectSpellClassMask word2 bit 0x1000, matching Crystal Cannon 560134's own SpellFamilyFlags word2 (4096). EffectBasePoints 1 resolves to 2 with DieSides 1. Crystal Cannon 560134 has EffectChainTarget 0, so the engine counts the jump-target modifier as the whole target count; the class contract adds 1 for the primary target (class ADR 0029, ApplySplittingTimeTargetContract): without Flux Emitter the modifier reads 3, the primary and 2 additional targets.",
   "timeout_ms": 60000,
   "players": [
     { "id": "control", "race": 1, "class": 22, "level": 80 },
@@ -22,13 +22,13 @@
     },
     {
       "action": "assert",
-      "label": "Crystal Cannon gains 2 additional targets with the talent",
+      "label": "Crystal Cannon gains 2 additional targets with the talent (modifier 3 with the primary, class ADR 0029)",
       "actor": "talent",
       "metric": "spell_modifier",
       "spell": 560134,
       "op": 17,
       "base": 0,
-      "equals": 2
+      "equals": 3
     }
   ]
 }

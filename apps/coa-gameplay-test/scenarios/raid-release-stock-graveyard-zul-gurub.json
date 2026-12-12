@@ -1,0 +1,87 @@
+{
+  "schema": 1,
+  "name": "Raid release: Release Spirit in Zul'Gurub out of a fight sends the ghost to the stock graveyard",
+  "contract": [
+    "Round 14 (user, 2026-12-04, \"like Ascension\"): in a raid that has a graveyard, Release Spirit works as stock.",
+    "Zul'Gurub (zone 1977) maps to graveyard 389, Northern Stranglethorn (map 0, -11542.6, -228.637), in coa_world",
+    "graveyard_zone. A player who dies there with no fight going on and releases becomes a ghost at that graveyard,",
+    "not revived inside the instance."
+  ],
+  "timeout_ms": 90000,
+  "location": {
+    "map": 0,
+    "x": -8914.0,
+    "y": -133.0,
+    "z": 80.6
+  },
+  "players": [
+    {
+      "id": "fallen",
+      "race": 4,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "teleport",
+      "actor": "fallen",
+      "map": 309,
+      "x": -11518.0,
+      "y": -1275.5,
+      "z": 79.66,
+      "o": 0.0,
+      "ignore_access": true
+    },
+    {
+      "action": "wait",
+      "label": "Let the transfer finish",
+      "ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the player is in Zul'Gurub",
+      "actor": "fallen",
+      "metric": "map_id",
+      "equals": 309
+    },
+    {
+      "action": "die",
+      "actor": "fallen"
+    },
+    {
+      "action": "release_spirit",
+      "label": "No fight goes on, so Release is accepted",
+      "actor": "fallen"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the ghost leaves the instance",
+      "actor": "fallen",
+      "metric": "map_id",
+      "equals": 0,
+      "within_ms": 8000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: at graveyard 389",
+      "actor": "fallen",
+      "metric": "point_distance_2d",
+      "x": -11542.6,
+      "y": -228.637,
+      "max": 5,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: as a ghost, not revived",
+      "actor": "fallen",
+      "metric": "alive",
+      "equals": 0
+    }
+  ]
+}

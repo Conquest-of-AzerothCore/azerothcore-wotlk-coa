@@ -26,7 +26,8 @@ one applies and where this repository's rules override it.
   README describes.
 - **GitHub Copilot** — reads `AGENTS.md` natively. Code review also reads
   `.github/copilot-instructions.md`; custom agent profiles live in `.github/agents/`.
-- **Any other agent** — point it at `AGENTS.md` through its own entry file (`GEMINI.md`, `.cursorrules`, …) and
+- **Gemini CLI** — reads `GEMINI.md`, which imports `AGENTS.md` and, through it, `rules/*.md`.
+- **Any other agent** — point it at `AGENTS.md` through its own entry file (`.cursorrules`, …) and
   have it read `.agents/rules/` before starting.
 
 To add a rule file: create it in `rules/` and link it from the Rules section of `AGENTS.md` with an `@` reference.

@@ -1,0 +1,5 @@
+[worldserver]
+
+# 1 shows the Azzar Faire tent portals in Stormwind and Orgrimmar, 0 hides them.
+# Dawnrise Island itself stays open. ".reload config" applies a change to the portals at once.
+AzzarFaire.Enable = 1

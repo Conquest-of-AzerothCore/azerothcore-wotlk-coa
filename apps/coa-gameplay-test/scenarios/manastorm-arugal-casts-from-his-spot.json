@@ -1,0 +1,167 @@
+{
+  "schema": 1,
+  "name": "Manastorm Shadowfang Keep: Archmage Arugal casts from his spot at a player across the lair",
+  "contract": [
+    "#12621: Archmage Arugal (4275) is a caster who stands at his desk and moves only by Shadow Port. Wrath of Arugal",
+    "(2102677) keeps its Spell.dbc range and ignores line of sight. Since 2026-12-06 the rule that he never walks in",
+    "combat applies only in Manastorm: mod-manastorm-endless disables his combat movement on aggro there, and SmartAI",
+    "row 9015 that did it on every mode is gone. The test stays in the lane's own phase and summons Arugal there, so",
+    "the native Arugal of phase 1 stays out of sight; the summon runs the same SmartAI, leash and Manastorm hook as",
+    "his spawn. The two steps inside move p 5 yards south each: Manastorm stops the combat of a player within 8 yards",
+    "of the stage entrance (game_tele 2115, -109.05, 2159.22), so p crosses the lair at y 2142, 17 yards from it."
+  ],
+  "timeout_ms": 60000,
+  "location": {
+    "map": 0,
+    "x": -8914.0,
+    "y": -133.0,
+    "z": 80.6,
+    "o": 0.0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 5,
+      "class": 23,
+      "level": 60,
+      "security": 2,
+      "melee_hit_rating": 10000
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "add_item",
+      "actor": "p",
+      "item": 25
+    },
+    {
+      "action": "equip",
+      "actor": "p",
+      "item": 25,
+      "slot": 15
+    },
+    {
+      "action": "command",
+      "actor": "p",
+      "command": ".manastorm segment test 49"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: p entered a private Manastorm Shadowfang Keep",
+      "actor": "p",
+      "metric": "private_instance",
+      "within_ms": 10000,
+      "equals": 1
+    },
+    {
+      "action": "teleport",
+      "label": "p walks to Arugal's lair inside the Manastorm instance",
+      "actor": "p",
+      "map": 33,
+      "x": -76.0,
+      "y": 2152.0,
+      "z": 155.8,
+      "o": 3.0
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: leaving the preparation bubble clears its safety aura",
+      "actor": "p",
+      "metric": "aura",
+      "spell": 93307,
+      "within_ms": 3000,
+      "equals": 0
+    },
+    {
+      "action": "wait",
+      "ms": 2500
+    },
+    {
+      "action": "set_health",
+      "actor": "p",
+      "value": 50000000,
+      "maximum": 50000000
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "as": "arugal",
+      "entry": 4275,
+      "distance": 3
+    },
+    {
+      "action": "attack",
+      "actor": "p",
+      "target": "arugal"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Arugal is in combat",
+      "actor": "arugal",
+      "metric": "combat",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "relocate",
+      "label": "p steps 18 yards west and 5 south, staying in combat",
+      "actor": "p",
+      "dx": -18.0,
+      "dy": -5.0
+    },
+    {
+      "action": "relocate",
+      "label": "p steps another 18 yards west and 5 south, across the lair",
+      "actor": "p",
+      "dx": -18.0,
+      "dy": -5.0
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: p stands inside the lair, more than 30 yards from Arugal",
+      "actor": "p",
+      "metric": "distance",
+      "target": "arugal",
+      "min": 33,
+      "within_ms": 1000
+    },
+    {
+      "action": "snapshot",
+      "actor": "p",
+      "metric": "health",
+      "save_as": "health_at_door"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "Arugal does not walk toward p",
+      "actor": "arugal",
+      "metric": "moving",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Arugal is still more than 30 yards from p",
+      "actor": "p",
+      "metric": "distance",
+      "target": "arugal",
+      "min": 33
+    },
+    {
+      "action": "assert",
+      "label": "Wrath of Arugal reaches p across the lair",
+      "actor": "p",
+      "metric": "health",
+      "relative_to": "health_at_door",
+      "max": -1,
+      "within_ms": 6000
+    }
+  ]
+}

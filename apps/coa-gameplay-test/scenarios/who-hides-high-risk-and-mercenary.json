@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "name": "Who hides High-Risk players from the opposite faction and Mercenaries from everyone",
+  "contract": "A native Who response omits a High-Risk player of the opposite faction and a Mercenary of any faction, unless the viewer and that player have each other as friends; High-Risk players of the viewer's own faction stay listed, a Mercenary still sees themself, and a GM account sees everyone.",
+  "players": [
+    { "id": "viewer", "race": 1, "class": 1, "level": 20 },
+    { "id": "ally_risk", "race": 1, "class": 1, "level": 20 },
+    { "id": "horde_risk", "race": 2, "class": 1, "level": 20 },
+    { "id": "ally_merc", "race": 1, "class": 1, "level": 20 },
+    { "id": "horde_mutual", "race": 2, "class": 1, "level": 20 },
+    { "id": "horde_one_way", "race": 2, "class": 1, "level": 20 },
+    { "id": "gm", "race": 1, "class": 1, "level": 20, "security": 3 }
+  ],
+  "steps": [
+    { "action": "wait", "ms": 3000 },
+    { "action": "set_aura", "actor": "ally_risk", "spell": 1004019, "stacks": 1 },
+    { "action": "set_aura", "actor": "horde_risk", "spell": 1004019, "stacks": 1 },
+    { "action": "set_aura", "actor": "ally_merc", "spell": 1004019, "stacks": 1 },
+    { "action": "set_aura", "actor": "ally_merc", "spell": 9930874, "stacks": 1 },
+    { "action": "set_aura", "actor": "horde_mutual", "spell": 1004019, "stacks": 1 },
+    { "action": "set_aura", "actor": "horde_one_way", "spell": 1004019, "stacks": 1 },
+    { "action": "befriend", "actor": "viewer", "target": "horde_mutual" },
+    { "action": "befriend", "actor": "horde_mutual", "target": "viewer" },
+    { "action": "befriend", "actor": "viewer", "target": "horde_one_way" },
+    { "action": "who", "actor": "viewer" },
+    { "action": "assert", "actor": "viewer", "metric": "who_class", "target": "viewer", "equals": 1 },
+    { "action": "assert", "actor": "viewer", "metric": "who_class", "target": "ally_risk", "equals": 1 },
+    { "action": "assert", "actor": "viewer", "metric": "who_class", "target": "horde_risk", "equals": 0 },
+    { "action": "assert", "actor": "viewer", "metric": "who_class", "target": "ally_merc", "equals": 0 },
+    { "action": "assert", "actor": "viewer", "metric": "who_class", "target": "horde_mutual", "equals": 1 },
+    { "action": "assert", "actor": "viewer", "metric": "who_class", "target": "horde_one_way", "equals": 0 },
+    { "action": "who", "actor": "horde_risk" },
+    { "action": "assert", "actor": "horde_risk", "metric": "who_class", "target": "ally_risk", "equals": 0 },
+    { "action": "assert", "actor": "horde_risk", "metric": "who_class", "target": "horde_one_way", "equals": 1 },
+    { "action": "who", "actor": "ally_merc" },
+    { "action": "assert", "actor": "ally_merc", "metric": "who_class", "target": "ally_merc", "equals": 1 },
+    { "action": "who", "actor": "gm" },
+    { "action": "assert", "actor": "gm", "metric": "who_class", "target": "horde_risk", "equals": 1 },
+    { "action": "assert", "actor": "gm", "metric": "who_class", "target": "ally_merc", "equals": 1 },
+    { "action": "assert", "actor": "gm", "metric": "who_class", "target": "horde_one_way", "equals": 1 }
+  ]
+}

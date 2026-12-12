@@ -164,6 +164,67 @@ BanExpiryCheckInterval = 60
 StrictVersionCheck = 0
 
 #
+#    HWID.Enabled
+#        Description: Check the hardware IDs a client sends at login against the hardware ID ban list
+#                     and record them per account.
+#        Important:   If the ban list cannot be read (database error), the login is allowed without the
+#                     hardware ID check and the error is logged; the account ban check still applies.
+#        Default:     1 - (Enabled)
+#                     0 - (Disabled)
+
+HWID.Enabled = 1
+
+#
+#    HWID.Secret
+#        Description: Secret key of this server for hardware IDs. The authserver stores and matches
+#                     HMAC-SHA256(HWID.Secret, hardware ID from the client) only, so a copy of the auth
+#                     database does not reveal hardware IDs to someone who extracted the client's key.
+#                     Generate one with: openssl rand -hex 32
+#        Important:   At least 32 characters. With HWID.Enabled = 1 the authserver refuses to start
+#                     without it. Keep it out of the database and its backups. Changing it invalidates
+#                     every recorded hardware ID and every hardware ID ban (rows written before it was
+#                     set included). Authservers sharing one auth database need the same value.
+#        Default:     "" - (Not set)
+
+HWID.Secret = ""
+
+#
+#    HWID.Required
+#        Description: Refuse logins whose challenge carries no hardware ID trailer (outdated clients)
+#                     with the "version invalid" error. A trailer with no usable component is accepted
+#                     only from Wine clients.
+#        Important:   During rollout run the server with 0 until the updated clients have shipped:
+#                     an authserver without this change rejects the longer challenge of updated
+#                     clients, so the server goes first. Keep 0 as the emergency switch.
+#                     A config file without this key behaves as 0, so old clients are never locked out
+#                     by a missing key.
+#        Default:     1 - (Enabled)
+#                     0 - (Disabled, challenges with or without trailer are accepted; also when missing)
+
+HWID.Required = 1
+
+#
+#    HWID.MatchThreshold
+#        Description: Number of device classes whose hardware IDs must match active bans for the login
+#                     to be refused. Matches are counted per device class, not per ID: the primary
+#                     network card and the host network card (Wine) are one class, the system disk and
+#                     the host disk (Wine) are one class, and every other kind of ID is its own class.
+#                     A client that sent IDs of only one device class is refused when that class matches.
+#        Important:   Values below 1 are treated as 1.
+#        Default:     2
+
+HWID.MatchThreshold = 2
+
+#
+#    HWID.CommonHashLimit
+#        Description: Ignore a hardware ID in the ban rule when it is recorded on more than this many
+#                     accounts (guards against junk serials the client filter missed).
+#        Default:     0 - (Disabled)
+#                     1+ - (Maximum accounts a hardware ID may be recorded on)
+
+HWID.CommonHashLimit = 0
+
+#
 #    SourceDirectory
 #        Description: The path to your AzerothCore source directory.
 #                     If the path is left empty, the built-in CMAKE_SOURCE_DIR is used.

@@ -1,0 +1,183 @@
+{
+  "schema": 1,
+  "name": "Cultist: the Black Empire and Dreadful helpers cannot be cancelled and never hang the realm",
+  "contract": [
+    "The worldserver hangs when a Cultist cancels 680556 Strength of the Black Empire: the",
+    "Unit::RemoveOwnedAura(spellId) loop looks the aura up again after each removal, and the lifecycle script's Refresh",
+    "recast it at once through SetHelper while the caster still held 680557 and Dreadnought, so it never ends.",
+    "681476 Dreadful is the same kind of helper, kept while the caster holds 680579.",
+    "Expected: CMSG_CANCEL_AURA (0x136) for either helper is refused, so the helper stays while its source does;",
+    "removing the helper by spell id (as set_aura 0 does) ends without a hang and does not recast it within its own",
+    "removal; a later Refresh (the player update runs one every 500 ms, an Insanity change runs one at once) restores",
+    "it while its source remains. A natural expiry still recasts the helper within its own removal, as before."
+  ],
+  "timeout_ms": 60000,
+  "location": {
+    "map": 0,
+    "x": -9617.06,
+    "y": -288.949,
+    "z": 57.3053,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "cultist",
+      "race": 1,
+      "class": 25,
+      "level": 49,
+      "allow_regeneration": false
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "teleport",
+      "actor": "cultist",
+      "map": 0,
+      "x": -9617.06,
+      "y": -288.949,
+      "z": 57.3053,
+      "o": 0
+    },
+    {
+      "action": "learn",
+      "actor": "cultist",
+      "spell": 680557
+    },
+    {
+      "action": "learn",
+      "actor": "cultist",
+      "spell": 680579
+    },
+    {
+      "action": "learn",
+      "actor": "cultist",
+      "spell": 567550
+    },
+    {
+      "action": "set_aura",
+      "actor": "cultist",
+      "spell": 500706,
+      "stacks": 90
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "cast",
+      "actor": "cultist",
+      "spell": 567550,
+      "target": "cultist"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Dreadnought rank 4 is up",
+      "actor": "cultist",
+      "metric": "aura",
+      "spell": 567550,
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Strength of the Black Empire applies its helper",
+      "actor": "cultist",
+      "metric": "aura",
+      "spell": 680556,
+      "equals": 1,
+      "within_ms": 8000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Dreadful applies its helper",
+      "actor": "cultist",
+      "metric": "aura",
+      "spell": 681476,
+      "equals": 1,
+      "within_ms": 8000
+    },
+    {
+      "action": "client_packet",
+      "label": "The client cancels the Black Empire helper",
+      "actor": "cultist",
+      "opcode": 310,
+      "consumed": false,
+      "fields": [
+        {
+          "u32": 680556
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING the cancel is refused and the realm keeps running: the helper stays",
+      "actor": "cultist",
+      "metric": "aura",
+      "spell": 680556,
+      "equals": 1
+    },
+    {
+      "action": "client_packet",
+      "label": "The client cancels the Dreadful helper",
+      "actor": "cultist",
+      "opcode": 310,
+      "consumed": false,
+      "fields": [
+        {
+          "u32": 681476
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING the Dreadful cancel is refused: the helper stays",
+      "actor": "cultist",
+      "metric": "aura",
+      "spell": 681476,
+      "equals": 1
+    },
+    {
+      "action": "set_aura",
+      "label": "DISCRIMINATING removing the Black Empire helper by spell id ends without a hang",
+      "actor": "cultist",
+      "spell": 680556,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "DISCRIMINATING removing the Dreadful helper by spell id ends without a hang",
+      "actor": "cultist",
+      "spell": 681476,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "An Insanity change runs the next Refresh",
+      "actor": "cultist",
+      "spell": 500706,
+      "stacks": 85
+    },
+    {
+      "action": "assert",
+      "label": "The Black Empire helper returns while Dreadnought lasts",
+      "actor": "cultist",
+      "metric": "aura",
+      "spell": 680556,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "The Dreadful helper returns while the caster holds Dreadful",
+      "actor": "cultist",
+      "metric": "aura",
+      "spell": 681476,
+      "equals": 1,
+      "within_ms": 2000
+    }
+  ]
+}

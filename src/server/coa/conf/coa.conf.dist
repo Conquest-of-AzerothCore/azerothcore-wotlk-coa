@@ -155,12 +155,12 @@ CoA.MonsterResistance.MaxReductionPct = 75.0
 # 0 - the previous player_class_stats curve without race adjustments (default).
 CoA.ClassLevelSixtyStats.Enable = 0
 
-# Resilient Constitution (spell 552011), the class passive that lowers damage from players and their pets.
-# DamageReductionPct lowers every hit; CriticalReductionPct lowers critical hits again on top of it, so 50 and 20
-# leave 50% of a normal hit and 40% of a critical one. A player's pet gets PetSharePct percent of both reductions
+# Resilient Constitution (spell 560034), the class passive that lowers damage from players and their pets.
+# DamageReductionPct lowers every hit; CriticalReductionPct lowers critical hits again on top of it, so 50 and 25
+# leave 50% of a normal hit and 37.5% of a critical one. A player's pet gets PetSharePct percent of both reductions
 # through its owner's aura. Values are percentages from 0 to 100; higher values are capped at 100.
 CoA.ResilientConstitution.DamageReductionPct = 50
-CoA.ResilientConstitution.CriticalReductionPct = 20
+CoA.ResilientConstitution.CriticalReductionPct = 25
 CoA.ResilientConstitution.PetSharePct = 85
 
 # Wardrobe, outfits, vanity and mount/companion collections for characters played by bots.
@@ -387,6 +387,31 @@ HighRisk.Losses = 0
 HighRisk.GearChance = 50
 HighRisk.ResourceChance = 50
 HighRisk.GoldChance = 50
+
+#    HighRisk.Materials.MiningChance
+#    HighRisk.Materials.HerbalismChance
+#    HighRisk.Materials.SkinningChance
+#    HighRisk.Materials.DisenchantRareChance
+#    HighRisk.Materials.DisenchantEpicChance
+#        Description: Percent chance (0-100) to obtain High-Risk crafting materials from gathering and
+#                     Bloodforged disenchanting. Gathering drops Homicite Ore (1303752, mining),
+#                     Blightroot (1303738, herbalism) and Feralhide (1303743, skinning) only in the
+#                     open world of the eight level-60 endgame zones (Western Plaguelands, Eastern
+#                     Plaguelands, Burning Steppes, Blasted Lands, Azshara, Winterspring, Un'Goro
+#                     Crater and Silithus) while in High-Risk or War Mode (outside PvE mode).
+#                     Echoes of Blood (1303734) drops when disenchanting rare or epic Bloodforged
+#                     weapons or armor in any mode and zone. Reloaded on .reload config.
+#        Default:     70 (MiningChance)
+#                     70 (HerbalismChance)
+#                     30 (SkinningChance)
+#                     30 (DisenchantRareChance)
+#                     40 (DisenchantEpicChance)
+
+HighRisk.Materials.MiningChance = 70
+HighRisk.Materials.HerbalismChance = 70
+HighRisk.Materials.SkinningChance = 30
+HighRisk.Materials.DisenchantRareChance = 30
+HighRisk.Materials.DisenchantEpicChance = 40
 
 ###################################################################################################
 # BATTLEGROUND BRACKETS
@@ -812,9 +837,10 @@ Bloodforged.BlueMaxItemLevelByStage = "60 60 60 60 60 60 60 60 60"
 Bloodforged.EpicMaxItemLevelByStage = "61 61 64 65 70 70 70 70 70"
 
 #    Bloodforged.Level60EndgameZonesOnly
-#        Description: Bloodforged items that require level 60 drop only in Western Plaguelands,
-#                     Eastern Plaguelands, Burning Steppes, Blasted Lands, Azshara, Winterspring,
-#                     Un'Goro Crater and Silithus.
+#        Description: Bloodforged items that require level 60 or have item level 57 or higher, and
+#                     all Bloodforged gear drops for level 60 players, drop only in Western
+#                     Plaguelands, Eastern Plaguelands, Burning Steppes, Blasted Lands, Azshara,
+#                     Winterspring, Un'Goro Crater and Silithus.
 #        Default:     1 - (Enabled)
 #                     0 - (Disabled)
 
@@ -1228,14 +1254,16 @@ CoA.DungeonTuning.Enable = 1
 #    CoA.DungeonDifficulty.Heroic.MagicDamage
 #        Description: Realm-wide difficulty of Heroic 5-man dungeons, in percent of the current
 #                     creature health, physical damage and magic damage there (100 = unchanged,
-#                     range 5-1100). Normal, Mythic, Mythic+, raids and the open world keep their
-#                     values, and creatures owned or summoned by players are never scaled.
-#                     Damage follows a `.reload config` at once; health applies to creatures as they
-#                     spawn, not to creatures already alive. Works whatever CoA.DungeonTuning.Enable
-#                     says. `.mythic damage N` and `.mythic health N` add N percent on top of it,
-#                     multiplied: with 100 here `.mythic damage 50` equals 150 here, with 200 here
-#                     it gives 300. The defaults keep the values calibrated on Ascension live;
-#                     another value is a deliberate deviation from them.
+#                     range 5-1100). Normal, raids and the open world keep their values, Mythic has
+#                     its own settings below, and creatures owned or summoned by players are never
+#                     scaled. Ascension percentage-of-max-health spells (effect 174 with
+#                     MiscValue != 1, e.g. Vicious Bite and Life Steal) are excluded from damage
+#                     scaling. Damage follows a `.reload config` at once; health applies to
+#                     creatures as they spawn, not to creatures already alive. Works whatever
+#                     CoA.DungeonTuning.Enable says. `.mythic damage N` and `.mythic health N` add
+#                     N percent on top of it, multiplied: with 100 here `.mythic damage 50` equals
+#                     150 here, with 200 here it gives 300. The defaults keep the values calibrated
+#                     on Ascension live; another value is a deliberate deviation from them.
 #        Default:     100, 100, 100
 
 CoA.DungeonDifficulty.Heroic.Health = 100
@@ -1243,15 +1271,43 @@ CoA.DungeonDifficulty.Heroic.PhysicalDamage = 100
 CoA.DungeonDifficulty.Heroic.MagicDamage = 100
 
 #
+#    CoA.DungeonDifficulty.Heroic.BossHealth
+#    CoA.DungeonDifficulty.Heroic.BossPhysicalDamage
+#    CoA.DungeonDifficulty.Heroic.BossMagicDamage
+#        Description: Additional multiplier applied on top of the Heroic settings above (and `.mythic`
+#                     test tuning) for dungeon bosses only (`IsDungeonBoss()`, rank 3 /
+#                     CREATURE_ELITE_WORLDBOSS, or entries in `coa_dungeon_bosses`), in percent
+#                     (100 = unchanged, range 5-1100). Non-boss trash and summoned adds keep the
+#                     general Heroic settings. Damage follows a `.reload config` at once; health
+#                     applies to creatures spawned afterward.
+#        Default:     100, 100, 100
+
+CoA.DungeonDifficulty.Heroic.BossHealth = 100
+CoA.DungeonDifficulty.Heroic.BossPhysicalDamage = 100
+CoA.DungeonDifficulty.Heroic.BossMagicDamage = 100
+
+#
+#    CoA.DungeonDifficulty.Heroic.TrashSpellCap
+#        Description: Soft cap on spell damage cast by non-boss, non-summoned trash in Heroic
+#                     5-man dungeons, before the Heroic damage multipliers above (excess above the
+#                     cap deals one twentieth). Bosses in coa_dungeon_bosses and spells in
+#                     coa_dungeon_spell_damage are exempt. 0 disables the cap. Applies on startup
+#                     and `.reload config`.
+#        Default:     460
+
+CoA.DungeonDifficulty.Heroic.TrashSpellCap = 460
+
+#
 #    CoA.DungeonDifficulty.Heroic.MapHealth
 #    CoA.DungeonDifficulty.Heroic.MapPhysicalDamage
 #    CoA.DungeonDifficulty.Heroic.MapMagicDamage
-#        Description: Per-dungeon values for the three settings above, as "mapId:percent" entries
-#                     separated by spaces and/or ';', for example "34:150 36:120". An entry replaces
-#                     the setting above for that map, it does not multiply it; a kind without an
-#                     entry for a map keeps the setting above. Same range 5-1100, plain numbers
-#                     only: an entry that is malformed or not above 0 is logged as an error at
-#                     load and ignored. Empty = no overrides. Heroic dungeon maps:
+#        Description: Per-dungeon values for the three Heroic settings above, as "mapId:percent"
+#                     entries separated by spaces and/or ';', for example "34:150 36:120". An entry
+#                     replaces the global Heroic setting above for that map, it does not multiply
+#                     it; a kind without an entry for a map keeps the global setting above. Same
+#                     range 5-1100, plain numbers only: an entry that is malformed or not above 0
+#                     is logged as an error at load and ignored. Empty = no overrides. Heroic and
+#                     Mythic 5-man dungeon maps (55 maps, same list for both tiers):
 #                     33 Shadowfang Keep; 34 Stormwind Stockade; 36 Deadmines; 43 Wailing Caverns; 47 Razorfen Kraul;
 #                     48 Blackfathom Deeps; 70 Uldaman; 90 Gnomeregan; 109 Sunken Temple; 129 Razorfen Downs;
 #                     189 Scarlet Monastery; 209 Zul'Farrak; 229 Blackrock Spire; 230 Blackrock Depths;
@@ -1273,6 +1329,95 @@ CoA.DungeonDifficulty.Heroic.MagicDamage = 100
 CoA.DungeonDifficulty.Heroic.MapHealth = ""
 CoA.DungeonDifficulty.Heroic.MapPhysicalDamage = ""
 CoA.DungeonDifficulty.Heroic.MapMagicDamage = ""
+
+#
+#    CoA.DungeonDifficulty.Heroic.MapBossHealth
+#    CoA.DungeonDifficulty.Heroic.MapBossPhysicalDamage
+#    CoA.DungeonDifficulty.Heroic.MapBossMagicDamage
+#        Description: Per-dungeon values for the three Heroic boss settings above, in the same
+#                     "mapId:percent" format and range 5-1100 as `Map*`. An entry replaces the
+#                     global `Heroic.Boss*` value for that map and multiplies on top of the map's
+#                     effective Heroic value above. Empty = no overrides.
+#        Default:     "" (none)
+
+CoA.DungeonDifficulty.Heroic.MapBossHealth = ""
+CoA.DungeonDifficulty.Heroic.MapBossPhysicalDamage = ""
+CoA.DungeonDifficulty.Heroic.MapBossMagicDamage = ""
+
+#
+#    CoA.DungeonDifficulty.Mythic.Health
+#    CoA.DungeonDifficulty.Mythic.PhysicalDamage
+#    CoA.DungeonDifficulty.Mythic.MagicDamage
+#    CoA.DungeonDifficulty.Mythic.ApplyToMythicPlus
+#        Description: Realm-wide difficulty of Mythic 5-man dungeons, in percent of the current
+#                     creature health, physical damage and magic damage there (100 = unchanged,
+#                     range 5-1100). Same exclusions and `.reload config` / `.mythic` stacking
+#                     rules as Heroic above.
+#                     ApplyToMythicPlus controls Mythic+ keystone runs (same dungeon difficulty 2):
+#                     1 - Mythic+ runs multiply on top of these Mythic percentages (default).
+#                     0 - Mythic+ runs ignore these Mythic percentages (already-spawned creatures
+#                         restore their pre-config health when the keystone starts).
+#        Default:     100, 100, 100, 1
+
+CoA.DungeonDifficulty.Mythic.Health = 100
+CoA.DungeonDifficulty.Mythic.PhysicalDamage = 100
+CoA.DungeonDifficulty.Mythic.MagicDamage = 100
+CoA.DungeonDifficulty.Mythic.ApplyToMythicPlus = 1
+
+#
+#    CoA.DungeonDifficulty.Mythic.BossHealth
+#    CoA.DungeonDifficulty.Mythic.BossPhysicalDamage
+#    CoA.DungeonDifficulty.Mythic.BossMagicDamage
+#        Description: Additional multiplier applied on top of the Mythic settings above (and `.mythic`
+#                     test tuning) for dungeon bosses only (`IsDungeonBoss()`, rank 3 /
+#                     CREATURE_ELITE_WORLDBOSS, or entries in `coa_dungeon_bosses`), in percent
+#                     (100 = unchanged, range 5-1100). Non-boss trash and summoned adds keep the
+#                     general Mythic settings, and `ApplyToMythicPlus = 0` excludes Mythic+ runs
+#                     from these boss settings too. Damage follows a `.reload config` at once;
+#                     health applies to creatures spawned afterward.
+#        Default:     100, 100, 100
+
+CoA.DungeonDifficulty.Mythic.BossHealth = 100
+CoA.DungeonDifficulty.Mythic.BossPhysicalDamage = 100
+CoA.DungeonDifficulty.Mythic.BossMagicDamage = 100
+
+#
+#    CoA.DungeonDifficulty.Mythic.TrashSpellCap
+#        Description: Soft cap on spell damage cast by non-boss, non-summoned trash in Mythic
+#                     5-man dungeons, before the Mythic damage multipliers above (excess above the
+#                     cap deals one twentieth). Bosses in coa_dungeon_bosses and spells in
+#                     coa_dungeon_spell_damage are exempt. 0 disables the cap. Applies on startup
+#                     and `.reload config`.
+#        Default:     600
+
+CoA.DungeonDifficulty.Mythic.TrashSpellCap = 600
+
+#
+#    CoA.DungeonDifficulty.Mythic.MapHealth
+#    CoA.DungeonDifficulty.Mythic.MapPhysicalDamage
+#    CoA.DungeonDifficulty.Mythic.MapMagicDamage
+#        Description: Per-dungeon values for the Mythic settings above, in the same "mapId:percent"
+#                     format and range 5-1100 as the Heroic Map* settings (see the 55-map list
+#                     above). Empty = no overrides.
+#        Default:     "" (none)
+
+CoA.DungeonDifficulty.Mythic.MapHealth = ""
+CoA.DungeonDifficulty.Mythic.MapPhysicalDamage = ""
+CoA.DungeonDifficulty.Mythic.MapMagicDamage = ""
+
+#
+#    CoA.DungeonDifficulty.Mythic.MapBossHealth
+#    CoA.DungeonDifficulty.Mythic.MapBossPhysicalDamage
+#    CoA.DungeonDifficulty.Mythic.MapBossMagicDamage
+#        Description: Per-dungeon values for the three Mythic boss settings above, in the same
+#                     "mapId:percent" format and range 5-1100 as `Map*` (see the 55-map list above).
+#                     An entry replaces the global `Mythic.Boss*` value for that map and multiplies
+#                     on top of the map's effective Mythic value above. Empty = no overrides.
+#        Default:     "" (none)
+
+CoA.DungeonDifficulty.Mythic.MapBossHealth = ""
+CoA.DungeonDifficulty.Mythic.MapBossPhysicalDamage = ""
+CoA.DungeonDifficulty.Mythic.MapBossMagicDamage = ""
 
 #
 #    CoA.DungeonNormal.Enable
@@ -1411,3 +1556,19 @@ CoA.FishingEvents.Enable = 0
 CoA.FishingEvents.Chance = 0
 # Minimum seconds between two events for the same player; 0 means no cooldown.
 CoA.FishingEvents.CooldownSeconds = 0
+
+# CoA Ping: group pings for clients that announce the ping protocol (opcodes 0x8F8-0x8FE). All reloadable.
+# Enable: 1 relays pings between capable group members; 0 answers HELLO with "disabled".
+CoA.Ping.Enable = 0
+# Throttle.Burst: pings a player may send within Throttle.WindowMs (at least 1).
+CoA.Ping.Throttle.Burst = 2
+# Throttle.WindowMs: the window in milliseconds Throttle.Burst counts over (at least 1; 0 is read as 1).
+CoA.Ping.Throttle.WindowMs = 3000
+# Throttle.CooldownMs: milliseconds a player cannot ping after using the whole burst.
+CoA.Ping.Throttle.CooldownMs = 3000
+# DurationMs: milliseconds a unit or point ping stays on the receivers' screens.
+CoA.Ping.DurationMs = 5000
+# ActionDurationMs: milliseconds an action (spell or item cooldown) ping stays on the receivers' screens.
+CoA.Ping.ActionDurationMs = 4000
+# MaxPointDistance: yards from the sender within which a point ping is accepted.
+CoA.Ping.MaxPointDistance = 300

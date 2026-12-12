@@ -1,0 +1,79 @@
+{
+  "schema": 2,
+  "name": "Case teardown removes an unowned summon moved into the lane phase: producer",
+  "contract": [
+    "Ten grouped Cultists complete the Eldritch Ritual 804777: the caster's Ritual Stone 50298 summons Faceless",
+    "Destroyer 50263 without a summoner, then moves it from phase 1 into the caster's phase and makes it attack.",
+    "Its spell 804779 gives it 120 s. Require no Destroyer before the cast and exactly one after the ritual, so the",
+    "case ends with the Destroyer alive in its lane phase. Teardown must remove it. The companion consumer reuses",
+    "this lane phase with a fresh character right after this case; both run exclusively on the accelerated clock",
+    "and normal queue, so the consumer starts on the same lane within the Destroyer's 120 s."
+  ],
+  "timeout_ms": 90000,
+  "players": [
+    { "id": "caster", "race": 1, "class": 25, "level": 60 },
+    { "id": "ally1", "race": 1, "class": 25, "level": 60 },
+    { "id": "ally2", "race": 1, "class": 25, "level": 60 },
+    { "id": "ally3", "race": 1, "class": 25, "level": 60 },
+    { "id": "ally4", "race": 1, "class": 25, "level": 60 },
+    { "id": "ally5", "race": 1, "class": 25, "level": 60 },
+    { "id": "ally6", "race": 1, "class": 25, "level": 60 },
+    { "id": "ally7", "race": 1, "class": 25, "level": 60 },
+    { "id": "ally8", "race": 1, "class": 25, "level": 60 },
+    { "id": "ally9", "race": 1, "class": 25, "level": 60 }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let the fixtures settle", "ms": 5000 },
+    { "action": "group", "actor": "caster", "target": "ally1" },
+    { "action": "group", "actor": "caster", "target": "ally2" },
+    { "action": "group", "actor": "caster", "target": "ally3" },
+    { "action": "group", "actor": "caster", "target": "ally4" },
+    { "action": "group", "actor": "caster", "target": "ally5" },
+    { "action": "group", "actor": "caster", "target": "ally6" },
+    { "action": "group", "actor": "caster", "target": "ally7" },
+    { "action": "group", "actor": "caster", "target": "ally8" },
+    { "action": "group", "actor": "caster", "target": "ally9" },
+    { "action": "learn", "actor": "caster", "spell": 804777 },
+    { "action": "add_item", "actor": "caster", "item": 1210, "count": 1 },
+    { "action": "set_power", "actor": "caster", "power": 0, "value": 2000 },
+    {
+      "action": "assert",
+      "label": "No Faceless Destroyer in the lane before the ritual",
+      "actor": "caster",
+      "metric": "nearby_creature_count",
+      "entry": 50263,
+      "equals": 0
+    },
+    { "action": "cast", "actor": "caster", "spell": 804777, "destination_unit": "caster" },
+    { "action": "assert", "actor": "caster", "metric": "cast_failure", "spell": 804777, "equals": 0 },
+    {
+      "action": "assert",
+      "label": "The cast placed the caster's Ritual Stone",
+      "actor": "caster",
+      "metric": "owned_creature_count",
+      "entry": 50298,
+      "equals": 1,
+      "within_ms": 5000
+    },
+    { "action": "gossip_hello", "actor": "caster", "entry": 50298 },
+    { "action": "wait", "label": "The caster channels into the stone", "ms": 2500 },
+    { "action": "gossip_hello", "actor": "ally1", "entry": 50298 },
+    { "action": "gossip_hello", "actor": "ally2", "entry": 50298 },
+    { "action": "gossip_hello", "actor": "ally3", "entry": 50298 },
+    { "action": "gossip_hello", "actor": "ally4", "entry": 50298 },
+    { "action": "gossip_hello", "actor": "ally5", "entry": 50298 },
+    { "action": "gossip_hello", "actor": "ally6", "entry": 50298 },
+    { "action": "gossip_hello", "actor": "ally7", "entry": 50298 },
+    { "action": "gossip_hello", "actor": "ally8", "entry": 50298 },
+    { "action": "gossip_hello", "actor": "ally9", "entry": 50298 },
+    {
+      "action": "assert",
+      "label": "Ten channelers summoned one Faceless Destroyer that outlives this case",
+      "actor": "caster",
+      "metric": "nearby_creature_count",
+      "entry": 50263,
+      "equals": 1,
+      "within_ms": 10000
+    }
+  ]
+}

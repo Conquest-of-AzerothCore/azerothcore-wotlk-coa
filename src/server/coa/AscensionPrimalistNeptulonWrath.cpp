@@ -71,7 +71,22 @@ class aura_ascension_neptulon_wrath : public AuraScript
             (!event.GetSpellInfo() || event.GetSpellInfo()->Id != NeptulonWrathDamage);
     }
 
-    void Register() override { DoCheckProc += AuraCheckProcFn(aura_ascension_neptulon_wrath::Check); }
+    void Proc(AuraEffect const* effect, ProcEventInfo& event)
+    {
+        PreventDefaultAction();
+        Unit* ally = GetTarget();
+        Unit* victim = event.GetActionTarget();
+        if (ally && victim && victim->IsAlive() && effect->GetAmount() > 0)
+            ally->CastCustomSpell(NeptulonWrathDamage, SPELLVALUE_BASE_POINT0,
+                effect->GetAmount(), victim, TRIGGERED_FULL_MASK, nullptr, effect, ally->GetGUID());
+    }
+
+    void Register() override
+    {
+        DoCheckProc += AuraCheckProcFn(aura_ascension_neptulon_wrath::Check);
+        OnEffectProc += AuraEffectProcFn(aura_ascension_neptulon_wrath::Proc, EFFECT_0,
+            SPELL_AURA_PROC_TRIGGER_SPELL_WITH_VALUE);
+    }
 };
 
 class primalist_neptulon_wrath_metadata : public GlobalScript

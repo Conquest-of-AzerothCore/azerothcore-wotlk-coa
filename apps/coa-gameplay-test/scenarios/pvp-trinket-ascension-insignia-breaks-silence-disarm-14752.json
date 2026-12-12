@@ -1,0 +1,167 @@
+{
+  "schema": 1,
+  "name": "Insignia on Ascension's PvP Trinket 1142292 also remove silences and disarms (#14752)",
+  "contract": [
+    "PvP Trinket 1142292, the use spell of Insignia of the Horde 1118852 and Insignia of the Alliance 1118864, reads",
+    "'Removes all movement impairing effects, disarms, silences and all effects which cause loss of control of your",
+    "character.' The core gave it the stock 42292 immunity mask, which has neither the silence (9) nor the disarm (3)",
+    "mechanic, so a silence such as the Templar's Interdict stayed after the trinket was used (#14752). Expected: once",
+    "the 30 s equip cooldown has passed, a level 60 player who is silenced by Silence 15487 (mechanic 9) and disarmed",
+    "by Disarm 676 (mechanic 3) and uses either Insignia loses both auras."
+  ],
+  "timeout_ms": 60000,
+  "location": {
+    "map": 0,
+    "x": -8771.9,
+    "y": 412.5,
+    "z": 103.921,
+    "o": 1.57
+  },
+  "players": [
+    {
+      "id": "orc",
+      "race": 2,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "human",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "add_item",
+      "actor": "orc",
+      "item": 1118852
+    },
+    {
+      "action": "equip",
+      "actor": "orc",
+      "item": 1118852,
+      "slot": 12
+    },
+    {
+      "action": "add_item",
+      "actor": "human",
+      "item": 1118864
+    },
+    {
+      "action": "equip",
+      "actor": "human",
+      "item": 1118864,
+      "slot": 12
+    },
+    {
+      "action": "wait",
+      "label": "Equip cooldown",
+      "ms": 30500
+    },
+    {
+      "action": "set_aura",
+      "actor": "orc",
+      "spell": 15487,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "orc",
+      "spell": 676,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "human",
+      "spell": 15487,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "human",
+      "spell": 676,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the orc is silenced",
+      "actor": "orc",
+      "metric": "aura",
+      "spell": 15487,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the orc is disarmed",
+      "actor": "orc",
+      "metric": "aura",
+      "spell": 676,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the human is silenced",
+      "actor": "human",
+      "metric": "aura",
+      "spell": 15487,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the human is disarmed",
+      "actor": "human",
+      "metric": "aura",
+      "spell": 676,
+      "equals": 1
+    },
+    {
+      "action": "use_item",
+      "actor": "orc",
+      "item": 1118852,
+      "spell": 1142292
+    },
+    {
+      "action": "use_item",
+      "actor": "human",
+      "item": 1118864,
+      "spell": 1142292
+    },
+    {
+      "action": "assert",
+      "label": "#14752: Insignia of the Horde removes the silence",
+      "actor": "orc",
+      "metric": "aura",
+      "spell": 15487,
+      "equals": 0,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: Insignia of the Horde removes the disarm",
+      "actor": "orc",
+      "metric": "aura",
+      "spell": 676,
+      "equals": 0,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "#14752: Insignia of the Alliance removes the silence",
+      "actor": "human",
+      "metric": "aura",
+      "spell": 15487,
+      "equals": 0,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: Insignia of the Alliance removes the disarm",
+      "actor": "human",
+      "metric": "aura",
+      "spell": 676,
+      "equals": 0,
+      "within_ms": 1000
+    }
+  ]
+}

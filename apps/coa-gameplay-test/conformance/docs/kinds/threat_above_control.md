@@ -18,3 +18,15 @@ Refused: `samples` outside 3 to 5 (two dummies per sample under the harness crea
 control equal to `hit_spell`, a negative `settle_ms`.
 
 Felsworn: Fel Torpedo 500610 `threat_above_control` (hit 500761 against Carve's strike 803715, mentor D-106).
+
+`learned_contrast` (ADR 1546, provisional; a non-empty list of distinct spell ids) casts `hit_spell` in both arms
+instead of a control spell (`control_spell` may be omitted and must otherwise equal `hit_spell`): the treatment arm
+learns the listed spells before each of its casts and the control arm unlearns them, so the arms differ only by the
+passive. `contrast_aura` reads that aura on the caster before each cast (present in every treatment sample, absent in
+every control sample, otherwise the verdict alerts) and `opening_auras` (`[[spell, stacks], ...]`) sets auras on the
+caster after the base steps; both need `learned_contrast`. The contrast is `learned`. Without the key every scenario is
+byte-identical.
+
+Guardian: Footman's Calling 92105 claim "threat generated from Physical Damage dealt is increased significantly while
+Tower Formation or Line Formation is active": Pulverize 573292 in both arms under Tower Formation 800317, 92105
+learned or unlearned, `contrast_aura` 807728, `settle_ms` 1100 for the 1500 ms global cooldown.

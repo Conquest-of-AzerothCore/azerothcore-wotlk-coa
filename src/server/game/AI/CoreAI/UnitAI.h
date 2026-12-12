@@ -18,6 +18,7 @@
 #ifndef ACORE_UNITAI_H
 #define ACORE_UNITAI_H
 
+#include "ClassDeviceTargeting.h"
 #include "Containers.h"
 #include "Define.h"
 #include "Unit.h"
@@ -308,6 +309,8 @@ public:
             }
         }
 
+        ClassDevice::RemoveIgnored(me, targetList);
+
         // shortcut: the list isn't gonna get any larger
         if (targetList.size() <= position)
         {
@@ -426,6 +429,7 @@ public:
     virtual void sQuestComplete(Player* /*player*/, Quest const* /*quest*/) {}
     virtual void sQuestReward(Player* /*player*/, Quest const* /*quest*/, uint32 /*opt*/) {}
     virtual void sOnGameEvent(bool /*start*/, uint16 /*eventId*/) {}
+    virtual bool HasGameEventHooks() const { return false; }
 
     virtual std::string GetDebugInfo() const;
 

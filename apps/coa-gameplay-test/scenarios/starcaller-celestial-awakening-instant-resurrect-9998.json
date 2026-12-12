@@ -1,13 +1,15 @@
 {
   "schema": 1,
-  "name": "Celestial Awakening gives an instant resurrect request the dead ally can accept (#9998)",
+  "name": "Celestial Awakening gives an instant resurrect request the dead ally can accept, reviving at the caster (#9998, #14744)",
   "contract": [
     "Celestial Awakening 803615 is a player-cast RESURRECT_NEW spell: 'Brings a dead ally back to life.",
     "Cannot be cast when in combat.' The client disables the resurrect popup's Accept button while",
     "GetCorpseRecoveryDelay() is above zero, and the server sends the corpse-reclaim delay (30/60/120 s) to",
     "the victim on death. A player-cast resurrection request must carry the instant (0) overridden timer so",
     "the victim can accept immediately; the corpse-reclaim delay then only governs running back to the body.",
-    "Fixture: a level-60 Starcaller casts 803615 on a dead, unreleased level-60 ally at the same location."
+    "Owner ruling on #14744: an accepted player resurrection revives the target at the caster's position, as stock",
+    "3.3.5 does (Spell::EffectResurrect and EffectResurrectNew store the caster's map and position in the request).",
+    "Fixture: a level-60 Starcaller casts 803615 on a dead, unreleased level-60 ally from 10 yd away."
   ],
   "timeout_ms": 120000,
   "players": [
@@ -84,8 +86,8 @@
       "metric": "combat", "equals": 0
     },
     {
-      "action": "assert", "label": "DISCRIMINATING: the ally revives at the corpse, not at the caster",
-      "actor": "ally", "metric": "distance", "target": "starcaller", "min": 8, "max": 12, "within_ms": 5000
+      "action": "assert", "label": "DISCRIMINATING: the ally revives at the caster, not at the corpse 10 yd away",
+      "actor": "ally", "metric": "distance", "target": "starcaller", "max": 3, "within_ms": 5000
     }
   ]
 }

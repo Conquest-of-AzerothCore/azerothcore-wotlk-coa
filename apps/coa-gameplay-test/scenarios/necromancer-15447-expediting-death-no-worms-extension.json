@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "name": "Expediting Death does not extend Flesh to Worms when Expunge lands (#15447)",
+  "contract": "Expediting Death 300236 reads \"Each stack of Expunge now increases the target's damage taken from your Plague of Undeath by an additional $s1%.\" Its Effect[0] is SPELL_AURA_ADD_FLAT_MODIFIER on Expunge 573233 (the Necromancer contract's class mask word 1 bit 268435456); the tooltip names no duration change for any disease. The Expunge talent 705754 casts 500443 on the Command target, and AscensionNecromancerAbilities.cpp applies 573233 only while the target carries the Necromancer's disease. That handler also called ExtendWorms with Amount(300236) * 1000 whenever 300236 was known, so each Command added 5 sec to the Necromancer's Flesh to Worms 500338 (18000 ms). With both talents learned, a Command on a golem carrying Flesh to Worms still applies Expunge, and the remaining Flesh to Worms duration only runs down: it stays below the 18000 ms it was applied with instead of rising past it.",
+  "timeout_ms": 60000,
+  "location": { "map": 0, "x": -8917.41, "y": -115.853, "z": 82.3711, "o": 0 },
+  "players": [
+    { "id": "necromancer", "race": 5, "class": 23, "level": 80, "spell_hit_rating": 10000 }
+  ],
+  "creatures": [
+    { "id": "golem", "owner": "necromancer", "entry": 36, "level": 80, "health": 1000000, "distance": 10 }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let spawn AI and level scaling settle", "ms": 5000 },
+    { "action": "learn", "actor": "necromancer", "spell": 705754 },
+    { "action": "learn", "actor": "necromancer", "spell": 300236 },
+    { "action": "learn", "actor": "necromancer", "spell": 500331 },
+    { "action": "learn", "actor": "necromancer", "spell": 504020 },
+    { "action": "learn", "actor": "necromancer", "spell": 500338 },
+    {
+      "action": "assert", "label": "SETUP: the Expunge talent is active", "actor": "necromancer",
+      "metric": "aura", "spell": 705754, "equals": 1
+    },
+    {
+      "action": "assert", "label": "SETUP: Expediting Death is active", "actor": "necromancer",
+      "metric": "aura", "spell": 300236, "equals": 1, "within_ms": 2000
+    },
+    { "action": "cast", "label": "Raise a Skeletal Mage to command", "actor": "necromancer", "spell": 500331 },
+    {
+      "action": "assert", "label": "SETUP: the Skeletal Mage is raised", "actor": "necromancer",
+      "metric": "owned_creature_count", "entry": 50075, "min": 1, "within_ms": 8000
+    },
+    { "action": "wait", "label": "Let the global cooldown pass", "ms": 1600 },
+    { "action": "cast", "label": "Disease the golem", "actor": "necromancer", "spell": 500338, "target": "golem" },
+    {
+      "action": "assert", "label": "SETUP: the golem carries Flesh to Worms", "actor": "golem",
+      "metric": "aura", "spell": 500338, "caster": "necromancer", "equals": 1, "within_ms": 3000
+    },
+    {
+      "action": "assert", "label": "CONTROL: Flesh to Worms is applied with 18 sec", "actor": "golem",
+      "metric": "aura_duration_ms", "spell": 500338, "caster": "necromancer", "min": 16000, "max": 18000
+    },
+    { "action": "wait", "label": "Let the global cooldown pass", "ms": 1600 },
+    { "action": "set_power", "actor": "necromancer", "power": 6, "value": 500 },
+    {
+      "action": "cast", "label": "Command the diseased golem", "actor": "necromancer", "spell": 504020,
+      "target": "golem"
+    },
+    {
+      "action": "assert", "label": "SETUP: the Command applies Expunge", "actor": "golem",
+      "metric": "aura_stacks", "spell": 573233, "caster": "necromancer", "equals": 1, "within_ms": 2000
+    },
+    {
+      "action": "assert", "label": "DISCRIMINATING: Expunge does not extend Flesh to Worms", "actor": "golem",
+      "metric": "aura_duration_ms", "spell": 500338, "caster": "necromancer", "min": 1, "max": 17000
+    }
+  ]
+}

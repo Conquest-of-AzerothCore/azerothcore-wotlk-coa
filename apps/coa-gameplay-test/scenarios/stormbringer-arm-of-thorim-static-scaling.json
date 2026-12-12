@@ -1,0 +1,1931 @@
+{
+  "schema": 1,
+  "name": "Arm of Thorim cast time and damage grow with Static",
+  "contract": "Owner answer Q-sb-4 B (2026-12-07, a hypothesis read from live combat logs, not a tooltip amount): Arm of Thorim 567520 'Damage and cast time increased based on Static level' takes 1000 ms plus 20 ms per Static and deals 1 + 0.12 x Static / 100 times its damage, Static (803102) read when the cast starts. Server DBC: CastingTimeIndex 4, RecoveryTime 20000 (reset before every cast), CasterAuraSpell 803102, Effect[0] SCHOOL_DAMAGE BasePoints 974, DieSides 93, RealPointsPerLevel 9.238 over 2 levels: 993..1085 before done modifiers. Three level-60 Stormbringers at unhasted speed, each with its own dummy, spell penetration 823764 and spell crits off 984954, cast it twenty times at Static 1, 50 and 100 (set before every cast: the spell depletes all Static). Cast time read with cast_remaining_ms right after the first cast: 1020, 2000 and 3000 ms (flat 1000 before). Damage: one hit is uniform over the base range, relative SD 2.5%. Totals of twenty hits (M-6-1: ten left about 0.3% residual): relative SD of one uniform hit 2.56% (92 / sqrt 12 / 1039), of the ratio of two twenty-hit totals 0.81%; the windows 1.08..1.16 (expected 1.1187, SD 0.0091: 4.2 and 4.5 SD) and 1.024..1.094 (expected 1.0587, SD 0.0086: 4.0 and 4.1 SD) leave about 1e-4 residual together; an unchanged server reads about 1.0 (9 SD below the Static 100 window, 3 SD below the Static 50 one). F-4b (M-6-1): Spell::prepare can end after CanPrepare added the per-cast modifier without reaching OnSpellPrepare or a failed CheckCast (SPELL_FAILED_MOVING after the cast time, CASTER_AURASTATE, SPELL_UNAVAILABLE, SPELL_IN_PROGRESS); the modifier is now also dropped 1 ms after the prepare. s100 at Static 100 starts a cast while moving: refused with SPELL_FAILED_MOVING, then spell_cast_time_ms of 567520 reads 1000 (3000 while the modifier stayed on the player).",
+  "timeout_ms": 150000,
+  "players": [
+    {
+      "id": "s1",
+      "race": 1,
+      "class": 16,
+      "level": 60,
+      "spell_hit_rating": 10000
+    },
+    {
+      "id": "s50",
+      "race": 1,
+      "class": 16,
+      "level": 60,
+      "spell_hit_rating": 10000
+    },
+    {
+      "id": "s100",
+      "race": 1,
+      "class": 16,
+      "level": 60,
+      "spell_hit_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "d_s1",
+      "owner": "s1",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "distance": 10,
+      "stationary": true
+    },
+    {
+      "id": "d_s50",
+      "owner": "s50",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "distance": 10,
+      "stationary": true
+    },
+    {
+      "id": "d_s100",
+      "owner": "s100",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "distance": 10,
+      "stationary": true
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let level scaling settle",
+      "ms": 5000
+    },
+    {
+      "action": "learn",
+      "actor": "s1",
+      "spell": 567520
+    },
+    {
+      "action": "set_aura",
+      "actor": "s1",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "s1",
+      "spell": 984954,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: s1 casts at unhasted speed",
+      "actor": "s1",
+      "metric": "cast_speed_multiplier",
+      "min": 0.999,
+      "max": 1.001
+    },
+    {
+      "action": "learn",
+      "actor": "s50",
+      "spell": 567520
+    },
+    {
+      "action": "set_aura",
+      "actor": "s50",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "s50",
+      "spell": 984954,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: s50 casts at unhasted speed",
+      "actor": "s50",
+      "metric": "cast_speed_multiplier",
+      "min": 0.999,
+      "max": 1.001
+    },
+    {
+      "action": "learn",
+      "actor": "s100",
+      "spell": 567520
+    },
+    {
+      "action": "set_aura",
+      "actor": "s100",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "s100",
+      "spell": 984954,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: s100 casts at unhasted speed",
+      "actor": "s100",
+      "metric": "cast_speed_multiplier",
+      "min": 0.999,
+      "max": 1.001
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "s1",
+      "spell": 567520
+    },
+    {
+      "action": "set_aura",
+      "actor": "s1",
+      "spell": 803102,
+      "stacks": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "s50",
+      "spell": 567520
+    },
+    {
+      "action": "set_aura",
+      "actor": "s50",
+      "spell": 803102,
+      "stacks": 50
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "s100",
+      "spell": 567520
+    },
+    {
+      "action": "set_aura",
+      "actor": "s100",
+      "spell": 803102,
+      "stacks": 100
+    },
+    {
+      "action": "cast",
+      "actor": "s1",
+      "spell": 567520,
+      "target": "d_s1"
+    },
+    {
+      "action": "cast",
+      "actor": "s50",
+      "spell": 567520,
+      "target": "d_s50"
+    },
+    {
+      "action": "cast",
+      "actor": "s100",
+      "spell": 567520,
+      "target": "d_s100"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: at Static 1 the cast takes 1000 + 20 x 1 = 1020 ms",
+      "actor": "s1",
+      "metric": "cast_remaining_ms",
+      "spell": 567520,
+      "min": 720,
+      "max": 1020,
+      "within_ms": 600
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: at Static 50 the cast takes 1000 + 20 x 50 = 2000 ms",
+      "actor": "s50",
+      "metric": "cast_remaining_ms",
+      "spell": 567520,
+      "min": 1700,
+      "max": 2000,
+      "within_ms": 600
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: at Static 100 the cast takes 1000 + 20 x 100 = 3000 ms",
+      "actor": "s100",
+      "metric": "cast_remaining_ms",
+      "spell": 567520,
+      "min": 2700,
+      "max": 3000,
+      "within_ms": 600
+    },
+    {
+      "action": "wait",
+      "label": "Cast 1 lands",
+      "ms": 3800
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "s1",
+      "spell": 567520
+    },
+    {
+      "action": "set_aura",
+      "actor": "s1",
+      "spell": 803102,
+      "stacks": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "s50",
+      "spell": 567520
+    },
+    {
+      "action": "set_aura",
+      "actor": "s50",
+      "spell": 803102,
+      "stacks": 50
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "s100",
+      "spell": 567520
+    },
+    {
+      "action": "set_aura",
+      "actor": "s100",
+      "spell": 803102,
+      "stacks": 100
+    },
+    {
+      "action": "cast",
+      "actor": "s1",
+      "spell": 567520,
+      "target": "d_s1"
+    },
+    {
+      "action": "cast",
+      "actor": "s50",
+      "spell": 567520,
+      "target": "d_s50"
+    },
+    {
+      "action": "cast",
+      "actor": "s100",
+      "spell": 567520,
+      "target": "d_s100"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: s1 cast 2 is accepted",
+      "actor": "s1",
+      "metric": "cast_failure",
+      "spell": 567520,
+      "equals": 0,
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: s50 cast 2 is accepted",
+      "actor": "s50",
+      "metric": "cast_failure",
+      "spell": 567520,
+      "equals": 0,
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: s100 cast 2 is accepted",
+      "actor": "s100",
+      "metric": "cast_failure",
+      "spell": 567520,
+      "equals": 0,
+      "within_ms": 1500
+    },
+    {
+      "action": "wait",
+      "label": "Cast 2 lands",
+      "ms": 3800
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "s1",
+      "spell": 567520
+    },
+    {
+      "action": "set_aura",
+      "actor": "s1",
+      "spell": 803102,
+      "stacks": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "s50",
+      "spell": 567520
+    },
+    {
+      "action": "set_aura",
+      "actor": "s50",
+      "spell": 803102,
+      "stacks": 50
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "s100",
+      "spell": 567520
+    },
+    {
+      "action": "set_aura",
+      "actor": "s100",
+      "spell": 803102,
+      "stacks": 100
+    },
+    {
+      "action": "cast",
+      "actor": "s1",
+      "spell": 567520,
+      "target": "d_s1"
+    },
+    {
+      "action": "cast",
+      "actor": "s50",
+      "spell": 567520,
+      "target": "d_s50"
+    },
+    {
+      "action": "cast",
+      "actor": "s100",
+      "spell": 567520,
+      "target": "d_s100"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: s1 cast 3 is accepted",
+      "actor": "s1",
+      "metric": "cast_failure",
+      "spell": 567520,
+      "equals": 0,
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: s50 cast 3 is accepted",
+      "actor": "s50",
+      "metric": "cast_failure",
+      "spell": 567520,
+      "equals": 0,
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: s100 cast 3 is accepted",
+      "actor": "s100",
+      "metric": "cast_failure",
+      "spell": 567520,
+      "equals": 0,
+      "within_ms": 1500
+    },
+    {
+      "action": "wait",
+      "label": "Cast 3 lands",
+      "ms": 3800
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "s1",
+      "spell": 567520
+    },
+    {
+      "action": "set_aura",
+      "actor": "s1",
+      "spell": 803102,
+      "stacks": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "s50",
+      "spell": 567520
+    },
+    {
+      "action": "set_aura",
+      "actor": "s50",
+      "spell": 803102,
+      "stacks": 50
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "s100",
+      "spell": 567520
+    },
+    {
+      "action": "set_aura",
+      "actor": "s100",
+      "spell": 803102,
+      "stacks": 100
+    },
+    {
+      "action": "cast",
+      "actor": "s1",
+      "spell": 567520,
+      "target": "d_s1"
+    },
+    {
+      "action": "cast",
+      "actor": "s50",
+      "spell": 567520,
+      "target": "d_s50"
+    },
+    {
+      "action": "cast",
+      "actor": "s100",
+      "spell": 567520,
+      "target": "d_s100"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: s1 cast 4 is accepted",
+      "actor": "s1",
+      "metric": "cast_failure",
+      "spell": 567520,
+      "equals": 0,
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: s50 cast 4 is accepted",
+      "actor": "s50",
+      "metric": "cast_failure",
+      "spell": 567520,
+      "equals": 0,
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: s100 cast 4 is accepted",
+      "actor": "s100",
+      "metric": "cast_failure",
+      "spell": 567520,
+      "equals": 0,
+      "within_ms": 1500
+    },
+    {
+      "action": "wait",
+      "label": "Cast 4 lands",
+      "ms": 3800
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "s1",
+      "spell": 567520
+    },
+    {
+      "action": "set_aura",
+      "actor": "s1",
+      "spell": 803102,
+      "stacks": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "s50",
+      "spell": 567520
+    },
+    {
+      "action": "set_aura",
+      "actor": "s50",
+      "spell": 803102,
+      "stacks": 50
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "s100",
+      "spell": 567520
+    },
+    {
+      "action": "set_aura",
+      "actor": "s100",
+      "spell": 803102,
+      "stacks": 100
+    },
+    {
+      "action": "cast",
+      "actor": "s1",
+      "spell": 567520,
+      "target": "d_s1"
+    },
+    {
+      "action": "cast",
+      "actor": "s50",
+      "spell": 567520,
+      "target": "d_s50"
+    },
+    {
+      "action": "cast",
+      "actor": "s100",
+      "spell": 567520,
+      "target": "d_s100"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: s1 cast 5 is accepted",
+      "actor": "s1",
+      "metric": "cast_failure",
+      "spell": 567520,
+      "equals": 0,
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: s50 cast 5 is accepted",
+      "actor": "s50",
+      "metric": "cast_failure",
+      "spell": 567520,
+      "equals": 0,
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: s100 cast 5 is accepted",
+      "actor": "s100",
+      "metric": "cast_failure",
+      "spell": 567520,
+      "equals": 0,
+      "within_ms": 1500
+    },
+    {
+      "action": "wait",
+      "label": "Cast 5 lands",
+      "ms": 3800
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "s1",
+      "spell": 567520
+    },
+    {
+      "action": "set_aura",
+      "actor": "s1",
+      "spell": 803102,
+      "stacks": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "s50",
+      "spell": 567520
+    },
+    {
+      "action": "set_aura",
+      "actor": "s50",
+      "spell": 803102,
+      "stacks": 50
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "s100",
+      "spell": 567520
+    },
+    {
+      "action": "set_aura",
+      "actor": "s100",
+      "spell": 803102,
+      "stacks": 100
+    },
+    {
+      "action": "cast",
+      "actor": "s1",
+      "spell": 567520,
+      "target": "d_s1"
+    },
+    {
+      "action": "cast",
+      "actor": "s50",
+      "spell": 567520,
+      "target": "d_s50"
+    },
+    {
+      "action": "cast",
+      "actor": "s100",
+      "spell": 567520,
+      "target": "d_s100"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: s1 cast 6 is accepted",
+      "actor": "s1",
+      "metric": "cast_failure",
+      "spell": 567520,
+      "equals": 0,
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: s50 cast 6 is accepted",
+      "actor": "s50",
+      "metric": "cast_failure",
+      "spell": 567520,
+      "equals": 0,
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: s100 cast 6 is accepted",
+      "actor": "s100",
+      "metric": "cast_failure",
+      "spell": 567520,
+      "equals": 0,
+      "within_ms": 1500
+    },
+    {
+      "action": "wait",
+      "label": "Cast 6 lands",
+      "ms": 3800
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "s1",
+      "spell": 567520
+    },
+    {
+      "action": "set_aura",
+      "actor": "s1",
+      "spell": 803102,
+      "stacks": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "s50",
+      "spell": 567520
+    },
+    {
+      "action": "set_aura",
+      "actor": "s50",
+      "spell": 803102,
+      "stacks": 50
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "s100",
+      "spell": 567520
+    },
+    {
+      "action": "set_aura",
+      "actor": "s100",
+      "spell": 803102,
+      "stacks": 100
+    },
+    {
+      "action": "cast",
+      "actor": "s1",
+      "spell": 567520,
+      "target": "d_s1"
+    },
+    {
+      "action": "cast",
+      "actor": "s50",
+      "spell": 567520,
+      "target": "d_s50"
+    },
+    {
+      "action": "cast",
+      "actor": "s100",
+      "spell": 567520,
+      "target": "d_s100"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: s1 cast 7 is accepted",
+      "actor": "s1",
+      "metric": "cast_failure",
+      "spell": 567520,
+      "equals": 0,
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: s50 cast 7 is accepted",
+      "actor": "s50",
+      "metric": "cast_failure",
+      "spell": 567520,
+      "equals": 0,
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: s100 cast 7 is accepted",
+      "actor": "s100",
+      "metric": "cast_failure",
+      "spell": 567520,
+      "equals": 0,
+      "within_ms": 1500
+    },
+    {
+      "action": "wait",
+      "label": "Cast 7 lands",
+      "ms": 3800
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "s1",
+      "spell": 567520
+    },
+    {
+      "action": "set_aura",
+      "actor": "s1",
+      "spell": 803102,
+      "stacks": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "s50",
+      "spell": 567520
+    },
+    {
+      "action": "set_aura",
+      "actor": "s50",
+      "spell": 803102,
+      "stacks": 50
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "s100",
+      "spell": 567520
+    },
+    {
+      "action": "set_aura",
+      "actor": "s100",
+      "spell": 803102,
+      "stacks": 100
+    },
+    {
+      "action": "cast",
+      "actor": "s1",
+      "spell": 567520,
+      "target": "d_s1"
+    },
+    {
+      "action": "cast",
+      "actor": "s50",
+      "spell": 567520,
+      "target": "d_s50"
+    },
+    {
+      "action": "cast",
+      "actor": "s100",
+      "spell": 567520,
+      "target": "d_s100"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: s1 cast 8 is accepted",
+      "actor": "s1",
+      "metric": "cast_failure",
+      "spell": 567520,
+      "equals": 0,
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: s50 cast 8 is accepted",
+      "actor": "s50",
+      "metric": "cast_failure",
+      "spell": 567520,
+      "equals": 0,
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: s100 cast 8 is accepted",
+      "actor": "s100",
+      "metric": "cast_failure",
+      "spell": 567520,
+      "equals": 0,
+      "within_ms": 1500
+    },
+    {
+      "action": "wait",
+      "label": "Cast 8 lands",
+      "ms": 3800
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "s1",
+      "spell": 567520
+    },
+    {
+      "action": "set_aura",
+      "actor": "s1",
+      "spell": 803102,
+      "stacks": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "s50",
+      "spell": 567520
+    },
+    {
+      "action": "set_aura",
+      "actor": "s50",
+      "spell": 803102,
+      "stacks": 50
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "s100",
+      "spell": 567520
+    },
+    {
+      "action": "set_aura",
+      "actor": "s100",
+      "spell": 803102,
+      "stacks": 100
+    },
+    {
+      "action": "cast",
+      "actor": "s1",
+      "spell": 567520,
+      "target": "d_s1"
+    },
+    {
+      "action": "cast",
+      "actor": "s50",
+      "spell": 567520,
+      "target": "d_s50"
+    },
+    {
+      "action": "cast",
+      "actor": "s100",
+      "spell": 567520,
+      "target": "d_s100"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: s1 cast 9 is accepted",
+      "actor": "s1",
+      "metric": "cast_failure",
+      "spell": 567520,
+      "equals": 0,
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: s50 cast 9 is accepted",
+      "actor": "s50",
+      "metric": "cast_failure",
+      "spell": 567520,
+      "equals": 0,
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: s100 cast 9 is accepted",
+      "actor": "s100",
+      "metric": "cast_failure",
+      "spell": 567520,
+      "equals": 0,
+      "within_ms": 1500
+    },
+    {
+      "action": "wait",
+      "label": "Cast 9 lands",
+      "ms": 3800
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "s1",
+      "spell": 567520
+    },
+    {
+      "action": "set_aura",
+      "actor": "s1",
+      "spell": 803102,
+      "stacks": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "s50",
+      "spell": 567520
+    },
+    {
+      "action": "set_aura",
+      "actor": "s50",
+      "spell": 803102,
+      "stacks": 50
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "s100",
+      "spell": 567520
+    },
+    {
+      "action": "set_aura",
+      "actor": "s100",
+      "spell": 803102,
+      "stacks": 100
+    },
+    {
+      "action": "cast",
+      "actor": "s1",
+      "spell": 567520,
+      "target": "d_s1"
+    },
+    {
+      "action": "cast",
+      "actor": "s50",
+      "spell": 567520,
+      "target": "d_s50"
+    },
+    {
+      "action": "cast",
+      "actor": "s100",
+      "spell": 567520,
+      "target": "d_s100"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: s1 cast 10 is accepted",
+      "actor": "s1",
+      "metric": "cast_failure",
+      "spell": 567520,
+      "equals": 0,
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: s50 cast 10 is accepted",
+      "actor": "s50",
+      "metric": "cast_failure",
+      "spell": 567520,
+      "equals": 0,
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: s100 cast 10 is accepted",
+      "actor": "s100",
+      "metric": "cast_failure",
+      "spell": 567520,
+      "equals": 0,
+      "within_ms": 1500
+    },
+    {
+      "action": "wait",
+      "label": "Cast 10 lands",
+      "ms": 3800
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "s1",
+      "spell": 567520
+    },
+    {
+      "action": "set_aura",
+      "actor": "s1",
+      "spell": 803102,
+      "stacks": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "s50",
+      "spell": 567520
+    },
+    {
+      "action": "set_aura",
+      "actor": "s50",
+      "spell": 803102,
+      "stacks": 50
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "s100",
+      "spell": 567520
+    },
+    {
+      "action": "set_aura",
+      "actor": "s100",
+      "spell": 803102,
+      "stacks": 100
+    },
+    {
+      "action": "cast",
+      "actor": "s1",
+      "spell": 567520,
+      "target": "d_s1"
+    },
+    {
+      "action": "cast",
+      "actor": "s50",
+      "spell": 567520,
+      "target": "d_s50"
+    },
+    {
+      "action": "cast",
+      "actor": "s100",
+      "spell": 567520,
+      "target": "d_s100"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: s1 cast 11 is accepted",
+      "actor": "s1",
+      "metric": "cast_failure",
+      "spell": 567520,
+      "equals": 0,
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: s50 cast 11 is accepted",
+      "actor": "s50",
+      "metric": "cast_failure",
+      "spell": 567520,
+      "equals": 0,
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: s100 cast 11 is accepted",
+      "actor": "s100",
+      "metric": "cast_failure",
+      "spell": 567520,
+      "equals": 0,
+      "within_ms": 1500
+    },
+    {
+      "action": "wait",
+      "label": "Cast 11 lands",
+      "ms": 3800
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "s1",
+      "spell": 567520
+    },
+    {
+      "action": "set_aura",
+      "actor": "s1",
+      "spell": 803102,
+      "stacks": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "s50",
+      "spell": 567520
+    },
+    {
+      "action": "set_aura",
+      "actor": "s50",
+      "spell": 803102,
+      "stacks": 50
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "s100",
+      "spell": 567520
+    },
+    {
+      "action": "set_aura",
+      "actor": "s100",
+      "spell": 803102,
+      "stacks": 100
+    },
+    {
+      "action": "cast",
+      "actor": "s1",
+      "spell": 567520,
+      "target": "d_s1"
+    },
+    {
+      "action": "cast",
+      "actor": "s50",
+      "spell": 567520,
+      "target": "d_s50"
+    },
+    {
+      "action": "cast",
+      "actor": "s100",
+      "spell": 567520,
+      "target": "d_s100"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: s1 cast 12 is accepted",
+      "actor": "s1",
+      "metric": "cast_failure",
+      "spell": 567520,
+      "equals": 0,
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: s50 cast 12 is accepted",
+      "actor": "s50",
+      "metric": "cast_failure",
+      "spell": 567520,
+      "equals": 0,
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: s100 cast 12 is accepted",
+      "actor": "s100",
+      "metric": "cast_failure",
+      "spell": 567520,
+      "equals": 0,
+      "within_ms": 1500
+    },
+    {
+      "action": "wait",
+      "label": "Cast 12 lands",
+      "ms": 3800
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "s1",
+      "spell": 567520
+    },
+    {
+      "action": "set_aura",
+      "actor": "s1",
+      "spell": 803102,
+      "stacks": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "s50",
+      "spell": 567520
+    },
+    {
+      "action": "set_aura",
+      "actor": "s50",
+      "spell": 803102,
+      "stacks": 50
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "s100",
+      "spell": 567520
+    },
+    {
+      "action": "set_aura",
+      "actor": "s100",
+      "spell": 803102,
+      "stacks": 100
+    },
+    {
+      "action": "cast",
+      "actor": "s1",
+      "spell": 567520,
+      "target": "d_s1"
+    },
+    {
+      "action": "cast",
+      "actor": "s50",
+      "spell": 567520,
+      "target": "d_s50"
+    },
+    {
+      "action": "cast",
+      "actor": "s100",
+      "spell": 567520,
+      "target": "d_s100"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: s1 cast 13 is accepted",
+      "actor": "s1",
+      "metric": "cast_failure",
+      "spell": 567520,
+      "equals": 0,
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: s50 cast 13 is accepted",
+      "actor": "s50",
+      "metric": "cast_failure",
+      "spell": 567520,
+      "equals": 0,
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: s100 cast 13 is accepted",
+      "actor": "s100",
+      "metric": "cast_failure",
+      "spell": 567520,
+      "equals": 0,
+      "within_ms": 1500
+    },
+    {
+      "action": "wait",
+      "label": "Cast 13 lands",
+      "ms": 3800
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "s1",
+      "spell": 567520
+    },
+    {
+      "action": "set_aura",
+      "actor": "s1",
+      "spell": 803102,
+      "stacks": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "s50",
+      "spell": 567520
+    },
+    {
+      "action": "set_aura",
+      "actor": "s50",
+      "spell": 803102,
+      "stacks": 50
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "s100",
+      "spell": 567520
+    },
+    {
+      "action": "set_aura",
+      "actor": "s100",
+      "spell": 803102,
+      "stacks": 100
+    },
+    {
+      "action": "cast",
+      "actor": "s1",
+      "spell": 567520,
+      "target": "d_s1"
+    },
+    {
+      "action": "cast",
+      "actor": "s50",
+      "spell": 567520,
+      "target": "d_s50"
+    },
+    {
+      "action": "cast",
+      "actor": "s100",
+      "spell": 567520,
+      "target": "d_s100"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: s1 cast 14 is accepted",
+      "actor": "s1",
+      "metric": "cast_failure",
+      "spell": 567520,
+      "equals": 0,
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: s50 cast 14 is accepted",
+      "actor": "s50",
+      "metric": "cast_failure",
+      "spell": 567520,
+      "equals": 0,
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: s100 cast 14 is accepted",
+      "actor": "s100",
+      "metric": "cast_failure",
+      "spell": 567520,
+      "equals": 0,
+      "within_ms": 1500
+    },
+    {
+      "action": "wait",
+      "label": "Cast 14 lands",
+      "ms": 3800
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "s1",
+      "spell": 567520
+    },
+    {
+      "action": "set_aura",
+      "actor": "s1",
+      "spell": 803102,
+      "stacks": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "s50",
+      "spell": 567520
+    },
+    {
+      "action": "set_aura",
+      "actor": "s50",
+      "spell": 803102,
+      "stacks": 50
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "s100",
+      "spell": 567520
+    },
+    {
+      "action": "set_aura",
+      "actor": "s100",
+      "spell": 803102,
+      "stacks": 100
+    },
+    {
+      "action": "cast",
+      "actor": "s1",
+      "spell": 567520,
+      "target": "d_s1"
+    },
+    {
+      "action": "cast",
+      "actor": "s50",
+      "spell": 567520,
+      "target": "d_s50"
+    },
+    {
+      "action": "cast",
+      "actor": "s100",
+      "spell": 567520,
+      "target": "d_s100"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: s1 cast 15 is accepted",
+      "actor": "s1",
+      "metric": "cast_failure",
+      "spell": 567520,
+      "equals": 0,
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: s50 cast 15 is accepted",
+      "actor": "s50",
+      "metric": "cast_failure",
+      "spell": 567520,
+      "equals": 0,
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: s100 cast 15 is accepted",
+      "actor": "s100",
+      "metric": "cast_failure",
+      "spell": 567520,
+      "equals": 0,
+      "within_ms": 1500
+    },
+    {
+      "action": "wait",
+      "label": "Cast 15 lands",
+      "ms": 3800
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "s1",
+      "spell": 567520
+    },
+    {
+      "action": "set_aura",
+      "actor": "s1",
+      "spell": 803102,
+      "stacks": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "s50",
+      "spell": 567520
+    },
+    {
+      "action": "set_aura",
+      "actor": "s50",
+      "spell": 803102,
+      "stacks": 50
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "s100",
+      "spell": 567520
+    },
+    {
+      "action": "set_aura",
+      "actor": "s100",
+      "spell": 803102,
+      "stacks": 100
+    },
+    {
+      "action": "cast",
+      "actor": "s1",
+      "spell": 567520,
+      "target": "d_s1"
+    },
+    {
+      "action": "cast",
+      "actor": "s50",
+      "spell": 567520,
+      "target": "d_s50"
+    },
+    {
+      "action": "cast",
+      "actor": "s100",
+      "spell": 567520,
+      "target": "d_s100"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: s1 cast 16 is accepted",
+      "actor": "s1",
+      "metric": "cast_failure",
+      "spell": 567520,
+      "equals": 0,
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: s50 cast 16 is accepted",
+      "actor": "s50",
+      "metric": "cast_failure",
+      "spell": 567520,
+      "equals": 0,
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: s100 cast 16 is accepted",
+      "actor": "s100",
+      "metric": "cast_failure",
+      "spell": 567520,
+      "equals": 0,
+      "within_ms": 1500
+    },
+    {
+      "action": "wait",
+      "label": "Cast 16 lands",
+      "ms": 3800
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "s1",
+      "spell": 567520
+    },
+    {
+      "action": "set_aura",
+      "actor": "s1",
+      "spell": 803102,
+      "stacks": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "s50",
+      "spell": 567520
+    },
+    {
+      "action": "set_aura",
+      "actor": "s50",
+      "spell": 803102,
+      "stacks": 50
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "s100",
+      "spell": 567520
+    },
+    {
+      "action": "set_aura",
+      "actor": "s100",
+      "spell": 803102,
+      "stacks": 100
+    },
+    {
+      "action": "cast",
+      "actor": "s1",
+      "spell": 567520,
+      "target": "d_s1"
+    },
+    {
+      "action": "cast",
+      "actor": "s50",
+      "spell": 567520,
+      "target": "d_s50"
+    },
+    {
+      "action": "cast",
+      "actor": "s100",
+      "spell": 567520,
+      "target": "d_s100"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: s1 cast 17 is accepted",
+      "actor": "s1",
+      "metric": "cast_failure",
+      "spell": 567520,
+      "equals": 0,
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: s50 cast 17 is accepted",
+      "actor": "s50",
+      "metric": "cast_failure",
+      "spell": 567520,
+      "equals": 0,
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: s100 cast 17 is accepted",
+      "actor": "s100",
+      "metric": "cast_failure",
+      "spell": 567520,
+      "equals": 0,
+      "within_ms": 1500
+    },
+    {
+      "action": "wait",
+      "label": "Cast 17 lands",
+      "ms": 3800
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "s1",
+      "spell": 567520
+    },
+    {
+      "action": "set_aura",
+      "actor": "s1",
+      "spell": 803102,
+      "stacks": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "s50",
+      "spell": 567520
+    },
+    {
+      "action": "set_aura",
+      "actor": "s50",
+      "spell": 803102,
+      "stacks": 50
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "s100",
+      "spell": 567520
+    },
+    {
+      "action": "set_aura",
+      "actor": "s100",
+      "spell": 803102,
+      "stacks": 100
+    },
+    {
+      "action": "cast",
+      "actor": "s1",
+      "spell": 567520,
+      "target": "d_s1"
+    },
+    {
+      "action": "cast",
+      "actor": "s50",
+      "spell": 567520,
+      "target": "d_s50"
+    },
+    {
+      "action": "cast",
+      "actor": "s100",
+      "spell": 567520,
+      "target": "d_s100"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: s1 cast 18 is accepted",
+      "actor": "s1",
+      "metric": "cast_failure",
+      "spell": 567520,
+      "equals": 0,
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: s50 cast 18 is accepted",
+      "actor": "s50",
+      "metric": "cast_failure",
+      "spell": 567520,
+      "equals": 0,
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: s100 cast 18 is accepted",
+      "actor": "s100",
+      "metric": "cast_failure",
+      "spell": 567520,
+      "equals": 0,
+      "within_ms": 1500
+    },
+    {
+      "action": "wait",
+      "label": "Cast 18 lands",
+      "ms": 3800
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "s1",
+      "spell": 567520
+    },
+    {
+      "action": "set_aura",
+      "actor": "s1",
+      "spell": 803102,
+      "stacks": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "s50",
+      "spell": 567520
+    },
+    {
+      "action": "set_aura",
+      "actor": "s50",
+      "spell": 803102,
+      "stacks": 50
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "s100",
+      "spell": 567520
+    },
+    {
+      "action": "set_aura",
+      "actor": "s100",
+      "spell": 803102,
+      "stacks": 100
+    },
+    {
+      "action": "cast",
+      "actor": "s1",
+      "spell": 567520,
+      "target": "d_s1"
+    },
+    {
+      "action": "cast",
+      "actor": "s50",
+      "spell": 567520,
+      "target": "d_s50"
+    },
+    {
+      "action": "cast",
+      "actor": "s100",
+      "spell": 567520,
+      "target": "d_s100"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: s1 cast 19 is accepted",
+      "actor": "s1",
+      "metric": "cast_failure",
+      "spell": 567520,
+      "equals": 0,
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: s50 cast 19 is accepted",
+      "actor": "s50",
+      "metric": "cast_failure",
+      "spell": 567520,
+      "equals": 0,
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: s100 cast 19 is accepted",
+      "actor": "s100",
+      "metric": "cast_failure",
+      "spell": 567520,
+      "equals": 0,
+      "within_ms": 1500
+    },
+    {
+      "action": "wait",
+      "label": "Cast 19 lands",
+      "ms": 3800
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "s1",
+      "spell": 567520
+    },
+    {
+      "action": "set_aura",
+      "actor": "s1",
+      "spell": 803102,
+      "stacks": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "s50",
+      "spell": 567520
+    },
+    {
+      "action": "set_aura",
+      "actor": "s50",
+      "spell": 803102,
+      "stacks": 50
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "s100",
+      "spell": 567520
+    },
+    {
+      "action": "set_aura",
+      "actor": "s100",
+      "spell": 803102,
+      "stacks": 100
+    },
+    {
+      "action": "cast",
+      "actor": "s1",
+      "spell": 567520,
+      "target": "d_s1"
+    },
+    {
+      "action": "cast",
+      "actor": "s50",
+      "spell": 567520,
+      "target": "d_s50"
+    },
+    {
+      "action": "cast",
+      "actor": "s100",
+      "spell": 567520,
+      "target": "d_s100"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: s1 cast 20 is accepted",
+      "actor": "s1",
+      "metric": "cast_failure",
+      "spell": 567520,
+      "equals": 0,
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: s50 cast 20 is accepted",
+      "actor": "s50",
+      "metric": "cast_failure",
+      "spell": 567520,
+      "equals": 0,
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: s100 cast 20 is accepted",
+      "actor": "s100",
+      "metric": "cast_failure",
+      "spell": 567520,
+      "equals": 0,
+      "within_ms": 1500
+    },
+    {
+      "action": "wait",
+      "label": "Cast 20 lands",
+      "ms": 3800
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: s1 landed 20 non-critical hits",
+      "actor": "s1",
+      "metric": "spell_damage_count",
+      "spell": 567520,
+      "target": "d_s1",
+      "critical": false,
+      "equals": 20
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: s50 landed 20 non-critical hits",
+      "actor": "s50",
+      "metric": "spell_damage_count",
+      "spell": 567520,
+      "target": "d_s50",
+      "critical": false,
+      "equals": 20
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: s100 landed 20 non-critical hits",
+      "actor": "s100",
+      "metric": "spell_damage_count",
+      "spell": 567520,
+      "target": "d_s100",
+      "critical": false,
+      "equals": 20
+    },
+    {
+      "action": "snapshot",
+      "label": "s1 spell_damage_total",
+      "actor": "s1",
+      "metric": "spell_damage_total",
+      "spell": 567520,
+      "target": "d_s1",
+      "critical": false,
+      "save_as": "t1"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Static 100 hits total 1.12 / 1.0012 = 1.1187 of the Static 1 hits",
+      "actor": "s100",
+      "metric": "spell_damage_total",
+      "spell": 567520,
+      "target": "d_s100",
+      "critical": false,
+      "ratio_to": "t1",
+      "min": 1.08,
+      "max": 1.16
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Static 50 hits total 1.06 / 1.0012 = 1.0587 of the Static 1 hits",
+      "actor": "s50",
+      "metric": "spell_damage_total",
+      "spell": 567520,
+      "target": "d_s50",
+      "critical": false,
+      "ratio_to": "t1",
+      "min": 1.024,
+      "max": 1.094
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "s100",
+      "spell": 567520
+    },
+    {
+      "action": "set_aura",
+      "actor": "s100",
+      "spell": 803102,
+      "stacks": 100
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: outside a cast Arm of Thorim reads its base 1000 ms",
+      "actor": "s100",
+      "metric": "spell_cast_time_ms",
+      "spell": 567520,
+      "equals": 1000
+    },
+    {
+      "action": "set_moving",
+      "actor": "s100",
+      "enabled": true
+    },
+    {
+      "action": "cast",
+      "actor": "s100",
+      "spell": 567520,
+      "target": "d_s100"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the cast is refused while moving (SPELL_FAILED_MOVING 51), after the cast time was computed",
+      "actor": "s100",
+      "metric": "cast_failure",
+      "spell": 567520,
+      "equals": 51,
+      "within_ms": 1000
+    },
+    {
+      "action": "set_moving",
+      "actor": "s100",
+      "enabled": false
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Static is still 100, so its removal cannot be what clears the modifier",
+      "actor": "s100",
+      "metric": "aura_stacks",
+      "spell": 803102,
+      "equals": 100
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the refused prepare left no +20 ms per Static modifier: 1000 ms, not 3000",
+      "actor": "s100",
+      "metric": "spell_cast_time_ms",
+      "spell": 567520,
+      "equals": 1000
+    }
+  ]
+}

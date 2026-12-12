@@ -1,0 +1,264 @@
+{
+  "schema": 1,
+  "name": "Knight of Xoroth: Xorothian Warsteed ignores external speed buffs, adds Stirrups and Path, and caps at 240%",
+  "contract": [
+    "xoroth_scaling::OnUnitUpdateRunSpeed (src/server/coa/AscensionXorothContracts.cpp) isolates Xorothian Warsteed 804703 from external mounted speed modifiers (such as Uncanny Speed 807491, Cavalry Charge 804691, and Tithe of Liberty 804815), combines Hellfire Stirrups 804785 and Path of Hellfire 804787 additively instead of multiplicatively, and caps mounted run speed at 2.40 (240%).",
+    "Verified values: Warsteed alone = 1.20 (unchanged with external modifiers), 1x Path = 1.44, 5x Path = 2.40, Stirrups + 0x Path = 1.95, Stirrups + 1x Path = 2.15 (instead of 2.34), Stirrups + 5x Path = 2.40 (instead of 3.90, unchanged with external modifiers)."
+  ],
+  "timeout_ms": 60000,
+  "location": {
+    "map": 0,
+    "x": -8841.82,
+    "y": 643.944,
+    "z": 96.0247,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "isolated",
+      "race": 1,
+      "class": 17,
+      "level": 60
+    },
+    {
+      "id": "stacked",
+      "race": 1,
+      "class": 17,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 4000,
+      "label": "Let login hooks settle"
+    },
+    {
+      "action": "set_skill",
+      "actor": "isolated",
+      "skill": 762,
+      "value": 150,
+      "maximum": 150
+    },
+    {
+      "action": "set_skill",
+      "actor": "stacked",
+      "skill": 762,
+      "value": 150,
+      "maximum": 150
+    },
+    {
+      "action": "learn",
+      "actor": "isolated",
+      "spell": 804703
+    },
+    {
+      "action": "cast",
+      "actor": "isolated",
+      "spell": 804703,
+      "label": "Mount isolated knight on Xorothian Warsteed"
+    },
+    {
+      "action": "assert",
+      "actor": "isolated",
+      "metric": "aura",
+      "spell": 804703,
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "set_aura",
+      "actor": "isolated",
+      "spell": 804787,
+      "stacks": 0
+    },
+    {
+      "action": "assert",
+      "label": "Warsteed baseline alone is 1.20",
+      "actor": "isolated",
+      "metric": "run_speed_rate",
+      "min": 1.19,
+      "max": 1.21
+    },
+    {
+      "action": "set_aura",
+      "actor": "isolated",
+      "spell": 807491,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "isolated",
+      "spell": 804691,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "isolated",
+      "spell": 804815,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "External mounted speed aura Uncanny Speed is present",
+      "actor": "isolated",
+      "metric": "aura",
+      "spell": 807491,
+      "equals": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "isolated",
+      "spell": 804787,
+      "stacks": 0
+    },
+    {
+      "action": "assert",
+      "label": "External mounted speed bonuses do not stack with Xorothian Warsteed",
+      "actor": "isolated",
+      "metric": "run_speed_rate",
+      "min": 1.19,
+      "max": 1.21
+    },
+    {
+      "action": "learn",
+      "actor": "stacked",
+      "spell": 804703
+    },
+    {
+      "action": "learn",
+      "actor": "stacked",
+      "spell": 804785
+    },
+    {
+      "action": "cast",
+      "actor": "stacked",
+      "spell": 804703,
+      "label": "Mount stacked knight on Xorothian Warsteed"
+    },
+    {
+      "action": "assert",
+      "actor": "stacked",
+      "metric": "aura",
+      "spell": 804703,
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "wait",
+      "ms": 1600,
+      "label": "Let mount global cooldown expire before Stirrups"
+    },
+    {
+      "action": "set_aura",
+      "actor": "stacked",
+      "spell": 804787,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "Warsteed + 1x Path of Hellfire gives 1.44",
+      "actor": "stacked",
+      "metric": "run_speed_rate",
+      "min": 1.43,
+      "max": 1.45
+    },
+    {
+      "action": "set_aura",
+      "actor": "stacked",
+      "spell": 804787,
+      "stacks": 5
+    },
+    {
+      "action": "assert",
+      "label": "Warsteed + 5x Path of Hellfire reaches 2.40",
+      "actor": "stacked",
+      "metric": "run_speed_rate",
+      "min": 2.39,
+      "max": 2.41
+    },
+    {
+      "action": "cast",
+      "actor": "stacked",
+      "spell": 804785,
+      "label": "Activate Hellfire Stirrups"
+    },
+    {
+      "action": "assert",
+      "actor": "stacked",
+      "metric": "aura",
+      "spell": 804785,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "set_aura",
+      "actor": "stacked",
+      "spell": 804787,
+      "stacks": 0
+    },
+    {
+      "action": "assert",
+      "label": "Hellfire Stirrups + 0x Path gives 1.95",
+      "actor": "stacked",
+      "metric": "run_speed_rate",
+      "min": 1.94,
+      "max": 1.96
+    },
+    {
+      "action": "set_aura",
+      "actor": "stacked",
+      "spell": 804787,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "Hellfire Stirrups + 1x Path combines additively to 2.15 instead of 2.34",
+      "actor": "stacked",
+      "metric": "run_speed_rate",
+      "min": 2.14,
+      "max": 2.16
+    },
+    {
+      "action": "set_aura",
+      "actor": "stacked",
+      "spell": 804787,
+      "stacks": 5
+    },
+    {
+      "action": "assert",
+      "label": "Hellfire Stirrups + 5x Path is capped at 2.40 instead of 3.90",
+      "actor": "stacked",
+      "metric": "run_speed_rate",
+      "min": 2.39,
+      "max": 2.41
+    },
+    {
+      "action": "set_aura",
+      "actor": "stacked",
+      "spell": 807491,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "stacked",
+      "spell": 804691,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "actor": "stacked",
+      "metric": "aura",
+      "spell": 807491,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "External mounted speed bonuses still respect the 2.40 cap with Stirrups + 5x Path",
+      "actor": "stacked",
+      "metric": "run_speed_rate",
+      "min": 2.39,
+      "max": 2.41
+    }
+  ]
+}

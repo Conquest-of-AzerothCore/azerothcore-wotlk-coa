@@ -2339,21 +2339,28 @@
     }
   },
   {
-    "spell": 552011,
-    "clause": "Damage taken from other players is reduced.",
+    "spell": 560034,
+    "clause": "Damage taken from other players is significantly reduced.",
     "labels": [
-      "552011 behaviour_hit_ratio players",
-      "552011 behaviour_hit_ratio creatures"
+      "560034 behaviour_hit_ratio players",
+      "560034 behaviour_hit_ratio creatures"
     ],
     "kind": "claim"
   },
   {
-    "spell": 552011,
-    "clause": "Critical damage taken from players is reduced by another 20%.",
+    "spell": 560034,
+    "clause": "Critical damage taken from players is reduced by another 25%.",
     "labels": [
-      "552011 behaviour_hit_ratio player_crits"
+      "560034 behaviour_hit_ratio player_crits"
     ],
     "kind": "claim"
+  },
+  {
+    "spell": 560034,
+    "clause": "Decreases the chance that your melee attacks will be dodged or parried by players by 8%.",
+    "labels": [],
+    "kind": "claim",
+    "reason": "Updated 2026-12-05 (Resilient Constitution 552011 -> 560034): server implements -8% PvP melee dodge & parry reduction in Unit::RollMeleeOutcomeAgainst and Unit::MeleeSpellHitResult (victim->IsPlayer() && HasAura(560034), DBC aura 248 neutralized on 560034 so it never leaks into PvE). Not judged in class conformance (no existing conformance kind measures melee_dodges_dealt / melee_parries_dealt against an enemy player); covered end-to-end by standalone gameplay scenario apps/coa-gameplay-test/scenarios/coa-ranged-autoshot-haste-and-resilient-constitution.json."
   },
   {
     "spell": 555723,

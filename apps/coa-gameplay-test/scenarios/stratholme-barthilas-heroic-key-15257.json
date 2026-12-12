@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "name": "Heroic Magistrate Barthilas drops the Key to the City (#15257)",
+  "contract": [
+    "#15257: Magistrate Barthilas drops the Key to the City (12382) on Normal but not on Heroic. His Normal list",
+    "(10435) has the key at 100 %; the Heroic template 110435 has its own list, which now carries the same 100 % row.",
+    "The list is rolled 1000 times for both templates, then a Heroic Barthilas is killed in Stratholme and his corpse",
+    "must hold the key. Every assertion is deterministic: the key row has no group and a 100 % chance."
+  ],
+  "timeout_ms": 120000,
+  "location": {"map": 0, "x": -8914.0, "y": -133.0, "z": 80.6},
+  "players": [
+    {"id": "heroic", "race": 1, "class": 1, "level": 60, "melee_hit_rating": 10000, "expertise_rating": 10000}
+  ],
+  "steps": [
+    {"action": "wait", "ms": 1000},
+    {"action": "assert", "label": "CONTROL: Normal Barthilas drops the key", "actor": "heroic",
+     "metric": "creature_loot_item_rate", "entry": 10435, "item": 12382, "rolls": 1000, "equals": 100},
+    {"action": "assert", "label": "Heroic Barthilas drops the key", "actor": "heroic",
+     "metric": "creature_loot_item_rate", "entry": 110435, "item": 12382, "rolls": 1000, "equals": 100},
+    {"action": "set_health", "actor": "heroic", "value": 5000000, "maximum": 5000000},
+    {"action": "dungeon_difficulty_packet", "actor": "heroic", "value": 1},
+    {"action": "wait", "ms": 250},
+    {"action": "teleport", "actor": "heroic", "map": 329, "x": 3660.48, "y": -3505.01, "z": 137.699},
+    {"action": "wait", "ms": 1500},
+    {"action": "assert", "label": "CONTROL: Stratholme on Heroic", "actor": "heroic", "metric": "map_difficulty",
+     "equals": 1},
+    {"action": "summon", "actor": "heroic", "entry": 10435, "as": "barthilas", "distance": 4},
+    {"action": "wait", "ms": 300},
+    {"action": "assert", "label": "CONTROL: the Heroic template", "actor": "heroic",
+     "metric": "nearby_creature_template", "entry": 10435, "equals": 110435},
+    {"action": "attack_nearby", "actor": "heroic", "entry": 10435, "kill": true},
+    {"action": "assert", "actor": "barthilas", "metric": "alive", "equals": 0, "within_ms": 15000},
+    {"action": "loot_creature", "actor": "heroic", "target": "barthilas"},
+    {"action": "assert", "label": "The corpse holds the Key to the City", "actor": "heroic", "metric": "loot_count",
+     "item": 12382, "equals": 1, "within_ms": 3000},
+    {"action": "close_loot", "actor": "heroic"}
+  ]
+}

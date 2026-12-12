@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "name": "Plague Science raises Blight's damage on a target below 20% health (#15465)",
+  "contract": [
+    "Issue #15465: Plague Science 704163 ('your diseases deal $s1% more damage to targets below 20% health',",
+    "$s1 = 125) did nothing for Blight. Blight's damage is dealt by 500237 (each pulse) and 500267 (the expunge),",
+    "which carry no disease dispel type, so the bonus skipped them; both are inside Plague Science's class mask.",
+    "Blight 500459 is cast on golem A at 19% health with golem B at 30% health 3 yd beside it; every pulse hits",
+    "both. Without Plague Science a pulse deals 110 to 150 to each (126 at no spell power). Once Plague Science",
+    "is learned the next pulse deals 2.25 times that to A (247 to 338) and still 110 to 150 to B.",
+    "Fixtures: 823764 (no partial resist) and 984954 (no spell crit) on the caster, spell hit rating 10000."
+  ],
+  "timeout_ms": 120000,
+  "location": {"map": 0, "x": -8949.95, "y": -132.493, "z": 83.5312, "o": 0},
+  "players": [
+    {"id": "n", "race": 5, "class": 23, "level": 60, "spell_hit_rating": 10000}
+  ],
+  "creatures": [
+    {"id": "ga", "owner": "n", "entry": 36, "level": 60, "health": 1000000, "dx": 10, "dy": 0, "stationary": true},
+    {"id": "gb", "owner": "n", "entry": 36, "level": 60, "health": 1000000, "dx": 10, "dy": 3, "stationary": true}
+  ],
+  "steps": [
+    {"action": "wait", "ms": 3000},
+    {"action": "set_aura", "actor": "n", "spell": 823764, "stacks": 1},
+    {"action": "set_aura", "actor": "n", "spell": 984954, "stacks": 1},
+    {"action": "learn", "actor": "n", "spell": 500459},
+    {"action": "set_health", "actor": "ga", "value": 190000},
+    {"action": "set_health", "actor": "gb", "value": 300000},
+    {"action": "wait", "ms": 500},
+    {"action": "assert", "label": "SETUP: golem A keeps its maximum health", "actor": "ga", "metric": "max_health",
+     "equals": 1000000},
+    {"action": "assert", "label": "SETUP: golem B keeps its maximum health", "actor": "gb", "metric": "max_health",
+     "equals": 1000000},
+    {"action": "assert", "label": "SETUP: golem A is level 60", "actor": "ga", "metric": "level", "equals": 60},
+    {"action": "assert", "label": "SETUP: golem B is level 60", "actor": "gb", "metric": "level", "equals": 60},
+    {"action": "assert", "label": "SETUP: golem A is at 19% health", "actor": "ga", "metric": "health_pct",
+     "min": 18.9, "max": 19.1},
+    {"action": "assert", "label": "SETUP: golem B is at 30% health", "actor": "gb", "metric": "health_pct",
+     "min": 29.9, "max": 30.1},
+    {"action": "cast", "actor": "n", "spell": 500459, "target": "ga", "label": "Blight"},
+    {"action": "assert", "label": "CONTROL: a Blight pulse on the 19% golem without Plague Science", "actor": "n",
+     "metric": "spell_damage_max", "spell": 500237, "target": "ga", "min": 110, "max": 150, "within_ms": 3000},
+    {"action": "assert", "label": "CONTROL: the same pulse on the 30% golem", "actor": "n",
+     "metric": "spell_damage_max", "spell": 500237, "target": "gb", "min": 110, "max": 150, "within_ms": 1000},
+    {"action": "learn", "actor": "n", "spell": 704163},
+    {"action": "assert", "label": "with Plague Science the next pulse deals 2.25 times as much below 20%",
+     "actor": "n", "metric": "spell_damage_max", "spell": 500237, "target": "ga", "min": 247, "max": 338,
+     "within_ms": 6000},
+    {"action": "assert", "label": "CONTROL: above 20% the pulse is unchanged", "actor": "n",
+     "metric": "spell_damage_max", "spell": 500237, "target": "gb", "min": 110, "max": 150},
+    {"action": "assert", "label": "CONTROL: the 30% golem took the later pulse too", "actor": "n",
+     "metric": "spell_damage_count", "spell": 500237, "target": "gb", "min": 2}
+  ]
+}

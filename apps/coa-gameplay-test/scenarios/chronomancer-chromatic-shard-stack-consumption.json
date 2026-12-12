@@ -1,0 +1,424 @@
+{
+  "schema": 1,
+  "name": "chronomancer-chromatic-shard-stack-consumption",
+  "contract": [
+    "Chromatic Shard's cast-time stacks 503829 (10 percent each, 10 stacks, 30 s) come from Anomaly Spike damage.",
+    "Live logs 41, 42, 43, 90, 119, 168 and 264 show every completed manual Chromatic Shard cast removing all",
+    "stacks at any count, a cancelled cast keeping them and triggered Time Loop Shards keeping them (#14889,",
+    "#15094, ADR conformance/chronomancer/0004). Arms: manual cast at 3 stacks (2450 ms, 0 after), at 10",
+    "(instant, 0 after), the next Anomaly Spike gives 1, a client-cancelled cast keeps 3, Time Loop 807571",
+    "Shards keep 3, and a manual cast under Incarnation of Chaos removes them (not observed on live)."
+  ],
+  "timeout_ms": 120000,
+  "location": {
+    "map": 0,
+    "x": -8917.41,
+    "y": -115.853,
+    "z": 82.3711,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 22,
+      "level": 59,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "ranged_hit_rating": 10000,
+      "expertise_rating": 10000,
+      "allow_regeneration": false
+    }
+  ],
+  "creatures": [
+    {
+      "id": "t",
+      "owner": "p",
+      "entry": 299,
+      "level": 80,
+      "health": 1000000,
+      "distance": 3
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 5000,
+      "label": "Let spawn AI and level scaling settle"
+    },
+    {
+      "action": "learn",
+      "actor": "p",
+      "spell": 801292
+    },
+    {
+      "action": "learn",
+      "actor": "p",
+      "spell": 567543
+    },
+    {
+      "action": "learn",
+      "actor": "p",
+      "spell": 503826
+    },
+    {
+      "action": "learn",
+      "actor": "p",
+      "spell": 570067
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "spell_cast_time_ms",
+      "spell": 567543,
+      "equals": 3500,
+      "label": "SETUP: Chromatic Shard casts in 3500 ms without stacks"
+    },
+    {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 503829,
+      "stacks": 3,
+      "label": "Arm 1: three cast-time stacks before a manual cast"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "aura_stacks",
+      "spell": 503829,
+      "equals": 3
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "spell_cast_time_ms",
+      "spell": 567543,
+      "equals": 2450,
+      "label": "Three stacks cut the cast time by 30 percent"
+    },
+    {
+      "action": "snapshot",
+      "actor": "p",
+      "metric": "spell_damage_count",
+      "spell": 567543,
+      "target": "t",
+      "save_as": "dmg1"
+    },
+    {
+      "action": "cast",
+      "actor": "p",
+      "spell": 567543,
+      "target": "t",
+      "label": "Manual Chromatic Shard at three stacks"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "cast_remaining_ms",
+      "spell": 567543,
+      "min": 1500,
+      "max": 2450,
+      "label": "The manual cast runs on the 2450 ms cast time"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "aura_stacks",
+      "spell": 503829,
+      "equals": 3,
+      "label": "Stacks stay while the cast runs"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "spell_damage_count",
+      "spell": 567543,
+      "target": "t",
+      "relative_to": "dmg1",
+      "equals": 1,
+      "within_ms": 5000,
+      "label": "The manual Shard completes and hits"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "aura",
+      "spell": 503829,
+      "equals": 0,
+      "label": "DISCRIMINATING (#14889, #15094): a completed manual cast at three stacks removes every stack"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "spell_cast_time_ms",
+      "spell": 567543,
+      "equals": 3500
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "p",
+      "spell": 567543
+    },
+    {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 503829,
+      "stacks": 10,
+      "label": "Arm 2: ten stacks before a manual cast"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "spell_cast_time_ms",
+      "spell": 567543,
+      "equals": 0,
+      "label": "Ten stacks make the cast instant"
+    },
+    {
+      "action": "snapshot",
+      "actor": "p",
+      "metric": "spell_damage_count",
+      "spell": 567543,
+      "target": "t",
+      "save_as": "dmg2"
+    },
+    {
+      "action": "cast",
+      "actor": "p",
+      "spell": 567543,
+      "target": "t",
+      "label": "Instant manual Chromatic Shard at ten stacks"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "spell_damage_count",
+      "spell": 567543,
+      "target": "t",
+      "relative_to": "dmg2",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "aura",
+      "spell": 503829,
+      "equals": 0,
+      "label": "DISCRIMINATING (#14889, #15094): an instant manual cast at ten stacks removes every stack"
+    },
+    {
+      "action": "cast",
+      "actor": "p",
+      "spell": 503826,
+      "target": "t",
+      "label": "Arm 3: the next Anomaly Spike after a consuming cast"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "spell_damage_count",
+      "spell": 503826,
+      "target": "t",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "aura_stacks",
+      "spell": 503829,
+      "equals": 1,
+      "label": "The next Anomaly Spike damage starts the stacks again at one"
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "p",
+      "spell": 567543
+    },
+    {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 503829,
+      "stacks": 3,
+      "label": "Arm 4: three stacks, then a manual cast cancelled by the client"
+    },
+    {
+      "action": "snapshot",
+      "actor": "p",
+      "metric": "spell_damage_count",
+      "spell": 567543,
+      "target": "t",
+      "save_as": "dmg4"
+    },
+    {
+      "action": "cast",
+      "actor": "p",
+      "spell": 567543,
+      "target": "t"
+    },
+    {
+      "action": "wait",
+      "ms": 800
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "cast_remaining_ms",
+      "spell": 567543,
+      "min": 1,
+      "label": "SETUP: the Shard is still casting"
+    },
+    {
+      "action": "client_packet",
+      "actor": "p",
+      "opcode": 303,
+      "fields": [
+        {
+          "u8": 0
+        },
+        {
+          "u32": 567543
+        }
+      ],
+      "consumed": false,
+      "label": "CMSG_CANCEL_CAST for the running Shard"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "cast_remaining_ms",
+      "spell": 567543,
+      "equals": 0,
+      "within_ms": 1000
+    },
+    {
+      "action": "wait",
+      "ms": 3000,
+      "label": "Past the time the cast would have landed"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "spell_damage_count",
+      "spell": 567543,
+      "target": "t",
+      "relative_to": "dmg4",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "aura_stacks",
+      "spell": 503829,
+      "equals": 3,
+      "label": "A cancelled cast keeps the stacks"
+    },
+    {
+      "action": "snapshot",
+      "actor": "p",
+      "metric": "spell_cast_count",
+      "spell": 567543,
+      "save_as": "loop_casts"
+    },
+    {
+      "action": "set_aura",
+      "actor": "p",
+      "target": "t",
+      "caster": "p",
+      "spell": 807571,
+      "stacks": 1,
+      "label": "Arm 5: Time Loop 807571 throws triggered Chromatic Shards"
+    },
+    {
+      "action": "wait",
+      "ms": 3500
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "spell_cast_count",
+      "spell": 567543,
+      "relative_to": "loop_casts",
+      "min": 2,
+      "label": "SETUP: Time Loop completed triggered Shard casts"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "aura_stacks",
+      "spell": 503829,
+      "equals": 3,
+      "label": "Triggered Time Loop Shards keep the stacks"
+    },
+    {
+      "action": "set_aura",
+      "actor": "p",
+      "target": "t",
+      "caster": "p",
+      "spell": 807571,
+      "stacks": 0
+    },
+    {
+      "action": "cast",
+      "actor": "p",
+      "spell": 570067,
+      "label": "Arm 6: Incarnation of Chaos (not observed on live)"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "aura",
+      "spell": 570067,
+      "equals": 1,
+      "within_ms": 1000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "p",
+      "spell": 567543
+    },
+    {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 503829,
+      "stacks": 3
+    },
+    {
+      "action": "snapshot",
+      "actor": "p",
+      "metric": "spell_damage_count",
+      "spell": 567543,
+      "target": "t",
+      "save_as": "dmg6"
+    },
+    {
+      "action": "cast",
+      "actor": "p",
+      "spell": 567543,
+      "target": "t",
+      "label": "Manual Chromatic Shard at three stacks under Incarnation of Chaos"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "spell_damage_count",
+      "spell": 567543,
+      "target": "t",
+      "relative_to": "dmg6",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "metric": "aura",
+      "spell": 503829,
+      "equals": 0,
+      "label": "Not observed on live: a manual cast under Incarnation of Chaos also removes the stacks"
+    }
+  ]
+}

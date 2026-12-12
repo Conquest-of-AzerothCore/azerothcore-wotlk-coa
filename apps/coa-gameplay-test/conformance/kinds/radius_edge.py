@@ -53,6 +53,7 @@ class RadiusEdgeSpec:
     center_reach: float = 0.0
     hit_metric: str = RADIUS_EDGE_METRIC
     leeway: bool = False
+    caster_auras: tuple[int, ...] = ()
 
 
 def radius_edge_spec(entry: dict) -> RadiusEdgeSpec:
@@ -68,7 +69,7 @@ def radius_edge_spec(entry: dict) -> RadiusEdgeSpec:
                           radius_edge_corpse(entry.get('corpse')),
                           float(entry.get('primary_yd', RADIUS_EDGE_PRIMARY_YD)),
                           float(entry.get('center_reach', 0.0)), entry.get('hit_metric', RADIUS_EDGE_METRIC),
-                          entry.get('leeway', False))
+                          entry.get('leeway', False), radius_edge_caster_auras(entry))
     if not isinstance(spec.leeway, bool) or (spec.leeway and spec.caster_entry is not None):
         raise ValueError(f'{spec.spell} radius_edge leeway is true or false and needs the player as the caster')
     if spec.cast_at not in (PRIMARY, CASTER):
@@ -82,6 +83,14 @@ def radius_edge_spec(entry: dict) -> RadiusEdgeSpec:
     if spec.gate_spell in spec.learn:
         raise ValueError(f'{spec.spell} radius_edge learns its gate {spec.gate_spell} only between the arms')
     return spec
+
+
+def radius_edge_caster_auras(entry: dict) -> tuple[int, ...]:
+    raw = entry.get('caster_auras', [])
+    if not isinstance(raw, list) or any(type(aura) is not int or aura < 1 for aura in raw) \
+            or len(set(raw)) != len(raw):
+        raise ValueError(f'{entry["spell"]} radius_edge caster_auras is a list of distinct spell ids, not {raw!r}')
+    return tuple(raw)
 
 
 def radius_edge_corpse(raw: dict | None) -> tuple[int, int, int, float] | None:
@@ -141,6 +150,7 @@ def radius_edge_scenario(class_file: dict, spec: RadiusEdgeSpec) -> tuple[dict, 
         steps = [step for spell in spec.setup_casts for step in hit_ratio_cast(records, spell, CASTER, CASTER)]
         for _ in range(spec.repeats):
             steps += required_target_health_steps(facts, PRIMARY) if spec.cast_at == PRIMARY else []
+            steps += [{'action': 'set_aura', 'actor': CASTER, 'spell': aura, 'stacks': 1} for aura in spec.caster_auras]
             steps += hit_ratio_cast(records, spec.cast_spell, CASTER, spec.cast_at, spec.power)
             steps.append({'action': 'wait', 'label': f'{name} settle', 'ms': spec.settle_ms})
         if spec.hit_metric == 'aura':
@@ -177,7 +187,10 @@ def radius_edge_scenario(class_file: dict, spec: RadiusEdgeSpec) -> tuple[dict, 
                      + (f' The edge adds the player caster\'s area leeway {radius_edge_leeway(1.0):g} yd at the base '
                         f'run speed rate 1: '
                         f'{LEEWAY_RULE}; the caster\'s run speed rate is read with the geometry and the judge '
-                        f'recomputes the leeway from it.' if spec.leeway else '')),
+                        f'recomputes the leeway from it.' if spec.leeway else '')
+                     + (f' Caster aura(s) {", ".join(str(aura) for aura in spec.caster_auras)} are set on the caster '
+                        f'right before every cast of {spec.cast_spell} in both arms, a named precondition fixture of '
+                        f'the cast (G-21 point 6).' if spec.caster_auras else '')),
         'players': [player_fixture(class_file)],
         'creatures': creatures,
         'steps': steps}

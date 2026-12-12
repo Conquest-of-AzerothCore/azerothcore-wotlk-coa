@@ -97,16 +97,8 @@ void ScriptMgr::ModifyHealReceived(Unit* first, Unit* second, uint32& heal, Spel
 uint32 ScriptMgr::DealDamage(Unit* AttackerUnit, Unit* pVictim, uint32 damage, DamageEffectType damagetype,
     std::optional<uint32>* scriptHealthLeechDamage)
 {
-    if (ScriptRegistry<UnitScript>::ScriptPointerList.empty())
-    {
-        return damage;
-    }
-
-    for (auto const& [scriptID, script] : ScriptRegistry<UnitScript>::ScriptPointerList)
-    {
-        damage = script->DealDamage(AttackerUnit, pVictim, damage, damagetype,
-                                    scriptHealthLeechDamage);
-    }
+    CALL_ENABLED_HOOKS(UnitScript, UNITHOOK_DEAL_DAMAGE,
+        damage = script->DealDamage(AttackerUnit, pVictim, damage, damagetype, scriptHealthLeechDamage));
 
     return damage;
 }
@@ -124,6 +116,12 @@ void ScriptMgr::OnAuraApply(Unit* unit, Aura* aura)
 void ScriptMgr::OnAuraRemove(Unit* unit, AuraApplication* aurApp, AuraRemoveMode mode)
 {
     CALL_ENABLED_HOOKS(UnitScript, UNITHOOK_ON_AURA_REMOVE, script->OnAuraRemove(unit, aurApp, mode));
+}
+
+void ScriptMgr::OnAuraStackAmountChange(Unit* unit, Aura* aura, uint8 oldStackAmount)
+{
+    CALL_ENABLED_HOOKS(UnitScript, UNITHOOK_ON_AURA_STACK_AMOUNT_CHANGE,
+        script->OnAuraStackAmountChange(unit, aura, oldStackAmount));
 }
 
 void ScriptMgr::OnSendAuraUpdate(Unit* target, Player* receiver, AuraApplication const* application, bool remove)

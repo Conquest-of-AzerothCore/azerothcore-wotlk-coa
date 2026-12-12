@@ -1,0 +1,210 @@
+{
+    "schema":  1,
+    "name":  "Engineering upgrade kits accept items built from parts made of the kit material (#12340, #12378, #12387)",
+    "contract":  "Issues #12340, #12378 and #12387. An Engineering kit matched only items whose recipe used the kit bar directly, but Engineering weapons are built from parts (Copper Tube 3924 and Copper Bolts 3922 are made from Copper Bar), so the Copper Bar Upgrade Kit 120335 upgraded no item. The kit now follows same-profession parts down to the kit material: the Copper Bar kit turns Rough Boomstick 4362 and Deadly Blunderbuss 4369 into their Refined variants 1157727 and 1157733, consuming one kit each. Silver-plated Shotgun 4379 (Bronze Tube, Whirring Bronze Gizmo, Heavy Stock, Silver Bar) contains no copper, so the Copper Bar kit is refused with SPELL_FAILED_BAD_TARGETS (12) and kept, and the Bronze Bar Upgrade Kit 121525 upgrades it to 1157742.",
+    "players":  [
+                    {
+                        "id":  "engineer",
+                        "race":  1,
+                        "class":  1,
+                        "level":  60
+                    }
+                ],
+    "location":  {
+                     "map":  0,
+                     "x":  -8949.95,
+                     "y":  -132.493,
+                     "z":  83.5312,
+                     "o":  0
+                 },
+    "steps":  [
+                  {
+                      "ms":  3000,
+                      "action":  "wait"
+                  },
+                  {
+                      "actor":  "engineer",
+                      "maximum":  300,
+                      "value":  300,
+                      "action":  "set_skill",
+                      "skill":  202
+                  },
+                  {
+                      "actor":  "engineer",
+                      "count":  3,
+                      "item":  120335,
+                      "action":  "add_item"
+                  },
+                  {
+                      "actor":  "engineer",
+                      "item":  121525,
+                      "action":  "add_item"
+                  },
+                  {
+                      "actor":  "engineer",
+                      "item":  4362,
+                      "action":  "add_item"
+                  },
+                  {
+                      "actor":  "engineer",
+                      "item":  4369,
+                      "action":  "add_item"
+                  },
+                  {
+                      "actor":  "engineer",
+                      "item":  4379,
+                      "action":  "add_item"
+                  },
+                  {
+                      "ms":  2000,
+                      "action":  "wait"
+                  },
+                  {
+                      "action":  "use_item",
+                      "label":  "Copper Bar kit on Rough Boomstick (Copper Tube, Copper Bolts)",
+                      "spell":  93983,
+                      "target_item":  4362,
+                      "actor":  "engineer",
+                      "item":  120335
+                  },
+                  {
+                      "action":  "assert",
+                      "label":  "Rough Boomstick becomes the Refined Rough Boomstick",
+                      "metric":  "item_count",
+                      "actor":  "engineer",
+                      "within_ms":  3000,
+                      "equals":  1,
+                      "item":  1157727
+                  },
+                  {
+                      "action":  "assert",
+                      "label":  "the base Rough Boomstick is gone",
+                      "metric":  "item_count",
+                      "actor":  "engineer",
+                      "equals":  0,
+                      "item":  4362
+                  },
+                  {
+                      "action":  "assert",
+                      "label":  "one Copper Bar kit is consumed",
+                      "metric":  "item_count",
+                      "actor":  "engineer",
+                      "within_ms":  2000,
+                      "equals":  2,
+                      "item":  120335
+                  },
+                  {
+                      "ms":  2000,
+                      "action":  "wait"
+                  },
+                  {
+                      "action":  "use_item",
+                      "label":  "Copper Bar kit on Deadly Blunderbuss",
+                      "spell":  93983,
+                      "target_item":  4369,
+                      "actor":  "engineer",
+                      "item":  120335
+                  },
+                  {
+                      "action":  "assert",
+                      "label":  "Deadly Blunderbuss becomes the Refined Deadly Blunderbuss",
+                      "metric":  "item_count",
+                      "actor":  "engineer",
+                      "within_ms":  3000,
+                      "equals":  1,
+                      "item":  1157733
+                  },
+                  {
+                      "action":  "assert",
+                      "label":  "the base Deadly Blunderbuss is gone",
+                      "metric":  "item_count",
+                      "actor":  "engineer",
+                      "equals":  0,
+                      "item":  4369
+                  },
+                  {
+                      "action":  "assert",
+                      "label":  "a second Copper Bar kit is consumed",
+                      "metric":  "item_count",
+                      "actor":  "engineer",
+                      "within_ms":  2000,
+                      "equals":  1,
+                      "item":  120335
+                  },
+                  {
+                      "ms":  2000,
+                      "action":  "wait"
+                  },
+                  {
+                      "action":  "use_item",
+                      "label":  "Copper Bar kit on Silver-plated Shotgun (bronze and silver parts only)",
+                      "spell":  93983,
+                      "target_item":  4379,
+                      "actor":  "engineer",
+                      "item":  120335
+                  },
+                  {
+                      "action":  "assert",
+                      "label":  "the Copper Bar kit is refused as a bad target",
+                      "spell":  93983,
+                      "metric":  "cast_failure",
+                      "actor":  "engineer",
+                      "equals":  12,
+                      "within_ms":  2000
+                  },
+                  {
+                      "action":  "assert",
+                      "label":  "the refused Copper Bar kit is kept",
+                      "metric":  "item_count",
+                      "actor":  "engineer",
+                      "equals":  1,
+                      "item":  120335
+                  },
+                  {
+                      "action":  "assert",
+                      "label":  "the shotgun is kept",
+                      "metric":  "item_count",
+                      "actor":  "engineer",
+                      "equals":  1,
+                      "item":  4379
+                  },
+                  {
+                      "ms":  2000,
+                      "action":  "wait"
+                  },
+                  {
+                      "action":  "use_item",
+                      "label":  "Bronze Bar kit on Silver-plated Shotgun (Bronze Tube, Whirring Bronze Gizmo)",
+                      "spell":  94033,
+                      "target_item":  4379,
+                      "actor":  "engineer",
+                      "item":  121525
+                  },
+                  {
+                      "action":  "assert",
+                      "label":  "the shotgun becomes the Refined Silver-plated Shotgun",
+                      "metric":  "item_count",
+                      "actor":  "engineer",
+                      "within_ms":  3000,
+                      "equals":  1,
+                      "item":  1157742
+                  },
+                  {
+                      "action":  "assert",
+                      "label":  "the base shotgun is gone",
+                      "metric":  "item_count",
+                      "actor":  "engineer",
+                      "equals":  0,
+                      "item":  4379
+                  },
+                  {
+                      "action":  "assert",
+                      "label":  "the Bronze Bar kit is consumed",
+                      "metric":  "item_count",
+                      "actor":  "engineer",
+                      "within_ms":  2000,
+                      "equals":  0,
+                      "item":  121525
+                  }
+              ]
+}

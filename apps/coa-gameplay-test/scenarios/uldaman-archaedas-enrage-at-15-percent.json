@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "name": "Uldaman: Archaedas enrages at 15% health",
+  "contract": [
+    "Archaedas (2748) casts Enrage 8599 on himself once his health falls to 15%, as testers saw on Ascension and",
+    "Bronzebeard. He must not enrage at 15.9%. His Stoned aura 10255 is removed so the fixture can fight; native",
+    "one percent damage drives the health checks, as setting health alone does not run the SmartAI health event."
+  ],
+  "timeout_ms": 60000,
+  "location": {"map": 70, "x": -235.673, "y": 309.639, "z": -47.5976, "o": 0, "ignore_access": true},
+  "players": [{"id": "hero", "race": 1, "class": 1, "level": 60}],
+  "creatures": [
+    {"id": "archaedas", "owner": "hero", "entry": 2748, "faction": 16, "health": 100000, "reaction": 2,
+     "distance": 3}
+  ],
+  "steps": [
+    {"action": "set_aura", "actor": "hero", "target": "archaedas", "spell": 10255, "stacks": 0},
+    {"action": "set_aura", "actor": "hero", "spell": 2156414, "stacks": 1},
+    {"action": "set_health", "actor": "hero", "value": 5000000},
+    {"action": "attack", "actor": "hero", "target": "archaedas"},
+    {"action": "wait", "ms": 1000},
+    {"action": "stop_attack", "actor": "hero"},
+    {"action": "assert", "label": "CONTROL: Archaedas is in combat", "actor": "archaedas", "metric": "combat",
+     "equals": 1},
+    {"action": "assert", "label": "CONTROL: Archaedas has 100000 max health", "actor": "archaedas",
+     "metric": "max_health", "equals": 100000},
+    {"action": "set_health", "actor": "archaedas", "value": 16900},
+    {"action": "attack_nearby", "actor": "hero", "entry": 2748, "damage_pct": 1},
+    {"action": "wait", "ms": 2000},
+    {"action": "assert", "label": "CONTROL: Archaedas is at 15.9% health", "actor": "archaedas", "metric": "health",
+     "equals": 15900},
+    {"action": "assert", "label": "No enrage at 15.9% health", "actor": "archaedas", "metric": "aura", "spell": 8599,
+     "equals": 0},
+    {"action": "set_health", "actor": "archaedas", "value": 16000},
+    {"action": "attack_nearby", "actor": "hero", "entry": 2748, "damage_pct": 1},
+    {"action": "assert", "label": "CONTROL: Archaedas is at exactly 15% health", "actor": "archaedas",
+     "metric": "health", "equals": 15000},
+    {"action": "assert", "label": "DISCRIMINATING: Archaedas enrages at 15% health", "actor": "archaedas",
+     "metric": "aura", "spell": 8599, "equals": 1, "within_ms": 5000}
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "name": "A Reaper's Haunt visage follows its owner's party and PvP state (#15513)",
+  "contract": [
+    "Issue #15513: an Alliance player in a dungeon group could attack a Horde Reaper's Uncanny Likeness 840000,",
+    "the visage Haunt 573425 leaves behind. The same creature is the Witch Doctor's Mirage copy, which #1719 made",
+    "a player-controlled unit that carries its owner's PvP state; the Reaper's branch skipped that. A Horde",
+    "Reaper summons the visage: an Alliance party member cannot attack it, an Alliance outsider cannot attack it",
+    "while the Reaper is not flagged for PvP and can once the Reaper is flagged, and leaving the party makes the",
+    "former member hostile to it again."
+  ],
+  "timeout_ms": 90000,
+  "location": {"map": 0, "x": -9617.06, "y": -288.949, "z": 57.3053, "o": 0},
+  "players": [
+    {"id": "reaper", "race": 5, "class": 30, "level": 60, "allow_regeneration": false},
+    {"id": "ally", "race": 1, "class": 1, "level": 60, "allow_regeneration": false},
+    {"id": "outsider", "race": 1, "class": 1, "level": 60, "allow_regeneration": false}
+  ],
+  "steps": [
+    {"action": "wait", "ms": 3000},
+    {"action": "teleport", "actor": "reaper", "map": 0, "x": -9617.06, "y": -288.949, "z": 57.3053, "o": 0},
+    {"action": "teleport", "actor": "ally", "map": 0, "x": -9616.06, "y": -288.949, "z": 57.3053, "o": 0},
+    {"action": "teleport", "actor": "outsider", "map": 0, "x": -9615.06, "y": -288.949, "z": 57.3053, "o": 0},
+    {"action": "pvp", "actor": "ally", "enabled": true},
+    {"action": "pvp", "actor": "outsider", "enabled": true},
+    {"action": "group", "actor": "ally", "target": "reaper"},
+    {"action": "learn", "actor": "reaper", "spell": 573425},
+    {"action": "set_aura", "actor": "reaper", "spell": 1784, "stacks": 1},
+    {"action": "wait", "ms": 500},
+    {"action": "cast", "actor": "reaper", "spell": 573425},
+    {"action": "assert", "actor": "reaper", "metric": "owned_creature_count", "entry": 840000, "equals": 1,
+     "within_ms": 3000, "label": "SETUP: Haunt left a visage"},
+    {"action": "assert", "label": "an opposite-faction party member cannot attack the visage", "actor": "reaper",
+     "metric": "owned_creature_attackable", "entry": 840000, "target": "ally", "equals": 0},
+    {"action": "assert", "label": "an unflagged Reaper's visage is not open to an outsider", "actor": "reaper",
+     "metric": "owned_creature_attackable", "entry": 840000, "target": "outsider", "equals": 0},
+    {"action": "pvp", "actor": "reaper", "enabled": true},
+    {"action": "wait", "ms": 1100},
+    {"action": "assert", "label": "the visage follows the Reaper's PvP flag", "actor": "reaper",
+     "metric": "owned_creature_attackable", "entry": 840000, "target": "outsider", "equals": 1},
+    {"action": "assert", "label": "flagging the Reaper does not open the visage to the party", "actor": "reaper",
+     "metric": "owned_creature_attackable", "entry": 840000, "target": "ally", "equals": 0},
+    {"action": "leave_group", "actor": "ally"},
+    {"action": "assert", "label": "CONTROL: outside the party the Alliance player can attack it", "actor": "reaper",
+     "metric": "owned_creature_attackable", "entry": 840000, "target": "ally", "equals": 1}
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "name": "Worldforged Quel'thalas Relic has no copy in Alterac (#14427)",
+  "contract": "#14427 reported a second Quel'thalas Commander Aegis pickup (gameobject entry 90531 Quel'thalas Relic) in the wrong zone. rev_20261016_90 moved the Wetlands map-marker copy 6940919 onto a two-record CoA-realm pin in Alterac at (1239.74, -565.07) instead of removing it; live has one spawn, in the Eastern Plaguelands (6940920). rev_20261207_14427 removes the Alterac copy. Expected: no Quel'thalas Relic at the Alterac spot, and the Eastern Plaguelands one stays.",
+  "timeout_ms": 60000,
+  "location": {
+    "map": 0,
+    "x": 1239.74,
+    "y": -565.07,
+    "z": 69.2,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: no Quel'thalas Relic copy in Alterac",
+      "actor": "p",
+      "metric": "nearby_gameobject_count",
+      "entry": 90531,
+      "equals": 0
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": 3329.8,
+      "y": -4226.3,
+      "z": 159.2,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "the Eastern Plaguelands spawn stays",
+      "actor": "p",
+      "metric": "nearby_gameobject_count",
+      "entry": 90531,
+      "equals": 1
+    }
+  ]
+}

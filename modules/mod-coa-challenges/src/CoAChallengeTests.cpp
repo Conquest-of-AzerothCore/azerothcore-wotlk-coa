@@ -146,6 +146,8 @@ namespace CoAChallenges
             "REPLACE INTO coa_character_challenge (guid, challengeId, level, deaths, hunger, thirst, startTime) "
             "VALUES ({}, {}, 1, 0, 0, 0, UNIX_TIMESTAMP())", guid, challengeId);
         ClearCharChallengeCache(guid);
+        if (challengeId == 211 || challengeId == 425)
+            CachedCharChallenges(guid);
         ApplyChallengeSpell(player, challengeId);
         TrackHunger(player, challengeId);
         for (Objective const& o : GetObjectives(challengeId))
@@ -2294,6 +2296,111 @@ namespace CoAChallenges
             else
                 CharacterDatabase.DirectExecute("DELETE FROM coa_character_gamemode WHERE guid = {}", guid);
             ClearGameModeMaskCache(guid);
+        }
+
+        // --- fast flags coherence & permadeath failure invalidation ---
+        {
+            WaitCharacterQueueEmpty();
+            struct ChallengeRow { uint32 challengeId, level, deaths, hunger, thirst, startTime; };
+            std::vector<ChallengeRow> originalChallenges;
+            if (QueryResult r = CharacterDatabase.Query(
+                    "SELECT challengeId, level, deaths, hunger, thirst, startTime "
+                    "FROM coa_character_challenge WHERE guid = {}", guid))
+            {
+                do
+                {
+                    Field* f = r->Fetch();
+                    originalChallenges.push_back(ChallengeRow{ f[0].Get<uint32>(), f[1].Get<uint32>(),
+                        f[2].Get<uint32>(), f[3].Get<uint32>(), f[4].Get<uint32>(), f[5].Get<uint32>() });
+                } while (r->NextRow());
+            }
+            bool const hadModeRow = (bool)CharacterDatabase.Query(
+                "SELECT 1 FROM coa_character_gamemode WHERE guid = {}", guid);
+            uint32 const originalMask = hadModeRow ? LoadGameModeMask(guid) : 0;
+
+            bool ffOk = true;
+            CharacterDatabase.DirectExecute("DELETE FROM coa_character_challenge WHERE guid = {}", guid);
+            ClearCharChallengeCache(guid);
+            ffOk = ffOk && (FastFlagsLoad(guid) & CoAFastFlags::FLAG_CHAR_MASK) == CoAFastFlags::FLAG_CHAR_UNKNOWN;
+            ffOk = ffOk && !PlayerHasAnyChallenge(guid);
+            ffOk = ffOk && (FastFlagsLoad(guid) & CoAFastFlags::FLAG_CHAR_MASK) == CoAFastFlags::FLAG_CHAR_NONE;
+            CharacterDatabase.DirectExecute(
+                "INSERT INTO coa_character_challenge (guid, challengeId, level, deaths) VALUES ({}, 1, 1, 0)", guid);
+            ClearCharChallengeCache(guid);
+            ffOk = ffOk && (FastFlagsLoad(guid) & CoAFastFlags::FLAG_CHAR_MASK) == CoAFastFlags::FLAG_CHAR_UNKNOWN;
+            ffOk = ffOk && PlayerHasAnyChallenge(guid);
+            ffOk = ffOk && (FastFlagsLoad(guid) & CoAFastFlags::FLAG_CHAR_MASK) == CoAFastFlags::FLAG_CHAR_ACTIVE;
+
+            CharacterDatabase.DirectExecute("DELETE FROM coa_character_gamemode WHERE guid = {}", guid);
+            ClearGameModeMaskCache(guid);
+            ffOk = ffOk && (FastFlagsLoad(guid) & CoAFastFlags::FLAG_MODE_MASK) == CoAFastFlags::FLAG_MODE_UNKNOWN;
+            ffOk = ffOk && CachedGameModeMask(guid) == 0;
+            ffOk = ffOk && (FastFlagsLoad(guid) & CoAFastFlags::FLAG_MODE_MASK) == CoAFastFlags::FLAG_MODE_ZERO;
+            CharacterDatabase.DirectExecute(
+                "REPLACE INTO coa_character_gamemode (guid, gameMode) VALUES ({}, {})", guid, uint32(0x100));
+            ClearGameModeMaskCache(guid);
+            ffOk = ffOk && (FastFlagsLoad(guid) & CoAFastFlags::FLAG_MODE_MASK) == CoAFastFlags::FLAG_MODE_UNKNOWN;
+            ffOk = ffOk && CachedGameModeMask(guid) == 0x100;
+            ffOk = ffOk && (FastFlagsLoad(guid) & CoAFastFlags::FLAG_MODE_MASK) == CoAFastFlags::FLAG_MODE_WITH_RULES;
+
+            SendTestLine(player, "  cachetoctou fastflags: ok={} -> {}",
+                ffOk ? 1 : 0, ffOk ? "PASS" : "FAIL");
+            ok = ok && ffOk;
+
+            uint32 const probePermaId = 999998;
+            CharacterDatabase.DirectExecute(
+                "DELETE FROM coa_challenge_failure WHERE guid = {} AND challengeId = {}", guid, probePermaId);
+            Test_SetPermaDeathOverrideId(probePermaId);
+            ClearPermaDeathFailureCache(guid);
+            SendFailureList(player);
+
+            bool const beforeAllowed = !HasPermaDeathFailure(player) && sScriptMgr->OnPlayerCanResurrect(player);
+            CharacterDatabase.DirectExecute(
+                "REPLACE INTO coa_character_challenge (guid, challengeId, level, deaths) VALUES ({}, {}, 1, 0)",
+                guid, probePermaId);
+            ClearCharChallengeCache(guid);
+            FailChallenge(player, probePermaId, 1, 1);
+            {
+                std::lock_guard<std::mutex> lock(PendingFailMutex);
+                PendingFailBroadcast.erase(guid);
+                PendingFailCount.store(uint32(PendingFailBroadcast.size()), std::memory_order_relaxed);
+            }
+            bool const clearedUnknown =
+                (FastFlagsLoad(guid) & CoAFastFlags::FLAG_PERMA_MASK) == CoAFastFlags::FLAG_PERMA_UNKNOWN;
+            bool const afterBlocked = HasPermaDeathFailure(player) && !sScriptMgr->OnPlayerCanResurrect(player);
+            bool const reloadedFailed =
+                (FastFlagsLoad(guid) & CoAFastFlags::FLAG_PERMA_MASK) == CoAFastFlags::FLAG_PERMA_FAILED;
+            bool const pdOk = beforeAllowed && clearedUnknown && afterBlocked && reloadedFailed;
+
+            SendTestLine(player, "  cachetoctou permadeath fail: before={} cleared={} after={} -> {}",
+                beforeAllowed ? 1 : 0, clearedUnknown ? 1 : 0,
+                (afterBlocked && reloadedFailed) ? 1 : 0, pdOk ? "PASS" : "FAIL");
+            ok = ok && pdOk;
+
+            WaitCharacterQueueEmpty();
+            CharacterDatabase.DirectExecute(
+                "DELETE FROM coa_challenge_failure WHERE guid = {} AND challengeId = {}", guid, probePermaId);
+            ForgetFailureSnapshot(guid, probePermaId);
+            ClearPermaDeathFailureCache(guid);
+            Test_SetPermaDeathOverrideId(0);
+
+            CharacterDatabase.DirectExecute("DELETE FROM coa_character_challenge WHERE guid = {}", guid);
+            for (ChallengeRow const& row : originalChallenges)
+                CharacterDatabase.DirectExecute(
+                    "INSERT INTO coa_character_challenge "
+                    "(guid, challengeId, level, deaths, hunger, thirst, startTime) "
+                    "VALUES ({}, {}, {}, {}, {}, {}, {})",
+                    guid, row.challengeId, row.level, row.deaths, row.hunger, row.thirst, row.startTime);
+            ClearCharChallengeCache(guid);
+
+            if (hadModeRow)
+                CharacterDatabase.DirectExecute(
+                    "REPLACE INTO coa_character_gamemode (guid, gameMode) VALUES ({}, {})", guid, originalMask);
+            else
+                CharacterDatabase.DirectExecute("DELETE FROM coa_character_gamemode WHERE guid = {}", guid);
+            ClearGameModeMaskCache(guid);
+            SendFailureList(player);
+            SendActiveList(player);
         }
 
         return ok;

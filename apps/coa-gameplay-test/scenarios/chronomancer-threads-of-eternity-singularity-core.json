@@ -1,0 +1,486 @@
+{
+  "schema": 1,
+  "name": "Chronomancer: Threads of Eternity consumed by Wand of Time with Singularity Core triggers 3 instances",
+  "contract": [
+    "Thread of Eternity 572127 reads \"You may consume this debuff with Wand of Time to gain an additional effect",
+    "based on your active Continuum Spell. Singularity Core: Triggers 3 instances of Singularity Core damage.\"",
+    "Nothing consumed the Thread: the cycle 1 consume entries read 0 only because the 6 s Thread expired (class",
+    "ADR 0030). On a Wand of Time hit at a target carrying the caster's Thread, when the caster has Threads of",
+    "Eternity 806209 and Singularity Core 804438, the class hit hook casts Singularity Core damage 804437 as many",
+    "times as the DBC chain 572170 (804437 twice + 572172) -> 572172 (804437 once) names (3), as procs of the",
+    "Singularity Core aura so they do not proc it again (the DBC chain's own casts did: 7 hits), and removes the",
+    "consuming caster's Thread. The Thread is set fresh before each arm (6000 ms).",
+    "Without the talent: one 804437 hit (the Singularity Core proc) and the Thread stays; with it: 4 hits and the",
+    "Thread is gone; with the talent and no Continuum spell: no 804437 hit and the Thread stays. A second",
+    "Chronomancer's Thread set on the same dummy replaces the caster's (one Thread per target), so the scoped",
+    "removal is shown on other targets in chronomancer-threads-of-eternity-flux-emitter."
+  ],
+  "timeout_ms": 120000,
+  "players": [
+    {
+      "id": "chrono",
+      "race": 1,
+      "class": 22,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000,
+      "ranged_hit_rating": 10000
+    },
+    {
+      "id": "chrono2",
+      "race": 1,
+      "class": 22,
+      "level": 60
+    }
+  ],
+  "creatures": [
+    {
+      "id": "dummy",
+      "owner": "chrono",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "stationary": true,
+      "min_level_armor": true,
+      "distance": 3
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let spawn AI and level scaling settle",
+      "ms": 5000
+    },
+    {
+      "action": "add_item",
+      "actor": "chrono",
+      "item": 2535
+    },
+    {
+      "action": "equip",
+      "actor": "chrono",
+      "item": 2535,
+      "slot": 15
+    },
+    {
+      "action": "add_item",
+      "actor": "chrono",
+      "item": 5239
+    },
+    {
+      "action": "equip",
+      "actor": "chrono",
+      "item": 5239,
+      "slot": 17
+    },
+    {
+      "action": "set_skill",
+      "actor": "chrono",
+      "skill": 79,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "chrono",
+      "skill": 80,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "chrono",
+      "skill": 81,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "chrono",
+      "skill": 136,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "set_skill",
+      "actor": "chrono",
+      "skill": 228,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "learn",
+      "actor": "chrono",
+      "spell": 520707
+    },
+    {
+      "action": "learn",
+      "actor": "chrono",
+      "spell": 804438
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 572127,
+      "stacks": 0,
+      "target": "dummy",
+      "caster": "chrono"
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 572127,
+      "stacks": 1,
+      "target": "dummy",
+      "caster": "chrono"
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 804455,
+      "stacks": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "chrono",
+      "spell": 804438
+    },
+    {
+      "action": "cast",
+      "label": "Singularity Core",
+      "actor": "chrono",
+      "spell": 804438,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 1700
+    },
+    {
+      "action": "assert",
+      "label": "Singularity Core: the Continuum aura is on the caster",
+      "actor": "chrono",
+      "metric": "aura",
+      "spell": 804438,
+      "equals": 1
+    },
+    {
+      "action": "snapshot",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 804437,
+      "target": "dummy",
+      "save_as": "core_1"
+    },
+    {
+      "action": "snapshot",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 520707,
+      "target": "dummy",
+      "save_as": "wot_1"
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1376
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "chrono",
+      "spell": 520707
+    },
+    {
+      "action": "cast",
+      "label": "Wand of Time at the marked dummy without Threads of Eternity",
+      "actor": "chrono",
+      "spell": 520707,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 2500
+    },
+    {
+      "action": "assert",
+      "label": "The Wand of Time struck once",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 520707,
+      "target": "dummy",
+      "relative_to": "wot_1",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "Without the talent only the Singularity Core proc hits (1)",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 804437,
+      "target": "dummy",
+      "relative_to": "core_1",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "Without the talent the Thread stays",
+      "actor": "dummy",
+      "metric": "aura_stacks",
+      "spell": 572127,
+      "caster": "chrono",
+      "equals": 1
+    },
+    {
+      "action": "learn",
+      "actor": "chrono",
+      "spell": 806209
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 572127,
+      "stacks": 0,
+      "target": "dummy",
+      "caster": "chrono"
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 572127,
+      "stacks": 1,
+      "target": "dummy",
+      "caster": "chrono"
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 804455,
+      "stacks": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "chrono",
+      "spell": 804438
+    },
+    {
+      "action": "cast",
+      "label": "Singularity Core",
+      "actor": "chrono",
+      "spell": 804438,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 1700
+    },
+    {
+      "action": "assert",
+      "label": "Singularity Core: the Continuum aura is on the caster",
+      "actor": "chrono",
+      "metric": "aura",
+      "spell": 804438,
+      "equals": 1
+    },
+    {
+      "action": "snapshot",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 804437,
+      "target": "dummy",
+      "save_as": "core_2"
+    },
+    {
+      "action": "snapshot",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 520707,
+      "target": "dummy",
+      "save_as": "wot_2"
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1376
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "chrono",
+      "spell": 520707
+    },
+    {
+      "action": "cast",
+      "label": "Wand of Time at the marked dummy with Threads of Eternity",
+      "actor": "chrono",
+      "spell": 520707,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 2500
+    },
+    {
+      "action": "assert",
+      "label": "The Wand of Time struck once",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 520707,
+      "target": "dummy",
+      "relative_to": "wot_2",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "The proc hit plus 3 instances of Singularity Core damage (4)",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 804437,
+      "target": "dummy",
+      "relative_to": "core_2",
+      "equals": 4,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "The Wand of Time consumed the Thread",
+      "actor": "dummy",
+      "metric": "aura_stacks",
+      "spell": 572127,
+      "caster": "chrono",
+      "equals": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 804438,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 572127,
+      "stacks": 0,
+      "target": "dummy",
+      "caster": "chrono"
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 572127,
+      "stacks": 1,
+      "target": "dummy",
+      "caster": "chrono"
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 572127,
+      "stacks": 0,
+      "target": "dummy",
+      "caster": "chrono2"
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 572127,
+      "stacks": 1,
+      "target": "dummy",
+      "caster": "chrono2"
+    },
+    {
+      "action": "assert",
+      "label": "A second Chronomancer's Thread on dummy stays",
+      "actor": "dummy",
+      "metric": "aura_stacks",
+      "spell": 572127,
+      "caster": "chrono2",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "One Thread per target: a second Chronomancer's Thread replaces the caster's",
+      "actor": "dummy",
+      "metric": "aura_stacks",
+      "spell": 572127,
+      "caster": "chrono",
+      "equals": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 572127,
+      "stacks": 0,
+      "target": "dummy",
+      "caster": "chrono"
+    },
+    {
+      "action": "set_aura",
+      "actor": "chrono",
+      "spell": 572127,
+      "stacks": 1,
+      "target": "dummy",
+      "caster": "chrono"
+    },
+    {
+      "action": "snapshot",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 804437,
+      "target": "dummy",
+      "save_as": "core_3"
+    },
+    {
+      "action": "set_power",
+      "actor": "chrono",
+      "power": 0,
+      "value": 1376
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "chrono",
+      "spell": 520707
+    },
+    {
+      "action": "cast",
+      "label": "Wand of Time at the marked dummy with the talent and no Continuum spell",
+      "actor": "chrono",
+      "spell": 520707,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 2500
+    },
+    {
+      "action": "assert",
+      "label": "No Continuum spell: no Singularity Core damage",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 804437,
+      "target": "dummy",
+      "relative_to": "core_3",
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "No Continuum spell: the Thread stays",
+      "actor": "dummy",
+      "metric": "aura_stacks",
+      "spell": 572127,
+      "caster": "chrono",
+      "equals": 1
+    }
+  ]
+}

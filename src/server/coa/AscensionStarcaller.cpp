@@ -11,6 +11,7 @@
 #include "SpellAuras.h"
 #include "SpellMgr.h"
 #include <algorithm>
+#include <array>
 #include <memory>
 #include <mutex>
 #include <unordered_map>
@@ -20,6 +21,33 @@ namespace
 {
 std::unordered_map<ObjectGuid, std::unique_ptr<StarcallerState>> states;
 std::mutex stateMutex;
+struct ClassMount
+{
+    uint32 SpellId;
+    uint32 AuraId;
+    uint32 DisplayId;
+};
+constexpr std::array<ClassMount, 2> ClassMounts = {{{524643, 704772, 9991}, {525075, 707752, 141231}}};
+}
+bool CanLearnMount(Player const* player, uint32 spellId)
+{
+    if (!player)
+        return false;
+    if (std::none_of(ClassMounts.begin(), ClassMounts.end(),
+            [spellId](ClassMount const& mount) { return mount.SpellId == spellId; }))
+        return true;
+    auto const bounds = sSpellMgr->GetSkillLineAbilityMapBounds(spellId);
+    for (auto itr = bounds.first; itr != bounds.second; ++itr)
+        if (itr->second->RaceMask && !(itr->second->RaceMask & player->getRaceMask()))
+            return false;
+    return true;
+}
+uint32 MountDisplay(uint32 auraId)
+{
+    for (ClassMount const& mount : ClassMounts)
+        if (mount.AuraId == auraId)
+            return mount.DisplayId;
+    return 0;
 }
 Player* Owner(Unit const* unit)
 {
@@ -127,7 +155,6 @@ void PayDelayedDamage(Player* player, uint32 ticks)
 void FinishCharge(Player* player)
 {
     auto& state = State(player);
-    state.chargeDistance = std::min(50.0f, player->GetDistance2d(state.chargeX, state.chargeY));
     state.chargeReady = player->HasAura(680215);
     state.chargeAura = 0;
 }
@@ -182,12 +209,12 @@ void Replace(Player* player, uint32 root, uint32 replacement)
         if (player->HasSpell(pair.first) && Named(sSpellMgr->GetSpellInfo(pair.first), root))
             player->SetTemporarySpellReplacement(pair.first, replacement);
 }
-bool Chance(Player* player, uint32 id, uint32 cooldown, float bonus)
+bool Chance(Player* player, uint32 id, uint32 cooldown)
 {
     SpellInfo const* info = sSpellMgr->GetSpellInfo(id);
     if (!player->HasAura(id) || !info || State(player).timers.HasTimeUntilEvent(id))
         return false;
-    float chance = float(info->ProcChance) + bonus;
+    float chance = float(info->ProcChance);
     player->ApplySpellMod(id, SPELLMOD_CHANCE_OF_SUCCESS, chance);
     if (!roll_chance_f(std::clamp(chance, 0.0f, 100.0f)))
         return false;
@@ -230,7 +257,8 @@ bool Consume(Player* player, Unit* target)
     float effectiveness = (player->HasAura(807659) ? 1.5f : 1) * (player->HasAura(805524) ? 1.5f : 1);
     if (player->HasAura(574348))
         effectiveness *= 1.0f + Amount(574348, 1, player) / 100.0f;
-    Mana(player, uint32(player->GetMaxPower(POWER_MANA) * .08f * effectiveness * (player->HasAura(574360) ? 2 : 1)));
+    float moonwell = player->HasAura(574360) ? 1.0f + Amount(574360, EFFECT_1, player) / 100.0f : 1.0f;
+    Mana(player, uint32(player->GetMaxPower(POWER_MANA) * .08f * effectiveness * moonwell));
     for (uint32 helper : {804994, 504024, 706573})
         if (SpellInfo const* info = sSpellMgr->GetSpellInfo(helper))
             for (auto const& effect : info->Effects)
@@ -245,14 +273,26 @@ bool Consume(Player* player, Unit* target)
         Cast(player, player, 802681);
     if (player->HasAura(802203))
     {
-        uint32 remaining = std::max(1u, sSpellMgr->GetSpellInfo(801401)->MaxAffectedTargets);
-        for (Unit* ally : Nearby(target, 15))
-            if (player->IsValidAssistTarget(ally) && (ally == player || player->IsInRaidWith(ally)))
-            {
-                Cast(player, ally, 801401);
-                if (!--remaining)
-                    break;
-            }
+        SpellInfo const* heal = sSpellMgr->AssertSpellInfo(801401);
+        std::list<Unit*> allies = Nearby(target, heal->Effects[EFFECT_0].CalcRadius(player));
+        allies.remove_if([player](Unit* ally)
+        {
+            return !player->IsValidAssistTarget(ally) || (ally != player && !player->IsInRaidWith(ally));
+        });
+        allies.sort([](Unit* a, Unit* b)
+        {
+            if (a->IsPlayer() != b->IsPlayer())
+                return a->IsPlayer();
+            return a->GetHealthPct() == b->GetHealthPct() ? a->GetGUID() < b->GetGUID()
+                                                         : a->GetHealthPct() < b->GetHealthPct();
+        });
+        uint32 remaining = std::max(1u, heal->MaxAffectedTargets);
+        for (Unit* ally : allies)
+        {
+            Cast(player, ally, 801401);
+            if (!--remaining)
+                break;
+        }
     }
     return true;
 }
@@ -264,10 +304,9 @@ void MarkedHeal(Player* player)
 }
 void Aspect(Player* player, Unit* target, uint32 damage, bool forced)
 {
-    float bonus = player->HasAura(806739) ? float(Amount(806739)) : 0.0f;
     for (uint32 id : {801128, 805356, 801123, 800510, 803887, 803888})
     {
-        if (!player->HasAura(id) || (!forced && !Chance(player, id, 0, id == 801128 ? bonus : 0)))
+        if (!player->HasAura(id) || (!forced && !Chance(player, id)))
             continue;
         Stars(player, target);
         if (id == 801128)

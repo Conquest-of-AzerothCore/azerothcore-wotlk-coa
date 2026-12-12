@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "name": "Worldforged Rock Smasher pickup shows a maul in Ashenvale (#14317)",
+  "contract": "#14317 reported the Ashenvale pickup that drops Rock Smasher (515442) shown as a staff. The LootCollector placeholder 9900008 (spawn 6970004) was copied from 'Apprentice Staff' with the staff display 1010931. rev_20261207_14317 gives it the reward's name and the maul model 515123 that the realm object 515442 uses for this item. Expected: the pickup shows display 515123, opens, and its loot holds Rock Smasher. No metric reads a gameobject's name; the name needs an in-game look.",
+  "timeout_ms": 60000,
+  "location": {
+    "map": 1,
+    "x": 2212.0,
+    "y": -1418.4,
+    "z": 90.6,
+    "o": 3.14
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 2,
+      "class": 1,
+      "level": 30
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the pickup is in the area",
+      "actor": "p",
+      "metric": "nearby_gameobject_count",
+      "entry": 9900008,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the pickup shows the maul model instead of the staff 1010931",
+      "actor": "p",
+      "metric": "nearby_gameobject_display",
+      "entry": 9900008,
+      "equals": 515123
+    },
+    {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 642,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "p",
+      "spell": 3365,
+      "target_gameobject": 9900008
+    },
+    {
+      "action": "wait",
+      "ms": 5500
+    },
+    {
+      "action": "assert",
+      "label": "the pickup opens",
+      "actor": "p",
+      "metric": "cast_failure",
+      "spell": 3365,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "its loot holds Rock Smasher",
+      "actor": "p",
+      "metric": "loot_entry",
+      "item": 515442,
+      "equals": 515442,
+      "within_ms": 3000
+    }
+  ]
+}

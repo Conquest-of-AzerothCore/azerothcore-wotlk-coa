@@ -109,7 +109,7 @@ struct ResourceGainRule
     std::uint8_t ChancePercent = 100;
 };
 
-inline constexpr std::array<ResourceGainRule, 181> ResourceGainRules =
+inline constexpr std::array<ResourceGainRule, 179> ResourceGainRules =
 {{
     {14, 524706, 524706, 800058, 1, ResourceMutation::AuraStacks,
         ResourceGainEvent::FirstSuccessfulHostileTarget},
@@ -406,10 +406,6 @@ inline constexpr std::array<ResourceGainRule, 181> ResourceGainRules =
     {30, 502989, 502994, 500363, 1, ResourceMutation::AuraStacks,
         ResourceGainEvent::Cast},
 
-    {31, 500402, 500402, 680441, 1, ResourceMutation::AuraStacks,
-        ResourceGainEvent::Cast, 92149},
-    {31, 502769, 502777, 680441, 1, ResourceMutation::AuraStacks,
-        ResourceGainEvent::Cast, 92149},
     {31, 503258, 503264, 680441, 2, ResourceMutation::AuraStacks,
         ResourceGainEvent::Cast, 92149},
     {31, 803981, 803981, 680441, 2, ResourceMutation::AuraStacks,
@@ -479,7 +475,7 @@ struct ResourceCostRule
     std::uint8_t PreserveCostChancePercent = 0;
 };
 
-inline constexpr std::array<ResourceCostRule, 75> ResourceCostRules =
+inline constexpr std::array<ResourceCostRule, 76> ResourceCostRules =
 {{
     {14, 801904, 801904, 800058, 2, ResourceConsumption::Fixed,
         705137, 30},
@@ -514,6 +510,7 @@ inline constexpr std::array<ResourceCostRule, 75> ResourceCostRules =
     {16, 705672, 705672, 803102, 20, ResourceConsumption::None},
     {16, 706625, 706625, 803102, 50, ResourceConsumption::Fixed},
     {16, 707543, 707543, 803102, 10, ResourceConsumption::Fixed},
+    {16, 572303, 572303, 803102, 10, ResourceConsumption::Fixed},
     {16, 800098, 800098, 803102, 1, ResourceConsumption::All},
     {16, 800099, 800099, 803102, 40, ResourceConsumption::Fixed},
     {16, 801847, 801847, 803102, 1, ResourceConsumption::All},

@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "name": "Oath Chain duration refreshes to max on every oath grant, not only the first (#9506)",
- "contract": "Righteous Lunge 570233 (rank 8) grants Oath: Righteous Lunge 804904 and refreshes Oath Chain 704576's duration to its max duration (15000 ms) on every grant, not only the first one, so oaths keep accruing as long as new ones arrive before the chain would otherwise expire.",
+ "name": "Oath Chain keeps its fixed window across Follow Up grants instead of refreshing (supersedes #9506)",
+ "contract": "Righteous Lunge 570233 (rank 8) starts Oath Chain 704576 at its max duration (15000 ms), and subsequent Follow Up grants stack the chain and Oaths while preserving Oath Chain's remaining duration rather than extending it (superseding #9506; ADR 1537). Waiting 6000 ms and casting a second Lunge must leave both 704576 and 804904 under 10000 ms remaining, and both must expire after the original 15000 ms window.",
  "timeout_ms": 90000,
  "players": [
   { "id": "templar", "race": 1, "class": 19, "level": 80, "melee_hit_rating": 10000, "spell_hit_rating": 10000, "expertise_rating": 10000 }
@@ -18,16 +18,17 @@
   { "action": "cast", "actor": "templar", "spell": 570233, "target": "dummy" },
   { "action": "assert", "label": "First Lunge grants its Oath", "actor": "templar", "metric": "aura", "spell": 804904, "equals": 1, "within_ms": 2000 },
   { "action": "assert", "label": "The Oath Chain starts at one stack", "actor": "templar", "metric": "aura_stacks", "spell": 704576, "equals": 1, "within_ms": 2000 },
-  { "action": "wait", "label": "Well under the 15 s base duration", "ms": 8000 },
+  { "action": "assert", "label": "First grant starts Oath Chain at max duration", "actor": "templar", "metric": "aura_duration_ms", "spell": 704576, "min": 13500, "max": 15000 },
+  { "action": "wait", "label": "Advance well into the fixed 15 s chain window", "ms": 6000 },
   { "action": "set_power", "actor": "templar", "power": 3, "value": 100 },
   { "action": "cast", "actor": "templar", "spell": 570233, "target": "dummy" },
   { "action": "assert", "label": "Second Lunge stacks the Oath Chain", "actor": "templar", "metric": "aura_stacks", "spell": 704576, "equals": 2, "within_ms": 2000 },
-  { "action": "assert", "label": "Second grant refreshes the chain to its max duration, not the stale remaining time", "actor": "templar", "metric": "aura_duration_ms", "spell": 704576, "min": 14000, "max": 15000 },
-  { "action": "wait", "label": "Longer than the stale remaining time the bug would have left (7 s), still under a refreshed 15 s window", "ms": 8000 },
-  { "action": "set_power", "actor": "templar", "power": 3, "value": 100 },
-  { "action": "cast", "actor": "templar", "spell": 570233, "target": "dummy" },
-  { "action": "assert", "label": "The Oath Chain is still alive for the third grant", "actor": "templar", "metric": "aura", "spell": 704576, "equals": 1, "within_ms": 2000 },
-  { "action": "assert", "label": "Third Lunge stacks the Oath Chain", "actor": "templar", "metric": "aura_stacks", "spell": 704576, "equals": 3, "within_ms": 2000 },
-  { "action": "assert", "label": "Third grant refreshes the chain to its max duration again", "actor": "templar", "metric": "aura_duration_ms", "spell": 704576, "min": 14000, "max": 15000 }
+  { "action": "assert", "label": "Second Lunge stacks its Oath", "actor": "templar", "metric": "aura_stacks", "spell": 804904, "equals": 2 },
+  { "action": "assert", "label": "Second grant preserves remaining Oath Chain duration without refreshing to max", "actor": "templar", "metric": "aura_duration_ms", "spell": 704576, "min": 6000, "max": 10000 },
+  { "action": "snapshot", "actor": "templar", "metric": "aura_duration_ms", "spell": 704576, "save_as": "chain_rem" },
+  { "action": "assert", "label": "Held Oath matches remaining Oath Chain duration", "actor": "templar", "metric": "aura_duration_ms", "spell": 804904, "relative_to": "chain_rem", "min": -300, "max": 300 },
+  { "action": "wait", "label": "Expire the original 15 s chain (only 10.5 s after second cast)", "ms": 10500 },
+  { "action": "assert", "label": "Oath Chain has expired on its original 15 s timer", "actor": "templar", "metric": "aura", "spell": 704576, "equals": 0, "within_ms": 2000 },
+  { "action": "assert", "label": "Held Oath expired alongside the chain", "actor": "templar", "metric": "aura", "spell": 804904, "equals": 0 }
  ]
 }

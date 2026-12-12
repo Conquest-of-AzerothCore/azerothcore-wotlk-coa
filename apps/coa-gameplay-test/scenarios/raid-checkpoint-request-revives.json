@@ -1,0 +1,490 @@
+{
+  "schema": 1,
+  "name": "Raid checkpoints: Last Checkpoint is refused while alive, before a pull, during a fight and in Ironman",
+  "contract": [
+    "Round 14 (user, 2026-12-04): CMSG 0x774 revives only a dead player in a raid whose instance has an active",
+    "checkpoint, while no encounter is in progress, and not in the Ironman, Survivalist or Felforged game modes",
+    "(the client's C_Instance.CanUseCheckpoint refuses those modes too). Only a boss's first pull activates its",
+    "checkpoint: a boss recorded as defeated without a pull in this instance (as after a server restart) activates",
+    "none. A refused request changes nothing. A second request after the revive moves no one. On a world boss map",
+    "(Lord Kazzak, 882) the existing Last Checkpoint carries the body to the map's graveyard point (-12569.7,",
+    "-2373.38) without reviving it, and the user's rule closes it while Kazzak fights."
+  ],
+  "timeout_ms": 150000,
+  "location": {
+    "map": 0,
+    "x": -8914.0,
+    "y": -133.0,
+    "z": 80.6
+  },
+  "players": [
+    {
+      "id": "raider",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "security": 2
+    },
+    {
+      "id": "partner",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "group",
+      "label": "A raid group, so a relog keeps the player inside the raid",
+      "actor": "raider",
+      "target": "partner",
+      "raid": true
+    },
+    {
+      "action": "teleport",
+      "actor": "raider",
+      "map": 309,
+      "x": -12326.5,
+      "y": -1577.11,
+      "z": 133.588,
+      "o": 4.817,
+      "ignore_access": true
+    },
+    {
+      "action": "wait",
+      "label": "Let the raider create the instance first",
+      "ms": 2000
+    },
+    {
+      "action": "teleport",
+      "actor": "partner",
+      "map": 309,
+      "x": -12326.5,
+      "y": -1577.11,
+      "z": 133.588,
+      "o": 4.817,
+      "ignore_access": true
+    },
+    {
+      "action": "wait",
+      "label": "Let the transfer finish",
+      "ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: both players share Zul'Gurub",
+      "actor": "partner",
+      "metric": "map_id",
+      "equals": 309
+    },
+    {
+      "action": "client_packet",
+      "label": "Last Checkpoint while alive",
+      "actor": "partner",
+      "opcode": 1908,
+      "fields": [
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: a living player is not moved",
+      "actor": "partner",
+      "metric": "position_x",
+      "min": -12328.5,
+      "max": -12324.5
+    },
+    {
+      "action": "assert",
+      "label": "on the same spot",
+      "actor": "partner",
+      "metric": "position_y",
+      "min": -1579.11,
+      "max": -1575.11
+    },
+    {
+      "action": "die",
+      "actor": "partner"
+    },
+    {
+      "action": "client_packet",
+      "label": "Last Checkpoint before any pull",
+      "actor": "partner",
+      "opcode": 1908,
+      "fields": [
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: no checkpoint is active yet, so the player stays dead",
+      "actor": "partner",
+      "metric": "alive",
+      "equals": 0
+    },
+    {
+      "action": "command",
+      "label": "Mar'li is recorded as defeated without a pull, as after a server restart",
+      "actor": "raider",
+      "command": ".instance setbossstate 2 3"
+    },
+    {
+      "action": "client_packet",
+      "label": "Last Checkpoint with a defeated but unpulled boss",
+      "actor": "partner",
+      "opcode": 1908,
+      "fields": [
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: only a pull activates a checkpoint, a defeated boss does not",
+      "actor": "partner",
+      "metric": "alive",
+      "equals": 0
+    },
+    {
+      "action": "command",
+      "label": "Jeklik's fight starts",
+      "actor": "raider",
+      "command": ".instance setbossstate 0 1"
+    },
+    {
+      "action": "client_packet",
+      "label": "Last Checkpoint during Jeklik's fight",
+      "actor": "partner",
+      "opcode": 1908,
+      "fields": [
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: refused while the encounter is in progress",
+      "actor": "partner",
+      "metric": "alive",
+      "equals": 0
+    },
+    {
+      "action": "command",
+      "label": "Jeklik's fight ends in a wipe",
+      "actor": "raider",
+      "command": ".instance setbossstate 0 0"
+    },
+    {
+      "action": "console",
+      "label": "The player plays Ironman",
+      "command": "coa gamemode Ironman on Harnessb"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Ironman is on",
+      "actor": "partner",
+      "metric": "game_mode_mask",
+      "min": 2,
+      "within_ms": 3000
+    },
+    {
+      "action": "client_packet",
+      "label": "Last Checkpoint in Ironman",
+      "actor": "partner",
+      "opcode": 1908,
+      "fields": [
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: refused in Ironman",
+      "actor": "partner",
+      "metric": "alive",
+      "equals": 0
+    },
+    {
+      "action": "console",
+      "label": "Ironman off again",
+      "command": "coa gamemode Ironman off Harnessb"
+    },
+    {
+      "action": "client_packet",
+      "label": "Last Checkpoint after the wipe",
+      "actor": "partner",
+      "opcode": 1908,
+      "fields": [
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: after the wipe the request revives",
+      "actor": "partner",
+      "metric": "alive",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "at Jeklik's checkpoint",
+      "actor": "partner",
+      "metric": "position_x",
+      "min": -12094.36,
+      "max": -12090.36,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "on the same spot",
+      "actor": "partner",
+      "metric": "position_y",
+      "min": -1479.73,
+      "max": -1475.73
+    },
+    {
+      "action": "teleport",
+      "label": "The player walks five yards along the path from the checkpoint",
+      "actor": "partner",
+      "map": 309,
+      "x": -12087.36,
+      "y": -1477.73,
+      "z": 123.01
+    },
+    {
+      "action": "client_packet",
+      "label": "Last Checkpoint pressed again by the revived player, away from the checkpoint",
+      "actor": "partner",
+      "opcode": 1908,
+      "fields": [
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the second press moves no one",
+      "actor": "partner",
+      "metric": "position_x",
+      "min": -12089.36,
+      "max": -12085.36
+    },
+    {
+      "action": "assert",
+      "label": "on the same spot",
+      "actor": "partner",
+      "metric": "position_y",
+      "min": -1479.73,
+      "max": -1475.73
+    },
+    {
+      "action": "teleport",
+      "label": "The raid goes to Lord Kazzak",
+      "actor": "raider",
+      "map": 882,
+      "x": -12540.0,
+      "y": -2373.3,
+      "z": 53.6,
+      "o": 0.0,
+      "ignore_access": true
+    },
+    {
+      "action": "wait",
+      "label": "Let the raider create the instance first",
+      "ms": 2000
+    },
+    {
+      "action": "teleport",
+      "actor": "partner",
+      "map": 882,
+      "x": -12540.0,
+      "y": -2373.3,
+      "z": 53.6,
+      "o": 0.0,
+      "ignore_access": true
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: both players share Kazzak's map",
+      "actor": "partner",
+      "metric": "map_id",
+      "equals": 882,
+      "within_ms": 8000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the world boss map keeps its Last Checkpoint",
+      "actor": "partner",
+      "metric": "server_packet_u8",
+      "opcode": 1895,
+      "offset": 0,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "set_health",
+      "actor": "raider",
+      "value": 10000000,
+      "maximum": 10000000
+    },
+    {
+      "action": "set_health",
+      "label": "The partner survives Kazzak's area attacks until the scripted death",
+      "actor": "partner",
+      "value": 10000000,
+      "maximum": 10000000
+    },
+    {
+      "action": "summon",
+      "actor": "raider",
+      "entry": 64604,
+      "as": "kazzak",
+      "distance": 4
+    },
+    {
+      "action": "attack",
+      "label": "The raider pulls Kazzak",
+      "actor": "raider",
+      "target": "kazzak"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Kazzak fights",
+      "actor": "kazzak",
+      "metric": "combat",
+      "equals": 1,
+      "within_ms": 10000
+    },
+    {
+      "action": "die",
+      "actor": "partner"
+    },
+    {
+      "action": "client_packet",
+      "label": "Last Checkpoint during Kazzak's fight",
+      "actor": "partner",
+      "opcode": 1908,
+      "fields": [
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: refused while Kazzak fights, the body stays",
+      "actor": "partner",
+      "metric": "position_x",
+      "min": -12542.0,
+      "max": -12538.0
+    },
+    {
+      "action": "assert",
+      "label": "on the same spot",
+      "actor": "partner",
+      "metric": "position_y",
+      "min": -2375.3,
+      "max": -2371.3
+    },
+    {
+      "action": "stop_attack",
+      "actor": "raider"
+    },
+    {
+      "action": "die",
+      "label": "The raider dies too: a wipe",
+      "actor": "raider"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Kazzak resets after the wipe",
+      "actor": "kazzak",
+      "metric": "combat",
+      "equals": 0,
+      "within_ms": 30000
+    },
+    {
+      "action": "wait",
+      "label": "Let the map notice the encounter ended",
+      "ms": 1000
+    },
+    {
+      "action": "client_packet",
+      "label": "Last Checkpoint after the wipe",
+      "actor": "partner",
+      "opcode": 1908,
+      "fields": [
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: after the wipe the body goes to the graveyard point",
+      "actor": "partner",
+      "metric": "position_x",
+      "min": -12571.7,
+      "max": -12567.7,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "on the same spot",
+      "actor": "partner",
+      "metric": "position_y",
+      "min": -2375.38,
+      "max": -2371.38
+    },
+    {
+      "action": "assert",
+      "label": "and stays dead, ready to release",
+      "actor": "partner",
+      "metric": "alive",
+      "equals": 0
+    }
+  ]
+}

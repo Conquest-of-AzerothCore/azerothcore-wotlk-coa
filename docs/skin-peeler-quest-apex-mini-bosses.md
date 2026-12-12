@@ -14,7 +14,7 @@ The Skin-Peeler 9000 is no longer bought from the Bazaar. It is earned by doing 
 
 1. At level 60, **Torvald Greyfeather** (Stormwind, Dwarven District) or **Zul'khar** (Orgrimmar, Valley of Honor) offers **The Three Apex Hunts**.
 2. The quest carries three objectives, one per hide. Each hide drops from its own boss and only while the quest is held.
-3. Return the three hides to the huntmaster. The reward is the **Skin-Peeler 9000**, a real one-hand dagger that carries the skinning bonus.
+3. Return the three hides to the huntmaster. The reward is the **Skin-Peeler 9000**, a one-hand miscellaneous skinning knife that carries the skinning bonus while carried or equipped.
 
 There is no level 58 contract stage and no follow-up chain. One quest, three hunts, one turn-in.
 
@@ -125,13 +125,14 @@ The ring itself is stock client drawing, not DLL code: the reconstruction's only
 
 | Field | Value |
 | --- | --- |
-| Class / subclass | `2` / `15` (one-hand dagger) |
+| Class / subclass | `2` / `14` (one-hand miscellaneous weapon, equippable by every class) |
 | Inventory type | `13` |
 | Item level / required level | `60` / `58` |
 | Damage | `45–84`, `1.8 s` |
-| Spell | `16718` skinning bonus, trigger on equip |
+| `TotemCategory` / `BagFamily` | `166` (skinning knife) / `8` (leatherworking bag) |
+| Spell | `16718` skinning bonus (+10 Skinning while carried in bags or equipped, non-stacking) |
 | Quality | `4` (epic) |
-| `item_dbc` row | `190191, 2, 15, -1, 1, 41688, 13, 3` |
+| `item_dbc` row | `190191, 2, 14, -1, 1, 41688, 13, 3` (registered in `APEX_CLIENT_ITEMS` so it streams to clients) |
 
 The `item_dbc` row is not optional: the client renders class, subclass, material, display and sheathe from `Item.dbc`, and an item without a matching row shows as an unusable blank.
 

@@ -1,0 +1,161 @@
+{
+  "schema": 1,
+  "name": "Knight of Xoroth: Xorothian Warsteed is outdoors-only while Hellbound Charge stays usable indoors",
+  "contract": [
+    "Xorothian Warsteed 804703 is Knight of Xoroth's permanent mount and carries SPELL_ATTR0_ONLY_OUTDOORS in AscensionXoroth::ApplyContracts (src/server/coa/AscensionXorothContracts.cpp).",
+    "Spell::CheckCast refuses casting 804703 indoors with SPELL_FAILED_ONLY_OUTDOORS (93), and Player::CheckAreaExploreAndOutdoor removes 804703 on an outdoor-to-indoor transition (which also clears Path of Hellfire 804787 in aura_ascension_xoroth_lifecycle::Remove).",
+    "By contrast, Hellbound Charge 807247 -> 807248 promises 'Usable while indoors' and must remain castable indoors as the negative control.",
+    "Locations reuse Ironforge Inn indoors (-4840.67, -857.094, 501.997, map 0) and Elwynn Forest outdoors (-9617.06, -288.949, 57.3053, map 0)."
+  ],
+  "timeout_ms": 60000,
+  "location": {
+    "map": 0,
+    "x": -4840.67,
+    "y": -857.094,
+    "z": 501.997,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "knight",
+      "race": 1,
+      "class": 17,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 4000,
+      "label": "Let login hooks settle indoors"
+    },
+    {
+      "action": "learn",
+      "actor": "knight",
+      "spell": 804703
+    },
+    {
+      "action": "learn",
+      "actor": "knight",
+      "spell": 807247
+    },
+    {
+      "action": "cast",
+      "actor": "knight",
+      "spell": 804703,
+      "label": "Attempt to cast Xorothian Warsteed indoors"
+    },
+    {
+      "action": "assert",
+      "label": "Casting Xorothian Warsteed indoors fails with SPELL_FAILED_ONLY_OUTDOORS (93)",
+      "actor": "knight",
+      "metric": "cast_failure",
+      "spell": 804703,
+      "equals": 93
+    },
+    {
+      "action": "assert",
+      "label": "Xorothian Warsteed aura is not applied indoors",
+      "actor": "knight",
+      "metric": "aura",
+      "spell": 804703,
+      "equals": 0
+    },
+    {
+      "action": "cast",
+      "actor": "knight",
+      "spell": 807247,
+      "label": "Indoor control: cast Hellbound Charge indoors"
+    },
+    {
+      "action": "assert",
+      "label": "Hellbound Charge marker applies indoors",
+      "actor": "knight",
+      "metric": "aura",
+      "spell": 807247,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "Hellbound Charge ride aura applies indoors",
+      "actor": "knight",
+      "metric": "aura",
+      "spell": 807248,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "Wait for Hellbound Charge 3s temporary mount to expire",
+      "actor": "knight",
+      "metric": "aura",
+      "spell": 807248,
+      "equals": 0,
+      "within_ms": 5000
+    },
+    {
+      "action": "teleport",
+      "actor": "knight",
+      "map": 0,
+      "x": -9617.06,
+      "y": -288.949,
+      "z": 57.3053
+    },
+    {
+      "action": "wait",
+      "ms": 2000,
+      "label": "Let outdoor transition settle"
+    },
+    {
+      "action": "cast",
+      "actor": "knight",
+      "spell": 804703,
+      "label": "Cast Xorothian Warsteed outdoors"
+    },
+    {
+      "action": "assert",
+      "label": "Xorothian Warsteed applies outdoors after its 1.5s cast time",
+      "actor": "knight",
+      "metric": "aura",
+      "spell": 804703,
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "Path of Hellfire begins stacking outdoors on the Warsteed",
+      "actor": "knight",
+      "metric": "aura",
+      "spell": 804787,
+      "equals": 1,
+      "within_ms": 8000
+    },
+    {
+      "action": "teleport",
+      "actor": "knight",
+      "map": 0,
+      "x": -4840.67,
+      "y": -857.094,
+      "z": 501.997
+    },
+    {
+      "action": "assert",
+      "label": "Entering an indoor area dismounts Xorothian Warsteed",
+      "actor": "knight",
+      "metric": "aura",
+      "spell": 804703,
+      "equals": 0,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "Dismounting indoors also clears Path of Hellfire",
+      "actor": "knight",
+      "metric": "aura",
+      "spell": 804787,
+      "equals": 0,
+      "within_ms": 5000
+    }
+  ]
+}

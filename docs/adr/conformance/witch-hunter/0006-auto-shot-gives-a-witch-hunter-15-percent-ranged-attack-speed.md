@@ -1,6 +1,6 @@
 # 0006. Auto Shot gives a Witch Hunter 15% ranged attack speed
 
-- Status: accepted
+- Status: superseded by ADR 1538 (2026-12-05)
 - Date: 2026-11-15
 
 ## Context

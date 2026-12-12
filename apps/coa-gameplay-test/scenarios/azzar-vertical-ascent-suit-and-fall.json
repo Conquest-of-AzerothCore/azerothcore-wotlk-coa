@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "name": "Azzar Vertical Ascent suits the player at the spring and returns a fall to the last checkpoint",
+  "contract": "With the Mechagnome course forced and the ready check skipped (.azzar verticalascent round pick mechagnome, .azzar verticalascent round start, security 3), stepping into the teleport pad (5261.50, -4680.47, 10.74) puts the player into the Gravitational Anchoring Suit vehicle 99529 with 'Climb!'. Reaching checkpoint 1 (5175.96, -4708.35, 26.23) credits 'Checkpoint 1/3' and the player rides a suit again. Dropping to the floor under it (z 9.95, outside the safe ground) is a fall: 'Back to checkpoint 1', the player is put back at the checkpoint height (26.23 + 1.0) and boards a fresh suit.",
+  "timeout_ms": 120000,
+  "location": {
+    "map": 909,
+    "x": -1795.91,
+    "y": -11999.08,
+    "z": 61.68,
+    "o": 2.90
+  },
+  "players": [
+    { "id": "climber", "race": 1, "class": 1, "level": 80, "security": 3 }
+  ],
+  "steps": [
+    { "action": "command", "label": "Start Vertical Ascent", "actor": "climber", "command": ".azzar verticalascent session start" },
+    { "action": "assert", "label": "Arrived in the lobby", "actor": "climber", "metric": "map_id", "equals": 960, "within_ms": 15000 },
+    { "action": "assert", "label": "Lobby Belle is summoned", "actor": "climber", "metric": "nearby_creature_count", "entry": 99640, "equals": 1, "within_ms": 5000 },
+    { "action": "command", "label": "Force the Mechagnome course", "actor": "climber", "command": ".azzar verticalascent round pick mechagnome" },
+    { "action": "command", "label": "Skip the ready check", "actor": "climber", "command": ".azzar verticalascent round start" },
+    { "action": "assert", "label": "The Mechagnome portal opens", "actor": "climber", "metric": "area_message_contains", "text": "Step into the glowing portal!", "equals": 1, "within_ms": 20000 },
+    { "action": "command", "label": "Walk onto the Mechagnome portal", "actor": "climber", "command": ".go xyz 5707.2 -4677.3 9.95" },
+    { "action": "assert", "label": "The round starts", "actor": "climber", "metric": "area_message_contains", "text": "Round 1 is starting!", "equals": 1, "within_ms": 5000 },
+    { "action": "assert", "label": "Not suited before the pad", "actor": "climber", "metric": "vehicle_base_entry", "equals": 0 },
+    { "action": "command", "label": "Step into the teleport pad", "actor": "climber", "command": ".go xyz 5261.50 -4680.47 10.74" },
+    { "action": "assert", "label": "Riding the suit", "actor": "climber", "metric": "vehicle_base_entry", "equals": 99529, "within_ms": 4000 },
+    { "action": "assert", "label": "Told to climb", "actor": "climber", "metric": "area_message_contains", "text": "Climb!", "equals": 1 },
+    { "action": "command", "label": "Reach checkpoint 1", "actor": "climber", "command": ".go xyz 5175.96 -4708.35 26.23" },
+    { "action": "assert", "label": "Checkpoint 1 counts", "actor": "climber", "metric": "area_message_contains", "text": "Checkpoint 1/3", "equals": 1, "within_ms": 4000 },
+    { "action": "assert", "label": "Back in a suit at the checkpoint", "actor": "climber", "metric": "vehicle_base_entry", "equals": 99529, "within_ms": 4000 },
+    { "action": "command", "label": "Fall to the floor under checkpoint 1", "actor": "climber", "command": ".go xyz 5175.96 -4708.35 9.95" },
+    { "action": "assert", "label": "The fall is noticed", "actor": "climber", "metric": "area_message_contains", "text": "Back to checkpoint 1", "equals": 1, "within_ms": 4000 },
+    { "action": "assert", "label": "Back at the checkpoint height", "actor": "climber", "metric": "position_z", "min": 26.0, "max": 28.5, "within_ms": 4000 },
+    { "action": "assert", "label": "A fresh suit after the fall", "actor": "climber", "metric": "vehicle_base_entry", "equals": 99529, "within_ms": 5000 }
+  ]
+}

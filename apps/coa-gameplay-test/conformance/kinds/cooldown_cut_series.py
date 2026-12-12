@@ -23,6 +23,7 @@ MAXIMUM_READS = 400
 MINIMUM_TICKS = 3
 DEFAULT_JITTER_MS = 20
 CONTROL_CUT_SHARE = 0.02
+FLAT_UNIT = 'ms'
 
 
 @dataclass(frozen=True)
@@ -54,6 +55,8 @@ class CooldownSeriesSpec:
     jitter_ms: int
     label_suffix: str
     treatment_casts: tuple[SeriesCast, ...] = ()
+    expected_cut_ms: float | None = None
+    cut_source: tuple[int, int] | None = None
 
 
 def series_cast(raw) -> SeriesCast:
@@ -81,14 +84,20 @@ def cooldown_series_spec(entry: dict) -> CooldownSeriesSpec:
     if raw_treatment is not None and (not isinstance(raw_treatment, list) or not raw_treatment):
         raise ValueError(f'{spell} {KIND} treatment_casts must be a non-empty list of casts, not {raw_treatment!r}')
     treatment_casts = tuple(series_cast(raw) for raw in (raw_treatment or ()))
+    flat = 'expected_cut_ms' in entry
+    if flat and ('expected_pct' in entry or 'pct_source' in entry):
+        raise ValueError(f'{spell} {KIND} states a flat expected_cut_ms or a percent expected_pct, not both')
+    if not flat and 'cut_source' in entry:
+        raise ValueError(f'{spell} {KIND} cut_source ties a flat expected_cut_ms, which the entry lacks')
     spec = CooldownSeriesSpec(
         spell, entry['name'], entry['quote'], int(entry.get('talent', spell)), int(entry['gated_spell']),
         tuple(int(value) for value in entry.get('learn', ())), tuple(series_cast(raw) for raw in entry['casts']),
-        int(series['reads']), int(series['step_ms']), float(entry['expected_pct']),
+        int(series['reads']), int(series['step_ms']), 0.0 if flat else float(entry['expected_pct']),
         float(entry['expected_period_ms']), effect_source(entry.get('pct_source')),
         effect_source(entry.get('period_source')), int(entry['cast_power']), entry.get('dummy_distance'),
         tuple(int(value) for value in entry.get('clear_auras', ())), int(entry.get('min_ticks', MINIMUM_TICKS)),
-        int(entry.get('jitter_ms', DEFAULT_JITTER_MS)), entry.get('label_suffix', 'cooldown_cut'), treatment_casts)
+        int(entry.get('jitter_ms', DEFAULT_JITTER_MS)), entry.get('label_suffix', 'cooldown_cut'), treatment_casts,
+        float(entry['expected_cut_ms']) if flat else None, effect_source(entry.get('cut_source')))
     if spec.talent in spec.learn:
         raise ValueError(f'{spell} {KIND} learns {spec.talent} only between the control and the treatment')
     if spec.gated_spell not in {cast.spell for cast in spec.casts}:
@@ -101,7 +110,10 @@ def cooldown_series_spec(entry: dict) -> CooldownSeriesSpec:
             raise ValueError(f'{spell} {KIND} treatment_casts cannot overlap casts ({overlap})')
         if spec.talent not in treat_spells:
             raise ValueError(f'{spell} {KIND} treatment_casts must cast {spec.talent} in the treatment arm')
-    if not 0 < spec.expected_pct < 100 or spec.expected_period_ms <= 0:
+    if spec.expected_cut_ms is not None:
+        if spec.expected_cut_ms <= 0 or spec.expected_period_ms <= 0:
+            raise ValueError(f'{spell} {KIND} states a positive flat cut and a positive period')
+    elif not 0 < spec.expected_pct < 100 or spec.expected_period_ms <= 0:
         raise ValueError(f'{spell} {KIND} states a cut between 0 and 100% and a positive period')
     if spec.step_ms < MINIMUM_STEP_MS or not 0 < spec.reads <= MAXIMUM_READS or spec.min_ticks < 2:
         raise ValueError(f'{spell} {KIND} reads at most {MAXIMUM_READS} times, every {MINIMUM_STEP_MS} ms or more, '
@@ -127,7 +139,20 @@ def witness_label(spec: CooldownSeriesSpec, role: str, spell: int) -> str:
     return f'{series_label(spec)} {role} witness {spell}'
 
 
+def expected_cut(spec: CooldownSeriesSpec) -> float:
+    return spec.expected_pct if spec.expected_cut_ms is None else spec.expected_cut_ms
+
+
+def shown_cut(spec: CooldownSeriesSpec) -> str:
+    return f'{spec.expected_pct:g}%' if spec.expected_cut_ms is None else f'{spec.expected_cut_ms:g} ms'
+
+
 def checked_sources(records: Records, spec: CooldownSeriesSpec) -> None:
+    if spec.cut_source is not None:
+        stated = records.points(*spec.cut_source, upper=False)
+        if abs(stated) != spec.expected_cut_ms:
+            raise ValueError(f'{spec.spell} {KIND} expects a {spec.expected_cut_ms:g} ms cut, but {spec.cut_source} '
+                             f'states {stated:g}')
     if spec.pct_source is not None:
         stated = records.points(*spec.pct_source, upper=False)
         if abs(stated) != spec.expected_pct:
@@ -142,7 +167,7 @@ def checked_sources(records: Records, spec: CooldownSeriesSpec) -> None:
 
 def cooldown_series_scenario(class_file: dict, spec: CooldownSeriesSpec) -> tuple[dict, list[Expectation]]:
     records = Records(dataset(Path(class_file.get('dbc_dir', DBC_DIR))))
-    entry = behaviour_entry(records, spec.spell, spec.name, KIND, spec.quote, spec.expected_pct)
+    entry = behaviour_entry(records, spec.spell, spec.name, KIND, spec.quote, expected_cut(spec))
     checked_sources(records, spec)
     for cast in (*spec.casts, *spec.treatment_casts):
         class_file = armed_for(class_file, records, cast.spell)
@@ -179,6 +204,10 @@ def cooldown_series_scenario(class_file: dict, spec: CooldownSeriesSpec) -> tupl
                   + ', verified by spell_cast_count witnesses (0 in control, landed in treatment).'
                   if spec.treatment_casts else '')
     cleared = f', then cancels {list(spec.clear_auras)}' if spec.clear_auras else ''
+    amount_rule = (f'c / before bracketing the cut share (floor rounding), which must lie inside the G-19 band of '
+                   f'{spec.expected_pct:g}%' if spec.expected_cut_ms is None else
+                   f'c bracketed by the read jitter, which must lie inside the G-19 band of {spec.expected_cut_ms:g} '
+                   f'ms (a flat cut)')
     scenario = {
         'schema': 1,
         'name': f'Conformance {class_file["name"]} {spec.name} {spec.spell} behaviour cooldown cut series',
@@ -187,8 +216,7 @@ def cooldown_series_scenario(class_file: dict, spec: CooldownSeriesSpec) -> tupl
                      f'{spec.cast_power} before every cast.{treat_note} Control without {spec.talent}: the cooldown '
                      f'falls by the elapsed game time alone. Treatment with it '
                      f'{"cast" if spec.treatment_casts else "learned"}: each tick cuts the cooldown by an amount '
-                     f'c = before - after - elapsed between two reads, c / before bracketing the cut share (floor '
-                     f'rounding), which must lie inside the G-19 band of {spec.expected_pct:g}%; the tick times, '
+                     f'c = before - after - elapsed between two reads, {amount_rule}; the tick times, '
                      f'bracketed by the reads around them, give the period, which must lie inside the G-19 band of '
                      f'{spec.expected_period_ms:g} ms, at least {spec.min_ticks} ticks.'),
         'players': [player_fixture(class_file)],
@@ -205,9 +233,9 @@ def cooldown_series_scenario(class_file: dict, spec: CooldownSeriesSpec) -> tupl
             for spell in witness_spells]
     expectations = [
         Expectation(series_label(spec), BEHAVIOUR_METRIC_DELTA, spec.spell, spec.gated_spell, None,
-                    f'{spec.expected_pct:g}%', prose_rule(entry.quote, spec.spell),
-                    {**shared, 'judge': AMOUNT, 'expected': spec.expected_pct,
-                     'band': bonus_band(spec.expected_pct)}),
+                    shown_cut(spec), prose_rule(entry.quote, spec.spell),
+                    {**shared, 'judge': AMOUNT, 'expected': expected_cut(spec), 'band': bonus_band(expected_cut(spec)),
+                     **({} if spec.expected_cut_ms is None else {'unit': FLAT_UNIT})}),
         Expectation(series_label(spec, PERIOD), BEHAVIOUR_METRIC_DELTA, spec.spell, spec.gated_spell, None,
                     f'{spec.expected_period_ms:g} ms', prose_rule(entry.quote, spec.spell),
                     {**shared, 'judge': PERIOD, 'expected': spec.expected_period_ms,
@@ -231,9 +259,9 @@ def pairs_of(series: list[tuple[float, float]]) -> list[dict]:
             for (before, start), (after, end) in zip(series, series[1:]) if before > 0 and after > 0]
 
 
-def control_problem(pairs: list[dict], jitter: float) -> tuple[str, str] | None:
+def control_problem(pairs: list[dict], jitter: float, flat: bool = False) -> tuple[str, str] | None:
     for pair in pairs:
-        if pair['excess'] > max(jitter, CONTROL_CUT_SHARE * pair['before']):
+        if pair['excess'] > (jitter if flat else max(jitter, CONTROL_CUT_SHARE * pair['before'])):
             return 'alert', (f'without the talent the cooldown fell by {pair["excess"]:g} ms more than the '
                              f'{pair["elapsed"]:g} ms elapsed at {pair["before"]:g} ms left')
         if abs(pair['excess']) > jitter:
@@ -251,6 +279,10 @@ def ticks_of(pairs: list[dict], jitter: float) -> tuple[list[dict], str | None]:
             return ticks, (f'the cooldown fell by {pair["before"] - pair["after"]:g} ms over {pair["elapsed"]:g} ms '
                            f'of game time, less than the time elapsed')
     return ticks, None
+
+
+def flat_bracket(tick: dict, jitter: float) -> tuple[float, float]:
+    return tick['excess'] - jitter, tick['excess'] + jitter
 
 
 def share_bracket(tick: dict, jitter: float) -> tuple[float, float]:
@@ -296,7 +328,7 @@ def cooldown_series_verdict(base: Verdict, run: Run, model: dict) -> Verdict:
         if isinstance(values, str):
             return replace(base, status='unmeasured', explanation=values)
         series[role] = pairs_of(values)
-    problem = control_problem(series[CONTROL], jitter)
+    problem = control_problem(series[CONTROL], jitter, model.get('unit') == FLAT_UNIT)
     if problem is not None:
         return replace(base, status=problem[0], explanation=f'control: {problem[1]}')
     if len(series[CONTROL]) < model['min_ticks']:
@@ -313,15 +345,18 @@ def cooldown_series_verdict(base: Verdict, run: Run, model: dict) -> Verdict:
         return replace(base, status=status, detail=detail,
                        explanation=f'{control}; treatment: {len(ticks)} cuts, fewer than {model["min_ticks"]}')
     if model['judge'] == AMOUNT:
-        brackets = [share_bracket(tick, jitter) for tick in ticks]
+        flat = model.get('unit') == FLAT_UNIT
+        brackets = [(flat_bracket if flat else share_bracket)(tick, jitter) for tick in ticks]
         low, high = min(low for low, _ in brackets), max(high for _, high in brackets)
         outside = any(high < expected - band or low > expected + band for low, high in brackets)
         inside = all(expected - band <= low and high <= expected + band for low, high in brackets)
         status = 'alert' if outside else 'ok' if inside else 'unmeasured'
-        shown = '; '.join(f'{tick["excess"]:g} of {tick["before"]:g} ms ({bracket[0]:.2f} to {bracket[1]:.2f}%)'
+        unit = ' ms' if flat else '%'
+        shown = '; '.join(f'{tick["excess"]:g} of {tick["before"]:g} ms ({bracket[0]:.2f} to {bracket[1]:.2f}{unit})'
                           for tick, bracket in zip(ticks, brackets))
         return judged(base, status, sum(low + high for low, high in brackets) / (2 * len(brackets)), low, high,
-                      detail, f'{control}; treatment: {len(ticks)} cuts: {shown}; against {expected:g} +- {band:g}%')
+                      detail, f'{control}; treatment: {len(ticks)} cuts: {shown}; against {expected:g} +- '
+                              f'{band:g}{unit}')
     low, high = period_bracket(ticks)
     gaps = [gap_bracket(first, second) for first, second in zip(ticks, ticks[1:])]
     irregular = next((gap for gap in gaps if gap[1] < expected - band or gap[0] > expected + band), None)

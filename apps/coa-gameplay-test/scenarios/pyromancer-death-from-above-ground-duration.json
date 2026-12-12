@@ -1,0 +1,189 @@
+{
+  "schema": 1,
+  "name": "Pyromancer Death From Above ground damage lasts Soar's 10 s (lane F9)",
+  "contract": "Lane F9 (mentor M-2b-3, claims 80 and 79): Death From Above 520402 reads \"Root enemies in a line for $520385d and then soar forward in a blaze of glory, dealing ... Fire damage every $520404T2 sec to enemies beneath you for $520404d\" (10 s). Spell.dbc: 520404 Soar lasts 10 s (DurationIndex 1) and triggers the persistent area 520403 every 500 ms; each 520403 area lives 10 s and ticks every 1000 ms, so read literally the last area ends 20 s after the cast (lot D2: 21-23 ticks in 22 s). Live (mentor's parse of 10 casts): every target ticks every 1.0 s, at most 11 times, never later than 11.96 s after the cast, because live ends Soar at landing after 1.1-1.9 s. The flight is not implemented here (#14407, #1133), so the class removes the caster's 520403 areas when Soar expires: no area outlives Soar's 10 s. One level 60 Pyromancer (spell hit rating 10000, spell penetration 823764, Draconic Aspect 802117 as in lot D2) casts 520402 on a stationary dummy 36 at 3 yd. Expected: 520404 still runs (present at 3 s), the root 520385 lands on the dummy (claim 79, DurationIndex 551), ticks come 1 s apart (2..4 between 3 s and 6 s), the areas are gone at 12 s, 9..11 ticks of 520403 in all (10 s over the 1000 ms amplitude, one tick of tolerance each side; live maximum 11) and none after 12 s.",
+  "timeout_ms": 60000,
+  "players": [
+    {
+      "id": "dfa",
+      "race": 1,
+      "class": 24,
+      "level": 60,
+      "spell_hit_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "dummy",
+      "owner": "dfa",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "distance": 3,
+      "stationary": true,
+      "min_level_armor": true
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let spawn AI and level scaling settle",
+      "ms": 5000
+    },
+    {
+      "action": "learn",
+      "actor": "dfa",
+      "spell": 520402
+    },
+    {
+      "action": "set_aura",
+      "actor": "dfa",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "dfa",
+      "spell": 802117,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "label": "Death From Above on the dummy",
+      "actor": "dfa",
+      "spell": 520402,
+      "target": "dummy"
+    },
+    {
+      "action": "assert",
+      "label": "The cast succeeded",
+      "actor": "dfa",
+      "metric": "cast_failure",
+      "spell": 520402,
+      "equals": 0,
+      "within_ms": 1000
+    },
+    {
+      "action": "wait",
+      "label": "Let the root land",
+      "ms": 200
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL claim 79: the root 520385 holds the dummy",
+      "actor": "dummy",
+      "metric": "aura",
+      "spell": 520385,
+      "caster": "dfa",
+      "equals": 1
+    },
+    {
+      "action": "wait",
+      "label": "3 s after the cast",
+      "ms": 2800
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Soar 520404 still runs at 3 s (not shortened)",
+      "actor": "dfa",
+      "metric": "aura",
+      "spell": 520404,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the ground areas are down",
+      "actor": "dfa",
+      "metric": "dynamic_object_count",
+      "spell": 520403,
+      "min": 1
+    },
+    {
+      "action": "snapshot",
+      "actor": "dfa",
+      "metric": "spell_damage_count",
+      "spell": 520403,
+      "target": "dummy",
+      "save_as": "at_3s"
+    },
+    {
+      "action": "assert",
+      "actor": "dfa",
+      "metric": "spell_damage_count",
+      "spell": 520403,
+      "target": "dummy",
+      "label": "SETUP: the dummy is ticked during the window",
+      "min": 1
+    },
+    {
+      "action": "wait",
+      "label": "6 s after the cast",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "actor": "dfa",
+      "metric": "spell_damage_count",
+      "spell": 520403,
+      "target": "dummy",
+      "label": "CONTROL: ticks are 1 s apart during the window (3 in 3 s, one of tolerance)",
+      "relative_to": "at_3s",
+      "min": 2,
+      "max": 4
+    },
+    {
+      "action": "wait",
+      "label": "12 s after the cast",
+      "ms": 6000
+    },
+    {
+      "action": "assert",
+      "label": "Soar has expired",
+      "actor": "dfa",
+      "metric": "aura",
+      "spell": 520404,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: no ground area outlives Soar",
+      "actor": "dfa",
+      "metric": "dynamic_object_count",
+      "spell": 520403,
+      "equals": 0
+    },
+    {
+      "action": "snapshot",
+      "actor": "dfa",
+      "metric": "spell_damage_count",
+      "spell": 520403,
+      "target": "dummy",
+      "save_as": "at_12s"
+    },
+    {
+      "action": "wait",
+      "label": "22 s after the cast (the literal last area would end near 20.5 s)",
+      "ms": 10000
+    },
+    {
+      "action": "assert",
+      "actor": "dfa",
+      "metric": "spell_damage_count",
+      "spell": 520403,
+      "target": "dummy",
+      "label": "DISCRIMINATING: 9 to 11 ticks in all (lot D2 before the change: 21-23)",
+      "min": 9,
+      "max": 11
+    },
+    {
+      "action": "assert",
+      "actor": "dfa",
+      "metric": "spell_damage_count",
+      "spell": 520403,
+      "target": "dummy",
+      "label": "DISCRIMINATING: no tick after 12 s",
+      "relative_to": "at_12s",
+      "equals": 0
+    }
+  ]
+}

@@ -1,0 +1,376 @@
+{
+  "schema": 1,
+  "name": "Battle resurrections: the combat resurrection frame shows the raid fight's charges",
+  "contract": [
+    "Round 14 (user, 2026-12-04): Ascension's combat resurrection frame shows while a raid boss fight goes on, with",
+    "the fight's charges. World state 6000 shows the frame, 6001 holds the charges left. A pull sends 6000 = 1 and the",
+    "fight's total (one for a three-player raid, 100 for Mandokir); a battle resurrection counts 6001 down; a boss",
+    "pulled into a running fight changes nothing; a relog mid-fight lands outside (stock refuses a raid login during",
+    "an encounter) with the frame hidden; a reconnect to a character still inside, whose login resends every world",
+    "state, keeps the frame and its charges; the end of the fight and leaving the raid hide the frame. Druid Rebirth",
+    "(20484) stands in for the class battle resurrections."
+  ],
+  "timeout_ms": 120000,
+  "location": {
+    "map": 0,
+    "x": -8914.0,
+    "y": -133.0,
+    "z": 80.6
+  },
+  "players": [
+    {
+      "id": "healer",
+      "race": 4,
+      "class": 11,
+      "level": 60,
+      "security": 2
+    },
+    {
+      "id": "watcher",
+      "race": 4,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "fallen",
+      "race": 4,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "group",
+      "label": "Group the players so all enter the same instance",
+      "actor": "healer",
+      "target": "watcher"
+    },
+    {
+      "action": "group",
+      "label": "A raid group, so a relog keeps the player inside the raid",
+      "actor": "healer",
+      "target": "fallen",
+      "raid": true
+    },
+    {
+      "action": "teleport",
+      "actor": "healer",
+      "map": 309,
+      "x": -12326.5,
+      "y": -1577.11,
+      "z": 133.588,
+      "o": 4.817,
+      "ignore_access": true
+    },
+    {
+      "action": "wait",
+      "label": "Let the healer create the instance first",
+      "ms": 2000
+    },
+    {
+      "action": "teleport",
+      "actor": "watcher",
+      "map": 309,
+      "x": -12326.5,
+      "y": -1577.11,
+      "z": 133.588,
+      "o": 4.817,
+      "ignore_access": true
+    },
+    {
+      "action": "teleport",
+      "actor": "fallen",
+      "map": 309,
+      "x": -12326.5,
+      "y": -1577.11,
+      "z": 133.588,
+      "o": 4.817,
+      "ignore_access": true
+    },
+    {
+      "action": "wait",
+      "label": "Let the transfers finish",
+      "ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: all three players share the instance",
+      "actor": "fallen",
+      "metric": "map_id",
+      "equals": 309
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: no fight, so the counter frame is hidden",
+      "actor": "watcher",
+      "metric": "world_state",
+      "variable": 6000,
+      "max": 0
+    },
+    {
+      "action": "set_health",
+      "actor": "healer",
+      "value": 10000000,
+      "maximum": 10000000
+    },
+    {
+      "action": "teleport",
+      "label": "The watcher waits in Jin'do's arena, inside the raid but out of the cobra's reach",
+      "actor": "watcher",
+      "map": 309,
+      "x": -11518.0,
+      "y": -1275.5,
+      "z": 79.66,
+      "o": 0.0,
+      "ignore_access": true
+    },
+    {
+      "action": "command",
+      "label": "No mana cost",
+      "actor": "healer",
+      "command": ".cheat power on"
+    },
+    {
+      "action": "command",
+      "label": "No cooldown",
+      "actor": "healer",
+      "command": ".cheat cooldown on"
+    },
+    {
+      "action": "command",
+      "label": "No cast time",
+      "actor": "healer",
+      "command": ".cheat casttime on"
+    },
+    {
+      "action": "learn",
+      "actor": "healer",
+      "spell": 20484
+    },
+    {
+      "action": "die",
+      "actor": "fallen"
+    },
+    {
+      "action": "summon",
+      "actor": "healer",
+      "entry": 11373,
+      "as": "cobra",
+      "distance": 6
+    },
+    {
+      "action": "attack",
+      "label": "Pull a cobra to put the healer in combat",
+      "actor": "healer",
+      "target": "cobra"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the healer fights",
+      "actor": "healer",
+      "metric": "combat",
+      "equals": 1,
+      "within_ms": 10000
+    },
+    {
+      "action": "stop_attack",
+      "label": "Keep the cobra alive so the healer stays in combat",
+      "actor": "healer"
+    },
+    {
+      "action": "command",
+      "label": "Gahz'ranka's fight starts",
+      "actor": "healer",
+      "command": ".instance setbossstate 8 1"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the pull shows the counter frame",
+      "actor": "watcher",
+      "metric": "world_state",
+      "variable": 6000,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: with the one charge of a three-player raid",
+      "actor": "watcher",
+      "metric": "world_state",
+      "variable": 6001,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "cast",
+      "actor": "healer",
+      "spell": 20484,
+      "target": "fallen"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the Rebirth used the charge",
+      "actor": "healer",
+      "metric": "notification_contains",
+      "text": "used a battle resurrection: 0 of 1 left.",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the frame counts the charge down",
+      "actor": "watcher",
+      "metric": "world_state",
+      "variable": 6001,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "command",
+      "label": "Jin'do is pulled while Gahz'ranka's fight goes on",
+      "actor": "healer",
+      "command": ".instance setbossstate 7 1"
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: a boss pulled into a running fight restores no charges",
+      "actor": "watcher",
+      "metric": "world_state",
+      "variable": 6001,
+      "equals": 0
+    },
+    {
+      "action": "relog",
+      "label": "A player who relogs mid-fight",
+      "actor": "fallen"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the stock login check puts them at the entrance while the encounter goes on",
+      "actor": "fallen",
+      "metric": "map_id",
+      "equals": 0,
+      "within_ms": 8000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: outside the raid the counter frame is hidden",
+      "actor": "fallen",
+      "metric": "world_state",
+      "variable": 6000,
+      "equals": 0,
+      "within_ms": 5000
+    },
+    {
+      "action": "command",
+      "label": "Gahz'ranka dies",
+      "actor": "healer",
+      "command": ".instance setbossstate 8 3"
+    },
+    {
+      "action": "command",
+      "label": "Jin'do dies",
+      "actor": "healer",
+      "command": ".instance setbossstate 7 3"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the frame hides when the fight ends",
+      "actor": "watcher",
+      "metric": "world_state",
+      "variable": 6000,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "command",
+      "label": "Mandokir's fight starts",
+      "actor": "healer",
+      "command": ".instance setbossstate 6 1"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Mandokir's fight carries 100 charges",
+      "actor": "watcher",
+      "metric": "world_state",
+      "variable": 6001,
+      "equals": 100,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "and shows the frame",
+      "actor": "watcher",
+      "metric": "world_state",
+      "variable": 6000,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "reconnect",
+      "label": "The watcher reconnects to the character still in the raid",
+      "actor": "watcher"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the watcher is still in the raid",
+      "actor": "watcher",
+      "metric": "map_id",
+      "equals": 309
+    },
+    {
+      "action": "wait",
+      "label": "Let the reconnect's packets arrive",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the reconnect's world states keep the frame shown",
+      "actor": "watcher",
+      "metric": "world_state",
+      "variable": 6000,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: and keep Mandokir's 100 charges",
+      "actor": "watcher",
+      "metric": "world_state",
+      "variable": 6001,
+      "equals": 100
+    },
+    {
+      "action": "teleport",
+      "actor": "watcher",
+      "map": 0,
+      "x": -8914.0,
+      "y": -133.0,
+      "z": 80.6
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the watcher left the raid",
+      "actor": "watcher",
+      "metric": "map_id",
+      "equals": 0,
+      "within_ms": 8000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: leaving the raid mid-fight hides the frame",
+      "actor": "watcher",
+      "metric": "world_state",
+      "variable": 6000,
+      "equals": 0,
+      "within_ms": 3000
+    }
+  ]
+}

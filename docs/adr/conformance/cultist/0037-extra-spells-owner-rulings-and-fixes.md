@@ -58,8 +58,9 @@ and server source inspection:
     `Effect[1] = SPELL_AURA_PERIODIC_DAMAGE` every `2 s`, SP coeff `0.75` in `AscensionCultistData.h:116`).
   - Live combat logs (`coa-history`): confirmed in live data (`1` log, `1` minion: `5` `SPELL_CAST_SUCCESS`, `5`
     `SPELL_AURA_APPLIED`, `12` `SPELL_PERIODIC_DAMAGE` ticks of `806596`, `143`–`327` damage, mean `254.3`).
-- **Owner ruling (`Q-cu-ex-3`, 2026-11-27):** `keep_live` — keep `806596` (*Thoughtseize*) unchanged (including Silence
-  and `15 yd` range), matching live `Spell.dbc` and combat logs, with no server or client text change.
+- **Owner ruling (`Q-cu-ex-3`, 2026-11-27, superseded on 2026-12-01, see the addendum):** `keep_live` — keep
+  `806596` (*Thoughtseize*) unchanged (including Silence and `15 yd` range), matching live `Spell.dbc` and combat
+  logs, with no server or client text change.
 
 ### 4. Standing ruling `O-37` — Devour Magic (`520151` / `520152`)
 
@@ -162,3 +163,25 @@ No SQL, DBC, or client text files are modified.
   `SpellInfo.cpp` change is gated by `CLASS_CULTIST && SpellFamilyName == 31 && Id == 801153`.
 - Runtime conformance scenarios for all six items are authored and verified in the subsequent verification phase on
   `feat/conformance-extra-cultist`.
+
+## Addendum (2026-12-01): `Q-cu-ex-3` superseded (#9435, #14527)
+
+- **Evidence that reopened it.** The tooltips of `803037` ("summon Tentacles on your back that attack a nearby enemy",
+  ToolTip "deal damage to enemies in melee range") and `500707` ("will attack nearby enemies") name no silence;
+  `806596` ("Silence the target.") is quoted only by Tentacle of N'Zoth `572103`. The combat log behind `keep_live`
+  (one minion casting `806596`) does not show which tentacle cast it, so it may have been a `572103` tentacle
+  (`501464`). The PR author's review on 2026-12-01 of original Ascension footage shows two tentacles on the back,
+  each auto attacking: four swings of two hits per 8 sec proc, with pet melee damage numbers.
+- **Decision.** Creature `500464` melees the owner's target natively and never applies `806596`
+  (`AscensionCultistSummons.cpp`); it takes the creature damage and attack power of its level through
+  `AscensionLevelDamageSummons`; one `803037` proc summons two of them (`AscensionCultistEvents.cpp`). Thoughtseize,
+  its silence and its `15 yd` range stay with `572103` / `501464`. A proc while those two live refreshes their
+  lifetime and summons none, so one proc or many gives one hit per tentacle every `2 s` (PR author's ruling,
+  2026-12-01). The consequence line for `803037` above no longer holds.
+- **Not changed.** The attached back visual (`889830`, five `cfx_priest_voidform_tentacle` models) is kept; the
+  footage shows two grey tentacles, recorded as a known issue for a follow-up.
+- **Checks.** `cultist-presence-of-nzoth-melee-tentacles-9435`, the corrected
+  `cultist-presence-of-nzoth-back-tentacle-8638` and the `803037` `tentacle_attacks` conformance check. `572103`
+  `presence_eternal_grasp_expiry` is removed. `803037` `proc_rate` is retired: with the refresh, summons no longer
+  count procs and the proc casts nothing the tooling counts. Its roll is the same proc check as `803082` and
+  `803339`, whose `proc_rate` checks stay; the ledger claim now cites `803339`.

@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "name": "Challenge and game mode caches guard against TOCTOU races",
+  "contract": [
+    "Verifies the sharded CharChallengeCache and GameModeMaskCache preserve the generation-guard TOCTOU fix.",
+    "With the generation guard forced off, stale snapshots are kept;",
+    "with it enabled, stale snapshots are discarded and reloaded."
+  ],
+  "timeout_ms": 90000,
+  "players": [
+    { "id": "a", "race": 1, "class": 1, "level": 1 }
+  ],
+  "steps": [
+    { "action": "wait", "ms": 3000 },
+    { "action": "console", "label": "Run cache TOCTOU test", "command": "coa cachetoctou Harnessa" },
+    {
+      "action": "assert",
+      "label": "Char challenge cache with guard off keeps stale row as negative control",
+      "actor": "a",
+      "metric": "system_message_contains",
+      "text": "cachetoctou char guard=0: stale row kept=1 (expected 1) -> PASS",
+      "equals": 1,
+      "within_ms": 15000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: char challenge cache with guard on discards stale snapshot",
+      "actor": "a",
+      "metric": "system_message_contains",
+      "text": "cachetoctou char guard=1: stale row kept=0 (expected 0) -> PASS",
+      "equals": 1,
+      "within_ms": 15000
+    },
+    {
+      "action": "assert",
+      "label": "Game mode mask cache with guard off keeps stale mask as negative control",
+      "actor": "a",
+      "metric": "system_message_contains",
+      "text": "cachetoctou gamemode guard=0: mask=0x2 (expected 0x2) -> PASS",
+      "equals": 1,
+      "within_ms": 15000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: game mode mask cache with guard on reloads updated mask",
+      "actor": "a",
+      "metric": "system_message_contains",
+      "text": "cachetoctou gamemode guard=1: mask=0x100 (expected 0x100) -> PASS",
+      "equals": 1,
+      "within_ms": 15000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: fast flags stay coherent across direct SQL mutations and cache clears",
+      "actor": "a",
+      "metric": "system_message_contains",
+      "text": "cachetoctou fastflags: ok=1 -> PASS",
+      "equals": 1,
+      "within_ms": 15000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: online FailChallenge invalidates PermaDeathFailureCache and blocks resurrect",
+      "actor": "a",
+      "metric": "system_message_contains",
+      "text": "cachetoctou permadeath fail: before=1 cleared=1 after=1 -> PASS",
+      "equals": 1,
+      "within_ms": 15000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: no TOCTOU check failed",
+      "actor": "a",
+      "metric": "system_message_contains",
+      "text": " -> FAIL",
+      "equals": 0
+    }
+  ]
+}

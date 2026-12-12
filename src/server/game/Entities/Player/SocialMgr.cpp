@@ -27,6 +27,7 @@
 #include "WorldPacket.h"
 #include "WorldSession.h"
 #include "AccountFriends.h"
+#include "AscensionPresencePrivacy.h"
 
 PlayerSocial::PlayerSocial(): m_playerGUID() { }
 
@@ -239,6 +240,26 @@ SocialMgr* SocialMgr::instance()
     return &instance;
 }
 
+bool SocialMgr::ShowsOnline(Player* player, Player* pFriend)
+{
+    if (!player || !pFriend || pFriend->GetSession()->IsGMAccount())
+        return false;
+
+    AccountTypes gmLevelInWhoList = AccountTypes(sWorld->getIntConfig(CONFIG_GM_LEVEL_IN_WHO_LIST));
+
+    // PLAYER see his team only and PLAYER can't see MODERATOR, GAME MASTER, ADMINISTRATOR characters
+    // MODERATOR, GAME MASTER, ADMINISTRATOR can see all
+    if (!player->GetSession()->HasPermission(rbac::RBAC_PERM_WHO_SEE_ALL_SEC_LEVELS) &&
+        pFriend->GetSession()->GetSecurity() > gmLevelInWhoList)
+        return false;
+
+    if (pFriend->GetTeamId() != player->GetTeamId() && !sWorld->getBoolConfig(CONFIG_ALLOW_TWO_SIDE_WHO_LIST) &&
+        !player->GetSession()->HasPermission(rbac::RBAC_PERM_TWO_SIDE_WHO_LIST))
+        return false;
+
+    return pFriend->IsVisibleGloballyFor(player);
+}
+
 void SocialMgr::GetFriendInfo(Player* player, ObjectGuid const& friendGUID, FriendInfo& friendInfo)
 {
     if (!player)
@@ -253,24 +274,11 @@ void SocialMgr::GetFriendInfo(Player* player, ObjectGuid const& friendGUID, Frie
     if (!pFriend || pFriend->GetSession()->IsGMAccount())
         return;
 
-    TeamId teamId = player->GetTeamId();
-    AccountTypes gmLevelInWhoList = AccountTypes(sWorld->getIntConfig(CONFIG_GM_LEVEL_IN_WHO_LIST));
-
     auto const& itr = player->GetSocial()->m_playerSocialMap.find(friendGUID);
     if (itr != player->GetSocial()->m_playerSocialMap.end())
         friendInfo.Note = itr->second.Note;
 
-    // PLAYER see his team only and PLAYER can't see MODERATOR, GAME MASTER, ADMINISTRATOR characters
-    // MODERATOR, GAME MASTER, ADMINISTRATOR can see all
-    if (!player->GetSession()->HasPermission(rbac::RBAC_PERM_WHO_SEE_ALL_SEC_LEVELS) &&
-        pFriend->GetSession()->GetSecurity() > gmLevelInWhoList)
-        return;
-
-    if (pFriend->GetTeamId() != teamId && !sWorld->getBoolConfig(CONFIG_ALLOW_TWO_SIDE_WHO_LIST) &&
-        !player->GetSession()->HasPermission(rbac::RBAC_PERM_TWO_SIDE_WHO_LIST))
-        return;
-
-    if (pFriend->IsVisibleGloballyFor(player))
+    if (ShowsOnline(player, pFriend) && PresencePrivacy::CanSee(player, pFriend))
     {
         friendInfo.Status = FRIEND_STATUS_ONLINE;
         if (pFriend->isAFK())
@@ -283,6 +291,53 @@ void SocialMgr::GetFriendInfo(Player* player, ObjectGuid const& friendGUID, Frie
         friendInfo.Area = pFriend->GetZoneId();
         friendInfo.Level = pFriend->GetLevel();
         friendInfo.Class = pFriend->getClass();
+    }
+}
+
+bool SocialMgr::PresenceVisibleTo(Player* lister, Player* player)
+{
+    return lister && player && lister->GetSocial() && lister->GetSocial()->HasFriend(player->GetGUID()) &&
+        ShowsOnline(lister, player) && PresencePrivacy::CanSee(lister, player);
+}
+
+void SocialMgr::SendPresenceNotice(Player* lister, Player* player, bool visible)
+{
+    if (lister->GetSocial()->UsesAccountFriends())
+        lister->GetSocial()->SendSocialList(lister, SOCIAL_FLAG_ALL);
+
+    FriendInfo info;
+    GetFriendInfo(lister, player->GetGUID(), info);
+    WorldPacket data(SMSG_FRIEND_STATUS, 22);
+    data << uint8(visible ? FRIEND_ONLINE : FRIEND_OFFLINE);
+    data << player->GetGUID();
+    if (visible)
+        data << uint8(info.Status) << uint32(info.Area) << uint32(info.Level) << uint32(info.Class);
+    lister->SendDirectMessage(&data);
+}
+
+void SocialMgr::RefreshPresenceFor(Player* lister, Player* player, bool wasVisible)
+{
+    if (lister && player && PresenceVisibleTo(lister, player) != wasVisible)
+        SendPresenceNotice(lister, player, !wasVisible);
+}
+
+void SocialMgr::SendPresenceChange(Player* player, bool wasHighRisk, bool wasMercenary)
+{
+    if (!player)
+        return;
+
+    for (auto& [guid, social] : m_socialMap)
+    {
+        if (!social.HasFriend(player->GetGUID()))
+            continue;
+
+        Player* lister = ObjectAccessor::FindPlayer(guid);
+        if (!ShowsOnline(lister, player))
+            continue;
+
+        bool const visible = PresencePrivacy::CanSee(lister, player);
+        if (visible != PresencePrivacy::CanSee(lister, player, wasHighRisk, wasMercenary))
+            SendPresenceNotice(lister, player, visible);
     }
 }
 
@@ -375,7 +430,7 @@ void SocialMgr::BroadcastToFriendListers(Player* player, WorldPacket* packet)
                 !session->HasPermission(rbac::RBAC_PERM_TWO_SIDE_WHO_LIST))
                 continue;
 
-            if (player->IsVisibleGloballyFor(pFriend))
+            if (player->IsVisibleGloballyFor(pFriend) && PresencePrivacy::CanSee(pFriend, player))
                 pFriend->SendDirectMessage(packet);
         }
     }

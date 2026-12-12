@@ -1,0 +1,389 @@
+{
+  "schema": 1,
+  "name": "Zul'Gurub: a wipe with Venoxis's cobras alive resets the fight",
+  "contract": [
+    "Round 16 (tester, 2026-12-09): High Priest Venoxis (14507) did not reset on a wipe while his Razzashi Cobras",
+    "(11373) were alive, and Release Spirit and Last Checkpoint stayed greyed out. The hero pulls a cobra, which",
+    "brings Venoxis and the pack, lets them reach him and dies with all four cobras alive; then pulls Venoxis,",
+    "takes him under half health into snake form and dies again. Each time the dead hero stays dead (round 14),",
+    "Venoxis despawns and comes back as a new spawn, Last Checkpoint revives the hero at Venoxis's checkpoint,",
+    "Venoxis stands within 5 yards of his home, the four cobras live and nothing fights the hero. The reset already",
+    "worked before round 16 (control asserts); the revive at Venoxis's own checkpoint is the round-16 change."
+  ],
+  "timeout_ms": 180000,
+  "location": {
+    "map": 309,
+    "x": -12018.0,
+    "y": -1700.0,
+    "z": 39.413,
+    "o": 3.71755,
+    "ignore_access": true
+  },
+  "players": [
+    {
+      "id": "hero",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_health",
+      "actor": "hero",
+      "value": 10000000,
+      "maximum": 10000000
+    },
+    {
+      "action": "wait",
+      "label": "Let the transfer settle",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the hero is in Zul'Gurub",
+      "actor": "hero",
+      "metric": "map_id",
+      "equals": 309
+    },
+    {
+      "action": "set_phase",
+      "label": "See the instance's own spawns",
+      "actor": "hero",
+      "value": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: High Priest Venoxis stands in his temple",
+      "actor": "hero",
+      "metric": "nearby_creature_count",
+      "entry": 14507,
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: his four cobras stand with him",
+      "actor": "hero",
+      "metric": "nearby_creature_count",
+      "entry": 11373,
+      "equals": 4
+    },
+    {
+      "action": "encounter_start",
+      "actor": "hero",
+      "boss_entry": 14507
+    },
+    {
+      "action": "attack_nearby",
+      "label": "Troll form: pull a cobra, which brings Venoxis and the pack",
+      "actor": "hero",
+      "entry": 11373,
+      "damage_pct": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: troll form: the hero fights",
+      "actor": "hero",
+      "metric": "combat",
+      "equals": 1,
+      "within_ms": 10000
+    },
+    {
+      "action": "stop_attack",
+      "actor": "hero"
+    },
+    {
+      "action": "wait",
+      "label": "Troll form: let the cobras and Venoxis reach the hero",
+      "ms": 6000
+    },
+    {
+      "action": "die",
+      "label": "Troll form: the raid wipes with every cobra alive",
+      "actor": "hero"
+    },
+    {
+      "action": "wait",
+      "label": "troll form: well past the old 5 s release lock",
+      "ms": 8000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: troll form: the wipe does not revive the hero",
+      "actor": "hero",
+      "metric": "alive",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: troll form: Venoxis despawned and came back as a new spawn",
+      "actor": "hero",
+      "metric": "timeline_count",
+      "event": "spawn",
+      "source_entry": 14507,
+      "min": 1,
+      "within_ms": 10000
+    },
+    {
+      "action": "client_packet",
+      "label": "troll form: Last Checkpoint",
+      "actor": "hero",
+      "opcode": 1908,
+      "fields": [
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: troll form: Last Checkpoint revives the hero once the fight is over",
+      "actor": "hero",
+      "metric": "alive",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: troll form: at Venoxis's checkpoint",
+      "actor": "hero",
+      "metric": "position_x",
+      "min": -11991.372,
+      "max": -11987.372
+    },
+    {
+      "action": "assert",
+      "label": "troll form: on the same spot",
+      "actor": "hero",
+      "metric": "position_y",
+      "min": -1645.4437,
+      "max": -1641.4437
+    },
+    {
+      "action": "teleport",
+      "label": "troll form: the hero runs back to the temple",
+      "actor": "hero",
+      "map": 309,
+      "x": -12018.0,
+      "y": -1700.0,
+      "z": 39.413,
+      "o": 3.71755,
+      "ignore_access": true
+    },
+    {
+      "action": "set_phase",
+      "label": "troll form: see the instance's own spawns again",
+      "actor": "hero",
+      "value": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: troll form: Venoxis is back",
+      "actor": "hero",
+      "metric": "nearby_creature_count",
+      "entry": 14507,
+      "equals": 1,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: troll form: Venoxis stands within 5 yards of his home",
+      "actor": "hero",
+      "metric": "nearby_creature_count",
+      "entry": 14507,
+      "min_home_distance": 5,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: troll form: all four cobras live at their posts",
+      "actor": "hero",
+      "metric": "nearby_creature_count",
+      "entry": 11373,
+      "equals": 4,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: troll form: nothing fights the hero",
+      "actor": "hero",
+      "metric": "combat",
+      "equals": 0,
+      "within_ms": 5000
+    },
+    {
+      "action": "set_health",
+      "actor": "hero",
+      "value": 10000000,
+      "maximum": 10000000
+    },
+    {
+      "action": "attack_nearby",
+      "label": "Snake form: pull Venoxis",
+      "actor": "hero",
+      "entry": 14507,
+      "damage_pct": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: snake form: the hero fights",
+      "actor": "hero",
+      "metric": "combat",
+      "equals": 1,
+      "within_ms": 10000
+    },
+    {
+      "action": "stop_attack",
+      "actor": "hero"
+    },
+    {
+      "action": "set_health_pct",
+      "label": "Snake form: take Venoxis under half health",
+      "actor": "hero",
+      "entry": 14507,
+      "pct": 45
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: snake form: Venoxis first drains the Avatar of Hethiss",
+      "actor": "hero",
+      "metric": "nearby_creature_aura_count",
+      "entry": 14507,
+      "spell": 2118022,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: snake form: Venoxis wears the Aspect of Hethiss",
+      "actor": "hero",
+      "metric": "nearby_creature_aura_count",
+      "entry": 14507,
+      "spell": 2118023,
+      "equals": 1,
+      "within_ms": 8000
+    },
+    {
+      "action": "wait",
+      "label": "Snake form: let the cobras reach the hero",
+      "ms": 3000
+    },
+    {
+      "action": "die",
+      "label": "Snake form: the raid wipes with every cobra alive",
+      "actor": "hero"
+    },
+    {
+      "action": "wait",
+      "label": "snake form: well past the old 5 s release lock",
+      "ms": 8000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: snake form: the wipe does not revive the hero",
+      "actor": "hero",
+      "metric": "alive",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: snake form: Venoxis despawned and came back as a new spawn",
+      "actor": "hero",
+      "metric": "timeline_count",
+      "event": "spawn",
+      "source_entry": 14507,
+      "min": 2,
+      "within_ms": 10000
+    },
+    {
+      "action": "client_packet",
+      "label": "snake form: Last Checkpoint",
+      "actor": "hero",
+      "opcode": 1908,
+      "fields": [
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: snake form: Last Checkpoint revives the hero once the fight is over",
+      "actor": "hero",
+      "metric": "alive",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: snake form: at Venoxis's checkpoint",
+      "actor": "hero",
+      "metric": "position_x",
+      "min": -11991.372,
+      "max": -11987.372
+    },
+    {
+      "action": "assert",
+      "label": "snake form: on the same spot",
+      "actor": "hero",
+      "metric": "position_y",
+      "min": -1645.4437,
+      "max": -1641.4437
+    },
+    {
+      "action": "teleport",
+      "label": "snake form: the hero runs back to the temple",
+      "actor": "hero",
+      "map": 309,
+      "x": -12018.0,
+      "y": -1700.0,
+      "z": 39.413,
+      "o": 3.71755,
+      "ignore_access": true
+    },
+    {
+      "action": "set_phase",
+      "label": "snake form: see the instance's own spawns again",
+      "actor": "hero",
+      "value": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: snake form: Venoxis is back",
+      "actor": "hero",
+      "metric": "nearby_creature_count",
+      "entry": 14507,
+      "equals": 1,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: snake form: Venoxis stands within 5 yards of his home",
+      "actor": "hero",
+      "metric": "nearby_creature_count",
+      "entry": 14507,
+      "min_home_distance": 5,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: snake form: all four cobras live at their posts",
+      "actor": "hero",
+      "metric": "nearby_creature_count",
+      "entry": 11373,
+      "equals": 4,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: snake form: nothing fights the hero",
+      "actor": "hero",
+      "metric": "combat",
+      "equals": 0,
+      "within_ms": 5000
+    }
+  ]
+}

@@ -625,6 +625,7 @@ void ObjectMgr::LoadCreatureTemplates()
     LoadCreatureTemplateModels();
 
     sScriptMgr->OnAfterDatabaseLoadCreatureTemplates(_creatureTemplateStoreFast);
+    _creatureTemplateGeneration.fetch_add(1, std::memory_order_release);
 
     LoadCreatureTemplateResistances();
     LoadCreatureTemplateSpells();
@@ -771,6 +772,10 @@ void ObjectMgr::LoadCreatureTemplate(Field* fields, bool triggerHook)
     {
         sScriptMgr->OnAfterDatabaseLoadCreatureTemplates(_creatureTemplateStoreFast);
     }
+
+    // Bump only once ScriptID and the hook's changes are written, so a creature that sees the new
+    // generation also sees the new ScriptID.
+    _creatureTemplateGeneration.fetch_add(1, std::memory_order_release);
 }
 
 void ObjectMgr::LoadCreatureTemplateModels()

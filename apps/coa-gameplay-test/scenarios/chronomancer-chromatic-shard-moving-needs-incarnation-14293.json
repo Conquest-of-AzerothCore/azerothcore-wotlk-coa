@@ -1,0 +1,176 @@
+{
+  "schema": 1,
+  "name": "Chronomancer: Chromatic Shard is cast while moving only under Incarnation of Chaos (#14293, #13177, #14832)",
+  "contract": [
+    "Incarnation of Chaos 570067 reads 'instantly resetting the cooldown of Chromatic Shard, allowing you to cast it while",
+    "moving'. Unit::CanCastSpellWhileMoving allows the Shard (family 28, word1 0x1000, word2 0x02000000) only while 570067",
+    "is up, but every Chromatic Shard rank has InterruptFlags 14 without SPELL_INTERRUPT_FLAG_MOVEMENT (0x01). Spell::prepare",
+    "and Spell::update consult movement only when that bit is set, so the 3.5 s Shard was castable while moving at any time.",
+    "The Chronomancer spell metadata now sets the movement bit on every Chromatic Shard rank.",
+    "Expected: moving without Incarnation, the Shard is refused with SPELL_FAILED_MOVING (51) and deals nothing; moving with",
+    "Incarnation active, the Shard is accepted, keeps casting and hits the target."
+  ],
+  "timeout_ms": 60000,
+  "location": {
+    "map": 0,
+    "x": -8917.41,
+    "y": -115.853,
+    "z": 82.3711,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "chrono",
+      "race": 1,
+      "class": 22,
+      "level": 60,
+      "spell_hit_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "dummy",
+      "owner": "chrono",
+      "entry": 36,
+      "level": 60,
+      "health": 1000000,
+      "distance": 15
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let spawn AI and level scaling settle",
+      "ms": 5000
+    },
+    {
+      "action": "learn",
+      "actor": "chrono",
+      "spell": 801292
+    },
+    {
+      "action": "learn",
+      "actor": "chrono",
+      "spell": 570067
+    },
+    {
+      "action": "set_moving",
+      "label": "Start moving forward",
+      "actor": "chrono",
+      "enabled": true
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Chronomancer is moving",
+      "actor": "chrono",
+      "metric": "moving",
+      "equals": 1
+    },
+    {
+      "action": "cast",
+      "label": "Chromatic Shard while moving, without Incarnation",
+      "actor": "chrono",
+      "spell": 801292,
+      "target": "dummy"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the moving Shard is refused with SPELL_FAILED_MOVING",
+      "actor": "chrono",
+      "metric": "cast_failure",
+      "spell": 801292,
+      "equals": 51,
+      "within_ms": 1000
+    },
+    {
+      "action": "wait",
+      "label": "Let any Shard that was allowed land",
+      "ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the refused Shard deals nothing",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 801292,
+      "target": "dummy",
+      "equals": 0
+    },
+    {
+      "action": "set_moving",
+      "label": "Stop moving",
+      "actor": "chrono",
+      "enabled": false
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "cast",
+      "label": "Cast Incarnation of Chaos",
+      "actor": "chrono",
+      "spell": 570067
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Incarnation of Chaos is active",
+      "actor": "chrono",
+      "metric": "aura",
+      "spell": 570067,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "wait",
+      "label": "Let the global cooldown clear",
+      "ms": 1700
+    },
+    {
+      "action": "set_moving",
+      "label": "Start moving again",
+      "actor": "chrono",
+      "enabled": true
+    },
+    {
+      "action": "cast",
+      "label": "Chromatic Shard while moving, under Incarnation",
+      "actor": "chrono",
+      "spell": 801292,
+      "target": "dummy"
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: the moving Chronomancer is casting the Shard",
+      "actor": "chrono",
+      "metric": "cast_remaining_ms",
+      "spell": 801292,
+      "min": 1,
+      "within_ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: the Shard under Incarnation is not refused",
+      "actor": "chrono",
+      "metric": "cast_failure",
+      "spell": 801292,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: the Shard completes while moving and hits the target",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 801292,
+      "target": "dummy",
+      "min": 1,
+      "within_ms": 6000
+    },
+    {
+      "action": "set_moving",
+      "label": "Stop moving",
+      "actor": "chrono",
+      "enabled": false
+    }
+  ]
+}

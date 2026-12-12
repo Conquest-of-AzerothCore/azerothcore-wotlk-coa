@@ -1,0 +1,1503 @@
+{
+  "schema": 2,
+  "name": "Defibrillate raises at most five dead allies, its explicit target included",
+  "contract": [
+    "Defibrillate 803631 (MaxAffectedTargets 5, SPELL_EFFECT_RESURRECT_NEW with TARGET_SRC_CASTER and",
+    "TARGET_UNIT_SRC_AREA_ALLY 15 yd; tooltip: \"Brings up to $i dead allies within $a1 yds back to life\"). The",
+    "resurrection effect also adds the explicit target after the area pick (Spell::SelectEffectTypeImplicitTargets),",
+    "so the area pick must count it. Seventeen dead allies lie at the Tinker; three out-of-combat casts at a1, a17",
+    "and a16, each followed by every ally answering the resurrection. check_tinker_defibrillate_cap.py requires each",
+    "cast to raise exactly min(5, dead allies) and its explicit target when that target was dead. An uncounted",
+    "explicit target raises six whenever the random pick leaves it out (12 of 17 on the first cast), so the three",
+    "casts expose it in about 86% of runs (simulated); with the target counted the reading is exact."
+  ],
+  "timeout_ms": 180000,
+  "players": [
+    {
+      "id": "tinker",
+      "race": 1,
+      "class": 28,
+      "level": 60
+    },
+    {
+      "id": "a1",
+      "race": 1,
+      "class": 28,
+      "level": 60,
+      "allow_regeneration": false
+    },
+    {
+      "id": "a2",
+      "race": 1,
+      "class": 28,
+      "level": 60,
+      "allow_regeneration": false
+    },
+    {
+      "id": "a3",
+      "race": 1,
+      "class": 28,
+      "level": 60,
+      "allow_regeneration": false
+    },
+    {
+      "id": "a4",
+      "race": 1,
+      "class": 28,
+      "level": 60,
+      "allow_regeneration": false
+    },
+    {
+      "id": "a5",
+      "race": 1,
+      "class": 28,
+      "level": 60,
+      "allow_regeneration": false
+    },
+    {
+      "id": "a6",
+      "race": 1,
+      "class": 28,
+      "level": 60,
+      "allow_regeneration": false
+    },
+    {
+      "id": "a7",
+      "race": 1,
+      "class": 28,
+      "level": 60,
+      "allow_regeneration": false
+    },
+    {
+      "id": "a8",
+      "race": 1,
+      "class": 28,
+      "level": 60,
+      "allow_regeneration": false
+    },
+    {
+      "id": "a9",
+      "race": 1,
+      "class": 28,
+      "level": 60,
+      "allow_regeneration": false
+    },
+    {
+      "id": "a10",
+      "race": 1,
+      "class": 28,
+      "level": 60,
+      "allow_regeneration": false
+    },
+    {
+      "id": "a11",
+      "race": 1,
+      "class": 28,
+      "level": 60,
+      "allow_regeneration": false
+    },
+    {
+      "id": "a12",
+      "race": 1,
+      "class": 28,
+      "level": 60,
+      "allow_regeneration": false
+    },
+    {
+      "id": "a13",
+      "race": 1,
+      "class": 28,
+      "level": 60,
+      "allow_regeneration": false
+    },
+    {
+      "id": "a14",
+      "race": 1,
+      "class": 28,
+      "level": 60,
+      "allow_regeneration": false
+    },
+    {
+      "id": "a15",
+      "race": 1,
+      "class": 28,
+      "level": 60,
+      "allow_regeneration": false
+    },
+    {
+      "id": "a16",
+      "race": 1,
+      "class": 28,
+      "level": 60,
+      "allow_regeneration": false
+    },
+    {
+      "id": "a17",
+      "race": 1,
+      "class": 28,
+      "level": 60,
+      "allow_regeneration": false
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let the fixtures settle",
+      "ms": 5000
+    },
+    {
+      "action": "learn",
+      "actor": "tinker",
+      "spell": 803631
+    },
+    {
+      "action": "die",
+      "actor": "a1"
+    },
+    {
+      "action": "die",
+      "actor": "a2"
+    },
+    {
+      "action": "die",
+      "actor": "a3"
+    },
+    {
+      "action": "die",
+      "actor": "a4"
+    },
+    {
+      "action": "die",
+      "actor": "a5"
+    },
+    {
+      "action": "die",
+      "actor": "a6"
+    },
+    {
+      "action": "die",
+      "actor": "a7"
+    },
+    {
+      "action": "die",
+      "actor": "a8"
+    },
+    {
+      "action": "die",
+      "actor": "a9"
+    },
+    {
+      "action": "die",
+      "actor": "a10"
+    },
+    {
+      "action": "die",
+      "actor": "a11"
+    },
+    {
+      "action": "die",
+      "actor": "a12"
+    },
+    {
+      "action": "die",
+      "actor": "a13"
+    },
+    {
+      "action": "die",
+      "actor": "a14"
+    },
+    {
+      "action": "die",
+      "actor": "a15"
+    },
+    {
+      "action": "die",
+      "actor": "a16"
+    },
+    {
+      "action": "die",
+      "actor": "a17"
+    },
+    {
+      "action": "set_power",
+      "actor": "tinker",
+      "power": 0,
+      "value": 1740
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "tinker",
+      "spell": 803631
+    },
+    {
+      "action": "cast",
+      "actor": "tinker",
+      "spell": 803631,
+      "target": "a1"
+    },
+    {
+      "action": "wait",
+      "label": "Cast 1 completes its 10 s cast",
+      "ms": 10500
+    },
+    {
+      "action": "assert",
+      "label": "cast 1 result",
+      "actor": "tinker",
+      "metric": "cast_failure",
+      "spell": 803631,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "client_packet",
+      "label": "cast 1 a1 accepts",
+      "actor": "a1",
+      "opcode": 348,
+      "fields": [
+        {
+          "actor_guid": "tinker"
+        },
+        {
+          "u8": 1
+        }
+      ],
+      "consumed": false
+    },
+    {
+      "action": "client_packet",
+      "label": "cast 1 a2 accepts",
+      "actor": "a2",
+      "opcode": 348,
+      "fields": [
+        {
+          "actor_guid": "tinker"
+        },
+        {
+          "u8": 1
+        }
+      ],
+      "consumed": false
+    },
+    {
+      "action": "client_packet",
+      "label": "cast 1 a3 accepts",
+      "actor": "a3",
+      "opcode": 348,
+      "fields": [
+        {
+          "actor_guid": "tinker"
+        },
+        {
+          "u8": 1
+        }
+      ],
+      "consumed": false
+    },
+    {
+      "action": "client_packet",
+      "label": "cast 1 a4 accepts",
+      "actor": "a4",
+      "opcode": 348,
+      "fields": [
+        {
+          "actor_guid": "tinker"
+        },
+        {
+          "u8": 1
+        }
+      ],
+      "consumed": false
+    },
+    {
+      "action": "client_packet",
+      "label": "cast 1 a5 accepts",
+      "actor": "a5",
+      "opcode": 348,
+      "fields": [
+        {
+          "actor_guid": "tinker"
+        },
+        {
+          "u8": 1
+        }
+      ],
+      "consumed": false
+    },
+    {
+      "action": "client_packet",
+      "label": "cast 1 a6 accepts",
+      "actor": "a6",
+      "opcode": 348,
+      "fields": [
+        {
+          "actor_guid": "tinker"
+        },
+        {
+          "u8": 1
+        }
+      ],
+      "consumed": false
+    },
+    {
+      "action": "client_packet",
+      "label": "cast 1 a7 accepts",
+      "actor": "a7",
+      "opcode": 348,
+      "fields": [
+        {
+          "actor_guid": "tinker"
+        },
+        {
+          "u8": 1
+        }
+      ],
+      "consumed": false
+    },
+    {
+      "action": "client_packet",
+      "label": "cast 1 a8 accepts",
+      "actor": "a8",
+      "opcode": 348,
+      "fields": [
+        {
+          "actor_guid": "tinker"
+        },
+        {
+          "u8": 1
+        }
+      ],
+      "consumed": false
+    },
+    {
+      "action": "client_packet",
+      "label": "cast 1 a9 accepts",
+      "actor": "a9",
+      "opcode": 348,
+      "fields": [
+        {
+          "actor_guid": "tinker"
+        },
+        {
+          "u8": 1
+        }
+      ],
+      "consumed": false
+    },
+    {
+      "action": "client_packet",
+      "label": "cast 1 a10 accepts",
+      "actor": "a10",
+      "opcode": 348,
+      "fields": [
+        {
+          "actor_guid": "tinker"
+        },
+        {
+          "u8": 1
+        }
+      ],
+      "consumed": false
+    },
+    {
+      "action": "client_packet",
+      "label": "cast 1 a11 accepts",
+      "actor": "a11",
+      "opcode": 348,
+      "fields": [
+        {
+          "actor_guid": "tinker"
+        },
+        {
+          "u8": 1
+        }
+      ],
+      "consumed": false
+    },
+    {
+      "action": "client_packet",
+      "label": "cast 1 a12 accepts",
+      "actor": "a12",
+      "opcode": 348,
+      "fields": [
+        {
+          "actor_guid": "tinker"
+        },
+        {
+          "u8": 1
+        }
+      ],
+      "consumed": false
+    },
+    {
+      "action": "client_packet",
+      "label": "cast 1 a13 accepts",
+      "actor": "a13",
+      "opcode": 348,
+      "fields": [
+        {
+          "actor_guid": "tinker"
+        },
+        {
+          "u8": 1
+        }
+      ],
+      "consumed": false
+    },
+    {
+      "action": "client_packet",
+      "label": "cast 1 a14 accepts",
+      "actor": "a14",
+      "opcode": 348,
+      "fields": [
+        {
+          "actor_guid": "tinker"
+        },
+        {
+          "u8": 1
+        }
+      ],
+      "consumed": false
+    },
+    {
+      "action": "client_packet",
+      "label": "cast 1 a15 accepts",
+      "actor": "a15",
+      "opcode": 348,
+      "fields": [
+        {
+          "actor_guid": "tinker"
+        },
+        {
+          "u8": 1
+        }
+      ],
+      "consumed": false
+    },
+    {
+      "action": "client_packet",
+      "label": "cast 1 a16 accepts",
+      "actor": "a16",
+      "opcode": 348,
+      "fields": [
+        {
+          "actor_guid": "tinker"
+        },
+        {
+          "u8": 1
+        }
+      ],
+      "consumed": false
+    },
+    {
+      "action": "client_packet",
+      "label": "cast 1 a17 accepts",
+      "actor": "a17",
+      "opcode": 348,
+      "fields": [
+        {
+          "actor_guid": "tinker"
+        },
+        {
+          "u8": 1
+        }
+      ],
+      "consumed": false
+    },
+    {
+      "action": "wait",
+      "label": "Cast 1 resurrections settle",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "cast 1 alive a1",
+      "actor": "a1",
+      "metric": "alive",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "cast 1 alive a2",
+      "actor": "a2",
+      "metric": "alive",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "cast 1 alive a3",
+      "actor": "a3",
+      "metric": "alive",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "cast 1 alive a4",
+      "actor": "a4",
+      "metric": "alive",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "cast 1 alive a5",
+      "actor": "a5",
+      "metric": "alive",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "cast 1 alive a6",
+      "actor": "a6",
+      "metric": "alive",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "cast 1 alive a7",
+      "actor": "a7",
+      "metric": "alive",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "cast 1 alive a8",
+      "actor": "a8",
+      "metric": "alive",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "cast 1 alive a9",
+      "actor": "a9",
+      "metric": "alive",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "cast 1 alive a10",
+      "actor": "a10",
+      "metric": "alive",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "cast 1 alive a11",
+      "actor": "a11",
+      "metric": "alive",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "cast 1 alive a12",
+      "actor": "a12",
+      "metric": "alive",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "cast 1 alive a13",
+      "actor": "a13",
+      "metric": "alive",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "cast 1 alive a14",
+      "actor": "a14",
+      "metric": "alive",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "cast 1 alive a15",
+      "actor": "a15",
+      "metric": "alive",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "cast 1 alive a16",
+      "actor": "a16",
+      "metric": "alive",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "cast 1 alive a17",
+      "actor": "a17",
+      "metric": "alive",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_power",
+      "actor": "tinker",
+      "power": 0,
+      "value": 1740
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "tinker",
+      "spell": 803631
+    },
+    {
+      "action": "cast",
+      "actor": "tinker",
+      "spell": 803631,
+      "target": "a17"
+    },
+    {
+      "action": "wait",
+      "label": "Cast 2 completes its 10 s cast",
+      "ms": 10500
+    },
+    {
+      "action": "assert",
+      "label": "cast 2 result",
+      "actor": "tinker",
+      "metric": "cast_failure",
+      "spell": 803631,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "client_packet",
+      "label": "cast 2 a1 accepts",
+      "actor": "a1",
+      "opcode": 348,
+      "fields": [
+        {
+          "actor_guid": "tinker"
+        },
+        {
+          "u8": 1
+        }
+      ],
+      "consumed": false
+    },
+    {
+      "action": "client_packet",
+      "label": "cast 2 a2 accepts",
+      "actor": "a2",
+      "opcode": 348,
+      "fields": [
+        {
+          "actor_guid": "tinker"
+        },
+        {
+          "u8": 1
+        }
+      ],
+      "consumed": false
+    },
+    {
+      "action": "client_packet",
+      "label": "cast 2 a3 accepts",
+      "actor": "a3",
+      "opcode": 348,
+      "fields": [
+        {
+          "actor_guid": "tinker"
+        },
+        {
+          "u8": 1
+        }
+      ],
+      "consumed": false
+    },
+    {
+      "action": "client_packet",
+      "label": "cast 2 a4 accepts",
+      "actor": "a4",
+      "opcode": 348,
+      "fields": [
+        {
+          "actor_guid": "tinker"
+        },
+        {
+          "u8": 1
+        }
+      ],
+      "consumed": false
+    },
+    {
+      "action": "client_packet",
+      "label": "cast 2 a5 accepts",
+      "actor": "a5",
+      "opcode": 348,
+      "fields": [
+        {
+          "actor_guid": "tinker"
+        },
+        {
+          "u8": 1
+        }
+      ],
+      "consumed": false
+    },
+    {
+      "action": "client_packet",
+      "label": "cast 2 a6 accepts",
+      "actor": "a6",
+      "opcode": 348,
+      "fields": [
+        {
+          "actor_guid": "tinker"
+        },
+        {
+          "u8": 1
+        }
+      ],
+      "consumed": false
+    },
+    {
+      "action": "client_packet",
+      "label": "cast 2 a7 accepts",
+      "actor": "a7",
+      "opcode": 348,
+      "fields": [
+        {
+          "actor_guid": "tinker"
+        },
+        {
+          "u8": 1
+        }
+      ],
+      "consumed": false
+    },
+    {
+      "action": "client_packet",
+      "label": "cast 2 a8 accepts",
+      "actor": "a8",
+      "opcode": 348,
+      "fields": [
+        {
+          "actor_guid": "tinker"
+        },
+        {
+          "u8": 1
+        }
+      ],
+      "consumed": false
+    },
+    {
+      "action": "client_packet",
+      "label": "cast 2 a9 accepts",
+      "actor": "a9",
+      "opcode": 348,
+      "fields": [
+        {
+          "actor_guid": "tinker"
+        },
+        {
+          "u8": 1
+        }
+      ],
+      "consumed": false
+    },
+    {
+      "action": "client_packet",
+      "label": "cast 2 a10 accepts",
+      "actor": "a10",
+      "opcode": 348,
+      "fields": [
+        {
+          "actor_guid": "tinker"
+        },
+        {
+          "u8": 1
+        }
+      ],
+      "consumed": false
+    },
+    {
+      "action": "client_packet",
+      "label": "cast 2 a11 accepts",
+      "actor": "a11",
+      "opcode": 348,
+      "fields": [
+        {
+          "actor_guid": "tinker"
+        },
+        {
+          "u8": 1
+        }
+      ],
+      "consumed": false
+    },
+    {
+      "action": "client_packet",
+      "label": "cast 2 a12 accepts",
+      "actor": "a12",
+      "opcode": 348,
+      "fields": [
+        {
+          "actor_guid": "tinker"
+        },
+        {
+          "u8": 1
+        }
+      ],
+      "consumed": false
+    },
+    {
+      "action": "client_packet",
+      "label": "cast 2 a13 accepts",
+      "actor": "a13",
+      "opcode": 348,
+      "fields": [
+        {
+          "actor_guid": "tinker"
+        },
+        {
+          "u8": 1
+        }
+      ],
+      "consumed": false
+    },
+    {
+      "action": "client_packet",
+      "label": "cast 2 a14 accepts",
+      "actor": "a14",
+      "opcode": 348,
+      "fields": [
+        {
+          "actor_guid": "tinker"
+        },
+        {
+          "u8": 1
+        }
+      ],
+      "consumed": false
+    },
+    {
+      "action": "client_packet",
+      "label": "cast 2 a15 accepts",
+      "actor": "a15",
+      "opcode": 348,
+      "fields": [
+        {
+          "actor_guid": "tinker"
+        },
+        {
+          "u8": 1
+        }
+      ],
+      "consumed": false
+    },
+    {
+      "action": "client_packet",
+      "label": "cast 2 a16 accepts",
+      "actor": "a16",
+      "opcode": 348,
+      "fields": [
+        {
+          "actor_guid": "tinker"
+        },
+        {
+          "u8": 1
+        }
+      ],
+      "consumed": false
+    },
+    {
+      "action": "client_packet",
+      "label": "cast 2 a17 accepts",
+      "actor": "a17",
+      "opcode": 348,
+      "fields": [
+        {
+          "actor_guid": "tinker"
+        },
+        {
+          "u8": 1
+        }
+      ],
+      "consumed": false
+    },
+    {
+      "action": "wait",
+      "label": "Cast 2 resurrections settle",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "cast 2 alive a1",
+      "actor": "a1",
+      "metric": "alive",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "cast 2 alive a2",
+      "actor": "a2",
+      "metric": "alive",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "cast 2 alive a3",
+      "actor": "a3",
+      "metric": "alive",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "cast 2 alive a4",
+      "actor": "a4",
+      "metric": "alive",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "cast 2 alive a5",
+      "actor": "a5",
+      "metric": "alive",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "cast 2 alive a6",
+      "actor": "a6",
+      "metric": "alive",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "cast 2 alive a7",
+      "actor": "a7",
+      "metric": "alive",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "cast 2 alive a8",
+      "actor": "a8",
+      "metric": "alive",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "cast 2 alive a9",
+      "actor": "a9",
+      "metric": "alive",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "cast 2 alive a10",
+      "actor": "a10",
+      "metric": "alive",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "cast 2 alive a11",
+      "actor": "a11",
+      "metric": "alive",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "cast 2 alive a12",
+      "actor": "a12",
+      "metric": "alive",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "cast 2 alive a13",
+      "actor": "a13",
+      "metric": "alive",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "cast 2 alive a14",
+      "actor": "a14",
+      "metric": "alive",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "cast 2 alive a15",
+      "actor": "a15",
+      "metric": "alive",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "cast 2 alive a16",
+      "actor": "a16",
+      "metric": "alive",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "cast 2 alive a17",
+      "actor": "a17",
+      "metric": "alive",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "set_power",
+      "actor": "tinker",
+      "power": 0,
+      "value": 1740
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "tinker",
+      "spell": 803631
+    },
+    {
+      "action": "cast",
+      "actor": "tinker",
+      "spell": 803631,
+      "target": "a16"
+    },
+    {
+      "action": "wait",
+      "label": "Cast 3 completes its 10 s cast",
+      "ms": 10500
+    },
+    {
+      "action": "assert",
+      "label": "cast 3 result",
+      "actor": "tinker",
+      "metric": "cast_failure",
+      "spell": 803631,
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "client_packet",
+      "label": "cast 3 a1 accepts",
+      "actor": "a1",
+      "opcode": 348,
+      "fields": [
+        {
+          "actor_guid": "tinker"
+        },
+        {
+          "u8": 1
+        }
+      ],
+      "consumed": false
+    },
+    {
+      "action": "client_packet",
+      "label": "cast 3 a2 accepts",
+      "actor": "a2",
+      "opcode": 348,
+      "fields": [
+        {
+          "actor_guid": "tinker"
+        },
+        {
+          "u8": 1
+        }
+      ],
+      "consumed": false
+    },
+    {
+      "action": "client_packet",
+      "label": "cast 3 a3 accepts",
+      "actor": "a3",
+      "opcode": 348,
+      "fields": [
+        {
+          "actor_guid": "tinker"
+        },
+        {
+          "u8": 1
+        }
+      ],
+      "consumed": false
+    },
+    {
+      "action": "client_packet",
+      "label": "cast 3 a4 accepts",
+      "actor": "a4",
+      "opcode": 348,
+      "fields": [
+        {
+          "actor_guid": "tinker"
+        },
+        {
+          "u8": 1
+        }
+      ],
+      "consumed": false
+    },
+    {
+      "action": "client_packet",
+      "label": "cast 3 a5 accepts",
+      "actor": "a5",
+      "opcode": 348,
+      "fields": [
+        {
+          "actor_guid": "tinker"
+        },
+        {
+          "u8": 1
+        }
+      ],
+      "consumed": false
+    },
+    {
+      "action": "client_packet",
+      "label": "cast 3 a6 accepts",
+      "actor": "a6",
+      "opcode": 348,
+      "fields": [
+        {
+          "actor_guid": "tinker"
+        },
+        {
+          "u8": 1
+        }
+      ],
+      "consumed": false
+    },
+    {
+      "action": "client_packet",
+      "label": "cast 3 a7 accepts",
+      "actor": "a7",
+      "opcode": 348,
+      "fields": [
+        {
+          "actor_guid": "tinker"
+        },
+        {
+          "u8": 1
+        }
+      ],
+      "consumed": false
+    },
+    {
+      "action": "client_packet",
+      "label": "cast 3 a8 accepts",
+      "actor": "a8",
+      "opcode": 348,
+      "fields": [
+        {
+          "actor_guid": "tinker"
+        },
+        {
+          "u8": 1
+        }
+      ],
+      "consumed": false
+    },
+    {
+      "action": "client_packet",
+      "label": "cast 3 a9 accepts",
+      "actor": "a9",
+      "opcode": 348,
+      "fields": [
+        {
+          "actor_guid": "tinker"
+        },
+        {
+          "u8": 1
+        }
+      ],
+      "consumed": false
+    },
+    {
+      "action": "client_packet",
+      "label": "cast 3 a10 accepts",
+      "actor": "a10",
+      "opcode": 348,
+      "fields": [
+        {
+          "actor_guid": "tinker"
+        },
+        {
+          "u8": 1
+        }
+      ],
+      "consumed": false
+    },
+    {
+      "action": "client_packet",
+      "label": "cast 3 a11 accepts",
+      "actor": "a11",
+      "opcode": 348,
+      "fields": [
+        {
+          "actor_guid": "tinker"
+        },
+        {
+          "u8": 1
+        }
+      ],
+      "consumed": false
+    },
+    {
+      "action": "client_packet",
+      "label": "cast 3 a12 accepts",
+      "actor": "a12",
+      "opcode": 348,
+      "fields": [
+        {
+          "actor_guid": "tinker"
+        },
+        {
+          "u8": 1
+        }
+      ],
+      "consumed": false
+    },
+    {
+      "action": "client_packet",
+      "label": "cast 3 a13 accepts",
+      "actor": "a13",
+      "opcode": 348,
+      "fields": [
+        {
+          "actor_guid": "tinker"
+        },
+        {
+          "u8": 1
+        }
+      ],
+      "consumed": false
+    },
+    {
+      "action": "client_packet",
+      "label": "cast 3 a14 accepts",
+      "actor": "a14",
+      "opcode": 348,
+      "fields": [
+        {
+          "actor_guid": "tinker"
+        },
+        {
+          "u8": 1
+        }
+      ],
+      "consumed": false
+    },
+    {
+      "action": "client_packet",
+      "label": "cast 3 a15 accepts",
+      "actor": "a15",
+      "opcode": 348,
+      "fields": [
+        {
+          "actor_guid": "tinker"
+        },
+        {
+          "u8": 1
+        }
+      ],
+      "consumed": false
+    },
+    {
+      "action": "client_packet",
+      "label": "cast 3 a16 accepts",
+      "actor": "a16",
+      "opcode": 348,
+      "fields": [
+        {
+          "actor_guid": "tinker"
+        },
+        {
+          "u8": 1
+        }
+      ],
+      "consumed": false
+    },
+    {
+      "action": "client_packet",
+      "label": "cast 3 a17 accepts",
+      "actor": "a17",
+      "opcode": 348,
+      "fields": [
+        {
+          "actor_guid": "tinker"
+        },
+        {
+          "u8": 1
+        }
+      ],
+      "consumed": false
+    },
+    {
+      "action": "wait",
+      "label": "Cast 3 resurrections settle",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "cast 3 alive a1",
+      "actor": "a1",
+      "metric": "alive",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "cast 3 alive a2",
+      "actor": "a2",
+      "metric": "alive",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "cast 3 alive a3",
+      "actor": "a3",
+      "metric": "alive",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "cast 3 alive a4",
+      "actor": "a4",
+      "metric": "alive",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "cast 3 alive a5",
+      "actor": "a5",
+      "metric": "alive",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "cast 3 alive a6",
+      "actor": "a6",
+      "metric": "alive",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "cast 3 alive a7",
+      "actor": "a7",
+      "metric": "alive",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "cast 3 alive a8",
+      "actor": "a8",
+      "metric": "alive",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "cast 3 alive a9",
+      "actor": "a9",
+      "metric": "alive",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "cast 3 alive a10",
+      "actor": "a10",
+      "metric": "alive",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "cast 3 alive a11",
+      "actor": "a11",
+      "metric": "alive",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "cast 3 alive a12",
+      "actor": "a12",
+      "metric": "alive",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "cast 3 alive a13",
+      "actor": "a13",
+      "metric": "alive",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "cast 3 alive a14",
+      "actor": "a14",
+      "metric": "alive",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "cast 3 alive a15",
+      "actor": "a15",
+      "metric": "alive",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "cast 3 alive a16",
+      "actor": "a16",
+      "metric": "alive",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    },
+    {
+      "action": "assert",
+      "label": "cast 3 alive a17",
+      "actor": "a17",
+      "metric": "alive",
+      "min": -1000000000000000,
+      "max": 1000000000000000
+    }
+  ]
+}

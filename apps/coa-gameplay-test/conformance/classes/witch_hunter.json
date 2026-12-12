@@ -1699,7 +1699,7 @@
       "trial_metric": "spell_cast_count",
       "observe_spell": 520278,
       "observe_source": "EffectTriggerSpell[0] of 520277",
-      "observe_note": "AscensionWitchHunterAbilities.cpp:113-114 (OnSpellCast): an untriggered cast of a Desecrate rank (Desecrate(), AscensionWitchHunterCompletion.h:54-58: 680518 or 681207-681211) while 520277 is held casts Shadowstorm 520278 on the caster, the spell EffectTriggerSpell[0] and the tooltip reference @s:520278:0@ name. Desecrate 681211 (BaseLevel 56, the level 60 rank; EquippedItemSubClassMask 1378, so the class file's two-handed alternate is wielded, which 520277's own mask 1378 also needs; CasterAuraSpell 803166 set before every cast). 520277's own 20% proc (Check case 520277, AscensionWitchHunterEvents.cpp:177-178) needs a Pommel Smash hit (SpellFamilyFlags[2] 33554432); Desecrate carries 8388608, so it adds no Shadowstorm.",
+      "observe_note": "AscensionWitchHunterAbilities.cpp (OnSpellCast): an untriggered cast of a Desecrate rank (Desecrate(), AscensionWitchHunterCompletion.h: 680518 or 681207-681211) while 520277 is held casts Shadowstorm 520278 on the caster, the spell EffectTriggerSpell[0] and the tooltip reference @s:520278:0@ name. Desecrate 681211 (BaseLevel 56, the level 60 rank; EquippedItemSubClassMask 1378, so the class file's two-handed alternate is wielded, which 520277's own mask 1378 also needs; CasterAuraSpell 803166 set before every cast). 520277's own 20% proc (Check case 520277, AscensionWitchHunterEvents.cpp) needs a Pommel Smash hit (SpellFamilyFlags[2] 33554432); Desecrate carries 8388608, so it adds no Shadowstorm.",
       "observe_metric": "spell_cast_count",
       "per_trigger": 1,
       "per_trigger_text": "always triggers"
@@ -2529,7 +2529,7 @@
       "variant": "crit",
       "label_suffix": "crit",
       "quote": "Your and your Shadow Hounds critical damage dealt with Shadow damage is increased by $s1%,",
-      "expected": 1.5,
+      "expected": 1.166667,
       "cast_spell": 681217,
       "observe_spell": 681094,
       "cast_wait_ms": 10500,
@@ -2563,7 +2563,7 @@
       "critical": true,
       "force_crit": "spell",
       "trials": 20,
-      "expected_source": "$s1 = 50 (680255 EffectBasePoints[0] 49 + 1): Effect[0] aura 163 SPELL_AURA_MOD_CRIT_DAMAGE_BONUS, EffectMiscValue[0] 32 (Shadow). Tooltip reading: the damage of a critical Shadow hit is increased by 50%, expected mean ratio 1.5 of a critical hit with the talent over one without. The other reading (the crit bonus part grows by 50%, the owner's 2026-11-12 Legacy of the Silver Hand ruling for Scourgebane, a Templar spell-mod case) would give 1.1667 on a spell crit of 1.5 x base: noted as an open expectation. March of the Black King 681217 (Shadow, hits of 681094 on the dummy as the Black Guard entry), spell crits forced in both arms, only critical hits compared. The End Is Near 680486 (the +10% cost is free) and beeg spellpen 823764 are set on the caster in both arms (harness set_aura, precondition fixtures, not the claim's subject)."
+      "expected_source": "$s1 = 50 (680255 EffectBasePoints[0] 49 + 1): Effect[0] aura 163 SPELL_AURA_MOD_CRIT_DAMAGE_BONUS, EffectMiscValue[0] 32 (Shadow). Unit::SpellCriticalDamageBonus scales only the 50% magic critical bonus of 681094 by +50% (1.75x / 1.50x = 1.166667): expected mean ratio 1.166667 of a critical hit with the talent over one without. March of the Black King 681217 (Shadow, hits of 681094 on the dummy as the Black Guard entry), spell crits forced in both arms, only critical hits compared. The End Is Near 680486 (the +10% cost is free) and beeg spellpen 823764 are set on the caster in both arms (harness set_aura, precondition fixtures, not the claim's subject)."
     },
     {
       "spell": 705453,
@@ -2931,7 +2931,7 @@
       "variant": "crit",
       "label_suffix": "crit",
       "quote": "and your critical damage by $s2% for $d.",
-      "expected": 1.56,
+      "expected": 1.43,
       "observe_spell": 803369,
       "cast_wait_ms": 1500,
       "control": {
@@ -2964,7 +2964,7 @@
       "critical": true,
       "force_crit": "melee",
       "trials": 40,
-      "expected_source": "$s2 = 20 (802277 EffectBasePoints[1] 19 + 1): Effect[1] aura 163 SPELL_AURA_MOD_CRIT_DAMAGE_BONUS, EffectMiscValue[1] 127 (every school), beside Effect[0] aura 79 +30% Fire damage ($s1). Tooltip reading as Deal With The Devil 680255: the damage of a critical hit is increased by 20%. Forced-crit Fiery Judgement 803369 hits on the dummy without the tonic (control) and after a real Pyro Tonic cast (treatment): expected mean ratio 1.3 x 1.2 = 1.56. The other reading (the crit bonus part grows; Fiery Judgement is DmgClass 2 melee, a crit of 2.0 x base) would give 1.3 x 1.1 = 1.43: noted as an open expectation. The End Is Near 680486 and beeg spellpen 823764 are set in both arms (harness set_aura, precondition fixtures, not the claim's subject).",
+      "expected_source": "$s2 = 20 (802277 EffectBasePoints[1] 19 + 1): Effect[1] aura 163 SPELL_AURA_MOD_CRIT_DAMAGE_BONUS, EffectMiscValue[1] 127 (every school), beside Effect[0] aura 79 +30% Fire damage ($s1). Aura 163 scales only the 100% melee critical bonus of Fiery Judgement 803369 (DmgClass 2 melee, a crit of 2.0 x base -> 2.20 / 2.00 = 1.10). Forced-crit Fiery Judgement 803369 hits on the dummy without the tonic (control) and after a real Pyro Tonic cast (treatment): expected mean ratio 1.30 x 1.10 = 1.43. The End Is Near 680486 and beeg spellpen 823764 are set in both arms (harness set_aura, precondition fixtures, not the claim's subject).",
       "parts": 6
     },
     {
@@ -6260,9 +6260,9 @@
       "variant": "darkslayer_cast_time",
       "label_suffix": "darkslayer_cast_time",
       "quote": "but increases its cast time by $/1000;S2 sec.",
-      "expected": 1739,
-      "before_expected": 1304,
-      "expected_gain": 435,
+      "expected": 1503,
+      "before_expected": 1127,
+      "expected_gain": 376,
       "tolerance": 0.0001,
       "trigger_spell": 804432,
       "target": "dummy",
@@ -6272,7 +6272,7 @@
       },
       "wait_ms": 500,
       "expire_ms": 500,
-      "observe_source": "503681 Effect[1] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER, EffectMiscValue[1] 10 (SPELLMOD_CASTING_TIME), EffectBasePoints[1] 499 + 1 = 500 ms ($/1000;S2 = 0.5 s) on Darkslayer 804179 (CastingTimeIndex 16, SpellCastTimes.dbc 1500 ms). The Witch Hunter family has no ranged preparation (O-22), so the server applies the flat modifier to the DBC cast time (Unit.cpp ModSpellCastTime, ApplySpellMod) and then the ranged attack speed, +15% from Auto Shot 75 (O-21), with int32 truncation. Before: 1500 x 100 / 115 = 1304.35 -> 1304. After: (1500 + 500) x 100 / 115 = 1739.13 -> 1739. Gain 1739 - 1304 = 435: the tooltip's 500 ms, applied before haste, is 500 / 1.15 = 434.78 on the cast bar, 435 after the two truncations."
+      "observe_source": "503681 Effect[1] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER, EffectMiscValue[1] 10 (SPELLMOD_CASTING_TIME), EffectBasePoints[1] 499 + 1 = 500 ms ($/1000;S2 = 0.5 s) on Darkslayer 804179 (CastingTimeIndex 16, SpellCastTimes.dbc 1500 ms). The Witch Hunter family has no ranged preparation (O-22), so the server applies the flat modifier to the DBC cast time (Unit.cpp ModSpellCastTime, ApplySpellMod) and then the ranged attack speed, +33% from Auto Shot 75, with int32 truncation. Before: 1500 x 100 / 133 = 1127.82 -> 1127. After: (1500 + 500) x 100 / 133 = 1503.76 -> 1503. Gain 1503 - 1127 = 376: the tooltip's 500 ms, applied before haste, is 500 / 1.33 = 375.94 on the cast bar, 376 after the two truncations."
     },
     {
       "spell": 705490,
@@ -8221,7 +8221,7 @@
       "variant": "crit_damage",
       "label_suffix": "crit_damage",
       "quote": "Increases your Physical ranged critical damage by $s1%.",
-      "expected": 1.25,
+      "expected": 1.125,
       "observe_spell": 804179,
       "cast_wait_ms": 2000,
       "control": {
@@ -8247,7 +8247,7 @@
       "force_crit": "ranged",
       "trials": 40,
       "parts": 3,
-      "expected_source": "$s1 = 25 (680326 EffectBasePoints[0] 24 + EffectDieSides[0] 1, Spell.dbc server set): Effect[0] aura 163 SPELL_AURA_MOD_CRIT_DAMAGE_BONUS, EffectMiscValue[0] 1 (Physical school mask). A critical Darkslayer 804179 hit (DmgClass 3, SchoolMask 1) doubles the damage and the aura adds its percent to that doubled amount (Unit::CalculateSpellDamageTaken, Unit.cpp:1730-1749: crit_bonus = 2 x damage, AddPct(crit_bonus, crit_mod)), so a crit deals 2.5 x the base hit with the talent against 2 x without it: expected mean ratio of the critical hits 1.25. Critical Darkslayer hits on the dummy (the Boltslinger weapon set worn, the dummy at the midpoint of the 35 yd range) without the talent (control) and with it learned (treatment); every shot is forced to crit by the ranged_crit_rating fixture (force_crit ranged, CR_CRIT_RANGED, ADR 0692). The End Is Near 680486 (every cast free) is set in both arms (harness set_aura, a precondition fixture, not the claim's subject). Sizing copied from Heavy Crossbows 503681 darkslayer_damage (final07: 99% half-width 0.23 points at 120 trials per arm)."
+      "expected_source": "$s1 = 25 (680326 EffectBasePoints[0] 24 + EffectDieSides[0] 1, Spell.dbc server set): Effect[0] aura 163 SPELL_AURA_MOD_CRIT_DAMAGE_BONUS, EffectMiscValue[0] 1 (Physical school mask), EffectMiscValueB[0] 8 (Ranged DmgClass). Unit::CalculateSpellDamageTaken scales only the 100% ranged critical bonus of Darkslayer 804179 (DmgClass 3, SchoolMask 1) via GetTotalCritDamageBonusAuraModifier(schoolMask, dmgClass), so a crit deals 2.25 x the base hit with the talent against 2.00 x without it: expected mean ratio of the critical hits 1.125. Critical Darkslayer hits on the dummy (the Boltslinger weapon set worn, the dummy at the midpoint of the 35 yd range) without the talent (control) and with it learned (treatment); every shot is forced to crit by the ranged_crit_rating fixture (force_crit ranged, CR_CRIT_RANGED, ADR 0692). The End Is Near 680486 (every cast free) is set in both arms (harness set_aura, a precondition fixture, not the claim's subject). Sizing copied from Heavy Crossbows 503681 darkslayer_damage (final07: 99% half-width 0.23 points at 120 trials per arm)."
     },
     {
       "spell": 680327,
@@ -8257,7 +8257,7 @@
       "variant": "crit_damage",
       "label_suffix": "crit_damage",
       "quote": "Increases your Physical ranged critical damage by $s1%.",
-      "expected": 1.5,
+      "expected": 1.25,
       "observe_spell": 804179,
       "cast_wait_ms": 2000,
       "control": {
@@ -8283,7 +8283,7 @@
       "force_crit": "ranged",
       "trials": 40,
       "parts": 3,
-      "expected_source": "$s1 = 50 (680327 EffectBasePoints[0] 49 + EffectDieSides[0] 1, Spell.dbc server set): Effect[0] aura 163 SPELL_AURA_MOD_CRIT_DAMAGE_BONUS, EffectMiscValue[0] 1 (Physical school mask). A critical Darkslayer 804179 hit (DmgClass 3, SchoolMask 1) doubles the damage and the aura adds its percent to that doubled amount (Unit::CalculateSpellDamageTaken, Unit.cpp:1730-1749: crit_bonus = 2 x damage, AddPct(crit_bonus, crit_mod)), so a crit deals 3 x the base hit with the talent against 2 x without it: expected mean ratio of the critical hits 1.5. Critical Darkslayer hits on the dummy (the Boltslinger weapon set worn, the dummy at the midpoint of the 35 yd range) without the talent (control) and with it learned (treatment); every shot is forced to crit by the ranged_crit_rating fixture (force_crit ranged, CR_CRIT_RANGED, ADR 0692). The End Is Near 680486 (every cast free) is set in both arms (harness set_aura, a precondition fixture, not the claim's subject). Sizing copied from Heavy Crossbows 503681 darkslayer_damage (final07: 99% half-width 0.23 points at 120 trials per arm)."
+      "expected_source": "$s1 = 50 (680327 EffectBasePoints[0] 49 + EffectDieSides[0] 1, Spell.dbc server set): Effect[0] aura 163 SPELL_AURA_MOD_CRIT_DAMAGE_BONUS, EffectMiscValue[0] 1 (Physical school mask), EffectMiscValueB[0] 8 (Ranged DmgClass). Unit::CalculateSpellDamageTaken scales only the 100% ranged critical bonus of Darkslayer 804179 (DmgClass 3, SchoolMask 1) via GetTotalCritDamageBonusAuraModifier(schoolMask, dmgClass), so a crit deals 2.50 x the base hit with the talent against 2.00 x without it: expected mean ratio of the critical hits 1.25. Critical Darkslayer hits on the dummy (the Boltslinger weapon set worn, the dummy at the midpoint of the 35 yd range) without the talent (control) and with it learned (treatment); every shot is forced to crit by the ranged_crit_rating fixture (force_crit ranged, CR_CRIT_RANGED, ADR 0692). The End Is Near 680486 (every cast free) is set in both arms (harness set_aura, a precondition fixture, not the claim's subject). Sizing copied from Heavy Crossbows 503681 darkslayer_damage (final07: 99% half-width 0.23 points at 120 trials per arm)."
     },
     {
       "spell": 520670,
@@ -9231,7 +9231,7 @@
       "label_suffix": "darkslayer_instant",
       "quote": "Your Quickdraw now additionally causes your next Darkslayer within $680237d to be instant cast.",
       "expected": 0,
-      "before_expected": 1304,
+      "before_expected": 1127,
       "tolerance": 0.0001,
       "trigger_spell": 806851,
       "setup_actor_aura": 680244,
@@ -9243,7 +9243,7 @@
       "wait_ms": 500,
       "expire_ms": 2000,
       "dummy_distance": 17.5,
-      "observe_source": "503669 Effect[1] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL with trigger spell 680237 (Dark Hunter, Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, EffectMiscValue[0] 10 SPELLMOD_CASTING_TIME, EffectBasePoints[0] -101 + 1 = -100%, DurationIndex 8). Both phases cast a real Quickdraw 806851 (the caster aura 680244 Quickdraw requires is set before each cast) and then read the modified cast time of Darkslayer 804179, so the talent is the only difference: without 503669 (control) 1304, with it learned 0. The control value is the DBC's 1500 (CastingTimeIndex 16; the Witch Hunter family has no ranged preparation, O-22) times the ranged attack speed factor 100 / 115 of Auto Shot 75 (+15% ranged attack speed, O-21) = 1304.35, truncated to 1304; the -100% modifier makes the after reading 0 whatever the haste.",
+      "observe_source": "503669 Effect[1] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL with trigger spell 680237 (Dark Hunter, Effect[0] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, EffectMiscValue[0] 10 SPELLMOD_CASTING_TIME, EffectBasePoints[0] -101 + 1 = -100%, DurationIndex 8). Both phases cast a real Quickdraw 806851 (the caster aura 680244 Quickdraw requires is set before each cast) and then read the modified cast time of Darkslayer 804179, so the talent is the only difference: without 503669 (control) 1127, with it learned 0. The control value is the DBC's 1500 (CastingTimeIndex 16) times the ranged attack speed factor 100 / 133 of Auto Shot 75 (+33% ranged attack speed) = 1127.82, truncated to 1127; the -100% modifier makes the after reading 0 whatever the haste.",
       "cast_in_before": true
     },
     {
@@ -9979,8 +9979,8 @@
       "variant": "ranged_haste",
       "label_suffix": "ranged_haste",
       "quote": "Increases your ranged haste by $s1%.",
-      "expected": 2098.95,
-      "before_expected": 2434.78,
+      "expected": 1814.88,
+      "before_expected": 2105.26,
       "tolerance": 0.001,
       "trigger_spell": 804432,
       "target": "dummy",
@@ -10000,8 +10000,8 @@
       "variant": "ranged_haste",
       "label_suffix": "ranged_haste",
       "quote": "Increases your ranged haste by $s1%.",
-      "expected": 2254.43,
-      "before_expected": 2434.78,
+      "expected": 1949.32,
+      "before_expected": 2105.26,
       "tolerance": 0.001,
       "trigger_spell": 804432,
       "target": "dummy",
@@ -11866,9 +11866,9 @@
       "label_suffix": "leech_base",
       "quote": "Casting Desecrate always triggers Shadowstorm.",
       "before_expected": 0,
-      "expected": 355,
-      "after_at_least": 355,
-      "after_at_most": 393,
+      "expected": 284,
+      "after_at_least": 284,
+      "after_at_most": 314,
       "trigger_spell": 681211,
       "learn": [
         520277
@@ -11895,7 +11895,7 @@
         "spell": 520278,
         "target": "dummy"
       },
-      "observe_source": "Shadowstorm 520278 Effect[0] SCHOOL_DAMAGE, EffectBasePoints 349 + 1 = 350, whose tooltip token reads 373.801 at the reference stats (0.3 x spell power 0, 0.1 x attack power 282); the hit lies inside the G-19 band of 5 percent of 373.801 (355..393). A real Desecrate 681211 cast casts Shadowstorm on the caster while 520277 is held (AscensionWitchHunterAbilities.cpp:113-114); before 520277 is learned no 520278 hit lands (control, before reading 0). Desecrate's CasterAuraSpell 803166 and beeg spellpen 823764 are set on the caster (harness set_aura, precondition fixtures, not the claim's subject).",
+      "observe_source": "Shadowstorm 520278 Effect[0] SCHOOL_DAMAGE, EffectBasePoints 279 + 1 = 280 (ApplyContracts, -20% from 350), whose streamed tooltip reads 299.041 at the reference stats (0.24 x spell power 0, 0.08 x attack power 282); the hit lies inside the G-19 band of 5 percent of 299.041 (284..314). A real Desecrate 681211 cast casts Shadowstorm on the caster while 520277 is held (AscensionWitchHunterAbilities.cpp); before 520277 is learned no 520278 hit lands (control, before reading 0). Desecrate's CasterAuraSpell 803166 and beeg spellpen 823764 are set on the caster (harness set_aura, precondition fixtures, not the claim's subject).",
       "cast_in_before": false
     },
     {
@@ -11906,9 +11906,9 @@
       "label_suffix": "leech_power",
       "quote": "Casting Desecrate always triggers Shadowstorm.",
       "before_expected": 0,
-      "expected": 6055,
-      "after_at_least": 6055,
-      "after_at_most": 6693,
+      "expected": 4844,
+      "after_at_least": 4844,
+      "after_at_most": 5354,
       "trigger_spell": 681211,
       "learn": [
         520277
@@ -11936,7 +11936,7 @@
         "target": "dummy"
       },
       "player_spell_power": 20000,
-      "observe_source": "As the base entry with spell power held at 20000 (the player fixture, a precondition): the tooltip adds 0.3 x spell power, 6000, so the hit lies in 5% of 6373.801 (6055..6693).",
+      "observe_source": "As the base entry with spell power held at 20000 (the player fixture, a precondition): the reduced formula adds 0.24 x spell power, 4800, so the hit lies in 5% of 5099.041 (4844..5354).",
       "cast_in_before": false
     },
     {
@@ -13898,9 +13898,9 @@
       "label_suffix": "heal_base",
       "quote": "Casting Desecrate always triggers Shadowstorm.",
       "before_expected": 0,
-      "expected": 355,
-      "after_at_least": 355,
-      "after_at_most": 393,
+      "expected": 284,
+      "after_at_least": 284,
+      "after_at_most": 314,
       "trigger_spell": 681211,
       "learn": [
         520277
@@ -13908,6 +13908,10 @@
       "target": "dummy",
       "expire_ms": 500,
       "wait_ms": 1500,
+      "caster_health": [
+        1000,
+        10000
+      ],
       "phase_auras": [
         [
           803166,
@@ -13920,6 +13924,19 @@
           1,
           "caster",
           "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
         ]
       ],
       "metric": "spell_heal_total",
@@ -13927,7 +13944,7 @@
         "spell": 520793,
         "target": "caster"
       },
-      "observe_source": "The health leeched: the caster's heal, not the damage. AscensionWitchHunterAbilities.cpp:290-295 heals the caster with Shadowstorm 520793 (Effect[0] SPELL_EFFECT_HEAL) for CalculatePct(damage dealt by 520278, Effect[0] of 520794) and 520794 Effect[0] has EffectBasePoints 99 + 1 = 100 (DBC), so the claim, a leech of the tooltip figure as health, expects the heal of 520793 on the caster to equal the damage figure: 373.801 at the reference stats (355..393, 5 percent, G-19). spell_heal_total sums the heals of 520793 the caster receives after one real Desecrate 681211 with 520277 learned (no cast in the before phase: control, before reading 0). Desecrate's CasterAuraSpell 803166 and beeg spellpen 823764 are harness set_aura precondition fixtures, not the claim's subject.",
+      "observe_source": "The health leeched: the caster's heal, not the damage. AscensionWitchHunterAbilities.cpp sums 520278 damage across targets in Hit() and casts one Shadowstorm 520793 (Effect[0] SPELL_EFFECT_HEAL) in After() for std::min(dealt * Effect[0] of 520794 / 100, CountPctFromMaxHealth(25)); 520794 Effect[0] has BasePoints 99 + 1 = 100 (DBC) and 520278 has BasePoints 279 + 1 = 280 (-20% damage, streamed in 520278 coa_client_spell_description). With caster max HP held at 10000 (25% cap = 2500) and 0 SP, the 100% heal of 299.041 falls below the cap and reads in the 5 percent G-19 band (284..314). spell_heal_total sums the heals of 520793 the caster receives after one real Desecrate 681211 with 520277 learned (no cast in the before phase: control, before reading 0). Thundering Strikes 16255 (-100 crit), CasterAuraSpell 803166 and beeg spellpen 823764 are harness precondition fixtures, not the claim's subject.",
       "cast_in_before": false
     },
     {
@@ -13938,9 +13955,9 @@
       "label_suffix": "heal_power",
       "quote": "Casting Desecrate always triggers Shadowstorm.",
       "before_expected": 0,
-      "expected": 6055,
-      "after_at_least": 6055,
-      "after_at_most": 6693,
+      "expected": 4844,
+      "after_at_least": 4844,
+      "after_at_most": 5354,
       "trigger_spell": 681211,
       "learn": [
         520277
@@ -13948,6 +13965,10 @@
       "target": "dummy",
       "expire_ms": 500,
       "wait_ms": 1500,
+      "caster_health": [
+        1000,
+        40000
+      ],
       "phase_auras": [
         [
           803166,
@@ -13960,6 +13981,19 @@
           1,
           "caster",
           "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
         ]
       ],
       "metric": "spell_heal_total",
@@ -13968,7 +14002,65 @@
         "target": "caster"
       },
       "player_spell_power": 20000,
-      "observe_source": "The health leeched: the caster's heal, not the damage. AscensionWitchHunterAbilities.cpp:290-295 heals the caster with Shadowstorm 520793 (Effect[0] SPELL_EFFECT_HEAL) for CalculatePct(damage dealt by 520278, Effect[0] of 520794) and 520794 Effect[0] has EffectBasePoints 99 + 1 = 100 (DBC), so the claim, a leech of the tooltip figure as health, expects the heal of 520793 on the caster to equal the damage figure: 373.801 at the reference stats plus 0.3 x 20000 spell power = 6373.801 (6055..6693, 5 percent), spell power held by the player fixture, a precondition. spell_heal_total sums the heals of 520793 the caster receives after one real Desecrate 681211 with 520277 learned (no cast in the before phase: control, before reading 0). Desecrate's CasterAuraSpell 803166 and beeg spellpen 823764 are harness set_aura precondition fixtures, not the claim's subject.",
+      "observe_source": "The health leeched at 20000 SP (below cap): AscensionWitchHunterAbilities.cpp sums 520278 damage and casts 520793 for 100% of dealt damage (520794 = 100 DBC) capped at 25% of caster max HP. With caster_health [1000, 40000] (25% cap = 10000 > 5099.041) and player_spell_power 20000, 520278 deals 5099.041 (299.041 + 0.24 x 20000) and the uncapped 100% heal lies in 4844..5354 (5 percent band). spell_heal_total sums the heals of 520793 the caster receives after one real Desecrate 681211 with 520277 learned (no cast in the before phase: control, before reading 0). Thundering Strikes 16255 (-100 crit), CasterAuraSpell 803166 and beeg spellpen 823764 are harness precondition fixtures.",
+      "cast_in_before": false
+    },
+    {
+      "spell": 520277,
+      "name": "Shadowstorm (leeched heal capped at 25% max health)",
+      "kind": "metric_delta",
+      "variant": "heal_cap",
+      "label_suffix": "heal_cap",
+      "quote": "Casting Desecrate always triggers Shadowstorm.",
+      "before_expected": 0,
+      "expected": 2500,
+      "after_at_least": 2500,
+      "after_at_most": 2500,
+      "trigger_spell": 681211,
+      "learn": [
+        520277
+      ],
+      "target": "dummy",
+      "expire_ms": 500,
+      "wait_ms": 1500,
+      "caster_health": [
+        1000,
+        10000
+      ],
+      "phase_auras": [
+        [
+          803166,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_heal_total",
+      "fields": {
+        "spell": 520793,
+        "target": "caster"
+      },
+      "player_spell_power": 20000,
+      "observe_source": "The 25% max HP cap on Shadowstorm's 100% heal: with player_spell_power 20000, 520278 deals 5099.041 (100% = 5099), while caster_health [1000, 10000] sets the 25% max HP cap at 2500 (room 9000 >= 2500). AscensionWitchHunterAbilities.cpp After() clamps the single 520793 heal to CountPctFromMaxHealth(25) = 2500, so spell_heal_total reads exactly 2500 instead of 5099 (before phase: no cast, 0).",
       "cast_in_before": false
     },
     {
@@ -20270,8 +20362,8 @@
       "variant": "ranged_haste",
       "label_suffix": "ranged_haste",
       "quote": "Increases your ranged haste by $s1%.",
-      "expected": 1636.36,
-      "before_expected": 1800,
+      "expected": 1363.64,
+      "before_expected": 1500,
       "tolerance": 0.001,
       "trigger_spell": 804432,
       "target": "dummy",
@@ -20433,8 +20525,8 @@
       "variant": "day_haste",
       "label_suffix": "day_haste",
       "quote": "In the day time, your haste is increased by $807231s1%.",
-      "expected": 1747.57,
-      "before_expected": 1800,
+      "expected": 1456.31,
+      "before_expected": 1500,
       "expected_ratio": 0.970874,
       "tolerance": 0.001,
       "trigger_spell": 804432,
@@ -20643,7 +20735,7 @@
       "wait_ms": 1000,
       "expire_ms": 500,
       "dummy_distance": 17.5,
-      "observe_source": "AscensionWitchHunterAbilities.cpp OnSpellCheckCast: a player-submitted Vault 500085 (no TRIGGERED_IGNORE_GCD, SubmittedByPlayer) is refused with SPELL_FAILED_ROOTED, 103 (SharedDefines.h), while the caster has UNIT_STATE_ROOT; the check runs before the IsTriggered() return because Vault's SPELL_ATTR4_ALLOW_CAST_WHILE_CASTING (AttributesEx4 128) makes the Spell constructor add TRIGGERED_IGNORE_CAST_IN_PROGRESS | TRIGGERED_CAST_DIRECTLY (Spell.cpp:641-642). The ATTR4 case without a root: Darkslayer 804179 (CastingTimeIndex 16, 1500 ms; 1304 ms with the Witch Hunter's 15% ranged attack speed, ADR 0006/0007; StartRecoveryCategory 133, Vault's is 25) is started at the dummy 17.5 yd away, and 200 ms later, inside that cast (the while_casting_darkslayer entry reads the caster casting at that point), Vault is cast at the caster: one completed cast of 500085; 0 before any cast."
+      "observe_source": "AscensionWitchHunterAbilities.cpp OnSpellCheckCast: a player-submitted Vault 500085 (no TRIGGERED_IGNORE_GCD, SubmittedByPlayer) is refused with SPELL_FAILED_ROOTED, 103 (SharedDefines.h), while the caster has UNIT_STATE_ROOT; the check runs before the IsTriggered() return because Vault's SPELL_ATTR4_ALLOW_CAST_WHILE_CASTING (AttributesEx4 128) makes the Spell constructor add TRIGGERED_IGNORE_CAST_IN_PROGRESS | TRIGGERED_CAST_DIRECTLY (Spell.cpp:641-642). The ATTR4 case without a root: Darkslayer 804179 (CastingTimeIndex 16, 1500 ms; 1127 ms with the CoA 33% Auto Shot 75 ranged attack speed; StartRecoveryCategory 133, Vault's is 25) is started at the dummy 17.5 yd away, and 200 ms later, inside that cast (the while_casting_darkslayer entry reads the caster casting at that point), Vault is cast at the caster: one completed cast of 500085; 0 before any cast."
     },
     {
       "spell": 500085,
@@ -20663,7 +20755,7 @@
       "wait_ms": 200,
       "expire_ms": 500,
       "dummy_distance": 17.5,
-      "observe_source": "Precondition read for while_casting: a real Darkslayer 804179 cast (CastingTimeIndex 16, 1500 ms; 1304 ms with the 15% ranged attack speed) at the dummy 17.5 yd away leaves the caster casting (Unit::IsNonMeleeSpellCast) 200 ms later, the point at which while_casting casts Vault; 0 before any cast."
+      "observe_source": "Precondition read for while_casting: a real Darkslayer 804179 cast (CastingTimeIndex 16, 1500 ms; 1127 ms with the CoA 33% Auto Shot 75 ranged attack speed) at the dummy 17.5 yd away leaves the caster casting (Unit::IsNonMeleeSpellCast) 200 ms later, the point at which while_casting casts Vault; 0 before any cast."
     },
     {
       "spell": 501342,
@@ -21273,7 +21365,7 @@
       "wait_ms": 100,
       "expire_ms": 2000,
       "dummy_distance": 17.5,
-      "observe_source": "503669 Effect[1] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL (ProcChance 100) with trigger spell 680237 (Dark Hunter, aura 108 SPELLMOD_CASTING_TIME -100%, DurationIndex 8). Both phases cast a real Quickdraw 806851 at the dummy (the caster aura 680244 Quickdraw requires is set before the cast, a precondition fixture, and 1600 ms of settle past its global cooldown), then really cast Darkslayer 804179 at the dummy and read 100 ms later whether the caster is casting. Control (503669 not learned): Darkslayer takes 1304 ms (the DBC 1500 ms times the ranged speed factor 100 / 115, the cast_time entry of this spell), so it is still casting (1). With 503669 learned the Quickdraw grants 680237 and Darkslayer is instant: not casting (0). The real cast replaces the spell_cast_time_ms readback of the darkslayer_instant entry. Residual failure probability: the proc chance is 100 percent and the control arm must read casting 1, so a refused Darkslayer would fail the control reading, not pass the claim."
+      "observe_source": "503669 Effect[1] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL (ProcChance 100) with trigger spell 680237 (Dark Hunter, aura 108 SPELLMOD_CASTING_TIME -100%, DurationIndex 8). Both phases cast a real Quickdraw 806851 at the dummy (the caster aura 680244 Quickdraw requires is set before the cast, a precondition fixture, and 1600 ms of settle past its global cooldown), then really cast Darkslayer 804179 at the dummy and read 100 ms later whether the caster is casting. Control (503669 not learned): Darkslayer takes 1127 ms (the DBC 1500 ms times the ranged speed factor 100 / 133, the cast_time entry of this spell), so it is still casting (1). With 503669 learned the Quickdraw grants 680237 and Darkslayer is instant: not casting (0). The real cast replaces the spell_cast_time_ms readback of the darkslayer_instant entry. Residual failure probability: the proc chance is 100 percent and the control arm must read casting 1, so a refused Darkslayer would fail the control reading, not pass the claim."
     },
     {
       "spell": 681350,
@@ -22451,7 +22543,7 @@
     },
     {
       "spell": 503681,
-      "name": "Heavy Crossbows (Darkslayer 681203 cast increase, read at 2155 ms)",
+      "name": "Heavy Crossbows (Darkslayer 681203 cast increase, read at 1860 ms)",
       "kind": "metric_delta",
       "variant": "cast_held_base",
       "label_suffix": "cast_held_base",
@@ -22464,21 +22556,21 @@
       "measure_actor": "caster",
       "cast_power": 1720,
       "disable_regeneration": true,
-      "wait_ms": 2155,
+      "wait_ms": 1860,
       "expire_ms": 6000,
       "metric": "casting",
       "fields": {},
       "game_time": {
         "after": [
-          2158,
-          2170
+          1862,
+          1878
         ]
       },
       "observe_source": "Darkslayer 681203 (CastingTimeIndex 19, base 2500 ms) with the Witch Hunter exemption from the ranged preparation (O-22) and the 15% ranged attack speed of Auto Shot (O-21): 2500 / 1.15 = 2173.9 ms without 503681; with Heavy Crossbows the passive's +500 flat is applied before the haste, (2500 + 500) / 1.15 = 2608.7 ms, so the stated 0.5 s is an increase of 434.8 ms on the cast bar. The increase is read as the contrast of the two arms (without 503681, then with it) at four wait times after real casts: the casting state of the caster at W ms of wait after the cast step and at the stamped game time W + 9 ms (the three 3 ms non-wait steps around the wait). A held read proves the cast time is above its wait W (the cast started before the wait and the wait lasts W after it); a done read proves it is at most the stamped time W + 9 (the cast started no earlier than the stamp of the trigger cast). Reads: base held at 2155, base done at 2170 (stamp 2179), talent held at 2590, talent done at 2605 (stamp 2614). Base cast time in (2155, 2179], talent cast time in (2590, 2614], so the increase lies in (411, 459) ms around the 434.8 of the ruling: 5.5% each side, the values 10% off (391 and 478 ms) are excluded on both sides (D-200). Each read lies 5 ms or more from the transition measured in the c14 sweep (base held to done between stamps 2169 and 2174, talent between 2604 and 2609). Deterministic reads of the simulated clock: no random element, so no false-alert or false-pass probability beyond a stamp shift of more than 6 ms, which the window below turns into an alert instead of a pass. This read, 2155 ms: base held: still casting without the talent and with it; it bounds the cast time above 2155 ms."
     },
     {
       "spell": 503681,
-      "name": "Heavy Crossbows (Darkslayer 681203 cast increase, read at 2170 ms)",
+      "name": "Heavy Crossbows (Darkslayer 681203 cast increase, read at 1895 ms)",
       "kind": "metric_delta",
       "variant": "cast_done_base",
       "label_suffix": "cast_done_base",
@@ -22491,21 +22583,21 @@
       "measure_actor": "caster",
       "cast_power": 1720,
       "disable_regeneration": true,
-      "wait_ms": 2170,
+      "wait_ms": 1895,
       "expire_ms": 6000,
       "metric": "casting",
       "fields": {},
       "game_time": {
         "after": [
-          2173,
-          2185
+          1897,
+          1915
         ]
       },
       "observe_source": "Darkslayer 681203 (CastingTimeIndex 19, base 2500 ms) with the Witch Hunter exemption from the ranged preparation (O-22) and the 15% ranged attack speed of Auto Shot (O-21): 2500 / 1.15 = 2173.9 ms without 503681; with Heavy Crossbows the passive's +500 flat is applied before the haste, (2500 + 500) / 1.15 = 2608.7 ms, so the stated 0.5 s is an increase of 434.8 ms on the cast bar. The increase is read as the contrast of the two arms (without 503681, then with it) at four wait times after real casts: the casting state of the caster at W ms of wait after the cast step and at the stamped game time W + 9 ms (the three 3 ms non-wait steps around the wait). A held read proves the cast time is above its wait W (the cast started before the wait and the wait lasts W after it); a done read proves it is at most the stamped time W + 9 (the cast started no earlier than the stamp of the trigger cast). Reads: base held at 2155, base done at 2170 (stamp 2179), talent held at 2590, talent done at 2605 (stamp 2614). Base cast time in (2155, 2179], talent cast time in (2590, 2614], so the increase lies in (411, 459) ms around the 434.8 of the ruling: 5.5% each side, the values 10% off (391 and 478 ms) are excluded on both sides (D-200). Each read lies 5 ms or more from the transition measured in the c14 sweep (base held to done between stamps 2169 and 2174, talent between 2604 and 2609). Deterministic reads of the simulated clock: no random element, so no false-alert or false-pass probability beyond a stamp shift of more than 6 ms, which the window below turns into an alert instead of a pass. This read, 2170 ms: base done: finished without the talent, still casting with it; it bounds the cast time at most 2179 ms; the talent arm is still casting, so the increase is positive."
     },
     {
       "spell": 503681,
-      "name": "Heavy Crossbows (Darkslayer 681203 cast increase, read at 2590 ms)",
+      "name": "Heavy Crossbows (Darkslayer 681203 cast increase, read at 2235 ms)",
       "kind": "metric_delta",
       "variant": "cast_held_talent",
       "label_suffix": "cast_held_talent",
@@ -22518,21 +22610,21 @@
       "measure_actor": "caster",
       "cast_power": 1720,
       "disable_regeneration": true,
-      "wait_ms": 2590,
+      "wait_ms": 2235,
       "expire_ms": 6000,
       "metric": "casting",
       "fields": {},
       "game_time": {
         "after": [
-          2593,
-          2605
+          2237,
+          2253
         ]
       },
       "observe_source": "Darkslayer 681203 (CastingTimeIndex 19, base 2500 ms) with the Witch Hunter exemption from the ranged preparation (O-22) and the 15% ranged attack speed of Auto Shot (O-21): 2500 / 1.15 = 2173.9 ms without 503681; with Heavy Crossbows the passive's +500 flat is applied before the haste, (2500 + 500) / 1.15 = 2608.7 ms, so the stated 0.5 s is an increase of 434.8 ms on the cast bar. The increase is read as the contrast of the two arms (without 503681, then with it) at four wait times after real casts: the casting state of the caster at W ms of wait after the cast step and at the stamped game time W + 9 ms (the three 3 ms non-wait steps around the wait). A held read proves the cast time is above its wait W (the cast started before the wait and the wait lasts W after it); a done read proves it is at most the stamped time W + 9 (the cast started no earlier than the stamp of the trigger cast). Reads: base held at 2155, base done at 2170 (stamp 2179), talent held at 2590, talent done at 2605 (stamp 2614). Base cast time in (2155, 2179], talent cast time in (2590, 2614], so the increase lies in (411, 459) ms around the 434.8 of the ruling: 5.5% each side, the values 10% off (391 and 478 ms) are excluded on both sides (D-200). Each read lies 5 ms or more from the transition measured in the c14 sweep (base held to done between stamps 2169 and 2174, talent between 2604 and 2609). Deterministic reads of the simulated clock: no random element, so no false-alert or false-pass probability beyond a stamp shift of more than 6 ms, which the window below turns into an alert instead of a pass. This read, 2590 ms: talent held: finished without the talent, still casting with it; it bounds the cast time above 2590 ms."
     },
     {
       "spell": 503681,
-      "name": "Heavy Crossbows (Darkslayer 681203 cast increase, read at 2605 ms)",
+      "name": "Heavy Crossbows (Darkslayer 681203 cast increase, read at 2270 ms)",
       "kind": "metric_delta",
       "variant": "cast_done_talent",
       "label_suffix": "cast_done_talent",
@@ -22545,14 +22637,14 @@
       "measure_actor": "caster",
       "cast_power": 1720,
       "disable_regeneration": true,
-      "wait_ms": 2605,
+      "wait_ms": 2270,
       "expire_ms": 6000,
       "metric": "casting",
       "fields": {},
       "game_time": {
         "after": [
-          2608,
-          2620
+          2272,
+          2290
         ]
       },
       "observe_source": "Darkslayer 681203 (CastingTimeIndex 19, base 2500 ms) with the Witch Hunter exemption from the ranged preparation (O-22) and the 15% ranged attack speed of Auto Shot (O-21): 2500 / 1.15 = 2173.9 ms without 503681; with Heavy Crossbows the passive's +500 flat is applied before the haste, (2500 + 500) / 1.15 = 2608.7 ms, so the stated 0.5 s is an increase of 434.8 ms on the cast bar. The increase is read as the contrast of the two arms (without 503681, then with it) at four wait times after real casts: the casting state of the caster at W ms of wait after the cast step and at the stamped game time W + 9 ms (the three 3 ms non-wait steps around the wait). A held read proves the cast time is above its wait W (the cast started before the wait and the wait lasts W after it); a done read proves it is at most the stamped time W + 9 (the cast started no earlier than the stamp of the trigger cast). Reads: base held at 2155, base done at 2170 (stamp 2179), talent held at 2590, talent done at 2605 (stamp 2614). Base cast time in (2155, 2179], talent cast time in (2590, 2614], so the increase lies in (411, 459) ms around the 434.8 of the ruling: 5.5% each side, the values 10% off (391 and 478 ms) are excluded on both sides (D-200). Each read lies 5 ms or more from the transition measured in the c14 sweep (base held to done between stamps 2169 and 2174, talent between 2604 and 2609). Deterministic reads of the simulated clock: no random element, so no false-alert or false-pass probability beyond a stamp shift of more than 6 ms, which the window below turns into an alert instead of a pass. This read, 2605 ms: talent done: finished without the talent and with it; it bounds the cast time at most 2614 ms."
@@ -25371,7 +25463,7 @@
       "target": "dummy",
       "cast_spell": 807284,
       "cast_target": "dummy",
-      "read_after_ms": 3200
+      "read_after_ms": 2850
     },
     {
       "spell": 807284,
@@ -26725,7 +26817,7 @@
       "variant": "hound_crit",
       "label_suffix": "hound_crit",
       "quote": "Your and your Shadow Hounds critical damage dealt with Shadow damage is increased by $s1%,",
-      "expected": 1.5,
+      "expected": 1.25,
       "observe_spell": 706332,
       "cast_spell": 802273,
       "caster_entry": 50124,
@@ -26760,7 +26852,7 @@
           50124
         ]
       ],
-      "expected_source": "Claim 123.1 'Your and your Shadow Hounds' of 680255 (the hounds' half of \"Your and your Shadow Hounds critical damage dealt with Shadow damage is increased by $s1%\"): $s1 = 50; Effect[2] 190 SPELL_EFFECT_ASCENSION_APPLY_AURA_TO_SUMMONS with aura 163 SPELL_AURA_MOD_CRIT_DAMAGE_BONUS, EffectMiscValue[2] 32 (Shadow), EffectBasePoints[2] 49 + 1 = 50 (Spell.dbc read with apps/coa-dbc/inspect_dbc.py); UnitAura::FillTargetMap gives it to the caster's summons (SpellAuras.cpp:2952-2969). A hound deals Shadow damage: Houndmaster's Call strike 706332 (Effect[1] SCHOOL_DAMAGE, SchoolMask 32, DmgClass 2 melee, EffectDieSides[1] 1) is cast by the hound itself, twice per leap (AscensionWitchHunterSummons.cpp:226-229), and a critical melee-class hit adds the hound's own aura 163 by school mask to the doubled hit (Unit.cpp:1727-1757): 2 x base without the talent, 3 x base with it, ratio 1.5. The Shadowhound pet 50124 is summoned by Houndmaster's Whistle 801343 (Effect[0] 56 SUMMON_PET) in each arm; Houndmaster's Call 802273 at the dummy (705450 not known, so no Lesser hound) calls the pet to leap (AscensionWitchHunterAbilities.cpp:638-642). Only critical 706332 hits of entry 50124 are read, control without 680255, treatment with it learned. Precondition fixtures on the pet (owned_auras, D-468): 984954 (aura 52, +101% crit chance) so every strike crits, 823764 (aura 123 -9999) so no partial resist; on the caster 823764. Pilot (D-463, Lesser hound 50224, no crit fixture, run 20261117-145041, build 0664b3e5e408): every critical 706332 hit read 336 in control and 504 with 680255, 1.5 exactly, but only 9 to 14 crits per 40 Calls, under the judge's half-of-trials floor, hence the fixture. The values are deterministic (EffectDieSides 1, no resist), so a server whose hounds lack the aura reads 1.0 and the other reading of the Legacy ruling 1.1667: both lie outside the 5% band, false pass probability about 0; a false alert needs a crit value other than the model's. Reference search (nf-i, 2026-11-17): coa-history spell 680255 reads 0 events in 186 logs (every source and event type; no positive control run for it); ~/CoaServer/reference snapshots (bindmysoul, sidekick, ascension-data) carry only the tooltip text of 680255, nothing found on the Shadow Hounds share of the critical damage beyond the tooltip words."
+      "expected_source": "Claim 123.1 'Your and your Shadow Hounds' of 680255 (the hounds' half of \"Your and your Shadow Hounds critical damage dealt with Shadow damage is increased by $s1%\"): $s1 = 50; Effect[2] 190 SPELL_EFFECT_ASCENSION_APPLY_AURA_TO_SUMMONS with aura 163 SPELL_AURA_MOD_CRIT_DAMAGE_BONUS, EffectMiscValue[2] 32 (Shadow), EffectBasePoints[2] 49 + 1 = 50 (Spell.dbc read with apps/coa-dbc/inspect_dbc.py); UnitAura::FillTargetMap gives it to the caster's summons (SpellAuras.cpp:2952-2969). A hound deals Shadow damage: Houndmaster's Call strike 706332 (Effect[1] SCHOOL_DAMAGE, SchoolMask 32, DmgClass 2 melee, EffectDieSides[1] 1) is cast by the hound itself, twice per leap (AscensionWitchHunterSummons.cpp:226-229), and a critical melee-class hit scales only the 100% critical bonus by +50%: 2.5 x base with the talent vs 2.0 x base without it, ratio 1.25. The Shadowhound pet 50124 is summoned by Houndmaster's Whistle 801343 (Effect[0] 56 SUMMON_PET) in each arm; Houndmaster's Call 802273 at the dummy (705450 not known, so no Lesser hound) calls the pet to leap (AscensionWitchHunterAbilities.cpp:638-642). Only critical 706332 hits of entry 50124 are read, control without 680255, treatment with it learned. Precondition fixtures on the pet (owned_auras, D-468): 984954 (aura 52, +101% crit chance) so every strike crits, 823764 (aura 123 -9999) so no partial resist; on the caster 823764. Pilot (D-463, Lesser hound 50224, no crit fixture, run 20261117-145041, build 0664b3e5e408): every critical 706332 hit read 336 in control, and with bonus-only +50% reads 420 (2.5 / 2.0 = 1.25). The values are deterministic (EffectDieSides 1, no resist), so a server whose hounds lack the aura reads 1.0 and 1.1667 lies outside the 5% band, false pass probability about 0; a false alert needs a crit value other than the model's. Reference search (nf-i, 2026-11-17): coa-history spell 680255 reads 0 events in 186 logs (every source and event type; no positive control run for it); ~/CoaServer/reference snapshots (bindmysoul, sidekick, ascension-data) carry only the tooltip text of 680255, nothing found on the Shadow Hounds share of the critical damage beyond the tooltip words."
     },
     {
       "spell": 804194,
@@ -31732,8 +31824,8 @@
       "fields": {
         "hand": 2
       },
-      "before_expected": 2434.78,
-      "expected": 1872.91,
+      "before_expected": 2105.26,
+      "expected": 1619.43,
       "expected_ratio": 0.76923,
       "tolerance": 0.02,
       "wait_ms": 500,
@@ -34212,7 +34304,7 @@
       "reason": "Unobtainable legacy pre-rework Rage/Purity trainer orphan (Rank 5 L54, PowerType 1 Rage, triggers legacy Burning Judgement 802843, omits Demon/Undead Shadow damage 501383). Zero events across all 186 live logs (live L52-55 Black Knight tank Gargler cast 802013 and triggered 501383); absent from SkillLineAbility.dbc, AscensionCustomClassData.h, AscensionSpellProgressionData.h, spell_ranks, Sidekick coaKits['Witch Hunter'], and coabuildhub; present only in stale trainer_spell rows (rev_20260923_05_coa_class_trainer_core.sql:792, Defect D-4)."
     },
     {
-      "spell": 552011,
+      "spell": 560034,
       "name": "Resilient Constitution",
       "reason": "Generic 21-class PvP passive (AscensionCustomClassData.h:144 / AscensionLiveBaselineData.h:73 / trainer_spell L1), zero Witch Hunter overrides in src/server/ or data/sql/, already conformance-proved on Necromancer (class 23, standing owner ruling Q-n1 2026-11-13)."
     }

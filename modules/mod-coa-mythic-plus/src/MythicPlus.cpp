@@ -72,6 +72,7 @@
 #include "AscensionDungeonRelease.h"
 #include "AscensionSpecLoot.h"
 #include "CoADungeonCompletion.h"
+#include "CoADungeonTuning.h"
 #include "CoAEconomyLog.h"
 #include "SpellAuras.h"
 #include "SpellMgr.h"
@@ -153,6 +154,7 @@ namespace
     // dungeons show 2191077's Rallying Cry 2191074 and 2191080.
     constexpr uint32 AFFIX_AVENGER = 80044;
     constexpr uint32 AFFIX_PACK_TACTICS = 80054;
+    constexpr uint32 SPELL_PACK_TACTICS_ALLIES = 80055;
     constexpr std::array<uint32, 3> AVENGER_BY_EXPANSION = { 2191077, 2191078, 2191079 };
 
     struct Run
@@ -182,6 +184,8 @@ namespace
         std::set<uint32> encounters;    // client encounter ids (DungeonEncounterExtra.dbc)
         bool finalKilled = false;
         uint32 champions = 0;           // Mythic Champions killed
+        uint32 deaths = 0;
+        uint32 deathPenaltyMs = 0;
         uint32 championsPlaced = 0;
         uint32 championsRequired = 0;
         BrickCause brick = BrickCause::NONE;
@@ -216,7 +220,19 @@ namespace
 
     // ---------------------------------------------------------------- config
 
+    std::atomic<int32> g_stageOverride { -1 };
+
+    uint32 ReleaseStage()
+    {
+        int32 const forced = g_stageOverride;
+        return uint32(std::clamp<int32>(forced >= 0 ? forced : sConfigMgr->GetOption<int32>("MythicPlus.ReleaseStage", 0), 0, 4));
+    }
+
+    uint32 MaxKeystoneLevel() { return ReleaseStage() * 10; }
+
     bool Enabled() { return sConfigMgr->GetOption<bool>("MythicPlus.Enable", true); }
+    bool CanStartRuns() { return Enabled() && ReleaseStage() > 0; }
+    bool EdrimWaitingForRelease() { return Enabled() && ReleaseStage() == 0; }
     int32 RequiredDifficulty() { return sConfigMgr->GetOption<int32>("MythicPlus.RequiredDifficulty", 2); }
     uint32 MaxExpansion() { return sConfigMgr->GetOption<uint32>("MythicPlus.MaxExpansion", 0); }
 
@@ -266,6 +282,19 @@ namespace
         player->SendDirectMessage(&data);
     }
 
+    uint32 DeathPenaltySeconds()
+    {
+        return sConfigMgr->GetOption<uint32>("MythicPlus.DeathPenaltySeconds", 5);
+    }
+
+    void SendDeaths(Player* player, Run const& run)
+    {
+        WorldPacket packet;
+        ChatHandler::BuildChatPacket(packet, CHAT_MSG_WHISPER, LANG_ADDON, player, player,
+            Acore::StringFormat("COAMythic\tDEATHS\t{}\t{}", run.deaths, run.deathPenaltyMs / IN_MILLISECONDS));
+        player->SendDirectMessage(&packet);
+    }
+
     // Everything a client needs to show a run it joins in the middle.
     void SendFullRun(Player* player, Run const& run)
     {
@@ -273,6 +302,7 @@ namespace
         SendState(player, run, run.state == STATE_COUNTDOWN ? STATE_RUNNING : run.state);
         SendProgress(player, run);
         SendTimer(player, run);
+        SendDeaths(player, run);
     }
 
     template<class F>
@@ -370,6 +400,8 @@ namespace
     // A random keystone at this level. 0 when no dungeon has a key for it.
     uint32 RandomKeystone(uint32 level)
     {
+        if (Enabled())
+            level = std::min(level, MaxKeystoneLevel());
         std::vector<uint32> pool = Data::Instance().GetKeyPool(level, MaxExpansion());
         std::set<uint32> const excluded = ExcludedDungeons();
         std::erase_if(pool, [&excluded](uint32 lfgId) { return excluded.count(lfgId) != 0; });
@@ -504,7 +536,7 @@ namespace
     float WingForcesFactor(uint32 lfgId)
     {
         std::istringstream in(sConfigMgr->GetOption<std::string>("MythicPlus.Forces.WingFactor",
-            "3320:0.626 2038:1.333"));
+            "3320:0.626 2038:1.333 2032:1.05"));
         std::string pair;
         while (in >> pair)
         {
@@ -683,6 +715,7 @@ namespace
         for (uint32 affix : run.affixes)
             if (uint32 spell = PlayerAffixSpell(affix))
                 player->RemoveAurasDueToSpell(spell);
+        player->RemoveOwnedAura(SPELL_PACK_TACTICS_ALLIES, player->GetGUID());
     }
 
     // ---------------------------------------------------------------- wings
@@ -712,6 +745,11 @@ namespace
         }
         if (RequiredDifficulty() >= 0 && int32(map->GetDifficulty()) != RequiredDifficulty())
             return "Keystones only work on Mythic difficulty.";
+        if (key->level > MaxKeystoneLevel())
+        {
+            detail = Acore::StringFormat("{} for now. Edrim Skysong can lower your keystone.", MaxKeystoneLevel());
+            return "Keystones only go up to level";
+        }
         if (Group* group = player->GetGroup())
         {
             if (!group->IsLeader(player->GetGUID()))
@@ -751,16 +789,63 @@ namespace
     {
         uint32 coins = 0;
         uint32 caches = 0;
+        uint32 coinCap = 0;
+        uint32 cacheCap = 0;
     };
+
+    int64 DaysFromCivil(int32 year, uint32 month, uint32 day)
+    {
+        year -= month <= 2;
+        int32 const era = (year >= 0 ? year : year - 399) / 400;
+        uint32 const yoe = uint32(year - era * 400);
+        uint32 const doy = (153 * (month + (month > 2 ? -3 : 9)) + 2) / 5 + day - 1;
+        uint32 const doe = yoe * 365 + yoe / 4 - yoe / 100 + doy;
+        return int64(era) * 146097 + int64(doe) - 719468;
+    }
+
+    uint32 CalendarWeekToCapWeek(uint32 calendarWeek)
+    {
+        uint32 const week = calendarWeek / 100;
+        int32 const year = 2000 + int32(calendarWeek % 100);
+        if (!week || week > 53)
+            return 0;
+        auto firstMonday = [](int32 isoYear)
+        {
+            int64 const january4 = DaysFromCivil(isoYear, 1, 4);
+            return january4 - (january4 + 3) % 7;
+        };
+        int64 const tuesday = firstMonday(year) + int64(week - 1) * 7 + 1;
+        if (tuesday >= firstMonday(year + 1))
+            return 0;
+        return uint32((tuesday - 5) / 7);
+    }
+
+    uint32 CapStartWeek()
+    {
+        if (uint32 const configured = sConfigMgr->GetOption<uint32>("MythicPlus.Caps.StartWeek", 0))
+            if (uint32 const week = CalendarWeekToCapWeek(configured))
+                return std::min(week, CurrentWeek());
+        if (QueryResult result = CharacterDatabase.Query("SELECT MIN(week) FROM coa_mythic_weekly"))
+            if (!(*result)[0].IsNull())
+                return std::min((*result)[0].Get<uint32>(), CurrentWeek());
+        return CurrentWeek();
+    }
+
+    uint32 WeeklyCoinCap() { return sConfigMgr->GetOption<uint32>("MythicPlus.Coins.WeeklyCap", 5500); }
+    uint32 WeeklyCacheCap() { return sConfigMgr->GetOption<uint32>("MythicPlus.Caches.WeeklyCap", 80); }
 
     Weekly GetWeekly(ObjectGuid guid)
     {
         Weekly weekly;
-        if (QueryResult result = CharacterDatabase.Query("SELECT coins, caches FROM coa_mythic_weekly WHERE guid = {} AND week = {}",
-            guid.GetCounter(), CurrentWeek()))
+        uint32 const startWeek = CapStartWeek();
+        uint32 const weeks = CurrentWeek() - startWeek + 1;
+        weekly.coinCap = WeeklyCoinCap() * weeks;
+        weekly.cacheCap = WeeklyCacheCap() * weeks;
+        if (QueryResult result = CharacterDatabase.Query("SELECT COALESCE(SUM(coins), 0), COALESCE(SUM(caches), 0) "
+            "FROM coa_mythic_weekly WHERE guid = {} AND week >= {}", guid.GetCounter(), startWeek))
         {
-            weekly.coins = (*result)[0].Get<uint32>();
-            weekly.caches = (*result)[1].Get<uint32>();
+            weekly.coins = uint32((*result)[0].Get<uint64>());
+            weekly.caches = uint32((*result)[1].Get<uint64>());
         }
         return weekly;
     }
@@ -771,9 +856,6 @@ namespace
             "ON DUPLICATE KEY UPDATE coins = coins + VALUES(coins), caches = caches + VALUES(caches)",
             guid.GetCounter(), CurrentWeek(), coins, caches);
     }
-
-    uint32 WeeklyCoinCap() { return sConfigMgr->GetOption<uint32>("MythicPlus.Coins.WeeklyCap", 5500); }
-    uint32 WeeklyCacheCap() { return sConfigMgr->GetOption<uint32>("MythicPlus.Caches.WeeklyCap", 80); }
 
     // Highest keystone level a character finished in time.
     uint32 GetBestLevel(ObjectGuid guid)
@@ -810,7 +892,7 @@ namespace
             : sConfigMgr->GetOption<uint32>("MythicPlus.CoinItem", 1414500);
         uint32 const perLevel = sConfigMgr->GetOption<uint32>("MythicPlus.CoinsPerLevel", 50);
         Weekly const weekly = GetWeekly(player->GetGUID());
-        uint32 const cap = WeeklyCoinCap();
+        uint32 const cap = weekly.coinCap;
         uint32 const base = perLevel * level;
         uint32 const bonus = base * bonusPercent / 100;
         if (bonus)
@@ -1048,17 +1130,20 @@ namespace
         }
 
         run.state = timed ? STATE_TIMED : STATE_OVERTIME;
+        if (map->IsCombatLoggingEnabled())
+            sScriptMgr->OnCombatLogMythicPlusEnd(map, true, timed, run.elapsedMs, run.forces, run.dungeon.forcesTotal);
         // Out of time: no cache and no coins.
         uint32 caches = upgrade;
-        uint32 const newLevel = timed ? run.level + upgrade : std::max<uint32>(1, run.level - 1);
+        uint32 const newLevel = timed ? std::min(run.level + upgrade, MaxKeystoneLevel())
+            : std::max<uint32>(1, run.level - 1);
         float const timeLeft = limit && timed ? float(limit - run.elapsedMs) / limit : 0.0f;
         bool const firstTime = timed && run.level > GetBestLevel(run.owner);
         uint32 const bonusPercent = firstTime ? FirstTimeBonusPercent(timeLeft) : 0;
         if (timed)
             SetBestLevel(run.owner, run.level);
 
-        LOG_INFO("module", "Mythic+: instance {} map {} +{} done in {} s of {} s, upgrade +{}",
-            run.instanceId, run.mapId, run.level, run.elapsedMs / 1000, limit / 1000, upgrade);
+        LOG_INFO("module", "Mythic+: instance {} map {} +{} done in {} s of {} s, {} deaths, upgrade +{}",
+            run.instanceId, run.mapId, run.level, run.elapsedMs / 1000, limit / 1000, run.deaths, upgrade);
 
         CoAResurrectDeadPlayers(map);
         ClearRunSpawns(map);
@@ -1097,9 +1182,15 @@ namespace
                 else
                 {
                     ReplaceKeystone(player, run.keystoneItem, nextKey);
-                    if (timed)
+                    if (timed && newLevel == run.level)
                         ChatHandler(player->GetSession()).PSendSysMessage(
-                            "Mythic+: keystone upgraded +{}, now level {}.", upgrade, newLevel);
+                            "Mythic+: your keystone stays at level {}, the highest level for now.", newLevel);
+                    else if (timed && newLevel < run.level)
+                        ChatHandler(player->GetSession()).PSendSysMessage(
+                            "Mythic+: you finished in time, but the current release stage lowers your keystone to level {}.", newLevel);
+                    else if (timed)
+                        ChatHandler(player->GetSession()).PSendSysMessage(
+                            "Mythic+: keystone upgraded +{}, now level {}.", newLevel - run.level, newLevel);
                     else
                         ChatHandler(player->GetSession()).PSendSysMessage(
                             "Mythic+: out of time, keystone drops to level {}.", newLevel);
@@ -1151,6 +1242,9 @@ namespace
             ? "Mythic+: a group member left, the keystone is depleted."
             : "Mythic+: the keystone's owner left, the keystone is depleted.";
         run.state = STATE_INACTIVE;
+        if (!countdown && map->IsCombatLoggingEnabled())
+            sScriptMgr->OnCombatLogMythicPlusEnd(map, false, false, run.elapsedMs, run.forces,
+                run.dungeon.forcesTotal);
         ClearRunSpawns(map);
         Deplete(run);
         LOG_INFO("module", "Mythic+: instance {} map {} +{} bricked after {} s: {}",
@@ -1217,6 +1311,7 @@ namespace
         run.state = STATE_COUNTDOWN;
         run.countdownMs = COUNTDOWN_MS;
         Ascension::BattleResurrection::StartMythicPlusRun(map);
+        DungeonTuning::OnMythicPlusStart(map);
         ScaleForces(map->GetId(), uint32(map->GetDifficulty()), run);
 
 
@@ -1271,7 +1366,7 @@ namespace
     bool HandleActivate(WorldSession* session, WorldPacket const& /*packet*/)
     {
         Player* player = session->GetPlayer();
-        if (!player || !Enabled())
+        if (!player || !CanStartRuns())
             return true;
         LOG_INFO("module", "Mythic+: {} pressed Start Keystone (CMSG 0x0527) on map {}", player->GetName(), player->GetMapId());
 
@@ -1428,6 +1523,9 @@ public:
                 return;
             }
             run->state = STATE_RUNNING;
+            if (map->IsCombatLoggingEnabled())
+                sScriptMgr->OnCombatLogMythicPlusStart(map, run->lfgId, run->level, run->affixes,
+                    run->dungeon.timeLimitMs, run->dungeon.forcesTotal);
             ForEachPlayer(map, [run](Player* p)
             {
                 p->SetControlled(false, UNIT_STATE_ROOT);
@@ -1489,7 +1587,19 @@ class coa_mythic_plus_player : public PlayerScript
 {
 public:
     coa_mythic_plus_player() : PlayerScript("coa_mythic_plus_player",
-        { PLAYERHOOK_ON_PLAYER_RESURRECT, PLAYERHOOK_ON_LOGIN, PLAYERHOOK_ON_UPDATE, PLAYERHOOK_ON_MAP_CHANGED }) { }
+        { PLAYERHOOK_ON_PLAYER_RESURRECT, PLAYERHOOK_ON_LOGIN, PLAYERHOOK_ON_UPDATE, PLAYERHOOK_ON_MAP_CHANGED,
+          PLAYERHOOK_CAN_PLAYER_USE_PRIVATE_CHAT }) { }
+
+    bool OnPlayerCanUseChat(Player* player, uint32 type, uint32 language, std::string& message, Player* receiver) override
+    {
+        if (type != CHAT_MSG_WHISPER || language != LANG_ADDON || receiver != player || message != "COAMythic\tSYNC")
+            return true;
+        Map* map = player->FindMap();
+        std::lock_guard<std::recursive_mutex> guard(g_lock);
+        if (Run* run = map && map->IsDungeon() && !map->IsRaid() ? RunFor(map) : nullptr; run && run->Scaled())
+            SendDeaths(player, *run);
+        return false;
+    }
 
     void OnPlayerMapChanged(Player* player) override
     {
@@ -1724,8 +1834,33 @@ public:
         return RefusesToFight(target);
     }
 
+    void ChargeDeath(Player* player)
+    {
+        Map* map = player->FindMap();
+        if (!Enabled() || !map || !map->IsDungeon() || map->IsRaid())
+            return;
+        std::lock_guard<std::recursive_mutex> guard(g_lock);
+        Run* run = RunFor(map);
+        if (!run || run->state != STATE_RUNNING)
+            return;
+        uint32 const penaltyMs = DeathPenaltySeconds() * IN_MILLISECONDS;
+        ++run->deaths;
+        run->elapsedMs += penaltyMs;
+        run->deathPenaltyMs += penaltyMs;
+        ForEachPlayer(map, [run](Player* p)
+        {
+            SendTimer(p, *run);
+            SendDeaths(p, *run);
+        });
+    }
+
     void OnUnitDeath(Unit* unit, Unit* /*killer*/) override
     {
+        if (Player* player = unit->ToPlayer())
+        {
+            ChargeDeath(player);
+            return;
+        }
         Creature* creature = unit->ToCreature();
         if (!creature || !Enabled())
             return;
@@ -1818,7 +1953,7 @@ private:
     // The final boss of a Mythic dungeon gives a +1 key to those without one.
     static void FirstKey(Map* map, DungeonEncounter const* encounter)
     {
-        if (!encounter || !encounter->lastEncounterDungeon)
+        if (!encounter || !encounter->lastEncounterDungeon || ReleaseStage() == 0)
             return;
         if (!sConfigMgr->GetOption<bool>("MythicPlus.FirstKey.Enable", true))
         {
@@ -1944,8 +2079,13 @@ public:
     void OnSpellCast(Spell* spell, Unit* caster, SpellInfo const* spellInfo, bool /*skipCheck*/) override
     {
         Player* player = caster ? caster->ToPlayer() : nullptr;
-        if (!player || !spellInfo || spellInfo->Id != SPELL_ACTIVATE_KEYSTONE || !Enabled())
+        if (!player || !spellInfo || spellInfo->Id != SPELL_ACTIVATE_KEYSTONE)
             return;
+        if (!CanStartRuns())
+        {
+            ChatHandler(player->GetSession()).SendSysMessage("Mythic+: keystones cannot be used yet.");
+            return;
+        }
         uint32 item = spell && spell->m_CastItem ? spell->m_CastItem->GetEntry() : 0;
         if (!item)
             return;
@@ -2010,10 +2150,10 @@ public:
             if (itr == MYTHICAL_CACHES.end())
                 return false;
             Weekly const weekly = GetWeekly(player->GetGUID());
-            if (weekly.caches >= WeeklyCacheCap())
+            if (weekly.caches >= weekly.cacheCap)
             {
-                ChatHandler(player->GetSession()).PSendSysMessage("You have opened {} of {} Mythical Caches this week.",
-                    weekly.caches, WeeklyCacheCap());
+                ChatHandler(player->GetSession()).PSendSysMessage("You have opened {} of {} Mythical Caches so far.",
+                    weekly.caches, weekly.cacheCap);
                 return true;
             }
             rewards.push_back(RandomForSpecialization(player, g_mythicItems[uint32(itr - MYTHICAL_CACHES.begin()) + 1]));
@@ -2045,8 +2185,9 @@ public:
         if (!spoils)
         {
             AddWeekly(player->GetGUID(), 0, 1);
-            ChatHandler(player->GetSession()).PSendSysMessage("Mythical Caches opened this week: {} / {}.",
-                GetWeekly(player->GetGUID()).caches, WeeklyCacheCap());
+            Weekly const weekly = GetWeekly(player->GetGUID());
+            ChatHandler(player->GetSession()).PSendSysMessage("Mythical Caches opened: {} / {}.",
+                weekly.caches, weekly.cacheCap);
         }
         return true;
     }
@@ -2094,6 +2235,7 @@ namespace
     constexpr uint32 EDRIM_VENDOR_BASE = 9416000;     // + slot group, see rev_20261006_40_mythic_vendors_local.sql
     constexpr uint32 MARK_VENDOR = 9414500;           // Mark of Triumph items; + slot group: Heroic Dungeon items
     constexpr uint32 TEXT_EDRIM = 9416000;
+    constexpr uint32 TEXT_EDRIM_NOT_YET = 9416001;
     constexpr uint32 TEXT_MARKUS = 9414500;
     constexpr uint32 MARKUS_ICON_SIZE = 48;
     constexpr uint32 MARKUS_ICON_RISE = 3;
@@ -2220,23 +2362,35 @@ namespace
         return player->GetItemByGuid(ObjectGuid::Create<HighGuid::Item>(lowGuid));
     }
 
+    void KeepPermanentEnchant(Player* player, Item* item, uint32 enchant)
+    {
+        if (!item || !enchant)
+            return;
+        player->ApplyEnchantment(item, PERM_ENCHANTMENT_SLOT, false);
+        item->SetEnchantment(PERM_ENCHANTMENT_SLOT, enchant, 0, 0);
+        player->ApplyEnchantment(item, PERM_ENCHANTMENT_SLOT, true);
+    }
+
     // Swaps the item for its next version in the same place.
     void ReplaceItem(Player* player, Item* item, uint32 newEntry)
     {
         uint8 const bag = item->GetBagSlot();
         uint8 const slot = item->GetSlot();
         bool const equipped = item->IsEquipped();
+        uint32 const enchant = item->GetEnchantmentId(PERM_ENCHANTMENT_SLOT);
         CoAEconomyRow const tag = CoAEconomyLog::Tag(CoAEconomyEvent::Reward, CoAGrantSource::MythicPlus, item->GetEntry(), 1);
         player->DestroyItem(bag, slot, true);
         if (equipped)
         {
-            CoAEconomyLog::Gained(player, tag, player->EquipNewItem(slot, newEntry, true), 1);
+            Item* upgraded = player->EquipNewItem(slot, newEntry, true);
+            KeepPermanentEnchant(player, upgraded, enchant);
+            CoAEconomyLog::Gained(player, tag, upgraded, 1);
             return;
         }
         CoAEconomyLog::GainScope scope(player, tag);
         ItemPosCountVec dest;
         if (player->CanStoreNewItem(bag, slot, dest, newEntry, 1) == EQUIP_ERR_OK)
-            player->StoreNewItem(dest, newEntry, true);
+            KeepPermanentEnchant(player, player->StoreNewItem(dest, newEntry, true), enchant);
         else
             Give(player, newEntry, 1);
     }
@@ -2270,9 +2424,9 @@ namespace
         }
         uint32 const value = RecycleValue(itr->second.second);
         Weekly const weekly = GetWeekly(player->GetGUID());
-        if (weekly.coins + value > WeeklyCoinCap())
+        if (weekly.coins + value > weekly.coinCap)
         {
-            ChatHandler(player->GetSession()).PSendSysMessage("You have reached the weekly cap of {} Mythic Coins.", WeeklyCoinCap());
+            ChatHandler(player->GetSession()).PSendSysMessage("You have reached the cap of {} Mythic Coins.", weekly.coinCap);
             return false;
         }
         CoAEconomyLog::GainScope scope(player, CoAEconomyLog::Tag(CoAEconomyEvent::Reward, CoAGrantSource::MythicPlus,
@@ -2281,6 +2435,12 @@ namespace
         Give(player, sConfigMgr->GetOption<uint32>("MythicPlus.CoinItem", 1414500), value);
         AddWeekly(player->GetGUID(), value, 0);
         return true;
+    }
+
+    uint32 UpgradeCap(Player* player)
+    {
+        uint32 const best = GetBestLevel(player->GetGUID());
+        return Enabled() ? std::min(best, MaxKeystoneLevel()) : best;
     }
 
     uint32 CarriedKeystone(Player* player)
@@ -2314,12 +2474,20 @@ public:
 
     bool OnGossipHello(Player* player, Creature* creature) override
     {
+        if (EdrimWaitingForRelease())
+        {
+            ClearGossipMenuFor(player);
+            SendGossipMenuFor(player, TEXT_EDRIM_NOT_YET, creature->GetGUID());
+            return true;
+        }
         ShowMain(player, creature);
         return true;
     }
 
     bool OnGossipSelect(Player* player, Creature* creature, uint32 sender, uint32 action) override
     {
+        if (EdrimWaitingForRelease())
+            return OnGossipHello(player, creature);
         ClearGossipMenuFor(player);
         std::lock_guard<std::recursive_mutex> guard(g_lock);
         switch (sender)
@@ -2362,9 +2530,9 @@ private:
     {
         Weekly const weekly = GetWeekly(player->GetGUID());
         AddGossipItemFor(player, GOSSIP_ICON_MONEY_BAG, Opt("inv_legion_chest_legionfall", Acore::StringFormat("Mythical Caches Opened: {} / {}", weekly.caches,
-            WeeklyCacheCap()), 30), MENU_MAIN, 0);
+            weekly.cacheCap), 30), MENU_MAIN, 0);
         AddGossipItemFor(player, GOSSIP_ICON_MONEY_BAG, Opt("timelesscoin", Acore::StringFormat("Mythic Coins Obtained: {} / {}", weekly.coins,
-            WeeklyCoinCap()), 30), MENU_MAIN, 0);
+            weekly.coinCap), 30), MENU_MAIN, 0);
         AddGossipItemFor(player, GOSSIP_ICON_BATTLE, Opt("inv_relics_hourglass", Acore::StringFormat("Highest Mythic Level Completed: {}\n",
             GetBestLevel(player->GetGUID())), 30), MENU_MAIN, 0);
     }
@@ -2375,7 +2543,7 @@ private:
         AddInfo(player);
         AddGossipItemFor(player, GOSSIP_ICON_VENDOR, Opt("inv__faction_championsofazeroth", "Purchase Items"), MENU_PURCHASE, 0);
         AddGossipItemFor(player, GOSSIP_ICON_INTERACT_1, Opt("garrison_greenarmorupgrade", "Upgrade Items"), MENU_UPGRADE, 0);
-        uint32 const highest = std::min(HighestOwnedLevel(player), GetBestLevel(player->GetGUID()));
+        uint32 const highest = std::min(HighestOwnedLevel(player), UpgradeCap(player));
         uint32 count = 0, cost = 0;
         UpgradeAllPlan(player, highest, count, cost);
         if (count)
@@ -2403,7 +2571,7 @@ private:
     {
         ClearGossipMenuFor(player);
         AddInfo(player);
-        uint32 const cap = GetBestLevel(player->GetGUID());
+        uint32 const cap = UpgradeCap(player);
         ForEachOwnedItem(player, true, [&](Item* item)
         {
             uint32 nextLevel = 0;
@@ -2449,7 +2617,7 @@ private:
     {
         uint32 nextLevel = 0;
         uint32 const next = NextLevelItem(item->GetEntry(), nextLevel);
-        if (!next || nextLevel > GetBestLevel(player->GetGUID()) || !PayCoins(player, UpgradeCost(nextLevel)))
+        if (!next || nextLevel > UpgradeCap(player) || !PayCoins(player, UpgradeCost(nextLevel)))
             return;
         ReplaceItem(player, item, next);
     }
@@ -2472,7 +2640,7 @@ private:
 
     static void UpgradeAll(Player* player)
     {
-        uint32 const target = std::min(HighestOwnedLevel(player), GetBestLevel(player->GetGUID()));
+        uint32 const target = std::min(HighestOwnedLevel(player), UpgradeCap(player));
         uint32 count = 0, cost = 0;
         UpgradeAllPlan(player, target, count, cost);
         if (!count || !PayCoins(player, cost))
@@ -2680,7 +2848,7 @@ public:
 
     bool OnPlayerCanSellItem(Player* player, Item* item, Creature* creature) override
     {
-        if (!creature || creature->GetEntry() != NPC_EDRIM)
+        if (!creature || creature->GetEntry() != NPC_EDRIM || EdrimWaitingForRelease())
             return true;
         std::lock_guard<std::recursive_mutex> guard(g_lock);
         auto itr = g_chainOf.find(item->GetEntry());
@@ -3031,6 +3199,7 @@ public:
             { "affixes",  HandleAffixes,  SEC_PLAYER,        Console::Yes },
             { "clearkeys", HandleClearKeys, SEC_PLAYER,       Console::No },
             { "week",     HandleWeek,     SEC_ADMINISTRATOR, Console::Yes },
+            { "stage",    HandleStage,    SEC_ADMINISTRATOR, Console::Yes },
             { "keyrandom", HandleKeyRandom, SEC_GAMEMASTER,   Console::No },
             { "setchampionpos", HandleSetChampionPos, SEC_GAMEMASTER, Console::No },
             { "champions", HandleChampions, SEC_GAMEMASTER,   Console::No },
@@ -3042,6 +3211,7 @@ public:
             { "wings",    HandleWings,    SEC_ADMINISTRATOR, Console::Yes },
             { "setbest",  HandleSetBest,  SEC_ADMINISTRATOR, Console::Yes },
             { "elapsed",  HandleElapsed,  SEC_ADMINISTRATOR, Console::Yes },
+            { "deathpenalty", HandleDeathPenalty, SEC_ADMINISTRATOR, Console::Yes },
         };
         static ChatCommandTable commandTable =
         {
@@ -3074,10 +3244,10 @@ public:
             handler->SendSysMessage("No keystone run in this instance.");
             return true;
         }
-        handler->PSendSysMessage("Mythic+ +{} lfg {} state {}: {} / {} s, forces {} / {}, encounters {} / {} (final {})",
+        handler->PSendSysMessage("Mythic+ +{} lfg {} state {}: {} / {} s, forces {} / {}, encounters {} / {} (final {}), deaths {}",
             run->level, run->lfgId, uint32(run->state), run->elapsedMs / 1000, run->dungeon.timeLimitMs / 1000,
             run->forces, run->dungeon.forcesTotal, uint32(run->encounters.size()), run->dungeon.encountersRequired,
-            run->finalKilled ? "down" : "alive");
+            run->finalKilled ? "down" : "alive", run->deaths);
         handler->PSendSysMessage("Week {}, affixes: {}", run->rotation, AffixNames(run->affixes));
         handler->PSendSysMessage("Forces: {} in this wing, each kill x{:.2f}", run->forcesAvailable, run->forcesScale);
         return true;
@@ -3094,6 +3264,14 @@ public:
 
     // .mythic week [n]: use the affixes of week n (0-52) for new runs; without
     // n back to the calendar. The client still shows the calendar week.
+    static bool HandleStage(ChatHandler* handler, Optional<int32> stage)
+    {
+        g_stageOverride = stage ? std::clamp<int32>(*stage, -1, 4) : -1;
+        handler->PSendSysMessage("Mythic+ release stage: {}{}, keystones and upgrades up to level {}", ReleaseStage(),
+            g_stageOverride < 0 ? " (config)" : " (forced)", MaxKeystoneLevel());
+        return true;
+    }
+
     static bool HandleWeek(ChatHandler* handler, Optional<int32> week)
     {
         std::lock_guard<std::recursive_mutex> guard(g_lock);
@@ -3181,6 +3359,19 @@ public:
             return false;
         CharacterDatabase.DirectExecute("REPLACE INTO coa_mythic_best (guid, level) VALUES ({}, {})", target->GetGUID().GetCounter(), level);
         handler->PSendSysMessage("Highest Mythic Level Completed of {}: {}", target->GetName(), level);
+        return true;
+    }
+
+    static bool HandleDeathPenalty(ChatHandler* handler, Optional<uint32> expected)
+    {
+        uint32 const seconds = DeathPenaltySeconds();
+        if (expected && *expected != seconds)
+        {
+            handler->SendErrorMessage("MythicPlus.DeathPenaltySeconds is {}; expected {}.", seconds, *expected);
+            return false;
+        }
+
+        handler->PSendSysMessage("MythicPlus.DeathPenaltySeconds is {}.", seconds);
         return true;
     }
 

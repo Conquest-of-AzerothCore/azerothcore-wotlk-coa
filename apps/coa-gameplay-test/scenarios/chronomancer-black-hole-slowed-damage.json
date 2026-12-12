@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "name": "Black Hole raises Melt Reality and Unmake damage by 15% against slowed enemies (#786)",
-  "contract": "#786: Black Hole 707557 reads 'Increases the damage of Chromatic Shard, Melt Reality and Unmake by $s1% against slowed enemies.' Its only effect is aura 112 with EffectMiscValue 20007 (the class-mask aura-state damage selector the core already converts to aura 303 for Ravager, Hunting Tactics and others), EffectMiscValueB 26, EffectBasePoints 14 + DieSides 1 = 15 and EffectSpellClassMask [0, 33554944, 0] in family 28, which is exactly Melt Reality's word-1 bit 512 (806335 and ranks) plus Unmake's word-1 bit 33554432 (503784 and ranks). State 26 means a slowed target on every client record that carries it: Reckless Assault 804610, The Time Has Come 572879 and Shard of True Ice 805425 all describe the same selector as 'against slowed enemies/targets', and Felsworn's Reckless Assault is already scored as SPELL_AURA_MOD_DECREASE_SPEED. Before the fix the effect was never converted and AuraStateType has no state 26, so the bonus never applied. The query is the native spell_damage_done on each DoT's periodic path (Unit::SpellPctDamageModsDone folds aura 303 into the done multiplier), against two identical dummies of which only one carries Slow 31589 (aura 33 SPELL_AURA_MOD_DECREASE_SPEED). Before Black Hole is learned the slow changes nothing; after it, both masked DoTs gain exactly 15% against the slowed dummy only, and Timerend 801291 (word-1 bit 16777216, outside the mask) gains nothing. Chromatic Shard is named by the tooltip but is not in the mask and is not asserted.",
+  "name": "Black Hole raises Chromatic Shard, Melt Reality and Unmake damage by 15% against slowed enemies (#786)",
+  "contract": "#786: Black Hole 707557 reads 'Increases the damage of Chromatic Shard, Melt Reality and Unmake by $s1% against slowed enemies.' Its only effect is aura 112 with EffectMiscValue 20007 (the class-mask aura-state damage selector the core already converts to aura 303 for Ravager, Hunting Tactics and others), EffectMiscValueB 26, EffectBasePoints 14 + DieSides 1 = 15 and EffectSpellClassMask [0, 33554944, 0] in family 28, which is exactly Melt Reality's word-1 bit 512 (806335 and ranks) plus Unmake's word-1 bit 33554432 (503784 and ranks). The tooltip also names Chromatic Shard, which shares no bit with that mask (its ranks carry [2048, 4096, 33554432]); the owner's answer A to Q-ch-5 follows the text, so ApplyBlackHoleSlowedDamageContract adds word-2 bit 33554432, carried in family 28 by exactly the nine Chromatic Shard ranks (801292, 501836-501840, 574346, 567543, 567544) and by no other spell. State 26 means a slowed target on every client record that carries it: Reckless Assault 804610, The Time Has Come 572879 and Shard of True Ice 805425 all describe the same selector as 'against slowed enemies/targets', and Felsworn's Reckless Assault is already scored as SPELL_AURA_MOD_DECREASE_SPEED. Before the fix the effect was never converted and AuraStateType has no state 26, so the bonus never applied. The query is the native spell_damage_done on each DoT's periodic path and on Chromatic Shard's direct path (Unit::SpellPctDamageModsDone folds aura 303 into the done multiplier), against two identical dummies of which only one carries Slow 31589 (aura 33 SPELL_AURA_MOD_DECREASE_SPEED). Before Black Hole is learned the slow changes nothing; after it, both masked DoTs and Chromatic Shard ranks 1 and 9 gain exactly 15% against the slowed dummy only, and Timerend 801291 (word-1 bit 16777216, outside the mask) gains nothing.",
   "timeout_ms": 60000,
   "players": [
     {
@@ -99,6 +99,26 @@
       "save_as": "timerend_base"
     },
     {
+      "action": "snapshot",
+      "label": "Chromatic Shard rank 1 direct damage against the unslowed dummy",
+      "actor": "chronomancer",
+      "metric": "spell_damage_done",
+      "spell": 801292,
+      "target": "unslowed",
+      "periodic": false,
+      "save_as": "shard_base"
+    },
+    {
+      "action": "snapshot",
+      "label": "Chromatic Shard rank 9 direct damage against the unslowed dummy",
+      "actor": "chronomancer",
+      "metric": "spell_damage_done",
+      "spell": 567544,
+      "target": "unslowed",
+      "periodic": false,
+      "save_as": "shard_top_base"
+    },
+    {
       "action": "assert",
       "label": "Without Black Hole the slow alone leaves Unmake unchanged",
       "actor": "chronomancer",
@@ -107,6 +127,18 @@
       "target": "slowed",
       "periodic": true,
       "ratio_to": "unmake_base",
+      "min": 0.995,
+      "max": 1.005
+    },
+    {
+      "action": "assert",
+      "label": "Without Black Hole the slow alone leaves Chromatic Shard unchanged",
+      "actor": "chronomancer",
+      "metric": "spell_damage_done",
+      "spell": 801292,
+      "target": "slowed",
+      "periodic": false,
+      "ratio_to": "shard_base",
       "min": 0.995,
       "max": 1.005
     },
@@ -148,6 +180,42 @@
       "ratio_to": "melt_base",
       "min": 1.145,
       "max": 1.155
+    },
+    {
+      "action": "assert",
+      "label": "Black Hole raises Chromatic Shard rank 1 by 15% against the slowed dummy",
+      "actor": "chronomancer",
+      "metric": "spell_damage_done",
+      "spell": 801292,
+      "target": "slowed",
+      "periodic": false,
+      "ratio_to": "shard_base",
+      "min": 1.145,
+      "max": 1.155
+    },
+    {
+      "action": "assert",
+      "label": "Black Hole raises Chromatic Shard rank 9 by 15% against the slowed dummy",
+      "actor": "chronomancer",
+      "metric": "spell_damage_done",
+      "spell": 567544,
+      "target": "slowed",
+      "periodic": false,
+      "ratio_to": "shard_top_base",
+      "min": 1.145,
+      "max": 1.155
+    },
+    {
+      "action": "assert",
+      "label": "Chromatic Shard gains nothing against the unslowed dummy",
+      "actor": "chronomancer",
+      "metric": "spell_damage_done",
+      "spell": 801292,
+      "target": "unslowed",
+      "periodic": false,
+      "ratio_to": "shard_base",
+      "min": 0.995,
+      "max": 1.005
     },
     {
       "action": "assert",

@@ -615,12 +615,16 @@ from the expectation. A token's value includes its caster stat terms: Argent Bla
   stats is judged as before (ADR 1240, mentor D-292).
 - Periodic damage amounts (`aura_amount` of a fixed-roll effect whose `EffectApplyAuraName` is 3
   PERIODIC_DAMAGE or 53 PERIODIC_LEECH): the expected value is the token times `(100 + percent) / 100` of every
-  `known_modifiers` damage row whose school mask meets the spell's `SchoolMask` and whose `known_aura` read is 1. The
+  `known_modifiers` damage row whose school mask meets the spell's `SchoolMask` and whose `known_aura` read is 1 (a
+  `spell_damage` row, ADR 1659, never: SPELLMOD_DAMAGE skips periodic amounts). The
   server applies `SpellDamageBonusDone` to the amount when the aura is applied (`SpellAuraEffects.cpp:613-616`), and
   `SpellPctDamageModsDone` brings in the class tuning aura (`Unit.cpp:9385`). This is the same fold a hit mean gets
   (`hit-scenarios.md`). The verdict keeps `factor` and `modifiers` in `detail.done_damage_fold`, and its uint32
   truncation (`Unit.cpp:9975`) lies within the deterministic margin. Other auras, absent known auras and other
-  schools are judged on the plain token (ADR 1388).
+  schools are judged on the plain token (ADR 1388). A rolled effect gets the same fold only in a class file with
+  `"rolled_done_damage_fold": true` (ADR 1654): each roll's formula value is multiplied by the factor, the
+  allowance below the range is the CalcValue truncation times the factor plus 1 for the uint32 truncation, and a
+  token with modelled `spell_bonus_data` terms keeps its plain roll.
 - Counts (`max_stacks`): `measured == expected`, no tolerance.
 - Sign: the client shows `$sN`, `$mN` and `$MN` (with or without `$/N;` or a spell id) unsigned, while the
   `Spell.dbc` record is signed. The expected value of such a token takes the sign of the points it shows
@@ -787,6 +791,13 @@ from the expectation. A token's value includes its caster stat terms: Argent Bla
   stated percent (120 to 125 for +5%: +4% gives 124, +6% 127). A one below the emulation does not reproduce (80 to 83
   for +5%, where the float gives 84), two or more away, a zero delta, combined effects and every other metric
   (damage, healing, durations, attack power) never take this rule.
+  Pre-truncation before value (ADR 1687, opt-in): a class file with `passive_stat_exact_before: true` judges a single
+  `stat` reading of relation `scale` from its parallel `stat_exact` reads (`compare.exact_before_verdict`): the
+  expected delta is the truncated float emulation of the exact before value times the stated factor, minus the
+  integer before value, and the exact delta must lie within 0.01 of the exact before value times the stated percent.
+  Both must hold. Chronomancer Artificer's Empowerment 806167: Spirit 135 (exact 135.96, The Human Spirit +3 %) to 146
+  (exact 146.8368) for +8% is `ok` at +11, where the default rule expects +10 from 135. Without the key, or without
+  the exact reads, the rules above apply.
   Spell modifier targets (D5, ADR 0017): a mask spell the tooltip does not name, beside named targets of the same
   effect and metric, is `measured`; beside named targets that are all `unmodelled` for that effect and metric (a
   named spell without the consumer's effect: `target <id> has no effect <n>`) it is `unmodelled`, the reason naming

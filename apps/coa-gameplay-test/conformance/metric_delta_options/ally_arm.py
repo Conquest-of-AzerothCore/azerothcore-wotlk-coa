@@ -5,7 +5,7 @@ NAME = 'ally_arm'
 ORDER = 24
 METRIC_EVIDENCE = {'combat_reach': 'state', 'active_power': 'state'}
 PRECONDITION_ONLY_METRICS = frozenset(METRIC_EVIDENCE)
-ALLY_IDS = ('ally', *(f'ally{index}' for index in range(2, 17)))
+ALLY_IDS = ('ally', *(f'ally{index}' for index in range(2, 22)))
 SCHEMA_ONE_PLAYERS = 8
 RAID_SCHEMA = 2
 PARTY_SIZE = 5
@@ -685,7 +685,8 @@ def ally_refusable_cast_steps(spec, ally: AllyArm, after: bool) -> list[dict]:
 
 
 def after_trigger_steps(spec, ally: AllyArm, after: bool) -> list[dict]:
-    return ((ally_strike_steps(spec, ally, after) if ally.ally_strikes else [])
+    from metric_delta_options.ally_interact import strikes_seated
+    return ((ally_strike_steps(spec, ally, after) if ally.ally_strikes and not strikes_seated(spec) else [])
             + (ally_attack_steps(spec, ally, after) if ally.ally_attacks else [])
             + ally_swing_steps(spec, ally, after)
             + ally_refusable_cast_steps(spec, ally, after))

@@ -1,0 +1,339 @@
+{
+  "schema": 1,
+  "name": "Runemaster Runic Tattoos: Water restores 5% maximum mana on a landed Primordial Blast without a Frost Glyph requirement",
+  "contract": "Runic Tattoos: Water 803785 with Primordial Blast: 504679 'Energize 5%' e0 SPELL_EFFECT_ENERGIZE_PCT BasePoints 4 (5%) on the caster. Live (Bolesnik 2026-08-11 115/115, Sektet 53/54, Joene 21/21, Reactxd 24/24) logs one SPELL_ENERGIZE 504679 after every landed Blast while Water is held, with or without a Glyphic identity; no production path teaches Frost Glyph 500309 (M-11-4). Three Runemasters hold regeneration off, spell penetration 823764, spell crits off 984954, power 1000, and each casts one level-60 Primordial Blast 502827 at its own dummy: 'frost' holds Water and has 500309 learned, 'plain' holds Water without 500309, 'dry' holds neither. Cost int((10 + int(1480 x 22 / 100)) x 0.8) = 268 with Water, 1480x22/100+10 = 335 without it; 5% of the 2625 maximum mana = 131. frost and plain: 1000 - 268 + 131 = 863; dry: 1000 - 335 = 665.",
+  "timeout_ms": 60000,
+  "players": [
+    {
+      "id": "frost",
+      "race": 1,
+      "class": 32,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000,
+      "allow_regeneration": false
+    },
+    {
+      "id": "plain",
+      "race": 1,
+      "class": 32,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000,
+      "allow_regeneration": false
+    },
+    {
+      "id": "dry",
+      "race": 1,
+      "class": 32,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000,
+      "allow_regeneration": false
+    }
+  ],
+  "creatures": [
+    {
+      "id": "frost_dummy",
+      "owner": "frost",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "distance": 10.0,
+      "stationary": true,
+      "min_level_armor": true
+    },
+    {
+      "id": "plain_dummy",
+      "owner": "plain",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "distance": 10.0,
+      "stationary": true,
+      "min_level_armor": true
+    },
+    {
+      "id": "dry_dummy",
+      "owner": "dry",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "distance": 10.0,
+      "stationary": true,
+      "min_level_armor": true
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let spawn AI and level scaling settle",
+      "ms": 5000
+    },
+    {
+      "action": "learn",
+      "actor": "frost",
+      "spell": 502827
+    },
+    {
+      "action": "learn",
+      "actor": "frost",
+      "spell": 500309
+    },
+    {
+      "action": "set_aura",
+      "actor": "frost",
+      "spell": 803785,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "frost",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "frost",
+      "spell": 984954,
+      "stacks": 1
+    },
+    {
+      "action": "learn",
+      "actor": "plain",
+      "spell": 502827
+    },
+    {
+      "action": "set_aura",
+      "actor": "plain",
+      "spell": 803785,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "plain",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "plain",
+      "spell": 984954,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Frost Glyph 500309 known by the Frost Glyph caster",
+      "actor": "frost",
+      "metric": "aura",
+      "spell": 500309,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: no Frost Glyph 500309 on the control",
+      "actor": "plain",
+      "metric": "aura",
+      "spell": 500309,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: frost holds Runic Tattoos: Water",
+      "actor": "frost",
+      "metric": "aura",
+      "spell": 803785,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: frost maximum mana 2625 (5% = 131)",
+      "actor": "frost",
+      "metric": "max_power",
+      "power": 0,
+      "equals": 2625
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: plain holds Runic Tattoos: Water",
+      "actor": "plain",
+      "metric": "aura",
+      "spell": 803785,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: plain maximum mana 2625 (5% = 131)",
+      "actor": "plain",
+      "metric": "max_power",
+      "power": 0,
+      "equals": 2625
+    },
+    {
+      "action": "set_power",
+      "actor": "frost",
+      "power": 0,
+      "value": 1000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "frost",
+      "spell": 502827
+    },
+    {
+      "action": "snapshot",
+      "actor": "frost",
+      "metric": "spell_damage_count",
+      "spell": 502827,
+      "save_as": "frost_count_start"
+    },
+    {
+      "action": "cast",
+      "label": "frost Primordial Blast at its dummy",
+      "actor": "frost",
+      "spell": 502827,
+      "target": "frost_dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: frost Primordial Blast lands once",
+      "actor": "frost",
+      "metric": "spell_damage_count",
+      "spell": 502827,
+      "relative_to": "frost_count_start",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: with Frost Glyph the landed Blast restores 5% of maximum mana: 1000 - 268 + 131 = 863 (732 without the restore)",
+      "actor": "frost",
+      "metric": "power",
+      "power": 0,
+      "equals": 863
+    },
+    {
+      "action": "set_power",
+      "actor": "plain",
+      "power": 0,
+      "value": 1000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "plain",
+      "spell": 502827
+    },
+    {
+      "action": "snapshot",
+      "actor": "plain",
+      "metric": "spell_damage_count",
+      "spell": 502827,
+      "save_as": "plain_count_start"
+    },
+    {
+      "action": "cast",
+      "label": "plain Primordial Blast at its dummy",
+      "actor": "plain",
+      "spell": 502827,
+      "target": "plain_dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: plain Primordial Blast lands once",
+      "actor": "plain",
+      "metric": "spell_damage_count",
+      "spell": 502827,
+      "relative_to": "plain_count_start",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: without Frost Glyph 500309 the landed Blast still restores 5% of maximum mana: 1000 - 268 + 131 = 863",
+      "actor": "plain",
+      "metric": "power",
+      "power": 0,
+      "equals": 863
+    },
+    {
+      "action": "learn",
+      "actor": "dry",
+      "spell": 502827
+    },
+    {
+      "action": "set_aura",
+      "actor": "dry",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "dry",
+      "spell": 984954,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: dry holds no Runic Tattoos: Water",
+      "actor": "dry",
+      "metric": "aura",
+      "spell": 803785,
+      "equals": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "dry",
+      "power": 0,
+      "value": 1000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "dry",
+      "spell": 502827
+    },
+    {
+      "action": "snapshot",
+      "actor": "dry",
+      "metric": "spell_damage_count",
+      "spell": 502827,
+      "save_as": "dry_count_start"
+    },
+    {
+      "action": "cast",
+      "label": "dry Primordial Blast at its dummy",
+      "actor": "dry",
+      "spell": 502827,
+      "target": "dry_dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: dry Primordial Blast lands once",
+      "actor": "dry",
+      "metric": "spell_damage_count",
+      "spell": 502827,
+      "relative_to": "dry_count_start",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: without the Water tattoo no mana is restored: 1000 - 335 = 665",
+      "actor": "dry",
+      "metric": "power",
+      "power": 0,
+      "equals": 665
+    }
+  ]
+}

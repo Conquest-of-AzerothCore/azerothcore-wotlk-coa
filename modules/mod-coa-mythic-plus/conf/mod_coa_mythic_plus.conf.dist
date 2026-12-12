@@ -15,6 +15,21 @@
 
 MythicPlus.Enable = 1
 
+#    MythicPlus.ReleaseStage
+#        Description: How far Mythic+ is released when enabled.
+#                     0 - Mythic+ is off: no keystones drop and none can be used. Edrim Skysong
+#                         only says that he has nothing to offer yet.
+#                     1 - Mythic+ is on. Keystones and Edrim's item upgrades go up to level 10.
+#                     2 - up to level 20
+#                     3 - up to level 30
+#                     4 - up to level 40
+#                     Active runs continue when the stage changes. Timed runs award no keystone
+#                     above the current cap. ".mythic stage <n>" overrides this until the
+#                     next restart, ".mythic stage" goes back to the configured stage.
+#        Default:     0
+
+MythicPlus.ReleaseStage = 0
+
 #    MythicPlus.RequiredDifficulty
 #        Description: Dungeon difficulty a keystone can be started on (0 Normal, 1 Heroic,
 #                     2 Mythic). -1 allows any, for testing.
@@ -89,6 +104,12 @@ MythicPlus.DefaultForces.Elite = 2
 
 MythicPlus.NoCreatureLoot = 1
 
+#    MythicPlus.DeathPenaltySeconds
+#        Description: Seconds every player death takes from the timer of a running key.
+#        Default:     5
+
+MythicPlus.DeathPenaltySeconds = 5
+
 #    MythicPlus.CoinItem
 #    MythicPlus.CoinItem.TBC
 #    MythicPlus.CoinItem.WotLK
@@ -111,6 +132,17 @@ MythicPlus.Coins.WeeklyCap = 5500
 #        Default:     80
 
 MythicPlus.Caches.WeeklyCap = 80
+
+#
+#    MythicPlus.Caps.StartWeek
+#        Description: The coin and cache caps add up: every week since this week adds one
+#                     WeeklyCap, and everything obtained since then counts against the total.
+#                     Calendar week (ISO 8601) followed by the two-digit year: 4826 is week 48
+#                     of 2026, 0127 week 1 of 2027. Caps follow the Tuesday of that week. 0
+#                     starts at the first week any character obtained coins or opened a cache.
+#        Default:     0
+
+MythicPlus.Caps.StartWeek = 0
 
 #
 #    MythicPlus.Spoils.MythicDungeonFinderOnly
@@ -140,9 +172,10 @@ MythicPlus.Forces.ClearShare = 0.58
 #                     after ClearShare, for wings live videos show differently.
 #                     3320 Shadowfang Keep - Halls of the Damned: 18.63 % up to Rethilgore live, 29.75 % here.
 #                     2038 Dire Maul - North: the usual route reached about 70 %; the wing needs 25 % fewer kills.
-#        Default:     "3320:0.626 2038:1.333"
+#                     2032 Lower Blackrock Spire: about 80 % at the last boss after skipping patrols; 5 % fewer kills.
+#        Default:     "3320:0.626 2038:1.333 2032:1.05"
 
-MythicPlus.Forces.WingFactor = "3320:0.626 2038:1.333"
+MythicPlus.Forces.WingFactor = "3320:0.626 2038:1.333 2032:1.05"
 
 #    MythicPlus.Health.Basis
 #    MythicPlus.Health.Offset

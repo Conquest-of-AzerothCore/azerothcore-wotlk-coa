@@ -26,8 +26,14 @@ def check_wiring(source):
         'the acquisition script must subscribe to player updates and logouts'
     assert 'AnswerPendingStatQueries(player)' in method(acquisition, 'void OnPlayerUpdate('), \
         'player updates must answer deferred stat queries'
+    assert 'SyncPreviewFlag(player)' in method(acquisition, 'void OnPlayerUpdate('), \
+        'player updates must resync the loot preview flag when scaling state changes'
     assert 'DiscardPendingStatQueries(player)' in method(acquisition, 'void OnPlayerLogout('), \
         'logout must discard deferred stat queries'
+    assert 'ForgetPreviewFlag(player)' in method(acquisition, 'void OnPlayerLogout('), \
+        'logout must forget cached loot preview flag state'
+    assert 'SyncPreviewFlag(roller)' in method(source, 'uint32 RollLevel('), \
+        'group roll preview must resync the loot preview flag before the roll starts'
     assert 'PLAYERHOOK_ON_MAP_CHANGED' in acquisition, \
         'the acquisition script must subscribe to map changes, which recreate the player and items at the client'
     for hook in ('void OnPlayerLogin(', 'void OnPlayerMapChanged('):

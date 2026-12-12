@@ -12,6 +12,7 @@ from unittest import mock
 
 from block_value import BLOCK_VALUE_LABEL, BLOCK_VALUE_TERMS
 from compare import (ALERT_COLUMNS, CONFORMANT, DATA_ONLY, EFFECT_VALUE_SCOPE, ENGINE_ROUNDING, NOT_MEASURED,
+                     PASSIVE_STAT_EXACT_BEFORE,
                      PER_LEVEL_ROUNDING, PER_LEVEL_UNMODELLED, per_level_loss, per_level_unmodelled,
                      PERCENT_POINT_METRICS,
                      magnitude_excluded,
@@ -20,7 +21,8 @@ from compare import (ALERT_COLUMNS, CONFORMANT, DATA_ONLY, EFFECT_VALUE_SCOPE, E
                      observation_lines, owner_fallback, question_detail, read_verdicts, resolve_linked_statuses,
                      apply_value_links, resolve_base_roll_links, SUPERSEDED_BY, judge_expectation, resolve_superseded,
                      write_outputs)
-from behaviours import BEHAVIOUR_METRIC_DELTA
+from compare import ROLLED_DONE_DAMAGE_FOLD_KEY, rolled_done_damage_fold
+from behaviours import BEHAVIOUR_HIT_RATIO, BEHAVIOUR_METRIC_DELTA
 from bonus_data import BonusRow, BonusTable
 from hits import HitModel, Modifier
 from profile import DBC_DIR, FIXTURE_CLASSES_DIR, load_class_file, load_fixture_class_file
@@ -247,6 +249,21 @@ class CompareTest(unittest.TestCase):
         self.assertEqual((verdict.measured, verdict.expected), (568.0, 568.9))
         self.assertAlmostEqual(verdict.low, 568.9 - 0.005 * 568.9)
 
+    def test_results_holding_other_classes_cases_give_the_same_verdicts(self):
+        label = '1001 effect_value e0 #0'
+        reader = constant_reader(Displayed('$s1', 50.0, 0, 'flat'))
+        self.workspace.scenario(VALUE_KEY, 'value', [expectation(label, 'effect_value', '$s1', 'read flat', 0)],
+                                ['$s1'], [assert_step(label, '50')])
+        manifest, results = self.workspace.manifest()
+        alone = compare(manifest, results, tooltips=reader, hit_model=reference_hit)
+        stranger = results / 'gameplay' / 'exploratory' / 'conformance-necromancer-value-1001'
+        stranger.mkdir(parents=True)
+        (stranger / 'result.json').write_text(json.dumps({'status': 'failed', 'steps': []}), encoding='utf-8')
+        (stranger / 'summary.json').write_text(json.dumps({'scenario_sha256': '1' * 64, 'binary_sha256': 'f' * 64}),
+                                               encoding='utf-8')
+        self.assertIn(label, [verdict.label for verdict in alone])
+        self.assertEqual(compare(manifest, results, tooltips=reader, hit_model=reference_hit), alone)
+
     def test_deterministic_effect_outside_the_tolerance_is_an_alert(self):
         self.assertEqual(self.effect_verdict('600').status, 'alert')
 
@@ -355,6 +372,48 @@ class CompareTest(unittest.TestCase):
         self.assertIn('divided by 4 ticks', ok.explanation)
         self.fresh()
         bad = self.value_run([item], [text], [assert_step(labels[0], '380'), assert_step(labels[1], '384')], reader)[label]
+        self.assertEqual(bad.status, 'alert')
+
+    def own_per_tick_verdict(self, read, check='aura_amount'):
+        label = f'1001 {check} e0 #0'
+        text = '${$m1*7+$spfi*0.09*7}'
+        item = expectation(label, check, text, 'read flat per tick', 0, {'ticks': 7})
+        reader = constant_reader(Displayed(text, 63.0, 0, 'flat'))
+        return self.value_run([item], [text], [assert_step(label, read)], reader)[label]
+
+    def test_an_own_literal_total_is_judged_against_one_tick(self):
+        for check in ('aura_amount', 'effect_value'):
+            verdict = self.own_per_tick_verdict('9', check)
+            self.assertEqual((verdict.status, verdict.expected), ('ok', 9.0), check)
+            self.assertIn('divided by its 7 ticks', verdict.explanation)
+            self.fresh()
+
+    def test_seeded_mutant_reading_an_own_literal_total_as_one_tick_alerts(self):
+        verdict = self.own_per_tick_verdict('63')
+        self.assertEqual((verdict.status, verdict.expected), ('alert', 9.0))
+
+    def test_an_own_literal_total_one_point_or_one_tick_off_alerts(self):
+        for read in ('8', '10', str(63 / 6), str(63 / 8)):
+            verdict = self.own_per_tick_verdict(read)
+            self.assertEqual((verdict.status, verdict.expected), ('alert', 9.0), read)
+            self.fresh()
+
+    def test_a_rolled_own_literal_total_is_judged_in_the_roll_over_its_ticks(self):
+        text = '${$m1*7+$spfi*0.09*7}'
+
+        def tokens(caster, forced):
+            roll = forced[2] if forced else 95
+            return [Displayed(text, 7.0 * roll, 0, 'flat')]
+
+        reader = FakeTooltips(tokens, {(RANK, 0): (94, 2)})
+        label = '1001 aura_amount e0 #0'
+        item = expectation(label, 'aura_amount', text, 'read flat per tick', 0, {'ticks': 7})
+        within = self.value_run([item], [text], [assert_step(label, '95')], reader)[label]
+        self.assertEqual((within.status, within.expected), ('measured', 95.5))
+        self.assertIn('divided by 7 ticks', within.explanation)
+        self.assertIn('more than the scenario holds', within.explanation)
+        self.fresh()
+        bad = self.value_run([item], [text], [assert_step(label, '665')], reader)[label]
         self.assertEqual(bad.status, 'alert')
 
     def rolled_verdict(self, reads, value_of_roll=lambda roll: roll, samples=None):
@@ -912,6 +971,50 @@ class CompareTest(unittest.TestCase):
                 verdict = self.dot_amount('196', **changes)
                 self.assertEqual((verdict.status, verdict.expected), ('ok', 196.0))
                 self.assertNotIn('done_damage_fold', verdict.detail or {})
+
+    ROLLED_DOT_TEXT = '${$m1+0}'
+
+    def rolled_dot_amount(self, measured, opt_in=True, aura=3):
+        label = '1001 aura_amount e0 #0'
+
+        def tokens(caster, forced):
+            return [Displayed(self.ROLLED_DOT_TEXT, float(forced[2] if forced is not None else 10), 0, 'flat')]
+
+        reader = FakeTooltips(tokens, points={(RANK, 0): (9, 2)},
+                              fields={(RANK, 'EffectApplyAuraName[0]'): aura, (RANK, 'SchoolMask'): 1})
+        reader.class_file = {ROLLED_DONE_DAMAGE_FOLD_KEY: opt_in}
+        self.workspace.scenario(VALUE_KEY, 'value',
+                                [expectation(label, 'aura_amount', self.ROLLED_DOT_TEXT, 'read flat', 0)],
+                                [self.ROLLED_DOT_TEXT], [assert_step(label, measured)])
+        verdicts = {verdict.label: verdict for verdict in self.verdicts(reader, **{'known_aura 887007': '1'})}
+        return verdicts[label]
+
+    def test_an_opted_in_rolled_periodic_damage_amount_carries_the_known_damage_modifiers(self):
+        verdict = self.rolled_dot_amount('8')
+        self.assertEqual(verdict.status, 'measured', verdict.explanation)
+        self.assertAlmostEqual(verdict.expected, 10.5 * 0.8)
+        self.assertEqual(verdict.detail['done_damage_fold'],
+                         {'factor': 0.8, 'modifiers': ['known aura 887007 effect 0 aura 341']})
+        self.assertIn('8 to 8.8; times 0.8', verdict.explanation)
+        self.fresh()
+        self.assertEqual(self.rolled_dot_amount('7').status, 'measured')
+        self.fresh()
+        self.assertEqual(self.rolled_dot_amount('6').status, 'alert')
+
+    def test_a_rolled_periodic_damage_amount_without_the_opt_in_or_of_another_aura_keeps_the_plain_roll(self):
+        for changes in ({'opt_in': False}, {'aura': 4}):
+            with self.subTest(changes=changes):
+                self.fresh()
+                verdict = self.rolled_dot_amount('8', **changes)
+                self.assertEqual((verdict.status, verdict.expected), ('alert', 10.5))
+                self.assertNotIn('done_damage_fold', verdict.detail or {})
+
+    def test_the_rolled_fold_opt_in_must_be_a_boolean(self):
+        self.assertFalse(rolled_done_damage_fold(None))
+        self.assertFalse(rolled_done_damage_fold({}))
+        self.assertTrue(rolled_done_damage_fold({ROLLED_DONE_DAMAGE_FOLD_KEY: True}))
+        with self.assertRaises(ValueError):
+            rolled_done_damage_fold({ROLLED_DONE_DAMAGE_FOLD_KEY: 1})
 
     def test_an_aura_227_carrier_without_a_power_term_keeps_its_plain_judgement(self):
         for verdict in self.carrier_verdicts(term=0.0):
@@ -1680,6 +1783,7 @@ LIBRAM_OF_TENACITY, RECKONING, INTERDICT, SACRED_RESTRAINT = 801461, 572741, 560
 SCOURGEBANE_PASSIVE, HOLY_EDGE, SCARLET_HAMMER = 92111, 707853, 807035
 HOLY_UPHEAVAL, ZEALOTRY, JUDICATOR, CALL_OF_THE_MONASTERY, PARAGON = 572547, 500008, 706359, 560550, 706357
 BELLS_OF_LIGHT, ZEALOTRY_PASSIVE = 801204, 92108
+ARTIFICERS_EMPOWERMENT = 806167
 LEGACY, SCOURGEBANE_DAMAGE, TEMPLARS_MIGHT, RIGHTEOUS_LUNGE, CONDEMN = 806522, 801832, 705291, 570233, 567539
 UPHEAVE = 520442
 BLESSED_PADDING = 301311
@@ -1880,9 +1984,10 @@ class PassiveDeltaTest(unittest.TestCase):
         self.workspace.close()
 
     def passive_run(self, rank, measured, tokens, aura='1', fields=None, name='Passive', points=None,
-                    known_modifiers=None, extra_steps=(), **base_overrides):
+                    known_modifiers=None, extra_steps=(), class_overrides=None, **base_overrides):
         self.workspace.close()
         self.workspace = Workspace()
+        self.workspace.class_file = {**self.workspace.class_file, **(class_overrides or {})}
         steps = [step for entry, (before, after) in measured.items() if before is not None
                  for step in delta_steps(entry, before, after)]
         steps += list(extra_steps)
@@ -2103,6 +2208,33 @@ class PassiveDeltaTest(unittest.TestCase):
         missing = self.passive_run(entry.rank_id, {entry: ('32', '32')}, token, extra_steps=absent)[entry.label]
         self.assertEqual(missing.status, 'alert')
 
+    def human_spirit(self, after, exact_after, opted=True):
+        entry = passive_expectation(ARTIFICERS_EMPOWERMENT, 0, 'stat', 'scale', '$s1', 8.0, fields={'stat': 4},
+                                    exact=True)
+        exact = [assert_step(entry.model['exact_before_label'], '135.95999145507812'),
+                 assert_step(entry.model['exact_after_label'], exact_after)]
+        overrides = {PASSIVE_STAT_EXACT_BEFORE: True} if opted else None
+        return self.passive_run(entry.rank_id, {entry: ('135', after)}, [Displayed('$s1', 8.0, 0, 'percent')],
+                                extra_steps=exact, class_overrides=overrides)[entry.label]
+
+    def test_opted_in_stat_scale_truncates_the_pre_truncation_before_times_the_factor(self):
+        verdict = self.human_spirit('146', '146.8367919921875')
+        self.assertEqual((verdict.status, verdict.measured, verdict.expected), ('ok', 11.0, 11.0))
+        self.assertIn('exact before 135.95999145507812', verdict.explanation)
+        self.assertNotIn(DATA_ONLY, verdict.detail)
+
+    def test_opted_in_stat_scale_from_the_integer_before_is_an_alert(self):
+        verdict = self.human_spirit('145', '145.83679')
+        self.assertEqual((verdict.status, verdict.expected), ('alert', 11.0))
+
+    def test_opted_in_stat_scale_with_a_neighbouring_percent_in_the_exact_reading_is_an_alert(self):
+        self.assertEqual(self.human_spirit('146', '146.7008').status, 'alert')
+
+    def test_stat_scale_without_the_opt_in_keeps_the_integer_before(self):
+        verdict = self.human_spirit('146', '146.8367919921875', opted=False)
+        self.assertEqual((verdict.status, verdict.expected), ('alert', 10.8))
+        self.assertNotIn(PASSIVE_STAT_EXACT_BEFORE, verdict.explanation)
+
     def test_damage_versus_an_established_aura_state_is_judged(self):
         entry = passive_expectation(PIOUS_SWEEP, 0, 'spell_damage_done', 'ratio', '$s1', 25.0, 572027,
                                     fields={'target': 'dummy'}, aura_state=True)
@@ -2222,13 +2354,17 @@ class PassiveDeltaTest(unittest.TestCase):
             self.assertIn('passive aura 706431 absent after learn', verdicts[entry.label].explanation)
             self.assertIn('EquippedItemClass -1', verdicts[entry.label].explanation)
 
-    def test_crit_damage_direct_aura_gives_only_the_whole_reading(self):
+    def test_crit_damage_direct_aura_gives_only_the_bonus_reading(self):
         entry = passive_expectation(CHIVALRIC, 0, 'spell_critical_damage', 'crit_damage', '$s1', 15.0, RECKONING,
                                     fields={'target': 'dummy'}, aura=163)
-        verdict = self.single(entry, '2000', '2300', [Displayed('$s1', 15.0, 0, 'percent')], name='Chivalric')
-        self.assertEqual((verdict.status, verdict.expected), ('ok', 300.0))
-        alert = self.single(entry, '2000', '2150', [Displayed('$s1', 15.0, 0, 'percent')], name='Chivalric')
+        verdict = self.single(entry, '2000', '2150', [Displayed('$s1', 15.0, 0, 'percent')], name='Chivalric')
+        self.assertEqual((verdict.status, verdict.expected), ('ok', 150.0))
+        alert = self.single(entry, '2000', '2300', [Displayed('$s1', 15.0, 0, 'percent')], name='Chivalric')
         self.assertEqual(alert.status, 'alert')
+        magic = self.single(entry, '1500', '1575', [Displayed('$s1', 15.0, 0, 'percent')], name='Chivalric')
+        self.assertEqual((magic.status, magic.expected), ('ok', 75.0))
+        magic_alert = self.single(entry, '1500', '1725', [Displayed('$s1', 15.0, 0, 'percent')], name='Chivalric')
+        self.assertEqual(magic_alert.status, 'alert')
 
     def test_crit_damage_spell_modifier_consumer_gives_only_the_bonus_reading(self):
         entry = passive_expectation(UPHEAVE, 0, 'spell_critical_damage', 'crit_damage', '$s1', 20.0, RECKONING,
@@ -3047,6 +3183,38 @@ class BetweenPartHitRatioTests(unittest.TestCase):
         verdict = behaviour_hit_ratio_verdict(base, spread, model)
         self.assertNotIn('between-part variance', verdict.explanation)
         self.assertIn('per-cast interval', verdict.explanation)
+
+    def short_verdict(self, parts_run: int) -> Verdict:
+        from short import SHORT_KEY
+        workspace = Workspace()
+        self.addCleanup(workspace.close)
+        model = {**self.model(), 'parts': 4}
+        label = 'x critical rate'
+        keys = [f'conformance-test-behaviour-x-part-{part}' for part in range(1, 5)]
+        values = self.part(model, {'control': 0.05, 'treatment': 0.25}).values
+        for index, key in enumerate(keys):
+            steps = [assert_step(name, f'{value:g}') for name, value in values.items()] if index < parts_run else None
+            workspace.scenario(key, 'behaviour', [expectation(label, BEHAVIOUR_HIT_RATIO, '', 'rule', model=model)],
+                               steps=steps)
+        manifest, results = workspace.manifest()
+        document = json.loads(manifest.read_text(encoding='utf-8'))
+        document['scenarios'] = document['scenarios'][:2]
+        document[SHORT_KEY] = {'budget': 40, 'families': {label: {'check': BEHAVIOUR_HIT_RATIO, 'parts': 4, 'kept': 2,
+                                                                  'part_trials': self.CASTS, 'keys': keys[:2]}},
+                               'unchanged': {}}
+        manifest.write_text(json.dumps(document), encoding='utf-8')
+        return next(verdict for verdict in compare(manifest, results, tooltips=constant_reader())
+                    if verdict.label == label)
+
+    def test_a_short_pooled_family_is_judged_on_its_kept_parts(self):
+        verdict = self.short_verdict(2)
+        self.assertNotEqual(verdict.status, 'unmeasured')
+        self.assertIn('2 parts pooled', verdict.explanation)
+
+    def test_a_short_pooled_family_missing_a_kept_part_stays_unmeasured(self):
+        verdict = self.short_verdict(1)
+        self.assertEqual(verdict.status, 'unmeasured')
+        self.assertIn('1 of 2 pooled parts ran', verdict.explanation)
 
 
 class PerLevelTokenQuestionTests(unittest.TestCase):

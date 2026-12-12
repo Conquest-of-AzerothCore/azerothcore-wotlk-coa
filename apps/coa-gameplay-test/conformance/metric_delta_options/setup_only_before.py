@@ -1,6 +1,7 @@
 NAME = 'setup_only_before'
 ORDER = 26
-AFTER_PHASE_SETUP_OPTIONS = ('after_setup_reads', 'after_setup_stacks', 'after_setup_auras')
+AFTER_PHASE_SETUP_OPTIONS = ('after_setup_reads', 'after_setup_stacks', 'after_setup_auras',
+                              'after_setup_owned_auras')
 
 
 def parse(raw) -> bool:

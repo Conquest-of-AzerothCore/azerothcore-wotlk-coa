@@ -2,7 +2,7 @@ from dataclasses import dataclass, replace
 import math
 from pathlib import Path
 
-from behaviours import BEHAVIOUR_METRIC_DELTA, behaviour_entry, prose_rule, waited_ms
+from behaviours import BEHAVIOUR_METRIC_DELTA, behaviour_entry, hit_ratio_cast, prose_rule, waited_ms
 from compare import Run, Verdict, missing_measurement
 from hits import MAX_SCENARIO_MS, creature_fixture, timed
 from profile import CASTER, DBC_DIR, base_steps, measurement, player_fixture
@@ -20,6 +20,7 @@ DEFAULT_MIN_CONTROL_RATE = 0.05
 DEFAULT_RESIDUAL = 1e-3
 PAIR_RUNS = 2
 OUTCOME_COUNT = 3
+OUTCOME_NAMES = ('misses', 'dodges', 'parries')
 DEFAULT_DUMMY_HEALTH = 500000
 MAX_MELEE_DISTANCE_YD = 5.0
 FACING_TOLERANCE_RAD = 0.15
@@ -27,7 +28,7 @@ STOP_SETTLE_MS = 300
 POST_STOP_WAIT_MS = 200
 FIELDS = {'spell', 'name', 'kind', 'variant', 'label_suffix', 'quote', 'gate_spell', 'window_ms', 'min_swings',
           'min_control_rate', 'residual', 'haste_auras', 'dummy_entry', 'dummy_distance', 'dummy_health', 'hand',
-          'learn', 'observe_source'}
+          'learn', 'observe_source', 'outcomes', 'form_spell'}
 
 
 @dataclass(frozen=True)
@@ -47,25 +48,27 @@ class OutgoingAvoidanceSpec:
     hand: int
     learn: tuple[int, ...]
     label_suffix: str = KIND
+    outcomes: tuple[str, ...] = OUTCOME_NAMES
+    form_spell: int | None = None
 
 
-def required_min_swings(min_control_rate: float, residual: float) -> int:
+def required_min_swings(min_control_rate: float, residual: float, outcome_count: int = OUTCOME_COUNT) -> int:
     if not 0.0 < min_control_rate < 1.0:
         raise ValueError(f'{KIND} min_control_rate must lie in (0, 1), not {min_control_rate!r}')
     if not 0.0 < residual < 1.0:
         raise ValueError(f'{KIND} residual must lie in (0, 1), not {residual!r}')
     log_stay = math.log(1.0 - min_control_rate)
-    control_floor = math.ceil(math.log(residual / (OUTCOME_COUNT * PAIR_RUNS)) / log_stay)
-    treatment_floor = math.ceil(math.log(residual / OUTCOME_COUNT) / (PAIR_RUNS * log_stay))
+    control_floor = math.ceil(math.log(residual / (outcome_count * PAIR_RUNS)) / log_stay)
+    treatment_floor = math.ceil(math.log(residual / outcome_count) / (PAIR_RUNS * log_stay))
     return max(control_floor, treatment_floor)
 
 
-def pair_control_false_fail(swings: int, rate: float) -> float:
-    return min(1.0, OUTCOME_COUNT * PAIR_RUNS * ((1.0 - rate) ** swings))
+def pair_control_false_fail(swings: int, rate: float, outcome_count: int = OUTCOME_COUNT) -> float:
+    return min(1.0, outcome_count * PAIR_RUNS * ((1.0 - rate) ** swings))
 
 
-def pair_treatment_false_pass(swings: int, rate: float) -> float:
-    return min(1.0, OUTCOME_COUNT * ((1.0 - rate) ** (PAIR_RUNS * swings)))
+def pair_treatment_false_pass(swings: int, rate: float, outcome_count: int = OUTCOME_COUNT) -> float:
+    return min(1.0, outcome_count * ((1.0 - rate) ** (PAIR_RUNS * swings)))
 
 
 def outgoing_avoidance_spec(entry: dict) -> OutgoingAvoidanceSpec:
@@ -82,7 +85,16 @@ def outgoing_avoidance_spec(entry: dict) -> OutgoingAvoidanceSpec:
         raise ValueError(f'{spell} {KIND} min_swings must be a positive int, not {min_swings!r}')
     min_control_rate = float(entry.get('min_control_rate', DEFAULT_MIN_CONTROL_RATE))
     residual = float(entry.get('residual', DEFAULT_RESIDUAL))
-    floor = required_min_swings(min_control_rate, residual)
+    outcomes = entry.get('outcomes', list(OUTCOME_NAMES))
+    if not isinstance(outcomes, list) or not outcomes or len(set(outcomes)) != len(outcomes) \
+            or any(name not in OUTCOME_NAMES for name in outcomes):
+        raise ValueError(f'{spell} {KIND} outcomes is a non-empty list of distinct names among {OUTCOME_NAMES}, '
+                         f'not {outcomes!r}')
+    outcomes = tuple(name for name in OUTCOME_NAMES if name in outcomes)
+    form_spell = entry.get('form_spell')
+    if form_spell is not None and (not isinstance(form_spell, int) or isinstance(form_spell, bool) or form_spell < 1):
+        raise ValueError(f'{spell} {KIND} form_spell must be a positive spell id, not {form_spell!r}')
+    floor = required_min_swings(min_control_rate, residual, len(outcomes))
     if min_swings < floor:
         raise ValueError(f'{spell} {KIND} min_swings {min_swings} is below the {floor} required for '
                          f'rate {min_control_rate:g} and pair residual {residual:g}')
@@ -106,7 +118,7 @@ def outgoing_avoidance_spec(entry: dict) -> OutgoingAvoidanceSpec:
         raise ValueError(f'{spell} {KIND} must not pre-learn gate_spell {gate_spell} in learn')
     return OutgoingAvoidanceSpec(spell, entry['name'], entry['quote'], gate_spell, window_ms, min_swings,
                                  min_control_rate, residual, haste_auras, dummy_entry, dummy_distance, dummy_health,
-                                 hand, learn, entry.get('label_suffix', KIND))
+                                 hand, learn, entry.get('label_suffix', KIND), outcomes, form_spell)
 
 
 def avoidance_mark(spec: OutgoingAvoidanceSpec, mark: str) -> str:
@@ -139,6 +151,9 @@ def arm_state_reads(spec: OutgoingAvoidanceSpec, arm: str, moment: str) -> tuple
         key = f'haste_{aura}'
         labels[key] = avoidance_mark(spec, f'{prefix} haste {aura}')
         steps.append(measurement(labels[key], CASTER, 'aura', spell=aura))
+    if spec.form_spell is not None:
+        labels['form'] = avoidance_mark(spec, f'{prefix} form {spec.form_spell}')
+        steps.append(measurement(labels['form'], CASTER, 'aura', spell=spec.form_spell))
     return steps, labels
 
 
@@ -162,6 +177,9 @@ def outgoing_avoidance_scenario(class_file: dict, spec: OutgoingAvoidanceSpec) -
     entry = behaviour_entry(records, spec.spell, spec.name, KIND, spec.quote, 0.0)
     steps = base_steps(class_file) + [{'action': 'learn', 'actor': CASTER, 'spell': s} for s in spec.learn]
     steps += [{'action': 'set_aura', 'actor': CASTER, 'spell': aura, 'stacks': 1} for aura in spec.haste_auras]
+    if spec.form_spell is not None:
+        steps += [{'action': 'learn', 'actor': CASTER, 'spell': spec.form_spell}]
+        steps += hit_ratio_cast(records, spec.form_spell, CASTER, CASTER)
     arm_models = {}
     for arm in ARMS:
         steps.append({'action': 'set_health', 'actor': TARGET, 'value': spec.dummy_health})
@@ -185,8 +203,9 @@ def outgoing_avoidance_scenario(class_file: dict, spec: OutgoingAvoidanceSpec) -
             'start_counters': start_counters, 'end_counters': end_counters,
             'post_stop': post_stop_label,
         }
-    ctrl_ff = pair_control_false_fail(spec.min_swings, spec.min_control_rate)
-    treat_fp = pair_treatment_false_pass(spec.min_swings, spec.min_control_rate)
+    count = len(spec.outcomes)
+    ctrl_ff = pair_control_false_fail(spec.min_swings, spec.min_control_rate, count)
+    treat_fp = pair_treatment_false_pass(spec.min_swings, spec.min_control_rate, count)
     scenario = {
         'schema': 1,
         'name': f'Conformance {class_file["name"]} {spec.name} {spec.spell} behaviour outgoing avoidance',
@@ -200,7 +219,13 @@ def outgoing_avoidance_scenario(class_file: dict, spec: OutgoingAvoidanceSpec) -
                      f'0 parries and damaging_hits == swings. Sizing at rate {spec.min_control_rate:g} with '
                      f'min_swings {spec.min_swings}/arm/run ({PAIR_RUNS * spec.min_swings}/pair): control pair '
                      f'false-fail <= {ctrl_ff:.6f} and treatment pair false-pass <= {treat_fp:.6g} '
-                     f'(both <= residual {spec.residual:g}).'),
+                     f'(both <= residual {spec.residual:g}).'
+                     + ('' if spec.outcomes == OUTCOME_NAMES else
+                        f' Only {", ".join(spec.outcomes)} are judged: the control must record >= 1 of each and '
+                        f'the treatment 0 of each; the other outcomes are counted and allowed.')
+                     + ('' if spec.form_spell is None else
+                        f' Before both arms the caster casts {spec.form_spell} for real; the form aura must be on '
+                        f'the caster at the start and end of every arm.')),
         'players': [{k: v for k, v in player_fixture(class_file).items()
                      if k not in ('melee_hit_rating', 'expertise_rating', 'spell_hit_rating', 'ranged_hit_rating')}],
         'creatures': [{**creature_fixture(class_file, spec.dummy_distance),
@@ -213,8 +238,14 @@ def outgoing_avoidance_scenario(class_file: dict, spec: OutgoingAvoidanceSpec) -
         'min_swings': spec.min_swings, 'min_control_rate': spec.min_control_rate, 'residual': spec.residual,
         'haste_auras': list(spec.haste_auras), 'arms': arm_models,
     }
+    if spec.outcomes != OUTCOME_NAMES:
+        model['outcomes'] = list(spec.outcomes)
+    if spec.form_spell is not None:
+        model['form_spell'] = spec.form_spell
+    expected_text = ('0 misses, 0 dodges, 0 parries (control >= 1 each)' if spec.outcomes == OUTCOME_NAMES else
+                     f'0 {", 0 ".join(spec.outcomes)} (control >= 1 each)')
     expectation = Expectation(avoidance_mark(spec, '').rstrip(), BEHAVIOUR_METRIC_DELTA, spec.spell, spec.gate_spell,
-                              None, '0 misses, 0 dodges, 0 parries (control >= 1 each)',
+                              None, expected_text,
                               prose_rule(entry.quote, spec.spell), model)
     return timed(scenario, waited_ms(steps), MAX_SCENARIO_MS), [expectation]
 
@@ -239,6 +270,8 @@ def check_state(values: dict[str, float], state: dict[str, str], expected_knows:
     for aura in haste_auras:
         if values[state[f'haste_{aura}']] != 1.0:
             return f'{label} haste aura {aura} was {values[state[f"haste_{aura}"]]:g}, expected 1'
+    if 'form' in state and values[state['form']] != 1.0:
+        return f'{label} form aura was {values[state["form"]]:g}, expected 1'
     return None
 
 
@@ -284,6 +317,8 @@ def outgoing_avoidance_verdict(base: Verdict, run: Run, model: dict) -> Verdict:
         deltas[arm] = d
     ctrl, treat = deltas[CONTROL], deltas[TREATMENT]
     detail = {'metric': METRIC, 'control': ctrl, 'treatment': treat, 'min_swings': min_swings}
+    if 'outcomes' in model:
+        return selected_outcomes_verdict(base, model['outcomes'], ctrl, treat, detail)
     ctrl_missing = [name for name in ('misses', 'dodges', 'parries') if ctrl[name] < 1]
     if ctrl_missing:
         return replace(base, status='alert', measured=float(ctrl[ctrl_missing[0]]), expected=1.0, detail=detail,
@@ -300,6 +335,25 @@ def outgoing_avoidance_verdict(base: Verdict, run: Run, model: dict) -> Verdict:
                    explanation=f'control ({ctrl["swings"]} swings): {ctrl["misses"]} misses, {ctrl["dodges"]} dodges, '
                                f'{ctrl["parries"]} parries; treatment ({treat["swings"]} swings): 0 misses, 0 dodges, '
                                f'0 parries, {treat["hits"]}/{treat["swings"]} damaging hits')
+
+
+def selected_outcomes_verdict(base: Verdict, outcomes: list[str], ctrl: dict, treat: dict, detail: dict) -> Verdict:
+    ctrl_missing = [name for name in outcomes if ctrl[name] < 1]
+    if ctrl_missing:
+        return replace(base, status='alert', measured=float(ctrl[ctrl_missing[0]]), expected=1.0, detail=detail,
+                       explanation=f'control arm saw 0 for {ctrl_missing} over {ctrl["swings"]} swings ({ctrl})')
+    treat_avoided = sum(treat[name] for name in outcomes)
+    unaccounted = treat['swings'] - treat['hits'] - treat['misses'] - treat['dodges'] - treat['parries']
+    if treat_avoided > 0 or unaccounted != 0:
+        return replace(base, status='alert', measured=float(treat_avoided), expected=0.0, low=0.0, high=0.0,
+                       detail=detail,
+                       explanation=f'treatment arm did not eliminate {", ".join(outcomes)} over {treat["swings"]} '
+                                   f'swings ({treat}, unaccounted={unaccounted}; control={ctrl})')
+    counted = ', '.join(f'{ctrl[name]} {name}' for name in outcomes)
+    return replace(base, status='ok', measured=0.0, expected=0.0, low=0.0, high=0.0, detail=detail,
+                   explanation=f'control ({ctrl["swings"]} swings): {counted}; treatment ({treat["swings"]} swings): '
+                               f'0 {", 0 ".join(outcomes)} ({treat["misses"]} misses, {treat["dodges"]} dodges, '
+                               f'{treat["parries"]} parries, {treat["hits"]} hits)')
 
 
 def scenario(class_file: dict, entry: dict) -> tuple[dict, list[Expectation]]:

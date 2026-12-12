@@ -1,0 +1,107 @@
+{
+  "schema": 1,
+  "name": "Zul'Gurub: Mandokir evades once he is pulled down the ramp out of his arena",
+  "contract": [
+    "The tester of 2026-12-01 (round 13) pulled Bloodlord Mandokir (11382) out of his arena and killed him there.",
+    "His round-11 leash line (through -12285.58, -1905.04) only closes the west side; the north-east ramp toward",
+    "Mar'li stayed inside it. The arena is now also a circle around the Chained Spirit ring's centre",
+    "(-12219.7, -1945.0) with a radius of 85 yards (an estimate the user approved on 2026-12-01: above the",
+    "leash mark at 77.1, below the north plateau at 101.2). The hero stands down the ramp at (-12187.2, -1819.7),",
+    "127 yards from the centre but on the inside of the old line, summons Mandokir next to them and pulls him;",
+    "within two boundary checks (2.5 s each) he evades."
+  ],
+  "timeout_ms": 60000,
+  "location": {
+    "map": 0,
+    "x": -8914.0,
+    "y": -133.0,
+    "z": 80.6
+  },
+  "players": [
+    {
+      "id": "hero",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "set_health",
+      "actor": "hero",
+      "value": 10000000,
+      "maximum": 10000000
+    },
+    {
+      "action": "teleport",
+      "actor": "hero",
+      "map": 309,
+      "x": -12187.2,
+      "y": -1819.7,
+      "z": 107.5,
+      "o": 0.0,
+      "ignore_access": true,
+      "label": "The hero stands down the north-east ramp toward Mar'li"
+    },
+    {
+      "action": "wait",
+      "label": "Let the transfer finish",
+      "ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the hero is in Zul'Gurub on Normal",
+      "actor": "hero",
+      "metric": "map_difficulty",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the hero stands on the ramp, well below the arena floor (z 130)",
+      "actor": "hero",
+      "metric": "position_z",
+      "min": 100.0,
+      "max": 115.0
+    },
+    {
+      "action": "summon",
+      "actor": "hero",
+      "entry": 11382,
+      "as": "mandokir",
+      "distance": 4
+    },
+    {
+      "action": "encounter_start",
+      "actor": "hero",
+      "boss_entry": 11382
+    },
+    {
+      "action": "attack",
+      "label": "Pull Mandokir",
+      "actor": "hero",
+      "target": "mandokir"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Mandokir fights",
+      "actor": "mandokir",
+      "metric": "combat",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Mandokir evades down the ramp, outside his arena",
+      "actor": "hero",
+      "metric": "timeline_count",
+      "event": "evade",
+      "source_entry": 11382,
+      "min": 1,
+      "within_ms": 6000
+    }
+  ]
+}

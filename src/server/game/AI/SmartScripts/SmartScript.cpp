@@ -100,6 +100,7 @@ SmartScript::SmartScript()
     mCurrentPriority = 0;
     mEventSortingRequired = false;
     _allowPhaseReset = true;
+    _hasGameEventHooks = false;
 }
 
 SmartScript::~SmartScript()
@@ -2856,6 +2857,10 @@ void SmartScript::ProcessAction(SmartScriptHolder& e, Unit* unit, uint32 var0, u
                         me->InterruptNonMeleeSpells(false);
                     }
 
+                    if (me->GetMap() && me->GetMap()->IsDungeon() && me->GetCurrentSpell(CURRENT_CHANNELED_SPELL)
+                        && !(e.action.castCustom.flags & (SMARTCAST_INTERRUPT_PREVIOUS | SMARTCAST_TRIGGERED)))
+                        continue;
+
                     if (!(e.action.castCustom.flags & SMARTCAST_AURA_NOT_PRESENT) || !target->ToUnit()->HasAura(e.action.castCustom.spell))
                     {
                         SpellInfo const* spellInfo = sSpellMgr->GetSpellInfo(e.action.castCustom.spell);
@@ -5278,14 +5283,36 @@ bool SmartScript::CheckTimer(SmartScriptHolder const& e) const
     return e.active;
 }
 
+namespace
+{
+    bool IsGameEventHook(SmartScriptHolder const& holder)
+    {
+        uint32 const eventType = holder.GetEventType();
+        return eventType == SMART_EVENT_GAME_EVENT_START || eventType == SMART_EVENT_GAME_EVENT_END;
+    }
+}
+
 void SmartScript::InstallEvents()
 {
     if (!mInstallEvents.empty())
     {
+        bool const hadGameEventHooks = _hasGameEventHooks;
         for (SmartAIEventList::iterator i = mInstallEvents.begin(); i != mInstallEvents.end(); ++i)
+        {
+            if (IsGameEventHook(*i))
+                _hasGameEventHooks = true;
             mEvents.push_back(*i);//must be before UpdateTimers
+        }
 
         mInstallEvents.clear();
+
+        if (!hadGameEventHooks && _hasGameEventHooks)
+        {
+            if (me)
+                me->UpdateGameEventHookRegistration();
+            else if (go)
+                go->UpdateGameEventHookRegistration();
+        }
     }
 }
 
@@ -5410,11 +5437,15 @@ void SmartScript::FillScript(SmartAIEventList e, WorldObject* obj, AreaTrigger c
             {
                 if ((1 << (obj->GetMap()->GetSpawnMode() + 1)) & (*i).event.event_flags)
                 {
+                    if (IsGameEventHook(*i))
+                        _hasGameEventHooks = true;
                     mEvents.push_back((*i));
                 }
             }
             continue;
         }
+        if (IsGameEventHook(*i))
+            _hasGameEventHooks = true;
         mEvents.push_back((*i));//NOTE: 'world(0)' events still get processed in ANY instance mode
     }
 }
@@ -5487,6 +5518,11 @@ void SmartScript::OnInitialize(WorldObject* obj, AreaTrigger const* at)
     }
 
     GetScript();//load copy of script
+
+    if (me)
+        me->UpdateGameEventHookRegistration();
+    else if (go)
+        go->UpdateGameEventHookRegistration();
 
     for (SmartScriptHolder& event : mEvents)
         InitTimer(event);//calculate timers for first time use

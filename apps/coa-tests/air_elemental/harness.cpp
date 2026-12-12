@@ -2,7 +2,10 @@
 #include <cstdint>
 #include <initializer_list>
 #include <map>
+#include <memory>
 #include <set>
+#include <string>
+#include <unordered_map>
 #include <utility>
 #include <vector>
 using uint8 = std::uint8_t;
@@ -11,7 +14,8 @@ using uint32 = std::uint32_t;
 using int32 = std::int32_t;
 // NATIVE_ENUMS
 constexpr uint32 EFFECT_0 = 0, EFFECT_1 = 1, SPELL_AURA_MOD_DAMAGE_PERCENT_TAKEN = 87,
-    SPELL_SCHOOL_MASK_NATURE = 8, SPELLVALUE_BASE_POINT0 = 0,
+    SPELL_SCHOOL_MASK_NATURE = 8, SPELL_SCHOOL_MASK_ARCANE = 64, SPELLVALUE_BASE_POINT0 = 0,
+    PROC_SPELL_PHASE_CAST = 1, PROC_SPELL_PHASE_HIT = 2, PROC_HIT_CRITICAL = 2,
     SPELL_DAMAGE_CLASS_NONE = 0, GLOBALHOOK_ON_LOAD_SPELL_CUSTOM_ATTR = 3;
 constexpr int PLAYERHOOK_ON_BEFORE_GUARDIAN_INIT_STATS_FOR_LEVEL = 1, PLAYERHOOK_ON_UPDATE = 2;
 struct ObjectGuid
@@ -21,15 +25,32 @@ struct ObjectGuid
 };
 struct Unit;
 struct Pet;
+struct Player;
+struct DataMap
+{
+    struct Base
+    {
+        virtual ~Base() = default;
+    };
+    std::unordered_map<std::string, std::unique_ptr<Base>> Container;
+    template<class T> T* GetDefault(std::string const& key)
+    {
+        std::unique_ptr<Base>& value = Container[key];
+        if (!value)
+            value = std::make_unique<T>();
+        return dynamic_cast<T*>(value.get());
+    }
+};
 struct SpellInfo
 {
     uint32 StackAmount = 10, Id = 807555, SpellFamilyName = 22, DmgClass = 1;
+    uint32 SpellFamilyFlags[3] = {};
     struct Slot
     {
         float BonusMultiplier = 1.0f;
         uint32 ApplyAuraName = 0;
-        int32 BasePoints = 0, DieSides = 1;
-        int32 CalcValue(Unit*) const { return 59; }
+        int32 BasePoints = 0, DieSides = 1, Value = 59;
+        int32 CalcValue(Unit* = nullptr) const { return Value; }
         int32 CalcBaseValue(int32 value) const { return DieSides ? value - 1 : value; }
     } Effects[3];
     uint32 ProcChance = 15;
@@ -38,8 +59,12 @@ struct SpellInfo
 };
 struct SpellMgr
 {
-    SpellInfo procInfo;
-    SpellInfo const* GetSpellInfo(uint32 id) const { assert(id == 712488 || id == 807555); return &procInfo; }
+    SpellInfo procInfo, skyfallInfo;
+    SpellInfo const* GetSpellInfo(uint32 id) const
+    {
+        assert(id == 712488 || id == 807555 || id == 807133);
+        return id == 807133 ? &skyfallInfo : &procInfo;
+    }
 } spellMgr;
 SpellMgr* sSpellMgr = &spellMgr;
 uint32 fixtureRoll = 0, fixtureRolls = 0;
@@ -66,6 +91,7 @@ struct Aura
 };
 // NATIVE_STACK
 struct Map { };
+Unit* unboundElementalistReach = nullptr;
 struct Unit
 {
     virtual ~Unit() = default;
@@ -74,24 +100,30 @@ struct Unit
     bool alive = true, inWorld = true, samePhase = true, friendly = false;
     std::map<uint32, Aura> auras;
     std::vector<uint32> casts;
-    std::vector<std::pair<Unit*,int32>> flurries;
+    std::vector<std::pair<Unit*,int32>> flurries, skyfalls;
     virtual Pet* ToPet() { return nullptr; }
+    virtual Player* ToPlayer() { return nullptr; }
     ObjectGuid GetGUID() const { return guid; }
     Map* GetMap() const { return map; }
     bool IsAlive() const { return alive; }
     bool IsInWorld() const { return inWorld; }
     bool InSamePhase(Unit* target) const { return samePhase && target->samePhase; }
+    bool IsInMap(Unit* target) const { return map == target->map; }
     bool IsFriendlyTo(Unit* target) const { return target->friendly; }
-    Aura* GetAura(uint32 id, ObjectGuid caster)
+    bool IsValidAttackTarget(Unit* target) const { return target->alive && !target->friendly; }
+    Aura* GetAura(uint32 id, ObjectGuid caster = {})
     {
         auto it = auras.find(id);
-        return it != auras.end() && it->second.caster == caster ? &it->second : nullptr;
+        return it != auras.end() && (!caster.value || it->second.caster == caster) ? &it->second : nullptr;
     }
-    bool HasAura(uint32 id, ObjectGuid caster) { return GetAura(id, caster) != nullptr; }
+    bool HasAura(uint32 id, ObjectGuid caster = {}) { return GetAura(id, caster) != nullptr; }
     void RemoveAurasDueToSpell(uint32 id, ObjectGuid caster)
     { if (HasAura(id,caster)) auras.erase(id); }
     void CastCustomSpell(uint32 id, uint32 slot, int32 amount, Unit* target, bool triggered)
-    { assert(id==807555 && slot==0 && triggered);flurries.emplace_back(target,amount); }
+    {
+        assert((id == 807555 || id == 807133) && slot == 0 && triggered);
+        (id == 807555 ? flurries : skyfalls).emplace_back(target, amount);
+    }
     void CastSpell(Unit* target, uint32 id, bool triggered)
     {
         assert(triggered);
@@ -103,9 +135,16 @@ struct Unit
         }
         else if (id == 500019)
         {
+            assert(target != this);
+            target->auras[id].caster = guid;
+            target->auras[id].charges = 0;
+        }
+        else if (id == 705702)
+        {
             assert(target == this);
             auras[id].caster = guid;
-            auras[id].charges = 0;
+            if (unboundElementalistReach)
+                unboundElementalistReach->auras[id].caster = guid;
         }
         else
             assert(id == 500348 && target == this);
@@ -116,7 +155,6 @@ struct Guardian : Unit
     uint32 entry = 500941;
     uint32 GetEntry() const { return entry; }
 };
-struct Player;
 struct Pet : Guardian
 {
     Player* owner = nullptr;
@@ -131,10 +169,17 @@ struct Player : Unit
     Pet* pet = nullptr;
     std::set<uint32> spells{804019};
     bool removed = false;
-    int32 SpellBaseDamageBonusDone(uint32 school){assert(school==8);return 500;}
+    DataMap CustomData;
+    Player* ToPlayer() override { return this; }
+    int32 SpellBaseDamageBonusDone(uint32 school)
+    {
+        assert(school == SPELL_SCHOOL_MASK_NATURE || school == SPELL_SCHOOL_MASK_ARCANE);
+        return school == SPELL_SCHOOL_MASK_NATURE ? 500 : 300;
+    }
     uint32 getClass() const { return cls; }
     Pet* GetPet() const { return pet; }
     bool HasActiveSpell(uint32 id) const { return spells.contains(id); }
+    bool HasSpell(uint32 id) const { return spells.contains(id); }
     void RemovePet(Pet* value, PetSaveMode mode)
     {
         assert(pet == value && mode == PET_SAVE_NOT_IN_SLOT);
@@ -164,7 +209,12 @@ struct ProcEventInfo
     Unit* actor = nullptr;
     Unit* victim = nullptr;
     DamageInfo* damage = nullptr;
+    SpellInfo const* spell = nullptr;
+    uint32 phase = 0, hit = 0;
     Unit* GetActor() { return actor; }
+    SpellInfo const* GetSpellInfo() { return spell; }
+    uint32 GetSpellPhaseMask() { return phase; }
+    uint32 GetHitMask() { return hit; }
     Unit* GetActionTarget() { return victim; }
     DamageInfo* GetDamageInfo() { return damage; }
 };
@@ -226,6 +276,20 @@ int main()
     pet.auras.erase(806020);
     lifecycle.OnPlayerUpdate(&owner, 1);
     assert(owner.casts.size() == 2);
+    owner.spells.insert(705702);
+    lifecycle.OnPlayerUpdate(&owner, 1);
+    assert(owner.casts.size() == 3 && owner.casts.back() == 705702 && !pet.HasAura(705702, owner.guid));
+    lifecycle.OnPlayerUpdate(&owner, 999);
+    assert(owner.casts.size() == 3);
+    lifecycle.OnPlayerUpdate(&owner, 1);
+    assert(owner.casts.size() == 4);
+    unboundElementalistReach = &pet;
+    lifecycle.OnPlayerUpdate(&owner, 1000);
+    assert(owner.casts.size() == 5 && pet.HasAura(705702, owner.guid));
+    lifecycle.OnPlayerUpdate(&owner, 1000);
+    assert(owner.casts.size() == 5);
+    unboundElementalistReach = nullptr;
+    owner.spells.erase(705702);
     aura_ascension_air_invigoration proc;
     proc.target = &pet;
     DamageInfo damage;
@@ -233,23 +297,24 @@ int main()
     assert(proc.CheckProc(event));
     proc.Invigorate(nullptr, event);
     assert(proc.prevented && pet.casts == std::vector<uint32>{500348});
-    assert(fixtureRolls == 0 && !owner.HasAura(500019, owner.guid));
+    assert(fixtureRolls == 0 && !owner.HasAura(500019));
     owner.spells.insert(712431);
     fixtureRoll = 14;
     proc.Invigorate(nullptr, event);
-    assert(fixtureRolls == 1 && owner.casts.back() == 500019);
-    assert(owner.GetAura(500019, owner.guid)->charges == 1);
-    owner.GetAura(500019, owner.guid)->charges = 0;
+    assert(fixtureRolls == 1 && pet.casts.back() == 500019 && owner.casts.back() != 500019);
+    assert(!owner.HasAura(500019, owner.guid) && !pet.HasAura(500019));
+    assert(owner.GetAura(500019, pet.guid)->charges == 1);
+    owner.GetAura(500019, pet.guid)->charges = 0;
     proc.Invigorate(nullptr, event);
-    assert(owner.GetAura(500019, owner.guid)->charges == 1);
+    assert(owner.GetAura(500019, pet.guid)->charges == 1);
     owner.auras.erase(500019);
     fixtureRoll = 15;
     proc.Invigorate(nullptr, event);
-    assert(!owner.HasAura(500019, owner.guid));
+    assert(!owner.HasAura(500019));
     owner.spells.erase(712431);
     fixtureRoll = 0;
     proc.Invigorate(nullptr, event);
-    assert(fixtureRolls == 3 && !owner.HasAura(500019, owner.guid));
+    assert(fixtureRolls == 3 && !owner.HasAura(500019));
     enemy.alive = false;
     assert(proc.CheckProc(event));
     enemy.alive = true;
@@ -305,6 +370,17 @@ int main()
     proc.Invigorate(nullptr,event);assert(pet.flurries.size()==1);
     pet.auras[807465].caster=owner.guid;
     proc.Invigorate(nullptr,event);assert(pet.flurries.size()==1);
+    spellMgr.skyfallInfo.Effects[0].Value = 2668;
+    pet.auras[807134].caster = pet.guid;
+    proc.Invigorate(nullptr, event);
+    assert(pet.skyfalls.size() == 1 && pet.skyfalls[0].first == &enemy && pet.skyfalls[0].second == 2968);
+    assert(!pet.HasAura(807134) && pet.flurries.size() == 1);
+    proc.Invigorate(nullptr, event);
+    assert(pet.skyfalls.size() == 1);
+    pet.auras[807134].caster = owner.guid;
+    proc.Invigorate(nullptr, event);
+    assert(pet.skyfalls.size() == 1);
+    pet.auras.erase(807134);
     SpellInfo flurryInfo;
     stormbringer_pet_contracts contracts;
     contracts.OnLoadSpellCustomAttr(&flurryInfo);
@@ -313,13 +389,14 @@ int main()
     contracts.OnLoadSpellCustomAttr(&flurryInfo);assert(flurryInfo.Effects[0].BonusMultiplier==1.0f);
     flurryInfo = SpellInfo{};
     flurryInfo.Id = 807464;
+    flurryInfo.SpellFamilyName = 18;
     flurryInfo.Effects[1].ApplyAuraName = SPELL_AURA_MOD_DAMAGE_PERCENT_TAKEN;
     flurryInfo.Effects[0].BasePoints = -21;
     flurryInfo.Effects[1].BasePoints = -3;
     contracts.OnLoadSpellCustomAttr(&flurryInfo);
     assert(flurryInfo.Effects[1].BasePoints + flurryInfo.Effects[1].DieSides == 2);
     assert(flurryInfo.Effects[0].BasePoints == -21);
-    flurryInfo.SpellFamilyName = 3;
+    flurryInfo.Effects[1].ApplyAuraName = 0;
     flurryInfo.Effects[1].BasePoints = -3;
     contracts.OnLoadSpellCustomAttr(&flurryInfo);
     assert(flurryInfo.Effects[1].BasePoints == -3);

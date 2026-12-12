@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "name": "Haunt's visage holds the Reaper's transmogrified weapon (#14770)",
+  "contract": [
+    "Haunt 573425 summons the visage 840000 and the Reaper casts Clone Me 45204 on it. Clone Me's script effects make",
+    "the Reaper put Copy Weapon 41054 and Copy Off-hand Weapon 45205 on the visage, and those auras write the Reaper's",
+    "weapons into the visage's UNIT_VIRTUAL_ITEM_SLOT_ID fields, which the client draws. A transmog leaves the equipped",
+    "item alone and changes only PLAYER_VISIBLE_ITEM_16_ENTRYID: the Reaper equips Worn Shortsword 25 and applies",
+    "Appearances.dbc row 24751 (category 13, SourceItem Shortsword 2131), so the visage must hold 2131. Copying the",
+    "equipped item instead gives it 25, the real weapon."
+  ],
+  "timeout_ms": 60000,
+  "players": [
+    { "id": "reaper", "race": 1, "class": 30, "level": 80 }
+  ],
+  "steps": [
+    { "action": "add_item", "actor": "reaper", "item": 25 },
+    { "action": "equip", "actor": "reaper", "item": 25, "slot": 15 },
+    {
+      "action": "assert", "label": "SETUP: the Reaper wields Worn Shortsword", "actor": "reaper",
+      "metric": "equipped_item", "slot": 15, "equals": 25
+    },
+    { "action": "apply_appearances", "actor": "reaper", "selection": { "13": 24751 } },
+    {
+      "action": "assert", "label": "SETUP: the weapon transmog is accepted", "actor": "reaper",
+      "metric": "server_packet_contains", "opcode": 1688, "text": "APPLY_APPEARANCES_OK", "equals": 1
+    },
+    {
+      "action": "assert", "label": "SETUP: the Reaper shows Shortsword", "actor": "reaper",
+      "metric": "visible_item", "slot": 15, "equals": 2131
+    },
+    {
+      "action": "assert", "label": "SETUP: the Reaper still wields Worn Shortsword", "actor": "reaper",
+      "metric": "equipped_item", "slot": 15, "equals": 25
+    },
+    { "action": "learn", "actor": "reaper", "spell": 573425 },
+    { "action": "learn", "actor": "reaper", "spell": 800797 },
+    { "action": "cast", "label": "Haunt is only castable while stealthed", "actor": "reaper", "spell": 800797 },
+    {
+      "action": "assert", "label": "SETUP: the player is stealthed",
+      "actor": "reaper", "metric": "aura", "spell": 800797, "equals": 1, "within_ms": 3000
+    },
+    { "action": "cast", "actor": "reaper", "spell": 573425 },
+    {
+      "action": "assert", "label": "SETUP: the visage is summoned",
+      "actor": "reaper", "metric": "owned_creature_count", "entry": 840000, "equals": 1, "within_ms": 3000
+    },
+    {
+      "action": "assert", "label": "DISCRIMINATING: the visage holds the transmogrified Shortsword", "actor": "reaper",
+      "metric": "owned_creature_virtual_item", "entry": 840000, "slot": 0, "equals": 2131, "within_ms": 2000
+    },
+    {
+      "action": "assert", "label": "The visage has no off-hand, like the Reaper", "actor": "reaper",
+      "metric": "owned_creature_virtual_item", "entry": 840000, "slot": 1, "equals": 0
+    }
+  ]
+}

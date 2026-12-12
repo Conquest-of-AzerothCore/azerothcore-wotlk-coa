@@ -392,7 +392,7 @@ void ApplyContracts(SpellInfo* info)
     }
     if (id == PotionThistle || id == SplashThistle || id == ConcoctionsBuff || id == Devotion || id == BottleLink)
         dummy(EFFECT_0);
-    if (id == ThistleHeal || id == FrenzyHeal || id == ConcoctionsHeal)
+    if (id == FrenzyHeal || id == ConcoctionsHeal)
     {
         info->Effects[EFFECT_0].Effect = SPELL_EFFECT_HEAL;
         info->Effects[EFFECT_0].TargetA = SpellImplicitTargetInfo(TARGET_UNIT_CASTER);
@@ -418,6 +418,8 @@ void ApplyContracts(SpellInfo* info)
     }
     if (id == ThistleField)
         info->PreventionType = SPELL_PREVENTION_TYPE_NONE;
+    if (id == BonesField)
+        info->SpellFamilyFlags[2] |= 128;
     if (id == Crystal)
         dummy(EFFECT_0);
     if (id == Beast)
@@ -546,6 +548,7 @@ void ApplyContracts(SpellInfo* info)
         info->Effects[EFFECT_0].ApplyAuraName = SPELL_AURA_MOD_CASTING_SPEED_NOT_STACK;
         info->Effects[EFFECT_1].Effect = 0;
         info->AttributesEx5 &= ~SPELL_ATTR5_LIMIT_N;
+        info->AttributesEx |= SPELL_ATTR1_NO_THREAT;
     }
     if (id == WardHaste)
     {

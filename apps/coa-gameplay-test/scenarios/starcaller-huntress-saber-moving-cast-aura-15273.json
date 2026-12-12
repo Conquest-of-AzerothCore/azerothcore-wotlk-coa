@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "name": "Huntress Saber carries its hidden moving-cast aura 525016 for as long as the mount lasts (#15273)",
+  "contract": [
+    "Huntress Saber 524643 reads 'While on the saber, casting does not dismount you and you may cast offensive",
+    "spells while moving.' Spell.dbc 524643 effect 0 triggers the 30 s mount aura 704772. Spell.dbc 525016",
+    "'Huntress Saber' (rank 'Hidden Aura', SPELL_ATTR0_DO_NOT_DISPLAY) carries aura 313 with family mask",
+    "[3072, 537919524, 512], which selects the Starcaller offensive cast-time shots and none of the heals; nothing",
+    "in the DBC or the repository applied it, and its own duration (DurationIndex 2) outlasts the mount. The",
+    "client refuses those moving casts locally unless 525016 is on the player: the lab client check of #15273",
+    "(run 2, origin/main e9559f6db0) saw Moon Arrow 801972 refused while moving on the saber alone, cast while",
+    "moving with 525016 added, and Moonwell Splash 800370 still refused. That client-visible effect is proven by",
+    "the client check, not by this scenario. This scenario proves the server side: 525016 is absent without the",
+    "saber, present while 704772 is on the Starcaller, still present with 704772 after a relog, and gone after",
+    "every end of the saber: aura cancel, the 30 s expiry and death."
+  ],
+  "timeout_ms": 150000,
+  "location": { "map": 0, "x": -8917.41, "y": -115.853, "z": 82.3711, "o": 0 },
+  "players": [
+    { "id": "starcaller", "race": 1, "class": 26, "level": 60 }
+  ],
+  "steps": [
+    { "action": "wait", "ms": 5000, "label": "Let login and level scaling settle" },
+    { "action": "learn", "actor": "starcaller", "spell": 524643 },
+    { "action": "assert", "actor": "starcaller", "metric": "aura", "spell": 525016, "equals": 0, "label": "Control: no hidden saber aura without the saber" },
+
+    { "action": "cast", "actor": "starcaller", "spell": 524643 },
+    { "action": "assert", "actor": "starcaller", "metric": "aura", "spell": 704772, "equals": 1, "within_ms": 5000, "label": "Huntress Saber applies its mount aura" },
+    { "action": "assert", "actor": "starcaller", "metric": "aura", "spell": 525016, "equals": 1, "label": "The saber applies its hidden moving-cast aura" },
+    { "action": "cancel_aura", "actor": "starcaller", "spell": 704772 },
+    { "action": "assert", "actor": "starcaller", "metric": "aura", "spell": 704772, "equals": 0, "within_ms": 2000, "label": "Cancelling the saber ends the mount aura" },
+    { "action": "assert", "actor": "starcaller", "metric": "aura", "spell": 525016, "equals": 0, "label": "Cancelling the saber removes the hidden aura" },
+
+    { "action": "reset_cooldown", "actor": "starcaller", "spell": 524643 },
+    { "action": "cast", "actor": "starcaller", "spell": 524643, "ignore_gcd": true },
+    { "action": "assert", "actor": "starcaller", "metric": "aura", "spell": 704772, "equals": 1, "within_ms": 5000, "label": "The saber mounts again" },
+    { "action": "assert", "actor": "starcaller", "metric": "aura", "spell": 525016, "equals": 1, "label": "The second mount applies the hidden aura again" },
+    { "action": "relog", "actor": "starcaller" },
+    { "action": "assert", "actor": "starcaller", "metric": "aura", "spell": 704772, "equals": 1, "within_ms": 5000, "label": "The saber survives a relog" },
+    { "action": "assert", "actor": "starcaller", "metric": "aura", "spell": 525016, "equals": 1, "label": "The hidden aura is back with the saber after the relog" },
+    { "action": "assert", "actor": "starcaller", "metric": "aura", "spell": 704772, "equals": 0, "within_ms": 35000, "label": "The saber expires after 30 s" },
+    { "action": "assert", "actor": "starcaller", "metric": "aura", "spell": 525016, "equals": 0, "label": "The saber's expiry removes the hidden aura" },
+
+    { "action": "reset_cooldown", "actor": "starcaller", "spell": 524643 },
+    { "action": "cast", "actor": "starcaller", "spell": 524643, "ignore_gcd": true },
+    { "action": "assert", "actor": "starcaller", "metric": "aura", "spell": 525016, "equals": 1, "within_ms": 5000, "label": "The third mount applies the hidden aura" },
+    { "action": "die", "actor": "starcaller" },
+    { "action": "assert", "actor": "starcaller", "metric": "aura", "spell": 704772, "equals": 0, "within_ms": 2000, "label": "Death ends the saber" },
+    { "action": "assert", "actor": "starcaller", "metric": "aura", "spell": 525016, "equals": 0, "label": "Death leaves no hidden aura behind" }
+  ]
+}

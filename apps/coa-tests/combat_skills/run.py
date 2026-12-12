@@ -25,7 +25,8 @@ def main():
               if args.source_ref else ROOT.joinpath(path).read_text(encoding="utf-8"))
     shared = (ROOT / "src/server/shared/SharedDefines.h").read_text(encoding="utf-8")
     code = "#include <algorithm>\n#include <array>\n#include <cassert>\n#include <cstdint>\n"
-    code += "#include <map>\n#include <mutex>\n#include <unordered_set>\n"
+    code += "#include <map>\n#include <mutex>\n#include <unordered_map>\n#include <unordered_set>\n"
+    code += "#include <vector>\n"
     code += "using uint8=std::uint8_t;using uint16=std::uint16_t;using uint32=std::uint32_t;\n"
     code += method(shared, "enum SkillType") + ";\n"
     for name in ("AscensionCustomClassData.h", "AscensionLiveBaselineData.h"):
@@ -60,6 +61,27 @@ struct Manager{bool GetSpellInfo(uint32){return true;}} manager;
 auto sSpellMgr=&manager;
 struct Service
 {
+    struct ClassProgressionIndex
+    {
+        std::unordered_set<uint32> baselineProficiencies;
+        std::unordered_map<uint32, std::vector<uint32>> talentProficienciesByProficiency;
+    };
+    static ClassProgressionIndex const* ClassIndex(uint8 classId)
+    {
+        static std::array<ClassProgressionIndex, 64> const tables = []
+        {
+            std::array<ClassProgressionIndex, 64> indexed{};
+            for (auto const& entry : AscensionLiveBaseline::Proficiencies)
+                if (entry.ClassId < indexed.size())
+                    indexed[entry.ClassId].baselineProficiencies.insert(entry.SpellId);
+            for (auto const& entry : AscensionCompatData::TalentProficiencies)
+                if (entry.ClassId < indexed.size())
+                    indexed[entry.ClassId].talentProficienciesByProficiency[entry.ProficiencySpellId]
+                        .push_back(entry.TalentSpellId);
+            return indexed;
+        }();
+        return classId < tables.size() ? &tables[classId] : nullptr;
+    }
     std::unordered_set<uint32> _proficiencySynchronizations;
     std::mutex _stateLock;
 '''

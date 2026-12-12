@@ -1211,16 +1211,27 @@
   },
   {
     "spell": 520277,
-    "clause": "Leeches ${$m1*$<scalingbp>+$SP*0.3+$AP*.1} health from enemies within $a1 yds.",
+    "clause": "Deals ${$m1*$<scalingbp>*0.8+$SP*0.24+$AP*0.08} Shadow damage to enemies within $a1 yds and heals you for 100% of the damage dealt, up to 25% of your maximum health.",
     "labels": [
       "520277 effect_value 520278e0 #1",
       "520277 effect_radius 520278e0 #2",
       "520277 behaviour_metric_delta leech_base",
       "520277 behaviour_metric_delta leech_power",
       "520277 behaviour_metric_delta heal_base",
-      "520277 behaviour_metric_delta heal_power"
+      "520277 behaviour_metric_delta heal_power",
+      "520277 behaviour_metric_delta heal_cap"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261207_02_witch_hunter_shadowstorm_noctis_balance.sql",
+      "commit": null,
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner balance and tooltip alignment decision (2026-12-07): Shadowstorm damage reduced by 20% and heals for 100% of damage dealt capped at 25% of maximum health.",
+      "spell": 520278,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 520548,

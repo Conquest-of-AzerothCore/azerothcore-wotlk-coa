@@ -1,0 +1,148 @@
+{
+  "schema": 1,
+  "name": "Aspiring Aspirant's Vestments hand out the Robe too (#14894)",
+  "contract": "Aspiring Aspirant's Vestments 1001854 (item_ethereal_set_cache, spell 60034) gave only the eight pieces of its client VanityCollection row 68644. Its item set 61732 has nine pieces: the Robe 1001804, which the reporter found missing, is the ninth. Expected: opening the cache hands out the Robe along with the other eight pieces and consumes the cache.",
+  "timeout_ms": 60000,
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 12,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let login hooks settle",
+      "ms": 3000
+    },
+    {
+      "action": "add_item",
+      "actor": "p",
+      "item": 1001854
+    },
+    {
+      "action": "add_item",
+      "label": "An 18-slot bag for the nine pieces",
+      "actor": "p",
+      "item": 14156
+    },
+    {
+      "action": "equip",
+      "actor": "p",
+      "item": 14156,
+      "slot": 19
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: at least nine slots are free",
+      "actor": "p",
+      "metric": "free_inventory_slots",
+      "min": 9
+    },
+    {
+      "action": "use_item",
+      "label": "Open the cache",
+      "actor": "p",
+      "item": 1001854,
+      "spell": 60034
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "the cache opens without being refused",
+      "actor": "p",
+      "metric": "cast_failure",
+      "spell": 60034,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the Robe is handed out",
+      "actor": "p",
+      "metric": "item_count",
+      "item": 1001804,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "the Drape is handed out",
+      "actor": "p",
+      "metric": "item_count",
+      "item": 1001796,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "the Sash is handed out",
+      "actor": "p",
+      "metric": "item_count",
+      "item": 1001797,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "the Hood is handed out",
+      "actor": "p",
+      "metric": "item_count",
+      "item": 1001798,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "the Handwraps is handed out",
+      "actor": "p",
+      "metric": "item_count",
+      "item": 1001799,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "the Leggings is handed out",
+      "actor": "p",
+      "metric": "item_count",
+      "item": 1001800,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "the Slippers is handed out",
+      "actor": "p",
+      "metric": "item_count",
+      "item": 1001801,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "the Tunic is handed out",
+      "actor": "p",
+      "metric": "item_count",
+      "item": 1001802,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "the Wraps is handed out",
+      "actor": "p",
+      "metric": "item_count",
+      "item": 1001803,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "the cache itself is consumed",
+      "actor": "p",
+      "metric": "item_count",
+      "item": 1001854,
+      "equals": 0
+    }
+  ]
+}

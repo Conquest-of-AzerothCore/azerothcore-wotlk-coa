@@ -5,6 +5,7 @@
     "A rare pool event raises its fishing hole at the bobber for the event's duration and announces it.",
     "The pool stays after the bobber that raised it is looted and gone.",
     "A catch within 20 yards of a fishing hole is a native pool catch, which never triggers an open-water fishing event, even an armed one.",
+    "`.fishingevent force pool` accepts only fishing holes (gameobject type 25).",
     "hook_fish summons an owned, ready Fishing Bobber (35591) in front of the angler and use_gameobject runs the native catch in GameObject::Use, so the Fishing cast and the water check are not tested."
   ],
   "timeout_ms": 90000,
@@ -44,6 +45,20 @@
       "actor": "angler",
       "metric": "nearby_gameobject_count",
       "entry": 180248,
+      "equals": 0
+    },
+    {
+      "action": "command",
+      "label": "DISCRIMINATING: a gameobject that is not a fishing hole is refused as a pool",
+      "actor": "angler",
+      "command": ".fishingevent force pool 35591 60",
+      "rejected": true
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the refused pool armed nothing",
+      "actor": "angler",
+      "metric": "fishing_event_armed",
       "equals": 0
     },
     {
@@ -122,6 +137,13 @@
       "ms": 1000
     },
     {
+      "action": "assert",
+      "label": "CONTROL: the catch opened the School of Tastyfish loot",
+      "actor": "angler",
+      "metric": "loot_source_entry",
+      "equals": 180248
+    },
+    {
       "action": "close_loot",
       "actor": "angler"
     },
@@ -136,6 +158,13 @@
       "metric": "nearby_creature_count",
       "entry": 735,
       "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the pool catch never reached the open-water event, so the hostile pull stays armed",
+      "actor": "angler",
+      "metric": "fishing_event_armed",
+      "equals": 1
     }
   ]
 }

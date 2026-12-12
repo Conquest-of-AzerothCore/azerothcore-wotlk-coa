@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "name": "Case teardown leaves no corpse of an actor that ends the case dead: consumer",
+  "contract": [
+    "The producer ends with a dead Knight of Xoroth at the lane's start position. A fresh Knight of Xoroth reusing the",
+    "same lane phase casts Flay Corpse 801042 out of combat with no corpse of its own case: the cast takes the nearest",
+    "flayable corpse in range (AscensionXorothAbilities.cpp, OnSpellCheckCast), so a corpse left by the producer",
+    "would be flayed for 20 Rage. It must fail with SPELL_FAILED_BAD_TARGETS (12) and generate no Rage. The mandatory",
+    "companion checker requires both completed cases in order, on the same server batch and phase."
+  ],
+  "timeout_ms": 60000,
+  "players": [
+    { "id": "knight", "race": 1, "class": 17, "level": 60 }
+  ],
+  "steps": [
+    { "action": "learn", "actor": "knight", "spell": 801042 },
+    { "action": "cast", "actor": "knight", "spell": 801042, "target": "knight" },
+    { "action": "wait", "label": "Let the cast resolve", "ms": 1000 },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Flay Corpse finds no corpse left in the reused lane phase",
+      "actor": "knight",
+      "metric": "cast_failure",
+      "spell": 801042,
+      "equals": 12
+    },
+    {
+      "action": "assert",
+      "label": "No Rage from a flayed corpse",
+      "actor": "knight",
+      "metric": "spell_energize_total",
+      "spell": 801042,
+      "power": 1,
+      "equals": 0
+    }
+  ]
+}

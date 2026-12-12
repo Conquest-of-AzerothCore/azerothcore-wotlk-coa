@@ -221,9 +221,6 @@ struct npc_ascension_venomancer_summon : public ScriptedAI
                     {
                         activated = true;
                         Cast(player,enemy,803724);
-                        if (enemy->IsPlayer())
-                            if (Aura* root = enemy->GetAura(803724,owner))
-                                root->SetDuration(std::min(6000,root->GetDuration()));
                         Cast(player,enemy,807611);
                         Summon(player,enemy,807611);
                         me->DespawnOrUnsummon();
@@ -232,7 +229,8 @@ struct npc_ascension_venomancer_summon : public ScriptedAI
                 timers.ScheduleEvent(Pulse,200ms);
                 return;
             }
-            if (target && target->IsAlive() && player->IsValidAttackTarget(target))
+            if (target && target->IsAlive() && player->IsValidAttackTarget(target) &&
+                (me->GetEntry() != FungarianEntry || me->CanSeeOrDetect(target)))
             {
                 AttackStart(target);
                 if (me->GetEntry() == FungarianEntry && me->IsWithinMeleeRange(target))

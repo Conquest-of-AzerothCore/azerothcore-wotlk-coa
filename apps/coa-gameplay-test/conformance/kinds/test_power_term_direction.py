@@ -6,7 +6,7 @@ from behaviours import behaviour_scenario
 from compare import judge_behaviour
 from kinds.power_term_direction import (ARMS, CONTROL_PROBABILITY, DIRECTION_PROBABILITY, control_alerts,
                                         direction_passes, judged_samples)
-from profile import DBC_DIR, load_fixture_class_file
+from profile import DBC_DIR, load_class_file, load_fixture_class_file
 import run
 from stack import student_t_quantile
 from test_behaviours import FakeRun, base_verdict
@@ -307,6 +307,117 @@ class PowerTermDirectionAbsorbTests(unittest.TestCase):
             built({**AGILITY_ENTRY, 'strike_spell': 54416, 'refill_spell': 17683})
 
 
+HEAL_ENTRY = {'spell': 705235, 'name': 'Brutal Form (Born in Blood Agility term direction)',
+              'kind': 'power_term_direction', 'quote': 'allows its healing to scale with your Agility',
+              'talent': 705235, 'cast_spell': 560521, 'sample': 'heal', 'power_metric': 'agility',
+              'power_aura': 300111, 'power_aura_source': 'QA Test +100 Agility 300111, aura 29 Agility, seeded',
+              'power_stacks': 3, 'casts': 12, 'cast_wait_ms': 4300,
+              'power_companions': [{'spell': 530003, 'stacks': 1, 'source': 'seeded -312 attack power'},
+                                   {'spell': 9141, 'stacks': 1, 'source': 'seeded +12 attack power'}]}
+BARBARIAN_CLASS_ID = 12
+HEAL_STAT = {'control low': 133.0, 'control high': 433.0, 'learned high': 433.0, 'learned low': 133.0}
+HEAL_TERM = {'control low': 23.0, 'control high': 23.0, 'learned high': 66.0, 'learned low': 36.0}
+HEAL_TICKS = {'control low': 4, 'control high': 4, 'learned high': 5, 'learned low': 5}
+
+
+def heal_built(entry=None):
+    return behaviour_scenario(load_class_file(BARBARIAN_CLASS_ID), entry or HEAL_ENTRY)
+
+
+def heal_judged(means, ticks=None, power=None):
+    _, [expectation] = heal_built()
+    values = {}
+    for arm, reads in expectation.model['reads'].items():
+        values[reads['power']] = values[reads['power after']] = (power or HEAL_STAT)[arm]
+        values[reads['attack power']] = values[reads['attack power after']] = 379.0
+        total = count = 0.0
+        for cast, (total_label, count_label) in enumerate(zip(reads['totals'], reads['counts'])):
+            if cast:
+                total += (ticks or HEAL_TICKS)[arm] * means[arm]
+                count += (ticks or HEAL_TICKS)[arm]
+            values[total_label], values[count_label] = total, count
+    return judge_behaviour(base_verdict(expectation), FakeRun(values), expectation)
+
+
+@unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')
+class PowerTermDirectionHealTests(unittest.TestCase):
+    def test_each_self_cast_reads_its_non_critical_heals_on_the_caster(self):
+        scenario, [expectation] = heal_built()
+        run.validate(scenario, run.SIMULATED_CLOCK)
+        casts = [step for step in scenario['steps'] if step['action'] == 'cast']
+        self.assertEqual(len(casts), 48)
+        self.assertTrue(all(step == {'action': 'cast', 'actor': 'caster', 'spell': 560521} for step in casts))
+        reads = {step['label']: step for step in scenario['steps'] if step['action'] == 'assert'}
+        arm = expectation.model['reads']['learned high']
+        self.assertEqual((reads[arm['totals'][3]]['metric'], reads[arm['totals'][3]]['target'],
+                          reads[arm['totals'][3]]['critical']), ('spell_heal_total', 'caster', False))
+        self.assertEqual(reads[arm['counts'][3]]['metric'], 'spell_heal_count')
+        self.assertEqual((expectation.model['metric'], expectation.model['sample']), ('spell_heal_total', 'heal'))
+        self.assertIn('the mean non-critical heal of that cast', scenario['contract'])
+        self.assertIn('is cast on the caster', scenario['contract'])
+
+    def test_a_heal_that_grows_with_agility_only_with_the_passive_passes_whatever_the_tick_count(self):
+        verdict = heal_judged(HEAL_TERM)
+        self.assertEqual(verdict.status, 'ok')
+        self.assertIn('mean non-critical heal', verdict.explanation)
+        self.assertAlmostEqual(verdict.measured, 30.0)
+
+    def test_mutant_without_the_agility_term_alerts(self):
+        verdict = heal_judged({**HEAL_TERM, 'learned high': 36.0})
+        self.assertEqual(verdict.status, 'alert')
+        self.assertIn('adds no healing that grows with Agility', verdict.explanation)
+
+    def test_mutant_with_the_term_outside_the_passive_alerts(self):
+        verdict = heal_judged({**HEAL_TERM, 'control high': 53.0})
+        self.assertEqual(verdict.status, 'alert')
+        self.assertIn('without the passive the healing changes with Agility', verdict.explanation)
+
+    def test_casts_without_a_non_critical_heal_are_no_sample(self):
+        verdict = heal_judged(HEAL_TERM, ticks={**HEAL_TICKS, 'learned low': 0})
+        self.assertEqual(verdict.status, 'insufficient_trials')
+        self.assertIn('casts with a non-critical heal', verdict.explanation)
+
+    def test_a_heal_sample_needs_a_heal_spell_and_no_strike(self):
+        for change in ({'cast_spell': 801901}, {'sample': 'heals'},
+                       {'strike_spell': 54416, 'refill_spell': 17683}):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                heal_built({**HEAL_ENTRY, **change})
+
+
+
+THROW_ENTRY = {'spell': 570242, 'name': 'Power Tosser (Throw Weapon Agility term direction)',
+               'kind': 'power_term_direction', 'quote': 'Damage dealt by Throw Weapon now scales with your Agility.',
+               'talent': 570242, 'cast_spell': 572614, 'power_metric': 'agility', 'power_aura': 300111,
+               'power_aura_source': 'QA Test +100 Agility 300111, aura 29 Agility, seeded', 'power_stacks': 3,
+               'casts': 12, 'cast_wait_ms': 3100, 'cast_power': 100,
+               'power_companions': [{'spell': 530003, 'stacks': 1, 'source': 'seeded -312 attack power'},
+                                    {'spell': 9141, 'stacks': 1, 'source': 'seeded +12 attack power'}]}
+
+
+@unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')
+class PowerTermDirectionDummyDistanceTests(unittest.TestCase):
+    def test_without_a_dummy_distance_the_dummy_stands_at_the_default_distance(self):
+        scenario, _ = heal_built(THROW_ENTRY)
+        self.assertEqual([creature['distance'] for creature in scenario['creatures']], [3])
+        self.assertIn('572614 is cast at the dummy 12 times', scenario['contract'])
+        self.assertNotIn(' yd away', scenario['contract'])
+
+    def test_a_dummy_distance_places_the_dummy_and_names_it_in_the_contract(self):
+        scenario, [expectation] = heal_built({**THROW_ENTRY, 'dummy_distance': 15})
+        run.validate(scenario, run.SIMULATED_CLOCK)
+        self.assertEqual([creature['distance'] for creature in scenario['creatures']], [15.0])
+        self.assertIn('572614 is cast at the dummy 15 yd away 12 times', scenario['contract'])
+        plain, [plain_expectation] = heal_built(THROW_ENTRY)
+        self.assertEqual(scenario['steps'], plain['steps'])
+        self.assertEqual(expectation.model, plain_expectation.model)
+
+    def test_a_dummy_distance_is_a_positive_number_within_the_limit_and_not_for_an_absorb_sample(self):
+        for distance in (0, -5, 101, True, '15'):
+            with self.subTest(distance=distance), self.assertRaises(ValueError):
+                heal_built({**THROW_ENTRY, 'dummy_distance': distance})
+        with self.assertRaises(ValueError):
+            built({**ABSORB_ENTRY, 'dummy_distance': 15})
+
 DEFENSE_ENTRY = {**ENTRY, 'name': 'Void Strikes (Blade of the Empire defense rating term direction)',
                  'spell': 680609, 'talent': 680609,
                  'quote': ('Damage dealt by Blade of the Empire and Entropic Slam is now increased based on your '
@@ -363,6 +474,53 @@ class PowerTermDirectionDefenseRatingTests(unittest.TestCase):
                        {'power_settle_ms': True}, {'restore_charges': 1}, {'expected': 180}):
             with self.subTest(change=change), self.assertRaises(ValueError):
                 built({**DEFENSE_ENTRY, **change})
+
+
+BLOCK_ENTRY = {'spell': 705376, 'name': "Footman's Call (Pulverize block value term direction)",
+               'kind': 'power_term_direction', 'label_suffix': 'block_value_direction',
+               'quote': 'plus an additional amount scaling with your block value.', 'talent': 705376,
+               'cast_spell': 800311, 'power_aura': 10037, 'power_metric': 'block_value', 'power_stacks': 10,
+               'power_aura_source': 'QA Test +100 Block Value 10037, aura 158, seeded', 'power_settle_ms': 1100,
+               'casts': 12, 'cast_wait_ms': 1600, 'cast_power': 100}
+BLOCK = {'control low': 72.0, 'control high': 1072.0, 'learned high': 1072.0, 'learned low': 72.0}
+BLOCK_TERM = {'control low': 154.0, 'control high': 154.0, 'learned high': 460.0, 'learned low': 187.0}
+
+
+def block_judged(means, power=BLOCK, **options):
+    _, [expectation] = behaviour_scenario(load_class_file(18), BLOCK_ENTRY)
+    values = variant_values(expectation, means, power, **options)
+    return judge_behaviour(base_verdict(expectation), FakeRun(values), expectation)
+
+
+@unittest.skipUnless(DBC_DIR.is_dir(), f'server DBC set not found at {DBC_DIR}')
+class PowerTermDirectionBlockValueTests(unittest.TestCase):
+    def test_block_value_arms_read_block_value_and_the_attack_power_around_each_arm(self):
+        scenario, [expectation] = behaviour_scenario(load_class_file(18), BLOCK_ENTRY)
+        run.validate(scenario, run.SIMULATED_CLOCK)
+        reads = {step['label']: step for step in scenario['steps'] if step['action'] == 'assert'}
+        arm = expectation.model['reads']['learned high']
+        self.assertEqual(reads[arm['power']]['metric'], 'block_value')
+        self.assertEqual(reads[arm['power after']]['metric'], 'block_value')
+        self.assertEqual(reads[arm['attack power']]['metric'], 'attack_power')
+        self.assertEqual(expectation.model['power_name'], 'block value')
+        self.assertIn({'action': 'set_aura', 'actor': 'caster', 'spell': 10037, 'stacks': 10}, scenario['steps'])
+
+    def test_a_term_that_grows_with_block_value_only_with_the_passive_passes(self):
+        verdict = block_judged(BLOCK_TERM)
+        self.assertEqual(verdict.status, 'ok', verdict.explanation)
+        self.assertIn('block value 72 / 1072 (control)', verdict.explanation)
+
+    def test_mutant_without_the_talent_term_or_with_control_growth_alerts(self):
+        self.assertEqual(block_judged({**BLOCK_TERM, 'learned high': 187.0}).status, 'alert')
+        self.assertEqual(block_judged({**BLOCK_TERM, 'control high': 460.0}).status, 'alert')
+
+    def test_unmeasured_when_the_block_value_or_attack_power_moves(self):
+        self.assertEqual(block_judged(BLOCK_TERM, after={**BLOCK, 'learned high': 72.0}).status, 'unmeasured')
+        self.assertEqual(block_judged(BLOCK_TERM, attack_after={'learned low': 500.0}).status, 'unmeasured')
+
+    def test_an_aura_without_shield_block_value_is_refused(self):
+        with self.assertRaises(ValueError):
+            behaviour_scenario(load_class_file(18), {**BLOCK_ENTRY, 'power_aura': 24774})
 
 
 class PowerTermDirectionNullRateTests(unittest.TestCase):

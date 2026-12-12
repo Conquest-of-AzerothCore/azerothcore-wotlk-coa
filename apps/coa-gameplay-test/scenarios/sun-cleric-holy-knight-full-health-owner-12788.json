@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "name": "Sun Cleric: Holy Knight shares Gavel's heal with allies while the Sun Cleric is at full health (#12788, #11557)",
+  "contract": [
+    "Holy Knight 301011 (aura 354, BP0 99) makes Gavel of Light additionally heal up to five nearby allies for 100% of the amount it heals the Sun Cleric, through 301012; Heaven's Appraisal 300353 under Holy Form 805301 then gives each such ally Holy Shield 805489. The share read the effective 707522 self heal, so a Sun Cleric at full health (overheal only) shared 0 and allies got neither the heal nor the shield (#12788, the Holy Knight part of #11557).",
+    "The share now reads the 707522 heal including overheal. A Sun Cleric at full health casts Gavel 800611: its own 707522 heal is all overheal, the injured group ally still receives exactly one 301012 heal equal to the full 707522 heal, and Holy Shield 805489 from the Sun Cleric."
+  ],
+  "timeout_ms": 60000,
+  "location": { "map": 0, "x": -8917.41, "y": -115.853, "z": 82.3711, "o": 0 },
+  "players": [
+    { "id": "cleric", "race": 1, "class": 27, "level": 60, "spell_hit_rating": 10000, "allow_regeneration": false, "melee_hit_rating": 10000, "expertise_rating": 10000 },
+    { "id": "ally1", "race": 1, "class": 8, "level": 60, "allow_regeneration": false }
+  ],
+  "creatures": [
+    { "id": "enemy", "owner": "cleric", "entry": 36, "level": 60, "health": 1000000, "distance": 5 }
+  ],
+  "steps": [
+    { "action": "wait", "ms": 3000 },
+    { "action": "learn", "actor": "cleric", "spell": 800611 },
+    { "action": "learn", "actor": "cleric", "spell": 300353 },
+    { "action": "learn", "actor": "cleric", "spell": 301011 },
+    { "action": "set_aura", "actor": "cleric", "spell": 805301, "stacks": 1, "label": "Holy Form active" },
+    { "action": "group", "actor": "cleric", "target": "ally1" },
+    { "action": "assert", "label": "SETUP: Holy Knight is active", "actor": "cleric", "metric": "aura", "spell": 301011, "equals": 1 },
+    { "action": "assert", "label": "SETUP: Holy Form is active", "actor": "cleric", "metric": "aura", "spell": 805301, "equals": 1 },
+    { "action": "set_health", "actor": "cleric", "maximum": 100000, "value": 100000 },
+    { "action": "set_health", "actor": "ally1", "maximum": 100000, "value": 1000 },
+    { "action": "set_power", "actor": "cleric", "power": 0, "value": 1000 },
+    { "action": "cast", "actor": "cleric", "spell": 800611, "target": "enemy" },
+    { "action": "assert", "actor": "cleric", "metric": "cast_failure", "spell": 800611, "equals": 0 },
+    { "action": "assert", "actor": "cleric", "metric": "spell_damage_count", "spell": 800611, "target": "enemy", "min": 1, "within_ms": 3000 },
+    { "action": "assert", "label": "SETUP: Gavel of Light heals the Sun Cleric", "actor": "cleric", "metric": "spell_heal_count", "spell": 707522, "target": "cleric", "equals": 1, "within_ms": 1000 },
+    { "action": "assert", "label": "SETUP: the Sun Cleric was at full health, so its own heal is all overheal", "actor": "cleric", "metric": "spell_effective_heal_total", "spell": 707522, "target": "cleric", "equals": 0 },
+    { "action": "snapshot", "actor": "cleric", "metric": "spell_heal_total", "spell": 707522, "target": "cleric", "save_as": "owner_gross" },
+    { "action": "assert", "label": "CONTROL: the Gavel heal on the Sun Cleric is not empty", "actor": "cleric", "metric": "spell_heal_total", "spell": 707522, "target": "cleric", "min": 1 },
+    { "action": "assert", "label": "THE FIX: Holy Knight heals the injured ally once", "actor": "cleric", "metric": "spell_heal_count", "spell": 301012, "target": "ally1", "equals": 1, "within_ms": 1000 },
+    { "action": "assert", "label": "THE FIX: the ally's heal equals 100% of the Gavel heal including overheal", "actor": "cleric", "metric": "spell_heal_total", "spell": 301012, "target": "ally1", "relative_to": "owner_gross", "min": -1, "max": 1 },
+    { "action": "assert", "label": "THE FIX: Heaven's Appraisal gives the ally Holy Shield", "actor": "ally1", "metric": "aura", "spell": 805489, "caster": "cleric", "equals": 1, "within_ms": 1000 },
+    { "action": "assert", "label": "The Sun Cleric is not its own Holy Knight target", "actor": "cleric", "metric": "spell_heal_count", "spell": 301012, "target": "cleric", "equals": 0 }
+  ]
+}

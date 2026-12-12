@@ -21,6 +21,8 @@
 #include "SpellAuras.h"
 #include "DBCStores.h"
 #include "DatabaseEnv.h"
+#include "DungeonMode.h"
+#include "DungeonSpellReach.h"
 #include "SpellMgr.h"
 #include "Player.h"
 #include "UnitScript.h"
@@ -35,6 +37,8 @@ namespace
     constexpr float TorrentDummySpeed = 7.0f;
     constexpr uint32 TorrentLaps = 3;
     constexpr uint32 SpellKrastinovGhoulishPotion = 92624;
+    constexpr uint32 SpellNoxxionToxicVolley = 2100914;
+    constexpr uint32 NoxxionToxicVolleyStacks = 3;
 
     class spell_coa_torrent_spin : public AuraScript
     {
@@ -493,6 +497,8 @@ public:
             Load();
         if (info->Id == SpellKrastinovGhoulishPotion)
             info->Effects[EFFECT_1].DieSides = 0;
+        if (info->Id == SpellNoxxionToxicVolley)
+            info->StackAmount = NoxxionToxicVolleyStacks;
         if (auto const radius = _radius.find(info->Id); radius != _radius.end())
             if (SpellRadiusEntry const* entry = sSpellRadiusStore.LookupEntry(radius->second))
                 for (SpellEffectInfo& effect : info->Effects)
@@ -501,11 +507,33 @@ public:
         auto const itr = _reach.find(info->Id);
         if (itr == _reach.end())
             return;
-        if (itr->second.rangeIndex)
-            if (SpellRangeEntry const* range = sSpellRangeStore.LookupEntry(itr->second.rangeIndex))
+
+        Reach const& reach = itr->second;
+        SpellRangeEntry const* range = reach.rangeIndex ? sSpellRangeStore.LookupEntry(reach.rangeIndex) : nullptr;
+        if (DungeonMode::CoversAll(reach.modes))
+        {
+            if (range)
                 info->RangeEntry = range;
-        if (itr->second.lineOfSight)
-            info->AttributesEx2 &= ~SPELL_ATTR2_IGNORE_LINE_OF_SIGHT;
+            if (reach.lineOfSight)
+                info->AttributesEx2 &= ~SPELL_ATTR2_IGNORE_LINE_OF_SIGHT;
+            return;
+        }
+
+        DungeonSpellReach::Limit limit;
+        if (range && !info->RangeEntry)
+            LOG_ERROR("sql.sql", "coa_dungeon_spell_reach spell {} has no range of its own to keep outside modes {}, "
+                "skipping its range", info->Id, reach.modes);
+        else if (range && range != info->RangeEntry)
+        {
+            limit.originalRange = info->RangeEntry;
+            limit.modeRange = range;
+            limit.rangeModes = reach.modes;
+        }
+        if (reach.lineOfSight && info->HasAttribute(SPELL_ATTR2_IGNORE_LINE_OF_SIGHT))
+            limit.sightModes = reach.modes;
+        if (limit.modeRange || limit.sightModes)
+            if (SpellRangeEntry const* aiRange = DungeonSpellReach::Set(info->Id, limit))
+                info->RangeEntry = aiRange;
     }
 
 private:
@@ -513,6 +541,7 @@ private:
     {
         uint32 rangeIndex = 0;
         bool lineOfSight = false;
+        uint8 modes = DungeonMode::All;
     };
 
     void Load()
@@ -523,7 +552,15 @@ private:
             do
             {
                 Field* fields = result->Fetch();
-                _reach[fields[0].Get<uint32>()] = { fields[1].Get<uint32>(), fields[2].Get<uint8>() != 0 };
+                uint32 const spellId = fields[0].Get<uint32>();
+                uint8 modes = fields[3].Get<uint8>();
+                if (!DungeonMode::IsValid(modes))
+                {
+                    LOG_ERROR("sql.sql", "coa_dungeon_spell_reach spell {} has invalid modes {}, using all modes",
+                        spellId, modes);
+                    modes = DungeonMode::All;
+                }
+                _reach[spellId] = { fields[1].Get<uint32>(), fields[2].Get<uint8>() != 0, modes };
             } while (result->NextRow());
         }
         LOG_INFO("server.loading", ">> Loaded {} CoA dungeon spell reach corrections", _reach.size());
@@ -711,6 +748,7 @@ void AddSC_CoADungeonBossSpells()
 {
     RegisterSpellScriptWithArgs(spell_coa_cone_locked_at_cast_start, "spell_coa_petrifying_gaze", 1200u);
     RegisterSpellScriptWithArgs(spell_coa_cone_locked_at_cast_start, "spell_coa_elydna_wind", 1200u);
+    RegisterSpellScriptWithArgs(spell_coa_cone_locked_at_cast_start, "spell_coa_polkelt_corrosive_acid", 2000u);
     RegisterSpellScript(spell_coa_summon_hearty_heart);
     RegisterSpellScript(spell_coa_krastinov_ghoulish_potion);
     RegisterSpellScript(spell_coa_massive_fire_nova);

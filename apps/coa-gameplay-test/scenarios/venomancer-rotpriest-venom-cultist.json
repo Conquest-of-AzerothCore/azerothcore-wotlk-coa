@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "Venomancer: Rotpriest critical damage and Venom Cultist Spirit-to-haste (#3032, #3033)",
-  "contract": "Issues #3032 (Rotpriest 706209/706210) and #3033 (Venom Cultist 706212), both classified works-natively; regression scenario. Spell.dbc: 706209 has effect 1 SPELL_AURA_MOD_CRIT_DAMAGE_BONUS (163), EffectMiscValue 126 (every magic school), BasePoints 99 DieSides 1 = 100 (tooltip: 'Increases your spell critical damage by $s2%'); effect 0 is aura 216 with BasePoints -1 = 0, a no-op. Unit::SpellCriticalDamageBonus adds GetTotalAuraModifierByMiscMask(163, school mask) as a percentage of the whole critical amount: a Nature DmgClass-magic spell takes 1000 to 1500 without the aura and 3000 with +100%, so the ratio against the control is 2.0 whatever the base. Venom Fang 800880 is Nature (SchoolMask 8, DmgClass 1). 706210 (hidden haste aura, effect aura 216 BasePoints 14, no Passive flag, no tooltip) is not referenced by any table, module or script and is deliberately NOT asserted: its role is unknown, so this scenario proves only the 706209 half of #3032. 706212 has one SPELL_AURA_MOD_RATING_FROM_STAT (220) effect, EffectMiscValue 524288 (1 << 19 = CR_HASTE_SPELL), EffectMiscValueB 4 (Spirit), BasePoints 4 DieSides 1 = 5. Player::UpdateRating adds CalculatePct(Spirit, 5) to that rating and Unit::UpdateStats refreshes it when Spirit changes. Spell 486 'QA Test +1000 Spirit' (aura 29 misc 4, BasePoints 999 DieSides 1, one stack = +1000 Spirit) gives a controlled Spirit step: 5% of 1000 is 50, so the talent's rating rises by about 50 (window 48..55 covers integer truncation and any Spirit multiplier up to 10%), while the control's rating is unchanged. Acquisition is a separate question: 706212 is not in the advancement or spellbook tables, so the scenario grants it with learn as a fixture and does not prove a Venomancer can obtain it. Numbers read from /srv/coa/server-data/dbc Spell.dbc. The dummy creature only supplies a victim for the critical-damage calculation.",
+  "contract": "Issues #3032 (Rotpriest 706209/706210) and #3033 (Venom Cultist 706212), both classified works-natively; regression scenario. Spell.dbc: 706209 has effect 1 SPELL_AURA_MOD_CRIT_DAMAGE_BONUS (163), EffectMiscValue 126 (every magic school), EffectMiscValueB 2 (Magic DmgClass), BasePoints 99 DieSides 1 = 100 (tooltip: 'Increases your spell critical damage by $s2%'); effect 0 is aura 216 with BasePoints -1 = 0, a no-op. Unit::SpellCriticalDamageBonus adds GetTotalCritDamageBonusAuraModifier(schoolMask, dmgClass) as a percentage of the critical bonus portion only: a Nature DmgClass-magic spell takes 1000 to 1500 without the aura and 2000 with +100%, so the ratio against the control is 4/3 (1.3333). Venom Fang 800880 is Nature (SchoolMask 8, DmgClass 1). 706210 (hidden haste aura, effect aura 216 BasePoints 14, no Passive flag, no tooltip) is not referenced by any table, module or script and is deliberately NOT asserted: its role is unknown, so this scenario proves only the 706209 half of #3032. 706212 has one SPELL_AURA_MOD_RATING_FROM_STAT (220) effect, EffectMiscValue 524288 (1 << 19 = CR_HASTE_SPELL), EffectMiscValueB 4 (Spirit), BasePoints 4 DieSides 1 = 5. Player::UpdateRating adds CalculatePct(Spirit, 5) to that rating and Unit::UpdateStats refreshes it when Spirit changes. Spell 486 'QA Test +1000 Spirit' (aura 29 misc 4, BasePoints 999 DieSides 1, one stack = +1000 Spirit) gives a controlled Spirit step: 5% of 1000 is 50, so the talent's rating rises by about 50 (window 48..55 covers integer truncation and any Spirit multiplier up to 10%), while the control's rating is unchanged. Acquisition is a separate question: 706212 is not in the advancement or spellbook tables, so the scenario grants it with learn as a fixture and does not prove a Venomancer can obtain it. Numbers read from /srv/coa/server-data/dbc Spell.dbc. The dummy creature only supplies a victim for the critical-damage calculation.",
   "timeout_ms": 60000,
   "location": {
     "map": 0,
@@ -73,14 +73,14 @@
     },
     {
       "action": "assert",
-      "label": "Rotpriest doubles the critical damage of a Nature spell against the control",
+      "label": "Rotpriest doubles the critical bonus of a Nature spell (1500 -> 2000, ratio 1.3333)",
       "actor": "rot",
       "metric": "spell_critical_damage",
       "spell": 800880,
       "target": "dummy",
       "ratio_to": "crit_dmg_base",
-      "min": 1.99,
-      "max": 2.01
+      "min": 1.325,
+      "max": 1.342
     },
     {
       "action": "assert",

@@ -59,8 +59,8 @@ elif mode == 'neptulon-wrath':
     assert expected > 0 and values['caster_ap'] != values['ally_ap']
     assert values['target_damage_taken'] == 1000
     assert values['target_resistance_3'] == values['target_resistance_4'] == 0
-    scaled = int(expected * values['primalist_damage_done'] / 1000)
     for actor in ['primalist', 'ally']:
+        scaled = int(expected * values[actor + '_damage_done'] / 1000)
         assert values[actor + '_amount'] == expected, (actor, values, expected)
         assert min(abs(values[actor + '_hit'] - hit) for hit in [scaled, int(scaled * 1.5)]) <= 1, (actor, values)
     print('Neptulon Wrath:', expected, 'snapshotted base damage for both players; native PvE modifiers verified')

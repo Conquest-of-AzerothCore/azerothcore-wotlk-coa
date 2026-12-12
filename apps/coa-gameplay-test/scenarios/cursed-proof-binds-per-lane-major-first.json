@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "name": "Cursed!: a major reply does not prove the minor lane",
+  "name": "Cursed!: a major reply does not prove the hindrance lane",
   "contract": [
-    "Issue #10788. As cursed-proof-binds-per-lane, Narcolepsy 901841 (major) and Weakness 901802 (minor)",
+    "Issue #10788. As cursed-proof-binds-per-lane, Narcolepsy 901841 (major) and Weakness 901802 (hindrance)",
     "are held past their 15 s deadlines after a reply to a real request that no lane bound. Here the major",
-    "lane is answered first: Narcolepsy lands, Weakness stays held without its own reply, and the minor",
+    "lane is answered first: Narcolepsy lands, Weakness stays held without its own reply, and the hindrance",
     "reply then releases Weakness."
   ],
   "timeout_ms": 300000,
@@ -134,7 +134,7 @@
     },
     {
       "action": "console",
-      "command": "coa cursed reply Harnessa minor"
+      "command": "coa cursed reply Harnessa hindrance"
     },
     {
       "action": "assert",
@@ -142,7 +142,7 @@
       "metric": "aura",
       "spell": 901802,
       "equals": 1,
-      "label": "the minor reply releases Weakness",
+      "label": "the hindrance reply releases Weakness",
       "within_ms": 1000
     }
   ]

@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "Ranger Skirmisher Toxic Dart damage and tick rate (92115)",
-  "contract": "Ranger ADR 0013 regression (claim 0, the Toxic Dart half). Skirmisher 92115: 'Increases the damage and tick rate of Toxic Dart by $500022s1%.' The modifiers live only in 500022 (Effect[0] SPELLMOD_ACTIVATION_TIME -30%, Effect[1] SPELLMOD_DOT +30%, class mask 0x8000 = Toxic Dart); the spell_linked_spell row (92115, 500022, 2) keeps 500022 on the Ranger while Skirmisher is known. Level-60 Ranger, Daggers set and bow 3027 (ranged attack time 2400, so the Toxic Dart haste factor of Ranger ADR 0006 is 1), Elude 801345 and 823764 set before each cast, Toxic Dart 807330 on its own dummy 36 at 10 yd, the previous dart removed. Control without Skirmisher: period 3000 ms, 9 ticks (one at application), median interval 3000. Skirmisher learned: 500022 present, period 2100 ms, duration unchanged at 24000 ms, so 12 ticks (11 periods plus the one at application), median interval 2100; the mean non-critical tick (landed plus resisted) is 1.30 times the control's, within the G-19 band. Unlearning Skirmisher removes 500022. Before the fix: period 2987.5 ms with 92115 learned (20261127-184158 / -184355).",
+  "contract": "Ranger ADR 0013 regression (claim 0, the Toxic Dart half). Skirmisher 92115: 'Increases the damage and tick rate of Toxic Dart by $500022s1%.' The modifiers live only in 500022 (Effect[0] SPELLMOD_ACTIVATION_TIME -30%, Effect[1] SPELLMOD_DOT +30%, class mask 0x8000 = Toxic Dart); the spell_linked_spell row (92115, 500022, 2) keeps 500022 on the Ranger while Skirmisher is known. Level-60 Ranger, Daggers set and bow 3027 (ranged attack time 1804.51 ms under Auto Shot 75 +33% ranged haste, so Toxic Dart haste factor is 1 / 1.33 = 0.75188), Elude 801345 and 823764 set before each cast, Toxic Dart 807330 on its own dummy 36 at 10 yd, the previous dart removed. Control without Skirmisher: period 2255 ms (int(3000 / 1.33)), duration 18045 ms (int(24000 / 1.33)), 9 ticks (one at application), median interval 2255. Skirmisher learned: 500022 present, period 1578..1579 ms (2255 x 0.70), duration unchanged at 18045 ms, so 12 ticks (11 periods plus the one at application), median interval 1578; the mean non-critical tick (landed plus resisted) is 1.30 times the control's, within the G-19 band. Unlearning Skirmisher removes 500022.",
   "timeout_ms": 200000,
   "players": [
     {
@@ -150,8 +150,8 @@
       "actor": "caster",
       "metric": "attack_time_ms",
       "hand": 2,
-      "min": 2399.5,
-      "max": 2400.5
+      "min": 1804.0,
+      "max": 1805.0
     },
     {
       "action": "snapshot",
@@ -212,8 +212,8 @@
       "metric": "aura_amplitude_ms",
       "spell": 807330,
       "caster": "caster",
-      "min": 3000,
-      "max": 3000
+      "min": 2255,
+      "max": 2256
     },
     {
       "action": "assert",
@@ -222,12 +222,12 @@
       "metric": "aura_duration_ms",
       "spell": 807330,
       "caster": "caster",
-      "min": 23400,
-      "max": 24000
+      "min": 17445,
+      "max": 18045
     },
     {
       "action": "wait",
-      "ms": 24700
+      "ms": 18700
     },
     {
       "action": "assert",
@@ -261,8 +261,8 @@
       "spell": 807330,
       "target": "dummy",
       "since_spell": 807330,
-      "min": 2900,
-      "max": 3100
+      "min": 2155,
+      "max": 2355
     },
     {
       "action": "snapshot",
@@ -342,8 +342,8 @@
       "actor": "caster",
       "metric": "attack_time_ms",
       "hand": 2,
-      "min": 2399.5,
-      "max": 2400.5
+      "min": 1804.0,
+      "max": 1805.0
     },
     {
       "action": "snapshot",
@@ -404,8 +404,8 @@
       "metric": "aura_amplitude_ms",
       "spell": 807330,
       "caster": "caster",
-      "min": 2100,
-      "max": 2100
+      "min": 1578,
+      "max": 1579
     },
     {
       "action": "assert",
@@ -414,12 +414,12 @@
       "metric": "aura_duration_ms",
       "spell": 807330,
       "caster": "caster",
-      "min": 23400,
-      "max": 24000
+      "min": 17445,
+      "max": 18045
     },
     {
       "action": "wait",
-      "ms": 24700
+      "ms": 18700
     },
     {
       "action": "assert",
@@ -453,8 +453,8 @@
       "spell": 807330,
       "target": "dummy",
       "since_spell": 807330,
-      "min": 2000,
-      "max": 2200
+      "min": 1480,
+      "max": 1680
     },
     {
       "action": "snapshot",
