@@ -149,6 +149,21 @@ using CoAGameplay::StepRequest;
 
 std::set<ObjectGuid> NoRegenerationActors;
 
+using FishingPoolSpawn = std::tuple<uint32, uint32, ObjectGuid>;
+thread_local std::vector<FishingPoolSpawn>* CapturedFishingPools = nullptr;
+
+class ScopedFishingPoolCapture
+{
+public:
+    explicit ScopedFishingPoolCapture(std::vector<FishingPoolSpawn>& pools)
+        : _previous(std::exchange(CapturedFishingPools, &pools)) { }
+
+    ~ScopedFishingPoolCapture() { CapturedFishingPools = _previous; }
+
+private:
+    std::vector<FishingPoolSpawn>* _previous;
+};
+
 class CoAGameplayTestRegeneration final : public PlayerScript
 {
 public:
@@ -3312,6 +3327,11 @@ public:
         }
         std::set<ProcCounter::Owner> units;
         RemoveFixtureDescendants(units);
+        for (auto const& [mapId, instanceId, guid] : _fishingPools)
+            if (Map* map = sMapMgr->FindMap(mapId, instanceId))
+                if (GameObject* pool = map->GetGameObject(guid))
+                    pool->Delete();
+        _fishingPools.clear();
         for (auto const& [id, target] : _targets)
         {
             if (!target.bound)
@@ -10567,6 +10587,7 @@ private:
             Require(objects.size() == 1, "Gameobject use needs exactly one owned object");
             WorldPacket packet(CMSG_GAMEOBJ_USE, 8);
             packet << objects.front()->GetGUID();
+            ScopedFishingPoolCapture capture(_fishingPools);
             player->GetSession()->HandleGameObjectUseOpcode(packet);
             record.put("result", "submitted; verify effects with assertions");
         }
@@ -11045,6 +11066,7 @@ private:
         _relogSave.reset();
     }
 
+    std::vector<FishingPoolSpawn> _fishingPools;
     bool _relogging = false;
     std::optional<TransactionCallback> _relogSave;
     bool _targetsCreated = false;
@@ -11947,6 +11969,12 @@ public:
                 ObjectGuid::Empty, 0, 0, uint32(newState) });
     }
 };
+}
+
+void CoAFishingEvents::TrackPoolForGameplayTest(GameObject const& pool)
+{
+    if (CapturedFishingPools)
+        CapturedFishingPools->emplace_back(pool.GetMapId(), pool.GetInstanceId(), pool.GetGUID());
 }
 
 void AddCoAGameplayTestScripts()

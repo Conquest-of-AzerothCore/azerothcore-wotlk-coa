@@ -2,7 +2,7 @@
   "schema": 1,
   "name": "Fishing events: a forced rare pool appears, outlives the bobber and turns nearby catches into pool catches",
   "contract": [
-    "A rare pool event raises its fishing hole at the bobber for the event's duration and announces it.",
+    "A rare pool event raises its fishing hole at the bobber for the event's duration and announces it. It despawns even if the pool loot is still open.",
     "The pool stays after the bobber that raised it is looted and gone.",
     "A catch within 20 yards of a fishing hole is a native pool catch, which never triggers an open-water fishing event, even an armed one.",
     "`.fishingevent force pool` accepts only fishing holes (gameobject type 25).",
@@ -64,7 +64,7 @@
     {
       "action": "command",
       "actor": "angler",
-      "command": ".fishingevent force pool 180248 60"
+      "command": ".fishingevent force pool 180248 12"
     },
     {
       "action": "hook_fish",
@@ -144,14 +144,6 @@
       "equals": 180248
     },
     {
-      "action": "close_loot",
-      "actor": "angler"
-    },
-    {
-      "action": "wait",
-      "ms": 1000
-    },
-    {
       "action": "assert",
       "label": "DISCRIMINATING: a catch inside the pool's 20 yards is a pool catch and pulls nothing",
       "actor": "angler",
@@ -165,6 +157,23 @@
       "actor": "angler",
       "metric": "fishing_event_armed",
       "equals": 1
+    },
+    {
+      "action": "wait",
+      "label": "Keep pool loot open past the configured duration",
+      "ms": 13000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the pool despawns while looting is in progress",
+      "actor": "angler",
+      "metric": "nearby_gameobject_count",
+      "entry": 180248,
+      "equals": 0
+    },
+    {
+      "action": "close_loot",
+      "actor": "angler"
     }
   ]
 }

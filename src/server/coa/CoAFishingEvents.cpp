@@ -216,9 +216,14 @@ namespace
         if (!poolTemplate)
             return false;
 
-        if (!bobber->SummonGameObject(row.entry, bobber->GetPositionX(), bobber->GetPositionY(),
-            bobber->GetPositionZ(), bobber->GetOrientation(), 0.0f, 0.0f, 0.0f, 0.0f, row.durationSeconds))
+        GameObject* pool = bobber->SummonGameObject(row.entry, bobber->GetPositionX(), bobber->GetPositionY(),
+            bobber->GetPositionZ(), bobber->GetOrientation(), 0.0f, 0.0f, 0.0f, 0.0f, row.durationSeconds);
+        if (!pool)
             return false;
+
+        pool->setActive(true);
+        pool->DespawnOrUnsummon(Milliseconds(row.durationSeconds * IN_MILLISECONDS));
+        CoAFishingEvents::TrackPoolForGameplayTest(*pool);
 
         ChatHandler(player->GetSession()).PSendSysMessage("A {} appears nearby!", poolTemplate->name);
         return true;
@@ -251,7 +256,7 @@ namespace
             return false;
 
         std::vector<LootStoreItem const*> items;
-        loot->CollectItems(items);
+        loot->CollectItems(items, 0, LOOT_MODE_DEFAULT);
         return std::any_of(items.begin(), items.end(),
             [itemId](LootStoreItem const* item) { return item->itemid == itemId; });
     }
@@ -314,12 +319,28 @@ namespace
     class CoAFishingEventsWorldScript final : public WorldScript
     {
     public:
-        CoAFishingEventsWorldScript() : WorldScript("CoAFishingEventsWorldScript", { WORLDHOOK_ON_STARTUP }) { }
+        CoAFishingEventsWorldScript() : WorldScript("CoAFishingEventsWorldScript",
+            { WORLDHOOK_ON_STARTUP, WORLDHOOK_ON_UPDATE }) { }
 
         void OnStartup() override
         {
             CoAFishingEvents::Load();
         }
+
+        void OnUpdate(uint32 diff) override
+        {
+            if (diff < _untilPrune)
+            {
+                _untilPrune -= diff;
+                return;
+            }
+
+            _untilPrune = MINUTE * IN_MILLISECONDS;
+            PlayerState.PruneLoggedOut(GameTime::GetGameTime().count(), CurrentSettings().cooldownSeconds);
+        }
+
+    private:
+        uint32 _untilPrune = MINUTE * IN_MILLISECONDS;
     };
 
     class CoAFishingEventsPlayerScript final : public PlayerScript
