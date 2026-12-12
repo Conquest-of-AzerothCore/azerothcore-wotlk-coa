@@ -91,3 +91,26 @@ class SummonChaseTests(unittest.TestCase):
         with mock.patch.object(coverage, 'metric_evidence', return_value=without), \
                 self.assertRaises(coverage.EvidenceError):
             coverage.verdict_evidence(found, ENTRY['quote'], {})
+
+    def test_periodic_spawn_mode_learns_and_awaits_spawn_before_move(self):
+        periodic_entry = {**ENTRY, 'trigger_spell': 570131, 'extra_triggers': [801945, 500338, 500968],
+                          'cast_power': 1373, 'casts': 1, 'control_casts': 1, 'cast_gap_ms': 1600,
+                          'spawn_wait_ms': 18000}
+        scenario, _ = behaviour_scenario(load_fixture_class_file(23), periodic_entry)
+        run.validate(scenario)
+        steps = scenario['steps']
+        learn = next(index for index, step in enumerate(steps)
+                     if step.get('action') == 'learn' and step.get('spell') == 806086)
+        spawn_wait = next(index for index, step in enumerate(steps)
+                          if step.get('action') == 'assert' and step.get('within_ms') == 18000)
+        unlearn = next(index for index, step in enumerate(steps) if step.get('action') == 'unlearn')
+        move = next(index for index, step in enumerate(steps) if step.get('action') == 'move_point')
+        self.assertLess(learn, spawn_wait)
+        self.assertLess(spawn_wait, unlearn)
+        self.assertLess(unlearn, move)
+
+    def test_periodic_spawn_mode_rejects_window_at_or_past_fuse(self):
+        periodic_entry = {**ENTRY, 'trigger_spell': 570131, 'casts': 1, 'control_casts': 1,
+                          'cast_gap_ms': 1600, 'spawn_wait_ms': 18000, 'window_ms': 5000}
+        with self.assertRaises(ValueError):
+            behaviour_scenario(load_fixture_class_file(23), periodic_entry)
