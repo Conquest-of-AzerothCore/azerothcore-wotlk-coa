@@ -3,7 +3,7 @@ from pathlib import Path
 
 from behaviours import (BEHAVIOUR_CAST_CONDITION, ENEMY_PLAYER, ENEMY_PLAYER_SETTLE_MS, TAKEN_HIT_PVP_LOCATION,
                         behaviour_entry, cast_gate_power_step, prose_rule)
-from profile import CASTER, DBC_DIR, base_steps, measurement, player_fixture
+from profile import CASTER, DBC_DIR, base_steps, measurement, player_fixture, pvp_steps
 from tooltip import Records
 from values import ALLY, Expectation, dataset, facts_of, required_aura_steps
 
@@ -45,8 +45,7 @@ def npc_repair_scenario(class_file: dict, spec: NpcRepairSpec) -> tuple[dict, li
     facts = facts_of(records, spec.spell)
     settled = base_steps(class_file)
     steps = list(settled)
-    steps += [{'action': 'pvp', 'actor': CASTER, 'enabled': True},
-              {'action': 'pvp', 'actor': ENEMY_PLAYER, 'enabled': True},
+    steps += [*pvp_steps(CASTER), *pvp_steps(ENEMY_PLAYER),
               {'action': 'group', 'actor': CASTER, 'target': ALLY},
               {'action': 'wait', 'label': 'pvp settle', 'ms': ENEMY_PLAYER_SETTLE_MS},
               {'action': 'learn', 'actor': CASTER, 'spell': spec.spell}]
