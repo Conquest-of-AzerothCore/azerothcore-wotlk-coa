@@ -6,6 +6,7 @@
 #include "GameObject.h"
 #include "GameObjectAI.h"
 #include "GameTime.h"
+#include "Log.h"
 #include "Map.h"
 #include "MotionMaster.h"
 #include "ObjectAccessor.h"
@@ -53,6 +54,7 @@ constexpr float PULL_FLOOR_PCT = 95.0f;
 constexpr float REINDEER_HEALTH_PCT = 5.0f;
 constexpr uint32 AUTO_PULL_MS = 10000;
 constexpr uint32 AUTO_PULL_RETRY_MS = 5000;
+constexpr uint32 BOARD_RETRY_MS = 10000;
 constexpr Milliseconds WAVE_DELAY = 5s;
 constexpr float WAVE_SPREAD = 4.0f;
 constexpr float SURRENDER_PCT = 1.0f;
@@ -70,7 +72,7 @@ uint32 NowMs()
 
 uint32 PctOf(uint32 maxHealth, float pct)
 {
-    return std::max<uint32>(1, CalculatePct(maxHealth, pct));
+    return CoAGreench::PctOfMaxHealth(maxHealth, pct);
 }
 
 std::vector<ObjectGuid::LowType> ArenaSpawns(Map const* map, Position const& center, float radius)
@@ -381,7 +383,12 @@ struct boss_winter_veil_greench : public ScriptedAI
         if (!me->IsInCombat())
         {
             if (_boardPending && !me->HasUnitState(UNIT_STATE_EVADE))
-                Board();
+            {
+                if (_boardRetryTimer <= diff)
+                    Board();
+                else
+                    _boardRetryTimer -= diff;
+            }
             if (_autoPullTimer && _phase == PHASE_PATROL)
             {
                 if (_autoPullTimer <= diff)
@@ -515,7 +522,7 @@ private:
     bool CheckHealthThresholds()
     {
         float const pct = me->GetHealthPct();
-        if (_phase == PHASE_GROUND && pct <= WINTERS_WEIGHT_PCT)
+        if (_phase == PHASE_GROUND && CoAGreench::ReachedPct(me->GetHealth(), me->GetMaxHealth(), WINTERS_WEIGHT_PCT))
         {
             StartWintersWeight();
             return true;
@@ -524,7 +531,7 @@ private:
         if (_phase != PHASE_CRASH)
             return false;
 
-        if (pct <= SURRENDER_PCT + 0.01f)
+        if (CoAGreench::ReachedPct(me->GetHealth(), me->GetMaxHealth(), SURRENDER_PCT))
         {
             Surrender();
             return true;
@@ -562,7 +569,14 @@ private:
 
         if (Creature* sleigh = me->SummonCreature(NPC_SLEIGH, me->GetPositionX(), me->GetPositionY(), me->GetPositionZ() + 2.0f,
             me->GetOrientation(), TEMPSUMMON_MANUAL_DESPAWN))
+        {
             _sleighGuid = sleigh->GetGUID();
+            return;
+        }
+
+        LOG_ERROR("scripts", "The Abominable Greench's sleigh could not be summoned; trying again in {} s.", BOARD_RETRY_MS / 1000);
+        _boardPending = true;
+        _boardRetryTimer = BOARD_RETRY_MS;
     }
 
     void StartSleighFight()
@@ -907,7 +921,7 @@ private:
         for (Player* player : players)
             _participants.OnThreat(player->GetGUID());
         uint32 const peak = _participants.UpdatePeak(uint32(_participants.All().size()));
-        ApplyMaxHealth(CoAGreench::ScaledHealth(_settings.baseHealth, peak, _settings.healthPerExtraPlayerPct, _settings.minPlayers), false);
+        ApplyMaxHealth(CoAGreench::ScaledHealth(_settings.baseHealth, peak, _settings.healthPerExtraPlayer, _settings.minPlayers), false);
     }
 
     void ApplyMaxHealth(uint32 maxHealth, bool full)
@@ -991,6 +1005,7 @@ private:
     bool _pullAllowed = false;
     uint32 _autoPullTimer = 0;
     bool _boardPending = false;
+    uint32 _boardRetryTimer = 0;
     bool _inSleigh = false;
     bool _flopRooted = false;
     uint32 _clearTimer = 0;

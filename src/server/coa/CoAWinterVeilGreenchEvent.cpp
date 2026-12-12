@@ -7,6 +7,7 @@
 #include "CommandScript.h"
 #include "Creature.h"
 #include "CreatureAI.h"
+#include "DBCStores.h"
 #include "GameEventMgr.h"
 #include "GameTime.h"
 #include "Log.h"
@@ -84,6 +85,12 @@ Creature* Land(Settings const& settings)
     if (FindActiveBoss())
         return nullptr;
 
+    if (!sMapStore.LookupEntry(settings.arenaMap))
+    {
+        LOG_ERROR("scripts", "The Abominable Greench cannot land: map {} in CoA.WinterVeilGreench.Arena does not exist.", settings.arenaMap);
+        return nullptr;
+    }
+
     Map* map = sMapMgr->CreateBaseMap(settings.arenaMap);
     if (!map || map->Instanceable())
         return nullptr;
@@ -99,9 +106,15 @@ Creature* Land(Settings const& settings)
     float y = settings.winterY;
     float z = settings.winterZ;
     boss->UpdateGroundPositionZ(x, y, z);
-    if (Creature* winter = boss->SummonCreature(NPC_GREATFATHER_WINTER, x, y, z, settings.winterO, TEMPSUMMON_MANUAL_DESPAWN))
-        if (winter->AI())
-            winter->AI()->Talk(SAY_WINTER_ARRIVAL);
+    Creature* winter = boss->SummonCreature(NPC_GREATFATHER_WINTER, x, y, z, settings.winterO, TEMPSUMMON_MANUAL_DESPAWN);
+    if (!winter)
+    {
+        LOG_ERROR("scripts", "The Abominable Greench did not land: Greatfather Winter could not be summoned.");
+        boss->DespawnOrUnsummon();
+        return nullptr;
+    }
+    if (winter->AI())
+        winter->AI()->Talk(SAY_WINTER_ARRIVAL);
 
     ChatHandler(nullptr).SendWorldText("The Abominable Greench has landed in Winterspring!");
     BroadcastPin(true);

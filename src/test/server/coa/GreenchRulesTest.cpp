@@ -22,30 +22,37 @@ time_t LocalTime(int day, int hour, int minute, int second)
 
 TEST(GreenchRules, HealthStaysAtBaseUpToTenPlayers)
 {
-    EXPECT_FLOAT_EQ(CoAGreench::HealthMultiplier(10, 10.0f), 1.0f);
-    EXPECT_FLOAT_EQ(CoAGreench::HealthMultiplier(8, 10.0f), 1.0f);
-    EXPECT_FLOAT_EQ(CoAGreench::HealthMultiplier(0, 10.0f), 1.0f);
+    EXPECT_EQ(CoAGreench::ScaledHealth(33220000, 10, 1100000), 33220000u);
+    EXPECT_EQ(CoAGreench::ScaledHealth(33220000, 8, 1100000), 33220000u);
+    EXPECT_EQ(CoAGreench::ScaledHealth(33220000, 0, 1100000), 33220000u);
 }
 
-TEST(GreenchRules, HealthGrowsPerPlayerAboveTen)
+TEST(GreenchRules, HealthGrowsByAFixedAmountPerPlayerAboveTen)
 {
-    EXPECT_FLOAT_EQ(CoAGreench::HealthMultiplier(20, 10.0f), 2.0f);
-    EXPECT_FLOAT_EQ(CoAGreench::HealthMultiplier(40, 10.0f), 4.0f);
+    EXPECT_EQ(CoAGreench::ScaledHealth(33220000, 11, 1100000), 34320000u);
+    EXPECT_EQ(CoAGreench::ScaledHealth(33220000, 20, 1100000), 44220000u);
+    EXPECT_EQ(CoAGreench::ScaledHealth(33220000, 60, 1100000), 88220000u);
 }
 
-TEST(GreenchRules, ScaledHealthIsExactForLargeBases)
+TEST(GreenchRules, ScaledHealthStopsAtTheLargestHealth)
 {
-    EXPECT_EQ(CoAGreench::ScaledHealth(45000000, 11, 10.0f), 49500000u);
-    EXPECT_EQ(CoAGreench::ScaledHealth(45000000, 12, 10.0f), 54000000u);
-    EXPECT_EQ(CoAGreench::ScaledHealth(34000000, 20, 10.0f), 68000000u);
-    EXPECT_EQ(CoAGreench::ScaledHealth(34000000, 9, 10.0f), 34000000u);
+    EXPECT_EQ(CoAGreench::ScaledHealth(33220000, 5000, 1100000), 4294967295u);
 }
 
 TEST(GreenchRules, TheMinimumCanBeLoweredForTests)
 {
-    EXPECT_FLOAT_EQ(CoAGreench::HealthMultiplier(6, 10.0f, 4), 1.2f);
-    EXPECT_FLOAT_EQ(CoAGreench::HealthMultiplier(3, 10.0f, 4), 1.0f);
+    EXPECT_EQ(CoAGreench::ScaledHealth(33220000, 6, 1100000, 4), 35420000u);
+    EXPECT_EQ(CoAGreench::ScaledHealth(33220000, 3, 1100000, 4), 33220000u);
     EXPECT_EQ(CoAGreench::MechanicCount(1, 9, 5, 4), 2u);
+}
+
+TEST(GreenchRules, AThresholdIsReachedAtTheSameHealthTheDamageFloorHolds)
+{
+    std::uint32_t const maxHealth = 68599304;
+    std::uint32_t const floor = CoAGreench::PctOfMaxHealth(maxHealth, 35.0f);
+    EXPECT_TRUE(CoAGreench::ReachedPct(floor, maxHealth, 35.0f));
+    EXPECT_FALSE(CoAGreench::ReachedPct(floor + 1, maxHealth, 35.0f));
+    EXPECT_TRUE(CoAGreench::ReachedPct(1, 34320000, 35.0f));
 }
 
 TEST(GreenchRules, MechanicCountGrowsWithPlayers)

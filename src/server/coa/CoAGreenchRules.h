@@ -12,17 +12,12 @@ namespace CoAGreench
 {
 constexpr std::uint32_t MinParticipants = 10;
 
-inline double HealthMultiplier(std::uint32_t participants, double perExtraPct, std::uint32_t minParticipants = MinParticipants)
-{
-    if (participants <= minParticipants)
-        return 1.0;
-    return 1.0 + double(participants - minParticipants) * perExtraPct / 100.0;
-}
-
-inline std::uint32_t ScaledHealth(std::uint32_t baseHealth, std::uint32_t participants, double perExtraPct,
+inline std::uint32_t ScaledHealth(std::uint32_t baseHealth, std::uint32_t participants, std::uint32_t perExtraPlayer,
     std::uint32_t minParticipants = MinParticipants)
 {
-    return std::uint32_t(double(baseHealth) * HealthMultiplier(participants, perExtraPct, minParticipants) + 0.5);
+    std::uint64_t const extra = participants > minParticipants ? participants - minParticipants : 0;
+    std::uint64_t const health = std::uint64_t(baseHealth) + extra * perExtraPlayer;
+    return std::uint32_t(std::min<std::uint64_t>(health, UINT32_MAX));
 }
 
 inline std::uint32_t MechanicCount(std::uint32_t base, std::uint32_t participants, std::uint32_t playersPerExtra,
@@ -70,8 +65,11 @@ inline std::uint32_t PctOfMaxHealth(std::uint32_t maxHealth, float pct)
     return std::max<std::uint32_t>(1, std::uint32_t(amount));
 }
 
-// Which gift period a calendar day falls in: whole blocks of periodDays counted from the anchor day (day 0).
-// Days before the anchor belong to negative periods.
+inline bool ReachedPct(std::uint32_t health, std::uint32_t maxHealth, float pct)
+{
+    return health <= PctOfMaxHealth(maxHealth, pct);
+}
+
 inline std::int64_t GiftPeriod(std::int64_t daysSinceAnchor, std::uint32_t periodDays)
 {
     std::int64_t const length = periodDays ? std::int64_t(periodDays) : 1;

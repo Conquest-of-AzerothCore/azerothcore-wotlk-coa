@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "Winter Veil Greench: health scales with the players fighting him above the minimum, never down",
-  "contract": "Design: built for a minimum number of players (CoA.WinterVeilGreench.MinPlayers, 10 on the realm, set to 4 here with the GM command because a scenario has at most 8 players); health grows 10% per player above the minimum (HealthPerExtraPlayerPct, base BaseHealth 33220000) and never goes down during the fight. Melee is tuned to 0% (.greench tune melee) because the fixtures' raised health does not survive the fight; spell damage is unchanged.",
+  "contract": "Design: built for a minimum number of players (CoA.WinterVeilGreench.MinPlayers, 10 on the realm, set to 4 here with the GM command because a scenario has at most 8 players); health grows by 1993200 per player above the minimum (HealthPerExtraPlayer, base BaseHealth 33220000) and never goes down during the fight. Melee is tuned to 0% (.greench tune melee) because the fixtures' raised health does not survive the fight; spell damage is unchanged.",
   "timeout_ms": 90000,
   "location": {
     "map": 1,
@@ -210,10 +210,10 @@
     {
       "action": "assert",
       "actor": "p1",
-      "label": "DISCRIMINATING: two players above the minimum raise his health by 2 x 10%",
+      "label": "DISCRIMINATING: two players above the minimum raise his health by 2 x 1993200",
       "metric": "nearby_creature_max_health",
       "entry": 9426000,
-      "equals": 39864000,
+      "equals": 37206400,
       "within_ms": 5000
     },
     {
@@ -234,7 +234,7 @@
       "label": "DISCRIMINATING: two deaths do not scale him back down",
       "metric": "nearby_creature_max_health",
       "entry": 9426000,
-      "equals": 39864000
+      "equals": 37206400
     },
     {
       "action": "attack",
@@ -244,10 +244,10 @@
     {
       "action": "assert",
       "actor": "p1",
-      "label": "DISCRIMINATING: a late joiner above the peak raises it again (7 seen -> 3 x 10%)",
+      "label": "DISCRIMINATING: a late joiner above the peak raises it again (7 seen -> 3 x 1993200)",
       "metric": "nearby_creature_max_health",
       "entry": 9426000,
-      "equals": 43186000,
+      "equals": 39199600,
       "within_ms": 5000
     }
   ]
