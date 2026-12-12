@@ -1,0 +1,184 @@
+{
+  "schema": 1,
+  "name": "PvE Mode: a flight over an enemy town does not flag the player",
+  "contract": [
+    "A PvE Mode 9931032 player is flagged in an enemy town by the PR author's ruling, but not in the air: the",
+    "core does not flag a player on a taxi flight in a hostile area (Player::UpdatePvPState) and flags them once",
+    "they land there, and the PR author's ruling (2026-12-12) is that PvE Mode does the same. A PvE Human in",
+    "Astranaar flies Astranaar to Stonetalon Peak (taxi path 443, nodes 28 to 33, through a spawned Daelyshia",
+    "4267 and CMSG_ACTIVATETAXIEXPRESS); the route passes about 70 yards from the Zoram'gar Outpost flight point.",
+    "Discriminating: while it crosses Zoram'gar Outpost (area 2897, a Horde town in coa_entering_town) the Human",
+    "stays unflagged, and it lands at Stonetalon Peak unflagged. Before the fix the area update over the outpost",
+    "flagged it, and the flag was still running out when it landed. Control: standing in Zoram'gar Outpost on the",
+    "ground flags it."
+  ],
+  "timeout_ms": 360000,
+  "location": {
+    "map": 1,
+    "x": 2827.34,
+    "y": -289.24,
+    "z": 107.16,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "traveler",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "creatures": [
+    {
+      "id": "hippogryph_master",
+      "owner": "traveler",
+      "entry": 4267,
+      "faction": 80
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let login scripts settle",
+      "ms": 3000
+    },
+    {
+      "action": "set_aura",
+      "actor": "traveler",
+      "spell": 9931032,
+      "stacks": 1,
+      "label": "PvE Mode"
+    },
+    {
+      "action": "set_aura",
+      "actor": "traveler",
+      "spell": 1004119,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "traveler",
+      "spell": 1004019,
+      "stacks": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the PvE Human in Astranaar is not flagged",
+      "actor": "traveler",
+      "metric": "pvp_flagged",
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "discover_taxi_node",
+      "actor": "traveler",
+      "entry": 28
+    },
+    {
+      "action": "discover_taxi_node",
+      "actor": "traveler",
+      "entry": 33
+    },
+    {
+      "action": "set_money",
+      "actor": "traveler",
+      "value": 10000
+    },
+    {
+      "action": "client_packet",
+      "label": "Fly Astranaar - Stonetalon Peak",
+      "actor": "traveler",
+      "opcode": 786,
+      "consumed": false,
+      "fields": [
+        {
+          "actor_guid": "hippogryph_master"
+        },
+        {
+          "u32": 2
+        },
+        {
+          "u32": 28
+        },
+        {
+          "u32": 33
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the flight starts",
+      "actor": "traveler",
+      "metric": "in_flight",
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the route ends at Stonetalon Peak",
+      "actor": "traveler",
+      "metric": "taxi_destination",
+      "equals": 33
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the flight crosses Zoram'gar Outpost, a Horde town",
+      "actor": "traveler",
+      "metric": "area_id",
+      "equals": 2897,
+      "within_ms": 120000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: still in the air there",
+      "actor": "traveler",
+      "metric": "in_flight",
+      "equals": 1
+    },
+    {
+      "action": "wait",
+      "label": "Let the area update over the outpost settle",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: flying over the enemy town does not flag the PvE player",
+      "actor": "traveler",
+      "metric": "pvp_flagged",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "The flight lands",
+      "actor": "traveler",
+      "metric": "in_flight",
+      "equals": 0,
+      "within_ms": 180000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: it lands at Stonetalon Peak unflagged",
+      "actor": "traveler",
+      "metric": "pvp_flagged",
+      "equals": 0
+    },
+    {
+      "action": "teleport",
+      "label": "The Human stands in Zoram'gar Outpost",
+      "actor": "traveler",
+      "map": 1,
+      "x": 3374.71,
+      "y": 996.97,
+      "z": 5.19,
+      "o": 0
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: on the ground the enemy town flags it",
+      "actor": "traveler",
+      "metric": "pvp_flagged",
+      "equals": 1,
+      "within_ms": 3000
+    }
+  ]
+}

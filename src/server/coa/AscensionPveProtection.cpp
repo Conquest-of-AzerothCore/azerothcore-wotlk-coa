@@ -126,7 +126,7 @@ void SyncTerritoryPvP(Player* player)
     player->pvpInfo.IsHostile = enemyTerritory || player->pvpInfo.IsInHostileArea || player->HasPvPForcingQuest();
     if (enemyTerritory)
     {
-        if (!player->IsPvP() || player->pvpInfo.EndTimer)
+        if (!player->IsInFlight() && player->m_taxi.empty() && (!player->IsPvP() || player->pvpInfo.EndTimer))
             player->UpdatePvP(true, true);
         return;
     }

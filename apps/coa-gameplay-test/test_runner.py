@@ -382,6 +382,10 @@ class RunnerTests(unittest.TestCase):
         self.assert_step_rejected({**step, 'ignore_gcd': 1})
         self.assert_step_rejected({**step, 'actor': 'target', 'target': 'caster'})
 
+    def test_area_id_metric_reads_a_player(self):
+        self.assert_step_validates({'action': 'assert', 'actor': 'caster', 'metric': 'area_id', 'equals': 2897})
+        self.assert_step_rejected({'action': 'assert', 'actor': 'target', 'metric': 'area_id', 'equals': 2897})
+
     def test_triggered_player_cast_takes_only_a_unit_target(self):
         step = {'action': 'cast', 'actor': 'caster', 'spell': 116, 'target': 'target', 'triggered': True}
         self.assert_step_validates(step)

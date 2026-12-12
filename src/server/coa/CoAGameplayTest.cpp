@@ -5612,6 +5612,8 @@ private:
         }
         if (metric == "map_id")
             return player->GetMapId();
+        if (metric == "area_id")
+            return player->GetAreaId();
         if (metric == "instance_id")
             return player->GetInstanceId();
         if (metric == "battleground_queued")
