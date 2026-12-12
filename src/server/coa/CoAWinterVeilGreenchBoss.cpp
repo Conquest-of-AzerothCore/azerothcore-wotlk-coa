@@ -460,7 +460,7 @@ struct boss_winter_veil_greench : public ScriptedAI
                     _events.Repeat(8s);
                     break;
                 case EVENT_HEART_SHRINK:
-                    for (Unit* target : RandomPlayers(MechanicCount(2, 5)))
+                    for (Unit* target : RandomPlayers(MechanicCount(2, 5), Tanks()))
                         me->CastSpell(target, SPELL_HEART_SHRINK, true);
                     _events.Repeat(25s);
                     break;

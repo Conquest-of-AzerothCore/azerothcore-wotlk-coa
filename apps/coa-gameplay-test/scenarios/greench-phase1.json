@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "Winter Veil Greench: phase 1 abilities (Lump of Coal, Heart Shrink and the tree, Suspicious Presents, Belly Flop, Snowball Barrage)",
-  "contract": "Design phase 2 (on the ground, after the sleigh crash): Lump of Coal applies stacking Coal Dust (9426001); Heart Shrink (9426002) grows every 10 seconds and stays until the player reaches a Winter Veil tree (GO 9426000, 5 yd); Suspicious Presents spawn goblin bomb-bots (9426008) and presents (GO 9426002) that give Festive Cheer (9426004) when opened; Belly Flop (9426010) and Snowball Barrage (9426011) damage the raid, and Avalanche (9426008) starts stacking on the raid. p1 is the only attacker so every targeted ability lands on p1; p2 stays out of combat for the tree check. Melee is tuned to 0% (.greench tune melee) because the fixtures' raised health does not survive the fight; spell damage is tuned to 20% (.greench tune spells) so four 60% bomb-bot explosions do not end the case. A tree only helps when the Greench is more than 20 yards from it, so he cannot be tanked under one.",
+  "contract": "Design phase 2 (on the ground, after the sleigh crash): Lump of Coal applies stacking Coal Dust (9426001); Heart Shrink (9426002) grows every 10 seconds and stays until the player reaches a Winter Veil tree (GO 9426000, 5 yd); Suspicious Presents spawn goblin bomb-bots (9426008) and presents (GO 9426002) that give Festive Cheer (9426004) when opened; Belly Flop (9426010) and Snowball Barrage (9426011) damage the raid, and Avalanche (9426008) starts stacking on the raid. p1 is the only attacker so every targeted ability lands on p1, except Heart Shrink, which skips the Greench's current victim (greench-heart-shrink covers who gets it); p2 stays out of combat for the tree check. Melee is tuned to 0% (.greench tune melee) because the fixtures' raised health does not survive the fight; spell damage is tuned to 20% (.greench tune spells) so four 60% bomb-bot explosions do not end the case. A tree only helps when the Greench is more than 20 yards from it, so he cannot be tanked under one.",
   "timeout_ms": 120000,
   "location": {
     "map": 1,
@@ -119,15 +119,6 @@
     {
       "action": "assert",
       "actor": "p1",
-      "label": "DISCRIMINATING: Heart Shrink lands on the only attacker",
-      "metric": "aura",
-      "spell": 9426002,
-      "within_ms": 35000,
-      "equals": 1
-    },
-    {
-      "action": "assert",
-      "actor": "p1",
       "label": "DISCRIMINATING: Snowball Barrage hits the only attacker",
       "metric": "spell_damage_count",
       "spell": 9426011,
@@ -230,6 +221,14 @@
       "entry": 9426008,
       "equals": 0,
       "within_ms": 20000
+    },
+    {
+      "action": "assert",
+      "actor": "p1",
+      "label": "DISCRIMINATING: Heart Shrink skips the tank: the only attacker, the Greench's victim, never gets it",
+      "metric": "aura",
+      "spell": 9426002,
+      "equals": 0
     },
     {
       "action": "relocate",
