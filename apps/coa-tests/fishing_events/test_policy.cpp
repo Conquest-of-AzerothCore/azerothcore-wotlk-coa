@@ -4,6 +4,7 @@
 #include <limits>
 #include <optional>
 #include <unordered_map>
+#include <utility>
 #include <vector>
 
 using namespace CoAFishingEventsPolicy;
@@ -170,6 +171,59 @@ void IsValidEventTypeRules()
     assert(!IsValidEventType(3));
 }
 
+void ChooseRewardSplitsBothByRoll()
+{
+    EventRow const row{ EventType::GiantFish, 6295, 1, 0, 2, 25 };
+    std::optional<Reward> const even = ChooseReward(row, 0);
+    assert(even && even->currency == Currency::Tokens && even->amount == 2);
+    std::optional<Reward> const odd = ChooseReward(row, 1);
+    assert(odd && odd->currency == Currency::Runes && odd->amount == 25);
+}
+
+void ChooseRewardUsesTheOnlySetColumn()
+{
+    std::optional<Reward> const runes = ChooseReward(EventRow{ EventType::RarePool, 1, 1, 60, 0, 40 }, 0);
+    assert(runes && runes->currency == Currency::Runes && runes->amount == 40);
+    std::optional<Reward> const tokens = ChooseReward(EventRow{ EventType::RarePool, 1, 1, 60, 4, 0 }, 1);
+    assert(tokens && tokens->currency == Currency::Tokens && tokens->amount == 4);
+    assert(!ChooseReward(EventRow{ EventType::RarePool, 1, 1, 60, 0, 0 }, 0));
+    assert(!ChooseReward(Row(EventType::GiantFish, 6295), 1));
+}
+
+void PendingKillsTakeOnceAndPrune()
+{
+    PendingKills kills;
+    kills.Track(10, 0, 99, EventRow{ EventType::HostilePull, 735, 1, 60, 4, 50 }, 100);
+    kills.Track(11, 0, 99, EventRow{ EventType::HostilePull, 735, 1, 60, 4, 50 }, 50);
+    assert(kills.Size() == 2);
+    assert(!kills.Take(12, 0));
+    std::optional<std::pair<std::uint64_t, EventRow>> const taken = kills.Take(10, 0);
+    assert(taken && taken->first == 99 && taken->second.rewardTokens == 4 && taken->second.rewardRunes == 50);
+    assert(!kills.Take(10, 0));
+    kills.Prune(49);
+    assert(kills.Size() == 1);
+    kills.Prune(50);
+    assert(kills.Size() == 0);
+    assert(!kills.Take(11, 0));
+}
+
+void PendingKillsKeepSameGuidOnOtherMapsApart()
+{
+    std::uint64_t const easternKingdoms = 0;
+    std::uint64_t const kalimdor = std::uint64_t(1) << 32;
+    std::uint64_t const kalimdorCopy = kalimdor | 7;
+    PendingKills kills;
+    kills.Track(10, easternKingdoms, 99, EventRow{ EventType::HostilePull, 735, 1, 60, 4, 50 }, 100);
+    kills.Track(10, kalimdor, 98, EventRow{ EventType::HostilePull, 3461, 1, 60, 4, 80 }, 100);
+    assert(kills.Size() == 2);
+    assert(!kills.Take(10, kalimdorCopy));
+    std::optional<std::pair<std::uint64_t, EventRow>> const kalimdorKill = kills.Take(10, kalimdor);
+    assert(kalimdorKill && kalimdorKill->first == 98 && kalimdorKill->second.entry == 3461);
+    std::optional<std::pair<std::uint64_t, EventRow>> const easternKill = kills.Take(10, easternKingdoms);
+    assert(easternKill && easternKill->first == 99 && easternKill->second.entry == 735);
+    assert(kills.Size() == 0);
+}
+
 void IsValidDurationRules()
 {
     static_assert(MaxDurationSeconds == 4294967);
@@ -203,5 +257,9 @@ int main()
     ArmedEventIsSingleUse();
     LogoutKeepsARunningCooldown();
     LogoutForgetsAnElapsedCooldown();
+    ChooseRewardSplitsBothByRoll();
+    ChooseRewardUsesTheOnlySetColumn();
+    PendingKillsTakeOnceAndPrune();
+    PendingKillsKeepSameGuidOnOtherMapsApart();
     return 0;
 }
