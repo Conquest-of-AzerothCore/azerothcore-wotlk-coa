@@ -8949,6 +8949,9 @@ private:
             Require(player->AddItem(entry, count), "Item grant failed");
             return;
         }
+        ItemTemplate const* itemTemplate = sObjectMgr->GetItemTemplate(entry);
+        Require(itemTemplate != nullptr, Acore::StringFormat("Unknown bank item {}", entry));
+        Require(count > 0 && count <= itemTemplate->GetMaxStackSize(), "Bank item count must fit in one stack");
         Item* item = Item::CreateItem(entry, count, player);
         Require(item != nullptr, "Bank item creation failed");
         ItemPosCountVec dest;
