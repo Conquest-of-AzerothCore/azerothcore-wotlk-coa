@@ -48,5 +48,6 @@ void AscensionAssistTarget::Refuse(Spell const* spell, SpellCastResult& result, 
         return;
     }
     result = SPELL_FAILED_DONT_REPORT;
-    ChatHandler(player->GetSession()).SendNotification(message);
+    if (!spell->IsTriggered())
+        ChatHandler(player->GetSession()).SendNotification(message);
 }

@@ -382,6 +382,16 @@ class RunnerTests(unittest.TestCase):
         self.assert_step_rejected({**step, 'ignore_gcd': 1})
         self.assert_step_rejected({**step, 'actor': 'target', 'target': 'caster'})
 
+    def test_triggered_player_cast_takes_only_a_unit_target(self):
+        step = {'action': 'cast', 'actor': 'caster', 'spell': 116, 'target': 'target', 'triggered': True}
+        self.assert_step_validates(step)
+        self.assert_step_validates({key: value for key, value in step.items() if key != 'target'})
+        self.assert_step_validates({**step, 'triggered': False, 'ignore_gcd': True})
+        self.assert_step_validates({**step, 'actor': 'target', 'target': 'caster', 'triggered': False})
+        for change in ({'triggered': 1}, {'triggered': 'true'}, {'ignore_gcd': True}, {'target_pet': True},
+                       {'destination_unit': 'target'}):
+            self.assert_step_rejected({**step, **change})
+
     def test_spell_mod_mutants_metric_reads_a_player(self):
         self.assert_step_validates({'action': 'assert', 'actor': 'caster', 'metric': 'spell_mod_mutants',
                                     'equals': 1})

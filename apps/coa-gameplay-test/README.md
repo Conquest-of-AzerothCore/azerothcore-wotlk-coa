@@ -1026,6 +1026,9 @@ periodic (`DOT`) damage instead.
 `allowed_refusal` (a `SpellCastResult` code) the step also passes when the cast is refused with exactly that code.
 `triggered: false` makes the creature cast without trigger flags (`TRIGGERED_NONE`), an ordinary cast that script
 hooks skipping triggered casts see.
+`triggered: true` on a player actor's `cast` casts `spell` at `target` (the player by default) through
+`Unit::CastSpell` with `TRIGGERED_FULL_MASK`, the way a proc or an aura casts it, instead of the cast packet. It
+takes no other target fields, sends no cast failure packet and logs the result; prove it with effect assertions.
 `creature_cast_result` (creature actor, `spell`) reads the result of that creature's last cast of `spell`: 0 for a
 started cast, the refusal code otherwise, -1 when it has not cast it. `creature_attack` (creature actor, `target`)
 sets the creature aggressive and starts its melee on the target (`CreatureAI::AttackStart`, then `Unit::Attack`); the

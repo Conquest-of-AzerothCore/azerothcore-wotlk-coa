@@ -10242,6 +10242,11 @@ private:
             player->resetTalents(true);
             Require(player->GetFreeTalentPoints() == player->CalculateTalentsPoints(), "Talent reset rejected");
         }
+        else if (action == "cast" && step.get<bool>("triggered", false))
+        {
+            Unit* target = step.get_optional<std::string>("target") ? GetUnit(step.get<std::string>("target")) : player;
+            record.put("cast_result", uint32(player->CastSpell(target, spell, TRIGGERED_FULL_MASK)));
+        }
         else if (action == "cast" || action == "cast_no_target" || action == "cast_charm" || action == "use_item")
         {
             bool const noExplicitTarget = action == "cast_no_target";
