@@ -81,10 +81,11 @@ struct npc_ascension_felsworn_infernal : public ScriptedAI
         if (!me->GetVictim())
         {
             Unit* target = player->GetVictim();
-            if (!target || !player->IsInCombatWith(target))
+            if (!target || !player->IsValidAttackTarget(target) || !player->IsInCombatWith(target))
                 target = nullptr;
             if (!target)
-                if (Unit* selected = player->GetSelectedUnit(); selected && player->IsInCombatWith(selected))
+                if (Unit* selected = player->GetSelectedUnit();
+                    selected && player->IsValidAttackTarget(selected) && player->IsInCombatWith(selected))
                     target = selected;
             if (!target)
                 target = player->getAttackerForHelper();

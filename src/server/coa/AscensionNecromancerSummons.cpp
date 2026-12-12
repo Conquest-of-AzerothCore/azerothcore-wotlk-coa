@@ -833,7 +833,8 @@ class npc_ascension_necromancer : public ScriptedAI
                     if (target && (!InReach(me, target) || !WithinOwnerLeash(player, target)))
                         target = nullptr;
                     if (!target)
-                        if (Unit* victim = player->GetVictim(); victim && player->IsInCombatWith(victim) &&
+                        if (Unit* victim = player->GetVictim(); victim && victim->IsAlive() &&
+                            player->IsValidAttackTarget(victim) && player->IsInCombatWith(victim) &&
                             InReach(me, victim) && WithinOwnerLeash(player, victim))
                             target = victim;
                     if (!target)

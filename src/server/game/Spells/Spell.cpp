@@ -4050,14 +4050,18 @@ void Spell::_cast(bool skipCheck)
         // Let any pets know we've attacked something. Check DmgClass for harmful spells only
         // This prevents spells such as Hunter's Mark from triggering pet attack
         // xinef: take into account SPELL_ATTR3_SUPPRESS_TARGET_PROCS
-        if ((m_targets.GetTargetMask() & TARGET_FLAG_UNIT) && GetSpellInfo()->DmgClass != SPELL_DAMAGE_CLASS_NONE && !GetSpellInfo()->HasAttribute(SPELL_ATTR3_SUPPRESS_TARGET_PROCS))
-            if (!playerCaster->m_Controlled.empty())
+        if (Unit* unitTarget = m_targets.GetUnitTarget())
+            if ((m_targets.GetTargetMask() & TARGET_FLAG_UNIT) &&
+                GetSpellInfo()->DmgClass != SPELL_DAMAGE_CLASS_NONE &&
+                !GetSpellInfo()->HasAttribute(SPELL_ATTR3_SUPPRESS_TARGET_PROCS) &&
+                !playerCaster->m_Controlled.empty())
             {
                 Unit::ControlSet controlled = playerCaster->m_Controlled;
                 for (Unit* pet : controlled)
-                    if (playerCaster->m_Controlled.find(pet) != playerCaster->m_Controlled.end() && pet->IsAlive() && pet->IsCreature())
+                    if (playerCaster->m_Controlled.find(pet) != playerCaster->m_Controlled.end() &&
+                        pet->IsAlive() && pet->IsCreature())
                         if (CreatureAI* controlledAI = pet->ToCreature()->AI())
-                            controlledAI->OwnerAttacked(m_targets.GetUnitTarget());
+                            controlledAI->OwnerAttacked(unitTarget);
             }
     }
 

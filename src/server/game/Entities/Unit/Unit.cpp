@@ -3309,13 +3309,17 @@ void Unit::AttackerStateUpdate(Unit* victim, WeaponAttackType attType /*= BASE_A
 
         // Let controlled units know we actually executed a melee swing.
         // Spells (including auto-shot and next-melee spells) notify in Spell::_cast.
-        if (IsPlayer() && victim->IsAlive() && !m_Controlled.empty())
+        if (IsPlayer() && IsAlive() && victim->IsAlive() && !m_Controlled.empty())
         {
             ControlSet controlled = m_Controlled;
             for (Unit* pet : controlled)
+            {
+                if (!victim->IsAlive())
+                    break;
                 if (m_Controlled.find(pet) != m_Controlled.end() && pet->IsAlive() && pet->IsCreature())
                     if (CreatureAI* controlledAI = pet->ToCreature()->AI())
                         controlledAI->OwnerAttacked(victim);
+            }
         }
     }
 }

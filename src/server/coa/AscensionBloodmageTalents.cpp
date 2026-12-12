@@ -507,7 +507,10 @@ struct npc_ascension_animated_blood : public ScriptedAI
         Unit* owner = summoner ? summoner->ToUnit() : nullptr;
         if (!owner || !owner->IsInCombat())
             return;
-        if (Unit* target = owner->GetVictim(); target && me->CanStartAttack(target, true))
+        Unit* target = owner->GetVictim();
+        if (!target || (owner->IsPlayer() && !owner->IsInCombatWith(target)))
+            target = owner->getAttackerForHelper();
+        if (target && me->CanStartAttack(target, true))
             AttackStart(target);
     }
 

@@ -393,9 +393,13 @@ struct npc_ascension_summoned_effect : public ScriptedAI
         {
             victim = me->GetVictim();
             if (!victim || !victim->IsAlive() || !me->IsValidAttackTarget(victim))
+            {
+                victim = nullptr;
                 if (Unit* ownerVictim = owner->GetVictim();
-                    ownerVictim && (!owner->IsPlayer() || owner->IsInCombatWith(ownerVictim)))
+                    ownerVictim && ownerVictim->IsAlive() && me->IsValidAttackTarget(ownerVictim) &&
+                    (!owner->IsPlayer() || owner->IsInCombatWith(ownerVictim)))
                     victim = ownerVictim;
+            }
             targetGuid = victim ? victim->GetGUID() : ObjectGuid::Empty;
         }
 
