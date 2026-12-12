@@ -1,0 +1,252 @@
+{
+  "schema": 1,
+  "name": "Winter Veil Greench: Heart Shrink never lands on the tank",
+  "contract": "Heart Shrink (9426002) stays until the player reaches a Winter Veil tree (GO 9426000), which only works more than 20 yards from the Greench, so the player holding the Greench cannot clear it. Every 25 seconds on the ground the Greench puts it on 2 (MechanicCount base 2) random players on his threat list other than his current victim. The tank bot holds a threat floor on the Greench (raid bot fixture), so it is the victim throughout; the two melee bots are the only valid targets and both get it on the first cast. Three casts (25, 50 and 75 s) pass before the tank is read: with the tank still a valid target each cast would pick it with chance 2/3. Melee is tuned to 0% and spells to 1% (.greench tune), and every fixture's health is refilled every 11 seconds, so the bomb-bot explosions and Heart Shrink do not end the fight before the third cast.",
+  "timeout_ms": 150000,
+  "location": {
+    "map": 1,
+    "x": 6753.0,
+    "y": -3047.6,
+    "z": 572.4,
+    "o": 0.0
+  },
+  "players": [
+    {
+      "id": "tank",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "role": "tank"
+    },
+    {
+      "id": "melee1",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "role": "melee"
+    },
+    {
+      "id": "melee2",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "role": "melee"
+    }
+  ],
+  "steps": [
+    {
+      "action": "console",
+      "command": ".greench tune melee 0",
+      "restore": ".greench tune melee 100"
+    },
+    {
+      "action": "console",
+      "command": ".greench tune spells 1",
+      "restore": ".greench tune spells 100"
+    },
+    {
+      "action": "summon",
+      "actor": "tank",
+      "as": "greench",
+      "entry": 9426000,
+      "distance": 6,
+      "unowned": true
+    },
+    {
+      "action": "set_health",
+      "actor": "tank",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_health",
+      "actor": "melee1",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_health",
+      "actor": "melee2",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "console",
+      "command": ".greench pull"
+    },
+    {
+      "action": "set_health_pct",
+      "actor": "tank",
+      "target": "greench",
+      "pct": 99
+    },
+    {
+      "action": "assert",
+      "actor": "greench",
+      "label": "CONTROL: after Greatfather Winter's call a hit pulls the Greench in his sleigh",
+      "metric": "combat",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "console",
+      "command": ".greench crash"
+    },
+    {
+      "action": "assert",
+      "actor": "greench",
+      "label": "CONTROL: the crash puts the Greench on the ground in the middle of the arena",
+      "metric": "position_z",
+      "max": 580.0,
+      "within_ms": 3000
+    },
+    {
+      "action": "encounter_start",
+      "actor": "tank",
+      "boss_entry": 9426000
+    },
+    {
+      "action": "assert",
+      "actor": "melee1",
+      "label": "DISCRIMINATING: Heart Shrink lands on the first melee bot",
+      "metric": "aura",
+      "spell": 9426002,
+      "within_ms": 35000,
+      "min": 1
+    },
+    {
+      "action": "assert",
+      "actor": "melee2",
+      "label": "DISCRIMINATING: Heart Shrink lands on the second melee bot",
+      "metric": "aura",
+      "spell": 9426002,
+      "within_ms": 5000,
+      "min": 1
+    },
+    {
+      "action": "set_health",
+      "actor": "tank",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_health",
+      "actor": "melee1",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_health",
+      "actor": "melee2",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "wait",
+      "ms": 11000
+    },
+    {
+      "action": "set_health",
+      "actor": "tank",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_health",
+      "actor": "melee1",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_health",
+      "actor": "melee2",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "wait",
+      "ms": 11000
+    },
+    {
+      "action": "set_health",
+      "actor": "tank",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_health",
+      "actor": "melee1",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_health",
+      "actor": "melee2",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "wait",
+      "ms": 11000
+    },
+    {
+      "action": "set_health",
+      "actor": "tank",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_health",
+      "actor": "melee1",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_health",
+      "actor": "melee2",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "wait",
+      "ms": 11000
+    },
+    {
+      "action": "set_health",
+      "actor": "tank",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_health",
+      "actor": "melee1",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_health",
+      "actor": "melee2",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "wait",
+      "ms": 11000
+    },
+    {
+      "action": "assert",
+      "actor": "greench",
+      "label": "CONTROL: the Greench is still fighting after the third Heart Shrink",
+      "metric": "combat",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "actor": "tank",
+      "label": "DISCRIMINATING: three Heart Shrink casts never picked the tank holding the Greench",
+      "metric": "aura",
+      "spell": 9426002,
+      "equals": 0
+    }
+  ]
+}
