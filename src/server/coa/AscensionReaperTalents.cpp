@@ -65,6 +65,7 @@ enum ReaperTalentSpells : uint32
     SPELL_TORMENTED_SOULS = 500483,
     SPELL_WEAKENED_SOUL = 803433,
     SPELL_LIFE_TAP = 706788,
+    SPELL_SPECTRAL_SMASH = 500492,
     SPELL_DOMINION = 803999,
     SPELL_DOMINION_ARMOR = 804000,
     SPELL_DARK_SOUL_STAMINA = 707091,
@@ -474,6 +475,17 @@ class spell_ascension_reaper_weakened_souls : public SpellScript
 struct npc_ascension_reaper_spectral_warden : public ScriptedAI
 {
     explicit npc_ascension_reaper_spectral_warden(Creature* creature) : ScriptedAI(creature) { }
+
+    void UpdateAI(uint32) override
+    {
+        if (!UpdateVictim())
+            return;
+
+        if (!me->GetCurrentSpell(CURRENT_MELEE_SPELL) && !me->HasUnitState(UNIT_STATE_CASTING))
+            me->CastSpell(me->GetVictim(), SPELL_SPECTRAL_SMASH, false);
+
+        DoMeleeAttackIfReady();
+    }
 
     void DamageDealt(Unit*, uint32& damage, DamageEffectType, SpellSchoolMask) override
     {
