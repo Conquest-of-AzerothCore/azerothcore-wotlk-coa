@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "name": "Decaying Colossus answers each Command: Undead with Bone Smash at once (#14898)",
+  "contract": [
+    "Issue #14898 (and #12835): the Decaying Colossus (500989, creature 50115) answered Command: Undead 504868",
+    "three seconds late, and every further Command inside those three seconds restarted the wait, so Bone Smash",
+    "505229 never came while Command was used on its 1.5 s global cooldown. No tooltip or ruling names a delay.",
+    "The Colossus now casts Bone Smash when the Command arrives. Two Commands 1.6 s apart give two Bone Smashes,",
+    "each within a second of its Command, and both hit the golem. Control: no Bone Smash before the first one."
+  ],
+  "timeout_ms": 120000,
+  "location": {"map": 0, "x": -8949.95, "y": -132.493, "z": 83.5312, "o": 0},
+  "players": [
+    {"id": "n", "race": 5, "class": 23, "level": 60, "spell_hit_rating": 10000}
+  ],
+  "creatures": [
+    {"id": "g", "owner": "n", "entry": 36, "level": 60, "health": 1000000, "distance": 5, "stationary": true}
+  ],
+  "steps": [
+    {"action": "wait", "ms": 3000},
+    {"action": "learn", "actor": "n", "spell": 92123},
+    {"action": "learn", "actor": "n", "spell": 500989},
+    {"action": "learn", "actor": "n", "spell": 504868},
+    {"action": "cast", "actor": "n", "spell": 500989, "label": "Raise: Decaying Colossus"},
+    {"action": "assert", "label": "SETUP: the Colossus is out", "actor": "n", "metric": "owned_creature_count",
+     "entry": 50115, "equals": 1, "within_ms": 8000},
+    {"action": "wait", "ms": 2000},
+    {"action": "assert", "label": "CONTROL: no Bone Smash without a Command", "actor": "n",
+     "metric": "spell_go_count", "spell": 505229, "entry": 50115, "equals": 0},
+    {"action": "cast", "actor": "n", "spell": 504868, "target": "g", "label": "Command: Undead"},
+    {"action": "assert", "label": "the first Command gives a Bone Smash at once", "actor": "n",
+     "metric": "spell_go_count", "spell": 505229, "entry": 50115, "equals": 1, "within_ms": 1000},
+    {"action": "wait", "ms": 1600},
+    {"action": "cast", "actor": "n", "spell": 504868, "target": "g", "label": "Command: Undead again"},
+    {"action": "assert", "label": "the second Command gives a second Bone Smash", "actor": "n",
+     "metric": "spell_go_count", "spell": 505229, "entry": 50115, "equals": 2, "within_ms": 1000},
+    {"action": "assert", "label": "both Bone Smashes hit the golem", "actor": "n", "metric": "spell_damage_count",
+     "caster_entry": 50115, "spell": 505229, "target": "g", "min": 2, "within_ms": 2000}
+  ]
+}

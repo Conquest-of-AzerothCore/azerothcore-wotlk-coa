@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "name": "March of the Dead keeps marching when Command: Undead is cast (#11818)",
+  "contract": [
+    "Issue #11818: after Command: Undead 504868 the March of the Dead zombies (707007, creature 523032) flew at the",
+    "target and the line broke. March of the Dead's tooltip names no Command effect, but the zombies answered the",
+    "generic Commands with a charge to the target's point. They no longer answer Commands. Six zombies march at a",
+    "golem 25 yd away; Command: Undead is cast 1.6 s in: 1.5 s later all six are still marching (a charge",
+    "would have reached the golem and exploded) and still side by side (the 0.8 yd spacing bound of #11464)."
+  ],
+  "timeout_ms": 120000,
+  "location": {"map": 0, "x": -8949.95, "y": -132.493, "z": 83.5312, "o": 0},
+  "players": [
+    {"id": "n", "race": 5, "class": 23, "level": 60, "spell_hit_rating": 10000}
+  ],
+  "creatures": [
+    {"id": "d", "owner": "n", "entry": 36, "level": 60, "health": 1000000, "distance": 25, "stationary": true}
+  ],
+  "steps": [
+    {"action": "wait", "ms": 3000},
+    {"action": "learn", "actor": "n", "spell": 707007},
+    {"action": "learn", "actor": "n", "spell": 504868},
+    {"action": "cast", "actor": "n", "spell": 707007, "target": "d", "label": "March of the Dead"},
+    {"action": "assert", "label": "SETUP: six zombies raised", "actor": "n", "metric": "owned_creature_count",
+     "entry": 523032, "equals": 6, "within_ms": 8000},
+    {"action": "wait", "ms": 1600},
+    {"action": "cast", "actor": "n", "spell": 504868, "target": "d", "label": "Command: Undead"},
+    {"action": "assert", "label": "SETUP: the Command was cast", "actor": "n", "metric": "cast_failure",
+     "spell": 504868, "equals": 0},
+    {"action": "wait", "ms": 1500},
+    {"action": "assert", "label": "the zombies did not charge into the golem", "actor": "n",
+     "metric": "owned_creature_count", "entry": 523032, "equals": 6},
+    {"action": "assert", "label": "the line is intact", "actor": "n", "metric": "owned_creature_spacing",
+     "entry": 523032, "min": 0.8}
+  ]
+}
