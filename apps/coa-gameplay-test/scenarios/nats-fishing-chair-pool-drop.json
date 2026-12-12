@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "Nat's Fishing Chair comes from fishing pools only while the player owns none",
-  "contract": "Requires the Nat's Fishing Chair pool drop update: every spawned fishing pool loot template (the Data1 of the type-25 gameobjects, 38 ids) holds Nat's Fishing Chair (86596) at 5% outside its loot groups, with a negated item condition that searches the bank too. Over 10,000 fills of the School of Tastyfish (17280) and Oily Blackmouth School (17520) pool loot, a player without the chair sees it in 3.5% to 6.5% of the fills (5% with a standard deviation of 0.22, so the bounds sit about seven deviations out). A player carrying the chair, and a player whose only chair is in the bank, never see it. Loot id 1415 is left out: the only pool on it (180184) has no spawn, and Peacebloom (1618) uses the same loot, so a player without the chair never sees it from Peacebloom.",
+  "contract": "Requires the Nat's Fishing Chair pool drop update: every spawned fishing pool loot template (the Data1 of the type-25 gameobjects, 38 ids) holds Nat's Fishing Chair (86596) at 1% outside its loot groups, with a negated item condition that searches the bank too. Over 10,000 fills of the School of Tastyfish (17280) and Oily Blackmouth School (17520) pool loot, a player without the chair sees it in 0.3% to 1.7% of the fills (1% with a standard deviation of 0.1, so the bounds sit about seven deviations out). A player carrying the chair, and a player whose only chair is in the bank, never see it. Loot id 1415 is left out: the only pool on it (180184) has no spawn, and Peacebloom (1618) uses the same loot, so a player without the chair never sees it from Peacebloom.",
   "players": [
     { "id": "fresh", "race": 1, "class": 1, "level": 60 },
     { "id": "carrier", "race": 1, "class": 1, "level": 60 },
@@ -30,23 +30,23 @@
     },
     {
       "action": "assert",
-      "label": "A player without the chair sees it in about 5% of School of Tastyfish catches",
+      "label": "A player without the chair sees it in about 1% of School of Tastyfish catches",
       "actor": "fresh",
       "metric": "gameobject_loot_visible_item_rate",
       "entry": 17280,
       "item": 86596,
-      "min": 3.5,
-      "max": 6.5
+      "min": 0.3,
+      "max": 1.7
     },
     {
       "action": "assert",
-      "label": "A player without the chair sees it in about 5% of Oily Blackmouth School catches",
+      "label": "A player without the chair sees it in about 1% of Oily Blackmouth School catches",
       "actor": "fresh",
       "metric": "gameobject_loot_visible_item_rate",
       "entry": 17520,
       "item": 86596,
-      "min": 3.5,
-      "max": 6.5
+      "min": 0.3,
+      "max": 1.7
     },
     {
       "action": "assert",
