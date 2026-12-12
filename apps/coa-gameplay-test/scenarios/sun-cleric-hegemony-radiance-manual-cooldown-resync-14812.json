@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "name": "Sun Cleric: a Hegemony Radiance grant during a manual cooldown resyncs the client's Radiance timer (#14812)",
+  "contract": [
+    "Hegemony 561204 grants Radiance 800054 for six seconds whenever Dawn 804584 is used. The grant is a triggered",
+    "cast, so the server keeps the remaining manual two-minute cooldown, but the client restarts its own full",
+    "Radiance cooldown from the grant's SMSG_SPELL_GO (premise of #11484, client-lab confirmed for #9674). When",
+    "Radiance is already on a manual cooldown, the server must clear that restarted client timer with",
+    "SMSG_CLEAR_COOLDOWN (478) and send SMSG_SPELL_COOLDOWN with the real server remainder, which stays below the",
+    "full 120 s after the five-second wait, while the server cooldown itself keeps running unchanged. Order: the",
+    "harness client model restarts Radiance's timer on the grant's SMSG_SPELL_GO and drops it only on a later",
+    "SMSG_CLEAR_COOLDOWN, so client_cooldown_ready = 1 proves the clear came after the grant's SMSG_SPELL_GO; a",
+    "resync sent before the cast leaves the restarted timer (ready 0). The model ignores SMSG_SPELL_COOLDOWN, so the",
+    "remainder packet's order is not observed separately; the server sends it right after the clear. The grant case",
+    "without a cooldown is covered by sun-cleric-hegemony-radiance-client-cooldown-11484. Rendered client timers",
+    "are outside the harness."
+  ],
+  "timeout_ms": 60000,
+  "players": [
+    { "id": "manual", "race": 1, "class": 27, "level": 60, "spell_hit_rating": 10000 }
+  ],
+  "steps": [
+    { "action": "wait", "ms": 3000 },
+    { "action": "learn", "actor": "manual", "spell": 804584 },
+    { "action": "advancement_rank", "actor": "manual", "entry": 34018, "rank": 2 },
+    { "action": "advancement_rank", "actor": "manual", "entry": 29513, "rank": 2 },
+    { "action": "advancement_rank", "actor": "manual", "entry": 34029, "rank": 1 },
+    { "action": "advancement_rank", "actor": "manual", "entry": 33988, "rank": 1 },
+    { "action": "advancement_rank", "actor": "manual", "entry": 33979, "rank": 1 },
+    { "action": "advancement_rank", "actor": "manual", "entry": 31150, "rank": 1 },
+    { "action": "advancement_rank", "actor": "manual", "entry": 30816, "rank": 1 },
+    { "action": "advancement_rank", "actor": "manual", "entry": 7910, "rank": 1 },
+    { "action": "advancement_rank", "actor": "manual", "entry": 11911, "rank": 1 },
+    { "action": "assert", "label": "SETUP: Hegemony is acquired", "actor": "manual", "metric": "aura", "spell": 561204, "equals": 1, "within_ms": 2000 },
+    { "action": "cast", "actor": "manual", "spell": 800054 },
+    { "action": "assert", "label": "SETUP: manual Radiance starts its two-minute cooldown", "actor": "manual", "metric": "cooldown_ms", "spell": 800054, "min": 117000, "max": 120000, "within_ms": 2000 },
+    { "action": "set_aura", "actor": "manual", "spell": 800054, "stacks": 0 },
+    { "action": "wait", "ms": 5000 },
+    { "action": "set_aura", "actor": "manual", "spell": 500149, "stacks": 20 },
+    { "action": "assert", "actor": "manual", "metric": "aura", "spell": 704396, "equals": 1, "within_ms": 2000 },
+    { "action": "snapshot", "actor": "manual", "metric": "server_packets", "opcode": 478, "row": 800054, "save_as": "clear_before" },
+    { "action": "snapshot", "actor": "manual", "metric": "client_cooldown_clears", "spell": 800054, "save_as": "client_clears_before" },
+    { "action": "snapshot", "actor": "manual", "metric": "cooldown_ms", "spell": 800054, "save_as": "cooldown_before" },
+    { "action": "cast", "actor": "manual", "spell": 804584 },
+    { "action": "assert", "actor": "manual", "metric": "aura", "spell": 807440, "equals": 1, "within_ms": 2000 },
+    { "action": "assert", "label": "SETUP: Dawn grants Radiance during the manual cooldown", "actor": "manual", "metric": "aura_duration_ms", "spell": 800054, "min": 5500, "max": 6000, "within_ms": 2000 },
+    { "action": "assert", "label": "CONTROL: the manual cooldown keeps running on the server", "actor": "manual", "metric": "cooldown_ms", "spell": 800054, "relative_to": "cooldown_before", "min": -600, "max": 0 },
+    { "action": "assert", "label": "DISCRIMINATING: the grant clears the client's restarted Radiance timer with SMSG_CLEAR_COOLDOWN", "actor": "manual", "metric": "server_packets", "opcode": 478, "row": 800054, "relative_to": "clear_before", "min": 1, "within_ms": 2000 },
+    { "action": "assert", "label": "DISCRIMINATING: the clear lands on the full cooldown the grant's SMSG_SPELL_GO restarted", "actor": "manual", "metric": "client_cooldown_clears", "spell": 800054, "relative_to": "client_clears_before", "min": 1 },
+    { "action": "assert", "label": "DISCRIMINATING: the clear follows the grant's SMSG_SPELL_GO (a clear sent before it is lost and the restarted timer stays)", "actor": "manual", "metric": "client_cooldown_ready", "spell": 800054, "equals": 1 },
+    { "action": "assert", "label": "DISCRIMINATING: SMSG_SPELL_COOLDOWN carries the server remainder, not a fresh 120 s", "actor": "manual", "metric": "spell_cooldown_packet_ms", "spell": 800054, "min": 100000, "max": 116000 }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "name": "Burning Blade fires its line on every melee critical strike at level 27 (#15163)",
+  "contract": [
+    "Issue #15163 (level 27): Burning Blade 524920 'does not proc at all but stacks reduce upon attacking'. The",
+    "tooltip: 'send out searing fire with each melee critical strike ... Lasts for $n attacks. Lasts for 1",
+    "additional attack per Demonfire consumed.' ($n is 6.) So every landed attack spends one use and only a",
+    "critical strike sends the fire line 524919. A level 27 knight with 100000 critical strike rating, so that",
+    "every swing is a critical strike, and 10000 hit and expertise rating, so that every swing lands, casts",
+    "Burning Blade with 1 Demonfire (7 uses) and swings three times: three uses are spent and the line hits the",
+    "target three times. Control: no line hit before the cast."
+  ],
+  "timeout_ms": 90000,
+  "players": [
+    {"id": "k", "race": 1, "class": 17, "level": 27, "melee_hit_rating": 10000, "expertise_rating": 10000,
+     "spell_hit_rating": 10000, "melee_crit_rating": 100000}
+  ],
+  "creatures": [
+    {"id": "enemy", "owner": "k", "entry": 36, "level": 27, "health": 1000000, "distance": 3, "stationary": true}
+  ],
+  "steps": [
+    {"action": "wait", "ms": 3000},
+    {"action": "learn", "actor": "k", "spell": 524920},
+    {"action": "set_aura", "actor": "k", "spell": 500906, "stacks": 1},
+    {"action": "attack_until_swings", "actor": "k", "target": "enemy", "swings": 2, "timeout_ms": 20000},
+    {"action": "assert", "actor": "k", "metric": "melee_damage_count", "hand": 0, "critical": true, "min": 2,
+     "label": "SETUP: the knight's swings are critical strikes"},
+    {"action": "assert", "actor": "k", "metric": "spell_damage_count", "spell": 524919, "target": "enemy", "equals": 0,
+     "label": "CONTROL: no fire line without Burning Blade"},
+    {"action": "cast", "actor": "k", "spell": 524920},
+    {"action": "assert", "actor": "k", "metric": "aura_charges", "spell": 524920, "equals": 7, "within_ms": 2000,
+     "label": "SETUP: Burning Blade shows six attacks plus one for the Demonfire"},
+    {"action": "wait", "ms": 1600},
+    {"action": "attack_until_swings", "actor": "k", "target": "enemy", "swings": 3, "timeout_ms": 30000},
+    {"action": "assert", "actor": "k", "metric": "aura_charges", "spell": 524920, "equals": 4, "within_ms": 1000,
+     "label": "three attacks spent three uses"},
+    {"action": "assert", "actor": "k", "metric": "spell_damage_count", "spell": 524919, "target": "enemy", "equals": 3,
+     "within_ms": 2000, "label": "each critical strike sent the fire line"}
+  ]
+}

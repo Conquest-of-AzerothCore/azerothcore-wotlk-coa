@@ -1,0 +1,1463 @@
+#include "AzzarFaireAbyssSession.h"
+#include "Chat.h"
+#include "Creature.h"
+#include "DBCStores.h"
+#include "GameObject.h"
+#include "GameTime.h"
+#include "Group.h"
+#include "Log.h"
+#include "Map.h"
+#include "MotionMaster.h"
+#include "ObjectAccessor.h"
+#include "Player.h"
+#include "Random.h"
+#include "ScriptedGossip.h"
+#include "TemporarySummon.h"
+#include "Util.h"
+#include "WorldSession.h"
+#include <algorithm>
+#include <atomic>
+#include <cmath>
+#include <list>
+#include <mutex>
+#include <set>
+#include <utility>
+
+namespace AzzarFaire::Abyss
+{
+    namespace
+    {
+        constexpr uint32 ActionExit = 20;
+
+        struct Traveller
+        {
+            ObjectGuid guid;
+            std::string name;
+            uint8 slot = 0;
+            WorldLocation home;
+        };
+
+        struct Party
+        {
+            ObjectGuid starter;
+            std::vector<Traveller> travellers;
+            uint32 createdMs = 0;
+        };
+
+        struct FollowOrder
+        {
+            Traveller traveller;
+            uint32 instanceId = 0;
+            ObjectGuid owner;
+            std::set<ObjectGuid> members;
+            uint32 createdMs = 0;
+        };
+
+        std::mutex RegistryLock;
+        std::vector<Party> Parties;
+        std::vector<FollowOrder> Orders;
+        std::atomic<uint32> OrderCount = 0;
+        std::atomic<uint32> FieldStyle = 0;
+        std::atomic<uint32> FieldPattern = 0;
+
+        uint32 Now()
+        {
+            return uint32(GameTime::GetGameTimeMS().count());
+        }
+
+        void DropExpired(uint32 now)
+        {
+            std::erase_if(Parties, [now](Party const& party) { return now - party.createdMs > PendingTimeoutMs; });
+            std::erase_if(Orders, [now](FollowOrder const& order) { return now - order.createdMs > ArrivalTimeoutMs; });
+            OrderCount = uint32(Orders.size());
+        }
+
+        bool IsTravelling(ObjectGuid player)
+        {
+            std::lock_guard<std::mutex> guard(RegistryLock);
+            DropExpired(Now());
+            bool const inParty = std::ranges::any_of(Parties, [player](Party const& party)
+            {
+                return std::ranges::any_of(party.travellers, [player](Traveller const& each)
+                {
+                    return each.guid == player;
+                });
+            });
+            return inParty || std::ranges::any_of(Orders, [player](FollowOrder const& order)
+            {
+                return order.traveller.guid == player;
+            });
+        }
+
+        void AddParty(Party party)
+        {
+            std::lock_guard<std::mutex> guard(RegistryLock);
+            DropExpired(party.createdMs);
+            Parties.push_back(std::move(party));
+        }
+
+        void DropParty(ObjectGuid starter)
+        {
+            std::lock_guard<std::mutex> guard(RegistryLock);
+            std::erase_if(Parties, [starter](Party const& party) { return party.starter == starter; });
+        }
+
+        std::vector<Traveller> ClaimParty(ObjectGuid starter)
+        {
+            std::lock_guard<std::mutex> guard(RegistryLock);
+            DropExpired(Now());
+            auto const found = std::ranges::find(Parties, starter, &Party::starter);
+            if (found == Parties.end())
+                return {};
+
+            std::vector<Traveller> travellers = std::move(found->travellers);
+            Parties.erase(found);
+            return travellers;
+        }
+
+        void PlaceOrders(std::vector<Traveller> const& followers, uint32 instanceId, ObjectGuid owner,
+            std::set<ObjectGuid> const& members)
+        {
+            std::lock_guard<std::mutex> guard(RegistryLock);
+            uint32 const now = Now();
+            DropExpired(now);
+            for (Traveller const& follower : followers)
+                Orders.push_back({ follower, instanceId, owner, members, now });
+            OrderCount = uint32(Orders.size());
+        }
+
+        void CancelOrders(std::vector<ObjectGuid> const& players)
+        {
+            std::lock_guard<std::mutex> guard(RegistryLock);
+            std::erase_if(Orders, [&players](FollowOrder const& order)
+            {
+                return std::ranges::find(players, order.traveller.guid) != players.end();
+            });
+            OrderCount = uint32(Orders.size());
+        }
+
+        std::optional<FollowOrder> TakeOrder(ObjectGuid player)
+        {
+            std::lock_guard<std::mutex> guard(RegistryLock);
+            DropExpired(Now());
+            auto const found = std::ranges::find_if(Orders, [player](FollowOrder const& order)
+            {
+                return order.traveller.guid == player;
+            });
+            if (found == Orders.end())
+                return std::nullopt;
+
+            FollowOrder order = std::move(*found);
+            Orders.erase(found);
+            OrderCount = uint32(Orders.size());
+            return order;
+        }
+
+        WorldLocation FaireLocation()
+        {
+            return WorldLocation(FaireMap, FaireSpot.x, FaireSpot.y, FaireSpot.z, FaireSpot.o);
+        }
+
+        WorldLocation HomeOf(Player const* player)
+        {
+            if (player->GetMapId() == AbyssMapId)
+                return FaireLocation();
+            return WorldLocation(player->GetMapId(), player->GetPositionX(), player->GetPositionY(),
+                player->GetPositionZ(), player->GetOrientation());
+        }
+
+        std::vector<Player*> CollectPlayers(Player* starter)
+        {
+            std::vector<Player*> players = { starter };
+            Group* group = starter->GetGroup();
+            if (!group)
+                return players;
+
+            for (GroupReference* reference = group->GetFirstMember(); reference; reference = reference->next())
+            {
+                Player* member = reference->GetSource();
+                if (players.size() >= MaxPlayers)
+                    break;
+                if (!member || member == starter || !member->IsInWorld() || !member->IsAlive())
+                    continue;
+                if (member->GetMapId() != starter->GetMapId() || !member->IsWithinDistInMap(starter, JoinRange))
+                    continue;
+                if (HasPendingStart(member->GetGUID()) || IsTravelling(member->GetGUID()))
+                    continue;
+                players.push_back(member);
+            }
+            return players;
+        }
+
+        uint32 Choose(uint32 configured, uint32 count)
+        {
+            return configured >= 1 && configured <= count ? configured : urand(1, count);
+        }
+
+        void ClearAuras(Player* player)
+        {
+            player->RemoveAurasDueToSpell(SpellVortex);
+            player->RemoveAurasDueToSpell(SpellPreGame);
+        }
+
+        void Award(Player* player, uint32 achievement)
+        {
+            if (player->HasAchieved(achievement))
+                return;
+            if (AchievementEntry const* entry = sAchievementStore.LookupEntry(achievement))
+                player->CompletedAchievement(entry);
+        }
+
+        void NearTeleport(Player* player, Point at, float lift, float orientation)
+        {
+            player->NearTeleportTo(at.x, at.y, at.z + lift, orientation);
+        }
+    }
+
+    Session::Session(InstanceMap* map, PendingStart start) : _map(map)
+    {
+        std::vector<Traveller> travellers = ClaimParty(start.starter);
+        if (travellers.empty())
+        {
+            uint8 slot = 0;
+            for (auto const& [guid, name] : start.members)
+                travellers.push_back({ guid, name, ++slot, FaireLocation() });
+        }
+
+        std::set<ObjectGuid> everyone;
+        std::vector<Traveller> followers;
+        for (Traveller const& traveller : travellers)
+        {
+            Member member;
+            member.guid = traveller.guid;
+            member.name = traveller.name;
+            member.slot = traveller.slot;
+            member.home = traveller.home;
+            _members.push_back(member);
+            _invited.push_back(traveller.guid);
+            everyone.insert(traveller.guid);
+            if (traveller.guid != start.starter)
+                followers.push_back(traveller);
+        }
+        if (!followers.empty())
+            PlaceOrders(followers, map->GetInstanceId(), start.starter, everyone);
+    }
+
+    Session::~Session()
+    {
+        CancelOrders(_invited);
+    }
+
+    Session::Member* Session::FindMember(ObjectGuid player)
+    {
+        auto const found = std::ranges::find(_members, player, &Member::guid);
+        return found == _members.end() ? nullptr : &*found;
+    }
+
+    Session::Member const* Session::FindMember(ObjectGuid player) const
+    {
+        auto const found = std::ranges::find(_members, player, &Member::guid);
+        return found == _members.end() ? nullptr : &*found;
+    }
+
+    Player* Session::GetPlayer(Member const& member) const
+    {
+        Player* player = ObjectAccessor::GetPlayer(_map, member.guid);
+        return player && player->IsInWorld() && player->GetMap() == _map ? player : nullptr;
+    }
+
+    Creature* Session::GetCreature(ObjectGuid guid) const
+    {
+        return guid ? _map->GetCreature(guid) : nullptr;
+    }
+
+    bool Session::IsMember(ObjectGuid player) const
+    {
+        return FindMember(player) != nullptr;
+    }
+
+    bool Session::IsActive(Member const& member) const
+    {
+        return StillPlaying({ member.present, member.out, member.falls });
+    }
+
+    uint32 Session::Remaining() const
+    {
+        return uint32(std::ranges::count_if(_members, [this](Member const& member) { return IsActive(member); }));
+    }
+
+    template <typename Action>
+    void Session::ForEachActive(Action action)
+    {
+        for (Member& member : _members)
+            if (!member.out)
+                if (Player* player = GetPlayer(member))
+                    action(member, player);
+    }
+
+    void Session::Tell(std::string const& text, bool center) const
+    {
+        TellCenter(text, center ? text : std::string());
+    }
+
+    void Session::TellCenter(std::string const& text, std::string const& center) const
+    {
+        for (Member const& member : _members)
+            if (Player* player = GetPlayer(member))
+            {
+                ChatHandler(player->GetSession()).SendSysMessage(text);
+                if (!center.empty())
+                    player->GetSession()->SendAreaTriggerMessage(center);
+            }
+    }
+
+    void Session::Announce(std::string const& text) const
+    {
+        for (Member const& member : _members)
+            if (Player* player = GetPlayer(member))
+                player->GetSession()->SendAreaTriggerMessage(text);
+    }
+
+    Creature* Session::Summon(uint32 entry, Point at, uint32 lifeMs)
+    {
+        return InSessionPhase(_map->SummonCreature(entry, Position(at.x, at.y, at.z, 0.0f), nullptr, lifeMs));
+    }
+
+    Session::Tile& Session::TileAt(TileRef ref)
+    {
+        return ref.path ? _pursuit->tiles[ref.index] : _tiles[ref.index];
+    }
+
+    bool Session::SpawnTile(Tile& tile)
+    {
+        Creature* creature = Summon(_style.tile, tile.at, LifeMs);
+        if (!creature)
+            return false;
+
+        tile.creature = creature->GetGUID();
+        tile.state = TileState::Up;
+        tile.respawnAt = 0;
+        GameObject* collision = creature->SummonGameObject(_style.collision, tile.at.x, tile.at.y, tile.at.z, 0.0f,
+            0.0f, 0.0f, 0.0f, 0.0f, CollisionSeconds);
+        tile.collision = collision ? collision->GetGUID() : ObjectGuid::Empty;
+        return true;
+    }
+
+    void Session::Unmark(Tile& tile)
+    {
+        if (Creature* mark = GetCreature(tile.mark))
+            mark->DespawnOrUnsummon();
+        tile.mark.Clear();
+    }
+
+    void Session::Mark(Tile& tile, uint32 lifeMs)
+    {
+        if (tile.state == TileState::Down || tile.mark)
+            return;
+
+        Point const at = { tile.at.x, tile.at.y, tile.at.z + MarkLift };
+        if (Creature* mark = Summon(MarkEntry, at, lifeMs + MarkExtraLifeMs))
+        {
+            mark->SetObjectScale(MarkScale);
+            mark->AddAura(SpellMark, mark);
+            tile.mark = mark->GetGUID();
+        }
+    }
+
+    void Session::DropTile(Tile& tile, bool comesBack)
+    {
+        if (tile.state == TileState::Down)
+            return;
+
+        tile.state = TileState::Down;
+        tile.respawnAt = comesBack ? _now + TileBackMs : 0;
+        Unmark(tile);
+        if (GameObject* collision = tile.collision ? _map->GetGameObject(tile.collision) : nullptr)
+            collision->Delete();
+        tile.collision.Clear();
+        if (Creature* creature = GetCreature(tile.creature))
+        {
+            creature->CastSpell(creature, SpellFall, true);
+            creature->DespawnOrUnsummon(Milliseconds(FallMs));
+        }
+        tile.creature.Clear();
+    }
+
+    void Session::CrackTile(Tile& tile)
+    {
+        if (tile.state != TileState::Up)
+            return;
+
+        tile.state = TileState::Cracked;
+        if (Creature* creature = GetCreature(tile.creature))
+            creature->AddAura(SpellCrack, creature);
+    }
+
+    void Session::HealTile(Tile& tile)
+    {
+        if (tile.state == TileState::Cracked)
+        {
+            if (Creature* creature = GetCreature(tile.creature))
+                creature->RemoveAurasDueToSpell(SpellCrack);
+            tile.state = TileState::Up;
+        }
+        else if (tile.state == TileState::Down)
+            SpawnTile(tile);
+    }
+
+    void Session::RemoveTile(Tile& tile)
+    {
+        Unmark(tile);
+        if (GameObject* collision = tile.collision ? _map->GetGameObject(tile.collision) : nullptr)
+            collision->Delete();
+        if (Creature* creature = GetCreature(tile.creature))
+            creature->DespawnOrUnsummon();
+        tile.collision.Clear();
+        tile.creature.Clear();
+        tile.state = TileState::Down;
+    }
+
+    bool Session::Occupied(Tile const& tile) const
+    {
+        return std::ranges::any_of(_members, [this, &tile](Member const& member)
+        {
+            Player* player = member.out ? nullptr : GetPlayer(member);
+            return player && OnTile(tile.at, player->GetPositionX(), player->GetPositionY(), player->GetPositionZ());
+        });
+    }
+
+    void Session::HitTile(std::size_t index)
+    {
+        Tile& tile = _tiles[index];
+        HitResult const result = Hit(tile.state, Occupied(tile));
+        if (result == HitResult::Ignored)
+            return;
+
+        Unmark(tile);
+        if (result == HitResult::Drops)
+            DropTile(tile, tile.path == 0);
+        else
+            CrackTile(tile);
+    }
+
+    void Session::BuildField()
+    {
+        _tiles.clear();
+        for (int32 row = 1; row <= Rows; ++row)
+            for (int32 column = 1; column <= Columns; ++column)
+                if (PatternHasTile(_pattern, row, column))
+                {
+                    Tile tile;
+                    tile.row = row;
+                    tile.column = column;
+                    tile.at = TilePosition(row, column);
+                    _tiles.push_back(tile);
+                    SpawnTile(_tiles.back());
+                }
+    }
+
+    void Session::RebuildField()
+    {
+        for (Tile& tile : _tiles)
+            HealTile(tile);
+    }
+
+    void Session::ClearField()
+    {
+        for (Tile& tile : _tiles)
+            RemoveTile(tile);
+        if (_pursuit)
+        {
+            for (Tile& tile : _pursuit->tiles)
+                RemoveTile(tile);
+            for (Portal const& portal : _pursuit->portals)
+                if (Creature* creature = GetCreature(portal.guid))
+                    creature->DespawnOrUnsummon();
+            _pursuit.reset();
+        }
+        for (Orb const& orb : _orbs)
+            if (Creature* creature = GetCreature(orb.guid))
+                creature->DespawnOrUnsummon();
+        if (Creature* serpent = GetCreature(_serpent))
+            serpent->DespawnOrUnsummon();
+        _tiles.clear();
+        _orbs.clear();
+        _strikes.clear();
+        _serpent.Clear();
+    }
+
+    std::optional<Session::TileRef> Session::TileUnder(Player const* player) const
+    {
+        float const x = player->GetPositionX();
+        float const y = player->GetPositionY();
+        float const z = player->GetPositionZ();
+        for (std::size_t index = 0; index < _tiles.size(); ++index)
+            if (_tiles[index].state != TileState::Down && OnTile(_tiles[index].at, x, y, z))
+                return TileRef{ false, index };
+        if (_pursuit)
+            for (std::size_t index = 0; index < _pursuit->tiles.size(); ++index)
+                if (_pursuit->tiles[index].state != TileState::Down && OnTile(_pursuit->tiles[index].at, x, y, z))
+                    return TileRef{ true, index };
+        return std::nullopt;
+    }
+
+    std::optional<std::size_t> Session::RandomTile(bool wantSafe) const
+    {
+        std::vector<std::size_t> pool;
+        for (std::size_t index = 0; index < _tiles.size(); ++index)
+        {
+            Tile const& tile = _tiles[index];
+            if ((tile.state == TileState::Up && !tile.mark) || (!wantSafe && tile.state == TileState::Cracked))
+                pool.push_back(index);
+        }
+        if (pool.empty())
+            for (std::size_t index = 0; index < _tiles.size(); ++index)
+                if (_tiles[index].state != TileState::Down)
+                    pool.push_back(index);
+        if (pool.empty())
+            return std::nullopt;
+        return pool[urand(0, uint32(pool.size()) - 1)];
+    }
+
+    std::optional<std::size_t> Session::PlayerTile()
+    {
+        std::vector<std::size_t> pool;
+        ForEachActive([this, &pool](Member&, Player* player)
+        {
+            if (std::optional<TileRef> const under = TileUnder(player); under && !under->path)
+                pool.push_back(under->index);
+        });
+        if (pool.empty())
+            return std::nullopt;
+        return pool[urand(0, uint32(pool.size()) - 1)];
+    }
+
+    std::optional<std::size_t> Session::PickTile(uint32 playerChance, uint32 outOf)
+    {
+        std::optional<std::size_t> tile;
+        if (urand(1, outOf) <= playerChance)
+            tile = PlayerTile();
+        return tile ? tile : RandomTile(false);
+    }
+
+    void Session::MoveSerpent(Point to)
+    {
+        if (Creature* serpent = GetCreature(_serpent))
+            serpent->GetMotionMaster()->MovePoint(0, to.x, to.y, to.z);
+    }
+
+    void Session::TickSerpent()
+    {
+        if (_now < _nextSerpent)
+            return;
+
+        _nextSerpent = _now + SerpentStepMs;
+        if (_pursuit && _pursuit->chaseAt && _now >= _pursuit->chaseAt && _pursuit->dropped < _pursuit->tiles.size())
+        {
+            Point const at = _pursuit->tiles[_pursuit->dropped].at;
+            MoveSerpent({ at.x, at.y, at.z + SerpentChaseHeight });
+            return;
+        }
+
+        _serpentAngle += SerpentOrbitStep();
+        MoveSerpent({ Center.x + std::cos(_serpentAngle) * SerpentRadius,
+            Center.y + std::sin(_serpentAngle) * SerpentRadius, Center.z + SerpentHeight });
+    }
+
+    void Session::StrikeLater(std::size_t tile, uint32 delayMs)
+    {
+        Mark(_tiles[tile], delayMs);
+        _strikes.push_back({ tile, _now + delayMs, false });
+    }
+
+    void Session::MeteorCross()
+    {
+        Tell("Meteor Cross is forming. Move out of the marked platforms!", true);
+        std::optional<std::size_t> const middle = PickTile(MeteorPlayerTileChance, ChanceOutOfTen);
+        if (!middle)
+            return;
+
+        int32 const row = _tiles[*middle].row;
+        int32 const column = _tiles[*middle].column;
+        for (std::size_t index = 0; index < _tiles.size(); ++index)
+            if (_tiles[index].state != TileState::Down && (_tiles[index].row == row || _tiles[index].column == column))
+                StrikeLater(index, MarkMs);
+    }
+
+    void Session::Starfall()
+    {
+        Tell("Starfall volley incoming. Watch the new marks!", true);
+        uint32 const count = StarCount(_cycle);
+        for (uint32 index = 1; index <= count; ++index)
+        {
+            std::optional<std::size_t> const tile = PickTile(StarPlayerTileChance, StarPlayerTileOutOf);
+            if (tile && !_tiles[*tile].mark)
+                StrikeLater(*tile, StarDelayMs(index));
+        }
+    }
+
+    void Session::StartOrbs()
+    {
+        Tell("Celestial orbs are charging. Keep moving!", true);
+        _orbsUntil = _now + OrbsMs;
+        _nextOrb = _now + OrbFirstMs;
+    }
+
+    void Session::TickStrikes()
+    {
+        std::vector<std::size_t> landed;
+        for (Strike& strike : _strikes)
+        {
+            if (!strike.shot && _now + StrikeShotLeadMs >= strike.at)
+            {
+                strike.shot = true;
+                Creature* serpent = GetCreature(_serpent);
+                Creature* mark = GetCreature(_tiles[strike.tile].mark);
+                if (serpent && mark)
+                    serpent->CastSpell(mark, SpellStar, true);
+            }
+            if (_now >= strike.at)
+                landed.push_back(strike.tile);
+        }
+        std::erase_if(_strikes, [this](Strike const& strike) { return _now >= strike.at; });
+        for (std::size_t tile : landed)
+            HitTile(tile);
+    }
+
+    void Session::TickOrbs()
+    {
+        if (_orbsUntil && _now < _orbsUntil && _now >= _nextOrb)
+        {
+            _nextOrb = _now + NextOrbDelayMs(_endAt > _now ? _endAt - _now : 0);
+            std::optional<std::size_t> const tile = PickTile(OrbPlayerTileChance, ChanceOutOfTen);
+            if (tile && !_tiles[*tile].mark)
+            {
+                Tile& target = _tiles[*tile];
+                Mark(target, OrbChargeMs);
+                Orb orb;
+                orb.tile = *tile;
+                orb.at = _now + OrbChargeMs;
+                if (Creature* creature = Summon(OrbEntry, { target.at.x, target.at.y, target.at.z + OrbHeight },
+                    OrbChargeMs + OrbExtraLifeMs))
+                {
+                    creature->SetObjectScale(OrbScale);
+                    creature->AddAura(SpellOrb, creature);
+                    creature->SetSpeed(MOVE_FLIGHT, OrbSpeedRate, true);
+                    creature->SetSpeed(MOVE_RUN, OrbSpeedRate, true);
+                    orb.guid = creature->GetGUID();
+                }
+                _orbs.push_back(orb);
+            }
+        }
+
+        std::vector<std::size_t> burst;
+        for (Orb& orb : _orbs)
+        {
+            Creature* creature = GetCreature(orb.guid);
+            Point const at = _tiles[orb.tile].at;
+            if (!orb.dived && _now + OrbDiveLeadMs >= orb.at)
+            {
+                orb.dived = true;
+                if (creature)
+                    creature->GetMotionMaster()->MovePoint(0, at.x, at.y, at.z + OrbDiveHeight);
+            }
+            if (_now < orb.at)
+                continue;
+
+            Creature* mark = GetCreature(_tiles[orb.tile].mark);
+            if (creature && mark)
+                creature->CastSpell(mark, SpellStar, true);
+            if (creature)
+                creature->DespawnOrUnsummon(Milliseconds(OrbBurstDespawnMs));
+            burst.push_back(orb.tile);
+        }
+        std::erase_if(_orbs, [this](Orb const& orb) { return _now >= orb.at; });
+        for (std::size_t tile : burst)
+            HitTile(tile);
+    }
+
+    void Session::AddPathTile()
+    {
+        Pursuit& pursuit = *_pursuit;
+        uint32 const index = uint32(pursuit.tiles.size()) + 1;
+        pursuit.head = NextPathPoint(pursuit.head, index);
+        Tile tile;
+        tile.path = index;
+        tile.at = pursuit.head;
+        pursuit.tiles.push_back(tile);
+        SpawnTile(pursuit.tiles.back());
+    }
+
+    void Session::StartPursuit()
+    {
+        Tell("The serpent begins the pursuit. Run ahead and stay on the path!", true);
+        for (Strike const& strike : _strikes)
+            Unmark(_tiles[strike.tile]);
+        _strikes.clear();
+        _orbsUntil = 0;
+
+        Pursuit pursuit;
+        pursuit.startedAt = _now;
+        pursuit.head = PathStart();
+        pursuit.nextSweep = _now + SweepFirstMs;
+        _pursuit = std::move(pursuit);
+        for (Tile& tile : _tiles)
+            if (tile.row == Rows)
+                HealTile(tile);
+        for (uint32 count = 0; count < PathAhead; ++count)
+            AddPathTile();
+    }
+
+    uint32 Session::Leading()
+    {
+        uint32 best = 0;
+        ForEachActive([this, &best](Member&, Player* player)
+        {
+            for (std::size_t index = 0; index < _pursuit->tiles.size(); ++index)
+            {
+                Tile const& tile = _pursuit->tiles[index];
+                if (tile.path > best && tile.state != TileState::Down &&
+                    OnTile(tile.at, player->GetPositionX(), player->GetPositionY(), player->GetPositionZ()))
+                    best = tile.path;
+            }
+        });
+        return best;
+    }
+
+    void Session::OpenPortals()
+    {
+        if (!_pursuit || _pursuit->portalsOpen)
+            return;
+
+        Tell("Exit portals are open! Take a portal before the path collapses!", true);
+        _pursuit->portalsOpen = true;
+        std::size_t const length = _pursuit->tiles.size();
+        std::size_t const last = length > 1 ? length - 1 : 1;
+        for (std::size_t index = length; index >= last && index > 0; --index)
+        {
+            Tile& tile = _pursuit->tiles[index - 1];
+            if (tile.state == TileState::Down)
+                SpawnTile(tile);
+            Portal portal;
+            portal.at = tile.at;
+            if (Creature* creature = Summon(MarkEntry, { tile.at.x, tile.at.y, tile.at.z + PortalMarkLift },
+                PortalMarkLifeMs()))
+            {
+                creature->AddAura(SpellPortalVisual, creature);
+                portal.guid = creature->GetGUID();
+            }
+            _pursuit->portals.push_back(portal);
+        }
+        if (!_pursuit->rebuilt)
+        {
+            _pursuit->rebuilt = true;
+            RebuildField();
+        }
+    }
+
+    void Session::EndPursuit()
+    {
+        if (!_pursuit)
+            return;
+
+        for (Tile& tile : _pursuit->tiles)
+            DropTile(tile, false);
+        for (Portal const& portal : _pursuit->portals)
+            if (Creature* creature = GetCreature(portal.guid))
+                creature->DespawnOrUnsummon();
+        if (!_pursuit->rebuilt)
+            RebuildField();
+        _pursuit.reset();
+    }
+
+    void Session::TickPursuit()
+    {
+        if (!_pursuit)
+            return;
+
+        Pursuit& pursuit = *_pursuit;
+        if (pursuit.sweepRow <= Rows && _now >= pursuit.nextSweep)
+        {
+            pursuit.nextSweep = _now + SweepStepMs;
+            ++pursuit.sweepRow;
+            for (Tile& tile : _tiles)
+            {
+                if (tile.row == pursuit.sweepRow)
+                    CrackTile(tile);
+                else if (tile.row == pursuit.sweepRow - 1)
+                    DropTile(tile, false);
+            }
+            if (pursuit.sweepRow > Rows)
+            {
+                pursuit.chaseAt = _now + SweepStepMs;
+                pursuit.nextDrop = pursuit.chaseAt;
+                pursuit.step = ChaseStepMs;
+            }
+        }
+
+        if (pursuit.chaseAt && _now >= pursuit.nextDrop)
+        {
+            uint32 const kept = PathTilesKept(pursuit.portalsOpen);
+            if (pursuit.dropped + 1 + kept <= pursuit.tiles.size())
+            {
+                DropTile(pursuit.tiles[pursuit.dropped], false);
+                ++pursuit.dropped;
+                pursuit.step = NextChaseStepMs(pursuit.step);
+            }
+            pursuit.nextDrop = _now + pursuit.step;
+        }
+
+        if (!pursuit.portalsOpen)
+        {
+            uint32 const target = PathLength(uint32(pursuit.tiles.size()), Leading(), pursuit.dropped);
+            while (pursuit.tiles.size() < target)
+                AddPathTile();
+        }
+        else
+        {
+            ForEachActive([this, &pursuit](Member& member, Player* player)
+            {
+                for (Portal const& portal : pursuit.portals)
+                {
+                    if (!InPortal(portal.at, player->GetPositionX(), player->GetPositionY(), player->GetPositionZ()))
+                        continue;
+                    if (std::optional<std::size_t> const tile = RandomTile(true))
+                    {
+                        NearTeleport(player, _tiles[*tile].at, LandingLift, player->GetOrientation());
+                        member.safeUntil = _now + ReturnSafeMs;
+                    }
+                }
+            });
+        }
+
+        if (!pursuit.rebuilt && _now >= pursuit.startedAt + RebuildAtSeconds * 1000 && pursuit.sweepRow > Rows)
+        {
+            pursuit.rebuilt = true;
+            RebuildField();
+        }
+    }
+
+    void Session::RunPhase(PhaseKind kind)
+    {
+        switch (kind)
+        {
+            case PhaseKind::Meteor:
+                MeteorCross();
+                break;
+            case PhaseKind::Starfall:
+                Starfall();
+                break;
+            case PhaseKind::Orbs:
+                StartOrbs();
+                break;
+            case PhaseKind::Pursuit:
+                if (!_pursuit)
+                    StartPursuit();
+                break;
+            case PhaseKind::Portals:
+                OpenPortals();
+                break;
+            case PhaseKind::Next:
+                EndPursuit();
+                ++_cycle;
+                _cycleAt = _now;
+                _phase = 0;
+                Announce(EntityName);
+                break;
+        }
+    }
+
+    void Session::Land(Player* player, TileRef ref, float orientation)
+    {
+        NearTeleport(player, TileAt(ref).at, LandingLift, orientation);
+    }
+
+    std::optional<Session::TileRef> Session::SafeSpot() const
+    {
+        if (_pursuit && !_pursuit->rebuilt)
+        {
+            uint32 const length = uint32(_pursuit->tiles.size());
+            for (uint32 index = SafePathStart(length, _pursuit->dropped); index <= length; ++index)
+                if (index > 0 && _pursuit->tiles[index - 1].state != TileState::Down)
+                    return TileRef{ true, index - 1 };
+        }
+        if (std::optional<std::size_t> const tile = RandomTile(true))
+            return TileRef{ false, *tile };
+        return std::nullopt;
+    }
+
+    void Session::PutOut(Player* player, Member& member)
+    {
+        member.out = true;
+        member.playedMs = _now - _playStartedAt;
+        ClearAuras(player);
+        Spot const spot = LobbySpot(member.slot);
+        player->NearTeleportTo(spot.x, spot.y, spot.z, spot.o);
+        Tell(Tag + member.name + " is out of the game.");
+        player->GetSession()->SendAreaTriggerMessage(
+            "You are out of lives. Watch the rest from the temple, or take the portal back to the Faire.");
+        _hudKey.clear();
+    }
+
+    void Session::Fell(Player* player, Member& member)
+    {
+        member.lives = member.lives ? member.lives - 1 : 0;
+        ++member.falls;
+        player->CastSpell(player, SpellHeart, true);
+        if (!member.lives)
+        {
+            PutOut(player, member);
+            return;
+        }
+
+        if (std::optional<TileRef> const spot = SafeSpot())
+            Land(player, *spot, player->GetOrientation());
+        else
+        {
+            Spot const lobby = LobbySpot(member.slot);
+            player->NearTeleportTo(lobby.x, lobby.y, lobby.z, lobby.o);
+        }
+        member.safeUntil = _now + ReturnSafeMs;
+        std::string const lives = std::to_string(member.lives);
+        ChatHandler(player->GetSession()).SendSysMessage(Tag + "You fell into the abyss. Lives left: " + lives + ".");
+        player->GetSession()->SendAreaTriggerMessage("Lives left: " + lives);
+    }
+
+    void Session::HideHud(Player* player) const
+    {
+        player->SendUpdateWorldState(WorldStateRemainingShown, 0);
+        player->SendUpdateWorldState(WorldStateTimeShown, 0);
+    }
+
+    void Session::ShowHud()
+    {
+        uint32 const left = SecondsLeft(_endAt > _now ? _endAt - _now : 0);
+        uint32 const remaining = Remaining();
+        std::string const key = std::to_string(left) + ":" + std::to_string(remaining);
+        if (key == _hudKey)
+            return;
+
+        _hudKey = key;
+        Clock const clock = HudClock(left);
+        for (Member const& member : _members)
+            if (Player* player = GetPlayer(member))
+            {
+                player->SendUpdateWorldState(WorldStateRemainingShown, 1);
+                player->SendUpdateWorldState(WorldStateRemaining, remaining);
+                player->SendUpdateWorldState(WorldStateTimeShown, 1);
+                player->SendUpdateWorldState(WorldStateMinutes, clock.minutes);
+                player->SendUpdateWorldState(WorldStateTens, clock.tens);
+                player->SendUpdateWorldState(WorldStateOnes, clock.ones);
+            }
+    }
+
+    void Session::SendHome(Player* player, WorldLocation const& home) const
+    {
+        HideHud(player);
+        ClearAuras(player);
+        if (!player->TeleportTo(home.GetMapId(), home.GetPositionX(), home.GetPositionY(), home.GetPositionZ(),
+            home.GetOrientation()))
+            AzzarFaire::SendHome(player);
+    }
+
+    void Session::RemoveMember(ObjectGuid player)
+    {
+        auto const found = std::ranges::find(_members, player, &Member::guid);
+        if (found == _members.end())
+            return;
+
+        _members.erase(found);
+        CancelOrders({ player });
+        _hudKey.clear();
+    }
+
+    void Session::Leave(Player* player)
+    {
+        Member const* member = FindMember(player->GetGUID());
+        WorldLocation const home = member ? member->home : FaireLocation();
+        RemoveMember(player->GetGUID());
+        SendHome(player, home);
+        ChatHandler(player->GetSession()).SendSysMessage(Tag + "Back to the Faire you go!");
+    }
+
+    void Session::OnPlayerEnter(Player* player)
+    {
+        Member* member = FindMember(player->GetGUID());
+        if (!member)
+            return;
+
+        member->present = true;
+        _hudKey.clear();
+    }
+
+    void Session::OnPlayerLeave(Player* player)
+    {
+        RemoveMember(player->GetGUID());
+    }
+
+    bool Session::OnPortalHello(Player* player, Creature* portal)
+    {
+        ClearGossipMenuFor(player);
+        AddGossipItemFor(player, GOSSIP_ICON_CHAT, "Exit!", GOSSIP_SENDER_MAIN, ActionExit,
+            "Are you sure you want to exit?", 0, false);
+        SendGossipMenuFor(player, TextPortal, portal->GetGUID());
+        return true;
+    }
+
+    bool Session::OnPortalSelect(Player* player, Creature* /*portal*/, uint32 action)
+    {
+        if (action != ActionExit)
+            return false;
+
+        CloseGossipMenuFor(player);
+        Leave(player);
+        return true;
+    }
+
+    void Session::FinishArriving()
+    {
+        std::vector<ObjectGuid> absent;
+        for (Member const& member : _members)
+            if (!GetPlayer(member))
+                absent.push_back(member.guid);
+        for (ObjectGuid const& guid : absent)
+            RemoveMember(guid);
+
+        auto const anchor = std::ranges::find_if(_members, [this](Member const& member) { return GetPlayer(member); });
+        if (anchor != _members.end())
+        {
+            std::list<Creature*> leftovers;
+            GetPlayer(*anchor)->GetCreatureListWithEntryInGrid(leftovers,
+                std::vector<uint32>(LeftoverEntries.begin(), LeftoverEntries.end()), LeftoverRadius);
+            for (Creature* creature : leftovers)
+                creature->DespawnOrUnsummon();
+            if (Creature* portal = Summon(PortalEntry, PortalAt, LifeMs))
+                _portal = portal->GetGUID();
+        }
+
+        _state = State::Lobby;
+        _startAt = _now + LobbyWaitSeconds * 1000;
+        TellCenter(Tag + "Waiting for more players to join...", "Waiting for more players to join...");
+        Tell(Tag + "Game will start in " + std::to_string(LobbyWaitSeconds) + " seconds with the current players.");
+        LOG_INFO("module", "A.B.Y.S.S. instance {}: lobby open with {} player(s).", _map->GetInstanceId(),
+            _members.size());
+    }
+
+    void Session::StartCountdown()
+    {
+        _state = State::Countdown;
+        _countAt = _now;
+        _lastCount = CountdownSeconds + 1;
+        _down = false;
+        _style = Styles[Choose(FieldStyle, uint32(Styles.size())) - 1];
+        _pattern = Choose(FieldPattern, PatternCount);
+        _strikes.clear();
+        _orbs.clear();
+        _cycle = 1;
+        BuildField();
+        Point const serpentAt = { Center.x + SerpentRadius, Center.y, Center.z + SerpentHeight };
+        if (Creature* serpent = Summon(SerpentEntry, serpentAt, LifeMs))
+        {
+            _serpent = serpent->GetGUID();
+            serpent->SetSpeed(MOVE_FLIGHT, SerpentSpeedRate, true);
+            serpent->SetSpeed(MOVE_RUN, SerpentSpeedRate, true);
+        }
+
+        for (Member& member : _members)
+            if (Player* player = GetPlayer(member))
+            {
+                member.lives = Lives;
+                member.out = false;
+                member.playedMs = 0;
+                member.falls = 0;
+                player->AddAura(SpellVortex, player);
+                player->AddAura(SpellPreGame, player);
+                player->GetSession()->SendAreaTriggerMessage(EntityName);
+            }
+        Tell(Tag + "Your opponent: " + EntityName + ". You have " + std::to_string(Lives) +
+            " lives: do not fall into the abyss!");
+    }
+
+    void Session::SetDown()
+    {
+        std::set<std::size_t> used;
+        ForEachActive([this, &used](Member& member, Player* player)
+        {
+            std::optional<std::size_t> tile;
+            for (uint32 attempt = 0; attempt < 20; ++attempt)
+            {
+                tile = RandomTile(true);
+                if (tile && !used.contains(*tile))
+                    break;
+            }
+            if (tile)
+            {
+                used.insert(*tile);
+                NearTeleport(player, _tiles[*tile].at, LandingLift, Lobby.o);
+            }
+            member.safeUntil = _now + SetDownSafeMs;
+        });
+    }
+
+    void Session::StartPlaying()
+    {
+        _state = State::Playing;
+        _playStartedAt = _now;
+        _endAt = _now + GameSeconds * 1000;
+        _cycleAt = _now;
+        _phase = 0;
+        _hudKey.clear();
+        for (Member const& member : _members)
+            if (Player* player = GetPlayer(member))
+                player->RemoveAurasDueToSpell(SpellPreGame);
+        LOG_INFO("module", "A.B.Y.S.S. instance {}: match started with {} player(s), tile {}.", _map->GetInstanceId(),
+            _members.size(), _style.tile);
+    }
+
+    void Session::TickCountdown()
+    {
+        int32 const number = CountdownNumber(_now - _countAt);
+        if (number != _lastCount)
+        {
+            _lastCount = number;
+            if (number <= int32(SetDownAt) && !_down)
+            {
+                _down = true;
+                SetDown();
+            }
+            if (number > 0)
+                TellCenter(Tag + std::to_string(number) + "...", std::to_string(number));
+            else
+            {
+                StartPlaying();
+                return;
+            }
+        }
+
+        if (!_down)
+            return;
+        ForEachActive([this](Member&, Player* player)
+        {
+            if (!BelowAbyss(player->GetPositionZ()))
+                return;
+            if (std::optional<std::size_t> const tile = RandomTile(true))
+                NearTeleport(player, _tiles[*tile].at, LandingLift, player->GetOrientation());
+        });
+    }
+
+    void Session::TickPlaying()
+    {
+        ForEachActive([this](Member& member, Player* player)
+        {
+            if (BelowAbyss(player->GetPositionZ()) && _now > member.safeUntil)
+                Fell(player, member);
+        });
+
+        while (_phase < Phases.size() && _now >= _cycleAt + PhaseOffsetSeconds(Phases[_phase]) * 1000)
+        {
+            PhaseKind const kind = Phases[_phase];
+            ++_phase;
+            RunPhase(kind);
+        }
+
+        TickStrikes();
+        TickOrbs();
+        TickPursuit();
+        TickSerpent();
+        if (!_pursuit || _pursuit->rebuilt)
+            for (Tile& tile : _tiles)
+                if (tile.state == TileState::Down && tile.respawnAt && _now >= tile.respawnAt)
+                    SpawnTile(tile);
+        ShowHud();
+        if (MatchOver(_now, _endAt, Remaining()))
+            Finish();
+    }
+
+    void Session::Finish()
+    {
+        _state = State::Ending;
+        _doneAt = _now;
+        std::vector<std::string> names;
+        std::vector<ObjectGuid> winners;
+        for (Member const& member : _members)
+            if (IsActive(member))
+            {
+                names.push_back(member.name);
+                winners.push_back(member.guid);
+            }
+        std::ranges::sort(names);
+        if (names.empty())
+            Tell("Nobody survived the A.B.Y.S.S.", true);
+        else
+        {
+            std::string list;
+            for (std::string const& name : names)
+                list += (list.empty() ? "" : ", ") + name;
+            Tell("Survivors win: " + list, true);
+        }
+
+        for (Member const& member : _members)
+        {
+            Player* player = GetPlayer(member);
+            if (!player)
+                continue;
+
+            ClearAuras(player);
+            Reward const reward = RewardAtFinish({ true, member.out, member.falls, member.playedMs });
+            if (reward.tickets)
+                GiveItem(player, ItemTicket, reward.tickets);
+            if (reward.win)
+                Award(player, AchievementWin);
+            if (reward.untouched)
+                Award(player, AchievementUntouched);
+            if (!reward.questCredit)
+                continue;
+            if (player->GetQuestStatus(QuestOne) == QUEST_STATUS_INCOMPLETE)
+                player->KilledMonsterCredit(CreditOneEntry);
+            if (player->GetQuestStatus(QuestTwo) == QUEST_STATUS_INCOMPLETE)
+                player->KilledMonsterCredit(CreditTwoEntry);
+        }
+
+        ClearField();
+        for (ObjectGuid const& guid : winners)
+            if (Member const* member = FindMember(guid))
+                if (Player* player = GetPlayer(*member))
+                {
+                    Spot const spot = LobbySpot(member->slot);
+                    player->NearTeleportTo(spot.x, spot.y, spot.z, spot.o);
+                }
+        Tell(Tag + "The match is over. Back to the Faire in a few seconds.");
+        LOG_INFO("module", "A.B.Y.S.S. instance {}: match over, {} survivor(s) of {}.", _map->GetInstanceId(),
+            names.size(), _members.size());
+    }
+
+    void Session::Cleanup()
+    {
+        ClearField();
+        if (Creature* portal = GetCreature(_portal))
+            portal->DespawnOrUnsummon();
+        _portal.Clear();
+        CancelOrders(_invited);
+        std::vector<Member> const leaving = std::exchange(_members, {});
+        _finished = true;
+        for (Member const& member : leaving)
+            if (Player* player = GetPlayer(member))
+                SendHome(player, member.home);
+    }
+
+    void Session::Update(uint32 diff)
+    {
+        _now += diff;
+        _tickAccumulator += diff;
+        if (_tickAccumulator < TickMs)
+            return;
+
+        _tickAccumulator = 0;
+        Tick();
+    }
+
+    void Session::Tick()
+    {
+        if (_finished)
+            return;
+
+        switch (_state)
+        {
+            case State::Arriving:
+            {
+                bool const allIn = std::ranges::all_of(_members, [](Member const& member) { return member.present; });
+                if ((allIn && _now >= _arrivedAt + ArrivalSettleMs) || _now >= _arrivedAt + ArrivalTimeoutMs)
+                    FinishArriving();
+                break;
+            }
+            case State::Lobby:
+                if (!_saidTen && _startAt <= _now + LobbyReminderMs && LobbyWaitSeconds * 1000 > LobbyReminderMs)
+                {
+                    _saidTen = true;
+                    Tell(Tag + "Game will start in 10 seconds with the current players.");
+                }
+                if (!_members.empty() && _now >= _startAt)
+                    StartCountdown();
+                break;
+            case State::Countdown:
+                TickCountdown();
+                break;
+            case State::Playing:
+                TickPlaying();
+                break;
+            case State::Ending:
+                if (_now > _doneAt + EndWaitMs)
+                {
+                    Cleanup();
+                    return;
+                }
+                break;
+        }
+
+        if (_members.empty() && _state != State::Arriving)
+            Cleanup();
+    }
+
+    bool Session::SkipLobby()
+    {
+        if (_state != State::Lobby)
+            return false;
+
+        _startAt = _now;
+        return true;
+    }
+
+    bool Session::SetTimeLeft(uint32 seconds)
+    {
+        if (_state != State::Playing)
+            return false;
+
+        _endAt = _now + seconds * 1000;
+        return true;
+    }
+
+    bool Session::SetLives(std::string const& name, uint32 lives)
+    {
+        auto const found = std::ranges::find_if(_members, [&name](Member const& member)
+        {
+            return StringEqualI(member.name, name);
+        });
+        if (found == _members.end())
+            return false;
+
+        found->lives = lives;
+        return true;
+    }
+
+    bool Session::RunPhaseNow(PhaseKind kind)
+    {
+        if (_state != State::Playing)
+            return false;
+
+        RunPhase(kind);
+        return true;
+    }
+
+    std::string Session::Describe() const
+    {
+        static constexpr std::array<char const*, 5> StateNames = { "arriving", "lobby", "countdown", "playing",
+            "ending" };
+        static constexpr std::array<char const*, 6> PhaseNames = { "meteor", "starfall", "orbs", "pursuit", "portals",
+            "next" };
+        uint32 up = 0;
+        uint32 cracked = 0;
+        uint32 down = 0;
+        for (Tile const& tile : _tiles)
+        {
+            up += tile.state == TileState::Up;
+            cracked += tile.state == TileState::Cracked;
+            down += tile.state == TileState::Down;
+        }
+
+        std::string text = "A.B.Y.S.S.: " + std::string(StateNames[uint8(_state)]) + ", cycle " +
+            std::to_string(_cycle);
+        if (_state == State::Playing)
+        {
+            text += ", next phase " + std::string(_phase < Phases.size() ? PhaseNames[uint8(Phases[_phase])] : "none");
+            text += ", time left " + std::to_string(SecondsLeft(_endAt > _now ? _endAt - _now : 0)) + " s";
+        }
+        text += ", style " + std::to_string(_style.tile) + ", pattern " + std::to_string(_pattern) + ", tiles " +
+            std::to_string(up) + " up / " + std::to_string(cracked) + " cracked / " + std::to_string(down) + " down";
+        if (_pursuit)
+            text += ", path " + std::to_string(_pursuit->tiles.size()) + " (" + std::to_string(_pursuit->dropped) +
+                " dropped)";
+        text += ".";
+        for (Member const& member : _members)
+            text += " " + member.name + " lives " + std::to_string(member.lives) + ", falls " +
+                std::to_string(member.falls) + (member.out ? ", out" : "") +
+                (member.present ? "" : " (not arrived)") + ";";
+        return text;
+    }
+
+    void Session::Stop()
+    {
+        Cleanup();
+    }
+
+    Session* FindSession(Map* map)
+    {
+        return AzzarFaire::FindSession<Session>(map);
+    }
+
+    bool StartGame(Player* starter)
+    {
+        ObjectGuid const starterGuid = starter->GetGUID();
+        if (starter->GetMapId() == AbyssMapId || HasPendingStart(starterGuid) || IsTravelling(starterGuid))
+            return false;
+
+        std::vector<Player*> const players = CollectPlayers(starter);
+        Party party;
+        party.starter = starterGuid;
+        party.createdMs = Now();
+        std::set<ObjectGuid> everyone;
+        uint8 slot = 0;
+        for (Player* player : players)
+        {
+            party.travellers.push_back({ player->GetGUID(), player->GetName(), ++slot, HomeOf(player) });
+            everyone.insert(player->GetGUID());
+        }
+        WorldLocation const home = party.travellers.front().home;
+        AddParty(std::move(party));
+
+        starter->PrepareScriptedPrivateInstance(AbyssMapId, home, starterGuid, everyone, true);
+        StartOptions options;
+        options.game = Game::Abyss;
+        options.mapId = AbyssMapId;
+        options.maxPlayers = 1;
+        options.joinRange = JoinRange;
+        options.timeoutMs = PendingTimeoutMs;
+        options.arrival = [](uint8 arrivalSlot)
+        {
+            Spot const spot = LobbySpot(arrivalSlot);
+            return Position(spot.x, spot.y, spot.z, spot.o);
+        };
+        if (!RegisterStart(starter, options))
+        {
+            starter->ClearScriptedPrivateInstance();
+            DropParty(starterGuid);
+            return false;
+        }
+
+        for (Player* player : players)
+            ChatHandler(player->GetSession()).SendSysMessage(Tag + "You have joined the A.B.Y.S.S. queue.");
+        LOG_INFO("module", "{} starts A.B.Y.S.S. with {} player(s).", starter->GetName(), players.size());
+        return true;
+    }
+
+    void SetField(uint32 style, uint32 pattern)
+    {
+        FieldStyle = style;
+        FieldPattern = pattern;
+    }
+
+    void FollowStarter(Player* player)
+    {
+        if (!OrderCount.load(std::memory_order_relaxed) || !player->IsInWorld() || player->IsBeingTeleported())
+            return;
+
+        std::optional<FollowOrder> const order = TakeOrder(player->GetGUID());
+        if (!order)
+            return;
+
+        player->PrepareScriptedPrivateInstance(AbyssMapId, order->traveller.home, order->owner, order->members, true);
+        player->SetScriptedPrivateInstanceId(order->instanceId);
+        Spot const spot = LobbySpot(order->traveller.slot);
+        if (!player->TeleportTo(AbyssMapId, spot.x, spot.y, spot.z, spot.o))
+            player->ClearScriptedPrivateInstance();
+    }
+
+    void StripOutsideAbyss(Player* player)
+    {
+        if (player->GetMapId() == AbyssMapId)
+            return;
+
+        ClearAuras(player);
+        if (player->GetScriptedPrivateMapId() == AbyssMapId && !player->IsScriptedPrivateObserver())
+            player->ClearScriptedPrivateInstance();
+    }
+}

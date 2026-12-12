@@ -226,7 +226,7 @@ void SetActive(Player* player, uint32 id, bool active)
         return;
     entry->Active = active;
     if (player->IsInWorld())
-        player->SendLearnPacket(id, active);
+        player->SendLearnPacket(id, active, !active);
 }
 
 void MapButtons(Player* player, uint32 from, uint32 to)

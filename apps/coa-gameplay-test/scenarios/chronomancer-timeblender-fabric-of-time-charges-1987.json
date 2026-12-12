@@ -1,0 +1,244 @@
+{
+  "schema": 1,
+  "name": "Timeblender replaces Fabric of Time with its two-charge rank 572378 (#1987)",
+  "contract": "Timeblender 555737 reads 'Guarantees healing done by Fabric of Time to critically strike and gives it an additional charge.@s:572378:0@'; 572378 is the Fabric of Time rank 'Timeblender' ('2 Charges, 15 sec recharge'), SpellCharges.dbc row 572378 -> SpellChargesCategory 328 (MaxCharges 2, RecoveryTime 15000). Live combat logs show Timeblender owners casting 572378 with gaps of 4.3-8.6 s between two casts, below the 15 s recovery. The server kept the Fabric of Time chain (806299, 570177-570179, 572361-572363, none with a SpellCharges row) because no talent replacement swapped it. AscensionTalentReplacementData.h now carries {22, 31, 555737, 806299, {572378 at level 0}}: specialization 31 is ChrSpecs (CHRONOMANCER, DISPLACEMENT), the spec of CharacterAdvancement row 9986's tab 58 'Displacement' that holds 555737, and a single replacement rank takes required level 0 like every other single-rank replacement (and like the first rank of a ranked one), so it applies from the moment the talent and an active Fabric of Time rank are both held. The Chronomancer takes specialization 31, learns the level-60 rank 572361 as a fixture (CoA.AutoProgression is 0) and shows the unreplaced 15 s cooldown first: a second cast 1.6 s after the first is refused with SPELL_FAILED_NOT_READY (67). After Timeblender is learned (a fixture: the replacement under test is the data row, not the talent window's upload rules; the learn hook runs SynchronizeTalentReplacements as a talent grant does), 572378 stands in for 572361, is in the spellbook with 2 charges, and two casts 1.6 s apart both heal and leave 0 charges. The pool starts its 15 s recharge at the first cast (SpellChargeState::Consume from a full pool), so no charge is back about 11.7 s after it, one charge is back within the next 6 s (before the second charge at 30 s), and a third cast on that naturally recovered charge, without restore_charges, heals and leaves 0 charges again.",
+  "timeout_ms": 60000,
+  "players": [
+    {
+      "id": "chrono",
+      "race": 1,
+      "class": 22,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let login hooks and class synchronisation settle",
+      "ms": 5000
+    },
+    {
+      "action": "specialization",
+      "actor": "chrono",
+      "id": 31
+    },
+    {
+      "action": "assert",
+      "label": "Timeblender is not known before the talent is taken",
+      "actor": "chrono",
+      "metric": "knows_spell",
+      "spell": 555737,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "learn",
+      "label": "Fixture teaches the level-60 Fabric of Time rank (CoA.AutoProgression = 0)",
+      "actor": "chrono",
+      "spell": 572361
+    },
+    {
+      "action": "assert",
+      "label": "The level-60 Fabric of Time rank is known",
+      "actor": "chrono",
+      "metric": "knows_spell",
+      "spell": 572361,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "Without the talent nothing replaces Fabric of Time, so the metric reads 572361 itself",
+      "actor": "chrono",
+      "metric": "temporary_spell_replacement",
+      "spell": 572361,
+      "equals": 572361
+    },
+    {
+      "action": "set_health",
+      "actor": "chrono",
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "label": "Control: first Fabric of Time without Timeblender",
+      "actor": "chrono",
+      "spell": 572361
+    },
+    {
+      "action": "assert",
+      "label": "Control: the first cast heals",
+      "actor": "chrono",
+      "metric": "spell_heal_count",
+      "spell": 572361,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "wait",
+      "label": "Clear the global cooldown",
+      "ms": 1600
+    },
+    {
+      "action": "cast",
+      "label": "Control: second Fabric of Time inside the 15 sec cooldown",
+      "actor": "chrono",
+      "spell": 572361
+    },
+    {
+      "action": "assert",
+      "label": "Control: the unreplaced rank has no second charge, so the cast is refused as not ready",
+      "actor": "chrono",
+      "metric": "cast_failure",
+      "spell": 572361,
+      "equals": 67,
+      "within_ms": 2000
+    },
+    {
+      "action": "learn",
+      "label": "Fixture teaches Timeblender 555737 (the learn hook runs the talent replacement synchronisation)",
+      "actor": "chrono",
+      "spell": 555737
+    },
+    {
+      "action": "assert",
+      "label": "Timeblender is known",
+      "actor": "chrono",
+      "metric": "knows_spell",
+      "spell": 555737,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Timeblender replaces the held Fabric of Time rank with 572378",
+      "actor": "chrono",
+      "metric": "temporary_spell_replacement",
+      "spell": 572361,
+      "equals": 572378,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "The Timeblender rank is in the spellbook",
+      "actor": "chrono",
+      "metric": "knows_spell",
+      "spell": 572378,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The Timeblender rank starts with its 2 charges",
+      "actor": "chrono",
+      "metric": "spell_charges",
+      "spell": 572378,
+      "equals": 2
+    },
+    {
+      "action": "set_health",
+      "actor": "chrono",
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "label": "First Timeblender Fabric of Time",
+      "actor": "chrono",
+      "spell": 572378
+    },
+    {
+      "action": "assert",
+      "label": "The first cast heals",
+      "actor": "chrono",
+      "metric": "spell_heal_count",
+      "spell": 572378,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "wait",
+      "label": "Clear the global cooldown",
+      "ms": 1600
+    },
+    {
+      "action": "cast",
+      "label": "Second Timeblender Fabric of Time 1.6 sec later, no cooldown reset",
+      "actor": "chrono",
+      "spell": 572378
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the second charge lets the back-to-back cast through",
+      "actor": "chrono",
+      "metric": "cast_failure",
+      "spell": 572378,
+      "equals": 0,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "Both casts healed",
+      "actor": "chrono",
+      "metric": "spell_heal_count",
+      "spell": 572378,
+      "equals": 2,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "Both charges are spent",
+      "actor": "chrono",
+      "metric": "spell_charges",
+      "spell": 572378,
+      "equals": 0
+    },
+    {
+      "action": "wait",
+      "label": "Wait until about 11.7 sec after the first Timeblender cast",
+      "ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "No charge returns before the 15 sec recharge",
+      "actor": "chrono",
+      "metric": "spell_charges",
+      "spell": 572378,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: one charge recovers naturally at the 15 sec recharge, without restore_charges",
+      "actor": "chrono",
+      "metric": "spell_charges",
+      "spell": 572378,
+      "equals": 1,
+      "within_ms": 6000
+    },
+    {
+      "action": "set_health",
+      "actor": "chrono",
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "label": "Third Timeblender Fabric of Time on the recovered charge",
+      "actor": "chrono",
+      "spell": 572378
+    },
+    {
+      "action": "assert",
+      "label": "The recovered charge lets the cast through",
+      "actor": "chrono",
+      "metric": "spell_heal_count",
+      "spell": 572378,
+      "equals": 3,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "The recovered charge is spent again",
+      "actor": "chrono",
+      "metric": "spell_charges",
+      "spell": 572378,
+      "equals": 0
+    }
+  ]
+}

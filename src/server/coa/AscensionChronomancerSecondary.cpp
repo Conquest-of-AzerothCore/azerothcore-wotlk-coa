@@ -9,6 +9,7 @@
 #include "SpellScript.h"
 #include "WorldPacket.h"
 #include <algorithm>
+#include <array>
 #include <cmath>
 #include <limits>
 #include <vector>
@@ -40,6 +41,11 @@ enum ChronomancerSecondarySpells : uint32
     SPELL_ECHO_FRAGMENT = 804455,
     SPELL_ARC_COLLISION = 524853,
     SPELL_ECHO_DURATION = 807711,
+    SPELL_ECHO_FRAGMENT_1_STACK = 807572,
+    SPELL_ECHO_FRAGMENT_2_STACK = 807573,
+    SPELL_ECHO_FRAGMENT_3_STACK = 807574,
+    SPELL_ECHO_FRAGMENT_4_STACK = 807575,
+    SPELL_ECHO_FRAGMENT_5_STACK = 807576,
     SPELL_UNMAKE = 804418,
     SPELL_ANOMALY_SPIKE = 503826,
     SPELL_FATEBREAKER = 503835,
@@ -77,6 +83,8 @@ constexpr uint32 ChromaticShardFamilyFlag1 = 0x00001000;
 constexpr uint32 ChromaticShardFamilyFlag2 = 0x02000000;
 constexpr uint32 AnomalySpikeFamilyFlag0 = 0x08000000;
 constexpr uint32 DiscordanceFamilyFlag0 = 0x02000000;
+constexpr std::array<uint32, 5> EchoFragmentStackVisuals = {SPELL_ECHO_FRAGMENT_1_STACK, SPELL_ECHO_FRAGMENT_2_STACK,
+    SPELL_ECHO_FRAGMENT_3_STACK, SPELL_ECHO_FRAGMENT_4_STACK, SPELL_ECHO_FRAGMENT_5_STACK};
 
 Player* SecondaryChronomancer(Unit* unit)
 {
@@ -178,15 +186,27 @@ void ReplicateShiftingChaos(Player* player, Unit* target, uint32 damage)
             int32(std::min<uint64>(amount, std::numeric_limits<int32>::max())), target, true, nullptr, chaos);
 }
 
+void ReplicateMeltReality(Player* player, Unit* target, uint32 damage)
+{
+    SpellInfo const* value = sSpellMgr->GetSpellInfo(SPELL_MELT_COPY_VALUE);
+    if (!value || !player || player->GetMap() != target->GetMap() || !player->InSamePhase(target) ||
+        !player->IsValidAttackTarget(target))
+        return;
+    uint64 amount = uint64(damage) * std::max(0, value->Effects[EFFECT_0].CalcValue(player)) / 100;
+    if (amount)
+        player->CastCustomSpell(SPELL_MELT_COPY, SPELLVALUE_BASE_POINT0,
+            int32(std::min<uint64>(amount, std::numeric_limits<int32>::max())), target, true);
+}
+
 class chronomancer_melt_periodic : public UnitScript
 {
 public:
     chronomancer_melt_periodic() : UnitScript("chronomancer_melt_periodic", true,
         {UNITHOOK_ON_PERIODIC_DAMAGE_RESULT}) { }
 
-    void OnPeriodicDamageResult(Unit* target, Unit*, uint32 damage, SpellInfo const*) override
+    void OnPeriodicDamageResult(Unit* target, Unit* attacker, uint32 damage, SpellInfo const*) override
     {
-        if (!target || !target->IsInWorld() || !damage)
+        if (attacker || !target || !target->IsInWorld() || !damage)
             return;
         std::vector<ObjectGuid> owners;
         for (auto const& pair : target->GetAppliedAuras())
@@ -196,19 +216,31 @@ public:
                 std::find(owners.begin(), owners.end(), aura->GetCasterGUID()) == owners.end())
                 owners.push_back(aura->GetCasterGUID());
         }
-        SpellInfo const* value = sSpellMgr->GetSpellInfo(SPELL_MELT_COPY_VALUE);
-        if (!value)
-            return;
         for (ObjectGuid const& guid : owners)
-            if (Player* player = SecondaryChronomancer(ObjectAccessor::GetUnit(*target, guid));
-                player && player->GetMap() == target->GetMap() && player->InSamePhase(target) &&
-                player->IsValidAttackTarget(target))
-            {
-                uint64 amount = uint64(damage) * std::max(0, value->Effects[EFFECT_0].CalcValue(player)) / 100;
-                if (amount)
-                    player->CastCustomSpell(SPELL_MELT_COPY, SPELLVALUE_BASE_POINT0,
-                        int32(std::min<uint64>(amount, std::numeric_limits<int32>::max())), target, true);
-            }
+            ReplicateMeltReality(SecondaryChronomancer(ObjectAccessor::GetUnit(*target, guid)), target, damage);
+    }
+};
+
+class aura_ascension_melt_reality_replication : public AuraScript
+{
+    PrepareAuraScript(aura_ascension_melt_reality_replication);
+
+    bool CheckProc(ProcEventInfo& event)
+    {
+        DamageInfo const* damage = event.GetDamageInfo();
+        return !event.GetProcSpell() && damage && damage->GetDamage() && GetTarget()->IsInWorld();
+    }
+
+    void Replicate(ProcEventInfo& event)
+    {
+        PreventDefaultAction();
+        ReplicateMeltReality(SecondaryChronomancer(GetCaster()), GetTarget(), event.GetDamageInfo()->GetDamage());
+    }
+
+    void Register() override
+    {
+        DoCheckProc += AuraCheckProcFn(aura_ascension_melt_reality_replication::CheckProc);
+        OnProc += AuraProcFn(aura_ascension_melt_reality_replication::Replicate);
     }
 };
 
@@ -358,7 +390,11 @@ class aura_ascension_echo_duration : public AuraScript
 {
     PrepareAuraScript(aura_ascension_echo_duration);
 
-    bool Validate(SpellInfo const*) override { return ValidateSpellInfo({SPELL_ECHO_DURATION}); }
+    bool Validate(SpellInfo const*) override
+    {
+        return ValidateSpellInfo({SPELL_ECHO_DURATION, SPELL_ECHO_FRAGMENT_1_STACK, SPELL_ECHO_FRAGMENT_2_STACK,
+            SPELL_ECHO_FRAGMENT_3_STACK, SPELL_ECHO_FRAGMENT_4_STACK, SPELL_ECHO_FRAGMENT_5_STACK});
+    }
 
     bool Load() override
     {
@@ -374,11 +410,30 @@ class aura_ascension_echo_duration : public AuraScript
             companion = player->AddAura(SPELL_ECHO_DURATION, player);
         if (companion && companion->GetStackAmount() != GetStackAmount())
             companion->SetStackAmount(GetStackAmount());
+        ShowStackVisual(player);
+    }
+
+    void ShowStackVisual(Unit* player)
+    {
+        std::size_t const shown = std::clamp<std::size_t>(GetStackAmount(), 1, EchoFragmentStackVisuals.size());
+        uint32 const visual = EchoFragmentStackVisuals[shown - 1];
+        for (uint32 other : EchoFragmentStackVisuals)
+            if (other != visual)
+                player->RemoveAurasDueToSpell(other, player->GetGUID());
+        Aura* aura = player->GetAura(visual, player->GetGUID());
+        if (!aura)
+            aura = player->AddAura(visual, player);
+        if (!aura)
+            return;
+        aura->SetMaxDuration(GetAura()->GetMaxDuration());
+        aura->SetDuration(GetAura()->GetDuration());
     }
 
     void Clear(AuraEffect const*, AuraEffectHandleModes)
     {
         GetTarget()->RemoveAurasDueToSpell(SPELL_ECHO_DURATION, GetTarget()->GetGUID());
+        for (uint32 visual : EchoFragmentStackVisuals)
+            GetTarget()->RemoveAurasDueToSpell(visual, GetTarget()->GetGUID());
     }
 
     void Register() override
@@ -687,7 +742,9 @@ public:
             info->Effects[EFFECT_1].Effect == SPELL_EFFECT_TRIGGER_SPELL &&
             info->Effects[EFFECT_1].TriggerSpell == SPELL_FATEBREAKER_DAMAGE)
             info->Effects[EFFECT_1].Effect = 0;
-        if (info->Id == SPELL_ECHO_DURATION || info->Id == SPELL_AHEAD_COUNTER || info->Id == SPELL_RIPPLE_CHARGE)
+        if (info->Id == SPELL_ECHO_DURATION || info->Id == SPELL_AHEAD_COUNTER || info->Id == SPELL_RIPPLE_CHARGE ||
+            std::find(EchoFragmentStackVisuals.begin(), EchoFragmentStackVisuals.end(), info->Id) !=
+                EchoFragmentStackVisuals.end())
         {
             info->AttributesCu &= ~SPELL_ATTR0_CU_FORCE_AURA_SAVING;
             info->AttributesCu |= SPELL_ATTR0_CU_AURA_CANNOT_BE_SAVED;
@@ -962,6 +1019,7 @@ void AddSC_AscensionChronomancerSecondary()
     new chronomancer_hasted_periods();
     new chronomancer_timerend_lifespan();
     RegisterSpellScript(spell_ascension_melt_copy);
+    RegisterSpellScript(aura_ascension_melt_reality_replication);
     RegisterSpellScript(aura_ascension_desynchronization);
     RegisterSpellScript(aura_ascension_infinite_shield);
     RegisterSpellScript(aura_ascension_ahead_of_the_game);

@@ -448,6 +448,7 @@
     "src/server/coa/AscensionThaurgrimsWoundClues.cpp": "quest clue, quest log, quest marker and quest object scripts",
     "src/server/coa/AscensionTierTokenVendor.cpp": "heirloom weapon token and tier token vendor",
     "src/server/coa/AscensionVultureCultQuests.cpp": "quest clue, quest log, quest marker and quest object scripts",
+    "src/server/coa/CoABattlegroundSeasonCommands.cpp": "battleground season command",
     "src/server/coa/CoABlackrockCaverns.cpp": "encounter scripts of one dungeon's creatures, spells and doors",
     "src/server/coa/CoABossProbe.cpp": "records dungeon creatures' casts and damage; its damage hooks only call Write",
     "src/server/coa/CoABossProbe.h": "records dungeon creatures' casts and damage; its damage hooks only call Write",

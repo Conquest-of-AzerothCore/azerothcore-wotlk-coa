@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "name": "Azzar A.B.Y.S.S. takes a solo player from Mizzle to the raid map and pays the survivor at the end of the match",
+  "contract": "Mizzle 371920 at the Faire offers 'Enter A.B.Y.S.S. (with my group)'. Choosing it sends a solo player without a raid group into a private copy of raid map 968, where the exit portal 9997810 is summoned and the lobby announces 'Game will start in 20 seconds with the current players.'. The administrator skips the lobby wait (.azzar abyss round skip) and fixes the arcane tiles without holes (.azzar abyss round field 1 1). The countdown builds the field of tiles 99496, transforms the player with Vortex 255586 and silences them with Vortex: PreGame 255876, which is removed when the match starts. When the time runs out (.azzar abyss round time 1) the player, who never fell, is announced as survivor and receives 500 Azzar Faire Tickets 558530 with achievements 90248 and 90282, loses the Vortex aura, and is sent back to the Faire 12 seconds later.",
+  "timeout_ms": 120000,
+  "location": {
+    "map": 909,
+    "x": -1718.23,
+    "y": -12136.0,
+    "z": 62.91,
+    "o": 0.0
+  },
+  "players": [
+    { "id": "diver", "race": 1, "class": 1, "level": 80, "security": 3 }
+  ],
+  "steps": [
+    { "action": "summon", "label": "Mizzle stands at the A.B.Y.S.S. booth", "actor": "diver", "as": "mizzle", "entry": 371920, "distance": 3 },
+    { "action": "command", "label": "Arcane tiles without holes", "actor": "diver", "command": ".azzar abyss round field 1 1" },
+    { "action": "gossip_hello", "label": "Talk to Mizzle", "actor": "diver", "entry": 371920 },
+    { "action": "assert", "label": "Mizzle offers the game", "actor": "diver", "metric": "gossip_option_text", "index": 0, "text": "Enter A.B.Y.S.S. (with my group)", "equals": 1 },
+    { "action": "gossip_select", "label": "Enter A.B.Y.S.S.", "actor": "diver", "option": 0 },
+    { "action": "assert", "label": "Joined the queue", "actor": "diver", "metric": "system_message_contains", "text": "You have joined the A.B.Y.S.S. queue.", "equals": 1, "within_ms": 3000 },
+    { "action": "assert", "label": "Arrived on the raid map without a raid group", "actor": "diver", "metric": "map_id", "equals": 968, "within_ms": 15000 },
+    { "action": "assert", "label": "The lobby opens", "actor": "diver", "metric": "system_message_contains", "text": "Game will start in 20 seconds with the current players.", "equals": 1, "within_ms": 10000 },
+    { "action": "assert", "label": "The exit portal stands on the temple", "actor": "diver", "metric": "nearby_creature_count", "entry": 9997810, "equals": 1, "within_ms": 3000 },
+    { "action": "command", "label": "Skip the lobby wait", "actor": "diver", "command": ".azzar abyss round skip" },
+    { "action": "assert", "label": "The opponent is announced", "actor": "diver", "metric": "system_message_contains", "text": "Celestial Serpent", "equals": 1, "within_ms": 3000 },
+    { "action": "assert", "label": "Transformed by Vortex", "actor": "diver", "metric": "aura", "spell": 255586, "equals": 1, "within_ms": 3000 },
+    { "action": "assert", "label": "Silenced during the countdown", "actor": "diver", "metric": "aura", "spell": 255876, "equals": 1 },
+    { "action": "assert", "label": "Set down on the field", "actor": "diver", "metric": "nearby_creature_count", "entry": 99496, "min": 1, "within_ms": 10000 },
+    { "action": "assert", "label": "The match starts", "actor": "diver", "metric": "aura", "spell": 255876, "equals": 0, "within_ms": 15000 },
+    { "action": "assert", "label": "No tickets before the end", "actor": "diver", "metric": "item_count", "item": 558530, "equals": 0 },
+    { "action": "command", "label": "Run the clock out", "actor": "diver", "command": ".azzar abyss round time 1" },
+    { "action": "assert", "label": "The survivor is announced", "actor": "diver", "metric": "area_message_contains", "text": "Survivors win: ", "equals": 1, "within_ms": 5000 },
+    { "action": "assert", "label": "500 tickets for the survivor", "actor": "diver", "metric": "item_count", "item": 558530, "equals": 500, "within_ms": 3000 },
+    { "action": "assert", "label": "Into the Abyss", "actor": "diver", "metric": "has_achievement", "achievement": 90248, "equals": 1, "within_ms": 3000 },
+    { "action": "assert", "label": "Untouched for a match without falls", "actor": "diver", "metric": "has_achievement", "achievement": 90282, "equals": 1, "within_ms": 3000 },
+    { "action": "assert", "label": "The transform is gone", "actor": "diver", "metric": "aura", "spell": 255586, "equals": 0, "within_ms": 3000 },
+    { "action": "assert", "label": "Back at the Faire", "actor": "diver", "metric": "map_id", "equals": 909, "within_ms": 20000 }
+  ]
+}

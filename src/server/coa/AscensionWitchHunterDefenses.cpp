@@ -164,6 +164,7 @@ class aura_ascension_witch_hunter_lifecycle : public AuraScript
             owner->SetHealth(1);
             player->AddSpellCooldown(680492, 0, 120000);
             Cast(owner, owner, 680493);
+            Cast(owner, owner, 572182);
         }
     }
 

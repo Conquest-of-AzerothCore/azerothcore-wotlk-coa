@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "name": "Azzar Bullet Romper rescales the Fel Reaver to the remaining pilot when one leaves mid-fight",
+  "contract": "Two grouped players start Bullet Romper (.azzar bulletromper session start by the security 3 leader) and the leader starts the countdown (.azzar bulletromper round countdown skip). The Fel Reaver 99508 gets 110000 health per player (220000) and each player a mecha 99509. The leader deals 25% (55000) and the second player 10% (22000). When the second player leaves the instance, the Fel Reaver is rescaled as if the leader had fought alone: 110000 maximum health minus the leader's 55000 damage, so 50%; the leaver's mecha is despawned.",
+  "timeout_ms": 120000,
+  "location": {
+    "map": 909,
+    "x": -1795.91,
+    "y": -11999.08,
+    "z": 61.68,
+    "o": 2.90
+  },
+  "players": [
+    { "id": "lead", "race": 1, "class": 1, "level": 80, "security": 3 },
+    { "id": "second", "race": 1, "class": 1, "level": 80 }
+  ],
+  "steps": [
+    { "action": "group", "label": "Second joins the party", "actor": "lead", "target": "second" },
+    { "action": "command", "label": "Start Bullet Romper for the group", "actor": "lead", "command": ".azzar bulletromper session start" },
+    { "action": "assert", "label": "Lead arrived", "actor": "lead", "metric": "map_id", "equals": 960, "within_ms": 15000 },
+    { "action": "assert", "label": "Second arrived", "actor": "second", "metric": "map_id", "equals": 960, "within_ms": 15000 },
+    { "action": "wait", "label": "Let the lobby open", "ms": 1500 },
+    { "action": "command", "label": "Start the countdown", "actor": "lead", "command": ".azzar bulletromper round countdown skip" },
+    { "action": "assert", "label": "The round starts", "actor": "lead", "metric": "area_message_contains", "text": "FIGHT!", "equals": 1, "within_ms": 15000 },
+    { "action": "assert", "label": "The Fel Reaver has two players' health", "actor": "lead", "metric": "nearby_creature_max_health", "entry": 99508, "equals": 220000 },
+    { "action": "assert", "label": "One mecha per player", "actor": "lead", "metric": "nearby_creature_count", "entry": 99509, "equals": 2 },
+    { "action": "attack_nearby", "label": "Lead deals a quarter", "actor": "lead", "entry": 99508, "radius": 80, "damage_pct": 25 },
+    { "action": "attack_nearby", "label": "Second deals a tenth", "actor": "second", "entry": 99508, "radius": 80, "damage_pct": 10 },
+    { "action": "teleport", "label": "Second leaves the arena", "actor": "second", "map": 909, "x": -1795.91, "y": -11999.08, "z": 61.68, "o": 2.90 },
+    { "action": "assert", "label": "Second is back at the Faire", "actor": "second", "metric": "map_id", "equals": 909, "within_ms": 15000 },
+    { "action": "assert", "label": "The Fel Reaver has one player's health", "actor": "lead", "metric": "nearby_creature_max_health", "entry": 99508, "equals": 110000, "within_ms": 3000 },
+    { "action": "assert", "label": "Only the lead's damage counts", "actor": "lead", "metric": "nearby_creature_health_pct", "entry": 99508, "equals": 50 },
+    { "action": "assert", "label": "The leaver's mecha is gone", "actor": "lead", "metric": "nearby_creature_count", "entry": 99509, "equals": 1, "within_ms": 3000 }
+  ]
+}

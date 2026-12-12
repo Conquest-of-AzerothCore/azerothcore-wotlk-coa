@@ -1,6 +1,8 @@
 #include "BattlegroundCTF.h"
 #include "BattlegroundMgr.h"
+#include "BattlegroundSeasonData.h"
 #include "GameGraveyard.h"
+#include "GameObject.h"
 #include "Log.h"
 #include "ObjectAccessor.h"
 #include "Player.h"
@@ -11,8 +13,6 @@
 
 namespace
 {
-    constexpr Milliseconds GateDespawnTime = 15s;
-
     uint32 BuffRespawnTime(uint32 entry)
     {
         switch (entry)
@@ -38,7 +38,7 @@ namespace
     }
 }
 
-BattlegroundCTF::BattlegroundCTF(Ctf::MapData const* data) : _data(data), _gateDespawnMs(0)
+BattlegroundCTF::BattlegroundCTF(Ctf::MapData const* data) : _data(data)
 {
     BgObjects.resize(BG_WS_OBJECT_MAX + data->Objects.size());
     StartMessageIds[BG_STARTING_EVENT_SECOND] = data->StartTextOneMinute;
@@ -58,17 +58,18 @@ void BattlegroundCTF::RegisterLoadedMaps()
             continue;
         }
 
-        if (!Player::bgZoneIdToFillWorldStates.contains(data->ZoneId))
+        if (data->ZoneId && !Player::bgZoneIdToFillWorldStates.contains(data->ZoneId))
             Player::bgZoneIdToFillWorldStates[data->ZoneId] = &FillWorldStates;
     }
 }
 
 bool BattlegroundCTF::SetupBattleground()
 {
-    bool const weekend = sBattlegroundMgr->IsBGWeekend(GetBgTypeID(true));
+    bool const weekend = sBattlegroundMgr->IsBGWeekend(GetCreditTypeID());
     _honorWinKills = weekend ? 3 : 1;
     _honorEndKills = weekend ? 4 : 2;
-    _reputationCapture = 0;
+    _reputationCapture = CountsAsWarsong()
+        ? uint32((weekend ? 45 : 35) * sWorld->getRate(RATE_REPUTATION_GAIN_WSG)) : 0;
 
     for (std::size_t i = 0; i < _data->Objects.size(); ++i)
     {
@@ -105,9 +106,16 @@ bool BattlegroundCTF::SetupBattleground()
 void BattlegroundCTF::Init()
 {
     BattlegroundWS::Init();
-    _configurableMaxTeamScore = _data->CapturesToWin;
+    if (!CountsAsWarsong())
+        _configurableMaxTeamScore = _data->CapturesToWin;
+
     _flagReturnAfterCaptureMs = _data->FlagReturnAfterCaptureSeconds * IN_MILLISECONDS;
-    _gateDespawnMs = 0;
+    _pendingGateDespawns.clear();
+}
+
+bool BattlegroundCTF::CountsAsWarsong() const
+{
+    return BattlegroundSeason::CreditType(_data->TypeId) == BATTLEGROUND_WS;
 }
 
 void BattlegroundCTF::SpawnObjectsOfKind(Ctf::ObjectKind kind, uint32 respawnTime)
@@ -141,6 +149,8 @@ void BattlegroundCTF::StartingEventCloseDoors()
 
         DoorClose(ObjectSlot(i));
         SpawnBGObject(ObjectSlot(i), RESPAWN_IMMEDIATELY);
+        if (GameObject* gate = GetBGObject(ObjectSlot(i)))
+            gate->SetGameObjectFlag(GO_FLAG_NOT_SELECTABLE);
     }
 
     SpawnObjectsOfKind(Ctf::ObjectKind::Buff, RESPAWN_ONE_DAY);
@@ -149,12 +159,23 @@ void BattlegroundCTF::StartingEventCloseDoors()
 void BattlegroundCTF::StartingEventOpenDoors()
 {
     for (std::size_t i = 0; i < _data->Objects.size(); ++i)
-        if (_data->Objects[i].Kind == Ctf::ObjectKind::Gate)
-            DoorOpen(ObjectSlot(i));
+    {
+        Ctf::ObjectSpawn const& spawn = _data->Objects[i];
+        if (spawn.Kind != Ctf::ObjectKind::Gate)
+            continue;
 
-    _gateDespawnMs = uint32(GateDespawnTime.count());
+        DoorOpen(ObjectSlot(i));
+        if (spawn.DespawnAfterSeconds)
+            _pendingGateDespawns.emplace_back(ObjectSlot(i), spawn.DespawnAfterSeconds * IN_MILLISECONDS);
+        else
+            SpawnBGObject(ObjectSlot(i), RESPAWN_ONE_DAY);
+    }
+
     AddStandFlags();
     SpawnObjectsOfKind(Ctf::ObjectKind::Buff, RESPAWN_IMMEDIATELY);
+
+    if (CountsAsWarsong())
+        StartTimedAchievement(ACHIEVEMENT_TIMED_TYPE_EVENT, WS_EVENT_START_BATTLE);
 
     UpdateWorldState(WORLD_STATE_BATTLEGROUND_WS_STATE_TIMER_ACTIVE, 1);
     _bgEvents.ScheduleEvent(BG_WS_EVENT_UPDATE_GAME_TIME, 0ms);
@@ -166,17 +187,21 @@ void BattlegroundCTF::PostUpdateImpl(uint32 diff)
 {
     BattlegroundWS::PostUpdateImpl(diff);
 
-    if (!_gateDespawnMs || GetStatus() != STATUS_IN_PROGRESS)
+    if (_pendingGateDespawns.empty() || GetStatus() != STATUS_IN_PROGRESS)
         return;
 
-    if (_gateDespawnMs > diff)
+    for (auto itr = _pendingGateDespawns.begin(); itr != _pendingGateDespawns.end();)
     {
-        _gateDespawnMs -= diff;
-        return;
-    }
+        if (itr->second > diff)
+        {
+            itr->second -= diff;
+            ++itr;
+            continue;
+        }
 
-    _gateDespawnMs = 0;
-    SpawnObjectsOfKind(Ctf::ObjectKind::Gate, RESPAWN_ONE_DAY);
+        SpawnBGObject(itr->first, RESPAWN_ONE_DAY);
+        itr = _pendingGateDespawns.erase(itr);
+    }
 }
 
 void BattlegroundCTF::UpdateEveryTick()
@@ -186,6 +211,9 @@ void BattlegroundCTF::UpdateEveryTick()
 
 bool BattlegroundCTF::UpdatePlayerScore(Player* player, uint32 type, uint32 value, bool doAddHonor)
 {
+    if (CountsAsWarsong())
+        return BattlegroundWS::UpdatePlayerScore(player, type, value, doAddHonor);
+
     return Battleground::UpdatePlayerScore(player, type, value, doAddHonor);
 }
 

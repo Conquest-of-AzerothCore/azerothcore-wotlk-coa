@@ -3,6 +3,8 @@
 #include "AscensionBattlegroundCombat.h"
 #include "AscensionNecromancer.h"
 #include "AscensionNecromancerData.h"
+#include "Creature.h"
+#include "CreatureAI.h"
 #include "DBCStores.h"
 #include "Player.h"
 #include "ScriptMgr.h"
@@ -454,7 +456,8 @@ float Factor(Player* player, Unit* target, SpellInfo const* info, bool periodic)
             float const increase = Amount(damnation, 1) / 100.0f;
             factor *= (1.0f + 2.0f * increase) / (1.0f + increase);
         }
-    if (player->HasAura(704163) && target->HealthBelowPct(20) && (Disease(info) || info->Id == 800343))
+    if (player->HasAura(704163) && target->HealthBelowPct(20) &&
+        (Disease(info) || info->Id == 800343 || info->Id == 500237 || info->Id == 500267))
         factor *= 2.25f;
     if (Lichfrost(info) && Diseases(player, target) && player->HasAura(707627))
         factor *= 1.3f;
@@ -529,6 +532,10 @@ class necromancer_scaling : public UnitScript
                 value += std::max(0.0f, sp) * coefficient / 100.0f + terms.Stat(STAT_INTELLECT) * row.intellect +
                          terms.AttackPower(BASE_ATTACK) * row.ap;
             }
+        if (info->Id == 504022 && index == EFFECT_0)
+            if (Creature const* minion = caster->ToCreature();
+                minion && minion->GetEntry() == 50068 && minion->AI()->GetData(DataExpellingPlague))
+                value += Amount(505223, EFFECT_1, player);
     }
     void ModifySpellDamageTaken(Unit* target, Unit* attacker, int32& damage, SpellInfo const* info) override
     {

@@ -5,6 +5,7 @@
 #include "Define.h"
 
 #include <algorithm>
+#include <array>
 #include <atomic>
 #include <charconv>
 #include <optional>
@@ -59,6 +60,85 @@ namespace CoaCombatLog
 
     private:
         std::unordered_map<uint64, UnitSnapshot> _known;
+    };
+
+    struct UnitStateSample
+    {
+        uint32 health = 0;
+        uint32 maxHealth = 0;
+        std::array<PowerValue, UNIT_STATE_MAX_POWERS> powers = { };
+        uint8 powerCount = 0;
+
+        void AddPower(uint8 type, uint32 current, uint32 maximum)
+        {
+            if (powerCount < powers.size())
+                powers[powerCount++] = PowerValue{ type, current, maximum };
+        }
+    };
+
+    // Last state line emitted per unit. A sample yields a line only when health or a power differs from it, and
+    // that line carries the powers that differ; a power type the unit no longer has is reported once as 0 / 0.
+    class UnitStateTracker
+    {
+    public:
+        bool Knows(uint64 guid) const { return _known.contains(guid); }
+
+        std::optional<UnitStateEvent> Diff(uint64 guid, UnitStateSample const& sample) const
+        {
+            UnitStateEvent ev;
+            ev.guid = guid;
+            ev.health = sample.health;
+            ev.maxHealth = sample.maxHealth;
+
+            auto const itr = _known.find(guid);
+            if (itr == _known.end())
+            {
+                ev.powers = sample.powers;
+                ev.powerCount = sample.powerCount;
+                return ev;
+            }
+
+            UnitStateSample const& last = itr->second;
+            auto const add = [&ev](PowerValue const& power)
+            {
+                if (ev.powerCount < ev.powers.size())
+                    ev.powers[ev.powerCount++] = power;
+            };
+            for (std::size_t i = 0; i < sample.powerCount; ++i)
+            {
+                PowerValue const* const previous = Find(last, sample.powers[i].type);
+                if (!previous || *previous != sample.powers[i])
+                    add(sample.powers[i]);
+            }
+            for (std::size_t i = 0; i < last.powerCount; ++i)
+                if (!Find(sample, last.powers[i].type))
+                    add(PowerValue{ last.powers[i].type, 0, 0 });
+
+            if (!ev.powerCount && last.health == sample.health && last.maxHealth == sample.maxHealth)
+                return std::nullopt;
+            return ev;
+        }
+
+        void MarkEmitted(uint64 guid, UnitStateSample const& sample)
+        {
+            _known.insert_or_assign(guid, sample);
+        }
+
+        void Clear()
+        {
+            _known.clear();
+        }
+
+    private:
+        static PowerValue const* Find(UnitStateSample const& sample, uint8 type)
+        {
+            for (std::size_t i = 0; i < sample.powerCount; ++i)
+                if (sample.powers[i].type == type)
+                    return &sample.powers[i];
+            return nullptr;
+        }
+
+        std::unordered_map<uint64, UnitStateSample> _known;
     };
 
     struct ActiveWorldBossPull
@@ -135,7 +215,16 @@ namespace CoaCombatLog
         std::set<uint32> worldBossMapIds = { 880, 881, 882, 883, 884, 889, 890 };
         std::set<uint32> raidMapIds = { 249, 309, 409, 469, 509, 531, 533 };
         uint32 minSignificantEvents = 1;
+        uint32 stateSampleIntervalMs = 500;
     };
+
+    inline constexpr uint32 STATE_SAMPLE_MIN_INTERVAL_MS = 100;
+
+    // 0 turns unit state sampling off; any other interval is at least STATE_SAMPLE_MIN_INTERVAL_MS.
+    inline uint32 NormalizeStateSampleIntervalMs(uint32 intervalMs)
+    {
+        return intervalMs ? std::max(intervalMs, STATE_SAMPLE_MIN_INTERVAL_MS) : 0;
+    }
 
     // Comma or whitespace separated map ids; tokens that are not decimal uint32 values are skipped.
     inline std::set<uint32> ParseMapIdList(std::string_view text)

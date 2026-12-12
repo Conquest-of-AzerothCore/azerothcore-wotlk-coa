@@ -14178,7 +14178,7 @@
       "kind": "metric_delta",
       "variant": "decay_wilt",
       "label_suffix": "decay_wilt",
-      "quote": "Apply Wilt and Spore to up to $i enemies at target location",
+      "quote": "Apply Wilt and Spore to up to $?s706956[10][$i] enemies at target location",
       "trigger_spell": 800910,
       "target": "dummy",
       "measure_actor": "dummy",
@@ -14202,7 +14202,7 @@
       "kind": "metric_delta",
       "variant": "decay_spore",
       "label_suffix": "decay_spore",
-      "quote": "Apply Wilt and Spore to up to $i enemies at target location",
+      "quote": "Apply Wilt and Spore to up to $?s706956[10][$i] enemies at target location",
       "trigger_spell": 800910,
       "target": "dummy",
       "measure_actor": "dummy",
@@ -23866,16 +23866,16 @@
       "wait_ms": 2600,
       "expire_ms": 8500,
       "void_on_cast_failure": true,
-      "observe_source": "Slimy Stingers 706001 Effect[0] aura 42 PROC_TRIGGER_SPELL, EffectTriggerSpell 704347 Beetle Slime; AscensionVenomancerEvents.cpp:96 passes a damage event of Hivebreak 803193 or Carapace Crash 803199 for 706001 and :243-244 casts 704347 at each target struck (player->CastSpell(target,704347,true)). Carapace Crash 803199 Effect[0] TARGET_UNIT_DEST_AREA_ENEMY (16), EffectRadiusIndex 14 (8.0 yd, SpellRadius.dbc), cast at the dummy, so its area is centred on the dummy (the first run, with the other dummies placed around the caster, read area2 untouched). Beetle Slime 704347 Effect[0] PERSISTENT_AREA_AURA, EffectRadiusIndex 8 (5.0 yd), EffectAmplitude 2000 ms: one read 2600 ms after the cast holds exactly the first tick (2000 ms). Layout (yd along x from the caster; the primary dummy is struck at 3.0): B at 10.0 is 7.0 from the primary (inside the 8.0 + 1.275 yd Carapace Crash edge, outside the 5.0 + 1.275 yd pool edge of the primary's pool), so it is struck and takes a tick only from its own pool; U at 14.5 is 4.5 from B (inside B's pool) and 11.5 from the primary (outside the Carapace Crash area, so unstruck, and outside the primary's pool): it takes a tick only if B's pool exists under B; V at -9.0 is 12.0 from the primary, unstruck and in no pool: control, 0. Every dummy reads 0 ticks of 704347 in the before phase (the same cast without Slimy Stingers learned). Remove Venoms 630872 is cast at the dummy after the Beetle Form fixture and the Rage is set to 250 afterwards (refill_power_after_setup_casts), a precondition fixture: the form zeroes the Rage. Reference search 2026-12-01: coa-history spell 706001 (186 logs): 0 events (passive); bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust): Slimy Stingers: 'Carapace Crash now creates a pool of Beetle Slime under each enemy struck. Beetle Slime deals 49 Nature Damage to up to 10 enemies within 5 yds every 2 sec for 8 seconds.'; coa-history spell 704347 (Beetle Slime): 90718 SPELL_PERIODIC_DAMAGE events in 83 logs; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+      "observe_source": "Slimy Stingers 706001 Effect[0] aura 42 PROC_TRIGGER_SPELL, EffectTriggerSpell 704347 Beetle Slime; AscensionVenomancerEvents.cpp:97 passes a damage event of Carapace Crash 803199 only for 706001 (not Hivebreak 803193, Venomancer ADR 0035) and :244-245 casts 704347 at each target struck (player->CastSpell(target,704347,true)). Carapace Crash 803199 Effect[0] TARGET_UNIT_DEST_AREA_ENEMY (16), EffectRadiusIndex 14 (8.0 yd, SpellRadius.dbc), cast at the dummy, so its area is centred on the dummy (the first run, with the other dummies placed around the caster, read area2 untouched). Beetle Slime 704347 Effect[0] PERSISTENT_AREA_AURA, EffectRadiusIndex 8 (5.0 yd), EffectAmplitude 2000 ms: one read 2600 ms after the cast holds exactly the first tick (2000 ms). Layout (yd along x from the caster; the primary dummy is struck at 3.0): B at 10.0 is 7.0 from the primary (inside the 8.0 + 1.275 yd Carapace Crash edge, outside the 5.0 + 1.275 yd pool edge of the primary's pool), so it is struck and takes a tick only from its own pool; U at 14.5 is 4.5 from B (inside B's pool) and 11.5 from the primary (outside the Carapace Crash area, so unstruck, and outside the primary's pool): it takes a tick only if B's pool exists under B; V at -9.0 is 12.0 from the primary, unstruck and in no pool: control, 0. Every dummy reads 0 ticks of 704347 in the before phase (the same cast without Slimy Stingers learned). Remove Venoms 630872 is cast at the dummy after the Beetle Form fixture and the Rage is set to 250 afterwards (refill_power_after_setup_casts), a precondition fixture: the form zeroes the Rage. Reference search 2026-12-01: coa-history spell 706001 (186 logs): 0 events (passive); bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust): Slimy Stingers: 'Carapace Crash now creates a pool of Beetle Slime under each enemy struck. Beetle Slime deals 49 Nature Damage to up to 10 enemies within 5 yds every 2 sec for 8 seconds.'; coa-history spell 704347 (Beetle Slime): 90718 SPELL_PERIODIC_DAMAGE events in 83 logs; the installed /srv/coa/server-data/dbc Spell.dbc governs."
     },
     {
       "spell": 704347,
-      "name": "Slimy Stingers (a Hivebreak pool deals 49 to 50 Nature damage per tick)",
+      "name": "Slimy Stingers (a Carapace Crash pool deals 49 to 50 Nature damage per tick)",
       "kind": "metric_delta",
       "variant": "tick_damage",
       "label_suffix": "tick_damage",
       "quote": "Deals ${$m1+0} Nature Damage",
-      "trigger_spell": 803193,
+      "trigger_spell": 803199,
       "gate_spell": 706001,
       "target": "dummy",
       "cast_power": 250,
@@ -23900,7 +23900,7 @@
       "wait_ms": 2300,
       "expire_ms": 8500,
       "void_on_cast_failure": true,
-      "observe_source": "$m1 = BasePoints 48 + DieSides 2 rolls 49 or 50, no spell power or attack power term (the tooltip adds +0). Slimy Stingers 706001 casts Beetle Slime 704347 at the target of a Hivebreak 803193 or Carapace Crash 803199 damage event (AscensionVenomancerEvents.cpp:96, :243-244); Beetle Slime 704347 Effect[0] PERSISTENT_AREA_AURA aura 3 PERIODIC_DAMAGE, BasePoints 48 + DieSides 2, EffectRadiusIndex 8 (5.0 yd), EffectAmplitude 2000 ms, DurationIndex 31 (8000 ms), MaxAffectedTargets 10 (Spell.dbc, SpellRadius.dbc, SpellDuration.dbc). A real Hivebreak 803193 at the dummy; one read 2300 ms after the cast holds exactly the first tick (2000 ms) and spell_damage_with_resist_total counts the resisted share (periodic true). The band 49..50 excludes 0 (does nothing) and 98 to 100 (applies twice); the before phase (Slimy Stingers not learned) reads 0. Remove Venoms 630872 is cast at the dummy after the Beetle Form fixture and the Rage is set again afterwards, a precondition fixture (the form zeroes the Rage). Reference search 2026-12-01: coa-history spell 706001 (186 logs): 0 events (passive); bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust): Slimy Stingers: 'Carapace Crash now creates a pool of Beetle Slime under each enemy struck. Beetle Slime deals 49 Nature Damage to up to 10 enemies within 5 yds every 2 sec for 8 seconds.'; coa-history spell 704347 (Beetle Slime): 90718 SPELL_PERIODIC_DAMAGE events in 83 logs; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+      "observe_source": "$m1 = BasePoints 48 + DieSides 2 rolls 49 or 50, no spell power or attack power term (the tooltip adds +0). Slimy Stingers 706001 casts Beetle Slime 704347 at each enemy a Carapace Crash 803199 damage event strikes (AscensionVenomancerEvents.cpp:97 passes Carapace Crash only, not Hivebreak 803193, Venomancer ADR 0035; :244-245); Beetle Slime 704347 Effect[0] PERSISTENT_AREA_AURA aura 3 PERIODIC_DAMAGE, BasePoints 48 + DieSides 2, EffectRadiusIndex 8 (5.0 yd), EffectAmplitude 2000 ms, DurationIndex 31 (8000 ms), MaxAffectedTargets 10 (Spell.dbc, SpellRadius.dbc, SpellDuration.dbc). A real Carapace Crash 803199 at the dummy, the only creature (no other enemy is struck, so one pool stands); one read 2300 ms after the cast holds exactly the first tick (2000 ms) and spell_damage_with_resist_total counts the resisted share (periodic true). The band 49..50 excludes 0 (does nothing) and 98 to 100 (applies twice); the before phase (Slimy Stingers not learned) reads 0. Remove Venoms 630872 is cast at the dummy after the Beetle Form fixture and the Rage is set again afterwards, a precondition fixture (the form zeroes the Rage). Reference search 2026-12-01: coa-history spell 706001 (186 logs): 0 events (passive); bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust): Slimy Stingers: 'Carapace Crash now creates a pool of Beetle Slime under each enemy struck. Beetle Slime deals 49 Nature Damage to up to 10 enemies within 5 yds every 2 sec for 8 seconds.'; coa-history spell 704347 (Beetle Slime): 90718 SPELL_PERIODIC_DAMAGE events in 83 logs; the installed /srv/coa/server-data/dbc Spell.dbc governs."
     },
     {
       "spell": 704347,
@@ -23909,7 +23909,7 @@
       "variant": "cap",
       "label_suffix": "cap",
       "quote": "to up to $i enemies",
-      "trigger_spell": 803193,
+      "trigger_spell": 803199,
       "gate_spell": 706001,
       "target": "dummy",
       "cast_power": 250,
@@ -23922,16 +23922,17 @@
         "power": 1
       },
       "area_dummies": [
-        3.4,
-        3.8,
-        4.2,
-        4.6,
-        5.0,
-        5.4,
-        5.8,
-        6.2,
-        6.6,
-        7.0
+        11.0,
+        13.3,
+        13.55,
+        13.8,
+        14.05,
+        14.3,
+        14.55,
+        14.8,
+        15.05,
+        15.3,
+        15.55
       ],
       "area_sum": true,
       "metric": "spell_damage_count",
@@ -23941,13 +23942,13 @@
         "periodic": true
       },
       "before_expected": 0,
-      "expected": 10,
-      "after_at_least": 10,
-      "after_at_most": 10,
+      "expected": 11,
+      "after_at_least": 11,
+      "after_at_most": 11,
       "wait_ms": 2300,
       "expire_ms": 8500,
       "void_on_cast_failure": true,
-      "observe_source": "Slimy Stingers 706001 casts Beetle Slime 704347 at the target of a Hivebreak 803193 or Carapace Crash 803199 damage event (AscensionVenomancerEvents.cpp:96, :243-244); Beetle Slime 704347 Effect[0] PERSISTENT_AREA_AURA aura 3 PERIODIC_DAMAGE, BasePoints 48 + DieSides 2, EffectRadiusIndex 8 (5.0 yd), EffectAmplitude 2000 ms, DurationIndex 31 (8000 ms), MaxAffectedTargets 10 (Spell.dbc, SpellRadius.dbc, SpellDuration.dbc). MaxAffectedTargets 10 is the tooltip's $i. A real Hivebreak 803193 strikes the primary dummy only, so exactly one pool stands under it; the primary and ten more dummies (3.4 to 7.0 yd from the caster, 0.4 to 4.0 yd from the primary: all inside the 5.0 + 1.275 yd pool edge, area_sum over the 11) stand in it, one more than the cap. One read 2300 ms after the cast holds exactly the first tick: the sum of the 11 dummies' tick counts is 10 when the cap holds (an aura has one tick per target, so 11 is every dummy hit). The before phase (Slimy Stingers not learned) reads 0. Before Venomancer ADR 0018 the c5-B8b pair measured 11 in both runs: DynObjAura::FillTargetMap (SpellAuras.cpp:3028-3098) applies the aura to every unit in the radius and never reads MaxAffectedTargets. The class AuraScript aura_ascension_venomancer_target_cap, bound to 704347 by spell_script_names, now admits a new target only while fewer than 10 hold the pool. Remove Venoms 630872 is cast at the dummy after the Beetle Form fixture and the Rage is set again afterwards, a precondition fixture. Reference search 2026-12-01: coa-history spell 706001 (186 logs): 0 events (passive); bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust): Slimy Stingers: 'Carapace Crash now creates a pool of Beetle Slime under each enemy struck. Beetle Slime deals 49 Nature Damage to up to 10 enemies within 5 yds every 2 sec for 8 seconds.'; coa-history spell 704347 (Beetle Slime): 90718 SPELL_PERIODIC_DAMAGE events in 83 logs; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+      "observe_source": "Slimy Stingers 706001 casts Beetle Slime 704347 at each enemy a Carapace Crash 803199 damage event strikes (AscensionVenomancerEvents.cpp:97 passes Carapace Crash only, not Hivebreak 803193, Venomancer ADR 0035; :244-245); Beetle Slime 704347 Effect[0] PERSISTENT_AREA_AURA aura 3 PERIODIC_DAMAGE, BasePoints 48 + DieSides 2, EffectRadiusIndex 8 (5.0 yd), EffectAmplitude 2000 ms, DurationIndex 31 (8000 ms), MaxAffectedTargets 10 (Spell.dbc, SpellRadius.dbc, SpellDuration.dbc). MaxAffectedTargets 10 is the tooltip's $i. Carapace Crash 803199 Effect[0] TARGET_UNIT_DEST_AREA_ENEMY (16), EffectRadiusIndex 14 (8.0 yd, SpellRadius.dbc), MaxAffectedTargets 25, cast at the primary dummy (3.0 yd along x from the caster): its area is centred on the primary and a player caster's search adds the dummy's combat reach 1.275 yd (Spell.cpp:9553-9561), an edge of 9.275 yd. Beetle Slime 704347 is placed at each struck enemy (EffectImplicitTargetA 53 TARGET_DEST_TARGET_ENEMY, Spell.cpp:1822-1824) and its pool search adds the same reach (AnyAoETargetUnitInObjectRangeCheck, IsWithinDistInMap(u, i_range, true, false, true)), an edge of 6.275 yd. That search visits only the grid cells within the bare 5.0 yd radius (DynObjAura::FillTargetMap Cell::VisitObjects(owner, searcher, radius), Cell::CalculateCellArea): a dummy past a cell boundary is missed even inside the 6.275 yd edge. Cells are 533.3333 / 8 = 66.667 yd (MapDefines.h, GridDefines.h Compute); the race 1 caster stands at x -8949.95 (playercreateinfo), so a boundary lies at x -8933.333, 16.617 yd along +x from the caster, and the next one 50.05 yd behind it. A second struck dummy B, 8.0 yd from the primary (inside the 9.275 yd Crash edge by 1.275, outside the primary's pool by 1.725), gets its own pool; the measured dummies stand beyond B, more than 9.275 yd from the primary, so the Crash never strikes them and no pool but B's reaches them (Slimy Stingers pool_struck reads the same two-pool layout with B at 7.0 yd), and inside B's grid cell. Layout (yd along x from the caster): B = area1 at 11.0; area2 to area11 at 13.3 to 15.55 in 0.25 yd steps, 2.3 to 4.55 yd from B (inside B's 6.275 yd pool edge by at least 1.725), 10.3 to 12.55 yd from the primary (outside the 9.275 yd Crash edge by at least 1.025, and outside the primary's pool) and short of the 16.617 yd cell boundary by at least 1.067 (a dummy past it would read 0 and could hide a broken cap). The first run of this layout put them at 13.4 to 16.1 and read 11. So two pools stand: the primary's holds the primary alone, B's holds B and the ten dummies beyond it, 11 enemies, one more than the cap. One read 2300 ms after the cast holds exactly the first tick (2000 ms) on every dummy; area_sum over the 12 dummies reads 1 (the primary) + 10 (B's pool) = 11 when the cap holds and 12 when it does not (an aura has one tick per target). The before phase (Slimy Stingers not learned) reads 0. Before Venomancer ADR 0018 the c5-B8b pair measured every dummy of one pool hit: DynObjAura::FillTargetMap (SpellAuras.cpp) applies the aura to every unit in the radius and never reads MaxAffectedTargets. The class AuraScript aura_ascension_venomancer_target_cap, bound to 704347 by spell_script_names, admits a new target only while fewer than 10 hold that pool (its own application map, so each pool is capped on its own, AscensionVenomancerAuras.cpp:389-401). Remove Venoms 630872 is cast at the dummy after the Beetle Form fixture and the Rage is set again afterwards, a precondition fixture. Reference search 2026-12-01: coa-history spell 706001 (186 logs): 0 events (passive); bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust): Slimy Stingers: 'Carapace Crash now creates a pool of Beetle Slime under each enemy struck. Beetle Slime deals 49 Nature Damage to up to 10 enemies within 5 yds every 2 sec for 8 seconds.'; coa-history spell 704347 (Beetle Slime): 90718 SPELL_PERIODIC_DAMAGE events in 83 logs; the installed /srv/coa/server-data/dbc Spell.dbc governs."
     },
     {
       "spell": 704347,
@@ -23956,7 +23957,7 @@
       "variant": "radius",
       "label_suffix": "radius",
       "quote": "within $a1 yds",
-      "trigger_spell": 803193,
+      "trigger_spell": 803199,
       "gate_spell": 706001,
       "target": "dummy",
       "cast_power": 250,
@@ -23971,13 +23972,19 @@
       "area_dummies": {
         "placed": [
           {
-            "dx": 8.95,
+            "dx": -5.0,
             "dy": 0.0,
             "before_expected": 0,
             "expected": 1
           },
           {
-            "dx": 9.6,
+            "dx": -10.95,
+            "dy": 0.0,
+            "before_expected": 0,
+            "expected": 1
+          },
+          {
+            "dx": -11.6,
             "dy": 0.0,
             "before_expected": 0,
             "expected": 0
@@ -23995,7 +24002,7 @@
       "wait_ms": 2600,
       "expire_ms": 8500,
       "void_on_cast_failure": true,
-      "observe_source": "Slimy Stingers 706001 casts Beetle Slime 704347 at the target of a Hivebreak 803193 or Carapace Crash 803199 damage event (AscensionVenomancerEvents.cpp:96, :243-244); Beetle Slime 704347 Effect[0] PERSISTENT_AREA_AURA aura 3 PERIODIC_DAMAGE, BasePoints 48 + DieSides 2, EffectRadiusIndex 8 (5.0 yd), EffectAmplitude 2000 ms, DurationIndex 31 (8000 ms), MaxAffectedTargets 10 (Spell.dbc, SpellRadius.dbc, SpellDuration.dbc). The pool stands under the primary dummy (struck by a real Hivebreak 803193 at 3.0 yd). The area search of a persistent area aura adds the target's object size to the radius (GridNotifiers.h:1132 IsWithinDistInMap(u, i_range, true, false, true)), 1.275 yd for the dummy entry 36 (the combat reach quoted by Sun Cleric Hope 680637), an edge of 6.275 yd from the pool centre: a dummy 5.95 yd from the primary (dx 8.95) takes a tick and one 6.6 yd from it (dx 9.6) takes none; a radius 10% longer (6.775) or shorter (5.775) would flip one of the two. The first runs placed them at 4.5 (tick) and 6.9 (none), then 5.5 (tick), which located the edge between 5.5 and 6.9 yd. One read 2600 ms after the cast holds exactly the first tick. The before phase (Slimy Stingers not learned) reads 0 on every dummy. Remove Venoms 630872 is cast at the dummy after the Beetle Form fixture and the Rage is set again afterwards, a precondition fixture. Reference search 2026-12-01: coa-history spell 706001 (186 logs): 0 events (passive); bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust): Slimy Stingers: 'Carapace Crash now creates a pool of Beetle Slime under each enemy struck. Beetle Slime deals 49 Nature Damage to up to 10 enemies within 5 yds every 2 sec for 8 seconds.'; coa-history spell 704347 (Beetle Slime): 90718 SPELL_PERIODIC_DAMAGE events in 83 logs; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+      "observe_source": "Slimy Stingers 706001 casts Beetle Slime 704347 at each enemy a Carapace Crash 803199 damage event strikes (AscensionVenomancerEvents.cpp:97 passes Carapace Crash only, not Hivebreak 803193, Venomancer ADR 0035; :244-245); Beetle Slime 704347 Effect[0] PERSISTENT_AREA_AURA aura 3 PERIODIC_DAMAGE, BasePoints 48 + DieSides 2, EffectRadiusIndex 8 (5.0 yd), EffectAmplitude 2000 ms, DurationIndex 31 (8000 ms), MaxAffectedTargets 10 (Spell.dbc, SpellRadius.dbc, SpellDuration.dbc). Carapace Crash 803199 Effect[0] TARGET_UNIT_DEST_AREA_ENEMY (16), EffectRadiusIndex 14 (8.0 yd, SpellRadius.dbc), MaxAffectedTargets 25, cast at the primary dummy (3.0 yd along x from the caster): its area is centred on the primary and a player caster's search adds the dummy's combat reach 1.275 yd (Spell.cpp:9553-9561), an edge of 9.275 yd. Beetle Slime 704347 is placed at each struck enemy (EffectImplicitTargetA 53 TARGET_DEST_TARGET_ENEMY, Spell.cpp:1822-1824) and its pool search adds the same reach (AnyAoETargetUnitInObjectRangeCheck, IsWithinDistInMap(u, i_range, true, false, true)), an edge of 6.275 yd. That search visits only the grid cells within the bare 5.0 yd radius (DynObjAura::FillTargetMap Cell::VisitObjects(owner, searcher, radius), Cell::CalculateCellArea): a dummy past a cell boundary is missed even inside the 6.275 yd edge. Cells are 533.3333 / 8 = 66.667 yd (MapDefines.h, GridDefines.h Compute); the race 1 caster stands at x -8949.95 (playercreateinfo), so a boundary lies at x -8933.333, 16.617 yd along +x from the caster, and the next one 50.05 yd behind it. A second struck dummy B, 8.0 yd from the primary (inside the 9.275 yd Crash edge by 1.275, outside the primary's pool by 1.725), gets its own pool; the measured dummies stand beyond B, more than 9.275 yd from the primary, so the Crash never strikes them and no pool but B's reaches them (Slimy Stingers pool_struck reads the same two-pool layout with B at 7.0 yd), and inside B's grid cell. B = area1 at dx -5.0, behind the caster. The measured edge is B's pool (5.0 + 1.275 = 6.275 yd from B): area2 at dx -10.95 stands 5.95 yd from B and takes a tick, area3 at dx -11.6 stands 6.6 yd from B and takes none; they are 13.95 and 14.6 yd from the primary (unstruck by the Crash, outside the primary's pool) and all three stand in the caster's grid cell (the boundary behind it is 50.05 yd away). The first run of this layout put B at dx 11.0 and the pair at 16.95 and 17.6, across the cell boundary at 16.617: area2 read 0 there, the cell effect above, not the radius. A radius 10% longer (6.775) or shorter (5.775) would flip one of the two. B (area1) and the primary each take one tick from their own pool (8.0 yd apart, outside each other's pool). The pre-#9899 layout measured the same 5.95/6.6 yd pair from the primary's own pool (Hivebreak, single target); with the Crash those dummies would be struck and hold their own pools. One read 2600 ms after the cast holds exactly the first tick. The before phase (Slimy Stingers not learned) reads 0 on every dummy. Remove Venoms 630872 is cast at the dummy after the Beetle Form fixture and the Rage is set again afterwards, a precondition fixture. Reference search 2026-12-01: coa-history spell 706001 (186 logs): 0 events (passive); bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust): Slimy Stingers: 'Carapace Crash now creates a pool of Beetle Slime under each enemy struck. Beetle Slime deals 49 Nature Damage to up to 10 enemies within 5 yds every 2 sec for 8 seconds.'; coa-history spell 704347 (Beetle Slime): 90718 SPELL_PERIODIC_DAMAGE events in 83 logs; the installed /srv/coa/server-data/dbc Spell.dbc governs."
     },
     {
       "spell": 704347,
@@ -24004,7 +24011,7 @@
       "variant": "pool_duration",
       "label_suffix": "pool_duration",
       "quote": "for $d.",
-      "trigger_spell": 803193,
+      "trigger_spell": 803199,
       "gate_spell": 706001,
       "target": "dummy",
       "measure_actor": "dummy",
@@ -24037,7 +24044,7 @@
         ]
       },
       "void_on_cast_failure": true,
-      "observe_source": "Slimy Stingers 706001 casts Beetle Slime 704347 at the target of a Hivebreak 803193 or Carapace Crash 803199 damage event (AscensionVenomancerEvents.cpp:96, :243-244); Beetle Slime 704347 Effect[0] PERSISTENT_AREA_AURA aura 3 PERIODIC_DAMAGE, BasePoints 48 + DieSides 2, EffectRadiusIndex 8 (5.0 yd), EffectAmplitude 2000 ms, DurationIndex 31 (8000 ms), MaxAffectedTargets 10 (Spell.dbc, SpellRadius.dbc, SpellDuration.dbc). One real Hivebreak 803193 after the learn: the dummy holds 704347 when read 7400 to 7850 ms after the cast (a duration 10% short, 7200 ms, is gone by then) and has lost it when read 8300 to 8750 ms after it (a duration 10% long, 8800 ms, is still present); the before phase makes no cast (control: absent). Remove Venoms 630872 (no cost, no effect) is cast after the Beetle Form fixture so that the Rage the form zeroed is paid again before the cast. Reference search 2026-12-01: coa-history spell 706001 (186 logs): 0 events (passive); bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust): Slimy Stingers: 'Carapace Crash now creates a pool of Beetle Slime under each enemy struck. Beetle Slime deals 49 Nature Damage to up to 10 enemies within 5 yds every 2 sec for 8 seconds.'; coa-history spell 704347 (Beetle Slime): 90718 SPELL_PERIODIC_DAMAGE events in 83 logs; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+      "observe_source": "Slimy Stingers 706001 casts Beetle Slime 704347 at each enemy a Carapace Crash 803199 damage event strikes (AscensionVenomancerEvents.cpp:97 passes Carapace Crash only, not Hivebreak 803193, Venomancer ADR 0035; :244-245); Beetle Slime 704347 Effect[0] PERSISTENT_AREA_AURA aura 3 PERIODIC_DAMAGE, BasePoints 48 + DieSides 2, EffectRadiusIndex 8 (5.0 yd), EffectAmplitude 2000 ms, DurationIndex 31 (8000 ms), MaxAffectedTargets 10 (Spell.dbc, SpellRadius.dbc, SpellDuration.dbc). One real Carapace Crash 803199 after the learn, the dummy the only creature: the dummy holds 704347 when read 7400 to 7850 ms after the cast (a duration 10% short, 7200 ms, is gone by then) and has lost it when read 8300 to 8750 ms after it (a duration 10% long, 8800 ms, is still present); the before phase makes no cast (control: absent). Remove Venoms 630872 (no cost, no effect) is cast after the Beetle Form fixture so that the Rage the form zeroed is paid again before the cast. Reference search 2026-12-01: coa-history spell 706001 (186 logs): 0 events (passive); bindmysoul talents.normalized.json (fetched 2026-09-18, older state, lowest trust): Slimy Stingers: 'Carapace Crash now creates a pool of Beetle Slime under each enemy struck. Beetle Slime deals 49 Nature Damage to up to 10 enemies within 5 yds every 2 sec for 8 seconds.'; coa-history spell 704347 (Beetle Slime): 90718 SPELL_PERIODIC_DAMAGE events in 83 logs; the installed /srv/coa/server-data/dbc Spell.dbc governs."
     },
     {
       "spell": 706955,
@@ -32636,7 +32643,7 @@
       "kind": "metric_delta",
       "variant": "decay_cap",
       "label_suffix": "decay_cap",
-      "quote": "to up to $i enemies at target location",
+      "quote": "to up to $?s706956[10][$i] enemies at target location",
       "trigger_spell": 800910,
       "target": "dummy",
       "measure_actor": "dummy",
@@ -32908,17 +32915,119 @@
     },
     {
       "spell": 712459,
-      "name": "Greater Toxic Pheromones (+62 spell power on the ally)",
+      "name": "Greater Toxic Pheromones (+62 spell power on party and raid members within 20 yd)",
       "kind": "metric_delta",
       "variant": "sp_ally",
       "label_suffix": "sp_ally",
-      "quote": "Create a magic edict with an ally, increasing their spell power by $s1.",
+      "quote": "Increase the spell power of all party and raid members within $a1 yds by $s1 for $d.",
       "trigger_spell": 712459,
       "target": "caster",
       "measure_actor": "ally",
       "cast_in_before": false,
+      "ally_offsets": {
+        "ally": 10.0,
+        "ally5": 18.0,
+        "ally2": 28.0
+      },
       "ally_arm": {
-        "allies": 1
+        "allies": 5,
+        "arms": [
+          {
+            "actors": [
+              "ally5"
+            ],
+            "metric": "spell_power",
+            "fields": {
+              "school": 5
+            },
+            "before_expected": 0.0,
+            "expected": 62.0,
+            "tolerance": 0.01,
+            "source": "ally5 stands in raid subgroup 2, outside the caster's party, 18 yd from the caster, inside the 20 yd radius: +62 spell power ($s1)",
+            "reach_source": "Greater Toxic Pheromones 712459 Effect[0] TARGET_UNIT_CASTER_AREA_RAID (56), radius index 9 (20.0 yd): the area search adds GetLeewayBonusRadius 2.66 yd (Spell.cpp:1423-1430, ObjectDefines.h:51), keeps raid members through TARGET_CHECK_RAID IsInRaidWith (Spell.cpp:9492-9500), not only the party, and bounds them with IsWithinDist3d plus the member's object size (Spell.cpp:9573-9574, Object.cpp:1355-1358); src/server/coa names 712459 only in AscensionCustomClassData.h:743, no script filters its targets"
+          },
+          {
+            "actors": [
+              "ally3",
+              "ally4"
+            ],
+            "metric": "spell_power",
+            "fields": {
+              "school": 5
+            },
+            "before_expected": 0.0,
+            "expected": 124.0,
+            "tolerance": 0.02,
+            "source": "two more party members at the caster's spawn each gain +62 spell power ($s1): 2 x 62"
+          },
+          {
+            "actors": [
+              "ally2"
+            ],
+            "metric": "spell_power",
+            "fields": {
+              "school": 5
+            },
+            "before_expected": 0.0,
+            "expected": 0.0,
+            "tolerance": 0.01,
+            "source": "ally2 is in the caster's party but 28 yd away, outside the 24.16 yd edge (20 + 2.66 leeway + 1.5 combat reach): no spell power; it would read 62 if the radius did not bound the buff"
+          },
+          {
+            "actors": [
+              "ally"
+            ],
+            "metric": "distance_2d",
+            "fields": {
+              "target": "caster"
+            },
+            "before_expected": 10,
+            "expected": 10,
+            "tolerance": 0.25,
+            "source": "ally_offsets moves ally 10 yd along x from the shared spawn, dz 0; the caster stays",
+            "precondition": true
+          },
+          {
+            "actors": [
+              "ally5"
+            ],
+            "metric": "distance_2d",
+            "fields": {
+              "target": "caster"
+            },
+            "before_expected": 18,
+            "expected": 18,
+            "tolerance": 0.25,
+            "source": "ally_offsets moves ally5 18 yd along x from the shared spawn, dz 0; the caster stays",
+            "reach_source": "Greater Toxic Pheromones 712459 Effect[0] TARGET_UNIT_CASTER_AREA_RAID (56), radius index 9 (20.0 yd): the area search adds GetLeewayBonusRadius 2.66 yd (Spell.cpp:1423-1430, ObjectDefines.h:51), keeps raid members through TARGET_CHECK_RAID IsInRaidWith (Spell.cpp:9492-9500), not only the party, and bounds them with IsWithinDist3d plus the member's object size (Spell.cpp:9573-9574, Object.cpp:1355-1358); src/server/coa names 712459 only in AscensionCustomClassData.h:743, no script filters its targets",
+            "precondition": true
+          },
+          {
+            "actors": [
+              "ally2"
+            ],
+            "metric": "distance_2d",
+            "fields": {
+              "target": "caster"
+            },
+            "before_expected": 28,
+            "expected": 28,
+            "tolerance": 0.25,
+            "source": "ally_offsets moves ally2 28 yd along x from the shared spawn, dz 0; the caster stays",
+            "precondition": true
+          },
+          {
+            "actors": [
+              "ally2"
+            ],
+            "metric": "combat_reach",
+            "before_expected": 1.5,
+            "expected": 1.5,
+            "tolerance": 0.01,
+            "precondition": true,
+            "source": "the ally2's combat reach, the object size term of the edge (GetObjectSize = UNIT_FIELD_COMBATREACH, Object.cpp:2898-2901): 1.5 for the class file player (Player.h:1116); a read off 1.5 voids the trial (mentor D-169), it is not judged"
+          }
+        ]
       },
       "metric": "spell_power",
       "fields": {
@@ -32931,7 +33040,7 @@
       "wait_ms": 500,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "Greater Toxic Pheromones 712459 Effect[0] aura 345 SPELL_AURA_ASCENSION_MOD_SPELL_POWER_FLAT, MiscValue 127, BasePoints 61 + 1 = 62 ($s1), target TARGET_UNIT_CASTER_AREA_RAID (radius index 9): a real cast at the caster raises the spell power (school 5) of the grouped ally from 0 to 62 (the before phase makes no cast). Reference search 2026-12-01: coa-history spell 712459 (186 logs): 99 SPELL_AURA_APPLIED and 111 SPELL_AURA_REFRESH events in 13 logs; ~/CoaServer/reference snapshots (ascension-data advancement.tsv / bindmysoul, older state, lowest trust) list the talent and its tooltip text only, no figure; the installed /srv/coa/server-data/dbc Spell.dbc governs."
+      "observe_source": "Greater Toxic Pheromones 712459 Effect[0] aura 345 SPELL_AURA_ASCENSION_MOD_SPELL_POWER_FLAT, MiscValue 127, BasePoints 61 + 1 = 62 ($s1), target TARGET_UNIT_CASTER_AREA_RAID, radius index 9 (SpellRadius 20.0 yd, $a1). Edge: TARGET_UNIT_CASTER_AREA_RAID (56) searches around the caster with radius index 9 (20.0 yd) plus GetLeewayBonusRadius 2.66 yd (Spell.cpp:1423-1430, ObjectDefines.h:51) and keeps a raid member (TARGET_CHECK_RAID, IsInRaidWith, Spell.cpp:9492-9500) within that range plus its own object size (IsWithinDist3d, Spell.cpp:9573-9574, Object.cpp:1355-1358), so 20 + 2.66 + 1.5 = 24.16 yd for a player. A real cast at the caster, five grouped allies (ally to ally4 in the caster's party, ally5 in raid subgroup 2): ally at 10 yd (main reading), ally3 and ally4 at the spawn and ally5 at 18 yd each gain 62 spell power (school 5); ally2 at 28 yd, past the edge, gains none. A build that buffs only one ally, only the party or every raid member regardless of range fails an arm. The before phase makes no cast. Reference search 2026-12-01: coa-history spell 712459 (186 logs): 99 SPELL_AURA_APPLIED and 111 SPELL_AURA_REFRESH events in 13 logs; ~/CoaServer/reference snapshots (ascension-data advancement.tsv / bindmysoul, older state, lowest trust) list the talent and its tooltip text only, no figure; the installed /srv/coa/server-data/dbc Spell.dbc governs."
     },
     {
       "spell": 705961,

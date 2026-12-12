@@ -490,6 +490,26 @@ namespace
         json.Guid("d", ev.target).OptionalGuid("k", ev.killer);
     }
 
+    void Write(JsonWriter& json, UnitStateEvent const& ev)
+    {
+        json.Guid("g", ev.guid).Unsigned("hp", ev.health).Unsigned("mhp", ev.maxHealth).Raw("pw");
+        json.AppendRaw('[');
+        for (std::size_t i = 0; i < ev.powerCount; ++i)
+        {
+            PowerValue const& power = ev.powers[i];
+            if (i)
+                json.AppendRaw(',');
+            json.AppendRaw('[');
+            json.AppendUnsigned(power.type);
+            json.AppendRaw(',');
+            json.AppendUnsigned(power.current);
+            json.AppendRaw(',');
+            json.AppendUnsigned(power.maximum);
+            json.AppendRaw(']');
+        }
+        json.AppendRaw(']');
+    }
+
     void Write(JsonWriter& json, EndEvent const& ev)
     {
         json.String("reason", EndReasonName(ev.reason)).Unsigned("events", ev.events).Unsigned("dropped", ev.dropped);
@@ -530,6 +550,8 @@ namespace
             return "pwr";
         else if constexpr (std::is_same_v<T, DeathEvent>)
             return "death";
+        else if constexpr (std::is_same_v<T, UnitStateEvent>)
+            return "state";
         else
             return "end";
     }

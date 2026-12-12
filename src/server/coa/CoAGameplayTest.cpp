@@ -1562,6 +1562,8 @@ struct Actor
     std::map<uint32, uint32> spellCooldownModifyPackets;
     uint32 itemLootReleases = 0;
     std::map<uint32, std::array<int32, MAX_SPELL_EFFECTS>> sentAuraAmounts;
+    std::map<uint64, std::map<uint8, std::pair<uint32, uint8>>> seenAuras;
+    std::map<uint64, std::map<uint8, uint32>> seenGroupAuras;
     uint32 bankShows = 0;
     uint32 systemMessages = 0;
     uint32 monsterChats = 0;
@@ -1569,6 +1571,7 @@ struct Actor
     std::vector<std::pair<ObjectGuid, std::string>> whispers;
     uint32 notifications = 0;
     std::vector<std::string> notificationTexts;
+    std::vector<std::string> areaMessageTexts;
     uint32 challengeStartResponses = 0;
     uint32 challengeStartLastCode = 0;
     std::map<uint64, std::map<uint16, uint32>> unitValues;
@@ -2157,6 +2160,73 @@ void ObservePacket(Actor& actor, WorldPacket const& packet)
             ++actor.itemLootReleases;
     }
 
+    if (packet.GetOpcode() == SMSG_AURA_UPDATE || packet.GetOpcode() == SMSG_AURA_UPDATE_ALL)
+    {
+        WorldPacket update(packet);
+        uint64 unit = 0;
+        update.readPackGUID(unit);
+        auto& seen = actor.seenAuras[unit];
+        if (packet.GetOpcode() == SMSG_AURA_UPDATE_ALL)
+            seen.clear();
+        while (update.rpos() < update.size())
+        {
+            uint8 const slot = update.read<uint8>();
+            uint32 const spell = update.read<uint32>();
+            if (!spell)
+            {
+                seen.erase(slot);
+                continue;
+            }
+            uint8 const flags = update.read<uint8>();
+            update.read_skip<uint8>();
+            uint8 const count = update.read<uint8>();
+            if (!(flags & AFLAG_CASTER))
+            {
+                uint64 caster = 0;
+                update.readPackGUID(caster);
+            }
+            if (flags & AFLAG_DURATION)
+                update.read_skip(2 * sizeof(uint32));
+            seen[slot] = { spell, count };
+        }
+    }
+    if (packet.GetOpcode() == SMSG_PARTY_MEMBER_STATS || packet.GetOpcode() == SMSG_PARTY_MEMBER_STATS_FULL)
+    {
+        WorldPacket stats(packet);
+        bool const full = packet.GetOpcode() == SMSG_PARTY_MEMBER_STATS_FULL;
+        if (full)
+            stats.read_skip<uint8>();
+        uint64 member = 0;
+        stats.readPackGUID(member);
+        uint32 const mask = stats.read<uint32>();
+        static constexpr std::array<std::pair<uint32, uint8>, 9> LEADING_FIELDS = {{
+            { GROUP_UPDATE_FLAG_STATUS, 2 }, { GROUP_UPDATE_FLAG_CUR_HP, 4 }, { GROUP_UPDATE_FLAG_MAX_HP, 4 },
+            { GROUP_UPDATE_FLAG_POWER_TYPE, 1 }, { GROUP_UPDATE_FLAG_CUR_POWER, 2 },
+            { GROUP_UPDATE_FLAG_MAX_POWER, 2 }, { GROUP_UPDATE_FLAG_LEVEL, 2 }, { GROUP_UPDATE_FLAG_ZONE, 2 },
+            { GROUP_UPDATE_FLAG_POSITION, 4 } }};
+        for (auto const& [flag, size] : LEADING_FIELDS)
+            if (mask & flag)
+                stats.read_skip(size);
+        if (mask & GROUP_UPDATE_FLAG_AURAS)
+        {
+            auto& seen = actor.seenGroupAuras[member];
+            if (full)
+                seen.clear();
+            uint64 const listed = stats.read<uint64>();
+            for (uint8 slot = 0; slot < MAX_AURAS_GROUP_UPDATE; ++slot)
+            {
+                if (!(listed & (uint64(1) << slot)))
+                    continue;
+                uint32 const spell = stats.read<uint32>();
+                stats.read_skip<uint8>();
+                if (spell)
+                    seen[slot] = spell;
+                else
+                    seen.erase(slot);
+            }
+        }
+    }
+
     constexpr uint16 AscensionAuraAmountOpcode = 0x0673;
     if (packet.GetOpcode() == AscensionAuraAmountOpcode)
     {
@@ -2209,6 +2279,15 @@ void ObservePacket(Actor& actor, WorldPacket const& packet)
         std::string text;
         notice >> text;
         actor.notificationTexts.push_back(text);
+    }
+    if (packet.GetOpcode() == SMSG_AREA_TRIGGER_MESSAGE)
+    {
+        WorldPacket notice(packet);
+        uint32 length = 0;
+        notice >> length;
+        std::string text;
+        notice >> text;
+        actor.areaMessageTexts.push_back(text);
     }
     if (packet.GetOpcode() == SMSG_COA_CHALLENGE_START_RESPONSE)
     {
@@ -3764,6 +3843,8 @@ private:
     {
         auto itr = _actors.find(id);
         Require(itr != _actors.end(), "Unknown player: " + id);
+        if (itr->second.session && itr->second.stage == ActorStage::Ready)
+            CompleteTransfer(itr->second);
         Player* player = ObjectAccessor::FindPlayer(itr->second.guid);
         Require(player && player->FindMap() && !player->IsBeingTeleported(), "Player unavailable: " + id);
         return player;
@@ -5044,6 +5125,34 @@ private:
                 if (unit->HasAura(listed.get_value<uint32>(), caster))
                     ++count;
             return count;
+        }
+        if (metric == "aura_seen_icons" || metric == "aura_seen_count" || metric == "aura_seen_group_icons")
+        {
+            Actor const& viewer = _actors.at(step.get<std::string>("target"));
+            uint64 const carrier = unit->GetGUID().GetRawValue();
+            uint32 icons = 0;
+            uint32 count = 0;
+            if (metric == "aura_seen_group_icons")
+            {
+                if (auto const seen = viewer.seenGroupAuras.find(carrier); seen != viewer.seenGroupAuras.end())
+                    for (auto const& [slot, listed] : seen->second)
+                    {
+                        (void)slot;
+                        if (listed == spell)
+                            ++icons;
+                    }
+                return icons;
+            }
+            if (auto const seen = viewer.seenAuras.find(carrier); seen != viewer.seenAuras.end())
+                for (auto const& [slot, icon] : seen->second)
+                {
+                    (void)slot;
+                    if (icon.first != spell)
+                        continue;
+                    ++icons;
+                    count = icon.second;
+                }
+            return metric == "aura_seen_icons" ? icons : count;
         }
         if (metric.rfind("aura", 0) == 0)
         {
@@ -7217,6 +7326,13 @@ private:
         }
         if (metric == "notifications")
             return double(_actors.at(step.get<std::string>("actor")).notifications);
+        if (metric == "area_message_contains")
+        {
+            std::string const needle = step.get<std::string>("text");
+            auto const& lines = _actors.at(step.get<std::string>("actor")).areaMessageTexts;
+            return std::any_of(lines.begin(), lines.end(), [&needle](std::string const& line)
+                { return line.find(needle) != std::string::npos; }) ? 1.0 : 0.0;
+        }
         if (metric == "notification_contains")
         {
             std::string const needle = step.get<std::string>("text");
@@ -7643,6 +7759,13 @@ private:
             return double(player->GetFreeInventorySpace());
         if (metric == "has_achievement")
             return player->HasAchieved(step.get<uint32>("achievement")) ? 1.0 : 0.0;
+        if (metric == "achievement_criteria_progress")
+        {
+            AchievementCriteriaEntry const* criteria = sAchievementCriteriaStore.LookupEntry(step.get<uint32>("criteria"));
+            Require(criteria != nullptr, "achievement_criteria_progress needs a criteria from Achievement_Criteria.dbc");
+            CriteriaProgress const* progress = player->GetAchievementMgr()->GetCriteriaProgress(criteria);
+            return progress ? double(progress->counter) : 0.0;
+        }
         if (metric == "has_title")
         {
             CharTitlesEntry const* title = sCharTitlesStore.LookupEntry(step.get<uint32>("title"));
@@ -10350,6 +10473,7 @@ private:
                 record.put("destination_x", unit->GetPositionX());
                 record.put("destination_y", unit->GetPositionY());
             }
+            auto const trajectory = step.get_child_optional("trajectory");
             record.put("spell_active", caster->IsPlayer() ? caster->ToPlayer()->HasActiveSpell(spell) :
                 caster->HasSpell(spell));
             record.put("line_of_sight", caster->IsWithinLOSInMap(target));
@@ -10365,7 +10489,7 @@ private:
             {
                 if (action == "cast_charm")
                     packet << caster->GetGUID();
-                packet << uint8(++_castCount) << spell << uint8(0);
+                packet << uint8(++_castCount) << spell << uint8(trajectory ? 0x02 : 0);
             }
             else
             {
@@ -10375,6 +10499,8 @@ private:
                 packet << item->GetGUID() << uint32(0) << uint8(0);
             }
             targets.Write(packet);
+            if (trajectory && action != "use_item")
+                packet << trajectory->get<float>("elevation") << trajectory->get<float>("speed") << uint8(0);
             if (action == "cast" || action == "cast_no_target")
             {
                 Actor& actor = _actors.at(step.get<std::string>("actor"));
