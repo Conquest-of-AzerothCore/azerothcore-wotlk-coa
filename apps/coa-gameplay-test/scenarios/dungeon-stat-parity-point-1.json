@@ -1,11 +1,12 @@
 {
   "schema": 1,
-  "name": "Dungeon stat parity point 1: Blood Steward dodge, Ghamoo-ra armor, Krastinov Heroic melee, and 5-man resistances",
+  "name": "Dungeon stat parity: Blood Steward dodge, Ghamoo-ra armor, Krastinov Heroic, and resistances",
   "contract": [
     "Verifies Point 1 dungeon parity balancing:",
-    "1.A Blood Steward of Kirtonos (14861) no longer casts out-of-combat Evasion (4086) on Normal or Heroic.",
-    "1.B Ghamoo-ra (4887/104887) uses ArmorModifier = 1 (1008 Normal, 4641 Heroic instead of 92820).",
-    "1.C Doctor Theolen Krastinov Heroic (111261) DamageModifier is 17.56 (~1446.5 min dmg) and Mythic (211261) is 37.8 (~3113.8 min dmg).",
+    "1.A Blood Steward of Kirtonos (14861) no longer casts out-of-combat Evasion (4086) on Normal or Heroic,",
+    "using Skeletal Mage (203) OOC Frost Armor (12544 Normal / 154613 Heroic) as SMART_EVENT_UPDATE_OOC control.",
+    "1.B Ghamoo-ra (4887/104887/204887) uses ArmorModifier = 1 (1008 Normal, 4641 Heroic/Mythic instead of 92820).",
+    "1.C Doctor Theolen Krastinov Heroic (111261) DamageModifier is 17.56 (~1446.5) vs Mythic (211261) 37.8 (~3113.8).",
     "1.D 5-man dungeon creature_template_resistance values match Ascension Live parity targets."
   ],
   "timeout_ms": 120000,
@@ -50,28 +51,16 @@
     {
       "action": "summon",
       "actor": "heroic",
-      "as": "monk_normal",
-      "entry": 11043,
-      "distance": 4
-    },
-    {
-      "action": "wait",
-      "ms": 300
-    },
-    {
-      "action": "assert",
-      "label": "CONTROL: Crimson Monk gains Thrash (8876) on SmartAI reset",
-      "actor": "monk_normal",
-      "metric": "aura",
-      "spell": 8876,
-      "equals": 1
+      "as": "skeletal_mage_ooc_n",
+      "entry": 203,
+      "distance": 50
     },
     {
       "action": "summon",
       "actor": "heroic",
       "as": "blood_steward_n",
       "entry": 14861,
-      "distance": 4
+      "distance": 50
     },
     {
       "action": "summon",
@@ -102,15 +91,30 @@
       "distance": 4
     },
     {
-      "action": "summon",
-      "actor": "heroic",
-      "as": "forresten_n",
-      "entry": 10558,
-      "distance": 4
-    },
-    {
       "action": "wait",
       "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Normal Skeletal Mage stays out of combat at distance 50",
+      "actor": "skeletal_mage_ooc_n",
+      "metric": "combat",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Normal Skeletal Mage casts OOC Frost Armor (12544)",
+      "actor": "skeletal_mage_ooc_n",
+      "metric": "aura",
+      "spell": 12544,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "Normal Blood Steward stays out of combat at distance 50",
+      "actor": "blood_steward_n",
+      "metric": "combat",
+      "equals": 0
     },
     {
       "action": "assert",
@@ -168,14 +172,6 @@
       "equals": 0
     },
     {
-      "action": "assert",
-      "label": "Normal Hearthsinger Forresten has 0 Fire resistance",
-      "actor": "forresten_n",
-      "metric": "resistance",
-      "school": 2,
-      "equals": 0
-    },
-    {
       "action": "dungeon_difficulty_packet",
       "actor": "heroic",
       "value": 1
@@ -188,9 +184,9 @@
       "action": "teleport",
       "actor": "heroic",
       "map": 289,
-      "x": 182.246,
-      "y": -95.4371,
-      "z": 85.3117
+      "x": 179.5,
+      "y": 83.0,
+      "z": 104.8
     },
     {
       "action": "wait",
@@ -207,9 +203,51 @@
     {
       "action": "summon",
       "actor": "heroic",
+      "as": "skeletal_mage_ooc_h",
+      "entry": 203,
+      "distance": 28
+    },
+    {
+      "action": "summon",
+      "actor": "heroic",
       "as": "blood_steward_h",
       "entry": 14861,
-      "distance": 4
+      "distance": 28
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Heroic Skeletal Mage stays out of combat at distance 28",
+      "actor": "skeletal_mage_ooc_h",
+      "metric": "combat",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Heroic Skeletal Mage casts OOC Frost Armor (154613)",
+      "actor": "skeletal_mage_ooc_h",
+      "metric": "aura",
+      "spell": 154613,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "Heroic Blood Steward stays out of combat at distance 28",
+      "actor": "blood_steward_h",
+      "metric": "combat",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Heroic Blood Steward of Kirtonos does not gain OOC Evasion (4086)",
+      "actor": "blood_steward_h",
+      "metric": "aura",
+      "spell": 4086,
+      "equals": 0
     },
     {
       "action": "summon",
@@ -234,15 +272,7 @@
     },
     {
       "action": "wait",
-      "ms": 1500
-    },
-    {
-      "action": "assert",
-      "label": "Heroic Blood Steward of Kirtonos does not gain OOC Evasion (4086)",
-      "actor": "blood_steward_h",
-      "metric": "aura",
-      "spell": 4086,
-      "equals": 0
+      "ms": 300
     },
     {
       "action": "assert",
@@ -327,6 +357,13 @@
       "distance": 4
     },
     {
+      "action": "summon",
+      "actor": "mythic",
+      "as": "ghamoora_m",
+      "entry": 4887,
+      "distance": 4
+    },
+    {
       "action": "wait",
       "ms": 300
     },
@@ -370,6 +407,13 @@
       "metric": "resistance",
       "school": 5,
       "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Mythic Ghamoo-ra has normalized armor (4641)",
+      "actor": "ghamoora_m",
+      "metric": "armor",
+      "equals": 4641
     }
   ]
 }

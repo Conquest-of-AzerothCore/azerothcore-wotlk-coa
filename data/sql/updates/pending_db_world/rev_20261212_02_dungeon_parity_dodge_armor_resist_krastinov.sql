@@ -101,6 +101,7 @@ UPDATE `creature_template_resistance` SET `Resistance` = 70 WHERE `CreatureID` I
 UPDATE `creature_template_resistance` SET `Resistance` = 65 WHERE `CreatureID` IN (10366, 110366, 210366, 10371, 110371, 210371) AND `School` = 2;
 UPDATE `creature_template_resistance` SET `Resistance` = 35 WHERE `CreatureID` IN (9096, 109096, 209096) AND `School` = 2;
 UPDATE `creature_template_resistance` SET `Resistance` = 15 WHERE `CreatureID` IN (10083, 110083, 210083, 10372, 110372, 210372) AND `School` = 2;
+-- Chromatic dragonkin (D0 only: Heroic/Mythic templates 110447/210447, 110814/210814, 110442/210442 already have 0 resistance).
 UPDATE `creature_template_resistance` SET `Resistance` = 35 WHERE `CreatureID` IN (10447, 10814) AND `School` IN (2, 3, 4, 5, 6);
 UPDATE `creature_template_resistance` SET `Resistance` = 15 WHERE `CreatureID` = 10442 AND `School` IN (2, 3, 4, 5, 6);
 
