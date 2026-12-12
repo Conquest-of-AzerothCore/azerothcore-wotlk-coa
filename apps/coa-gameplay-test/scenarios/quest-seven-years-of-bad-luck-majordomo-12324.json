@@ -8,8 +8,10 @@
     "DisplayID_Other_Gender 11592, a night elf male, which ObjectMgr::GetCreatureModelRandomGender picks for half of",
     "the spawns. Expected: he spawns on plain human male display 49 (Gender 0, no other gender), carries",
     "UNIT_FLAG2_MIRROR_IMAGE (0x10) from his creature_display_preset row, and the mirror image answer (SMSG 1026) names",
-    "display 49 (word 2), the Gilneas noble coat 55514 as chest (word 9) and its long skirt 59490 as legs (word 11).",
-    "Five spawns must all be display 49. Client rendering is not tested."
+    "display 49 (word 2), the black worgen robe 54839 as chest (word 9), its belt 54820 (word 10), no separate legs",
+    "piece (word 11), the boots 54689 (word 12) and the gloves 54823 (word 14). The earlier Gilneas noble coat 55514",
+    "drew solid green in the client: its textures are DXT-compressed, and only palettized item textures composite",
+    "onto a body. Five spawns must all be display 49. Client rendering is not tested."
   ],
   "timeout_ms": 30000,
   "location": {"map": 0, "x": -9275.25, "y": 469.16, "z": 89.87, "o": 0},
@@ -39,9 +41,15 @@
      "metric": "server_packets", "opcode": 1026, "equals": 1},
     {"label": "The answer draws the human male body", "action": "assert", "actor": "hero",
      "metric": "server_packet_u32", "opcode": 1026, "index": 2, "equals": 49},
-    {"label": "He wears the Gilneas noble coat", "action": "assert", "actor": "hero",
-     "metric": "server_packet_u32", "opcode": 1026, "index": 9, "equals": 55514},
-    {"label": "and its long skirt", "action": "assert", "actor": "hero",
-     "metric": "server_packet_u32", "opcode": 1026, "index": 11, "equals": 59490}
+    {"label": "He wears the black worgen robe", "action": "assert", "actor": "hero",
+     "metric": "server_packet_u32", "opcode": 1026, "index": 9, "equals": 54839},
+    {"label": "its belt", "action": "assert", "actor": "hero",
+     "metric": "server_packet_u32", "opcode": 1026, "index": 10, "equals": 54820},
+    {"label": "no separate legs piece", "action": "assert", "actor": "hero",
+     "metric": "server_packet_u32", "opcode": 1026, "index": 11, "equals": 0},
+    {"label": "the boots", "action": "assert", "actor": "hero",
+     "metric": "server_packet_u32", "opcode": 1026, "index": 12, "equals": 54689},
+    {"label": "and the gloves", "action": "assert", "actor": "hero",
+     "metric": "server_packet_u32", "opcode": 1026, "index": 14, "equals": 54823}
   ]
 }
