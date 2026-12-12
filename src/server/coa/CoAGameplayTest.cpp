@@ -1562,6 +1562,8 @@ struct Actor
     std::map<uint32, uint32> spellCooldownModifyPackets;
     uint32 itemLootReleases = 0;
     std::map<uint32, std::array<int32, MAX_SPELL_EFFECTS>> sentAuraAmounts;
+    std::map<uint64, std::map<uint8, std::pair<uint32, uint8>>> seenAuras;
+    std::map<uint64, std::map<uint8, uint32>> seenGroupAuras;
     uint32 bankShows = 0;
     uint32 systemMessages = 0;
     uint32 monsterChats = 0;
@@ -2156,6 +2158,73 @@ void ObservePacket(Actor& actor, WorldPacket const& packet)
         response >> released;
         if (released.IsItem())
             ++actor.itemLootReleases;
+    }
+
+    if (packet.GetOpcode() == SMSG_AURA_UPDATE || packet.GetOpcode() == SMSG_AURA_UPDATE_ALL)
+    {
+        WorldPacket update(packet);
+        uint64 unit = 0;
+        update.readPackGUID(unit);
+        auto& seen = actor.seenAuras[unit];
+        if (packet.GetOpcode() == SMSG_AURA_UPDATE_ALL)
+            seen.clear();
+        while (update.rpos() < update.size())
+        {
+            uint8 const slot = update.read<uint8>();
+            uint32 const spell = update.read<uint32>();
+            if (!spell)
+            {
+                seen.erase(slot);
+                continue;
+            }
+            uint8 const flags = update.read<uint8>();
+            update.read_skip<uint8>();
+            uint8 const count = update.read<uint8>();
+            if (!(flags & AFLAG_CASTER))
+            {
+                uint64 caster = 0;
+                update.readPackGUID(caster);
+            }
+            if (flags & AFLAG_DURATION)
+                update.read_skip(2 * sizeof(uint32));
+            seen[slot] = { spell, count };
+        }
+    }
+    if (packet.GetOpcode() == SMSG_PARTY_MEMBER_STATS || packet.GetOpcode() == SMSG_PARTY_MEMBER_STATS_FULL)
+    {
+        WorldPacket stats(packet);
+        bool const full = packet.GetOpcode() == SMSG_PARTY_MEMBER_STATS_FULL;
+        if (full)
+            stats.read_skip<uint8>();
+        uint64 member = 0;
+        stats.readPackGUID(member);
+        uint32 const mask = stats.read<uint32>();
+        static constexpr std::array<std::pair<uint32, uint8>, 9> LEADING_FIELDS = {{
+            { GROUP_UPDATE_FLAG_STATUS, 2 }, { GROUP_UPDATE_FLAG_CUR_HP, 4 }, { GROUP_UPDATE_FLAG_MAX_HP, 4 },
+            { GROUP_UPDATE_FLAG_POWER_TYPE, 1 }, { GROUP_UPDATE_FLAG_CUR_POWER, 2 },
+            { GROUP_UPDATE_FLAG_MAX_POWER, 2 }, { GROUP_UPDATE_FLAG_LEVEL, 2 }, { GROUP_UPDATE_FLAG_ZONE, 2 },
+            { GROUP_UPDATE_FLAG_POSITION, 4 } }};
+        for (auto const& [flag, size] : LEADING_FIELDS)
+            if (mask & flag)
+                stats.read_skip(size);
+        if (mask & GROUP_UPDATE_FLAG_AURAS)
+        {
+            auto& seen = actor.seenGroupAuras[member];
+            if (full)
+                seen.clear();
+            uint64 const listed = stats.read<uint64>();
+            for (uint8 slot = 0; slot < MAX_AURAS_GROUP_UPDATE; ++slot)
+            {
+                if (!(listed & (uint64(1) << slot)))
+                    continue;
+                uint32 const spell = stats.read<uint32>();
+                stats.read_skip<uint8>();
+                if (spell)
+                    seen[slot] = spell;
+                else
+                    seen.erase(slot);
+            }
+        }
     }
 
     constexpr uint16 AscensionAuraAmountOpcode = 0x0673;
@@ -5056,6 +5125,34 @@ private:
                 if (unit->HasAura(listed.get_value<uint32>(), caster))
                     ++count;
             return count;
+        }
+        if (metric == "aura_seen_icons" || metric == "aura_seen_count" || metric == "aura_seen_group_icons")
+        {
+            Actor const& viewer = _actors.at(step.get<std::string>("target"));
+            uint64 const carrier = unit->GetGUID().GetRawValue();
+            uint32 icons = 0;
+            uint32 count = 0;
+            if (metric == "aura_seen_group_icons")
+            {
+                if (auto const seen = viewer.seenGroupAuras.find(carrier); seen != viewer.seenGroupAuras.end())
+                    for (auto const& [slot, listed] : seen->second)
+                    {
+                        (void)slot;
+                        if (listed == spell)
+                            ++icons;
+                    }
+                return icons;
+            }
+            if (auto const seen = viewer.seenAuras.find(carrier); seen != viewer.seenAuras.end())
+                for (auto const& [slot, icon] : seen->second)
+                {
+                    (void)slot;
+                    if (icon.first != spell)
+                        continue;
+                    ++icons;
+                    count = icon.second;
+                }
+            return metric == "aura_seen_icons" ? icons : count;
         }
         if (metric.rfind("aura", 0) == 0)
         {

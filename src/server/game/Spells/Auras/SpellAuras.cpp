@@ -16,6 +16,7 @@
  */
 
 #include "ArenaSpectator.h"
+#include "AscensionMergedAuraIcons.h"
 #include "CellImpl.h"
 #include "Common.h"
 #include "GameTime.h"
@@ -83,6 +84,7 @@ AuraApplication::AuraApplication(Unit* target, Unit* caster, Aura* aura, uint8 e
             _slot = slot;
             GetTarget()->SetVisibleAura(slot, this);
             SetNeedClientUpdate();
+            Ascension::MergedAuraIcons::RefreshShownIcon(*this);
             LOG_DEBUG("spells.aura", "Aura: {} Effect: {} put to unit visible auras slot: {}", GetBase()->GetId(), GetEffectMask(), slot);
         }
         else
@@ -120,6 +122,7 @@ void AuraApplication::_Remove()
     {
         GetTarget()->RemoveVisibleAura(slot);
         ClientUpdate(true);
+        Ascension::MergedAuraIcons::RefreshShownIcon(*this);
     }
 }
 
@@ -199,6 +202,13 @@ void AuraApplication::BuildUpdatePacket(ByteBuffer& data, bool remove) const
     ASSERT(_target->GetVisibleAura(_slot));
 
     Aura const* aura = GetBase();
+    // CoA: auras that share one buff icon send it once, with the number of applications as its stack count.
+    Ascension::MergedAuraIcons::SentIcon const mergedIcon = Ascension::MergedAuraIcons::Resolve(*this);
+    if (mergedIcon.hidden)
+    {
+        data << uint32(0);
+        return;
+    }
     data << uint32(aura->GetId());
     uint32 flags = _flags;
     if (aura->GetMaxDuration() > 0 && !aura->GetSpellInfo()->HasAttribute(SPELL_ATTR5_DO_NOT_DISPLAY_DURATION))
@@ -212,7 +222,8 @@ void AuraApplication::BuildUpdatePacket(ByteBuffer& data, bool remove) const
     data << uint8(aura->GetCasterLevel());
     // send stack amount for aura which could be stacked (never 0 - causes incorrect display) or charges
     // stack amount has priority over charges (checked on retail with spell 50262)
-    data << uint8(aura->GetSpellInfo()->StackAmount ? aura->GetStackAmount() : aura->GetCharges());
+    data << uint8(mergedIcon.merged ? mergedIcon.count
+        : aura->GetSpellInfo()->StackAmount ? aura->GetStackAmount() : aura->GetCharges());
 
     if (!(flags & AFLAG_CASTER))
         data << aura->GetCasterGUID().WriteAsPacked();

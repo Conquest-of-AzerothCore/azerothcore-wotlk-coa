@@ -687,6 +687,7 @@ and `cast_charm` accept both as well.
 Metrics: `health`, `max_health`, `creature_type`, `power`, `max_power`, `alive`, `map_id`, `combat`, `casting`,
 `level`, `quest_objective_count` (needs `quest`, optional `index`), `knows_spell`, `spell_rank` (the spell's rank in its chain, 1 when unranked), `first_rank_spell` (the first rank of its chain, itself when unranked), `has_talent`, `talent_points`, `active_talent_spec`,
 `cooldown_ms`, `spell_cooldown_packet_ms`, `item_loot_releases`, `item_count`, `carried_item_count`, `bank_bag_slots`, `guild_bank_tabs`, `aura`, `aura_stacks`, `aura_charges`,
+`aura_seen_icons`, `aura_seen_count`, `aura_seen_group_icons`,
 `aura_duration_ms`, `aura_amount`, `pet_entry`, `pet_aura_stacks`, `owned_creature_count`, `owned_creature_spacing`,
 `owned_creature_remaining_ms`, `charm_entry`, `charm_distance`, `charm_aura_stacks`, `owned_creature_sent_faction`,
 `controls_self`, `charmed`, `private_instance`, `dynamic_object`, `dynamic_object_count`,
@@ -1341,6 +1342,11 @@ received by the owner's session, returning -1 until the field has been observed.
 inspect a rendered resource bar.
 The pet queries require a player with a current pet. Aura metrics optionally accept `caster` to select
 ownership; `aura_visible` observes whether the native aura application occupies a client-visible buff slot.
+`aura_seen_icons`, `aura_seen_count` and `aura_seen_group_icons` need a viewing `target` player and read what that
+player's session was sent about the actor: the buff icons of `spell` its `SMSG_AURA_UPDATE` and
+`SMSG_AURA_UPDATE_ALL` packets leave in the actor's aura slots, the stack count of the last such icon, and the
+entries of `spell` its `SMSG_PARTY_MEMBER_STATS` and `SMSG_PARTY_MEMBER_STATS_FULL` packets leave listed for the
+actor as a group member. The viewer may be the actor itself. All three ignore `caster`.
 `aura_amount` also accepts an effect index (0..2, default 0). Missing auras yield zero;
 check aura presence separately when zero is a valid effect amount. Permanent aura duration is -1.
 
