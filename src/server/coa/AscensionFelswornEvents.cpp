@@ -36,8 +36,6 @@ class aura_ascension_felsworn_event : public AuraScript
         bool parry = event.GetHitMask() & PROC_HIT_PARRY;
         if (id == 707902)
             return outgoing && event.GetActionTarget() == GetTarget() && damage && crit;
-        if (id == 520244)
-            return outgoing && damage && info && info->Id == 800598;
         if (id == 560542)
             return outgoing && damage && melee && Inner(player) && !Derived(info);
         if (State(player).event)
@@ -52,8 +50,14 @@ class aura_ascension_felsworn_event : public AuraScript
             return false;
         switch (id)
         {
-        case 92087:
-            return info && info->Id != 800208 && melee && crit && !periodic;
+        case 92087: {
+            if (!info || info->Id == 800208 || !melee || !crit || periodic)
+                return false;
+            auto const& state = State(player);
+            if (!state.timers.HasTimeUntilEvent(DancingBladesCooldown))
+                return true;
+            return state.dancingBladesBurstCount < 2 && info->Id != state.dancingBladesSpellId;
+        }
         case 300480:
             return !periodic && Chance(player, id);
         case 681376:
@@ -133,6 +137,20 @@ class aura_ascension_felsworn_event : public AuraScript
         switch (id)
         {
         case 92087: {
+            auto& state = State(player);
+            SpellInfo const* procInfo = event.GetSpellInfo();
+            uint32 const sourceSpellId = procInfo ? procInfo->Id : 0;
+            if (!state.timers.HasTimeUntilEvent(DancingBladesCooldown))
+            {
+                state.dancingBladesSpellId = sourceSpellId;
+                state.dancingBladesBurstCount = 1;
+                state.timers.ScheduleEvent(DancingBladesCooldown, Milliseconds(DancingBladesCooldownMs));
+            }
+            else
+            {
+                state.dancingBladesSpellId = sourceSpellId;
+                ++state.dancingBladesBurstCount;
+            }
             uint32 count = 0;
             for (Unit* enemy : Nearby(player, 8.0f))
                 if (player->IsValidAttackTarget(enemy) && player->IsWithinLOSInMap(enemy))
@@ -153,9 +171,6 @@ class aura_ascension_felsworn_event : public AuraScript
             break;
         case 685321:
             Cast(player, target, 563271);
-            break;
-        case 520244:
-            Reduce(player, 555738, std::abs(Amount(520816)));
             break;
         case 804822:
             Cast(player, player, 807163);

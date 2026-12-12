@@ -232,6 +232,8 @@ void ApplyContracts(SpellInfo* info)
         info->Effects[0].TargetA = SpellImplicitTargetInfo(TARGET_UNIT_TARGET_ENEMY);
         info->Effects[0].TargetB = SpellImplicitTargetInfo();
     }
+    if (id == 704277)
+        info->AscensionInheritsPowerScaling = true;
     if (id == 803704)
     {
         info->Effects[1].TargetA = SpellImplicitTargetInfo(TARGET_UNIT_TARGET_ENEMY);

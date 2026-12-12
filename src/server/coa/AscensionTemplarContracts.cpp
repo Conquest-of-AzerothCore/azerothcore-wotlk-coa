@@ -287,8 +287,11 @@ void ApplyContracts(SpellInfo* info)
         {
             info->AttributesEx2 |= SPELL_ATTR2_CANT_CRIT;
             info->AttributesEx3 |= SPELL_ATTR3_IGNORE_CASTER_MODIFIERS;
+            if (sid != 707302 && sid != 803331 && sid != 807414)
+                info->AttributesEx3 |= SPELL_ATTR3_SUPPRESS_CASTER_PROCS;
             info->AttributesEx4 |= SPELL_ATTR4_IGNORE_DAMAGE_TAKEN_MODIFIERS;
             info->AttributesCu |= SPELL_ATTR0_CU_IGNORE_ARMOR;
+            info->AscensionInheritsPowerScaling = true;
             info->ProcFlags = 0;
         }
     if (id == 527269 || id == 520695 || id == 803160 || id == 573020 || id == 680398 || id == 524619 ||

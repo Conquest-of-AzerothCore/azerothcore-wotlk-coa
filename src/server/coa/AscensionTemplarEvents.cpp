@@ -30,9 +30,6 @@ class aura_ascension_templar_event : public AuraScript
         bool crit = event.GetHitMask() & PROC_HIT_CRITICAL;
         bool melee = event.GetTypeMask() & (PROC_FLAG_DONE_MELEE_AUTO_ATTACK | PROC_FLAG_DONE_SPELL_MELEE_DMG_CLASS);
         uint32 id = GetId();
-        if (id == 801482 || id == 801483)
-            return outgoing && damage && event.GetActionTarget() != player &&
-                   (id != 801483 || !player->HasAura(801482));
         bool const legacyHeal = (id == 680397 && heal) || (id == 705298 && info && info->Id == 707302);
         bool const consecratedZealotry = (id == 801441 || (id >= 803890 && id <= 803893)) && info && info->Id == 801450;
         if (State(player).event && !legacyHeal && !consecratedZealotry)
@@ -90,6 +87,10 @@ class aura_ascension_templar_event : public AuraScript
             return damage && periodic && Named(info, 804906);
         case 805415:
             return damage && crit && !State(player).cooldowns.HasTimeUntilEvent(id);
+        case 801482:
+        case 801483:
+            return damage && event.GetActionTarget() != player &&
+                   (id != 801483 || !player->HasAura(801482));
         case 801441:
         case 803890:
         case 803891:

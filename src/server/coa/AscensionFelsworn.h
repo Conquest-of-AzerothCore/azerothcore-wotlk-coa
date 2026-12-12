@@ -24,8 +24,11 @@ enum FelswornSpells : uint32
 enum FelswornEventId : uint16
 {
     RefreshEvent = 1,
-    StaggerTick = 2
+    StaggerTick = 2,
+    DancingBladesCooldown = 3
 };
+
+constexpr uint32 DancingBladesCooldownMs = 250;
 
 struct Debt
 {
@@ -45,6 +48,8 @@ struct FelswornState
     uint32 carveSteps = 0;
     uint32 spenderCrit = 0;
     uint32 resolvePct = 0;
+    uint32 dancingBladesSpellId = 0;
+    uint8 dancingBladesBurstCount = 0;
     bool event = false;
     bool assaultRoll = false;
     bool refreshing = false;
