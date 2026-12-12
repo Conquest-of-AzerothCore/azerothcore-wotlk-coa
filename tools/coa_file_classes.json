@@ -70,6 +70,7 @@
     "src/server/coa/AscensionCoAConfig.h",
     "src/server/coa/AscensionCoATalentData.cpp",
     "src/server/coa/AscensionCoATalentData.h",
+    "src/server/coa/AscensionCoATalentSearch.cpp",
     "src/server/coa/AscensionCoATalentState.cpp",
     "src/server/coa/AscensionCoATalentState.h",
     "src/server/coa/AscensionCollectibleSpellData.h",
