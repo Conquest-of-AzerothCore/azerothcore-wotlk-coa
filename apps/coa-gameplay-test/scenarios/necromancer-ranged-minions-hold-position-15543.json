@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "name": "A fighting Crypt Fiend holds its position when the Necromancer moves (#15543)",
+  "contract": [
+    "Issue #15543: caster minions (Crypt Fiend, Skeletal Archers) walked along with the Necromancer during a",
+    "fight and stopped casting. A minion raised before the fight follows its owner; engaging a target only set",
+    "the idle movement and left that follow on top, so a ranged minion kept following while it fought. The",
+    "follow is now cleared when a minion without combat movement engages. A Crypt Fiend (504859, creature",
+    "50323) is commanded at a golem 15 yd away and keeps firing Frozen Barbs 803406; the Necromancer moves 15 yd",
+    "further back: 3 s later the Crypt Fiend's distance to the golem has changed by less than a yard and it",
+    "keeps firing. Control: when the golem dies the Crypt Fiend returns to its owner."
+  ],
+  "timeout_ms": 120000,
+  "location": {"map": 0, "x": -8917.41, "y": -115.853, "z": 82.3711, "o": 0},
+  "players": [
+    {"id": "n", "race": 5, "class": 23, "level": 60, "spell_hit_rating": 10000}
+  ],
+  "creatures": [
+    {"id": "g", "owner": "n", "entry": 36, "level": 60, "health": 1000000, "distance": 15, "stationary": true}
+  ],
+  "steps": [
+    {"action": "wait", "ms": 3000},
+    {"action": "learn", "actor": "n", "spell": 504859},
+    {"action": "learn", "actor": "n", "spell": 504868},
+    {"action": "cast", "actor": "n", "spell": 504859, "label": "Raise: Crypt Fiend"},
+    {"action": "assert", "label": "SETUP: the Crypt Fiend is out", "actor": "n", "metric": "owned_creature_count",
+     "entry": 50323, "equals": 1, "within_ms": 8000},
+    {"action": "wait", "ms": 2000},
+    {"action": "cast", "actor": "n", "spell": 504868, "target": "g", "label": "Command: Undead"},
+    {"action": "assert", "label": "SETUP: the Crypt Fiend fires at the commanded target", "actor": "n",
+     "metric": "spell_go_count", "spell": 803406, "entry": 50323, "min": 1, "within_ms": 9000},
+    {"action": "snapshot", "actor": "n", "metric": "owned_creature_distance_2d", "entry": 50323, "target": "g",
+     "save_as": "fiend_to_golem"},
+    {"action": "snapshot", "actor": "n", "metric": "spell_go_count", "spell": 803406, "entry": 50323,
+     "save_as": "barbs"},
+    {"action": "relocate", "actor": "n", "dx": -15},
+    {"action": "wait", "ms": 3000},
+    {"action": "assert", "label": "the Crypt Fiend stayed where it fights", "actor": "n",
+     "metric": "owned_creature_distance_2d", "entry": 50323, "target": "g", "relative_to": "fiend_to_golem",
+     "min": -1, "max": 1},
+    {"action": "assert", "label": "the Crypt Fiend keeps firing", "actor": "n", "metric": "spell_go_count",
+     "spell": 803406, "entry": 50323, "relative_to": "barbs", "min": 1, "within_ms": 6000},
+    {"action": "set_health", "actor": "g", "value": 1},
+    {"action": "assert", "label": "SETUP: the golem dies", "actor": "g", "metric": "alive", "equals": 0,
+     "within_ms": 8000},
+    {"action": "assert", "label": "CONTROL: with nothing to fight the Crypt Fiend returns to its owner", "actor": "n",
+     "metric": "owned_creature_count", "entry": 50323, "min_distance": 12, "equals": 0, "within_ms": 15000},
+    {"action": "assert", "label": "CONTROL: the Crypt Fiend is still out", "actor": "n",
+     "metric": "owned_creature_count", "entry": 50323, "equals": 1}
+  ]
+}
