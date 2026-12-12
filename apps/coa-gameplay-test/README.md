@@ -417,7 +417,10 @@ when the case ends, and is likewise run exclusively; the `ping_enabled` step cha
 it is set, every other `CoA.Ping.*` setting is pinned to its documented `coa.conf.dist` default (burst 2, window
 3000 ms, cooldown 3000 ms, duration 5000 ms, action duration 4000 ms, max point distance 300 yd), so a ping scenario
 does not depend on the values a copied config holds. Optional `toggle_xp_disabled: true` turns `ToggleXP.Enabled`
-off for that case and back to the configured state when it ends, and is likewise run exclusively.
+off for that case and back to the configured state when it ends, and is likewise run exclusively. Optional
+`fishing_events: {"enable": true, "chance": 0, "contest_chance": 100, "cooldown_seconds": 0, "pity_catches": 3}`
+replaces every `CoA.FishingEvents.*` setting for that case (an omitted field is `false` or `0`), restores the
+configured values when it ends, and is likewise run exclusively.
 Optional `battleground_rank_catch_up: {"raise_below_top": true, "lower_above_top": false}` sets
 `CoA.Battleground.WideBrackets.SpellParity.RaiseSpellsBelowTop` and
 `CoA.Battleground.WideBrackets.SpellParity.LowerSpellsAboveTop` for that case (an omitted field is disabled, so `{}`
@@ -1042,7 +1045,8 @@ reports the inventory increase from its last successful `collect_loot`. Closed w
 `loot_unlooted_count` reads the open window's count of items still to collect, the value that decides when the
 loot counts as looted. `loot_source_entry` names the entry of the creature or gameobject whose loot the actor has open
 (0 without one). `fishing_event_armed` is 1 while the actor has a `.fishingevent force` event waiting for its next
-open-water catch.
+open-water catch. `fishing_event_misses` counts the actor's open-water catches in a row without a fishing event while
+events are enabled (the bad-luck protection count); an event resets it to 0.
 The `loot_*` item metrics accept an optional `item` that keeps only the slots holding that item or a level-scaled
 copy of it (entries 4400001 and up). `loot_item_armor` reads the first such slot's armor, and `loot_base_entry`
 names the authored item a copy was made from. `carried_item_level`, `carried_item_required_level` and `carried_item_armor`

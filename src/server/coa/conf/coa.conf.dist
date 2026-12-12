@@ -1556,6 +1556,13 @@ CoA.FishingEvents.Enable = 0
 CoA.FishingEvents.Chance = 0
 # Minimum seconds between two events for the same player; 0 means no cooldown.
 CoA.FishingEvents.CooldownSeconds = 0
+# Percent chance (0-100) used instead of Chance while a contest row (coa_fishing_event.game_event) of the zone is
+# active, such as the Stranglethorn Fishing Extravaganza; 0 keeps Chance.
+CoA.FishingEvents.ContestChance = 0
+# Bad-luck protection: after PityCatches - 1 catches in a row without an event, the next catch skips the chance
+# roll (the cooldown and the zone's rows still apply); 0 turns it off. The count is kept in memory and resets at
+# logout.
+CoA.FishingEvents.PityCatches = 0
 
 # CoA Ping: group pings for clients that announce the ping protocol (opcodes 0x8F8-0x8FE). All reloadable.
 # Enable: 1 relays pings between capable group members; 0 answers HELLO with "disabled".

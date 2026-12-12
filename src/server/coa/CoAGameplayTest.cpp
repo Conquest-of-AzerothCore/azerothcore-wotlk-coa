@@ -738,6 +738,29 @@ private:
     bool _original;
 };
 
+class FishingEventsConfig
+{
+public:
+    explicit FishingEventsConfig(boost::property_tree::ptree const& config)
+        : _original(CoAFishingEvents::SetSettingsOverride(CoAFishingEvents::Settings{
+            config.get<bool>("enable", false), config.get<float>("chance", 0.0f),
+            config.get<float>("contest_chance", 0.0f), config.get<uint32>("cooldown_seconds", 0),
+            config.get<uint32>("pity_catches", 0) }))
+    {
+    }
+
+    FishingEventsConfig(FishingEventsConfig const&) = delete;
+    FishingEventsConfig& operator=(FishingEventsConfig const&) = delete;
+
+    ~FishingEventsConfig()
+    {
+        CoAFishingEvents::SetSettingsOverride(_original);
+    }
+
+private:
+    std::optional<CoAFishingEvents::Settings> _original;
+};
+
 class ToggleXpDisabledConfig
 {
 public:
@@ -2902,6 +2925,8 @@ public:
             _highRiskMaterialsGuaranteed.emplace();
         if (_scenario.get<bool>("toggle_xp_disabled", false))
             _toggleXpDisabled.emplace();
+        if (auto fishingEvents = _scenario.get_child_optional("fishing_events"))
+            _fishingEvents.emplace(*fishingEvents);
         if (auto rankCatchUp = _scenario.get_child_optional("battleground_rank_catch_up"))
             _battlegroundRankCatchUp.emplace(*rankCatchUp);
         if (auto followLift = _scenario.get_optional<bool>("battleground_class_tuning_follow_lift"))
@@ -5495,6 +5520,8 @@ private:
             return player->GetLootGUID().GetEntry();
         if (metric == "fishing_event_armed")
             return CoAFishingEvents::IsArmed(player->GetGUID());
+        if (metric == "fishing_event_misses")
+            return CoAFishingEvents::CatchesWithoutEvent(player->GetGUID());
         if (metric == "voidportal_group")
             return double(Ascension::VoidPortal::ActiveGroupForTest());
         if (metric == "spawn_display")
@@ -11072,6 +11099,7 @@ private:
     std::optional<BattlegroundKillXpConfig> _battlegroundKillXp;
     std::optional<HighRiskMaterialsGuaranteedConfig> _highRiskMaterialsGuaranteed;
     std::optional<ToggleXpDisabledConfig> _toggleXpDisabled;
+    std::optional<FishingEventsConfig> _fishingEvents;
     std::optional<BattlegroundRankCatchUpConfig> _battlegroundRankCatchUp;
     std::optional<BattlegroundClassTuningLiftConfig> _battlegroundClassTuningLift;
     std::optional<BattlegroundStatTermParityConfig> _battlegroundStatTermParity;

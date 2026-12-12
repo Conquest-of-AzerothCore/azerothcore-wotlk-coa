@@ -163,6 +163,87 @@ void LogoutForgetsAnElapsedCooldown()
     assert(state.TrackedPlayers() == 0);
 }
 
+EventRow ContestRow(EventType type, std::uint32_t entry, std::uint16_t gameEvent)
+{
+    EventRow row = Row(type, entry);
+    row.gameEvent = gameEvent;
+    return row;
+}
+
+void FilterByContestKeepsNormalRowsOutsideEvents()
+{
+    auto const none = [](std::uint16_t) { return false; };
+    std::vector<EventRow> const rows = { Row(EventType::GiantFish, 6364), ContestRow(EventType::GiantFish, 6364, 15) };
+    std::vector<EventRow> const allowed = FilterByContest(rows, none);
+    assert(allowed.size() == 1);
+    assert(allowed.front().gameEvent == 0);
+    assert(!HasActiveContest(rows, none));
+    assert(FilterByContest(std::vector<EventRow>{ ContestRow(EventType::RarePool, 180684, 15) }, none).empty());
+}
+
+void FilterByContestUsesOnlyActiveContestRows()
+{
+    auto const stranglethorn = [](std::uint16_t event) { return event == 15; };
+    std::vector<EventRow> const rows = { Row(EventType::GiantFish, 6364), ContestRow(EventType::GiantFish, 6364, 15),
+        ContestRow(EventType::HostilePull, 1150, 15), ContestRow(EventType::RarePool, 180684, 64) };
+    assert(HasActiveContest(rows, stranglethorn));
+    std::vector<EventRow> const allowed = FilterByContest(rows, stranglethorn);
+    assert(allowed.size() == 2);
+    for (EventRow const& row : allowed)
+        assert(row.gameEvent == 15);
+}
+
+void EffectiveChanceRules()
+{
+    assert(EffectiveChance(5.0f, 0.0f, true) == 5.0f);
+    assert(EffectiveChance(5.0f, 40.0f, true) == 40.0f);
+    assert(EffectiveChance(5.0f, 40.0f, false) == 5.0f);
+    assert(EffectiveChance(5.0f, 0.0f, false) == 5.0f);
+}
+
+void PityDueRules()
+{
+    std::uint32_t const max = std::numeric_limits<std::uint32_t>::max();
+    assert(!PityDue(0, 0));
+    assert(!PityDue(max, 0));
+    assert(!PityDue(0, 3));
+    assert(!PityDue(1, 3));
+    assert(PityDue(2, 3));
+    assert(PityDue(9, 3));
+    assert(PityDue(0, 1));
+    assert(PityDue(max, max));
+}
+
+void MissesCountAndResetOnEvent()
+{
+    PlayerEventState state;
+    assert(state.CatchesWithoutEvent(7) == 0);
+    state.CountMiss(7);
+    state.CountMiss(7);
+    assert(state.CatchesWithoutEvent(7) == 2);
+    assert(state.CatchesWithoutEvent(8) == 0);
+    state.Record(7, 1000);
+    assert(state.CatchesWithoutEvent(7) == 0);
+}
+
+void MissesSaturate()
+{
+    std::uint32_t const max = std::numeric_limits<std::uint32_t>::max();
+    assert(NextMissCount(0) == 1);
+    assert(NextMissCount(max - 1) == max);
+    assert(NextMissCount(max) == max);
+}
+
+void LogoutForgetsMisses()
+{
+    PlayerEventState state;
+    state.CountMiss(7);
+    assert(state.TrackedPlayers() == 1);
+    state.Logout(7, 1000, 60);
+    assert(state.CatchesWithoutEvent(7) == 0);
+    assert(state.TrackedPlayers() == 0);
+}
+
 void IsValidEventTypeRules()
 {
     assert(IsValidEventType(0));
@@ -261,5 +342,12 @@ int main()
     ChooseRewardUsesTheOnlySetColumn();
     PendingKillsTakeOnceAndPrune();
     PendingKillsKeepSameGuidOnOtherMapsApart();
+    FilterByContestKeepsNormalRowsOutsideEvents();
+    FilterByContestUsesOnlyActiveContestRows();
+    EffectiveChanceRules();
+    PityDueRules();
+    MissesCountAndResetOnEvent();
+    MissesSaturate();
+    LogoutForgetsMisses();
     return 0;
 }
