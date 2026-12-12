@@ -21,7 +21,7 @@ def main():
         exe = Path(directory) / 'policy.exe'
         subprocess.run(command(HERE / 'test_policy.cpp', exe), cwd=directory, check=True, timeout=60)
         subprocess.run([str(exe)], cwd=directory, check=True, timeout=15)
-    print('PASS: fishing events pick area rows first, gate hostile pulls by skill and weigh rows')
+    print('PASS: fishing events pick area rows first, gate hostile pulls by skill, weigh rows and choose rewards')
 
 
 if __name__ == '__main__':

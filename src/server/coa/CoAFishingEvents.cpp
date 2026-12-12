@@ -3,8 +3,10 @@
  */
 
 #include "CoAFishingEvents.h"
+#include "AscensionBazaarTokenCap.h"
 #include "Chat.h"
 #include "ChatCommand.h"
+#include "CoAEconomyLog.h"
 #include "CommandScript.h"
 #include "Config.h"
 #include "CreatureAI.h"
@@ -13,9 +15,12 @@
 #include "Field.h"
 #include "GameObject.h"
 #include "GameTime.h"
+#include "Item.h"
 #include "Log.h"
 #include "LootMgr.h"
+#include "Mail.h"
 #include "Map.h"
+#include "ObjectAccessor.h"
 #include "ObjectMgr.h"
 #include "Player.h"
 #include "PlayerScript.h"
@@ -23,6 +28,7 @@
 #include "Random.h"
 #include "TemporarySummon.h"
 #include "Timer.h"
+#include "UnitScript.h"
 #include "WorldScript.h"
 #include "WorldSession.h"
 #include <algorithm>
@@ -33,17 +39,76 @@
 #include <vector>
 
 using namespace Acore::ChatCommands;
+using CoAFishingEventsPolicy::Currency;
 using CoAFishingEventsPolicy::EventRow;
 using CoAFishingEventsPolicy::EventType;
+using CoAFishingEventsPolicy::Reward;
 
 static_assert(CoAFishingEventsPolicy::MaxDurationSeconds == 4294967);
 
 namespace
 {
+    constexpr uint32 RUNE_OF_DESCENSION = 375250;
+    constexpr uint32 TIRAXIS = 900007;
+    constexpr uint64 UNKILLED_HOSTILE_GRACE_SECONDS = 3600;
+
     std::shared_mutex EventsLock;
     std::unordered_map<uint32, std::vector<EventRow>> Events;
 
     CoAFishingEventsPolicy::PlayerEventState PlayerState;
+    CoAFishingEventsPolicy::PendingKills PendingHostileKills;
+
+    uint64 MapKey(Map const* map)
+    {
+        return (uint64(map->GetId()) << 32) | map->GetInstanceId();
+    }
+
+    uint32 GiveRunes(Player* player, uint32 amount)
+    {
+        ItemPosCountVec dest;
+        if (player->CanStoreNewItem(NULL_BAG, NULL_SLOT, dest, RUNE_OF_DESCENSION, amount) == EQUIP_ERR_OK)
+        {
+            Item* runes = player->StoreNewItem(dest, RUNE_OF_DESCENSION, true);
+            if (!runes)
+                return 0;
+            player->SendNewItem(runes, amount, true, false, true);
+            return amount;
+        }
+
+        Item* runes = Item::CreateItem(RUNE_OF_DESCENSION, amount, player);
+        if (!runes)
+            return 0;
+        CharacterDatabaseTransaction trans = CharacterDatabase.BeginTransaction();
+        runes->SaveToDB(trans);
+        MailDraft("Runes of Descension", "Your bags were full, so your Runes of Descension were sent by mail.")
+            .AddItem(runes)
+            .SendMailTo(trans, MailReceiver(player), MailSender(MAIL_CREATURE, TIRAXIS));
+        CharacterDatabase.CommitTransaction(trans);
+        return amount;
+    }
+
+    void PayReward(Player* fisher, EventRow const& row)
+    {
+        std::optional<Reward> const reward = CoAFishingEventsPolicy::ChooseReward(row, rand32());
+        if (!reward)
+            return;
+
+        uint32 itemId = RUNE_OF_DESCENSION;
+        uint32 paid = 0;
+        if (reward->currency == Currency::Tokens)
+        {
+            itemId = AscensionBazaarTokenCap::TOKEN_ITEM;
+            paid = AscensionBazaarTokenCap::Give(fisher, reward->amount);
+            CoAEconomyLog::AddTokensEarned(fisher, int32(paid), CoATokenSource::Other);
+        }
+        else
+            paid = GiveRunes(fisher, reward->amount);
+
+        if (!paid)
+            return;
+        if (ItemTemplate const* item = sObjectMgr->GetItemTemplate(itemId))
+            ChatHandler(fisher->GetSession()).PSendSysMessage("You earned {} {}.", paid, item->Name1);
+    }
 
     uint32 CooldownSeconds()
     {
@@ -105,6 +170,14 @@ namespace
         if (!creature)
             return false;
 
+        if (row.rewardTokens || row.rewardRunes)
+        {
+            uint64 const now = GameTime::GetGameTime().count();
+            PendingHostileKills.Prune(now);
+            PendingHostileKills.Track(creature->GetGUID().GetRawValue(), MapKey(creature->GetMap()),
+                player->GetGUID().GetRawValue(), row, now + row.durationSeconds + UNKILLED_HOSTILE_GRACE_SECONDS);
+        }
+
         if (CreatureAI* ai = creature->AI())
             ai->AttackStart(player);
         ChatHandler(player->GetSession()).PSendSysMessage("{} was pulled from the water!", creatureTemplate->Name);
@@ -135,11 +208,17 @@ namespace
         switch (row.type)
         {
             case EventType::GiantFish:
-                return HookGiantFish(player, bobber, row, areaId, zoneId);
+                if (!HookGiantFish(player, bobber, row, areaId, zoneId))
+                    return false;
+                PayReward(player, row);
+                return true;
             case EventType::HostilePull:
                 return PullHostile(player, bobber, row);
             case EventType::RarePool:
-                return RaisePool(player, bobber, row);
+                if (!RaisePool(player, bobber, row))
+                    return false;
+                PayReward(player, row);
+                return true;
         }
         return false;
     }
@@ -246,6 +325,28 @@ namespace
         }
     };
 
+    class CoAFishingEventsUnitScript final : public UnitScript
+    {
+    public:
+        CoAFishingEventsUnitScript() : UnitScript("CoAFishingEventsUnitScript", true, { UNITHOOK_ON_UNIT_DEATH }) { }
+
+        void OnUnitDeath(Unit* unit, Unit*) override
+        {
+            Creature* creature = unit->ToCreature();
+            if (!creature || !creature->IsSummon())
+                return;
+
+            std::optional<std::pair<uint64, EventRow>> const pending =
+                PendingHostileKills.Take(creature->GetGUID().GetRawValue(), MapKey(creature->GetMap()));
+            if (!pending)
+                return;
+
+            Player* fisher = ObjectAccessor::FindPlayer(ObjectGuid(pending->first));
+            if (fisher && fisher->IsInMap(creature) && creature->isTappedBy(fisher))
+                PayReward(fisher, pending->second);
+        }
+    };
+
     std::optional<EventType> ParseEventType(std::string_view name)
     {
         if (name == "giant")
@@ -276,7 +377,7 @@ namespace
         }
 
         static bool HandleForce(ChatHandler* handler, std::string_view typeName, uint32 entry,
-            Optional<uint32> durationSeconds)
+            Optional<uint32> durationSeconds, Optional<uint32> rewardTokens, Optional<uint32> rewardRunes)
         {
             std::optional<EventType> const type = ParseEventType(typeName);
             if (!type)
@@ -299,7 +400,8 @@ namespace
                 return false;
             }
 
-            CoAFishingEvents::Arm(handler->GetPlayer()->GetGUID(), EventRow{ *type, entry, 1, duration });
+            CoAFishingEvents::Arm(handler->GetPlayer()->GetGUID(), EventRow{ *type, entry, 1, duration,
+                rewardTokens.value_or(0), rewardRunes.value_or(0) });
             handler->SendSysMessage("Fishing event armed for your next catch.");
             return true;
         }
@@ -313,7 +415,8 @@ void CoAFishingEvents::Load()
     std::size_t count = 0;
 
     if (QueryResult result = WorldDatabase.Query(
-        "SELECT `zone_or_area`, `event_type`, `entry`, `weight`, `duration_s` FROM `coa_fishing_event`"))
+        "SELECT `zone_or_area`, `event_type`, `entry`, `weight`, `duration_s`, `reward_tokens`, `reward_runes` "
+        "FROM `coa_fishing_event`"))
     {
         do
         {
@@ -331,7 +434,8 @@ void CoAFishingEvents::Load()
                 continue;
             }
 
-            events[zoneOrArea].push_back({ static_cast<EventType>(type), entry, weight, durationSeconds });
+            events[zoneOrArea].push_back({ static_cast<EventType>(type), entry, weight, durationSeconds,
+                fields[5].Get<uint32>(), fields[6].Get<uint32>() });
             ++count;
         } while (result->NextRow());
     }
@@ -387,5 +491,6 @@ void AddSC_CoAFishingEvents()
 {
     new CoAFishingEventsWorldScript();
     new CoAFishingEventsPlayerScript();
+    new CoAFishingEventsUnitScript();
     new CoAFishingEventsCommands();
 }

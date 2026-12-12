@@ -4,10 +4,13 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <iterator>
 #include <limits>
+#include <map>
 #include <mutex>
 #include <optional>
 #include <unordered_map>
+#include <utility>
 #include <vector>
 
 namespace CoAFishingEventsPolicy
@@ -25,7 +28,32 @@ struct EventRow
     std::uint32_t entry;
     std::uint32_t weight;
     std::uint32_t durationSeconds;
+    std::uint32_t rewardTokens = 0;
+    std::uint32_t rewardRunes = 0;
 };
+
+enum class Currency : std::uint8_t
+{
+    Tokens,
+    Runes
+};
+
+struct Reward
+{
+    Currency currency;
+    std::uint32_t amount;
+};
+
+inline std::optional<Reward> ChooseReward(EventRow const& row, std::uint64_t roll)
+{
+    if (row.rewardTokens && row.rewardRunes)
+        return roll % 2 ? Reward{ Currency::Runes, row.rewardRunes } : Reward{ Currency::Tokens, row.rewardTokens };
+    if (row.rewardTokens)
+        return Reward{ Currency::Tokens, row.rewardTokens };
+    if (row.rewardRunes)
+        return Reward{ Currency::Runes, row.rewardRunes };
+    return std::nullopt;
+}
 
 inline bool IsValidEventType(std::uint32_t value)
 {
@@ -191,6 +219,52 @@ private:
     mutable std::mutex _lock;
     std::unordered_map<std::uint64_t, LastEvent> _lastEventTimes;
     std::unordered_map<std::uint64_t, EventRow> _armed;
+};
+
+class PendingKills
+{
+public:
+    void Track(std::uint64_t creature, std::uint64_t place, std::uint64_t fisher, EventRow const& row,
+        std::uint64_t expiresAt)
+    {
+        std::lock_guard lock(_lock);
+        _kills[{ creature, place }] = Pending{ fisher, row, expiresAt };
+    }
+
+    std::optional<std::pair<std::uint64_t, EventRow>> Take(std::uint64_t creature, std::uint64_t place)
+    {
+        std::lock_guard lock(_lock);
+        auto const found = _kills.find({ creature, place });
+        if (found == _kills.end())
+            return std::nullopt;
+        std::pair<std::uint64_t, EventRow> const taken{ found->second.fisher, found->second.row };
+        _kills.erase(found);
+        return taken;
+    }
+
+    void Prune(std::uint64_t now)
+    {
+        std::lock_guard lock(_lock);
+        for (auto entry = _kills.begin(); entry != _kills.end();)
+            entry = entry->second.expiresAt <= now ? _kills.erase(entry) : std::next(entry);
+    }
+
+    std::size_t Size() const
+    {
+        std::lock_guard lock(_lock);
+        return _kills.size();
+    }
+
+private:
+    struct Pending
+    {
+        std::uint64_t fisher;
+        EventRow row;
+        std::uint64_t expiresAt;
+    };
+
+    mutable std::mutex _lock;
+    std::map<std::pair<std::uint64_t, std::uint64_t>, Pending> _kills;
 };
 }
 

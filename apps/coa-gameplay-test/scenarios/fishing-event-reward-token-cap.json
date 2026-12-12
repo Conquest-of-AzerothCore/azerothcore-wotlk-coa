@@ -1,0 +1,123 @@
+{
+  "schema": 1,
+  "name": "Fishing event rewards: Bazaar Tokens from a fishing event count against the hourly cap",
+  "contract": [
+    "Requires CoA.BazaarTokens.HourlyCap.Amount = 1250 in coa.conf (environment AC_CO_A_BAZAAR_TOKENS_HOURLY_CAP_AMOUNT=1250 on a server without module configs; the default 0 turns the limit off).",
+    "Fishing event tokens are paid through the Bazaar Token hourly cap: an account already at 1250 of 1250 earns none of a giant fish's 2 tokens and is told the limit is reached.",
+    "Nothing earned means no \"You earned\" line.",
+    "hook_fish summons an owned, ready Fishing Bobber (35591) in front of the angler and use_gameobject runs the native catch in GameObject::Use, so the Fishing cast and the water check are not tested."
+  ],
+  "timeout_ms": 90000,
+  "location": {
+    "map": 0,
+    "x": -9617.06,
+    "y": -288.949,
+    "z": 57.3053,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "angler",
+      "race": 1,
+      "class": 22,
+      "level": 10,
+      "security": 2
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let login scripts settle",
+      "ms": 3000
+    },
+    {
+      "action": "set_skill",
+      "label": "SETUP: Fishing 75/75 makes every Elwynn catch succeed",
+      "actor": "angler",
+      "skill": 356,
+      "value": 75,
+      "maximum": 75
+    },
+    {
+      "action": "console",
+      "command": "tokencap set Harnessa 1250"
+    },
+    {
+      "action": "snapshot",
+      "actor": "angler",
+      "metric": "item_count",
+      "item": 975001,
+      "save_as": "tokens_before"
+    },
+    {
+      "action": "command",
+      "actor": "angler",
+      "command": ".fishingevent force giant 6295 0 2 0"
+    },
+    {
+      "action": "hook_fish",
+      "actor": "angler"
+    },
+    {
+      "action": "use_gameobject",
+      "actor": "angler",
+      "entry": 35591
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "loot_slot",
+      "actor": "angler",
+      "item": 6295
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "close_loot",
+      "actor": "angler"
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the giant fish event ran and handed out 15 Pound Mud Snapper (6295)",
+      "actor": "angler",
+      "metric": "item_count",
+      "item": 6295,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: an account at the cap gets none of the event's tokens",
+      "actor": "angler",
+      "metric": "item_count",
+      "item": 975001,
+      "relative_to": "tokens_before",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the angler is told the limit is reached",
+      "actor": "angler",
+      "metric": "system_message_contains",
+      "text": "You have reached the limit of 1250 Bazaar Tokens per hour",
+      "min": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: no reward line for tokens that were not paid",
+      "actor": "angler",
+      "metric": "server_packet_contains",
+      "opcode": 150,
+      "row": 0,
+      "text": "You earned",
+      "equals": 0
+    }
+  ]
+}
