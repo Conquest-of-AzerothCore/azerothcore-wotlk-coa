@@ -1,0 +1,151 @@
+{
+  "schema": 1,
+  "name": "Fishing events: a forced hostile pull summons an attacking creature once",
+  "contract": [
+    "A hostile pull event summons its creature at the bobber, facing the angler, and the creature attacks the angler.",
+    "A forced event is used by exactly one catch: the next catch with CoA.FishingEvents.Enable at its default 0 summons nothing more.",
+    "Durations run from 1 to 4294967 seconds, the most that fits in 32-bit milliseconds.",
+    "hook_fish summons an owned, ready Fishing Bobber (35591) in front of the angler and use_gameobject runs the native catch in GameObject::Use, so the Fishing cast and the water check are not tested."
+  ],
+  "timeout_ms": 90000,
+  "location": {
+    "map": 0,
+    "x": -9617.06,
+    "y": -288.949,
+    "z": 57.3053,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "angler",
+      "race": 1,
+      "class": 22,
+      "level": 10,
+      "security": 2
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let login scripts settle",
+      "ms": 3000
+    },
+    {
+      "action": "set_skill",
+      "label": "SETUP: Fishing 75/75 makes every Elwynn catch succeed",
+      "actor": "angler",
+      "skill": 356,
+      "value": 75,
+      "maximum": 75
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: no Murloc Streamrunner is near Goldshire",
+      "actor": "angler",
+      "metric": "nearby_creature_count",
+      "entry": 735,
+      "equals": 0
+    },
+    {
+      "action": "command",
+      "label": "DISCRIMINATING: a duration whose milliseconds overflow 32 bits is refused",
+      "actor": "angler",
+      "command": ".fishingevent force hostile 735 4294968",
+      "rejected": true
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the refused duration armed nothing",
+      "actor": "angler",
+      "metric": "fishing_event_armed",
+      "equals": 0
+    },
+    {
+      "action": "command",
+      "actor": "angler",
+      "command": ".fishingevent force hostile 735 60"
+    },
+    {
+      "action": "hook_fish",
+      "actor": "angler"
+    },
+    {
+      "action": "use_gameobject",
+      "actor": "angler",
+      "entry": 35591
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "close_loot",
+      "actor": "angler"
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the catch took the armed event",
+      "actor": "angler",
+      "metric": "fishing_event_armed",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the angler is told what was pulled",
+      "actor": "angler",
+      "metric": "server_packet_contains",
+      "opcode": 150,
+      "row": 0,
+      "text": "was pulled from the water",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: one Murloc Streamrunner (735) was pulled from the water",
+      "actor": "angler",
+      "metric": "nearby_creature_count",
+      "entry": 735,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the pulled creature engages the angler",
+      "actor": "angler",
+      "metric": "combat",
+      "equals": 1
+    },
+    {
+      "action": "hook_fish",
+      "actor": "angler"
+    },
+    {
+      "action": "use_gameobject",
+      "actor": "angler",
+      "entry": 35591
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "close_loot",
+      "actor": "angler"
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the forced event was used once",
+      "actor": "angler",
+      "metric": "nearby_creature_count",
+      "entry": 735,
+      "equals": 1
+    }
+  ]
+}

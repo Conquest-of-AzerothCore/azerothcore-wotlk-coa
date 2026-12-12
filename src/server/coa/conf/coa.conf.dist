@@ -1550,6 +1550,13 @@ CoA.ChatLog.IgnoreChannelMessagesStartingWith = "LC1: LCPOI1: LCR1 LCRD1 LCS3; P
 CoA.EconomyLog.Enable = 0
 CoA.EconomyLog.KeepDays = 90
 
+# Turns random fishing events on (1) or off (0).
+CoA.FishingEvents.Enable = 0
+# Percent chance (0-100) that a successful open-water catch triggers an event.
+CoA.FishingEvents.Chance = 0
+# Minimum seconds between two events for the same player; 0 means no cooldown.
+CoA.FishingEvents.CooldownSeconds = 0
+
 # CoA Ping: group pings for clients that announce the ping protocol (opcodes 0x8F8-0x8FE). All reloadable.
 # Enable: 1 relays pings between capable group members; 0 answers HELLO with "disabled".
 CoA.Ping.Enable = 0
