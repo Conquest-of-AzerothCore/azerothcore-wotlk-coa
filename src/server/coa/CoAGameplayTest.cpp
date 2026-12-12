@@ -5050,6 +5050,7 @@ private:
             Require(metric == "aura" || metric == "aura_stacks" || metric == "aura_charges"
                 || metric == "aura_duration_ms" || metric == "aura_amount" || metric == "aura_positive"
                 || metric == "aura_visible" || metric == "aura_sent_icons" || metric == "aura_sent_count"
+                || metric == "aura_sent_group_icons"
                 || metric == "aura_amplitude_ms" || metric == "aura_crit_chance" || metric == "aura_script_value",
                 "Unknown aura metric");
             Require(sSpellMgr->GetSpellInfo(spell) != nullptr, "Unknown aura spell");
@@ -5075,6 +5076,38 @@ private:
                     sentCount = data.read<uint8>();
                 }
                 return metric == "aura_sent_icons" ? icons : sentCount;
+            }
+            if (metric == "aura_sent_group_icons")
+            {
+                Player* member = unit->ToPlayer();
+                Require(member != nullptr, "aura_sent_group_icons requires a player");
+                member->SetGroupUpdateFlag(GROUP_UPDATE_FLAG_AURAS);
+                for (uint8 slot = 0; slot < MAX_AURAS_GROUP_UPDATE; ++slot)
+                    member->SetAuraUpdateMaskForRaid(slot);
+                WorldPacket data;
+                member->GetSession()->BuildPartyMemberStatsChangedPacket(member, &data);
+                uint64 memberGuid = 0;
+                data.readPackGUID(memberGuid);
+                uint32 const mask = data.read<uint32>();
+                static constexpr std::array<std::pair<uint32, uint8>, 9> LEADING_FIELDS = {{
+                    { GROUP_UPDATE_FLAG_STATUS, 2 }, { GROUP_UPDATE_FLAG_CUR_HP, 4 }, { GROUP_UPDATE_FLAG_MAX_HP, 4 },
+                    { GROUP_UPDATE_FLAG_POWER_TYPE, 1 }, { GROUP_UPDATE_FLAG_CUR_POWER, 2 },
+                    { GROUP_UPDATE_FLAG_MAX_POWER, 2 }, { GROUP_UPDATE_FLAG_LEVEL, 2 }, { GROUP_UPDATE_FLAG_ZONE, 2 },
+                    { GROUP_UPDATE_FLAG_POSITION, 4 } }};
+                for (auto const& [flag, size] : LEADING_FIELDS)
+                    if (mask & flag)
+                        data.read_skip(size);
+                uint64 const listed = data.read<uint64>();
+                uint32 icons = 0;
+                for (uint8 slot = 0; slot < MAX_AURAS_GROUP_UPDATE; ++slot)
+                {
+                    if (!(listed & (uint64(1) << slot)))
+                        continue;
+                    if (data.read<uint32>() == spell)
+                        ++icons;
+                    data.read_skip<uint8>();
+                }
+                return icons;
             }
             Aura* aura = unit->GetAura(spell, caster);
             if (metric == "aura")

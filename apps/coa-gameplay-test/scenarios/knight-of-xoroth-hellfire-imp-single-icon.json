@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "Knight of Xoroth Hellfire Imp auras show as one buff icon that counts the imps",
-  "contract": "Every Hellfire Imp (creature 50301) puts its own Hellfire Imp aura (805916, three SPELL_EFFECT_APPLY_AREA_AURA_OWNER effects, cost modifier flat -150 on Call: Hellfire Abyssal 805074) on the knight, and those auras stay separate applications so every per-imp effect keeps adding up. Requested display: the buff bar shows one Hellfire Imp icon with the number of imps as its stack count instead of one icon per imp (which is what Ascension shows, see #12329). Expected: the aura update entries the server builds for the knight's 805916 applications contain exactly one icon whatever the number of imps, and its count equals the number of imps (1, then 2, then 1 again once the first imp's 12 sec run out about 5 sec before the second's); the knight's applied auras still grow by exactly 1 with the second imp, and Call: Hellfire Abyssal costs 850 with one imp, 700 with two, 850 with one left and 1000 with none. With no imp no icon is sent. Deterministic: no proc or roll is involved.",
+  "contract": "Every Hellfire Imp (creature 50301) puts its own Hellfire Imp aura (805916, three SPELL_EFFECT_APPLY_AREA_AURA_OWNER effects, cost modifier flat -150 on Call: Hellfire Abyssal 805074) on the knight, and those auras stay separate applications so every per-imp effect keeps adding up. Requested display: the buff bar shows one Hellfire Imp icon with the number of imps as its stack count instead of one icon per imp (which is what Ascension shows, see #12329). Expected: the aura update entries the server builds for the knight's 805916 applications contain exactly one icon whatever the number of imps, and its count equals the number of imps (1, then 2, then 1 again once the first imp's 12 sec run out about 5 sec before the second's); the knight's applied auras still grow by exactly 1 with the second imp, and Call: Hellfire Abyssal costs 850 with one imp, 700 with two, 850 with one left and 1000 with none. The party member stats update for out-of-range group members has no stack field, so it lists Hellfire Imp once whatever the number of imps. With no imp no icon is sent. Deterministic: no proc or roll is involved.",
   "timeout_ms": 60000,
   "players": [
     {
@@ -81,6 +81,14 @@
       "label": "CONTRACT: one imp sends one Hellfire Imp icon",
       "actor": "knight",
       "metric": "aura_sent_icons",
+      "spell": 805916,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: one imp lists Hellfire Imp once for out-of-range group members",
+      "actor": "knight",
+      "metric": "aura_sent_group_icons",
       "spell": 805916,
       "equals": 1
     },
@@ -166,6 +174,14 @@
     },
     {
       "action": "assert",
+      "label": "CONTRACT: two imps still list Hellfire Imp once for out-of-range group members",
+      "actor": "knight",
+      "metric": "aura_sent_group_icons",
+      "spell": 805916,
+      "equals": 1
+    },
+    {
+      "action": "assert",
       "label": "CONTRACT: two imps lower Call: Hellfire Abyssal by 30 Rage",
       "actor": "knight",
       "metric": "spell_power_cost",
@@ -202,6 +218,14 @@
     },
     {
       "action": "assert",
+      "label": "CONTRACT: the remaining imp's aura is the one listed for group members",
+      "actor": "knight",
+      "metric": "aura_sent_group_icons",
+      "spell": 805916,
+      "equals": 1
+    },
+    {
+      "action": "assert",
       "label": "CONTRACT: one imp left lowers the cost by 15 Rage",
       "actor": "knight",
       "metric": "spell_power_cost",
@@ -226,6 +250,14 @@
       "spell": 805916,
       "equals": 0,
       "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: no Hellfire Imp is listed for group members without imps",
+      "actor": "knight",
+      "metric": "aura_sent_group_icons",
+      "spell": 805916,
+      "equals": 0
     },
     {
       "action": "assert",

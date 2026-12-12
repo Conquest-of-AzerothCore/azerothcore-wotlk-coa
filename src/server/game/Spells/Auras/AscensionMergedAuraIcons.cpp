@@ -49,6 +49,7 @@ void RefreshShownIcon(AuraApplication const& changed)
         if (visible == &changed || visible->GetBase()->GetId() != spellId)
             continue;
         visible->SetNeedClientUpdate();
+        changed.GetTarget()->UpdateAuraForGroup(visible->GetSlot());
         return;
     }
 }
