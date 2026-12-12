@@ -193,6 +193,7 @@ struct Player
     ActionButton const* GetActionButton(uint8) { return nullptr; }
     void addActionButton(uint8, uint32, uint8) { }
     void SendInitialActionButtons() const { }
+    bool IsActionButtonsBatchActive() const { return false; }
     void _SaveSpells(CharacterDatabaseTransaction);
     void SetTemporarySpellReplacement(uint32, uint32, bool = true);
     void SetTemporarySpellReplacements(std::vector<TemporarySpellReplacementChange> const& changes);
