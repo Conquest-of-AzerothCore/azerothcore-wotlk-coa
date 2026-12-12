@@ -5,7 +5,7 @@
     "all": {
       "arguments": [],
       "files": {
-        "manifest.json": "85a288ef814f10f7de842e71f02e48c9b91765ca6c080fc691931b003dc6f796",
+        "manifest.json": "b14683518f5d3fd8d7a2532616f52b0d2ae666632bde084ab8bb0c3579b4ff3c",
         "scenarios/conformance-tinker-behaviour-300636-metric-delta-heavy-bomb.json": "d58178f5b897004031c98b43294b3057e4173edf6decac937a4630608ab76ccd",
         "scenarios/conformance-tinker-behaviour-300636-metric-delta-heavy-slow-lasts.json": "c6fe89a7e821db5d4a3dab30c09691b1b81ed373bbde49fbfbb85cd263e58ca1",
         "scenarios/conformance-tinker-behaviour-300636-metric-delta-heavy-slow-speed.json": "b69802feda0a5a600606c456bde6290198a91b2714fb22ae29f7e0a9cd9bf035",
@@ -955,8 +955,8 @@
         "scenarios/conformance-tinker-behaviour-653273-metric-delta-brilliance-gone.json": "a5fd04d77db51503958f2400839e5325f64b089ab7acd60fda477646a42838f0",
         "scenarios/conformance-tinker-behaviour-653273-metric-delta-brilliance-held.json": "359402611480b060c283dfe46bf4a23df1629121dc9cf844a9a5c3ffed83e928",
         "scenarios/conformance-tinker-behaviour-653273-metric-delta-duration.json": "67804e57630cf5e833c16368a9c026f07b4ee9a0b121ec55b9b46b5a7f83074a",
-        "scenarios/conformance-tinker-behaviour-653273-metric-delta-mana-drain-rap.json": "2d57c2494f81354f6a442ac948bb31277f0a30ddbae87920619b871b2b54d161",
-        "scenarios/conformance-tinker-behaviour-653273-metric-delta-mana-drain.json": "f16e2cf41c07380bf50879c0fbc47df7f6f6f10d7a31da087f2c03627259150f",
+        "scenarios/conformance-tinker-behaviour-653273-metric-delta-mana-drain-rap.json": "d3f657a87f3f22cfb4b8d89898aa0889879966ebd52eb597bfb2525d05b706f3",
+        "scenarios/conformance-tinker-behaviour-653273-metric-delta-mana-drain.json": "307af9d9bf8d44133c560c68f8c13e36964978f0b5644e719b94d2f15caab0c6",
         "scenarios/conformance-tinker-behaviour-653273-metric-delta-range.json": "2d7b2282085d1eb5a8328ed4fe575a5485e38b64a8647ecf892155d210fbc592",
         "scenarios/conformance-tinker-behaviour-675204-metric-delta-cloak-lasts.json": "c4ab19453d96f92bade2b2de15e16631dc886976209a17053acf3f85b2696c3f",
         "scenarios/conformance-tinker-behaviour-675204-metric-delta-cloak-radius.json": "b210579f51025f57bb765ab3a0eea45c9b29e61213d432e4be565d7ca0d6ccb7",
@@ -1380,7 +1380,7 @@
         "scenarios/conformance-tinker-behaviour-805314-metric-delta-tracer-cap.json": "3dd6a0afde09ac9c2f57f29a1559fb9c1bddd155756d26c5964753015091feda",
         "scenarios/conformance-tinker-behaviour-805314-script-hit-rocket-hit-ap.json": "20a8b06b687741ea9b06e58ff26cd25ce6f520f8d237538e9ebfa0a3d2b85116",
         "scenarios/conformance-tinker-behaviour-805314-script-hit-rocket-hit.json": "9b99e9b44e755f39860c44df2869ff941e0e1dee6378ed21704c2754d4eed623",
-        "scenarios/conformance-tinker-behaviour-805315-metric-delta-napalm-heal-taken.json": "b38f9156cd2be70796b7b0db3867a3d972eb859556476839198fb81b78d63d50",
+        "scenarios/conformance-tinker-behaviour-805315-metric-delta-napalm-heal-taken.json": "e0ae6dc20464a0ce499955a8b1c1cbd8a0fec5319e52ef810a047063d1b9b77e",
         "scenarios/conformance-tinker-behaviour-805519-hit-ratio-summon-hit-part-1.json": "c175de0c1bd26f9c32e679ce221a88a7094f8a5edfbf53dbce70f2e327e59db8",
         "scenarios/conformance-tinker-behaviour-805519-hit-ratio-summon-hit-part-2.json": "197dc0293139e592787e7abd225537344b75f9328690d4e2fe544c25814108b6",
         "scenarios/conformance-tinker-behaviour-805519-metric-delta-summon-vuln.json": "013bfc8aa05b49d67bc2d1c17574f4a8f6f236faf14de42bdacf3e299781ab89",

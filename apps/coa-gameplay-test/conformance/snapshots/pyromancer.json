@@ -5,7 +5,7 @@
     "all": {
       "arguments": [],
       "files": {
-        "manifest.json": "b053607fe54be807e2bed6fd5a9773017f08d30c58e49ec62c68aefa40e5f3a7",
+        "manifest.json": "0f80a7a369fbe4007d731e5d6ef9b338cdffcda75f79edfa56632aebdd07ff08",
         "scenarios/conformance-pyromancer-behaviour-1119751-exclusivity-descensions.json": "e4b271ccafbc16d476c371194840ccc069a59f85d3852dca46b49335113b5b24",
         "scenarios/conformance-pyromancer-behaviour-1119751-metric-delta-one-descension-reverse.json": "ce6a4f531b197fde5999433aa548db48f7f83e7a349392cf1b26e4da798e0550",
         "scenarios/conformance-pyromancer-behaviour-1119751-metric-delta-party-reach.json": "c7df9ea4e73c9c9f8aa2c89362d7536a970bb925196f6ed9efd4a98a602b0be6",
@@ -347,8 +347,8 @@
         "scenarios/conformance-pyromancer-behaviour-535508-metric-delta-held.json": "fedad9da52affbab020a36d1daa7f1505ef7eaf779e795ca0f886994e88ec43b",
         "scenarios/conformance-pyromancer-behaviour-535508-metric-delta-keep-direct-small.json": "b0ed4000def3dde1aad949fa5dde4d7be3735c5646116177e72b0d146b16442e",
         "scenarios/conformance-pyromancer-behaviour-535508-metric-delta-rooted.json": "48adf70560342ff7e0192654101316125403893fc66ed924a044f428e0e15e33",
-        "scenarios/conformance-pyromancer-behaviour-535508-metric-delta-second-frees-first.json": "1165d4331542bec28194483d18a5d1941f0fb944a64f6630ced63886a9208111",
-        "scenarios/conformance-pyromancer-behaviour-535508-metric-delta-second-holds.json": "0c7cc3898aecd10c7489985270841b155959f0d7ced6e280eb12b9a3517e88a0",
+        "scenarios/conformance-pyromancer-behaviour-535508-metric-delta-second-frees-first.json": "8aa3175b210b90acec33fac1b6809f14ab9afee4abb511643c68bd0ba4ed0aba",
+        "scenarios/conformance-pyromancer-behaviour-535508-metric-delta-second-holds.json": "c694e27973826642d987089f14bfc0687c2b0b9ef62bab122c428e89b78b3f77",
         "scenarios/conformance-pyromancer-behaviour-535508-metric-delta-tick.json": "1b3273f75697dc15bac2625c677b0d883d88c1fbe75a9eca1a79a655e0b04202",
         "scenarios/conformance-pyromancer-behaviour-538441-flat-chance-rate-rate-part-1.json": "1acc2cd84e65a77a87350a317bd28e36552180317176e7f0901076d454e1bf97",
         "scenarios/conformance-pyromancer-behaviour-538441-flat-chance-rate-rate-part-10.json": "e80b7841af2568274012d882909e59424bae8ef92e1cd97ea6475e01c8b8af4e",
@@ -1497,7 +1497,7 @@
         "scenarios/conformance-pyromancer-behaviour-806148-metric-delta-keep-direct-small.json": "e8c750fe72dff8ee06e719ee7b1fac0887311130566d561a7bf63aa927a39a30",
         "scenarios/conformance-pyromancer-behaviour-806148-metric-delta-sleep-aura.json": "2eba6754f3b99276be63d5c642ec85cceba2b61a6a09f6b050cf272f87575cf9",
         "scenarios/conformance-pyromancer-behaviour-806148-metric-delta-sleep-lasts.json": "0831477610d744925a991c69e8f3872f9fb98599e1916681366373d9eb0dffbe",
-        "scenarios/conformance-pyromancer-behaviour-806148-metric-delta-sleep-player-lasts.json": "d1ea0ca58b0706cead4216980003868866957f46e4c6d67d0b7e1bce719a8b01",
+        "scenarios/conformance-pyromancer-behaviour-806148-metric-delta-sleep-player-lasts.json": "6ce0ab7de0a7f0fc2fd63e32e3fca4c149e7ddb3bfbee506aca9f47a89db1007",
         "scenarios/conformance-pyromancer-behaviour-806736-flat-chance-rate-rate-part-1.json": "d13ad97a96daa5ef781c5fb0691386a822d994b1da69dbbf1bef9d15bcb09df0",
         "scenarios/conformance-pyromancer-behaviour-806736-flat-chance-rate-rate-part-10.json": "26335a9676b77933602df7e381885db7f8490a8e5cecee94cfbeb3f54885b40d",
         "scenarios/conformance-pyromancer-behaviour-806736-flat-chance-rate-rate-part-11.json": "c1c3d6a5347bc2a8b59ec81a9330b7475d45d66aa1cfd97450d84a558548105e",
