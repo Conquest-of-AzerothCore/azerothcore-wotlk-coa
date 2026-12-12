@@ -1,0 +1,255 @@
+{
+  "schema": 1,
+  "name": "Entering Town: duel hits do not reset the timer",
+  "contract": [
+    "Entering Town 999119 (\"You are entering a safe zone. If you are not attacked before this duration ends, your",
+    "PvP Flag will be removed.\") is refreshed by player damage, but by the PR author's ruling (2026-12-12) not by",
+    "damage between duel opponents: a duel is not PvP. Two War Mode 1004119 Humans arrive in Goldshire (area 87,",
+    "an Alliance town in coa_entering_town), and one of them is unflagged by Entering Town. They duel (Duel 7266,",
+    "accepted with CMSG_DUEL_ACCEPTED). The unflagged Human switches PvP on again, which starts a fresh Entering",
+    "Town, and the other one keeps hitting it in the duel. Discriminating: the duel hits land every swing, yet",
+    "the aura still runs out and the Human is unflagged within 7 s. Before the fix each hit reset the 5 s aura",
+    "and kept it flagged for as long as the duel went on."
+  ],
+  "timeout_ms": 90000,
+  "players": [
+    {
+      "id": "challenger",
+      "race": 1,
+      "class": 1,
+      "level": 80,
+      "melee_hit_rating": 600,
+      "expertise_rating": 600
+    },
+    {
+      "id": "dueler",
+      "race": 1,
+      "class": 1,
+      "level": 80
+    }
+  ],
+  "location": {
+    "map": 0,
+    "x": -9617.06,
+    "y": -288.949,
+    "z": 57.3053,
+    "o": 0
+  },
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let login scripts settle",
+      "ms": 3000
+    },
+    {
+      "action": "set_aura",
+      "actor": "challenger",
+      "spell": 9931032,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "challenger",
+      "spell": 1004119,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "challenger",
+      "spell": 1004019,
+      "stacks": 0
+    },
+    {
+      "action": "pvp",
+      "actor": "challenger",
+      "enabled": true
+    },
+    {
+      "action": "set_aura",
+      "actor": "dueler",
+      "spell": 9931032,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "dueler",
+      "spell": 1004119,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "dueler",
+      "spell": 1004019,
+      "stacks": 0
+    },
+    {
+      "action": "pvp",
+      "actor": "dueler",
+      "enabled": true
+    },
+    {
+      "action": "teleport",
+      "actor": "challenger",
+      "map": 0,
+      "x": -9451.3,
+      "y": 62.8,
+      "z": 55.9,
+      "o": 0,
+      "label": "Two War Mode Humans arrive in Goldshire"
+    },
+    {
+      "action": "teleport",
+      "actor": "dueler",
+      "map": 0,
+      "x": -9449.3,
+      "y": 62.8,
+      "z": 55.9,
+      "o": 3.14159
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Entering Town starts for the dueler",
+      "actor": "dueler",
+      "metric": "aura",
+      "spell": 999119,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: and unflags it",
+      "actor": "dueler",
+      "metric": "pvp_flagged",
+      "equals": 0,
+      "within_ms": 7000
+    },
+    {
+      "action": "set_health",
+      "actor": "challenger",
+      "maximum": 1000000,
+      "value": 1000000
+    },
+    {
+      "action": "set_health",
+      "actor": "dueler",
+      "maximum": 1000000,
+      "value": 1000000
+    },
+    {
+      "action": "set_combat_avoidance",
+      "actor": "dueler",
+      "dodge": 0,
+      "parry": 0
+    },
+    {
+      "action": "learn",
+      "actor": "challenger",
+      "spell": 7266
+    },
+    {
+      "action": "cast",
+      "label": "The challenger asks for a duel",
+      "actor": "challenger",
+      "spell": 7266,
+      "target": "dueler"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the dueler is asked to duel",
+      "actor": "dueler",
+      "metric": "server_packets",
+      "opcode": 359,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "client_packet",
+      "label": "The dueler accepts (CMSG_DUEL_ACCEPTED)",
+      "actor": "dueler",
+      "opcode": 364,
+      "consumed": false,
+      "fields": [
+        {
+          "duel_arbiter": "dueler"
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the duel counts down",
+      "actor": "dueler",
+      "metric": "server_packets",
+      "opcode": 695,
+      "equals": 1
+    },
+    {
+      "action": "wait",
+      "label": "Let the duel countdown finish",
+      "ms": 4000
+    },
+    {
+      "action": "pvp",
+      "label": "The dueler switches PvP on again",
+      "actor": "dueler",
+      "enabled": true
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: a fresh Entering Town starts",
+      "actor": "dueler",
+      "metric": "aura",
+      "spell": 999119,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "snapshot",
+      "actor": "challenger",
+      "metric": "melee_damage_count",
+      "save_as": "duel_swings"
+    },
+    {
+      "action": "attack",
+      "label": "The challenger keeps hitting the dueler in the duel",
+      "actor": "challenger",
+      "target": "dueler"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the duel hits land while the aura runs",
+      "actor": "challenger",
+      "metric": "melee_damage_count",
+      "relative_to": "duel_swings",
+      "min": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: duel hits do not reset Entering Town: the dueler is unflagged",
+      "actor": "dueler",
+      "metric": "pvp_flagged",
+      "equals": 0,
+      "within_ms": 7000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: and the aura has run out",
+      "actor": "dueler",
+      "metric": "aura",
+      "spell": 999119,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the challenger was still hitting",
+      "actor": "challenger",
+      "metric": "melee_damage_count",
+      "relative_to": "duel_swings",
+      "min": 2
+    },
+    {
+      "action": "stop_attack",
+      "actor": "challenger"
+    }
+  ]
+}

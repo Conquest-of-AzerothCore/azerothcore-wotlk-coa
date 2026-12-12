@@ -166,6 +166,11 @@ void SyncEnteringTown(Player* player)
         StartEnteringTown(player);
 }
 
+bool InDuelWith(Player const* player, Player const* opponent)
+{
+    return player->duel && player->duel->Opponent == opponent && player->duel->State == DUEL_STATE_IN_PROGRESS;
+}
+
 void SyncAfterUpdate(Player* player)
 {
     ObjectGuid const guid = player->GetGUID();
@@ -186,16 +191,19 @@ class AscensionEnteringTownUnit final : public UnitScript
 {
 public:
     AscensionEnteringTownUnit() : UnitScript("AscensionEnteringTownUnit", true,
-        {UNITHOOK_ON_DAMAGE, UNITHOOK_ON_AURA_APPLY, UNITHOOK_ON_AURA_REMOVE, UNITHOOK_ON_UNIT_EXIT_COMBAT}) { }
+        {UNITHOOK_DEAL_DAMAGE, UNITHOOK_ON_AURA_APPLY, UNITHOOK_ON_AURA_REMOVE, UNITHOOK_ON_UNIT_EXIT_COMBAT}) { }
 
-    void OnDamage(Unit* attacker, Unit* victim, uint32& damage) override
+    uint32 DealDamage(Unit* attacker, Unit* victim, uint32 damage, DamageEffectType damageType,
+        std::optional<uint32>* /*scriptHealthLeechDamage*/) override
     {
         Player* victimPlayer = victim->ToPlayer();
         Player* attackerPlayer = attacker ? attacker->GetCharmerOrOwnerPlayerOrPlayerItself() : nullptr;
-        if (!damage || !victimPlayer || !attackerPlayer || attackerPlayer == victimPlayer)
-            return;
+        if (!damage || damageType == DOT || damageType == SELF_DAMAGE || !victimPlayer || !attackerPlayer ||
+            attackerPlayer == victimPlayer || InDuelWith(victimPlayer, attackerPlayer))
+            return damage;
         if (Aura* aura = victimPlayer->GetAura(SPELL_ENTERING_TOWN))
             aura->RefreshDuration();
+        return damage;
     }
 
     void OnAuraApply(Unit* unit, Aura* aura) override
