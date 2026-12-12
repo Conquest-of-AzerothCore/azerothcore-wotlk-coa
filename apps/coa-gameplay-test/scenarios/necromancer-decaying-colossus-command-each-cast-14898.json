@@ -5,8 +5,9 @@
     "Issue #14898 (and #12835): the Decaying Colossus (500989, creature 50115) answered Command: Undead 504868",
     "three seconds late, and every further Command inside those three seconds restarted the wait, so Bone Smash",
     "505229 never came while Command was used on its 1.5 s global cooldown. No tooltip or ruling names a delay.",
-    "The Colossus now casts Bone Smash when the Command arrives. Two Commands 1.6 s apart give two Bone Smashes,",
-    "each within a second of its Command, and both hit the golem. Control: no Bone Smash before the first one."
+    "The Colossus now casts Bone Smash when the Command arrives. Three Commands 1.6 s apart give three Bone",
+    "Smashes, each within a second of its Command, and at least one lands (Bone Smash is a melee attack that a",
+    "miss, dodge or parry can stop; all three stopped is well under 1%). Control: no Bone Smash before the first."
   ],
   "timeout_ms": 120000,
   "location": {"map": 0, "x": -8949.95, "y": -132.493, "z": 83.5312, "o": 0},
@@ -27,14 +28,21 @@
     {"action": "wait", "ms": 2000},
     {"action": "assert", "label": "CONTROL: no Bone Smash without a Command", "actor": "n",
      "metric": "spell_go_count", "spell": 505229, "entry": 50115, "equals": 0},
+    {"action": "set_power", "actor": "n", "power": 6, "value": 1000},
     {"action": "cast", "actor": "n", "spell": 504868, "target": "g", "label": "Command: Undead"},
     {"action": "assert", "label": "the first Command gives a Bone Smash at once", "actor": "n",
      "metric": "spell_go_count", "spell": 505229, "entry": 50115, "equals": 1, "within_ms": 1000},
     {"action": "wait", "ms": 1600},
+    {"action": "set_power", "actor": "n", "power": 6, "value": 1000},
     {"action": "cast", "actor": "n", "spell": 504868, "target": "g", "label": "Command: Undead again"},
     {"action": "assert", "label": "the second Command gives a second Bone Smash", "actor": "n",
      "metric": "spell_go_count", "spell": 505229, "entry": 50115, "equals": 2, "within_ms": 1000},
-    {"action": "assert", "label": "both Bone Smashes hit the golem", "actor": "n", "metric": "spell_damage_count",
-     "caster_entry": 50115, "spell": 505229, "target": "g", "min": 2, "within_ms": 2000}
+    {"action": "wait", "ms": 1600},
+    {"action": "set_power", "actor": "n", "power": 6, "value": 1000},
+    {"action": "cast", "actor": "n", "spell": 504868, "target": "g", "label": "Command: Undead a third time"},
+    {"action": "assert", "label": "the third Command gives a third Bone Smash", "actor": "n",
+     "metric": "spell_go_count", "spell": 505229, "entry": 50115, "equals": 3, "within_ms": 1000},
+    {"action": "assert", "label": "Bone Smash lands on the golem", "actor": "n", "metric": "spell_damage_count",
+     "caster_entry": 50115, "spell": 505229, "target": "g", "min": 1, "within_ms": 2000}
   ]
 }

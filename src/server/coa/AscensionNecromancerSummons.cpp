@@ -814,6 +814,9 @@ class npc_ascension_necromancer : public ScriptedAI
                 if (Unit* victim = me->GetVictim();
                     victim && (!InReach(me, victim) || !WithinOwnerLeash(player, victim)))
                     me->AttackStop();
+                if (Unit* focus = ObjectAccessor::GetUnit(*me, State(player).focus);
+                    !focus || !player->IsValidAttackTarget(focus))
+                    State(player).focus.Clear();
                 if (passive)
                 {
                     me->AttackStop();
@@ -826,11 +829,6 @@ class npc_ascension_necromancer : public ScriptedAI
                 else if (!me->GetVictim() && me->GetEntry() != 523032)
                 {
                     Unit* target = ObjectAccessor::GetUnit(*me, State(player).focus);
-                    if (!target || !player->IsValidAttackTarget(target))
-                    {
-                        State(player).focus.Clear();
-                        target = nullptr;
-                    }
                     if (!target || !InReach(me, target) || !WithinOwnerLeash(player, target))
                         target = player->GetVictim();
                     if (!target && !player->getAttackers().empty())
@@ -842,7 +840,7 @@ class npc_ascension_necromancer : public ScriptedAI
                                 target = unit;
                                 break;
                             }
-                    if (target)
+                    if (target && WithinOwnerLeash(player, target))
                         AttackStart(target);
                     if (!me->GetVictim() && Follows(me->GetEntry()))
                         Regroup(player);

@@ -27,6 +27,8 @@
     {"action": "cast", "actor": "n", "spell": 504868, "target": "d", "label": "Command: Undead"},
     {"action": "assert", "label": "SETUP: the Command was cast", "actor": "n", "metric": "cast_failure",
      "spell": 504868, "equals": 0},
+    {"action": "assert", "label": "SETUP: the Command went off", "actor": "n", "metric": "spell_go_count",
+     "spell": 504868, "equals": 1, "within_ms": 1000},
     {"action": "wait", "ms": 1500},
     {"action": "assert", "label": "the zombies did not charge into the golem", "actor": "n",
      "metric": "owned_creature_count", "entry": 523032, "equals": 6},

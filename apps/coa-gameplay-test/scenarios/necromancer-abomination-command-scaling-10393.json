@@ -8,7 +8,8 @@
     "148, and too high at level 80. The Abomination now casts Zombie Plague 504022 natively and adds Command:",
     "Expel Plague's amount (505223 effect 2: 39 + 1 + 3 per level above its base) once. A level 35 Necromancer's",
     "Animated Zombie pulses the plain Zombie Plague on a golem and the Abomination is commanded twice: the",
-    "smallest Command hit is 100 to 165 (134 measured; the double scaling gave about 63, #13812).",
+    "smallest Command hit is 100 to 165 (134 measured; the double scaling gave about 63, #13812) and the largest",
+    "at most 230 (a 1.5x spell crit of 134 is 201; a hit with the amount added twice would be about 268).",
     "Control: the plain pulse is 20 to 60."
   ],
   "timeout_ms": 120000,
@@ -28,6 +29,10 @@
     {"action": "learn", "actor": "n", "spell": 525379},
     {"action": "assert", "label": "SETUP: Life Force capacity is 4", "actor": "n", "metric": "aura_stacks",
      "spell": 805011, "equals": 4, "within_ms": 3000},
+    {"action": "assert", "label": "SETUP: the golem keeps its maximum health", "actor": "g", "metric": "max_health",
+     "equals": 5000000},
+    {"action": "assert", "label": "SETUP: the golem is level 35", "actor": "g", "metric": "level", "equals": 35},
+    {"action": "assert", "label": "SETUP: the Necromancer is level 35", "actor": "n", "metric": "level", "equals": 35},
     {"action": "cast", "actor": "n", "spell": 500335, "label": "Raise: Abomination"},
     {"action": "assert", "label": "SETUP: one Abomination", "actor": "n", "metric": "owned_creature_count",
      "entry": 50068, "equals": 1, "within_ms": 5000},
@@ -52,6 +57,8 @@
     {"action": "assert", "label": "SETUP: the second Command hits too", "actor": "n", "metric": "spell_damage_count",
      "spell": 504022, "caster_entry": 50068, "target": "g", "min": 2, "within_ms": 5000},
     {"action": "assert", "label": "the Command adds Expel Plague's amount once", "actor": "n",
-     "metric": "spell_damage_min", "spell": 504022, "caster_entry": 50068, "target": "g", "min": 100, "max": 165}
+     "metric": "spell_damage_min", "spell": 504022, "caster_entry": 50068, "target": "g", "min": 100, "max": 165},
+    {"action": "assert", "label": "no Command hit is scaled twice", "actor": "n", "metric": "spell_damage_max",
+     "spell": 504022, "caster_entry": 50068, "target": "g", "min": 100, "max": 230}
   ]
 }
