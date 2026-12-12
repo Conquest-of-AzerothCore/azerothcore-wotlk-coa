@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "Mercenary for Hire! and High-Risk: a Human Mercenary on the Horde side of a cross-faction battleground fights for the Horde",
-  "contract": "Mercenary for Hire! and High-Risk are open-world states; inside a battleground the battleground team decides the player's faction. A Human High-Risk Mercenary whom cross-faction queueing places on the Horde side of Warsong Gulch keeps Mercenary for Hire! but it has no effect there, and High-Risk turns itself off and is remembered: the server and their own client give them the Horde faction and the two can attack each other. Back outside, High-Risk returns and the Mercenary is an Outlaw again: a same-faction High-Risk player can attack them and receives faction 1163. Rendering and banner or flag clicks are untested.",
+  "contract": "Mercenary for Hire! and High-Risk are open-world states; inside a battleground the battleground team decides the player's faction. A Human High-Risk Mercenary whom cross-faction queueing places on the Horde side of Warsong Gulch keeps Mercenary for Hire! but it has no effect there, and High-Risk turns itself off and is remembered: the server and their own client give them the Horde faction and the two can attack each other. Back outside, High-Risk returns and the Mercenary is an Outlaw again: a same-faction High-Risk player can attack them and receives faction 1163. Rendering and banner or flag clicks are untested. The open-world attack checks are made in open Elwynn, and the Mercenary queues from Stormwind as before: in Stormwind, Entering Town 999119 makes a High-Risk player and a Mercenary safe after 5 s (the PR author's rulings, 2026-12-02).",
   "timeout_ms": 180000,
   "players": [
     {
@@ -106,12 +106,42 @@
       "within_ms": 5000
     },
     {
+      "action": "teleport",
+      "label": "Both step out into open Elwynn, where Entering Town does not make them safe",
+      "actor": "mercenary",
+      "map": 0,
+      "x": -9617.06,
+      "y": -288.949,
+      "z": 57.3053,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "actor": "observer",
+      "map": 0,
+      "x": -9617.06,
+      "y": -288.949,
+      "z": 57.3053,
+      "o": 0
+    },
+    {
       "action": "assert",
       "label": "The same-faction High-Risk player can attack the Mercenary",
       "actor": "observer",
       "metric": "can_attack",
       "target": "mercenary",
-      "equals": 1
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "teleport",
+      "label": "The Mercenary goes back to Stormwind to queue, as before",
+      "actor": "mercenary",
+      "map": 0,
+      "x": -8809.6,
+      "y": 625.0,
+      "z": 94.979,
+      "o": 2.1
     },
     {
       "action": "client_packet",
@@ -364,6 +394,25 @@
       "source": "core.ruleset.high_risk_suspended",
       "index": 0,
       "equals": 0
+    },
+    {
+      "action": "teleport",
+      "label": "Back from the battleground, both step out into open Elwynn again",
+      "actor": "mercenary",
+      "map": 0,
+      "x": -9617.06,
+      "y": -288.949,
+      "z": 57.3053,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "actor": "observer",
+      "map": 0,
+      "x": -9617.06,
+      "y": -288.949,
+      "z": 57.3053,
+      "o": 0
     },
     {
       "action": "assert",

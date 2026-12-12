@@ -1,0 +1,259 @@
+{
+  "schema": 1,
+  "name": "PvE Mode: switching PvP on by hand is refused",
+  "contract": [
+    "The PvE Mode 9931032 tooltip (\"PvE Mode disables open world PvP, making you unable to attack or be attacked",
+    "by other players.\") and the PR author's ruling (2026-12-10): a PvE Mode player cannot switch PvP on by hand.",
+    "In Elwynn a PvE Mode Human's PvP toggle request leaves it unflagged and shows the centre-screen notice \"You",
+    "can't turn on PvP while in PvE Mode.\". Where PvE Mode already flags it, in Stonard (area 75, a Horde town),",
+    "it stays flagged whether it switches PvP on or off by hand. A War Mode Human's toggle still flags it and",
+    "shows no such notice, and switching PvP off by hand in open Elwynn leaves it flagged: the ruleset puts the",
+    "flag straight back, and only Entering Town in a friendly town (or changing ruleset) removes it. The refusal",
+    "only applies when PvE Mode is the player's ruleset: a PvE Mode Human that is given High-Risk 1004019 as well",
+    "(as some fixtures leave it) is flagged by High-Risk and keeps that flag, also after switching PvP on by",
+    "hand; refusing it there made Entering Town and the refusal flip the flag back and forth without end and",
+    "froze the server."
+  ],
+  "timeout_ms": 60000,
+  "location": {
+    "map": 0,
+    "x": -9617.06,
+    "y": -288.949,
+    "z": 57.3053,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "pve",
+      "race": 1,
+      "class": 1,
+      "level": 80
+    },
+    {
+      "id": "war",
+      "race": 1,
+      "class": 1,
+      "level": 80
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let login scripts settle",
+      "ms": 3000
+    },
+    {
+      "action": "set_aura",
+      "actor": "pve",
+      "spell": 9931032,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "pve",
+      "spell": 1004119,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "pve",
+      "spell": 1004019,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "war",
+      "spell": 9931032,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "war",
+      "spell": 1004119,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "war",
+      "spell": 1004019,
+      "stacks": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the PvE Mode Human is unflagged in Elwynn",
+      "actor": "pve",
+      "metric": "pvp_flagged",
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "pvp",
+      "label": "The PvE Mode Human switches PvP on by hand",
+      "actor": "pve",
+      "enabled": true,
+      "expect_flag": false
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the request is refused and the Human stays unflagged",
+      "actor": "pve",
+      "metric": "pvp_flagged",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the Human is told why in the middle of the screen",
+      "actor": "pve",
+      "metric": "notification_contains",
+      "text": "You can't turn on PvP while in PvE Mode.",
+      "equals": 1
+    },
+    {
+      "action": "wait",
+      "label": "Give a refused flag time to come back",
+      "ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the Human is still unflagged",
+      "actor": "pve",
+      "metric": "pvp_flagged",
+      "equals": 0
+    },
+    {
+      "action": "teleport",
+      "label": "The PvE Mode Human enters Stonard, a Horde town",
+      "actor": "pve",
+      "map": 0,
+      "x": -10446.9,
+      "y": -3261.91,
+      "z": 20.1795,
+      "o": 0
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the enemy town flags the PvE Mode Human",
+      "actor": "pve",
+      "metric": "pvp_flagged",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "pvp",
+      "label": "In Stonard the Human switches PvP on by hand",
+      "actor": "pve",
+      "enabled": true,
+      "expect_flag": true
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the enemy town keeps the Human flagged",
+      "actor": "pve",
+      "metric": "pvp_flagged",
+      "equals": 1
+    },
+    {
+      "action": "pvp",
+      "label": "and switches it off again",
+      "actor": "pve",
+      "enabled": false
+    },
+    {
+      "action": "wait",
+      "label": "Give the flag time to drop if it would",
+      "ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: switching PvP off in the enemy town leaves the town's flag on",
+      "actor": "pve",
+      "metric": "pvp_flagged",
+      "equals": 1
+    },
+    {
+      "action": "pvp",
+      "label": "The War Mode Human switches PvP on by hand",
+      "actor": "war",
+      "enabled": true
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the War Mode Human is flagged",
+      "actor": "war",
+      "metric": "pvp_flagged",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: and is not told it was refused",
+      "actor": "war",
+      "metric": "notification_contains",
+      "text": "You can't turn on PvP while in PvE Mode.",
+      "equals": 0
+    },
+    {
+      "action": "pvp",
+      "label": "The War Mode Human switches PvP off by hand in open Elwynn",
+      "actor": "war",
+      "enabled": false
+    },
+    {
+      "action": "wait",
+      "label": "Give the flag time to drop if it would",
+      "ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: War Mode puts the flag straight back; it cannot be switched off by hand",
+      "actor": "war",
+      "metric": "pvp_flagged",
+      "equals": 1
+    },
+    {
+      "action": "teleport",
+      "label": "The PvE Mode Human returns to Elwynn",
+      "actor": "pve",
+      "map": 0,
+      "x": -9617.06,
+      "y": -288.949,
+      "z": 57.3053,
+      "o": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: outside the enemy town the Human is unflagged",
+      "actor": "pve",
+      "metric": "pvp_flagged",
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "set_aura",
+      "label": "High-Risk is added while PvE Mode stays on, as some fixtures leave it",
+      "actor": "pve",
+      "spell": 1004019,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: High-Risk flags the Human; the refusal leaves a ruleset flag alone",
+      "actor": "pve",
+      "metric": "pvp_flagged",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "pvp",
+      "label": "The High-Risk Human switches PvP on by hand",
+      "actor": "pve",
+      "enabled": true
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: and keeps the flag",
+      "actor": "pve",
+      "metric": "pvp_flagged",
+      "equals": 1
+    }
+  ]
+}

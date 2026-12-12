@@ -54,9 +54,23 @@
       "spell": 804664
     },
     {
+      "action": "set_aura",
+      "label": "No ruleset",
+      "actor": "ally",
+      "spell": 9931032,
+      "stacks": 0
+    },
+    {
       "action": "pvp",
       "actor": "ally",
       "enabled": true
+    },
+    {
+      "action": "set_aura",
+      "label": "No ruleset",
+      "actor": "enemy",
+      "spell": 9931032,
+      "stacks": 0
     },
     {
       "action": "pvp",

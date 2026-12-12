@@ -88,6 +88,11 @@ void ScriptMgr::OnPlayerPVPFlagChange(Player* player, bool state)
     CALL_ENABLED_HOOKS(PlayerScript, PLAYERHOOK_ON_PLAYER_PVP_FLAG_CHANGE, script->OnPlayerPVPFlagChange(player, state));
 }
 
+bool ScriptMgr::OnPlayerCanBePvPFlagged(Player* player)
+{
+    CALL_ENABLED_BOOLEAN_HOOKS(PlayerScript, PLAYERHOOK_CAN_BE_PVP_FLAGGED, !script->OnPlayerCanBePvPFlagged(player));
+}
+
 void ScriptMgr::OnPlayerCreatureKill(Player* killer, Creature* killed)
 {
     CALL_ENABLED_HOOKS(PlayerScript, PLAYERHOOK_ON_CREATURE_KILL, script->OnPlayerCreatureKill(killer, killed));

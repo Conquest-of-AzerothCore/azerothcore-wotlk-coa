@@ -81,9 +81,47 @@
    "ms": 2000
   },
   {
+   "action": "set_aura",
+   "label": "War Mode",
+   "actor": "blessed",
+   "spell": 9931032,
+   "stacks": 0
+  },
+  {
+   "action": "set_aura",
+   "actor": "blessed",
+   "spell": 1004019,
+   "stacks": 0
+  },
+  {
+   "action": "set_aura",
+   "actor": "blessed",
+   "spell": 1004119,
+   "stacks": 1
+  },
+  {
    "action": "pvp",
    "actor": "blessed",
    "enabled": true
+  },
+  {
+   "action": "set_aura",
+   "label": "War Mode",
+   "actor": "plain",
+   "spell": 9931032,
+   "stacks": 0
+  },
+  {
+   "action": "set_aura",
+   "actor": "plain",
+   "spell": 1004019,
+   "stacks": 0
+  },
+  {
+   "action": "set_aura",
+   "actor": "plain",
+   "spell": 1004119,
+   "stacks": 1
   },
   {
    "action": "pvp",
@@ -91,9 +129,47 @@
    "enabled": true
   },
   {
+   "action": "set_aura",
+   "label": "War Mode",
+   "actor": "blessed_foe",
+   "spell": 9931032,
+   "stacks": 0
+  },
+  {
+   "action": "set_aura",
+   "actor": "blessed_foe",
+   "spell": 1004019,
+   "stacks": 0
+  },
+  {
+   "action": "set_aura",
+   "actor": "blessed_foe",
+   "spell": 1004119,
+   "stacks": 1
+  },
+  {
    "action": "pvp",
    "actor": "blessed_foe",
    "enabled": true
+  },
+  {
+   "action": "set_aura",
+   "label": "War Mode",
+   "actor": "plain_foe",
+   "spell": 9931032,
+   "stacks": 0
+  },
+  {
+   "action": "set_aura",
+   "actor": "plain_foe",
+   "spell": 1004019,
+   "stacks": 0
+  },
+  {
+   "action": "set_aura",
+   "actor": "plain_foe",
+   "spell": 1004119,
+   "stacks": 1
   },
   {
    "action": "pvp",

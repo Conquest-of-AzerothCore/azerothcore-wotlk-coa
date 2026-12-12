@@ -100,12 +100,19 @@
     { "action": "teleport", "actor": "mercenary", "map": 1, "x": 1374.79, "y": -4356.54, "z": 26.3583 },
     {
       "action": "assert",
-      "label": "CONTROL: out in Durotar the Mercenary is sent its own free-for-all PvP flag",
+      "label": "CONTROL: out in Durotar the Mercenary is in free-for-all PvP on the server",
+      "actor": "mercenary",
+      "metric": "free_for_all_pvp",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: and its own client is sent its free-for-all PvP flag",
       "actor": "mercenary",
       "metric": "sent_free_for_all_pvp",
       "target": "mercenary",
-      "equals": 1,
-      "within_ms": 5000
+      "equals": 1
     },
     {
       "action": "assert",

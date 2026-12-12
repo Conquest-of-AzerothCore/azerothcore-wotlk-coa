@@ -61,9 +61,47 @@
       "command": "coa cursed presence Harnessa present"
     },
     {
+      "action": "set_aura",
+      "label": "War Mode",
+      "actor": "hero",
+      "spell": 9931032,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "hero",
+      "spell": 1004019,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "hero",
+      "spell": 1004119,
+      "stacks": 1
+    },
+    {
       "action": "pvp",
       "actor": "hero",
       "enabled": true
+    },
+    {
+      "action": "set_aura",
+      "label": "War Mode",
+      "actor": "foe",
+      "spell": 9931032,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "foe",
+      "spell": 1004019,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "foe",
+      "spell": 1004119,
+      "stacks": 1
     },
     {
       "action": "pvp",

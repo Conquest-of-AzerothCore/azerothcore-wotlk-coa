@@ -1,0 +1,797 @@
+{
+  "schema": 1,
+  "name": "Cross-faction group members assist each other in the open world only as PvE players or Mercenaries",
+  "contract": [
+    "The PR author's review (2026-12-02) of original Ascension footage and its ruleset summary: players can group",
+    "with anyone, PvE players can assist other PvE players cross faction, War Mode and High-Risk players cannot",
+    "assist the opposite faction, and Mercenaries can assist other Mercenaries regardless of faction or PvP Mode,",
+    "which the PR author narrowed to Mercenaries in the same group. By the PR author's ruling this applies in the",
+    "open world only: dungeons, raids, battlegrounds and team battles stay unrestricted, and same-faction members",
+    "are unaffected. A grouped PvE Human priest and PvE Undead priest heal each other, but a War Mode Undead",
+    "priest in their group cannot heal the PvE Human (refused with 12, nothing healed). A High-Risk Human priest,",
+    "a High-Risk Undead priest and a second High-Risk Human priest group in Elwynn. The Human's and the Undead's",
+    "Lesser Heal 2050 on each other are refused with SPELL_FAILED_DONT_REPORT (27) and heal nothing, while the",
+    "second Human's heal on the Human lands. In the Deadmines the Human's heal on the Undead lands. Back in",
+    "Elwynn both take up Mercenary for Hire! and their heals on each other land. Heals are counted from combat",
+    "packets on hurt targets. Each refused assist fails with SPELL_FAILED_DONT_REPORT (27) and tells the caster",
+    "why in a centre-screen notice (the PR author's request, 2026-12-03): \"You can only heal or buff players of",
+    "the other faction if you are both in PvE Mode, or both Mercenaries in the same group.\" Opposite-faction HoTs",
+    "the rule no longer allows are removed when a state changes (the PR author's ruling, 2026-12-10): a Renew 139",
+    "the Mercenary Human put on the grouped Mercenary Undead is removed once the Undead leaves the group, and a",
+    "fresh one is removed once the Human, grouped again, gives up Mercenary for Hire! and goes to Kalimdor: the",
+    "caster's current state decides, also with the caster on another map. Inside the Deadmines a Renew stays when",
+    "the Undead leaves the group, because instances are exempt."
+  ],
+  "timeout_ms": 150000,
+  "location": {
+    "map": 0,
+    "x": -9617.06,
+    "y": -288.949,
+    "z": 57.3053,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "human",
+      "race": 1,
+      "class": 5,
+      "level": 60
+    },
+    {
+      "id": "undead",
+      "race": 5,
+      "class": 5,
+      "level": 60
+    },
+    {
+      "id": "human2",
+      "race": 1,
+      "class": 5,
+      "level": 60
+    },
+    {
+      "id": "pve_human",
+      "race": 1,
+      "class": 5,
+      "level": 60
+    },
+    {
+      "id": "pve_undead",
+      "race": 5,
+      "class": 5,
+      "level": 60
+    },
+    {
+      "id": "war_undead",
+      "race": 5,
+      "class": 5,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let login scripts settle",
+      "ms": 3000
+    },
+    {
+      "action": "set_aura",
+      "actor": "pve_human",
+      "spell": 9931032,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "pve_human",
+      "spell": 1004119,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "pve_human",
+      "spell": 1004019,
+      "stacks": 0
+    },
+    {
+      "action": "learn",
+      "actor": "pve_human",
+      "spell": 2050
+    },
+    {
+      "action": "set_power",
+      "actor": "pve_human",
+      "power": 0,
+      "value": 2500
+    },
+    {
+      "action": "set_aura",
+      "actor": "pve_undead",
+      "spell": 9931032,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "pve_undead",
+      "spell": 1004119,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "pve_undead",
+      "spell": 1004019,
+      "stacks": 0
+    },
+    {
+      "action": "learn",
+      "actor": "pve_undead",
+      "spell": 2050
+    },
+    {
+      "action": "set_power",
+      "actor": "pve_undead",
+      "power": 0,
+      "value": 2500
+    },
+    {
+      "action": "set_aura",
+      "actor": "war_undead",
+      "spell": 9931032,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "war_undead",
+      "spell": 1004119,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "war_undead",
+      "spell": 1004019,
+      "stacks": 0
+    },
+    {
+      "action": "pvp",
+      "actor": "war_undead",
+      "enabled": true
+    },
+    {
+      "action": "learn",
+      "actor": "war_undead",
+      "spell": 2050
+    },
+    {
+      "action": "set_power",
+      "actor": "war_undead",
+      "power": 0,
+      "value": 2500
+    },
+    {
+      "action": "set_aura",
+      "actor": "human",
+      "spell": 9931032,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "human",
+      "spell": 1004119,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "human",
+      "spell": 1004019,
+      "stacks": 1
+    },
+    {
+      "action": "pvp",
+      "actor": "human",
+      "enabled": true
+    },
+    {
+      "action": "learn",
+      "actor": "human",
+      "spell": 2050
+    },
+    {
+      "action": "set_power",
+      "actor": "human",
+      "power": 0,
+      "value": 2500
+    },
+    {
+      "action": "set_aura",
+      "actor": "undead",
+      "spell": 9931032,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "undead",
+      "spell": 1004119,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "undead",
+      "spell": 1004019,
+      "stacks": 1
+    },
+    {
+      "action": "pvp",
+      "actor": "undead",
+      "enabled": true
+    },
+    {
+      "action": "learn",
+      "actor": "undead",
+      "spell": 2050
+    },
+    {
+      "action": "set_power",
+      "actor": "undead",
+      "power": 0,
+      "value": 2500
+    },
+    {
+      "action": "set_aura",
+      "actor": "human2",
+      "spell": 9931032,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "human2",
+      "spell": 1004119,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "human2",
+      "spell": 1004019,
+      "stacks": 1
+    },
+    {
+      "action": "pvp",
+      "actor": "human2",
+      "enabled": true
+    },
+    {
+      "action": "learn",
+      "actor": "human2",
+      "spell": 2050
+    },
+    {
+      "action": "set_power",
+      "actor": "human2",
+      "power": 0,
+      "value": 2500
+    },
+    {
+      "action": "group",
+      "actor": "human",
+      "target": "undead"
+    },
+    {
+      "action": "group",
+      "actor": "human",
+      "target": "human2"
+    },
+    {
+      "action": "set_health",
+      "actor": "undead",
+      "maximum": 100000,
+      "value": 50000
+    },
+    {
+      "action": "cast",
+      "label": "The Human priest tries to heal its grouped Undead partner in Elwynn",
+      "actor": "human",
+      "spell": 2050,
+      "target": "undead",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the heal is refused",
+      "actor": "human",
+      "metric": "cast_failure",
+      "spell": 2050,
+      "equals": 27,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the caster is told why in the middle of the screen",
+      "actor": "human",
+      "metric": "notification_contains",
+      "text": "You can only heal or buff players of the other faction if you are both in PvE Mode, or both Mercenaries in the same group.",
+      "equals": 1
+    },
+    {
+      "action": "wait",
+      "label": "Give a heal time to land",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: no heal reaches the Undead",
+      "actor": "human",
+      "metric": "spell_heal_count",
+      "spell": 2050,
+      "target": "undead",
+      "equals": 0
+    },
+    {
+      "action": "set_health",
+      "actor": "human",
+      "maximum": 100000,
+      "value": 50000
+    },
+    {
+      "action": "cast",
+      "label": "The Undead priest tries to heal the Human",
+      "actor": "undead",
+      "spell": 2050,
+      "target": "human",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: refused the other way too",
+      "actor": "undead",
+      "metric": "cast_failure",
+      "spell": 2050,
+      "equals": 27,
+      "within_ms": 1000
+    },
+    {
+      "action": "cast",
+      "label": "A grouped Human priest heals the Human",
+      "actor": "human2",
+      "spell": 2050,
+      "target": "human",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: same-faction group members still heal each other",
+      "actor": "human2",
+      "metric": "spell_heal_count",
+      "spell": 2050,
+      "target": "human",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "group",
+      "actor": "pve_human",
+      "target": "pve_undead"
+    },
+    {
+      "action": "set_health",
+      "actor": "pve_undead",
+      "maximum": 100000,
+      "value": 50000
+    },
+    {
+      "action": "cast",
+      "label": "A PvE Human priest heals its grouped PvE Undead partner",
+      "actor": "pve_human",
+      "spell": 2050,
+      "target": "pve_undead",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: PvE players assist each other across factions",
+      "actor": "pve_human",
+      "metric": "spell_heal_count",
+      "spell": 2050,
+      "target": "pve_undead",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "set_health",
+      "actor": "pve_human",
+      "maximum": 100000,
+      "value": 50000
+    },
+    {
+      "action": "cast",
+      "label": "and the PvE Undead heals the PvE Human",
+      "actor": "pve_undead",
+      "spell": 2050,
+      "target": "pve_human",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: both ways",
+      "actor": "pve_undead",
+      "metric": "spell_heal_count",
+      "spell": 2050,
+      "target": "pve_human",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "group",
+      "actor": "pve_human",
+      "target": "war_undead"
+    },
+    {
+      "action": "set_health",
+      "actor": "pve_human",
+      "maximum": 100000,
+      "value": 50000
+    },
+    {
+      "action": "cast",
+      "label": "A grouped War Mode Undead priest tries to heal the PvE Human",
+      "actor": "war_undead",
+      "spell": 2050,
+      "target": "pve_human",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: a War Mode player cannot assist an opposite-faction PvE player",
+      "actor": "war_undead",
+      "metric": "cast_failure",
+      "spell": 2050,
+      "equals": 27,
+      "within_ms": 1000
+    },
+    {
+      "action": "wait",
+      "label": "Give a heal time to land",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: no heal reaches the PvE Human",
+      "actor": "war_undead",
+      "metric": "spell_heal_count",
+      "spell": 2050,
+      "target": "pve_human",
+      "equals": 0
+    },
+    {
+      "action": "teleport",
+      "label": "The Human and the Undead enter the Deadmines together",
+      "actor": "human",
+      "map": 36,
+      "x": -16.4,
+      "y": -383.07,
+      "z": 61.78,
+      "o": 0,
+      "ignore_access": true
+    },
+    {
+      "action": "teleport",
+      "actor": "undead",
+      "map": 36,
+      "x": -16.4,
+      "y": -383.07,
+      "z": 61.78,
+      "o": 0,
+      "ignore_access": true
+    },
+    {
+      "action": "wait",
+      "label": "Let both arrive in the group's instance",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: both are in the Deadmines",
+      "actor": "undead",
+      "metric": "map_id",
+      "equals": 36
+    },
+    {
+      "action": "set_power",
+      "actor": "human",
+      "power": 0,
+      "value": 2500
+    },
+    {
+      "action": "set_health",
+      "actor": "undead",
+      "maximum": 100000,
+      "value": 50000
+    },
+    {
+      "action": "cast",
+      "label": "In the dungeon the Human heals the Undead",
+      "actor": "human",
+      "spell": 2050,
+      "target": "undead",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: inside an instance cross-faction group members heal each other",
+      "actor": "human",
+      "metric": "spell_heal_count",
+      "spell": 2050,
+      "target": "undead",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "teleport",
+      "label": "Both return to Elwynn",
+      "actor": "human",
+      "map": 0,
+      "x": -9617.06,
+      "y": -288.949,
+      "z": 57.3053,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "actor": "undead",
+      "map": 0,
+      "x": -9617.06,
+      "y": -288.949,
+      "z": 57.3053,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "label": "Let both arrive",
+      "ms": 3000
+    },
+    {
+      "action": "cast",
+      "actor": "human",
+      "spell": 9930874
+    },
+    {
+      "action": "cast",
+      "actor": "undead",
+      "spell": 9930874
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Human takes up Mercenary for Hire!",
+      "actor": "human",
+      "metric": "aura",
+      "spell": 9930874,
+      "equals": 1,
+      "within_ms": 15000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: and so does the Undead",
+      "actor": "undead",
+      "metric": "aura",
+      "spell": 9930874,
+      "equals": 1,
+      "within_ms": 15000
+    },
+    {
+      "action": "set_power",
+      "actor": "human",
+      "power": 0,
+      "value": 2500
+    },
+    {
+      "action": "set_power",
+      "actor": "undead",
+      "power": 0,
+      "value": 2500
+    },
+    {
+      "action": "set_health",
+      "actor": "undead",
+      "maximum": 100000,
+      "value": 50000
+    },
+    {
+      "action": "set_health",
+      "actor": "human",
+      "maximum": 100000,
+      "value": 50000
+    },
+    {
+      "action": "snapshot",
+      "actor": "human",
+      "metric": "spell_heal_count",
+      "spell": 2050,
+      "target": "undead",
+      "save_as": "human_heals"
+    },
+    {
+      "action": "snapshot",
+      "actor": "undead",
+      "metric": "spell_heal_count",
+      "spell": 2050,
+      "target": "human",
+      "save_as": "undead_heals"
+    },
+    {
+      "action": "cast",
+      "label": "The Mercenary Human heals the Mercenary Undead",
+      "actor": "human",
+      "spell": 2050,
+      "target": "undead",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: with both in Mercenary Mode the heal lands",
+      "actor": "human",
+      "metric": "spell_heal_count",
+      "spell": 2050,
+      "target": "undead",
+      "relative_to": "human_heals",
+      "min": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "cast",
+      "label": "The Mercenary Undead heals the Mercenary Human",
+      "actor": "undead",
+      "spell": 2050,
+      "target": "human",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: and the other way",
+      "actor": "undead",
+      "metric": "spell_heal_count",
+      "spell": 2050,
+      "target": "human",
+      "relative_to": "undead_heals",
+      "min": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "set_aura",
+      "label": "The Mercenary Human's Renew is on the grouped Mercenary Undead",
+      "actor": "undead",
+      "spell": 139,
+      "caster": "human",
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Renew is on the Undead while they are grouped",
+      "actor": "undead",
+      "metric": "aura",
+      "spell": 139,
+      "equals": 1
+    },
+    {
+      "action": "leave_group",
+      "label": "The Undead leaves the group",
+      "actor": "undead"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: once the group breaks up the opposite-faction Renew is removed",
+      "actor": "undead",
+      "metric": "aura",
+      "spell": 139,
+      "equals": 0,
+      "within_ms": 2000
+    },
+    {
+      "action": "group",
+      "label": "The Undead rejoins the Human's group",
+      "actor": "human",
+      "target": "undead"
+    },
+    {
+      "action": "set_aura",
+      "label": "A fresh Renew from the Mercenary Human is on the grouped Mercenary Undead",
+      "actor": "undead",
+      "spell": 139,
+      "caster": "human",
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Renew is on the Undead",
+      "actor": "undead",
+      "metric": "aura",
+      "spell": 139,
+      "equals": 1
+    },
+    {
+      "action": "set_aura",
+      "label": "The Human gives up Mercenary for Hire!",
+      "actor": "human",
+      "spell": 9930874,
+      "stacks": 0
+    },
+    {
+      "action": "teleport",
+      "label": "and goes to Kalimdor, still grouped",
+      "actor": "human",
+      "map": 1,
+      "x": 1007.78,
+      "y": -4446.22,
+      "z": 11.2022,
+      "o": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Human is on Kalimdor",
+      "actor": "human",
+      "metric": "map_id",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: a former Mercenary's Renew is removed with its caster on another map",
+      "actor": "undead",
+      "metric": "aura",
+      "spell": 139,
+      "equals": 0,
+      "within_ms": 2000
+    },
+    {
+      "action": "teleport",
+      "label": "Both enter the Deadmines again",
+      "actor": "human",
+      "map": 36,
+      "x": -16.4,
+      "y": -383.07,
+      "z": 61.78,
+      "o": 0,
+      "ignore_access": true
+    },
+    {
+      "action": "teleport",
+      "actor": "undead",
+      "map": 36,
+      "x": -16.4,
+      "y": -383.07,
+      "z": 61.78,
+      "o": 0,
+      "ignore_access": true
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: both are in the Deadmines",
+      "actor": "undead",
+      "metric": "map_id",
+      "equals": 36,
+      "within_ms": 3000
+    },
+    {
+      "action": "set_aura",
+      "label": "The Human's Renew is on the grouped Undead in the dungeon",
+      "actor": "undead",
+      "spell": 139,
+      "caster": "human",
+      "stacks": 1
+    },
+    {
+      "action": "leave_group",
+      "label": "The Undead leaves the group inside the dungeon",
+      "actor": "undead"
+    },
+    {
+      "action": "wait",
+      "label": "Give any removal time to happen",
+      "ms": 2500
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: inside an instance the cross-faction Renew stays after the group breaks up",
+      "actor": "undead",
+      "metric": "aura",
+      "spell": 139,
+      "equals": 1
+    }
+  ]
+}

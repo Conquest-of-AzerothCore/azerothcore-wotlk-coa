@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "Mercenary for Hire! and High-Risk: neither applies inside an arena",
-  "contract": "Mercenary for Hire! and High-Risk are open-world states; inside an arena the arena team decides who can fight. A Human High-Risk Mercenary who enters a War Games Nagrand Arena match against a Human PvE rival keeps Mercenary for Hire! through the arena's aura cleanup, but it has no effect there: the server gives them their Human faction, and the two are on opposite teams and can attack each other. High-Risk turns itself off and is remembered, and Mercenary for Hire! cannot be cast inside. Back outside, High-Risk returns and the player is a Mercenary and an Outlaw again.",
+  "contract": "Mercenary for Hire! and High-Risk are open-world states; inside an arena the arena team decides who can fight. A Human High-Risk Mercenary who enters a War Games Nagrand Arena match against a Human PvE rival keeps Mercenary for Hire! through the arena's aura cleanup, but it has no effect there: the server gives them their Human faction, and the two are on opposite teams and can attack each other. High-Risk turns itself off and is remembered, and Mercenary for Hire! cannot be cast inside. Back outside, High-Risk returns and the player is a Mercenary and an Outlaw again. The open-world attack checks are made in open Elwynn: in Stormwind, Entering Town 999119 makes a High-Risk player and a Mercenary safe after 5 s (the PR author's rulings, 2026-12-02).",
   "timeout_ms": 180000,
   "players": [
     {
@@ -106,12 +106,42 @@
       "within_ms": 15000
     },
     {
+      "action": "teleport",
+      "label": "Both step out into open Elwynn, where Entering Town does not make them safe",
+      "actor": "mercenary",
+      "map": 0,
+      "x": -9617.06,
+      "y": -288.949,
+      "z": 57.3053,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "actor": "observer",
+      "map": 0,
+      "x": -9617.06,
+      "y": -288.949,
+      "z": 57.3053,
+      "o": 0
+    },
+    {
       "action": "assert",
       "label": "The same-faction High-Risk player can attack the Mercenary",
       "actor": "observer",
       "metric": "can_attack",
       "target": "mercenary",
-      "equals": 1
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "teleport",
+      "label": "The Mercenary goes back to Teri in Stormwind",
+      "actor": "mercenary",
+      "map": 0,
+      "x": -8809.6,
+      "y": 625.0,
+      "z": 94.979,
+      "o": 2.1
     },
     {
       "action": "gossip_hello",
@@ -294,6 +324,25 @@
       "metric": "faction",
       "equals": 1163,
       "within_ms": 5000
+    },
+    {
+      "action": "teleport",
+      "label": "Both step out into open Elwynn again",
+      "actor": "mercenary",
+      "map": 0,
+      "x": -9617.06,
+      "y": -288.949,
+      "z": 57.3053,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "actor": "observer",
+      "map": 0,
+      "x": -9617.06,
+      "y": -288.949,
+      "z": 57.3053,
+      "o": 0
     },
     {
       "action": "assert",

@@ -22,6 +22,7 @@ enum MercenarySpells : uint32
     SPELL_WAR_MODE = 1004119,
     SPELL_PVE = 9931032,
     SPELL_MERCENARY = 9930874,
+    SPELL_CRIMINAL = 9930873,
     SPELL_FOR_THE_HORDE = 101100,
     SPELL_FOR_THE_ALLIANCE = 101101
 };
@@ -38,9 +39,20 @@ bool IsPvPRuleset(Unit const* unit)
 
 using AscensionRulesets::InTeamBattle;
 
+bool InDungeon(Player const* player)
+{
+    Map const* map = player->FindMap();
+    return map && map->Instanceable() && !map->IsBattlegroundOrArena();
+}
+
+bool StandsDown(Player const* player)
+{
+    return InTeamBattle(player) || InDungeon(player);
+}
+
 bool ActiveMercenary(Player const* player)
 {
-    return player->HasAura(SPELL_MERCENARY) && !InTeamBattle(player);
+    return player->HasAura(SPELL_MERCENARY) && !StandsDown(player);
 }
 
 class spell_ascension_mercenary : public SpellScript
@@ -55,7 +67,7 @@ class spell_ascension_mercenary : public SpellScript
         if (!player || player->GetLevel() < MERCENARY_MIN_LEVEL)
             return SPELL_FAILED_LEVEL_REQUIREMENT;
 
-        return IsPvPRuleset(player) && !InTeamBattle(player) ? SPELL_CAST_OK : SPELL_FAILED_NOT_HERE;
+        return IsPvPRuleset(player) && !StandsDown(player) ? SPELL_CAST_OK : SPELL_FAILED_NOT_HERE;
     }
 
     void Register() override { OnCheckCast += SpellCheckCastFn(spell_ascension_mercenary::CheckCast); }
@@ -139,10 +151,15 @@ void ExposeToMercenary(Unit* attacker, Unit* victim)
 
 bool ShowsFreeForAllTo(Player const* player, Player const* viewer)
 {
-    if (!player || !viewer || player->HasAura(SPELL_MERCENARY) || !IsPvPRuleset(player) ||
-        player->pvpInfo.IsInNoPvPArea || player->IsGameMaster() || InTeamBattle(player))
+    if (!player || !viewer || player->HasAura(SPELL_MERCENARY) || !IsPvPRuleset(player) || !player->Unit::IsPvP() ||
+        player->IsGameMaster() || InTeamBattle(player))
         return false;
     return ActiveMercenary(viewer);
+}
+
+bool SeesOwnFreeForAll(Unit const* unit, Player const* viewer)
+{
+    return unit == viewer && ActiveMercenary(viewer) && !viewer->IsGameMaster();
 }
 
 void RefreshRulesetPlayersFor(Player* mercenary)
@@ -152,6 +169,21 @@ void RefreshRulesetPlayersFor(Player* mercenary)
         {
             if (player != mercenary && IsPvPRuleset(player))
                 player->ForceValuesUpdateAtIndex(UNIT_FIELD_BYTES_2);
+        });
+}
+
+void ResendMercenariesTo(Player* viewer)
+{
+    if (!viewer->IsInWorld())
+        return;
+
+    if (Map* map = viewer->FindMap())
+        map->DoForAllPlayers([viewer](Player* mercenary)
+        {
+            if (mercenary == viewer || !ActiveMercenary(mercenary))
+                return;
+            ResendFaction(mercenary);
+            mercenary->ForceValuesUpdateAtIndex(UNIT_FIELD_BYTES_2);
         });
 }
 
@@ -171,6 +203,7 @@ void TakeUpMercenaryState(Player* player)
     SetMercenaryFaction(player, MERCENARY_FACTION_TEMPLATE);
     SetMercenaryFreeForAll(player);
     RefreshRulesetPlayersFor(player);
+    ResendMercenariesTo(player);
 }
 
 void ReleaseMercenaryFaction(Player* player)
@@ -186,7 +219,7 @@ void ReleaseMercenaryFaction(Player* player)
     SetMercenaryFaction(player, player->GetFaction());
 }
 
-void StandDownForTeamBattle(Player* player)
+void StandDown(Player* player)
 {
     ReleaseMercenaryFaction(player);
     standingDown = player;
@@ -197,14 +230,15 @@ void StandDownForTeamBattle(Player* player)
         if (controlled->GetOwnerGUID() == player->GetGUID())
             controlled->ForceValuesUpdateAtIndex(UNIT_FIELD_FACTIONTEMPLATE);
     RefreshRulesetPlayersFor(player);
+    ResendMercenariesTo(player);
 }
 
 void SyncMercenaryState(Player* player)
 {
     if (!player->HasAura(SPELL_MERCENARY))
         return;
-    if (InTeamBattle(player))
-        StandDownForTeamBattle(player);
+    if (StandsDown(player))
+        StandDown(player);
     else
         TakeUpMercenaryState(player);
 }
@@ -253,7 +287,7 @@ class spell_ascension_mercenary_aura : public AuraScript
 
     void HandleApply(AuraEffect const*, AuraEffectHandleModes)
     {
-        if (Player* player = GetTarget()->ToPlayer(); player && !InTeamBattle(player))
+        if (Player* player = GetTarget()->ToPlayer(); player && !StandsDown(player))
             TakeUpMercenaryState(player);
     }
 
@@ -264,6 +298,7 @@ class spell_ascension_mercenary_aura : public AuraScript
             ReleaseMercenaryFaction(player);
             player->UpdateFFAPvPState(true);
             RefreshRulesetPlayersFor(player);
+            ResendMercenariesTo(player);
         }
     }
 
@@ -285,7 +320,11 @@ class spell_ascension_mercenary_loyalty : public SpellScript
     SpellCastResult CheckCast()
     {
         Player* player = GetCaster()->ToPlayer();
-        return player && player->HasPlayerFlag(PLAYER_FLAGS_RESTING) ? SPELL_CAST_OK : SPELL_FAILED_NOT_HERE;
+        if (!player)
+            return SPELL_FAILED_NOT_HERE;
+        if (player->HasAura(SPELL_CRIMINAL))
+            return SPELL_FAILED_CANT_DO_THAT_RIGHT_NOW;
+        return player->HasPlayerFlag(PLAYER_FLAGS_RESTING) ? SPELL_CAST_OK : SPELL_FAILED_NOT_HERE;
     }
 
     void RemoveMercenary(SpellEffIndex)
@@ -366,7 +405,7 @@ public:
         uint32 const freeForAll = uint32(UNIT_BYTE2_FLAG_FFA_PVP) << 8;
         if (allied)
             data.put(pos.UnitFieldBytes2Pos, bytes & ~freeForAll);
-        else if (ShowsFreeForAllTo(unit->ToPlayer(), target))
+        else if (ShowsFreeForAllTo(unit->ToPlayer(), target) || SeesOwnFreeForAll(unit, target))
             data.put(pos.UnitFieldBytes2Pos, bytes | freeForAll);
     }
 };
@@ -451,7 +490,7 @@ public:
     void OnBattlefieldPlayerJoinWar(Battlefield*, Player* player) override
     {
         if (player->HasAura(SPELL_MERCENARY))
-            StandDownForTeamBattle(player);
+            StandDown(player);
         RecheckAfterTeamBattleChange(player);
     }
 
@@ -483,6 +522,12 @@ public:
 bool AscensionMercenary::Active(Player const* player)
 {
     return ActiveMercenary(player);
+}
+
+void AscensionMercenary::RefreshFreeForAll(Player* player)
+{
+    if (ActiveMercenary(player))
+        SetMercenaryFreeForAll(player);
 }
 
 bool AscensionMercenary::StruckFirst(Player const* attacker, Player const* mercenary)

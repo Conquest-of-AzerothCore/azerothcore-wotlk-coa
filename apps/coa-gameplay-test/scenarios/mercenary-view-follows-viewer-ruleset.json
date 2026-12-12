@@ -1,0 +1,175 @@
+{
+  "schema": 1,
+  "name": "Mercenary: a viewer who changes ruleset is resent the Mercenary's faction",
+  "contract": [
+    "The PR author's in-game report (2026-12-10): a War Mode or High-Risk player saw a same-faction Mercenary as",
+    "friendly, with a green name and target circle, and could not attack it until the Mercenary relogged. Each",
+    "viewer is sent a Mercenary's faction by its own ruleset (mercenary-mode-pve-players): the Mercenary's race",
+    "faction outside War Mode and High-Risk, the Outlaw faction 1163 inside them. That choice is made when an",
+    "update is built, and nothing resent the Mercenary when the viewer changed ruleset, so a viewer who chose War",
+    "Mode after the Mercenary came into view kept the race faction until a new create block arrived. Two Humans",
+    "start in PvE Mode in the Goldshire inn, where the ruleset spells can be cast. One selects War Mode with the",
+    "ruleset spell and takes up Mercenary for Hire! 9930874, and the other, still in PvE Mode, is sent its race",
+    "faction 1. The viewer then selects War Mode and must be sent the Outlaw faction 1163, and after selecting PvE",
+    "Mode again it must be sent the race faction again. The client's rendering is not observed."
+  ],
+  "timeout_ms": 90000,
+  "location": {
+    "map": 0,
+    "x": -9483.25,
+    "y": -17.99,
+    "z": 56.96,
+    "o": 3.8
+  },
+  "players": [
+    {
+      "id": "mercenary",
+      "race": 1,
+      "class": 1,
+      "level": 80
+    },
+    {
+      "id": "viewer",
+      "race": 1,
+      "class": 1,
+      "level": 80
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let login scripts settle",
+      "ms": 3000
+    },
+    {
+      "action": "area_trigger",
+      "label": "Enter the Goldshire inn",
+      "actor": "mercenary",
+      "id": 562
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the inn lets the mercenary rest",
+      "actor": "mercenary",
+      "metric": "resting",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "area_trigger",
+      "label": "Enter the Goldshire inn",
+      "actor": "viewer",
+      "id": 562
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the inn lets the viewer rest",
+      "actor": "viewer",
+      "metric": "resting",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the viewer starts in PvE Mode",
+      "actor": "viewer",
+      "metric": "aura",
+      "spell": 9931032,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "cast",
+      "actor": "mercenary",
+      "spell": 84420
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Mercenary-to-be selects War Mode",
+      "actor": "mercenary",
+      "metric": "aura",
+      "spell": 1004119,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "wait",
+      "label": "Let the ruleset spell's global cooldown pass",
+      "ms": 2000
+    },
+    {
+      "action": "cast",
+      "actor": "mercenary",
+      "spell": 9930874
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: and takes up Mercenary for Hire!",
+      "actor": "mercenary",
+      "metric": "aura",
+      "spell": 9930874,
+      "equals": 1,
+      "within_ms": 15000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the PvE Mode viewer is sent the Mercenary's race faction",
+      "actor": "viewer",
+      "metric": "sent_faction",
+      "target": "mercenary",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "cast",
+      "actor": "viewer",
+      "spell": 84420
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the viewer selects War Mode",
+      "actor": "viewer",
+      "metric": "aura",
+      "spell": 1004119,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "The War Mode viewer is resent the Mercenary with the Outlaw faction",
+      "actor": "viewer",
+      "metric": "sent_faction",
+      "target": "mercenary",
+      "equals": 1163,
+      "within_ms": 5000
+    },
+    {
+      "action": "wait",
+      "label": "Let the ruleset spell's global cooldown pass",
+      "ms": 2000
+    },
+    {
+      "action": "cast",
+      "actor": "viewer",
+      "spell": 84422
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the viewer selects PvE Mode again",
+      "actor": "viewer",
+      "metric": "aura",
+      "spell": 9931032,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "The PvE Mode viewer is resent the Mercenary's race faction",
+      "actor": "viewer",
+      "metric": "sent_faction",
+      "target": "mercenary",
+      "equals": 1,
+      "within_ms": 5000
+    }
+  ]
+}

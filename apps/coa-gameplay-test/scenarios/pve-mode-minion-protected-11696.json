@@ -1,0 +1,232 @@
+{
+  "schema": 1,
+  "name": "PvE Mode: a protected player's minion cannot be attacked by players (#11696)",
+  "contract": [
+    "Issue #11696: in Tanaris a PvE Mode Necromancer was killed by a Human player of the other faction who first",
+    "hit one of the Necromancer's ghouls and then attacked the Necromancer. PvE Mode 9931032 says 'Cannot attack or",
+    "be attacked by other players', and the protection follows a minion to its owning player (PvPBlocked and",
+    "HostileSpellBlocked read GetCharmerOrOwnerPlayerOrPlayerItself), so a protected player's minions can neither",
+    "be attacked by players nor attack them, and none of this flags the owner. The run uses #14299's Winterspring",
+    "position, an open neutral zone with no FFA area and no town, like the reported part of Tanaris, and a",
+    "Warlock's Imp 416 as the minion. A PvE Mode Undead Warlock summons its Imp; a flagged War Mode Human Warrior's",
+    "Hamstring 1715 on the Imp is refused as an invalid target (12) and leaves no aura, the Warrior cannot attack",
+    "the Warlock, the Imp cannot attack the Warrior, and the Warlock stays unflagged. Once the Warlock switches to",
+    "War Mode and turns PvP on, the same Hamstring on the Imp is accepted and the Imp can attack the Warrior."
+  ],
+  "timeout_ms": 90000,
+  "location": {
+    "map": 1,
+    "x": 6387.91,
+    "y": -2862.41,
+    "z": 608.648,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "pve",
+      "race": 5,
+      "class": 9,
+      "level": 60
+    },
+    {
+      "id": "war",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "melee_hit_rating": 600,
+      "expertise_rating": 600
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let login scripts settle",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Warlock starts in PvE Mode",
+      "actor": "pve",
+      "metric": "aura",
+      "spell": 9931032,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "set_aura",
+      "label": "War Mode for the Warrior",
+      "actor": "war",
+      "spell": 9931032,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "war",
+      "spell": 1004019,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "war",
+      "spell": 1004119,
+      "stacks": 1
+    },
+    {
+      "action": "pvp",
+      "actor": "war",
+      "enabled": true
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the War Mode Warrior is PvP flagged",
+      "actor": "war",
+      "metric": "pvp_flagged",
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "learn",
+      "actor": "war",
+      "spell": 1715
+    },
+    {
+      "action": "learn",
+      "label": "The Warlock summons its Imp",
+      "actor": "pve",
+      "spell": 688
+    },
+    {
+      "action": "set_power",
+      "actor": "pve",
+      "power": 0,
+      "value": 2000
+    },
+    {
+      "action": "cast",
+      "actor": "pve",
+      "spell": 688
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Imp is out",
+      "actor": "pve",
+      "metric": "pet_entry",
+      "equals": 416,
+      "within_ms": 15000
+    },
+    {
+      "action": "set_power",
+      "actor": "war",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "label": "The War Mode Warrior Hamstrings the PvE Warlock's Imp",
+      "actor": "war",
+      "spell": 1715,
+      "target_owned_entry": 416,
+      "target_owner": "pve"
+    },
+    {
+      "action": "assert",
+      "label": "The Hamstring on the protected player's Imp is refused as an invalid target",
+      "actor": "war",
+      "metric": "cast_failure",
+      "spell": 1715,
+      "equals": 12,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "and the Imp has no Hamstring",
+      "actor": "pve",
+      "metric": "pet_aura_stacks",
+      "spell": 1715,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "The Warrior cannot attack the PvE Warlock",
+      "actor": "war",
+      "metric": "can_attack",
+      "target": "pve",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "The Imp cannot attack the War Mode Warrior",
+      "actor": "pve",
+      "metric": "can_attack",
+      "pet": true,
+      "target": "war",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "The PvE Warlock is still not PvP flagged",
+      "actor": "pve",
+      "metric": "pvp_flagged",
+      "equals": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "CONTROL: the Warlock switches to War Mode and turns PvP on",
+      "actor": "pve",
+      "spell": 9931032,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "pve",
+      "spell": 1004119,
+      "stacks": 1
+    },
+    {
+      "action": "pvp",
+      "actor": "pve",
+      "enabled": true
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the War Mode Warlock is PvP flagged",
+      "actor": "pve",
+      "metric": "pvp_flagged",
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "set_power",
+      "actor": "war",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "label": "CONTROL: the Warrior Hamstrings the Imp again",
+      "actor": "war",
+      "spell": 1715,
+      "ignore_gcd": true,
+      "target_owned_entry": 416,
+      "target_owner": "pve"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: now the Hamstring on the Imp is accepted",
+      "actor": "war",
+      "metric": "cast_failure",
+      "spell": 1715,
+      "equals": 0,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: and the Imp can attack the Warrior",
+      "actor": "pve",
+      "metric": "can_attack",
+      "pet": true,
+      "target": "war",
+      "equals": 1
+    }
+  ]
+}

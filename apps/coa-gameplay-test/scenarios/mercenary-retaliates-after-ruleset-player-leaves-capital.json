@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "Mercenary for Hire!: a Mercenary can attack back a ruleset player who walked out of a capital in view",
-  "contract": "A Mercenary sees a same-faction High-Risk or War Mode player as friendly unless that player's values carry the free-for-all PvP flag, which the server patches in only for Mercenary viewers and only outside no-PvP areas. Capitals mark players as being in a no-PvP area without changing their own fields, so leaving a capital must resend the patched field to watching Mercenaries; otherwise the other player can attack the Mercenary while the Mercenary's client refuses to attack back. Two Orcs pick High-Risk at the Orgrimmar gate and one takes up Mercenary for Hire!. The other steps out into Durotar while both stay in view: the Mercenary is sent the free-for-all PvP flag for it, both can attack each other once the Mercenary follows, and stepping back into Orgrimmar sends the flag off again.",
+  "contract": "A Mercenary sees a same-faction High-Risk or War Mode player as friendly unless that player's values carry the free-for-all PvP flag, which the server patches in only for Mercenary viewers and only outside no-PvP areas. Capitals mark players as being in a no-PvP area without changing their own fields, so leaving a capital must resend the patched field to watching Mercenaries; otherwise the other player can attack the Mercenary while the Mercenary's client refuses to attack back. Two Orcs pick High-Risk at the Orgrimmar gate and one takes up Mercenary for Hire!. The other steps out into Durotar while both stay in view: the Mercenary is sent the free-for-all PvP flag for it, both can attack each other once the Mercenary follows, and stepping back into Orgrimmar sends the flag off again once Entering Town has unflagged the other Orc, since a Mercenary may attack a ruleset player only while that player is PvP flagged (the PR author's ruling, 2026-12-10).",
   "timeout_ms": 120000,
   "players": [
     {
@@ -87,7 +87,15 @@
     },
     {
       "action": "assert",
-      "label": "Inside Orgrimmar the Mercenary is sent the High-Risk Orc without free-for-all PvP",
+      "label": "Entering Town has unflagged the High-Risk Orc in Orgrimmar",
+      "actor": "highrisk",
+      "metric": "pvp_flagged",
+      "equals": 0,
+      "within_ms": 8000
+    },
+    {
+      "action": "assert",
+      "label": "Unflagged inside Orgrimmar, the Mercenary is sent the High-Risk Orc without free-for-all PvP",
       "actor": "mercenary",
       "metric": "sent_free_for_all_pvp",
       "target": "highrisk",
@@ -158,6 +166,14 @@
       "x": 1406.44,
       "y": -4378.1,
       "z": 25.5624
+    },
+    {
+      "action": "assert",
+      "label": "Back inside Orgrimmar, Entering Town unflags the High-Risk Orc again",
+      "actor": "highrisk",
+      "metric": "pvp_flagged",
+      "equals": 0,
+      "within_ms": 8000
     },
     {
       "action": "assert",
