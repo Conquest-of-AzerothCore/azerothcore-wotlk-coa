@@ -1,0 +1,159 @@
+{
+  "schema": 1,
+  "name": "Mercenary for Hire!: flagged again in a friendly town it is free-for-all again",
+  "contract": [
+    "A Mercenary (Mercenary for Hire! 9930874) whose Entering Town 999119 ran out in a friendly town is safe: the",
+    "town counts as a no-PvP area for it and it carries neither the PvP nor the free-for-all flag. By the PR",
+    "author's ruling (2026-12-10) a safe player who is flagged again in that town, here by switching PvP on by",
+    "hand, is a normal flagged player until Entering Town runs out again, and a flagged Mercenary is",
+    "free-for-all. A War Mode 1004119 Human takes up Mercenary for Hire! in open Westfall and settles in Sentinel",
+    "Hill until it is safe, then switches PvP on. Discriminating: the server makes it free-for-all again",
+    "(IsFFAPvP). Before the fix the safe state outlived the new flag, the no-PvP mark stayed set and the server",
+    "refused the free-for-all flag. When the new Entering Town runs out the Mercenary is safe again, unflagged",
+    "and not free-for-all."
+  ],
+  "timeout_ms": 90000,
+  "players": [
+    {
+      "id": "mercenary",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "location": {
+    "map": 0,
+    "x": -10235.2,
+    "y": 1222.47,
+    "z": 43.6252,
+    "o": 0
+  },
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let login scripts settle",
+      "ms": 3000
+    },
+    {
+      "action": "set_aura",
+      "actor": "mercenary",
+      "spell": 9931032,
+      "stacks": 0,
+      "label": "War Mode"
+    },
+    {
+      "action": "set_aura",
+      "actor": "mercenary",
+      "spell": 1004019,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "mercenary",
+      "spell": 1004119,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "mercenary",
+      "spell": 9930874
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Human takes up Mercenary for Hire! in open Westfall",
+      "actor": "mercenary",
+      "metric": "aura",
+      "spell": 9930874,
+      "equals": 1,
+      "within_ms": 15000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: a Mercenary in the open is free-for-all",
+      "actor": "mercenary",
+      "metric": "free_for_all_pvp",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "teleport",
+      "label": "The Mercenary walks into Sentinel Hill",
+      "actor": "mercenary",
+      "map": 0,
+      "x": -10624.5,
+      "y": 1096.66,
+      "z": 33.7641,
+      "o": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Entering Town starts",
+      "actor": "mercenary",
+      "metric": "aura",
+      "spell": 999119,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: when it runs out the Mercenary is safe",
+      "actor": "mercenary",
+      "metric": "pvp_flagged",
+      "equals": 0,
+      "within_ms": 8000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: and not free-for-all",
+      "actor": "mercenary",
+      "metric": "free_for_all_pvp",
+      "equals": 0
+    },
+    {
+      "action": "pvp",
+      "label": "The safe Mercenary switches PvP on again in town",
+      "actor": "mercenary",
+      "enabled": true
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: it is flagged again",
+      "actor": "mercenary",
+      "metric": "pvp_flagged",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: flagged again, the Mercenary is free-for-all again on the server",
+      "actor": "mercenary",
+      "metric": "free_for_all_pvp",
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "Entering Town starts again",
+      "actor": "mercenary",
+      "metric": "aura",
+      "spell": 999119,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "When it runs out the Mercenary is safe again",
+      "actor": "mercenary",
+      "metric": "pvp_flagged",
+      "equals": 0,
+      "within_ms": 8000
+    },
+    {
+      "action": "assert",
+      "label": "and no longer free-for-all",
+      "actor": "mercenary",
+      "metric": "free_for_all_pvp",
+      "equals": 0
+    }
+  ]
+}

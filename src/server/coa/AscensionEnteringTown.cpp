@@ -162,6 +162,7 @@ void SyncEnteringTown(Player* player)
         return;
     }
 
+    EndSafe(player);
     if (arrived || (!player->HasAura(SPELL_ENTERING_TOWN) && !player->GetCombatManager().HasPvPCombat()))
         StartEnteringTown(player);
 }
