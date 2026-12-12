@@ -195,7 +195,7 @@ public:
         {UNITHOOK_DEAL_DAMAGE, UNITHOOK_ON_AURA_APPLY, UNITHOOK_ON_AURA_REMOVE, UNITHOOK_ON_UNIT_EXIT_COMBAT}) { }
 
     uint32 DealDamage(Unit* attacker, Unit* victim, uint32 damage, DamageEffectType damageType,
-        std::optional<uint32>* /*scriptHealthLeechDamage*/) override
+        std::optional<uint32>*) override
     {
         Player* victimPlayer = victim->ToPlayer();
         Player* attackerPlayer = attacker ? attacker->GetCharmerOrOwnerPlayerOrPlayerItself() : nullptr;
