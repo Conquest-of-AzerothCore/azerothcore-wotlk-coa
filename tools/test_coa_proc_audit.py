@@ -257,6 +257,28 @@ class ProcAuditSourceTests(unittest.TestCase):
                 encoding='utf-8',
             )
             findings = [item for item in audit.audit_source(root) if item.spell_id == 999111]
+            self.assertEqual(len(findings), 1)
+
+            (root / 'src/server/coa/AscensionTestGuard.cpp').write_text(
+                'class aura_guarded_script : public AuraScript {\n'
+                '    bool Check(ProcEventInfo& e);\n'
+                '    void Register() override { DoCheckProc += AuraCheckProcFn(aura_guarded_script::Check); }\n'
+                '};\n'
+                'void AddSC() { RegisterSpellScript(aura_guarded_script); }\n',
+                encoding='utf-8',
+            )
+            findings = [item for item in audit.audit_source(root) if item.spell_id == 999111]
+            self.assertEqual(len(findings), 1)
+
+            (root / 'src/server/coa/AscensionTestGuard.cpp').write_text(
+                'class aura_guarded_script : public AuraScript {\n'
+                '    bool Check(ProcEventInfo& e) { return e.GetSpellInfo() != nullptr; }\n'
+                '    void Register() override { DoCheckProc += AuraCheckProcFn(aura_guarded_script::Check); }\n'
+                '};\n'
+                'void AddSC() { RegisterSpellScript(aura_guarded_script); }\n',
+                encoding='utf-8',
+            )
+            findings = [item for item in audit.audit_source(root) if item.spell_id == 999111]
             self.assertEqual(findings, [])
 
     def test_nested_coa_events_scanned_and_data_headers_excluded(self):
@@ -286,11 +308,15 @@ class ProcAuditSourceTests(unittest.TestCase):
             make_clean_root(root)
             sql_file = root / 'data/sql/updates/pending_db_world/rev_99999999_03_sql.sql'
             sql_file.write_text(
+                'SET @disabled := 0;\n'
+                'SET @enabled := 1;\n'
                 "INSERT INTO `spell_script_names` VALUES (999111, 'a'), (999111, 'b'), (999112, 'a'), (999112, 'b');\n"
                 "DELETE FROM `spell_script_names` WHERE (spell_id=999111 AND ScriptName='a') OR (spell_id=999112 AND ScriptName='b');\n"
                 'INSERT INTO `spell_proc` (`SpellId`, `Cooldown`) VALUES (999111, DEFAULT), (999112, NULL);\n'
                 'UPDATE `spell_proc` SET `Cooldown` = 1000 WHERE `SpellId` = 999111 AND `Cooldown` = 500;\n'
-                'UPDATE `spell_proc` SET `Cooldown` = 2000 WHERE `SpellId` = 999112 AND `Cooldown` = 0;\n',
+                'UPDATE `spell_proc` SET `Cooldown` = 1000 WHERE `SpellId` = 999111 AND @disabled;\n'
+                'UPDATE `spell_proc` SET `Cooldown` = 1000 WHERE `SpellId` = 999111 AND @unset_var;\n'
+                'UPDATE `spell_proc` SET `Cooldown` = 2000 WHERE `SpellId` = 999112 AND `Cooldown` = 0 AND @enabled;\n',
                 encoding='utf-8',
             )
             procs, scripts = audit.replay_proc_and_scripts(root)
@@ -442,6 +468,14 @@ class ProcAuditDbcTests(unittest.TestCase):
             self.assertEqual(len(h7_before_gate), 1)
 
             (root / 'src/server/coa/AscensionFelswornEvents.cpp').write_text(
+                'bool c(){ switch(id){ case 92087: if (state.timers.HasTimeUntilEvent(OtherCooldown)) return false; return true; } }\n'
+                'void p(){ switch(id){ case 92087: state.timers.ScheduleEvent(DancingBladesCooldown, 500); Cast(player, enemy, 800598); break; } }\n',
+                encoding='utf-8',
+            )
+            h7_mismatched = [f for f in audit.audit_dbc(root, dbc_dir) if f.heuristic == 'H7']
+            self.assertEqual(len(h7_mismatched), 1)
+
+            (root / 'src/server/coa/AscensionFelswornEvents.cpp').write_text(
                 'bool c(){ switch(id){ case 92087: if (state.timers.HasTimeUntilEvent(DancingBladesCooldown)) return false; return true; } }\n'
                 'void p(){ switch(id){ case 92087: state.timers.ScheduleEvent(DancingBladesCooldown, 500); Cast(player, enemy, 800598); break; } }\n',
                 encoding='utf-8',
@@ -552,6 +586,17 @@ class ProcAuditDbcTests(unittest.TestCase):
             self.assertTrue(any(f.heuristic == 'H3' and f.spell_id == 704347 for f in src_findings))
             self.assertTrue(any(f.heuristic == 'H3' and f.trigger_id == 704347 for f in dbc_findings))
 
+            (root / 'src/server/coa/AscensionVenomancerEvents.cpp').write_text(
+                'void p() {\n'
+                '    if (AscensionAreaPool::PreparePool(player, actor->GetPosition(), 704347, 8, 2.5f, 1200))\n'
+                '        DoSomethingElse();\n'
+                '    Cast(player, actor, 704347);\n'
+                '}\n',
+                encoding='utf-8',
+            )
+            self.assertTrue(any(f.heuristic == 'H3' and f.spell_id == 704347 for f in audit.audit_source(root)))
+            self.assertTrue(any(f.heuristic == 'H3' and f.trigger_id == 704347 for f in audit.audit_dbc(root, dbc_dir)))
+
     def test_h4_distinguishes_capped_summon_loop_from_single_despawn(self):
         with tempfile.TemporaryDirectory() as raw:
             root = Path(raw)
@@ -565,10 +610,18 @@ class ProcAuditDbcTests(unittest.TestCase):
                 {'id': 990031, 'name': 'Summon Aura', 'family': 30, 'proc_flags': 0x10, 'e0': 6, 'a0': 42, 't0': 990032},
                 {'id': 990032, 'name': 'Summon Add', 'family': 30, 'e0': audit.SUMMON_EFFECT},
             ])
-            self.assertTrue(any(f.heuristic == 'H4' and f.spell_id == 990031 for f in audit.audit_dbc(root, dbc_dir)))
+            unverified = [f for f in audit.audit_dbc(root, dbc_dir) if f.heuristic == 'H4' and f.spell_id == 990031]
+            self.assertEqual(len(unverified), 1)
+            self.assertIn('without verified active summon cap', unverified[0].detail)
 
             (root / 'src/server/coa/AscensionTestSummon.cpp').write_text(
                 'void EnforceCap() { uint32 id = 990032; while (active.size() > MaxTest) active.front()->DespawnOrUnsummon(); }\n',
+                encoding='utf-8',
+            )
+            self.assertFalse(any(f.heuristic == 'H4' and f.spell_id == 990031 for f in audit.audit_dbc(root, dbc_dir)))
+
+            (root / 'src/server/coa/AscensionTestSummon.cpp').write_text(
+                'void CheckCap(SpellEffIndex effIndex) { uint32 id = 990032; if (active.size() >= MaxTest) { PreventDefaultEffect(effIndex); return; } }\n',
                 encoding='utf-8',
             )
             self.assertFalse(any(f.heuristic == 'H4' and f.spell_id == 990031 for f in audit.audit_dbc(root, dbc_dir)))

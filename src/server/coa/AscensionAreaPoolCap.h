@@ -91,7 +91,7 @@ inline bool PreparePool(Unit* caster, Position const& dest, uint32 spellId, uint
                 uint32 const ageB = getMSTimeDiff(b->GetUInt32Value(DYNAMICOBJECT_CASTTIME), nowMs);
                 if (ageA != ageB)
                     return ageA < ageB;
-                return a->GetGUID().GetCounter() > b->GetGUID().GetCounter();
+                return b->GetGUID() < a->GetGUID();
             });
         toRemove.push_back(*oldest);
         remaining.erase(oldest);

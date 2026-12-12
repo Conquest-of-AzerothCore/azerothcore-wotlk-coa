@@ -363,17 +363,24 @@ def _split_sql_logical(expr: str, keyword: str) -> list[str]:
     return parts or [expr]
 
 
-def update_targets(where_part: str) -> list[int]:
+def update_targets(where_part: str, env: dict[str, str] | None = None) -> list[int]:
     m_in = re.search(r'(?is)`?SpellId`?\s+IN\s*\(([^)]+)\)', where_part)
     if m_in:
         return [int(x) for x in re.findall(r'-?\d+', m_in.group(1))]
-    m_eq = re.search(r'(?is)`?SpellId`?\s*=\s*(-?\d+)', where_part)
+    m_eq = re.search(r'(?is)`?SpellId`?\s*=\s*(-?\d+|@\w+)', where_part)
     if m_eq:
-        return [int(m_eq.group(1))]
+        tok = m_eq.group(1)
+        if tok.startswith('@'):
+            resolved = (env or {}).get(tok.lower(), '')
+            try:
+                return [int(resolved, 0)]
+            except ValueError:
+                return []
+        return [int(tok)]
     return []
 
 
-def _eval_proc_atom(rec: dict, atom: str) -> bool:
+def _eval_proc_atom(rec: dict, atom: str, env: dict[str, str] | None = None) -> bool:
     atom = _strip_outer_parens(atom)
     m_in = re.match(r'(?is)^(?:`?\w+`?\.)?`?(\w+)`?\s+(NOT\s+)?IN\s*\(([^)]+)\)$', atom)
     if m_in:
@@ -391,25 +398,38 @@ def _eval_proc_atom(rec: dict, atom: str) -> bool:
         col, op, val_raw = m_cmp.group(1), m_cmp.group(2), m_cmp.group(3).strip()
         if col not in rec:
             return False
+        if val_raw.startswith('@'):
+            val_raw = (env or {}).get(val_raw.lower(), '')
+            if not val_raw:
+                return False
         try:
             val = parse_sql_number(col, val_raw)
         except ValueError:
             return False
         return rec[col] == val if op == '=' else rec[col] != val
     if re.match(r'^@\w+$', atom):
-        return True
+        raw = (env or {}).get(atom.lower())
+        if raw is None:
+            return False
+        try:
+            return int(raw, 0) != 0
+        except ValueError:
+            try:
+                return float(raw) != 0.0
+            except ValueError:
+                return False
     return False
 
 
-def matches_proc_where(rec: dict, where_part: str) -> bool:
+def matches_proc_where(rec: dict, where_part: str, env: dict[str, str] | None = None) -> bool:
     expr = _strip_outer_parens(where_part)
     or_parts = _split_sql_logical(expr, 'OR')
     if len(or_parts) > 1:
-        return any(matches_proc_where(rec, part) for part in or_parts)
+        return any(matches_proc_where(rec, part, env) for part in or_parts)
     and_parts = _split_sql_logical(expr, 'AND')
     if len(and_parts) > 1:
-        return all(matches_proc_where(rec, part) for part in and_parts)
-    return _eval_proc_atom(rec, expr)
+        return all(matches_proc_where(rec, part, env) for part in and_parts)
+    return _eval_proc_atom(rec, expr, env)
 
 
 def apply_sql_update(rec: dict, set_part: str) -> None:
@@ -615,9 +635,9 @@ def replay_all_tables(root: Path) -> tuple[dict[int, dict], dict[int, set[str]],
                     if not where:
                         proc_rows.clear()
                     else:
-                        cands = update_targets(where) or list(proc_rows)
+                        cands = update_targets(where, env) or list(proc_rows)
                         for n in cands:
-                            if n in proc_rows and matches_proc_where(proc_rows[n], where):
+                            if n in proc_rows and matches_proc_where(proc_rows[n], where, env):
                                 proc_rows.pop(n, None)
                     continue
                 m_ins = re.match(
@@ -651,8 +671,11 @@ def replay_all_tables(root: Path) -> tuple[dict[int, dict], dict[int, set[str]],
                 m_upd = re.match(r'(?is)^UPDATE\s+`?spell_proc`?\s+SET\s+(.*?)\s+WHERE\s+(.*)$', stmt)
                 if m_upd:
                     set_part, where_part = m_upd.group(1), m_upd.group(2)
-                    for sid in update_targets(where_part):
-                        if sid in proc_rows and matches_proc_where(proc_rows[sid], where_part):
+                    cands = update_targets(where_part, env)
+                    if not cands and 'spellid' not in where_part.lower():
+                        cands = list(proc_rows)
+                    for sid in cands:
+                        if sid in proc_rows and matches_proc_where(proc_rows[sid], where_part, env):
                             apply_sql_update(proc_rows[sid], set_part)
     return proc_rows, script_rows, first_rank_of
 
@@ -951,10 +974,23 @@ def extract_proc_guard_scripts(root: Path, sources: dict[str, str]) -> set[str]:
         for path in sorted(spells_dir.rglob('*')):
             if path.is_file() and path.suffix in ('.cpp', '.h'):
                 texts.append(path.read_text(encoding='utf-8', errors='replace'))
-    guarded: set[str] = set()
-    pattern = re.compile(r'\bAura(?:CheckProc|CheckEffectProc|PrepareProc)Fn\s*\(\s*([A-Za-z_]\w*)\s*::')
+    registered: set[str] = set()
+    reg_pat = re.compile(
+        r'\b(?:RegisterSpellScript|RegisterAuraScript|RegisterSpellAndAuraScriptPair|RegisterSpellScriptWithArgs)\s*\(([^)]+)\)'
+    )
+    loader_pat = re.compile(r'\bSpellScriptLoader\s*\(\s*"([A-Za-z_]\w*)"\s*\)')
     for txt in texts:
-        guarded.update(pattern.findall(txt))
+        for arg_list in reg_pat.findall(txt):
+            registered.update(re.findall(r'\b[A-Za-z_]\w*\b', arg_list))
+        registered.update(loader_pat.findall(txt))
+    guarded: set[str] = set()
+    pattern = re.compile(r'\bAura(?:CheckProc|CheckEffectProc|PrepareProc)Fn\s*\(\s*([A-Za-z_]\w*)\s*::\s*([A-Za-z_]\w*)')
+    for txt in texts:
+        for cls, meth in pattern.findall(txt):
+            if cls not in registered:
+                continue
+            if re.search(rf'\b(?:{re.escape(cls)}\s*::\s*)?{re.escape(meth)}\s*\([^;{{}}]*\)\s*(?:const\s*)?(?:override\s*)?\{{', txt):
+                guarded.add(cls)
     return guarded
 
 
@@ -1246,6 +1282,60 @@ def _split_call_args(txt: str, open_paren: int) -> list[str]:
     return args
 
 
+def _if_controlled_span(txt: str, pos: int) -> tuple[int, int] | None:
+    paren = 0
+    open_paren = -1
+    for cur in range(pos - 1, -1, -1):
+        ch = txt[cur]
+        if ch == ')':
+            paren += 1
+        elif ch == '(':
+            if paren > 0:
+                paren -= 1
+            else:
+                if re.search(r'\bif\s*$', txt[max(0, cur - 16):cur]):
+                    open_paren = cur
+                break
+        elif paren == 0 and ch in ';{}':
+            break
+    if open_paren < 0:
+        return None
+    depth = 0
+    end_paren = -1
+    for cur in range(open_paren, len(txt)):
+        if txt[cur] == '(':
+            depth += 1
+        elif txt[cur] == ')':
+            depth -= 1
+            if depth == 0:
+                end_paren = cur
+                break
+    if end_paren < 0:
+        return None
+    body_start = end_paren + 1
+    while body_start < len(txt) and txt[body_start].isspace():
+        body_start += 1
+    if body_start >= len(txt):
+        return None
+    if txt[body_start] == '{':
+        return (body_start, _matching_close_brace(txt, body_start, limit=4000))
+    depth_p = 0
+    depth_b = 0
+    for cur in range(body_start, len(txt)):
+        ch = txt[cur]
+        if ch == '(':
+            depth_p += 1
+        elif ch == ')':
+            depth_p = max(0, depth_p - 1)
+        elif ch == '{':
+            depth_b += 1
+        elif ch == '}':
+            depth_b = max(0, depth_b - 1)
+        elif ch == ';' and depth_p == 0 and depth_b == 0:
+            return (body_start, cur + 1)
+    return (body_start, len(txt))
+
+
 def _has_same_branch_prepare_pool(txt: str, cast_pos: int, prep_spans: list[tuple[int, int]]) -> bool:
     if not prep_spans:
         return False
@@ -1283,6 +1373,9 @@ def _has_same_branch_prepare_pool(txt: str, cast_pos: int, prep_spans: list[tupl
                 valid = False
                 break
         if valid:
+            if_span = _if_controlled_span(txt, p_start)
+            if if_span is not None and not (if_span[0] <= cast_pos < if_span[1]):
+                continue
             return True
     return False
 
@@ -1426,6 +1519,36 @@ def _matching_close_brace(txt: str, open_pos: int, limit: int = 4000) -> int:
     return end
 
 
+def _collect_capped_block_ids(
+    txt: str, outer_start: int, outer_end: int, consts: dict[str, int], script_to_sids: dict[str, set[int]]
+) -> set[int]:
+    ids = {int(raw_id) for raw_id in re.findall(r'\b\d{4,7}\b', txt[outer_start:outer_end])}
+    for tok in re.findall(r'\b[A-Za-z_]\w*\b', txt[outer_start:outer_end]):
+        if tok in consts:
+            ids.add(consts[tok])
+    class_ctx = txt[max(0, outer_start - 1200):outer_start]
+    for sname in re.findall(r'\bPrepare(?:Spell|Aura)Script\s*\(\s*(\w+)\s*\)', class_ctx):
+        ids.update(script_to_sids.get(sname, ()))
+    return ids
+
+
+def _enclosing_cap_span(txt: str, start: int, max_levels: int, max_chars: int) -> tuple[int, int]:
+    outer_start = start
+    outer_end = start
+    cur = start
+    for _ in range(max_levels):
+        brace = _enclosing_open_brace(txt, cur)
+        if brace < 0:
+            break
+        close_pos = _matching_close_brace(txt, brace, limit=max_chars)
+        hdr_start = _statement_delimiter_left(txt, brace - 1)
+        if close_pos - hdr_start > max_chars:
+            break
+        outer_start, outer_end = hdr_start, close_pos
+        cur = hdr_start
+    return outer_start, outer_end
+
+
 def extract_capped_summons(sources: dict[str, str], script_rows: dict[int, set[str]]) -> set[int]:
     global_consts: dict[str, int] = {}
     for txt in sources.values():
@@ -1446,34 +1569,24 @@ def extract_capped_summons(sources: dict[str, str], script_rows: dict[int, set[s
         consts = dict(global_consts)
         consts.update(extract_spell_constants(txt))
         for m in re.finditer(r'\b(?:DespawnOrUnsummon|UnSummon)\s*\(', txt):
-            cur = m.start()
-            cap_span: tuple[int, int] | None = None
-            outer_start = cur
-            outer_end = cur
-            for _ in range(4):
-                brace = _enclosing_open_brace(txt, cur)
-                if brace < 0:
-                    break
-                close_pos = _matching_close_brace(txt, brace)
-                hdr_start = _statement_delimiter_left(txt, brace - 1)
-                candidate = txt[hdr_start:close_pos]
-                if len(candidate) > 4000:
-                    break
-                outer_start, outer_end = hdr_start, close_pos
-                if cap_loop_pat.search(candidate):
-                    cap_span = (outer_start, outer_end)
-                cur = hdr_start
-            if cap_span is None:
+            outer_start, outer_end = _enclosing_cap_span(txt, m.start(), 4, 4000)
+            if outer_end > outer_start and cap_loop_pat.search(txt[outer_start:outer_end]):
+                capped.update(_collect_capped_block_ids(txt, outer_start, outer_end, consts, script_to_sids))
+        for m_rej in re.finditer(r'\bif\s*\([^{};]*\.size\(\)\s*(?:>=|>)\s*[A-Za-z0-9_]+[^{};]*\)', txt):
+            body_start = m_rej.end()
+            while body_start < len(txt) and txt[body_start].isspace():
+                body_start += 1
+            if body_start >= len(txt):
                 continue
-            block = txt[outer_start:outer_end]
-            for raw_id in re.findall(r'\b\d{4,7}\b', block):
-                capped.add(int(raw_id))
-            for tok in re.findall(r'\b[A-Za-z_]\w*\b', block):
-                if tok in consts:
-                    capped.add(consts[tok])
-            class_ctx = txt[max(0, outer_start - 1200):outer_start]
-            for sname in re.findall(r'\bPrepare(?:Spell|Aura)Script\s*\(\s*(\w+)\s*\)', class_ctx):
-                capped.update(script_to_sids.get(sname, ()))
+            semi = txt.find(';', body_start)
+            body_end = _matching_close_brace(txt, body_start, limit=1200) if txt[body_start] == '{' else (semi + 1 if semi != -1 else len(txt))
+            rej_body = txt[body_start:body_end]
+            if 'PreventDefaultEffect' not in rej_body and not re.search(r'\breturn\b', rej_body):
+                continue
+            outer_start, outer_end = _enclosing_cap_span(txt, m_rej.start(), 2, 3000)
+            if outer_end <= outer_start:
+                outer_start, outer_end = m_rej.start(), body_end
+            capped.update(_collect_capped_block_ids(txt, outer_start, outer_end, consts, script_to_sids))
     return capped
 
 
@@ -1522,7 +1635,7 @@ def check_h4_summons(
                 detail = KNOWN_HIGH_FOLLOWUPS[tr][1]
             else:
                 sev = 'critical'
-                detail = f'Proc spell {sid} triggers summon {tr} without active summon cap'
+                detail = f'Proc spell {sid} triggers summon {tr} without verified active summon cap'
             findings.append(Finding('H4', sev, sid, row[17], tr, tr_row[17], 'Spell.dbc', detail))
     for sid, cap_key in ((806536, 572853), (681425, 397771), (706247, 707434), (705075, 520588)):
         if sid in capped_summons or cap_key in capped_summons:
@@ -1627,15 +1740,16 @@ def check_h1_h2_dbc(
 
     felsworn_events = sources.get('AscensionFelswornEvents.cpp', '')
     blocks_92087 = extract_all_case_blocks(felsworn_events, '92087')
-    has_92087_gate = any(
-        'return' in blk and re.search(r'\b(?:HasTimeUntilEvent|HasSpellCooldown|GetGameTime|cooldown|Cooldown)\b', blk)
-        for blk in blocks_92087
-    )
-    has_92087_schedule = any(
-        '800598' in blk and re.search(r'\b(?:ScheduleEvent|AddCooldown|GetGameTime|cooldown|Cooldown)\b', blk)
-        for blk in blocks_92087
-    )
-    if 800598 not in suppressed or not has_92087_gate or not has_92087_schedule:
+    gate_timers: set[str] = set()
+    sched_timers: set[str] = set()
+    for blk in blocks_92087:
+        if 'return' in blk:
+            gate_timers.update(re.findall(r'\b(?:HasTimeUntilEvent|HasSpellCooldown)\s*\(\s*([A-Za-z_]\w*)\s*\)', blk))
+            gate_timers.update(re.findall(r'\b([A-Za-z_]\w*[Cc]ooldown[A-Za-z0-9_]*)\b', blk))
+        if '800598' in blk:
+            sched_timers.update(re.findall(r'\b(?:ScheduleEvent|AddCooldown)\s*\(\s*([A-Za-z_]\w*)\b', blk))
+            sched_timers.update(re.findall(r'\b([A-Za-z_]\w*[Cc]ooldown[A-Za-z0-9_]*)\b', blk))
+    if 800598 not in suppressed or not (gate_timers & sched_timers):
         if 92087 in spells and 800598 in spells:
             findings.append(Finding(
                 'H7', 'high', 92087, spells[92087][17], 800598, spells[800598][17],
