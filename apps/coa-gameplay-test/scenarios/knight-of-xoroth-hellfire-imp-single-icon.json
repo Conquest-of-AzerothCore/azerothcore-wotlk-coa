@@ -1,13 +1,19 @@
 {
   "schema": 1,
   "name": "Knight of Xoroth Hellfire Imp auras show as one buff icon that counts the imps",
-  "contract": "Every Hellfire Imp (creature 50301) puts its own Hellfire Imp aura (805916, three SPELL_EFFECT_APPLY_AREA_AURA_OWNER effects, cost modifier flat -150 on Call: Hellfire Abyssal 805074) on the knight, and those auras stay separate applications so every per-imp effect keeps adding up. Requested display: the buff bar shows one Hellfire Imp icon with the number of imps as its stack count instead of one icon per imp (which is what Ascension shows, see #12329). Expected: the aura update entries the server builds for the knight's 805916 applications contain exactly one icon whatever the number of imps, and its count equals the number of imps (1, then 2, then 1 again once the first imp's 12 sec run out about 5 sec before the second's); the knight's applied auras still grow by exactly 1 with the second imp, and Call: Hellfire Abyssal costs 850 with one imp, 700 with two, 850 with one left and 1000 with none. The party member stats update for out-of-range group members has no stack field, so it lists Hellfire Imp once whatever the number of imps. With no imp no icon is sent. Deterministic: no proc or roll is involved.",
-  "timeout_ms": 60000,
+  "contract": "Every Hellfire Imp (creature 50301) puts its own Hellfire Imp aura (805916, three SPELL_EFFECT_APPLY_AREA_AURA_OWNER effects, cost modifier flat -150 on Call: Hellfire Abyssal 805074) on the knight, and those auras stay separate applications so every per-imp effect keeps adding up. Requested display: one Hellfire Imp icon with the number of imps as its stack count instead of one icon per imp (which is what Ascension shows, see #12329), on the knight's buff bar and for everyone who sees the knight's auras. Expected, read from the packets the sessions are sent: the knight's own client and a group member standing next to the knight are left with exactly one 805916 icon whatever the number of imps, with a count of 1, then 2, then 1 again once the first imp's 12 sec run out 3 sec before the second's, and no icon without imps; the knight's applied auras still grow by exactly 1 with the second imp, and Call: Hellfire Abyssal costs 850 with one imp, 700 with two, 850 with one left and 1000 with none. For a group member on another map the party member stats have no stack field, so 805916 is listed once with one imp and with two, in the changed-stats updates and in the full stats the client requests (CMSG_REQUEST_PARTY_MEMBER_STATS 0x27F), and not at all once the imps are gone. Deterministic: no proc or roll is involved.",
+  "timeout_ms": 120000,
   "players": [
     {
       "id": "knight",
       "race": 1,
       "class": 17,
+      "level": 60
+    },
+    {
+      "id": "friend",
+      "race": 1,
+      "class": 1,
       "level": 60
     }
   ],
@@ -23,34 +29,45 @@
       "spell": 804883
     },
     {
-      "action": "set_power",
+      "action": "group",
       "actor": "knight",
-      "power": 1,
-      "value": 1000
+      "target": "friend"
     },
     {
       "action": "assert",
       "label": "SETUP: no imps are out yet",
       "actor": "knight",
       "metric": "owned_creature_count",
-      "entry": 50301,
-      "equals": 0
+      "equals": 0,
+      "entry": 50301
     },
     {
       "action": "assert",
       "label": "SETUP: no Hellfire Imp aura without imps",
       "actor": "knight",
       "metric": "aura",
-      "spell": 805916,
-      "equals": 0
+      "equals": 0,
+      "spell": 805916
     },
     {
       "action": "assert",
       "label": "SETUP: Call: Hellfire Abyssal costs its full 100 Rage without imps",
       "actor": "knight",
       "metric": "spell_power_cost",
+      "equals": 1000,
       "spell": 805074,
-      "equals": 1000
+      "within_ms": 1500
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "knight",
+      "spell": 804883
+    },
+    {
+      "action": "set_power",
+      "actor": "knight",
+      "power": 1,
+      "value": 1000
     },
     {
       "action": "cast",
@@ -63,8 +80,8 @@
       "label": "SETUP: the knight has one imp",
       "actor": "knight",
       "metric": "owned_creature_count",
-      "entry": 50301,
       "equals": 1,
+      "entry": 50301,
       "within_ms": 2000
     },
     {
@@ -72,41 +89,47 @@
       "label": "CONTRACT: the imp puts Hellfire Imp on the knight",
       "actor": "knight",
       "metric": "aura",
-      "spell": 805916,
       "equals": 1,
+      "spell": 805916,
       "within_ms": 1500
     },
     {
       "action": "assert",
-      "label": "CONTRACT: one imp sends one Hellfire Imp icon",
+      "label": "CONTRACT: the knight's own client is sent one Hellfire Imp icon",
       "actor": "knight",
-      "metric": "aura_sent_icons",
+      "metric": "aura_seen_icons",
+      "equals": 1,
       "spell": 805916,
-      "equals": 1
+      "target": "knight",
+      "within_ms": 1500
     },
     {
       "action": "assert",
-      "label": "CONTRACT: one imp lists Hellfire Imp once for out-of-range group members",
+      "label": "CONTRACT: with a count of 1, which the client draws without a number",
       "actor": "knight",
-      "metric": "aura_sent_group_icons",
+      "metric": "aura_seen_count",
+      "equals": 1,
       "spell": 805916,
-      "equals": 1
+      "target": "knight",
+      "within_ms": 1500
     },
     {
       "action": "assert",
-      "label": "CONTRACT: one imp sends a count of 1, which the client draws without a number",
+      "label": "CONTRACT: the group member in range is sent one Hellfire Imp icon",
       "actor": "knight",
-      "metric": "aura_sent_count",
+      "metric": "aura_seen_icons",
+      "equals": 1,
       "spell": 805916,
-      "equals": 1
+      "target": "friend",
+      "within_ms": 1500
     },
     {
       "action": "assert",
       "label": "CONTRACT: one imp lowers Call: Hellfire Abyssal by 15 Rage",
       "actor": "knight",
       "metric": "spell_power_cost",
-      "spell": 805074,
       "equals": 850,
+      "spell": 805074,
       "within_ms": 1500
     },
     {
@@ -116,14 +139,14 @@
       "save_as": "one_imp_auras"
     },
     {
+      "action": "wait",
+      "label": "Space the two imps 3 sec apart",
+      "ms": 3000
+    },
+    {
       "action": "reset_cooldown",
       "actor": "knight",
       "spell": 804883
-    },
-    {
-      "action": "wait",
-      "label": "Space the two imps 5 sec apart",
-      "ms": 5000
     },
     {
       "action": "set_power",
@@ -142,8 +165,8 @@
       "label": "SETUP: the knight has two imps",
       "actor": "knight",
       "metric": "owned_creature_count",
-      "entry": 50301,
       "equals": 2,
+      "entry": 50301,
       "within_ms": 2000
     },
     {
@@ -158,35 +181,51 @@
     },
     {
       "action": "assert",
-      "label": "CONTRACT: two imps still send one Hellfire Imp icon",
+      "label": "CONTRACT: the knight's own client counts both imps on the icon",
       "actor": "knight",
-      "metric": "aura_sent_icons",
+      "metric": "aura_seen_count",
+      "equals": 2,
       "spell": 805916,
-      "equals": 1
+      "target": "knight",
+      "within_ms": 1500
     },
     {
       "action": "assert",
-      "label": "CONTRACT: the icon counts both imps",
+      "label": "CONTRACT: the knight's own client still has one Hellfire Imp icon",
       "actor": "knight",
-      "metric": "aura_sent_count",
+      "metric": "aura_seen_icons",
+      "equals": 1,
       "spell": 805916,
-      "equals": 2
+      "target": "knight",
+      "within_ms": 1500
     },
     {
       "action": "assert",
-      "label": "CONTRACT: two imps still list Hellfire Imp once for out-of-range group members",
+      "label": "CONTRACT: the group member in range counts both imps on the icon",
       "actor": "knight",
-      "metric": "aura_sent_group_icons",
+      "metric": "aura_seen_count",
+      "equals": 2,
       "spell": 805916,
-      "equals": 1
+      "target": "friend",
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: the group member in range still has one Hellfire Imp icon",
+      "actor": "knight",
+      "metric": "aura_seen_icons",
+      "equals": 1,
+      "spell": 805916,
+      "target": "friend",
+      "within_ms": 1500
     },
     {
       "action": "assert",
       "label": "CONTRACT: two imps lower Call: Hellfire Abyssal by 30 Rage",
       "actor": "knight",
       "metric": "spell_power_cost",
-      "spell": 805074,
       "equals": 700,
+      "spell": 805074,
       "within_ms": 1500
     },
     {
@@ -194,43 +233,57 @@
       "label": "SETUP: the first imp expires before the second",
       "actor": "knight",
       "metric": "owned_creature_count",
-      "entry": 50301,
       "equals": 1,
+      "entry": 50301,
       "within_ms": 15000
     },
     {
       "action": "assert",
-      "label": "CONTRACT: the remaining imp's aura takes over the icon",
+      "label": "CONTRACT: the remaining imp's aura takes over the icon on the knight's client",
       "actor": "knight",
-      "metric": "aura_sent_icons",
-      "spell": 805916,
+      "metric": "aura_seen_icons",
       "equals": 1,
+      "spell": 805916,
+      "target": "knight",
       "within_ms": 1500
     },
     {
       "action": "assert",
-      "label": "CONTRACT: the icon counts the one imp left",
+      "label": "CONTRACT: the knight's icon counts the one imp left",
       "actor": "knight",
-      "metric": "aura_sent_count",
-      "spell": 805916,
+      "metric": "aura_seen_count",
       "equals": 1,
+      "spell": 805916,
+      "target": "knight",
       "within_ms": 1500
     },
     {
       "action": "assert",
-      "label": "CONTRACT: the remaining imp's aura is the one listed for group members",
+      "label": "CONTRACT: the remaining imp's aura takes over the icon for the group member",
       "actor": "knight",
-      "metric": "aura_sent_group_icons",
+      "metric": "aura_seen_icons",
+      "equals": 1,
       "spell": 805916,
-      "equals": 1
+      "target": "friend",
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: the group member's icon counts the one imp left",
+      "actor": "knight",
+      "metric": "aura_seen_count",
+      "equals": 1,
+      "spell": 805916,
+      "target": "friend",
+      "within_ms": 1500
     },
     {
       "action": "assert",
       "label": "CONTRACT: one imp left lowers the cost by 15 Rage",
       "actor": "knight",
       "metric": "spell_power_cost",
-      "spell": 805074,
       "equals": 850,
+      "spell": 805074,
       "within_ms": 1500
     },
     {
@@ -238,35 +291,183 @@
       "label": "SETUP: the last imp expires",
       "actor": "knight",
       "metric": "owned_creature_count",
-      "entry": 50301,
       "equals": 0,
+      "entry": 50301,
       "within_ms": 15000
     },
     {
       "action": "assert",
-      "label": "CONTRACT: no Hellfire Imp icon is sent without imps",
+      "label": "CONTRACT: the knight's client has no Hellfire Imp icon without imps",
       "actor": "knight",
-      "metric": "aura_sent_icons",
-      "spell": 805916,
+      "metric": "aura_seen_icons",
       "equals": 0,
+      "spell": 805916,
+      "target": "knight",
       "within_ms": 1500
     },
     {
       "action": "assert",
-      "label": "CONTRACT: no Hellfire Imp is listed for group members without imps",
+      "label": "CONTRACT: the group member has no Hellfire Imp icon without imps",
       "actor": "knight",
-      "metric": "aura_sent_group_icons",
+      "metric": "aura_seen_icons",
+      "equals": 0,
       "spell": 805916,
-      "equals": 0
+      "target": "friend",
+      "within_ms": 1500
     },
     {
       "action": "assert",
       "label": "CONTRACT: without imps Call: Hellfire Abyssal costs 100 Rage again",
       "actor": "knight",
       "metric": "spell_power_cost",
-      "spell": 805074,
       "equals": 1000,
+      "spell": 805074,
       "within_ms": 1500
+    },
+    {
+      "action": "teleport",
+      "label": "The group member leaves for another continent",
+      "actor": "friend",
+      "map": 1,
+      "x": -618.5,
+      "y": -4251.7,
+      "z": 38.7
+    },
+    {
+      "action": "wait",
+      "label": "Let the transfer finish",
+      "ms": 2000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "knight",
+      "spell": 804883
+    },
+    {
+      "action": "set_power",
+      "actor": "knight",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "label": "Call: Hellfire Imp (third imp, group member out of range)",
+      "actor": "knight",
+      "spell": 804883
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the knight has one imp again",
+      "actor": "knight",
+      "metric": "owned_creature_count",
+      "equals": 1,
+      "entry": 50301,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: the out-of-range group member has Hellfire Imp listed once",
+      "actor": "knight",
+      "metric": "aura_seen_group_icons",
+      "equals": 1,
+      "spell": 805916,
+      "target": "friend",
+      "within_ms": 5000
+    },
+    {
+      "action": "wait",
+      "label": "Let the global cooldown pass",
+      "ms": 2000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "knight",
+      "spell": 804883
+    },
+    {
+      "action": "set_power",
+      "actor": "knight",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "label": "Call: Hellfire Imp (fourth imp)",
+      "actor": "knight",
+      "spell": 804883
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the knight has two imps again",
+      "actor": "knight",
+      "metric": "owned_creature_count",
+      "equals": 2,
+      "entry": 50301,
+      "within_ms": 2000
+    },
+    {
+      "action": "wait",
+      "label": "Let the group member update for the second aura go out",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: two imps are still listed once for the out-of-range group member",
+      "actor": "knight",
+      "metric": "aura_seen_group_icons",
+      "equals": 1,
+      "spell": 805916,
+      "target": "friend",
+      "within_ms": 1500
+    },
+    {
+      "action": "client_packet",
+      "label": "The group member's client requests the knight's full stats",
+      "actor": "friend",
+      "opcode": 639,
+      "fields": [
+        {
+          "actor_guid": "knight"
+        }
+      ],
+      "consumed": false
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: both imps are still out when the full stats are sent",
+      "actor": "knight",
+      "metric": "owned_creature_count",
+      "equals": 2,
+      "entry": 50301
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: the full group member stats list Hellfire Imp once for two imps",
+      "actor": "knight",
+      "metric": "aura_seen_group_icons",
+      "equals": 1,
+      "spell": 805916,
+      "target": "friend",
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the imps expire",
+      "actor": "knight",
+      "metric": "owned_creature_count",
+      "equals": 0,
+      "entry": 50301,
+      "within_ms": 20000
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: Hellfire Imp leaves the out-of-range group member's list with the imps",
+      "actor": "knight",
+      "metric": "aura_seen_group_icons",
+      "equals": 0,
+      "spell": 805916,
+      "target": "friend",
+      "within_ms": 5000
     }
   ]
 }
