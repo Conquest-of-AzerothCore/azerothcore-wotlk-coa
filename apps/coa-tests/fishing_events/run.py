@@ -12,8 +12,8 @@ def command(source, exe):
         compiler = Path(os.environ['VCToolsInstallDir']) / 'bin/Hostx64/x64/cl.exe'
         return [str(compiler), '/nologo', '/std:c++20', '/EHsc', '/W4', '/WX', str(source), '/Fe' + str(exe)]
     compiler = shutil.which(os.environ.get('CXX', 'g++'))
-    assert compiler, 'Set CXX to a C++17 compiler or run from an MSVC developer environment.'
-    return [compiler, '-std=c++17', '-Wall', '-Wextra', '-Werror', str(source), '-o', str(exe)]
+    assert compiler, 'Set CXX to a C++20 compiler or run from an MSVC developer environment.'
+    return [compiler, '-std=c++20', '-Wall', '-Wextra', '-Werror', str(source), '-o', str(exe)]
 
 
 def main():

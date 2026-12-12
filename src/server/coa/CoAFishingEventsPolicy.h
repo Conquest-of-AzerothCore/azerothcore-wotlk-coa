@@ -91,7 +91,7 @@ inline std::optional<EventRow> PickEvent(std::vector<EventRow> const& rows, std:
 
 inline bool CooldownElapsed(std::uint64_t nowSeconds, std::uint64_t lastEventSeconds, std::uint32_t cooldownSeconds)
 {
-    return !cooldownSeconds || nowSeconds - lastEventSeconds >= cooldownSeconds;
+    return !cooldownSeconds || (nowSeconds >= lastEventSeconds && nowSeconds - lastEventSeconds >= cooldownSeconds);
 }
 
 inline bool RollHits(float chancePercent, float roll)
@@ -139,13 +139,13 @@ public:
     {
         std::lock_guard lock(_lock);
         auto const found = _lastEventTimes.find(player);
-        return found == _lastEventTimes.end() || CooldownElapsed(now, found->second, cooldownSeconds);
+        return found == _lastEventTimes.end() || CooldownElapsed(now, found->second.seconds, cooldownSeconds);
     }
 
     void Record(std::uint64_t player, std::uint64_t now)
     {
         std::lock_guard lock(_lock);
-        _lastEventTimes[player] = now;
+        _lastEventTimes[player] = { now, false };
     }
 
     void Logout(std::uint64_t player, std::uint64_t now, std::uint32_t cooldownSeconds)
@@ -153,8 +153,22 @@ public:
         std::lock_guard lock(_lock);
         _armed.erase(player);
         auto const found = _lastEventTimes.find(player);
-        if (found != _lastEventTimes.end() && CooldownElapsed(now, found->second, cooldownSeconds))
+        if (found == _lastEventTimes.end())
+            return;
+        if (CooldownElapsed(now, found->second.seconds, cooldownSeconds))
             _lastEventTimes.erase(found);
+        else
+            found->second.loggedOut = true;
+    }
+
+    void PruneLoggedOut(std::uint64_t now, std::uint32_t cooldownSeconds)
+    {
+        std::lock_guard lock(_lock);
+        std::erase_if(_lastEventTimes, [now, cooldownSeconds](auto const& entry)
+        {
+            auto const& record = entry.second;
+            return record.loggedOut && CooldownElapsed(now, record.seconds, cooldownSeconds);
+        });
     }
 
     std::size_t TrackedPlayers() const
@@ -168,8 +182,14 @@ public:
     }
 
 private:
+    struct LastEvent
+    {
+        std::uint64_t seconds;
+        bool loggedOut;
+    };
+
     mutable std::mutex _lock;
-    std::unordered_map<std::uint64_t, std::uint64_t> _lastEventTimes;
+    std::unordered_map<std::uint64_t, LastEvent> _lastEventTimes;
     std::unordered_map<std::uint64_t, EventRow> _armed;
 };
 }

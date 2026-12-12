@@ -92,7 +92,9 @@ void PickEventHandlesMaxWeights()
 
 void CooldownRules()
 {
-    assert(CooldownElapsed(100, 99, 0));
+    assert(CooldownElapsed(100, 101, 0));
+    assert(!CooldownElapsed(100, 101, 60));
+    assert(!CooldownElapsed(100, 100, 60));
     assert(!CooldownElapsed(100, 50, 60));
     assert(CooldownElapsed(110, 50, 60));
 }
@@ -162,6 +164,23 @@ void LogoutForgetsAnElapsedCooldown()
     assert(state.TrackedPlayers() == 0);
 }
 
+void PruneKeepsUnexpiredLogoutRecords()
+{
+    PlayerEventState state;
+    state.Record(7, 1000);
+    state.Record(8, 1030);
+    state.Record(9, 1000);
+    state.Logout(7, 1030, 60);
+    state.Logout(8, 1030, 60);
+    state.PruneLoggedOut(1060, 60);
+    assert(state.TrackedPlayers() == 2);
+    assert(state.IsReady(7, 1060, 120));
+    assert(!state.IsReady(8, 1060, 60));
+    assert(!state.IsReady(9, 1060, 120));
+    state.PruneLoggedOut(1090, 60);
+    assert(state.TrackedPlayers() == 1);
+}
+
 void IsValidEventTypeRules()
 {
     assert(IsValidEventType(0));
@@ -178,6 +197,7 @@ void IsValidDurationRules()
     {
         assert(!IsValidDuration(type, 0));
         assert(IsValidDuration(type, 1));
+        assert(IsValidDuration(type, 60));
         assert(IsValidDuration(type, MaxDurationSeconds));
         assert(std::uint64_t(MaxDurationSeconds) * 1000 <= std::numeric_limits<std::uint32_t>::max());
         assert(!IsValidDuration(type, MaxDurationSeconds + 1));
@@ -203,5 +223,6 @@ int main()
     ArmedEventIsSingleUse();
     LogoutKeepsARunningCooldown();
     LogoutForgetsAnElapsedCooldown();
+    PruneKeepsUnexpiredLogoutRecords();
     return 0;
 }

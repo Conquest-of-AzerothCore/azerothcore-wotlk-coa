@@ -13,6 +13,7 @@ class Player;
 namespace CoAFishingEvents
 {
 void Load();
+void TrackPoolForGameplayTest(GameObject const& pool);
 [[nodiscard]] bool IsGiantFishAllowed(uint32 areaId, uint32 zoneId, uint32 itemId);
 void OnOpenWaterCatch(Player* player, GameObject* bobber, int32 zoneSkill);
 void Arm(ObjectGuid player, CoAFishingEventsPolicy::EventRow row);
