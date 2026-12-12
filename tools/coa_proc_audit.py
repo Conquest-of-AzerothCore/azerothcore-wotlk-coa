@@ -1743,8 +1743,11 @@ def check_h1_h2_dbc(
     gate_timers: set[str] = set()
     sched_timers: set[str] = set()
     for blk in blocks_92087:
-        if 'return' in blk:
-            gate_timers.update(re.findall(r'\b(?:HasTimeUntilEvent|HasSpellCooldown)\s*\(\s*([A-Za-z_]\w*)\s*\)', blk))
+        for m in re.finditer(r'\b(?:HasTimeUntilEvent|HasSpellCooldown)\s*\(\s*([A-Za-z_]\w*)\s*\)', blk):
+            span = _if_controlled_span(blk, m.start())
+            stmt_prefix = re.split(r'[;{}]', blk[:m.start()])[-1]
+            if (span is not None and re.search(r'\breturn\b', blk[span[0]:span[1]])) or re.search(r'\breturn\b', stmt_prefix):
+                gate_timers.add(m.group(1))
         if '800598' in blk:
             sched_timers.update(re.findall(r'\b(?:ScheduleEvent|AddCooldown)\s*\(\s*([A-Za-z_]\w*)\b', blk))
     if 800598 not in suppressed or not (gate_timers & sched_timers):

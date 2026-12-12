@@ -484,12 +484,36 @@ class ProcAuditDbcTests(unittest.TestCase):
             self.assertEqual(len(h7_uncalled), 1)
 
             (root / 'src/server/coa/AscensionFelswornEvents.cpp').write_text(
+                'bool c(){ switch(id){ case 92087: state.timers.HasTimeUntilEvent(DancingBladesCooldown); return true; } }\n'
+                'void p(){ switch(id){ case 92087: state.timers.ScheduleEvent(DancingBladesCooldown, 500); Cast(player, enemy, 800598); break; } }\n',
+                encoding='utf-8',
+            )
+            h7_discarded = [f for f in audit.audit_dbc(root, dbc_dir) if f.heuristic == 'H7']
+            self.assertEqual(len(h7_discarded), 1)
+
+            (root / 'src/server/coa/AscensionFelswornEvents.cpp').write_text(
+                'bool c(){ int count = 0; switch(id){ case 92087: if (state.timers.HasTimeUntilEvent(DancingBladesCooldown)) count++; return count > 0 || true; } }\n'
+                'void p(){ switch(id){ case 92087: state.timers.ScheduleEvent(DancingBladesCooldown, 500); Cast(player, enemy, 800598); break; } }\n',
+                encoding='utf-8',
+            )
+            h7_no_return_branch = [f for f in audit.audit_dbc(root, dbc_dir) if f.heuristic == 'H7']
+            self.assertEqual(len(h7_no_return_branch), 1)
+
+            (root / 'src/server/coa/AscensionFelswornEvents.cpp').write_text(
                 'bool c(){ switch(id){ case 92087: if (state.timers.HasTimeUntilEvent(DancingBladesCooldown)) return false; return true; } }\n'
                 'void p(){ switch(id){ case 92087: state.timers.ScheduleEvent(DancingBladesCooldown, 500); Cast(player, enemy, 800598); break; } }\n',
                 encoding='utf-8',
             )
             h7_after_fix = [f for f in audit.audit_dbc(root, dbc_dir) if f.heuristic == 'H7']
             self.assertEqual(h7_after_fix, [])
+
+            (root / 'src/server/coa/AscensionFelswornEvents.cpp').write_text(
+                'bool c(){ switch(id){ case 92087: return !state.timers.HasTimeUntilEvent(DancingBladesCooldown); } }\n'
+                'void p(){ switch(id){ case 92087: state.timers.ScheduleEvent(DancingBladesCooldown, 500); Cast(player, enemy, 800598); break; } }\n',
+                encoding='utf-8',
+            )
+            h7_direct_return = [f for f in audit.audit_dbc(root, dbc_dir) if f.heuristic == 'H7']
+            self.assertEqual(h7_direct_return, [])
 
     def test_load_dbc_spells_independent_layout_fixture(self):
         with tempfile.TemporaryDirectory() as raw:
