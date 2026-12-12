@@ -1,0 +1,118 @@
+{
+  "schema": 1,
+  "name": "Bloodfang Bite must not put a phantom cooldown on Night Hunter's Howl or Blood Pact",
+  "contract": "Cooldown cuts that land on a ready spell take the ModifyAscensionRankCooldown reset branch (RemoveSpellCooldown plus ResendRemainingGlobalCooldowns). The re-sent GCD remainder used to go out unconditionally, so the client was shown a per-spell cooldown starting after the real GCD: after a crit Bite, Grim Omen fires Call of the Darkwing and Shadow Strength cuts the ready Howl, and the audit run 20261210-112408 read SMSG_SPELL_COOLDOWN for Night Hunter's Howl 501682 with 1497 ms while its server cooldown stayed 0 (ITER 1 TRIPWIRE failed actual 1497 vs -1). The same shape fires on every Bite through Coated in Darkness on the ready Blood Pact. ResetAscensionCooldown now skips the clear and the re-send entirely where neither the spell nor its category showed a cooldown (HasSpellCooldown), so the client's shared global-cooldown sweep survives untouched; where a clear actually wiped a display it still clears and re-sends. Forced melee crits take the crit path; the Blood Pact leg covers the gate deterministically on every run. Bloodfang Bite 572551 (Recovery 0, Category 681) and Night Hunter's Howl 501682 (Recovery 8000, Category 545) share only GCD category 133 (1500 ms).",
+  "timeout_ms": 90000,
+  "players": [
+    {
+      "id": "bm",
+      "race": 1,
+      "class": 20,
+      "level": 60,
+      "melee_crit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "spell_hit_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "dummy",
+      "owner": "bm",
+      "entry": 36,
+      "health": 1000000,
+      "distance": 3
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let spawn AI and level scaling settle",
+      "ms": 5000
+    },
+    { "action": "learn", "actor": "bm", "spell": 572551 },
+    { "action": "learn", "actor": "bm", "spell": 501682 },
+    { "action": "learn", "actor": "bm", "spell": 800154 },
+    { "action": "learn", "actor": "bm", "spell": 801960 },
+    { "action": "learn", "actor": "bm", "spell": 705732 },
+    { "action": "learn", "actor": "bm", "spell": 704625 },
+    {
+      "action": "set_aura",
+      "label": "Fixture the Cursed Form marker Night Hunter's Howl requires",
+      "actor": "bm",
+      "spell": 524861,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "label": "Fixture the Cursed Form marker Bloodfang Bite requires",
+      "actor": "bm",
+      "spell": 525031,
+      "stacks": 1
+    },
+    { "action": "set_power", "label": "Top up rage", "actor": "bm", "power": 1, "value": 1000 },
+    {
+      "action": "snapshot",
+      "label": "Shadow Bats before the Bite",
+      "actor": "bm",
+      "metric": "owned_creature_count",
+      "entry": 50069,
+      "save_as": "bats_before"
+    },
+    { "action": "cast", "label": "Cast Bloodfang Bite", "actor": "bm", "spell": 572551, "target": "dummy" },
+    { "action": "assert", "label": "The Bite was accepted", "actor": "bm", "metric": "cast_failure", "spell": 572551, "equals": 0 },
+    {
+      "action": "snapshot",
+      "label": "Shadow Bats gained (crit and Darkwing proof)",
+      "actor": "bm",
+      "metric": "owned_creature_count",
+      "entry": 50069,
+      "relative_to": "bats_before",
+      "save_as": "bats_delta"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the Bite started no spell cooldown on Howl",
+      "actor": "bm",
+      "metric": "cooldown_ms",
+      "spell": 501682,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the client was never told about a Howl cooldown",
+      "actor": "bm",
+      "metric": "spell_cooldown_packet_ms",
+      "spell": 501682,
+      "equals": -1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the Bite started no spell cooldown on Blood Pact",
+      "actor": "bm",
+      "metric": "cooldown_ms",
+      "spell": 801955,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the client was never told about a Blood Pact cooldown",
+      "actor": "bm",
+      "metric": "spell_cooldown_packet_ms",
+      "spell": 801955,
+      "equals": -1
+    },
+    {
+      "action": "assert",
+      "label": "Only the shared category-133 GCD blocks Howl",
+      "actor": "bm",
+      "metric": "global_cooldown_ms",
+      "spell": 501682,
+      "min": 1000,
+      "max": 1500
+    },
+    { "action": "wait", "label": "Pass the GCD, stay far short of Howl's 8 s Recovery", "ms": 2000 },
+    { "action": "cast", "label": "Howl must be castable once the GCD clears", "actor": "bm", "spell": 501682, "target": "dummy" },
+    { "action": "assert", "label": "The Howl was accepted", "actor": "bm", "metric": "cast_failure", "spell": 501682, "equals": 0 },
+    { "action": "assert", "label": "The Howl actually fired", "actor": "bm", "metric": "spell_cast_count", "spell": 501682, "min": 1 }
+  ]
+}
