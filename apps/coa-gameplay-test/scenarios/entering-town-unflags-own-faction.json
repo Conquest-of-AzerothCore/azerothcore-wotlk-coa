@@ -12,18 +12,21 @@
     "both rulesets at once. Five Orcs enter Orgrimmar: War Mode and High-Risk get the aura, the Criminal and an",
     "unflagged PvE Orc do not. The War Mode Orc is unflagged 5 s later and a War Mode Human there can no longer",
     "attack it, while the Human's hits keep the High-Risk Orc's aura and flag until 5 s after the Human leaves.",
-    "Damage over time never resets the aura: a fifth War Mode Orc that the Human hits with Rend 772 in Durotar",
-    "walks back into Orgrimmar while the Human stays in Durotar, on the same map, and by the PR author's ruling",
-    "(2026-12-10; the PR author's review on 2026-12-10 of original Ascension footage:",
-    "https://youtu.be/ayE2RPitzJs?si=CzqfbLDfHuhJfgho&t=8) the Orc loses the flag while the Rend still ticks on",
-    "it. Damage between duel opponents does not reset it either (not exercised here). Removing Criminal starts",
-    "the aura and unflags. Stepping into Durotar re-flags War Mode, and the Crossroads (area 380, Horde) gives",
-    "the High-Risk Orc the aura and unflags it again. In Gadgetzan (area 976, both factions) a Mercenary Orc and",
-    "the War Mode Human both get the aura; when it runs out the Mercenary is neither free-for-all nor flagged and",
-    "the Human cannot attack it, and in open Tanaris the Mercenary is both again. Sanctuaries are left alone by",
-    "ruling: in Ratchet (area 392, sanctuary) the Mercenary gets no Entering Town and keeps its flag. The starter",
-    "towns count too: Razor Hill (area 362) unflags the High-Risk Orc and Goldshire (area 87) the War Mode Human",
-    "through Entering Town, and switching PvP on by hand in Goldshire starts it again."
+    "Once the Human has left for Elwynn Forest, another map, the ticks of its Rend 772 on a fifth War Mode Orc no",
+    "longer reset that Orc's aura: by the PR author's ruling (2026-12-10; the PR author's review on 2026-12-10 of",
+    "original Ascension footage: https://youtu.be/ayE2RPitzJs?si=CzqfbLDfHuhJfgho&t=8) the Orc loses the flag",
+    "while the Rend is still on it. While the caster is on the same map, every tick is player damage and resets",
+    "the aura, by the PR author's ruling (2026-12-12): the Human puts a fresh Rend on the Orc in Durotar and",
+    "stays there while the Orc walks back into Orgrimmar, and the Orc stays flagged until five seconds after the",
+    "Rend's last tick. Damage between duel opponents does not reset it (entering-town-ignores-duel-hits).",
+    "Removing Criminal starts the aura and unflags. Stepping into Durotar re-flags War Mode, and the Crossroads",
+    "(area 380, Horde) gives the High-Risk Orc the aura and unflags it again. In Gadgetzan (area 976, both",
+    "factions) a Mercenary Orc and the War Mode Human both get the aura; when it runs out the Mercenary is",
+    "neither free-for-all nor flagged and the Human cannot attack it, and in open Tanaris the Mercenary is both",
+    "again. Sanctuaries are left alone by ruling: in Ratchet (area 392, sanctuary) the Mercenary gets no Entering",
+    "Town and keeps its flag. The starter towns count too: Razor Hill (area 362) unflags the High-Risk Orc and",
+    "Goldshire (area 87) the War Mode Human through Entering Town, and switching PvP on by hand in Goldshire",
+    "starts it again."
   ],
   "timeout_ms": 240000,
   "location": {
@@ -365,6 +368,39 @@
       "parry": 0
     },
     {
+      "action": "set_combat_avoidance",
+      "actor": "dotted",
+      "dodge": 0,
+      "parry": 0
+    },
+    {
+      "action": "learn",
+      "actor": "foe",
+      "spell": 772
+    },
+    {
+      "action": "set_power",
+      "actor": "foe",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "label": "The Human puts Rend, a 15 s bleed ticking every 3 s, on a fifth War Mode Orc",
+      "actor": "foe",
+      "spell": 772,
+      "target": "dotted"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Rend is ticking on the Orc",
+      "actor": "dotted",
+      "metric": "aura",
+      "equals": 1,
+      "spell": 772,
+      "within_ms": 2000
+    },
+    {
       "action": "snapshot",
       "actor": "foe",
       "metric": "melee_damage_count",
@@ -432,7 +468,7 @@
       "y": -288.949,
       "z": 57.3053,
       "o": 0,
-      "label": "The Human leaves Orgrimmar and the fight for Elwynn Forest"
+      "label": "The Human leaves Orgrimmar and the fight for Elwynn Forest, another map"
     },
     {
       "action": "assert",
@@ -441,6 +477,22 @@
       "metric": "pvp_flagged",
       "equals": 0,
       "within_ms": 8000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: with Rend's caster on another map its ticks no longer reset the aura: unflagged",
+      "actor": "dotted",
+      "metric": "pvp_flagged",
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: while the Rend is still on it (ruling 2026-12-10)",
+      "actor": "dotted",
+      "metric": "aura",
+      "equals": 1,
+      "spell": 772
     },
     {
       "action": "assert",
@@ -565,17 +617,6 @@
       "label": "The War Mode Human meets it there"
     },
     {
-      "action": "set_combat_avoidance",
-      "actor": "dotted",
-      "dodge": 0,
-      "parry": 0
-    },
-    {
-      "action": "learn",
-      "actor": "foe",
-      "spell": 772
-    },
-    {
       "action": "set_power",
       "actor": "foe",
       "power": 1,
@@ -583,7 +624,7 @@
     },
     {
       "action": "cast",
-      "label": "The Human puts Rend, a 15 s bleed ticking every 3 s, on the Orc",
+      "label": "The Human puts a fresh Rend, 15 s ticking every 3 s, on the Orc",
       "actor": "foe",
       "spell": 772,
       "target": "dotted"
@@ -617,20 +658,41 @@
       "within_ms": 2000
     },
     {
+      "action": "wait",
+      "label": "Wait past Entering Town's five seconds",
+      "ms": 7000
+    },
+    {
       "action": "assert",
-      "label": "DISCRIMINATING: Rend's ticks from a caster on the same map do not reset the aura: unflagged",
+      "label": "DISCRIMINATING: Rend's ticks from a caster on the same map reset the aura: still flagged",
+      "actor": "dotted",
+      "metric": "pvp_flagged",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: with Entering Town still running",
+      "actor": "dotted",
+      "metric": "aura",
+      "equals": 1,
+      "spell": 999119
+    },
+    {
+      "action": "assert",
+      "label": "The Rend runs out",
+      "actor": "dotted",
+      "metric": "aura",
+      "equals": 0,
+      "spell": 772,
+      "within_ms": 12000
+    },
+    {
+      "action": "assert",
+      "label": "Five seconds after its last tick the Orc is unflagged",
       "actor": "dotted",
       "metric": "pvp_flagged",
       "equals": 0,
       "within_ms": 7000
-    },
-    {
-      "action": "assert",
-      "label": "DISCRIMINATING: while the Rend is still on it (ruling 2026-12-10)",
-      "actor": "dotted",
-      "metric": "aura",
-      "equals": 1,
-      "spell": 772
     },
     {
       "action": "teleport",

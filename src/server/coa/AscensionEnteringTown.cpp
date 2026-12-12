@@ -199,7 +199,7 @@ public:
     {
         Player* victimPlayer = victim->ToPlayer();
         Player* attackerPlayer = attacker ? attacker->GetCharmerOrOwnerPlayerOrPlayerItself() : nullptr;
-        if (!damage || damageType == DOT || damageType == SELF_DAMAGE || !victimPlayer || !attackerPlayer ||
+        if (!damage || damageType == SELF_DAMAGE || !victimPlayer || !attackerPlayer ||
             attackerPlayer == victimPlayer || InDuelWith(victimPlayer, attackerPlayer))
             return damage;
         if (Aura* aura = victimPlayer->GetAura(SPELL_ENTERING_TOWN))
