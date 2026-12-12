@@ -490,6 +490,10 @@ struct boss_winter_veil_greench : public ScriptedAI
                         WrapPlayer(target);
                     _events.Repeat(30s);
                     break;
+                case EVENT_PRESENT_BOMBS:
+                    DropPresentBombs();
+                    _events.Repeat(8s);
+                    break;
                 case EVENT_AVALANCHE:
                     for (Player* player : ThreatPlayers())
                         me->CastSpell(player, SPELL_AVALANCHE, true);
@@ -611,6 +615,7 @@ private:
         _events.ScheduleEvent(EVENT_SNOWBALL_BARRAGE, 10s);
         _events.ScheduleEvent(EVENT_BELLY_FLOP, 15s);
         _events.ScheduleEvent(EVENT_GIFT_WRAP, 20s);
+        _events.ScheduleEvent(EVENT_PRESENT_BOMBS, 8s);
         _events.ScheduleEvent(EVENT_AVALANCHE, 10s);
         _events.ScheduleEvent(EVENT_WIPE_CHECK, 1s);
     }
@@ -684,8 +689,7 @@ private:
                     _events.Repeat(3s);
                     break;
                 case EVENT_PRESENT_BOMBS:
-                    for (Unit* target : RandomPlayers(MechanicCount(3, 5)))
-                        me->SummonCreature(NPC_PRESENT_BOMB, target->GetPosition(), TEMPSUMMON_TIMED_DESPAWN, 6000);
+                    DropPresentBombs();
                     _events.Repeat(8s);
                     break;
                 case EVENT_STOCKING_STUFFERS:
@@ -942,6 +946,12 @@ private:
             if (Player* player = ObjectAccessor::GetPlayer(*me, guid))
                 if (Aura* aura = player->GetAura(SPELL_HEART_SHRINK))
                     aura->ModStackAmount(1);
+    }
+
+    void DropPresentBombs()
+    {
+        for (Unit* target : RandomPlayers(MechanicCount(3, 5)))
+            me->SummonCreature(NPC_PRESENT_BOMB, target->GetPosition(), TEMPSUMMON_TIMED_DESPAWN, 6000);
     }
 
     void SpawnPresents(uint32 presents)

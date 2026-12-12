@@ -12,7 +12,7 @@ INSERT INTO `creature_template` (`entry`, `name`, `subname`, `gossip_menu_id`, `
 (9426008, 'Goblin Bomb-Bot', '', 0, 61, 61, 0, 14, 0, 0.48, 0.457143, 1, 0, 1, 2000, 1, 0, 9, 1, 0, 0, 0, 'npc_greench_bomb_bot', 0),
 (9426009, 'Wrapped Present', '', 0, 61, 61, 0, 14, 0, 1, 1.14286, 0, 0, 0, 2000, 1, 0, 10, 8, 0, 0, 0, 'npc_greench_wrapped_present', 0),
 (9426010, 'Little Greench', '', 0, 1, 1, 0, 188, 0, 1, 1.14286, 1, 0, 1, 2000, 1, 0, 12, 1, 1, 0, 0, '', 0),
-(9426011, 'Present Bomb', '', 0, 61, 61, 0, 14, 0, 1, 1.14286, 0, 0, 0, 2000, 1, 33554434, 10, 1, 0, 0, 130, 'npc_greench_present_bomb', 0),
+(9426011, 'Present Bomb', '', 0, 61, 61, 0, 14, 0, 1, 1.14286, 0, 0, 0, 2000, 1, 33554434, 10, 1, 0, 0, 2, 'npc_greench_present_bomb', 0),
 (9426012, 'Greench Gremlin', '', 0, 61, 61, 0, 14, 0, 1.2, 1.6, 1, 0, 1, 1500, 1, 0, 3, 1, 1, 0, 0, 'npc_greench_wave_mob', 0),
 (9426013, 'Abominable Brute', '', 0, 62, 62, 0, 14, 0, 1, 1.14286, 1, 1, 1, 2000, 1, 0, 1, 1, 1, 0, 0, 'npc_greench_wave_mob', 0),
 (9426014, 'Grumpy Snowman', '', 0, 61, 61, 0, 14, 0, 1, 1.14286, 1, 0, 1, 2000, 8, 0, 4, 1, 1, 0, 0, 'npc_greench_wave_mob', 0),
