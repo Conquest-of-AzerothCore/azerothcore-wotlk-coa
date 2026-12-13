@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "name": "Fire Plume Ridge Hot Spot uses the live CoA LavaRock01_new display (#15176)",
+  "contract": "#15176 reported the Finding the Source (quest 974) objects in Un'Goro Crater as untextured. Gameobject 148503 'Fire Plume Ridge Hot Spot' (type 8, spawns 17501-17505) kept the stock display 3711 (LavaRock01.mdx). The live CoA gameobjectcache (AscensionDB, captured 2026-09-04) and the Exiles dump (2026-10-04) give display 700000, which GameObjectDisplayInfo.dbc maps to LavaRock01_new.mdx. A level-55 player next to spawn 17501 sees the hot spot with display 700000. The display id is what the server sends; client rendering is outside the harness.",
+  "timeout_ms": 60000,
+  "location": { "map": 1, "x": -7137.96, "y": -1465.1, "z": -242.565, "o": 3.14 },
+  "players": [ { "id": "p", "race": 1, "class": 1, "level": 55 } ],
+  "steps": [
+    { "action": "set_phase", "actor": "p", "value": 1 },
+    { "action": "wait", "ms": 3000 },
+    { "action": "assert", "label": "SETUP: the hot spot is in the area", "actor": "p", "metric": "nearby_gameobject_count", "entry": 148503, "equals": 1 },
+    { "action": "assert", "label": "DISCRIMINATING: the hot spot uses the live display 700000 instead of the stock 3711", "actor": "p", "metric": "nearby_gameobject_display", "entry": 148503, "equals": 700000 }
+  ]
+}
