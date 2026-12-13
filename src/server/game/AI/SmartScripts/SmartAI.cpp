@@ -1458,8 +1458,8 @@ bool SmartAI::CalledTimedActionLists(SmartScriptHolder const& event, std::vector
             uint32 const last = event.action.randTimedActionList.actionLists[1];
             if (last < first || last - first >= MaxScannedTimedActionListRange)
                 return false;
-            for (uint32 list = first; list <= last; ++list)
-                lists.push_back(list);
+            for (uint32 offset = 0; offset <= last - first; ++offset)
+                lists.push_back(first + offset);
             return true;
         }
         default:
@@ -1474,6 +1474,9 @@ bool SmartAI::ControlsCombatMovement(uint32 actionType)
         case SMART_ACTION_ALLOW_COMBAT_MOVEMENT:
         case SMART_ACTION_SET_EVENT_PHASE:
         case SMART_ACTION_INC_EVENT_PHASE:
+        case SMART_ACTION_FOLLOW:
+        case SMART_ACTION_RANDOM_PHASE:
+        case SMART_ACTION_RANDOM_PHASE_RANGE:
         case SMART_ACTION_ESCORT_START:
         case SMART_ACTION_MOVE_TO_POS:
         case SMART_ACTION_SET_RANGED_MOVEMENT:

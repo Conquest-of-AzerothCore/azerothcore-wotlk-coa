@@ -17,6 +17,9 @@ COMBAT_MOVEMENT_ACTIONS = {
     'SMART_ACTION_ALLOW_COMBAT_MOVEMENT',
     'SMART_ACTION_SET_EVENT_PHASE',
     'SMART_ACTION_INC_EVENT_PHASE',
+    'SMART_ACTION_FOLLOW',
+    'SMART_ACTION_RANDOM_PHASE',
+    'SMART_ACTION_RANDOM_PHASE_RANGE',
     'SMART_ACTION_ESCORT_START',
     'SMART_ACTION_MOVE_TO_POS',
     'SMART_ACTION_SET_RANGED_MOVEMENT',
@@ -67,6 +70,7 @@ harness = r'''
 #include <array>
 #include <cassert>
 #include <cstdio>
+#include <limits>
 #include <map>
 #include <unordered_set>
 #include <vector>
@@ -252,6 +256,10 @@ unsigned CheckTimedActionLists()
     check(ScriptControls({CallListRange(111, 110)}), true);
     check(ScriptControls({CallListRange(1000, 1000 + SmartAI::MaxScannedTimedActionListRange - 1)}), false);
     check(ScriptControls({CallListRange(1000, 1000 + SmartAI::MaxScannedTimedActionListRange)}), true);
+    smartAIMgr.lookups = 0;
+    check(ScriptControls({CallListRange(std::numeric_limits<uint32>::max() - 1, std::numeric_limits<uint32>::max())}),
+          false);
+    check(smartAIMgr.lookups == 2, true);
     check(ScriptControls({cast}, {cast}), false);
     check(ScriptControls({cast}, {cast, Action(SMART_ACTION_MOVE_TO_POS_TARGET)}), true);
     smartAIMgr.lookups = 0;
