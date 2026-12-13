@@ -4689,6 +4689,17 @@ public:
              rows.SkillLineAbilities.size(), rows.ShapeshiftForms.size());
     IndexClientSpells();
     IndexClientSpellRanks();
+    if (!sSpellMgr->GetSpellInfo(AscensionAmmunition::FrostbloomRelease) &&
+        sObjectMgr->GetItemTemplate(AscensionAmmunition::FrostbloomItem))
+    {
+        _frostbloom = ReadClientSpellRow(AscensionDisplayPatch::Wand);
+        if (_frostbloom)
+        {
+            _frostbloom->Values[0] = AscensionAmmunition::FrostbloomRelease;
+            _frostbloom->Values[SPELL_WIRE_SLOT(SPELL_VISUAL_FIELD)] = AscensionAmmunition::FrostbloomRelease;
+            LOG_INFO("coa", "Prepared Frostbloom wand release {} for the display stream", _frostbloom->Values[0]);
+        }
+    }
     IndexAdvancementEntryIds();
   }
 
@@ -4897,6 +4908,8 @@ public:
     if (expired)
       SendPatchStream(player);
   }
+
+  bool HasFrostbloomRelease() const { return _frostbloom.has_value(); }
 
   void SendPatchStream(Player *player) {
     if (!ascensionCompatConfig.GetConfigValue<bool>(
@@ -5711,6 +5724,14 @@ private:
       bytes += SendRowPacket(player, packet);
     for (WorldPacket const& packet : rows.SpellVisualEffectNamePackets)
       bytes += SendRowPacket(player, packet);
+
+    if (_frostbloom)
+    {
+        constexpr auto visual = AscensionAmmunition::FrostbloomVisual();
+        bytes += SendRowPacket(player, BuildSpellVisualRowPacket(SMSG_PATCH_SPELL_VISUAL,
+            std::vector<uint32>(visual.begin(), visual.end())));
+        bytes += SendSpellRow(player, *_frostbloom);
+    }
 
     LOG_INFO("coa", "Streamed {} SpellVisual, {} SpellVisualKit, {} attach and {} effect rows to {}",
              rows.SpellVisualPackets.size(), rows.SpellVisualKitPackets.size(),
@@ -6797,6 +6818,7 @@ private:
   PreparedPatchRows _rows;
 
   std::mutex _clientSpellMutex;
+  std::optional<SpellPatchRow> _frostbloom;
   ClientSpellFile _clientSpells;
   std::unordered_map<uint32, std::optional<SpellPatchRow>> _clientSpellRows;
   std::unordered_map<uint32, uint32> _clientFirstRanks;
@@ -7867,10 +7889,37 @@ public:
         });
     }
 
-    uint32 GetAmmunitionDisplay(Player* player)
+    bool UsesFrostbloom(Player* player)
+    {
+        Item const* item = player->GetWeaponForAttack(RANGED_ATTACK);
+        if (!item || item->GetTemplate()->SubClass != ITEM_SUBCLASS_WEAPON_WAND)
+            return false;
+
+        uint32 const visible = player->GetUInt32Value(PLAYER_VISIBLE_ITEM_1_ENTRYID + EQUIPMENT_SLOT_RANGED * 2);
+        if (visible != AscensionAmmunition::FrostbloomItem && item->GetEntry() != AscensionAmmunition::FrostbloomItem)
+            return false;
+
+        auto state = GetState(player);
+        return state && AscensionAmmunition::ShowFrostbloom(item->GetEntry(), visible,
+            state->CanSeeItemAppearances, state->CanSeeSpellAppearances);
+    }
+
+    uint32 GetAmmunitionDisplay(Player* player, uint32 equippedEntry, SpellInfo const& spell)
     {
         auto state = GetState(player);
         if (!state || !state->CanSeeSpellAppearances)
+            return 0;
+
+        if (AscensionAmmunition::IsWinterVeilShot(spell.Id))
+        {
+            uint16 const field = PLAYER_VISIBLE_ITEM_1_ENTRYID + EQUIPMENT_SLOT_RANGED * 2;
+            uint32 const visible = player->GetUInt32Value(field);
+            if (uint32 const seasonal = AscensionAmmunition::WinterVeilDisplay(equippedEntry, visible,
+                state->CanSeeItemAppearances))
+                return seasonal;
+        }
+
+        if (!spell.IsAutoRepeatRangedSpell())
             return 0;
 
         uint32 const appearanceId = state->ActiveAppearances[APPEARANCE_CATEGORY_AMMUNITION];
@@ -10903,7 +10952,8 @@ public:
     void OnPlayerGetAmmoDisplay(Player* player, SpellInfo const* spellInfo,
         uint32& displayId, uint32& inventoryType) override
     {
-        if (!player || !spellInfo || !spellInfo->IsAutoRepeatRangedSpell())
+        if (!player || !spellInfo ||
+            (!spellInfo->IsAutoRepeatRangedSpell() && !AscensionAmmunition::IsWinterVeilShot(spellInfo->Id)))
             return;
 
         Item const* weapon = player->GetWeaponForAttack(RANGED_ATTACK);
@@ -10916,7 +10966,8 @@ public:
              item->SubClass != ITEM_SUBCLASS_WEAPON_CROSSBOW))
             return;
 
-        if (uint32 const appearance = AscensionCollectionService::Instance().GetAmmunitionDisplay(player))
+        auto& collection = AscensionCollectionService::Instance();
+        if (uint32 const appearance = collection.GetAmmunitionDisplay(player, weapon->GetEntry(), *spellInfo))
         {
             displayId = appearance;
             inventoryType = INVTYPE_AMMO;
@@ -12677,6 +12728,16 @@ bool AscensionIncarnation::HasActiveFormIncarnation(Player* player)
 
 namespace AscensionDisplayPatch
 {
+uint32 WandReleaseSpell(Player* player)
+{
+    if (player && player->GetSession() && player->GetSession()->HasAscensionSpellVisualRows() &&
+        AscensionDisplayPatchService::Instance().HasFrostbloomRelease() &&
+        AscensionCollectionService::Instance().UsesFrostbloom(player))
+        return AscensionAmmunition::FrostbloomRelease;
+
+    return Wand;
+}
+
 void ResendSkillLineAbilityRows(Player* player, uint32 spellId)
 {
     AscensionDisplayPatchService::Instance().ResendSkillLineAbilityRows(player, spellId);
