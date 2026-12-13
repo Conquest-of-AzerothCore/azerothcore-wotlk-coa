@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "name": "Azzar Bullet Romper lobby Fel Reaver cannot be fought before the round",
+  "contract": "In the Bullet Romper lobby on map 960 the Fel Reaver 99508 flies out of the fel portal and waits at the far end while the players get ready with Rikky. Until the round starts it is only a show: a player must not be able to attack it, since a Fel Reaver killed in the lobby leaves the game with no round to start. Once the countdown has run and the round is fought (FIGHT!), the pilot can attack it.",
+  "timeout_ms": 120000,
+  "location": {
+    "map": 909,
+    "x": -1795.91,
+    "y": -11999.08,
+    "z": 61.68,
+    "o": 2.9
+  },
+  "players": [
+    { "id": "pilot", "race": 1, "class": 1, "level": 80, "security": 3 }
+  ],
+  "steps": [
+    { "action": "command", "label": "Start Bullet Romper", "actor": "pilot", "command": ".azzar bulletromper session start" },
+    { "action": "assert", "label": "Arrived in the arena", "actor": "pilot", "metric": "map_id", "equals": 960, "within_ms": 15000 },
+    { "action": "assert", "label": "The lobby asks for ready", "actor": "pilot", "metric": "system_message_contains", "text": "Talk to Rikky in the middle when you are ready.", "equals": 1, "within_ms": 10000 },
+    { "action": "teleport", "label": "Walk up to the Fel Reaver's waiting spot", "actor": "pilot", "map": 960, "x": 5562.0, "y": -5066.5, "z": 10.2, "o": 3.14 },
+    { "action": "assert", "label": "The Fel Reaver has come out of the portal", "actor": "pilot", "metric": "nearby_creature_count", "entry": 99508, "equals": 1, "within_ms": 30000 },
+    { "action": "assert", "label": "The lobby Fel Reaver cannot be attacked", "actor": "pilot", "metric": "nearby_creature_can_attack", "entry": 99508, "equals": 0 },
+    { "action": "command", "label": "Start the countdown", "actor": "pilot", "command": ".azzar bulletromper round countdown skip" },
+    { "action": "assert", "label": "The round starts", "actor": "pilot", "metric": "area_message_contains", "text": "FIGHT!", "equals": 1, "within_ms": 15000 },
+    { "action": "assert", "label": "The Fel Reaver can be fought in the round", "actor": "pilot", "metric": "nearby_creature_can_attack", "entry": 99508, "equals": 1 }
+  ]
+}
