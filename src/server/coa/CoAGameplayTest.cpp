@@ -196,6 +196,7 @@ constexpr uint16 KnownEntriesUploadOpcode = 0x0727;
 constexpr uint16 KnownEntriesOpcode = 0x0726;
 constexpr uint16 UpdateEntriesResultOpcode = 0x072C;
 constexpr uint32 TalentRequestWindowMs = 2000;
+constexpr std::size_t QuestQueryTypeOffset = 20;
 constexpr std::size_t QuestQueryFlagsOffset = 80;
 constexpr std::size_t QuestQueryFirstChoiceItemOffset = 136;
 constexpr uint32 AverageItemLevelAddonField = 5;
@@ -4848,6 +4849,16 @@ private:
                 return -1;
             return itr->second.find(step.get<std::string>("text")) != std::string::npos ? 1 : 0;
         }
+        if (metric == "quest_query_type")
+        {
+            Actor& actor = _actors.at(step.get<std::string>("actor"));
+            auto itr = actor.questQueryResponse.find(step.get<uint32>("quest"));
+            if (itr == actor.questQueryResponse.end() || itr->second.size() < QuestQueryTypeOffset + sizeof(uint32))
+                return -1;
+            uint32 type = 0;
+            std::memcpy(&type, itr->second.data() + QuestQueryTypeOffset, sizeof(type));
+            return int64(type);
+        }
         if (metric == "creature_query_rank")
         {
             Actor& actor = _actors.at(step.get<std::string>("actor"));
@@ -5538,6 +5549,17 @@ private:
             return _actors.at(step.get<std::string>("actor")).lootReceived;
         if (metric == "loot_source_entry")
             return player->GetLootGUID().GetEntry();
+        if (metric == "corpse_loot_template" || metric == "corpse_loot_min_gold" || metric == "corpse_loot_max_gold")
+        {
+            ObjectGuid const guid = player->GetLootGUID();
+            Creature const* corpse = guid.IsCreature() ? player->GetMap()->GetCreature(guid) : nullptr;
+            if (!corpse || corpse->IsAlive())
+                return -1;
+            CreatureTemplate const* data = corpse->GetCreatureTemplate();
+            if (metric == "corpse_loot_template")
+                return data->lootid;
+            return metric == "corpse_loot_min_gold" ? data->mingold : data->maxgold;
+        }
         if (metric == "fishing_event_armed")
             return CoAFishingEvents::IsArmed(player->GetGUID());
         if (metric == "fishing_event_misses")

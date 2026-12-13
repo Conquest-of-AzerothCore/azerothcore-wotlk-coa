@@ -1045,7 +1045,9 @@ quantity reached inventory and records the item/count. It supports ordinary cont
 reports the inventory increase from its last successful `collect_loot`. Closed windows return zero slots/entry.
 `loot_unlooted_count` reads the open window's count of items still to collect, the value that decides when the
 loot counts as looted. `loot_source_entry` names the entry of the creature or gameobject whose loot the actor has open
-(0 without one). `fishing_event_armed` is 1 while the actor has a `.fishingevent force` event waiting for its next
+(0 without one). `corpse_loot_template`, `corpse_loot_min_gold` and `corpse_loot_max_gold` read the open creature
+corpse's template loot ID and money bounds before rate scaling. They return -1 without an open creature corpse.
+`fishing_event_armed` is 1 while the actor has a `.fishingevent force` event waiting for its next
 open-water catch. `fishing_event_misses` counts the actor's open-water catches in a row without a fishing event while
 events are enabled (the bad-luck protection count); an event resets it to 0.
 The `loot_*` item metrics accept an optional `item` that keeps only the slots holding that item or a level-scaled
@@ -1447,6 +1449,8 @@ query response for that quest, or -1 before one arrives.
 `quest_query_text_contains` takes the same arguments plus `text` and returns 1 when the last quest query response
 for that quest contains that text anywhere (title, log, tracker or completion strings), 0 when it does not, or -1
 before one arrives.
+`quest_query_type` takes the same arguments and returns the quest type (`QuestInfoID`, 1 for Group) in the last quest
+query response for that quest, or -1 before one arrives.
 
 `dungeon_difficulty_packet` takes a player `actor` and `value` (0, 1 or 2), sends the native dungeon
 selection packet through the packet hook and typed session handler, and does not bypass its group or

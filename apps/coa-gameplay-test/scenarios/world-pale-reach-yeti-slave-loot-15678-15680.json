@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "name": "Ashenshade Yeti and Blackrock Slave have a loot table (#15678, #15680)",
+  "contract": "#15678 and #15680 reported that the Pale Reach Ashenshade Yeti (164473) and Blackrock Slave (164477) drop nothing: both had lootid 0 and no gold. Like Shadowburn Recruit (#12354) they drop the level 27-28 Pale Reach humanoid loot, so their loot templates roll Silk Cloth in about 23% of kills instead of never, and their corpses hold 37 to 129 copper at the default money drop rate.",
+  "players": [
+    {
+      "id": "looter",
+      "race": 1,
+      "class": 1,
+      "level": 28
+    }
+  ],
+  "creatures": [
+    { "id": "yeti", "owner": "looter", "entry": 164473, "level": 28, "distance": 2, "stationary": true },
+    { "id": "slave", "owner": "looter", "entry": 164477, "level": 27, "distance": 3, "stationary": true }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Ashenshade Yeti drops Silk Cloth in about 23% of kills",
+      "actor": "looter",
+      "metric": "creature_loot_item_rate",
+      "entry": 164473,
+      "item": 4306,
+      "min": 18,
+      "max": 28
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Blackrock Slave drops Silk Cloth in about 23% of kills",
+      "actor": "looter",
+      "metric": "creature_loot_item_rate",
+      "entry": 164477,
+      "item": 4306,
+      "min": 18,
+      "max": 28
+    },
+    { "action": "attack_nearby", "actor": "looter", "entry": 164473, "kill": true },
+    { "action": "loot_creature", "actor": "looter", "target": "yeti" },
+    { "action": "assert", "label": "Yeti corpse uses its own loot table", "actor": "looter",
+      "metric": "corpse_loot_template", "equals": 164473 },
+    { "action": "assert", "actor": "looter", "metric": "corpse_loot_min_gold", "equals": 37 },
+    { "action": "assert", "actor": "looter", "metric": "corpse_loot_max_gold", "equals": 129 },
+    { "action": "assert", "label": "Yeti corpse holds 37 to 129 copper", "actor": "looter",
+      "metric": "loot_gold", "min": 37, "max": 129 },
+    { "action": "close_loot", "actor": "looter" },
+    { "action": "attack_nearby", "actor": "looter", "entry": 164477, "kill": true },
+    { "action": "loot_creature", "actor": "looter", "target": "slave" },
+    { "action": "assert", "label": "Slave corpse uses its own loot table", "actor": "looter",
+      "metric": "corpse_loot_template", "equals": 164477 },
+    { "action": "assert", "actor": "looter", "metric": "corpse_loot_min_gold", "equals": 37 },
+    { "action": "assert", "actor": "looter", "metric": "corpse_loot_max_gold", "equals": 129 },
+    { "action": "assert", "label": "Slave corpse holds 37 to 129 copper", "actor": "looter",
+      "metric": "loot_gold", "min": 37, "max": 129 }
+  ]
+}

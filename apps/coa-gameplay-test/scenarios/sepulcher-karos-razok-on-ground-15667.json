@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "name": "Karos Razok stands on the ground at The Sepulcher (#15667)",
+  "contract": "#15667 reported the Sepulcher bat handler Karos Razok (creature 2226, spawn 17626) partly in the floor. rev_20262511_03 set his z to 130.932 where the terrain is 131.318, 0.39 yd under it. The fix sets the terrain height. Expected: his ground gap is within 0.2 yd below and 0.3 yd above.",
+  "timeout_ms": 30000,
+  "location": {
+    "map": 0,
+    "x": 482.53,
+    "y": 1535.48,
+    "z": 130.6,
+    "o": 3.6
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 5,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "DISCRIMINATING: Karos Razok stands on the ground, not 0.39 yd in it",
+      "metric": "spawn_ground_gap",
+      "min": -0.2,
+      "max": 0.3,
+      "guid": 17626,
+      "spawn_type": "creature"
+    }
+  ]
+}

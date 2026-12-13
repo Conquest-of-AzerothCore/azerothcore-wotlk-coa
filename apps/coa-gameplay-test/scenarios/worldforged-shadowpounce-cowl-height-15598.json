@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "name": "Worldforged Shadowpounce Cowl sits on the floor instead of inside it (#15598)",
+  "contract": "#15598 reported the Shadowpounce Cowl pickup (entry 95792, guid 6941058) fully underground at Shaul'watha. Its origin was on the floor (130.07), but the helm model (helm_leather_b_06) hangs 0.342 yd below its origin, so the whole cowl was inside the stone. The fix raises the origin by that drop to 130.415. Expected: the origin is about 0.34 yd above the floor and the pickup opens.",
+  "timeout_ms": 60000,
+  "location": {
+    "map": 0,
+    "x": 74.623,
+    "y": -4380.05,
+    "z": 131.07,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "SETUP: the pickup is in the area",
+      "metric": "nearby_gameobject_count",
+      "entry": 95792,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "DISCRIMINATING: the origin is raised by the helm's drop, not on the floor",
+      "metric": "spawn_ground_gap",
+      "min": 0.25,
+      "max": 0.6,
+      "guid": 6941058,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "the cowl has headroom",
+      "metric": "spawn_headroom",
+      "min": 1.0,
+      "guid": 6941058,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "the pickup is not under water",
+      "metric": "spawn_submerged",
+      "equals": 0,
+      "guid": 6941058,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 642,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "p",
+      "spell": 3365,
+      "target_gameobject": 95792
+    },
+    {
+      "action": "wait",
+      "ms": 5500
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "the pickup is within reach and opens",
+      "metric": "cast_failure",
+      "spell": 3365,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "its loot is shown",
+      "metric": "loot_count",
+      "min": 1,
+      "within_ms": 3000
+    }
+  ]
+}

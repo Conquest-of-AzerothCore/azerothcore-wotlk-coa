@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "name": "Worldforged Travel Sack lies on the Sentinel Hill inn floor, not under it (#15687)",
+  "contract": "#15687 reported the Westfall Travel Sack pickup (entry 9900024, guid 6970050) under the Sentinel Hill inn, out of reach. rev_20261014_95 placed it with the terrain height 33.05, which lies under the inn's raised floor (Prisonlonghouse.wmo, top 34.30). The fix raises it onto that floor. Expected: the sack is on the floor with no floor slab just above it, and opens.",
+  "timeout_ms": 60000,
+  "location": {
+    "map": 0,
+    "x": -10642.2,
+    "y": 1171.15,
+    "z": 34.4,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 1,
+      "level": 30
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "SETUP: the pickup is in the area",
+      "metric": "nearby_gameobject_count",
+      "entry": 9900024,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "DISCRIMINATING: the sack is on the inn floor, not 1.25 yd under it",
+      "metric": "spawn_ground_gap",
+      "min": -0.15,
+      "max": 0.4,
+      "guid": 6970050,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "DISCRIMINATING: no floor slab lies just above it",
+      "metric": "spawn_headroom",
+      "min": 5,
+      "guid": 6970050,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "the pickup is not under water",
+      "metric": "spawn_submerged",
+      "equals": 0,
+      "guid": 6970050,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 642,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "p",
+      "spell": 3365,
+      "target_gameobject": 9900024
+    },
+    {
+      "action": "wait",
+      "ms": 5500
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "the pickup is within reach and opens",
+      "metric": "cast_failure",
+      "spell": 3365,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "its loot is shown",
+      "metric": "loot_count",
+      "min": 1,
+      "within_ms": 3000
+    }
+  ]
+}

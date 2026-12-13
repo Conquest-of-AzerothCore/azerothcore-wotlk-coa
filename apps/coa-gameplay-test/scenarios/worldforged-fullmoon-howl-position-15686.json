@@ -1,0 +1,91 @@
+{
+  "schema": 1,
+  "name": "Worldforged Fullmoon Howl stands on the ground in Duskwood, not in it (#15686)",
+  "contract": "#15686 reported the Fullmoon Howl pickup (entry 1345057, guid 6975011) clipping through the ground. rev_20261024_90 gave it the height of a creature 7.1 yd away (33.75); the terrain under it is 34.10, so the base of the 0.9 yd necklace model was 0.35 yd in the ground. Expected: it stands on the ground and opens.",
+  "timeout_ms": 60000,
+  "location": {
+    "map": 0,
+    "x": -10202.3,
+    "y": -69.3,
+    "z": 34.0,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 1,
+      "level": 30
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "SETUP: the pickup is in the area",
+      "metric": "nearby_gameobject_count",
+      "entry": 1345057,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "DISCRIMINATING: it stands on the ground, not 0.35 yd in it",
+      "metric": "spawn_ground_gap",
+      "min": -0.15,
+      "max": 0.4,
+      "guid": 6975011,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "the pickup is not under water",
+      "metric": "spawn_submerged",
+      "equals": 0,
+      "guid": 6975011,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 642,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "p",
+      "spell": 3365,
+      "target_gameobject": 1345057
+    },
+    {
+      "action": "wait",
+      "ms": 5500
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "the pickup is within reach and opens",
+      "metric": "cast_failure",
+      "spell": 3365,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "its loot is shown",
+      "metric": "loot_count",
+      "min": 1,
+      "within_ms": 3000
+    }
+  ]
+}
