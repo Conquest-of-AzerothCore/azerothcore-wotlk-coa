@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "name": "The Ruins of Northshire credits the cellar entrance from the cellar stairs (#15351)",
+  "contract": "Quest 1660002 The Ruins of Northshire needs one credit of the cellar entrance marker 161714 (spawn 9001035 in the stairwell under the hatch). The marker's SmartAI credits a friendly player who comes within 12 yd in its line of sight, which covers the cellar stairs; the hatch door 2300501 only credits players within 8 yd. The Northshire revamp blanked the marker's AIName, so only the door remained and players who walked down into the cellar got no credit. Expected: a player on the cellar stairs, about 9 yd from the marker and more than 8 yd from the door, gets the objective.",
+  "timeout_ms": 60000,
+  "location": { "map": 0, "x": -8769.0, "y": -286.0, "z": 77.486, "o": 2.3 },
+  "players": [
+    { "id": "explorer", "race": 1, "class": 1, "level": 7 }
+  ],
+  "steps": [
+    { "action": "set_phase", "actor": "explorer", "value": 1 },
+    { "action": "prepare_quest", "label": "Take The Ruins of Northshire", "actor": "explorer", "quest": 1660002, "complete": false },
+    { "action": "wait", "ms": 3000 },
+    {
+      "action": "assert", "label": "SETUP: the entrance is not credited above ground, outside the door's reach", "actor": "explorer",
+      "metric": "quest_objective_count", "quest": 1660002, "index": 0, "equals": 0, "within_ms": 2000
+    },
+    { "action": "teleport", "label": "Walk down the cellar stairs", "actor": "explorer", "map": 0, "x": -8769.0, "y": -280.0, "z": 69.46, "o": 3.14 },
+    { "action": "relocate", "actor": "explorer", "dy": 1.5 },
+    {
+      "action": "assert", "label": "SETUP: the stair point sees the marker", "actor": "explorer",
+      "metric": "point_line_of_sight", "x": -8775.58, "y": -278.45, "z": 77.0, "equals": 1
+    },
+    {
+      "action": "assert", "label": "DISCRIMINATING: the cellar entrance marker credits the explorer on the stairs", "actor": "explorer",
+      "metric": "quest_objective_count", "quest": 1660002, "index": 0, "equals": 1, "within_ms": 3000
+    }
+  ]
+}

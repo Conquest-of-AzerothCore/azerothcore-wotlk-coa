@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "name": "Prestige: Dungeons counts a dungeon clear on a map without an instance script (#14954)",
+  "contract": "Issue #14954: the Prestige daily 80955 counts finished dungeons (objective 2, 900003). Vaults of the Inquisition (map 936) and Road to De Other Side (map 937) run without an instance script, so killing their last boss completes the dungeon without reporting a newly completed encounter, and the Prestige hook credited only updated encounters. The Vaults boss only becomes attackable through its seal phase, so the scenario clears Road: its last boss Chimeric Embryo 162716 (encounter 15007, dungeon 402 Normal). Expected: the last boss kill on a map without an instance script credits one dungeon.",
+  "timeout_ms": 90000,
+  "location": { "map": 937, "x": 480.61, "y": -232.172, "z": 173.47, "o": 4.15317, "ignore_access": true },
+  "players": [
+    { "id": "prestiger", "race": 1, "class": 1, "level": 60 }
+  ],
+  "steps": [
+    { "action": "wait", "ms": 3000 },
+    { "action": "prepare_quest", "label": "Take Prestige: Dungeons", "actor": "prestiger", "quest": 80955, "complete": false },
+    {
+      "action": "assert", "label": "SETUP: no dungeon is counted yet", "actor": "prestiger",
+      "metric": "quest_objective_count", "quest": 80955, "index": 1, "equals": 0
+    },
+    { "action": "set_health", "actor": "prestiger", "value": 5000000, "maximum": 5000000 },
+    { "action": "summon", "actor": "prestiger", "as": "embryo", "unowned": true, "entry": 162716, "distance": 8 },
+    { "action": "attack_nearby", "label": "Kill the Chimeric Embryo", "actor": "prestiger", "entry": 162716, "kill": true },
+    {
+      "action": "assert", "label": "DISCRIMINATING: the Road clear counts one dungeon", "actor": "prestiger",
+      "metric": "quest_objective_count", "quest": 80955, "index": 1, "equals": 1, "within_ms": 3000
+    }
+  ]
+}

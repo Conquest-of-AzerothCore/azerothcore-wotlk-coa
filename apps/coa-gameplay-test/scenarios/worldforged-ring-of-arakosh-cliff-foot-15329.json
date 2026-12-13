@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "name": "Worldforged Ring of Arakosh stands at the foot of the cliff in Desolace, where the realm's Hidden Stash stood (#15329)",
+  "contract": "#15329 reported the Ring of Arakosh pickup (gameobject entry 1345114, guid 6942089) away from its LootCollector spot. 2026_09_23_05 placed it on the cliff top at (-716.8, 592, 222.529). The LootCollector XY (-714.1, 586.2) lies on the cliff face. The AscensionDB catalogue has the realm's object for this item, Hidden Stash 254311, at the foot of the cliff (-705.863, 577.941, 153.199; 4 sightings, map 81.3/38.6), as in first-pass row 6900100. Expected: the pickup stands there on the slope and opens with loot.",
+  "timeout_ms": 60000,
+  "location": { "map": 1, "x": -704.0, "y": 579.5, "z": 151.8, "o": 0 },
+  "players": [ { "id": "p", "race": 1, "class": 1, "level": 35 } ],
+  "steps": [
+    { "action": "set_phase", "actor": "p", "value": 1 },
+    { "action": "wait", "ms": 3000 },
+    { "action": "assert", "label": "SETUP: the pickup is in the area", "actor": "p", "metric": "nearby_gameobject_count", "entry": 1345114, "equals": 1 },
+    { "action": "assert", "label": "DISCRIMINATING: the pickup stands on the realm's spot instead of 69 yd up on the cliff top", "actor": "p", "metric": "spawn_distance", "x": -705.863, "y": 577.941, "z": 153.199, "max": 0.3, "guid": 6942089, "spawn_type": "gameobject" },
+    { "action": "assert", "label": "it rests on the slope", "actor": "p", "metric": "spawn_ground_gap", "min": -0.6, "max": 0.3, "guid": 6942089, "spawn_type": "gameobject" },
+    { "action": "set_aura", "actor": "p", "spell": 642, "stacks": 1 },
+    { "action": "cast", "actor": "p", "spell": 3365, "target_gameobject": 1345114 },
+    { "action": "wait", "ms": 5500 },
+    { "action": "assert", "label": "the pickup is within reach and opens", "actor": "p", "metric": "cast_failure", "spell": 3365, "equals": 0 },
+    { "action": "assert", "label": "its loot is shown", "actor": "p", "metric": "loot_count", "min": 1, "within_ms": 3000 }
+  ]
+}

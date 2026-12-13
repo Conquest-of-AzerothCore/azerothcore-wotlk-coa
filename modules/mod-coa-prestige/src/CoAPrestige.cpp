@@ -1272,10 +1272,13 @@ public:
         { GLOBALHOOK_ON_AFTER_UPDATE_ENCOUNTER_STATE }) { }
 
     void OnAfterUpdateEncounterState(Map* map, EncounterCreditType /*type*/, uint32 /*creditEntry*/,
-        Unit* /*source*/, Difficulty /*difficulty*/, std::list<DungeonEncounter const*> const* /*encounters*/,
+        Unit* source, Difficulty /*difficulty*/, std::list<DungeonEncounter const*> const* /*encounters*/,
         uint32 dungeonCompleted, bool updated) override
     {
-        if (!updated || !dungeonCompleted || !map || !map->IsNonRaidDungeon())
+        if (!dungeonCompleted || !map || !map->IsNonRaidDungeon() || !source || source->FindMap() != map)
+            return;
+
+        if (!updated && source->GetInstanceScript())
             return;
 
         for (Map::PlayerList::const_iterator it = map->GetPlayers().begin(); it != map->GetPlayers().end(); ++it)

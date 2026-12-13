@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "Cleansing Witch Hill: the Witchbane Torch draws out Zelfrax (#7360)",
-  "contract": "Quest 11183 requires one kill of Zelfrax 23864, who has no world spawn. Its source item Witchbane Torch 33113 casts Light Witchbane Torch 42521 at the Swamplight Dock spell focus 186424. In the CoA client data (patch-T.MPQ) that spell's SPELL_EFFECT_SEND_EVENT carries event 15453, where 3.3.5a carried 15452, and only 15452 had an event script. The event respawns the Witchbane Torch gameobject (guid 5448) on the dock, whose SmartAI sets data on 'Swamp Eye' Jarl 4792, who summons Zelfrax about fifteen seconds later; Zelfrax walks to the dock and attacks the nearest player. Expected: the torch cast lands, Zelfrax appears near the dock, engages the player, and his death credits the quest objective.",
+  "contract": "Quest 11183 requires one kill of Zelfrax 23864, who has no world spawn. Its source item Witchbane Torch 33113 casts Light Witchbane Torch 42521 at the Swamplight Dock spell focus 186424. In the CoA client data (patch-T.MPQ) that spell's SPELL_EFFECT_SEND_EVENT carries event 15453, where 3.3.5a carried 15452, and only 15452 had an event script. The event respawns the Witchbane Torch gameobject (guid 5448) on the dock, whose SmartAI sets data on 'Swamp Eye' Jarl 4792, who summons Zelfrax about fifteen seconds later; Zelfrax walks to the dock and attacks the nearest player. His waypoint start leaves him passive, so the dock actionlist must also make him aggressive, or he stands in combat without swinging (#15043). Expected: the torch cast lands, Zelfrax appears near the dock, engages the player and deals melee damage, and his death credits the quest objective.",
   "timeout_ms": 90000,
   "location": { "map": 1, "x": -2964.3, "y": -3875.72, "z": 33.1948, "o": 2.25 },
   "players": [
@@ -11,6 +11,10 @@
     { "action": "wait", "label": "Let login settle", "ms": 3000 },
     { "action": "set_phase", "label": "See the world-spawned dock, torch and Jarl", "actor": "torchbearer", "value": 1 },
     { "action": "set_health", "label": "Survive Zelfrax while he walks in", "actor": "torchbearer", "maximum": 100000, "value": 100000 },
+    {
+      "action": "snapshot", "label": "Health before Zelfrax arrives", "actor": "torchbearer",
+      "metric": "health", "save_as": "full"
+    },
     { "action": "prepare_quest", "label": "Take Cleansing Witch Hill", "actor": "torchbearer", "quest": 11183, "complete": false },
     { "action": "add_item", "label": "Mordant hands over the torch", "actor": "torchbearer", "item": 33113, "count": 1 },
     {
@@ -33,6 +37,10 @@
     {
       "action": "assert", "label": "Zelfrax reaches the dock and attacks", "actor": "torchbearer",
       "metric": "combat", "equals": 1, "within_ms": 30000
+    },
+    {
+      "action": "assert", "label": "DISCRIMINATING: Zelfrax actually hits the torchbearer (#15043)", "actor": "torchbearer",
+      "metric": "health", "relative_to": "full", "max": -1, "within_ms": 15000
     },
     { "action": "attack_nearby", "label": "Slay Zelfrax", "actor": "torchbearer", "entry": 23864, "kill": true },
     {

@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "name": "Tanaris Field Sampling asks for eight of each sample (#14977)",
+  "contract": "Quest 654 Tanaris Field Sampling tells the player to bring back 8 Ancient Egg (9437), 8 Hydrolisk Gland (9439) and 8 Wasted Stingers (9442), as the live CoA quest data does; the stock row asked for 1 of each, so a single sample of each completed it. Expected: one of each leaves the quest incomplete, eight of each completes it.",
+  "timeout_ms": 60000,
+  "players": [
+    { "id": "sampler", "race": 1, "class": 1, "level": 45 }
+  ],
+  "steps": [
+    { "action": "wait", "ms": 3000 },
+    { "action": "prepare_quest", "label": "Take Tanaris Field Sampling", "actor": "sampler", "quest": 654, "complete": false },
+    { "action": "destroy_item", "actor": "sampler", "item": 9437 },
+    { "action": "destroy_item", "actor": "sampler", "item": 9439 },
+    { "action": "destroy_item", "actor": "sampler", "item": 9442 },
+    { "action": "add_item", "label": "One Ancient Egg", "actor": "sampler", "item": 9437, "count": 1 },
+    { "action": "add_item", "label": "One Hydrolisk Gland", "actor": "sampler", "item": 9439, "count": 1 },
+    { "action": "add_item", "label": "One Wasted Stinger", "actor": "sampler", "item": 9442, "count": 1 },
+    {
+      "action": "assert", "label": "DISCRIMINATING: one of each sample does not complete the quest", "actor": "sampler",
+      "metric": "quest_status", "quest": 654, "equals": 3, "within_ms": 2000
+    },
+    { "action": "add_item", "label": "Seven more Ancient Eggs", "actor": "sampler", "item": 9437, "count": 7 },
+    { "action": "add_item", "label": "Seven more Hydrolisk Glands", "actor": "sampler", "item": 9439, "count": 7 },
+    { "action": "add_item", "label": "Seven more Wasted Stingers", "actor": "sampler", "item": 9442, "count": 7 },
+    {
+      "action": "assert", "label": "Eight of each sample completes the quest", "actor": "sampler",
+      "metric": "quest_status", "quest": 654, "equals": 1, "within_ms": 2000
+    }
+  ]
+}
