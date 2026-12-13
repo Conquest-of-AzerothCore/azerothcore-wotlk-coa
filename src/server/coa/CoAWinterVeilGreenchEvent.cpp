@@ -168,15 +168,17 @@ public:
 
         Settings const settings = LoadSettings();
         std::time_t const now = std::time_t(GameTime::GetGameTime().count());
+        bool const mayLand = CoAGreench::MayLandOnSchedule(settings.enabled,
+            sGameEventMgr->IsActiveEvent(GAME_EVENT_WINTER_VEIL));
         if (_pendingSlot && now >= _pendingSlot)
         {
             _landedSlot = _pendingSlot;
             _pendingSlot = 0;
-            if (settings.enabled)
+            if (mayLand)
                 Land(settings);
         }
 
-        if (!settings.enabled || !sGameEventMgr->IsActiveEvent(GAME_EVENT_WINTER_VEIL))
+        if (!mayLand)
         {
             _pendingSlot = 0;
             return;
@@ -376,11 +378,26 @@ public:
     }
 };
 
+class winter_veil_greench_map_leave : public PlayerScript
+{
+public:
+    winter_veil_greench_map_leave() : PlayerScript("winter_veil_greench_map_leave", { PLAYERHOOK_ON_MAP_CHANGED }) { }
+
+    void OnPlayerMapChanged(Player* player) override
+    {
+        if (player->GetMapId() == LoadSettings().arenaMap)
+            return;
+        for (uint32 spell : { SPELL_AVALANCHE, SPELL_GIFT_WRAP, SPELL_HEART_SHRINK, SPELL_COAL_DUST })
+            player->RemoveAurasDueToSpell(spell);
+    }
+};
+
 void AddSC_CoAWinterVeilGreench()
 {
     for (uint32 item : { ITEM_CANDY_CANE_LASSO, ITEM_RETURNED_PRESENT, ITEM_LITTLE_GREENCH })
         Ascension::ClientItemPatches::Instance().Register(item);
     new winter_veil_greench_schedule();
     new winter_veil_greench_pin();
+    new winter_veil_greench_map_leave();
     new winter_veil_greench_commands();
 }

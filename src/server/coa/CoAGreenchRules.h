@@ -36,6 +36,11 @@ inline bool IsEligible(std::uint8_t level, bool hasDamaged, std::uint32_t msSinc
     return level >= 60 && hasDamaged && msSinceLastHit <= RewardIdleMs && distance <= RewardRange;
 }
 
+constexpr bool MayLandOnSchedule(bool enabled, bool winterVeilActive)
+{
+    return enabled && winterVeilActive;
+}
+
 inline std::time_t NextSlot(std::time_t now, std::uint32_t intervalHours)
 {
     intervalHours = std::max<std::uint32_t>(intervalHours, 1);

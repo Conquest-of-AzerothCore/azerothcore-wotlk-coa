@@ -149,12 +149,13 @@
     },
     {
       "action": "assert",
-      "label": "blackknight carries at least six items from the present",
+      "label": "DISCRIMINATING: blackknight carries exactly six Mythic 0 items from three presents",
       "actor": "blackknight",
       "metric": "carried_pool_item_count",
       "cache": 9426001,
       "table": "loot",
-      "min": 6
+      "reference": 9426000,
+      "equals": 6
     },
     {
       "action": "assert",
@@ -264,12 +265,13 @@
     },
     {
       "action": "assert",
-      "label": "venom carries at least six items from the present",
+      "label": "DISCRIMINATING: venom carries exactly six Mythic 0 items from three presents",
       "actor": "venom",
       "metric": "carried_pool_item_count",
       "cache": 9426001,
       "table": "loot",
-      "min": 6
+      "reference": 9426000,
+      "equals": 6
     },
     {
       "action": "assert",
@@ -379,12 +381,13 @@
     },
     {
       "action": "assert",
-      "label": "nospec carries at least six items from the present",
+      "label": "DISCRIMINATING: nospec carries exactly six Mythic 0 items from three presents",
       "actor": "nospec",
       "metric": "carried_pool_item_count",
       "cache": 9426001,
       "table": "loot",
-      "min": 6
+      "reference": 9426000,
+      "equals": 6
     },
     {
       "action": "assert",

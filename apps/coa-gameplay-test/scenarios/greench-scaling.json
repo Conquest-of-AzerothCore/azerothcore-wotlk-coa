@@ -63,7 +63,7 @@
     {
       "action": "console",
       "command": ".greench tune minplayers 4",
-      "restore": ".greench tune minplayers 10"
+      "restore": ".greench tune minplayers 0"
     },
     {
       "action": "summon",

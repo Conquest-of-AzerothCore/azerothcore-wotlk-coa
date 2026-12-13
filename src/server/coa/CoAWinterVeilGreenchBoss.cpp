@@ -172,6 +172,12 @@ struct boss_winter_veil_greench : public ScriptedAI
     {
         if (_engaged)
             return;
+        SetUpArena();
+        if (_phase == PHASE_PATROL && !ObjectAccessor::GetCreature(*me, _sleighGuid))
+        {
+            EnterEvadeMode(EVADE_REASON_OTHER);
+            return;
+        }
         _settings = LoadSettings();
         _engaged = true;
         _events.Reset();
@@ -356,13 +362,7 @@ struct boss_winter_veil_greench : public ScriptedAI
 
     void UpdateAI(uint32 diff) override
     {
-        if (!_arenaSpawned)
-        {
-            _arenaSpawned = true;
-            SpawnArena();
-            _clearedSpawns = ArenaSpawns(me->GetMap(), me->GetHomePosition(), _settings.clearRadius);
-            Board();
-        }
+        SetUpArena();
 
         if (_phase == PHASE_DONE)
             return;
@@ -558,6 +558,16 @@ private:
         for (uint32 i = 0; i < tantrums; ++i)
             DoCastSelf(SPELL_TANTRUM, true);
         return false;
+    }
+
+    void SetUpArena()
+    {
+        if (_arenaSpawned)
+            return;
+        _arenaSpawned = true;
+        SpawnArena();
+        _clearedSpawns = ArenaSpawns(me->GetMap(), me->GetHomePosition(), _settings.clearRadius);
+        Board();
     }
 
     void Board()

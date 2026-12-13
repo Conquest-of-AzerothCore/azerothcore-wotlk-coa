@@ -185,3 +185,11 @@ TEST(GreenchRules, TakenItemsAreSkipped)
         (std::vector<int>{ 1, 3 }));
     EXPECT_TRUE(CoAGreench::WithoutTaken(std::vector<int>{ 5 }, [](int item) { return item == 5; }).empty());
 }
+
+TEST(GreenchRules, ScheduledLandingNeedsTheConfigAndWinterVeil)
+{
+    EXPECT_TRUE(CoAGreench::MayLandOnSchedule(true, true));
+    EXPECT_FALSE(CoAGreench::MayLandOnSchedule(true, false));
+    EXPECT_FALSE(CoAGreench::MayLandOnSchedule(false, true));
+    EXPECT_FALSE(CoAGreench::MayLandOnSchedule(false, false));
+}

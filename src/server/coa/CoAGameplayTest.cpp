@@ -19,7 +19,6 @@
 #include "AscensionPersonalBank.h"
 #include "AscensionPingConfig.h"
 #include "AscensionQuestLog.h"
-#include "AscensionSpecLoot.h"
 #include "AscensionSpecialization.h"
 #include "AscensionVanityOwnership.h"
 #include "AscensionVoidPortal.h"
@@ -41,7 +40,6 @@
 #include "CoADungeonTuning.h"
 #include "CoAEconomyLog.h"
 #include "CoAFishingEvents.h"
-#include "CoAGreenchRules.h"
 #include "CoAPtrCharacterCopy.h"
 #include "Config.h"
 #include "Creature.h"
@@ -8011,13 +8009,17 @@ private:
                 std::string table = step.get<std::string>("table", "prestigious");
                 Require(table == "callboard" || table == "prestigious" || table == "loot",
                     "Unknown cache reward table");
-                std::string key = table + ":" + std::to_string(cache);
+                uint32 const reference = step.get<uint32>("reference", 0);
+                std::string key = table + ":" + std::to_string(cache) + ":" + std::to_string(reference);
                 auto found = pools.find(key);
                 if (found == pools.end())
                 {
                     std::unordered_set<uint32> ids;
                     std::string const entry = std::to_string(cache);
-                    std::string query = table == "loot"
+                    std::string query = reference
+                        ? "SELECT `Item` FROM `reference_loot_template` WHERE `Reference` = 0 AND `Entry` = " +
+                            std::to_string(reference)
+                        : table == "loot"
                         ? "SELECT `Item` FROM `item_loot_template` WHERE `Reference` = 0 AND `Entry` = " + entry +
                             " UNION SELECT `r`.`Item` FROM `reference_loot_template` `r` JOIN `item_loot_template` `i`"
                             " ON `r`.`Entry` = `i`.`Reference` WHERE `r`.`Reference` = 0 AND `i`.`Entry` = " + entry
@@ -8064,8 +8066,28 @@ private:
             {
                 if (excluded && item->GetEntry() == *excluded)
                     return;
-                if (tankStats && !CoAGreench::HasTankStats(AscensionSpecLoot::TemplateStats(item->GetTemplate())))
-                    return;
+                if (tankStats)
+                {
+                    ItemTemplate const* proto = item->GetTemplate();
+                    bool tank = false;
+                    for (uint32 index = 0; index < proto->StatsCount && index < MAX_ITEM_PROTO_STATS; ++index)
+                    {
+                        switch (proto->ItemStat[index].ItemStatType)
+                        {
+                            case ITEM_MOD_DEFENSE_SKILL_RATING:
+                            case ITEM_MOD_DODGE_RATING:
+                            case ITEM_MOD_PARRY_RATING:
+                            case ITEM_MOD_BLOCK_RATING:
+                            case ITEM_MOD_BLOCK_VALUE:
+                                tank = tank || proto->ItemStat[index].ItemStatValue > 0;
+                                break;
+                            default:
+                                break;
+                        }
+                    }
+                    if (!tank)
+                        return;
+                }
                 if (unwearable && (!item->GetSkill() || player->GetSkillValue(item->GetSkill())))
                     return;
                 uint32 const requiredLevel = item->GetTemplate()->RequiredLevel;
