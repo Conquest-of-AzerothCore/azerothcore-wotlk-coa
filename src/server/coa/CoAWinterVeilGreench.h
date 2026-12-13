@@ -36,6 +36,7 @@ enum Creatures : uint32
     NPC_WAVE_BRUTE         = 9426013,
     NPC_WAVE_SNOWMAN       = 9426014,
     NPC_SLEIGH_BODY        = 9426015,
+    NPC_PRESENT_BOMB_RING  = 9426016,
 };
 
 constexpr uint32 DISPLAY_INVISIBLE = 11686;

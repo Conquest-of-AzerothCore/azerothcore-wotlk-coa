@@ -16,6 +16,7 @@ INSERT INTO `creature_template` (`entry`, `name`, `subname`, `gossip_menu_id`, `
 (9426012, 'Greench Gremlin', '', 0, 61, 61, 0, 14, 0, 1.2, 1.6, 1, 0, 1, 1500, 1, 0, 3, 1, 1, 0, 0, 'npc_greench_wave_mob', 0),
 (9426013, 'Abominable Brute', '', 0, 62, 62, 0, 14, 0, 1, 1.14286, 1, 1, 1, 2000, 1, 0, 1, 1, 1, 0, 0, 'npc_greench_wave_mob', 0),
 (9426014, 'Grumpy Snowman', '', 0, 61, 61, 0, 14, 0, 1, 1.14286, 1, 0, 1, 2000, 8, 0, 4, 1, 1, 0, 0, 'npc_greench_wave_mob', 0),
+(9426016, 'Present Bomb Ring', '', 0, 61, 61, 0, 35, 0, 1, 1.14286, 0, 0, 0, 2000, 1, 33554434, 10, 1, 0, 0, 2, '', 0),
 (9426015, 'Stolen Sleigh', '', 0, 63, 63, 0, 35, 0, 1, 1.14286, 2.5, 0, 1, 2000, 1, 33554434, 10, 1, 1, 0, 2, 'npc_greench_sleigh_body', 0) ON DUPLICATE KEY UPDATE `name` = VALUES(`name`), `subname` = VALUES(`subname`), `gossip_menu_id` = VALUES(`gossip_menu_id`), `minlevel` = VALUES(`minlevel`), `maxlevel` = VALUES(`maxlevel`), `exp` = VALUES(`exp`), `faction` = VALUES(`faction`), `npcflag` = VALUES(`npcflag`), `speed_walk` = VALUES(`speed_walk`), `speed_run` = VALUES(`speed_run`), `speed_flight` = VALUES(`speed_flight`), `rank` = VALUES(`rank`), `DamageModifier` = VALUES(`DamageModifier`), `BaseAttackTime` = VALUES(`BaseAttackTime`), `unit_class` = VALUES(`unit_class`), `unit_flags` = VALUES(`unit_flags`), `type` = VALUES(`type`), `HealthModifier` = VALUES(`HealthModifier`), `RegenHealth` = VALUES(`RegenHealth`), `type_flags` = VALUES(`type_flags`), `flags_extra` = VALUES(`flags_extra`), `ScriptName` = VALUES(`ScriptName`), `CreatureImmunitiesId` = VALUES(`CreatureImmunitiesId`);
 
 DELETE FROM `npc_text` WHERE `ID` = 9426000;
@@ -43,22 +44,26 @@ INSERT INTO `creature_template_model` (`CreatureID`, `Idx`, `CreatureDisplayID`,
 (9426012, 0, 10818, 1, 1, 0),
 (9426013, 0, 10579, 1.2, 1, 0),
 (9426014, 0, 13730, 1, 1, 0),
-(9426015, 0, 126530, 1, 1, 0);
+(9426015, 0, 126530, 1, 1, 0),
+(9426016, 0, 9426001, 1, 1, 0);
 
-DELETE FROM `creaturemodeldata_dbc` WHERE `ID` = 9426000;
+DELETE FROM `creaturemodeldata_dbc` WHERE `ID` IN (9426000, 9426001);
 INSERT INTO `creaturemodeldata_dbc` (`ID`, `Flags`, `ModelName`, `SizeClass`, `ModelScale`, `BloodID`, `FootprintTextureID`,
   `FootprintTextureLength`, `FootprintTextureWidth`, `FootprintParticleScale`, `FoleyMaterialID`, `FootstepShakeSize`,
   `DeathThudShakeSize`, `SoundID`, `CollisionWidth`, `CollisionHeight`, `MountHeight`, `GeoBoxMinX`, `GeoBoxMinY`, `GeoBoxMinZ`,
   `GeoBoxMaxX`, `GeoBoxMaxY`, `GeoBoxMaxZ`, `WorldEffectScale`, `AttachedEffectScale`, `MissileCollisionRadius`,
   `MissileCollisionPush`, `MissileCollisionRaise`) VALUES
 (9426000, 0, 'creature\\sleigh\\sleighgreench.m2', 1, 1, -1, 1, 0, 0, 0, 0, 0, 0, 2579, 0.6944, 1.389, 0, -3.25008, -1.70939,
-  0.002997, 11.0121, 1.78685, 4.15735, 1, 1, 0, 0, 0);
+  0.002997, 11.0121, 1.78685, 4.15735, 1, 1, 0, 0, 0),
+(9426001, 0, 'SPELLS\\red_circle_filled.M2', 0, 1, -1, 0, 0, 0, 0, 0, 0, 0, 0, 0.5, 0.5, 0, -4.0846, -4.0846,
+  0.2778, 4.0846, 4.0846, 0.2778, 1, 1, 0, 0, 0);
 
-DELETE FROM `creaturedisplayinfo_dbc` WHERE `ID` = 9426000;
+DELETE FROM `creaturedisplayinfo_dbc` WHERE `ID` IN (9426000, 9426001);
 INSERT INTO `creaturedisplayinfo_dbc` (`ID`, `ModelID`, `SoundID`, `ExtendedDisplayInfoID`, `CreatureModelScale`, `CreatureModelAlpha`,
   `TextureVariation_1`, `TextureVariation_2`, `TextureVariation_3`, `PortraitTextureName`, `BloodLevel`, `BloodID`, `NPCSoundID`,
   `ParticleColorID`, `CreatureGeosetData`, `ObjectEffectPackageID`) VALUES
-(9426000, 9426000, 0, 0, 1, 255, '', '', '', '', 0, 0, 0, 0, 0, 0);
+(9426000, 9426000, 0, 0, 1, 255, '', '', '', '', 0, 0, 0, 0, 0, 0),
+(9426001, 9426001, 0, 0, 1.89, 255, '', '', '', '', 0, 0, 0, 0, 0, 0);
 
 DELETE FROM `creature_template_movement` WHERE `CreatureId` BETWEEN 9426000 AND 9426099;
 INSERT INTO `creature_template_movement` (`CreatureId`, `Ground`, `Swim`, `Flight`, `Rooted`, `Chase`, `Random`, `InteractionPauseTimer`) VALUES

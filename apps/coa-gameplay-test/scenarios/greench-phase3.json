@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "Winter Veil Greench: phase 3 crash, Avalanche, Gift Wrap, Tantrum and surrender at 1%",
-  "contract": "Design phase 3: below 35% on the ground the Greench turns to phase 3; Avalanche (9426008) stacks on every participant every 10 s; Present Bombs (9426011, red gift model 406600) land among the raid every 8 s as in the sleigh fight; spell damage is tuned to 20% (.greench tune spells) so the bombs' 15% hits on top of Avalanche do not kill the two fixtures; Gift Wrap (3 players plus 1 per 5 above 10; 9426007) stuns a player inside a Wrapped Present (9426009) until it is broken; Tantrum (9426013) fires once at 20% and once at 10%; at 1% he surrenders: no death, combat ends, raid debuffs are cleared, Greatfather Winter (9426001) arrives and the Greench leaves within 20 s. .greench crash skips the lasso part (covered by greench-phase2). Melee is tuned to 0% (.greench tune melee) because the fixtures' raised health does not survive the fight; spell damage is unchanged.",
+  "contract": "Design phase 3: below 35% on the ground the Greench turns to phase 3; Avalanche (9426008) stacks on every participant every 10 s; a red ring (9426016, display 9426001, 6 yd) under each bomb shows where it will blow up; Present Bombs (9426011, red gift model 406600) land among the raid every 8 s as in the sleigh fight; spell damage is tuned to 20% (.greench tune spells) so the bombs' 15% hits on top of Avalanche do not kill the two fixtures; Gift Wrap (3 players plus 1 per 5 above 10; 9426007) stuns a player inside a Wrapped Present (9426009) until it is broken; Tantrum (9426013) fires once at 20% and once at 10%; at 1% he surrenders: no death, combat ends, raid debuffs are cleared, Greatfather Winter (9426001) arrives and the Greench leaves within 20 s. .greench crash skips the lasso part (covered by greench-phase2). Melee is tuned to 0% (.greench tune melee) because the fixtures' raised health does not survive the fight; spell damage is unchanged.",
   "timeout_ms": 180000,
   "location": {
     "map": 1,
@@ -155,6 +155,28 @@
       "label": "DISCRIMINATING: the last phase's Present Bombs wear the red gift model (display 406600)",
       "metric": "display_id",
       "equals": 406600
+    },
+    {
+      "action": "assert",
+      "actor": "p1",
+      "label": "DISCRIMINATING: a red warning ring marks where each Present Bomb will blow up",
+      "metric": "nearby_creature_count",
+      "entry": 9426016,
+      "min": 1,
+      "within_ms": 12000
+    },
+    {
+      "action": "bind_nearby",
+      "actor": "p1",
+      "as": "ring3",
+      "entry": 9426016
+    },
+    {
+      "action": "assert",
+      "actor": "ring3",
+      "label": "DISCRIMINATING: the warning ring wears the red ring model (display 9426001)",
+      "metric": "display_id",
+      "equals": 9426001
     },
     {
       "action": "assert",
