@@ -174,6 +174,7 @@ struct npc_greench_sleigh : public ScriptedAI
                 }
                 break;
             case ACTION_RESET:
+                _events.Reset();
                 _reindeer.DespawnAll();
                 me->DespawnOrUnsummon();
                 break;
@@ -248,10 +249,14 @@ private:
             return;
         if (_swooping)
         {
-            _swoopQueued = true;
+            ++_queuedSwoops;
             return;
         }
-        _events.CancelEvent(EVENT_SWOOP_START);
+        if (_events.HasTimeUntilEvent(EVENT_SWOOP_START))
+        {
+            _events.CancelEvent(EVENT_SWOOP_START);
+            ++_queuedSwoops;
+        }
         _events.CancelEvent(EVENT_SWOOP_END);
         _events.CancelEvent(EVENT_NEXT_POINT);
         _swooping = true;
@@ -260,9 +265,9 @@ private:
 
     void ScheduleQueuedSwoop()
     {
-        if (!_swoopQueued)
+        if (!_queuedSwoops)
             return;
-        _swoopQueued = false;
+        --_queuedSwoops;
         _events.ScheduleEvent(EVENT_SWOOP_START, SWOOP_GAP);
     }
 
@@ -325,7 +330,7 @@ private:
     {
         _crashing = true;
         _swooping = false;
-        _swoopQueued = false;
+        _queuedSwoops = 0;
         _events.Reset();
         for (ObjectGuid const& guid : _reindeer)
             if (Creature* reindeer = ObjectAccessor::GetCreature(*me, guid))
@@ -361,7 +366,7 @@ private:
     std::array<bool, REINDEER_COUNT> _harnessed{};
     float _speed = 0.0f;
     bool _swooping = false;
-    bool _swoopQueued = false;
+    uint32 _queuedSwoops = 0;
     bool _patrol = true;
     bool _crashing = false;
 };

@@ -234,6 +234,7 @@ struct boss_winter_veil_greench : public ScriptedAI
         if (Creature* winter = ObjectAccessor::GetCreature(*me, _winterGuid))
             winter->DespawnOrUnsummon();
         _summons.DespawnAll();
+        DespawnWreck();
         ClearRaidAuras();
         _phase = PHASE_DONE;
         ReleaseArenaSpawns();
