@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "name": "Venomancer: Widow's Kiss is cast while moving under Serpent Lord (#14716)",
+  "contract": [
+    "Serpent Lord 805104 gives some Spider Form abilities a 1 second cast time (SpellInfo::CalcCastTime, family 35 mask",
+    "flag96(16, 1263620, 65536) while Spider Form 800841 and 805104 are up); its helper 800293 reads 'Some of your Spider",
+    "Form abilities have a 1 sec Cast Time, but gain ... increased Range and can be used while moving'. Widow's Kiss 504705",
+    "(word0 16) matches the mask but its Spell.dbc InterruptFlags 9 carries SPELL_INTERRUPT_FLAG_MOVEMENT, so Spell::prepare",
+    "refused it with SPELL_FAILED_MOVING (51) while moving. The Venomancer spell metadata clears that bit for 504705.",
+    "Control: without Serpent Lord, Widow's Kiss has CastingTimeIndex 1 (0 ms) and is cast instantly while moving.",
+    "Expected with Serpent Lord: the moving Venomancer casts Widow's Kiss with a cast time and completes it while moving.",
+    "Assertions count completed casts (spell_cast_count), not hits, so a melee miss or dodge cannot fail them."
+  ],
+  "timeout_ms": 60000,
+  "players": [
+    { "id": "v", "race": 1, "class": 29, "level": 60, "spell_hit_rating": 10000 }
+  ],
+  "creatures": [
+    { "id": "dummy", "owner": "v", "entry": 36, "level": 60, "health": 1000000, "distance": 3 }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let spawn AI and level scaling settle", "ms": 5000 },
+    { "action": "learn", "actor": "v", "spell": 807600 },
+    { "action": "learn", "actor": "v", "spell": 800880 },
+    { "action": "learn", "actor": "v", "spell": 800841 },
+    { "action": "cast", "label": "Spider Form", "actor": "v", "spell": 800841 },
+    { "action": "assert", "label": "SETUP: Spider Form is active", "actor": "v", "metric": "aura", "spell": 800841, "equals": 1, "within_ms": 3000 },
+    { "action": "wait", "label": "Let the global cooldown clear", "ms": 1600 },
+    { "action": "set_aura", "label": "The next Venom Fang becomes Widow's Kiss", "actor": "v", "spell": 807244, "stacks": 2 },
+    {
+      "action": "assert", "label": "SETUP: Venom Fang is replaced with Widow's Kiss", "actor": "v",
+      "metric": "temporary_spell_replacement", "spell": 800880, "equals": 504705, "within_ms": 2000
+    },
+    {
+      "action": "assert", "label": "CONTROL: without Serpent Lord, Widow's Kiss is instant", "actor": "v",
+      "metric": "spell_cast_time_ms", "spell": 504705, "equals": 0
+    },
+    { "action": "set_moving", "label": "Start moving forward", "actor": "v", "enabled": true },
+    { "action": "assert", "label": "SETUP: the Venomancer is moving", "actor": "v", "metric": "moving", "equals": 1 },
+    { "action": "cast", "label": "Widow's Kiss while moving, without Serpent Lord", "actor": "v", "spell": 504705, "target": "dummy" },
+    {
+      "action": "assert", "label": "CONTROL: the instant Widow's Kiss is cast while moving", "actor": "v",
+      "metric": "spell_cast_count", "spell": 504705, "equals": 1, "within_ms": 1000
+    },
+    { "action": "assert", "label": "CONTROL: the instant cast is not refused", "actor": "v", "metric": "cast_failure", "spell": 504705, "equals": 0 },
+    { "action": "set_moving", "label": "Stop moving", "actor": "v", "enabled": false },
+    { "action": "learn", "label": "Learn Serpent Lord", "actor": "v", "spell": 805104 },
+    { "action": "assert", "label": "SETUP: Serpent Lord is active", "actor": "v", "metric": "aura", "spell": 805104, "equals": 1, "within_ms": 2000 },
+    { "action": "assert", "label": "SETUP: the Serpent Lord helper is applied in Spider Form", "actor": "v", "metric": "aura", "spell": 800293, "equals": 1, "within_ms": 2000 },
+    { "action": "wait", "label": "Let the global cooldown clear", "ms": 1600 },
+    { "action": "set_aura", "label": "The next Venom Fang becomes Widow's Kiss again", "actor": "v", "spell": 807244, "stacks": 2 },
+    {
+      "action": "assert", "label": "SETUP: Venom Fang is replaced with Widow's Kiss again", "actor": "v",
+      "metric": "temporary_spell_replacement", "spell": 800880, "equals": 504705, "within_ms": 2000
+    },
+    {
+      "action": "assert", "label": "SETUP: under Serpent Lord, Widow's Kiss has a cast time", "actor": "v",
+      "metric": "spell_cast_time_ms", "spell": 504705, "min": 1
+    },
+    { "action": "set_moving", "label": "Start moving again", "actor": "v", "enabled": true },
+    { "action": "assert", "label": "SETUP: the Venomancer is moving again", "actor": "v", "metric": "moving", "equals": 1 },
+    { "action": "cast", "label": "Widow's Kiss while moving, under Serpent Lord", "actor": "v", "spell": 504705, "target": "dummy" },
+    {
+      "action": "assert", "label": "DISCRIMINATING: the moving Venomancer is casting Widow's Kiss", "actor": "v",
+      "metric": "cast_remaining_ms", "spell": 504705, "min": 1, "within_ms": 500
+    },
+    {
+      "action": "assert", "label": "DISCRIMINATING: the moving cast is not refused with SPELL_FAILED_MOVING", "actor": "v",
+      "metric": "cast_failure", "spell": 504705, "equals": 0
+    },
+    {
+      "action": "assert", "label": "DISCRIMINATING: Widow's Kiss completes while moving", "actor": "v",
+      "metric": "spell_cast_count", "spell": 504705, "equals": 2, "within_ms": 3000
+    },
+    { "action": "set_moving", "label": "Stop moving", "actor": "v", "enabled": false }
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "schema": 1,
+  "name": "Sanguine Rites of the Hexflame Coven hands out the Sanguine Adornment and Clasp (#14558)",
+  "contract": "#14558: buying and opening Sanguine Rites of the Hexflame Coven (298083) gave the Ritual Harness but not the Sanguine Adornment of the Hexflame Coven (298113). Item set 40117 has 11 armor pieces; ethereal_bazaar_set_cache listed only the nine from the box's VanityCollection row. rev_20261210_40 adds the Adornment 298113 (robe) and the Clasp 298125 (waist). The box's description says the Sanguine Embrace (298155) is sold separately, so it stays out. Expected: opening 298083 hands out 298113 and 298125, still hands out the Ritual Harness 298107, does not hand out 298155, and consumes the box.",
+  "timeout_ms": 60000,
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 29,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let login hooks settle",
+      "ms": 3000
+    },
+    {
+      "action": "add_item",
+      "actor": "p",
+      "item": 298083
+    },
+    {
+      "action": "add_item",
+      "label": "An 18-slot bag for the eleven pieces",
+      "actor": "p",
+      "item": 14156
+    },
+    {
+      "action": "equip",
+      "actor": "p",
+      "item": 14156,
+      "slot": 19
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: at least eleven slots are free",
+      "actor": "p",
+      "metric": "free_inventory_slots",
+      "min": 11
+    },
+    {
+      "action": "use_item",
+      "label": "Open the Sanguine Rites of the Hexflame Coven box",
+      "actor": "p",
+      "item": 298083,
+      "spell": 60034
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "the box opens without being refused",
+      "actor": "p",
+      "metric": "cast_failure",
+      "spell": 60034,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Sanguine Adornment of the Hexflame Coven 298113 is handed out",
+      "actor": "p",
+      "metric": "item_count",
+      "item": 298113,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Sanguine Clasp of the Hexflame Coven 298125 is handed out",
+      "actor": "p",
+      "metric": "item_count",
+      "item": 298125,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "the Sanguine Ritual Harness 298107 is still handed out",
+      "actor": "p",
+      "metric": "item_count",
+      "item": 298107,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "the separately sold Sanguine Embrace 298155 is not handed out",
+      "actor": "p",
+      "metric": "item_count",
+      "item": 298155,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "the box itself is consumed",
+      "actor": "p",
+      "metric": "item_count",
+      "item": 298083,
+      "equals": 0
+    }
+  ]
+}

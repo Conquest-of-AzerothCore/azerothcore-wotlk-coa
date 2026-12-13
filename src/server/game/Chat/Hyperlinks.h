@@ -71,6 +71,13 @@ namespace Acore::Hyperlinks
         int16 QuestLevel;
     };
 
+    struct WorldMapLinkData
+    {
+        uint32 Area;
+        uint32 X;
+        uint32 Y;
+    };
+
     struct TalentLinkData
     {
         TalentEntry const* Talent;
@@ -210,6 +217,13 @@ namespace Acore::Hyperlinks
             using value_type = TradeskillLinkData const&;
             static constexpr std::string_view tag() { return "trade"; }
             static bool StoreTo(TradeskillLinkData& val, std::string_view data);
+        };
+
+        struct AC_GAME_API worldmap
+        {
+            using value_type = WorldMapLinkData const&;
+            static constexpr std::string_view tag() { return "worldmap"; }
+            static bool StoreTo(WorldMapLinkData& val, std::string_view data);
         };
     }
 

@@ -18,6 +18,7 @@ class Spell;
 namespace AscensionNecromancer
 {
 constexpr uint32 SummonShield = 505224;
+constexpr uint32 DataExpellingPlague = 2;
 struct MinionRecord
 {
     ObjectGuid guid;

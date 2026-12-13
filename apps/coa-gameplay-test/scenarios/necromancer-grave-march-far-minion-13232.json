@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "name": "Grave March reaches a minion more than 60 yd from the new target (#13232)",
+  "contract": [
+    "Issue #13232: Grave March 500991 did nothing when the minions were far from the new target. The order was",
+    "dropped for a minion more than 60 yd from the target or out of its line of sight, a limit the tooltip does",
+    "not have. The order now follows the stock owner rule (target within 100 yd of the owner). A Ghoul fights",
+    "golem A 28 yd in front of the Necromancer; he moves 40 yd back and casts Grave March on golem B 20 yd from",
+    "him and about 88 yd from the Ghoul: the Ghoul's victim becomes B. Control: before that cast it is A."
+  ],
+  "timeout_ms": 120000,
+  "location": {"map": 0, "x": -8949.95, "y": -132.493, "z": 83.5312, "o": 0},
+  "players": [
+    {"id": "n", "race": 5, "class": 23, "level": 60, "spell_hit_rating": 10000}
+  ],
+  "creatures": [
+    {"id": "ga", "owner": "n", "entry": 36, "level": 60, "health": 1000000, "distance": 28, "stationary": true},
+    {"id": "gb", "owner": "n", "entry": 36, "level": 60, "health": 1000000, "dx": -60, "dy": 0, "stationary": true}
+  ],
+  "steps": [
+    {"action": "wait", "ms": 3000},
+    {"action": "learn", "actor": "n", "spell": 500971},
+    {"action": "learn", "actor": "n", "spell": 500991},
+    {"action": "cast", "actor": "n", "spell": 500971, "label": "Raise: Ghoul"},
+    {"action": "assert", "label": "SETUP: the Ghoul is out", "actor": "n", "metric": "owned_creature_count",
+     "entry": 50073, "equals": 1, "within_ms": 5000},
+    {"action": "wait", "ms": 1600},
+    {"action": "cast", "actor": "n", "spell": 500991, "target": "ga", "label": "Grave March on A"},
+    {"action": "assert", "label": "SETUP: the Ghoul reached A", "actor": "n", "metric": "owned_creature_distance_2d",
+     "entry": 50073, "target": "ga", "max": 6, "within_ms": 12000},
+    {"action": "relocate", "actor": "n", "dx": -20},
+    {"action": "relocate", "actor": "n", "dx": -20},
+    {"action": "wait", "ms": 1600},
+    {"action": "assert", "label": "CONTROL: the Ghoul still fights A", "actor": "n",
+     "metric": "owned_creature_victim", "entry": 50073, "target": "ga", "equals": 1},
+    {"action": "assert", "label": "SETUP: the Ghoul is more than 60 yd from B", "actor": "n",
+     "metric": "owned_creature_distance_2d", "entry": 50073, "target": "gb", "min": 61},
+    {"action": "cast", "actor": "n", "spell": 500991, "target": "gb", "label": "Grave March on B"},
+    {"action": "assert", "label": "SETUP: Grave March on B was cast", "actor": "n", "metric": "cast_failure",
+     "spell": 500991, "equals": 0},
+    {"action": "assert", "label": "the far Ghoul takes the new target", "actor": "n",
+     "metric": "owned_creature_victim", "entry": 50073, "target": "gb", "equals": 1, "within_ms": 3000},
+    {"action": "assert", "label": "the Ghoul left A", "actor": "n", "metric": "owned_creature_victim", "entry": 50073,
+     "target": "ga", "equals": 0}
+  ]
+}

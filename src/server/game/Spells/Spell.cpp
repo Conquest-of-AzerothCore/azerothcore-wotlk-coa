@@ -22,6 +22,7 @@
 #include "BattlefieldMgr.h"
 #include "Battleground.h"
 #include "BossControlTargeting.h"
+#include "ClassDeviceTargeting.h"
 #include "CharmInfo.h"
 #include "CellImpl.h"
 #include "Common.h"
@@ -1318,6 +1319,9 @@ void Spell::SelectImplicitConeTargets(SpellEffIndex effIndex, SpellImplicitTarge
         Acore::WorldObjectListSearcher<Acore::WorldObjectSpellConeTargetCheck> searcher(m_caster, targets, check, containerTypeMask);
         SearchTargets<Acore::WorldObjectListSearcher<Acore::WorldObjectSpellConeTargetCheck> >(searcher, containerTypeMask, m_caster, m_caster, radius);
 
+        if (m_spellValue->MaxAffectedTargets)
+            ClassDevice::RemoveIgnored(m_caster, targets);
+
         CallScriptObjectAreaTargetSelectHandlers(targets, effIndex, targetType);
 
         if (!targets.empty())
@@ -1429,6 +1433,9 @@ void Spell::SelectImplicitAreaTargets(SpellEffIndex effIndex, SpellImplicitTarge
     }
 
     SearchAreaTargets(targets, radius, center, referer, targetType.GetObjectType(), targetType.GetCheckType(), m_spellInfo->Effects[effIndex].ImplicitTargetConditions, Acore::WorldObjectSpellAreaTargetSearchReason::Area, targetType.GetReferenceType());
+
+    if (m_spellValue->MaxAffectedTargets)
+        ClassDevice::RemoveIgnored(m_caster, targets);
 
     CallScriptObjectAreaTargetSelectHandlers(targets, effIndex, targetType);
 
@@ -2281,6 +2288,7 @@ void Spell::SearchChainTargets(std::list<WorldObject*>& targets, uint32 chainTar
     std::list<WorldObject*> tempTargets;
     SearchAreaTargets(tempTargets, searchRadius, chainSource, m_caster, objectType, selectType, condList, Acore::WorldObjectSpellAreaTargetSearchReason::Chain);
     tempTargets.remove(target);
+    ClassDevice::RemoveIgnored(m_caster, tempTargets);
 
     // remove targets which are always invalid for chain spells
     // for some spells allow only chain targets in front of caster (swipe for example)
@@ -2922,6 +2930,7 @@ void Spell::DoAllEffectOnTarget(TargetInfo* target)
         // Fill base damage struct (unitTarget - is real spell target)
         SpellNonMeleeDamage damageInfo(caster, unitTarget, m_spellInfo, m_spellSchoolMask);
         damageInfo.reflected = reflectionSource != nullptr;
+        damageInfo.reflectionSource = reflectionSource;
 
         // Check damage immunity
         if (unitTarget->IsImmunedToDamage(caster, m_spellInfo))

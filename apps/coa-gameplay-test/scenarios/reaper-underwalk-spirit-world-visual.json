@@ -1,0 +1,83 @@
+{
+  "schema": 1,
+  "name": "Underwalk shows the spirit world for as long as it lasts",
+  "contract": [
+    "Underwalk 800797 (\"Sneak around in the spirit world\") carries only stealth, shapeshift form 30 and a slow; its",
+    "own visual is a body kit, not a screen effect. The spirit-world screen comes from the hidden companion 414054",
+    "Reaper Stealth Ghost Visual: SPELL_AURA_SCREEN_EFFECT 260 with ScreenEffect.dbc row 1, the ghost presentation.",
+    "The client draws it only while the player holds 414054 in a visible aura slot. 414054's own duration is",
+    "DurationIndex 40 (20 minutes) while Underwalk lasts until it breaks, so the companion must be permanent while",
+    "Underwalk holds and must go when Underwalk ends. Every cast must bring it, so the scenario casts and cancels",
+    "Underwalk three times. Without the companion the Reaper is stealthed with no spirit-world screen."
+  ],
+  "timeout_ms": 60000,
+  "players": [
+    { "id": "reaper", "race": 5, "class": 30, "level": 13 }
+  ],
+  "location": { "map": 0, "x": -9617.06, "y": -288.949, "z": 57.3053, "o": 0 },
+  "steps": [
+    { "action": "wait", "label": "Let player setup settle", "ms": 3000 },
+    { "action": "learn", "actor": "reaper", "spell": 800797 },
+    {
+      "action": "assert", "label": "CONTROL: no spirit world before Underwalk", "actor": "reaper",
+      "metric": "aura", "spell": 414054, "equals": 0
+    },
+    { "action": "cast", "actor": "reaper", "spell": 800797 },
+    {
+      "action": "assert", "label": "SETUP: the Reaper enters Underwalk", "actor": "reaper",
+      "metric": "aura", "spell": 800797, "equals": 1, "within_ms": 2000
+    },
+    {
+      "action": "assert", "label": "DISCRIMINATING: Underwalk brings the spirit world", "actor": "reaper",
+      "metric": "aura", "spell": 414054, "equals": 1, "within_ms": 1000
+    },
+    {
+      "action": "assert", "label": "The client receives the spirit-world aura", "actor": "reaper",
+      "metric": "aura_visible", "spell": 414054, "equals": 1
+    },
+    {
+      "action": "assert", "label": "The spirit world lasts as long as Underwalk", "actor": "reaper",
+      "metric": "aura_duration_ms", "spell": 414054, "equals": -1
+    },
+    { "action": "cancel_aura", "actor": "reaper", "spell": 800797 },
+    {
+      "action": "assert", "label": "SETUP: Underwalk ends", "actor": "reaper",
+      "metric": "aura", "spell": 800797, "equals": 0, "within_ms": 1000
+    },
+    {
+      "action": "assert", "label": "Leaving Underwalk leaves the spirit world", "actor": "reaper",
+      "metric": "aura", "spell": 414054, "equals": 0, "within_ms": 1000
+    },
+    { "action": "reset_cooldown", "actor": "reaper", "spell": 800797 },
+    { "action": "wait", "ms": 1600 },
+    { "action": "cast", "actor": "reaper", "spell": 800797 },
+    {
+      "action": "assert", "label": "SETUP: second Underwalk", "actor": "reaper",
+      "metric": "aura", "spell": 800797, "equals": 1, "within_ms": 2000
+    },
+    {
+      "action": "assert", "label": "The second Underwalk brings the spirit world", "actor": "reaper",
+      "metric": "aura", "spell": 414054, "equals": 1, "within_ms": 1000
+    },
+    { "action": "cancel_aura", "actor": "reaper", "spell": 800797 },
+    {
+      "action": "assert", "label": "The second exit leaves the spirit world", "actor": "reaper",
+      "metric": "aura", "spell": 414054, "equals": 0, "within_ms": 1000
+    },
+    { "action": "reset_cooldown", "actor": "reaper", "spell": 800797 },
+    { "action": "wait", "ms": 1600 },
+    { "action": "cast", "actor": "reaper", "spell": 800797 },
+    {
+      "action": "assert", "label": "SETUP: third Underwalk", "actor": "reaper",
+      "metric": "aura", "spell": 800797, "equals": 1, "within_ms": 2000
+    },
+    {
+      "action": "assert", "label": "The third Underwalk brings the spirit world", "actor": "reaper",
+      "metric": "aura", "spell": 414054, "equals": 1, "within_ms": 1000
+    },
+    {
+      "action": "assert", "label": "The third spirit world is visible to the client", "actor": "reaper",
+      "metric": "aura_visible", "spell": 414054, "equals": 1
+    }
+  ]
+}

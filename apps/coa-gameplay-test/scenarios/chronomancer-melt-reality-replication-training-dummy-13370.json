@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "name": "Melt Reality replicates its ticks from an old-style training dummy (#13370)",
+  "contract": "Melt Reality (806335; rank 7 572835 at level 60) reads \"While active, periodic damage dealt to the target is replicated for $504727s1% of the value to all enemies near them\", $504727s1 = 20, copy 807570 within 5 yd of the Melt target, the target itself excluded. npc_training_dummy (32666, the capital-city Training Dummy) sets the damage it takes to 0 in DamageTaken, and the replication read the periodic damage result after Unit::DealDamage, so a Melt Reality on such a dummy never replicated (#13370). The Melt Reality debuff now replicates from its victim proc, whose DamageInfo holds the logged tick. Fixture: the dummy and an ordinary creature (36) 3 yd behind it, spell hit and the spell penetration aura 823764 so neither the cast nor the copy misses or is resisted. After the first Melt tick on the dummy, the fixture removes Melt Reality so no further tick (every 4 sec) can land between the tick snapshot and the copy total, and waits for the last copy. The bystander must then hold copies (0 before the fix) worth 20% of the logged ticks (0.18-0.21 for integer truncation). Both creatures keep the maximum health and level snapshotted before the cast through the measurement.",
+  "timeout_ms": 90000,
+  "location": { "map": 0, "x": -8917.41, "y": -115.853, "z": 82.3711, "o": 0 },
+  "players": [
+    { "id": "chronomancer", "race": 1, "class": 22, "level": 60, "spell_hit_rating": 10000 }
+  ],
+  "creatures": [
+    { "id": "dummy", "owner": "chronomancer", "entry": 32666, "level": 60, "health": 1000000, "distance": 8 },
+    { "id": "bystander", "owner": "chronomancer", "entry": 36, "level": 60, "health": 1000000, "distance": 11 }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let spawn AI and level scaling settle", "ms": 5000 },
+    { "action": "learn", "actor": "chronomancer", "spell": 572835 },
+    { "action": "set_aura", "actor": "chronomancer", "spell": 823764, "stacks": 1 },
+    { "action": "snapshot", "actor": "dummy", "metric": "max_health", "save_as": "dummy_max_health" },
+    { "action": "snapshot", "actor": "dummy", "metric": "level", "save_as": "dummy_level" },
+    { "action": "snapshot", "actor": "bystander", "metric": "max_health", "save_as": "bystander_max_health" },
+    { "action": "snapshot", "actor": "bystander", "metric": "level", "save_as": "bystander_level" },
+    { "action": "cast", "label": "Melt Reality on the training dummy", "actor": "chronomancer", "spell": 572835, "target": "dummy" },
+    {
+      "action": "assert", "label": "SETUP: a Melt Reality tick landed on the dummy", "actor": "chronomancer",
+      "metric": "spell_damage_count", "spell": 572835, "target": "dummy", "periodic": true, "min": 1, "within_ms": 12000
+    },
+    {
+      "action": "set_aura", "label": "Remove Melt Reality so no further tick lands while ticks and copies are measured",
+      "actor": "chronomancer", "target": "dummy", "caster": "chronomancer", "spell": 572835, "stacks": 0
+    },
+    {
+      "action": "assert", "label": "SETUP: Melt Reality is gone from the dummy", "actor": "dummy", "metric": "aura",
+      "spell": 572835, "caster": "chronomancer", "equals": 0
+    },
+    { "action": "wait", "label": "Let the last tick's copy land", "ms": 1000 },
+    {
+      "action": "snapshot", "actor": "chronomancer", "metric": "spell_damage_total", "spell": 572835, "target": "dummy",
+      "periodic": true, "save_as": "melt_ticks"
+    },
+    {
+      "action": "assert", "label": "DISCRIMINATING: the dummy's ticks replicate onto the bystander", "actor": "chronomancer",
+      "metric": "spell_damage_count", "spell": 807570, "target": "bystander", "min": 1
+    },
+    {
+      "action": "assert", "label": "The copies are 20% of the logged ticks", "actor": "chronomancer",
+      "metric": "spell_damage_total", "spell": 807570, "target": "bystander", "ratio_to": "melt_ticks", "min": 0.18,
+      "max": 0.21
+    },
+    {
+      "action": "assert", "label": "The copy leaves the Melt target out", "actor": "chronomancer",
+      "metric": "spell_damage_count", "spell": 807570, "target": "dummy", "equals": 0
+    },
+    {
+      "action": "assert", "label": "The dummy's maximum health stayed stable", "actor": "dummy", "metric": "max_health",
+      "relative_to": "dummy_max_health", "equals": 0
+    },
+    {
+      "action": "assert", "label": "The dummy's level stayed stable", "actor": "dummy", "metric": "level",
+      "relative_to": "dummy_level", "equals": 0
+    },
+    {
+      "action": "assert", "label": "The bystander's maximum health stayed stable", "actor": "bystander",
+      "metric": "max_health", "relative_to": "bystander_max_health", "equals": 0
+    },
+    {
+      "action": "assert", "label": "The bystander's level stayed stable", "actor": "bystander", "metric": "level",
+      "relative_to": "bystander_level", "equals": 0
+    }
+  ]
+}

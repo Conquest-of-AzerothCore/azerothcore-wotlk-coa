@@ -285,6 +285,10 @@ public:
 
     [[nodiscard]] CaptureABPointInfo const& GetCapturePointInfo(uint32 node) const { return _capturePointInfo[node]; }
 
+protected:
+    [[nodiscard]] virtual float NodeZ(uint8 node) const { return BG_AB_NodePositions[node][2]; }
+    [[nodiscard]] virtual float BuffZ(uint8 node) const { return BG_AB_BuffPositions[node][2]; }
+
 private:
     void PostUpdateImpl(uint32 diff) override;
 

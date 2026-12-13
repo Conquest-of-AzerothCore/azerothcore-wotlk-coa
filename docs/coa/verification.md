@@ -298,15 +298,15 @@ The `conformance` suite also regenerates every finished class and compares it wi
 (`conformance/snapshots/<class>.json`, ADR 0590); without the DBC set, as in GitHub CI, that check is skipped, so the
 local source stage is mandatory before a PR. When the diff touches a shared engine file (`ENGINE_FILES` in
 `tools/check_source.py`: `Unit.cpp`, `StatSystem.cpp`, `Spell.cpp`, `SpellEffects.cpp`, `SpellAuraEffects.cpp`,
-`SpellInfo.cpp`, `SpellMgr.cpp`, ...), the source stage prints, and `report.json` keeps under the source summary's
-`conformance_reruns`, the one command that reruns every finished class: `conformance.py rerun --records <count-of-record
-map>` (ADR 1437), the map being `records.json` of a clone of
-[coa-conformance-records](https://github.com/Conquest-of-AzerothCore/coa-conformance-records) (ADR 1632). It does not
-fail the stage (ADR 0591); `rerun.json` states each generation `clean`, `review`,
-`incomplete`, `no_record` or `error`, and the rerun is still
-required ([class conformance guide](class-conformance.md#145-guards-for-finished-classes)). A changed file of a
-finished class, or a shared CoA file, prints an advisory rerun the same way, for that class only or for every finished
-class (ADR 1439).
+`SpellInfo.cpp`, `SpellMgr.cpp`, ...) or a shared CoA file, the source stage prints, and `report.json` keeps under the
+source summary's `conformance_reruns`, `conformance.py rerun --short --records <count-of-record map>` (ADR 1437, ADR
+1632, ADR 1705), the map being `records.json` of a clone of
+[coa-conformance-records](https://github.com/Conquest-of-AzerothCore/coa-conformance-records). Apply the
+strict-necessity triage in [class conformance guide](class-conformance.md#145-guards-for-finished-classes) (skip Tier 0
+out-of-scope changes, target Tier 1 bounded changes to `<= 4` classes, run `--short` for Tier 2 changes (`> 4` finished
+classes or unbounded combat scope), and record the tier and rationale in the PR); it never fails the source stage
+(`enforced: false`, ADR 0591). A changed file of a finished class prints an advisory `--class N --short` rerun
+(ADR 1439, ADR 1705).
 
 ## Results and exit codes
 

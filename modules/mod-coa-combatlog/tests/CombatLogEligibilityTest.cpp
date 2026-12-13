@@ -375,3 +375,178 @@ TEST(CombatLogEligibility, WorldBossDetectionAcceptsTypeFlagOrRankThree)
     // Player pets are never treated as world bosses even with spoofed template flags.
     EXPECT_FALSE(IsWorldBossTemplate(true, 44, CREATURE_ELITE_WORLDBOSS));
 }
+
+TEST(CombatLogEligibility, AbsorbLineMatchesServerNdjsonContract)
+{
+    AbsorbEvent const spellAbsorb{ 0x7, 0x8, 48066, 1250, 0xF130002CEE000010ULL, 20475 };
+    EXPECT_EQ(Line(10, spellAbsorb),
+        "{\"e\":\"abs\",\"t\":10,\"s\":\"0x0000000000000007\",\"d\":\"0x0000000000000008\",\"sp\":48066,"
+        "\"amt\":1250,\"src\":\"0xF130002CEE000010\",\"asp\":20475}");
+
+    AbsorbEvent const meleeAbsorb{ 0, 0x8, 17, 410, 0, 0 };
+    EXPECT_EQ(Line(11, meleeAbsorb),
+        "{\"e\":\"abs\",\"t\":11,\"s\":null,\"d\":\"0x0000000000000008\",\"sp\":17,\"amt\":410,\"src\":null,"
+        "\"asp\":0}");
+}
+
+TEST(CombatLogEligibility, UnitStateLineListsHealthAndEveryGivenPower)
+{
+    UnitStateEvent necromancer;
+    necromancer.guid = 0x7;
+    necromancer.health = 18250;
+    necromancer.maxHealth = 21400;
+    necromancer.powers[0] = PowerValue{ POWER_MANA, 9120, 12000 };
+    necromancer.powers[1] = PowerValue{ POWER_RUNIC_POWER, 350, 1000 };
+    necromancer.powerCount = 2;
+    EXPECT_EQ(Line(12, necromancer),
+        "{\"e\":\"state\",\"t\":12,\"g\":\"0x0000000000000007\",\"hp\":18250,\"mhp\":21400,"
+        "\"pw\":[[0,9120,12000],[6,350,1000]]}");
+
+    UnitStateEvent boss;
+    boss.guid = 0xF130003863000001ULL;
+    boss.health = 0;
+    boss.maxHealth = 1665500;
+    EXPECT_EQ(Line(13, boss),
+        "{\"e\":\"state\",\"t\":13,\"g\":\"0xF130003863000001\",\"hp\":0,\"mhp\":1665500,\"pw\":[]}");
+}
+
+TEST(CombatLogEligibility, UnitStateTrackerEmitsFullFirstLineThenOnlyChanges)
+{
+    UnitStateTracker tracker;
+    uint64 const guid = 0x7;
+    UnitStateSample sample;
+    sample.health = 21400;
+    sample.maxHealth = 21400;
+    sample.AddPower(POWER_MANA, 12000, 12000);
+    sample.AddPower(POWER_RAGE, 0, 1000);
+    sample.AddPower(POWER_RUNIC_POWER, 0, 1000);
+
+    EXPECT_FALSE(tracker.Knows(guid));
+    std::optional<UnitStateEvent> first = tracker.Diff(guid, sample);
+    ASSERT_TRUE(first);
+    EXPECT_EQ(first->guid, guid);
+    EXPECT_EQ(first->health, 21400u);
+    EXPECT_EQ(first->maxHealth, 21400u);
+    ASSERT_EQ(first->powerCount, 3);
+    EXPECT_EQ(first->powers[2], (PowerValue{ POWER_RUNIC_POWER, 0, 1000 }));
+
+    // Do not mark emitted on Push failure: the next sample is a full line again.
+    ASSERT_TRUE(tracker.Diff(guid, sample));
+    EXPECT_EQ(tracker.Diff(guid, sample)->powerCount, 3);
+
+    tracker.MarkEmitted(guid, sample);
+    EXPECT_TRUE(tracker.Knows(guid));
+    EXPECT_FALSE(tracker.Diff(guid, sample));
+
+    UnitStateSample spent = sample;
+    spent.powers[0].current = 11400;
+    spent.powers[2].current = 150;
+    std::optional<UnitStateEvent> changed = tracker.Diff(guid, spent);
+    ASSERT_TRUE(changed);
+    EXPECT_EQ(changed->health, 21400u);
+    ASSERT_EQ(changed->powerCount, 2);
+    EXPECT_EQ(changed->powers[0], (PowerValue{ POWER_MANA, 11400, 12000 }));
+    EXPECT_EQ(changed->powers[1], (PowerValue{ POWER_RUNIC_POWER, 150, 1000 }));
+    tracker.MarkEmitted(guid, spent);
+
+    UnitStateSample hit = spent;
+    hit.health = 15000;
+    std::optional<UnitStateEvent> damaged = tracker.Diff(guid, hit);
+    ASSERT_TRUE(damaged);
+    EXPECT_EQ(damaged->health, 15000u);
+    EXPECT_EQ(damaged->powerCount, 0);
+    tracker.MarkEmitted(guid, hit);
+
+    UnitStateSample buffed = hit;
+    buffed.maxHealth = 23000;
+    buffed.powers[0].maximum = 13000;
+    std::optional<UnitStateEvent> raised = tracker.Diff(guid, buffed);
+    ASSERT_TRUE(raised);
+    EXPECT_EQ(raised->maxHealth, 23000u);
+    ASSERT_EQ(raised->powerCount, 1);
+    EXPECT_EQ(raised->powers[0], (PowerValue{ POWER_MANA, 11400, 13000 }));
+
+    tracker.Clear();
+    EXPECT_FALSE(tracker.Knows(guid));
+    EXPECT_EQ(tracker.Diff(guid, hit)->powerCount, 3);
+}
+
+TEST(CombatLogEligibility, UnitStateTrackerReportsALostPowerTypeOnce)
+{
+    UnitStateTracker tracker;
+    uint64 const guid = 0x9;
+    UnitStateSample spider;
+    spider.health = 9000;
+    spider.maxHealth = 9000;
+    spider.AddPower(POWER_MANA, 5000, 5000);
+    spider.AddPower(POWER_ENERGY, 80, 100);
+    tracker.MarkEmitted(guid, spider);
+
+    UnitStateSample caster;
+    caster.health = 9000;
+    caster.maxHealth = 9000;
+    caster.AddPower(POWER_MANA, 5000, 5000);
+    std::optional<UnitStateEvent> lost = tracker.Diff(guid, caster);
+    ASSERT_TRUE(lost);
+    ASSERT_EQ(lost->powerCount, 1);
+    EXPECT_EQ(lost->powers[0], (PowerValue{ POWER_ENERGY, 0, 0 }));
+
+    tracker.MarkEmitted(guid, caster);
+    EXPECT_FALSE(tracker.Diff(guid, caster));
+}
+
+TEST(CombatLogEligibility, UnitStateSampleKeepsAtMostEveryPowerSlot)
+{
+    UnitStateSample sample;
+    for (uint8 power = 0; power < UNIT_STATE_MAX_POWERS + 2; ++power)
+        sample.AddPower(power, 1, 2);
+    EXPECT_EQ(sample.powerCount, UNIT_STATE_MAX_POWERS);
+    EXPECT_EQ(std::size_t(MAX_POWERS), UNIT_STATE_MAX_POWERS);
+}
+
+TEST(CombatLogEligibility, StateSampleIntervalIsOffOrAtLeastTheMinimum)
+{
+    EXPECT_EQ(Config().stateSampleIntervalMs, 500u);
+    EXPECT_EQ(NormalizeStateSampleIntervalMs(0), 0u);
+    EXPECT_EQ(NormalizeStateSampleIntervalMs(1), STATE_SAMPLE_MIN_INTERVAL_MS);
+    EXPECT_EQ(NormalizeStateSampleIntervalMs(99), STATE_SAMPLE_MIN_INTERVAL_MS);
+    EXPECT_EQ(NormalizeStateSampleIntervalMs(100), 100u);
+    EXPECT_EQ(NormalizeStateSampleIntervalMs(250), 250u);
+}
+
+TEST(CombatLogEligibility, UnitRegistryEmitsOnFirstSightAndIdentityChange)
+{
+    UnitRegistry registry;
+    uint64 const guid = 0xF130002A3C000001ULL;
+    UnitSnapshot const dathrohan{ 10812, 0, false, true };
+    EXPECT_TRUE(registry.NeedsEmit(guid, dathrohan));
+
+    // Do not mark emitted on Push failure: the next attempt retries.
+    EXPECT_TRUE(registry.NeedsEmit(guid, dathrohan));
+
+    registry.MarkEmitted(guid, dathrohan);
+    EXPECT_FALSE(registry.NeedsEmit(guid, dathrohan));
+
+    UnitSnapshot const balnazzar{ 10813, 0, false, true };
+    EXPECT_TRUE(registry.NeedsEmit(guid, balnazzar));
+    registry.MarkEmitted(guid, balnazzar);
+    EXPECT_FALSE(registry.NeedsEmit(guid, balnazzar));
+
+    uint64 const summonGuid = 0xF13000019E000002ULL;
+    UnitSnapshot const wildSummon{ 416, 0, false, false };
+    registry.MarkEmitted(summonGuid, wildSummon);
+    EXPECT_FALSE(registry.NeedsEmit(summonGuid, wildSummon));
+
+    UnitSnapshot const ownedSummon{ 416, 0x7, false, false };
+    EXPECT_TRUE(registry.NeedsEmit(summonGuid, ownedSummon));
+    registry.MarkEmitted(summonGuid, ownedSummon);
+    EXPECT_FALSE(registry.NeedsEmit(summonGuid, ownedSummon));
+
+    UnitSnapshot const petSummon{ 416, 0x7, true, false };
+    EXPECT_TRUE(registry.NeedsEmit(summonGuid, petSummon));
+    registry.MarkEmitted(summonGuid, petSummon);
+
+    registry.Clear();
+    EXPECT_TRUE(registry.NeedsEmit(guid, balnazzar));
+    EXPECT_TRUE(registry.NeedsEmit(summonGuid, petSummon));
+}

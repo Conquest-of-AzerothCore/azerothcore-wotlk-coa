@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "name": "A Spectral Scythe returns to the Reaper when its target dies (#12483)",
+  "contract": [
+    "Issue #12483: after their target dies the Spectral Scythes (500484, creature 250305) stay at the corpse and",
+    "do not follow the Reaper until a new enemy is pulled. The dying target clears the Scythe's victim first, so",
+    "the 'nothing to fight, go home' branch, which asked for a victim, never ran. A Scythe sweeps a target, the",
+    "target dies, the Reaper stops attacking and moves 40 yd away: the Scythe is still out (20 s) and within",
+    "8 yd of the Reaper. Control: before the kill the Scythe sweeps the target."
+  ],
+  "timeout_ms": 90000,
+  "players": [
+    {"id": "reaper", "race": 1, "class": 30, "level": 60, "spell_hit_rating": 10000, "melee_hit_rating": 10000,
+     "expertise_rating": 10000}
+  ],
+  "creatures": [
+    {"id": "a", "owner": "reaper", "entry": 36, "level": 60, "health": 50000000, "distance": 3, "stationary": true,
+     "min_level_armor": true}
+  ],
+  "steps": [
+    {"action": "wait", "ms": 5000},
+    {"action": "add_item", "actor": "reaper", "item": 15811},
+    {"action": "equip", "actor": "reaper", "item": 15811, "slot": 15},
+    {"action": "set_skill", "actor": "reaper", "skill": 229, "value": 300, "maximum": 300},
+    {"action": "learn", "actor": "reaper", "spell": 500484},
+    {"action": "attack", "actor": "reaper", "target": "a"},
+    {"action": "wait", "ms": 1000},
+    {"action": "set_aura", "actor": "reaper", "spell": 500363, "stacks": 1},
+    {"action": "cast", "actor": "reaper", "spell": 500484, "target": "a"},
+    {"action": "assert", "actor": "reaper", "metric": "owned_creature_count", "entry": 250305, "equals": 1,
+     "within_ms": 1000, "label": "SETUP: one Spectral Scythe"},
+    {"action": "assert", "actor": "reaper", "metric": "spell_damage_count", "caster_entry": 250305, "spell": 500489,
+     "target": "a", "min": 1, "within_ms": 4000, "label": "CONTROL: the Scythe sweeps the target"},
+    {"action": "set_health", "actor": "a", "value": 1},
+    {"action": "wait", "ms": 2500},
+    {"action": "stop_attack", "actor": "reaper"},
+    {"action": "relocate", "actor": "reaper", "dx": -20},
+    {"action": "relocate", "actor": "reaper", "dx": -20},
+    {"action": "wait", "ms": 7000},
+    {"action": "assert", "actor": "reaper", "metric": "owned_creature_count", "entry": 250305, "equals": 1,
+     "label": "SETUP: the Scythe is still out"},
+    {"action": "assert", "actor": "reaper", "metric": "owned_creature_count", "entry": 250305, "min_distance": 8,
+     "equals": 0, "label": "the Scythe is back with the Reaper"}
+  ]
+}

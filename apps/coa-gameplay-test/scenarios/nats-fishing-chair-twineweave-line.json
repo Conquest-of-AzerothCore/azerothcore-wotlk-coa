@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "name": "Nat's Fishing Chair gives Twineweave Line, +10 Fishing for as long as the chair stands",
+  "contract": "Using Nat's Fishing Chair (86596) casts its spell 42766, which places the chair (186475) for 300 seconds. The chair's spell script then applies Twineweave Line (802601), an aura that adds 10 to Fishing (356), and shortens it from the spell's own hour to the chair's 300 seconds. Before the chair the angler's Fishing has no bonus; afterwards the bonus is 10 and the aura ends within 300 seconds.",
+  "timeout_ms": 60000,
+  "location": {
+    "map": 0,
+    "x": -9617.06,
+    "y": -288.949,
+    "z": 57.3053,
+    "o": 0
+  },
+  "players": [
+    { "id": "angler", "race": 1, "class": 1, "level": 60 }
+  ],
+  "steps": [
+    { "action": "wait", "ms": 2000 },
+    { "action": "set_skill", "label": "SETUP: the angler knows Fishing", "actor": "angler", "skill": 356, "value": 75, "maximum": 75 },
+    { "action": "add_item", "actor": "angler", "item": 86596 },
+    {
+      "action": "assert",
+      "label": "CONTROL: Fishing has no bonus before the chair",
+      "actor": "angler",
+      "metric": "skill_bonus",
+      "skill": 356,
+      "equals": 0
+    },
+    { "action": "use_item", "actor": "angler", "item": 86596, "spell": 42766 },
+    { "action": "wait", "ms": 5000 },
+    {
+      "action": "assert",
+      "label": "CONTROL: the chair stands next to the angler",
+      "actor": "angler",
+      "metric": "nearby_gameobject_count",
+      "entry": 186475,
+      "min": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the chair adds 10 to Fishing",
+      "actor": "angler",
+      "metric": "skill_bonus",
+      "skill": 356,
+      "equals": 10
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Twineweave Line lasts no longer than the chair's 300 seconds",
+      "actor": "angler",
+      "metric": "aura_duration_ms",
+      "spell": 802601,
+      "min": 240000,
+      "max": 300000
+    }
+  ]
+}

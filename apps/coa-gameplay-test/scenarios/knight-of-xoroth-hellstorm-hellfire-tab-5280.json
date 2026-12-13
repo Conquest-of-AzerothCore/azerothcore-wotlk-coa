@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "name": "Hellstorm is in the Hellfire spellbook tab, not Defiance (#5280)",
+  "contract": [
+    "Issue #5280. Hellstorm 802342 is the Hellfire talent CharacterAdvancement 34100 (Tab 46), but its only",
+    "SkillLineAbility row, 22140, carries SkillLine 66 (Defiance), so the client files it under the Defiance tab.",
+    "coa_client_skill_line_ability publishes row 22140 with SkillLine 65 (Hellfire), which the server streams as",
+    "SMSG_PATCH_SKILL_LINE_ABILITY after the spell is learned. Hellfire talent 805693 (row 89456, SkillLine 65 in",
+    "the DBC) is the control for an untouched Hellfire row. Rendered client tabs are outside the harness."
+  ],
+  "timeout_ms": 120000,
+  "players": [
+    {"id": "knight", "race": 1, "class": 17, "level": 60}
+  ],
+  "steps": [
+    {"action": "assert", "actor": "knight", "metric": "skill_line_for_spell", "spell": 805693, "equals": 65,
+     "label": "CONTROL: a Hellfire talent's own row carries the Hellfire line"},
+    {"action": "learn", "actor": "knight", "spell": 802342, "label": "learn Hellstorm"},
+    {"action": "assert", "actor": "knight", "metric": "skill_line_after_learned", "spell": 802342, "equals": 1,
+     "within_ms": 5000, "label": "the row follows the learn announcement"},
+    {"action": "assert", "actor": "knight", "metric": "skill_line_ability", "spell": 802342, "equals": 65,
+     "within_ms": 5000, "label": "the client patch carries SkillLine 65 (Hellfire) for Hellstorm"}
+  ]
+}

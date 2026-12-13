@@ -1,0 +1,1020 @@
+{
+  "schema": 1,
+  "name": "Necromancer: Fetid Ward, Putricide's Formula and periodic-only proc boundaries",
+  "contract": [
+    "Fetid Ward 680388 copies its aura onto raised minions for +10% healing received and ward exclusivity, but its LeechArmy heal trigger 681463 fires only on the player's own damage, not minion attacks.",
+    "Putricide's Formula 707001/707882 excludes passive minion AoE pulses Zombie Plague 504022 and Disease Cloud 802353 while continuing to proc 707002 on minion melee attacks.",
+    "Periodic-only Necromancer proc listeners (300235, 806086, 807700, 805675) require true PROC_FLAG_DONE_PERIODIC | PROC_FLAG_TAKEN_PERIODIC and do not roll on Blight 500237, Crypt Swarm 501886 (800343), or Ice Barrage 501997 (803779), while Unholy Runes 561353 continues resetting Corpse Explosion 533236 on Blight 500237."
+  ],
+  "timeout_ms": 180000,
+  "location": {
+    "map": 0,
+    "x": -8917.41,
+    "y": -115.853,
+    "z": 82.3711,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "ward_necro",
+      "race": 1,
+      "class": 23,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    },
+    {
+      "id": "putricide_necro",
+      "race": 1,
+      "class": 23,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    },
+    {
+      "id": "periodic_necro",
+      "race": 1,
+      "class": 23,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "ward_dummy",
+      "owner": "ward_necro",
+      "entry": 36,
+      "level": 60,
+      "health": 1000000,
+      "dx": 18,
+      "dy": 12,
+      "stationary": true
+    },
+    {
+      "id": "put_d1",
+      "owner": "putricide_necro",
+      "entry": 36,
+      "level": 60,
+      "health": 1000000,
+      "distance": 22,
+      "spell_hit_bonus": 100,
+      "stationary": true
+    },
+    {
+      "id": "put_d2",
+      "owner": "putricide_necro",
+      "entry": 36,
+      "level": 60,
+      "health": 1000000,
+      "dx": 2,
+      "dy": 0,
+      "stationary": true
+    },
+    {
+      "id": "put_d3",
+      "owner": "putricide_necro",
+      "entry": 36,
+      "level": 60,
+      "health": 1000000,
+      "dx": 2,
+      "dy": 1,
+      "stationary": true
+    },
+    {
+      "id": "put_d4",
+      "owner": "putricide_necro",
+      "entry": 36,
+      "level": 60,
+      "health": 1000000,
+      "dx": 2,
+      "dy": -1,
+      "stationary": true
+    },
+    {
+      "id": "periodic_dummy",
+      "owner": "periodic_necro",
+      "entry": 36,
+      "level": 60,
+      "health": 1000000,
+      "dx": 18,
+      "dy": -12,
+      "stationary": true
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_aura",
+      "actor": "ward_necro",
+      "spell": 984954,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "ward_necro",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "learn",
+      "actor": "ward_necro",
+      "spell": 500971
+    },
+    {
+      "action": "learn",
+      "actor": "ward_necro",
+      "spell": 680388
+    },
+    {
+      "action": "learn",
+      "actor": "ward_necro",
+      "spell": 500237
+    },
+    {
+      "action": "set_power",
+      "actor": "ward_necro",
+      "power": 0,
+      "value": 1373
+    },
+    {
+      "action": "cast",
+      "label": "Raise a Ghoul for Fetid Ward check",
+      "actor": "ward_necro",
+      "spell": 500971,
+      "target": "ward_necro"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Ghoul raised",
+      "actor": "ward_necro",
+      "metric": "owned_creature_count",
+      "entry": 50073,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "bind_nearby",
+      "actor": "ward_necro",
+      "as": "ward_ghoul",
+      "entry": 50073
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "ward_necro",
+      "power": 0,
+      "value": 1373
+    },
+    {
+      "action": "cast",
+      "label": "Activate Fetid Ward on caster and Ghoul",
+      "actor": "ward_necro",
+      "spell": 680388,
+      "target": "ward_necro"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Fetid Ward active on caster",
+      "actor": "ward_necro",
+      "metric": "aura",
+      "spell": 680388,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Fetid Ward copied onto Ghoul",
+      "actor": "ward_necro",
+      "metric": "owned_creature_count",
+      "entry": 50073,
+      "spell": 680388,
+      "caster": "ward_necro",
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "attack",
+      "label": "Send Ghoul onto ward_dummy while caster stays out of melee reach",
+      "actor": "ward_necro",
+      "target": "ward_dummy"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Ghoul deals at least three hits",
+      "actor": "ward_necro",
+      "metric": "owned_creature_damage_count",
+      "entry": 50073,
+      "min": 3,
+      "within_ms": 15000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: ward_necro never swung melee",
+      "actor": "ward_necro",
+      "metric": "melee_damage_count",
+      "hand": 0,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Fetid Ward does not trigger 681463 from Ghoul damage",
+      "actor": "ward_necro",
+      "metric": "spell_cast_count",
+      "spell": 681463,
+      "equals": 0
+    },
+    {
+      "action": "stop_attack",
+      "actor": "ward_necro"
+    },
+    {
+      "action": "cast",
+      "label": "Own Blight deals 306 and splits Fetid Ward healing across caster and Ghoul",
+      "actor": "ward_necro",
+      "spell": 500237,
+      "target": "ward_dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Blight hits for 306",
+      "actor": "ward_necro",
+      "metric": "spell_damage_total",
+      "spell": 500237,
+      "target": "ward_dummy",
+      "equals": 306
+    },
+    {
+      "action": "assert",
+      "label": "Own Blight triggers 681463 once for caster and once for Ghoul",
+      "actor": "ward_necro",
+      "metric": "spell_cast_count",
+      "spell": 681463,
+      "equals": 2
+    },
+    {
+      "action": "assert",
+      "label": "Caster receives split Fetid Ward heal boosted by +10%",
+      "actor": "ward_necro",
+      "metric": "spell_heal_total",
+      "spell": 681463,
+      "target": "ward_necro",
+      "equals": 49
+    },
+    {
+      "action": "assert",
+      "label": "Ghoul receives one split Fetid Ward heal",
+      "actor": "ward_necro",
+      "metric": "spell_heal_count",
+      "spell": 681463,
+      "target": "ward_ghoul",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "Ghoul receives split Fetid Ward heal boosted by +10%",
+      "actor": "ward_necro",
+      "metric": "spell_heal_total",
+      "spell": 681463,
+      "target": "ward_ghoul",
+      "equals": 49
+    },
+    {
+      "action": "set_aura",
+      "actor": "putricide_necro",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "putricide_necro",
+      "target": "put_d1",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "putricide_necro",
+      "target": "put_d2",
+      "spell": 22856,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "putricide_necro",
+      "target": "put_d3",
+      "spell": 22856,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "putricide_necro",
+      "target": "put_d4",
+      "spell": 22856,
+      "stacks": 1
+    },
+    {
+      "action": "learn",
+      "actor": "putricide_necro",
+      "spell": 92123
+    },
+    {
+      "action": "learn",
+      "actor": "putricide_necro",
+      "spell": 707882
+    },
+    {
+      "action": "learn",
+      "actor": "putricide_necro",
+      "spell": 500335
+    },
+    {
+      "action": "learn",
+      "actor": "putricide_necro",
+      "spell": 504868
+    },
+    {
+      "action": "learn",
+      "actor": "putricide_necro",
+      "spell": 500970
+    },
+    {
+      "action": "spell_mod_mutant",
+      "actor": "putricide_necro",
+      "spell": 707882,
+      "op": 18,
+      "percent": 1000
+    },
+    {
+      "action": "set_power",
+      "actor": "putricide_necro",
+      "power": 0,
+      "value": 1373
+    },
+    {
+      "action": "cast",
+      "label": "Raise Abomination for Putricide's Formula boundary check",
+      "actor": "putricide_necro",
+      "spell": 500335,
+      "target": "putricide_necro"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Abomination raised",
+      "actor": "putricide_necro",
+      "metric": "owned_creature_count",
+      "entry": 50068,
+      "equals": 1,
+      "within_ms": 4500
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_aura",
+      "actor": "putricide_necro",
+      "owned_entry": 50068,
+      "spell": 47021,
+      "stacks": 1
+    },
+    {
+      "action": "wait",
+      "ms": 600
+    },
+    {
+      "action": "set_power",
+      "actor": "putricide_necro",
+      "power": 6,
+      "value": 500
+    },
+    {
+      "action": "cast",
+      "label": "Command Abomination on distant put_d1 while rooted beside cluster",
+      "actor": "putricide_necro",
+      "spell": 504868,
+      "target": "put_d1"
+    },
+    {
+      "action": "wait",
+      "ms": 600
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Zombie Plague 504022 hits nearby dummies",
+      "actor": "putricide_necro",
+      "metric": "spell_damage_count",
+      "spell": 504022,
+      "caster_entry": 50068,
+      "min": 3
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Abomination did not melee while rooted",
+      "actor": "putricide_necro",
+      "metric": "pet_melee_damage",
+      "entry": 50068,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Zombie Plague 504022 does not proc Putricide's Formula 707002",
+      "actor": "putricide_necro",
+      "metric": "spell_damage_count",
+      "spell": 707002,
+      "caster_entry": 50068,
+      "equals": 0
+    },
+    {
+      "action": "cast",
+      "label": "put_d1 hits rooted Abomination with Moonfire to trigger Disease Cloud 802353",
+      "actor": "put_d1",
+      "spell": 8921,
+      "target_owner": "putricide_necro",
+      "target_owned_entry": 50068
+    },
+    {
+      "action": "wait",
+      "ms": 600
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Disease Cloud 802353 hits nearby dummies",
+      "actor": "putricide_necro",
+      "metric": "spell_damage_count",
+      "spell": 802353,
+      "caster_entry": 50068,
+      "min": 3
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Abomination still has no melee damage",
+      "actor": "putricide_necro",
+      "metric": "pet_melee_damage",
+      "entry": 50068,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Disease Cloud 802353 does not proc Putricide's Formula 707002",
+      "actor": "putricide_necro",
+      "metric": "spell_damage_count",
+      "spell": 707002,
+      "caster_entry": 50068,
+      "equals": 0
+    },
+    {
+      "action": "wait",
+      "ms": 600
+    },
+    {
+      "action": "set_power",
+      "actor": "putricide_necro",
+      "power": 0,
+      "value": 1373
+    },
+    {
+      "action": "cast",
+      "label": "Raise Lesser Skeletal Warrior, evicting Abomination, as Putricide's Formula positive control",
+      "actor": "putricide_necro",
+      "spell": 500970,
+      "target": "putricide_necro"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Lesser Skeletal Warrior raised",
+      "actor": "putricide_necro",
+      "metric": "owned_creature_count",
+      "entry": 50065,
+      "equals": 1,
+      "within_ms": 3500
+    },
+    {
+      "action": "attack",
+      "label": "Engage Lesser Skeletal Warrior on put_d2",
+      "actor": "putricide_necro",
+      "target": "put_d2"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Lesser Skeletal Warrior lands melee damage",
+      "actor": "putricide_necro",
+      "metric": "owned_creature_damage_count",
+      "entry": 50065,
+      "min": 1,
+      "within_ms": 6000
+    },
+    {
+      "action": "assert",
+      "label": "Lesser Skeletal Warrior melee still procs Putricide's Formula 707002",
+      "actor": "putricide_necro",
+      "metric": "spell_damage_count",
+      "spell": 707002,
+      "caster_entry": 50065,
+      "min": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "stop_attack",
+      "actor": "putricide_necro"
+    },
+    {
+      "action": "set_aura",
+      "actor": "putricide_necro",
+      "spell": 100523,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "periodic_necro",
+      "spell": 680486,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "periodic_necro",
+      "spell": 984954,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "periodic_necro",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "periodic_necro",
+      "spell": 573223,
+      "stacks": 1
+    },
+    {
+      "action": "learn",
+      "actor": "periodic_necro",
+      "spell": 300235
+    },
+    {
+      "action": "learn",
+      "actor": "periodic_necro",
+      "spell": 806086
+    },
+    {
+      "action": "learn",
+      "actor": "periodic_necro",
+      "spell": 807700
+    },
+    {
+      "action": "learn",
+      "actor": "periodic_necro",
+      "spell": 805675
+    },
+    {
+      "action": "learn",
+      "actor": "periodic_necro",
+      "spell": 561353
+    },
+    {
+      "action": "learn",
+      "actor": "periodic_necro",
+      "spell": 533236
+    },
+    {
+      "action": "learn",
+      "actor": "periodic_necro",
+      "spell": 500237
+    },
+    {
+      "action": "learn",
+      "actor": "periodic_necro",
+      "spell": 501886
+    },
+    {
+      "action": "learn",
+      "actor": "periodic_necro",
+      "spell": 501997
+    },
+    {
+      "action": "learn",
+      "actor": "periodic_necro",
+      "spell": 801945
+    },
+    {
+      "action": "learn",
+      "actor": "periodic_necro",
+      "spell": 500338
+    },
+    {
+      "action": "learn",
+      "actor": "periodic_necro",
+      "spell": 500968
+    },
+    {
+      "action": "learn",
+      "actor": "periodic_necro",
+      "spell": 570131
+    },
+    {
+      "action": "spell_mod_mutant",
+      "actor": "periodic_necro",
+      "spell": 300235,
+      "op": 18,
+      "percent": 1000
+    },
+    {
+      "action": "spell_mod_mutant",
+      "actor": "periodic_necro",
+      "spell": 806086,
+      "op": 18,
+      "percent": 10000
+    },
+    {
+      "action": "spell_mod_mutant",
+      "actor": "periodic_necro",
+      "spell": 807700,
+      "op": 18,
+      "percent": 10000
+    },
+    {
+      "action": "spell_mod_mutant",
+      "actor": "periodic_necro",
+      "spell": 561353,
+      "op": 18,
+      "percent": 10000
+    },
+    {
+      "action": "set_power",
+      "actor": "periodic_necro",
+      "power": 6,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "label": "Put Corpse Explosion 533236 on cooldown before Blight casts",
+      "actor": "periodic_necro",
+      "spell": 533236,
+      "target": "periodic_necro"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Corpse Explosion cooldown running",
+      "actor": "periodic_necro",
+      "metric": "cooldown_ms",
+      "spell": 533236,
+      "min": 40000
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "cast",
+      "actor": "periodic_necro",
+      "spell": 500237,
+      "target": "periodic_dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 150
+    },
+    {
+      "action": "cast",
+      "actor": "periodic_necro",
+      "spell": 500237,
+      "target": "periodic_dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 150
+    },
+    {
+      "action": "cast",
+      "actor": "periodic_necro",
+      "spell": 500237,
+      "target": "periodic_dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 150
+    },
+    {
+      "action": "cast",
+      "actor": "periodic_necro",
+      "spell": 500237,
+      "target": "periodic_dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 150
+    },
+    {
+      "action": "cast",
+      "actor": "periodic_necro",
+      "spell": 500237,
+      "target": "periodic_dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 150
+    },
+    {
+      "action": "cast",
+      "actor": "periodic_necro",
+      "spell": 500237,
+      "target": "periodic_dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 150
+    },
+    {
+      "action": "cast",
+      "actor": "periodic_necro",
+      "spell": 500237,
+      "target": "periodic_dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 150
+    },
+    {
+      "action": "cast",
+      "actor": "periodic_necro",
+      "spell": 500237,
+      "target": "periodic_dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 150
+    },
+    {
+      "action": "cast",
+      "actor": "periodic_necro",
+      "spell": 500237,
+      "target": "periodic_dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 150
+    },
+    {
+      "action": "cast",
+      "actor": "periodic_necro",
+      "spell": 500237,
+      "target": "periodic_dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 150
+    },
+    {
+      "action": "cast",
+      "actor": "periodic_necro",
+      "spell": 500237,
+      "target": "periodic_dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 150
+    },
+    {
+      "action": "cast",
+      "actor": "periodic_necro",
+      "spell": 500237,
+      "target": "periodic_dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 150
+    },
+    {
+      "action": "cast",
+      "actor": "periodic_necro",
+      "spell": 500237,
+      "target": "periodic_dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 150
+    },
+    {
+      "action": "cast",
+      "actor": "periodic_necro",
+      "spell": 500237,
+      "target": "periodic_dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 150
+    },
+    {
+      "action": "cast",
+      "actor": "periodic_necro",
+      "spell": 500237,
+      "target": "periodic_dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 150
+    },
+    {
+      "action": "cast",
+      "label": "Channel Crypt Swarm 501886 (800343)",
+      "actor": "periodic_necro",
+      "spell": 501886,
+      "target": "periodic_dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 3500
+    },
+    {
+      "action": "cast",
+      "label": "Cast and channel Ice Barrage 501997 (803779)",
+      "actor": "periodic_necro",
+      "spell": 501997,
+      "target": "periodic_dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 4800
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: all fifteen Blight hits landed",
+      "actor": "periodic_necro",
+      "metric": "spell_damage_count",
+      "spell": 500237,
+      "min": 15
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Crypt Swarm 800343 hits landed",
+      "actor": "periodic_necro",
+      "metric": "spell_damage_count",
+      "spell": 800343,
+      "min": 4
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Ice Barrage 803779 hits landed",
+      "actor": "periodic_necro",
+      "metric": "spell_damage_count",
+      "spell": 803779,
+      "min": 3
+    },
+    {
+      "action": "assert",
+      "label": "Rot Fetishist 573242 does not proc from direct/channeled AoE spells",
+      "actor": "periodic_necro",
+      "metric": "spell_damage_count",
+      "spell": 573242,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Death Commander 301334 does not proc from direct/channeled AoE spells",
+      "actor": "periodic_necro",
+      "metric": "spell_cast_count",
+      "spell": 301334,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Muck Summoner does not spawn Rotlings 50133 from direct/channeled AoE spells",
+      "actor": "periodic_necro",
+      "metric": "owned_creature_summon_count",
+      "entry": 50133,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Unholy Erosion does not spawn Lesser Zombies 503030 from direct/channeled AoE spells",
+      "actor": "periodic_necro",
+      "metric": "owned_creature_summon_count",
+      "entry": 503030,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Unholy Runes 561353 resets Corpse Explosion 533236 from Blight 500237",
+      "actor": "periodic_necro",
+      "metric": "cooldown_ms",
+      "spell": 533236,
+      "equals": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "periodic_necro",
+      "spell": 573223,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "label": "Positive control DoT 1: Plague of Undeath 801945",
+      "actor": "periodic_necro",
+      "spell": 801945,
+      "target": "periodic_dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "cast",
+      "label": "Positive control DoT 2: Flesh to Worms 500338",
+      "actor": "periodic_necro",
+      "spell": 500338,
+      "target": "periodic_dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "cast",
+      "label": "Positive control DoT 3: Harvest Plague 500968",
+      "actor": "periodic_necro",
+      "spell": 500968,
+      "target": "periodic_dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "cast",
+      "label": "Positive control DoT 4: Crypt Plague 570131",
+      "actor": "periodic_necro",
+      "spell": 570131,
+      "target": "periodic_dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 7500
+    },
+    {
+      "action": "set_aura",
+      "actor": "periodic_necro",
+      "spell": 573223,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "label": "Refresh Crypt Plague 570131 for extra true periodic ticks",
+      "actor": "periodic_necro",
+      "spell": 570131,
+      "target": "periodic_dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 10500
+    },
+    {
+      "action": "assert",
+      "label": "Positive control: true periodic DoTs proc Rot Fetishist 573242",
+      "actor": "periodic_necro",
+      "metric": "spell_damage_count",
+      "spell": 573242,
+      "min": 5
+    },
+    {
+      "action": "assert",
+      "label": "Positive control: true periodic DoTs proc Death Commander 301334",
+      "actor": "periodic_necro",
+      "metric": "spell_cast_count",
+      "spell": 301334,
+      "min": 5
+    },
+    {
+      "action": "assert",
+      "label": "Positive control: true periodic DoTs spawn Rotlings 50133",
+      "actor": "periodic_necro",
+      "metric": "owned_creature_summon_count",
+      "entry": 50133,
+      "min": 2
+    },
+    {
+      "action": "assert",
+      "label": "Positive control: true periodic DoTs spawn Lesser Zombies 503030",
+      "actor": "periodic_necro",
+      "metric": "owned_creature_summon_count",
+      "entry": 503030,
+      "min": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "periodic_necro",
+      "spell": 100523,
+      "stacks": 0
+    }
+  ]
+}

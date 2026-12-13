@@ -1183,30 +1183,45 @@ in the same commit; the owner assigns the final number at merge.
   there.** It runs only in your local source stage, which is mandatory before a PR (G-42: every contributor has the
   DBC set). An intended difference is committed as a rewritten digest file with the change; the diff is the review
   evidence.
-- **Shared engine files** (ADR 0591). Generation does not read the engine, so the digests cannot see a change to it.
-  When the diff touches a file of `ENGINE_FILES` in `tools/check_source.py` (`Unit.cpp`, `Unit.h`, `StatSystem.cpp`,
+- **Shared engine and CoA files: strict-necessity triage** (ADR 0591, ADR 1705). Generation does not read the
+  engine sources, so the snapshot digests cannot see changes to `ENGINE_FILES` (`Unit.cpp`, `Unit.h`, `StatSystem.cpp`,
   `Spell.cpp`, `Spell.h`, `SpellEffects.cpp`, `SpellInfo.cpp`, `SpellInfo.h`, `SpellInfoCorrections.cpp`,
-  `SpellMgr.cpp`, `SpellMgr.h`, `SpellScript.cpp`, `SpellAuraEffects.cpp`, `SpellAuras.cpp`), the source stage prints
-  the one command that reruns every finished class and keeps it in `report.json` (source summary,
-  `conformance_reruns`, key `command`). It does not fail the stage: the rule is yours to apply. The command is
-  `python -B apps/coa-gameplay-test/conformance/conformance.py rerun --records <count-of-record map>` (ADR 1437): one
-  build and one gameplay run over every finished class and generation, then `compare` and `diff` per generation
-  against its count of record. The `<count-of-record map>` is `records.json` of a clone of
-  [coa-conformance-records](https://github.com/Conquest-of-AzerothCore/coa-conformance-records) (ADR 1632), pulled
-  before the rerun. `rerun.json` in its output directory states each generation `clean`, `review`,
-  `incomplete`, `no_record` or `error`; the PR states each diff's result. Another engine file (`Player.cpp`, for
-  example) prints nothing, and the same rerun applies when it can reach a finished class's measurements.
-  The short rerun (ADR 1438) needs a count of record per generation; what a finishing session records is in
-  [conformance-start-a-class.md](conformance-start-a-class.md), step 13. `rerun --short` is a regression screen,
-  never a count of record. Until the owner switches 14.5 (ADR 1438, owner question O-1), the printed long command is
-  the one this rule asks for, and `--short` does not replace it; `--class N --short` screens one class. On unchanged
-  code `rerun --short` currently ends `RERUN: REVIEW`, exit 1, because labels outside the screen differ from the
-  record as between two long runs (measured: run W, Necromancer, 22 unintended; run S9-1, nine classes, 13 to 63 per
-  generation; ADR 1438, Measured runs). Read its `SHORT:` line, where `flagged and confirmed` is the regression
-  signal; exit 0 does not prove the absence of a regression (`CONF/README.md`, Short rerun, What the short rerun
-  cannot see).
-- **Finished-class and shared CoA files** (ADR 1439). Every `.cpp` and `.h` file under `src/server/coa/` is
-  in exactly one of three categories. A file is *owned* by a class when its name starts with that class's prefix
+  `SpellMgr.cpp`, `SpellMgr.h`, `SpellScript.cpp`, `SpellAuraEffects.cpp`, `SpellAuras.cpp`) or shared CoA files
+  (`tools/coa_file_classes.json` `shared`). When the diff touches one, the source stage prints `conformance_reruns`
+  with the short rerun command (ADR 1438, ADR 1632, ADR 1705):
+  `python -B apps/coa-gameplay-test/conformance/conformance.py rerun --short --records <clone>/records.json`
+  (where `<clone>` is a freshly pulled checkout of
+  [coa-conformance-records](https://github.com/Conquest-of-AzerothCore/coa-conformance-records)).
+  Apply the strict-necessity tier table below and state the chosen tier and its factual justification in the PR's
+  `Tests Performed` section whenever `conformance_reruns` fires (or an unflagged engine change reaches combat math):
+  - **Tier 0 — Skip (no owner waiver needed):** every changed hunk is provably outside conformance scenarios:
+    - non-behavioral edits (comments, formatting, logs, includes, unused declarations, non-combat accessors);
+    - opt-in telemetry, diagnostics, observers, or GM/debug paths disabled by default (`map->IsCombatLoggingEnabled()`,
+      null default observers, `.cheat god` / GM commands);
+    - Battleground/Arena (`InBattleground()`), Challenge mode, Dungeon/Raid/Mythic+ mechanics, PvP-only items/trinkets,
+      or client/UI packet changes that do not alter measured combat values.
+  - **Tier 1 — Targeted rerun only (`--class N --short` or `verify_all.py --scenario/--spell`, no waiver needed):**
+    every changed hunk is provably bounded to at most 4 finished classes:
+    - guarded by `CLASS_*`, `SpellFamilyName`, or explicit spell/aura ID(s);
+    - guarded by a specific DBC attribute, aura effect, or mechanic whose affected finished classes are enumerated from
+      the DBC set and class definitions (for example `#15366` affecting 3 classes).
+  - **Tier 2 — Cross-class short screen (`conformance.py rerun --short --records <clone>/records.json`):** required
+    when an edit (unguarded, or guarded across more than 4 finished classes) alters a combat, stat, or spell pipeline
+    affecting more than 4 finished classes (or whose scope cannot be bounded cleanly):
+    - damage, healing, crit, mitigation, resist, absorb, block, glancing, or armor formulas (`Unit::CalcAbsorbResist`,
+      `CalculateSpellDamageTaken`, `SpellHealingBonus*`, `RollMeleeOutcomeAgainst`);
+    - global stat, rating, haste, attack-power, spell-power, or resource regeneration scaling (`StatSystem.cpp`);
+    - core spell cast, targeting, range/AoE, cost, cooldown, GCD, proc, aura stack, or periodic tick pipelines
+      (`Spell.cpp`, `SpellEffects.cpp`, `SpellAuras.cpp`, `SpellAuraEffects.cpp`, `SpellMgr.*`, `SpellInfo*`);
+    - shared CoA combat helpers affecting combat math or procs across more than 4 finished classes.
+    Read `rerun`'s `SHORT:` line (ADR 1438): `flagged and confirmed` is the regression signal (`exit 1` with `RERUN:
+    REVIEW` happens when unscreened labels differ from older records). Never use `--short` outputs as counts of record.
+  - **Tier 3 — Full long rerun (`conformance.py rerun --records ...`, without `--short`):** never required per PR;
+    reserved for refreshing `coa-conformance-records` and manual or planned periodic full sweeps (automated periodic
+    scheduling is not yet installed; ADR 1438 O-5; a class-end run still uses the long form for that single class to
+    establish its count of record).
+- **Finished-class CoA files** (ADR 1439, ADR 1705). Every `.cpp` and `.h` file under `src/server/coa/` is in
+  exactly one of three categories. A file is *owned* by a class when its name starts with that class's prefix
   (`Ascension<Class>`, table `CLASS_FILE_PREFIXES` in `tools/check_source.py`, classes 12-32) followed by an
   upper-case letter or `.`; *shared* files and *no-effect* files are listed in `tools/coa_file_classes.json` and win
   over the prefixes. The `class-files` suite of the source stage fails on a file in no category or in both lists, a
@@ -1215,23 +1230,18 @@ in the same commit; the owner assigns the final number at merge.
   other file is shared by default; `no_effect` only with a one-line reason the reviewer checks.
   The steps are in [conformance-start-a-class.md](conformance-start-a-class.md), steps 9 and 13.
   When the diff touches a file owned by a finished class, the source stage prints, and keeps in `report.json`
-  (`conformance_reruns`, `class_files`), the rerun of that class only: `conformance.py rerun --records <count-of-record
-  map> --class N`, one `--class` per changed class in id order. A shared or unclassified CoA file prints the
-  all-class command; a class file changed with a shared engine file keeps the engine rule. This is advisory (`advisory`
-  true, `enforced` false): nothing fails. It becomes required for class N only when that command, run for class N
-  alone on a quiet workstation, records a total under 300 seconds in its `rerun.json`, by a new owner-approved ADR, and
-  once the weekly full run is installed. The measurement counts on the command 14.5 prints at the time: the long
-  `rerun` today, `--short` only after O-1 (the short Necromancer rerun measured 237.078 s in run W; not a decision).
-  That weekly full run (`.agents/plans/faster-test-execution/design.md:280`, gitignored, not in the repository; not
-  installed) is the net for what the path rule cannot see.
-- **Shared spells and fixtures** (ADR 0597). The class map flags, per spell, the other classes whose spell list holds
-  it (`shared_with`), and lists the spell ids more than one class file uses (`shared_class_file_spells`). At
+  (`conformance_reruns`, `class_files`), the advisory short command for that class only: `conformance.py rerun
+  --short --records <count-of-record map> --class N`, one `--class` per changed class in id order. A shared or
+  unclassified CoA file uses the all-class Tier 0/1/2 triage above; a class file changed with a shared engine file
+  follows the engine triage. This class-file rerun stays advisory (`advisory` true, `enforced` false): run focused
+  scenarios for single-spell fixes, or `--class N --short` for cross-cutting class changes.
+- **Shared spells and fixtures** (ADR 0597, ADR 1705). The class map flags, per spell, the other classes whose spell
+  list holds it (`shared_with`), and lists the spell ids more than one class file uses (`shared_class_file_spells`). At
   019887b267: 81 Dodge, 107 Block, 6603 Auto Attack and 552011 Resilient Constitution in both Templar and Necromancer
   lists; and 1715, 12096 Fear, 37122, 41394, 48101, 92559, 600002, 823764, 984954 and 1140480 in both class files.
-  Touching the code, data or fixture of a flagged spell requires the snapshot check and the gameplay rerun of every
-  finished class that uses it (`--spell ID` cannot select conformance scenarios, so the rerun goes by the class's
-  generation, as above). A case to track under this rule: drains against a Necromancer, through the shared drain
-  handlers (owner ruling Q-c3-1).
+  Touching the code, data or fixture of a flagged spell requires the snapshot check and a targeted rerun (`--class N
+  --short`) of only the finished classes that use it (Tier 1). A case to track under this rule: drains against a
+  Necromancer, through the shared drain handlers (owner ruling Q-c3-1).
 - **Re-auditable verdict set** (9.9). Each finished class archives the compare outputs of its final merged pair with
   the build id; rule changes are re-audited on it.
 - **Cross-class guard tests.** All tool tests read the frozen fixtures, except these, which read every live class file
@@ -1266,5 +1276,7 @@ controller included (ADR 0657). That file is the single source; do not copy it i
 - **`cooldown_gate` has no trigger-kind registry.** It still has branches in `conformance.py`'s trigger table,
   `triggers.checked_entry` and `trigger_plan`, the compare part-judge table and the coverage evidence table; a new
   trigger kind edits those shared files until a follow-up gives it a registry like the behaviour kinds.
-- **The engine and class-file reruns are printed, not enforced** (ADR 0591, ADR 1439), and the snapshot check
-  runs only locally (ADR 0590).
+- **Conformance triage relies on diff review; periodic full sweeps are pending** (ADR 0591, ADR 1438 O-5, ADR 1439,
+  ADR 1705). The `conformance_reruns` output is printed rather than enforced (`enforced: false`), Tier 0/1 exemptions
+  are verified in PR review from the stated evidence, the automated periodic full long sweep is not yet installed
+  (manual owner refreshes only until ADR 1438 O-5 is decided), and the snapshot check runs only locally (ADR 0590).

@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "name": "Azzar Duck Hunt opens the arena, seats the player and credits Lead Stuffed Ducks at game over",
+  "contract": "Takk 371936 at the Faire offers 'Let's blast some ducks! (start Duck Hunt with my group)' after his database options; choosing it sends the player to map 960, where the arena Takk 99532 and one cannon 99530 per player are summoned. Arena Takk offers 'I'm ready!'; once every player is ready the 10 s countdown seats the player in the cannon and the round starts with 'Go!'. When every cannon is destroyed (the player has security 3 only to destroy it with .die) the round ends with 'Game Over.', the player is taken out of the cannon, a holder of quest 1650230 gets the Duck Hunt Credit 372026, and arena Takk offers 'I'm ready!' again for round 2.",
+  "timeout_ms": 120000,
+  "location": {
+    "map": 909,
+    "x": -1795.91,
+    "y": -11999.08,
+    "z": 61.68,
+    "o": 2.90
+  },
+  "players": [
+    {
+      "id": "hunter",
+      "race": 1,
+      "class": 1,
+      "level": 80,
+      "security": 3
+    }
+  ],
+  "steps": [
+    { "action": "summon", "label": "Takk stands at the Duck Hunt tent", "actor": "hunter", "as": "takk", "entry": 371936, "distance": 3 },
+    { "action": "prepare_quest", "label": "Hold Lead Stuffed Ducks", "actor": "hunter", "quest": 1650230, "complete": false },
+    { "action": "gossip_hello", "label": "Talk to Takk", "actor": "hunter", "entry": 371936 },
+    { "action": "assert", "label": "Takk offers the game", "actor": "hunter", "metric": "gossip_option_text", "index": 2, "text": "Let's blast some ducks! (start Duck Hunt with my group)", "equals": 1 },
+    { "action": "gossip_select", "label": "Start Duck Hunt", "actor": "hunter", "option": 2 },
+    { "action": "assert", "label": "Arrived in the arena", "actor": "hunter", "metric": "map_id", "equals": 960, "within_ms": 15000 },
+    { "action": "assert", "label": "Arena Takk is on the platform", "actor": "hunter", "metric": "nearby_creature_count", "entry": 99532, "equals": 1, "within_ms": 5000 },
+    { "action": "assert", "label": "One cannon for the one player", "actor": "hunter", "metric": "nearby_creature_count", "entry": 99530, "equals": 1, "within_ms": 5000 },
+    { "action": "gossip_hello", "label": "Talk to arena Takk", "actor": "hunter", "entry": 99532 },
+    { "action": "assert", "label": "Arena Takk asks for ready", "actor": "hunter", "metric": "gossip_option_text", "index": 0, "text": "I'm ready!", "equals": 1 },
+    { "action": "gossip_select", "label": "Ready", "actor": "hunter", "option": 0 },
+    { "action": "assert", "label": "Seated in the cannon during the countdown", "actor": "hunter", "metric": "vehicle_base_entry", "equals": 99530, "within_ms": 15000 },
+    { "action": "assert", "label": "The round starts", "actor": "hunter", "metric": "area_message_contains", "text": "Go!", "equals": 1, "within_ms": 15000 },
+    { "action": "assert", "label": "No credit before the game ends", "actor": "hunter", "metric": "quest_objective_count", "quest": 1650230, "index": 0, "equals": 0 },
+    { "action": "select_nearby", "label": "Target the cannon", "actor": "hunter", "entry": 99530, "radius": 20 },
+    { "action": "command", "label": "Destroy the cannon", "actor": "hunter", "command": ".die" },
+    { "action": "assert", "label": "Game over", "actor": "hunter", "metric": "area_message_contains", "text": "Game Over.", "equals": 1, "within_ms": 3000 },
+    { "action": "assert", "label": "Lead Stuffed Ducks credited", "actor": "hunter", "metric": "quest_objective_count", "quest": 1650230, "index": 0, "equals": 1, "within_ms": 3000 },
+    { "action": "assert", "label": "Out of the cannon", "actor": "hunter", "metric": "vehicle_base_entry", "equals": 0, "within_ms": 3000 },
+    { "action": "gossip_hello", "label": "Talk to arena Takk in the lobby", "actor": "hunter", "entry": 99532 },
+    { "action": "assert", "label": "Round 2 can be readied", "actor": "hunter", "metric": "gossip_option_text", "index": 0, "text": "I'm ready!", "equals": 1 }
+  ]
+}

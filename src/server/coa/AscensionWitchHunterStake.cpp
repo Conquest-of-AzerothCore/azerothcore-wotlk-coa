@@ -10,6 +10,11 @@
 
 namespace
 {
+enum HeartstopperSpells : uint32
+{
+    SPELL_HEARTSTOPPER_WINDOW = 681295
+};
+
 bool IsStakeInfo(SpellInfo const* spellInfo)
 {
     if (!spellInfo || (spellInfo->Id != 680537 && (spellInfo->Id < 681347 || spellInfo->Id > 681352)))
@@ -53,9 +58,16 @@ class spell_ascension_witch_hunter_stake : public SpellScript
         return SPELL_FAILED_TARGET_AURASTATE;
     }
 
+    void ConsumeHeartstopper()
+    {
+        if (Unit* caster = GetCaster())
+            caster->RemoveAurasDueToSpell(SPELL_HEARTSTOPPER_WINDOW);
+    }
+
     void Register() override
     {
         OnCheckCast += SpellCheckCastFn(spell_ascension_witch_hunter_stake::CheckHealth);
+        AfterCast += SpellCastFn(spell_ascension_witch_hunter_stake::ConsumeHeartstopper);
     }
 };
 }
@@ -75,7 +87,7 @@ void ApplyAscensionWitchHunterStakeContracts(SpellInfo* spellInfo)
         !spellInfo->SpellFamilyFlags && spellInfo->HasAttribute(SPELL_ATTR0_PASSIVE) &&
         spellInfo->TargetAuraState == AURA_STATE_HEALTHLESS_20_PERCENT &&
         spellInfo->Effects[EFFECT_0].IsAura(SPELL_AURA_PROC_TRIGGER_SPELL) &&
-        spellInfo->Effects[EFFECT_0].TriggerSpell == 681295 &&
+        spellInfo->Effects[EFFECT_0].TriggerSpell == SPELL_HEARTSTOPPER_WINDOW &&
         spellInfo->Effects[EFFECT_0].TargetA.GetTarget() == TARGET_UNIT_CASTER &&
         !spellInfo->Effects[EFFECT_0].TargetB.GetTarget() && !spellInfo->Effects[EFFECT_1].Effect &&
         !spellInfo->Effects[EFFECT_2].Effect)

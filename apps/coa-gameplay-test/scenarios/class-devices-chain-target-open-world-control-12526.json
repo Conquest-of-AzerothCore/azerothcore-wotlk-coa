@@ -1,0 +1,146 @@
+{
+  "schema": 1,
+  "name": "Open-world creatures still chain a spell onto a Tinker's Sentry Turret (#12526 control)",
+  "contract": [
+    "Control for class-devices-ignored-by-dungeon-creatures-12526.json. ClassDeviceTargeting.h drops player-owned",
+    "class devices from a creature's chain jumps only on a dungeon map (MapEntry IsDungeon); Eastern Kingdoms (map",
+    "0) is not one. The same level-20 Tinker, Sentry Turret 500239 (entry 50046, within 3 yd of the Tinker) and",
+    "Deviate Ravager 3636 fixture (faction 14, 3 yd away, spell hit bonus 100) stand in Northshire. The Ravager casts",
+    "Banshee Curse 31651 (TARGET_UNIT_TARGET_ENEMY, EffectChainTarget 3, magic jump radius 10 yd, 300 s) on the",
+    "Tinker; the chain must jump to the turret, which proves the turret is a valid, non-immune enemy target of that",
+    "curse, so the dungeon scenario's zero is the fix and not an unreachable probe."
+  ],
+  "timeout_ms": 90000,
+  "location": {
+    "map": 0,
+    "x": -8917.41,
+    "y": -115.853,
+    "z": 82.3711,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "tinker",
+      "race": 1,
+      "class": 28,
+      "level": 20
+    }
+  ],
+  "creatures": [
+    {
+      "id": "ravager",
+      "owner": "tinker",
+      "entry": 3636,
+      "level": 20,
+      "distance": 3,
+      "health": 100000,
+      "spell_hit_bonus": 100,
+      "stationary": true
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let the characters finish logging in",
+      "ms": 3000
+    },
+    {
+      "label": "SETUP: the Tinker is outside any dungeon",
+      "action": "assert",
+      "actor": "tinker",
+      "metric": "map_id",
+      "equals": 0
+    },
+    {
+      "action": "learn",
+      "actor": "tinker",
+      "spell": 500239
+    },
+    {
+      "action": "cast",
+      "actor": "tinker",
+      "spell": 500239,
+      "target": "ravager"
+    },
+    {
+      "label": "SETUP: a Sentry Turret stands",
+      "action": "assert",
+      "actor": "tinker",
+      "metric": "owned_creature_count",
+      "entry": 50046,
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "label": "SETUP: the turret stands within the 10 yd chain jump radius of the Tinker",
+      "action": "assert",
+      "actor": "tinker",
+      "metric": "owned_creature_distance_2d",
+      "entry": 50046,
+      "target": "tinker",
+      "max": 9
+    },
+    {
+      "action": "attack",
+      "actor": "tinker",
+      "target": "ravager"
+    },
+    {
+      "label": "SETUP: the turret is on the Ravager's threat list",
+      "action": "assert",
+      "actor": "tinker",
+      "metric": "owned_creature_threat",
+      "entry": 50046,
+      "target": "ravager",
+      "min": 1,
+      "within_ms": 15000
+    },
+    {
+      "label": "SETUP: the Tinker is on the Ravager's threat list",
+      "action": "assert",
+      "actor": "ravager",
+      "metric": "threat",
+      "target": "tinker",
+      "min": 1,
+      "within_ms": 10000
+    },
+    {
+      "action": "stop_attack",
+      "actor": "tinker"
+    },
+    {
+      "action": "cast",
+      "label": "The Ravager casts the chained Banshee Curse at the Tinker",
+      "actor": "ravager",
+      "spell": 31651,
+      "target": "tinker"
+    },
+    {
+      "label": "SETUP: the curse lands on the Tinker",
+      "action": "assert",
+      "actor": "tinker",
+      "metric": "aura",
+      "spell": 31651,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "label": "SETUP: the turret is still alive",
+      "action": "assert",
+      "actor": "tinker",
+      "metric": "owned_creature_count",
+      "entry": 50046,
+      "equals": 1
+    },
+    {
+      "label": "CONTROL: off a dungeon map the chain jumps to the turret",
+      "action": "assert",
+      "actor": "tinker",
+      "metric": "owned_creature_count",
+      "entry": 50046,
+      "spell": 31651,
+      "within_ms": 3000,
+      "equals": 1
+    }
+  ]
+}

@@ -58,5 +58,7 @@ void Aspect(Player* player, Unit* target, uint32 damage, bool forced = false);
 bool CanLearnMount(Player const* player, uint32 spellId);
 uint32 MountDisplay(uint32 auraId);
 void ApplyContracts(SpellInfo* info);
+void SendClientCosts(Player* player, uint32 maxMana);
+void SendClientCost(Player* player, uint32 spellId);
 }
 #endif

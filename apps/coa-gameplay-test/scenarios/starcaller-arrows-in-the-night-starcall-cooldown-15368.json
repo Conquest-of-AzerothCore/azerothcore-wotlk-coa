@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "name": "Starcall damage cuts Arrows In The Night's cooldown after its buff has ended (#15368)",
+  "contract": [
+    "Arrows In The Night 520481 reads 'Damage dealt by Starcall reduces the cooldown of this ability by",
+    "$/1000;524640s1 sec.' Spell.dbc 524640 effect 0 BasePoints -2001 (2 s). 520481 has RecoveryTime and",
+    "CategoryRecoveryTime 60000 but DurationIndex 1 (10 s), so its buff ends 50 s before the cooldown does. The",
+    "Starcaller hit hook cut the cooldown only while the 520481 aura was up; the tooltip sets no such window, so",
+    "the fix gates the reduction on the learned ability. Starcall 800497 casts in 1500 ms (CastingTimeIndex 16)",
+    "and hits at once (Speed 0); one stationary dummy keeps it to one hit. Each check snapshots the remaining",
+    "Arrows cooldown, casts Starcall and reads the change 1600 ms later: about -3600 ms with the 2 s cut, about",
+    "-1600 ms without it, and about -5600 ms for a double cut; the band -4200..-3000 rejects both. The first",
+    "Starcall lands while the buff is up (existing behaviour), the second after cancel_aura removed it (the",
+    "reported case). Spell hit rating 10000 removes the miss roll, so no step is probabilistic."
+  ],
+  "timeout_ms": 90000,
+  "players": [
+    { "id": "star", "race": 1, "class": 26, "level": 80, "spell_hit_rating": 10000 }
+  ],
+  "creatures": [
+    { "id": "dummy", "owner": "star", "entry": 36, "health": 100000000, "distance": 8, "stationary": true }
+  ],
+  "steps": [
+    { "action": "wait", "ms": 5000, "label": "Let spawn AI and level scaling settle" },
+    { "action": "learn", "actor": "star", "spell": 520481 },
+    { "action": "learn", "actor": "star", "spell": 800497 },
+    { "action": "set_power", "actor": "star", "value": 2500 },
+
+    { "action": "cast", "actor": "star", "spell": 520481 },
+    { "action": "assert", "actor": "star", "metric": "aura", "spell": 520481, "equals": 1, "within_ms": 3000,
+      "label": "Arrows In The Night applies its buff" },
+    { "action": "assert", "actor": "star", "metric": "cooldown_ms", "spell": 520481, "min": 55000, "max": 60000,
+      "label": "Control: the 60 s cooldown has started" },
+
+    { "action": "snapshot", "actor": "star", "metric": "cooldown_ms", "spell": 520481, "save_as": "during_buff" },
+    { "action": "cast", "actor": "star", "spell": 800497, "target": "dummy" },
+    { "action": "wait", "ms": 1600, "label": "Let the 1.5 s Starcall cast finish and hit" },
+    { "action": "assert", "actor": "star", "metric": "cooldown_ms", "spell": 800497, "min": 1, "max": 12000,
+      "label": "Control: Starcall was cast" },
+    { "action": "assert", "actor": "star", "metric": "cooldown_ms", "spell": 520481, "relative_to": "during_buff",
+      "min": -4200, "max": -3000, "label": "A Starcall hit while the buff is up cuts the cooldown by 2 s" },
+
+    { "action": "cancel_aura", "actor": "star", "spell": 520481 },
+    { "action": "assert", "actor": "star", "metric": "aura", "spell": 520481, "equals": 0, "within_ms": 2000,
+      "label": "The Arrows In The Night buff is gone" },
+    { "action": "reset_cooldown", "actor": "star", "spell": 800497 },
+    { "action": "wait", "ms": 1300, "label": "Clear the global cooldown" },
+    { "action": "set_power", "actor": "star", "value": 2500 },
+
+    { "action": "snapshot", "actor": "star", "metric": "cooldown_ms", "spell": 520481, "save_as": "after_buff" },
+    { "action": "cast", "actor": "star", "spell": 800497, "target": "dummy" },
+    { "action": "wait", "ms": 1600, "label": "Let the 1.5 s Starcall cast finish and hit" },
+    { "action": "assert", "actor": "star", "metric": "cooldown_ms", "spell": 800497, "min": 1, "max": 12000,
+      "label": "Control: Starcall was cast again" },
+    { "action": "assert", "actor": "star", "metric": "cooldown_ms", "spell": 520481, "relative_to": "after_buff",
+      "min": -4200, "max": -3000, "label": "A Starcall hit after the buff has ended still cuts the cooldown by 2 s" }
+  ]
+}

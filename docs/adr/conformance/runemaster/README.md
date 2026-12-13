@@ -14,6 +14,7 @@ numbers ([ADR 0583](../../0583-class-conformance-adrs-live-in-a-per-class-folder
 | [0005](0005-runemaster-server-fixes-f-22-to-f-26.md) | Runemaster server fixes F-22 to F-26 and rulings Q-rm-13, Q-rm-14 | accepted (one grouped ADR, mentor M-18-5) |
 | [0006](0006-runemaster-review-follow-up-i-1-to-i-3.md) | Runemaster review follow-up I-1 to I-3 | accepted (review RV-1 of PR #15180; its owner question answered by ruling O-p, appended) |
 | [0007](0007-fracture-and-warp-break-stealth.md) | Fracture and Warp break stealth | accepted (owner ruling of 2026-12-08, supersedes ADR 0003 Q-rm-1) |
+| [0008](0008-warpdagger-breaks-stealth-only-on-damage.md) | Warpdagger breaks stealth only on arrival damage | accepted (owner ruling of 2026-12-12, supersedes ADR 0007 for Warpdagger; owner exception against the DBC) |
 
 ## Count of record
 

@@ -213,9 +213,7 @@ std::vector<AscensionCacheRewards::Reward> PickRewards(Player* player, CachePool
     std::vector<AscensionCacheRewards::Reward const*> usable;
     for (AscensionCacheRewards::Reward const& reward : pool)
     {
-        ItemTemplate const* proto = sObjectMgr->GetItemTemplate(reward.itemId);
-        if (proto && player->CanUseItem(proto) == EQUIP_ERR_OK &&
-            (!proto->GetSkill() || player->GetSkillValue(proto->GetSkill())))
+        if (AscensionCacheRewards::CanWield(player, sObjectMgr->GetItemTemplate(reward.itemId)))
             usable.push_back(&reward);
     }
     std::vector<AscensionCacheRewards::Reward const*> preferred = AscensionSpecLoot::PreferSpecialization(player,

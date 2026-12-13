@@ -1,6 +1,6 @@
 # 1439. A changed finished-class file prints the advisory rerun of its class
 
-- Status: accepted (provisional number, renumbered at merge); extends ADR 0591
+- Status: accepted (provisional number, renumbered at merge); extends ADR 0591; refined by ADR 1705
 - Date: 2026-12-01
 - Decided by: the mentor of this work, who approved the rule on 2026-12-01
 

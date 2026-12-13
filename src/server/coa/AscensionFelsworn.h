@@ -18,6 +18,7 @@ enum FelswornSpells : uint32
     BloodOfMannoroth = 802075,
     BurningCommander = 92089,
     MannorothFelfury = 801043,
+    PhysicalStagger = 887201,
     Unphased = 803645
 };
 enum FelswornEventId : uint16
@@ -56,6 +57,8 @@ bool Spender(SpellInfo const* info);
 bool SpenderImpact(SpellInfo const* info);
 bool ResistDebuff(Player* player, Unit* caster, Spell const* spell);
 void SettleDebt(Player* player);
+void ShowStagger(Player* player);
+void PayStagger(Player* player, uint64 amount);
 bool Direct(SpellInfo const* info);
 bool Derived(SpellInfo const* info);
 bool Bane(SpellInfo const* info);

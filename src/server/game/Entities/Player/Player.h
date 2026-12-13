@@ -45,6 +45,7 @@
 #include "WorldSession.h"
 #include <set>
 #include <string>
+#include <unordered_set>
 #include <vector>
 
 struct CreatureTemplate;
@@ -1733,7 +1734,8 @@ public:
     void SendProficiency(ItemClass itemClass, uint32 itemSubclassMask);
     void SendInitialSpells();
     void SendLearnPacket(uint32 spellId, bool learn, bool keepActionButtons = false);
-    bool addSpell(uint32 spellId, uint8 addSpecMask, bool updateActive, bool temporary = false, bool learnFromSkill = false);
+    bool addSpell(uint32 spellId, uint8 addSpecMask, bool updateActive, bool temporary = false,
+        bool learnFromSkill = false, bool announce = true);
     bool _addSpell(uint32 spellId, uint8 addSpecMask, bool temporary, bool learnFromSkill = false);
     void _learnSpell(uint32 spellId, bool temporary, bool learnFromSkill, bool announce);
     void learnSpell(uint32 spellId, bool temporary = false, bool learnFromSkill = false);
@@ -1820,8 +1822,17 @@ public:
 
     [[nodiscard]] PlayerSpellMap const& GetSpellMap() const { return m_spells; }
     PlayerSpellMap&       GetSpellMap()       { return m_spells; }
+    struct TemporarySpellReplacementChange
+    {
+        uint32 Original = 0;
+        uint32 Replacement = 0;
+        bool Redirect = true;
+        bool ClientSwap = true;
+    };
+
     // Transient action replacements; never written to character spell ownership.
     void SetTemporarySpellReplacement(uint32 original, uint32 replacement, bool redirect = true);
+    void SetTemporarySpellReplacements(std::vector<TemporarySpellReplacementChange> const& changes);
     [[nodiscard]] uint32 GetTemporarySpellReplacement(uint32 original) const;
     [[nodiscard]] uint32 GetClientShownSupersededSpell(uint32 superseded) const;
     // Replacement the server casts in place of a client request. Aliases published with `redirect = false`
@@ -1829,6 +1840,7 @@ public:
     [[nodiscard]] uint32 GetCastReplacement(uint32 original) const;
     [[nodiscard]] uint32 GetSavedActionButtonSpell(uint32 action);
     [[nodiscard]] bool IsTemporarySpellReplacementStandIn(uint32 spellId) const;
+    [[nodiscard]] bool IsTemporarySpellReplacementServerOnly(uint32 original) const;
     [[nodiscard]] bool CanUseTwoHandWithShield(ItemTemplate const* main, ItemTemplate const* off) const;
     [[nodiscard]] float GetMeleeAbilityRangeBonus() const;
 
@@ -1919,6 +1931,36 @@ public:
     void SendInitialActionButtons() const { SendActionButtons(1); }
     void SendActionButtons(uint32 state) const;
     bool IsActionButtonDataValid(uint8 button, uint32 action, uint8 type);
+
+    class ActionButtonsBatchScope
+    {
+    public:
+        explicit ActionButtonsBatchScope(Player* player);
+        ~ActionButtonsBatchScope();
+        ActionButtonsBatchScope(ActionButtonsBatchScope const&) = delete;
+        ActionButtonsBatchScope& operator=(ActionButtonsBatchScope const&) = delete;
+
+    private:
+        Player* _player = nullptr;
+    };
+
+    void BeginActionButtonsBatch();
+    void EndActionButtonsBatch();
+    [[nodiscard]] bool IsActionButtonsBatchActive() const { return m_actionButtonsBatchDepth > 0; }
+    [[nodiscard]] uint32 ResolveActiveActionButtonSpell(uint32 spellId) const;
+    [[nodiscard]] uint32 ResolveClientActionButtonSpell(uint32 spellId) const;
+    bool RestoreDeferredActionButtons(bool finalize = false);
+    void ClearDeferredActionButtons(bool markDeleted = false);
+    [[nodiscard]] bool HasDeferredActionButtons() const { return !m_deferredActionButtons.empty(); }
+    void SetDeferActionButtonFinalization(bool defer) { m_deferActionButtonFinalization = defer; }
+    [[nodiscard]] bool IsActionButtonFinalizationDeferred() const { return m_deferActionButtonFinalization; }
+    [[nodiscard]] uint32 GetDeferredActionButtonPacked(uint8 button) const
+    {
+        auto itr = m_deferredActionButtons.find(button);
+        if (itr == m_deferredActionButtons.end())
+            return 0;
+        return itr->second.originalAction | (uint32(itr->second.type) << 24);
+    }
 
     PvPInfo pvpInfo;
     void UpdatePvPState();
@@ -2457,6 +2499,7 @@ public:
     BGData& GetBGData() { return m_bgData; }
     void SetBGData(BGData& bgdata) { m_bgData = bgdata; }
     [[nodiscard]] Battleground* GetBattleground(bool create = false) const;
+    [[nodiscard]] uint32 GetBattlegroundCreditMapId() const;
 
     [[nodiscard]] bool InBattlegroundQueue(bool ignoreArena = false) const;
     [[nodiscard]] bool IsDeserter() const { return HasAura(26013); }
@@ -3061,6 +3104,7 @@ protected:
     std::map<uint32, uint32> m_temporarySpellReplacements;
     std::map<uint32, uint32> m_temporarySpellReplacementOrigins;
     std::map<uint32, uint8> m_temporarySpellReplacementKeepsCast; // aliases whose cast stays the original
+    std::unordered_set<uint32> m_temporarySpellReplacementServerOnly; // server map only, not client spellbook
     PlayerTalentMap m_talents;
     uint32 m_lastPotionId;                              // last used health/mana potion in combat, that block next potion use
 
@@ -3072,6 +3116,17 @@ protected:
     uint32 m_Glyphs[MAX_TALENT_SPECS][MAX_GLYPH_SLOT_INDEX];
 
     ActionButtonList m_actionButtons;
+    struct DeferredActionButton
+    {
+        uint32 originalAction = 0;
+        uint8 type = 0;
+    };
+    std::map<uint8, DeferredActionButton> m_deferredActionButtons;
+    bool m_deferActionButtonFinalization = false;
+    uint32 m_actionButtonsBatchDepth = 0;
+    bool m_actionButtonsBatchSentClear = false;
+    void SendActionButtonsNow(uint32 state) const;
+    [[nodiscard]] uint32 ResolveTemporaryReplacementOrigin(uint32 action) const;
 
     float m_auraBaseFlatMod[BASEMOD_END];
     float m_auraBasePctMod[BASEMOD_END];

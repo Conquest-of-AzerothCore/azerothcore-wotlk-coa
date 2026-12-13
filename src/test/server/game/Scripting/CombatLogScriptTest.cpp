@@ -29,7 +29,7 @@ namespace
             : CombatLogScript("RecordingCombatLogScript", { COMBATLOGHOOK_ON_DAMAGE, COMBATLOGHOOK_ON_HEAL,
                 COMBATLOGHOOK_ON_AURA, COMBATLOGHOOK_ON_DISPEL, COMBATLOGHOOK_ON_ENERGIZE,
                 COMBATLOGHOOK_ON_ENCOUNTER_STATE, COMBATLOGHOOK_ON_MYTHIC_PLUS_START,
-                COMBATLOGHOOK_ON_MYTHIC_PLUS_END }) { }
+                COMBATLOGHOOK_ON_MYTHIC_PLUS_END, COMBATLOGHOOK_ON_ABSORB }) { }
 
         void OnCombatLogDamage(Map* map, Unit const* source, ObjectGuid sourceGuid, Unit const* /*target*/,
             uint32 spellId, uint32 schoolMask, CombatLogDamageKind kind, uint32 amount, uint32 overkill,
@@ -115,6 +115,21 @@ namespace
             mythicForcesReq = forcesReq;
         }
 
+        void OnCombatLogAbsorb(Map* /*map*/, Unit const* shieldCaster, ObjectGuid shieldCasterGuid, Unit const* victim,
+            uint32 shieldSpellId, uint32 absorbed, Unit const* attacker, ObjectGuid attackerGuid,
+            uint32 attackSpellId) override
+        {
+            ++absorbCalls;
+            absorbShieldCaster = shieldCaster;
+            absorbShieldCasterGuid = shieldCasterGuid;
+            absorbVictim = victim;
+            absorbShieldSpellId = shieldSpellId;
+            absorbAmount = absorbed;
+            absorbAttacker = attacker;
+            absorbAttackerGuid = attackerGuid;
+            absorbAttackSpellId = attackSpellId;
+        }
+
         void OnCombatLogDeath(Map* /*map*/, Unit const* /*victim*/, Unit const* /*killer*/) override
         {
             ++deathCalls;
@@ -167,6 +182,16 @@ namespace
         bool mythicTimed = false;
         uint32 mythicElapsedMs = 0;
         uint32 mythicForces = 0;
+
+        uint32 absorbCalls = 0;
+        Unit const* absorbShieldCaster = nullptr;
+        ObjectGuid absorbShieldCasterGuid;
+        Unit const* absorbVictim = nullptr;
+        uint32 absorbShieldSpellId = 0;
+        uint32 absorbAmount = 0;
+        Unit const* absorbAttacker = nullptr;
+        ObjectGuid absorbAttackerGuid;
+        uint32 absorbAttackSpellId = 0;
 
         uint32 deathCalls = 0;
     };
@@ -320,4 +345,39 @@ TEST_F(CombatLogScriptTest, HookOutsideEnabledListIsNotDispatched)
     sScriptMgr->OnCombatLogDeath(GetTestMap(), nullptr, nullptr);
 
     EXPECT_EQ(recorder.deathCalls, deathsBefore);
+}
+
+TEST_F(CombatLogScriptTest, AbsorbHookForwardsEveryFieldIncludingDepartedCaster)
+{
+    RecordingCombatLogScript& recorder = Recorder();
+    TestPlayer* shieldCaster = CreateTestPlayer(7);
+    TestPlayer* victim = CreateTestPlayer(8);
+    ObjectGuid const shieldCasterGuid = shieldCaster->GetGUID();
+    ObjectGuid const attackerGuid = ObjectGuid::Create<HighGuid::Unit>(11502, 5);
+    uint32 const callsBefore = recorder.absorbCalls;
+
+    sScriptMgr->OnCombatLogAbsorb(GetTestMap(), shieldCaster, shieldCasterGuid, victim, 48066, 1250, nullptr,
+        attackerGuid, 20475);
+    EXPECT_EQ(recorder.absorbCalls, callsBefore + 1);
+    EXPECT_EQ(recorder.absorbShieldCaster, shieldCaster);
+    EXPECT_EQ(recorder.absorbShieldCasterGuid, shieldCasterGuid);
+    EXPECT_EQ(recorder.absorbVictim, victim);
+    EXPECT_EQ(recorder.absorbShieldSpellId, 48066u);
+    EXPECT_EQ(recorder.absorbAmount, 1250u);
+    EXPECT_EQ(recorder.absorbAttacker, nullptr);
+    EXPECT_EQ(recorder.absorbAttackerGuid, attackerGuid);
+    EXPECT_EQ(recorder.absorbAttackSpellId, 20475u);
+
+    ObjectGuid const departedCasterGuid = ObjectGuid::Create<HighGuid::Player>(4242);
+    sScriptMgr->OnCombatLogAbsorb(GetTestMap(), nullptr, departedCasterGuid, victim, 17, 410, shieldCaster,
+        shieldCasterGuid, 0);
+    EXPECT_EQ(recorder.absorbCalls, callsBefore + 2);
+    EXPECT_EQ(recorder.absorbShieldCaster, nullptr);
+    EXPECT_EQ(recorder.absorbShieldCasterGuid, departedCasterGuid);
+    EXPECT_EQ(recorder.absorbVictim, victim);
+    EXPECT_EQ(recorder.absorbShieldSpellId, 17u);
+    EXPECT_EQ(recorder.absorbAmount, 410u);
+    EXPECT_EQ(recorder.absorbAttacker, shieldCaster);
+    EXPECT_EQ(recorder.absorbAttackerGuid, shieldCasterGuid);
+    EXPECT_EQ(recorder.absorbAttackSpellId, 0u);
 }

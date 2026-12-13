@@ -571,7 +571,7 @@ void Loot::AddItem(LootStoreItem const& item)
     }
 }
 
-void LootTemplate::CollectItems(std::vector<LootStoreItem const*>& out, uint8 depth) const
+void LootTemplate::CollectItems(std::vector<LootStoreItem const*>& out, uint8 depth, uint16 lootMode) const
 {
     if (depth > 4)
         return;
@@ -580,10 +580,13 @@ void LootTemplate::CollectItems(std::vector<LootStoreItem const*>& out, uint8 de
     {
         for (LootStoreItem const* item : list)
         {
-            if (item->reference > 0)
+            if (lootMode && !(item->lootmode & lootMode))
+                continue;
+
+            if (item->reference > 0 || (lootMode && item->reference))
             {
-                if (LootTemplate const* referenced = LootTemplates_Reference.GetLootFor(item->reference))
-                    referenced->CollectItems(out, depth + 1);
+                if (LootTemplate const* referenced = LootTemplates_Reference.GetLootFor(std::abs(item->reference)))
+                    referenced->CollectItems(out, depth + 1, lootMode);
             }
             else
                 out.push_back(item);

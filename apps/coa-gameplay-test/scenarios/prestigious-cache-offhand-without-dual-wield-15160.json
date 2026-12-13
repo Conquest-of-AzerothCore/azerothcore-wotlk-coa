@@ -1,0 +1,87 @@
+{
+  "schema": 1,
+  "name": "A Prestigious Cache never pays an off-hand weapon to a class that cannot dual wield (#15160)",
+  "contract": "Report #15160: a Guardian received an off-hand-only sword from a Prestigious Cache. A Guardian (class 18) knows Swords (skill 43) but has no Dual Wield (spell 674), so it can never equip an INVTYPE_WEAPONOFFHAND (22) item, while a Witch Hunter (class 15) has Dual Wield. The Heroic Dungeons cache (1287304) pool holds five off-hand weapons (100981 and 252907 swords, 221009 and 1567738 fist weapons, 247436 dagger). pool_wieldable_item_count applies the same usable-item check the cache applies to every pool row, so it is deterministic: the Guardian must have no wieldable off-hand weapon while still having wieldable main-hand weapons, and the Witch Hunter must have at least one wieldable off-hand weapon.",
+  "timeout_ms": 120000,
+  "location": {
+    "map": 0,
+    "x": -8914,
+    "y": -133,
+    "z": 80.6
+  },
+  "players": [
+    {
+      "id": "guardian",
+      "race": 1,
+      "class": 18,
+      "level": 80
+    },
+    {
+      "id": "hunter",
+      "race": 1,
+      "class": 15,
+      "level": 80
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let level scaling settle",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "The Guardian knows Swords",
+      "actor": "guardian",
+      "metric": "skill_value",
+      "skill": 43,
+      "min": 1
+    },
+    {
+      "action": "assert",
+      "label": "The Guardian cannot dual wield",
+      "actor": "guardian",
+      "metric": "knows_spell",
+      "spell": 674,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: no off-hand weapon is wieldable for the Guardian",
+      "actor": "guardian",
+      "metric": "pool_wieldable_item_count",
+      "cache": 1287304,
+      "table": "prestigious",
+      "inventory_type": 22,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Main-hand weapons stay wieldable for the Guardian",
+      "actor": "guardian",
+      "metric": "pool_wieldable_item_count",
+      "cache": 1287304,
+      "table": "prestigious",
+      "inventory_type": 21,
+      "min": 1
+    },
+    {
+      "action": "assert",
+      "label": "The Witch Hunter can dual wield",
+      "actor": "hunter",
+      "metric": "knows_spell",
+      "spell": 674,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "Off-hand weapons stay wieldable for a dual-wield class",
+      "actor": "hunter",
+      "metric": "pool_wieldable_item_count",
+      "cache": 1287304,
+      "table": "prestigious",
+      "inventory_type": 22,
+      "min": 1
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "name": "Outmaneuver keeps its mark and Decoy Strike! when the decoy dies",
+  "contract": "Outmaneuver 557325 marks the target for 8 s (DurationIndex 31) and opens the 8 s Decoy Strike! window 557326 (tooltip: mark them for $d; reactivating within $557326d deals damage and teleports you back to your decoy). The decoy 50171 is an attackable clone with the Ranger's faction, so in PvP it can be killed; its death must not end the mark or the window. The Ranger casts Outmaneuver at a stationary enemy 8 yd away, which teleports it about 2.8 yd behind the enemy and summons the decoy on the enemy's position. Both players are PvP flagged, as in a battleground, and a Horde rival kills the decoy through Unit::DealDamage (the Ranger cannot attack its own decoy). About 3 s later the mark of the Ranger is still on the enemy and Outmaneuver is still replaced by Decoy Strike! 557328. Decoy Strike! then lands on the enemy and returns the Ranger to the decoy's spot, the enemy's position (distance under 1 yd, against about 2.8 yd behind it before the strike). Decoy Strike! is a melee-class spell (DmgClass 2), so the Ranger carries 10000 melee hit and expertise rating and the strike can neither miss nor be dodged or parried. Before the fix the decoy's death removed the window, which removed the mark, restored Outmaneuver and refused Decoy Strike!.",
+  "timeout_ms": 60000,
+  "location": {"map": 0, "x": -8917.41, "y": -115.853, "z": 82.3711, "o": 0},
+  "players": [
+    {"id": "ranger", "race": 1, "class": 21, "level": 60, "spell_hit_rating": 10000,
+     "melee_hit_rating": 10000, "expertise_rating": 10000},
+    {"id": "rival", "race": 2, "class": 12, "level": 60}
+  ],
+  "creatures": [
+    {"id": "enemy", "owner": "ranger", "entry": 36, "level": 60, "health": 1000000, "distance": 8, "faction": 7}
+  ],
+  "steps": [
+    {"action": "wait", "label": "Let spawn AI and level scaling settle", "ms": 5000},
+    {"action": "learn", "actor": "ranger", "spell": 557325},
+    {"action": "pvp", "label": "The Ranger is flagged for PvP, as in a battleground", "actor": "ranger", "enabled": true},
+    {"action": "pvp", "label": "The Horde rival is flagged for PvP", "actor": "rival", "enabled": true},
+    {
+      "action": "assert", "label": "The Ranger is PvP flagged", "actor": "ranger", "metric": "pvp_flagged",
+      "equals": 1, "within_ms": 2000
+    },
+    {
+      "action": "assert", "label": "The rival is PvP flagged", "actor": "rival", "metric": "pvp_flagged",
+      "equals": 1, "within_ms": 2000
+    },
+    {"action": "cast", "label": "Outmaneuver the enemy", "actor": "ranger", "spell": 557325, "target": "enemy"},
+    {
+      "action": "assert", "label": "The decoy is summoned", "actor": "ranger", "metric": "owned_creature_count",
+      "entry": 50171, "equals": 1, "within_ms": 2000
+    },
+    {
+      "action": "assert", "label": "The Ranger stands behind the enemy", "actor": "ranger", "metric": "distance",
+      "target": "enemy", "min": 2
+    },
+    {"action": "attack_nearby", "label": "The Horde rival kills the decoy", "actor": "rival", "entry": 50171, "kill": true},
+    {
+      "action": "assert", "label": "The decoy is gone", "actor": "ranger", "metric": "owned_creature_count",
+      "entry": 50171, "equals": 0, "within_ms": 1000
+    },
+    {"action": "wait", "label": "Stay inside the 8 s window", "ms": 3000},
+    {
+      "action": "assert", "label": "The mark stays on the enemy after the decoy died", "actor": "enemy",
+      "metric": "aura", "spell": 557325, "caster": "ranger", "equals": 1
+    },
+    {
+      "action": "assert", "label": "Outmaneuver is still replaced by Decoy Strike!", "actor": "ranger",
+      "metric": "temporary_spell_replacement", "spell": 557325, "equals": 557328
+    },
+    {"action": "cast", "label": "Reactivate: Decoy Strike!", "actor": "ranger", "spell": 557328, "target": "enemy"},
+    {
+      "action": "assert", "label": "Decoy Strike! hits the enemy", "actor": "ranger", "metric": "spell_damage_count",
+      "spell": 557328, "target": "enemy", "equals": 1, "within_ms": 2000
+    },
+    {
+      "action": "assert", "label": "Decoy Strike! returns the Ranger to the decoy's spot", "actor": "ranger",
+      "metric": "distance", "target": "enemy", "max": 1, "within_ms": 2000
+    }
+  ]
+}

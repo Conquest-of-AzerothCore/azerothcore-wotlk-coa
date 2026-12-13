@@ -68,16 +68,26 @@ TEST(CtfBattlegroundData, AkhenRowIsValid)
     EXPECT_EQ(Ctf::ValidateMapData(AkhenData()), "");
 }
 
-TEST(CtfBattlegroundData, MissingGateIsRejected)
+TEST(CtfBattlegroundData, ATeamWithoutGateIsStillRejected)
 {
-    EXPECT_NE(Ctf::ValidateMapData(WithoutHordeGate()), "");
+    EXPECT_EQ(Ctf::ValidateMapData(WithoutHordeGate()), "at least one gate per team is required");
 }
 
-TEST(CtfBattlegroundData, SecondGateForOneTeamIsRejected)
+TEST(CtfBattlegroundData, SeveralGatesPerTeamAreValid)
 {
     Ctf::MapData data = AkhenData();
-    data.Objects.push_back(Spawn(Ctf::ObjectKind::Gate, AkhenGate, TEAM_ALLIANCE, 4000.0f, 1783.0f, 6.0f, 0.0f));
-    EXPECT_NE(Ctf::ValidateMapData(data), "");
+    for (int i = 0; i < 5; ++i)
+        data.Objects.push_back(Spawn(Ctf::ObjectKind::Gate, AkhenGate, TEAM_ALLIANCE, 4000.0f + i, 1783.0f, 6.0f, 0.0f));
+    for (int i = 0; i < 3; ++i)
+        data.Objects.push_back(Spawn(Ctf::ObjectKind::Gate, AkhenGate, TEAM_HORDE, 4400.0f + i, 1783.0f, 6.0f, 0.0f));
+    EXPECT_EQ(Ctf::ValidateMapData(data), "");
+}
+
+TEST(CtfBattlegroundData, GateDespawnDefaultsToFifteenSeconds)
+{
+    Ctf::ObjectSpawn const gate = Spawn(Ctf::ObjectKind::Gate, AkhenGate, TEAM_ALLIANCE, 4023.04f, 1784.28f, 5.82956f,
+        3.12309f);
+    EXPECT_EQ(gate.DespawnAfterSeconds, 15);
 }
 
 TEST(CtfBattlegroundData, ZeroCaptureRadiusIsRejected)

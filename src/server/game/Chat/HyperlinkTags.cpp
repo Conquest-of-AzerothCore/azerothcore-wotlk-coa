@@ -259,3 +259,17 @@ bool Acore::Hyperlinks::LinkTags::trade::StoreTo(TradeskillLinkData& val, std::s
     return (val.Spell && val.Spell->Effects[0].Effect == SPELL_EFFECT_TRADE_SKILL && t.TryConsumeTo(val.CurValue) &&
         t.TryConsumeTo(val.MaxValue) && t.TryConsumeTo(val.Owner) && t.TryConsumeTo(val.KnownRecipes) && t.IsEmpty());
 }
+
+bool Acore::Hyperlinks::LinkTags::worldmap::StoreTo(WorldMapLinkData& val, std::string_view text)
+{
+    // the tokenizer accepts a trailing delimiter as end of data
+    if (!text.empty() && text.back() == HYPERLINK_DATA_DELIMITER)
+        return false;
+
+    HyperlinkDataTokenizer t(text);
+
+    if (!(t.TryConsumeTo(val.Area) && t.TryConsumeTo(val.X) && t.TryConsumeTo(val.Y) && t.IsEmpty()))
+        return false;
+
+    return val.Area >= 1 && val.Area <= 65535 && val.X <= 10000 && val.Y <= 10000;
+}

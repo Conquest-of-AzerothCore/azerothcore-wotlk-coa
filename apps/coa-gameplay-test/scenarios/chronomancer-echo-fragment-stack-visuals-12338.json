@@ -1,0 +1,419 @@
+{
+  "schema": 1,
+  "name": "Chronomancer: Echo Fragment stack visuals follow the fragment count (#12338)",
+  "contract": "Echo Fragment 804455 stacks to 5 (StackAmount 5, DurationIndex 18) and carries no visual (SpellVisual 0). Spell.dbc ships 807572-807576 'Echo Fragment 1 Stack' .. 'Echo Fragment 5 Stack': APPLY_AURA DUMMY, DurationIndex 18, SPELL_ATTR1_NO_AURA_ICON, SpellVisual 60500-60504, whose kits attach one more fragment model over the head per level (SpellVisualKitModelAttach 60500-60509, attachment 19). The server never applied them. aura_ascension_echo_duration (bound to 804455) already mirrors the fragment count on 807711 when the aura is applied, restacked or refreshed, and clears it on removal; it now also keeps exactly one of 807572-807576 on the Chronomancer, the one named for the held count (capped at 5), with the fragment aura's duration, and removes all five with the fragments. A level-80 Chronomancer with 92120 gains fragments from Artificer's Wand 561284 (1 per cast), then a fixture sets 5 and 3 stacks, then Shatter Echo 807950 consumes them: after each step exactly the matching visual is present, and none remains at the end. The rendered models are outside the harness.",
+  "timeout_ms": 90000,
+  "location": {
+    "map": 0,
+    "x": -8917.41,
+    "y": -115.853,
+    "z": 82.3711,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "chrono",
+      "race": 1,
+      "class": 22,
+      "level": 80
+    }
+  ],
+  "creatures": [
+    {
+      "id": "dummy",
+      "owner": "chrono",
+      "entry": 36,
+      "level": 80,
+      "health": 1000000,
+      "distance": 3
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let login settle",
+      "ms": 3000
+    },
+    {
+      "action": "learn",
+      "actor": "chrono",
+      "spell": 92120
+    },
+    {
+      "action": "learn",
+      "actor": "chrono",
+      "spell": 561284
+    },
+    {
+      "action": "learn",
+      "actor": "chrono",
+      "spell": 807950
+    },
+    {
+      "action": "assert",
+      "label": "No stack visual 807572 before any fragment",
+      "actor": "chrono",
+      "metric": "aura",
+      "spell": 807572,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "No stack visual 807573 before any fragment",
+      "actor": "chrono",
+      "metric": "aura",
+      "spell": 807573,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "No stack visual 807574 before any fragment",
+      "actor": "chrono",
+      "metric": "aura",
+      "spell": 807574,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "No stack visual 807575 before any fragment",
+      "actor": "chrono",
+      "metric": "aura",
+      "spell": 807575,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "No stack visual 807576 before any fragment",
+      "actor": "chrono",
+      "metric": "aura",
+      "spell": 807576,
+      "equals": 0
+    },
+    {
+      "action": "cast",
+      "label": "Gain the first Echo Fragment",
+      "actor": "chrono",
+      "spell": 561284,
+      "target": "dummy"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: one Echo Fragment is held",
+      "actor": "chrono",
+      "metric": "aura_stacks",
+      "spell": 804455,
+      "caster": "chrono",
+      "equals": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "assert",
+      "label": "1 fragment: Echo Fragment 1 Stack shown",
+      "actor": "chrono",
+      "metric": "aura",
+      "spell": 807572,
+      "caster": "chrono",
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "1 fragment: Echo Fragment 2 Stack absent",
+      "actor": "chrono",
+      "metric": "aura",
+      "spell": 807573,
+      "caster": "chrono",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "1 fragment: Echo Fragment 3 Stack absent",
+      "actor": "chrono",
+      "metric": "aura",
+      "spell": 807574,
+      "caster": "chrono",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "1 fragment: Echo Fragment 4 Stack absent",
+      "actor": "chrono",
+      "metric": "aura",
+      "spell": 807575,
+      "caster": "chrono",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "1 fragment: Echo Fragment 5 Stack absent",
+      "actor": "chrono",
+      "metric": "aura",
+      "spell": 807576,
+      "caster": "chrono",
+      "equals": 0
+    },
+    {
+      "action": "wait",
+      "label": "Let the wand pulses and the global cooldown end",
+      "ms": 2500
+    },
+    {
+      "action": "cast",
+      "label": "Gain the second Echo Fragment",
+      "actor": "chrono",
+      "spell": 561284,
+      "target": "dummy"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: two Echo Fragments are held",
+      "actor": "chrono",
+      "metric": "aura_stacks",
+      "spell": 804455,
+      "caster": "chrono",
+      "equals": 2,
+      "within_ms": 4000
+    },
+    {
+      "action": "assert",
+      "label": "2 fragments: Echo Fragment 1 Stack absent",
+      "actor": "chrono",
+      "metric": "aura",
+      "spell": 807572,
+      "caster": "chrono",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "2 fragments: Echo Fragment 2 Stack shown",
+      "actor": "chrono",
+      "metric": "aura",
+      "spell": 807573,
+      "caster": "chrono",
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "2 fragments: Echo Fragment 3 Stack absent",
+      "actor": "chrono",
+      "metric": "aura",
+      "spell": 807574,
+      "caster": "chrono",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "2 fragments: Echo Fragment 4 Stack absent",
+      "actor": "chrono",
+      "metric": "aura",
+      "spell": 807575,
+      "caster": "chrono",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "2 fragments: Echo Fragment 5 Stack absent",
+      "actor": "chrono",
+      "metric": "aura",
+      "spell": 807576,
+      "caster": "chrono",
+      "equals": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "Fixture raises the fragments to the 5-stack limit",
+      "actor": "chrono",
+      "spell": 804455,
+      "stacks": 5
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: five Echo Fragments are held",
+      "actor": "chrono",
+      "metric": "aura_stacks",
+      "spell": 804455,
+      "caster": "chrono",
+      "equals": 5
+    },
+    {
+      "action": "assert",
+      "label": "5 fragments: Echo Fragment 1 Stack absent",
+      "actor": "chrono",
+      "metric": "aura",
+      "spell": 807572,
+      "caster": "chrono",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "5 fragments: Echo Fragment 2 Stack absent",
+      "actor": "chrono",
+      "metric": "aura",
+      "spell": 807573,
+      "caster": "chrono",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "5 fragments: Echo Fragment 3 Stack absent",
+      "actor": "chrono",
+      "metric": "aura",
+      "spell": 807574,
+      "caster": "chrono",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "5 fragments: Echo Fragment 4 Stack absent",
+      "actor": "chrono",
+      "metric": "aura",
+      "spell": 807575,
+      "caster": "chrono",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "5 fragments: Echo Fragment 5 Stack shown",
+      "actor": "chrono",
+      "metric": "aura",
+      "spell": 807576,
+      "caster": "chrono",
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "set_aura",
+      "label": "Fixture lowers the fragments to 3",
+      "actor": "chrono",
+      "spell": 804455,
+      "stacks": 3
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: three Echo Fragments are held",
+      "actor": "chrono",
+      "metric": "aura_stacks",
+      "spell": 804455,
+      "caster": "chrono",
+      "equals": 3
+    },
+    {
+      "action": "assert",
+      "label": "3 fragments: Echo Fragment 1 Stack absent",
+      "actor": "chrono",
+      "metric": "aura",
+      "spell": 807572,
+      "caster": "chrono",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "3 fragments: Echo Fragment 2 Stack absent",
+      "actor": "chrono",
+      "metric": "aura",
+      "spell": 807573,
+      "caster": "chrono",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "3 fragments: Echo Fragment 3 Stack shown",
+      "actor": "chrono",
+      "metric": "aura",
+      "spell": 807574,
+      "caster": "chrono",
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "3 fragments: Echo Fragment 4 Stack absent",
+      "actor": "chrono",
+      "metric": "aura",
+      "spell": 807575,
+      "caster": "chrono",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "3 fragments: Echo Fragment 5 Stack absent",
+      "actor": "chrono",
+      "metric": "aura",
+      "spell": 807576,
+      "caster": "chrono",
+      "equals": 0
+    },
+    {
+      "action": "wait",
+      "label": "Clear the global cooldown",
+      "ms": 1500
+    },
+    {
+      "action": "cast",
+      "label": "Shatter Echo consumes every fragment",
+      "actor": "chrono",
+      "spell": 807950,
+      "target": "dummy"
+    },
+    {
+      "action": "assert",
+      "label": "The cast is accepted",
+      "actor": "chrono",
+      "metric": "cast_failure",
+      "spell": 807950,
+      "equals": 0,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the fragments are consumed",
+      "actor": "chrono",
+      "metric": "aura_stacks",
+      "spell": 804455,
+      "caster": "chrono",
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "No stack visual 807572 once the fragments are gone",
+      "actor": "chrono",
+      "metric": "aura",
+      "spell": 807572,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "No stack visual 807573 once the fragments are gone",
+      "actor": "chrono",
+      "metric": "aura",
+      "spell": 807573,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "No stack visual 807574 once the fragments are gone",
+      "actor": "chrono",
+      "metric": "aura",
+      "spell": 807574,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "No stack visual 807575 once the fragments are gone",
+      "actor": "chrono",
+      "metric": "aura",
+      "spell": 807575,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "No stack visual 807576 once the fragments are gone",
+      "actor": "chrono",
+      "metric": "aura",
+      "spell": 807576,
+      "equals": 0
+    }
+  ]
+}

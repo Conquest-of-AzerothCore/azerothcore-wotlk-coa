@@ -1,0 +1,121 @@
+{
+  "schema": 1,
+  "name": "Sun Cleric: Sun Ray swaps across 11 Sunflare ranks send zero 0x5F4 rebuilds (#10204)",
+  "contract": [
+    "At level 60 with all 11 active Sunflare ranks (800231, 502386..502395), Burning Heat Sun Ray (803238 ->",
+    "504764) swaps only top rank 502395 (row 18793, not notable in SpellCustomAttr.dbc) and leaves lower",
+    "ranks unswapped. Over two full proc/revert cycles, each proc and revert emits 1 SMSG_SUPERCEDED_SPELL",
+    "and 0 0x5F4 SpellCustomAttr rebuild rows, with 0 loud supersedes on 502395."
+  ],
+  "timeout_ms": 90000,
+  "players": [
+    {
+      "id": "cleric",
+      "race": 1,
+      "class": 27,
+      "level": 60
+    }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let login state settle", "ms": 3000 },
+    { "action": "learn", "actor": "cleric", "spell": 800231 },
+    { "action": "learn", "actor": "cleric", "spell": 502386 },
+    { "action": "learn", "actor": "cleric", "spell": 502387 },
+    { "action": "learn", "actor": "cleric", "spell": 502388 },
+    { "action": "learn", "actor": "cleric", "spell": 502389 },
+    { "action": "learn", "actor": "cleric", "spell": 502390 },
+    { "action": "learn", "actor": "cleric", "spell": 502391 },
+    { "action": "learn", "actor": "cleric", "spell": 502392 },
+    { "action": "learn", "actor": "cleric", "spell": 502393 },
+    { "action": "learn", "actor": "cleric", "spell": 502394 },
+    { "action": "learn", "actor": "cleric", "spell": 502395 },
+    { "action": "set_action_button", "actor": "cleric", "button": 0, "spell": 502395 },
+    { "action": "wait", "ms": 1500 },
+    { "action": "snapshot", "actor": "cleric", "metric": "spellbook_notify_rows", "save_as": "notify_start" },
+
+    { "action": "snapshot", "actor": "cleric", "metric": "spellbook_superseded_packets", "save_as": "sup_c1_proc_before" },
+    { "action": "set_aura", "label": "Cycle 1 proc: Burning Heat Sun Ray", "actor": "cleric", "spell": 803238, "stacks": 1 },
+    {
+      "action": "assert",
+      "actor": "cleric",
+      "metric": "temporary_spell_replacement",
+      "spell": 502395,
+      "equals": 504764,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "actor": "cleric",
+      "metric": "spellbook_superseded_packets",
+      "relative_to": "sup_c1_proc_before",
+      "equals": 1
+    },
+    { "action": "snapshot", "actor": "cleric", "metric": "spellbook_superseded_packets", "save_as": "sup_c1_revert_before" },
+    { "action": "set_aura", "label": "Cycle 1 revert", "actor": "cleric", "spell": 803238, "stacks": 0 },
+    {
+      "action": "assert",
+      "actor": "cleric",
+      "metric": "temporary_spell_replacement",
+      "spell": 502395,
+      "equals": 502395,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "actor": "cleric",
+      "metric": "spellbook_superseded_packets",
+      "relative_to": "sup_c1_revert_before",
+      "equals": 1
+    },
+
+    { "action": "snapshot", "actor": "cleric", "metric": "spellbook_superseded_packets", "save_as": "sup_c2_proc_before" },
+    { "action": "set_aura", "label": "Cycle 2 proc", "actor": "cleric", "spell": 803238, "stacks": 1 },
+    {
+      "action": "assert",
+      "actor": "cleric",
+      "metric": "temporary_spell_replacement",
+      "spell": 502395,
+      "equals": 504764,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "actor": "cleric",
+      "metric": "spellbook_superseded_packets",
+      "relative_to": "sup_c2_proc_before",
+      "equals": 1
+    },
+    { "action": "snapshot", "actor": "cleric", "metric": "spellbook_superseded_packets", "save_as": "sup_c2_revert_before" },
+    { "action": "set_aura", "label": "Cycle 2 revert", "actor": "cleric", "spell": 803238, "stacks": 0 },
+    {
+      "action": "assert",
+      "actor": "cleric",
+      "metric": "temporary_spell_replacement",
+      "spell": 502395,
+      "equals": 502395,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "actor": "cleric",
+      "metric": "spellbook_superseded_packets",
+      "relative_to": "sup_c2_revert_before",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "Two full Sun Ray cycles emit 0 0x5F4 SpellCustomAttr rebuild rows",
+      "actor": "cleric",
+      "metric": "spellbook_notify_rows",
+      "relative_to": "notify_start",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "actor": "cleric",
+      "metric": "spellbook_loud_supersedes_for",
+      "spell": 502395,
+      "equals": 0
+    }
+  ]
+}

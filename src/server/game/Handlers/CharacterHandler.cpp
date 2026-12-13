@@ -1213,6 +1213,9 @@ void WorldSession::HandlePlayerLoginFromDB(LoginQueryHolder const& holder)
     _rafRewardsNextUpdate = 0;
     UpdateRecruitAFriendRewards(true);
     sScriptMgr->OnPlayerLogin(pCurrChar);
+    bool const finalizeDeferredButtons = !pCurrChar->IsActionButtonFinalizationDeferred();
+    if (pCurrChar->RestoreDeferredActionButtons(finalizeDeferredButtons))
+        pCurrChar->SendInitialActionButtons();
 
     if (pCurrChar->HasAtLoginFlag(AT_LOGIN_FIRST))
     {

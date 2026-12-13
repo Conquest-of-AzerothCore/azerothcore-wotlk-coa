@@ -19,17 +19,24 @@ inline std::set<uint32> Capture(Player* player)
 
 inline void Reconcile(Player* player, std::set<uint32> const& before)
 {
-    bool removed = false;
+    bool changed = false;
     for (uint8 button = 0; button < MAX_ACTION_BUTTONS; ++button)
     {
         ActionButton const* action = player->GetActionButton(button);
         if (!action || action->GetType() != ACTION_BUTTON_SPELL ||
             !before.contains(action->GetAction()) || player->HasSpell(action->GetAction()))
             continue;
+        uint32 const resolved = player->ResolveClientActionButtonSpell(action->GetAction());
+        if (resolved && resolved != action->GetAction() && player->HasSpell(resolved))
+        {
+            player->addActionButton(button, resolved, ACTION_BUTTON_SPELL);
+            changed = true;
+            continue;
+        }
         player->removeActionButton(button);
-        removed = true;
+        changed = true;
     }
-    if (removed)
+    if (changed)
         player->SendActionButtons(1);
 }
 struct Pending : DataMap::Base

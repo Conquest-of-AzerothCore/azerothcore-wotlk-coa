@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "name": "Azzar Shadow Eye opens the arena, rides the dwarf, rewards a survived round and sends the player home after round 7",
+  "contract": "Snagg 371922 at the Faire offers 'Enter the Shadow Eye (with my group)' after his database options; choosing it sends the player to map 960, where an arena Snagg is summoned once the arrival wait ends. Arena Snagg offers 'I'm ready!'; with the lobby set to round 7 (.azzar shadoweye round set, security 3), readying starts 'Round 7 is starting!', the player is put on an archaeologist dwarf 99735 during the 5 s countdown and the round starts with 'RUN!'. A round ended as survived (.azzar shadoweye round end win) pays 500 Azzar Faire Tickets 558530, gives a holder of quest 1650228 the credit 372024, grants 'Shadow Eye and friends' 90284 and the standing achievement 90291, takes the player off the dwarf and shows 'Victory!'. Round 7 is the last round: 'That was the last round' follows and the player is sent back to the Faire spot he left (map 909).",
+  "timeout_ms": 120000,
+  "location": {
+    "map": 909,
+    "x": -1795.91,
+    "y": -11999.08,
+    "z": 61.68,
+    "o": 2.90
+  },
+  "players": [
+    {
+      "id": "runner",
+      "race": 1,
+      "class": 1,
+      "level": 80,
+      "security": 3
+    }
+  ],
+  "steps": [
+    { "action": "summon", "label": "Snagg stands at the Shadow Eye tent", "actor": "runner", "as": "snagg", "entry": 371922, "distance": 3 },
+    { "action": "prepare_quest", "label": "Hold the Shadow Eye quest", "actor": "runner", "quest": 1650228, "complete": false },
+    { "action": "gossip_hello", "label": "Talk to Snagg", "actor": "runner", "entry": 371922 },
+    { "action": "assert", "label": "Snagg offers the game", "actor": "runner", "metric": "gossip_option_text", "index": 2, "text": "Enter the Shadow Eye (with my group)", "equals": 1 },
+    { "action": "gossip_select", "label": "Enter the Shadow Eye", "actor": "runner", "option": 2 },
+    { "action": "assert", "label": "Arrived in the arena", "actor": "runner", "metric": "map_id", "equals": 960, "within_ms": 15000 },
+    { "action": "assert", "label": "Arena Snagg opens the lobby", "actor": "runner", "metric": "nearby_creature_count", "entry": 371922, "equals": 1, "within_ms": 10000 },
+    { "action": "command", "label": "Lead the lobby into round 7", "actor": "runner", "command": ".azzar shadoweye round set 7" },
+    { "action": "gossip_hello", "label": "Talk to arena Snagg", "actor": "runner", "entry": 371922 },
+    { "action": "assert", "label": "Arena Snagg asks for ready", "actor": "runner", "metric": "gossip_option_text", "index": 0, "text": "I'm ready!", "equals": 1 },
+    { "action": "gossip_select", "label": "Ready", "actor": "runner", "option": 0 },
+    { "action": "assert", "label": "Round 7 starts its countdown", "actor": "runner", "metric": "system_message_contains", "text": "Round 7 is starting!", "equals": 1, "within_ms": 3000 },
+    { "action": "assert", "label": "On the archaeologist during the countdown", "actor": "runner", "metric": "vehicle_base_entry", "equals": 99735, "within_ms": 5000 },
+    { "action": "assert", "label": "The round starts", "actor": "runner", "metric": "area_message_contains", "text": "RUN!", "equals": 1, "within_ms": 8000 },
+    { "action": "assert", "label": "No tickets before the round ends", "actor": "runner", "metric": "item_count", "item": 558530, "equals": 0 },
+    { "action": "command", "label": "End the round as survived", "actor": "runner", "command": ".azzar shadoweye round end win" },
+    { "action": "assert", "label": "500 tickets for the survived round", "actor": "runner", "metric": "item_count", "item": 558530, "equals": 500, "within_ms": 3000 },
+    { "action": "assert", "label": "Quest credit", "actor": "runner", "metric": "quest_objective_count", "quest": 1650228, "index": 0, "equals": 1, "within_ms": 3000 },
+    { "action": "assert", "label": "Shadow Eye and friends", "actor": "runner", "metric": "has_achievement", "achievement": 90284, "equals": 1, "within_ms": 3000 },
+    { "action": "assert", "label": "Standing at the end", "actor": "runner", "metric": "has_achievement", "achievement": 90291, "equals": 1, "within_ms": 3000 },
+    { "action": "assert", "label": "Off the dwarf", "actor": "runner", "metric": "vehicle_base_entry", "equals": 0, "within_ms": 3000 },
+    { "action": "assert", "label": "Victory line", "actor": "runner", "metric": "area_message_contains", "text": "Victory!", "equals": 1, "within_ms": 6000 },
+    { "action": "assert", "label": "Last round announced", "actor": "runner", "metric": "system_message_contains", "text": "That was the last round.", "equals": 1, "within_ms": 20000 },
+    { "action": "assert", "label": "Back at the Faire", "actor": "runner", "metric": "map_id", "equals": 909, "within_ms": 15000 }
+  ]
+}

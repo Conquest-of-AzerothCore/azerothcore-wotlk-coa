@@ -2857,6 +2857,10 @@ void SmartScript::ProcessAction(SmartScriptHolder& e, Unit* unit, uint32 var0, u
                         me->InterruptNonMeleeSpells(false);
                     }
 
+                    if (me->GetMap() && me->GetMap()->IsDungeon() && me->GetCurrentSpell(CURRENT_CHANNELED_SPELL)
+                        && !(e.action.castCustom.flags & (SMARTCAST_INTERRUPT_PREVIOUS | SMARTCAST_TRIGGERED)))
+                        continue;
+
                     if (!(e.action.castCustom.flags & SMARTCAST_AURA_NOT_PRESENT) || !target->ToUnit()->HasAura(e.action.castCustom.spell))
                     {
                         SpellInfo const* spellInfo = sSpellMgr->GetSpellInfo(e.action.castCustom.spell);

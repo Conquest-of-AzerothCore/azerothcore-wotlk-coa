@@ -997,7 +997,10 @@ public:
 
 bool IsMysticScroll(uint32 item)
 {
-    return item == UNTARNISHED_MYSTIC_SCROLL || (Ready && Loaded.FindItem(item));
+    if (item == UNTARNISHED_MYSTIC_SCROLL)
+        return true;
+    ItemTemplate const* proto = sObjectMgr->GetItemTemplate(item);
+    return Ready && proto && proto->Class == ITEM_CLASS_CONSUMABLE && Loaded.FindItem(item);
 }
 
 class AscensionMysticEnchantLoot final : public GlobalScript

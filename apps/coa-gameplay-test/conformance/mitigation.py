@@ -13,6 +13,7 @@ MAX_ARMOR_REDUCTION = 0.75
 
 SPELL_ATTR0_CU_IGNORE_ARMOR = 0x00008000
 SPELL_ATTR4_IGNORE_DAMAGE_TAKEN_MODIFIERS = 0x00000100
+SPELL_ATTR5_NO_PARTIAL_RESISTS = 0x00800000
 SPELL_EFFECT_SCHOOL_DAMAGE = 2
 SPELL_AURA_PERIODIC_DAMAGE = 3
 MECHANIC_BLEED = 15
@@ -37,6 +38,7 @@ class MitigationModel:
 class ArmorFacts:
     custom_attributes: int = 0
     attributes_ex4: int = 0
+    attributes_ex5: int = 0
     periodic: bool = False
     effect: int = 0
     aura: int = 0
@@ -98,6 +100,8 @@ def expected_mitigation(school: int, target: TargetProfile, caster_level: int, p
         return MitigationModel(mean=1.0 - armor_reduction(target.armor, caster_level, target.level), variance=0.0)
     if not any(school & bit for bit in MAGIC_SCHOOL_BITS):
         raise ValueError(f'school mask {school} names no spell school')
+    if spell is not None and spell.attributes_ex5 & SPELL_ATTR5_NO_PARTIAL_RESISTS:
+        return MitigationModel(mean=1.0, variance=0.0, resist_shares=(1.0,) + (0.0,) * 10)
     shares = partial_resist_shares(average_resist(school, target, penetration))
     resisted = sum(share * step / 10 for step, share in enumerate(shares))
     resisted_square = sum(share * (step / 10) ** 2 for step, share in enumerate(shares))

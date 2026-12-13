@@ -349,7 +349,7 @@ class starcaller_spells : public AllSpellScript
             }
             if (Named(info, 680220) && player->HasAura(520481))
                 Cast(player, target, 805548);
-            if (Named(info, 800497) && player->HasAura(520481))
+            if (Named(info, 800497) && player->HasSpell(520481))
                 Reduce(player, 520481, 2000);
             if (Any(info, {680220, 800497}) && player->HasAura(801975))
                 Stars(player, target);

@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "name": "Venomancer: Sepsis Bloom bursts when damage breaks its disorient (#14732)",
+  "contract": [
+    "Sepsis Bloom 504867: 'Create pustules that swell and then burst, disorienting a target enemy for $d [6 s]. All of your",
+    "Venomancer poison effects are purged from the target, dealing damage equal to their remaining duration at the end of",
+    "the duration.' Its AuraInterruptFlags 524290 include AURA_INTERRUPT_FLAG_TAKE_DAMAGE. On apply the server stores the",
+    "remaining poison damage and purges the poisons; the burst 504869 fired only on AURA_REMOVE_BY_EXPIRE, so a disorient",
+    "broken by damage (Unit::RemoveAurasWithInterruptFlags removes it with AURA_REMOVE_BY_DEFAULT) consumed the poisons",
+    "without their damage. A live combat log (2026-08-09) shows 504869 in the same millisecond as the broken disorient.",
+    "Control: an unbroken disorient bursts at the end of its 6 s duration.",
+    "Break: a Blight Venom 805896 fixture applied after the disorient ticks after 1 s and breaks it, well before 6 s.",
+    "Amount: each purged Blight Venom is fresh (6 s, DurationIndex 32, one tick per 1000 ms), so its burst equals its",
+    "6 remaining ticks. The poison's own tick amount (aura_amount) is read before the cast, and each burst is read",
+    "with its partial resist added back (a 2026-12-10 harness run resisted 81 of 816), so it reads 6 ticks plus at",
+    "most 1 (the burst's DieSides 1). Held to 5.9 .. 6.1 ticks: 5 or 7 ticks, a doubled burst and a critical one",
+    "fall outside."
+  ],
+  "timeout_ms": 90000,
+  "players": [
+    { "id": "v", "race": 1, "class": 29, "level": 60, "spell_hit_rating": 10000 }
+  ],
+  "creatures": [
+    { "id": "dummy", "owner": "v", "entry": 36, "level": 60, "health": 1000000, "distance": 10 }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let spawn AI and level scaling settle", "ms": 5000 },
+    { "action": "learn", "actor": "v", "spell": 504867 },
+    { "action": "set_aura", "label": "A Venomancer poison on the dummy", "actor": "v", "spell": 805896, "stacks": 1, "target": "dummy", "caster": "v" },
+    {
+      "action": "snapshot", "label": "The tick amount of the poison Sepsis Bloom purges", "actor": "dummy",
+      "metric": "aura_amount", "spell": 805896, "caster": "v", "save_as": "control_tick"
+    },
+    { "action": "cast", "label": "Sepsis Bloom, left to run its full duration", "actor": "v", "spell": 504867, "target": "dummy" },
+    { "action": "assert", "label": "SETUP: the dummy is disoriented", "actor": "dummy", "metric": "aura", "spell": 504867, "equals": 1, "within_ms": 1000 },
+    { "action": "assert", "label": "SETUP: Sepsis Bloom purged the poison", "actor": "dummy", "metric": "aura", "spell": 805896, "equals": 0 },
+    { "action": "wait", "label": "Most of the 6 s disorient", "ms": 4500 },
+    { "action": "assert", "label": "SETUP: nothing broke the control disorient early", "actor": "dummy", "metric": "aura", "spell": 504867, "equals": 1 },
+    {
+      "action": "assert", "label": "CONTROL: the disorient bursts at the end of its duration", "actor": "v",
+      "metric": "spell_damage_count", "spell": 504869, "target": "dummy", "equals": 1, "within_ms": 3000
+    },
+    {
+      "action": "assert", "label": "CONTROL: the burst deals the poison's 6 remaining ticks", "actor": "v",
+      "metric": "spell_damage_with_resist_total", "spell": 504869, "target": "dummy", "ratio_to": "control_tick",
+      "min": 5.9, "max": 6.1
+    },
+    { "action": "assert", "label": "CONTROL: the disorient has ended", "actor": "dummy", "metric": "aura", "spell": 504867, "equals": 0 },
+    {
+      "action": "snapshot", "label": "Burst damage after the control", "actor": "v",
+      "metric": "spell_damage_with_resist_total", "spell": 504869, "target": "dummy", "save_as": "control_burst"
+    },
+    { "action": "reset_cooldown", "actor": "v", "spell": 504867 },
+    { "action": "wait", "label": "Let the global cooldown clear", "ms": 1600 },
+    { "action": "set_aura", "label": "A Venomancer poison on the dummy again", "actor": "v", "spell": 805896, "stacks": 1, "target": "dummy", "caster": "v" },
+    {
+      "action": "snapshot", "label": "The tick amount of the poison Sepsis Bloom purges again", "actor": "dummy",
+      "metric": "aura_amount", "spell": 805896, "caster": "v", "save_as": "broken_tick"
+    },
+    { "action": "cast", "label": "Sepsis Bloom, to be broken by damage", "actor": "v", "spell": 504867, "target": "dummy" },
+    { "action": "assert", "label": "SETUP: the dummy is disoriented again", "actor": "dummy", "metric": "aura", "spell": 504867, "equals": 1, "within_ms": 1000 },
+    { "action": "assert", "label": "SETUP: Sepsis Bloom purged the poison again", "actor": "dummy", "metric": "aura", "spell": 805896, "equals": 0 },
+    { "action": "set_aura", "label": "A new poison whose first tick damages the disoriented dummy", "actor": "v", "spell": 805896, "stacks": 1, "target": "dummy", "caster": "v" },
+    {
+      "action": "assert", "label": "SETUP: the poison damage breaks the disorient long before its 6 s end", "actor": "dummy",
+      "metric": "aura", "spell": 504867, "equals": 0, "within_ms": 2500
+    },
+    {
+      "action": "assert", "label": "DISCRIMINATING: the broken disorient bursts", "actor": "v",
+      "metric": "spell_damage_count", "spell": 504869, "target": "dummy", "equals": 2, "within_ms": 1000
+    },
+    {
+      "action": "assert", "label": "DISCRIMINATING: the broken disorient's burst deals the poison's 6 remaining ticks",
+      "actor": "v", "metric": "spell_damage_with_resist_total", "spell": 504869, "target": "dummy",
+      "relative_to": "control_burst", "ratio_to": "broken_tick", "min": 5.9, "max": 6.1
+    }
+  ]
+}

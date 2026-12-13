@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "name": "Venomancer: only Carapace Crash, not Hivebreak, makes Slimy Stingers' Beetle Slime (#9899)",
+  "contract": "#9899 reports that Hivebreak creates the Beetle Slime pool (704347) like Carapace Crash. Slimy Stingers' tooltip (Spell.dbc 706001 Description[enUS]: '|cffffffffCarapace Crash|r now creates a pool of |cffffffffBeetle Slime|r under each enemy struck.@s:704347:0@') names Carapace Crash only. Replaces the scenario venomancer-9651-hivebreak-slimy-stingers (#9651, fixed by #9662), which asserted the opposite after #9662 widened AscensionVenomancerEvents.cpp's 706001 Check() from `Named(info,803199)` to `Any(info,{803193,803199})` on an unsourced live claim. Live Ascension combat logs (coa-log-history, 2026-05-16..08-31, the one Venomancer with Hivebreak, logs where Slimy Stingers is active) put a Beetle Slime aura within 2 s of an eligible hit at 40.0% for Carapace Crash (12059/30138) and 20.9% for Hivebreak (1043/5000), the background rate of abilities that never trigger it (Claw Strike 29.6%, Venomtip Poison 24.6%, Envenomed Weapons 22.1%). The Check() is back to `Named(info,803199)`. Spell.dbc: Hivebreak 803193 Effect[0] 2 (school damage), EffectImplicitTargetA[0] 6 (single enemy), DmgClass 2 (melee: melee_hit_rating and expertise_rating guarantee the hit), PowerType 1, ManaCost 200, CasterAuraSpell 803183 (Beetle Form). Carapace Crash 803199 EffectImplicitTargetA[0] 16 (area enemy around the caster), DmgClass 1 (magic: spell_hit_rating), ManaCost 250, CasterAuraSpell 803183. Beetle Slime 704347 ticks every 2000 ms, so the 5000 ms wait after the Hivebreak hit covers two ticks of a pool cast on that hit. No other Beetle Slime source is learned (Slimy 705998 is not). The Carapace Crash control on the same dummy proves the Slimy Stingers pool still lands.",
+  "timeout_ms": 60000,
+  "players": [
+    { "id": "v", "race": 1, "class": 29, "level": 60, "melee_hit_rating": 10000, "expertise_rating": 10000,
+      "spell_hit_rating": 10000 }
+  ],
+  "creatures": [
+    { "id": "d1", "owner": "v", "entry": 36, "level": 60, "health": 500000, "distance": 3 }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let spawn settle", "ms": 3000 },
+    { "action": "learn", "actor": "v", "spell": 706001 },
+    { "action": "learn", "actor": "v", "spell": 803193 },
+    { "action": "learn", "actor": "v", "spell": 803199 },
+    { "action": "learn", "actor": "v", "spell": 803183 },
+    { "action": "cast", "actor": "v", "spell": 803183, "label": "Enter Beetle Form: Hivebreak and Carapace Crash carry CasterAuraSpell 803183" },
+    { "action": "assert", "label": "SETUP: Beetle Form is active", "actor": "v", "metric": "aura", "spell": 803183, "equals": 1, "within_ms": 3000 },
+    { "action": "wait", "label": "Clear the GCD from entering Beetle Form", "ms": 1500 },
+    { "action": "assert", "label": "BASELINE: d1 has not taken any Beetle Slime damage yet",
+      "actor": "v", "metric": "spell_damage_count", "spell": 704347, "target": "d1", "equals": 0 },
+    { "action": "set_power", "actor": "v", "power": 1, "value": 1000, "label": "Fill Rage: Hivebreak costs ManaCost 200" },
+    { "action": "cast", "actor": "v", "spell": 803193, "target": "d1" },
+    { "action": "assert", "label": "SETUP: Hivebreak cast succeeded", "actor": "v",
+      "metric": "cast_failure", "spell": 803193, "equals": 0 },
+    { "action": "assert", "label": "SETUP: Hivebreak hit d1", "actor": "v",
+      "metric": "spell_damage_count", "spell": 803193, "target": "d1", "min": 1, "within_ms": 3000 },
+    { "action": "wait", "label": "Two Beetle Slime tick periods (2000 ms each) after the Hivebreak hit", "ms": 5000 },
+    { "action": "assert", "label": "DISCRIMINATING: Hivebreak leaves d1 without Beetle Slime damage", "actor": "v",
+      "metric": "spell_damage_count", "spell": 704347, "target": "d1", "equals": 0 },
+    { "action": "set_power", "actor": "v", "power": 1, "value": 1000, "label": "Fill Rage: Carapace Crash costs ManaCost 250" },
+    { "action": "cast", "actor": "v", "spell": 803199, "target": "d1" },
+    { "action": "assert", "label": "SETUP: Carapace Crash cast succeeded", "actor": "v",
+      "metric": "cast_failure", "spell": 803199, "equals": 0 },
+    { "action": "assert", "label": "SETUP: Carapace Crash hit d1", "actor": "v",
+      "metric": "spell_damage_count", "spell": 803199, "target": "d1", "min": 1, "within_ms": 3000 },
+    { "action": "assert", "label": "CONTROL: Carapace Crash still makes the Beetle Slime pool under d1", "actor": "v",
+      "metric": "spell_damage_count", "spell": 704347, "target": "d1", "min": 1, "within_ms": 5000 }
+  ]
+}

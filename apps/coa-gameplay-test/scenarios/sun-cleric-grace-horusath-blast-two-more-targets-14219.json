@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "name": "Sun Cleric: Grace makes Horusath Blast strike 2 additional targets (#14219)",
+  "contract": [
+    "#14219 (Grace part only): Grace 680650, Seraphim passive. Spell.dbc Effect[1] is SPELL_AURA_ADD_FLAT_MODIFIER,",
+    "MiscValue 17 (SPELLMOD_JUMP_TARGETS), BasePoints 1 + DieSides 1 = +2, EffectSpellClassMask word B 0x40 = Horusath",
+    "Blast (500154 to 572801, SpellFamilyName 33, SpellFamilyFlags[1] 0x40). The class contract turned that effect into",
+    "SPELL_AURA_DUMMY, so Horusath Blast kept its single target. Horusath Blast Effect[0] is SCHOOL_DAMAGE on",
+    "TARGET_UNIT_TARGET_ENEMY with ChainTarget 1; Spell::SelectImplicitChainTargets adds SPELLMOD_JUMP_TARGETS to the",
+    "chain count and Spell::SearchChainTargets jumps up to 10 yards for a magic spell (DmgClass 1). Four enemies stand",
+    "2 yards apart in front of the cleric, so a chain of any length up to 4 can form. Control: without Grace one cast",
+    "damages exactly 1 enemy (e3). Discriminating: with Grace one cast damages exactly 3 distinct enemies (1 + 2),",
+    "not 4: each jump takes the enemy nearest the last one, so e3, e5 and e7 each take one hit and e9 none; per-target",
+    "counts reject a chain that strikes one enemy twice. Spell hit rating removes misses so each chained target logs",
+    "its damage."
+  ],
+  "timeout_ms": 60000,
+  "location": {
+    "map": 1,
+    "x": -8914.41,
+    "y": -115.853,
+    "z": 82.3711,
+    "o": 0
+  },
+  "players": [
+    { "id": "cleric", "race": 1, "class": 27, "level": 60, "spell_hit_rating": 10000 }
+  ],
+  "creatures": [
+    { "id": "e3", "owner": "cleric", "entry": 299, "level": 60, "health": 500000, "distance": 3, "stationary": true },
+    { "id": "e5", "owner": "cleric", "entry": 299, "level": 60, "health": 500000, "distance": 5, "stationary": true },
+    { "id": "e7", "owner": "cleric", "entry": 299, "level": 60, "health": 500000, "distance": 7, "stationary": true },
+    { "id": "e9", "owner": "cleric", "entry": 299, "level": 60, "health": 500000, "distance": 9, "stationary": true }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let login and class synchronisation settle", "ms": 3000 },
+    { "action": "learn", "actor": "cleric", "spell": 500154 },
+    { "action": "assert", "label": "SETUP: the cleric has no Grace", "actor": "cleric", "metric": "aura", "spell": 680650, "equals": 0 },
+    { "action": "snapshot", "actor": "cleric", "metric": "spell_damage_count", "spell": 500154, "save_as": "control_hits" },
+    { "action": "cast", "actor": "cleric", "spell": 500154, "target": "e3" },
+    { "action": "wait", "ms": 1500 },
+    { "action": "assert", "label": "CONTROL: without Grace Horusath Blast damages one enemy", "actor": "cleric",
+      "metric": "spell_damage_count", "spell": 500154, "relative_to": "control_hits", "equals": 1 },
+    { "action": "assert", "label": "CONTROL: the one enemy is the primary target e3", "actor": "cleric",
+      "metric": "spell_damage_count", "spell": 500154, "target": "e3", "equals": 1 },
+    { "action": "assert", "label": "CONTROL: e5 takes no hit", "actor": "cleric",
+      "metric": "spell_damage_count", "spell": 500154, "target": "e5", "equals": 0 },
+    { "action": "assert", "label": "CONTROL: e7 takes no hit", "actor": "cleric",
+      "metric": "spell_damage_count", "spell": 500154, "target": "e7", "equals": 0 },
+    { "action": "assert", "label": "CONTROL: e9 takes no hit", "actor": "cleric",
+      "metric": "spell_damage_count", "spell": 500154, "target": "e9", "equals": 0 },
+
+    { "action": "learn", "actor": "cleric", "spell": 680650 },
+    { "action": "assert", "label": "SETUP: Grace is active", "actor": "cleric", "metric": "aura", "spell": 680650, "equals": 1, "within_ms": 2000 },
+    { "action": "reset_cooldown", "actor": "cleric", "spell": 500154 },
+    { "action": "snapshot", "actor": "cleric", "metric": "spell_damage_count", "spell": 500154, "save_as": "grace_hits" },
+    { "action": "cast", "actor": "cleric", "spell": 500154, "target": "e3", "ignore_gcd": true },
+    { "action": "wait", "ms": 1500 },
+    { "action": "assert", "label": "DISCRIMINATING: with Grace Horusath Blast damages 1 + 2 enemies", "actor": "cleric",
+      "metric": "spell_damage_count", "spell": 500154, "relative_to": "grace_hits", "equals": 3 },
+    { "action": "assert", "label": "DISCRIMINATING: the primary target e3 takes one more hit (2 with the control cast)", "actor": "cleric",
+      "metric": "spell_damage_count", "spell": 500154, "target": "e3", "equals": 2 },
+    { "action": "assert", "label": "DISCRIMINATING: the first jump strikes e5 once, the enemy nearest e3", "actor": "cleric",
+      "metric": "spell_damage_count", "spell": 500154, "target": "e5", "equals": 1 },
+    { "action": "assert", "label": "DISCRIMINATING: the second jump strikes e7 once, a third distinct enemy",
+      "actor": "cleric", "metric": "spell_damage_count", "spell": 500154, "target": "e7", "equals": 1 },
+    { "action": "assert", "label": "DISCRIMINATING: the chain stops at three enemies, e9 takes no hit", "actor": "cleric",
+      "metric": "spell_damage_count", "spell": 500154, "target": "e9", "equals": 0 }
+  ]
+}

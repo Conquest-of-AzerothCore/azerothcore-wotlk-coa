@@ -54,6 +54,18 @@ bool InEarthquake(Unit* caster, Unit* target)
     return false;
 }
 
+Milliseconds LeapAirTime(Player const* player, SpellInfo const* leap)
+{
+    if (leap)
+        for (SpellEffectInfo const& effect : leap->GetEffects())
+            if (effect.Effect == SPELL_EFFECT_LEAP_BACK)
+            {
+                double const verticalSpeed = effect.CalcValue(player) / 10.0;
+                return Milliseconds(std::max<int64>(1, int64(2000.0 * verticalSpeed / Movement::gravity)));
+            }
+    return 1ms;
+}
+
 Event Describe(Unit* owner, ProcEventInfo& event, uint32 talent)
 {
     Event result;
@@ -213,7 +225,7 @@ class aura_wildcard_skillcard_proc : public AuraScript
                 ObjectGuid const guid = player->GetGUID();
                 uint32 const map = player->GetMapId();
                 uint32 const instance = player->GetInstanceId();
-                Milliseconds const delay(std::max<int32>(1, player->movespline->Duration()));
+                Milliseconds const delay = LeapAirTime(player, event.GetSpellInfo());
                 player->m_Events.AddEventAtOffset([guid, map, instance]()
                 {
                     Player* current = ObjectAccessor::FindPlayer(guid);

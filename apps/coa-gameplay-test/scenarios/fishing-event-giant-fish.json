@@ -1,0 +1,146 @@
+{
+  "schema": 1,
+  "name": "Fishing events: a forced giant fish replaces the catch only when the fish lives in the zone",
+  "contract": [
+    "A giant fish event replaces the open-water catch with a single copy of its item and tells the angler which fish was hooked. The angler owns that loot, as with a stock catch.",
+    "The item must be part of the catch area's fishing loot: Goldshire (87) has no fishing loot of its own, so Elwynn Forest (12) and its reference 11000 decide; 15 Pound Mud Snapper (6295) is in it, Fishing Pole (6256) is not.",
+    "A giant fish that does not live in these waters is refused with a message and the stock catch stays.",
+    "hook_fish summons an owned, ready Fishing Bobber (35591) in front of the angler and use_gameobject runs the native catch in GameObject::Use, so the Fishing cast and the water check are not tested."
+  ],
+  "timeout_ms": 90000,
+  "location": {
+    "map": 0,
+    "x": -9617.06,
+    "y": -288.949,
+    "z": 57.3053,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "angler",
+      "race": 1,
+      "class": 22,
+      "level": 10,
+      "security": 2
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let login scripts settle",
+      "ms": 3000
+    },
+    {
+      "action": "set_skill",
+      "label": "SETUP: Fishing 75/75 makes every Elwynn catch succeed",
+      "actor": "angler",
+      "skill": 356,
+      "value": 75,
+      "maximum": 75
+    },
+    {
+      "action": "command",
+      "actor": "angler",
+      "command": ".fishingevent force giant 6295"
+    },
+    {
+      "action": "hook_fish",
+      "actor": "angler"
+    },
+    {
+      "action": "use_gameobject",
+      "actor": "angler",
+      "entry": 35591
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the angler is told a giant fish was hooked",
+      "actor": "angler",
+      "metric": "server_packet_contains",
+      "opcode": 150,
+      "row": 0,
+      "text": "You hooked a giant fish",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the angler owns the giant fish loot, so it counts as one item to collect",
+      "actor": "angler",
+      "metric": "loot_unlooted_count",
+      "equals": 1
+    },
+    {
+      "action": "loot_slot",
+      "actor": "angler",
+      "item": 6295
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the giant fish is the catch",
+      "actor": "angler",
+      "metric": "item_count",
+      "item": 6295,
+      "equals": 1
+    },
+    {
+      "action": "close_loot",
+      "actor": "angler"
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "command",
+      "actor": "angler",
+      "command": ".fishingevent force giant 6256"
+    },
+    {
+      "action": "hook_fish",
+      "actor": "angler"
+    },
+    {
+      "action": "use_gameobject",
+      "actor": "angler",
+      "entry": 35591
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "close_loot",
+      "actor": "angler"
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: a fish outside the zone's loot is refused",
+      "actor": "angler",
+      "metric": "server_packet_contains",
+      "opcode": 150,
+      "row": 0,
+      "text": "does not live in these waters",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the refused item is never handed out",
+      "actor": "angler",
+      "metric": "item_count",
+      "item": 6256,
+      "equals": 0
+    }
+  ]
+}

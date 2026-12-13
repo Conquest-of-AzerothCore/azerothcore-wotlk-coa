@@ -1,0 +1,718 @@
+{
+  "schema": 1,
+  "name": "Unmaker of Realities procs Hasty Strike from triggered hits (#14994)",
+  "contract": "Unmaker of Realities 706107 reads 'While Hasten is active the ally now has a $803382h% chance when they deal damage to strike the target an additional time equal to $803382s1% of the damage dealt' (803382 ProcChance 25, 30%). Live combat logs show Hasty Strike 803706 after about a quarter of a Hasten holder's hits from triggered spells too: Singularity Core 804437 74/347, Crystal Cannon 560134 49/193, Melt Reality 807570 21/64, Anomaly Spike 503826 7/35. The spell_proc row of Hasten 801304 (rev_20260919_40) had AttributesMask 0, so Aura::GetProcEffectMask (SpellAuras.cpp) returned 0 for every triggered proc spell; Spell::Spell gives Anomaly Spike, which carries SPELL_ATTR4_ALLOW_CAST_WHILE_CASTING (AttributesEx4 0x80), triggered cast flags even when the player casts it, so its hits never procced. The row now carries PROC_ATTR_TRIGGERED_CAN_PROC (2); spell_ascension_unmaker_of_realities still refuses Hasty Strike as its own trigger. A level-80 Chronomancer with 706107 and Hasten on itself (cast by itself, the striker being the Hasten holder) casts Anomaly Spike 40 times at a golem in blocks of ten. Hasten is removed and reapplied before each block, because set_aura on a present aura only sets its stack count and keeps the remaining duration, and is asserted still up after each block. Every spike must land. The fixture holds neither Fatebreaker nor Shifting Chaos and never swings, so the 40 spike hits are the only eligible hits (SETUP) and the Hasty Strike count follows Binomial(40, 0.25): it must lie in 1-22, which fails a correct server with probability 0.75^40 = 1.0e-5 (none) plus 1.2e-5 (above 22); before the fix the count was exactly 0. A window that wide cannot reliably reject a doubled proc, so the chance is then forced to 100% (spell_mod_mutant SPELLMOD_CHANCE_OF_SUCCESS +1000% on 801304) for 5 more spikes, which must add exactly 5 Hasty Strikes.",
+  "timeout_ms": 90000,
+  "location": {
+    "map": 0,
+    "x": -8917.41,
+    "y": -115.853,
+    "z": 82.3711,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "chrono",
+      "race": 1,
+      "class": 22,
+      "level": 80,
+      "spell_hit_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "golem",
+      "owner": "chrono",
+      "entry": 36,
+      "level": 80,
+      "health": 1000000,
+      "distance": 5
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let spawn AI and level scaling settle",
+      "ms": 5000
+    },
+    {
+      "action": "learn",
+      "label": "Increased Spell Penetration 68 and 38 remove the level-80 target's monster resistance, so every spike lands for damage",
+      "actor": "chrono",
+      "spell": 56399
+    },
+    {
+      "action": "learn",
+      "actor": "chrono",
+      "spell": 26175
+    },
+    {
+      "action": "learn",
+      "actor": "chrono",
+      "spell": 503826
+    },
+    {
+      "action": "learn",
+      "actor": "chrono",
+      "spell": 706107
+    },
+    {
+      "action": "set_aura",
+      "label": "Hasten on the Chronomancer, cast by the Chronomancer, with its full 12 sec for spikes 1-10",
+      "actor": "chrono",
+      "spell": 801304,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Hasten is up",
+      "actor": "chrono",
+      "metric": "aura",
+      "spell": 801304,
+      "equals": 1
+    },
+    {
+      "action": "cast",
+      "actor": "chrono",
+      "spell": 503826,
+      "target": "golem"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "cast",
+      "actor": "chrono",
+      "spell": 503826,
+      "target": "golem"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "cast",
+      "actor": "chrono",
+      "spell": 503826,
+      "target": "golem"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "cast",
+      "actor": "chrono",
+      "spell": 503826,
+      "target": "golem"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "cast",
+      "actor": "chrono",
+      "spell": 503826,
+      "target": "golem"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "cast",
+      "actor": "chrono",
+      "spell": 503826,
+      "target": "golem"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "cast",
+      "actor": "chrono",
+      "spell": 503826,
+      "target": "golem"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "cast",
+      "actor": "chrono",
+      "spell": 503826,
+      "target": "golem"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "cast",
+      "actor": "chrono",
+      "spell": 503826,
+      "target": "golem"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "cast",
+      "actor": "chrono",
+      "spell": 503826,
+      "target": "golem"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Hasten lasted through spikes 1-10",
+      "actor": "chrono",
+      "metric": "aura",
+      "spell": 801304,
+      "equals": 1
+    },
+    {
+      "action": "set_aura",
+      "label": "Remove Hasten: set_aura on a present aura only sets its stack count and keeps its remaining duration",
+      "actor": "chrono",
+      "spell": 801304,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "Reapply Hasten, cast by the Chronomancer, with its full 12 sec for spikes 11-20",
+      "actor": "chrono",
+      "spell": 801304,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "chrono",
+      "spell": 503826,
+      "target": "golem"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "cast",
+      "actor": "chrono",
+      "spell": 503826,
+      "target": "golem"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "cast",
+      "actor": "chrono",
+      "spell": 503826,
+      "target": "golem"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "cast",
+      "actor": "chrono",
+      "spell": 503826,
+      "target": "golem"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "cast",
+      "actor": "chrono",
+      "spell": 503826,
+      "target": "golem"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "cast",
+      "actor": "chrono",
+      "spell": 503826,
+      "target": "golem"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "cast",
+      "actor": "chrono",
+      "spell": 503826,
+      "target": "golem"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "cast",
+      "actor": "chrono",
+      "spell": 503826,
+      "target": "golem"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "cast",
+      "actor": "chrono",
+      "spell": 503826,
+      "target": "golem"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "cast",
+      "actor": "chrono",
+      "spell": 503826,
+      "target": "golem"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Hasten lasted through spikes 11-20",
+      "actor": "chrono",
+      "metric": "aura",
+      "spell": 801304,
+      "equals": 1
+    },
+    {
+      "action": "set_aura",
+      "label": "Remove Hasten: set_aura on a present aura only sets its stack count and keeps its remaining duration",
+      "actor": "chrono",
+      "spell": 801304,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "Reapply Hasten, cast by the Chronomancer, with its full 12 sec for spikes 21-30",
+      "actor": "chrono",
+      "spell": 801304,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "chrono",
+      "spell": 503826,
+      "target": "golem"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "cast",
+      "actor": "chrono",
+      "spell": 503826,
+      "target": "golem"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "cast",
+      "actor": "chrono",
+      "spell": 503826,
+      "target": "golem"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "cast",
+      "actor": "chrono",
+      "spell": 503826,
+      "target": "golem"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "cast",
+      "actor": "chrono",
+      "spell": 503826,
+      "target": "golem"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "cast",
+      "actor": "chrono",
+      "spell": 503826,
+      "target": "golem"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "cast",
+      "actor": "chrono",
+      "spell": 503826,
+      "target": "golem"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "cast",
+      "actor": "chrono",
+      "spell": 503826,
+      "target": "golem"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "cast",
+      "actor": "chrono",
+      "spell": 503826,
+      "target": "golem"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "cast",
+      "actor": "chrono",
+      "spell": 503826,
+      "target": "golem"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Hasten lasted through spikes 21-30",
+      "actor": "chrono",
+      "metric": "aura",
+      "spell": 801304,
+      "equals": 1
+    },
+    {
+      "action": "set_aura",
+      "label": "Remove Hasten: set_aura on a present aura only sets its stack count and keeps its remaining duration",
+      "actor": "chrono",
+      "spell": 801304,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "Reapply Hasten, cast by the Chronomancer, with its full 12 sec for spikes 31-40",
+      "actor": "chrono",
+      "spell": 801304,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "chrono",
+      "spell": 503826,
+      "target": "golem"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "cast",
+      "actor": "chrono",
+      "spell": 503826,
+      "target": "golem"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "cast",
+      "actor": "chrono",
+      "spell": 503826,
+      "target": "golem"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "cast",
+      "actor": "chrono",
+      "spell": 503826,
+      "target": "golem"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "cast",
+      "actor": "chrono",
+      "spell": 503826,
+      "target": "golem"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "cast",
+      "actor": "chrono",
+      "spell": 503826,
+      "target": "golem"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "cast",
+      "actor": "chrono",
+      "spell": 503826,
+      "target": "golem"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "cast",
+      "actor": "chrono",
+      "spell": 503826,
+      "target": "golem"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "cast",
+      "actor": "chrono",
+      "spell": 503826,
+      "target": "golem"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "cast",
+      "actor": "chrono",
+      "spell": 503826,
+      "target": "golem"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Hasten lasted through spikes 31-40",
+      "actor": "chrono",
+      "metric": "aura",
+      "spell": 801304,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: all 40 Anomaly Spikes hit the golem",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 503826,
+      "target": "golem",
+      "equals": 40,
+      "within_ms": 3000
+    },
+    {
+      "action": "wait",
+      "label": "Let the last Hasty Strike land",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: no Fatebreaker hit (504725), an eligible triggered hit the fixture does not hold",
+      "actor": "chrono",
+      "metric": "spell_cast_count",
+      "spell": 504725,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: no Shifting Chaos blast (801269), an eligible triggered hit the fixture does not hold",
+      "actor": "chrono",
+      "metric": "spell_cast_count",
+      "spell": 801269,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: no melee swing, so the 40 spike hits are the only eligible hits",
+      "actor": "chrono",
+      "metric": "melee_attack_count",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Anomaly Spike, a triggered cast (SPELL_ATTR4_ALLOW_CAST_WHILE_CASTING), procs Hasty Strike; Binomial(40, 0.25) gives 1-22 except with probability 1.0e-5 (none) + 1.2e-5 (above 22)",
+      "actor": "chrono",
+      "metric": "spell_cast_count",
+      "spell": 803706,
+      "min": 1,
+      "max": 22
+    },
+    {
+      "action": "assert",
+      "label": "Every Hasty Strike lands on the struck golem, within the same 1-22 window",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 803706,
+      "target": "golem",
+      "min": 1,
+      "within_ms": 2000,
+      "max": 22
+    },
+    {
+      "action": "snapshot",
+      "actor": "chrono",
+      "metric": "spell_cast_count",
+      "spell": 803706,
+      "save_as": "hasty_strikes_natural"
+    },
+    {
+      "action": "spell_mod_mutant",
+      "label": "Force Hasten's 25% Hasty Strike chance to 100%",
+      "actor": "chrono",
+      "spell": 801304,
+      "op": 18,
+      "percent": 1000
+    },
+    {
+      "action": "set_aura",
+      "label": "Remove Hasten: set_aura on a present aura only sets its stack count and keeps its remaining duration",
+      "actor": "chrono",
+      "spell": 801304,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "Reapply Hasten, cast by the Chronomancer, with its full 12 sec for spikes 41-45",
+      "actor": "chrono",
+      "spell": 801304,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "chrono",
+      "spell": 503826,
+      "target": "golem"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "cast",
+      "actor": "chrono",
+      "spell": 503826,
+      "target": "golem"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "cast",
+      "actor": "chrono",
+      "spell": 503826,
+      "target": "golem"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "cast",
+      "actor": "chrono",
+      "spell": 503826,
+      "target": "golem"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "cast",
+      "actor": "chrono",
+      "spell": 503826,
+      "target": "golem"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Hasten lasted through spikes 41-45",
+      "actor": "chrono",
+      "metric": "aura",
+      "spell": 801304,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: all 45 Anomaly Spikes hit the golem",
+      "actor": "chrono",
+      "metric": "spell_damage_count",
+      "spell": 503826,
+      "target": "golem",
+      "equals": 45,
+      "within_ms": 3000
+    },
+    {
+      "action": "wait",
+      "label": "Let the last forced Hasty Strike land",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: with every roll forced, each of the 5 spike hits procs exactly one Hasty Strike (a doubled proc reads 10)",
+      "actor": "chrono",
+      "metric": "spell_cast_count",
+      "spell": 803706,
+      "relative_to": "hasty_strikes_natural",
+      "equals": 5
+    }
+  ]
+}

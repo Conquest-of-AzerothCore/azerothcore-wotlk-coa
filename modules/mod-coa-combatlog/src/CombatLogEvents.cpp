@@ -455,6 +455,12 @@ namespace
             .Unsigned("abs", ev.absorbed).Bit("crit", ev.crit);
     }
 
+    void Write(JsonWriter& json, AbsorbEvent const& ev)
+    {
+        json.OptionalGuid("s", ev.source).Guid("d", ev.target).Unsigned("sp", ev.spellId)
+            .Unsigned("amt", ev.amount).OptionalGuid("src", ev.attacker).Unsigned("asp", ev.attackSpellId);
+    }
+
     void Write(JsonWriter& json, AuraEvent const& ev)
     {
         json.OptionalGuid("s", ev.source).Guid("d", ev.target).Unsigned("sp", ev.spellId)
@@ -482,6 +488,26 @@ namespace
     void Write(JsonWriter& json, DeathEvent const& ev)
     {
         json.Guid("d", ev.target).OptionalGuid("k", ev.killer);
+    }
+
+    void Write(JsonWriter& json, UnitStateEvent const& ev)
+    {
+        json.Guid("g", ev.guid).Unsigned("hp", ev.health).Unsigned("mhp", ev.maxHealth).Raw("pw");
+        json.AppendRaw('[');
+        for (std::size_t i = 0; i < ev.powerCount; ++i)
+        {
+            PowerValue const& power = ev.powers[i];
+            if (i)
+                json.AppendRaw(',');
+            json.AppendRaw('[');
+            json.AppendUnsigned(power.type);
+            json.AppendRaw(',');
+            json.AppendUnsigned(power.current);
+            json.AppendRaw(',');
+            json.AppendUnsigned(power.maximum);
+            json.AppendRaw(']');
+        }
+        json.AppendRaw(']');
     }
 
     void Write(JsonWriter& json, EndEvent const& ev)
@@ -512,6 +538,8 @@ namespace
             return "miss";
         else if constexpr (std::is_same_v<T, HealEvent>)
             return "heal";
+        else if constexpr (std::is_same_v<T, AbsorbEvent>)
+            return "abs";
         else if constexpr (std::is_same_v<T, AuraEvent>)
             return "aura";
         else if constexpr (std::is_same_v<T, CastEvent>)
@@ -522,6 +550,8 @@ namespace
             return "pwr";
         else if constexpr (std::is_same_v<T, DeathEvent>)
             return "death";
+        else if constexpr (std::is_same_v<T, UnitStateEvent>)
+            return "state";
         else
             return "end";
     }

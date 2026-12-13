@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "name": "Chronomancer: Temporal Restoration buff text follows Infinite Guard (#10878, #15341)",
+  "contract": [
+    "#10878, #15341: Temporal Restoration 680456 (Effect[0] aura 219 and Effect[1] aura 134, EffectBasePoints 24 + 1 = 25 each) is doubled by Infinite Guard 574312 (Effect[0] aura 108 SPELLMOD_ALL_EFFECTS, EffectBasePoints 99 + 1 = +100%, class mask word 2 0x4000000, which 680456 carries); the server applies 50%/50% (chronomancer-infinite-guard, chronomancer-infinite-guard-live-buffs-11117) and the spellbook Description shows it, but the buff ToolTip '$s2% of your mana regeneration continues in combat. Mana regeneration increased by $s1% of your Spirit.' renders 25%/25%. The server cannot send aura amounts in 3.3.5 (AuraApplication::BuildUpdatePacket). coa_client_spell_description row 680456 streams the Spell.dbc Description unchanged and a ToolTip whose values read $s*(100+$574312s1)/100 when 574312 is known ($?s574312) and $s otherwise; the multiplier comes from 574312's own effect value, no number is written in. Rendered client text is outside the harness."
+  ],
+  "timeout_ms": 60000,
+  "players": [
+    {
+      "id": "chrono",
+      "race": 1,
+      "class": 22,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 7000
+    },
+    {
+      "action": "assert",
+      "label": "The Temporal Restoration row is emitted",
+      "actor": "chrono",
+      "metric": "server_packets",
+      "opcode": 2346,
+      "row": 680456,
+      "min": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the buff text shows the Infinite Guard values when 574312 is known",
+      "actor": "chrono",
+      "metric": "server_packet_contains",
+      "opcode": 2346,
+      "row": 680456,
+      "text": "$?s574312[${$s2*(100+$574312s1)/100}][$s2]% of your mana regeneration continues in combat. Mana regeneration increased by $?s574312[${$s1*(100+$574312s1)/100}][$s1]% of your Spirit.",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The Description stays the Spell.dbc text",
+      "actor": "chrono",
+      "metric": "server_packet_contains",
+      "opcode": 2346,
+      "row": 680456,
+      "text": "Surround yourself with restorative magic for $d, allows $s2% of your mana regeneration to continue during combat and increases your mana regeneration by $s1% of your Spirit.",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The unconditional Spell.dbc buff text is gone",
+      "actor": "chrono",
+      "metric": "server_packet_contains",
+      "opcode": 2346,
+      "row": 680456,
+      "text": "$s2% of your mana regeneration continues in combat. Mana regeneration increased by $s1% of your Spirit.",
+      "equals": 0
+    }
+  ]
+}

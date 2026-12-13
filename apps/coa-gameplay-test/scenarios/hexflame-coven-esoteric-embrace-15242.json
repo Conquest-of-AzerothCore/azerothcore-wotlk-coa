@@ -1,0 +1,92 @@
+{
+  "schema": 1,
+  "name": "Esoteric Rites of the Hexflame Coven set box includes Esoteric Embrace backpack (#15242)",
+  "contract": "VanityCollection.dbc row 64803 for Esoteric Embrace of the Hexflame Coven (298154) states it is part of the Esoteric Rites of the Hexflame Coven set (box 298082), and its individual Vanity Store price is 0, but ethereal_bazaar_set_cache listed only the nine armor pieces (idx 0-8). rev_20261209_15242 adds (298082, 298154, 9, 1). Expected: opening box 298082 hands out the armor pieces and backpack 298154, and consumes the box.",
+  "timeout_ms": 60000,
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 29,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let login hooks settle",
+      "ms": 3000
+    },
+    {
+      "action": "add_item",
+      "actor": "p",
+      "item": 298082
+    },
+    {
+      "action": "add_item",
+      "label": "An 18-slot bag for the ten pieces",
+      "actor": "p",
+      "item": 14156
+    },
+    {
+      "action": "equip",
+      "actor": "p",
+      "item": 14156,
+      "slot": 19
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: at least ten slots are free",
+      "actor": "p",
+      "metric": "free_inventory_slots",
+      "min": 10
+    },
+    {
+      "action": "use_item",
+      "label": "Open the Esoteric Rites of the Hexflame Coven set box",
+      "actor": "p",
+      "item": 298082,
+      "spell": 60034
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "the set box opens without being refused",
+      "actor": "p",
+      "metric": "cast_failure",
+      "spell": 60034,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Esoteric Embrace backpack 298154 is handed out",
+      "actor": "p",
+      "metric": "item_count",
+      "item": 298154,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "the Esoteric Altar 298094 is handed out",
+      "actor": "p",
+      "metric": "item_count",
+      "item": 298094,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "the set box itself is consumed",
+      "actor": "p",
+      "metric": "item_count",
+      "item": 298082,
+      "equals": 0
+    }
+  ]
+}

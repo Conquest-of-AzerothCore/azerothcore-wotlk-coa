@@ -4269,11 +4269,41 @@
   },
   {
     "spell": 712459,
-    "clause": "Create a magic edict with an ally, increasing their spell power by $s1.",
-    "labels": [
-      "712459 behaviour_metric_delta sp_ally"
+    "clause": "Increase the spell power of all party and raid members within $a1 yds by $s1 for $d.",
+    "dbc_clause": "Create a magic edict with an ally, increasing their spell power by $s1.",
+    "claims": [
+      {
+        "claim": "Increase the spell power of all party and raid members by $s1",
+        "labels": [
+          "712459 effect_value e0 #1",
+          "712459 aura_amount e0 #1",
+          "712459 behaviour_metric_delta sp_ally"
+        ]
+      },
+      {
+        "claim": "within $a1 yds",
+        "labels": [
+          "712459 effect_radius e0 #0"
+        ]
+      },
+      {
+        "claim": "for $d",
+        "labels": [
+          "712459 aura_duration_ms #2"
+        ]
+      }
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261210_40_venomancer_client_texts_3.sql",
+      "commit": "0bc0f40998",
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner go for the #14498 client text (owner decision, 2026-12-10, Venomancer batch 1): Greater Toxic Pheromones 712459 buffs every party and raid member within 20 yd (TARGET_UNIT_CASTER_AREA_RAID, SpellRadius 9) but carried the single-ally text of Toxic Pheromones; the streamed text follows Greater Beetle Pheromones 803657 and takes $a1, $s1 and $d from Spell.dbc (rev_20261210_40_venomancer_client_texts_3.sql).",
+      "spell": 712459,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 712480,
@@ -5031,12 +5061,19 @@
   },
   {
     "spell": 800910,
-    "clause": "Apply Wilt and Spore to up to $i enemies at target location",
+    "clause": "Apply Wilt and Spore to up to $?s706956[10][$i] enemies at target location",
+    "dbc_clause": "Apply Wilt and Spore to up to $i enemies at target location",
     "claims": [
       {
-        "claim": "to up to $i enemies at target location",
+        "claim": "to up to $?s706956[10][$i] enemies at target location: $i without Prophetic Speaker",
         "labels": [
           "800910 behaviour_metric_delta decay_cap"
+        ]
+      },
+      {
+        "claim": "to up to $?s706956[10][$i] enemies at target location: 10 with Prophetic Speaker",
+        "labels": [
+          "706956 behaviour_metric_delta decay_targets"
         ]
       },
       {
@@ -5055,11 +5092,11 @@
     "kind": "claim",
     "text_source": {
       "table": "coa_client_spell_description",
-      "file": "rev_20261202_40_venomancer_client_texts_2.sql",
-      "commit": null,
+      "file": "rev_20261210_40_venomancer_client_texts_3.sql",
+      "commit": "0bc0f40998",
       "pr": null,
       "basis": "owner_ruling",
-      "ruling": "Owner ruling O-25 (O-11/Q-v-5, 2026-12-02, Venomancer ADR 0034): Decay 800910 applies the CoA level curve (SpellDescriptionVariables id 182 inlined with $pl because 800910 has SpellDescriptionVariableID 0) to Mushroom 504543 (rev_20261202_40_venomancer_client_texts_2.sql).",
+      "ruling": "Owner go for the #14757 client text (owner decision, 2026-12-10, Venomancer batch 1): Decay 800910 states $?s706956[10][$i] targets because Prophetic Speaker 706956 adds its $s2 (5) to MaxAffectedTargets 5 through SPELLMOD_MAX_TARGETS, which the server never sends to the client (rev_20261210_40_venomancer_client_texts_3.sql). The rest of the row keeps owner ruling O-25 (O-11/Q-v-5, 2026-12-02, Venomancer ADR 0034).",
       "spell": 800910,
       "dbc_differs": "Description differs from Spell.dbc"
     }
@@ -5084,8 +5121,8 @@
     "kind": "claim",
     "text_source": {
       "table": "coa_client_spell_description",
-      "file": "rev_20261202_40_venomancer_client_texts_2.sql",
-      "commit": null,
+      "file": "rev_20261210_40_venomancer_client_texts_3.sql",
+      "commit": "0bc0f40998",
       "pr": null,
       "basis": "owner_ruling",
       "ruling": "Owner ruling O-25 (O-11/Q-v-5, 2026-12-02, Venomancer ADR 0034): Decay 800910 applies the CoA level curve (SpellDescriptionVariables id 182 inlined with $pl because 800910 has SpellDescriptionVariableID 0) to Mushroom 504543 (rev_20261202_40_venomancer_client_texts_2.sql).",
@@ -5104,8 +5141,8 @@
     "dbc_clause": "dealing ${$504543m1+$504543ppl1+$spn*.25} Nature damage to nearby enemies.",
     "text_source": {
       "table": "coa_client_spell_description",
-      "file": "rev_20261202_40_venomancer_client_texts_2.sql",
-      "commit": null,
+      "file": "rev_20261210_40_venomancer_client_texts_3.sql",
+      "commit": "0bc0f40998",
       "pr": null,
       "basis": "owner_ruling",
       "ruling": "Owner ruling O-25 (O-11/Q-v-5, 2026-12-02, Venomancer ADR 0034): Decay 800910 applies the CoA level curve (SpellDescriptionVariables id 182 inlined with $pl because 800910 has SpellDescriptionVariableID 0) to Mushroom 504543 (rev_20261202_40_venomancer_client_texts_2.sql).",

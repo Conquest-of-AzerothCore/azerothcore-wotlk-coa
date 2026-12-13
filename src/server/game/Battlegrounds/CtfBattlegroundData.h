@@ -24,6 +24,7 @@ namespace Ctf
         TeamId Team;
         Position Pos;
         std::array<float, 4> Rotation;
+        uint16 DespawnAfterSeconds = 15;
     };
 
     struct MapData

@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "name": "Heartstopper allows one Stake per Purifier's Edge, not every Stake for 8 sec (#11889)",
+  "contract": [
+    "Heartstopper 680540: 'Casting Purifier's Edge or Fiery Judgement now allows the use of Stake within $681295d",
+    "regardless of the target's health percentage.' 681295 is an 8 s SPELL_AURA_ABILITY_IGNORE_AURASTATE aura on the",
+    "Stake mask with no charges, so the text alone does not say whether the window is single-use. Archived live",
+    "combat logs (2026-07-12, the only live Heartstopper user) show 75 applications of 681295 and 32 Stake casts, each",
+    "inside a window, and 681295 was removed within 0.09 s of every one of the 32 Stakes; no window held a second",
+    "Stake, the others ended by expiry. Expected: at full target health Stake is refused (111,",
+    "SPELL_FAILED_TARGET_AURASTATE) without the window, accepted once after Purifier's Edge 802434, which removes",
+    "681295, and refused again for a second Stake well inside the 8 s. Stake below 35% health stays usable."
+  ],
+  "timeout_ms": 90000,
+  "players": [
+    {"id": "hunter", "race": 1, "class": 15, "level": 60, "melee_hit_rating": 10000, "expertise_rating": 10000}
+  ],
+  "creatures": [
+    {"id": "dummy", "owner": "hunter", "entry": 36, "level": 60, "health": 50000000, "distance": 3, "stationary": true}
+  ],
+  "steps": [
+    {"action": "wait", "label": "Let level scaling settle", "ms": 5000},
+    {"action": "learn", "label": "Dual Wield", "actor": "hunter", "spell": 674},
+    {"action": "add_item", "actor": "hunter", "item": 2027, "count": 2},
+    {"action": "equip", "actor": "hunter", "item": 2027, "slot": 15},
+    {"action": "equip", "actor": "hunter", "item": 2027, "slot": 16},
+    {"action": "wait", "label": "Let the weapon swap cooldown expire", "ms": 2000},
+    {"action": "learn", "label": "Purifier's Edge", "actor": "hunter", "spell": 802434},
+    {"action": "learn", "label": "Stake", "actor": "hunter", "spell": 681350},
+    {"action": "learn", "label": "Heartstopper", "actor": "hunter", "spell": 680540},
+    {"action": "cast", "label": "Stake at full health without the window", "actor": "hunter", "spell": 681350, "target": "dummy"},
+    {"action": "assert", "label": "Control: Stake is refused above 35% health without Heartstopper", "actor": "hunter", "metric": "cast_failure", "spell": 681350, "equals": 111, "within_ms": 1000},
+    {"action": "cast", "label": "Purifier's Edge", "actor": "hunter", "spell": 802434, "target": "dummy"},
+    {"action": "assert", "label": "SETUP: Purifier's Edge opens the Heartstopper window", "actor": "hunter", "metric": "aura", "spell": 681295, "equals": 1, "within_ms": 1000},
+    {"action": "wait", "label": "Global cooldown", "ms": 1600},
+    {"action": "cast", "label": "First Stake in the window", "actor": "hunter", "spell": 681350, "target": "dummy"},
+    {"action": "wait", "ms": 300},
+    {"action": "assert", "label": "The first Stake at full health is accepted", "actor": "hunter", "metric": "cast_failure", "spell": 681350, "equals": 0},
+    {"action": "assert", "label": "DISCRIMINATING: the Stake consumes the Heartstopper window", "actor": "hunter", "metric": "aura", "spell": 681295, "equals": 0},
+    {"action": "wait", "label": "Global cooldown, still well inside the 8 sec window", "ms": 1600},
+    {"action": "cast", "label": "Second Stake at full health", "actor": "hunter", "spell": 681350, "target": "dummy"},
+    {"action": "assert", "label": "DISCRIMINATING: a second Stake in the same window is refused", "actor": "hunter", "metric": "cast_failure", "spell": 681350, "equals": 111, "within_ms": 1000},
+    {"action": "set_health_pct", "label": "The dummy drops to 30% health", "actor": "hunter", "target": "dummy", "pct": 30},
+    {"action": "cast", "label": "Stake below 35% health", "actor": "hunter", "spell": 681350, "target": "dummy"},
+    {"action": "wait", "ms": 300},
+    {"action": "assert", "label": "Control: Stake below 35% health is still accepted", "actor": "hunter", "metric": "cast_failure", "spell": 681350, "equals": 0}
+  ]
+}

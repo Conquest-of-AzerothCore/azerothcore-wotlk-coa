@@ -28,15 +28,19 @@
   touched spell, aura or stat path; a shared core file (`Unit.cpp`, `StatSystem.cpp`, `SpellMgr`, …) reruns the
   affected suite.
 - Finished classes: when the diff touches a shared engine file, a shared CoA file or a finished class's own files,
-  the `source` stage prints a `conformance.py rerun` command (also in `report.json`, `conformance_reruns`): every
-  finished class for an engine or shared file, `--class N` for that class's own files. Run the printed command; it
-  calls `verify_all.py` itself, so it is a `verify_all.py` selection and agrees with the rule above. The
-  engine-file rerun is required, the class-file rerun advisory
-  ([14.5](../../docs/coa/class-conformance.md#145-guards-for-finished-classes)).
-  `rerun --short` is a regression screen: it does not replace the printed long rerun until the owner changes 14.5.
-  Read its `SHORT:` line, not the exit status alone (unchanged code currently ends `RERUN: REVIEW`); a `flagged and
-  confirmed` family is a regression to investigate. Never use short-rerun outputs as a class's count of record
-  ([README](../../apps/coa-gameplay-test/conformance/README.md#short-rerun)).
+  the `source` stage prints a `conformance.py rerun --short` command (also in `report.json`, `conformance_reruns`).
+  Apply strict-necessity triage ([14.5](../../docs/coa/class-conformance.md#145-guards-for-finished-classes), ADR 1705)
+  and record the tier and factual justification in the PR:
+  - Tier 0 (out-of-scope telemetry/opt-in hooks, Battleground/Challenge/instance-only logic, PvP-only items,
+    non-combat edits): skip with no owner waiver needed.
+  - Tier 1 (guarded/bounded to `<= 4` finished classes): run targeted scenarios or `--class N --short` only.
+  - Tier 2 (combat, stat, or spell pipeline affecting `> 4` finished classes — unguarded or guarded — or unbounded
+    scope): run the printed `conformance.py rerun --short --records <clone>/records.json` screen (never a full long
+    rerun per PR).
+  - Finished-class own CoA files stay advisory (`verify_all` focused filters or `--class N --short`).
+  Read `--short`'s `SHORT:` line, not the exit status alone (unchanged code ends `RERUN: REVIEW`); a
+  `flagged and confirmed` family is a regression to investigate. Never use short-rerun outputs as a class's count of
+  record ([README](../../apps/coa-gameplay-test/conformance/README.md#short-rerun)).
 - Leave `--jobs` unset: the default is the CPU count, and fewer jobs only slow the build (a measured replay of
   1,416 compiles took 700 s at `--jobs 6` against 549 s at 10 or 14).
 - The `codestyle-cpp.py`/`codestyle-sql.py --files` linters are separate; still run them on changed C++ and SQL.

@@ -18,6 +18,7 @@
 #ifndef ACORE_UNITAI_H
 #define ACORE_UNITAI_H
 
+#include "ClassDeviceTargeting.h"
 #include "Containers.h"
 #include "Define.h"
 #include "Unit.h"
@@ -307,6 +308,8 @@ public:
                 targetList.push_back(ref->GetVictim());
             }
         }
+
+        ClassDevice::RemoveIgnored(me, targetList);
 
         // shortcut: the list isn't gonna get any larger
         if (targetList.size() <= position)

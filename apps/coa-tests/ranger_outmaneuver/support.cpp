@@ -27,12 +27,13 @@ struct AuraScript
     Unit* caster = nullptr;
     Unit* fixtureTarget = nullptr;
     Aura* aura = nullptr;
-    Hook AfterEffectRemove, DoCheckProc, OnEffectProc;
+    Hook AfterEffectRemove, DoCheckProc, OnEffectProc, DoEffectCalcPeriodic, OnEffectPeriodic;
     virtual void Register() { }
     Unit* GetCaster() { return caster; }
     Unit* GetTarget() { return fixtureTarget; }
     Aura* GetAura() { return aura; }
     void PreventDefaultAction() { }
+    void Remove() { fixtureTarget->RemoveAurasDueToSpell(aura->id, aura->caster); }
 };
 struct AllSpellScript
 {
@@ -47,6 +48,8 @@ struct GlobalScript
 };
 #define PrepareAuraScript(name)
 #define AuraEffectRemoveFn(...) 0
+#define AuraEffectCalcPeriodicFn(...) 0
+#define AuraEffectPeriodicFn(...) 0
 #define AuraCheckProcFn(...) 0
 #define AuraEffectProcFn(...) 0
 #define SpellCastFn(...) 0

@@ -148,7 +148,7 @@ void MarkVoidTouched(Player* player, Unit* healed)
 }
 void SetHelper(Player* player, uint32 id, bool enabled)
 {
-    if (enabled && !player->HasAura(id))
+    if (enabled && !player->HasAura(id) && State(player).removingAura != id)
         Cast(player, player, id);
     else if (!enabled)
         player->RemoveAurasDueToSpell(id);

@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "name": "Blessing of Kings increases the Sun Cleric's healing received by 6% (#14219)",
+  "contract": [
+    "Owner ruling Q-scl-4 = B (2026-12-10) for #14219: Blessing of Kings 561327 (Seraphim talent, passive) applies",
+    "its DBC effect 0 while the talent is known. Spell.dbc gives effect 0 as SPELL_EFFECT_DUMMY carrying",
+    "ApplyAuraName 118 SPELL_AURA_MOD_HEALING_PCT, BasePoints 5 (DieSides 1, so 6), MiscValue 127, target the",
+    "caster, and the buff text 'Healing received increased by ${$w1}%'. A dummy effect applies no aura, so the",
+    "contract turns effect 0 into SPELL_EFFECT_APPLY_AURA and the native aura carries the DBC amount. Effect 1",
+    "(the critical-strike cooldown proc) is unchanged. spell_healing_taken runs a fixed 1000-point heal through",
+    "Unit::SpellHealingBonusTaken on the cleric: 1060 with the talent, 1000 without it, so the ratio is 1.06."
+  ],
+  "timeout_ms": 60000,
+  "players": [
+    { "id": "cleric", "race": 1, "class": 27, "level": 60 }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let login settle", "ms": 2000 },
+    { "action": "assert", "label": "SETUP: Blessing of Kings is not known yet", "actor": "cleric", "metric": "aura", "spell": 561327, "equals": 0 },
+    { "action": "snapshot", "label": "Fixed heal on the cleric without the talent", "actor": "cleric", "metric": "spell_healing_taken", "spell": 2050, "target": "cleric", "save_as": "without_talent" },
+    { "action": "learn", "actor": "cleric", "spell": 561327 },
+    { "action": "assert", "label": "Blessing of Kings is active", "actor": "cleric", "metric": "aura", "spell": 561327, "equals": 1, "within_ms": 2000 },
+    { "action": "assert", "label": "Effect 0 carries the DBC amount (BasePoints 5 + 1)", "actor": "cleric", "metric": "aura_amount", "spell": 561327, "effect": 0, "equals": 6 },
+    { "action": "assert", "label": "DISCRIMINATING: the same heal is 6% larger with the talent", "actor": "cleric", "metric": "spell_healing_taken", "spell": 2050, "target": "cleric", "ratio_to": "without_talent", "min": 1.059, "max": 1.061 },
+    { "action": "unlearn", "actor": "cleric", "spell": 561327 },
+    { "action": "assert", "label": "Blessing of Kings is gone", "actor": "cleric", "metric": "aura", "spell": 561327, "equals": 0, "within_ms": 2000 },
+    { "action": "assert", "label": "CONTROL: without the talent the heal is back to its base amount", "actor": "cleric", "metric": "spell_healing_taken", "spell": 2050, "target": "cleric", "ratio_to": "without_talent", "equals": 1 }
+  ]
+}

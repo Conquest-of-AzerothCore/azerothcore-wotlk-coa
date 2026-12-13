@@ -1,0 +1,249 @@
+{
+  "schema": 1,
+  "name": "Stratholme spectral bosses and citizens do not gain Incorporeal Defense (16331)",
+  "contract": [
+    "Incorporeal Defense (spell 16331, passive hidden +50% dodge via SPELL_AURA_MOD_DODGE_PERCENT) was left active",
+    "on reset in smart_scripts for The Unforgiven (10516), Stratholme Courier (11082), Spectral Citizen (10384),",
+    "and Ghostly Citizen (10385), whereas Ascension live logs show normal ~0-5.6% dodge and Hearthsinger Forresten",
+    "(10558) already had it disabled in 5-man dungeons. Crimson Monk (11043) casts passive Thrash (8876) on",
+    "SMART_EVENT_RESET with the same event_flags = 512, serving as the positive control on both Normal and Heroic",
+    "templates. None of the four fixed creatures or Forresten may carry aura 16331 after spawning and resetting."
+  ],
+  "timeout_ms": 90000,
+  "location": {
+    "map": 0,
+    "x": -8914.0,
+    "y": -133.0,
+    "z": 80.6,
+    "o": 0.0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "set_health",
+      "actor": "p",
+      "value": 5000000,
+      "maximum": 5000000
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "as": "monk_normal",
+      "entry": 11043,
+      "distance": 4
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Crimson Monk gains Thrash (8876) on SmartAI reset",
+      "actor": "monk_normal",
+      "metric": "aura",
+      "spell": 8876,
+      "equals": 1
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "as": "unforgiven_normal",
+      "entry": 10516,
+      "distance": 4
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "as": "courier_normal",
+      "entry": 11082,
+      "distance": 4
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "as": "spectral_normal",
+      "entry": 10384,
+      "distance": 4
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "as": "ghostly_normal",
+      "entry": 10385,
+      "distance": 4
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "Normal The Unforgiven does not gain Incorporeal Defense (16331)",
+      "actor": "unforgiven_normal",
+      "metric": "aura",
+      "spell": 16331,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Normal Stratholme Courier does not gain Incorporeal Defense (16331)",
+      "actor": "courier_normal",
+      "metric": "aura",
+      "spell": 16331,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Normal Spectral Citizen does not gain Incorporeal Defense (16331)",
+      "actor": "spectral_normal",
+      "metric": "aura",
+      "spell": 16331,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Normal Ghostly Citizen does not gain Incorporeal Defense (16331)",
+      "actor": "ghostly_normal",
+      "metric": "aura",
+      "spell": 16331,
+      "equals": 0
+    },
+    {
+      "action": "dungeon_difficulty_packet",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 250
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 329,
+      "x": 3660.48,
+      "y": -3505.01,
+      "z": 137.699
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Stratholme on Heroic",
+      "actor": "p",
+      "metric": "map_difficulty",
+      "equals": 1
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "as": "monk_heroic",
+      "entry": 11043,
+      "distance": 4
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Heroic Crimson Monk gains Thrash (8876) on SmartAI reset",
+      "actor": "monk_heroic",
+      "metric": "aura",
+      "spell": 8876,
+      "equals": 1
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "as": "unforgiven_heroic",
+      "entry": 10516,
+      "distance": 4
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "as": "courier_heroic",
+      "entry": 11082,
+      "distance": 4
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "as": "spectral_heroic",
+      "entry": 10384,
+      "distance": 4
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "as": "ghostly_heroic",
+      "entry": 10385,
+      "distance": 4
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "as": "forresten_heroic",
+      "entry": 10558,
+      "distance": 4
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "Heroic The Unforgiven does not gain Incorporeal Defense (16331)",
+      "actor": "unforgiven_heroic",
+      "metric": "aura",
+      "spell": 16331,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Heroic Stratholme Courier does not gain Incorporeal Defense (16331)",
+      "actor": "courier_heroic",
+      "metric": "aura",
+      "spell": 16331,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Heroic Spectral Citizen does not gain Incorporeal Defense (16331)",
+      "actor": "spectral_heroic",
+      "metric": "aura",
+      "spell": 16331,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Heroic Ghostly Citizen does not gain Incorporeal Defense (16331)",
+      "actor": "ghostly_heroic",
+      "metric": "aura",
+      "spell": 16331,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Heroic Hearthsinger Forresten does not gain Incorporeal Defense (16331)",
+      "actor": "forresten_heroic",
+      "metric": "aura",
+      "spell": 16331,
+      "equals": 0
+    }
+  ]
+}

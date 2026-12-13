@@ -1,10 +1,11 @@
 {
  "schema": 1,
  "name": "Testament of Hope summons copies that look like the Templar and cut damage taken 10% each (#8358)",
- "contract": "Testament of Hope 1397742 reads \"Summons $s1 copies of yourself\" and \"each copy reduces all damage you take by 10%\". The copies are creature 50250. AscensionTemplarSummons.cpp adds the clone aura 49889 to each copy with the Templar as caster, so the copy takes the Templar's display instead of the template's model 775; casting 49889 on the copy targeted a nearby entry instead and left the generic model. The copies arrive hidden by Stealth 1784 (its slow neutralized, like the Necromancer's stealthed minions), one to each side behind the Templar, and stay put with a single follow order instead of re-issuing it every tick, which made them circle. They charge a hostile target the Templar selects or attacks, and the stealth breaks on their first strike. The clone aura sets only the display, so AscensionTemplarSummons.cpp copies the Templar's visible main-hand and off-hand entries, transmog included, into the copy's virtual item slots. Each copy carries the owner area aura 704409 (15 yd, 10% less damage taken, 15% with Spiritual Abdicator 803219) so the Templar shows one aura per copy; its unrelated flat-modifier effect 0 is neutralized. Two stacked 10% reductions multiply to a 0.81 ratio on incoming melee and spell damage, measured through the native damage-taken calculations.",
+ "contract": "Testament of Hope 1397742 reads \"Summons $s1 copies of yourself\" and \"each copy reduces all damage you take by 10%\". The copies are creature 50250. AscensionTemplarSummons.cpp adds the clone aura 49889 to each copy with the Templar as caster, so the copy takes the Templar's display instead of the template's model 775; casting 49889 on the copy targeted a nearby entry instead and left the generic model. The copies arrive hidden by Stealth 1784 (its slow neutralized, like the Necromancer's stealthed minions), one to each side behind the Templar, and stay put with a single follow order instead of re-issuing it every tick, which made them circle. They charge a hostile target the Templar selects or attacks, and the stealth breaks on their first strike. The clone aura sets only the display, so AscensionTemplarSummons.cpp copies the Templar's visible main-hand and off-hand entries, transmog included, into the copy's virtual item slots. Each copy carries the owner area aura 704409 (15 yd, 10% less damage taken, 15% with Spiritual Abdicator 803219) so the Templar shows one aura per copy; its unrelated flat-modifier effect 0 is neutralized. Two stacked 10% reductions multiply to a 0.81 ratio on incoming melee and spell damage, measured through the native damage-taken calculations. With Tyr's Guard 560649 the third copy takes its own spot directly behind the Templar, 3.5 yd back, while the first two keep their side spots; the old two-spot rotation put the first and third copies on the same spot (#15345). The closest pair (behind and the 2.5 yd side spot) is 2.76 yd apart at its spots; each idle copy may rest up to 1 yd from its spot, so the check reads at least 1.5 yd; the old rotation sent two copies to one point.",
  "timeout_ms": 90000,
  "players": [
-  { "id": "hope", "race": 1, "class": 19, "level": 80, "melee_hit_rating": 10000, "spell_hit_rating": 10000, "expertise_rating": 10000, "allow_regeneration": false }
+  { "id": "hope", "race": 1, "class": 19, "level": 80, "melee_hit_rating": 10000, "spell_hit_rating": 10000, "expertise_rating": 10000, "allow_regeneration": false },
+  { "id": "guard", "race": 1, "class": 19, "level": 80 }
  ],
  "creatures": [
   { "id": "foe", "owner": "hope", "entry": 36, "health": 1000000, "distance": 3 }
@@ -12,6 +13,15 @@
  "steps": [
   { "action": "wait", "label": "Let spawn AI and level scaling settle", "ms": 5000 },
   { "action": "learn", "actor": "hope", "spell": 1397742 },
+  { "action": "learn", "actor": "guard", "spell": 1397742 },
+  { "action": "learn", "label": "Tyr's Guard 560649: Testament of Hope now summons an additional copy", "actor": "guard", "spell": 560649 },
+  { "action": "set_power", "actor": "guard", "power": 3, "value": 100 },
+  { "action": "cast", "label": "Three copies out of combat, no hostile selected", "actor": "guard", "spell": 1397742, "target": "guard" },
+  { "action": "assert", "label": "SETUP: Tyr's Guard summons three copies", "actor": "guard", "metric": "owned_creature_count", "entry": 50250, "equals": 3, "within_ms": 3000 },
+  { "action": "wait", "label": "let the third copy settle", "ms": 1000 },
+  { "action": "assert", "label": "DISCRIMINATING (#15345): no two of the three copies share a spot", "actor": "guard", "metric": "owned_creature_spacing", "entry": 50250, "min": 1.5 },
+  { "action": "wait", "label": "idle copies keep their three places", "ms": 4000 },
+  { "action": "assert", "label": "DISCRIMINATING (#15345): idle copies still stand apart", "actor": "guard", "metric": "owned_creature_spacing", "entry": 50250, "min": 1.5 },
   { "action": "add_item", "actor": "hope", "item": 2495 },
   { "action": "equip", "actor": "hope", "item": 2495, "slot": 15 },
   { "action": "set_power", "actor": "hope", "power": 3, "value": 100 },

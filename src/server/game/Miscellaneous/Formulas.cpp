@@ -132,7 +132,7 @@ uint32 Acore::XP::Gain(Player* player, Unit* unit, bool isBattleGround /*= false
 
         if (isBattleGround)
         {
-            switch (player->GetMapId())
+            switch (player->GetBattlegroundCreditMapId())
             {
                 case MAP_ALTERAC_VALLEY:
                     xpMod *= sWorld->getRate(RATE_XP_BG_KILL_AV);

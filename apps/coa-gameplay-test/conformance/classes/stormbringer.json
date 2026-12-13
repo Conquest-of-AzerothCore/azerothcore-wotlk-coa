@@ -27366,11 +27366,14 @@
     {
       "kind": "metric_delta",
       "spell": 300834,
-      "name": "Wrath of Al'Akir (a Static depletion extends the Unshackle form: still transformed at 17.5 s)",
+      "name": "Wrath of Al'Akir (a Static depletion extends the Unshackle form: still transformed at 19.5 s)",
       "variant": "extend_held",
       "label_suffix": "extend_held",
       "quote": "Depleting Static extends the duration of your Unshackle by $/1000;300835S1 sec.",
       "trigger_spell": 706625,
+      "learn": [
+        707543
+      ],
       "target": "dummy",
       "tolerance": 0,
       "void_on_cast_failure": true,
@@ -27382,7 +27385,7 @@
       },
       "before_expected": 0,
       "expected": 1,
-      "wait_ms": 15200,
+      "wait_ms": 17500,
       "dummy_distance": 8,
       "after_trigger_casts": [
         {
@@ -27420,17 +27423,26 @@
           1,
           "caster",
           "caster"
+        ],
+        [
+          706668,
+          1,
+          "caster",
+          "caster"
         ]
       ]
     },
     {
       "kind": "metric_delta",
       "spell": 300834,
-      "name": "Wrath of Al'Akir (a Static depletion extends the Unshackle form: reverted by 21 s)",
+      "name": "Wrath of Al'Akir (a Static depletion extends the Unshackle form: reverted by 23.5 s)",
       "variant": "extend_gone",
       "label_suffix": "extend_gone",
       "quote": "Depleting Static extends the duration of your Unshackle by $/1000;300835S1 sec.",
       "trigger_spell": 706625,
+      "learn": [
+        707543
+      ],
       "target": "dummy",
       "tolerance": 0,
       "void_on_cast_failure": true,
@@ -27442,7 +27454,7 @@
       },
       "before_expected": 0,
       "expected": 0,
-      "wait_ms": 19000,
+      "wait_ms": 21500,
       "dummy_distance": 8,
       "after_trigger_casts": [
         {
@@ -27477,6 +27489,12 @@
         ],
         [
           707050,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          706668,
           1,
           "caster",
           "caster"

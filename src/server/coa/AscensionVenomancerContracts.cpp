@@ -163,6 +163,8 @@ void ApplyContracts(SpellInfo* info)
     }
     if (id == 800293)
         info->Effects[2].SpellClassMask = flag96(0,8388608,0);
+    if (id == 504705)
+        info->InterruptFlags &= ~SPELL_INTERRUPT_FLAG_MOVEMENT;
     if (id == 805933)
         dummy(1);
     if (id == 707563)

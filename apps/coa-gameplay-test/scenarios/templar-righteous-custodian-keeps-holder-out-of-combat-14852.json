@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "name": "Righteous Custodian does not pull its holder into another player's fight (#14852)",
+  "contract": [
+    "Righteous Custodian 572808 Description[enUS]: 'Place a blessing on a party or raid member, reducing their total threat by $572809s1% every $t1 sec for $d.' Effect 0 is aura 227 (PERIODIC_TRIGGER_SPELL_WITH_VALUE), 1000 ms, triggering Ascetic Teachings 572809 from the holder: effect 125 MODIFY_THREAT_PERCENT at TARGET_SRC_CASTER / TARGET_UNIT_DEST_AREA_ENEMY, 100 yd, with SPELL_ATTR1_NO_THREAT and SPELL_ATTR3_SUPPRESS_TARGET_PROCS. The tooltip promises a threat reduction only.",
+    "Spell::DoAllEffectOnTarget and Spell::HandleLaunchPhase put every hit enemy that is already engaged into combat with the original caster (HasInitialAggro() || IsEngaged()), so each tick drew the holder into combat with any engaged enemy within 100 yd, even one fighting someone else (#14852: in and out of combat constantly). spell_ascension_templar_ascetic_teachings keeps only the enemies whose threat list holds the holder, the only ones whose threat the effect can scale.",
+    "A second player melees a dummy beside the Templar, who blesses itself and never attacks. The Templar must stay out of combat through several ticks.",
+    "Positive control: the Templar then melees its own dummy and stops. 572808 passes its effect 0 amount (EffectBasePoints -3, EffectDieSides 1: -2) to 572809, and ThreatManager::ModifyThreatByPercent scales that dummy's threat toward the holder by 0.98 per tick, a float multiply with no rounding. EffectAmplitude 1000 ms puts two or three ticks in a 2500 ms window: a ratio of 0.98^3 = 0.941192 to 0.98^2 = 0.9604 (no reduction reads 1). The other player's dummy still holds no threat toward the holder."
+  ],
+  "timeout_ms": 90000,
+  "players": [
+    { "id": "templar", "race": 1, "class": 19, "level": 60, "melee_hit_rating": 10000, "expertise_rating": 10000 },
+    { "id": "fighter", "race": 1, "class": 19, "level": 60, "melee_hit_rating": 10000, "expertise_rating": 10000 }
+  ],
+  "creatures": [
+    { "id": "dummy", "owner": "fighter", "entry": 36, "level": 60, "health": 1000000, "distance": 3 },
+    { "id": "own", "owner": "templar", "entry": 36, "level": 60, "health": 1000000, "distance": 3 }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let spawn AI and level scaling settle", "ms": 5000 },
+    { "action": "learn", "actor": "templar", "spell": 572808 },
+    { "action": "cast", "label": "The Templar blesses itself", "actor": "templar", "spell": 572808, "target": "templar" },
+    { "action": "assert", "label": "SETUP: the blessing is on the Templar", "actor": "templar", "metric": "aura", "spell": 572808, "equals": 1, "within_ms": 2000 },
+    { "action": "assert", "label": "CONTROL: the Templar starts out of combat", "actor": "templar", "metric": "combat", "equals": 0 },
+    { "action": "attack", "label": "Another player fights the dummy", "actor": "fighter", "target": "dummy" },
+    { "action": "assert", "label": "SETUP: the fighter is in combat", "actor": "fighter", "metric": "combat", "equals": 1, "within_ms": 3000 },
+    { "action": "assert", "label": "SETUP: the dummy is engaged", "actor": "dummy", "metric": "combat", "equals": 1, "within_ms": 3000 },
+    { "action": "assert", "label": "SETUP: the fighter is on the dummy's threat list, which engages its AI", "actor": "dummy", "metric": "threat", "target": "fighter", "min": 1, "within_ms": 3000 },
+    { "action": "wait", "label": "Three blessing ticks land while the dummy is engaged", "ms": 3500 },
+    { "action": "assert", "label": "DISCRIMINATING: the holder stays out of the other player's fight", "actor": "templar", "metric": "combat", "equals": 0 },
+    { "action": "assert", "label": "SETUP: the fight is still going on", "actor": "dummy", "metric": "combat", "equals": 1 },
+    { "action": "wait", "label": "Three more ticks", "ms": 3000 },
+    { "action": "assert", "label": "DISCRIMINATING: the holder is still out of combat", "actor": "templar", "metric": "combat", "equals": 0 },
+    { "action": "assert", "label": "The dummy holds no threat toward the holder", "actor": "dummy", "metric": "threat", "target": "templar", "equals": 0 },
+    { "action": "assert", "label": "SETUP: the blessing is still on the Templar", "actor": "templar", "metric": "aura", "spell": 572808, "equals": 1 },
+    { "action": "attack", "label": "Positive control: the Templar builds threat on its own dummy", "actor": "templar", "target": "own" },
+    { "action": "assert", "label": "SETUP: the Templar is on its own dummy's threat list", "actor": "own", "metric": "threat", "target": "templar", "min": 1, "within_ms": 4000 },
+    { "action": "wait", "label": "Let a few more swings land", "ms": 2000 },
+    { "action": "stop_attack", "actor": "templar" },
+    { "action": "snapshot", "actor": "own", "metric": "threat", "target": "templar", "save_as": "own_threat_before" },
+    { "action": "wait", "label": "Two or three blessing ticks", "ms": 2500 },
+    { "action": "assert", "label": "CONTROL: each tick still cuts the holder's threat on the dummy it fights by 2%", "actor": "own", "metric": "threat", "target": "templar", "ratio_to": "own_threat_before", "min": 0.94, "max": 0.961 },
+    { "action": "assert", "label": "DISCRIMINATING: the other player's dummy still holds no threat toward the holder", "actor": "dummy", "metric": "threat", "target": "templar", "equals": 0 }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "name": "winter-warsong-gulch-season-groups",
+  "contract": ["While Winter Veil (game_event 2) runs, groups that queue for Warsong Gulch together (type 2, join as group) also start Warsong Gulch (Winter) on map 1682. Warsong Gulch's template allows 1 player per team, so every group joins as a premade group and is matched through the premade path, which must pick the Winter map like the normal path."],
+  "timeout_ms": 300000,
+  "location": {"map": 0, "x": -8914, "y": -133, "z": 80.6},
+  "players": [{"id": "alliance", "race": 1, "class": 1, "level": 30}, {"id": "alliance2", "race": 1, "class": 1, "level": 30}, {"id": "horde", "race": 2, "class": 1, "level": 30}, {"id": "horde2", "race": 2, "class": 1, "level": 30}],
+  "steps": [
+    {"action": "wait", "label": "Let the characters settle", "ms": 3000},
+    {"action": "game_event", "label": "Winter Veil runs", "event": 2, "active": true},
+    {"action": "group", "label": "The Alliance players form a group", "actor": "alliance", "target": "alliance2"},
+    {"action": "group", "label": "The Horde players form a group", "actor": "horde", "target": "horde2"},
+    {"action": "client_packet", "label": "The Alliance group queues for Warsong Gulch", "actor": "alliance", "opcode": 750, "consumed": false, "fields": [{"u64": 0}, {"u32": 2}, {"u32": 0}, {"u8": 1}]},
+    {"action": "wait", "label": "A distinct join time", "ms": 200},
+    {"action": "client_packet", "label": "The Horde group queues for Warsong Gulch", "actor": "horde", "opcode": 750, "consumed": false, "fields": [{"u64": 0}, {"u32": 2}, {"u32": 0}, {"u8": 1}]},
+    {"action": "assert", "label": "The Alliance group is queued", "actor": "alliance2", "metric": "battleground_queued", "equals": 1, "within_ms": 3000},
+    {"action": "wait", "label": "Let the queue invite both groups", "ms": 5000},
+    {"action": "client_packet", "label": "The Alliance leader enters", "actor": "alliance", "opcode": 725, "consumed": false, "fields": [{"u8": 0}, {"u8": 0}, {"invited_battleground_type": "alliance"}, {"u8": 144}, {"u8": 31}, {"u8": 1}]},
+    {"action": "assert", "label": "The Alliance group lands in Warsong Gulch (Winter)", "actor": "alliance", "metric": "map_id", "equals": 1682, "within_ms": 30000}
+  ]
+}

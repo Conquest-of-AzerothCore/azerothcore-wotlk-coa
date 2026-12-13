@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "name": "Rosethorn Rites of the Hexflame Coven pieces are filed under their own slots, not Head (#15536)",
+  "contract": [
+    "Appearances.dbc rows 3162-3172 and 3174 (the Rosethorn pieces of item set 61212) all have PrimaryCategory 1",
+    "(Head), so the wardrobe lists every piece under Head and the server refused a single piece in its real slot",
+    "with APPLY_APPEARANCES_INVALID_CATEGORY. At login the server now resends the armor rows through",
+    "SMSG_PATCH_APPEARANCES (0x0692, opcode 1682) with field 5 taken from each piece's item_template InventoryType:",
+    "3163 shoulders 2, 3164 cloak 3, 3165 and 3166 robe 4, 3167 and 3168 waist 9, 3169 legs 10, 3170 wrists 7,",
+    "3171 feet 11 and 3174 hands 8. The head row 3162 is already right and the Embrace backpack 3172 has no armor",
+    "slot, so neither is resent. Applying the Sash, Leggings and Altar to waist, legs and shoulders is accepted and",
+    "SMSG_APPEARANCE_ACTIVE_INFO (opcode 1690, word category+1) shows them there after a relog.",
+    "CoA.UnlockLocalAppearanceCatalog collects every appearance locally, so no fixture is needed."
+  ],
+  "timeout_ms": 60000,
+  "players": [
+    { "id": "wearer", "race": 1, "class": 12, "level": 20 }
+  ],
+  "steps": [
+    { "action": "wait", "ms": 2000 },
+    { "action": "assert", "label": "DISCRIMINATING: the Leggings row 3169 is filed under legs (10)", "actor": "wearer",
+      "metric": "server_packet_u32", "opcode": 1682, "row": 3169, "index": 5, "equals": 10 },
+    { "action": "assert", "label": "the Altar row 3163 is filed under shoulders (2)", "actor": "wearer",
+      "metric": "server_packet_u32", "opcode": 1682, "row": 3163, "index": 5, "equals": 2 },
+    { "action": "assert", "label": "the Shawl row 3164 is filed under cloak (3)", "actor": "wearer",
+      "metric": "server_packet_u32", "opcode": 1682, "row": 3164, "index": 5, "equals": 3 },
+    { "action": "assert", "label": "the Ritual Harness row 3165 is filed under chest (4)", "actor": "wearer",
+      "metric": "server_packet_u32", "opcode": 1682, "row": 3165, "index": 5, "equals": 4 },
+    { "action": "assert", "label": "the Adornment row 3166 is filed under chest (4)", "actor": "wearer",
+      "metric": "server_packet_u32", "opcode": 1682, "row": 3166, "index": 5, "equals": 4 },
+    { "action": "assert", "label": "the Sash row 3167 is filed under waist (9)", "actor": "wearer",
+      "metric": "server_packet_u32", "opcode": 1682, "row": 3167, "index": 5, "equals": 9 },
+    { "action": "assert", "label": "the Clasp row 3168 is filed under waist (9)", "actor": "wearer",
+      "metric": "server_packet_u32", "opcode": 1682, "row": 3168, "index": 5, "equals": 9 },
+    { "action": "assert", "label": "the Wristlace row 3170 is filed under wrists (7)", "actor": "wearer",
+      "metric": "server_packet_u32", "opcode": 1682, "row": 3170, "index": 5, "equals": 7 },
+    { "action": "assert", "label": "the Treads row 3171 is filed under feet (11)", "actor": "wearer",
+      "metric": "server_packet_u32", "opcode": 1682, "row": 3171, "index": 5, "equals": 11 },
+    { "action": "assert", "label": "the Sleeves row 3174 is filed under hands (8)", "actor": "wearer",
+      "metric": "server_packet_u32", "opcode": 1682, "row": 3174, "index": 5, "equals": 8 },
+    { "action": "assert", "label": "the patched row keeps its display type", "actor": "wearer",
+      "metric": "server_packet_contains", "opcode": 1682, "row": 3169, "text": "APPEARANCE_DISPLAY_TYPE_ITEM",
+      "equals": 1 },
+    { "action": "assert", "label": "the head row 3162 is already right and is not resent", "actor": "wearer",
+      "metric": "server_packets", "opcode": 1682, "row": 3162, "equals": 0 },
+    { "action": "assert", "label": "the Embrace backpack row 3172 is not resent", "actor": "wearer",
+      "metric": "server_packets", "opcode": 1682, "row": 3172, "equals": 0 },
+    { "action": "apply_appearances", "actor": "wearer", "selection": { "2": 3163, "9": 3167, "10": 3169 } },
+    {
+      "action": "assert", "label": "DISCRIMINATING: single pieces are accepted in their own slots", "actor": "wearer",
+      "metric": "server_packet_contains", "opcode": 1688, "text": "APPLY_APPEARANCES_OK", "equals": 1
+    },
+    {
+      "action": "assert", "label": "no piece is refused as the wrong category", "actor": "wearer",
+      "metric": "server_packet_contains", "opcode": 1688, "text": "APPLY_APPEARANCES_INVALID_CATEGORY",
+      "equals": 0
+    },
+    { "action": "relog", "label": "Reload so the saved appearances resend on login", "actor": "wearer" },
+    {
+      "action": "assert", "label": "Shoulders (category 2) show the Altar", "actor": "wearer",
+      "metric": "server_packet_u32", "opcode": 1690, "index": 3, "equals": 3163
+    },
+    {
+      "action": "assert", "label": "Waist (category 9) shows the Sash", "actor": "wearer",
+      "metric": "server_packet_u32", "opcode": 1690, "index": 10, "equals": 3167
+    },
+    {
+      "action": "assert", "label": "Legs (category 10) show the Leggings", "actor": "wearer",
+      "metric": "server_packet_u32", "opcode": 1690, "index": 11, "equals": 3169
+    }
+  ]
+}

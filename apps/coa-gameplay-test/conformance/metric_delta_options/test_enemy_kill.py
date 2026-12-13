@@ -41,13 +41,18 @@ class EnemyKillTests(unittest.TestCase):
             self.assertEqual(scenario['steps'][kill - 4]['stacks'], 0)
             self.assertEqual(scenario['steps'][kill - 1]['target'], victim)
 
-    def test_the_second_enemy_is_an_enemy_of_the_same_race_flagged_for_pvp(self):
+    def test_the_second_enemy_is_an_enemy_of_the_same_race_flagged_for_pvp_in_war_mode(self):
         scenario, _ = behaviour_scenario(load_class_file(12), honor_entry())
         helper = [player for player in scenario['players'] if player['id'] == ENEMY_HELPER]
         self.assertEqual(len(helper), 1)
         self.assertEqual(helper[0]['race'], 2)
         enemy_pvp = step_index(scenario, action='pvp', actor=ENEMY_PLAYER)
-        self.assertEqual(step_index(scenario, action='pvp', actor=ENEMY_HELPER, enabled=True), [enemy_pvp[0] + 1])
+        helper_pvp = step_index(scenario, action='pvp', actor=ENEMY_HELPER, enabled=True)
+        self.assertEqual(helper_pvp, [enemy_pvp[0] + 4])
+        self.assertEqual([(step['action'], step['actor'], step['spell'], step['stacks'])
+                          for step in scenario['steps'][helper_pvp[0] - 3:helper_pvp[0]]],
+                         [('set_aura', ENEMY_HELPER, 9931032, 0), ('set_aura', ENEMY_HELPER, 1004019, 0),
+                          ('set_aura', ENEMY_HELPER, 1004119, 1)])
         self.assertIn('Honorless Target 2479', scenario['contract'])
 
     def test_without_the_option_nobody_is_killed(self):

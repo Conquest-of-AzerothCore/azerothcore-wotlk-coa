@@ -1862,6 +1862,20 @@
       "target_entry": 6,
       "gate_timing": "start",
       "trigger_only_after": true,
+      "phase_auras": [
+        [
+          500706,
+          20,
+          "caster",
+          "caster"
+        ],
+        [
+          680601,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
       "metric": "aura",
       "fields": {
         "spell": 805114,
@@ -1884,7 +1898,7 @@
         ]
       },
       "void_on_cast_failure": true,
-      "observe_source": "805114 DurationIndex 28 = 5000 ms ($d = 5 sec, SpellDuration.dbc), Effect[0] aura 12 SPELL_AURA_MOD_STUN (EffectMechanic 24 MECHANIC_HORROR), CasterAuraSpell 680601 (set by required_aura_steps; Spell.dbc). Target is creature entry 6 (Kobold Vermin, Humanoid) at 3 yd (inside 8 yd radius) because stock dummy 36 (Harvest Golem, Mechanical) is immune to horror. Reads aura 805114 absent before the cast (control = 0), present (1) at 4600 ms (game_time [4550, 4800], above 4500 = 0.9 * 5000), and gone (0) at 5400 ms (game_time [5200, 5450], below 5500 = 1.1 * 5000), excluding durations 10% off on both sides. Reference search 2026-11-24: coa-history spell 805114: 10 casts in 6 logs, 19 aura applied/removed in 4 logs; coabuildhub spells_master_index.json entry 805114 matches verbatim ('horrifying them for 5 sec')."
+      "observe_source": "805114 DurationIndex 28 = 5000 ms ($d = 5 sec, SpellDuration.dbc), Effect[0] aura 12 SPELL_AURA_MOD_STUN (EffectMechanic 24 MECHANIC_HORROR), CasterAuraSpell 680601 (20 Insanity helper maintained alongside 20 stacks of Insanity 500706 in phase_auras; Spell.dbc). Target is creature entry 6 (Kobold Vermin, Humanoid) at 3 yd (inside 8 yd radius) because stock dummy 36 (Harvest Golem, Mechanical) is immune to horror. Reads aura 805114 absent before the cast (control = 0), present (1) at 4600 ms (game_time [4550, 4800], above 4500 = 0.9 * 5000), and gone (0) at 5400 ms (game_time [5200, 5450], below 5500 = 1.1 * 5000), excluding durations 10% off on both sides. Reference search 2026-11-24: coa-history spell 805114: 10 casts in 6 logs, 19 aura applied/removed in 4 logs; coabuildhub spells_master_index.json entry 805114 matches verbatim ('horrifying them for 5 sec')."
     },
     {
       "spell": 805114,

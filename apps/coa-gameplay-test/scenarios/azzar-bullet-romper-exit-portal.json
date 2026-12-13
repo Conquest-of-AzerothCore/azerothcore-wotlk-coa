@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "name": "Azzar Bullet Romper exit portal sends the player back to the Faire from the lobby",
+  "contract": "In the Bullet Romper lobby on map 960 the exit portal 9997810 offers 'Exit!' (with an 'Are you sure you want to exit?' confirmation); choosing it takes the player out of the game and back to the Faire on map 909.",
+  "timeout_ms": 90000,
+  "location": {
+    "map": 909,
+    "x": -1795.91,
+    "y": -11999.08,
+    "z": 61.68,
+    "o": 2.90
+  },
+  "players": [
+    { "id": "pilot", "race": 1, "class": 1, "level": 80, "security": 3 }
+  ],
+  "steps": [
+    { "action": "command", "label": "Start Bullet Romper", "actor": "pilot", "command": ".azzar bulletromper session start" },
+    { "action": "assert", "label": "Arrived in the arena", "actor": "pilot", "metric": "map_id", "equals": 960, "within_ms": 15000 },
+    { "action": "assert", "label": "The exit portal stands behind the pilot", "actor": "pilot", "metric": "nearby_creature_count", "entry": 9997810, "equals": 1, "within_ms": 5000 },
+    { "action": "gossip_hello", "label": "Talk to the exit portal", "actor": "pilot", "entry": 9997810 },
+    { "action": "assert", "label": "The portal offers the exit", "actor": "pilot", "metric": "gossip_option_text", "index": 0, "text": "Exit!", "equals": 1 },
+    { "action": "gossip_select", "label": "Exit", "actor": "pilot", "option": 0 },
+    { "action": "assert", "label": "Back at the Faire", "actor": "pilot", "metric": "map_id", "equals": 909, "within_ms": 15000 }
+  ]
+}

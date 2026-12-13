@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "name": "Polearm Craft raises Nerve Venom and Burning Toxin damage by 25% with a polearm",
+  "contract": "Polearm Craft 707885 reads 'While a polearm is equipped, your chance to trigger your Weapon Crafts and their damage dealt is increased by $712481s1%.' Its helper 712481 (cast every 10 sec only with a polearm, spell_ascension_ranger_polearm_gate) carries Effect[1] aura 108 SPELL_AURA_ADD_PCT_MODIFIER, MiscValue 0 SPELLMOD_DAMAGE, BasePoints 24 + 1 = +25%, class mask (0, 0, 262144), the bit every Weapon Craft coating and proc aura carries (807926, 808027, 808063, 808652, 808878 and 808941, 808961, 808967, 809369, 809823: family 27 flags 0, 0, 262144). The damage the crafts deal comes from Nerve Venom 570244 and Burning Toxin 570245 (Effect[0] SPELL_EFFECT_SCHOOL_DAMAGE), whose Spell.dbc family flags are 0, 0, 0, so the modifier never matched them: the reported 'only the chance is increased'. Spell::EffectSchoolDMG passes their damage through Unit::SpellDamageBonusDone, which applies SPELLMOD_DAMAGE; the spell_damage_done query runs that function at base 1000 against the dummy. Expected: with Polearm Craft learned and no polearm, 712481 never appears and both queries read their baseline (ratio 1); with the polearm, 712481 lands and both read 1.25 times the baseline (band 1.24 to 1.26 for integer rounding of a 1000 base). Item 1406 Pearl-encrusted Spear is the polearm of ranger-audit-3159-polearm-craft-gate.",
+  "timeout_ms": 90000,
+  "players": [
+    {
+      "id": "ranger",
+      "race": 1,
+      "class": 21,
+      "level": 60
+    }
+  ],
+  "creatures": [
+    { "id": "dummy", "owner": "ranger", "entry": 36, "level": 60, "health": 1000000, "distance": 3,
+      "stationary": true }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let spawn AI settle", "ms": 5000 },
+    {
+      "action": "snapshot", "label": "Burning Toxin outgoing damage without Polearm Craft",
+      "actor": "ranger", "metric": "spell_damage_done", "spell": 570245, "effect": 0, "target": "dummy",
+      "save_as": "burning_base"
+    },
+    {
+      "action": "snapshot", "label": "Nerve Venom outgoing damage without Polearm Craft",
+      "actor": "ranger", "metric": "spell_damage_done", "spell": 570244, "effect": 0, "target": "dummy",
+      "save_as": "nerve_base"
+    },
+    { "action": "learn", "actor": "ranger", "spell": 707885 },
+    {
+      "action": "assert", "label": "SETUP: Polearm Craft is active",
+      "actor": "ranger", "metric": "aura", "spell": 707885, "equals": 1, "within_ms": 3000
+    },
+    { "action": "wait", "label": "Past one 10 sec retrigger with no polearm equipped", "ms": 11000 },
+    {
+      "action": "assert", "label": "CONTROL: without a polearm the helper 712481 never appears",
+      "actor": "ranger", "metric": "aura", "spell": 712481, "equals": 0
+    },
+    {
+      "action": "assert", "label": "CONTROL: without a polearm Burning Toxin damage is unchanged",
+      "actor": "ranger", "metric": "spell_damage_done", "spell": 570245, "effect": 0, "target": "dummy",
+      "ratio_to": "burning_base", "min": 0.999, "max": 1.001
+    },
+    {
+      "action": "assert", "label": "CONTROL: without a polearm Nerve Venom damage is unchanged",
+      "actor": "ranger", "metric": "spell_damage_done", "spell": 570244, "effect": 0, "target": "dummy",
+      "ratio_to": "nerve_base", "min": 0.999, "max": 1.001
+    },
+    { "action": "add_item", "actor": "ranger", "item": 1406 },
+    { "action": "equip", "label": "Equip a polearm (Pearl-encrusted Spear)", "actor": "ranger", "item": 1406, "slot": 15 },
+    {
+      "action": "assert", "label": "SETUP: with a polearm the next retrigger lands 712481",
+      "actor": "ranger", "metric": "aura", "spell": 712481, "equals": 1, "within_ms": 12000
+    },
+    {
+      "action": "assert", "label": "SETUP: 712481 carries the +25% damage modifier",
+      "actor": "ranger", "metric": "aura_amount", "spell": 712481, "effect": 1, "equals": 25
+    },
+    {
+      "action": "assert", "label": "DISCRIMINATING: Polearm Craft raises Burning Toxin damage by 25%",
+      "actor": "ranger", "metric": "spell_damage_done", "spell": 570245, "effect": 0, "target": "dummy",
+      "ratio_to": "burning_base", "min": 1.24, "max": 1.26
+    },
+    {
+      "action": "assert", "label": "DISCRIMINATING: Polearm Craft raises Nerve Venom damage by 25%",
+      "actor": "ranger", "metric": "spell_damage_done", "spell": 570244, "effect": 0, "target": "dummy",
+      "ratio_to": "nerve_base", "min": 1.24, "max": 1.26
+    }
+  ]
+}

@@ -60,8 +60,11 @@ namespace
         return stacks;
     }
 
-    bool HasManualEffect(SpellInfo const* info, uint8 depth = 0)
+    bool HasManualEffect(SpellInfo const* info, std::set<uint32>& walked, uint8 depth = 0)
     {
+        if (!walked.insert(info->Id).second)
+            return false;
+
         if (depth > 3)
             return true;
 
@@ -100,10 +103,16 @@ namespace
 
             if (effect.TriggerSpell)
                 if (SpellInfo const* triggered = sSpellMgr->GetSpellInfo(effect.TriggerSpell))
-                    if (HasManualEffect(triggered, depth + 1))
+                    if (HasManualEffect(triggered, walked, depth + 1))
                         return true;
         }
         return false;
+    }
+
+    bool HasManualEffect(SpellInfo const* info)
+    {
+        std::set<uint32> walked;
+        return HasManualEffect(info, walked);
     }
 
     bool DealsDamage(SpellInfo const* info, uint8 depth = 0)

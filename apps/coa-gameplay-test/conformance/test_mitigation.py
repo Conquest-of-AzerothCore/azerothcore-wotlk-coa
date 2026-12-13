@@ -2,8 +2,9 @@ import math
 import unittest
 
 from mitigation import (MECHANIC_BLEED, REFERENCE_TARGET, SPELL_ATTR0_CU_IGNORE_ARMOR,
-                        SPELL_ATTR4_IGNORE_DAMAGE_TAKEN_MODIFIERS, SPELL_AURA_PERIODIC_DAMAGE,
-                        SPELL_EFFECT_SCHOOL_DAMAGE, ArmorFacts, TargetProfile, expected_mitigation, reduced_by_armor)
+                        SPELL_ATTR4_IGNORE_DAMAGE_TAKEN_MODIFIERS, SPELL_ATTR5_NO_PARTIAL_RESISTS,
+                        SPELL_AURA_PERIODIC_DAMAGE, SPELL_EFFECT_SCHOOL_DAMAGE, ArmorFacts, TargetProfile,
+                        expected_mitigation, reduced_by_armor)
 
 PHYSICAL = 1
 HOLY = 2
@@ -129,6 +130,17 @@ class ArmorEligibilityTest(unittest.TestCase):
         self.assertFalse(reduced_by_armor(HOLY, ArmorFacts()))
         self.assertEqual(self.armored(ArmorFacts(custom_attributes=SPELL_ATTR0_CU_IGNORE_ARMOR), HOLY),
                          self.armored(None, HOLY))
+
+    def test_no_partial_resists_skips_magic_partial_resists_but_keeps_armor(self):
+        resisting = TargetProfile(entry=1, level=60, armor=528, resistances={HOLY: 1000})
+        no_resist = ArmorFacts(attributes_ex5=SPELL_ATTR5_NO_PARTIAL_RESISTS)
+        model = expected_mitigation(HOLY, resisting, 60, spell=no_resist)
+        self.assertEqual(model.mean, 1.0)
+        self.assertEqual(model.variance, 0.0)
+        self.assertEqual(model.resist_shares, (1.0,) + (0.0,) * 10)
+        other_bits = ArmorFacts(attributes_ex5=~SPELL_ATTR5_NO_PARTIAL_RESISTS & 0xFFFFFFFF)
+        self.assertAlmostEqual(expected_mitigation(HOLY, resisting, 60, spell=other_bits).mean, 0.25, places=9)
+        self.assertLess(expected_mitigation(PHYSICAL, resisting, 60, spell=no_resist).mean, 1.0)
 
 
 if __name__ == '__main__':

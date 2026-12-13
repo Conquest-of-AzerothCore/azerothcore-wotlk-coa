@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "name": "Necromancer minions give up a target more than 100 yd from their owner (#13171, #13526)",
+  "contract": [
+    "Issues #13171 and #13526: minions chased a Grave March target across the map. The idle retarget took the last",
+    "Grave March or Command target with no distance limit and the minion AI never asked the stock owner rule every",
+    "other player pet obeys (the target must be within 100 yd of the owner). A Ghoul is sent at a golem 10 yd away",
+    "with Grave March 500991; the golem then runs 100 yd further away while the Necromancer stays: the Ghoul gives",
+    "it up and is back within 30 yd of the Necromancer within 30 s, and stays off it. Before the fix the Ghoul was",
+    "sent back to the golem every second. Control: before the run the Ghoul's victim is the golem."
+  ],
+  "timeout_ms": 150000,
+  "location": {"map": 0, "x": -8949.95, "y": -132.493, "z": 83.5312, "o": 0},
+  "players": [
+    {"id": "n", "race": 5, "class": 23, "level": 60, "spell_hit_rating": 10000}
+  ],
+  "creatures": [
+    {"id": "far", "owner": "n", "entry": 36, "level": 60, "health": 1000000, "distance": 10}
+  ],
+  "steps": [
+    {"action": "wait", "ms": 3000},
+    {"action": "learn", "actor": "n", "spell": 500971},
+    {"action": "learn", "actor": "n", "spell": 500991},
+    {"action": "cast", "actor": "n", "spell": 500971, "label": "Raise: Ghoul"},
+    {"action": "assert", "label": "SETUP: the Ghoul is out", "actor": "n", "metric": "owned_creature_count",
+     "entry": 50073, "equals": 1, "within_ms": 5000},
+    {"action": "wait", "ms": 1600},
+    {"action": "cast", "actor": "n", "spell": 500991, "target": "far", "label": "Grave March"},
+    {"action": "assert", "label": "CONTROL: the Ghoul attacks the Grave March target", "actor": "n",
+     "metric": "owned_creature_victim", "entry": 50073, "target": "far", "equals": 1, "within_ms": 5000},
+    {"action": "move_point", "actor": "far", "dx": 100},
+    {"action": "assert", "label": "SETUP: the golem is more than 100 yd from the Necromancer", "actor": "n",
+     "metric": "distance", "target": "far", "min": 101, "within_ms": 30000},
+    {"action": "assert", "label": "the Ghoul comes back to its owner", "actor": "n", "metric": "owned_creature_count",
+     "entry": 50073, "min_distance": 30, "equals": 0, "within_ms": 30000},
+    {"action": "assert", "label": "the Ghoul has given the golem up", "actor": "n", "metric": "owned_creature_victim",
+     "entry": 50073, "target": "far", "equals": 0},
+    {"action": "wait", "ms": 3000},
+    {"action": "assert", "label": "the Ghoul did not go back to it", "actor": "n", "metric": "owned_creature_count",
+     "entry": 50073, "min_distance": 30, "equals": 0},
+    {"action": "assert", "label": "CONTROL: the Ghoul is still out", "actor": "n", "metric": "owned_creature_count",
+     "entry": 50073, "equals": 1}
+  ]
+}

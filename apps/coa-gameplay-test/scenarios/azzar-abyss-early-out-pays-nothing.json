@@ -1,0 +1,138 @@
+{
+  "schema": 1,
+  "name": "Azzar A.B.Y.S.S. pays nothing to a player who runs out of lives within the first serpent cycle",
+  "contract": "The administrator starts A.B.Y.S.S. alone (.azzar abyss session start), skips the lobby wait and waits for the match to start. With one life left (.azzar abyss round lives 1) an immediate fall below the tiles (z 60, under the abyss line at z 79) costs the last life within the first 150 s serpent cycle: the player is announced as out of the game and the match ends with 'Nobody survived the A.B.Y.S.S.'. Dropping out that early pays nothing: no Azzar Faire Ticket 558530, no achievement 90248, and the player is sent back to the Faire.",
+  "timeout_ms": 120000,
+  "location": {
+    "map": 909,
+    "x": -1718.23,
+    "y": -12136.0,
+    "z": 62.91,
+    "o": 0.0
+  },
+  "players": [
+    {
+      "id": "diver",
+      "race": 1,
+      "class": 1,
+      "level": 80,
+      "security": 3
+    }
+  ],
+  "steps": [
+    {
+      "action": "command",
+      "label": "Start A.B.Y.S.S. alone",
+      "actor": "diver",
+      "command": ".azzar abyss session start"
+    },
+    {
+      "action": "assert",
+      "label": "Arrived on map 968",
+      "actor": "diver",
+      "metric": "map_id",
+      "equals": 968,
+      "within_ms": 15000
+    },
+    {
+      "action": "assert",
+      "label": "The lobby opens",
+      "actor": "diver",
+      "metric": "system_message_contains",
+      "text": "Game will start in 20 seconds with the current players.",
+      "equals": 1,
+      "within_ms": 10000
+    },
+    {
+      "action": "command",
+      "label": "Skip the lobby wait",
+      "actor": "diver",
+      "command": ".azzar abyss round skip"
+    },
+    {
+      "action": "assert",
+      "label": "Silenced during the countdown",
+      "actor": "diver",
+      "metric": "aura",
+      "spell": 255876,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "The match starts",
+      "actor": "diver",
+      "metric": "aura",
+      "spell": 255876,
+      "equals": 0,
+      "within_ms": 15000
+    },
+    {
+      "action": "command",
+      "label": "One life left",
+      "actor": "diver",
+      "command": ".azzar abyss round lives 1"
+    },
+    {
+      "action": "teleport",
+      "label": "Fall into the abyss",
+      "actor": "diver",
+      "map": 968,
+      "x": 766.4,
+      "y": 800.0,
+      "z": 60.0,
+      "o": 0.0
+    },
+    {
+      "action": "assert",
+      "label": "Out of the game",
+      "actor": "diver",
+      "metric": "system_message_contains",
+      "text": "is out of the game.",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "Nobody survived",
+      "actor": "diver",
+      "metric": "area_message_contains",
+      "text": "Nobody survived the A.B.Y.S.S.",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "No tickets for dropping out in the first cycle",
+      "actor": "diver",
+      "metric": "item_count",
+      "item": 558530,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "No win achievement",
+      "actor": "diver",
+      "metric": "has_achievement",
+      "achievement": 90248,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Back at the Faire",
+      "actor": "diver",
+      "metric": "map_id",
+      "equals": 909,
+      "within_ms": 20000
+    },
+    {
+      "action": "assert",
+      "label": "Still no tickets",
+      "actor": "diver",
+      "metric": "item_count",
+      "item": 558530,
+      "equals": 0
+    }
+  ]
+}

@@ -24,6 +24,13 @@ void ApplyContracts(SpellInfo* info)
             info->Effects[0].MiscValue = rift.entry;
     if (info->Id == 805240)
         info->AscensionTargetAuraStateOnlyPrimary = true;
+    if (info->Id == PhysicalStagger)
+    {
+        info->Effects[EFFECT_0].ApplyAuraName = SPELL_AURA_PERIODIC_DUMMY;
+        info->ProcFlags = 0;
+        info->AttributesEx2 |= SPELL_ATTR2_CANT_CRIT;
+        info->AttributesEx3 |= SPELL_ATTR3_IGNORE_CASTER_MODIFIERS;
+    }
     if (info->SpellFamilyName != 20)
         return;
     uint32 id = info->Id;
@@ -128,7 +135,7 @@ void ApplyContracts(SpellInfo* info)
     }
     if (id == 520833)
         dummy(1);
-    if (id == 804610 || id == 704611 || id == 300489 || id == 803478 || id == 574146)
+    if (id == 804610 || id == 704611 || id == 300489 || id == 574146)
         dummy(0);
     if (id == 300489)
         dummy(1);
@@ -156,7 +163,7 @@ void ApplyContracts(SpellInfo* info)
     }
     if (id == 574145)
         dummy(0);
-    if (id == 574150 || id == 804105 || id == 801894)
+    if (id == 574150 || id == 804105)
         for (uint8 i = 0; i < MAX_SPELL_EFFECTS; ++i)
             if (info->Effects[i].Effect)
                 dummy(i);
@@ -501,6 +508,14 @@ void GrantBaneOfChaosPeriodicCrit(Unit* target, Aura* aura)
         chance = target->SpellTakenCritChance(caster, info, info->GetSchoolMask(), chance, BASE_ATTACK, true);
     effect->SetCritChance(std::max(0.0f, chance));
 }
+constexpr uint32 HATEFORGED_BARRIER = 705129;
+constexpr uint32 PURE_HATRED = 803478;
+constexpr uint32 PURE_HATRED_MODIFIER = 801894;
+int32 PureHatredBonus(Player* player, SpellInfo const* barrier)
+{
+    return int32(player->GetMaxHealth() * .10f *
+                 AscensionBattlegroundCombat::UnscaledFactor(player, player, barrier, true, true));
+}
 class felsworn_scaling : public UnitScript
 {
   public:
@@ -508,13 +523,21 @@ class felsworn_scaling : public UnitScript
         : UnitScript("felsworn_scaling", true,
                      {UNITHOOK_MODIFY_SPELL_EFFECT_BASE_VALUE, UNITHOOK_MODIFY_SPELL_DAMAGE_TAKEN,
                       UNITHOOK_MODIFY_MELEE_DAMAGE, UNITHOOK_MODIFY_PERIODIC_DAMAGE_AURAS_TICK,
-                      UNITHOOK_ON_BEFORE_ROLL_MELEE_OUTCOME_AGAINST, UNITHOOK_ON_AURA_APPLY})
+                      UNITHOOK_ON_BEFORE_ROLL_MELEE_OUTCOME_AGAINST, UNITHOOK_ON_AURA_APPLY,
+                      UNITHOOK_ON_AFTER_AURA_EFFECT_CALCULATE_AMOUNT})
     {
     }
     void OnAuraApply(Unit* unit, Aura* aura) override
     {
         if (unit && aura)
             GrantBaneOfChaosPeriodicCrit(unit, aura);
+    }
+    void OnAfterAuraEffectCalculateAmount(AuraEffect const* effect, Unit* caster, int32& amount) override
+    {
+        if (effect->GetId() != PURE_HATRED_MODIFIER || effect->GetEffIndex() != EFFECT_0)
+            return;
+        Player* player = Owner(caster);
+        amount = player ? PureHatredBonus(player, sSpellMgr->GetSpellInfo(HATEFORGED_BARRIER)) : 0;
     }
     void ModifySpellEffectBaseValue(Unit const* caster, SpellInfo const* info, uint8 index, float& value) override
     {
@@ -548,9 +571,13 @@ class felsworn_scaling : public UnitScript
             value += terms.Stat(STAT_AGILITY) * .20f;
         if (player->HasAura(574145) && index == 0 && (Named(info, 802060) || Twin(info)))
             value += terms.Stat(STAT_AGILITY) * .15f;
-        if (Named(info, 705129) && index == 0 && player->HasAura(803478))
-            value += player->GetMaxHealth() * .10f *
-                     AscensionBattlegroundCombat::UnscaledFactor(player, player, info, true, true);
+        if (Named(info, HATEFORGED_BARRIER) && index == 0 && player->HasAura(PURE_HATRED))
+        {
+            if (AuraEffect* modifier = player->GetAuraEffect(PURE_HATRED_MODIFIER, EFFECT_0))
+                modifier->RecalculateAmount(player);
+            else
+                value += PureHatredBonus(player, info);
+        }
         if ((info->Id == 520252 || info->Id == 520253) && !Inner(player))
             value = 0;
         if (info->Id == 804825 && index == EFFECT_0)

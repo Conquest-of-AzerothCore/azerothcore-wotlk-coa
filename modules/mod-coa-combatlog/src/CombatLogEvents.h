@@ -165,6 +165,16 @@ namespace CoaCombatLog
         bool crit = false;
     };
 
+    struct AbsorbEvent
+    {
+        uint64 source = 0;
+        uint64 target = 0;
+        uint32 spellId = 0;
+        uint32 amount = 0;
+        uint64 attacker = 0;
+        uint32 attackSpellId = 0;
+    };
+
     struct AuraEvent
     {
         uint64 source = 0;
@@ -207,6 +217,29 @@ namespace CoaCombatLog
         uint64 killer = 0;
     };
 
+    constexpr std::size_t UNIT_STATE_MAX_POWERS = 7;
+
+    // Raw server values of one power type: rage and runic power are stored in tenths of a point.
+    struct PowerValue
+    {
+        uint8 type = 0;
+        uint32 current = 0;
+        uint32 maximum = 0;
+
+        bool operator==(PowerValue const&) const = default;
+    };
+
+    // Health and powers of one unit, sampled while an encounter is open. The first line of a unit in an encounter
+    // lists every power type it has; later lines list only the power types whose current or maximum value changed.
+    struct UnitStateEvent
+    {
+        uint64 guid = 0;
+        uint32 health = 0;
+        uint32 maxHealth = 0;
+        std::array<PowerValue, UNIT_STATE_MAX_POWERS> powers = { };
+        uint8 powerCount = 0;
+    };
+
     struct EndEvent
     {
         EndReason reason = EndReason::Destroy;
@@ -215,8 +248,8 @@ namespace CoaCombatLog
     };
 
     using CombatLogPayload = std::variant<MetaEvent, RosterEvent, UnitEvent, MythicPlusStartEvent, MythicPlusEndEvent,
-        EncounterStartEvent, EncounterEndEvent, DamageEvent, MissEvent, HealEvent, AuraEvent, CastEvent, DispelEvent,
-        PowerEvent, DeathEvent, EndEvent>;
+        EncounterStartEvent, EncounterEndEvent, DamageEvent, MissEvent, HealEvent, AbsorbEvent, AuraEvent,
+        CastEvent, DispelEvent, PowerEvent, DeathEvent, UnitStateEvent, EndEvent>;
 
     struct CombatLogEvent
     {

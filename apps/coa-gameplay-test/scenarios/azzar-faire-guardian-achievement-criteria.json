@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "name": "Azzar Faire guardian kill advances its Forgotten Guardians of Azzar criterion",
+  "contract": "Achievement 90091 Forgotten Guardians of Azzar has kill-creature criterion 60179 (Achievement_Criteria.dbc) for the Awakened Wrathful Guardian 372115, count 1. The server only advances a kill-creature criterion that has an achievement_criteria_data row, so killing the guardian sets the player's counter for 60179 to 1.",
+  "timeout_ms": 30000,
+  "location": {
+    "map": 0,
+    "x": -8816.5,
+    "y": 627.0,
+    "z": 94.1,
+    "o": 3.8
+  },
+  "players": [
+    {
+      "id": "hero",
+      "race": 1,
+      "class": 1,
+      "level": 80
+    }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let the fixture settle", "ms": 1000 },
+    {
+      "action": "assert",
+      "label": "No guardian kill counted yet",
+      "actor": "hero",
+      "metric": "achievement_criteria_progress",
+      "criteria": 60179,
+      "equals": 0
+    },
+    { "action": "summon", "actor": "hero", "as": "wrathful", "entry": 372115, "distance": 5, "unowned": true },
+    { "action": "attack_nearby", "actor": "hero", "entry": 372115, "kill": true },
+    {
+      "action": "assert",
+      "label": "Killing the Awakened Wrathful Guardian counts for Forgotten Guardians of Azzar",
+      "actor": "hero",
+      "metric": "achievement_criteria_progress",
+      "criteria": 60179,
+      "equals": 1,
+      "within_ms": 3000
+    }
+  ]
+}

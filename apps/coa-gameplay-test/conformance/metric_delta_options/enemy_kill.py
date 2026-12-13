@@ -48,12 +48,12 @@ def after_trigger_steps(spec, settle_ms: int, after: bool) -> list[dict]:
 
 def fixtures(class_file: dict, spec, settle_ms: int, scenario: dict):
     from behaviours import ENEMY_HELPER, ENEMY_PLAYER
-    from profile import player_fixture
+    from profile import player_fixture, pvp_steps
     scenario['players'].append({**player_fixture(class_file), 'id': ENEMY_HELPER, 'race': spec.enemy_player_race})
     steps = scenario['steps']
     enemy_pvp = next(index for index, step in enumerate(steps)
                      if step['action'] == 'pvp' and step['actor'] == ENEMY_PLAYER)
-    steps.insert(enemy_pvp + 1, {'action': 'pvp', 'actor': ENEMY_HELPER, 'enabled': True})
+    steps[enemy_pvp + 1:enemy_pvp + 1] = pvp_steps(ENEMY_HELPER)
     scenario['contract'] += (f' The caster kills a second enemy player of the same race in the before phase and the '
                              f'enemy player {settle_ms} ms after the trigger cast: each victim loses Honorless '
                              f'Target {HONORLESS_TARGET}, has no dodge or parry, is set to 1 health and is meleed '

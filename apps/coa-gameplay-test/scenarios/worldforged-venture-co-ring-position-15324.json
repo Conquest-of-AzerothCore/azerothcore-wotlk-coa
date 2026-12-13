@@ -1,0 +1,133 @@
+{
+  "schema": 1,
+  "name": "Worldforged Venture Co. Ring stands at its Venture Co. Mine spot, with no surface copy (#15324)",
+  "contract": "#15324 reported the Venture Co. Ring pickup (entry 90345) hanging in the air in The Venture Co. Mine. 2026_09_23_05 moved the mine spawn 6942382 2.8 yd off the realm's object and kept its height, and added a surface copy 6942383 projected from the rounded Mulgore map pin. rev_20261209_15324 restores 6942382 to the first-pass observed spot (-1862.881, -1115.779, 97.813) and deletes 6942383. Expected: one pickup on the mine floor that opens with loot, and none at the map-pin spot.",
+  "timeout_ms": 60000,
+  "location": {
+    "map": 1,
+    "x": -1864.6,
+    "y": -1119.1,
+    "z": 96.8,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "SETUP: the pickup is in the area",
+      "metric": "nearby_gameobject_count",
+      "entry": 90345,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "DISCRIMINATING: the pickup stands at its corrected spot",
+      "metric": "spawn_distance",
+      "x": -1862.881,
+      "y": -1115.779,
+      "z": 97.813,
+      "max": 0.3,
+      "guid": 6942382,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "the pickup rests on the ground",
+      "metric": "spawn_ground_gap",
+      "min": -0.1,
+      "max": 0.3,
+      "guid": 6942382,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "it has headroom",
+      "metric": "spawn_headroom",
+      "min": 2,
+      "guid": 6942382,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "it is not submerged",
+      "metric": "spawn_submerged",
+      "equals": 0,
+      "guid": 6942382,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 642,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "p",
+      "spell": 3365,
+      "target_gameobject": 90345
+    },
+    {
+      "action": "wait",
+      "ms": 5500
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "the pickup is within reach and opens",
+      "metric": "cast_failure",
+      "spell": 3365,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "its loot is shown",
+      "metric": "loot_count",
+      "min": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "teleport",
+      "label": "Go to the deleted surface copy's spot",
+      "actor": "p",
+      "map": 1,
+      "x": -1865.3,
+      "y": -1087.0,
+      "z": 107.5
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: no surface copy stands at the map-pin spot",
+      "actor": "p",
+      "metric": "nearby_gameobject_count",
+      "entry": 90345,
+      "equals": 0
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "schema": 1,
+  "name": "Melt Reality replicates 20% of the tick the player sees in a scaled dungeon (#15090)",
+  "contract": "Melt Reality (806335; rank 4 503897 at level 40) reads \"While active, periodic damage dealt to the target is replicated for $504727s1% of the value to all enemies near them\", $504727s1 = EffectBasePoints 19 + 1 = 20, and its copy 807570 hits enemies within 5 yd (radius index 8) except the Melt target. Live logs copy a fixed share of the logged tick (Melt Reality tick 1216 -> copies 608 with +30% from Incarnation of Chaos). #15090 reports copies of 1-2 in low-level dungeons: the replication read the periodic damage result after Unit::DealDamage, where Destiny Weaver had already converted the shown tick to real-pool damage (real health / view health), a small factor for a level-20 creature viewed at level 40. The Melt Reality debuff now replicates from its victim proc, whose DamageInfo holds the logged tick. Fixture: a level-40 Chronomancer in a Dungeon Finder group assigned Maraudon, two level-20 creatures 3 yd apart, both viewed above their authored level, and the Melt target's real pool losing well under the logged ticks (SETUP: the conversion the old code copied from is active). Spell hit and the spell penetration aura 823764 keep the Melt cast and the copies from missing or being resisted. After two Melt ticks, the fixture removes Melt Reality so no third tick (every 4 sec) can land between the tick snapshot and the copy total, and waits for the last copies. The copies on the bystander must then be 20% of the logged ticks (0.18-0.21 for integer truncation); the pool-converted value gives an order of magnitude less. The copy never hits the Melt target itself. Both creatures keep the maximum health, level and view level snapshotted before the cast through the measurement.",
+  "timeout_ms": 90000,
+  "location": { "map": 349, "x": 1019.69, "y": -458.31, "z": -43.43, "o": 0.31, "ignore_access": true },
+  "players": [
+    { "id": "chronomancer", "race": 1, "class": 22, "level": 40, "spell_hit_rating": 10000 },
+    { "id": "mate", "race": 1, "class": 22, "level": 40 }
+  ],
+  "creatures": [
+    { "id": "melted", "owner": "chronomancer", "entry": 5194, "level": 20, "health": 1000000, "distance": 8 },
+    { "id": "bystander", "owner": "chronomancer", "entry": 5194, "level": 20, "health": 1000000, "distance": 11 }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let spawn AI settle", "ms": 2000 },
+    { "action": "group", "actor": "chronomancer", "target": "mate" },
+    {
+      "action": "lfg_dungeon", "label": "The group is a Dungeon Finder group assigned Maraudon", "actor": "chronomancer",
+      "dungeon": 26
+    },
+    { "action": "level_scaling_packet", "actor": "chronomancer", "value": 1 },
+    { "action": "set_health", "actor": "chronomancer", "value": 5000000, "maximum": 5000000 },
+    {
+      "action": "assert", "label": "SETUP: the Melt target is viewed above its authored level 20", "actor": "chronomancer",
+      "metric": "view_level", "target": "melted", "min": 30, "within_ms": 3000
+    },
+    {
+      "action": "assert", "label": "SETUP: the bystander is viewed above its authored level 20", "actor": "chronomancer",
+      "metric": "view_level", "target": "bystander", "min": 30, "within_ms": 3000
+    },
+    { "action": "learn", "actor": "chronomancer", "spell": 503897 },
+    { "action": "set_aura", "actor": "chronomancer", "spell": 823764, "stacks": 1 },
+    { "action": "snapshot", "actor": "melted", "metric": "max_health", "save_as": "melted_max_health" },
+    { "action": "snapshot", "actor": "melted", "metric": "level", "save_as": "melted_level" },
+    {
+      "action": "snapshot", "actor": "chronomancer", "metric": "view_level", "target": "melted",
+      "save_as": "melted_view_level"
+    },
+    { "action": "snapshot", "actor": "bystander", "metric": "max_health", "save_as": "bystander_max_health" },
+    { "action": "snapshot", "actor": "bystander", "metric": "level", "save_as": "bystander_level" },
+    {
+      "action": "snapshot", "actor": "chronomancer", "metric": "view_level", "target": "bystander",
+      "save_as": "bystander_view_level"
+    },
+    { "action": "snapshot", "actor": "melted", "metric": "health", "save_as": "melted_health_before" },
+    { "action": "cast", "label": "Melt Reality on the first creature", "actor": "chronomancer", "spell": 503897, "target": "melted" },
+    {
+      "action": "assert", "label": "SETUP: two Melt Reality ticks landed", "actor": "chronomancer",
+      "metric": "spell_damage_count", "spell": 503897, "target": "melted", "periodic": true, "min": 2, "within_ms": 15000
+    },
+    {
+      "action": "set_aura", "label": "Remove Melt Reality so no third tick lands while ticks and copies are measured",
+      "actor": "chronomancer", "target": "melted", "caster": "chronomancer", "spell": 503897, "stacks": 0
+    },
+    {
+      "action": "assert", "label": "SETUP: Melt Reality is gone from the first creature", "actor": "melted",
+      "metric": "aura", "spell": 503897, "caster": "chronomancer", "equals": 0
+    },
+    { "action": "wait", "label": "Let the second tick's copies land", "ms": 1000 },
+    {
+      "action": "snapshot", "actor": "chronomancer", "metric": "spell_damage_total", "spell": 503897, "target": "melted",
+      "periodic": true, "save_as": "melt_ticks"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Destiny Weaver converts the ticks, so the real pool loses well under the logged amount",
+      "actor": "melted", "metric": "health", "relative_to": "melted_health_before", "ratio_to": "melt_ticks",
+      "min": -0.9, "max": 0
+    },
+    {
+      "action": "assert", "label": "The ticks replicate onto the bystander", "actor": "chronomancer",
+      "metric": "spell_damage_count", "spell": 807570, "target": "bystander", "min": 2
+    },
+    {
+      "action": "assert", "label": "DISCRIMINATING: the copies are 20% of the logged ticks, not of the pool-converted damage",
+      "actor": "chronomancer", "metric": "spell_damage_total", "spell": 807570, "target": "bystander",
+      "ratio_to": "melt_ticks", "min": 0.18, "max": 0.21
+    },
+    {
+      "action": "assert", "label": "The copy leaves the Melt target out", "actor": "chronomancer",
+      "metric": "spell_damage_count", "spell": 807570, "target": "melted", "equals": 0
+    },
+    {
+      "action": "assert", "label": "The Melt target's maximum health stayed stable", "actor": "melted",
+      "metric": "max_health", "relative_to": "melted_max_health", "equals": 0
+    },
+    {
+      "action": "assert", "label": "The Melt target's level stayed stable", "actor": "melted", "metric": "level",
+      "relative_to": "melted_level", "equals": 0
+    },
+    {
+      "action": "assert", "label": "The Melt target's view level stayed stable", "actor": "chronomancer",
+      "metric": "view_level", "target": "melted", "relative_to": "melted_view_level", "equals": 0
+    },
+    {
+      "action": "assert", "label": "The bystander's maximum health stayed stable", "actor": "bystander",
+      "metric": "max_health", "relative_to": "bystander_max_health", "equals": 0
+    },
+    {
+      "action": "assert", "label": "The bystander's level stayed stable", "actor": "bystander", "metric": "level",
+      "relative_to": "bystander_level", "equals": 0
+    },
+    {
+      "action": "assert", "label": "The bystander's view level stayed stable", "actor": "chronomancer",
+      "metric": "view_level", "target": "bystander", "relative_to": "bystander_view_level", "equals": 0
+    }
+  ]
+}

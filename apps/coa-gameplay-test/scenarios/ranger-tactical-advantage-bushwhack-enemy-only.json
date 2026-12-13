@@ -1,0 +1,305 @@
+{
+  "schema": 1,
+  "name": "'Tactical' Advantage puts its debuff on the Bushwhacked enemy, never on the Ranger",
+  "contract": "'Tactical' Advantage 706748 reads 'Knockout and Bushwhack now increases your damage dealt against the target by $706749s1% for $706749d.' 706748 Effect[0] is aura 42 SPELL_AURA_PROC_TRIGGER_SPELL on 706749 (Effect[0] aura 271 SPELL_AURA_MOD_DAMAGE_FROM_CASTER, TargetA 6 TARGET_UNIT_TARGET_ENEMY, AuraDescription 'Damage taken from the Ranger increased by 15%'); its spell_proc row matches Knockout and Bushwhack 557333 (family 27, flags 0, 1073741824, 0) in the HIT phase. AuraEffect::HandleProcTriggerSpellAuraProc casts 706749 at the proc's action target, and Spell::DoAllEffectOnTarget raises a proc for every unit target of the spell. Bushwhack has two: Effect[0] SPELL_EFFECT_TELEPORT_UNITS on TARGET_UNIT_CASTER (the Ranger) and Effect[1] the stun on TARGET_UNIT_TARGET_ENEMY. Expected: the debuff lands once, by the Ranger, on the enemy, and is never applied to the Ranger, which the report saw. Bushwhack needs Elude's form (Stances 536870912 = form 30, which Elude 801345 sets through Effect[2] aura 36) and 60 Focus (PowerType 2). The control casts Bushwhack before 706748 is learned: no 706749 appears on either unit, so the debuff after learning comes from the talent. A final arm lets the Bushwhack debuff expire (DurationIndex 31, 8000 ms) and casts Knockout 801435 (Usable while in Elude, 25 Focus, main-hand weapon item 25): the debuff lands on the enemy again and still never on the Ranger, so the proc check keeps the Knockout path.",
+  "timeout_ms": 90000,
+  "players": [
+    {
+      "id": "ranger",
+      "race": 1,
+      "class": 21,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "ranged_hit_rating": 10000,
+      "expertise_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "enemy",
+      "owner": "ranger",
+      "entry": 36,
+      "level": 60,
+      "health": 500000,
+      "faction": 14,
+      "distance": 4,
+      "stationary": true
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let spawn AI and local level scaling settle",
+      "ms": 5000
+    },
+    {
+      "action": "learn",
+      "actor": "ranger",
+      "spell": 557333
+    },
+    {
+      "action": "learn",
+      "actor": "ranger",
+      "spell": 801435
+    },
+    {
+      "action": "add_item",
+      "actor": "ranger",
+      "item": 25
+    },
+    {
+      "action": "equip",
+      "label": "Knockout requires a main-hand weapon",
+      "actor": "ranger",
+      "item": 25,
+      "slot": 15
+    },
+    {
+      "action": "wait",
+      "label": "Let the equipment settle",
+      "ms": 1000
+    },
+    {
+      "action": "encounter_start",
+      "actor": "ranger",
+      "boss_entry": 36,
+      "radius": 30
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: 'Tactical' Advantage is not known",
+      "actor": "ranger",
+      "metric": "knows_spell",
+      "spell": 706748,
+      "equals": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "CONTROL: enter Elude",
+      "actor": "ranger",
+      "spell": 801345,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "ranger",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "label": "CONTROL: Bushwhack the enemy",
+      "actor": "ranger",
+      "spell": 557333,
+      "target": "enemy"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the control Bushwhack was cast at the enemy",
+      "actor": "ranger",
+      "metric": "timeline_count",
+      "event": "cast",
+      "spell": 557333,
+      "target_actors": [
+        "enemy"
+      ],
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "wait",
+      "label": "Let both Bushwhack effects resolve",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: without the talent the enemy has no 'Tactical' Advantage",
+      "actor": "enemy",
+      "metric": "aura",
+      "spell": 706749,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: without the talent the Ranger has no 'Tactical' Advantage",
+      "actor": "ranger",
+      "metric": "aura",
+      "spell": 706749,
+      "equals": 0
+    },
+    {
+      "action": "learn",
+      "actor": "ranger",
+      "spell": 706748
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: 'Tactical' Advantage is active",
+      "actor": "ranger",
+      "metric": "aura",
+      "spell": 706748,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "wait",
+      "label": "Let the control stun end",
+      "ms": 5000
+    },
+    {
+      "action": "set_aura",
+      "label": "Enter Elude again",
+      "actor": "ranger",
+      "spell": 801345,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "ranger",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "label": "Bushwhack the enemy with the talent",
+      "actor": "ranger",
+      "spell": 557333,
+      "target": "enemy"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: both Bushwhacks were cast at the enemy",
+      "actor": "ranger",
+      "metric": "timeline_count",
+      "event": "cast",
+      "spell": 557333,
+      "target_actors": [
+        "enemy"
+      ],
+      "equals": 2,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: the Ranger's debuff lands on the Bushwhacked enemy",
+      "actor": "enemy",
+      "metric": "aura",
+      "spell": 706749,
+      "caster": "ranger",
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "wait",
+      "label": "Let every Bushwhack proc resolve",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: the debuff is applied to the enemy once",
+      "actor": "ranger",
+      "metric": "timeline_count",
+      "event": "aura_applied",
+      "spell": 706749,
+      "target_actors": [
+        "enemy"
+      ],
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the debuff is never applied to the Ranger",
+      "actor": "ranger",
+      "metric": "timeline_count",
+      "event": "aura_applied",
+      "spell": 706749,
+      "target_actors": [
+        "ranger"
+      ],
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the Ranger carries no 'Tactical' Advantage debuff",
+      "actor": "ranger",
+      "metric": "aura",
+      "spell": 706749,
+      "equals": 0
+    },
+    {
+      "action": "wait",
+      "label": "Let the Bushwhack debuff (8000 ms) expire",
+      "ms": 9000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Bushwhack debuff has expired",
+      "actor": "enemy",
+      "metric": "aura",
+      "spell": 706749,
+      "equals": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "ranger",
+      "power": 2,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "label": "Knockout the enemy with the talent",
+      "actor": "ranger",
+      "spell": 801435,
+      "target": "enemy"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Knockout was cast at the enemy",
+      "actor": "ranger",
+      "metric": "timeline_count",
+      "event": "cast",
+      "spell": 801435,
+      "target_actors": [
+        "enemy"
+      ],
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: Knockout still puts the Ranger's debuff on the enemy",
+      "actor": "enemy",
+      "metric": "aura",
+      "spell": 706749,
+      "caster": "ranger",
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "wait",
+      "label": "Let every Knockout proc resolve",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Knockout never applies the debuff to the Ranger either",
+      "actor": "ranger",
+      "metric": "timeline_count",
+      "event": "aura_applied",
+      "spell": 706749,
+      "target_actors": [
+        "ranger"
+      ],
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the Ranger carries no 'Tactical' Advantage debuff after Knockout",
+      "actor": "ranger",
+      "metric": "aura",
+      "spell": 706749,
+      "equals": 0
+    }
+  ]
+}

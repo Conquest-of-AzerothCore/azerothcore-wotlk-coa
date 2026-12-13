@@ -202,7 +202,11 @@ class templar_casts : public AllSpellScript
                     for (auto const& pair : enemy->GetAppliedAuras())
                         if (Aura* aura = pair.second->GetBase();
                             Named(aura->GetSpellInfo(), 803872) && aura->GetCasterGUID() == player->GetGUID())
+                        {
                             aura->SetDuration(aura->GetMaxDuration());
+                            if (AuraEffect* dot = aura->GetEffect(EFFECT_0))
+                                dot->ResetTicks();
+                        }
             if (!player->HasAura(92109) && !player->HasAura(803149) && !Named(info, 805409))
                 ClearOaths(player);
             if (Named(info, 501562))
@@ -304,8 +308,6 @@ class templar_casts : public AllSpellScript
                         Cast(player, target, SPELL_DISCIPLINED_MIND_DISPEL);
                     break;
                 }
-        if (hit && damage && Named(info, 804929))
-            Copy(player, player, 807414, damage);
         if (Named(info, 804929) && spell->GetScriptValue(801832))
             Cast(player, target, 801832);
         if (info->Id == 801832)
@@ -475,9 +477,81 @@ class spell_ascension_templar_ability : public SpellScript
                                                SPELL_EFFECT_ASCENSION_MODIFY_COOLDOWN);
     }
 };
+
+class spell_ascension_templar_argent_blade : public SpellScript
+{
+    PrepareSpellScript(spell_ascension_templar_argent_blade);
+    void HealDealt()
+    {
+        if (Player* player = Owner(GetCaster()); player && GetHitDamage() > 0)
+            Copy(player, player, 807414, uint32(GetHitDamage()));
+    }
+    void Register() override
+    {
+        AfterHit += SpellHitFn(spell_ascension_templar_argent_blade::HealDealt);
+    }
+};
+
+class spell_ascension_templar_ascetic_teachings : public SpellScript
+{
+    PrepareSpellScript(spell_ascension_templar_ascetic_teachings);
+    void KeepEnemiesThreatenedByHolder(std::list<WorldObject*>& targets)
+    {
+        Unit* holder = GetCaster();
+        targets.remove_if([holder](WorldObject* target) {
+            Unit* enemy = target->ToUnit();
+            return !holder || !enemy || !enemy->IsThreatenedBy(holder);
+        });
+    }
+    void Register() override
+    {
+        OnObjectAreaTargetSelect += SpellObjectAreaTargetSelectFn(
+            spell_ascension_templar_ascetic_teachings::KeepEnemiesThreatenedByHolder, EFFECT_0,
+            TARGET_UNIT_DEST_AREA_ENEMY);
+    }
+};
+
+class spell_ascension_templar_titanstrike : public SpellScript
+{
+    PrepareSpellScript(spell_ascension_templar_titanstrike);
+    uint32 _healthBeforeHit = 0;
+    void NoteHealthBeforeHit(SpellMissInfo)
+    {
+        Unit* target = GetHitUnit();
+        _healthBeforeHit = target ? target->GetHealth() : 0;
+    }
+    void HealOverkill()
+    {
+        Unit* caster = GetCaster();
+        int32 const dealt = GetHitDamage();
+        if (!caster || !caster->IsAlive() || dealt <= int32(_healthBeforeHit))
+            return;
+        SpellInfo const* info = GetSpellInfo();
+        float const multiplier = info->Effects[EFFECT_0].CalcValueMultiplier(GetOriginalCaster(), GetSpell());
+        auto leechHeal = [caster, info, multiplier](uint32 drained) {
+            uint32 const done =
+                caster->SpellHealingBonusDone(caster, info, uint32(drained * multiplier), HEAL, EFFECT_0);
+            return caster->SpellHealingBonusTaken(caster, info, done, HEAL);
+        };
+        uint32 const full = leechHeal(uint32(dealt));
+        uint32 const capped = leechHeal(_healthBeforeHit);
+        if (full <= capped)
+            return;
+        HealInfo healInfo(caster, caster, full - capped, info, info->GetSchoolMask());
+        caster->HealBySpell(healInfo);
+    }
+    void Register() override
+    {
+        BeforeHit += BeforeSpellHitFn(spell_ascension_templar_titanstrike::NoteHealthBeforeHit);
+        AfterHit += SpellHitFn(spell_ascension_templar_titanstrike::HealOverkill);
+    }
+};
 }
 void AddSC_AscensionTemplarAbilities()
 {
     new templar_casts();
     RegisterSpellScript(spell_ascension_templar_ability);
+    RegisterSpellScript(spell_ascension_templar_argent_blade);
+    RegisterSpellScript(spell_ascension_templar_ascetic_teachings);
+    RegisterSpellScript(spell_ascension_templar_titanstrike);
 }

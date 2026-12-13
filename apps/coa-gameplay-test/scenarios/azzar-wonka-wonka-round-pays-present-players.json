@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "name": "Azzar Wonka Wonka! runs a round from Otto's gossip and pays the round rewards at the end",
+  "contract": "Otto Wonka 99730 at the Faire offers 'Start Wonka Wonka! (with my group)' after his database options; choosing it sends the player to map 960, where Otto, the portal and the Wonkas are summoned in the tent. Otto in the tent offers 'I'm ready!'; once every player is ready the countdown seats the player on a coloured Wonka mount (99741-99745). No ticket or quest credit is paid while the round runs; when the round ends (the administrator ends it with .azzar wonkawonka round end, security 3) the present player gets 300 Azzar tickets 558530, the Wonka Wonka Credit 379182 for quest 1650232 and achievement 90211, and 16 seconds later 'Round 1 is complete. Round 2 is now available!' with a new ready check.",
+  "timeout_ms": 150000,
+  "location": {
+    "map": 909,
+    "x": -1602.83,
+    "y": -11968.30,
+    "z": 61.6,
+    "o": 0.55
+  },
+  "players": [
+    {
+      "id": "rider",
+      "race": 1,
+      "class": 1,
+      "level": 80,
+      "security": 3
+    }
+  ],
+  "steps": [
+    { "action": "summon", "label": "Otto stands at the Faire", "actor": "rider", "as": "otto", "entry": 99730, "distance": 3 },
+    { "action": "prepare_quest", "label": "Hold Wonka Wonka!", "actor": "rider", "quest": 1650232, "complete": false },
+    { "action": "gossip_hello", "label": "Talk to Otto", "actor": "rider", "entry": 99730 },
+    { "action": "assert", "label": "Otto offers the game", "actor": "rider", "metric": "gossip_option_text", "index": 2, "text": "Start Wonka Wonka! (with my group)", "equals": 1 },
+    { "action": "gossip_select", "label": "Start Wonka Wonka!", "actor": "rider", "option": 2 },
+    { "action": "assert", "label": "Arrived in the tent", "actor": "rider", "metric": "map_id", "equals": 960, "within_ms": 15000 },
+    { "action": "assert", "label": "The portal stands by the road", "actor": "rider", "metric": "nearby_creature_count", "entry": 9997810, "equals": 1, "within_ms": 10000 },
+    { "action": "assert", "label": "Otto is in the tent", "actor": "rider", "metric": "nearby_creature_count", "entry": 99730, "equals": 1, "within_ms": 5000 },
+    { "action": "relocate", "label": "Walk towards the platform", "actor": "rider", "dx": -20 },
+    { "action": "relocate", "label": "Walk onto the platform", "actor": "rider", "dx": -20 },
+    { "action": "gossip_hello", "label": "Talk to Otto in the tent", "actor": "rider", "entry": 99730 },
+    { "action": "assert", "label": "Otto asks for ready", "actor": "rider", "metric": "gossip_option_text", "index": 0, "text": "I'm ready!", "equals": 1 },
+    { "action": "gossip_select", "label": "Ready", "actor": "rider", "option": 0 },
+    { "action": "assert", "label": "The round starts", "actor": "rider", "metric": "system_message_contains", "text": "Round 1 is starting!", "equals": 1, "within_ms": 5000 },
+    { "action": "assert", "label": "Seated on a Wonka at GO", "actor": "rider", "metric": "vehicle_base_entry", "min": 99741, "max": 99745, "within_ms": 15000 },
+    { "action": "assert", "label": "No tickets while the round runs", "actor": "rider", "metric": "item_count", "item": 558530, "equals": 0 },
+    { "action": "assert", "label": "No credit while the round runs", "actor": "rider", "metric": "quest_objective_count", "quest": 1650232, "index": 0, "equals": 0 },
+    { "action": "command", "label": "End the round", "actor": "rider", "command": ".azzar wonkawonka round end" },
+    { "action": "assert", "label": "300 tickets at the round end", "actor": "rider", "metric": "item_count", "item": 558530, "equals": 300, "within_ms": 3000 },
+    { "action": "assert", "label": "Wonka Wonka! credited", "actor": "rider", "metric": "quest_objective_count", "quest": 1650232, "index": 0, "equals": 1, "within_ms": 3000 },
+    { "action": "assert", "label": "First match achievement", "actor": "rider", "metric": "has_achievement", "achievement": 90211, "equals": 1, "within_ms": 3000 },
+    { "action": "assert", "label": "Round 2 is offered", "actor": "rider", "metric": "system_message_contains", "text": "Round 1 is complete. Round 2 is now available!", "equals": 1, "within_ms": 25000 },
+    { "action": "gossip_hello", "label": "Talk to Otto for round 2", "actor": "rider", "entry": 99730 },
+    { "action": "assert", "label": "Round 2 can be readied", "actor": "rider", "metric": "gossip_option_text", "index": 0, "text": "I'm ready!", "equals": 1 }
+  ]
+}

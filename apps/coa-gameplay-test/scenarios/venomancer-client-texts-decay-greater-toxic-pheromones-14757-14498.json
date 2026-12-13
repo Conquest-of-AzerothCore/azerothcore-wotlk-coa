@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "name": "Venomancer: Decay shows Prophetic Speaker's 10 targets and Greater Toxic Pheromones reads as a raid buff (#14757, #14498)",
+  "contract": [
+    "#14757: Prophetic Speaker 706956 adds $s2 (5) Decay targets through SPELLMOD_MAX_TARGETS, which the server never sends",
+    "to the client, so Decay 800910's `$i` kept printing its Spell.dbc MaxAffectedTargets 5. coa_client_spell_description",
+    "row 800910 streams the Decay text with `$?s706956[10][$i]` in place of `$i` and the rest of the streamed text unchanged.",
+    "#14498: Greater Toxic Pheromones 712459 carried Toxic Pheromones' single-ally text although its effect targets",
+    "TARGET_UNIT_CASTER_AREA_RAID within SpellRadius 9 (20 yd). Row 712459 streams a party and raid text with $a1, $s1 and $d.",
+    "Control: Toxic Pheromones rank 4 707692 keeps its Spell.dbc text, so no row is streamed for it.",
+    "Rendered client text is outside the harness."
+  ],
+  "timeout_ms": 60000,
+  "players": [
+    { "id": "v", "race": 1, "class": 29, "level": 60 }
+  ],
+  "steps": [
+    { "action": "wait", "ms": 7000 },
+    { "action": "assert", "label": "The Decay row is emitted", "actor": "v", "metric": "server_packets", "opcode": 2346, "row": 800910, "min": 1, "within_ms": 5000 },
+    { "action": "assert", "label": "DISCRIMINATING: Decay prints 10 targets with Prophetic Speaker", "actor": "v", "metric": "server_packet_contains", "opcode": 2346, "row": 800910, "text": "to up to $?s706956[10][$i] enemies at target location", "equals": 1 },
+    { "action": "assert", "label": "The unconditional target count is gone", "actor": "v", "metric": "server_packet_contains", "opcode": 2346, "row": 800910, "text": "to up to $i enemies", "equals": 0 },
+    { "action": "assert", "label": "The Mushroom damage formula is unchanged", "actor": "v", "metric": "server_packet_contains", "opcode": 2346, "row": 800910, "text": "${$504543m1*(0.0267291844060354+0.0048541098014737*$pl+0.0001859597762293*$pl*$pl)+$spn*.25} Nature damage to nearby enemies.", "equals": 1 },
+    { "action": "assert", "label": "The Greater Toxic Pheromones row is emitted", "actor": "v", "metric": "server_packets", "opcode": 2346, "row": 712459, "min": 1, "within_ms": 5000 },
+    { "action": "assert", "label": "DISCRIMINATING: Greater Toxic Pheromones reads as a party and raid buff", "actor": "v", "metric": "server_packet_contains", "opcode": 2346, "row": 712459, "text": "Increase the spell power of all party and raid members within $a1 yds by $s1 for $d.", "equals": 1 },
+    { "action": "assert", "label": "The single-ally wording is gone", "actor": "v", "metric": "server_packet_contains", "opcode": 2346, "row": 712459, "text": "with an ally", "equals": 0 },
+    { "action": "assert", "label": "CONTROL: Toxic Pheromones keeps its Spell.dbc text", "actor": "v", "metric": "server_packets", "opcode": 2346, "row": 707692, "equals": 0 }
+  ]
+}

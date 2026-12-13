@@ -27,7 +27,7 @@ from metric_delta_options import (checked_options, forbids_expected, option_afte
                                   option_swing_steps, option_trigger_cast, parsed_options)
 from procs import cast_interval, swing_interval
 from profile import (CASTER, DBC_DIR, DISPEL_TYPE_NAMES, base_steps, measurement, off_hand_steps, off_hand_weapon,
-                     USES_RANGED_SLOT_ATTRIBUTE, one_hand_main, player_fixture)
+                     USES_RANGED_SLOT_ATTRIBUTE, one_hand_main, player_fixture, pvp_steps)
 from tooltip import COLOR_CODE, SKILL_PER_LEVEL, CasterStats, Records, Tooltip, Unreadable
 from values import (ALLY, CAST_MARGIN_MS, CHARGE_OFFSET_YD, DUMMY_DISTANCE, DUMMY_ENTRY, DUMMY_HEALTH,
                     FORCE_CRIT_RATINGS, RANGED_FORCE_CRIT,
@@ -2460,8 +2460,7 @@ def metric_delta_scenario(class_file: dict, spec: MetricDeltaSpec) -> tuple[dict
         scenario['players'][0][FORCE_CRIT_RATINGS[spec.force_crit]] = FORCED_CRIT_RATING
     if spec.enemy_player_race:
         settled = len(base_steps(class_file))
-        steps[settled:settled] = [{'action': 'pvp', 'actor': CASTER, 'enabled': True},
-                                  {'action': 'pvp', 'actor': ENEMY_PLAYER, 'enabled': True},
+        steps[settled:settled] = [*pvp_steps(CASTER), *pvp_steps(ENEMY_PLAYER),
                                   {'action': 'wait', 'label': 'pvp settle', 'ms': ENEMY_PLAYER_SETTLE_MS}]
         scenario['players'].append({**player_fixture(class_file), 'id': ENEMY_PLAYER, 'race': spec.enemy_player_race,
                                     **({'class': spec.enemy_player_class} if spec.enemy_player_class else {})})
@@ -2471,7 +2470,7 @@ def metric_delta_scenario(class_file: dict, spec: MetricDeltaSpec) -> tuple[dict
         if spec.helper_casts:
             scenario['players'].append({**player_fixture(class_file), 'id': ENEMY_HELPER,
                                         'race': spec.enemy_player_race})
-            steps[settled:settled] = ([{'action': 'pvp', 'actor': ENEMY_HELPER, 'enabled': True}]
+            steps[settled:settled] = (pvp_steps(ENEMY_HELPER)
                                       + [{'action': 'learn', 'actor': ENEMY_HELPER, 'spell': spell}
                                          for spell in dict.fromkeys(spec.helper_casts)])
         scenario['location'] = dict(TAKEN_HIT_PVP_LOCATION)
@@ -6235,6 +6234,13 @@ class CastStateSpec:
     control_spell: int
     blocked_result: int | None
     kept: bool = False
+    learn: tuple[int, ...] = ()
+
+
+def cast_state_learn_steps(spec: CastStateSpec) -> tuple[list[dict], str]:
+    steps = [{'action': 'learn', 'actor': CASTER, 'spell': spell} for spell in spec.learn]
+    contract = f' Precondition spells {list(spec.learn)} are learned first.' if spec.learn else ''
+    return steps, contract
 
 
 ALLOW_WHILE_STEALTHED_ATTRIBUTE_EX = 0x20
@@ -6279,8 +6285,9 @@ def cast_state_kept_scenario(class_file: dict, spec: CastStateSpec, records: Rec
                          f'{own}, so the state would read present without being kept')
     labels = {moment: cast_state_label(spec.spell, moment)
               for moment in ('control', 'control_state', 'allowed', 'kept')}
+    learns, learn_contract = cast_state_learn_steps(spec)
     state = {'action': 'set_aura', 'actor': CASTER, 'spell': spec.state_aura, 'stacks': 1}
-    steps = (base_steps(class_file)
+    steps = (base_steps(class_file) + learns
              + [{'action': 'learn', 'actor': CASTER, 'spell': spec.spell},
                 {'action': 'learn', 'actor': CASTER, 'spell': spec.control_spell}, state]
              + self_cast_attempt(spec.control_spell, facts_of(records, spec.control_spell), labels['control'])
@@ -6297,7 +6304,7 @@ def cast_state_kept_scenario(class_file: dict, spec: CastStateSpec, records: Rec
                     f'({NO_CAST_FAILURE}) and remove {spec.state_aura} (Spell::prepare removes the '
                     f'AURA_INTERRUPT_FLAG_CAST auras of a spell that breaks stealth); {spec.state_aura} is set '
                     f'again, then {spec.spell} is cast on the caster and must go through and leave {spec.state_aura} '
-                    f'present, proving the "{spec.quote}" clause as a cast that keeps the state.',
+                    f'present, proving the "{spec.quote}" clause as a cast that keeps the state.' + learn_contract,
         'players': [player_fixture(class_file)],
         'steps': steps}
     model = {'kind': 'cast_state', 'quote': entry.quote, 'kept': True}
@@ -6316,7 +6323,8 @@ def cast_state_scenario(class_file: dict, spec: CastStateSpec) -> tuple[dict, li
     control_label = cast_state_label(spec.spell, 'control')
     state_label = cast_state_label(spec.spell, 'state')
     allowed_label = cast_state_label(spec.spell, 'allowed')
-    steps = (base_steps(class_file)
+    learns, learn_contract = cast_state_learn_steps(spec)
+    steps = (base_steps(class_file) + learns
              + [{'action': 'learn', 'actor': CASTER, 'spell': spec.spell},
                 {'action': 'learn', 'actor': CASTER, 'spell': spec.control_spell},
                 {'action': 'set_aura', 'actor': CASTER, 'caster': TARGET, 'spell': spec.state_aura, 'stacks': 1}]
@@ -6329,7 +6337,7 @@ def cast_state_scenario(class_file: dict, spec: CastStateSpec) -> tuple[dict, li
         'contract': f'The dummy applies {spec.state_aura} to the caster; the control spell {spec.control_spell} is '
                     f'attempted on the caster and must be refused with code {spec.blocked_result}, '
                     f'{spec.state_aura} must still be present, then {spec.spell} is attempted on the caster and '
-                    f'must go through ({NO_CAST_FAILURE}), proving the "{spec.quote}" clause.',
+                    f'must go through ({NO_CAST_FAILURE}), proving the "{spec.quote}" clause.' + learn_contract,
         'players': [player_fixture(class_file)],
         'creatures': [creature_fixture(class_file)],
         'steps': steps}
@@ -6354,8 +6362,18 @@ def cast_state_spec(entry: dict) -> CastStateSpec:
     if not isinstance(kept, bool) or kept == ('blocked_result' in entry):
         raise ValueError(f'{entry["spell"]} cast_state takes a blocked_result for a refused control, or kept: true '
                          f'for a control that removes the state, never both')
+    raw_learn = entry.get('learn')
+    if raw_learn is None:
+        learn = ()
+    else:
+        if (not isinstance(raw_learn, list) or not raw_learn
+                or any(type(spell) is not int or spell <= 0 for spell in raw_learn)
+                or len(set(raw_learn)) != len(raw_learn)):
+            raise ValueError(f'{entry["spell"]} cast_state learn must be a non-empty list of distinct positive spell '
+                             f'ids, not {raw_learn!r}')
+        learn = tuple(raw_learn)
     return CastStateSpec(entry['spell'], entry['name'], entry['quote'], entry['state_aura'], entry['control_spell'],
-                         entry.get('blocked_result'), kept)
+                         entry.get('blocked_result'), kept, learn)
 
 
 SPELL_FAILED_CASTER_AURASTATE = 22
@@ -9746,8 +9764,7 @@ def taken_hit_scenario(class_file: dict, spec: TakenHitSpec) -> tuple[dict, list
     targets |= ({spec.struck} - {CASTER}) | taken_aura_casters(spec)
     steps = [{'action': 'learn', 'actor': CASTER, 'spell': spell} for spell in learned] + ally_group_steps(targets)
     if spec.striker_race:
-        steps += [{'action': 'pvp', 'actor': CASTER, 'enabled': True},
-                  {'action': 'pvp', 'actor': STRIKER, 'enabled': True},
+        steps += [*pvp_steps(CASTER), *pvp_steps(STRIKER),
                   {'action': 'learn', 'actor': STRIKER, 'spell': spec.strike_spell}]
     for arm in spec.arms:
         steps += taken_hit_arm_steps(records, spec, arm)

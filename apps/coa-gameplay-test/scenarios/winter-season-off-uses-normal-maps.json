@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "name": "winter-season-off-uses-normal-maps",
+  "contract": ["Outside Winter Veil (game_event 2 stopped) a Warsong Gulch queue (type 2) still starts the normal Warsong Gulch on map 489, and Warsong Gulch (Winter) (type 35) cannot be joined directly."],
+  "timeout_ms": 300000,
+  "location": {"map": 0, "x": -8914, "y": -133, "z": 80.6},
+  "players": [{"id": "alliance", "race": 1, "class": 1, "level": 30}, {"id": "horde", "race": 2, "class": 1, "level": 30}, {"id": "alliance2", "race": 1, "class": 1, "level": 30}],
+  "steps": [
+    {"action": "wait", "label": "Let the characters settle", "ms": 3000},
+    {"action": "game_event", "label": "Winter Veil is not running", "event": 2, "active": false},
+    {"action": "client_packet", "label": "A player tries to join Warsong Gulch (Winter) directly", "actor": "alliance2", "opcode": 750, "consumed": false, "fields": [{"u64": 0}, {"u32": 35}, {"u32": 0}, {"u8": 0}]},
+    {"action": "wait", "label": "Give a wrongly accepted join time to land", "ms": 2000},
+    {"action": "assert", "label": "The direct join of the Winter type is refused", "actor": "alliance2", "metric": "battleground_queued", "equals": 0},
+    {"action": "client_packet", "label": "The Alliance player queues for Warsong Gulch", "actor": "alliance", "opcode": 750, "consumed": false, "fields": [{"u64": 0}, {"u32": 2}, {"u32": 0}, {"u8": 0}]},
+    {"action": "wait", "label": "A distinct join time", "ms": 200},
+    {"action": "client_packet", "label": "The Horde player queues for Warsong Gulch", "actor": "horde", "opcode": 750, "consumed": false, "fields": [{"u64": 0}, {"u32": 2}, {"u32": 0}, {"u8": 0}]},
+    {"action": "wait", "label": "Let the queue invite both players", "ms": 5000},
+    {"action": "client_packet", "label": "The Alliance player enters", "actor": "alliance", "opcode": 725, "consumed": false, "fields": [{"u8": 0}, {"u8": 0}, {"invited_battleground_type": "alliance"}, {"u8": 144}, {"u8": 31}, {"u8": 1}]},
+    {"action": "assert", "label": "The Alliance player is in the normal Warsong Gulch", "actor": "alliance", "metric": "map_id", "equals": 489, "within_ms": 30000}
+  ]
+}

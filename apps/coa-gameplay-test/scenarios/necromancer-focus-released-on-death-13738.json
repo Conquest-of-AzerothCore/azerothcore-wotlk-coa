@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "name": "Necromancer minions do not return to a Grave March target that died and revived (#13738)",
+  "contract": [
+    "Issue #13738: a Necromancer's minions attacked a player again after that player died and revived, anywhere on",
+    "the map. The last Grave March or Command target was kept as the minions' focus until Undead: Pacify, so a",
+    "revived player passed the idle retarget again. The focus is now released when its unit is dead or no longer",
+    "attackable. A PvP-flagged Horde Necromancer sends a Ghoul at a PvP-flagged Alliance player with Grave March",
+    "500991. The player dies, waits and is revived in place: 6 s later the Ghoul has not attacked and the player",
+    "is out of combat. Control: before the death the Ghoul's victim is that player."
+  ],
+  "timeout_ms": 120000,
+  "location": {"map": 0, "x": -9617.06, "y": -288.949, "z": 57.3053, "o": 0},
+  "players": [
+    {"id": "n", "race": 5, "class": 23, "level": 60, "spell_hit_rating": 10000},
+    {"id": "e", "race": 1, "class": 1, "level": 60}
+  ],
+  "steps": [
+    {"action": "wait", "ms": 3000},
+    {"action": "relocate", "actor": "e", "dx": 8},
+    {"action": "pvp", "actor": "n", "enabled": true},
+    {"action": "pvp", "actor": "e", "enabled": true},
+    {"action": "set_health", "actor": "e", "maximum": 1000000, "value": 1000000},
+    {"action": "wait", "ms": 2500},
+    {"action": "learn", "actor": "n", "spell": 500971},
+    {"action": "learn", "actor": "n", "spell": 500991},
+    {"action": "cast", "actor": "n", "spell": 500971, "label": "Raise: Ghoul"},
+    {"action": "assert", "label": "SETUP: the Ghoul is out", "actor": "n", "metric": "owned_creature_count",
+     "entry": 50073, "equals": 1, "within_ms": 5000},
+    {"action": "wait", "ms": 1600},
+    {"action": "cast", "actor": "n", "spell": 500991, "target": "e", "label": "Grave March"},
+    {"action": "assert", "label": "SETUP: Grave March was cast on the player", "actor": "n", "metric": "cast_failure",
+     "spell": 500991, "equals": 0},
+    {"action": "assert", "label": "CONTROL: the Ghoul attacks the Grave March target", "actor": "n",
+     "metric": "owned_creature_victim", "entry": 50073, "target": "e", "equals": 1, "within_ms": 5000},
+    {"action": "die", "actor": "e"},
+    {"action": "assert", "label": "SETUP: the Ghoul has no dead victim", "actor": "n",
+     "metric": "owned_creature_victim", "entry": 50073, "target": "e", "equals": 0, "within_ms": 3000},
+    {"action": "wait", "ms": 2500},
+    {"action": "console", "command": "revive Harnessb"},
+    {"action": "assert", "label": "SETUP: the player is alive again", "actor": "e", "metric": "alive", "equals": 1,
+     "within_ms": 3000},
+    {"action": "wait", "ms": 6000},
+    {"action": "assert", "label": "the Ghoul does not attack the revived player", "actor": "n",
+     "metric": "owned_creature_victim", "entry": 50073, "target": "e", "equals": 0},
+    {"action": "assert", "label": "the revived player is out of combat", "actor": "e", "metric": "combat", "equals": 0},
+    {"action": "assert", "label": "CONTROL: the Ghoul is still out", "actor": "n", "metric": "owned_creature_count",
+     "entry": 50073, "equals": 1}
+  ]
+}

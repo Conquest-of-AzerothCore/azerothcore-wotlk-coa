@@ -1,7 +1,7 @@
 # 0591. A shared engine change prints the gameplay rerun of every finished class
 
 - Status: accepted; its four per-class commands are superseded by ADR 1437; extended to finished-class and
-  shared CoA files by ADR 1439
+  shared CoA files by ADR 1439; strict-necessity applicability and `--short` switch refined by ADR 1705
 - Date: 2026-11-13
 
 ## Context

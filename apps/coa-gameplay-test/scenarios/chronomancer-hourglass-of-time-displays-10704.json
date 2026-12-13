@@ -1,0 +1,74 @@
+{
+  "schema": 1,
+  "name": "Chronomancer: Hourglass of Time objects use the live Chromatic Orb and Chromatic Hourglass displays (#10704)",
+  "contract": "Hourglass of Time 1200006 (Effect[0] 50 TRANS_DOOR, MiscValue 194109; text 'Places a Chromatic Hourglass ...') places the summoning ritual 194109, and Hourglass of Time Completion 1200007 places 194112. Their templates (rev_1789370063248101100, #130) used the Ritual of Souls display 7358 and the Caverns of Time hourglass doodad 7133 shrunk to 0.025, with no live source. The live gameobject export (exiles-db-export gameobject.csv) gives 194109 type 18 display 720005 'Chromatic Orb' and 194112 type 23 display 1010785 'Chromatic Hourglass'; GameObjectDisplayInfo.dbc 1010785 is world\\dungeon\\fallofazeroth\\hourglass\\foa_hourglass.m2 and 720005 spells\\fx_defenselatticeappearance_aura.m2. The export carries no size, so sizes stay unchanged. A level-60 Chronomancer casts 1200006 and the placed ritual object reports display 720005; the completed hourglass, placed as a fixture because the ritual completion needs a channelling owner and a grouped helper, reports display 1010785. The display id is what the server sends; client rendering and the template name are outside the harness.",
+  "timeout_ms": 60000,
+  "players": [
+    {
+      "id": "chrono",
+      "race": 1,
+      "class": 22,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let login hooks settle",
+      "ms": 5000
+    },
+    {
+      "action": "learn",
+      "actor": "chrono",
+      "spell": 1200006
+    },
+    {
+      "action": "assert",
+      "label": "No ritual object before the cast",
+      "actor": "chrono",
+      "metric": "nearby_gameobject_display",
+      "entry": 194109,
+      "equals": 0
+    },
+    {
+      "action": "cast",
+      "label": "Hourglass of Time places the ritual object 194109",
+      "actor": "chrono",
+      "spell": 1200006
+    },
+    {
+      "action": "assert",
+      "label": "The cast is accepted",
+      "actor": "chrono",
+      "metric": "cast_failure",
+      "spell": 1200006,
+      "equals": 0,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the ritual object uses the live Chromatic Orb display 720005",
+      "actor": "chrono",
+      "metric": "nearby_gameobject_display",
+      "entry": 194109,
+      "equals": 720005,
+      "within_ms": 3000
+    },
+    {
+      "action": "summon_gameobject",
+      "label": "Fixture places the completed hourglass 194112 (the ritual completion needs a channelling owner and a grouped helper)",
+      "actor": "chrono",
+      "entry": 194112,
+      "distance": 4
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the completed hourglass uses the live Chromatic Hourglass display 1010785",
+      "actor": "chrono",
+      "metric": "gameobject_display",
+      "entry": 194112,
+      "equals": 1010785,
+      "within_ms": 3000
+    }
+  ]
+}

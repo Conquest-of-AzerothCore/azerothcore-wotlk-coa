@@ -1,0 +1,124 @@
+{
+  "schema": 1,
+  "name": "Soulbringer Attire hands out the five alternative armor pieces of its item set",
+  "contract": "Item set 5010 (Soulbringer Attire) has 14 armor pieces, but Soulbringer Attire (299775) listed only the nine from its VanityCollection row in ethereal_bazaar_set_cache. rev_20261211_30 adds the Mantle, Buckle, Halter, Cape and Leggings (idx 9-13). Expected: opening 299775 hands out all 14 pieces and consumes the box.",
+  "timeout_ms": 60000,
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 29,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let login hooks settle",
+      "ms": 3000
+    },
+    {
+      "action": "add_item",
+      "actor": "p",
+      "item": 299775
+    },
+    {
+      "action": "add_item",
+      "label": "An 18-slot bag for the pieces",
+      "actor": "p",
+      "item": 14156
+    },
+    {
+      "action": "equip",
+      "actor": "p",
+      "item": 14156,
+      "slot": 19
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: at least 14 slots are free",
+      "actor": "p",
+      "metric": "free_inventory_slots",
+      "min": 14
+    },
+    {
+      "action": "use_item",
+      "label": "Open Soulbringer Attire",
+      "actor": "p",
+      "item": 299775,
+      "spell": 60034
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "the box opens without being refused",
+      "actor": "p",
+      "metric": "cast_failure",
+      "spell": 60034,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "the original Soulbringer Vestments 295333 is handed out",
+      "actor": "p",
+      "metric": "item_count",
+      "item": 295333,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Soulbringer Mantle 295338 (shoulders) is handed out",
+      "actor": "p",
+      "metric": "item_count",
+      "item": 295338,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Soulbringer Buckle 295339 (waist) is handed out",
+      "actor": "p",
+      "metric": "item_count",
+      "item": 295339,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Soulbringer Halter 295340 (shirt) is handed out",
+      "actor": "p",
+      "metric": "item_count",
+      "item": 295340,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Soulbringer Cape 295341 (back) is handed out",
+      "actor": "p",
+      "metric": "item_count",
+      "item": 295341,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Soulbringer Leggings 295369 (legs) is handed out",
+      "actor": "p",
+      "metric": "item_count",
+      "item": 295369,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "the box itself is consumed",
+      "actor": "p",
+      "metric": "item_count",
+      "item": 299775,
+      "equals": 0
+    }
+  ]
+}

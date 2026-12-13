@@ -4,6 +4,7 @@
 #include <initializer_list>
 #include <map>
 #include <set>
+#include <unordered_set>
 #include <vector>
 using uint32 = std::uint32_t;
 using uint64 = std::uint64_t;
@@ -69,6 +70,8 @@ struct Player : Unit
     std::set<uint32> inactive;
     std::map<uint32, uint32> m_temporarySpellReplacements;
     std::map<uint32, uint32> m_temporarySpellReplacementOrigins;
+    std::map<uint32, std::uint8_t> m_temporarySpellReplacementKeepsCast;
+    std::unordered_set<uint32> m_temporarySpellReplacementServerOnly;
     Player* ToPlayer() override { return this; }
     uint32 getClass() const { return cls; }
     bool HasActiveSpell(uint32 id) const { return spells.contains(id) && !inactive.contains(id); }
@@ -78,7 +81,7 @@ struct Player : Unit
     { assert(mask == SPEC_MASK_ALL && onlyTemporary); if (spells.contains(id) && spells[id]) spells.erase(id); }
     Session* GetSession() { return &session; }
     void SendLearnPacket(uint32, bool, bool = false) { }
-    void SetTemporarySpellReplacement(uint32 original, uint32 replacement);
+    void SetTemporarySpellReplacement(uint32 original, uint32 replacement, bool redirect = true);
     uint32 GetTemporarySpellReplacement(uint32 original) const;
 };
 struct ScriptMgr

@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "name": "Felsworn Pure Hatred sends its maximum health bonus to Hateforged Barrier as a spell modifier",
+  "contract": [
+    "Pure Hatred 803478: 'Your Hateforged Barrier now also scales with your maximum health.' The server adds 10% of maximum health to effect 0 of the Hateforged Barrier chain.",
+    "803478 Effect[0] PERIODIC_TRIGGER_SPELL 801894 every 2000 ms; 801894 Effect[0] ADD_FLAT_MODIFIER SPELLMOD_EFFECT1 (op 3) on the Hateforged Barrier family mask. The client adds that flat modifier to the barrier's spellbook tooltip, so the bonus must reach the player's spell modifiers, not only the server's absorb value.",
+    "Without the talent the op 3 modifier on Hateforged Barrier 707527 is 0. With it, 801894 is present and the modifier is 10% of maximum health (ratio 0.0994..0.1001 allows the integer truncation); 0 or a doubled 0.2 fail.",
+    "The cast barrier carries the bonus once: its absorb exceeds the control cast by 140..300 (a bonus of 180..260 at this maximum health, plus or minus the 1..32 roll of each cast); no bonus or a doubled one falls outside.",
+    "A +10% maximum health aura (Infernal Constitution 805256) moves the modifier to 10% of the new maximum health within the 2000 ms refresh, and unlearning the talent removes 801894 and the modifier."
+  ],
+  "timeout_ms": 90000,
+  "players": [
+    { "id": "f", "race": 1, "class": 14, "level": 60, "allow_regeneration": false }
+  ],
+  "steps": [
+    { "action": "wait", "ms": 3000 },
+    { "action": "learn", "actor": "f", "spell": 707527 },
+    { "action": "snapshot", "actor": "f", "metric": "max_health", "save_as": "hp0" },
+    { "action": "assert", "label": "SETUP: level 60 maximum health in the expected range", "actor": "f", "metric": "max_health", "min": 1800, "max": 2600 },
+    { "action": "assert", "label": "CONTROL: no Hateforged Barrier modifier without Pure Hatred", "actor": "f", "metric": "spell_modifier", "spell": 707527, "op": 3, "base": 0, "equals": 0 },
+
+    { "action": "set_power", "actor": "f", "power": 3, "value": 100 },
+    { "action": "cast", "label": "CONTROL: Hateforged Barrier without Pure Hatred", "actor": "f", "spell": 707527, "target": "f" },
+    { "action": "assert", "label": "SETUP: the control barrier is up", "actor": "f", "metric": "aura", "spell": 707527, "equals": 1, "within_ms": 1000 },
+    { "action": "snapshot", "actor": "f", "metric": "aura_amount", "spell": 707527, "effect": 0, "save_as": "absorb_control" },
+    { "action": "set_aura", "actor": "f", "spell": 707527, "stacks": 0 },
+    { "action": "reset_cooldown", "actor": "f", "spell": 707527 },
+
+    { "action": "learn", "actor": "f", "spell": 803478 },
+    { "action": "assert", "label": "Pure Hatred applies its hidden modifier aura 801894", "actor": "f", "metric": "aura", "spell": 801894, "equals": 1, "within_ms": 3000 },
+    { "action": "assert", "label": "The Hateforged Barrier modifier is 10% of maximum health", "actor": "f", "metric": "spell_modifier", "spell": 707527, "op": 3, "base": 0, "ratio_to": "hp0", "min": 0.0994, "max": 0.1001, "within_ms": 3000 },
+
+    { "action": "wait", "ms": 1600 },
+    { "action": "set_power", "actor": "f", "power": 3, "value": 100 },
+    { "action": "cast", "label": "Hateforged Barrier with Pure Hatred", "actor": "f", "spell": 707527, "target": "f" },
+    { "action": "assert", "label": "SETUP: the barrier is up", "actor": "f", "metric": "aura", "spell": 707527, "equals": 1, "within_ms": 1000 },
+    { "action": "assert", "label": "The barrier carries the maximum health bonus once", "actor": "f", "metric": "aura_amount", "spell": 707527, "effect": 0, "relative_to": "absorb_control", "min": 140, "max": 300 },
+
+    { "action": "set_aura", "actor": "f", "spell": 805256, "stacks": 1 },
+    { "action": "snapshot", "actor": "f", "metric": "max_health", "save_as": "hp1" },
+    { "action": "assert", "label": "SETUP: Infernal Constitution raises maximum health", "actor": "f", "metric": "max_health", "relative_to": "hp0", "min": 150 },
+    { "action": "assert", "label": "The modifier follows the new maximum health", "actor": "f", "metric": "spell_modifier", "spell": 707527, "op": 3, "base": 0, "ratio_to": "hp1", "min": 0.0994, "max": 0.1001, "within_ms": 3000 },
+
+    { "action": "unlearn", "actor": "f", "spell": 803478 },
+    { "action": "assert", "label": "Unlearning Pure Hatred removes 801894", "actor": "f", "metric": "aura", "spell": 801894, "equals": 0, "within_ms": 1000 },
+    { "action": "assert", "label": "Unlearning Pure Hatred removes the modifier", "actor": "f", "metric": "spell_modifier", "spell": 707527, "op": 3, "base": 0, "equals": 0 }
+  ]
+}

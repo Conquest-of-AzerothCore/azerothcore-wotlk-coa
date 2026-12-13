@@ -1,0 +1,162 @@
+{
+  "schema": 1,
+  "name": "Felspill applies Expose to each enemy it hits",
+  "contract": "Expose 300474 says direct Fire and Shadow spell damage applies Expose 300475 to enemies. Felspill 555742 is a direct Shadowflame (SchoolMask 36) magic health leech that Felspill 706267 casts once per Felfury generated, striking up to 3 enemies within 6 yd. Demonic Will 800209 deals no damage and generates 1 Felfury, so a Felspill strike is the only damage the two dummies take. Control arm: with Felspill known and Expose not, Felspill strikes both dummies and neither carries Expose. With Expose learned, the next Felspill leaves Expose from the caster on both dummies.",
+  "timeout_ms": 60000,
+  "players": [
+    {
+      "id": "caster",
+      "race": 1,
+      "class": 14,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "settle",
+      "ms": 3000
+    },
+    {
+      "action": "learn",
+      "actor": "caster",
+      "spell": 800209
+    },
+    {
+      "action": "learn",
+      "actor": "caster",
+      "spell": 706267
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 3,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 800209,
+      "target": "near"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "control: Felspill struck the near dummy",
+      "actor": "caster",
+      "metric": "spell_damage_total",
+      "spell": 555742,
+      "target": "near",
+      "min": 1
+    },
+    {
+      "action": "assert",
+      "label": "control: Felspill struck the far dummy",
+      "actor": "caster",
+      "metric": "spell_damage_total",
+      "spell": 555742,
+      "target": "far",
+      "min": 1
+    },
+    {
+      "action": "assert",
+      "label": "control: no Expose on the near dummy without the talent",
+      "actor": "near",
+      "metric": "aura",
+      "spell": 300475,
+      "caster": "caster",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "control: no Expose on the far dummy without the talent",
+      "actor": "far",
+      "metric": "aura",
+      "spell": 300475,
+      "caster": "caster",
+      "equals": 0
+    },
+    {
+      "action": "learn",
+      "actor": "caster",
+      "spell": 300474
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 3,
+      "value": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 800209
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 800209,
+      "target": "near"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "Expose from the caster on the near dummy after Felspill",
+      "actor": "near",
+      "metric": "aura",
+      "spell": 300475,
+      "caster": "caster",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "Expose from the caster on the far dummy after Felspill",
+      "actor": "far",
+      "metric": "aura",
+      "spell": 300475,
+      "caster": "caster",
+      "equals": 1
+    }
+  ],
+  "creatures": [
+    {
+      "id": "near",
+      "owner": "caster",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "distance": 2,
+      "stationary": true,
+      "min_level_armor": true
+    },
+    {
+      "id": "far",
+      "owner": "caster",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "distance": 4,
+      "stationary": true,
+      "min_level_armor": true
+    }
+  ]
+}

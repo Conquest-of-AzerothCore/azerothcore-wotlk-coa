@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "name": "Azzar Wonka Wonka! removes a leaver at once: mount gone and no round reward",
+  "contract": "A group of two within 40 yards starts Wonka Wonka! together (.azzar wonkawonka session start by the administrator leader, security 3); both arrive in the map 960 tent, ready up at Otto and are seated at GO, the leader on the Yellow Wonka 99741 and the second on the Blue Wonka 99745. When the second player leaves the map mid-round, his mount is despawned at once. When the round ends, only the leader, still present, gets 300 Azzar tickets 558530 and the Wonka Wonka Credit 379182 for quest 1650232; the leaver gets neither.",
+  "timeout_ms": 150000,
+  "location": {
+    "map": 909,
+    "x": -1602.83,
+    "y": -11968.30,
+    "z": 61.6,
+    "o": 0.55
+  },
+  "players": [
+    { "id": "lead", "race": 1, "class": 1, "level": 80, "security": 3 },
+    { "id": "second", "race": 1, "class": 1, "level": 80 }
+  ],
+  "steps": [
+    { "action": "group", "label": "Second joins the party", "actor": "lead", "target": "second" },
+    { "action": "prepare_quest", "label": "Lead holds Wonka Wonka!", "actor": "lead", "quest": 1650232, "complete": false },
+    { "action": "prepare_quest", "label": "Second holds Wonka Wonka!", "actor": "second", "quest": 1650232, "complete": false },
+    { "action": "command", "label": "Start Wonka Wonka! for the group", "actor": "lead", "command": ".azzar wonkawonka session start" },
+    { "action": "assert", "label": "Lead arrived", "actor": "lead", "metric": "map_id", "equals": 960, "within_ms": 15000 },
+    { "action": "assert", "label": "Second arrived", "actor": "second", "metric": "map_id", "equals": 960, "within_ms": 15000 },
+    { "action": "assert", "label": "Otto is in the tent", "actor": "lead", "metric": "nearby_creature_count", "entry": 99730, "equals": 1, "within_ms": 10000 },
+    { "action": "relocate", "label": "Lead walks towards the platform", "actor": "lead", "dx": -20 },
+    { "action": "relocate", "label": "Lead walks onto the platform", "actor": "lead", "dx": -20 },
+    { "action": "relocate", "label": "Second walks towards the platform", "actor": "second", "dx": -20 },
+    { "action": "relocate", "label": "Second walks onto the platform", "actor": "second", "dx": -20 },
+    { "action": "gossip_hello", "label": "Lead talks to Otto", "actor": "lead", "entry": 99730 },
+    { "action": "gossip_select", "label": "Lead is ready", "actor": "lead", "option": 0 },
+    { "action": "gossip_hello", "label": "Second talks to Otto", "actor": "second", "entry": 99730 },
+    { "action": "gossip_select", "label": "Second is ready", "actor": "second", "option": 0 },
+    { "action": "assert", "label": "Lead seated on the Yellow Wonka", "actor": "lead", "metric": "vehicle_base_entry", "equals": 99741, "within_ms": 15000 },
+    { "action": "assert", "label": "Second seated on the Blue Wonka", "actor": "second", "metric": "vehicle_base_entry", "equals": 99745, "within_ms": 3000 },
+    { "action": "teleport", "label": "Second leaves the tent", "actor": "second", "map": 909, "x": -1602.83, "y": -11968.30, "z": 61.6 },
+    { "action": "assert", "label": "Second is back at the Faire", "actor": "second", "metric": "map_id", "equals": 909, "within_ms": 15000 },
+    { "action": "assert", "label": "The leaver's Blue Wonka is gone", "actor": "lead", "metric": "nearby_creature_count", "entry": 99745, "equals": 0, "within_ms": 3000 },
+    { "action": "command", "label": "End the round", "actor": "lead", "command": ".azzar wonkawonka round end" },
+    { "action": "assert", "label": "Lead gets 300 tickets", "actor": "lead", "metric": "item_count", "item": 558530, "equals": 300, "within_ms": 3000 },
+    { "action": "assert", "label": "Lead credited", "actor": "lead", "metric": "quest_objective_count", "quest": 1650232, "index": 0, "equals": 1, "within_ms": 3000 },
+    { "action": "assert", "label": "The leaver gets no tickets", "actor": "second", "metric": "item_count", "item": 558530, "equals": 0 },
+    { "action": "assert", "label": "The leaver gets no credit", "actor": "second", "metric": "quest_objective_count", "quest": 1650232, "index": 0, "equals": 0 }
+  ]
+}

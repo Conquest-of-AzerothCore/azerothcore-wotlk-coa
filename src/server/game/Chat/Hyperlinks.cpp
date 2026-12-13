@@ -323,6 +323,20 @@ struct LinkValidator<LinkTags::trade>
     }
 };
 
+template <>
+struct LinkValidator<LinkTags::worldmap>
+{
+    static bool IsTextValid(WorldMapLinkData const&, std::string_view text)
+    {
+        return text == "Map Pin Location";
+    }
+
+    static bool IsColorValid(WorldMapLinkData const&, HyperlinkColor c)
+    {
+        return c == CHAT_LINK_COLOR_WORLDMAP;
+    }
+};
+
 template <typename TAG>
 static bool ValidateAs(HyperlinkInfo const& info)
 {
@@ -371,6 +385,7 @@ static bool ValidateLinkInfo(HyperlinkInfo const& info)
     TryValidateAs(tele);
     TryValidateAs(title);
     TryValidateAs(trade);
+    TryValidateAs(worldmap);
     return false;
 }
 

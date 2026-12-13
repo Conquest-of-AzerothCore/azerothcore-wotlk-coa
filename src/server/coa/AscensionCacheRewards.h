@@ -10,6 +10,7 @@
 class Item;
 class Player;
 struct CoAEconomyRow;
+struct ItemTemplate;
 
 namespace AscensionCacheRewards
 {
@@ -22,6 +23,8 @@ struct Reward
     uint32 count = 1;
     int32 randomPropertyId = 0;
 };
+
+bool CanWield(Player const* player, ItemTemplate const* proto);
 
 bool Deliver(Player* player, std::vector<Reward> const& rewards, Item* cache, CoAEconomyRow const* tag = nullptr);
 }

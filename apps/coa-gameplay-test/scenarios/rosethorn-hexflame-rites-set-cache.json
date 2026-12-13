@@ -1,0 +1,172 @@
+{
+  "schema": 1,
+  "name": "Rosethorn Rites of the Hexflame Coven hands out its eleven armor pieces",
+  "contract": "Rosethorn Rites of the Hexflame Coven (157158) had no ethereal_bazaar_set_cache rows and no ScriptName, so using it did nothing. Item set 61212 has eleven armor pieces (157159-157168 and 157171; item_template InventoryType gives each slot), the same layout as the other Hexflame sets including the Adornment robe and the Clasp waist variant. rev_20261211_20 binds item_ethereal_set_cache and lists all eleven. The Rosethorn Embrace 157169 is a backpack visual, not armor, and stays out like the Twilight, Sanguine and Gilded Embraces. Expected: opening 157158 hands out each of the eleven pieces once, not the Embrace, and consumes the box.",
+  "timeout_ms": 60000,
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 29,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let login hooks settle",
+      "ms": 3000
+    },
+    {
+      "action": "add_item",
+      "actor": "p",
+      "item": 157158
+    },
+    {
+      "action": "add_item",
+      "label": "An 18-slot bag for the eleven pieces",
+      "actor": "p",
+      "item": 14156
+    },
+    {
+      "action": "equip",
+      "actor": "p",
+      "item": 14156,
+      "slot": 19
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: at least eleven slots are free",
+      "actor": "p",
+      "metric": "free_inventory_slots",
+      "min": 11
+    },
+    {
+      "action": "use_item",
+      "label": "Open Rosethorn Rites of the Hexflame Coven",
+      "actor": "p",
+      "item": 157158,
+      "spell": 60034
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "the box opens without being refused",
+      "actor": "p",
+      "metric": "cast_failure",
+      "spell": 60034,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Rosethorn All-Seeing Eye (head) 157159 is handed out",
+      "actor": "p",
+      "metric": "item_count",
+      "item": 157159,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Rosethorn Altar (shoulders) 157160 is handed out",
+      "actor": "p",
+      "metric": "item_count",
+      "item": 157160,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Rosethorn Shawl (back) 157161 is handed out",
+      "actor": "p",
+      "metric": "item_count",
+      "item": 157161,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Rosethorn Ritual Harness (chest) 157162 is handed out",
+      "actor": "p",
+      "metric": "item_count",
+      "item": 157162,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Rosethorn Adornment (robe) 157163 is handed out",
+      "actor": "p",
+      "metric": "item_count",
+      "item": 157163,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Rosethorn Sash (waist) 157164 is handed out",
+      "actor": "p",
+      "metric": "item_count",
+      "item": 157164,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Rosethorn Clasp (waist) 157165 is handed out",
+      "actor": "p",
+      "metric": "item_count",
+      "item": 157165,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Rosethorn Leggings 157166 is handed out",
+      "actor": "p",
+      "metric": "item_count",
+      "item": 157166,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Rosethorn Wristlace 157167 is handed out",
+      "actor": "p",
+      "metric": "item_count",
+      "item": 157167,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Rosethorn Treads 157168 is handed out",
+      "actor": "p",
+      "metric": "item_count",
+      "item": 157168,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Rosethorn Sleeves (hands) 157171 is handed out",
+      "actor": "p",
+      "metric": "item_count",
+      "item": 157171,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "the Rosethorn Embrace 157169, a backpack visual, is not part of the armor set",
+      "actor": "p",
+      "metric": "item_count",
+      "item": 157169,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "the box itself is consumed",
+      "actor": "p",
+      "metric": "item_count",
+      "item": 157158,
+      "equals": 0
+    }
+  ]
+}

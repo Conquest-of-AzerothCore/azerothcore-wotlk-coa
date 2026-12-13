@@ -1,0 +1,20 @@
+DELETE FROM `coa_fishing_event` WHERE `zone_or_area` IN (12, 14, 17, 38, 40, 130, 148);
+INSERT INTO `coa_fishing_event` (`zone_or_area`, `event_type`, `entry`, `weight`, `duration_s`, `comment`) VALUES
+(12, 0, 6295, 2, 0, 'Elwynn Forest: 15 Pound Mud Snapper'),
+(12, 1, 735, 1, 60, 'Elwynn Forest: Murloc Streamrunner'),
+(12, 2, 180655, 2, 120, 'Elwynn Forest: Floating Debris'),
+(14, 1, 3103, 1, 60, 'Durotar: Makrura Clacker'),
+(14, 2, 180582, 2, 120, 'Durotar: Lesser Oily Blackmouth School'),
+(17, 1, 3461, 1, 60, 'The Barrens: Oasis Snapjaw'),
+(17, 2, 180658, 2, 120, 'The Barrens: School of Deviate Fish'),
+(38, 0, 6364, 2, 0, 'Loch Modan: 32 Pound Catfish'),
+(38, 1, 1693, 1, 60, 'Loch Modan: Loch Crocolisk'),
+(38, 2, 180656, 2, 120, 'Loch Modan: Lesser Sagefish School'),
+(40, 0, 6364, 2, 0, 'Westfall: 32 Pound Catfish'),
+(40, 1, 126, 1, 60, 'Westfall: Murloc Coastrunner'),
+(40, 2, 180582, 2, 120, 'Westfall: Lesser Oily Blackmouth School'),
+(130, 0, 6295, 2, 0, 'Silverpine Forest: 15 Pound Mud Snapper'),
+(130, 1, 1768, 1, 60, 'Silverpine Forest: Vile Fin Tidehunter'),
+(130, 2, 180655, 2, 120, 'Silverpine Forest: Floating Debris'),
+(148, 1, 2185, 1, 60, 'Darkshore: Darkshore Thresher'),
+(148, 2, 180656, 2, 120, 'Darkshore: Lesser Sagefish School');

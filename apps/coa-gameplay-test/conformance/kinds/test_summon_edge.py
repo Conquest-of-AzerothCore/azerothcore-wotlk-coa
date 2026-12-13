@@ -4,7 +4,7 @@ from behaviours import behaviour_scenario
 from compare import Verdict, judge_behaviour
 from profile import DBC_DIR, load_fixture_class_file
 import run
-from test_behaviours import FakeRun
+from test_behaviours import WAR_MODE_RULESET, FakeRun, rulesets_before_pvp
 
 ENTRY = {'spell': 500961, 'kind': 'summon_edge', 'label_suffix': 'ally_edge',
          'name': 'Spirit Idol (a grouped ally inside the 30 yd edge is energized, one beyond is not)',
@@ -57,6 +57,9 @@ class SummonEdgeTests(unittest.TestCase):
             self.assertTrue(all(step['around_entry'] == entry['summon_entry'] for step in moves))
         enemy, _ = behaviour_scenario(load_fixture_class_file(23), ENEMY_ENTRY)
         self.assertIn('location', enemy)
+        self.assertEqual([actor for actor, _ in rulesets_before_pvp(enemy['steps'])],
+                         [player['id'] for player in enemy['players']])
+        self.assertTrue(all(ruleset == WAR_MODE_RULESET for _, ruleset in rulesets_before_pvp(enemy['steps'])))
 
     def test_inside_reached_and_beyond_spared_passes(self):
         self.assertEqual(self.judged(ENTRY, 2, 0).status, 'ok')

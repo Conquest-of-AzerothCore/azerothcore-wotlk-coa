@@ -79,8 +79,32 @@ int main()
     decoy = start(); player.teleporting = false;
     player.RemoveAurasDueToSpell(SPELL_DECOY_WINDOW, player.guid);
     assert(decoy->removed && !enemy.HasAura(SPELL_OUTMANEUVER, player.guid));
-    decoy = start(); player.teleporting = false; decoy->alive = false; decoy->ai->JustDied(&other);
+    aura_ascension_decoy_window watch; watch.caster = &player; watch.fixtureTarget = &player;
+    auto killDecoy = [&]()
+    {
+        decoy = start(); player.teleporting = false; decoy->position = {45, 0, 0, 0};
+        decoy->alive = false; decoy->ai->JustDied(&other);
+        watch.aura = player.GetAura(SPELL_DECOY_WINDOW, player.guid);
+        return watch.aura != nullptr;
+    };
+    assert(killDecoy() && decoy->removed && enemy.HasAura(SPELL_OUTMANEUVER, player.guid));
+    assert(player.GetTemporarySpellReplacement(SPELL_OUTMANEUVER) == SPELL_DECOY_STRIKE);
+    watch.Check(nullptr); assert(player.GetAura(SPELL_DECOY_WINDOW, player.guid));
+    assert(ManeuverTarget(&player) == &enemy);
+    spell_ascension_decoy_strike late; late.caster = &player; late.Record(); late.Return();
+    assert(player.teleportDestination.x == 45 && !player.GetAura(SPELL_DECOY_WINDOW, player.guid));
+    assert(!enemy.HasAura(SPELL_OUTMANEUVER, player.guid) && !player.spells.contains(SPELL_DECOY_STRIKE));
+    assert(killDecoy()); player.RemoveAurasDueToSpell(SPELL_DECOY_WINDOW, player.guid);
+    assert(!enemy.HasAura(SPELL_OUTMANEUVER, player.guid));
+    assert(player.GetTemporarySpellReplacement(SPELL_OUTMANEUVER) == SPELL_OUTMANEUVER);
+    assert(killDecoy()); world.erase(enemy.guid); watch.Check(nullptr); world[enemy.guid] = &enemy;
     assert(!player.GetAura(SPELL_DECOY_WINDOW, player.guid));
+    enemy.RemoveAurasDueToSpell(SPELL_OUTMANEUVER, player.guid);
+    assert(killDecoy()); player.spells.erase(SPELL_OUTMANEUVER); watch.Check(nullptr);
+    assert(!player.GetAura(SPELL_DECOY_WINDOW, player.guid) && !enemy.HasAura(SPELL_OUTMANEUVER, player.guid));
+    player.spells[SPELL_OUTMANEUVER] = 0;
+    assert(killDecoy()); player.alive = false; watch.Check(nullptr); player.alive = true;
+    assert(!player.GetAura(SPELL_DECOY_WINDOW, player.guid) && !enemy.HasAura(SPELL_OUTMANEUVER, player.guid));
     decoy = start(); player.teleporting = false; player.map = &differentMap; decoy->ai->UpdateAI(250);
     assert(decoy->removed && !player.GetAura(SPELL_DECOY_WINDOW, player.guid)); player.map = &map;
     decoy = start(); player.teleporting = false; player.spells.erase(SPELL_OUTMANEUVER); decoy->ai->UpdateAI(250);

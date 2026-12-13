@@ -1,0 +1,212 @@
+{
+  "schema": 1,
+  "name": "Grotesque Banshee's Collection hands out the seventeen armor pieces of its item set",
+  "contract": "Grotesque Banshee's Collection (720663) had no ethereal_bazaar_set_cache rows and no ScriptName, so using it did nothing. Item set 4739 has seventeen armor pieces (720664-720675, 720679, 720683, 720684, 720691 and 720695; item_template InventoryType gives each slot), the layout of the Luminous, Sickly and Wailing sets with their eight alternative pieces. rev_20261211_21 binds item_ethereal_set_cache and lists all seventeen. Expected: opening 720663 hands out each of the seventeen pieces once and consumes the box.",
+  "timeout_ms": 60000,
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 29,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let login hooks settle",
+      "ms": 3000
+    },
+    {
+      "action": "add_item",
+      "actor": "p",
+      "item": 720663
+    },
+    {
+      "action": "add_item",
+      "label": "An 18-slot bag for the seventeen pieces",
+      "actor": "p",
+      "item": 14156
+    },
+    {
+      "action": "equip",
+      "actor": "p",
+      "item": 14156,
+      "slot": 19
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: at least seventeen slots are free",
+      "actor": "p",
+      "metric": "free_inventory_slots",
+      "min": 17
+    },
+    {
+      "action": "use_item",
+      "label": "Open Grotesque Banshee's Collection",
+      "actor": "p",
+      "item": 720663,
+      "spell": 60034
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "the box opens without being refused",
+      "actor": "p",
+      "metric": "cast_failure",
+      "spell": 60034,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Grotesque Banshee's Bracelets 720664 (wrists) is handed out",
+      "actor": "p",
+      "metric": "item_count",
+      "item": 720664,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Grotesque Banshee's Gloves 720665 (hands) is handed out",
+      "actor": "p",
+      "metric": "item_count",
+      "item": 720665,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Grotesque Banshee's Leggings 720666 (legs) is handed out",
+      "actor": "p",
+      "metric": "item_count",
+      "item": 720666,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Grotesque Banshee's Cinch 720667 (waist) is handed out",
+      "actor": "p",
+      "metric": "item_count",
+      "item": 720667,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Grotesque Banshee's Chestplate 720668 (chest) is handed out",
+      "actor": "p",
+      "metric": "item_count",
+      "item": 720668,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Grotesque Banshee's Boots 720669 (feet) is handed out",
+      "actor": "p",
+      "metric": "item_count",
+      "item": 720669,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Grotesque Banshee's Shroud 720670 (back) is handed out",
+      "actor": "p",
+      "metric": "item_count",
+      "item": 720670,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Grotesque Banshee's Veil 720671 (head) is handed out",
+      "actor": "p",
+      "metric": "item_count",
+      "item": 720671,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Grotesque Banshee's Epaulettes 720672 (shoulders) is handed out",
+      "actor": "p",
+      "metric": "item_count",
+      "item": 720672,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Grotesque Banshee's Epaulet 720673 (shoulders) is handed out",
+      "actor": "p",
+      "metric": "item_count",
+      "item": 720673,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Grotesque Banshee's Garment 720675 (shirt) is handed out",
+      "actor": "p",
+      "metric": "item_count",
+      "item": 720675,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Grotesque Banshee's Adornment 720684 (shirt) is handed out",
+      "actor": "p",
+      "metric": "item_count",
+      "item": 720684,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Grotesque Banshee's Flowers 720674 (waist) is handed out",
+      "actor": "p",
+      "metric": "item_count",
+      "item": 720674,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Grotesque Banshee's Belt 720683 (waist) is handed out",
+      "actor": "p",
+      "metric": "item_count",
+      "item": 720683,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Grotesque Banshee's Skirt 720679 (legs) is handed out",
+      "actor": "p",
+      "metric": "item_count",
+      "item": 720679,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Grotesque Banshee's Leglets 720691 (legs) is handed out",
+      "actor": "p",
+      "metric": "item_count",
+      "item": 720691,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Grotesque Banshee's Shorts 720695 (legs) is handed out",
+      "actor": "p",
+      "metric": "item_count",
+      "item": 720695,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "the box itself is consumed",
+      "actor": "p",
+      "metric": "item_count",
+      "item": 720663,
+      "equals": 0
+    }
+  ]
+}

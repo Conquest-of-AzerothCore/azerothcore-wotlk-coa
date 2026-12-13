@@ -24,7 +24,7 @@ from hits import (CLOSED, HIT_CHECKS, MAX_SCENARIO_MS, UNMODELLED, HitModel, Mod
                   rolled_values, script_hit_model, rank_hit_effect, hit_measurements,
                   scheduled_casts, self_stack_multiplier, weapon_attacker, weapon_profile, base_mana_steps,
                   taken_by, taken_modifiers, KNOWN_AURA_SPELL_MODIFIERS, SPELL_DAMAGE_MODIFIER,
-                  spell_damage_modifiers)
+                  spell_damage_modifiers, spell_mitigation)
 from custom_attr import CustomAttributes
 from mitigation import (REFERENCE_TARGET, MitigationModel, TargetProfile, armor_reduction, average_resist,
                         expected_mitigation, partial_resist_shares)
@@ -1561,7 +1561,7 @@ class WeaponSchoolPercentTests(unittest.TestCase):
 
 @unittest.skipUnless(DBC_DIR.is_dir(), f'client DBC set not found at {DBC_DIR}')
 class UnresistedRankHitTests(unittest.TestCase):
-    DESECRATE_MAX_RANK = 681211
+    WITCHBLIGHT_MAX_RANK = 681220
     SHADOW_SCHOOL_MASK = 32
     RESISTING_DUMMY = TargetProfile(entry=36, level=60, armor=528, resistances={32: 5000})
 
@@ -1571,8 +1571,8 @@ class UnresistedRankHitTests(unittest.TestCase):
                 **({'unresisted_rank_hits': listed} if listed else {})}
 
     def model(self, listed: list[int], target: TargetProfile) -> HitModel:
-        class_file = armed_for(self.class_file(listed), records_of(self.class_file(listed)), self.DESECRATE_MAX_RANK)
-        return rank_hit(class_file, self.DESECRATE_MAX_RANK, reference_caster(class_file), target,
+        class_file = armed_for(self.class_file(listed), records_of(self.class_file(listed)), self.WITCHBLIGHT_MAX_RANK)
+        return rank_hit(class_file, self.WITCHBLIGHT_MAX_RANK, reference_caster(class_file), target,
                         class_file.get('known_auras', [])).model
 
     def test_the_finished_class_files_hold_no_unresisted_rank_hits(self):
@@ -1585,10 +1585,10 @@ class UnresistedRankHitTests(unittest.TestCase):
         self.assertLess(self.model([], REFERENCE_TARGET).mean, resisted.tooltip_mean)
 
     def test_a_listed_rank_hit_ignores_any_measured_resistance(self):
-        listed = self.model([self.DESECRATE_MAX_RANK], self.RESISTING_DUMMY)
-        self.assertEqual(listed.mean, self.model([self.DESECRATE_MAX_RANK], REFERENCE_TARGET).mean)
+        listed = self.model([self.WITCHBLIGHT_MAX_RANK], self.RESISTING_DUMMY)
+        self.assertEqual(listed.mean, self.model([self.WITCHBLIGHT_MAX_RANK], REFERENCE_TARGET).mean)
         self.assertAlmostEqual(listed.mean, listed.tooltip_mean, delta=1.0)
-        self.assertGreater(listed.mean, self.model([], REFERENCE_TARGET).mean + 40)
+        self.assertGreater(listed.mean, self.model([], REFERENCE_TARGET).mean * 1.1)
 
     def test_a_listed_physical_rank_hit_is_refused(self):
         class_file = self.class_file([STAKE_RANK])
@@ -1598,8 +1598,8 @@ class UnresistedRankHitTests(unittest.TestCase):
 
     def test_the_listed_hit_rule_names_the_skipped_resistance(self):
         spell = next(spell for spell in class_spells(DBC_DIR, WITCH_HUNTER_CLASS_ID, HEADER)
-                     if spell.max_rank == self.DESECRATE_MAX_RANK)
-        _, expectations = hit_parts(self.class_file([self.DESECRATE_MAX_RANK]), spell, 10)[0]
+                     if spell.max_rank == self.WITCHBLIGHT_MAX_RANK)
+        _, expectations = hit_parts(self.class_file([self.WITCHBLIGHT_MAX_RANK]), spell, 10)[0]
         self.assertIn('measured target resistance is not subtracted', expectations[0].rule)
         _, unlisted = hit_parts(self.class_file([]), spell, 10)[0]
         self.assertNotIn('resistance is not subtracted', unlisted[0].rule)
@@ -2215,6 +2215,20 @@ class PlainWeaponAndDawnBladeHitTests(unittest.TestCase):
         for bad in (680515, 501342):
             with self.subTest(spell=bad), self.assertRaises(Unmodelled):
                 reference_hit_model(self.witch_hunter(plain_weapon_hits=[bad]), bad)
+
+    def test_dawn_blade_honors_no_partial_resists_attribute(self):
+        resisting = TargetProfile(entry=36, level=60, armor=528, resistances={2: 5000, 4: 5000})
+        witch_hunter = load_class_file(WITCH_HUNTER_CLASS_ID)
+        records = records_of(witch_hunter)
+        armed = armed_for(witch_hunter, records, self.DAWN_BLADE)
+        caster = reference_caster(armed)
+        known = armed.get('known_auras', [])
+        reference = rank_hit(armed, self.DAWN_BLADE, caster, REFERENCE_TARGET, known).model
+        resisted = rank_hit(armed, self.DAWN_BLADE, caster, resisting, known).model
+        self.assertEqual((resisted.mean, resisted.sigma), (reference.mean, reference.sigma))
+        self.assertAlmostEqual(resisted.mean, resisted.tooltip_mean, delta=1.0)
+        self.assertEqual(spell_mitigation(records, self.DAWN_BLADE, 0, 'school', resisting, witch_hunter['level']),
+                         MitigationModel(mean=1.0, variance=0.0, resist_shares=(1.0,) + (0.0,) * 10))
 
 
 @unittest.skipUnless(DBC_DIR.is_dir(), f'client DBC set not found at {DBC_DIR}')

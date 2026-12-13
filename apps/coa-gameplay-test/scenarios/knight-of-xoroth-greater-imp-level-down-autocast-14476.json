@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "name": "A Greater Imp that loses Burst on a level drop stops autocasting it (#14476)",
+  "contract": [
+    "Issue #14476: after Prestige put a Knight of Xoroth back to a low level, the Greater Imp (510100) kept using",
+    "Burst 520666, a level 58 pet spell. A pet follows its owner's level and unlearns the spells above it, but",
+    "Pet::removeSpell left the unlearned spell in the pet's autocast list, which the pet AI casts from without",
+    "asking whether the pet still knows the spell. A level 60 knight summons the imp, which knows Burst and",
+    "Burning Mischief 630933 (level 40) with autocast on. The knight is set to level 10: the imp is still out,",
+    "knows neither spell, and neither is on autocast. Control: Burning Slap 630930, a spell the level 10 imp",
+    "keeps, is still known."
+  ],
+  "timeout_ms": 90000,
+  "players": [
+    {"id": "k", "race": 1, "class": 17, "level": 60}
+  ],
+  "steps": [
+    {"action": "wait", "ms": 3000},
+    {"action": "learn", "actor": "k", "spell": 92101},
+    {"action": "set_aura", "actor": "k", "spell": 92101, "stacks": 1},
+    {"action": "learn", "actor": "k", "spell": 520661},
+    {"action": "cast", "actor": "k", "spell": 520661, "label": "Summon: Greater Imp at level 60"},
+    {"action": "assert", "actor": "k", "metric": "pet_entry", "equals": 510100, "within_ms": 8000,
+     "label": "SETUP: the Greater Imp is out"},
+    {"action": "wait", "ms": 600},
+    {"action": "assert", "actor": "k", "metric": "pet_knows_spell", "spell": 520666, "equals": 1,
+     "label": "SETUP: the level 60 imp knows Burst"},
+    {"action": "assert", "actor": "k", "metric": "pet_autocast_enabled", "spell": 520666, "equals": 1,
+     "label": "SETUP: Burst is on autocast"},
+    {"action": "assert", "actor": "k", "metric": "pet_autocast_enabled", "spell": 630933, "equals": 1,
+     "label": "SETUP: Burning Mischief is on autocast"},
+
+    {"action": "set_level", "actor": "k", "value": 10, "label": "the knight drops to level 10"},
+    {"action": "wait", "ms": 1000},
+    {"action": "assert", "actor": "k", "metric": "pet_entry", "equals": 510100,
+     "label": "CONTROL: the Greater Imp is still out"},
+    {"action": "assert", "actor": "k", "metric": "pet_knows_spell", "spell": 630930, "equals": 1,
+     "label": "CONTROL: the level 10 imp keeps Burning Slap"},
+    {"action": "assert", "actor": "k", "metric": "pet_knows_spell", "spell": 520666, "equals": 0,
+     "label": "SETUP: the level 10 imp no longer knows Burst"},
+    {"action": "assert", "actor": "k", "metric": "pet_knows_spell", "spell": 630933, "equals": 0,
+     "label": "SETUP: the level 10 imp no longer knows Burning Mischief"},
+    {"action": "assert", "actor": "k", "metric": "pet_autocast_enabled", "spell": 520666, "equals": 0,
+     "label": "Burst is off the autocast list"},
+    {"action": "assert", "actor": "k", "metric": "pet_autocast_enabled", "spell": 630933, "equals": 0,
+     "label": "Burning Mischief is off the autocast list"}
+  ]
+}

@@ -94,6 +94,13 @@ void ScriptMgr::OnCombatLogMythicPlusEnd(Map* map, bool completed, bool timed, u
         completed, timed, elapsedMs, forces, forcesReq));
 }
 
+void ScriptMgr::OnCombatLogAbsorb(Map* map, Unit const* shieldCaster, ObjectGuid shieldCasterGuid, Unit const* victim,
+    uint32 shieldSpellId, uint32 absorbed, Unit const* attacker, ObjectGuid attackerGuid, uint32 attackSpellId)
+{
+    CALL_ENABLED_HOOKS(CombatLogScript, COMBATLOGHOOK_ON_ABSORB, script->OnCombatLogAbsorb(map, shieldCaster,
+        shieldCasterGuid, victim, shieldSpellId, absorbed, attacker, attackerGuid, attackSpellId));
+}
+
 CombatLogScript::CombatLogScript(char const* name, std::vector<uint16> enabledHooks)
     : ScriptObject(name, COMBATLOGHOOK_END)
 {

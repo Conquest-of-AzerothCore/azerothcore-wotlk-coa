@@ -110,6 +110,9 @@ public:
     Battleground* CreateNewBattleground(BattlegroundTypeId bgTypeId, PvPDifficultyEntry const* bracketEntry,
         uint8 arenaType, bool isRated, BattlegroundTypeId pickedType = BATTLEGROUND_TYPE_NONE);
     std::vector<BattlegroundTypeId> RandomBattlegroundOrder(uint32 minLevel);
+    BattlegroundTypeId SeasonalReplacement(BattlegroundTypeId typeId);
+    bool CanHostSeasonal(BattlegroundTypeId typeId);
+    uint32 GetCreditMapId(BattlegroundTypeId typeId);
     // Creates an unstarted private instance. Admission/consent belongs to the Wargame service.
     Battleground* CreateNewWargame(BattlegroundTypeId bgTypeId, PvPDifficultyEntry const* bracketEntry);
     // World-thread service API. The client adapter supplies its invitation deadline;

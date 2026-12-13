@@ -44,6 +44,7 @@ REPLACEMENT_ROOTS = {
     (20, 27, 504710, 562720): 562572,
     (22, 32, 707430, 520175): 801291,
     (22, 33, 804478, 804418): 561284,
+    (22, 31, 555737, 806299): 572378,
     (30, 56, 805708, 500376): 572382,
     (30, 56, 504269, 803985): 807234,
 }
@@ -180,6 +181,7 @@ def main():
             method(player, "void Player::_learnSpell("),
             method(player, "bool Player::HasSpell("), method(player, "bool Player::HasActiveSpell("),
             method(storage, "void Player::_SaveSpells("), method(player, "void Player::SetTemporarySpellReplacement("),
+            method(player, "void Player::SetTemporarySpellReplacements("),
             method(player, "uint32 Player::GetTemporarySpellReplacement(")))),
     ):
         harness = harness.replace("// ACTUAL_" + marker, code)

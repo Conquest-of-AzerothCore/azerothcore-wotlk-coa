@@ -1,0 +1,113 @@
+{
+  "schema": 1,
+  "name": "Fishing events: the Stranglethorn Fishing Extravaganza uses ContestChance in Stranglethorn Vale",
+  "contract": [
+    "Stranglethorn Vale (zone 33) has contest rows tied to game_event 15 (Stranglethorn Fishing Extravaganza Fishing Pools). While event 15 is stopped, ContestChance does not apply: with Chance 0 and ContestChance 100 a catch starts no event and the bad-luck count rises to 1.",
+    "Once event 15 runs, the zone's contest rows are active, so ContestChance 100 replaces Chance 0: the next catch starts one of the contest events and the count returns to 0.",
+    "The case starts and stops event 15 itself, so it passes on any day; hook_fish summons an owned, ready Fishing Bobber (35591) in front of the angler and use_gameobject runs the native catch in GameObject::Use, so the Fishing cast and the water check are not tested."
+  ],
+  "timeout_ms": 90000,
+  "fishing_events": {
+    "enable": true,
+    "chance": 0,
+    "contest_chance": 100
+  },
+  "location": {
+    "map": 0,
+    "x": -11627.63,
+    "y": 5.418,
+    "z": 15.79,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "angler",
+      "race": 1,
+      "class": 22,
+      "level": 40,
+      "security": 2
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let login scripts settle",
+      "ms": 3000
+    },
+    {
+      "action": "set_skill",
+      "label": "SETUP: Fishing 300/300 makes every Stranglethorn catch succeed",
+      "actor": "angler",
+      "skill": 356,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "game_event",
+      "label": "SETUP: the Fishing Extravaganza is not running",
+      "event": 15,
+      "active": false
+    },
+    {
+      "action": "hook_fish",
+      "actor": "angler"
+    },
+    {
+      "action": "use_gameobject",
+      "actor": "angler",
+      "entry": 35591
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the catch succeeded and opened stock fishing loot",
+      "actor": "angler",
+      "metric": "loot_count",
+      "min": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: outside the event ContestChance does not apply and the catch counts as a miss",
+      "actor": "angler",
+      "metric": "fishing_event_misses",
+      "equals": 1
+    },
+    {
+      "action": "close_loot",
+      "actor": "angler"
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "game_event",
+      "label": "SETUP: the Fishing Extravaganza starts",
+      "event": 15,
+      "active": true
+    },
+    {
+      "action": "hook_fish",
+      "actor": "angler"
+    },
+    {
+      "action": "use_gameobject",
+      "actor": "angler",
+      "entry": 35591
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: during the event ContestChance 100 starts a contest event, which resets the count",
+      "actor": "angler",
+      "metric": "fishing_event_misses",
+      "equals": 0
+    }
+  ]
+}

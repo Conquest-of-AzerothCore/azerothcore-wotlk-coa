@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "name": "Open-world creatures still pick a Tinker's Sentry Turret as a random threat-list target (#12526 control)",
+  "contract": [
+    "Control for class-devices-random-target-ignored-in-dungeon-12526.json. ClassDeviceTargeting.h drops",
+    "player-owned class devices from UnitAI::SelectTargetList only on a dungeon map (MapEntry IsDungeon); Eastern",
+    "Kingdoms (map 0) is not one. The same level-20 Tinker, Sentry Turret 500239 (entry 50046, within 3 yd of the",
+    "Tinker) and passive, stationary Razorfen Warden 4437 fixture (3 yd away) stand in Northshire. The Warden's",
+    "SmartAI casts Net 6533 every 7-15 s at SMART_TARGET_HOSTILE_RANDOM (maxDist 20, playerOnly 0). With both units",
+    "on its threat list, at least one recorded Net cast must target the turret, which proves the random selection",
+    "can return the turret and the cast on it succeeds, so the dungeon scenario's zero is the fix and not an",
+    "unreachable or uncastable target. With two candidates the chance of no turret pick in 20 casts is 2^-20."
+  ],
+  "timeout_ms": 400000,
+  "location": {"map": 0, "x": -8917.41, "y": -115.853, "z": 82.3711, "o": 0},
+  "players": [
+    {"id": "tinker", "race": 1, "class": 28, "level": 20}
+  ],
+  "creatures": [
+    {"id": "warden", "owner": "tinker", "entry": 4437, "level": 20, "distance": 3, "health": 2000000,
+     "stationary": true}
+  ],
+  "steps": [
+    {"action": "wait", "label": "Let the characters finish logging in", "ms": 3000},
+    {"label": "SETUP: the Tinker is outside any dungeon", "action": "assert", "actor": "tinker", "metric": "map_id",
+     "equals": 0},
+    {"action": "learn", "actor": "tinker", "spell": 500239},
+    {"action": "cast", "actor": "tinker", "spell": 500239, "target": "warden"},
+    {"label": "SETUP: a Sentry Turret stands", "action": "assert", "actor": "tinker",
+     "metric": "owned_creature_count", "entry": 50046, "equals": 1, "within_ms": 5000},
+    {"action": "bind_nearby", "actor": "tinker", "as": "turret", "entry": 50046, "radius": 10},
+    {"label": "SETUP: the turret stands within the Warden's 20 yd random-target radius", "action": "assert",
+     "actor": "tinker", "metric": "owned_creature_distance_2d", "entry": 50046, "target": "warden", "max": 15},
+    {"action": "encounter_start", "actor": "tinker", "boss_entry": 4437, "radius": 10},
+    {"action": "attack", "actor": "tinker", "target": "warden"},
+    {"label": "SETUP: the turret is on the Warden's threat list", "action": "assert", "actor": "tinker",
+     "metric": "owned_creature_threat", "entry": 50046, "target": "warden", "min": 1, "within_ms": 15000},
+    {"label": "SETUP: the Tinker is on the Warden's threat list", "action": "assert", "actor": "warden",
+     "metric": "threat", "target": "tinker", "min": 1, "within_ms": 10000},
+    {"action": "stop_attack", "actor": "tinker"},
+    {"label": "SETUP: the Warden is in combat", "action": "assert", "actor": "warden", "metric": "combat",
+     "equals": 1},
+    {"label": "CONTROL: a random Net targets the turret off a dungeon map", "action": "assert", "actor": "tinker",
+     "metric": "timeline_count", "event": "cast", "spell": 6533, "source_entry": 4437, "target_actors": ["turret"],
+     "min": 1, "within_ms": 270000},
+    {"label": "SETUP: the turret still stands", "action": "assert", "actor": "tinker",
+     "metric": "owned_creature_count", "entry": 50046, "equals": 1}
+  ]
+}

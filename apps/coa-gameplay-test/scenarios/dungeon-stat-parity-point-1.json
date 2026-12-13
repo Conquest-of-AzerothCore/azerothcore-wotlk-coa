@@ -1,0 +1,419 @@
+{
+  "schema": 1,
+  "name": "Dungeon stat parity: Blood Steward dodge, Ghamoo-ra armor, Krastinov Heroic, and resistances",
+  "contract": [
+    "Verifies Point 1 dungeon parity balancing:",
+    "1.A Blood Steward of Kirtonos (14861) no longer casts out-of-combat Evasion (4086) on Normal or Heroic,",
+    "using Skeletal Mage (203) OOC Frost Armor (12544 Normal / 154613 Heroic) as SMART_EVENT_UPDATE_OOC control.",
+    "1.B Ghamoo-ra (4887/104887/204887) uses ArmorModifier = 1 (1008 Normal, 4641 Heroic/Mythic instead of 92820).",
+    "1.C Doctor Theolen Krastinov Heroic (111261) DamageModifier is 17.56 (~1446.5) vs Mythic (211261) 37.8 (~3113.8).",
+    "1.D 5-man dungeon creature_template_resistance values match Ascension Live parity targets."
+  ],
+  "timeout_ms": 120000,
+  "location": {
+    "map": 0,
+    "x": -8914.0,
+    "y": -133.0,
+    "z": 80.6,
+    "o": 0.0
+  },
+  "players": [
+    {
+      "id": "heroic",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "mythic",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "set_health",
+      "actor": "heroic",
+      "value": 5000000,
+      "maximum": 5000000
+    },
+    {
+      "action": "set_health",
+      "actor": "mythic",
+      "value": 5000000,
+      "maximum": 5000000
+    },
+    {
+      "action": "summon",
+      "actor": "heroic",
+      "as": "skeletal_mage_ooc_n",
+      "entry": 203,
+      "distance": 50
+    },
+    {
+      "action": "summon",
+      "actor": "heroic",
+      "as": "blood_steward_n",
+      "entry": 14861,
+      "distance": 50
+    },
+    {
+      "action": "summon",
+      "actor": "heroic",
+      "as": "ghamoora_n",
+      "entry": 4887,
+      "distance": 4
+    },
+    {
+      "action": "summon",
+      "actor": "heroic",
+      "as": "incendius_n",
+      "entry": 9017,
+      "distance": 4
+    },
+    {
+      "action": "summon",
+      "actor": "heroic",
+      "as": "molten_golem_n",
+      "entry": 8908,
+      "distance": 4
+    },
+    {
+      "action": "summon",
+      "actor": "heroic",
+      "as": "tendris_n",
+      "entry": 11489,
+      "distance": 4
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Normal Skeletal Mage stays out of combat at distance 50",
+      "actor": "skeletal_mage_ooc_n",
+      "metric": "combat",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Normal Skeletal Mage casts OOC Frost Armor (12544)",
+      "actor": "skeletal_mage_ooc_n",
+      "metric": "aura",
+      "spell": 12544,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "Normal Blood Steward stays out of combat at distance 50",
+      "actor": "blood_steward_n",
+      "metric": "combat",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Normal Blood Steward of Kirtonos does not gain OOC Evasion (4086)",
+      "actor": "blood_steward_n",
+      "metric": "aura",
+      "spell": 4086,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Normal Ghamoo-ra has normalized armor (1008)",
+      "actor": "ghamoora_n",
+      "metric": "armor",
+      "equals": 1008
+    },
+    {
+      "action": "assert",
+      "label": "Normal Lord Incendius has 75 Fire resistance",
+      "actor": "incendius_n",
+      "metric": "resistance",
+      "school": 2,
+      "equals": 75
+    },
+    {
+      "action": "assert",
+      "label": "Normal Lord Incendius has 0 Frost resistance",
+      "actor": "incendius_n",
+      "metric": "resistance",
+      "school": 4,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Normal Molten War Golem has 135 Fire resistance",
+      "actor": "molten_golem_n",
+      "metric": "resistance",
+      "school": 2,
+      "equals": 135
+    },
+    {
+      "action": "assert",
+      "label": "Normal Tendris Warpwood has 75 Nature resistance",
+      "actor": "tendris_n",
+      "metric": "resistance",
+      "school": 3,
+      "equals": 75
+    },
+    {
+      "action": "assert",
+      "label": "Normal Tendris Warpwood has 0 Fire resistance",
+      "actor": "tendris_n",
+      "metric": "resistance",
+      "school": 2,
+      "equals": 0
+    },
+    {
+      "action": "dungeon_difficulty_packet",
+      "actor": "heroic",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 250
+    },
+    {
+      "action": "teleport",
+      "actor": "heroic",
+      "map": 289,
+      "x": 179.5,
+      "y": 83.0,
+      "z": 104.8
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Scholomance on Heroic",
+      "actor": "heroic",
+      "metric": "map_difficulty",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "summon",
+      "actor": "heroic",
+      "as": "skeletal_mage_ooc_h",
+      "entry": 203,
+      "distance": 28
+    },
+    {
+      "action": "summon",
+      "actor": "heroic",
+      "as": "blood_steward_h",
+      "entry": 14861,
+      "distance": 28
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Heroic Skeletal Mage stays out of combat at distance 28",
+      "actor": "skeletal_mage_ooc_h",
+      "metric": "combat",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Heroic Skeletal Mage casts OOC Frost Armor (154613)",
+      "actor": "skeletal_mage_ooc_h",
+      "metric": "aura",
+      "spell": 154613,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "Heroic Blood Steward stays out of combat at distance 28",
+      "actor": "blood_steward_h",
+      "metric": "combat",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Heroic Blood Steward of Kirtonos does not gain OOC Evasion (4086)",
+      "actor": "blood_steward_h",
+      "metric": "aura",
+      "spell": 4086,
+      "equals": 0
+    },
+    {
+      "action": "summon",
+      "actor": "heroic",
+      "as": "krastinov_h",
+      "entry": 11261,
+      "distance": 4
+    },
+    {
+      "action": "summon",
+      "actor": "heroic",
+      "as": "ras_h",
+      "entry": 10508,
+      "distance": 4
+    },
+    {
+      "action": "summon",
+      "actor": "heroic",
+      "as": "ghamoora_h",
+      "entry": 4887,
+      "distance": 4
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "Heroic Krastinov has normalized melee damage (~1446.5 min damage)",
+      "actor": "krastinov_h",
+      "metric": "weapon_damage_min",
+      "hand": 0,
+      "min": 1440.0,
+      "max": 1455.0
+    },
+    {
+      "action": "assert",
+      "label": "Heroic Ras Frostwhisper has 70 Frost resistance",
+      "actor": "ras_h",
+      "metric": "resistance",
+      "school": 4,
+      "equals": 70
+    },
+    {
+      "action": "assert",
+      "label": "Heroic Ras Frostwhisper keeps 5 Fire resistance",
+      "actor": "ras_h",
+      "metric": "resistance",
+      "school": 2,
+      "equals": 5
+    },
+    {
+      "action": "assert",
+      "label": "Heroic Ghamoo-ra has normalized armor (4641)",
+      "actor": "ghamoora_h",
+      "metric": "armor",
+      "equals": 4641
+    },
+    {
+      "action": "ascension_dungeon_difficulty_packet",
+      "actor": "mythic",
+      "value": 2
+    },
+    {
+      "action": "wait",
+      "ms": 250
+    },
+    {
+      "action": "teleport",
+      "actor": "mythic",
+      "map": 229,
+      "x": 78.5083,
+      "y": -225.044,
+      "z": 49.839
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Blackrock Spire on Mythic",
+      "actor": "mythic",
+      "metric": "map_difficulty",
+      "equals": 2,
+      "within_ms": 5000
+    },
+    {
+      "action": "summon",
+      "actor": "mythic",
+      "as": "emberseer_m",
+      "entry": 9816,
+      "distance": 4
+    },
+    {
+      "action": "summon",
+      "actor": "mythic",
+      "as": "krastinov_m",
+      "entry": 11261,
+      "distance": 4
+    },
+    {
+      "action": "summon",
+      "actor": "mythic",
+      "as": "forresten_m",
+      "entry": 10558,
+      "distance": 4
+    },
+    {
+      "action": "summon",
+      "actor": "mythic",
+      "as": "ghamoora_m",
+      "entry": 4887,
+      "distance": 4
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "Mythic Pyroguard Emberseer has 70 Fire resistance",
+      "actor": "emberseer_m",
+      "metric": "resistance",
+      "school": 2,
+      "equals": 70
+    },
+    {
+      "action": "assert",
+      "label": "Mythic Pyroguard Emberseer keeps 15 Nature resistance",
+      "actor": "emberseer_m",
+      "metric": "resistance",
+      "school": 3,
+      "equals": 15
+    },
+    {
+      "action": "assert",
+      "label": "Mythic Krastinov retains Mythic melee damage (~3113.8 min damage)",
+      "actor": "krastinov_m",
+      "metric": "weapon_damage_min",
+      "hand": 0,
+      "min": 3105.0,
+      "max": 3125.0
+    },
+    {
+      "action": "assert",
+      "label": "Mythic Hearthsinger Forresten has 0 Fire resistance",
+      "actor": "forresten_m",
+      "metric": "resistance",
+      "school": 2,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Mythic Hearthsinger Forresten has 0 Shadow resistance",
+      "actor": "forresten_m",
+      "metric": "resistance",
+      "school": 5,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Mythic Ghamoo-ra has normalized armor (4641)",
+      "actor": "ghamoora_m",
+      "metric": "armor",
+      "equals": 4641
+    }
+  ]
+}

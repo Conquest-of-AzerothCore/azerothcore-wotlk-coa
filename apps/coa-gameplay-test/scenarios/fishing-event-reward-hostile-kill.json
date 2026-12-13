@@ -1,0 +1,137 @@
+{
+  "schema": 1,
+  "name": "Fishing event rewards: a hostile pull pays its reward only when the angler kills the creature",
+  "contract": [
+    "A hostile pull event pays nothing when the creature is pulled; its reward waits for the kill.",
+    "When the angler kills the pulled creature, the row's reward_tokens are paid: 4 Bazaar Tokens (975001) and no Runes of Descension (375250).",
+    "hook_fish summons an owned, ready Fishing Bobber (35591) in front of the angler and use_gameobject runs the native catch in GameObject::Use, so the Fishing cast and the water check are not tested."
+  ],
+  "timeout_ms": 90000,
+  "location": {
+    "map": 0,
+    "x": -9617.06,
+    "y": -288.949,
+    "z": 57.3053,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "angler",
+      "race": 1,
+      "class": 22,
+      "level": 10,
+      "security": 2
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let login scripts settle",
+      "ms": 3000
+    },
+    {
+      "action": "set_skill",
+      "label": "SETUP: Fishing 75/75 makes every Elwynn catch succeed",
+      "actor": "angler",
+      "skill": 356,
+      "value": 75,
+      "maximum": 75
+    },
+    {
+      "action": "snapshot",
+      "actor": "angler",
+      "metric": "item_count",
+      "item": 975001,
+      "save_as": "tokens_before"
+    },
+    {
+      "action": "snapshot",
+      "actor": "angler",
+      "metric": "item_count",
+      "item": 375250,
+      "save_as": "runes_before"
+    },
+    {
+      "action": "command",
+      "actor": "angler",
+      "command": ".fishingevent force hostile 735 60 4 0"
+    },
+    {
+      "action": "hook_fish",
+      "actor": "angler"
+    },
+    {
+      "action": "use_gameobject",
+      "actor": "angler",
+      "entry": 35591
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "close_loot",
+      "actor": "angler"
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: one Murloc Streamrunner (735) was pulled from the water",
+      "actor": "angler",
+      "metric": "nearby_creature_count",
+      "entry": 735,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the pull itself pays nothing",
+      "actor": "angler",
+      "metric": "item_count",
+      "item": 975001,
+      "relative_to": "tokens_before",
+      "equals": 0
+    },
+    {
+      "action": "attack_nearby",
+      "label": "The angler kills the pulled creature",
+      "actor": "angler",
+      "entry": 735,
+      "kill": true
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the kill paid 4 Bazaar Tokens",
+      "actor": "angler",
+      "metric": "item_count",
+      "item": 975001,
+      "relative_to": "tokens_before",
+      "equals": 4
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: a token-only row pays no runes",
+      "actor": "angler",
+      "metric": "item_count",
+      "item": 375250,
+      "relative_to": "runes_before",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the angler is told what was earned",
+      "actor": "angler",
+      "metric": "server_packet_contains",
+      "opcode": 150,
+      "row": 0,
+      "text": "You earned 4 Bazaar Token.",
+      "equals": 1
+    }
+  ]
+}

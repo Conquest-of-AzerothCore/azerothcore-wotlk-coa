@@ -1,0 +1,163 @@
+{
+  "schema": 1,
+  "name": "Ranger: Book-purchased Quick Shot R5 (572730) mutes once across repeated Falconstrike swaps (#15150)",
+  "contract": [
+    "At level 38, Quick Shot rank 5 (572730) is absent from SpellCustomAttr.dbc and receives fresh row 59910",
+    "(notable 0x400) when purchased from the Book of Ascension. Under Option A, reverting from Falconstrike",
+    "806439 to 572730 emits 1 muted 0x5F4 row on the first revert (without a RefreshRow because Push already",
+    "registered 59910), 0 extra 0x5F4 rows on subsequent proc/revert cycles, 0 loud supersedes, and unlearning",
+    "572730 restores its notable bit."
+  ],
+  "timeout_ms": 90000,
+  "players": [
+    {
+      "id": "ranger",
+      "race": 1,
+      "class": 21,
+      "level": 38
+    }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let login state settle", "ms": 3000 },
+    { "action": "money", "actor": "ranger", "copper": 1000000 },
+    { "action": "learn", "actor": "ranger", "spell": 500074 },
+    { "action": "learn", "actor": "ranger", "spell": 572727 },
+    { "action": "learn", "actor": "ranger", "spell": 572728 },
+    { "action": "learn", "actor": "ranger", "spell": 572729 },
+    { "action": "learn", "actor": "ranger", "spell": 573060 },
+    { "action": "learn", "actor": "ranger", "spell": 97930 },
+    { "action": "cast", "actor": "ranger", "spell": 97930 },
+    {
+      "action": "assert",
+      "actor": "ranger",
+      "metric": "owned_creature_count",
+      "entry": 75115,
+      "equals": 1,
+      "within_ms": 5000
+    },
+    { "action": "gossip_hello", "actor": "ranger" },
+    { "action": "assert", "actor": "ranger", "metric": "trainer_list_packets", "equals": 1 },
+    { "action": "trainer_buy", "label": "Buy Quick Shot rank 5 from the Book", "actor": "ranger", "spell": 572730 },
+    {
+      "action": "assert",
+      "actor": "ranger",
+      "metric": "spellbook_buy_succeeded",
+      "spell": 572730,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Quick Shot rank 5 is notable on the client after Book purchase",
+      "actor": "ranger",
+      "metric": "spellbook_client_notable",
+      "spell": 572730,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Book purchase supersedes rank 4 loudly before any Falconstrike proc",
+      "actor": "ranger",
+      "metric": "spellbook_loud_supersedes_for",
+      "spell": 572730,
+      "min": 1
+    },
+    {
+      "action": "snapshot",
+      "actor": "ranger",
+      "metric": "spellbook_loud_supersedes_for",
+      "spell": 572730,
+      "save_as": "loud_after_purchase"
+    },
+
+    { "action": "set_aura", "label": "Cycle 1 proc: Falconstrike Ready", "actor": "ranger", "spell": 573338, "stacks": 1 },
+    {
+      "action": "assert",
+      "label": "Quick Shot rank 5 turns into Falconstrike 806439",
+      "actor": "ranger",
+      "metric": "temporary_spell_replacement",
+      "spell": 572730,
+      "equals": 806439,
+      "within_ms": 2000
+    },
+    { "action": "snapshot", "actor": "ranger", "metric": "spellbook_notify_rows", "save_as": "notify_before_c1_revert" },
+
+    { "action": "set_aura", "label": "Cycle 1 revert", "actor": "ranger", "spell": 573338, "stacks": 0 },
+    {
+      "action": "assert",
+      "actor": "ranger",
+      "metric": "temporary_spell_replacement",
+      "spell": 572730,
+      "equals": 572730,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "First revert sends 1 mute row (fresh row 59910 already registered by Push, so 0 RefreshRow)",
+      "actor": "ranger",
+      "metric": "spellbook_notify_rows",
+      "relative_to": "notify_before_c1_revert",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "actor": "ranger",
+      "metric": "spellbook_loud_supersedes_for",
+      "spell": 572730,
+      "relative_to": "loud_after_purchase",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Quick Shot rank 5 stays muted for the session",
+      "actor": "ranger",
+      "metric": "spellbook_client_notable",
+      "spell": 572730,
+      "equals": 0
+    },
+
+    { "action": "snapshot", "actor": "ranger", "metric": "spellbook_notify_rows", "save_as": "notify_before_c2" },
+    { "action": "set_aura", "label": "Cycle 2 proc", "actor": "ranger", "spell": 573338, "stacks": 1 },
+    {
+      "action": "assert",
+      "actor": "ranger",
+      "metric": "temporary_spell_replacement",
+      "spell": 572730,
+      "equals": 806439,
+      "within_ms": 2000
+    },
+    { "action": "set_aura", "label": "Cycle 2 revert", "actor": "ranger", "spell": 573338, "stacks": 0 },
+    {
+      "action": "assert",
+      "actor": "ranger",
+      "metric": "temporary_spell_replacement",
+      "spell": 572730,
+      "equals": 572730,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "Cycle 2 emits zero 0x5F4 SpellCustomAttr rebuilds",
+      "actor": "ranger",
+      "metric": "spellbook_notify_rows",
+      "relative_to": "notify_before_c2",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "actor": "ranger",
+      "metric": "spellbook_loud_supersedes_for",
+      "spell": 572730,
+      "relative_to": "loud_after_purchase",
+      "equals": 0
+    },
+    { "action": "unlearn", "label": "Forget Quick Shot rank 5", "actor": "ranger", "spell": 572730 },
+    {
+      "action": "assert",
+      "label": "Forgetting restores Quick Shot rank 5 notable bit",
+      "actor": "ranger",
+      "metric": "spellbook_client_notable",
+      "spell": 572730,
+      "equals": 1
+    }
+  ]
+}

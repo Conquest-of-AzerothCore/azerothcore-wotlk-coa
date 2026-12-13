@@ -1,0 +1,219 @@
+{
+  "schema": 1,
+  "name": "One Deathwind per Reaper ticks on a target; two Reapers still stack (#9667)",
+  "contract": [
+    "Owner ruling Q-scl-2 = B (2026-12-10) for #9667: Deathwind (800174, 502989-503000, effect 0",
+    "PERSISTENT_AREA_AURA with SPELL_AURA_PERIODIC_LEECH, 10 s, a tick every 2 s) has no cooldown, so one Reaper",
+    "may keep several clouds on the ground, but a target takes ticks from only one Deathwind of the same Reaper;",
+    "two different Reapers still stack. Live logs showed 0.46 ticks per second on targets inside two",
+    "overlapping clouds of one caster (one cloud gives 0.5, two stacked 1.0). Aura::CanStackWith refuses a",
+    "second same-caster same-spell ground aura on a target for Deathwind's ranks, and the existing CoA rule in",
+    "Aura::UpdateTargetMap keeps the application the older cloud holds. Leech ticks are logged as",
+    "SMSG_SPELLNONMELEEDAMAGELOG, which spell_damage_count reads. Over a 6 s window one cloud ticks 3 times",
+    "(2 to 4 with window edges and the 25 ms simulated step); two stacked clouds would tick about 6 times.",
+    "The case runs at the Northshire location of reaper-spirit-realm-deathwind-rank1."
+  ],
+  "timeout_ms": 90000,
+  "location": {
+    "map": 0,
+    "x": -8917.41,
+    "y": -115.853,
+    "z": 82.3711,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "reaper",
+      "race": 5,
+      "class": 30,
+      "level": 60,
+      "spell_hit_rating": 10000
+    },
+    {
+      "id": "other",
+      "race": 5,
+      "class": 30,
+      "level": 60,
+      "spell_hit_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "dummy",
+      "owner": "reaper",
+      "entry": 36,
+      "level": 60,
+      "health": 1000000,
+      "distance": 3,
+      "stationary": true
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let spawn AI and level scaling settle",
+      "ms": 3000
+    },
+    {
+      "action": "learn",
+      "actor": "reaper",
+      "spell": 502994
+    },
+    {
+      "action": "learn",
+      "actor": "other",
+      "spell": 502994
+    },
+    {
+      "action": "cast",
+      "label": "First Deathwind on the dummy",
+      "actor": "reaper",
+      "spell": 502994,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "cast",
+      "label": "Second Deathwind on the same dummy while the first cloud lasts",
+      "actor": "reaper",
+      "spell": 502994,
+      "target": "dummy"
+    },
+    {
+      "action": "assert",
+      "label": "Both casts succeed",
+      "actor": "reaper",
+      "metric": "cast_failure",
+      "spell": 502994,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: two Deathwind clouds of the same Reaper exist together",
+      "actor": "reaper",
+      "metric": "dynamic_object_count",
+      "spell": 502994,
+      "equals": 2,
+      "within_ms": 1000
+    },
+    {
+      "action": "wait",
+      "label": "Let the second cloud refresh its targets",
+      "ms": 1000
+    },
+    {
+      "actor": "reaper",
+      "metric": "spell_damage_count",
+      "spell": 502994,
+      "target": "dummy",
+      "label": "Ticks before the overlap window",
+      "action": "snapshot",
+      "save_as": "overlap_start"
+    },
+    {
+      "action": "wait",
+      "label": "Six seconds of overlap: one cloud ticks 3 times, two stacked clouds 6",
+      "ms": 6000
+    },
+    {
+      "actor": "reaper",
+      "metric": "spell_damage_count",
+      "spell": 502994,
+      "target": "dummy",
+      "label": "DISCRIMINATING: the dummy takes one Deathwind's ticks (2 to 4 in 6 s, stacked clouds give 5+)",
+      "action": "assert",
+      "relative_to": "overlap_start",
+      "min": 2,
+      "max": 4
+    },
+    {
+      "action": "wait",
+      "label": "Let both clouds expire",
+      "ms": 8000
+    },
+    {
+      "action": "assert",
+      "label": "Both clouds are gone",
+      "actor": "reaper",
+      "metric": "dynamic_object_count",
+      "spell": 502994,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "cast",
+      "label": "The first Reaper casts Deathwind on the dummy",
+      "actor": "reaper",
+      "spell": 502994,
+      "target": "dummy"
+    },
+    {
+      "action": "cast",
+      "label": "A second Reaper casts Deathwind on the same dummy",
+      "actor": "other",
+      "spell": 502994,
+      "target": "dummy"
+    },
+    {
+      "action": "assert",
+      "label": "The second Reaper's cast succeeds",
+      "actor": "other",
+      "metric": "cast_failure",
+      "spell": 502994,
+      "equals": 0
+    },
+    {
+      "action": "wait",
+      "label": "Let both clouds take the dummy",
+      "ms": 1000
+    },
+    {
+      "actor": "reaper",
+      "metric": "spell_damage_count",
+      "spell": 502994,
+      "target": "dummy",
+      "label": "First Reaper's ticks before the shared window",
+      "action": "snapshot",
+      "save_as": "first_start"
+    },
+    {
+      "actor": "other",
+      "metric": "spell_damage_count",
+      "spell": 502994,
+      "target": "dummy",
+      "label": "Second Reaper's ticks before the shared window",
+      "action": "snapshot",
+      "save_as": "second_start"
+    },
+    {
+      "action": "wait",
+      "label": "Six seconds under both Reapers' clouds",
+      "ms": 6000
+    },
+    {
+      "actor": "reaper",
+      "metric": "spell_damage_count",
+      "spell": 502994,
+      "target": "dummy",
+      "label": "CONTROL: the first Reaper's Deathwind still ticks (2 to 4 in 6 s)",
+      "action": "assert",
+      "relative_to": "first_start",
+      "min": 2,
+      "max": 4
+    },
+    {
+      "actor": "other",
+      "metric": "spell_damage_count",
+      "spell": 502994,
+      "target": "dummy",
+      "label": "CONTROL: the second Reaper's Deathwind ticks on the same dummy (2 to 4 in 6 s)",
+      "action": "assert",
+      "relative_to": "second_start",
+      "min": 2,
+      "max": 4
+    }
+  ]
+}

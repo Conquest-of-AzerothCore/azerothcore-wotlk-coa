@@ -1,0 +1,180 @@
+{
+  "schema": 1,
+  "name": "Azzar Bullet Romper opens the arena, seats the pilot and pays the win reward",
+  "contract": "Rikky 371921 at the Faire offers 'Get in the mech! (Bullet Romper, with my group)' after his three database options; choosing it sends the player to map 960, where arena Rikky and the exit portal 9997810 are summoned. Arena Rikky offers 'I'm ready!'; once the only player is ready the 8 s text countdown seats them in a mecha 99509 and the round starts with 'FIGHT!' against a Fel Reaver 99508 of 110000 health (one player). Killing the Fel Reaver (.azzar bulletromper round kill, security 3) ends the round with 'The Fel Reaver has been broken!', pays 500 tickets 558530 and gives a holder of quest 1650227 the Bullet Romper credit 372023.",
+  "timeout_ms": 120000,
+  "location": {
+    "map": 909,
+    "x": -1795.91,
+    "y": -11999.08,
+    "z": 61.68,
+    "o": 2.9
+  },
+  "players": [
+    {
+      "id": "pilot",
+      "race": 1,
+      "class": 1,
+      "level": 80,
+      "security": 3
+    }
+  ],
+  "steps": [
+    {
+      "action": "summon",
+      "label": "Rikky stands at the Bullet Romper tent",
+      "actor": "pilot",
+      "as": "rikky",
+      "entry": 371921,
+      "distance": 3
+    },
+    {
+      "action": "prepare_quest",
+      "label": "Hold the Bullet Romper quest",
+      "actor": "pilot",
+      "quest": 1650227,
+      "complete": false
+    },
+    {
+      "action": "gossip_hello",
+      "label": "Talk to Rikky",
+      "actor": "pilot",
+      "entry": 371921
+    },
+    {
+      "action": "assert",
+      "label": "Rikky offers the game",
+      "actor": "pilot",
+      "metric": "gossip_option_text",
+      "index": 3,
+      "text": "Get in the mech! (Bullet Romper, with my group)",
+      "equals": 1
+    },
+    {
+      "action": "gossip_select",
+      "label": "Start Bullet Romper",
+      "actor": "pilot",
+      "option": 3
+    },
+    {
+      "action": "assert",
+      "label": "Arrived in the arena",
+      "actor": "pilot",
+      "metric": "map_id",
+      "equals": 960,
+      "within_ms": 15000
+    },
+    {
+      "action": "assert",
+      "label": "Arena Rikky rides in",
+      "actor": "pilot",
+      "metric": "nearby_creature_count",
+      "entry": 371921,
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "The exit portal stands behind the pilot",
+      "actor": "pilot",
+      "metric": "nearby_creature_count",
+      "entry": 9997810,
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "wait",
+      "label": "Let the lobby open",
+      "ms": 4000
+    },
+    {
+      "action": "gossip_hello",
+      "label": "Talk to arena Rikky",
+      "actor": "pilot",
+      "entry": 371921
+    },
+    {
+      "action": "assert",
+      "label": "Arena Rikky asks for ready",
+      "actor": "pilot",
+      "metric": "gossip_option_text",
+      "index": 0,
+      "text": "I'm ready!",
+      "equals": 1
+    },
+    {
+      "action": "gossip_select",
+      "label": "Ready",
+      "actor": "pilot",
+      "option": 0
+    },
+    {
+      "action": "assert",
+      "label": "Seated in a mecha during the countdown",
+      "actor": "pilot",
+      "metric": "vehicle_base_entry",
+      "equals": 99509,
+      "within_ms": 15000
+    },
+    {
+      "action": "assert",
+      "label": "The round starts",
+      "actor": "pilot",
+      "metric": "area_message_contains",
+      "text": "FIGHT!",
+      "equals": 1,
+      "within_ms": 15000
+    },
+    {
+      "action": "assert",
+      "label": "The Fel Reaver has one player's health",
+      "actor": "pilot",
+      "metric": "nearby_creature_max_health",
+      "entry": 99508,
+      "equals": 110000
+    },
+    {
+      "action": "assert",
+      "label": "No credit before the win",
+      "actor": "pilot",
+      "metric": "quest_objective_count",
+      "quest": 1650227,
+      "index": 0,
+      "equals": 0
+    },
+    {
+      "action": "command",
+      "label": "Kill the Fel Reaver",
+      "actor": "pilot",
+      "command": ".azzar bulletromper round kill"
+    },
+    {
+      "action": "assert",
+      "label": "The round is won",
+      "actor": "pilot",
+      "metric": "area_message_contains",
+      "text": "The Fel Reaver has been broken!",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "500 tickets paid",
+      "actor": "pilot",
+      "metric": "item_count",
+      "item": 558530,
+      "equals": 500,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "Bullet Romper credited",
+      "actor": "pilot",
+      "metric": "quest_objective_count",
+      "quest": 1650227,
+      "index": 0,
+      "equals": 1,
+      "within_ms": 3000
+    }
+  ]
+}

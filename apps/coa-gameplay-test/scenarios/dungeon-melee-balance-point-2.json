@@ -1,0 +1,479 @@
+{
+  "schema": 1,
+  "name": "Dungeon melee balance: RFK trash, inversions, BRS fast-swing DPS, and rare boss stats",
+  "contract": [
+    "Verifies Point 2 pure numerical melee and rare boss balancing:",
+    "2.A Razorfen Kraul (47) elite trash normalized (Razorfen Quilguard 4436 to 4.37 Heroic / 11.14 Mythic).",
+    "2.B Difficulty inversions fixed: Doom'rel Heroic (109039) < Mythic (209039),",
+    "    War Master Voone Heroic (109237) = 13.47, Skeletal Berserker Mythic (210391) = 5.41 > Heroic 2.12.",
+    "2.C Fast-swing BRS boss DPS outliers: Halycon Mythic (210220) = 45.00 (~2718.4 min dmg),",
+    "    Shadow Hunter Vosh'gajin Mythic (209236) = 47.75 (~3172.6 min dmg).",
+    "2.D Rare bosses & Ferra: Panzor (8923), Ghok (9718), Dark Iron Ambassador (6228) get 377077/490200 HP",
+    "    and level 63, while Ferra (14308) gets companion pet HP 94100 Mythic and level 63."
+  ],
+  "timeout_ms": 120000,
+  "location": {
+    "map": 0,
+    "x": -8914.0,
+    "y": -133.0,
+    "z": 80.6,
+    "o": 0.0
+  },
+  "players": [
+    {
+      "id": "heroic",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "mythic",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "set_health",
+      "actor": "heroic",
+      "value": 5000000,
+      "maximum": 5000000
+    },
+    {
+      "action": "set_health",
+      "actor": "mythic",
+      "value": 5000000,
+      "maximum": 5000000
+    },
+    {
+      "action": "dungeon_difficulty_packet",
+      "actor": "heroic",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 250
+    },
+    {
+      "action": "teleport",
+      "actor": "heroic",
+      "map": 230,
+      "x": 456.929,
+      "y": 34.0923,
+      "z": -68.0896
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Blackrock Depths on Heroic",
+      "actor": "heroic",
+      "metric": "map_difficulty",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "summon",
+      "actor": "heroic",
+      "as": "doomrel_h",
+      "entry": 9039,
+      "distance": 4
+    },
+    {
+      "action": "summon",
+      "actor": "heroic",
+      "as": "panzor_h",
+      "entry": 8923,
+      "distance": 4
+    },
+    {
+      "action": "summon",
+      "actor": "heroic",
+      "as": "quilguard_h",
+      "entry": 4436,
+      "distance": 4
+    },
+    {
+      "action": "summon",
+      "actor": "heroic",
+      "as": "berserker_h",
+      "entry": 10391,
+      "distance": 4
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "Heroic Doom'rel melee damage is ~989.5 (below Mythic)",
+      "actor": "doomrel_h",
+      "metric": "weapon_damage_min",
+      "hand": 0,
+      "min": 984.0,
+      "max": 995.0
+    },
+    {
+      "action": "assert",
+      "label": "Heroic Panzor the Invincible has 377077 max_health",
+      "actor": "panzor_h",
+      "metric": "max_health",
+      "equals": 377077
+    },
+    {
+      "action": "assert",
+      "label": "Heroic Razorfen Quilguard melee damage normalized (~463.2)",
+      "actor": "quilguard_h",
+      "metric": "weapon_damage_min",
+      "hand": 0,
+      "min": 458.0,
+      "max": 469.0
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Heroic Skeletal Berserker melee damage (~220.3)",
+      "actor": "berserker_h",
+      "metric": "weapon_damage_min",
+      "hand": 0,
+      "min": 216.0,
+      "max": 225.0
+    },
+    {
+      "action": "teleport",
+      "actor": "heroic",
+      "map": 229,
+      "x": 78.5083,
+      "y": -225.044,
+      "z": 49.839
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Blackrock Spire on Heroic",
+      "actor": "heroic",
+      "metric": "map_id",
+      "equals": 229,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Blackrock Spire difficulty is Heroic",
+      "actor": "heroic",
+      "metric": "map_difficulty",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "summon",
+      "actor": "heroic",
+      "as": "voone_h",
+      "entry": 9237,
+      "distance": 4
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "Heroic War Master Voone melee damage restored (~1479.5)",
+      "actor": "voone_h",
+      "metric": "weapon_damage_min",
+      "hand": 0,
+      "min": 1472.0,
+      "max": 1487.0
+    },
+    {
+      "action": "ascension_dungeon_difficulty_packet",
+      "actor": "mythic",
+      "value": 2
+    },
+    {
+      "action": "wait",
+      "ms": 250
+    },
+    {
+      "action": "teleport",
+      "actor": "mythic",
+      "map": 230,
+      "x": 456.929,
+      "y": 34.0923,
+      "z": -68.0896
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Blackrock Depths on Mythic",
+      "actor": "mythic",
+      "metric": "map_id",
+      "equals": 230,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Blackrock Depths difficulty is Mythic",
+      "actor": "mythic",
+      "metric": "map_difficulty",
+      "equals": 2,
+      "within_ms": 5000
+    },
+    {
+      "action": "summon",
+      "actor": "mythic",
+      "as": "doomrel_m",
+      "entry": 9039,
+      "distance": 4
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "Mythic Doom'rel melee damage is ~2106.7 (above Heroic)",
+      "actor": "doomrel_m",
+      "metric": "weapon_damage_min",
+      "hand": 0,
+      "min": 2098.0,
+      "max": 2115.0
+    },
+    {
+      "action": "teleport",
+      "actor": "mythic",
+      "map": 229,
+      "x": 78.5083,
+      "y": -225.044,
+      "z": 49.839
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Blackrock Spire on Mythic",
+      "actor": "mythic",
+      "metric": "map_id",
+      "equals": 229,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Blackrock Spire difficulty is Mythic",
+      "actor": "mythic",
+      "metric": "map_difficulty",
+      "equals": 2,
+      "within_ms": 5000
+    },
+    {
+      "action": "summon",
+      "actor": "mythic",
+      "as": "berserker_m",
+      "entry": 10391,
+      "distance": 4
+    },
+    {
+      "action": "summon",
+      "actor": "mythic",
+      "as": "quilguard_m",
+      "entry": 4436,
+      "distance": 4
+    },
+    {
+      "action": "summon",
+      "actor": "mythic",
+      "as": "halycon_m",
+      "entry": 10220,
+      "distance": 4
+    },
+    {
+      "action": "summon",
+      "actor": "mythic",
+      "as": "voshgajin_m",
+      "entry": 9236,
+      "distance": 4
+    },
+    {
+      "action": "summon",
+      "actor": "mythic",
+      "as": "ghok_m",
+      "entry": 9718,
+      "distance": 4
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "Mythic Skeletal Berserker melee damage fixed (~562.2 > Heroic)",
+      "actor": "berserker_m",
+      "metric": "weapon_damage_min",
+      "hand": 0,
+      "min": 556.0,
+      "max": 568.0
+    },
+    {
+      "action": "assert",
+      "label": "Mythic Razorfen Quilguard melee damage normalized (~1180.8)",
+      "actor": "quilguard_m",
+      "metric": "weapon_damage_min",
+      "hand": 0,
+      "min": 1174.0,
+      "max": 1188.0
+    },
+    {
+      "action": "assert",
+      "label": "Mythic Halycon fast-swing melee damage balanced (~2718.4)",
+      "actor": "halycon_m",
+      "metric": "weapon_damage_min",
+      "hand": 0,
+      "min": 2710.0,
+      "max": 2727.0
+    },
+    {
+      "action": "assert",
+      "label": "Mythic Shadow Hunter Vosh'gajin melee balanced (~3172.6)",
+      "actor": "voshgajin_m",
+      "metric": "weapon_damage_min",
+      "hand": 0,
+      "min": 3164.0,
+      "max": 3181.0
+    },
+    {
+      "action": "assert",
+      "label": "Mythic Ghok Bashguud has 490200 max_health",
+      "actor": "ghok_m",
+      "metric": "max_health",
+      "equals": 490200
+    },
+    {
+      "action": "teleport",
+      "actor": "mythic",
+      "map": 90,
+      "x": -332.22,
+      "y": -2.28,
+      "z": -150.86
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Gnomeregan on Mythic",
+      "actor": "mythic",
+      "metric": "map_id",
+      "equals": 90,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Gnomeregan difficulty is Mythic",
+      "actor": "mythic",
+      "metric": "map_difficulty",
+      "equals": 2,
+      "within_ms": 5000
+    },
+    {
+      "action": "summon",
+      "actor": "mythic",
+      "as": "ambassador_m",
+      "entry": 6228,
+      "distance": 4
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "Mythic Dark Iron Ambassador is level 63",
+      "actor": "ambassador_m",
+      "metric": "level",
+      "equals": 63
+    },
+    {
+      "action": "assert",
+      "label": "Mythic Dark Iron Ambassador has 490200 max_health",
+      "actor": "ambassador_m",
+      "metric": "max_health",
+      "equals": 490200
+    },
+    {
+      "action": "assert",
+      "label": "Mythic Dark Iron Ambassador melee balanced (~4060.1)",
+      "actor": "ambassador_m",
+      "metric": "weapon_damage_min",
+      "hand": 0,
+      "min": 4050.0,
+      "max": 4070.0
+    },
+    {
+      "action": "teleport",
+      "actor": "mythic",
+      "map": 429,
+      "x": 44.4499,
+      "y": -154.822,
+      "z": -2.71201
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Dire Maul on Mythic",
+      "actor": "mythic",
+      "metric": "map_id",
+      "equals": 429,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Dire Maul difficulty is Mythic",
+      "actor": "mythic",
+      "metric": "map_difficulty",
+      "equals": 2,
+      "within_ms": 5000
+    },
+    {
+      "action": "summon",
+      "actor": "mythic",
+      "as": "ferra_m",
+      "entry": 14308,
+      "distance": 4
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "Mythic Ferra is level 63",
+      "actor": "ferra_m",
+      "metric": "level",
+      "equals": 63
+    },
+    {
+      "action": "assert",
+      "label": "Mythic Ferra has companion pet max_health (94100)",
+      "actor": "ferra_m",
+      "metric": "max_health",
+      "equals": 94100
+    }
+  ]
+}

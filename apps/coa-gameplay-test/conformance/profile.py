@@ -19,6 +19,9 @@ UNBOUNDED = 10**15
 SPELL_POWER_SCHOOLS = range(1, 7)
 STATS = range(5)
 CASTER = 'caster'
+PVE_MODE_SPELL = 9931032
+HIGH_RISK_SPELL = 1004019
+WAR_MODE_SPELL = 1004119
 POWER_MANA = 0
 MAX_MANA_LABEL = 'max_power 0'
 MAX_MANA_TOKEN = re.compile(r'\$' + MAX_MANA_VARIABLE + r'(?![0-9])')
@@ -308,6 +311,13 @@ def equipped_weapons(class_file: dict) -> list[tuple[dict, int]]:
         return [(weapon, weapon.get('slot', EQUIPMENT_SLOT_MAIN_HAND))] if weapon else []
     hands = class_file['weapon_sets'][class_file['weapon_set']]
     return [(hands[hand], slot) for hand, slot in WEAPON_SET_HANDS if hands.get(hand)]
+
+
+def pvp_steps(actor: str) -> list[dict]:
+    return [{'action': 'set_aura', 'actor': actor, 'spell': PVE_MODE_SPELL, 'stacks': 0},
+            {'action': 'set_aura', 'actor': actor, 'spell': HIGH_RISK_SPELL, 'stacks': 0},
+            {'action': 'set_aura', 'actor': actor, 'spell': WAR_MODE_SPELL, 'stacks': 1},
+            {'action': 'pvp', 'actor': actor, 'enabled': True}]
 
 
 def base_steps(class_file: dict) -> list[dict]:

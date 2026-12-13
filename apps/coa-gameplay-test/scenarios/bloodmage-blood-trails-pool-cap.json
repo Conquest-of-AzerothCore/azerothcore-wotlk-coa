@@ -1,0 +1,362 @@
+{
+  "schema": 1,
+  "name": "Blood Trails bounds Blood Trail pools and prevents area-aura stacking",
+  "contract": "Blood Trails 804858 procs Blood Trail 804857 on every periodic damage tick. Rapid ticks on stacked melee targets within 2.5 yd must deduplicate into one pool within the 1200 ms refresh cooldown without applying an enemy area aura on 804857 Effect[0], while periodic ticks across more than 8 spread targets (Rotclaw 503484 across 12 enemies) must cap active 804857 DynamicObjects per caster at 8 and apply at most one 804857 DynObjAura per Cursed Form ally so Trail of Blood 804859 refreshes remain bounded.",
+  "timeout_ms": 60000,
+  "players": [
+    {
+      "id": "bloodmage",
+      "race": 1,
+      "class": 20,
+      "level": 80,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "stack0",
+      "owner": "bloodmage",
+      "entry": 36,
+      "level": 80,
+      "health": 5000000,
+      "dx": 0.5,
+      "dy": 0.0,
+      "faction": 7,
+      "stationary": true
+    },
+    {
+      "id": "stack1",
+      "owner": "bloodmage",
+      "entry": 36,
+      "level": 80,
+      "health": 5000000,
+      "dx": -0.5,
+      "dy": 0.0,
+      "faction": 7,
+      "stationary": true
+    },
+    {
+      "id": "stack2",
+      "owner": "bloodmage",
+      "entry": 36,
+      "level": 80,
+      "health": 5000000,
+      "dx": 0.0,
+      "dy": 0.5,
+      "faction": 7,
+      "stationary": true
+    },
+    {
+      "id": "spread0",
+      "owner": "bloodmage",
+      "entry": 36,
+      "level": 80,
+      "health": 5000000,
+      "dx": 4.5,
+      "dy": 0.0,
+      "faction": 7,
+      "stationary": true
+    },
+    {
+      "id": "spread1",
+      "owner": "bloodmage",
+      "entry": 36,
+      "level": 80,
+      "health": 5000000,
+      "dx": 3.45,
+      "dy": 2.89,
+      "faction": 7,
+      "stationary": true
+    },
+    {
+      "id": "spread2",
+      "owner": "bloodmage",
+      "entry": 36,
+      "level": 80,
+      "health": 5000000,
+      "dx": 0.78,
+      "dy": 4.43,
+      "faction": 7,
+      "stationary": true
+    },
+    {
+      "id": "spread3",
+      "owner": "bloodmage",
+      "entry": 36,
+      "level": 80,
+      "health": 5000000,
+      "dx": -2.25,
+      "dy": 3.9,
+      "faction": 7,
+      "stationary": true
+    },
+    {
+      "id": "spread4",
+      "owner": "bloodmage",
+      "entry": 36,
+      "level": 80,
+      "health": 5000000,
+      "dx": -4.23,
+      "dy": 1.54,
+      "faction": 7,
+      "stationary": true
+    },
+    {
+      "id": "spread5",
+      "owner": "bloodmage",
+      "entry": 36,
+      "level": 80,
+      "health": 5000000,
+      "dx": -4.23,
+      "dy": -1.54,
+      "faction": 7,
+      "stationary": true
+    },
+    {
+      "id": "spread6",
+      "owner": "bloodmage",
+      "entry": 36,
+      "level": 80,
+      "health": 5000000,
+      "dx": -2.25,
+      "dy": -3.9,
+      "faction": 7,
+      "stationary": true
+    },
+    {
+      "id": "spread7",
+      "owner": "bloodmage",
+      "entry": 36,
+      "level": 80,
+      "health": 5000000,
+      "dx": 0.78,
+      "dy": -4.43,
+      "faction": 7,
+      "stationary": true
+    },
+    {
+      "id": "spread8",
+      "owner": "bloodmage",
+      "entry": 36,
+      "level": 80,
+      "health": 5000000,
+      "dx": 3.45,
+      "dy": -2.89,
+      "faction": 7,
+      "stationary": true
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let spawn AI and level scaling settle",
+      "ms": 5000
+    },
+    {
+      "action": "set_health",
+      "label": "Keep the Bloodmage alive through health-cost casts",
+      "actor": "bloodmage",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "learn",
+      "actor": "bloodmage",
+      "spell": 804858
+    },
+    {
+      "action": "learn",
+      "actor": "bloodmage",
+      "spell": 800157
+    },
+    {
+      "action": "learn",
+      "actor": "bloodmage",
+      "spell": 800772
+    },
+    {
+      "action": "learn",
+      "actor": "bloodmage",
+      "spell": 503484
+    },
+    {
+      "action": "cast",
+      "actor": "bloodmage",
+      "spell": 800772,
+      "target": "stack0"
+    },
+    {
+      "action": "wait",
+      "label": "Clear global cooldown",
+      "ms": 1600
+    },
+    {
+      "action": "cast",
+      "actor": "bloodmage",
+      "spell": 800772,
+      "target": "stack1"
+    },
+    {
+      "action": "wait",
+      "label": "Clear global cooldown",
+      "ms": 1600
+    },
+    {
+      "action": "cast",
+      "actor": "bloodmage",
+      "spell": 800772,
+      "target": "stack2"
+    },
+    {
+      "action": "wait",
+      "label": "Let stacked targets tick periodic damage",
+      "ms": 3500
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: stacked Taldaram's Torment ticks procced Blood Trails multiple times",
+      "actor": "bloodmage",
+      "metric": "spell_proc_count",
+      "spell": 804858,
+      "min": 3
+    },
+    {
+      "action": "assert",
+      "label": "Stacked ticks within 2.5 yd deduplicate into one live Blood Trail pool",
+      "actor": "bloodmage",
+      "metric": "dynamic_object_count",
+      "spell": 804857,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "Blood Trail does not apply a useless area aura to hostile targets",
+      "actor": "stack0",
+      "metric": "aura",
+      "spell": 804857,
+      "equals": 0
+    },
+    {
+      "action": "cast",
+      "actor": "bloodmage",
+      "spell": 800157,
+      "target": "bloodmage"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Eternal Curse activates Cursed Form requirement",
+      "actor": "bloodmage",
+      "metric": "aura",
+      "spell": 524861,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "wait",
+      "label": "Clear global cooldown after Eternal Curse",
+      "ms": 1600
+    },
+    {
+      "action": "set_health",
+      "label": "Restore health before AoE bleed",
+      "actor": "bloodmage",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "snapshot",
+      "actor": "bloodmage",
+      "metric": "spell_proc_count",
+      "spell": 804858,
+      "save_as": "aoe_procs"
+    },
+    {
+      "action": "snapshot",
+      "actor": "bloodmage",
+      "metric": "spell_cast_count",
+      "spell": 804859,
+      "save_as": "trail_casts"
+    },
+    {
+      "action": "cast",
+      "actor": "bloodmage",
+      "spell": 503484
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Rotclaw cast succeeds",
+      "actor": "bloodmage",
+      "metric": "cast_failure",
+      "spell": 503484,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Rotclaw bleed applied to near stacked enemy",
+      "actor": "stack0",
+      "metric": "aura",
+      "spell": 503484,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Rotclaw bleed applied to outer spread enemy",
+      "actor": "spread8",
+      "metric": "aura",
+      "spell": 503484,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "wait",
+      "label": "Let all 4 Rotclaw periodic ticks fire across 12 enemies",
+      "ms": 4500
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: AoE bleed ticks procced Blood Trails heavily",
+      "actor": "bloodmage",
+      "metric": "spell_proc_count",
+      "spell": 804858,
+      "relative_to": "aoe_procs",
+      "min": 40
+    },
+    {
+      "action": "assert",
+      "label": "Active Blood Trail DynamicObjects remain capped at 8 per caster",
+      "actor": "bloodmage",
+      "metric": "dynamic_object_count",
+      "spell": 804857,
+      "equals": 8
+    },
+    {
+      "action": "assert",
+      "label": "Enemies still do not hold any Blood Trail area aura after AoE procs",
+      "actor": "stack0",
+      "metric": "aura",
+      "spell": 804857,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Cursed Form Bloodmage still receives Trail of Blood inside the capped pools",
+      "actor": "bloodmage",
+      "metric": "aura",
+      "spell": 804859,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "Single-area-aura keeps Trail of Blood refreshes bounded inside 8 overlapping pools",
+      "actor": "bloodmage",
+      "metric": "spell_cast_count",
+      "spell": 804859,
+      "relative_to": "trail_casts",
+      "min": 1,
+      "max": 15
+    }
+  ]
+}

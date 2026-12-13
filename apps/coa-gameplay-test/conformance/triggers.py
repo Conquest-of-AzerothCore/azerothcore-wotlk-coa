@@ -5,7 +5,7 @@ from typing import Sequence
 from behaviours import STRIKER, STRIKER_DISTANCE, STRIKER_HEALTH
 from hits import (DRAIN_MS, EXCLUDED_OUTCOME_MARGIN, MAIN_HAND, UNMODELLED, Unmodelled, cast_steps, creature_fixture,
                   magic_schools, records_of, scenario_shell, target_steps, timed)
-from mitigation import PHYSICAL_SCHOOL_MASK
+from mitigation import PHYSICAL_SCHOOL_MASK, SPELL_ATTR5_NO_PARTIAL_RESISTS
 from procs import (ATTACK, CAST, DUMMY_DISTANCE_FIELD, ENTRY_STATUSES, MAX_DUMMY_DISTANCE_YD, PART_BUDGET_MS,
                    cast_interval, swing_interval, tick_spacing)
 from profile import CASTER, SETTLE_MS, measurement, off_hand_steps, one_hand_main, player_fixture
@@ -1490,8 +1490,11 @@ def magnitude_trigger_rule(entry: dict) -> str:
 def magnitude_resisted_school(class_file: dict, entry: dict, cast_target: str | None) -> int:
     if entry['observe_metric'] != 'spell_damage_total' or cast_target not in (TARGET, STRIKER):
         return 0
-    school_mask = records_of(class_file).field('Spell', entry['observe_spell'], 'SchoolMask')
+    records = records_of(class_file)
+    school_mask = records.field('Spell', entry['observe_spell'], 'SchoolMask')
     if school_mask & PHYSICAL_SCHOOL_MASK or not magic_schools(school_mask):
+        return 0
+    if int(records.field('Spell', entry['observe_spell'], 'AttributesEx5') or 0) & SPELL_ATTR5_NO_PARTIAL_RESISTS:
         return 0
     return school_mask
 

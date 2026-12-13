@@ -1,0 +1,135 @@
+{
+  "schema": 1,
+  "name": "Fishing event rewards: a pulled creature killed by someone else pays no one",
+  "contract": [
+    "The reward of a hostile pull goes only to the angler who pulled the creature, and only when the creature is tapped by that angler.",
+    "When another player outside the angler's group kills the creature, neither the angler nor the killer is paid.",
+    "hook_fish summons an owned, ready Fishing Bobber (35591) in front of the angler and use_gameobject runs the native catch in GameObject::Use, so the Fishing cast and the water check are not tested."
+  ],
+  "timeout_ms": 90000,
+  "location": {
+    "map": 0,
+    "x": -9617.06,
+    "y": -288.949,
+    "z": 57.3053,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "angler",
+      "race": 1,
+      "class": 22,
+      "level": 10,
+      "security": 2
+    },
+    {
+      "id": "rival",
+      "race": 1,
+      "class": 1,
+      "level": 10,
+      "security": 2
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let login scripts settle",
+      "ms": 3000
+    },
+    {
+      "action": "set_skill",
+      "label": "SETUP: Fishing 75/75 makes every Elwynn catch succeed",
+      "actor": "angler",
+      "skill": 356,
+      "value": 75,
+      "maximum": 75
+    },
+    {
+      "action": "snapshot",
+      "actor": "angler",
+      "metric": "item_count",
+      "item": 975001,
+      "save_as": "angler_tokens_before"
+    },
+    {
+      "action": "snapshot",
+      "actor": "rival",
+      "metric": "item_count",
+      "item": 975001,
+      "save_as": "rival_tokens_before"
+    },
+    {
+      "action": "command",
+      "actor": "angler",
+      "command": ".fishingevent force hostile 735 60 4 0"
+    },
+    {
+      "action": "hook_fish",
+      "actor": "angler"
+    },
+    {
+      "action": "use_gameobject",
+      "actor": "angler",
+      "entry": 35591
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "close_loot",
+      "actor": "angler"
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: one Murloc Streamrunner (735) was pulled from the water",
+      "actor": "angler",
+      "metric": "nearby_creature_count",
+      "entry": 735,
+      "equals": 1
+    },
+    {
+      "action": "attack_nearby",
+      "label": "A player outside the angler's group kills the pulled creature",
+      "actor": "rival",
+      "entry": 735,
+      "kill": true
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the angler is not paid for a kill tapped by someone else",
+      "actor": "angler",
+      "metric": "item_count",
+      "item": 975001,
+      "relative_to": "angler_tokens_before",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the killer is not paid for someone else's pull",
+      "actor": "rival",
+      "metric": "item_count",
+      "item": 975001,
+      "relative_to": "rival_tokens_before",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the angler is told of no reward",
+      "actor": "angler",
+      "metric": "server_packet_contains",
+      "opcode": 150,
+      "row": 0,
+      "text": "You earned",
+      "equals": 0
+    }
+  ]
+}

@@ -1,0 +1,166 @@
+{
+  "schema": 1,
+  "name": "Entropic Slam strikes every enemy within 45 degrees of its facing",
+  "contract": [
+    "Entropic Slam ('Crush enemies in front of you', 804152, 555351-555354, 572846) targets",
+    "TARGET_UNIT_CONE_ENEMY_54 within 10 yd. Without a spell_cone row the core read the enum suffix as 54 degrees",
+    "(+/-27), so an enemy 40 degrees beside the facing was skipped. Like Barbarian Crush and the other CoA cones it",
+    "now covers 90 degrees (+/-45). The caster faces +x; the enemies stand 20, 40, 60 and 135 degrees off it."
+  ],
+  "timeout_ms": 60000,
+  "players": [
+    {
+      "id": "caster",
+      "race": 1,
+      "class": 25,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "front20",
+      "owner": "caster",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "distance": 14.3687,
+      "stationary": true,
+      "min_level_armor": true
+    },
+    {
+      "id": "side40",
+      "owner": "caster",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "distance": 10.4794,
+      "stationary": true,
+      "min_level_armor": true
+    },
+    {
+      "id": "wide60",
+      "owner": "caster",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "distance": 8.9434,
+      "stationary": true,
+      "min_level_armor": true
+    },
+    {
+      "id": "behind",
+      "owner": "caster",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "distance": 5.0,
+      "stationary": true,
+      "min_level_armor": true
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "settle",
+      "ms": 5000
+    },
+    {
+      "action": "add_item",
+      "actor": "caster",
+      "item": 2531
+    },
+    {
+      "action": "equip",
+      "actor": "caster",
+      "item": 2531,
+      "slot": 15
+    },
+    {
+      "action": "set_skill",
+      "actor": "caster",
+      "skill": 172,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "learn",
+      "actor": "caster",
+      "spell": 572846
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 500706,
+      "stacks": 70
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 680603,
+      "stacks": 1
+    },
+    {
+      "action": "relocate",
+      "actor": "caster",
+      "dx": 7.5,
+      "dy": -2.5
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the caster faces +x",
+      "actor": "caster",
+      "metric": "position_o",
+      "min": -0.01,
+      "max": 0.01
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 572846,
+      "target": "front20"
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the enemy 20 degrees off the facing is struck",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 572846,
+      "target": "front20",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the enemy 40 degrees off the facing is struck",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 572846,
+      "target": "side40",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The enemy 60 degrees off the facing is outside the cone",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 572846,
+      "target": "wide60",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "The enemy behind the caster is not struck",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 572846,
+      "target": "behind",
+      "equals": 0
+    }
+  ]
+}

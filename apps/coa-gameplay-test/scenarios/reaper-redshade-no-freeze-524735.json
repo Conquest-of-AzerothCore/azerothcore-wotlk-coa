@@ -1,0 +1,219 @@
+{
+  "schema": 1,
+  "name": "Reaper: Redshade Reap -> Thresh -> Bloodshatter -> Reap emits 1 supersede per step and zero 0x5F4 rebuilds (524735)",
+  "contract": [
+    "Redshade 524735 transitions Reap (8 active ranks 500357..573303) -> Thresh 505170 (aura 525058) ->",
+    "Bloodshatter 505326 (aura 525299) -> Reap. Batched SetTemporarySpellReplacements with server-only lower ranks",
+    "collapses each step into exactly 1 SMSG_SUPERCEDED_SPELL packet across two full cycles, emitting 0 0x5F4",
+    "SpellCustomAttr rebuild rows, 0 SMSG_LEARNED_SPELL alerts, and 0 SMSG_REMOVED_SPELL keep-button removals,",
+    "while keeping all 8 Reap ranks known on the client after revert."
+  ],
+  "timeout_ms": 90000,
+  "players": [
+    {
+      "id": "reaper",
+      "race": 10,
+      "class": 30,
+      "level": 60
+    }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let login state settle", "ms": 3000 },
+    { "action": "learn", "actor": "reaper", "spell": 500357 },
+    { "action": "learn", "actor": "reaper", "spell": 504056 },
+    { "action": "learn", "actor": "reaper", "spell": 504057 },
+    { "action": "learn", "actor": "reaper", "spell": 504058 },
+    { "action": "learn", "actor": "reaper", "spell": 504557 },
+    { "action": "learn", "actor": "reaper", "spell": 505151 },
+    { "action": "learn", "actor": "reaper", "spell": 573302 },
+    { "action": "learn", "actor": "reaper", "spell": 573303 },
+    { "action": "learn", "actor": "reaper", "spell": 524735 },
+    {
+      "action": "set_action_button",
+      "label": "Replace starter Reap rank 1 on button 1 with top rank 8",
+      "actor": "reaper",
+      "button": 1,
+      "spell": 573303
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Redshade grants Thresh",
+      "actor": "reaper",
+      "metric": "knows_spell",
+      "spell": 505170,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Redshade grants Bloodshatter",
+      "actor": "reaper",
+      "metric": "knows_spell",
+      "spell": 505326,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    { "action": "wait", "ms": 1000 },
+    { "action": "snapshot", "actor": "reaper", "metric": "spellbook_notify_rows", "save_as": "notify_start" },
+    { "action": "snapshot", "actor": "reaper", "metric": "spellbook_learned_alerts", "spell": 500357, "save_as": "lrn_r1_start" },
+    { "action": "snapshot", "actor": "reaper", "metric": "spellbook_learned_alerts", "spell": 573302, "save_as": "lrn_r7_start" },
+    { "action": "snapshot", "actor": "reaper", "metric": "spellbook_learned_alerts", "spell": 573303, "save_as": "lrn_r8_start" },
+    { "action": "snapshot", "actor": "reaper", "metric": "spellbook_learned_alerts", "spell": 505170, "save_as": "lrn_thresh_start" },
+    { "action": "snapshot", "actor": "reaper", "metric": "spellbook_learned_alerts", "spell": 505326, "save_as": "lrn_blood_start" },
+
+    { "action": "snapshot", "actor": "reaper", "metric": "spellbook_superseded_packets", "save_as": "sup_c1_thresh_before" },
+    { "action": "set_aura", "label": "Cycle 1: Reap -> Thresh", "actor": "reaper", "spell": 525058, "stacks": 1 },
+    {
+      "action": "assert",
+      "actor": "reaper",
+      "metric": "temporary_spell_replacement",
+      "spell": 573303,
+      "equals": 505170,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "actor": "reaper",
+      "metric": "temporary_spell_replacement",
+      "spell": 500357,
+      "equals": 505170
+    },
+    {
+      "action": "assert",
+      "label": "Reap -> Thresh emits 1 supersede packet",
+      "actor": "reaper",
+      "metric": "spellbook_superseded_packets",
+      "relative_to": "sup_c1_thresh_before",
+      "equals": 1
+    },
+
+    { "action": "snapshot", "actor": "reaper", "metric": "spellbook_superseded_packets", "save_as": "sup_c1_blood_before" },
+    { "action": "set_aura", "label": "Cycle 1: Thresh -> Bloodshatter", "actor": "reaper", "spell": 525299, "stacks": 1 },
+    {
+      "action": "assert",
+      "actor": "reaper",
+      "metric": "temporary_spell_replacement",
+      "spell": 573303,
+      "equals": 505326,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "actor": "reaper",
+      "metric": "temporary_spell_replacement",
+      "spell": 500357,
+      "equals": 505326
+    },
+    {
+      "action": "assert",
+      "label": "Thresh -> Bloodshatter emits 1 supersede packet (no 43-packet storm)",
+      "actor": "reaper",
+      "metric": "spellbook_superseded_packets",
+      "relative_to": "sup_c1_blood_before",
+      "equals": 1
+    },
+    { "action": "set_aura", "label": "Cycle 1: clear Thresh dummy", "actor": "reaper", "spell": 525058, "stacks": 0 },
+    { "action": "snapshot", "actor": "reaper", "metric": "spellbook_superseded_packets", "save_as": "sup_c1_revert_before" },
+    { "action": "set_aura", "label": "Cycle 1: Bloodshatter -> Reap", "actor": "reaper", "spell": 525299, "stacks": 0 },
+    {
+      "action": "assert",
+      "actor": "reaper",
+      "metric": "temporary_spell_replacement",
+      "spell": 573303,
+      "equals": 573303,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "actor": "reaper",
+      "metric": "temporary_spell_replacement",
+      "spell": 500357,
+      "equals": 500357
+    },
+    {
+      "action": "assert",
+      "label": "Bloodshatter -> Reap emits 1 supersede packet",
+      "actor": "reaper",
+      "metric": "spellbook_superseded_packets",
+      "relative_to": "sup_c1_revert_before",
+      "equals": 1
+    },
+
+    { "action": "snapshot", "actor": "reaper", "metric": "spellbook_superseded_packets", "save_as": "sup_c2_thresh_before" },
+    { "action": "set_aura", "label": "Cycle 2: Reap -> Thresh", "actor": "reaper", "spell": 525058, "stacks": 1 },
+    {
+      "action": "assert",
+      "actor": "reaper",
+      "metric": "temporary_spell_replacement",
+      "spell": 573303,
+      "equals": 505170,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "actor": "reaper",
+      "metric": "spellbook_superseded_packets",
+      "relative_to": "sup_c2_thresh_before",
+      "equals": 1
+    },
+    { "action": "snapshot", "actor": "reaper", "metric": "spellbook_superseded_packets", "save_as": "sup_c2_blood_before" },
+    { "action": "set_aura", "label": "Cycle 2: Thresh -> Bloodshatter", "actor": "reaper", "spell": 525299, "stacks": 1 },
+    {
+      "action": "assert",
+      "actor": "reaper",
+      "metric": "temporary_spell_replacement",
+      "spell": 573303,
+      "equals": 505326,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "actor": "reaper",
+      "metric": "spellbook_superseded_packets",
+      "relative_to": "sup_c2_blood_before",
+      "equals": 1
+    },
+    { "action": "set_aura", "label": "Cycle 2: clear Thresh dummy", "actor": "reaper", "spell": 525058, "stacks": 0 },
+    { "action": "snapshot", "actor": "reaper", "metric": "spellbook_superseded_packets", "save_as": "sup_c2_revert_before" },
+    { "action": "set_aura", "label": "Cycle 2: Bloodshatter -> Reap", "actor": "reaper", "spell": 525299, "stacks": 0 },
+    {
+      "action": "assert",
+      "actor": "reaper",
+      "metric": "temporary_spell_replacement",
+      "spell": 573303,
+      "equals": 573303,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "actor": "reaper",
+      "metric": "spellbook_superseded_packets",
+      "relative_to": "sup_c2_revert_before",
+      "equals": 1
+    },
+
+    {
+      "action": "assert",
+      "label": "Two full Redshade cycles emit 0 0x5F4 SpellCustomAttr rebuild rows",
+      "actor": "reaper",
+      "metric": "spellbook_notify_rows",
+      "relative_to": "notify_start",
+      "equals": 0
+    },
+    { "action": "assert", "actor": "reaper", "metric": "client_removals_keeping_buttons_for", "spell": 505170, "equals": 0 },
+    { "action": "assert", "actor": "reaper", "metric": "client_removals_keeping_buttons_for", "spell": 505326, "equals": 0 },
+    { "action": "assert", "actor": "reaper", "metric": "spellbook_learned_alerts", "spell": 500357, "relative_to": "lrn_r1_start", "equals": 0 },
+    { "action": "assert", "actor": "reaper", "metric": "spellbook_learned_alerts", "spell": 573302, "relative_to": "lrn_r7_start", "equals": 0 },
+    { "action": "assert", "actor": "reaper", "metric": "spellbook_learned_alerts", "spell": 573303, "relative_to": "lrn_r8_start", "equals": 0 },
+    { "action": "assert", "actor": "reaper", "metric": "spellbook_learned_alerts", "spell": 505170, "relative_to": "lrn_thresh_start", "equals": 0 },
+    { "action": "assert", "actor": "reaper", "metric": "spellbook_learned_alerts", "spell": 505326, "relative_to": "lrn_blood_start", "equals": 0 },
+    { "action": "assert", "actor": "reaper", "metric": "client_knows_spell", "spell": 500357, "equals": 1 },
+    { "action": "assert", "actor": "reaper", "metric": "client_knows_spell", "spell": 504056, "equals": 1 },
+    { "action": "assert", "actor": "reaper", "metric": "client_knows_spell", "spell": 504057, "equals": 1 },
+    { "action": "assert", "actor": "reaper", "metric": "client_knows_spell", "spell": 504058, "equals": 1 },
+    { "action": "assert", "actor": "reaper", "metric": "client_knows_spell", "spell": 504557, "equals": 1 },
+    { "action": "assert", "actor": "reaper", "metric": "client_knows_spell", "spell": 505151, "equals": 1 },
+    { "action": "assert", "actor": "reaper", "metric": "client_knows_spell", "spell": 573302, "equals": 1 },
+    { "action": "assert", "actor": "reaper", "metric": "client_knows_spell", "spell": 573303, "equals": 1 }
+  ]
+}

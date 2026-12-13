@@ -747,8 +747,10 @@ def mitigation_for(school_mask: int, target: TargetProfile, level: int,
 def spell_mitigation(records: Records, spell_id: int, effect: int, kind: str, target: TargetProfile,
                      level: int) -> MitigationModel:
     school_mask = records.field('Spell', spell_id, 'SchoolMask')
-    facts = (armor_facts(records, spell_id, effect, kind in PERIODIC_KINDS.values())
-             if school_mask & PHYSICAL_SCHOOL_MASK else None)
+    if school_mask & PHYSICAL_SCHOOL_MASK:
+        facts = armor_facts(records, spell_id, effect, kind in PERIODIC_KINDS.values())
+    else:
+        facts = ArmorFacts(attributes_ex5=int(records.field('Spell', spell_id, 'AttributesEx5') or 0))
     return mitigation_for(school_mask, target, level, facts)
 
 
@@ -1130,7 +1132,9 @@ def script_normalized_value_model(class_file: dict, records: Records, facts: Ran
     if unresisted and not physical:
         landed = hit
     elif mixed:
-        landed = resisted_within_armor(hit, mitigation_for(school_mask, target, caster.level).resist_shares,
+        magic_facts = ArmorFacts(attributes_ex5=int(records.field('Spell', hit_spell, 'AttributesEx5') or 0))
+        shares = mitigation_for(school_mask, target, caster.level, magic_facts).resist_shares
+        landed = resisted_within_armor(hit, shares,
                                        float32(1.0 - armor_reduction(target.armor, caster.level, target.level)))
     else:
         landed = mitigated(hit, spell_mitigation(records, hit_spell, facts.effects.index(NORMALIZED_WEAPON_DMG),

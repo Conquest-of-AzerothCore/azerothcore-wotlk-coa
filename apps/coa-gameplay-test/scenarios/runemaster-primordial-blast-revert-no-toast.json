@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "Primordial Blast comes back from an Elemental Mastery transform without a New Spell Learned toast",
-  "contract": "SetTemporarySpellReplacement swaps the client's bars with SMSG_SUPERCEDED_SPELL, and the client announces the spell it swaps in as learned when that spell's SpellCustomAttr row carries the notable bit 0x400 (Extensions.dll, OnSupersededSpell -> OnSpellLearned -> NOTABLE_SPELL_LEARNED, which the 'New Spell Learned' toast answers). mod-spellbook sets that bit for every Book of Ascension spell, and Primordial Blast 800732 (row 24836) carries it. An Elemental Mastery transform (Ignis 713003) stands 712668 in for 800732, and the swap back whenever the transform ends announced Primordial Blast as newly learned, whether it expired or the elemental cast consumed it. The swap notice must arrive with 800732 muted (its row pushed with the bit cleared just before it) and the row restored right after, and no learned-spell packet may announce it, so only a genuine learn of Primordial Blast draws the toast. spellbook_loud_supersedes_for counts notices that swapped 800732 in while the client still held it notable; spellbook_client_notable reads the bit of the last row pushed for it; spellbook_learned_alerts counts learned-spell packets.",
+  "contract": "SetTemporarySpellReplacement swaps the client's bars with SMSG_SUPERCEDED_SPELL, and the client announces the spell it swaps in as learned when that spell's SpellCustomAttr row carries the notable bit 0x400 (Extensions.dll, OnSupersededSpell -> OnSpellLearned -> NOTABLE_SPELL_LEARNED, which the 'New Spell Learned' toast answers). Primordial Blast 800732 (row 24837) carries 0x400 in SpellCustomAttr.dbc. An Elemental Mastery transform (Ignis 713003) stands 712668 in for 800732. Muting 800732 once for the session keeps the first revert silent and keeps client notable = 0 across repeated transforms without rebuilding the client's 58,652-row SpellCustomAttr map; forgetting 800732 restores its notable bit so a later genuine learn still announces.",
   "timeout_ms": 90000,
   "players": [
     {"id": "caster", "race": 1, "class": 32, "level": 60, "melee_hit_rating": 10000, "spell_hit_rating": 10000,
@@ -40,6 +40,7 @@
       "within_ms": 2000},
     {"action": "assert", "label": "An expiring transform hands Primordial Blast back muted", "actor": "caster",
       "metric": "spellbook_loud_supersedes_for", "spell": 800732, "equals": 0},
+    {"action": "snapshot", "actor": "caster", "metric": "spellbook_notify_rows", "save_as": "notify_after_first_revert"},
 
     {"action": "wait", "label": "Global cooldown", "ms": 1300},
     {"action": "set_aura", "label": "Elemental Mastery transforms Primordial Blast again", "actor": "caster",
@@ -59,10 +60,15 @@
       "within_ms": 2000},
     {"action": "assert", "label": "A consumed transform hands Primordial Blast back muted", "actor": "caster",
       "metric": "spellbook_loud_supersedes_for", "spell": 800732, "equals": 0},
+    {"action": "assert", "label": "Second transform cycle sends zero extra SpellCustomAttr rows",
+      "actor": "caster", "metric": "spellbook_notify_rows", "relative_to": "notify_after_first_revert", "equals": 0},
 
     {"action": "assert", "label": "No swap announced Primordial Blast as learned", "actor": "caster",
       "metric": "spellbook_learned_alerts", "spell": 800732, "relative_to": "learned_before", "equals": 0},
-    {"action": "assert", "label": "Primordial Blast is notable again, so a genuine learn is still announced",
+    {"action": "assert", "label": "Primordial Blast stays muted for the session",
+      "actor": "caster", "metric": "spellbook_client_notable", "spell": 800732, "equals": 0},
+    {"action": "unlearn", "label": "Forget Primordial Blast", "actor": "caster", "spell": 800732},
+    {"action": "assert", "label": "Forgetting Primordial Blast restores its notable bit for a later genuine learn",
       "actor": "caster", "metric": "spellbook_client_notable", "spell": 800732, "equals": 1},
     {"action": "assert", "label": "Every pushed row carried the row id the client's own table holds for it",
       "actor": "caster", "metric": "spellbook_notify_id_mismatches", "spell": 800732, "equals": 0}

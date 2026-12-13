@@ -15,6 +15,7 @@
 #include "SpellAuraEffects.h"
 #include "SpellAuras.h"
 #include "SpellMgr.h"
+#include "Timer.h"
 #include "WorldPacket.h"
 #include <algorithm>
 #include <memory>
@@ -30,6 +31,23 @@ constexpr uint32 Fortuitous = 561328;
 constexpr uint32 FortuitousHelper = 561396;
 std::unordered_map<ObjectGuid, std::unique_ptr<SunClericState>> states;
 std::mutex stateMutex;
+uint32 RemainingCooldown(Player const* player, uint32 id)
+{
+    uint32 const now = getMSTime();
+    SpellCooldowns const& cooldowns = player->GetSpellCooldownMap();
+    auto const cooldown = cooldowns.find(id);
+    return cooldown != cooldowns.end() && cooldown->second.end > now ? cooldown->second.end - now : 0;
+}
+void ResyncClientCooldown(Player* player, uint32 id)
+{
+    player->SendClearCooldown(id, player);
+    if (uint32 const remaining = RemainingCooldown(player, id))
+    {
+        WorldPacket data;
+        player->BuildCooldownPacket(data, SPELL_COOLDOWN_FLAG_NONE, id, remaining);
+        player->SendDirectMessage(&data);
+    }
+}
 }
 Player* Owner(Unit const* unit)
 {
@@ -252,6 +270,8 @@ void Extend(Player* player, uint32 id, int32 milliseconds)
         Cast(player, player, id);
         if (!wasOnCooldown)
             player->RemoveSpellCooldown(id, true);
+        else
+            ResyncClientCooldown(player, id);
         aura = player->GetAura(id);
         if (aura)
             aura->SetDuration(milliseconds);

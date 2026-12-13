@@ -7399,6 +7399,21 @@ class CastStateScenarioTests(unittest.TestCase):
         verdict = judge_behaviour(base_verdict(allowed), FakeRun({allowed.label: 0.0}), allowed)
         self.assertEqual(verdict.status, 'ok')
 
+    def test_precondition_learn_spells_are_learned_first_and_omitted_keeps_default(self):
+        entry = {**class_entry(TESTAMENT_OF_RESOLVE, 'cast_state'), 'learn': [FAITH]}
+        learned, _ = behaviour_scenario(CLASS_FILE, entry)
+        run.validate(learned)
+        learns = [step['spell'] for step in learned['steps'] if step['action'] == 'learn']
+        self.assertEqual(learns, [FAITH, TESTAMENT_OF_RESOLVE, TESTAMENT_OF_STRENGTH])
+        self.assertIn(f'Precondition spells [{FAITH}] are learned first.', learned['contract'])
+        self.assertNotIn('Precondition spells', self.scenario['contract'])
+
+    def test_invalid_cast_state_learn_is_refused(self):
+        base = class_entry(TESTAMENT_OF_RESOLVE, 'cast_state')
+        for bad in ([], [0], [-1], [FAITH, FAITH], str(FAITH), [True]):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                behaviour_scenario(CLASS_FILE, {**base, 'learn': bad})
+
 
 @unittest.skipUnless(DBC_DIR.is_dir(), f'client DBC set not found at {DBC_DIR}')
 class ImmunityScenarioTests(unittest.TestCase):
@@ -8952,6 +8967,7 @@ class TakenHitScenarioTests(unittest.TestCase):
         self.assertNotIn(STRIKER, [creature['id'] for creature in scenario['creatures']])
         self.assertEqual(scenario['location'], TAKEN_HIT_PVP_LOCATION)
         self.assertEqual(sorted(step['actor'] for step in steps if step['action'] == 'pvp'), [CASTER, STRIKER])
+        self.assertEqual(rulesets_before_pvp(steps), [(CASTER, WAR_MODE_RULESET), (STRIKER, WAR_MODE_RULESET)])
         self.assertIn({'action': 'learn', 'actor': STRIKER, 'spell': 92559},
                       [{key: step[key] for key in ('action', 'actor', 'spell') if key in step} for step in steps])
         strikes = [step for step in steps if step['action'] == 'cast' and step['actor'] == STRIKER]
@@ -9550,6 +9566,16 @@ def r1a_entry(spell: int, kind: str, suffix: str = '') -> dict:
 
 def set_aura_indices(steps: list[dict], spell: int) -> list[int]:
     return [index for index, step in enumerate(steps) if step['action'] == 'set_aura' and step['spell'] == spell]
+
+
+WAR_MODE_RULESET = [(9931032, 0), (1004019, 0), (1004119, 1)]
+
+
+def rulesets_before_pvp(steps: list[dict]) -> list[tuple[str, list[tuple[int, int]]]]:
+    return [(step['actor'], [(earlier['spell'], earlier['stacks']) for earlier in steps[:index]
+                             if earlier['action'] == 'set_aura' and earlier['actor'] == step['actor']
+                             and earlier['spell'] in (9931032, 1004019, 1004119)])
+            for index, step in enumerate(steps) if step['action'] == 'pvp']
 
 
 def cast_indices(steps: list[dict], spell: int) -> list[int]:
@@ -10843,10 +10869,20 @@ class EnemyPlayerMetricDeltaTests(unittest.TestCase):
         pvp = [index for index, step in enumerate(steps) if step['action'] == 'pvp']
         cast = cast_indices(steps, 801205)[0]
         self.assertEqual([steps[index]['actor'] for index in pvp], [CASTER, 'enemy'])
+        self.assertEqual(rulesets_before_pvp(steps), [(CASTER, WAR_MODE_RULESET), ('enemy', WAR_MODE_RULESET)])
         self.assertLess(pvp[-1], cast)
         self.assertEqual(steps[cast]['target'], 'enemy')
         self.assertTrue(all(step['actor'] == 'enemy' for step in steps
                             if step.get('label', '').startswith('801205 aura')))
+
+    @unittest.skipUnless(DBC_DIR.is_dir(), f'client DBC set not found at {DBC_DIR}')
+    def test_the_enemy_helper_is_put_in_war_mode_before_its_pvp_step(self):
+        entry = next(entry for entry in load_fixture_class_file(23)['behaviours']
+                     if entry['spell'] == 503640 and entry.get('label_suffix') == 'cured')
+        scenario, _ = metric_delta_scenario(load_fixture_class_file(23), metric_delta_spec(entry))
+        run.validate(scenario)
+        self.assertEqual(sorted(rulesets_before_pvp(scenario['steps'])),
+                         [(CASTER, WAR_MODE_RULESET), ('enemy', WAR_MODE_RULESET), ('enemy_helper', WAR_MODE_RULESET)])
 
     def test_an_enemy_target_without_a_race_is_refused(self):
         entry = {**r1a_entry(801205, 'metric_delta', 'sleep_player')}
@@ -15556,6 +15592,13 @@ class CastStateKeptTests(unittest.TestCase):
                     expectation = next(expectation for expectation in expectations if expectation.label == label)
                     verdict = judge_behaviour(base_verdict(expectation), FakeRun(values), expectation)
                     self.assertEqual(verdict.status, status)
+
+    def test_kept_form_accepts_precondition_learn_spells_first(self):
+        scenario, _ = behaviour_scenario(CLASS_FILE, guise_kept_entry(learn=[FAITH]))
+        run.validate(scenario)
+        learns = [step['spell'] for step in scenario['steps'] if step['action'] == 'learn']
+        self.assertEqual(learns, [FAITH, GUISE, BATTLE_SCREECH])
+        self.assertIn(f'Precondition spells [{FAITH}] are learned first.', scenario['contract'])
 
 
 NATURES_CALL = 800146

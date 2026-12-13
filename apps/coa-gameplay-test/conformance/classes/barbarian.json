@@ -19735,6 +19735,9 @@
       "expire_ms": 500,
       "trigger_spell": 806887,
       "gate_spell": 705238,
+      "learn": [
+        520577
+      ],
       "target": "dummy",
       "dummy_distance": 10,
       "cast_power": 100,
@@ -19775,7 +19778,7 @@
       "variant": "entrails_cap",
       "quote": "stacking $783102u times.",
       "name": "705238 entrails_cap",
-      "observe_source": "783102 StackAmount 10 (Spell.dbc, /srv/coa/server-data/dbc) Fixture: delay_ms is relative to the previous step (cast times 1.6, 3.2, 4.8, 6.4 s need 1600 ms each, not cumulative values) and the read follows the last cast by 6100 ms (12.5 s after the trigger, inside the 8 s aura of the last bleed hit)."
+      "observe_source": "783102 StackAmount 10 (Spell.dbc, /srv/coa/server-data/dbc) Fixture: Guts Spilled 520577 is learned first; delay_ms is relative to the previous step (cast times 1.6, 3.2, 4.8, 6.4 s need 1600 ms each, not cumulative values) and the read follows the last cast by 6100 ms (12.5 s after the trigger, inside the 8 s aura of the last bleed hit)."
     },
     {
       "spell": 503413,

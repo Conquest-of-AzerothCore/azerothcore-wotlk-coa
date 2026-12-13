@@ -1,0 +1,308 @@
+{
+  "schema": 1,
+  "name": "Starcaller: percent-of-maximum-mana costs reach the client Spell rows (#13565)",
+  "contract": [
+    "Requires CoA.SendDisplayPatches=1. Spell.dbc 680220 Huntress Shot and 801127 Starsunder carry PowerType 0,",
+    "ManaCost 0 (field 42) and ManaCostPercentage 0; their tooltips read 'Drains $805553s1% Maximum Mana' and",
+    "'Drains $805673s1% Maximum Mana' (EffectBasePoints 19 with DieSides 1 -> 20). The server charges",
+    "StarcallerCosts (AscensionStarcallerData.h: 680220 20, 680586 20, 801127 20) as UsesMaxManaForCost,",
+    "SpellInfo::CalcPowerCost = CalculatePct(GetMaxPower(POWER_MANA), 20), while the client keeps cost 0 and never",
+    "greys the button. The SMSG_PATCH_SPELL rows (opcode 2346) must therefore carry wire slot 42 (ManaCost) =",
+    "CalculatePct(maximum mana, 20). Starsunder is a baseline grant (AscensionLiveBaselineData.h) and every",
+    "Huntress Shot rank is unlearned first, so each learn must add a row of its own: the row counts are read",
+    "relative to the state after unlearning. Values are read against the fixture's own max_power: the truncated 20%",
+    "gives a ratio in [0.199, 0.2] for any maximum mana above 1000, while the broken state sends 0 (ratio 0) or no",
+    "row (-1). Arcane Intellect 1459 (aura 29 MOD_STAT, misc 3 Intellect) then raises maximum mana; the learned",
+    "rows are sent again with 20% of the new maximum. Huntress Shot rank 2 (680586, spell_ranks 680220 -> 680586)",
+    "is learned only after that change, and its login-streamed row still holds the cost of the old maximum, so the",
+    "rank upgrade itself must send a row with 20% of the new maximum. Every StarcallerCosts spell is a non-passive",
+    "mana spell, so SpellInfo::ComputeIsStackableWithRanks keeps rank 1 active, Player::addSpell returns true and",
+    "OnPlayerLearnSpell runs for the new rank. This verifies emitted client data; whether the client greys the",
+    "button is a client check outside the native harness."
+  ],
+  "timeout_ms": 60000,
+  "players": [
+    {
+      "id": "starcaller",
+      "race": 1,
+      "class": 26,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let the login patch stream and level scaling settle",
+      "ms": 7000
+    },
+    {
+      "action": "unlearn",
+      "actor": "starcaller",
+      "spell": 801127,
+      "all_specs": true
+    },
+    {
+      "action": "unlearn",
+      "actor": "starcaller",
+      "spell": 680589,
+      "all_specs": true
+    },
+    {
+      "action": "unlearn",
+      "actor": "starcaller",
+      "spell": 680588,
+      "all_specs": true
+    },
+    {
+      "action": "unlearn",
+      "actor": "starcaller",
+      "spell": 680587,
+      "all_specs": true
+    },
+    {
+      "action": "unlearn",
+      "actor": "starcaller",
+      "spell": 680586,
+      "all_specs": true
+    },
+    {
+      "action": "unlearn",
+      "actor": "starcaller",
+      "spell": 680220,
+      "all_specs": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "The baseline Starsunder grant is unlearned",
+      "actor": "starcaller",
+      "metric": "spell_active",
+      "spell": 801127,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Huntress Shot is unlearned",
+      "actor": "starcaller",
+      "metric": "spell_active",
+      "spell": 680220,
+      "equals": 0
+    },
+    {
+      "action": "snapshot",
+      "actor": "starcaller",
+      "metric": "server_packets",
+      "opcode": 2346,
+      "row": 801127,
+      "save_as": "starsunder_rows_unlearned",
+      "label": "Starsunder rows sent before it is learned again"
+    },
+    {
+      "action": "snapshot",
+      "actor": "starcaller",
+      "metric": "server_packets",
+      "opcode": 2346,
+      "row": 680220,
+      "save_as": "huntress_rows_unlearned",
+      "label": "Huntress Shot rows sent before it is learned"
+    },
+    {
+      "action": "learn",
+      "actor": "starcaller",
+      "spell": 680220
+    },
+    {
+      "action": "learn",
+      "actor": "starcaller",
+      "spell": 801127
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "snapshot",
+      "label": "Fixture maximum mana before the change",
+      "actor": "starcaller",
+      "metric": "max_power",
+      "save_as": "mana_before"
+    },
+    {
+      "action": "assert",
+      "label": "Maximum mana is above 1000, so the ratio window is tight",
+      "actor": "starcaller",
+      "metric": "max_power",
+      "min": 1001
+    },
+    {
+      "action": "assert",
+      "actor": "starcaller",
+      "metric": "server_packets",
+      "opcode": 2346,
+      "row": 680220,
+      "relative_to": "huntress_rows_unlearned",
+      "min": 1,
+      "within_ms": 5000,
+      "label": "Learning Huntress Shot sends its row"
+    },
+    {
+      "action": "assert",
+      "label": "Huntress Shot row ManaCost is 20% of maximum mana",
+      "actor": "starcaller",
+      "metric": "server_packet_u32",
+      "opcode": 2346,
+      "row": 680220,
+      "index": 42,
+      "ratio_to": "mana_before",
+      "min": 0.199,
+      "max": 0.2
+    },
+    {
+      "action": "assert",
+      "actor": "starcaller",
+      "metric": "server_packets",
+      "opcode": 2346,
+      "row": 801127,
+      "relative_to": "starsunder_rows_unlearned",
+      "min": 1,
+      "within_ms": 5000,
+      "label": "Learning Starsunder sends its row"
+    },
+    {
+      "action": "assert",
+      "label": "Starsunder row ManaCost is 20% of maximum mana",
+      "actor": "starcaller",
+      "metric": "server_packet_u32",
+      "opcode": 2346,
+      "row": 801127,
+      "index": 42,
+      "ratio_to": "mana_before",
+      "min": 0.199,
+      "max": 0.2
+    },
+    {
+      "action": "snapshot",
+      "label": "Huntress Shot client cost before the change",
+      "actor": "starcaller",
+      "metric": "server_packet_u32",
+      "opcode": 2346,
+      "row": 680220,
+      "index": 42,
+      "save_as": "cost_before"
+    },
+    {
+      "action": "set_aura",
+      "actor": "starcaller",
+      "spell": 1459,
+      "stacks": 1,
+      "amount": 100
+    },
+    {
+      "action": "assert",
+      "label": "The Intellect fixture raises maximum mana",
+      "actor": "starcaller",
+      "metric": "max_power",
+      "relative_to": "mana_before",
+      "min": 1
+    },
+    {
+      "action": "snapshot",
+      "label": "Fixture maximum mana after the change",
+      "actor": "starcaller",
+      "metric": "max_power",
+      "save_as": "mana_after"
+    },
+    {
+      "action": "assert",
+      "label": "Huntress Shot row is sent again with a higher ManaCost",
+      "actor": "starcaller",
+      "metric": "server_packet_u32",
+      "opcode": 2346,
+      "row": 680220,
+      "index": 42,
+      "relative_to": "cost_before",
+      "min": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "The new Huntress Shot ManaCost is 20% of the new maximum mana",
+      "actor": "starcaller",
+      "metric": "server_packet_u32",
+      "opcode": 2346,
+      "row": 680220,
+      "index": 42,
+      "ratio_to": "mana_after",
+      "min": 0.199,
+      "max": 0.2
+    },
+    {
+      "action": "assert",
+      "label": "The new Starsunder ManaCost is 20% of the new maximum mana",
+      "actor": "starcaller",
+      "metric": "server_packet_u32",
+      "opcode": 2346,
+      "row": 801127,
+      "index": 42,
+      "ratio_to": "mana_after",
+      "min": 0.199,
+      "max": 0.2
+    },
+    {
+      "action": "snapshot",
+      "actor": "starcaller",
+      "metric": "server_packets",
+      "opcode": 2346,
+      "row": 680586,
+      "save_as": "rank_two_rows_before",
+      "label": "Huntress Shot rank 2 rows sent before the rank upgrade"
+    },
+    {
+      "action": "learn",
+      "actor": "starcaller",
+      "spell": 680586
+    },
+    {
+      "action": "assert",
+      "label": "Huntress Shot rank 2 is the active rank",
+      "actor": "starcaller",
+      "metric": "spell_active",
+      "spell": 680586,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "Huntress Shot rank 1 stays active beside rank 2 (mana spells stack with ranks)",
+      "actor": "starcaller",
+      "metric": "spell_active",
+      "spell": 680220,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "actor": "starcaller",
+      "metric": "server_packets",
+      "opcode": 2346,
+      "row": 680586,
+      "relative_to": "rank_two_rows_before",
+      "min": 1,
+      "within_ms": 5000,
+      "label": "The rank upgrade sends the rank 2 row"
+    },
+    {
+      "action": "assert",
+      "label": "Huntress Shot rank 2 ManaCost is 20% of the maximum mana at the upgrade",
+      "actor": "starcaller",
+      "metric": "server_packet_u32",
+      "opcode": 2346,
+      "row": 680586,
+      "index": 42,
+      "ratio_to": "mana_after",
+      "min": 0.199,
+      "max": 0.2
+    }
+  ]
+}
