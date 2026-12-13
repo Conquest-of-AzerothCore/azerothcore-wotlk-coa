@@ -76,6 +76,17 @@ SUITES = {
                   'data/sql/updates/pending_db_world/*.sql'],
         'commands': [['tools/test_coa_class_buffs.py']],
     },
+    'proc-audit': {
+        'paths': ['tools/coa_proc_audit.py', 'tools/test_coa_proc_audit.py',
+                  DBC + 'client_dbc.py', CONFORMANCE + 'streamed.py',
+                  COA + '*.cpp', COA + '*.h',
+                  'data/sql/base/db_world/spell_proc.sql',
+                  'data/sql/base/db_world/spell_script_names.sql',
+                  'data/sql/base/db_world/spell_ranks.sql',
+                  'data/sql/updates/db_world/*.sql',
+                  'data/sql/updates/pending_db_world/*.sql'],
+        'commands': [['tools/test_coa_proc_audit.py'], ['tools/coa_proc_audit.py', '--no-dbc', '--check']],
+    },
     'molten-core-sql': {
         'paths': ['data/sql/updates/pending_db_world/*molten_core*.sql'],
         'commands': [['tools/test_molten_core_smart_scripts_base_entry.py'],

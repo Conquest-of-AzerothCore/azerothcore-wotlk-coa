@@ -401,6 +401,13 @@ void ApplyAscensionDummyFixDeathKnightContracts(SpellInfo* spellInfo)
             else
                 spellInfo->Effects[EFFECT_0].BasePoints = 49;
             break;
+        case SPELL_BLOOD_SHIELD_ABSORB:
+            spellInfo->ExcludeTargetAuraSpell = 0;
+            spellInfo->AscensionInheritsResolvedAmount = true;
+            spellInfo->AscensionInheritsPowerScaling = true;
+            spellInfo->AttributesEx3 |= SPELL_ATTR3_IGNORE_CASTER_MODIFIERS;
+            spellInfo->Effects[EFFECT_0].BonusMultiplier = 0.0f;
+            break;
         default:
             break;
     }

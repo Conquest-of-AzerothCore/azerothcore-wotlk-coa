@@ -1,4 +1,5 @@
 /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
+#include "AscensionAreaPoolCap.h"
 #include "AscensionVenomancer.h"
 #include "GameTime.h"
 #include "ObjectAccessor.h"
@@ -240,9 +241,15 @@ class aura_ascension_venomancer_event : public AuraScript
             case 705969: Cast(player,player,572909); break;
             case 705980: Cast(player,player,561230); break;
             case 705993: Cast(player,player,504341); break;
-            case 705998: Cast(player,actor,704347); break;
+            case 705998:
+                if (actor && actor->IsAlive() &&
+                    AscensionAreaPool::PreparePool(player, actor->GetPosition(), 704347, 8, 2.5f, 1200))
+                    Cast(player, actor, 704347);
+                break;
             case 706001:
-                player->CastSpell(target,704347,true);
+                if (target && target->IsAlive() &&
+                    AscensionAreaPool::PreparePool(player, target->GetPosition(), 704347, 8, 2.5f, 1200))
+                    player->CastSpell(target, 704347, true);
                 break;
             case 706016: Cast(player,target,706017); break;
             case 706018:

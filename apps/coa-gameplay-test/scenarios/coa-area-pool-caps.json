@@ -1,0 +1,232 @@
+{
+  "schema": 1,
+  "name": "Cultist, Venomancer, and Primalist proc ground pools enforce per-caster caps and overlap cooldowns",
+  "contract": [
+    "AscensionAreaPool::PreparePool bounds dynamic ground pools per caster, evicting oldest pools at capacity and suppressing overlapping spawns inside 2.5 yd for 1200 ms.",
+    "1. Cultist Presence of Y'Shaarj 803035 -> Despoiled Ground 805180: hitting 11 spread enemies (>= 3.0 yd apart) with forced proc rate caps live 805180 DynamicObjects at 8.",
+    "2. Venomancer Slimy Stingers 706001 -> Beetle Slime 704347: Carapace Crash 803199 in Beetle Form 803183 hitting 11 spread enemies (>= 3.0 yd apart, all within 8 yd) caps live 704347 DynamicObjects at 8.",
+    "3. Primalist Raging Earth 706622 -> 681089 on Quake 505157: an immediate second cast in place within 500 ms keeps 1 pool via the 1200 ms overlap cooldown, and 5 casts spaced 3.5 yd apart cap live 681089 DynamicObjects at 4."
+  ],
+  "timeout_ms": 120000,
+  "location": {
+    "map": 0,
+    "x": -9617.06,
+    "y": -288.949,
+    "z": 57.3053,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "cultist",
+      "race": 1,
+      "class": 25,
+      "level": 80,
+      "spell_hit_rating": 10000
+    },
+    {
+      "id": "venom",
+      "race": 1,
+      "class": 29,
+      "level": 80,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    },
+    {
+      "id": "primalist",
+      "race": 1,
+      "class": 31,
+      "level": 80,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    }
+  ],
+  "creatures": [
+    { "id": "d1",  "owner": "cultist", "entry": 36, "level": 80, "health": 500000, "dx":  0.5, "dy":  0.0 },
+    { "id": "d2",  "owner": "cultist", "entry": 36, "level": 80, "health": 500000, "dx":  3.5, "dy":  0.0 },
+    { "id": "d3",  "owner": "cultist", "entry": 36, "level": 80, "health": 500000, "dx":  1.4, "dy":  2.9 },
+    { "id": "d4",  "owner": "cultist", "entry": 36, "level": 80, "health": 500000, "dx": -1.9, "dy":  1.8 },
+    { "id": "d5",  "owner": "cultist", "entry": 36, "level": 80, "health": 500000, "dx": -1.9, "dy": -1.8 },
+    { "id": "d6",  "owner": "cultist", "entry": 36, "level": 80, "health": 500000, "dx":  1.4, "dy": -2.9 },
+    { "id": "d7",  "owner": "cultist", "entry": 36, "level": 80, "health": 500000, "dx":  5.2, "dy":  3.4 },
+    { "id": "d8",  "owner": "cultist", "entry": 36, "level": 80, "health": 500000, "dx": -1.3, "dy":  5.5 },
+    { "id": "d9",  "owner": "cultist", "entry": 36, "level": 80, "health": 500000, "dx": -5.3, "dy":  0.0 },
+    { "id": "d10", "owner": "cultist", "entry": 36, "level": 80, "health": 500000, "dx": -1.3, "dy": -5.5 },
+    { "id": "d11", "owner": "cultist", "entry": 36, "level": 80, "health": 500000, "dx":  5.2, "dy": -3.4 },
+
+    { "id": "p1", "owner": "primalist", "entry": 28168, "level": 80, "health": 500000, "dx":  0.0, "dy": -77.0 },
+    { "id": "p2", "owner": "primalist", "entry": 28168, "level": 80, "health": 500000, "dx":  3.5, "dy": -77.0 },
+    { "id": "p3", "owner": "primalist", "entry": 28168, "level": 80, "health": 500000, "dx":  7.0, "dy": -77.0 },
+    { "id": "p4", "owner": "primalist", "entry": 28168, "level": 80, "health": 500000, "dx": 10.5, "dy": -77.0 },
+    { "id": "p5", "owner": "primalist", "entry": 28168, "level": 80, "health": 500000, "dx": 14.0, "dy": -77.0 }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let spawn AI and scaling settle", "ms": 3000 },
+    { "action": "teleport", "actor": "primalist", "map": 0, "x": -9617.06, "y": -368.949, "z": 57.3053, "o": 0 },
+    { "action": "wait", "ms": 500 },
+
+    { "action": "learn", "actor": "cultist", "spell": 43429 },
+    { "action": "set_aura", "actor": "cultist", "spell": 803035, "stacks": 1 },
+    {
+      "action": "assert",
+      "actor": "cultist",
+      "metric": "aura",
+      "spell": 803035,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "spell_mod_mutant",
+      "actor": "cultist",
+      "spell": 803035,
+      "op": 18,
+      "percent": 1000
+    },
+    { "action": "cast", "actor": "cultist", "spell": 43429, "ignore_gcd": true },
+    {
+      "action": "assert",
+      "label": "SETUP: Consecration deals AoE damage across 11 spread dummies",
+      "actor": "cultist",
+      "metric": "spell_damage_count",
+      "spell": 43429,
+      "min": 11,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Cultist Despoiled Ground 805180 pools are capped at 8 across 11 spread hits",
+      "actor": "cultist",
+      "metric": "dynamic_object_count",
+      "spell": 805180,
+      "equals": 8,
+      "within_ms": 2000
+    },
+    { "action": "set_aura", "actor": "cultist", "spell": 803035, "stacks": 0 },
+    {
+      "action": "assert",
+      "label": "CONTROL: Despoiled Ground 805180 still ticks on a target",
+      "actor": "cultist",
+      "metric": "spell_damage_count",
+      "spell": 805180,
+      "min": 1,
+      "within_ms": 4500
+    },
+
+    { "action": "learn", "actor": "venom", "spell": 706001 },
+    { "action": "learn", "actor": "venom", "spell": 803183 },
+    { "action": "learn", "actor": "venom", "spell": 803199 },
+    { "action": "cast", "actor": "venom", "spell": 803183, "ignore_gcd": true },
+    {
+      "action": "assert",
+      "actor": "venom",
+      "metric": "aura",
+      "spell": 803183,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    { "action": "set_power", "actor": "venom", "power": 1, "value": 1000 },
+    { "action": "cast", "actor": "venom", "spell": 803199, "target": "d1", "ignore_gcd": true },
+    {
+      "action": "assert",
+      "label": "SETUP: Carapace Crash strikes all 11 spread dummies within 8 yd",
+      "actor": "venom",
+      "metric": "spell_damage_count",
+      "spell": 803199,
+      "equals": 11,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Venomancer Beetle Slime 704347 pools remain capped at 8 across 11 hits",
+      "actor": "venom",
+      "metric": "dynamic_object_count",
+      "spell": 704347,
+      "equals": 8,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Beetle Slime 704347 still ticks on spread targets",
+      "actor": "venom",
+      "metric": "spell_damage_count",
+      "spell": 704347,
+      "min": 1,
+      "within_ms": 4000
+    },
+
+    { "action": "specialization", "actor": "primalist", "id": 60 },
+    { "action": "learn", "actor": "primalist", "spell": 196 },
+    { "action": "add_item", "actor": "primalist", "item": 37 },
+    { "action": "equip", "actor": "primalist", "item": 37, "slot": 15 },
+    { "action": "learn", "actor": "primalist", "spell": 505157 },
+    { "action": "learn", "actor": "primalist", "spell": 706622 },
+    {
+      "action": "assert",
+      "actor": "primalist",
+      "metric": "aura",
+      "spell": 706622,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    { "action": "cast", "actor": "primalist", "spell": 505157, "target": "p1", "ignore_gcd": true },
+    { "action": "wait", "ms": 300 },
+    {
+      "action": "assert",
+      "label": "SETUP: First Raging Earth pool spawns",
+      "actor": "primalist",
+      "metric": "dynamic_object_count",
+      "spell": 681089,
+      "equals": 1,
+      "within_ms": 1000
+    },
+    { "action": "restore_charges", "actor": "primalist", "spell": 505157 },
+    { "action": "reset_cooldown", "actor": "primalist", "spell": 505157 },
+    { "action": "cast", "actor": "primalist", "spell": 505157, "target": "p1", "ignore_gcd": true },
+    { "action": "wait", "ms": 300 },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Immediate second Quake in place stays at 1 Raging Earth pool due to 1200 ms overlap cooldown",
+      "actor": "primalist",
+      "metric": "dynamic_object_count",
+      "spell": 681089,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Second Quake in place does not recast Raging Earth 681089 during 1200 ms overlap cooldown",
+      "actor": "primalist",
+      "metric": "spell_cast_count",
+      "spell": 681089,
+      "equals": 1
+    },
+    { "action": "relocate", "actor": "primalist", "dx": 3.5 },
+    { "action": "restore_charges", "actor": "primalist", "spell": 505157 },
+    { "action": "reset_cooldown", "actor": "primalist", "spell": 505157 },
+    { "action": "cast", "actor": "primalist", "spell": 505157, "target": "p2", "ignore_gcd": true },
+    { "action": "wait", "ms": 250 },
+    { "action": "relocate", "actor": "primalist", "dx": 3.5 },
+    { "action": "restore_charges", "actor": "primalist", "spell": 505157 },
+    { "action": "reset_cooldown", "actor": "primalist", "spell": 505157 },
+    { "action": "cast", "actor": "primalist", "spell": 505157, "target": "p3", "ignore_gcd": true },
+    { "action": "wait", "ms": 250 },
+    { "action": "relocate", "actor": "primalist", "dx": 3.5 },
+    { "action": "restore_charges", "actor": "primalist", "spell": 505157 },
+    { "action": "reset_cooldown", "actor": "primalist", "spell": 505157 },
+    { "action": "cast", "actor": "primalist", "spell": 505157, "target": "p4", "ignore_gcd": true },
+    { "action": "wait", "ms": 250 },
+    { "action": "relocate", "actor": "primalist", "dx": 3.5 },
+    { "action": "restore_charges", "actor": "primalist", "spell": 505157 },
+    { "action": "reset_cooldown", "actor": "primalist", "spell": 505157 },
+    { "action": "cast", "actor": "primalist", "spell": 505157, "target": "p5", "ignore_gcd": true },
+    { "action": "wait", "ms": 400 },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Five spread Quake casts cap active Raging Earth 681089 DynamicObjects at 4",
+      "actor": "primalist",
+      "metric": "dynamic_object_count",
+      "spell": 681089,
+      "equals": 4
+    }
+  ]
+}

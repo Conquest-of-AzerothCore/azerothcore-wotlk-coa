@@ -161,11 +161,12 @@ class aura_ascension_necromancer_event : public AuraScript
         }
         if (minion)
         {
+            bool const passiveMinionPulse = info && (info->Id == 504022 || info->Id == 802353);
             if (actor->HasAura(560798, player->GetGUID()))
                 Reduce(player, 801938, std::abs(Amount(806322)));
             if (actor->GetEntry() == 50073 && Chance(player, 503740))
                 Cast(player, actor, 707014);
-            if (actor->GetEntry() == 50385 && (!info || info->Id != 504022))
+            if (actor->GetEntry() == 50385 && !passiveMinionPulse)
                 Cast(actor, actor, 504022);
             if (melee && actor->GetEntry() == 50078 && roll_chance_i(sSpellMgr->GetSpellInfo(805023)->ProcChance))
                 Cast(actor, target, 805024);
@@ -183,10 +184,9 @@ class aura_ascension_necromancer_event : public AuraScript
                 Copy(actor, target, 801241, uint64(damage) * std::max(0, Amount(638403, 1)) / 100);
             if (critical && (actor->GetEntry() == 50068 || actor->GetEntry() == 50115) && player->HasAura(707283))
                 Cast(actor, target, 707284);
-            if ((!info || (info->Id != 504022 && info->Id != 802353)) &&
-                Chance(player, player->HasAura(707882) ? 707882 : 707001))
+            if (!passiveMinionPulse && Chance(player, player->HasAura(707882) ? 707882 : 707001))
                 Cast(actor, target, 707002);
-            if (MinionChance(player, actor, 802986))
+            if (!passiveMinionPulse && MinionChance(player, actor, 802986))
             {
                 Cast(actor, actor, 807653);
                 Cast(actor, actor, 807765);

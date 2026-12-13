@@ -15550,10 +15550,7 @@
       "trial": {
         "metric": "spell_damage_count",
         "spell": 800506,
-        "target": "dummy",
-        "also_spells": [
-          805508
-        ]
+        "target": "dummy"
       },
       "event": {
         "metric": "spell_cast_count",
@@ -15571,7 +15568,7 @@
         "every": 1
       },
       "setup_wait_ms": 1500,
-      "observe_source": "805439 ProcChance 40 ($h), Effect[2] aura 42 PROC_TRIGGER_SPELL -> Warden's Blade 805508; AscensionStarcallerEvents.cpp case 805439: damage && crit && Chance(player, id), then Cast(player, target, Highest(player, 805508)). Every damaging critical strike rolls, the triggered Warden's Blade hits included (805508 Effect[0] 121 + Effect[1] 31, DmgClass 2 melee, Speed 50: one damage event per cast), so a trial is every landed hit of Sentinel Glaive 800506 or Warden's Blade 805508 at the dummy (summed trial read, flat_chance_rate also_spells) and an event a cast of 805508. melee_crit_rating 100000 makes the hits critical. Lot C pilot without the sum: 0.679 and 0.693 Blade casts per Glaive hit, q/(1-q) = 0.667 for q 0.40."
+      "observe_source": "805439 ProcChance 40 ($h), Effect[2] aura 42 PROC_TRIGGER_SPELL -> Warden's Blade 805508; AscensionStarcallerEvents.cpp case 805439 passes GetEffect(EFFECT_2) and checks GetTriggeredByAuraSpellInfo() != GetSpellInfo() so triggered Warden's Blade 805508 hits do not self-proc Mandate (matching Ascension live log 2026-09-02 Anyndra: 80 Warden's Blade crits under Mandate + Highest Order with 0 self-retriggers). Each landed critical hit of Sentinel Glaive 800506 is an independent 40% trial (melee_crit_rating 100000), and each cast of 805508 is an event."
     },
     {
       "kind": "metric_delta",
@@ -25641,9 +25638,6 @@
         "metric": "spell_damage_count",
         "spell": 800506,
         "target": "dummy",
-        "also_spells": [
-          805508
-        ],
         "critical": true
       },
       "event": {
@@ -25657,14 +25651,14 @@
         "every": 1
       },
       "setup_wait_ms": 1500,
-      "cycles": 200,
-      "unlearned_cycles": 80,
-      "trials_per_cycle": 0.6,
+      "cycles": 240,
+      "unlearned_cycles": 40,
+      "trials_per_cycle": 1,
       "parts": 4,
       "streams": 1,
-      "observe_source": "680771 Effect[1] aura 107 SPELLMOD_CHANCE_OF_SUCCESS (misc 18) +60 ($s2) on Shadowsong's Mandate 805439 (ProcChance 40): 40 + 60 = 100, so every damaging critical strike triggers Warden's Blade 805508 (AscensionStarcallerEvents.cpp case 805439: damage && crit && Chance(player, id), then Cast(player, target, Highest(player, 805508))). M14-2 route (row 188): natural crits (no crit rating fixture), so the Warden's Blade chain ends on its first non-critical hit; a trial is a critical hit of Sentinel Glaive 800506 or Warden's Blade 805508 at the dummy (trial critical filter + also_spells, ADR 1467 provisional), an event a cast of 805508. Certain chance judged on the pooled trials: one critical trial without its Blade alerts; the Wilson 99% lower bound must reach 0.97 (G-19 band of +60), so at least 215 critical trials with none missing. Control: both talents unlearned (no event, as the 805439 entry's control); the 805439 entry (row 434, 40%) is the arm without 680771. trials_per_cycle 0.25 is a placeholder for c/(1-c) at the natural crit chance c: run the pilot, then set trials from sizing.trials (M7-3) with at least 215 in the treatment. Lot W: the unlearned control needs critical trials of its own and a Warden without Shadowsong's Mandate has a critical chance near 0 (the +15% of 805439 is what makes the hits critical), so both arms carry melee_crit_rating 300 (player_ratings): the control then has trials and no event, the treatment is the same fixture plus the learned talents. Pilot (prove r19 / r20, 4 parts of 300 cycles): 841 and 848 critical trials, 0.70 per cycle, all with their Blade; the control 91 and 94 trials with no event; trials_per_cycle 0.6 is the conservative value of that pilot (M7-3).",
+      "observe_source": "680771 Effect[1] aura 107 SPELLMOD_CHANCE_OF_SUCCESS (misc 18) +60 ($s2) on Shadowsong's Mandate 805439 (ProcChance 40): 40 + 60 = 100, so every non-self-triggered damaging critical strike triggers Warden's Blade 805508. AscensionStarcallerEvents.cpp case 805439 passes GetEffect(EFFECT_2) and checks GetTriggeredByAuraSpellInfo() != GetSpellInfo(), preventing 805508 from self-retriggering Mandate (verified against Ascension live log 2026-09-02 Anyndra: 80 Warden's Blade crits, 0 self-retriggers). With no self-loop risk, melee_crit_rating 100000 forces 240 independent critical Sentinel Glaive 800506 trials across 4 parts (>= 215 required for Wilson 99% lower bound >= 0.97 under ADR 1467), each expected to trigger 805508 once.",
       "player_ratings": {
-        "melee_crit_rating": 300
+        "melee_crit_rating": 100000
       }
     },
     {

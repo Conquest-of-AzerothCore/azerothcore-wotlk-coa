@@ -1,0 +1,300 @@
+{
+  "schema": 1,
+  "name": "Critical proc loops stay single-shot across Starcaller, Necromancer, Bloodmage, and Wildcard",
+  "contract": [
+    "Self-triggering and proc-from-proc cascades must terminate within one proc hop:",
+    "1. Starcaller Shadowsong's Mandate 805439 -> Warden's Blade 805508 checks GetTriggeredByAuraSpellInfo() != GetSpellInfo(), so a guaranteed crit from Celestial Strike 800496 procs 805508 once (and a manual 805508 crit procs once more for 3 total, then stops).",
+    "2. Necromancer Plague Horde 802986 skips passive minion pulses (Disease Cloud 802353 on Abomination 50068 gives 0 Plague Horde 807653 casts even with forced 100% proc chance), while Ghoul 50073 melee swings still proc 807653 cleanly.",
+    "3. Bloodmage Blood Scent 804223 -> 807300 (with Blood Scent target < 35% HP) heals and deals damage once without self-retriggering 804223 or triggering Fel Infused Weapon 276069; a single melee auto-attack triggers Fel Infused Attack 276075 once while SUPPRESS_CASTER_PROCS prevents it from triggering Ruby Giant's Eye 201009 -> 201010; and a single Celestial Strike 800496 with Worldforged Crushim's Tally 304075 + Fel Infused Weapon 276069 active produces one 276075 and one More Dots! 304074 application with zero runaway recursion."
+  ],
+  "timeout_ms": 120000,
+  "location": {
+    "map": 0,
+    "x": -9617.06,
+    "y": -288.949,
+    "z": 57.3053,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "starcaller",
+      "race": 1,
+      "class": 26,
+      "level": 80,
+      "melee_hit_rating": 10000,
+      "spell_hit_rating": 10000,
+      "expertise_rating": 10000,
+      "melee_crit_rating": 10000,
+      "spell_crit_rating": 10000
+    },
+    {
+      "id": "necro",
+      "race": 5,
+      "class": 23,
+      "level": 80,
+      "melee_hit_rating": 10000,
+      "spell_hit_rating": 10000,
+      "expertise_rating": 10000
+    },
+    {
+      "id": "bm",
+      "race": 1,
+      "class": 20,
+      "level": 80,
+      "allow_regeneration": false,
+      "melee_hit_rating": 10000,
+      "spell_hit_rating": 10000,
+      "expertise_rating": 10000
+    }
+  ],
+  "creatures": [
+    { "id": "dummy_sc", "owner": "starcaller", "entry": 28168, "level": 80, "health": 1000000, "dx": 4, "dy": 0 },
+    { "id": "dummy_necro", "owner": "necro", "entry": 36, "level": 80, "health": 1000000, "dx": 7, "dy": -40 },
+    { "id": "dummy_bm", "owner": "bm", "entry": 36, "level": 80, "health": 1000000, "dx": 3, "dy": 40 }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let initial spawns settle", "ms": 3000 },
+    { "action": "teleport", "actor": "necro", "map": 0, "x": -9617.06, "y": -328.949, "z": 57.3053, "o": 0 },
+    { "action": "teleport", "actor": "bm", "map": 0, "x": -9617.06, "y": -248.949, "z": 57.3053, "o": 0 },
+    { "action": "wait", "ms": 1000 },
+
+    { "action": "learn", "actor": "starcaller", "spell": 800496 },
+    { "action": "learn", "actor": "starcaller", "spell": 805508 },
+    { "action": "add_item", "actor": "starcaller", "item": 42947 },
+    { "action": "equip", "actor": "starcaller", "item": 42947, "slot": 15 },
+    { "action": "set_aura", "actor": "starcaller", "spell": 680771, "stacks": 1 },
+    { "action": "set_aura", "actor": "starcaller", "spell": 805439, "stacks": 1 },
+    { "action": "assert", "actor": "starcaller", "metric": "aura", "spell": 680771, "equals": 1, "within_ms": 2000 },
+    { "action": "assert", "actor": "starcaller", "metric": "aura", "spell": 805439, "equals": 1, "within_ms": 2000 },
+    { "action": "set_power", "actor": "starcaller", "power": 3, "value": 100 },
+    { "action": "cast", "actor": "starcaller", "spell": 800496, "target": "dummy_sc", "ignore_gcd": true },
+    { "action": "stop_attack", "actor": "starcaller" },
+    { "action": "wait", "label": "Wait past Warden's Blade projectile travel time", "ms": 3000 },
+    {
+      "action": "assert",
+      "actor": "starcaller",
+      "metric": "spell_damage_count",
+      "spell": 800496,
+      "target": "dummy_sc",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Shadowsong's Mandate triggers Warden's Blade 805508 once without self-retrigger",
+      "actor": "starcaller",
+      "metric": "spell_damage_count",
+      "spell": 805508,
+      "target": "dummy_sc",
+      "equals": 1
+    },
+    { "action": "set_power", "actor": "starcaller", "power": 0, "value": 500 },
+    { "action": "reset_cooldown", "actor": "starcaller", "spell": 805508 },
+    { "action": "cast", "actor": "starcaller", "spell": 805508, "target": "dummy_sc", "ignore_gcd": true },
+    { "action": "stop_attack", "actor": "starcaller" },
+    { "action": "wait", "ms": 3000 },
+    {
+      "action": "assert",
+      "label": "CONTROL: Manual Warden's Blade crit triggers one Mandate proc and stops at 3 total hits",
+      "actor": "starcaller",
+      "metric": "spell_damage_count",
+      "spell": 805508,
+      "target": "dummy_sc",
+      "equals": 3
+    },
+
+    { "action": "set_aura", "actor": "starcaller", "spell": 680771, "stacks": 0 },
+    { "action": "set_aura", "actor": "starcaller", "spell": 805439, "stacks": 0 },
+    { "action": "set_aura", "actor": "starcaller", "spell": 276069, "stacks": 1 },
+    { "action": "set_aura", "actor": "starcaller", "spell": 304075, "stacks": 1 },
+    {
+      "action": "spell_mod_mutant",
+      "actor": "starcaller",
+      "spell": 304075,
+      "op": 18,
+      "percent": 2000
+    },
+    { "action": "set_power", "actor": "starcaller", "power": 3, "value": 100 },
+    { "action": "cast", "actor": "starcaller", "spell": 800496, "target": "dummy_sc", "ignore_gcd": true },
+    { "action": "stop_attack", "actor": "starcaller" },
+    { "action": "wait", "ms": 2000 },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Fel Infused Attack 276075 fires at most once without cascading",
+      "actor": "starcaller",
+      "metric": "spell_damage_count",
+      "spell": 276075,
+      "target": "dummy_sc",
+      "min": 1,
+      "max": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Worldforged More Dots! 304074 procs cleanly without cascading into Fel Infused Attack",
+      "actor": "starcaller",
+      "metric": "spell_damage_count",
+      "spell": 304074,
+      "target": "dummy_sc",
+      "min": 1,
+      "max": 3
+    },
+
+    { "action": "pvp", "actor": "necro", "enabled": true },
+    { "action": "set_aura", "actor": "necro", "spell": 2479, "stacks": 0 },
+    { "action": "learn", "actor": "necro", "spell": 92123 },
+    { "action": "learn", "actor": "necro", "spell": 680283 },
+    { "action": "learn", "actor": "necro", "spell": 802986 },
+    { "action": "learn", "actor": "necro", "spell": 500335 },
+    { "action": "learn", "actor": "necro", "spell": 500971 },
+    {
+      "action": "spell_mod_mutant",
+      "actor": "necro",
+      "spell": 802986,
+      "op": 18,
+      "percent": 1000
+    },
+    { "action": "cast", "actor": "necro", "spell": 500335, "ignore_gcd": true },
+    {
+      "action": "assert",
+      "actor": "necro",
+      "metric": "owned_creature_count",
+      "entry": 50068,
+      "equals": 1,
+      "within_ms": 4000
+    },
+    { "action": "wait", "ms": 500 },
+    { "action": "set_aura", "actor": "necro", "owned_entry": 50068, "spell": 47021, "stacks": 1 },
+    { "action": "wait", "ms": 500 },
+    { "action": "attack", "actor": "necro", "target": "dummy_necro" },
+    { "action": "stop_attack", "actor": "necro" },
+    {
+      "action": "cast",
+      "actor": "dummy_necro",
+      "spell": 8921,
+      "target_owner": "necro",
+      "target_owned_entry": 50068
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Abomination Disease Cloud 802353 damages nearby dummy",
+      "actor": "necro",
+      "metric": "spell_damage_count",
+      "spell": 802353,
+      "caster_entry": 50068,
+      "min": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Rooted Abomination did not melee",
+      "actor": "necro",
+      "metric": "pet_melee_damage",
+      "entry": 50068,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Disease Cloud 802353 pulse never triggers Plague Horde 807653 on Abomination",
+      "actor": "necro",
+      "metric": "owned_creature_spell_cast_count",
+      "entry": 50068,
+      "spell": 807653,
+      "equals": 0
+    },
+    { "action": "set_power", "actor": "necro", "power": 0, "value": 3000 },
+    { "action": "cast", "actor": "necro", "spell": 500971, "ignore_gcd": true },
+    {
+      "action": "assert",
+      "actor": "necro",
+      "metric": "owned_creature_count",
+      "entry": 50073,
+      "equals": 1,
+      "within_ms": 4000
+    },
+    { "action": "attack", "actor": "necro", "target": "dummy_necro" },
+    {
+      "action": "assert",
+      "label": "CONTROL: Ghoul melee attack still procs Plague Horde 807653",
+      "actor": "necro",
+      "metric": "owned_creature_spell_cast_count",
+      "entry": 50073,
+      "spell": 807653,
+      "min": 1,
+      "within_ms": 8000
+    },
+    { "action": "stop_attack", "actor": "necro" },
+
+    { "action": "set_health_pct", "actor": "bm", "target": "dummy_bm", "pct": 25 },
+    { "action": "wait", "ms": 500 },
+    { "action": "set_health", "actor": "bm", "value": 50000, "maximum": 500000 },
+    { "action": "learn", "actor": "bm", "spell": 201 },
+    { "action": "add_item", "actor": "bm", "item": 25 },
+    { "action": "equip", "actor": "bm", "item": 25, "slot": 15 },
+    { "action": "learn", "actor": "bm", "spell": 572795 },
+    { "action": "set_aura", "actor": "bm", "spell": 804223, "stacks": 1 },
+    { "action": "set_aura", "actor": "bm", "spell": 276069, "stacks": 1 },
+    { "action": "assert", "actor": "bm", "metric": "aura", "spell": 804223, "equals": 1, "within_ms": 2000 },
+    { "action": "cast", "actor": "bm", "spell": 572795, "target": "dummy_bm", "ignore_gcd": true },
+    {
+      "action": "assert",
+      "label": "SETUP: Valanar's Vengeance 572795 lands on dummy",
+      "actor": "bm",
+      "metric": "spell_damage_count",
+      "spell": 572795,
+      "target": "dummy_bm",
+      "equals": 1,
+      "within_ms": 9000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Blood Scent 807300 leech heals Bloodmage once",
+      "actor": "bm",
+      "metric": "spell_heal_count",
+      "spell": 807300,
+      "target": "bm",
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Blood Scent 807300 deals damage once without self-retriggering Blood Scent 804223",
+      "actor": "bm",
+      "metric": "spell_damage_count",
+      "spell": 807300,
+      "target": "dummy_bm",
+      "equals": 1,
+      "within_ms": 2000
+    },
+    { "action": "wait", "ms": 1500 },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Blood Scent 807300 suppresses caster procs (0 Fel Infused Attack 276075)",
+      "actor": "bm",
+      "metric": "spell_damage_count",
+      "spell": 276075,
+      "target": "dummy_bm",
+      "equals": 0
+    },
+    { "action": "set_aura", "actor": "bm", "spell": 804223, "stacks": 0 },
+    { "action": "set_aura", "actor": "bm", "spell": 201009, "stacks": 1 },
+    { "action": "set_aura", "actor": "bm", "spell": 984954, "stacks": 1 },
+    { "action": "attack_until_swings", "actor": "bm", "target": "dummy_bm", "swings": 1, "timeout_ms": 8000 },
+    { "action": "wait", "ms": 1000 },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Single melee swing triggers Fel Infused Attack 276075 once without cascading",
+      "actor": "bm",
+      "metric": "spell_damage_count",
+      "spell": 276075,
+      "target": "dummy_bm",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Fel Infused Attack 276075 suppresses caster procs (0 Ruby Giant's Eye 201010)",
+      "actor": "bm",
+      "metric": "aura",
+      "spell": 201010,
+      "equals": 0
+    }
+  ]
+}
