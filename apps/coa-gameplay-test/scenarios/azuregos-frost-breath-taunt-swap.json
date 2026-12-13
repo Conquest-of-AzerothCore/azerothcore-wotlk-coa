@@ -106,8 +106,28 @@
       "within_ms": 3000
     },
     {
+      "action": "snapshot",
+      "actor": "tank1",
+      "metric": "aura_stacks",
+      "spell": 2119110,
+      "save_as": "tank1_at_swap"
+    },
+    {
       "action": "wait",
-      "ms": 4000
+      "ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "The first tank gains no stack once the cone is on the second tank",
+      "actor": "tank1",
+      "metric": "aura_stacks",
+      "spell": 2119110,
+      "relative_to": "tank1_at_swap",
+      "max": 0
+    },
+    {
+      "action": "wait",
+      "ms": 2000
     },
     {
       "action": "assert",
