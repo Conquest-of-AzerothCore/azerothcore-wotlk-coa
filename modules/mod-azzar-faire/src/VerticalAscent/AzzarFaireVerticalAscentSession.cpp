@@ -1111,6 +1111,12 @@ namespace AzzarFaire::VerticalAscent
         if (_finished)
             return;
 
+        if (_built && _members.empty())
+        {
+            FinalCleanup();
+            return;
+        }
+
         TickTimers();
         if (_built && _phase == Phase::Selecting)
             TickRoulette();
