@@ -28,9 +28,12 @@ inline std::uint32_t MechanicCount(std::uint32_t base, std::uint32_t participant
     return base + (std::max(participants, minParticipants) - minParticipants) / playersPerExtra;
 }
 
-inline bool IsEligible(std::uint8_t level, bool hasDamaged, std::uint32_t msSinceFirstHit)
+constexpr std::uint32_t RewardIdleMs = 30000;
+constexpr float RewardRange = 100.0f;
+
+inline bool IsEligible(std::uint8_t level, bool hasDamaged, std::uint32_t msSinceLastHit, float distance)
 {
-    return level >= 60 && hasDamaged && msSinceFirstHit >= 10000;
+    return level >= 60 && hasDamaged && msSinceLastHit <= RewardIdleMs && distance <= RewardRange;
 }
 
 inline std::time_t NextSlot(std::time_t now, std::uint32_t intervalHours)

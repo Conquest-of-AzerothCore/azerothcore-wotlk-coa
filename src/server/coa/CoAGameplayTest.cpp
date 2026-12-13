@@ -10103,6 +10103,7 @@ private:
             if (step.get<bool>("all", false))
             {
                 uint32 collected = 0;
+                uint32 received = 0;
                 for (uint8 slot = 0; slot < container->loot.items.size(); ++slot)
                 {
                     LootItem const& loot = container->loot.items[slot];
@@ -10115,13 +10116,16 @@ private:
                     request << slot;
                     player->GetSession()->HandleAutostoreLootItemOpcode(request);
                     Require(player->GetItemCount(entry) == before + expected, "Loot did not reach the player's inventory");
+                    received += expected;
                     ++collected;
                     container = player->GetItemByGuid(player->GetLootGUID());
                     if (!container)
                         break;
                 }
                 Require(collected > 0, "No loot slot was available");
+                _actors.at(id).lootReceived = received;
                 record.put("collected", collected);
+                record.put("received", received);
             }
             else
             {

@@ -88,10 +88,10 @@ void Greench::GrantRewards(Creature* boss, Participants const& participants)
         if (!player)
             continue;
 
-        uint32 msSinceFirstHit = 0;
-        if (!participants.HasDamaged(guid, now, msSinceFirstHit))
+        uint32 msSinceLastHit = 0;
+        if (!participants.HasDamaged(guid, now, msSinceLastHit))
             continue;
-        if (!CoAGreench::IsEligible(player->GetLevel(), true, msSinceFirstHit))
+        if (!CoAGreench::IsEligible(player->GetLevel(), true, msSinceLastHit, player->GetExactDist(boss)))
             continue;
         if (HasClaimed(player, period))
             continue;

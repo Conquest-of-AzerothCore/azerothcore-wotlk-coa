@@ -2,6 +2,7 @@
 
 #include "CoAWinterVeilGreench.h"
 #include "CellImpl.h"
+#include "EventMap.h"
 #include "Containers.h"
 #include "CreatureScript.h"
 #include "GameObject.h"
@@ -37,6 +38,13 @@ constexpr float SNOWMAN_SNOWBALL_PCT = 4.0f;
 constexpr uint32 NPC_TEXT_GREATFATHER = 9426000;
 constexpr uint8 SAY_WINTER_PULL = 2;
 constexpr uint32 BOSS_BOUND_CHECK_MS = 2000;
+constexpr uint32 TREE_CHECK_MS = 500;
+
+enum GreenchAddEvents : uint32
+{
+    EVENT_SNOWBALL = 1,
+    EVENT_CHECK,
+};
 
 struct WaveMobStats
 {
@@ -190,17 +198,18 @@ struct npc_greench_wave_mob : public ScriptedAI
 
         if (me->GetEntry() == NPC_WAVE_SNOWMAN)
         {
-            if (_throwTimer <= diff)
+            _events.Update(diff);
+            if (_events.ExecuteEvent() == EVENT_SNOWBALL)
             {
                 Unit* victim = me->GetVictim();
                 if (me->IsWithinDistInMap(victim, SNOWMAN_RANGE + 5.0f) && me->IsWithinLOSInMap(victim))
                 {
                     me->CastSpell(victim, SPELL_SNOWBALL_BARRAGE, true);
-                    _throwTimer = SNOWMAN_THROW_MS;
+                    _events.ScheduleEvent(EVENT_SNOWBALL, Milliseconds(SNOWMAN_THROW_MS));
                 }
+                else
+                    _events.ScheduleEvent(EVENT_SNOWBALL, 1ms);
             }
-            else
-                _throwTimer -= diff;
         }
 
         DoMeleeAttackIfReady();
@@ -217,7 +226,7 @@ private:
         AttackStart(target);
     }
 
-    uint32 _throwTimer = 2000;
+    EventMap _events = [] { EventMap events; events.ScheduleEvent(EVENT_SNOWBALL, 2s); return events; }();
 };
 
 class npc_greench_greatfather_winter : public CreatureScript
@@ -273,12 +282,10 @@ struct go_greench_boss_bound : public GameObjectAI
     {
         if (!_boss)
             return;
-        if (_timer > diff)
-        {
-            _timer -= diff;
+        _events.Update(diff);
+        if (_events.ExecuteEvent() != EVENT_CHECK)
             return;
-        }
-        _timer = BOSS_BOUND_CHECK_MS;
+        _events.ScheduleEvent(EVENT_CHECK, Milliseconds(BOSS_BOUND_CHECK_MS));
 
         Creature* boss = ObjectAccessor::GetCreature(*me, _boss);
         if (!boss || !boss->IsInWorld() || !boss->IsAlive())
@@ -290,7 +297,7 @@ struct go_greench_boss_bound : public GameObjectAI
 
 private:
     ObjectGuid _boss;
-    uint32 _timer = BOSS_BOUND_CHECK_MS;
+    EventMap _events = [] { EventMap events; events.ScheduleEvent(EVENT_CHECK, Milliseconds(BOSS_BOUND_CHECK_MS)); return events; }();
 };
 
 GameObjectAI* Greench::NewBossBoundAI(GameObject* go)
@@ -304,12 +311,10 @@ struct go_greench_tree : public GameObjectAI
 
     void UpdateAI(uint32 diff) override
     {
-        if (_timer > diff)
-        {
-            _timer -= diff;
+        _events.Update(diff);
+        if (_events.ExecuteEvent() != EVENT_CHECK)
             return;
-        }
-        _timer = 500;
+        _events.ScheduleEvent(EVENT_CHECK, Milliseconds(TREE_CHECK_MS));
 
         if (Creature* boss = FindActiveBoss())
             if (boss->IsInMap(me) && boss->GetExactDist2d(me) < TREE_SAFE_DISTANCE)
@@ -320,7 +325,7 @@ struct go_greench_tree : public GameObjectAI
     }
 
 private:
-    uint32 _timer = 500;
+    EventMap _events = [] { EventMap events; events.ScheduleEvent(EVENT_CHECK, Milliseconds(TREE_CHECK_MS)); return events; }();
 };
 
 class go_greench_suspicious_present : public GameObjectScript
@@ -398,7 +403,7 @@ class spell_greench_avalanche : public AuraScript
     {
         canBeRecalculated = true;
         if (Unit* owner = GetUnitOwner())
-            amount = int32(CoAGreench::PctOfMaxHealth(owner->GetMaxHealth(), AVALANCHE_PCT_PER_STACK));
+            amount = int32(CoAGreench::PctOfMaxHealth(owner->GetMaxHealth(), AVALANCHE_PCT_PER_STACK * float(SpellDamagePct()) / 100.0f));
     }
 
     void Register() override

@@ -192,6 +192,7 @@ struct boss_winter_veil_greench : public ScriptedAI
         if (Creature* sleigh = ObjectAccessor::GetCreature(*me, _sleighGuid))
             sleigh->AI()->DoAction(ACTION_RESET);
         _summons.DespawnAll();
+        DespawnLooseObjects(GO_SUSPICIOUS_PRESENT);
         _sleighGuid.Clear();
         me->RemoveUnitFlag(UNIT_FLAG_NOT_SELECTABLE);
         me->SetReactState(REACT_AGGRESSIVE);
@@ -778,8 +779,14 @@ private:
         me->DespawnOrUnsummon(15s);
     }
 
+    void OnDespawn() override
+    {
+        ReleaseArenaSpawns();
+    }
+
     void DespawnAll()
     {
+        ClearRaidAuras();
         if (Creature* sleigh = ObjectAccessor::GetCreature(*me, _sleighGuid))
             sleigh->AI()->DoAction(ACTION_RESET);
         if (Creature* winter = ObjectAccessor::GetCreature(*me, _winterGuid))
@@ -828,6 +835,20 @@ private:
             if (GameObject* go = me->GetMap()->GetGameObject(guid))
                 go->DespawnOrUnsummon(delay);
         _looseObjects.clear();
+    }
+
+    void DespawnLooseObjects(uint32 entry)
+    {
+        std::erase_if(_looseObjects, [this, entry](ObjectGuid const& guid)
+        {
+            GameObject* go = me->GetMap()->GetGameObject(guid);
+            if (!go)
+                return true;
+            if (go->GetEntry() != entry)
+                return false;
+            go->DespawnOrUnsummon();
+            return true;
+        });
     }
 
     void SpawnBombBots()

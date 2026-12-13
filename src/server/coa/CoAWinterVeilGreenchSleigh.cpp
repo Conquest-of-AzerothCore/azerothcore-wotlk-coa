@@ -1,6 +1,7 @@
 /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
 
 #include "CoAWinterVeilGreench.h"
+#include "Chat.h"
 #include "CreatureScript.h"
 #include "GameObject.h"
 #include "GameObjectScript.h"
@@ -25,6 +26,8 @@ enum SleighEvents : uint32
     EVENT_SWOOP_END,
     EVENT_NEXT_POINT,
     EVENT_HARNESS,
+    EVENT_FORMATION,
+    EVENT_TARGET_SEARCH,
 };
 
 enum SleighPoints : uint32
@@ -97,6 +100,7 @@ struct npc_greench_sleigh : public ScriptedAI
         me->SetReactState(REACT_PASSIVE);
         me->SetDisplayId(DISPLAY_INVISIBLE);
         _speed = me->GetSpeed(MOVE_RUN);
+        _events.ScheduleEvent(EVENT_FORMATION, 1ms);
         Harness();
         MoveToNextPoint();
     }
@@ -205,14 +209,6 @@ struct npc_greench_sleigh : public ScriptedAI
         if (_crashing)
             return;
 
-        if (_formationTimer <= diff)
-        {
-            KeepFormation();
-            _formationTimer = FORMATION_UPDATE_MS;
-        }
-        else
-            _formationTimer -= diff;
-
         _events.Update(diff);
         while (uint32 eventId = _events.ExecuteEvent())
         {
@@ -231,6 +227,10 @@ struct npc_greench_sleigh : public ScriptedAI
                     break;
                 case EVENT_HARNESS:
                     Harness();
+                    break;
+                case EVENT_FORMATION:
+                    KeepFormation();
+                    _events.ScheduleEvent(EVENT_FORMATION, Milliseconds(FORMATION_UPDATE_MS));
                     break;
                 default:
                     break;
@@ -339,7 +339,6 @@ private:
     uint32 _freed = 0;
     std::array<bool, REINDEER_COUNT> _harnessed{};
     float _speed = 0.0f;
-    uint32 _formationTimer = 0;
     bool _swooping = false;
     bool _patrol = true;
     bool _crashing = false;
@@ -411,12 +410,10 @@ struct npc_greench_freed_reindeer : public ScriptedAI
     {
         if (!me->GetVictim() || !me->GetVictim()->IsAlive())
         {
-            if (_targetTimer > diff)
-            {
-                _targetTimer -= diff;
+            _events.Update(diff);
+            if (_events.ExecuteEvent() != EVENT_TARGET_SEARCH)
                 return;
-            }
-            _targetTimer = TARGET_SEARCH_MS;
+            _events.ScheduleEvent(EVENT_TARGET_SEARCH, Milliseconds(TARGET_SEARCH_MS));
             if (Unit* target = NextTarget())
                 AttackStart(target);
             return;
@@ -444,7 +441,7 @@ private:
         return nearest;
     }
 
-    uint32 _targetTimer = 0;
+    EventMap _events = [] { EventMap events; events.ScheduleEvent(EVENT_TARGET_SEARCH, 1ms); return events; }();
 };
 
 class go_greench_candy_cane_pile : public GameObjectScript
@@ -459,8 +456,14 @@ public:
 
     bool OnGossipHello(Player* player, GameObject*) override
     {
-        if (!player->HasItemCount(ITEM_CANDY_CANE_LASSO, 1, true))
-            player->AddItem(ITEM_CANDY_CANE_LASSO, 1);
+        if (player->HasItemCount(ITEM_CANDY_CANE_LASSO, 1, false))
+            return true;
+        if (player->HasItemCount(ITEM_CANDY_CANE_LASSO, 1, true))
+        {
+            ChatHandler(player->GetSession()).SendSysMessage("Your Candy Cane Lasso is in your bank. Take it out to free the reindeer.");
+            return true;
+        }
+        player->AddItem(ITEM_CANDY_CANE_LASSO, 1);
         return true;
     }
 };

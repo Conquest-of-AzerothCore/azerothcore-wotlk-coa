@@ -214,11 +214,8 @@ public:
     void OnDamage(ObjectGuid guid, uint32 nowMs)
     {
         Entry& entry = _entries[guid];
-        if (!entry.damaged)
-        {
-            entry.damaged = true;
-            entry.firstHitMs = nowMs;
-        }
+        entry.damaged = true;
+        entry.lastHitMs = nowMs;
     }
 
     uint32 UpdatePeak(uint32 current)
@@ -238,12 +235,12 @@ public:
         return guids;
     }
 
-    bool HasDamaged(ObjectGuid guid, uint32 nowMs, uint32& msSinceFirstHit) const
+    bool HasDamaged(ObjectGuid guid, uint32 nowMs, uint32& msSinceLastHit) const
     {
         auto itr = _entries.find(guid);
         if (itr == _entries.end() || !itr->second.damaged)
             return false;
-        msSinceFirstHit = nowMs - itr->second.firstHitMs;
+        msSinceLastHit = nowMs - itr->second.lastHitMs;
         return true;
     }
 
@@ -257,7 +254,7 @@ private:
     struct Entry
     {
         bool damaged = false;
-        uint32 firstHitMs = 0;
+        uint32 lastHitMs = 0;
     };
 
     std::unordered_map<ObjectGuid, Entry> _entries;

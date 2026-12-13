@@ -80,6 +80,11 @@ std::string WarningText(uint32 minutes)
         minutes);
 }
 
+void Announce(std::string const& text)
+{
+    ChatHandler(nullptr).SendWorldText("{}", text);
+}
+
 Creature* Land(Settings const& settings)
 {
     if (FindActiveBoss())
@@ -94,6 +99,13 @@ Creature* Land(Settings const& settings)
     Map* map = sMapMgr->CreateBaseMap(settings.arenaMap);
     if (!map || map->Instanceable())
         return nullptr;
+
+    if (!Acore::IsValidMapCoord(settings.arenaX, settings.arenaY, settings.arenaZ))
+    {
+        LOG_ERROR("scripts", "The Abominable Greench cannot land: CoA.WinterVeilGreench.Arena {} {} {} is outside the map.",
+            settings.arenaX, settings.arenaY, settings.arenaZ);
+        return nullptr;
+    }
 
     map->LoadGrid(settings.arenaX, settings.arenaY);
     Position const pos(settings.arenaX, settings.arenaY, settings.arenaZ, settings.arenaO);
@@ -116,7 +128,7 @@ Creature* Land(Settings const& settings)
     if (winter->AI())
         winter->AI()->Talk(SAY_WINTER_ARRIVAL);
 
-    ChatHandler(nullptr).SendWorldText("The Abominable Greench has landed in Winterspring!");
+    Announce("The Abominable Greench has landed in Winterspring!");
     BroadcastPin(true);
     LOG_INFO("scripts", "The Abominable Greench landed at map {} ({}, {}, {}).", settings.arenaMap, settings.arenaX,
         settings.arenaY, settings.arenaZ);
@@ -183,7 +195,7 @@ public:
             _announcedSlot = slot;
             _pendingSlot = slot;
             if (!FindActiveBoss())
-                ChatHandler(nullptr).SendWorldText(WarningText(uint32((slot - now + 59) / 60)));
+                Announce(WarningText(uint32((slot - now + 59) / 60)));
         }
     }
 
@@ -317,6 +329,11 @@ public:
         if (!boss || !boss->AI())
         {
             handler->SendErrorMessage("No Greench is active.");
+            return false;
+        }
+        if (boss->AI()->GetData(DATA_PHASE) != PHASE_PATROL)
+        {
+            handler->SendErrorMessage("The Greench can only be pulled while he circles the arena before the fight.");
             return false;
         }
         boss->AI()->DoAction(ACTION_ALLOW_PULL);

@@ -62,12 +62,23 @@ TEST(GreenchRules, MechanicCountGrowsWithPlayers)
     EXPECT_EQ(CoAGreench::MechanicCount(3, 4, 5), 3u);
 }
 
-TEST(GreenchRules, EligibleNeedsLevelSixtyAHitAndTenSeconds)
+TEST(GreenchRules, EligibleNeedsLevelSixtyAndAHit)
 {
-    EXPECT_TRUE(CoAGreench::IsEligible(60, true, 10000));
-    EXPECT_FALSE(CoAGreench::IsEligible(59, true, 60000));
-    EXPECT_FALSE(CoAGreench::IsEligible(60, false, 60000));
-    EXPECT_FALSE(CoAGreench::IsEligible(60, true, 9999));
+    EXPECT_TRUE(CoAGreench::IsEligible(60, true, 0, 0.0f));
+    EXPECT_FALSE(CoAGreench::IsEligible(59, true, 0, 0.0f));
+    EXPECT_FALSE(CoAGreench::IsEligible(60, false, 0, 0.0f));
+}
+
+TEST(GreenchRules, EligibleWhileTheLastHitIsAtMostThirtySecondsOld)
+{
+    EXPECT_TRUE(CoAGreench::IsEligible(60, true, 30000, 10.0f));
+    EXPECT_FALSE(CoAGreench::IsEligible(60, true, 30001, 10.0f));
+}
+
+TEST(GreenchRules, EligibleWithinOneHundredYardsOfTheGreench)
+{
+    EXPECT_TRUE(CoAGreench::IsEligible(60, true, 1000, 100.0f));
+    EXPECT_FALSE(CoAGreench::IsEligible(60, true, 1000, 100.5f));
 }
 
 TEST(GreenchRules, NextSlotIsTheNextFullHourDivisibleByTheInterval)
