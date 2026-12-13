@@ -63,6 +63,14 @@
       "max": 10940
     },
     {
+      "action": "assert",
+      "label": "Slayer's Claymore 354473 does not drop Greater Magic Essence",
+      "actor": "enchanter",
+      "metric": "loot_count",
+      "item": 10939,
+      "equals": 0
+    },
+    {
       "action": "collect_loot",
       "actor": "enchanter"
     },
@@ -114,6 +122,14 @@
       "metric": "loot_entry",
       "min": 10938,
       "max": 10940
+    },
+    {
+      "action": "assert",
+      "label": "Frostwalker Boots 450238 does not drop Greater Magic Essence",
+      "actor": "enchanter",
+      "metric": "loot_count",
+      "item": 10939,
+      "equals": 0
     },
     {
       "action": "collect_loot",
