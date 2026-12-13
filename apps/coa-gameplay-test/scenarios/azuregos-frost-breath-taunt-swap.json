@@ -85,13 +85,6 @@
       "within_ms": 40000
     },
     {
-      "action": "snapshot",
-      "actor": "tank1",
-      "metric": "aura_stacks",
-      "spell": 2119110,
-      "save_as": "tank1_at_swap"
-    },
-    {
       "action": "cast",
       "label": "The second tank taunts him mid-breath",
       "actor": "tank2",
@@ -108,17 +101,25 @@
       "within_ms": 3000
     },
     {
+      "action": "snapshot",
+      "actor": "tank1",
+      "metric": "aura_stacks",
+      "spell": 2119110,
+      "save_as": "tank1_at_swap",
+      "label": "tank1's stacks at the first pulse that hits tank2"
+    },
+    {
       "action": "wait",
       "ms": 2000
     },
     {
       "action": "assert",
-      "label": "The first tank gains at most one more stack after the swap",
+      "label": "The first tank gains no stack once the cone is on the second tank",
       "actor": "tank1",
       "metric": "aura_stacks",
       "spell": 2119110,
       "relative_to": "tank1_at_swap",
-      "max": 1
+      "max": 0
     },
     {
       "action": "wait",
