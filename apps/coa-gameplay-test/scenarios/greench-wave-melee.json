@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "Winter Veil Greench: an absorb shield stops a wave goon's swing",
-  "contract": "Review fix: the Greench's wave goons hit for a share of the target's maximum health (Abominable Brute 9426013: 8% at .greench tune melee 100), set before armor and absorbs so they still apply. A level 60 warrior with 10000 health and Power Word: Shield (48066) takes the brute's first two swings (800 each before armor) on the shield and loses no health; the shield's absorb amount drops.",
+  "contract": "Review fix: the Greench's wave goons hit for a share of the target's maximum health (Abominable Brute 9426013: 8% at .greench tune melee 100), set before armor and absorbs so they still apply. A level 60 warrior with 10000 health and Power Word: Shield (48066) takes the brute's first swing (800 before armor, more on a crushing blow or critical hit) on the shield and loses no health; the shield's absorb amount drops. The exact size of a swing is pinned by greench-wave-melee-damage-taken.",
   "timeout_ms": 60000,
   "location": {
     "map": 0,
@@ -65,7 +65,7 @@
     {
       "action": "assert",
       "actor": "p1",
-      "label": "CONTROL: the brute's swings reach the shield",
+      "label": "CONTROL: the brute's first swing reaches the shield",
       "metric": "aura_amount",
       "spell": 48066,
       "effect": 0,
@@ -75,7 +75,7 @@
     {
       "action": "assert",
       "actor": "p1",
-      "label": "DISCRIMINATING: swings the shield absorbs cost no health",
+      "label": "DISCRIMINATING: a swing the shield absorbs costs no health",
       "metric": "health",
       "equals": 10000
     },

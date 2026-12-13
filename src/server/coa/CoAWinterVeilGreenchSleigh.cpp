@@ -47,6 +47,7 @@ constexpr float PATROL_HEIGHT = 35.0f;
 constexpr uint32 PATROL_POINTS = 12;
 constexpr uint32 REINDEER_COUNT = 4;
 constexpr Milliseconds SWOOP_WINDOW = 10s;
+constexpr Milliseconds SWOOP_GAP = 5s;
 constexpr float FREED_SLOWDOWN = 0.85f;
 constexpr float RIDE_HEIGHT = 1.0f;
 constexpr float SEAT_FORWARD = 1.0f;
@@ -169,6 +170,7 @@ struct npc_greench_sleigh : public ScriptedAI
                     _events.CancelEvent(EVENT_SWOOP_END);
                     _events.CancelEvent(EVENT_NEXT_POINT);
                     MoveToNextPoint();
+                    ScheduleQueuedSwoop();
                 }
                 break;
             case ACTION_RESET:
@@ -221,6 +223,7 @@ struct npc_greench_sleigh : public ScriptedAI
                     _swooping = false;
                     _events.CancelEvent(EVENT_NEXT_POINT);
                     MoveToNextPoint();
+                    ScheduleQueuedSwoop();
                     break;
                 case EVENT_NEXT_POINT:
                     MoveToNextPoint();
@@ -243,11 +246,24 @@ private:
     {
         if (_crashing || _patrol)
             return;
+        if (_swooping)
+        {
+            _swoopQueued = true;
+            return;
+        }
         _events.CancelEvent(EVENT_SWOOP_START);
         _events.CancelEvent(EVENT_SWOOP_END);
         _events.CancelEvent(EVENT_NEXT_POINT);
         _swooping = true;
         MoveTeam(POINT_SWOOP_CENTER, _center.GetPositionX(), _center.GetPositionY(), _center.GetPositionZ() + SWOOP_HEIGHT);
+    }
+
+    void ScheduleQueuedSwoop()
+    {
+        if (!_swoopQueued)
+            return;
+        _swoopQueued = false;
+        _events.ScheduleEvent(EVENT_SWOOP_START, SWOOP_GAP);
     }
 
     void MoveToNextPoint()
@@ -309,6 +325,7 @@ private:
     {
         _crashing = true;
         _swooping = false;
+        _swoopQueued = false;
         _events.Reset();
         for (ObjectGuid const& guid : _reindeer)
             if (Creature* reindeer = ObjectAccessor::GetCreature(*me, guid))
@@ -327,8 +344,12 @@ private:
             body->DespawnOrUnsummon(25s);
         }
         if (Creature* boss = SummonerCreature(me))
+        {
+            if (boss->AI())
+                boss->AI()->SetGUID(_bodyGuid, DATA_SLEIGH_WRECK);
             if (boss->IsAlive())
                 boss->GetMotionMaster()->MovePoint(POINT_TEAM, x, y, z + RIDE_HEIGHT, FORCED_MOVEMENT_NONE, _speed, 0.0f, false);
+        }
     }
 
     EventMap _events;
@@ -340,6 +361,7 @@ private:
     std::array<bool, REINDEER_COUNT> _harnessed{};
     float _speed = 0.0f;
     bool _swooping = false;
+    bool _swoopQueued = false;
     bool _patrol = true;
     bool _crashing = false;
 };

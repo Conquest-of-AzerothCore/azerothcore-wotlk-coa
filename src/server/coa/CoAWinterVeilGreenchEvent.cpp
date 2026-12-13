@@ -124,6 +124,13 @@ Creature* Land(Settings const& settings)
         return nullptr;
     }
 
+    if (!Acore::IsValidMapCoord(settings.winterX, settings.winterY, settings.winterZ, settings.winterO))
+    {
+        LOG_ERROR("scripts", "The Abominable Greench cannot land: CoA.WinterVeilGreench.GreatfatherWinter {} {} {} {} is outside the map.",
+            settings.winterX, settings.winterY, settings.winterZ, settings.winterO);
+        return nullptr;
+    }
+
     map->LoadGrid(settings.arenaX, settings.arenaY);
     Position const pos(settings.arenaX, settings.arenaY, settings.arenaZ, settings.arenaO);
     TempSummon* boss = map->SummonCreature(NPC_GREENCH, pos);
@@ -187,6 +194,8 @@ public:
         std::time_t const now = std::time_t(GameTime::GetGameTime().count());
         bool const mayLand = CoAGreench::MayLandOnSchedule(settings.enabled,
             sGameEventMgr->IsActiveEvent(GAME_EVENT_WINTER_VEIL));
+        if (_pendingSlot && _pendingInterval != settings.intervalHours)
+            _pendingSlot = 0;
         if (_pendingSlot && now >= _pendingSlot)
         {
             _landedSlot = _pendingSlot;
@@ -213,6 +222,7 @@ public:
         {
             _announcedSlot = slot;
             _pendingSlot = slot;
+            _pendingInterval = settings.intervalHours;
             if (!FindActiveBoss())
                 Announce(WarningText(uint32((slot - now + 59) / 60)));
         }
@@ -223,6 +233,7 @@ private:
     uint32 _pinTimer = 0;
     std::time_t _announcedSlot = 0;
     std::time_t _pendingSlot = 0;
+    uint32 _pendingInterval = 0;
     std::time_t _landedSlot = 0;
 };
 

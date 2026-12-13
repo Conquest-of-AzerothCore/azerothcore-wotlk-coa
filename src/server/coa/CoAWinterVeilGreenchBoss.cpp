@@ -118,7 +118,7 @@ void SetArenaRespawn(Map* map, std::vector<ObjectGuid::LowType> const& spawns, u
             creature->SaveRespawnTime();
         }
 
-        if (!inWorld && map->GetCreatureRespawnTime(spawnId))
+        if (!inWorld && (despawnLiving || map->GetCreatureRespawnTime(spawnId)))
         {
             time_t respawnTime = GameTime::GetGameTime().count() + seconds;
             map->SaveCreatureRespawnTime(spawnId, respawnTime);
@@ -198,6 +198,7 @@ struct boss_winter_veil_greench : public ScriptedAI
         if (Creature* sleigh = ObjectAccessor::GetCreature(*me, _sleighGuid))
             sleigh->AI()->DoAction(ACTION_RESET);
         _summons.DespawnAll();
+        DespawnWreck();
         DespawnLooseObjects(GO_SUSPICIOUS_PRESENT);
         _sleighGuid.Clear();
         me->RemoveUnitFlag(UNIT_FLAG_NOT_SELECTABLE);
@@ -300,6 +301,12 @@ struct boss_winter_veil_greench : public ScriptedAI
     {
         if (type == DIRECT_DAMAGE && MeleeDamagePct() != 100)
             damage = uint32(uint64(damage) * MeleeDamagePct() / 100);
+    }
+
+    void SetGUID(ObjectGuid const& guid, int32 id) override
+    {
+        if (id == DATA_SLEIGH_WRECK)
+            _wreckGuid = guid;
     }
 
     void DoAction(int32 action) override
@@ -776,7 +783,6 @@ private:
         Talk(SAY_SURRENDER);
 
         GrantRewards(me, _participants);
-        ReleaseArenaSpawns();
         ClearRaidAuras();
         me->CombatStop(true);
         _summons.DespawnAll();
@@ -811,6 +817,14 @@ private:
         if (Creature* winter = ObjectAccessor::GetCreature(*me, _winterGuid))
             winter->DespawnOrUnsummon();
         _summons.DespawnAll();
+        DespawnWreck();
+    }
+
+    void DespawnWreck()
+    {
+        if (Creature* wreck = ObjectAccessor::GetCreature(*me, _wreckGuid))
+            wreck->DespawnOrUnsummon();
+        _wreckGuid.Clear();
     }
 
     void DespawnAll()
@@ -889,9 +903,12 @@ private:
 
     void WrapPlayer(Unit* target)
     {
-        me->CastSpell(target, SPELL_GIFT_WRAP, true);
-        if (Creature* present = me->SummonCreature(NPC_WRAPPED_PRESENT, target->GetPosition(), TEMPSUMMON_TIMED_DESPAWN, 30000))
-            present->AI()->SetGUID(target->GetGUID());
+        Creature* present = me->SummonCreature(NPC_WRAPPED_PRESENT, target->GetPosition(), TEMPSUMMON_TIMED_DESPAWN, 30000);
+        if (!present)
+            return;
+        present->AI()->SetGUID(target->GetGUID());
+        if (me->CastSpell(target, SPELL_GIFT_WRAP, true) != SPELL_CAST_OK || !target->HasAura(SPELL_GIFT_WRAP))
+            present->DespawnOrUnsummon();
     }
 
     void ClearRaidAuras()
@@ -1055,6 +1072,7 @@ private:
     EventMap _events;
     SummonList _summons;
     ObjectGuid _sleighGuid;
+    ObjectGuid _wreckGuid;
     ObjectGuid _winterGuid;
     std::vector<ObjectGuid::LowType> _clearedSpawns;
     std::vector<Position> _bombBotSpots;

@@ -109,6 +109,7 @@ enum Data : uint32
     DATA_MIN_PLAYERS = 4,
     DATA_PULL_ALLOWED = 5,
     DATA_WAVE = 6,
+    DATA_SLEIGH_WRECK = 7,
 };
 
 enum Phases : uint32
