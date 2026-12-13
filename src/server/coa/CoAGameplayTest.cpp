@@ -2007,7 +2007,7 @@ void ObserveExtensionPacket(Actor& actor, WorldPacket const& packet)
         packet.GetOpcode() != SMSG_INVENTORY_CHANGE_FAILURE && packet.GetOpcode() != SMSG_QUEST_POI_QUERY_RESPONSE &&
         packet.GetOpcode() != SMSG_AUCTION_LIST_RESULT &&
         packet.GetOpcode() != SMSG_LOOT_START_ROLL && packet.GetOpcode() != SMSG_LOOT_ROLL &&
-        packet.GetOpcode() != SMSG_GUILD_BANK_LIST)
+        packet.GetOpcode() != SMSG_GUILD_BANK_LIST && packet.GetOpcode() != SMSG_TAXINODE_STATUS)
         return;
 
     ++actor.extensionPackets[packet.GetOpcode()];

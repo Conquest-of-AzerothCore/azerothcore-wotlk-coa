@@ -57,6 +57,7 @@ public:
 
         WorldPacket discovered(SMSG_NEW_TAXI_PATH, 0);
         player->SendDirectMessage(&discovered);
+        player->SendTaxiNodeStatusMultiple();
         return true;
     }
 };
