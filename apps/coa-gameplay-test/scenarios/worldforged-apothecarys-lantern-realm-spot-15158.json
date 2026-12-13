@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "name": "Worldforged Apothecary's Lantern hangs at the realm's spot, not under the alchemist table, in Tirisfal Glades (#15158)",
+  "contract": "#15158 reported the Apothecary's Lantern pickup (gameobject entry 1345003, guid 6940062) below the ground under the alchemist table at 43.9, 39.4. rev_20261014_95 placed it at terrain height inside the Alchemist Table footprint (guid 7916281). The AscensionDB catalogue has the realm's object, Flickering Lantern 515371 with the same display 100513, at (2651.857, 1048.006, 106.333), 4 sightings, map 43.9/39.4. Expected: the lantern stands on that spot, 1.7 yd above the terrain, and opens with loot.",
+  "timeout_ms": 60000,
+  "location": { "map": 0, "x": 2653.5, "y": 1046.5, "z": 105.3, "o": 0 },
+  "players": [ { "id": "p", "race": 5, "class": 1, "level": 12 } ],
+  "steps": [
+    { "action": "set_phase", "actor": "p", "value": 1 },
+    { "action": "wait", "ms": 3000 },
+    { "action": "assert", "label": "SETUP: the pickup is in the area", "actor": "p", "metric": "nearby_gameobject_count", "entry": 1345003, "equals": 1 },
+    { "action": "assert", "label": "DISCRIMINATING: the lantern stands on the realm's spot instead of 7.6 yd away under the table", "actor": "p", "metric": "spawn_distance", "x": 2651.857, "y": 1048.006, "z": 106.333, "max": 0.3, "guid": 6940062, "spawn_type": "gameobject" },
+    { "action": "assert", "label": "DISCRIMINATING: it hangs at the realm's height instead of lying on the ground", "actor": "p", "metric": "spawn_ground_gap", "min": 1.5, "max": 1.9, "guid": 6940062, "spawn_type": "gameobject" },
+    { "action": "set_aura", "actor": "p", "spell": 642, "stacks": 1 },
+    { "action": "cast", "actor": "p", "spell": 3365, "target_gameobject": 1345003 },
+    { "action": "wait", "ms": 5500 },
+    { "action": "assert", "label": "the pickup is within reach and opens", "actor": "p", "metric": "cast_failure", "spell": 3365, "equals": 0 },
+    { "action": "assert", "label": "its loot is shown", "actor": "p", "metric": "loot_count", "min": 1, "within_ms": 3000 }
+  ]
+}

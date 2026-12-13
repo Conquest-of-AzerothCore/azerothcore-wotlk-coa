@@ -1,0 +1,83 @@
+{
+  "schema": 1,
+  "name": "Reaper Spectral Scythe ignores out-of-range right-clicks",
+  "contract": [
+    "Once active and out of combat, a Spectral Scythe (250305) must not engage an enemy 20 yards away when the Reaper merely right-clicks it out of melee range.",
+    "After dummy a dies and combat ends, right-clicking dummy b (20 yards behind the Reaper) leaves b untouched and out of combat; relocating next to b and engaging it in melee range brings the Spectral Scythe back into the fight."
+  ],
+  "timeout_ms": 90000,
+  "players": [
+    {
+      "id": "reaper",
+      "race": 1,
+      "class": 30,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "a",
+      "owner": "reaper",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "distance": 3,
+      "stationary": true,
+      "min_level_armor": true
+    },
+    {
+      "id": "b",
+      "owner": "reaper",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "dx": -20,
+      "dy": 0,
+      "stationary": true,
+      "min_level_armor": true
+    }
+  ],
+  "steps": [
+    { "action": "wait", "ms": 5000 },
+    { "action": "add_item", "actor": "reaper", "item": 15811 },
+    { "action": "equip", "actor": "reaper", "item": 15811, "slot": 15 },
+    { "action": "set_skill", "actor": "reaper", "skill": 229, "value": 300, "maximum": 300 },
+    { "action": "learn", "actor": "reaper", "spell": 500484 },
+    { "action": "attack", "actor": "reaper", "target": "a" },
+    { "action": "wait", "ms": 1000 },
+    { "action": "set_aura", "actor": "reaper", "spell": 500363, "stacks": 1 },
+    { "action": "cast", "actor": "reaper", "spell": 500484, "target": "a" },
+    { "action": "assert", "label": "SETUP: one Spectral Scythe summoned", "actor": "reaper", "metric": "owned_creature_count", "entry": 250305, "equals": 1, "within_ms": 2000 },
+    { "action": "assert", "label": "SETUP: Scythe sweeps initial target", "actor": "reaper", "metric": "spell_damage_count", "caster_entry": 250305, "spell": 500489, "target": "a", "min": 1, "within_ms": 4000 },
+    { "action": "set_health", "actor": "a", "value": 1 },
+    { "action": "assert", "label": "SETUP: Reaper drops combat after dummy a dies", "actor": "reaper", "metric": "combat", "equals": 0, "within_ms": 8000 },
+    { "action": "stop_attack", "actor": "reaper" },
+    { "action": "wait", "ms": 1500 },
+    { "action": "snapshot", "actor": "b", "metric": "health", "save_as": "b0" },
+    { "action": "snapshot", "actor": "reaper", "metric": "spell_go_count", "spell": 500489, "entry": 250305, "save_as": "sweeps0" },
+    { "action": "attack", "label": "Right-click distant enemy 20 yd away", "actor": "reaper", "target": "b" },
+    { "action": "wait", "ms": 3000 },
+    { "action": "assert", "label": "DISCRIMINATING: b stays out of combat", "actor": "b", "metric": "combat", "equals": 0 },
+    { "action": "assert", "label": "DISCRIMINATING: b takes no damage", "actor": "b", "metric": "health", "relative_to": "b0", "equals": 0 },
+    { "action": "assert", "label": "DISCRIMINATING: Scythe fires zero sweeps", "actor": "reaper", "metric": "spell_go_count", "spell": 500489, "entry": 250305, "relative_to": "sweeps0", "equals": 0 },
+    { "action": "stop_attack", "actor": "reaper" },
+    { "action": "relocate", "actor": "reaper", "dx": -18 },
+    { "action": "relocate", "actor": "reaper", "dx": -5 },
+    { "action": "assert", "label": "SETUP: Reaper next to b", "actor": "reaper", "metric": "distance_2d", "target": "b", "max": 5 },
+    { "action": "attack", "label": "CONTROL: real melee swing on dummy b", "actor": "reaper", "target": "b" },
+    {
+      "action": "assert",
+      "label": "CONTROL: Scythe sweeps b on real owner melee attack",
+      "actor": "reaper",
+      "metric": "spell_damage_count",
+      "caster_entry": 250305,
+      "spell": 500489,
+      "target": "b",
+      "min": 1,
+      "within_ms": 6000
+    }
+  ]
+}

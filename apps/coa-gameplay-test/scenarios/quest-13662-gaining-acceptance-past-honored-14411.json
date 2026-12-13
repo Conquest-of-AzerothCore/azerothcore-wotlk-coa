@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "name": "Gaining Acceptance can be taken past Honored with the Thorium Brotherhood (#14411)",
+  "contract": [
+    "#14411 reported that Gaining Acceptance (13662, Dark Iron Residue turn-in) stopped at Honored, while on Ascension it could be repeated further. Its quest_template_addon capped it at RequiredMaxRepFaction 59 value 9000 (Honored).",
+    "Expected (maintainer decision 2026-12-13): after its prerequisite 7722, the native CanTakeQuest accepts 13662 at Honored and Revered; below Friendly it is still refused by the kept 3000 minimum."
+  ],
+  "timeout_ms": 60000,
+  "players": [
+    { "id": "p", "race": 3, "class": 1, "level": 60 }
+  ],
+  "steps": [
+    { "action": "set_reputation", "actor": "p", "id": 59, "value": 3000 },
+    { "action": "prepare_quest", "actor": "p", "quest": 7722 },
+    { "action": "reward_quest", "actor": "p", "quest": 7722 },
+    { "action": "assert", "label": "SETUP: the prerequisite 7722 is rewarded", "actor": "p", "metric": "quest_rewarded", "quest": 7722, "equals": 1 },
+    { "action": "set_reputation", "actor": "p", "id": 59, "value": 5000 },
+    { "action": "assert", "label": "SETUP: Gaining Acceptance is takeable at Friendly", "actor": "p", "metric": "quest_takeable", "quest": 13662, "equals": 1 },
+    { "action": "set_reputation", "actor": "p", "id": 59, "value": 9000 },
+    { "action": "assert", "label": "DISCRIMINATING: Gaining Acceptance is takeable at the start of Honored", "actor": "p", "metric": "quest_takeable", "quest": 13662, "equals": 1 },
+    { "action": "set_reputation", "actor": "p", "id": 59, "value": 25000 },
+    { "action": "assert", "label": "DISCRIMINATING: Gaining Acceptance is takeable at Revered", "actor": "p", "metric": "quest_takeable", "quest": 13662, "equals": 1 },
+    { "action": "set_reputation", "actor": "p", "id": 59, "value": 0 },
+    { "action": "assert", "label": "The Friendly minimum still refuses it at Neutral", "actor": "p", "metric": "quest_takeable", "quest": 13662, "equals": 0 }
+  ]
+}

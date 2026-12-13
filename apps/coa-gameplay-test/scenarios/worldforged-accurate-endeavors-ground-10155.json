@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "The Ring of Accurate Endeavors pickup rests on the Stranglethorn ground (#10155)",
-  "contract": "The Raided Cadaver pickup (entry 254343, guid 6940963) at the reported 32.5/72 map spot was 1.85 yd under the terrain. It now rests on the ground at the same XY and opens with Opening (3365).",
+  "contract": "The Raided Cadaver pickup (entry 254343, guid 6940963) at the reported 32.5/72 map spot was 1.85 yd under the terrain. It was raised onto the ground at the same XY; #14377 then moved it 4.75 yd to the realm-dump spot -14217.5, 127.783, 8.61. It rests on the ground and opens with Opening (3365).",
   "timeout_ms": 60000,
   "players": [
     {

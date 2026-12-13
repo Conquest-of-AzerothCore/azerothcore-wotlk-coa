@@ -212,7 +212,7 @@ void ApplyContracts(SpellInfo* info)
         info->AttributesEx3 |= SPELL_ATTR3_REQUIRES_OFF_HAND_WEAPON;
     if (id == 800598)
     {
-        info->AttributesEx3 |= SPELL_ATTR3_REQUIRES_OFF_HAND_WEAPON;
+        info->AttributesEx3 |= SPELL_ATTR3_REQUIRES_OFF_HAND_WEAPON | SPELL_ATTR3_SUPPRESS_CASTER_PROCS;
         info->Effects[0].TargetA = SpellImplicitTargetInfo(TARGET_UNIT_TARGET_ENEMY);
         info->Effects[0].TargetB = SpellImplicitTargetInfo();
     }

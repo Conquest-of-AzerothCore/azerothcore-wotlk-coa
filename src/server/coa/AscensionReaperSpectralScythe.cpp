@@ -82,7 +82,8 @@ private:
     {
         Unit* owner = me->GetOwner();
         Unit* target = owner ? owner->GetVictim() : nullptr;
-        if (!target || !target->IsAlive() || !me->IsValidAttackTarget(target))
+        if (!target || !target->IsAlive() || !me->IsValidAttackTarget(target) ||
+            (owner->IsPlayer() && !owner->IsInCombatWith(target)))
         {
             if (me->GetVictim() || me->GetMotionMaster()->GetCurrentMovementGeneratorType() != FOLLOW_MOTION_TYPE)
                 EnterEvadeMode(EVADE_REASON_NO_HOSTILES);

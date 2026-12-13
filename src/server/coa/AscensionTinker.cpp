@@ -84,6 +84,8 @@ void ObserveAttack(Player* player)
         return;
     auto& state = State(player);
     Unit* victim = player->GetVictim();
+    if (victim && !player->IsInCombatWith(victim))
+        victim = nullptr;
     ObjectGuid victimGuid = victim ? victim->GetGUID() : ObjectGuid();
     if (victimGuid != state.observedVictim)
     {
@@ -93,6 +95,8 @@ void ObserveAttack(Player* player)
     Spell* autoRepeat = player->GetCurrentSpell(CURRENT_AUTOREPEAT_SPELL);
     Unit* rangedTarget = autoRepeat && autoRepeat->GetSpellInfo()->IsAutoRepeatRangedSpell() ?
         autoRepeat->m_targets.GetUnitTarget() : nullptr;
+    if (rangedTarget && !player->IsInCombatWith(rangedTarget))
+        rangedTarget = nullptr;
     ObjectGuid rangedGuid = rangedTarget ? rangedTarget->GetGUID() : ObjectGuid();
     if (rangedGuid != state.observedAutoRepeatTarget)
     {

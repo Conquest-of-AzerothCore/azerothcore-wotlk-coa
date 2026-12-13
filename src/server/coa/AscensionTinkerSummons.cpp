@@ -267,8 +267,14 @@ struct npc_ascension_tinker_pet : PetAI
                 initialized = true;
                 events.ScheduleEvent(1,1000ms);
                 if (me->GetEntry() == 500481)
-                    if (Unit* enemy = player->GetVictim(); enemy && player->IsValidAttackTarget(enemy))
+                {
+                    Unit* enemy = me->GetVictim();
+                    if (!enemy && !me->HasReactState(REACT_PASSIVE))
+                        if (Unit* ownerVictim = player->GetVictim(); ownerVictim && player->IsInCombatWith(ownerVictim))
+                            enemy = ownerVictim;
+                    if (enemy && player->IsValidAttackTarget(enemy))
                         Cast(me,enemy,520375);
+                }
             }
         }
         PetAI::UpdateAI(diff);
@@ -368,6 +374,14 @@ struct npc_ascension_tinker_device : ScriptedAI
     {
         if (id == 1)
             spell = value;
+    }
+    void OwnerAttacked(Unit* target) override
+    {
+        Player* player = ObjectAccessor::FindPlayer(owner);
+        if (!player || !target || !player->IsValidAttackTarget(target))
+            return;
+        focus = target->GetGUID();
+        State(player).focus = target->GetGUID();
     }
     void SetGUID(ObjectGuid const& guid, int32 id) override
     {
@@ -515,7 +529,10 @@ struct npc_ascension_tinker_device : ScriptedAI
         {
             Unit* target = ObjectAccessor::GetUnit(*me,focus);
             if (!target || !target->IsAlive() || !player->IsValidAttackTarget(target))
-                target = player->GetVictim();
+            {
+                Unit* victim = player->GetVictim();
+                target = victim && player->IsInCombatWith(victim) ? victim : nullptr;
+            }
             uint32 entry = me->GetEntry();
             if (event == 1)
             {

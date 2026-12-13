@@ -1,0 +1,112 @@
+{
+  "schema": 1,
+  "name": "Worldforged Fort Defender Band stands by the table in the Hinterlands outpost (#14370)",
+  "contract": "#14370 reported the Fort Defender Band pickup (gameobject entry 95790, guid 6940504) in the wrong place. 2026_09_23_05 moved it 6.7 yd from the realm spot inside the outpost to a realm-map marker on open grass, and 2026_09_23_06 restored only its height. The fix restores the AscensionDB catalogue spot (335.617, -4128.07, 122.468; 3 sightings) beside the small table. The live height 122.468, about 2.3 yd above the outpost floor, and the size 1 both match the live captures and are unchanged. Expected: the ring stands at the realm spot under the outpost roof and opens with loot.",
+  "timeout_ms": 60000,
+  "location": {
+    "map": 0,
+    "x": 334.0,
+    "y": -4128.5,
+    "z": 120.4,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 1,
+      "level": 50
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the pickup is in the area",
+      "actor": "p",
+      "metric": "nearby_gameobject_count",
+      "entry": 95790,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the ring stands at the realm spot by the table instead of 6.7 yd away on the grass",
+      "actor": "p",
+      "metric": "spawn_distance",
+      "x": 335.617,
+      "y": -4128.07,
+      "z": 122.468,
+      "max": 0.3,
+      "guid": 6940504,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "assert",
+      "label": "it keeps the live height above the outpost floor",
+      "actor": "p",
+      "metric": "spawn_ground_gap",
+      "min": 2.0,
+      "max": 2.5,
+      "guid": 6940504,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "assert",
+      "label": "the outpost roof leaves room for it",
+      "actor": "p",
+      "metric": "spawn_headroom",
+      "min": 5,
+      "guid": 6940504,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "assert",
+      "label": "it is not under water",
+      "actor": "p",
+      "metric": "spawn_submerged",
+      "equals": 0,
+      "guid": 6940504,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 642,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "p",
+      "spell": 3365,
+      "target_gameobject": 95790
+    },
+    {
+      "action": "wait",
+      "ms": 5500
+    },
+    {
+      "action": "assert",
+      "label": "the pickup is within reach and opens",
+      "actor": "p",
+      "metric": "cast_failure",
+      "spell": 3365,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "its loot is shown",
+      "actor": "p",
+      "metric": "loot_count",
+      "min": 1,
+      "within_ms": 3000
+    }
+  ]
+}

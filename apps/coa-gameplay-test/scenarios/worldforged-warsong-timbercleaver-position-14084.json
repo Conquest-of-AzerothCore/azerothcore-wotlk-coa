@@ -1,0 +1,112 @@
+{
+  "schema": 1,
+  "name": "Worldforged Warsong Timbercleaver stands at its corrected spot (#14084)",
+  "contract": "#14084 reported the Warsong Timbercleaver pickup (gameobject entry 90392, guid 6942404) in The Barrens out of place. 2026_09_23_05 moved it 40.5 yd up the cliff to a whole-percent realm-map marker. rev_20261213_45 sets it to (1049.73, -2104.75, 124.552) from the first-pass row 6900943. That is the realm-dump height of object 90392, on the log pile of the covered wagon the report names. The log pile has no collision, so the ground gap reads the terrain 1.4 yd below and the wagon cover lies 2 yd above. Expected: the pickup stands there and opens with loot.",
+  "timeout_ms": 60000,
+  "location": {
+    "map": 1,
+    "x": 1047.2,
+    "y": -2104.75,
+    "z": 123.6,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 2,
+      "class": 1,
+      "level": 30
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the pickup is in the area",
+      "actor": "p",
+      "metric": "nearby_gameobject_count",
+      "entry": 90392,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the pickup stands at its corrected spot instead of 42.56 yd away",
+      "actor": "p",
+      "metric": "spawn_distance",
+      "x": 1049.73,
+      "y": -2104.75,
+      "z": 124.552,
+      "max": 0.3,
+      "guid": 6942404,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "assert",
+      "label": "it rests at the wagon load height, 1.4 yd over the terrain",
+      "actor": "p",
+      "metric": "spawn_ground_gap",
+      "min": 1.2,
+      "max": 1.6,
+      "guid": 6942404,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "assert",
+      "label": "the wagon cover leaves room above it",
+      "actor": "p",
+      "metric": "spawn_headroom",
+      "min": 1.5,
+      "guid": 6942404,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "assert",
+      "label": "it is not under water",
+      "actor": "p",
+      "metric": "spawn_submerged",
+      "equals": 0,
+      "guid": 6942404,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 642,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "p",
+      "spell": 3365,
+      "target_gameobject": 90392
+    },
+    {
+      "action": "wait",
+      "ms": 5500
+    },
+    {
+      "action": "assert",
+      "label": "the pickup is within reach and opens",
+      "actor": "p",
+      "metric": "cast_failure",
+      "spell": 3365,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "its loot is shown",
+      "actor": "p",
+      "metric": "loot_count",
+      "min": 1,
+      "within_ms": 3000
+    }
+  ]
+}

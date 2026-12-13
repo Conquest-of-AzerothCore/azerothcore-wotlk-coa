@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "name": "Worldforged Apprentice Staff stands above the ground in Deathknell (#15151)",
+  "contract": "#15151 reported the Deathknell Apprentice Staff pickup (gameobject entry 95670, guid 6940065) clipping into the ground. 2026_09_23_05 moved it 2.3 yd to a realm-map marker and kept the terrain height of the old spot, so it stood 0.19 yd below the slope. The fix restores the realm dump's own record (2007.390, 1782.010, 112.628), 0.23 yd above the terrain. Expected: the staff stands on its realm spot, not sunk into the ground, and opens with loot.",
+  "timeout_ms": 60000,
+  "location": { "map": 0, "x": 2009.0, "y": 1782.0, "z": 112.6, "o": 0 },
+  "players": [ { "id": "p", "race": 5, "class": 1, "level": 5 } ],
+  "steps": [
+    { "action": "set_phase", "actor": "p", "value": 1 },
+    { "action": "wait", "ms": 3000 },
+    { "action": "assert", "label": "SETUP: the pickup is in the area", "actor": "p", "metric": "nearby_gameobject_count", "entry": 95670, "equals": 1 },
+    { "action": "assert", "label": "DISCRIMINATING: the staff stands on the realm dump's spot instead of 2.3 yd away", "actor": "p", "metric": "spawn_distance", "x": 2007.390, "y": 1782.010, "z": 112.628, "max": 0.3, "guid": 6940065, "spawn_type": "gameobject" },
+    { "action": "assert", "label": "DISCRIMINATING: it is above the ground, not sunk 0.19 yd into it", "actor": "p", "metric": "spawn_ground_gap", "min": -0.05, "max": 0.5, "guid": 6940065, "spawn_type": "gameobject" },
+    { "action": "set_aura", "actor": "p", "spell": 642, "stacks": 1 },
+    { "action": "cast", "actor": "p", "spell": 3365, "target_gameobject": 95670 },
+    { "action": "wait", "ms": 5500 },
+    { "action": "assert", "label": "the pickup is within reach and opens", "actor": "p", "metric": "cast_failure", "spell": 3365, "equals": 0 },
+    { "action": "assert", "label": "its loot is shown", "actor": "p", "metric": "loot_count", "min": 1, "within_ms": 3000 }
+  ]
+}

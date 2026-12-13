@@ -1,0 +1,91 @@
+{
+  "schema": 1,
+  "name": "Worldforged Embrace of the Fifth sits on the floor instead of in it (#15693)",
+  "contract": "#15693 reported the Embrace of the Fifth pickup (entry 254318, guid 6940427) partly in the ground in the Ruins of Alterac. Its origin was on the basement floor (145.367), but the wand model hangs 0.149 yd below its origin. The fix raises it by that drop to 145.516. Expected: the origin is about 0.15 yd above the floor and the pickup opens.",
+  "timeout_ms": 60000,
+  "location": {
+    "map": 0,
+    "x": 478.037,
+    "y": -218.922,
+    "z": 145.867,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 12,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "SETUP: the pickup is in the area",
+      "metric": "nearby_gameobject_count",
+      "entry": 254318,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "DISCRIMINATING: the origin is raised by the wand's drop, not on the floor",
+      "metric": "spawn_ground_gap",
+      "min": 0.1,
+      "max": 0.4,
+      "guid": 6940427,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "the pickup is not under water",
+      "metric": "spawn_submerged",
+      "equals": 0,
+      "guid": 6940427,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 642,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "p",
+      "spell": 3365,
+      "target_gameobject": 254318
+    },
+    {
+      "action": "wait",
+      "ms": 5500
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "the pickup is within reach and opens",
+      "metric": "cast_failure",
+      "spell": 3365,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "its loot is shown",
+      "metric": "loot_count",
+      "min": 1,
+      "within_ms": 3000
+    }
+  ]
+}

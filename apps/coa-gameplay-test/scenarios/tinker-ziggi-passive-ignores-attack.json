@@ -1,0 +1,116 @@
+{
+  "schema": 1,
+  "name": "Tinker ZIGGI-6K respects Passive stance on Gear Toss and ignores out-of-range right-clicks",
+  "contract": [
+    "ZIGGI-6K (500481) in Defensive stance must ignore an out-of-range right-click 25 yards away.",
+    "When set to Passive stance (pet_stance 0), ZIGGI-6K must cast zero automatic Gear Toss (520375) even while the Tinker swings in melee at an adjacent dummy.",
+    "When switched back to Defensive stance (pet_stance 1), a genuine Tinker melee attack in range triggers Gear Toss (520375)."
+  ],
+  "timeout_ms": 90000,
+  "location": { "map": 1, "x": -2712.6, "y": 19.0, "z": 14.5, "o": 0 },
+  "players": [
+    {
+      "id": "z",
+      "race": 1,
+      "class": 28,
+      "level": 80,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000,
+      "spell_hit_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "far_dummy",
+      "owner": "z",
+      "entry": 299,
+      "faction": 14,
+      "level": 80,
+      "health": 1000000,
+      "distance": 25,
+      "stationary": true
+    },
+    {
+      "id": "melee_dummy",
+      "owner": "z",
+      "entry": 299,
+      "faction": 14,
+      "level": 80,
+      "health": 1000000,
+      "dx": 3,
+      "dy": 0,
+      "stationary": true
+    },
+    {
+      "id": "melee_dummy2",
+      "owner": "z",
+      "entry": 299,
+      "faction": 14,
+      "level": 80,
+      "health": 1000000,
+      "dx": 3,
+      "dy": 1,
+      "stationary": true
+    }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let login hooks and scaling settle", "ms": 3000 },
+    { "action": "learn", "actor": "z", "spell": 92140 },
+    { "action": "learn", "actor": "z", "spell": 524840 },
+    { "action": "cast", "label": "Build: ZIGGI-6K", "actor": "z", "spell": 524840 },
+    { "action": "assert", "label": "SETUP: ZIGGI-6K is out", "actor": "z", "metric": "pet_entry", "equals": 500481, "within_ms": 9000 },
+    { "action": "assert", "label": "SETUP: ZIGGI-6K starts Defensive", "actor": "z", "metric": "pet_react_state", "equals": 1, "within_ms": 3000 },
+    { "action": "snapshot", "actor": "far_dummy", "metric": "health", "save_as": "far0" },
+    { "action": "snapshot", "actor": "z", "metric": "spell_go_count", "spell": 520375, "pet": true, "save_as": "gears0" },
+    { "action": "attack", "label": "Right-click distant dummy 25 yards away while Defensive", "actor": "z", "target": "far_dummy" },
+    { "action": "wait", "ms": 3500 },
+    { "action": "assert", "label": "DISCRIMINATING: distant dummy stays out of combat", "actor": "far_dummy", "metric": "combat", "equals": 0 },
+    { "action": "assert", "label": "DISCRIMINATING: distant dummy is untouched", "actor": "far_dummy", "metric": "health", "relative_to": "far0", "equals": 0 },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Defensive ZIGGI-6K casts zero Gear Toss on out-of-range right-click",
+      "actor": "z",
+      "metric": "spell_go_count",
+      "spell": 520375,
+      "pet": true,
+      "relative_to": "gears0",
+      "equals": 0
+    },
+    { "action": "stop_attack", "actor": "z" },
+    { "action": "pet_stance", "label": "Set ZIGGI-6K to Passive", "actor": "z", "stance": 0 },
+    { "action": "wait", "ms": 2000 },
+    { "action": "assert", "label": "SETUP: ZIGGI-6K stays Passive", "actor": "z", "metric": "pet_react_state", "equals": 0 },
+    { "action": "snapshot", "actor": "melee_dummy", "metric": "health", "save_as": "melee0" },
+    { "action": "attack", "label": "Tinker swings at adjacent dummy while ZIGGI-6K is Passive", "actor": "z", "target": "melee_dummy" },
+    { "action": "wait", "ms": 4000 },
+    { "action": "assert", "label": "SETUP: Tinker genuinely lands melee swings while ZIGGI-6K is Passive", "actor": "melee_dummy", "metric": "health", "relative_to": "melee0", "max": -1 },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Passive ZIGGI-6K casts zero automatic Gear Toss",
+      "actor": "z",
+      "metric": "spell_go_count",
+      "spell": 520375,
+      "pet": true,
+      "relative_to": "gears0",
+      "equals": 0
+    },
+    { "action": "set_health", "label": "Finish melee_dummy while Tinker is swinging", "actor": "melee_dummy", "value": 1 },
+    { "action": "assert", "label": "SETUP: Tinker exits combat", "actor": "z", "metric": "combat", "equals": 0, "within_ms": 8000 },
+    { "action": "stop_attack", "actor": "z" },
+    { "action": "pet_stance", "label": "Set ZIGGI-6K back to Defensive", "actor": "z", "stance": 1 },
+    { "action": "wait", "ms": 2000 },
+    { "action": "assert", "label": "SETUP: ZIGGI-6K is Defensive", "actor": "z", "metric": "pet_react_state", "equals": 1 },
+    { "action": "attack", "label": "CONTROL: real melee swing with Defensive ZIGGI-6K", "actor": "z", "target": "melee_dummy2" },
+    {
+      "action": "assert",
+      "label": "CONTROL: Defensive ZIGGI-6K casts Gear Toss on real owner melee attack",
+      "actor": "z",
+      "metric": "spell_go_count",
+      "spell": 520375,
+      "pet": true,
+      "relative_to": "gears0",
+      "min": 1,
+      "within_ms": 6000
+    }
+  ]
+}

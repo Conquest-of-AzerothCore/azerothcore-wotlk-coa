@@ -8,6 +8,7 @@
 #include "SpellMgr.h"
 #include "SpellScript.h"
 #include "TemporarySummon.h"
+#include <algorithm>
 #include <array>
 #include <vector>
 
@@ -18,7 +19,8 @@ enum FalconstrikeSpells : uint32
     SPELL_FALCONSTRIKE_TALENT = 573060,
     SPELL_FALCONSTRIKE_COUNTER = 573248,
     SPELL_FALCONSTRIKE_READY = 573338,
-    SPELL_FALCONSTRIKE_SUMMON = 520588
+    SPELL_FALCONSTRIKE_SUMMON = 520588,
+    NPC_WAR_FALCON = 50393
 };
 
 constexpr std::array<uint32, 7> QuickShots = {500074, 572727, 572728, 572729, 572730, 572731, 572732};
@@ -154,8 +156,31 @@ public:
 
     void OnGuardianSummoned(Spell* spell, TempSummon* summon) override
     {
-        if (spell->GetSpellInfo()->Id == SPELL_FALCONSTRIKE_SUMMON && summon)
+        if (!spell || !spell->GetSpellInfo() || !summon)
+            return;
+        if (spell->GetSpellInfo()->Id == SPELL_FALCONSTRIKE_SUMMON)
             summon->SetReactState(REACT_DEFENSIVE);
+        if (summon->GetEntry() != NPC_WAR_FALCON)
+            return;
+        Player* owner = summon->GetOwner() ? summon->GetOwner()->ToPlayer() : nullptr;
+        if (!owner || owner->getClass() != CLASS_RANGER)
+            return;
+        std::list<Creature*> falcons;
+        owner->GetAllMinionsByEntry(falcons, summon->GetEntry());
+        std::vector<TempSummon*> active;
+        active.reserve(falcons.size());
+        for (Creature* creature : falcons)
+            if (creature && creature != summon && creature->IsInWorld() && creature->IsAlive())
+                if (TempSummon* existing = creature->ToTempSummon())
+                    if (existing->GetSummonType() != TEMPSUMMON_DESPAWNED)
+                        active.push_back(existing);
+        std::sort(active.begin(), active.end(), [](TempSummon const* a, TempSummon const* b)
+        {
+            return a->GetGUID().GetCounter() < b->GetGUID().GetCounter();
+        });
+        constexpr size_t MaxWarFalcons = 6;
+        for (size_t i = 0; i + MaxWarFalcons <= active.size(); ++i)
+            active[i]->UnSummon();
     }
 };
 }

@@ -8,7 +8,7 @@
     { "id": "n", "race": 5, "class": 23, "level": 60, "spell_power": 1000, "spell_hit_rating": 10000 }
   ],
   "creatures": [
-    { "id": "golem", "owner": "n", "entry": 36, "level": 60, "health": 5000000, "distance": 6 }
+    { "id": "golem", "owner": "n", "entry": 36, "level": 60, "health": 5000000, "distance": 3 }
   ],
   "steps": [
     { "action": "wait", "label": "Let spawn AI and the Life Force aura settle", "ms": 3000 },

@@ -1,4 +1,5 @@
 /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
+#include "AscensionAreaPoolCap.h"
 #include "Player.h"
 #include "ScriptMgr.h"
 #include "Spell.h"
@@ -31,7 +32,8 @@ enum PrimalistSecondarySpells : uint32
     SPELL_WILDCLAW_OFFHAND = 504240,
     SPELL_BOON_OF_THE_BEAR = 500939,
     SPELL_STONE_GRIP = 800145,
-    SPELL_ELEMENTAL_CASCADE_HEAL = 570051
+    SPELL_ELEMENTAL_CASCADE_HEAL = 570051,
+    SPELL_RAGING_EARTH = 681089
 };
 
 bool IsTerrasurge(uint32 id)
@@ -383,6 +385,39 @@ public:
         return player && player->getClass() == CLASS_WILDWALKER && power == POWER_RAGE;
     }
 };
+
+class primalist_raging_earth_pool_cap : public AllSpellScript
+{
+public:
+    primalist_raging_earth_pool_cap()
+        : AllSpellScript("primalist_raging_earth_pool_cap",
+            {ALLSPELLHOOK_ON_SPELL_CHECK_CAST, ALLSPELLHOOK_ON_BEFORE_EFFECTS})
+    {
+    }
+
+    static Position PoolPos(Spell const* spell, Unit const* caster)
+    {
+        if (spell->m_targets.HasDst())
+            return *spell->m_targets.GetDstPos();
+        return caster->GetPosition();
+    }
+
+    void OnSpellCheckCast(Spell* spell, bool strict, SpellCastResult& result) override
+    {
+        if (!strict || result != SPELL_CAST_OK || !spell || spell->GetSpellInfo()->Id != SPELL_RAGING_EARTH)
+            return;
+        Unit* caster = spell->GetCaster();
+        if (caster && AscensionAreaPool::HasFreshOverlap(caster, PoolPos(spell, caster), SPELL_RAGING_EARTH, 2.5f, 1200))
+            result = SPELL_FAILED_DONT_REPORT;
+    }
+
+    void OnSpellBeforeEffects(Spell* spell, Unit* caster, SpellInfo const* info) override
+    {
+        if (!spell || !caster || !info || info->Id != SPELL_RAGING_EARTH)
+            return;
+        AscensionAreaPool::PreparePool(caster, PoolPos(spell, caster), SPELL_RAGING_EARTH, 4, 2.5f, 0);
+    }
+};
 }
 
 void AddSC_AscensionPrimalistSecondary()
@@ -391,6 +426,7 @@ void AddSC_AscensionPrimalistSecondary()
     new primalist_resources();
     new primalist_volcanic_targets();
     new primalist_secondary_metadata();
+    new primalist_raging_earth_pool_cap();
     RegisterSpellScript(aura_ascension_volcanic_blast);
     RegisterSpellScript(spell_ascension_totem_warrior);
     RegisterSpellScript(aura_ascension_natures_blessing);

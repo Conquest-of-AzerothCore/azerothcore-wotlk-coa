@@ -1,0 +1,172 @@
+{
+  "schema": 1,
+  "name": "Void's Binding Swimwear hands out its eleven armor pieces",
+  "contract": "Void's Binding Swimwear (279480) had no ethereal_bazaar_set_cache rows, no ScriptName and no source, so the set could not be collected. Item set 19287 has eleven armor pieces (278762-278772; item_template InventoryType gives each slot): one head, three chest variants, two waist variants, two legs variants, feet, wrists and hands. rev_20261212_20 binds item_ethereal_set_cache, lists all eleven and adds the cache to ethereal_bazaar_pool. Void's Binding Ribbon 612251 is a summon item outside the item set and stays out. Expected: opening 279480 hands out each of the eleven pieces once, not the Ribbon, and consumes the box. The Bazaar rotation is random, so the pool row is not asserted here.",
+  "timeout_ms": 60000,
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 29,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let login hooks settle",
+      "ms": 3000
+    },
+    {
+      "action": "add_item",
+      "actor": "p",
+      "item": 279480
+    },
+    {
+      "action": "add_item",
+      "label": "An 18-slot bag for the eleven pieces",
+      "actor": "p",
+      "item": 14156
+    },
+    {
+      "action": "equip",
+      "actor": "p",
+      "item": 14156,
+      "slot": 19
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: at least eleven slots are free",
+      "actor": "p",
+      "metric": "free_inventory_slots",
+      "min": 11
+    },
+    {
+      "action": "use_item",
+      "label": "Open Void's Binding Swimwear",
+      "actor": "p",
+      "item": 279480,
+      "spell": 60034
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "the box opens without being refused",
+      "actor": "p",
+      "metric": "cast_failure",
+      "spell": 60034,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Void's Binding Shade (head) 278768 is handed out",
+      "actor": "p",
+      "metric": "item_count",
+      "item": 278768,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Void's Binding Halter Top (chest) 278766 is handed out",
+      "actor": "p",
+      "metric": "item_count",
+      "item": 278766,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Void's Binding Covering (chest) 278771 is handed out",
+      "actor": "p",
+      "metric": "item_count",
+      "item": 278771,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Void's Binding Garment (chest) 278772 is handed out",
+      "actor": "p",
+      "metric": "item_count",
+      "item": 278772,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Void's Binding Gem (waist) 278765 is handed out",
+      "actor": "p",
+      "metric": "item_count",
+      "item": 278765,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Void's Binding Sash (waist) 278770 is handed out",
+      "actor": "p",
+      "metric": "item_count",
+      "item": 278770,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Void's Binding Briefs (legs) 278764 is handed out",
+      "actor": "p",
+      "metric": "item_count",
+      "item": 278764,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Void's Binding Shorts (legs) 278769 is handed out",
+      "actor": "p",
+      "metric": "item_count",
+      "item": 278769,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Void's Binding Anklets (feet) 278767 is handed out",
+      "actor": "p",
+      "metric": "item_count",
+      "item": 278767,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Void's Binding Bands (wrists) 278762 is handed out",
+      "actor": "p",
+      "metric": "item_count",
+      "item": 278762,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Void's Binding Wraps (hands) 278763 is handed out",
+      "actor": "p",
+      "metric": "item_count",
+      "item": 278763,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "Void's Binding Ribbon 612251, a summon item, is not part of the armor set",
+      "actor": "p",
+      "metric": "item_count",
+      "item": 612251,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "the box itself is consumed",
+      "actor": "p",
+      "metric": "item_count",
+      "item": 279480,
+      "equals": 0
+    }
+  ]
+}

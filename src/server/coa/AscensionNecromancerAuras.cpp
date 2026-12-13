@@ -185,7 +185,8 @@ class aura_ascension_necromancer_lifecycle : public AuraScript
         if (id == 561138 && effect->GetEffIndex() == 0)
         {
             PreventDefaultAction();
-            Summon(player, 561316, player->GetVictim(), player->GetPosition());
+            Unit* victim = player->GetVictim();
+            Summon(player, 561316, victim && player->IsInCombatWith(victim) ? victim : nullptr, player->GetPosition());
             player->EnergizeBySpell(player, id, 300, POWER_RUNIC_POWER);
         }
         if (id == 704676 && player->HasAura(500981))

@@ -555,8 +555,11 @@ private:
     Unit* OwnerTarget(Player* owner) const
     {
         Unit* target = owner->GetVictim();
+        if (target && !owner->IsInCombatWith(target))
+            target = nullptr;
         if (!target)
-            target = owner->GetSelectedUnit();
+            if (Unit* selected = owner->GetSelectedUnit(); selected && owner->IsInCombatWith(selected))
+                target = selected;
         if (!target || !me->IsValidAttackTarget(target))
         {
             Unit* nearest = me->SelectNearestTarget(SpectralReaperSearchRange);
