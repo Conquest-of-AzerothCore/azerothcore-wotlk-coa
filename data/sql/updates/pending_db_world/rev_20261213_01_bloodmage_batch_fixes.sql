@@ -96,7 +96,6 @@ INSERT INTO `coa_client_spell_description` (`ID`, `Description`, `ToolTip`) VALU
 DELETE FROM `spell_group` WHERE `id` = 2114001;
 INSERT INTO `spell_group` (`id`, `spell_id`) VALUES
 (2114001, 706630),
-(2114001, 707340),
 (2114001, 680299),
 (2114001, 572400),
 (2114001, 572404);

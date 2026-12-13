@@ -5,8 +5,8 @@
     "#13184: spell_ascension_bloodmage_lunge lacked an OnCheckCast path/LOS gate, letting Lunge 500126 launch",
     "through obstacles or off ledges. CheckJumpPath now verifies line of sight and PathGenerator pathability to",
     "the behind-target landing point. Standing on the Crossroads watchtower facing the solid tower wall/ledge",
-    "at a blocked target 13.89 yd past the wall causes a cast failure (47-56), while casting in the open",
-    "Northshire Abbey courtyard against a summoned Harvest Golem 15 yd away succeeds."
+    "at a blocked target 13.89 yd past the wall causes cast failure 56 (SPELL_FAILED_NOPATH), while casting in",
+    "the open Northshire Abbey courtyard against a summoned Harvest Golem 15 yd away succeeds."
   ],
   "timeout_ms": 60000,
   "location": { "map": 1, "x": -514.459, "y": -2597.648, "z": 129.469, "o": 5.74213 },
@@ -39,15 +39,24 @@
       "min": 8.0,
       "max": 29.0
     },
+    {
+      "action": "assert",
+      "label": "SETUP: Crossroads tower parapet leaves clear line of sight so stock LoS does not short-circuit",
+      "actor": "blocked",
+      "metric": "point_line_of_sight",
+      "x": -514.459,
+      "y": -2597.648,
+      "z": 129.469,
+      "equals": 1
+    },
     { "action": "cast", "actor": "bm", "spell": 500126, "target": "blocked", "label": "Target is behind the Crossroads tower wall and off the tower ledge" },
     {
       "action": "assert",
-      "label": "DISCRIMINATING (#13184): Lunge rejects target behind wall/ledge (LOS=47 or NoPath=56)",
+      "label": "DISCRIMINATING (#13184): Lunge rejects target behind wall/ledge via CheckJumpPath (SPELL_FAILED_NOPATH=56)",
       "actor": "bm",
       "metric": "cast_failure",
       "spell": 500126,
-      "min": 47,
-      "max": 56
+      "equals": 56
     },
     { "action": "teleport", "actor": "bm", "map": 0, "x": -8917.41, "y": -115.853, "z": 82.3711, "o": 0 },
     { "action": "wait", "ms": 1500 },

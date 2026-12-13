@@ -569,10 +569,9 @@ struct npc_ascension_animated_blood : public ScriptedAI
                             0.0001859597762293 * level * level;
                         int32 const base = strike->Effects[EFFECT_0].BasePoints +
                             (strike->Effects[EFFECT_0].DieSides ? 1 : 0);
-                        int32 const dieOffset = strike->Effects[EFFECT_0].DieSides == 1 ? 1 : 0;
                         int32 const damage = int32(double(base) * factor) + int32(sp * 0.4f + ap * 0.15f);
                         me->CastCustomSpell(SPELL_BLOOD_STRIKE, SPELLVALUE_BASE_POINT0,
-                            damage - dieOffset, victim, true);
+                            damage, victim, true);
                     }
         }
         else
@@ -644,7 +643,8 @@ void EnsureHunterAndHuntedBloodgale(Player* player)
 
 bool IsBloodgaleArmed(Player const* player)
 {
-    BloodgaleArmedState const* state = player ? player->CustomData.Get<BloodgaleArmedState>(BloodgaleArmedKey) : nullptr;
+    BloodgaleArmedState const* state =
+        player ? player->CustomData.Get<BloodgaleArmedState>(BloodgaleArmedKey) : nullptr;
     return state && state->Armed;
 }
 
@@ -2040,7 +2040,7 @@ class spell_ascension_bloodmage_bloodgale : public SpellScript
         Unit* caster = GetCaster();
         if (!caster)
             return;
-        Map* map = caster->GetMap();
+        Map* map = caster->FindMap();
         if (!map)
             return;
         float const dist = GetSpellInfo()->Effects[EFFECT_1].CalcRadius(caster);
@@ -2094,7 +2094,8 @@ class spell_ascension_bloodmage_bloodgale : public SpellScript
                 {
                     destX = colX;
                     destY = colY;
-                    float const groundZ = map->GetHeight(phasemask, destX, destY, start.GetPositionZ() + 2.0f, true, 10.0f);
+                    float const groundZ =
+                        map->GetHeight(phasemask, destX, destY, start.GetPositionZ() + 2.0f, true, 10.0f);
                     destZ = groundZ > INVALID_HEIGHT ? groundZ : start.GetPositionZ();
                 }
             }

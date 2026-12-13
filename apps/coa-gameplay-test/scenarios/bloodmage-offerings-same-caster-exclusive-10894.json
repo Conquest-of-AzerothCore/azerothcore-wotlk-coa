@@ -3,9 +3,10 @@
   "name": "Bloodmage Offerings allow one per caster per target and stack across casters (#10894)",
   "contract": [
     "#10894 + Q-bm-8: spell_group 2114001 (stack_rule 2 EXCLUSIVE_FROM_SAME_CASTER) groups Sanguinary Offering",
-    "(706630 chain + 707340), Greater Sanguinary Offering (680299), Bloodsoaked Offering (572400 chain), and",
-    "Greater Bloodsoaked Offering (572404). Casting a second Offering on an ally replaces the same caster's",
-    "previous Offering while allowing two different Bloodmages to maintain distinct Offerings on the same ally."
+    "(706630 chain, covering rank 6 707340), Greater Sanguinary Offering (680299), Bloodsoaked Offering",
+    "(572400 chain), and Greater Bloodsoaked Offering (572404). Casting a second Offering on an ally replaces",
+    "the same caster's previous Offering while allowing two different Bloodmages to maintain distinct Offerings",
+    "on the same ally."
   ],
   "timeout_ms": 90000,
   "players": [

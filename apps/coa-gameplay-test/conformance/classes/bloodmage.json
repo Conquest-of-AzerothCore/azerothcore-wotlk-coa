@@ -28860,7 +28860,7 @@
       "tolerance": 0,
       "wait_ms": 600,
       "expire_ms": 500,
-      "observe_source": "AscensionBloodmageTalents.cpp teaches standalone Bloodgale 681310 when 807487 is known and arms it on Accursed Form 562572 expiry or cancel (#13928) instead of overwriting 562572. Control (807487 known without expiring 562572): 681310 cast fails with 0 hits; treatment (after 562572 expires in 30800 ms): 681310 casts cleanly for 1 hit. Paired with bloodgale_leech_sp, bloodgale_leech_ap, and bloodgale_teleport_back. Reference search 2026-11-26: coa-history (186 indexed logs, positive control 562572 Accursed Form 529 applies / 572855 Hemoburst 28 casts): 681310 Bloodgale 152 casts/hits in 11 logs; coabuildhub 807487 matches."
+      "observe_source": "AscensionBloodmageTalents.cpp teaches standalone Bloodgale 681310 when 807487 is known and arms it on Accursed Form 562572 expiry or cancel (#13928) instead of overwriting 562572. Control (before learning 807487): 681310 cast fails with 0 hits; treatment (after 562572 expires in 30800 ms): 681310 casts cleanly for 1 hit. Paired with bloodgale_leech_sp, bloodgale_leech_ap, and bloodgale_teleport_back. Reference search 2026-11-26: coa-history (186 indexed logs, positive control 562572 Accursed Form 529 applies / 572855 Hemoburst 28 casts): 681310 Bloodgale 152 casts/hits in 11 logs; coabuildhub 807487 matches."
     },
     {
       "spell": 807487,

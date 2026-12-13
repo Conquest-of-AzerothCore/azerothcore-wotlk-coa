@@ -469,10 +469,8 @@ public:
                 if (int32 increase = effect.CalcValue(player) - authored; increase > 0)
                     heal += uint64(damage) * uint64(increase) / 100;
             }
-            SpellInfo const* healInfo = sSpellMgr->GetSpellInfo(SPELL_VAMPIRIC_FANG_HEAL);
-            int32 const dieOffset = (healInfo && healInfo->Effects[EFFECT_0].DieSides == 1) ? 1 : 0;
             uint32 const maxInt = uint32(std::nextafter(float(std::numeric_limits<int32>::max()), 0.0f));
-            int32 const bp = int32(std::min<uint64>(heal, maxInt)) - dieOffset;
+            int32 const bp = int32(std::min<uint64>(heal, maxInt));
             player->CastCustomSpell(SPELL_VAMPIRIC_FANG_HEAL, SPELLVALUE_BASE_POINT0, bp, player, true);
         }
     }

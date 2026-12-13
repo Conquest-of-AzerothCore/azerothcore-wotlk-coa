@@ -53,6 +53,26 @@
       "spell": 572374,
       "target": "caster",
       "equals": 1
+    },
+    {
+      "action": "snapshot",
+      "label": "Vampiric Fang Shadow damage dealt",
+      "actor": "caster",
+      "metric": "spell_damage_total",
+      "spell": 553272,
+      "target": "dummy",
+      "save_as": "vf_dmg"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING (#15308): logged 572374 heal equals 100% of Vampiric Fang damage (no off-by-one)",
+      "actor": "caster",
+      "metric": "spell_heal_total",
+      "spell": 572374,
+      "target": "caster",
+      "ratio_to": "vf_dmg",
+      "min": 1.0,
+      "max": 1.0
     }
   ]
 }

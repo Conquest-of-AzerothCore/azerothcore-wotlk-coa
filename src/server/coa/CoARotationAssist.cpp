@@ -164,21 +164,26 @@ namespace
         return false;
     }
 
+    bool IsSelfCenteredEnemyAoeEffect(SpellInfo const* info, SpellEffectInfo const& effect)
+    {
+        if (!effect.IsEffect())
+            return false;
+        bool const casterAnchor = effect.TargetA.GetTarget() == TARGET_SRC_CASTER ||
+            effect.TargetA.GetTarget() == TARGET_UNIT_CASTER ||
+            effect.TargetA.GetTarget() == TARGET_UNIT_SRC_AREA_ENEMY;
+        bool const enemyArea = effect.TargetA.GetTarget() == TARGET_UNIT_SRC_AREA_ENEMY ||
+            effect.TargetB.GetTarget() == TARGET_UNIT_SRC_AREA_ENEMY ||
+            (effect.TargetB.GetTarget() == TARGET_UNIT_DEST_AREA_ENEMY && info->GetMaxRange(false) == 0.0f);
+        return casterAnchor && enemyArea;
+    }
+
     bool IsSelfCenteredEnemyAoe(SpellInfo const* info)
     {
+        if (!info)
+            return false;
         for (SpellEffectInfo const& effect : info->Effects)
-        {
-            if (!effect.IsEffect())
-                continue;
-            bool const casterAnchor = effect.TargetA.GetTarget() == TARGET_SRC_CASTER ||
-                effect.TargetA.GetTarget() == TARGET_UNIT_CASTER ||
-                effect.TargetA.GetTarget() == TARGET_UNIT_SRC_AREA_ENEMY;
-            bool const enemyArea = effect.TargetA.GetTarget() == TARGET_UNIT_SRC_AREA_ENEMY ||
-                effect.TargetB.GetTarget() == TARGET_UNIT_SRC_AREA_ENEMY ||
-                (effect.TargetB.GetTarget() == TARGET_UNIT_DEST_AREA_ENEMY && info->GetMaxRange(false) == 0.0f);
-            if (casterAnchor && enemyArea)
+            if (IsSelfCenteredEnemyAoeEffect(info, effect))
                 return true;
-        }
         return false;
     }
 
@@ -186,17 +191,19 @@ namespace
     {
         float radius = 0.0f;
         for (SpellEffectInfo const& effect : info->Effects)
-            if (effect.IsEffect())
+            if (IsSelfCenteredEnemyAoeEffect(info, effect))
                 radius = std::max(radius, effect.CalcRadius(caster));
         return radius;
     }
 
     bool Allowed(SpellInfo const* info, bool healing)
     {
+        if (!info)
+            return false;
         uint32 const disallowed = TARGET_FLAG_ITEM | TARGET_FLAG_TRADE_ITEM | TARGET_FLAG_GAMEOBJECT |
             TARGET_FLAG_GAMEOBJECT_ITEM |
             (!healing && IsSelfCenteredEnemyAoe(info) ? 0u : uint32(TARGET_FLAG_DEST_LOCATION));
-        return info && (healing ? Heals(info) :
+        return (healing ? Heals(info) :
             DealsDamage(info) && !info->IsPositive() &&
             (info->NeedsExplicitUnitTarget() || IsSelfCenteredEnemyAoe(info))) &&
             !info->IsPassive() && !info->IsAutoRepeatRangedSpell() &&
@@ -387,7 +394,8 @@ namespace
                 if (!healing && chosen &&
                     (chosen->HasAttribute(SPELL_ATTR1_INITIATE_COMBAT) ||
                      chosen->DmgClass == SPELL_DAMAGE_CLASS_MELEE) &&
-                    player->IsWithinMeleeRange(target) && player->GetVictim() != target)
+                    player->IsWithinMeleeRange(target) &&
+                    (player->GetVictim() != target || !player->HasUnitState(UNIT_STATE_MELEE_ATTACKING)))
                     player->Attack(target, true);
 
                 SpellCastTargets targets;

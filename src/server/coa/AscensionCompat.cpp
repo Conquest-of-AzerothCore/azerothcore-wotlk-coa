@@ -1266,7 +1266,7 @@ public:
         uint32 learned = 0;
         for (AscensionCompatData::TaughtAbility const* entry : cls->taughtAbilities)
         {
-            bool const allowed = specializationId == entry->SpecId &&
+            bool const allowed = (!entry->SpecId || specializationId == entry->SpecId) &&
                 player->GetLevel() >= entry->RequiredLevel && player->HasSpell(entry->ParentSpellId);
             if (!allowed)
             {
@@ -1289,7 +1289,8 @@ public:
             bool replacedOriginalOwned = false;
             for (AscensionCompatData::TalentReplacement const* replacement : cls->talentReplacements)
             {
-                if (replacement->ClassId != entry->ClassId || replacement->SpecId != specializationId ||
+                if (replacement->ClassId != entry->ClassId ||
+                    (replacement->SpecId && replacement->SpecId != specializationId) ||
                     replacement->ParentSpellId != entry->ParentSpellId)
                     continue;
                 for (auto const& rank : replacement->Ranks)
@@ -1448,7 +1449,8 @@ public:
                     continue;
                 bool originalOwned = false;
                 for (AscensionCompatData::TalentReplacement const* rep : cls->talentReplacements)
-                    if (rep->ClassId == taught->ClassId && rep->SpecId == specializationId &&
+                    if (rep->ClassId == taught->ClassId &&
+                        (!rep->SpecId || rep->SpecId == specializationId) &&
                         rep->ParentSpellId == taught->ParentSpellId)
                         for (auto const& rank : rep->Ranks)
                             if (rank.SpellId == id)
@@ -1490,7 +1492,12 @@ public:
             {
                 return pair.second == id && player->GetTemporarySpellReplacement(pair.first) != id;
             });
-            if (newlyReplaced && player->GetSpellMap().find(id) != player->GetSpellMap().end())
+            bool const alreadyReplacing = std::any_of(player->GetSpellMap().begin(), player->GetSpellMap().end(),
+                [player, id](auto const& entry)
+                {
+                    return player->GetTemporarySpellReplacement(entry.first) == id;
+                });
+            if (newlyReplaced && !alreadyReplacing && player->GetSpellMap().find(id) != player->GetSpellMap().end())
                 player->removeSpell(id, SPEC_MASK_ALL, true);
 
             if (player->GetSpellMap().find(id) == player->GetSpellMap().end())
