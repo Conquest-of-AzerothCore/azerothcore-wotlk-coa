@@ -22,19 +22,6 @@ TEST(WinterVeilAmmunition, FrostbloomNeedsSpellVisuals)
     EXPECT_FALSE(ShowFrostbloom(9580125, 9580125, true, false));
 }
 
-TEST(WinterVeilAmmunition, FrostbloomVisualIsASmallIceLance)
-{
-    constexpr auto visual = FrostbloomVisual();
-    EXPECT_EQ(visual[0], FrostbloomRelease);
-    EXPECT_EQ(visual[1], 372u);
-    EXPECT_EQ(visual[2], 2971u);
-    EXPECT_EQ(visual[3], 4991u);
-    EXPECT_EQ(visual[7], 1u);
-    EXPECT_EQ(visual[8], 4202u);
-    EXPECT_EQ(visual[10], 1u);
-    EXPECT_EQ(visual[16], 0xFFFFFFFFu);
-}
-
 TEST(WinterVeilAmmunition, OnlyShootAndAutoShotUseSeasonalAmmunition)
 {
     EXPECT_TRUE(IsWinterVeilShot(3018));
@@ -58,11 +45,4 @@ TEST(WinterVeilAmmunition, SeasonalAmmunitionFollowsTheShownWeapon)
     EXPECT_EQ(WinterVeilDisplay(1777159, 9580120, false), 0u);
     EXPECT_EQ(WinterVeilDisplay(9580122, 1777170, false), 958047u);
     EXPECT_EQ(WinterVeilDisplay(1777170, 0, true), 0u);
-}
-
-TEST(WinterVeilAmmunition, ViewersWithoutTheStreamedRowSeeThePlainWandShot)
-{
-    EXPECT_EQ(WandSpellForViewer(FrostbloomRelease, true), FrostbloomRelease);
-    EXPECT_EQ(WandSpellForViewer(FrostbloomRelease, false), PlainWandShot);
-    EXPECT_EQ(WandSpellForViewer(PlainWandShot, true), PlainWandShot);
 }

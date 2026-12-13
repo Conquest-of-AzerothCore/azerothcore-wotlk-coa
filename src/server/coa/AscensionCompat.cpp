@@ -50,9 +50,6 @@
 #include "MountDisplayFallback.h"
 #include "AscensionWitchHunterCompletion.h"
 #include "AscensionAmmunitionData.h"
-#include "CellImpl.h"
-#include "GridNotifiers.h"
-#include "GridNotifiersImpl.h"
 #include "AscensionAverageItemLevel.h"
 #include "AscensionPersonalBank.h"
 #include "AscensionRealmLevelPurchase.h"
@@ -4692,17 +4689,6 @@ public:
              rows.SkillLineAbilities.size(), rows.ShapeshiftForms.size());
     IndexClientSpells();
     IndexClientSpellRanks();
-    if (!sSpellMgr->GetSpellInfo(AscensionAmmunition::FrostbloomRelease) &&
-        sObjectMgr->GetItemTemplate(AscensionAmmunition::FrostbloomItem))
-    {
-        _frostbloom = ReadClientSpellRow(AscensionDisplayPatch::Wand);
-        if (_frostbloom)
-        {
-            _frostbloom->Values[0] = AscensionAmmunition::FrostbloomRelease;
-            _frostbloom->Values[SPELL_WIRE_SLOT(SPELL_VISUAL_FIELD)] = AscensionAmmunition::FrostbloomRelease;
-            LOG_INFO("coa", "Prepared Frostbloom wand release {} for the display stream", _frostbloom->Values[0]);
-        }
-    }
     IndexAdvancementEntryIds();
   }
 
@@ -4911,8 +4897,6 @@ public:
     if (expired)
       SendPatchStream(player);
   }
-
-  bool HasFrostbloomRelease() const { return _frostbloom.has_value(); }
 
   void SendPatchStream(Player *player) {
     if (!ascensionCompatConfig.GetConfigValue<bool>(
@@ -5727,14 +5711,6 @@ private:
       bytes += SendRowPacket(player, packet);
     for (WorldPacket const& packet : rows.SpellVisualEffectNamePackets)
       bytes += SendRowPacket(player, packet);
-
-    if (_frostbloom)
-    {
-        constexpr auto visual = AscensionAmmunition::FrostbloomVisual();
-        bytes += SendRowPacket(player, BuildSpellVisualRowPacket(SMSG_PATCH_SPELL_VISUAL,
-            std::vector<uint32>(visual.begin(), visual.end())));
-        bytes += SendSpellRow(player, *_frostbloom);
-    }
 
     LOG_INFO("coa", "Streamed {} SpellVisual, {} SpellVisualKit, {} attach and {} effect rows to {}",
              rows.SpellVisualPackets.size(), rows.SpellVisualKitPackets.size(),
@@ -6821,7 +6797,6 @@ private:
   PreparedPatchRows _rows;
 
   std::mutex _clientSpellMutex;
-  std::optional<SpellPatchRow> _frostbloom;
   ClientSpellFile _clientSpells;
   std::unordered_map<uint32, std::optional<SpellPatchRow>> _clientSpellRows;
   std::unordered_map<uint32, uint32> _clientFirstRanks;
@@ -12733,34 +12708,10 @@ namespace AscensionDisplayPatch
 {
 uint32 WandReleaseSpell(Player* player)
 {
-    if (player && player->GetSession() && player->GetSession()->HasAscensionSpellVisualRows() &&
-        AscensionDisplayPatchService::Instance().HasFrostbloomRelease() &&
-        AscensionCollectionService::Instance().UsesFrostbloom(player))
+    if (player && AscensionCollectionService::Instance().UsesFrostbloom(player))
         return AscensionAmmunition::FrostbloomRelease;
 
     return Wand;
-}
-
-void SendWandRelease(Unit* caster, WorldPacket const& data, std::size_t spellIdPos)
-{
-    WorldPacket plain(data);
-    plain.put<uint32>(spellIdPos, AscensionAmmunition::PlainWandShot);
-    uint32 const castSpell = data.read<uint32>(spellIdPos);
-
-    std::vector<Player*> viewers;
-    float const range = caster->GetVisibilityRange();
-    Acore::AnyPlayerInObjectRangeCheck check(caster, range, false);
-    Acore::PlayerListSearcher<Acore::AnyPlayerInObjectRangeCheck> searcher(caster, viewers, check);
-    Cell::VisitObjects(caster, searcher, range);
-
-    for (Player* viewer : viewers)
-    {
-        if (viewer != caster && !viewer->HaveAtClient(caster))
-            continue;
-        bool const ready = viewer->GetSession() && viewer->GetSession()->HasAscensionSpellVisualRows();
-        uint32 const shown = AscensionAmmunition::WandSpellForViewer(castSpell, ready);
-        viewer->SendDirectMessage(shown == castSpell ? &data : &plain);
-    }
 }
 
 void ResendSkillLineAbilityRows(Player* player, uint32 spellId)

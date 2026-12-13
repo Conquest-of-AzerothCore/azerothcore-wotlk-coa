@@ -8,34 +8,10 @@ namespace AscensionAmmunition
 {
 inline constexpr std::uint32_t FrostbloomItem = 9580125;
 inline constexpr std::uint32_t FrostbloomRelease = 958048;
-inline constexpr std::uint32_t PlainWandShot = 5019;
-
-constexpr std::uint32_t WandSpellForViewer(std::uint32_t castSpell, bool viewerHasRows)
-{
-    return viewerHasRows ? castSpell : PlainWandShot;
-}
 
 constexpr bool ShowFrostbloom(std::uint32_t equipped, std::uint32_t visible, bool showTransmog, bool showVisuals)
 {
     return showVisuals && (showTransmog ? visible : equipped) == FrostbloomItem;
-}
-
-constexpr std::array<std::uint32_t, 32> FrostbloomVisual()
-{
-    std::array<std::uint32_t, 32> visual{};
-    constexpr std::uint32_t holdWand = 372;
-    constexpr std::uint32_t releaseWand = 2971;
-    constexpr std::uint32_t iceImpact = 4991;
-    constexpr std::uint32_t smallIceLance = 4202;
-    visual[0] = FrostbloomRelease;
-    visual[1] = holdWand;
-    visual[2] = releaseWand;
-    visual[3] = iceImpact;
-    visual[7] = 1;
-    visual[8] = smallIceLance;
-    visual[10] = 1;
-    visual[16] = 0xFFFFFFFFu;
-    return visual;
 }
 
 constexpr bool IsWinterVeilShot(std::uint32_t spell)

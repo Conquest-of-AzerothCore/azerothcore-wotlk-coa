@@ -5048,10 +5048,8 @@ void Spell::SendSpellGo()
 
     data << realCasterGUID;
     data << uint8(m_cast_count);                            // pending spell cast?
-    std::size_t const spellIdPos = data.wpos();
-    uint32 const goSpellId = m_spellInfo->Id == AscensionDisplayPatch::Wand
-        ? AscensionDisplayPatch::WandReleaseSpell(m_caster->ToPlayer()) : m_spellInfo->Id;
-    data << goSpellId;
+    data << (m_spellInfo->Id == AscensionDisplayPatch::Wand
+        ? AscensionDisplayPatch::WandReleaseSpell(m_caster->ToPlayer()) : m_spellInfo->Id);
     data << uint32(castFlags);                              // cast flags
     data << uint32(GameTime::GetGameTimeMS().count());                 // timestamp
 
@@ -5104,10 +5102,7 @@ void Spell::SendSpellGo()
         data << uint8(0);
     }
 
-    if (goSpellId != m_spellInfo->Id)
-        AscensionDisplayPatch::SendWandRelease(m_caster, data, spellIdPos);
-    else
-        m_caster->SendMessageToSet(&data, true);
+    m_caster->SendMessageToSet(&data, true);
 
     if (Map* map = m_caster->FindMap(); map && map->IsCombatLoggingEnabled())
     {
