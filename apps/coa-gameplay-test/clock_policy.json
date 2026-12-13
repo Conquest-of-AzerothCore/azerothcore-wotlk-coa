@@ -151,6 +151,7 @@
     "greench-heart-shrink": "Changes the process-global Greench tuning and drives the one active Greench through .greench console commands",
     "greench-spawn": "Summoning the Greench sets the process-global active boss that .greench commands and the schedule use",
     "greench-ground-wipe": "Changes the process-global Greench tuning and drives the one active Greench through .greench console commands",
-    "greench-wave-melee": "Changes the process-global Greench melee tuning"
+    "greench-wave-melee": "Changes the process-global Greench melee tuning",
+    "greench-wave-melee-damage-taken": "Changes the process-global Greench melee tuning"
   }
 }

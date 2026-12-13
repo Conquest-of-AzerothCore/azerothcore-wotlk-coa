@@ -24,6 +24,7 @@
 #include "TemporarySummon.h"
 #include "WorldScript.h"
 #include <cmath>
+#include <mutex>
 
 using namespace Acore::ChatCommands;
 using namespace Greench;
@@ -64,10 +65,26 @@ void SendPin(Player* player, std::string const& payload)
     player->SendDirectMessage(&packet);
 }
 
+std::mutex& ShownPinMutex()
+{
+    static std::mutex mutex;
+    return mutex;
+}
+
+std::string& ShownPinPayload()
+{
+    static std::string payload;
+    return payload;
+}
+
 void BroadcastPin(bool visible)
 {
-    PinShown() = visible;
     std::string const payload = PinPayload(LoadSettings(), visible);
+    {
+        std::lock_guard lock(ShownPinMutex());
+        ShownPinPayload() = visible ? payload : std::string();
+    }
+    PinShown() = visible;
     std::shared_lock lock(*HashMapHolder<Player>::GetLock());
     for (auto const& [guid, player] : ObjectAccessor::GetPlayers())
         if (player->IsInWorld())
@@ -295,6 +312,7 @@ public:
 
     static bool HandleTuneMelee(ChatHandler* handler, uint32 pct)
     {
+        pct = CoAGreench::ClampTunePct(pct);
         MeleeDamagePct() = pct;
         handler->PSendSysMessage("Greench melee damage: {}%.", pct);
         return true;
@@ -302,6 +320,7 @@ public:
 
     static bool HandleTuneSpells(ChatHandler* handler, uint32 pct)
     {
+        pct = CoAGreench::ClampTunePct(pct);
         SpellDamagePct() = pct;
         handler->PSendSysMessage("Greench spell damage: {}%.", pct);
         return true;
@@ -378,8 +397,13 @@ public:
 
     void OnPlayerLogin(Player* player) override
     {
-        if (PinShown())
-            SendPin(player, PinPayload(LoadSettings(), true));
+        std::string payload;
+        {
+            std::lock_guard lock(ShownPinMutex());
+            payload = ShownPinPayload();
+        }
+        if (!payload.empty())
+            SendPin(player, payload);
     }
 };
 

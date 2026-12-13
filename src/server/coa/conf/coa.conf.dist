@@ -1592,7 +1592,8 @@ CoA.WinterVeilGreench.HealthPerExtraPlayer = 1993200
 CoA.WinterVeilGreench.MinPlayers = 10
 # WarningMinutes: minutes before the landing that the server-wide announcement goes out.
 CoA.WinterVeilGreench.WarningMinutes = 20
-# IntervalHours: hours between landings, counted from midnight server time (3 = 00:00, 03:00, 06:00, ...).
+# IntervalHours: hours between landings, counted from midnight server time (3 = 00:00, 03:00, 06:00, ...). Must divide 24
+# (1, 2, 3, 4, 6, 8, 12 or 24); any other value falls back to 3.
 CoA.WinterVeilGreench.IntervalHours = 3
 # DespawnMinutes: minutes the Greench waits for a fight before he leaves again.
 CoA.WinterVeilGreench.DespawnMinutes = 60

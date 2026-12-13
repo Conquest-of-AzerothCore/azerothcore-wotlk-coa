@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "Winter Veil Greench: a raid wipe on the ground takes the Suspicious Presents away",
-  "contract": "Design wipe on the ground: Suspicious Presents (GO 9426002) the Greench drops among the raid in the ground phase belong to that pull. When the raid dies he leaves combat and the presents go with the reset, so nobody can take Festive Cheer from the old pull into the next one. The Candy Cane Lasso sacks (GO 9426001) at the Winter Veil trees stay for the retry.",
+  "contract": "Design wipe on the ground: Suspicious Presents (GO 9426002) the Greench drops among the raid in the ground phase belong to that pull. When the raid dies he leaves combat and the presents go with the reset, so nobody can take Festive Cheer from the old pull into the next one. The Candy Cane Lasso sacks (GO 9426001) at the Winter Veil trees stay for the retry. A participant who hits him and then runs 160 yards away does not keep the fight going: when the rest of the raid is dead he still resets.",
   "timeout_ms": 150000,
   "location": {
     "map": 1,
@@ -19,6 +19,12 @@
     },
     {
       "id": "p2",
+      "race": 2,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "runner",
       "race": 2,
       "class": 1,
       "level": 60
@@ -136,6 +142,58 @@
       "min": 1
     },
     {
+      "action": "set_health",
+      "actor": "runner",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_health_pct",
+      "actor": "runner",
+      "target": "greench",
+      "pct": 75
+    },
+    {
+      "action": "relocate",
+      "actor": "runner",
+      "dx": 20
+    },
+    {
+      "action": "relocate",
+      "actor": "runner",
+      "dx": 20
+    },
+    {
+      "action": "relocate",
+      "actor": "runner",
+      "dx": 20
+    },
+    {
+      "action": "relocate",
+      "actor": "runner",
+      "dx": 20
+    },
+    {
+      "action": "relocate",
+      "actor": "runner",
+      "dx": 20
+    },
+    {
+      "action": "relocate",
+      "actor": "runner",
+      "dx": 20
+    },
+    {
+      "action": "relocate",
+      "actor": "runner",
+      "dx": 20
+    },
+    {
+      "action": "relocate",
+      "actor": "runner",
+      "dx": 20
+    },
+    {
       "action": "die",
       "actor": "p1"
     },
@@ -146,7 +204,7 @@
     {
       "action": "assert",
       "actor": "greench",
-      "label": "CONTROL: with the raid dead the Greench leaves combat",
+      "label": "CONTROL: with the raid dead the Greench leaves combat although a participant is alive 160 yards away",
       "metric": "combat",
       "equals": 0,
       "within_ms": 30000

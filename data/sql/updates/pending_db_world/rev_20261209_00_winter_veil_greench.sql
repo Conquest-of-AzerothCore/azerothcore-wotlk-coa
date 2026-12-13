@@ -173,6 +173,3 @@ INSERT INTO `spell_script_names` (`spell_id`, `ScriptName`) VALUES
 (9426011, 'spell_greench_health_pct_damage'),
 (9426012, 'spell_greench_health_pct_damage'),
 (9426013, 'spell_greench_health_pct_damage');
-
-UPDATE `coa_client_vanity_collection` SET `BazaarTokenCost` = 0, `DonationPointCost` = 0, `SeasonalPointCost` = 0 WHERE `ItemID` = 173178;
-DELETE FROM `ethereal_bazaar_cache_pool` WHERE `cache_item` = 8950003 AND `reward_item` = 173178;

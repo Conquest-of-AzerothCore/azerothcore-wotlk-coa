@@ -795,11 +795,13 @@ private:
 
     void OnDespawn() override
     {
+        if (_phase != PHASE_DONE)
+            ReleaseEncounterActors();
         ReleaseArenaSpawns();
         DespawnLooseObjects();
     }
 
-    void DespawnAll()
+    void ReleaseEncounterActors()
     {
         ClearRaidAuras();
         if (Creature* sleigh = ObjectAccessor::GetCreature(*me, _sleighGuid))
@@ -807,6 +809,11 @@ private:
         if (Creature* winter = ObjectAccessor::GetCreature(*me, _winterGuid))
             winter->DespawnOrUnsummon();
         _summons.DespawnAll();
+    }
+
+    void DespawnAll()
+    {
+        ReleaseEncounterActors();
         _phase = PHASE_DONE;
         ReleaseArenaSpawns();
         DespawnLooseObjects();
@@ -909,9 +916,15 @@ private:
         std::vector<Player*> players;
         for (ThreatReference const* ref : me->GetThreatMgr().GetUnsortedThreatList())
             if (Player* player = ref->GetVictim()->ToPlayer())
-                if (player->IsAlive() && !player->IsGameMaster())
+                if (player->IsAlive() && !player->IsGameMaster() && InEncounter(player))
                     players.push_back(player);
         return players;
+    }
+
+    bool InEncounter(Player const* player) const
+    {
+        Position const& home = me->GetHomePosition();
+        return player->GetExactDist2d(home.GetPositionX(), home.GetPositionY()) <= ENCOUNTER_RADIUS;
     }
 
     std::vector<Player*> ArenaPlayers() const
@@ -980,8 +993,9 @@ private:
     {
         for (ObjectGuid const& guid : _participants.All())
             if (Player* player = ObjectAccessor::GetPlayer(*me, guid))
-                if (Aura* aura = player->GetAura(SPELL_HEART_SHRINK))
-                    aura->ModStackAmount(1);
+                if (InEncounter(player))
+                    if (Aura* aura = player->GetAura(SPELL_HEART_SHRINK))
+                        aura->ModStackAmount(1);
     }
 
     void DropPresentBombs()

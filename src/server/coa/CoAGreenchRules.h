@@ -36,6 +36,19 @@ inline bool IsEligible(std::uint8_t level, bool hasDamaged, std::uint32_t msSinc
     return level >= 60 && hasDamaged && msSinceLastHit <= RewardIdleMs && distance <= RewardRange;
 }
 
+constexpr std::uint32_t DefaultIntervalHours = 3;
+constexpr std::uint32_t MaxTunePct = 1000;
+
+constexpr std::uint32_t ValidIntervalHours(std::uint32_t hours)
+{
+    return hours >= 1 && hours <= 24 && 24 % hours == 0 ? hours : DefaultIntervalHours;
+}
+
+constexpr std::uint32_t ClampTunePct(std::uint32_t pct)
+{
+    return pct < MaxTunePct ? pct : MaxTunePct;
+}
+
 constexpr bool MayLandOnSchedule(bool enabled, bool winterVeilActive)
 {
     return enabled && winterVeilActive;

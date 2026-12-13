@@ -42,6 +42,7 @@ enum Creatures : uint32
 constexpr uint32 DISPLAY_INVISIBLE = 11686;
 constexpr uint32 DISPLAY_SLEIGH = 126530;
 constexpr uint32 DISPLAY_SLEIGH_WITH_GREENCH = 9426000;
+constexpr uint32 REF_PRESENT_GEAR = 9426000;
 
 enum GameObjects : uint32
 {
@@ -120,6 +121,7 @@ enum Phases : uint32
 
 constexpr uint32 GAME_EVENT_WINTER_VEIL = 2;
 constexpr float ARENA_RADIUS = 60.0f;
+constexpr float ENCOUNTER_RADIUS = 100.0f;
 
 struct Settings
 {
@@ -181,7 +183,8 @@ inline Settings LoadSettings()
     if (MinPlayersOverride())
         s.minPlayers = MinPlayersOverride();
     s.warningMinutes = sConfigMgr->GetOption<uint32>("CoA.WinterVeilGreench.WarningMinutes", 20);
-    s.intervalHours = std::max<uint32>(1, sConfigMgr->GetOption<uint32>("CoA.WinterVeilGreench.IntervalHours", 3));
+    s.intervalHours = CoAGreench::ValidIntervalHours(sConfigMgr->GetOption<uint32>("CoA.WinterVeilGreench.IntervalHours",
+        CoAGreench::DefaultIntervalHours));
     s.despawnMinutes = std::max<uint32>(1, sConfigMgr->GetOption<uint32>("CoA.WinterVeilGreench.DespawnMinutes", 60));
     s.clearRadius = std::max(0.0f, sConfigMgr->GetOption<float>("CoA.WinterVeilGreench.ClearRadius", 50.0f));
     s.clearRespawnSeconds = sConfigMgr->GetOption<uint32>("CoA.WinterVeilGreench.ClearRespawnMinutes", 5) * 60;

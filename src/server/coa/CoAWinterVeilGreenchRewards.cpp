@@ -155,7 +155,18 @@ namespace
 class greench_present_loot : public GlobalScript
 {
 public:
-    greench_present_loot() : GlobalScript("greench_present_loot", { GLOBALHOOK_ON_BEFORE_LOOT_EQUAL_CHANCED }) { }
+    greench_present_loot() : GlobalScript("greench_present_loot",
+        { GLOBALHOOK_ON_BEFORE_LOOT_EQUAL_CHANCED, GLOBALHOOK_ON_AFTER_REF_COUNT }) { }
+
+    void OnAfterRefCount(Player const* player, LootStoreItem* item, Loot& loot, bool, uint16, uint32& maxcount,
+        LootStore const& store) override
+    {
+        if (!player || !item || &store != &LootTemplates_Item || item->reference != int32(REF_PRESENT_GEAR))
+            return;
+        Item const* container = player->GetItemByGuid(loot.containerGUID);
+        if (container && container->GetEntry() == ITEM_RETURNED_PRESENT)
+            maxcount = item->maxcount;
+    }
 
     bool OnBeforeLootEqualChanced(Player const* player, std::list<LootStoreItem*> entries, Loot& loot,
         LootStore const& store) override

@@ -193,3 +193,21 @@ TEST(GreenchRules, ScheduledLandingNeedsTheConfigAndWinterVeil)
     EXPECT_FALSE(CoAGreench::MayLandOnSchedule(false, true));
     EXPECT_FALSE(CoAGreench::MayLandOnSchedule(false, false));
 }
+
+TEST(GreenchRules, IntervalMustDivideTheDay)
+{
+    EXPECT_EQ(CoAGreench::ValidIntervalHours(3), 3u);
+    EXPECT_EQ(CoAGreench::ValidIntervalHours(8), 8u);
+    EXPECT_EQ(CoAGreench::ValidIntervalHours(24), 24u);
+    EXPECT_EQ(CoAGreench::ValidIntervalHours(5), 3u);
+    EXPECT_EQ(CoAGreench::ValidIntervalHours(0), 3u);
+    EXPECT_EQ(CoAGreench::ValidIntervalHours(48), 3u);
+}
+
+TEST(GreenchRules, TunePercentIsCapped)
+{
+    EXPECT_EQ(CoAGreench::ClampTunePct(0), 0u);
+    EXPECT_EQ(CoAGreench::ClampTunePct(250), 250u);
+    EXPECT_EQ(CoAGreench::ClampTunePct(1000), 1000u);
+    EXPECT_EQ(CoAGreench::ClampTunePct(4000000000u), 1000u);
+}

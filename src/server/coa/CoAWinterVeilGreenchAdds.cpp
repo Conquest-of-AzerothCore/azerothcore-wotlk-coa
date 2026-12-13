@@ -334,8 +334,9 @@ public:
 
     bool OnGossipHello(Player* player, GameObject* go) override
     {
-        if (!go->isSpawned())
+        if (!go->isSpawned() || go->HasGameObjectFlag(GO_FLAG_IN_USE))
             return true;
+        go->SetGameObjectFlag(GO_FLAG_IN_USE);
         player->CastSpell(player, SPELL_FESTIVE_CHEER, true);
         go->SetRespawnTime(0);
         go->Delete();
@@ -420,8 +421,9 @@ public:
             case NPC_WAVE_BRUTE:
             case NPC_WAVE_GREMLIN:
             case NPC_WAVE_SNOWMAN:
-                damage = uint32(uint64(CoAGreench::PctOfMaxHealth(target->GetMaxHealth(),
-                    StatsFor(attacker->GetEntry()).meleePct)) * MeleeDamagePct() / 100);
+                damage = target->MeleeDamageBonusTaken(attacker, uint32(uint64(CoAGreench::PctOfMaxHealth(
+                    target->GetMaxHealth(), StatsFor(attacker->GetEntry()).meleePct)) * MeleeDamagePct() / 100),
+                    BASE_ATTACK);
                 break;
             default:
                 break;

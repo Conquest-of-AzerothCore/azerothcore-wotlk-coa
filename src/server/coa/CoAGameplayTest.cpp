@@ -10129,7 +10129,7 @@ private:
                 for (uint8 slot = 0; slot < container->loot.items.size(); ++slot)
                 {
                     LootItem const& loot = container->loot.items[slot];
-                    if (loot.is_looted || !loot.count)
+                    if (loot.is_looted || !loot.count || !loot.AllowedForPlayer(player, container->GetGUID()))
                         continue;
                     uint32 const entry = loot.itemid;
                     uint32 const expected = loot.count;
