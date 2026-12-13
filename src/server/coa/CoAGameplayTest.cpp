@@ -5765,9 +5765,17 @@ private:
             Require(LootTemplates_Item.HaveLootFor(lootId), "Unknown item loot template");
             uint32 constexpr rolls = 10000;
             uint32 hits = 0;
+            ObjectGuid container;
+            if (step.get<bool>("in_container", false))
+            {
+                Item* item = player->GetItemByEntry(lootId);
+                Require(item != nullptr, "in_container needs the container item in the player's bags");
+                container = item->GetGUID();
+            }
             for (uint32 roll = 0; roll < rolls; ++roll)
             {
                 Loot loot;
+                loot.containerGUID = container;
                 loot.FillLoot(lootId, LootTemplates_Item, player, true, true);
                 hits += std::any_of(loot.items.begin(), loot.items.end(), [wanted](LootItem const& item)
                 {
@@ -10133,6 +10141,10 @@ private:
                         continue;
                     uint32 const entry = loot.itemid;
                     uint32 const expected = loot.count;
+                    ItemPosCountVec dest;
+                    if (player->CanStoreNewItem(NULL_BAG, NULL_SLOT, dest, entry, expected) ==
+                        EQUIP_ERR_CANT_CARRY_MORE_OF_THIS)
+                        continue;
                     uint32 const before = player->GetItemCount(entry);
                     WorldPacket request(CMSG_AUTOSTORE_LOOT_ITEM, 1);
                     request << slot;

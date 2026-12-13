@@ -192,6 +192,22 @@ class RunnerTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'tank_stats must be a boolean'):
             run.validate(scenario)
 
+    def test_in_container_only_applies_to_item_loot_rates(self):
+        step = {'action': 'assert', 'actor': 'caster', 'metric': 'item_loot_item_rate', 'entry': 9426001,
+                'item': 9426002, 'equals': 0}
+        scenario = copy.deepcopy(self.scenario)
+        scenario['steps'].append({**step, 'in_container': True})
+        self.assertIs(run.validate(scenario), scenario)
+        scenario = copy.deepcopy(self.scenario)
+        scenario['steps'].append({**step, 'in_container': 'yes'})
+        with self.assertRaisesRegex(ValueError, 'in_container must be a boolean'):
+            run.validate(scenario)
+        scenario = copy.deepcopy(self.scenario)
+        scenario['steps'].append({'action': 'assert', 'actor': 'caster', 'metric': 'health', 'min': 1,
+                                  'in_container': True})
+        with self.assertRaisesRegex(ValueError, 'in_container only applies'):
+            run.validate(scenario)
+
     def test_collect_loot_all_is_a_boolean(self):
         for value in (True, False):
             scenario = copy.deepcopy(self.scenario)

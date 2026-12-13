@@ -152,11 +152,37 @@ LootStoreItem* Greench::PickPresentItem(Player const* player, std::list<LootStor
 
 namespace
 {
+bool KnowsTaughtSpell(Player const* player, uint32 itemId)
+{
+    ItemTemplate const* proto = sObjectMgr->GetItemTemplate(itemId);
+    if (!proto)
+        return false;
+    for (auto const& spell : proto->Spells)
+        if (spell.SpellTrigger == ITEM_SPELLTRIGGER_LEARN_SPELL_ID && spell.SpellId > 0 &&
+            player->HasSpell(uint32(spell.SpellId)))
+            return true;
+    return false;
+}
+
 class greench_present_loot : public GlobalScript
 {
 public:
     greench_present_loot() : GlobalScript("greench_present_loot",
-        { GLOBALHOOK_ON_BEFORE_LOOT_EQUAL_CHANCED, GLOBALHOOK_ON_AFTER_REF_COUNT }) { }
+        { GLOBALHOOK_ON_BEFORE_LOOT_EQUAL_CHANCED, GLOBALHOOK_ON_AFTER_REF_COUNT, GLOBALHOOK_ON_ITEM_ROLL }) { }
+
+    bool OnItemRoll(Player const* player, LootStoreItem const* item, float& chance, Loot& loot,
+        LootStore const& store) override
+    {
+        if (!player || !item || &store != &LootTemplates_Item ||
+            (item->itemid != ITEM_RUDOLTHORNS_REINS && item->itemid != ITEM_LITTLE_GREENCH))
+            return true;
+        Item const* container = player->GetItemByGuid(loot.containerGUID);
+        if (!container || container->GetEntry() != ITEM_RETURNED_PRESENT)
+            return true;
+        if (KnowsTaughtSpell(player, item->itemid))
+            chance = 0.0f;
+        return true;
+    }
 
     void OnAfterRefCount(Player const* player, LootStoreItem* item, Loot& loot, bool, uint16, uint32& maxcount,
         LootStore const& store) override
