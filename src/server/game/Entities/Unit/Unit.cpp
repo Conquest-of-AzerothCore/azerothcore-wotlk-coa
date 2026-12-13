@@ -1578,7 +1578,7 @@ uint32 Unit::DealDamage(Unit* attacker, Unit* victim, uint32 damage, CleanDamage
     LOG_DEBUG("entities.unit", "DealDamageEnd returned {} damage", damage);
 
     if (scriptHealthLeechDamage)
-        *scriptHealthLeechDamage = resolvedScriptHealthLeechDamage.value_or(damage);
+        *scriptHealthLeechDamage = resolvedScriptHealthLeechDamage.value_or(std::min(damage, health));
 
     return damage;
 }

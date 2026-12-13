@@ -1,0 +1,110 @@
+{
+  "schema": 1,
+  "name": "Bloodbolt heals for 100% of displayed damage against a Destiny-Weaver-scaled creature below 35% HP (#12878)",
+  "contract": "Requires DestinyWeaver.Enable=1, DestinyWeaver.LevelScaling=1, offset=4 and CoA.QuestLevelScaling=1. Bloodbolt R8 (578305) uses native SPELL_EFFECT_HEALTH_LEECH (effect 0). A level-59 Bloodmage sees the level-1 creature at level 55 with 60,800 viewed HP on a 1,000 real HP pool. Setting real health to 150 (15% HP, 9,120 viewed HP) ensures displayed damage (>220) exceeds unscaled real health (150) while remaining well below viewed health (9,120). Bloodbolt must heal for 100% of its displayed damage packet rather than clamping to unscaled 150 HP.",
+  "timeout_ms": 120000,
+  "location": {
+    "map": 0,
+    "x": -9465,
+    "y": 64,
+    "z": 56,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "caster",
+      "race": 1,
+      "class": 20,
+      "level": 59,
+      "spell_hit_rating": 10000,
+      "allow_regeneration": false
+    }
+  ],
+  "creatures": [
+    {
+      "id": "enemy",
+      "owner": "caster",
+      "entry": 1501,
+      "level": 1,
+      "health": 1000,
+      "distance": 10
+    }
+  ],
+  "steps": [
+    { "action": "wait", "ms": 5000 },
+    { "action": "level_scaling_packet", "actor": "caster", "value": 1 },
+    {
+      "action": "assert",
+      "label": "SETUP: target scales to level 55",
+      "actor": "caster",
+      "metric": "view_level",
+      "target": "enemy",
+      "equals": 55,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: target receives 60,800 viewed max health",
+      "actor": "caster",
+      "metric": "sent_max_health",
+      "target": "enemy",
+      "equals": 60800,
+      "within_ms": 3000
+    },
+    { "action": "learn", "actor": "caster", "spell": 578305 },
+    { "action": "wait", "ms": 1000 },
+    { "action": "set_health", "actor": "enemy", "value": 150 },
+    { "action": "set_health", "actor": "caster", "value": 100 },
+    { "action": "set_power", "actor": "caster", "power": 1, "value": 1000 },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_damage_total",
+      "spell": 578305,
+      "target": "enemy",
+      "save_as": "damage_before"
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_heal_total",
+      "spell": 578305,
+      "target": "caster",
+      "save_as": "heal_before"
+    },
+    { "action": "cast", "actor": "caster", "spell": 578305, "target": "enemy" },
+    {
+      "action": "assert",
+      "label": "SETUP: Bloodbolt deals strictly more damage than unscaled real health (150)",
+      "actor": "caster",
+      "metric": "spell_damage_total",
+      "spell": 578305,
+      "target": "enemy",
+      "relative_to": "damage_before",
+      "min": 220,
+      "within_ms": 5000
+    },
+    { "action": "wait", "ms": 500 },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_damage_total",
+      "spell": 578305,
+      "target": "enemy",
+      "relative_to": "damage_before",
+      "save_as": "damage_dealt"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Bloodbolt heals for 100% of its displayed damage",
+      "actor": "caster",
+      "metric": "spell_heal_total",
+      "spell": 578305,
+      "target": "caster",
+      "relative_to": "heal_before",
+      "ratio_to": "damage_dealt",
+      "min": 0.99,
+      "max": 1.01
+    }
+  ]
+}
