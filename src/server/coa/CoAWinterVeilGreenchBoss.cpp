@@ -995,7 +995,7 @@ private:
         std::vector<Player*> players = ThreatPlayers();
         for (Player* player : players)
             _participants.OnThreat(player->GetGUID());
-        uint32 const peak = _participants.UpdatePeak(uint32(_participants.All().size()));
+        uint32 const peak = _participants.UpdatePeak(uint32(players.size()));
         ApplyMaxHealth(CoAGreench::ScaledHealth(_settings.baseHealth, peak, _settings.healthPerExtraPlayer, _settings.minPlayers), false);
     }
 
@@ -1156,7 +1156,8 @@ struct npc_greench_present_bomb : public ScriptedAI
         if (!_ringPlaced)
         {
             _ringPlaced = true;
-            me->SummonCreature(NPC_PRESENT_BOMB_RING, me->GetPosition(), TEMPSUMMON_TIMED_DESPAWN, _timer);
+            if (Creature* ring = me->SummonCreature(NPC_PRESENT_BOMB_RING, me->GetPosition(), TEMPSUMMON_TIMED_DESPAWN, _timer))
+                _ringGuid = ring->GetGUID();
         }
         if (_timer > diff)
         {
@@ -1168,7 +1169,14 @@ struct npc_greench_present_bomb : public ScriptedAI
         me->DespawnOrUnsummon(1s);
     }
 
+    void OnDespawn() override
+    {
+        if (Creature* ring = ObjectAccessor::GetCreature(*me, _ringGuid))
+            ring->DespawnOrUnsummon();
+    }
+
 private:
+    ObjectGuid _ringGuid;
     uint32 _timer = 3000;
     bool _ringPlaced = false;
     bool _exploded = false;
