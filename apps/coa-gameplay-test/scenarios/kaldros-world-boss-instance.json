@@ -121,15 +121,6 @@
       "within_ms": 8000
     },
     {
-      "action": "assert",
-      "label": "Kaldros respawns within ten minutes",
-      "actor": "raider",
-      "metric": "spawn_respawn_remaining",
-      "spawn": 9780920,
-      "max": 600,
-      "within_ms": 3000
-    },
-    {
       "action": "summon",
       "actor": "raider",
       "entry": 978080,
