@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "name": "Azzar Faire Vertical Ascent and Wonka Wonka! send players back where they started, and a left game frees the arena at once",
+  "contract": "An administrator (security 3) standing by Belle on the Faire (map 909) starts Vertical Ascent (.azzar verticalascent session start) and leaves at once through the lobby exit portal: they land back where they started, not at the Faire's fallback spot by Takk (-1795.91, -11999.08). The emptied Vertical Ascent game closes at once, so a Wonka Wonka! start a few seconds later is not refused with 'A game is already running here.': its portal offers Exit!, and leaving through it also returns the player to where they started.",
+  "timeout_ms": 90000,
+  "location": {
+    "map": 909,
+    "x": -1744.0,
+    "y": -11933.0,
+    "z": 61.5,
+    "o": 3.14
+  },
+  "players": [
+    { "id": "visitor", "race": 1, "class": 1, "level": 80, "security": 3 }
+  ],
+  "steps": [
+    { "action": "command", "label": "Start Vertical Ascent by Belle", "actor": "visitor", "command": ".azzar verticalascent session start" },
+    { "action": "assert", "label": "Arrived in the Vertical Ascent lobby", "actor": "visitor", "metric": "map_id", "equals": 960, "within_ms": 15000 },
+    { "action": "assert", "label": "Belle greets the player in the lobby", "actor": "visitor", "metric": "system_message_contains", "text": "Talk to Belle when you're ready to start.", "equals": 1, "within_ms": 10000 },
+    { "action": "command", "label": "Step onto the lobby exit portal", "actor": "visitor", "command": ".go xyz 5743.15 -4693.05 9.95" },
+    { "action": "assert", "label": "Back at the Faire", "actor": "visitor", "metric": "map_id", "equals": 909, "within_ms": 15000 },
+    { "action": "assert", "label": "Vertical Ascent returns the player by Belle", "actor": "visitor", "metric": "point_distance_2d", "x": -1744.0, "y": -11933.0, "max": 3, "within_ms": 5000 },
+    { "action": "wait", "label": "Spend a client loading screen at the Faire", "ms": 1000 },
+    { "action": "command", "label": "Start Wonka Wonka! next", "actor": "visitor", "command": ".azzar wonkawonka session start" },
+    { "action": "assert", "label": "Arrived in the Wonka Wonka! tent", "actor": "visitor", "metric": "map_id", "equals": 960, "within_ms": 15000 },
+    { "action": "assert", "label": "The left Vertical Ascent game no longer holds the arena", "actor": "visitor", "metric": "system_message_contains", "text": "A game is already running here.", "equals": 0 },
+    { "action": "assert", "label": "The portal stands by the road", "actor": "visitor", "metric": "nearby_creature_count", "entry": 9997810, "equals": 1, "within_ms": 10000 },
+    { "action": "gossip_hello", "label": "Talk to the portal", "actor": "visitor", "entry": 9997810 },
+    { "action": "assert", "label": "The portal offers Exit!", "actor": "visitor", "metric": "gossip_option_text", "index": 0, "text": "Exit!", "equals": 1 },
+    { "action": "gossip_select", "label": "Exit", "actor": "visitor", "option": 0 },
+    { "action": "assert", "label": "Back at the Faire again", "actor": "visitor", "metric": "map_id", "equals": 909, "within_ms": 15000 },
+    { "action": "assert", "label": "Wonka Wonka! returns the player where they started", "actor": "visitor", "metric": "point_distance_2d", "x": -1744.0, "y": -11933.0, "max": 3, "within_ms": 5000 }
+  ]
+}

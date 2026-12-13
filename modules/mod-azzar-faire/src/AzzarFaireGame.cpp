@@ -5,12 +5,31 @@
 #include <algorithm>
 #include <array>
 #include <mutex>
+#include <unordered_map>
 
 namespace
 {
     std::array<AzzarFaire::SessionFactory, 7> Factories = {};
     std::mutex StartsLock;
     std::vector<AzzarFaire::PendingStart> Starts;
+    std::mutex StartSpotsLock;
+    std::unordered_map<ObjectGuid, Position> StartSpots;
+
+    void RememberStartSpot(Player* player)
+    {
+        if (player->GetMapId() != AzzarFaire::FaireMapId)
+            return;
+
+        std::lock_guard<std::mutex> guard(StartSpotsLock);
+        StartSpots[player->GetGUID()] = player->GetPosition();
+    }
+
+    Position StartSpotOf(Player* player)
+    {
+        std::lock_guard<std::mutex> guard(StartSpotsLock);
+        auto const found = StartSpots.find(player->GetGUID());
+        return found == StartSpots.end() ? AzzarFaire::FaireHome : found->second;
+    }
 
     uint32 Now()
     {
@@ -90,6 +109,9 @@ namespace AzzarFaire
             Starts.push_back(start);
         }
 
+        for (Player* member : members)
+            RememberStartSpot(member);
+
         for (uint8 slot = 1; slot <= members.size(); ++slot)
         {
             Position const spot = options.arrival(slot);
@@ -123,7 +145,8 @@ namespace AzzarFaire
 
     void SendHome(Player* player)
     {
-        player->TeleportTo(FaireMapId, FaireHome.GetPositionX(), FaireHome.GetPositionY(), FaireHome.GetPositionZ(),
-            FaireHome.GetOrientation());
+        Position const spot = StartSpotOf(player);
+        player->TeleportTo(FaireMapId, spot.GetPositionX(), spot.GetPositionY(), spot.GetPositionZ(),
+            spot.GetOrientation());
     }
 }
