@@ -266,7 +266,10 @@ void RestoreFreeForAllOnceAreaSettles(Player* player)
         Player* player = ObjectAccessor::FindPlayer(guid);
         if (!player || !player->IsInWorld() || !ActiveMercenary(player))
             return;
-        SetMercenaryFreeForAll(player);
+        if (player->pvpInfo.IsInNoPvPArea)
+            player->UpdateFFAPvPState();
+        else
+            SetMercenaryFreeForAll(player);
         if (player->IsInSanctuary() != wasInSanctuary)
             RefreshRulesetPlayersFor(player);
     }, 0ms);
