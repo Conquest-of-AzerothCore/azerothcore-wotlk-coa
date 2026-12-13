@@ -1156,8 +1156,14 @@ struct npc_greench_present_bomb : public ScriptedAI
         if (!_ringPlaced)
         {
             _ringPlaced = true;
-            if (Creature* ring = me->SummonCreature(NPC_PRESENT_BOMB_RING, me->GetPosition(), TEMPSUMMON_TIMED_DESPAWN, _timer))
-                _ringGuid = ring->GetGUID();
+            Creature* ring = me->SummonCreature(NPC_PRESENT_BOMB_RING, me->GetPosition(), TEMPSUMMON_TIMED_DESPAWN, _timer);
+            if (!ring)
+            {
+                _exploded = true;
+                me->DespawnOrUnsummon();
+                return;
+            }
+            _ringGuid = ring->GetGUID();
         }
         if (_timer > diff)
         {

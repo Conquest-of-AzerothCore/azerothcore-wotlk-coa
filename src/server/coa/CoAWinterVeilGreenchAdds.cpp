@@ -71,6 +71,17 @@ std::list<Player*> PlayersNear(WorldObject* source, float range, bool skipGameMa
     Cell::VisitObjects(source, searcher, range);
     return players;
 }
+
+bool InsideArena(Creature* me, Unit const* who)
+{
+    TempSummon* summon = me->ToTempSummon();
+    Unit* summoner = summon ? summon->GetSummonerUnit() : nullptr;
+    Creature* boss = summoner ? summoner->ToCreature() : nullptr;
+    if (!boss)
+        return true;
+    Position const& home = boss->GetHomePosition();
+    return who->GetExactDist2d(home.GetPositionX(), home.GetPositionY()) <= ENCOUNTER_RADIUS;
+}
 }
 
 struct npc_greench_bomb_bot : public ScriptedAI
@@ -104,12 +115,19 @@ struct npc_greench_bomb_bot : public ScriptedAI
             return;
 
         Player* target = ObjectAccessor::GetPlayer(*me, _target);
-        if (!target || !target->IsAlive() || target->IsGameMaster() || !target->IsInMap(me))
+        if (!target || !target->IsAlive() || target->IsGameMaster() || !target->IsInMap(me) || !InsideArena(me, target))
         {
             target = nullptr;
             std::list<Player*> players = PlayersNear(me, BOMB_BOT_SEARCH_RANGE, true);
+            players.remove_if([this](Player* player) { return !InsideArena(me, player); });
             if (players.empty())
             {
+                if (_target)
+                {
+                    _target.Clear();
+                    me->GetMotionMaster()->Clear();
+                    me->StopMoving();
+                }
                 ClearBeam();
                 return;
             }
@@ -162,7 +180,7 @@ struct npc_greench_wave_mob : public ScriptedAI
 
     bool CanAIAttack(Unit const* target) const override
     {
-        return target->IsPlayer() || target->IsControlledByPlayer();
+        return (target->IsPlayer() || target->IsControlledByPlayer()) && InsideArena(me, target);
     }
 
     void MoveInLineOfSight(Unit* who) override
@@ -213,6 +231,7 @@ private:
     void PickTarget()
     {
         std::list<Player*> players = PlayersNear(me, WAVE_SEARCH_RANGE, true);
+        players.remove_if([this](Player* player) { return !InsideArena(me, player); });
         if (players.empty())
             return;
         Player* target = Acore::Containers::SelectRandomContainerElement(players);

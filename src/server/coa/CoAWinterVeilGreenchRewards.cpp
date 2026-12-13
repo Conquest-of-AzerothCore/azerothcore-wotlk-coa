@@ -214,7 +214,21 @@ public:
 };
 }
 
+class greench_gift_delete : public PlayerScript
+{
+public:
+    greench_gift_delete() : PlayerScript("greench_gift_delete", { PLAYERHOOK_ON_DELETE_FROM_DB }) { }
+
+    void OnPlayerDeleteFromDB(CharacterDatabaseTransaction trans, uint32 guid) override
+    {
+        CharacterDatabasePreparedStatement* statement = CharacterDatabase.GetPreparedStatement(CHAR_DEL_COA_GREENCH_GIFT);
+        statement->SetData(0, guid);
+        trans->Append(statement);
+    }
+};
+
 void AddSC_CoAWinterVeilGreenchRewards()
 {
     new greench_present_loot();
+    new greench_gift_delete();
 }

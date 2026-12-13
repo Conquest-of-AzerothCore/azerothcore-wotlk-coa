@@ -173,3 +173,10 @@ INSERT INTO `spell_script_names` (`spell_id`, `ScriptName`) VALUES
 (9426011, 'spell_greench_health_pct_damage'),
 (9426012, 'spell_greench_health_pct_damage'),
 (9426013, 'spell_greench_health_pct_damage');
+
+DELETE FROM `spell_custom_attr` WHERE `spell_id` IN (9426001, 9426002, 9426007, 9426008);
+INSERT INTO `spell_custom_attr` (`spell_id`, `attributes`) VALUES
+(9426001, 0x01000000),
+(9426002, 0x01000000),
+(9426007, 0x01000000),
+(9426008, 0x01000000);
