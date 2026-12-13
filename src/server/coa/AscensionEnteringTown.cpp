@@ -28,6 +28,7 @@ constexpr int32 EnteringTownDurationMs = 5000;
 constexpr char const* PvPToggledOffMessage = "PvP combat toggled off";
 constexpr char const* SafeTownKey = "ascension_entering_town_safe";
 constexpr char const* CurrentTownKey = "ascension_entering_town_current";
+constexpr char const* PendingHitKey = "ascension_entering_town_pending_hit";
 
 struct SafeTown final : DataMap::Base
 {
@@ -37,6 +38,12 @@ struct SafeTown final : DataMap::Base
 struct CurrentTown final : DataMap::Base
 {
     uint32 Id = 0;
+};
+
+struct PendingHit final : DataMap::Base
+{
+    bool Armed = false;
+    uint32 Health = 0;
 };
 
 bool InPvPRuleset(Player const* player)
@@ -192,19 +199,35 @@ class AscensionEnteringTownUnit final : public UnitScript
 {
 public:
     AscensionEnteringTownUnit() : UnitScript("AscensionEnteringTownUnit", true,
-        {UNITHOOK_DEAL_DAMAGE, UNITHOOK_ON_AURA_APPLY, UNITHOOK_ON_AURA_REMOVE, UNITHOOK_ON_UNIT_EXIT_COMBAT}) { }
+        {UNITHOOK_DEAL_DAMAGE, UNITHOOK_ON_HEALTH_CHANGED, UNITHOOK_ON_AURA_APPLY, UNITHOOK_ON_AURA_REMOVE,
+            UNITHOOK_ON_UNIT_EXIT_COMBAT}) { }
 
     uint32 DealDamage(Unit* attacker, Unit* victim, uint32 damage, DamageEffectType damageType,
         std::optional<uint32>*) override
     {
         Player* victimPlayer = victim->ToPlayer();
-        Player* attackerPlayer = attacker ? attacker->GetCharmerOrOwnerPlayerOrPlayerItself() : nullptr;
-        if (!damage || damageType == SELF_DAMAGE || !victimPlayer || !attackerPlayer ||
-            attackerPlayer == victimPlayer || InDuelWith(victimPlayer, attackerPlayer))
+        if (!victimPlayer || !victimPlayer->HasAura(SPELL_ENTERING_TOWN))
             return damage;
-        if (Aura* aura = victimPlayer->GetAura(SPELL_ENTERING_TOWN))
-            aura->RefreshDuration();
+        Player* attackerPlayer = attacker ? attacker->GetCharmerOrOwnerPlayerOrPlayerItself() : nullptr;
+        PendingHit* pending = victimPlayer->CustomData.GetDefault<PendingHit>(PendingHitKey);
+        pending->Armed = damage && damageType != SELF_DAMAGE && attackerPlayer && attackerPlayer != victimPlayer &&
+            !InDuelWith(victimPlayer, attackerPlayer);
+        pending->Health = victimPlayer->GetHealth();
         return damage;
+    }
+
+    void OnHealthChanged(Unit* unit) override
+    {
+        Player* player = unit->ToPlayer();
+        Aura* aura = player ? player->GetAura(SPELL_ENTERING_TOWN) : nullptr;
+        if (!aura)
+            return;
+        PendingHit* pending = player->CustomData.Get<PendingHit>(PendingHitKey);
+        if (!pending || !pending->Armed)
+            return;
+        pending->Armed = false;
+        if (player->GetHealth() < pending->Health)
+            aura->RefreshDuration();
     }
 
     void OnAuraApply(Unit* unit, Aura* aura) override
