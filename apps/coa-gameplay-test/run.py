@@ -437,7 +437,7 @@ ACTIONS = {
     'add_at_login_flag': ({'actor', 'id'}, {'actor', 'id'}),
     'set_player_setting': ({'actor', 'source', 'index', 'value'}, {'actor', 'source', 'index', 'value'}),
     'set_phase': ({'actor'}, {'actor', 'value'}),
-    'use_nearby_gameobject': ({'actor'}, {'actor', 'entry', 'entries', 'owner'}),
+    'use_nearby_gameobject': ({'actor'}, {'actor', 'entry', 'entries', 'owner', 'nearest'}),
     'voidportal': ({'actor', 'op'}, {'actor', 'op', 'group', 'spawn', 'success'}),
     'spell_click_nearby': ({'actor', 'entry'}, {'actor', 'entry'}),
     'attack_owned_creature': ({'actor', 'target', 'entry'}, {'actor', 'target', 'entry'}),
@@ -471,7 +471,7 @@ ACTIONS = {
     'equip': ({'actor', 'item', 'slot'}, {'actor', 'item', 'slot', 'rejected'}),
     'use_item': ({'actor', 'item', 'spell'}, {'actor', 'item', 'spell', 'target', 'target_item',
                                               'target_gameobject', 'destination', 'destination_unit'}),
-    'use_gameobject': ({'actor', 'entry'}, {'actor', 'entry', 'owner'}),
+    'use_gameobject': ({'actor', 'entry'}, {'actor', 'entry', 'owner', 'nearest'}),
     'summon_gameobject': ({'actor', 'entry'}, {'actor', 'entry', 'distance', 'duration_s'}),
     'hook_fish': ({'actor'}, {'actor', 'distance'}),
     'loot_gameobject': ({'actor', 'entry'}, {'actor', 'entry'}),
@@ -1041,6 +1041,8 @@ def validate(scenario, clock=REAL_CLOCK):
             number(step['owned_entry'], f'{where}.owned_entry', 1, 2**32 - 1, True)
         if action == 'use_gameobject' and 'owner' in step:
             require(step['owner'] in player_ids, f'{where}: a gameobject owner is a player')
+        if action in ('use_gameobject', 'use_nearby_gameobject'):
+            require(type(step.get('nearest', False)) is bool, f'{where}.nearest must be boolean')
         if action == 'set_power' and 'target' in step:
             require(step['target'] in actor_ids and not step.get('pet', False),
                     f'{where}: a power fixture target is a known unit and not a pet')

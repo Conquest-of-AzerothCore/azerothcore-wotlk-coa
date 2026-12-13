@@ -18,10 +18,14 @@ Local policy for the undisclosed parts:
   window, and caps at 20% maximum health in AP to bound growth.
 - Advance ends in its damage stomp on recast or natural expiry; the unadvertised stun helper is
   not included. Cancellation, death and logout do not create a free stomp.
-- Battle Drums grants each ally one five-proc buff per placement, rather than continually refilling
-  charges while that ally remains in range. Its three objects share the placement's recipients.
-  Living friendly players and their controlled units qualify. All three new objects must be created
-  before the previous placement is removed. A partial failed placement is removed instead.
+- Battle Drums places three clickable drums (gameobject 9000117, live type 22 spellcaster). The Guardian, or a
+  party or raid member of the Guardian, clicks a drum to cast the five-proc buff 570759 on themselves; standing
+  near a drum gives nothing. Each drum has 25 uses shared by everyone and disappears after them or after 60 s.
+  The 5.5 yd click distance, re-clicks while the buff is active and the removal of the drums when the Guardian
+  dies or leaves are reconstructions
+  ([ADR 0012](../adr/conformance/guardian/0012-battle-drums-are-clickable-spellcaster-objects.md)).
+  All three new objects must be created before the previous placement is removed. A partial failed placement
+  is removed instead.
 - Echoes of War snapshots and consumes its buff at the launch of the next direct damaging cast.
   All of that cast's targets, including delayed hits, receive their own 15% echo of final damage.
   Failed cast validation, healing-only casts and triggered helpers do not spend the buff; a valid

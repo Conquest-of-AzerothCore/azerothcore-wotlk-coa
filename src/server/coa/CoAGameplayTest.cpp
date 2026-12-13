@@ -230,6 +230,21 @@ std::list<GameObject*> OwnedGameObjects(Player* player, uint32 entry)
     return objects;
 }
 
+GameObject* ChosenGameObject(Player* player, std::list<GameObject*> const& objects, bool nearest,
+    std::string const& refusal)
+{
+    if (!nearest)
+    {
+        Require(objects.size() == 1, refusal);
+        return objects.front();
+    }
+    Require(!objects.empty(), "Nearest gameobject use needs at least one object");
+    return *std::min_element(objects.begin(), objects.end(), [player](GameObject* left, GameObject* right)
+    {
+        return player->GetExactDistSq(left) < player->GetExactDistSq(right);
+    });
+}
+
 uint8 OpenLootSlotForItem(Player* player, uint32 entry)
 {
     Loot* source = nullptr;
@@ -9924,9 +9939,10 @@ private:
                 return !object->IsInWorld() || !player->InSamePhase(object) ||
                     (!owner.IsEmpty() && object->GetOwnerGUID() != owner);
             });
-            Require(objects.size() == 1, "Nearby gameobject use needs exactly one object");
+            GameObject* chosen = ChosenGameObject(player, objects, step.get<bool>("nearest", false),
+                "Nearby gameobject use needs exactly one object");
             WorldPacket packet(CMSG_GAMEOBJ_USE, 8);
-            packet << objects.front()->GetGUID();
+            packet << chosen->GetGUID();
             if (sScriptMgr->CanPacketReceive(player->GetSession(), packet))
                 player->GetSession()->HandleGameObjectUseOpcode(packet);
         }
@@ -10632,9 +10648,10 @@ private:
             if (auto id = step.get_optional<std::string>("owner"))
                 owner = GetPlayer(*id);
             std::list<GameObject*> objects = OwnedGameObjects(owner, step.get<uint32>("entry"));
-            Require(objects.size() == 1, "Gameobject use needs exactly one owned object");
+            GameObject* chosen = ChosenGameObject(player, objects, step.get<bool>("nearest", false),
+                "Gameobject use needs exactly one owned object");
             WorldPacket packet(CMSG_GAMEOBJ_USE, 8);
-            packet << objects.front()->GetGUID();
+            packet << chosen->GetGUID();
             ScopedFishingPoolCapture capture(_fishingPools);
             player->GetSession()->HandleGameObjectUseOpcode(packet);
             record.put("result", "submitted; verify effects with assertions");

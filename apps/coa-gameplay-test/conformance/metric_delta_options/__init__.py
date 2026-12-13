@@ -95,8 +95,11 @@ def option_trigger_cast(spec, step: dict) -> dict:
 
 def option_after_trigger_steps(spec, after: bool) -> list[dict]:
     present = dict(spec.options)
-    return [step for module in option_modules() if module.NAME in present and hasattr(module, 'after_trigger_steps')
-            for step in module.after_trigger_steps(spec, present[module.NAME], after)]
+    modules = [module for module in option_modules()
+               if module.NAME in present and hasattr(module, 'after_trigger_steps')]
+    modules.sort(key=lambda module: not (hasattr(module, 'after_trigger_first')
+                                         and module.after_trigger_first(present[module.NAME])))
+    return [step for module in modules for step in module.after_trigger_steps(spec, present[module.NAME], after)]
 
 
 def option_verdict(verdict, run, model: dict):
