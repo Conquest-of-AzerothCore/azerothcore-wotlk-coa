@@ -978,6 +978,32 @@ TEST(AscensionWildcardTest, SlottedCardsGuaranteeTheirEntryOnceItsLevelIsReached
     EXPECT_EQ(RollLevelEntry(tables, leveled, 30, 0, Fixed(0), Any)->EntryId, 101u);
 }
 
+TEST(AscensionWildcardTest, GlyphCardsAreRefusedAndStoredOnesLeaveTheirSlotEmpty)
+{
+    Tables tables = RollCardTables();
+    tables.Entries.push_back(Talent(202, 10, 1));
+    tables.Entries.back().Glyph = true;
+    tables.Cards[711] = { 202, SKILL_CARD_TALENT_NORMAL, 1 };
+    CardCollection collection;
+    collection.Collected = { 710, 711 };
+
+    EXPECT_FALSE(CardGrantsEntry(tables, 711));
+    EXPECT_TRUE(CardGrantsEntry(tables, 710));
+    EXPECT_STREQ(CheckSetRollCard(tables, Abilities(4), RollCardSlots{}, collection, 6, 711), "SET_SKILL_CARD_UNKNOWN");
+    EXPECT_STREQ(CheckSetRollCard(tables, Abilities(4), RollCardSlots{}, collection, 6, 710), "SET_SKILL_CARD_OK");
+
+    RollCardSlots stored{};
+    stored[6] = { 711, false };
+    stored[7] = { 710, false };
+    RollCardSlots const grantable = GrantableRollCards(tables, stored);
+    EXPECT_EQ(grantable[6].Card, 0u);
+    EXPECT_FALSE(grantable[6].Used);
+    EXPECT_EQ(grantable[7].Card, 710u);
+    std::vector<Slot> const carded = CardedEntries(tables, grantable, 60);
+    ASSERT_EQ(carded.size(), 1u);
+    EXPECT_EQ(carded[0].EntryId, 201u);
+}
+
 TEST(AscensionWildcardTest, SkillCardPayloadsListTheSlotsAndTheCollection)
 {
     Tables tables = RollCardTables();

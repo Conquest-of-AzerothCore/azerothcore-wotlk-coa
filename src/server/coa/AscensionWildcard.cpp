@@ -1037,7 +1037,8 @@ void SendSkillCards(Player* player)
     std::vector<SpecCardSlots> specs(SPECIALIZATION_COUNT);
     for (uint32 spec = 0; spec < SPECIALIZATION_COUNT; ++spec)
         specs[spec] = { StoredCardSlots<STARTING_ABILITY_COUNT>(player, SpecSettingSource(STARTER_CARDS_SETTING, spec)),
-            StoredCardSlots<std::tuple_size_v<RollCardSlots>>(player, SpecSettingSource(ROLL_CARDS_SETTING, spec)) };
+            GrantableRollCards(Loaded, StoredCardSlots<std::tuple_size_v<RollCardSlots>>(player,
+                SpecSettingSource(ROLL_CARDS_SETTING, spec))) };
     std::vector<uint8> const body = SkillCardSlotsPayload(Loaded, specs);
     WorldPacket packet(SMSG_UPDATE_SKILL_CARDS, body.size());
     packet.append(body.data(), body.size());
@@ -3323,7 +3324,7 @@ char const* CheckSetRollCard(Tables const& tables, std::vector<Slot> const& slot
         return "SET_SKILL_CARD_OK";
 
     auto const found = tables.Cards.find(card);
-    if (found == tables.Cards.end() || !found->second.EntryId ||
+    if (found == tables.Cards.end() || !CardGrantsEntry(tables, card) ||
         found->second.Type != ROLL_CARD_TYPES[position / ROLL_CARDS_PER_TYPE])
         return "SET_SKILL_CARD_UNKNOWN";
     if (!collection.Collected.contains(card))
@@ -3351,6 +3352,22 @@ std::vector<Slot> CardedEntries(Tables const& tables, RollCardSlots const& cards
         carded.push_back({ entryId, false, RankOf(tables, cards[position].Card), talent });
     }
     return carded;
+}
+
+bool CardGrantsEntry(Tables const& tables, std::uint32_t card)
+{
+    std::uint32_t const entryId = CardEntry(tables, card);
+    auto const entry = std::find_if(tables.Entries.begin(), tables.Entries.end(),
+        [entryId](Entry const& candidate) { return candidate.EntryId == entryId; });
+    return entryId && entry != tables.Entries.end() && !entry->Glyph;
+}
+
+RollCardSlots GrantableRollCards(Tables const& tables, RollCardSlots cards)
+{
+    for (CardSlot& slot : cards)
+        if (slot.Card && !CardGrantsEntry(tables, slot.Card))
+            slot = {};
+    return cards;
 }
 
 std::vector<std::uint8_t> SkillCardSlotsPayload(Tables const& tables, std::vector<SpecCardSlots> const& specs)
@@ -3814,7 +3831,8 @@ StarterCardSlots StarterCards(Player const* player)
 
 RollCardSlots RollCards(Player const* player)
 {
-    return StoredCardSlots<std::tuple_size_v<RollCardSlots>>(player, SpecSource(player, ROLL_CARDS_SETTING));
+    return GrantableRollCards(Loaded,
+        StoredCardSlots<std::tuple_size_v<RollCardSlots>>(player, SpecSource(player, ROLL_CARDS_SETTING)));
 }
 
 CardCollection Collection(Player const* player)
