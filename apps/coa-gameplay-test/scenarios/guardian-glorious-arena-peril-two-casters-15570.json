@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "name": "Glorious Arena: an enemy inside two Guardians' rings stacks each Guardian's Peril (#15570)",
+  "contract": "Glorious Arena 300983 reads 'Create a $a1 yd ring beneath you for $d. Enemies who stand inside will gain Peril every $T1 sec.' Spell.dbc: Effect[0] PERSISTENT_AREA_AURA, aura 23 PERIODIC_TRIGGER_SPELL of Peril 524610, Amplitude 1000, RadiusIndex 13 = 10 yd, DurationIndex 8 = 15000 ms, ATTR5 EXTRA_INITIAL_PERIOD; Peril 524610 is an enemy DUMMY aura with StackAmount 5, cast by the ring's Guardian. Peril is per caster in the class code (the 5-stack stun 524609 is cast by the Peril's caster, Pulverize consumes the caster's own Peril). Without SPELL_ATTR3_DOT_STACKING_RULE, Aura::CanStackWith let a new Peril from the second Guardian remove the first Guardian's Peril (same rank chain, not multi-slot), and the first ring's next tick removed it back, so an enemy in both rings never held more than one Peril of one stack (#15570). The Guardian contracts now give 524610 SPELL_ATTR3_DOT_STACKING_RULE. Two level 60 Guardians with spell penetration 823764 (as the class file's Glorious Arena entries) each cast Glorious Arena at themselves with a stationary dummy 3 yd away inside both rings: each Guardian's Peril must reach at least 2 stacks on the dummy, and both Perils must be on the dummy at the same time.",
+  "timeout_ms": 60000,
+  "players": [
+    { "id": "guardian_a", "race": 1, "class": 18, "level": 60 },
+    { "id": "guardian_b", "race": 1, "class": 18, "level": 60 }
+  ],
+  "creatures": [
+    { "id": "dummy", "owner": "guardian_a", "entry": 36, "level": 60, "health": 50000000, "distance": 3, "stationary": true }
+  ],
+  "steps": [
+    { "action": "wait", "label": "settle", "ms": 5000 },
+    { "action": "learn", "actor": "guardian_a", "spell": 300983 },
+    { "action": "learn", "actor": "guardian_b", "spell": 300983 },
+    { "action": "set_aura", "actor": "guardian_a", "spell": 823764, "stacks": 1 },
+    { "action": "set_aura", "actor": "guardian_b", "spell": 823764, "stacks": 1 },
+    { "action": "set_power", "actor": "guardian_a", "power": 3, "value": 100 },
+    { "action": "set_power", "actor": "guardian_b", "power": 3, "value": 100 },
+    {
+      "action": "assert", "label": "SETUP: no Peril on the dummy yet", "actor": "dummy",
+      "metric": "aura", "spell": 524610, "equals": 0
+    },
+    { "action": "cast", "label": "The first Guardian raises its ring", "actor": "guardian_a", "spell": 300983 },
+    {
+      "action": "assert", "label": "CONTROL: the first ring gives the dummy the first Guardian's Peril", "actor": "dummy",
+      "metric": "aura", "spell": 524610, "caster": "guardian_a", "equals": 1, "within_ms": 1500
+    },
+    { "action": "cast", "label": "The second Guardian raises its ring over the same dummy", "actor": "guardian_b", "spell": 300983 },
+    {
+      "action": "assert", "label": "SETUP: the second ring reaches the dummy", "actor": "dummy",
+      "metric": "aura", "spell": 524610, "caster": "guardian_b", "equals": 1, "within_ms": 1500
+    },
+    {
+      "action": "assert", "label": "DISCRIMINATING: the second Guardian's Peril keeps stacking", "actor": "dummy",
+      "metric": "aura_stacks", "spell": 524610, "caster": "guardian_b", "min": 2, "within_ms": 3000
+    },
+    {
+      "action": "assert", "label": "DISCRIMINATING: the first Guardian's Peril keeps stacking beside it", "actor": "dummy",
+      "metric": "aura_stacks", "spell": 524610, "caster": "guardian_a", "min": 2
+    },
+    {
+      "action": "assert", "label": "DISCRIMINATING: the first Guardian's Peril stays on the dummy", "actor": "dummy",
+      "metric": "aura", "spell": 524610, "caster": "guardian_a", "equals": 1
+    },
+    {
+      "action": "assert", "label": "DISCRIMINATING: the second Guardian's Peril stays on the dummy", "actor": "dummy",
+      "metric": "aura", "spell": 524610, "caster": "guardian_b", "equals": 1
+    }
+  ]
+}
