@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "name": "Azzar Rainbow Race kart bar cooldowns last seconds, not the server's uptime",
+  "contract": "A racer (security 3) seated in kart 99550 with the countdown skipped gets Nitro Booster II (.azzar rainbowrace racer item acc2) and uses it: Nitro Booster I 255698 takes its place, locked for the 3000 ms stage cooldown. Sounding the horn (.azzar rainbowrace racer horn) locks Sound Horn 257217 for its 1000 ms. The kart's bar cooldowns, which the client receives as they stand, must hold those few seconds and nothing more; a cooldown that also carries the server's game time locks the button for hours (Nitro Booster I showed 22 hours, and the horn worked only once).",
+  "timeout_ms": 120000,
+  "location": {
+    "map": 909,
+    "x": -1783.32,
+    "y": -12080.17,
+    "z": 62.6,
+    "o": 3.61
+  },
+  "players": [
+    { "id": "racer", "race": 1, "class": 1, "level": 80, "security": 3 }
+  ],
+  "steps": [
+    { "action": "summon", "label": "Brumm stands at the race tent", "actor": "racer", "as": "brumm", "entry": 371923, "distance": 3 },
+    { "action": "gossip_hello", "label": "Talk to Brumm", "actor": "racer", "entry": 371923 },
+    { "action": "assert", "label": "Brumm offers the race", "actor": "racer", "metric": "gossip_option_text", "index": 2, "text": "Start a Rainbow Race (with my group)", "equals": 1 },
+    { "action": "gossip_select", "label": "Start the race", "actor": "racer", "option": 2 },
+    { "action": "assert", "label": "Arrived on the grid", "actor": "racer", "metric": "map_id", "equals": 960, "within_ms": 15000 },
+    { "action": "assert", "label": "The grid Brumm is on the start line", "actor": "racer", "metric": "nearby_creature_count", "entry": 371923, "equals": 1, "within_ms": 5000 },
+    { "action": "assert", "label": "The lobby opens", "actor": "racer", "metric": "area_message_contains", "text": "Talk to Brumm when you are ready!", "equals": 1, "within_ms": 15000 },
+    { "action": "gossip_hello", "label": "Talk to the grid Brumm", "actor": "racer", "entry": 371923 },
+    { "action": "assert", "label": "Brumm asks for ready", "actor": "racer", "metric": "gossip_option_text", "index": 0, "text": "I'm ready! Let's race!", "equals": 1 },
+    { "action": "gossip_select", "label": "Ready", "actor": "racer", "option": 0 },
+    { "action": "assert", "label": "Seated in a kart", "actor": "racer", "metric": "vehicle_base_entry", "equals": 99550, "within_ms": 5000 },
+    { "action": "command", "label": "Skip the countdown", "actor": "racer", "command": ".azzar rainbowrace round countdown skip" },
+    { "action": "assert", "label": "The race starts", "actor": "racer", "metric": "area_message_contains", "text": "Countdown finished!", "equals": 1, "within_ms": 3000 },
+    { "action": "command", "label": "Hold Nitro Booster II", "actor": "racer", "command": ".azzar rainbowrace racer item acc2" },
+    { "action": "assert", "label": "Nitro Booster II is on the bar", "actor": "racer", "metric": "system_message_contains", "text": "You hold Nitro Booster II.", "equals": 1, "within_ms": 3000 },
+    { "action": "command", "label": "Use Nitro Booster II", "actor": "racer", "command": ".azzar rainbowrace racer use" },
+    { "action": "assert", "label": "Nitro Booster II was used", "actor": "racer", "metric": "system_message_contains", "text": "Item used.", "equals": 1, "within_ms": 3000 },
+    { "action": "assert", "label": "Nitro Booster I waits out only its stage cooldown", "actor": "racer", "metric": "vehicle_spell_cooldown_ms", "spell": 255698, "min": 1, "max": 3000 },
+    { "action": "assert", "label": "Sound Horn is ready once the skipped countdown's ten seconds are over", "actor": "racer", "metric": "vehicle_spell_cooldown_ms", "spell": 257217, "equals": 0, "within_ms": 12000 },
+    { "action": "command", "label": "Sound the horn", "actor": "racer", "command": ".azzar rainbowrace racer horn" },
+    { "action": "assert", "label": "The horn sounded", "actor": "racer", "metric": "system_message_contains", "text": "Honk.", "equals": 1, "within_ms": 3000 },
+    { "action": "assert", "label": "Sound Horn waits out only its one second", "actor": "racer", "metric": "vehicle_spell_cooldown_ms", "spell": 257217, "min": 1, "max": 1000 }
+  ]
+}

@@ -558,6 +558,7 @@ namespace AzzarFaire::BulletRomper
         _boss = boss->GetGUID();
         boss->SetObjectScale(BossScale);
         boss->SetReactState(REACT_PASSIVE);
+        boss->SetImmuneToPC(true);
         boss->SetControlled(true, UNIT_STATE_ROOT);
         boss->SetLevel(BossLevel);
         return boss;
@@ -932,7 +933,10 @@ namespace AzzarFaire::BulletRomper
         _nextEnergy = _now;
         _bossGuard = _bossMax;
         if (Creature* boss = Boss())
+        {
+            boss->SetImmuneToPC(false);
             boss->SetHealth(_bossMax);
+        }
 
         for (Member& member : _members)
         {
@@ -1763,6 +1767,8 @@ namespace AzzarFaire::BulletRomper
         ClearHazards();
 
         Creature* boss = Boss();
+        if (boss)
+            boss->SetImmuneToPC(true);
         if (won)
         {
             if (boss)
