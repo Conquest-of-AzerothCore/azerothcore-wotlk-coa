@@ -1,0 +1,515 @@
+{
+  "schema": 1,
+  "name": "Conquest of Azeroth characters cannot learn Jewelcrafting or Inscription (#4587)",
+  "contract": "Owner ruling G8 (#4587): Jewelcrafting and Inscription are disabled for the Conquest of Azeroth game mode only. A character of a Conquest of Azeroth class (12-32, here a Guardian) is not offered Apprentice Jewelcrafter 25245 or Apprentice Scribe 45375 by the Book of Artisans or by Margaux Parchley (30711), a purchase request for either is refused, and the Tradesman's Scroll leaves both out (15 of 17 professions on a Wrath session). A character that already holds one keeps its trainer recipes and its scroll entry, pending owner question G11. A Warcraft Reborn character (class 1) and a Wildcard Hero (class 10 with the WildCard mode) on the same server still learn both from the Book of Artisans, and class 1 still sees all 17 professions on the scroll.",
+  "timeout_ms": 180000,
+  "players": [
+    {
+      "id": "coa",
+      "race": 1,
+      "class": 18,
+      "level": 60
+    },
+    {
+      "id": "reborn",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "wild",
+      "race": 1,
+      "class": 10,
+      "level": 60
+    }
+  ],
+  "creatures": [
+    {
+      "id": "coa_book",
+      "owner": "coa",
+      "entry": 57500,
+      "distance": 2,
+      "faction": 35
+    },
+    {
+      "id": "margaux",
+      "owner": "coa",
+      "entry": 30711,
+      "distance": 3,
+      "faction": 35
+    },
+    {
+      "id": "reborn_book",
+      "owner": "reborn",
+      "entry": 57500,
+      "distance": 2,
+      "faction": 35
+    },
+    {
+      "id": "wild_book",
+      "owner": "wild",
+      "entry": 57500,
+      "distance": 2,
+      "faction": 35
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let login hooks settle",
+      "ms": 3000
+    },
+    {
+      "action": "console",
+      "command": "coa gamemode WildCard on Harnessc"
+    },
+    {
+      "action": "login_hooks",
+      "actor": "wild"
+    },
+    {
+      "action": "gossip_hello",
+      "actor": "coa",
+      "target": "coa_book",
+      "label": "coa: right-click the Book of Artisans"
+    },
+    {
+      "action": "gossip_select",
+      "actor": "coa",
+      "option": 0,
+      "label": "coa: I require training"
+    },
+    {
+      "action": "assert",
+      "actor": "coa",
+      "metric": "trainer_list_packets",
+      "min": 1,
+      "within_ms": 3000,
+      "label": "coa: the trainer window opened"
+    },
+    {
+      "action": "assert",
+      "actor": "coa",
+      "metric": "trainer_window_state",
+      "spell": 3911,
+      "equals": 0,
+      "label": "coa: CONTROL: Apprentice Tailor is still offered for the free slot"
+    },
+    {
+      "action": "assert",
+      "actor": "coa",
+      "metric": "trainer_window_state",
+      "spell": 25245,
+      "equals": -1,
+      "label": "coa: DISCRIMINATING: Apprentice Jewelcrafter is not offered"
+    },
+    {
+      "action": "assert",
+      "actor": "coa",
+      "metric": "trainer_window_state",
+      "spell": 45375,
+      "equals": -1,
+      "label": "coa: DISCRIMINATING: Apprentice Scribe is not offered"
+    },
+    {
+      "action": "trainer_buy",
+      "actor": "coa",
+      "target": "coa_book",
+      "spell": 25245,
+      "label": "coa: ask the book for Apprentice Jewelcrafter anyway"
+    },
+    {
+      "action": "assert",
+      "actor": "coa",
+      "metric": "spellbook_buy_failed",
+      "spell": 25245,
+      "equals": 1,
+      "label": "coa: DISCRIMINATING: the Jewelcrafting sale is refused"
+    },
+    {
+      "action": "trainer_buy",
+      "actor": "coa",
+      "target": "coa_book",
+      "spell": 45375,
+      "label": "coa: ask the book for Apprentice Scribe anyway"
+    },
+    {
+      "action": "assert",
+      "actor": "coa",
+      "metric": "spellbook_buy_failed",
+      "spell": 45375,
+      "equals": 1,
+      "label": "coa: DISCRIMINATING: the Inscription sale is refused"
+    },
+    {
+      "action": "assert",
+      "actor": "coa",
+      "metric": "knows_spell",
+      "spell": 25229,
+      "equals": 0,
+      "label": "coa: Jewelcrafting was not learned"
+    },
+    {
+      "action": "assert",
+      "actor": "coa",
+      "metric": "knows_spell",
+      "spell": 45357,
+      "equals": 0,
+      "label": "coa: Inscription was not learned"
+    },
+    {
+      "action": "assert",
+      "actor": "coa",
+      "metric": "skill_maximum",
+      "skill": 755,
+      "equals": 0,
+      "label": "coa: no Jewelcrafting skill"
+    },
+    {
+      "action": "assert",
+      "actor": "coa",
+      "metric": "skill_maximum",
+      "skill": 773,
+      "equals": 0,
+      "label": "coa: no Inscription skill"
+    },
+    {
+      "action": "gossip_hello",
+      "actor": "coa",
+      "target": "margaux",
+      "label": "coa: talk to Margaux Parchley, an Inscription trainer"
+    },
+    {
+      "action": "gossip_select",
+      "actor": "coa",
+      "option": 3,
+      "label": "coa: Train me!"
+    },
+    {
+      "action": "assert",
+      "actor": "coa",
+      "metric": "trainer_list_packets",
+      "min": 2,
+      "within_ms": 3000,
+      "label": "coa: Margaux opens her trainer window"
+    },
+    {
+      "action": "assert",
+      "actor": "coa",
+      "metric": "trainer_window_state",
+      "spell": 45375,
+      "equals": -1,
+      "label": "coa: DISCRIMINATING: Margaux does not offer Apprentice Scribe"
+    },
+    {
+      "action": "add_item",
+      "actor": "coa",
+      "item": 777998,
+      "label": "coa: a Tradesman's Scroll"
+    },
+    {
+      "action": "use_item",
+      "actor": "coa",
+      "item": 777998,
+      "spell": 200165,
+      "label": "coa: read the scroll"
+    },
+    {
+      "action": "assert",
+      "actor": "coa",
+      "metric": "gossip_options",
+      "equals": 15,
+      "label": "coa: DISCRIMINATING: the scroll lists 15 professions, without Inscription and Jewelcrafting"
+    },
+    {
+      "action": "assert",
+      "actor": "coa",
+      "metric": "gossip_option_text",
+      "index": 4,
+      "text": "Leatherworking (not learned)",
+      "equals": 1,
+      "label": "coa: Leatherworking directly follows Engineering"
+    },
+    {
+      "action": "assert",
+      "actor": "coa",
+      "metric": "item_count",
+      "item": 777998,
+      "equals": 1,
+      "label": "coa: the scroll was not consumed"
+    },
+    {
+      "action": "learn",
+      "actor": "coa",
+      "spell": 45357,
+      "label": "coa: a character that already holds Inscription"
+    },
+    {
+      "action": "gossip_hello",
+      "actor": "coa",
+      "target": "margaux",
+      "label": "coa: talk to Margaux again as a scribe"
+    },
+    {
+      "action": "gossip_select",
+      "actor": "coa",
+      "option": 3,
+      "label": "coa: Train me!"
+    },
+    {
+      "action": "assert",
+      "actor": "coa",
+      "metric": "trainer_list_packets",
+      "min": 3,
+      "within_ms": 3000,
+      "label": "coa: Margaux opens her trainer window again"
+    },
+    {
+      "action": "assert",
+      "actor": "coa",
+      "metric": "trainer_window_state",
+      "spell": 48248,
+      "min": 0,
+      "label": "coa: CONTROL: a holder keeps Margaux's Inscription recipes"
+    },
+    {
+      "action": "use_item",
+      "actor": "coa",
+      "item": 777998,
+      "spell": 200165,
+      "label": "coa: read the scroll as a scribe"
+    },
+    {
+      "action": "assert",
+      "actor": "coa",
+      "metric": "gossip_options",
+      "equals": 16,
+      "label": "coa: CONTROL: a holder sees Inscription on the scroll"
+    },
+    {
+      "action": "assert",
+      "actor": "coa",
+      "metric": "gossip_option_text",
+      "index": 4,
+      "text": "Inscription",
+      "equals": 1,
+      "label": "coa: CONTROL: Inscription follows Engineering for a holder"
+    },
+    {
+      "action": "gossip_hello",
+      "actor": "reborn",
+      "target": "reborn_book",
+      "label": "reborn: right-click the Book of Artisans"
+    },
+    {
+      "action": "gossip_select",
+      "actor": "reborn",
+      "option": 0,
+      "label": "reborn: I require training"
+    },
+    {
+      "action": "assert",
+      "actor": "reborn",
+      "metric": "trainer_list_packets",
+      "min": 1,
+      "within_ms": 3000,
+      "label": "reborn: the trainer window opened"
+    },
+    {
+      "action": "assert",
+      "actor": "reborn",
+      "metric": "trainer_window_state",
+      "spell": 25245,
+      "equals": 0,
+      "label": "reborn: CONTROL: Apprentice Jewelcrafter is offered"
+    },
+    {
+      "action": "assert",
+      "actor": "reborn",
+      "metric": "trainer_window_state",
+      "spell": 45375,
+      "equals": 0,
+      "label": "reborn: CONTROL: Apprentice Scribe is offered"
+    },
+    {
+      "action": "trainer_buy",
+      "actor": "reborn",
+      "target": "reborn_book",
+      "spell": 25245,
+      "label": "reborn: buy Apprentice Jewelcrafter"
+    },
+    {
+      "action": "assert",
+      "actor": "reborn",
+      "metric": "spellbook_buy_succeeded",
+      "spell": 25245,
+      "equals": 1,
+      "label": "reborn: CONTROL: the Jewelcrafting purchase succeeds"
+    },
+    {
+      "action": "assert",
+      "actor": "reborn",
+      "metric": "knows_spell",
+      "spell": 25229,
+      "equals": 1,
+      "label": "reborn: CONTROL: Jewelcrafting is learned"
+    },
+    {
+      "action": "assert",
+      "actor": "reborn",
+      "metric": "skill_maximum",
+      "skill": 755,
+      "equals": 75,
+      "label": "reborn: CONTROL: Jewelcrafting starts capped at 75"
+    },
+    {
+      "action": "trainer_buy",
+      "actor": "reborn",
+      "target": "reborn_book",
+      "spell": 45375,
+      "label": "reborn: buy Apprentice Scribe"
+    },
+    {
+      "action": "assert",
+      "actor": "reborn",
+      "metric": "spellbook_buy_succeeded",
+      "spell": 45375,
+      "equals": 1,
+      "label": "reborn: CONTROL: the Inscription purchase succeeds"
+    },
+    {
+      "action": "assert",
+      "actor": "reborn",
+      "metric": "knows_spell",
+      "spell": 45357,
+      "equals": 1,
+      "label": "reborn: CONTROL: Inscription is learned"
+    },
+    {
+      "action": "assert",
+      "actor": "reborn",
+      "metric": "skill_maximum",
+      "skill": 773,
+      "equals": 75,
+      "label": "reborn: CONTROL: Inscription starts capped at 75"
+    },
+    {
+      "action": "gossip_hello",
+      "actor": "wild",
+      "target": "wild_book",
+      "label": "wild: right-click the Book of Artisans"
+    },
+    {
+      "action": "gossip_select",
+      "actor": "wild",
+      "option": 0,
+      "label": "wild: I require training"
+    },
+    {
+      "action": "assert",
+      "actor": "wild",
+      "metric": "trainer_list_packets",
+      "min": 1,
+      "within_ms": 3000,
+      "label": "wild: the trainer window opened"
+    },
+    {
+      "action": "assert",
+      "actor": "wild",
+      "metric": "trainer_window_state",
+      "spell": 25245,
+      "equals": 0,
+      "label": "wild: CONTROL: Apprentice Jewelcrafter is offered"
+    },
+    {
+      "action": "assert",
+      "actor": "wild",
+      "metric": "trainer_window_state",
+      "spell": 45375,
+      "equals": 0,
+      "label": "wild: CONTROL: Apprentice Scribe is offered"
+    },
+    {
+      "action": "trainer_buy",
+      "actor": "wild",
+      "target": "wild_book",
+      "spell": 25245,
+      "label": "wild: buy Apprentice Jewelcrafter"
+    },
+    {
+      "action": "assert",
+      "actor": "wild",
+      "metric": "spellbook_buy_succeeded",
+      "spell": 25245,
+      "equals": 1,
+      "label": "wild: CONTROL: the Jewelcrafting purchase succeeds"
+    },
+    {
+      "action": "assert",
+      "actor": "wild",
+      "metric": "knows_spell",
+      "spell": 25229,
+      "equals": 1,
+      "label": "wild: CONTROL: Jewelcrafting is learned"
+    },
+    {
+      "action": "assert",
+      "actor": "wild",
+      "metric": "skill_maximum",
+      "skill": 755,
+      "equals": 75,
+      "label": "wild: CONTROL: Jewelcrafting starts capped at 75"
+    },
+    {
+      "action": "trainer_buy",
+      "actor": "wild",
+      "target": "wild_book",
+      "spell": 45375,
+      "label": "wild: buy Apprentice Scribe"
+    },
+    {
+      "action": "assert",
+      "actor": "wild",
+      "metric": "spellbook_buy_succeeded",
+      "spell": 45375,
+      "equals": 1,
+      "label": "wild: CONTROL: the Inscription purchase succeeds"
+    },
+    {
+      "action": "assert",
+      "actor": "wild",
+      "metric": "knows_spell",
+      "spell": 45357,
+      "equals": 1,
+      "label": "wild: CONTROL: Inscription is learned"
+    },
+    {
+      "action": "assert",
+      "actor": "wild",
+      "metric": "skill_maximum",
+      "skill": 773,
+      "equals": 75,
+      "label": "wild: CONTROL: Inscription starts capped at 75"
+    },
+    {
+      "action": "add_item",
+      "actor": "reborn",
+      "item": 777998,
+      "label": "reborn: a Tradesman's Scroll"
+    },
+    {
+      "action": "use_item",
+      "actor": "reborn",
+      "item": 777998,
+      "spell": 200165,
+      "label": "reborn: read the scroll"
+    },
+    {
+      "action": "assert",
+      "actor": "reborn",
+      "metric": "gossip_options",
+      "equals": 17,
+      "label": "reborn: CONTROL: the scroll lists all 17 professions"
+    }
+  ]
+}
