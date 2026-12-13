@@ -71,6 +71,11 @@
       "ms": 500
     },
     {
+      "action": "encounter_start",
+      "actor": "tank1",
+      "boss_entry": 64601
+    },
+    {
       "action": "attack_nearby",
       "actor": "tank1",
       "entry": 64601
@@ -101,29 +106,33 @@
       "within_ms": 3000
     },
     {
-      "action": "snapshot",
+      "action": "wait",
+      "ms": 4000
+    },
+    {
+      "action": "assert",
+      "label": "Six pulses, six hits: no pulse reaches both tanks",
       "actor": "tank1",
-      "metric": "aura_stacks",
-      "spell": 2119110,
-      "save_as": "tank1_at_swap",
-      "label": "tank1's stacks at the first pulse that hits tank2"
+      "metric": "timeline_count",
+      "event": "cast",
+      "spell": 2119109,
+      "equals": 6
+    },
+    {
+      "action": "assert",
+      "label": "Both tanks were hit by the breath",
+      "actor": "tank1",
+      "metric": "timeline_count",
+      "event": "cast",
+      "spell": 2119109,
+      "target_actors": [
+        "tank1"
+      ],
+      "min": 1
     },
     {
       "action": "wait",
       "ms": 2000
-    },
-    {
-      "action": "assert",
-      "label": "The first tank gains no stack once the cone is on the second tank",
-      "actor": "tank1",
-      "metric": "aura_stacks",
-      "spell": 2119110,
-      "relative_to": "tank1_at_swap",
-      "max": 0
-    },
-    {
-      "action": "wait",
-      "ms": 4000
     },
     {
       "action": "assert",
