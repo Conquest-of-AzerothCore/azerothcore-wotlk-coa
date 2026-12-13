@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "High-Risk chest recovery",
-  "contract": "A High-Risk character who dies leaves a chest; another living High-Risk character next to it can open it and recover the gold and every stored item, which empties the chest. A character outside High-Risk cannot open it. Requires HighRisk.Losses = 1 and HighRisk.GearChance, HighRisk.ResourceChance and HighRisk.GoldChance = 100 in coa.conf.",
+  "contract": "A High-Risk character who dies leaves a chest; another living High-Risk character next to it can open it and recover the gold and every stored item, which empties the chest. A character outside High-Risk does not see the chest and cannot open it. Requires HighRisk.Losses = 1 and HighRisk.GearChance, HighRisk.ResourceChance and HighRisk.GoldChance = 100 in coa.conf.",
   "players": [
     {
       "id": "v",
@@ -118,6 +118,23 @@
       "entry": 994300,
       "equals": 1,
       "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "actor": "k",
+      "metric": "nearby_gameobject_at_client",
+      "entry": 994300,
+      "equals": 1,
+      "within_ms": 3000,
+      "label": "A High-Risk character is sent the chest"
+    },
+    {
+      "action": "assert",
+      "actor": "o",
+      "metric": "nearby_gameobject_at_client",
+      "entry": 994300,
+      "equals": 0,
+      "label": "DISCRIMINATING: a character outside High-Risk is not sent the chest"
     },
     {
       "action": "stop_attack",
