@@ -1613,6 +1613,7 @@ namespace
             {
                 _chasing = false;
                 me->SetCombatMovement(false);
+                me->GetMotionMaster()->MovementExpiredOnSlot(MOTION_SLOT_ACTIVE, false);
                 me->StopMoving();
                 me->GetMotionMaster()->MoveIdle();
             });
