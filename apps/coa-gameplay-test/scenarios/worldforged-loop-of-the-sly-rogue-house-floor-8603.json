@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "name": "Worldforged Loop of the Sly Rogue stands on the Mirror Lake house floor, not in the stairs (#8603)",
-  "contract": "The LootCollector alignment pass overwrote the hand-authored spot of the Fargodeep Mine ring pickup (entry 90238, guid 6940714) with the open-ground height next to the house's rising stairs, 1.15 yd under the vmap floor there and half embedded in the stairs. The fix restores the authored position on the house floor.",
+  "name": "Worldforged Loop of the Sly Rogue stands in the Mirror Lake house, not in the stairs (#8603, #14609)",
+  "contract": "The LootCollector alignment pass overwrote the hand-authored spot of the Fargodeep Mine ring pickup (entry 90238, guid 6940714) with the open-ground height next to the house's rising stairs, 1.15 yd under the vmap floor there and half embedded in the stairs. #8603 restored the authored position on the house floor; #14609 found that spot inside a footlocker and moved it to the realm-dump spot on the small table, -9440.318, 472.275, 54.447.",
   "timeout_ms": 90000,
-  "location": { "map": 0, "x": -9435.3, "y": 464.5, "z": 54.0, "o": 0 },
+  "location": { "map": 0, "x": -9441.8, "y": 471.0, "z": 53.4, "o": 0 },
   "players": [ { "id": "p", "race": 1, "class": 12, "level": 60 } ],
   "steps": [
     { "action": "set_phase", "actor": "p", "value": 1 },

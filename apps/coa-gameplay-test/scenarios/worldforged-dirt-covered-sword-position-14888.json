@@ -1,0 +1,112 @@
+{
+  "schema": 1,
+  "name": "Dirt Covered Sword pickup is back at the coffin (#14888)",
+  "contract": "#14888 reported the Dirt Covered Sword pickup (entry 95820, guid 6940202, Westfall) on bare ground away from the graves. rev_20261014_95 moved it 8.4 yd to -11270.0, 1020.61, 94.1. Expected: the realm-dump row at the coffin, -11279.217, 1020.719, 95.322, about 0.65 yd over the terrain inside the coffin, and it opens with loot.",
+  "timeout_ms": 60000,
+  "location": {
+    "map": 0,
+    "x": -11276.7,
+    "y": 1020.7,
+    "z": 95.0,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 12,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "SETUP: the pickup is in the area",
+      "metric": "nearby_gameobject_count",
+      "entry": 95820,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "DISCRIMINATING: the pickup stands at the realm spot",
+      "metric": "spawn_distance",
+      "x": -11279.217,
+      "y": 1020.719,
+      "z": 95.322,
+      "max": 0.3,
+      "guid": 6940202,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "the sword lies in the coffin, about 0.65 yd over the terrain",
+      "metric": "spawn_ground_gap",
+      "min": 0.4,
+      "max": 0.9,
+      "guid": 6940202,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "nothing hangs over the pickup",
+      "metric": "spawn_headroom",
+      "min": 2.0,
+      "guid": 6940202,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "the pickup is not under water",
+      "metric": "spawn_submerged",
+      "equals": 0,
+      "guid": 6940202,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 642,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "p",
+      "spell": 3365,
+      "target_gameobject": 95820
+    },
+    {
+      "action": "wait",
+      "ms": 5500
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "the pickup is within reach and opens",
+      "metric": "cast_failure",
+      "spell": 3365,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "its loot is shown",
+      "metric": "loot_count",
+      "min": 1,
+      "within_ms": 3000
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "name": "Goldshire Farmer 162821 is drawn as a farmer, not a ghost (#14880)",
+  "contract": "#14880 reported a Goldshire Farmer drawn as a large ghost. rev_20261009_50 gave creature 162821 display 16497, the Phantom Valet model with CreatureDisplayInfo scale 1.35 and alpha 160. Display 4994 shows the same portrait at scale 1 and alpha 255. The case summons the farmer and expects display 4994.",
+  "timeout_ms": 30000,
+  "location": {
+    "map": 0,
+    "x": -9558.4,
+    "y": 60.0,
+    "z": 62.2,
+    "o": 1.6
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 1,
+      "level": 8
+    }
+  ],
+  "steps": [
+    {
+      "action": "summon",
+      "actor": "p",
+      "as": "farmer",
+      "entry": 162821,
+      "distance": 3
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the Goldshire Farmer uses the opaque farmer display",
+      "actor": "farmer",
+      "metric": "display_id",
+      "equals": 4994
+    }
+  ]
+}

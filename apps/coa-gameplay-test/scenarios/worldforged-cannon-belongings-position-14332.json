@@ -1,0 +1,112 @@
+{
+  "schema": 1,
+  "name": "Worldforged Cannon Master's Belongings stand on the pirate ship deck in Stranglethorn Vale (#14332)",
+  "contract": "#14332 reported the Cannon Loaders pickup (gameobject entry 95712 Cannon Master's Belongings, guid 6940213) missing at 30.7, 89.3. 2026_09_23_05 moved it 22.5 yd to a realm-map marker off the pirate ship, where it lay on the sea floor at -24.336, 24 yd under water. The fix restores the AscensionDB catalogue spot on the Pirateship_Plank deck (-14968.008, 259.898, 13.327; 4 sightings, map 30.7/89.3). Expected: the belongings stand on the deck, above the water, and open with loot.",
+  "timeout_ms": 60000,
+  "location": {
+    "map": 0,
+    "x": -14966.0,
+    "y": 259.9,
+    "z": 13.9,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 1,
+      "level": 45
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the pickup is in the area",
+      "actor": "p",
+      "metric": "nearby_gameobject_count",
+      "entry": 95712,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the belongings stand on the deck instead of 43.9 yd away on the sea floor",
+      "actor": "p",
+      "metric": "spawn_distance",
+      "x": -14968.008,
+      "y": 259.898,
+      "z": 13.327,
+      "max": 0.3,
+      "guid": 6940213,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: it is not under water",
+      "actor": "p",
+      "metric": "spawn_submerged",
+      "equals": 0,
+      "guid": 6940213,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "assert",
+      "label": "it rests on the deck",
+      "actor": "p",
+      "metric": "spawn_ground_gap",
+      "min": -0.2,
+      "max": 0.3,
+      "guid": 6940213,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "assert",
+      "label": "the deck above leaves room for it",
+      "actor": "p",
+      "metric": "spawn_headroom",
+      "min": 3.5,
+      "guid": 6940213,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 642,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "p",
+      "spell": 3365,
+      "target_gameobject": 95712
+    },
+    {
+      "action": "wait",
+      "ms": 5500
+    },
+    {
+      "action": "assert",
+      "label": "the pickup is within reach and opens",
+      "actor": "p",
+      "metric": "cast_failure",
+      "spell": 3365,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "its loot is shown",
+      "actor": "p",
+      "metric": "loot_count",
+      "min": 1,
+      "within_ms": 3000
+    }
+  ]
+}
