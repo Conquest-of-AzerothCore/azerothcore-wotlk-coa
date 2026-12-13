@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "name": "Lord Kazzak no longer drops The Eye of Shadow",
+  "contract": [
+    "Lord Kazzak (loot id 12397, shared by his boss-map copy 64604) never rolls The Eye of Shadow (18665);",
+    "the Doomguard Commander (12396) keeps it."
+  ],
+  "timeout_ms": 60000,
+  "players": [
+    {
+      "id": "opener",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: another epic of his table still drops (Ring of Entropy)",
+      "actor": "opener",
+      "metric": "creature_loot_item_rate",
+      "entry": 12397,
+      "item": 18543,
+      "min": 0.1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the Doomguard Commander still drops The Eye of Shadow",
+      "actor": "opener",
+      "metric": "creature_loot_item_rate",
+      "entry": 12396,
+      "item": 18665,
+      "min": 0.1
+    },
+    {
+      "action": "assert",
+      "label": "Lord Kazzak never drops The Eye of Shadow",
+      "actor": "opener",
+      "metric": "creature_loot_item_rate",
+      "entry": 12397,
+      "item": 18665,
+      "equals": 0
+    }
+  ]
+}
