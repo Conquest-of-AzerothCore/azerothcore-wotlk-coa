@@ -45,6 +45,23 @@
       "quest": 474,
       "equals": 1,
       "within_ms": 2000
+    },
+    {
+      "action": "client_packet",
+      "label": "Query The Greenwarden (463)",
+      "actor": "hero",
+      "opcode": 92,
+      "consumed": false,
+      "fields": [{ "u32": 463 }]
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: The Greenwarden is sent with its base quest type 0",
+      "actor": "hero",
+      "metric": "quest_query_type",
+      "quest": 463,
+      "equals": 0,
+      "within_ms": 2000
     }
   ]
 }

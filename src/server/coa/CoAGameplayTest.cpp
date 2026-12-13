@@ -5549,6 +5549,17 @@ private:
             return _actors.at(step.get<std::string>("actor")).lootReceived;
         if (metric == "loot_source_entry")
             return player->GetLootGUID().GetEntry();
+        if (metric == "corpse_loot_template" || metric == "corpse_loot_min_gold" || metric == "corpse_loot_max_gold")
+        {
+            ObjectGuid const guid = player->GetLootGUID();
+            Creature const* corpse = guid.IsCreature() ? player->GetMap()->GetCreature(guid) : nullptr;
+            if (!corpse || corpse->IsAlive())
+                return -1;
+            CreatureTemplate const* data = corpse->GetCreatureTemplate();
+            if (metric == "corpse_loot_template")
+                return data->lootid;
+            return metric == "corpse_loot_min_gold" ? data->mingold : data->maxgold;
+        }
         if (metric == "fishing_event_armed")
             return CoAFishingEvents::IsArmed(player->GetGUID());
         if (metric == "fishing_event_misses")
