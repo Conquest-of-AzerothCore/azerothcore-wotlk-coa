@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "name": "Timbermaw Hold quests give Ascension reputation: x4 faction rate, no vanilla override (#13383)",
+  "contract": "#13383 reported Timbermaw Hold quests giving far less reputation than on Ascension. Ascension client quest captures show the QuestFactionReward index with override 0, and the Bronzebeard figures match the stock WotLK x4 Timbermaw quest rate. Timbermaw Ally (8460, index 6 = 350), the repeatable Timbermaw Ally turn-in (6131, index 5 = 250) and The Root of All Evil (8481, index 7 = 500) each reward faction 576. A dwarf warrior (no reputation racial) starts from a known standing. Expected: 1400, then 1000, then 2000 reputation; the vanilla overrides would give 150, 100 and 200.",
+  "timeout_ms": 60000,
+  "players": [
+    {
+      "id": "p",
+      "race": 3,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_reputation",
+      "actor": "p",
+      "id": 576,
+      "value": 0
+    },
+    {
+      "action": "prepare_quest",
+      "actor": "p",
+      "quest": 8460
+    },
+    {
+      "action": "reward_quest",
+      "actor": "p",
+      "quest": 8460
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "DISCRIMINATING: Timbermaw Ally gives 350 x 4 = 1400 reputation",
+      "metric": "reputation",
+      "id": 576,
+      "equals": 1400
+    },
+    {
+      "action": "prepare_quest",
+      "actor": "p",
+      "quest": 6131
+    },
+    {
+      "action": "reward_quest",
+      "actor": "p",
+      "quest": 6131
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "DISCRIMINATING: repeatable Timbermaw Ally gives 250 x 4 = 1000 reputation",
+      "metric": "reputation",
+      "id": 576,
+      "equals": 2400
+    },
+    {
+      "action": "prepare_quest",
+      "actor": "p",
+      "quest": 8481
+    },
+    {
+      "action": "reward_quest",
+      "actor": "p",
+      "quest": 8481
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "DISCRIMINATING: The Root of All Evil gives 500 x 4 = 2000 reputation",
+      "metric": "reputation",
+      "id": 576,
+      "equals": 4400
+    }
+  ]
+}

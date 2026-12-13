@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "name": "Feather of Ancients: Azeroth clears Doras's undiscovered flight path marker (#8409)",
+  "contract": "Using item 977025 beside Doras (3310) in Orgrimmar teaches node 23 and sends SMSG_TAXINODE_STATUS with status 1 for the visible flight master, so the client drops the green \"!\" without a relog.",
+  "players": [
+    {
+      "id": "user",
+      "race": 10,
+      "class": 17,
+      "level": 18
+    }
+  ],
+  "location": {
+    "map": 1,
+    "x": 1673.0,
+    "y": -4316.0,
+    "z": 61.9
+  },
+  "steps": [
+    { "action": "set_phase", "actor": "user", "value": 1 },
+    { "action": "wait", "ms": 3000 },
+    { "action": "assert", "label": "Doras is in view", "actor": "user", "metric": "nearby_creature_count", "entry": 3310, "equals": 1 },
+    { "action": "assert", "label": "Orgrimmar is undiscovered for a blood elf", "actor": "user", "metric": "taxi_node", "entry": 23, "equals": 0 },
+    { "action": "add_item", "actor": "user", "item": 977025, "count": 1 },
+    { "action": "use_item", "actor": "user", "item": 977025, "spell": 18282 },
+    { "action": "wait", "ms": 2000 },
+    { "action": "assert", "label": "the feather taught Orgrimmar", "actor": "user", "metric": "taxi_node", "entry": 23, "equals": 1 },
+    { "action": "assert", "label": "DISCRIMINATING: the last flight master status sent marks the node known", "actor": "user", "metric": "server_packet_u8", "opcode": 427, "offset": 8, "equals": 1 }
+  ]
+}
