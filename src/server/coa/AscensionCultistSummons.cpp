@@ -16,6 +16,7 @@
 #include "Totem.h"
 #include <algorithm>
 #include <cmath>
+#include <vector>
 namespace AscensionCultist
 {
 namespace
@@ -47,6 +48,36 @@ void Summon(Player* player, uint32 entry, Position const& position, uint32 durat
             existing && existing->GetEntry() == 501464)
             if (CreatureAI* ai = existing->AI())
                 ai->DoAction(4);
+    if (entry == 397771)
+    {
+        constexpr size_t MaxManifestations = 6;
+        auto& tracked = State(player).summons;
+        std::vector<TempSummon*> manifestations;
+        manifestations.reserve(tracked.size());
+        for (auto itr = tracked.begin(); itr != tracked.end();)
+        {
+            Creature* creature = ObjectAccessor::GetCreature(*player, *itr);
+            TempSummon* temp = creature ? creature->ToTempSummon() : nullptr;
+            if (!temp || !creature->IsInWorld() || !creature->IsAlive() ||
+                temp->GetSummonType() == TEMPSUMMON_DESPAWNED)
+            {
+                itr = tracked.erase(itr);
+                continue;
+            }
+            if (creature->GetEntry() == 397771)
+                manifestations.push_back(temp);
+            ++itr;
+        }
+        std::sort(manifestations.begin(), manifestations.end(), [](TempSummon const* a, TempSummon const* b)
+        {
+            return a->GetGUID().GetCounter() < b->GetGUID().GetCounter();
+        });
+        for (size_t i = 0; i + MaxManifestations <= manifestations.size(); ++i)
+        {
+            tracked.erase(manifestations[i]->GetGUID());
+            manifestations[i]->UnSummon();
+        }
+    }
     TempSummon* summon = player->GetMap()->SummonCreature(entry, position,
         entry == 50263 ? nullptr : sSummonPropertiesStore.LookupEntry(oldGod ? 63 : 61), duration,
         entry == 50263 ? nullptr : player, spellId);

@@ -48,7 +48,7 @@ class aura_ascension_venomancer_event : public AuraScript
             switch (id)
             {
                 case 504352: case 808083: return !periodic;
-                case 804963: return true;
+                case 804963: return event.GetActor() != player;
                 case 803210: return !player->HasAura(803211) && Chance(player,id);
                 case 503960: return !periodic && Chance(player,id,1000);
                 case 705998: return !periodic && Chance(player,id,3000);

@@ -368,6 +368,8 @@ class felsworn_casts : public AllSpellScript
             Cast(player, player, 803089);
         if (!damage || target == player || player->IsFriendlyTo(target))
             return;
+        if (info->Id == 800598 && player->HasAura(520244))
+            Reduce(player, 555738, std::abs(Amount(520816)));
         if (info->Id == 555742 && player->HasAura(300474))
             Cast(player, target, 300475);
         if (Named(info, 801312))
