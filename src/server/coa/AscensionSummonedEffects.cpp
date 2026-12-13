@@ -233,10 +233,11 @@ struct npc_ascension_summoned_effect : public ScriptedAI
                 events.ScheduleEvent(EVENT_ACT, Milliseconds(row->Milliseconds));
                 break;
             case Behaviour::Attack:
-                if (Unit* victim = owner->GetVictim())
+                if (Unit* victim = owner->GetVictim(); victim && (!owner->IsPlayer() || owner->IsInCombatWith(victim)))
                     targetGuid = victim->GetGUID();
                 else if (Player* player = owner->ToPlayer())
-                    targetGuid = player->GetTarget();
+                    if (Unit* selected = player->GetSelectedUnit(); selected && player->IsInCombatWith(selected))
+                        targetGuid = selected->GetGUID();
                 if (row->Extra)
                     me->CastSpell(me, row->Extra, true);
                 me->SetReactState(REACT_DEFENSIVE);
@@ -390,7 +391,15 @@ struct npc_ascension_summoned_effect : public ScriptedAI
         Unit* victim = ObjectAccessor::GetUnit(*me, targetGuid);
         if (!victim || !victim->IsAlive() || !me->IsValidAttackTarget(victim))
         {
-            victim = owner->GetVictim();
+            victim = me->GetVictim();
+            if (!victim || !victim->IsAlive() || !me->IsValidAttackTarget(victim))
+            {
+                victim = nullptr;
+                if (Unit* ownerVictim = owner->GetVictim();
+                    ownerVictim && ownerVictim->IsAlive() && me->IsValidAttackTarget(ownerVictim) &&
+                    (!owner->IsPlayer() || owner->IsInCombatWith(ownerVictim)))
+                    victim = ownerVictim;
+            }
             targetGuid = victim ? victim->GetGUID() : ObjectGuid::Empty;
         }
 

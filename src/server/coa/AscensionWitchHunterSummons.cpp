@@ -208,6 +208,8 @@ class HoundActions
                 if (_me->GetEntry() == 50224 && !_me->GetVictim())
                 {
                     Unit* target = owner->GetVictim();
+                    if (target && !owner->IsInCombatWith(target))
+                        target = nullptr;
                     if (!target && !owner->getAttackers().empty())
                         target = *owner->getAttackers().begin();
                     if (!target)
@@ -318,7 +320,7 @@ struct npc_ascension_witch_hunter_hound : ScriptedAI
         me->SetMaxHealth(std::max(1u, owner->CountPctFromMaxHealth(20)));
         me->SetFullHealth();
         me->GetMotionMaster()->MoveFollow(owner, 2.0f, PET_FOLLOW_ANGLE);
-        if (Unit* victim = owner->GetVictim())
+        if (Unit* victim = owner->GetVictim(); victim && owner->IsInCombatWith(victim))
             AttackStart(victim);
     }
     void SetGUID(ObjectGuid const& guid, int32 id) override

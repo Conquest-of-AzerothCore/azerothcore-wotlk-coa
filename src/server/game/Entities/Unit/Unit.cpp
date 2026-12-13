@@ -1084,8 +1084,9 @@ bool Unit::GetRandomContactPoint(Unit const* obj, float& x, float& y, float& z, 
 
 Unit* Unit::getAttackerForHelper() const
 {
-    if (GetVictim() != nullptr)
-        return GetVictim();
+    if (Unit* victim = GetVictim())
+        if (!IsPlayer() || IsInCombatWith(victim))
+            return victim;
 
     if (!IsEngaged())
         return nullptr;
@@ -3306,6 +3307,20 @@ void Unit::AttackerStateUpdate(Unit* victim, WeaponAttackType attType /*= BASE_A
             LOG_DEBUG("entities.unit", "AttackerStateUpdate: (NPC) {} attacked {} for {} dmg, absorbed {}, blocked {}, resisted {}.",
                                  GetGUID().ToString(), victim->GetGUID().ToString(), dmgInfo.GetDamage(), dmgInfo.GetAbsorb(), dmgInfo.GetBlock(), dmgInfo.GetResist());
 
+        // Let controlled units know we actually executed a melee swing.
+        // Spells (including auto-shot and next-melee spells) notify in Spell::_cast.
+        if (IsPlayer() && IsAlive() && victim->IsAlive() && !m_Controlled.empty())
+        {
+            ControlSet controlled = m_Controlled;
+            for (Unit* pet : controlled)
+            {
+                if (!victim->IsAlive())
+                    break;
+                if (m_Controlled.find(pet) != m_Controlled.end() && pet->IsAlive() && pet->IsCreature())
+                    if (CreatureAI* controlledAI = pet->ToCreature()->AI())
+                        controlledAI->OwnerAttacked(victim);
+            }
+        }
     }
 }
 
@@ -8600,16 +8615,6 @@ bool Unit::Attack(Unit* victim, bool meleeAttack)
 
     if (meleeAttack)
         SendMeleeAttackStart(victim);
-
-    // Let the pet know we've started attacking someting. Handles melee attacks only
-    // Spells such as auto-shot and others handled in WorldSession::HandleCastSpellOpcode
-    if (IsPlayer())
-    {
-        for (Unit* controlled : m_Controlled)
-            if (Creature* cControlled = controlled->ToCreature())
-                if (CreatureAI* controlledAI = cControlled->AI())
-                    controlledAI->OwnerAttacked(victim);
-    }
 
     return true;
 }

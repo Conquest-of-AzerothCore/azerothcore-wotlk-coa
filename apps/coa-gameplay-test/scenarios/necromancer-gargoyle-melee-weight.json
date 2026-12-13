@@ -15,6 +15,7 @@
     { "action": "wait", "label": "Let spawn AI and the Life Force aura settle", "ms": 3000 },
     { "action": "learn", "actor": "n", "spell": 680283 },
     { "action": "learn", "actor": "n", "spell": 500329 },
+    { "action": "learn", "actor": "n", "spell": 500991 },
     { "action": "cast", "label": "Raise: Gargoyle", "actor": "n", "spell": 500329 },
     {
       "action": "assert", "label": "SETUP: Gargoyle raised", "actor": "n",
@@ -25,7 +26,7 @@
       "action": "assert", "label": "CONTROL: the Gargoyle starts in formation beside the Necromancer", "actor": "n",
       "metric": "owned_creature_count", "entry": 50067, "min_distance": 10, "equals": 0
     },
-    { "action": "attack", "label": "Target the golem 15 yards away", "actor": "n", "target": "golem" },
+    { "action": "cast", "label": "Command the Gargoyle onto the golem 15 yards away via Grave March", "actor": "n", "spell": 500991, "target": "golem" },
     {
       "action": "assert", "label": "DISCRIMINATING: the Gargoyle closes to melee", "actor": "n",
       "metric": "owned_creature_distance_2d", "entry": 50067, "target": "golem", "max": 5, "within_ms": 8000

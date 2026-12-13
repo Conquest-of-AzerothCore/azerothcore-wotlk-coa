@@ -5,13 +5,13 @@
     "all": {
       "arguments": [],
       "files": {
-        "manifest.json": "f6b559a4cca1393a8747cf7f43b54e80b5726753a58e008b64e06bdd76c07f0e",
+        "manifest.json": "f971906e847786ad2d9569bacfba1fc5cd473f4438467a5d83389544a03de307",
         "scenarios/conformance-templar-behaviour-1397742-cast-applies-aura.json": "9878c434a2c4a03168049ae1b0631fe4da7f4a7016373eb7ad717654c112e8eb",
-        "scenarios/conformance-templar-behaviour-1397742-metric-delta-combat.json": "74d6b75cd9da102bca64f091f38724d5931a9215bb711e28ec7086a3082735e5",
+        "scenarios/conformance-templar-behaviour-1397742-metric-delta-combat.json": "7a6f41b45e4de215cb401eeb52526d87c0e040c03181cde7e49781fe82fdc42a",
         "scenarios/conformance-templar-behaviour-1397742-metric-delta-copies-end.json": "234a64a7fb1e6e3013e3351f99708882be4b9006ae63d465877113e3ec407c1a",
         "scenarios/conformance-templar-behaviour-1397742-metric-delta-copies.json": "721dc2964445079264972efd90b30b983ebdf0deb1ef35fcfb490df828686c10",
         "scenarios/conformance-templar-behaviour-1397742-taken-hit-copies.json": "a60920263e7ebfcc44617aad607eab9326e0b1fc644f65f7306c529c095570fa",
-        "scenarios/conformance-templar-behaviour-1397742-taken-hit-radius.json": "c8351c13cdd2a125f1b9f485b81c18b6cc895804f568a345085b520fee64d0aa",
+        "scenarios/conformance-templar-behaviour-1397742-taken-hit-radius.json": "abfcf8d974d4b1ac6891491698feff4228624d009563ce8d3edd78f1fef42140",
         "scenarios/conformance-templar-behaviour-300501-cast-applies-aura-sacred-restraint.json": "d0a6682b8dc320bb30e820572db2f6bf357d12d36590488b49bc9efc83875d23",
         "scenarios/conformance-templar-behaviour-300501-cost-gate-faith-cooldown.json": "a0642bb7507c592aca1c45823f674eaa543c68879619d2ccfa04b31224dc952b",
         "scenarios/conformance-templar-behaviour-300502-duration-refresh.json": "80ee91e395b5b7d1c352939cf4601f83654fe9619b6b516035f1d4e05156d443",
@@ -2346,7 +2346,7 @@
         "--stack"
       ],
       "files": {
-        "manifest.json": "7dbd13a37c5eb194dd5b479a68a5a824b1cf38b9fbac037f37dc30c049f8f12c",
+        "manifest.json": "a517ca6e3e8dffd48ab4470272dd6301ad2473a874161fae3c776793da9efef4",
         "scenarios/conformance-templar-stack-c0-base-pass-1.json": "f40650558452d311fbd0562a6584b53feb26bbf843b0fb944773c0a0ac7838d3",
         "scenarios/conformance-templar-stack-c0-base-pass-2.json": "e28bb9e77b8f8c8513dcb2270d1c3f9da99d32bb500d96cf2bbd44d2a2d8eb1e",
         "scenarios/conformance-templar-stack-c0-base-pass-3.json": "d96dc44c82164d1e5607c51b60237a0e4c68b1a779cf61d8e0189e76af15f818",

@@ -1,0 +1,87 @@
+{
+  "schema": 1,
+  "name": "Templar Testament of Hope copies ignore out-of-range selection and right-clicks",
+  "contract": [
+    "Templar Testament of Hope copies (50250) must stay behind the owner in Stealth (1784) when an enemy 20 yards away is selected and right-clicked out of melee range.",
+    "Once the Templar genuinely strikes an adjacent enemy in melee range, the copies charge in and break Stealth."
+  ],
+  "timeout_ms": 90000,
+  "location": { "map": 1, "x": -2712.6, "y": 19.0, "z": 14.5, "o": 0 },
+  "players": [
+    {
+      "id": "hope",
+      "race": 1,
+      "class": 19,
+      "level": 80,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "far_foe",
+      "owner": "hope",
+      "entry": 36,
+      "faction": 14,
+      "level": 80,
+      "health": 1000000,
+      "distance": 20,
+      "stationary": true
+    },
+    {
+      "id": "near_foe",
+      "owner": "hope",
+      "entry": 36,
+      "faction": 14,
+      "level": 80,
+      "health": 1000000,
+      "dx": 3,
+      "dy": 0,
+      "stationary": true
+    }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let spawn AI and level scaling settle", "ms": 3000 },
+    { "action": "learn", "actor": "hope", "spell": 1397742 },
+    { "action": "set_power", "actor": "hope", "power": 3, "value": 100 },
+    { "action": "cast", "label": "Cast Testament of Hope", "actor": "hope", "spell": 1397742, "target": "hope" },
+    { "action": "assert", "label": "SETUP: two copies summoned", "actor": "hope", "metric": "owned_creature_count", "entry": 50250, "equals": 2, "within_ms": 4000 },
+    { "action": "assert", "label": "SETUP: copies start in Stealth", "actor": "hope", "metric": "owned_creature_count", "entry": 50250, "spell": 1784, "equals": 2, "within_ms": 2000 },
+    { "action": "snapshot", "actor": "far_foe", "metric": "health", "save_as": "far0" },
+    {
+      "action": "client_packet",
+      "label": "Select distant enemy 20 yd away",
+      "actor": "hope",
+      "opcode": 317,
+      "fields": [ { "actor_guid": "far_foe" } ],
+      "consumed": false
+    },
+    { "action": "attack", "label": "Right-click distant enemy 20 yd away", "actor": "hope", "target": "far_foe" },
+    { "action": "wait", "ms": 3500 },
+    { "action": "assert", "label": "DISCRIMINATING: distant enemy stays out of combat", "actor": "far_foe", "metric": "combat", "equals": 0 },
+    { "action": "assert", "label": "DISCRIMINATING: distant enemy is untouched", "actor": "far_foe", "metric": "health", "relative_to": "far0", "equals": 0 },
+    { "action": "assert", "label": "DISCRIMINATING: copies stay in Stealth", "actor": "hope", "metric": "owned_creature_count", "entry": 50250, "spell": 1784, "equals": 2 },
+    { "action": "stop_attack", "actor": "hope" },
+    { "action": "attack", "label": "CONTROL: real melee swing on adjacent enemy", "actor": "hope", "target": "near_foe" },
+    {
+      "action": "assert",
+      "label": "CONTROL: copies engage the owner's melee target",
+      "actor": "hope",
+      "metric": "owned_creature_victim",
+      "entry": 50250,
+      "target": "near_foe",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: copies break Stealth when engaging",
+      "actor": "hope",
+      "metric": "owned_creature_count",
+      "entry": 50250,
+      "spell": 1784,
+      "equals": 0,
+      "within_ms": 4000
+    }
+  ]
+}

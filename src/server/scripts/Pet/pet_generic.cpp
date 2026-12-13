@@ -462,7 +462,7 @@ struct npc_pet_gen_valkyr_guardian : public ScriptedAI
     {
         if (Player* owner = me->GetCharmerOrOwnerPlayerOrPlayerItself())
             if (Unit* target = owner->GetSelectedUnit())
-                if (!owner->IsFriendlyTo(target))
+                if (owner->IsInCombatWith(target) && !owner->IsFriendlyTo(target))
                     AttackStart(target);
     }
 
@@ -484,7 +484,8 @@ struct npc_pet_gen_valkyr_guardian : public ScriptedAI
                 targetCheck = 0;
                 if (Unit* owner = me->GetCharmerOrOwner())
                     if (Unit* ownerVictim = owner->GetVictim())
-                        if (!ownerVictim->HasBreakableByDamageCrowdControlAura())
+                        if ((!owner->IsPlayer() || owner->IsInCombatWith(ownerVictim)) &&
+                            !ownerVictim->HasBreakableByDamageCrowdControlAura())
                             AttackStart(ownerVictim);
             }
             return;

@@ -33,8 +33,8 @@
     { "id": "charmer", "race": 5, "class": 23, "level": 80 }
   ],
   "creatures": [
-    { "id": "dummy1", "owner": "necro", "entry": 36, "faction": 14, "level": 80, "health": 1000000, "distance": 6, "reaction": 1 },
-    { "id": "dummy2", "owner": "necro", "entry": 36, "faction": 14, "level": 80, "health": 1000000, "distance": 10, "reaction": 1 }
+    { "id": "dummy1", "owner": "necro", "entry": 36, "faction": 14, "level": 80, "health": 1000000, "distance": 3, "reaction": 1 },
+    { "id": "dummy2", "owner": "necro", "entry": 36, "faction": 14, "level": 80, "health": 1000000, "dx": 0, "dy": 3, "reaction": 1 }
   ],
   "steps": [
     { "action": "wait", "label": "Let spawn AI settle", "ms": 3000 },

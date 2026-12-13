@@ -1,0 +1,109 @@
+{
+  "schema": 1,
+  "name": "Necromancer Undead: Assault ignores distant right-clicks while pulling nearby hostiles",
+  "contract": [
+    "Under Undead: Assault (500982), minions autonomously engage hostile mobs inside their 20-yard detection range.",
+    "They must NOT pull a hostile mob 35 yards away (outside detection range) merely because the Necromancer right-clicks it out of melee range.",
+    "Once the Necromancer moves within 12 yards of that same hostile mob, the Aggressive minion must engage it autonomously."
+  ],
+  "timeout_ms": 90000,
+  "location": { "map": 1, "x": -2712.6, "y": 19.0, "z": 14.5, "o": 0 },
+  "players": [
+    { "id": "n", "race": 5, "class": 23, "level": 80, "spell_hit_rating": 10000 }
+  ],
+  "creatures": [
+    {
+      "id": "far_hostile",
+      "owner": "n",
+      "entry": 36,
+      "faction": 128,
+      "level": 80,
+      "health": 1000000,
+      "distance": 35,
+      "reaction": 1,
+      "stationary": true
+    }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let spawn AI and level scaling settle", "ms": 3000 },
+    { "action": "learn", "actor": "n", "spell": 500982 },
+    { "action": "learn", "actor": "n", "spell": 500970 },
+    { "action": "cast", "label": "Activate Undead: Assault", "actor": "n", "spell": 500982 },
+    {
+      "action": "assert",
+      "label": "SETUP: Undead: Assault aura is active",
+      "actor": "n",
+      "metric": "aura",
+      "spell": 500982,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    { "action": "cast", "label": "Raise a Lesser Skeletal Warrior", "actor": "n", "spell": 500970 },
+    {
+      "action": "assert",
+      "label": "SETUP: Lesser Skeletal Warrior is present",
+      "actor": "n",
+      "metric": "owned_creature_count",
+      "entry": 50065,
+      "equals": 1,
+      "within_ms": 5000
+    },
+    { "action": "wait", "ms": 2000 },
+    { "action": "snapshot", "actor": "far_hostile", "metric": "health", "save_as": "h0" },
+    { "action": "attack", "label": "Right-click hostile 35 yards away outside detection and melee range", "actor": "n", "target": "far_hostile" },
+    { "action": "wait", "label": "Allow several 1-second Assault scans to run", "ms": 4000 },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Assault minion ignores out-of-range right-click beyond detection range",
+      "actor": "n",
+      "metric": "owned_creature_victim",
+      "entry": 50065,
+      "target": "far_hostile",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: distant hostile stays out of combat",
+      "actor": "far_hostile",
+      "metric": "combat",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: distant hostile is untouched",
+      "actor": "far_hostile",
+      "metric": "health",
+      "relative_to": "h0",
+      "equals": 0
+    },
+    { "action": "stop_attack", "actor": "n" },
+    {
+      "action": "teleport",
+      "label": "Move within 12 yards of the hostile mob without attacking",
+      "actor": "n",
+      "map": 1,
+      "x": -2689.6,
+      "y": 19.0,
+      "z": 14.5,
+      "o": 0
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Assault minion autonomously engages hostile once inside detection range",
+      "actor": "n",
+      "metric": "owned_creature_victim",
+      "entry": 50065,
+      "target": "far_hostile",
+      "equals": 1,
+      "within_ms": 8000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the nearby hostile enters combat",
+      "actor": "far_hostile",
+      "metric": "combat",
+      "equals": 1,
+      "within_ms": 3000
+    }
+  ]
+}

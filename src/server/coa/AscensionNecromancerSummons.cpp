@@ -2,6 +2,7 @@
 
 #include "AscensionNecromancer.h"
 #include "AscensionNecromancerData.h"
+#include "CombatManager.h"
 #include "Creature.h"
 #include "DBCStores.h"
 #include "MotionMaster.h"
@@ -829,10 +830,40 @@ class npc_ascension_necromancer : public ScriptedAI
                 else if (!me->GetVictim() && me->GetEntry() != 523032)
                 {
                     Unit* target = ObjectAccessor::GetUnit(*me, State(player).focus);
-                    if (!target || !InReach(me, target) || !WithinOwnerLeash(player, target))
-                        target = player->GetVictim();
-                    if (!target && !player->getAttackers().empty())
-                        target = *player->getAttackers().begin();
+                    if (target && (!InReach(me, target) || !WithinOwnerLeash(player, target)))
+                        target = nullptr;
+                    if (!target)
+                        if (Unit* victim = player->GetVictim(); victim && victim->IsAlive() &&
+                            player->IsValidAttackTarget(victim) && player->IsInCombatWith(victim) &&
+                            InReach(me, victim) && WithinOwnerLeash(player, victim))
+                            target = victim;
+                    if (!target)
+                        for (Unit* attacker : player->getAttackers())
+                            if (attacker && attacker->IsAlive() && player->IsValidAttackTarget(attacker) &&
+                                !attacker->HasBreakableByDamageCrowdControlAura() &&
+                                InReach(me, attacker) && WithinOwnerLeash(player, attacker))
+                            {
+                                target = attacker;
+                                break;
+                            }
+                    if (!target)
+                    {
+                        auto consider = [&](Unit* candidate)
+                        {
+                            if (!candidate || !candidate->IsAlive() || !player->IsValidAttackTarget(candidate) ||
+                                candidate->HasBreakableByDamageCrowdControlAura() ||
+                                !InReach(me, candidate) || !WithinOwnerLeash(player, candidate))
+                                return;
+                            if (!target || me->GetDistance(candidate) < me->GetDistance(target))
+                                target = candidate;
+                        };
+                        for (auto const& [guid, reference] : player->GetCombatManager().GetPvECombatRefs())
+                            if (!reference->IsSuppressedFor(player))
+                                consider(reference->GetOther(player));
+                        for (auto const& [guid, reference] : player->GetCombatManager().GetPvPCombatRefs())
+                            if (!reference->IsSuppressedFor(player))
+                                consider(reference->GetOther(player));
+                    }
                     if (!target && player->HasAura(500982))
                         for (Unit* unit : Nearby(me, 20.0f))
                             if (AggressiveTarget(player, me, unit))
