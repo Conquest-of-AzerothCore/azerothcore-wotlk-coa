@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "name": "Coming into Demonhood: both Skull of Kaz spawns lie on the cave floor, not in its ceiling (#14037)",
+  "contract": [
+    "#14037 found the Skull of Kaz (gameobject 9301201) stuck in the cave ceiling beside Grillok Morzog. Guids 7912302",
+    "and 7912303 rested on the rock roof at z 46.26 and 47.26, 4 yd above the cave floor the reporter stood on (42.11).",
+    "Expected: each rests on the cave floor (-0.2 to 0.35 yd) with at least 2 yd of free space above it."
+  ],
+  "timeout_ms": 60000,
+  "location": {
+    "map": 1,
+    "x": -593.6,
+    "y": -4133.9,
+    "z": 42.3,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 2,
+      "class": 14,
+      "level": 7
+    }
+  ],
+  "steps": [
+    { "action": "set_phase", "actor": "p", "value": 1 },
+    { "action": "wait", "ms": 3000 },
+    { "action": "assert", "label": "skull 7912302 rests on the ground", "actor": "p", "metric": "spawn_ground_gap", "guid": 7912302, "spawn_type": "gameobject", "min": -0.2, "max": 0.35 },
+    { "action": "assert", "label": "skull 7912303 rests on the ground", "actor": "p", "metric": "spawn_ground_gap", "guid": 7912303, "spawn_type": "gameobject", "min": -0.2, "max": 0.35 },
+    { "action": "assert", "label": "DISCRIMINATING: skull 7912302 lies on the cave floor, not 4 yd up on the roof", "actor": "p", "metric": "spawn_distance", "guid": 7912302, "spawn_type": "gameobject", "x": -594.0, "y": -4135.0, "z": 42.24, "max": 0.05 },
+    { "action": "assert", "label": "DISCRIMINATING: skull 7912303 lies on the cave floor, not 4 yd up on the roof", "actor": "p", "metric": "spawn_distance", "guid": 7912303, "spawn_type": "gameobject", "x": -596.0, "y": -4145.0, "z": 43.09, "max": 0.05 },
+    { "action": "assert", "label": "skull 7912302 has room above it inside the cave", "actor": "p", "metric": "spawn_headroom", "guid": 7912302, "spawn_type": "gameobject", "min": 2 },
+    { "action": "assert", "label": "skull 7912303 has room above it inside the cave", "actor": "p", "metric": "spawn_headroom", "guid": 7912303, "spawn_type": "gameobject", "min": 2 },
+    { "action": "assert", "label": "skull 7912302 is in reach of a Demon Hunter in the cave", "actor": "p", "metric": "nearby_gameobject_count", "entry": 9301201, "min": 1 }
+  ]
+}
