@@ -18,12 +18,12 @@ cooldown blocking Paragon Smash, was removed by #13803 (#13728).
 
 ## Options
 
-- A: drop the shared cooldown; each spell keeps its own DBC cooldown, as the reporter expects.
-- B: keep the shared cooldown and send it to the client.
+- A: keep the shared cooldown and send it to the client.
+- B: drop the shared cooldown; each spell keeps its own DBC cooldown, as the reporter expects.
 
 ## Decision
 
-Option A. The Heavy Blow cooldown loop after `802629` is removed from `AscensionGuardianAbilities.cpp`; Paragon Smash
+Option B. The Heavy Blow cooldown loop after `802629` is removed from `AscensionGuardianAbilities.cpp`; Paragon Smash
 still consumes `707138`.
 
 ## Consequences
