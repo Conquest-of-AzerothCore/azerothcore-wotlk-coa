@@ -1,0 +1,92 @@
+{
+  "schema": 1,
+  "name": "Hunter and Hunted leaps to allies without rooting and Bloodgale stops at walls (#14531, #9973)",
+  "contract": [
+    "#14531: HunterAndHuntedCharge now charges friendly targets within 20 yd via MoveCharge without applying",
+    "the hostile Dark Embrace root aura 804854.",
+    "#9973: Bloodgale 681310 AdjustDestination relocates EFFECT_1 TARGET_DEST_DEST_BACK through",
+    "CheckCollisionAndGetValidCoords plus static/dynamic VMap raycast so standing with the Crossroads watchtower",
+    "wall behind the caster stops the teleport before the wall on the tower floor rather than clipping 20 yd through it."
+  ],
+  "timeout_ms": 120000,
+  "location": { "map": 0, "x": -8917.41, "y": -115.853, "z": 82.3711, "o": 0 },
+  "players": [
+    { "id": "bloodmage", "race": 1, "class": 20, "level": 80 },
+    { "id": "ally", "race": 1, "class": 1, "level": 80 }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let level scaling settle", "ms": 5000 },
+    { "action": "learn", "actor": "bloodmage", "spell": 807487 },
+    { "action": "learn", "actor": "bloodmage", "spell": 562572 },
+    { "action": "teleport", "actor": "ally", "map": 0, "x": -8905.41, "y": -115.853, "z": 82.3711, "o": 3.14159 },
+    { "action": "wait", "ms": 1000 },
+    { "action": "assert", "actor": "bloodmage", "metric": "distance", "target": "ally", "min": 10 },
+    { "action": "select", "actor": "bloodmage", "target": "ally" },
+    { "action": "cast", "actor": "bloodmage", "spell": 562572, "label": "Enter Accursed Form targeting ally" },
+    { "action": "wait", "ms": 1500 },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING (#14531): Bloodmage charged within 5 yd of selected ally",
+      "actor": "bloodmage",
+      "metric": "distance",
+      "target": "ally",
+      "max": 5,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING (#14531): friendly target is not rooted by Dark Embrace",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 804854,
+      "equals": 0
+    },
+    {
+      "action": "teleport",
+      "label": "Position on the Crossroads watchtower facing away from the solid tower wall",
+      "actor": "bloodmage",
+      "map": 1,
+      "x": -514.459,
+      "y": -2597.648,
+      "z": 129.469,
+      "o": 2.60054
+    },
+    { "action": "wait", "ms": 1500 },
+    { "action": "cancel_aura", "actor": "bloodmage", "spell": 562572, "label": "Arm Bloodgale via cancel" },
+    { "action": "wait", "ms": 1600 },
+    { "action": "cast", "actor": "bloodmage", "spell": 681310, "label": "Teleport backwards toward the Crossroads tower wall" },
+    { "action": "wait", "ms": 1000 },
+    {
+      "action": "assert",
+      "label": "SETUP (#9973): Bloodgale cast fired (did not fail cast)",
+      "actor": "bloodmage",
+      "metric": "spell_go_count",
+      "spell": 681310,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING (#9973): Bloodgale remained on map 1",
+      "actor": "bloodmage",
+      "metric": "map_id",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING (#9973): Bloodgale stopped at the Crossroads tower wall instead of blinking 20 yd through it",
+      "actor": "bloodmage",
+      "metric": "point_distance_2d",
+      "x": -514.459,
+      "y": -2597.648,
+      "max": 3.0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING (#9973): Bloodgale stayed on the tower floor instead of dropping off the tower",
+      "actor": "bloodmage",
+      "metric": "position_z",
+      "min": 128.0,
+      "max": 131.0
+    }
+  ]
+}
