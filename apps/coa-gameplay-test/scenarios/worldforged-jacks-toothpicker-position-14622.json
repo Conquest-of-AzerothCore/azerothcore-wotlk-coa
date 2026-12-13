@@ -1,0 +1,103 @@
+{
+  "schema": 1,
+  "name": "Jack's Toothpicker rests on the fallen log at its authored spot (#14622)",
+  "contract": "#14622 reported Jack's Toothpicker (gameobject 95694, guid 6940664, item 450809) clipping through the ground at a weird angle. rev_20261014_95 moved it 15.3 yd off the Elwynnlog02 log to (-9789.15, -1557.7, 40.633) on open grass and kept the steep tilt authored for the log edge. The in-game authored row (2026_09_24_20) puts it at (-9782.960938, -1571.554688, 42.545628) on the same log that holds the live object (AscensionDB catalogue, 11 sightings, 4.1 yd away).",
+  "timeout_ms": 60000,
+  "location": {
+    "map": 0,
+    "x": -9782.0,
+    "y": -1574.0,
+    "z": 41.95,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 12,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Jack's Toothpicker is spawned in the area",
+      "actor": "p",
+      "metric": "nearby_gameobject_count",
+      "entry": 95694,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: hatchet rests at its authored log spot instead of 15.3 yd away on the grass",
+      "actor": "p",
+      "metric": "spawn_distance",
+      "x": -9782.960938,
+      "y": -1571.554688,
+      "z": 42.545628,
+      "max": 0.3,
+      "guid": 6940664,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "assert",
+      "label": "hatchet rests on the log edge",
+      "actor": "p",
+      "metric": "spawn_ground_gap",
+      "guid": 6940664,
+      "spawn_type": "gameobject",
+      "min": -0.1,
+      "max": 0.8
+    },
+    {
+      "action": "assert",
+      "label": "hatchet is not underwater",
+      "actor": "p",
+      "metric": "spawn_submerged",
+      "guid": 6940664,
+      "spawn_type": "gameobject",
+      "equals": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 642,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "p",
+      "spell": 3365,
+      "target_gameobject": 95694
+    },
+    {
+      "action": "wait",
+      "ms": 5500
+    },
+    {
+      "action": "assert",
+      "label": "pickup opens cleanly",
+      "actor": "p",
+      "metric": "cast_failure",
+      "spell": 3365,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "pickup yields its loot",
+      "actor": "p",
+      "metric": "loot_count",
+      "min": 1,
+      "within_ms": 3000
+    }
+  ]
+}

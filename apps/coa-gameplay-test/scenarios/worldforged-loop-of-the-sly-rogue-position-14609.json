@@ -1,0 +1,121 @@
+{
+  "schema": 1,
+  "name": "Loop of the Sly Rogue lies on the Mirror Lake house table at live size (#14609)",
+  "contract": "#14609 reported the Loop of the Sly Rogue pickup (gameobject 90238, guid 6940714, item 450527) inside a crate and huge. The authored spot restored by #8603 put it inside Duskwoodfootlocker01 (ground gap -0.484, lid 0.18 yd above), and the template drew the live companion visual 660238's ring model (display 1015946) at size 1 instead of its WDB size 0.1. The first-pass realm-dump row 6900834 and the AscensionDB catalogue (4 sightings) put it on the small table at (-9440.318, 472.275, 54.447).",
+  "timeout_ms": 60000,
+  "location": {
+    "map": 0,
+    "x": -9441.8,
+    "y": 471.0,
+    "z": 53.4,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 12,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Loop of the Sly Rogue is spawned in the house",
+      "actor": "p",
+      "metric": "nearby_gameobject_count",
+      "entry": 90238,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: pickup lies at its realm-dump spot on the table instead of 9.3 yd away in the footlocker",
+      "actor": "p",
+      "metric": "spawn_distance",
+      "x": -9440.318,
+      "y": 472.275,
+      "z": 54.447,
+      "max": 0.3,
+      "guid": 6940714,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: ring is drawn at the live visual's size 0.1, not 1",
+      "actor": "p",
+      "metric": "nearby_gameobject_scale",
+      "entry": 90238,
+      "min": 0.09,
+      "max": 0.11
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: nothing closes over the ring (the footlocker lid was 0.18 yd above)",
+      "actor": "p",
+      "metric": "spawn_headroom",
+      "guid": 6940714,
+      "spawn_type": "gameobject",
+      "min": 2
+    },
+    {
+      "action": "assert",
+      "label": "pickup rests on the table top",
+      "actor": "p",
+      "metric": "spawn_ground_gap",
+      "guid": 6940714,
+      "spawn_type": "gameobject",
+      "min": -0.15,
+      "max": 0.3
+    },
+    {
+      "action": "assert",
+      "label": "pickup is not underwater",
+      "actor": "p",
+      "metric": "spawn_submerged",
+      "guid": 6940714,
+      "spawn_type": "gameobject",
+      "equals": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 642,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "p",
+      "spell": 3365,
+      "target_gameobject": 90238
+    },
+    {
+      "action": "wait",
+      "ms": 5500
+    },
+    {
+      "action": "assert",
+      "label": "pickup opens cleanly",
+      "actor": "p",
+      "metric": "cast_failure",
+      "spell": 3365,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "pickup yields its loot",
+      "actor": "p",
+      "metric": "loot_count",
+      "min": 1,
+      "within_ms": 3000
+    }
+  ]
+}

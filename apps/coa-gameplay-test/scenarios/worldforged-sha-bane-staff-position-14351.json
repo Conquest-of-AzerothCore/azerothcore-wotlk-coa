@@ -1,0 +1,112 @@
+{
+  "schema": 1,
+  "name": "Worldforged Sha-Bane Staff lies on the ground in the Swamp of Sorrows (#14351)",
+  "contract": "#14351 reported the Sha-Bane Staff pickup (gameobject entry 254377, guid 6941051) floating. 2026_09_23_05 moved it 1.56 yd to a realm-map marker and kept the realm height 22.034, about 0.18 yd above the terrain there. The fix restores the AscensionDB catalogue spot (-10364.8, -2723.76, 22.034; 5 sightings), where that height meets the ground. Its size 0.3 matches the live client captures and is unchanged. Expected: the staff lies on the ground there and opens with loot.",
+  "timeout_ms": 60000,
+  "location": {
+    "map": 0,
+    "x": -10366.3,
+    "y": -2723.8,
+    "z": 22.4,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 1,
+      "level": 40
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the pickup is in the area",
+      "actor": "p",
+      "metric": "nearby_gameobject_count",
+      "entry": 254377,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the staff lies at the realm spot instead of 1.56 yd away at the map marker",
+      "actor": "p",
+      "metric": "spawn_distance",
+      "x": -10364.8,
+      "y": -2723.76,
+      "z": 22.034,
+      "max": 0.3,
+      "guid": 6941051,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "assert",
+      "label": "it rests on the ground",
+      "actor": "p",
+      "metric": "spawn_ground_gap",
+      "min": -0.15,
+      "max": 0.15,
+      "guid": 6941051,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "assert",
+      "label": "no model surface lies just above it",
+      "actor": "p",
+      "metric": "spawn_headroom",
+      "min": 5,
+      "guid": 6941051,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "assert",
+      "label": "it is not under water",
+      "actor": "p",
+      "metric": "spawn_submerged",
+      "equals": 0,
+      "guid": 6941051,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 642,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "p",
+      "spell": 3365,
+      "target_gameobject": 254377
+    },
+    {
+      "action": "wait",
+      "ms": 5500
+    },
+    {
+      "action": "assert",
+      "label": "the pickup is within reach and opens",
+      "actor": "p",
+      "metric": "cast_failure",
+      "spell": 3365,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "its loot is shown",
+      "actor": "p",
+      "metric": "loot_count",
+      "min": 1,
+      "within_ms": 3000
+    }
+  ]
+}
