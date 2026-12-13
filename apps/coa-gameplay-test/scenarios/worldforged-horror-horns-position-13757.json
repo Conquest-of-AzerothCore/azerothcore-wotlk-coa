@@ -1,0 +1,93 @@
+{
+  "schema": 1,
+  "name": "Worldforged Owlbeast Corpse (Horror Horns) stands at its corrected spot (#13757)",
+  "contract": "#13757 reported the Owlbeast Corpse (Horror Horns) pickup (gameobject entry 518572, guid 6941842) in Moon Horror Den, Winterspring out of place. 2026_09_23_05 moved it 23.4 yd from the realm-dump spot inside the den onto the rock over the den mouth. rev_20261213_41 sets it to (7117.63, -4666.49, 640.851) from the first-pass row 6900710. Expected: the pickup stands there and opens with loot.",
+  "timeout_ms": 60000,
+  "location": {
+    "map": 1,
+    "x": 7117.4,
+    "y": -4663.5,
+    "z": 639.7,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the pickup is in the area",
+      "actor": "p",
+      "metric": "nearby_gameobject_count",
+      "entry": 518572,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the pickup stands at its corrected spot instead of 23.41 yd away",
+      "actor": "p",
+      "metric": "spawn_distance",
+      "x": 7117.63,
+      "y": -4666.49,
+      "z": 640.851,
+      "max": 0.3,
+      "guid": 6941842,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "assert",
+      "label": "it is not under water",
+      "actor": "p",
+      "metric": "spawn_submerged",
+      "equals": 0,
+      "guid": 6941842,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 642,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "p",
+      "spell": 3365,
+      "target_gameobject": 518572
+    },
+    {
+      "action": "wait",
+      "ms": 5500
+    },
+    {
+      "action": "assert",
+      "label": "the pickup is within reach and opens",
+      "actor": "p",
+      "metric": "cast_failure",
+      "spell": 3365,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "its loot is shown",
+      "actor": "p",
+      "metric": "loot_count",
+      "min": 1,
+      "within_ms": 3000
+    }
+  ]
+}

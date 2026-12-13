@@ -1,0 +1,93 @@
+{
+  "schema": 1,
+  "name": "Worldforged Witchdoctor Effigy (Mosh'Ogg Stave) stands at its corrected spot (#14208)",
+  "contract": "#14208 reported the Witchdoctor Effigy (Mosh'Ogg Stave) pickup (gameobject entry 95728, guid 6940768) in Stranglethorn Vale out of place. 2026_09_23_05 moved it 4.2 yd to the realm-map marker and kept its height, against the ruin block. rev_20261213_51 sets it to (-12485.883, -154.307, 15.095) from the first-pass row 6901151. Expected: the pickup stands there and opens with loot.",
+  "timeout_ms": 60000,
+  "location": {
+    "map": 0,
+    "x": -12485.883,
+    "y": -154.307,
+    "z": 15.3,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 1,
+      "level": 40
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the pickup is in the area",
+      "actor": "p",
+      "metric": "nearby_gameobject_count",
+      "entry": 95728,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the pickup stands at its corrected spot instead of 4.19 yd away",
+      "actor": "p",
+      "metric": "spawn_distance",
+      "x": -12485.883,
+      "y": -154.307,
+      "z": 15.095,
+      "max": 0.3,
+      "guid": 6940768,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "assert",
+      "label": "it is not under water",
+      "actor": "p",
+      "metric": "spawn_submerged",
+      "equals": 0,
+      "guid": 6940768,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 642,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "p",
+      "spell": 3365,
+      "target_gameobject": 95728
+    },
+    {
+      "action": "wait",
+      "ms": 5500
+    },
+    {
+      "action": "assert",
+      "label": "the pickup is within reach and opens",
+      "actor": "p",
+      "metric": "cast_failure",
+      "spell": 3365,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "its loot is shown",
+      "actor": "p",
+      "metric": "loot_count",
+      "min": 1,
+      "within_ms": 3000
+    }
+  ]
+}
