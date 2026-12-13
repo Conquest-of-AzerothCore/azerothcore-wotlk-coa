@@ -214,18 +214,25 @@ class spell_hun_generic_scaling : public AuraScript
         {
             // xinef: by default 22% of RAP
             int32 modifier = 22;
+            // CoA: a Primalist's pet takes the owner's melee attack power instead, at the hunter's 22% plus the
+            // 20% more ranged attack power a hunter has than an equivalent melee class.
+            bool const primalistOwner = owner->getClass() == CLASS_WILDWALKER;
+            float primalistModifier = 26.4f;
 
             // xinef: Wild Hunt bonus for AP
             if (AuraEffect* wildHuntEff = GetUnitOwner()->GetDummyAuraEffect(SPELLFAMILY_PET, 3748, EFFECT_1))
+            {
                 AddPct(modifier, wildHuntEff->GetAmount());
+                AddPct(primalistModifier, wildHuntEff->GetAmount());
+            }
 
-            float ownerAP = owner->GetTotalAttackPowerValue(RANGED_ATTACK);
+            float ownerAP = owner->GetTotalAttackPowerValue(primalistOwner ? BASE_ATTACK : RANGED_ATTACK);
 
             // Xinef: Hunter vs. Wild
             if (AuraEffect* HvWEff = owner->GetAuraEffect(SPELL_AURA_MOD_ATTACK_POWER_OF_STAT_PERCENT, SPELLFAMILY_HUNTER, 3647, EFFECT_0))
                 ownerAP += CalculatePct(owner->GetStat(STAT_STAMINA), HvWEff->GetAmount());
 
-            amount = CalculatePct(std::max<int32>(0, ownerAP), modifier);
+            amount = CalculatePct(std::max<int32>(0, ownerAP), primalistOwner ? primalistModifier : float(modifier));
             if (owner->HasAura(SPELL_HUNTER_PET_LEGGINGS_OF_BEAST_MASTERY))
             {
                 amount += 70;
@@ -239,12 +246,17 @@ class spell_hun_generic_scaling : public AuraScript
         {
             // xinef: by default 12.87% of RAP
             float modifier = 12.87f;
+            // CoA: a Primalist's pet takes 14.7% of the owner's melee attack power as spell power.
+            bool const primalistOwner = owner->getClass() == CLASS_WILDWALKER;
+            if (primalistOwner)
+                modifier = 14.7f;
 
             // xinef: Wild Hunt bonus for AP
             if (AuraEffect* wildHuntEff = GetUnitOwner()->GetDummyAuraEffect(SPELLFAMILY_PET, 3748, EFFECT_1))
                 AddPct(modifier, wildHuntEff->GetAmount());
 
-            amount = CalculatePct(std::max<int32>(0, owner->GetTotalAttackPowerValue(RANGED_ATTACK)), modifier);
+            amount = CalculatePct(std::max<int32>(0,
+                owner->GetTotalAttackPowerValue(primalistOwner ? BASE_ATTACK : RANGED_ATTACK)), modifier);
 
             // xinef: Update appropriate player field
             if (owner->IsPlayer())

@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "name": "Primalist Primal Rush: Nature damage adds 12.8% spell power and 8.9% attack power",
+  "contract": [
+    "Owner ruling 2026-12-12: Primal Rush's Nature damage (EFFECT_2) adds 12.8% spell power and 8.9% attack power on",
+    "every rank. One spell_bonus_data row on rank 1 (500696) serves the chain through spell_ranks, so the top rank",
+    "502724 is probed. At level 60 its SpellLevel 58 carries no low-level spell power penalty. The probe queries a",
+    "creature, so the Primalist class tuning 887019 (-15% at level 60+) multiplies the deltas: +300 melee attack power",
+    "(18787 forced to 300) adds 26 or 27 before tuning and 22 or 23 after truncation; +200 Nature spell power (7690",
+    "forced to 200) adds 25 or 26 before tuning and 21 to 23 after it. Before the row both deltas were 0."
+  ],
+  "timeout_ms": 60000,
+  "players": [
+    {
+      "id": "primalist",
+      "race": 1,
+      "class": 31,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "target",
+      "owner": "primalist",
+      "entry": 28168,
+      "level": 60,
+      "health": 500000,
+      "distance": 3
+    }
+  ],
+  "steps": [
+    {
+      "action": "learn",
+      "actor": "primalist",
+      "spell": 502724
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_done",
+      "spell": 502724,
+      "effect": 2,
+      "target": "target",
+      "periodic": false,
+      "save_as": "rush_base"
+    },
+    {
+      "action": "set_aura",
+      "actor": "primalist",
+      "spell": 18787,
+      "stacks": 1,
+      "amount": 300
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: +300 attack power adds 8.9% to Primal Rush",
+      "actor": "primalist",
+      "metric": "spell_damage_done",
+      "spell": 502724,
+      "effect": 2,
+      "target": "target",
+      "periodic": false,
+      "relative_to": "rush_base",
+      "min": 22,
+      "max": 23
+    },
+    {
+      "action": "set_aura",
+      "actor": "primalist",
+      "spell": 18787,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "primalist",
+      "spell": 7690,
+      "stacks": 1,
+      "amount": 200
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Nature spell power is present",
+      "actor": "primalist",
+      "metric": "spell_power",
+      "school": 3,
+      "min": 200
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: +200 Nature spell power adds 12.8% to Primal Rush",
+      "actor": "primalist",
+      "metric": "spell_damage_done",
+      "spell": 502724,
+      "effect": 2,
+      "target": "target",
+      "periodic": false,
+      "relative_to": "rush_base",
+      "min": 21,
+      "max": 23
+    },
+    {
+      "action": "set_aura",
+      "actor": "primalist",
+      "spell": 7690,
+      "stacks": 0
+    }
+  ]
+}
