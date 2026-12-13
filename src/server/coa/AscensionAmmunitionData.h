@@ -8,6 +8,12 @@ namespace AscensionAmmunition
 {
 inline constexpr std::uint32_t FrostbloomItem = 9580125;
 inline constexpr std::uint32_t FrostbloomRelease = 958048;
+inline constexpr std::uint32_t PlainWandShot = 5019;
+
+constexpr std::uint32_t WandSpellForViewer(std::uint32_t castSpell, bool viewerHasRows)
+{
+    return viewerHasRows ? castSpell : PlainWandShot;
+}
 
 constexpr bool ShowFrostbloom(std::uint32_t equipped, std::uint32_t visible, bool showTransmog, bool showVisuals)
 {

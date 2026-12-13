@@ -59,3 +59,10 @@ TEST(WinterVeilAmmunition, SeasonalAmmunitionFollowsTheShownWeapon)
     EXPECT_EQ(WinterVeilDisplay(9580122, 1777170, false), 958047u);
     EXPECT_EQ(WinterVeilDisplay(1777170, 0, true), 0u);
 }
+
+TEST(WinterVeilAmmunition, ViewersWithoutTheStreamedRowSeeThePlainWandShot)
+{
+    EXPECT_EQ(WandSpellForViewer(FrostbloomRelease, true), FrostbloomRelease);
+    EXPECT_EQ(WandSpellForViewer(FrostbloomRelease, false), PlainWandShot);
+    EXPECT_EQ(WandSpellForViewer(PlainWandShot, true), PlainWandShot);
+}

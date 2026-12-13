@@ -50,6 +50,9 @@
 #include "MountDisplayFallback.h"
 #include "AscensionWitchHunterCompletion.h"
 #include "AscensionAmmunitionData.h"
+#include "CellImpl.h"
+#include "GridNotifiers.h"
+#include "GridNotifiersImpl.h"
 #include "AscensionAverageItemLevel.h"
 #include "AscensionPersonalBank.h"
 #include "AscensionRealmLevelPurchase.h"
@@ -12736,6 +12739,28 @@ uint32 WandReleaseSpell(Player* player)
         return AscensionAmmunition::FrostbloomRelease;
 
     return Wand;
+}
+
+void SendWandRelease(Unit* caster, WorldPacket const& data, std::size_t spellIdPos)
+{
+    WorldPacket plain(data);
+    plain.put<uint32>(spellIdPos, AscensionAmmunition::PlainWandShot);
+    uint32 const castSpell = data.read<uint32>(spellIdPos);
+
+    std::vector<Player*> viewers;
+    float const range = caster->GetVisibilityRange();
+    Acore::AnyPlayerInObjectRangeCheck check(caster, range, false);
+    Acore::PlayerListSearcher<Acore::AnyPlayerInObjectRangeCheck> searcher(caster, viewers, check);
+    Cell::VisitObjects(caster, searcher, range);
+
+    for (Player* viewer : viewers)
+    {
+        if (viewer != caster && !viewer->HaveAtClient(caster))
+            continue;
+        bool const ready = viewer->GetSession() && viewer->GetSession()->HasAscensionSpellVisualRows();
+        uint32 const shown = AscensionAmmunition::WandSpellForViewer(castSpell, ready);
+        viewer->SendDirectMessage(shown == castSpell ? &data : &plain);
+    }
 }
 
 void ResendSkillLineAbilityRows(Player* player, uint32 spellId)
