@@ -34,6 +34,7 @@ struct DiseaseSnapshot
     uint64 permafrost;
     std::array<int32, 3> amounts;
     std::array<int32, 3> timers;
+    std::array<int32, 3> amplitudes;
 };
 struct NecromancerState
 {

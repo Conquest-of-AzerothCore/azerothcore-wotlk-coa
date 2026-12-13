@@ -1,0 +1,120 @@
+{
+  "schema": 1,
+  "name": "Necromancer Virulency and Infest preserve copied disease tick rate across Mutation",
+  "contract": "Virulency 801938 refreshes owned diseases on the source target without altering their tick period, and snapshots them for Infest 803781 to apply to another target while preserving their power, duration, and tick amplitude. A base Flesh to Worms 500338 (3000 ms amplitude) copied when Mutation 500342 (SPELLMOD_ACTIVATION_TIME -50%) is active must keep its 3000 ms period on both the refreshed source and the infested target; conversely, a mutated Flesh to Worms (1500 ms amplitude) copied while Mutation is active and infested after Mutation expires must keep its 1500 ms period and real accelerated tick cadence on the infested target.",
+  "timeout_ms": 90000,
+  "location": { "map": 0, "x": -8917.41, "y": -115.853, "z": 82.3711, "o": 0 },
+  "players": [
+    { "id": "necro", "race": 5, "class": 23, "level": 80, "spell_hit_rating": 10000 }
+  ],
+  "creatures": [
+    { "id": "base_source", "owner": "necro", "entry": 36, "level": 80, "health": 1000000, "distance": 8 },
+    { "id": "base_copy", "owner": "necro", "entry": 36, "level": 80, "health": 1000000, "distance": 10 },
+    { "id": "mutated_source", "owner": "necro", "entry": 36, "level": 80, "health": 1000000, "distance": 12 },
+    { "id": "mutated_copy", "owner": "necro", "entry": 36, "level": 80, "health": 1000000, "distance": 14 }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let spawn AI and level scaling settle", "ms": 5000 },
+    { "action": "learn", "actor": "necro", "spell": 500338 },
+    { "action": "learn", "actor": "necro", "spell": 801938 },
+    { "action": "learn", "actor": "necro", "spell": 500342 },
+    { "action": "set_power", "actor": "necro", "power": 0, "value": 1500 },
+    { "action": "cast", "label": "Apply base Flesh to Worms before Mutation", "actor": "necro", "spell": 500338, "target": "base_source" },
+    {
+      "action": "assert", "label": "SETUP: base_source carries Flesh to Worms", "actor": "base_source",
+      "metric": "aura", "spell": 500338, "caster": "necro", "equals": 1, "within_ms": 3000
+    },
+    {
+      "action": "assert", "label": "SETUP: base Flesh to Worms ticks every 3000 ms", "actor": "base_source",
+      "metric": "aura_amplitude_ms", "spell": 500338, "caster": "necro", "effect": 0, "equals": 3000
+    },
+    { "action": "wait", "label": "Let the global cooldown pass", "ms": 1600 },
+    { "action": "set_power", "actor": "necro", "power": 0, "value": 1500 },
+    { "action": "cast", "label": "Activate Mutation", "actor": "necro", "spell": 500342 },
+    {
+      "action": "assert", "label": "SETUP: Mutation is active", "actor": "necro",
+      "metric": "aura", "spell": 500342, "equals": 1, "within_ms": 2000
+    },
+    { "action": "wait", "label": "Let the global cooldown pass", "ms": 1600 },
+    { "action": "set_power", "actor": "necro", "power": 0, "value": 1500 },
+    { "action": "cast", "label": "Virulency refreshes and copies the base disease during Mutation", "actor": "necro", "spell": 801938, "target": "base_source" },
+    {
+      "action": "assert", "label": "SETUP: Infestation opens", "actor": "necro",
+      "metric": "aura", "spell": 803782, "equals": 1, "within_ms": 2000
+    },
+    {
+      "action": "assert", "label": "SETUP: Virulency replaced by Infest", "actor": "necro",
+      "metric": "temporary_spell_replacement", "spell": 801938, "equals": 803781
+    },
+    {
+      "action": "assert", "label": "CONTROL: refreshed base_source keeps its 3000 ms period", "actor": "base_source",
+      "metric": "aura_amplitude_ms", "spell": 500338, "caster": "necro", "effect": 0, "equals": 3000
+    },
+    { "action": "wait", "label": "Let the global cooldown pass", "ms": 1600 },
+    {
+      "action": "assert", "label": "SETUP: Mutation is still active during Infest", "actor": "necro",
+      "metric": "aura", "spell": 500342, "equals": 1
+    },
+    { "action": "cast", "label": "Infest base_copy while Mutation is active", "actor": "necro", "spell": 801938, "target": "base_copy" },
+    {
+      "action": "assert", "label": "SETUP: base_copy receives Flesh to Worms", "actor": "base_copy",
+      "metric": "aura", "spell": 500338, "caster": "necro", "equals": 1, "within_ms": 2000
+    },
+    {
+      "action": "assert", "label": "DISCRIMINATING: base_copy preserves the copied 3000 ms period despite Mutation", "actor": "base_copy",
+      "metric": "aura_amplitude_ms", "spell": 500338, "caster": "necro", "effect": 0, "equals": 3000
+    },
+    { "action": "wait", "label": "Let the global cooldown pass", "ms": 1600 },
+    {
+      "action": "assert", "label": "SETUP: Mutation is active before applying mutated disease", "actor": "necro",
+      "metric": "aura", "spell": 500342, "equals": 1
+    },
+    { "action": "set_power", "actor": "necro", "power": 0, "value": 1500 },
+    { "action": "cast", "label": "Apply mutated Flesh to Worms during Mutation", "actor": "necro", "spell": 500338, "target": "mutated_source" },
+    {
+      "action": "assert", "label": "SETUP: mutated_source carries Flesh to Worms", "actor": "mutated_source",
+      "metric": "aura", "spell": 500338, "caster": "necro", "equals": 1, "within_ms": 3000
+    },
+    {
+      "action": "assert", "label": "SETUP: mutated Flesh to Worms ticks every 1500 ms", "actor": "mutated_source",
+      "metric": "aura_amplitude_ms", "spell": 500338, "caster": "necro", "effect": 0, "equals": 1500
+    },
+    { "action": "reset_cooldown", "actor": "necro", "spell": 801938 },
+    { "action": "wait", "label": "Let the global cooldown pass", "ms": 1600 },
+    { "action": "set_power", "actor": "necro", "power": 0, "value": 1500 },
+    { "action": "cast", "label": "Virulency copies the mutated disease", "actor": "necro", "spell": 801938, "target": "mutated_source" },
+    {
+      "action": "assert", "label": "SETUP: Infestation opens for mutated disease", "actor": "necro",
+      "metric": "aura", "spell": 803782, "equals": 1, "within_ms": 2000
+    },
+    {
+      "action": "assert", "label": "CONTROL: refreshed mutated_source keeps its 1500 ms period", "actor": "mutated_source",
+      "metric": "aura_amplitude_ms", "spell": 500338, "caster": "necro", "effect": 0, "equals": 1500
+    },
+    { "action": "set_aura", "actor": "necro", "spell": 500342, "stacks": 0 },
+    {
+      "action": "assert", "label": "SETUP: Mutation has ended", "actor": "necro",
+      "metric": "aura", "spell": 500342, "equals": 0
+    },
+    { "action": "wait", "label": "Let the global cooldown pass", "ms": 1600 },
+    { "action": "cast", "label": "Infest mutated_copy after Mutation ended", "actor": "necro", "spell": 801938, "target": "mutated_copy" },
+    {
+      "action": "assert", "label": "SETUP: mutated_copy receives Flesh to Worms", "actor": "mutated_copy",
+      "metric": "aura", "spell": 500338, "caster": "necro", "equals": 1, "within_ms": 2000
+    },
+    {
+      "action": "snapshot", "actor": "necro", "metric": "spell_damage_count", "spell": 500338,
+      "target": "mutated_copy", "save_as": "mutated_ticks0"
+    },
+    {
+      "action": "assert", "label": "DISCRIMINATING: mutated_copy preserves the copied 1500 ms period after Mutation ended", "actor": "mutated_copy",
+      "metric": "aura_amplitude_ms", "spell": 500338, "caster": "necro", "effect": 0, "equals": 1500
+    },
+    { "action": "wait", "label": "Let 3.1 sec of the mutated copy elapse", "ms": 3100 },
+    {
+      "action": "assert", "label": "DISCRIMINATING: mutated_copy ticks twice in 3.1 sec", "actor": "necro",
+      "metric": "spell_damage_count", "spell": 500338, "target": "mutated_copy",
+      "relative_to": "mutated_ticks0", "min": 2, "max": 3
+    }
+  ]
+}
