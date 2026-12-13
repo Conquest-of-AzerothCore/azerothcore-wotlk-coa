@@ -28717,6 +28717,7 @@
       "target": "dummy",
       "cast_in_before": false,
       "cast_power": 1000,
+      "player_attack_power": 2000,
       "phase_auras": [
         [
           33143,
@@ -28737,13 +28738,13 @@
         "target": "dummy"
       },
       "before_expected": 0,
-      "expected": 555,
-      "after_at_least": 547,
-      "after_at_most": 563,
+      "expected": 706,
+      "after_at_least": 698,
+      "after_at_most": 715,
       "wait_ms": 1500,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "${$m3+0} = 634.433 min roll (Spell.dbc 502724 Effect[2] SPELL_EFFECT_SCHOOL_DAMAGE, SchoolMask 8 Nature, BasePoints 613, DieSides 17, RealPointsPerLevel 10.2167, BaseLevel 58, MaxLevel 64 -> at level 60: 613 + 20.4334 + (1..17) = 634..650; ref SP 0). spell_bonus_data 500696 (rev_1797107633881583400.sql, owner ruling in Primalist ADR 0023, served to rank 502724 through spell_ranks) adds 0.128 SP and 0.089 AP: at reference AP 126, int32(11.2) = 11 -> 645..661. Primalist class tuning aura 887019 (-15%, AscensionClassTuning.h:40) scales to floor((645..661) * 0.85) = 548..561 (bounds [547, 563] exclude 0, untuned 645..661, the 538..552 without the attack power term, and doubled). Preconditions 33143 (non-crit) and 823764 (unresisted) ensure clean Nature hit; uncast control reads 0. Reference search 2026-11-27: see rush_displacement."
+      "observe_source": "${$m3+0} = 634.433 min roll (Spell.dbc 502724 Effect[2] SPELL_EFFECT_SCHOOL_DAMAGE, SchoolMask 8 Nature, BasePoints 613, DieSides 17, RealPointsPerLevel 10.2167, BaseLevel 58, MaxLevel 64 -> at level 60: 613 + 20.4334 + (1..17) = 634..650; ref SP 0). spell_bonus_data 500696 (rev_1797107633881583400.sql, owner ruling in Primalist ADR 0023, served to rank 502724 through spell_ranks) adds 0.128 SP and 0.089 AP: the player_attack_power fixture raises the reference AP 126 to 2126, int32(189.214) = 189 -> 823..839. Primalist class tuning aura 887019 (-15%, AscensionClassTuning.h:40) scales to floor((823..839) * 0.85) = 699..713 (bounds [698, 715] exclude 0, untuned 823..839, the 538..552 without the attack power term, the 618..632 of half the coefficient and the 860..873 of a doubled one). Preconditions 33143 (non-crit) and 823764 (unresisted) ensure clean Nature hit; uncast control reads 0. Reference search 2026-11-27: see rush_displacement."
     },
     {
       "spell": 502724,

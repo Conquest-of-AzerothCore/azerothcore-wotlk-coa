@@ -32,5 +32,8 @@ Left unchanged until a whole-team review: Geode, Seismic Wave, Earth's Embrace (
 - Scenarios: `primalist-pet-melee-attack-power-scaling`, `primalist-primal-rush-coefficients` and
   `primalist-mend-animal-spirit-coefficients` (new); `primalist-physical-coefficients` now asserts Lithic Lance's
   attack power term.
-- Class file: at reference AP 126 the attack power terms move four expectations: 706159 `damage_base` 837 -> 854
-  and `damage_sp` 28757 -> 28774, 502724 `nature_damage` 546 -> 555, 570335 `heal_total` 880 -> 980.
+- Class file: at reference AP 126 the attack power terms move three expectations: 706159 `damage_base` 837 -> 854
+  and `damage_sp` 28757 -> 28774, 570335 `heal_total` 880 -> 980. At AP 126 Primal Rush's 11-point attack power
+  term hides inside its 17-point roll, so 502724 `nature_damage` gains a +2000 attack power fixture and moves
+  546 -> 706 ([698, 715], apart from the 538..552 without the term). `primalist-primal-rush-coefficients` also casts
+  502724 for real at base, +2000 attack power and +2000 spell power.

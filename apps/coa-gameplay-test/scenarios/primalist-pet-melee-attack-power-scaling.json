@@ -10,7 +10,9 @@
     "ranged attack power a hunter has than an equivalent melee class) and 14.7% of it as spell power.",
     "34902 recalculates every two seconds. +100 melee attack power (Heaven's Blessing 18787) raises the attack power",
     "amount by 26 or 27 and the spell power amount by 14 or 15 (26.4 and 14.7 before truncating the totals); +100",
-    "ranged attack power (21013 forced to 100) leaves both unchanged, where the stock formulas added 22 and 12 or 13."
+    "ranged attack power (21013 forced to 100) leaves both unchanged, where the stock formulas added 22 and 12 or 13.",
+    "The owner's ranged and melee attack power are read around each aura, so the zero-delta control proves 21013 added",
+    "exactly 100 ranged and no melee attack power, and the contract proves 18787 added exactly 100 melee attack power."
   ],
   "timeout_ms": 120000,
   "players": [
@@ -93,11 +95,40 @@
       "save_as": "base_pet_sp"
     },
     {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "ranged_attack_power",
+      "save_as": "base_owner_rap"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "attack_power",
+      "save_as": "base_owner_ap"
+    },
+    {
       "action": "set_aura",
       "actor": "primalist",
       "spell": 21013,
       "stacks": 1,
       "amount": 100
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: 21013 raises the owner's ranged attack power by 100",
+      "actor": "primalist",
+      "metric": "ranged_attack_power",
+      "relative_to": "base_owner_rap",
+      "equals": 100,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: 21013 leaves the owner's melee attack power unchanged",
+      "actor": "primalist",
+      "metric": "attack_power",
+      "relative_to": "base_owner_ap",
+      "equals": 0
     },
     {
       "action": "wait",
@@ -135,6 +166,15 @@
       "actor": "primalist",
       "spell": 18787,
       "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: 18787 raises the owner's melee attack power by 100",
+      "actor": "primalist",
+      "metric": "attack_power",
+      "relative_to": "base_owner_ap",
+      "equals": 100,
+      "within_ms": 2000
     },
     {
       "action": "assert",
