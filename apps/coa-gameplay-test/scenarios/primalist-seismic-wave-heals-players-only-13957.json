@@ -2,14 +2,18 @@
   "schema": 1,
   "name": "Seismic Wave heals players only, never pets or other friendly creatures (#13957)",
   "contract": [
-    "Seismic Wave (805462 and ranks 572873-572878) effect 0 SPELL_EFFECT_HEAL selects TARGET_UNIT_SRC_AREA_ALLY with",
-    "MaxAffectedTargets 8; the tooltip says \"up to $i allies\". Live combat logs (2026-05..08) hold 16,143 Seismic",
-    "Wave heals, all on player units and none on pets or guardians, while other heals in the same logs hit pets.",
-    "The server picked 8 random friendly units, pets and guardians included (#13957). Owner ruling G5 (2026-12-13):",
-    "heal players only. A level 60 Primalist and a wounded party Tinker stand together with the Tinker's pet 60671",
-    "and eight friendly (faction 35) creatures within 8 yd. Before the fix the 11 candidates leave at least six",
-    "non-player picks per cast, so four casts cannot miss them. Each of four waves must heal both players (4 heals",
-    "each) and neither the pet nor any friendly creature (0 heals each)."
+    "Seismic Wave (805462 and ranks 572873-572878) effect 0 SPELL_EFFECT_HEAL selects TARGET_UNIT_DEST_AREA_ALLY (31,",
+    "server Spell.dbc) with MaxAffectedTargets 8; the tooltip says \"up to $i allies\". Live combat logs (2026-05..08)",
+    "hold 16,143 Seismic Wave heals, all on player units and none on pets or guardians, while other heals in the same",
+    "logs hit pets. The server picked 8 random assistable units, pets and guardians included (#13957). Owner ruling",
+    "G5 (2026-12-13): heal players only. A level 60 Primalist and a wounded party Tinker stand together with the",
+    "Tinker's pet 60671 and eight assistable friendly creatures (entry 631, faction 35,",
+    "CREATURE_TYPE_FLAG_TREAT_AS_RAID_UNIT) within 8 yd: 11 candidates, of which only 2 are players. Each of four",
+    "waves must heal both players (4 heals each) and neither the pet nor any friendly creature (0 heals each); a",
+    "server that drew 8 of the 11 would pick at least six non-players per wave. CONTROL: Holy Nova (Holy Retribution)",
+    "102030, an unscripted 10 yd TARGET_UNIT_DEST_AREA_ALLY heal with no target cap, cast once by the same Primalist",
+    "from the same spot, heals the pet and every friendly creature, which proves they are in the destination-ally",
+    "candidate pool."
   ],
   "timeout_ms": 120000,
   "players": [
@@ -32,7 +36,7 @@
     {
       "id": "friend1",
       "owner": "primalist",
-      "entry": 36,
+      "entry": 631,
       "level": 60,
       "health": 100000,
       "faction": 35,
@@ -43,7 +47,7 @@
     {
       "id": "friend2",
       "owner": "primalist",
-      "entry": 36,
+      "entry": 631,
       "level": 60,
       "health": 100000,
       "faction": 35,
@@ -54,7 +58,7 @@
     {
       "id": "friend3",
       "owner": "primalist",
-      "entry": 36,
+      "entry": 631,
       "level": 60,
       "health": 100000,
       "faction": 35,
@@ -65,7 +69,7 @@
     {
       "id": "friend4",
       "owner": "primalist",
-      "entry": 36,
+      "entry": 631,
       "level": 60,
       "health": 100000,
       "faction": 35,
@@ -76,7 +80,7 @@
     {
       "id": "friend5",
       "owner": "primalist",
-      "entry": 36,
+      "entry": 631,
       "level": 60,
       "health": 100000,
       "faction": 35,
@@ -87,7 +91,7 @@
     {
       "id": "friend6",
       "owner": "primalist",
-      "entry": 36,
+      "entry": 631,
       "level": 60,
       "health": 100000,
       "faction": 35,
@@ -98,7 +102,7 @@
     {
       "id": "friend7",
       "owner": "primalist",
-      "entry": 36,
+      "entry": 631,
       "level": 60,
       "health": 100000,
       "faction": 35,
@@ -109,7 +113,7 @@
     {
       "id": "friend8",
       "owner": "primalist",
-      "entry": 36,
+      "entry": 631,
       "level": 60,
       "health": 100000,
       "faction": 35,
@@ -179,6 +183,11 @@
       "spell": 805462
     },
     {
+      "action": "learn",
+      "actor": "primalist",
+      "spell": 102030
+    },
+    {
       "action": "set_health",
       "actor": "tinker",
       "maximum": 100000,
@@ -271,6 +280,16 @@
       "ms": 2000
     },
     {
+      "action": "cast",
+      "label": "CONTROL: an unfiltered destination-ally heal from the same spot",
+      "actor": "primalist",
+      "spell": 102030
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
       "action": "assert",
       "label": "CONTROL: every wave heals the caster",
       "actor": "primalist",
@@ -287,6 +306,88 @@
       "spell": 805462,
       "target": "tinker",
       "equals": 4
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the unfiltered destination-ally heal reaches the Tinker pet",
+      "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 102030,
+      "target": "tinker",
+      "target_pet": true,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the unfiltered destination-ally heal reaches friend1",
+      "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 102030,
+      "target": "friend1",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the unfiltered destination-ally heal reaches friend2",
+      "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 102030,
+      "target": "friend2",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the unfiltered destination-ally heal reaches friend3",
+      "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 102030,
+      "target": "friend3",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the unfiltered destination-ally heal reaches friend4",
+      "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 102030,
+      "target": "friend4",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the unfiltered destination-ally heal reaches friend5",
+      "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 102030,
+      "target": "friend5",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the unfiltered destination-ally heal reaches friend6",
+      "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 102030,
+      "target": "friend6",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the unfiltered destination-ally heal reaches friend7",
+      "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 102030,
+      "target": "friend7",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the unfiltered destination-ally heal reaches friend8",
+      "actor": "primalist",
+      "metric": "spell_heal_count",
+      "spell": 102030,
+      "target": "friend8",
+      "equals": 1
     },
     {
       "action": "assert",

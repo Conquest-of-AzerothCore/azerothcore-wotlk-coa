@@ -5,7 +5,7 @@
     "all": {
       "arguments": [],
       "files": {
-        "manifest.json": "e00cd7c9835c58c371fdebab7a7885f6188ba371647746fa8e74417fd11428b9",
+        "manifest.json": "20adf7800f445a4fc7181274650fea336f58279be00f08c8814adf08fc6ccaa9",
         "scenarios/conformance-primalist-behaviour-300688-metric-delta-crash-rage.json": "bf3697974ec14d255caee12be30213386d2e3c36d450cab876b26353d772ee9c",
         "scenarios/conformance-primalist-behaviour-300688-metric-delta-spike-rage.json": "b336075853d6258530f47a2143dc55716fada0b24d590ec25aefad8bb013224b",
         "scenarios/conformance-primalist-behaviour-300690-metric-delta-charge-refresh.json": "d316d835a5f2d3baeac03edd48ace5dceb866dffc63165db49b207e8b0a275b9",
@@ -618,7 +618,7 @@
         "scenarios/conformance-primalist-behaviour-572815-exclusivity.json": "61ff4c7509a0f8e2a174436fe746c8fdd902107fd53f13389ba660c27a8e7cca",
         "scenarios/conformance-primalist-behaviour-572815-metric-delta-mana-per-5s.json": "c2fa85ec16c1773880aff0a13267f999c6eee1dc9562d2ce496d2db127c07ddb",
         "scenarios/conformance-primalist-behaviour-572817-metric-delta-mana-per-5s.json": "d7d76fea5ef0557aefae283fdfdd4b4644c2587af5aa6d07d48d3f49b4e33740",
-        "scenarios/conformance-primalist-behaviour-572878-heal-sum-heal-cap-8.json": "6fdc2c36d4296c77119b3629c2ab7b46cab092d3ecc40262029770628d983c6d",
+        "scenarios/conformance-primalist-behaviour-572878-heal-sum-heal-cap-8.json": "1f8bdb9e8f6e77caf6a7f8a0c9ff7ab5ba18b7634d09e628f819bc0a4ce4778e",
         "scenarios/conformance-primalist-behaviour-572878-metric-delta-damage-ap.json": "6b589b06e4799524a1c7a9265bbe054a08703d04ee9d3842d6319d870999f79c",
         "scenarios/conformance-primalist-behaviour-572878-metric-delta-damage-base.json": "0e4a7b643bf10de15911e799ef0c18425654fc5db11743c272e2bac3781e2c40",
         "scenarios/conformance-primalist-behaviour-572878-metric-delta-damage-sp.json": "f972740e114be0c2a726b93efa75ed6ea440e6d7fd17f7ed58f38522240e8f07",
