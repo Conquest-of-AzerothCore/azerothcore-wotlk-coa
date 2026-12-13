@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "name": "Timbermaw feather and bead turn-ins give 75 reputation (#9486)",
-  "contract": "#9486 reported less Timbermaw Hold reputation for feather turn-ins than on the Ascension realm. Feathers for Grazle (8466), Feathers for Nafien (8467) and Beads for Salfa (8469) reward faction 576 at QuestFactionReward index 3, 75 reputation, with no vanilla 50 override. A dwarf warrior (no reputation racial) starts each turn-in from a known standing. Expected: each turn-in raises Timbermaw Hold by exactly 75.",
+  "name": "Timbermaw feather and bead turn-ins give 300 reputation (#9486, #13383)",
+  "contract": "#9486 reported less Timbermaw Hold reputation for feather turn-ins than on the Ascension realm. Feathers for Grazle (8466), Feathers for Nafien (8467) and Beads for Salfa (8469) reward faction 576 at QuestFactionReward index 3, 75 reputation, with no vanilla 50 override, multiplied by the Timbermaw x4 quest rate restored for Ascension parity in #13383. A dwarf warrior (no reputation racial) starts each turn-in from a known standing. Expected: each turn-in raises Timbermaw Hold by exactly 300.",
   "timeout_ms": 60000,
   "players": [
     {
@@ -31,10 +31,10 @@
     {
       "action": "assert",
       "actor": "p",
-      "label": "DISCRIMINATING: Feathers for Grazle gives 75 reputation",
+      "label": "DISCRIMINATING: Feathers for Grazle gives 75 x 4 = 300 reputation",
       "metric": "reputation",
       "id": 576,
-      "equals": 75
+      "equals": 300
     },
     {
       "action": "prepare_quest",
@@ -49,10 +49,10 @@
     {
       "action": "assert",
       "actor": "p",
-      "label": "Feathers for Nafien gives 75 reputation",
+      "label": "Feathers for Nafien gives 300 reputation",
       "metric": "reputation",
       "id": 576,
-      "equals": 150
+      "equals": 600
     },
     {
       "action": "prepare_quest",
@@ -67,10 +67,10 @@
     {
       "action": "assert",
       "actor": "p",
-      "label": "Beads for Salfa gives 75 reputation",
+      "label": "Beads for Salfa gives 300 reputation",
       "metric": "reputation",
       "id": 576,
-      "equals": 225
+      "equals": 900
     }
   ]
 }
