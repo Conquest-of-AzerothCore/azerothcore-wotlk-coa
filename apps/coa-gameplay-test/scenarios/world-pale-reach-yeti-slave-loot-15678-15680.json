@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "name": "Ashenshade Yeti and Blackrock Slave have a loot table (#15678, #15680)",
+  "contract": "#15678 and #15680 reported that the Pale Reach Ashenshade Yeti (164473) and Blackrock Slave (164477) drop nothing: both had lootid 0 and no gold. Like Shadowburn Recruit (#12354) they drop the level 27-28 Pale Reach humanoid loot, so their loot templates roll Silk Cloth in about 23% of kills instead of never.",
+  "players": [
+    {
+      "id": "looter",
+      "race": 1,
+      "class": 1,
+      "level": 28
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Ashenshade Yeti drops Silk Cloth in about 23% of kills",
+      "actor": "looter",
+      "metric": "creature_loot_item_rate",
+      "entry": 164473,
+      "item": 4306,
+      "min": 18,
+      "max": 28
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Blackrock Slave drops Silk Cloth in about 23% of kills",
+      "actor": "looter",
+      "metric": "creature_loot_item_rate",
+      "entry": 164477,
+      "item": 4306,
+      "min": 18,
+      "max": 28
+    }
+  ]
+}
