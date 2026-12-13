@@ -1,0 +1,254 @@
+{
+  "schema": 1,
+  "name": "Fort Airheart: the Irontusks give their quests at Camp Taurajo, the garrison credits them and Viktorin's escort completes and turns in",
+  "contract": "Ascension's Barrens has three Fort Airheart quests: 'Blood Must Have Blood' 255022 from Soslenu Irontusks 255296, 'Daelin's Legacy' 255023 from Hausisse Irontusks 255297 and 'Traitor Amongst Traitors' 255024 from Viktorin Newbery 255283 (#13868). Before rev_20261213_13868 none of the quests, NPCs or spawns existed. A Horde tauren warrior at level 22 walks onto Soslenu's Camp Taurajo spawn 6206005 and takes 255022 and 255023 from the Irontusks through the questgiver packet handlers. At Viktorin's fort spawn 6206003 he expects Viktorin at level 21, the Theramore Soldiers 255230 at 20-21 and Captain Farran 255233 at 23. Killing one Soldier fills 255022's first counter, and killing Farran completes 255023. Taking 255024 from the kneeling Viktorin fires his SmartAI 'On Quest Taken' escort, whose start line reaches the player as SMSG_MESSAGECHAT 150 of type CHAT_MSG_MONSTER_SAY 12. The player follows him by relocating onto him every 5 s, which keeps him inside the 60 yd escort range, until his path ends at waypoint 9 on the road: his end line is sent, and the escort completes 255024 through quest_template_addon SpecialFlags 2. He lingers 60 s at the road end, so the player hands 255024 in to him there. The garrison's combat spells and Dieter's vendor are not observed here.",
+  "timeout_ms": 240000,
+  "location": {
+    "map": 1,
+    "x": -2368.0,
+    "y": -1983.0,
+    "z": 96.95,
+    "o": 4.0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 6,
+      "class": 1,
+      "level": 22
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "label": "Join world phase 1, the phase the Camp Taurajo and Fort Airheart spawns live in",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "set_health",
+      "label": "SETUP: survive the garrison while following the escort",
+      "actor": "p",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "wait",
+      "label": "Let the Camp Taurajo grids activate",
+      "ms": 2000
+    },
+    {
+      "action": "teleport_to_spawn",
+      "label": "Walk to Soslenu Irontusks' spawn 6206005 at Camp Taurajo",
+      "actor": "p",
+      "guid": 6206005
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Soslenu Irontusks stands at Camp Taurajo at level 23",
+      "actor": "p",
+      "metric": "nearby_creature_count",
+      "entry": 255296,
+      "min_level": 23,
+      "max_level": 23,
+      "equals": 1,
+      "within_ms": 10000
+    },
+    {
+      "action": "quest_accept",
+      "label": "Take 'Blood Must Have Blood' from Soslenu Irontusks",
+      "actor": "p",
+      "quest": 255022,
+      "entry": 255296
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: 'Blood Must Have Blood' is in the log",
+      "actor": "p",
+      "metric": "quest_status",
+      "quest": 255022,
+      "equals": 3,
+      "within_ms": 4000
+    },
+    {
+      "action": "quest_accept",
+      "label": "Take 'Daelin's Legacy' from Hausisse Irontusks beside him",
+      "actor": "p",
+      "quest": 255023,
+      "entry": 255297
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: 'Daelin's Legacy' is in the log",
+      "actor": "p",
+      "metric": "quest_status",
+      "quest": 255023,
+      "equals": 3,
+      "within_ms": 4000
+    },
+    {
+      "action": "teleport_to_spawn",
+      "label": "Walk to Viktorin Newbery's spawn 6206003 inside Fort Airheart",
+      "actor": "p",
+      "guid": 6206003
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Viktorin Newbery is there at level 21",
+      "actor": "p",
+      "metric": "nearby_creature_count",
+      "entry": 255283,
+      "min_level": 21,
+      "max_level": 21,
+      "equals": 1,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Captain Farran is there at level 23",
+      "actor": "p",
+      "metric": "nearby_creature_count",
+      "entry": 255233,
+      "min_level": 23,
+      "max_level": 23,
+      "equals": 1,
+      "within_ms": 10000
+    },
+    {
+      "action": "attack_nearby",
+      "label": "Kill the nearest Theramore Soldier",
+      "actor": "p",
+      "entry": 255230,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the Soldier fills the first 'Blood Must Have Blood' counter",
+      "actor": "p",
+      "metric": "quest_objective_count",
+      "quest": 255022,
+      "index": 0,
+      "equals": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "attack_nearby",
+      "label": "Kill Captain Farran",
+      "actor": "p",
+      "entry": 255233,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Farran's death completes 'Daelin's Legacy'",
+      "actor": "p",
+      "metric": "quest_status",
+      "quest": 255023,
+      "equals": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "teleport_to_spawn",
+      "label": "Back to the kneeling Viktorin",
+      "actor": "p",
+      "guid": 6206003
+    },
+    {
+      "action": "quest_accept",
+      "label": "Take 'Traitor Amongst Traitors' from Viktorin, which starts his escort",
+      "actor": "p",
+      "quest": 255024,
+      "entry": 255283
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: 'Traitor Amongst Traitors' is in the log",
+      "actor": "p",
+      "metric": "quest_status",
+      "quest": 255024,
+      "equals": 3,
+      "within_ms": 4000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Viktorin's escort start line is said",
+      "actor": "p",
+      "metric": "server_packet_contains",
+      "opcode": 150,
+      "row": 12,
+      "text": "Stay close - if Farran's men see me walk out of here",
+      "equals": 1,
+      "within_ms": 6000
+    },
+    { "action": "wait", "label": "Follow the escort", "ms": 5000 },
+    { "action": "relocate_to_creature", "label": "Stay with Viktorin", "actor": "p", "entry": 255283, "radius": 60 },
+    { "action": "wait", "label": "Follow the escort", "ms": 5000 },
+    { "action": "relocate_to_creature", "label": "Stay with Viktorin", "actor": "p", "entry": 255283, "radius": 60 },
+    { "action": "wait", "label": "Follow the escort", "ms": 5000 },
+    { "action": "relocate_to_creature", "label": "Stay with Viktorin", "actor": "p", "entry": 255283, "radius": 60 },
+    { "action": "wait", "label": "Follow the escort", "ms": 5000 },
+    { "action": "relocate_to_creature", "label": "Stay with Viktorin", "actor": "p", "entry": 255283, "radius": 60 },
+    { "action": "wait", "label": "Follow the escort", "ms": 5000 },
+    { "action": "relocate_to_creature", "label": "Stay with Viktorin", "actor": "p", "entry": 255283, "radius": 60 },
+    { "action": "wait", "label": "Follow the escort", "ms": 5000 },
+    { "action": "relocate_to_creature", "label": "Stay with Viktorin", "actor": "p", "entry": 255283, "radius": 60 },
+    { "action": "wait", "label": "Follow the escort", "ms": 5000 },
+    { "action": "relocate_to_creature", "label": "Stay with Viktorin", "actor": "p", "entry": 255283, "radius": 60 },
+    { "action": "wait", "label": "Follow the escort", "ms": 5000 },
+    { "action": "relocate_to_creature", "label": "Stay with Viktorin", "actor": "p", "entry": 255283, "radius": 60 },
+    { "action": "wait", "label": "Follow the escort", "ms": 5000 },
+    { "action": "relocate_to_creature", "label": "Stay with Viktorin", "actor": "p", "entry": 255283, "radius": 60 },
+    { "action": "wait", "label": "Follow the escort", "ms": 5000 },
+    { "action": "relocate_to_creature", "label": "Stay with Viktorin", "actor": "p", "entry": 255283, "radius": 60 },
+    { "action": "wait", "label": "Follow the escort", "ms": 5000 },
+    { "action": "relocate_to_creature", "label": "Stay with Viktorin", "actor": "p", "entry": 255283, "radius": 60 },
+    { "action": "wait", "label": "Follow the escort", "ms": 5000 },
+    { "action": "relocate_to_creature", "label": "Stay with Viktorin", "actor": "p", "entry": 255283, "radius": 60 },
+    { "action": "wait", "label": "Follow the escort", "ms": 5000 },
+    { "action": "relocate_to_creature", "label": "Stay with Viktorin", "actor": "p", "entry": 255283, "radius": 60 },
+    { "action": "wait", "label": "Follow the escort", "ms": 5000 },
+    { "action": "relocate_to_creature", "label": "Stay with Viktorin", "actor": "p", "entry": 255283, "radius": 60 },
+    { "action": "wait", "label": "Follow the escort", "ms": 5000 },
+    { "action": "relocate_to_creature", "label": "Stay with Viktorin", "actor": "p", "entry": 255283, "radius": 60 },
+    { "action": "wait", "label": "Follow the escort", "ms": 5000 },
+    { "action": "relocate_to_creature", "label": "Stay with Viktorin", "actor": "p", "entry": 255283, "radius": 60 },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Viktorin reaches the road end and says his end line",
+      "actor": "p",
+      "metric": "server_packet_contains",
+      "opcode": 150,
+      "row": 12,
+      "text": "This is far enough.",
+      "equals": 1,
+      "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the finished escort completes 'Traitor Amongst Traitors'",
+      "actor": "p",
+      "metric": "quest_status",
+      "quest": 255024,
+      "equals": 1,
+      "within_ms": 10000
+    },
+    { "action": "relocate_to_creature", "label": "Step up to Viktorin at the road end", "actor": "p", "entry": 255283, "radius": 60 },
+    {
+      "action": "quest_turn_in",
+      "label": "Hand 'Traitor Amongst Traitors' in to Viktorin while he lingers",
+      "actor": "p",
+      "quest": 255024,
+      "entry": 255283,
+      "reward": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: 'Traitor Amongst Traitors' is rewarded",
+      "actor": "p",
+      "metric": "quest_rewarded",
+      "quest": 255024,
+      "equals": 1,
+      "within_ms": 4000
+    }
+  ]
+}
