@@ -1,0 +1,223 @@
+{
+  "schema": 1,
+  "name": "Warcraft Reborn Dark Apotheosis makes its caster immune to pushback (#15435)",
+  "contract": [
+    "Warcraft Reborn Dark Apotheosis 1154321 reads 'While shapeshifted you cannot be interrupted by monsters, become immune to pushback effects'. Its passive 1154323 ('Dark Apotheosis passive - Soul Gorge dmg scaling - Pushback immunity - Unending Resolve DR % increase') carries the immunity as effect 1, a SPELL_AURA_DUMMY with no handler in the installed Spell.dbc, the client DBC and the Exiles DB record, so every hit still delayed casts and shortened channels.",
+    "Spell::Delayed and Spell::DelayedChannel skip pushback once SPELL_AURA_REDUCE_PUSHBACK totals 100. A Shadow Bolt 1088 (rank 4, 2500 ms) cast before the form loses the native 500 ms to a Fire Blast 2136 hit; the same cast in Dark Apotheosis, with 1154323 up, loses nothing and still lands.",
+    "Fire Blast and Shadow Bolt are SPELL_DAMAGE_CLASS_MAGIC, so both players carry spell_hit_rating 10000 to remove the miss roll between level 80 players."
+  ],
+  "timeout_ms": 60000,
+  "players": [
+    {
+      "id": "x",
+      "race": 1,
+      "class": 9,
+      "level": 80,
+      "spell_hit_rating": 10000
+    },
+    {
+      "id": "enemy",
+      "race": 5,
+      "class": 8,
+      "level": 80,
+      "spell_hit_rating": 10000
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let login hooks settle",
+      "ms": 3000
+    },
+    {
+      "action": "pvp",
+      "actor": "x",
+      "enabled": true
+    },
+    {
+      "action": "pvp",
+      "actor": "enemy",
+      "enabled": true
+    },
+    {
+      "action": "teleport",
+      "actor": "x",
+      "map": 0,
+      "x": -9617.06,
+      "y": -288.949,
+      "z": 57.3053,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "actor": "enemy",
+      "map": 0,
+      "x": -9612.06,
+      "y": -288.949,
+      "z": 57.3053,
+      "o": 3.14159265
+    },
+    {
+      "action": "learn",
+      "actor": "x",
+      "spell": 1088
+    },
+    {
+      "action": "learn",
+      "actor": "x",
+      "spell": 1154321
+    },
+    {
+      "action": "learn",
+      "actor": "enemy",
+      "spell": 2136
+    },
+    {
+      "action": "cast",
+      "label": "Baseline cast outside Dark Apotheosis",
+      "actor": "x",
+      "spell": 1088,
+      "target": "enemy"
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "actor": "x",
+      "metric": "cast_remaining_ms",
+      "spell": 1088,
+      "min": 800
+    },
+    {
+      "action": "snapshot",
+      "actor": "x",
+      "metric": "cast_pushback_ms",
+      "save_as": "pushback_before"
+    },
+    {
+      "action": "cast",
+      "actor": "enemy",
+      "spell": 2136,
+      "target": "x"
+    },
+    {
+      "action": "assert",
+      "actor": "enemy",
+      "metric": "spell_damage_count",
+      "spell": 2136,
+      "target": "x",
+      "equals": 1,
+      "within_ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "The hit pushes the cast back by the native 500 ms",
+      "actor": "x",
+      "metric": "cast_pushback_ms",
+      "relative_to": "pushback_before",
+      "equals": 500
+    },
+    {
+      "action": "assert",
+      "label": "The delayed Shadow Bolt still lands",
+      "actor": "x",
+      "metric": "spell_damage_count",
+      "spell": 1088,
+      "target": "enemy",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "enemy",
+      "spell": 2136
+    },
+    {
+      "action": "cast",
+      "actor": "x",
+      "spell": 1154321
+    },
+    {
+      "action": "assert",
+      "label": "Dark Apotheosis is up after its 10 second cast",
+      "actor": "x",
+      "metric": "aura",
+      "spell": 1154321,
+      "equals": 1,
+      "within_ms": 12000
+    },
+    {
+      "action": "assert",
+      "label": "Pushback passive 1154323 is up",
+      "actor": "x",
+      "metric": "aura",
+      "spell": 1154323,
+      "equals": 1,
+      "within_ms": 1000
+    },
+    {
+      "action": "wait",
+      "label": "Let the form's global cooldown end",
+      "ms": 1600
+    },
+    {
+      "action": "cast",
+      "label": "Same cast inside Dark Apotheosis",
+      "actor": "x",
+      "spell": 1088,
+      "target": "enemy"
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "actor": "x",
+      "metric": "cast_remaining_ms",
+      "spell": 1088,
+      "min": 800
+    },
+    {
+      "action": "snapshot",
+      "actor": "x",
+      "metric": "cast_pushback_ms",
+      "save_as": "pushback_in_form"
+    },
+    {
+      "action": "cast",
+      "actor": "enemy",
+      "spell": 2136,
+      "target": "x"
+    },
+    {
+      "action": "assert",
+      "actor": "enemy",
+      "metric": "spell_damage_count",
+      "spell": 2136,
+      "target": "x",
+      "equals": 2,
+      "within_ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "The hit no longer pushes the cast back",
+      "actor": "x",
+      "metric": "cast_pushback_ms",
+      "relative_to": "pushback_in_form",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "The Shadow Bolt lands",
+      "actor": "x",
+      "metric": "spell_damage_count",
+      "spell": 1088,
+      "target": "enemy",
+      "equals": 2,
+      "within_ms": 3000
+    }
+  ]
+}
