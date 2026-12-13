@@ -88,6 +88,31 @@ TEST(GreenchRules, NextSlotIsTheNextFullHourDivisibleByTheInterval)
     EXPECT_EQ(CoAGreench::NextSlot(LocalTime(15, 23, 30, 0), 3), LocalTime(16, 0, 0, 0));
 }
 
+TEST(GreenchRules, CurrentSlotIsTheLastFullHourDivisibleByTheInterval)
+{
+    EXPECT_EQ(CoAGreench::CurrentSlot(LocalTime(15, 2, 59, 59), 3), LocalTime(15, 0, 0, 0));
+    EXPECT_EQ(CoAGreench::CurrentSlot(LocalTime(15, 3, 0, 0), 3), LocalTime(15, 3, 0, 0));
+    EXPECT_EQ(CoAGreench::CurrentSlot(LocalTime(15, 0, 30, 0), 3), LocalTime(15, 0, 0, 0));
+    EXPECT_EQ(CoAGreench::CurrentSlot(LocalTime(15, 23, 30, 0), 3), LocalTime(15, 21, 0, 0));
+}
+
+TEST(GreenchRules, CurrentSlotNeverLiesInTheFuture)
+{
+    for (int hour = 0; hour < 24; ++hour)
+        for (std::uint32_t interval : { 1u, 2u, 3u, 4u, 6u, 8u, 12u, 24u })
+            EXPECT_LE(CoAGreench::CurrentSlot(LocalTime(15, hour, 30, 0), interval), LocalTime(15, hour, 30, 0));
+}
+
+TEST(GreenchRules, LandingWindowOnlyCoversTheFirstSecondsAfterASlot)
+{
+    time_t const slot = LocalTime(15, 3, 0, 0);
+    EXPECT_TRUE(CoAGreench::InLandingWindow(slot, slot, 60));
+    EXPECT_TRUE(CoAGreench::InLandingWindow(slot + 59, slot, 60));
+    EXPECT_FALSE(CoAGreench::InLandingWindow(slot + 60, slot, 60));
+    EXPECT_FALSE(CoAGreench::InLandingWindow(slot + 20 * 60, slot, 60));
+    EXPECT_FALSE(CoAGreench::InLandingWindow(slot - 1, slot, 60));
+}
+
 TEST(GreenchRules, AnnouncementComesTwentyMinutesBeforeTheSlot)
 {
     time_t const slot = LocalTime(15, 6, 0, 0);

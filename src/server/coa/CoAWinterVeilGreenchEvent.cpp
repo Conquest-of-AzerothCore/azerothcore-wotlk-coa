@@ -167,7 +167,7 @@ Creature* Greench::FindActiveBoss()
         return nullptr;
     Map* map = sMapMgr->FindBaseNonInstanceMap(active.mapId);
     Creature* boss = map ? map->GetCreature(active.guid) : nullptr;
-    return boss && boss->IsInWorld() ? boss : nullptr;
+    return boss && boss->IsInWorld() && boss->IsAlive() ? boss : nullptr;
 }
 
 class winter_veil_greench_schedule : public WorldScript
@@ -198,9 +198,10 @@ public:
             _pendingSlot = 0;
         if (_pendingSlot && now >= _pendingSlot)
         {
+            bool const onTime = CoAGreench::InLandingWindow(now, _pendingSlot, LATE_LANDING_SECONDS);
             _landedSlot = _pendingSlot;
             _pendingSlot = 0;
-            if (mayLand)
+            if (mayLand && onTime)
                 Land(settings);
         }
 
@@ -210,21 +211,26 @@ public:
             return;
         }
 
-        std::time_t const currentSlot = CoAGreench::NextSlot(now, settings.intervalHours) - std::time_t(settings.intervalHours) * 3600;
-        if (currentSlot != _landedSlot && now - currentSlot < LATE_LANDING_SECONDS)
+        std::time_t const currentSlot = CoAGreench::CurrentSlot(now, settings.intervalHours);
+        if (currentSlot != _landedSlot && CoAGreench::InLandingWindow(now, currentSlot, LATE_LANDING_SECONDS))
         {
             _landedSlot = currentSlot;
             Land(settings);
         }
 
         std::time_t const slot = CoAGreench::NextSlot(now, settings.intervalHours);
-        if (slot != _announcedSlot && now >= CoAGreench::AnnounceTime(slot, settings.warningMinutes))
+        if (now >= CoAGreench::AnnounceTime(slot, settings.warningMinutes))
         {
-            _announcedSlot = slot;
-            _pendingSlot = slot;
-            _pendingInterval = settings.intervalHours;
-            if (!FindActiveBoss())
+            if (slot != _pendingSlot && slot != _landedSlot)
+            {
+                _pendingSlot = slot;
+                _pendingInterval = settings.intervalHours;
+            }
+            if (slot != _announcedSlot && !FindActiveBoss())
+            {
+                _announcedSlot = slot;
                 Announce(WarningText(uint32((slot - now + 59) / 60)));
+            }
         }
     }
 
@@ -440,7 +446,8 @@ public:
 
     void OnPlayerMapChanged(Player* player) override
     {
-        if (player->GetMapId() == LoadSettings().arenaMap)
+        Creature* boss = FindActiveBoss();
+        if (boss && boss->GetMapId() == player->GetMapId())
             return;
         for (uint32 spell : { SPELL_AVALANCHE, SPELL_GIFT_WRAP, SPELL_HEART_SHRINK, SPELL_COAL_DUST })
             player->RemoveAurasDueToSpell(spell);

@@ -409,9 +409,12 @@ struct boss_winter_veil_greench : public ScriptedAI
                     _autoPullTimer = AUTO_PULL_RETRY_MS;
                     for (Player* player : ArenaPlayers())
                     {
-                        _autoPullTimer = 0;
                         me->EngageWithTarget(player);
+                        if (!_autoPullTimer)
+                            break;
                     }
+                    if (_engaged)
+                        _autoPullTimer = 0;
                 }
                 else
                     _autoPullTimer -= diff;

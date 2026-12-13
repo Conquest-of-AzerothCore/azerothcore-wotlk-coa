@@ -70,6 +70,27 @@ inline std::time_t NextSlot(std::time_t now, std::uint32_t intervalHours)
     return std::mktime(&local);
 }
 
+inline std::time_t CurrentSlot(std::time_t now, std::uint32_t intervalHours)
+{
+    intervalHours = std::max<std::uint32_t>(intervalHours, 1);
+    std::tm local{};
+#ifdef _WIN32
+    localtime_s(&local, &now);
+#else
+    localtime_r(&now, &local);
+#endif
+    local.tm_hour = int(std::uint32_t(local.tm_hour) / intervalHours * intervalHours);
+    local.tm_min = 0;
+    local.tm_sec = 0;
+    local.tm_isdst = -1;
+    return std::min(std::mktime(&local), now);
+}
+
+inline bool InLandingWindow(std::time_t now, std::time_t slot, std::time_t lateSeconds)
+{
+    return now >= slot && now - slot < lateSeconds;
+}
+
 inline std::time_t AnnounceTime(std::time_t slot, std::uint32_t warnMinutes)
 {
     return slot - std::time_t(warnMinutes) * 60;
