@@ -24,28 +24,45 @@
 
 ## Decision
 
-`SmartAI::IsMainSpellPrevented` also returns true when `MeleesThroughSchoolLockout()` holds and the main spell's
-school is prohibited. `MeleesThroughSchoolLockout()` requires all of:
+`SmartAI::IsMainSpellPrevented` also returns true when the main spell's school is prohibited and
+`MeleesThroughSchoolLockout()` holds. `MeleesThroughSchoolLockout()` requires all of:
 
 - the AI controls the creature (not charmed);
+- no SmartAI escort is running (`SmartEscortState` is `SMART_ESCORT_NONE`);
 - the map is a continent (`MapEntry::IsContinent`: maps 0, 1, 530, 571), so no instance, battleground, arena or CoA
   custom open map;
 - no C++ script id (template or spawn);
+- not a summon (`Unit::IsSummon`: every `TempSummon`, so creatures spawned by quest, event, gameobject or creature
+  scripts, by spells or by `Map::SummonCreature`, and every pet or guardian);
 - no player charmer or owner;
 - not rooted by its movement template;
 - not rank 3 and not flagged `CREATURE_TYPE_FLAG_BOSS_MOB`;
-- its SmartAI script has no action that steers combat movement or phases (`ALLOW_COMBAT_MOVEMENT`,
-  `SET_EVENT_PHASE`, `INC_EVENT_PHASE`, `MOVE_TO_POS`, `SET_COMBAT_DISTANCE`), computed in `InitializeAI`;
 - `SmartAI::SchoolLockoutMeleeIncludesElites || !isElite()`. The constant is `true`: open-world elites are
-  included until the owner answers G12. Excluding them is a change of that constant alone.
+  included until the owner answers G12. Excluding them is a change of that constant alone;
+- no SmartAI action that steers movement or phases: `ALLOW_COMBAT_MOVEMENT`, `SET_EVENT_PHASE`, `INC_EVENT_PHASE`,
+  `ESCORT_START`, `MOVE_TO_POS`, `SET_RANGED_MOVEMENT`, `START_CLOSEST_WAYPOINT`, `MOVE_TO_POS_TARGET`,
+  `SET_COMBAT_DISTANCE`, `WAYPOINT_START` or `WAYPOINT_DATA_RANDOM`. The scan covers the creature's loaded events
+  (including events installed later by an AI template), the timed action list it is running (even one started by
+  another creature's script), and every timed action list its events call (`CALL_TIMED_ACTIONLIST`,
+  `CALL_RANDOM_TIMED_ACTIONLIST`, `CALL_RANDOM_RANGE_TIMED_ACTIONLIST`), followed through nested calls. A random range
+  of more than `SmartAI::MaxScannedTimedActionListRange` (64) lists counts as steering.
+
+The predicate is evaluated when the main spell fails while its school is locked, not cached at AI initialisation:
+it reads the events the creature runs at that moment (an AI template installed after initialisation included) and
+the timed action lists as the SmartAI manager holds them then.
 
 ## Consequences
 
-- Up to about 490 SmartAI caster templates spawned on continents (in-RAM test database count, an upper bound) now
-  close to melee during a lockout. Once in melee they stay there, as after a silence or running out of mana.
-- Instances, bosses, C++-scripted creatures and scripts that steer their own movement keep the stock behaviour.
-- The guard term is coarse: a few ordinary mobs that only use a phase keep the old behaviour.
-- Regressions: harness `smart_ai_school_lockout_melee` (truth table of the predicate and the action classification),
-  gameplay scenarios `smart-caster-school-lockout-melee-12746` (Drywhisker Surveyor 2573 in Arathi interrupted by
-  Shield of Denial reaches melee and swings inside the lockout) and `smart-caster-school-lockout-instance-control-12746`
-  (the same creature in The Deadmines keeps its range).
+- Up to about 475 SmartAI caster templates spawned on continents (in-RAM test database count, an upper bound:
+  490 before the escort, waypoint, ranged-movement and timed-action-list terms, which remove 15 counting one level of
+  list calls) now close to melee
+  during a lockout. Once in melee they stay there, as after a silence or running out of mana.
+- Instances, bosses, summons, escorts, C++-scripted creatures and scripts that steer their own movement keep the
+  stock behaviour.
+- The guard terms are coarse: a few ordinary mobs that only use a phase, and summons that are ordinary monsters, keep
+  the old behaviour.
+- Regressions: harness `smart_ai_school_lockout_melee` (truth table of the predicate, the action classification and
+  the timed-action-list scan), gameplay scenarios `smart-caster-school-lockout-melee-12746` (Drywhisker Surveyor
+  world spawn 11957 in Arathi interrupted by Shield of Denial reaches melee and swings inside the lockout),
+  `smart-caster-school-lockout-summon-control-12746` (the same creature summoned in Arathi keeps its range) and
+  `smart-caster-school-lockout-instance-control-12746` (the same creature summoned in The Deadmines keeps its range).

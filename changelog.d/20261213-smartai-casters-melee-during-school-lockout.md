@@ -4,4 +4,4 @@ type: fixed
 audience: players
 title: Open-world casters close to melee while an interrupt locks their school
 ---
-An ordinary open-world caster whose main spell is interrupted now walks into melee and attacks while that spell's school is locked, instead of standing at range until its next cast. Instances, bosses and scripted encounters keep their previous behaviour.
+An ordinary open-world caster whose main spell is interrupted now walks into melee and attacks while that spell's school is locked, instead of standing at range until its next cast. Only world-spawned monsters on the continents change: creatures in instances, battlegrounds and arenas, bosses, summoned creatures (quest and event spawns included), escort and waypoint NPCs, creatures with their own C++ script, and creatures whose script steers their own movement or phases keep their previous behaviour.

@@ -1,13 +1,13 @@
 {
   "schema": 1,
   "name": "SmartAI: an open-world caster whose school is locked by an interrupt goes to melee (#12746)",
-  "contract": "Owner ruling G7 (#12746): an ordinary open-world SmartAI caster (Drywhisker Surveyor 2573, Arathi Highlands, unowned, no C++ script, rank 0) keeps range for its main spell Frostbolt 20822 (40 yd, Frost, cast timer 3500-6400 ms from cast start). When Shield of Denial 704159 interrupts the Frostbolt early, the interrupt locks the Frost school for 3000 ms and the surveyor must walk into melee and swing during that lockout, instead of standing at range until its next timed cast. The old next-cast fallback cannot reach melee within 2800 ms of an early interrupt, because the next cast attempt comes at least 3500 ms after the Frostbolt started.",
+  "contract": "Owner ruling G7 (#12746): an ordinary open-world SmartAI caster (Drywhisker Surveyor 2573, Arathi Highlands world spawn 11957, no C++ script, rank 0, not a summon) keeps range for its main spell Frostbolt 20822 (40 yd, Frost, cast timer 3500-6400 ms from cast start). The Guardian stands about 15 yd from that spawn and joins the world phase. When Shield of Denial 704159 interrupts the Frostbolt early, the interrupt locks the Frost school for 3000 ms and the surveyor must walk into melee and swing during that lockout, instead of standing at range until its next timed cast. The old next-cast fallback cannot reach melee within 2800 ms of an early interrupt, because the next cast attempt comes at least 3500 ms after the Frostbolt started.",
   "timeout_ms": 60000,
   "location": {
     "map": 0,
-    "x": -872.5,
-    "y": -3904.7,
-    "z": 142.1,
+    "x": -855.955,
+    "y": -3888.89,
+    "z": 140.746,
     "o": 0
   },
   "players": [
@@ -41,13 +41,27 @@
       "spell": 800317
     },
     {
-      "action": "summon",
-      "label": "Summon an unowned Drywhisker Surveyor like a world spawn",
+      "action": "set_phase",
+      "label": "The Guardian joins the world spawns' phase",
+      "actor": "guardian",
+      "value": 1
+    },
+    {
+      "action": "bind_nearby",
+      "label": "Bind the nearest Drywhisker Surveyor world spawn",
       "actor": "guardian",
       "as": "kob",
       "entry": 2573,
-      "distance": 12,
-      "unowned": true
+      "radius": 20
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the bound surveyor is a world spawn about 15 yd away",
+      "actor": "kob",
+      "metric": "distance",
+      "target": "guardian",
+      "min": 10,
+      "max": 20
     },
     {
       "action": "creature_attack",

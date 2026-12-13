@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "SmartAI: the school-lockout melee switch stays off inside an instance (#12746 control)",
-  "contract": "Owner ruling G7 (#12746) limits the school-lockout melee switch to open-world creatures. The same Drywhisker Surveyor 2573, summoned unowned inside The Deadmines (map 36) and interrupted the same way by Shield of Denial 704159, keeps the stock behaviour: during the 2500 ms in which the open-world surveyor reaches melee, it stays at range and does not swing.",
+  "contract": "Owner ruling G7 (#12746) limits the school-lockout melee switch to open-world creatures. The same Drywhisker Surveyor 2573, summoned unowned inside The Deadmines (map 36) and interrupted the same way by Shield of Denial 704159, keeps the stock behaviour: during the 2500 ms in which the open-world world spawn reaches melee, it stays at range and does not swing. Two scope terms exclude it here, the map and the summon; the harness smart_ai_school_lockout_melee checks each term alone.",
   "timeout_ms": 60000,
   "location": {
     "map": 36,

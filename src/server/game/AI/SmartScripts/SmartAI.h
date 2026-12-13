@@ -25,6 +25,8 @@
 #include "SmartScriptMgr.h"
 #include "Spell.h"
 #include "Unit.h"
+#include <unordered_set>
+#include <vector>
 
 enum SmartEscortState
 {
@@ -228,8 +230,12 @@ public:
 
     bool IsMainSpellPrevented(SpellInfo const* spellInfo) const;
     bool MeleesThroughSchoolLockout() const;
+    bool ScriptControlsCombatMovement() const;
+    static bool EventsControlCombatMovement(SmartAIEventList const& events, std::unordered_set<uint32>& visitedLists);
+    static bool CalledTimedActionLists(SmartScriptHolder const& event, std::vector<uint32>& lists);
     static bool ControlsCombatMovement(uint32 actionType);
     static constexpr bool SchoolLockoutMeleeIncludesElites = true;
+    static constexpr uint32 MaxScannedTimedActionListRange = 64;
 
     void OnSpellFailed(SpellInfo const* spell) override;
 
@@ -290,7 +296,6 @@ private:
     float _attackDistance;
     float _pendingDistancing;
     uint32 _mainSpellId;
-    bool _scriptControlsCombatMovement;
 };
 
 class SmartGameObjectAI : public GameObjectAI

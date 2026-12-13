@@ -17,8 +17,19 @@ COMBAT_MOVEMENT_ACTIONS = {
     'SMART_ACTION_ALLOW_COMBAT_MOVEMENT',
     'SMART_ACTION_SET_EVENT_PHASE',
     'SMART_ACTION_INC_EVENT_PHASE',
+    'SMART_ACTION_ESCORT_START',
     'SMART_ACTION_MOVE_TO_POS',
+    'SMART_ACTION_SET_RANGED_MOVEMENT',
+    'SMART_ACTION_START_CLOSEST_WAYPOINT',
+    'SMART_ACTION_MOVE_TO_POS_TARGET',
     'SMART_ACTION_SET_COMBAT_DISTANCE',
+    'SMART_ACTION_WAYPOINT_START',
+    'SMART_ACTION_WAYPOINT_DATA_RANDOM',
+}
+TIMED_LIST_CALLS = {
+    'SMART_ACTION_CALL_TIMED_ACTIONLIST',
+    'SMART_ACTION_CALL_RANDOM_TIMED_ACTIONLIST',
+    'SMART_ACTION_CALL_RANDOM_RANGE_TIMED_ACTIONLIST',
 }
 
 production_elites = re.search(r'static constexpr bool SchoolLockoutMeleeIncludesElites = (true|false);', header)
@@ -31,8 +42,11 @@ action_block = smart_mgr[smart_mgr.index('enum SMART_ACTION\n'):]
 action_block = action_block[:action_block.index('\n};')]
 actions = re.findall(r'^\s+(SMART_ACTION_\w+)\s*=\s*(\d+),', action_block, re.MULTILINE)
 names = {name for name, _ in actions}
-if not COMBAT_MOVEMENT_ACTIONS <= names:
-    raise SystemExit(f'Unknown combat movement actions: {sorted(COMBAT_MOVEMENT_ACTIONS - names)}')
+if not COMBAT_MOVEMENT_ACTIONS | TIMED_LIST_CALLS <= names:
+    raise SystemExit(f'Unknown SmartAI actions: {sorted((COMBAT_MOVEMENT_ACTIONS | TIMED_LIST_CALLS) - names)}')
+range_limit = re.search(r'static constexpr uint32 MaxScannedTimedActionListRange = (\d+);', header)
+if not range_limit:
+    raise SystemExit('MaxScannedTimedActionListRange is missing from SmartAI.h')
 
 action_enum = 'enum SMART_ACTION : unsigned\n{\n' + ''.join(f'    {name} = {value},\n' for name, value in actions) + '};\n'
 action_table = ''.join(
@@ -41,13 +55,23 @@ action_table = ''.join(
 prevented = method(source, 'bool SmartAI::IsMainSpellPrevented(SpellInfo const* spellInfo) const')
 melees = method(source, 'bool SmartAI::MeleesThroughSchoolLockout() const')
 controls = method(source, 'bool SmartAI::ControlsCombatMovement(uint32 actionType)')
+script_controls = method(source, 'bool SmartAI::ScriptControlsCombatMovement() const')
+events_control = method(source, 'bool SmartAI::EventsControlCombatMovement(SmartAIEventList const& events, '
+                                'std::unordered_set<uint32>& visitedLists)')
+called_lists = method(source, 'bool SmartAI::CalledTimedActionLists(SmartScriptHolder const& event, '
+                              'std::vector<uint32>& lists)')
 is_elite = method(creature_header, 'bool isElite() const')
 is_world_boss = method(creature_header, 'bool isWorldBoss() const')
 
 harness = r'''
+#include <array>
 #include <cassert>
 #include <cstdio>
+#include <map>
+#include <unordered_set>
+#include <vector>
 using uint32 = unsigned;
+using int32 = int;
 constexpr unsigned UNIT_FIELD_FLAGS = 1;
 constexpr unsigned UNIT_FLAG_SILENCED = 0x2000;
 constexpr unsigned UNIT_FLAG_PACIFIED = 0x20000;
@@ -63,6 +87,40 @@ enum CreatureEliteType : unsigned
     CREATURE_ELITE_RARE = 4,
 };
 ''' + action_enum + r'''
+enum SmartEscortState : unsigned { SMART_ESCORT_NONE = 0, SMART_ESCORT_ESCORTING = 1 };
+enum SmartScriptType : unsigned { SMART_SCRIPT_TYPE_TIMED_ACTIONLIST = 9 };
+struct SmartScriptHolder
+{
+    SMART_ACTION type = SMART_ACTION_CAST;
+    struct
+    {
+        struct { uint32 id = 0; } timedActionList;
+        struct { std::array<uint32, 6> actionLists{}; } randTimedActionList;
+    } action;
+    SMART_ACTION GetActionType() const { return type; }
+};
+using SmartAIEventList = std::vector<SmartScriptHolder>;
+struct SmartAIMgr
+{
+    std::map<int32, SmartAIEventList> lists;
+    unsigned lookups = 0;
+    SmartAIEventList GetScript(int32 entry, SmartScriptType type)
+    {
+        assert(type == SMART_SCRIPT_TYPE_TIMED_ACTIONLIST);
+        ++lookups;
+        auto found = lists.find(entry);
+        return found == lists.end() ? SmartAIEventList() : found->second;
+    }
+};
+SmartAIMgr smartAIMgr;
+SmartAIMgr* const sSmartScriptMgr = &smartAIMgr;
+struct SmartScript
+{
+    SmartAIEventList events;
+    SmartAIEventList timedActionList;
+    SmartAIEventList const& GetEvents() const { return events; }
+    SmartAIEventList const& GetTimedActionList() const { return timedActionList; }
+};
 struct SpellInfo
 {
     uint32 Id = 20822;
@@ -95,6 +153,7 @@ struct Creature
     Player* owner = nullptr;
     bool rooted = false;
     bool pet = false;
+    bool summon = false;
     CreatureTemplate creatureTemplate;
     bool HasSpellCooldown(uint32 id) const { return cooldown && id == 20822; }
     bool HasFlag(unsigned field, unsigned flag) const { return field == UNIT_FIELD_FLAGS && (flags & flag); }
@@ -104,6 +163,7 @@ struct Creature
     Player* GetCharmerOrOwnerPlayerOrPlayerItself() const { return owner; }
     bool IsRooted() const { return rooted; }
     bool IsPet() const { return pet; }
+    bool IsSummon() const { return summon; }
     CreatureTemplate const* GetCreatureTemplate() const { return &creatureTemplate; }
 ''' + is_elite + '\n' + is_world_boss + r'''
 };
@@ -111,27 +171,108 @@ struct SmartAI
 {
     Creature* me;
     bool mIsCharmed = false;
-    bool _scriptControlsCombatMovement = false;
+    uint32 mEscortState = SMART_ESCORT_NONE;
+    SmartScript mScript;
     static constexpr bool SchoolLockoutMeleeIncludesElites = INCLUDES_ELITES;
+    static constexpr uint32 MaxScannedTimedActionListRange = ''' + range_limit.group(1) + r''';
     bool IsAIControlled() const { return !mIsCharmed; }
     bool IsMainSpellPrevented(SpellInfo const* spellInfo) const;
     bool MeleesThroughSchoolLockout() const;
+    bool ScriptControlsCombatMovement() const;
+    static bool EventsControlCombatMovement(SmartAIEventList const& events, std::unordered_set<uint32>& visitedLists);
+    static bool CalledTimedActionLists(SmartScriptHolder const& event, std::vector<uint32>& lists);
     static bool ControlsCombatMovement(uint32 actionType);
 };
-''' + prevented + '\n' + melees + '\n' + controls + r'''
+''' + '\n'.join([prevented, melees, script_controls, events_control, called_lists, controls]) + r'''
 struct ActionCase { SMART_ACTION action; bool controls; };
 ActionCase const actionCases[] = {
 ''' + action_table + r'''};
+SmartScriptHolder Action(SMART_ACTION type)
+{
+    SmartScriptHolder holder;
+    holder.type = type;
+    return holder;
+}
+SmartScriptHolder CallList(uint32 list)
+{
+    SmartScriptHolder holder = Action(SMART_ACTION_CALL_TIMED_ACTIONLIST);
+    holder.action.timedActionList.id = list;
+    return holder;
+}
+SmartScriptHolder CallRandomLists(std::array<uint32, 6> lists)
+{
+    SmartScriptHolder holder = Action(SMART_ACTION_CALL_RANDOM_TIMED_ACTIONLIST);
+    holder.action.randTimedActionList.actionLists = lists;
+    return holder;
+}
+SmartScriptHolder CallListRange(uint32 first, uint32 last)
+{
+    SmartScriptHolder holder = Action(SMART_ACTION_CALL_RANDOM_RANGE_TIMED_ACTIONLIST);
+    holder.action.randTimedActionList.actionLists[0] = first;
+    holder.action.randTimedActionList.actionLists[1] = last;
+    return holder;
+}
+bool ScriptControls(SmartAIEventList events, SmartAIEventList running = {})
+{
+    Creature creature;
+    SmartAI ai{&creature, false, SMART_ESCORT_NONE, SmartScript{}};
+    ai.mScript.events = events;
+    ai.mScript.timedActionList = running;
+    return ai.ScriptControlsCombatMovement();
+}
+unsigned CheckTimedActionLists()
+{
+    SmartScriptHolder const cast = Action(SMART_ACTION_CAST);
+    SmartScriptHolder const phase = Action(SMART_ACTION_SET_EVENT_PHASE);
+    SmartScriptHolder const escort = Action(SMART_ACTION_ESCORT_START);
+    smartAIMgr.lists = {
+        {100, {cast}},
+        {101, {cast, phase}},
+        {102, {cast, CallList(103)}},
+        {103, {escort}},
+        {104, {CallList(105)}},
+        {105, {CallList(104), cast}},
+        {110, {cast}},
+        {111, {cast}},
+        {112, {Action(SMART_ACTION_SET_RANGED_MOVEMENT)}},
+    };
+    unsigned checks = 0;
+    auto check = [&checks](bool actual, bool expected) { assert(actual == expected); ++checks; };
+    check(ScriptControls({cast}), false);
+    check(ScriptControls({cast, phase}), true);
+    check(ScriptControls({CallList(100)}), false);
+    check(ScriptControls({CallList(101)}), true);
+    check(ScriptControls({CallList(102)}), true);
+    check(ScriptControls({CallList(104)}), false);
+    check(ScriptControls({CallList(999)}), false);
+    check(ScriptControls({CallRandomLists({0, 100, 0, 110, 0, 0})}), false);
+    check(ScriptControls({CallRandomLists({100, 0, 101, 0, 0, 0})}), true);
+    check(ScriptControls({CallListRange(110, 111)}), false);
+    check(ScriptControls({CallListRange(110, 112)}), true);
+    check(ScriptControls({CallListRange(111, 110)}), true);
+    check(ScriptControls({CallListRange(1000, 1000 + SmartAI::MaxScannedTimedActionListRange - 1)}), false);
+    check(ScriptControls({CallListRange(1000, 1000 + SmartAI::MaxScannedTimedActionListRange)}), true);
+    check(ScriptControls({cast}, {cast}), false);
+    check(ScriptControls({cast}, {cast, Action(SMART_ACTION_MOVE_TO_POS_TARGET)}), true);
+    smartAIMgr.lookups = 0;
+    check(ScriptControls({CallList(104), CallList(105), CallList(104)}), false);
+    check(smartAIMgr.lookups == 2, true);
+    for (ActionCase const& actionCase : actionCases)
+        check(ScriptControls({Action(actionCase.action)}), actionCase.controls);
+    return checks;
+}
 int main()
 {
     for (ActionCase const& actionCase : actionCases)
         assert(SmartAI::ControlsCombatMovement(actionCase.action) == actionCase.controls);
+    unsigned const listChecks = CheckTimedActionLists();
+    smartAIMgr.lists = {};
 
     MapEntry continent{true};
     MapEntry instance{false};
     Player player;
     unsigned states = 0;
-    for (unsigned guards = 0; guards < 64; ++guards)
+    for (unsigned guards = 0; guards < 256; ++guards)
         for (unsigned mapState = 0; mapState < 3; ++mapState)
             for (uint32 rank = 0; rank <= CREATURE_ELITE_RARE; ++rank)
                 for (bool bossFlag : {false, true})
@@ -144,6 +285,8 @@ int main()
                             bool owned = guards & 8;
                             bool rooted = guards & 16;
                             bool pet = guards & 32;
+                            bool summon = guards & 64;
+                            bool escorting = guards & 128;
                             bool cooldown = legacy & 1;
                             unsigned flags = (legacy & 2 ? UNIT_FLAG_SILENCED : 0) | (legacy & 4 ? UNIT_FLAG_PACIFIED : 0);
                             SpellPreventionType prevention = SpellPreventionType(legacy / 8);
@@ -158,18 +301,22 @@ int main()
                             creature.owner = owned ? &player : nullptr;
                             creature.rooted = rooted;
                             creature.pet = pet;
+                            creature.summon = summon;
                             creature.creatureTemplate.rank = rank;
                             creature.creatureTemplate.type_flags = bossFlag ? CREATURE_TYPE_FLAG_BOSS_MOB : 0;
-                            SmartAI ai{&creature};
+                            SmartAI ai{&creature, false, SMART_ESCORT_NONE, SmartScript{}};
                             ai.mIsCharmed = charmed;
-                            ai._scriptControlsCombatMovement = scriptControls;
+                            ai.mEscortState = escorting ? SMART_ESCORT_ESCORTING : SMART_ESCORT_NONE;
+                            ai.mScript.events = {Action(SMART_ACTION_CAST)};
+                            if (scriptControls)
+                                ai.mScript.events.push_back(Action(SMART_ACTION_ALLOW_COMBAT_MOVEMENT));
                             SpellInfo spell;
                             spell.PreventionType = prevention;
 
                             bool elite = !pet && rank != CREATURE_ELITE_NORMAL && rank != CREATURE_ELITE_RARE;
                             bool worldBoss = !pet && bossFlag;
                             bool eligible = !charmed && !scriptControls && mapState == 2 && !scripted && !owned
-                                && !rooted && rank != CREATURE_ELITE_WORLDBOSS && !worldBoss
+                                && !rooted && !summon && !escorting && rank != CREATURE_ELITE_WORLDBOSS && !worldBoss
                                 && (INCLUDES_ELITES || !elite);
                             assert(ai.MeleesThroughSchoolLockout() == eligible);
 
@@ -180,7 +327,7 @@ int main()
                             assert(ai.IsMainSpellPrevented(&spell) == expected);
                             ++states;
                         }
-    std::printf("%u\n", states);
+    std::printf("%u %u\n", states, listChecks);
 }
 '''
 harness = '#include <initializer_list>\n' + harness.replace('[[nodiscard]] ', '')
@@ -196,6 +343,7 @@ with tempfile.TemporaryDirectory(prefix='smart-ai-school-lockout-') as directory
         binary = path / f'test-{includes_elites}'
         subprocess.run([compiler, '-std=c++20', '-Wall', '-Wextra', '-Werror', f'-DINCLUDES_ELITES={includes_elites}',
                         str(cpp), '-o', str(binary)], check=True)
-        counts.append(subprocess.run([str(binary)], check=True, capture_output=True, text=True).stdout.strip())
-print(f'PASS: school lockout melee scope ({counts[0]} states with open-world elites, {counts[1]} without), '
-      f'{len(actions)} SmartAI actions classified for combat movement control')
+        counts.append(subprocess.run([str(binary)], check=True, capture_output=True, text=True).stdout.split())
+print(f'PASS: school lockout melee scope ({counts[0][0]} states with open-world elites, {counts[1][0]} without), '
+      f'{len(actions)} SmartAI actions classified for combat movement control, {counts[0][1]} script and '
+      f'timed action list checks')
