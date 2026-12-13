@@ -1270,9 +1270,37 @@ public:
                 player->GetLevel() >= entry->RequiredLevel && player->HasSpell(entry->ParentSpellId);
             if (!allowed)
             {
-                player->removeSpell(entry->SpellId, SPEC_MASK_ALL, true);
+                bool activelyReplacing = false;
+                for (AscensionCompatData::TalentReplacement const* replacement : cls->talentReplacements)
+                {
+                    if (replacement->ClassId != entry->ClassId || replacement->ParentSpellId != entry->ParentSpellId)
+                        continue;
+                    for (auto const& rank : replacement->Ranks)
+                        if (rank.SpellId == entry->SpellId)
+                            for (auto const& [spellId, playerSpell] : player->GetSpellMap())
+                                if (player->GetTemporarySpellReplacement(spellId) == entry->SpellId)
+                                    activelyReplacing = true;
+                }
+                if (!activelyReplacing)
+                    player->removeSpell(entry->SpellId, SPEC_MASK_ALL, true);
                 continue;
             }
+
+            bool replacedOriginalOwned = false;
+            for (AscensionCompatData::TalentReplacement const* replacement : cls->talentReplacements)
+            {
+                if (replacement->ClassId != entry->ClassId || replacement->SpecId != specializationId ||
+                    replacement->ParentSpellId != entry->ParentSpellId)
+                    continue;
+                for (auto const& rank : replacement->Ranks)
+                    if (rank.SpellId == entry->SpellId)
+                        for (auto const& [spellId, playerSpell] : player->GetSpellMap())
+                            if (sSpellMgr->GetFirstSpellInChain(spellId) == replacement->OriginalSpellId &&
+                                player->HasActiveSpell(spellId))
+                                replacedOriginalOwned = true;
+            }
+            if (replacedOriginalOwned)
+                continue;
 
             auto const& spells = player->GetSpellMap();
             if (spells.find(entry->SpellId) != spells.end() || !sSpellMgr->GetSpellInfo(entry->SpellId))
@@ -1409,10 +1437,35 @@ public:
             }
         }
 
+        auto isAllowedTaughtWithoutOriginal = [player, cls, specializationId](uint32 id)
+        {
+            for (AscensionCompatData::TaughtAbility const* taught : cls->taughtAbilities)
+            {
+                if (taught->SpellId != id)
+                    continue;
+                if ((taught->SpecId && taught->SpecId != specializationId) ||
+                    player->GetLevel() < taught->RequiredLevel || !player->HasSpell(taught->ParentSpellId))
+                    continue;
+                bool originalOwned = false;
+                for (AscensionCompatData::TalentReplacement const* rep : cls->talentReplacements)
+                    if (rep->ClassId == taught->ClassId && rep->SpecId == specializationId &&
+                        rep->ParentSpellId == taught->ParentSpellId)
+                        for (auto const& rank : rep->Ranks)
+                            if (rank.SpellId == id)
+                                for (auto const& [spellId, playerSpell] : player->GetSpellMap())
+                                    if (sSpellMgr->GetFirstSpellInChain(spellId) == rep->OriginalSpellId &&
+                                        player->HasActiveSpell(spellId))
+                                        originalOwned = true;
+                if (!originalOwned)
+                    return true;
+            }
+            return false;
+        };
+
         auto removeObsolete = [&]()
         {
             for (uint32 id : candidates)
-                if (!desired.count(id) && !isNeededByHigherRank(id))
+                if (!desired.count(id) && !isNeededByHigherRank(id) && !isAllowedTaughtWithoutOriginal(id))
                     player->removeSpell(id, SPEC_MASK_ALL, true);
         };
 
@@ -1433,6 +1486,13 @@ public:
         uint32 learned = 0;
         for (uint32 id : desired)
         {
+            bool const newlyReplaced = std::any_of(byRank.begin(), byRank.end(), [player, id](auto const& pair)
+            {
+                return pair.second == id && player->GetTemporarySpellReplacement(pair.first) != id;
+            });
+            if (newlyReplaced && player->GetSpellMap().find(id) != player->GetSpellMap().end())
+                player->removeSpell(id, SPEC_MASK_ALL, true);
+
             if (player->GetSpellMap().find(id) == player->GetSpellMap().end())
             {
                 player->learnSpellWithoutAnnouncement(id);
@@ -11147,6 +11207,14 @@ public:
         batch->replacementsDirty = true;
       else
         service.SynchronizeTalentReplacements(player);
+    }
+
+    if (service.IsReplacementOriginalSpell(spellId))
+    {
+      if (batch)
+        batch->taughtDirty = true;
+      else
+        service.SynchronizeTaughtAbilities(player);
     }
 
     if (service.AffectsProficiencies(spellId))
