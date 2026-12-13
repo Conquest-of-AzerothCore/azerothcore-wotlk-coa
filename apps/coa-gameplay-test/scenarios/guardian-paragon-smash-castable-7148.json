@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "Paragon Smash replaces Heavy Blow and stays castable at ten Paragon stacks (#7148)",
-  "contract": "Paragon 706514 stacks through 706516 (three per Heavy Blow hit) and, at ten, applies 707138 and replaces the active Heavy Blow with Paragon Smash 802629. The report says the button turns into Paragon Smash but cannot be pressed. With 707138 active and Heavy Blow off cooldown, the replacement must be registered for the known Heavy Blow rank and Paragon Smash must cast, damage its target and start Heavy Blow's shared cooldown. Paragon Smash 802629 is an instant spell whose server contract sets POWER_ENERGY, so both resources are filled before the cast.",
+  "contract": "Paragon 706514 stacks through 706516 (three per Heavy Blow hit) and, at ten, applies 707138 and replaces the active Heavy Blow with Paragon Smash 802629. The report says the button turns into Paragon Smash but cannot be pressed. With 707138 active and Heavy Blow off cooldown, the replacement must be registered for the known Heavy Blow rank and Paragon Smash must cast, damage its target and consume 707138. Paragon Smash and Heavy Blow keep separate cooldowns (#8708). Paragon Smash 802629 is an instant spell whose server contract sets POWER_ENERGY, so both resources are filled before the cast.",
   "timeout_ms": 90000,
   "players": [
     {

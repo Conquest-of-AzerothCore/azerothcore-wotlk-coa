@@ -36,7 +36,9 @@ Local policy for the undisclosed parts:
   2000180–2000183. The highest applicable raid effect wins, while a talent's separate personal
   effect and temporary Battle Drums bonuses still apply. Native racial hit and split melee/spell
   critical auras are included. Swiftness and Conquest remain independent categories.
-- Paragon Smash shares Heavy Blow's cooldown and inherits its defense-rating addition. Its
+- Paragon Smash and Heavy Blow keep their own cooldowns (Spell.dbc categories 737 and 1087;
+  [ADR 0011](../adr/conformance/guardian/0011-paragon-smash-and-heavy-blow-keep-separate-cooldowns.md)).
+  Paragon Smash inherits Heavy Blow's defense-rating addition. Its
   temporary grant and Ballad grants preserve the original learned abilities. Native recursive
   rank removal is respected when upgrading or removing temporary spells.
 - Polearm Training allows a polearm plus shield; Shieldlord allows a two-handed mace plus shield.
