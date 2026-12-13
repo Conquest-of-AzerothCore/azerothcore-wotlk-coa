@@ -84,11 +84,11 @@
     },
     {
       "action": "assert",
-      "label": "The pet's slow stacks under the breath",
+      "label": "The pet's slow stacks up to five under the breath",
       "actor": "owner",
       "metric": "pet_aura_stacks",
       "spell": 2119110,
-      "min": 1,
+      "min": 5,
       "within_ms": 40000
     },
     {
@@ -101,7 +101,7 @@
     },
     {
       "action": "assert",
-      "label": "CONTROL: not frozen at the first tick",
+      "label": "CONTROL: not frozen at five stacks",
       "actor": "owner",
       "metric": "pet_aura_stacks",
       "spell": 2119111,
@@ -109,12 +109,12 @@
     },
     {
       "action": "assert",
-      "label": "Six stacks freeze the pet solid",
+      "label": "The sixth stack freezes the pet solid",
       "actor": "owner",
       "metric": "pet_aura_stacks",
       "spell": 2119111,
       "min": 1,
-      "within_ms": 8000
+      "within_ms": 3000
     }
   ]
 }

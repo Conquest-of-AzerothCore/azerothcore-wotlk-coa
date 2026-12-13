@@ -155,7 +155,8 @@ namespace
         std::vector<Unit*> out;
         auto add = [&](Unit* u)
         {
-            if (u && u->IsAlive() && me->IsWithinDistInMap(u, range) && (!accept || accept(u)))
+            if (u && u->IsAlive() && me->IsWithinDistInMap(u, range) && (!accept || accept(u))
+                && std::find(out.begin(), out.end(), u) == out.end())
                 out.push_back(u);
         };
         me->GetMap()->DoForAllPlayers([&](Player* p)
