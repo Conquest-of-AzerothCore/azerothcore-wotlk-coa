@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "Winter Veil Greench: damage-taken reductions lower a wave goon's swing",
-  "contract": "Review fix: a wave goon's health-based melee (Abominable Brute 9426013: 8% of the target's maximum health at .greench tune melee 100) passes through the target's damage-taken modifiers before armor and absorbs. A level 60 warrior with 10000 health, Shield Wall (871, 60% less damage taken) and Power Word: Shield (48066) keeps at least 1450 of the shield's 2230 points after the brute's opening swings; without the modifier they cost about 1170.",
+  "contract": "Review fix: a wave goon's health-based melee (Abominable Brute 9426013: 8% of the target's maximum health at .greench tune melee 100) passes through the target's damage-taken modifiers before armor and absorbs. A level 60 warrior with 10000 health, Shield Wall (871) and Power Word: Shield (48066) keeps at least 1600 of the shield's 2230 points after the brute's first swing (about 470 with Shield Wall); an unreduced swing costs about 780 after armor and leaves at most about 1450.",
   "timeout_ms": 60000,
   "location": {
     "map": 0,
@@ -89,11 +89,11 @@
     {
       "action": "assert",
       "actor": "p1",
-      "label": "DISCRIMINATING: Shield Wall cuts the opening swings to well under the 1170 points they cost without it",
+      "label": "DISCRIMINATING: Shield Wall cuts the first swing well below the 780 points an unreduced swing costs",
       "metric": "aura_amount",
       "spell": 48066,
       "effect": 0,
-      "min": 1450
+      "min": 1600
     },
     {
       "action": "creature_attack",

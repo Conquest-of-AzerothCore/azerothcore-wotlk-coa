@@ -10137,7 +10137,14 @@ private:
                 for (uint8 slot = 0; slot < container->loot.items.size(); ++slot)
                 {
                     LootItem const& loot = container->loot.items[slot];
-                    if (loot.is_looted || !loot.count || !loot.AllowedForPlayer(player, container->GetGUID()))
+                    bool looted = loot.is_looted;
+                    for (QuestItemMap const* map : { &container->loot.GetPlayerFFAItems(),
+                        &container->loot.GetPlayerNonQuestNonFFAConditionalItems() })
+                        if (auto own = map->find(player->GetGUID()); own != map->end())
+                            for (QuestItem const& item : *own->second)
+                                if (item.index == slot)
+                                    looted = item.is_looted;
+                    if (looted || !loot.count || !loot.AllowedForPlayer(player, container->GetGUID()))
                         continue;
                     uint32 const entry = loot.itemid;
                     uint32 const expected = loot.count;

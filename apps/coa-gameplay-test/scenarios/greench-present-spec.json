@@ -48,6 +48,24 @@
       "label": "venom picks Venom (ChrSpecs 54 PROPHET VENOM: Intellect)"
     },
     {
+      "action": "learn",
+      "label": "Fixture: blackknight already knows Rudolthorn's Reins, so no second unique Reins can stay behind in a present",
+      "actor": "blackknight",
+      "spell": 953674
+    },
+    {
+      "action": "learn",
+      "label": "Fixture: venom already knows Rudolthorn's Reins, so no second unique Reins can stay behind in a present",
+      "actor": "venom",
+      "spell": 953674
+    },
+    {
+      "action": "learn",
+      "label": "Fixture: nospec already knows Rudolthorn's Reins, so no second unique Reins can stay behind in a present",
+      "actor": "nospec",
+      "spell": 953674
+    },
+    {
       "action": "wait",
       "ms": 1000
     },

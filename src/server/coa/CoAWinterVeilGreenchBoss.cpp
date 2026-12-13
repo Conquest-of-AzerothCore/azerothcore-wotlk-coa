@@ -409,6 +409,8 @@ struct boss_winter_veil_greench : public ScriptedAI
                 else
                     _autoPullTimer -= diff;
             }
+            if (_engaged)
+                return;
             _events.Update(diff);
             if (_events.ExecuteEvent() == EVENT_IDLE_DESPAWN)
                 DespawnAll();

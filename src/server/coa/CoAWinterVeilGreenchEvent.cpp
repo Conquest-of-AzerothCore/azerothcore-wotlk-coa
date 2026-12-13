@@ -407,6 +407,21 @@ public:
     }
 };
 
+class winter_veil_greench_login_auras : public PlayerScript
+{
+public:
+    winter_veil_greench_login_auras() : PlayerScript("winter_veil_greench_login_auras", { PLAYERHOOK_ON_LOGIN }) { }
+
+    void OnPlayerLogin(Player* player) override
+    {
+        Creature* boss = FindActiveBoss();
+        if (boss && boss->IsInCombat() && boss->GetMapId() == player->GetMapId())
+            return;
+        for (uint32 spell : { SPELL_AVALANCHE, SPELL_GIFT_WRAP, SPELL_HEART_SHRINK, SPELL_COAL_DUST })
+            player->RemoveAurasDueToSpell(spell);
+    }
+};
+
 class winter_veil_greench_map_leave : public PlayerScript
 {
 public:
@@ -428,5 +443,6 @@ void AddSC_CoAWinterVeilGreench()
     new winter_veil_greench_schedule();
     new winter_veil_greench_pin();
     new winter_veil_greench_map_leave();
+    new winter_veil_greench_login_auras();
     new winter_veil_greench_commands();
 }

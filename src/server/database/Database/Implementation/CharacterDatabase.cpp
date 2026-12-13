@@ -1028,6 +1028,9 @@ void CharacterDatabaseConnection::DoPrepareStatements()
         CONNECTION_ASYNC);
     PrepareStatement(CHAR_SEL_ACCOUNT_VANITY_COLLECTION,
         "SELECT `item_id` FROM `account_vanity_collection` WHERE `account_id` = ?", CONNECTION_ASYNC);
+    PrepareStatement(CHAR_SEL_COA_GREENCH_GIFT, "SELECT `period` FROM `coa_greench_gift` WHERE `guid` = ?", CONNECTION_SYNCH);
+    PrepareStatement(CHAR_REP_COA_GREENCH_GIFT, "REPLACE INTO `coa_greench_gift` (`guid`, `period`) VALUES (?, ?)",
+        CONNECTION_ASYNC);
 
     PrepareStatement(CHAR_SEL_ACCOUNT_FRIENDS,
         "SELECT friend_account, original_guid, original_name, note FROM account_friend WHERE account = ? "

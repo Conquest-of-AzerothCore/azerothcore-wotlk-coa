@@ -51,8 +51,9 @@ std::int64_t CurrentGiftPeriod(Settings const& settings)
 
 bool HasClaimed(Player* player, std::int64_t period)
 {
-    uint32 const guid = player->GetGUID().GetCounter();
-    if (QueryResult result = CharacterDatabase.Query("SELECT `period` FROM `coa_greench_gift` WHERE `guid` = {}", guid))
+    CharacterDatabasePreparedStatement* stmt = CharacterDatabase.GetPreparedStatement(CHAR_SEL_COA_GREENCH_GIFT);
+    stmt->SetData(0, player->GetGUID().GetCounter());
+    if (PreparedQueryResult result = CharacterDatabase.Query(stmt))
         return (*result)[0].Get<int64>() == period;
     return false;
 }
@@ -97,7 +98,10 @@ void Greench::GrantRewards(Creature* boss, Participants const& participants)
             continue;
 
         CharacterDatabaseTransaction trans = CharacterDatabase.BeginTransaction();
-        trans->Append("REPLACE INTO `coa_greench_gift` (`guid`, `period`) VALUES ({}, {})", player->GetGUID().GetCounter(), period);
+        CharacterDatabasePreparedStatement* claim = CharacterDatabase.GetPreparedStatement(CHAR_REP_COA_GREENCH_GIFT);
+        claim->SetData(0, player->GetGUID().GetCounter());
+        claim->SetData(1, period);
+        trans->Append(claim);
         GiveOrMail(player, ITEM_RETURNED_PRESENT, 1, trans);
         GiveOrMail(player, ITEM_BAZAAR_TOKEN, GIFT_TOKENS, trans);
         GiveOrMail(player, ITEM_MARK_OF_TRIUMPH, GIFT_MARKS, trans);
