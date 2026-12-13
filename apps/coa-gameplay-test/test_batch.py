@@ -414,6 +414,7 @@ SHIPPED_EXCLUSIVE = {'personal-bank-gold-refund-mail', 'personal-bank-gold-refun
                      'battleground-class-tuning-lift-damage-on',
                      'battleground-class-tuning-lift-healing-off',
                      'battleground-class-tuning-lift-healing-on',
+                     'class-tuning-config-bg-lift',
                      'battleground-stat-term-parity-spell-power-off',
                      'battleground-stat-term-parity-spell-power-on',
                      'battleground-stat-term-parity-attack-power-off',
@@ -1271,6 +1272,18 @@ class BatchTests(unittest.TestCase):
                                  ('Beta', True, []))
                 self.assertEqual([event['exclusive'] for event in admissions[1:]], [False] * 3)
                 self.assertEqual(result['simulation']['exclusive'], ['beta'])
+
+    def test_class_tuning_overrides_cases_run_exclusively_without_a_policy_entry(self):
+        self.write(self.definitions / 'scenarios' / 'beta.json',
+                   {**SCENARIOS['beta'],
+                    'class_tuning_overrides': {'ClassTuning.Tinker.Class.PvEDamage': '10'}})
+        code, result = self.simulated('--lanes', '3', '--scenario', 'beta', *SLOW[:3])
+        self.assertEqual(code, 0, self.stderr.getvalue())
+        admissions = self.events('lanes.log')
+        self.assertEqual((admissions[0]['name'], admissions[0]['exclusive'], admissions[0]['running']),
+                         ('Beta', True, []))
+        self.assertEqual([event['exclusive'] for event in admissions[1:]], [False] * 3)
+        self.assertEqual(result['simulation']['exclusive'], ['beta'])
 
     def test_battleground_stat_term_parity_cases_run_exclusively_without_a_policy_entry(self):
         for value in (True, False):

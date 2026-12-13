@@ -1050,6 +1050,23 @@ class RunnerTests(unittest.TestCase):
                     ValueError, 'battleground_class_tuning_follow_lift must be boolean'):
                 run.validate(scenario)
 
+    def test_class_tuning_overrides_accepts_string_maps(self):
+        scenario = copy.deepcopy(self.scenario)
+        scenario['class_tuning_overrides'] = {
+            'ClassTuning.Tinker.Demolition.PvEDamage': '0:40',
+            'ClassTuning.SunCleric.Class.HealingDone': '15',
+        }
+        self.assertIs(run.validate(scenario), scenario)
+        for value, error in (({}, 'class_tuning_overrides must be a non-empty object'),
+                             ([], 'class_tuning_overrides must be a non-empty object'),
+                             ({'Wrong.Key': '10'}, 'class_tuning_overrides keys must start with ClassTuning.'),
+                             ({'ClassTuning.Tinker.Class.PvEDamage': 10},
+                              r'class_tuning_overrides\.ClassTuning\.Tinker\.Class\.PvEDamage must be string')):
+            bad = copy.deepcopy(self.scenario)
+            bad['class_tuning_overrides'] = value
+            with self.subTest(value=value), self.assertRaisesRegex(ValueError, error):
+                run.validate(bad)
+
     def test_battleground_stat_term_parity_accepts_booleans(self):
         for value in (True, False):
             scenario = copy.deepcopy(self.scenario)

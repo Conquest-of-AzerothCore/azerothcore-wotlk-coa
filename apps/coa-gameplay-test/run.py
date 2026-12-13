@@ -692,8 +692,8 @@ def validate(scenario, clock=REAL_CLOCK):
           'two_side', 'quest_log_size', 'max_player_level', 'lfg_mail_item_on_full_inventory',
           'chat_log', 'chat_log_max_pending',
           'battleground_kill_xp', 'battleground_rank_catch_up', 'battleground_class_tuning_follow_lift',
-          'battleground_stat_term_parity', 'economy_log', 'dungeon_difficulty', 'ping_enabled',
-          'toggle_xp_disabled', 'high_risk_materials_guaranteed', 'fishing_events'},
+          'battleground_stat_term_parity', 'class_tuning_overrides', 'economy_log', 'dungeon_difficulty',
+          'ping_enabled', 'toggle_xp_disabled', 'high_risk_materials_guaranteed', 'fishing_events'},
          'scenario')
     schema = scenario['schema']
     require(type(schema) is int and schema in MAX_PLAYERS, 'Unsupported scenario schema')
@@ -727,6 +727,14 @@ def validate(scenario, clock=REAL_CLOCK):
             require(type(value) is bool, f'battleground_rank_catch_up.{name} must be boolean')
     require(type(scenario.get('battleground_class_tuning_follow_lift', False)) is bool,
             'battleground_class_tuning_follow_lift must be boolean')
+    if 'class_tuning_overrides' in scenario:
+        tuning_overrides = scenario['class_tuning_overrides']
+        require(isinstance(tuning_overrides, dict) and bool(tuning_overrides),
+                'class_tuning_overrides must be a non-empty object')
+        for key, value in tuning_overrides.items():
+            require(isinstance(key, str) and key.startswith('ClassTuning.'),
+                    'class_tuning_overrides keys must start with ClassTuning.')
+            require(isinstance(value, str), f'class_tuning_overrides.{key} must be string')
     require(type(scenario.get('battleground_stat_term_parity', False)) is bool,
             'battleground_stat_term_parity must be boolean')
     require(type(scenario.get('economy_log', False)) is bool, 'economy_log must be boolean')

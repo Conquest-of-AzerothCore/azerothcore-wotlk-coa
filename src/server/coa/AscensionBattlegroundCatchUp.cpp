@@ -5,6 +5,7 @@
 #include "AscensionBattlegroundCatchUp.h"
 #include "AscensionBattlegroundCombat.h"
 #include "AscensionClassTuning.h"
+#include "AscensionClassTuningConfig.h"
 #include "AscensionCustomClassData.h"
 #include "AscensionItemLadder.h"
 #include "AscensionNativeItemScaling.h"
@@ -254,9 +255,15 @@ void RefreshTemplarTuningAuras(Player* player)
     if (!player || player->getClass() != CLASS_MONK)
         return;
 
-    for (uint32 spellId : { SPELL_TEMPLAR_CLASS_TUNING, SPELL_TEMPLAR_PVP_TUNING, SPELL_TEMPLAR_OATHKEEPER_PVP_TUNING })
-        if (Aura* aura = player->GetAura(spellId))
-            aura->RecalculateAmountOfEffects();
+    for (AscensionClassTuning::Entry const& entry : AscensionClassTuning::Entries)
+    {
+        if (entry.ClassId != CLASS_MONK)
+            continue;
+
+        for (uint32 spellId : { entry.SpellId, entry.SpellId + AscensionClassTuning::PvpSpellOffset })
+            if (Aura* aura = player->GetAura(spellId))
+                aura->RecalculateAmountOfEffects();
+    }
 }
 
 bool IsTemplarLiftedTuningEffect(uint32 spellId, uint8 index)
@@ -266,9 +273,26 @@ bool IsTemplarLiftedTuningEffect(uint32 spellId, uint8 index)
         (spellId == SPELL_TEMPLAR_OATHKEEPER_PVP_TUNING && (index == EFFECT_0 || index == EFFECT_1));
 }
 
+bool TemplarFollowsLiftLevel(SpellInfo const* info, uint8 index)
+{
+    if (!info || index >= MAX_SPELL_EFFECTS)
+        return false;
+
+    AscensionClassTuning::Entry const* entry = AscensionClassTuning::FindEntry(info->Id);
+    if (!entry || entry->ClassId != CLASS_MONK)
+        return false;
+
+    if (auto const overrideValue = AscensionClassTuningConfig::GetOverride(info, index))
+        return Policy::TuningEffectFollowsLift(AscensionClassTuning::ScopeOf(info->Effects[index]),
+            overrideValue->ScalesWithLevel() ? 1.0f : 0.0f);
+
+    return IsTemplarLiftedTuningEffect(info->Id, index);
+}
+
 void AdjustTemplarTuningBaseValue(Unit const* caster, SpellInfo const* info, uint8 index, float& value)
 {
-    if (!caster || !info || !IsTemplarLiftedTuningEffect(info->Id, index))
+    if (!caster || !info || !IsTemplarLiftedTuningEffect(info->Id, index) ||
+        AscensionClassTuningConfig::HasOverride(info, index))
         return;
 
     Player const* player = caster->ToPlayer();
@@ -305,12 +329,17 @@ bool FollowsLiftLevel(uint8 playerClass, SpellInfo const* info, uint8 index)
         return false;
 
     SpellEffectInfo const& effect = info->Effects[index];
+    if (auto const overrideValue = AscensionClassTuningConfig::GetOverride(info, index))
+        return Policy::TuningEffectFollowsLift(AscensionClassTuning::ScopeOf(effect),
+            overrideValue->ScalesWithLevel() ? 1.0f : 0.0f);
+
     return Policy::TuningEffectFollowsLift(AscensionClassTuning::ScopeOf(effect), effect.RealPointsPerLevel);
 }
 
 void AdjustClassTuningBaseValue(Unit const* caster, SpellInfo const* info, uint8 index, float& value)
 {
-    if (!caster || !info || !IsClassTuningSpell(info->Id))
+    if (!caster || !info || !IsClassTuningSpell(info->Id) ||
+        AscensionClassTuningConfig::HasOverride(info, index))
         return;
 
     uint8 const liftLevel = caster->GetBattlegroundLiftLevel();
@@ -1040,6 +1069,38 @@ namespace AscensionBattlegroundCatchUp
 bool SetClassTuningFollowsLiftLevel(bool enabled)
 {
     return ClassTuningFollowsLiftLevel.exchange(enabled, std::memory_order_relaxed);
+}
+
+uint8 EffectiveClassTuningLevel(Unit const* caster, SpellInfo const* info, uint8 index)
+{
+    if (!caster)
+        return 0;
+
+    uint8 const ownLevel = caster->GetLevel();
+    if (!info)
+        return ownLevel;
+
+    Player const* player = caster->ToPlayer();
+    if (!player)
+        return ownLevel;
+
+    if (player->getClass() == CLASS_MONK)
+    {
+        if (!TemplarFollowsLiftLevel(info, index))
+            return ownLevel;
+
+        AppliedLift const* applied = player->CustomData.Get<AppliedLift>(LiftKey);
+        return applied && applied->targetLevel > ownLevel
+            ? uint8(std::min<uint32>(applied->targetLevel, std::numeric_limits<uint8>::max()))
+            : ownLevel;
+    }
+
+    uint8 const liftLevel = caster->GetBattlegroundLiftLevel();
+    if (liftLevel <= ownLevel || !player->CustomData.Get<ClassTuningLift>(ClassTuningLiftKey) ||
+        !FollowsLiftLevel(player->getClass(), info, index))
+        return ownLevel;
+
+    return liftLevel;
 }
 
 float OutputRatio(Unit const* unit)
