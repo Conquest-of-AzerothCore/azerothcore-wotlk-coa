@@ -227,6 +227,9 @@ public:
     void DistancingEnded() override;
 
     bool IsMainSpellPrevented(SpellInfo const* spellInfo) const;
+    bool MeleesThroughSchoolLockout() const;
+    static bool ControlsCombatMovement(uint32 actionType);
+    static constexpr bool SchoolLockoutMeleeIncludesElites = true;
 
     void OnSpellFailed(SpellInfo const* spell) override;
 
@@ -287,6 +290,7 @@ private:
     float _attackDistance;
     float _pendingDistancing;
     uint32 _mainSpellId;
+    bool _scriptControlsCombatMovement;
 };
 
 class SmartGameObjectAI : public GameObjectAI

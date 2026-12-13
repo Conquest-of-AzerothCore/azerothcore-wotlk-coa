@@ -85,6 +85,7 @@ SmartAI::SmartAI(Creature* c) : CreatureAI(c)
     _currentRangeMode = false;
     _attackDistance = 0.f;
     _mainSpellId = 0;
+    _scriptControlsCombatMovement = false;
 }
 
 bool SmartAI::IsAIControlled() const
@@ -1037,6 +1038,11 @@ void SmartAI::InitializeAI()
 {
     GetScript()->OnInitialize(me);
 
+    _scriptControlsCombatMovement = false;
+    for (SmartScriptHolder const& event : GetScript()->GetEvents())
+        if (ControlsCombatMovement(event.GetActionType()))
+            _scriptControlsCombatMovement = true;
+
     for (SmartScriptHolder const& event : GetScript()->GetEvents())
     {
         if (event.GetActionType() != SMART_ACTION_CAST)
@@ -1384,7 +1390,45 @@ bool SmartAI::IsMainSpellPrevented(SpellInfo const* spellInfo) const
     if (spellInfo->PreventionType == SPELL_PREVENTION_TYPE_PACIFY && me->HasFlag(UNIT_FIELD_FLAGS, UNIT_FLAG_PACIFIED))
         return true;
 
+    if (MeleesThroughSchoolLockout() && me->IsSpellProhibited(spellInfo->GetSchoolMask()))
+        return true;
+
     return false;
+}
+
+// CoA (#12746): the owner limited the school-lockout melee switch to ordinary open-world monsters;
+// instances, bosses, C++ scripts and scripts that steer their own combat movement keep the stock behaviour.
+bool SmartAI::MeleesThroughSchoolLockout() const
+{
+    if (!IsAIControlled() || _scriptControlsCombatMovement)
+        return false;
+
+    MapEntry const* mapEntry = me->GetMap()->GetEntry();
+    if (!mapEntry || !mapEntry->IsContinent())
+        return false;
+
+    if (me->GetScriptId() || me->GetCharmerOrOwnerPlayerOrPlayerItself() || me->IsRooted())
+        return false;
+
+    if (me->GetCreatureTemplate()->rank == CREATURE_ELITE_WORLDBOSS || me->isWorldBoss())
+        return false;
+
+    return SchoolLockoutMeleeIncludesElites || !me->isElite();
+}
+
+bool SmartAI::ControlsCombatMovement(uint32 actionType)
+{
+    switch (actionType)
+    {
+        case SMART_ACTION_ALLOW_COMBAT_MOVEMENT:
+        case SMART_ACTION_SET_EVENT_PHASE:
+        case SMART_ACTION_INC_EVENT_PHASE:
+        case SMART_ACTION_MOVE_TO_POS:
+        case SMART_ACTION_SET_COMBAT_DISTANCE:
+            return true;
+        default:
+            return false;
+    }
 }
 
 void SmartAI::OnSpellFailed(SpellInfo const* spell)
