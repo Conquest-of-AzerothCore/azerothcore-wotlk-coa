@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "Primalist physical spell SP/AP coefficients",
-  "contract": "Stoneshard adds 100% Nature SP and 10% AP, Seismic Tremor direct damage adds 60% Nature SP, and Seismic Crash ticks add 20% Nature SP and 6% AP, Terrasurge 130% Nature SP and Lithic Lance 180% Nature SP. Mountain Hammer adds 35.5% Nature SP, Mountain Fury's damage effect 65%, Boulder Dash 100%, Geode 34.9%, Seismic Spike 126.75% and the unchained Seismic Crash rank 503265 20% per tick, all from Nature SP; Magma Fissure adds 100% of the higher of Fire and Nature SP, not their sum (Primalist ADR 0003). Keep native downranking and low-level spell penalties at the level-80 fixture, plus 85% PvE tuning and integer rounding. Verify first/highest rank lookup, Nature-only versus generic item SP, and successful native rank casts.",
+  "contract": "Stoneshard adds 100% Nature SP and 10% AP, Seismic Tremor direct damage adds 60% Nature SP, and Seismic Crash ticks add 20% Nature SP and 6% AP, Terrasurge 130% Nature SP and Lithic Lance 180% Nature SP plus 17.8% AP (owner ruling 2026-12-13: 100 AP adds 17 or 18, 14 to 16 after tuning). Mountain Hammer adds 35.5% Nature SP, Mountain Fury's damage effect 65%, Boulder Dash 100%, Geode 34.9%, Seismic Spike 126.75% and the unchained Seismic Crash rank 503265 20% per tick, all from Nature SP; Magma Fissure adds 100% of the higher of Fire and Nature SP, not their sum (Primalist ADR 0003). Keep native downranking and low-level spell penalties at the level-80 fixture, plus 85% PvE tuning and integer rounding. Verify first/highest rank lookup, Nature-only versus generic item SP, and successful native rank casts.",
   "timeout_ms": 180000,
   "players": [
     {
@@ -673,8 +673,9 @@
       "target": "target",
       "periodic": false,
       "relative_to": "s681251_base",
-      "min": 0,
-      "max": 0
+      "label": "Lithic Lance adds 17.8% attack power",
+      "min": 14,
+      "max": 16
     },
     {
       "action": "set_aura",

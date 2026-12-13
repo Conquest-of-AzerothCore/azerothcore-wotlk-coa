@@ -1,0 +1,403 @@
+{
+  "schema": 1,
+  "name": "Primalist Primal Rush: Nature damage adds 12.8% spell power and 8.9% attack power",
+  "contract": [
+    "Owner ruling 2026-12-12 (Primalist ADR 0023): Primal Rush's Nature damage (EFFECT_2) adds 12.8% spell power and",
+    "8.9% attack power on every rank. One spell_bonus_data row on rank 1 (500696) serves the chain through spell_ranks,",
+    "so the top rank 502724 is probed. At level 60 its SpellLevel 58 carries no low-level spell power penalty, and the",
+    "Primalist class tuning 887019 (-15% at level 60+) multiplies damage done to creatures.",
+    "Bonus probe: +300 melee attack power (18787 forced to 300) adds 26 or 27 before tuning and 22 or 23 after",
+    "truncation; +200 Nature spell power (7690 forced to 200) adds 25 or 26 before tuning and 21 to 23 after it.",
+    "Real casts: three Primalists with the reference weapon (2533) cast 502724 once each at their own dummy, with",
+    "33143 on the dummy (no critical hit) and 823764 on the caster (no resist). Effect 2 rolls 634..650 at level 60",
+    "(BasePoints 613, DieSides 17, RealPointsPerLevel 10.2167 from BaseLevel 58). Reference attack power 126 adds",
+    "int32(11.214) = 11. Base caster: floor((645..661) x 0.85) = 548..561. +2000 attack power (2126): int32(189.214)",
+    "= 189, floor((823..839) x 0.85) = 699..713, against 538..552 without the attack power term. +2000 spell power:",
+    "256 + 11, floor((901..917) x 0.85) = 765..779, against 548..561 without the spell power term. Each bound also",
+    "excludes a doubled coefficient."
+  ],
+  "timeout_ms": 90000,
+  "players": [
+    {
+      "id": "primalist",
+      "race": 1,
+      "class": 31,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    },
+    {
+      "id": "rush_base",
+      "race": 1,
+      "class": 31,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    },
+    {
+      "id": "rush_ap",
+      "race": 1,
+      "class": 31,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000,
+      "attack_power": 2000
+    },
+    {
+      "id": "rush_sp",
+      "race": 1,
+      "class": 31,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000,
+      "spell_power": 2000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "target",
+      "owner": "primalist",
+      "entry": 28168,
+      "level": 60,
+      "health": 500000,
+      "distance": 3
+    },
+    {
+      "id": "dummy_base",
+      "owner": "rush_base",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "distance": 3,
+      "stationary": true,
+      "min_level_armor": true
+    },
+    {
+      "id": "dummy_ap",
+      "owner": "rush_ap",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "distance": 3,
+      "stationary": true,
+      "min_level_armor": true
+    },
+    {
+      "id": "dummy_sp",
+      "owner": "rush_sp",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "distance": 3,
+      "stationary": true,
+      "min_level_armor": true
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let login hooks settle",
+      "ms": 5000
+    },
+    {
+      "action": "learn",
+      "actor": "primalist",
+      "spell": 502724
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_done",
+      "spell": 502724,
+      "effect": 2,
+      "target": "target",
+      "periodic": false,
+      "save_as": "rush_bonus_base"
+    },
+    {
+      "action": "set_aura",
+      "actor": "primalist",
+      "spell": 18787,
+      "stacks": 1,
+      "amount": 300
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: +300 attack power adds 8.9% to Primal Rush's bonus",
+      "actor": "primalist",
+      "metric": "spell_damage_done",
+      "spell": 502724,
+      "effect": 2,
+      "target": "target",
+      "periodic": false,
+      "relative_to": "rush_bonus_base",
+      "min": 22,
+      "max": 23
+    },
+    {
+      "action": "set_aura",
+      "actor": "primalist",
+      "spell": 18787,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "primalist",
+      "spell": 7690,
+      "stacks": 1,
+      "amount": 200
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Nature spell power is present",
+      "actor": "primalist",
+      "metric": "spell_power",
+      "school": 3,
+      "min": 200
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: +200 Nature spell power adds 12.8% to Primal Rush's bonus",
+      "actor": "primalist",
+      "metric": "spell_damage_done",
+      "spell": 502724,
+      "effect": 2,
+      "target": "target",
+      "periodic": false,
+      "relative_to": "rush_bonus_base",
+      "min": 21,
+      "max": 23
+    },
+    {
+      "action": "set_aura",
+      "actor": "primalist",
+      "spell": 7690,
+      "stacks": 0
+    },
+    {
+      "action": "add_item",
+      "actor": "rush_base",
+      "item": 2533
+    },
+    {
+      "action": "equip",
+      "actor": "rush_base",
+      "item": 2533,
+      "slot": 15
+    },
+    {
+      "action": "add_item",
+      "actor": "rush_ap",
+      "item": 2533
+    },
+    {
+      "action": "equip",
+      "actor": "rush_ap",
+      "item": 2533,
+      "slot": 15
+    },
+    {
+      "action": "add_item",
+      "actor": "rush_sp",
+      "item": 2533
+    },
+    {
+      "action": "equip",
+      "actor": "rush_sp",
+      "item": 2533,
+      "slot": 15
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the base caster holds the reference 126 attack power",
+      "actor": "rush_base",
+      "metric": "attack_power",
+      "equals": 126
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the base caster holds no Nature spell power",
+      "actor": "rush_base",
+      "metric": "spell_power",
+      "school": 3,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the attack power caster holds 2126 attack power",
+      "actor": "rush_ap",
+      "metric": "attack_power",
+      "equals": 2126
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the attack power caster holds no Nature spell power",
+      "actor": "rush_ap",
+      "metric": "spell_power",
+      "school": 3,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the spell power caster holds the reference 126 attack power",
+      "actor": "rush_sp",
+      "metric": "attack_power",
+      "equals": 126
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the spell power caster holds 2000 Nature spell power",
+      "actor": "rush_sp",
+      "metric": "spell_power",
+      "school": 3,
+      "equals": 2000
+    },
+    {
+      "action": "learn",
+      "actor": "rush_base",
+      "spell": 502724
+    },
+    {
+      "action": "learn",
+      "actor": "rush_ap",
+      "spell": 502724
+    },
+    {
+      "action": "learn",
+      "actor": "rush_sp",
+      "spell": 502724
+    },
+    {
+      "action": "set_aura",
+      "actor": "rush_base",
+      "spell": 33143,
+      "stacks": 1,
+      "target": "dummy_base"
+    },
+    {
+      "action": "set_aura",
+      "actor": "rush_ap",
+      "spell": 33143,
+      "stacks": 1,
+      "target": "dummy_ap"
+    },
+    {
+      "action": "set_aura",
+      "actor": "rush_sp",
+      "spell": 33143,
+      "stacks": 1,
+      "target": "dummy_sp"
+    },
+    {
+      "action": "set_aura",
+      "actor": "rush_base",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "rush_ap",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "rush_sp",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "rush_base",
+      "power": 0,
+      "value": 1000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "rush_base",
+      "spell": 502724
+    },
+    {
+      "action": "cast",
+      "label": "Base caster rushes its dummy",
+      "actor": "rush_base",
+      "spell": 502724,
+      "target": "dummy_base"
+    },
+    {
+      "action": "set_power",
+      "actor": "rush_ap",
+      "power": 0,
+      "value": 1000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "rush_ap",
+      "spell": 502724
+    },
+    {
+      "action": "cast",
+      "label": "Attack power caster rushes its dummy",
+      "actor": "rush_ap",
+      "spell": 502724,
+      "target": "dummy_ap"
+    },
+    {
+      "action": "set_power",
+      "actor": "rush_sp",
+      "power": 0,
+      "value": 1000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "rush_sp",
+      "spell": 502724
+    },
+    {
+      "action": "cast",
+      "label": "Spell power caster rushes its dummy",
+      "actor": "rush_sp",
+      "spell": 502724,
+      "target": "dummy_sp"
+    },
+    {
+      "action": "wait",
+      "label": "Let the three rushes land",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the base cast deals 548 to 561 Nature damage",
+      "actor": "rush_base",
+      "metric": "spell_damage_total",
+      "spell": 502724,
+      "target": "dummy_base",
+      "min": 547,
+      "max": 563
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: +2000 attack power raises the cast to 699 to 713 (8.9% attack power)",
+      "actor": "rush_ap",
+      "metric": "spell_damage_total",
+      "spell": 502724,
+      "target": "dummy_ap",
+      "min": 698,
+      "max": 715
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: +2000 spell power raises the cast to 765 to 779 (12.8% spell power)",
+      "actor": "rush_sp",
+      "metric": "spell_damage_total",
+      "spell": 502724,
+      "target": "dummy_sp",
+      "min": 764,
+      "max": 781
+    }
+  ]
+}
