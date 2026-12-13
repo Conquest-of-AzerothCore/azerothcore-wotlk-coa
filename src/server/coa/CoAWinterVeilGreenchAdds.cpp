@@ -16,6 +16,7 @@
 #include "TemporarySummon.h"
 #include "SpellAuraEffects.h"
 #include "SpellScript.h"
+#include "UnitScript.h"
 #include "SpellScriptLoader.h"
 #include <list>
 
@@ -181,13 +182,6 @@ struct npc_greench_wave_mob : public ScriptedAI
             me->GetMotionMaster()->MoveChase(who, SNOWMAN_RANGE);
     }
 
-    void DamageDealt(Unit* victim, uint32& damage, DamageEffectType type, SpellSchoolMask) override
-    {
-        if (type == DIRECT_DAMAGE && victim)
-            damage = uint32(uint64(CoAGreench::PctOfMaxHealth(victim->GetMaxHealth(), StatsFor(me->GetEntry()).meleePct))
-                * MeleeDamagePct() / 100);
-    }
-
     void UpdateAI(uint32 diff) override
     {
         if (!UpdateVictim())
@@ -291,7 +285,7 @@ struct go_greench_boss_bound : public GameObjectAI
         if (!boss || !boss->IsInWorld() || !boss->IsAlive())
         {
             _boss.Clear();
-            me->DespawnOrUnsummon();
+            me->Delete();
         }
     }
 
@@ -412,10 +406,34 @@ class spell_greench_avalanche : public AuraScript
     }
 };
 
+class greench_wave_melee : public UnitScript
+{
+public:
+    greench_wave_melee() : UnitScript("greench_wave_melee", true, { UNITHOOK_MODIFY_MELEE_DAMAGE }) { }
+
+    void ModifyMeleeDamage(Unit* target, Unit* attacker, uint32& damage) override
+    {
+        if (!target || !attacker || !attacker->IsCreature())
+            return;
+        switch (attacker->GetEntry())
+        {
+            case NPC_WAVE_BRUTE:
+            case NPC_WAVE_GREMLIN:
+            case NPC_WAVE_SNOWMAN:
+                damage = uint32(uint64(CoAGreench::PctOfMaxHealth(target->GetMaxHealth(),
+                    StatsFor(attacker->GetEntry()).meleePct)) * MeleeDamagePct() / 100);
+                break;
+            default:
+                break;
+        }
+    }
+};
+
 void AddSC_CoAWinterVeilGreenchAdds()
 {
     RegisterCreatureAI(npc_greench_bomb_bot);
     RegisterCreatureAI(npc_greench_wave_mob);
+    new greench_wave_melee();
     new npc_greench_greatfather_winter();
     RegisterGameObjectAI(go_greench_tree);
     new go_greench_suspicious_present();

@@ -192,6 +192,21 @@ class RunnerTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'tank_stats must be a boolean'):
             run.validate(scenario)
 
+    def test_collect_loot_all_is_a_boolean(self):
+        for value in (True, False):
+            scenario = copy.deepcopy(self.scenario)
+            scenario['steps'].append({'action': 'collect_loot', 'actor': 'caster', 'all': value})
+            with self.subTest(value=value):
+                self.assertIs(run.validate(scenario), scenario)
+        scenario = copy.deepcopy(self.scenario)
+        scenario['steps'].append({'action': 'collect_loot', 'actor': 'caster'})
+        self.assertIs(run.validate(scenario), scenario)
+        for value in ([], 1, 'true', None):
+            scenario = copy.deepcopy(self.scenario)
+            scenario['steps'].append({'action': 'collect_loot', 'actor': 'caster', 'all': value})
+            with self.subTest(value=value), self.assertRaisesRegex(ValueError, 'all must be a boolean'):
+                run.validate(scenario)
+
     def test_pool_reference_narrows_loot_pools_only(self):
         step = {'action': 'assert', 'actor': 'caster', 'metric': 'carried_pool_item_count', 'cache': 9426001,
                 'equals': 6}

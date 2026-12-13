@@ -321,6 +321,11 @@ public:
         if (!boss)
             return false;
         boss->AI()->DoAction(ACTION_SWOOP_START);
+        if (!boss->AI()->GetData(DATA_SWOOPING))
+        {
+            handler->SendErrorMessage("The sleigh cannot swoop right now.");
+            return false;
+        }
         handler->SendSysMessage("The sleigh swoops low.");
         return true;
     }

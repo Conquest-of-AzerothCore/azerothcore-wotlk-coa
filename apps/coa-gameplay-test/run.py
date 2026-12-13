@@ -1152,6 +1152,8 @@ def validate(scenario, clock=REAL_CLOCK):
                 require(step['radius'] > 0, f'{where}: radius must be positive')
             if action == 'attack_nearby' and 'all' in step:
                 require(type(step['all']) is bool, f'{where}: all must be boolean')
+        if action == 'collect_loot' and 'all' in step:
+            require(type(step['all']) is bool, f'{where}: all must be a boolean')
         if action == 'lfg_join':
             require(type(step['dungeons']) is list and 0 < len(step['dungeons']) <= 50,
                     f'{where}: dungeons must list 1-50 LFGDungeons ids')

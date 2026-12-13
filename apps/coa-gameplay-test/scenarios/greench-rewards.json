@@ -323,6 +323,16 @@
     {
       "action": "assert",
       "actor": "p1",
+      "label": "DISCRIMINATING: one hit from 35% to 1% still throws both Tantrums before he surrenders",
+      "metric": "spell_damage_count",
+      "spell": 9426013,
+      "caster": "greench",
+      "min": 2,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "actor": "p1",
       "label": "DISCRIMINATING: a level 60 who kept hitting him to the end gets Greench's Returned Present",
       "metric": "item_count",
       "item": 9426001,

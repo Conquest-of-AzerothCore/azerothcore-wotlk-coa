@@ -349,6 +349,11 @@ struct boss_winter_veil_greench : public ScriptedAI
     {
         if (type == DATA_PHASE)
             return _phase;
+        if (type == DATA_SWOOPING)
+        {
+            Creature* sleigh = ObjectAccessor::GetCreature(*me, _sleighGuid);
+            return sleigh && sleigh->AI() ? sleigh->AI()->GetData(DATA_SWOOPING) : 0;
+        }
         if (type == DATA_PEAK)
             return _participants.PeakCount();
         if (type == DATA_MIN_PLAYERS)
@@ -536,12 +541,6 @@ private:
         if (_phase != PHASE_CRASH)
             return false;
 
-        if (CoAGreench::ReachedPct(me->GetHealth(), me->GetMaxHealth(), SURRENDER_PCT))
-        {
-            Surrender();
-            return true;
-        }
-
         uint32 tantrums = 0;
         if (!_tantrumFirst && pct <= TANTRUM_FIRST_PCT)
         {
@@ -557,6 +556,12 @@ private:
             me->InterruptNonMeleeSpells(false);
         for (uint32 i = 0; i < tantrums; ++i)
             DoCastSelf(SPELL_TANTRUM, true);
+
+        if (CoAGreench::ReachedPct(me->GetHealth(), me->GetMaxHealth(), SURRENDER_PCT))
+        {
+            Surrender();
+            return true;
+        }
         return false;
     }
 
@@ -770,7 +775,6 @@ private:
 
         GrantRewards(me, _participants);
         ReleaseArenaSpawns();
-        DespawnLooseObjects(15s);
         ClearRaidAuras();
         me->CombatStop(true);
         _summons.DespawnAll();
@@ -792,6 +796,7 @@ private:
     void OnDespawn() override
     {
         ReleaseArenaSpawns();
+        DespawnLooseObjects();
     }
 
     void DespawnAll()
@@ -839,11 +844,11 @@ private:
         return go;
     }
 
-    void DespawnLooseObjects(Milliseconds delay = 0ms)
+    void DespawnLooseObjects()
     {
         for (ObjectGuid const& guid : _looseObjects)
             if (GameObject* go = me->GetMap()->GetGameObject(guid))
-                go->DespawnOrUnsummon(delay);
+                go->Delete();
         _looseObjects.clear();
     }
 
@@ -869,7 +874,7 @@ private:
 
     void ReleaseArenaSpawns()
     {
-        SetArenaRespawn(me->GetMap(), _clearedSpawns, _settings.clearRespawnSeconds, false);
+        SetArenaRespawn(me->GetMap(), _clearedSpawns, LoadSettings().clearRespawnSeconds, false);
         _clearedSpawns.clear();
     }
 

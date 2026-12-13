@@ -150,6 +150,7 @@
     "greench-pet-mount": "Drives the one active Greench test world through shared Winter Veil data; kept with the other Greench cases",
     "greench-heart-shrink": "Changes the process-global Greench tuning and drives the one active Greench through .greench console commands",
     "greench-spawn": "Summoning the Greench sets the process-global active boss that .greench commands and the schedule use",
-    "greench-ground-wipe": "Changes the process-global Greench tuning and drives the one active Greench through .greench console commands"
+    "greench-ground-wipe": "Changes the process-global Greench tuning and drives the one active Greench through .greench console commands",
+    "greench-wave-melee": "Changes the process-global Greench melee tuning"
   }
 }
