@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "name": "Rite of Vision: The Plains Vision waits at the start of its path before leading the way (#14501)",
+  "contract": [
+    "#14501: drinking Water of the Seers (4823, Inducing Vision 4981) at the Tribal Fire summoned The Plains Vision",
+    "(2983), which set off along path 2983 at once, without the pause and howl. The vision runs at about 8 yd/s; its",
+    "first path point (-2226.32, -408.10) is 7.8 yd from the player and the second is 37 yd further. Expected, as in",
+    "TrinityCore 3.3.5: after a second it runs to the first point, stops there for 5 seconds and howls, then leads on.",
+    "Four seconds after the summon it is still beside the player; ten seconds later it has gone on along the path."
+  ],
+  "timeout_ms": 120000,
+  "location": {
+    "map": 1,
+    "x": -2233.3,
+    "y": -404.6,
+    "z": -9.3,
+    "o": 0
+  },
+  "players": [
+    { "id": "p", "race": 6, "class": 1, "level": 10 }
+  ],
+  "steps": [
+    { "action": "set_phase", "label": "join the world phase the Tribal Fire is spawned in", "actor": "p", "value": 1 },
+    { "action": "wait", "label": "Let the grid load", "ms": 3000 },
+    { "action": "prepare_quest", "label": "Fixture: on Rite of Vision", "actor": "p", "quest": 772, "complete": false },
+    { "action": "assert", "label": "SETUP: the quest gives the Water of the Seers", "actor": "p", "metric": "item_count", "item": 4823, "equals": 1 },
+    { "action": "assert", "label": "SETUP: the Tribal Fire burns beside the player", "actor": "p", "metric": "nearby_gameobject_count", "entry": 2914, "min": 1 },
+    { "action": "assert", "label": "SETUP: no vision yet", "actor": "p", "metric": "nearby_creature_count", "entry": 2983, "equals": 0 },
+    { "action": "use_item", "label": "drink the Water of the Seers at the fire", "actor": "p", "item": 4823, "spell": 4981 },
+    { "action": "wait", "label": "the cast starts", "ms": 1500 },
+    { "action": "assert", "label": "SETUP: the fire accepts the cast", "actor": "p", "metric": "cast_failure", "spell": 4981, "equals": 0 },
+    { "action": "assert", "label": "SETUP: the 30 s cast finishes and the Water of the Seers is drunk", "actor": "p", "metric": "item_count", "item": 4823, "equals": 0, "within_ms": 35000 },
+    { "action": "assert", "label": "the vision appears", "actor": "p", "metric": "nearby_creature_count", "entry": 2983, "equals": 1, "within_ms": 5000 },
+    { "action": "wait", "label": "the vision reaches the first point of its path", "ms": 4000 },
+    { "action": "assert", "label": "DISCRIMINATING: the vision waits at the first point instead of running on", "actor": "p", "metric": "nearest_creature_distance", "entry": 2983, "radius": 100, "max": 10 },
+    { "action": "wait", "label": "the pause ends and the vision leads on", "ms": 10000 },
+    { "action": "assert", "label": "CONTROL: after its pause the vision leads on along the path", "actor": "p", "metric": "nearest_creature_distance", "entry": 2983, "radius": 200, "min": 15 }
+  ]
+}
