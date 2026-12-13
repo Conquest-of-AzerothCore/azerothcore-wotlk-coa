@@ -846,7 +846,7 @@ private:
                 return true;
             if (go->GetEntry() != entry)
                 return false;
-            go->DespawnOrUnsummon();
+            go->Delete();
             return true;
         });
     }

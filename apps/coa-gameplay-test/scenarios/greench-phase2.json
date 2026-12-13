@@ -61,6 +61,11 @@
       "maximum": 1000000
     },
     {
+      "action": "wait",
+      "label": "Let the Greench board his sleigh on his first update",
+      "ms": 500
+    },
+    {
       "action": "bind_nearby",
       "actor": "p1",
       "as": "sleigh",
