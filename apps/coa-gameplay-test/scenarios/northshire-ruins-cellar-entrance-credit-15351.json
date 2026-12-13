@@ -9,8 +9,8 @@
   ],
   "steps": [
     { "action": "set_phase", "actor": "explorer", "value": 1 },
-    { "action": "wait", "ms": 3000 },
     { "action": "prepare_quest", "label": "Take The Ruins of Northshire", "actor": "explorer", "quest": 1660002, "complete": false },
+    { "action": "wait", "ms": 3000 },
     {
       "action": "assert", "label": "SETUP: the entrance is not credited above ground, outside the door's reach", "actor": "explorer",
       "metric": "quest_objective_count", "quest": 1660002, "index": 0, "equals": 0, "within_ms": 2000
