@@ -9199,6 +9199,12 @@ private:
         if (action == "learn" || action == "unlearn" || action == "cast" || action == "cast_no_target" ||
             action == "cast_charm")
             Require(sSpellMgr->GetSpellInfo(spell) != nullptr, "Unknown spell: " + std::to_string(spell));
+        if (action == "cast" && step.get<bool>("triggered", false))
+        {
+            Unit* target = step.get_optional<std::string>("target") ? GetUnit(step.get<std::string>("target")) : player;
+            record.put("cast_result", uint32(player->CastSpell(target, spell, TRIGGERED_FULL_MASK)));
+            return;
+        }
         if (action == "set_moving")
         {
             std::string const direction = step.get<std::string>("flag", "forward");
@@ -10243,11 +10249,6 @@ private:
         {
             player->resetTalents(true);
             Require(player->GetFreeTalentPoints() == player->CalculateTalentsPoints(), "Talent reset rejected");
-        }
-        else if (action == "cast" && step.get<bool>("triggered", false))
-        {
-            Unit* target = step.get_optional<std::string>("target") ? GetUnit(step.get<std::string>("target")) : player;
-            record.put("cast_result", uint32(player->CastSpell(target, spell, TRIGGERED_FULL_MASK)));
         }
         else if (action == "cast" || action == "cast_no_target" || action == "cast_charm" || action == "use_item")
         {
