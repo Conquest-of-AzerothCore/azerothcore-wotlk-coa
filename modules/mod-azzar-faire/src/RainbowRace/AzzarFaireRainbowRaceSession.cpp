@@ -3,7 +3,6 @@
 #include "Creature.h"
 #include "DBCStores.h"
 #include "GameObject.h"
-#include "GameTime.h"
 #include "Log.h"
 #include "Map.h"
 #include "MotionMaster.h"
@@ -290,11 +289,10 @@ namespace AzzarFaire::RainbowRace
         kart->m_spells[BarKlaxonSlot] = klaxon ? SpellKlaxon : 0;
 
         kart->m_CreatureSpellCooldowns.clear();
-        uint32 const gameNow = uint32(GameTime::GetGameTimeMS().count());
         if (!member.items.empty() && _now < member.itemReadyAt)
-            kart->_AddCreatureSpellCooldown(Info(member.items.front()).bar, 0, gameNow + member.itemReadyAt - _now);
+            kart->_AddCreatureSpellCooldown(Info(member.items.front()).bar, 0, member.itemReadyAt - _now);
         if (klaxon && _now < member.hornAt)
-            kart->_AddCreatureSpellCooldown(SpellKlaxon, 0, gameNow + member.hornAt - _now);
+            kart->_AddCreatureSpellCooldown(SpellKlaxon, 0, member.hornAt - _now);
 
         if (Player* player = GetPlayer(member); player && player->GetVehicleBase() == kart)
             player->VehicleSpellInitialize();
