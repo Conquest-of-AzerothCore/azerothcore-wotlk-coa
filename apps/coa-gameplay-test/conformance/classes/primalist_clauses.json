@@ -1383,7 +1383,17 @@
     "labels": [
       "503736 behaviour_metric_delta instant_mana_pct"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261214_15104_coa_therazanes_rage_periods_text.sql",
+      "commit": null,
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner ruling, 2026-12-14 (#15104): apply; the text states the Rage every $503735t1 sec (Effect[0] 1000 ms) and the mana every $503735t3 sec (Effect[2] 2000 ms) that the server and the Ascension logs give.",
+      "spell": 503736,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 503736,
@@ -1391,15 +1401,36 @@
     "labels": [
       "503736 behaviour_metric_delta instant_rage"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261214_15104_coa_therazanes_rage_periods_text.sql",
+      "commit": null,
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner ruling, 2026-12-14 (#15104): apply; the text states the Rage every $503735t1 sec (Effect[0] 1000 ms) and the mana every $503735t3 sec (Effect[2] 2000 ms) that the server and the Ascension logs give.",
+      "spell": 503736,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 503736,
-    "clause": "plus an additional $/10;503735s1 Rage",
+    "clause": "plus an additional $/10;503735s1 Rage every $503735t1 sec",
     "labels": [
       "503736 behaviour_metric_delta periodic_rage"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "dbc_clause": "plus an additional $/10;503735s1 Rage",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261214_15104_coa_therazanes_rage_periods_text.sql",
+      "commit": null,
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner ruling, 2026-12-14 (#15104): apply; the text states the Rage every $503735t1 sec (Effect[0] 1000 ms) and the mana every $503735t3 sec (Effect[2] 2000 ms) that the server and the Ascension logs give.",
+      "spell": 503736,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 503736,
@@ -1425,7 +1456,17 @@
           "503736 behaviour_metric_delta duration"
         ]
       }
-    ]
+    ],
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261214_15104_coa_therazanes_rage_periods_text.sql",
+      "commit": null,
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner ruling, 2026-12-14 (#15104): apply; the text states the Rage every $503735t1 sec (Effect[0] 1000 ms) and the mana every $503735t3 sec (Effect[2] 2000 ms) that the server and the Ascension logs give.",
+      "spell": 503736,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 504193,
