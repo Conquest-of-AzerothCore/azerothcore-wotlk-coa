@@ -19,6 +19,7 @@
 #include "ArenaSpectator.h"
 #include "AscensionBattlegroundCombat.h"
 #include "AscensionDisplayPatch.h"
+#include "AscensionGlobalCooldown.h"
 #include "AscensionPooledVitality.h"
 #include "BattlefieldMgr.h"
 #include "Battleground.h"
@@ -5944,7 +5945,8 @@ SpellCastResult Spell::CheckCast(bool strict, uint32* /*param1*/, uint32* /*para
     }
 
     // Check global cooldown
-    if (strict && !HasTriggeredCastFlag(TRIGGERED_IGNORE_GCD) && HasGlobalCooldown())
+    if (strict && !HasTriggeredCastFlag(TRIGGERED_IGNORE_GCD) && HasGlobalCooldown() &&
+        !AscensionGlobalCooldown::IsUsableDuringGlobalCooldown(m_spellInfo))
         return SPELL_FAILED_NOT_READY;
 
     // only triggered spells can be processed an ended battleground
@@ -9379,7 +9381,12 @@ void Spell::TriggerGlobalCooldown()
         m_globalCooldownGeneration =
             m_caster->GetCharmInfo()->GetGlobalCooldownMgr().AddGlobalCooldown(m_spellInfo, gcd);
     else if (m_caster->IsPlayer())
-        m_globalCooldownGeneration = m_caster->ToPlayer()->GetGlobalCooldownMgr().AddGlobalCooldown(m_spellInfo, gcd);
+    {
+        GlobalCooldownMgr& globalCooldowns = m_caster->ToPlayer()->GetGlobalCooldownMgr();
+        if (AscensionGlobalCooldown::IsUsableDuringGlobalCooldown(m_spellInfo))
+            gcd = std::max<int32>(gcd, globalCooldowns.GetGlobalCooldown(m_spellInfo));
+        m_globalCooldownGeneration = globalCooldowns.AddGlobalCooldown(m_spellInfo, gcd);
+    }
 }
 
 void Spell::CancelGlobalCooldown()
