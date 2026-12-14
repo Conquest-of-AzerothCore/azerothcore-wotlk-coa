@@ -4834,7 +4834,7 @@
     },
     {
       "spell": 805674,
-      "name": "Mindless Fury (haste)",
+      "name": "Mindless Fury (melee and ranged haste)",
       "kind": "metric_delta",
       "variant": "haste",
       "label_suffix": "haste",
@@ -4848,7 +4848,25 @@
       "expire_ms": 10500,
       "metric": "attack_time_ms",
       "fields": {},
-      "observe_source": "necromancer_casts::OnSpellCast (AscensionNecromancerAbilities.cpp:344-345): a Command spell (Command: Undead 504868, SpellFamilyFlags[2] 16777216) or an Animate with 805674 known calls BuffArmy(player, 805786, true), a cast of Mindless Fury 805786 on the caster and its minions: Effect[0] aura 192 SPELL_AURA_MOD_MELEE_RANGED_HASTE BasePoints 0 + 1 = 1 ($805786s1), Effect[1] aura 216 SPELL_AURA_HASTE_SPELLS 10, DurationIndex 1 (10000 ms, $805786d), StackAmount 5 ($805786u). A Command without 805674 (control) leaves the reference weapon's 1600 ms swing; with 805674 learned between the phases, one Command gives one stack: 1600 / 1.01 = 1584.16 ms."
+      "observe_source": "necromancer_casts::OnSpellCast (AscensionNecromancerAbilities.cpp:344-345): a Command spell (Command: Undead 504868, SpellFamilyFlags[2] 16777216) or an Animate with 805674 known calls BuffArmy(player, 805786, true), a cast of Mindless Fury 805786 on the caster and its minions: Effect[0] aura 192 SPELL_AURA_MOD_MELEE_RANGED_HASTE BasePoints 0 + 1 = 1 ($805786s1), Effect[1] aura 216 SPELL_AURA_HASTE_SPELLS 10, DurationIndex 1 (10000 ms, $805786d), StackAmount 5 ($805786u). A Command without 805674 (control) leaves the reference weapon's 1600 ms swing; with 805674 learned between the phases, one Command gives one stack: 1600 / 1.01 = 1584.16 ms. This entry reads Effect[0], the 1% melee and ranged haste; since the owner ruling of 2026-12-14 (#15657 claim 2) the text states $805786s2, the 10% spell haste of Effect[1], which the spell_haste entry proves, so no ledger claim cites this entry."
+    },
+    {
+      "spell": 805674,
+      "name": "Mindless Fury (spell haste)",
+      "kind": "metric_delta",
+      "variant": "spell_haste",
+      "label_suffix": "spell_haste",
+      "quote": "Casting Animate or Command spells now increases your haste by $805786s2% for $805786d,",
+      "expected": 0.90909,
+      "before_expected": 1,
+      "tolerance": 0.0001,
+      "trigger_spell": 504868,
+      "target": "dummy",
+      "wait_ms": 500,
+      "expire_ms": 10500,
+      "metric": "cast_speed_multiplier",
+      "fields": {},
+      "observe_source": "necromancer_casts::OnSpellCast (AscensionNecromancerAbilities.cpp:344-345): a Command spell (Command: Undead 504868, SpellFamilyFlags[2] 16777216) or an Animate with 805674 known calls BuffArmy(player, 805786, true), a cast of Mindless Fury 805786 on the caster and its minions: Effect[0] aura 192 SPELL_AURA_MOD_MELEE_RANGED_HASTE BasePoints 0 + 1 = 1 ($805786s1), Effect[1] aura 216 SPELL_AURA_HASTE_SPELLS BasePoints 9 + 1 = 10 ($805786s2), DurationIndex 1 (10000 ms, $805786d), StackAmount 5 ($805786u). AuraEffect::HandleModCastingSpeed calls Unit::ApplyCastTimePercentMod(+10), which divides UNIT_MOD_CAST_SPEED by 1.10 (stock). A Command without 805674 (control) leaves the caster's cast speed multiplier at 1; with 805674 learned between the phases, one Command gives one stack: 1 / 1.10 = 0.90909. The value the text states since the owner ruling of 2026-12-14 (#15657 claim 2)."
     },
     {
       "spell": 805674,

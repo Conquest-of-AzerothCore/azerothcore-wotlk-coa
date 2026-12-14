@@ -5,7 +5,7 @@
     "all": {
       "arguments": [],
       "files": {
-        "manifest.json": "d05f24af12b22fb533bbda59c83859df4a1d83de1bd97515894150b6c209a99b",
+        "manifest.json": "0a2b1b22fc9c2c49b52f70beb314af4bda9afda39795a28674deebc7e03348a4",
         "scenarios/conformance-necromancer-behaviour-300233-metric-delta-root-ends.json": "565b202272304c9a89483e2022245f456d6645b9fd6c9f89c593d4560eff86cc",
         "scenarios/conformance-necromancer-behaviour-300233-metric-delta-root-held.json": "c5914c57831809801bd20bda350cf202c37e074e187dd802347d4b0cbf97f3cd",
         "scenarios/conformance-necromancer-behaviour-300233-metric-delta-slow-ends.json": "5f2e29ae6f63beca4f43a2b950c7d509164f46ec125c1e7678d4e6d14850b17d",
@@ -1796,8 +1796,9 @@
         "scenarios/conformance-necromancer-behaviour-805428-script-hit-breath-sp.json": "6f55d198c839bceb1d6b1af77fd5b08cfb83ef493071f9c825a5dbf7920843ed",
         "scenarios/conformance-necromancer-behaviour-805428-script-hit-breath.json": "88456378e809aa6f0a4b8e0d0cd252a5f6c925a600291f963a842941cb33bd85",
         "scenarios/conformance-necromancer-behaviour-805429-metric-delta-intellect.json": "bbba05d31fb4aba9718f26ca0c7a27a361fbb3fd5d5638abacbb6e800c0477bc",
-        "scenarios/conformance-necromancer-behaviour-805674-metric-delta-haste.json": "c14029e2187e25b933354e3b1488cfe77aa169484116fa34e9ac802a65081c74",
+        "scenarios/conformance-necromancer-behaviour-805674-metric-delta-haste.json": "ffc85f966a7e03fba909b1e0589b51ac05b7d1b71c2deec27e735ab2822c9a07",
         "scenarios/conformance-necromancer-behaviour-805674-metric-delta-lasts.json": "ddaf40661697bf02e684744264eef22062feda20190b487aa63cf3f96c336fd8",
+        "scenarios/conformance-necromancer-behaviour-805674-metric-delta-spell-haste.json": "336703fb7b231ebe76769968b00472191b32443f808392d94206f80cb205ba23",
         "scenarios/conformance-necromancer-behaviour-805674-metric-delta-stacks.json": "f4a1f4f1c9dc65f5df8028455cd12368324c1b064be9cf31862ec7e0777c5f81",
         "scenarios/conformance-necromancer-behaviour-805675-metric-delta-applied.json": "e692c623857399d15a81902e5cc7a6aab4090ea8ecf7406f3f83f084eed638e4",
         "scenarios/conformance-necromancer-behaviour-805675-metric-delta-copies.json": "4921fb416076b9c0dc4980ef88f5fb5f2a2f2abf16986f1c5df633c8eb8b6240",
