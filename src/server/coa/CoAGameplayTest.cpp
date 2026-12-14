@@ -1504,6 +1504,7 @@ struct MeleeOutcomes
     uint32 plain = 0;
     uint32 blocked = 0;
     uint64 plainDamage = 0;
+    uint64 critDamage = 0;
     uint64 damage = 0;
     uint32 attackerEntry = 0;
     uint32 avoided = 0;
@@ -2427,7 +2428,10 @@ void ObservePacket(Actor& actor, WorldPacket const& packet)
             ++outcome.avoided;
         outcome.damage += damage;
         if (hitInfo & HITINFO_CRITICALHIT)
+        {
             ++outcome.crits;
+            outcome.critDamage += damage;
+        }
         else if (hitInfo & HITINFO_GLANCING)
             ++outcome.glancing;
         else if (damage)
@@ -6269,7 +6273,7 @@ private:
         }
         if (metric == "pet_melee_swings" || metric == "pet_melee_crits" || metric == "pet_melee_glancing" ||
             metric == "pet_melee_plain_count" || metric == "pet_melee_plain_damage" || metric == "pet_melee_damage" ||
-            metric == "pet_melee_hits" || metric == "pet_melee_blocked")
+            metric == "pet_melee_hits" || metric == "pet_melee_blocked" || metric == "pet_melee_crit_damage")
         {
             Require(unit->IsPlayer(), "Pet melee query needs a player");
             Actor const& actor = _actors.at(step.get<std::string>("actor"));
@@ -6286,6 +6290,7 @@ private:
                     sum.plain += outcome.plain;
                     sum.blocked += outcome.blocked;
                     sum.plainDamage += outcome.plainDamage;
+                    sum.critDamage += outcome.critDamage;
                     sum.damage += outcome.damage;
                 }
             if (metric == "pet_melee_swings")
@@ -6302,6 +6307,8 @@ private:
                 return sum.crits + sum.glancing + sum.plain;
             if (metric == "pet_melee_blocked")
                 return sum.blocked;
+            if (metric == "pet_melee_crit_damage")
+                return double(sum.critDamage);
             return double(sum.plainDamage);
         }
         if (metric == "melee_attack_count" || metric == "melee_damage_count" ||

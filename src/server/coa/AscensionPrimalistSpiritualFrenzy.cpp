@@ -12,6 +12,8 @@
 #include "SpellMgr.h"
 #include "SpellScript.h"
 
+#include <algorithm>
+#include <limits>
 #include <list>
 #include <vector>
 
@@ -30,6 +32,7 @@ struct FrenziedSwing final : DataMap::Base
 {
     ObjectGuid Victim;
     uint32 DamageBeforeMitigation = 0;
+    uint32 DamageAfterArmor = 0;
 };
 
 class primalist_spiritual_frenzy_swing : public UnitScript
@@ -46,6 +49,8 @@ public:
         FrenziedSwing* swing = attacker->CustomData.GetDefault<FrenziedSwing>(FrenziedSwingKey);
         swing->Victim = target->GetGUID();
         swing->DamageBeforeMitigation = damage;
+        swing->DamageAfterArmor = Unit::IsDamageReducedByArmor(attacker->GetMeleeDamageSchoolMask()) ?
+            Unit::CalcArmorReducedDamage(attacker, target, damage, nullptr, 0, BASE_ATTACK) : damage;
     }
 };
 
@@ -104,7 +109,12 @@ class aura_ascension_spiritual_frenzy_pet : public AuraScript
         if (!swing || swing->Victim != victim->GetGUID() || !swing->DamageBeforeMitigation)
             return;
 
-        int32 const damage = int32(swing->DamageBeforeMitigation);
+        uint64 base = swing->DamageBeforeMitigation;
+        DamageInfo const* dealt = event.GetDamageInfo();
+        if ((event.GetHitMask() & PROC_HIT_CRITICAL) && swing->DamageAfterArmor)
+            base = base * (uint64(dealt->GetDamage()) + dealt->GetAbsorb() + dealt->GetResist()) /
+                swing->DamageAfterArmor;
+        int32 const damage = int32(std::min<uint64>(base, std::numeric_limits<int32>::max()));
         pet->CustomData.Erase(FrenziedSwingKey);
         std::list<Unit*> units;
         float radius = pet->GetCombatReach() + NOMINAL_MELEE_RANGE;

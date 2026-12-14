@@ -62,3 +62,7 @@ no `SPELL_ATTR3_IGNORE_CASTER_MODIFIERS`, `SPELL_ATTR6_IGNORE_CASTER_DAMAGE_MODI
 the swing and again to 707370. The Context's reading that a critical swing raises the following 707370 hit (swing
 crit and noncrit ratios 1.536 and 1.534) is not reproduced by a base taken before the crit; the owner may prefer the
 crit included.
+
+Correction (2026-12-14, integration 3): the base includes the swing's critical multiplier, replacing "before the
+swing's critical multiplier" above, because in the live logs a noncritical 707370 hit stands in the same ratio to the
+swing that triggered it whether that swing crit (1.536) or not (1.534), and a critical 707370 doubles again (3.07).

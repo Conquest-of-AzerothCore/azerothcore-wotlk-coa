@@ -7,13 +7,15 @@
     "MaxAffectedTargets of 3 (owner ruling, 2026-12-14: as live). The original victim and two of five other",
     "enemies take one 707370 per damaging swing; the other three and a farther enemy take none, and a struck",
     "extra enemy loses exactly its 707370 damage, so no extra melee swing reaches it. A 707370 hit takes the swing's",
-    "damage before armor and before the swing's critical multiplier as its base (ADR 0028 amendment), then the pet's",
-    "native spell damage done (spell_damage_done at bases 1000 and 2000: done x M + X) and armor once",
-    "(armor_reduced_damage A). That base is the plain swing mean of both windows divided by A",
-    "(pet_melee_plain_damage / pet_melee_plain_count / A), so the expected mean noncritical hit is",
-    "(plain mean / A x M + X) x A. Each talented window renews 707369 after 16 s and lasts 32 s (about 16 swings).",
+    "damage before armor, times the swing's own critical multiplier when the swing crit, as its base (ADR 0028",
+    "amendment), then the pet's native spell damage done (spell_damage_done at bases 1000 and 2000: done x M + X) and",
+    "armor once (armor_reduced_damage A). A non-critical swing's base is the plain swing mean of both windows divided",
+    "by A (pet_melee_plain_damage / pet_melee_plain_count / A); a critical swing's base is its dealt damage divided by",
+    "A (pet_melee_crit_damage / A). Each window's mean base B is the hits-weighted mix of both, and the expected mean",
+    "noncritical hit is (B x M + X) x A. Each talented window renews 707369 after 16 s and lasts 32 s (~16 swings).",
     "Pooled over both windows and the three struck enemies, the actual mean matches it within 6% (707370 crits are",
-    "filtered out). Broken (base after armor, crits included): about A lower on an armored target.",
+    "filtered out). Broken (base after armor): about A lower on an armored target. Broken (base before the swing's",
+    "crit): lower by the crit share of the swing bases, which this test separates only when swings crit often.",
     "Baseline, expiry and talent removal cast no 707370. After checking each native Primal Shred application, wait",
     "for its bleed and buff to expire before seeding a separate window; health deltas then contain only pet damage."
   ],
@@ -1353,6 +1355,18 @@
       "save_as": "first_plain_damage0"
     },
     {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "pet_melee_crits",
+      "save_as": "first_crits0"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "pet_melee_crit_damage",
+      "save_as": "first_crit_damage0"
+    },
+    {
       "action": "set_aura",
       "actor": "primalist",
       "pet": true,
@@ -1643,6 +1657,20 @@
       "metric": "pet_melee_plain_damage",
       "relative_to": "first_plain_damage0",
       "save_as": "first_plain_damage"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "pet_melee_crits",
+      "relative_to": "first_crits0",
+      "save_as": "first_crits"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "pet_melee_crit_damage",
+      "relative_to": "first_crit_damage0",
+      "save_as": "first_crit_damage"
     },
     {
       "action": "snapshot",
@@ -2148,6 +2176,18 @@
       "save_as": "high_plain_damage0"
     },
     {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "pet_melee_crits",
+      "save_as": "high_crits0"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "pet_melee_crit_damage",
+      "save_as": "high_crit_damage0"
+    },
+    {
       "action": "set_aura",
       "actor": "primalist",
       "pet": true,
@@ -2438,6 +2478,20 @@
       "metric": "pet_melee_plain_damage",
       "relative_to": "high_plain_damage0",
       "save_as": "high_plain_damage"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "pet_melee_crits",
+      "relative_to": "high_crits0",
+      "save_as": "high_crits"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "pet_melee_crit_damage",
+      "relative_to": "high_crit_damage0",
+      "save_as": "high_crit_damage"
     },
     {
       "action": "snapshot",
