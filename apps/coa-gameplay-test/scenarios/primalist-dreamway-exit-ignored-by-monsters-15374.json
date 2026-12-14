@@ -7,7 +7,7 @@
     "Dreamway: Seradane 804741 (Spell.dbc) carries Effect2 APPLY_AURA SPELL_AURA_MOD_FACTION to faction template 14 on the caster, with DurationIndex 0 and AuraInterruptFlags CHANGE_MAP. The fork turns that effect into a dummy aura with SpellDuration 18 (20000 ms), kept across the map change, so the faction and UNIT_FLAG_PLAYER_CONTROLLED stay as they are.",
     "Creature::CanStartAttack refuses proximity aggro against a player carrying the aura, unless the creature is player-controlled, a guard or already in combat with that player.",
     "Verdantine Boughguard 12477 (level 62, faction template 50: monster group, hostile to players) is the creature at the Seradane landing. It is summoned 6 yards from the arrival point, inside its aggro radius (20 yards detection minus the level difference of -2, and never under 5 yards, Creature::GetAggroRange).",
-    "Control: a player who arrives at the same point by an ordinary teleport is attacked at once. The Primalist arrives by the Dreamway teleport: the aura is present with at most 20000 ms left, faction and the player-controlled flag equal the values before the cast, a fresh Boughguard does not attack while the aura lasts even after the player moves, the aura is gone within 20 s, and the same Boughguard then attacks after the player moves again.",
+    "Control: a player who arrives at the same point by an ordinary teleport is attacked at once. The Primalist arrives by the Dreamway teleport: the aura is present with 19000 to 20000 ms left on arrival (its timer does not run during the transfer: 19978 ms read in two runs of 2026-12-14, one second of tolerance), so a shorter aura fails, faction and the player-controlled flag equal the values before the cast, a fresh Boughguard does not attack while the aura lasts even after the player moves, after the next 5 s of waits the aura ends within 16 s (the 15 s it has left plus one second), so a longer aura fails, and the same Boughguard then attacks after the player moves again.",
     "The large health pools only prevent fixture deaths."
   ],
   "timeout_ms": 150000,
@@ -34,7 +34,7 @@
     { "action": "assert", "label": "At Seradane, x", "actor": "primalist", "metric": "position_x", "min": 795, "max": 805 },
     { "action": "assert", "label": "At Seradane, y", "actor": "primalist", "metric": "position_y", "min": -4000, "max": -3990 },
     { "action": "assert", "label": "The Dreamway aura survived the map change", "actor": "primalist", "metric": "aura", "spell": 804741, "equals": 1 },
-    { "action": "assert", "label": "With about 20 seconds left", "actor": "primalist", "metric": "aura_duration_ms", "spell": 804741, "min": 12000, "max": 20000 },
+    { "action": "assert", "label": "With 20 seconds left, one second of tolerance", "actor": "primalist", "metric": "aura_duration_ms", "spell": 804741, "min": 19000, "max": 20000 },
     { "action": "assert", "label": "The faction is unchanged", "actor": "primalist", "metric": "faction", "relative_to": "faction_before", "equals": 0 },
     { "action": "assert", "label": "The Primalist is still player-controlled", "actor": "primalist", "metric": "unit_flag_set", "target": "primalist", "field": 1, "mask": 8, "equals": 1 },
     { "action": "set_health", "label": "A pool that survives the elite", "actor": "primalist", "value": 100000, "maximum": 100000 },
@@ -47,7 +47,7 @@
     { "action": "assert", "label": "The Boughguard is not in combat", "actor": "boughguard", "metric": "combat", "equals": 0 },
     { "action": "assert", "label": "Nor is the Primalist", "actor": "primalist", "metric": "combat", "equals": 0 },
     { "action": "assert", "label": "The faction is still unchanged", "actor": "primalist", "metric": "faction", "relative_to": "faction_before", "equals": 0 },
-    { "action": "assert", "label": "The aura ends within its 20 seconds", "actor": "primalist", "metric": "aura", "spell": 804741, "equals": 0, "within_ms": 20000 },
+    { "action": "assert", "label": "The aura ends within the 15 seconds it has left, one second of tolerance", "actor": "primalist", "metric": "aura", "spell": 804741, "equals": 0, "within_ms": 16000 },
     { "action": "relocate", "label": "The Primalist steps back", "actor": "primalist", "dx": -2 },
     { "action": "assert", "label": "The same Boughguard now attacks the Primalist", "actor": "boughguard", "metric": "victim", "target": "primalist", "equals": 1, "within_ms": 5000 }
   ]
