@@ -33,3 +33,22 @@ the normal references.
   the caster is already flagged; the exit runs normally when its references end.
 - Scenario `primalist-primal-rush-combat-on-cast-14993` (new). No class 31 conformance entry asserted combat state.
 - The 5 s window is the engine timer; the video only bounds it at about 5 to 6 s.
+
+## Amendment (2026-12-14, review 2)
+
+The decision stands; its mechanics are corrected and completed.
+
+- The hold arms only for a cast that selected no enemy. Primal Rush is a delayed spell (Speed 100), but
+  `Spell::HandleLaunchPhase` runs in `Spell::_cast` before `AfterCast` and calls `SetInCombatWith` for every selected
+  non-friendly target (Primal Rush has neither `SPELL_ATTR1_NO_THREAT` nor `SPELL_ATTR3_SUPPRESS_TARGET_PROCS`), so a
+  rush at an enemy already holds a combat reference, entered through the normal path, when the script checks.
+- A fight that starts inside the hold now enters combat normally. `CombatManager::UpdateOwnerCombatState` also runs
+  its enter path (`AtEnterCombat`, `AtEngage`, `OnPlayerEnterCombat`) when the owner is flagged in combat only by
+  `m_CombatTimer`, and clears that timer. Only this hold sets a non-zero `m_CombatTimer` in the tree, so no other
+  unit's combat changes. The second consequence above no longer holds.
+- The hold cannot outlive its causes: a same-map teleport (`Player::TeleportTo` -> `CombatStop` ->
+  `SuppressPvPCombat` -> `UpdateOwnerCombatState`) and death (`Unit::setDeathState` -> `CombatStop`) end it at once.
+- The hold's own end runs `ClearInCombat` and `AtExitCombat` (leave-combat auras, `OnUnitExitCombat`), but not
+  `OnPlayerLeaveCombat`, which only `UpdateOwnerCombatState` fires.
+- The scenario adds a rush that hits an enemy (Corpse Runner 84015 is removed on entering combat) and a golem that
+  engages the caster inside an empty rush's hold (the Ancestral Keg drink 570762 is removed, combat outlasts the 5 s).

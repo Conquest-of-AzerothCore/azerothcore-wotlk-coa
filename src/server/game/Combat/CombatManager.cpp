@@ -427,11 +427,14 @@ void CombatManager::PurgeReference(ObjectGuid const& guid, bool pvp)
 bool CombatManager::UpdateOwnerCombatState() const
 {
     bool const combatState = HasCombat();
-    if (combatState == _owner->IsInCombat())
+    // A unit held in combat without references by its combat timer (Unit::Update) still enters this combat normally.
+    bool const replacesTimedCombat = combatState && _owner->IsInCombat() && _owner->GetCombatTimer();
+    if (combatState == _owner->IsInCombat() && !replacesTimedCombat)
         return false;
 
     if (combatState)
     {
+        _owner->SetCombatTimer(0);
         _owner->SetUnitFlag(UNIT_FLAG_IN_COMBAT);
         _owner->AtEnterCombat();
         if (!_owner->IsCreature())

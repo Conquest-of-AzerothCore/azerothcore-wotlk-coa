@@ -1,23 +1,54 @@
 {
   "schema": 1,
-  "name": "Primal Rush puts the caster in combat without a target (#14993)",
+  "name": "Primal Rush puts the caster in combat without a target, and a real fight still enters normally (#14993)",
   "contract": [
     "Owner ruling, 2026-12-14: casting Primal Rush puts the caster in combat even with no target hit. Primal Rush",
-    "502724 starts combat in the engine only through a hostile hit (Spell::DoSpellHitOnUnit), so a cast into an",
-    "empty line left the caster out of combat. The chain script now sets UNIT_FLAG_IN_COMBAT after the cast when the",
-    "caster has no combat reference and ends it after PvPCombatReference::PVP_COMBAT_TIMEOUT (5000 ms,",
-    "CombatManager.h), the engine's combat timer; the live video showed the combat icon for about 5 to 6 s (frames",
-    "0:35 to 0:40 at 1 fps). No creature is spawned, so nothing can be hit (spell_damage_count stays 0).",
-    "Expected: combat 1 within 0.5 s and still 1 at 3.5 s, then 0 by 6.5 s (the 5 s timer, with one world step of",
-    "slack on each side). Broken: combat stays 0. A recast 3 s into the window restarts the 5 s timer."
+    "502724 engages only hostile units it targets: Spell::HandleLaunchPhase gives the caster a combat reference with",
+    "each selected enemy at launch, before AfterCast. With no enemy selected the chain script sets UNIT_FLAG_IN_COMBAT",
+    "and m_CombatTimer and ends that hold after PvPCombatReference::PVP_COMBAT_TIMEOUT (5000 ms, CombatManager.h); the",
+    "live video showed the combat icon for about 5 to 6 s (frames 0:35 to 0:40 at 1 fps).",
+    "Empty casts (facing +x, golems on -x and -y): combat 1 within 0.5 s and still 1 at 3.5 s, 0 by 6.5 s; a recast",
+    "3 s in restarts the 5 s. Broken: combat stays 0.",
+    "Enter-combat hooks are read through PlayerScript::OnPlayerEnterCombat consumers: Corpse Runner 84015 (removed by",
+    "AscensionDungeonRelease; its AuraInterruptFlags hold no cast, move or self-hit bit) and the Ancestral Keg drink",
+    "570762 (removed by AscensionBarbarianCompletion; AuraInterruptFlags 8 = MOVE only, no damage bit).",
+    "A rush that hits the golem on -x enters combat through the engine: Corpse Runner is gone right after the cast.",
+    "Primal Rush is DmgClass magic (Spell.dbc); spell_hit_rating 100000 removes its misses.",
+    "A golem engaging the caster inside an empty rush's hold must also enter combat normally. The caster walks back",
+    "to the golem (a teleport ends combat), the keg aura is set, and it is gone once the golem engages (broken:",
+    "CombatManager::UpdateOwnerCombatState returned early for an already flagged caster, so the aura stayed); the",
+    "fight keeps the caster in combat past the hold's 5 s."
   ],
-  "timeout_ms": 60000,
+  "timeout_ms": 90000,
   "players": [
     {
       "id": "primalist",
       "race": 1,
       "class": 31,
-      "level": 60
+      "level": 60,
+      "spell_hit_rating": 100000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "hit_target",
+      "owner": "primalist",
+      "entry": 36,
+      "level": 60,
+      "health": 500000,
+      "dx": -6,
+      "dy": 0,
+      "stationary": true
+    },
+    {
+      "id": "attacker",
+      "owner": "primalist",
+      "entry": 36,
+      "level": 60,
+      "health": 500000,
+      "dx": 0,
+      "dy": -3,
+      "stationary": true
     }
   ],
   "steps": [
@@ -64,10 +95,20 @@
     },
     {
       "action": "assert",
-      "label": "Control: the rush hit nothing",
+      "label": "Control: the empty rush hit neither golem",
       "actor": "primalist",
       "metric": "spell_damage_count",
       "spell": 502724,
+      "equals": 0,
+      "target": "hit_target"
+    },
+    {
+      "action": "assert",
+      "label": "Control: the empty rush did not hit the attacker golem",
+      "actor": "primalist",
+      "metric": "spell_damage_count",
+      "spell": 502724,
+      "target": "attacker",
       "equals": 0
     },
     {
@@ -139,6 +180,258 @@
       "metric": "combat",
       "equals": 0,
       "within_ms": 3000
+    },
+    {
+      "action": "teleport",
+      "actor": "primalist",
+      "map": 0,
+      "x": -9617.06,
+      "y": -288.949,
+      "z": 57.3053,
+      "o": 3.14159
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "primalist",
+      "spell": 502724
+    },
+    {
+      "action": "assert",
+      "label": "Fixture: out of combat before the rush that hits an enemy",
+      "actor": "primalist",
+      "metric": "combat",
+      "equals": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "primalist",
+      "spell": 84015,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "Fixture: the caster holds Corpse Runner",
+      "actor": "primalist",
+      "metric": "aura",
+      "spell": 84015,
+      "equals": 1
+    },
+    {
+      "action": "cast",
+      "actor": "primalist",
+      "spell": 502724
+    },
+    {
+      "action": "assert",
+      "label": "Facing the golem: Primal Rush is cast",
+      "actor": "primalist",
+      "metric": "cast_failure",
+      "spell": 502724,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: a rush at an enemy enters combat through the engine (Corpse Runner removed on entering combat)",
+      "actor": "primalist",
+      "metric": "aura",
+      "spell": 84015,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "The rush at an enemy keeps the caster in combat",
+      "actor": "primalist",
+      "metric": "combat",
+      "equals": 1
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "Control: the rush hit the golem once",
+      "actor": "primalist",
+      "metric": "spell_damage_count",
+      "spell": 502724,
+      "target": "hit_target",
+      "equals": 1
+    },
+    {
+      "action": "teleport",
+      "actor": "primalist",
+      "map": 0,
+      "x": -9625.06,
+      "y": -288.949,
+      "z": 57.3053,
+      "o": 3.14159
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "attack_nearby",
+      "label": "Kill the golem the rush hit (2 yd away; the attacker golem is about 8.5 yd away)",
+      "actor": "primalist",
+      "entry": 36,
+      "radius": 5,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "label": "Control: the attacker golem is still alive",
+      "actor": "attacker",
+      "metric": "alive",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "With its only enemy dead the caster leaves combat well before 5 s after the rush",
+      "actor": "primalist",
+      "metric": "combat",
+      "equals": 0,
+      "within_ms": 1000
+    },
+    {
+      "action": "teleport",
+      "actor": "primalist",
+      "map": 0,
+      "x": -9617.06,
+      "y": -288.949,
+      "z": 57.3053,
+      "o": 1.5708
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "primalist",
+      "spell": 502724
+    },
+    {
+      "action": "cast",
+      "actor": "primalist",
+      "spell": 502724
+    },
+    {
+      "action": "assert",
+      "label": "Facing +y: Primal Rush is cast",
+      "actor": "primalist",
+      "metric": "cast_failure",
+      "spell": 502724,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "The empty rush puts the caster in combat",
+      "actor": "primalist",
+      "metric": "combat",
+      "equals": 1,
+      "within_ms": 500
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "Control: the rush facing +y did not hit the attacker golem",
+      "actor": "primalist",
+      "metric": "spell_damage_count",
+      "spell": 502724,
+      "target": "attacker",
+      "equals": 0
+    },
+    {
+      "action": "relocate_to_creature",
+      "label": "Walk back to the attacker golem inside the hold (a teleport would end combat)",
+      "actor": "primalist",
+      "entry": 36,
+      "radius": 40
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "Still inside the empty rush's hold",
+      "actor": "primalist",
+      "metric": "combat",
+      "equals": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "primalist",
+      "spell": 570762,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "Control: inside the hold, standing still, the keg aura stays",
+      "actor": "primalist",
+      "metric": "aura",
+      "spell": 570762,
+      "equals": 1
+    },
+    {
+      "action": "creature_attack",
+      "label": "A golem engages the caster inside the hold",
+      "actor": "attacker",
+      "target": "primalist"
+    },
+    {
+      "action": "creature_attack",
+      "label": "... and stops swinging at once",
+      "actor": "attacker",
+      "stop": true
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the fight that starts inside the hold enters combat normally (keg aura removed)",
+      "actor": "primalist",
+      "metric": "aura",
+      "spell": 570762,
+      "equals": 0,
+      "within_ms": 1000
+    },
+    {
+      "action": "creature_attack",
+      "label": "The golem attacks the caster again",
+      "actor": "attacker",
+      "target": "primalist"
+    },
+    {
+      "action": "wait",
+      "ms": 4500
+    },
+    {
+      "action": "assert",
+      "label": "More than 5 s after the empty rush the real fight keeps the caster in combat",
+      "actor": "primalist",
+      "metric": "combat",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "Control: the golem's swings reach the caster",
+      "actor": "primalist",
+      "metric": "melee_attacks_taken",
+      "target": "attacker",
+      "min": 1
+    },
+    {
+      "action": "creature_attack",
+      "label": "Stop the golem",
+      "actor": "attacker",
+      "stop": true
     }
   ],
   "location": {
