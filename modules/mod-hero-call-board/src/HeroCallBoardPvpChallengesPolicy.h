@@ -33,7 +33,7 @@ inline constexpr std::uint32_t WIN_STREAK_TARGET = 3;
 inline constexpr std::uint32_t HIGH_RISK_STREAK_TARGET = 5;
 inline constexpr std::size_t VICTIM_SLOTS = 5;
 
-inline constexpr char const* SETTING_SOURCE = "mod-hero-call-board-pvp";
+inline constexpr char const* SETTING_SOURCE = "core.hero_call_board_pvp";
 inline constexpr std::uint32_t SETTING_CLASS_MASK = 0;
 inline constexpr std::uint32_t SETTING_WIN_STREAK = 1;
 inline constexpr std::uint32_t SETTING_HIGH_RISK_VICTIMS = 2;

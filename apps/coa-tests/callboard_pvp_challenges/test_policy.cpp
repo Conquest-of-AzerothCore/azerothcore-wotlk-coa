@@ -2,6 +2,7 @@
 #include <bit>
 #include <cassert>
 #include <iostream>
+#include <string_view>
 
 namespace
 {
@@ -99,6 +100,11 @@ void VictimSlotsHoldFiveDistinctVictims()
     assert(!slots.Add(3));
     assert(!slots.Add(0));
 }
+
+void SettingsSourceSurvivesDisabledPlayerSettings()
+{
+    assert(std::string_view(SETTING_SOURCE).starts_with("core."));
+}
 }
 
 int main()
@@ -111,6 +117,7 @@ int main()
     StoredKeysKeepBotsApartFromAccounts();
     HighRiskKillsNeedBothRulesetsOpenWorldAndHonor();
     VictimSlotsHoldFiveDistinctVictims();
+    SettingsSourceSurvivesDisabledPlayerSettings();
     std::cout << "callboard pvp challenge policy: ok\n";
     return 0;
 }
