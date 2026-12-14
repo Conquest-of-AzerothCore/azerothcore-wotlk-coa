@@ -62,6 +62,16 @@
       "distance": 2
     },
     {
+      "action": "assert",
+      "label": "The shrine of the shore is 1.5 times its model's size",
+      "actor": "raider",
+      "metric": "nearby_gameobject_scale",
+      "entry": 978080,
+      "min": 1.49,
+      "max": 1.51,
+      "within_ms": 3000
+    },
+    {
       "action": "use_gameobject",
       "actor": "raider",
       "entry": 978080
@@ -333,6 +343,52 @@
       "metric": "nearby_gameobject_count",
       "entry": 978081,
       "max": 0
+    },
+    {
+      "action": "summon_gameobject",
+      "actor": "raider",
+      "entry": 978082,
+      "distance": 2
+    },
+    {
+      "action": "use_gameobject",
+      "actor": "raider",
+      "entry": 978082
+    },
+    {
+      "action": "assert",
+      "label": "The exit shrine returns the player to Feralas",
+      "actor": "raider",
+      "metric": "map_id",
+      "equals": 1,
+      "within_ms": 8000
+    },
+    {
+      "action": "assert",
+      "label": "The player lands on the sea floor, not on the rocks above",
+      "actor": "raider",
+      "metric": "position_z",
+      "min": -154,
+      "max": -151.5,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "The player lands east of the shrine (x)",
+      "actor": "raider",
+      "metric": "position_x",
+      "min": -4743.5,
+      "max": -4741.5,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "The player lands east of the shrine (y)",
+      "actor": "raider",
+      "metric": "position_y",
+      "min": 2698.7,
+      "max": 2700.7,
+      "within_ms": 3000
     }
   ]
 }
