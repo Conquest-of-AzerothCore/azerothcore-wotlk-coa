@@ -91,7 +91,7 @@ class aura_ascension_pyromancer_event : public AuraScript
         case 704800:
             return periodic && Chance(player, id);
         case 704801:
-            return damage && critical && !periodic && Spender(info);
+            return damage && critical && !periodic && (Spender(info) || (info && info->Id == 680371));
         case 704855:
             return healing && info && Any(info, {800806, 803819});
         case 706464:

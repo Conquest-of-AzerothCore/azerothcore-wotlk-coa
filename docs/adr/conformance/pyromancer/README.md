@@ -55,6 +55,7 @@ to 1658.
 | [0045](0045-pyromancer-draconic-invocation-embers-are-not-generated-embers.md) | Draconic Invocation's Embers are not generated Embers | accepted; server fix F45 (Q-py-11 A) |
 | [0046](0046-pyromancer-fired-up-and-arsonist-reach-every-ember-spender.md) | Fired Up! and Arsonist reach every Ember spender | accepted; server fix F46 (Q-py-12 A) |
 | [0047](0047-pyromancer-inferno-counts-the-whole-critical-heal.md) | Inferno counts the whole critical heal | accepted; issue #15772 |
+| [0048](0048-pyromancer-scorched-reaches-the-ignis-ultimatus-hit.md) | Scorched reaches the Ignis Ultimatus hit | accepted; issue #15694 |
 
 ## Count of record
 
