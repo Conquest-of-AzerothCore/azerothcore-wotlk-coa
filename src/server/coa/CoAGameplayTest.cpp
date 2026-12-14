@@ -5,6 +5,7 @@
 
 #include "AscensionReaperTalents.h"
 #include "AccountMgr.h"
+#include "ArenaSeasonMgr.h"
 #include "ArenaTeam.h"
 #include "ArenaTeamMgr.h"
 #include "AscensionBattlegroundCatchUp.h"
@@ -634,6 +635,27 @@ bool RunConsoleCommand(std::string const& command, std::string& output)
     });
     return handler.ParseCommands(command) && !handler.HasSentErrorMessage();
 }
+
+class ArenaSeasonOverride
+{
+public:
+    ArenaSeasonOverride() : _original(sArenaSeasonMgr->GetSeasonState()) { }
+    ArenaSeasonOverride(ArenaSeasonOverride const&) = delete;
+    ArenaSeasonOverride& operator=(ArenaSeasonOverride const&) = delete;
+
+    ~ArenaSeasonOverride()
+    {
+        sArenaSeasonMgr->SetSeasonState(_original, false);
+    }
+
+    void Set(bool active)
+    {
+        sArenaSeasonMgr->SetSeasonState(active ? ARENA_SEASON_STATE_IN_PROGRESS : ARENA_SEASON_STATE_DISABLED, false);
+    }
+
+private:
+    ArenaSeasonState const _original;
+};
 
 class ConsoleRestores
 {
@@ -9422,6 +9444,14 @@ private:
             Require(handled, "Console command failed: " + output);
             return;
         }
+        if (action == "arena_season")
+        {
+            if (!_arenaSeason)
+                _arenaSeason.emplace();
+
+            _arenaSeason->Set(step.get<bool>("active"));
+            return;
+        }
         if (action == "game_event")
         {
             _gameEvents.Set(step.get<uint16>("event"), step.get<bool>("active"));
@@ -11295,6 +11325,7 @@ private:
     std::optional<EconomyLogConfig> _economyLog;
     std::optional<EconomyLogKeepDays> _economyLogKeepDays;
     GameEventStates _gameEvents;
+    std::optional<ArenaSeasonOverride> _arenaSeason;
     ConsoleRestores _consoleRestores;
     std::optional<PlacementAuditTotals> _placementAudit;
 };

@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "Hero's Call Board: PvP challenges sit on the PvP tab and High-Risk challenges on the High-Risk tab",
-  "contract": "At the Stormwind Hero's Call Board (402000) a level-60 hero's PvP Quests category lists the PvP challenges 101100 (Battlefield Reaper), 101101 (Know Your Enemy), 101102 (Unbroken Banner) and the skirmish Proving Grounds dailies 865003 and 866001, but not the High-Risk challenges 101103 and 101104. With the High-Risk ruleset aura 1004019 the board adds a fourth category; 101103 and 101104 are listed there and still not under PvP, and the PvP challenge 101100 is not on the High-Risk tab.",
+  "contract": "At the Stormwind Hero's Call Board (402000) a level-60 hero's PvP Quests category lists the PvP challenges 101100 (Battlefield Reaper), 101101 (Know Your Enemy), 101102 (Unbroken Banner) and the skirmish Proving Grounds dailies 865003 and 866001, but not the High-Risk challenges 101103 and 101104. With the High-Risk ruleset aura 1004019 the board adds a fourth category; 101103 and 101104 are listed there and still not under PvP, and the ordinary PvP offers stay visible under PvP, and 101100, 101101 and 101102 are not on the High-Risk tab.",
   "timeout_ms": 120000,
   "players": [
     {
@@ -141,6 +141,46 @@
     },
     {
       "action": "assert",
+      "label": "PvP still lists quest 101100 with High-Risk active",
+      "actor": "hero",
+      "metric": "quest_menu_has",
+      "quest": 101100,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "PvP still lists quest 101101 with High-Risk active",
+      "actor": "hero",
+      "metric": "quest_menu_has",
+      "quest": 101101,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "PvP still lists quest 101102 with High-Risk active",
+      "actor": "hero",
+      "metric": "quest_menu_has",
+      "quest": 101102,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "PvP still lists quest 865003 with High-Risk active",
+      "actor": "hero",
+      "metric": "quest_menu_has",
+      "quest": 865003,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "PvP still lists quest 866001 with High-Risk active",
+      "actor": "hero",
+      "metric": "quest_menu_has",
+      "quest": 866001,
+      "equals": 1
+    },
+    {
+      "action": "assert",
       "label": "High-Risk quest 101103 stays off the PvP tab",
       "actor": "hero",
       "metric": "quest_menu_has",
@@ -185,10 +225,26 @@
     },
     {
       "action": "assert",
-      "label": "The PvP challenges stay off the High-Risk tab",
+      "label": "The High-Risk tab omits quest 101100",
       "actor": "hero",
       "metric": "quest_menu_has",
       "quest": 101100,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "The High-Risk tab omits quest 101101",
+      "actor": "hero",
+      "metric": "quest_menu_has",
+      "quest": 101101,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "The High-Risk tab omits quest 101102",
+      "actor": "hero",
+      "metric": "quest_menu_has",
+      "quest": 101102,
       "equals": 0
     }
   ]

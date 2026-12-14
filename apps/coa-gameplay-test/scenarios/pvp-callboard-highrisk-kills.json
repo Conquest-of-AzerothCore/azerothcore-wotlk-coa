@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "name": "Call Board PvP challenges: High-Risk Hunter and High-Risk Rampage count different High-Risk victims",
-  "contract": "High-Risk Hunter (101103) asks for honorable killing blows on 5 different players in High-Risk (credit 101005), High-Risk Rampage (101104) for 5 different High-Risk victims without dying (credit 101006). Both count only while killer and victim carry the High-Risk aura 1004019 in the open world. A victim is its account, so two characters of one account are one victim; a bot victim is its character. The victims are stored in the player setting core.hero_call_board_pvp, indices 2..6 for Hunter and 7..11 for Rampage. The killer's death clears the Rampage victims and keeps Hunter progress; a finished Rampage clears its victims. The victim outside High-Risk is flagged through War Mode (1004119) instead. A killing blow by a pet does not count: a Warlock's Imp kills a High-Risk player and the Warlock gains nothing. All fixtures are level 60 on opposite factions, so every killing blow is an honorable kill (Player::RewardHonor), which fires PLAYERHOOK_ON_HONORABLE_KILLING_BLOW.",
+  "contract": "High-Risk Hunter (101103) asks for honorable killing blows on 5 different players in High-Risk (credit 101005), High-Risk Rampage (101104) for 5 different High-Risk victims without dying (credit 101006). Both allow credit in an ordinary raid group and count only while killer and victim carry the High-Risk aura 1004019 in the open world. A victim is its account, so two characters of one account are one victim; a bot victim is its character. The victims are stored in the player setting core.hero_call_board_pvp, indices 2..6 for Hunter and 7..11 for Rampage. The killer's death clears the Rampage victims and keeps Hunter progress; a finished Rampage clears its victims. The victim outside High-Risk is flagged through War Mode (1004119) instead. A killing blow by a pet does not count: a Warlock's Imp kills a High-Risk player and the Warlock gains nothing. All fixtures are level 60 on opposite factions, so every killing blow is an honorable kill (Player::RewardHonor), which fires PLAYERHOOK_ON_HONORABLE_KILLING_BLOW.",
   "timeout_ms": 600000,
   "location": {
     "map": 0,
@@ -95,6 +95,13 @@
       "action": "wait",
       "label": "Let the fixture settle",
       "ms": 2000
+    },
+    {
+      "action": "group",
+      "label": "Place both High-Risk quest holders in an ordinary raid",
+      "actor": "k",
+      "target": "d",
+      "raid": true
     },
     {
       "action": "teleport",
@@ -455,6 +462,23 @@
       "min": 1
     },
     {
+      "action": "assert",
+      "label": "Hunter stores the slain player before d dies",
+      "actor": "d",
+      "metric": "player_setting",
+      "source": "core.hero_call_board_pvp",
+      "index": 2,
+      "min": 1
+    },
+    {
+      "action": "snapshot",
+      "actor": "d",
+      "metric": "player_setting",
+      "source": "core.hero_call_board_pvp",
+      "index": 2,
+      "save_as": "hunter_victim"
+    },
+    {
       "action": "die",
       "label": "d dies",
       "actor": "d"
@@ -470,6 +494,16 @@
       "metric": "player_setting",
       "source": "core.hero_call_board_pvp",
       "index": 7,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Dying preserves the stored Hunter victim",
+      "actor": "d",
+      "metric": "player_setting",
+      "source": "core.hero_call_board_pvp",
+      "index": 2,
+      "relative_to": "hunter_victim",
       "equals": 0
     },
     {

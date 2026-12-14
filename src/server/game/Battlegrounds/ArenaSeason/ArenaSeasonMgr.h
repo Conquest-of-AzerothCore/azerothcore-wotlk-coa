@@ -103,7 +103,7 @@ public:
     void ChangeCurrentSeason(uint8 season);
     uint8 GetCurrentSeason() { return _currentSeason; }
 
-    void SetSeasonState(ArenaSeasonState state);
+    void SetSeasonState(ArenaSeasonState state, bool persist = true);
     ArenaSeasonState GetSeasonState() { return _currentSeasonState; }
 
     // Season completion functions

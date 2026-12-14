@@ -950,6 +950,11 @@
       "ms": 3000
     },
     {
+      "action": "arena_season",
+      "label": "Enable rated matchmaking for this case",
+      "active": true
+    },
+    {
       "action": "client_packet",
       "label": "a1 joins the rated 2v2 solo queue",
       "actor": "a1",
@@ -1221,6 +1226,42 @@
       "index": 0,
       "equals": 1,
       "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "Rated 2v2 does not count toward 3v3 skirmishes for a1",
+      "actor": "a1",
+      "metric": "quest_objective_count",
+      "quest": 865003,
+      "index": 0,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Rated 2v2 does not count toward 3v3 skirmishes for a2",
+      "actor": "a2",
+      "metric": "quest_objective_count",
+      "quest": 865003,
+      "index": 0,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Rated 2v2 does not count toward 3v3 skirmishes for h1",
+      "actor": "h1",
+      "metric": "quest_objective_count",
+      "quest": 865003,
+      "index": 0,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Rated 2v2 does not count toward 3v3 skirmishes for h2",
+      "actor": "h2",
+      "metric": "quest_objective_count",
+      "quest": 865003,
+      "index": 0,
+      "equals": 0
     },
     {
       "action": "assert",
