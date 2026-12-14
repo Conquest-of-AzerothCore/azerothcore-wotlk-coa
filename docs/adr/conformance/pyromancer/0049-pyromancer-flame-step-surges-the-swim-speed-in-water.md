@@ -25,10 +25,10 @@ The second option. `PyromancerState` keeps `surgeMove` beside `surgeMs` and `sur
 from that type's own speed, as before.
 
 Regression: `scenarios/pyromancer-flame-step-swimming-dash-13794.json`: on dry land a moving cast raises the run speed
-rate above 1.5 times its own and leaves the swim speed rate; in deep water, after a swimming forward movement
-heartbeat, a cast raises the swim speed rate above 1.5 times its own, leaves the run speed rate, and the swim speed
-rate is restored after the surge. The harness has no client to move the character, so the distance travelled in water
-is not measured.
+rate by at least 1.5 over its own and leaves the swim speed rate; in deep water, after a swimming forward movement
+heartbeat, a cast raises the swim speed rate by at least 1.5 over its own, leaves the run speed rate, and the swim speed
+rate is restored after the surge. The harness has no client to move the character, so the distance travelled in water is
+not measured.
 
 ## Consequences
 

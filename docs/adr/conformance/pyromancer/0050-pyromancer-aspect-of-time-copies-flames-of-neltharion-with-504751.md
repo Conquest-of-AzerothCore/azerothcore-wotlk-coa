@@ -11,6 +11,9 @@ additional time for `$s1%` of the damage dealt. Damage dealt in this way can tri
 times." Spell.dbc has two copy spells with the same attributes, school mask and effect: Echo of Nozdormu (Aspect of
 Time) 503864 (SpellVisual 2345, Speed 35) and Flames of Neltharion (Aspect of Time) 504751 (no visual, Speed 0).
 `AspectChain` cast 503864 for every copy, so the copies of Flames of Neltharion showed the Echo missile.
+Their SpellFamilyFlags[0] differ (503864 0x10000000, 504751 0x04000000): Ember Skin 504396 (effects 0 and 2) and
+Overheat (Cleansing Flames) 520027 (effect 1) reach 504751 but not 503864, with critical chance and cost modifiers that
+do nothing on a copy (CANT_CRIT, triggered without cost); Lifebringer's Blessing 707479 (0x14000000) covers both.
 
 Archived live logs (`coa-history spell 504751`): 1,135 `SPELL_DAMAGE` events of 504751 in 11 logs, none critical;
 live used 504751 for the copies of Flames of Neltharion and 503864 for those of Echo of Nozdormu.
