@@ -26,6 +26,8 @@
 - `chance_token` may be a literal `<n>%`. `proc_chance` then requires the tooltip it reads (streamed text first) to
   contain `<n>% chance` and uses `<n>` as the base chance; modifiers and per-stack terms apply as before.
 - Only the plain chance kind takes a literal; `applied_by` percent tokens and `chance_reduction` are unchanged.
+- The judge follows the same rule: `compare.py` `stated_chance` reads a literal `chance_token` through the
+  generator's `literal_chance`, so a literal chance is judged against the value the generator expected.
 
 ## Consequences
 
