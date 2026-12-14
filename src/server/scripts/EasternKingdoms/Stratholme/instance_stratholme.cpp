@@ -55,6 +55,16 @@ Position const MindlessUndeadPos = { 3941.75f, -3393.06f, 119.70f, 0.0f };
 Position const BarthilasPos = { 4068.74f, -3535.97f, 122.825f, 2.478367567062377929f };
 Position const SlaughterPos = { 4032.20f, -3378.06f, 119.75f, 4.67f };
 
+enum AshariCrystalSpawns
+{
+    SPAWN_ASHARI_CRYSTAL_BARONESS       = 53955,
+    SPAWN_ASHARI_CRYSTAL_NERUBENKAN     = 53968,
+    SPAWN_ASHARI_CRYSTAL_MALEKI         = 53963
+};
+
+// Reaches the five Thuzadin Acolytes of the crystal's own ziggurat, not the lone courtyard acolyte
+float const AshariCrystalAcolyteRange = 60.0f;
+
 // uint32 m_uiGateTrapTimers[2][3] = { {0,0,0}, {0,0,0} };
 
 class instance_stratholme : public InstanceMapScript
@@ -133,6 +143,22 @@ public:
                     break;
                 case NPC_BARTHILAS:
                     _barthilasGUID = creature->GetGUID();
+                    break;
+                case NPC_ASHARI_CRYSTAL:
+                    switch (creature->GetSpawnId())
+                    {
+                        case SPAWN_ASHARI_CRYSTAL_BARONESS:
+                            _ashariCrystalGUID1 = creature->GetGUID();
+                            break;
+                        case SPAWN_ASHARI_CRYSTAL_NERUBENKAN:
+                            _ashariCrystalGUID2 = creature->GetGUID();
+                            break;
+                        case SPAWN_ASHARI_CRYSTAL_MALEKI:
+                            _ashariCrystalGUID3 = creature->GetGUID();
+                            break;
+                        default:
+                            break;
+                    }
                     break;
                 default:
                     break;
@@ -285,6 +311,24 @@ public:
             }
         }
 
+        // The crystal shatters when an acolyte dies after the ziggurat's boss. If every acolyte died
+        // before the boss, no such death is left to come, so the boss's death finishes the ziggurat.
+        void CompleteZigguratWithoutAcolytes(uint32& zigguratState, ObjectGuid crystalGUID)
+        {
+            if (zigguratState != 1)
+                return;
+
+            Creature* crystal = instance->GetCreature(crystalGUID);
+            if (!crystal || !crystal->IsAlive())
+                return;
+
+            if (crystal->FindNearestCreature(NPC_THUZADIN_ACOLYTE, AshariCrystalAcolyteRange, true))
+                return;
+
+            zigguratState = 2;
+            crystal->KillSelf();
+        }
+
         void CheckZiggurats()
         {
             if (_zigguratState1 == 2 && _zigguratState2 == 2 && _zigguratState3 == 2)
@@ -339,8 +383,12 @@ public:
                         ++_zigguratState1;
 
                     if (_zigguratState1 == 1)
+                    {
                         if (GameObject* ziggurat = instance->GetGameObject(_zigguratDoorsGUID1))
                             ziggurat->SetGoState(GO_STATE_ACTIVE);
+
+                        CompleteZigguratWithoutAcolytes(_zigguratState1, _ashariCrystalGUID1);
+                    }
 
                     CheckZiggurats();
                     break;
@@ -351,8 +399,12 @@ public:
                         ++_zigguratState2;
 
                     if (_zigguratState2 == 1)
+                    {
                         if (GameObject* ziggurat = instance->GetGameObject(_zigguratDoorsGUID2))
                             ziggurat->SetGoState(GO_STATE_ACTIVE);
+
+                        CompleteZigguratWithoutAcolytes(_zigguratState2, _ashariCrystalGUID2);
+                    }
 
                     CheckZiggurats();
                     break;
@@ -363,8 +415,12 @@ public:
                         ++_zigguratState3;
 
                     if (_zigguratState3 == 1)
+                    {
                         if (GameObject* ziggurat = instance->GetGameObject(_zigguratDoorsGUID3))
                             ziggurat->SetGoState(GO_STATE_ACTIVE);
+
+                        CompleteZigguratWithoutAcolytes(_zigguratState3, _ashariCrystalGUID3);
+                    }
 
                     CheckZiggurats();
                     break;
@@ -642,6 +698,9 @@ public:
         ObjectGuid _gauntletGateGUID;
         ObjectGuid _baronRivendareGUID;
         ObjectGuid _barthilasGUID;
+        ObjectGuid _ashariCrystalGUID1;
+        ObjectGuid _ashariCrystalGUID2;
+        ObjectGuid _ashariCrystalGUID3;
 
         bool _gateTrapsCooldown[2];
         bool _gatesDecided;
