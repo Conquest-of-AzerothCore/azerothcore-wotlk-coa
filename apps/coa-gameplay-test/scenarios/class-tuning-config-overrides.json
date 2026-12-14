@@ -1,0 +1,334 @@
+{
+  "schema": 1,
+  "name": "Class tuning config overrides apply flat and L10:L60 ramps and revert on .reload config",
+  "contract": [
+    "class_tuning_overrides sets flat and L10:L60 ramps across normal PvE/healing and PvP tuning auras.",
+    "Tinker Class 887016 effect 0 (flat +10) stays 10 at levels 35 and 60 while Demolition 887074 effect 0",
+    "(0:40) evaluates to 20 at level 35 and 40 at level 60; unoverridden 887016 effect 2 keeps Spell.dbc",
+    "(-10 at level 35, -20 at level 60). Felsworn Tyrant PvP 887129 uses -20 (-10:-20) and +10 (0:10) at",
+    "level 60; Sun Cleric Class 887015 effect 2 uses flat +15. Running console 'reload config' loads the",
+    "disk defaults (dbc), updating all online players' aura amounts and live Shadow Bolt 686 / Illumination",
+    "502428 calculations to Spell.dbc (Tinker 0.80x1.36 / 1.10x1.40 = 0.7065, Felsworn done 0.416 / 0.64",
+    "= 0.650, Felsworn taken 1.485 / 1.21 = 1.2273, Sun Cleric healing 1150 -> 800)."
+  ],
+  "timeout_ms": 120000,
+  "location": {
+    "map": 0,
+    "x": -8914,
+    "y": -133,
+    "z": 80.6
+  },
+  "class_tuning_overrides": {
+    "ClassTuning.Tinker.Class.PvEDamage": "10",
+    "ClassTuning.Tinker.Demolition.PvEDamage": "0:40",
+    "ClassTuning.Felsworn.Tyrant.PvPDamage": "-10:-20",
+    "ClassTuning.Felsworn.Tyrant.PvPDamageTaken": "0:10",
+    "ClassTuning.SunCleric.Class.HealingDone": "15"
+  },
+  "players": [
+    {
+      "id": "tinker",
+      "race": 1,
+      "class": 28,
+      "level": 35,
+      "allow_regeneration": false
+    },
+    {
+      "id": "tyrant",
+      "race": 2,
+      "class": 14,
+      "level": 60,
+      "allow_regeneration": false
+    },
+    {
+      "id": "sun",
+      "race": 1,
+      "class": 27,
+      "level": 60,
+      "allow_regeneration": false
+    }
+  ],
+  "creatures": [
+    {
+      "id": "dummy",
+      "owner": "tinker",
+      "entry": 36,
+      "faction": 14,
+      "level": 60,
+      "health": 500000,
+      "distance": 15
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "specialization",
+      "actor": "tinker",
+      "id": 49
+    },
+    {
+      "action": "specialization",
+      "actor": "tyrant",
+      "id": 9
+    },
+    {
+      "action": "assert",
+      "label": "tinker holds Tinker Class 887016",
+      "actor": "tinker",
+      "metric": "aura",
+      "spell": 887016,
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "tinker holds Tinker Demolition 887074",
+      "actor": "tinker",
+      "metric": "aura",
+      "spell": 887074,
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "tyrant holds Felsworn Tyrant PvP 887129",
+      "actor": "tyrant",
+      "metric": "aura",
+      "spell": 887129,
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "At level 35 tinker 887016 effect 0 uses flat override 10",
+      "actor": "tinker",
+      "metric": "aura_amount",
+      "spell": 887016,
+      "effect": 0,
+      "equals": 10,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "At level 35 tinker 887074 effect 0 evaluates 0:40 ramp to 20",
+      "actor": "tinker",
+      "metric": "aura_amount",
+      "spell": 887074,
+      "effect": 0,
+      "equals": 20,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "At level 35 unoverridden tinker 887016 effect 2 stays DBC -10",
+      "actor": "tinker",
+      "metric": "aura_amount",
+      "spell": 887016,
+      "effect": 2,
+      "equals": -10,
+      "within_ms": 5000
+    },
+    {
+      "action": "set_level",
+      "actor": "tinker",
+      "value": 60
+    },
+    {
+      "action": "assert",
+      "label": "At level 60 tinker 887016 effect 0 keeps flat override 10",
+      "actor": "tinker",
+      "metric": "aura_amount",
+      "spell": 887016,
+      "effect": 0,
+      "equals": 10,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "At level 60 tinker 887074 effect 0 evaluates 0:40 ramp to 40",
+      "actor": "tinker",
+      "metric": "aura_amount",
+      "spell": 887074,
+      "effect": 0,
+      "equals": 40,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "At level 60 unoverridden tinker 887016 effect 2 scales to DBC -20",
+      "actor": "tinker",
+      "metric": "aura_amount",
+      "spell": 887016,
+      "effect": 2,
+      "equals": -20,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "At level 60 tyrant 887129 effect 0 uses override -20",
+      "actor": "tyrant",
+      "metric": "aura_amount",
+      "spell": 887129,
+      "effect": 0,
+      "equals": -20,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "At level 60 tyrant 887129 effect 1 uses override 10",
+      "actor": "tyrant",
+      "metric": "aura_amount",
+      "spell": 887129,
+      "effect": 1,
+      "equals": 10,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "At level 60 sun 887015 effect 2 uses override 15",
+      "actor": "sun",
+      "metric": "aura_amount",
+      "spell": 887015,
+      "effect": 2,
+      "equals": 15,
+      "within_ms": 5000
+    },
+    {
+      "action": "snapshot",
+      "actor": "tinker",
+      "metric": "spell_damage_done",
+      "spell": 686,
+      "target": "dummy",
+      "save_as": "tinker_done_overridden"
+    },
+    {
+      "action": "snapshot",
+      "actor": "tyrant",
+      "metric": "spell_damage_done",
+      "spell": 686,
+      "target": "sun",
+      "save_as": "tyrant_done_overridden"
+    },
+    {
+      "action": "snapshot",
+      "actor": "tyrant",
+      "metric": "spell_damage_taken",
+      "spell": 686,
+      "target": "sun",
+      "save_as": "tyrant_taken_overridden"
+    },
+    {
+      "action": "assert",
+      "label": "With +15% HealingDone override sun Illumination 502428 heals 1150",
+      "actor": "sun",
+      "metric": "spell_healing_done",
+      "spell": 502428,
+      "target": "sun",
+      "effect": 0,
+      "min": 1149,
+      "max": 1151
+    },
+    {
+      "action": "console",
+      "label": "Reload config from disk to revert to Spell.dbc defaults",
+      "command": "reload config"
+    },
+    {
+      "action": "assert",
+      "label": "After reload config tinker 887016 effect 0 reverts to DBC -20",
+      "actor": "tinker",
+      "metric": "aura_amount",
+      "spell": 887016,
+      "effect": 0,
+      "equals": -20,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "After reload config tinker 887074 effect 0 reverts to DBC 36",
+      "actor": "tinker",
+      "metric": "aura_amount",
+      "spell": 887074,
+      "effect": 0,
+      "equals": 36,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "After reload config tyrant 887129 effect 0 reverts to DBC -48",
+      "actor": "tyrant",
+      "metric": "aura_amount",
+      "spell": 887129,
+      "effect": 0,
+      "equals": -48,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "After reload config tyrant 887129 effect 1 reverts to DBC 35",
+      "actor": "tyrant",
+      "metric": "aura_amount",
+      "spell": 887129,
+      "effect": 1,
+      "equals": 35,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "After reload config sun 887015 effect 2 reverts to DBC -20",
+      "actor": "sun",
+      "metric": "aura_amount",
+      "spell": 887015,
+      "effect": 2,
+      "equals": -20,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "After reload config sun Illumination 502428 heals 800",
+      "actor": "sun",
+      "metric": "spell_healing_done",
+      "spell": 502428,
+      "target": "sun",
+      "effect": 0,
+      "min": 799,
+      "max": 801
+    },
+    {
+      "action": "assert",
+      "label": "tinker PvE spell damage ratio after/before reload is 0.7065 ((0.80 x 1.36) / (1.10 x 1.40))",
+      "actor": "tinker",
+      "metric": "spell_damage_done",
+      "spell": 686,
+      "target": "dummy",
+      "ratio_to": "tinker_done_overridden",
+      "min": 0.704,
+      "max": 0.709
+    },
+    {
+      "action": "assert",
+      "label": "tyrant PvP spell damage done ratio after/before reload is 0.650 ((0.80 x 0.52) / (0.80 x 0.80))",
+      "actor": "tyrant",
+      "metric": "spell_damage_done",
+      "spell": 686,
+      "target": "sun",
+      "ratio_to": "tyrant_done_overridden",
+      "min": 0.648,
+      "max": 0.652
+    },
+    {
+      "action": "assert",
+      "label": "tyrant PvP spell damage taken ratio after/before reload is 1.2273 ((1.10 x 1.35) / (1.10 x 1.10))",
+      "actor": "tyrant",
+      "metric": "spell_damage_taken",
+      "spell": 686,
+      "target": "sun",
+      "ratio_to": "tyrant_taken_overridden",
+      "min": 1.224,
+      "max": 1.231
+    }
+  ]
+}

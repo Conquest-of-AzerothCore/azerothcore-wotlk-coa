@@ -138,6 +138,9 @@
       "max": 3
     },
 
+    { "action": "set_aura", "label": "War Mode", "actor": "necro", "spell": 9931032, "stacks": 0 },
+    { "action": "set_aura", "actor": "necro", "spell": 1004019, "stacks": 0 },
+    { "action": "set_aura", "actor": "necro", "spell": 1004119, "stacks": 1 },
     { "action": "pvp", "actor": "necro", "enabled": true },
     { "action": "set_aura", "actor": "necro", "spell": 2479, "stacks": 0 },
     { "action": "learn", "actor": "necro", "spell": 92123 },

@@ -1311,7 +1311,7 @@ def run_batch(args, directory=catalog.DIRECTORY):
         for case in cases:
             world_phase = any(step['action'] == 'set_phase' and step.get('value', 0) & 1
                               for step in case.scenario['steps'])
-            process_global = any(step['action'] in {'game_event', 'encounter_start'}
+            process_global = any(step['action'] in {'arena_season', 'game_event', 'encounter_start'}
                                  for step in case.scenario['steps'])
             case.exclusive = (world_phase or process_global or case.scenario.get('creature_scaling', False)
                               or case.scenario.get('ptr_character_copy', False)
@@ -1327,6 +1327,7 @@ def run_batch(args, directory=catalog.DIRECTORY):
                               or 'fishing_events' in case.scenario
                               or 'battleground_rank_catch_up' in case.scenario
                               or 'battleground_class_tuning_follow_lift' in case.scenario
+                              or 'class_tuning_overrides' in case.scenario
                               or 'battleground_stat_term_parity' in case.scenario
                               or case.scenario.get('economy_log', False)
                               or (not case.exploratory and case.key in exclusive) or case.hour is not None)

@@ -208,6 +208,7 @@ public:
     void RemoveCreatureSummon(ObjectGuid const& guid);
 
     SmartAIEventList const& GetEvents() const { return mEvents; }
+    SmartAIEventList const& GetTimedActionList() const { return mTimedActionList; }
     bool HasGameEventHooks() const { return _hasGameEventHooks; }
 
 private:

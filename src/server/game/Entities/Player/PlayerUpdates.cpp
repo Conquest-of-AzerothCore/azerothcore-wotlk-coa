@@ -17,6 +17,7 @@
 
 #include "AchievementMgr.h"
 #include "AscensionAsyncSaveBridge.h"
+#include "AscensionGlobalCooldown.h"
 #include "AscensionWorldBossMap.h"
 #include "AscensionQuestMarkers.h"
 #include "BattlefieldMgr.h"
@@ -1654,6 +1655,13 @@ void Player::UpdateFFAPvPState(bool reset /*= true*/)
 
 void Player::UpdatePvP(bool state, bool _override)
 {
+    // CoA: rulesets can refuse a new combat flag; manual toggles, zones and login pass override
+    if (state && !_override && !IsPvP() && !sScriptMgr->OnPlayerCanBePvPFlagged(this))
+    {
+        ResetContestedPvP();
+        return;
+    }
+
     if (!state || _override)
     {
         SetPvP(state);
@@ -2464,7 +2472,8 @@ uint32 Player::GetSpellQueueWindow() const
 
 bool Player::CanExecutePendingSpellCastRequest(SpellInfo const* spellInfo)
 {
-    if (GetGlobalCooldownMgr().HasGlobalCooldown(spellInfo))
+    if (GetGlobalCooldownMgr().HasGlobalCooldown(spellInfo) &&
+        !AscensionGlobalCooldown::IsUsableDuringGlobalCooldown(spellInfo))
         return false;
 
     for (CurrentSpellTypes spellSlot : {CURRENT_MELEE_SPELL, CURRENT_GENERIC_SPELL})

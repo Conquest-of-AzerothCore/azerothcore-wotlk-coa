@@ -355,10 +355,14 @@ void ApplyContracts(SpellInfo* info)
     }
     if (Family(info, 0, 16) && id >= 562210 && id <= 562213)
     {
-        info->Effects[0].Effect = 0;
+        dummy(0);
         periodic(1, 1000);
-        info->Effects[1].TargetA = SpellImplicitTargetInfo(TARGET_UNIT_CASTER);
-        info->Effects[1].TargetB = SpellImplicitTargetInfo();
+        info->Effects[1].Effect = SPELL_EFFECT_ASCENSION_APPLY_AURA_TO_SUMMONS;
+        for (SpellEffIndex index : {EFFECT_0, EFFECT_1})
+        {
+            info->Effects[index].TargetA = SpellImplicitTargetInfo(TARGET_UNIT_CASTER);
+            info->Effects[index].TargetB = SpellImplicitTargetInfo();
+        }
     }
     if (id == 533240 || id == 500267)
     {

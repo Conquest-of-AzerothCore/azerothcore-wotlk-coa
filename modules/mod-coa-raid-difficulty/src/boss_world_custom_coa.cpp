@@ -1041,6 +1041,7 @@ namespace
         GO_SOGGOTH_RIFT         = 978100,
         GO_PHAGE_RIFT           = 978101,
         SPELL_SHADOWFORM        = 16592,
+        SPELL_BERSERK           = 26662,
     };
 
     constexpr std::array<uint32, 3> SoggothHeralds = { NPC_CORLA, NPC_AZIL, NPC_DRAHGA };
@@ -1096,10 +1097,13 @@ namespace
 
     enum SoggothEvents
     {
-        EG_BEAM = 1, EG_TEAR, EG_FIERCE, EG_NIGHTMARE, EG_VISIONS,
+        EG_BEAM = 1, EG_TEAR, EG_FIERCE, EG_NIGHTMARE, EG_VISIONS, EG_ENRAGE,
         TG_TEAR_SECOND, TG_NIGHTMARE, TG_REND,
     };
 
+    constexpr uint8 SAY_RITE_CALL = 0;
+    constexpr uint8 SAY_RITE_CHANT = 1;
+    constexpr Milliseconds HERALD_CHASE = 6s;
     constexpr float TEAR_RADIUS = 5.0f;
     constexpr uint32 TEAR_SECONDS = 20;
 
@@ -1131,6 +1135,23 @@ namespace
                 if (me->FindNearestCreature(entry, HERALD_RANGE, true))
                     return true;
             return false;
+        }
+
+        bool HeraldsEngaged()
+        {
+            for (uint32 entry : SoggothHeralds)
+            {
+                Creature* herald = me->FindNearestCreature(entry, HERALD_RANGE, true);
+                if (herald && (herald->IsInCombat() || herald->HasUnitFlag(UNIT_FLAG_NOT_SELECTABLE)))
+                    return true;
+            }
+            return false;
+        }
+
+        void HeraldSay(uint32 entry, uint8 group)
+        {
+            if (Creature* herald = me->FindNearestCreature(entry, HERALD_RANGE, true))
+                herald->AI()->Talk(group);
         }
 
         bool HeraldsFallen()
@@ -1181,10 +1202,18 @@ namespace
                 me->SummonGameObject(GO_SOGGOTH_RIFT, me->GetPositionX(), me->GetPositionY(),
                     me->GetPositionZ(), me->GetOrientation(), 0, 0, 0, 0, SOGGOTH_RIFT_SECONDS, true,
                     GO_SUMMON_TIMED_DESPAWN);
-            }).Schedule(3s, [this](TaskContext)
+            }).Schedule(1s, [this](TaskContext) { HeraldSay(NPC_CORLA, SAY_RITE_CALL); })
+            .Schedule(3500ms, [this](TaskContext) { HeraldSay(NPC_AZIL, SAY_RITE_CALL); })
+            .Schedule(6s, [this](TaskContext) { HeraldSay(NPC_DRAHGA, SAY_RITE_CALL); })
+            .Schedule(8500ms, [this](TaskContext)
+            {
+                for (uint32 entry : SoggothHeralds)
+                    HeraldSay(entry, SAY_RITE_CHANT);
+            }).Schedule(10500ms, [this](TaskContext)
             {
                 me->SetVisible(true);
-            }).Schedule(5s, [this](TaskContext)
+                Talk(SAY_RITE_CALL);
+            }).Schedule(13s, [this](TaskContext)
             {
                 for (uint32 entry : SoggothHeralds)
                     if (Creature* herald = me->FindNearestCreature(entry, HERALD_RANGE, true))
@@ -1212,7 +1241,7 @@ namespace
             {
                 _landing.CancelAll();
                 Ground();
-                me->SetVisible(false);
+                me->SetVisible(HeraldsEngaged());
                 EnsureFocus();
                 me->SetUnitFlag(UNIT_FLAG_NON_ATTACKABLE | UNIT_FLAG_NOT_SELECTABLE);
                 if (!me->HasAura(SPELL_TWILIGHT_SHIELD))
@@ -1248,6 +1277,8 @@ namespace
                 {
                     _heraldCheck = 1s;
                     bool const alive = HeraldsAlive();
+                    if (_shielded && !_rising)
+                        me->SetVisible(HeraldsEngaged());
                     if (!_rising && HeraldsFallen() && PlayersWithin(me, HERALD_RANGE).empty())
                         AbandonRite();
                     else if (_rising)
@@ -1298,6 +1329,7 @@ namespace
             events.ScheduleEvent(EG_FIERCE, 10500ms);
             events.ScheduleEvent(EG_NIGHTMARE, 13200ms);
             events.ScheduleEvent(EG_VISIONS, 22100ms);
+            events.ScheduleEvent(EG_ENRAGE, 10min);
             _clock.ScheduleEvent(TG_TEAR_SECOND, 1s);
         }
 
@@ -1312,6 +1344,7 @@ namespace
                     break;
                 case EG_FIERCE:  DoCastVictim(SPELL_FIERCE_BLOW); events.Repeat(7800ms); break;
                 case EG_VISIONS: DoCastAOE(SPELL_VISIONS);        events.Repeat(45s);    break;
+                case EG_ENRAGE:  DoCastSelf(SPELL_BERSERK, true);                        break;
                 case EG_TEAR:
                     if (Unit* t = RandomPlayer())
                     {
@@ -1451,6 +1484,9 @@ namespace
             custom_world_boss_coa::Reset();
             ApplyFlexHealth(me);
             _tears.clear();
+            _chase.CancelAll();
+            _chasing = false;
+            me->SetCombatMovement(false);
         }
 
         void Restore()
@@ -1458,6 +1494,8 @@ namespace
             _fallen = false;
             _rising = false;
             me->GetMotionMaster()->Clear();
+            _chase.CancelAll();
+            _chasing = false;
             me->SetDisableGravity(false);
             me->SetCanFly(false);
             me->RemoveUnitFlag(UNIT_FLAG_NON_ATTACKABLE | UNIT_FLAG_NOT_SELECTABLE);
@@ -1495,6 +1533,8 @@ namespace
             _rising = true;
             events.Reset();
             _clock.Reset();
+            _chase.CancelAll();
+            _chasing = false;
             _tears.clear();
             me->InterruptNonMeleeSpells(true);
             me->SetReactState(REACT_PASSIVE);
@@ -1527,6 +1567,12 @@ namespace
         {
             me->InterruptNonMeleeSpells(false);
             ApplyFlexHealth(me);
+            if (Creature* boss = me->FindNearestCreature(NPC_SOGGOTH, HERALD_RANGE, true))
+                boss->SetVisible(true);
+            for (uint32 entry : SoggothHeralds)
+                if (Creature* other = me->FindNearestCreature(entry, HERALD_RANGE, true))
+                    if (other != me && !other->IsInCombat() && !other->HasUnitFlag(UNIT_FLAG_NOT_SELECTABLE))
+                        DoZoneInCombat(other, HERALD_RANGE);
             custom_world_boss_coa::JustEngagedWith(who);
         }
 
@@ -1549,7 +1595,28 @@ namespace
             }
             if (!me->IsInCombat())
                 Beam(diff);
+            else
+                Chase(diff);
             custom_world_boss_coa::UpdateAI(diff);
+        }
+
+        void Chase(uint32 diff)
+        {
+            _chase.Update(diff);
+            if (_chasing || !me->IsSpellProhibited(SPELL_SCHOOL_MASK_ALL))
+                return;
+            _chasing = true;
+            me->SetCombatMovement(true);
+            if (Unit* victim = me->GetVictim())
+                me->GetMotionMaster()->MoveChase(victim);
+            _chase.Schedule(HERALD_CHASE, [this](TaskContext)
+            {
+                _chasing = false;
+                me->SetCombatMovement(false);
+                me->GetMotionMaster()->MovementExpiredOnSlot(MOTION_SLOT_ACTIVE, false);
+                me->StopMoving();
+                me->GetMotionMaster()->MoveIdle();
+            });
         }
 
         void Schedule() override
@@ -1563,6 +1630,11 @@ namespace
 
         void Execute(uint32 eventId) override
         {
+            if (_chasing && (eventId == EH_MAIN || eventId == EH_SECOND))
+            {
+                events.Repeat(1s);
+                return;
+            }
             Unit* t = RandomPlayer(false);
             switch (eventId)
             {
@@ -1671,6 +1743,8 @@ namespace
         }
 
     private:
+        bool _chasing = false;
+        TaskScheduler _chase;
         bool _fallen = false;
         bool _rising = false;
         Milliseconds _beamCheck = 0ms;

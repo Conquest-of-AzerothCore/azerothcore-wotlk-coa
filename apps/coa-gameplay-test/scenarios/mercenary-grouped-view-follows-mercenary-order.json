@@ -1,0 +1,248 @@
+{
+  "schema": 1,
+  "name": "Mercenary: grouped Mercenaries see each other as allies whatever order they took it up in",
+  "contract": [
+    "The PR author's in-game report (2026-12-10): of two grouped High-Risk Mercenaries of opposite factions, one",
+    "could heal the other but not the reverse (\"Invalid Target\"), in the Deadmines and outside it. A Mercenary is",
+    "shown to a Mercenary in its group with the viewer's own race faction (mercenary-grouped-allies-14495), but the",
+    "view is chosen when an update is built, and nothing resent the other Mercenaries to a player who took up or",
+    "gave up Mercenary for Hire! 9930874. The Mercenary who took it up second kept the Outlaw faction 1163 it had",
+    "been sent for the first, so its client treated its groupmate as an enemy. Two grouped High-Risk priests level",
+    "60, a Human and an Undead, in Elwynn: the Human takes up Mercenary first and the Undead second. The Undead",
+    "must then be sent the Human with the Undead race faction 5 and the Human the Undead with the Human race",
+    "faction 1, and heals land both ways. When the Undead gives up Mercenary it must be sent the Human with 1163",
+    "again. The client's own target check is not observed, only the values it is sent."
+  ],
+  "timeout_ms": 120000,
+  "location": {
+    "map": 0,
+    "x": -9617.06,
+    "y": -288.949,
+    "z": 57.3053,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "human",
+      "race": 1,
+      "class": 5,
+      "level": 60
+    },
+    {
+      "id": "undead",
+      "race": 5,
+      "class": 5,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let login scripts settle",
+      "ms": 3000
+    },
+    {
+      "action": "set_aura",
+      "actor": "human",
+      "spell": 9931032,
+      "stacks": 0,
+      "label": "High-Risk for both priests"
+    },
+    {
+      "action": "set_aura",
+      "actor": "human",
+      "spell": 1004119,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "human",
+      "spell": 1004019,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "undead",
+      "spell": 9931032,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "undead",
+      "spell": 1004119,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "undead",
+      "spell": 1004019,
+      "stacks": 1
+    },
+    {
+      "action": "learn",
+      "label": "Both priests know Lesser Heal",
+      "actor": "human",
+      "spell": 2050
+    },
+    {
+      "action": "learn",
+      "actor": "undead",
+      "spell": 2050
+    },
+    {
+      "action": "group",
+      "label": "The two priests group up",
+      "actor": "human",
+      "target": "undead"
+    },
+    {
+      "action": "cast",
+      "actor": "human",
+      "spell": 9930874
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Human takes up Mercenary for Hire! first",
+      "actor": "human",
+      "metric": "aura",
+      "spell": 9930874,
+      "equals": 1,
+      "within_ms": 15000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Undead, not yet a Mercenary, is sent the Human with the Outlaw faction",
+      "actor": "undead",
+      "metric": "sent_faction",
+      "target": "human",
+      "equals": 1163,
+      "within_ms": 3000
+    },
+    {
+      "action": "cast",
+      "actor": "undead",
+      "spell": 9930874
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Undead takes up Mercenary for Hire! second",
+      "actor": "undead",
+      "metric": "aura",
+      "spell": 9930874,
+      "equals": 1,
+      "within_ms": 15000
+    },
+    {
+      "action": "assert",
+      "label": "The Undead Mercenary is resent its grouped Mercenary with its own race faction",
+      "actor": "undead",
+      "metric": "sent_faction",
+      "target": "human",
+      "equals": 5,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "and the Human is sent the Undead with the Human race faction",
+      "actor": "human",
+      "metric": "sent_faction",
+      "target": "undead",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "set_power",
+      "actor": "human",
+      "power": 0,
+      "value": 2500
+    },
+    {
+      "action": "set_health",
+      "actor": "undead",
+      "maximum": 100000,
+      "value": 50000
+    },
+    {
+      "action": "snapshot",
+      "actor": "human",
+      "metric": "spell_heal_count",
+      "spell": 2050,
+      "target": "undead",
+      "save_as": "human_heals"
+    },
+    {
+      "action": "cast",
+      "label": "The Human heals the Undead",
+      "actor": "human",
+      "spell": 2050,
+      "target": "undead",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the server lets the Human's heal land",
+      "actor": "human",
+      "metric": "spell_heal_count",
+      "spell": 2050,
+      "target": "undead",
+      "relative_to": "human_heals",
+      "min": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "set_power",
+      "actor": "undead",
+      "power": 0,
+      "value": 2500
+    },
+    {
+      "action": "set_health",
+      "actor": "human",
+      "maximum": 100000,
+      "value": 50000
+    },
+    {
+      "action": "snapshot",
+      "actor": "undead",
+      "metric": "spell_heal_count",
+      "spell": 2050,
+      "target": "human",
+      "save_as": "undead_heals"
+    },
+    {
+      "action": "cast",
+      "label": "The Undead heals the Human",
+      "actor": "undead",
+      "spell": 2050,
+      "target": "human",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the server lets the Undead's heal land",
+      "actor": "undead",
+      "metric": "spell_heal_count",
+      "spell": 2050,
+      "target": "human",
+      "relative_to": "undead_heals",
+      "min": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "set_aura",
+      "label": "The Undead gives up Mercenary for Hire!",
+      "actor": "undead",
+      "spell": 9930874,
+      "stacks": 0
+    },
+    {
+      "action": "assert",
+      "label": "The Undead, no longer a Mercenary, is resent the Human with the Outlaw faction",
+      "actor": "undead",
+      "metric": "sent_faction",
+      "target": "human",
+      "equals": 1163,
+      "within_ms": 3000
+    }
+  ]
+}

@@ -6,6 +6,38 @@
 
 namespace AscensionAmmunition
 {
+inline constexpr std::uint32_t FrostbloomItem = 9580125;
+inline constexpr std::uint32_t FrostbloomRelease = 958048;
+
+constexpr bool ShowFrostbloom(std::uint32_t equipped, std::uint32_t visible, bool showTransmog, bool showVisuals)
+{
+    return showVisuals && (showTransmog ? visible : equipped) == FrostbloomItem;
+}
+
+constexpr bool IsWinterVeilShot(std::uint32_t spell)
+{
+    constexpr std::uint32_t Shoot = 3018;
+    constexpr std::uint32_t AutoShot = 75;
+    return spell == Shoot || spell == AutoShot;
+}
+
+constexpr std::uint32_t WinterVeilDisplay(std::uint32_t equipped, std::uint32_t visible, bool showTransmog)
+{
+    constexpr std::uint32_t WinterVeilLongbow = 9580120;
+    constexpr std::uint32_t WinterVeilArbalest = 9580122;
+    constexpr std::uint32_t WinterVeilArrow = 958046;
+    constexpr std::uint32_t WinterVeilBolt = 958047;
+    switch (showTransmog ? visible : equipped)
+    {
+        case WinterVeilLongbow:
+            return WinterVeilArrow;
+        case WinterVeilArbalest:
+            return WinterVeilBolt;
+        default:
+            return 0;
+    }
+}
+
 struct Entry
 {
     std::uint32_t AppearanceId;

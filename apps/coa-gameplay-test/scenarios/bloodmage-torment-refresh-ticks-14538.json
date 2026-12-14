@@ -1,0 +1,98 @@
+{
+  "schema": 1,
+  "name": "Swarm of Flies refreshes Taldaram's Torment ticks beyond five (#14538)",
+  "contract": "Swarm of Flies 704646 procs Spread Taldarams 704647 (effect 1 SPELL_EFFECT_ASCENSION_REFRESH_AURA with MiscValue 800772, MiscValueB 0, damage 15000 ms) on Bloodbolt hits. Taldaram's Torment R8 (802580) has 15000 ms base duration and 3000 ms tick amplitude (5 total ticks). Refreshing via EffectAscensionRefreshAura must reset periodic tick counters so Taldaram's Torment continues ticking past its initial 5-tick cap instead of stalling at zero damage and zero Rage.",
+  "timeout_ms": 60000,
+  "players": [
+    {
+      "id": "bloodmage",
+      "race": 1,
+      "class": 20,
+      "level": 60,
+      "spell_hit_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "dummy",
+      "owner": "bloodmage",
+      "entry": 36,
+      "level": 60,
+      "health": 1000000,
+      "distance": 10,
+      "reaction": 0,
+      "stationary": true
+    }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let login and spawn settle", "ms": 3000 },
+    { "action": "learn", "actor": "bloodmage", "spell": 704646 },
+    { "action": "learn", "actor": "bloodmage", "spell": 802580 },
+    { "action": "learn", "actor": "bloodmage", "spell": 578305 },
+    { "action": "cast", "actor": "bloodmage", "spell": 802580, "target": "dummy" },
+    {
+      "action": "assert",
+      "label": "SETUP: Taldaram's Torment Rank 8 is applied",
+      "actor": "dummy",
+      "metric": "aura",
+      "spell": 802580,
+      "caster": "bloodmage",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    { "action": "wait", "label": "Allow three Torment ticks (9.5 s)", "ms": 9500 },
+    {
+      "action": "snapshot",
+      "label": "Torment tick count before Bloodbolt refresh",
+      "actor": "bloodmage",
+      "metric": "spell_damage_count",
+      "spell": 802580,
+      "target": "dummy",
+      "save_as": "ticks_before"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: at least 2 Torment ticks landed before refresh",
+      "actor": "bloodmage",
+      "metric": "spell_damage_count",
+      "spell": 802580,
+      "target": "dummy",
+      "min": 2,
+      "max": 3
+    },
+    { "action": "set_power", "actor": "bloodmage", "power": 1, "value": 1000 },
+    { "action": "cast", "actor": "bloodmage", "spell": 578305, "target": "dummy" },
+    {
+      "action": "assert",
+      "label": "SETUP: Bloodbolt hit lands and procs Spread Taldarams",
+      "actor": "bloodmage",
+      "metric": "spell_damage_count",
+      "spell": 578305,
+      "target": "dummy",
+      "min": 1,
+      "within_ms": 3000
+    },
+    { "action": "wait", "label": "Wait past initial 15 s window so refreshed ticks fire", "ms": 14000 },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Torment continues ticking across the refresh relative to pre-refresh snapshot",
+      "actor": "bloodmage",
+      "metric": "spell_damage_count",
+      "spell": 802580,
+      "target": "dummy",
+      "relative_to": "ticks_before",
+      "min": 4,
+      "max": 6
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Torment deals strictly more than 5 total ticks across the refresh",
+      "actor": "bloodmage",
+      "metric": "spell_damage_count",
+      "spell": 802580,
+      "target": "dummy",
+      "min": 7,
+      "max": 8
+    }
+  ]
+}

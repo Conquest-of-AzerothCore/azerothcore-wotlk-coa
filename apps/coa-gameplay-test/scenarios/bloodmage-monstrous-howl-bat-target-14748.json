@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "name": "Shadow Bat bites selected combat target even when Bloodmage is not melee attacking (#14748)",
+  "contract": [
+    "#14748: ShadowBatAI::TryBite checked only owner->GetVictim(), so a Shadow Bat spawned by Monstrous Howl",
+    "804811 while the Bloodmage was in combat via spellcasting without melee auto-attack never bit. TryBite",
+    "now falls back to owner->ToPlayer()->GetSelectedUnit() and owner->getAttackerForHelper() gated on",
+    "IsInCombatWith."
+  ],
+  "timeout_ms": 90000,
+  "players": [
+    {
+      "id": "bloodmage",
+      "race": 1,
+      "class": 20,
+      "level": 80,
+      "spell_hit_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "dummy",
+      "owner": "bloodmage",
+      "entry": 36,
+      "level": 80,
+      "health": 1000000,
+      "distance": 3
+    }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let level scaling settle", "ms": 5000 },
+    { "action": "learn", "actor": "bloodmage", "spell": 804811 },
+    { "action": "learn", "actor": "bloodmage", "spell": 800156 },
+    { "action": "set_aura", "actor": "bloodmage", "spell": 524861, "stacks": 1 },
+    { "action": "set_aura", "actor": "bloodmage", "spell": 525031, "stacks": 1 },
+    { "action": "set_power", "actor": "bloodmage", "power": 1, "value": 1000 },
+    { "action": "attack", "actor": "bloodmage", "target": "dummy", "label": "Enter combat with dummy" },
+    { "action": "wait", "ms": 400 },
+    { "action": "stop_attack", "actor": "bloodmage", "label": "Clear melee victim while keeping combat" },
+    {
+      "action": "assert",
+      "actor": "bloodmage",
+      "metric": "victim",
+      "target": "dummy",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "actor": "bloodmage",
+      "metric": "combat",
+      "equals": 1
+    },
+    { "action": "select", "actor": "bloodmage", "target": "dummy" },
+    { "action": "cast", "actor": "bloodmage", "spell": 804811 },
+    { "action": "wait", "ms": 1600 },
+    { "action": "cast", "actor": "bloodmage", "spell": 800156, "target": "dummy" },
+    {
+      "action": "assert",
+      "label": "SETUP: Shadow Bat spawned and owner has no melee victim",
+      "actor": "bloodmage",
+      "metric": "owned_creature_count",
+      "entry": 50069,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING (#14748): Shadow Bat bites selected combat target without melee victim",
+      "actor": "bloodmage",
+      "metric": "spell_damage_count",
+      "spell": 802358,
+      "caster_entry": 50069,
+      "target": "dummy",
+      "min": 1,
+      "within_ms": 3000
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "schema": 1,
+  "name": "Lunge checks line of sight and jump path before launching (#13184)",
+  "contract": [
+    "#13184: spell_ascension_bloodmage_lunge lacked an OnCheckCast path/LOS gate, letting Lunge 500126 launch",
+    "through obstacles or off ledges. CheckJumpPath now verifies line of sight and PathGenerator pathability to",
+    "the behind-target landing point. Standing on the Crossroads watchtower facing the solid tower wall/ledge",
+    "at a blocked target 13.89 yd past the wall causes cast failure 56 (SPELL_FAILED_NOPATH), while casting in",
+    "the open Northshire Abbey courtyard against a summoned Harvest Golem 15 yd away succeeds."
+  ],
+  "timeout_ms": 60000,
+  "location": { "map": 1, "x": -514.459, "y": -2597.648, "z": 129.469, "o": 5.74213 },
+  "players": [
+    { "id": "bm", "race": 1, "class": 20, "level": 80, "spell_hit_rating": 10000, "melee_hit_rating": 10000 }
+  ],
+  "creatures": [
+    {
+      "id": "blocked",
+      "owner": "bm",
+      "entry": 36,
+      "level": 80,
+      "dx": 12.0,
+      "dy": -7.0,
+      "health": 1000000,
+      "reaction": 0,
+      "stationary": true
+    }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let level scaling settle", "ms": 4000 },
+    { "action": "learn", "actor": "bm", "spell": 500126 },
+    { "action": "set_aura", "actor": "bm", "spell": 525031, "stacks": 1 },
+    {
+      "action": "assert",
+      "label": "SETUP: blocked dummy is within Lunge range and past minimum range (~13.89 yd)",
+      "actor": "bm",
+      "metric": "distance_2d",
+      "target": "blocked",
+      "min": 8.0,
+      "max": 29.0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Crossroads tower parapet leaves clear line of sight so stock LoS does not short-circuit",
+      "actor": "blocked",
+      "metric": "point_line_of_sight",
+      "x": -514.459,
+      "y": -2597.648,
+      "z": 129.469,
+      "equals": 1
+    },
+    { "action": "cast", "actor": "bm", "spell": 500126, "target": "blocked", "label": "Target is behind the Crossroads tower wall and off the tower ledge" },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING (#13184): Lunge rejects target behind wall/ledge via CheckJumpPath (SPELL_FAILED_NOPATH=56)",
+      "actor": "bm",
+      "metric": "cast_failure",
+      "spell": 500126,
+      "equals": 56
+    },
+    { "action": "teleport", "actor": "bm", "map": 0, "x": -8917.41, "y": -115.853, "z": 82.3711, "o": 0 },
+    { "action": "wait", "ms": 1500 },
+    { "action": "summon", "actor": "bm", "entry": 36, "as": "reachable", "distance": 15.0, "unowned": true },
+    {
+      "action": "assert",
+      "label": "SETUP: reachable target in Northshire courtyard is 10-29 yd away",
+      "actor": "bm",
+      "metric": "distance_2d",
+      "target": "reachable",
+      "min": 10.0,
+      "max": 29.0
+    },
+    { "action": "reset_cooldown", "actor": "bm", "spell": 500126 },
+    { "action": "cast", "actor": "bm", "spell": 500126, "target": "reachable", "label": "CONTROL: visible flat target in the open Northshire courtyard" },
+    {
+      "action": "assert",
+      "label": "CONTROL: Lunge succeeds on visible reachable target",
+      "actor": "bm",
+      "metric": "spell_damage_count",
+      "spell": 500126,
+      "target": "reachable",
+      "equals": 1,
+      "within_ms": 4000
+    }
+  ]
+}

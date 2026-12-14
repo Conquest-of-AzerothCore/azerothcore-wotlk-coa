@@ -1,0 +1,86 @@
+{
+  "schema": 1,
+  "name": "Guardian Reprisal casts during the global cooldown and still starts its own (#15787)",
+  "contract": [
+    "#15787: Reprisal should be usable while the global cooldown runs. Ruling (boxcoa, from footage of the original",
+    "behaviour and Ascension changelog entry 69605, 31 July 2026): Reprisal is usable during a global cooldown but",
+    "still triggers a 1 second one. The installed Spell.dbc gives Reprisal 800316 StartRecoveryCategory 133 and",
+    "StartRecoveryTime 1000, so it starts the Guardian global cooldown, and its tooltip gives 2 charges with a",
+    "6 second recharge. A first Reprisal starts the global cooldown; a second Reprisal spends the second charge",
+    "and must hit the target while that global cooldown is still running, instead of failing as not ready or",
+    "waiting in the queue. Reprisal is instant, so its damage log lands with its cast: the gap between the two",
+    "damage logs, stamped in game time when the caster receives them, must stay under 900 ms. A second cast that",
+    "waited for the first global cooldown would hit 1000 ms or more after the first. Both charges then recover",
+    "through the 6 second recharge with no fixture help."
+  ],
+  "timeout_ms": 60000,
+  "players": [
+    { "id": "knight", "race": 1, "class": 18, "level": 80, "melee_hit_rating": 10000, "expertise_rating": 10000 }
+  ],
+  "creatures": [
+    { "id": "target", "owner": "knight", "entry": 36, "level": 80, "health": 1000000, "distance": 3 }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let spawn AI and level scaling settle", "ms": 5000 },
+    { "action": "learn", "actor": "knight", "spell": 800316 },
+    { "action": "set_power", "actor": "knight", "power": 3, "value": 100 },
+    {
+      "action": "assert", "label": "SETUP: Reprisal starts with 2 charges",
+      "actor": "knight", "metric": "spell_charges", "spell": 800316, "equals": 2
+    },
+    {
+      "action": "set_aura", "label": "FIXTURE: the Reprisal Ready buff a block grants",
+      "actor": "knight", "spell": 504885, "stacks": 1
+    },
+    { "action": "cast", "actor": "knight", "spell": 800316, "target": "target" },
+    {
+      "action": "assert", "label": "SETUP: the first Reprisal spent a charge",
+      "actor": "knight", "metric": "spell_charges", "spell": 800316, "equals": 1, "within_ms": 300
+    },
+    {
+      "action": "assert", "label": "Reprisal still starts its 1 second global cooldown",
+      "actor": "knight", "metric": "global_cooldown_ms", "spell": 800316, "min": 500, "max": 1000
+    },
+    {
+      "action": "set_aura", "label": "FIXTURE: a second block's Reprisal Ready buff",
+      "actor": "knight", "spell": 504885, "stacks": 1
+    },
+    { "action": "snapshot", "actor": "target", "metric": "health", "save_as": "health_before_second" },
+    {
+      "action": "assert", "label": "SETUP: 500 ms or more of the first global cooldown remain a step before the cast",
+      "actor": "knight", "metric": "global_cooldown_ms", "spell": 800316, "min": 500
+    },
+    { "action": "cast", "actor": "knight", "spell": 800316, "target": "target" },
+    {
+      "action": "assert", "label": "DISCRIMINATING: the second Reprisal is not refused during the global cooldown",
+      "actor": "knight", "metric": "cast_failure", "spell": 800316, "equals": 0
+    },
+    {
+      "action": "assert", "label": "DISCRIMINATING: the second Reprisal hits before the first global cooldown ends",
+      "actor": "target", "metric": "health", "relative_to": "health_before_second", "max": -1, "within_ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the two Reprisal hits are under 900 ms apart, inside the first 1000 ms global cooldown",
+      "actor": "knight", "metric": "event_interval_max_ms", "stream": "spell_damage", "spell": 800316,
+      "target": "target", "min": 0, "max": 900
+    },
+    {
+      "action": "assert", "label": "The second Reprisal spent the second charge",
+      "actor": "knight", "metric": "spell_charges", "spell": 800316, "equals": 0
+    },
+    { "action": "wait", "label": "Stay inside the 6 second recharge of the first charge", "ms": 4500 },
+    {
+      "action": "assert", "label": "No charge returns before the 6 second recharge",
+      "actor": "knight", "metric": "spell_charges", "spell": 800316, "equals": 0
+    },
+    {
+      "action": "assert", "label": "The first charge returns by its 6 second recharge",
+      "actor": "knight", "metric": "spell_charges", "spell": 800316, "equals": 1, "within_ms": 2000
+    },
+    {
+      "action": "assert", "label": "The second charge returns by the next 6 second recharge",
+      "actor": "knight", "metric": "spell_charges", "spell": 800316, "equals": 2, "within_ms": 7000
+    }
+  ]
+}

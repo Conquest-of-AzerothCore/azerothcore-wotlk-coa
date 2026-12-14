@@ -127,6 +127,12 @@
     {
       "action": "set_aura",
       "actor": "orc",
+      "spell": 9931032,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "orc",
       "spell": 1004119,
       "stacks": 1
     },

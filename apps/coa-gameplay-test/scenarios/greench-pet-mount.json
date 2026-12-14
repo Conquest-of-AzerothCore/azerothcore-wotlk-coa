@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "name": "Winter Veil Greench: the gift's Little Greench pet and Rudolthorn's Reins",
+  "contract": "Design gift: Greench's Returned Present can hold Little Greench (9426002), a new companion that teaches 9426014 and summons the small Greench (9426010, display 39224), and Rudolthorn's Reins (173178), the existing reindeer mount that teaches 953674.",
+  "timeout_ms": 60000,
+  "location": {
+    "map": 1,
+    "x": 6753.0,
+    "y": -3047.6,
+    "z": 572.4,
+    "o": 0.0
+  },
+  "players": [
+    {
+      "id": "p1",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "add_item",
+      "actor": "p1",
+      "item": 9426002
+    },
+    {
+      "action": "use_item",
+      "actor": "p1",
+      "item": 9426002,
+      "spell": 55884
+    },
+    {
+      "action": "assert",
+      "actor": "p1",
+      "label": "DISCRIMINATING: Little Greench teaches its companion",
+      "metric": "knows_spell",
+      "spell": 9426014,
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "cast",
+      "actor": "p1",
+      "spell": 9426014
+    },
+    {
+      "action": "assert",
+      "actor": "p1",
+      "label": "DISCRIMINATING: the companion is the small Greench",
+      "metric": "nearby_creature_count",
+      "entry": 9426010,
+      "min": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "add_item",
+      "actor": "p1",
+      "item": 173178
+    },
+    {
+      "action": "use_item",
+      "actor": "p1",
+      "item": 173178,
+      "spell": 55884
+    },
+    {
+      "action": "assert",
+      "actor": "p1",
+      "label": "CONTROL: Rudolthorn's Reins still teaches the reindeer mount",
+      "metric": "knows_spell",
+      "spell": 953674,
+      "equals": 1,
+      "within_ms": 5000
+    }
+  ]
+}

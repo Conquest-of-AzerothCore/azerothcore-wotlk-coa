@@ -1,0 +1,1149 @@
+{
+  "schema": 2,
+  "name": "Call Board PvP challenges: Unbroken Banner counts three battleground wins in a row",
+  "contract": "Unbroken Banner (101102, credit 101004) completes on three battleground wins in a row. mod-hero-call-board keeps each player's streak in the player setting core.hero_call_board_pvp index 1 and updates it in OnBattlegroundEndReward for non-arena, non-War Game matches while the quest is incomplete (accepting it starts the streak at 0): a win adds one, a loss sets 0, and the third win credits the quest and sets 0. Two level 60 players play five Warsong Gulch matches won by Horde, Horde, Alliance, Alliance, Alliance. Horde's streak reaches 2 and drops to 0 on the loss without completing the quest; Alliance's three closing wins complete it and reset its streak. While Winter Veil runs the queue may build the Winter copy of Warsong Gulch (map 1682), which plays and credits as Warsong Gulch, so entry is checked through battleground_team rather than the map.",
+  "timeout_ms": 1200000,
+  "location": {
+    "map": 0,
+    "x": -8914.0,
+    "y": -133.0,
+    "z": 80.6
+  },
+  "players": [
+    {
+      "id": "alliance",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "horde",
+      "race": 2,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "game_event",
+      "event": 19,
+      "active": false
+    },
+    {
+      "action": "prepare_quest",
+      "label": "alliance has Unbroken Banner",
+      "actor": "alliance",
+      "quest": 101102,
+      "complete": false
+    },
+    {
+      "action": "prepare_quest",
+      "label": "horde has Unbroken Banner",
+      "actor": "horde",
+      "quest": 101102,
+      "complete": false
+    },
+    {
+      "action": "client_packet",
+      "actor": "alliance",
+      "opcode": 750,
+      "consumed": false,
+      "fields": [
+        {
+          "u64": 0
+        },
+        {
+          "u32": 2
+        },
+        {
+          "u32": 0
+        },
+        {
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "action": "client_packet",
+      "actor": "horde",
+      "opcode": 750,
+      "consumed": false,
+      "fields": [
+        {
+          "u64": 0
+        },
+        {
+          "u32": 2
+        },
+        {
+          "u32": 0
+        },
+        {
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "ms": 5000
+    },
+    {
+      "action": "client_packet",
+      "actor": "alliance",
+      "opcode": 725,
+      "consumed": false,
+      "fields": [
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        },
+        {
+          "invited_battleground_type": "alliance"
+        },
+        {
+          "u8": 144
+        },
+        {
+          "u8": 31
+        },
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "alliance enters Warsong Gulch",
+      "actor": "alliance",
+      "metric": "battleground_team",
+      "equals": 0,
+      "within_ms": 30000
+    },
+    {
+      "action": "client_packet",
+      "actor": "horde",
+      "opcode": 725,
+      "consumed": false,
+      "fields": [
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        },
+        {
+          "invited_battleground_type": "horde"
+        },
+        {
+          "u8": 144
+        },
+        {
+          "u8": 31
+        },
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "horde enters Warsong Gulch",
+      "actor": "horde",
+      "metric": "battleground_team",
+      "equals": 1,
+      "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "The match leaves preparation",
+      "actor": "alliance",
+      "metric": "battleground_status",
+      "equals": 3,
+      "within_ms": 180000
+    },
+    {
+      "action": "end_battleground",
+      "label": "horde wins match 1",
+      "actor": "alliance",
+      "winner": "horde"
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "client_packet",
+      "label": "alliance leaves the finished match 1",
+      "actor": "alliance",
+      "opcode": 737,
+      "consumed": false,
+      "fields": [
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        },
+        {
+          "u32": 2
+        },
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "action": "client_packet",
+      "label": "horde leaves the finished match 1",
+      "actor": "horde",
+      "opcode": 737,
+      "consumed": false,
+      "fields": [
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        },
+        {
+          "u32": 2
+        },
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "alliance is back outside",
+      "actor": "alliance",
+      "metric": "map_id",
+      "equals": 0,
+      "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "horde is back outside",
+      "actor": "horde",
+      "metric": "map_id",
+      "equals": 0,
+      "within_ms": 30000
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "client_packet",
+      "actor": "alliance",
+      "opcode": 750,
+      "consumed": false,
+      "fields": [
+        {
+          "u64": 0
+        },
+        {
+          "u32": 2
+        },
+        {
+          "u32": 0
+        },
+        {
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "action": "client_packet",
+      "actor": "horde",
+      "opcode": 750,
+      "consumed": false,
+      "fields": [
+        {
+          "u64": 0
+        },
+        {
+          "u32": 2
+        },
+        {
+          "u32": 0
+        },
+        {
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "ms": 5000
+    },
+    {
+      "action": "client_packet",
+      "actor": "alliance",
+      "opcode": 725,
+      "consumed": false,
+      "fields": [
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        },
+        {
+          "invited_battleground_type": "alliance"
+        },
+        {
+          "u8": 144
+        },
+        {
+          "u8": 31
+        },
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "alliance enters Warsong Gulch",
+      "actor": "alliance",
+      "metric": "battleground_team",
+      "equals": 0,
+      "within_ms": 30000
+    },
+    {
+      "action": "client_packet",
+      "actor": "horde",
+      "opcode": 725,
+      "consumed": false,
+      "fields": [
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        },
+        {
+          "invited_battleground_type": "horde"
+        },
+        {
+          "u8": 144
+        },
+        {
+          "u8": 31
+        },
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "horde enters Warsong Gulch",
+      "actor": "horde",
+      "metric": "battleground_team",
+      "equals": 1,
+      "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "The match leaves preparation",
+      "actor": "alliance",
+      "metric": "battleground_status",
+      "equals": 3,
+      "within_ms": 180000
+    },
+    {
+      "action": "end_battleground",
+      "label": "horde wins match 2",
+      "actor": "alliance",
+      "winner": "horde"
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "client_packet",
+      "label": "alliance leaves the finished match 2",
+      "actor": "alliance",
+      "opcode": 737,
+      "consumed": false,
+      "fields": [
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        },
+        {
+          "u32": 2
+        },
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "action": "client_packet",
+      "label": "horde leaves the finished match 2",
+      "actor": "horde",
+      "opcode": 737,
+      "consumed": false,
+      "fields": [
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        },
+        {
+          "u32": 2
+        },
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "alliance is back outside",
+      "actor": "alliance",
+      "metric": "map_id",
+      "equals": 0,
+      "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "horde is back outside",
+      "actor": "horde",
+      "metric": "map_id",
+      "equals": 0,
+      "within_ms": 30000
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "Two wins in a row make a streak of 2",
+      "actor": "horde",
+      "metric": "player_setting",
+      "source": "core.hero_call_board_pvp",
+      "index": 1,
+      "equals": 2
+    },
+    {
+      "action": "assert",
+      "label": "A streak of 2 does not complete Unbroken Banner",
+      "actor": "horde",
+      "metric": "quest_objective_count",
+      "quest": 101102,
+      "index": 0,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Two losses leave no streak",
+      "actor": "alliance",
+      "metric": "player_setting",
+      "source": "core.hero_call_board_pvp",
+      "index": 1,
+      "equals": 0
+    },
+    {
+      "action": "client_packet",
+      "actor": "alliance",
+      "opcode": 750,
+      "consumed": false,
+      "fields": [
+        {
+          "u64": 0
+        },
+        {
+          "u32": 2
+        },
+        {
+          "u32": 0
+        },
+        {
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "action": "client_packet",
+      "actor": "horde",
+      "opcode": 750,
+      "consumed": false,
+      "fields": [
+        {
+          "u64": 0
+        },
+        {
+          "u32": 2
+        },
+        {
+          "u32": 0
+        },
+        {
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "ms": 5000
+    },
+    {
+      "action": "client_packet",
+      "actor": "alliance",
+      "opcode": 725,
+      "consumed": false,
+      "fields": [
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        },
+        {
+          "invited_battleground_type": "alliance"
+        },
+        {
+          "u8": 144
+        },
+        {
+          "u8": 31
+        },
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "alliance enters Warsong Gulch",
+      "actor": "alliance",
+      "metric": "battleground_team",
+      "equals": 0,
+      "within_ms": 30000
+    },
+    {
+      "action": "client_packet",
+      "actor": "horde",
+      "opcode": 725,
+      "consumed": false,
+      "fields": [
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        },
+        {
+          "invited_battleground_type": "horde"
+        },
+        {
+          "u8": 144
+        },
+        {
+          "u8": 31
+        },
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "horde enters Warsong Gulch",
+      "actor": "horde",
+      "metric": "battleground_team",
+      "equals": 1,
+      "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "The match leaves preparation",
+      "actor": "alliance",
+      "metric": "battleground_status",
+      "equals": 3,
+      "within_ms": 180000
+    },
+    {
+      "action": "end_battleground",
+      "label": "alliance wins match 3",
+      "actor": "alliance",
+      "winner": "alliance"
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "client_packet",
+      "label": "alliance leaves the finished match 3",
+      "actor": "alliance",
+      "opcode": 737,
+      "consumed": false,
+      "fields": [
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        },
+        {
+          "u32": 2
+        },
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "action": "client_packet",
+      "label": "horde leaves the finished match 3",
+      "actor": "horde",
+      "opcode": 737,
+      "consumed": false,
+      "fields": [
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        },
+        {
+          "u32": 2
+        },
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "alliance is back outside",
+      "actor": "alliance",
+      "metric": "map_id",
+      "equals": 0,
+      "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "horde is back outside",
+      "actor": "horde",
+      "metric": "map_id",
+      "equals": 0,
+      "within_ms": 30000
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: a loss ends the streak of 2",
+      "actor": "horde",
+      "metric": "player_setting",
+      "source": "core.hero_call_board_pvp",
+      "index": 1,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "and Unbroken Banner stays incomplete",
+      "actor": "horde",
+      "metric": "quest_objective_count",
+      "quest": 101102,
+      "index": 0,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "A win after losses starts a streak of 1",
+      "actor": "alliance",
+      "metric": "player_setting",
+      "source": "core.hero_call_board_pvp",
+      "index": 1,
+      "equals": 1
+    },
+    {
+      "action": "client_packet",
+      "actor": "alliance",
+      "opcode": 750,
+      "consumed": false,
+      "fields": [
+        {
+          "u64": 0
+        },
+        {
+          "u32": 2
+        },
+        {
+          "u32": 0
+        },
+        {
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "action": "client_packet",
+      "actor": "horde",
+      "opcode": 750,
+      "consumed": false,
+      "fields": [
+        {
+          "u64": 0
+        },
+        {
+          "u32": 2
+        },
+        {
+          "u32": 0
+        },
+        {
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "ms": 5000
+    },
+    {
+      "action": "client_packet",
+      "actor": "alliance",
+      "opcode": 725,
+      "consumed": false,
+      "fields": [
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        },
+        {
+          "invited_battleground_type": "alliance"
+        },
+        {
+          "u8": 144
+        },
+        {
+          "u8": 31
+        },
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "alliance enters Warsong Gulch",
+      "actor": "alliance",
+      "metric": "battleground_team",
+      "equals": 0,
+      "within_ms": 30000
+    },
+    {
+      "action": "client_packet",
+      "actor": "horde",
+      "opcode": 725,
+      "consumed": false,
+      "fields": [
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        },
+        {
+          "invited_battleground_type": "horde"
+        },
+        {
+          "u8": 144
+        },
+        {
+          "u8": 31
+        },
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "horde enters Warsong Gulch",
+      "actor": "horde",
+      "metric": "battleground_team",
+      "equals": 1,
+      "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "The match leaves preparation",
+      "actor": "alliance",
+      "metric": "battleground_status",
+      "equals": 3,
+      "within_ms": 180000
+    },
+    {
+      "action": "end_battleground",
+      "label": "alliance wins match 4",
+      "actor": "alliance",
+      "winner": "alliance"
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "client_packet",
+      "label": "alliance leaves the finished match 4",
+      "actor": "alliance",
+      "opcode": 737,
+      "consumed": false,
+      "fields": [
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        },
+        {
+          "u32": 2
+        },
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "action": "client_packet",
+      "label": "horde leaves the finished match 4",
+      "actor": "horde",
+      "opcode": 737,
+      "consumed": false,
+      "fields": [
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        },
+        {
+          "u32": 2
+        },
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "alliance is back outside",
+      "actor": "alliance",
+      "metric": "map_id",
+      "equals": 0,
+      "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "horde is back outside",
+      "actor": "horde",
+      "metric": "map_id",
+      "equals": 0,
+      "within_ms": 30000
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "A second win makes a streak of 2",
+      "actor": "alliance",
+      "metric": "player_setting",
+      "source": "core.hero_call_board_pvp",
+      "index": 1,
+      "equals": 2
+    },
+    {
+      "action": "assert",
+      "label": "which is not yet the target",
+      "actor": "alliance",
+      "metric": "quest_objective_count",
+      "quest": 101102,
+      "index": 0,
+      "equals": 0
+    },
+    {
+      "action": "client_packet",
+      "actor": "alliance",
+      "opcode": 750,
+      "consumed": false,
+      "fields": [
+        {
+          "u64": 0
+        },
+        {
+          "u32": 2
+        },
+        {
+          "u32": 0
+        },
+        {
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "action": "client_packet",
+      "actor": "horde",
+      "opcode": 750,
+      "consumed": false,
+      "fields": [
+        {
+          "u64": 0
+        },
+        {
+          "u32": 2
+        },
+        {
+          "u32": 0
+        },
+        {
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "ms": 5000
+    },
+    {
+      "action": "client_packet",
+      "actor": "alliance",
+      "opcode": 725,
+      "consumed": false,
+      "fields": [
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        },
+        {
+          "invited_battleground_type": "alliance"
+        },
+        {
+          "u8": 144
+        },
+        {
+          "u8": 31
+        },
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "alliance enters Warsong Gulch",
+      "actor": "alliance",
+      "metric": "battleground_team",
+      "equals": 0,
+      "within_ms": 30000
+    },
+    {
+      "action": "client_packet",
+      "actor": "horde",
+      "opcode": 725,
+      "consumed": false,
+      "fields": [
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        },
+        {
+          "invited_battleground_type": "horde"
+        },
+        {
+          "u8": 144
+        },
+        {
+          "u8": 31
+        },
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "horde enters Warsong Gulch",
+      "actor": "horde",
+      "metric": "battleground_team",
+      "equals": 1,
+      "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "The match leaves preparation",
+      "actor": "alliance",
+      "metric": "battleground_status",
+      "equals": 3,
+      "within_ms": 180000
+    },
+    {
+      "action": "end_battleground",
+      "label": "alliance wins match 5",
+      "actor": "alliance",
+      "winner": "alliance"
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "client_packet",
+      "label": "alliance leaves the finished match 5",
+      "actor": "alliance",
+      "opcode": 737,
+      "consumed": false,
+      "fields": [
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        },
+        {
+          "u32": 2
+        },
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "action": "client_packet",
+      "label": "horde leaves the finished match 5",
+      "actor": "horde",
+      "opcode": 737,
+      "consumed": false,
+      "fields": [
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        },
+        {
+          "u32": 2
+        },
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "alliance is back outside",
+      "actor": "alliance",
+      "metric": "map_id",
+      "equals": 0,
+      "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "horde is back outside",
+      "actor": "horde",
+      "metric": "map_id",
+      "equals": 0,
+      "within_ms": 30000
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: three wins in a row complete Unbroken Banner",
+      "actor": "alliance",
+      "metric": "quest_objective_count",
+      "quest": 101102,
+      "index": 0,
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "Unbroken Banner is ready to turn in",
+      "actor": "alliance",
+      "metric": "quest_status",
+      "quest": 101102,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The credited streak starts over",
+      "actor": "alliance",
+      "metric": "player_setting",
+      "source": "core.hero_call_board_pvp",
+      "index": 1,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "The horde player never had three wins in a row",
+      "actor": "horde",
+      "metric": "quest_objective_count",
+      "quest": 101102,
+      "index": 0,
+      "equals": 0
+    }
+  ]
+}

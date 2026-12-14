@@ -4,10 +4,9 @@
   "contract": [
     "The active CharacterAdvancement records mark Keg Smash, Sanguine Essence, Inspiring Leader, and Tempest",
     "Sovereign free (AE 0, TE 0). Their authored dependencies include the specialization identity and a paid",
-    "shared-class signature. The server intentionally removes paid shared-class prerequisites from automatic",
-    "specialization nodes, so they must be available immediately when a level-10 player chooses the tree without",
-    "spending specialization points. Native specialization uploads exercise acquisition instead of learning the",
-    "nodes by fixture commands."
+    "shared-class signature satisfied when native specialization selection grants both identity and signature,",
+    "so they become available once a level-10 player chooses the tree without spending specialization points.",
+    "Native specialization uploads exercise acquisition instead of learning the nodes by fixture commands."
   ],
   "timeout_ms": 90000,
   "players": [

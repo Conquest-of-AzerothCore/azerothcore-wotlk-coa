@@ -52,9 +52,13 @@ inline bool ReplacedByTalent(Player const* player, uint32 spellId)
             });
 }
 
+bool WithholdsProfession(Player const* player, uint32 skillId);
+bool WithholdsProfessionSpell(Player const* player, uint32 spellId);
+bool WithholdsRecipeItem(Player const* player, ItemTemplate const* item);
+
 inline bool RefusesRow(Player const* player, uint32 spellId)
 {
-    return Refuses(player, spellId) || ReplacedByTalent(player, spellId);
+    return Refuses(player, spellId) || ReplacedByTalent(player, spellId) || WithholdsProfessionSpell(player, spellId);
 }
 }
 

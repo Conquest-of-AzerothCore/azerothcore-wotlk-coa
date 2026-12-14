@@ -1,0 +1,600 @@
+{
+  "schema": 1,
+  "name": "Call Board PvP challenges: battleground killing blows and defeated classes",
+  "contract": "Battlefield Reaper (101100, 50 killing blows, credit 101002) and Know Your Enemy (101101, 5 classes, credit 101003) count killing blows (PLAYERHOOK_ON_PVP_KILL) on enemy players in the killer's battleground, bots included. A victim is credited once per daily reset for both quests: a bot counts per character, a player per account. Know Your Enemy stores the defeated classes as a bit mask in the player setting core.hero_call_board_pvp index 0 and credits only a new class. A level 60 Alliance Warrior kills a Horde Warrior bot in Warsong Gulch (both quests 1), kills the same bot again after the spirit guide revives it (both stay 1), then kills a second Horde Warrior (101100 = 2, 101101 stays 1). Killing a Mage makes the counts 3 and 2; the Warrior and Mage bits (129) survive a relog. Winter Veil (game event 2) is stopped first, because while it runs the queue builds the Winter copy of Warsong Gulch (map 1682) and the fixtures meet through a teleport on map 489.",
+  "timeout_ms": 600000,
+  "location": {
+    "map": 0,
+    "x": -8914.0,
+    "y": -133.0,
+    "z": 80.6
+  },
+  "players": [
+    {
+      "id": "killer",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "bot",
+      "race": 2,
+      "class": 1,
+      "level": 60,
+      "bot": true
+    },
+    {
+      "id": "rival",
+      "race": 2,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "mage",
+      "race": 5,
+      "class": 8,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "game_event",
+      "event": 19,
+      "active": false
+    },
+    {
+      "action": "game_event",
+      "event": 2,
+      "active": false
+    },
+    {
+      "action": "prepare_quest",
+      "label": "The killer has Battlefield Reaper",
+      "actor": "killer",
+      "quest": 101100,
+      "complete": false
+    },
+    {
+      "action": "prepare_quest",
+      "label": "The killer has Know Your Enemy",
+      "actor": "killer",
+      "quest": 101101,
+      "complete": false
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: no killing blows yet",
+      "actor": "killer",
+      "metric": "quest_objective_count",
+      "quest": 101100,
+      "index": 0,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: no classes defeated yet",
+      "actor": "killer",
+      "metric": "quest_objective_count",
+      "quest": 101101,
+      "index": 0,
+      "equals": 0
+    },
+    {
+      "action": "client_packet",
+      "actor": "killer",
+      "opcode": 750,
+      "consumed": false,
+      "fields": [
+        {
+          "u64": 0
+        },
+        {
+          "u32": 2
+        },
+        {
+          "u32": 0
+        },
+        {
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "action": "client_packet",
+      "actor": "bot",
+      "opcode": 750,
+      "consumed": false,
+      "fields": [
+        {
+          "u64": 0
+        },
+        {
+          "u32": 2
+        },
+        {
+          "u32": 0
+        },
+        {
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "action": "client_packet",
+      "actor": "rival",
+      "opcode": 750,
+      "consumed": false,
+      "fields": [
+        {
+          "u64": 0
+        },
+        {
+          "u32": 2
+        },
+        {
+          "u32": 0
+        },
+        {
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "action": "client_packet",
+      "actor": "mage",
+      "opcode": 750,
+      "consumed": false,
+      "fields": [
+        {
+          "u64": 0
+        },
+        {
+          "u32": 2
+        },
+        {
+          "u32": 0
+        },
+        {
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "ms": 5000
+    },
+    {
+      "action": "client_packet",
+      "actor": "killer",
+      "opcode": 725,
+      "consumed": false,
+      "fields": [
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        },
+        {
+          "invited_battleground_type": "killer"
+        },
+        {
+          "u8": 144
+        },
+        {
+          "u8": 31
+        },
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "The killer enters Warsong Gulch",
+      "actor": "killer",
+      "metric": "map_id",
+      "equals": 489,
+      "within_ms": 30000
+    },
+    {
+      "action": "client_packet",
+      "actor": "bot",
+      "opcode": 725,
+      "consumed": false,
+      "fields": [
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        },
+        {
+          "invited_battleground_type": "bot"
+        },
+        {
+          "u8": 144
+        },
+        {
+          "u8": 31
+        },
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "The bot enters Warsong Gulch",
+      "actor": "bot",
+      "metric": "map_id",
+      "equals": 489,
+      "within_ms": 30000
+    },
+    {
+      "action": "client_packet",
+      "actor": "rival",
+      "opcode": 725,
+      "consumed": false,
+      "fields": [
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        },
+        {
+          "invited_battleground_type": "rival"
+        },
+        {
+          "u8": 144
+        },
+        {
+          "u8": 31
+        },
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "The rival enters Warsong Gulch",
+      "actor": "rival",
+      "metric": "map_id",
+      "equals": 489,
+      "within_ms": 30000
+    },
+    {
+      "action": "client_packet",
+      "actor": "mage",
+      "opcode": 725,
+      "consumed": false,
+      "fields": [
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        },
+        {
+          "invited_battleground_type": "mage"
+        },
+        {
+          "u8": 144
+        },
+        {
+          "u8": 31
+        },
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "The Mage enters Warsong Gulch",
+      "actor": "mage",
+      "metric": "map_id",
+      "within_ms": 30000,
+      "equals": 489
+    },
+    {
+      "action": "assert",
+      "label": "The match leaves preparation",
+      "actor": "killer",
+      "metric": "battleground_status",
+      "equals": 3,
+      "within_ms": 180000
+    },
+    {
+      "action": "teleport",
+      "actor": "killer",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "actor": "bot",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "actor": "rival",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "actor": "mage",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "set_health",
+      "actor": "bot",
+      "value": 1
+    },
+    {
+      "action": "attack",
+      "actor": "killer",
+      "target": "bot"
+    },
+    {
+      "action": "assert",
+      "label": "The killer lands a killing blow on the Horde bot",
+      "actor": "bot",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 30000
+    },
+    {
+      "action": "stop_attack",
+      "actor": "killer"
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "The bot counts as a killing blow",
+      "actor": "killer",
+      "metric": "quest_objective_count",
+      "quest": 101100,
+      "index": 0,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "and as a defeated class",
+      "actor": "killer",
+      "metric": "quest_objective_count",
+      "quest": 101101,
+      "index": 0,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "The Warrior bit is stored",
+      "actor": "killer",
+      "metric": "player_setting",
+      "source": "core.hero_call_board_pvp",
+      "index": 0,
+      "equals": 1
+    },
+    {
+      "action": "release_spirit",
+      "actor": "bot"
+    },
+    {
+      "action": "assert",
+      "label": "The spirit guide revives the bot",
+      "actor": "bot",
+      "metric": "alive",
+      "equals": 1,
+      "within_ms": 90000
+    },
+    {
+      "action": "teleport",
+      "label": "The bot returns to the killer",
+      "actor": "bot",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "set_health",
+      "actor": "bot",
+      "value": 1
+    },
+    {
+      "action": "attack",
+      "actor": "killer",
+      "target": "bot"
+    },
+    {
+      "action": "assert",
+      "label": "The killer kills the same bot again",
+      "actor": "bot",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 30000
+    },
+    {
+      "action": "stop_attack",
+      "actor": "killer"
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "The same victim on the same day gives no second killing blow",
+      "actor": "killer",
+      "metric": "quest_objective_count",
+      "quest": 101100,
+      "index": 0,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "nor a second class",
+      "actor": "killer",
+      "metric": "quest_objective_count",
+      "quest": 101101,
+      "index": 0,
+      "equals": 1
+    },
+    {
+      "action": "set_health",
+      "actor": "rival",
+      "value": 1
+    },
+    {
+      "action": "attack",
+      "actor": "killer",
+      "target": "rival"
+    },
+    {
+      "action": "assert",
+      "label": "The killer lands a killing blow on a second Warrior",
+      "actor": "rival",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 30000
+    },
+    {
+      "action": "stop_attack",
+      "actor": "killer"
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "A new victim counts as a killing blow",
+      "actor": "killer",
+      "metric": "quest_objective_count",
+      "quest": 101100,
+      "index": 0,
+      "equals": 2,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "but the same class does not count twice",
+      "actor": "killer",
+      "metric": "quest_objective_count",
+      "quest": 101101,
+      "index": 0,
+      "equals": 1
+    },
+    {
+      "action": "set_health",
+      "actor": "mage",
+      "value": 1
+    },
+    {
+      "action": "attack",
+      "actor": "killer",
+      "target": "mage"
+    },
+    {
+      "action": "assert",
+      "label": "The killer lands a killing blow on the Mage",
+      "actor": "mage",
+      "metric": "alive",
+      "within_ms": 30000,
+      "equals": 0
+    },
+    {
+      "action": "stop_attack",
+      "actor": "killer"
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "The Mage gives the third killing blow",
+      "actor": "killer",
+      "metric": "quest_objective_count",
+      "quest": 101100,
+      "index": 0,
+      "equals": 3
+    },
+    {
+      "action": "assert",
+      "label": "The Mage is the second distinct class",
+      "actor": "killer",
+      "metric": "quest_objective_count",
+      "quest": 101101,
+      "index": 0,
+      "equals": 2
+    },
+    {
+      "action": "assert",
+      "label": "Only the Warrior and Mage bits are stored",
+      "actor": "killer",
+      "metric": "player_setting",
+      "source": "core.hero_call_board_pvp",
+      "index": 0,
+      "equals": 129
+    },
+    {
+      "action": "relog",
+      "actor": "killer"
+    },
+    {
+      "action": "assert",
+      "label": "The Warrior and Mage bits survive a relog",
+      "actor": "killer",
+      "metric": "player_setting",
+      "source": "core.hero_call_board_pvp",
+      "index": 0,
+      "equals": 129
+    },
+    {
+      "action": "assert",
+      "label": "Both class credits survive a relog",
+      "actor": "killer",
+      "metric": "quest_objective_count",
+      "quest": 101101,
+      "index": 0,
+      "equals": 2
+    }
+  ]
+}

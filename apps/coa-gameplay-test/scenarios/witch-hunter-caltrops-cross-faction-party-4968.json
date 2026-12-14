@@ -55,6 +55,25 @@
       "o": 0
     },
     {
+      "action": "set_aura",
+      "label": "War Mode",
+      "actor": "guardian",
+      "spell": 9931032,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "guardian",
+      "spell": 1004019,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "guardian",
+      "spell": 1004119,
+      "stacks": 1
+    },
+    {
       "action": "pvp",
       "actor": "guardian",
       "enabled": true
@@ -78,6 +97,25 @@
       "o": 0
     },
     {
+      "action": "set_aura",
+      "label": "War Mode",
+      "actor": "horde",
+      "spell": 9931032,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "horde",
+      "spell": 1004019,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "horde",
+      "spell": 1004119,
+      "stacks": 1
+    },
+    {
       "action": "pvp",
       "actor": "horde",
       "enabled": true
@@ -90,6 +128,25 @@
       "y": -288.949,
       "z": 57.3053,
       "o": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "War Mode",
+      "actor": "alliance",
+      "spell": 9931032,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "alliance",
+      "spell": 1004019,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "alliance",
+      "spell": 1004119,
+      "stacks": 1
     },
     {
       "action": "pvp",
@@ -127,6 +184,25 @@
       "entry": 506010,
       "target": "guardian",
       "equals": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "War Mode",
+      "actor": "wh",
+      "spell": 9931032,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "wh",
+      "spell": 1004019,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "wh",
+      "spell": 1004119,
+      "stacks": 1
     },
     {
       "action": "pvp",

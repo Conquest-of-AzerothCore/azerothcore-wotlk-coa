@@ -1,0 +1,305 @@
+{
+  "schema": 1,
+  "name": "High-Risk refinery elites drop Blackmarket recipes from reference loot 970000",
+  "contract": [
+    "PR #11598 created the High-Risk refinery elite guards (911882, 918547, 918550, 918555, 918562, 918588, 918590, 918591, 918647) with lootid 0 and no creature_loot_template rows after #11454 wired reference_loot_template 970000 (71 Rare Blackmarket recipes including the 6 world-drop enchanting recipes).",
+    "In the db.exil.es export (creature_loot.csv.gz), each of the 9 guards drops every entry of reference_loot_template 970000 at an equal per-item chance, totaling 31.169%-37.133% per kill (0.439%-0.523% for Recipe: Enchant Weapon - Unstoppable Assault 967731).",
+    "With 10000 rolls per template (>8 sigma margin) each of the 9 guards hits its expected Rare drop rate band, with 50000 rolls (>13 sigma margin) 911882 and 918550 hit their expected 967731 enchanting recipe rate, and killing each of the 5 spawned guards leaves a corpse using its own entry as lootid."
+  ],
+  "players": [
+    {
+      "id": "looter",
+      "race": 1,
+      "class": 12,
+      "level": 60,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "warlock",
+      "owner": "looter",
+      "entry": 911882,
+      "level": 52,
+      "health": 1,
+      "faction": 14,
+      "distance": 2,
+      "stationary": true
+    },
+    {
+      "id": "enchantress",
+      "owner": "looter",
+      "entry": 918550,
+      "level": 57,
+      "health": 1,
+      "faction": 14,
+      "distance": 2,
+      "stationary": true
+    },
+    {
+      "id": "butcher",
+      "owner": "looter",
+      "entry": 918555,
+      "level": 56,
+      "health": 1,
+      "faction": 14,
+      "distance": 2,
+      "stationary": true
+    },
+    {
+      "id": "delver",
+      "owner": "looter",
+      "entry": 918562,
+      "level": 57,
+      "health": 1,
+      "faction": 14,
+      "distance": 2,
+      "stationary": true
+    },
+    {
+      "id": "tanner",
+      "owner": "looter",
+      "entry": 918647,
+      "level": 56,
+      "health": 1,
+      "faction": 14,
+      "distance": 2,
+      "stationary": true
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_health",
+      "actor": "looter",
+      "maximum": 100000,
+      "value": 100000
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Hell-Touched Warlock 911882 rolls Rare Blackmarket recipes around 37.133%",
+      "actor": "looter",
+      "metric": "creature_loot_quality_rate",
+      "entry": 911882,
+      "rolls": 10000,
+      "min": 33,
+      "max": 41
+    },
+    {
+      "action": "assert",
+      "label": "Plague Grower 918547 rolls Rare Blackmarket recipes around 34.293%",
+      "actor": "looter",
+      "metric": "creature_loot_quality_rate",
+      "entry": 918547,
+      "rolls": 10000,
+      "min": 30,
+      "max": 39
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Dark Enchantress 918550 rolls Rare Blackmarket recipes around 34.861%",
+      "actor": "looter",
+      "metric": "creature_loot_quality_rate",
+      "entry": 918550,
+      "rolls": 10000,
+      "min": 30,
+      "max": 39
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Vile Butcher 918555 rolls Rare Blackmarket recipes around 31.169%",
+      "actor": "looter",
+      "metric": "creature_loot_quality_rate",
+      "entry": 918555,
+      "rolls": 10000,
+      "min": 27,
+      "max": 35
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Twilight Delver 918562 rolls Rare Blackmarket recipes around 33.796%",
+      "actor": "looter",
+      "metric": "creature_loot_quality_rate",
+      "entry": 918562,
+      "rolls": 10000,
+      "min": 29,
+      "max": 38
+    },
+    {
+      "action": "assert",
+      "label": "Highborne Tailor 918588 rolls Rare Blackmarket recipes around 34.293%",
+      "actor": "looter",
+      "metric": "creature_loot_quality_rate",
+      "entry": 918588,
+      "rolls": 10000,
+      "min": 30,
+      "max": 39
+    },
+    {
+      "action": "assert",
+      "label": "Sorrowful Spirit 918590 rolls Rare Blackmarket recipes around 33.654%",
+      "actor": "looter",
+      "metric": "creature_loot_quality_rate",
+      "entry": 918590,
+      "rolls": 10000,
+      "min": 29,
+      "max": 38
+    },
+    {
+      "action": "assert",
+      "label": "Sorrowful Spirit 918591 rolls Rare Blackmarket recipes around 34.08%",
+      "actor": "looter",
+      "metric": "creature_loot_quality_rate",
+      "entry": 918591,
+      "rolls": 10000,
+      "min": 30,
+      "max": 39
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Goblin Tanner 918647 rolls Rare Blackmarket recipes around 34.293%",
+      "actor": "looter",
+      "metric": "creature_loot_quality_rate",
+      "entry": 918647,
+      "rolls": 10000,
+      "min": 30,
+      "max": 39
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Hell-Touched Warlock 911882 drops Recipe: Enchant Weapon - Unstoppable Assault 967731 around 0.523%",
+      "actor": "looter",
+      "metric": "creature_loot_item_rate",
+      "entry": 911882,
+      "item": 967731,
+      "rolls": 50000,
+      "min": 0.30,
+      "max": 0.80
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Dark Enchantress 918550 drops Recipe: Enchant Weapon - Unstoppable Assault 967731 around 0.491%",
+      "actor": "looter",
+      "metric": "creature_loot_item_rate",
+      "entry": 918550,
+      "item": 967731,
+      "rolls": 50000,
+      "min": 0.28,
+      "max": 0.75
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "looter",
+      "entry": 911882,
+      "kill": true
+    },
+    {
+      "action": "loot_creature",
+      "actor": "looter",
+      "target": "warlock"
+    },
+    {
+      "action": "assert",
+      "label": "Hell-Touched Warlock corpse uses lootid 911882",
+      "actor": "looter",
+      "metric": "corpse_loot_template",
+      "equals": 911882
+    },
+    {
+      "action": "close_loot",
+      "actor": "looter"
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "looter",
+      "entry": 918550,
+      "kill": true
+    },
+    {
+      "action": "loot_creature",
+      "actor": "looter",
+      "target": "enchantress"
+    },
+    {
+      "action": "assert",
+      "label": "Dark Enchantress corpse uses lootid 918550",
+      "actor": "looter",
+      "metric": "corpse_loot_template",
+      "equals": 918550
+    },
+    {
+      "action": "close_loot",
+      "actor": "looter"
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "looter",
+      "entry": 918555,
+      "kill": true
+    },
+    {
+      "action": "loot_creature",
+      "actor": "looter",
+      "target": "butcher"
+    },
+    {
+      "action": "assert",
+      "label": "Vile Butcher corpse uses lootid 918555",
+      "actor": "looter",
+      "metric": "corpse_loot_template",
+      "equals": 918555
+    },
+    {
+      "action": "close_loot",
+      "actor": "looter"
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "looter",
+      "entry": 918562,
+      "kill": true
+    },
+    {
+      "action": "loot_creature",
+      "actor": "looter",
+      "target": "delver"
+    },
+    {
+      "action": "assert",
+      "label": "Twilight Delver corpse uses lootid 918562",
+      "actor": "looter",
+      "metric": "corpse_loot_template",
+      "equals": 918562
+    },
+    {
+      "action": "close_loot",
+      "actor": "looter"
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "looter",
+      "entry": 918647,
+      "kill": true
+    },
+    {
+      "action": "loot_creature",
+      "actor": "looter",
+      "target": "tanner"
+    },
+    {
+      "action": "assert",
+      "label": "Goblin Tanner corpse uses lootid 918647",
+      "actor": "looter",
+      "metric": "corpse_loot_template",
+      "equals": 918647
+    },
+    {
+      "action": "close_loot",
+      "actor": "looter"
+    }
+  ]
+}

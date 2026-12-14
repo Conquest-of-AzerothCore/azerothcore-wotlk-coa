@@ -1,0 +1,127 @@
+{
+  "schema": 1,
+  "name": "SmartAI: the school-lockout melee switch stays off for a summoned caster (#12746 control)",
+  "contract": "Owner ruling G7 (#12746) limits the school-lockout melee switch to ordinary open-world monsters; a summoned creature (a TempSummon, as quest and event scripts spawn them) keeps the stock behaviour. The same Drywhisker Surveyor 2573 that reaches melee as a world spawn, summoned through the map without a summoner at its Arathi spawn point and interrupted the same way by Shield of Denial 704159, stays at range and does not swing during the 2500 ms in which the world spawn reaches melee.",
+  "timeout_ms": 60000,
+  "location": {
+    "map": 0,
+    "x": -872.5,
+    "y": -3904.7,
+    "z": 142.1,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "guardian",
+      "race": 1,
+      "class": 18,
+      "level": 40
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let the fixture settle",
+      "ms": 2000
+    },
+    {
+      "action": "learn",
+      "actor": "guardian",
+      "spell": 704159
+    },
+    {
+      "action": "learn",
+      "actor": "guardian",
+      "spell": 800317
+    },
+    {
+      "action": "cast",
+      "label": "Enter Tower Formation",
+      "actor": "guardian",
+      "spell": 800317
+    },
+    {
+      "action": "summon",
+      "label": "Summon an unowned Drywhisker Surveyor through the map",
+      "actor": "guardian",
+      "as": "kob",
+      "entry": 2573,
+      "distance": 12,
+      "unowned": true
+    },
+    {
+      "action": "creature_attack",
+      "label": "The surveyor engages the Guardian",
+      "actor": "kob",
+      "target": "guardian"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the surveyor starts its Frostbolt from range",
+      "actor": "kob",
+      "metric": "casting",
+      "equals": 1,
+      "within_ms": 6000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the surveyor stands at range when its cast starts",
+      "actor": "kob",
+      "metric": "distance",
+      "target": "guardian",
+      "min": 8
+    },
+    {
+      "action": "cast",
+      "label": "Interrupt the Frostbolt with Shield of Denial",
+      "actor": "guardian",
+      "spell": 704159,
+      "target": "kob"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Shield of Denial was not refused",
+      "actor": "guardian",
+      "metric": "cast_failure",
+      "spell": 704159,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Frostbolt was interrupted",
+      "actor": "kob",
+      "metric": "casting",
+      "equals": 0,
+      "within_ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the interrupt locked the surveyor's Frost school",
+      "actor": "kob",
+      "metric": "school_prohibited",
+      "school_mask": 16,
+      "equals": 1
+    },
+    {
+      "action": "wait",
+      "label": "Give the surveyor the window in which the world spawn reaches melee",
+      "ms": 2500
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the summoned surveyor keeps its range",
+      "actor": "kob",
+      "metric": "distance",
+      "target": "guardian",
+      "min": 8
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the summoned surveyor did not swing at the Guardian",
+      "actor": "guardian",
+      "metric": "melee_attacks_taken",
+      "target": "kob",
+      "equals": 0
+    }
+  ]
+}
