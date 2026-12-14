@@ -10,6 +10,7 @@
 #include "AscensionClientDbcStream.h"
 #include "AscensionDisplayPatch.h"
 #include "AscensionFelsworn.h"
+#include "AscensionGlobalCooldown.h"
 #include "AscensionHighRiskPolicy.h"
 #include "AscensionRemovedSpellActionBars.h"
 #include "AscensionRulesets.h"
@@ -5168,6 +5169,8 @@ private:
   static constexpr uint32 SPELL_EFFECT_BASE_POINTS_FIELD = 80;
   static constexpr uint32 SPELL_EFFECT_TARGETS_FIELD = 86;
   static constexpr uint32 SPELL_EFFECT_TARGETS_B_FIELD = 89;
+  static constexpr uint32 SPELL_START_RECOVERY_CATEGORY_FIELD = 205;
+  static constexpr uint32 SPELL_START_RECOVERY_TIME_FIELD = 206;
   static constexpr uint32 SPELL_FAMILY_NAME_FIELD = 208;
   static constexpr std::array<uint32, 39> PATCH_ZG_CAST_TIME_CLIENT_SPELLS = {
       500075, 572108, 572109, 572110, 572111, 572112, 572113,
@@ -6424,6 +6427,11 @@ private:
       row.Values[SPELL_WIRE_SLOT(SPELL_RECOVERY_TIME_FIELD)] = info->RecoveryTime;
       row.Values[SPELL_WIRE_SLOT(SPELL_CATEGORY_RECOVERY_TIME_FIELD)] = info->CategoryRecoveryTime;
     }
+    if (AscensionGlobalCooldown::IsUsableDuringGlobalCooldown(info))
+    {
+      row.Values[SPELL_WIRE_SLOT(SPELL_START_RECOVERY_CATEGORY_FIELD)] = 0;
+      row.Values[SPELL_WIRE_SLOT(SPELL_START_RECOVERY_TIME_FIELD)] = 0;
+    }
     if (IsChromaticShardRank(info->Id))
       row.Values[SPELL_WIRE_SLOT(SPELL_INTERRUPT_FLAGS_FIELD)] &= ~uint32(SPELL_INTERRUPT_FLAG_MOVEMENT);
     if (info->SpellFamilyName == 27 &&
@@ -6522,6 +6530,8 @@ private:
         805027u, 807938u, 807939u, 807940u, 807941u, X53_TOURING_ROCKET_SUMMON})
       Ascension::ClientSpellPatches::Instance().Register(spellId);
     Ascension::ClientSpellPatches::Instance().Register(VAULT_CLIENT_SPELL);
+    for (uint32 const spellId : AscensionGlobalCooldown::GuardianReprisalRanks)
+      Ascension::ClientSpellPatches::Instance().Register(spellId);
     std::unordered_set<uint32> requested = Ascension::ClientSpellPatches::Instance().GetIds(true);
     for (auto const& tier : blacksmithingTiers)
     {
