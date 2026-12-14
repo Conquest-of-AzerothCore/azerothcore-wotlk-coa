@@ -1,7 +1,9 @@
 # 1706. Fixture rows of a finished class's streamed text change
 
-- Status: proposed (shared ADR draft; the number is provisional, assigned at merge; the decision is the owner's)
+- Status: accepted
 - Date: 2026-12-14
+- Decided by: the owner, 2026-12-14
+- Related: ADR 0580 (amended by this ADR), ADR 0583
 
 ## Context
 
@@ -42,10 +44,13 @@ content edit: every other streamed row of these two classes predates the copies.
 
 ## Decision
 
-Pending: the owner chooses option 2 or 3. Until then the fixtures stay as 4e337bfad5 left them.
+Option 2. When a pending SQL file streams the text of a spell in a fixture class, the fixture rows of that spell
+follow it in the same commit: `text_source`, the clause words, `dbc_clause` and the behaviour quotes, and nothing
+else. The PR carries the 14.3 note. This amends ADR 0580, whose format-change rule stays in force for every other
+fixture edit. The fixture hunks of 4e337bfad5 stand.
 
 ## Consequences
 
-- Option 2: each text ruling on a finished fixture class edits owner-owned fixtures, as ADR 0580's format-change
-  rule does, and the frozen copies drift from the class files' state at the copy.
-- Option 3: the fixtures stay frozen, at the cost of a tool-test change and a second frozen data set to keep.
+- Each text ruling on a finished fixture class edits the owner-owned fixtures, and the frozen copies drift from the
+  class files' state at the copy by those rows.
+- No tool test changes. Option 3 stays available as a separate tool change if such text rulings become frequent.
