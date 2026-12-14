@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "name": "Guardian Reprisal cast inside a longer global cooldown keeps its deadline (#15787)",
+  "contract": [
+    "#15787: Reprisal 800316 casts during a running global cooldown and starts its own 1000 ms one (Spell.dbc",
+    "StartRecoveryCategory 133, StartRecoveryTime 1000). Heavy Blow 803129 starts a 1500 ms global cooldown in",
+    "the same category. Footage review of the original game shows the surrounding abilities keeping their sweep",
+    "when Reprisal is pressed about 200 ms into a global cooldown. Casting Reprisal right after Heavy Blow must not",
+    "replace the remaining Heavy Blow global cooldown with a fresh 1000 ms one: more than 1000 ms must remain after",
+    "Reprisal hits, which only the Heavy Blow deadline can provide."
+  ],
+  "timeout_ms": 60000,
+  "players": [
+    { "id": "knight", "race": 1, "class": 18, "level": 80, "melee_hit_rating": 10000, "expertise_rating": 10000 }
+  ],
+  "creatures": [
+    { "id": "target", "owner": "knight", "entry": 36, "level": 80, "health": 1000000, "distance": 3 }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let spawn AI and level scaling settle", "ms": 5000 },
+    { "action": "learn", "actor": "knight", "spell": 803129 },
+    { "action": "learn", "actor": "knight", "spell": 800316 },
+    { "action": "set_power", "actor": "knight", "power": 3, "value": 100 },
+    {
+      "action": "set_aura", "label": "FIXTURE: the Reprisal Ready buff a block grants",
+      "actor": "knight", "spell": 504885, "stacks": 1
+    },
+    {
+      "action": "assert", "label": "SETUP: no global cooldown is running",
+      "actor": "knight", "metric": "global_cooldown_ms", "spell": 800316, "equals": 0, "within_ms": 3000
+    },
+    { "action": "cast", "actor": "knight", "spell": 803129, "target": "target" },
+    {
+      "action": "assert", "label": "SETUP: Heavy Blow started its 1500 ms global cooldown",
+      "actor": "knight", "metric": "global_cooldown_ms", "spell": 800316, "min": 1300, "max": 1500
+    },
+    { "action": "snapshot", "actor": "target", "metric": "health", "save_as": "health_before_reprisal" },
+    { "action": "cast", "actor": "knight", "spell": 800316, "target": "target" },
+    {
+      "action": "assert", "label": "SETUP: Reprisal hit during Heavy Blow's global cooldown",
+      "actor": "target", "metric": "health", "relative_to": "health_before_reprisal", "max": -1, "within_ms": 300
+    },
+    {
+      "action": "assert", "label": "DISCRIMINATING: more than Reprisal's 1000 ms of global cooldown remain",
+      "actor": "knight", "metric": "global_cooldown_ms", "spell": 800316, "min": 1050, "max": 1500
+    }
+  ]
+}

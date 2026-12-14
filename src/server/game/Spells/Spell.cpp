@@ -9376,7 +9376,12 @@ void Spell::TriggerGlobalCooldown()
         m_globalCooldownGeneration =
             m_caster->GetCharmInfo()->GetGlobalCooldownMgr().AddGlobalCooldown(m_spellInfo, gcd);
     else if (m_caster->IsPlayer())
-        m_globalCooldownGeneration = m_caster->ToPlayer()->GetGlobalCooldownMgr().AddGlobalCooldown(m_spellInfo, gcd);
+    {
+        GlobalCooldownMgr& globalCooldowns = m_caster->ToPlayer()->GetGlobalCooldownMgr();
+        if (AscensionGlobalCooldown::IsUsableDuringGlobalCooldown(m_spellInfo))
+            gcd = std::max<int32>(gcd, globalCooldowns.GetGlobalCooldown(m_spellInfo));
+        m_globalCooldownGeneration = globalCooldowns.AddGlobalCooldown(m_spellInfo, gcd);
+    }
 }
 
 void Spell::CancelGlobalCooldown()
