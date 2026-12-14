@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "Primalist Douse reacts to Seismic Grasp",
-  "contract": "Douse strikes an enemy hit by Seismic spells. A landed Seismic Grasp deals no damage but triggers one Douse strike and applies Doused; without Douse it triggers neither. A Seismic Crash cast still triggers exactly five Douse strikes, one per periodic strike, with none from its non-damaging application. A landed Stone Grip, a non-damaging Primalist spell that is not a Seismic spell, triggers no Douse strike. Douse has a 100 percent proc chance, so every count is deterministic.",
+  "contract": "Douse strikes an enemy hit by Seismic spells. A landed Seismic Grasp deals no damage but triggers one Douse strike and applies Doused; without Douse it triggers neither. A Seismic Crash cast still triggers exactly five Douse strikes, one per periodic strike, with none from its non-damaging application. A landed Stone Grip, a non-damaging Primalist spell that is not a Seismic spell, triggers no Douse strike. Douse has a 100 percent proc chance, and spell penetration 823764 on the caster keeps the level-80 target's linear monster resistance from fully resisting the binary Seismic Grasp and Stone Grip (about one cast in six otherwise), so every count is deterministic.",
   "players": [
     {
       "id": "primalist",
@@ -48,6 +48,12 @@
       "action": "set_aura",
       "actor": "primalist",
       "spell": 18787,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "primalist",
+      "spell": 823764,
       "stacks": 1
     },
     {
