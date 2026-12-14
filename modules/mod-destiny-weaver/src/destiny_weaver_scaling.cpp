@@ -53,7 +53,6 @@
 #include "Map.h"
 #include "ObjectMgr.h"
 #include "Player.h"
-#include "Random.h"
 #include "ScriptMgr.h"
 #include "SpellAuras.h"
 #include "SpellInfo.h"
@@ -966,7 +965,7 @@ public:
     destiny_weaver_view_script()
         : UnitScript("destiny_weaver_view_script", true,
                      {UNITHOOK_SHOULD_TRACK_VALUES_UPDATE_POS_BY_INDEX, UNITHOOK_ON_PATCH_VALUES_UPDATE,
-                      UNITHOOK_MODIFY_MELEE_DAMAGE, UNITHOOK_MODIFY_SPELL_DAMAGE_TAKEN,
+                      UNITHOOK_MODIFY_MELEE_DAMAGE_RANGE, UNITHOOK_MODIFY_SPELL_DAMAGE_TAKEN,
                       UNITHOOK_MODIFY_PERIODIC_DAMAGE_AURAS_TICK, UNITHOOK_DEAL_DAMAGE}) { }
 
     // The fields the view rewrites, so their offsets inside the values block are known when the
@@ -1062,23 +1061,23 @@ public:
         return whole;
     }
 
-    /// Damage from a creature to a character, melee. Runs while the hit is still being calculated, so
-    /// the number the client is shown and the health it loses are the same scaled one.
-    void ModifyMeleeDamage(Unit* target, Unit* attacker, uint32& damage) override
+    /// Damage from a creature to a character, melee. Runs during range calculation so both min and max
+    /// swing bounds scale before armor and flat damage reduction modifiers apply.
+    void ModifyMeleeDamageRange(Unit* target, Unit* attacker, float& minDamage, float& maxDamage) override
     {
         Creature* creature = attacker ? attacker->ToCreature() : nullptr;
         Player* player = OwningPlayer(target);
-        if (!creature || !player || !damage)
+        if (!creature || !player || (minDamage <= 0.0f && maxDamage <= 0.0f))
             return;
 
         CreatureView view;
         if (!ViewFor(creature, player, view))
             return;
 
-        double const blow = DestinyWeaver::ViewBlow(damage, creature->GetFloatValue(UNIT_FIELD_MINDAMAGE),
-                                                    creature->GetFloatValue(UNIT_FIELD_MAXDAMAGE), view.DamageTakenLow,
-                                                    view.DamageTakenHigh, view.DamageTakenFactor, rand_norm());
-        damage = DestinyWeaver::WholeDamage(blow, rand_norm());
+        double const low = double(minDamage) * view.DamageTakenLow;
+        double const high = double(maxDamage) * view.DamageTakenHigh;
+        minDamage = std::max(1.0f, float(std::min(low, high)));
+        maxDamage = std::max(minDamage, float(std::max(low, high)));
     }
 
     /// The same for a creature's spells.
