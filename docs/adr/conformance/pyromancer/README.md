@@ -56,6 +56,7 @@ to 1658.
 | [0046](0046-pyromancer-fired-up-and-arsonist-reach-every-ember-spender.md) | Fired Up! and Arsonist reach every Ember spender | accepted; server fix F46 (Q-py-12 A) |
 | [0047](0047-pyromancer-inferno-counts-the-whole-critical-heal.md) | Inferno counts the whole critical heal | accepted; issue #15772 |
 | [0048](0048-pyromancer-scorched-reaches-the-ignis-ultimatus-hit.md) | Scorched reaches the Ignis Ultimatus hit | accepted; issue #15694 |
+| [0049](0049-pyromancer-flame-step-surges-the-swim-speed-in-water.md) | Flame Step surges the swim speed in water | accepted; issue #13794 |
 
 ## Count of record
 

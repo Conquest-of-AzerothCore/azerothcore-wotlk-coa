@@ -5,6 +5,7 @@
 #include "ObjectGuid.h"
 #include "SpellInfo.h"
 #include "TaskScheduler.h"
+#include "UnitDefines.h"
 #include <list>
 #include <map>
 #include <set>
@@ -31,6 +32,7 @@ struct PyromancerState
     uint32 aspectRemaining = 0, earth = 0, ignis = 0;
     uint32 surgeMs = 0;
     float surgeRate = 0.0f;
+    UnitMoveType surgeMove = MOVE_RUN;
     bool event = false, refreshing = false, invoking = false;
 };
 Player* Owner(Unit const* unit);

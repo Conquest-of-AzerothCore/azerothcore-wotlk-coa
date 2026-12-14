@@ -510,14 +510,16 @@ void StartDash(Player* player)
         distance = 15;
     if (forward || strafe)
     {
-        float rate = player->GetSpeedRate(MOVE_RUN);
-        float speed = player->GetSpeed(MOVE_RUN);
+        UnitMoveType const move = player->HasUnitMovementFlag(MOVEMENTFLAG_SWIMMING) ? MOVE_SWIM : MOVE_RUN;
+        float rate = player->GetSpeedRate(move);
+        float speed = player->GetSpeed(move);
         if (speed > 0 && speed < 35.0f)
         {
             float surge = rate * 35.0f / speed;
             state.surgeMs = uint32(1000.0f * distance / 35.0f);
             state.surgeRate = surge;
-            player->SetSpeed(MOVE_RUN, surge, true);
+            state.surgeMove = move;
+            player->SetSpeed(move, surge, true);
         }
         return;
     }
@@ -530,11 +532,11 @@ void UpdateDash(Player* player, uint32 diff)
     auto& state = State(player);
     if (state.surgeMs)
     {
-        if (player->IsAlive() && player->GetSpeedRate(MOVE_RUN) != state.surgeRate)
-            player->SetSpeed(MOVE_RUN, state.surgeRate, true);
+        if (player->IsAlive() && player->GetSpeedRate(state.surgeMove) != state.surgeRate)
+            player->SetSpeed(state.surgeMove, state.surgeRate, true);
         state.surgeMs = state.surgeMs > diff ? state.surgeMs - diff : 0;
         if (!state.surgeMs)
-            player->UpdateSpeed(MOVE_RUN, true);
+            player->UpdateSpeed(state.surgeMove, true);
     }
 }
 }
