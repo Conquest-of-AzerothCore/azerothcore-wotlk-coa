@@ -67,7 +67,9 @@ def main():
         spared = {'e3': 'extra3', 'e4': 'extra4', 'e5': 'extra5', 'far': 'far'}
         plain_hits = 0
         plain_damage = 0.0
-        expected_damage = 0.0
+        plain_swings = 0.0
+        swing_damage_before_armor = 0.0
+        strike_terms = []
         for phase, code in codes.items():
             hits = values[code+'_hits']
             melee = values[code+'_melee']
@@ -88,21 +90,25 @@ def main():
             multiplier = (values[code+'_done_2000']-values[code+'_done_1000'])/1000
             flat = values[code+'_done_1000']-1000*multiplier
             armor = values[code+'_armor']/1000 if values[code+'_uses_armor'] else 1
-            plain_swings = values[code+'_plain_count']
-            assert plain_swings > 0, (phase, plain_swings)
-            swing_before_mitigation = values[code+'_plain_damage']/plain_swings/armor
+            plain_swings += values[code+'_plain_count']
+            swing_damage_before_armor += values[code+'_plain_damage']/armor
             count = sum(values[f'{code}_{key}_pc'] for key in struck)
             damage = sum(values[f'{code}_{key}_pd'] for key in struck)
             plain_hits += count
             plain_damage += damage
-            expected_damage += count*(swing_before_mitigation*multiplier+flat)*armor
+            strike_terms.append((count, multiplier, flat, armor))
             print(f'{phase}: {hits:g} damaging swings, {hits:g} strikes on each of 3 victims, '
-                  f'{count:g} noncritical strikes, {plain_swings:g} plain swings, swing before mitigation '
-                  f'{swing_before_mitigation:.1f}, done x{multiplier:.4f} {flat:+.1f}, armor x{armor:.4f}')
+                  f'{count:g} noncritical strikes, {values[code+"_plain_count"]:g} plain swings, '
+                  f'done x{multiplier:.4f} {flat:+.1f}, armor x{armor:.4f}')
         assert plain_hits >= 12, plain_hits
+        assert plain_swings >= 8, plain_swings
+        swing_before_mitigation = swing_damage_before_armor/plain_swings
+        expected_damage = sum(count*(swing_before_mitigation*multiplier+flat)*armor
+                              for count, multiplier, flat, armor in strike_terms)
         ratio = plain_damage/expected_damage
         assert abs(ratio-1) <= .06, (plain_damage, expected_damage, ratio)
-        print(f'Noncritical strike damage {plain_damage:g} vs expected {expected_damage:.1f} (x{ratio:.4f})')
+        print(f'Swing before mitigation {swing_before_mitigation:.1f} over {plain_swings:g} plain swings; '
+              f'noncritical strike damage {plain_damage:g} vs expected {expected_damage:.1f} (x{ratio:.4f})')
     else:
         raise ValueError('Unknown check mode: '+mode)
 
