@@ -1,0 +1,125 @@
+{
+  "schema": 1,
+  "name": "Winter Veil Greench: the boss, Greatfather Winter, the sleigh and a reindeer load with their data",
+  "contract": "The Abominable Greench (9426000) is a level 63 world boss (rank 3) using display 39224 on the ground and hidden (11686) while the combined sleigh model (9426000) carries him; Greatfather Winter (9426001) is a level 60 human in the Santa outfit (display 49); the Stolen Sleigh the raid sees (9426015) uses the sleigh model (display 126530) and a Harnessed Reindeer (9426004) the harnessed stag (display 126531).",
+  "timeout_ms": 60000,
+  "location": {
+    "map": 1,
+    "x": 6723.0,
+    "y": -4651.0,
+    "z": 721.0,
+    "o": 0.0
+  },
+  "players": [
+    {
+      "id": "p1",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "summon",
+      "actor": "p1",
+      "as": "greench",
+      "entry": 9426000,
+      "distance": 15,
+      "unowned": true
+    },
+    {
+      "action": "summon",
+      "actor": "p1",
+      "as": "winter",
+      "entry": 9426001,
+      "distance": 5,
+      "unowned": true
+    },
+    {
+      "action": "summon",
+      "actor": "p1",
+      "as": "sleigh",
+      "entry": 9426015,
+      "distance": 10,
+      "unowned": true
+    },
+    {
+      "action": "summon",
+      "actor": "p1",
+      "as": "reindeer",
+      "entry": 9426004,
+      "distance": 12,
+      "unowned": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "actor": "greench",
+      "label": "DISCRIMINATING: the Greench is level 63",
+      "metric": "level",
+      "equals": 63
+    },
+    {
+      "action": "assert",
+      "actor": "greench",
+      "label": "DISCRIMINATING: in his sleigh the Greench is hidden; the sleigh model shows him sitting in it",
+      "metric": "display_id",
+      "equals": 11686
+    },
+    {
+      "action": "client_packet",
+      "label": "Query The Abominable Greench (9426000)",
+      "actor": "p1",
+      "opcode": 96,
+      "consumed": false,
+      "fields": [
+        {
+          "u32": 9426000
+        },
+        {
+          "u64": 0
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "actor": "p1",
+      "label": "DISCRIMINATING: the Greench is a world boss",
+      "metric": "creature_query_rank",
+      "entry": 9426000,
+      "equals": 3,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "actor": "winter",
+      "label": "DISCRIMINATING: Greatfather Winter is level 60",
+      "metric": "level",
+      "equals": 60
+    },
+    {
+      "action": "assert",
+      "actor": "winter",
+      "label": "DISCRIMINATING: Greatfather Winter wears the Santa outfit display",
+      "metric": "display_id",
+      "equals": 49
+    },
+    {
+      "action": "assert",
+      "actor": "sleigh",
+      "label": "DISCRIMINATING: the sleigh uses the sleigh model",
+      "metric": "display_id",
+      "equals": 126530
+    },
+    {
+      "action": "assert",
+      "actor": "reindeer",
+      "label": "DISCRIMINATING: the reindeer uses the harnessed stag model",
+      "metric": "display_id",
+      "equals": 126531
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+CREATE TABLE IF NOT EXISTS `coa_greench_gift` (
+  `guid` INT UNSIGNED NOT NULL,
+  `period` BIGINT NOT NULL,
+  PRIMARY KEY (`guid`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

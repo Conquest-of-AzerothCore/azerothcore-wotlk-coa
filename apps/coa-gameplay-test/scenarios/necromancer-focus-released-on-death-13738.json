@@ -18,7 +18,13 @@
   "steps": [
     {"action": "wait", "ms": 3000},
     {"action": "relocate", "actor": "e", "dx": 8},
+    {"action": "set_aura", "label": "War Mode", "actor": "n", "spell": 9931032, "stacks": 0},
+    {"action": "set_aura", "actor": "n", "spell": 1004019, "stacks": 0},
+    {"action": "set_aura", "actor": "n", "spell": 1004119, "stacks": 1},
     {"action": "pvp", "actor": "n", "enabled": true},
+    {"action": "set_aura", "label": "War Mode", "actor": "e", "spell": 9931032, "stacks": 0},
+    {"action": "set_aura", "actor": "e", "spell": 1004019, "stacks": 0},
+    {"action": "set_aura", "actor": "e", "spell": 1004119, "stacks": 1},
     {"action": "pvp", "actor": "e", "enabled": true},
     {"action": "set_health", "actor": "e", "maximum": 1000000, "value": 1000000},
     {"action": "wait", "ms": 2500},

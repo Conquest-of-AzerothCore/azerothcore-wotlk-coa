@@ -4480,12 +4480,12 @@
   },
   {
     "spell": 805674,
-    "clause": "Casting Animate or Command spells now increases your haste by $805786s1% for $805786d,",
+    "clause": "Casting Animate or Command spells now increases your haste by $805786s2% for $805786d,",
     "claims": [
       {
-        "claim": "Casting Animate or Command spells now increases your haste by $805786s1%",
+        "claim": "Casting Animate or Command spells now increases your haste by $805786s2%",
         "labels": [
-          "805674 behaviour_metric_delta haste"
+          "805674 behaviour_metric_delta spell_haste"
         ]
       },
       {
@@ -4496,7 +4496,18 @@
       }
     ],
     "kind": "claim",
-    "reason": "G-11 searched: server DBC set and class code read; MCP not queried (unavailable); bindmysoul and coabuildhub '1% for 10 seconds, stacking 5 times'; coa-obtainable: in the live capture; logs: 805786 doses to 5 (2:125, 3:121, 4:114, 5:103). Observation: 805786 Effect[1] adds 10% spell haste, which the tooltip does not state."
+    "reason": "G-11 searched: server DBC set and class code read; MCP not queried (unavailable); bindmysoul and coabuildhub '1% for 10 seconds, stacking 5 times'; coa-obtainable: in the live capture; logs: 805786 doses to 5 (2:125, 3:121, 4:114, 5:103). Observation: 805786 Effect[1] adds 10% spell haste, which the tooltip does not state. Owner ruling 2026-12-14 (#15657 claim 2): the text names Effect[1], $805786s2 (10% spell haste); the claim is proven by the spell_haste label, the caster's cast speed multiplier after one stack (1 / 1.10). The haste label reads Effect[0], the 1% melee and ranged haste the text does not state, and is cited by no claim.",
+    "dbc_clause": "Casting Animate or Command spells now increases your haste by $805786s1% for $805786d,",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261214_15657_necromancer_mindless_fury_haste_text.sql",
+      "commit": null,
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "owner ruling 2026-12-14, #15657 claim 2 (keep 10%, fix the text)",
+      "spell": 805674,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 805674,
@@ -4505,7 +4516,17 @@
       "805674 behaviour_metric_delta stacks"
     ],
     "kind": "claim",
-    "reason": "G-11 searched: server DBC set and class code read; MCP not queried (unavailable); bindmysoul and coabuildhub '1% for 10 seconds, stacking 5 times'; coa-obtainable: in the live capture; logs: 805786 doses to 5 (2:125, 3:121, 4:114, 5:103)."
+    "reason": "G-11 searched: server DBC set and class code read; MCP not queried (unavailable); bindmysoul and coabuildhub '1% for 10 seconds, stacking 5 times'; coa-obtainable: in the live capture; logs: 805786 doses to 5 (2:125, 3:121, 4:114, 5:103).",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261214_15657_necromancer_mindless_fury_haste_text.sql",
+      "commit": null,
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "owner ruling 2026-12-14, #15657 claim 2 (keep 10%, fix the text)",
+      "spell": 805674,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 805675,

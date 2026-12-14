@@ -1,0 +1,204 @@
+{
+  "schema": 1,
+  "name": "Bloodbolt heals for 100% of displayed damage against Destiny-Weaver-scaled creatures below 35% HP and on fractional pool hits (#12878)",
+  "contract": "Requires DestinyWeaver.Enable=1, DestinyWeaver.LevelScaling=1, offset=4 and CoA.QuestLevelScaling=1. Arm 1: Bloodbolt R1 (804685) under Resurrection Sickness 15007 (-75% damage done and stats, keeping displayed damage well under 61) against a native 40-HP level-1 creature scaled to 2,432 viewed HP (DamageDealtToPool = 40/2432) deals fractional real damage (<1 real HP, so real HP stays 40 and Unit::DealDamage returns 0) and must preserve resolvedScriptHealthLeechDamage so Bloodbolt heals 100% of displayed damage. Arm 2: Bloodbolt R8 (578305) against a level-1 creature scaled to level 55 (60,800 viewed HP on a 1,000 real HP pool) lowered to 150 real HP (15%, 9,120 viewed HP) deals >220 displayed damage and heals 100% of displayed damage instead of clamping to 150.",
+  "timeout_ms": 120000,
+  "location": {
+    "map": 0,
+    "x": -9465,
+    "y": 64,
+    "z": 56,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "fractional_caster",
+      "race": 1,
+      "class": 20,
+      "level": 59,
+      "spell_hit_rating": 10000,
+      "allow_regeneration": false
+    },
+    {
+      "id": "caster",
+      "race": 1,
+      "class": 20,
+      "level": 59,
+      "spell_hit_rating": 10000,
+      "allow_regeneration": false
+    }
+  ],
+  "creatures": [
+    {
+      "id": "fractional_enemy",
+      "owner": "fractional_caster",
+      "entry": 1501,
+      "level": 1,
+      "health": 40,
+      "distance": 14
+    },
+    {
+      "id": "enemy",
+      "owner": "caster",
+      "entry": 1501,
+      "level": 1,
+      "health": 1000,
+      "distance": 10
+    }
+  ],
+  "steps": [
+    { "action": "wait", "ms": 5000 },
+    { "action": "level_scaling_packet", "actor": "fractional_caster", "value": 1 },
+    { "action": "level_scaling_packet", "actor": "caster", "value": 1 },
+    {
+      "action": "assert",
+      "label": "SETUP: target scales to level 55",
+      "actor": "caster",
+      "metric": "view_level",
+      "target": "enemy",
+      "equals": 55,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: target receives 60,800 viewed max health",
+      "actor": "caster",
+      "metric": "sent_max_health",
+      "target": "enemy",
+      "equals": 60800,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: fractional target receives 2,432 viewed max health",
+      "actor": "fractional_caster",
+      "metric": "sent_max_health",
+      "target": "fractional_enemy",
+      "equals": 2432,
+      "within_ms": 3000
+    },
+    { "action": "learn", "actor": "fractional_caster", "spell": 804685 },
+    { "action": "learn", "actor": "caster", "spell": 578305 },
+    { "action": "set_aura", "actor": "fractional_caster", "spell": 15007, "stacks": 1 },
+    { "action": "wait", "ms": 500 },
+    { "action": "set_health", "actor": "fractional_caster", "value": 100 },
+    { "action": "set_power", "actor": "fractional_caster", "power": 1, "value": 1000 },
+    {
+      "action": "snapshot",
+      "actor": "fractional_enemy",
+      "metric": "health",
+      "save_as": "fractional_hp_before"
+    },
+    {
+      "action": "snapshot",
+      "actor": "fractional_caster",
+      "metric": "spell_damage_total",
+      "spell": 804685,
+      "target": "fractional_enemy",
+      "save_as": "r1_damage_before"
+    },
+    {
+      "action": "snapshot",
+      "actor": "fractional_caster",
+      "metric": "spell_heal_total",
+      "spell": 804685,
+      "target": "fractional_caster",
+      "save_as": "r1_heal_before"
+    },
+    { "action": "cast", "actor": "fractional_caster", "spell": 804685, "target": "fractional_enemy" },
+    {
+      "action": "assert",
+      "label": "SETUP: Bloodbolt R1 deals positive displayed damage on fractional pool hit",
+      "actor": "fractional_caster",
+      "metric": "spell_damage_total",
+      "spell": 804685,
+      "target": "fractional_enemy",
+      "relative_to": "r1_damage_before",
+      "min": 1,
+      "within_ms": 5000
+    },
+    { "action": "wait", "ms": 500 },
+    {
+      "action": "assert",
+      "label": "SETUP: real creature health did not decrease on fractional pool hit (whole == 0)",
+      "actor": "fractional_enemy",
+      "metric": "health",
+      "relative_to": "fractional_hp_before",
+      "equals": 0
+    },
+    {
+      "action": "snapshot",
+      "actor": "fractional_caster",
+      "metric": "spell_damage_total",
+      "spell": 804685,
+      "target": "fractional_enemy",
+      "relative_to": "r1_damage_before",
+      "save_as": "r1_damage_dealt"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: fractional pool hit (whole == 0) still heals for 100% of displayed damage",
+      "actor": "fractional_caster",
+      "metric": "spell_heal_total",
+      "spell": 804685,
+      "target": "fractional_caster",
+      "relative_to": "r1_heal_before",
+      "ratio_to": "r1_damage_dealt",
+      "min": 0.99,
+      "max": 1.01
+    },
+    { "action": "set_health", "actor": "enemy", "value": 150 },
+    { "action": "set_health", "actor": "caster", "value": 100 },
+    { "action": "set_power", "actor": "caster", "power": 1, "value": 1000 },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_damage_total",
+      "spell": 578305,
+      "target": "enemy",
+      "save_as": "damage_before"
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_heal_total",
+      "spell": 578305,
+      "target": "caster",
+      "save_as": "heal_before"
+    },
+    { "action": "cast", "actor": "caster", "spell": 578305, "target": "enemy" },
+    {
+      "action": "assert",
+      "label": "SETUP: Bloodbolt R8 deals strictly more damage than unscaled real health (150)",
+      "actor": "caster",
+      "metric": "spell_damage_total",
+      "spell": 578305,
+      "target": "enemy",
+      "relative_to": "damage_before",
+      "min": 220,
+      "within_ms": 5000
+    },
+    { "action": "wait", "ms": 500 },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_damage_total",
+      "spell": 578305,
+      "target": "enemy",
+      "relative_to": "damage_before",
+      "save_as": "damage_dealt"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Bloodbolt R8 heals for 100% of its displayed damage",
+      "actor": "caster",
+      "metric": "spell_heal_total",
+      "spell": 578305,
+      "target": "caster",
+      "relative_to": "heal_before",
+      "ratio_to": "damage_dealt",
+      "min": 0.99,
+      "max": 1.01
+    }
+  ]
+}

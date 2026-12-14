@@ -6027,7 +6027,7 @@
     "dropped_labels": [
       "803683 effect_radius 570759e0 #1"
     ],
-    "reason": "The behaviour label reads the same quantity the dropped data label read from the DBC (lot I3)."
+    "reason": "Live drums are clicked, not a radius (Guardian ADR 0012): the behaviour label reads the critical strike chance of a grouped ally after it clicks a drum; the dropped data label read the 570759 radius from the DBC."
   },
   {
     "spell": 803683,

@@ -1,0 +1,131 @@
+{
+  "schema": 1,
+  "name": "Winter Veil Greench: a learned Rudolthorn's Reins or Little Greench never drops from a present again",
+  "contract": "Design (Pitho 12-13): Greench's Returned Present (9426001) has a 5% chance at Rudolthorn's Reins (173178, teaches mount 953674) and 20% at Little Greench (9426002, teaches companion 9426014). Once a character has learned the mount or the pet, the present never drops that item for them again. Carrying the item without learning it does not block it. Over 10000 fills from a present in the opener's bags the rates are about 5% and 20%, and 0% after learning.",
+  "timeout_ms": 120000,
+  "location": {
+    "map": 0,
+    "x": -8914.0,
+    "y": -133.0,
+    "z": 80.6
+  },
+  "players": [
+    {
+      "id": "learned",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "carrier",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let level scaling settle",
+      "ms": 3000
+    },
+    {
+      "action": "add_item",
+      "actor": "learned",
+      "item": 9426001,
+      "count": 1
+    },
+    {
+      "action": "add_item",
+      "actor": "carrier",
+      "item": 9426001,
+      "count": 1
+    },
+    {
+      "action": "assert",
+      "actor": "learned",
+      "label": "CONTROL: before learning, about one present in twenty holds Rudolthorn's Reins",
+      "metric": "item_loot_item_rate",
+      "entry": 9426001,
+      "item": 173178,
+      "in_container": true,
+      "min": 3,
+      "max": 7
+    },
+    {
+      "action": "assert",
+      "actor": "learned",
+      "label": "CONTROL: before learning, about one present in five holds Little Greench",
+      "metric": "item_loot_item_rate",
+      "entry": 9426001,
+      "item": 9426002,
+      "in_container": true,
+      "min": 17,
+      "max": 23
+    },
+    {
+      "action": "learn",
+      "actor": "learned",
+      "spell": 953674
+    },
+    {
+      "action": "learn",
+      "actor": "learned",
+      "spell": 9426014
+    },
+    {
+      "action": "assert",
+      "actor": "learned",
+      "label": "DISCRIMINATING: after learning the mount the present never holds Rudolthorn's Reins",
+      "metric": "item_loot_item_rate",
+      "entry": 9426001,
+      "item": 173178,
+      "in_container": true,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "actor": "learned",
+      "label": "DISCRIMINATING: after learning the pet the present never holds Little Greench",
+      "metric": "item_loot_item_rate",
+      "entry": 9426001,
+      "item": 9426002,
+      "in_container": true,
+      "equals": 0
+    },
+    {
+      "action": "add_item",
+      "actor": "carrier",
+      "item": 173178,
+      "count": 1
+    },
+    {
+      "action": "add_item",
+      "actor": "carrier",
+      "item": 9426002,
+      "count": 1
+    },
+    {
+      "action": "assert",
+      "actor": "carrier",
+      "label": "CONTROL: carrying unlearned Reins does not stop them dropping",
+      "metric": "item_loot_item_rate",
+      "entry": 9426001,
+      "item": 173178,
+      "in_container": true,
+      "min": 3,
+      "max": 7
+    },
+    {
+      "action": "assert",
+      "actor": "carrier",
+      "label": "CONTROL: carrying an unlearned Little Greench does not stop it dropping",
+      "metric": "item_loot_item_rate",
+      "entry": 9426001,
+      "item": 9426002,
+      "in_container": true,
+      "min": 17,
+      "max": 23
+    }
+  ]
+}

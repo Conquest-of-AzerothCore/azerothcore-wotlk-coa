@@ -19,6 +19,7 @@ EITHER = 'either'
 CONTROL, TREATMENT = 'control', 'treatment'
 MAXIMUM_DUMMY_DISTANCE = 40
 MAXIMUM_ALLIES = 7
+MAXIMUM_RAID_ALLIES = 24
 MAXIMUM_CREATURES = 8
 FRIENDLY_FACTION = 35
 CREATURE_LEVEL = 60
@@ -125,8 +126,8 @@ def validate(spec: HealSumSpec) -> None:
     ids = unit_ids(spec)
     if len(set(ids)) != len(ids) or len(ids) < 2:
         raise ValueError(f'{spec.spell} {KIND} needs allies or creatures with distinct ids other than {CASTER!r}')
-    if len(spec.allies) > MAXIMUM_ALLIES or len(spec.creatures) > MAXIMUM_CREATURES:
-        raise ValueError(f'{spec.spell} {KIND} holds at most {MAXIMUM_ALLIES} allies and {MAXIMUM_CREATURES} '
+    if len(spec.allies) > MAXIMUM_RAID_ALLIES or len(spec.creatures) > MAXIMUM_CREATURES:
+        raise ValueError(f'{spec.spell} {KIND} holds at most {MAXIMUM_RAID_ALLIES} allies and {MAXIMUM_CREATURES} '
                          f'creatures')
     for ally in spec.allies:
         if (ally.health is None) != (ally.maximum is None) or (ally.health is not None and
@@ -266,7 +267,7 @@ def heal_sum_scenario(class_file: dict, spec: HealSumSpec) -> tuple[dict, list[E
              if spec.joins else '')
     gate += prepared_text(spec)
     scenario = {
-        'schema': 1,
+        'schema': 1 if len(spec.allies) <= MAXIMUM_ALLIES else 2,
         'name': f'Conformance {class_file["name"]} {spec.name} {spec.spell} behaviour heal sum',
         'contract': (f'Units placed from the caster: {layout}. Real casts per phase: {casts}. The heal count, total '
                      f'and effective total of {list(read_spells(spec))} from the caster on the caster and on every '

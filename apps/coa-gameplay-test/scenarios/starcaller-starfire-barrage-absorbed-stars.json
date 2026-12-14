@@ -56,14 +56,71 @@
       "label": "A ranged weapon attack needs the target in front and outside its dead zone"
     },
     {
+      "action": "set_aura",
+      "label": "War Mode",
+      "actor": "starcaller",
+      "spell": 9931032,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "starcaller",
+      "spell": 1004019,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "starcaller",
+      "spell": 1004119,
+      "stacks": 1
+    },
+    {
       "action": "pvp",
       "actor": "starcaller",
       "enabled": true
     },
     {
+      "action": "set_aura",
+      "label": "War Mode",
+      "actor": "bare",
+      "spell": 9931032,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "bare",
+      "spell": 1004019,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "bare",
+      "spell": 1004119,
+      "stacks": 1
+    },
+    {
       "action": "pvp",
       "actor": "bare",
       "enabled": true
+    },
+    {
+      "action": "set_aura",
+      "label": "War Mode",
+      "actor": "shielded",
+      "spell": 9931032,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "shielded",
+      "spell": 1004019,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "shielded",
+      "spell": 1004119,
+      "stacks": 1
     },
     {
       "action": "pvp",

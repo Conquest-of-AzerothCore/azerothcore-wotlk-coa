@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "name": "Necromancer: the Greater Skeletal Warrior stands 50% larger than the Lesser (#4874)",
+  "contract": [
+    "Issue #4874: the Greater Skeletal Warrior 51065 (Raise: Greater Skeletal Warrior 504901) looked about twice the",
+    "size of the Lesser Skeletal Warrior 50065 (Raise: Lesser Skeletal Warrior 500970). The client draws the object",
+    "scale the server sends (creature_template_model.DisplayScale, set by Creature::InitEntry) times the",
+    "CreatureDisplayInfo scale: display 775 of the Greater carries 1.5 and display 9786 of the Lesser 1.0, and both",
+    "models (70 and 912) carry a CreatureModelData scale of 1.0. The Greater stood at 1.0 x 1.5 = 1.5 against",
+    "0.8 x 1.0 = 0.8 for the Lesser. Owner ruling 2026-12-14: reduce the Greater to 1.2, 50% larger than the Lesser.",
+    "The Greater's DisplayScale is now 0.8, so it stands at 0.8 x 1.5 = 1.2. The metric reads the object scale the",
+    "server sends; the client's display scale and rendering are outside this harness."
+  ],
+  "timeout_ms": 60000,
+  "players": [
+    {"id": "lesser", "race": 5, "class": 23, "level": 60},
+    {"id": "greater", "race": 5, "class": 23, "level": 60}
+  ],
+  "location": {"map": 0, "x": -8917.41, "y": -115.853, "z": 82.3711, "o": 0},
+  "steps": [
+    {"action": "wait", "label": "Let login settle", "ms": 3000},
+    {"action": "learn", "actor": "lesser", "spell": 500970},
+    {"action": "learn", "actor": "greater", "spell": 504901},
+    {"action": "cast", "label": "Raise: Lesser Skeletal Warrior", "actor": "lesser", "spell": 500970},
+    {"action": "cast", "label": "Raise: Greater Skeletal Warrior", "actor": "greater", "spell": 504901},
+    {"action": "assert", "label": "SETUP: the Lesser Skeletal Warrior is raised", "actor": "lesser",
+     "metric": "owned_creature_count", "entry": 50065, "min": 1, "within_ms": 8000},
+    {"action": "assert", "label": "SETUP: the Greater Skeletal Warrior is raised", "actor": "greater",
+     "metric": "owned_creature_count", "entry": 51065, "min": 1, "within_ms": 8000},
+    {"action": "assert", "label": "SETUP: the Lesser uses display 9786", "actor": "lesser",
+     "metric": "owned_creature_display", "entry": 50065, "equals": 9786},
+    {"action": "assert", "label": "SETUP: the Greater uses display 775", "actor": "greater",
+     "metric": "owned_creature_display", "entry": 51065, "equals": 775},
+    {"action": "assert", "label": "CONTROL: the Lesser keeps its 0.8 object scale", "actor": "lesser",
+     "metric": "owned_creature_scale", "entry": 50065, "min": 0.79, "max": 0.81},
+    {"action": "assert", "label": "DISCRIMINATING: the Greater is sent a 0.8 object scale (0.8 x 1.5 = 1.2)",
+     "actor": "greater", "metric": "owned_creature_scale", "entry": 51065, "min": 0.79, "max": 0.81}
+  ]
+}

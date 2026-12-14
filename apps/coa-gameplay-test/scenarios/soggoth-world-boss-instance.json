@@ -7,10 +7,10 @@
     "so 9288000 for one player. Every player gets 250 Runes of Ascension (375250), 100 to 150 Bazaar Tokens (975001) and a",
     "Treasures of Azeroth chest (978059). No exit portal opens after the kill.",
     "While Corla (64606), Azil (64607) and Drahga (64608) live he stands shielded and bound by their",
-    "beams and cannot be attacked, hidden from sight; a herald beaten to 1% rises instead of dying, and once all three are up a rift opens, he steps out and the heralds fall; a wipe brings them back.",
+    "beams and cannot be attacked, hidden from sight until one of them is engaged, when he shows himself, still shielded; a herald beaten to 1% rises instead of dying, and once all three are up a rift opens, he steps out and the heralds fall; a wipe brings them back.",
     "A wipe just before he steps out of the rift cancels the rite: he stays shielded and the heralds come back at full health."
   ],
-  "timeout_ms": 180000,
+  "timeout_ms": 240000,
   "location": {
     "map": 1,
     "x": 4551.0,
@@ -125,10 +125,13 @@
       "value": 1
     },
     {
-      "action": "teleport_to_spawn",
-      "label": "The raider walks down to the heralds",
+      "action": "teleport",
+      "label": "The raider stops short of the heralds",
       "actor": "raider",
-      "guid": 9781601
+      "map": 883,
+      "x": 4500.0,
+      "y": 230.0,
+      "z": 75.3
     },
     {
       "action": "wait",
@@ -136,11 +139,11 @@
     },
     {
       "action": "assert",
-      "label": "SETUP: the raider stands by the heralds",
+      "label": "SETUP: out of the heralds' reach, in sight of his spot",
       "actor": "raider",
       "metric": "nearest_creature_distance",
       "entry": 64607,
-      "max": 15
+      "min": 41
     },
     {
       "action": "encounter_start",
@@ -193,12 +196,14 @@
       "within_ms": 5000
     },
     {
-      "action": "assert",
+      "action": "teleport_to_spawn",
+      "label": "The raider walks in among the heralds",
       "actor": "raider",
-      "label": "Herald 64606 wears model 31546",
-      "metric": "nearby_creature_display",
-      "entry": 64606,
-      "equals": 31546
+      "guid": 9780102
+    },
+    {
+      "action": "wait",
+      "ms": 6000
     },
     {
       "action": "assert",
@@ -207,6 +212,14 @@
       "metric": "nearby_creature_display",
       "entry": 64607,
       "equals": 454000
+    },
+    {
+      "action": "assert",
+      "actor": "raider",
+      "label": "Herald 64606 wears model 31546",
+      "metric": "nearby_creature_display",
+      "entry": 64606,
+      "equals": 31546
     },
     {
       "action": "assert",
@@ -220,8 +233,37 @@
       "action": "attack_nearby",
       "actor": "raider",
       "entry": 64606,
-      "radius": 60,
+      "radius": 100,
       "damage_pct": 99
+    },
+    {
+      "action": "assert",
+      "actor": "raider",
+      "label": "The moment a herald is engaged he shows himself, still shielded",
+      "metric": "nearby_creature_at_client",
+      "entry": 64605,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "actor": "raider",
+      "label": "and the other heralds engage together with her: Azil",
+      "metric": "timeline_count",
+      "event": "enter_combat",
+      "source_entry": 64607,
+      "min": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "actor": "raider",
+      "label": "and Drahga",
+      "metric": "timeline_count",
+      "event": "enter_combat",
+      "source_entry": 64608,
+      "min": 1,
+      "within_ms": 3000
     },
     {
       "action": "assert",
@@ -236,7 +278,7 @@
       "action": "attack_nearby",
       "actor": "raider",
       "entry": 64607,
-      "radius": 60
+      "radius": 100
     },
     {
       "action": "wait",
@@ -273,17 +315,17 @@
     {
       "action": "teleport_to_spawn",
       "actor": "raider",
-      "guid": 9781601
+      "guid": 9780102
     },
     {
       "action": "wait",
-      "ms": 1500
+      "ms": 6000
     },
     {
       "action": "attack_nearby",
       "actor": "raider",
       "entry": 64606,
-      "radius": 60,
+      "radius": 100,
       "damage_pct": 99
     },
     {
@@ -302,7 +344,7 @@
       "action": "attack_nearby",
       "actor": "raider",
       "entry": 64607,
-      "radius": 60,
+      "radius": 100,
       "damage_pct": 99
     },
     {
@@ -321,7 +363,7 @@
       "action": "attack_nearby",
       "actor": "raider",
       "entry": 64608,
-      "radius": 60,
+      "radius": 100,
       "damage_pct": 99
     },
     {
@@ -335,7 +377,7 @@
       "metric": "nearby_creature_can_attack",
       "entry": 64605,
       "equals": 1,
-      "within_ms": 25000
+      "within_ms": 45000
     },
     {
       "action": "assert",
@@ -465,13 +507,17 @@
     {
       "action": "teleport_to_spawn",
       "actor": "raider",
-      "guid": 9781601
+      "guid": 9780102
+    },
+    {
+      "action": "wait",
+      "ms": 6000
     },
     {
       "action": "attack_nearby",
       "actor": "raider",
       "entry": 64606,
-      "radius": 60,
+      "radius": 100,
       "damage_pct": 99
     },
     {
@@ -482,7 +528,7 @@
       "action": "attack_nearby",
       "actor": "raider",
       "entry": 64607,
-      "radius": 60,
+      "radius": 100,
       "damage_pct": 99
     },
     {
@@ -493,18 +539,12 @@
       "action": "attack_nearby",
       "actor": "raider",
       "entry": 64608,
-      "radius": 60,
+      "radius": 100,
       "damage_pct": 99
     },
     {
       "action": "wait",
       "ms": 1500
-    },
-    {
-      "action": "teleport_to_spawn",
-      "label": "The raider goes to his spot as the heralds rise",
-      "actor": "raider",
-      "guid": 9780102
     },
     {
       "action": "assert",
@@ -517,7 +557,7 @@
     },
     {
       "action": "wait",
-      "ms": 4000
+      "ms": 9500
     },
     {
       "action": "die",
@@ -586,11 +626,11 @@
     {
       "action": "teleport_to_spawn",
       "actor": "raider",
-      "guid": 9781601
+      "guid": 9780102
     },
     {
       "action": "wait",
-      "ms": 1500
+      "ms": 6000
     },
     {
       "action": "wait",
@@ -600,7 +640,7 @@
       "action": "attack_nearby",
       "actor": "raider",
       "entry": 64606,
-      "radius": 60,
+      "radius": 100,
       "damage_pct": 99
     },
     {
@@ -611,7 +651,7 @@
       "action": "attack_nearby",
       "actor": "raider",
       "entry": 64607,
-      "radius": 60,
+      "radius": 100,
       "damage_pct": 99
     },
     {
@@ -622,7 +662,7 @@
       "action": "attack_nearby",
       "actor": "raider",
       "entry": 64608,
-      "radius": 60,
+      "radius": 100,
       "damage_pct": 99
     },
     {
@@ -636,7 +676,7 @@
       "metric": "nearby_creature_can_attack",
       "entry": 64605,
       "equals": 1,
-      "within_ms": 25000
+      "within_ms": 45000
     },
     {
       "action": "assert",
@@ -660,7 +700,7 @@
       "actor": "raider",
       "entry": 64605,
       "kill": true,
-      "radius": 60
+      "radius": 100
     },
     {
       "action": "assert",
@@ -705,7 +745,7 @@
     },
     {
       "action": "wait",
-      "ms": 1500
+      "ms": 6000
     },
     {
       "action": "assert",

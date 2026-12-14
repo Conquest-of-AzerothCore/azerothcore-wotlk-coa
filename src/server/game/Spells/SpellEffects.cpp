@@ -873,7 +873,8 @@ void Spell::EffectAscensionRefreshAura(SpellEffIndex effIndex)
         return;
     }
 
-    int32 duration = effect.MiscValueB ? aura->GetDuration() + damage : damage;
+    int32 const oldDuration = aura->GetDuration();
+    int32 duration = effect.MiscValueB ? oldDuration + damage : damage;
     if (duration <= 0)
     {
         aura->Remove();
@@ -883,6 +884,11 @@ void Spell::EffectAscensionRefreshAura(SpellEffIndex effIndex)
     if (duration > aura->GetMaxDuration())
         aura->SetMaxDuration(duration);
     aura->SetDuration(duration);
+
+    if (!effect.MiscValueB || duration > oldDuration)
+        for (uint8 i = 0; i < MAX_SPELL_EFFECTS; ++i)
+            if (AuraEffect* aurEff = aura->GetEffect(i); aurEff && aurEff->IsPeriodic())
+                aurEff->ResetTicks();
 }
 
 void Spell::EffectAscensionModifyAuraStacks(SpellEffIndex effIndex)

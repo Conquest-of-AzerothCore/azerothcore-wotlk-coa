@@ -1201,9 +1201,12 @@ uint32 Unit::DealDamage(Unit* attacker, Unit* victim, uint32 damage, CleanDamage
                         Spell const* damageSpell /*= nullptr*/,
                         std::optional<uint32>* scriptHealthLeechDamage)
 {
+    uint32 const preHookDamage = damage;
     std::optional<uint32> resolvedScriptHealthLeechDamage;
     damage = sScriptMgr->DealDamage(attacker, victim, damage, damagetype,
                                     scriptHealthLeechDamage ? &resolvedScriptHealthLeechDamage : nullptr);
+    bool const zeroedByPoolScaling =
+        preHookDamage > 0 && damage == 0 && resolvedScriptHealthLeechDamage.has_value();
     // Xinef: initialize damage done for rage calculations
     // Xinef: its rare to modify damage in hooks, however training dummy's sets damage to 0
     uint32 rage_damage = damage + ((cleanDamage != nullptr) ? cleanDamage->absorbed_damage : 0);
@@ -1350,6 +1353,8 @@ uint32 Unit::DealDamage(Unit* attacker, Unit* victim, uint32 damage, CleanDamage
 
     if (!damage)
     {
+        if (scriptHealthLeechDamage && zeroedByPoolScaling)
+            *scriptHealthLeechDamage = *resolvedScriptHealthLeechDamage;
         // Rage from absorbed damage. Only the victim is paid here: rage_damage above already carries
         // the absorbed amount, so a fully absorbed weapon swing has just been rewarded to the attacker
         // by the melee branch - with its weapon-speed factor - and paying again here doubled it. That
@@ -1456,11 +1461,17 @@ uint32 Unit::DealDamage(Unit* attacker, Unit* victim, uint32 damage, CleanDamage
     if (victim->CanSparringWith(attacker))
     {
         if (damage >= victim->GetHealth())
+        {
             damage = 0;
+            resolvedScriptHealthLeechDamage.reset();
+        }
 
         uint32 sparringHealth = victim->GetHealth() * (victim->ToCreature()->GetSparringPct() / 100);
         if (victim->GetHealth() - damage <= sparringHealth)
+        {
             damage = 0;
+            resolvedScriptHealthLeechDamage.reset();
+        }
     }
 
     if (health <= damage)
@@ -1578,7 +1589,7 @@ uint32 Unit::DealDamage(Unit* attacker, Unit* victim, uint32 damage, CleanDamage
     LOG_DEBUG("entities.unit", "DealDamageEnd returned {} damage", damage);
 
     if (scriptHealthLeechDamage)
-        *scriptHealthLeechDamage = resolvedScriptHealthLeechDamage.value_or(damage);
+        *scriptHealthLeechDamage = resolvedScriptHealthLeechDamage.value_or(std::min(damage, health));
 
     return damage;
 }

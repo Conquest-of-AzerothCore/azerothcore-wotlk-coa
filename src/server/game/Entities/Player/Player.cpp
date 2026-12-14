@@ -2194,7 +2194,7 @@ void Player::RegenerateHealth()
         }
         else if (HasRegenDuringCombatAura())
         {
-            ApplyPct(addvalue, GetTotalAuraModifier(SPELL_AURA_MOD_REGEN_DURING_COMBAT));
+            ApplyPct(addvalue, std::clamp(GetTotalAuraModifier(SPELL_AURA_MOD_REGEN_DURING_COMBAT), 0, 100));
         }
     }
 
