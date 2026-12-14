@@ -4795,7 +4795,17 @@
         ]
       }
     ],
-    "reason": "The Energy regeneration amount of 5% is read through the Energy regained over 8000 ms after a real Azzinoth's Assault (80 without 807431, 84 with it, within 1.5); the aura_amount value label regen_amount stays a data read outside the claims."
+    "reason": "The Energy regeneration amount of 5% is read through the Energy regained over 8000 ms after a real Azzinoth's Assault (80 without 807431, 84 with it, within 1.5); the aura_amount value label regen_amount stays a data read outside the claims.",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261214_text_batch_2.sql",
+      "commit": "988db65e59",
+      "pr": null,
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 807431,
+      "dbc_differs": "ToolTip differs from Spell.dbc"
+    }
   },
   {
     "spell": 807431,
@@ -4803,7 +4813,17 @@
     "labels": [
       "807431 behaviour_metric_delta stack_cap"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261214_text_batch_2.sql",
+      "commit": "988db65e59",
+      "pr": null,
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 807431,
+      "dbc_differs": "ToolTip differs from Spell.dbc"
+    }
   },
   {
     "spell": 807438,

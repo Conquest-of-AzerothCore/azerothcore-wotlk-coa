@@ -3012,7 +3012,17 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "a1"
+    "source_prove": "a1",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261214_text_batch_2.sql",
+      "commit": "988db65e59",
+      "pr": null,
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 704851,
+      "dbc_differs": "ToolTip differs from Spell.dbc"
+    }
   },
   {
     "spell": 704853,
@@ -3819,7 +3829,17 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "d2"
+    "source_prove": "d2",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261214_text_batch_2.sql",
+      "commit": "988db65e59",
+      "pr": null,
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 707494,
+      "dbc_differs": "ToolTip differs from Spell.dbc"
+    }
   },
   {
     "spell": 707503,
@@ -4451,7 +4471,17 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "r4"
+    "source_prove": "r4",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261214_text_batch_2.sql",
+      "commit": "988db65e59",
+      "pr": null,
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 802068,
+      "dbc_differs": "ToolTip differs from Spell.dbc"
+    }
   },
   {
     "spell": 802068,
@@ -4463,7 +4493,17 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "r4"
+    "source_prove": "r4",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261214_text_batch_2.sql",
+      "commit": "988db65e59",
+      "pr": null,
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 802068,
+      "dbc_differs": "ToolTip differs from Spell.dbc"
+    }
   },
   {
     "spell": 802068,
@@ -4475,7 +4515,17 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "g5"
+    "source_prove": "g5",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261214_text_batch_2.sql",
+      "commit": "988db65e59",
+      "pr": null,
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 802068,
+      "dbc_differs": "ToolTip differs from Spell.dbc"
+    }
   },
   {
     "spell": 802068,
@@ -4486,7 +4536,17 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "a6"
+    "source_prove": "a6",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261214_text_batch_2.sql",
+      "commit": "988db65e59",
+      "pr": null,
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 802068,
+      "dbc_differs": "ToolTip differs from Spell.dbc"
+    }
   },
   {
     "spell": 802068,
@@ -4498,7 +4558,17 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "a6"
+    "source_prove": "a6",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261214_text_batch_2.sql",
+      "commit": "988db65e59",
+      "pr": null,
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 802068,
+      "dbc_differs": "ToolTip differs from Spell.dbc"
+    }
   },
   {
     "spell": 502112,
@@ -4716,7 +4786,17 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "a3b"
+    "source_prove": "a3b",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261214_text_batch_2.sql",
+      "commit": "988db65e59",
+      "pr": null,
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 802780,
+      "dbc_differs": "ToolTip differs from Spell.dbc"
+    }
   },
   {
     "spell": 802780,
@@ -4730,7 +4810,17 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "a2"
+    "source_prove": "a2",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261214_text_batch_2.sql",
+      "commit": "988db65e59",
+      "pr": null,
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 802780,
+      "dbc_differs": "ToolTip differs from Spell.dbc"
+    }
   },
   {
     "spell": 802780,
@@ -4742,7 +4832,17 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "a2"
+    "source_prove": "a2",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261214_text_batch_2.sql",
+      "commit": "988db65e59",
+      "pr": null,
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 802780,
+      "dbc_differs": "ToolTip differs from Spell.dbc"
+    }
   },
   {
     "spell": 802780,
@@ -4754,7 +4854,17 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "a2"
+    "source_prove": "a2",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261214_text_batch_2.sql",
+      "commit": "988db65e59",
+      "pr": null,
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 802780,
+      "dbc_differs": "ToolTip differs from Spell.dbc"
+    }
   },
   {
     "spell": 802780,
@@ -4766,7 +4876,17 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "g3-a"
+    "source_prove": "g3-a",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261214_text_batch_2.sql",
+      "commit": "988db65e59",
+      "pr": null,
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 802780,
+      "dbc_differs": "ToolTip differs from Spell.dbc"
+    }
   },
   {
     "spell": 802791,
@@ -5154,7 +5274,7 @@
   },
   {
     "spell": 805378,
-    "clause": "Increases the tick rate of your Phoenix Egg by $/1000;s1 sec.",
+    "clause": "Increases the tick rate of your Phoenix Egg by 2 sec.",
     "labels": [
       "805378 behaviour_metric_delta one_at_6s",
       "805378 behaviour_metric_delta three_at_12s",
@@ -5165,7 +5285,18 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "g4-b"
+    "source_prove": "g4-b",
+    "dbc_clause": "Increases the tick rate of your Phoenix Egg by $/1000;s1 sec.",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261214_text_batch_2.sql",
+      "commit": "988db65e59",
+      "pr": null,
+      "basis": "text_correction",
+      "ruling": null,
+      "spell": 805378,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 805448,
@@ -5183,7 +5314,17 @@
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
     "source_prove": "g3-b",
-    "reason": "F15, lane F41: the Ignis Ultimatus heal 680370, outside the DBC mask of 805474, gets +10% at 2 stacks like the listed heals (healing_bonus_ignis)."
+    "reason": "F15, lane F41: the Ignis Ultimatus heal 680370, outside the DBC mask of 805474, gets +10% at 2 stacks like the listed heals (healing_bonus_ignis).",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261214_text_batch_2.sql",
+      "commit": "988db65e59",
+      "pr": null,
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 805448,
+      "dbc_differs": "ToolTip differs from Spell.dbc"
+    }
   },
   {
     "spell": 805448,
@@ -5195,7 +5336,17 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "a4"
+    "source_prove": "a4",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261214_text_batch_2.sql",
+      "commit": "988db65e59",
+      "pr": null,
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 805448,
+      "dbc_differs": "ToolTip differs from Spell.dbc"
+    }
   },
   {
     "spell": 805468,
@@ -5580,7 +5731,17 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "a4"
+    "source_prove": "a4",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261214_text_batch_2.sql",
+      "commit": "988db65e59",
+      "pr": null,
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 806747,
+      "dbc_differs": "ToolTip differs from Spell.dbc"
+    }
   },
   {
     "spell": 806747,
@@ -5594,7 +5755,17 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "g2-rest"
+    "source_prove": "g2-rest",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261214_text_batch_2.sql",
+      "commit": "988db65e59",
+      "pr": null,
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 806747,
+      "dbc_differs": "ToolTip differs from Spell.dbc"
+    }
   },
   {
     "spell": 806779,
@@ -5728,11 +5899,21 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "d2"
+    "source_prove": "d2",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261214_text_batch_2.sql",
+      "commit": "988db65e59",
+      "pr": null,
+      "basis": "text_correction",
+      "ruling": null,
+      "spell": 807319,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 807319,
-    "clause": "and causes its damage dealt to reduce its cooldown by $/1000;807349s1 sec.",
+    "clause": "and causes its damage dealt to reduce its cooldown by 1 sec.",
     "labels": [
       "807319 behaviour_metric_delta cooldown_cut",
       "807319 behaviour_metric_delta cooldown_cut_two",
@@ -5742,7 +5923,18 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "d2"
+    "source_prove": "d2",
+    "dbc_clause": "and causes its damage dealt to reduce its cooldown by $/1000;807349s1 sec.",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261214_text_batch_2.sql",
+      "commit": "988db65e59",
+      "pr": null,
+      "basis": "text_correction",
+      "ruling": null,
+      "spell": 807319,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 807404,

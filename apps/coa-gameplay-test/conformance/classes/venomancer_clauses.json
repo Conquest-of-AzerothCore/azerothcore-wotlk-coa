@@ -408,11 +408,22 @@
   },
   {
     "spell": 503799,
-    "clause": "Casting spells that consume Brood Marks now has a $s1% chance to refund their Brood Mark cost.",
+    "clause": "Casting spells that consume Brood Marks now has a 25% chance to refund their Brood Mark cost.",
     "labels": [
       "503799 behaviour_metric_delta refund"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "dbc_clause": "Casting spells that consume Brood Marks now has a $s1% chance to refund their Brood Mark cost.",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261214_text_batch_2.sql",
+      "commit": "988db65e59",
+      "pr": null,
+      "basis": "text_correction",
+      "ruling": null,
+      "spell": 503799,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 503812,

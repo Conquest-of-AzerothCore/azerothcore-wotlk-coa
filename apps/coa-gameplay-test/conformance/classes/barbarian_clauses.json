@@ -2249,7 +2249,7 @@
   },
   {
     "spell": 705235,
-    "clause": "Increases the tick rate of Born in Blood by $s2%, allows its healing to scale with your Agility, and it can now critically heal you.",
+    "clause": "Increases the tick rate of Born in Blood by 25%, allows its healing to scale with your Agility, and it can now critically heal you.",
     "labels": [
       "705235 behaviour_metric_delta tick_rate",
       "705235 behaviour_metric_delta crit_heal",
@@ -2259,7 +2259,18 @@
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
     "source_prove": "lane-f10/f10 + c2-c2-b3-fin3",
-    "reason": "Born in Blood tick rate 4 -> 9 heals (tick_rate, C2-B3 fin3, ok in both runs), critical heals 0 -> 5 of 5 (crit_heal, lane F10 prove f10 after F-bb-22) and the Agility scaling (agility_heal, lane F10 f10, ok in both runs)."
+    "reason": "Born in Blood tick rate 4 -> 9 heals (tick_rate, C2-B3 fin3, ok in both runs), critical heals 0 -> 5 of 5 (crit_heal, lane F10 prove f10 after F-bb-22) and the Agility scaling (agility_heal, lane F10 f10, ok in both runs).",
+    "dbc_clause": "Increases the tick rate of Born in Blood by $s2%, allows its healing to scale with your Agility, and it can now critically heal you.",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261214_text_batch_2.sql",
+      "commit": "988db65e59",
+      "pr": null,
+      "basis": "text_correction",
+      "ruling": null,
+      "spell": 705235,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 705238,
@@ -2293,7 +2304,7 @@
   },
   {
     "spell": 705240,
-    "clause": "Direct Physical damage dealt now reduces the cooldown of Unbridled Rage by $/1000;706393s1 sec.",
+    "clause": "Direct Physical damage dealt now reduces the cooldown of Unbridled Rage by 1 sec.",
     "labels": [
       "705240 behaviour_metric_delta cooldown_cut",
       "705240 behaviour_metric_delta cooldown_cut_count"
@@ -2301,7 +2312,18 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "f5"
+    "source_prove": "f5",
+    "dbc_clause": "Direct Physical damage dealt now reduces the cooldown of Unbridled Rage by $/1000;706393s1 sec.",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261214_text_batch_2.sql",
+      "commit": "988db65e59",
+      "pr": null,
+      "basis": "text_correction",
+      "ruling": null,
+      "spell": 705240,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 705242,
@@ -2361,7 +2383,7 @@
   },
   {
     "spell": 706354,
-    "clause": "Your ability critical strikes now reduce the cooldown of your Battle Vigor and Thick Skull by $/1000;562323s1 sec.",
+    "clause": "Your ability critical strikes now reduce the cooldown of your Battle Vigor and Thick Skull by 1 sec.",
     "labels": [
       "706354 behaviour_metric_delta vigor_cooldown",
       "706354 behaviour_metric_delta skull_cooldown"
@@ -2369,7 +2391,18 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "f3"
+    "source_prove": "f3",
+    "dbc_clause": "Your ability critical strikes now reduce the cooldown of your Battle Vigor and Thick Skull by $/1000;562323s1 sec.",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261214_text_batch_2.sql",
+      "commit": "988db65e59",
+      "pr": null,
+      "basis": "text_correction",
+      "ruling": null,
+      "spell": 706354,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 706481,
@@ -2668,7 +2701,7 @@
   },
   {
     "spell": 707721,
-    "clause": "Increases your chance to resist poison effects and reduces the duration of poison effects on you by $s1%.",
+    "clause": "Increases your chance to resist poison effects and reduces the duration of poison effects on you by 30%.",
     "labels": [
       "707721 effect_value e0 #0",
       "707721 behaviour_expiry poison_7357",
@@ -2679,7 +2712,18 @@
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
     "source_prove": "c2-c2-b1-fin3",
-    "reason": "Poison duration 14491 -> 9991 ms (x0.70) for Poisonous Stab 7357 and Mutated Blood 37950, expiry arms ok; resist: 4.10% control against 34.08% treatment of 22400 trials each (+29.98 points) and 3.92% against 33.89% (+29.98), both runs (pool, fin3)."
+    "reason": "Poison duration 14491 -> 9991 ms (x0.70) for Poisonous Stab 7357 and Mutated Blood 37950, expiry arms ok; resist: 4.10% control against 34.08% treatment of 22400 trials each (+29.98 points) and 3.92% against 33.89% (+29.98), both runs (pool, fin3).",
+    "dbc_clause": "Increases your chance to resist poison effects and reduces the duration of poison effects on you by $s1%.",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261214_text_batch_2.sql",
+      "commit": "988db65e59",
+      "pr": null,
+      "basis": "text_correction",
+      "ruling": null,
+      "spell": 707721,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 707760,
@@ -2717,7 +2761,7 @@
   },
   {
     "spell": 707762,
-    "clause": "Reduces the cooldown of Crush by $/1000;s1 sec.",
+    "clause": "Reduces the cooldown of Crush by 5 sec.",
     "labels": [
       "707762 cost_gate 501009 crush_cooldown without",
       "707762 cost_gate 501009 crush_cooldown with",
@@ -2726,18 +2770,40 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "f2"
+    "source_prove": "f2",
+    "dbc_clause": "Reduces the cooldown of Crush by $/1000;s1 sec.",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261214_text_batch_2.sql",
+      "commit": "988db65e59",
+      "pr": null,
+      "basis": "text_correction",
+      "ruling": null,
+      "spell": 707762,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 707763,
-    "clause": "Your hunting instincts unsettle nearby enemies, reducing their movement speed by $s1% and allowing them to be seen even when stealthed or invisible.",
+    "clause": "Your hunting instincts unsettle nearby enemies, reducing their movement speed by 20% and allowing them to be seen even when stealthed or invisible.",
     "labels": [
       "707763 behaviour_metric_delta enemy_speed"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "f2a"
+    "source_prove": "f2a",
+    "dbc_clause": "Your hunting instincts unsettle nearby enemies, reducing their movement speed by $s1% and allowing them to be seen even when stealthed or invisible.",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261214_text_batch_2.sql",
+      "commit": "988db65e59",
+      "pr": null,
+      "basis": "text_correction",
+      "ruling": null,
+      "spell": 707763,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 707763,
@@ -2748,7 +2814,17 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "f2a"
+    "source_prove": "f2a",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261214_text_batch_2.sql",
+      "commit": "988db65e59",
+      "pr": null,
+      "basis": "text_correction",
+      "ruling": null,
+      "spell": 707763,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 707764,

@@ -5328,11 +5328,21 @@
       }
     ],
     "reason": "The 20% is judged by 802262 behaviour_metric_delta voodoo_rate (kind flat_chance_rate, cycle 10 author P): one real Serpent Ward per cycle, its Serpent Ward Attack 573055 casts the trials and its Voodoo Fire 500473 casts the events (owned_creature_spell_cast_count read at the start and end of each ward), 14 parts of 52 wards, an unlearned control; tool note T-c9-B16-4 built in a contributor kind module. The former label \"802262 effect_value #0\" is unmodelled (a $h chance has no value read); the effect is also read by 802262 behaviour_metric_delta voodoo_shoot under a forced roll.",
-    "labels": []
+    "labels": [],
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261214_text_batch_2.sql",
+      "commit": "988db65e59",
+      "pr": null,
+      "basis": "text_correction",
+      "ruling": null,
+      "spell": 802262,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 802262,
-    "clause": "dealing ${$cond($gt($spfi, $spn), $500473m1*$<scalingbp>+$RAP*0.125+$spfi*0.12, $500473m1*$<scalingbp>+$RAP*0.125+$spn*0.12)} Fire damage to up to $500473x1 nearby enemies.",
+    "clause": "dealing ${$cond($gt($spfi, $spn), $500473m1*$<scalingbp>+$RAP*0.125+$spfi*0.12, $500473m1*$<scalingbp>+$RAP*0.125+$spn*0.12)} Fire damage to up to 3 nearby enemies.",
     "kind": "claim",
     "claims": [
       {
@@ -5350,7 +5360,18 @@
       }
     ],
     "reason": "The former label \"802262 effect_value #2\" is unreadable (the $500473x1 token) and is dropped from the targets claim, which keeps no label (the tool_gap below); the damage claim is read by \"802262 script_hit 500473 voodoo_fire_damage\" (a real Serpent Ward and Hexfire, the hits of 500473 by the ward, a control arm without 802262 counting none) beside the data label (guide 9.4, M-19). Cycle 12 author d: \"802262 behaviour_metric_delta voodoo_targets\" counts the Voodoo Fire hits on four dummies 3 yd apart over three forced procs (forced_roll 802262, area_sum): at most 9 (3 a proc) and at least 6; predicted to alert (fix note FIX-d1: the ward casts up to three Voodoo Fires per proc, each chaining to 3 targets).",
-    "labels": []
+    "labels": [],
+    "dbc_clause": "dealing ${$cond($gt($spfi, $spn), $500473m1*$<scalingbp>+$RAP*0.125+$spfi*0.12, $500473m1*$<scalingbp>+$RAP*0.125+$spn*0.12)} Fire damage to up to $500473x1 nearby enemies.",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261214_text_batch_2.sql",
+      "commit": "988db65e59",
+      "pr": null,
+      "basis": "text_correction",
+      "ruling": null,
+      "spell": 802262,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 802268,
@@ -5611,11 +5632,21 @@
       "803846 behaviour_metric_delta voodoo_rate"
     ],
     "kind": "claim",
-    "reason": "The 40% is judged by 803846 behaviour_metric_delta voodoo_rate (the 802262 shape with rank two, 20 parts of 52 wards). The former label \"803846 effect_value #0\" is the unmodelled data label of the chance $h and is dropped (guide 9.4, M-19)."
+    "reason": "The 40% is judged by 803846 behaviour_metric_delta voodoo_rate (the 802262 shape with rank two, 20 parts of 52 wards). The former label \"803846 effect_value #0\" is the unmodelled data label of the chance $h and is dropped (guide 9.4, M-19).",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261214_text_batch_2.sql",
+      "commit": "988db65e59",
+      "pr": null,
+      "basis": "text_correction",
+      "ruling": null,
+      "spell": 803846,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 803846,
-    "clause": "dealing ${$cond($gt($spfi, $spn), $500473m1*$<scalingbp>+$RAP*0.125+$spfi*0.12, $500473m1*$<scalingbp>+$RAP*0.125+$spn*0.12)} Fire damage to up to $500473x1 nearby enemies.",
+    "clause": "dealing ${$cond($gt($spfi, $spn), $500473m1*$<scalingbp>+$RAP*0.125+$spfi*0.12, $500473m1*$<scalingbp>+$RAP*0.125+$spn*0.12)} Fire damage to up to 3 nearby enemies.",
     "labels": [],
     "kind": "claim",
     "claims": [
@@ -5633,7 +5664,18 @@
         ]
       }
     ],
-    "reason": "The former label \"803846 effect_value #2\" is unreadable (the $500473x1 token) and is dropped from the targets claim, which keeps no label (the tool_gap below); the damage claim is read by \"803846 script_hit 500473 voodoo_fire_damage\" (a real Serpent Ward and Hexfire, the hits of 500473 by the ward, a control arm without 803846 counting none; the rank 1 twin 802262 is ok in both final07 runs) beside the data label (guide 9.4, M-19). Cycle 12 author d: \"803846 behaviour_metric_delta voodoo_targets\" counts the Voodoo Fire hits on four dummies 3 yd apart over three forced procs (forced_roll 803846, area_sum): at most 9 (3 a proc) and at least 6; predicted to alert (fix note FIX-d1: the ward casts up to three Voodoo Fires per proc, each chaining to 3 targets)."
+    "reason": "The former label \"803846 effect_value #2\" is unreadable (the $500473x1 token) and is dropped from the targets claim, which keeps no label (the tool_gap below); the damage claim is read by \"803846 script_hit 500473 voodoo_fire_damage\" (a real Serpent Ward and Hexfire, the hits of 500473 by the ward, a control arm without 803846 counting none; the rank 1 twin 802262 is ok in both final07 runs) beside the data label (guide 9.4, M-19). Cycle 12 author d: \"803846 behaviour_metric_delta voodoo_targets\" counts the Voodoo Fire hits on four dummies 3 yd apart over three forced procs (forced_roll 803846, area_sum): at most 9 (3 a proc) and at least 6; predicted to alert (fix note FIX-d1: the ward casts up to three Voodoo Fires per proc, each chaining to 3 targets).",
+    "dbc_clause": "dealing ${$cond($gt($spfi, $spn), $500473m1*$<scalingbp>+$RAP*0.125+$spfi*0.12, $500473m1*$<scalingbp>+$RAP*0.125+$spn*0.12)} Fire damage to up to $500473x1 nearby enemies.",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261214_text_batch_2.sql",
+      "commit": "988db65e59",
+      "pr": null,
+      "basis": "text_correction",
+      "ruling": null,
+      "spell": 803846,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 804226,
@@ -6696,11 +6738,21 @@
         ]
       }
     ],
-    "reason": "The former label 506635 aura_duration_ms #0 (unmodelled) is dropped; effigy_lasts reads the 60 s in game time, as for the Shadow and Cursed effigies."
+    "reason": "The former label 506635 aura_duration_ms #0 (unmodelled) is dropped; effigy_lasts reads the 60 s in game time, as for the Shadow and Cursed effigies.",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261214_text_batch_2.sql",
+      "commit": "988db65e59",
+      "pr": null,
+      "basis": "text_correction",
+      "ruling": null,
+      "spell": 506635,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 506635,
-    "clause": "Enemies within $504761s1 yds have the duration of crowd control effects on them increased by $504767s1%.",
+    "clause": "Enemies within 20 yds have the duration of crowd control effects on them increased by $504767s1%.",
     "labels": [],
     "kind": "claim",
     "claims": [
@@ -6719,7 +6771,18 @@
         ]
       }
     ],
-    "reason": "Cycle 11 author C: the duration half is read by \"506635 behaviour_metric_delta graven_cc\" (aura_window with a treatment setup cast and the stated-change band, ADR 1121 provisional): Lethargy Jinx 802065 stamped at 10000 ms without an effigy and 12500 +- 200 ms on a dummy in a real Graven Effigy field. Cycle 12 author c: the radius half is read by \"506635 behaviour_metric_delta enemy_edge\" (kind summon_edge, ADR 1111, the tool note T-c8-2): two enemy players placed by the harness at the real effigy, 0.5 yd inside and beyond 20 yd plus both reaches (the Graven search radius |$504761s1| = 20 yd since fix 52720d2e3e for lead L-b13-6), the field 504767 on the inside one only. Observation (cycle 9): the tooltip says \"crowd control effects\", the data covers three mechanics (no stun, fear or charm)."
+    "reason": "Cycle 11 author C: the duration half is read by \"506635 behaviour_metric_delta graven_cc\" (aura_window with a treatment setup cast and the stated-change band, ADR 1121 provisional): Lethargy Jinx 802065 stamped at 10000 ms without an effigy and 12500 +- 200 ms on a dummy in a real Graven Effigy field. Cycle 12 author c: the radius half is read by \"506635 behaviour_metric_delta enemy_edge\" (kind summon_edge, ADR 1111, the tool note T-c8-2): two enemy players placed by the harness at the real effigy, 0.5 yd inside and beyond 20 yd plus both reaches (the Graven search radius |$504761s1| = 20 yd since fix 52720d2e3e for lead L-b13-6), the field 504767 on the inside one only. Observation (cycle 9): the tooltip says \"crowd control effects\", the data covers three mechanics (no stun, fear or charm).",
+    "dbc_clause": "Enemies within $504761s1 yds have the duration of crowd control effects on them increased by $504767s1%.",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261214_text_batch_2.sql",
+      "commit": "988db65e59",
+      "pr": null,
+      "basis": "text_correction",
+      "ruling": null,
+      "spell": 506635,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 506635,
@@ -6728,7 +6791,17 @@
       "506635 behaviour_metric_delta one_effigy"
     ],
     "kind": "claim",
-    "reason": "The former label 506635 effect_value #3 (no token, unmodelled) is dropped; one_effigy casts a real Shadow Effigy and then a real Graven Effigy and reads the Shadow Effigy gone."
+    "reason": "The former label 506635 effect_value #3 (no token, unmodelled) is dropped; one_effigy casts a real Shadow Effigy and then a real Graven Effigy and reads the Shadow Effigy gone.",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261214_text_batch_2.sql",
+      "commit": "988db65e59",
+      "pr": null,
+      "basis": "text_correction",
+      "ruling": null,
+      "spell": 506635,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 507082,
