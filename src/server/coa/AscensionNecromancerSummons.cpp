@@ -437,6 +437,10 @@ bool Summon(Player* player, uint32 spell, Unit* target, Position const& position
                 }
                 unit->SetTempSummonType(lifetime > 0 ? TEMPSUMMON_TIMED_DESPAWN : TEMPSUMMON_DEAD_DESPAWN);
                 created = true;
+                WorldPacket log(SMSG_SPELLLOGEXECUTE, 8 + 4 + 4 + 4 + 4 + 8);
+                log << player->GetPackGUID() << uint32(spell) << uint32(1) << uint32(SPELL_EFFECT_SUMMON) << uint32(1)
+                    << unit->GetPackGUID();
+                player->SendMessageToSet(&log, true);
                 if (Follows(row.creature) && unit->IsGuardian())
                     static_cast<Minion*>(unit)->SetFollowAngle(angle);
                 unit->GetMotionMaster()->Clear();
