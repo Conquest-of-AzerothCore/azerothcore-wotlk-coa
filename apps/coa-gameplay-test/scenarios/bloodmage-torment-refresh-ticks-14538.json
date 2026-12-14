@@ -50,6 +50,15 @@
       "target": "dummy",
       "save_as": "ticks_before"
     },
+    {
+      "action": "assert",
+      "label": "SETUP: at least 2 Torment ticks landed before refresh",
+      "actor": "bloodmage",
+      "metric": "spell_damage_count",
+      "spell": 802580,
+      "target": "dummy",
+      "min": 2
+    },
     { "action": "set_power", "actor": "bloodmage", "power": 1, "value": 1000 },
     { "action": "cast", "actor": "bloodmage", "spell": 578305, "target": "dummy" },
     {
@@ -63,6 +72,16 @@
       "within_ms": 3000
     },
     { "action": "wait", "label": "Wait past initial 15 s window so refreshed ticks fire", "ms": 14000 },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Torment continues ticking across the refresh relative to pre-refresh snapshot",
+      "actor": "bloodmage",
+      "metric": "spell_damage_count",
+      "spell": 802580,
+      "target": "dummy",
+      "relative_to": "ticks_before",
+      "min": 4
+    },
     {
       "action": "assert",
       "label": "DISCRIMINATING: Torment deals strictly more than 5 total ticks across the refresh",
