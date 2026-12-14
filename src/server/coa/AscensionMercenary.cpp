@@ -461,7 +461,7 @@ public:
         Player const* casterPlayer = caster->GetAffectingPlayer();
         Player const* targetPlayer = target ? target->GetAffectingPlayer() : nullptr;
         if (!casterPlayer || !targetPlayer || casterPlayer == targetPlayer || !ActiveMercenary(targetPlayer) ||
-            ActiveMercenary(casterPlayer) || !target->IsFFAPvP() || caster->IsFFAPvP())
+            ActiveMercenary(casterPlayer))
             return;
         AscensionAssistTarget::Refuse(spell, result, MercenaryAssistRefusedMessage);
     }
