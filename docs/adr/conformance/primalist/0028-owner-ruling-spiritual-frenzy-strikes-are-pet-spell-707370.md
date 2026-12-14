@@ -43,3 +43,22 @@ This supersedes the re-swing design of `AscensionPrimalistSpiritualFrenzy.cpp` (
   extra enemies, and compare the mean noncritical hit with the swing damage through `spell_damage_done` and
   `armor_reduced_damage`.
 - Class file: 707367 `cleave_4_enemies` becomes `strike_3_enemies` (pet swings 1 -> 2, 707370 hits 0 -> 3).
+
+## Amendment (2026-12-14, review 2): damage base
+
+The base points of 707370 are the swing's damage before armor and before the swing's critical multiplier: the
+amount `Unit::CalculateMeleeDamage` passes to `UnitScript::ModifyMeleeDamage`, after the pet's melee damage done and
+the victim's melee damage taken, before `CalcArmorReducedDamage` and the crit bonus. 707370 then goes through the
+spell pipeline once: spell damage done and taken, armor, its own hit and crit rolls. The proc's `DamageInfo` has no
+field for that amount: `GetDamage()` is after armor, crit and absorb, and `GetUnmitigatedDamage()` includes the crit
+and counts `cleanDamage` twice in the melee amalgamation constructor.
+
+This model is inferred from the live ratio, not read from data, and is open to an owner correction. A noncritical
+707370 hit is 0.92 to 1.06 times the same target's swing in the 2026-08-01 log. The earlier base (the swing after
+armor) gave about 1.05 x 0.638 = 0.67 on the level 80 test dummy (done x1.05, armor x0.638, verify run
+20261214-134132), a ratio live never shows; a base before armor gives the pet's spell damage done, 1.05. 707370 has
+no `SPELL_ATTR3_IGNORE_CASTER_MODIFIERS`, `SPELL_ATTR6_IGNORE_CASTER_DAMAGE_MODIFIERS` or
+`SPELL_ATTR4_IGNORE_DAMAGE_TAKEN_MODIFIERS`, so the pet's percent damage done and the victim's damage taken apply to
+the swing and again to 707370. The Context's reading that a critical swing raises the following 707370 hit (swing
+crit and noncrit ratios 1.536 and 1.534) is not reproduced by a base taken before the crit; the owner may prefer the
+crit included.

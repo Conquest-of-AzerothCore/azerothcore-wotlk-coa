@@ -24,6 +24,31 @@ enum SpiritualFrenzySpells : uint32
     FrenziedStrike = 707370
 };
 
+constexpr char const* FrenziedSwingKey = "coa_spiritual_frenzy_swing";
+
+struct FrenziedSwing final : DataMap::Base
+{
+    ObjectGuid Victim;
+    uint32 DamageBeforeMitigation = 0;
+};
+
+class primalist_spiritual_frenzy_swing : public UnitScript
+{
+public:
+    primalist_spiritual_frenzy_swing() : UnitScript("primalist_spiritual_frenzy_swing", true,
+        {UNITHOOK_MODIFY_MELEE_DAMAGE}) { }
+
+    void ModifyMeleeDamage(Unit* target, Unit* attacker, uint32& damage) override
+    {
+        if (!target || !attacker || !attacker->IsPet() || !attacker->HasAura(FrenziedPet))
+            return;
+
+        FrenziedSwing* swing = attacker->CustomData.GetDefault<FrenziedSwing>(FrenziedSwingKey);
+        swing->Victim = target->GetGUID();
+        swing->DamageBeforeMitigation = damage;
+    }
+};
+
 class aura_ascension_spiritual_frenzy : public AuraScript
 {
     PrepareAuraScript(aura_ascension_spiritual_frenzy);
@@ -75,6 +100,12 @@ class aura_ascension_spiritual_frenzy_pet : public AuraScript
         PreventDefaultAction();
         Unit* pet = GetTarget();
         Unit* victim = event.GetActionTarget();
+        FrenziedSwing const* swing = pet->CustomData.Get<FrenziedSwing>(FrenziedSwingKey);
+        if (!swing || swing->Victim != victim->GetGUID() || !swing->DamageBeforeMitigation)
+            return;
+
+        int32 const damage = int32(swing->DamageBeforeMitigation);
+        pet->CustomData.Erase(FrenziedSwingKey);
         std::list<Unit*> units;
         float radius = pet->GetCombatReach() + NOMINAL_MELEE_RANGE;
         Acore::AnyUnitInObjectRangeCheck check(pet, radius);
@@ -99,7 +130,6 @@ class aura_ascension_spiritual_frenzy_pet : public AuraScript
                 break;
             targets.push_back(unit->GetGUID());
         }
-        int32 damage = int32(event.GetDamageInfo()->GetDamage());
         for (ObjectGuid guid : targets)
             if (Unit* unit = ObjectAccessor::GetUnit(*pet, guid); pet->IsAlive() && unit && unit->IsAlive())
                 pet->CastCustomSpell(FrenziedStrike, SPELLVALUE_BASE_POINT0, damage, unit, TRIGGERED_FULL_MASK);
@@ -117,4 +147,5 @@ void AddSC_AscensionPrimalistSpiritualFrenzy()
 {
     RegisterSpellScript(aura_ascension_spiritual_frenzy);
     RegisterSpellScript(aura_ascension_spiritual_frenzy_pet);
+    new primalist_spiritual_frenzy_swing();
 }

@@ -6,10 +6,13 @@
     "pet cast Spiritual Frenzy 707370 on its victim and the nearest other melee enemies, up to 707370's",
     "MaxAffectedTargets of 3 (owner ruling, 2026-12-14: as live). The original victim and two of five other",
     "enemies take one 707370 per damaging swing; the other three and a farther enemy take none, and a struck",
-    "extra enemy loses exactly its 707370 damage, so no extra melee swing reaches it. A 707370 hit carries the",
-    "swing's damage through the pet's native spell damage done (spell_damage_done at bases 1000 and 2000) and",
-    "armor (armor_reduced_damage); pooled over two 16 s windows, the mean noncritical hit on the three struck",
-    "enemies matches that formula within 6% (707370 crits are filtered out; sampling error is about 1.5%).",
+    "extra enemy loses exactly its 707370 damage, so no extra melee swing reaches it. A 707370 hit takes the swing's",
+    "damage before armor and before the swing's critical multiplier as its base (ADR 0028 amendment), then the pet's",
+    "native spell damage done (spell_damage_done at bases 1000 and 2000: done x M + X) and armor once",
+    "(armor_reduced_damage A). That base is the plain swing mean divided by A (pet_melee_plain_damage /",
+    "pet_melee_plain_count / A), so the expected mean noncritical hit is (plain mean / A x M + X) x A. Pooled over",
+    "two 16 s windows and the three struck enemies, the actual mean matches it within 6% (707370 crits are filtered",
+    "out; sampling error is about 1.5%). Broken (base after armor, crits included): about A lower on an armored target.",
     "Baseline, expiry and talent removal cast no 707370. After checking each native Primal Shred application, wait",
     "for its bleed and buff to expire before seeding a separate window; health deltas then contain only pet damage."
   ],
@@ -1337,6 +1340,18 @@
       "save_as": "first_melee0"
     },
     {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "pet_melee_plain_count",
+      "save_as": "first_plain_count0"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "pet_melee_plain_damage",
+      "save_as": "first_plain_damage0"
+    },
+    {
       "action": "set_aura",
       "actor": "primalist",
       "pet": true,
@@ -1595,6 +1610,20 @@
       "metric": "pet_melee_damage",
       "relative_to": "first_melee0",
       "save_as": "first_melee"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "pet_melee_plain_count",
+      "relative_to": "first_plain_count0",
+      "save_as": "first_plain_count"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "pet_melee_plain_damage",
+      "relative_to": "first_plain_damage0",
+      "save_as": "first_plain_damage"
     },
     {
       "action": "snapshot",
@@ -2088,6 +2117,18 @@
       "save_as": "high_melee0"
     },
     {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "pet_melee_plain_count",
+      "save_as": "high_plain_count0"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "pet_melee_plain_damage",
+      "save_as": "high_plain_damage0"
+    },
+    {
       "action": "set_aura",
       "actor": "primalist",
       "pet": true,
@@ -2346,6 +2387,20 @@
       "metric": "pet_melee_damage",
       "relative_to": "high_melee0",
       "save_as": "high_melee"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "pet_melee_plain_count",
+      "relative_to": "high_plain_count0",
+      "save_as": "high_plain_count"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "pet_melee_plain_damage",
+      "relative_to": "high_plain_damage0",
+      "save_as": "high_plain_damage"
     },
     {
       "action": "snapshot",

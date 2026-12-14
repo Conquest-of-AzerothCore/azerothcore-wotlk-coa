@@ -88,13 +88,17 @@ def main():
             multiplier = (values[code+'_done_2000']-values[code+'_done_1000'])/1000
             flat = values[code+'_done_1000']-1000*multiplier
             armor = values[code+'_armor']/1000 if values[code+'_uses_armor'] else 1
+            plain_swings = values[code+'_plain_count']
+            assert plain_swings > 0, (phase, plain_swings)
+            swing_before_mitigation = values[code+'_plain_damage']/plain_swings/armor
             count = sum(values[f'{code}_{key}_pc'] for key in struck)
             damage = sum(values[f'{code}_{key}_pd'] for key in struck)
             plain_hits += count
             plain_damage += damage
-            expected_damage += count*(melee/hits*multiplier+flat)*armor
+            expected_damage += count*(swing_before_mitigation*multiplier+flat)*armor
             print(f'{phase}: {hits:g} damaging swings, {hits:g} strikes on each of 3 victims, '
-                  f'{count:g} noncritical strikes, done x{multiplier:.4f} {flat:+.1f}, armor x{armor:.4f}')
+                  f'{count:g} noncritical strikes, {plain_swings:g} plain swings, swing before mitigation '
+                  f'{swing_before_mitigation:.1f}, done x{multiplier:.4f} {flat:+.1f}, armor x{armor:.4f}')
         assert plain_hits >= 12, plain_hits
         ratio = plain_damage/expected_damage
         assert abs(ratio-1) <= .06, (plain_damage, expected_damage, ratio)
