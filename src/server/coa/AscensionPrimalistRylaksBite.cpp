@@ -1,5 +1,6 @@
 /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
 
+#include "CombatManager.h"
 #include "MotionMaster.h"
 #include "Pet.h"
 #include "Player.h"
@@ -20,6 +21,41 @@ enum RylaksBiteSpells : uint32
 };
 
 constexpr std::array<uint32, 7> RylaksBiteRanks = {706342, 707910, 706490, 706491, 706492, 706493, 706494};
+
+constexpr char const* PrimalRushCombatKey = "coa_primal_rush_combat";
+constexpr uint32 PrimalRushCombatMs = PvPCombatReference::PVP_COMBAT_TIMEOUT;
+constexpr uint32 EngineCombatTimerSlackMs = 1000;
+
+struct PrimalRushCombat final : DataMap::Base
+{
+    uint32 Arming = 0;
+};
+
+void EndPrimalRushCombat(Player* player, uint32 arming)
+{
+    PrimalRushCombat* hold = player->CustomData.Get<PrimalRushCombat>(PrimalRushCombatKey);
+    if (!hold || hold->Arming != arming)
+        return;
+
+    player->CustomData.Erase(PrimalRushCombatKey);
+    if (!player->IsInCombat() || player->GetCombatManager().HasCombat())
+        return;
+
+    player->ClearInCombat();
+    player->AtExitCombat();
+}
+
+void HoldPrimalRushCombat(Player* player)
+{
+    if (player->GetCombatManager().HasCombat())
+        return;
+
+    uint32 const arming = ++player->CustomData.GetDefault<PrimalRushCombat>(PrimalRushCombatKey)->Arming;
+    player->SetUnitFlag(UNIT_FLAG_IN_COMBAT);
+    player->SetCombatTimer(PrimalRushCombatMs + EngineCombatTimerSlackMs);
+    player->m_Events.AddEventAtOffset([player, arming]() { EndPrimalRushCombat(player, arming); },
+        Milliseconds(PrimalRushCombatMs));
+}
 
 class spell_ascension_rylaks_bite : public SpellScript
 {
@@ -89,9 +125,15 @@ class spell_ascension_primal_rush_pet : public SpellScript
             caster->EnergizeBySpell(caster, GetSpellInfo()->Id, uint32(rage), power);
     }
 
+    void EnterCombatOnCast()
+    {
+        HoldPrimalRushCombat(GetCaster()->ToPlayer());
+    }
+
     void Register() override
     {
         OnCheckCast += SpellCheckCastFn(spell_ascension_primal_rush_pet::CheckRoot);
+        AfterCast += SpellCastFn(spell_ascension_primal_rush_pet::EnterCombatOnCast);
         OnEffectLaunch += SpellEffectFn(spell_ascension_primal_rush_pet::RushPet, EFFECT_1,
             SPELL_EFFECT_CHARGE_DEST);
         OnEffectHitTarget += SpellEffectFn(spell_ascension_primal_rush_pet::SkipFlatRage, EFFECT_0,

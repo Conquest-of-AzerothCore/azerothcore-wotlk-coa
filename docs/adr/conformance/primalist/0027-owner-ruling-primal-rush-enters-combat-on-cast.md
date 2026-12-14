@@ -1,0 +1,35 @@
+# 0027. Owner ruling: casting Primal Rush puts the caster in combat
+
+- Status: accepted (owner ruling 2026-12-14; provisional number, numbered at merge)
+- Date: 2026-12-14
+
+## Context
+
+The engine starts combat only between two units: `Spell::DoSpellHitOnUnit` engages the caster with a hostile unit
+it hits, and `CombatManager` keeps one reference per enemy. Primal Rush 500696-502724 cast into an empty line hits
+no unit, so the caster stayed out of combat. Issue #14993 reports that on Ascension the cast always started combat;
+in its video (0:30-0:45 at 1 fps) the combat icon shows from about 0:35 to 0:40.
+
+## Options
+
+- Flag the caster in combat after the cast and end it with the engine's combat timer. Chosen. `Unit::Update` already
+  keeps a player whose `UNIT_FLAG_IN_COMBAT` is set without a combat reference in combat while `m_CombatTimer` runs.
+- A CombatManager reference with no enemy. Rejected: a reference always links two units, and adding a third kind is a
+  shared engine change for one spell.
+
+## Decision
+
+Owner ruling, 2026-12-14: casting Primal Rush puts the caster in combat even with no target hit.
+`spell_ascension_primal_rush_pet` (500696 chain, Primalist players) runs `AfterCast`: when the caster has no combat
+reference it sets `UNIT_FLAG_IN_COMBAT`, sets `m_CombatTimer` 1 s past the hold, and ends the hold after
+`PvPCombatReference::PVP_COMBAT_TIMEOUT` (5000 ms) through `ClearInCombat` and `AtExitCombat`, so leave-combat auras,
+the potion cooldown and exit hooks run as for a normal exit. A recast restarts the 5 s; an enemy hit hands combat to
+the normal references.
+
+## Consequences
+
+- An empty Primal Rush keeps the Primalist in combat for 5 s: every `Unit::IsInCombat` check sees it in combat.
+- If a real fight starts inside the hold, the enter-combat hooks (`OnPlayerEnterCombat`) do not run for it, since
+  the caster is already flagged; the exit runs normally when its references end.
+- Scenario `primalist-primal-rush-combat-on-cast-14993` (new). No class 31 conformance entry asserted combat state.
+- The 5 s window is the engine timer; the video only bounds it at about 5 to 6 s.

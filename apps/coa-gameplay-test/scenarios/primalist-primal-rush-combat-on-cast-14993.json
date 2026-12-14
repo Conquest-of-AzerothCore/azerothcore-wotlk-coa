@@ -1,0 +1,151 @@
+{
+  "schema": 1,
+  "name": "Primal Rush puts the caster in combat without a target (#14993)",
+  "contract": [
+    "Owner ruling, 2026-12-14: casting Primal Rush puts the caster in combat even with no target hit. Primal Rush",
+    "502724 starts combat in the engine only through a hostile hit (Spell::DoSpellHitOnUnit), so a cast into an",
+    "empty line left the caster out of combat. The chain script now sets UNIT_FLAG_IN_COMBAT after the cast when the",
+    "caster has no combat reference and ends it after PvPCombatReference::PVP_COMBAT_TIMEOUT (5000 ms,",
+    "CombatManager.h), the engine's combat timer; the live video showed the combat icon for about 5 to 6 s (frames",
+    "0:35 to 0:40 at 1 fps). No creature is spawned, so nothing can be hit (spell_damage_count stays 0).",
+    "Expected: combat 1 within 0.5 s and still 1 at 3.5 s, then 0 by 6.5 s (the 5 s timer, with one world step of",
+    "slack on each side). Broken: combat stays 0. A recast 3 s into the window restarts the 5 s timer."
+  ],
+  "timeout_ms": 60000,
+  "players": [
+    {
+      "id": "primalist",
+      "race": 1,
+      "class": 31,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "learn",
+      "actor": "primalist",
+      "spell": 502724
+    },
+    {
+      "action": "assert",
+      "label": "Fixture: the Primalist starts out of combat",
+      "actor": "primalist",
+      "metric": "combat",
+      "equals": 0
+    },
+    {
+      "action": "cast",
+      "actor": "primalist",
+      "spell": 502724
+    },
+    {
+      "action": "assert",
+      "label": "Primal Rush is cast",
+      "actor": "primalist",
+      "metric": "cast_failure",
+      "spell": 502724,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Casting Primal Rush with no enemy puts the caster in combat",
+      "actor": "primalist",
+      "metric": "combat",
+      "equals": 1,
+      "within_ms": 500
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "Control: the rush hit nothing",
+      "actor": "primalist",
+      "metric": "spell_damage_count",
+      "spell": 502724,
+      "equals": 0
+    },
+    {
+      "action": "wait",
+      "ms": 2500
+    },
+    {
+      "action": "assert",
+      "label": "Still in combat about 3.5 s after the cast",
+      "actor": "primalist",
+      "metric": "combat",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "Combat ends once the 5 s combat timer runs out",
+      "actor": "primalist",
+      "metric": "combat",
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "primalist",
+      "spell": 502724
+    },
+    {
+      "action": "cast",
+      "actor": "primalist",
+      "spell": 502724
+    },
+    {
+      "action": "assert",
+      "label": "A second cast after combat ended enters combat again",
+      "actor": "primalist",
+      "metric": "combat",
+      "equals": 1,
+      "within_ms": 500
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "primalist",
+      "spell": 502724
+    },
+    {
+      "action": "cast",
+      "actor": "primalist",
+      "spell": 502724
+    },
+    {
+      "action": "wait",
+      "ms": 3500
+    },
+    {
+      "action": "assert",
+      "label": "Recasting 3 s in restarts the timer: still in combat 6.5 s after the second cast",
+      "actor": "primalist",
+      "metric": "combat",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "Combat ends 5 s after the last cast",
+      "actor": "primalist",
+      "metric": "combat",
+      "equals": 0,
+      "within_ms": 3000
+    }
+  ],
+  "location": {
+    "map": 0,
+    "x": -9617.06,
+    "y": -288.949,
+    "z": 57.3053,
+    "o": 0
+  }
+}
