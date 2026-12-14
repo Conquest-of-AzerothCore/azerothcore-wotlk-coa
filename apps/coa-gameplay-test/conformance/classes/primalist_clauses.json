@@ -2814,7 +2814,7 @@
   },
   {
     "spell": 560548,
-    "clause": "Increases your critical strike chance by $s2% and your citical strikes now grant allies Replenishment.",
+    "clause": "Increases your critical strike chance by $s2% and your critical strikes now grant allies Replenishment.",
     "kind": "claim",
     "claims": [
       {
@@ -2825,14 +2825,25 @@
         ]
       },
       {
-        "claim": "and your citical strikes now grant allies Replenishment.",
+        "claim": "and your critical strikes now grant allies Replenishment.",
         "labels": [
           "560548 behaviour_metric_delta proc_crit_ally",
           "560548 behaviour_metric_delta non_crit_no_proc",
           "560548 behaviour_metric_delta outsider_no_proc"
         ]
       }
-    ]
+    ],
+    "dbc_clause": "Increases your critical strike chance by $s2% and your citical strikes now grant allies Replenishment.",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261214_14822_coa_resources_of_the_earth_typo.sql",
+      "commit": null,
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner ruling, 2026-12-14 (#14822): apply; the Spell.dbc Description with \"citical\" corrected to \"critical\", no other change.",
+      "spell": 560548,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 560548,
@@ -2859,7 +2870,17 @@
           "560548 behaviour_metric_delta replenish_period_after"
         ]
       }
-    ]
+    ],
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261214_14822_coa_resources_of_the_earth_typo.sql",
+      "commit": null,
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner ruling, 2026-12-14 (#14822): apply; the Spell.dbc Description with \"citical\" corrected to \"critical\", no other change.",
+      "spell": 560548,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 561037,
