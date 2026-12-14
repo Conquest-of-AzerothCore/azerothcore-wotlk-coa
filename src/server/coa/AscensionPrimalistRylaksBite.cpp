@@ -43,6 +43,7 @@ void EndPrimalRushCombat(Player* player, uint32 arming)
 
     player->ClearInCombat();
     player->AtExitCombat();
+    sScriptMgr->OnPlayerLeaveCombat(player);
 }
 
 void HoldPrimalRushCombat(Player* player)
@@ -50,11 +51,18 @@ void HoldPrimalRushCombat(Player* player)
     if (player->GetCombatManager().HasCombat())
         return;
 
+    bool const entersCombat = !player->IsInCombat();
     uint32 const arming = ++player->CustomData.GetDefault<PrimalRushCombat>(PrimalRushCombatKey)->Arming;
     player->SetUnitFlag(UNIT_FLAG_IN_COMBAT);
     player->SetCombatTimer(PrimalRushCombatMs + EngineCombatTimerSlackMs);
     player->m_Events.AddEventAtOffset([player, arming]() { EndPrimalRushCombat(player, arming); },
         Milliseconds(PrimalRushCombatMs));
+    if (!entersCombat)
+        return;
+
+    player->AtEnterCombat();
+    player->AtEngage(nullptr);
+    sScriptMgr->OnPlayerEnterCombat(player, nullptr);
 }
 
 class spell_ascension_rylaks_bite : public SpellScript

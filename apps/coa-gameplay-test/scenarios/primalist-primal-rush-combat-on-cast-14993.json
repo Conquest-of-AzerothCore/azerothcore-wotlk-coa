@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "name": "Primal Rush puts the caster in combat without a target, and a real fight still enters normally (#14993)",
+  "name": "Primal Rush puts the caster in combat without a target, once, and a real fight inside the hold takes it over (#14993)",
   "contract": [
     "Owner ruling, 2026-12-14: casting Primal Rush puts the caster in combat even with no target hit. Primal Rush",
     "502724 engages only hostile units it targets: Spell::HandleLaunchPhase gives the caster a combat reference with",
@@ -14,10 +14,13 @@
     "570762 (removed by AscensionBarbarianCompletion; AuraInterruptFlags 8 = MOVE only, no damage bit).",
     "A rush that hits the golem on -x enters combat through the engine: Corpse Runner is gone right after the cast.",
     "Primal Rush is DmgClass magic (Spell.dbc); spell_hit_rating 100000 removes its misses.",
-    "A golem engaging the caster inside an empty rush's hold must also enter combat normally. The caster walks back",
-    "to the golem (a teleport ends combat), the keg aura is set, and it is gone once the golem engages (broken:",
-    "CombatManager::UpdateOwnerCombatState returned early for an already flagged caster, so the aura stayed); the",
-    "fight keeps the caster in combat past the hold's 5 s."
+    "An empty rush enters combat once, with the engine's enter sequence: AtEnterCombat, AtEngage and",
+    "OnPlayerEnterCombat with no enemy (every consumer ignores the enemy), so Corpse Runner set before the empty rush is",
+    "gone right after it (broken: the hold only set the flag and the aura stayed). The hold's end runs the matching",
+    "OnPlayerLeaveCombat.",
+    "A golem engaging the caster inside an empty rush's hold does not enter combat a second time: the caster walks back",
+    "to the golem (a teleport ends combat), the keg aura is set inside the hold, and it stays once the golem engages",
+    "(broken: a second OnPlayerEnterCombat removed it); the fight keeps the caster in combat past the hold's 5 s."
   ],
   "timeout_ms": 90000,
   "players": [
@@ -316,6 +319,20 @@
       "spell": 502724
     },
     {
+      "action": "set_aura",
+      "actor": "primalist",
+      "spell": 84015,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "Fixture: the caster holds Corpse Runner before the empty rush",
+      "actor": "primalist",
+      "metric": "aura",
+      "spell": 84015,
+      "equals": 1
+    },
+    {
       "action": "cast",
       "actor": "primalist",
       "spell": 502724
@@ -335,6 +352,14 @@
       "metric": "combat",
       "equals": 1,
       "within_ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the empty rush enters combat with its hooks (Corpse Runner removed)",
+      "actor": "primalist",
+      "metric": "aura",
+      "spell": 84015,
+      "equals": 0
     },
     {
       "action": "wait",
@@ -394,13 +419,16 @@
       "stop": true
     },
     {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
       "action": "assert",
-      "label": "DISCRIMINATING: the fight that starts inside the hold enters combat normally (keg aura removed)",
+      "label": "DISCRIMINATING: a fight that starts inside the hold does not enter combat a second time (keg aura stays)",
       "actor": "primalist",
       "metric": "aura",
       "spell": 570762,
-      "equals": 0,
-      "within_ms": 1000
+      "equals": 1
     },
     {
       "action": "creature_attack",

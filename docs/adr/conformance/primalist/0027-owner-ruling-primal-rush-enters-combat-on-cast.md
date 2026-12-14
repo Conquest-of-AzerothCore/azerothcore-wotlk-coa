@@ -52,3 +52,22 @@ The decision stands; its mechanics are corrected and completed.
   `OnPlayerLeaveCombat`, which only `UpdateOwnerCombatState` fires.
 - The scenario adds a rush that hits an enemy (Corpse Runner 84015 is removed on entering combat) and a golem that
   engages the caster inside an empty rush's hold (the Ancestral Keg drink 570762 is removed, combat outlasts the 5 s).
+
+## Amendment (2026-12-14, review 3)
+
+The hold is the caster's combat, so it enters and leaves once, like a fight. This replaces the second bullet of the
+review 2 amendment.
+
+- Arming the hold on a caster out of combat runs the engine's enter sequence once: `AtEnterCombat`,
+  `AtEngage(nullptr)` and `OnPlayerEnterCombat(player, nullptr)`. A recast inside the hold runs none of them. The
+  three consumers of `OnPlayerEnterCombat` in the tree (Corpse Runner 84015 in `AscensionDungeonRelease.cpp`, the
+  Ancestral Keg drink in `AscensionBarbarianCompletion.cpp`, `RefreshPowers` in `CoALegendaryItems.cpp`) ignore the
+  enemy argument.
+- The hold's own end also runs `OnPlayerLeaveCombat`, so a power `RefreshPowers` turned on at the hold's start is
+  turned off at its end.
+- A fight that starts inside the hold does not enter combat a second time. `CombatManager::UpdateOwnerCombatState`
+  is the engine's again (the review 2 branch is removed): the caster is already flagged, so it returns early, and
+  the fight's references keep the caster in combat after the hold's event; `Unit::Update` leaves `m_CombatTimer`
+  alone while references exist, and the fight's end runs the normal exit.
+- The scenario sets Corpse Runner before an empty rush (removed by the rush) and checks that the keg drink set inside
+  the hold stays when the golem engages.
