@@ -16,7 +16,10 @@
     "replaces the 2026-12-01 one for this case, opposite-faction group members can heal or buff each",
     "other there only when both are Mercenaries or both are in PvE Mode. The members keep being sent the",
     "Mercenary with their own faction (Human 1, Undead 5), and their heals on it are still refused, as",
-    "the tooltip says. Heals are counted from combat packets on hurt targets."
+    "the tooltip says. By the PR author's request (2026-12-14) that refusal shows \"Mercenaries can only be",
+    "healed or buffed by other Mercenaries.\" with SPELL_FAILED_DONT_REPORT (27) instead of core's generic",
+    "Invalid target (SPELL_FAILED_BAD_TARGETS, 12) from its free-for-all assist rule. Heals are counted",
+    "from combat packets on hurt targets."
   ],
   "two_side": { "group": true },
   "timeout_ms": 150000,
@@ -181,6 +184,22 @@
       "spell": 2050,
       "target": "mercenary",
       "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the refusal is SPELL_FAILED_DONT_REPORT, not core's generic Invalid target (12)",
+      "actor": "human",
+      "metric": "cast_failure",
+      "spell": 2050,
+      "equals": 27
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: and tells the Human why",
+      "actor": "human",
+      "metric": "notification_contains",
+      "text": "Mercenaries can only be healed or buffed by other Mercenaries.",
+      "equals": 1
     }
   ]
 }

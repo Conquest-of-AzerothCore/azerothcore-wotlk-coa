@@ -1,6 +1,7 @@
 /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
 
 #include "AscensionMercenary.h"
+#include "AscensionAssistTarget.h"
 #include "AscensionRulesets.h"
 #include "Battlefield.h"
 #include "DBCStores.h"
@@ -9,6 +10,7 @@
 #include "ObjectAccessor.h"
 #include "Player.h"
 #include "ScriptMgr.h"
+#include "Spell.h"
 #include "SpellAuras.h"
 #include "SpellScript.h"
 #include "WorldSession.h"
@@ -30,6 +32,7 @@ enum MercenarySpells : uint32
 constexpr uint8 MERCENARY_MIN_LEVEL = 20;
 constexpr uint32 MERCENARY_FACTION_TEMPLATE = 1163;
 constexpr Milliseconds TEAM_BATTLE_RECHECK_DELAY = 1s;
+constexpr char const* MercenaryAssistRefusedMessage = "Mercenaries can only be healed or buffed by other Mercenaries.";
 thread_local Player const* standingDown = nullptr;
 
 bool IsPvPRuleset(Unit const* unit)
@@ -443,6 +446,26 @@ public:
     }
 };
 
+class ascension_mercenary_assist : public AllSpellScript
+{
+public:
+    ascension_mercenary_assist() : AllSpellScript("ascension_mercenary_assist", {ALLSPELLHOOK_ON_SPELL_CHECK_CAST}) { }
+
+    void OnSpellCheckCast(Spell* spell, bool, SpellCastResult& result) override
+    {
+        if (result != SPELL_CAST_OK)
+            return;
+        Unit* caster = spell->GetCaster();
+        Unit* target = AscensionAssistTarget::Of(spell);
+        Player const* casterPlayer = caster->GetAffectingPlayer();
+        Player const* targetPlayer = target ? target->GetAffectingPlayer() : nullptr;
+        if (!casterPlayer || !targetPlayer || casterPlayer == targetPlayer || !ActiveMercenary(targetPlayer) ||
+            ActiveMercenary(casterPlayer) || !target->IsFFAPvP() || caster->IsFFAPvP())
+            return;
+        AscensionAssistTarget::Refuse(spell, result, MercenaryAssistRefusedMessage);
+    }
+};
+
 class ascension_mercenary_player : public PlayerScript
 {
 public:
@@ -550,6 +573,7 @@ void AddSC_AscensionMercenary()
     new ascension_mercenary_reaction();
     new ascension_mercenary_view();
     new ascension_mercenary_retaliation();
+    new ascension_mercenary_assist();
     new ascension_mercenary_player();
     new ascension_mercenary_battlefield();
     new ascension_mercenary_arena_metadata();
