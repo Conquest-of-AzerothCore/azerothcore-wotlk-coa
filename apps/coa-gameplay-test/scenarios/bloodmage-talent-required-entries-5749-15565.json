@@ -1,0 +1,497 @@
+{
+  "schema": 1,
+  "name": "Server preserves CharacterAdvancement.dbc RequiredEntries for spec identities (#5749, #15565)",
+  "contract": [
+    "In CharacterAdvancement.dbc, Bloodmage spec identity entries require their shared class-tree signature",
+    "(4025 Thirst requires 29543 Scarlet Delirium; 4027 Eternal Curse requires 31117 Blood Pact). Preserving",
+    "these RequiredEntries prevents invalid build paths: (1) a level-10 Sanguine Bloodmage cannot upload a",
+    "build keeping 4025 with 29629 Fleshcraft while omitting 29543 (#5749); (2) a level-27 Eternal Bloodmage",
+    "retains 31117 + 4027, refuses removing 31117 alone, can invest 8 Tier-1 TE + Tier-2 Monstrous Howl 29872",
+    "cleanly, and removes orphaned 4027 when 31117 is removed by a full talent reset (#15565); (3) after",
+    "Chromie prestige at level 80, reaching level 10 restores both Blood Pact signature 31117 and Eternal",
+    "Curse identity 4027 together."
+  ],
+  "timeout_ms": 120000,
+  "location": { "map": 0, "x": -8816.5, "y": 627.0, "z": 94.1, "o": 3.8 },
+  "players": [
+    { "id": "bm10", "race": 1, "class": 20, "level": 10 },
+    { "id": "bm27", "race": 1, "class": 20, "level": 27 },
+    { "id": "bm80", "race": 1, "class": 20, "level": 80 }
+  ],
+  "creatures": [
+    { "id": "chromie", "owner": "bm80", "entry": 178081, "distance": 2, "faction": 35 }
+  ],
+  "steps": [
+    { "action": "wait", "ms": 5000 },
+    {
+      "action": "client_packet",
+      "actor": "bm27",
+      "opcode": 618,
+      "early": false,
+      "consumed": false,
+      "fields": [ { "actor_guid": "bm27" } ],
+      "label": "Initialize native advancement for bm27"
+    },
+    {
+      "action": "client_packet",
+      "actor": "bm80",
+      "opcode": 618,
+      "early": false,
+      "consumed": false,
+      "fields": [ { "actor_guid": "bm80" } ],
+      "label": "Initialize native advancement for bm80"
+    },
+    { "action": "specialization", "actor": "bm10", "id": 26 },
+    {
+      "action": "assert",
+      "actor": "bm10",
+      "metric": "knows_spell",
+      "spell": 801074,
+      "equals": 1,
+      "within_ms": 3000,
+      "label": "Sanguine grants Scarlet Delirium signature"
+    },
+    {
+      "action": "assert",
+      "actor": "bm10",
+      "metric": "knows_spell",
+      "spell": 92112,
+      "equals": 1,
+      "label": "Sanguine grants Thirst identity"
+    },
+    {
+      "action": "client_packet",
+      "actor": "bm10",
+      "opcode": 1831,
+      "label": "Upload Sanguine identity + Fleshcraft while omitting Scarlet Delirium (#5749)",
+      "fields": [
+        { "u32": 2 },
+        { "u32": 4025 },
+        { "u32": 1 },
+        { "u32": 0 },
+        { "u8": 0 },
+        { "u32": 0 },
+        { "u32": 0 },
+        { "u32": 29629 },
+        { "u32": 1 },
+        { "u32": 0 },
+        { "u8": 0 },
+        { "u32": 0 },
+        { "u32": 0 }
+      ]
+    },
+    {
+      "action": "assert",
+      "actor": "bm10",
+      "metric": "server_packet_contains",
+      "opcode": 1836,
+      "text": "CA_UPDATE_ENTRIES_NOT_TRAVERSIBLE",
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "actor": "bm10",
+      "metric": "knows_spell",
+      "spell": 801952,
+      "equals": 0,
+      "label": "Fleshcraft is not granted on refused invalid build"
+    },
+    {
+      "action": "assert",
+      "actor": "bm10",
+      "metric": "knows_spell",
+      "spell": 801074,
+      "equals": 1,
+      "label": "Scarlet Delirium remains owned after refusal"
+    },
+    {
+      "action": "assert",
+      "actor": "bm10",
+      "metric": "knows_spell",
+      "spell": 92112,
+      "equals": 1,
+      "label": "Thirst remains owned after refusal"
+    },
+    { "action": "set_money", "actor": "bm27", "value": 1000000 },
+    { "action": "specialization", "actor": "bm27", "id": 99 },
+    {
+      "action": "assert",
+      "actor": "bm27",
+      "metric": "knows_spell",
+      "spell": 801955,
+      "equals": 1,
+      "within_ms": 3000,
+      "label": "Eternal grants Blood Pact signature"
+    },
+    {
+      "action": "assert",
+      "actor": "bm27",
+      "metric": "knows_spell",
+      "spell": 92114,
+      "equals": 1,
+      "label": "Eternal grants Eternal Curse identity"
+    },
+    {
+      "action": "assert",
+      "actor": "bm27",
+      "metric": "knows_spell",
+      "spell": 800157,
+      "equals": 1,
+      "label": "Eternal grants Cursed Form"
+    },
+    {
+      "action": "assert",
+      "actor": "bm27",
+      "metric": "knows_spell",
+      "spell": 301064,
+      "equals": 1,
+      "label": "Level 27 Eternal knows Uncanny Movement"
+    },
+    {
+      "action": "advancement_rank",
+      "actor": "bm27",
+      "entry": 31117,
+      "rank": 0,
+      "refused": true
+    },
+    {
+      "action": "assert",
+      "actor": "bm27",
+      "metric": "knows_spell",
+      "spell": 801955,
+      "equals": 1,
+      "label": "Refusing Blood Pact removal preserves signature"
+    },
+    {
+      "action": "assert",
+      "actor": "bm27",
+      "metric": "knows_spell",
+      "spell": 92114,
+      "equals": 1,
+      "label": "Refusing Blood Pact removal preserves Eternal Curse"
+    },
+    {
+      "action": "snapshot",
+      "actor": "bm27",
+      "metric": "server_packets",
+      "opcode": 1836,
+      "save_as": "bm27_replies_1"
+    },
+    {
+      "action": "client_packet",
+      "actor": "bm27",
+      "opcode": 1831,
+      "label": "Upload paid Eternal talent omitting both identity 4027 and signature 31117",
+      "fields": [
+        { "u32": 1 },
+        { "u32": 30191 },
+        { "u32": 1 },
+        { "u32": 0 },
+        { "u8": 0 },
+        { "u32": 0 },
+        { "u32": 0 }
+      ]
+    },
+    {
+      "action": "assert",
+      "actor": "bm27",
+      "metric": "server_packets",
+      "opcode": 1836,
+      "relative_to": "bm27_replies_1",
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "actor": "bm27",
+      "metric": "server_packet_u32",
+      "opcode": 1836,
+      "offset": 18,
+      "index": 0,
+      "equals": 1599360846,
+      "label": "Latest 0x072C result carries NOT_TRAVERSIBLE"
+    },
+    {
+      "action": "assert",
+      "actor": "bm27",
+      "metric": "server_packet_u32",
+      "opcode": 1836,
+      "offset": 0,
+      "skip_strings": 2,
+      "index": 0,
+      "equals": 4027,
+      "label": "Latest 0x072C identifies Eternal Curse 4027 as blocked entry"
+    },
+    {
+      "action": "assert",
+      "actor": "bm27",
+      "metric": "knows_spell",
+      "spell": 804197,
+      "equals": 0,
+      "label": "Refused Eternal upload does not learn Rotclaw"
+    },
+    {
+      "action": "assert",
+      "actor": "bm27",
+      "metric": "knows_spell",
+      "spell": 801955,
+      "equals": 1,
+      "label": "Refused Eternal upload preserves Blood Pact"
+    },
+    {
+      "action": "assert",
+      "actor": "bm27",
+      "metric": "knows_spell",
+      "spell": 92114,
+      "equals": 1,
+      "label": "Refused Eternal upload preserves Eternal Curse"
+    },
+    {
+      "action": "snapshot",
+      "actor": "bm27",
+      "metric": "server_packets",
+      "opcode": 1836,
+      "save_as": "bm27_replies_2"
+    },
+    {
+      "action": "client_packet",
+      "actor": "bm27",
+      "opcode": 1831,
+      "label": "Upload class-tree-only Fleshcraft omitting active Eternal identity 4027 and signature 31117",
+      "fields": [
+        { "u32": 1 },
+        { "u32": 29629 },
+        { "u32": 1 },
+        { "u32": 0 },
+        { "u8": 0 },
+        { "u32": 0 },
+        { "u32": 0 }
+      ]
+    },
+    {
+      "action": "assert",
+      "actor": "bm27",
+      "metric": "server_packets",
+      "opcode": 1836,
+      "relative_to": "bm27_replies_2",
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "actor": "bm27",
+      "metric": "server_packet_u32",
+      "opcode": 1836,
+      "offset": 18,
+      "index": 0,
+      "equals": 1599360846,
+      "label": "Latest 0x072C result carries NOT_TRAVERSIBLE on class-only upload"
+    },
+    {
+      "action": "assert",
+      "actor": "bm27",
+      "metric": "server_packet_u32",
+      "opcode": 1836,
+      "offset": 0,
+      "skip_strings": 2,
+      "index": 0,
+      "equals": 4027,
+      "label": "Latest 0x072C identifies Eternal Curse 4027 on class-only upload"
+    },
+    {
+      "action": "assert",
+      "actor": "bm27",
+      "metric": "knows_spell",
+      "spell": 801952,
+      "equals": 0,
+      "label": "Refused class-tree upload does not learn Fleshcraft"
+    },
+    {
+      "action": "assert",
+      "actor": "bm27",
+      "metric": "knows_spell",
+      "spell": 801955,
+      "equals": 1,
+      "label": "Refused class-tree upload preserves Blood Pact"
+    },
+    {
+      "action": "assert",
+      "actor": "bm27",
+      "metric": "knows_spell",
+      "spell": 92114,
+      "equals": 1,
+      "label": "Refused class-tree upload preserves Eternal Curse"
+    },
+    { "action": "advancement_rank", "actor": "bm27", "entry": 30191, "rank": 1 },
+    { "action": "advancement_rank", "actor": "bm27", "entry": 6881, "rank": 2 },
+    { "action": "advancement_rank", "actor": "bm27", "entry": 29541, "rank": 1 },
+    { "action": "advancement_rank", "actor": "bm27", "entry": 30194, "rank": 1 },
+    { "action": "advancement_rank", "actor": "bm27", "entry": 30198, "rank": 1 },
+    { "action": "advancement_rank", "actor": "bm27", "entry": 33682, "rank": 1 },
+    { "action": "advancement_rank", "actor": "bm27", "entry": 34633, "rank": 1 },
+    { "action": "advancement_rank", "actor": "bm27", "entry": 29872, "rank": 1 },
+    {
+      "action": "assert",
+      "actor": "bm27",
+      "metric": "known_entry_rank",
+      "entry": 29872,
+      "equals": 1,
+      "within_ms": 2000,
+      "label": "Level 27 Eternal buys Tier-2 Monstrous Howl with Blood Pact retained (#15565)"
+    },
+    {
+      "action": "assert",
+      "actor": "bm27",
+      "metric": "knows_spell",
+      "spell": 804811,
+      "equals": 1
+    },
+    { "action": "add_item", "actor": "bm27", "item": 919291 },
+    { "action": "client_packet", "actor": "bm27", "opcode": 531 },
+    {
+      "action": "assert",
+      "actor": "bm27",
+      "metric": "server_packet_contains",
+      "opcode": 1835,
+      "text": "CA_PURGE_TALENTS_OK",
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "actor": "bm27",
+      "metric": "knows_spell",
+      "spell": 804811,
+      "equals": 0,
+      "label": "Full talent reset removes paid Monstrous Howl"
+    },
+    {
+      "action": "assert",
+      "actor": "bm27",
+      "metric": "knows_spell",
+      "spell": 801955,
+      "equals": 0,
+      "label": "Full talent reset removes paid Blood Pact signature"
+    },
+    {
+      "action": "assert",
+      "actor": "bm27",
+      "metric": "knows_spell",
+      "spell": 92114,
+      "equals": 0,
+      "label": "Orphaned Eternal Curse identity is removed after Blood Pact is purged"
+    },
+    {
+      "action": "assert",
+      "actor": "bm27",
+      "metric": "knows_spell",
+      "spell": 800157,
+      "equals": 0,
+      "label": "Cursed Form taught by Eternal Curse is also removed after purge"
+    },
+    {
+      "action": "assert",
+      "actor": "bm27",
+      "metric": "knows_spell",
+      "spell": 301064,
+      "equals": 1,
+      "label": "Level-gated Uncanny Movement passive stays known after purge"
+    },
+    { "action": "specialization", "actor": "bm80", "id": 99 },
+    {
+      "action": "assert",
+      "actor": "bm80",
+      "metric": "knows_spell",
+      "spell": 801955,
+      "equals": 1,
+      "within_ms": 3000,
+      "label": "Level 80 Eternal grants Blood Pact before prestige"
+    },
+    {
+      "action": "assert",
+      "actor": "bm80",
+      "metric": "knows_spell",
+      "spell": 92114,
+      "equals": 1,
+      "label": "Level 80 Eternal grants Eternal Curse before prestige"
+    },
+    { "action": "gossip_hello", "actor": "bm80", "target": "chromie" },
+    { "action": "gossip_select", "actor": "bm80", "option": 0 },
+    {
+      "action": "assert",
+      "actor": "bm80",
+      "metric": "level",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "actor": "bm80",
+      "metric": "knows_spell",
+      "spell": 801955,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "actor": "bm80",
+      "metric": "knows_spell",
+      "spell": 92114,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    { "action": "set_level", "actor": "bm80", "value": 9 },
+    {
+      "action": "assert",
+      "actor": "bm80",
+      "metric": "knows_spell",
+      "spell": 801955,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "actor": "bm80",
+      "metric": "knows_spell",
+      "spell": 92114,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    { "action": "set_level", "actor": "bm80", "value": 10 },
+    {
+      "action": "assert",
+      "actor": "bm80",
+      "metric": "knows_spell",
+      "spell": 801955,
+      "equals": 1,
+      "within_ms": 3000,
+      "label": "Prestige restores Blood Pact signature at level 10"
+    },
+    {
+      "action": "assert",
+      "actor": "bm80",
+      "metric": "knows_spell",
+      "spell": 92114,
+      "equals": 1,
+      "within_ms": 3000,
+      "label": "Prestige restores Eternal Curse identity alongside Blood Pact at level 10"
+    },
+    {
+      "action": "assert",
+      "actor": "bm80",
+      "metric": "known_entry_rank",
+      "entry": 31117,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "actor": "bm80",
+      "metric": "known_entry_rank",
+      "entry": 4027,
+      "equals": 1,
+      "within_ms": 2000
+    }
+  ]
+}

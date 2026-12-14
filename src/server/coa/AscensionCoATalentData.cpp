@@ -27,6 +27,8 @@ namespace
 constexpr uint32 SHARED_CLASS_TAB_ID = 87;
 constexpr uint32 ADVANCEMENT_REQUIRED_COUNT = 3;
 constexpr uint32 ADVANCEMENT_RANK_COUNT = 5;
+constexpr uint32 ADVANCEMENT_FLAGS_BYTE_OFFSET = 479;
+constexpr uint32 ADVANCEMENT_MIN_DWORDS = 121;
 constexpr uint32 ADVANCEMENT_FLAG_FREE_UNLEARN = 0x2000;
 
 constexpr std::array<uint32, 2> IDENTITY_PASSIVES_KEEPING_AUTHORED_GATES = { 4037, 4041 };
@@ -45,7 +47,6 @@ enum AdvancementDwordField : uint32
     ADVANCEMENT_TAB          = 33,
     ADVANCEMENT_TAB_AE_INVESTMENT = 38,
     ADVANCEMENT_TAB_TE_INVESTMENT = 39,
-    ADVANCEMENT_FLAGS        = 73,
 };
 
 enum ChrSpecsDwordField : uint32
@@ -82,7 +83,6 @@ struct Node
     CoATalentEntry Entry;
     std::vector<uint32> Required;
     uint32 Group;
-    bool ClassTab;
 };
 
 std::array<uint8, 3> PrimaryStats(ClientDBC::Record const& record)
@@ -149,7 +149,7 @@ bool LoadCoATalentData()
         !classTypes.Load(GetClientDBCPath("CharacterAdvancementClassTypes.dbc"), 5) ||
         !tabTypes.Load(GetClientDBCPath("CharacterAdvancementTabTypes.dbc"), 2) ||
         !specs.Load(GetClientDBCPath("ChrSpecs.dbc"), 29) ||
-        !advancement.Load(GetClientDBCPath("CharacterAdvancement.dbc"), ADVANCEMENT_FLAGS + 1) ||
+        !advancement.Load(GetClientDBCPath("CharacterAdvancement.dbc"), ADVANCEMENT_MIN_DWORDS) ||
         !essence.Load(GetClientDBCPath("CharacterAdvancementEssence.dbc"), ESSENCE_TE + 1))
         return false;
 
@@ -235,11 +235,10 @@ bool LoadCoATalentData()
         node.Entry.TECost = uint8(record.GetUInt32(ADVANCEMENT_TE_COST));
         node.Entry.RequiredLevel = uint8(record.GetUInt32(ADVANCEMENT_LEVEL));
         node.Entry.Talent = record.GetString(ADVANCEMENT_TYPE) == "Talent";
-        node.Entry.FreeUnlearn = (record.GetUInt32(ADVANCEMENT_FLAGS) & ADVANCEMENT_FLAG_FREE_UNLEARN) != 0;
+        node.Entry.FreeUnlearn = (record.GetUInt32At(ADVANCEMENT_FLAGS_BYTE_OFFSET) & ADVANCEMENT_FLAG_FREE_UNLEARN) != 0;
         node.Entry.TabAEInvestment = uint8(std::min<uint32>(record.GetUInt32(ADVANCEMENT_TAB_AE_INVESTMENT), 255));
         node.Entry.TabTEInvestment = uint8(std::min<uint32>(record.GetUInt32(ADVANCEMENT_TAB_TE_INVESTMENT), 255));
         node.Group = record.GetUInt32(ADVANCEMENT_GROUP);
-        node.ClassTab = tab == SHARED_CLASS_TAB_ID;
 
         bool tooManyRanks = false;
         for (uint32 field = ADVANCEMENT_SPELLS; field < ADVANCEMENT_SPELLS + ADVANCEMENT_RANK_COUNT; ++field)
@@ -268,10 +267,7 @@ bool LoadCoATalentData()
         auto identity = identitySpecByEntry.find(entryId);
         if (identity != identitySpecByEntry.end() && identity->second == specId &&
             !Contains(IDENTITY_PASSIVES_KEEPING_AUTHORED_GATES, entryId))
-        {
             node.Entry.RequiredLevel = 10;
-            node.Required.clear();
-        }
 
         if (node.Entry.AECost || node.Entry.TECost)
             std::copy(node.Required.begin(), node.Required.end(), node.Entry.RequiredEntryIds.begin());
@@ -294,31 +290,18 @@ bool LoadCoATalentData()
         if (IsFreeChoice(node))
             CoASelectableFreeEntries.push_back({ node.Entry.EntryId, node.Group });
 
-        if (node.Entry.AECost || node.Entry.TECost || node.Required.empty())
+        if (node.Entry.AECost || node.Entry.TECost || IsFreeChoice(node) || node.Required.empty())
             continue;
 
-        std::vector<uint32> required;
-        for (uint32 requiredId : node.Required)
-        {
-            auto requiredNode = nodeById.find(requiredId);
-            bool const paidClassNode = requiredNode != nodeById.end() && requiredNode->second->ClassTab &&
-                (requiredNode->second->Entry.AECost || requiredNode->second->Entry.TECost);
-            if (!(node.Entry.SpecId && !IsFreeChoice(node) && paidClassNode))
-                required.push_back(requiredId);
-        }
-
-        if (required.empty())
-            continue;
-
-        if (required.size() > 2)
+        if (node.Required.size() > 2)
         {
             LOG_ERROR("coa", "Skipped CoA talent entry {} dependencies: {} required entries",
-                node.Entry.EntryId, required.size());
+                node.Entry.EntryId, node.Required.size());
             continue;
         }
 
         CoAAutomaticDependency dependency{ node.Entry.EntryId, {} };
-        std::copy(required.begin(), required.end(), dependency.RequiredEntryIds.begin());
+        std::copy(node.Required.begin(), node.Required.end(), dependency.RequiredEntryIds.begin());
         CoAAutomaticDependencies.push_back(dependency);
     }
 

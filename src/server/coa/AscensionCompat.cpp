@@ -2374,6 +2374,7 @@ public:
           ++removed;
         }
 
+    RemoveOrphanedAutomaticTalents(player, GetActiveSpecialization(player));
     batch.Flush();
     LOG_INFO("coa", "Reset {} paid CoA talent rank(s) for {} (class {})", removed,
              player->GetName(), uint32(player->getClass()));
@@ -2519,17 +2520,57 @@ public:
     {
         AscensionCompatData::CoATalentEntry const* entry = FindTalentEntry(item.EntryId);
         if (!item.Rank || entry->AECost || entry->TECost || GetSelectableFreeGroup(entry->EntryId) ||
-            CanGrantAutomaticEntry(player, *entry, targetSpec) ||
+            (player->GetLevel() == 1 && CanGrantAutomaticEntry(player, *entry, targetSpec)) ||
             std::any_of(proposedKnown.begin(), proposedKnown.end(),
                 [&item](AscensionCoATalentState::KnownEntry const& known)
                 {
                     return known.EntryId == item.EntryId && known.Rank;
                 }))
             continue;
+        auto const& dependencies = AscensionCompatData::CoAAutomaticDependencies;
+        auto const dependency = std::lower_bound(dependencies.begin(), dependencies.end(), entry->EntryId,
+            [](AscensionCompatData::CoAAutomaticDependency const& value, uint32 id)
+            {
+                return value.EntryId < id;
+            });
+        if (dependency != dependencies.end() && dependency->EntryId == entry->EntryId)
+            for (uint32 requiredId : dependency->RequiredEntryIds)
+                if (requiredId && std::none_of(proposedKnown.begin(), proposedKnown.end(),
+                    [requiredId](AscensionCoATalentState::KnownEntry const& known)
+                    {
+                        return known.EntryId == requiredId && known.Rank;
+                    }))
+                {
+                    refusal = { "CA_UPDATE_ENTRIES_NOT_TRAVERSIBLE", "", item.EntryId, item.Rank,
+                        Acore::StringFormat("Talent entry {} requires entry {} in the uploaded build.",
+                            item.EntryId, requiredId) };
+                    return false;
+                }
         refusal = { "CA_UPDATE_ENTRIES_BAD_ENTRY", "CA_LEARN_BAD_ABILITY", item.EntryId, item.Rank,
                     Acore::StringFormat("Talent entry {} is not purchasable and cannot be granted automatically.", item.EntryId) };
         return false;
     }
+    if (targetSpec && player->GetLevel() >= 10)
+        for (AscensionCompatData::CoASpecialization const& spec : AscensionCompatData::CoASpecializations)
+            if (spec.ClassId == player->getClass() && spec.SpecId == targetSpec && spec.SignatureEntryId)
+            {
+                auto const* identity = FindTalentEntry(spec.IdentityEntryId);
+                bool const keepActiveIdentity = !requestedSpec && targetSpec == activeSpecialization &&
+                    identity && KnownRank(player, *identity);
+                if ((uploaded.SpecId || keepActiveIdentity) &&
+                    std::none_of(proposedKnown.begin(), proposedKnown.end(),
+                        [&spec](AscensionCoATalentState::KnownEntry const& known)
+                        {
+                            return known.EntryId == spec.IdentityEntryId && known.Rank;
+                        }))
+                {
+                    refusal = { "CA_UPDATE_ENTRIES_NOT_TRAVERSIBLE", "", spec.IdentityEntryId, 1,
+                        Acore::StringFormat("Talent entry {} requires entry {} in the uploaded build.",
+                            spec.IdentityEntryId, spec.SignatureEntryId) };
+                    return false;
+                }
+                break;
+            }
     std::vector<AscensionCoATalentState::KnownEntry> current;
     for (AscensionCompatData::CoATalentEntry const* entry : cls->paidTalents)
       if (!entry->SpecId || entry->SpecId == activeSpecialization)
@@ -2725,6 +2766,7 @@ public:
         finishBatch(switching && !callerPlacesBar);
         return false;
       }
+    RemoveOrphanedAutomaticTalents(player, targetSpec);
     finishBatch(switching && !callerPlacesBar);
 
     if (payment.Marks)
@@ -3661,6 +3703,39 @@ private:
             }
         }
         return learned;
+    }
+
+    static void RemoveOrphanedAutomaticTalents(Player* player, uint32 specializationId)
+    {
+        ClassProgressionIndex const* cls = ClassIndex(player->getClass());
+        if (!cls)
+            return;
+
+        auto const& dependencies = AscensionCompatData::CoAAutomaticDependencies;
+        bool changed = true;
+        for (std::size_t pass = 0; changed && pass < cls->automaticTalents.size(); ++pass)
+        {
+            changed = false;
+            for (AscensionCompatData::CoATalentEntry const* entry : cls->automaticTalents)
+            {
+                auto const dependency = std::lower_bound(dependencies.begin(), dependencies.end(), entry->EntryId,
+                    [](AscensionCompatData::CoAAutomaticDependency const& value, uint32 id)
+                    {
+                        return value.EntryId < id;
+                    });
+                if (dependency == dependencies.end() || dependency->EntryId != entry->EntryId)
+                    continue;
+                if (CanGrantAutomaticEntry(player, *entry, specializationId))
+                    continue;
+
+                for (uint32 spellId : entry->SpellIds)
+                    if (spellId && player->HasSpell(spellId))
+                    {
+                        player->removeSpell(spellId, SPEC_MASK_ALL, false);
+                        changed = true;
+                    }
+            }
+        }
     }
 
   mutable std::mutex _stateLock;
@@ -12968,7 +13043,7 @@ bool RestoreAscensionSpecializationSignature(Player* player)
         return false;
 
     auto const* identity = FindAscensionTalentEntry(specialization->IdentityEntryId);
-    if (!identity || !AscensionClassService::KnownRank(player, *identity))
+    if (!identity || player->GetLevel() < identity->RequiredLevel)
         return false;
 
     auto const* signature = FindAscensionTalentEntry(specialization->SignatureEntryId);
@@ -12978,6 +13053,9 @@ bool RestoreAscensionSpecializationSignature(Player* player)
         return true;
 
     auto known = AscensionClassService::KnownTalentEntries(player);
+    if (std::none_of(known.begin(), known.end(),
+        [identity](AscensionCoATalentState::KnownEntry const& item) { return item.EntryId == identity->EntryId; }))
+        known.push_back({identity->EntryId, 1});
     known.push_back({signature->EntryId, 1});
     UpdateEntriesRefusal refusal;
     auto& service = AscensionClassService::Instance();

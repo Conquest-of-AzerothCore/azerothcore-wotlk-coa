@@ -123,9 +123,12 @@ int main(int, char** argv)
         SpecializationSlot slot;
         slot.ClassId = specialization.ClassId;
         slot.SpecId = specialization.SpecId;
+        if (specialization.SignatureEntryId)
+            slot.Entries.push_back({ specialization.SignatureEntryId, 1 });
         for (bool classTree : { true, false })
             for (CoATalentEntry const& entry : CoATalentEntries)
                 if (entry.ClassId == specialization.ClassId && Picked(entry) && entry.SpellCount &&
+                    entry.EntryId != specialization.SignatureEntryId &&
                     (classTree ? entry.SpecId == 0 : entry.SpecId == specialization.SpecId))
                 {
                     slot.Entries.push_back({ entry.EntryId, entry.SpellCount });
