@@ -509,7 +509,24 @@ class spell_ascension_animated_blood : public SpellScript
 
 struct npc_ascension_animated_blood : public ScriptedAI
 {
-    npc_ascension_animated_blood(Creature* creature) : ScriptedAI(creature) { }
+    npc_ascension_animated_blood(Creature* creature) : ScriptedAI(creature)
+    {
+        if (me->GetEntry() != NPC_BLOOD_WORM)
+            return;
+        scheduler.Schedule(1s, [this](TaskContext context)
+        {
+            double const fraction = 0.005 + 0.002 * double(context.GetRepeatCounter());
+            uint32 const drain = std::max<uint32>(1u,
+                uint32(std::lround(double(me->GetMaxHealth()) * fraction)));
+            if (drain >= me->GetHealth())
+            {
+                me->KillSelf();
+                return;
+            }
+            me->ModifyHealth(-int32(drain));
+            context.Repeat();
+        });
+    }
 
     void IsSummonedBy(WorldObject* summoner) override
     {
@@ -527,26 +544,9 @@ struct npc_ascension_animated_blood : public ScriptedAI
 
     void UpdateAI(uint32 diff) override
     {
-        if (me->GetEntry() == NPC_BLOOD_WORM)
-        {
-            uint32 bleedElapsed = diff;
-            while (BleedTimer <= bleedElapsed)
-            {
-                bleedElapsed -= BleedTimer;
-                BleedTimer = 1000;
-                ++BleedSeconds;
-                double const fraction = 0.005 + 0.002 * double(BleedSeconds - 1);
-                uint32 const drain = std::max<uint32>(1u,
-                    uint32(std::lround(double(me->GetMaxHealth()) * fraction)));
-                if (drain >= me->GetHealth())
-                {
-                    me->KillSelf();
-                    return;
-                }
-                me->ModifyHealth(-int32(drain));
-            }
-            BleedTimer -= bleedElapsed;
-        }
+        scheduler.Update(diff);
+        if (!me->IsAlive())
+            return;
         if (Player* owner = ObjectAccessor::GetPlayer(*me, me->GetOwnerGUID()))
             if (bool travelling = owner->IsMounted() || owner->IsInFlight(); travelling != Travelling)
             {
@@ -580,8 +580,6 @@ struct npc_ascension_animated_blood : public ScriptedAI
     }
 
     uint32 BloodStrikeTimer = 2000;
-    uint32 BleedTimer = 1000;
-    uint32 BleedSeconds = 0;
     bool Travelling = false;
 };
 
