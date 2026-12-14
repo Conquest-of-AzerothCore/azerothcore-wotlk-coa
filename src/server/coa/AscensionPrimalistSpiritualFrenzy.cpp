@@ -32,8 +32,22 @@ struct FrenziedSwing final : DataMap::Base
 {
     ObjectGuid Victim;
     uint32 DamageBeforeMitigation = 0;
-    uint32 DamageAfterArmor = 0;
+    uint64 CriticalDamageBeforeMitigation = 0;
 };
+
+uint64 AttackerCriticalDamage(Unit const* attacker, Unit const* target, uint32 damage)
+{
+    float const criticalDamageBonusPct =
+        float(attacker->GetTotalCritDamageBonusAuraModifier(attacker->GetMeleeDamageSchoolMask(),
+            SPELL_DAMAGE_CLASS_MELEE)) +
+        float(attacker->GetTotalAuraModifierByMiscMask(SPELL_AURA_MOD_CRIT_PERCENT_VERSUS,
+            target->GetCreatureTypeMask())) +
+        float(attacker->GetAscensionConditionalCombatModifier(target, nullptr, ASCENSION_CONDITIONAL_CRIT_DAMAGE));
+    int32 criticalBonus = int32(std::min<uint32>(damage, std::numeric_limits<int32>::max()));
+    if (criticalBonus && criticalDamageBonusPct != 0.0f)
+        AddPct(criticalBonus, criticalDamageBonusPct);
+    return uint64(damage) + uint64(std::max(criticalBonus, 0));
+}
 
 class primalist_spiritual_frenzy_swing : public UnitScript
 {
@@ -49,8 +63,7 @@ public:
         FrenziedSwing* swing = attacker->CustomData.GetDefault<FrenziedSwing>(FrenziedSwingKey);
         swing->Victim = target->GetGUID();
         swing->DamageBeforeMitigation = damage;
-        swing->DamageAfterArmor = Unit::IsDamageReducedByArmor(attacker->GetMeleeDamageSchoolMask()) ?
-            Unit::CalcArmorReducedDamage(attacker, target, damage, nullptr, 0, BASE_ATTACK) : damage;
+        swing->CriticalDamageBeforeMitigation = AttackerCriticalDamage(attacker, target, damage);
     }
 };
 
@@ -109,11 +122,8 @@ class aura_ascension_spiritual_frenzy_pet : public AuraScript
         if (!swing || swing->Victim != victim->GetGUID() || !swing->DamageBeforeMitigation)
             return;
 
-        uint64 base = swing->DamageBeforeMitigation;
-        DamageInfo const* dealt = event.GetDamageInfo();
-        if ((event.GetHitMask() & PROC_HIT_CRITICAL) && swing->DamageAfterArmor)
-            base = base * (uint64(dealt->GetDamage()) + dealt->GetAbsorb() + dealt->GetResist()) /
-                swing->DamageAfterArmor;
+        uint64 const base = (event.GetHitMask() & PROC_HIT_CRITICAL) ? swing->CriticalDamageBeforeMitigation :
+            swing->DamageBeforeMitigation;
         int32 const damage = int32(std::min<uint64>(base, std::numeric_limits<int32>::max()));
         pet->CustomData.Erase(FrenziedSwingKey);
         std::list<Unit*> units;

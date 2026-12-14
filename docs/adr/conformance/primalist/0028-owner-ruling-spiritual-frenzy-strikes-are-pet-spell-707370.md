@@ -66,3 +66,14 @@ crit included.
 Correction (2026-12-14, integration 3): the base includes the swing's critical multiplier, replacing "before the
 swing's critical multiplier" above, because in the live logs a noncritical 707370 hit stands in the same ratio to the
 swing that triggered it whether that swing crit (1.536) or not (1.534), and a critical 707370 doubles again (3.07).
+
+## Amendment (2026-12-14, review 3): critical multiplier from the attacker
+
+The swing's critical multiplier in the base is the attacker's alone: the base is the amount before armor times
+(2 + the pet's critical damage bonus percent / 100), with the bonus summed as `Unit::CalculateMeleeDamage` sums its
+attacker terms (`GetTotalCritDamageBonusAuraModifier`, `SPELL_AURA_MOD_CRIT_PERCENT_VERSUS` for the victim's
+creature type, `ASCENSION_CONDITIONAL_CRIT_DAMAGE`). It is no longer read back as dealt damage over the armor-reduced
+amount: the dealt damage of a critical swing on a player already carries resilience (`Unit::ApplyResilience`, before
+absorb) and the victim's `SPELL_AURA_MOD_ATTACKER_MELEE_CRIT_DAMAGE`, and that reduced base went to every struck
+target. Each target's own armor, resilience and damage taken apply once, through 707370. On a creature victim without
+those modifiers both readings give the same base.
