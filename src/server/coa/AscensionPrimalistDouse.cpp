@@ -2,6 +2,8 @@
 
 #include "ScriptMgr.h"
 #include "SpellInfo.h"
+#include "SpellMgr.h"
+#include "SpellScript.h"
 
 namespace
 {
@@ -9,6 +11,28 @@ enum DouseSpells : uint32
 {
     DouseDamage = 807559,
     Doused = 803514
+};
+
+constexpr uint32 PrimalistSpellFamily = 37;
+constexpr uint32 SeismicGraspFamilyFlag2 = 0x00040000;
+
+class aura_ascension_primalist_douse : public AuraScript
+{
+    PrepareAuraScript(aura_ascension_primalist_douse);
+
+    bool CheckProc(ProcEventInfo& event)
+    {
+        if (event.GetSpellTypeMask() & PROC_SPELL_TYPE_DAMAGE)
+            return true;
+        SpellInfo const* spell = event.GetSpellInfo();
+        return spell && spell->SpellFamilyName == PrimalistSpellFamily &&
+            (spell->SpellFamilyFlags[2] & SeismicGraspFamilyFlag2);
+    }
+
+    void Register() override
+    {
+        DoCheckProc += AuraCheckProcFn(aura_ascension_primalist_douse::CheckProc);
+    }
 };
 
 class primalist_douse_metadata : public GlobalScript
@@ -34,4 +58,5 @@ public:
 void AddSC_AscensionPrimalistDouse()
 {
     new primalist_douse_metadata();
+    RegisterSpellScript(aura_ascension_primalist_douse);
 }
