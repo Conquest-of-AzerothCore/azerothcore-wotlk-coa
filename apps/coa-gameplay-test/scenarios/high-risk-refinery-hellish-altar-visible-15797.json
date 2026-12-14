@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "name": "High-Risk refinery: the Hellish Altar is visible and refines Hell Effigy",
+  "contract": "The Hellish Altar focus (395754, spell focus 1677) at Serpent's Coil, Blasted Lands, uses the invisible display 980926, so players found no altar there (#15797). Ascension's client cache holds the visible piece as Hellish Altar Prop 255024 (type 5, display 227 Altar02). rev_20261214_15797 spawns that prop as gameobject 12101101 on the focus point. A level 60 High-Risk character standing next to it sees the prop with display 227 and the focus beside it; the prop rests on the ground and its display exists in the client. Using Hell Effigy (1303735, spell 1979746) there refines it into Hell Dust (1303708).",
+  "timeout_ms": 120000,
+  "players": [
+    { "id": "p", "race": 1, "class": 1, "level": 60 }
+  ],
+  "steps": [
+    { "action": "wait", "ms": 1000 },
+    { "action": "set_health", "actor": "p", "value": 5000000, "maximum": 5000000 },
+    { "action": "set_aura", "actor": "p", "spell": 1004019, "stacks": 1 },
+    { "action": "add_item", "actor": "p", "item": 1303735, "count": 5 },
+    { "action": "teleport", "actor": "p", "map": 0, "x": -12418.44, "y": -3021.52, "z": 116.79 },
+    { "action": "wait", "ms": 1500 },
+    { "action": "set_phase", "label": "Join world phase 1, where the altar is spawned", "actor": "p", "value": 1 },
+    { "action": "wait", "ms": 2500 },
+    { "action": "assert", "label": "The Hellish Altar Prop is spawned", "actor": "p", "metric": "nearby_gameobject_count", "entry": 255024, "equals": 1, "within_ms": 3000 },
+    { "action": "assert", "label": "The prop shows the Altar02 display", "actor": "p", "metric": "nearby_gameobject_display", "entry": 255024, "equals": 227 },
+    { "action": "assert", "label": "The Hellish Altar focus is still spawned", "actor": "p", "metric": "nearby_gameobject_count", "entry": 395754, "equals": 1 },
+    { "action": "assert", "label": "The prop rests on the ground", "actor": "p", "metric": "spawn_ground_gap", "guid": 12101101, "spawn_type": "gameobject", "min": -0.5, "max": 0.5 },
+    { "action": "assert", "label": "The prop's display exists in the client", "actor": "p", "metric": "spawn_display_state", "guid": 12101101, "spawn_type": "gameobject", "equals": 2 },
+    { "action": "use_item", "actor": "p", "item": 1303735, "spell": 1979746 },
+    { "action": "assert", "label": "Next to the altar the effigy is refined into Hell Dust", "actor": "p", "metric": "item_count", "item": 1303708, "min": 1, "within_ms": 8000 }
+  ]
+}
