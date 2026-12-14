@@ -1,12 +1,17 @@
 {
   "schema": 1,
-  "name": "Primalist Spiritual Frenzy pet auto-attack target cap",
+  "name": "Primalist Spiritual Frenzy pet strikes",
   "contract": [
-    "First/highest Primal Shred applies a twenty-one-second pet window. Native pet auto-attacks damage their",
-    "original victim and exactly three of five other melee enemies; a farther enemy stays untouched.",
-    "Baseline, expiry and talent removal stop cleaving. After checking each native Primal Shred application,",
-    "wait for its bleed and buff to expire before seeding a separate cleave window; health deltas then",
-    "contain only pet attacks."
+    "First/highest Primal Shred applies a twenty-one-second pet window. Each damaging pet auto attack then makes the",
+    "pet cast Spiritual Frenzy 707370 on its victim and the nearest other melee enemies, up to 707370's",
+    "MaxAffectedTargets of 3 (owner ruling, 2026-12-14: as live). The original victim and two of five other",
+    "enemies take one 707370 per damaging swing; the other three and a farther enemy take none, and a struck",
+    "extra enemy loses exactly its 707370 damage, so no extra melee swing reaches it. A 707370 hit carries the",
+    "swing's damage through the pet's native spell damage done (spell_damage_done at bases 1000 and 2000) and",
+    "armor (armor_reduced_damage); pooled over two 16 s windows, the mean noncritical hit on the three struck",
+    "enemies matches that formula within 6% (707370 crits are filtered out; sampling error is about 1.5%).",
+    "Baseline, expiry and talent removal cast no 707370. After checking each native Primal Shred application, wait",
+    "for its bleed and buff to expire before seeding a separate window; health deltas then contain only pet damage."
   ],
   "players": [
     {
@@ -450,6 +455,174 @@
       "save_as": "baseline_far_before"
     },
     {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_count",
+      "spell": 707370,
+      "pet": true,
+      "target": "target",
+      "save_as": "base_t_sc0"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_count",
+      "spell": 707370,
+      "pet": true,
+      "target": "extra1",
+      "save_as": "base_e1_sc0"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_count",
+      "spell": 707370,
+      "pet": true,
+      "target": "extra2",
+      "save_as": "base_e2_sc0"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_count",
+      "spell": 707370,
+      "pet": true,
+      "target": "extra3",
+      "save_as": "base_e3_sc0"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_count",
+      "spell": 707370,
+      "pet": true,
+      "target": "extra4",
+      "save_as": "base_e4_sc0"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_count",
+      "spell": 707370,
+      "pet": true,
+      "target": "extra5",
+      "save_as": "base_e5_sc0"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_count",
+      "spell": 707370,
+      "pet": true,
+      "target": "far",
+      "save_as": "base_far_sc0"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_count",
+      "spell": 707370,
+      "pet": true,
+      "target": "target",
+      "critical": false,
+      "save_as": "base_t_pc0"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_total",
+      "spell": 707370,
+      "pet": true,
+      "target": "target",
+      "critical": false,
+      "save_as": "base_t_pd0"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_total",
+      "spell": 707370,
+      "pet": true,
+      "target": "target",
+      "save_as": "base_t_sd0"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_count",
+      "spell": 707370,
+      "pet": true,
+      "target": "extra1",
+      "critical": false,
+      "save_as": "base_e1_pc0"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_total",
+      "spell": 707370,
+      "pet": true,
+      "target": "extra1",
+      "critical": false,
+      "save_as": "base_e1_pd0"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_total",
+      "spell": 707370,
+      "pet": true,
+      "target": "extra1",
+      "save_as": "base_e1_sd0"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_count",
+      "spell": 707370,
+      "pet": true,
+      "target": "extra2",
+      "critical": false,
+      "save_as": "base_e2_pc0"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_total",
+      "spell": 707370,
+      "pet": true,
+      "target": "extra2",
+      "critical": false,
+      "save_as": "base_e2_pd0"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_total",
+      "spell": 707370,
+      "pet": true,
+      "target": "extra2",
+      "save_as": "base_e2_sd0"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "pet_melee_swings",
+      "save_as": "base_swings0"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "pet_melee_hits",
+      "save_as": "base_hits0"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "pet_melee_damage",
+      "save_as": "base_melee0"
+    },
+    {
       "action": "set_aura",
       "actor": "primalist",
       "pet": true,
@@ -521,6 +694,193 @@
       "metric": "health",
       "relative_to": "baseline_far_before",
       "save_as": "baseline_far_delta"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_count",
+      "relative_to": "base_t_sc0",
+      "spell": 707370,
+      "pet": true,
+      "target": "target",
+      "save_as": "base_t_sc"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_count",
+      "relative_to": "base_e1_sc0",
+      "spell": 707370,
+      "pet": true,
+      "target": "extra1",
+      "save_as": "base_e1_sc"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_count",
+      "relative_to": "base_e2_sc0",
+      "spell": 707370,
+      "pet": true,
+      "target": "extra2",
+      "save_as": "base_e2_sc"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_count",
+      "relative_to": "base_e3_sc0",
+      "spell": 707370,
+      "pet": true,
+      "target": "extra3",
+      "save_as": "base_e3_sc"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_count",
+      "relative_to": "base_e4_sc0",
+      "spell": 707370,
+      "pet": true,
+      "target": "extra4",
+      "save_as": "base_e4_sc"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_count",
+      "relative_to": "base_e5_sc0",
+      "spell": 707370,
+      "pet": true,
+      "target": "extra5",
+      "save_as": "base_e5_sc"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_count",
+      "relative_to": "base_far_sc0",
+      "spell": 707370,
+      "pet": true,
+      "target": "far",
+      "save_as": "base_far_sc"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_count",
+      "relative_to": "base_t_pc0",
+      "spell": 707370,
+      "pet": true,
+      "target": "target",
+      "critical": false,
+      "save_as": "base_t_pc"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_total",
+      "relative_to": "base_t_pd0",
+      "spell": 707370,
+      "pet": true,
+      "target": "target",
+      "critical": false,
+      "save_as": "base_t_pd"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_total",
+      "relative_to": "base_t_sd0",
+      "spell": 707370,
+      "pet": true,
+      "target": "target",
+      "save_as": "base_t_sd"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_count",
+      "relative_to": "base_e1_pc0",
+      "spell": 707370,
+      "pet": true,
+      "target": "extra1",
+      "critical": false,
+      "save_as": "base_e1_pc"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_total",
+      "relative_to": "base_e1_pd0",
+      "spell": 707370,
+      "pet": true,
+      "target": "extra1",
+      "critical": false,
+      "save_as": "base_e1_pd"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_total",
+      "relative_to": "base_e1_sd0",
+      "spell": 707370,
+      "pet": true,
+      "target": "extra1",
+      "save_as": "base_e1_sd"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_count",
+      "relative_to": "base_e2_pc0",
+      "spell": 707370,
+      "pet": true,
+      "target": "extra2",
+      "critical": false,
+      "save_as": "base_e2_pc"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_total",
+      "relative_to": "base_e2_pd0",
+      "spell": 707370,
+      "pet": true,
+      "target": "extra2",
+      "critical": false,
+      "save_as": "base_e2_pd"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_total",
+      "relative_to": "base_e2_sd0",
+      "spell": 707370,
+      "pet": true,
+      "target": "extra2",
+      "save_as": "base_e2_sd"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "pet_melee_swings",
+      "relative_to": "base_swings0",
+      "save_as": "base_swings"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "pet_melee_hits",
+      "relative_to": "base_hits0",
+      "save_as": "base_hits"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "pet_melee_damage",
+      "relative_to": "base_melee0",
+      "save_as": "base_melee"
     },
     {
       "action": "wait",
@@ -809,6 +1169,174 @@
       "save_as": "first_far_before"
     },
     {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_count",
+      "spell": 707370,
+      "pet": true,
+      "target": "target",
+      "save_as": "first_t_sc0"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_count",
+      "spell": 707370,
+      "pet": true,
+      "target": "extra1",
+      "save_as": "first_e1_sc0"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_count",
+      "spell": 707370,
+      "pet": true,
+      "target": "extra2",
+      "save_as": "first_e2_sc0"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_count",
+      "spell": 707370,
+      "pet": true,
+      "target": "extra3",
+      "save_as": "first_e3_sc0"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_count",
+      "spell": 707370,
+      "pet": true,
+      "target": "extra4",
+      "save_as": "first_e4_sc0"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_count",
+      "spell": 707370,
+      "pet": true,
+      "target": "extra5",
+      "save_as": "first_e5_sc0"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_count",
+      "spell": 707370,
+      "pet": true,
+      "target": "far",
+      "save_as": "first_far_sc0"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_count",
+      "spell": 707370,
+      "pet": true,
+      "target": "target",
+      "critical": false,
+      "save_as": "first_t_pc0"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_total",
+      "spell": 707370,
+      "pet": true,
+      "target": "target",
+      "critical": false,
+      "save_as": "first_t_pd0"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_total",
+      "spell": 707370,
+      "pet": true,
+      "target": "target",
+      "save_as": "first_t_sd0"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_count",
+      "spell": 707370,
+      "pet": true,
+      "target": "extra1",
+      "critical": false,
+      "save_as": "first_e1_pc0"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_total",
+      "spell": 707370,
+      "pet": true,
+      "target": "extra1",
+      "critical": false,
+      "save_as": "first_e1_pd0"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_total",
+      "spell": 707370,
+      "pet": true,
+      "target": "extra1",
+      "save_as": "first_e1_sd0"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_count",
+      "spell": 707370,
+      "pet": true,
+      "target": "extra2",
+      "critical": false,
+      "save_as": "first_e2_pc0"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_total",
+      "spell": 707370,
+      "pet": true,
+      "target": "extra2",
+      "critical": false,
+      "save_as": "first_e2_pd0"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_total",
+      "spell": 707370,
+      "pet": true,
+      "target": "extra2",
+      "save_as": "first_e2_sd0"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "pet_melee_swings",
+      "save_as": "first_swings0"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "pet_melee_hits",
+      "save_as": "first_hits0"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "pet_melee_damage",
+      "save_as": "first_melee0"
+    },
+    {
       "action": "set_aura",
       "actor": "primalist",
       "pet": true,
@@ -823,7 +1351,7 @@
     },
     {
       "action": "wait",
-      "ms": 8000
+      "ms": 16000
     },
     {
       "action": "set_aura",
@@ -880,6 +1408,230 @@
       "metric": "health",
       "relative_to": "first_far_before",
       "save_as": "first_far_delta"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_count",
+      "relative_to": "first_t_sc0",
+      "spell": 707370,
+      "pet": true,
+      "target": "target",
+      "save_as": "first_t_sc"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_count",
+      "relative_to": "first_e1_sc0",
+      "spell": 707370,
+      "pet": true,
+      "target": "extra1",
+      "save_as": "first_e1_sc"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_count",
+      "relative_to": "first_e2_sc0",
+      "spell": 707370,
+      "pet": true,
+      "target": "extra2",
+      "save_as": "first_e2_sc"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_count",
+      "relative_to": "first_e3_sc0",
+      "spell": 707370,
+      "pet": true,
+      "target": "extra3",
+      "save_as": "first_e3_sc"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_count",
+      "relative_to": "first_e4_sc0",
+      "spell": 707370,
+      "pet": true,
+      "target": "extra4",
+      "save_as": "first_e4_sc"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_count",
+      "relative_to": "first_e5_sc0",
+      "spell": 707370,
+      "pet": true,
+      "target": "extra5",
+      "save_as": "first_e5_sc"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_count",
+      "relative_to": "first_far_sc0",
+      "spell": 707370,
+      "pet": true,
+      "target": "far",
+      "save_as": "first_far_sc"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_count",
+      "relative_to": "first_t_pc0",
+      "spell": 707370,
+      "pet": true,
+      "target": "target",
+      "critical": false,
+      "save_as": "first_t_pc"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_total",
+      "relative_to": "first_t_pd0",
+      "spell": 707370,
+      "pet": true,
+      "target": "target",
+      "critical": false,
+      "save_as": "first_t_pd"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_total",
+      "relative_to": "first_t_sd0",
+      "spell": 707370,
+      "pet": true,
+      "target": "target",
+      "save_as": "first_t_sd"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_count",
+      "relative_to": "first_e1_pc0",
+      "spell": 707370,
+      "pet": true,
+      "target": "extra1",
+      "critical": false,
+      "save_as": "first_e1_pc"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_total",
+      "relative_to": "first_e1_pd0",
+      "spell": 707370,
+      "pet": true,
+      "target": "extra1",
+      "critical": false,
+      "save_as": "first_e1_pd"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_total",
+      "relative_to": "first_e1_sd0",
+      "spell": 707370,
+      "pet": true,
+      "target": "extra1",
+      "save_as": "first_e1_sd"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_count",
+      "relative_to": "first_e2_pc0",
+      "spell": 707370,
+      "pet": true,
+      "target": "extra2",
+      "critical": false,
+      "save_as": "first_e2_pc"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_total",
+      "relative_to": "first_e2_pd0",
+      "spell": 707370,
+      "pet": true,
+      "target": "extra2",
+      "critical": false,
+      "save_as": "first_e2_pd"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_total",
+      "relative_to": "first_e2_sd0",
+      "spell": 707370,
+      "pet": true,
+      "target": "extra2",
+      "save_as": "first_e2_sd"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "pet_melee_swings",
+      "relative_to": "first_swings0",
+      "save_as": "first_swings"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "pet_melee_hits",
+      "relative_to": "first_hits0",
+      "save_as": "first_hits"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "pet_melee_damage",
+      "relative_to": "first_melee0",
+      "save_as": "first_melee"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_done",
+      "spell": 707370,
+      "pet": true,
+      "target": "target",
+      "base": 1000,
+      "save_as": "first_done_1000"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_done",
+      "spell": 707370,
+      "pet": true,
+      "target": "target",
+      "base": 2000,
+      "save_as": "first_done_2000"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "armor_reduced_damage",
+      "spell": 707370,
+      "pet": true,
+      "target": "target",
+      "save_as": "first_armor"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_uses_armor",
+      "spell": 707370,
+      "target": "target",
+      "save_as": "first_uses_armor"
     },
     {
       "action": "wait",
@@ -1168,6 +1920,174 @@
       "save_as": "highest_far_before"
     },
     {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_count",
+      "spell": 707370,
+      "pet": true,
+      "target": "target",
+      "save_as": "high_t_sc0"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_count",
+      "spell": 707370,
+      "pet": true,
+      "target": "extra1",
+      "save_as": "high_e1_sc0"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_count",
+      "spell": 707370,
+      "pet": true,
+      "target": "extra2",
+      "save_as": "high_e2_sc0"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_count",
+      "spell": 707370,
+      "pet": true,
+      "target": "extra3",
+      "save_as": "high_e3_sc0"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_count",
+      "spell": 707370,
+      "pet": true,
+      "target": "extra4",
+      "save_as": "high_e4_sc0"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_count",
+      "spell": 707370,
+      "pet": true,
+      "target": "extra5",
+      "save_as": "high_e5_sc0"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_count",
+      "spell": 707370,
+      "pet": true,
+      "target": "far",
+      "save_as": "high_far_sc0"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_count",
+      "spell": 707370,
+      "pet": true,
+      "target": "target",
+      "critical": false,
+      "save_as": "high_t_pc0"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_total",
+      "spell": 707370,
+      "pet": true,
+      "target": "target",
+      "critical": false,
+      "save_as": "high_t_pd0"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_total",
+      "spell": 707370,
+      "pet": true,
+      "target": "target",
+      "save_as": "high_t_sd0"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_count",
+      "spell": 707370,
+      "pet": true,
+      "target": "extra1",
+      "critical": false,
+      "save_as": "high_e1_pc0"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_total",
+      "spell": 707370,
+      "pet": true,
+      "target": "extra1",
+      "critical": false,
+      "save_as": "high_e1_pd0"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_total",
+      "spell": 707370,
+      "pet": true,
+      "target": "extra1",
+      "save_as": "high_e1_sd0"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_count",
+      "spell": 707370,
+      "pet": true,
+      "target": "extra2",
+      "critical": false,
+      "save_as": "high_e2_pc0"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_total",
+      "spell": 707370,
+      "pet": true,
+      "target": "extra2",
+      "critical": false,
+      "save_as": "high_e2_pd0"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_total",
+      "spell": 707370,
+      "pet": true,
+      "target": "extra2",
+      "save_as": "high_e2_sd0"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "pet_melee_swings",
+      "save_as": "high_swings0"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "pet_melee_hits",
+      "save_as": "high_hits0"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "pet_melee_damage",
+      "save_as": "high_melee0"
+    },
+    {
       "action": "set_aura",
       "actor": "primalist",
       "pet": true,
@@ -1182,7 +2102,7 @@
     },
     {
       "action": "wait",
-      "ms": 8000
+      "ms": 16000
     },
     {
       "action": "set_aura",
@@ -1239,6 +2159,230 @@
       "metric": "health",
       "relative_to": "highest_far_before",
       "save_as": "highest_far_delta"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_count",
+      "relative_to": "high_t_sc0",
+      "spell": 707370,
+      "pet": true,
+      "target": "target",
+      "save_as": "high_t_sc"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_count",
+      "relative_to": "high_e1_sc0",
+      "spell": 707370,
+      "pet": true,
+      "target": "extra1",
+      "save_as": "high_e1_sc"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_count",
+      "relative_to": "high_e2_sc0",
+      "spell": 707370,
+      "pet": true,
+      "target": "extra2",
+      "save_as": "high_e2_sc"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_count",
+      "relative_to": "high_e3_sc0",
+      "spell": 707370,
+      "pet": true,
+      "target": "extra3",
+      "save_as": "high_e3_sc"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_count",
+      "relative_to": "high_e4_sc0",
+      "spell": 707370,
+      "pet": true,
+      "target": "extra4",
+      "save_as": "high_e4_sc"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_count",
+      "relative_to": "high_e5_sc0",
+      "spell": 707370,
+      "pet": true,
+      "target": "extra5",
+      "save_as": "high_e5_sc"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_count",
+      "relative_to": "high_far_sc0",
+      "spell": 707370,
+      "pet": true,
+      "target": "far",
+      "save_as": "high_far_sc"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_count",
+      "relative_to": "high_t_pc0",
+      "spell": 707370,
+      "pet": true,
+      "target": "target",
+      "critical": false,
+      "save_as": "high_t_pc"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_total",
+      "relative_to": "high_t_pd0",
+      "spell": 707370,
+      "pet": true,
+      "target": "target",
+      "critical": false,
+      "save_as": "high_t_pd"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_total",
+      "relative_to": "high_t_sd0",
+      "spell": 707370,
+      "pet": true,
+      "target": "target",
+      "save_as": "high_t_sd"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_count",
+      "relative_to": "high_e1_pc0",
+      "spell": 707370,
+      "pet": true,
+      "target": "extra1",
+      "critical": false,
+      "save_as": "high_e1_pc"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_total",
+      "relative_to": "high_e1_pd0",
+      "spell": 707370,
+      "pet": true,
+      "target": "extra1",
+      "critical": false,
+      "save_as": "high_e1_pd"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_total",
+      "relative_to": "high_e1_sd0",
+      "spell": 707370,
+      "pet": true,
+      "target": "extra1",
+      "save_as": "high_e1_sd"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_count",
+      "relative_to": "high_e2_pc0",
+      "spell": 707370,
+      "pet": true,
+      "target": "extra2",
+      "critical": false,
+      "save_as": "high_e2_pc"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_total",
+      "relative_to": "high_e2_pd0",
+      "spell": 707370,
+      "pet": true,
+      "target": "extra2",
+      "critical": false,
+      "save_as": "high_e2_pd"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_total",
+      "relative_to": "high_e2_sd0",
+      "spell": 707370,
+      "pet": true,
+      "target": "extra2",
+      "save_as": "high_e2_sd"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "pet_melee_swings",
+      "relative_to": "high_swings0",
+      "save_as": "high_swings"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "pet_melee_hits",
+      "relative_to": "high_hits0",
+      "save_as": "high_hits"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "pet_melee_damage",
+      "relative_to": "high_melee0",
+      "save_as": "high_melee"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_done",
+      "spell": 707370,
+      "pet": true,
+      "target": "target",
+      "base": 1000,
+      "save_as": "high_done_1000"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_done",
+      "spell": 707370,
+      "pet": true,
+      "target": "target",
+      "base": 2000,
+      "save_as": "high_done_2000"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "armor_reduced_damage",
+      "spell": 707370,
+      "pet": true,
+      "target": "target",
+      "save_as": "high_armor"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_uses_armor",
+      "spell": 707370,
+      "target": "target",
+      "save_as": "high_uses_armor"
     },
     {
       "action": "wait",
@@ -1520,6 +2664,174 @@
       "save_as": "removed_far_before"
     },
     {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_count",
+      "spell": 707370,
+      "pet": true,
+      "target": "target",
+      "save_as": "rem_t_sc0"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_count",
+      "spell": 707370,
+      "pet": true,
+      "target": "extra1",
+      "save_as": "rem_e1_sc0"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_count",
+      "spell": 707370,
+      "pet": true,
+      "target": "extra2",
+      "save_as": "rem_e2_sc0"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_count",
+      "spell": 707370,
+      "pet": true,
+      "target": "extra3",
+      "save_as": "rem_e3_sc0"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_count",
+      "spell": 707370,
+      "pet": true,
+      "target": "extra4",
+      "save_as": "rem_e4_sc0"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_count",
+      "spell": 707370,
+      "pet": true,
+      "target": "extra5",
+      "save_as": "rem_e5_sc0"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_count",
+      "spell": 707370,
+      "pet": true,
+      "target": "far",
+      "save_as": "rem_far_sc0"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_count",
+      "spell": 707370,
+      "pet": true,
+      "target": "target",
+      "critical": false,
+      "save_as": "rem_t_pc0"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_total",
+      "spell": 707370,
+      "pet": true,
+      "target": "target",
+      "critical": false,
+      "save_as": "rem_t_pd0"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_total",
+      "spell": 707370,
+      "pet": true,
+      "target": "target",
+      "save_as": "rem_t_sd0"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_count",
+      "spell": 707370,
+      "pet": true,
+      "target": "extra1",
+      "critical": false,
+      "save_as": "rem_e1_pc0"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_total",
+      "spell": 707370,
+      "pet": true,
+      "target": "extra1",
+      "critical": false,
+      "save_as": "rem_e1_pd0"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_total",
+      "spell": 707370,
+      "pet": true,
+      "target": "extra1",
+      "save_as": "rem_e1_sd0"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_count",
+      "spell": 707370,
+      "pet": true,
+      "target": "extra2",
+      "critical": false,
+      "save_as": "rem_e2_pc0"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_total",
+      "spell": 707370,
+      "pet": true,
+      "target": "extra2",
+      "critical": false,
+      "save_as": "rem_e2_pd0"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_total",
+      "spell": 707370,
+      "pet": true,
+      "target": "extra2",
+      "save_as": "rem_e2_sd0"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "pet_melee_swings",
+      "save_as": "rem_swings0"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "pet_melee_hits",
+      "save_as": "rem_hits0"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "pet_melee_damage",
+      "save_as": "rem_melee0"
+    },
+    {
       "action": "set_aura",
       "actor": "primalist",
       "pet": true,
@@ -1591,6 +2903,193 @@
       "metric": "health",
       "relative_to": "removed_far_before",
       "save_as": "removed_far_delta"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_count",
+      "relative_to": "rem_t_sc0",
+      "spell": 707370,
+      "pet": true,
+      "target": "target",
+      "save_as": "rem_t_sc"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_count",
+      "relative_to": "rem_e1_sc0",
+      "spell": 707370,
+      "pet": true,
+      "target": "extra1",
+      "save_as": "rem_e1_sc"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_count",
+      "relative_to": "rem_e2_sc0",
+      "spell": 707370,
+      "pet": true,
+      "target": "extra2",
+      "save_as": "rem_e2_sc"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_count",
+      "relative_to": "rem_e3_sc0",
+      "spell": 707370,
+      "pet": true,
+      "target": "extra3",
+      "save_as": "rem_e3_sc"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_count",
+      "relative_to": "rem_e4_sc0",
+      "spell": 707370,
+      "pet": true,
+      "target": "extra4",
+      "save_as": "rem_e4_sc"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_count",
+      "relative_to": "rem_e5_sc0",
+      "spell": 707370,
+      "pet": true,
+      "target": "extra5",
+      "save_as": "rem_e5_sc"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_count",
+      "relative_to": "rem_far_sc0",
+      "spell": 707370,
+      "pet": true,
+      "target": "far",
+      "save_as": "rem_far_sc"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_count",
+      "relative_to": "rem_t_pc0",
+      "spell": 707370,
+      "pet": true,
+      "target": "target",
+      "critical": false,
+      "save_as": "rem_t_pc"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_total",
+      "relative_to": "rem_t_pd0",
+      "spell": 707370,
+      "pet": true,
+      "target": "target",
+      "critical": false,
+      "save_as": "rem_t_pd"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_total",
+      "relative_to": "rem_t_sd0",
+      "spell": 707370,
+      "pet": true,
+      "target": "target",
+      "save_as": "rem_t_sd"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_count",
+      "relative_to": "rem_e1_pc0",
+      "spell": 707370,
+      "pet": true,
+      "target": "extra1",
+      "critical": false,
+      "save_as": "rem_e1_pc"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_total",
+      "relative_to": "rem_e1_pd0",
+      "spell": 707370,
+      "pet": true,
+      "target": "extra1",
+      "critical": false,
+      "save_as": "rem_e1_pd"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_total",
+      "relative_to": "rem_e1_sd0",
+      "spell": 707370,
+      "pet": true,
+      "target": "extra1",
+      "save_as": "rem_e1_sd"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_count",
+      "relative_to": "rem_e2_pc0",
+      "spell": 707370,
+      "pet": true,
+      "target": "extra2",
+      "critical": false,
+      "save_as": "rem_e2_pc"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_total",
+      "relative_to": "rem_e2_pd0",
+      "spell": 707370,
+      "pet": true,
+      "target": "extra2",
+      "critical": false,
+      "save_as": "rem_e2_pd"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_total",
+      "relative_to": "rem_e2_sd0",
+      "spell": 707370,
+      "pet": true,
+      "target": "extra2",
+      "save_as": "rem_e2_sd"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "pet_melee_swings",
+      "relative_to": "rem_swings0",
+      "save_as": "rem_swings"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "pet_melee_hits",
+      "relative_to": "rem_hits0",
+      "save_as": "rem_hits"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "pet_melee_damage",
+      "relative_to": "rem_melee0",
+      "save_as": "rem_melee"
     },
     {
       "action": "wait",

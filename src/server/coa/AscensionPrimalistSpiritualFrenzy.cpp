@@ -8,9 +8,10 @@
 #include "Player.h"
 #include "ScriptMgr.h"
 #include "SpellAuraEffects.h"
+#include "SpellInfo.h"
+#include "SpellMgr.h"
 #include "SpellScript.h"
 
-#include <algorithm>
 #include <list>
 #include <vector>
 
@@ -19,7 +20,8 @@ namespace
 enum SpiritualFrenzySpells : uint32
 {
     SpiritualFrenzy = 707367,
-    FrenziedPet = 707369
+    FrenziedPet = 707369,
+    FrenziedStrike = 707370
 };
 
 class aura_ascension_spiritual_frenzy : public AuraScript
@@ -51,31 +53,36 @@ class aura_ascension_spiritual_frenzy : public AuraScript
 class aura_ascension_spiritual_frenzy_pet : public AuraScript
 {
     PrepareAuraScript(aura_ascension_spiritual_frenzy_pet);
-    bool _cleaving = false;
+
+    bool Validate(SpellInfo const*) override
+    {
+        return ValidateSpellInfo({ FrenziedStrike });
+    }
 
     bool Check(ProcEventInfo& event)
     {
         Pet* pet = GetTarget()->ToPet();
         Player* owner = pet && pet->GetOwner() ? pet->GetOwner()->ToPlayer() : nullptr;
         DamageInfo const* damage = event.GetDamageInfo();
-        return !_cleaving && pet && pet->IsAlive() && owner && owner->getClass() == CLASS_WILDWALKER &&
+        return pet && pet->IsAlive() && owner && owner->getClass() == CLASS_WILDWALKER &&
             owner->IsAlive() && owner->HasAura(SpiritualFrenzy, owner->GetGUID()) &&
             event.GetActor() == pet && !event.GetSpellInfo() && damage && damage->GetDamage() &&
-            (event.GetTypeMask() & PROC_FLAG_DONE_MELEE_AUTO_ATTACK);
+            event.GetActionTarget() && (event.GetTypeMask() & PROC_FLAG_DONE_MELEE_AUTO_ATTACK);
     }
 
-    void Cleave(AuraEffect const* effect, ProcEventInfo& event)
+    void Strike(AuraEffect const*, ProcEventInfo& event)
     {
         PreventDefaultAction();
         Unit* pet = GetTarget();
+        Unit* victim = event.GetActionTarget();
         std::list<Unit*> units;
         float radius = pet->GetCombatReach() + NOMINAL_MELEE_RANGE;
         Acore::AnyUnitInObjectRangeCheck check(pet, radius);
         Acore::UnitListSearcher<Acore::AnyUnitInObjectRangeCheck> search(pet, units, check);
         Cell::VisitObjects(pet, search, radius);
-        units.remove_if([pet, &event](Unit* unit)
+        units.remove_if([pet, victim](Unit* unit)
         {
-            return unit == event.GetActionTarget() || !unit->IsAlive() || !pet->InSamePhase(unit) ||
+            return unit == victim || !unit->IsAlive() || !pet->InSamePhase(unit) ||
                 !pet->IsValidAttackTarget(unit) || !pet->IsWithinMeleeRange(unit) || !pet->IsWithinLOSInMap(unit);
         });
         units.sort([pet](Unit* left, Unit* right)
@@ -84,25 +91,24 @@ class aura_ascension_spiritual_frenzy_pet : public AuraScript
             float rhs = pet->GetExactDistSq(right);
             return lhs != rhs ? lhs < rhs : left->GetGUID() < right->GetGUID();
         });
-        std::vector<ObjectGuid> targets;
-        uint32 additional = uint32(std::clamp(effect->GetAmount() - 1, 0, 3));
+        uint32 maxTargets = sSpellMgr->GetSpellInfo(FrenziedStrike)->MaxAffectedTargets;
+        std::vector<ObjectGuid> targets = { victim->GetGUID() };
         for (Unit* unit : units)
         {
-            if (targets.size() == additional)
+            if (targets.size() >= maxTargets)
                 break;
             targets.push_back(unit->GetGUID());
         }
-        _cleaving = true;
+        int32 damage = int32(event.GetDamageInfo()->GetDamage());
         for (ObjectGuid guid : targets)
             if (Unit* unit = ObjectAccessor::GetUnit(*pet, guid); pet->IsAlive() && unit && unit->IsAlive())
-                pet->AttackerStateUpdate(unit, BASE_ATTACK, true);
-        _cleaving = false;
+                pet->CastCustomSpell(FrenziedStrike, SPELLVALUE_BASE_POINT0, damage, unit, TRIGGERED_FULL_MASK);
     }
 
     void Register() override
     {
         DoCheckProc += AuraCheckProcFn(aura_ascension_spiritual_frenzy_pet::Check);
-        OnEffectProc += AuraEffectProcFn(aura_ascension_spiritual_frenzy_pet::Cleave, EFFECT_0, SPELL_AURA_DUMMY);
+        OnEffectProc += AuraEffectProcFn(aura_ascension_spiritual_frenzy_pet::Strike, EFFECT_0, SPELL_AURA_DUMMY);
     }
 };
 }

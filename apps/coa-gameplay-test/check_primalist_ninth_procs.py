@@ -62,14 +62,43 @@ def main():
         print(f"Fixed-base source damage: {values['talented_source_damage']:g} -> "
               f"{values['power_source_damage']:g}")
     elif mode == 'spiritual-frenzy':
-        for phase in ['baseline', 'first', 'highest', 'removed']:
-            assert values[phase+'_target_delta'] < 0
-            extras = [values[f'{phase}_extra{i}_delta'] for i in range(1, 6)]
-            count = sum(value < 0 for value in extras)
-            expected = 3 if phase in ['first', 'highest'] else 0
-            assert count == expected, (phase, extras, expected)
-            assert values[phase+'_far_delta'] == 0
-            print(f'{phase}: primary plus {count} additional victims')
+        codes = {'baseline': 'base', 'first': 'first', 'highest': 'high', 'removed': 'rem'}
+        struck = {'t': 'target', 'e1': 'extra1', 'e2': 'extra2'}
+        spared = {'e3': 'extra3', 'e4': 'extra4', 'e5': 'extra5', 'far': 'far'}
+        plain_hits = 0
+        plain_damage = 0.0
+        expected_damage = 0.0
+        for phase, code in codes.items():
+            hits = values[code+'_hits']
+            melee = values[code+'_melee']
+            assert hits > 0 and melee > 0, (phase, hits, melee)
+            talented = phase in ['first', 'highest']
+            for key, unit in struck.items():
+                strikes = values[f'{code}_{key}_sc']
+                assert strikes == (hits if talented else 0), (phase, unit, strikes, hits)
+                if key != 't':
+                    assert values[f'{phase}_{unit}_delta'] == -values[f'{code}_{key}_sd'], (phase, unit)
+            assert values[phase+'_target_delta'] == -(melee+values[code+'_t_sd']), (phase, melee)
+            for key, unit in spared.items():
+                assert values[f'{code}_{key}_sc'] == 0, (phase, unit)
+                assert values[f'{phase}_{unit}_delta'] == 0, (phase, unit)
+            if not talented:
+                print(f'{phase}: {hits:g} damaging swings, no Spiritual Frenzy strike')
+                continue
+            multiplier = (values[code+'_done_2000']-values[code+'_done_1000'])/1000
+            flat = values[code+'_done_1000']-1000*multiplier
+            armor = values[code+'_armor']/1000 if values[code+'_uses_armor'] else 1
+            count = sum(values[f'{code}_{key}_pc'] for key in struck)
+            damage = sum(values[f'{code}_{key}_pd'] for key in struck)
+            plain_hits += count
+            plain_damage += damage
+            expected_damage += count*(melee/hits*multiplier+flat)*armor
+            print(f'{phase}: {hits:g} damaging swings, {hits:g} strikes on each of 3 victims, '
+                  f'{count:g} noncritical strikes, done x{multiplier:.4f} {flat:+.1f}, armor x{armor:.4f}')
+        assert plain_hits >= 12, plain_hits
+        ratio = plain_damage/expected_damage
+        assert abs(ratio-1) <= .06, (plain_damage, expected_damage, ratio)
+        print(f'Noncritical strike damage {plain_damage:g} vs expected {expected_damage:.1f} (x{ratio:.4f})')
     else:
         raise ValueError('Unknown check mode: '+mode)
 
