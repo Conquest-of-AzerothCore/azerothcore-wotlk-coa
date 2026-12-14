@@ -1,0 +1,130 @@
+{
+  "schema": 1,
+  "name": "Stormwind Memento Offering stands at its realm spot, upright and at the realm's size (#14627)",
+  "contract": "#14627 reported the Stormwind Memento Offering pickup (entry 90226, guid 6941165, Elwynn Forest) clipped and tilted. rev_20261014_95 moved it to -9127.06, -1051.19 and kept an orientation of 3.07 authored for another spot, and the template drew display 1065032 at size 1 while the realm draws it at 0.3 (WDB companion 660226). Expected: the realm-dump row -9128.76, -1049.58, 70.673, orientation 4.88755, size 0.3, resting on the ground and opening with loot.",
+  "timeout_ms": 60000,
+  "location": {
+    "map": 0,
+    "x": -9127.06,
+    "y": -1051.19,
+    "z": 71.15,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 12,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "SETUP: the pickup is in the area",
+      "metric": "nearby_gameobject_count",
+      "entry": 90226,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "DISCRIMINATING: the pickup stands at the realm spot",
+      "metric": "spawn_distance",
+      "x": -9128.76,
+      "y": -1049.58,
+      "z": 70.673,
+      "max": 0.3,
+      "guid": 6941165,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "DISCRIMINATING: it faces the realm's direction",
+      "metric": "nearby_gameobject_orientation",
+      "entry": 90226,
+      "min": 4.83,
+      "max": 4.94
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "DISCRIMINATING: it is drawn at the realm's size",
+      "metric": "nearby_gameobject_scale",
+      "entry": 90226,
+      "min": 0.29,
+      "max": 0.31
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "the offering rests on the ground",
+      "metric": "spawn_ground_gap",
+      "min": -0.35,
+      "max": 0.35,
+      "guid": 6941165,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "nothing hangs over the pickup",
+      "metric": "spawn_headroom",
+      "min": 2.0,
+      "guid": 6941165,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "the pickup is not under water",
+      "metric": "spawn_submerged",
+      "equals": 0,
+      "guid": 6941165,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 642,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "p",
+      "spell": 3365,
+      "target_gameobject": 90226
+    },
+    {
+      "action": "wait",
+      "ms": 5500
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "the pickup is within reach and opens",
+      "metric": "cast_failure",
+      "spell": 3365,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "its loot is shown",
+      "metric": "loot_count",
+      "min": 1,
+      "within_ms": 3000
+    }
+  ]
+}

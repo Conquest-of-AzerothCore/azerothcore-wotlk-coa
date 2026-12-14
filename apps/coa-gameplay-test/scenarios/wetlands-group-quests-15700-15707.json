@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "name": "The Dark Iron War and Defeat Nek'rosh are sent as Group quests (#15700, #15707)",
+  "contract": "The live client cache (AscensionDB WDB captures) lists The Dark Iron War (303) and Defeat Nek'rosh (474) with quest type 1 (Group); the server sent 0, so the quest log showed no (Group) tag. Expected: each quest query response carries type 1.",
+  "timeout_ms": 60000,
+  "players": [
+    {
+      "id": "hero",
+      "race": 3,
+      "class": 1,
+      "level": 30
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "prepare_quest",
+      "actor": "hero",
+      "quest": 303,
+      "complete": false
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: The Dark Iron War is sent as a Group quest",
+      "actor": "hero",
+      "metric": "quest_query_type",
+      "quest": 303,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "prepare_quest",
+      "actor": "hero",
+      "quest": 474,
+      "complete": false
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Defeat Nek'rosh is sent as a Group quest",
+      "actor": "hero",
+      "metric": "quest_query_type",
+      "quest": 474,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "client_packet",
+      "label": "Query The Greenwarden (463)",
+      "actor": "hero",
+      "opcode": 92,
+      "consumed": false,
+      "fields": [{ "u32": 463 }]
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: The Greenwarden is sent with its base quest type 0",
+      "actor": "hero",
+      "metric": "quest_query_type",
+      "quest": 463,
+      "equals": 0,
+      "within_ms": 2000
+    }
+  ]
+}

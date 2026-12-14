@@ -196,6 +196,7 @@ constexpr uint16 KnownEntriesUploadOpcode = 0x0727;
 constexpr uint16 KnownEntriesOpcode = 0x0726;
 constexpr uint16 UpdateEntriesResultOpcode = 0x072C;
 constexpr uint32 TalentRequestWindowMs = 2000;
+constexpr std::size_t QuestQueryTypeOffset = 20;
 constexpr std::size_t QuestQueryFlagsOffset = 80;
 constexpr std::size_t QuestQueryFirstChoiceItemOffset = 136;
 constexpr uint32 AverageItemLevelAddonField = 5;
@@ -2006,7 +2007,7 @@ void ObserveExtensionPacket(Actor& actor, WorldPacket const& packet)
         packet.GetOpcode() != SMSG_INVENTORY_CHANGE_FAILURE && packet.GetOpcode() != SMSG_QUEST_POI_QUERY_RESPONSE &&
         packet.GetOpcode() != SMSG_AUCTION_LIST_RESULT &&
         packet.GetOpcode() != SMSG_LOOT_START_ROLL && packet.GetOpcode() != SMSG_LOOT_ROLL &&
-        packet.GetOpcode() != SMSG_GUILD_BANK_LIST)
+        packet.GetOpcode() != SMSG_GUILD_BANK_LIST && packet.GetOpcode() != SMSG_TAXINODE_STATUS)
         return;
 
     ++actor.extensionPackets[packet.GetOpcode()];
@@ -4848,6 +4849,16 @@ private:
                 return -1;
             return itr->second.find(step.get<std::string>("text")) != std::string::npos ? 1 : 0;
         }
+        if (metric == "quest_query_type")
+        {
+            Actor& actor = _actors.at(step.get<std::string>("actor"));
+            auto itr = actor.questQueryResponse.find(step.get<uint32>("quest"));
+            if (itr == actor.questQueryResponse.end() || itr->second.size() < QuestQueryTypeOffset + sizeof(uint32))
+                return -1;
+            uint32 type = 0;
+            std::memcpy(&type, itr->second.data() + QuestQueryTypeOffset, sizeof(type));
+            return int64(type);
+        }
         if (metric == "creature_query_rank")
         {
             Actor& actor = _actors.at(step.get<std::string>("actor"));
@@ -5254,6 +5265,7 @@ private:
         if (metric == "spell_mod_mutants")
             return SpellModMutants::Count(player);
         if (metric == "knows_spell" || metric == "spell_rank" || metric == "first_rank_spell" || metric == "cooldown_ms" || metric == "spell_charges" ||
+            metric == "vehicle_spell_cooldown_ms" ||
             metric == "spell_active" || metric == "global_cooldown_ms" || metric == "has_talent" ||
             metric == "spellbook_offers_spell" || metric == "spellbook_covers_spell" ||
             metric == "trainer_window_state" || metric == "trainer_window_ability" ||
@@ -5538,6 +5550,17 @@ private:
             return _actors.at(step.get<std::string>("actor")).lootReceived;
         if (metric == "loot_source_entry")
             return player->GetLootGUID().GetEntry();
+        if (metric == "corpse_loot_template" || metric == "corpse_loot_min_gold" || metric == "corpse_loot_max_gold")
+        {
+            ObjectGuid const guid = player->GetLootGUID();
+            Creature const* corpse = guid.IsCreature() ? player->GetMap()->GetCreature(guid) : nullptr;
+            if (!corpse || corpse->IsAlive())
+                return -1;
+            CreatureTemplate const* data = corpse->GetCreatureTemplate();
+            if (metric == "corpse_loot_template")
+                return data->lootid;
+            return metric == "corpse_loot_min_gold" ? data->mingold : data->maxgold;
+        }
         if (metric == "fishing_event_armed")
             return CoAFishingEvents::IsArmed(player->GetGUID());
         if (metric == "fishing_event_misses")
@@ -7582,6 +7605,11 @@ private:
         }
         if (metric == "cooldown_ms")
             return player->GetSpellCooldownDelay(spell);
+        if (metric == "vehicle_spell_cooldown_ms")
+        {
+            Creature const* base = player->GetVehicleCreatureBase();
+            return base ? base->GetSpellCooldown(spell) : 0;
+        }
         if (metric == "spell_charges")
             return player->GetSpellCharges(sSpellMgr->GetSpellInfo(spell)).Available;
         if (metric == "global_cooldown_ms")

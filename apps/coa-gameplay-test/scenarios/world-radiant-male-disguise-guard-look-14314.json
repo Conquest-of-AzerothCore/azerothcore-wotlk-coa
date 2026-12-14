@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "name": "Radiance Town: the male Radiant One disguises take the Radiant Guard look (#14314)",
+  "contract": [
+    "#14314 reported that the Radiant disguise did not look like a Radiant Guard. Spell 256703 transforms non-gnome men into Radiant One 161778 and 256705 transforms gnome men into 161781; both used the Radiant Fanatic stand-ins 25525 and 27657, while the female disguises already used the Radiant Guard stand-ins.",
+    "Expected (maintainer decision 2026-12-13): a human man in the disguise shows 141779 and a gnome man shows 6981, the stand-ins of Radiant Guard 161773. spell_area limits the disguises to Radiance Town, so both stand beside Radiant Guard 9008010."
+  ],
+  "timeout_ms": 60000,
+  "players": [
+    { "id": "human", "race": 1, "class": 1, "gender": 0, "level": 10 },
+    { "id": "gnome", "race": 7, "class": 1, "gender": 0, "level": 10 }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let login hooks settle", "ms": 1000 },
+    { "action": "teleport", "actor": "human", "map": 0, "x": -5907, "y": 580, "z": 496.2 },
+    { "action": "teleport", "actor": "gnome", "map": 0, "x": -5909, "y": 581, "z": 496.0 },
+    { "action": "wait", "label": "Let the area auras settle", "ms": 1000 },
+    { "action": "learn", "actor": "human", "spell": 256703 },
+    { "action": "learn", "actor": "gnome", "spell": 256705 },
+    { "action": "wait", "ms": 300 },
+    { "action": "cast", "label": "Human man puts on the Radiant One disguise", "actor": "human", "spell": 256703 },
+    { "action": "cast", "label": "Gnome man puts on the Radiant One disguise", "actor": "gnome", "spell": 256705 },
+    { "action": "assert", "label": "SETUP: the human disguise is accepted", "actor": "human", "metric": "cast_failure", "spell": 256703, "equals": 0 },
+    { "action": "assert", "label": "SETUP: the gnome disguise is accepted", "actor": "gnome", "metric": "cast_failure", "spell": 256705, "equals": 0 },
+    { "action": "assert", "label": "SETUP: the human disguise aura is up", "actor": "human", "metric": "aura", "spell": 256703, "equals": 1, "within_ms": 1000 },
+    { "action": "assert", "label": "SETUP: the gnome disguise aura is up", "actor": "gnome", "metric": "aura", "spell": 256705, "equals": 1, "within_ms": 1000 },
+    { "action": "assert", "label": "DISCRIMINATING: the human man shows the Radiant Guard display 141779, not the Fanatic 25525", "actor": "human", "metric": "display_id", "equals": 141779, "within_ms": 1000 },
+    { "action": "assert", "label": "DISCRIMINATING: the gnome man shows the Radiant Guard display 6981, not the Fanatic 27657", "actor": "gnome", "metric": "display_id", "equals": 6981, "within_ms": 1000 }
+  ]
+}

@@ -511,6 +511,8 @@ char const* CheckSetRollCard(Tables const& tables, std::vector<Slot> const& slot
     CardCollection const& collection, std::size_t position, std::uint32_t card);
 
 std::vector<Slot> CardedEntries(Tables const& tables, RollCardSlots const& cards, std::uint32_t level);
+bool CardGrantsEntry(Tables const& tables, std::uint32_t card);
+RollCardSlots GrantableRollCards(Tables const& tables, RollCardSlots cards);
 
 struct SpecCardSlots
 {

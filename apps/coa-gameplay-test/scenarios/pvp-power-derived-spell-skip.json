@@ -1,0 +1,186 @@
+{
+  "schema": 1,
+  "name": "PvP Power skips derived spells marked AscensionInheritsPowerScaling without breaking defensive mitigation",
+  "contract": [
+    "Requires PvpPower.Enable = 1 in coa.conf. A chestpiece with PvP Power (+42, item 14948) adds 42 x 0.05% = 2.1% to a level 60 player's offensive Righteous Lunge (801443) and periodic Shadow Word: Pain (589) damage against another player (v) and in the High-Risk open world (1004019) against a creature (e), while AscensionPvpPower.cpp skips offensive scaling on derived Retribution (525028, AscensionInheritsPowerScaling = true) in both ModifySpellDamageTaken and ModifyPeriodicDamageAurasTick (staying at 1000).",
+    "Defensive High-Risk PvP Power damage reduction (-2.1%) still applies on the High-Risk player when taking direct or periodic damage from creature e, even for a spell marked AscensionInheritsPowerScaling (525028) or an ordinary periodic spell (589)."
+  ],
+  "timeout_ms": 120000,
+  "location": {
+    "map": 0,
+    "x": -9617.06,
+    "y": -288.949,
+    "z": 57.3053,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "k",
+      "race": 2,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "v",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "creatures": [
+    {
+      "id": "e",
+      "owner": "k",
+      "entry": 36,
+      "level": 60,
+      "health": 500000,
+      "distance": 15
+    }
+  ],
+  "steps": [
+    { "action": "wait", "ms": 3000 },
+
+    {
+      "action": "assert",
+      "label": "BASELINE: base Righteous Lunge 801443 direct damage against player v without PvP Power is 1000",
+      "actor": "k",
+      "metric": "script_spell_damage_dealt",
+      "target": "v",
+      "spell": 801443,
+      "equals": 1000
+    },
+    {
+      "action": "assert",
+      "label": "BASELINE: derived Retribution 525028 direct damage against player v without PvP Power is 1000",
+      "actor": "k",
+      "metric": "script_spell_damage_dealt",
+      "target": "v",
+      "spell": 525028,
+      "equals": 1000
+    },
+    {
+      "action": "assert",
+      "label": "BASELINE: Shadow Word: Pain 589 periodic tick against player v without PvP Power is 1000",
+      "actor": "k",
+      "metric": "script_periodic_damage_dealt",
+      "target": "v",
+      "spell": 589,
+      "equals": 1000
+    },
+    {
+      "action": "assert",
+      "label": "BASELINE: derived Retribution 525028 periodic tick against player v without PvP Power is 1000",
+      "actor": "k",
+      "metric": "script_periodic_damage_dealt",
+      "target": "v",
+      "spell": 525028,
+      "equals": 1000
+    },
+
+    { "action": "learn", "actor": "k", "spell": 750 },
+    { "action": "learn", "actor": "k", "spell": 8737 },
+    { "action": "learn", "actor": "k", "spell": 9078 },
+    { "action": "add_item", "actor": "k", "item": 14948, "count": 1 },
+    { "action": "equip", "actor": "k", "item": 14948, "slot": 4 },
+
+    {
+      "action": "assert",
+      "label": "POSITIVE CONTROL: PvP Power +42 raises direct Righteous Lunge 801443 against player v by 2.1%",
+      "actor": "k",
+      "metric": "script_spell_damage_dealt",
+      "target": "v",
+      "spell": 801443,
+      "min": 1020,
+      "max": 1022
+    },
+    {
+      "action": "assert",
+      "label": "POSITIVE CONTROL: PvP Power +42 raises periodic Shadow Word: Pain 589 against player v by 2.1%",
+      "actor": "k",
+      "metric": "script_periodic_damage_dealt",
+      "target": "v",
+      "spell": 589,
+      "min": 1020,
+      "max": 1022
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: derived Retribution 525028 skips offensive PvP Power direct damage scaling against player v",
+      "actor": "k",
+      "metric": "script_spell_damage_dealt",
+      "target": "v",
+      "spell": 525028,
+      "equals": 1000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: derived Retribution 525028 skips offensive PvP Power periodic scaling against player v",
+      "actor": "k",
+      "metric": "script_periodic_damage_dealt",
+      "target": "v",
+      "spell": 525028,
+      "equals": 1000
+    },
+
+    { "action": "set_aura", "actor": "k", "spell": 1004019, "stacks": 1 },
+
+    {
+      "action": "assert",
+      "label": "POSITIVE CONTROL: in High Risk, PvP Power +42 raises direct 801443 against creature e by 2.1%",
+      "actor": "k",
+      "metric": "script_spell_damage_dealt",
+      "target": "e",
+      "spell": 801443,
+      "min": 1020,
+      "max": 1022
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: in High Risk, derived 525028 skips offensive PvP Power direct scaling against creature e",
+      "actor": "k",
+      "metric": "script_spell_damage_dealt",
+      "target": "e",
+      "spell": 525028,
+      "equals": 1000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: in High Risk, derived 525028 skips offensive PvP Power periodic scaling against creature e",
+      "actor": "k",
+      "metric": "script_periodic_damage_dealt",
+      "target": "e",
+      "spell": 525028,
+      "equals": 1000
+    },
+    {
+      "action": "assert",
+      "label": "DEFENSIVE CONTROL: High-Risk PvP Power still reduces incoming direct spell damage from creature e by 2.1%",
+      "actor": "k",
+      "metric": "script_spell_damage_taken",
+      "target": "e",
+      "spell": 525028,
+      "min": 978,
+      "max": 980
+    },
+    {
+      "action": "assert",
+      "label": "DEFENSIVE CONTROL: High-Risk PvP Power still reduces incoming periodic Shadow Word: Pain from creature e by 2.1%",
+      "actor": "k",
+      "metric": "script_periodic_damage_taken",
+      "target": "e",
+      "spell": 589,
+      "min": 978,
+      "max": 980
+    },
+    {
+      "action": "assert",
+      "label": "DEFENSIVE CONTROL: High-Risk PvP Power still reduces incoming periodic derived spell damage from creature e by 2.1%",
+      "actor": "k",
+      "metric": "script_periodic_damage_taken",
+      "target": "e",
+      "spell": 525028,
+      "min": 978,
+      "max": 980
+    }
+  ]
+}

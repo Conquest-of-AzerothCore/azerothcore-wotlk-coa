@@ -1,0 +1,112 @@
+{
+  "schema": 1,
+  "name": "Embedded Axe pickup is stuck in the fallen log again (#14624)",
+  "contract": "#14624 reported the Embedded Axe pickup (entry 95695, guid 6940611, Elwynn Forest) lying flat in the grass. rev_20261014_95 had dropped it onto the terrain at -9412.61, -1294.26, 48.647 with an identity rotation. Expected: the realm-dump row is back, -9412.893, -1295.27, 49.69, about 1.1 yd up in the fallen log (whose model has no collision at that height), and the pickup opens with loot.",
+  "timeout_ms": 60000,
+  "location": {
+    "map": 0,
+    "x": -9412.61,
+    "y": -1294.26,
+    "z": 49.15,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 12,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "SETUP: the pickup is in the area",
+      "metric": "nearby_gameobject_count",
+      "entry": 95695,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "DISCRIMINATING: the pickup stands at the realm spot",
+      "metric": "spawn_distance",
+      "x": -9412.893,
+      "y": -1295.27,
+      "z": 49.69,
+      "max": 0.3,
+      "guid": 6940611,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "the axe sits in the log, about 1.1 yd over the terrain",
+      "metric": "spawn_ground_gap",
+      "min": 0.85,
+      "max": 1.35,
+      "guid": 6940611,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "nothing hangs over the pickup",
+      "metric": "spawn_headroom",
+      "min": 2.0,
+      "guid": 6940611,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "the pickup is not under water",
+      "metric": "spawn_submerged",
+      "equals": 0,
+      "guid": 6940611,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 642,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "p",
+      "spell": 3365,
+      "target_gameobject": 95695
+    },
+    {
+      "action": "wait",
+      "ms": 5500
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "the pickup is within reach and opens",
+      "metric": "cast_failure",
+      "spell": 3365,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "its loot is shown",
+      "metric": "loot_count",
+      "min": 1,
+      "within_ms": 3000
+    }
+  ]
+}

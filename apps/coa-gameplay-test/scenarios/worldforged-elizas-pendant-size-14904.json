@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "name": "Worldforged Eliza's Pendant is drawn at the realm's size (#14904)",
+  "contract": "#14904 reported Eliza's Pendant (entry 90269, guid 6940421, Duskwood) far too large. The template draws display 1010146 at size 1; the realm draws that model at 0.3 (WDB gameobjectcache, companion 60269), as the Lost Pendant fix (rev_20261007_70) does. Expected: size 0.3.",
+  "timeout_ms": 60000,
+  "location": {
+    "map": 0,
+    "x": -10272.5,
+    "y": 55.5,
+    "z": 42.6,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 12,
+      "level": 30
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the pendant is in the area",
+      "actor": "p",
+      "metric": "nearby_gameobject_count",
+      "entry": 90269,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the pendant is drawn at the realm's size",
+      "actor": "p",
+      "metric": "nearby_gameobject_scale",
+      "entry": 90269,
+      "min": 0.29,
+      "max": 0.31
+    }
+  ]
+}

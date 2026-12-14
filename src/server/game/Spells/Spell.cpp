@@ -3977,17 +3977,6 @@ void Spell::_cast(bool skipCheck)
         // now that we've done the basic check, now run the scripts
         // should be done before the spell is actually executed
         sScriptMgr->OnPlayerSpellCast(playerCaster, this, skipCheck);
-
-        // As of 3.0.2 pets begin attacking their owner's target immediately
-        // Let any pets know we've attacked something. Check DmgClass for harmful spells only
-        // This prevents spells such as Hunter's Mark from triggering pet attack
-        // xinef: take into account SPELL_ATTR3_SUPPRESS_TARGET_PROCS
-        if ((m_targets.GetTargetMask() & TARGET_FLAG_UNIT) && GetSpellInfo()->DmgClass != SPELL_DAMAGE_CLASS_NONE && !GetSpellInfo()->HasAttribute(SPELL_ATTR3_SUPPRESS_TARGET_PROCS))
-            if (!playerCaster->m_Controlled.empty())
-                for (Unit::ControlSet::iterator itr = playerCaster->m_Controlled.begin(); itr != playerCaster->m_Controlled.end(); ++itr)
-                    if (Unit* pet = *itr)
-                        if (pet->IsAlive() && pet->IsCreature())
-                            pet->ToCreature()->AI()->OwnerAttacked(m_targets.GetUnitTarget());
     }
 
     SetExecutedCurrently(true);
@@ -4053,6 +4042,27 @@ void Spell::_cast(bool skipCheck)
         finish(false);
         SetExecutedCurrently(false);
         return;
+    }
+
+    if (Player* playerCaster = m_caster->ToPlayer())
+    {
+        // As of 3.0.2 pets begin attacking their owner's target immediately
+        // Let any pets know we've attacked something. Check DmgClass for harmful spells only
+        // This prevents spells such as Hunter's Mark from triggering pet attack
+        // xinef: take into account SPELL_ATTR3_SUPPRESS_TARGET_PROCS
+        if (Unit* unitTarget = m_targets.GetUnitTarget())
+            if ((m_targets.GetTargetMask() & TARGET_FLAG_UNIT) &&
+                GetSpellInfo()->DmgClass != SPELL_DAMAGE_CLASS_NONE &&
+                !GetSpellInfo()->HasAttribute(SPELL_ATTR3_SUPPRESS_TARGET_PROCS) &&
+                !playerCaster->m_Controlled.empty())
+            {
+                Unit::ControlSet controlled = playerCaster->m_Controlled;
+                for (Unit* pet : controlled)
+                    if (playerCaster->m_Controlled.find(pet) != playerCaster->m_Controlled.end() &&
+                        pet->IsAlive() && pet->IsCreature())
+                        if (CreatureAI* controlledAI = pet->ToCreature()->AI())
+                            controlledAI->OwnerAttacked(unitTarget);
+            }
     }
 
     if (modOwner)

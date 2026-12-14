@@ -1,0 +1,112 @@
+{
+  "schema": 1,
+  "name": "Worldforged Empty Ogre Loot Sack stands at its corrected spot (#13926)",
+  "contract": "#13926 reported the Empty Ogre Loot Sack pickup (gameobject entry 686919, guid 6940433) in Dreadmaul Rock, Burning Steppes out of place. 2026_09_23_05 moved it 3.9 yd and kept its height, about 1 yd under the ground there. rev_20261213_42 sets it to (-7975.23, -2737.64, 165.818) from the first-pass row 6900797. Expected: the pickup stands there and opens with loot.",
+  "timeout_ms": 60000,
+  "location": {
+    "map": 0,
+    "x": -7977.0,
+    "y": -2737.0,
+    "z": 166.6,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the pickup is in the area",
+      "actor": "p",
+      "metric": "nearby_gameobject_count",
+      "entry": 686919,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the pickup stands at its corrected spot instead of 3.91 yd away",
+      "actor": "p",
+      "metric": "spawn_distance",
+      "x": -7975.23,
+      "y": -2737.64,
+      "z": 165.818,
+      "max": 0.3,
+      "guid": 6940433,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "assert",
+      "label": "it rests on the surface under it",
+      "actor": "p",
+      "metric": "spawn_ground_gap",
+      "min": -0.3,
+      "max": 0.3,
+      "guid": 6940433,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "assert",
+      "label": "nothing lies over it",
+      "actor": "p",
+      "metric": "spawn_headroom",
+      "min": 5,
+      "guid": 6940433,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "assert",
+      "label": "it is not under water",
+      "actor": "p",
+      "metric": "spawn_submerged",
+      "equals": 0,
+      "guid": 6940433,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 642,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "p",
+      "spell": 3365,
+      "target_gameobject": 686919
+    },
+    {
+      "action": "wait",
+      "ms": 5500
+    },
+    {
+      "action": "assert",
+      "label": "the pickup is within reach and opens",
+      "actor": "p",
+      "metric": "cast_failure",
+      "spell": 3365,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "its loot is shown",
+      "actor": "p",
+      "metric": "loot_count",
+      "min": 1,
+      "within_ms": 3000
+    }
+  ]
+}

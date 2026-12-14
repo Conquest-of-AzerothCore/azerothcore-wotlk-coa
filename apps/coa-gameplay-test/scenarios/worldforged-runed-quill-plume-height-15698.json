@@ -1,0 +1,91 @@
+{
+  "schema": 1,
+  "name": "Worldforged Runed Quill Plume lies on the ground instead of in it (#15698)",
+  "contract": "#15698 reported the Alterac Mountains quill pickup (entry 95534 Runed Quill Plume, guid 6940438) clipped into the ground. Its origin was at the terrain height (42.269), but the quill model hangs 0.249 yd below its origin. The fix raises it by that drop to 42.518. Expected: the origin is about 0.25 yd above the ground and the pickup opens.",
+  "timeout_ms": 60000,
+  "location": {
+    "map": 0,
+    "x": 118.9,
+    "y": 254.3,
+    "z": 42.8,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "SETUP: the pickup is in the area",
+      "metric": "nearby_gameobject_count",
+      "entry": 95534,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "DISCRIMINATING: the origin is raised by the quill's drop, not at the terrain height",
+      "metric": "spawn_ground_gap",
+      "min": 0.15,
+      "max": 0.5,
+      "guid": 6940438,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "the pickup is not under water",
+      "metric": "spawn_submerged",
+      "equals": 0,
+      "guid": 6940438,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 642,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "p",
+      "spell": 3365,
+      "target_gameobject": 95534
+    },
+    {
+      "action": "wait",
+      "ms": 5500
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "the pickup is within reach and opens",
+      "metric": "cast_failure",
+      "spell": 3365,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "its loot is shown",
+      "metric": "loot_count",
+      "min": 1,
+      "within_ms": 3000
+    }
+  ]
+}

@@ -88,7 +88,7 @@ struct npc_ascension_templar_hope : public ScriptedAI
         if (!who || !player)
             return;
         Unit* aimed = who->GetVictim();
-        if (player->GetSelectedUnit() == who || player->GetVictim() == who || aimed == me || aimed == player)
+        if (player->IsInCombatWith(who) || aimed == me || aimed == player)
             ScriptedAI::AttackStart(who);
     }
     void UpdateAI(uint32 diff) override
@@ -103,9 +103,14 @@ struct npc_ascension_templar_hope : public ScriptedAI
         if (Unit* target = me->GetVictim(); target && !player->IsValidAttackTarget(target))
             me->AttackStop();
         Unit* target = player->GetSelectedUnit();
-        if (!target || !player->IsValidAttackTarget(target) || !player->IsHostileTo(target))
+        if (!target || !player->IsValidAttackTarget(target) || !player->IsHostileTo(target) ||
+            !player->IsInCombatWith(target))
+        {
             target = player->GetVictim();
-        if (target && player->IsValidAttackTarget(target))
+            if (!target || !player->IsValidAttackTarget(target) || !player->IsInCombatWith(target))
+                target = nullptr;
+        }
+        if (target)
         {
             if (target != me->GetVictim())
                 AttackStart(target);

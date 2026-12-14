@@ -457,8 +457,8 @@ class npc_ascension_witch_doctor : public ScriptedAI
         if (!player->IsInCombat())
             return nullptr;
         Unit* target = player->GetSelectedUnit();
-        if (target && player->IsValidAttackTarget(target) && me->IsWithinDistInMap(target, 30.0f) &&
-            me->IsWithinLOSInMap(target))
+        if (target && player->IsValidAttackTarget(target) && player->IsInCombatWith(target) &&
+            me->IsWithinDistInMap(target, 30.0f) && me->IsWithinLOSInMap(target))
             return target;
         for (Unit* unit : Nearby(me, 30.0f))
             if (player->IsValidAttackTarget(unit) && player->IsInCombatWith(unit) && me->IsWithinLOSInMap(unit))

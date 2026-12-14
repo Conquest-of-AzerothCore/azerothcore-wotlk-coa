@@ -1,0 +1,112 @@
+{
+  "schema": 1,
+  "name": "Worldforged Crude Effigy stands at its realm dump spot (#15704)",
+  "contract": "#15704 reported the Crude Effigy pickup (entry 515384, guid 6940778) floating in a Hillsbrad field. 2026_09_23_05 moved it 18.7 yd to the realm map marker (-911.8, -965.4) and kept the realm dump height 31.29, 0.94 yd above the terrain there. The fix restores the realm dump spot (-905.912, -947.689, first pass 6900413), where that height is the live object's own. Expected: the pickup is at that spot, about 0.46 yd above the terrain, and opens.",
+  "timeout_ms": 60000,
+  "location": {
+    "map": 0,
+    "x": -904.0,
+    "y": -950.0,
+    "z": 31.0,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 1,
+      "level": 45
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "SETUP: the pickup is in the area",
+      "metric": "nearby_gameobject_count",
+      "entry": 515384,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "DISCRIMINATING: the pickup is at the realm dump spot, not 18.7 yd away",
+      "metric": "spawn_distance",
+      "x": -905.912,
+      "y": -947.689,
+      "z": 31.29,
+      "max": 0.3,
+      "guid": 6940778,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "DISCRIMINATING: the pickup is at its recorded height, not 0.94 yd up",
+      "metric": "spawn_ground_gap",
+      "min": 0.0,
+      "max": 0.6,
+      "guid": 6940778,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "the pickup has headroom",
+      "metric": "spawn_headroom",
+      "min": 5,
+      "guid": 6940778,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "the pickup is not under water",
+      "metric": "spawn_submerged",
+      "equals": 0,
+      "guid": 6940778,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 642,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "p",
+      "spell": 3365,
+      "target_gameobject": 515384
+    },
+    {
+      "action": "wait",
+      "ms": 5500
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "the pickup is within reach and opens",
+      "metric": "cast_failure",
+      "spell": 3365,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "its loot is shown",
+      "metric": "loot_count",
+      "min": 1,
+      "within_ms": 3000
+    }
+  ]
+}

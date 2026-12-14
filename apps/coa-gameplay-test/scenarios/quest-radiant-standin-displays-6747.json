@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "Radiance Town: the Radiant cult and the Radiant One Disguise use radiation-suit stand-ins (#6747)",
-  "contract": "The CoA displays 652021-652047 for Radiance Town (Coldridge Valley, quest 1660009) are missing from every client, so rev_20260925_10_coa_dunmorogh_radiance.sql gave the cult and the disguise looks plain villager stand-ins (3765/3766/6975/6921, 6936). The user approved inferred radiation-suit stand-ins on 2026-10-15, based on GO 520704 Radiant Helmet (diving helmet), the plate Radiant Armor Piece, the quest 1660008 helmet line and the Fanatic chat line about the stars. The disguise looks 161778-161781 and His Radiant Majesty 161775 each have one template model and must select 25525, 141780, 6982, 27657 and 10089 (scale 1.25); 161780 uses 6982 since #12624 because the client lacks the textures of 32697. Radiant Fanatic 161772 and Radiant Devotee 161786 pick one of four models at random; the Fanatic set starts at 6982 (gnome female suit since #11937) and the Devotee set runs from 6981 to 25525 (textured suits since #11424), while every old villager model is 6975 or lower. Radiant Guard 161773 keeps 6981/6982, which overlap its old set, so a random pick cannot tell them apart. This checks server display selection, not client rendering.",
+  "contract": "The CoA displays 652021-652047 for Radiance Town (Coldridge Valley, quest 1660009) are missing from every client, so rev_20260925_10_coa_dunmorogh_radiance.sql gave the cult and the disguise looks plain villager stand-ins (3765/3766/6975/6921, 6936). The user approved inferred radiation-suit stand-ins on 2026-10-15, based on GO 520704 Radiant Helmet (diving helmet), the plate Radiant Armor Piece, the quest 1660008 helmet line and the Fanatic chat line about the stars. The disguise looks 161778-161781 and His Radiant Majesty 161775 each have one template model and must select 141779, 141780, 6982, 6981 and 10089 (scale 1.25); 161780 uses 6982 since #12624, and the male looks 161778 and 161781 use the Radiant Guard stand-ins 141779 and 6981 since #14314 because the client lacks the textures of 32697. Radiant Fanatic 161772 and Radiant Devotee 161786 pick one of four models at random; the Fanatic set starts at 6982 (gnome female suit since #11937) and the Devotee set runs from 6981 to 25525 (textured suits since #11424), while every old villager model is 6975 or lower. Radiant Guard 161773 keeps 6981/6982, which overlap its old set, so a random pick cannot tell them apart. This checks server display selection, not client rendering.",
   "timeout_ms": 60000,
   "players": [
     {
@@ -20,14 +20,14 @@
   },
   "steps": [
     { "action": "wait", "label": "Let the player finish logging in", "ms": 2000 },
-    { "action": "assert", "label": "DISCRIMINATING: dwarf male disguise 161778 is the diving suit 25525, not villager 3765",
-      "actor": "hero", "metric": "creature_model_display", "entry": 161778, "equals": 25525 },
+    { "action": "assert", "label": "DISCRIMINATING: male disguise 161778 is the Radiant Guard suit 141779, not villager 3765 (#14314)",
+      "actor": "hero", "metric": "creature_model_display", "entry": 161778, "equals": 141779 },
     { "action": "assert", "label": "DISCRIMINATING: dwarf female disguise 161779 is the space suit 141780, not villager 3766",
       "actor": "hero", "metric": "creature_model_display", "entry": 161779, "equals": 141780 },
     { "action": "assert", "label": "DISCRIMINATING: gnome female disguise 161780 is the space suit 6982, not 6975 or the untextured 32697",
       "actor": "hero", "metric": "creature_model_display", "entry": 161780, "equals": 6982 },
-    { "action": "assert", "label": "DISCRIMINATING: gnome male disguise 161781 is the diving suit 27657, not 6921",
-      "actor": "hero", "metric": "creature_model_display", "entry": 161781, "equals": 27657 },
+    { "action": "assert", "label": "DISCRIMINATING: gnome male disguise 161781 is the Radiant Guard suit 6981, not 6921 (#14314)",
+      "actor": "hero", "metric": "creature_model_display", "entry": 161781, "equals": 6981 },
     { "action": "assert", "label": "DISCRIMINATING: His Radiant Majesty 161775 is the brass diving suit 10089, not 6936",
       "actor": "hero", "metric": "creature_model_display", "entry": 161775, "equals": 10089 },
     { "action": "assert", "label": "His Radiant Majesty keeps scale 1.25",

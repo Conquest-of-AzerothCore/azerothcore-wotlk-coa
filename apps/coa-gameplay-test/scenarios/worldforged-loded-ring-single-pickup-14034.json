@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "name": "Worldforged Loded Ring has one pickup, at the end of Boulder Lode Mine (#14034)",
+  "contract": "#14034 reported the Loded Ring pickup (gameobject entry 1345086) twice: guid 6941471 at the end of Boulder Lode Mine and guid 6941916 on the mountain above it (1406.31, -3443.02, 189.124). Every archive records the ring in the mine. rev_20261213_53 deletes 6941916. Expected: only 6941471 is spawned, and it opens with loot.",
+  "timeout_ms": 60000,
+  "location": {
+    "map": 1,
+    "x": 1399.6,
+    "y": -3408.7,
+    "z": 93.0,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 1,
+      "level": 30
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the mine-end pickup is spawned",
+      "actor": "p",
+      "metric": "spawn_active",
+      "spawn": 6941471,
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the surface duplicate above the mine is gone",
+      "actor": "p",
+      "metric": "spawn_active",
+      "spawn": 6941916,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "one Loded Ring pickup is in the area",
+      "actor": "p",
+      "metric": "nearby_gameobject_count",
+      "entry": 1345086,
+      "equals": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 642,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "p",
+      "spell": 3365,
+      "target_gameobject": 1345086
+    },
+    {
+      "action": "wait",
+      "ms": 5500
+    },
+    {
+      "action": "assert",
+      "label": "the pickup is within reach and opens",
+      "actor": "p",
+      "metric": "cast_failure",
+      "spell": 3365,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "its loot is shown",
+      "actor": "p",
+      "metric": "loot_count",
+      "min": 1,
+      "within_ms": 3000
+    }
+  ]
+}

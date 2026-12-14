@@ -1,0 +1,266 @@
+{
+  "schema": 1,
+  "name": "Disenchant: low-level uncommon and rare Worldforged items can be disenchanted (#11369)",
+  "contract": "Low-level Worldforged pickups show 'Disenchanting requires Enchanting' (the live item cache sends RequiredDisenchantSkill 1, rare 25) but kept DisenchantID 0, so Disenchant failed with 'Item cannot be disenchanted'. Like the Worldforged Patrolman's Sword 450659 (#11800), uncommon weapons now use bracket 21 (Lesser Magic Essence 10938 or Strange Dust 10940, one or two), uncommon armor bracket 1 (the same items), and rare items of item level 25 or less bracket 41 (exactly one Small Glimmering Shard 10978). A character with Enchanting 300 disenchants one item of each group: the uncommon weapon Slayer's Claymore 354473 (item level 6), the uncommon boots Frostwalker Boots 450238 (8), the rare wand Thunderfall Wand 450525 (11) and the rare ring Lost Adventurer's Ring 450240 (8). Each opens a loot window with one item from its bracket, and closing it consumes the item.",
+  "players": [
+    {
+      "id": "enchanter",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "location": {
+    "map": 0,
+    "x": -8949.95,
+    "y": -132.493,
+    "z": 83.5312,
+    "o": 0
+  },
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "set_skill",
+      "actor": "enchanter",
+      "skill": 333,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "learn",
+      "actor": "enchanter",
+      "spell": 13262
+    },
+    {
+      "action": "add_item",
+      "actor": "enchanter",
+      "item": 354473
+    },
+    {
+      "action": "cast",
+      "label": "Disenchant Slayer's Claymore 354473",
+      "actor": "enchanter",
+      "spell": 13262,
+      "target_item": 354473
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Slayer's Claymore 354473 opens a disenchant loot window with one item",
+      "actor": "enchanter",
+      "metric": "loot_count",
+      "equals": 1,
+      "within_ms": 6000
+    },
+    {
+      "action": "assert",
+      "label": "Slayer's Claymore 354473 drops from its bracket",
+      "actor": "enchanter",
+      "metric": "loot_entry",
+      "min": 10938,
+      "max": 10940
+    },
+    {
+      "action": "assert",
+      "label": "Slayer's Claymore 354473 does not drop Greater Magic Essence",
+      "actor": "enchanter",
+      "metric": "loot_count",
+      "item": 10939,
+      "equals": 0
+    },
+    {
+      "action": "collect_loot",
+      "actor": "enchanter"
+    },
+    {
+      "action": "assert",
+      "label": "Slayer's Claymore 354473 gives the bracket's stack size",
+      "actor": "enchanter",
+      "metric": "loot_received",
+      "min": 1,
+      "max": 2
+    },
+    {
+      "action": "close_loot",
+      "actor": "enchanter"
+    },
+    {
+      "action": "assert",
+      "label": "closing the loot window consumes Slayer's Claymore 354473",
+      "actor": "enchanter",
+      "metric": "item_count",
+      "item": 354473,
+      "equals": 0,
+      "within_ms": 2000
+    },
+    {
+      "action": "add_item",
+      "actor": "enchanter",
+      "item": 450238
+    },
+    {
+      "action": "cast",
+      "label": "Disenchant Frostwalker Boots 450238",
+      "actor": "enchanter",
+      "spell": 13262,
+      "target_item": 450238
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Frostwalker Boots 450238 opens a disenchant loot window with one item",
+      "actor": "enchanter",
+      "metric": "loot_count",
+      "equals": 1,
+      "within_ms": 6000
+    },
+    {
+      "action": "assert",
+      "label": "Frostwalker Boots 450238 drops from its bracket",
+      "actor": "enchanter",
+      "metric": "loot_entry",
+      "min": 10938,
+      "max": 10940
+    },
+    {
+      "action": "assert",
+      "label": "Frostwalker Boots 450238 does not drop Greater Magic Essence",
+      "actor": "enchanter",
+      "metric": "loot_count",
+      "item": 10939,
+      "equals": 0
+    },
+    {
+      "action": "collect_loot",
+      "actor": "enchanter"
+    },
+    {
+      "action": "assert",
+      "label": "Frostwalker Boots 450238 gives the bracket's stack size",
+      "actor": "enchanter",
+      "metric": "loot_received",
+      "min": 1,
+      "max": 2
+    },
+    {
+      "action": "close_loot",
+      "actor": "enchanter"
+    },
+    {
+      "action": "assert",
+      "label": "closing the loot window consumes Frostwalker Boots 450238",
+      "actor": "enchanter",
+      "metric": "item_count",
+      "item": 450238,
+      "equals": 0,
+      "within_ms": 2000
+    },
+    {
+      "action": "add_item",
+      "actor": "enchanter",
+      "item": 450525
+    },
+    {
+      "action": "cast",
+      "label": "Disenchant Thunderfall Wand 450525",
+      "actor": "enchanter",
+      "spell": 13262,
+      "target_item": 450525
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Thunderfall Wand 450525 opens a disenchant loot window with one item",
+      "actor": "enchanter",
+      "metric": "loot_count",
+      "equals": 1,
+      "within_ms": 6000
+    },
+    {
+      "action": "assert",
+      "label": "Thunderfall Wand 450525 drops from its bracket",
+      "actor": "enchanter",
+      "metric": "loot_entry",
+      "min": 10978,
+      "max": 10978
+    },
+    {
+      "action": "collect_loot",
+      "actor": "enchanter"
+    },
+    {
+      "action": "assert",
+      "label": "Thunderfall Wand 450525 gives the bracket's stack size",
+      "actor": "enchanter",
+      "metric": "loot_received",
+      "min": 1,
+      "max": 1
+    },
+    {
+      "action": "close_loot",
+      "actor": "enchanter"
+    },
+    {
+      "action": "assert",
+      "label": "closing the loot window consumes Thunderfall Wand 450525",
+      "actor": "enchanter",
+      "metric": "item_count",
+      "item": 450525,
+      "equals": 0,
+      "within_ms": 2000
+    },
+    {
+      "action": "add_item",
+      "actor": "enchanter",
+      "item": 450240
+    },
+    {
+      "action": "cast",
+      "label": "Disenchant Lost Adventurer's Ring 450240",
+      "actor": "enchanter",
+      "spell": 13262,
+      "target_item": 450240
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Lost Adventurer's Ring 450240 opens a disenchant loot window with one item",
+      "actor": "enchanter",
+      "metric": "loot_count",
+      "equals": 1,
+      "within_ms": 6000
+    },
+    {
+      "action": "assert",
+      "label": "Lost Adventurer's Ring 450240 drops from its bracket",
+      "actor": "enchanter",
+      "metric": "loot_entry",
+      "min": 10978,
+      "max": 10978
+    },
+    {
+      "action": "collect_loot",
+      "actor": "enchanter"
+    },
+    {
+      "action": "assert",
+      "label": "Lost Adventurer's Ring 450240 gives the bracket's stack size",
+      "actor": "enchanter",
+      "metric": "loot_received",
+      "min": 1,
+      "max": 1
+    },
+    {
+      "action": "close_loot",
+      "actor": "enchanter"
+    },
+    {
+      "action": "assert",
+      "label": "closing the loot window consumes Lost Adventurer's Ring 450240",
+      "actor": "enchanter",
+      "metric": "item_count",
+      "item": 450240,
+      "equals": 0,
+      "within_ms": 2000
+    }
+  ]
+}

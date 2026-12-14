@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "name": "Primalist Mend Animal Spirit: the heal adds 109% spell power and 81% attack power over five ticks",
+  "contract": [
+    "Owner ruling 2026-12-13: Mend Animal Spirit 570335 (a 15-second periodic heal on the pet, ticking every 3",
+    "seconds, so five ticks) adds 109% spell power and 81% attack power over the whole heal. The spell_bonus_data row",
+    "carries the per-tick share, dot_bonus 0.218 and ap_dot_bonus 0.162; the client's EffectBonusMultiplier is 0, so",
+    "before the row neither term existed. SpellLevel 10 with MaxLevel 0 carries no low-level penalty. The periodic",
+    "native healing read on a fixed base of 1000 is (1000 + terms) x the healing done multipliers. The Primalist class",
+    "tuning 887019 leaves healing alone (Effect[2] aura 136, BasePoints -1 + DieSides 1 = 0%). +1000 spell power (QA",
+    "Test +1000 SP 10030, all schools) adds 217 or 218 per tick; +1000 melee attack power (Heaven's Blessing 18787",
+    "forced to 1000) adds 161 or 162. Each band allows one more point of float rounding. Before the row both deltas",
+    "were 0."
+  ],
+  "timeout_ms": 60000,
+  "players": [
+    {
+      "id": "primalist",
+      "race": 1,
+      "class": 31,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let level scaling settle",
+      "ms": 3000
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_healing_done",
+      "spell": 570335,
+      "target": "primalist",
+      "periodic": true,
+      "save_as": "mend_base"
+    },
+    {
+      "action": "set_aura",
+      "actor": "primalist",
+      "spell": 10030,
+      "stacks": 1,
+      "amount": 1000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: QA Test +1000 SP 10030 gives 1000 more Nature spell power",
+      "actor": "primalist",
+      "metric": "spell_power",
+      "school": 3,
+      "min": 999.5,
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: +1000 spell power adds 21.8% to each Mend Animal Spirit tick",
+      "actor": "primalist",
+      "metric": "spell_healing_done",
+      "spell": 570335,
+      "target": "primalist",
+      "periodic": true,
+      "relative_to": "mend_base",
+      "min": 216,
+      "max": 219
+    },
+    {
+      "action": "set_aura",
+      "actor": "primalist",
+      "spell": 10030,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "primalist",
+      "spell": 18787,
+      "stacks": 1,
+      "amount": 1000
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: +1000 attack power adds 16.2% to each Mend Animal Spirit tick",
+      "actor": "primalist",
+      "metric": "spell_healing_done",
+      "spell": 570335,
+      "target": "primalist",
+      "periodic": true,
+      "relative_to": "mend_base",
+      "min": 160,
+      "max": 163,
+      "within_ms": 1500
+    },
+    {
+      "action": "set_aura",
+      "actor": "primalist",
+      "spell": 18787,
+      "stacks": 0
+    }
+  ]
+}

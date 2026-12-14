@@ -507,7 +507,10 @@ struct npc_ascension_animated_blood : public ScriptedAI
         Unit* owner = summoner ? summoner->ToUnit() : nullptr;
         if (!owner || !owner->IsInCombat())
             return;
-        if (Unit* target = owner->GetVictim(); target && me->CanStartAttack(target, true))
+        Unit* target = owner->GetVictim();
+        if (!target || (owner->IsPlayer() && !owner->IsInCombatWith(target)))
+            target = owner->getAttackerForHelper();
+        if (target && me->CanStartAttack(target, true))
             AttackStart(target);
     }
 
@@ -879,7 +882,7 @@ class aura_ascension_bloodmage_blood_scent : public AuraScript
         PreventDefaultAction();
         if (int32 amount = BloodmageProcShare(effect, event))
             GetTarget()->CastCustomSpell(SPELL_BLOOD_SCENT_LEECH, SPELLVALUE_BASE_POINT0, amount,
-                event.GetActionTarget(), TRIGGERED_FULL_MASK);
+                event.GetActionTarget(), TRIGGERED_FULL_MASK, nullptr, effect);
     }
 
     void Register() override
@@ -1698,6 +1701,30 @@ class spell_ascension_bloodmage_lunge : public SpellScript
     }
 };
 
+constexpr size_t MaxBloodOrbs = 6;
+std::mutex BloodOrbMutex;
+std::unordered_map<ObjectGuid, std::vector<ObjectGuid>> ActiveBloodOrbs;
+
+bool IsLiveBloodOrb(Creature* creature, ObjectGuid ownerGuid)
+{
+    TempSummon const* temp = creature ? creature->ToTempSummon() : nullptr;
+    return temp && creature->IsInWorld() && creature->IsAlive() &&
+        temp->GetSummonType() != TEMPSUMMON_DESPAWNED &&
+        creature->GetEntry() == NPC_BLOOD_ORB && creature->GetOwnerGUID() == ownerGuid;
+}
+
+class bloodmage_blood_orb_lifecycle : public PlayerScript
+{
+public:
+    bloodmage_blood_orb_lifecycle() : PlayerScript("bloodmage_blood_orb_lifecycle", {PLAYERHOOK_ON_LOGOUT}) { }
+
+    void OnPlayerLogout(Player* player) override
+    {
+        std::lock_guard<std::mutex> lock(BloodOrbMutex);
+        ActiveBloodOrbs.erase(player->GetGUID());
+    }
+};
+
 class spell_ascension_bloodmage_blood_orb_spawn : public SpellScript
 {
     PrepareSpellScript(spell_ascension_bloodmage_blood_orb_spawn);
@@ -1710,12 +1737,51 @@ class spell_ascension_bloodmage_blood_orb_spawn : public SpellScript
         if (!player || duration <= 0)
             return;
 
+        ObjectGuid const ownerGuid = player->GetGUID();
+        std::vector<ObjectGuid> tracked;
+        {
+            std::lock_guard<std::mutex> lock(BloodOrbMutex);
+            auto itr = ActiveBloodOrbs.find(ownerGuid);
+            if (itr != ActiveBloodOrbs.end())
+                tracked = itr->second;
+        }
+
+        std::vector<Creature*> liveOrbs;
+        liveOrbs.reserve(tracked.size() + 1);
+        for (ObjectGuid guid : tracked)
+            if (Creature* creature = ObjectAccessor::GetCreature(*player, guid))
+                if (IsLiveBloodOrb(creature, ownerGuid))
+                    liveOrbs.push_back(creature);
+
         player->ApplySpellMod(GetSpellInfo()->Id, SPELLMOD_DURATION, duration);
         Position const position =
             player->GetRandomPoint(*player, GetSpellInfo()->Effects[index].CalcRadius(player));
         if (TempSummon* orb = player->SummonCreature(NPC_BLOOD_ORB, position, TEMPSUMMON_TIMED_DESPAWN,
             uint32(duration)))
+        {
+            orb->SetOwnerGUID(ownerGuid);
             orb->SetUInt32Value(UNIT_CREATED_BY_SPELL, GetSpellInfo()->Id);
+            if (IsLiveBloodOrb(orb, ownerGuid))
+                liveOrbs.push_back(orb);
+        }
+
+        while (liveOrbs.size() > MaxBloodOrbs)
+        {
+            liveOrbs.front()->DespawnOrUnsummon();
+            liveOrbs.erase(liveOrbs.begin());
+        }
+
+        std::vector<ObjectGuid> kept;
+        kept.reserve(liveOrbs.size());
+        for (Creature* creature : liveOrbs)
+            if (IsLiveBloodOrb(creature, ownerGuid))
+                kept.push_back(creature->GetGUID());
+
+        std::lock_guard<std::mutex> lock(BloodOrbMutex);
+        if (player->IsInWorld() && !kept.empty())
+            ActiveBloodOrbs[ownerGuid] = std::move(kept);
+        else
+            ActiveBloodOrbs.erase(ownerGuid);
     }
 
     void Register() override
@@ -2340,7 +2406,8 @@ public:
             info->Effects[EFFECT_0].Effect == SPELL_EFFECT_HEALTH_LEECH)
         {
             info->AscensionInheritsResolvedAmount = true;
-            info->AttributesEx3 |= SPELL_ATTR3_IGNORE_CASTER_MODIFIERS;
+            info->AscensionInheritsPowerScaling = true;
+            info->AttributesEx3 |= SPELL_ATTR3_IGNORE_CASTER_MODIFIERS | SPELL_ATTR3_SUPPRESS_CASTER_PROCS;
         }
 
         if (info->Id == SPELL_ATHERANNS_ANGUISH && info->Effects[EFFECT_1].IsAura(SPELL_AURA_SCHOOL_ABSORB) &&
@@ -2570,6 +2637,7 @@ void AddSC_AscensionBloodmageTalents()
     new bloodmage_hunter_and_hunted_casts();
     new bloodmage_nightmare_casts();
     new bloodmage_blood_constructor();
+    new bloodmage_blood_orb_lifecycle();
     new bloodmage_talent_contracts();
     RegisterSpellScript(spell_ascension_bloodmage_sanguine_rupture);
     RegisterSpellScript(spell_ascension_animated_blood);

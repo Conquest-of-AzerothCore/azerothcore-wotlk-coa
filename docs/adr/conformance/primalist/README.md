@@ -29,6 +29,7 @@ never renumbered once published. Decisions that bind every class stay in `docs/a
 | [0020](0020-primalist-ledger-alignment-for-corrected-texts.md) | Primalist ledger alignment for the corrected client texts | accepted |
 | [0021](0021-owner-ruling-od-16-earthmaker-keeps-its-four-spell-subset.md) | Owner ruling OD-16: Earthmaker keeps its four-spell subset | accepted |
 | [0022](0022-primalist-fix-wave-ledger-completion.md) | Primalist fix-wave ledger completion | accepted |
+| [0023](0023-owner-rulings-pet-lithic-lance-primal-rush-and-mend-scaling.md) | Owner rulings: pet, Lithic Lance, Primal Rush and Mend Animal Spirit scaling | accepted |
 
 ## Count of record
 

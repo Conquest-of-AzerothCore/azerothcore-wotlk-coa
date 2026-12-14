@@ -1,0 +1,103 @@
+{
+  "schema": 1,
+  "name": "Raided Cadaver lies at its realm-dump spot on the gentler slope (#14377)",
+  "contract": "#14377 reported the Raided Cadaver (gameobject 254343, guid 6940963, item 415119) clipping and not aligned with the floor. 2026_09_23_05_worldforged_map.sql moved it 4.4 yd to the realm-map marker (-14220.7, 124.8) on a slope that rises 1.8 yd under the flat skeleton; #10155 only raised its origin to 10.456. The first-pass realm-dump row 6900128 and four AscensionDB sightings put it at (-14217.5, 127.783, 8.61), where the origin is on the terrain and the slope under it is about 1.0 yd.",
+  "timeout_ms": 60000,
+  "location": {
+    "map": 0,
+    "x": -14219.0,
+    "y": 126.0,
+    "z": 9.51,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 12,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Raided Cadaver is spawned in the area",
+      "actor": "p",
+      "metric": "nearby_gameobject_count",
+      "entry": 254343,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: cadaver lies at its realm-dump spot instead of 4.75 yd away at the map marker",
+      "actor": "p",
+      "metric": "spawn_distance",
+      "x": -14217.5,
+      "y": 127.783,
+      "z": 8.61,
+      "max": 0.3,
+      "guid": 6940963,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "assert",
+      "label": "cadaver origin rests on the terrain",
+      "actor": "p",
+      "metric": "spawn_ground_gap",
+      "guid": 6940963,
+      "spawn_type": "gameobject",
+      "min": -0.3,
+      "max": 0.3
+    },
+    {
+      "action": "assert",
+      "label": "cadaver is not underwater",
+      "actor": "p",
+      "metric": "spawn_submerged",
+      "guid": 6940963,
+      "spawn_type": "gameobject",
+      "equals": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 642,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "p",
+      "spell": 3365,
+      "target_gameobject": 254343
+    },
+    {
+      "action": "wait",
+      "ms": 5500
+    },
+    {
+      "action": "assert",
+      "label": "pickup opens cleanly",
+      "actor": "p",
+      "metric": "cast_failure",
+      "spell": 3365,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "pickup yields its loot",
+      "actor": "p",
+      "metric": "loot_count",
+      "min": 1,
+      "within_ms": 3000
+    }
+  ]
+}

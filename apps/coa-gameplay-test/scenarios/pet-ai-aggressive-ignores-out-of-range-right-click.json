@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "name": "PetAI Aggressive stance ignores distant right-clicks while pulling nearby hostiles",
+  "contract": [
+    "In Aggressive stance (REACT_AGGRESSIVE), PetAI must not pull a distant target 35 yards away (outside aggro radius) merely because the player right-clicked it out of melee range.",
+    "Once the owner moves within 12 yards of that same hostile mob, the Aggressive pet autonomously engages it."
+  ],
+  "timeout_ms": 90000,
+  "location": { "map": 1, "x": -2712.6, "y": 19.0, "z": 14.5, "o": 0 },
+  "players": [
+    {
+      "id": "t",
+      "race": 1,
+      "class": 28,
+      "level": 80,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "far_hostile",
+      "owner": "t",
+      "entry": 36,
+      "faction": 128,
+      "level": 80,
+      "health": 1000000,
+      "distance": 35,
+      "reaction": 1,
+      "stationary": true
+    }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let spawn AI and level scaling settle", "ms": 3000 },
+    { "action": "learn", "actor": "t", "spell": 803405 },
+    { "action": "cast", "label": "Build: Mechano-Bear", "actor": "t", "spell": 803405 },
+    { "action": "assert", "label": "SETUP: Mechano-Bear is out", "actor": "t", "metric": "pet_entry", "equals": 60671, "within_ms": 9000 },
+    { "action": "pet_stance", "label": "Set pet to Aggressive stance", "actor": "t", "stance": 2 },
+    { "action": "wait", "ms": 2000 },
+    { "action": "assert", "label": "SETUP: pet is in Aggressive stance", "actor": "t", "metric": "pet_react_state", "equals": 2 },
+    { "action": "snapshot", "actor": "far_hostile", "metric": "health", "save_as": "h0" },
+    { "action": "snapshot", "actor": "t", "metric": "pet_melee_swings", "save_as": "swings0" },
+    { "action": "attack", "label": "Right-click distant hostile 35 yards away outside aggro radius", "actor": "t", "target": "far_hostile" },
+    { "action": "wait", "ms": 4000 },
+    { "action": "assert", "label": "DISCRIMINATING: Aggressive pet does not pull distant right-clicked hostile", "actor": "far_hostile", "metric": "combat", "equals": 0 },
+    { "action": "assert", "label": "DISCRIMINATING: distant hostile is untouched", "actor": "far_hostile", "metric": "health", "relative_to": "h0", "equals": 0 },
+    { "action": "assert", "label": "DISCRIMINATING: pet stays beside owner", "actor": "t", "metric": "pet_distance", "max": 8 },
+    { "action": "stop_attack", "actor": "t" },
+    {
+      "action": "teleport",
+      "label": "Move within 12 yards of the hostile mob without attacking",
+      "actor": "t",
+      "map": 1,
+      "x": -2689.6,
+      "y": 19.0,
+      "z": 14.5,
+      "o": 0
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Aggressive pet autonomously engages nearby hostile inside aggro radius",
+      "actor": "t",
+      "metric": "pet_melee_swings",
+      "relative_to": "swings0",
+      "min": 1,
+      "within_ms": 8000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: hostile enters combat",
+      "actor": "far_hostile",
+      "metric": "combat",
+      "equals": 1,
+      "within_ms": 3000
+    }
+  ]
+}

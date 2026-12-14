@@ -50,11 +50,11 @@ unsigned HealingPower(Unit const* caster)
     return EquippedPower(player);
 }
 
-uint32 Damage(Unit* target, Unit* attacker, uint32 amount)
+uint32 Damage(Unit* target, Unit* attacker, uint32 amount, SpellInfo const* spell = nullptr)
 {
     if (!enabled.load() || !target || !attacker || target == attacker || !amount)
         return amount;
-    Player const* source = attacker->ToPlayer();
+    Player const* source = (spell && spell->AscensionInheritsPowerScaling) ? nullptr : attacker->ToPlayer();
     Player const* recipient = target->ToPlayer();
     if (source && (recipient || (!target->GetCharmerOrOwnerPlayerOrPlayerItself() && HighRiskWorld(source))))
         amount = Scale(amount, EquippedPower(source), 5);
@@ -86,18 +86,17 @@ public:
         amount = Damage(target, attacker, amount);
     }
 
-    void ModifySpellDamageTaken(Unit* target, Unit* attacker, int32& amount, SpellInfo const*) override
+    void ModifySpellDamageTaken(Unit* target, Unit* attacker, int32& amount, SpellInfo const* spell) override
     {
         if (amount > 0)
-            amount = int32(Damage(target, attacker, uint32(amount)));
+            amount = int32(Damage(target, attacker, uint32(amount), spell));
     }
 
     void ModifyPeriodicDamageAurasTick(Unit* target, Unit* attacker, uint32& amount,
         SpellInfo const* spell) override
     {
-        if (spell && !spell->IsPositive() && !spell->HasAura(SPELL_AURA_PERIODIC_DAMAGE_PERCENT) &&
-            !spell->AscensionInheritsPowerScaling)
-            amount = Damage(target, attacker, amount);
+        if (spell && !spell->IsPositive() && !spell->HasAura(SPELL_AURA_PERIODIC_DAMAGE_PERCENT))
+            amount = Damage(target, attacker, amount, spell);
     }
 
     void OnBeforeHealAbsorb(HealInfo& healInfo) override

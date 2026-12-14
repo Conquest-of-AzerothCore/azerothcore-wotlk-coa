@@ -26,7 +26,8 @@ constexpr uint32 SpiderlingEntry = 999298;
 constexpr uint32 ScarabEntry = 999299;
 Unit* OwnerTarget(Player* player)
 {
-    if (Unit* victim = player->GetVictim(); victim && victim->IsAlive() && player->IsValidAttackTarget(victim))
+    if (Unit* victim = player->GetVictim(); victim && victim->IsAlive() && player->IsValidAttackTarget(victim) &&
+        player->IsInCombatWith(victim))
         return victim;
     Unit* selected = player->GetSelectedUnit();
     return selected && selected->IsAlive() && player->IsValidAttackTarget(selected) &&
@@ -213,7 +214,10 @@ struct npc_ascension_venomancer_summon : public ScriptedAI
                 if (Unit* assisted = OwnerTarget(player))
                     target = assisted;
             if (!target || !target->IsAlive() || !player->IsValidAttackTarget(target))
-                target = player->GetVictim();
+            {
+                Unit* victim = player->GetVictim();
+                target = victim && player->IsInCombatWith(victim) ? victim : nullptr;
+            }
             if (me->GetEntry() == BroodTrapEntry)
             {
                 for (Unit* enemy : Nearby(me,3))

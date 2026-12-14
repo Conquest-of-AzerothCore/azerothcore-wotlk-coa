@@ -373,6 +373,25 @@ class aura_ascension_reborn_dark_apotheosis : public AuraScript
     }
 };
 
+constexpr int32 PUSHBACK_IMMUNITY_PCT = 100;
+
+class AscensionWarcraftRebornDarkApotheosisPushback final : public GlobalScript
+{
+public:
+    AscensionWarcraftRebornDarkApotheosisPushback() : GlobalScript("AscensionWarcraftRebornDarkApotheosisPushback",
+        { GLOBALHOOK_ON_LOAD_SPELL_CUSTOM_ATTR }) { }
+
+    void OnLoadSpellCustomAttr(SpellInfo* info) override
+    {
+        if (info->Id != DARK_APOTHEOSIS_PASSIVES[1] || !info->Effects[EFFECT_1].IsAura(SPELL_AURA_DUMMY))
+            return;
+        SpellEffectInfo& pushback = info->Effects[EFFECT_1];
+        pushback.ApplyAuraName = SPELL_AURA_REDUCE_PUSHBACK;
+        pushback.BasePoints = PUSHBACK_IMMUNITY_PCT - 1;
+        pushback.DieSides = 1;
+    }
+};
+
 class AscensionWarcraftRebornPlayer final : public PlayerScript
 {
 public:
@@ -526,6 +545,7 @@ void AddAscensionWarcraftRebornScripts()
     RegisterSpellScript(spell_ascension_reborn_proc_trigger_spell);
     new AscensionWarcraftReborn::AscensionWarcraftRebornPlayer();
     new AscensionWarcraftReborn::AscensionWarcraftRebornWorld();
+    new AscensionWarcraftReborn::AscensionWarcraftRebornDarkApotheosisPushback();
     RegisterSpellScriptWithArgs(AscensionWarcraftReborn::spell_ascension_reborn_dark_apotheosis_only,
         "spell_ascension_reborn_dark_apotheosis_only");
     RegisterSpellScriptWithArgs(AscensionWarcraftReborn::aura_ascension_reborn_dark_apotheosis,

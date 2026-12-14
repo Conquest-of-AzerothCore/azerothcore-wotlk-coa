@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "name": "Worldforged Gnoll Subjugator and Ravenous Eye stand only in Silverpine Forest (#15144)",
+  "contract": "#15144 reported the level-17 Worldforged pickups Gnoll Subdue Wand (90312, guid 6940556) and Cursed Fang Remains (90314, guid 6940934) in Swamp of Sorrows. rev_20261014_95 put them there from SwampOfSorrows LootCollector pins that copy the Silverpine pins' map coordinates. The AscensionDB catalogue has both objects only in Silverpine, where guids 6942549 and 6942551 stand. Expected: no pickup of either entry in the Swamp; the Silverpine spawns remain.",
+  "timeout_ms": 60000,
+  "location": { "map": 0, "x": -9978.5, "y": -3717.6, "z": 24.0, "o": 0 },
+  "players": [ { "id": "p", "race": 1, "class": 1, "level": 20 } ],
+  "steps": [
+    { "action": "set_phase", "actor": "p", "value": 1 },
+    { "action": "wait", "ms": 3000 },
+    { "action": "assert", "label": "DISCRIMINATING: the Swamp Gnoll Subdue Wand copy is gone", "actor": "p", "metric": "spawn_active", "spawn": 6940556, "equals": 0 },
+    { "action": "assert", "label": "DISCRIMINATING: the Swamp Cursed Fang Remains copy is gone", "actor": "p", "metric": "spawn_active", "spawn": 6940934, "equals": 0 },
+    { "action": "assert", "label": "DISCRIMINATING: neither pickup is in the Swamp area", "actor": "p", "metric": "nearby_gameobject_count", "entries": [90312, 90314], "equals": 0 },
+    { "action": "teleport", "actor": "p", "map": 0, "x": 1014.1, "y": 725.6, "z": 60.6, "o": 0 },
+    { "action": "wait", "ms": 3000 },
+    { "action": "assert", "label": "SETUP: the Silverpine Gnoll Subdue Wand stands", "actor": "p", "metric": "spawn_active", "spawn": 6942549, "equals": 1, "within_ms": 5000 },
+    { "action": "assert", "label": "SETUP: the Silverpine Cursed Fang Remains stands", "actor": "p", "metric": "spawn_active", "spawn": 6942551, "equals": 1, "within_ms": 5000 }
+  ]
+}

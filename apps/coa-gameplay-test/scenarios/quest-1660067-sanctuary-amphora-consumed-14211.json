@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "name": "Amphora of Sacred Water: filling the Empty Sanctuary Amphora uses it up (#14211)",
+  "contract": [
+    "#14211: after Collect Water (256898) filled the Empty Sanctuary Amphora (558971), the empty one stayed in the bags",
+    "beside the Full Sanctuary Amphora (558972). The quest gives the empty amphora as its StartItem, and a fill must",
+    "replace it: one full amphora and no empty one, as the Razor Hill pitcher 558973 does (#8507)."
+  ],
+  "timeout_ms": 60000,
+  "location": {
+    "map": 1,
+    "x": -2983.53,
+    "y": 9.11,
+    "z": 190.0,
+    "o": 0
+  },
+  "players": [
+    { "id": "p", "race": 6, "class": 1, "level": 9 }
+  ],
+  "steps": [
+    { "action": "set_phase", "label": "join the world phase the water trigger is spawned in", "actor": "p", "value": 1 },
+    { "action": "wait", "label": "Let the grid load", "ms": 3000 },
+    { "action": "prepare_quest", "label": "Fixture: on Amphora of Sacred Water, objectives not done", "actor": "p", "quest": 1660067, "complete": false },
+    { "action": "destroy_item", "label": "Fixture: drop a full amphora the quest fixture may grant", "actor": "p", "item": 558972 },
+    { "action": "assert", "label": "SETUP: the quest gives the empty amphora", "actor": "p", "metric": "item_count", "item": 558971, "equals": 1 },
+    { "action": "assert", "label": "SETUP: no full amphora yet", "actor": "p", "metric": "item_count", "item": 558972, "equals": 0 },
+    { "action": "assert", "label": "SETUP: the water trigger is within reach", "actor": "p", "metric": "nearby_creature_count", "entry": 162949, "min": 1 },
+    { "action": "use_item", "label": "fill the empty amphora at the water", "actor": "p", "item": 558971, "spell": 256898 },
+    { "action": "assert", "label": "the fill gives one full amphora", "actor": "p", "metric": "item_count", "item": 558972, "equals": 1, "within_ms": 6000 },
+    { "action": "assert", "label": "DISCRIMINATING: the empty amphora was used up by the fill", "actor": "p", "metric": "item_count", "item": 558971, "equals": 0 }
+  ]
+}

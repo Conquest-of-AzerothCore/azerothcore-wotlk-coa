@@ -1,0 +1,103 @@
+{
+  "schema": 1,
+  "name": "Worldforged Undelivered Package rests at its realm dump spot (#15588)",
+  "contract": "#15588 reported the Undelivered Package pickup (entry 95796, guid 6941040) floating in The Hinterlands. It stood at the realm map marker (-355.9, -4616.5) with the realm dump's height 8.255, 0.58 yd above the terrain there. The fix restores the realm dump x/y (row 6901208), where that height is the ground. Expected: the pickup is at that spot, on the ground, and opens.",
+  "timeout_ms": 60000,
+  "location": {
+    "map": 0,
+    "x": -346.879,
+    "y": -4600.48,
+    "z": 8.8,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "SETUP: the pickup is in the area",
+      "metric": "nearby_gameobject_count",
+      "entry": 95796,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "DISCRIMINATING: the pickup is at the realm dump spot, not 17.9 yd away",
+      "metric": "spawn_distance",
+      "x": -347.879,
+      "y": -4600.48,
+      "z": 8.255,
+      "max": 0.3,
+      "guid": 6941040,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "the pickup rests on the ground",
+      "metric": "spawn_ground_gap",
+      "min": -0.35,
+      "max": 0.35,
+      "guid": 6941040,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "the pickup is not under water",
+      "metric": "spawn_submerged",
+      "equals": 0,
+      "guid": 6941040,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 642,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "p",
+      "spell": 3365,
+      "target_gameobject": 95796
+    },
+    {
+      "action": "wait",
+      "ms": 5500
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "the pickup is within reach and opens",
+      "metric": "cast_failure",
+      "spell": 3365,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "its loot is shown",
+      "metric": "loot_count",
+      "min": 1,
+      "within_ms": 3000
+    }
+  ]
+}

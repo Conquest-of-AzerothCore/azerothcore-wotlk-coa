@@ -80,9 +80,12 @@ struct npc_wildcard_nether_portal_demon : public ScriptedAI
         if (me->GetVictim())
             return;
         Unit* victim = owner->GetVictim();
+        if (victim && owner->IsPlayer() && !owner->IsInCombatWith(victim))
+            victim = nullptr;
         if (!victim)
             if (Player* player = owner->ToPlayer())
-                victim = player->GetSelectedUnit();
+                if (Unit* selected = player->GetSelectedUnit(); selected && player->IsInCombatWith(selected))
+                    victim = selected;
         if (victim && me->IsValidAttackTarget(victim))
             AttackStart(victim);
         else if (!me->isMoving() && !me->IsWithinDistInMap(owner, PET_FOLLOW_DIST * 2))

@@ -12,9 +12,47 @@
 #include "SpellScript.h"
 #include "SpellScriptLoader.h"
 #include "Unit.h"
+#include <algorithm>
+#include <array>
 
 namespace
 {
+constexpr std::array<uint32, 35> ProcFromProcsClearedAuras =
+{
+    303052, 312855, 316855, 320855,
+    201007, 312227, 316227, 320227,
+    304075, 313109, 317109, 321109,
+    201174, 312475, 316475, 320475,
+    201168, 312464, 316464, 320464,
+    304222, 313414, 317414, 321414,
+    201178, 312480, 316480, 320480,
+    355105, 802514, 802515,
+    312915, 316915, 320915,
+    21747
+};
+
+constexpr std::array<uint32, 19> ProcSuppressCasterPayloads =
+{
+    303001, 312856, 316856, 320856,
+    304074, 313110, 317110, 321110,
+    304223, 313415, 317415, 321415,
+    312465, 316465, 320465,
+    312916, 316916, 320916,
+    21403
+};
+
+void ApplyWorldforgedProcAttrGuards(SpellInfo* spellInfo)
+{
+    if (!spellInfo)
+        return;
+    if (std::ranges::find(ProcFromProcsClearedAuras, spellInfo->Id) != ProcFromProcsClearedAuras.end())
+        spellInfo->AttributesEx3 &= ~SPELL_ATTR3_CAN_PROC_FROM_PROCS;
+    if (std::ranges::find(ProcSuppressCasterPayloads, spellInfo->Id) != ProcSuppressCasterPayloads.end())
+    {
+        spellInfo->AttributesEx3 &= ~SPELL_ATTR3_CAN_PROC_FROM_PROCS;
+        spellInfo->AttributesEx3 |= SPELL_ATTR3_SUPPRESS_CASTER_PROCS;
+    }
+}
 class aura_worldforged_proc_from_spell : public AuraScript
 {
     PrepareAuraScript(aura_worldforged_proc_from_spell);
@@ -265,7 +303,11 @@ public:
     worldforged_item_spell_contracts() : GlobalScript("worldforged_item_spell_contracts",
         { GLOBALHOOK_ON_LOAD_SPELL_CUSTOM_ATTR }) { }
 
-    void OnLoadSpellCustomAttr(SpellInfo* spellInfo) override { ApplyWorldforgedItemSpellContracts(spellInfo); }
+    void OnLoadSpellCustomAttr(SpellInfo* spellInfo) override
+    {
+        ApplyWorldforgedItemSpellContracts(spellInfo);
+        ApplyWorldforgedProcAttrGuards(spellInfo);
+    }
 };
 }
 

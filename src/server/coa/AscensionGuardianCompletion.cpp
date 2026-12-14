@@ -278,6 +278,8 @@ void AscensionGuardian::ApplyContracts(SpellInfo* info)
         info->AttributesEx |= SPELL_ATTR1_IMMUNITY_PURGES_EFFECT;
     if (id == 524610 && info->Effects[EFFECT_1].TriggerSpell == 524609)
         info->Effects[EFFECT_1].Effect = 0;
+    if (id == 524610)
+        info->AttributesEx3 |= SPELL_ATTR3_DOT_STACKING_RULE;
     if (id == 524608)
     {
         info->Effects[EFFECT_0].DieSides = 1;

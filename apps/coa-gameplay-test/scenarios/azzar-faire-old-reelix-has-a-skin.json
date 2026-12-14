@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "name": "Azzar Faire Old Reelix spawns with the stock goblin fisherman display",
+  "contract": "Old Reelix 372794 on the beach-bar pier of Dawnrise Island (map 909, spawn 13000528) shows display 7097, the stock goblin fisherman of Kilxx <Fisherman> 3497, whose CreatureDisplayInfoExtra row gives the client a skin. The bare goblin display 6894 he had before has no extra row and no creature_display_preset row for him, so the client drew him white.",
+  "timeout_ms": 30000,
+  "location": {
+    "map": 909,
+    "x": -1318.0,
+    "y": -11742.0,
+    "z": -7.33,
+    "o": 4.9
+  },
+  "players": [
+    {
+      "id": "visitor",
+      "race": 1,
+      "class": 1,
+      "level": 80
+    }
+  ],
+  "steps": [
+    { "action": "set_phase", "label": "The visitor shares the world spawns' phase", "actor": "visitor", "value": 1 },
+    { "action": "assert", "label": "Old Reelix stands on the pier", "actor": "visitor", "metric": "nearby_creature_count", "entry": 372794, "equals": 1, "within_ms": 10000 },
+    { "action": "bind_nearby", "label": "Watch Old Reelix", "actor": "visitor", "as": "reelix", "entry": 372794, "radius": 30 },
+    { "action": "assert", "label": "Old Reelix shows the goblin fisherman display", "actor": "reelix", "metric": "display_id", "equals": 7097 }
+  ]
+}

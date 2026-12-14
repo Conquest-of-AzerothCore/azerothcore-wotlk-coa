@@ -631,6 +631,12 @@ void ApplyContracts(SpellInfo* info)
         info->Effects[EFFECT_0].TargetB = SpellImplicitTargetInfo();
         info->_InitializeExplicitTargetMask();
     }
+    if (id == CrystalShield)
+    {
+        info->AscensionInheritsResolvedAmount = true;
+        info->AscensionInheritsPowerScaling = true;
+        info->Effects[EFFECT_0].BonusMultiplier = 0.0f;
+    }
 }
 }
 
