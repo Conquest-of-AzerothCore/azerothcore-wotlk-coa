@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "Barbarian: Symbol of the Warspear 804730 reduces every Spear cooldown, non-spears untouched",
-  "contract": "Symbol of the Warspear 804730: \"reduces the cooldown of Spears by $/1000;s3 sec.\" Effect[2] is aura 107 (ADD_FLAT_MODIFIER), MiscValue 11 (SPELLMOD_COOLDOWN), BasePoints -2001 / DieSides 1, i.e. a flat -2000 ms cooldown cut whose target set is EffectSpellClassMask words [6..8]. The fixed row carries [5120,260,0] = 4096|1024, 4|256, 0. Expected values are computed from that DBC amount, not from the implementation: each covered Spear reads 100000 - 2000 = 98000 on a 100000 base; anything the mask does not select reads 100000. Rank flags re-checked against the installed DBC (OR-semantics, SpellInfo.cpp:1469): Barbed Spear [1024,0,0] ranks 560555-560559 (560558 asserted) and Impaling Spear [0,256,0] ranks 503088-503093 (503092 asserted) are newly covered; Maiming Spear [4096,0,0] (806892 asserted) and Headhunter's Spear [0,4,0] (804137 asserted) keep the reduction they already had. CONTROL: Berserker Axe [0,524288,0] (503413) and Throw Weapon [0,262144,0] (572614) share the spear family theme but match no mask word, so both must read the unmodified base before and after. Javelin Toss 504217 [1024,262144,0] is covered through the shared w0b10 bit, consistent with the code Spear() set. No server code names 804730's masks; delivery is purely native spellmods.",
+  "contract": "Symbol of the Warspear 804730: \"reduces the cooldown of Spears by $/1000;s3 sec.\" Effect[2] is aura 107 (ADD_FLAT_MODIFIER), MiscValue 11 (SPELLMOD_COOLDOWN), BasePoints -2001 / DieSides 1, i.e. a flat -2000 ms cooldown cut whose target set is EffectSpellClassMask words [6..8]. The fixed row carries [5120,260,0] = 4096|1024, 4|256, 0. Expected values are computed from that DBC amount, not from the implementation: each covered Spear reads 100000 - 2000 = 98000 on a 100000 base; anything the mask does not select reads 100000. Rank flags re-checked against the installed DBC (OR-semantics, SpellInfo.cpp:1469): Barbed Spear [1024,0,0] ranks 560555-560559 (560558 asserted) and Impaling Spear [0,256,0] ranks 503088-503093 (503092 asserted) are newly covered; Maiming Spear [4096,0,0] (806892 asserted) and Headhunter's Spear [0,4,0] (804137 asserted) keep the reduction they already had. CONTROL: Berserker Axe [0,524288,0] (503413) matches no mask word, so it must read the unmodified base before and after. Throw Weapon is not used as a control: the Headhunting-spec passive 560353 carries a native -100% cooldown cut on exactly the Throw Weapon mask, so its spell_modifier baseline is 0 by design rather than the unmodified base. Javelin Toss 504217 [1024,262144,0] is covered through the shared w0b10 bit, consistent with the code Spear() set. No server code names 804730's masks; delivery is purely native spellmods.",
   "timeout_ms": 60000,
   "players": [
     {
@@ -87,17 +87,6 @@
       "max": 100002
     },
     {
-      "action": "assert",
-      "label": "SETUP: control Throw Weapon 572614 reads the plain base",
-      "actor": "b",
-      "metric": "spell_modifier",
-      "spell": 572614,
-      "op": 11,
-      "base": 100000,
-      "min": 99998,
-      "max": 100002
-    },
-    {
       "action": "learn",
       "actor": "b",
       "spell": 804730
@@ -161,17 +150,6 @@
       "actor": "b",
       "metric": "spell_modifier",
       "spell": 503413,
-      "op": 11,
-      "base": 100000,
-      "min": 99998,
-      "max": 100002
-    },
-    {
-      "action": "assert",
-      "label": "CONTROL: Throw Weapon 572614 is untouched by the mask widening",
-      "actor": "b",
-      "metric": "spell_modifier",
-      "spell": 572614,
       "op": 11,
       "base": 100000,
       "min": 99998,
