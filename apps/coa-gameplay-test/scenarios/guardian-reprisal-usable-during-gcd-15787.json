@@ -8,9 +8,10 @@
     "StartRecoveryTime 1000, so it starts the Guardian global cooldown, and its tooltip gives 2 charges with a",
     "6 second recharge. A first Reprisal starts the global cooldown; a second Reprisal spends the second charge",
     "and must hit the target while that global cooldown is still running, instead of failing as not ready or",
-    "waiting in the queue. The step before that cast reads at least 500 ms of the first global cooldown left, more",
-    "than the 400 ms spell queue window, so a queued cast could not hit within the 300 ms the scenario allows. Both",
-    "charges then recover through the 6 second recharge with no fixture help."
+    "waiting in the queue. Reprisal is instant, so its damage log lands with its cast: the gap between the two",
+    "damage logs, stamped in game time when the caster receives them, must stay under 900 ms. A second cast that",
+    "waited for the first global cooldown would hit 1000 ms or more after the first. Both charges then recover",
+    "through the 6 second recharge with no fixture help."
   ],
   "timeout_ms": 60000,
   "players": [
@@ -57,6 +58,12 @@
     {
       "action": "assert", "label": "DISCRIMINATING: the second Reprisal hits before the first global cooldown ends",
       "actor": "target", "metric": "health", "relative_to": "health_before_second", "max": -1, "within_ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the two Reprisal hits are under 900 ms apart, inside the first 1000 ms global cooldown",
+      "actor": "knight", "metric": "event_interval_max_ms", "stream": "spell_damage", "spell": 800316,
+      "target": "target", "min": 0, "max": 900
     },
     {
       "action": "assert", "label": "The second Reprisal spent the second charge",
