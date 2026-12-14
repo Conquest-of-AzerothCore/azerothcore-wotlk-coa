@@ -6,8 +6,8 @@
     "creature 50065 through the Necromancer script, which stops the native SPELL_EFFECT_SUMMON, so the client",
     "never receives the SMSG_SPELLLOGEXECUTE (588) summon entry it turns into a SPELL_SUMMON combat log event.",
     "Archived live logs record SPELL_SUMMON for 500970 and 504901. The raise must send exactly one such packet",
-    "to the Necromancer. The control is the packet count before the raise (0) and after a cast that summons",
-    "nothing (unchanged)."
+    "to the Necromancer. The control is the packet count before the raise (0) and the same count three",
+    "seconds after it (still 1). The count covers every execute log the Necromancer receives in that window."
   ],
   "timeout_ms": 60000,
   "location": { "map": 0, "x": -8917.41, "y": -115.853, "z": 82.3711, "o": 0 },
