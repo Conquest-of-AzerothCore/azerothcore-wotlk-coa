@@ -1,0 +1,153 @@
+{
+  "schema": 1,
+  "name": "Satchel of the Guardian's Archive stays in its bank bag slot after a drop to level 1 (#14230)",
+  "contract": [
+    "Satchel of the Guardian's Archive 9417328 is an 18-slot container rewarded by the level-60 Wisdom ball chain.",
+    "At login Player::_LoadInventory runs CanBankItem for every item in a bank bag slot (67-73), which calls",
+    "CanUseItem; a bag whose RequiredLevel is above the character's level fails there and is mailed with its",
+    "contents. The report: after Prestige (back to level 1) the satchel and its contents left the bank. Owner",
+    "ruling G4 (2026-12-13): RequiredLevel 0. A level-60 Guardian unlocks the bank bag slots (Bank Voucher 102130),",
+    "equips the satchel in inventory bag slot 19, moves it into bank bag slot 67 at an open bank through native",
+    "CMSG_SWAP_INV_ITEM, drops to level 1 through native GiveLevel and relogs: the satchel must still be in the",
+    "bank and must not be mailed."
+  ],
+  "timeout_ms": 90000,
+  "players": [
+    {
+      "id": "g",
+      "race": 1,
+      "class": 18,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let the login settle",
+      "ms": 3000
+    },
+    {
+      "action": "add_item",
+      "actor": "g",
+      "item": 102130
+    },
+    {
+      "action": "use_item",
+      "label": "Unlock the bank bag slots",
+      "actor": "g",
+      "item": 102130,
+      "spell": 56685
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: all seven bank bag slots are unlocked",
+      "actor": "g",
+      "metric": "bank_bag_slots",
+      "equals": 7,
+      "within_ms": 20000
+    },
+    {
+      "action": "add_item",
+      "actor": "g",
+      "item": 9417328
+    },
+    {
+      "action": "equip",
+      "label": "Equip the satchel in inventory bag slot 19",
+      "actor": "g",
+      "item": 9417328,
+      "slot": 19
+    },
+    {
+      "action": "learn",
+      "actor": "g",
+      "spell": 985356
+    },
+    {
+      "action": "cast",
+      "label": "Summon the Treasure Keeper banker",
+      "actor": "g",
+      "spell": 985356
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Treasure Keeper is out as a banker",
+      "actor": "g",
+      "metric": "pet_is_banker",
+      "equals": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "banker_activate",
+      "actor": "g"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the character bank is open",
+      "actor": "g",
+      "metric": "bank_shows",
+      "equals": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "client_packet",
+      "label": "Move the satchel from bag slot 19 to bank bag slot 67 (CMSG_SWAP_INV_ITEM: destination, source)",
+      "actor": "g",
+      "opcode": 269,
+      "fields": [
+        {
+          "u8": 67
+        },
+        {
+          "u8": 19
+        }
+      ],
+      "process_queued": true,
+      "consumed": false
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the satchel sits in the bank",
+      "actor": "g",
+      "metric": "bank_item_count",
+      "item": 9417328,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "set_level",
+      "label": "Drop to level 1 as Prestige does",
+      "actor": "g",
+      "value": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the character is level 1",
+      "actor": "g",
+      "metric": "level",
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "relog",
+      "actor": "g"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the satchel is still in the bank after the relog",
+      "actor": "g",
+      "metric": "bank_item_count",
+      "item": 9417328,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the satchel was not mailed",
+      "actor": "g",
+      "metric": "mail_has_item",
+      "item": 9417328,
+      "equals": 0
+    }
+  ]
+}

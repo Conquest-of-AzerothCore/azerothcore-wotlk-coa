@@ -1,0 +1,327 @@
+{
+  "schema": 1,
+  "name": "guardian-inspiration-book-ballads-14711",
+  "contract": [
+    "Inspiring Leader 505344 (Inspiration specialization 20) turns Pulverize into Ballad of the Conqueror and Broad",
+    "Sweep into Ballad of the Dragonslayer; AscensionGuardianTalents Synchronize grants the highest rank whose",
+    "SpellLevel is at most the character's level (574340 and 574364 at level 60, Spell.dbc SpellLevel 58) as a",
+    "temporary spell. The Book of Ascension also sells the Ballad ranks to an Inspiration Guardian (captured live",
+    "trainer window, SpellbookOfferData.h: 501068 at level 16, 501066 at 16, ... 574340 and 574364 at 58). #14711:",
+    "a bought Ballad rank did not stay bought. Owner ruling G3 (2026-12-13): keep the rows and keep a bought rank.",
+    "r learns every Pulverize and Broad Sweep rank in Gladiator 19, switches to Inspiration 20 and must get both",
+    "level-58 Ballads. b (Inspiration, Broad Sweep only) buys Ballad of the Conqueror 501068 from the book: it must",
+    "stay known through many synchronization passes, after Pulverize brings in the level grant 574340, and after",
+    "a relog."
+  ],
+  "timeout_ms": 120000,
+  "players": [
+    {
+      "id": "r",
+      "race": 1,
+      "class": 18,
+      "level": 60
+    },
+    {
+      "id": "b",
+      "race": 1,
+      "class": 18,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "specialization",
+      "label": "r: start in Gladiator, as the reporter",
+      "actor": "r",
+      "id": 19
+    },
+    {
+      "action": "learn",
+      "actor": "r",
+      "spell": 800311
+    },
+    {
+      "action": "learn",
+      "actor": "r",
+      "spell": 802439
+    },
+    {
+      "action": "learn",
+      "actor": "r",
+      "spell": 802440
+    },
+    {
+      "action": "learn",
+      "actor": "r",
+      "spell": 802441
+    },
+    {
+      "action": "learn",
+      "actor": "r",
+      "spell": 802442
+    },
+    {
+      "action": "learn",
+      "actor": "r",
+      "spell": 802443
+    },
+    {
+      "action": "learn",
+      "actor": "r",
+      "spell": 805150
+    },
+    {
+      "action": "learn",
+      "actor": "r",
+      "spell": 504177
+    },
+    {
+      "action": "learn",
+      "actor": "r",
+      "spell": 504178
+    },
+    {
+      "action": "learn",
+      "actor": "r",
+      "spell": 504179
+    },
+    {
+      "action": "learn",
+      "actor": "r",
+      "spell": 504180
+    },
+    {
+      "action": "learn",
+      "actor": "r",
+      "spell": 504181
+    },
+    {
+      "action": "learn",
+      "actor": "r",
+      "spell": 504182
+    },
+    {
+      "action": "specialization",
+      "label": "r: switch to Inspiration as the second specialization",
+      "actor": "r",
+      "id": 20
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: r has Inspiring Leader",
+      "actor": "r",
+      "metric": "aura",
+      "spell": 505344,
+      "equals": 1
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "Automatic grant: top Pulverize rank shows the level-58 Ballad of the Conqueror",
+      "actor": "r",
+      "metric": "temporary_spell_replacement",
+      "spell": 802443,
+      "equals": 574340
+    },
+    {
+      "action": "assert",
+      "label": "Automatic grant: top Broad Sweep rank shows the level-58 Ballad of the Dragonslayer",
+      "actor": "r",
+      "metric": "temporary_spell_replacement",
+      "spell": 504182,
+      "equals": 574364
+    },
+    {
+      "action": "specialization",
+      "label": "b: Inspiration",
+      "actor": "b",
+      "id": 20
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: b has Inspiring Leader",
+      "actor": "b",
+      "metric": "aura",
+      "spell": 505344,
+      "equals": 1
+    },
+    {
+      "action": "money",
+      "actor": "b",
+      "copper": 2000000
+    },
+    {
+      "action": "unlearn",
+      "label": "b: drop any starting Pulverize so no Conqueror rank is granted",
+      "actor": "b",
+      "spell": 800311,
+      "all_specs": true
+    },
+    {
+      "action": "learn",
+      "label": "b: Broad Sweep only, so the Conqueror Ballads are not granted",
+      "actor": "b",
+      "spell": 805150
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: b holds no Ballad of the Conqueror",
+      "actor": "b",
+      "metric": "knows_spell",
+      "spell": 501068,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: b holds no Pulverize",
+      "actor": "b",
+      "metric": "knows_spell",
+      "spell": 800311,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: b holds no granted level-58 Ballad of the Conqueror",
+      "actor": "b",
+      "metric": "knows_spell",
+      "spell": 574340,
+      "equals": 0
+    },
+    {
+      "action": "learn",
+      "actor": "b",
+      "spell": 97930
+    },
+    {
+      "action": "cast",
+      "label": "b: summon the Book of Ascension",
+      "actor": "b",
+      "spell": 97930
+    },
+    {
+      "action": "assert",
+      "actor": "b",
+      "metric": "owned_creature_count",
+      "entry": 75115,
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "gossip_hello",
+      "actor": "b"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the book lists Ballad of the Conqueror rank 1",
+      "actor": "b",
+      "metric": "spellbook_offers_spell",
+      "spell": 501068,
+      "equals": 1
+    },
+    {
+      "action": "trainer_buy",
+      "label": "b: buy Ballad of the Conqueror 501068",
+      "actor": "b",
+      "spell": 501068
+    },
+    {
+      "action": "assert",
+      "label": "The purchase succeeds",
+      "actor": "b",
+      "metric": "spellbook_buy_succeeded",
+      "spell": 501068,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "The bought Ballad is known",
+      "actor": "b",
+      "metric": "knows_spell",
+      "spell": 501068,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "wait",
+      "label": "Let the Guardian synchronization pass run many times",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the bought Ballad is still known",
+      "actor": "b",
+      "metric": "knows_spell",
+      "spell": 501068,
+      "equals": 1
+    },
+    {
+      "action": "learn",
+      "label": "b: learn Pulverize, which the level grant turns into the level-58 Ballad",
+      "actor": "b",
+      "spell": 800311
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "Automatic grant still works beside the bought rank",
+      "actor": "b",
+      "metric": "temporary_spell_replacement",
+      "spell": 800311,
+      "equals": 574340
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the level grant does not take the bought Ballad back",
+      "actor": "b",
+      "metric": "knows_spell",
+      "spell": 501068,
+      "equals": 1
+    },
+    {
+      "action": "relog",
+      "actor": "b"
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the bought Ballad survives a relog",
+      "actor": "b",
+      "metric": "knows_spell",
+      "spell": 501068,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The level grant is restored after the relog",
+      "actor": "b",
+      "metric": "temporary_spell_replacement",
+      "spell": 800311,
+      "equals": 574340
+    }
+  ],
+  "location": {
+    "map": 0,
+    "x": -8917.41,
+    "y": -115.853,
+    "z": 82.3711,
+    "o": 0
+  }
+}

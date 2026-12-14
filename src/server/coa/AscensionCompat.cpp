@@ -91,6 +91,7 @@
 #include "AscensionSpecialization.h"
 #include "AscensionSpellProgressionData.h"
 #include "AscensionTalentReplacementData.h"
+#include "AscensionTrainerProficiency.h"
 #include "AscensionTaughtAbilityData.h"
 #include "AscensionPooledVitality.h"
 #include "AscensionCreaturePreset.h"
@@ -1266,13 +1267,42 @@ public:
         uint32 learned = 0;
         for (AscensionCompatData::TaughtAbility const* entry : cls->taughtAbilities)
         {
-            bool const allowed = specializationId == entry->SpecId &&
+            bool const allowed = (!entry->SpecId || specializationId == entry->SpecId) &&
                 player->GetLevel() >= entry->RequiredLevel && player->HasSpell(entry->ParentSpellId);
             if (!allowed)
             {
-                player->removeSpell(entry->SpellId, SPEC_MASK_ALL, true);
+                bool activelyReplacing = false;
+                for (AscensionCompatData::TalentReplacement const* replacement : cls->talentReplacements)
+                {
+                    if (replacement->ClassId != entry->ClassId || replacement->ParentSpellId != entry->ParentSpellId)
+                        continue;
+                    for (auto const& rank : replacement->Ranks)
+                        if (rank.SpellId == entry->SpellId)
+                            for (auto const& [spellId, playerSpell] : player->GetSpellMap())
+                                if (player->GetTemporarySpellReplacement(spellId) == entry->SpellId)
+                                    activelyReplacing = true;
+                }
+                if (!activelyReplacing)
+                    player->removeSpell(entry->SpellId, SPEC_MASK_ALL, true);
                 continue;
             }
+
+            bool replacedOriginalOwned = false;
+            for (AscensionCompatData::TalentReplacement const* replacement : cls->talentReplacements)
+            {
+                if (replacement->ClassId != entry->ClassId ||
+                    (replacement->SpecId && replacement->SpecId != specializationId) ||
+                    replacement->ParentSpellId != entry->ParentSpellId)
+                    continue;
+                for (auto const& rank : replacement->Ranks)
+                    if (rank.SpellId == entry->SpellId)
+                        for (auto const& [spellId, playerSpell] : player->GetSpellMap())
+                            if (sSpellMgr->GetFirstSpellInChain(spellId) == replacement->OriginalSpellId &&
+                                player->HasActiveSpell(spellId))
+                                replacedOriginalOwned = true;
+            }
+            if (replacedOriginalOwned)
+                continue;
 
             auto const& spells = player->GetSpellMap();
             if (spells.find(entry->SpellId) != spells.end() || !sSpellMgr->GetSpellInfo(entry->SpellId))
@@ -1409,10 +1439,36 @@ public:
             }
         }
 
+        auto isAllowedTaughtWithoutOriginal = [player, cls, specializationId](uint32 id)
+        {
+            for (AscensionCompatData::TaughtAbility const* taught : cls->taughtAbilities)
+            {
+                if (taught->SpellId != id)
+                    continue;
+                if ((taught->SpecId && taught->SpecId != specializationId) ||
+                    player->GetLevel() < taught->RequiredLevel || !player->HasSpell(taught->ParentSpellId))
+                    continue;
+                bool originalOwned = false;
+                for (AscensionCompatData::TalentReplacement const* rep : cls->talentReplacements)
+                    if (rep->ClassId == taught->ClassId &&
+                        (!rep->SpecId || rep->SpecId == specializationId) &&
+                        rep->ParentSpellId == taught->ParentSpellId)
+                        for (auto const& rank : rep->Ranks)
+                            if (rank.SpellId == id)
+                                for (auto const& [spellId, playerSpell] : player->GetSpellMap())
+                                    if (sSpellMgr->GetFirstSpellInChain(spellId) == rep->OriginalSpellId &&
+                                        player->HasActiveSpell(spellId))
+                                        originalOwned = true;
+                if (!originalOwned)
+                    return true;
+            }
+            return false;
+        };
+
         auto removeObsolete = [&]()
         {
             for (uint32 id : candidates)
-                if (!desired.count(id) && !isNeededByHigherRank(id))
+                if (!desired.count(id) && !isNeededByHigherRank(id) && !isAllowedTaughtWithoutOriginal(id))
                     player->removeSpell(id, SPEC_MASK_ALL, true);
         };
 
@@ -1433,6 +1489,18 @@ public:
         uint32 learned = 0;
         for (uint32 id : desired)
         {
+            bool const newlyReplaced = std::any_of(byRank.begin(), byRank.end(), [player, id](auto const& pair)
+            {
+                return pair.second == id && player->GetTemporarySpellReplacement(pair.first) != id;
+            });
+            bool const alreadyReplacing = std::any_of(player->GetSpellMap().begin(), player->GetSpellMap().end(),
+                [player, id](auto const& entry)
+                {
+                    return player->GetTemporarySpellReplacement(entry.first) == id;
+                });
+            if (newlyReplaced && !alreadyReplacing && player->GetSpellMap().find(id) != player->GetSpellMap().end())
+                player->removeSpell(id, SPEC_MASK_ALL, true);
+
             if (player->GetSpellMap().find(id) == player->GetSpellMap().end())
             {
                 player->learnSpellWithoutAnnouncement(id);
@@ -2306,6 +2374,7 @@ public:
           ++removed;
         }
 
+    RemoveOrphanedAutomaticTalents(player, GetActiveSpecialization(player));
     batch.Flush();
     LOG_INFO("coa", "Reset {} paid CoA talent rank(s) for {} (class {})", removed,
              player->GetName(), uint32(player->getClass()));
@@ -2451,17 +2520,57 @@ public:
     {
         AscensionCompatData::CoATalentEntry const* entry = FindTalentEntry(item.EntryId);
         if (!item.Rank || entry->AECost || entry->TECost || GetSelectableFreeGroup(entry->EntryId) ||
-            CanGrantAutomaticEntry(player, *entry, targetSpec) ||
+            (player->GetLevel() == 1 && CanGrantAutomaticEntry(player, *entry, targetSpec)) ||
             std::any_of(proposedKnown.begin(), proposedKnown.end(),
                 [&item](AscensionCoATalentState::KnownEntry const& known)
                 {
                     return known.EntryId == item.EntryId && known.Rank;
                 }))
             continue;
+        auto const& dependencies = AscensionCompatData::CoAAutomaticDependencies;
+        auto const dependency = std::lower_bound(dependencies.begin(), dependencies.end(), entry->EntryId,
+            [](AscensionCompatData::CoAAutomaticDependency const& value, uint32 id)
+            {
+                return value.EntryId < id;
+            });
+        if (dependency != dependencies.end() && dependency->EntryId == entry->EntryId)
+            for (uint32 requiredId : dependency->RequiredEntryIds)
+                if (requiredId && std::none_of(proposedKnown.begin(), proposedKnown.end(),
+                    [requiredId](AscensionCoATalentState::KnownEntry const& known)
+                    {
+                        return known.EntryId == requiredId && known.Rank;
+                    }))
+                {
+                    refusal = { "CA_UPDATE_ENTRIES_NOT_TRAVERSIBLE", "", item.EntryId, item.Rank,
+                        Acore::StringFormat("Talent entry {} requires entry {} in the uploaded build.",
+                            item.EntryId, requiredId) };
+                    return false;
+                }
         refusal = { "CA_UPDATE_ENTRIES_BAD_ENTRY", "CA_LEARN_BAD_ABILITY", item.EntryId, item.Rank,
                     Acore::StringFormat("Talent entry {} is not purchasable and cannot be granted automatically.", item.EntryId) };
         return false;
     }
+    if (targetSpec && player->GetLevel() >= 10)
+        for (AscensionCompatData::CoASpecialization const& spec : AscensionCompatData::CoASpecializations)
+            if (spec.ClassId == player->getClass() && spec.SpecId == targetSpec && spec.SignatureEntryId)
+            {
+                auto const* identity = FindTalentEntry(spec.IdentityEntryId);
+                bool const keepActiveIdentity = !requestedSpec && targetSpec == activeSpecialization &&
+                    identity && KnownRank(player, *identity);
+                if ((uploaded.SpecId || keepActiveIdentity) &&
+                    std::none_of(proposedKnown.begin(), proposedKnown.end(),
+                        [&spec](AscensionCoATalentState::KnownEntry const& known)
+                        {
+                            return known.EntryId == spec.IdentityEntryId && known.Rank;
+                        }))
+                {
+                    refusal = { "CA_UPDATE_ENTRIES_NOT_TRAVERSIBLE", "", spec.IdentityEntryId, 1,
+                        Acore::StringFormat("Talent entry {} requires entry {} in the uploaded build.",
+                            spec.IdentityEntryId, spec.SignatureEntryId) };
+                    return false;
+                }
+                break;
+            }
     std::vector<AscensionCoATalentState::KnownEntry> current;
     for (AscensionCompatData::CoATalentEntry const* entry : cls->paidTalents)
       if (!entry->SpecId || entry->SpecId == activeSpecialization)
@@ -2657,6 +2766,7 @@ public:
         finishBatch(switching && !callerPlacesBar);
         return false;
       }
+    RemoveOrphanedAutomaticTalents(player, targetSpec);
     finishBatch(switching && !callerPlacesBar);
 
     if (payment.Marks)
@@ -3593,6 +3703,39 @@ private:
             }
         }
         return learned;
+    }
+
+    static void RemoveOrphanedAutomaticTalents(Player* player, uint32 specializationId)
+    {
+        ClassProgressionIndex const* cls = ClassIndex(player->getClass());
+        if (!cls)
+            return;
+
+        auto const& dependencies = AscensionCompatData::CoAAutomaticDependencies;
+        bool changed = true;
+        for (std::size_t pass = 0; changed && pass < cls->automaticTalents.size(); ++pass)
+        {
+            changed = false;
+            for (AscensionCompatData::CoATalentEntry const* entry : cls->automaticTalents)
+            {
+                auto const dependency = std::lower_bound(dependencies.begin(), dependencies.end(), entry->EntryId,
+                    [](AscensionCompatData::CoAAutomaticDependency const& value, uint32 id)
+                    {
+                        return value.EntryId < id;
+                    });
+                if (dependency == dependencies.end() || dependency->EntryId != entry->EntryId)
+                    continue;
+                if (CanGrantAutomaticEntry(player, *entry, specializationId))
+                    continue;
+
+                for (uint32 spellId : entry->SpellIds)
+                    if (spellId && player->HasSpell(spellId))
+                    {
+                        player->removeSpell(spellId, SPEC_MASK_ALL, false);
+                        changed = true;
+                    }
+            }
+        }
     }
 
   mutable std::mutex _stateLock;
@@ -7867,10 +8010,37 @@ public:
         });
     }
 
-    uint32 GetAmmunitionDisplay(Player* player)
+    bool UsesFrostbloom(Player* player)
+    {
+        Item const* item = player->GetWeaponForAttack(RANGED_ATTACK);
+        if (!item || item->GetTemplate()->SubClass != ITEM_SUBCLASS_WEAPON_WAND)
+            return false;
+
+        uint32 const visible = player->GetUInt32Value(PLAYER_VISIBLE_ITEM_1_ENTRYID + EQUIPMENT_SLOT_RANGED * 2);
+        if (visible != AscensionAmmunition::FrostbloomItem && item->GetEntry() != AscensionAmmunition::FrostbloomItem)
+            return false;
+
+        auto state = GetState(player);
+        return state && AscensionAmmunition::ShowFrostbloom(item->GetEntry(), visible,
+            state->CanSeeItemAppearances, state->CanSeeSpellAppearances);
+    }
+
+    uint32 GetAmmunitionDisplay(Player* player, uint32 equippedEntry, SpellInfo const& spell)
     {
         auto state = GetState(player);
         if (!state || !state->CanSeeSpellAppearances)
+            return 0;
+
+        if (AscensionAmmunition::IsWinterVeilShot(spell.Id))
+        {
+            uint16 const field = PLAYER_VISIBLE_ITEM_1_ENTRYID + EQUIPMENT_SLOT_RANGED * 2;
+            uint32 const visible = player->GetUInt32Value(field);
+            if (uint32 const seasonal = AscensionAmmunition::WinterVeilDisplay(equippedEntry, visible,
+                state->CanSeeItemAppearances))
+                return seasonal;
+        }
+
+        if (!spell.IsAutoRepeatRangedSpell())
             return 0;
 
         uint32 const appearanceId = state->ActiveAppearances[APPEARANCE_CATEGORY_AMMUNITION];
@@ -10903,7 +11073,8 @@ public:
     void OnPlayerGetAmmoDisplay(Player* player, SpellInfo const* spellInfo,
         uint32& displayId, uint32& inventoryType) override
     {
-        if (!player || !spellInfo || !spellInfo->IsAutoRepeatRangedSpell())
+        if (!player || !spellInfo ||
+            (!spellInfo->IsAutoRepeatRangedSpell() && !AscensionAmmunition::IsWinterVeilShot(spellInfo->Id)))
             return;
 
         Item const* weapon = player->GetWeaponForAttack(RANGED_ATTACK);
@@ -10916,7 +11087,8 @@ public:
              item->SubClass != ITEM_SUBCLASS_WEAPON_CROSSBOW))
             return;
 
-        if (uint32 const appearance = AscensionCollectionService::Instance().GetAmmunitionDisplay(player))
+        auto& collection = AscensionCollectionService::Instance();
+        if (uint32 const appearance = collection.GetAmmunitionDisplay(player, weapon->GetEntry(), *spellInfo))
         {
             displayId = appearance;
             inventoryType = INVTYPE_AMMO;
@@ -11147,6 +11319,14 @@ public:
         batch->replacementsDirty = true;
       else
         service.SynchronizeTalentReplacements(player);
+    }
+
+    if (service.IsReplacementOriginalSpell(spellId))
+    {
+      if (batch)
+        batch->taughtDirty = true;
+      else
+        service.SynchronizeTaughtAbilities(player);
     }
 
     if (service.AffectsProficiencies(spellId))
@@ -11951,6 +12131,12 @@ public:
         return GetProfessionExpansion(prof.skillId) <= player->GetSession()->Expansion();
     }
 
+    static bool IsOffered(Player const* player, ScrollProfession const& prof)
+    {
+        return IsWithinSessionExpansion(player, prof) &&
+            !AscensionTrainerProficiency::WithholdsProfession(player, prof.skillId);
+    }
+
     bool OnUse(Player* player, Item* item, SpellCastTargets const&) override
     {
         if (!player || !item)
@@ -11960,7 +12146,7 @@ public:
         for (uint32 i = 0; i < std::extent<decltype(kProfessions)>::value; ++i)
         {
             ScrollProfession const& prof = kProfessions[i];
-            if (!IsWithinSessionExpansion(player, prof))
+            if (!IsOffered(player, prof))
                 continue;
 
             std::string label = prof.name;
@@ -11988,7 +12174,7 @@ public:
             return;
 
         ScrollProfession const& prof = kProfessions[action];
-        if (!IsWithinSessionExpansion(player, prof))
+        if (!IsOffered(player, prof))
             return;
 
         if (!player->HasSkill(prof.skillId))
@@ -12677,6 +12863,14 @@ bool AscensionIncarnation::HasActiveFormIncarnation(Player* player)
 
 namespace AscensionDisplayPatch
 {
+uint32 WandReleaseSpell(Player* player)
+{
+    if (player && AscensionCollectionService::Instance().UsesFrostbloom(player))
+        return AscensionAmmunition::FrostbloomRelease;
+
+    return Wand;
+}
+
 void ResendSkillLineAbilityRows(Player* player, uint32 spellId)
 {
     AscensionDisplayPatchService::Instance().ResendSkillLineAbilityRows(player, spellId);
@@ -12849,7 +13043,7 @@ bool RestoreAscensionSpecializationSignature(Player* player)
         return false;
 
     auto const* identity = FindAscensionTalentEntry(specialization->IdentityEntryId);
-    if (!identity || !AscensionClassService::KnownRank(player, *identity))
+    if (!identity || player->GetLevel() < identity->RequiredLevel)
         return false;
 
     auto const* signature = FindAscensionTalentEntry(specialization->SignatureEntryId);
@@ -12859,6 +13053,9 @@ bool RestoreAscensionSpecializationSignature(Player* player)
         return true;
 
     auto known = AscensionClassService::KnownTalentEntries(player);
+    if (std::none_of(known.begin(), known.end(),
+        [identity](AscensionCoATalentState::KnownEntry const& item) { return item.EntryId == identity->EntryId; }))
+        known.push_back({identity->EntryId, 1});
     known.push_back({signature->EntryId, 1});
     UpdateEntriesRefusal refusal;
     auto& service = AscensionClassService::Instance();

@@ -1,0 +1,146 @@
+{
+  "schema": 1,
+  "name": "SmartAI: an open-world caster whose school is locked by an interrupt goes to melee (#12746)",
+  "contract": "Owner ruling G7 (#12746): an ordinary open-world SmartAI caster (Drywhisker Surveyor 2573, Arathi Highlands world spawn 11957, no C++ script, rank 0, not a summon) keeps range for its main spell Frostbolt 20822 (40 yd, Frost, cast timer 3500-6400 ms from cast start). The Guardian stands about 15 yd from that spawn and joins the world phase. When Shield of Denial 704159 interrupts the Frostbolt early, the interrupt locks the Frost school for 3000 ms and the surveyor must walk into melee and swing during that lockout, instead of standing at range until its next timed cast. The old next-cast fallback cannot reach melee within 2800 ms of an early interrupt, because the next cast attempt comes at least 3500 ms after the Frostbolt started.",
+  "timeout_ms": 60000,
+  "location": {
+    "map": 0,
+    "x": -855.955,
+    "y": -3888.89,
+    "z": 140.746,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "guardian",
+      "race": 1,
+      "class": 18,
+      "level": 40
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let the fixture settle",
+      "ms": 2000
+    },
+    {
+      "action": "learn",
+      "actor": "guardian",
+      "spell": 704159
+    },
+    {
+      "action": "learn",
+      "actor": "guardian",
+      "spell": 800317
+    },
+    {
+      "action": "cast",
+      "label": "Enter Tower Formation",
+      "actor": "guardian",
+      "spell": 800317
+    },
+    {
+      "action": "set_phase",
+      "label": "The Guardian joins the world spawns' phase",
+      "actor": "guardian",
+      "value": 1
+    },
+    {
+      "action": "bind_nearby",
+      "label": "Bind the nearest Drywhisker Surveyor world spawn",
+      "actor": "guardian",
+      "as": "kob",
+      "entry": 2573,
+      "radius": 20
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the bound surveyor is a world spawn about 15 yd away",
+      "actor": "kob",
+      "metric": "distance",
+      "target": "guardian",
+      "min": 10,
+      "max": 20
+    },
+    {
+      "action": "creature_attack",
+      "label": "The surveyor engages the Guardian",
+      "actor": "kob",
+      "target": "guardian"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the surveyor starts its Frostbolt from range",
+      "actor": "kob",
+      "metric": "casting",
+      "equals": 1,
+      "within_ms": 6000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the surveyor stands at range when its cast starts",
+      "actor": "kob",
+      "metric": "distance",
+      "target": "guardian",
+      "min": 8
+    },
+    {
+      "action": "cast",
+      "label": "Interrupt the Frostbolt with Shield of Denial",
+      "actor": "guardian",
+      "spell": 704159,
+      "target": "kob"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Shield of Denial was not refused",
+      "actor": "guardian",
+      "metric": "cast_failure",
+      "spell": 704159,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Frostbolt was interrupted",
+      "actor": "kob",
+      "metric": "casting",
+      "equals": 0,
+      "within_ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the interrupt locked the surveyor's Frost school",
+      "actor": "kob",
+      "metric": "school_prohibited",
+      "school_mask": 16,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the locked-out surveyor walks into melee before its next timed cast",
+      "actor": "kob",
+      "metric": "distance",
+      "target": "guardian",
+      "max": 5,
+      "within_ms": 2500
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the locked-out surveyor swings at the Guardian",
+      "actor": "guardian",
+      "metric": "melee_attacks_taken",
+      "target": "kob",
+      "min": 1,
+      "within_ms": 2800
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the swing happened while the Frost school was still locked",
+      "actor": "kob",
+      "metric": "school_prohibited",
+      "school_mask": 16,
+      "equals": 1
+    }
+  ]
+}

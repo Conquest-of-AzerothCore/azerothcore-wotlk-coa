@@ -173,6 +173,70 @@ class RunnerTests(unittest.TestCase):
             with self.subTest(field=field), self.assertRaises(ValueError):
                 run.validate(scenario)
 
+    def test_tank_stats_only_applies_to_carried_item_counts(self):
+        for metric, extra in (('carried_item_count', {'item': 9426001}),
+                              ('carried_pool_item_count', {'cache': 9426001, 'table': 'loot'})):
+            scenario = copy.deepcopy(self.scenario)
+            scenario['steps'].append({'action': 'assert', 'actor': 'caster', 'metric': metric, 'tank_stats': True,
+                                      'equals': 0, **extra})
+            with self.subTest(metric=metric):
+                self.assertIs(run.validate(scenario), scenario)
+        scenario = copy.deepcopy(self.scenario)
+        scenario['steps'].append({'action': 'assert', 'actor': 'caster', 'metric': 'loot_count', 'tank_stats': True,
+                                  'equals': 2})
+        with self.assertRaisesRegex(ValueError, 'tank_stats only applies'):
+            run.validate(scenario)
+        scenario = copy.deepcopy(self.scenario)
+        scenario['steps'].append({'action': 'assert', 'actor': 'caster', 'metric': 'carried_pool_item_count',
+                                  'cache': 9426001, 'table': 'loot', 'tank_stats': 'yes', 'equals': 0})
+        with self.assertRaisesRegex(ValueError, 'tank_stats must be a boolean'):
+            run.validate(scenario)
+
+    def test_in_container_only_applies_to_item_loot_rates(self):
+        step = {'action': 'assert', 'actor': 'caster', 'metric': 'item_loot_item_rate', 'entry': 9426001,
+                'item': 9426002, 'equals': 0}
+        scenario = copy.deepcopy(self.scenario)
+        scenario['steps'].append({**step, 'in_container': True})
+        self.assertIs(run.validate(scenario), scenario)
+        scenario = copy.deepcopy(self.scenario)
+        scenario['steps'].append({**step, 'in_container': 'yes'})
+        with self.assertRaisesRegex(ValueError, 'in_container must be a boolean'):
+            run.validate(scenario)
+        scenario = copy.deepcopy(self.scenario)
+        scenario['steps'].append({'action': 'assert', 'actor': 'caster', 'metric': 'health', 'min': 1,
+                                  'in_container': True})
+        with self.assertRaisesRegex(ValueError, 'in_container only applies'):
+            run.validate(scenario)
+
+    def test_collect_loot_all_is_a_boolean(self):
+        for value in (True, False):
+            scenario = copy.deepcopy(self.scenario)
+            scenario['steps'].append({'action': 'collect_loot', 'actor': 'caster', 'all': value})
+            with self.subTest(value=value):
+                self.assertIs(run.validate(scenario), scenario)
+        scenario = copy.deepcopy(self.scenario)
+        scenario['steps'].append({'action': 'collect_loot', 'actor': 'caster'})
+        self.assertIs(run.validate(scenario), scenario)
+        for value in ([], 1, 'true', None):
+            scenario = copy.deepcopy(self.scenario)
+            scenario['steps'].append({'action': 'collect_loot', 'actor': 'caster', 'all': value})
+            with self.subTest(value=value), self.assertRaisesRegex(ValueError, 'all must be a boolean'):
+                run.validate(scenario)
+
+    def test_pool_reference_narrows_loot_pools_only(self):
+        step = {'action': 'assert', 'actor': 'caster', 'metric': 'carried_pool_item_count', 'cache': 9426001,
+                'equals': 6}
+        scenario = copy.deepcopy(self.scenario)
+        scenario['steps'].append({**step, 'table': 'loot', 'reference': 9426000})
+        self.assertIs(run.validate(scenario), scenario)
+        for bad in ({'table': 'loot', 'reference': 0}, {'table': 'loot', 'reference': '9426000'},
+                    {'table': 'prestigious', 'reference': 9426000},
+                    {'metric': 'carried_item_count', 'item': 9426001, 'reference': 9426000}):
+            scenario = copy.deepcopy(self.scenario)
+            scenario['steps'].append({**step, **bad})
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                run.validate(scenario)
+
     def test_nearest_creature_distance_radius_is_positive_and_scoped(self):
         step = {'action': 'assert', 'actor': 'caster', 'metric': 'nearest_creature_distance', 'entry': 15112,
                 'min': 12}
@@ -382,6 +446,20 @@ class RunnerTests(unittest.TestCase):
         self.assert_step_rejected({**step, 'ignore_gcd': 1})
         self.assert_step_rejected({**step, 'actor': 'target', 'target': 'caster'})
 
+    def test_area_id_metric_reads_a_player(self):
+        self.assert_step_validates({'action': 'assert', 'actor': 'caster', 'metric': 'area_id', 'equals': 2897})
+        self.assert_step_rejected({'action': 'assert', 'actor': 'target', 'metric': 'area_id', 'equals': 2897})
+
+    def test_triggered_player_cast_takes_only_a_unit_target(self):
+        step = {'action': 'cast', 'actor': 'caster', 'spell': 116, 'target': 'target', 'triggered': True}
+        self.assert_step_validates(step)
+        self.assert_step_validates({key: value for key, value in step.items() if key != 'target'})
+        self.assert_step_validates({**step, 'triggered': False, 'ignore_gcd': True})
+        self.assert_step_validates({**step, 'actor': 'target', 'target': 'caster', 'triggered': False})
+        for change in ({'triggered': 1}, {'triggered': 'true'}, {'ignore_gcd': True}, {'target_pet': True},
+                       {'destination_unit': 'target'}):
+            self.assert_step_rejected({**step, **change})
+
     def test_spell_mod_mutants_metric_reads_a_player(self):
         self.assert_step_validates({'action': 'assert', 'actor': 'caster', 'metric': 'spell_mod_mutants',
                                     'equals': 1})
@@ -524,6 +602,21 @@ class RunnerTests(unittest.TestCase):
             step['owner'] = owner
             with self.subTest(owner=owner), self.assertRaisesRegex(ValueError, 'owner needs a player'):
                 run.validate(self.scenario)
+
+    def test_gameobject_uses_take_an_optional_boolean_nearest(self):
+        for step in ({'action': 'use_gameobject', 'actor': 'caster', 'entry': 9000117, 'owner': 'caster'},
+                     {'action': 'use_nearby_gameobject', 'actor': 'caster', 'entry': 9000117}):
+            for nearest in (True, False):
+                scenario = copy.deepcopy(self.scenario)
+                scenario['steps'].append({**step, 'nearest': nearest})
+                with self.subTest(action=step['action'], nearest=nearest):
+                    self.assertIs(run.validate(scenario), scenario)
+            for nearest in (1, 'yes', None):
+                scenario = copy.deepcopy(self.scenario)
+                scenario['steps'].append({**step, 'nearest': nearest})
+                with self.subTest(action=step['action'], nearest=nearest), \
+                        self.assertRaisesRegex(ValueError, 'nearest must be boolean'):
+                    run.validate(scenario)
 
     def test_hook_fish_takes_a_player_and_an_optional_distance(self):
         step = {'action': 'hook_fish', 'actor': 'caster'}

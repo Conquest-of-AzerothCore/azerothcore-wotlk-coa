@@ -10,6 +10,10 @@
   ],
   "steps": [
     { "action": "wait", "label": "Let the fixture settle", "ms": 3000 },
+    { "action": "set_aura", "label": "War Mode", "actor": "flagged", "spell": 9931032, "stacks": 0 },
+    { "action": "set_aura", "actor": "flagged", "spell": 1004019, "stacks": 0 },
+    { "action": "set_aura", "actor": "flagged", "spell": 1004119, "stacks": 1 },
+    { "action": "set_aura", "label": "No ruleset", "actor": "banker", "spell": 9931032, "stacks": 0 },
     { "action": "pvp", "label": "Flag the ally the banker will have selected", "actor": "flagged", "enabled": true },
     { "action": "assert", "label": "SETUP: the selected ally is PvP-flagged", "actor": "flagged", "metric": "pvp_flagged", "equals": 1 },
     { "action": "assert", "label": "SETUP: the banker starts unflagged", "actor": "banker", "metric": "pvp_flagged", "equals": 0 },

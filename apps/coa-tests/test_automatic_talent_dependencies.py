@@ -8,6 +8,7 @@ with lupa's Lua 5.1 runtime. No server build, database, or game client is needed
 import argparse
 from pathlib import Path
 import re
+import struct
 import unittest
 
 from coa_talent_catalog import catalog_text
@@ -17,12 +18,16 @@ CLIENT_ADDON = None
 DBC_DIR = None
 CATALOG = None
 SPEC_ROOTS = {
-    3997: 4031, 4037: 0, 4041: 0, 4505: 4006, 4525: 4025, 7750: 9905,
-    12086: 4006, 12201: 4053, 12645: 4005, 12646: 4005, 12853: 4033,
-    13572: 4003, 29857: 4039, 31165: 4015, 31171: 4021, 31175: 4025,
-    31183: 4033, 31202: 4054, 66733: 4061,
+    3997: [4031, 30249], 4505: [4006, 29747], 4525: [4025, 29543], 7750: [29629, 9905],
+    12086: [4006, 29747], 12201: [7229, 4053], 12645: [4005, 29744], 12646: [4005, 29744],
+    12853: [4033, 30855], 13572: [30762, 4003], 29857: [29858, 4039], 31165: [4015, 29814],
+    31171: [4021, 29796], 31175: [4025, 29543], 31183: [4033, 30855], 31202: [4054, 7229],
+    66733: [4061, 31102],
 }
-OTHER_ROOTS = {12166: 4016, 17414: 4011, 29485: 4026, 30229: 4018, 31164: 4014, 31194: 4046}
+OTHER_ROOTS = {
+    12166: [4016], 17414: [4011], 29485: [4026], 30229: [4018], 31164: [4014], 31194: [4046],
+}
+BLOODMAGE_IDENTITIES = {4025: [29543], 4026: [31117], 4027: [31117], 9905: [29629]}
 INSPIRATION_CHOICES = [(13616, 29216), (11214, 29214), (7836, 10836), (11836, 11837)]
 
 
@@ -55,31 +60,52 @@ def read_header():
 
 
 class AutomaticDependencies(unittest.TestCase):
-    def test_reported_nodes_keep_spec_roots(self):
+    def test_reported_nodes_keep_dbc_roots_and_signatures(self):
         entries, dependencies = read_header()
-        for entry_id, root in SPEC_ROOTS.items():
+        for entry_id, required in SPEC_ROOTS.items():
             with self.subTest(entry=entry_id):
                 entry = entries[entry_id]
                 self.assertGreater(entry["spec_id"], 0)
                 self.assertEqual((entry["ae_cost"], entry["te_cost"]), (0, 0))
-                self.assertEqual(dependencies.get(entry_id, []), [root] if root else [])
+                self.assertEqual(dependencies.get(entry_id, []), required)
+        for entry_id, required in BLOODMAGE_IDENTITIES.items():
+            with self.subTest(identity=entry_id):
+                entry = entries[entry_id]
+                self.assertGreater(entry["spec_id"], 0)
+                self.assertEqual((entry["ae_cost"], entry["te_cost"]), (0, 0))
+                self.assertEqual(dependencies.get(entry_id, []), required)
 
     def test_other_dependencies_are_preserved(self):
         _, dependencies = read_header()
-        self.assertEqual({key: value for key, value in dependencies.items() if key not in SPEC_ROOTS},
-                         {key: [root] for key, root in OTHER_ROOTS.items()})
+        for entry_id, required in OTHER_ROOTS.items():
+            with self.subTest(entry=entry_id):
+                self.assertEqual(dependencies.get(entry_id, []), required)
+        self.assertEqual(dependencies.get(4037, []), [30651])
+        self.assertEqual(dependencies.get(4041, []), [29470])
+        self.assertEqual(dependencies.get(4062, []), [29521])
 
-    def test_no_automatic_spec_depends_on_paid_class_talent(self):
+    def test_automatic_dependencies_match_character_advancement_dbc(self):
         entries, dependencies = read_header()
+        groups = read_free_choice_groups()
         self.assertTrue(entries)
-        for entry_id, required_ids in dependencies.items():
-            entry = entries[entry_id]
-            for required_id in required_ids:
-                with self.subTest(entry=entry_id, required=required_id):
-                    required = entries[required_id]
-                    self.assertEqual(required["class_id"], entry["class_id"])
-                    self.assertFalse(entry["spec_id"] and required["spec_id"] == 0
-                                     and (required["ae_cost"] or required["te_cost"]))
+        with open(DBC_DIR / "CharacterAdvancement.dbc", "rb") as handle:
+            _, record_count, _, record_size, _ = struct.unpack("<4s4I", handle.read(20))
+            records = handle.read(record_count * record_size)
+        dbc_required = {}
+        for index in range(record_count):
+            offset = index * record_size
+            entry_id = struct.unpack_from("<I", records, offset)[0]
+            if entry_id in entries:
+                reqs = [struct.unpack_from("<I", records, offset + (2 + field) * 4)[0] for field in range(3)]
+                dbc_required[entry_id] = [value for value in reqs if value]
+        for entry_id, entry in entries.items():
+            if entry["ae_cost"] or entry["te_cost"] or entry_id in groups:
+                self.assertNotIn(entry_id, dependencies)
+                continue
+            with self.subTest(entry=entry_id):
+                self.assertEqual(dependencies.get(entry_id, []), dbc_required[entry_id])
+                for required_id in dependencies.get(entry_id, []):
+                    self.assertEqual(entries[required_id]["class_id"], entry["class_id"])
 
 
 class FreeChoiceGroups(unittest.TestCase):
@@ -150,13 +176,13 @@ class ClientAutomaticRanks(unittest.TestCase):
             self.assertEqual(list(self.nodes[entry_id].RequiredIDs.values()),
                              dependencies.get(entry_id, []), entry_id)
 
-    def test_spec_roots_unlock_without_buying_shared_talents_or_resetting(self):
-        for entry_id, root in SPEC_ROOTS.items():
+    def test_spec_roots_unlock_with_authored_dbc_prerequisites(self):
+        for entry_id, required in SPEC_ROOTS.items():
             with self.subTest(entry=entry_id):
                 entry = self.prepare(entry_id)
-                if root:
-                    self.assertEqual(self.rank(entry), 0)
-                    for spell in self.nodes[root].Spells.values():
+                self.assertEqual(self.rank(entry), 0)
+                for req_id in required:
+                    for spell in self.nodes[req_id].Spells.values():
                         self.vm.globals().known[spell] = True
                 self.assertEqual(self.rank(entry), 1)
                 self.vm.globals().testSpec = "another specialization"

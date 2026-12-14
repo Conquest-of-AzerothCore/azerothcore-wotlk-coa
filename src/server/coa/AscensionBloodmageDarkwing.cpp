@@ -115,9 +115,28 @@ struct ShadowBatAI : public ScriptedAI
             return true;
 
         Unit* owner = me->GetOwner();
-        Unit* target = owner ? owner->GetVictim() : nullptr;
-        if (!target || !target->IsAlive() || !me->IsValidAttackTarget(target) ||
-            (owner->IsPlayer() && !owner->IsInCombatWith(target)))
+        if (!owner)
+            return false;
+
+        auto validTarget = [this, owner](Unit* candidate)
+        {
+            return candidate && candidate->IsAlive() && me->IsValidAttackTarget(candidate) &&
+                (!owner->IsPlayer() || owner->IsInCombatWith(candidate));
+        };
+
+        Player* playerOwner = owner->ToPlayer();
+        Unit* target = nullptr;
+        for (Unit* candidate : { owner->GetVictim(),
+            playerOwner ? playerOwner->GetSelectedUnit() : nullptr,
+            owner->getAttackerForHelper() })
+        {
+            if (validTarget(candidate))
+            {
+                target = candidate;
+                break;
+            }
+        }
+        if (!target)
             return false;
 
         bitten = me->CastSpell(target, SPELL_BAT_BITE, false) == SPELL_CAST_OK;

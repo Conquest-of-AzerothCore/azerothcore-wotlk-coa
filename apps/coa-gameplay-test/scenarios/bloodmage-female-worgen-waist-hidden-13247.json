@@ -1,0 +1,90 @@
+{
+  "schema": 1,
+  "name": "Female Worgen Eternal Curse hides both head and waist slots (#13247)",
+  "contract": [
+    "#13247: female Worgen display 142818 uses race 13 gender 1 player gear visibility and shows a checkered",
+    "cube on missing waist/head models. aura_ascension_bloodmage_female_worgen and",
+    "bloodmage_female_worgen_helm now clear both EQUIPMENT_SLOT_HEAD and EQUIPMENT_SLOT_WAIST in",
+    "PLAYER_VISIBLE_ITEM (even when swapping waist gear while transformed) and restore both slots on form exit."
+  ],
+  "timeout_ms": 60000,
+  "players": [
+    { "id": "bloodmage", "race": 1, "class": 20, "gender": 1, "level": 35 }
+  ],
+  "location": { "map": 0, "x": -8917.41, "y": -115.853, "z": 82.3711, "o": 0 },
+  "steps": [
+    { "action": "wait", "label": "Let login and level scaling settle", "ms": 4000 },
+    { "action": "learn", "actor": "bloodmage", "spell": 800157 },
+    { "action": "add_item", "actor": "bloodmage", "item": 7048 },
+    { "action": "add_item", "actor": "bloodmage", "item": 4954 },
+    { "action": "add_item", "actor": "bloodmage", "item": 4951 },
+    { "action": "equip", "actor": "bloodmage", "item": 7048, "slot": 0 },
+    { "action": "equip", "actor": "bloodmage", "item": 4954, "slot": 5 },
+    { "action": "assert", "actor": "bloodmage", "metric": "visible_item", "slot": 0, "min": 1 },
+    { "action": "assert", "actor": "bloodmage", "metric": "visible_item", "slot": 5, "min": 1 },
+    { "action": "cast", "actor": "bloodmage", "spell": 800157, "label": "Enter Eternal Curse female worgen form" },
+    {
+      "action": "assert",
+      "actor": "bloodmage",
+      "metric": "display_id",
+      "equals": 142818,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: head slot is hidden",
+      "actor": "bloodmage",
+      "metric": "visible_item",
+      "slot": 0,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING (#13247): waist slot is hidden",
+      "actor": "bloodmage",
+      "metric": "visible_item",
+      "slot": 5,
+      "equals": 0
+    },
+    { "action": "equip", "actor": "bloodmage", "item": 4951, "slot": 5, "label": "Swap belt while in form" },
+    {
+      "action": "assert",
+      "actor": "bloodmage",
+      "metric": "equipped_item",
+      "slot": 5,
+      "equals": 4951
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING (#13247): newly equipped belt stays hidden while in form",
+      "actor": "bloodmage",
+      "metric": "visible_item",
+      "slot": 5,
+      "equals": 0
+    },
+    { "action": "cancel_aura", "actor": "bloodmage", "spell": 800157 },
+    {
+      "action": "assert",
+      "actor": "bloodmage",
+      "metric": "display_id",
+      "equals": 50,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "Head item visibility restored on exit",
+      "actor": "bloodmage",
+      "metric": "visible_item",
+      "slot": 0,
+      "min": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING (#13247): waist item visibility restored on exit",
+      "actor": "bloodmage",
+      "metric": "visible_item",
+      "slot": 5,
+      "equals": 4951
+    }
+  ]
+}

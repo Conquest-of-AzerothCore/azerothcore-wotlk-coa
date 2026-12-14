@@ -1,0 +1,230 @@
+{
+  "schema": 1,
+  "name": "Winter Veil Greench: a raid wipe on the ground takes the Suspicious Presents away",
+  "contract": "Design wipe on the ground: Suspicious Presents (GO 9426002) the Greench drops among the raid in the ground phase belong to that pull. When the raid dies he leaves combat and the presents go with the reset, so nobody can take Festive Cheer from the old pull into the next one. The Candy Cane Lasso sacks (GO 9426001) at the Winter Veil trees stay for the retry. A participant who hits him and then runs 160 yards away does not keep the fight going: when the rest of the raid is dead he still resets.",
+  "timeout_ms": 150000,
+  "location": {
+    "map": 1,
+    "x": 6753.0,
+    "y": -3047.6,
+    "z": 572.4,
+    "o": 0.0
+  },
+  "players": [
+    {
+      "id": "p1",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "p2",
+      "race": 2,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "runner",
+      "race": 2,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "console",
+      "command": ".greench tune melee 0",
+      "restore": ".greench tune melee 100"
+    },
+    {
+      "action": "console",
+      "command": ".greench tune spells 1",
+      "restore": ".greench tune spells 100"
+    },
+    {
+      "action": "console",
+      "command": ".greench tune minplayers 1",
+      "restore": ".greench tune minplayers 0"
+    },
+    {
+      "action": "summon",
+      "actor": "p1",
+      "as": "greench",
+      "entry": 9426000,
+      "distance": 6,
+      "unowned": true
+    },
+    {
+      "action": "set_health",
+      "actor": "p1",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_health",
+      "actor": "p2",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "console",
+      "command": ".greench pull"
+    },
+    {
+      "action": "set_health_pct",
+      "actor": "p1",
+      "target": "greench",
+      "pct": 99
+    },
+    {
+      "action": "assert",
+      "actor": "greench",
+      "label": "CONTROL: after Greatfather Winter's call a hit pulls the Greench in his sleigh",
+      "metric": "combat",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "console",
+      "command": ".greench crash"
+    },
+    {
+      "action": "assert",
+      "actor": "greench",
+      "label": "CONTROL: the crash puts the Greench on the ground in the middle of the arena",
+      "metric": "position_z",
+      "max": 580.0,
+      "within_ms": 3000
+    },
+    {
+      "action": "wait",
+      "ms": 12000
+    },
+    {
+      "action": "set_health",
+      "actor": "p1",
+      "value": 1000000
+    },
+    {
+      "action": "set_health",
+      "actor": "p2",
+      "value": 1000000
+    },
+    {
+      "action": "wait",
+      "ms": 12000
+    },
+    {
+      "action": "set_health",
+      "actor": "p1",
+      "value": 1000000
+    },
+    {
+      "action": "set_health",
+      "actor": "p2",
+      "value": 1000000
+    },
+    {
+      "action": "assert",
+      "actor": "p1",
+      "label": "CONTROL: the Greench drops Suspicious Presents among the raid on the ground",
+      "metric": "nearby_gameobject_count",
+      "entry": 9426002,
+      "min": 1,
+      "within_ms": 15000
+    },
+    {
+      "action": "assert",
+      "actor": "p1",
+      "label": "CONTROL: the Candy Cane Lasso sacks stand at the trees",
+      "metric": "nearby_gameobject_count",
+      "entry": 9426001,
+      "min": 1
+    },
+    {
+      "action": "set_health",
+      "actor": "runner",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_health_pct",
+      "actor": "runner",
+      "target": "greench",
+      "pct": 75
+    },
+    {
+      "action": "relocate",
+      "actor": "runner",
+      "dx": 20
+    },
+    {
+      "action": "relocate",
+      "actor": "runner",
+      "dx": 20
+    },
+    {
+      "action": "relocate",
+      "actor": "runner",
+      "dx": 20
+    },
+    {
+      "action": "relocate",
+      "actor": "runner",
+      "dx": 20
+    },
+    {
+      "action": "relocate",
+      "actor": "runner",
+      "dx": 20
+    },
+    {
+      "action": "relocate",
+      "actor": "runner",
+      "dx": 20
+    },
+    {
+      "action": "relocate",
+      "actor": "runner",
+      "dx": 20
+    },
+    {
+      "action": "relocate",
+      "actor": "runner",
+      "dx": 20
+    },
+    {
+      "action": "die",
+      "actor": "p1"
+    },
+    {
+      "action": "die",
+      "actor": "p2"
+    },
+    {
+      "action": "assert",
+      "actor": "greench",
+      "label": "CONTROL: with the raid dead the Greench leaves combat although a participant is alive 160 yards away",
+      "metric": "combat",
+      "equals": 0,
+      "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "actor": "p1",
+      "label": "DISCRIMINATING: the Suspicious Presents of the failed pull are gone",
+      "metric": "nearby_gameobject_count",
+      "entry": 9426002,
+      "equals": 0,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "actor": "p1",
+      "label": "DISCRIMINATING: the lasso sacks stay for the retry",
+      "metric": "nearby_gameobject_count",
+      "entry": 9426001,
+      "min": 1
+    }
+  ]
+}

@@ -1384,7 +1384,111 @@ bool SmartAI::IsMainSpellPrevented(SpellInfo const* spellInfo) const
     if (spellInfo->PreventionType == SPELL_PREVENTION_TYPE_PACIFY && me->HasFlag(UNIT_FIELD_FLAGS, UNIT_FLAG_PACIFIED))
         return true;
 
+    if (me->IsSpellProhibited(spellInfo->GetSchoolMask()) && MeleesThroughSchoolLockout())
+        return true;
+
     return false;
+}
+
+// CoA (#12746): the owner limited the school-lockout melee switch to ordinary open-world monsters;
+// instances, bosses, summons, escorts, C++ scripts and scripts that steer their own movement keep the stock behaviour.
+bool SmartAI::MeleesThroughSchoolLockout() const
+{
+    if (!IsAIControlled() || mEscortState != SMART_ESCORT_NONE)
+        return false;
+
+    MapEntry const* mapEntry = me->GetMap()->GetEntry();
+    if (!mapEntry || !mapEntry->IsContinent())
+        return false;
+
+    if (me->GetScriptId() || me->IsSummon() || me->GetCharmerOrOwnerPlayerOrPlayerItself() || me->IsRooted())
+        return false;
+
+    if (me->GetCreatureTemplate()->rank == CREATURE_ELITE_WORLDBOSS || me->isWorldBoss())
+        return false;
+
+    if (!SchoolLockoutMeleeIncludesElites && me->isElite())
+        return false;
+
+    return !ScriptControlsCombatMovement();
+}
+
+bool SmartAI::ScriptControlsCombatMovement() const
+{
+    std::unordered_set<uint32> visitedLists;
+    return EventsControlCombatMovement(mScript.GetEvents(), visitedLists)
+        || EventsControlCombatMovement(mScript.GetTimedActionList(), visitedLists);
+}
+
+bool SmartAI::EventsControlCombatMovement(SmartAIEventList const& events, std::unordered_set<uint32>& visitedLists)
+{
+    for (SmartScriptHolder const& event : events)
+    {
+        if (ControlsCombatMovement(event.GetActionType()))
+            return true;
+
+        std::vector<uint32> lists;
+        if (!CalledTimedActionLists(event, lists))
+            return true;
+
+        for (uint32 list : lists)
+            if (visitedLists.insert(list).second && EventsControlCombatMovement(
+                sSmartScriptMgr->GetScript(int32(list), SMART_SCRIPT_TYPE_TIMED_ACTIONLIST), visitedLists))
+                return true;
+    }
+
+    return false;
+}
+
+bool SmartAI::CalledTimedActionLists(SmartScriptHolder const& event, std::vector<uint32>& lists)
+{
+    switch (event.GetActionType())
+    {
+        case SMART_ACTION_CALL_TIMED_ACTIONLIST:
+            lists.push_back(event.action.timedActionList.id);
+            return true;
+        case SMART_ACTION_CALL_RANDOM_TIMED_ACTIONLIST:
+            for (uint32 list : event.action.randTimedActionList.actionLists)
+                if (list)
+                    lists.push_back(list);
+            return true;
+        case SMART_ACTION_CALL_RANDOM_RANGE_TIMED_ACTIONLIST:
+        {
+            uint32 const first = event.action.randTimedActionList.actionLists[0];
+            uint32 const last = event.action.randTimedActionList.actionLists[1];
+            if (last < first || last - first >= MaxScannedTimedActionListRange)
+                return false;
+            for (uint32 offset = 0; offset <= last - first; ++offset)
+                lists.push_back(first + offset);
+            return true;
+        }
+        default:
+            return true;
+    }
+}
+
+bool SmartAI::ControlsCombatMovement(uint32 actionType)
+{
+    switch (actionType)
+    {
+        case SMART_ACTION_ALLOW_COMBAT_MOVEMENT:
+        case SMART_ACTION_SET_EVENT_PHASE:
+        case SMART_ACTION_INC_EVENT_PHASE:
+        case SMART_ACTION_FOLLOW:
+        case SMART_ACTION_RANDOM_PHASE:
+        case SMART_ACTION_RANDOM_PHASE_RANGE:
+        case SMART_ACTION_ESCORT_START:
+        case SMART_ACTION_MOVE_TO_POS:
+        case SMART_ACTION_SET_RANGED_MOVEMENT:
+        case SMART_ACTION_START_CLOSEST_WAYPOINT:
+        case SMART_ACTION_MOVE_TO_POS_TARGET:
+        case SMART_ACTION_SET_COMBAT_DISTANCE:
+        case SMART_ACTION_WAYPOINT_START:
+        case SMART_ACTION_WAYPOINT_DATA_RANDOM:
+            return true;
+        default:
+            return false;
+    }
 }
 
 void SmartAI::OnSpellFailed(SpellInfo const* spell)

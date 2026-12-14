@@ -31646,20 +31646,20 @@
           "dy": 0,
           "health": 500,
           "maximum": 50000
-        }
-      ],
-      "creatures": [
-        {
-          "id": "c1",
-          "entry": 631,
-          "distance": 3,
-          "faction": 35
         },
         {
-          "id": "c2",
-          "entry": 631,
-          "distance": 5,
-          "faction": 35
+          "id": "a8",
+          "dx": 10,
+          "dy": 0,
+          "health": 500,
+          "maximum": 50000
+        },
+        {
+          "id": "a9",
+          "dx": 11,
+          "dy": 0,
+          "health": 500,
+          "maximum": 50000
         }
       ],
       "casts": [
@@ -31722,7 +31722,7 @@
           "witness": "treatment"
         }
       ],
-      "observe_source": "$i = 8 (Spell.dbc 572878 MaxAffectedTargets=8, Effect[0] SPELL_EFFECT_HEAL TargetA=31 TARGET_UNIT_DEST_AREA_ALLY, RadiusIndex 20 = 25 yd, PowerType 1 Rage ManaCost 400). 10 assistable units stand inside 10 yd: caster, 7 grouped allies (a1..a7), and 2 assistable creatures (entry 631, faction 35, CREATURE_TYPE_FLAG_TREAT_AS_RAID_UNIT 0x1000). 7 casts of 572878 yield exactly 56 heals (8 per cast, not 10); by exact inclusion-exclusion over 10 candidates (P(unit missed once) = 2/10, P(pair missed once) = 1/45), P(>=1 unit missed across 7 draws of 8 of 10) = 10*(0.2)^7 - 45*(1/45)^7 = 0.0128% per run (0.0256% per two-run pair, < 0.1%), so witness='treatment' proves every candidate was eligible. coa-history: 572878 has 976 casts, 7172 SPELL_HEAL (164..2700, mean 1013.0), 1831 SPELL_DAMAGE across 8 logs. Reference search 2026-11-27: checked ~/CoaServer/reference snapshots (bindmysoul/talents.normalized.json, ascension-data/extracted/advancement.tsv, coabuildhub/spells_master_index.json) and ~/Projects/coa-log-history/coa-history; installed /srv/coa/server-data/dbc Spell.dbc and pending_db_world govern."
+      "observe_source": "$i = 8 (Spell.dbc 572878 MaxAffectedTargets=8, Effect[0] SPELL_EFFECT_HEAL TargetA=31 TARGET_UNIT_DEST_AREA_ALLY, RadiusIndex 20 = 25 yd, PowerType 1 Rage ManaCost 400). Seismic Wave heals players only (owner ruling G5, #13957: spell_ascension_seismic_wave drops non-player units before the 8 are drawn), so the candidates are players: 10 players stand inside 12 yd, the caster and 9 grouped raid allies (a1..a9, schema 2). 7 casts of 572878 yield exactly 56 heals (8 per cast, not 10); by exact inclusion-exclusion over 10 candidates (P(unit missed once) = 2/10, P(pair missed once) = 1/45), P(>=1 unit missed across 7 draws of 8 of 10) = 10*(0.2)^7 - 45*(1/45)^7 = 0.0128% per run (0.0256% per two-run pair, < 0.1%), so witness='treatment' proves every candidate was eligible. Until #13957 the 10 candidates were the caster, 7 allies and 2 assistable creatures (entry 631, faction 35, CREATURE_TYPE_FLAG_TREAT_AS_RAID_UNIT 0x1000); with the players-only filter those creatures are never healed. coa-history: 572878 has 976 casts, 7172 SPELL_HEAL (164..2700, mean 1013.0), 1831 SPELL_DAMAGE across 8 logs. Reference search 2026-11-27: checked ~/CoaServer/reference snapshots (bindmysoul/talents.normalized.json, ascension-data/extracted/advancement.tsv, coabuildhub/spells_master_index.json) and ~/Projects/coa-log-history/coa-history; installed /srv/coa/server-data/dbc Spell.dbc and pending_db_world govern."
     },
     {
       "spell": 572878,

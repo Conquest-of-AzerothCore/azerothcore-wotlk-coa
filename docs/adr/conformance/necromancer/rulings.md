@@ -28,6 +28,7 @@ still needs a fix note with the cause read, the narrowest change, a regression a
 | 2026-11-13, owner, through the mentor | Heartchill (Q-rb-1) | The engine convention x1.8 | not recorded | No ADR found |
 | 2026-11-13, owner, through the mentor | Frost Runes 705750 (Q-mb-3; claim 191.0) | Keep the server's 5% (705750's own chance); the text's $706473h token (15%, Death Runes) becomes 705750's own chance. Live players proc at about 3.4% per magic hit | not recorded | No ADR found |
 | 2026-11-13, owner, through the mentor | Ghoul healing done -30% (Q-a1-6; claims 64, 67) | Keep 805290 Effect[1] (-30%); the texts of Raise: Ghoul's auto-attack heal and the Command heal state 70% of the current values (G-8). No heal curve: the owner first chose to remove the -30%, then reversed it (G-43) | "si c'est pour un niveau 60 pourquoi pas, on garde le -30%" ("for level 60, why not, we keep the -30%") | No ADR found |
+| 2026-12-14, owner | Mindless Fury 805674 (#15657, claim 2): 1% or 10% haste per stack | Keep the buff's 10% spell haste per stack (805786 Effect[1]); the talent text moves from $805786s1 to $805786s2 and the buff text from $w1 to $w2 | not recorded (option A of the decision page) | No ADR found |
 
 ## 2. Server changes ruled by the owner
 
@@ -48,6 +49,7 @@ still needs a fix note with the cause read, the narrowest change, a regression a
 | 2026-11-13, owner, through the mentor | Bone and Frozen Reliquaries (Q-mb-1) | Both items share the healing and mana potion cooldown (category 5004). The owner authorized the item SQL | "Ici pour moi il faudrait que ces sorts partagent leur CD avec les consommables eéquivalent style potion de soin et de mana par exemple" ("these should share their cooldown with the equivalent consumables, such as healing and mana potions") | Pending (fix note) |
 | 2026-11-18, owner | Command: Bonefreeze 504845 "Damage taken may end the effect" (#12435) | The stock cumulative damage cap (base health of the caster's level / 4.75), and all damage counts: 504845 gains the magic-negative taken proc flag | not recorded | [Necromancer ADR 0082](0082-bonefreeze-breaks-on-the-stock-damage-cap.md) |
 | 2026-11-18, owner | Undead stances (#12524) | The stances use the normal 1.5 s global cooldown, not 3 s | not recorded | [Necromancer ADR 0083](0083-undead-stances-use-the-normal-global-cooldown.md) |
+| 2026-12-14, owner | Runic Harvest 562210-562213 (#11819): aura on the Necromancer only, or on each Raised minion | Follow live: the aura goes on each Raised minion, one Runic Power gain per minion per tick, within the spell data's 20 yd radius; behaviour [341] "Runic Harvest (ticks)" goes from 10 to 20 | not recorded (option A of the decision page) | [Necromancer ADR 0084](0084-runic-harvest-drains-each-raised-minion-through-its-own-aura.md) |
 
 ## 3. Scope and tools
 

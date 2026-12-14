@@ -1,0 +1,106 @@
+{
+  "schema": 1,
+  "name": "Foul Contagion's extension of Flesh to Worms adds a damage tick (#15657)",
+  "contract": "Flesh to Worms 500338 reads \"Disease an enemy, dealing ... Plague damage and generating Runic Power every $t1 sec for $d.\": Effect[0] is a periodic damage aura with a 3000 ms amplitude and an 18000 ms duration (DurationIndex 85, recorded in the Necromancer conformance entry for 300965), so it ticks 18000 / 3000 = 6 times. Foul Contagion 300965 reads \"Applying Crypt Plague now extends the duration of Flesh to Worms on the target by $/1000;301337s1 sec.\"; 301337 Effect[0] BasePoints 999 + 1 = 1000 ms per Crypt Plague application. Three applications of the helper spell 570132 ('Add 1 Crypt Plague', one application per cast, no roll) therefore extend the debuff by 3000 ms to 21000 ms, which is one more 3000 ms period and must give 21000 / 3000 = 7 damage ticks, one more than the six of the unextended control. Before the fix the extension raised only the remaining duration while the periodic tick count follows the maximum duration, so the extended debuff stayed on the target after its sixth tick without ticking again. The amplitude, the unextended duration and the tick counts are read from the same caster's own periodic damage events on each target.",
+  "timeout_ms": 90000,
+  "location": { "map": 0, "x": -8917.41, "y": -115.853, "z": 82.3711, "o": 0 },
+  "players": [
+    { "id": "necro", "race": 5, "class": 23, "level": 80, "spell_hit_rating": 10000 }
+  ],
+  "creatures": [
+    { "id": "control", "owner": "necro", "entry": 36, "level": 80, "health": 100000000, "distance": 8 },
+    { "id": "golem", "owner": "necro", "entry": 36, "level": 80, "health": 100000000, "distance": 12 },
+    { "id": "refreshed", "owner": "necro", "entry": 36, "level": 80, "health": 100000000, "distance": 10 }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let spawn AI and level scaling settle", "ms": 5000 },
+    { "action": "learn", "actor": "necro", "spell": 500338 },
+    { "action": "learn", "actor": "necro", "spell": 570132 },
+    { "action": "cast", "label": "Disease the control golem", "actor": "necro", "spell": 500338, "target": "control" },
+    {
+      "action": "assert", "label": "SETUP: the control golem carries Flesh to Worms", "actor": "control",
+      "metric": "aura", "spell": 500338, "caster": "necro", "equals": 1, "within_ms": 3000
+    },
+    {
+      "action": "assert", "label": "SETUP: Flesh to Worms ticks every 3000 ms", "actor": "control",
+      "metric": "aura_amplitude_ms", "spell": 500338, "effect": 0, "equals": 3000
+    },
+    {
+      "action": "assert", "label": "CONTROL: Flesh to Worms is applied with 18 sec", "actor": "control",
+      "metric": "aura_duration_ms", "spell": 500338, "caster": "necro", "min": 16000, "max": 18000
+    },
+    { "action": "cast", "actor": "necro", "spell": 570132, "target": "control" },
+    { "action": "wait", "ms": 100 },
+    { "action": "cast", "actor": "necro", "spell": 570132, "target": "control" },
+    { "action": "wait", "ms": 100 },
+    { "action": "cast", "actor": "necro", "spell": 570132, "target": "control" },
+    {
+      "action": "assert", "label": "CONTROL: without Foul Contagion the duration is not extended",
+      "actor": "control", "metric": "aura_duration_ms", "spell": 500338, "caster": "necro", "min": 1, "max": 18000
+    },
+    { "action": "learn", "actor": "necro", "spell": 300965 },
+    {
+      "action": "assert", "label": "SETUP: Foul Contagion is active", "actor": "necro",
+      "metric": "aura", "spell": 300965, "equals": 1, "within_ms": 2000
+    },
+    { "action": "wait", "label": "Let the global cooldown pass", "ms": 1600 },
+    { "action": "cast", "label": "Disease the second golem", "actor": "necro", "spell": 500338, "target": "golem" },
+    {
+      "action": "assert", "label": "SETUP: the second golem carries Flesh to Worms", "actor": "golem",
+      "metric": "aura", "spell": 500338, "caster": "necro", "equals": 1, "within_ms": 3000
+    },
+    { "action": "cast", "actor": "necro", "spell": 570132, "target": "golem" },
+    { "action": "wait", "ms": 100 },
+    { "action": "cast", "actor": "necro", "spell": 570132, "target": "golem" },
+    { "action": "wait", "ms": 100 },
+    { "action": "cast", "actor": "necro", "spell": 570132, "target": "golem" },
+    {
+      "action": "assert", "label": "SETUP: three Crypt Plague applications landed", "actor": "golem",
+      "metric": "aura_stacks", "spell": 570131, "caster": "necro", "equals": 3, "within_ms": 2000
+    },
+    {
+      "action": "assert", "label": "SETUP: the extension raised the duration past 18 sec", "actor": "golem",
+      "metric": "aura_duration_ms", "spell": 500338, "caster": "necro", "min": 19000, "max": 21000
+    },
+    { "action": "wait", "label": "Let the global cooldown pass", "ms": 1600 },
+    { "action": "learn", "actor": "necro", "spell": 801938 },
+    {
+      "action": "cast", "label": "Disease the refreshed golem", "actor": "necro", "spell": 500338, "target": "refreshed"
+    },
+    {
+      "action": "assert", "label": "SETUP: the refreshed golem carries Flesh to Worms", "actor": "refreshed",
+      "metric": "aura", "spell": 500338, "caster": "necro", "equals": 1, "within_ms": 3000
+    },
+    { "action": "cast", "actor": "necro", "spell": 570132, "target": "refreshed" },
+    { "action": "wait", "ms": 100 },
+    { "action": "cast", "actor": "necro", "spell": 570132, "target": "refreshed" },
+    { "action": "wait", "ms": 100 },
+    { "action": "cast", "actor": "necro", "spell": 570132, "target": "refreshed" },
+    {
+      "action": "assert", "label": "SETUP: the refreshed golem is extended past 18 sec", "actor": "refreshed",
+      "metric": "aura_duration_ms", "spell": 500338, "caster": "necro", "min": 19000, "max": 21000
+    },
+    { "action": "wait", "label": "Let the global cooldown pass", "ms": 1600 },
+    {
+      "action": "cast", "label": "Virulency refreshes the extended disease", "actor": "necro", "spell": 801938,
+      "target": "refreshed"
+    },
+    {
+      "action": "assert", "label": "A refresh returns Flesh to Worms to its base 18 sec", "actor": "refreshed",
+      "metric": "aura_duration_ms", "spell": 500338, "caster": "necro", "min": 16000, "max": 18000
+    },
+    { "action": "wait", "label": "Let both Flesh to Worms debuffs run out", "ms": 24000 },
+    {
+      "action": "assert", "label": "SETUP: both debuffs have expired", "actor": "golem",
+      "metric": "aura", "spell": 500338, "caster": "necro", "equals": 0
+    },
+    {
+      "action": "assert", "label": "CONTROL: without Foul Contagion Flesh to Worms ticked 6 times", "actor": "necro",
+      "metric": "spell_damage_count", "spell": 500338, "target": "control", "periodic": true, "equals": 6
+    },
+    {
+      "action": "assert", "label": "DISCRIMINATING: the extended Flesh to Worms ticked 7 times", "actor": "necro",
+      "metric": "spell_damage_count", "spell": 500338, "target": "golem", "periodic": true, "equals": 7
+    }
+  ]
+}
