@@ -23,6 +23,9 @@ Swords are not part of the ruling and stay as they are.
   proficiency learn, as for classes 30 and 32.
 - `SkillRaceClassInfo` 233 gains the class 31 bit (1073741824) in `skillraceclassinfo_dbc`, so `_LoadSkills` keeps
   skill 176 at login and `_LoadInventory` keeps an equipped thrown weapon, as for classes 18, 30 and 32.
+- Shields: no change. `Player::CanUseItem(Item*)` refuses an item whose skill is `SKILL_SHIELD` while
+  `GetSkillValue(433)` is 0, and `SynchronizeProficiencies` removes 9116 and skill 433 from class 31, which has no
+  baseline or talent grant of 9116. The server already refuses; a regression keeps it so.
 
 ## Consequences
 
@@ -30,6 +33,8 @@ Swords are not part of the ruling and stay as they are.
 - SQL: `rev_20261214_12327_coa_primalist_thrown_skill_race_class.sql`.
 - Gameplay harness: the `equip_result` metric reads `Player::CanEquipItem` for a carried item and slot, so a scenario
   can assert a refusal code (8, `EQUIP_ERR_NO_REQUIRED_PROFICIENCY`).
-- Scenario: `primalist-thrown-proficiency-12327` (Thrown known, thrown weapon equipped and kept across a relog, a
-  one-hand sword still refused).
+- Scenarios: `primalist-thrown-proficiency-12327` (Thrown known, thrown weapon equipped and kept across a relog, a
+  one-hand sword still refused) and `primalist-shield-refused-15264` (a shield refused with code 8 with no
+  specialization and with each of Grovekeeper, Wildwalker and Mountain King; a Sun Cleric control equips it).
 - Class file: no class 31 conformance entry asserts a weapon or armor proficiency; none changes.
+- `AscensionCompatData::ClassProficiencies` still lists `{31, 9116}`; nothing reads that array.
