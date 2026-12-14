@@ -1,0 +1,372 @@
+{
+  "schema": 1,
+  "name": "Correct the Mistake survives a spell-modifier aura expiring mid-cast",
+  "contract": [
+    "Spell::m_appliedMods holds raw Aura* pointers inserted during Spell::prepare() and is never pruned when an",
+    "aura expires or is removed before the cast completes. chronomancer_converge_the_infinite::OnSpellBeforeEffects",
+    "must look up the live Converge the Infinite 520840 aura on the caster and check m_appliedMods membership by",
+    "pointer identity instead of dereferencing every entry in m_appliedMods.",
+    "Arm 1 removes Maker of Realities 712454 mid-cast of Correct the Mistake 572360; the cast completes and heals.",
+    "Arm 2 removes Maker of Realities 712454 mid-cast while Converge the Infinite 520840 stays up; 520840 is spent",
+    "and cuts 8 % of Fortify Timeline's 60 s cooldown (4.8 s) on top of 4.8 s elapsed (-9.6 s).",
+    "Arm 3 removes Converge the Infinite 520840 itself mid-cast; the cast completes and heals with no cooldown cut."
+  ],
+  "timeout_ms": 90000,
+  "players": [
+    {
+      "id": "caster",
+      "race": 1,
+      "class": 22,
+      "level": 60,
+      "spell_hit_rating": 10000
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let spawn AI and level scaling settle",
+      "ms": 5000
+    },
+    {
+      "action": "learn",
+      "actor": "caster",
+      "spell": 807458
+    },
+    {
+      "action": "learn",
+      "actor": "caster",
+      "spell": 572360
+    },
+    {
+      "action": "set_aura",
+      "label": "Arm 1: apply Maker of Realities (-20% healing cast time)",
+      "actor": "caster",
+      "spell": 712454,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Maker of Realities aura is present",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 712454,
+      "caster": "caster",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Maker of Realities modifies Correct the Mistake cast time",
+      "actor": "caster",
+      "metric": "spell_modifier",
+      "spell": 572360,
+      "op": 10,
+      "base": 2500,
+      "equals": 2000
+    },
+    {
+      "action": "set_health",
+      "actor": "caster",
+      "value": 1000
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 0,
+      "value": 1376
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_heal_count",
+      "spell": 572360,
+      "target": "caster",
+      "save_as": "heals_0"
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 572360,
+      "target": "caster",
+      "ignore_gcd": true,
+      "label": "Cast Correct the Mistake with Maker of Realities active"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "set_aura",
+      "label": "Remove Maker of Realities mid-cast",
+      "actor": "caster",
+      "spell": 712454,
+      "stacks": 0
+    },
+    {
+      "action": "assert",
+      "label": "Maker of Realities is gone before cast finishes",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 712454,
+      "caster": "caster",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Correct the Mistake completes and heals without crashing",
+      "actor": "caster",
+      "metric": "spell_heal_count",
+      "spell": 572360,
+      "target": "caster",
+      "relative_to": "heals_0",
+      "equals": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 807458
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 0,
+      "value": 1376
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 807458,
+      "target": "caster",
+      "ignore_gcd": true,
+      "label": "Arm 2: put Fortify Timeline on its 60 s cooldown"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Fortify Timeline is on cooldown",
+      "actor": "caster",
+      "metric": "cooldown_ms",
+      "spell": 807458,
+      "min": 58000,
+      "within_ms": 1000
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 520840,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 712454,
+      "stacks": 1
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_health",
+      "actor": "caster",
+      "value": 1000
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 0,
+      "value": 1376
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_heal_count",
+      "spell": 572360,
+      "target": "caster",
+      "save_as": "heals_1"
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "cooldown_ms",
+      "spell": 807458,
+      "save_as": "cd_1"
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 572360,
+      "target": "caster",
+      "ignore_gcd": true,
+      "label": "Cast Correct the Mistake with both 520840 and 712454"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "set_aura",
+      "label": "Remove Maker of Realities mid-cast while Converge stays up",
+      "actor": "caster",
+      "spell": 712454,
+      "stacks": 0
+    },
+    {
+      "action": "assert",
+      "label": "Maker of Realities is gone before cast finishes",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 712454,
+      "caster": "caster",
+      "equals": 0
+    },
+    {
+      "action": "wait",
+      "ms": 4500
+    },
+    {
+      "action": "assert",
+      "label": "Correct the Mistake completes and heals",
+      "actor": "caster",
+      "metric": "spell_heal_count",
+      "spell": 572360,
+      "target": "caster",
+      "relative_to": "heals_1",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "Converge the Infinite is spent by the cast",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 520840,
+      "caster": "caster",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Converge the Infinite still cuts 4.8 s from Fortify Timeline cooldown",
+      "actor": "caster",
+      "metric": "cooldown_ms",
+      "spell": 807458,
+      "relative_to": "cd_1",
+      "min": -10300,
+      "max": -8900
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 807458
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 0,
+      "value": 1376
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 807458,
+      "target": "caster",
+      "ignore_gcd": true,
+      "label": "Arm 3: put Fortify Timeline on its 60 s cooldown"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Fortify Timeline is on cooldown",
+      "actor": "caster",
+      "metric": "cooldown_ms",
+      "spell": 807458,
+      "min": 58000,
+      "within_ms": 1000
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 520840,
+      "stacks": 1
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_health",
+      "actor": "caster",
+      "value": 1000
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 0,
+      "value": 1376
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_heal_count",
+      "spell": 572360,
+      "target": "caster",
+      "save_as": "heals_2"
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "cooldown_ms",
+      "spell": 807458,
+      "save_as": "cd_2"
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 572360,
+      "target": "caster",
+      "ignore_gcd": true,
+      "label": "Cast Correct the Mistake with Converge the Infinite active"
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "set_aura",
+      "label": "Remove Converge the Infinite itself mid-cast",
+      "actor": "caster",
+      "spell": 520840,
+      "stacks": 0
+    },
+    {
+      "action": "assert",
+      "label": "Converge the Infinite is gone before cast finishes",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 520840,
+      "caster": "caster",
+      "equals": 0
+    },
+    {
+      "action": "wait",
+      "ms": 4500
+    },
+    {
+      "action": "assert",
+      "label": "Correct the Mistake completes and heals without crashing",
+      "actor": "caster",
+      "metric": "spell_heal_count",
+      "spell": 572360,
+      "target": "caster",
+      "relative_to": "heals_2",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "No cooldown cut when Converge the Infinite expired mid-cast",
+      "actor": "caster",
+      "metric": "cooldown_ms",
+      "spell": 807458,
+      "relative_to": "cd_2",
+      "min": -5500,
+      "max": -4100
+    }
+  ]
+}
