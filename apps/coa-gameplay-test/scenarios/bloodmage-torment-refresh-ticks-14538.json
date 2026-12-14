@@ -57,7 +57,8 @@
       "metric": "spell_damage_count",
       "spell": 802580,
       "target": "dummy",
-      "min": 2
+      "min": 2,
+      "max": 3
     },
     { "action": "set_power", "actor": "bloodmage", "power": 1, "value": 1000 },
     { "action": "cast", "actor": "bloodmage", "spell": 578305, "target": "dummy" },
@@ -80,7 +81,8 @@
       "spell": 802580,
       "target": "dummy",
       "relative_to": "ticks_before",
-      "min": 4
+      "min": 4,
+      "max": 6
     },
     {
       "action": "assert",
@@ -89,7 +91,8 @@
       "metric": "spell_damage_count",
       "spell": 802580,
       "target": "dummy",
-      "min": 7
+      "min": 7,
+      "max": 8
     }
   ]
 }

@@ -96,7 +96,8 @@
       "actor": "bloodmage",
       "metric": "script_melee_hit_taken",
       "target": "bm_mob",
-      "min": 70
+      "min": 70,
+      "max": 90
     },
     {
       "action": "assert",
