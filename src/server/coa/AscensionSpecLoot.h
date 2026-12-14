@@ -26,6 +26,7 @@ enum class Fit : uint8
 PrimaryStats ActivePrimaryStats(Player const* player);
 
 StatList TemplateStats(ItemTemplate const* item);
+bool HasWearableStats(ItemTemplate const* item);
 
 Fit ItemFit(PrimaryStats const& stats, ItemTemplate const* item);
 

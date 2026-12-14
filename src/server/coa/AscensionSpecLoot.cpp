@@ -108,6 +108,12 @@ StatList TemplateStats(ItemTemplate const* item)
     return list;
 }
 
+bool HasWearableStats(ItemTemplate const* item)
+{
+    return item->StatsCount > 0 || item->ScalingStatDistribution != 0 ||
+        item->RandomProperty != 0 || item->RandomSuffix != 0;
+}
+
 Fit ItemFit(PrimaryStats const& stats, ItemTemplate const* item)
 {
     return item ? StatsFit(stats, TemplateStats(item)) : Fit::None;
