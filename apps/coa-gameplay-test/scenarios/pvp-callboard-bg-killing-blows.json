@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "Call Board PvP challenges: battleground killing blows and defeated classes",
-  "contract": "Battlefield Reaper (101100, 50 killing blows, credit 101002) and Know Your Enemy (101101, 5 classes, credit 101003) count killing blows (PLAYERHOOK_ON_PVP_KILL) on enemy players in the killer's battleground, bots included. A victim is credited once per daily reset for both quests: a bot counts per character, a player per account. Know Your Enemy stores the defeated classes as a bit mask in the player setting core.hero_call_board_pvp index 0 and credits only a new class. A level 60 Alliance Warrior kills a Horde Warrior bot in Warsong Gulch (both quests 1), kills the same bot again after the spirit guide revives it (both stay 1), then kills a second Horde Warrior (101100 = 2, 101101 stays 1). The Warrior bit (1) survives a relog.",
+  "contract": "Battlefield Reaper (101100, 50 killing blows, credit 101002) and Know Your Enemy (101101, 5 classes, credit 101003) count killing blows (PLAYERHOOK_ON_PVP_KILL) on enemy players in the killer's battleground, bots included. A victim is credited once per daily reset for both quests: a bot counts per character, a player per account. Know Your Enemy stores the defeated classes as a bit mask in the player setting core.hero_call_board_pvp index 0 and credits only a new class. A level 60 Alliance Warrior kills a Horde Warrior bot in Warsong Gulch (both quests 1), kills the same bot again after the spirit guide revives it (both stay 1), then kills a second Horde Warrior (101100 = 2, 101101 stays 1). The Warrior bit (1) survives a relog. Winter Veil (game event 2) is stopped first, because while it runs the queue builds the Winter copy of Warsong Gulch (map 1682) and the fixtures meet through a teleport on map 489.",
   "timeout_ms": 600000,
   "location": {
     "map": 0,
@@ -38,6 +38,11 @@
     {
       "action": "game_event",
       "event": 19,
+      "active": false
+    },
+    {
+      "action": "game_event",
+      "event": 2,
       "active": false
     },
     {
