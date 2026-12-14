@@ -10,6 +10,7 @@
 #include "AscensionBattlegroundCatchUp.h"
 #include "AscensionBattlegroundCombat.h"
 #include "AscensionCacheRewards.h"
+#include "AscensionClassTuningConfig.h"
 #include "AscensionCoATalentState.h"
 #include "AscensionEquippedGearLoot.h"
 #include "AscensionHighRiskMaterials.h"
@@ -852,6 +853,39 @@ public:
 
 private:
     bool _original;
+};
+
+class ClassTuningOverridesConfig
+{
+public:
+    explicit ClassTuningOverridesConfig(boost::property_tree::ptree const& settings)
+    {
+        Require(!settings.empty() && settings.data().empty(), "class_tuning_overrides must be a non-empty object");
+        std::vector<std::pair<std::string, std::string>> entries;
+        for (auto const& [key, node] : settings)
+        {
+            Require(node.empty(), "class_tuning_overrides values must be strings");
+            entries.emplace_back(key, node.get_value<std::string>());
+        }
+
+        std::string error;
+        _original = AscensionClassTuningConfig::ApplyOverridesForTest(entries, error);
+        Require(error.empty(), error);
+        _active = true;
+    }
+
+    ClassTuningOverridesConfig(ClassTuningOverridesConfig const&) = delete;
+    ClassTuningOverridesConfig& operator=(ClassTuningOverridesConfig const&) = delete;
+
+    ~ClassTuningOverridesConfig()
+    {
+        if (_active)
+            AscensionClassTuningConfig::RestoreOverridesForTest(std::move(_original));
+    }
+
+private:
+    AscensionClassTuningConfig::TestSnapshot _original;
+    bool _active = false;
 };
 
 class BattlegroundStatTermParityConfig
@@ -2962,6 +2996,8 @@ public:
             _battlegroundRankCatchUp.emplace(*rankCatchUp);
         if (auto followLift = _scenario.get_optional<bool>("battleground_class_tuning_follow_lift"))
             _battlegroundClassTuningLift.emplace(*followLift);
+        if (auto classTuningOverrides = _scenario.get_child_optional("class_tuning_overrides"))
+            _classTuningOverrides.emplace(*classTuningOverrides);
         if (auto statTermParity = _scenario.get_optional<bool>("battleground_stat_term_parity"))
             _battlegroundStatTermParity.emplace(*statTermParity);
         if (_scenario.get<bool>("economy_log", false))
@@ -11288,6 +11324,7 @@ private:
     std::optional<FishingEventsConfig> _fishingEvents;
     std::optional<BattlegroundRankCatchUpConfig> _battlegroundRankCatchUp;
     std::optional<BattlegroundClassTuningLiftConfig> _battlegroundClassTuningLift;
+    std::optional<ClassTuningOverridesConfig> _classTuningOverrides;
     std::optional<BattlegroundStatTermParityConfig> _battlegroundStatTermParity;
     std::optional<QuestLogSizeConfig> _questLogSize;
     std::optional<MaxPlayerLevelConfig> _maxPlayerLevel;

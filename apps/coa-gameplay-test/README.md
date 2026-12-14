@@ -427,7 +427,10 @@ Optional `battleground_rank_catch_up: {"raise_below_top": true, "lower_above_top
 turns both off), restores both when the case ends, and is likewise run exclusively. Optional
 `battleground_class_tuning_follow_lift: true` (or `false`) sets
 `CoA.Battleground.WideBrackets.ClassTuning.FollowLiftLevel` for that case, restores it when the case ends, and is
-likewise run exclusively. Optional `battleground_stat_term_parity: true` (or `false`) sets
+likewise run exclusively. Optional `class_tuning_overrides: {"ClassTuning.<Class>.<Spec>.<Slot>": "<val>"}` applies
+inline process-global class tuning overrides (using `coa_class_tuning.conf` key/value syntax) for that case (until
+`.reload config` or case end), restores the configured state when it ends, and is likewise run exclusively. Optional
+`battleground_stat_term_parity: true` (or `false`) sets
 `CoA.Battleground.WideBrackets.SpellParity.MatchStatTermsToTop` for that case, restores it when the case ends, and is
 likewise run exclusively. Optional `max_player_level` (1-255) sets `MaxPlayerLevel` for that case and restores
 it when the case ends, and is likewise run exclusively. Optional `lfg_mail_item_on_full_inventory` (0-2) sets

@@ -1,0 +1,719 @@
+#
+# CoA: Hidden Class and Specialization Balancing Auras
+#
+# Each CoA class carries a passive Class aura (887000-887020) and one Specialization aura
+# (887021-887090), paired with a PvP twin 100 spell IDs higher (887100-887190). Class and
+# specialization auras multiply together.
+#
+# All settings below hot-reload on .reload config (no rebuild or restart; online players
+# update on their next update tick).
+#
+# Value formats for every tuning slot:
+#     dbc       Keep Ascension's original Spell.dbc value (default)
+#     <N>       Flat percent modifier at every level (integer in [-100, 1000], e.g. -10 or 15)
+#     <L10:L60> Linear percent ramp from level 10 to level 60 (capped outside 10..60, e.g. 0:20)
+#
+# Slots:
+#     PvEDamage       Damage done to creatures (8870xx E0, aura 341)
+#     DamageTaken     Damage taken (8870xx E1, aura 87; Reaper.Domination applies to creatures)
+#     HealingDone     Healing done in PvE and PvP (8870xx E2, aura 136)
+#     PvPDamage       Damage done to players and player pets (8871xx E0, aura 322)
+#     PvPDamageTaken  Damage taken from players and player pets (8871xx E1, aura 87 MiscValueB=1)
+#
+# Non-tuning DBC effects are intentionally omitted:
+#     Barbarian.Class.DamageTaken (887000 E1, aura 79),
+#     Stormbringer.Class.HealingDone (887004 E2, aura 108),
+#     Primalist.Grovekeeper.HealingDone (887087 E2, aura 4 dummy).
+#     PvP healing effects (8871xx E2) remain disabled; HealingDone applies in both PvE and PvP.
+#
+# Wide battleground level-lift (CoA.Battleground.WideBrackets.ClassTuning.FollowLiftLevel) and
+# Templar lift scaling evaluate <L10:L60> overrides at the lifted level and treat flat overrides
+# as fixed, without adding the replaced Spell.dbc per-level delta.
+#
+
+[worldserver]
+
+#    ClassTuning.Config.Enable
+#        Description: Master toggle for all ClassTuning.* overrides below. Setting this to 0 on
+#                     .reload config immediately reverts every override to Spell.dbc defaults
+#                     without clearing your configured lines.
+#        Default:     1 - (Enabled)
+#                     0 - (Disabled)
+
+ClassTuning.Config.Enable = 1
+
+# === Barbarian ===
+
+# Barbarian.Class (887000/887100) DBC: PvE +1%->+6%, Heal 0%, PvP -10%, PvPTkn 0%
+ClassTuning.Barbarian.Class.PvEDamage = dbc
+ClassTuning.Barbarian.Class.HealingDone = dbc
+ClassTuning.Barbarian.Class.PvPDamage = dbc
+ClassTuning.Barbarian.Class.PvPDamageTaken = dbc
+
+# Barbarian.Brutality (887021/887121) DBC: PvE 0%->+20%, Tkn 0%, Heal 0%, PvP -1%->-6%, PvPTkn 0%
+ClassTuning.Barbarian.Brutality.PvEDamage = dbc
+ClassTuning.Barbarian.Brutality.DamageTaken = dbc
+ClassTuning.Barbarian.Brutality.HealingDone = dbc
+ClassTuning.Barbarian.Brutality.PvPDamage = dbc
+ClassTuning.Barbarian.Brutality.PvPDamageTaken = dbc
+
+# Barbarian.Headhunting (887022/887122) DBC: PvE 0%->+29%, Tkn 0%, Heal 0%, PvP 0%->-4%, PvPTkn 0%
+ClassTuning.Barbarian.Headhunting.PvEDamage = dbc
+ClassTuning.Barbarian.Headhunting.DamageTaken = dbc
+ClassTuning.Barbarian.Headhunting.HealingDone = dbc
+ClassTuning.Barbarian.Headhunting.PvPDamage = dbc
+ClassTuning.Barbarian.Headhunting.PvPDamageTaken = dbc
+
+# Barbarian.Ancestry (887023/887123) DBC: PvE 0%->-10%, Tkn 0%, Heal 0%, PvP 0%->-10%, PvPTkn 0%
+ClassTuning.Barbarian.Ancestry.PvEDamage = dbc
+ClassTuning.Barbarian.Ancestry.DamageTaken = dbc
+ClassTuning.Barbarian.Ancestry.HealingDone = dbc
+ClassTuning.Barbarian.Ancestry.PvPDamage = dbc
+ClassTuning.Barbarian.Ancestry.PvPDamageTaken = dbc
+
+# === WitchDoctor ===
+
+# WitchDoctor.Class (887001/887101) DBC: PvE 0%, Tkn 0%, Heal 0%, PvP -10%, PvPTkn 0%
+ClassTuning.WitchDoctor.Class.PvEDamage = dbc
+ClassTuning.WitchDoctor.Class.DamageTaken = dbc
+ClassTuning.WitchDoctor.Class.HealingDone = dbc
+ClassTuning.WitchDoctor.Class.PvPDamage = dbc
+ClassTuning.WitchDoctor.Class.PvPDamageTaken = dbc
+
+# WitchDoctor.Voodoo (887024/887124) DBC: PvE +3%->-7%, Tkn 0%, Heal 0%, PvP -3%->-18%, PvPTkn 0%
+ClassTuning.WitchDoctor.Voodoo.PvEDamage = dbc
+ClassTuning.WitchDoctor.Voodoo.DamageTaken = dbc
+ClassTuning.WitchDoctor.Voodoo.HealingDone = dbc
+ClassTuning.WitchDoctor.Voodoo.PvPDamage = dbc
+ClassTuning.WitchDoctor.Voodoo.PvPDamageTaken = dbc
+
+# WitchDoctor.Brewing (887025/887125) DBC: PvE 0%, Tkn 0%, Heal 0%, PvP 0%, PvPTkn 0%
+ClassTuning.WitchDoctor.Brewing.PvEDamage = dbc
+ClassTuning.WitchDoctor.Brewing.DamageTaken = dbc
+ClassTuning.WitchDoctor.Brewing.HealingDone = dbc
+ClassTuning.WitchDoctor.Brewing.PvPDamage = dbc
+ClassTuning.WitchDoctor.Brewing.PvPDamageTaken = dbc
+
+# WitchDoctor.Shadowhunting (887026/887126) DBC: PvE +10%->+15%, Tkn 0%, Heal 0%, PvP -4%, PvPTkn 0%
+ClassTuning.WitchDoctor.Shadowhunting.PvEDamage = dbc
+ClassTuning.WitchDoctor.Shadowhunting.DamageTaken = dbc
+ClassTuning.WitchDoctor.Shadowhunting.HealingDone = dbc
+ClassTuning.WitchDoctor.Shadowhunting.PvPDamage = dbc
+ClassTuning.WitchDoctor.Shadowhunting.PvPDamageTaken = dbc
+
+# === Felsworn ===
+
+# Felsworn.Class (887002/887102) DBC: PvE 0%, Tkn 0%, Heal 0%, PvP -20%, PvPTkn +10%
+ClassTuning.Felsworn.Class.PvEDamage = dbc
+ClassTuning.Felsworn.Class.DamageTaken = dbc
+ClassTuning.Felsworn.Class.HealingDone = dbc
+ClassTuning.Felsworn.Class.PvPDamage = dbc
+ClassTuning.Felsworn.Class.PvPDamageTaken = dbc
+
+# Felsworn.Slayer (887027/887127) DBC: PvE +5%->+10%, Tkn 0%, Heal 0%, PvP -4%->-24%, PvPTkn 0%
+ClassTuning.Felsworn.Slayer.PvEDamage = dbc
+ClassTuning.Felsworn.Slayer.DamageTaken = dbc
+ClassTuning.Felsworn.Slayer.HealingDone = dbc
+ClassTuning.Felsworn.Slayer.PvPDamage = dbc
+ClassTuning.Felsworn.Slayer.PvPDamageTaken = dbc
+
+# Felsworn.Infernal (887028/887128) DBC: PvE 0%->-23%, Tkn 0%, Heal 0%, PvP 0%->-23%, PvPTkn 0%
+ClassTuning.Felsworn.Infernal.PvEDamage = dbc
+ClassTuning.Felsworn.Infernal.DamageTaken = dbc
+ClassTuning.Felsworn.Infernal.HealingDone = dbc
+ClassTuning.Felsworn.Infernal.PvPDamage = dbc
+ClassTuning.Felsworn.Infernal.PvPDamageTaken = dbc
+
+# Felsworn.Tyrant (887029/887129) DBC: PvE -10%->-20%, Tkn 0%, Heal 0%, PvP -20%->-48%, PvPTkn +10%->+35%
+ClassTuning.Felsworn.Tyrant.PvEDamage = dbc
+ClassTuning.Felsworn.Tyrant.DamageTaken = dbc
+ClassTuning.Felsworn.Tyrant.HealingDone = dbc
+ClassTuning.Felsworn.Tyrant.PvPDamage = dbc
+ClassTuning.Felsworn.Tyrant.PvPDamageTaken = dbc
+
+# === WitchHunter ===
+
+# WitchHunter.Class (887003/887103) DBC: PvE 0%, Tkn 0%, Heal 0%, PvP -10%, PvPTkn 0%
+ClassTuning.WitchHunter.Class.PvEDamage = dbc
+ClassTuning.WitchHunter.Class.DamageTaken = dbc
+ClassTuning.WitchHunter.Class.HealingDone = dbc
+ClassTuning.WitchHunter.Class.PvPDamage = dbc
+ClassTuning.WitchHunter.Class.PvPDamageTaken = dbc
+
+# WitchHunter.Boltslinger (887030/887130) DBC: PvE 0%->+5%, Tkn 0%, Heal 0%, PvP 0%, PvPTkn 0%
+ClassTuning.WitchHunter.Boltslinger.PvEDamage = dbc
+ClassTuning.WitchHunter.Boltslinger.DamageTaken = dbc
+ClassTuning.WitchHunter.Boltslinger.HealingDone = dbc
+ClassTuning.WitchHunter.Boltslinger.PvPDamage = dbc
+ClassTuning.WitchHunter.Boltslinger.PvPDamageTaken = dbc
+
+# WitchHunter.Houndmaster (887031/887131) DBC: PvE -10%, Tkn 0%, Heal 0%, PvP 0%, PvPTkn 0%
+ClassTuning.WitchHunter.Houndmaster.PvEDamage = dbc
+ClassTuning.WitchHunter.Houndmaster.DamageTaken = dbc
+ClassTuning.WitchHunter.Houndmaster.HealingDone = dbc
+ClassTuning.WitchHunter.Houndmaster.PvPDamage = dbc
+ClassTuning.WitchHunter.Houndmaster.PvPDamageTaken = dbc
+
+# WitchHunter.BlackKnight (887032/887132) DBC: PvE -6%->+8%, Tkn 0%, Heal 0%, PvP -2%->-30%, PvPTkn +10%->+35%
+ClassTuning.WitchHunter.BlackKnight.PvEDamage = dbc
+ClassTuning.WitchHunter.BlackKnight.DamageTaken = dbc
+ClassTuning.WitchHunter.BlackKnight.HealingDone = dbc
+ClassTuning.WitchHunter.BlackKnight.PvPDamage = dbc
+ClassTuning.WitchHunter.BlackKnight.PvPDamageTaken = dbc
+
+# WitchHunter.Inquisition (887033/887133) DBC: PvE +12%->-13%, Tkn 0%, Heal 0%, PvP 0%, PvPTkn 0%
+ClassTuning.WitchHunter.Inquisition.PvEDamage = dbc
+ClassTuning.WitchHunter.Inquisition.DamageTaken = dbc
+ClassTuning.WitchHunter.Inquisition.HealingDone = dbc
+ClassTuning.WitchHunter.Inquisition.PvPDamage = dbc
+ClassTuning.WitchHunter.Inquisition.PvPDamageTaken = dbc
+
+# === Stormbringer ===
+
+# Stormbringer.Class (887004/887104) DBC: PvE +12%->+36%, Tkn 0%, PvP -10%, PvPTkn 0%
+ClassTuning.Stormbringer.Class.PvEDamage = dbc
+ClassTuning.Stormbringer.Class.DamageTaken = dbc
+ClassTuning.Stormbringer.Class.PvPDamage = dbc
+ClassTuning.Stormbringer.Class.PvPDamageTaken = dbc
+
+# Stormbringer.Lightning (887034/887134) DBC: PvE +14%->+34%, Tkn 0%, Heal 0%, PvP 0%, PvPTkn 0%
+ClassTuning.Stormbringer.Lightning.PvEDamage = dbc
+ClassTuning.Stormbringer.Lightning.DamageTaken = dbc
+ClassTuning.Stormbringer.Lightning.HealingDone = dbc
+ClassTuning.Stormbringer.Lightning.PvPDamage = dbc
+ClassTuning.Stormbringer.Lightning.PvPDamageTaken = dbc
+
+# Stormbringer.Wind (887035/887135) DBC: PvE 0%->+10%, Tkn 0%, Heal 0%, PvP 0%, PvPTkn 0%
+ClassTuning.Stormbringer.Wind.PvEDamage = dbc
+ClassTuning.Stormbringer.Wind.DamageTaken = dbc
+ClassTuning.Stormbringer.Wind.HealingDone = dbc
+ClassTuning.Stormbringer.Wind.PvPDamage = dbc
+ClassTuning.Stormbringer.Wind.PvPDamageTaken = dbc
+
+# Stormbringer.Maelstrom (887036/887136) DBC: PvE +10%->+45%, Tkn 0%, Heal 0%, PvP 0%, PvPTkn 0%
+ClassTuning.Stormbringer.Maelstrom.PvEDamage = dbc
+ClassTuning.Stormbringer.Maelstrom.DamageTaken = dbc
+ClassTuning.Stormbringer.Maelstrom.HealingDone = dbc
+ClassTuning.Stormbringer.Maelstrom.PvPDamage = dbc
+ClassTuning.Stormbringer.Maelstrom.PvPDamageTaken = dbc
+
+# === KnightOfXoroth ===
+
+# KnightOfXoroth.Class (887005/887105) DBC: PvE 0%->-20%, Tkn 0%, Heal 0%, PvP -10%->-30%, PvPTkn 0%
+ClassTuning.KnightOfXoroth.Class.PvEDamage = dbc
+ClassTuning.KnightOfXoroth.Class.DamageTaken = dbc
+ClassTuning.KnightOfXoroth.Class.HealingDone = dbc
+ClassTuning.KnightOfXoroth.Class.PvPDamage = dbc
+ClassTuning.KnightOfXoroth.Class.PvPDamageTaken = dbc
+
+# KnightOfXoroth.War (887037/887137) DBC: PvE +8%->+48%, Tkn 0%, Heal 0%, PvP 0%, PvPTkn 0%
+ClassTuning.KnightOfXoroth.War.PvEDamage = dbc
+ClassTuning.KnightOfXoroth.War.DamageTaken = dbc
+ClassTuning.KnightOfXoroth.War.HealingDone = dbc
+ClassTuning.KnightOfXoroth.War.PvPDamage = dbc
+ClassTuning.KnightOfXoroth.War.PvPDamageTaken = dbc
+
+# KnightOfXoroth.Hellfire (887038/887138) DBC: PvE 0%->+52%, Tkn 0%, Heal 0%, PvP +1%->+6%, PvPTkn 0%
+ClassTuning.KnightOfXoroth.Hellfire.PvEDamage = dbc
+ClassTuning.KnightOfXoroth.Hellfire.DamageTaken = dbc
+ClassTuning.KnightOfXoroth.Hellfire.HealingDone = dbc
+ClassTuning.KnightOfXoroth.Hellfire.PvPDamage = dbc
+ClassTuning.KnightOfXoroth.Hellfire.PvPDamageTaken = dbc
+
+# KnightOfXoroth.Defiance (887039/887139) DBC: PvE -6%->+9%, Tkn 0%, Heal 0%, PvP -2%->-30%, PvPTkn +10%->+35%
+ClassTuning.KnightOfXoroth.Defiance.PvEDamage = dbc
+ClassTuning.KnightOfXoroth.Defiance.DamageTaken = dbc
+ClassTuning.KnightOfXoroth.Defiance.HealingDone = dbc
+ClassTuning.KnightOfXoroth.Defiance.PvPDamage = dbc
+ClassTuning.KnightOfXoroth.Defiance.PvPDamageTaken = dbc
+
+# === Guardian ===
+
+# Guardian.Class (887006/887106) DBC: PvE 0%, Tkn 0%, Heal 0%, PvP -10%, PvPTkn 0%
+ClassTuning.Guardian.Class.PvEDamage = dbc
+ClassTuning.Guardian.Class.DamageTaken = dbc
+ClassTuning.Guardian.Class.HealingDone = dbc
+ClassTuning.Guardian.Class.PvPDamage = dbc
+ClassTuning.Guardian.Class.PvPDamageTaken = dbc
+
+# Guardian.Vanguard (887040/887140) DBC: PvE -6%->+11%, Tkn 0%, Heal 0%, PvP -2%->-30%, PvPTkn +10%->+35%
+ClassTuning.Guardian.Vanguard.PvEDamage = dbc
+ClassTuning.Guardian.Vanguard.DamageTaken = dbc
+ClassTuning.Guardian.Vanguard.HealingDone = dbc
+ClassTuning.Guardian.Vanguard.PvPDamage = dbc
+ClassTuning.Guardian.Vanguard.PvPDamageTaken = dbc
+
+# Guardian.Inspiration (887041/887141) DBC: PvE 0%->-25%, Tkn 0%, Heal 0%, PvP -5%->-30%, PvPTkn 0%
+ClassTuning.Guardian.Inspiration.PvEDamage = dbc
+ClassTuning.Guardian.Inspiration.DamageTaken = dbc
+ClassTuning.Guardian.Inspiration.HealingDone = dbc
+ClassTuning.Guardian.Inspiration.PvPDamage = dbc
+ClassTuning.Guardian.Inspiration.PvPDamageTaken = dbc
+
+# Guardian.Gladiator (887042/887142) DBC: PvE 0%->+25%, Tkn 0%, Heal 0%, PvP -1%->-6%, PvPTkn 0%
+ClassTuning.Guardian.Gladiator.PvEDamage = dbc
+ClassTuning.Guardian.Gladiator.DamageTaken = dbc
+ClassTuning.Guardian.Gladiator.HealingDone = dbc
+ClassTuning.Guardian.Gladiator.PvPDamage = dbc
+ClassTuning.Guardian.Gladiator.PvPDamageTaken = dbc
+
+# === Templar ===
+
+# Templar.Class (887007/887107) DBC: PvE 0%->-20%, Tkn 0%, Heal 0%->-20%, PvP -10%->-30%, PvPTkn 0%
+ClassTuning.Templar.Class.PvEDamage = dbc
+ClassTuning.Templar.Class.DamageTaken = dbc
+ClassTuning.Templar.Class.HealingDone = dbc
+ClassTuning.Templar.Class.PvPDamage = dbc
+ClassTuning.Templar.Class.PvPDamageTaken = dbc
+
+# Templar.Zealot (887043/887143) DBC: PvE -9%->-28%, Tkn 0%, Heal 0%, PvP -10%, PvPTkn 0%
+ClassTuning.Templar.Zealot.PvEDamage = dbc
+ClassTuning.Templar.Zealot.DamageTaken = dbc
+ClassTuning.Templar.Zealot.HealingDone = dbc
+ClassTuning.Templar.Zealot.PvPDamage = dbc
+ClassTuning.Templar.Zealot.PvPDamageTaken = dbc
+
+# Templar.Oathkeeper (887044/887144) DBC: PvE -6%->-1%, Tkn 0%, Heal 0%, PvP -2%->-30%, PvPTkn +10%->+35%
+ClassTuning.Templar.Oathkeeper.PvEDamage = dbc
+ClassTuning.Templar.Oathkeeper.DamageTaken = dbc
+ClassTuning.Templar.Oathkeeper.HealingDone = dbc
+ClassTuning.Templar.Oathkeeper.PvPDamage = dbc
+ClassTuning.Templar.Oathkeeper.PvPDamageTaken = dbc
+
+# Templar.Crusader (887045/887145) DBC: PvE -10%->-32%, Tkn 0%, Heal 0%, PvP -12%, PvPTkn 0%
+ClassTuning.Templar.Crusader.PvEDamage = dbc
+ClassTuning.Templar.Crusader.DamageTaken = dbc
+ClassTuning.Templar.Crusader.HealingDone = dbc
+ClassTuning.Templar.Crusader.PvPDamage = dbc
+ClassTuning.Templar.Crusader.PvPDamageTaken = dbc
+
+# === Bloodmage ===
+
+# Bloodmage.Class (887008/887108) DBC: PvE 0%, Tkn 0%, Heal 0%, PvP -10%, PvPTkn 0%
+ClassTuning.Bloodmage.Class.PvEDamage = dbc
+ClassTuning.Bloodmage.Class.DamageTaken = dbc
+ClassTuning.Bloodmage.Class.HealingDone = dbc
+ClassTuning.Bloodmage.Class.PvPDamage = dbc
+ClassTuning.Bloodmage.Class.PvPDamageTaken = dbc
+
+# Bloodmage.Sanguine (887046/887146) DBC: PvE 0%->+16%, Tkn 0%, Heal 0%, PvP 0%->-10%, PvPTkn 0%
+ClassTuning.Bloodmage.Sanguine.PvEDamage = dbc
+ClassTuning.Bloodmage.Sanguine.DamageTaken = dbc
+ClassTuning.Bloodmage.Sanguine.HealingDone = dbc
+ClassTuning.Bloodmage.Sanguine.PvPDamage = dbc
+ClassTuning.Bloodmage.Sanguine.PvPDamageTaken = dbc
+
+# Bloodmage.Accursed (887047/887147) DBC: PvE 0%->+4%, Tkn 0%, Heal 0%, PvP 0%, PvPTkn 0%
+ClassTuning.Bloodmage.Accursed.PvEDamage = dbc
+ClassTuning.Bloodmage.Accursed.DamageTaken = dbc
+ClassTuning.Bloodmage.Accursed.HealingDone = dbc
+ClassTuning.Bloodmage.Accursed.PvPDamage = dbc
+ClassTuning.Bloodmage.Accursed.PvPDamageTaken = dbc
+
+# Bloodmage.Fleshweaver (887048/887148) DBC: PvE 0%->-33%, Tkn 0%, Heal 0%, PvP 0%->-33%, PvPTkn 0%
+ClassTuning.Bloodmage.Fleshweaver.PvEDamage = dbc
+ClassTuning.Bloodmage.Fleshweaver.DamageTaken = dbc
+ClassTuning.Bloodmage.Fleshweaver.HealingDone = dbc
+ClassTuning.Bloodmage.Fleshweaver.PvPDamage = dbc
+ClassTuning.Bloodmage.Fleshweaver.PvPDamageTaken = dbc
+
+# Bloodmage.Eternal (887049/887149) DBC: PvE -11%, Tkn 0%, Heal 0%, PvP -7%->-35%, PvPTkn +10%->+35%
+ClassTuning.Bloodmage.Eternal.PvEDamage = dbc
+ClassTuning.Bloodmage.Eternal.DamageTaken = dbc
+ClassTuning.Bloodmage.Eternal.HealingDone = dbc
+ClassTuning.Bloodmage.Eternal.PvPDamage = dbc
+ClassTuning.Bloodmage.Eternal.PvPDamageTaken = dbc
+
+# === Ranger ===
+
+# Ranger.Class (887009/887109) DBC: PvE 0%->-20%, Tkn 0%, Heal 0%, PvP -10%->-30%, PvPTkn 0%
+ClassTuning.Ranger.Class.PvEDamage = dbc
+ClassTuning.Ranger.Class.DamageTaken = dbc
+ClassTuning.Ranger.Class.HealingDone = dbc
+ClassTuning.Ranger.Class.PvPDamage = dbc
+ClassTuning.Ranger.Class.PvPDamageTaken = dbc
+
+# Ranger.Archery (887050/887150) DBC: PvE 0%->-1%, Tkn 0%, Heal 0%, PvP -1%->-6%, PvPTkn 0%
+ClassTuning.Ranger.Archery.PvEDamage = dbc
+ClassTuning.Ranger.Archery.DamageTaken = dbc
+ClassTuning.Ranger.Archery.HealingDone = dbc
+ClassTuning.Ranger.Archery.PvPDamage = dbc
+ClassTuning.Ranger.Archery.PvPDamageTaken = dbc
+
+# Ranger.Brigand (887051/887151) DBC: PvE +10%->+60%, Tkn 0%, Heal 0%, PvP +10%, PvPTkn 0%
+ClassTuning.Ranger.Brigand.PvEDamage = dbc
+ClassTuning.Ranger.Brigand.DamageTaken = dbc
+ClassTuning.Ranger.Brigand.HealingDone = dbc
+ClassTuning.Ranger.Brigand.PvPDamage = dbc
+ClassTuning.Ranger.Brigand.PvPDamageTaken = dbc
+
+# Ranger.Farstrider (887052/887152) DBC: PvE +11%->+69%, Tkn 0%, Heal 0%, PvP 0%, PvPTkn 0%
+ClassTuning.Ranger.Farstrider.PvEDamage = dbc
+ClassTuning.Ranger.Farstrider.DamageTaken = dbc
+ClassTuning.Ranger.Farstrider.HealingDone = dbc
+ClassTuning.Ranger.Farstrider.PvPDamage = dbc
+ClassTuning.Ranger.Farstrider.PvPDamageTaken = dbc
+
+# === Chronomancer ===
+
+# Chronomancer.Class (887010/887110) DBC: PvE 0%, Tkn 0%, Heal 0%->-20%, PvP -10%, PvPTkn 0%
+ClassTuning.Chronomancer.Class.PvEDamage = dbc
+ClassTuning.Chronomancer.Class.DamageTaken = dbc
+ClassTuning.Chronomancer.Class.HealingDone = dbc
+ClassTuning.Chronomancer.Class.PvPDamage = dbc
+ClassTuning.Chronomancer.Class.PvPDamageTaken = dbc
+
+# Chronomancer.Infinite (887053/887153) DBC: PvE 0%, Tkn 0%, Heal 0%, PvP 0%, PvPTkn 0%
+ClassTuning.Chronomancer.Infinite.PvEDamage = dbc
+ClassTuning.Chronomancer.Infinite.DamageTaken = dbc
+ClassTuning.Chronomancer.Infinite.HealingDone = dbc
+ClassTuning.Chronomancer.Infinite.PvPDamage = dbc
+ClassTuning.Chronomancer.Infinite.PvPDamageTaken = dbc
+
+# Chronomancer.Time (887054/887154) DBC: PvE 0%, Tkn 0%, Heal 0%, PvP 0%, PvPTkn 0%
+ClassTuning.Chronomancer.Time.PvEDamage = dbc
+ClassTuning.Chronomancer.Time.DamageTaken = dbc
+ClassTuning.Chronomancer.Time.HealingDone = dbc
+ClassTuning.Chronomancer.Time.PvPDamage = dbc
+ClassTuning.Chronomancer.Time.PvPDamageTaken = dbc
+
+# Chronomancer.Artificer (887055/887155) DBC: PvE +5%->+21%, Tkn 0%, Heal 0%, PvP 0%, PvPTkn 0%
+ClassTuning.Chronomancer.Artificer.PvEDamage = dbc
+ClassTuning.Chronomancer.Artificer.DamageTaken = dbc
+ClassTuning.Chronomancer.Artificer.HealingDone = dbc
+ClassTuning.Chronomancer.Artificer.PvPDamage = dbc
+ClassTuning.Chronomancer.Artificer.PvPDamageTaken = dbc
+
+# === Necromancer ===
+
+# Necromancer.Class (887011/887111) DBC: PvE 0%, Tkn 0%, Heal 0%, PvP -10%, PvPTkn +10%
+ClassTuning.Necromancer.Class.PvEDamage = dbc
+ClassTuning.Necromancer.Class.DamageTaken = dbc
+ClassTuning.Necromancer.Class.HealingDone = dbc
+ClassTuning.Necromancer.Class.PvPDamage = dbc
+ClassTuning.Necromancer.Class.PvPDamageTaken = dbc
+
+# Necromancer.Death (887056/887156) DBC: PvE +3%->+18%, Tkn 0%, Heal 0%, PvP 0%, PvPTkn 0%
+ClassTuning.Necromancer.Death.PvEDamage = dbc
+ClassTuning.Necromancer.Death.DamageTaken = dbc
+ClassTuning.Necromancer.Death.HealingDone = dbc
+ClassTuning.Necromancer.Death.PvPDamage = dbc
+ClassTuning.Necromancer.Death.PvPDamageTaken = dbc
+
+# Necromancer.Rime (887057/887157) DBC: PvE +18%->+36%, Tkn 0%, Heal 0%, PvP -3%, PvPTkn 0%
+ClassTuning.Necromancer.Rime.PvEDamage = dbc
+ClassTuning.Necromancer.Rime.DamageTaken = dbc
+ClassTuning.Necromancer.Rime.HealingDone = dbc
+ClassTuning.Necromancer.Rime.PvPDamage = dbc
+ClassTuning.Necromancer.Rime.PvPDamageTaken = dbc
+
+# Necromancer.Animation (887058/887158) DBC: PvE 0%->-10%, Tkn 0%, Heal 0%, PvP 0%->-20%, PvPTkn 0%
+ClassTuning.Necromancer.Animation.PvEDamage = dbc
+ClassTuning.Necromancer.Animation.DamageTaken = dbc
+ClassTuning.Necromancer.Animation.HealingDone = dbc
+ClassTuning.Necromancer.Animation.PvPDamage = dbc
+ClassTuning.Necromancer.Animation.PvPDamageTaken = dbc
+
+# === Pyromancer ===
+
+# Pyromancer.Class (887012/887112) DBC: PvE 0%->-20%, Tkn 0%, Heal 0%, PvP -10%->-30%, PvPTkn 0%
+ClassTuning.Pyromancer.Class.PvEDamage = dbc
+ClassTuning.Pyromancer.Class.DamageTaken = dbc
+ClassTuning.Pyromancer.Class.HealingDone = dbc
+ClassTuning.Pyromancer.Class.PvPDamage = dbc
+ClassTuning.Pyromancer.Class.PvPDamageTaken = dbc
+
+# Pyromancer.Incineration (887059/887159) DBC: PvE 0%->+17%, Tkn 0%, Heal 0%, PvP -1%->-7%, PvPTkn 0%
+ClassTuning.Pyromancer.Incineration.PvEDamage = dbc
+ClassTuning.Pyromancer.Incineration.DamageTaken = dbc
+ClassTuning.Pyromancer.Incineration.HealingDone = dbc
+ClassTuning.Pyromancer.Incineration.PvPDamage = dbc
+ClassTuning.Pyromancer.Incineration.PvPDamageTaken = dbc
+
+# Pyromancer.Flameweaving (887060/887160) DBC: PvE 0%, Tkn 0%, Heal 0%, PvP 0%, PvPTkn 0%
+ClassTuning.Pyromancer.Flameweaving.PvEDamage = dbc
+ClassTuning.Pyromancer.Flameweaving.DamageTaken = dbc
+ClassTuning.Pyromancer.Flameweaving.HealingDone = dbc
+ClassTuning.Pyromancer.Flameweaving.PvPDamage = dbc
+ClassTuning.Pyromancer.Flameweaving.PvPDamageTaken = dbc
+
+# Pyromancer.Draconic (887061/887161) DBC: PvE +19%->+57%, Tkn 0%, Heal 0%, PvP -10%, PvPTkn 0%
+ClassTuning.Pyromancer.Draconic.PvEDamage = dbc
+ClassTuning.Pyromancer.Draconic.DamageTaken = dbc
+ClassTuning.Pyromancer.Draconic.HealingDone = dbc
+ClassTuning.Pyromancer.Draconic.PvPDamage = dbc
+ClassTuning.Pyromancer.Draconic.PvPDamageTaken = dbc
+
+# === Cultist ===
+
+# Cultist.Class (887013/887113) DBC: PvE 0%->+12%, Tkn 0%, Heal 0%, PvP -10%, PvPTkn 0%
+ClassTuning.Cultist.Class.PvEDamage = dbc
+ClassTuning.Cultist.Class.DamageTaken = dbc
+ClassTuning.Cultist.Class.HealingDone = dbc
+ClassTuning.Cultist.Class.PvPDamage = dbc
+ClassTuning.Cultist.Class.PvPDamageTaken = dbc
+
+# Cultist.Godblade (887062/887162) DBC: PvE 0%->+40%, Tkn 0%, Heal 0%, PvP 0%, PvPTkn 0%
+ClassTuning.Cultist.Godblade.PvEDamage = dbc
+ClassTuning.Cultist.Godblade.DamageTaken = dbc
+ClassTuning.Cultist.Godblade.HealingDone = dbc
+ClassTuning.Cultist.Godblade.PvPDamage = dbc
+ClassTuning.Cultist.Godblade.PvPDamageTaken = dbc
+
+# Cultist.Corruption (887063/887163) DBC: PvE +12%->+75%, Tkn 0%, Heal 0%, PvP 0%, PvPTkn 0%
+ClassTuning.Cultist.Corruption.PvEDamage = dbc
+ClassTuning.Cultist.Corruption.DamageTaken = dbc
+ClassTuning.Cultist.Corruption.HealingDone = dbc
+ClassTuning.Cultist.Corruption.PvPDamage = dbc
+ClassTuning.Cultist.Corruption.PvPDamageTaken = dbc
+
+# Cultist.Dreadnought (887064/887164) DBC: PvE -6%->+11%, Tkn 0%, Heal 0%, PvP -2%->-30%, PvPTkn +10%->+35%
+ClassTuning.Cultist.Dreadnought.PvEDamage = dbc
+ClassTuning.Cultist.Dreadnought.DamageTaken = dbc
+ClassTuning.Cultist.Dreadnought.HealingDone = dbc
+ClassTuning.Cultist.Dreadnought.PvPDamage = dbc
+ClassTuning.Cultist.Dreadnought.PvPDamageTaken = dbc
+
+# Cultist.Heretic (887065/887165) DBC: PvE 0%, Tkn 0%, Heal 0%->-20%, PvP 0%, PvPTkn 0%
+ClassTuning.Cultist.Heretic.PvEDamage = dbc
+ClassTuning.Cultist.Heretic.DamageTaken = dbc
+ClassTuning.Cultist.Heretic.HealingDone = dbc
+ClassTuning.Cultist.Heretic.PvPDamage = dbc
+ClassTuning.Cultist.Heretic.PvPDamageTaken = dbc
+
+# === Starcaller ===
+
+# Starcaller.Class (887014/887114) DBC: PvE 0%, Tkn 0%, Heal 0%, PvP 0%, PvPTkn 0%
+ClassTuning.Starcaller.Class.PvEDamage = dbc
+ClassTuning.Starcaller.Class.DamageTaken = dbc
+ClassTuning.Starcaller.Class.HealingDone = dbc
+ClassTuning.Starcaller.Class.PvPDamage = dbc
+ClassTuning.Starcaller.Class.PvPDamageTaken = dbc
+
+# Starcaller.MoonGuard (887066/887166) DBC: PvE -6%->+8%, Tkn 0%, Heal 0%, PvP -2%->-30%, PvPTkn +10%->+35%
+ClassTuning.Starcaller.MoonGuard.PvEDamage = dbc
+ClassTuning.Starcaller.MoonGuard.DamageTaken = dbc
+ClassTuning.Starcaller.MoonGuard.HealingDone = dbc
+ClassTuning.Starcaller.MoonGuard.PvPDamage = dbc
+ClassTuning.Starcaller.MoonGuard.PvPDamageTaken = dbc
+
+# Starcaller.Sentinel (887067/887167) DBC: PvE +1%, Tkn 0%, Heal 0%, PvP -7%, PvPTkn 0%
+ClassTuning.Starcaller.Sentinel.PvEDamage = dbc
+ClassTuning.Starcaller.Sentinel.DamageTaken = dbc
+ClassTuning.Starcaller.Sentinel.HealingDone = dbc
+ClassTuning.Starcaller.Sentinel.PvPDamage = dbc
+ClassTuning.Starcaller.Sentinel.PvPDamageTaken = dbc
+
+# Starcaller.MoonPriest (887068/887168) DBC: PvE 0%, Tkn 0%, Heal 0%->+12%, PvP 0%, PvPTkn 0%
+ClassTuning.Starcaller.MoonPriest.PvEDamage = dbc
+ClassTuning.Starcaller.MoonPriest.DamageTaken = dbc
+ClassTuning.Starcaller.MoonPriest.HealingDone = dbc
+ClassTuning.Starcaller.MoonPriest.PvPDamage = dbc
+ClassTuning.Starcaller.MoonPriest.PvPDamageTaken = dbc
+
+# Starcaller.Warden (887069/887169) DBC: PvE 0%->+11%, Tkn 0%, Heal 0%, PvP 0%, PvPTkn 0%
+ClassTuning.Starcaller.Warden.PvEDamage = dbc
+ClassTuning.Starcaller.Warden.DamageTaken = dbc
+ClassTuning.Starcaller.Warden.HealingDone = dbc
+ClassTuning.Starcaller.Warden.PvPDamage = dbc
+ClassTuning.Starcaller.Warden.PvPDamageTaken = dbc
+
+# === SunCleric ===
+
+# SunCleric.Class (887015/887115) DBC: PvE 0%, Tkn 0%, Heal 0%->-20%, PvP -10%, PvPTkn 0%
+ClassTuning.SunCleric.Class.PvEDamage = dbc
+ClassTuning.SunCleric.Class.DamageTaken = dbc
+ClassTuning.SunCleric.Class.HealingDone = dbc
+ClassTuning.SunCleric.Class.PvPDamage = dbc
+ClassTuning.SunCleric.Class.PvPDamageTaken = dbc
+
+# SunCleric.Piety (887070/887170) DBC: PvE +2%->+14%, Tkn 0%, Heal 0%, PvP 0%, PvPTkn 0%
+ClassTuning.SunCleric.Piety.PvEDamage = dbc
+ClassTuning.SunCleric.Piety.DamageTaken = dbc
+ClassTuning.SunCleric.Piety.HealingDone = dbc
+ClassTuning.SunCleric.Piety.PvPDamage = dbc
+ClassTuning.SunCleric.Piety.PvPDamageTaken = dbc
+
+# SunCleric.Valkyrie (887071/887171) DBC: PvE +15%->+27%, Tkn 0%, Heal 0%, PvP 0%, PvPTkn 0%
+ClassTuning.SunCleric.Valkyrie.PvEDamage = dbc
+ClassTuning.SunCleric.Valkyrie.DamageTaken = dbc
+ClassTuning.SunCleric.Valkyrie.HealingDone = dbc
+ClassTuning.SunCleric.Valkyrie.PvPDamage = dbc
+ClassTuning.SunCleric.Valkyrie.PvPDamageTaken = dbc
+
+# SunCleric.Blessings (887072/887172) DBC: PvE 0%, Tkn 0%, Heal 0%, PvP 0%, PvPTkn 0%
+ClassTuning.SunCleric.Blessings.PvEDamage = dbc
+ClassTuning.SunCleric.Blessings.DamageTaken = dbc
+ClassTuning.SunCleric.Blessings.HealingDone = dbc
+ClassTuning.SunCleric.Blessings.PvPDamage = dbc
+ClassTuning.SunCleric.Blessings.PvPDamageTaken = dbc
+
+# SunCleric.Seraphim (887073/887173) DBC: PvE -6%->+8%, Tkn 0%, Heal 0%, PvP -2%->-30%, PvPTkn +10%->+35%
+ClassTuning.SunCleric.Seraphim.PvEDamage = dbc
+ClassTuning.SunCleric.Seraphim.DamageTaken = dbc
+ClassTuning.SunCleric.Seraphim.HealingDone = dbc
+ClassTuning.SunCleric.Seraphim.PvPDamage = dbc
+ClassTuning.SunCleric.Seraphim.PvPDamageTaken = dbc
+
+# === Tinker ===
+
+# Tinker.Class (887016/887116) DBC: PvE 0%->-20%, Tkn 0%, Heal 0%->-20%, PvP -10%->-30%, PvPTkn 0%
+ClassTuning.Tinker.Class.PvEDamage = dbc
+ClassTuning.Tinker.Class.DamageTaken = dbc
+ClassTuning.Tinker.Class.HealingDone = dbc
+ClassTuning.Tinker.Class.PvPDamage = dbc
+ClassTuning.Tinker.Class.PvPDamageTaken = dbc
+
+# Tinker.Demolition (887074/887174) DBC: PvE 0%->+36%, Tkn 0%, Heal 0%, PvP 0%, PvPTkn 0%
+ClassTuning.Tinker.Demolition.PvEDamage = dbc
+ClassTuning.Tinker.Demolition.DamageTaken = dbc
+ClassTuning.Tinker.Demolition.HealingDone = dbc
+ClassTuning.Tinker.Demolition.PvPDamage = dbc
+ClassTuning.Tinker.Demolition.PvPDamageTaken = dbc
+
+# Tinker.Invention (887075/887175) DBC: PvE 0%, Tkn 0%, Heal 0%, PvP 0%, PvPTkn 0%
+ClassTuning.Tinker.Invention.PvEDamage = dbc
+ClassTuning.Tinker.Invention.DamageTaken = dbc
+ClassTuning.Tinker.Invention.HealingDone = dbc
+ClassTuning.Tinker.Invention.PvPDamage = dbc
+ClassTuning.Tinker.Invention.PvPDamageTaken = dbc
+
+# Tinker.Mechanics (887076/887176) DBC: PvE -3%, Tkn 0%, Heal 0%, PvP -7%->-20%, PvPTkn 0%
+ClassTuning.Tinker.Mechanics.PvEDamage = dbc
+ClassTuning.Tinker.Mechanics.DamageTaken = dbc
+ClassTuning.Tinker.Mechanics.HealingDone = dbc
+ClassTuning.Tinker.Mechanics.PvPDamage = dbc
+ClassTuning.Tinker.Mechanics.PvPDamageTaken = dbc
+
+# === Venomancer ===
+
+# Venomancer.Class (887017/887117) DBC: PvE 0%, Tkn 0%, Heal 0%, PvP -10%, PvPTkn 0%
+ClassTuning.Venomancer.Class.PvEDamage = dbc
+ClassTuning.Venomancer.Class.DamageTaken = dbc
+ClassTuning.Venomancer.Class.HealingDone = dbc
+ClassTuning.Venomancer.Class.PvPDamage = dbc
+ClassTuning.Venomancer.Class.PvPDamageTaken = dbc
+
+# Venomancer.Rot (887077/887177) DBC: PvE 0%->+44%, Tkn 0%, Heal 0%, PvP 0%, PvPTkn 0%
+ClassTuning.Venomancer.Rot.PvEDamage = dbc
+ClassTuning.Venomancer.Rot.DamageTaken = dbc
+ClassTuning.Venomancer.Rot.HealingDone = dbc
+ClassTuning.Venomancer.Rot.PvPDamage = dbc
+ClassTuning.Venomancer.Rot.PvPDamageTaken = dbc
+
+# Venomancer.Stalking (887078/887178) DBC: PvE 0%->+18%, Tkn 0%, Heal 0%, PvP -2%->-12%, PvPTkn 0%
+ClassTuning.Venomancer.Stalking.PvEDamage = dbc
+ClassTuning.Venomancer.Stalking.DamageTaken = dbc
+ClassTuning.Venomancer.Stalking.HealingDone = dbc
+ClassTuning.Venomancer.Stalking.PvPDamage = dbc
+ClassTuning.Venomancer.Stalking.PvPDamageTaken = dbc
+
+# Venomancer.Fortitude (887079/887179) DBC: PvE 0%->+5%, Tkn 0%, Heal 0%, PvP -2%->-30%, PvPTkn +10%->+35%
+ClassTuning.Venomancer.Fortitude.PvEDamage = dbc
+ClassTuning.Venomancer.Fortitude.DamageTaken = dbc
+ClassTuning.Venomancer.Fortitude.HealingDone = dbc
+ClassTuning.Venomancer.Fortitude.PvPDamage = dbc
+ClassTuning.Venomancer.Fortitude.PvPDamageTaken = dbc
+
+# Venomancer.Vizier (887080/887180) DBC: PvE 0%, Tkn 0%, Heal 0%, PvP 0%, PvPTkn 0%
+ClassTuning.Venomancer.Vizier.PvEDamage = dbc
+ClassTuning.Venomancer.Vizier.DamageTaken = dbc
+ClassTuning.Venomancer.Vizier.HealingDone = dbc
+ClassTuning.Venomancer.Vizier.PvPDamage = dbc
+ClassTuning.Venomancer.Vizier.PvPDamageTaken = dbc
+
+# === Reaper ===
+
+# Reaper.Class (887018/887118) DBC: PvE 0%, Tkn 0%, Heal 0%, PvP -10%, PvPTkn 0%
+ClassTuning.Reaper.Class.PvEDamage = dbc
+ClassTuning.Reaper.Class.DamageTaken = dbc
+ClassTuning.Reaper.Class.HealingDone = dbc
+ClassTuning.Reaper.Class.PvPDamage = dbc
+ClassTuning.Reaper.Class.PvPDamageTaken = dbc
+
+# Reaper.Harvest (887081/887181) DBC: PvE 0%->+46%, Tkn 0%, Heal 0%, PvP +5%->+33%, PvPTkn 0%
+ClassTuning.Reaper.Harvest.PvEDamage = dbc
+ClassTuning.Reaper.Harvest.DamageTaken = dbc
+ClassTuning.Reaper.Harvest.HealingDone = dbc
+ClassTuning.Reaper.Harvest.PvPDamage = dbc
+ClassTuning.Reaper.Harvest.PvPDamageTaken = dbc
+
+# Reaper.Soul (887082/887182) DBC: PvE 0%->+20%, Tkn 0%, Heal 0%, PvP -10%, PvPTkn +10%
+ClassTuning.Reaper.Soul.PvEDamage = dbc
+ClassTuning.Reaper.Soul.DamageTaken = dbc
+ClassTuning.Reaper.Soul.HealingDone = dbc
+ClassTuning.Reaper.Soul.PvPDamage = dbc
+ClassTuning.Reaper.Soul.PvPDamageTaken = dbc
+
+# Reaper.Domination (887083/887183) DBC: PvE -6%->+1%, Tkn -6% (creatures), Heal 0%, PvP -2%->-30%, PvPTkn +10%->+35%
+ClassTuning.Reaper.Domination.PvEDamage = dbc
+ClassTuning.Reaper.Domination.DamageTaken = dbc
+ClassTuning.Reaper.Domination.HealingDone = dbc
+ClassTuning.Reaper.Domination.PvPDamage = dbc
+ClassTuning.Reaper.Domination.PvPDamageTaken = dbc
+
+# === Primalist ===
+
+# Primalist.Class (887019/887119) DBC: PvE 0%->-15%, Tkn 0%, Heal 0%, PvP -10%->-30%, PvPTkn 0%
+ClassTuning.Primalist.Class.PvEDamage = dbc
+ClassTuning.Primalist.Class.DamageTaken = dbc
+ClassTuning.Primalist.Class.HealingDone = dbc
+ClassTuning.Primalist.Class.PvPDamage = dbc
+ClassTuning.Primalist.Class.PvPDamageTaken = dbc
+
+# Primalist.Wildwalker (887084/887184) DBC: PvE 0%->+32%, Tkn 0%, Heal 0%, PvP 0%, PvPTkn 0%
+ClassTuning.Primalist.Wildwalker.PvEDamage = dbc
+ClassTuning.Primalist.Wildwalker.DamageTaken = dbc
+ClassTuning.Primalist.Wildwalker.HealingDone = dbc
+ClassTuning.Primalist.Wildwalker.PvPDamage = dbc
+ClassTuning.Primalist.Wildwalker.PvPDamageTaken = dbc
+
+# Primalist.MountainKing (887085/887185) DBC: PvE -6%->+1%, Tkn 0%, Heal 0%, PvP -2%->-30%, PvPTkn +10%->+35%
+ClassTuning.Primalist.MountainKing.PvEDamage = dbc
+ClassTuning.Primalist.MountainKing.DamageTaken = dbc
+ClassTuning.Primalist.MountainKing.HealingDone = dbc
+ClassTuning.Primalist.MountainKing.PvPDamage = dbc
+ClassTuning.Primalist.MountainKing.PvPDamageTaken = dbc
+
+# Primalist.Geomancy (887086/887186) DBC: PvE 0%->+23%, Tkn 0%, Heal 0%, PvP 0%, PvPTkn 0%
+ClassTuning.Primalist.Geomancy.PvEDamage = dbc
+ClassTuning.Primalist.Geomancy.DamageTaken = dbc
+ClassTuning.Primalist.Geomancy.HealingDone = dbc
+ClassTuning.Primalist.Geomancy.PvPDamage = dbc
+ClassTuning.Primalist.Geomancy.PvPDamageTaken = dbc
+
+# Primalist.Grovekeeper (887087/887187) DBC: PvE 0%->+7%, Tkn 0%, PvP 0%, PvPTkn 0%
+ClassTuning.Primalist.Grovekeeper.PvEDamage = dbc
+ClassTuning.Primalist.Grovekeeper.DamageTaken = dbc
+ClassTuning.Primalist.Grovekeeper.PvPDamage = dbc
+ClassTuning.Primalist.Grovekeeper.PvPDamageTaken = dbc
+
+# === Runemaster ===
+
+# Runemaster.Class (887020/887120) DBC: PvE +1%->+11%, Tkn 0%, Heal 0%, PvP -10%->-25%, PvPTkn 0%
+ClassTuning.Runemaster.Class.PvEDamage = dbc
+ClassTuning.Runemaster.Class.DamageTaken = dbc
+ClassTuning.Runemaster.Class.HealingDone = dbc
+ClassTuning.Runemaster.Class.PvPDamage = dbc
+ClassTuning.Runemaster.Class.PvPDamageTaken = dbc
+
+# Runemaster.Glyphic (887088/887188) DBC: PvE +7%->+43%, Tkn 0%, Heal 0%, PvP -1%->-6%, PvPTkn 0%
+ClassTuning.Runemaster.Glyphic.PvEDamage = dbc
+ClassTuning.Runemaster.Glyphic.DamageTaken = dbc
+ClassTuning.Runemaster.Glyphic.HealingDone = dbc
+ClassTuning.Runemaster.Glyphic.PvPDamage = dbc
+ClassTuning.Runemaster.Glyphic.PvPDamageTaken = dbc
+
+# Runemaster.Engravement (887089/887189) DBC: PvE 0%, Tkn 0%, Heal 0%, PvP -4%->-9%, PvPTkn 0%
+ClassTuning.Runemaster.Engravement.PvEDamage = dbc
+ClassTuning.Runemaster.Engravement.DamageTaken = dbc
+ClassTuning.Runemaster.Engravement.HealingDone = dbc
+ClassTuning.Runemaster.Engravement.PvPDamage = dbc
+ClassTuning.Runemaster.Engravement.PvPDamageTaken = dbc
+
+# Runemaster.Riftblade (887090/887190) DBC: PvE -3%->+21%, Tkn 0%, Heal 0%, PvP -6%->-11%, PvPTkn 0%
+ClassTuning.Runemaster.Riftblade.PvEDamage = dbc
+ClassTuning.Runemaster.Riftblade.DamageTaken = dbc
+ClassTuning.Runemaster.Riftblade.HealingDone = dbc
+ClassTuning.Runemaster.Riftblade.PvPDamage = dbc
+ClassTuning.Runemaster.Riftblade.PvPDamageTaken = dbc

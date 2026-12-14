@@ -1143,6 +1143,23 @@ class RunnerTests(unittest.TestCase):
                     ValueError, 'battleground_class_tuning_follow_lift must be boolean'):
                 run.validate(scenario)
 
+    def test_class_tuning_overrides_accepts_string_maps(self):
+        scenario = copy.deepcopy(self.scenario)
+        scenario['class_tuning_overrides'] = {
+            'ClassTuning.Tinker.Demolition.PvEDamage': '0:40',
+            'ClassTuning.SunCleric.Class.HealingDone': '15',
+        }
+        self.assertIs(run.validate(scenario), scenario)
+        for value, error in (({}, 'class_tuning_overrides must be a non-empty object'),
+                             ([], 'class_tuning_overrides must be a non-empty object'),
+                             ({'Wrong.Key': '10'}, 'class_tuning_overrides keys must start with ClassTuning.'),
+                             ({'ClassTuning.Tinker.Class.PvEDamage': 10},
+                              r'class_tuning_overrides\.ClassTuning\.Tinker\.Class\.PvEDamage must be string')):
+            bad = copy.deepcopy(self.scenario)
+            bad['class_tuning_overrides'] = value
+            with self.subTest(value=value), self.assertRaisesRegex(ValueError, error):
+                run.validate(bad)
+
     def test_battleground_stat_term_parity_accepts_booleans(self):
         for value in (True, False):
             scenario = copy.deepcopy(self.scenario)
@@ -2810,6 +2827,19 @@ class RunnerTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'overrides harness'):
                 run.stage_modules(source, directory / 'other-run' / 'configs' / 'modules', {'BindIP'})
             self.assertFalse((directory / 'other-run').exists())
+
+    def test_stage_modules_resets_class_tuning_config_to_dbc_baseline(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            directory = Path(temporary)
+            source = directory / 'modules'
+            source.mkdir()
+            operator = source / 'coa_class_tuning.conf'
+            operator_text = '[worldserver]\nClassTuning.Tinker.Class.PvEDamage = 25\n'
+            operator.write_text(operator_text, encoding='utf-8')
+            staged = run.stage_modules(source, directory / 'run' / 'configs' / 'modules', {'BindIP'})
+            self.assertEqual([path.name for path in staged], ['coa_class_tuning.conf'])
+            self.assertEqual(staged[0].read_bytes(), run.CLASS_TUNING_DBC_BASELINE)
+            self.assertEqual(operator.read_text(encoding='utf-8'), operator_text)
 
     def fake_process(self, code, startup_timeout=3, environment=None):
         with tempfile.TemporaryDirectory() as temporary:
