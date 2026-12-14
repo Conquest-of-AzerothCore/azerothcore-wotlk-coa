@@ -236,7 +236,7 @@ METRICS = TIMELINE_METRICS | EVENT_TIME_METRICS | SPELL_DAMAGE_METRICS | SPELL_H
     'spell_damage_with_resist_total',
     'spell_resist_chance', 'spell_uses_armor',
     'spell_heal_absorb_total',
-    'equipped_item', 'visible_item',
+    'equipped_item', 'visible_item', 'equip_result',
     'pet_aura_amount', 'pet_aura_amplitude_ms', 'pet_max_health', 'pet_stat', 'pet_health', 'pet_attack_power',
     'pet_melee_swings', 'pet_melee_crits', 'pet_melee_glancing', 'pet_melee_plain_count', 'pet_melee_plain_damage',
     'pet_melee_damage', 'pet_melee_hits', 'pet_melee_blocked',
@@ -297,7 +297,7 @@ PLAYER_STAT_METRICS = SPELL_DAMAGE_METRICS | SPELL_HEAL_METRICS | {
     'spell_damage_with_resist_total',
     'spell_resist_chance', 'spell_uses_armor',
     'spell_heal_absorb_total',
-    'equipped_item', 'visible_item',
+    'equipped_item', 'visible_item', 'equip_result',
     'pet_aura_amount', 'pet_aura_amplitude_ms', 'pet_aura_duration_ms', 'pet_max_health', 'pet_stat', 'pet_health',
     'pet_attack_power',
     'pet_melee_swings', 'pet_melee_crits', 'pet_melee_glancing', 'pet_melee_plain_count', 'pet_melee_plain_damage',
@@ -1440,9 +1440,11 @@ def validate(scenario, clock=REAL_CLOCK):
                 require(type(step['creator_only']) is bool, f'{where}: creator_only must be boolean')
             if metric == 'owned_creature_count' and 'target' in step:
                 require(step['target'] in actor_ids, f'{where}: owned creature victim target must be a scenario unit')
-            if metric in {'equipped_item', 'visible_item'}:
+            if metric in {'equipped_item', 'visible_item', 'equip_result'}:
                 require(step['actor'] in player_ids, f'{where}: equipment metric needs a player')
                 number(step.get('slot'), f'{where}.slot', 0, 18, True)
+            if metric == 'equip_result':
+                number(step.get('item'), f'{where}.item', 1, 2**31 - 1, True)
             if metric in {'known_entry_rank', 'owned_creature_spell_proc_count', 'owned_creature_summon_count',
                           'owned_creature_spell_cast_count', 'owned_creature_total_cast_count'}:
                 require(step['actor'] in player_ids, f'{where}: metric needs a player')

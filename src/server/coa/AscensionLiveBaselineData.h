@@ -347,7 +347,7 @@ struct Skill
     std::uint16_t Maximum;
 };
 
-inline constexpr std::array<Skill, 452> Skills =
+inline constexpr std::array<Skill, 453> Skills =
 {{
     {12, 41, 1, 1},
     {12, 42, 1, 1},
@@ -770,6 +770,7 @@ inline constexpr std::array<Skill, 452> Skills =
     {31, 160, 1, 1},
     {31, 162, 1, 1},
     {31, 172, 1, 1},
+    {31, 176, 1, 1},
     {31, 228, 1, 1},
     {31, 229, 1, 1},
     {31, 293, 1, 1},
@@ -810,7 +811,7 @@ struct Proficiency
     std::uint32_t SpellId;
 };
 
-inline constexpr std::array<Proficiency, 245> Proficiencies =
+inline constexpr std::array<Proficiency, 246> Proficiencies =
 {{
     {12, 44, 196},
     {12, 172, 197},
@@ -1040,6 +1041,7 @@ inline constexpr std::array<Proficiency, 245> Proficiencies =
     {31, 229, 200},
     {31, 45, 264},
     {31, 293, 750},
+    {31, 176, 2567},
     {31, 228, 5009},
     {31, 413, 8737},
     {31, 414, 9077},

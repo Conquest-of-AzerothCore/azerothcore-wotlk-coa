@@ -708,6 +708,9 @@ effect that picks one of several auras at random),
 `equipped_item` takes `slot` (0..18) and reads that equipment slot's item entry, or zero when empty.
 `visible_item` takes the same `slot` and reads the item entry other clients are told to draw there
 (`PLAYER_VISIBLE_ITEM`), which differs from `equipped_item` when a transmog or form hides or replaces it.
+`equip_result` takes `item` (a carried item) and `slot` and reads `Player::CanEquipItem` for that slot: 0
+(`EQUIP_ERR_OK`) when it could be equipped, the `InventoryResult` refusal code otherwise, for example 8
+(`EQUIP_ERR_NO_REQUIRED_PROFICIENCY`).
 `free_inventory_slots` is how many bag slots the player could still fill, so `fill_bags` plus
 `free_inventory_slots` `equals: 0` is how a scenario states "the bags are full". `mail_count` is the
 number of mails the player holds and `mail_item_count` the items inside them, which is how a reward
