@@ -205,6 +205,7 @@ void TakeUpMercenaryState(Player* player)
 {
     SetMercenaryFaction(player, MERCENARY_FACTION_TEMPLATE);
     SetMercenaryFreeForAll(player);
+    player->ForceValuesUpdateAtIndex(UNIT_FIELD_BYTES_2);
     RefreshRulesetPlayersFor(player);
     ResendMercenariesTo(player);
 }
