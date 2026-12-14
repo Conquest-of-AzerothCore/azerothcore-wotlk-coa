@@ -6,11 +6,12 @@
     "Spell.dbc ProcFlags 0 and the world had no spell_proc row, so SpellMgr::LoadSpellProcs skipped it. Tooltip:",
     "\"Damaging spells and abilities\", tiers \"(10sec. internal cooldown)\". Flags 69904 (melee, ranged, magic and",
     "none damage class harmful spells, no auto attacks) as the merged Stormrage 6-piece row for \"a harmful",
-    "ability\". spell_proc_chance reads each loaded entry's chance, which equals the record's ProcChance, and",
+    "ability\". spell_proc_chance reads each loaded entry's chance: the tiers keep their records' 10%, and the",
+    "base 202152 row sets the tooltip's 10% over its record's 12%.",
     "spell_proc_cooldown_ms reads each loaded cooldown. aura_proc_rate replays the aura's native proc decision,",
     "including the roll, 40000 times on one synthetic event per check. It procs on a landed melee ability (Heroic",
     "Strike 78), a landed ranged ability (Arcane Shot 3044), a landed direct magic spell (Frostbolt 116), at the",
-    "record's chance; it never procs on a landed melee auto attack, a landed ranged auto attack, a periodic",
+    "loaded chance; it never procs on a landed melee auto attack, a landed ranged auto attack, a periodic",
     "Shadow tick (Shadow Word: Pain 589). Before the repair the chance and cooldown lookups fail with 'Spell has",
     "no proc entry' and every rate reads 0, so the discriminating checks fail instead of flaking."
   ],
@@ -72,11 +73,11 @@
     },
     {
       "action": "assert",
-      "label": "DISCRIMINATING: 202152 loads the record's 12% chance",
+      "label": "DISCRIMINATING: 202152 loads the tooltip's 10% chance",
       "actor": "caster",
       "metric": "spell_proc_chance",
       "spell": 202152,
-      "equals": 12
+      "equals": 10
     },
     {
       "action": "assert",
@@ -136,7 +137,7 @@
     },
     {
       "action": "assert",
-      "label": "DISCRIMINATING: a landed melee ability (Heroic Strike 78) procs 202152 at 12%",
+      "label": "DISCRIMINATING: a landed melee ability (Heroic Strike 78) procs 202152 at 10%",
       "actor": "caster",
       "metric": "aura_proc_rate",
       "spell": 202152,
@@ -146,12 +147,12 @@
       "phase_mask": 2,
       "spell_type_mask": 1,
       "hit_mask": 1,
-      "min": 10.5,
-      "max": 13.5
+      "min": 8.5,
+      "max": 11.5
     },
     {
       "action": "assert",
-      "label": "DISCRIMINATING: a landed ranged ability (Arcane Shot 3044) procs 202152 at 12%",
+      "label": "DISCRIMINATING: a landed ranged ability (Arcane Shot 3044) procs 202152 at 10%",
       "actor": "caster",
       "metric": "aura_proc_rate",
       "spell": 202152,
@@ -161,12 +162,12 @@
       "phase_mask": 2,
       "spell_type_mask": 1,
       "hit_mask": 1,
-      "min": 10.5,
-      "max": 13.5
+      "min": 8.5,
+      "max": 11.5
     },
     {
       "action": "assert",
-      "label": "DISCRIMINATING: a landed direct magic spell (Frostbolt 116) procs 202152 at 12%",
+      "label": "DISCRIMINATING: a landed direct magic spell (Frostbolt 116) procs 202152 at 10%",
       "actor": "caster",
       "metric": "aura_proc_rate",
       "spell": 202152,
@@ -176,8 +177,8 @@
       "phase_mask": 2,
       "spell_type_mask": 1,
       "hit_mask": 1,
-      "min": 10.5,
-      "max": 13.5
+      "min": 8.5,
+      "max": 11.5
     },
     {
       "action": "assert",

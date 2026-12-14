@@ -2,6 +2,7 @@
 
 #include "AscensionWorldforgedItemProcRules.h"
 #include "AscensionWorldforgedSpellContracts.h"
+#include "Containers.h"
 #include "Item.h"
 #include "Player.h"
 #include "ScriptMgr.h"
@@ -297,6 +298,50 @@ class spell_worldforged_rapid_mutation : public SpellScript
     }
 };
 
+class spell_worldforged_owlbeast_talon_random : public SpellScript
+{
+    PrepareSpellScript(spell_worldforged_owlbeast_talon_random);
+
+    using BuffPool = std::array<uint32, 5>;
+
+    static BuffPool const* PoolFor(uint32 randomizerSpellId)
+    {
+        static constexpr BuffPool Base = { 202153, 202154, 202155, 202156, 202157 };
+        static constexpr BuffPool TierOne = { 312759, 312760, 312763, 312764, 312765 };
+        static constexpr BuffPool TierTwo = { 316759, 316760, 316763, 316764, 316765 };
+        static constexpr BuffPool TierThree = { 320759, 320760, 320763, 320764, 320765 };
+
+        switch (randomizerSpellId)
+        {
+            case 202151: return &Base;
+            case 312762: return &TierOne;
+            case 316762: return &TierTwo;
+            case 320762: return &TierThree;
+            default: return nullptr;
+        }
+    }
+
+    bool Validate(SpellInfo const* spellInfo) override
+    {
+        BuffPool const* pool = PoolFor(spellInfo->Id);
+        return pool && ValidateSpellInfo(*pool);
+    }
+
+    void HandleRandomBuff(SpellEffIndex effIndex)
+    {
+        PreventHitDefaultEffect(effIndex);
+        BuffPool const* pool = PoolFor(GetSpellInfo()->Id);
+        if (Unit* caster = GetCaster(); caster && pool)
+            caster->CastSpell(caster, Acore::Containers::SelectRandomContainerElement(*pool), TRIGGERED_FULL_MASK);
+    }
+
+    void Register() override
+    {
+        OnEffectHit += SpellEffectFn(spell_worldforged_owlbeast_talon_random::HandleRandomBuff, EFFECT_0,
+            SPELL_EFFECT_ASCENSION_TRIGGER_RANDOM_SPELL);
+    }
+};
+
 class worldforged_item_spell_contracts : public GlobalScript
 {
 public:
@@ -323,4 +368,5 @@ void AddSC_AscensionWorldforgedItemProcs()
     RegisterSpellScript(aura_worldforged_corrupted_essence);
     RegisterSpellScript(aura_worldforged_shadows_strength);
     RegisterSpellScript(spell_worldforged_rapid_mutation);
+    RegisterSpellScript(spell_worldforged_owlbeast_talon_random);
 }

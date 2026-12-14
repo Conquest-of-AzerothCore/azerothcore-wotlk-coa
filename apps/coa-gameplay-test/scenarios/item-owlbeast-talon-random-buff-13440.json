@@ -1,0 +1,273 @@
+{
+  "schema": 1,
+  "name": "Owlbeast Talon's proc applies one random Owlbeast buff (#13440)",
+  "contract": [
+    "Tooltip: damaging spells and abilities have a 10% chance to increase either attack power, spell power, critical",
+    "strike rating, haste rating or armor penetration rating for 10 sec. The proc dummies trigger the randomizers",
+    "202151, 312762, 316762 and 320762, Ascension effect 184 (trigger random spell), which the core leaves as",
+    "EffectNULL, so the proc applied nothing. Each pool is its tier's five Spell.dbc 'Owlbeast's' records: Might, Talons,",
+    "Insight, Focus, Frenzy (base 202153-202157; tiers 3127xx/3167xx/3207xx 59, 60, 63, 64, 65). No source gives",
+    "weights, so the pick is uniform. Expected: each randomizer cast applies exactly one buff of its own pool; twelve",
+    "base draws inside the 10 s duration leave at least two different buffs (all twelve picking the same one has",
+    "probability 5 * (1/5)^12, about 2e-8). The proc decision itself is item-owlbeast-talon-proc-13440."
+  ],
+  "timeout_ms": 60000,
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let the character settle",
+      "ms": 2000
+    },
+    {
+      "action": "learn",
+      "actor": "p",
+      "spell": 202151
+    },
+    {
+      "action": "cast",
+      "label": "Owlbeast Talon randomizer",
+      "actor": "p",
+      "spell": 202151
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: one Owlbeast buff lands from the randomizer",
+      "actor": "p",
+      "metric": "carried_aura_count",
+      "spells": [
+        202153,
+        202154,
+        202155,
+        202156,
+        202157
+      ],
+      "caster": "p",
+      "equals": 1,
+      "within_ms": 1000
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
+      "action": "cast",
+      "label": "Owlbeast Talon randomizer, draw 2",
+      "actor": "p",
+      "spell": 202151
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
+      "action": "cast",
+      "label": "Owlbeast Talon randomizer, draw 3",
+      "actor": "p",
+      "spell": 202151
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
+      "action": "cast",
+      "label": "Owlbeast Talon randomizer, draw 4",
+      "actor": "p",
+      "spell": 202151
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
+      "action": "cast",
+      "label": "Owlbeast Talon randomizer, draw 5",
+      "actor": "p",
+      "spell": 202151
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
+      "action": "cast",
+      "label": "Owlbeast Talon randomizer, draw 6",
+      "actor": "p",
+      "spell": 202151
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
+      "action": "cast",
+      "label": "Owlbeast Talon randomizer, draw 7",
+      "actor": "p",
+      "spell": 202151
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
+      "action": "cast",
+      "label": "Owlbeast Talon randomizer, draw 8",
+      "actor": "p",
+      "spell": 202151
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
+      "action": "cast",
+      "label": "Owlbeast Talon randomizer, draw 9",
+      "actor": "p",
+      "spell": 202151
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
+      "action": "cast",
+      "label": "Owlbeast Talon randomizer, draw 10",
+      "actor": "p",
+      "spell": 202151
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
+      "action": "cast",
+      "label": "Owlbeast Talon randomizer, draw 11",
+      "actor": "p",
+      "spell": 202151
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
+      "action": "cast",
+      "label": "Owlbeast Talon randomizer, draw 12",
+      "actor": "p",
+      "spell": 202151
+    },
+    {
+      "action": "assert",
+      "label": "Every draw cast the randomizer",
+      "actor": "p",
+      "metric": "spell_cast_count",
+      "spell": 202151,
+      "min": 12
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: twelve draws pick more than one buff",
+      "actor": "p",
+      "metric": "carried_aura_count",
+      "spells": [
+        202153,
+        202154,
+        202155,
+        202156,
+        202157
+      ],
+      "caster": "p",
+      "min": 2,
+      "max": 5,
+      "within_ms": 1000
+    },
+    {
+      "action": "learn",
+      "actor": "p",
+      "spell": 312762
+    },
+    {
+      "action": "cast",
+      "label": "Tier randomizer 312762",
+      "actor": "p",
+      "spell": 312762
+    },
+    {
+      "action": "assert",
+      "label": "the tier randomizer 312762 draws from its own pool",
+      "actor": "p",
+      "metric": "carried_aura_count",
+      "spells": [
+        312759,
+        312760,
+        312763,
+        312764,
+        312765
+      ],
+      "caster": "p",
+      "equals": 1,
+      "within_ms": 1000
+    },
+    {
+      "action": "learn",
+      "actor": "p",
+      "spell": 316762
+    },
+    {
+      "action": "cast",
+      "label": "Tier randomizer 316762",
+      "actor": "p",
+      "spell": 316762
+    },
+    {
+      "action": "assert",
+      "label": "the tier randomizer 316762 draws from its own pool",
+      "actor": "p",
+      "metric": "carried_aura_count",
+      "spells": [
+        316759,
+        316760,
+        316763,
+        316764,
+        316765
+      ],
+      "caster": "p",
+      "equals": 1,
+      "within_ms": 1000
+    },
+    {
+      "action": "learn",
+      "actor": "p",
+      "spell": 320762
+    },
+    {
+      "action": "cast",
+      "label": "Tier randomizer 320762",
+      "actor": "p",
+      "spell": 320762
+    },
+    {
+      "action": "assert",
+      "label": "the tier randomizer 320762 draws from its own pool",
+      "actor": "p",
+      "metric": "carried_aura_count",
+      "spells": [
+        320759,
+        320760,
+        320763,
+        320764,
+        320765
+      ],
+      "caster": "p",
+      "equals": 1,
+      "within_ms": 1000
+    }
+  ]
+}
