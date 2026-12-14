@@ -2625,6 +2625,10 @@ def check_no_reserved_overrides(path, reserved):
             f'Module config overrides harness controls: {path.name}')
 
 
+CLASS_TUNING_CONFIG_NAME = 'coa_class_tuning.conf'
+CLASS_TUNING_DBC_BASELINE = b'[worldserver]\nClassTuning.Config.Enable = 1\n'
+
+
 def stage_modules(source, destination, reserved):
     if destination.exists():
         for path in sorted(destination.glob('*.conf')):
@@ -2637,9 +2641,10 @@ def stage_modules(source, destination, reserved):
             check_no_reserved_overrides(path, reserved)
             target = destination / path.name
             target.parent.mkdir(parents=True, exist_ok=True)
+            content = CLASS_TUNING_DBC_BASELINE if path.name == CLASS_TUNING_CONFIG_NAME else path.read_bytes()
             with target.open('xb') as staged_file:
                 staged.append(target)
-                staged_file.write(path.read_bytes())
+                staged_file.write(content)
             target.chmod(0o600)
         return staged
     except BaseException:

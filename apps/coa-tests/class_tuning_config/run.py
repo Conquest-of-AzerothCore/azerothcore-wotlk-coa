@@ -41,31 +41,38 @@ def verify_conf_and_dbc(dump_output):
         assert conf_entries[key] == "dbc", f"unexpected default for {key}: {conf_entries[key]}"
 
     dbc_dir = os.environ.get("COA_DBC_DIR")
-    if dbc_dir and (Path(dbc_dir) / "Spell.dbc").is_file():
-        sys.path.insert(0, str(ROOT / "apps/coa-dbc"))
-        import inspect_dbc
+    if not dbc_dir:
+        return False
 
-        dataset = inspect_dbc.DataSet(Path(dbc_dir))
-        supported_effects = {
-            (spell_id, effect_index): expected_aura for _, spell_id, effect_index, expected_aura in slots
-        }
-        for _, spell_id, effect_index, expected_aura in slots:
+    spell_dbc = Path(dbc_dir) / "Spell.dbc"
+    if not spell_dbc.is_file():
+        raise SystemExit(f"COA_DBC_DIR is set but missing Spell.dbc: {spell_dbc}")
+
+    sys.path.insert(0, str(ROOT / "apps/coa-dbc"))
+    import inspect_dbc
+
+    dataset = inspect_dbc.DataSet(Path(dbc_dir))
+    supported_effects = {
+        (spell_id, effect_index): expected_aura for _, spell_id, effect_index, expected_aura in slots
+    }
+    for _, spell_id, effect_index, expected_aura in slots:
+        record = dataset.record("Spell", spell_id)
+        fields = {item["name"]: item["value"] for item in record["fields"]}
+        actual_aura = fields[f"EffectApplyAuraName[{effect_index}]"]
+        assert actual_aura == expected_aura, (
+            f"Spell {spell_id} E{effect_index}: expected aura {expected_aura}, got {actual_aura}"
+        )
+    for base in range(887000, 887091):
+        for offset, expected_auras in ((0, (341, 87, 136)), (100, (322, 87))):
+            spell_id = base + offset
             record = dataset.record("Spell", spell_id)
             fields = {item["name"]: item["value"] for item in record["fields"]}
-            actual_aura = fields[f"EffectApplyAuraName[{effect_index}]"]
-            assert actual_aura == expected_aura, (
-                f"Spell {spell_id} E{effect_index}: expected aura {expected_aura}, got {actual_aura}"
-            )
-        for base in range(887000, 887091):
-            for offset, expected_auras in ((0, (341, 87, 136)), (100, (322, 87))):
-                spell_id = base + offset
-                record = dataset.record("Spell", spell_id)
-                fields = {item["name"]: item["value"] for item in record["fields"]}
-                for idx, expected_aura in enumerate(expected_auras):
-                    if (spell_id, idx) not in supported_effects:
-                        assert fields[f"EffectApplyAuraName[{idx}]"] != expected_aura, (
-                            f"Spell {spell_id} E{idx} unexpectedly matches tuning aura {expected_aura}"
-                        )
+            for idx, expected_aura in enumerate(expected_auras):
+                if (spell_id, idx) not in supported_effects:
+                    assert fields[f"EffectApplyAuraName[{idx}]"] != expected_aura, (
+                        f"Spell {spell_id} E{idx} unexpectedly matches tuning aura {expected_aura}"
+                    )
+    return True
 
 
 def main():
@@ -86,8 +93,11 @@ def main():
         dump = subprocess.run(
             [str(exe), "--dump-keys"], cwd=out, check=True, capture_output=True, text=True, timeout=30
         )
-        verify_conf_and_dbc(dump.stdout)
-    print("PASS: class tuning config parsing, evaluation, slot mapping and conf.dist checks")
+        dbc_checked = verify_conf_and_dbc(dump.stdout)
+    if dbc_checked:
+        print("PASS: class tuning config parsing, evaluation, slot mapping, conf.dist and Spell.dbc checks")
+    else:
+        print("PASS (policy-only, COA_DBC_DIR unset): class tuning config parsing, evaluation and conf.dist checks")
 
 
 if __name__ == "__main__":

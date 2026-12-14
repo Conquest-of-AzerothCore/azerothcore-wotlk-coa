@@ -2828,6 +2828,19 @@ class RunnerTests(unittest.TestCase):
                 run.stage_modules(source, directory / 'other-run' / 'configs' / 'modules', {'BindIP'})
             self.assertFalse((directory / 'other-run').exists())
 
+    def test_stage_modules_resets_class_tuning_config_to_dbc_baseline(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            directory = Path(temporary)
+            source = directory / 'modules'
+            source.mkdir()
+            operator = source / 'coa_class_tuning.conf'
+            operator_text = '[worldserver]\nClassTuning.Tinker.Class.PvEDamage = 25\n'
+            operator.write_text(operator_text, encoding='utf-8')
+            staged = run.stage_modules(source, directory / 'run' / 'configs' / 'modules', {'BindIP'})
+            self.assertEqual([path.name for path in staged], ['coa_class_tuning.conf'])
+            self.assertEqual(staged[0].read_bytes(), run.CLASS_TUNING_DBC_BASELINE)
+            self.assertEqual(operator.read_text(encoding='utf-8'), operator_text)
+
     def fake_process(self, code, startup_timeout=3, environment=None):
         with tempfile.TemporaryDirectory() as temporary:
             directory = Path(temporary)

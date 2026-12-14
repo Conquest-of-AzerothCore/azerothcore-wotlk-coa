@@ -155,6 +155,15 @@
     },
     {
       "action": "assert",
+      "label": "Outside BG t12 holds Templar Class 887007",
+      "actor": "t12",
+      "metric": "aura",
+      "spell": 887007,
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
       "label": "Outside BG t12 887007 effect 2 (0:-10 override) is level-12 0",
       "actor": "t12",
       "metric": "aura_amount",
@@ -816,6 +825,15 @@
       "spell": 887129,
       "effect": 0,
       "equals": -15,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "After leaving WSG t12 still holds Templar Class 887007",
+      "actor": "t12",
+      "metric": "aura",
+      "spell": 887007,
+      "equals": 1,
       "within_ms": 5000
     },
     {
