@@ -3,13 +3,16 @@
 #include "AscensionPooledVitality.h"
 #include "AscensionRealmClock.h"
 #include "DBCStores.h"
+#include "DisableMgr.h"
 #include "DynamicObject.h"
 #include "GameTime.h"
 #include "Group.h"
 #include "Log.h"
 #include "Map.h"
+#include "MapCollisionData.h"
 #include "MotionMaster.h"
 #include "ObjectAccessor.h"
+#include "PathGenerator.h"
 #include "Player.h"
 #include "ScriptMgr.h"
 #include "ScriptedCreature.h"
@@ -151,10 +154,18 @@ enum BloodmageTalentSpells : uint32
     SPELL_BLOOD_HOWL = 800782,
     SPELL_BLOOD_FEAST = 706605,
     SPELL_ARTERIAL_BIND = 681077,
-    SPELL_LIFES_ESSENCE = 520312
+    SPELL_LIFES_ESSENCE = 520312,
+    SPELL_MORTAL_WOUNDS_BLEED = 504291
 };
 
+constexpr uint32 NPC_BLOOD_WORM = 325301;
 constexpr uint32 NPC_BLOOD_ORB = 315303;
+constexpr char const* BloodgaleArmedKey = "bloodmage_bloodgale_armed";
+
+struct BloodgaleArmedState : public DataMap::Base
+{
+    bool Armed = false;
+};
 constexpr int32 AtherannsAnguishPercent = 30;
 constexpr uint32 AtherannsAnguishScale = 100;
 constexpr uint32 CardiacArrestDamagePercent = 50;
@@ -498,7 +509,24 @@ class spell_ascension_animated_blood : public SpellScript
 
 struct npc_ascension_animated_blood : public ScriptedAI
 {
-    npc_ascension_animated_blood(Creature* creature) : ScriptedAI(creature) { }
+    npc_ascension_animated_blood(Creature* creature) : ScriptedAI(creature)
+    {
+        if (me->GetEntry() != NPC_BLOOD_WORM)
+            return;
+        scheduler.Schedule(1s, [this](TaskContext context)
+        {
+            double const fraction = 0.005 + 0.002 * double(context.GetRepeatCounter());
+            uint32 const drain = std::max<uint32>(1u,
+                uint32(std::lround(double(me->GetMaxHealth()) * fraction)));
+            if (drain >= me->GetHealth())
+            {
+                me->KillSelf();
+                return;
+            }
+            me->ModifyHealth(-int32(drain));
+            context.Repeat();
+        });
+    }
 
     void IsSummonedBy(WorldObject* summoner) override
     {
@@ -516,6 +544,9 @@ struct npc_ascension_animated_blood : public ScriptedAI
 
     void UpdateAI(uint32 diff) override
     {
+        scheduler.Update(diff);
+        if (!me->IsAlive())
+            return;
         if (Player* owner = ObjectAccessor::GetPlayer(*me, me->GetOwnerGUID()))
             if (bool travelling = owner->IsMounted() || owner->IsInFlight(); travelling != Travelling)
             {
@@ -533,8 +564,14 @@ struct npc_ascension_animated_blood : public ScriptedAI
                     {
                         float sp = float(owner->SpellBaseDamageBonusDone(SPELL_SCHOOL_MASK_SHADOW));
                         float ap = owner->GetTotalAttackPowerValue(BASE_ATTACK);
-                        int32 damage = strike->Effects[EFFECT_0].CalcValue(me) + int32(sp * 0.4f + ap * 0.15f);
-                        me->CastCustomSpell(SPELL_BLOOD_STRIKE, SPELLVALUE_BASE_POINT0, damage, victim, true);
+                        uint8 const level = owner->GetLevel();
+                        double const factor = 0.0267291844060354 + 0.0048541098014737 * level +
+                            0.0001859597762293 * level * level;
+                        int32 const base = strike->Effects[EFFECT_0].BasePoints +
+                            (strike->Effects[EFFECT_0].DieSides ? 1 : 0);
+                        int32 const damage = int32(double(base) * factor) + int32(sp * 0.4f + ap * 0.15f);
+                        me->CastCustomSpell(SPELL_BLOOD_STRIKE, SPELLVALUE_BASE_POINT0,
+                            damage, victim, true);
                     }
         }
         else
@@ -555,27 +592,72 @@ void HunterAndHuntedCharge(Player* player)
         target = player->GetVictim();
     SpellInfo const* darkEmbrace = sSpellMgr->GetSpellInfo(SPELL_DARK_EMBRACE);
     if (!darkEmbrace || !target || target == player || !target->IsAlive() || !target->IsInWorld() ||
-        player->GetMap() != target->GetMap() || !player->IsValidAttackTarget(target) ||
+        player->GetMap() != target->GetMap() ||
         !player->IsWithinDistInMap(target, darkEmbrace->GetMaxRange()))
         return;
-    player->CastSpell(target, SPELL_DARK_EMBRACE, true);
+    if (player->IsValidAttackTarget(target))
+    {
+        player->CastSpell(target, SPELL_DARK_EMBRACE, true);
+        return;
+    }
+    if (!player->IsValidAssistTarget(target) || player->HasUnitState(UNIT_STATE_CHARGING | UNIT_STATE_ROOT))
+        return;
+    if (!target->IsWithinLOSInMap(player))
+        return;
+    float const speed = G3D::fuzzyGt(darkEmbrace->Speed, 0.0f) ? darkEmbrace->Speed : SPEED_CHARGE;
+    float const reach = target->GetCombatReach();
+    if (sDisableMgr->IsPathfindingEnabled(player->FindMap()))
+    {
+        PathGenerator path(player);
+        path.SetPathLengthLimit(darkEmbrace->GetMaxRange(true, player) * 1.5f + reach);
+        bool const ok = path.CalculatePath(target->GetPositionX(), target->GetPositionY(),
+            target->GetPositionZ(), false);
+        if (!ok || (path.GetPathType() & (PATHFIND_SHORT | PATHFIND_NOPATH | PATHFIND_INCOMPLETE)) ||
+            path.IsInvalidDestinationZ(target))
+            return;
+        path.ShortenPathUntilDist(G3D::Vector3(target->GetPositionX(), target->GetPositionY(),
+            target->GetPositionZ()), reach);
+        player->SetFallInformation(GameTime::GetGameTime().count(), player->GetPositionZ());
+        player->SetCanTeleport(true);
+        player->GetMotionMaster()->MoveCharge(path, speed);
+        sScriptMgr->AnticheatSetUnderACKmount(player);
+        return;
+    }
+    Position pos = target->GetFirstCollisionPosition(reach, target->GetRelativeAngle(player));
+    player->SetFallInformation(GameTime::GetGameTime().count(), player->GetPositionZ());
+    player->SetCanTeleport(true);
+    player->GetMotionMaster()->MoveCharge(pos.m_positionX, pos.m_positionY, pos.m_positionZ, speed);
+    sScriptMgr->AnticheatSetUnderACKmount(player);
+}
+
+void EnsureHunterAndHuntedBloodgale(Player* player)
+{
+    if (!player || player->getClass() != CLASS_SON_OF_ARUGAL ||
+        !player->HasAura(SPELL_HUNTER_AND_HUNTED, player->GetGUID()))
+        return;
+    if (!player->HasSpell(SPELL_BLOODGALE))
+        player->learnSpell(SPELL_BLOODGALE, true);
+}
+
+bool IsBloodgaleArmed(Player const* player)
+{
+    BloodgaleArmedState const* state =
+        player ? player->CustomData.Get<BloodgaleArmedState>(BloodgaleArmedKey) : nullptr;
+    return state && state->Armed;
 }
 
 void ArmHunterAndHuntedReactivation(Player* player)
 {
-    if (!player || player->GetTemporarySpellReplacement(SPELL_ACCURSED_FORM) == SPELL_BLOODGALE)
+    if (!player || !player->HasAura(SPELL_HUNTER_AND_HUNTED, player->GetGUID()))
         return;
-    if (player->GetSpellMap().find(SPELL_BLOODGALE) == player->GetSpellMap().end())
-        player->learnSpell(SPELL_BLOODGALE, true);
-    player->SetTemporarySpellReplacement(SPELL_ACCURSED_FORM, SPELL_BLOODGALE);
+    EnsureHunterAndHuntedBloodgale(player);
+    player->CustomData.GetDefault<BloodgaleArmedState>(BloodgaleArmedKey)->Armed = true;
 }
 
 void ClearHunterAndHuntedReactivation(Player* player)
 {
-    if (!player || player->GetTemporarySpellReplacement(SPELL_ACCURSED_FORM) != SPELL_BLOODGALE)
-        return;
-    player->SetTemporarySpellReplacement(SPELL_ACCURSED_FORM, 0);
-    player->removeSpell(SPELL_BLOODGALE, SPEC_MASK_ALL, true);
+    if (player)
+        player->CustomData.Erase(BloodgaleArmedKey);
 }
 
 void ApplyFinalEmbraceCrimsonMaw(Player* player)
@@ -677,6 +759,8 @@ public:
         if (IsCursedForm(aura->GetId()) && aura->GetCasterGUID() == player->GetGUID() &&
             player->HasAura(SPELL_GORE_TOME, player->GetGUID()))
             player->CastSpell(player, SPELL_GORE_TOME_WINDOW, true);
+        if (aura->GetId() == SPELL_HUNTER_AND_HUNTED && aura->GetCasterGUID() == player->GetGUID())
+            EnsureHunterAndHuntedBloodgale(player);
         if (IsCursedForm(aura->GetId()) && aura->GetCasterGUID() == player->GetGUID() &&
             player->HasAura(SPELL_HUNTER_AND_HUNTED, player->GetGUID()))
         {
@@ -728,7 +812,10 @@ public:
         if (aura->GetId() == SPELL_NIGHTMARE_TALENT)
             player->RemoveAurasDueToSpell(SPELL_NIGHTMARE_BUFF);
         if (aura->GetId() == SPELL_HUNTER_AND_HUNTED)
+        {
             ClearHunterAndHuntedReactivation(player);
+            player->removeSpell(SPELL_BLOODGALE, SPEC_MASK_ALL, true);
+        }
         if (!player->IsAlive() || !player->IsInWorld() || mode == AURA_REMOVE_BY_DEATH)
             return;
         if (aura->GetId() == SPELL_LIQUIFY && aura->GetCasterGUID() == player->GetGUID() &&
@@ -738,7 +825,8 @@ public:
             player->HasAura(SPELL_SANGUINE_SCRIPTURE))
             player->CastSpell(player, SPELL_SANGUINE_SCRIPTURE_BUFF, true);
         if (aura->GetId() == SPELL_ACCURSED_FORM && aura->GetCasterGUID() == player->GetGUID() &&
-            mode == AURA_REMOVE_BY_EXPIRE && player->HasAura(SPELL_HUNTER_AND_HUNTED, player->GetGUID()))
+            (mode == AURA_REMOVE_BY_EXPIRE || mode == AURA_REMOVE_BY_CANCEL) &&
+            player->HasAura(SPELL_HUNTER_AND_HUNTED, player->GetGUID()))
             ArmHunterAndHuntedReactivation(player);
         if (aura->GetId() == SPELL_BLOODSURGE && aura->GetCasterGUID() == player->GetGUID() &&
             mode == AURA_REMOVE_BY_EXPIRE)
@@ -1686,6 +1774,31 @@ class spell_ascension_bloodmage_lunge : public SpellScript
 {
     PrepareSpellScript(spell_ascension_bloodmage_lunge);
 
+    SpellCastResult CheckJumpPath()
+    {
+        Unit* caster = GetCaster();
+        Unit* target = GetExplTargetUnit();
+        if (!caster || !target || !caster->IsInWorld())
+            return SPELL_CAST_OK;
+        if (!sDisableMgr->IsPathfindingEnabled(caster->FindMap()))
+            return SPELL_CAST_OK;
+        if (!target->IsWithinLOSInMap(caster))
+            return SPELL_FAILED_LINE_OF_SIGHT;
+        float const dist = GetSpellInfo()->Effects[EFFECT_0].CalcRadius(nullptr) +
+            target->GetFloatValue(UNIT_FIELD_BOUNDINGRADIUS);
+        Position dest = target->GetPosition();
+        target->MovePositionToFirstCollision(dest, dist, static_cast<float>(M_PI));
+        float const range = GetSpellInfo()->GetMaxRange(false, caster, GetSpell()) * 1.5f +
+            target->GetCombatReach();
+        PathGenerator path(caster);
+        path.SetPathLengthLimit(range);
+        bool const ok = path.CalculatePath(dest.GetPositionX(), dest.GetPositionY(), dest.GetPositionZ(), false);
+        if (!ok || (path.GetPathType() & (PATHFIND_SHORT | PATHFIND_NOPATH | PATHFIND_INCOMPLETE)) ||
+            path.IsInvalidDestinationZ(target))
+            return SPELL_FAILED_NOPATH;
+        return SPELL_CAST_OK;
+    }
+
     void FaceTarget(SpellEffIndex)
     {
         Unit* target = GetExplTargetUnit();
@@ -1696,6 +1809,7 @@ class spell_ascension_bloodmage_lunge : public SpellScript
 
     void Register() override
     {
+        OnCheckCast += SpellCheckCastFn(spell_ascension_bloodmage_lunge::CheckJumpPath);
         OnEffectLaunch += SpellEffectFn(spell_ascension_bloodmage_lunge::FaceTarget,
             EFFECT_0, SPELL_EFFECT_JUMP_DEST);
     }
@@ -1894,20 +2008,119 @@ class aura_ascension_blood_veil : public AuraScript
     }
 };
 
-class bloodmage_hunter_and_hunted_casts : public AllSpellScript
+class bloodmage_hunter_and_hunted_login : public PlayerScript
 {
 public:
-    bloodmage_hunter_and_hunted_casts() : AllSpellScript("bloodmage_hunter_and_hunted_casts",
-        {ALLSPELLHOOK_ON_CAST}) { }
+    bloodmage_hunter_and_hunted_login() : PlayerScript("bloodmage_hunter_and_hunted_login",
+        {PLAYERHOOK_ON_LOGIN}) { }
 
-    void OnSpellCast(Spell* spell, Unit* caster, SpellInfo const* info, bool) override
+    void OnPlayerLogin(Player* player) override
     {
-        Player* player = caster ? caster->ToPlayer() : nullptr;
-        if (!player || player->getClass() != CLASS_SON_OF_ARUGAL || !info ||
-            info->Id != SPELL_BLOODGALE || spell->IsTriggered() ||
-            player->GetTemporarySpellReplacement(SPELL_ACCURSED_FORM) != SPELL_BLOODGALE)
+        EnsureHunterAndHuntedBloodgale(player);
+    }
+};
+
+class spell_ascension_bloodmage_bloodgale : public SpellScript
+{
+    PrepareSpellScript(spell_ascension_bloodmage_bloodgale);
+
+    SpellCastResult CheckArmed()
+    {
+        Player* player = GetCaster() ? GetCaster()->ToPlayer() : nullptr;
+        if (player && player->getClass() == CLASS_SON_OF_ARUGAL &&
+            (IsInCursedForm(player) || !IsBloodgaleArmed(player)))
+            return SPELL_FAILED_CANT_DO_THAT_RIGHT_NOW;
+        return SPELL_CAST_OK;
+    }
+
+    void AdjustDestination(SpellDestination& dest)
+    {
+        Unit* caster = GetCaster();
+        if (!caster)
             return;
-        ClearHunterAndHuntedReactivation(player);
+        Map* map = caster->FindMap();
+        if (!map)
+            return;
+        float const dist = GetSpellInfo()->Effects[EFFECT_1].CalcRadius(caster);
+        if (dist <= 0.0f)
+            return;
+        Position const start = caster->GetPosition();
+        float const angle = start.GetOrientation() + static_cast<float>(M_PI);
+        float const dirX = std::cos(angle);
+        float const dirY = std::sin(angle);
+        float destX = start.GetPositionX() + dirX * dist;
+        float destY = start.GetPositionY() + dirY * dist;
+        float destZ = start.GetPositionZ();
+        Acore::NormalizeMapCoord(destX);
+        Acore::NormalizeMapCoord(destY);
+        if (!Acore::IsValidMapCoord(start.GetPositionX(), start.GetPositionY(), start.GetPositionZ()) ||
+            !Acore::IsValidMapCoord(destX, destY, destZ) ||
+            !map->CheckCollisionAndGetValidCoords(caster, start.GetPositionX(), start.GetPositionY(),
+                start.GetPositionZ(), destX, destY, destZ, false))
+        {
+            destX = start.GetPositionX();
+            destY = start.GetPositionY();
+            destZ = start.GetPositionZ();
+        }
+        else
+        {
+            uint32 const phasemask = caster->GetPhaseMask();
+            float const halfHeight = std::max(0.5f, caster->GetCollisionHeight() * 0.5f);
+            float hitX = destX;
+            float hitY = destY;
+            float hitZ = destZ + halfHeight;
+            bool const staticCol = map->GetMapCollisionData().GetStaticTree().GetObjectHitPos(
+                start.GetPositionX(), start.GetPositionY(), start.GetPositionZ() + halfHeight,
+                destX, destY, destZ + halfHeight, hitX, hitY, hitZ, -0.5f);
+            float dynX = hitX;
+            float dynY = hitY;
+            float dynZ = hitZ;
+            bool const dynCol = map->GetMapCollisionData().GetDynamicTree().GetObjectHitPos(
+                phasemask, start.GetPositionX(), start.GetPositionY(), start.GetPositionZ() + halfHeight,
+                hitX, hitY, hitZ, dynX, dynY, dynZ, -0.5f);
+            if (staticCol || dynCol)
+            {
+                float const colX = dynCol ? dynX : hitX;
+                float const colY = dynCol ? dynY : hitY;
+                if ((colX - start.GetPositionX()) * dirX + (colY - start.GetPositionY()) * dirY <= 0.0f)
+                {
+                    destX = start.GetPositionX();
+                    destY = start.GetPositionY();
+                    destZ = start.GetPositionZ();
+                }
+                else
+                {
+                    destX = colX;
+                    destY = colY;
+                    float const groundZ =
+                        map->GetHeight(phasemask, destX, destY, start.GetPositionZ() + 2.0f, true, 10.0f);
+                    destZ = groundZ > INVALID_HEIGHT ? groundZ : start.GetPositionZ();
+                }
+            }
+        }
+        if (std::fabs(destZ - start.GetPositionZ()) > 6.0f)
+        {
+            destX = start.GetPositionX();
+            destY = start.GetPositionY();
+            destZ = start.GetPositionZ();
+        }
+        Position landed(destX, destY, destZ, start.GetOrientation());
+        dest.Relocate(landed);
+    }
+
+    void Disarm()
+    {
+        Player* player = GetCaster() ? GetCaster()->ToPlayer() : nullptr;
+        if (player && player->getClass() == CLASS_SON_OF_ARUGAL && !GetSpell()->IsTriggered())
+            ClearHunterAndHuntedReactivation(player);
+    }
+
+    void Register() override
+    {
+        OnCheckCast += SpellCheckCastFn(spell_ascension_bloodmage_bloodgale::CheckArmed);
+        OnDestinationTargetSelect += SpellDestinationTargetSelectFn(
+            spell_ascension_bloodmage_bloodgale::AdjustDestination, EFFECT_1, TARGET_DEST_DEST_BACK);
+        AfterCast += SpellCastFn(spell_ascension_bloodmage_bloodgale::Disarm);
     }
 };
 
@@ -2587,6 +2800,9 @@ public:
             info->Effects[EFFECT_2].TargetB = SpellImplicitTargetInfo();
         }
 
+        if (info->Id == SPELL_MORTAL_WOUNDS_BLEED)
+            info->AttributesEx3 |= SPELL_ATTR3_ALWAYS_HIT;
+
         if (info->Id == SPELL_TRAIL_OF_BLOOD)
             info->AttributesEx2 |= SPELL_ATTR2_IGNORE_LINE_OF_SIGHT;
 
@@ -2634,7 +2850,8 @@ void AddSC_AscensionBloodmageTalents()
     new bloodmage_blood_scent_damage();
     new bloodmage_cursed_form_death();
     new bloodmage_cursed_form_weapons();
-    new bloodmage_hunter_and_hunted_casts();
+    new bloodmage_hunter_and_hunted_login();
+    RegisterSpellScript(spell_ascension_bloodmage_bloodgale);
     new bloodmage_nightmare_casts();
     new bloodmage_blood_constructor();
     new bloodmage_blood_orb_lifecycle();
