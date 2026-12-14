@@ -37,6 +37,10 @@ class LiteralChanceTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'shows no literal chance 45%'):
             proc_chance(self.primalist, terrasmash(self.primalist, chance_token='45%'))
 
+    def test_a_literal_chance_that_only_ends_the_printed_number_is_refused(self):
+        with self.assertRaisesRegex(ValueError, 'shows no literal chance 0%'):
+            proc_chance(self.primalist, terrasmash(self.primalist, chance_token='0%'))
+
     def test_the_replaced_token_is_no_longer_read(self):
         with self.assertRaisesRegex(ValueError, r'shows no chance token \$h'):
             proc_chance(self.primalist, terrasmash(self.primalist, chance_token='$h'))

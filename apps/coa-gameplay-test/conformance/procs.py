@@ -538,7 +538,7 @@ def literal_chance(class_file: dict, entry: dict, shown: int) -> float | None:
     if literal is None:
         return None
     description = records_of(class_file).field('Spell', shown, 'Description[enUS]') or ''
-    if f'{entry["chance_token"]} chance' not in description:
+    if not re.search(rf'(?<![\d.]){re.escape(entry["chance_token"])} chance', description):
         raise ValueError(f'The tooltip of {shown} shows no literal chance {entry["chance_token"]}')
     return float(literal.group('points'))
 
