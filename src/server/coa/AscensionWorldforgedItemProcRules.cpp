@@ -42,6 +42,33 @@ constexpr SpellPair CorruptedEssences[] =
     { 321918, 321919 },
 };
 
+constexpr SpellPair NibyCollarBuffs[] =
+{
+    { 202070, 202071 },
+    { 312599, 312600 },
+    { 316599, 316600 },
+    { 320599, 320600 },
+};
+
+constexpr SpellPair BlazeRunningDamage[] =
+{
+    { 321801, 321802 },
+    { 317801, 317802 },
+    { 313801, 313802 },
+    { 985804, 985805 },
+    { 985803, 985805 },
+};
+
+constexpr uint32 BlazeRunnersAuras[] = { 321801, 317801, 313801, 985804, 985803 };
+
+constexpr uint32 MoltenFangAttackInterval = 10;
+
+constexpr uint32 SpellsGrantingTheNextSpell[] =
+{
+    901954, 313878, 317878, 321878,
+    355092, 313572, 317572, 321572,
+};
+
 constexpr uint32 WhetstoneTierOnePassive = 312475;
 
 constexpr WorldforgedTierDamage WhetstoneTierDamage[] =
@@ -126,4 +153,34 @@ uint32 WorldforgedWhetstonePassiveEnchant(uint32 passiveAura)
 {
     SpellPair const* pair = Find(WhetstonePassiveEnchants, passiveAura);
     return pair ? pair->spell : 0;
+}
+
+uint32 WorldforgedNibyCollarBuff(uint32 collarAura)
+{
+    SpellPair const* pair = Find(NibyCollarBuffs, collarAura);
+    return pair ? pair->spell : 0;
+}
+
+uint32 WorldforgedBlazeRunningDamage(uint32 bootsAura)
+{
+    SpellPair const* pair = Find(BlazeRunningDamage, bootsAura);
+    return pair ? pair->spell : 0;
+}
+
+std::span<uint32 const> WorldforgedBlazeRunnersAuras()
+{
+    return BlazeRunnersAuras;
+}
+
+bool WorldforgedMoltenFangFires(uint32 landedAttacks)
+{
+    return landedAttacks && landedAttacks % MoltenFangAttackInterval == 0;
+}
+
+uint32 WorldforgedFollowUpSpell(uint32 spellId)
+{
+    for (uint32 id : SpellsGrantingTheNextSpell)
+        if (id == spellId)
+            return spellId + 1;
+    return 0;
 }
