@@ -1129,6 +1129,8 @@ def validate(scenario, clock=REAL_CLOCK):
             number(step['dx'], f'{where}.dx', -100, 100)
             if 'dy' in step:
                 number(step['dy'], f'{where}.dy', -100, 100)
+        if action == 'start_group_loot' and 'money' in step:
+            number(step['money'], f'{where}.money', 0, 2**32 - 1, True)
         if action == 'set_item_random_property':
             number(step['item'], f'{where}.item', 1, 2**32 - 1, True)
             number(step['property'], f'{where}.property', -(2**31), 2**31 - 1, True)
