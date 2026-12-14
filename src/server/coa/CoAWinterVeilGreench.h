@@ -73,8 +73,7 @@ enum Spells : uint32
     SPELL_AVALANCHE          = 9426008,
     SPELL_BELLY_FLOP         = 9426010,
     SPELL_SNOWBALL_BARRAGE   = 9426011,
-    SPELL_BLIZZARD           = 9426012,
-    SPELL_BLIZZARD_SHARDS    = 9426016,
+    SPELL_BLIZZARD           = 9426016,
     SPELL_TANTRUM            = 9426013,
 };
 

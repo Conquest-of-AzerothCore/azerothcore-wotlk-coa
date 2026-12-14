@@ -711,11 +711,8 @@ private:
                     for (Player* player : ArenaPlayers())
                         me->EngageWithTarget(player);
                     for (Unit* target : RandomPlayers(MechanicCount(3, 5), Tanks()))
-                    {
-                        me->CastSpell(target, SPELL_BLIZZARD_SHARDS, true);
                         me->CastSpell(target, SPELL_BLIZZARD, true);
-                    }
-                    _events.Repeat(3s);
+                    _events.Repeat(8s);
                     break;
                 case EVENT_PRESENT_BOMBS:
                     DropPresentBombs();

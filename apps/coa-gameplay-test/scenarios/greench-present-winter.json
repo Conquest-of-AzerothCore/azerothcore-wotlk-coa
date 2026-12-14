@@ -1,0 +1,313 @@
+{
+  "schema": 1,
+  "name": "Winter Veil Greench: presents have a 20% Winter Veil item and a 15% Hat of the First Snow",
+  "contract": "Design (christmas_models/design.md, Pitho 12-12): besides its two Mythic 0 items, Greench's Returned Present (9426001) has a 20% chance at one item from the Winter Veil pool (reference 9426100: Candy Cane Band, Frostfire Signet, Evergreen Band, Santa's Sleigh Bell, Enchanted Snow Globe, Stubborn Fruitcake, Blade of Yuletide, Frostholly Axe, Frostholly Greataxe, Frostbite Icicle, Yuletide Candle, Mrs. Claus's Candle, Winter Snowflake Recurve Bow, Winter Snowflake Maul, Winter Snowflake Crossbow, Rifle, Shield, Staff, Mace, Scepter, Spellblade, Greatsword, Dagger, Spiritstaff, Winter Star Shuriken, Heavy Winter Star), chosen with the same class, tank and main-stat rules as the Mythic 0 items, and a separate 15% chance at Hat of the First Snow. Over 10000 fills the winter rate lies between 18% and 22% and the hat between 13% and 17%; six opened presents give a Venom Venomancer nothing it cannot use and no tank gear.",
+  "timeout_ms": 180000,
+  "location": {
+    "map": 0,
+    "x": -8914.0,
+    "y": -133.0,
+    "z": 80.6
+  },
+  "players": [
+    {
+      "id": "venom",
+      "race": 1,
+      "class": 29,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let level scaling settle",
+      "ms": 3000
+    },
+    {
+      "action": "specialization",
+      "actor": "venom",
+      "id": 54,
+      "label": "venom picks Venom (ChrSpecs 54: Intellect)"
+    },
+    {
+      "action": "learn",
+      "label": "Fixture: venom already knows Rudolthorn's Reins, so no second unique Reins can stay behind in a present",
+      "actor": "venom",
+      "spell": 953674
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: about one present in five holds a Winter Veil item",
+      "actor": "venom",
+      "metric": "item_loot_item_rate",
+      "entry": 9426001,
+      "items": [
+        9580060,
+        9580061,
+        9580062,
+        9580063,
+        9580064,
+        9580065,
+        9580090,
+        9580020,
+        9580001,
+        9580002,
+        9580003,
+        9580006,
+        9580100,
+        9580101,
+        9580102,
+        9580103,
+        9580104,
+        9580106,
+        9580107,
+        9580108,
+        9580111,
+        9580112,
+        9580113,
+        9580114,
+        9580115,
+        9580116
+      ],
+      "min": 18,
+      "max": 22
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: about one present in seven holds Hat of the First Snow",
+      "actor": "venom",
+      "metric": "item_loot_item_rate",
+      "entry": 9426001,
+      "item": 9580091,
+      "min": 13,
+      "max": 17
+    },
+    {
+      "action": "add_item",
+      "label": "Two 18-slot bags so every present fits",
+      "actor": "venom",
+      "item": 14156,
+      "count": 2
+    },
+    {
+      "action": "equip",
+      "actor": "venom",
+      "item": 14156,
+      "slot": 19
+    },
+    {
+      "action": "equip",
+      "actor": "venom",
+      "item": 14156,
+      "slot": 20
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "add_item",
+      "actor": "venom",
+      "item": 9426001,
+      "count": 6
+    },
+    {
+      "action": "open_item",
+      "actor": "venom",
+      "item": 9426001
+    },
+    {
+      "action": "assert",
+      "actor": "venom",
+      "metric": "loot_count",
+      "min": 2,
+      "within_ms": 3000
+    },
+    {
+      "action": "collect_loot",
+      "actor": "venom",
+      "all": true
+    },
+    {
+      "action": "close_loot",
+      "actor": "venom"
+    },
+    {
+      "action": "assert",
+      "actor": "venom",
+      "metric": "item_count",
+      "item": 9426001,
+      "equals": 5,
+      "within_ms": 3000
+    },
+    {
+      "action": "open_item",
+      "actor": "venom",
+      "item": 9426001
+    },
+    {
+      "action": "assert",
+      "actor": "venom",
+      "metric": "loot_count",
+      "min": 2,
+      "within_ms": 3000
+    },
+    {
+      "action": "collect_loot",
+      "actor": "venom",
+      "all": true
+    },
+    {
+      "action": "close_loot",
+      "actor": "venom"
+    },
+    {
+      "action": "assert",
+      "actor": "venom",
+      "metric": "item_count",
+      "item": 9426001,
+      "equals": 4,
+      "within_ms": 3000
+    },
+    {
+      "action": "open_item",
+      "actor": "venom",
+      "item": 9426001
+    },
+    {
+      "action": "assert",
+      "actor": "venom",
+      "metric": "loot_count",
+      "min": 2,
+      "within_ms": 3000
+    },
+    {
+      "action": "collect_loot",
+      "actor": "venom",
+      "all": true
+    },
+    {
+      "action": "close_loot",
+      "actor": "venom"
+    },
+    {
+      "action": "assert",
+      "actor": "venom",
+      "metric": "item_count",
+      "item": 9426001,
+      "equals": 3,
+      "within_ms": 3000
+    },
+    {
+      "action": "open_item",
+      "actor": "venom",
+      "item": 9426001
+    },
+    {
+      "action": "assert",
+      "actor": "venom",
+      "metric": "loot_count",
+      "min": 2,
+      "within_ms": 3000
+    },
+    {
+      "action": "collect_loot",
+      "actor": "venom",
+      "all": true
+    },
+    {
+      "action": "close_loot",
+      "actor": "venom"
+    },
+    {
+      "action": "assert",
+      "actor": "venom",
+      "metric": "item_count",
+      "item": 9426001,
+      "equals": 2,
+      "within_ms": 3000
+    },
+    {
+      "action": "open_item",
+      "actor": "venom",
+      "item": 9426001
+    },
+    {
+      "action": "assert",
+      "actor": "venom",
+      "metric": "loot_count",
+      "min": 2,
+      "within_ms": 3000
+    },
+    {
+      "action": "collect_loot",
+      "actor": "venom",
+      "all": true
+    },
+    {
+      "action": "close_loot",
+      "actor": "venom"
+    },
+    {
+      "action": "assert",
+      "actor": "venom",
+      "metric": "item_count",
+      "item": 9426001,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "open_item",
+      "actor": "venom",
+      "item": 9426001
+    },
+    {
+      "action": "assert",
+      "actor": "venom",
+      "metric": "loot_count",
+      "min": 2,
+      "within_ms": 3000
+    },
+    {
+      "action": "collect_loot",
+      "actor": "venom",
+      "all": true
+    },
+    {
+      "action": "close_loot",
+      "actor": "venom"
+    },
+    {
+      "action": "assert",
+      "actor": "venom",
+      "metric": "item_count",
+      "item": 9426001,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: nothing from six presents, winter items included, is unusable for the Venomancer",
+      "actor": "venom",
+      "metric": "carried_pool_item_count",
+      "cache": 9426001,
+      "table": "loot",
+      "unwearable": true,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: no tank gear for a non-tank, winter items included",
+      "actor": "venom",
+      "metric": "carried_pool_item_count",
+      "cache": 9426001,
+      "table": "loot",
+      "tank_stats": true,
+      "equals": 0
+    }
+  ]
+}

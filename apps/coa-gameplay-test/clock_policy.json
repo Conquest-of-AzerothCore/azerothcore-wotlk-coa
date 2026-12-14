@@ -154,6 +154,7 @@
     "greench-ground-wipe": "Changes the process-global Greench tuning and drives the one active Greench through .greench console commands",
     "greench-wave-melee": "Changes the process-global Greench melee tuning",
     "greench-wave-melee-damage-taken": "Changes the process-global Greench melee tuning",
+    "greench-blizzard-damage": "Changes the process-global Greench tuning and drives the one active Greench through .greench console commands",
     "pvp-callboard-arena-participation": "Uses the shared rated 2v2 solo queue and changes the arena season state",
     "pvp-callboard-rated-offer-gate": "Sets the process-global arena season state that gates rated arena queues and quests"
   }
