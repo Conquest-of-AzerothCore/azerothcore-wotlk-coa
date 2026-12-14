@@ -11,13 +11,24 @@
 #include "World.h"
 #include "WorldSession.h"
 
+#include <mutex>
 #include <unordered_map>
+#include <utility>
 
 namespace
 {
     using namespace CallboardPvp;
 
+    std::mutex victimLedgersLock;
     std::unordered_map<ObjectGuid::LowType, VictimLedger> victimLedgers;
+
+    struct HonorableKill
+    {
+        ObjectGuid killer;
+        ObjectGuid victim;
+    };
+
+    thread_local HonorableKill pendingHonorableKill;
 
     bool QuestIncomplete(Player const* player, uint32 questId)
     {
@@ -34,6 +45,13 @@ namespace
     {
         return VictimKey(victim->GetSession()->IsBot(), victim->GetSession()->GetAccountId(),
             victim->GetGUID().GetCounter());
+    }
+
+    bool CreditVictimOnce(Player const* killer, Player const* victim)
+    {
+        int64 const day = sWorld->GetNextDailyQuestsResetTime().count();
+        std::lock_guard<std::mutex> guard(victimLedgersLock);
+        return victimLedgers[killer->GetGUID().GetCounter()].TryCredit(VictimKeyOf(victim), day);
     }
 
     MatchContext MatchOf(Battleground const* battleground)
@@ -63,8 +81,7 @@ namespace
         if (!wantsKillingBlow && !wantsClass)
             return;
 
-        int64 const day = sWorld->GetNextDailyQuestsResetTime().count();
-        if (!victimLedgers[killer->GetGUID().GetCounter()].TryCredit(VictimKeyOf(victim), day))
+        if (!CreditVictimOnce(killer, victim))
             return;
 
         if (wantsKillingBlow)
@@ -178,14 +195,19 @@ public:
 
     void OnPlayerPVPKill(Player* killer, Player* killed) override
     {
-        if (killer && killed && killer != killed)
-            CreditBattlegroundKill(killer, killed);
+        HonorableKill const honorable = std::exchange(pendingHonorableKill, HonorableKill{});
+        if (!killer || !killed || killer == killed)
+            return;
+
+        CreditBattlegroundKill(killer, killed);
+        if (honorable.killer == killer->GetGUID() && honorable.victim == killed->GetGUID())
+            CreditHighRiskKill(killer, killed);
     }
 
     void OnPlayerHonorableKillingBlow(Player* killer, Player* victim) override
     {
-        if (killer && victim && killer != victim)
-            CreditHighRiskKill(killer, victim);
+        if (killer && victim)
+            pendingHonorableKill = { killer->GetGUID(), victim->GetGUID() };
     }
 
     void OnPlayerJustDied(Player* player) override

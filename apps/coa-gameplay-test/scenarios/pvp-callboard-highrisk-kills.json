@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "name": "Call Board PvP challenges: High-Risk Hunter and High-Risk Rampage count different High-Risk victims",
-  "contract": "High-Risk Hunter (101103) asks for honorable killing blows on 5 different players in High-Risk (credit 101005), High-Risk Rampage (101104) for 5 different High-Risk victims without dying (credit 101006). Both count only while killer and victim carry the High-Risk aura 1004019 in the open world. A victim is its account, so two characters of one account are one victim; a bot victim is its character. The victims are stored in the player setting core.hero_call_board_pvp, indices 2..6 for Hunter and 7..11 for Rampage. The killer's death clears the Rampage victims and keeps Hunter progress; a finished Rampage clears its victims. The victim outside High-Risk is flagged through War Mode (1004119) instead. All fixtures are level 60 on opposite factions, so every killing blow is an honorable kill (Player::RewardHonor), which fires PLAYERHOOK_ON_HONORABLE_KILLING_BLOW.",
+  "contract": "High-Risk Hunter (101103) asks for honorable killing blows on 5 different players in High-Risk (credit 101005), High-Risk Rampage (101104) for 5 different High-Risk victims without dying (credit 101006). Both count only while killer and victim carry the High-Risk aura 1004019 in the open world. A victim is its account, so two characters of one account are one victim; a bot victim is its character. The victims are stored in the player setting core.hero_call_board_pvp, indices 2..6 for Hunter and 7..11 for Rampage. The killer's death clears the Rampage victims and keeps Hunter progress; a finished Rampage clears its victims. The victim outside High-Risk is flagged through War Mode (1004119) instead. A killing blow by a pet does not count: a Warlock's Imp kills a High-Risk player and the Warlock gains nothing. All fixtures are level 60 on opposite factions, so every killing blow is an honorable kill (Player::RewardHonor), which fires PLAYERHOOK_ON_HONORABLE_KILLING_BLOW.",
   "timeout_ms": 600000,
   "location": {
     "map": 0,
@@ -76,6 +76,18 @@
       "race": 1,
       "class": 1,
       "level": 60
+    },
+    {
+      "id": "w",
+      "race": 2,
+      "class": 9,
+      "level": 60
+    },
+    {
+      "id": "ap",
+      "race": 1,
+      "class": 1,
+      "level": 60
     }
   ],
   "steps": [
@@ -98,6 +110,15 @@
       "actor": "d",
       "map": 0,
       "x": -9605.06,
+      "y": -288.949,
+      "z": 57.3053,
+      "o": 3.14159
+    },
+    {
+      "action": "teleport",
+      "actor": "w",
+      "map": 0,
+      "x": -9596.06,
       "y": -288.949,
       "z": 57.3053,
       "o": 3.14159
@@ -231,6 +252,28 @@
       "enabled": true
     },
     {
+      "action": "set_aura",
+      "actor": "w",
+      "spell": 1004019,
+      "stacks": 1
+    },
+    {
+      "action": "pvp",
+      "actor": "w",
+      "enabled": true
+    },
+    {
+      "action": "set_aura",
+      "actor": "ap",
+      "spell": 1004019,
+      "stacks": 1
+    },
+    {
+      "action": "pvp",
+      "actor": "ap",
+      "enabled": true
+    },
+    {
       "action": "prepare_quest",
       "label": "k has High-Risk Hunter",
       "actor": "k",
@@ -257,6 +300,101 @@
       "actor": "d",
       "quest": 101104,
       "complete": false
+    },
+    {
+      "action": "prepare_quest",
+      "label": "w has High-Risk Hunter",
+      "actor": "w",
+      "quest": 101103,
+      "complete": false
+    },
+    {
+      "action": "prepare_quest",
+      "label": "w has High-Risk Rampage",
+      "actor": "w",
+      "quest": 101104,
+      "complete": false
+    },
+    {
+      "action": "learn",
+      "actor": "w",
+      "spell": 688
+    },
+    {
+      "action": "set_power",
+      "actor": "w",
+      "value": 2500
+    },
+    {
+      "action": "cast",
+      "label": "The Warlock summons an Imp",
+      "actor": "w",
+      "spell": 688,
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Imp is out",
+      "actor": "w",
+      "metric": "pet_entry",
+      "equals": 416,
+      "within_ms": 15000
+    },
+    {
+      "action": "teleport",
+      "actor": "ap",
+      "map": 0,
+      "x": -9597.56,
+      "y": -288.949,
+      "z": 57.3053,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "set_health",
+      "actor": "ap",
+      "value": 1
+    },
+    {
+      "action": "attack",
+      "label": "The Imp attacks a High-Risk player",
+      "actor": "w",
+      "target": "ap",
+      "pet": true
+    },
+    {
+      "action": "assert",
+      "label": "The Imp kills the High-Risk player",
+      "actor": "ap",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 15000
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "A pet's killing blow does not count for High-Risk Hunter",
+      "actor": "w",
+      "metric": "quest_objective_count",
+      "quest": 101103,
+      "index": 0,
+      "equals": 0,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "Rampage ignores a pet's killing blow",
+      "actor": "w",
+      "metric": "player_setting",
+      "source": "core.hero_call_board_pvp",
+      "index": 7,
+      "equals": 0
     },
     {
       "action": "teleport",
