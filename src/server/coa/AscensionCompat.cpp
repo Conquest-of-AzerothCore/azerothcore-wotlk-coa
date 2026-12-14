@@ -2482,19 +2482,26 @@ public:
                     Acore::StringFormat("Talent entry {} is not purchasable and cannot be granted automatically.", item.EntryId) };
         return false;
     }
-    if (uploaded.SpecId && player->GetLevel() >= 10)
+    if (targetSpec && player->GetLevel() >= 10)
         for (AscensionCompatData::CoASpecialization const& spec : AscensionCompatData::CoASpecializations)
-            if (spec.ClassId == player->getClass() && spec.SpecId == targetSpec && spec.SignatureEntryId &&
-                std::none_of(proposedKnown.begin(), proposedKnown.end(),
-                    [&spec](AscensionCoATalentState::KnownEntry const& known)
-                    {
-                        return known.EntryId == spec.IdentityEntryId && known.Rank;
-                    }))
+            if (spec.ClassId == player->getClass() && spec.SpecId == targetSpec && spec.SignatureEntryId)
             {
-                refusal = { "CA_UPDATE_ENTRIES_NOT_TRAVERSIBLE", "", spec.IdentityEntryId, 1,
-                    Acore::StringFormat("Talent entry {} requires entry {} in the uploaded build.",
-                        spec.IdentityEntryId, spec.SignatureEntryId) };
-                return false;
+                auto const* identity = FindTalentEntry(spec.IdentityEntryId);
+                bool const keepActiveIdentity = !requestedSpec && targetSpec == activeSpecialization &&
+                    identity && KnownRank(player, *identity);
+                if ((uploaded.SpecId || keepActiveIdentity) &&
+                    std::none_of(proposedKnown.begin(), proposedKnown.end(),
+                        [&spec](AscensionCoATalentState::KnownEntry const& known)
+                        {
+                            return known.EntryId == spec.IdentityEntryId && known.Rank;
+                        }))
+                {
+                    refusal = { "CA_UPDATE_ENTRIES_NOT_TRAVERSIBLE", "", spec.IdentityEntryId, 1,
+                        Acore::StringFormat("Talent entry {} requires entry {} in the uploaded build.",
+                            spec.IdentityEntryId, spec.SignatureEntryId) };
+                    return false;
+                }
+                break;
             }
     std::vector<AscensionCoATalentState::KnownEntry> current;
     for (AscensionCompatData::CoATalentEntry const* entry : cls->paidTalents)
