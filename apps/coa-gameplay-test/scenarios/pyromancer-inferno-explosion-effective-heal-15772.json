@@ -1,0 +1,216 @@
+{
+  "schema": 1,
+  "name": "Pyromancer: Inferno's own overhealing explosions do not renew Inferno on a full-health group (#15772)",
+  "contract": [
+    "Inferno 806736 (Spell.dbc /srv/coa/server-data/dbc): 'Direct healing critical strikes have a $h% chance to create",
+    "an Inferno around the target. Can only occur once every 5 sec.' (ProcChance 50). Since #15772 the class event",
+    "handler reads the whole heal for 806736, so a critical heal that only overheals creates an Inferno. Inferno",
+    "Explosion 806742 is a crit-capable direct heal (SPELL_EFFECT_HEAL, AttributesEx2 0) that the Pyromancer casts on",
+    "allies from the Inferno 807944 aura; with Scepter of Fire 706860 the 10 s Inferno explodes at 4.9 s and 9.8 s",
+    "(pyromancer-inferno-tick-count), and the 9.8 s explosion lands after the 5 s gate. Archived live logs: 806742 has",
+    "25,206 critical heals in 26 logs, but only 13 of 4,458 Inferno 807944 applications or refreshes follow (<= 0.2 s,",
+    "same caster and target) a critical 806742 that was entirely overheal. 806742 events keep the effective heal, so",
+    "an explosion on a full-health group renews nothing. The caster learns Ember Touch 572894, Inferno 806736 and",
+    "Scepter of Fire 706860; a SPELLMOD_CHANCE_OF_SUCCESS mutant of +1000% on 806736 raises the 50% roll above 100%",
+    "(no coin flip) and 100000 spell critical strike rating forces critical heals. Caster and ally are grouped and at",
+    "full health. One critical Ember Touch on the ally creates one Inferno. Both explosions are critical and all",
+    "overheal (controls). Discriminating: 13 s after the cast, past the end of the first Inferno (landing + 10 s), the",
+    "caster has still cast 807944 once and the ally carries no Inferno. Reading the whole heal for 806742, the 9.8 s",
+    "critical explosion passes the gate and the forced roll and renews Inferno: a second 807944 cast and an Inferno",
+    "still on the ally at 13 s."
+  ],
+  "timeout_ms": 60000,
+  "players": [
+    {
+      "id": "caster",
+      "race": 1,
+      "class": 24,
+      "level": 60,
+      "spell_crit_rating": 100000
+    },
+    {
+      "id": "ally",
+      "race": 1,
+      "class": 24,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let spawn AI and level scaling settle",
+      "ms": 5000
+    },
+    {
+      "action": "group",
+      "actor": "caster",
+      "target": "ally"
+    },
+    {
+      "action": "learn",
+      "actor": "caster",
+      "spell": 572894
+    },
+    {
+      "action": "learn",
+      "actor": "caster",
+      "spell": 806736
+    },
+    {
+      "action": "learn",
+      "label": "Scepter of Fire: 10 s Inferno with explosions at 4.9 s and 9.8 s",
+      "actor": "caster",
+      "spell": 706860
+    },
+    {
+      "action": "spell_mod_mutant",
+      "label": "Force the caster's Inferno roll: 50% x (1 + 10) is above 100%",
+      "actor": "caster",
+      "spell": 806736,
+      "op": 18,
+      "percent": 1000
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 807533,
+      "stacks": 3
+    },
+    {
+      "action": "set_health",
+      "actor": "ally",
+      "value": 30000,
+      "maximum": 30000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the caster is at full health",
+      "actor": "caster",
+      "metric": "health_pct",
+      "min": 100
+    },
+    {
+      "action": "cast",
+      "label": "Critical Ember Touch on the full-health ally",
+      "actor": "caster",
+      "spell": 572894,
+      "target": "ally"
+    },
+    {
+      "action": "wait",
+      "label": "Let the heal land and its proc resolve",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the caster's Ember Touch on the ally is critical",
+      "actor": "caster",
+      "metric": "spell_heal_count",
+      "spell": 572894,
+      "target": "ally",
+      "critical": true,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the critical heal on the full-health ally is all overheal",
+      "actor": "caster",
+      "metric": "spell_effective_heal_total",
+      "spell": 572894,
+      "target": "ally",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the critical heal creates one Inferno",
+      "actor": "caster",
+      "metric": "spell_cast_count",
+      "spell": 807944,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the ally is engulfed by the caster's Inferno",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 807944,
+      "caster": "caster",
+      "equals": 1
+    },
+    {
+      "action": "wait",
+      "label": "6.5 s after the cast, past the 4.9 s explosion",
+      "ms": 4900
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the 4.9 s explosion is critical on the ally",
+      "actor": "caster",
+      "metric": "spell_heal_count",
+      "spell": 806742,
+      "target": "ally",
+      "critical": true,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The 4.9 s explosion renews no Inferno",
+      "actor": "caster",
+      "metric": "spell_cast_count",
+      "spell": 807944,
+      "equals": 1
+    },
+    {
+      "action": "wait",
+      "label": "13 s after the cast, past the 9.8 s explosion and the end of the 10 s Inferno",
+      "ms": 6500
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the 9.8 s explosion, after the 5 s gate, is critical on the ally",
+      "actor": "caster",
+      "metric": "spell_heal_count",
+      "spell": 806742,
+      "target": "ally",
+      "critical": true,
+      "equals": 2
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: every explosion is all overheal",
+      "actor": "caster",
+      "metric": "spell_effective_heal_total",
+      "spell": 806742,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "The 9.8 s critical explosion on the full-health group creates or refreshes no Inferno",
+      "actor": "caster",
+      "metric": "spell_cast_count",
+      "spell": 807944,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The first Inferno ended and was not renewed",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 807944,
+      "caster": "caster",
+      "equals": 0
+    }
+  ]
+}
