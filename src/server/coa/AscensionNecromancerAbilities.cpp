@@ -89,7 +89,7 @@ void Virulency(Player* player, Unit* target)
         Aura* aura = application->GetBase();
         if (aura->GetCasterGUID() != player->GetGUID() || !Disease(aura->GetSpellInfo()))
             continue;
-        aura->RefreshDuration();
+        RefreshDisease(aura);
         DiseaseSnapshot saved = {aura->GetId(),
                                  aura->GetStackAmount(),
                                  aura->GetDuration(),
