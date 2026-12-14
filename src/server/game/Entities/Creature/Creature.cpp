@@ -17,6 +17,7 @@
 
 #include "Creature.h"
 #include "AscensionBattlegroundCombat.h"
+#include "AscensionDreamwayExit.h"
 #include "DungeonHealth.h"
 #include "BattlegroundMgr.h"
 #include "CellImpl.h"
@@ -2215,6 +2216,9 @@ bool Creature::CanStartAttack(Unit const* who, bool force) const
     if (!force)
     {
         if (!_IsTargetAcceptable(who))
+            return false;
+
+        if (AscensionDreamwayExit::IgnoredByMonster(this, who))
             return false;
 
         // Totems never pull proximity aggro; they are only attacked in response

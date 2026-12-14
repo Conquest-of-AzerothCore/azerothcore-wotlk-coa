@@ -336,6 +336,7 @@ void AddSC_AscensionPrimalistRylaksBite();
 void AddSC_AscensionPrimalistRylaksBlessing();
 void AddSC_AscensionPrimalistWildheart();
 void AddSC_AscensionPrimalistDreamslip();
+void AddSC_AscensionPrimalistDreamway();
 void AddSC_AscensionPrimalistDouse();
 void AddSC_AscensionProvisionsSeating();
 void AddSC_AscensionPrimalistNeptulonWrath();
@@ -656,6 +657,7 @@ void AddCoAScripts()
     AddSC_AscensionPrimalistRylaksBlessing();
     AddSC_AscensionPrimalistWildheart();
     AddSC_AscensionPrimalistDreamslip();
+    AddSC_AscensionPrimalistDreamway();
     AddSC_AscensionPrimalistDouse();
     AddSC_AscensionProvisionsSeating();
     AddSC_AscensionPrimalistNeptulonWrath();
