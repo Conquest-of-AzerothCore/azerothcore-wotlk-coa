@@ -6,6 +6,7 @@
 #include "SpellAuras.h"
 #include "SpellMgr.h"
 #include "SpellScript.h"
+#include <algorithm>
 
 namespace
 {
@@ -199,6 +200,36 @@ class aura_ascension_bloodmage_thirst_rage : public AuraScript
     }
 };
 
+class aura_ascension_replenishment_keeps_pending_tick : public AuraScript
+{
+    PrepareAuraScript(aura_ascension_replenishment_keeps_pending_tick);
+
+    int32 pendingTickTimer = 0;
+
+    void CapturePendingTickBeforeRefresh(AuraEffect const* effect, bool&, int32&)
+    {
+        pendingTickTimer = GetAura()->IsAppliedOnTarget(GetUnitOwner()->GetGUID()) ?
+            effect->GetPeriodicTimer() : 0;
+    }
+
+    void RestorePendingTickAfterRefresh(AuraEffect const* effect, AuraEffectHandleModes)
+    {
+        AuraEffect* periodic = GetEffect(effect->GetEffIndex());
+        if (periodic && pendingTickTimer > 0)
+            periodic->SetPeriodicTimer(std::min(pendingTickTimer, periodic->GetAmplitude()));
+        pendingTickTimer = 0;
+    }
+
+    void Register() override
+    {
+        DoEffectCalcPeriodic += AuraEffectCalcPeriodicFn(
+            aura_ascension_replenishment_keeps_pending_tick::CapturePendingTickBeforeRefresh, EFFECT_0, SPELL_AURA_ANY);
+        AfterEffectApply += AuraEffectApplyFn(
+            aura_ascension_replenishment_keeps_pending_tick::RestorePendingTickAfterRefresh, EFFECT_0, SPELL_AURA_ANY,
+            AURA_EFFECT_HANDLE_REAPPLY);
+    }
+};
+
 class stormbringer_superconductor : public AllSpellScript
 {
 public:
@@ -227,5 +258,6 @@ void AddSC_AscensionResourceTalents()
     RegisterSpellScript(aura_ascension_resource_talent);
     RegisterSpellScript(aura_ascension_resource_talent_refresh);
     RegisterSpellScript(aura_ascension_bloodmage_thirst_rage);
+    RegisterSpellScript(aura_ascension_replenishment_keeps_pending_tick);
     new stormbringer_superconductor();
 }
