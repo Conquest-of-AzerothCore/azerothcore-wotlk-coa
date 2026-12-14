@@ -603,6 +603,21 @@ class RunnerTests(unittest.TestCase):
             with self.subTest(owner=owner), self.assertRaisesRegex(ValueError, 'owner needs a player'):
                 run.validate(self.scenario)
 
+    def test_gameobject_uses_take_an_optional_boolean_nearest(self):
+        for step in ({'action': 'use_gameobject', 'actor': 'caster', 'entry': 9000117, 'owner': 'caster'},
+                     {'action': 'use_nearby_gameobject', 'actor': 'caster', 'entry': 9000117}):
+            for nearest in (True, False):
+                scenario = copy.deepcopy(self.scenario)
+                scenario['steps'].append({**step, 'nearest': nearest})
+                with self.subTest(action=step['action'], nearest=nearest):
+                    self.assertIs(run.validate(scenario), scenario)
+            for nearest in (1, 'yes', None):
+                scenario = copy.deepcopy(self.scenario)
+                scenario['steps'].append({**step, 'nearest': nearest})
+                with self.subTest(action=step['action'], nearest=nearest), \
+                        self.assertRaisesRegex(ValueError, 'nearest must be boolean'):
+                    run.validate(scenario)
+
     def test_hook_fish_takes_a_player_and_an_optional_distance(self):
         step = {'action': 'hook_fish', 'actor': 'caster'}
         self.scenario['steps'].append(step)

@@ -91,6 +91,7 @@
 #include "AscensionSpecialization.h"
 #include "AscensionSpellProgressionData.h"
 #include "AscensionTalentReplacementData.h"
+#include "AscensionTrainerProficiency.h"
 #include "AscensionTaughtAbilityData.h"
 #include "AscensionPooledVitality.h"
 #include "AscensionCreaturePreset.h"
@@ -11980,6 +11981,12 @@ public:
         return GetProfessionExpansion(prof.skillId) <= player->GetSession()->Expansion();
     }
 
+    static bool IsOffered(Player const* player, ScrollProfession const& prof)
+    {
+        return IsWithinSessionExpansion(player, prof) &&
+            !AscensionTrainerProficiency::WithholdsProfession(player, prof.skillId);
+    }
+
     bool OnUse(Player* player, Item* item, SpellCastTargets const&) override
     {
         if (!player || !item)
@@ -11989,7 +11996,7 @@ public:
         for (uint32 i = 0; i < std::extent<decltype(kProfessions)>::value; ++i)
         {
             ScrollProfession const& prof = kProfessions[i];
-            if (!IsWithinSessionExpansion(player, prof))
+            if (!IsOffered(player, prof))
                 continue;
 
             std::string label = prof.name;
@@ -12017,7 +12024,7 @@ public:
             return;
 
         ScrollProfession const& prof = kProfessions[action];
-        if (!IsWithinSessionExpansion(player, prof))
+        if (!IsOffered(player, prof))
             return;
 
         if (!player->HasSkill(prof.skillId))
