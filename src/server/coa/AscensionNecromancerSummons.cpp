@@ -6,6 +6,7 @@
 #include "Creature.h"
 #include "DBCStores.h"
 #include "MotionMaster.h"
+#include "MoveSpline.h"
 #include "ObjectAccessor.h"
 #include "ObjectMgr.h"
 #include "Opcodes.h"
@@ -741,7 +742,7 @@ class npc_ascension_necromancer : public ScriptedAI
             break;
         case 50078:
             me->GetMotionMaster()->MoveJump(target->GetPosition(), 24.0f, 8.0f);
-            _events.RescheduleEvent(6, 500ms);
+            _events.RescheduleEvent(6, std::max(500ms, Milliseconds(me->movespline->Duration())));
             break;
         case 500650:
         {
