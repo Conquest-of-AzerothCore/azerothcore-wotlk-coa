@@ -1,5 +1,7 @@
 /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
 
+#include "AllBattlegroundScript.h"
+#include "ArenaSeasonMgr.h"
 #include "Battleground.h"
 #include "HeroCallBoardPvpChallengesPolicy.h"
 #include "Player.h"
@@ -78,13 +80,40 @@ namespace
         killer->UpdatePlayerSetting(SETTING_SOURCE, SETTING_CLASS_MASK, AddClass(mask, victimClass));
         killer->KilledMonsterCredit(CREDIT_CLASS);
     }
+
+    bool CountsTowardWinStreak(Battleground const* battleground)
+    {
+        return battleground->isBattleground() && !battleground->IsWargame();
+    }
+
+    void RecordMatchOutcome(Player* player, MatchOutcome outcome)
+    {
+        if (!QuestIncomplete(player, QUEST_WIN_STREAK))
+            return;
+
+        uint32 const current = player->GetPlayerSetting(SETTING_SOURCE, SETTING_WIN_STREAK).value;
+        uint32 const streak = NextWinStreak(current, outcome);
+        if (streak >= WIN_STREAK_TARGET)
+        {
+            player->KilledMonsterCredit(CREDIT_WIN_STREAK);
+            player->UpdatePlayerSetting(SETTING_SOURCE, SETTING_WIN_STREAK, 0);
+            return;
+        }
+
+        player->UpdatePlayerSetting(SETTING_SOURCE, SETTING_WIN_STREAK, streak);
+    }
+
+    bool RatedArenaQuest(uint32 questId)
+    {
+        return questId == QUEST_RATED_1V1 || questId == QUEST_RATED_2V2;
+    }
 }
 
 class HeroCallBoardPvpPlayers final : public PlayerScript
 {
 public:
     HeroCallBoardPvpPlayers() : PlayerScript("HeroCallBoardPvpPlayers",
-        { PLAYERHOOK_ON_PVP_KILL, PLAYERHOOK_ON_PLAYER_QUEST_ACCEPT }) { }
+        { PLAYERHOOK_ON_PVP_KILL, PLAYERHOOK_ON_PLAYER_QUEST_ACCEPT, PLAYERHOOK_CAN_TAKE_QUEST }) { }
 
     void OnPlayerPVPKill(Player* killer, Player* killed) override
     {
@@ -96,10 +125,47 @@ public:
     {
         if (quest->GetQuestId() == QUEST_CLASSES)
             player->UpdatePlayerSetting(SETTING_SOURCE, SETTING_CLASS_MASK, 0);
+        else if (quest->GetQuestId() == QUEST_WIN_STREAK)
+            player->UpdatePlayerSetting(SETTING_SOURCE, SETTING_WIN_STREAK, 0);
+    }
+
+    bool OnPlayerCanTakeQuest(Player const* /*player*/, Quest const* quest) override
+    {
+        return !RatedArenaQuest(quest->GetQuestId())
+            || sArenaSeasonMgr->GetSeasonState() != ARENA_SEASON_STATE_DISABLED;
+    }
+};
+
+class HeroCallBoardPvpBattlegrounds final : public AllBattlegroundScript
+{
+public:
+    HeroCallBoardPvpBattlegrounds() : AllBattlegroundScript("HeroCallBoardPvpBattlegrounds",
+        { ALLBATTLEGROUNDHOOK_ON_BATTLEGROUND_END_REWARD,
+          ALLBATTLEGROUNDHOOK_ON_BATTLEGROUND_REMOVE_PLAYER_AT_LEAVE }) { }
+
+    void OnBattlegroundEndReward(Battleground* battleground, Player* player, TeamId winner) override
+    {
+        if (uint32 const credit = ArenaParticipationCredit(MatchOf(battleground)))
+        {
+            player->KilledMonsterCredit(credit);
+            return;
+        }
+
+        if (!CountsTowardWinStreak(battleground) || winner == TEAM_NEUTRAL)
+            return;
+
+        RecordMatchOutcome(player, player->GetBgTeamId() == winner ? MatchOutcome::Won : MatchOutcome::Lost);
+    }
+
+    void OnBattlegroundRemovePlayerAtLeave(Battleground* battleground, Player* player) override
+    {
+        if (CountsTowardWinStreak(battleground) && battleground->GetStatus() != STATUS_WAIT_LEAVE)
+            RecordMatchOutcome(player, MatchOutcome::LeftEarly);
     }
 };
 
 void AddHeroCallBoardPvpChallengeScripts()
 {
     new HeroCallBoardPvpPlayers();
+    new HeroCallBoardPvpBattlegrounds();
 }
