@@ -826,9 +826,9 @@
     },
     {
       "aura": 706220,
-      "name": "Terrasmash (off-hand 30% proc rate)",
-      "tooltip": "Damage dealt by your off hand weapon now has a $h% chance to launch a |cffffffffGeode|r at the enemy.@s:804002:0@",
-      "chance_token": "$h",
+      "name": "Terrasmash (off-hand 60% proc rate)",
+      "tooltip": "Damage dealt by your off hand weapon now has a 60% chance to launch a |cffffffffGeode|r at the enemy.@s:804002:0@",
+      "chance_token": "60%",
       "band": true,
       "baseline": true,
       "residual_target": 0.001,
@@ -844,7 +844,7 @@
       "proc_spell": 804002,
       "events_per_proc": 1,
       "proc_spell_source": "706220 Effect[0] aura 42 SPELL_AURA_PROC_TRIGGER_SPELL EffectTriggerSpell 804002 (Geode; Spell.dbc). Mountain King weapon set equips dual 2028 Hammer (2400 ms); trial_hand 1 counts landed off-hand hits only.",
-      "handler": "data/sql/updates/pending_db_world/rev_1789904506505340400.sql:7 sets spell_proc 706220 (ProcFlags 8388608 PROC_FLAG_DONE_OFFHAND_ATTACK, SpellTypeMask 1, SpellPhaseMask 2 HIT, HitMask 3, AttributesMask 2, DisableEffectsMask 4, Chance 30 = $h, Cooldown 0) + aura_ascension_primalist_direct_damage (src/server/coa/AscensionPrimalistGuidance.cpp:40-63, checks direct non-DOT damage > 0 on hostile target). Paired with mh_no_proc negative control proving main-hand swings never trigger 804002. Reference search 2026-11-27: ~/Projects/coa-log-history/coa-history (186 indexed logs, Primalist positive controls 803138 Geode Barrage 16671 hits, 804002 Geode 6030 hits, 520841 Soothing Touch 15 casts, 805107 Earthmother's Binding 10 casts / 807858 243 splits, 504784 Thorns 2 applies / 2 broken_spell / 1 tick) and ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern.",
+      "handler": "data/sql/updates/pending_db_world/rev_1789904506505340400.sql:7 sets spell_proc 706220 (ProcFlags 8388608 PROC_FLAG_DONE_OFFHAND_ATTACK, SpellTypeMask 1, SpellPhaseMask 2 HIT, HitMask 3, AttributesMask 2, DisableEffectsMask 4, Cooldown 0); rev_20261214_13229_coa_terrasmash_proc_chance.sql sets its Chance 60 (Spell.dbc ProcChance 30) and streams the Description with the literal 60% in place of $h. Owner ruling, 2026-12-14 (#13229): 60%, from the live patch of 20-22 August 2026 (kami-labs.fr article published 2026-08-23, from the Ascension Discord changelog): \"Terrasmash now has a 60% chance to proc up from 30%.\" + aura_ascension_primalist_direct_damage (src/server/coa/AscensionPrimalistGuidance.cpp:40-63, checks direct non-DOT damage > 0 on hostile target). Paired with mh_no_proc negative control proving main-hand swings never trigger 804002. Reference search 2026-11-27: ~/Projects/coa-log-history/coa-history (186 indexed logs, Primalist positive controls 803138 Geode Barrage 16671 hits, 804002 Geode 6030 hits, 520841 Soothing Touch 15 casts, 805107 Earthmother's Binding 10 casts / 807858 243 splits, 504784 Thorns 2 applies / 2 broken_spell / 1 tick) and ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern.",
       "dbc": {
         "706220": {
           "ProcChance": 30,
@@ -860,7 +860,7 @@
           "HitMask": 3,
           "AttributesMask": 2,
           "DisableEffectsMask": 4,
-          "Chance": 30,
+          "Chance": 60,
           "Cooldown": 0
         }
       },
@@ -38949,7 +38949,7 @@
       "kind": "metric_delta",
       "variant": "mh_no_proc",
       "label_suffix": "mh_no_proc",
-      "quote": "Damage dealt by your off hand weapon now has a $h% chance to launch a Geode at the enemy.",
+      "quote": "Damage dealt by your off hand weapon now has a 60% chance to launch a Geode at the enemy.",
       "trigger_spell": 15601,
       "gate_spell": 706220,
       "target": "caster",

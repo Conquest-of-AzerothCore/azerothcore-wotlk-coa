@@ -6,7 +6,9 @@ A `procs` entry of the class file describes one proc aura:
 |---|---|
 | `aura`, `name` | the proc aura and its `SpellName[enUS]` |
 | `tooltip` | its `Description[enUS]`, copied verbatim from the client DBC |
-| `chance_token` | the `$h` or `$<id>h` token of the tooltip that shows the chance |
+| `chance_token` | the `$h` or `$<id>h` token of the tooltip that shows the chance, or the literal `<n>%` a tooltip |
+| | prints before ` chance` in its place (a streamed text that states a ruled chance, ADR 1706): `<n>` is then the |
+| | expected chance |
 | `trigger` | `{"action": "attack", "spell": 0}` for auto attacks, `{"action": "cast", "spell": <rank>}` for a cast at |
 | | `dummy`, with `"target": "ally"` for a cast at a second player, with `"target": "self"` for a self cast (no explicit |
 | | target; the spell must name no enemy or ally target, and the trials are its completed casts `trial_casts` or the |

@@ -5011,12 +5011,23 @@
   },
   {
     "spell": 706220,
-    "clause": "Damage dealt by your off hand weapon now has a $h% chance to launch a Geode at the enemy.",
+    "clause": "Damage dealt by your off hand weapon now has a 60% chance to launch a Geode at the enemy.",
     "labels": [
       "706220 proc_rate",
       "706220 behaviour_metric_delta mh_no_proc"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "dbc_clause": "Damage dealt by your off hand weapon now has a $h% chance to launch a Geode at the enemy.",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261214_13229_coa_terrasmash_proc_chance.sql",
+      "commit": null,
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner ruling, 2026-12-14 (#13229): Terrasmash procs at 60%, from the live patch of 20-22 August 2026 (kami-labs.fr, published 2026-08-23): \"Terrasmash now has a 60% chance to proc up from 30%.\" Spell.dbc ProcChance stays 30; spell_proc Chance is 60 and the text shows the literal 60%.",
+      "spell": 706220,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 706220,
@@ -5027,7 +5038,17 @@
       "706220 behaviour_metric_delta geode_sp_damage",
       "706220 behaviour_metric_delta geode_sp_magic_aura"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261214_13229_coa_terrasmash_proc_chance.sql",
+      "commit": null,
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner ruling, 2026-12-14 (#13229): Terrasmash procs at 60%, from the live patch of 20-22 August 2026 (kami-labs.fr, published 2026-08-23): \"Terrasmash now has a 60% chance to proc up from 30%.\" Spell.dbc ProcChance stays 30; spell_proc Chance is 60 and the text shows the literal 60%.",
+      "spell": 706220,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 706220,
@@ -5035,7 +5056,17 @@
     "labels": [
       "706220 behaviour_metric_delta geode_rage"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261214_13229_coa_terrasmash_proc_chance.sql",
+      "commit": null,
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner ruling, 2026-12-14 (#13229): Terrasmash procs at 60%, from the live patch of 20-22 August 2026 (kami-labs.fr, published 2026-08-23): \"Terrasmash now has a 60% chance to proc up from 30%.\" Spell.dbc ProcChance stays 30; spell_proc Chance is 60 and the text shows the literal 60%.",
+      "spell": 706220,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 706338,
