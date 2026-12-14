@@ -54,6 +54,13 @@ class spell_ascension_primal_rush_pet : public SpellScript
         return GetCaster()->IsPlayer() && GetCaster()->getClass() == CLASS_WILDWALKER;
     }
 
+    SpellCastResult CheckRoot()
+    {
+        if (GetCaster()->HasUnitState(UNIT_STATE_ROOT))
+            return SPELL_FAILED_ROOTED;
+        return SPELL_CAST_OK;
+    }
+
     void RushPet(SpellEffIndex)
     {
         Player* player = GetCaster()->ToPlayer();
@@ -71,6 +78,7 @@ class spell_ascension_primal_rush_pet : public SpellScript
 
     void Register() override
     {
+        OnCheckCast += SpellCheckCastFn(spell_ascension_primal_rush_pet::CheckRoot);
         OnEffectLaunch += SpellEffectFn(spell_ascension_primal_rush_pet::RushPet, EFFECT_1,
             SPELL_EFFECT_CHARGE_DEST);
     }
