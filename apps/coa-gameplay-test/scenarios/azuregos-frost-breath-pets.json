@@ -1,0 +1,120 @@
+{
+  "schema": 1,
+  "name": "Azuregos: his Freezing Breath hits a pet, stacks its slow and freezes it only at six stacks",
+  "contract": [
+    "The Frost Breath cone (21099) is stripped of its stun on every unit it hits, so a pet is not frozen at the first tick.",
+    "The six pulses of Freezing Breath count pets and guardians: 2119110 stacks on the pet and Frozen Solid (2119111) lands at six."
+  ],
+  "timeout_ms": 120000,
+  "location": {
+    "map": 1,
+    "x": 2600.0,
+    "y": -5990.0,
+    "z": 104.0
+  },
+  "players": [
+    {
+      "id": "owner",
+      "race": 1,
+      "class": 9,
+      "level": 60,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000,
+      "spell_hit_rating": 10000
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "learn",
+      "actor": "owner",
+      "spell": 688
+    },
+    {
+      "action": "set_health",
+      "actor": "owner",
+      "value": 500000000,
+      "maximum": 500000000
+    },
+    {
+      "action": "set_power",
+      "actor": "owner",
+      "power": 0,
+      "value": 2000
+    },
+    {
+      "action": "cast",
+      "actor": "owner",
+      "spell": 688
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Imp is out",
+      "actor": "owner",
+      "metric": "pet_entry",
+      "equals": 416,
+      "within_ms": 15000
+    },
+    {
+      "action": "set_health",
+      "actor": "owner",
+      "pet": true,
+      "value": 500000000,
+      "maximum": 500000000
+    },
+    {
+      "action": "summon",
+      "actor": "owner",
+      "entry": 64601,
+      "as": "boss",
+      "distance": 4
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "attack",
+      "actor": "owner",
+      "target": "boss",
+      "pet": true
+    },
+    {
+      "action": "assert",
+      "label": "The pet's slow stacks up to five under the breath",
+      "actor": "owner",
+      "metric": "pet_aura_stacks",
+      "spell": 2119110,
+      "min": 5,
+      "within_ms": 40000
+    },
+    {
+      "action": "assert",
+      "label": "The breath leaves no stun on the pet",
+      "actor": "owner",
+      "metric": "pet_aura_stacks",
+      "spell": 21099,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: not frozen at five stacks",
+      "actor": "owner",
+      "metric": "pet_aura_stacks",
+      "spell": 2119111,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "The sixth stack freezes the pet solid",
+      "actor": "owner",
+      "metric": "pet_aura_stacks",
+      "spell": 2119111,
+      "min": 1,
+      "within_ms": 3000
+    }
+  ]
+}

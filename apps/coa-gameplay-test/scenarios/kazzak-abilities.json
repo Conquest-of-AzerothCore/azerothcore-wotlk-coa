@@ -1,11 +1,11 @@
 {
-  "schema": 1,
-  "name": "Kazzak never goes berserk and heals when a player dies under a dispellable Twisted Reflection",
+  "schema": 2,
+  "name": "Kazzak goes berserk at ten minutes, not before, and heals when a player dies under a dispellable Twisted Reflection",
   "contract": [
-    "boss_kazzak_coa has no enrage: he does not gain Berserk (26662) at three minutes or later; Twisted Reflection (2119208) is a Magic",
+    "boss_kazzak_coa gains Berserk (26662) ten minutes into combat and not at three or five; Twisted Reflection (2119208) is a Magic",
     "debuff a dispel removes, and Kazzak heals up to 50,000 when the player dies while still under it."
   ],
-  "timeout_ms": 420000,
+  "timeout_ms": 780000,
   "location": {
     "map": 0,
     "x": -11662.0,
@@ -321,7 +321,7 @@
     },
     {
       "action": "assert",
-      "label": "No berserk 185 seconds in",
+      "label": "CONTROL: no berserk 185 seconds in",
       "actor": "boss",
       "metric": "aura",
       "spell": 26662,
@@ -333,11 +333,32 @@
     },
     {
       "action": "assert",
-      "label": "No berserk 330 seconds in",
+      "label": "CONTROL: no berserk 330 seconds in",
       "actor": "boss",
       "metric": "aura",
       "spell": 26662,
       "equals": 0
+    },
+    {
+      "action": "wait",
+      "ms": 240000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: no berserk 570 seconds in",
+      "actor": "boss",
+      "metric": "aura",
+      "spell": 26662,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "He goes berserk at ten minutes",
+      "actor": "boss",
+      "metric": "aura",
+      "spell": 26662,
+      "min": 1,
+      "within_ms": 60000
     }
   ]
 }
