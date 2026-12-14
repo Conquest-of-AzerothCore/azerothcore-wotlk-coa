@@ -4891,8 +4891,11 @@
       "quote": "Your Primal Rush now generates $/10;s1 additional Rage.",
       "trigger_spell": 502724,
       "gate_spell": 706165,
-      "target": "caster",
+      "target": "dummy",
       "cast_power": 2000,
+      "relocate_before_trigger": {
+        "dx": -12
+      },
       "phase_power": [
         1,
         0,
@@ -4911,7 +4914,7 @@
       "wait_ms": 1500,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "$/10;s1 = 10 Rage = 100 raw Rage (Spell.dbc 706165 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER MiscValue 3 SPELLMOD_EFFECT1, BasePoints 99 + DieSides 1 = +100 on EffectSpellClassMask[0] 0x4000 matching Primal Rush 502724 SpellFamilyFlags[0] 0x4000; 502724 Effect[0] SPELL_EFFECT_ENERGIZE MiscValue 1 Rage BasePoints 199 + DieSides 1 = 200 raw Rage, ManaCostPercentage 10, cast_power 2000; Wildwalker set 2533 War Maul). Both phases zero Rage with regeneration disabled; cumulative spell_energize_total (502724, power 1) reads 200 after the baseline cast (control) and 500 after learning 706165 and casting again (+300 raw Rage = 200 base + 100 bonus, tol 0 excludes 400 [no effect], 600 [doubled], and 10% off). Reference search 2026-11-27: coa-history spell 706165: 0 events in 186 logs (passive); bindmysoul talents.normalized.json (id 31-87-2-4a) and coabuildhub spells_master_index.json match verbatim; installed /srv/coa/server-data/dbc Spell.dbc governs."
+      "observe_source": "$/10;s1 = 10 Rage = 100 raw Rage (Spell.dbc 706165 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER MiscValue 3 SPELLMOD_EFFECT1, BasePoints 99 + DieSides 1 = +100 on EffectSpellClassMask[0] 0x4000 matching Primal Rush 502724 SpellFamilyFlags[0] 0x4000; 502724 Effect[0] SPELL_EFFECT_ENERGIZE MiscValue 1 Rage BasePoints 199 + DieSides 1 = 200 raw Rage, ManaCostPercentage 10, cast_power 2000; Wildwalker set 2533 War Maul). Primal Rush grants this amount once per enemy hit (owner ruling, 2026-12-14, Primalist ADR 0026), so each cast is aimed at the dummy after moving the caster 12 yd back, which leaves the dummy 15 yd ahead in the 20 yd line for both casts (Blessed by the Earth primal_rush_grant layout, whose ally arm counts that hit in both phases). Both phases zero Rage with regeneration disabled; cumulative spell_energize_total (502724, power 1) reads 200 after the baseline cast (control) and 500 after learning 706165 and casting again (+300 raw Rage = 200 base + 100 bonus, tol 0 excludes 400 [no effect], 600 [doubled], and 10% off). Reference search 2026-11-27: coa-history spell 706165: 0 events in 186 logs (passive); bindmysoul talents.normalized.json (id 31-87-2-4a) and coabuildhub spells_master_index.json match verbatim; installed /srv/coa/server-data/dbc Spell.dbc governs."
     },
     {
       "spell": 706203,
@@ -28761,17 +28764,17 @@
     },
     {
       "spell": 502724,
-      "name": "Primal Rush (generates 20 Rage)",
+      "name": "Primal Rush (generates 20 Rage per enemy hit)",
       "kind": "metric_delta",
       "variant": "rage_gain",
       "label_suffix": "rage_gain",
       "quote": "Generates $/10;s1 Rage.",
       "trigger_spell": 502724,
-      "target": "caster",
+      "target": "dummy",
       "cast_in_before": false,
       "cast_power": 1000,
       "relocate_before_trigger": {
-        "dx": -20
+        "dx": -12
       },
       "metric": "spell_energize_total",
       "fields": {
@@ -28784,7 +28787,7 @@
       "wait_ms": 1500,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "$/10;s1 = 20 Rage = 200 raw Rage (Spell.dbc 502724 Effect[0] SPELL_EFFECT_ENERGIZE, MiscValue 1 POWER_RAGE, BasePoints 199 + DieSides 1 = 200). Reads spell_energize_total of 502724 (power 1): 0 in uncast control -> 200 after casting 502724 (tol 0, excludes 0 and 400). Reference search 2026-11-27: coa-history 502724 has 407 SPELL_ENERGIZE events (min 20, max 30 with Rage talents); see rush_displacement."
+      "observe_source": "$/10;s1 = 20 Rage = 200 raw Rage (Spell.dbc 502724 Effect[0] SPELL_EFFECT_ENERGIZE, MiscValue 1 POWER_RAGE, BasePoints 199 + DieSides 1 = 200), granted once per enemy hit (owner ruling, 2026-12-14, Primalist ADR 0026; a cast that hits no enemy grants 0). The caster is moved 12 yd back so the dummy stands 15 yd ahead in the 20 yd line and is the only enemy hit (Blessed by the Earth primal_rush_grant layout). Reads spell_energize_total of 502724 (power 1): 0 in uncast control -> 200 after casting 502724 (tol 0, excludes 0 [no enemy credited] and 400). Reference search 2026-11-27: coa-history 502724 has 407 SPELL_ENERGIZE events (min 20, max 30 with Rage talents); see rush_displacement. Per-enemy counts 0, 1 and 3 and the 100 Rage cap: primalist-primal-rush-rage-per-enemy-14984."
     },
     {
       "spell": 503264,

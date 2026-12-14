@@ -32,6 +32,7 @@ never renumbered once published. Decisions that bind every class stay in `docs/a
 | [0023](0023-owner-rulings-pet-lithic-lance-primal-rush-and-mend-scaling.md) | Owner rulings: pet, Lithic Lance, Primal Rush and Mend Animal Spirit scaling | accepted |
 | [0024](0024-owner-ruling-hand-of-a-god-follows-its-dbc-mask.md) | Owner ruling: Hand of a God follows its DBC mask | accepted, supersedes PR #15121 |
 | [0025](0025-owner-ruling-primalist-parry-rating-from-strength.md) | Owner ruling: parry rating from 25% of Strength (818049) | accepted |
+| [0026](0026-owner-ruling-primal-rush-rage-per-enemy-hit.md) | Owner ruling: Primal Rush grants its Rage once per enemy hit | accepted |
 
 ## Count of record
 

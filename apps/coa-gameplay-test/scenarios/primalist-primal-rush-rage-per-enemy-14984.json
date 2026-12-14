@@ -1,0 +1,492 @@
+{
+  "schema": 1,
+  "name": "Primal Rush grants its Rage once per enemy hit (#14984)",
+  "contract": [
+    "Owner ruling, 2026-12-14: Primal Rush gives Rage for each enemy it hits. Primal Rush 502724 Effect[0]",
+    "SPELL_EFFECT_ENERGIZE (30) on TARGET_UNIT_CASTER, MiscValue 1 Rage, BasePoints 199 + DieSides 1 = 200 tenths",
+    "= 20 Rage (Spell.dbc); Effect[2] SPELL_EFFECT_SCHOOL_DAMAGE on TARGET_UNIT_CONE_ENEMY_24. The chain script",
+    "now prevents the flat self energize and grants the Effect[0] amount once per enemy the damage effect hits.",
+    "Three stationary Harvest Golems (36) stand on +x at 5, 10 and 16 yd (struck along the line in",
+    "primalist-rush-passing-targets-5032 and conformance 502724 enemies_in_line) and one at 5 yd on -x. The caster",
+    "is teleported back to the start before each cast and only its facing changes: +y hits none, -x hits the",
+    "single golem, +x hits the three. spell_damage_count per golem proves the hit count of every cast.",
+    "Expected spell_energize_total of 502724: 0, 200, 600 (20 Rage x 0, 1, 3). Broken (flat energize): 200 in",
+    "every case. Max Rage is 1000 tenths (Unit::GetCreatePowers POWER_RAGE); from 900 the 600 nominal gain stops at",
+    "1000. spell_hit_rating 100000 removes spell misses; regeneration is off so Rage only moves by energize."
+  ],
+  "timeout_ms": 90000,
+  "players": [
+    {
+      "id": "primalist",
+      "race": 1,
+      "class": 31,
+      "level": 60,
+      "spell_hit_rating": 100000,
+      "allow_regeneration": false
+    }
+  ],
+  "creatures": [
+    {
+      "id": "line_near",
+      "owner": "primalist",
+      "entry": 36,
+      "level": 60,
+      "health": 500000,
+      "dx": 5,
+      "dy": 0,
+      "stationary": true
+    },
+    {
+      "id": "line_mid",
+      "owner": "primalist",
+      "entry": 36,
+      "level": 60,
+      "health": 500000,
+      "dx": 10,
+      "dy": 0,
+      "stationary": true
+    },
+    {
+      "id": "line_far",
+      "owner": "primalist",
+      "entry": 36,
+      "level": 60,
+      "health": 500000,
+      "dx": 16,
+      "dy": 0,
+      "stationary": true
+    },
+    {
+      "id": "opposite",
+      "owner": "primalist",
+      "entry": 36,
+      "level": 60,
+      "health": 500000,
+      "dx": -5,
+      "dy": 0,
+      "stationary": true
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "learn",
+      "actor": "primalist",
+      "spell": 502724
+    },
+    {
+      "action": "assert",
+      "label": "Fixture: maximum Rage is 1000 tenths (100 Rage)",
+      "actor": "primalist",
+      "metric": "max_power",
+      "power": 1,
+      "equals": 1000
+    },
+    {
+      "action": "teleport",
+      "actor": "primalist",
+      "map": 0,
+      "x": -9617.06,
+      "y": -288.949,
+      "z": 57.3053,
+      "o": 1.5708
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "primalist",
+      "spell": 502724
+    },
+    {
+      "action": "set_power",
+      "actor": "primalist",
+      "power": 1,
+      "value": 0
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_energize_total",
+      "spell": 502724,
+      "power": 1,
+      "save_as": "none_base"
+    },
+    {
+      "action": "cast",
+      "actor": "primalist",
+      "spell": 502724
+    },
+    {
+      "action": "assert",
+      "label": "No enemy in the line: Primal Rush is cast",
+      "actor": "primalist",
+      "metric": "cast_failure",
+      "spell": 502724,
+      "equals": 0
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "No enemy in the line: line_near has taken 0 Primal Rush hit(s)",
+      "actor": "primalist",
+      "metric": "spell_damage_count",
+      "spell": 502724,
+      "target": "line_near",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "No enemy in the line: line_mid has taken 0 Primal Rush hit(s)",
+      "actor": "primalist",
+      "metric": "spell_damage_count",
+      "spell": 502724,
+      "target": "line_mid",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "No enemy in the line: line_far has taken 0 Primal Rush hit(s)",
+      "actor": "primalist",
+      "metric": "spell_damage_count",
+      "spell": 502724,
+      "target": "line_far",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "No enemy in the line: opposite has taken 0 Primal Rush hit(s)",
+      "actor": "primalist",
+      "metric": "spell_damage_count",
+      "spell": 502724,
+      "target": "opposite",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "No enemy hit: Primal Rush grants no Rage",
+      "actor": "primalist",
+      "metric": "spell_energize_total",
+      "spell": 502724,
+      "power": 1,
+      "relative_to": "none_base",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "No enemy hit: Rage stays at 0",
+      "actor": "primalist",
+      "metric": "power",
+      "power": 1,
+      "equals": 0
+    },
+    {
+      "action": "teleport",
+      "actor": "primalist",
+      "map": 0,
+      "x": -9617.06,
+      "y": -288.949,
+      "z": 57.3053,
+      "o": 3.14159
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "primalist",
+      "spell": 502724
+    },
+    {
+      "action": "set_power",
+      "actor": "primalist",
+      "power": 1,
+      "value": 0
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_energize_total",
+      "spell": 502724,
+      "power": 1,
+      "save_as": "one_base"
+    },
+    {
+      "action": "cast",
+      "actor": "primalist",
+      "spell": 502724
+    },
+    {
+      "action": "assert",
+      "label": "One enemy in the line: Primal Rush is cast",
+      "actor": "primalist",
+      "metric": "cast_failure",
+      "spell": 502724,
+      "equals": 0
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "One enemy in the line: line_near has taken 0 Primal Rush hit(s)",
+      "actor": "primalist",
+      "metric": "spell_damage_count",
+      "spell": 502724,
+      "target": "line_near",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "One enemy in the line: line_mid has taken 0 Primal Rush hit(s)",
+      "actor": "primalist",
+      "metric": "spell_damage_count",
+      "spell": 502724,
+      "target": "line_mid",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "One enemy in the line: line_far has taken 0 Primal Rush hit(s)",
+      "actor": "primalist",
+      "metric": "spell_damage_count",
+      "spell": 502724,
+      "target": "line_far",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "One enemy in the line: opposite has taken 1 Primal Rush hit(s)",
+      "actor": "primalist",
+      "metric": "spell_damage_count",
+      "spell": 502724,
+      "target": "opposite",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "One enemy hit: Primal Rush grants 20 Rage",
+      "actor": "primalist",
+      "metric": "spell_energize_total",
+      "spell": 502724,
+      "power": 1,
+      "relative_to": "one_base",
+      "equals": 200
+    },
+    {
+      "action": "teleport",
+      "actor": "primalist",
+      "map": 0,
+      "x": -9617.06,
+      "y": -288.949,
+      "z": 57.3053,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "primalist",
+      "spell": 502724
+    },
+    {
+      "action": "set_power",
+      "actor": "primalist",
+      "power": 1,
+      "value": 0
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_energize_total",
+      "spell": 502724,
+      "power": 1,
+      "save_as": "three_base"
+    },
+    {
+      "action": "cast",
+      "actor": "primalist",
+      "spell": 502724
+    },
+    {
+      "action": "assert",
+      "label": "Three enemies in the line: Primal Rush is cast",
+      "actor": "primalist",
+      "metric": "cast_failure",
+      "spell": 502724,
+      "equals": 0
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "Three enemies in the line: line_near has taken 1 Primal Rush hit(s)",
+      "actor": "primalist",
+      "metric": "spell_damage_count",
+      "spell": 502724,
+      "target": "line_near",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "Three enemies in the line: line_mid has taken 1 Primal Rush hit(s)",
+      "actor": "primalist",
+      "metric": "spell_damage_count",
+      "spell": 502724,
+      "target": "line_mid",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "Three enemies in the line: line_far has taken 1 Primal Rush hit(s)",
+      "actor": "primalist",
+      "metric": "spell_damage_count",
+      "spell": 502724,
+      "target": "line_far",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "Three enemies in the line: opposite has taken 1 Primal Rush hit(s)",
+      "actor": "primalist",
+      "metric": "spell_damage_count",
+      "spell": 502724,
+      "target": "opposite",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "Three enemies hit: Primal Rush grants 60 Rage",
+      "actor": "primalist",
+      "metric": "spell_energize_total",
+      "spell": 502724,
+      "power": 1,
+      "relative_to": "three_base",
+      "equals": 600
+    },
+    {
+      "action": "teleport",
+      "actor": "primalist",
+      "map": 0,
+      "x": -9617.06,
+      "y": -288.949,
+      "z": 57.3053,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "primalist",
+      "spell": 502724
+    },
+    {
+      "action": "set_power",
+      "actor": "primalist",
+      "power": 1,
+      "value": 900
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_energize_total",
+      "spell": 502724,
+      "power": 1,
+      "save_as": "cap_base"
+    },
+    {
+      "action": "cast",
+      "actor": "primalist",
+      "spell": 502724
+    },
+    {
+      "action": "assert",
+      "label": "Three enemies from 90 Rage: Primal Rush is cast",
+      "actor": "primalist",
+      "metric": "cast_failure",
+      "spell": 502724,
+      "equals": 0
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "Three enemies from 90 Rage: line_near has taken 2 Primal Rush hit(s)",
+      "actor": "primalist",
+      "metric": "spell_damage_count",
+      "spell": 502724,
+      "target": "line_near",
+      "equals": 2
+    },
+    {
+      "action": "assert",
+      "label": "Three enemies from 90 Rage: line_mid has taken 2 Primal Rush hit(s)",
+      "actor": "primalist",
+      "metric": "spell_damage_count",
+      "spell": 502724,
+      "target": "line_mid",
+      "equals": 2
+    },
+    {
+      "action": "assert",
+      "label": "Three enemies from 90 Rage: line_far has taken 2 Primal Rush hit(s)",
+      "actor": "primalist",
+      "metric": "spell_damage_count",
+      "spell": 502724,
+      "target": "line_far",
+      "equals": 2
+    },
+    {
+      "action": "assert",
+      "label": "Three enemies from 90 Rage: opposite has taken 1 Primal Rush hit(s)",
+      "actor": "primalist",
+      "metric": "spell_damage_count",
+      "spell": 502724,
+      "target": "opposite",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "Three enemies hit from 90 Rage: 60 Rage granted",
+      "actor": "primalist",
+      "metric": "spell_energize_total",
+      "spell": 502724,
+      "power": 1,
+      "relative_to": "cap_base",
+      "equals": 600
+    },
+    {
+      "action": "assert",
+      "label": "Three enemies hit from 90 Rage: Rage stops at the 100 Rage cap",
+      "actor": "primalist",
+      "metric": "power",
+      "power": 1,
+      "equals": 1000
+    }
+  ],
+  "location": {
+    "map": 0,
+    "x": -9617.06,
+    "y": -288.949,
+    "z": 57.3053,
+    "o": 0
+  }
+}

@@ -76,11 +76,28 @@ class spell_ascension_primal_rush_pet : public SpellScript
         pet->GetMotionMaster()->MoveCharge(position.GetPositionX(), position.GetPositionY(), position.GetPositionZ());
     }
 
+    void SkipFlatRage(SpellEffIndex effIndex)
+    {
+        PreventHitDefaultEffect(effIndex);
+    }
+
+    void GrantRagePerEnemyHit(SpellEffIndex)
+    {
+        Unit* caster = GetCaster();
+        Powers const power = Powers(GetSpellInfo()->Effects[EFFECT_0].MiscValue);
+        if (int32 const rage = GetSpell()->CalculateSpellDamage(EFFECT_0, caster); rage > 0)
+            caster->EnergizeBySpell(caster, GetSpellInfo()->Id, uint32(rage), power);
+    }
+
     void Register() override
     {
         OnCheckCast += SpellCheckCastFn(spell_ascension_primal_rush_pet::CheckRoot);
         OnEffectLaunch += SpellEffectFn(spell_ascension_primal_rush_pet::RushPet, EFFECT_1,
             SPELL_EFFECT_CHARGE_DEST);
+        OnEffectHitTarget += SpellEffectFn(spell_ascension_primal_rush_pet::SkipFlatRage, EFFECT_0,
+            SPELL_EFFECT_ENERGIZE);
+        OnEffectHitTarget += SpellEffectFn(spell_ascension_primal_rush_pet::GrantRagePerEnemyHit, EFFECT_2,
+            SPELL_EFFECT_SCHOOL_DAMAGE);
     }
 };
 
