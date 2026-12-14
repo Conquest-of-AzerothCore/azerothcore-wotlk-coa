@@ -1,0 +1,432 @@
+{
+  "schema": 1,
+  "name": "Mercenary for Hire!: no free-for-all view inside sanctuaries",
+  "contract": [
+    "A Mercenary (Mercenary for Hire! 9930874) can attack ruleset players of its own faction because its own",
+    "client is sent itself and every PvP flagged War Mode 1004119 or High-Risk 1004019 player with the",
+    "free-for-all flag. Sanctuaries keep both flagged (by the PR author's ruling they do not use Entering Town",
+    "999119), but no attack is possible there, so the client must not be told otherwise. Two War Mode Orcs, one",
+    "of them a Mercenary, stand in open Tanaris: the Mercenary's client is sent the flagged Orc and itself as",
+    "free-for-all. Both go to Ratchet (area 392, a sanctuary). Discriminating: the flagged Orc keeps its PvP",
+    "flag, yet the Mercenary's client is now sent it and itself without the free-for-all flag. Before the fix",
+    "both were still sent as free-for-all and showed as attackable. Back in open Tanaris both are free-for-all to",
+    "it again. Walking into Ratchet from the Barrens (hops under 100 yards, so only the area changes, not the",
+    "zone) must also clear the Mercenary's own free-for-all flag on the server, which the zone change from",
+    "Tanaris did by itself. Discriminating: inside Ratchet the server flag and the flag sent to the Mercenary are",
+    "both gone; before the fix the area update kept the flag set. Walking back out restores it. Rendering of",
+    "nameplates is not observed."
+  ],
+  "timeout_ms": 120000,
+  "players": [
+    {
+      "id": "mercenary",
+      "race": 2,
+      "class": 1,
+      "level": 80
+    },
+    {
+      "id": "flagged",
+      "race": 2,
+      "class": 1,
+      "level": 80
+    }
+  ],
+  "location": {
+    "map": 1,
+    "x": -7931.2,
+    "y": -3414.28,
+    "z": 80.7365,
+    "o": 0
+  },
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let login scripts settle",
+      "ms": 3000
+    },
+    {
+      "action": "set_health",
+      "actor": "mercenary",
+      "maximum": 1000000,
+      "value": 1000000
+    },
+    {
+      "action": "set_health",
+      "actor": "flagged",
+      "maximum": 1000000,
+      "value": 1000000
+    },
+    {
+      "action": "set_aura",
+      "actor": "mercenary",
+      "spell": 9931032,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "mercenary",
+      "spell": 1004019,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "mercenary",
+      "spell": 1004119,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "flagged",
+      "spell": 9931032,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "flagged",
+      "spell": 1004019,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "flagged",
+      "spell": 1004119,
+      "stacks": 1
+    },
+    {
+      "action": "pvp",
+      "actor": "flagged",
+      "enabled": true
+    },
+    {
+      "action": "cast",
+      "actor": "mercenary",
+      "spell": 9930874
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: one Orc takes up Mercenary for Hire! in open Tanaris",
+      "actor": "mercenary",
+      "metric": "aura",
+      "spell": 9930874,
+      "equals": 1,
+      "within_ms": 15000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the other Orc is flagged",
+      "actor": "flagged",
+      "metric": "pvp_flagged",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: in the open the Mercenary is sent the flagged Orc as free-for-all",
+      "actor": "mercenary",
+      "metric": "sent_free_for_all_pvp",
+      "target": "flagged",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: and itself",
+      "actor": "mercenary",
+      "metric": "sent_free_for_all_pvp",
+      "target": "mercenary",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "teleport",
+      "label": "The flagged Orc goes to Ratchet, a sanctuary",
+      "actor": "flagged",
+      "map": 1,
+      "x": -956.664,
+      "y": -3754.71,
+      "z": 5.33239,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "label": "The Mercenary follows",
+      "actor": "mercenary",
+      "map": 1,
+      "x": -956.664,
+      "y": -3754.71,
+      "z": 5.33239,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "label": "Let both areas settle",
+      "ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the sanctuary leaves the Orc flagged",
+      "actor": "flagged",
+      "metric": "pvp_flagged",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: and gives the Mercenary no Entering Town",
+      "actor": "mercenary",
+      "metric": "aura",
+      "spell": 999119,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: in the sanctuary the Mercenary is not sent the flagged Orc as free-for-all",
+      "actor": "mercenary",
+      "metric": "sent_free_for_all_pvp",
+      "target": "flagged",
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: nor itself",
+      "actor": "mercenary",
+      "metric": "sent_free_for_all_pvp",
+      "target": "mercenary",
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the server cannot attack there either",
+      "actor": "mercenary",
+      "metric": "can_attack",
+      "target": "flagged",
+      "equals": 0
+    },
+    {
+      "action": "teleport",
+      "label": "Both go back to open Tanaris",
+      "actor": "mercenary",
+      "map": 1,
+      "x": -7931.2,
+      "y": -3414.28,
+      "z": 80.7365,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "actor": "flagged",
+      "map": 1,
+      "x": -7931.2,
+      "y": -3414.28,
+      "z": 80.7365,
+      "o": 0
+    },
+    {
+      "action": "assert",
+      "label": "Out of the sanctuary the Mercenary is sent the flagged Orc as free-for-all again",
+      "actor": "mercenary",
+      "metric": "sent_free_for_all_pvp",
+      "target": "flagged",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "and itself",
+      "actor": "mercenary",
+      "metric": "sent_free_for_all_pvp",
+      "target": "mercenary",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "teleport",
+      "actor": "mercenary",
+      "map": 1,
+      "x": -724.259,
+      "y": -3595.44,
+      "z": 93.8711,
+      "o": 0,
+      "label": "Both go to the Barrens above Ratchet"
+    },
+    {
+      "action": "teleport",
+      "actor": "flagged",
+      "map": 1,
+      "x": -724.259,
+      "y": -3595.44,
+      "z": 93.8711,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "label": "Let both areas settle",
+      "ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: outside Ratchet the Mercenary is free-for-all on the server",
+      "actor": "mercenary",
+      "metric": "free_for_all_pvp",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: and is sent itself as free-for-all",
+      "actor": "mercenary",
+      "metric": "sent_free_for_all_pvp",
+      "target": "mercenary",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "teleport",
+      "actor": "mercenary",
+      "map": 1,
+      "x": -755.0,
+      "y": -3660.0,
+      "z": 95.0,
+      "o": 0,
+      "label": "Both walk down towards Ratchet (a hop under 100 yards, no zone change)"
+    },
+    {
+      "action": "teleport",
+      "actor": "flagged",
+      "map": 1,
+      "x": -755.0,
+      "y": -3660.0,
+      "z": 95.0,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "label": "Let the area update run",
+      "ms": 1500
+    },
+    {
+      "action": "teleport",
+      "actor": "mercenary",
+      "map": 1,
+      "x": -785.912,
+      "y": -3723.26,
+      "z": 40.5152,
+      "o": 0,
+      "label": "and into Ratchet"
+    },
+    {
+      "action": "teleport",
+      "actor": "flagged",
+      "map": 1,
+      "x": -785.912,
+      "y": -3723.26,
+      "z": 40.5152,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "label": "Let the area update run",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: both stand in Ratchet, still in the Barrens zone",
+      "actor": "mercenary",
+      "metric": "area_id",
+      "equals": 392,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: walking in clears the Mercenary's free-for-all flag on the server",
+      "actor": "mercenary",
+      "metric": "free_for_all_pvp",
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: and the Mercenary is not sent itself as free-for-all",
+      "actor": "mercenary",
+      "metric": "sent_free_for_all_pvp",
+      "target": "mercenary",
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "nor the flagged Orc",
+      "actor": "mercenary",
+      "metric": "sent_free_for_all_pvp",
+      "target": "flagged",
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "teleport",
+      "actor": "mercenary",
+      "map": 1,
+      "x": -755.0,
+      "y": -3660.0,
+      "z": 95.0,
+      "o": 0,
+      "label": "Both walk back up out of Ratchet"
+    },
+    {
+      "action": "teleport",
+      "actor": "flagged",
+      "map": 1,
+      "x": -755.0,
+      "y": -3660.0,
+      "z": 95.0,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "label": "Let the area update run",
+      "ms": 1500
+    },
+    {
+      "action": "teleport",
+      "actor": "mercenary",
+      "map": 1,
+      "x": -724.259,
+      "y": -3595.44,
+      "z": 93.8711,
+      "o": 0,
+      "label": "and onto the plateau"
+    },
+    {
+      "action": "teleport",
+      "actor": "flagged",
+      "map": 1,
+      "x": -724.259,
+      "y": -3595.44,
+      "z": 93.8711,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "label": "Let the area update run",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "Walking out makes the Mercenary free-for-all again",
+      "actor": "mercenary",
+      "metric": "free_for_all_pvp",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "and it is sent itself as free-for-all again",
+      "actor": "mercenary",
+      "metric": "sent_free_for_all_pvp",
+      "target": "mercenary",
+      "equals": 1,
+      "within_ms": 3000
+    }
+  ]
+}

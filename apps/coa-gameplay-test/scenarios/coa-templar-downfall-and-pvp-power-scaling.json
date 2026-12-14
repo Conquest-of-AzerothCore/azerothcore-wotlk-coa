@@ -150,7 +150,13 @@
       "within_ms": 1500
     },
 
+    { "action": "set_aura", "label": "War Mode", "actor": "templar", "spell": 9931032, "stacks": 0 },
+    { "action": "set_aura", "actor": "templar", "spell": 1004019, "stacks": 0 },
+    { "action": "set_aura", "actor": "templar", "spell": 1004119, "stacks": 1 },
     { "action": "pvp", "actor": "templar", "enabled": true },
+    { "action": "set_aura", "label": "War Mode", "actor": "victim_templar", "spell": 9931032, "stacks": 0 },
+    { "action": "set_aura", "actor": "victim_templar", "spell": 1004019, "stacks": 0 },
+    { "action": "set_aura", "actor": "victim_templar", "spell": 1004119, "stacks": 1 },
     { "action": "pvp", "actor": "victim_templar", "enabled": true },
     { "action": "wait", "ms": 500 },
     { "action": "learn", "actor": "templar", "spell": 705306 },

@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "Adventure Mode tells a player once, not on every attack attempt, that it is PvE only",
-  "contract": "CanUnitAttack is evaluated for every attack attempt. A player in Adventure Mode (211, PVE_ONLY) who tries to attack a PvP-enabled player of the other faction, one the core would let them fight, is refused with 'Your challenge is PvE only: you cannot fight players.'; repeating the attempt three times within a few seconds must show that notice once, not once per attempt.",
+  "contract": "CanUnitAttack is evaluated for every attack attempt. A player in Adventure Mode (211, PVE_ONLY) who tries to attack a PvP-enabled player of the other faction, one the core would let them fight, is refused with 'Your challenge is PvE only: you cannot fight players.'; repeating the attempt three times within a few seconds must show that notice once, not once per attempt. Adventure Mode puts the player in PvE Mode, whose own protection (#14299/#14356) already refuses attacks on players in the open world, so the notice is only reachable where PvE Mode lifts that protection: the attempts are made on the Gurubashi Arena floor, a free-for-all area.",
   "timeout_ms": 120000,
   "location": { "map": 0, "x": -9617.06, "y": -288.949, "z": 57.3053 },
   "players": [
@@ -11,10 +11,19 @@
   "steps": [
     { "action": "wait", "ms": 5000 },
     { "action": "start_challenge", "actor": "adventurer", "challenge": 211, "level": 1 },
+    { "action": "set_aura", "label": "The bystander uses War Mode, the ruleset players fight in", "actor": "bystander",
+      "spell": 9931032, "stacks": 0 },
+    { "action": "set_aura", "actor": "bystander", "spell": 1004019, "stacks": 0 },
+    { "action": "set_aura", "actor": "bystander", "spell": 1004119, "stacks": 1 },
     { "action": "pvp", "actor": "bystander", "enabled": true },
     { "action": "wait", "ms": 1500 },
     { "action": "assert", "label": "Adventure Mode starts", "actor": "adventurer", "metric": "challenge_start_code",
       "equals": 0 },
+    { "action": "teleport", "label": "Both go to the Gurubashi Arena floor, where PvE Mode does not protect",
+      "actor": "adventurer", "map": 0, "x": -13210.4, "y": 294.518, "z": 21.8575, "o": 0 },
+    { "action": "teleport", "actor": "bystander", "map": 0, "x": -13210.4, "y": 294.518, "z": 21.8575, "o": 0 },
+    { "action": "assert", "label": "SETUP: the arena makes the adventurer free-for-all, so the core would let it fight",
+      "actor": "adventurer", "metric": "free_for_all_pvp", "equals": 1, "within_ms": 3000 },
     { "action": "snapshot", "actor": "adventurer", "metric": "system_messages", "save_as": "before_attempts" },
     { "action": "client_packet", "actor": "adventurer", "opcode": 321, "consumed": false,
       "fields": [ { "actor_guid": "bystander" } ] },

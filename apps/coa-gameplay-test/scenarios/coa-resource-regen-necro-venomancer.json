@@ -552,10 +552,48 @@
       "within_ms": 2000
     },
     {
+      "action": "set_aura",
+      "label": "War Mode",
+      "actor": "necro",
+      "spell": 9931032,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "necro",
+      "spell": 1004019,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "necro",
+      "spell": 1004119,
+      "stacks": 1
+    },
+    {
       "action": "pvp",
       "label": "RM2: enable PvP so opposing-faction Runemaster can drain Necromancer Mana",
       "actor": "necro",
       "enabled": true
+    },
+    {
+      "action": "set_aura",
+      "label": "War Mode",
+      "actor": "rm",
+      "spell": 9931032,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "rm",
+      "spell": 1004019,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "rm",
+      "spell": 1004119,
+      "stacks": 1
     },
     {
       "action": "pvp",

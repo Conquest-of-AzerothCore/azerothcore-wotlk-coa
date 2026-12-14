@@ -5841,6 +5841,8 @@ private:
         }
         if (metric == "map_id")
             return player->GetMapId();
+        if (metric == "area_id")
+            return player->GetAreaId();
         if (metric == "instance_id")
             return player->GetInstanceId();
         if (metric == "battleground_queued")
@@ -6665,6 +6667,9 @@ private:
                 sScriptMgr->ModifyMeleeDamage(attacker, dealer, damage);
                 return damage;
             }
+            if (metric == "script_damage_dealt")
+                return sScriptMgr->DealDamage(player, attacker, 1000,
+                    step.get<bool>("periodic", false) ? DOT : DIRECT_DAMAGE, nullptr);
             if (metric == "script_melee_damage_taken")
             {
                 uint32 damage = 1000;
@@ -9533,6 +9538,12 @@ private:
         if (action == "learn" || action == "unlearn" || action == "cast" || action == "cast_no_target" ||
             action == "cast_charm")
             Require(sSpellMgr->GetSpellInfo(spell) != nullptr, "Unknown spell: " + std::to_string(spell));
+        if (action == "cast" && step.get<bool>("triggered", false))
+        {
+            Unit* target = step.get_optional<std::string>("target") ? GetUnit(step.get<std::string>("target")) : player;
+            record.put("cast_result", uint32(player->CastSpell(target, spell, TRIGGERED_FULL_MASK)));
+            return;
+        }
         if (action == "set_moving")
         {
             std::string const direction = step.get<std::string>("flag", "forward");
@@ -9627,7 +9638,10 @@ private:
             WorldPacket packet(CMSG_TOGGLE_PVP, 1);
             packet << enabled;
             player->GetSession()->HandleTogglePvP(packet);
-            Require(!enabled || player->IsPvP(), "Native PvP enable request did not flag the player");
+            bool const expectFlag = step.get<bool>("expect_flag", enabled);
+            Require(!enabled || player->IsPvP() == expectFlag,
+                expectFlag ? "Native PvP enable request did not flag the player" :
+                    "Native PvP enable request flagged the player");
             record.put("pvp_active", player->IsPvP());
         }
         else if (action == "group")
@@ -11004,7 +11018,10 @@ private:
             float z = step.get<float>("z");
             float o = step.get<float>("o", 0.0f);
             Require(sMapStore.LookupEntry(map) != nullptr, "Unknown map to teleport to");
-            player->TeleportTo(map, x, y, z, o, step.get<bool>("ignore_access", false) ? TELE_TO_GM_MODE : 0);
+            uint32 options = step.get<bool>("ignore_access", false) ? TELE_TO_GM_MODE : 0;
+            if (step.get<bool>("keep_combat", false))
+                options |= TELE_TO_NOT_LEAVE_COMBAT;
+            player->TeleportTo(map, x, y, z, o, options);
             record.put("result", "teleport sent");
         }
         else if (action == "teleport_to_spawn")
