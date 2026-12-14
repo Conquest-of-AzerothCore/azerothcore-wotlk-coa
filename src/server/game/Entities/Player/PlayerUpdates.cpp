@@ -17,6 +17,7 @@
 
 #include "AchievementMgr.h"
 #include "AscensionAsyncSaveBridge.h"
+#include "AscensionGlobalCooldown.h"
 #include "AscensionWorldBossMap.h"
 #include "AscensionQuestMarkers.h"
 #include "BattlefieldMgr.h"
@@ -2464,7 +2465,8 @@ uint32 Player::GetSpellQueueWindow() const
 
 bool Player::CanExecutePendingSpellCastRequest(SpellInfo const* spellInfo)
 {
-    if (GetGlobalCooldownMgr().HasGlobalCooldown(spellInfo))
+    if (GetGlobalCooldownMgr().HasGlobalCooldown(spellInfo) &&
+        !AscensionGlobalCooldown::IsUsableDuringGlobalCooldown(spellInfo))
         return false;
 
     for (CurrentSpellTypes spellSlot : {CURRENT_MELEE_SPELL, CURRENT_GENERIC_SPELL})
