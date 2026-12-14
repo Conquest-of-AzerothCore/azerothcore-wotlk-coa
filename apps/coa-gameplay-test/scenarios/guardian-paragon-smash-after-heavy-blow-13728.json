@@ -11,8 +11,9 @@
     "With 7 stacks of 706516, casting active Heavy Blow Rank 9 (503126) starts Heavy Blow's 10 s cooldown, adds 3",
     "stacks to trigger 707138 and replaces 503126 with 802629; after waiting 4.5 s so 503126 has 5000-6000 ms",
     "cooldown remaining (negative control), Paragon Smash 802629 must cast cleanly, damage both nearby enemies,",
-    "consume 707138, reset Heavy Blow's cooldown to its 10 s recovery window (7000-10000 ms, positive control),",
-    "and return the replacement to 503126. Pre-existing on main: Synchronize() removes",
+    "consume 707138, leave Heavy Blow's own remaining cooldown untouched (3000-6000 ms; owner ruling G2 of",
+    "2026-12-13 removed the shared cooldown, #8708) and return the replacement to 503126.",
+    "Pre-existing on main: Synchronize() removes",
     "802629 via Player::removeSpell(..., true) once 707138 is consumed, which strips triggered aura 803432 on the",
     "next update; that behavior is unrelated to #13728 and is not asserted here."
   ],
@@ -229,12 +230,12 @@
     },
     {
       "action": "assert",
-      "label": "DISCRIMINATING: Heavy Blow cooldown is reset to Paragon Smash recovery time (7000-10000 ms)",
+      "label": "Heavy Blow keeps its own remaining cooldown after Paragon Smash (3000-6000 ms, #8708)",
       "actor": "guardian",
       "metric": "cooldown_ms",
       "spell": 503126,
-      "min": 7000,
-      "max": 10000
+      "min": 3000,
+      "max": 6000
     },
     {
       "action": "assert",

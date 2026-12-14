@@ -212,9 +212,47 @@
       "equals": 0
     },
     {
+      "action": "set_aura",
+      "label": "War Mode",
+      "actor": "wearer",
+      "spell": 9931032,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "wearer",
+      "spell": 1004019,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "wearer",
+      "spell": 1004119,
+      "stacks": 1
+    },
+    {
       "action": "pvp",
       "actor": "wearer",
       "enabled": true
+    },
+    {
+      "action": "set_aura",
+      "label": "War Mode",
+      "actor": "striker",
+      "spell": 9931032,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "striker",
+      "spell": 1004019,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "striker",
+      "spell": 1004119,
+      "stacks": 1
     },
     {
       "action": "pvp",
@@ -222,9 +260,47 @@
       "enabled": true
     },
     {
+      "action": "set_aura",
+      "label": "War Mode",
+      "actor": "striker2",
+      "spell": 9931032,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "striker2",
+      "spell": 1004019,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "striker2",
+      "spell": 1004119,
+      "stacks": 1
+    },
+    {
       "action": "pvp",
       "actor": "striker2",
       "enabled": true
+    },
+    {
+      "action": "set_aura",
+      "label": "War Mode",
+      "actor": "striker3",
+      "spell": 9931032,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "striker3",
+      "spell": 1004019,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "striker3",
+      "spell": 1004119,
+      "stacks": 1
     },
     {
       "action": "pvp",

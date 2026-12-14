@@ -4,13 +4,13 @@
   "contract": [
     "Issue #4924 describes removing a talent-tree prerequisite while retaining dependent talents. This case",
     "covers the explicit paid dependency in the original CharacterAdvancement data: Crusader Righteous Tempest",
-    "entry 34372 (805409) requires Scourgebane entry 4024 and Divine Force entry 31314 (806153). The archived",
+    "entry 34372 (805409) requires Scourgebane entry 4024 (92111) and Divine Force entry 31314 (806153), and",
+    "Scourgebane entry 4024 itself requires Divine Force 31314 in CharacterAdvancement.dbc. The archived",
     "Exiles page independently lists Requires Scourgebane -> Divine Force, SHA256",
     "6832bbe937ebfcfc7fdabfc6d57b7a853c6f87450a35decd7bbe4355402bb695.",
-    "Use native complete-build uploads to buy both, reject parent-only removal without billing or mutation,",
-    "allow child-then-parent removal, reject a child purchase with the parent missing, and restore both.",
-    "Keep the effective loader rule that grants ordinary identity passives at level ten without their old",
-    "class-entry prerequisite. This case does not infer additional dependencies from client visual tree arrows."
+    "Use native complete-build uploads to buy both, reject parent-only removal without billing or mutation",
+    "(including when only Scourgebane remains), reject child purchase in a raw build missing Divine Force,",
+    "and restore Righteous Tempest once Divine Force is retained."
   ],
   "timeout_ms": 120000,
   "players": [
@@ -119,15 +119,16 @@
       "action": "advancement_rank",
       "actor": "templar",
       "entry": 31314,
-      "rank": 0
+      "rank": 0,
+      "refused": true
     },
     {
       "action": "assert",
       "actor": "templar",
       "metric": "knows_spell",
       "spell": 806153,
-      "equals": 0,
-      "label": "The parent can be removed after the dependent is removed"
+      "equals": 1,
+      "label": "The signature parent cannot be removed while Scourgebane identity remains active"
     },
     {
       "action": "assert",
@@ -135,14 +136,65 @@
       "metric": "knows_spell",
       "spell": 92111,
       "equals": 1,
-      "label": "Crusader identity preserves its effective automatic level-ten grant"
+      "label": "Crusader identity stays active when the unpriced orphaned removal is refused"
     },
     {
-      "action": "advancement_rank",
+      "action": "snapshot",
       "actor": "templar",
-      "entry": 34372,
-      "rank": 1,
-      "refused": true
+      "metric": "server_packets",
+      "opcode": 1836,
+      "save_as": "replies_before_raw"
+    },
+    {
+      "action": "client_packet",
+      "actor": "templar",
+      "opcode": 1831,
+      "label": "Reject buying Righteous Tempest in a native upload that omits Divine Force",
+      "fields": [
+        { "u32": 2 },
+        { "u32": 4024 },
+        { "u32": 1 },
+        { "u32": 0 },
+        { "u8": 0 },
+        { "u32": 0 },
+        { "u32": 0 },
+        { "u32": 34372 },
+        { "u32": 1 },
+        { "u32": 0 },
+        { "u8": 0 },
+        { "u32": 0 },
+        { "u32": 0 }
+      ]
+    },
+    {
+      "action": "assert",
+      "actor": "templar",
+      "metric": "server_packets",
+      "opcode": 1836,
+      "relative_to": "replies_before_raw",
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "actor": "templar",
+      "metric": "server_packet_u32",
+      "opcode": 1836,
+      "offset": 18,
+      "index": 0,
+      "equals": 1599360846,
+      "label": "Latest 0x072C result carries NOT_TRAVERSIBLE"
+    },
+    {
+      "action": "assert",
+      "actor": "templar",
+      "metric": "server_packet_u32",
+      "opcode": 1836,
+      "offset": 0,
+      "skip_strings": 2,
+      "index": 0,
+      "equals": 4024,
+      "label": "Latest 0x072C identifies Scourgebane 4024 as blocked entry"
     },
     {
       "action": "assert",
@@ -155,12 +207,6 @@
     {
       "action": "advancement_rank",
       "actor": "templar",
-      "entry": 31314,
-      "rank": 1
-    },
-    {
-      "action": "advancement_rank",
-      "actor": "templar",
       "entry": 34372,
       "rank": 1
     },
@@ -170,7 +216,7 @@
       "metric": "knows_spell",
       "spell": 805409,
       "equals": 1,
-      "label": "Repurchasing the prerequisite restores a valid native purchase path"
+      "label": "Purchasing the dependent succeeds with Divine Force retained"
     }
   ]
 }

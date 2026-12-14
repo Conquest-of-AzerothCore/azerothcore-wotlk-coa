@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "name": "Dark Liturgy prioritizes players over guardians when >10 friendly targets are in range (#13131)",
+  "contract": [
+    "#13131: Dark Liturgy 572575/800781 selects EFFECT_ALL TARGET_UNIT_DEST_AREA_ALLY with MaxAffectedTargets 10.",
+    "With 6 injured players and 12 Blood Worm guardians within 10 yd (18 friendly targets total),",
+    "spell_ascension_bloodmage_dark_liturgy prioritizes the explicit primary target and all friendly players",
+    "before filling remaining slots with guardians, so every player is healed instead of randomly losing slots",
+    "to pets/worms."
+  ],
+  "timeout_ms": 90000,
+  "players": [
+    { "id": "p1", "race": 1, "class": 20, "level": 80, "allow_regeneration": false },
+    { "id": "p2", "race": 1, "class": 20, "level": 80, "allow_regeneration": false },
+    { "id": "p3", "race": 1, "class": 20, "level": 80, "allow_regeneration": false },
+    { "id": "p4", "race": 1, "class": 20, "level": 80, "allow_regeneration": false },
+    { "id": "p5", "race": 1, "class": 20, "level": 80, "allow_regeneration": false },
+    { "id": "p6", "race": 1, "class": 20, "level": 80, "allow_regeneration": false }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let level scaling settle", "ms": 5000 },
+    { "action": "learn", "actor": "p1", "spell": 573299 },
+    { "action": "learn", "actor": "p2", "spell": 573299 },
+    { "action": "learn", "actor": "p3", "spell": 573299 },
+    { "action": "learn", "actor": "p4", "spell": 573299 },
+    { "action": "learn", "actor": "p5", "spell": 573299 },
+    { "action": "learn", "actor": "p6", "spell": 573299 },
+    { "action": "cast", "actor": "p1", "spell": 573299 },
+    { "action": "cast", "actor": "p2", "spell": 573299 },
+    { "action": "cast", "actor": "p3", "spell": 573299 },
+    { "action": "cast", "actor": "p4", "spell": 573299 },
+    { "action": "cast", "actor": "p5", "spell": 573299 },
+    { "action": "cast", "actor": "p6", "spell": 573299 },
+    { "action": "assert", "actor": "p6", "metric": "owned_creature_count", "entry": 325301, "equals": 2, "within_ms": 3000 },
+    { "action": "learn", "actor": "p1", "spell": 572575 },
+    { "action": "set_health", "actor": "p1", "value": 50000, "maximum": 100000 },
+    { "action": "set_health", "actor": "p2", "value": 50000, "maximum": 100000 },
+    { "action": "set_health", "actor": "p3", "value": 50000, "maximum": 100000 },
+    { "action": "set_health", "actor": "p4", "value": 50000, "maximum": 100000 },
+    { "action": "set_health", "actor": "p5", "value": 50000, "maximum": 100000 },
+    { "action": "set_health", "actor": "p6", "value": 50000, "maximum": 100000 },
+    { "action": "wait", "label": "Wait past Animated Blood GCD", "ms": 1600 },
+    { "action": "cast", "actor": "p1", "spell": 572575, "target": "p2" },
+    { "action": "wait", "ms": 2500 },
+    { "action": "assert", "label": "DISCRIMINATING (#13131): p1 healed", "actor": "p1", "metric": "spell_heal_count", "spell": 572575, "caster": "p1", "target": "p1", "equals": 1 },
+    { "action": "assert", "label": "DISCRIMINATING (#13131): primary target p2 healed", "actor": "p1", "metric": "spell_heal_count", "spell": 572575, "caster": "p1", "target": "p2", "equals": 1 },
+    { "action": "assert", "label": "DISCRIMINATING (#13131): p3 healed", "actor": "p1", "metric": "spell_heal_count", "spell": 572575, "caster": "p1", "target": "p3", "equals": 1 },
+    { "action": "assert", "label": "DISCRIMINATING (#13131): p4 healed", "actor": "p1", "metric": "spell_heal_count", "spell": 572575, "caster": "p1", "target": "p4", "equals": 1 },
+    { "action": "assert", "label": "DISCRIMINATING (#13131): p5 healed", "actor": "p1", "metric": "spell_heal_count", "spell": 572575, "caster": "p1", "target": "p5", "equals": 1 },
+    { "action": "assert", "label": "DISCRIMINATING (#13131): p6 healed", "actor": "p1", "metric": "spell_heal_count", "spell": 572575, "caster": "p1", "target": "p6", "equals": 1 }
+  ]
+}

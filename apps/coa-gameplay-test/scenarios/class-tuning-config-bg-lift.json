@@ -1,0 +1,860 @@
+{
+  "schema": 1,
+  "name": "Battleground lift uses config override ramps and skips DBC deltas for overridden tuning auras",
+  "contract": [
+    "With battleground_class_tuning_follow_lift true and class_tuning_overrides active, entering the",
+    "10-29 Warsong Gulch bracket (lifted to level 29) evaluates overridden ramps at the lift level and",
+    "keeps flat overrides fixed without adding the replaced Spell.dbc per-level delta: Felsworn Class",
+    "887102 effect 0 (-10:-30, flat -20 in DBC) shifts from -12 at 15 to -17 inside WSG; Felsworn Tyrant",
+    "887129 effect 0 (flat -15, -20:-48 in DBC) stays -15 at 15 and inside WSG (no DBC delta); Templar",
+    "Class 887007 effect 2 (0:-10, 0:-20 in DBC) shifts from 0 at 12 to -3 inside WSG (no DBC delta); and",
+    "Templar Zealot 887143 effect 0 (-5:-35, flat -10 in DBC) shifts from -6 at 12 to -16 inside WSG.",
+    "Winter Veil (game_event 2) is stopped so the Warsong Gulch queue starts stock map 489.",
+    "Leaving WSG restores own-level amounts."
+  ],
+  "timeout_ms": 300000,
+  "location": {
+    "map": 0,
+    "x": -8914,
+    "y": -133,
+    "z": 80.6
+  },
+  "battleground_class_tuning_follow_lift": true,
+  "class_tuning_overrides": {
+    "ClassTuning.Felsworn.Class.PvPDamage": "-10:-30",
+    "ClassTuning.Felsworn.Tyrant.PvPDamage": "-15",
+    "ClassTuning.Templar.Class.HealingDone": "0:-10",
+    "ClassTuning.Templar.Zealot.PvPDamage": "-5:-35"
+  },
+  "players": [
+    {
+      "id": "s15",
+      "race": 1,
+      "class": 27,
+      "level": 15,
+      "allow_regeneration": false
+    },
+    {
+      "id": "s29",
+      "race": 1,
+      "class": 27,
+      "level": 29,
+      "allow_regeneration": false
+    },
+    {
+      "id": "t12",
+      "race": 1,
+      "class": 19,
+      "level": 12,
+      "allow_regeneration": false
+    },
+    {
+      "id": "f15",
+      "race": 2,
+      "class": 14,
+      "level": 15,
+      "allow_regeneration": false
+    },
+    {
+      "id": "f29",
+      "race": 2,
+      "class": 14,
+      "level": 29,
+      "allow_regeneration": false
+    },
+    {
+      "id": "n29",
+      "race": 5,
+      "class": 23,
+      "level": 29,
+      "allow_regeneration": false
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "game_event",
+      "label": "Winter Veil is stopped so the queue starts Warsong Gulch 489",
+      "event": 2,
+      "active": false
+    },
+    {
+      "action": "specialization",
+      "actor": "f15",
+      "id": 9
+    },
+    {
+      "action": "assert",
+      "label": "f15 holds Felsworn Tyrant PvP 887129",
+      "actor": "f15",
+      "metric": "aura",
+      "spell": 887129,
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "specialization",
+      "actor": "f29",
+      "id": 9
+    },
+    {
+      "action": "assert",
+      "label": "f29 holds Felsworn Tyrant PvP 887129",
+      "actor": "f29",
+      "metric": "aura",
+      "spell": 887129,
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "specialization",
+      "actor": "t12",
+      "id": 23
+    },
+    {
+      "action": "assert",
+      "label": "t12 holds Templar Zealot PvP 887143",
+      "actor": "t12",
+      "metric": "aura",
+      "spell": 887143,
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "Outside BG f15 887102 effect 0 (-10:-30 override) is level-15 -12",
+      "actor": "f15",
+      "metric": "aura_amount",
+      "spell": 887102,
+      "effect": 0,
+      "equals": -12,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "Outside BG f29 887102 effect 0 (-10:-30 override) is level-29 -17",
+      "actor": "f29",
+      "metric": "aura_amount",
+      "spell": 887102,
+      "effect": 0,
+      "equals": -17,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "Outside BG f15 887129 effect 0 (flat override) is -15",
+      "actor": "f15",
+      "metric": "aura_amount",
+      "spell": 887129,
+      "effect": 0,
+      "equals": -15,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "Outside BG t12 holds Templar Class 887007",
+      "actor": "t12",
+      "metric": "aura",
+      "spell": 887007,
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "Outside BG t12 887007 effect 2 (0:-10 override) is level-12 0",
+      "actor": "t12",
+      "metric": "aura_amount",
+      "spell": 887007,
+      "effect": 2,
+      "equals": 0,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "Outside BG t12 887143 effect 0 (-5:-35 override) is level-12 -6",
+      "actor": "t12",
+      "metric": "aura_amount",
+      "spell": 887143,
+      "effect": 0,
+      "equals": -6,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "Outside BG s15 unoverridden 887015 effect 2 is DBC -2",
+      "actor": "s15",
+      "metric": "aura_amount",
+      "spell": 887015,
+      "effect": 2,
+      "equals": -2,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "Outside BG t12 healing done on Illumination 502422 is 1000",
+      "actor": "t12",
+      "metric": "spell_healing_done",
+      "spell": 502422,
+      "target": "s29",
+      "effect": 0,
+      "min": 999,
+      "max": 1001
+    },
+    {
+      "action": "snapshot",
+      "actor": "f15",
+      "metric": "spell_damage_done",
+      "spell": 686,
+      "target": "s29",
+      "save_as": "f15_done_out"
+    },
+    {
+      "action": "snapshot",
+      "actor": "f29",
+      "metric": "spell_damage_done",
+      "spell": 686,
+      "target": "s29",
+      "save_as": "f29_done_out"
+    },
+    {
+      "action": "client_packet",
+      "actor": "s15",
+      "opcode": 750,
+      "consumed": false,
+      "fields": [
+        { "u64": 0 },
+        { "u32": 2 },
+        { "u32": 0 },
+        { "u8": 0 }
+      ]
+    },
+    {
+      "action": "client_packet",
+      "actor": "f15",
+      "opcode": 750,
+      "consumed": false,
+      "fields": [
+        { "u64": 0 },
+        { "u32": 2 },
+        { "u32": 0 },
+        { "u8": 0 }
+      ]
+    },
+    {
+      "action": "client_packet",
+      "actor": "s29",
+      "opcode": 750,
+      "consumed": false,
+      "fields": [
+        { "u64": 0 },
+        { "u32": 2 },
+        { "u32": 0 },
+        { "u8": 0 }
+      ]
+    },
+    {
+      "action": "client_packet",
+      "actor": "f29",
+      "opcode": 750,
+      "consumed": false,
+      "fields": [
+        { "u64": 0 },
+        { "u32": 2 },
+        { "u32": 0 },
+        { "u8": 0 }
+      ]
+    },
+    {
+      "action": "client_packet",
+      "actor": "t12",
+      "opcode": 750,
+      "consumed": false,
+      "fields": [
+        { "u64": 0 },
+        { "u32": 2 },
+        { "u32": 0 },
+        { "u8": 0 }
+      ]
+    },
+    {
+      "action": "client_packet",
+      "actor": "n29",
+      "opcode": 750,
+      "consumed": false,
+      "fields": [
+        { "u64": 0 },
+        { "u32": 2 },
+        { "u32": 0 },
+        { "u8": 0 }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "s15 is invited to the 10-29 bracket",
+      "actor": "s15",
+      "metric": "battleground_invited_max_level",
+      "equals": 29,
+      "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "f15 is invited to the 10-29 bracket",
+      "actor": "f15",
+      "metric": "battleground_invited_max_level",
+      "equals": 29,
+      "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "s29 is invited to the 10-29 bracket",
+      "actor": "s29",
+      "metric": "battleground_invited_max_level",
+      "equals": 29,
+      "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "f29 is invited to the 10-29 bracket",
+      "actor": "f29",
+      "metric": "battleground_invited_max_level",
+      "equals": 29,
+      "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "t12 is invited to the 10-29 bracket",
+      "actor": "t12",
+      "metric": "battleground_invited_max_level",
+      "equals": 29,
+      "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "n29 is invited to the 10-29 bracket",
+      "actor": "n29",
+      "metric": "battleground_invited_max_level",
+      "equals": 29,
+      "within_ms": 30000
+    },
+    {
+      "action": "client_packet",
+      "actor": "s15",
+      "opcode": 725,
+      "consumed": false,
+      "fields": [
+        { "u8": 0 },
+        { "u8": 0 },
+        { "invited_battleground_type": "s15" },
+        { "u8": 144 },
+        { "u8": 31 },
+        { "u8": 1 }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "s15 enters Warsong Gulch",
+      "actor": "s15",
+      "metric": "map_id",
+      "equals": 489,
+      "within_ms": 30000
+    },
+    {
+      "action": "client_packet",
+      "actor": "f15",
+      "opcode": 725,
+      "consumed": false,
+      "fields": [
+        { "u8": 0 },
+        { "u8": 0 },
+        { "invited_battleground_type": "f15" },
+        { "u8": 144 },
+        { "u8": 31 },
+        { "u8": 1 }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "f15 enters Warsong Gulch",
+      "actor": "f15",
+      "metric": "map_id",
+      "equals": 489,
+      "within_ms": 30000
+    },
+    {
+      "action": "client_packet",
+      "actor": "s29",
+      "opcode": 725,
+      "consumed": false,
+      "fields": [
+        { "u8": 0 },
+        { "u8": 0 },
+        { "invited_battleground_type": "s29" },
+        { "u8": 144 },
+        { "u8": 31 },
+        { "u8": 1 }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "s29 enters Warsong Gulch",
+      "actor": "s29",
+      "metric": "map_id",
+      "equals": 489,
+      "within_ms": 30000
+    },
+    {
+      "action": "client_packet",
+      "actor": "f29",
+      "opcode": 725,
+      "consumed": false,
+      "fields": [
+        { "u8": 0 },
+        { "u8": 0 },
+        { "invited_battleground_type": "f29" },
+        { "u8": 144 },
+        { "u8": 31 },
+        { "u8": 1 }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "f29 enters Warsong Gulch",
+      "actor": "f29",
+      "metric": "map_id",
+      "equals": 489,
+      "within_ms": 30000
+    },
+    {
+      "action": "client_packet",
+      "actor": "t12",
+      "opcode": 725,
+      "consumed": false,
+      "fields": [
+        { "u8": 0 },
+        { "u8": 0 },
+        { "invited_battleground_type": "t12" },
+        { "u8": 144 },
+        { "u8": 31 },
+        { "u8": 1 }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "t12 enters Warsong Gulch",
+      "actor": "t12",
+      "metric": "map_id",
+      "equals": 489,
+      "within_ms": 30000
+    },
+    {
+      "action": "client_packet",
+      "actor": "n29",
+      "opcode": 725,
+      "consumed": false,
+      "fields": [
+        { "u8": 0 },
+        { "u8": 0 },
+        { "invited_battleground_type": "n29" },
+        { "u8": 144 },
+        { "u8": 31 },
+        { "u8": 1 }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "n29 enters Warsong Gulch",
+      "actor": "n29",
+      "metric": "map_id",
+      "equals": 489,
+      "within_ms": 30000
+    },
+    {
+      "action": "teleport",
+      "actor": "s15",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "actor": "f15",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "actor": "s29",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "actor": "f29",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "actor": "t12",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "actor": "n29",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "Warsong Gulch is in progress",
+      "actor": "s15",
+      "metric": "battleground_status",
+      "equals": 3,
+      "within_ms": 180000
+    },
+    {
+      "action": "teleport",
+      "actor": "s15",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "actor": "f15",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "actor": "s29",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "actor": "f29",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "actor": "t12",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "actor": "n29",
+      "map": 489,
+      "x": 1304.63,
+      "y": 1455.89,
+      "z": 317.694,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "set_aura",
+      "actor": "s15",
+      "spell": 2479,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "f15",
+      "spell": 2479,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "s29",
+      "spell": 2479,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "f29",
+      "spell": 2479,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "t12",
+      "spell": 2479,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "n29",
+      "spell": 2479,
+      "stacks": 0
+    },
+    {
+      "action": "assert",
+      "label": "f15 is lifted inside WSG",
+      "actor": "f15",
+      "metric": "battleground_output_ratio",
+      "min": 1.01
+    },
+    {
+      "action": "assert",
+      "label": "t12 is lifted inside WSG",
+      "actor": "t12",
+      "metric": "battleground_output_ratio",
+      "min": 1.01
+    },
+    {
+      "action": "assert",
+      "label": "WSG applies Dampening 74411 to t12",
+      "actor": "t12",
+      "metric": "aura",
+      "spell": 74411,
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "Inside WSG f15 887102 effect 0 (-10:-30 override) follows lift to -17",
+      "actor": "f15",
+      "metric": "aura_amount",
+      "spell": 887102,
+      "effect": 0,
+      "equals": -17,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "Inside WSG f15 887129 effect 0 (flat override) stays -15 without DBC delta",
+      "actor": "f15",
+      "metric": "aura_amount",
+      "spell": 887129,
+      "effect": 0,
+      "equals": -15,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "Inside WSG f15 unoverridden 887129 effect 1 follows lift to DBC 19",
+      "actor": "f15",
+      "metric": "aura_amount",
+      "spell": 887129,
+      "effect": 1,
+      "equals": 19,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "Inside WSG t12 887007 effect 2 (0:-10 override) follows Templar lift to -3 without DBC delta",
+      "actor": "t12",
+      "metric": "aura_amount",
+      "spell": 887007,
+      "effect": 2,
+      "equals": -3,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "Inside WSG t12 887143 effect 0 (-5:-35 override) follows Templar lift to -16",
+      "actor": "t12",
+      "metric": "aura_amount",
+      "spell": 887143,
+      "effect": 0,
+      "equals": -16,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "Inside WSG t12 unoverridden 887107 effect 0 follows Templar lift to -17",
+      "actor": "t12",
+      "metric": "aura_amount",
+      "spell": 887107,
+      "effect": 0,
+      "equals": -17,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "Inside WSG s15 unoverridden 887015 effect 2 follows lift to DBC -7",
+      "actor": "s15",
+      "metric": "aura_amount",
+      "spell": 887015,
+      "effect": 2,
+      "equals": -7,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "Inside WSG t12 Illumination 502422 healing done is 776 (0.8 x 0.97)",
+      "actor": "t12",
+      "metric": "spell_healing_done",
+      "spell": 502422,
+      "target": "s29",
+      "effect": 0,
+      "min": 775,
+      "max": 777
+    },
+    {
+      "action": "assert",
+      "label": "f15 spell damage done inside/outside WSG ratio is 0.9432 (0.83 / 0.88)",
+      "actor": "f15",
+      "metric": "spell_damage_done",
+      "spell": 686,
+      "target": "s29",
+      "ratio_to": "f15_done_out",
+      "min": 0.941,
+      "max": 0.945
+    },
+    {
+      "action": "assert",
+      "label": "f29 spell damage done inside/outside WSG ratio stays 1.000",
+      "actor": "f29",
+      "metric": "spell_damage_done",
+      "spell": 686,
+      "target": "s29",
+      "ratio_to": "f29_done_out",
+      "min": 0.9995,
+      "max": 1.0005
+    },
+    {
+      "action": "teleport",
+      "actor": "f15",
+      "ignore_access": true,
+      "map": 0,
+      "x": -8914,
+      "y": -133,
+      "z": 80.6
+    },
+    {
+      "action": "assert",
+      "label": "f15 returns to Elwynn Forest",
+      "actor": "f15",
+      "metric": "map_id",
+      "equals": 0,
+      "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "f15 output ratio returns to 1 after leaving",
+      "actor": "f15",
+      "metric": "battleground_output_ratio",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "teleport",
+      "actor": "t12",
+      "ignore_access": true,
+      "map": 0,
+      "x": -8914,
+      "y": -133,
+      "z": 80.6
+    },
+    {
+      "action": "assert",
+      "label": "t12 returns to Elwynn Forest",
+      "actor": "t12",
+      "metric": "map_id",
+      "equals": 0,
+      "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "t12 output ratio returns to 1 after leaving",
+      "actor": "t12",
+      "metric": "battleground_output_ratio",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "After leaving WSG f15 887102 effect 0 restores level-15 -12",
+      "actor": "f15",
+      "metric": "aura_amount",
+      "spell": 887102,
+      "effect": 0,
+      "equals": -12,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "After leaving WSG f15 887129 effect 0 remains flat -15",
+      "actor": "f15",
+      "metric": "aura_amount",
+      "spell": 887129,
+      "effect": 0,
+      "equals": -15,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "After leaving WSG t12 still holds Templar Class 887007",
+      "actor": "t12",
+      "metric": "aura",
+      "spell": 887007,
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "After leaving WSG t12 887007 effect 2 restores level-12 0",
+      "actor": "t12",
+      "metric": "aura_amount",
+      "spell": 887007,
+      "effect": 2,
+      "equals": 0,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "After leaving WSG t12 887143 effect 0 restores level-12 -6",
+      "actor": "t12",
+      "metric": "aura_amount",
+      "spell": 887143,
+      "effect": 0,
+      "equals": -6,
+      "within_ms": 5000
+    }
+  ]
+}

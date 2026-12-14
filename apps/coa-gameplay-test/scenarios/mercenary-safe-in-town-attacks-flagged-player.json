@@ -1,0 +1,331 @@
+{
+  "schema": 1,
+  "name": "Mercenary: a safe Mercenary in a friendly town can attack a player who is still flagged",
+  "contract": [
+    "The PR author's in-game report and ruling (2026-12-10). A Mercenary that has stayed in a friendly town until",
+    "its Entering Town 999119 ran out is safe: its PvP and free-for-all flags are gone and ruleset players cannot",
+    "attack it (mercenary-fights-war-mode-same-faction). A same-faction War Mode player who arrives is still",
+    "flagged while their own Entering Town runs, and the ruling is that the Mercenary can start a fight with them:",
+    "starting auto-attack on a flagged player is enough, the Mercenary is flagged again, the Criminal rules apply",
+    "as usual, and while it is flagged other players can attack it and are flagged in turn, getting Entering Town",
+    "again once they leave combat. The server already allowed the swing, but the Mercenary's own client treats a",
+    "same-faction player as an enemy only when both carry the free-for-all flag, and the safe Mercenary was sent",
+    "itself without it, so the client refused to attack. Three War Mode Humans level 60 with capped hit and",
+    "expertise: the Mercenary takes up Mercenary for Hire! 9930874 in open Westfall, it and a bystander settle in",
+    "Sentinel Hill until both are safe, and the Mercenary's own client must still have been sent itself with the",
+    "free-for-all flag. A third Human arrives flagged with Entering Town running; the Mercenary attacks, lands",
+    "melee hits, is flagged again and becomes Criminal for striking an innocent first. The arrival and the safe",
+    "bystander can then attack the Mercenary, the bystander's attack flags it, and once the bystander stops and",
+    "leaves combat it gets Entering Town again. Rendering of nameplates is not observed."
+  ],
+  "timeout_ms": 180000,
+  "location": {
+    "map": 0,
+    "x": -10235.2,
+    "y": 1222.47,
+    "z": 43.6252,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "mercenary",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "melee_hit_rating": 600,
+      "expertise_rating": 600
+    },
+    {
+      "id": "arrival",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "melee_hit_rating": 600,
+      "expertise_rating": 600
+    },
+    {
+      "id": "bystander",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "melee_hit_rating": 600,
+      "expertise_rating": 600
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let login scripts settle",
+      "ms": 3000
+    },
+    {
+      "action": "set_aura",
+      "actor": "mercenary",
+      "spell": 9931032,
+      "stacks": 0,
+      "label": "War Mode for all three"
+    },
+    {
+      "action": "set_aura",
+      "actor": "mercenary",
+      "spell": 1004019,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "mercenary",
+      "spell": 1004119,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "arrival",
+      "spell": 9931032,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "arrival",
+      "spell": 1004019,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "arrival",
+      "spell": 1004119,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "bystander",
+      "spell": 9931032,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "bystander",
+      "spell": 1004019,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "bystander",
+      "spell": 1004119,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "mercenary",
+      "spell": 9930874
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: one Human takes up Mercenary for Hire! in open Westfall",
+      "actor": "mercenary",
+      "metric": "aura",
+      "spell": 9930874,
+      "equals": 1,
+      "within_ms": 15000
+    },
+    {
+      "action": "set_health",
+      "actor": "mercenary",
+      "maximum": 1000000,
+      "value": 1000000
+    },
+    {
+      "action": "set_health",
+      "actor": "arrival",
+      "maximum": 1000000,
+      "value": 1000000
+    },
+    {
+      "action": "set_health",
+      "actor": "bystander",
+      "maximum": 1000000,
+      "value": 1000000
+    },
+    {
+      "action": "teleport",
+      "label": "The Mercenary and a bystander walk into Sentinel Hill",
+      "actor": "mercenary",
+      "map": 0,
+      "x": -10624.5,
+      "y": 1096.66,
+      "z": 33.7641,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "actor": "bystander",
+      "map": 0,
+      "x": -10624.5,
+      "y": 1096.66,
+      "z": 33.7641,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "label": "Let both Entering Town debuffs run out",
+      "ms": 7000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Mercenary is safe in Sentinel Hill",
+      "actor": "mercenary",
+      "metric": "pvp_flagged",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: so is the bystander",
+      "actor": "bystander",
+      "metric": "pvp_flagged",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the bystander cannot attack the safe Mercenary",
+      "actor": "bystander",
+      "metric": "can_attack",
+      "target": "mercenary",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "The safe Mercenary's own client is still sent its free-for-all flag",
+      "actor": "mercenary",
+      "metric": "sent_free_for_all_pvp",
+      "target": "mercenary",
+      "equals": 1
+    },
+    {
+      "action": "teleport",
+      "label": "A flagged War Mode Human arrives",
+      "actor": "arrival",
+      "map": 0,
+      "x": -10624.5,
+      "y": 1096.66,
+      "z": 33.7641,
+      "o": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the arrival's Entering Town runs",
+      "actor": "arrival",
+      "metric": "aura",
+      "spell": 999119,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: and the arrival is still flagged",
+      "actor": "arrival",
+      "metric": "pvp_flagged",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Mercenary has not been flagged yet",
+      "actor": "mercenary",
+      "metric": "pvp_flagged",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the server lets the safe Mercenary attack the flagged arrival",
+      "actor": "mercenary",
+      "metric": "can_attack",
+      "target": "arrival",
+      "equals": 1
+    },
+    {
+      "action": "snapshot",
+      "label": "SETUP: count the Mercenary's melee hits",
+      "actor": "mercenary",
+      "metric": "melee_damage_count",
+      "save_as": "mercenary_swings"
+    },
+    {
+      "action": "attack",
+      "label": "The Mercenary starts auto-attack on the arrival",
+      "actor": "mercenary",
+      "target": "arrival"
+    },
+    {
+      "action": "assert",
+      "label": "Starting the fight flags the Mercenary again",
+      "actor": "mercenary",
+      "metric": "pvp_flagged",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "The Mercenary's swings land",
+      "actor": "mercenary",
+      "metric": "melee_damage_count",
+      "relative_to": "mercenary_swings",
+      "min": 1,
+      "within_ms": 6000
+    },
+    {
+      "action": "assert",
+      "label": "Striking an innocent first makes the Mercenary a Criminal",
+      "actor": "mercenary",
+      "metric": "aura",
+      "spell": 9930873,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "The arrival can attack the flagged Mercenary",
+      "actor": "arrival",
+      "metric": "can_attack",
+      "target": "mercenary",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The safe bystander can attack the flagged Mercenary",
+      "actor": "bystander",
+      "metric": "can_attack",
+      "target": "mercenary",
+      "equals": 1
+    },
+    {
+      "action": "attack",
+      "label": "The bystander joins in",
+      "actor": "bystander",
+      "target": "mercenary"
+    },
+    {
+      "action": "assert",
+      "label": "Attacking the Mercenary flags the bystander",
+      "actor": "bystander",
+      "metric": "pvp_flagged",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "stop_attack",
+      "label": "The bystander stops",
+      "actor": "bystander"
+    },
+    {
+      "action": "stop_attack",
+      "actor": "mercenary"
+    },
+    {
+      "action": "assert",
+      "label": "Once out of combat the bystander gets Entering Town again",
+      "actor": "bystander",
+      "metric": "aura",
+      "spell": 999119,
+      "equals": 1,
+      "within_ms": 20000
+    }
+  ]
+}

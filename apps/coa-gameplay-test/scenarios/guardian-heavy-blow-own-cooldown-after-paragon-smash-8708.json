@@ -1,0 +1,219 @@
+{
+  "schema": 1,
+  "name": "Guardian Heavy Blow keeps its own cooldown after Paragon Smash (#8708)",
+  "contract": [
+    "Paragon 706514: at ten 706516 stacks it applies 707138 and replaces Heavy Blow with Paragon Smash 802629.",
+    "Spell.dbc gives the two spells separate cooldowns: Paragon Smash 802629 Category 737, RecoveryTime 10000 ms;",
+    "Heavy Blow Rank 9 503126 Category 1087, RecoveryTime and CategoryRecoveryTime 10000 ms; both share only the",
+    "1500 ms global cooldown (StartRecoveryCategory 133). The report says Heavy Blow could not be cast after Paragon",
+    "Smash although its button showed no cooldown: spell_ascension_guardian_ability::After put every active Heavy Blow",
+    "rank on Paragon Smash's 10 s recovery without telling the client. Owner ruling G2 (2026-12-13): no shared",
+    "cooldown, each spell keeps its own. With Heavy Blow off cooldown and 707138 set, Paragon Smash must cast and",
+    "leave Heavy Blow's cooldown at 0 ms; after the global cooldown Heavy Blow must cast cleanly, hit the target and",
+    "start its own 10 s cooldown (8000-10000 ms, positive control)."
+  ],
+  "timeout_ms": 90000,
+  "players": [
+    {
+      "id": "guardian",
+      "race": 1,
+      "class": 18,
+      "level": 80,
+      "melee_hit_rating": 10000,
+      "spell_hit_rating": 10000,
+      "expertise_rating": 10000,
+      "attack_power": 1000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "dummy1",
+      "owner": "guardian",
+      "entry": 36,
+      "level": 80,
+      "health": 1000000,
+      "distance": 3,
+      "stationary": true
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let spawn AI and level scaling settle",
+      "ms": 5000
+    },
+    {
+      "action": "add_item",
+      "actor": "guardian",
+      "item": 851
+    },
+    {
+      "action": "add_item",
+      "actor": "guardian",
+      "item": 2362
+    },
+    {
+      "action": "equip",
+      "label": "Equip main-hand weapon for Heavy Blow",
+      "actor": "guardian",
+      "item": 851,
+      "slot": 15
+    },
+    {
+      "action": "equip",
+      "label": "Equip shield in off hand",
+      "actor": "guardian",
+      "item": 2362,
+      "slot": 16
+    },
+    {
+      "action": "learn",
+      "label": "Learn Heavy Blow Rank 9 (503126)",
+      "actor": "guardian",
+      "spell": 503126
+    },
+    {
+      "action": "learn",
+      "label": "Learn Paragon (706514)",
+      "actor": "guardian",
+      "spell": 706514
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Paragon passive aura is active",
+      "actor": "guardian",
+      "metric": "aura",
+      "spell": 706514,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Heavy Blow is off cooldown before Paragon Smash",
+      "actor": "guardian",
+      "metric": "cooldown_ms",
+      "spell": 503126,
+      "equals": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "Fixture Paragon Smash ready aura 707138 (the state ten stacks give)",
+      "actor": "guardian",
+      "spell": 707138,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Heavy Blow is replaced by Paragon Smash 802629",
+      "actor": "guardian",
+      "metric": "temporary_spell_replacement",
+      "spell": 503126,
+      "equals": 802629,
+      "within_ms": 2000
+    },
+    {
+      "action": "set_power",
+      "actor": "guardian",
+      "power": 3,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "label": "Cast Paragon Smash",
+      "actor": "guardian",
+      "spell": 802629,
+      "target": "dummy1"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Paragon Smash cast is accepted",
+      "actor": "guardian",
+      "metric": "cast_failure",
+      "spell": 802629,
+      "equals": 0,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Paragon Smash hits the target",
+      "actor": "guardian",
+      "metric": "spell_damage_count",
+      "spell": 802629,
+      "target": "dummy1",
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Paragon Smash consumes 707138",
+      "actor": "guardian",
+      "metric": "aura",
+      "spell": 707138,
+      "equals": 0,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Paragon Smash leaves Heavy Blow off cooldown",
+      "actor": "guardian",
+      "metric": "cooldown_ms",
+      "spell": 503126,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Replacement returns to Heavy Blow once 707138 is consumed",
+      "actor": "guardian",
+      "metric": "temporary_spell_replacement",
+      "spell": 503126,
+      "equals": 503126,
+      "within_ms": 2000
+    },
+    {
+      "action": "wait",
+      "label": "Let the 1500 ms global cooldown expire",
+      "ms": 2000
+    },
+    {
+      "action": "set_power",
+      "actor": "guardian",
+      "power": 3,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "label": "DISCRIMINATING: Cast Heavy Blow right after Paragon Smash",
+      "actor": "guardian",
+      "spell": 503126,
+      "target": "dummy1"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Heavy Blow cast is accepted",
+      "actor": "guardian",
+      "metric": "cast_failure",
+      "spell": 503126,
+      "equals": 0,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Heavy Blow hits the target",
+      "actor": "guardian",
+      "metric": "spell_damage_count",
+      "spell": 503126,
+      "target": "dummy1",
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Heavy Blow starts its own 10 s cooldown",
+      "actor": "guardian",
+      "metric": "cooldown_ms",
+      "spell": 503126,
+      "min": 8000,
+      "max": 10000
+    }
+  ]
+}

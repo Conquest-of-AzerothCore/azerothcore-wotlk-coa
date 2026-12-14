@@ -1,0 +1,166 @@
+{
+  "schema": 1,
+  "name": "Call Board PvP challenges: rated arena quests follow the arena season",
+  "contract": "The Proving Grounds rated quests 865000 (1v1) and 865001 (2v2) need rated arena games, which need an arena season. mod-hero-call-board's OnPlayerCanTakeQuest refuses them while sArenaSeasonMgr's state is ARENA_SEASON_STATE_DISABLED, so the Call Board's PvP tab does not list them; the skirmish quests 865003 and 866001 stay listed. A level 60 GM at the Stormwind Hero's Call Board sees both rated quests during the season, neither with the season disabled, and both again when the season is re-enabled. The case uses set_phase 1 and is therefore exclusive, so the process-global season state reaches no other running case. Teardown restores the incoming season state.",
+  "timeout_ms": 120000,
+  "location": {
+    "map": 0,
+    "x": -8822.9,
+    "y": 628.4,
+    "z": 93.8,
+    "o": 2.4
+  },
+  "players": [
+    {
+      "id": "hero",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "security": 3
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "label": "Join the world phase the board is spawned in",
+      "actor": "hero",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "label": "Let the Stormwind board's grid load",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "The Hero's Call Board is within reach",
+      "actor": "hero",
+      "metric": "nearby_gameobject_count",
+      "entry": 402000,
+      "equals": 1
+    },
+    {
+      "action": "arena_season",
+      "label": "SETUP: the arena season is in progress",
+      "active": true
+    },
+    {
+      "action": "use_nearby_gameobject",
+      "label": "Click the board during the season",
+      "actor": "hero",
+      "entry": 402000
+    },
+    {
+      "action": "gossip_select",
+      "label": "Choose PvP Quests",
+      "actor": "hero",
+      "option": 2
+    },
+    {
+      "action": "assert",
+      "label": "The season offers Proving Grounds: Rated 1v1",
+      "actor": "hero",
+      "metric": "quest_menu_has",
+      "quest": 865000,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "and Proving Grounds: Rated 2v2",
+      "actor": "hero",
+      "metric": "quest_menu_has",
+      "quest": 865001,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "and the 2v2 skirmish quest",
+      "actor": "hero",
+      "metric": "quest_menu_has",
+      "quest": 866001,
+      "equals": 1
+    },
+    {
+      "action": "arena_season",
+      "label": "The arena season is disabled",
+      "active": false
+    },
+    {
+      "action": "use_nearby_gameobject",
+      "label": "Click the board again",
+      "actor": "hero",
+      "entry": 402000
+    },
+    {
+      "action": "gossip_select",
+      "label": "Choose PvP Quests",
+      "actor": "hero",
+      "option": 2
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: without a season the rated 1v1 quest is not offered",
+      "actor": "hero",
+      "metric": "quest_menu_has",
+      "quest": 865000,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "nor the rated 2v2 quest",
+      "actor": "hero",
+      "metric": "quest_menu_has",
+      "quest": 865001,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: skirmish quests stay on the board",
+      "actor": "hero",
+      "metric": "quest_menu_has",
+      "quest": 866001,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: as does the 3v3 skirmish quest",
+      "actor": "hero",
+      "metric": "quest_menu_has",
+      "quest": 865003,
+      "equals": 1
+    },
+    {
+      "action": "arena_season",
+      "label": "Re-enable the arena season",
+      "active": true
+    },
+    {
+      "action": "use_nearby_gameobject",
+      "label": "Click the board once more",
+      "actor": "hero",
+      "entry": 402000
+    },
+    {
+      "action": "gossip_select",
+      "label": "Choose PvP Quests",
+      "actor": "hero",
+      "option": 2
+    },
+    {
+      "action": "assert",
+      "label": "The rated quests return with the season",
+      "actor": "hero",
+      "metric": "quest_menu_has",
+      "quest": 865000,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "both of them",
+      "actor": "hero",
+      "metric": "quest_menu_has",
+      "quest": 865001,
+      "equals": 1
+    }
+  ]
+}

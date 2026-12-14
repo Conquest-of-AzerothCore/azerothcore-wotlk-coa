@@ -24,7 +24,7 @@ struct TalentReplacement
     std::uint8_t MinAuraStacks = 0;
 };
 
-inline constexpr std::array<TalentReplacement, 30> TalentReplacements =
+inline constexpr std::array<TalentReplacement, 31> TalentReplacements =
 {{
     { 14, 9, 520853, 500028, {{ { 500610, 0 } }} },
     { 17, 18, 570727, 801059, {{
@@ -57,6 +57,7 @@ inline constexpr std::array<TalentReplacement, 30> TalentReplacements =
     { 20, 25, 505188, 562720, {{ { 680692, 0 } }} },
     { 20, 26, 504728, 562720, {{ { 801076, 0 } }} },
     { 20, 27, 504710, 562720, {{ { 562572, 0 } }} },
+    { 20, 99, 92114, 562720, {{ { 800157, 0 } }} },
     { 22, 32, 707430, 520175, {{
         { 801291, 0 }, { 501831, 14 }, { 501832, 22 }, { 501833, 30 },
         { 501834, 38 }, { 501835, 46 }, { 572578, 52 }

@@ -342,6 +342,9 @@ DEFAULT_DATABASES = {'LoginDatabase.WorkerThreads': '1', 'CharacterDatabase.Work
                      'WorldDatabase.TransactionIsolation': ''}
 SHIPPED_EXCLUSIVE = {'personal-bank-gold-refund-mail', 'personal-bank-gold-refund-trial-account',
                      'bloodforged-high-risk-drop', 'mythic-plus-release-stage-0-and-caps',
+                     'greench-scaling', 'greench-phase1', 'greench-phase2', 'greench-phase3',
+                     'greench-phase2-wipe', 'greench-rewards', 'greench-schedule', 'greench-pet-mount',
+                     'greench-heart-shrink', 'greench-spawn', 'greench-ground-wipe', 'greench-wave-melee', 'greench-wave-melee-damage-taken',
                      'mythic-plus-release-stage-keystone-stays-at-cap',
                      'mythic-plus-pack-tactics-ends-with-run',
                      'deadmines-sneed-gives-the-credit-12662',
@@ -414,6 +417,7 @@ SHIPPED_EXCLUSIVE = {'personal-bank-gold-refund-mail', 'personal-bank-gold-refun
                      'battleground-class-tuning-lift-damage-on',
                      'battleground-class-tuning-lift-healing-off',
                      'battleground-class-tuning-lift-healing-on',
+                     'class-tuning-config-bg-lift',
                      'battleground-stat-term-parity-spell-power-off',
                      'battleground-stat-term-parity-spell-power-on',
                      'battleground-stat-term-parity-attack-power-off',
@@ -447,7 +451,8 @@ SHIPPED_EXCLUSIVE = {'personal-bank-gold-refund-mail', 'personal-bank-gold-refun
                      'battleground-stat-term-parity-unfinished-classes-b-off',
                      'battleground-stat-term-parity-unfinished-classes-b-on',
                      'crows-cache-mercenary-wall-12720', 'crows-cache-carrier-cannot-hide-12720',
-                     'crows-cache-carrier-drops-12720', 'challenges-cache-toctou'}
+                     'crows-cache-carrier-drops-12720', 'challenges-cache-toctou',
+                     'pvp-callboard-arena-participation', 'pvp-callboard-rated-offer-gate'}
 UTC_EVENING = datetime(2026, 9, 24, 22, 40, tzinfo=timezone.utc)
 HYPER_THREAD_GROUPS = ('0-7,16-23', '8-15,24-31')
 FIRST_CCD = [*range(0, 8), *range(16, 24)]
@@ -1271,6 +1276,18 @@ class BatchTests(unittest.TestCase):
                                  ('Beta', True, []))
                 self.assertEqual([event['exclusive'] for event in admissions[1:]], [False] * 3)
                 self.assertEqual(result['simulation']['exclusive'], ['beta'])
+
+    def test_class_tuning_overrides_cases_run_exclusively_without_a_policy_entry(self):
+        self.write(self.definitions / 'scenarios' / 'beta.json',
+                   {**SCENARIOS['beta'],
+                    'class_tuning_overrides': {'ClassTuning.Tinker.Class.PvEDamage': '10'}})
+        code, result = self.simulated('--lanes', '3', '--scenario', 'beta', *SLOW[:3])
+        self.assertEqual(code, 0, self.stderr.getvalue())
+        admissions = self.events('lanes.log')
+        self.assertEqual((admissions[0]['name'], admissions[0]['exclusive'], admissions[0]['running']),
+                         ('Beta', True, []))
+        self.assertEqual([event['exclusive'] for event in admissions[1:]], [False] * 3)
+        self.assertEqual(result['simulation']['exclusive'], ['beta'])
 
     def test_battleground_stat_term_parity_cases_run_exclusively_without_a_policy_entry(self):
         for value in (True, False):

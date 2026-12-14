@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "name": "Mortal Wounds bleed carries SPELL_ATTR3_ALWAYS_HIT against boss parry/dodge (#15254)",
+  "contract": [
+    "#15254: Mortal Wounds bleed 504291 had DmgClass=MELEE and lacked SPELL_ATTR3_ALWAYS_HIT, causing boss",
+    "parry/dodge/miss rolls after a crit proc despite 0 parries across 88,470 live log applications.",
+    "bloodmage_talent_contracts adds SPELL_ATTR3_ALWAYS_HIT to 504291 so MeleeSpellHitResult avoids 0 of 512",
+    "samples against a higher-level enemy facing the caster, while a normal melee spell (800156) still rolls",
+    "avoidance."
+  ],
+  "timeout_ms": 60000,
+  "players": [
+    { "id": "bloodmage", "race": 1, "class": 20, "level": 80 }
+  ],
+  "creatures": [
+    {
+      "id": "boss",
+      "owner": "bloodmage",
+      "entry": 299,
+      "level": 83,
+      "health": 1000000,
+      "distance": 3
+    }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let level scaling settle", "ms": 4000 },
+    {
+      "action": "assert",
+      "label": "CONTROL: standard melee spell 800156 still rolls avoidance against a +3 level target",
+      "actor": "bloodmage",
+      "metric": "avoidance_samples",
+      "id": 5,
+      "spell": 800156,
+      "target": "boss",
+      "min": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING (#15254): Mortal Wounds bleed 504291 never parries/dodges/blocks",
+      "actor": "bloodmage",
+      "metric": "avoidance_samples",
+      "id": 5,
+      "spell": 504291,
+      "target": "boss",
+      "equals": 0
+    }
+  ]
+}

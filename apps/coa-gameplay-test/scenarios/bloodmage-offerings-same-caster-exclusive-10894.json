@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "name": "Bloodmage Offerings allow one per caster per target and stack across casters (#10894)",
+  "contract": [
+    "#10894 + Q-bm-8: spell_group 2114001 (stack_rule 2 EXCLUSIVE_FROM_SAME_CASTER) groups Sanguinary Offering",
+    "(706630 chain, covering rank 6 707340), Greater Sanguinary Offering (680299), Bloodsoaked Offering",
+    "(572400 chain), and Greater Bloodsoaked Offering (572404). Casting a second Offering on an ally replaces",
+    "the same caster's previous Offering while allowing two different Bloodmages to maintain distinct Offerings",
+    "on the same ally."
+  ],
+  "timeout_ms": 90000,
+  "players": [
+    { "id": "caster1", "race": 1, "class": 20, "level": 80 },
+    { "id": "caster2", "race": 1, "class": 20, "level": 80 },
+    { "id": "ally", "race": 1, "class": 20, "level": 80 }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let level scaling settle", "ms": 4000 },
+    { "action": "learn", "actor": "caster1", "spell": 707340 },
+    { "action": "learn", "actor": "caster1", "spell": 572400 },
+    { "action": "learn", "actor": "caster2", "spell": 706630 },
+    { "action": "cast", "actor": "caster1", "spell": 707340, "target": "ally" },
+    {
+      "action": "assert",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 707340,
+      "caster": "caster1",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    { "action": "wait", "label": "Wait past GCD", "ms": 2000 },
+    { "action": "cast", "actor": "caster1", "spell": 572400, "target": "ally" },
+    {
+      "action": "assert",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 572400,
+      "caster": "caster1",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING (#10894): same caster replaces their first Offering",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 707340,
+      "equals": 0
+    },
+    { "action": "cast", "actor": "caster2", "spell": 706630, "target": "ally" },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING (#10894): second Bloodmage adds their Offering alongside caster1",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 706630,
+      "caster": "caster2",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING (#10894): caster1's Bloodsoaked Offering stays active",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 572400,
+      "caster": "caster1",
+      "equals": 1
+    }
+  ]
+}

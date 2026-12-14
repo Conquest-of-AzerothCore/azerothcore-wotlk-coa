@@ -9,7 +9,7 @@ struct ScalingBaseEntry
     std::uint32_t Spell;
     std::uint8_t EffectMask;
 };
-inline constexpr std::array<ScalingBaseEntry, 454> ScalingBaseSpells =
+inline constexpr std::array<ScalingBaseEntry, 453> ScalingBaseSpells =
 {{
     {16549, 1},
     {17466, 1},
@@ -159,7 +159,6 @@ inline constexpr std::array<ScalingBaseEntry, 454> ScalingBaseSpells =
     {578254, 1},
     {578340, 1},
     {586212, 1},
-    {589023, 1},
     {602136, 1},
     {630937, 1},
     {653247, 4},

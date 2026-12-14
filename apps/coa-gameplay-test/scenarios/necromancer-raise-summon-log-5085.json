@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "name": "Necromancer raises are logged to the client as summons so damage meters credit the minion (#5085)",
+  "contract": [
+    "#5085: Recount does not count Necromancer minion damage. Raise: Lesser Skeletal Warrior 500970 summons",
+    "creature 50065 through the Necromancer script, which stops the native SPELL_EFFECT_SUMMON, so the client",
+    "never receives the SMSG_SPELLLOGEXECUTE (588) summon entry it turns into a SPELL_SUMMON combat log event.",
+    "Archived live logs record SPELL_SUMMON for 500970 and 504901. The raise must send exactly one such packet",
+    "to the Necromancer. The control is the packet count before the raise (0) and the same count three",
+    "seconds after it (still 1). The count covers every execute log the Necromancer receives in that window."
+  ],
+  "timeout_ms": 60000,
+  "location": { "map": 0, "x": -8917.41, "y": -115.853, "z": 82.3711, "o": 0 },
+  "players": [
+    { "id": "n", "race": 5, "class": 23, "level": 60 }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let spawn AI and the Life Force aura settle", "ms": 3000 },
+    { "action": "learn", "actor": "n", "spell": 500970 },
+    {
+      "action": "snapshot", "label": "Count summon logs before the raise", "actor": "n",
+      "metric": "server_packets", "opcode": 588, "save_as": "logs_before_raise"
+    },
+    {
+      "action": "assert", "label": "CONTROL: no summon log has reached the Necromancer yet", "actor": "n",
+      "metric": "server_packets", "opcode": 588, "equals": 0
+    },
+    { "action": "cast", "label": "Raise: Lesser Skeletal Warrior", "actor": "n", "spell": 500970 },
+    {
+      "action": "assert", "label": "SETUP: the Skeletal Warrior is raised", "actor": "n",
+      "metric": "owned_creature_count", "entry": 50065, "equals": 1, "within_ms": 8000
+    },
+    {
+      "action": "assert", "label": "#5085: the raise sent exactly one summon log to the Necromancer", "actor": "n",
+      "metric": "server_packets", "opcode": 588, "relative_to": "logs_before_raise", "equals": 1, "within_ms": 2000
+    },
+    { "action": "wait", "label": "Let the minion settle with no further raise", "ms": 3000 },
+    {
+      "action": "assert", "label": "CONTROL: no further summon log without another raise", "actor": "n",
+      "metric": "server_packets", "opcode": 588, "relative_to": "logs_before_raise", "equals": 1
+    }
+  ]
+}

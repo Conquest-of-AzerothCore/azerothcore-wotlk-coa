@@ -351,14 +351,27 @@ void ResetAscensionCooldown(Player* player, uint32 spellId, bool resetCategory)
     if (!player || !spellId)
         return;
 
-    player->RemoveSpellCooldown(spellId, true);
-
+    // A reset on a spell with no cooldown has nothing to clear: skipping the
+    // clear as well keeps the client's shared global-cooldown sweep intact,
+    // and skipping the re-send avoids surfacing its remainder as a phantom
+    // spell cooldown starting after the real GCD.
+    bool cleared = player->HasSpellCooldown(spellId);
     uint32 category = 0;
     if (resetCategory)
         if (SpellInfo const* spellInfo = sSpellMgr->GetSpellInfo(spellId))
             if ((category = spellInfo->GetCategory()))
-                player->RemoveCategoryCooldown(category);
+            {
+                SpellCategoryStore::const_iterator categorySpells = sSpellsByCategoryStore.find(category);
+                if (categorySpells != sSpellsByCategoryStore.end())
+                    for (std::pair<bool, uint32> const& categorySpell : categorySpells->second)
+                        cleared = cleared || player->HasSpellCooldown(categorySpell.second);
+            }
+    if (!cleared)
+        return;
 
+    player->RemoveSpellCooldown(spellId, true);
+    if (category)
+        player->RemoveCategoryCooldown(category);
     ResendRemainingGlobalCooldowns(player, spellId, category);
 }
 
@@ -873,7 +886,8 @@ void Spell::EffectAscensionRefreshAura(SpellEffIndex effIndex)
         return;
     }
 
-    int32 duration = effect.MiscValueB ? aura->GetDuration() + damage : damage;
+    int32 const oldDuration = aura->GetDuration();
+    int32 duration = effect.MiscValueB ? oldDuration + damage : damage;
     if (duration <= 0)
     {
         aura->Remove();
@@ -883,6 +897,11 @@ void Spell::EffectAscensionRefreshAura(SpellEffIndex effIndex)
     if (duration > aura->GetMaxDuration())
         aura->SetMaxDuration(duration);
     aura->SetDuration(duration);
+
+    if (!effect.MiscValueB || duration > oldDuration)
+        for (uint8 i = 0; i < MAX_SPELL_EFFECTS; ++i)
+            if (AuraEffect* aurEff = aura->GetEffect(i); aurEff && aurEff->IsPeriodic())
+                aurEff->ResetTicks();
 }
 
 void Spell::EffectAscensionModifyAuraStacks(SpellEffIndex effIndex)

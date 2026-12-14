@@ -1,0 +1,140 @@
+{
+  "schema": 1,
+  "name": "Necromancer Study of Death cuts Unholy Frenzy cooldown on every Skeletal Rogue Command hit",
+  "contract": "Study of Death 704721 reads 'Frost and Physical damage dealt by your Undead minions now reduces the cooldown of Unholy Frenzy by $/1000;302597S1 sec.' (302597 BasePoints -501 + DieSides 1 = -500 ms) with no internal cooldown. Command: Skeletal Rogue 504318 (300 Runic Power) orders each raised Skeletal Rogue 50078 (Raise: Skeletal Rogue 500969, 1 Life Force) to leap to the target and execute 5 Physical melee swings in one tick (+500 ms) when the target is below 35% health. With 3 Skeletal Rogues (capacity raised to 3 via Scourge Apprentice Training 680283) and a level-10 enemy at 30% health (0% miss/dodge/parry), Unholy Frenzy 805029 is cast before learning Study of Death in both phases so no Greater Zombies spawn: both phases measure elapsed game_time_ms (950..1150 ms) and landed pet_melee_hits (15..21, accounting for the 15 Command hits plus ordinary autoattacks) separately; without Study of Death Unholy Frenzy's cooldown drops only by elapsed time (-1150..-950 ms), whereas with Study of Death each landed hit cuts -500 ms plus its share of elapsed time (-582..-540 ms/hit) for a bounded total reduction (-11700..-8450 ms).",
+  "timeout_ms": 90000,
+  "location": { "map": 0, "x": -8917.41, "y": -115.853, "z": 82.3711, "o": 0 },
+  "players": [
+    {
+      "id": "necro", "race": 5, "class": 23, "level": 80,
+      "melee_hit_rating": 10000, "expertise_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "enemy", "owner": "necro", "entry": 299, "level": 10,
+      "health": 50000000, "distance": 6, "stationary": true
+    }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let spawn AI and level scaling settle", "ms": 3000 },
+    { "action": "learn", "actor": "necro", "spell": 680283 },
+    { "action": "learn", "actor": "necro", "spell": 500969 },
+    { "action": "learn", "actor": "necro", "spell": 504318 },
+    { "action": "learn", "actor": "necro", "spell": 805029 },
+    {
+      "action": "assert", "label": "SETUP: Scourge Apprentice Training raises Life Force capacity to 3",
+      "actor": "necro", "metric": "aura_stacks", "spell": 805011, "equals": 3, "within_ms": 3000
+    },
+    { "action": "set_power", "actor": "necro", "power": 0, "value": 1500 },
+    { "action": "cast", "label": "Raise the first Skeletal Rogue", "actor": "necro", "spell": 500969 },
+    {
+      "action": "assert", "label": "SETUP: one Skeletal Rogue", "actor": "necro",
+      "metric": "owned_creature_count", "entry": 50078, "equals": 1, "within_ms": 5000
+    },
+    { "action": "wait", "label": "Let the global cooldown pass", "ms": 1600 },
+    { "action": "set_power", "actor": "necro", "power": 0, "value": 1500 },
+    { "action": "cast", "label": "Raise the second Skeletal Rogue", "actor": "necro", "spell": 500969 },
+    {
+      "action": "assert", "label": "SETUP: two Skeletal Rogues", "actor": "necro",
+      "metric": "owned_creature_count", "entry": 50078, "equals": 2, "within_ms": 5000
+    },
+    { "action": "wait", "label": "Let the global cooldown pass", "ms": 1600 },
+    { "action": "set_power", "actor": "necro", "power": 0, "value": 1500 },
+    { "action": "cast", "label": "Raise the third Skeletal Rogue", "actor": "necro", "spell": 500969 },
+    {
+      "action": "assert", "label": "SETUP: three Skeletal Rogues", "actor": "necro",
+      "metric": "owned_creature_count", "entry": 50078, "equals": 3, "within_ms": 5000
+    },
+    { "action": "wait", "label": "Let minions settle", "ms": 1600 },
+    { "action": "set_health", "actor": "enemy", "value": 15000000 },
+    { "action": "set_power", "actor": "necro", "power": 0, "value": 1500 },
+    { "action": "set_power", "actor": "necro", "power": 6, "value": 1000 },
+    { "action": "cast", "label": "Cast Unholy Frenzy without Study of Death", "actor": "necro", "spell": 805029 },
+    {
+      "action": "assert", "label": "SETUP: Unholy Frenzy is on cooldown", "actor": "necro",
+      "metric": "cooldown_ms", "spell": 805029, "min": 175000, "within_ms": 2000
+    },
+    { "action": "wait", "label": "Let the global cooldown pass", "ms": 1600 },
+    {
+      "action": "snapshot", "actor": "necro", "metric": "cooldown_ms", "spell": 805029, "save_as": "cd_ctrl"
+    },
+    {
+      "action": "snapshot", "actor": "necro", "metric": "game_time_ms", "save_as": "t_ctrl"
+    },
+    {
+      "action": "snapshot", "actor": "necro", "metric": "pet_melee_hits", "entry": 50078, "save_as": "hits_ctrl0"
+    },
+    { "action": "cast", "label": "Command Skeletal Rogues without Study of Death", "actor": "necro", "spell": 504318, "target": "enemy" },
+    { "action": "wait", "label": "Allow leap and strikes to land", "ms": 1000 },
+    {
+      "action": "assert", "label": "SETUP: control elapsed game time stays near 1000 ms",
+      "actor": "necro", "metric": "game_time_ms",
+      "relative_to": "t_ctrl", "min": 950, "max": 1150
+    },
+    {
+      "action": "assert", "label": "SETUP: control Command lands 15 strikes plus ordinary autoattacks",
+      "actor": "necro", "metric": "pet_melee_hits", "entry": 50078,
+      "relative_to": "hits_ctrl0", "min": 15, "max": 21
+    },
+    {
+      "action": "assert", "label": "CONTROL: without Study of Death only elapsed time passes",
+      "actor": "necro", "metric": "cooldown_ms", "spell": 805029,
+      "relative_to": "cd_ctrl", "min": -1150, "max": -950
+    },
+    { "action": "reset_cooldown", "actor": "necro", "spell": 805029 },
+    { "action": "set_power", "actor": "necro", "power": 0, "value": 1500 },
+    { "action": "set_power", "actor": "necro", "power": 6, "value": 1000 },
+    { "action": "wait", "label": "Let the global cooldown pass", "ms": 1600 },
+    {
+      "action": "assert", "label": "SETUP: all three Skeletal Rogues remain alive",
+      "actor": "necro", "metric": "owned_creature_count", "entry": 50078, "equals": 3
+    },
+    {
+      "action": "assert", "label": "SETUP: the enemy remains below 35% health",
+      "actor": "enemy", "metric": "health_pct", "max": 34
+    },
+    { "action": "cast", "label": "Cast Unholy Frenzy before learning Study of Death so no Greater Zombies spawn", "actor": "necro", "spell": 805029 },
+    { "action": "learn", "actor": "necro", "spell": 704721 },
+    {
+      "action": "assert", "label": "SETUP: Study of Death is active", "actor": "necro",
+      "metric": "aura", "spell": 704721, "equals": 1, "within_ms": 2000
+    },
+    { "action": "wait", "label": "Let the global cooldown pass", "ms": 1600 },
+    {
+      "action": "snapshot", "actor": "necro", "metric": "cooldown_ms", "spell": 805029, "save_as": "cd_with"
+    },
+    {
+      "action": "snapshot", "actor": "necro", "metric": "game_time_ms", "save_as": "t_with"
+    },
+    {
+      "action": "snapshot", "actor": "necro", "metric": "pet_melee_hits", "entry": 50078, "save_as": "hits_with0"
+    },
+    { "action": "cast", "label": "Command Skeletal Rogues with Study of Death", "actor": "necro", "spell": 504318, "target": "enemy" },
+    { "action": "wait", "label": "Allow leap and all 15 strikes to land", "ms": 1000 },
+    {
+      "action": "assert", "label": "SETUP: elapsed game time stays near 1000 ms",
+      "actor": "necro", "metric": "game_time_ms",
+      "relative_to": "t_with", "min": 950, "max": 1150
+    },
+    {
+      "action": "snapshot", "actor": "necro", "metric": "pet_melee_hits", "entry": 50078,
+      "relative_to": "hits_with0", "save_as": "hits_with"
+    },
+    {
+      "action": "assert", "label": "SETUP: all 15 Command strikes plus ordinary autoattacks land",
+      "actor": "necro", "metric": "pet_melee_hits", "entry": 50078,
+      "relative_to": "hits_with0", "min": 15, "max": 21
+    },
+    {
+      "action": "assert", "label": "DISCRIMINATING: each landed hit cuts Unholy Frenzy cooldown by 500 ms plus its share of elapsed time",
+      "actor": "necro", "metric": "cooldown_ms", "spell": 805029,
+      "relative_to": "cd_with", "ratio_to": "hits_with", "min": -582, "max": -540
+    },
+    {
+      "action": "assert", "label": "DISCRIMINATING: total cooldown drop matches 15 Command strikes plus ordinary autoattacks and elapsed time",
+      "actor": "necro", "metric": "cooldown_ms", "spell": 805029,
+      "relative_to": "cd_with", "min": -11700, "max": -8450
+    }
+  ]
+}

@@ -57,6 +57,7 @@ public:
     int32 GetBaseAmount() const { return m_baseAmount; }
     int32 GetDieSides() const { return m_dieSides; }
     int32 GetAmplitude() const { return m_amplitude; }
+    void SetAmplitude(int32 amplitude) { m_amplitude = amplitude; }
 
     int32 GetMiscValueB() const;
     int32 GetMiscValue() const;

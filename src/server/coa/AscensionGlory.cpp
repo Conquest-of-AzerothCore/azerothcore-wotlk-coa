@@ -108,7 +108,7 @@ public:
         Earn(player, HonorableKillGlory);
     }
 
-    void OnPlayerHonorableKillingBlow(Player* killer, Player*) override
+    void OnPlayerHonorableKillingBlow(Player* killer, Player*, bool) override
     {
         Earn(killer, KillingBlowBonusGlory);
     }

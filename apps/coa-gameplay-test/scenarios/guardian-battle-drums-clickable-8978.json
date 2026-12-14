@@ -1,0 +1,551 @@
+{
+  "schema": 1,
+  "name": "Guardian Battle Drums are clicked like live, with no proximity buff (#8978)",
+  "contract": "Live Battle Drums 803683 objects 9000117 are type 22 spellcasters: the client gameobject cache records spell 570759, 25 charges and party-only use, and live combat logs show each user casting 570759 on itself. No player is buffed by standing near the drums. A grouped ally who clicks a drum casts 570759 on itself (5 charges, 30 s per Spell.dbc). An ungrouped player is refused. The Guardian may click its own drum. Each successful click spends one of a drum's 25 uses, and the 25th removes it.",
+  "timeout_ms": 90000,
+  "location": {
+    "map": 0,
+    "x": -8949.95,
+    "y": -132.493,
+    "z": 83.5312,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "g",
+      "race": 1,
+      "class": 18,
+      "level": 60
+    },
+    {
+      "id": "ally",
+      "race": 1,
+      "class": 18,
+      "level": 60
+    },
+    {
+      "id": "stranger",
+      "race": 1,
+      "class": 18,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let spawn AI settle",
+      "ms": 3000
+    },
+    {
+      "action": "group",
+      "actor": "g",
+      "target": "ally"
+    },
+    {
+      "action": "learn",
+      "actor": "g",
+      "spell": 803683
+    },
+    {
+      "action": "relocate",
+      "label": "ally stands 2 yd in front of the Guardian, next to the front drum",
+      "actor": "ally",
+      "dx": 2
+    },
+    {
+      "action": "set_power",
+      "actor": "g",
+      "power": 3,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "actor": "g",
+      "spell": 803683
+    },
+    {
+      "action": "assert",
+      "label": "Battle Drums places three drums",
+      "actor": "g",
+      "metric": "owned_gameobject_count",
+      "entry": 9000117,
+      "equals": 3,
+      "within_ms": 1500
+    },
+    {
+      "action": "wait",
+      "label": "the removed proximity loop buffed every friendly player within 12 yd every 250 ms",
+      "ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: no Battle Drums buff on the grouped ally from standing near the drums",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 570759,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: no Battle Drums buff on the Guardian from standing near the drums",
+      "actor": "g",
+      "metric": "aura",
+      "spell": 570759,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: no Battle Drums buff on the ungrouped player near the drums",
+      "actor": "stranger",
+      "metric": "aura",
+      "spell": 570759,
+      "equals": 0
+    },
+    {
+      "action": "use_gameobject",
+      "label": "ally clicks the Guardian's drum nearest to it (use 1)",
+      "actor": "ally",
+      "entry": 9000117,
+      "owner": "g",
+      "nearest": true
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the click buffs the ally, cast by the ally itself",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 570759,
+      "caster": "ally",
+      "equals": 1,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "the ally's buff holds 5 charges (570759 ProcCharges 5)",
+      "actor": "ally",
+      "metric": "aura_charges",
+      "spell": 570759,
+      "equals": 5
+    },
+    {
+      "action": "assert",
+      "label": "the ally's buff lasts 30 s (570759 DurationIndex 9 = 30000 ms)",
+      "actor": "ally",
+      "metric": "aura_duration_ms",
+      "spell": 570759,
+      "min": 28500,
+      "max": 30000
+    },
+    {
+      "action": "assert",
+      "label": "the ally cast 570759 once",
+      "actor": "ally",
+      "metric": "spell_cast_count",
+      "spell": 570759,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "the Guardian did not cast 570759",
+      "actor": "g",
+      "metric": "spell_cast_count",
+      "spell": 570759,
+      "equals": 0
+    },
+    {
+      "action": "relocate",
+      "label": "stranger stands next to the front drum too",
+      "actor": "stranger",
+      "dx": 2
+    },
+    {
+      "action": "use_gameobject",
+      "label": "the ungrouped player clicks the same drum",
+      "actor": "stranger",
+      "entry": 9000117,
+      "owner": "g",
+      "nearest": true
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: party-only drum refuses an ungrouped player",
+      "actor": "stranger",
+      "metric": "aura",
+      "spell": 570759,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "the refused click cast nothing",
+      "actor": "stranger",
+      "metric": "spell_cast_count",
+      "spell": 570759,
+      "equals": 0
+    },
+    {
+      "action": "relocate",
+      "label": "the Guardian steps back, nearest to a rear drum",
+      "actor": "g",
+      "dx": -2
+    },
+    {
+      "action": "use_gameobject",
+      "label": "the Guardian clicks its own rear drum",
+      "actor": "g",
+      "entry": 9000117,
+      "nearest": true
+    },
+    {
+      "action": "assert",
+      "label": "the owner may click: the Guardian holds its own buff",
+      "actor": "g",
+      "metric": "aura",
+      "spell": 570759,
+      "caster": "g",
+      "equals": 1,
+      "within_ms": 1000
+    },
+    {
+      "action": "wait",
+      "label": "global cooldown of 570759 before use 2",
+      "ms": 1600
+    },
+    {
+      "action": "use_gameobject",
+      "label": "ally clicks the front drum (use 2)",
+      "actor": "ally",
+      "entry": 9000117,
+      "owner": "g",
+      "nearest": true
+    },
+    {
+      "action": "wait",
+      "label": "global cooldown of 570759 before use 3",
+      "ms": 1600
+    },
+    {
+      "action": "use_gameobject",
+      "label": "ally clicks the front drum (use 3)",
+      "actor": "ally",
+      "entry": 9000117,
+      "owner": "g",
+      "nearest": true
+    },
+    {
+      "action": "wait",
+      "label": "global cooldown of 570759 before use 4",
+      "ms": 1600
+    },
+    {
+      "action": "use_gameobject",
+      "label": "ally clicks the front drum (use 4)",
+      "actor": "ally",
+      "entry": 9000117,
+      "owner": "g",
+      "nearest": true
+    },
+    {
+      "action": "wait",
+      "label": "global cooldown of 570759 before use 5",
+      "ms": 1600
+    },
+    {
+      "action": "use_gameobject",
+      "label": "ally clicks the front drum (use 5)",
+      "actor": "ally",
+      "entry": 9000117,
+      "owner": "g",
+      "nearest": true
+    },
+    {
+      "action": "wait",
+      "label": "global cooldown of 570759 before use 6",
+      "ms": 1600
+    },
+    {
+      "action": "use_gameobject",
+      "label": "ally clicks the front drum (use 6)",
+      "actor": "ally",
+      "entry": 9000117,
+      "owner": "g",
+      "nearest": true
+    },
+    {
+      "action": "wait",
+      "label": "global cooldown of 570759 before use 7",
+      "ms": 1600
+    },
+    {
+      "action": "use_gameobject",
+      "label": "ally clicks the front drum (use 7)",
+      "actor": "ally",
+      "entry": 9000117,
+      "owner": "g",
+      "nearest": true
+    },
+    {
+      "action": "wait",
+      "label": "global cooldown of 570759 before use 8",
+      "ms": 1600
+    },
+    {
+      "action": "use_gameobject",
+      "label": "ally clicks the front drum (use 8)",
+      "actor": "ally",
+      "entry": 9000117,
+      "owner": "g",
+      "nearest": true
+    },
+    {
+      "action": "wait",
+      "label": "global cooldown of 570759 before use 9",
+      "ms": 1600
+    },
+    {
+      "action": "use_gameobject",
+      "label": "ally clicks the front drum (use 9)",
+      "actor": "ally",
+      "entry": 9000117,
+      "owner": "g",
+      "nearest": true
+    },
+    {
+      "action": "wait",
+      "label": "global cooldown of 570759 before use 10",
+      "ms": 1600
+    },
+    {
+      "action": "use_gameobject",
+      "label": "ally clicks the front drum (use 10)",
+      "actor": "ally",
+      "entry": 9000117,
+      "owner": "g",
+      "nearest": true
+    },
+    {
+      "action": "wait",
+      "label": "global cooldown of 570759 before use 11",
+      "ms": 1600
+    },
+    {
+      "action": "use_gameobject",
+      "label": "ally clicks the front drum (use 11)",
+      "actor": "ally",
+      "entry": 9000117,
+      "owner": "g",
+      "nearest": true
+    },
+    {
+      "action": "wait",
+      "label": "global cooldown of 570759 before use 12",
+      "ms": 1600
+    },
+    {
+      "action": "use_gameobject",
+      "label": "ally clicks the front drum (use 12)",
+      "actor": "ally",
+      "entry": 9000117,
+      "owner": "g",
+      "nearest": true
+    },
+    {
+      "action": "wait",
+      "label": "global cooldown of 570759 before use 13",
+      "ms": 1600
+    },
+    {
+      "action": "use_gameobject",
+      "label": "ally clicks the front drum (use 13)",
+      "actor": "ally",
+      "entry": 9000117,
+      "owner": "g",
+      "nearest": true
+    },
+    {
+      "action": "wait",
+      "label": "global cooldown of 570759 before use 14",
+      "ms": 1600
+    },
+    {
+      "action": "use_gameobject",
+      "label": "ally clicks the front drum (use 14)",
+      "actor": "ally",
+      "entry": 9000117,
+      "owner": "g",
+      "nearest": true
+    },
+    {
+      "action": "wait",
+      "label": "global cooldown of 570759 before use 15",
+      "ms": 1600
+    },
+    {
+      "action": "use_gameobject",
+      "label": "ally clicks the front drum (use 15)",
+      "actor": "ally",
+      "entry": 9000117,
+      "owner": "g",
+      "nearest": true
+    },
+    {
+      "action": "wait",
+      "label": "global cooldown of 570759 before use 16",
+      "ms": 1600
+    },
+    {
+      "action": "use_gameobject",
+      "label": "ally clicks the front drum (use 16)",
+      "actor": "ally",
+      "entry": 9000117,
+      "owner": "g",
+      "nearest": true
+    },
+    {
+      "action": "wait",
+      "label": "global cooldown of 570759 before use 17",
+      "ms": 1600
+    },
+    {
+      "action": "use_gameobject",
+      "label": "ally clicks the front drum (use 17)",
+      "actor": "ally",
+      "entry": 9000117,
+      "owner": "g",
+      "nearest": true
+    },
+    {
+      "action": "wait",
+      "label": "global cooldown of 570759 before use 18",
+      "ms": 1600
+    },
+    {
+      "action": "use_gameobject",
+      "label": "ally clicks the front drum (use 18)",
+      "actor": "ally",
+      "entry": 9000117,
+      "owner": "g",
+      "nearest": true
+    },
+    {
+      "action": "wait",
+      "label": "global cooldown of 570759 before use 19",
+      "ms": 1600
+    },
+    {
+      "action": "use_gameobject",
+      "label": "ally clicks the front drum (use 19)",
+      "actor": "ally",
+      "entry": 9000117,
+      "owner": "g",
+      "nearest": true
+    },
+    {
+      "action": "wait",
+      "label": "global cooldown of 570759 before use 20",
+      "ms": 1600
+    },
+    {
+      "action": "use_gameobject",
+      "label": "ally clicks the front drum (use 20)",
+      "actor": "ally",
+      "entry": 9000117,
+      "owner": "g",
+      "nearest": true
+    },
+    {
+      "action": "wait",
+      "label": "global cooldown of 570759 before use 21",
+      "ms": 1600
+    },
+    {
+      "action": "use_gameobject",
+      "label": "ally clicks the front drum (use 21)",
+      "actor": "ally",
+      "entry": 9000117,
+      "owner": "g",
+      "nearest": true
+    },
+    {
+      "action": "wait",
+      "label": "global cooldown of 570759 before use 22",
+      "ms": 1600
+    },
+    {
+      "action": "use_gameobject",
+      "label": "ally clicks the front drum (use 22)",
+      "actor": "ally",
+      "entry": 9000117,
+      "owner": "g",
+      "nearest": true
+    },
+    {
+      "action": "wait",
+      "label": "global cooldown of 570759 before use 23",
+      "ms": 1600
+    },
+    {
+      "action": "use_gameobject",
+      "label": "ally clicks the front drum (use 23)",
+      "actor": "ally",
+      "entry": 9000117,
+      "owner": "g",
+      "nearest": true
+    },
+    {
+      "action": "wait",
+      "label": "global cooldown of 570759 before use 24",
+      "ms": 1600
+    },
+    {
+      "action": "use_gameobject",
+      "label": "ally clicks the front drum (use 24)",
+      "actor": "ally",
+      "entry": 9000117,
+      "owner": "g",
+      "nearest": true
+    },
+    {
+      "action": "wait",
+      "label": "global cooldown of 570759 before use 25",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: 24 uses leave the front drum standing",
+      "actor": "g",
+      "metric": "owned_gameobject_count",
+      "entry": 9000117,
+      "equals": 3
+    },
+    {
+      "action": "use_gameobject",
+      "label": "ally clicks the front drum (use 25)",
+      "actor": "ally",
+      "entry": 9000117,
+      "owner": "g",
+      "nearest": true
+    },
+    {
+      "action": "assert",
+      "label": "the ally cast 570759 25 times",
+      "actor": "ally",
+      "metric": "spell_cast_count",
+      "spell": 570759,
+      "equals": 25,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the 25th use removes the front drum (Data1 25 charges)",
+      "actor": "g",
+      "metric": "owned_gameobject_count",
+      "entry": 9000117,
+      "equals": 2,
+      "within_ms": 1500
+    }
+  ]
+}

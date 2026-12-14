@@ -70,6 +70,8 @@ void Virulency(Player* player, Unit* target)
                     if (AuraEffect* effect = copy->GetEffect(index))
                     {
                         effect->ChangeAmount(saved.amounts[index]);
+                        if (saved.amplitudes[index] > 0)
+                            effect->SetAmplitude(saved.amplitudes[index]);
                         effect->SetPeriodicTimer(saved.timers[index]);
                     }
             }
@@ -89,12 +91,13 @@ void Virulency(Player* player, Unit* target)
         Aura* aura = application->GetBase();
         if (aura->GetCasterGUID() != player->GetGUID() || !Disease(aura->GetSpellInfo()))
             continue;
-        aura->RefreshDuration();
+        RefreshDisease(aura);
         DiseaseSnapshot saved = {aura->GetId(),
                                  aura->GetStackAmount(),
                                  aura->GetDuration(),
                                  aura->GetMaxDuration(),
                                  aura->GetScriptValue(801747),
+                                 {},
                                  {},
                                  {}};
         for (uint8 index = 0; index < MAX_SPELL_EFFECTS; ++index)
@@ -102,6 +105,7 @@ void Virulency(Player* player, Unit* target)
             {
                 saved.amounts[index] = effect->GetAmount();
                 saved.timers[index] = effect->GetPeriodicTimer();
+                saved.amplitudes[index] = effect->GetAmplitude();
             }
         state.diseases.push_back(saved);
     }

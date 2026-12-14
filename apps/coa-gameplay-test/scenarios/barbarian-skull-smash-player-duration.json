@@ -22,7 +22,13 @@
     { "action": "wait", "label": "settle", "ms": 3000 },
     { "action": "learn", "actor": "b", "spell": 560532 },
     { "action": "set_aura", "actor": "b", "spell": 823764, "stacks": 1 },
+    { "action": "set_aura", "label": "War Mode", "actor": "b", "spell": 9931032, "stacks": 0 },
+    { "action": "set_aura", "actor": "b", "spell": 1004019, "stacks": 0 },
+    { "action": "set_aura", "actor": "b", "spell": 1004119, "stacks": 1 },
     { "action": "pvp", "actor": "b", "enabled": true },
+    { "action": "set_aura", "label": "War Mode", "actor": "enemy", "spell": 9931032, "stacks": 0 },
+    { "action": "set_aura", "actor": "enemy", "spell": 1004019, "stacks": 0 },
+    { "action": "set_aura", "actor": "enemy", "spell": 1004119, "stacks": 1 },
     { "action": "pvp", "actor": "enemy", "enabled": true },
     { "action": "wait", "label": "pvp settle", "ms": 500 },
 

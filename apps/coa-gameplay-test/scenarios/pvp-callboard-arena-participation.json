@@ -1,0 +1,1339 @@
+{
+  "schema": 1,
+  "name": "Call Board PvP challenges: Proving Grounds arena participation credit",
+  "contract": "The Proving Grounds quests count finished arena matches for winner and loser alike: 865000 rated 1v1 (credit 890002), 865001 rated 2v2 (890003), 865003 3v3 skirmish (80418) and 866001 2v2 skirmish (80417). mod-hero-call-board credits them in OnBattlegroundEndReward; a 1v1 skirmish and a War Game count for none. Four level 80 players (two Alliance, two Horde) with all four quests finish a 2v2 skirmish: each gets 866001 = 1 and nothing else. Two of them finish a 1v1 skirmish: no count changes. All four finish a rated 2v2 solo-queue match: each gets 865001 = 1.",
+  "timeout_ms": 600000,
+  "location": {
+    "map": 0,
+    "x": -8809.6,
+    "y": 625.0,
+    "z": 94.979,
+    "o": 2.1
+  },
+  "players": [
+    {
+      "id": "a1",
+      "race": 1,
+      "class": 1,
+      "level": 80
+    },
+    {
+      "id": "a2",
+      "race": 1,
+      "class": 1,
+      "level": 80
+    },
+    {
+      "id": "h1",
+      "race": 2,
+      "class": 1,
+      "level": 80
+    },
+    {
+      "id": "h2",
+      "race": 2,
+      "class": 1,
+      "level": 80
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let the characters settle",
+      "ms": 3000
+    },
+    {
+      "action": "prepare_quest",
+      "actor": "a1",
+      "quest": 865000,
+      "complete": false
+    },
+    {
+      "action": "prepare_quest",
+      "actor": "a1",
+      "quest": 865001,
+      "complete": false
+    },
+    {
+      "action": "prepare_quest",
+      "actor": "a1",
+      "quest": 865003,
+      "complete": false
+    },
+    {
+      "action": "prepare_quest",
+      "actor": "a1",
+      "quest": 866001,
+      "complete": false
+    },
+    {
+      "action": "prepare_quest",
+      "actor": "a2",
+      "quest": 865000,
+      "complete": false
+    },
+    {
+      "action": "prepare_quest",
+      "actor": "a2",
+      "quest": 865001,
+      "complete": false
+    },
+    {
+      "action": "prepare_quest",
+      "actor": "a2",
+      "quest": 865003,
+      "complete": false
+    },
+    {
+      "action": "prepare_quest",
+      "actor": "a2",
+      "quest": 866001,
+      "complete": false
+    },
+    {
+      "action": "prepare_quest",
+      "actor": "h1",
+      "quest": 865000,
+      "complete": false
+    },
+    {
+      "action": "prepare_quest",
+      "actor": "h1",
+      "quest": 865001,
+      "complete": false
+    },
+    {
+      "action": "prepare_quest",
+      "actor": "h1",
+      "quest": 865003,
+      "complete": false
+    },
+    {
+      "action": "prepare_quest",
+      "actor": "h1",
+      "quest": 866001,
+      "complete": false
+    },
+    {
+      "action": "prepare_quest",
+      "actor": "h2",
+      "quest": 865000,
+      "complete": false
+    },
+    {
+      "action": "prepare_quest",
+      "actor": "h2",
+      "quest": 865001,
+      "complete": false
+    },
+    {
+      "action": "prepare_quest",
+      "actor": "h2",
+      "quest": 865003,
+      "complete": false
+    },
+    {
+      "action": "prepare_quest",
+      "actor": "h2",
+      "quest": 866001,
+      "complete": false
+    },
+    {
+      "action": "client_packet",
+      "label": "a1 joins the skirmish queue",
+      "actor": "a1",
+      "opcode": 856,
+      "consumed": false,
+      "fields": [
+        {
+          "u64": 0
+        },
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "client_packet",
+      "label": "a2 joins the skirmish queue",
+      "actor": "a2",
+      "opcode": 856,
+      "consumed": false,
+      "fields": [
+        {
+          "u64": 0
+        },
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "client_packet",
+      "label": "h1 joins the skirmish queue",
+      "actor": "h1",
+      "opcode": 856,
+      "consumed": false,
+      "fields": [
+        {
+          "u64": 0
+        },
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "client_packet",
+      "label": "h2 joins the skirmish queue",
+      "actor": "h2",
+      "opcode": 856,
+      "consumed": false,
+      "fields": [
+        {
+          "u64": 0
+        },
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "wait",
+      "label": "Let the queue match a 2v2 skirmish",
+      "ms": 5000
+    },
+    {
+      "action": "client_packet",
+      "label": "a1 enters the arena",
+      "actor": "a1",
+      "opcode": 725,
+      "consumed": false,
+      "fields": [
+        {
+          "u8": 2
+        },
+        {
+          "u8": 14
+        },
+        {
+          "invited_battleground_type": "a1"
+        },
+        {
+          "u8": 144
+        },
+        {
+          "u8": 31
+        },
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "client_packet",
+      "label": "a2 enters the arena",
+      "actor": "a2",
+      "opcode": 725,
+      "consumed": false,
+      "fields": [
+        {
+          "u8": 2
+        },
+        {
+          "u8": 14
+        },
+        {
+          "invited_battleground_type": "a2"
+        },
+        {
+          "u8": 144
+        },
+        {
+          "u8": 31
+        },
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "client_packet",
+      "label": "h1 enters the arena",
+      "actor": "h1",
+      "opcode": 725,
+      "consumed": false,
+      "fields": [
+        {
+          "u8": 2
+        },
+        {
+          "u8": 14
+        },
+        {
+          "invited_battleground_type": "h1"
+        },
+        {
+          "u8": 144
+        },
+        {
+          "u8": 31
+        },
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "client_packet",
+      "label": "h2 enters the arena",
+      "actor": "h2",
+      "opcode": 725,
+      "consumed": false,
+      "fields": [
+        {
+          "u8": 2
+        },
+        {
+          "u8": 14
+        },
+        {
+          "invited_battleground_type": "h2"
+        },
+        {
+          "u8": 144
+        },
+        {
+          "u8": 31
+        },
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "a1 is in the arena",
+      "actor": "a1",
+      "metric": "in_arena",
+      "equals": 1,
+      "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "a2 is in the arena",
+      "actor": "a2",
+      "metric": "in_arena",
+      "equals": 1,
+      "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "h1 is in the arena",
+      "actor": "h1",
+      "metric": "in_arena",
+      "equals": 1,
+      "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "h2 is in the arena",
+      "actor": "h2",
+      "metric": "in_arena",
+      "equals": 1,
+      "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "h1 plays for Horde",
+      "actor": "h1",
+      "metric": "battleground_team",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "h2 plays for Horde",
+      "actor": "h2",
+      "metric": "battleground_team",
+      "equals": 1
+    },
+    {
+      "action": "wait",
+      "label": "Wait for the arena gates to open",
+      "ms": 80000
+    },
+    {
+      "action": "die",
+      "label": "h1 falls",
+      "actor": "h1"
+    },
+    {
+      "action": "die",
+      "label": "h2 falls; the match ends and the arena revives its dead",
+      "actor": "h2",
+      "revived": true
+    },
+    {
+      "action": "assert",
+      "label": "A finished 2v2 skirmish counts for a1, winner or loser",
+      "actor": "a1",
+      "metric": "quest_objective_count",
+      "quest": 866001,
+      "index": 0,
+      "equals": 1,
+      "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "A finished 2v2 skirmish counts for a2, winner or loser",
+      "actor": "a2",
+      "metric": "quest_objective_count",
+      "quest": 866001,
+      "index": 0,
+      "equals": 1,
+      "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "A finished 2v2 skirmish counts for h1, winner or loser",
+      "actor": "h1",
+      "metric": "quest_objective_count",
+      "quest": 866001,
+      "index": 0,
+      "equals": 1,
+      "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "A finished 2v2 skirmish counts for h2, winner or loser",
+      "actor": "h2",
+      "metric": "quest_objective_count",
+      "quest": 866001,
+      "index": 0,
+      "equals": 1,
+      "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "but not toward 3v3 skirmishes for a1",
+      "actor": "a1",
+      "metric": "quest_objective_count",
+      "quest": 865003,
+      "index": 0,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "nor toward rated 2v2 for a1",
+      "actor": "a1",
+      "metric": "quest_objective_count",
+      "quest": 865001,
+      "index": 0,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "but not toward 3v3 skirmishes for a2",
+      "actor": "a2",
+      "metric": "quest_objective_count",
+      "quest": 865003,
+      "index": 0,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "nor toward rated 2v2 for a2",
+      "actor": "a2",
+      "metric": "quest_objective_count",
+      "quest": 865001,
+      "index": 0,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "but not toward 3v3 skirmishes for h1",
+      "actor": "h1",
+      "metric": "quest_objective_count",
+      "quest": 865003,
+      "index": 0,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "nor toward rated 2v2 for h1",
+      "actor": "h1",
+      "metric": "quest_objective_count",
+      "quest": 865001,
+      "index": 0,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "but not toward 3v3 skirmishes for h2",
+      "actor": "h2",
+      "metric": "quest_objective_count",
+      "quest": 865003,
+      "index": 0,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "nor toward rated 2v2 for h2",
+      "actor": "h2",
+      "metric": "quest_objective_count",
+      "quest": 865001,
+      "index": 0,
+      "equals": 0
+    },
+    {
+      "action": "client_packet",
+      "label": "a1 leaves the finished arena",
+      "actor": "a1",
+      "opcode": 737,
+      "consumed": false,
+      "fields": [
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        },
+        {
+          "u32": 2
+        },
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "a1 is out of the arena",
+      "actor": "a1",
+      "metric": "in_arena",
+      "equals": 0,
+      "within_ms": 30000
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "client_packet",
+      "label": "a2 leaves the finished arena",
+      "actor": "a2",
+      "opcode": 737,
+      "consumed": false,
+      "fields": [
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        },
+        {
+          "u32": 2
+        },
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "a2 is out of the arena",
+      "actor": "a2",
+      "metric": "in_arena",
+      "equals": 0,
+      "within_ms": 30000
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "client_packet",
+      "label": "h1 leaves the finished arena",
+      "actor": "h1",
+      "opcode": 737,
+      "consumed": false,
+      "fields": [
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        },
+        {
+          "u32": 2
+        },
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "h1 is out of the arena",
+      "actor": "h1",
+      "metric": "in_arena",
+      "equals": 0,
+      "within_ms": 30000
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "client_packet",
+      "label": "h2 leaves the finished arena",
+      "actor": "h2",
+      "opcode": 737,
+      "consumed": false,
+      "fields": [
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        },
+        {
+          "u32": 2
+        },
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "h2 is out of the arena",
+      "actor": "h2",
+      "metric": "in_arena",
+      "equals": 0,
+      "within_ms": 30000
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "client_packet",
+      "label": "a1 joins the skirmish queue",
+      "actor": "a1",
+      "opcode": 856,
+      "consumed": false,
+      "fields": [
+        {
+          "u64": 0
+        },
+        {
+          "u8": 2
+        },
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "client_packet",
+      "label": "h1 joins the skirmish queue",
+      "actor": "h1",
+      "opcode": 856,
+      "consumed": false,
+      "fields": [
+        {
+          "u64": 0
+        },
+        {
+          "u8": 2
+        },
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "label": "Let the queue match a 1v1 skirmish",
+      "ms": 5000
+    },
+    {
+      "action": "client_packet",
+      "label": "a1 enters the arena",
+      "actor": "a1",
+      "opcode": 725,
+      "consumed": false,
+      "fields": [
+        {
+          "u8": 1
+        },
+        {
+          "u8": 14
+        },
+        {
+          "invited_battleground_type": "a1"
+        },
+        {
+          "u8": 144
+        },
+        {
+          "u8": 31
+        },
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "client_packet",
+      "label": "h1 enters the arena",
+      "actor": "h1",
+      "opcode": 725,
+      "consumed": false,
+      "fields": [
+        {
+          "u8": 1
+        },
+        {
+          "u8": 14
+        },
+        {
+          "invited_battleground_type": "h1"
+        },
+        {
+          "u8": 144
+        },
+        {
+          "u8": 31
+        },
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "a1 is in the arena",
+      "actor": "a1",
+      "metric": "in_arena",
+      "equals": 1,
+      "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "h1 is in the arena",
+      "actor": "h1",
+      "metric": "in_arena",
+      "equals": 1,
+      "within_ms": 30000
+    },
+    {
+      "action": "wait",
+      "label": "Wait for the arena gates to open",
+      "ms": 80000
+    },
+    {
+      "action": "die",
+      "label": "h1 falls; the 1v1 skirmish ends",
+      "actor": "h1",
+      "revived": true
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: a 1v1 skirmish counts for no quest (a1, 2v2 skirmish)",
+      "actor": "a1",
+      "metric": "quest_objective_count",
+      "quest": 866001,
+      "index": 0,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "(a1, rated 1v1)",
+      "actor": "a1",
+      "metric": "quest_objective_count",
+      "quest": 865000,
+      "index": 0,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "(a1, rated 2v2)",
+      "actor": "a1",
+      "metric": "quest_objective_count",
+      "quest": 865001,
+      "index": 0,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "(a1, 3v3 skirmish)",
+      "actor": "a1",
+      "metric": "quest_objective_count",
+      "quest": 865003,
+      "index": 0,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: a 1v1 skirmish counts for no quest (h1, 2v2 skirmish)",
+      "actor": "h1",
+      "metric": "quest_objective_count",
+      "quest": 866001,
+      "index": 0,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "(h1, rated 1v1)",
+      "actor": "h1",
+      "metric": "quest_objective_count",
+      "quest": 865000,
+      "index": 0,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "(h1, rated 2v2)",
+      "actor": "h1",
+      "metric": "quest_objective_count",
+      "quest": 865001,
+      "index": 0,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "(h1, 3v3 skirmish)",
+      "actor": "h1",
+      "metric": "quest_objective_count",
+      "quest": 865003,
+      "index": 0,
+      "equals": 0
+    },
+    {
+      "action": "client_packet",
+      "label": "a1 leaves the finished arena",
+      "actor": "a1",
+      "opcode": 737,
+      "consumed": false,
+      "fields": [
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        },
+        {
+          "u32": 2
+        },
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "a1 is out of the arena",
+      "actor": "a1",
+      "metric": "in_arena",
+      "equals": 0,
+      "within_ms": 30000
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "client_packet",
+      "label": "h1 leaves the finished arena",
+      "actor": "h1",
+      "opcode": 737,
+      "consumed": false,
+      "fields": [
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        },
+        {
+          "u32": 2
+        },
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "h1 is out of the arena",
+      "actor": "h1",
+      "metric": "in_arena",
+      "equals": 0,
+      "within_ms": 30000
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "arena_season",
+      "label": "Enable rated matchmaking for this case",
+      "active": true
+    },
+    {
+      "action": "client_packet",
+      "label": "a1 joins the rated 2v2 solo queue",
+      "actor": "a1",
+      "opcode": 1473,
+      "fields": [
+        {
+          "u32": 2
+        },
+        {
+          "u32": 4
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "client_packet",
+      "label": "h1 joins the rated 2v2 solo queue",
+      "actor": "h1",
+      "opcode": 1473,
+      "fields": [
+        {
+          "u32": 2
+        },
+        {
+          "u32": 4
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "client_packet",
+      "label": "a2 joins the rated 2v2 solo queue",
+      "actor": "a2",
+      "opcode": 1473,
+      "fields": [
+        {
+          "u32": 2
+        },
+        {
+          "u32": 8
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "client_packet",
+      "label": "h2 joins the rated 2v2 solo queue",
+      "actor": "h2",
+      "opcode": 1473,
+      "fields": [
+        {
+          "u32": 2
+        },
+        {
+          "u32": 8
+        }
+      ]
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "wait",
+      "label": "Let the queue match a rated 2v2",
+      "ms": 5000
+    },
+    {
+      "action": "client_packet",
+      "label": "a1 enters the arena",
+      "actor": "a1",
+      "opcode": 725,
+      "consumed": false,
+      "fields": [
+        {
+          "u8": 2
+        },
+        {
+          "u8": 14
+        },
+        {
+          "invited_battleground_type": "a1"
+        },
+        {
+          "u8": 144
+        },
+        {
+          "u8": 31
+        },
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "client_packet",
+      "label": "a2 enters the arena",
+      "actor": "a2",
+      "opcode": 725,
+      "consumed": false,
+      "fields": [
+        {
+          "u8": 2
+        },
+        {
+          "u8": 14
+        },
+        {
+          "invited_battleground_type": "a2"
+        },
+        {
+          "u8": 144
+        },
+        {
+          "u8": 31
+        },
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "client_packet",
+      "label": "h1 enters the arena",
+      "actor": "h1",
+      "opcode": 725,
+      "consumed": false,
+      "fields": [
+        {
+          "u8": 2
+        },
+        {
+          "u8": 14
+        },
+        {
+          "invited_battleground_type": "h1"
+        },
+        {
+          "u8": 144
+        },
+        {
+          "u8": 31
+        },
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "client_packet",
+      "label": "h2 enters the arena",
+      "actor": "h2",
+      "opcode": 725,
+      "consumed": false,
+      "fields": [
+        {
+          "u8": 2
+        },
+        {
+          "u8": 14
+        },
+        {
+          "invited_battleground_type": "h2"
+        },
+        {
+          "u8": 144
+        },
+        {
+          "u8": 31
+        },
+        {
+          "u8": 1
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "a1 is in the arena",
+      "actor": "a1",
+      "metric": "in_arena",
+      "equals": 1,
+      "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "a2 is in the arena",
+      "actor": "a2",
+      "metric": "in_arena",
+      "equals": 1,
+      "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "h1 is in the arena",
+      "actor": "h1",
+      "metric": "in_arena",
+      "equals": 1,
+      "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "h2 is in the arena",
+      "actor": "h2",
+      "metric": "in_arena",
+      "equals": 1,
+      "within_ms": 30000
+    },
+    {
+      "action": "wait",
+      "label": "Wait for the arena gates to open",
+      "ms": 80000
+    },
+    {
+      "action": "die",
+      "label": "h1 falls",
+      "actor": "h1"
+    },
+    {
+      "action": "die",
+      "label": "h2 falls; the rated match ends and the arena revives its dead",
+      "actor": "h2",
+      "revived": true
+    },
+    {
+      "action": "assert",
+      "label": "A finished rated 2v2 counts for a1, winner or loser",
+      "actor": "a1",
+      "metric": "quest_objective_count",
+      "quest": 865001,
+      "index": 0,
+      "equals": 1,
+      "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "A finished rated 2v2 counts for a2, winner or loser",
+      "actor": "a2",
+      "metric": "quest_objective_count",
+      "quest": 865001,
+      "index": 0,
+      "equals": 1,
+      "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "A finished rated 2v2 counts for h1, winner or loser",
+      "actor": "h1",
+      "metric": "quest_objective_count",
+      "quest": 865001,
+      "index": 0,
+      "equals": 1,
+      "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "A finished rated 2v2 counts for h2, winner or loser",
+      "actor": "h2",
+      "metric": "quest_objective_count",
+      "quest": 865001,
+      "index": 0,
+      "equals": 1,
+      "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "Rated 2v2 does not count toward 3v3 skirmishes for a1",
+      "actor": "a1",
+      "metric": "quest_objective_count",
+      "quest": 865003,
+      "index": 0,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Rated 2v2 does not count toward 3v3 skirmishes for a2",
+      "actor": "a2",
+      "metric": "quest_objective_count",
+      "quest": 865003,
+      "index": 0,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Rated 2v2 does not count toward 3v3 skirmishes for h1",
+      "actor": "h1",
+      "metric": "quest_objective_count",
+      "quest": 865003,
+      "index": 0,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Rated 2v2 does not count toward 3v3 skirmishes for h2",
+      "actor": "h2",
+      "metric": "quest_objective_count",
+      "quest": 865003,
+      "index": 0,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "but not toward rated 1v1 for a1",
+      "actor": "a1",
+      "metric": "quest_objective_count",
+      "quest": 865000,
+      "index": 0,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "nor again toward 2v2 skirmishes for a1",
+      "actor": "a1",
+      "metric": "quest_objective_count",
+      "quest": 866001,
+      "index": 0,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "but not toward rated 1v1 for a2",
+      "actor": "a2",
+      "metric": "quest_objective_count",
+      "quest": 865000,
+      "index": 0,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "nor again toward 2v2 skirmishes for a2",
+      "actor": "a2",
+      "metric": "quest_objective_count",
+      "quest": 866001,
+      "index": 0,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "but not toward rated 1v1 for h1",
+      "actor": "h1",
+      "metric": "quest_objective_count",
+      "quest": 865000,
+      "index": 0,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "nor again toward 2v2 skirmishes for h1",
+      "actor": "h1",
+      "metric": "quest_objective_count",
+      "quest": 866001,
+      "index": 0,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "but not toward rated 1v1 for h2",
+      "actor": "h2",
+      "metric": "quest_objective_count",
+      "quest": 865000,
+      "index": 0,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "nor again toward 2v2 skirmishes for h2",
+      "actor": "h2",
+      "metric": "quest_objective_count",
+      "quest": 866001,
+      "index": 0,
+      "equals": 1
+    }
+  ]
+}

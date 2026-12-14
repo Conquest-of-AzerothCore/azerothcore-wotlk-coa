@@ -1,0 +1,127 @@
+{
+  "schema": 1,
+  "name": "Mercenary for Hire!: a Mercenary safe in a friendly town is still healed only by Mercenaries",
+  "contract": [
+    "Mercenary for Hire! 9930874: 'You can only be healed or buffed by other Mercenaries while active.'",
+    "Review finding (2026-12-14): the refusal only applied while the Mercenary was free-for-all, and Entering",
+    "Town 999119 clears that flag once a Mercenary is safe in a friendly town, so a non-Mercenary could heal it",
+    "there. The rule now follows the Mercenary's active status alone. Three grouped Human War Mode priests, two",
+    "of them Mercenaries, wait in Sentinel Hill until Entering Town has run out. The non-Mercenary's Heal 2050",
+    "on the hurt Mercenary is refused with SPELL_FAILED_DONT_REPORT (27) and the Mercenary notice, and heals",
+    "nothing. Control: the other Mercenary's Heal on it lands in the same town."
+  ],
+  "timeout_ms": 120000,
+  "location": { "map": 0, "x": -10235.2, "y": 1222.47, "z": 43.6252, "o": 0 },
+  "players": [
+    { "id": "mercenary", "race": 1, "class": 5, "level": 60 },
+    { "id": "healer", "race": 1, "class": 5, "level": 60 },
+    { "id": "partner", "race": 1, "class": 5, "level": 60 }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let login scripts settle", "ms": 3000 },
+    { "action": "set_aura", "label": "War Mode for all three", "actor": "mercenary", "spell": 9931032, "stacks": 0 },
+    { "action": "set_aura", "actor": "mercenary", "spell": 1004019, "stacks": 0 },
+    { "action": "set_aura", "actor": "mercenary", "spell": 1004119, "stacks": 1 },
+    { "action": "set_aura", "actor": "healer", "spell": 9931032, "stacks": 0 },
+    { "action": "set_aura", "actor": "healer", "spell": 1004019, "stacks": 0 },
+    { "action": "set_aura", "actor": "healer", "spell": 1004119, "stacks": 1 },
+    { "action": "set_aura", "actor": "partner", "spell": 9931032, "stacks": 0 },
+    { "action": "set_aura", "actor": "partner", "spell": 1004019, "stacks": 0 },
+    { "action": "set_aura", "actor": "partner", "spell": 1004119, "stacks": 1 },
+    { "action": "learn", "actor": "healer", "spell": 2050 },
+    { "action": "learn", "actor": "partner", "spell": 2050 },
+    { "action": "group", "actor": "mercenary", "target": "healer" },
+    { "action": "group", "actor": "mercenary", "target": "partner" },
+    { "action": "cast", "actor": "mercenary", "spell": 9930874 },
+    { "action": "cast", "actor": "partner", "spell": 9930874 },
+    {
+      "action": "assert",
+      "label": "SETUP: one Human takes up Mercenary for Hire! in open Westfall",
+      "actor": "mercenary",
+      "metric": "aura",
+      "spell": 9930874,
+      "equals": 1,
+      "within_ms": 15000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: and so does its partner",
+      "actor": "partner",
+      "metric": "aura",
+      "spell": 9930874,
+      "equals": 1,
+      "within_ms": 15000
+    },
+    { "action": "set_health", "actor": "mercenary", "maximum": 100000, "value": 100000 },
+    { "action": "set_health", "actor": "healer", "maximum": 100000, "value": 100000 },
+    { "action": "set_health", "actor": "partner", "maximum": 100000, "value": 100000 },
+    {
+      "action": "teleport",
+      "label": "All three walk into Sentinel Hill",
+      "actor": "mercenary",
+      "map": 0,
+      "x": -10624.5,
+      "y": 1096.66,
+      "z": 33.7641,
+      "o": 0
+    },
+    { "action": "teleport", "actor": "healer", "map": 0, "x": -10623.5, "y": 1096.66, "z": 33.7641, "o": 0 },
+    { "action": "teleport", "actor": "partner", "map": 0, "x": -10624.5, "y": 1097.66, "z": 33.7641, "o": 0 },
+    { "action": "wait", "label": "Let the Entering Town debuffs run out", "ms": 7000 },
+    {
+      "action": "assert",
+      "label": "SETUP: the Mercenary is safe in Sentinel Hill",
+      "actor": "mercenary",
+      "metric": "pvp_flagged",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: and still a Mercenary",
+      "actor": "mercenary",
+      "metric": "aura",
+      "spell": 9930874,
+      "equals": 1
+    },
+    { "action": "set_health", "actor": "mercenary", "maximum": 100000, "value": 50000 },
+    { "action": "cast", "actor": "healer", "spell": 2050, "target": "mercenary" },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the non-Mercenary's heal on the safe Mercenary is refused",
+      "actor": "healer",
+      "metric": "cast_failure",
+      "spell": 2050,
+      "equals": 27,
+      "within_ms": 1000
+    },
+    { "action": "wait", "label": "Give a heal its full cast window", "ms": 4000 },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: and heals nothing",
+      "actor": "healer",
+      "metric": "spell_heal_count",
+      "spell": 2050,
+      "target": "mercenary",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "The refusal tells the healer why",
+      "actor": "healer",
+      "metric": "notification_contains",
+      "text": "Mercenaries can only be healed or buffed by other Mercenaries.",
+      "equals": 1
+    },
+    { "action": "cast", "actor": "partner", "spell": 2050, "target": "mercenary" },
+    {
+      "action": "assert",
+      "label": "CONTROL: the other Mercenary's heal lands in the same town",
+      "actor": "partner",
+      "metric": "spell_heal_count",
+      "spell": 2050,
+      "target": "mercenary",
+      "min": 1,
+      "within_ms": 6000
+    }
+  ]
+}

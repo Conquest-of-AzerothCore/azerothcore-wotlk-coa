@@ -75,6 +75,17 @@ class HealSumTests(unittest.TestCase):
         self.assertEqual([creature['entry'] for creature in scenario['creatures']], [631] * 8)
         self.assertEqual(len(expectation.model['units']), 9)
 
+    def test_more_than_seven_allies_raise_the_scenario_to_schema_two(self):
+        party, _ = scenario_of(BOOMS_ENTRY)
+        self.assertEqual((party['schema'], len(party['players'])), (1, 8))
+        raid_entry = {**SPLASH_ENTRY, 'creatures': [],
+                      'allies': [{'id': f'a{index}', 'dx': index, 'dy': 0} for index in range(1, 10)]}
+        raid, [expectation] = scenario_of(raid_entry)
+        run.validate(raid)
+        self.assertEqual((raid['schema'], len(raid['players'])), (2, 10))
+        self.assertEqual(len(expectation.model['units']), 10)
+        self.assertEqual(sum(step.get('action') == 'group' for step in raid['steps']), 9)
+
     def test_cap_judges_the_sum_and_the_control(self):
         _, [expectation] = scenario_of(BOOMS_ENTRY)
         units = expectation.model['units']
@@ -117,6 +128,7 @@ class HealSumTests(unittest.TestCase):
         bad = [
             {**BOOMS_ENTRY, 'allies': []},
             {**BOOMS_ENTRY, 'allies': [{'id': CASTER, 'dx': 1, 'dy': 0}]},
+            {**BOOMS_ENTRY, 'allies': [{'id': f'a{index}', 'dx': 1, 'dy': 0} for index in range(1, 26)]},
             {**BOOMS_ENTRY, 'checks': [{**BOOMS_ENTRY['checks'][0], 'control_expected': None}]},
             {**SPLASH_ENTRY, 'checks': [{**SPLASH_ENTRY['checks'][0], 'witness': 'control'}]},
             {**SPLASH_ENTRY, 'creatures': [{'id': 'c1', 'entry': 631, 'distance': 40}]},

@@ -427,7 +427,10 @@ Optional `battleground_rank_catch_up: {"raise_below_top": true, "lower_above_top
 turns both off), restores both when the case ends, and is likewise run exclusively. Optional
 `battleground_class_tuning_follow_lift: true` (or `false`) sets
 `CoA.Battleground.WideBrackets.ClassTuning.FollowLiftLevel` for that case, restores it when the case ends, and is
-likewise run exclusively. Optional `battleground_stat_term_parity: true` (or `false`) sets
+likewise run exclusively. Optional `class_tuning_overrides: {"ClassTuning.<Class>.<Spec>.<Slot>": "<val>"}` applies
+inline process-global class tuning overrides (using `coa_class_tuning.conf` key/value syntax) for that case (until
+`.reload config` or case end), restores the configured state when it ends, and is likewise run exclusively. Optional
+`battleground_stat_term_parity: true` (or `false`) sets
 `CoA.Battleground.WideBrackets.SpellParity.MatchStatTermsToTop` for that case, restores it when the case ends, and is
 likewise run exclusively. Optional `max_player_level` (1-255) sets `MaxPlayerLevel` for that case and restores
 it when the case ends, and is likewise run exclusively. Optional `lfg_mail_item_on_full_inventory` (0-2) sets
@@ -613,12 +616,12 @@ assert stable maximums and final levels when testing damage coefficients.
 | `fill_bags` | `actor`, optional `slots` (default 0): fill the bags with distinct non-stacking armor until that many free slots remain, so a scenario can prove what a full inventory does. Fails if the bags cannot be filled. |
 | `equip` | `actor`, `item`, `slot` (0..18 equipment, 19..22 bag slots): equip an owned item through the session handler. |
 | `use_item` | `actor`, `item`, `spell`, optional `target`, `target_item` (an owned item entry, sent as the item target instead of a unit) and `destination`: normal item-use handler. |
-| `use_nearby_gameobject` | `actor`, `entry` or `entries` (a list, for an object whose entry is rolled), optional `owner` (a player id): native use request for the single gameobject of that entry (or of any listed entry) within 20 yards in the actor's phase; `owner` narrows the choice to the object that player owns, so one of several nearby objects can be clicked. |
+| `use_nearby_gameobject` | `actor`, `entry` or `entries` (a list, for an object whose entry is rolled), optional `owner` (a player id): native use request for the single gameobject of that entry (or of any listed entry) within 20 yards in the actor's phase; `owner` narrows the choice to the object that player owns, so one of several nearby objects can be clicked; `nearest: true` uses the matching object nearest to the actor instead of requiring a single one. |
 | `spell_click_nearby` | `actor`, `entry`: native `CMSG_SPELLCLICK` on the nearest living creature of that entry within 20 yards, as the client sends on right-clicking a spell-click creature. |
 | `select` | `actor`, `target` (any actor id): native `CMSG_SET_SELECTION` on that unit, as the client sends on clicking it; meeting stones summon the selected party member. |
 | `minion_kill` | Player `actor`, `minion` (creature entry), `target` (creature fixture or `summon` id): the actor's living owned creature of that entry deals the target's whole health in direct damage through `Unit::DealDamage`, so the kill credits the minion as the killer. |
 | `select_nearby` | `actor`, `entry`, optional `radius` (default 40): native `CMSG_SET_SELECTION` on the nearest living creature of that entry, as the client sends on clicking it. GM commands that read `ChatHandler::getSelectedCreature()` (`.cast target`, `.cast back`, …) need this first; `attack_nearby` only sends `CMSG_ATTACKSWING` and never selects. |
-| `use_gameobject` | `actor`, `entry`: native use request for the actor's single nearby owned gameobject. |
+| `use_gameobject` | `actor`, `entry`, optional `owner` (a player id), optional `nearest`: native use request for the single nearby gameobject the actor (or `owner`) owns; `nearest: true` uses the owned object of that entry nearest to the actor when there are several, such as the three Battle Drums 9000117. |
 | `hook_fish` | Player `actor`, optional `distance` (yards in front, default 3): summon a Fishing Bobber (35591) the actor owns, with a 30 s lifetime, already in its ready state; the next `use_gameobject` entry 35591 runs the native catch in `GameObject::Use`. It skips the Fishing cast and the water check, so a scenario using it does not test either. |
 | `voidportal` | Player `actor`, `op` `force` with `group` and `spawn`, or `op` `roll` with `success`: put the one realm-wide Void Portal on that configured point as a point rotation does, or replace the next proximity roll; the manager is process-global, so the case runs exclusively. |
 | `summon` | Player `actor`, `as`, `entry`, optional `distance` (yards along +x, default 5) and `ai_action` (an integer passed to the creature AI's `DoAction`, for a scripted step such as finishing a boss intro) and `unowned` (`true` summons through the map without a summoner, so the creature is not player-created and is treated like a world spawn): summon a creature into the actor's map and phase under the id `as`. |
@@ -740,7 +743,8 @@ optional `min_required_level`/`max_required_level` that keep only carried items 
 and `off_stat` keeps items that carry one of those four but whose strongest is not that stat; optional `quality`
 keeps items of that exact quality; optional `below_armor_class` (2 leather, 3 mail, 4 plate) keeps only cloth,
 leather or mail body armor of a lower armor class, cloaks excluded; optional `unwearable: true` keeps only armor
-and weapons whose skill the player lacks), `pool_variant_count`, `pool_retired_item_count`, `pool_row_count`,
+and weapons whose skill the player lacks; optional `tank_stats: true` keeps only items with positive defense,
+dodge, parry, block rating or block value), `pool_variant_count`, `pool_retired_item_count`, `pool_row_count`,
 `pool_item_present` (needs `item`; `table` `fire_lord` with `cache` 2400040 reads Cache of the Fire Lord's
 pool across every raid difficulty), `pool_wieldable_item_count` (needs `cache`; counts the pool rows the
 player could be paid, by the same usable-item check the Prestigious Cache applies, optionally only those of one
@@ -939,6 +943,8 @@ that target. It reads position and nothing else, so displacement from a knockbac
 the difference between two observations; take a `snapshot` first and assert `relative_to` it. Height is excluded.
 `position_x`, `position_y` and `position_z` read the unit's native coordinates on its current map, so a
 teleport's landing can be held to its destination with `min`/`max` bounds; pair them with `map_id`.
+`area_id` reads a player's current AreaTable area, the one area scripts and `OnPlayerUpdateArea` see, e.g. to
+prove that a taxi flight crossed a given town.
 `object_scale` reads the unit's object scale (UNIT_FIELD_SCALE), e.g. a boss keeping its model size after a
 display change.
 `in_flight` is 1 while a player rides a taxi and `taxi_destination` is the last node of the route still
@@ -1026,12 +1032,18 @@ damage hooks, as `Unit::CalculateMeleeDamage` applies them.
 with the actor as the attacker, or `pet: true` to run the hooks with the actor's current pet as the attacker instead.
 `script_spell_damage_dealt` and `script_periodic_damage_dealt` do the same for a `spell`'s direct damage and periodic
 tick through the registered spell damage-taken and periodic damage hooks.
+`script_damage_dealt` requires `target` as the victim and returns 1000 direct damage after the registered
+`Unit::DealDamage` hooks (`ScriptMgr::DealDamage`) with the actor as the attacker; `periodic: true` passes it as
+periodic (`DOT`) damage instead.
 `set_health` also accepts a creature actor, or `pet: true` with a player actor to set its current pet's health.
 `cast` also accepts a creature actor: the creature casts `spell` on `target` (itself by default) with
 `TRIGGERED_FULL_MASK`, like `.cast back ... triggered`, and the step fails unless the cast starts. With
 `allowed_refusal` (a `SpellCastResult` code) the step also passes when the cast is refused with exactly that code.
 `triggered: false` makes the creature cast without trigger flags (`TRIGGERED_NONE`), an ordinary cast that script
 hooks skipping triggered casts see.
+`triggered: true` on a player actor's `cast` casts `spell` at `target` (the player by default) through
+`Unit::CastSpell` with `TRIGGERED_FULL_MASK`, the way a proc or an aura casts it, instead of the cast packet. It
+takes no other target fields, sends no cast failure packet and logs the result; prove it with effect assertions.
 `creature_cast_result` (creature actor, `spell`) reads the result of that creature's last cast of `spell`: 0 for a
 started cast, the refusal code otherwise, -1 when it has not cast it. `creature_attack` (creature actor, `target`)
 sets the creature aggressive and starts its melee on the target (`CreatureAI::AttackStart`, then `Unit::Attack`); the
@@ -1040,7 +1052,8 @@ creature passive. Its swings are read with `melee_attacks_taken` on the victim, 
 `open_item` takes `actor` and `item` and submits the native container-open packet, offering it to the
 packet hooks first as `WorldSession::Update` does. `close_loot` takes `actor`
 and closes its current loot window. `collect_loot` takes `actor`, collects slot zero, verifies that its full rolled
-quantity reached inventory and records the item/count. It supports ordinary container loot, not quest-only slots.
+quantity reached inventory and records the item/count. With `all: true` it collects every unlooted slot in order, verifying each, and
+records how many it collected. It supports ordinary container loot, not quest-only slots.
 `loot_count` and `loot_entry` report the actor's current uncollected item slots and first entry; `loot_received`
 reports the inventory increase from its last successful `collect_loot`. Closed windows return zero slots/entry.
 `loot_unlooted_count` reads the open window's count of items still to collect, the value that decides when the
@@ -1351,6 +1364,8 @@ teleports and expiry. It requires `mod-portablemail`; mailbox and altar client i
 mana per second, outside and inside the five-second rule. `resting` reads the native resting player flag and
 `free_for_all_pvp` the native free-for-all PvP flag the player's own client receives.
 `pvp_flagged` reads whether any unit carries the native PvP flag (`Unit::IsPvP`).
+A `pvp` step with `enabled: true` fails unless the player ends up flagged; `expect_flag: false` expects the request
+to be refused instead, so the step fails if the player is flagged.
 `track_creature_type` reads whether a player's PLAYER_TRACK_CREATURES field holds the bit of creature type `id`
 (1 to 32), the field SPELL_AURA_TRACK_CREATURES sets.
 `sent_mana_regen` and `sent_mana_regen_interrupted` decode those fields from native values-update packets
@@ -1459,7 +1474,8 @@ selection packet through the packet hook and typed session handler, and does not
 in-instance restrictions. `raid_difficulty_packet` does the same for raids with `value` 0-3 (3 is Ascended).
 A `teleport` step with `ignore_access: true` skips the entry checks, as the scenario `location` does, so a solo
 actor can enter a raid on the difficulty it selected outside. `map_id` and `map_difficulty` observe the current
-map after a normal teleport.
+map after a normal teleport. `keep_combat: true` teleports without the core's `CombatStop()`, so an attack
+started before the teleport is still running when the actor lands.
 `nearby_creature_template` requires `entry` and exactly one creature within 60 yards, then returns its
 selected difficulty template. `spawn_respawn_remaining` requires a player and a `spawn` (its database guid; a creature unless `spawn_type`
 is `gameobject`) and returns the seconds until the actor's map respawns that spawn, from the map's saved respawn times

@@ -1,6 +1,7 @@
 /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
 
 #include "AscensionMercenary.h"
+#include "AscensionRulesets.h"
 #include "BattlegroundMgr.h"
 #include "BattlegroundQueue.h"
 #include "Chat.h"
@@ -431,6 +432,10 @@ private:
 
 void AddSC_AscensionMercenaryCriminal()
 {
+    AscensionRulesets::RegisterGuard([](Player* player, AscensionRulesets::Ruleset)
+    {
+        return !player->HasAura(SPELL_CRIMINAL);
+    });
     new ascension_mercenary_criminal_queue_leavers();
     new ascension_mercenary_criminal_acts();
     new ascension_mercenary_criminal_outlaw();

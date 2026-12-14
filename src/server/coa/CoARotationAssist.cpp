@@ -164,14 +164,50 @@ namespace
         return false;
     }
 
+    bool IsSelfCenteredEnemyAoeEffect(SpellInfo const* info, SpellEffectInfo const& effect)
+    {
+        if (!effect.IsEffect())
+            return false;
+        bool const casterAnchor = effect.TargetA.GetTarget() == TARGET_SRC_CASTER ||
+            effect.TargetA.GetTarget() == TARGET_UNIT_CASTER ||
+            effect.TargetA.GetTarget() == TARGET_UNIT_SRC_AREA_ENEMY;
+        bool const enemyArea = effect.TargetA.GetTarget() == TARGET_UNIT_SRC_AREA_ENEMY ||
+            effect.TargetB.GetTarget() == TARGET_UNIT_SRC_AREA_ENEMY ||
+            (effect.TargetB.GetTarget() == TARGET_UNIT_DEST_AREA_ENEMY && info->GetMaxRange(false) == 0.0f);
+        return casterAnchor && enemyArea;
+    }
+
+    bool IsSelfCenteredEnemyAoe(SpellInfo const* info)
+    {
+        if (!info)
+            return false;
+        for (SpellEffectInfo const& effect : info->Effects)
+            if (IsSelfCenteredEnemyAoeEffect(info, effect))
+                return true;
+        return false;
+    }
+
+    float MaxSelfCenteredAoeRadius(SpellInfo const* info, Unit* caster)
+    {
+        float radius = 0.0f;
+        for (SpellEffectInfo const& effect : info->Effects)
+            if (IsSelfCenteredEnemyAoeEffect(info, effect))
+                radius = std::max(radius, effect.CalcRadius(caster));
+        return radius;
+    }
+
     bool Allowed(SpellInfo const* info, bool healing)
     {
-        return info && (healing ? Heals(info) : DealsDamage(info) && !info->IsPositive() &&
-            info->NeedsExplicitUnitTarget()) &&
+        if (!info)
+            return false;
+        uint32 const disallowed = TARGET_FLAG_ITEM | TARGET_FLAG_TRADE_ITEM | TARGET_FLAG_GAMEOBJECT |
+            TARGET_FLAG_GAMEOBJECT_ITEM |
+            (!healing && IsSelfCenteredEnemyAoe(info) ? 0u : uint32(TARGET_FLAG_DEST_LOCATION));
+        return (healing ? Heals(info) :
+            DealsDamage(info) && !info->IsPositive() &&
+            (info->NeedsExplicitUnitTarget() || IsSelfCenteredEnemyAoe(info))) &&
             !info->IsPassive() && !info->IsAutoRepeatRangedSpell() &&
-            !HasManualEffect(info) &&
-            !(info->GetExplicitTargetMask() & (TARGET_FLAG_DEST_LOCATION | TARGET_FLAG_ITEM |
-                TARGET_FLAG_TRADE_ITEM | TARGET_FLAG_GAMEOBJECT | TARGET_FLAG_GAMEOBJECT_ITEM));
+            !HasManualEffect(info) && !(info->GetExplicitTargetMask() & disallowed);
     }
 
     bool Ready(Player* player, Unit* target, SpellInfo const* info, bool healing)
@@ -181,17 +217,27 @@ namespace
             (healing && target != player && !info->NeedsExplicitUnitTarget()))
             return false;
 
+        if (!healing && !info->NeedsExplicitUnitTarget())
+        {
+            float const radius = MaxSelfCenteredAoeRadius(info, player);
+            if (radius <= 0.0f || !player->IsWithinDist(target, radius))
+                return false;
+        }
+
         if (healing && info->IsPositive())
             if (SpellInfo const* ranked = info->GetAuraRankForLevel(target->GetLevel()))
                 info = ranked;
 
         Spell probe(player, info, TRIGGERED_NONE);
         SpellCastTargets targets;
-        targets.SetUnitTarget(target);
+        if (info->NeedsExplicitUnitTarget())
+            targets.SetUnitTarget(target);
+        else if (info->GetExplicitTargetMask() & TARGET_FLAG_DEST_LOCATION)
+            targets.SetDst(*player);
         probe.InitExplicitTargets(targets);
         probe.m_cast_count = 1;
         probe.LoadScripts();
-        SpellCastResult const result = probe.CheckPetCast(target);
+        SpellCastResult const result = probe.CheckPetCast(info->NeedsExplicitUnitTarget() ? target : nullptr);
         bool const movementBlocked = player->isMoving() &&
             (info->IsChanneled() || info->CalcCastTime(player, &probe)) &&
             (info->InterruptFlags & SPELL_INTERRUPT_FLAG_MOVEMENT) &&
@@ -344,8 +390,19 @@ namespace
 
             if (uint32 const spell = ChooseSpell(player, target, healing))
             {
+                SpellInfo const* chosen = sSpellMgr->GetSpellInfo(player->GetCastReplacement(spell));
+                if (!healing && chosen &&
+                    (chosen->HasAttribute(SPELL_ATTR1_INITIATE_COMBAT) ||
+                     chosen->DmgClass == SPELL_DAMAGE_CLASS_MELEE) &&
+                    player->IsWithinMeleeRange(target) &&
+                    (player->GetVictim() != target || !player->HasUnitState(UNIT_STATE_MELEE_ATTACKING)))
+                    player->Attack(target, true);
+
                 SpellCastTargets targets;
-                targets.SetUnitTarget(target);
+                if (!chosen || chosen->NeedsExplicitUnitTarget())
+                    targets.SetUnitTarget(target);
+                else if (chosen->GetExplicitTargetMask() & TARGET_FLAG_DEST_LOCATION)
+                    targets.SetDst(*player);
                 WorldPacket packet(CMSG_CAST_SPELL, 32);
                 packet << uint8(1) << spell << uint8(0);
                 targets.Write(packet);

@@ -482,10 +482,48 @@
       "ms": 1600
     },
     {
+      "action": "set_aura",
+      "label": "War Mode",
+      "actor": "hound",
+      "spell": 9931032,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "hound",
+      "spell": 1004019,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "hound",
+      "spell": 1004119,
+      "stacks": 1
+    },
+    {
       "action": "pvp",
       "label": "The Tinker flags for PvP",
       "actor": "hound",
       "enabled": true
+    },
+    {
+      "action": "set_aura",
+      "label": "War Mode",
+      "actor": "orc",
+      "spell": 9931032,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "orc",
+      "spell": 1004019,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "orc",
+      "spell": 1004119,
+      "stacks": 1
     },
     {
       "action": "pvp",

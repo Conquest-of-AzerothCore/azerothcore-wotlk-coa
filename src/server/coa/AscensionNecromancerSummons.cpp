@@ -6,6 +6,7 @@
 #include "Creature.h"
 #include "DBCStores.h"
 #include "MotionMaster.h"
+#include "MoveSpline.h"
 #include "ObjectAccessor.h"
 #include "ObjectMgr.h"
 #include "Opcodes.h"
@@ -437,6 +438,10 @@ bool Summon(Player* player, uint32 spell, Unit* target, Position const& position
                 }
                 unit->SetTempSummonType(lifetime > 0 ? TEMPSUMMON_TIMED_DESPAWN : TEMPSUMMON_DEAD_DESPAWN);
                 created = true;
+                WorldPacket log(SMSG_SPELLLOGEXECUTE, 8 + 4 + 4 + 4 + 4 + 8);
+                log << player->GetPackGUID() << uint32(spell) << uint32(1) << uint32(SPELL_EFFECT_SUMMON) << uint32(1)
+                    << unit->GetPackGUID();
+                player->SendMessageToSet(&log, true);
                 if (Follows(row.creature) && unit->IsGuardian())
                     static_cast<Minion*>(unit)->SetFollowAngle(angle);
                 unit->GetMotionMaster()->Clear();
@@ -737,7 +742,7 @@ class npc_ascension_necromancer : public ScriptedAI
             break;
         case 50078:
             me->GetMotionMaster()->MoveJump(target->GetPosition(), 24.0f, 8.0f);
-            _events.RescheduleEvent(6, 500ms);
+            _events.RescheduleEvent(6, std::max(500ms, Milliseconds(me->movespline->Duration())));
             break;
         case 500650:
         {

@@ -1,0 +1,253 @@
+{
+  "schema": 1,
+  "name": "Entering Town: a hit cancelled to no damage does not reset the timer",
+  "contract": [
+    "Entering Town 999119 is reset to 5 s by damage another player deals, direct or over time (PR author's ruling",
+    "2026-12-12). A hit that ends up dealing no damage is not damage dealt, whatever cancelled it after the",
+    "DealDamage hooks: here the victim's own Earthmother's Blessing (talent 560157: \"Attacks which would",
+    "otherwise kill you now instead reform you in stone\"), which zeroes the hit in an OnDamage hook and casts",
+    "560179. A War Mode Human Primalist arrives in Goldshire (area 87, an Alliance town in coa_entering_town) and",
+    "a War Mode Orc mage follows. Two seconds into Entering Town the Primalist is at 1 health and the Orc's Fire",
+    "Blast 2136 would kill it. Discriminating: the talent prevents the hit and Entering Town keeps counting down",
+    "(at most 3.5 s left) and unflags the Primalist on schedule. Before the fix the reset ran in the DealDamage",
+    "hook, ahead of the OnDamage handlers, and restarted the five seconds although no damage landed. Control:",
+    "switched on again, the Primalist takes a second Fire Blast that does deal damage, and the aura is reset to",
+    "about five seconds."
+  ],
+  "timeout_ms": 90000,
+  "players": [
+    {
+      "id": "primalist",
+      "race": 1,
+      "class": 31,
+      "level": 80
+    },
+    {
+      "id": "mage",
+      "race": 2,
+      "class": 8,
+      "level": 80,
+      "spell_hit_rating": 10000
+    }
+  ],
+  "location": {
+    "map": 0,
+    "x": -9617.06,
+    "y": -288.949,
+    "z": 57.3053,
+    "o": 0
+  },
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let login scripts settle",
+      "ms": 3000
+    },
+    {
+      "action": "set_aura",
+      "actor": "primalist",
+      "spell": 9931032,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "primalist",
+      "spell": 1004019,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "primalist",
+      "spell": 1004119,
+      "stacks": 1
+    },
+    {
+      "action": "pvp",
+      "actor": "primalist",
+      "enabled": true
+    },
+    {
+      "action": "set_health",
+      "actor": "primalist",
+      "maximum": 1000000,
+      "value": 1000000
+    },
+    {
+      "action": "set_aura",
+      "actor": "mage",
+      "spell": 9931032,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "mage",
+      "spell": 1004019,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "mage",
+      "spell": 1004119,
+      "stacks": 1
+    },
+    {
+      "action": "pvp",
+      "actor": "mage",
+      "enabled": true
+    },
+    {
+      "action": "set_health",
+      "actor": "mage",
+      "maximum": 1000000,
+      "value": 1000000
+    },
+    {
+      "action": "set_aura",
+      "actor": "primalist",
+      "spell": 560157,
+      "stacks": 1,
+      "label": "The Primalist has Earthmother's Blessing"
+    },
+    {
+      "action": "learn",
+      "actor": "mage",
+      "spell": 2136
+    },
+    {
+      "action": "teleport",
+      "actor": "primalist",
+      "map": 0,
+      "x": -9451.3,
+      "y": 62.8,
+      "z": 55.9,
+      "o": 0,
+      "label": "The War Mode Primalist arrives in Goldshire"
+    },
+    {
+      "action": "teleport",
+      "actor": "mage",
+      "map": 0,
+      "x": -9449.3,
+      "y": 62.8,
+      "z": 55.9,
+      "o": 3.14159,
+      "label": "The War Mode Orc mage follows it"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Entering Town starts for the Primalist",
+      "actor": "primalist",
+      "metric": "aura",
+      "spell": 999119,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "wait",
+      "label": "Two seconds of Entering Town pass",
+      "ms": 2000
+    },
+    {
+      "action": "set_health",
+      "actor": "primalist",
+      "maximum": 1000000,
+      "value": 1,
+      "label": "The Primalist is at 1 health"
+    },
+    {
+      "action": "cast",
+      "label": "The mage's Fire Blast would kill it",
+      "actor": "mage",
+      "spell": 2136,
+      "target": "primalist"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Earthmother's Blessing prevents the lethal hit",
+      "actor": "primalist",
+      "metric": "aura",
+      "spell": 560179,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the prevented hit does not reset Entering Town",
+      "actor": "primalist",
+      "metric": "aura_duration_ms",
+      "spell": 999119,
+      "min": 1,
+      "max": 3500
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: and it unflags the Primalist on schedule",
+      "actor": "primalist",
+      "metric": "pvp_flagged",
+      "equals": 0,
+      "within_ms": 4000
+    },
+    {
+      "action": "wait",
+      "label": "Let Fire Blast's cooldown end",
+      "ms": 8000
+    },
+    {
+      "action": "set_health",
+      "actor": "primalist",
+      "maximum": 1000000,
+      "value": 1000000
+    },
+    {
+      "action": "pvp",
+      "label": "The Primalist switches PvP on again",
+      "actor": "primalist",
+      "enabled": true
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: a fresh Entering Town starts",
+      "actor": "primalist",
+      "metric": "aura",
+      "spell": 999119,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "wait",
+      "label": "Two seconds of Entering Town pass",
+      "ms": 2000
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "health",
+      "save_as": "before_damage"
+    },
+    {
+      "action": "cast",
+      "label": "A second Fire Blast that does deal damage",
+      "actor": "mage",
+      "spell": 2136,
+      "target": "primalist"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: it deals damage",
+      "actor": "primalist",
+      "metric": "health",
+      "relative_to": "before_damage",
+      "max": -1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: damage dealt resets Entering Town to about five seconds",
+      "actor": "primalist",
+      "metric": "aura_duration_ms",
+      "spell": 999119,
+      "min": 4000,
+      "max": 5000
+    }
+  ]
+}

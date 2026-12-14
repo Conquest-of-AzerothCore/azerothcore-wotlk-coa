@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "Guardian: Inspiring Presence (attribution + 1s ICD), Hero's March and Battle Drums (attribution + no triggered procs)",
-  "contract": "Inspiring Presence (503634 -> 573275) must credit the attacking ally and enforce its live 1,000 ms ICD across both simultaneous AoE hits and a separate Fire Blast strictly inside 1,000 ms before resuming after > 1,000 ms. Hero's March (803524 -> 572612) must credit the attacking ally (not the Guardian) on direct hits and produce 0 Sound of War casts across >= 120 triggered Nanobot Swarm (573054) hits while 803524 remains continuously active. Battle Drums (570759 -> 572612) must credit the attacking ally (not the Guardian) and block triggered direct procs (Body of Lightning 800406) from firing Sound of War 572612.",
+  "contract": "Inspiring Presence (503634 -> 573275) must credit the attacking ally and enforce its live 1,000 ms ICD across both simultaneous AoE hits and a separate Fire Blast strictly inside 1,000 ms before resuming after > 1,000 ms. Hero's March (803524 -> 572612) must credit the attacking ally (not the Guardian) on direct hits and produce 0 Sound of War casts across >= 120 triggered Nanobot Swarm (573054) hits while 803524 remains continuously active. Battle Drums (570759, from the ally clicking a drum -> 572612) must credit the attacking ally (not the Guardian) and block triggered direct procs (Body of Lightning 800406) from firing Sound of War 572612.",
   "timeout_ms": 120000,
   "location": {
     "map": 0,
@@ -895,12 +895,20 @@
       "ignore_gcd": true
     },
     {
+      "action": "use_gameobject",
+      "label": "ally clicks the Guardian's nearest Battle Drum (live type 22 spellcaster, #8978)",
+      "actor": "ally",
+      "entry": 9000117,
+      "owner": "guardian",
+      "nearest": true
+    },
+    {
       "action": "assert",
-      "label": "Battle Drums aura 570759 reaches ally",
+      "label": "Battle Drums aura 570759 lands on the ally, cast by the ally's click",
       "actor": "ally",
       "metric": "aura",
       "spell": 570759,
-      "caster": "guardian",
+      "caster": "ally",
       "equals": 1,
       "within_ms": 2000
     },

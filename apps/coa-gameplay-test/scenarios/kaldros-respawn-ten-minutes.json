@@ -1,0 +1,123 @@
+{
+  "schema": 1,
+  "name": "Kaldros Depthbreaker respawns ten minutes after he dies",
+  "contract": "Kaldros Depthbreaker (978080, spawn 9780920 in Depthbreaker's Hollow, map 884) respawns 600 seconds after he dies, not 604800.",
+  "timeout_ms": 120000,
+  "location": {
+    "map": 1,
+    "x": -4745.0,
+    "y": 2700.0,
+    "z": -152.7
+  },
+  "players": [
+    {
+      "id": "raider",
+      "race": 1,
+      "class": 5,
+      "level": 60,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "set_health",
+      "actor": "raider",
+      "value": 50000000,
+      "maximum": 50000000
+    },
+    {
+      "action": "raid_difficulty_packet",
+      "actor": "raider",
+      "value": 0
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "summon_gameobject",
+      "actor": "raider",
+      "entry": 978080,
+      "distance": 2
+    },
+    {
+      "action": "use_gameobject",
+      "actor": "raider",
+      "entry": 978080
+    },
+    {
+      "action": "gossip_select",
+      "actor": "raider",
+      "option": 0,
+      "label": "Challenge Kaldros Depthbreaker"
+    },
+    {
+      "action": "assert",
+      "label": "The shrine takes the player into Depthbreaker's Hollow",
+      "actor": "raider",
+      "metric": "map_id",
+      "equals": 884,
+      "within_ms": 8000
+    },
+    {
+      "action": "wait",
+      "ms": 2500
+    },
+    {
+      "action": "teleport",
+      "actor": "raider",
+      "map": 884,
+      "x": -4645.0,
+      "y": 2388.0,
+      "z": -82.43
+    },
+    {
+      "action": "set_phase",
+      "label": "Join world phase 1, where he is spawned",
+      "actor": "raider",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 2500
+    },
+    {
+      "action": "assert",
+      "label": "Kaldros stands in the hollow",
+      "actor": "raider",
+      "metric": "nearby_creature_count",
+      "entry": 978080,
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Kaldros stands alive in the hollow",
+      "actor": "raider",
+      "metric": "spawn_respawn_remaining",
+      "spawn": 9780920,
+      "equals": 0
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "raider",
+      "entry": 978080,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "label": "He respawns in ten minutes, not seven days",
+      "actor": "raider",
+      "metric": "spawn_respawn_remaining",
+      "spawn": 9780920,
+      "min": 590,
+      "max": 600,
+      "within_ms": 20000
+    }
+  ]
+}
