@@ -832,7 +832,7 @@
       "band": true,
       "baseline": true,
       "residual_target": 0.001,
-      "min_detectable": 4,
+      "min_detectable": 6,
       "sized_attempts": 38165,
       "trial_hand": 1,
       "trigger": {
