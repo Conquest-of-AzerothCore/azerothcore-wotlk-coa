@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "name": "Manaberry Pie's Well Fed buff text names its mana regeneration like the other tiers (#4808)",
+  "contract": [
+    "Issue #4808: Manaberry Pie 772063 grants Well Fed 19732, whose buff text read 'Stamina and Spirit increased by",
+    "12. Regenerating 30 mana every 0 sec.'. Its Spell.dbc ToolTip is 'Stamina and Spirit increased by $s1.",
+    "Regenerating ${$m3+$ppl3} mana every $t3 sec.'; effect 3 (aura 85, EffectBasePoints 29 + 1 = 30, mana per 5",
+    "seconds on the server) has no period, so $t3 shows 0. Owner ruling 2026-12-14: word it like the other tiers.",
+    "coa_client_spell_description now streams the ToolTip 'Stamina and Spirit increased by $s1. Mana regeneration",
+    "increased by $s3.', the wording of Well Fed 19807, and keeps the Spell.dbc Description. Row 13526 (Corrosive",
+    "Poison) is the control that the stream is captured. The rendered tooltip is outside this harness."
+  ],
+  "timeout_ms": 60000,
+  "location": {"map": 0, "x": -8949.95, "y": -132.493, "z": 83.5312, "o": 0},
+  "players": [
+    {"id": "p", "race": 1, "class": 18, "level": 55}
+  ],
+  "steps": [
+    {"action": "wait", "ms": 7000},
+    {"action": "assert", "label": "CONTROL: the shared description table still streams row 13526", "actor": "p",
+     "metric": "server_packet_contains", "opcode": 2346, "row": 13526, "text": "deals $s1 Nature damage every 3 sec",
+     "equals": 1, "within_ms": 5000},
+    {"action": "assert", "label": "SETUP: the Well Fed row 19732 is streamed", "actor": "p",
+     "metric": "server_packets", "opcode": 2346, "row": 19732, "min": 1, "within_ms": 5000},
+    {"action": "assert", "label": "row 19732: the buff text names the mana regeneration amount", "actor": "p",
+     "metric": "server_packet_contains", "opcode": 2346, "row": 19732,
+     "text": "Stamina and Spirit increased by $s1. Mana regeneration increased by $s3.", "equals": 1},
+    {"action": "assert", "label": "row 19732: the zero-period buff sentence is gone", "actor": "p",
+     "metric": "server_packet_contains", "opcode": 2346, "row": 19732, "text": "Regenerating", "equals": 0},
+    {"action": "assert", "label": "CONTROL: row 19732 keeps its Spell.dbc description", "actor": "p",
+     "metric": "server_packet_contains", "opcode": 2346, "row": 19732,
+     "text": "Regenerates ${$m3+0} mana every $t3 sec. Lasts $d.", "equals": 1}
+  ]
+}
