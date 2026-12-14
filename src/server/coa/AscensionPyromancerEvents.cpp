@@ -24,7 +24,7 @@ class aura_ascension_pyromancer_event : public AuraScript
     {
         if (!e.GetHealInfo())
             return 0;
-        return id == 704275 ? e.GetHealInfo()->GetHeal() : e.GetHealInfo()->GetEffectiveHeal();
+        return id == 704275 || id == 806736 ? e.GetHealInfo()->GetHeal() : e.GetHealInfo()->GetEffectiveHeal();
     }
     bool Check(ProcEventInfo& e)
     {
