@@ -4557,12 +4557,25 @@
       "kind": "cost_gate",
       "variant": "rage_cost",
       "label_suffix": "rage_cost",
-      "quote": "Reduces the Rage cost of Hand of the Earthmother by $/10;s1.",
+      "quote": "Reduces the Rage cost of Hand of the Earthmother",
       "gated_spell": 502808,
       "resource": "power",
       "reduction": 50,
       "target": "caster",
       "observe_source": "561208 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER, EffectMiscValue[0] 14 (SPELLMOD_COST), EffectBasePoints[0] -51 + EffectDieSides[0] 1 = -50 internal Rage (-5 displayed, $/10;s1), EffectSpellClassMask[1] 0x108 matching Hand of the Earthmother 502808 (SpellFamilyFlags[1] 0x8, PowerType 1 Rage, ManaCost 350 = 35 Rage; Spell.dbc). cost_gate (regeneration off) attempts 502808 at 300 Rage (refused 85 without 561208, succeeds 0 after real learn) and 299 Rage (beyond: refused 85). Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 520566 Wildclaw 7717 hits, 803138 Geode Barrage 16671 hits, 680421 Earthen Avatar 444 applies): 0 events for this passive; coabuildhub spells_master_index.json 561208 matches ('by -5')."
+    },
+    {
+      "spell": 561208,
+      "name": "Hand of a God (Seismic Wave -5 Rage cost)",
+      "kind": "cost_gate",
+      "variant": "seismic_wave",
+      "label_suffix": "seismic_wave",
+      "quote": "and Seismic Wave by $/10;s1.",
+      "gated_spell": 572878,
+      "resource": "power",
+      "reduction": 50,
+      "target": "caster",
+      "observe_source": "Owner ruling, 2026-12-14 (Primalist ADR 0024, supersedes the #15103 / PR #15121 narrowing): follow the DBC. 561208 Effect[0] aura 107 SPELL_AURA_ADD_FLAT_MODIFIER, EffectMiscValue[0] 14 (SPELLMOD_COST), EffectBasePoints[0] -51 + EffectDieSides[0] 1 = -50 internal Rage (-5 displayed, $/10;s1), EffectSpellClassMask[1] 0x108 matching Seismic Wave 572878 (SpellFamilyFlags[1] 0x100, PowerType 1 Rage, ManaCost 400 = 40 Rage, ManaCostPerlevel 0; Spell.dbc). The streamed text (rev_20261214_15279_coa_hand_of_a_god_seismic_wave_text.sql) names Seismic Wave. cost_gate (regeneration off) attempts 572878 at 350 Rage (refused 85 without 561208, succeeds 0 after real learn) and 349 Rage (beyond: refused 85). Live evidence: #15378 screenshot (Seismic Wave usable at 29 Rage on Ascension)."
     },
     {
       "spell": 574313,

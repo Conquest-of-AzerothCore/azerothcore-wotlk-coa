@@ -3009,13 +3009,37 @@
   },
   {
     "spell": 561208,
-    "clause": "Reduces the Rage cost of Hand of the Earthmother by $/10;s1.",
-    "labels": [
-      "561208 cost_gate 502808 rage_cost without",
-      "561208 cost_gate 502808 rage_cost with",
-      "561208 cost_gate 502808 rage_cost beyond"
+    "clause": "Reduces the Rage cost of Hand of the Earthmother and Seismic Wave by $/10;s1.",
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "Reduces the Rage cost of Hand of the Earthmother",
+        "labels": [
+          "561208 cost_gate 502808 rage_cost without",
+          "561208 cost_gate 502808 rage_cost with",
+          "561208 cost_gate 502808 rage_cost beyond"
+        ]
+      },
+      {
+        "claim": "and Seismic Wave by $/10;s1",
+        "labels": [
+          "561208 cost_gate 572878 seismic_wave without",
+          "561208 cost_gate 572878 seismic_wave with",
+          "561208 cost_gate 572878 seismic_wave beyond"
+        ]
+      }
     ],
-    "kind": "claim"
+    "dbc_clause": "Reduces the Rage cost of Hand of the Earthmother by $/10;s1.",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261214_15279_coa_hand_of_a_god_seismic_wave_text.sql",
+      "commit": null,
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner ruling, 2026-12-14 (Primalist ADR 0024, supersedes #15103 / PR #15121): follow the DBC mask [0, 0x108, 0], so Hand of a God also lowers Seismic Wave's Rage cost and its text names Seismic Wave (#15279, #15378).",
+      "spell": 561208,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 570157,

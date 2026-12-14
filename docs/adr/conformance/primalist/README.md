@@ -30,6 +30,7 @@ never renumbered once published. Decisions that bind every class stay in `docs/a
 | [0021](0021-owner-ruling-od-16-earthmaker-keeps-its-four-spell-subset.md) | Owner ruling OD-16: Earthmaker keeps its four-spell subset | accepted |
 | [0022](0022-primalist-fix-wave-ledger-completion.md) | Primalist fix-wave ledger completion | accepted |
 | [0023](0023-owner-rulings-pet-lithic-lance-primal-rush-and-mend-scaling.md) | Owner rulings: pet, Lithic Lance, Primal Rush and Mend Animal Spirit scaling | accepted |
+| [0024](0024-owner-ruling-hand-of-a-god-follows-its-dbc-mask.md) | Owner ruling: Hand of a God follows its DBC mask | accepted, supersedes PR #15121 |
 
 ## Count of record
 

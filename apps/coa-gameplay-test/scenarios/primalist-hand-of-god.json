@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "Primalist Hand of a God native Rage cost",
-  "contract": "The authored flat cost modifier subtracts exactly 50 internal Rage units (five Rage) from first/highest Hand of the Earthmother. Seismic Wave 572878 (SpellFamilyFlags[1] 0x100, which the DBC mask 0x108 also covers) and an unrelated Mountain Hammer are unchanged, and removal restores every cost.",
+  "contract": "Owner ruling 2026-12-14 (Primalist ADR 0024): Hand of a God 561208 follows its Spell.dbc mask [0, 0x108, 0]. At level 80 its flat -50 internal Rage cost modifier takes Hand of the Earthmother 800135 and 502808 (SpellFamilyFlags[1] 0x8) from 350 to 300 and Seismic Wave 572878 (0x100) from 400 to 350. Mountain Hammer 681130 (outside the mask) is unchanged, and removal restores every cost.",
   "players": [
     {
       "id": "primalist",
@@ -50,11 +50,25 @@
       "save_as": "base_800135"
     },
     {
+      "action": "assert",
+      "actor": "primalist",
+      "metric": "spell_power_cost",
+      "spell": 800135,
+      "equals": 350
+    },
+    {
       "action": "snapshot",
       "actor": "primalist",
       "metric": "spell_power_cost",
       "spell": 502808,
       "save_as": "base_502808"
+    },
+    {
+      "action": "assert",
+      "actor": "primalist",
+      "metric": "spell_power_cost",
+      "spell": 502808,
+      "equals": 350
     },
     {
       "action": "snapshot",
@@ -69,6 +83,13 @@
       "metric": "spell_power_cost",
       "spell": 572878,
       "save_as": "base_572878"
+    },
+    {
+      "action": "assert",
+      "actor": "primalist",
+      "metric": "spell_power_cost",
+      "spell": 572878,
+      "equals": 400
     },
     {
       "action": "learn",
@@ -87,9 +108,23 @@
       "action": "assert",
       "actor": "primalist",
       "metric": "spell_power_cost",
+      "spell": 800135,
+      "equals": 300
+    },
+    {
+      "action": "assert",
+      "actor": "primalist",
+      "metric": "spell_power_cost",
       "spell": 502808,
       "relative_to": "base_502808",
       "equals": -50
+    },
+    {
+      "action": "assert",
+      "actor": "primalist",
+      "metric": "spell_power_cost",
+      "spell": 502808,
+      "equals": 300
     },
     {
       "action": "assert",
@@ -105,7 +140,14 @@
       "metric": "spell_power_cost",
       "spell": 572878,
       "relative_to": "base_572878",
-      "equals": 0
+      "equals": -50
+    },
+    {
+      "action": "assert",
+      "actor": "primalist",
+      "metric": "spell_power_cost",
+      "spell": 572878,
+      "equals": 350
     },
     {
       "action": "unlearn",
@@ -124,9 +166,23 @@
       "action": "assert",
       "actor": "primalist",
       "metric": "spell_power_cost",
+      "spell": 800135,
+      "equals": 350
+    },
+    {
+      "action": "assert",
+      "actor": "primalist",
+      "metric": "spell_power_cost",
       "spell": 502808,
       "relative_to": "base_502808",
       "equals": 0
+    },
+    {
+      "action": "assert",
+      "actor": "primalist",
+      "metric": "spell_power_cost",
+      "spell": 502808,
+      "equals": 350
     },
     {
       "action": "assert",
@@ -143,6 +199,13 @@
       "spell": 572878,
       "relative_to": "base_572878",
       "equals": 0
+    },
+    {
+      "action": "assert",
+      "actor": "primalist",
+      "metric": "spell_power_cost",
+      "spell": 572878,
+      "equals": 400
     }
   ]
 }
