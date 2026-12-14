@@ -104,8 +104,10 @@ DELETE FROM `spell_group_stack_rules` WHERE `group_id` = 2114001;
 INSERT INTO `spell_group_stack_rules` (`group_id`, `stack_rule`, `description`) VALUES
 (2114001, 2, 'Bloodmage: Offerings - one active Offering per caster per target');
 
-DELETE FROM `spell_script_names` WHERE `spell_id` IN (681310, 800781, 501623, 501624, 503611, 503612, 572575)
-    AND `ScriptName` IN ('spell_ascension_bloodmage_bloodgale', 'spell_ascension_bloodmage_dark_liturgy');
+DELETE FROM `spell_script_names`
+WHERE (`spell_id` = 681310 AND `ScriptName` = 'spell_ascension_bloodmage_bloodgale')
+   OR (`spell_id` IN (800781, 501623, 501624, 503611, 503612, 572575)
+       AND `ScriptName` = 'spell_ascension_bloodmage_dark_liturgy');
 INSERT INTO `spell_script_names` (`spell_id`, `ScriptName`) VALUES
 (681310, 'spell_ascension_bloodmage_bloodgale'),
 (800781, 'spell_ascension_bloodmage_dark_liturgy'),

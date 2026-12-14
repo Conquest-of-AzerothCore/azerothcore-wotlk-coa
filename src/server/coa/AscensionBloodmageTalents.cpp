@@ -529,10 +529,11 @@ struct npc_ascension_animated_blood : public ScriptedAI
     {
         if (me->GetEntry() == NPC_BLOOD_WORM)
         {
-            if (BleedTimer <= diff)
+            uint32 bleedElapsed = diff;
+            while (BleedTimer <= bleedElapsed)
             {
-                uint32 const overdue = diff - BleedTimer;
-                BleedTimer = overdue >= 1000 ? 1000 : 1000 - overdue;
+                bleedElapsed -= BleedTimer;
+                BleedTimer = 1000;
                 ++BleedSeconds;
                 double const fraction = 0.005 + 0.002 * double(BleedSeconds - 1);
                 uint32 const drain = std::max<uint32>(1u,
@@ -544,8 +545,7 @@ struct npc_ascension_animated_blood : public ScriptedAI
                 }
                 me->ModifyHealth(-int32(drain));
             }
-            else
-                BleedTimer -= diff;
+            BleedTimer -= bleedElapsed;
         }
         if (Player* owner = ObjectAccessor::GetPlayer(*me, me->GetOwnerGUID()))
             if (bool travelling = owner->IsMounted() || owner->IsInFlight(); travelling != Travelling)
