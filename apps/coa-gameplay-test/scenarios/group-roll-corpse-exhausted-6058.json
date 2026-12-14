@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "name": "A corpse whose last item is won by group roll stops being lootable (#6058)",
+  "contract": [
+    "Issue #6058: after a group roll awarded the last item of a creature corpse, the corpse kept its loot sparkles and opened an empty loot window. Group::CountTheRoll marked the item looted but only a chest was finalised; a corpse lost UNIT_DYNFLAG_LOOTABLE only when a player opened and released it (DoLootRelease).",
+    "The lootable metric reads the creature's UNIT_DYNFLAG_LOOTABLE, the server input of the client's sparkles. No loot window is opened in this scenario, so only the end of the roll can clear it.",
+    "The Rake 5807 is a summoned stand-in corpse in Elwynn Forest. start_group_loot replaces its loot with Lionfur Armor 17922 alone (uncommon, at the default Group Loot threshold) and no money, marks it lootable and starts Group::GroupLoot for both grouped players. Both vote Greed, so the roll always awards the item to one of them.",
+    "DISCRIMINATING: the corpse is lootable after the first vote and not lootable after the last one.",
+    "CONTROL: a corpse that still holds money after its only item is won stays lootable. CONTROL: when both players pass, the item stays on the corpse and the corpse stays lootable."
+  ],
+  "timeout_ms": 120000,
+  "location": { "map": 0, "x": -8914.0, "y": -133.0, "z": 80.6 },
+  "players": [
+    { "id": "looter", "race": 1, "class": 31, "level": 60 },
+    { "id": "mate", "race": 1, "class": 31, "level": 60 }
+  ],
+  "steps": [
+    { "action": "wait", "ms": 3000 },
+    { "action": "group", "actor": "looter", "target": "mate", "loot_method": 3 },
+
+    { "action": "summon", "actor": "looter", "as": "rake_item", "entry": 5807, "distance": 3 },
+    { "action": "attack_nearby", "actor": "looter", "entry": 5807, "radius": 20, "kill": true },
+    { "action": "assert", "label": "The first Rake dies", "actor": "rake_item", "metric": "alive", "equals": 0, "within_ms": 3000 },
+    { "action": "start_group_loot", "actor": "looter", "target": "rake_item", "item": 17922 },
+    { "action": "loot_roll", "actor": "looter", "item": 17922, "vote": 2 },
+    { "action": "assert", "label": "The corpse is lootable while a vote is pending", "actor": "rake_item", "metric": "lootable", "equals": 1 },
+    { "action": "loot_roll", "actor": "mate", "item": 17922, "vote": 2 },
+    { "action": "assert", "label": "DISCRIMINATING: the corpse stops being lootable once its last item is won", "actor": "rake_item", "metric": "lootable", "equals": 0, "within_ms": 2000 },
+
+    { "action": "summon", "actor": "looter", "as": "rake_money", "entry": 5807, "distance": 3 },
+    { "action": "attack_nearby", "actor": "looter", "entry": 5807, "radius": 20, "kill": true },
+    { "action": "assert", "label": "The second Rake dies", "actor": "rake_money", "metric": "alive", "equals": 0, "within_ms": 3000 },
+    { "action": "start_group_loot", "actor": "looter", "target": "rake_money", "item": 17922, "money": 100 },
+    { "action": "loot_roll", "actor": "looter", "item": 17922, "vote": 2 },
+    { "action": "loot_roll", "actor": "mate", "item": 17922, "vote": 2 },
+    { "action": "assert", "label": "CONTROL: a corpse that still holds money stays lootable", "actor": "rake_money", "metric": "lootable", "equals": 1, "within_ms": 2000 },
+
+    { "action": "summon", "actor": "looter", "as": "rake_passed", "entry": 5807, "distance": 3 },
+    { "action": "attack_nearby", "actor": "looter", "entry": 5807, "radius": 20, "kill": true },
+    { "action": "assert", "label": "The third Rake dies", "actor": "rake_passed", "metric": "alive", "equals": 0, "within_ms": 3000 },
+    { "action": "start_group_loot", "actor": "looter", "target": "rake_passed", "item": 17922 },
+    { "action": "loot_roll", "actor": "looter", "item": 17922, "vote": 0 },
+    { "action": "loot_roll", "actor": "mate", "item": 17922, "vote": 0 },
+    { "action": "assert", "label": "CONTROL: a corpse whose item everyone passed stays lootable", "actor": "rake_passed", "metric": "lootable", "equals": 1, "within_ms": 2000 }
+  ]
+}

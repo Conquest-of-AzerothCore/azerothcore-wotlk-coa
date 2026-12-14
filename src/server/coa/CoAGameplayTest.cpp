@@ -4517,6 +4517,8 @@ private:
         }
         if (metric == "alive")
             return unit->IsAlive();
+        if (metric == "lootable")
+            return unit->HasDynamicFlag(UNIT_DYNFLAG_LOOTABLE);
         if (metric == "map_id")
             return unit->GetMapId();
         if (metric == "spell_power_cost")
@@ -10088,6 +10090,8 @@ private:
             creature->loot.clear();
             creature->loot.lootOwnerGUID = player->GetGUID();
             creature->loot.AddItem(LootStoreItem(entry, 0, 100.0f, false, LOOT_MODE_DEFAULT, 0, 1, 1));
+            creature->loot.gold = step.get<uint32>("money", 0);
+            creature->SetDynamicFlag(UNIT_DYNFLAG_LOOTABLE);
             group->GroupLoot(&creature->loot, creature);
         }
         else if (action == "send_mail")

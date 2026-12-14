@@ -1833,6 +1833,21 @@ void Group::CountTheRoll(Rolls::iterator rollI)
             item->is_blocked = false;
     }
 
+    // Release an exhausted corpse nobody is looting, as DoLootRelease would; voters may have left its map
+    if (Loot* loot = roll->getLoot(); loot && loot->isLooted() && !loot->HasLooters() &&
+        roll->sourceGuid.IsCreatureOrVehicle())
+    {
+        Map* sourceMap = sMapMgr->FindMap(roll->sourceMapId, roll->sourceInstanceId);
+        Creature* creature = sourceMap ? sourceMap->GetCreature(roll->sourceGuid) : nullptr;
+        if (creature && &creature->loot == loot && !creature->IsAlive() &&
+            creature->HasDynamicFlag(UNIT_DYNFLAG_LOOTABLE))
+        {
+            creature->AllLootRemovedFromCorpse();
+            creature->RemoveDynamicFlag(UNIT_DYNFLAG_LOOTABLE);
+            loot->clear();
+        }
+    }
+
     if (Loot* loot = roll->getLoot(); loot && loot->isLooted() && loot->sourceGameObject)
     {
         GameObjectTemplate const* goInfo = loot->sourceGameObject->GetGOInfo();
