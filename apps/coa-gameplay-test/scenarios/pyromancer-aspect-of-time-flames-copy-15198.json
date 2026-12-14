@@ -1,0 +1,249 @@
+{
+  "schema": 1,
+  "name": "Pyromancer: Aspect of Time copies Flames of Neltharion with its own spell (#15198)",
+  "contract": [
+    "Aspect of Time 504750 (Spell.dbc /srv/coa/server-data/dbc): 'Damage dealt by Echo of Nozdormu and Flames of",
+    "Neltharion now has a $h% chance to cast an additional time for $s1% of the damage dealt. Damage dealt in this",
+    "way can trigger this effect up to 3 additional times.' (ProcChance 33, $s1 = 45). Spell.dbc has two copy",
+    "spells: Echo of Nozdormu (Aspect of Time) 503864 and Flames of Neltharion (Aspect of Time) 504751. Archived",
+    "live logs (coa-history spell 504751) hold 1,135 SPELL_DAMAGE events of 504751 in 11 logs: live used 504751 for",
+    "the copies of Flames of Neltharion. The server cast 503864 for every copy. A SPELLMOD_CHANCE_OF_SUCCESS mutant",
+    "of +300% on 504750 raises the 33% roll to 132%, clamped to 100%, so the chain always runs its 4 hits (no coin",
+    "flip, as pyromancer-aspect-of-time-chain-13732). Discriminating: one Flames of Neltharion 572622 hit on the",
+    "dummy gives 4 hits of 504751 and none of 503864, and the four total 0.45 + 0.45^2 + 0.45^3 + 0.45^4 (about",
+    "0.785) of it, the values the class entries measured on 503864. Control: one Echo of Nozdormu 567590 hit still",
+    "gives 4 hits of 503864 and none of 504751. Before the fix the Flames of Neltharion cast gave 4 hits of 503864",
+    "and none of 504751."
+  ],
+  "timeout_ms": 90000,
+  "players": [
+    {
+      "id": "pyro",
+      "race": 1,
+      "class": 24,
+      "level": 60,
+      "spell_hit_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "dummy",
+      "owner": "pyro",
+      "entry": 36,
+      "level": 60,
+      "health": 10000000,
+      "distance": 10
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let spawn AI and level scaling settle",
+      "ms": 5000
+    },
+    {
+      "action": "set_aura",
+      "label": "Spell penetration fixture: no partial resists",
+      "actor": "pyro",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "learn",
+      "actor": "pyro",
+      "spell": 504750
+    },
+    {
+      "action": "learn",
+      "actor": "pyro",
+      "spell": 572622
+    },
+    {
+      "action": "learn",
+      "label": "Explode, replaced by Echo of Nozdormu once its passive is known",
+      "actor": "pyro",
+      "spell": 800792
+    },
+    {
+      "action": "learn",
+      "label": "Echo of Nozdormu passive",
+      "actor": "pyro",
+      "spell": 520937
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Echo of Nozdormu 567590 is learned",
+      "actor": "pyro",
+      "metric": "knows_spell",
+      "spell": 567590,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Aspect of Time passive aura is active",
+      "actor": "pyro",
+      "metric": "aura",
+      "spell": 504750,
+      "equals": 1
+    },
+    {
+      "action": "spell_mod_mutant",
+      "label": "Force every Aspect of Time roll: 33% x (1 + 3) is above 100%",
+      "actor": "pyro",
+      "spell": 504750,
+      "op": 18,
+      "percent": 300
+    },
+    {
+      "action": "set_aura",
+      "actor": "pyro",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "pyro",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "pyro",
+      "spell": 807533,
+      "stacks": 3
+    },
+    {
+      "action": "cast",
+      "label": "CONTROL: Echo of Nozdormu on the dummy",
+      "actor": "pyro",
+      "spell": 567590,
+      "target": "dummy"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Echo of Nozdormu hits the dummy",
+      "actor": "pyro",
+      "metric": "spell_damage_count",
+      "spell": 567590,
+      "target": "dummy",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Echo of Nozdormu is copied 4 times by Echo of Nozdormu (Aspect of Time) 503864",
+      "actor": "pyro",
+      "metric": "spell_damage_count",
+      "spell": 503864,
+      "target": "dummy",
+      "equals": 4,
+      "within_ms": 4000
+    },
+    {
+      "action": "wait",
+      "label": "Wait past another copy flight window",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the Echo of Nozdormu chain stops at 4 copies",
+      "actor": "pyro",
+      "metric": "spell_damage_count",
+      "spell": 503864,
+      "target": "dummy",
+      "equals": 4
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Echo of Nozdormu gives no Flames of Neltharion copy",
+      "actor": "pyro",
+      "metric": "spell_damage_count",
+      "spell": 504751,
+      "target": "dummy",
+      "equals": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "pyro",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "pyro",
+      "spell": 807533,
+      "stacks": 3
+    },
+    {
+      "action": "cast",
+      "label": "Flames of Neltharion on the dummy",
+      "actor": "pyro",
+      "spell": 572622,
+      "target": "dummy"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Flames of Neltharion hits the dummy",
+      "actor": "pyro",
+      "metric": "spell_damage_count",
+      "spell": 572622,
+      "target": "dummy",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "Flames of Neltharion is copied 4 times by Flames of Neltharion (Aspect of Time) 504751",
+      "actor": "pyro",
+      "metric": "spell_damage_count",
+      "spell": 504751,
+      "target": "dummy",
+      "equals": 4,
+      "within_ms": 4000
+    },
+    {
+      "action": "wait",
+      "label": "Wait past any delayed copy",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "The Flames of Neltharion chain stops at 4 copies",
+      "actor": "pyro",
+      "metric": "spell_damage_count",
+      "spell": 504751,
+      "target": "dummy",
+      "equals": 4
+    },
+    {
+      "action": "assert",
+      "label": "Flames of Neltharion adds no Echo of Nozdormu copy: 503864 stays at the control's 4",
+      "actor": "pyro",
+      "metric": "spell_damage_count",
+      "spell": 503864,
+      "target": "dummy",
+      "equals": 4
+    },
+    {
+      "action": "snapshot",
+      "label": "The Flames of Neltharion hit",
+      "actor": "pyro",
+      "metric": "spell_damage_total",
+      "spell": 572622,
+      "target": "dummy",
+      "save_as": "flames"
+    },
+    {
+      "action": "assert",
+      "label": "The 4 copies total 0.45 + 0.45^2 + 0.45^3 + 0.45^4 (about 0.785) of the Flames of Neltharion hit",
+      "actor": "pyro",
+      "metric": "spell_damage_total",
+      "spell": 504751,
+      "target": "dummy",
+      "ratio_to": "flames",
+      "min": 0.77,
+      "max": 0.8
+    }
+  ]
+}

@@ -65,8 +65,8 @@ uint32 Burning(Player* player, Unit* target);
 void Spread(Player* player, Unit* source, std::initializer_list<uint32> roots, uint32 count, float radius = 10);
 void Accumulate(Player* player, Unit* target, uint32 id, uint32 total);
 uint32 Remaining(Aura const* aura);
-void AspectChain(Player* player, Unit* target, uint32 damage, uint32 remaining);
-void Aspect(Player* player, Unit* target, uint32 damage, bool guaranteed = false);
+void AspectChain(Player* player, Unit* target, uint32 copy, uint32 damage, uint32 remaining);
+void Aspect(Player* player, Unit* target, uint32 copy, uint32 damage, bool guaranteed = false);
 void Summon(Player* player, uint32 entry, uint32 propertiesId, Position const& position, uint32 duration,
             uint32 spellId);
 void PhoenixCommand(Player* player, Unit* target, bool dive);

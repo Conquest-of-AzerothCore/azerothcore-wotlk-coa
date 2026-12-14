@@ -119,7 +119,7 @@ class pyromancer_spells : public AllSpellScript
         Snapshot(player, spell);
         if (info->Id == 802119)
             State(player).invoking = true;
-        if (info->Id == 503864 && State(player).aspectRemaining)
+        if ((info->Id == 503864 || info->Id == 504751) && State(player).aspectRemaining)
         {
             spell->SetScriptValue(504750, State(player).aspectRemaining);
             State(player).aspectRemaining = 0;
@@ -238,7 +238,7 @@ class pyromancer_spells : public AllSpellScript
         if (!player || !target || miss != SPELL_MISS_NONE || info->SpellFamilyName != 30)
             return;
         uint32 id = info->Id;
-        if (id == 503864)
+        if (id == 503864 || id == 504751)
         {
             if (damage)
             {
@@ -250,7 +250,7 @@ class pyromancer_spells : public AllSpellScript
                     Cast(player, player, 520927);
                 if (uint64 const remaining = spell->GetScriptValue(504750);
                     remaining && target->IsAlive() && Chance(player, 504750))
-                    AspectChain(player, target, damage, uint32(remaining - 1));
+                    AspectChain(player, target, id, damage, uint32(remaining - 1));
                 State(player).event = old;
             }
             return;
@@ -289,7 +289,8 @@ class pyromancer_spells : public AllSpellScript
                 Cast(player, target, 301212);
             }
             if (Any(info, {802174, 801915}))
-                Aspect(player, target, damage, spell->GetScriptValue(802168) != 0);
+                Aspect(player, target, Named(info, 801915) ? 504751 : 503864, damage,
+                       spell->GetScriptValue(802168) != 0);
             if (Named(info, 802174) && Chance(player, 520770))
                 Cast(player, player, 520927);
             if (Any(info, {800792, 801915}) && critical && player->HasAura(560525) && player->HasAura(704823) &&

@@ -26793,7 +26793,7 @@
       "trigger_spell": 572622,
       "metric": "spell_damage_max",
       "fields": {
-        "spell": 503864,
+        "spell": 504751,
         "target": "dummy"
       },
       "before_expected": 0,
@@ -26856,7 +26856,7 @@
         "zero_base_before": true
       },
       "tolerance": 0.003,
-      "observe_source": "DBC 504750 $s1 = 45: the first 503864 hit is 45% of the Flames of Neltharion hit (class aura applied once, on the source only). Roll forced."
+      "observe_source": "DBC 504750 $s1 = 45: the first 504751 hit is 45% of the Flames of Neltharion hit (class aura applied once, on the source only). Roll forced."
     },
     {
       "spell": 504750,
@@ -26868,7 +26868,7 @@
       "trigger_spell": 572622,
       "metric": "spell_damage_count",
       "fields": {
-        "spell": 503864,
+        "spell": 504751,
         "target": "dummy"
       },
       "before_expected": 0,
@@ -26908,7 +26908,7 @@
         ]
       ],
       "cast_power": 1213,
-      "observe_source": "Roll forced: one Flames of Neltharion gives the extra cast plus 3 chained ones = 4 hits of 503864, never a fifth."
+      "observe_source": "Roll forced: one Flames of Neltharion gives the extra cast plus 3 chained ones = 4 hits of 504751, never a fifth."
     },
     {
       "spell": 504750,
@@ -26920,7 +26920,7 @@
       "trigger_spell": 572622,
       "metric": "spell_damage_count",
       "fields": {
-        "spell": 503864,
+        "spell": 504751,
         "target": "dummy",
         "critical": true
       },
@@ -26971,13 +26971,13 @@
             ],
             "metric": "spell_damage_count",
             "fields": {
-              "spell": 503864,
+              "spell": 504751,
               "target": "dummy"
             },
             "before_expected": 0,
             "expected": 4,
             "tolerance": 0,
-            "source": "landed hits of 503864"
+            "source": "landed hits of 504751"
           },
           {
             "actors": [
@@ -26996,7 +26996,7 @@
           }
         ]
       },
-      "observe_source": "Source forced critical, roll forced: no 503864 hit is critical (derived copy)."
+      "observe_source": "Source forced critical, roll forced: no 504751 hit is critical (derived copy)."
     },
     {
       "spell": 707479,
@@ -27069,13 +27069,13 @@
       "ratio_to_metric": {
         "metric": "spell_damage_total",
         "fields": {
-          "spell": 503864,
+          "spell": 504751,
           "target": "dummy"
         },
         "increments": true,
         "zero_base_before": true
       },
-      "observe_source": "DBC 707479 $s1 = 200: heal 707595 is twice the 503864 damage (roll of 504750 forced)."
+      "observe_source": "DBC 707479 $s1 = 200: heal 707595 is twice the 504751 damage (roll of 504750 forced)."
     },
     {
       "spell": 707479,
@@ -27150,17 +27150,17 @@
             ],
             "metric": "spell_damage_count",
             "fields": {
-              "spell": 503864,
+              "spell": 504751,
               "target": "dummy"
             },
             "before_expected": 0,
             "expected": 0,
             "tolerance": 0,
-            "source": "landed hits of 503864"
+            "source": "landed hits of 504751"
           }
         ]
       },
-      "observe_source": "Without Aspect of Time there is no 503864 damage: no 707595 heal."
+      "observe_source": "Without Aspect of Time there is no 504751 damage: no 707595 heal."
     },
     {
       "spell": 802168,
@@ -27243,7 +27243,7 @@
       "trigger_spell": 572622,
       "metric": "spell_damage_count",
       "fields": {
-        "spell": 503864,
+        "spell": 504751,
         "target": "dummy"
       },
       "before_expected": 0,
@@ -27288,7 +27288,7 @@
       ],
       "cast_power": 1213,
       "expire_ms": 2000,
-      "observe_source": "No Aspect of Time talent: exactly one 503864 hit after the blessing, none without it."
+      "observe_source": "No Aspect of Time talent: exactly one 504751 hit after the blessing, none without it."
     },
     {
       "spell": 802168,
@@ -27432,7 +27432,7 @@
       "trigger_spell": 572622,
       "metric": "spell_damage_max",
       "fields": {
-        "spell": 503864,
+        "spell": 504751,
         "target": "dummy"
       },
       "before_expected": 0,
@@ -27585,13 +27585,13 @@
             ],
             "metric": "spell_damage_count",
             "fields": {
-              "spell": 503864,
+              "spell": 504751,
               "target": "dummy"
             },
             "before_expected": 0,
             "expected": 1,
             "tolerance": 0,
-            "source": "landed hits of 503864"
+            "source": "landed hits of 504751"
           }
         ]
       },
@@ -27743,7 +27743,7 @@
       "trigger_spell": 572622,
       "metric": "spell_damage_count",
       "fields": {
-        "spell": 503864,
+        "spell": 504751,
         "target": "dummy"
       },
       "before_expected": 0,
@@ -27789,7 +27789,7 @@
         ]
       ],
       "cast_power": 1213,
-      "observe_source": "Blessing with Aspect of Time forced: 4 hits of 503864 from one Flames of Neltharion (the extra cast + 3)."
+      "observe_source": "Blessing with Aspect of Time forced: 4 hits of 504751 from one Flames of Neltharion (the extra cast + 3)."
     },
     {
       "spell": 520770,
@@ -28199,17 +28199,17 @@
             ],
             "metric": "spell_damage_count",
             "fields": {
-              "spell": 503864,
+              "spell": 504751,
               "target": "dummy"
             },
             "before_expected": 0,
             "expected": 1,
             "tolerance": 0,
-            "source": "landed hits of 503864"
+            "source": "landed hits of 504751"
           }
         ]
       },
-      "observe_source": "Roll forced: Flames of Neltharion with Aspect's Blessing casts 503864, whose hit grants 520927."
+      "observe_source": "Roll forced: Flames of Neltharion with Aspect's Blessing casts 504751, whose hit grants 520927."
     },
     {
       "spell": 520770,
@@ -33075,12 +33075,12 @@
         "spell": 572622,
         "target": "dummy",
         "also_spells": [
-          503864
+          504751
         ]
       },
       "event": {
         "metric": "spell_cast_count",
-        "spell": 503864
+        "spell": 504751
       },
       "cycles": 195,
       "unlearned_cycles": 16,
@@ -33105,7 +33105,7 @@
         }
       ],
       "cast_power": 1213,
-      "observe_source": "DBC 504750 ProcChance 33 ($h): trials are the Flames of Neltharion and 503864 hits (a copy rolls again, the fourth does not: 0.8% of trials). Invoke 573284 makes each cast instant."
+      "observe_source": "DBC 504750 ProcChance 33 ($h): trials are the Flames of Neltharion and 504751 hits (a copy rolls again, the fourth does not: 0.8% of trials). Invoke 573284 makes each cast instant."
     },
     {
       "spell": 504750,

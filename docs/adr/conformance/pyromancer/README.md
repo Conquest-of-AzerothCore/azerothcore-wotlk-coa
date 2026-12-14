@@ -57,6 +57,7 @@ to 1658.
 | [0047](0047-pyromancer-inferno-counts-the-whole-critical-heal.md) | Inferno counts the whole critical heal | accepted; issue #15772 |
 | [0048](0048-pyromancer-scorched-reaches-the-ignis-ultimatus-hit.md) | Scorched reaches the Ignis Ultimatus hit | accepted; issue #15694 |
 | [0049](0049-pyromancer-flame-step-surges-the-swim-speed-in-water.md) | Flame Step surges the swim speed in water | accepted; issue #13794 |
+| [0050](0050-pyromancer-aspect-of-time-copies-flames-of-neltharion-with-504751.md) | Aspect of Time copies Flames of Neltharion with 504751 | accepted; issue #15198 |
 
 ## Count of record
 

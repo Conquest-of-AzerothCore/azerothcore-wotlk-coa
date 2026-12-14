@@ -57,7 +57,7 @@ bool Spender(SpellInfo const* info)
 }
 bool Derived(SpellInfo const* info)
 {
-    return info && Any(info, {503864, 704817, 804103, 680962, 704274, 707892, 707595, 807403});
+    return info && Any(info, {503864, 504751, 704817, 804103, 680962, 704274, 707892, 707595, 807403});
 }
 uint32 Count(Unit const* unit, uint32 id)
 {
@@ -414,7 +414,7 @@ void Accumulate(Player* player, Unit* target, uint32 id, uint32 total)
         aura->SetScriptValue(id + 1, ticks);
     }
 }
-void AspectChain(Player* player, Unit* target, uint32 damage, uint32 remaining)
+void AspectChain(Player* player, Unit* target, uint32 copy, uint32 damage, uint32 remaining)
 {
     uint32 const next = CalculatePct(damage, Amount(504750));
     if (!next || !target || !target->IsAlive())
@@ -424,15 +424,15 @@ void AspectChain(Player* player, Unit* target, uint32 damage, uint32 remaining)
     uint32 const previousRemaining = state.aspectRemaining;
     state.event = true;
     state.aspectRemaining = remaining;
-    Copy(player, target, 503864, next);
+    Copy(player, target, copy, next);
     state.aspectRemaining = previousRemaining;
     state.event = previousEvent;
 }
-void Aspect(Player* player, Unit* target, uint32 damage, bool guaranteed)
+void Aspect(Player* player, Unit* target, uint32 copy, uint32 damage, bool guaranteed)
 {
     if (!damage || !target || !target->IsAlive() || (!guaranteed && !Chance(player, 504750)))
         return;
-    AspectChain(player, target, damage, 3);
+    AspectChain(player, target, copy, damage, 3);
 }
 void Refresh(Player* player)
 {

@@ -68,7 +68,7 @@ void ApplyContracts(SpellInfo* info)
                 SpellImplicitTargetInfo(helpful ? TARGET_UNIT_TARGET_ALLY : TARGET_UNIT_TARGET_ENEMY);
             info->Effects[0].TargetB = SpellImplicitTargetInfo();
         }
-    if (id == 503864)
+    if (id == 503864 || id == 504751)
         info->Effects[0].Effect = SPELL_EFFECT_SCHOOL_DAMAGE;
     if (id == 520868)
         info->Effects[0].Effect = SPELL_EFFECT_DUMMY;
