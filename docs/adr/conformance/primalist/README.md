@@ -31,6 +31,7 @@ never renumbered once published. Decisions that bind every class stay in `docs/a
 | [0022](0022-primalist-fix-wave-ledger-completion.md) | Primalist fix-wave ledger completion | accepted |
 | [0023](0023-owner-rulings-pet-lithic-lance-primal-rush-and-mend-scaling.md) | Owner rulings: pet, Lithic Lance, Primal Rush and Mend Animal Spirit scaling | accepted |
 | [0024](0024-owner-ruling-hand-of-a-god-follows-its-dbc-mask.md) | Owner ruling: Hand of a God follows its DBC mask | accepted, supersedes PR #15121 |
+| [0025](0025-owner-ruling-primalist-parry-rating-from-strength.md) | Owner ruling: parry rating from 25% of Strength (818049) | accepted |
 
 ## Count of record
 

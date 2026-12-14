@@ -200,6 +200,12 @@
       "maximum": 300
     },
     {
+      "action": "unlearn",
+      "label": "drop the primalist Strength parry rating passive (#12570) so only the base remains",
+      "actor": "primalist",
+      "spell": 818049
+    },
+    {
       "action": "learn",
       "label": "primalist learns Parry as Tome of Parry 1001186 teaches it",
       "actor": "primalist",

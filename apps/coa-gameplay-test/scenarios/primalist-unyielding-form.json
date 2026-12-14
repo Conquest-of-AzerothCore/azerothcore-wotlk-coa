@@ -641,6 +641,12 @@
       "spell": 3127
     },
     {
+      "action": "unlearn",
+      "label": "drop the Strength parry rating passive (#12570) so only the base and the form remain",
+      "actor": "untrained",
+      "spell": 818049
+    },
+    {
       "action": "learn",
       "actor": "untrained",
       "spell": 706161

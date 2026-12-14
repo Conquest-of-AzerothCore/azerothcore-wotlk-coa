@@ -40215,7 +40215,7 @@
       "quote": "and your Geode Barrage, Geode, and Seismic ability damage now additionally scales with your parry rating.",
       "observe_spell": 803138,
       "metric": "spell_damage_total",
-      "expected": 1.3623,
+      "expected": 1.3408,
       "critical": false,
       "trials": 10,
       "fixture": {
@@ -40244,7 +40244,7 @@
           ]
         ]
       },
-      "expected_source": "Tests Stone Skin 806583 + +500 Parry Rating (13668 aura 189 CR_PARRY) alone on a Level 60 Primalist WITHOUT any separate MOD_PARRY_PERCENT aura (like Unyielding Form 706161 or 681469). From gtCombatRatings.dbc[359] (CR_PARRY level 60 = 13.80 rating/%, gtOCTClassCombatRatingScalar = 1.0) and StatSystem.cpp:949 (undiminished PLAYER_PARRY_PERCENTAGE), +500 parry rating corresponds to +500/13.80 = +36.2319% -> expected ratio 1.3623. However, Unit.cpp:9392-9395 reads PLAYER_PARRY_PERCENTAGE, and Primalist starts with CanParry() == false (Player.cpp:311, AscensionLiveBaselineData.h omits Parry 3127), so StatSystem.cpp:935 forces PLAYER_PARRY_PERCENTAGE = 0.0f despite +500 parry rating -> measures 1.000 (+0.0%) -> deterministic server defect ALERT. Reference search 2026-11-27: ~/Projects/coa-log-history/coa-history (186 indexed logs, Primalist positive controls 803138 Geode Barrage 16671 hits, 804002 Geode 6030 hits, 520841 Soothing Touch 15 casts, 805107 Earthmother's Binding 10 casts / 807858 243 splits, 504784 Thorns 2 applies / 2 broken_spell / 1 tick) and ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+      "expected_source": "Since Primalist ADR 0005 (Parry 3127 granted, CanParry true) and owner ruling 2026-12-14 (#12570, Primalist ADR 0025, 818049: 25% of Strength as parry rating, reference Strength 73 -> int32(73 * 0.25) = 18 rating = 1.3043%), the control reads 5 + 1.3043 = 6.3043% parry and the treatment 6.3043 + 36.2319 = 42.5362%: 142.5362 / 106.3043 = 1.3408 (+34.08%), replacing the 1.3623 and the alert premise below. Tests Stone Skin 806583 + +500 Parry Rating (13668 aura 189 CR_PARRY) alone on a Level 60 Primalist WITHOUT any separate MOD_PARRY_PERCENT aura (like Unyielding Form 706161 or 681469). From gtCombatRatings.dbc[359] (CR_PARRY level 60 = 13.80 rating/%, gtOCTClassCombatRatingScalar = 1.0) and StatSystem.cpp:949 (undiminished PLAYER_PARRY_PERCENTAGE), +500 parry rating corresponds to +500/13.80 = +36.2319% -> expected ratio 1.3623. However, Unit.cpp:9392-9395 reads PLAYER_PARRY_PERCENTAGE, and Primalist starts with CanParry() == false (Player.cpp:311, AscensionLiveBaselineData.h omits Parry 3127), so StatSystem.cpp:935 forces PLAYER_PARRY_PERCENTAGE = 0.0f despite +500 parry rating -> measures 1.000 (+0.0%) -> deterministic server defect ALERT. Reference search 2026-11-27: ~/Projects/coa-log-history/coa-history (186 indexed logs, Primalist positive controls 803138 Geode Barrage 16671 hits, 804002 Geode 6030 hits, 520841 Soothing Touch 15 casts, 805107 Earthmother's Binding 10 casts / 807858 243 splits, 504784 Thorns 2 applies / 2 broken_spell / 1 tick) and ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
     },
     {
       "spell": 806583,
@@ -40255,7 +40255,7 @@
       "quote": "and your Geode Barrage, Geode, and Seismic ability damage now additionally scales with your parry rating.",
       "observe_spell": 803138,
       "metric": "spell_damage_total",
-      "expected": 1.3324,
+      "expected": 1.3285,
       "critical": false,
       "trials": 10,
       "fixture": {
@@ -40294,7 +40294,7 @@
           ]
         ]
       },
-      "expected_source": "Unit.cpp:9392-9395 adds PLAYER_PARRY_PERCENTAGE to DoneTotalMod for SpellFamilyFlags & (4176, 4194592, 263168) when HasAura(806583). Geode Barrage 803138 has SpellFamilyFlags[0] = 4096 (matches). Both arms hold 806583 + 681469 (enabling CanParry -> 5% base + 4% = 9% parry -> 1.09x); treatment adds +500 Parry Rating (13668 aura 189 CR_PARRY): gtCombatRatings.dbc[359] = 13.80 rating/%, StatSystem.cpp:949 undiminished value -> +500/13.80 = +36.2319% parry -> 1.452319 / 1.09 = 1.332403 (+33.24%), isolating pure parry-rating scaling on Geode Barrage. Reference search 2026-11-27: ~/Projects/coa-log-history/coa-history (186 indexed logs, Primalist positive controls 803138 Geode Barrage 16671 hits, 804002 Geode 6030 hits, 520841 Soothing Touch 15 casts, 805107 Earthmother's Binding 10 casts / 807858 243 splits, 504784 Thorns 2 applies / 2 broken_spell / 1 tick) and ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+      "expected_source": "Since owner ruling 2026-12-14 (#12570, Primalist ADR 0025) the reference Primalist also knows 818049, 25% of Strength as parry rating: reference Strength 73 -> int32(73 * 0.25) = 18 rating = 18/13.80 = 1.3043% parry in both arms, so the control reads 5 + 4 + 1.3043 = 10.3043% and the treatment 10.3043 + 36.2319 = 46.5362%: 146.5362 / 110.3043 = 1.3285 (+32.85%), replacing the 1.3324 below. Unit.cpp:9392-9395 adds PLAYER_PARRY_PERCENTAGE to DoneTotalMod for SpellFamilyFlags & (4176, 4194592, 263168) when HasAura(806583). Geode Barrage 803138 has SpellFamilyFlags[0] = 4096 (matches). Both arms hold 806583 + 681469 (enabling CanParry -> 5% base + 4% = 9% parry -> 1.09x); treatment adds +500 Parry Rating (13668 aura 189 CR_PARRY): gtCombatRatings.dbc[359] = 13.80 rating/%, StatSystem.cpp:949 undiminished value -> +500/13.80 = +36.2319% parry -> 1.452319 / 1.09 = 1.332403 (+33.24%), isolating pure parry-rating scaling on Geode Barrage. Reference search 2026-11-27: ~/Projects/coa-log-history/coa-history (186 indexed logs, Primalist positive controls 803138 Geode Barrage 16671 hits, 804002 Geode 6030 hits, 520841 Soothing Touch 15 casts, 805107 Earthmother's Binding 10 casts / 807858 243 splits, 504784 Thorns 2 applies / 2 broken_spell / 1 tick) and ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
     },
     {
       "spell": 806583,
@@ -40305,7 +40305,7 @@
       "quote": "and your Geode Barrage, Geode, and Seismic ability damage now additionally scales with your parry rating.",
       "observe_spell": 804002,
       "metric": "spell_damage_total",
-      "expected": 1.3324,
+      "expected": 1.3285,
       "critical": false,
       "trials": 10,
       "fixture": {
@@ -40344,7 +40344,7 @@
           ]
         ]
       },
-      "expected_source": "Geode 804002 has SpellFamilyFlags (0, 32, 4096) matching Unit.cpp:9394 mask (4176, 4194592, 263168). Both arms hold 806583 + 681469 (9% parry -> 1.09x); treatment adds +500 Parry Rating (13668): gtCombatRatings.dbc[359] = 13.80 rating/%, StatSystem.cpp:949 -> (109 + 500/13.80) / 109 = 1.3324 (+33.24%), isolating pure parry-rating scaling on Geode. Reference search 2026-11-27: ~/Projects/coa-log-history/coa-history (186 indexed logs, Primalist positive controls 803138 Geode Barrage 16671 hits, 804002 Geode 6030 hits, 520841 Soothing Touch 15 casts, 805107 Earthmother's Binding 10 casts / 807858 243 splits, 504784 Thorns 2 applies / 2 broken_spell / 1 tick) and ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+      "expected_source": "Since owner ruling 2026-12-14 (#12570, Primalist ADR 0025) the reference Primalist also knows 818049, 25% of Strength as parry rating: reference Strength 73 -> int32(73 * 0.25) = 18 rating = 18/13.80 = 1.3043% parry in both arms, so the control reads 5 + 4 + 1.3043 = 10.3043% and the treatment 10.3043 + 36.2319 = 46.5362%: 146.5362 / 110.3043 = 1.3285 (+32.85%), replacing the 1.3324 below. Geode 804002 has SpellFamilyFlags (0, 32, 4096) matching Unit.cpp:9394 mask (4176, 4194592, 263168). Both arms hold 806583 + 681469 (9% parry -> 1.09x); treatment adds +500 Parry Rating (13668): gtCombatRatings.dbc[359] = 13.80 rating/%, StatSystem.cpp:949 -> (109 + 500/13.80) / 109 = 1.3324 (+33.24%), isolating pure parry-rating scaling on Geode. Reference search 2026-11-27: ~/Projects/coa-log-history/coa-history (186 indexed logs, Primalist positive controls 803138 Geode Barrage 16671 hits, 804002 Geode 6030 hits, 520841 Soothing Touch 15 casts, 805107 Earthmother's Binding 10 casts / 807858 243 splits, 504784 Thorns 2 applies / 2 broken_spell / 1 tick) and ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
     },
     {
       "spell": 806583,
@@ -40355,7 +40355,7 @@
       "quote": "and your Geode Barrage, Geode, and Seismic ability damage now additionally scales with your parry rating.",
       "observe_spell": 300693,
       "metric": "spell_damage_total",
-      "expected": 1.3324,
+      "expected": 1.3285,
       "critical": false,
       "trials": 10,
       "cast_power": 1000,
@@ -40395,7 +40395,7 @@
           ]
         ]
       },
-      "expected_source": "Seismic Smash 300693 has SpellFamilyFlags (4, 0, 1024) matching Unit.cpp:9394 mask (4176, 4194592, 263168). Both arms hold 806583 + 681469 (9% parry -> 1.09x); treatment adds +500 Parry Rating (13668): gtCombatRatings.dbc[359] = 13.80 rating/%, StatSystem.cpp:949 -> (109 + 500/13.80) / 109 = 1.3324 (+33.24%), isolating pure parry-rating scaling on Seismic abilities. Reference search 2026-11-27: ~/Projects/coa-log-history/coa-history (186 indexed logs, Primalist positive controls 803138 Geode Barrage 16671 hits, 804002 Geode 6030 hits, 520841 Soothing Touch 15 casts, 805107 Earthmother's Binding 10 casts / 807858 243 splits, 504784 Thorns 2 applies / 2 broken_spell / 1 tick) and ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
+      "expected_source": "Since owner ruling 2026-12-14 (#12570, Primalist ADR 0025) the reference Primalist also knows 818049, 25% of Strength as parry rating: reference Strength 73 -> int32(73 * 0.25) = 18 rating = 18/13.80 = 1.3043% parry in both arms, so the control reads 5 + 4 + 1.3043 = 10.3043% and the treatment 10.3043 + 36.2319 = 46.5362%: 146.5362 / 110.3043 = 1.3285 (+32.85%), replacing the 1.3324 below. Seismic Smash 300693 has SpellFamilyFlags (4, 0, 1024) matching Unit.cpp:9394 mask (4176, 4194592, 263168). Both arms hold 806583 + 681469 (9% parry -> 1.09x); treatment adds +500 Parry Rating (13668): gtCombatRatings.dbc[359] = 13.80 rating/%, StatSystem.cpp:949 -> (109 + 500/13.80) / 109 = 1.3324 (+33.24%), isolating pure parry-rating scaling on Seismic abilities. Reference search 2026-11-27: ~/Projects/coa-log-history/coa-history (186 indexed logs, Primalist positive controls 803138 Geode Barrage 16671 hits, 804002 Geode 6030 hits, 520841 Soothing Touch 15 casts, 805107 Earthmother's Binding 10 casts / 807858 243 splits, 504784 Thorns 2 applies / 2 broken_spell / 1 tick) and ~/CoaServer/reference/snapshots/ (bindmysoul/talents.normalized.json, ascension-data/coabuildhub/spells_master_index.json) checked; installed /srv/coa/server-data/dbc/Spell.dbc and data/sql/updates/pending_db_world/ govern."
     },
     {
       "spell": 806583,
@@ -54548,6 +54548,11 @@
       "spell": 574306,
       "name": "Animal Spirit Visual Aura",
       "reason": "Internal passive visual overlay taught by 92148 (AscensionTaughtAbilityData.h:42); Spell.dbc has empty Description[enUS] and ToolTip[enUS], zero-magnitude summon auras (Eff[0] aura 34 bp=-1/ds=1, Eff[1] aura 286 bp=-1/ds=1; AscensionPrimalistSpiritBeast.cpp:50-57,169-182), 0 combat-log events, and no kit entry; no tooltip claim to conform."
+    },
+    {
+      "spell": 818049,
+      "name": "Descension Aura: Strength to parry conversion",
+      "reason": "Hidden helper passive granted by owner ruling 2026-12-14 (#12570, Primalist ADR 0025): AscensionLiveBaselineData.h {31, 0, 818049} only, no ClassSpells, trainer or CharacterAdvancement row. Spell.dbc Attributes 0x1D0 (IS_ABILITY, PASSIVE, DO_NOT_DISPLAY, DO_NOT_LOG), empty Description[enUS] and ToolTip[enUS], so no tooltip claim to conform. Its one effect is aura 220 SPELL_AURA_MOD_RATING_FROM_STAT, MiscValue 8 (CR_PARRY), MiscValueB 0 (Strength), corrected from 20% to 25% by AscensionPrimalistStrengthParry.cpp; scenario primalist-strength-parry-12570 measures it (+100 Strength -> +25 parry rating)."
     }
   ],
   "weapon_sets": {

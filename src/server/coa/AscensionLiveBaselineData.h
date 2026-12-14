@@ -15,7 +15,7 @@ struct Spell
     std::uint32_t SpellId;
 };
 
-inline constexpr std::array<Spell, 319> Spells =
+inline constexpr std::array<Spell, 320> Spells =
 {{
     {12, 0, 81},
     {12, 0, 107},
@@ -316,6 +316,7 @@ inline constexpr std::array<Spell, 319> Spells =
     {31, 0, 500402},
     {31, 0, 560034},
     {31, 0, 800140},
+    {31, 0, 818049},
     {31, 4, 20582},
     {31, 4, 20583},
     {31, 4, 20585},

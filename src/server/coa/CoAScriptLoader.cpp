@@ -307,6 +307,7 @@ void AddSC_AscensionAccountReputation();
 void AddSC_AscensionPrimalistEmeraldWill();
 void AddSC_AscensionPrimalistTotemicEchoes();
 void AddSC_AscensionPrimalistWildCarnage();
+void AddSC_AscensionPrimalistStrengthParry();
 void AddSC_AscensionPrimalistPendant();
 void AddSC_AscensionPrimalistThorns();
 void AddSC_AscensionPrimalistBloodyClaws();
@@ -626,6 +627,7 @@ void AddCoAScripts()
     AddSC_AscensionPrimalistEmeraldWill();
     AddSC_AscensionPrimalistTotemicEchoes();
     AddSC_AscensionPrimalistWildCarnage();
+    AddSC_AscensionPrimalistStrengthParry();
     AddSC_AscensionPrimalistPendant();
     AddSC_AscensionPrimalistThorns();
     AddSC_AscensionPrimalistBloodyClaws();

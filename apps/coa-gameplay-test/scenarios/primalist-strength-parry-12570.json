@@ -1,0 +1,246 @@
+{
+  "schema": 1,
+  "name": "Primalist: 25% of Strength becomes parry rating through 818049, Primalists only (#12570)",
+  "contract": "Owner ruling, 2026-12-14 (Primalist ADR 0025): every Primalist (class 31) holds the hidden passive 818049 'Descension Aura: Strength to parry conversion' (Spell.dbc Effect[0] aura 220 SPELL_AURA_MOD_RATING_FROM_STAT, MiscValue 8 = 1 << CR_PARRY, MiscValueB 0 = Strength, BasePoints 19 + DieSides 1 = 20%), granted by AscensionLiveBaselineData.h {31, 0, 818049}, which SynchronizeProgression learns at every login, level change and progression batch, and corrected to 25% by AscensionPrimalistStrengthParry.cpp. Player::UpdateRating (PlayerUpdates.cpp:665-678) adds int32(Strength * 25 / 100) to CR_PARRY. QA Test +100 All stats 10039 (aura 29, MiscValue -1, BasePoints 99 + DieSides 1 = +100) adds exactly 100 Strength, checked first, so the rating rises by int32((S + 100) * 0.25) - int32(S * 0.25) = 25 for any start Strength S (20% would read 20, no grant 0). At level 60 gtCombatRatings CR_PARRY is 13.8 rating per 1% and gtOCTClassCombatRatingScalar id 964 (class 31, CR_PARRY) is 1.0, and the displayed parry_chance adds the rating bonus undiminished (StatSystem.cpp:944-957), so it rises by 25 / 13.8 = 1.8116 (+-0.01). Unlearning 818049 removes the conversion (+0 for the same +100 Strength) and a relog restores the spell and its +25, as an existing character without it would get it back; a later specialization switch keeps the spell. Control: a level-60 Bloodmage (class 20, Parry 3127 known, scalar id 612 = 1.0) does not know 818049 and gains +0 parry rating and +0 parry from the same +100 Strength. All values are deterministic.",
+  "timeout_ms": 90000,
+  "players": [
+    {
+      "id": "primalist",
+      "race": 1,
+      "class": 31,
+      "level": 60
+    },
+    {
+      "id": "bloodmage",
+      "race": 1,
+      "class": 20,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let login and level scaling settle",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "a new Primalist knows the Strength parry passive 818049",
+      "actor": "primalist",
+      "metric": "knows_spell",
+      "spell": 818049,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: a Bloodmage does not know 818049",
+      "actor": "bloodmage",
+      "metric": "knows_spell",
+      "spell": 818049,
+      "equals": 0
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "stat",
+      "stat": 0,
+      "save_as": "primalist_strength"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "combat_rating",
+      "rating": 3,
+      "save_as": "primalist_parry_rating"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "parry_chance",
+      "save_as": "primalist_parry"
+    },
+    {
+      "action": "snapshot",
+      "actor": "bloodmage",
+      "metric": "stat",
+      "stat": 0,
+      "save_as": "bloodmage_strength"
+    },
+    {
+      "action": "snapshot",
+      "actor": "bloodmage",
+      "metric": "combat_rating",
+      "rating": 3,
+      "save_as": "bloodmage_parry_rating"
+    },
+    {
+      "action": "snapshot",
+      "actor": "bloodmage",
+      "metric": "parry_chance",
+      "save_as": "bloodmage_parry"
+    },
+    {
+      "action": "set_aura",
+      "actor": "primalist",
+      "spell": 10039,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "bloodmage",
+      "spell": 10039,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Primalist gains exactly 100 Strength",
+      "actor": "primalist",
+      "metric": "stat",
+      "stat": 0,
+      "relative_to": "primalist_strength",
+      "min": 99.99,
+      "max": 100.01
+    },
+    {
+      "action": "assert",
+      "label": "THE FIX: +100 Strength gives the Primalist +25 parry rating (#12570)",
+      "actor": "primalist",
+      "metric": "combat_rating",
+      "rating": 3,
+      "relative_to": "primalist_parry_rating",
+      "equals": 25
+    },
+    {
+      "action": "assert",
+      "label": "THE FIX: +25 parry rating raises the Primalist's parry by 25 / 13.8 = 1.8116%",
+      "actor": "primalist",
+      "metric": "parry_chance",
+      "relative_to": "primalist_parry",
+      "min": 1.8016,
+      "max": 1.8216
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Bloodmage gains exactly 100 Strength",
+      "actor": "bloodmage",
+      "metric": "stat",
+      "stat": 0,
+      "relative_to": "bloodmage_strength",
+      "min": 99.99,
+      "max": 100.01
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: +100 Strength gives the Bloodmage no parry rating",
+      "actor": "bloodmage",
+      "metric": "combat_rating",
+      "rating": 3,
+      "relative_to": "bloodmage_parry_rating",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: +100 Strength gives the Bloodmage no parry",
+      "actor": "bloodmage",
+      "metric": "parry_chance",
+      "relative_to": "bloodmage_parry",
+      "min": -0.001,
+      "max": 0.001
+    },
+    {
+      "action": "set_aura",
+      "actor": "primalist",
+      "spell": 10039,
+      "stacks": 0
+    },
+    {
+      "action": "unlearn",
+      "label": "an older Primalist without 818049",
+      "actor": "primalist",
+      "spell": 818049
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "combat_rating",
+      "rating": 3,
+      "save_as": "unlearned_parry_rating"
+    },
+    {
+      "action": "set_aura",
+      "actor": "primalist",
+      "spell": 10039,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: without 818049 the same +100 Strength gives no parry rating",
+      "actor": "primalist",
+      "metric": "combat_rating",
+      "rating": 3,
+      "relative_to": "unlearned_parry_rating",
+      "equals": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "primalist",
+      "spell": 10039,
+      "stacks": 0
+    },
+    {
+      "action": "relog",
+      "actor": "primalist"
+    },
+    {
+      "action": "assert",
+      "label": "818049 comes back on login",
+      "actor": "primalist",
+      "metric": "knows_spell",
+      "spell": 818049,
+      "equals": 1,
+      "within_ms": 10000
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "combat_rating",
+      "rating": 3,
+      "save_as": "relogged_parry_rating"
+    },
+    {
+      "action": "set_aura",
+      "actor": "primalist",
+      "spell": 10039,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "after relog +100 Strength again gives +25 parry rating",
+      "actor": "primalist",
+      "metric": "combat_rating",
+      "rating": 3,
+      "relative_to": "relogged_parry_rating",
+      "equals": 25
+    },
+    {
+      "action": "set_aura",
+      "actor": "primalist",
+      "spell": 10039,
+      "stacks": 0
+    },
+    {
+      "action": "specialization",
+      "label": "switch to Mountain King",
+      "actor": "primalist",
+      "id": 60
+    },
+    {
+      "action": "assert",
+      "label": "818049 survives a specialization switch",
+      "actor": "primalist",
+      "metric": "knows_spell",
+      "spell": 818049,
+      "equals": 1
+    }
+  ]
+}
