@@ -205,10 +205,23 @@
     {
       "action": "assert",
       "actor": "bm27",
-      "metric": "server_packet_contains",
+      "metric": "server_packet_u32",
       "opcode": 1836,
-      "text": "CA_UPDATE_ENTRIES_NOT_TRAVERSIBLE",
-      "equals": 1
+      "offset": 18,
+      "index": 0,
+      "equals": 1599360846,
+      "label": "Latest 0x072C result carries NOT_TRAVERSIBLE"
+    },
+    {
+      "action": "assert",
+      "actor": "bm27",
+      "metric": "server_packet_u32",
+      "opcode": 1836,
+      "offset": 0,
+      "skip_strings": 2,
+      "index": 0,
+      "equals": 4027,
+      "label": "Latest 0x072C identifies Eternal Curse 4027 as blocked entry"
     },
     {
       "action": "assert",
@@ -268,10 +281,23 @@
     {
       "action": "assert",
       "actor": "bm27",
-      "metric": "server_packet_contains",
+      "metric": "server_packet_u32",
       "opcode": 1836,
-      "text": "CA_UPDATE_ENTRIES_NOT_TRAVERSIBLE",
-      "equals": 1
+      "offset": 18,
+      "index": 0,
+      "equals": 1599360846,
+      "label": "Latest 0x072C result carries NOT_TRAVERSIBLE on class-only upload"
+    },
+    {
+      "action": "assert",
+      "actor": "bm27",
+      "metric": "server_packet_u32",
+      "opcode": 1836,
+      "offset": 0,
+      "skip_strings": 2,
+      "index": 0,
+      "equals": 4027,
+      "label": "Latest 0x072C identifies Eternal Curse 4027 on class-only upload"
     },
     {
       "action": "assert",

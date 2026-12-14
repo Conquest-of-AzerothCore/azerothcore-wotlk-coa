@@ -139,6 +139,13 @@
       "label": "Crusader identity stays active when the unpriced orphaned removal is refused"
     },
     {
+      "action": "snapshot",
+      "actor": "templar",
+      "metric": "server_packets",
+      "opcode": 1836,
+      "save_as": "replies_before_raw"
+    },
+    {
       "action": "client_packet",
       "actor": "templar",
       "opcode": 1831,
@@ -162,11 +169,32 @@
     {
       "action": "assert",
       "actor": "templar",
-      "metric": "server_packet_contains",
+      "metric": "server_packets",
       "opcode": 1836,
-      "text": "CA_UPDATE_ENTRIES_NOT_TRAVERSIBLE",
+      "relative_to": "replies_before_raw",
       "equals": 1,
       "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "actor": "templar",
+      "metric": "server_packet_u32",
+      "opcode": 1836,
+      "offset": 18,
+      "index": 0,
+      "equals": 1599360846,
+      "label": "Latest 0x072C result carries NOT_TRAVERSIBLE"
+    },
+    {
+      "action": "assert",
+      "actor": "templar",
+      "metric": "server_packet_u32",
+      "opcode": 1836,
+      "offset": 0,
+      "skip_strings": 2,
+      "index": 0,
+      "equals": 4024,
+      "label": "Latest 0x072C identifies Scourgebane 4024 as blocked entry"
     },
     {
       "action": "assert",
