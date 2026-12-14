@@ -4,6 +4,7 @@
 #include "ArenaSeasonMgr.h"
 #include "Battleground.h"
 #include "HeroCallBoardPvpChallengesPolicy.h"
+#include "Map.h"
 #include "Player.h"
 #include "PlayerScript.h"
 #include "QuestDef.h"
@@ -107,18 +108,90 @@ namespace
     {
         return questId == QUEST_RATED_1V1 || questId == QUEST_RATED_2V2;
     }
+
+    VictimSlots LoadVictimSlots(Player* player, uint32 firstIndex)
+    {
+        VictimSlots slots;
+        for (uint32 i = 0; i < VICTIM_SLOTS; ++i)
+            slots.Add(player->GetPlayerSetting(SETTING_SOURCE, firstIndex + i).value);
+
+        return slots;
+    }
+
+    void StoreVictimSlots(Player* player, uint32 firstIndex, VictimSlots const& slots)
+    {
+        for (uint32 i = 0; i < VICTIM_SLOTS; ++i)
+            player->UpdatePlayerSetting(SETTING_SOURCE, firstIndex + i, slots.keys[i]);
+    }
+
+    void CreditHighRiskKill(Player* killer, Player* victim)
+    {
+        bool const hunting = QuestIncomplete(killer, QUEST_HIGH_RISK_HUNTER);
+        bool const rampaging = QuestIncomplete(killer, QUEST_HIGH_RISK_RAMPAGE);
+        if (!hunting && !rampaging)
+            return;
+
+        if (!HighRiskKillCounts(killer->HasAura(HIGH_RISK_AURA), victim->HasAura(HIGH_RISK_AURA),
+            !killer->GetMap()->Instanceable(), true, SameAccount(killer, victim)))
+            return;
+
+        uint32 const key = StoredKey(VictimKeyOf(victim));
+        if (hunting)
+        {
+            VictimSlots slots = LoadVictimSlots(killer, SETTING_HIGH_RISK_VICTIMS);
+            if (slots.Add(key))
+            {
+                StoreVictimSlots(killer, SETTING_HIGH_RISK_VICTIMS, slots);
+                killer->KilledMonsterCredit(CREDIT_HIGH_RISK_VICTIM);
+            }
+        }
+
+        if (!rampaging)
+            return;
+
+        VictimSlots slots = LoadVictimSlots(killer, SETTING_RAMPAGE_VICTIMS);
+        if (!slots.Add(key))
+            return;
+
+        if (slots.count >= HIGH_RISK_STREAK_TARGET)
+        {
+            killer->KilledMonsterCredit(CREDIT_HIGH_RISK_STREAK);
+            slots.Clear();
+        }
+
+        StoreVictimSlots(killer, SETTING_RAMPAGE_VICTIMS, slots);
+    }
+
+    void ClearVictimSlots(Player* player, uint32 firstIndex)
+    {
+        if (LoadVictimSlots(player, firstIndex).count)
+            StoreVictimSlots(player, firstIndex, VictimSlots{});
+    }
 }
 
 class HeroCallBoardPvpPlayers final : public PlayerScript
 {
 public:
     HeroCallBoardPvpPlayers() : PlayerScript("HeroCallBoardPvpPlayers",
-        { PLAYERHOOK_ON_PVP_KILL, PLAYERHOOK_ON_PLAYER_QUEST_ACCEPT, PLAYERHOOK_CAN_TAKE_QUEST }) { }
+        { PLAYERHOOK_ON_PVP_KILL, PLAYERHOOK_ON_HONORABLE_KILLING_BLOW, PLAYERHOOK_ON_PLAYER_JUST_DIED,
+          PLAYERHOOK_ON_PLAYER_QUEST_ACCEPT, PLAYERHOOK_CAN_TAKE_QUEST }) { }
 
     void OnPlayerPVPKill(Player* killer, Player* killed) override
     {
         if (killer && killed && killer != killed)
             CreditBattlegroundKill(killer, killed);
+    }
+
+    void OnPlayerHonorableKillingBlow(Player* killer, Player* victim) override
+    {
+        if (killer && victim && killer != victim)
+            CreditHighRiskKill(killer, victim);
+    }
+
+    void OnPlayerJustDied(Player* player) override
+    {
+        if (QuestIncomplete(player, QUEST_HIGH_RISK_RAMPAGE))
+            ClearVictimSlots(player, SETTING_RAMPAGE_VICTIMS);
     }
 
     void OnPlayerQuestAccept(Player* player, Quest const* quest) override
@@ -127,6 +200,10 @@ public:
             player->UpdatePlayerSetting(SETTING_SOURCE, SETTING_CLASS_MASK, 0);
         else if (quest->GetQuestId() == QUEST_WIN_STREAK)
             player->UpdatePlayerSetting(SETTING_SOURCE, SETTING_WIN_STREAK, 0);
+        else if (quest->GetQuestId() == QUEST_HIGH_RISK_HUNTER)
+            ClearVictimSlots(player, SETTING_HIGH_RISK_VICTIMS);
+        else if (quest->GetQuestId() == QUEST_HIGH_RISK_RAMPAGE)
+            ClearVictimSlots(player, SETTING_RAMPAGE_VICTIMS);
     }
 
     bool OnPlayerCanTakeQuest(Player const* /*player*/, Quest const* quest) override
