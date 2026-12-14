@@ -287,7 +287,10 @@ void ExtendWorms(Player* player, Unit* target, int32 milliseconds)
     for (auto const& [key, application] : target->GetAppliedAuras())
         if (Aura* aura = application->GetBase(); aura->GetCasterGUID() == player->GetGUID() &&
                                                  Named(aura->GetSpellInfo(), 500338) && aura->GetDuration() > 0)
+        {
             aura->SetDuration(int32(std::min<int64>(int64(aura->GetDuration()) + milliseconds, INT32_MAX)));
+            aura->SetMaxDuration(int32(std::min<int64>(int64(aura->GetMaxDuration()) + milliseconds, INT32_MAX)));
+        }
 }
 void Plague(Player* player, Unit* target, uint8 stacks)
 {
@@ -305,6 +308,12 @@ void Plague(Player* player, Unit* target, uint8 stacks)
     if (player->HasAura(300965))
         ExtendWorms(player, target, std::abs(Amount(301337, 0, player)));
 }
+void RefreshDisease(Aura* aura)
+{
+    if (Named(aura->GetSpellInfo(), 500338))
+        aura->SetMaxDuration(aura->CalcMaxDuration());
+    aura->RefreshDuration();
+}
 void Spread(Player* player, Unit* source, bool refresh, bool allDiseases, uint32 limit)
 {
     if (!source)
@@ -318,7 +327,7 @@ void Spread(Player* player, Unit* source, bool refresh, bool allDiseases, uint32
         {
             ids.push_back(aura->GetId());
             if (refresh)
-                aura->RefreshDuration();
+                RefreshDisease(aura);
         }
     }
     uint32 count = 0;

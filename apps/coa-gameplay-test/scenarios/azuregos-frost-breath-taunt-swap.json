@@ -1,0 +1,166 @@
+{
+  "schema": 1,
+  "name": "Azuregos: a taunt during Freezing Breath turns the cone to the new tank",
+  "contract": [
+    "The cone of Freezing Breath follows Azuregos' victim: when a second tank taunts him between pulses, the first tank",
+    "stops stacking the slow and is never frozen solid, and the cone catches the new tank."
+  ],
+  "timeout_ms": 120000,
+  "location": {
+    "map": 1,
+    "x": 2600.0,
+    "y": -5990.0,
+    "z": 104.0
+  },
+  "players": [
+    {
+      "id": "tank1",
+      "race": 1,
+      "class": 2,
+      "level": 60,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000,
+      "spell_hit_rating": 10000
+    },
+    {
+      "id": "tank2",
+      "race": 1,
+      "class": 2,
+      "level": 60,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000,
+      "spell_hit_rating": 10000
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "learn",
+      "actor": "tank2",
+      "spell": 62124
+    },
+    {
+      "action": "set_health",
+      "actor": "tank1",
+      "value": 500000000,
+      "maximum": 500000000
+    },
+    {
+      "action": "set_health",
+      "actor": "tank2",
+      "value": 500000000,
+      "maximum": 500000000
+    },
+    {
+      "action": "summon",
+      "actor": "tank1",
+      "entry": 64601,
+      "as": "boss",
+      "distance": 4
+    },
+    {
+      "action": "relocate",
+      "actor": "tank2",
+      "dx": 16
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "encounter_start",
+      "actor": "tank1",
+      "boss_entry": 64601
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "tank1",
+      "entry": 64601
+    },
+    {
+      "action": "assert",
+      "label": "The breath starts on the first tank",
+      "actor": "tank1",
+      "metric": "aura_stacks",
+      "spell": 2119110,
+      "min": 1,
+      "within_ms": 40000
+    },
+    {
+      "action": "cast",
+      "label": "The second tank taunts him mid-breath",
+      "actor": "tank2",
+      "spell": 62124,
+      "target": "boss"
+    },
+    {
+      "action": "assert",
+      "label": "The cone follows the taunt to the second tank",
+      "actor": "tank2",
+      "metric": "aura_stacks",
+      "spell": 2119110,
+      "min": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "snapshot",
+      "actor": "tank1",
+      "metric": "aura_stacks",
+      "spell": 2119110,
+      "save_as": "tank1_at_swap"
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "The first tank gains no stack once the cone is on the second tank",
+      "actor": "tank1",
+      "metric": "aura_stacks",
+      "spell": 2119110,
+      "relative_to": "tank1_at_swap",
+      "max": 0
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "Six pulses, six hits: no pulse reaches both tanks",
+      "actor": "tank1",
+      "metric": "timeline_count",
+      "event": "cast",
+      "spell": 2119109,
+      "equals": 6
+    },
+    {
+      "action": "assert",
+      "label": "Both tanks were hit by the breath",
+      "actor": "tank1",
+      "metric": "timeline_count",
+      "event": "cast",
+      "spell": 2119109,
+      "target_actors": [
+        "tank1"
+      ],
+      "min": 1
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "The first tank is not frozen solid",
+      "actor": "tank1",
+      "metric": "aura",
+      "spell": 2119111,
+      "equals": 0
+    }
+  ]
+}

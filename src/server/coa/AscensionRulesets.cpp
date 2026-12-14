@@ -221,10 +221,11 @@ class spell_ascension_ruleset_select : public SpellScript
     SpellCastResult CheckCast()
     {
         Player* player = GetCaster()->ToPlayer();
-        if (!player || !player->HasPlayerFlag(PLAYER_FLAGS_RESTING))
+        if (!player)
             return SPELL_FAILED_NOT_HERE;
-        return AscensionRulesets::CanApply(player, SelectedRuleset(GetSpellInfo()->Id)) ?
-            SPELL_CAST_OK : SPELL_FAILED_CANT_DO_THAT_RIGHT_NOW;
+        if (!AscensionRulesets::CanApply(player, SelectedRuleset(GetSpellInfo()->Id)))
+            return SPELL_FAILED_CANT_DO_THAT_RIGHT_NOW;
+        return player->HasPlayerFlag(PLAYER_FLAGS_RESTING) ? SPELL_CAST_OK : SPELL_FAILED_NOT_HERE;
     }
 
     void Select(SpellEffIndex)

@@ -864,9 +864,9 @@ public:
     {
         if (!SecondaryChronomancer(caster) || spell->IsTriggered() || !IsCorrectTheMistake(info->Id))
             return;
-        for (Aura const* aura : spell->m_appliedMods)
-            if (aura && aura->GetId() == SPELL_CONVERGE_THE_INFINITE_BUFF)
-                spell->SetScriptValue(SPELL_CONVERGE_THE_INFINITE_BUFF, 1);
+        if (Aura* aura = caster->GetAura(SPELL_CONVERGE_THE_INFINITE_BUFF);
+            aura && spell->m_appliedMods.contains(aura))
+            spell->SetScriptValue(SPELL_CONVERGE_THE_INFINITE_BUFF, 1);
     }
 
     void OnSpellHitResult(Spell* spell, Unit* target, uint8 miss, uint32, uint32, bool) override

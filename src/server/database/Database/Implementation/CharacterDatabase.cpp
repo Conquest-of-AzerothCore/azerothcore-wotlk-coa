@@ -1028,6 +1028,10 @@ void CharacterDatabaseConnection::DoPrepareStatements()
         CONNECTION_ASYNC);
     PrepareStatement(CHAR_SEL_ACCOUNT_VANITY_COLLECTION,
         "SELECT `item_id` FROM `account_vanity_collection` WHERE `account_id` = ?", CONNECTION_ASYNC);
+    PrepareStatement(CHAR_SEL_COA_GREENCH_GIFT, "SELECT `period` FROM `coa_greench_gift` WHERE `guid` = ?", CONNECTION_SYNCH);
+    PrepareStatement(CHAR_REP_COA_GREENCH_GIFT, "REPLACE INTO `coa_greench_gift` (`guid`, `period`) VALUES (?, ?)",
+        CONNECTION_ASYNC);
+    PrepareStatement(CHAR_DEL_COA_GREENCH_GIFT, "DELETE FROM `coa_greench_gift` WHERE `guid` = ?", CONNECTION_ASYNC);
 
     PrepareStatement(CHAR_SEL_ACCOUNT_FRIENDS,
         "SELECT friend_account, original_guid, original_name, note FROM account_friend WHERE account = ? "
@@ -1064,6 +1068,13 @@ void CharacterDatabaseConnection::DoPrepareStatements()
         "UNION ALL SELECT 0,0,'','',0,0 ORDER BY owner_guid,original_guid,flags", CONNECTION_SYNCH);
 
     PrepareStatement(CHAR_INS_PLAYER_ANTICHEAT_ALERT, "INSERT INTO player_anticheat_alert (account, guid, name, reason, details, size) VALUES (?, ?, ?, ?, ?, ?)", CONNECTION_ASYNC);
+    PrepareStatement(CHAR_SEL_CALLBOARD_PVP_VICTIMS,
+        "SELECT killer_guid, victim_key FROM character_callboard_pvp_victims WHERE reset_time = ?", CONNECTION_SYNCH);
+    PrepareStatement(CHAR_INS_CALLBOARD_PVP_VICTIM,
+        "INSERT INTO character_callboard_pvp_victims (reset_time, killer_guid, victim_key) VALUES (?, ?, ?)",
+        CONNECTION_SYNCH);
+    PrepareStatement(CHAR_DEL_CALLBOARD_PVP_VICTIMS,
+        "DELETE FROM character_callboard_pvp_victims WHERE reset_time < ?", CONNECTION_ASYNC);
     PrepareStatement(CHAR_INS_COA_CHAT_LOG, "INSERT INTO coa_chat_log (time, account, guid, name, type, lang, team, channel, target_guid, "
         "target_account, target_name, group_id, guild_id, map, zone, x, y, z, emote, mail_id, subject, message) "
         "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)", CONNECTION_ASYNC);

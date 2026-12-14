@@ -332,9 +332,6 @@ void AscensionGuardian::ApplyContracts(SpellInfo* info)
                 effect.TargetB = SpellImplicitTargetInfo();
             }
     }
-    if (id == 570759)
-        for (auto& effect : info->Effects)
-            effect.TargetA = SpellImplicitTargetInfo(TARGET_UNIT_TARGET_ALLY);
 }
 
 void AddAscensionGuardianCompletionScripts()

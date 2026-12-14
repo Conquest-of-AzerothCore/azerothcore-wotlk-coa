@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "name": "Azuregos no longer drops the Drape of Benediction",
+  "contract": [
+    "Azuregos (6109 and his boss-map copy 64601) keeps his other epics but never rolls the Drape of Benediction (18208)."
+  ],
+  "timeout_ms": 60000,
+  "players": [
+    {
+      "id": "opener",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: another epic of his table still drops (Puissant Cape)",
+      "actor": "opener",
+      "metric": "creature_loot_item_rate",
+      "entry": 64601,
+      "item": 18541,
+      "min": 0.1
+    },
+    {
+      "action": "assert",
+      "label": "The boss-map Azuregos never drops the Drape of Benediction",
+      "actor": "opener",
+      "metric": "creature_loot_item_rate",
+      "entry": 64601,
+      "item": 18208,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "The open-world Azuregos never drops it either",
+      "actor": "opener",
+      "metric": "creature_loot_item_rate",
+      "entry": 6109,
+      "item": 18208,
+      "equals": 0
+    }
+  ]
+}

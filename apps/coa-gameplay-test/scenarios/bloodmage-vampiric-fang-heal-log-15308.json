@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "name": "Vampiric Fang heals through spell 572374 in combat log without Dominion of Blood (#15308)",
+  "contract": [
+    "#15308: Vampiric Fang previously healed silently via Unit::DealHeal instead of casting SPELL_VAMPIRIC_FANG_HEAL",
+    "572374 unless Dominion of Blood 680716 was known, emitting no SMSG_SPELLHEALLOG event. Routing the base",
+    "100% steal plus Dominion of Blood share through 572374 produces a logged 572374 heal equal to 100% of",
+    "Vampiric Fang damage even without 680716."
+  ],
+  "timeout_ms": 60000,
+  "players": [
+    {
+      "id": "caster",
+      "race": 1,
+      "class": 20,
+      "level": 80,
+      "spell_hit_rating": 10000,
+      "allow_regeneration": false
+    }
+  ],
+  "creatures": [
+    {
+      "id": "dummy",
+      "owner": "caster",
+      "entry": 36,
+      "level": 80,
+      "health": 1000000,
+      "distance": 25
+    }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let level scaling settle", "ms": 5000 },
+    { "action": "learn", "actor": "caster", "spell": 553272 },
+    { "action": "set_aura", "actor": "caster", "spell": 16255, "stacks": 1 },
+    { "action": "set_power", "actor": "caster", "power": 1, "value": 1000 },
+    { "action": "set_health", "actor": "caster", "value": 1000, "maximum": 100000 },
+    { "action": "cast", "actor": "caster", "spell": 553272, "target": "dummy" },
+    { "action": "wait", "ms": 1500 },
+    {
+      "action": "assert",
+      "label": "SETUP: Vampiric Fang dealt Shadow damage",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 553272,
+      "target": "dummy",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING (#15308): Vampiric Fang logs its heal through spell 572374",
+      "actor": "caster",
+      "metric": "spell_heal_count",
+      "spell": 572374,
+      "target": "caster",
+      "equals": 1
+    },
+    {
+      "action": "snapshot",
+      "label": "Vampiric Fang Shadow damage dealt",
+      "actor": "caster",
+      "metric": "spell_damage_total",
+      "spell": 553272,
+      "target": "dummy",
+      "save_as": "vf_dmg"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING (#15308): logged 572374 heal equals 100% of Vampiric Fang damage (no off-by-one)",
+      "actor": "caster",
+      "metric": "spell_heal_total",
+      "spell": 572374,
+      "target": "caster",
+      "ratio_to": "vf_dmg",
+      "min": 1.0,
+      "max": 1.0
+    }
+  ]
+}

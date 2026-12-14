@@ -1,0 +1,107 @@
+{
+  "schema": 1,
+  "name": "In-combat health regeneration multiplier caps at 100% (#11382)",
+  "contract": "Player::RegenerateHealth previously passed raw SPELL_AURA_MOD_REGEN_DURING_COMBAT sums to ApplyPct, allowing Blood Shield 504296 (100) + Shadow Pact 561227 (+50% = 150) + Troll Regeneration 20555 (10) + Effigy of Overgrowth 525611 (20) to reach 180% in-combat health regeneration compared to out of combat (unlike StatSystem.cpp's 100% cap on mana regen during cast). Keeping the same +95% MOD_HEALTH_REGEN_PERCENT auras active in both windows, in-combat health regeneration must match the 100% out-of-combat baseline rather than 180%.",
+  "timeout_ms": 90000,
+  "players": [
+    { "id": "bloodmage", "race": 8, "class": 20, "level": 10, "melee_hit_rating": 10000, "expertise_rating": 10000 }
+  ],
+  "creatures": [
+    { "id": "dummy", "owner": "bloodmage", "entry": 36, "level": 10, "health": 100000, "distance": 3 }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let login and spawn settle", "ms": 3000 },
+    { "action": "learn", "actor": "bloodmage", "spell": 20555 },
+    { "action": "learn", "actor": "bloodmage", "spell": 561227 },
+    { "action": "learn", "actor": "bloodmage", "spell": 525611 },
+    { "action": "learn", "actor": "bloodmage", "spell": 504296 },
+    { "action": "cast", "actor": "bloodmage", "spell": 504296 },
+    {
+      "action": "assert",
+      "label": "SETUP: all regen-stacking auras are active out of combat",
+      "actor": "bloodmage",
+      "metric": "aura",
+      "spell": 504296,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    { "action": "set_health", "actor": "bloodmage", "value": 100, "maximum": 50000 },
+    { "action": "snapshot", "actor": "bloodmage", "metric": "health", "save_as": "rest_seed" },
+    {
+      "action": "assert",
+      "label": "SETUP: align to an out-of-combat regeneration tick",
+      "actor": "bloodmage",
+      "metric": "health",
+      "relative_to": "rest_seed",
+      "min": 1,
+      "within_ms": 2500
+    },
+    { "action": "wait", "label": "Sit between regeneration ticks", "ms": 1000 },
+    { "action": "snapshot", "actor": "bloodmage", "metric": "health", "save_as": "rest_start" },
+    { "action": "wait", "label": "Six out-of-combat regeneration ticks (12 s)", "ms": 12000 },
+    {
+      "action": "assert",
+      "label": "SETUP: remained out of combat",
+      "actor": "bloodmage",
+      "metric": "combat",
+      "equals": 0
+    },
+    {
+      "action": "snapshot",
+      "label": "Out-of-combat health gain over 6 ticks",
+      "actor": "bloodmage",
+      "metric": "health",
+      "relative_to": "rest_start",
+      "save_as": "rest_gain"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: out-of-combat regeneration is positive",
+      "actor": "bloodmage",
+      "metric": "health",
+      "relative_to": "rest_start",
+      "min": 20
+    },
+    { "action": "attack", "actor": "bloodmage", "target": "dummy" },
+    {
+      "action": "assert",
+      "label": "SETUP: entered combat",
+      "actor": "bloodmage",
+      "metric": "combat",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    { "action": "cast", "actor": "bloodmage", "spell": 504296 },
+    { "action": "set_health", "actor": "bloodmage", "value": 100 },
+    { "action": "snapshot", "actor": "bloodmage", "metric": "health", "save_as": "fight_seed" },
+    {
+      "action": "assert",
+      "label": "SETUP: align to an in-combat regeneration tick",
+      "actor": "bloodmage",
+      "metric": "health",
+      "relative_to": "fight_seed",
+      "min": 1,
+      "within_ms": 2500
+    },
+    { "action": "wait", "label": "Sit between regeneration ticks", "ms": 1000 },
+    { "action": "snapshot", "actor": "bloodmage", "metric": "health", "save_as": "fight_start" },
+    { "action": "wait", "label": "Six in-combat regeneration ticks (12 s)", "ms": 12000 },
+    {
+      "action": "assert",
+      "label": "SETUP: combat held throughout window",
+      "actor": "bloodmage",
+      "metric": "combat",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: in-combat health regen is capped at 100% of out-of-combat rate (never 180%)",
+      "actor": "bloodmage",
+      "metric": "health",
+      "relative_to": "fight_start",
+      "ratio_to": "rest_gain",
+      "min": 0.85,
+      "max": 1.15
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "schema": 1,
+  "name": "Necromancer: Runic Harvest puts its aura on each Raised minion and drains each one separately (#11819)",
+  "contract": [
+    "#11819: the blue link from the Necromancer to the summons was missing while Runic Harvest ran. Runic Harvest",
+    "562213 (rank 4 of 562210) reads 'Harvest the essence from your Raised minions, draining ${$m2} mana every $t2",
+    "sec in exchange for $/20;m2 Runic Power. Lasts $d.' Spell.dbc: channeled, both effects APPLY_AURA on",
+    "TARGET_SRC_CASTER + TARGET_UNIT_SRC_AREA_ALLY within SpellRadius 9 = 20 yd, Effect[1] aura 64",
+    "PERIODIC_MANA_LEECH with BasePoints 79 + 1 = 80 ($m2) every 1000 ms ($t2), DurationIndex 1 = 10000 ms ($d):",
+    "80 mana for 80 / 20 = 4 Runic Power (40 internal units) per minion per tick. Archived live logs put 562213 on",
+    "each minion (826 applications, none on the player) and log one SPELL_ENERGIZE of at most 4 per minion per",
+    "tick. The server kept the aura on the Necromancer alone and summed every minion's drain into one gain per tick.",
+    "Owner ruling (2026-12-14): follow live, 20 yd. With two Raised Ghouls (Raise: Ghoul 500971, entry 50073, at",
+    "least 800 mana each at level 60, so every tick takes the full 80), both Ghouls must carry the Necromancer's",
+    "562213 at the start of the channel; the first tick must log two gains (80 units); the whole channel must log",
+    "20 gains (10 ticks x 2 Ghouls) for 2 x 10 x 40 = 800 units, the same total as before; and the Ghouls must",
+    "lose the aura once the channel ends. Controls: before the cast no Ghoul carries 562213 and no gain is logged;",
+    "a party member (an Undead Mage) beside the Necromancer is a friendly unit inside 20 yd but no Raised minion,",
+    "so it never carries the aura."
+  ],
+  "timeout_ms": 90000,
+  "location": { "map": 0, "x": -8917.41, "y": -115.853, "z": 82.3711, "o": 0 },
+  "players": [
+    { "id": "n", "race": 5, "class": 23, "level": 60 },
+    { "id": "ally", "race": 5, "class": 8, "level": 60 }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let login and the Life Force aura settle", "ms": 3000 },
+    { "action": "learn", "actor": "n", "spell": 500971 },
+    { "action": "learn", "actor": "n", "spell": 562213 },
+    { "action": "group", "label": "Put a second player in the caster's party", "actor": "n", "target": "ally" },
+    { "action": "set_power", "actor": "n", "power": 0, "value": 1500 },
+    { "action": "cast", "label": "Raise the first Ghoul", "actor": "n", "spell": 500971 },
+    {
+      "action": "assert", "label": "SETUP: one Ghoul is raised", "actor": "n",
+      "metric": "owned_creature_count", "entry": 50073, "equals": 1, "within_ms": 5000
+    },
+    { "action": "wait", "label": "Clear the global cooldown", "ms": 500 },
+    { "action": "set_power", "actor": "n", "power": 0, "value": 1500 },
+    { "action": "cast", "label": "Raise the second Ghoul", "actor": "n", "spell": 500971 },
+    {
+      "action": "assert", "label": "SETUP: two Ghouls are raised", "actor": "n",
+      "metric": "owned_creature_count", "entry": 50073, "equals": 2, "within_ms": 5000
+    },
+    { "action": "wait", "label": "Let the Ghouls take their formation places", "ms": 1500 },
+    {
+      "action": "assert", "label": "SETUP: a Ghoul holds enough mana for ten full 80 mana drains", "actor": "n",
+      "metric": "owned_creature_power", "entry": 50073, "power": 0, "min": 800
+    },
+    {
+      "action": "assert", "label": "CONTROL: no Ghoul carries Runic Harvest before the cast", "actor": "n",
+      "metric": "owned_creature_count", "entry": 50073, "spell": 562213, "caster": "n", "equals": 0
+    },
+    {
+      "action": "assert", "label": "CONTROL: no Runic Harvest gain before the cast", "actor": "n",
+      "metric": "spell_energize_count", "spell": 562213, "equals": 0
+    },
+    { "action": "cast", "label": "Channel Runic Harvest", "actor": "n", "spell": 562213 },
+    {
+      "action": "assert", "label": "SETUP: the Runic Harvest channel starts", "actor": "n",
+      "metric": "cast_remaining_ms", "spell": 562213, "min": 9000, "within_ms": 500
+    },
+    {
+      "action": "assert", "label": "#11819: each Raised Ghoul carries the Necromancer's Runic Harvest", "actor": "n",
+      "metric": "owned_creature_count", "entry": 50073, "spell": 562213, "caster": "n", "equals": 2,
+      "within_ms": 500
+    },
+    {
+      "action": "assert", "label": "CONTROL: the party member is not a Runic Harvest target", "actor": "ally",
+      "metric": "aura", "spell": 562213, "caster": "n", "equals": 0
+    },
+    { "action": "wait", "label": "Let the first 1 s tick pass", "ms": 1500 },
+    {
+      "action": "assert", "label": "#11819: the first tick gives one Runic Power gain per Ghoul", "actor": "n",
+      "metric": "spell_energize_count", "spell": 562213, "power": 6, "equals": 2
+    },
+    {
+      "action": "assert", "label": "The first tick gives 4 Runic Power (40 units) for each Ghoul", "actor": "n",
+      "metric": "spell_energize_total", "spell": 562213, "power": 6, "equals": 80
+    },
+    { "action": "wait", "label": "Let the 10 s channel end", "ms": 9500 },
+    {
+      "action": "assert", "label": "#11819: 10 ticks x 2 Ghouls give 20 separate gains", "actor": "n",
+      "metric": "spell_energize_count", "spell": 562213, "power": 6, "equals": 20
+    },
+    {
+      "action": "assert", "label": "Tooltip total: 2 Ghouls x 10 ticks x 40 units = 800", "actor": "n",
+      "metric": "spell_energize_total", "spell": 562213, "power": 6, "equals": 800
+    },
+    {
+      "action": "assert", "label": "The Ghouls lose Runic Harvest when the channel ends", "actor": "n",
+      "metric": "owned_creature_count", "entry": 50073, "spell": 562213, "caster": "n", "equals": 0
+    }
+  ]
+}

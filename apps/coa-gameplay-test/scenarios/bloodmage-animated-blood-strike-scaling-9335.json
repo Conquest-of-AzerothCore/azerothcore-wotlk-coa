@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "name": "Animated Blood amalgam Blood Strike scales once with owner level (#9335)",
+  "contract": [
+    "#9335: at level 34 Animated Blood 573357's amalgam (315301) hit for ~13 Shadow damage with Blood Strike",
+    "589023 instead of ~29+, because 589023 appeared in ScalingBaseSpells while UpdateAI already added a raw",
+    "base-point calculation multiplied inside CalcValue(me) - double-applying ScalingBase(level). Removing",
+    "589023 from ScalingBaseSpells and computing the single ScalingBase(owner->GetLevel()) base in",
+    "npc_ascension_animated_blood restores full level-34 damage (~28 base + 0.4*SP + 0.15*AP) without",
+    "changing level-60 parity."
+  ],
+  "timeout_ms": 90000,
+  "players": [
+    {
+      "id": "mage",
+      "race": 1,
+      "class": 20,
+      "level": 34,
+      "spell_hit_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "dummy",
+      "owner": "mage",
+      "entry": 36,
+      "level": 34,
+      "health": 1000000,
+      "distance": 3
+    }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let spawn AI and level scaling settle", "ms": 5000 },
+    { "action": "learn", "actor": "mage", "spell": 573357 },
+    {
+      "action": "set_aura",
+      "label": "Force non-crit so min hit is not masked by crits",
+      "actor": "mage",
+      "spell": 16255,
+      "stacks": 1
+    },
+    { "action": "attack", "actor": "mage", "target": "dummy", "label": "Engage dummy so owner is in combat" },
+    { "action": "wait", "ms": 500 },
+    { "action": "set_power", "actor": "mage", "power": 1, "value": 1000 },
+    { "action": "cast", "actor": "mage", "spell": 573357, "label": "Summon Animated Blood amalgam" },
+    { "action": "stop_attack", "actor": "mage", "label": "Stop swinging so amalgam solo attacks dummy" },
+    {
+      "action": "assert",
+      "actor": "mage",
+      "metric": "owned_creature_count",
+      "entry": 315301,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    { "action": "wait", "label": "Wait for amalgam to land at least one Blood Strike", "ms": 6000 },
+    {
+      "action": "assert",
+      "label": "SETUP: amalgam landed Blood Strike 589023",
+      "actor": "mage",
+      "metric": "spell_damage_count",
+      "spell": 589023,
+      "caster_entry": 315301,
+      "target": "dummy",
+      "school_mask": 32,
+      "critical": false,
+      "min": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING (#9335): non-crit level-34 Blood Strike is ~35+, not double-scaled ~13-16",
+      "actor": "mage",
+      "metric": "spell_damage_min",
+      "spell": 589023,
+      "caster_entry": 315301,
+      "target": "dummy",
+      "school_mask": 32,
+      "critical": false,
+      "min": 25
+    }
+  ]
+}

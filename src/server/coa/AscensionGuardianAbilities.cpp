@@ -152,12 +152,7 @@ class spell_ascension_guardian_ability : public SpellScript
         if (AscensionGuardian::HeavyBlow(id))
             AscensionGuardian::AddParagon(player, 3);
         if (id == 802629)
-        {
             player->RemoveAurasDueToSpell(707138);
-            for (auto const& pair : player->GetSpellMap())
-                if (AscensionGuardian::HeavyBlow(pair.first) && player->HasActiveSpell(pair.first))
-                    player->AddSpellCooldown(pair.first, 0, GetSpellInfo()->RecoveryTime, true);
-        }
         if (sSpellMgr->GetFirstSpellInChain(id) == 805150 && player->HasAura(805155))
             player->CastSpell(player, 806081, true);
         if (id == 803963)

@@ -49,6 +49,9 @@
     "skill 500": 300.0
   },
   "log_queries": {},
+  "token_reads": [
+    "numberless_conditionals"
+  ],
   "alternate_weapons": [],
   "off_hand_weapons": [],
   "known_auras": [],
@@ -18995,13 +18998,13 @@
         },
         "increments": true
       },
-      "before_expected": 0.0,
-      "expected": 0.5,
+      "before_expected": 1.0,
+      "expected": 1.5,
       "tolerance": 0.01,
       "wait_ms": 600,
       "expire_ms": 1600,
       "void_on_cast_failure": true,
-      "observe_source": "680716 Effect[0] aura 107 SPELLMOD_EFFECT1 MiscValue 3 BasePoints 49 + 1 = +50 over Vampiric Fang share spell 572373 (authored 100 -> 150, increase = 50; Spell.dbc). AscensionBloodmageSecondary.cpp:364-375 computes heal = uint64(damage) * increase / 100 and casts 572374 on caster. At +20000 SP with 823764 spellpen, 16255 -100% crit, and caster at 1000/100000 HP, 572374 heal / 553272 damage reads 0.00 before learning 680716 (control) and 0.50 after (tolerance 0.01 excludes 0.00, 1.00, and +-10% off 50% = 0.45/0.55). Reference search 2026-11-26: coa-history 680716: 0 events (553272: 50 hits in 3 logs; 572374: 61 heals in 5 logs); coabuildhub 680716 matches verbatim."
+      "observe_source": "680716 Effect[0] aura 107 SPELLMOD_EFFECT1 MiscValue 3 BasePoints 49 + 1 = +50 over Vampiric Fang share spell 572373 (authored 100 -> 150, increase = 50; Spell.dbc). AscensionBloodmageSecondary.cpp routes Vampiric Fang's full steal through 572374 (SPELL_HEAL), scaling heal = damage * (100 + increase) / 100. At +20000 SP with 823764 spellpen, 16255 -100% crit, and caster at 1000/100000 HP, 572374 heal / 553272 damage reads 1.00 before learning 680716 (control) and 1.50 after (tolerance 0.01 excludes 0.00, 1.00, and +-10% off 150%). Reference search 2026-11-26: coa-history 680716: 0 events (553272: 50 hits in 3 logs; 572374: 61 heals in 5 logs); coabuildhub 680716 matches verbatim."
     },
     {
       "spell": 704621,
@@ -28824,7 +28827,7 @@
     },
     {
       "spell": 807487,
-      "name": "The Hunter and the Hunted (Accursed Form expiry arms Bloodgale 681310 reactivation)",
+      "name": "The Hunter and the Hunted (Accursed Form expiry arms Bloodgale 681310)",
       "kind": "metric_delta",
       "variant": "bloodgale_arm",
       "label_suffix": "bloodgale_arm",
@@ -28832,25 +28835,32 @@
       "learn": [
         562572
       ],
-      "trigger_spell": 562572,
+      "setup_casts": [
+        562572
+      ],
+      "setup_only_after": true,
+      "setup_target": "caster",
+      "setup_wait_ms": 30800,
+      "trigger_spell": 681310,
       "gate_spell": 807487,
       "target": "caster",
+      "dummy_distance": 3.0,
       "measure_actor": "caster",
       "caster_health": [
-        100000,
+        50000,
         100000
       ],
-      "metric": "temporary_spell_replacement",
+      "metric": "spell_damage_count",
       "fields": {
-        "spell": 562572
+        "spell": 681310,
+        "target": "dummy"
       },
-      "before_expected": 562572,
-      "expected": 681310,
+      "before_expected": 0,
+      "expected": 1,
       "tolerance": 0,
-      "wait_ms": 30800,
-      "expire_ms": 1000,
-      "void_on_cast_failure": true,
-      "observe_source": "AscensionBloodmageTalents.cpp:452-459,565-567 calls SetTemporarySpellReplacement(562572, 681310) when Accursed Form 562572 expires naturally while 807487 is known. Control (without 807487): temporary_spell_replacement(562572) stays 562572 after 30800 ms; treatment (with 807487): switches to 681310 (Bloodgale). Paired with bloodgale_leech_sp, bloodgale_leech_ap, and bloodgale_teleport_back. Reference search 2026-11-26: coa-history (186 indexed logs, positive control 562572 Accursed Form 529 applies / 572855 Hemoburst 28 casts): 681310 Bloodgale 152 casts/hits in 11 logs; coabuildhub 807487 matches."
+      "wait_ms": 600,
+      "expire_ms": 500,
+      "observe_source": "AscensionBloodmageTalents.cpp teaches standalone Bloodgale 681310 when 807487 is known and arms it on Accursed Form 562572 expiry or cancel (#13928) instead of overwriting 562572. Control (before learning 807487): 681310 cast fails with 0 hits; treatment (after 562572 expires in 30800 ms): 681310 casts cleanly for 1 hit. Paired with bloodgale_leech_sp, bloodgale_leech_ap, and bloodgale_teleport_back. Reference search 2026-11-26: coa-history (186 indexed logs, positive control 562572 Accursed Form 529 applies / 572855 Hemoburst 28 casts): 681310 Bloodgale 152 casts/hits in 11 logs; coabuildhub 807487 matches."
     },
     {
       "spell": 807487,

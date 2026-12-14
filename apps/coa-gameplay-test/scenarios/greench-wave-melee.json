@@ -1,0 +1,88 @@
+{
+  "schema": 1,
+  "name": "Winter Veil Greench: an absorb shield stops a wave goon's swing",
+  "contract": "Review fix: the Greench's wave goons hit for a share of the target's maximum health (Abominable Brute 9426013: 8% at .greench tune melee 100), set before armor and absorbs so they still apply. A level 60 warrior with 10000 health and Power Word: Shield (48066) takes the brute's first swing (800 before armor, more on a crushing blow or critical hit) on the shield and loses no health; the shield's absorb amount drops. The exact size of a swing is pinned by greench-wave-melee-damage-taken.",
+  "timeout_ms": 60000,
+  "location": {
+    "map": 0,
+    "x": -8914.0,
+    "y": -133.0,
+    "z": 80.6
+  },
+  "players": [
+    {
+      "id": "p1",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "console",
+      "command": ".greench tune melee 100",
+      "restore": ".greench tune melee 100"
+    },
+    {
+      "action": "wait",
+      "label": "Let level scaling settle",
+      "ms": 3000
+    },
+    {
+      "action": "set_health",
+      "actor": "p1",
+      "value": 10000,
+      "maximum": 10000
+    },
+    {
+      "action": "set_aura",
+      "actor": "p1",
+      "spell": 48066,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "actor": "p1",
+      "label": "CONTROL: the shield holds more than two of the brute's 800-point swings",
+      "metric": "aura_amount",
+      "spell": 48066,
+      "effect": 0,
+      "min": 1700
+    },
+    {
+      "action": "summon",
+      "actor": "p1",
+      "as": "brute",
+      "entry": 9426013,
+      "distance": 3,
+      "unowned": true
+    },
+    {
+      "action": "creature_attack",
+      "actor": "brute",
+      "target": "p1"
+    },
+    {
+      "action": "assert",
+      "actor": "p1",
+      "label": "CONTROL: the brute's first swing reaches the shield",
+      "metric": "aura_amount",
+      "spell": 48066,
+      "effect": 0,
+      "max": 1600,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "actor": "p1",
+      "label": "DISCRIMINATING: a swing the shield absorbs costs no health",
+      "metric": "health",
+      "equals": 10000
+    },
+    {
+      "action": "creature_attack",
+      "actor": "brute",
+      "stop": true
+    }
+  ]
+}

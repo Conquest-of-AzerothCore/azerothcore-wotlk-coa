@@ -1,0 +1,155 @@
+{
+  "schema": 1,
+  "name": "Destiny Weaver scales creature melee range before Thick Pelt flat DR without changing non-DR classes (#13101)",
+  "contract": "destiny_weaver_view_script must scale creature melee damage via ModifyMeleeDamageRange inside Unit::CalculateDamage before MeleeDamageBonusTaken applies flat physical reduction (Thick Pelt 556233). Otherwise low-level creatures scaled up by Destiny Weaver have their ~2-damage base swing zeroed by flat DR before upscaling. Under ModifyMeleeDamageRange, Thick Pelt reduces the upscaled hit cleanly while leaving classes without flat physical DR (Mage control) at their scaled melee hit average.",
+  "timeout_ms": 120000,
+  "location": {
+    "map": 0,
+    "x": -9465,
+    "y": 64,
+    "z": 56,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "bloodmage",
+      "race": 1,
+      "class": 20,
+      "level": 60,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    },
+    {
+      "id": "attacker",
+      "race": 2,
+      "class": 1,
+      "level": 60,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    },
+    {
+      "id": "mage",
+      "race": 1,
+      "class": 8,
+      "level": 60
+    }
+  ],
+  "creatures": [
+    {
+      "id": "bm_mob",
+      "owner": "bloodmage",
+      "entry": 1501,
+      "level": 1,
+      "health": 100000,
+      "distance": 3
+    },
+    {
+      "id": "mage_mob",
+      "owner": "mage",
+      "entry": 1501,
+      "level": 1,
+      "health": 100000,
+      "distance": 5
+    }
+  ],
+  "steps": [
+    { "action": "wait", "ms": 5000 },
+    { "action": "level_scaling_packet", "actor": "bloodmage", "value": 1 },
+    { "action": "level_scaling_packet", "actor": "mage", "value": 1 },
+    {
+      "action": "assert",
+      "label": "SETUP: Bloodmage views level-1 creature scaled to 56",
+      "actor": "bloodmage",
+      "metric": "view_level",
+      "target": "bm_mob",
+      "equals": 56,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Mage control views level-1 creature scaled to 56",
+      "actor": "mage",
+      "metric": "view_level",
+      "target": "mage_mob",
+      "equals": 56,
+      "within_ms": 3000
+    },
+    {
+      "action": "snapshot",
+      "label": "Scaled creature melee average on unbuffed Bloodmage",
+      "actor": "bloodmage",
+      "metric": "script_melee_hit_taken",
+      "target": "bm_mob",
+      "save_as": "bm_unbuffed"
+    },
+    {
+      "action": "snapshot",
+      "label": "Scaled creature melee average on Mage without flat DR",
+      "actor": "mage",
+      "metric": "script_melee_hit_taken",
+      "target": "mage_mob",
+      "save_as": "mage_scaled"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: both classes see equivalent upscaled creature melee damage above Thick Pelt reduction",
+      "actor": "bloodmage",
+      "metric": "script_melee_hit_taken",
+      "target": "bm_mob",
+      "min": 70,
+      "max": 90
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Mage non-DR class matches Bloodmage baseline scaled hit",
+      "actor": "mage",
+      "metric": "script_melee_hit_taken",
+      "target": "mage_mob",
+      "ratio_to": "bm_unbuffed",
+      "min": 0.95,
+      "max": 1.05
+    },
+    { "action": "learn", "actor": "bloodmage", "spell": 704626 },
+    { "action": "pvp", "actor": "bloodmage", "enabled": true },
+    { "action": "pvp", "actor": "attacker", "enabled": true },
+    { "action": "attack", "actor": "attacker", "target": "bloodmage" },
+    { "action": "wait", "label": "Allow an incoming swing to arm Thick Pelt 556233", "ms": 2500 },
+    { "action": "stop_attack", "actor": "attacker" },
+    {
+      "action": "assert",
+      "label": "SETUP: Thick Pelt 556233 is armed on Bloodmage",
+      "actor": "bloodmage",
+      "metric": "aura",
+      "spell": 556233,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: upscaled melee hit after Thick Pelt stays positive",
+      "actor": "bloodmage",
+      "metric": "script_melee_hit_taken",
+      "target": "bm_mob",
+      "min": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Thick Pelt subtracts flat DR from the upscaled hit rather than zeroing before scaling",
+      "actor": "bloodmage",
+      "metric": "script_melee_hit_taken",
+      "target": "bm_mob",
+      "relative_to": "bm_unbuffed",
+      "min": -70,
+      "max": -45
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL (Q-bm-10): Mage class without flat physical DR is unaffected",
+      "actor": "mage",
+      "metric": "script_melee_hit_taken",
+      "target": "mage_mob",
+      "ratio_to": "mage_scaled",
+      "min": 0.95,
+      "max": 1.05
+    }
+  ]
+}

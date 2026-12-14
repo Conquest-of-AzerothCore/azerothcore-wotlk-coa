@@ -15,7 +15,13 @@
   "steps": [
     {"action": "wait", "label": "Let spawn AI and level scaling settle", "ms": 5000},
     {"action": "learn", "actor": "ranger", "spell": 557325},
+    {"action": "set_aura", "label": "War Mode", "actor": "ranger", "spell": 9931032, "stacks": 0},
+    {"action": "set_aura", "actor": "ranger", "spell": 1004019, "stacks": 0},
+    {"action": "set_aura", "actor": "ranger", "spell": 1004119, "stacks": 1},
     {"action": "pvp", "label": "The Ranger is flagged for PvP, as in a battleground", "actor": "ranger", "enabled": true},
+    {"action": "set_aura", "label": "War Mode", "actor": "rival", "spell": 9931032, "stacks": 0},
+    {"action": "set_aura", "actor": "rival", "spell": 1004019, "stacks": 0},
+    {"action": "set_aura", "actor": "rival", "spell": 1004119, "stacks": 1},
     {"action": "pvp", "label": "The Horde rival is flagged for PvP", "actor": "rival", "enabled": true},
     {
       "action": "assert", "label": "The Ranger is PvP flagged", "actor": "ranger", "metric": "pvp_flagged",

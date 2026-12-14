@@ -544,12 +544,20 @@
       "ignore_gcd": true
     },
     {
+      "action": "use_gameobject",
+      "label": "Necro clicks Guardian1's nearest Battle Drum (live type 22 spellcaster, #8978)",
+      "actor": "necro",
+      "entry": 9000117,
+      "owner": "guardian1",
+      "nearest": true
+    },
+    {
       "action": "assert",
-      "label": "SETUP: Battle Drums 570759 reaches necro",
+      "label": "SETUP: Battle Drums 570759 lands on necro, cast by its click",
       "actor": "necro",
       "metric": "aura",
       "spell": 570759,
-      "caster": "guardian1",
+      "caster": "necro",
       "equals": 1,
       "within_ms": 3000
     },

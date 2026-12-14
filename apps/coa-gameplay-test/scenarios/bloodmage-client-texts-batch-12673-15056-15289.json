@@ -1,0 +1,115 @@
+{
+  "schema": 1,
+  "name": "Bloodmage client texts stream Cursed Form reqs, Vampyr's Kiss ToolTip, and Blood Mark (#12673, #15056, #15289)",
+  "contract": [
+    "#12673, #15056, #15289: rev_20261213_01_bloodmage_batch_fixes.sql updates coa_client_spell_description rows",
+    "streamed via SMSG_PATCH_SPELL (opcode 2346): dynamic Requires Cursed Form header on 73 obtainable Cursed",
+    "Form spells (using 525031/524861 and preserving Lunge 500126's ${$m2+$ppl2} body), Vampyr's Kiss 504275..504281",
+    "ToolTip corrected from '100% of the value' to '$681395s1% of the value', and Blood Mark 707625 ToolTip",
+    "fixed from '${$w1}%' to '$s1%'."
+  ],
+  "timeout_ms": 90000,
+  "players": [
+    { "id": "bloodmage", "race": 1, "class": 20, "level": 60 }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let login patch stream settle", "ms": 7000 },
+    {
+      "action": "assert",
+      "label": "#15289: Blood Mark 707625 ToolTip uses $s1%",
+      "actor": "bloodmage",
+      "metric": "server_packet_contains",
+      "opcode": 2346,
+      "row": 707625,
+      "text": "Physical Damage taken increased by $s1%.",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "#15289: Blood Mark 707625 drops ${$w1}%",
+      "actor": "bloodmage",
+      "metric": "server_packet_contains",
+      "opcode": 2346,
+      "row": 707625,
+      "text": "${$w1}%",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "#15056: Vampyr's Kiss 504281 ToolTip uses $681395s1%",
+      "actor": "bloodmage",
+      "metric": "server_packet_contains",
+      "opcode": 2346,
+      "row": 504281,
+      "text": "All periodic damage dealt to the target is replicated on them equal to $681395s1% of the value.",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "#15056: Vampyr's Kiss 504281 drops stale 100% ToolTip",
+      "actor": "bloodmage",
+      "metric": "server_packet_contains",
+      "opcode": 2346,
+      "row": 504281,
+      "text": "100% of the value.",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "#12673: Ravenous Strike 500123 shows $?a525031 Requires Cursed Form",
+      "actor": "bloodmage",
+      "metric": "server_packet_contains",
+      "opcode": 2346,
+      "row": 500123,
+      "text": "$?a525031[|cffffffff][|cffff3232]Requires Cursed Form|r",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "#12673: Bloodfang Bite 800156 shows $?a525031 Requires Cursed Form",
+      "actor": "bloodmage",
+      "metric": "server_packet_contains",
+      "opcode": 2346,
+      "row": 800156,
+      "text": "$?a525031[|cffffffff][|cffff3232]Requires Cursed Form|r",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "#12673: Rotclaw 804197 shows $?a524861 Requires Cursed Form",
+      "actor": "bloodmage",
+      "metric": "server_packet_contains",
+      "opcode": 2346,
+      "row": 804197,
+      "text": "$?a524861[|cffffffff][|cffff3232]Requires Cursed Form|r",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "#12673: Lunge 500126 shows $?a525031 Requires Cursed Form",
+      "actor": "bloodmage",
+      "metric": "server_packet_contains",
+      "opcode": 2346,
+      "row": 500126,
+      "text": "$?a525031[|cffffffff][|cffff3232]Requires Cursed Form|r",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "#12673: Lunge 500126 preserves its ${$m2+$ppl2} body",
+      "actor": "bloodmage",
+      "metric": "server_packet_contains",
+      "opcode": 2346,
+      "row": 500126,
+      "text": "dealing ${$m2+$ppl2} Physical Damage,",
+      "equals": 1,
+      "within_ms": 5000
+    }
+  ]
+}

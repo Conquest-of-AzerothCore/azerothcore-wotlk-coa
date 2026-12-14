@@ -1,0 +1,221 @@
+{
+  "schema": 1,
+  "name": "Mercenary for Hire!: taken up while safe in a town, it can attack flagged players at once",
+  "contract": [
+    "Mercenary for Hire! 9930874: 'making you hostile to your own faction and other Mercenaries'. A Mercenary's",
+    "own client is sent its race faction, so it sees same-faction ruleset players as hostile only because it is",
+    "sent both itself and every PvP flagged War Mode 1004119 or High-Risk 1004019 player with the free-for-all",
+    "flag. PR author's in-game report (2026-12-14): a player who took up Mercenary for Hire! inside a friendly",
+    "town, after Entering Town 999119 had made it safe there, could not attack a flagged same-faction player,",
+    "inside the town under Entering Town or just outside it, until it left the town itself. The safe state keeps",
+    "the server free-for-all flag off in town, so taking up Mercenary sent its client no update of",
+    "UNIT_FIELD_BYTES_2 and it kept seeing itself without the flag. A War Mode Human waits in Sentinel Hill (area",
+    "108) until Entering Town unflags it and takes up Mercenary for Hire! there. Discriminating: its client is",
+    "sent itself as free-for-all at once. A flagged War Mode Human then walks in under Entering Town: the",
+    "Mercenary is sent it as free-for-all, the server lets it attack, and its melee lands. Rendering of",
+    "nameplates is not observed."
+  ],
+  "timeout_ms": 90000,
+  "players": [
+    {
+      "id": "mercenary",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "melee_hit_rating": 600,
+      "expertise_rating": 600
+    },
+    {
+      "id": "arrival",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "location": {
+    "map": 0,
+    "x": -10235.2,
+    "y": 1222.47,
+    "z": 43.6252,
+    "o": 0
+  },
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let login scripts settle",
+      "ms": 3000
+    },
+    {
+      "action": "set_aura",
+      "actor": "mercenary",
+      "spell": 9931032,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "mercenary",
+      "spell": 1004019,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "mercenary",
+      "spell": 1004119,
+      "stacks": 1
+    },
+    {
+      "action": "set_health",
+      "actor": "mercenary",
+      "maximum": 1000000,
+      "value": 1000000
+    },
+    {
+      "action": "set_aura",
+      "actor": "arrival",
+      "spell": 9931032,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "arrival",
+      "spell": 1004019,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "arrival",
+      "spell": 1004119,
+      "stacks": 1
+    },
+    {
+      "action": "set_health",
+      "actor": "arrival",
+      "maximum": 1000000,
+      "value": 1000000
+    },
+    {
+      "action": "pvp",
+      "actor": "arrival",
+      "enabled": true
+    },
+    {
+      "action": "teleport",
+      "label": "A War Mode Human walks into Sentinel Hill",
+      "actor": "mercenary",
+      "map": 0,
+      "x": -10624.5,
+      "y": 1096.66,
+      "z": 33.7641,
+      "o": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Entering Town starts",
+      "actor": "mercenary",
+      "metric": "aura",
+      "spell": 999119,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: and leaves it safe in town",
+      "actor": "mercenary",
+      "metric": "pvp_flagged",
+      "equals": 0,
+      "within_ms": 8000
+    },
+    {
+      "action": "cast",
+      "label": "It takes up Mercenary for Hire! inside the town",
+      "actor": "mercenary",
+      "spell": 9930874
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: it is a Mercenary",
+      "actor": "mercenary",
+      "metric": "aura",
+      "spell": 9930874,
+      "equals": 1,
+      "within_ms": 15000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: still safe, so the server keeps its free-for-all flag off in town",
+      "actor": "mercenary",
+      "metric": "free_for_all_pvp",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: its client is sent itself as free-for-all at once",
+      "actor": "mercenary",
+      "metric": "sent_free_for_all_pvp",
+      "target": "mercenary",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "teleport",
+      "label": "A flagged War Mode Human walks in",
+      "actor": "arrival",
+      "map": 0,
+      "x": -10624.5,
+      "y": 1096.66,
+      "z": 33.7641,
+      "o": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: it arrives flagged under Entering Town",
+      "actor": "arrival",
+      "metric": "aura",
+      "spell": 999119,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the Mercenary is sent it as free-for-all",
+      "actor": "mercenary",
+      "metric": "sent_free_for_all_pvp",
+      "target": "arrival",
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: and the server lets the Mercenary attack it",
+      "actor": "mercenary",
+      "metric": "can_attack",
+      "target": "arrival",
+      "equals": 1
+    },
+    {
+      "action": "snapshot",
+      "actor": "mercenary",
+      "metric": "melee_damage_count",
+      "save_as": "before_attack"
+    },
+    {
+      "action": "attack",
+      "label": "The Mercenary attacks it without leaving the town",
+      "actor": "mercenary",
+      "target": "arrival"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the attack lands",
+      "actor": "mercenary",
+      "metric": "melee_damage_count",
+      "relative_to": "before_attack",
+      "min": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "stop_attack",
+      "actor": "mercenary"
+    }
+  ]
+}

@@ -9703,13 +9703,13 @@
       "wait_ms": 1500,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "803683 Battle Drums Effect[0..2] SPELL_EFFECT_TRANS_DOOR (TARGET_DEST_CASTER_FRONT / BACK_RIGHT / BACK_LEFT) is replaced by spell_ascension_guardian_drums (AscensionGuardianDrums.cpp): three Battle Drum objects 9000117 3 yd from the caster for DurationIndex 3 = 60000 ms; every 250 ms each drum casts 570759 on friendly player-controlled units within the Effect[0] radius (radius index 32) of 570759. 570759 Effect[0] aura 290 SPELL_AURA_MOD_CRIT_PCT BasePoints 9 + 1 = 10%, Effect[1] aura 216 SPELL_AURA_HASTE_SPELLS 10%, Effect[2] aura 192 SPELL_AURA_MOD_MELEE_RANGED_HASTE 10%, ProcCharges 5, DurationIndex 9 = 30000 ms. Owned Battle Drum objects 1500 ms after the cast (0 before).",
+      "observe_source": "803683 Battle Drums Effect[0..2] SPELL_EFFECT_TRANS_DOOR (TARGET_DEST_CASTER_FRONT / BACK_RIGHT / BACK_LEFT) is replaced by spell_ascension_guardian_drums (AscensionGuardianDrums.cpp): three Battle Drum objects 9000117 3 yd from the caster for DurationIndex 3 = 60000 ms; each drum is a type 22 spellcaster object (gameobject_template Data0 570759, Data1 25 charges, Data2 1 party only; Guardian ADR 0012): a click makes the clicker cast 570759 (TARGET_UNIT_CASTER) on itself, and standing near a drum gives nothing. 570759 Effect[0] aura 290 SPELL_AURA_MOD_CRIT_PCT BasePoints 9 + 1 = 10%, Effect[1] aura 216 SPELL_AURA_HASTE_SPELLS 10%, Effect[2] aura 192 SPELL_AURA_MOD_MELEE_RANGED_HASTE 10%, ProcCharges 5, DurationIndex 9 = 30000 ms. Owned Battle Drum objects 1500 ms after the cast (0 before).",
       "cast_in_before": false,
       "cast_power": 100
     },
     {
       "spell": 803683,
-      "name": "Battle Drums (critical strike chance +10% for an ally at the drums)",
+      "name": "Battle Drums (critical strike chance +10% for an ally who clicks a drum)",
       "kind": "metric_delta",
       "variant": "ally_crit",
       "label_suffix": "ally_crit",
@@ -9725,17 +9725,25 @@
       "wait_ms": 1500,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "803683 Battle Drums Effect[0..2] SPELL_EFFECT_TRANS_DOOR (TARGET_DEST_CASTER_FRONT / BACK_RIGHT / BACK_LEFT) is replaced by spell_ascension_guardian_drums (AscensionGuardianDrums.cpp): three Battle Drum objects 9000117 3 yd from the caster for DurationIndex 3 = 60000 ms; every 250 ms each drum casts 570759 on friendly player-controlled units within the Effect[0] radius (radius index 32) of 570759. 570759 Effect[0] aura 290 SPELL_AURA_MOD_CRIT_PCT BasePoints 9 + 1 = 10%, Effect[1] aura 216 SPELL_AURA_HASTE_SPELLS 10%, Effect[2] aura 192 SPELL_AURA_MOD_MELEE_RANGED_HASTE 10%, ProcCharges 5, DurationIndex 9 = 30000 ms. Refreshed melee crit chance read on a grouped ally at the shared spawn, within the drum radius.",
+      "observe_source": "803683 Battle Drums Effect[0..2] SPELL_EFFECT_TRANS_DOOR (TARGET_DEST_CASTER_FRONT / BACK_RIGHT / BACK_LEFT) is replaced by spell_ascension_guardian_drums (AscensionGuardianDrums.cpp): three Battle Drum objects 9000117 3 yd from the caster for DurationIndex 3 = 60000 ms; each drum is a type 22 spellcaster object (gameobject_template Data0 570759, Data1 25 charges, Data2 1 party only; Guardian ADR 0012): a click makes the clicker cast 570759 (TARGET_UNIT_CASTER) on itself, and standing near a drum gives nothing. 570759 Effect[0] aura 290 SPELL_AURA_MOD_CRIT_PCT BasePoints 9 + 1 = 10%, Effect[1] aura 216 SPELL_AURA_HASTE_SPELLS 10%, Effect[2] aura 192 SPELL_AURA_MOD_MELEE_RANGED_HASTE 10%, ProcCharges 5, DurationIndex 9 = 30000 ms. Refreshed melee crit chance read on the grouped ally at the shared spawn, 1500 ms after it clicked the drum nearest to it, 500 ms after the cast.",
       "cast_in_before": false,
+      "trigger_only_after": true,
       "cast_power": 100,
       "measure_actor": "ally",
       "ally_arm": {
         "allies": 1
+      },
+      "use_gameobject_after": {
+        "entry": 9000117,
+        "uses": 1,
+        "gap_ms": 500,
+        "user": "ally",
+        "nearest": true
       }
     },
     {
       "spell": 803683,
-      "name": "Battle Drums (melee haste +10% for an ally at the drums)",
+      "name": "Battle Drums (melee haste +10% for an ally who clicks a drum)",
       "kind": "metric_delta",
       "variant": "ally_haste",
       "label_suffix": "ally_haste",
@@ -9753,17 +9761,25 @@
       "wait_ms": 1500,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "803683 Battle Drums Effect[0..2] SPELL_EFFECT_TRANS_DOOR (TARGET_DEST_CASTER_FRONT / BACK_RIGHT / BACK_LEFT) is replaced by spell_ascension_guardian_drums (AscensionGuardianDrums.cpp): three Battle Drum objects 9000117 3 yd from the caster for DurationIndex 3 = 60000 ms; every 250 ms each drum casts 570759 on friendly player-controlled units within the Effect[0] radius (radius index 32) of 570759. 570759 Effect[0] aura 290 SPELL_AURA_MOD_CRIT_PCT BasePoints 9 + 1 = 10%, Effect[1] aura 216 SPELL_AURA_HASTE_SPELLS 10%, Effect[2] aura 192 SPELL_AURA_MOD_MELEE_RANGED_HASTE 10%, ProcCharges 5, DurationIndex 9 = 30000 ms. Ally main-hand attack time (2200 ms, pass 2 reference) divided by 1.10.",
+      "observe_source": "803683 Battle Drums Effect[0..2] SPELL_EFFECT_TRANS_DOOR (TARGET_DEST_CASTER_FRONT / BACK_RIGHT / BACK_LEFT) is replaced by spell_ascension_guardian_drums (AscensionGuardianDrums.cpp): three Battle Drum objects 9000117 3 yd from the caster for DurationIndex 3 = 60000 ms; each drum is a type 22 spellcaster object (gameobject_template Data0 570759, Data1 25 charges, Data2 1 party only; Guardian ADR 0012): a click makes the clicker cast 570759 (TARGET_UNIT_CASTER) on itself, and standing near a drum gives nothing. 570759 Effect[0] aura 290 SPELL_AURA_MOD_CRIT_PCT BasePoints 9 + 1 = 10%, Effect[1] aura 216 SPELL_AURA_HASTE_SPELLS 10%, Effect[2] aura 192 SPELL_AURA_MOD_MELEE_RANGED_HASTE 10%, ProcCharges 5, DurationIndex 9 = 30000 ms. Ally main-hand attack time (2200 ms, pass 2 reference) divided by 1.10, read 1500 ms after the ally clicked the drum nearest to it, 500 ms after the cast.",
       "cast_in_before": false,
+      "trigger_only_after": true,
       "cast_power": 100,
       "measure_actor": "ally",
       "ally_arm": {
         "allies": 1
+      },
+      "use_gameobject_after": {
+        "entry": 9000117,
+        "uses": 1,
+        "gap_ms": 500,
+        "user": "ally",
+        "nearest": true
       }
     },
     {
       "spell": 803683,
-      "name": "Battle Drums (the ally's buff holds 5 charges)",
+      "name": "Battle Drums (the buff of an ally who clicks a drum holds 5 charges)",
       "kind": "metric_delta",
       "variant": "ally_charges",
       "label_suffix": "ally_charges",
@@ -9781,17 +9797,25 @@
       "wait_ms": 1500,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "803683 Battle Drums Effect[0..2] SPELL_EFFECT_TRANS_DOOR (TARGET_DEST_CASTER_FRONT / BACK_RIGHT / BACK_LEFT) is replaced by spell_ascension_guardian_drums (AscensionGuardianDrums.cpp): three Battle Drum objects 9000117 3 yd from the caster for DurationIndex 3 = 60000 ms; every 250 ms each drum casts 570759 on friendly player-controlled units within the Effect[0] radius (radius index 32) of 570759. 570759 Effect[0] aura 290 SPELL_AURA_MOD_CRIT_PCT BasePoints 9 + 1 = 10%, Effect[1] aura 216 SPELL_AURA_HASTE_SPELLS 10%, Effect[2] aura 192 SPELL_AURA_MOD_MELEE_RANGED_HASTE 10%, ProcCharges 5, DurationIndex 9 = 30000 ms. aura_charges of 570759 on a grouped ally after the cast (ProcCharges 5).",
+      "observe_source": "803683 Battle Drums Effect[0..2] SPELL_EFFECT_TRANS_DOOR (TARGET_DEST_CASTER_FRONT / BACK_RIGHT / BACK_LEFT) is replaced by spell_ascension_guardian_drums (AscensionGuardianDrums.cpp): three Battle Drum objects 9000117 3 yd from the caster for DurationIndex 3 = 60000 ms; each drum is a type 22 spellcaster object (gameobject_template Data0 570759, Data1 25 charges, Data2 1 party only; Guardian ADR 0012): a click makes the clicker cast 570759 (TARGET_UNIT_CASTER) on itself, and standing near a drum gives nothing. 570759 Effect[0] aura 290 SPELL_AURA_MOD_CRIT_PCT BasePoints 9 + 1 = 10%, Effect[1] aura 216 SPELL_AURA_HASTE_SPELLS 10%, Effect[2] aura 192 SPELL_AURA_MOD_MELEE_RANGED_HASTE 10%, ProcCharges 5, DurationIndex 9 = 30000 ms. aura_charges of 570759 on the grouped ally 1500 ms after it clicked the drum nearest to it, 500 ms after the cast (ProcCharges 5).",
       "cast_in_before": false,
+      "trigger_only_after": true,
       "cast_power": 100,
       "measure_actor": "ally",
       "ally_arm": {
         "allies": 1
+      },
+      "use_gameobject_after": {
+        "entry": 9000117,
+        "uses": 1,
+        "gap_ms": 500,
+        "user": "ally",
+        "nearest": true
       }
     },
     {
       "spell": 803683,
-      "name": "Battle Drums (the ally's buff lasts 30 s)",
+      "name": "Battle Drums (the buff of an ally who clicks a drum lasts 30 s)",
       "kind": "metric_delta",
       "variant": "ally_duration",
       "label_suffix": "ally_duration",
@@ -9808,12 +9832,20 @@
       "wait_ms": 1500,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "803683 Battle Drums Effect[0..2] SPELL_EFFECT_TRANS_DOOR (TARGET_DEST_CASTER_FRONT / BACK_RIGHT / BACK_LEFT) is replaced by spell_ascension_guardian_drums (AscensionGuardianDrums.cpp): three Battle Drum objects 9000117 3 yd from the caster for DurationIndex 3 = 60000 ms; every 250 ms each drum casts 570759 on friendly player-controlled units within the Effect[0] radius (radius index 32) of 570759. 570759 Effect[0] aura 290 SPELL_AURA_MOD_CRIT_PCT BasePoints 9 + 1 = 10%, Effect[1] aura 216 SPELL_AURA_HASTE_SPELLS 10%, Effect[2] aura 192 SPELL_AURA_MOD_MELEE_RANGED_HASTE 10%, ProcCharges 5, DurationIndex 9 = 30000 ms. aura_duration_ms of 570759 on a grouped ally 1500 ms after the cast (DurationIndex 9 = 30000 ms).",
+      "observe_source": "803683 Battle Drums Effect[0..2] SPELL_EFFECT_TRANS_DOOR (TARGET_DEST_CASTER_FRONT / BACK_RIGHT / BACK_LEFT) is replaced by spell_ascension_guardian_drums (AscensionGuardianDrums.cpp): three Battle Drum objects 9000117 3 yd from the caster for DurationIndex 3 = 60000 ms; each drum is a type 22 spellcaster object (gameobject_template Data0 570759, Data1 25 charges, Data2 1 party only; Guardian ADR 0012): a click makes the clicker cast 570759 (TARGET_UNIT_CASTER) on itself, and standing near a drum gives nothing. 570759 Effect[0] aura 290 SPELL_AURA_MOD_CRIT_PCT BasePoints 9 + 1 = 10%, Effect[1] aura 216 SPELL_AURA_HASTE_SPELLS 10%, Effect[2] aura 192 SPELL_AURA_MOD_MELEE_RANGED_HASTE 10%, ProcCharges 5, DurationIndex 9 = 30000 ms. aura_duration_ms of 570759 on the grouped ally 1500 ms after it clicked the drum nearest to it, 500 ms after the cast (DurationIndex 9 = 30000 ms).",
       "cast_in_before": false,
+      "trigger_only_after": true,
       "cast_power": 100,
       "measure_actor": "ally",
       "ally_arm": {
         "allies": 1
+      },
+      "use_gameobject_after": {
+        "entry": 9000117,
+        "uses": 1,
+        "gap_ms": 500,
+        "user": "ally",
+        "nearest": true
       }
     },
     {
@@ -19898,6 +19930,7 @@
       "target": "dummy",
       "measure_actor": "caster",
       "cast_in_before": false,
+      "trigger_only_after": true,
       "cast_power": 100,
       "metric": "spell_cast_count",
       "fields": {
@@ -19945,7 +19978,14 @@
           "delay_ms": 100
         }
       ],
-      "observe_source": "803683 Battle Drums: three Battle Drum objects (AscensionGuardianDrums.cpp) cast 570759 on friendly player-controlled units within its radius index 32 = 12 yd; they apply it again only when the aura has 15000 ms or less left, at most once a second per unit. 570759 ProcCharges 5, DurationIndex 9 = 30000 ms; AscensionGuardianEvents.cpp case 570759 casts Sound of War 572612 on an outgoing damage event that is not itself 572612 or 575831. Six real Void Zone 92559 casts (1000 Physical damage, instant, no global cooldown) at the dummy, 500 ms after the Drums for the first and 100 ms apart after it, are six instances of damage dealt by the caster in under 1.1 s, before any re-application (the aura is consumed at the fifth and the drums may cast it again 1000 ms after the first application). The cast count of 572612 by the caster reads 0 before and 5 after the six instances: the sixth triggers none."
+      "observe_source": "803683 Battle Drums: three Battle Drum objects 9000117 (AscensionGuardianDrums.cpp), type 22 spellcasters (Data0 570759, Data1 25 charges, Data2 1 party only; Guardian ADR 0012): a click makes the clicker cast 570759 (TARGET_UNIT_CASTER) on itself, and nothing reapplies it. 570759 ProcCharges 5, DurationIndex 9 = 30000 ms; AscensionGuardianEvents.cpp case 570759 casts Sound of War 572612 on an outgoing damage event that is not itself 572612 or 575831. The caster clicks the drum nearest to it 1600 ms after the Drums (past the 1500 ms global cooldown of 803683; 570759 is a cast with a global cooldown), then six real Void Zone 92559 casts (1000 Physical damage, instant, no global cooldown) at the dummy, 500 ms after the click for the first and 100 ms apart after it, are six instances of damage dealt by the caster in under 1.1 s (the aura is consumed at the fifth). The cast count of 572612 by the caster reads 0 before and 5 after the six instances: the sixth triggers none.",
+      "use_gameobject_after": {
+        "entry": 9000117,
+        "uses": 1,
+        "gap_ms": 1600,
+        "nearest": true,
+        "first": true
+      }
     },
     {
       "spell": 803683,
@@ -20004,7 +20044,7 @@
           "delay_ms": 100
         }
       ],
-      "observe_source": "803683 Battle Drums: three Battle Drum objects (AscensionGuardianDrums.cpp) cast 570759 on friendly player-controlled units within its radius index 32 = 12 yd; they apply it again only when the aura has 15000 ms or less left, at most once a second per unit. 570759 ProcCharges 5, DurationIndex 9 = 30000 ms; AscensionGuardianEvents.cpp case 570759 casts Sound of War 572612 on an outgoing damage event that is not itself 572612 or 575831. Six real Void Zone 92559 casts (1000 Physical damage, instant, no global cooldown) at the dummy, 500 ms after the Drums for the first and 100 ms apart after it, are six instances of damage dealt by the caster in under 1.1 s, before any re-application (the aura is consumed at the fifth and the drums may cast it again 1000 ms after the first application). The cast count of 572612 by the caster reads 0 before and 0 after the same six instances without Battle Drums (60235 is the trigger, 803683 is never cast).",
+      "observe_source": "803683 Battle Drums: three Battle Drum objects 9000117 (AscensionGuardianDrums.cpp), type 22 spellcasters (Data0 570759, Data1 25 charges, Data2 1 party only; Guardian ADR 0012): a click makes the clicker cast 570759 (TARGET_UNIT_CASTER) on itself, and nothing reapplies it. 570759 ProcCharges 5, DurationIndex 9 = 30000 ms; AscensionGuardianEvents.cpp case 570759 casts Sound of War 572612 on an outgoing damage event that is not itself 572612 or 575831. Six real Void Zone 92559 casts (1000 Physical damage, instant, no global cooldown) at the dummy, 500 ms after the trigger for the first and 100 ms apart after it, are six instances of damage dealt by the caster in under 1.1 s. The cast count of 572612 by the caster reads 0 before and 0 after the same six instances without Battle Drums (60235 is the trigger, 803683 is never cast).",
       "gate_spell": 803683
     },
     {

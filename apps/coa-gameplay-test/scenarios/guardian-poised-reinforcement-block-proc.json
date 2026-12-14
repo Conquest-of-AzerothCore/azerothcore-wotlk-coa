@@ -13,7 +13,13 @@
   ],
   "steps": [
     { "action": "wait", "label": "Let login and level scaling settle", "ms": 3000 },
+    { "action": "set_aura", "label": "War Mode", "actor": "guardian", "spell": 9931032, "stacks": 0 },
+    { "action": "set_aura", "actor": "guardian", "spell": 1004019, "stacks": 0 },
+    { "action": "set_aura", "actor": "guardian", "spell": 1004119, "stacks": 1 },
     { "action": "pvp", "actor": "guardian", "enabled": true },
+    { "action": "set_aura", "label": "War Mode", "actor": "attacker", "spell": 9931032, "stacks": 0 },
+    { "action": "set_aura", "actor": "attacker", "spell": 1004019, "stacks": 0 },
+    { "action": "set_aura", "actor": "attacker", "spell": 1004119, "stacks": 1 },
     { "action": "pvp", "actor": "attacker", "enabled": true },
     { "action": "learn", "label": "Block, needed for CanBlock", "actor": "guardian", "spell": 107 },
     { "action": "learn", "label": "Shield proficiency", "actor": "guardian", "spell": 9116 },

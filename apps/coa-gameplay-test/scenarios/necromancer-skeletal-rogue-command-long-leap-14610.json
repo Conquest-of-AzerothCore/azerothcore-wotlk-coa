@@ -1,0 +1,84 @@
+{
+  "schema": 1,
+  "name": "Necromancer: a Skeletal Rogue commanded from afar strikes once its long leap lands (#14610)",
+  "contract": "Raise: Skeletal Rogue 500969 and Command: Skeletal Rogue 504318 (30 yd): the Rogue (creature 50078) leaps to the target and strikes it $805938s1 times, always 5 times on enemies below 35% maximum health; the tooltip sets no distance limit. Both dummies are held at 30% health through a direct health fixture, so the count is the forced 5 with no roll and the owner is not in combat before the first Command. The idle Rogue starts beside its owner, at least 20 yd from the far dummy, so its leap lasts far longer than half a second. Within 2 s of the Command it must swing at least 5 times; its 2 s auto-attack adds at most one swing to a window, so 6 is the upper bound. Control: from the far dummy the Rogue is commanded onto the near dummy, within 10 yd, and swings 5 or 6 times within 1 s.",
+  "timeout_ms": 120000,
+  "players": [
+    {
+      "id": "n",
+      "race": 1,
+      "class": 23,
+      "level": 60,
+      "melee_hit_rating": 10000,
+      "spell_hit_rating": 10000,
+      "expertise_rating": 10000
+    }
+  ],
+  "creatures": [
+    { "id": "near", "owner": "n", "entry": 36, "level": 60, "health": 1000000, "distance": 19, "stationary": true },
+    { "id": "far", "owner": "n", "entry": 36, "level": 60, "health": 1000000, "distance": 25, "stationary": true }
+  ],
+  "steps": [
+    { "action": "wait", "ms": 3000 },
+    { "action": "learn", "actor": "n", "spell": 500969 },
+    { "action": "learn", "actor": "n", "spell": 504318 },
+    { "action": "cast", "label": "Raise: Skeletal Rogue", "actor": "n", "spell": 500969 },
+    {
+      "action": "assert", "label": "SETUP: the Rogue is out", "actor": "n",
+      "metric": "owned_creature_count", "entry": 50078, "equals": 1, "within_ms": 5000
+    },
+    { "action": "wait", "label": "raise settle", "ms": 3100 },
+    { "action": "set_health", "label": "Far dummy at 30% health", "actor": "far", "value": 300000 },
+    { "action": "set_health", "label": "Near dummy at 30% health", "actor": "near", "value": 300000 },
+    {
+      "action": "assert", "label": "SETUP: the far dummy is below 35% health", "actor": "far",
+      "metric": "health", "max": 349999
+    },
+    {
+      "action": "assert", "label": "SETUP: the near dummy is below 35% health", "actor": "near",
+      "metric": "health", "max": 349999
+    },
+    {
+      "action": "assert", "label": "SETUP: the owner is not in combat", "actor": "n",
+      "metric": "combat", "equals": 0
+    },
+    {
+      "action": "assert", "label": "SETUP: the Rogue starts at least 20 yd from the far dummy", "actor": "n",
+      "metric": "owned_creature_distance_2d", "entry": 50078, "target": "far", "min": 20
+    },
+    { "action": "set_power", "actor": "n", "power": 6, "value": 1000 },
+    {
+      "action": "snapshot", "actor": "n", "metric": "pet_melee_swings", "entry": 50078,
+      "save_as": "long_before"
+    },
+    { "action": "cast", "label": "Command: Skeletal Rogue at the far dummy", "actor": "n", "spell": 504318,
+      "target": "far" },
+    { "action": "wait", "ms": 2000 },
+    {
+      "action": "assert", "label": "DISCRIMINATING: after the long leap the Rogue strikes the far dummy 5 times",
+      "actor": "n", "metric": "pet_melee_swings", "entry": 50078, "relative_to": "long_before",
+      "min": 5, "max": 6
+    },
+    {
+      "action": "assert", "label": "The Rogue landed at the far dummy", "actor": "n",
+      "metric": "owned_creature_distance_2d", "entry": 50078, "target": "far", "max": 6
+    },
+    {
+      "action": "assert", "label": "SETUP: the control leap starts within 10 yd of the near dummy", "actor": "n",
+      "metric": "owned_creature_distance_2d", "entry": 50078, "target": "near", "max": 10
+    },
+    { "action": "set_power", "actor": "n", "power": 6, "value": 1000 },
+    {
+      "action": "snapshot", "actor": "n", "metric": "pet_melee_swings", "entry": 50078,
+      "save_as": "near_before"
+    },
+    { "action": "cast", "label": "Command: Skeletal Rogue at the near dummy", "actor": "n", "spell": 504318,
+      "target": "near" },
+    { "action": "wait", "ms": 1000 },
+    {
+      "action": "assert", "label": "CONTROL: after a short leap the Rogue strikes the near dummy 5 times",
+      "actor": "n", "metric": "pet_melee_swings", "entry": 50078, "relative_to": "near_before",
+      "min": 5, "max": 6
+    }
+  ]
+}

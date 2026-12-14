@@ -1,0 +1,112 @@
+{
+  "schema": 1,
+  "name": "Winter Veil Greench: damage-taken reductions lower a wave goon's swing",
+  "contract": "Review fix: a wave goon's health-based melee (Abominable Brute 9426013: 8% of the target's maximum health at .greench tune melee 100) passes through the target's damage-taken modifiers before armor and absorbs. A level 60 warrior with 10000 health, Shield Wall (871) and Power Word: Shield (48066) keeps at least 1600 of the shield's 2230 points after the brute's first swing (about 470 with Shield Wall); an unreduced swing costs about 780 after armor and leaves at most about 1450. Creature Critical Immunity (76199) at -100% keeps the measured swing from being a critical hit, so the bound holds on every roll.",
+  "timeout_ms": 60000,
+  "location": {
+    "map": 0,
+    "x": -8914.0,
+    "y": -133.0,
+    "z": 80.6
+  },
+  "players": [
+    {
+      "id": "p1",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "console",
+      "command": ".greench tune melee 100",
+      "restore": ".greench tune melee 100"
+    },
+    {
+      "action": "wait",
+      "label": "Let level scaling settle",
+      "ms": 3000
+    },
+    {
+      "action": "set_health",
+      "actor": "p1",
+      "value": 10000,
+      "maximum": 10000
+    },
+    {
+      "action": "set_aura",
+      "actor": "p1",
+      "spell": 871,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "p1",
+      "spell": 48066,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "p1",
+      "label": "Fixture: Creature Critical Immunity at -100% so the first swing cannot be a critical hit",
+      "spell": 76199,
+      "stacks": 1,
+      "amount": -100
+    },
+    {
+      "action": "assert",
+      "actor": "p1",
+      "label": "CONTROL: Shield Wall is up",
+      "metric": "aura",
+      "spell": 871,
+      "min": 1
+    },
+    {
+      "action": "assert",
+      "actor": "p1",
+      "label": "CONTROL: the shield starts at 2230 points",
+      "metric": "aura_amount",
+      "spell": 48066,
+      "effect": 0,
+      "min": 2200
+    },
+    {
+      "action": "summon",
+      "actor": "p1",
+      "as": "brute",
+      "entry": 9426013,
+      "distance": 3,
+      "unowned": true
+    },
+    {
+      "action": "creature_attack",
+      "actor": "brute",
+      "target": "p1"
+    },
+    {
+      "action": "assert",
+      "actor": "p1",
+      "label": "CONTROL: the first swing reaches the shield",
+      "metric": "aura_amount",
+      "spell": 48066,
+      "effect": 0,
+      "max": 2200,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "actor": "p1",
+      "label": "DISCRIMINATING: Shield Wall cuts the first swing well below the 780 points an unreduced swing costs",
+      "metric": "aura_amount",
+      "spell": 48066,
+      "effect": 0,
+      "min": 1600
+    },
+    {
+      "action": "creature_attack",
+      "actor": "brute",
+      "stop": true
+    }
+  ]
+}

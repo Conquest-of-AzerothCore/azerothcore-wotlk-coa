@@ -22,6 +22,10 @@
     { "action": "wait", "ms": 3000 },
     { "action": "teleport", "actor": "tinker", "map": 0, "x": -9617.06, "y": -288.949, "z": 57.3053, "o": 0 },
     { "action": "teleport", "actor": "flagged", "map": 0, "x": -9618.06, "y": -288.949, "z": 57.3053, "o": 0 },
+    { "action": "set_aura", "label": "War Mode", "actor": "flagged", "spell": 9931032, "stacks": 0 },
+    { "action": "set_aura", "actor": "flagged", "spell": 1004019, "stacks": 0 },
+    { "action": "set_aura", "actor": "flagged", "spell": 1004119, "stacks": 1 },
+    { "action": "set_aura", "label": "No ruleset", "actor": "tinker", "spell": 9931032, "stacks": 0 },
     { "action": "pvp", "label": "Flag the ally standing next to the Tinker", "actor": "flagged", "enabled": true },
     {
       "action": "assert", "label": "SETUP: the nearby ally is PvP-flagged", "actor": "flagged",

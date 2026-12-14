@@ -46,6 +46,9 @@ namespace coa_world_boss_instance
         uint32 shrineText;
         uint32 worldMap;
         Position shrine;
+        float shrineArrival = SHRINE_ARRIVAL;
+        float arrivalTurn = 0.0f;
+        float arrivalLift = 20.0f;
     };
 
     inline void GiveOrMail(Player* player, std::string const& sender, uint32 item, uint32 count)
@@ -118,15 +121,15 @@ namespace coa_world_boss_instance
         {
             if (!player->IsAlive())
                 return true;
-            // Twenty yards out in front of the shrine, facing it.
+            // Out in front of the shrine, facing it.
             Position const& shrine = _config.shrine;
-            float const away = shrine.GetOrientation();
-            float const x = shrine.GetPositionX() + SHRINE_ARRIVAL * std::cos(away);
-            float const y = shrine.GetPositionY() + SHRINE_ARRIVAL * std::sin(away);
+            float const away = shrine.GetOrientation() + _config.arrivalTurn;
+            float const x = shrine.GetPositionX() + _config.shrineArrival * std::cos(away);
+            float const y = shrine.GetPositionY() + _config.shrineArrival * std::sin(away);
             float z = shrine.GetPositionZ();
             if (Map* world = sMapMgr->CreateBaseMap(_config.worldMap))
             {
-                float const ground = world->GetHeight(x, y, z + 20.0f);
+                float const ground = world->GetHeight(x, y, z + _config.arrivalLift);
                 if (ground > INVALID_HEIGHT)
                     z = ground;
             }

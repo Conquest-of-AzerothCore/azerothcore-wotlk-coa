@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "name": "Mindless Fury's talent and buff texts name its 10% spell haste (#15657)",
+  "contract": [
+    "Issue #15657, claim 2: the talent Mindless Fury 805674 read 'increases your haste by $805786s1%', 1%, and the",
+    "buff 805786 read 'Haste increased by ${$w1}%.'. The buff's effect 1 (aura 192, EffectBasePoints 0 + 1) gives",
+    "1% melee and ranged haste and its effect 2 (aura 216, EffectBasePoints 9 + 1) gives 10% spell haste per stack,",
+    "and archived live cast times follow 10% per stack. Owner ruling 2026-12-14: keep the 10%, fix the text.",
+    "coa_client_spell_description now streams the talent description with $805786s2 and the buff tooltip with",
+    "${$w2}, effect 2, the rest of each Spell.dbc text unchanged. Row 805649 (Command refund, owner text) is the",
+    "control that the stream is captured. The rendered tooltip is outside this harness."
+  ],
+  "timeout_ms": 60000,
+  "location": {"map": 0, "x": -8949.95, "y": -132.493, "z": 83.5312, "o": 0},
+  "players": [
+    {"id": "n", "race": 5, "class": 23, "level": 60}
+  ],
+  "steps": [
+    {"action": "wait", "ms": 7000},
+    {"action": "assert", "label": "CONTROL: the shared description table still streams row 805649", "actor": "n",
+     "metric": "server_packet_contains", "opcode": 2346, "row": 805649, "text": "refund 10 Runic Power",
+     "equals": 1, "within_ms": 5000},
+    {"action": "assert", "label": "SETUP: the Mindless Fury talent row 805674 is streamed", "actor": "n",
+     "metric": "server_packets", "opcode": 2346, "row": 805674, "min": 1, "within_ms": 5000},
+    {"action": "assert", "label": "row 805674: the talent text names the spell haste effect", "actor": "n",
+     "metric": "server_packet_contains", "opcode": 2346, "row": 805674,
+     "text": "now increases your haste by $805786s2% for $805786d, stacking $805786u times.", "equals": 1},
+    {"action": "assert", "label": "row 805674: the 1% melee haste effect is no longer named", "actor": "n",
+     "metric": "server_packet_contains", "opcode": 2346, "row": 805674, "text": "$805786s1", "equals": 0},
+    {"action": "assert", "label": "SETUP: the Mindless Fury buff row 805786 is streamed", "actor": "n",
+     "metric": "server_packets", "opcode": 2346, "row": 805786, "min": 1, "within_ms": 5000},
+    {"action": "assert", "label": "row 805786: the buff text names the spell haste effect", "actor": "n",
+     "metric": "server_packet_contains", "opcode": 2346, "row": 805786, "text": "Haste increased by ${$w2}%.",
+     "equals": 1},
+    {"action": "assert", "label": "row 805786: the 1% melee haste effect is no longer named", "actor": "n",
+     "metric": "server_packet_contains", "opcode": 2346, "row": 805786, "text": "$w1", "equals": 0}
+  ]
+}

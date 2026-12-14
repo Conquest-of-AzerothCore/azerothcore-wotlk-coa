@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "name": "The Hunter and the Hunted charges a Cursed Form, roots the target, and swaps Accursed Form for Bloodgale (#507)",
-  "contract": "The Hunter and the Hunted 807487 is a level-50 Bloodmage passive whose single effect is a SPELL_AURA_DUMMY with no trigger and, before this change, no handler anywhere: its tooltip did nothing. It turns on two spells that already exist in the client data. Dark Embrace 804854 is an instant SPELL_EFFECT_CHARGE (effect 96) with a native 2 s SPELL_AURA_MOD_ROOT (aura 26, SpellDuration 39 = 2000 ms) on TARGET_UNIT_TARGET_ENEMY, range 20 yd (SpellRange 3); activating any Cursed Form while the passive is known now casts it at the selected enemy (or the attacked victim) when that enemy is inside the spell's own 20 yards. Accursed Form 562572 lasts 30 s with a 30 s cooldown and its description says the ability goes on cooldown on returning to Mortal Form, so at expiration it is ready again; the passive now arms a temporary spell replacement (562572 -> Bloodgale 681310, the same mechanism the Hemostasis contract uses) so reactivating the ability erupts through Bloodgale - a native 8 yd health leech plus a backward teleport - instead of re-entering the form. Casting Bloodgale, dying, losing the passive or entering another Cursed Form disarms the swap and removes the helper spell. The scenario proves the difference between the two activation paths: the first (control) form cast without the passive must leave the enemy unrooted; the second, with the passive, must root it. It then waits out the 30 s form, asserts the replacement is armed, casts the original Accursed Form id (which the server must redirect to Bloodgale), and checks the leech damage, the swap being consumed and the form not being re-entered. NOT asserted: the backward teleport distance (its direction depends on facing and is native to 681310), the friendly-target charge (Dark Embrace's data only supports enemy targets) and the client-side icon swap, which is the in-game check.",
+  "name": "The Hunter and the Hunted charges on form entry and arms standalone Bloodgale 681310 (#507, #9459, #9973, #13928)",
+  "contract": "The Hunter and the Hunted 807487 turns on Dark Embrace 804854 (charging/rooting an enemy on Cursed Form entry) and teaches standalone Bloodgale 681310 without replacing Accursed Form 562572 (#13928) or duplicating it in the spellbook (#9459). Expiring or cancelling Accursed Form arms Bloodgale for a single use (#9973), while entering a Cursed Form disarms any leftover charge and Accursed Form itself remains freely castable even while Bloodgale is armed. The scenario verifies control vs passive charge+root, standalone Bloodgale arming after natural expiry (562572 stays unreplaced and re-enterable, 681310 has 1 spellbook copy, fires once, then fails a second cast until re-armed), and manual cancel arming Bloodgale again.",
   "timeout_ms": 180000,
   "location": {
     "map": 0,
@@ -35,9 +35,47 @@
       "ms": 5000
     },
     {
+      "action": "set_aura",
+      "label": "War Mode",
+      "actor": "bloodmage",
+      "spell": 9931032,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "bloodmage",
+      "spell": 1004019,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "bloodmage",
+      "spell": 1004119,
+      "stacks": 1
+    },
+    {
       "action": "pvp",
       "actor": "bloodmage",
       "enabled": true
+    },
+    {
+      "action": "set_aura",
+      "label": "War Mode",
+      "actor": "victim",
+      "spell": 9931032,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "victim",
+      "spell": 1004019,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "victim",
+      "spell": 1004119,
+      "stacks": 1
     },
     {
       "action": "pvp",
@@ -203,17 +241,25 @@
     },
     {
       "action": "assert",
-      "label": "DISCRIMINATING: the expired ability is swapped to Bloodgale",
+      "label": "DISCRIMINATING (#13928): Accursed Form stays unreplaced after expiring",
       "actor": "bloodmage",
       "metric": "temporary_spell_replacement",
       "spell": 562572,
-      "equals": 681310
+      "equals": 562572
     },
     {
       "action": "assert",
-      "label": "The helper spell is known while the swap is armed",
+      "label": "Standalone Bloodgale is known while 807487 is held",
       "actor": "bloodmage",
       "metric": "knows_spell",
+      "spell": 681310,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING (#9459): Bloodgale appears once in the spellbook without duplicates",
+      "actor": "bloodmage",
+      "metric": "client_spellbook_copies",
       "spell": 681310,
       "equals": 1
     },
@@ -226,13 +272,13 @@
     },
     {
       "action": "cast",
-      "label": "Reactivate: the original id must be redirected to Bloodgale",
+      "label": "Cast standalone Bloodgale armed by Accursed Form expiry",
       "actor": "bloodmage",
-      "spell": 562572
+      "spell": 681310
     },
     {
       "action": "assert",
-      "label": "DISCRIMINATING: the reactivation erupts and leeches the nearby enemy",
+      "label": "DISCRIMINATING: standalone Bloodgale erupts and leeches the nearby enemy",
       "actor": "victim",
       "metric": "health",
       "relative_to": "victim_hp_before",
@@ -246,32 +292,116 @@
       "metric": "spell_damage_count",
       "spell": 681310,
       "target": "victim",
-      "min": 1,
+      "equals": 1,
       "within_ms": 6000
     },
     {
       "action": "assert",
-      "label": "The swap is consumed (the cleared reading is the original id)",
+      "label": "DISCRIMINATING: Bloodgale remains a single spellbook entry after firing",
       "actor": "bloodmage",
-      "metric": "temporary_spell_replacement",
-      "spell": 562572,
-      "equals": 562572
-    },
-    {
-      "action": "assert",
-      "label": "The helper spell is removed again",
-      "actor": "bloodmage",
-      "metric": "knows_spell",
+      "metric": "client_spellbook_copies",
       "spell": 681310,
-      "equals": 0
+      "equals": 1
+    },
+    {
+      "action": "wait",
+      "label": "Let global cooldown expire before checking single-use disarm",
+      "ms": 2000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "bloodmage",
+      "spell": 681310
+    },
+    {
+      "action": "cast",
+      "label": "Second Bloodgale attempt must fail once consumed",
+      "actor": "bloodmage",
+      "spell": 681310
     },
     {
       "action": "assert",
-      "label": "Reactivating did not re-enter the form",
+      "label": "DISCRIMINATING: consumed Bloodgale cannot fire twice without re-entering Accursed Form",
+      "actor": "bloodmage",
+      "metric": "cast_failure",
+      "spell": 681310,
+      "min": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "bloodmage",
+      "spell": 562572
+    },
+    {
+      "action": "cast",
+      "label": "Re-enter Accursed Form freely (#13928)",
+      "actor": "bloodmage",
+      "spell": 562572
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Accursed Form activates normally on its own slot",
       "actor": "bloodmage",
       "metric": "aura",
       "spell": 562572,
-      "equals": 0
+      "caster": "bloodmage",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "cancel_aura",
+      "label": "DISCRIMINATING (#9973): cancel Accursed Form early to test cancel arming",
+      "actor": "bloodmage",
+      "spell": 562572
+    },
+    {
+      "action": "assert",
+      "label": "Accursed Form cancelled",
+      "actor": "bloodmage",
+      "metric": "aura",
+      "spell": 562572,
+      "equals": 0,
+      "within_ms": 2000
+    },
+    {
+      "action": "wait",
+      "label": "Wait past GCD before firing cancel-armed Bloodgale",
+      "ms": 2000
+    },
+    {
+      "action": "teleport",
+      "label": "Return within 5 yd of victim so cancel-armed Bloodgale hits it",
+      "actor": "bloodmage",
+      "map": 0,
+      "x": -9617.06,
+      "y": -288.949,
+      "z": 57.3053,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "bloodmage",
+      "spell": 681310
+    },
+    {
+      "action": "cast",
+      "label": "Cast Bloodgale armed by manual Accursed Form cancel",
+      "actor": "bloodmage",
+      "spell": 681310
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING (#9973): cancelling Accursed Form early arms Bloodgale",
+      "actor": "bloodmage",
+      "metric": "spell_damage_count",
+      "spell": 681310,
+      "target": "victim",
+      "equals": 2,
+      "within_ms": 6000
     },
     {
       "action": "assert",

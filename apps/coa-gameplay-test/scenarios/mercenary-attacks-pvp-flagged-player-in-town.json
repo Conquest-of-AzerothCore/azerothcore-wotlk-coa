@@ -1,0 +1,259 @@
+{
+  "schema": 1,
+  "name": "Mercenary: a player who types /pvp in a friendly town can be attacked while flagged",
+  "contract": [
+    "The PR author's in-game report and ruling (2026-12-10): a Mercenary or Criminal can attack a player who is PvP",
+    "flagged, for as long as that player stays flagged. A War Mode or High-Risk player made safe by Entering Town",
+    "999119 counts as being in a no-PvP area, and the Mercenary was only sent a same-faction ruleset player's",
+    "free-for-all flag outside one, so after typing /pvp in a friendly town that player still looked friendly to",
+    "the Mercenary's client. The Mercenary could only hit back while the player's own attack kept it shown as the",
+    "Outlaw faction 1163 (mercenary-fights-back-in-capital), and lost the target as soon as the player left combat.",
+    "Two War Mode Humans level 60 with capped hit and expertise: one takes up Mercenary for Hire! 9930874 in open",
+    "Westfall, both settle in Sentinel Hill until they are safe, and the Mercenary cannot attack the other. The",
+    "other types /pvp: the Mercenary must be sent it with the free-for-all flag and be able to attack it. Its",
+    "Entering Town then runs out with nobody fighting, so it is unflagged, no longer sent the flag and no longer",
+    "attackable. It types /pvp again and the Mercenary attacks it without being attacked first, its swings land,",
+    "and it is still sent the flag after the swings."
+  ],
+  "timeout_ms": 180000,
+  "location": {
+    "map": 0,
+    "x": -10235.2,
+    "y": 1222.47,
+    "z": 43.6252,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "mercenary",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "melee_hit_rating": 600,
+      "expertise_rating": 600
+    },
+    {
+      "id": "flagged",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "melee_hit_rating": 600,
+      "expertise_rating": 600
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let login scripts settle",
+      "ms": 3000
+    },
+    {
+      "action": "set_aura",
+      "actor": "mercenary",
+      "spell": 9931032,
+      "stacks": 0,
+      "label": "War Mode for both"
+    },
+    {
+      "action": "set_aura",
+      "actor": "mercenary",
+      "spell": 1004019,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "mercenary",
+      "spell": 1004119,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "flagged",
+      "spell": 9931032,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "flagged",
+      "spell": 1004019,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "flagged",
+      "spell": 1004119,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "mercenary",
+      "spell": 9930874
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: one Human takes up Mercenary for Hire! in open Westfall",
+      "actor": "mercenary",
+      "metric": "aura",
+      "spell": 9930874,
+      "equals": 1,
+      "within_ms": 15000
+    },
+    {
+      "action": "set_health",
+      "actor": "mercenary",
+      "maximum": 1000000,
+      "value": 1000000
+    },
+    {
+      "action": "set_health",
+      "actor": "flagged",
+      "maximum": 1000000,
+      "value": 1000000
+    },
+    {
+      "action": "teleport",
+      "label": "Both walk into Sentinel Hill",
+      "actor": "mercenary",
+      "map": 0,
+      "x": -10624.5,
+      "y": 1096.66,
+      "z": 33.7641,
+      "o": 0
+    },
+    {
+      "action": "teleport",
+      "actor": "flagged",
+      "map": 0,
+      "x": -10624.5,
+      "y": 1096.66,
+      "z": 33.7641,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "label": "Let both Entering Town debuffs run out",
+      "ms": 7000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Mercenary is safe in Sentinel Hill",
+      "actor": "mercenary",
+      "metric": "pvp_flagged",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: so is the other Human",
+      "actor": "flagged",
+      "metric": "pvp_flagged",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the Mercenary cannot attack the unflagged Human",
+      "actor": "mercenary",
+      "metric": "can_attack",
+      "target": "flagged",
+      "equals": 0
+    },
+    {
+      "action": "pvp",
+      "label": "The other Human types /pvp in the town",
+      "actor": "flagged",
+      "enabled": true,
+      "expect_flag": true
+    },
+    {
+      "action": "assert",
+      "label": "The Mercenary is sent the flagged Human with free-for-all PvP",
+      "actor": "mercenary",
+      "metric": "sent_free_for_all_pvp",
+      "target": "flagged",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "and can attack it",
+      "actor": "mercenary",
+      "metric": "can_attack",
+      "target": "flagged",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "With nobody fighting, the Human's Entering Town unflags it",
+      "actor": "flagged",
+      "metric": "pvp_flagged",
+      "equals": 0,
+      "within_ms": 8000
+    },
+    {
+      "action": "assert",
+      "label": "The Mercenary is no longer sent its free-for-all flag",
+      "actor": "mercenary",
+      "metric": "sent_free_for_all_pvp",
+      "target": "flagged",
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "and can no longer attack it",
+      "actor": "mercenary",
+      "metric": "can_attack",
+      "target": "flagged",
+      "equals": 0
+    },
+    {
+      "action": "pvp",
+      "label": "The Human types /pvp again",
+      "actor": "flagged",
+      "enabled": true,
+      "expect_flag": true
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Mercenary is sent the flag again",
+      "actor": "mercenary",
+      "metric": "sent_free_for_all_pvp",
+      "target": "flagged",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "snapshot",
+      "label": "SETUP: count the Mercenary's melee hits",
+      "actor": "mercenary",
+      "metric": "melee_damage_count",
+      "save_as": "mercenary_swings"
+    },
+    {
+      "action": "attack",
+      "label": "The Mercenary attacks first",
+      "actor": "mercenary",
+      "target": "flagged"
+    },
+    {
+      "action": "assert",
+      "label": "The Mercenary's swings land without being attacked first",
+      "actor": "mercenary",
+      "metric": "melee_damage_count",
+      "relative_to": "mercenary_swings",
+      "min": 1,
+      "within_ms": 6000
+    },
+    {
+      "action": "assert",
+      "label": "The flagged Human is still sent to the Mercenary with free-for-all PvP",
+      "actor": "mercenary",
+      "metric": "sent_free_for_all_pvp",
+      "target": "flagged",
+      "equals": 1
+    },
+    {
+      "action": "stop_attack",
+      "actor": "mercenary"
+    }
+  ]
+}
