@@ -9,6 +9,7 @@
     "887129 effect 0 (flat -15, -20:-48 in DBC) stays -15 at 15 and inside WSG (no DBC delta); Templar",
     "Class 887007 effect 2 (0:-10, 0:-20 in DBC) shifts from 0 at 12 to -3 inside WSG (no DBC delta); and",
     "Templar Zealot 887143 effect 0 (-5:-35, flat -10 in DBC) shifts from -6 at 12 to -16 inside WSG.",
+    "Winter Veil (game_event 2) is stopped so the Warsong Gulch queue starts stock map 489.",
     "Leaving WSG restores own-level amounts."
   ],
   "timeout_ms": 300000,
@@ -73,6 +74,12 @@
     {
       "action": "wait",
       "ms": 3000
+    },
+    {
+      "action": "game_event",
+      "label": "Winter Veil is stopped so the queue starts Warsong Gulch 489",
+      "event": 2,
+      "active": false
     },
     {
       "action": "specialization",
