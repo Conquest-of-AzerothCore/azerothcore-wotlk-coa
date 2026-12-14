@@ -49,6 +49,7 @@ still needs a fix note with the cause read, the narrowest change, a regression a
 | 2026-11-13, owner, through the mentor | Bone and Frozen Reliquaries (Q-mb-1) | Both items share the healing and mana potion cooldown (category 5004). The owner authorized the item SQL | "Ici pour moi il faudrait que ces sorts partagent leur CD avec les consommables eéquivalent style potion de soin et de mana par exemple" ("these should share their cooldown with the equivalent consumables, such as healing and mana potions") | Pending (fix note) |
 | 2026-11-18, owner | Command: Bonefreeze 504845 "Damage taken may end the effect" (#12435) | The stock cumulative damage cap (base health of the caster's level / 4.75), and all damage counts: 504845 gains the magic-negative taken proc flag | not recorded | [Necromancer ADR 0082](0082-bonefreeze-breaks-on-the-stock-damage-cap.md) |
 | 2026-11-18, owner | Undead stances (#12524) | The stances use the normal 1.5 s global cooldown, not 3 s | not recorded | [Necromancer ADR 0083](0083-undead-stances-use-the-normal-global-cooldown.md) |
+| 2026-12-14, owner | Runic Harvest 562210-562213 (#11819): aura on the Necromancer only, or on each Raised minion | Follow live: the aura goes on each Raised minion, one Runic Power gain per minion per tick, within the spell data's 20 yd radius; behaviour [341] "Runic Harvest (ticks)" goes from 10 to 20 | not recorded (option A of the decision page) | [Necromancer ADR 0084](0084-runic-harvest-drains-each-raised-minion-through-its-own-aura.md) |
 
 ## 3. Scope and tools
 

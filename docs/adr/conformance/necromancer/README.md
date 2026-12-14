@@ -63,6 +63,7 @@ class half is here, its tool half keeps the old number in `docs/adr/`.
 | [0081](0081-the-ghoul-mastery-snare-control-needs-an-undazed-ghoul.md) | - | The Ghoul Mastery snare control needs an undazed Ghoul | new |
 | [0082](0082-bonefreeze-breaks-on-the-stock-damage-cap.md) | - | Bonefreeze breaks on the stock damage cap | new, supersedes 0011 |
 | [0083](0083-undead-stances-use-the-normal-global-cooldown.md) | - | Undead stances use the normal global cooldown | new |
+| [0084](0084-runic-harvest-drains-each-raised-minion-through-its-own-aura.md) | - | Runic Harvest drains each Raised minion through its own aura within 20 yd | new |
 
 ## Re-auditable verdict set
 
