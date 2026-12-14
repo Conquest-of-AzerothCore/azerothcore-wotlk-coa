@@ -350,6 +350,7 @@ ACTIONS = {
     'ascension_dungeon_difficulty_packet': ({'actor', 'value'}, {'actor', 'value'}),
     'raid_difficulty_packet': ({'actor', 'value'}, {'actor', 'value'}),
     'console': ({'command'}, {'command', 'restore'}),
+    'arena_season': ({'active'}, {'active'}),
     'game_event': ({'event', 'active'}, {'event', 'active'}),
     'ping_enabled': ({'enabled'}, {'enabled'}),
     'placement_audit': ({'map'}, {'map', 'zone', 'tolerance', 'gameobject_types'}),
@@ -902,6 +903,7 @@ def validate(scenario, clock=REAL_CLOCK):
                     require(type(step['rejected']) is bool, f'{where}: rejected must be boolean')
         if action == 'game_event':
             number(step['event'], f'{where}.event', 1, 2**16 - 1, True)
+        if action in {'arena_season', 'game_event'}:
             require(type(step['active']) is bool, f'{where}: active must be boolean')
         if action == 'ping_enabled':
             require(type(step['enabled']) is bool, f'{where}: enabled must be boolean')

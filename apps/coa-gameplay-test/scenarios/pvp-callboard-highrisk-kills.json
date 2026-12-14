@@ -1,0 +1,964 @@
+{
+  "schema": 2,
+  "name": "Call Board PvP challenges: High-Risk Hunter and High-Risk Rampage count different High-Risk victims",
+  "contract": "High-Risk Hunter (101103) asks for honorable killing blows on 5 different players in High-Risk (credit 101005), High-Risk Rampage (101104) for 5 different High-Risk victims without dying (credit 101006). Both allow credit in an ordinary raid group and count only while killer and victim carry the High-Risk aura 1004019 in the open world. A victim is its account, so two characters of one account are one victim; a bot victim is its character. The victims are stored in the player setting core.hero_call_board_pvp, indices 2..6 for Hunter and 7..11 for Rampage. The killer's death clears the Rampage victims and keeps Hunter progress; a finished Rampage clears its victims. The victim outside High-Risk is flagged through War Mode (1004119) instead. A killing blow by a pet does not count: a Warlock's Imp kills a High-Risk player and the Warlock gains nothing. All fixtures are level 60 on opposite factions, so every killing blow is an honorable kill (Player::RewardHonor), which fires PLAYERHOOK_ON_HONORABLE_KILLING_BLOW.",
+  "timeout_ms": 600000,
+  "location": {
+    "map": 0,
+    "x": -9617.06,
+    "y": -288.949,
+    "z": 57.3053,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "k",
+      "race": 2,
+      "class": 1,
+      "level": 60,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    },
+    {
+      "id": "d",
+      "race": 2,
+      "class": 1,
+      "level": 60,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    },
+    {
+      "id": "a1",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "a1alt",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "account_of": "a1"
+    },
+    {
+      "id": "an",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "abot",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "bot": true
+    },
+    {
+      "id": "a2",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "a3",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "a4",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "ad",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "w",
+      "race": 2,
+      "class": 9,
+      "level": 60
+    },
+    {
+      "id": "ap",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let the fixture settle",
+      "ms": 2000
+    },
+    {
+      "action": "group",
+      "label": "Place both High-Risk quest holders in an ordinary raid",
+      "actor": "k",
+      "target": "d",
+      "raid": true
+    },
+    {
+      "action": "teleport",
+      "actor": "k",
+      "map": 0,
+      "x": -9614.06,
+      "y": -288.949,
+      "z": 57.3053,
+      "o": 3.14159
+    },
+    {
+      "action": "teleport",
+      "actor": "d",
+      "map": 0,
+      "x": -9605.06,
+      "y": -288.949,
+      "z": 57.3053,
+      "o": 3.14159
+    },
+    {
+      "action": "teleport",
+      "actor": "w",
+      "map": 0,
+      "x": -9596.06,
+      "y": -288.949,
+      "z": 57.3053,
+      "o": 3.14159
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "set_aura",
+      "actor": "k",
+      "spell": 1004019,
+      "stacks": 1
+    },
+    {
+      "action": "pvp",
+      "actor": "k",
+      "enabled": true
+    },
+    {
+      "action": "set_aura",
+      "actor": "d",
+      "spell": 1004019,
+      "stacks": 1
+    },
+    {
+      "action": "pvp",
+      "actor": "d",
+      "enabled": true
+    },
+    {
+      "action": "set_aura",
+      "actor": "a1",
+      "spell": 1004019,
+      "stacks": 1
+    },
+    {
+      "action": "pvp",
+      "actor": "a1",
+      "enabled": true
+    },
+    {
+      "action": "set_aura",
+      "actor": "a1alt",
+      "spell": 1004019,
+      "stacks": 1
+    },
+    {
+      "action": "pvp",
+      "actor": "a1alt",
+      "enabled": true
+    },
+    {
+      "action": "set_aura",
+      "label": "PvE Mode",
+      "actor": "an",
+      "spell": 9931032,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "War Mode",
+      "actor": "an",
+      "spell": 1004119,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "an",
+      "spell": 1004019,
+      "stacks": 0
+    },
+    {
+      "action": "pvp",
+      "actor": "an",
+      "enabled": true
+    },
+    {
+      "action": "set_aura",
+      "actor": "abot",
+      "spell": 1004019,
+      "stacks": 1
+    },
+    {
+      "action": "pvp",
+      "actor": "abot",
+      "enabled": true
+    },
+    {
+      "action": "set_aura",
+      "actor": "a2",
+      "spell": 1004019,
+      "stacks": 1
+    },
+    {
+      "action": "pvp",
+      "actor": "a2",
+      "enabled": true
+    },
+    {
+      "action": "set_aura",
+      "actor": "a3",
+      "spell": 1004019,
+      "stacks": 1
+    },
+    {
+      "action": "pvp",
+      "actor": "a3",
+      "enabled": true
+    },
+    {
+      "action": "set_aura",
+      "actor": "a4",
+      "spell": 1004019,
+      "stacks": 1
+    },
+    {
+      "action": "pvp",
+      "actor": "a4",
+      "enabled": true
+    },
+    {
+      "action": "set_aura",
+      "actor": "ad",
+      "spell": 1004019,
+      "stacks": 1
+    },
+    {
+      "action": "pvp",
+      "actor": "ad",
+      "enabled": true
+    },
+    {
+      "action": "set_aura",
+      "actor": "w",
+      "spell": 1004019,
+      "stacks": 1
+    },
+    {
+      "action": "pvp",
+      "actor": "w",
+      "enabled": true
+    },
+    {
+      "action": "set_aura",
+      "actor": "ap",
+      "spell": 1004019,
+      "stacks": 1
+    },
+    {
+      "action": "pvp",
+      "actor": "ap",
+      "enabled": true
+    },
+    {
+      "action": "prepare_quest",
+      "label": "k has High-Risk Hunter",
+      "actor": "k",
+      "quest": 101103,
+      "complete": false
+    },
+    {
+      "action": "prepare_quest",
+      "label": "k has High-Risk Rampage",
+      "actor": "k",
+      "quest": 101104,
+      "complete": false
+    },
+    {
+      "action": "prepare_quest",
+      "label": "d has High-Risk Hunter",
+      "actor": "d",
+      "quest": 101103,
+      "complete": false
+    },
+    {
+      "action": "prepare_quest",
+      "label": "d has High-Risk Rampage",
+      "actor": "d",
+      "quest": 101104,
+      "complete": false
+    },
+    {
+      "action": "prepare_quest",
+      "label": "w has High-Risk Hunter",
+      "actor": "w",
+      "quest": 101103,
+      "complete": false
+    },
+    {
+      "action": "prepare_quest",
+      "label": "w has High-Risk Rampage",
+      "actor": "w",
+      "quest": 101104,
+      "complete": false
+    },
+    {
+      "action": "learn",
+      "actor": "w",
+      "spell": 688
+    },
+    {
+      "action": "set_power",
+      "actor": "w",
+      "value": 2500
+    },
+    {
+      "action": "cast",
+      "label": "The Warlock summons an Imp",
+      "actor": "w",
+      "spell": 688,
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Imp is out",
+      "actor": "w",
+      "metric": "pet_entry",
+      "equals": 416,
+      "within_ms": 15000
+    },
+    {
+      "action": "teleport",
+      "actor": "ap",
+      "map": 0,
+      "x": -9597.56,
+      "y": -288.949,
+      "z": 57.3053,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "set_health",
+      "actor": "ap",
+      "value": 1
+    },
+    {
+      "action": "attack",
+      "label": "The Imp attacks a High-Risk player",
+      "actor": "w",
+      "target": "ap",
+      "pet": true
+    },
+    {
+      "action": "assert",
+      "label": "The Imp kills the High-Risk player",
+      "actor": "ap",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 15000
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "A pet's killing blow does not count for High-Risk Hunter",
+      "actor": "w",
+      "metric": "quest_objective_count",
+      "quest": 101103,
+      "index": 0,
+      "equals": 0,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "Rampage ignores a pet's killing blow",
+      "actor": "w",
+      "metric": "player_setting",
+      "source": "core.hero_call_board_pvp",
+      "index": 7,
+      "equals": 0
+    },
+    {
+      "action": "teleport",
+      "actor": "ad",
+      "map": 0,
+      "x": -9606.56,
+      "y": -288.949,
+      "z": 57.3053,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "set_health",
+      "actor": "ad",
+      "value": 1
+    },
+    {
+      "action": "attack",
+      "actor": "d",
+      "target": "ad"
+    },
+    {
+      "action": "assert",
+      "label": "d kills a High-Risk player",
+      "actor": "ad",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 15000
+    },
+    {
+      "action": "stop_attack",
+      "actor": "d"
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "The High-Risk kill counts for High-Risk Hunter",
+      "actor": "d",
+      "metric": "quest_objective_count",
+      "quest": 101103,
+      "index": 0,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "The Rampage holds the slain player",
+      "actor": "d",
+      "metric": "player_setting",
+      "source": "core.hero_call_board_pvp",
+      "index": 7,
+      "min": 1
+    },
+    {
+      "action": "assert",
+      "label": "Hunter stores the slain player before d dies",
+      "actor": "d",
+      "metric": "player_setting",
+      "source": "core.hero_call_board_pvp",
+      "index": 2,
+      "min": 1
+    },
+    {
+      "action": "snapshot",
+      "actor": "d",
+      "metric": "player_setting",
+      "source": "core.hero_call_board_pvp",
+      "index": 2,
+      "save_as": "hunter_victim"
+    },
+    {
+      "action": "die",
+      "label": "d dies",
+      "actor": "d"
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "Dying ends the Rampage",
+      "actor": "d",
+      "metric": "player_setting",
+      "source": "core.hero_call_board_pvp",
+      "index": 7,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Dying preserves the stored Hunter victim",
+      "actor": "d",
+      "metric": "player_setting",
+      "source": "core.hero_call_board_pvp",
+      "index": 2,
+      "relative_to": "hunter_victim",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Dying keeps High-Risk Hunter progress",
+      "actor": "d",
+      "metric": "quest_objective_count",
+      "quest": 101103,
+      "index": 0,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "Dying leaves no Rampage credit",
+      "actor": "d",
+      "metric": "quest_objective_count",
+      "quest": 101104,
+      "index": 0,
+      "equals": 0,
+      "within_ms": 2000
+    },
+    {
+      "action": "teleport",
+      "actor": "a1",
+      "map": 0,
+      "x": -9615.56,
+      "y": -288.949,
+      "z": 57.3053,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "set_health",
+      "actor": "a1",
+      "value": 1
+    },
+    {
+      "action": "attack",
+      "actor": "k",
+      "target": "a1"
+    },
+    {
+      "action": "assert",
+      "label": "k kills a1",
+      "actor": "a1",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 15000
+    },
+    {
+      "action": "stop_attack",
+      "actor": "k"
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "a1 counts for High-Risk Hunter",
+      "actor": "k",
+      "metric": "quest_objective_count",
+      "quest": 101103,
+      "index": 0,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "Hunter holds a1's account",
+      "actor": "k",
+      "metric": "player_setting",
+      "source": "core.hero_call_board_pvp",
+      "index": 2,
+      "min": 1
+    },
+    {
+      "action": "assert",
+      "label": "Rampage holds a1's account",
+      "actor": "k",
+      "metric": "player_setting",
+      "source": "core.hero_call_board_pvp",
+      "index": 7,
+      "min": 1
+    },
+    {
+      "action": "teleport",
+      "actor": "a1alt",
+      "map": 0,
+      "x": -9615.56,
+      "y": -288.949,
+      "z": 57.3053,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "set_health",
+      "actor": "a1alt",
+      "value": 1
+    },
+    {
+      "action": "attack",
+      "actor": "k",
+      "target": "a1alt"
+    },
+    {
+      "action": "assert",
+      "label": "k kills a1's other character",
+      "actor": "a1alt",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 15000
+    },
+    {
+      "action": "stop_attack",
+      "actor": "k"
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "Another character of the same account is the same victim",
+      "actor": "k",
+      "metric": "quest_objective_count",
+      "quest": 101103,
+      "index": 0,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "Hunter stores no second key for the same account",
+      "actor": "k",
+      "metric": "player_setting",
+      "source": "core.hero_call_board_pvp",
+      "index": 3,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Rampage stores no second key for the same account",
+      "actor": "k",
+      "metric": "player_setting",
+      "source": "core.hero_call_board_pvp",
+      "index": 8,
+      "equals": 0
+    },
+    {
+      "action": "teleport",
+      "actor": "an",
+      "map": 0,
+      "x": -9615.56,
+      "y": -288.949,
+      "z": 57.3053,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "set_health",
+      "actor": "an",
+      "value": 1
+    },
+    {
+      "action": "attack",
+      "actor": "k",
+      "target": "an"
+    },
+    {
+      "action": "assert",
+      "label": "k kills a player outside High-Risk",
+      "actor": "an",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 15000
+    },
+    {
+      "action": "stop_attack",
+      "actor": "k"
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "A victim outside High-Risk does not count",
+      "actor": "k",
+      "metric": "quest_objective_count",
+      "quest": 101103,
+      "index": 0,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "Rampage ignores a victim outside High-Risk",
+      "actor": "k",
+      "metric": "player_setting",
+      "source": "core.hero_call_board_pvp",
+      "index": 8,
+      "equals": 0
+    },
+    {
+      "action": "teleport",
+      "actor": "abot",
+      "map": 0,
+      "x": -9615.56,
+      "y": -288.949,
+      "z": 57.3053,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "set_health",
+      "actor": "abot",
+      "value": 1
+    },
+    {
+      "action": "attack",
+      "actor": "k",
+      "target": "abot"
+    },
+    {
+      "action": "assert",
+      "label": "k kills a High-Risk bot",
+      "actor": "abot",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 15000
+    },
+    {
+      "action": "stop_attack",
+      "actor": "k"
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "A bot victim counts",
+      "actor": "k",
+      "metric": "quest_objective_count",
+      "quest": 101103,
+      "index": 0,
+      "equals": 2,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "Rampage holds the bot",
+      "actor": "k",
+      "metric": "player_setting",
+      "source": "core.hero_call_board_pvp",
+      "index": 8,
+      "min": 1
+    },
+    {
+      "action": "teleport",
+      "actor": "a2",
+      "map": 0,
+      "x": -9615.56,
+      "y": -288.949,
+      "z": 57.3053,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "set_health",
+      "actor": "a2",
+      "value": 1
+    },
+    {
+      "action": "attack",
+      "actor": "k",
+      "target": "a2"
+    },
+    {
+      "action": "assert",
+      "label": "k kills a2",
+      "actor": "a2",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 15000
+    },
+    {
+      "action": "stop_attack",
+      "actor": "k"
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "a2 counts",
+      "actor": "k",
+      "metric": "quest_objective_count",
+      "quest": 101103,
+      "index": 0,
+      "equals": 3,
+      "within_ms": 2000
+    },
+    {
+      "action": "teleport",
+      "actor": "a3",
+      "map": 0,
+      "x": -9615.56,
+      "y": -288.949,
+      "z": 57.3053,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "set_health",
+      "actor": "a3",
+      "value": 1
+    },
+    {
+      "action": "attack",
+      "actor": "k",
+      "target": "a3"
+    },
+    {
+      "action": "assert",
+      "label": "k kills a3",
+      "actor": "a3",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 15000
+    },
+    {
+      "action": "stop_attack",
+      "actor": "k"
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "a3 counts",
+      "actor": "k",
+      "metric": "quest_objective_count",
+      "quest": 101103,
+      "index": 0,
+      "equals": 4,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "Four kills are not a Rampage yet",
+      "actor": "k",
+      "metric": "quest_objective_count",
+      "quest": 101104,
+      "index": 0,
+      "equals": 0,
+      "within_ms": 2000
+    },
+    {
+      "action": "teleport",
+      "actor": "a4",
+      "map": 0,
+      "x": -9615.56,
+      "y": -288.949,
+      "z": 57.3053,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "set_health",
+      "actor": "a4",
+      "value": 1
+    },
+    {
+      "action": "attack",
+      "actor": "k",
+      "target": "a4"
+    },
+    {
+      "action": "assert",
+      "label": "k kills a4",
+      "actor": "a4",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 15000
+    },
+    {
+      "action": "stop_attack",
+      "actor": "k"
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "Five different High-Risk victims complete High-Risk Hunter",
+      "actor": "k",
+      "metric": "quest_objective_count",
+      "quest": 101103,
+      "index": 0,
+      "equals": 5,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "High-Risk Hunter is ready to turn in",
+      "actor": "k",
+      "metric": "quest_status",
+      "quest": 101103,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "Five victims without dying complete High-Risk Rampage",
+      "actor": "k",
+      "metric": "quest_objective_count",
+      "quest": 101104,
+      "index": 0,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "The completed Rampage clears its victims",
+      "actor": "k",
+      "metric": "player_setting",
+      "source": "core.hero_call_board_pvp",
+      "index": 7,
+      "equals": 0
+    }
+  ]
+}

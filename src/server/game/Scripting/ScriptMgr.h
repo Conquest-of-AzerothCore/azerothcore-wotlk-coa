@@ -345,7 +345,7 @@ public: /* PlayerScript */
     uint8 GetMaxAllowedLevel(Player* player);
     bool OnPlayerHasNoBonusExperience(Player* player);
     bool OnPlayerHoldsTankOrHealerRole(Player const* player);
-    void OnPlayerHonorableKillingBlow(Player* killer, Player* victim);
+    void OnPlayerHonorableKillingBlow(Player* killer, Player* victim, bool directPlayerKill);
     bool OnPlayerReputationChange(Player* player, uint32 factionID, int32& standing, bool incremental);
     void OnPlayerReputationRankChange(Player* player, uint32 factionID, ReputationRank newRank, ReputationRank oldRank, bool increased);
     void OnPlayerGiveReputation(Player* player, int32 factionID, float& amount, ReputationSource repSource);

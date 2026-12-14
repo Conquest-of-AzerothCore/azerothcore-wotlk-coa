@@ -188,9 +188,9 @@ bool ScriptMgr::OnPlayerHoldsTankOrHealerRole(Player const* player)
         script->OnPlayerHoldsTankOrHealerRole(player));
 }
 
-void ScriptMgr::OnPlayerHonorableKillingBlow(Player* killer, Player* victim)
+void ScriptMgr::OnPlayerHonorableKillingBlow(Player* killer, Player* victim, bool directPlayerKill)
 {
-    CALL_ENABLED_HOOKS(PlayerScript, PLAYERHOOK_ON_HONORABLE_KILLING_BLOW, script->OnPlayerHonorableKillingBlow(killer, victim));
+    CALL_ENABLED_HOOKS(PlayerScript, PLAYERHOOK_ON_HONORABLE_KILLING_BLOW, script->OnPlayerHonorableKillingBlow(killer, victim, directPlayerKill));
 }
 
 bool ScriptMgr::OnPlayerReputationChange(Player* player, uint32 factionID, int32& standing, bool incremental)

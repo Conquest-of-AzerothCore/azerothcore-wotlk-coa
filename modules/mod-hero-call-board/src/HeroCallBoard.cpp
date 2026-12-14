@@ -584,8 +584,16 @@ public:
     }
 };
 
+bool IsHeroCallBoardEnabled()
+{
+    return enabled.load();
+}
+
+void AddHeroCallBoardPvpChallengeScripts();
+
 void AddHeroCallBoardScripts()
 {
+    AddHeroCallBoardPvpChallengeScripts();
     new go_hero_call_board();
     new HeroCallBoardPlayers();
     new HeroCallBoardBattlegrounds();

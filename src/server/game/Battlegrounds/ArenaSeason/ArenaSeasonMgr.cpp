@@ -180,14 +180,15 @@ void ArenaSeasonMgr::ChangeCurrentSeason(uint8 season)
     BroadcastUpdatedWorldState();
 }
 
-void ArenaSeasonMgr::SetSeasonState(ArenaSeasonState state)
+void ArenaSeasonMgr::SetSeasonState(ArenaSeasonState state, bool persist)
 {
     if (_currentSeasonState == state)
         return;
 
     _currentSeasonState = state;
 
-    CharacterDatabase.Execute("UPDATE active_arena_season SET season_state = {}", _currentSeasonState);
+    if (persist)
+        CharacterDatabase.Execute("UPDATE active_arena_season SET season_state = {}", _currentSeasonState);
 
     BroadcastUpdatedWorldState();
 }

@@ -16180,7 +16180,7 @@ void Unit::Kill(Unit* killer, Unit* victim, bool durabilityLoss, WeaponAttackTyp
         }
 
     if (player && victim->IsPlayer() && player->GetUInt32Value(PLAYER_FIELD_LIFETIME_HONORABLE_KILLS) > killerHonorableKills)
-        sScriptMgr->OnPlayerHonorableKillingBlow(player, victim->ToPlayer());
+        sScriptMgr->OnPlayerHonorableKillingBlow(player, victim->ToPlayer(), killer == player);
 
     // achievement stuff
     if (killer && victim->IsPlayer())

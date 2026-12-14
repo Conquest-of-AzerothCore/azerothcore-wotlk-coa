@@ -1,0 +1,251 @@
+{
+  "schema": 1,
+  "name": "Hero's Call Board: PvP challenges sit on the PvP tab and High-Risk challenges on the High-Risk tab",
+  "contract": "At the Stormwind Hero's Call Board (402000) a level-60 hero's PvP Quests category lists the PvP challenges 101100 (Battlefield Reaper), 101101 (Know Your Enemy), 101102 (Unbroken Banner) and the skirmish Proving Grounds dailies 865003 and 866001, but not the High-Risk challenges 101103 and 101104. With the High-Risk ruleset aura 1004019 the board adds a fourth category; 101103 and 101104 are listed there and still not under PvP, and the ordinary PvP offers stay visible under PvP, and 101100, 101101 and 101102 are not on the High-Risk tab.",
+  "timeout_ms": 120000,
+  "players": [
+    {
+      "id": "hero",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "location": {
+    "map": 0,
+    "x": -8822.9,
+    "y": 628.4,
+    "z": 93.8,
+    "o": 2.4
+  },
+  "steps": [
+    {
+      "action": "set_phase",
+      "label": "Join the world phase the board is spawned in",
+      "actor": "hero",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "label": "Let the Stormwind board's grid load",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "The Hero's Call Board is within reach",
+      "actor": "hero",
+      "metric": "nearby_gameobject_count",
+      "entry": 402000,
+      "equals": 1
+    },
+    {
+      "action": "use_nearby_gameobject",
+      "label": "Click the board",
+      "actor": "hero",
+      "entry": 402000
+    },
+    {
+      "action": "assert",
+      "label": "The board answers with its three categories",
+      "actor": "hero",
+      "metric": "gossip_options",
+      "equals": 3
+    },
+    {
+      "action": "gossip_select",
+      "label": "Choose PvP Quests",
+      "actor": "hero",
+      "option": 2
+    },
+    {
+      "action": "assert",
+      "label": "PvP lists quest 101100",
+      "actor": "hero",
+      "metric": "quest_menu_has",
+      "quest": 101100,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "PvP lists quest 101101",
+      "actor": "hero",
+      "metric": "quest_menu_has",
+      "quest": 101101,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "PvP lists quest 101102",
+      "actor": "hero",
+      "metric": "quest_menu_has",
+      "quest": 101102,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "PvP lists quest 865003",
+      "actor": "hero",
+      "metric": "quest_menu_has",
+      "quest": 865003,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "PvP lists quest 866001",
+      "actor": "hero",
+      "metric": "quest_menu_has",
+      "quest": 866001,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "High-Risk quest 101103 is not offered without the ruleset",
+      "actor": "hero",
+      "metric": "quest_menu_has",
+      "quest": 101103,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "High-Risk quest 101104 is not offered without the ruleset",
+      "actor": "hero",
+      "metric": "quest_menu_has",
+      "quest": 101104,
+      "equals": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "Take the High-Risk ruleset",
+      "actor": "hero",
+      "spell": 1004019,
+      "stacks": 1
+    },
+    {
+      "action": "use_nearby_gameobject",
+      "label": "Click the board again",
+      "actor": "hero",
+      "entry": 402000
+    },
+    {
+      "action": "assert",
+      "label": "The board adds the High-Risk category",
+      "actor": "hero",
+      "metric": "gossip_options",
+      "equals": 4
+    },
+    {
+      "action": "gossip_select",
+      "label": "Choose PvP Quests as a High-Risk hero",
+      "actor": "hero",
+      "option": 2
+    },
+    {
+      "action": "assert",
+      "label": "PvP still lists quest 101100 with High-Risk active",
+      "actor": "hero",
+      "metric": "quest_menu_has",
+      "quest": 101100,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "PvP still lists quest 101101 with High-Risk active",
+      "actor": "hero",
+      "metric": "quest_menu_has",
+      "quest": 101101,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "PvP still lists quest 101102 with High-Risk active",
+      "actor": "hero",
+      "metric": "quest_menu_has",
+      "quest": 101102,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "PvP still lists quest 865003 with High-Risk active",
+      "actor": "hero",
+      "metric": "quest_menu_has",
+      "quest": 865003,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "PvP still lists quest 866001 with High-Risk active",
+      "actor": "hero",
+      "metric": "quest_menu_has",
+      "quest": 866001,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "High-Risk quest 101103 stays off the PvP tab",
+      "actor": "hero",
+      "metric": "quest_menu_has",
+      "quest": 101103,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "High-Risk quest 101104 stays off the PvP tab",
+      "actor": "hero",
+      "metric": "quest_menu_has",
+      "quest": 101104,
+      "equals": 0
+    },
+    {
+      "action": "gossip_select",
+      "label": "Return",
+      "actor": "hero",
+      "option": 0
+    },
+    {
+      "action": "gossip_select",
+      "label": "Choose High-Risk Quests",
+      "actor": "hero",
+      "option": 3
+    },
+    {
+      "action": "assert",
+      "label": "The High-Risk tab lists quest 101103",
+      "actor": "hero",
+      "metric": "quest_menu_has",
+      "quest": 101103,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The High-Risk tab lists quest 101104",
+      "actor": "hero",
+      "metric": "quest_menu_has",
+      "quest": 101104,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The High-Risk tab omits quest 101100",
+      "actor": "hero",
+      "metric": "quest_menu_has",
+      "quest": 101100,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "The High-Risk tab omits quest 101101",
+      "actor": "hero",
+      "metric": "quest_menu_has",
+      "quest": 101101,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "The High-Risk tab omits quest 101102",
+      "actor": "hero",
+      "metric": "quest_menu_has",
+      "quest": 101102,
+      "equals": 0
+    }
+  ]
+}
