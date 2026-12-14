@@ -8,7 +8,9 @@
     "StartRecoveryTime 1000, so it starts the Guardian global cooldown, and its tooltip gives 2 charges with a",
     "6 second recharge. A first Reprisal starts the global cooldown; a second Reprisal spends the second charge",
     "and must hit the target while that global cooldown is still running, instead of failing as not ready or",
-    "waiting in the queue."
+    "waiting in the queue. The step before that cast reads at least 500 ms of the first global cooldown left, more",
+    "than the 400 ms spell queue window, so a queued cast could not hit within the 300 ms the scenario allows. Both",
+    "charges then recover through the 6 second recharge with no fixture help."
   ],
   "timeout_ms": 60000,
   "players": [
@@ -43,6 +45,10 @@
       "actor": "knight", "spell": 504885, "stacks": 1
     },
     { "action": "snapshot", "actor": "target", "metric": "health", "save_as": "health_before_second" },
+    {
+      "action": "assert", "label": "SETUP: 500 ms or more of the first global cooldown remain a step before the cast",
+      "actor": "knight", "metric": "global_cooldown_ms", "spell": 800316, "min": 500
+    },
     { "action": "cast", "actor": "knight", "spell": 800316, "target": "target" },
     {
       "action": "assert", "label": "DISCRIMINATING: the second Reprisal is not refused during the global cooldown",
@@ -55,6 +61,19 @@
     {
       "action": "assert", "label": "The second Reprisal spent the second charge",
       "actor": "knight", "metric": "spell_charges", "spell": 800316, "equals": 0
+    },
+    { "action": "wait", "label": "Stay inside the 6 second recharge of the first charge", "ms": 4500 },
+    {
+      "action": "assert", "label": "No charge returns before the 6 second recharge",
+      "actor": "knight", "metric": "spell_charges", "spell": 800316, "equals": 0
+    },
+    {
+      "action": "assert", "label": "The first charge returns by its 6 second recharge",
+      "actor": "knight", "metric": "spell_charges", "spell": 800316, "equals": 1, "within_ms": 2000
+    },
+    {
+      "action": "assert", "label": "The second charge returns by the next 6 second recharge",
+      "actor": "knight", "metric": "spell_charges", "spell": 800316, "equals": 2, "within_ms": 7000
     }
   ]
 }
