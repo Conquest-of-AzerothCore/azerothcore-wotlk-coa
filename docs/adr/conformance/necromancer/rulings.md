@@ -28,6 +28,7 @@ still needs a fix note with the cause read, the narrowest change, a regression a
 | 2026-11-13, owner, through the mentor | Heartchill (Q-rb-1) | The engine convention x1.8 | not recorded | No ADR found |
 | 2026-11-13, owner, through the mentor | Frost Runes 705750 (Q-mb-3; claim 191.0) | Keep the server's 5% (705750's own chance); the text's $706473h token (15%, Death Runes) becomes 705750's own chance. Live players proc at about 3.4% per magic hit | not recorded | No ADR found |
 | 2026-11-13, owner, through the mentor | Ghoul healing done -30% (Q-a1-6; claims 64, 67) | Keep 805290 Effect[1] (-30%); the texts of Raise: Ghoul's auto-attack heal and the Command heal state 70% of the current values (G-8). No heal curve: the owner first chose to remove the -30%, then reversed it (G-43) | "si c'est pour un niveau 60 pourquoi pas, on garde le -30%" ("for level 60, why not, we keep the -30%") | No ADR found |
+| 2026-12-14, owner | Mindless Fury 805674 (#15657, claim 2): 1% or 10% haste per stack | Keep the buff's 10% spell haste per stack (805786 Effect[1]); the talent text moves from $805786s1 to $805786s2 and the buff text from $w1 to $w2 | not recorded (option A of the decision page) | No ADR found |
 
 ## 2. Server changes ruled by the owner
 
