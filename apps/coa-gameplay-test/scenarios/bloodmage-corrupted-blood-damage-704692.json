@@ -20,7 +20,7 @@
       "entry": 6,
       "level": 60,
       "health": 1000000,
-      "distance": 5
+      "distance": 3
     },
     {
       "id": "dummy",
@@ -28,7 +28,7 @@
       "entry": 36,
       "level": 60,
       "health": 1000000,
-      "distance": 5
+      "distance": 3
     }
   ],
   "steps": [
@@ -134,7 +134,7 @@
     },
     {
       "action": "wait",
-      "ms": 1600
+      "ms": 2500
     },
     {
       "action": "set_power",
@@ -150,7 +150,7 @@
     },
     {
       "action": "wait",
-      "ms": 1600
+      "ms": 2500
     },
     {
       "action": "set_power",
@@ -166,7 +166,7 @@
     },
     {
       "action": "wait",
-      "ms": 1600
+      "ms": 2500
     },
     {
       "action": "set_power",
@@ -182,7 +182,7 @@
     },
     {
       "action": "wait",
-      "ms": 1600
+      "ms": 2500
     },
     {
       "action": "set_power",
@@ -198,7 +198,7 @@
     },
     {
       "action": "wait",
-      "ms": 1600
+      "ms": 2500
     },
     {
       "action": "set_power",
@@ -235,7 +235,7 @@
     },
     {
       "action": "wait",
-      "ms": 1600
+      "ms": 2500
     },
     {
       "action": "set_power",
@@ -251,7 +251,7 @@
     },
     {
       "action": "wait",
-      "ms": 1600
+      "ms": 2500
     },
     {
       "action": "set_power",
@@ -267,7 +267,7 @@
     },
     {
       "action": "wait",
-      "ms": 1600
+      "ms": 2500
     },
     {
       "action": "set_power",
@@ -283,7 +283,7 @@
     },
     {
       "action": "wait",
-      "ms": 1600
+      "ms": 2500
     },
     {
       "action": "set_power",
@@ -299,7 +299,7 @@
     },
     {
       "action": "wait",
-      "ms": 1600
+      "ms": 2500
     },
     {
       "action": "set_power",
