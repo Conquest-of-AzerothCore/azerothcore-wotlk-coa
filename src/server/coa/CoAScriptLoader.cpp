@@ -369,7 +369,6 @@ void AddSC_AscensionPrimalistMountainFury();
 void AddSC_AscensionPrimalistBoulder();
 void AddSC_AscensionPrimalistMagmaFissure();
 void AddSC_AscensionPrimalistUrsoc();
-void AddSC_AscensionPrimalistTorn();
 void AddSC_AscensionPrimalistRexxarMight();
 void AddSC_AscensionPrimalistMineralization();
 void AddSC_AscensionPrimalistLifeSpirit();
@@ -701,7 +700,6 @@ void AddCoAScripts()
     AddSC_AscensionPrimalistBoulder();
     AddSC_AscensionPrimalistMagmaFissure();
     AddSC_AscensionPrimalistUrsoc();
-    AddSC_AscensionPrimalistTorn();
     AddSC_AscensionPrimalistRexxarMight();
     AddSC_AscensionPrimalistMineralization();
     AddSC_AscensionPrimalistLifeSpirit();

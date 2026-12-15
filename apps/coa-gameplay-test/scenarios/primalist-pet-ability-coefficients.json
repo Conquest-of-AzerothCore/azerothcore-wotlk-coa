@@ -1,0 +1,290 @@
+{
+  "schema": 1,
+  "name": "Primalist pet: family abilities scale with the pet's attack power like Bite",
+  "contract": [
+    "Owner ruling 2026-12-15 (Primalist ADR 0023): a Primalist pet's damaging family abilities keep the strength",
+    "they have relative to Bite for hunter pets, with Bite at 23.3% of the pet's attack power. Abilities on 7% pet",
+    "attack power in spell_bonus_data (Claw, Bite, Smack, Gore, Swipe, ...) gain the other 16.3%; Rake's 1.75%",
+    "gains 4.08%; abilities on pet spell power gain 0.7 x their stock spell power coefficient as pet attack power",
+    "(Lightning Breath 0.333 -> 23.3%, Poison Spit ticks 0.067 -> 4.69%). Hunter pets keep the stock values.",
+    "AscensionPrimalistTalents.cpp adds the bonus to the effect base value for Primalist owners only. +10000 owner",
+    "melee attack power (Heaven's Blessing 18787 forced to 10000) raises the pet's attack power by 5700 (57%,",
+    "truncated totals 5699 to 5701), so the rank-1 base values rise by: Claw 16827, Bite 17253 and Gore 35290 0.163",
+    "x 5700 = 929.1 ([925, 934] after both 1-3 rolls); Lightning Breath 24844 0.233 x 5700 = 1328.1 ([1324, 1333]);",
+    "Poison Spit 35387 tick 0.0469 x 5700 = 267.2 ([263, 272]); Rake 59881 tick (effect 1, no roll) 0.0408 x 5700 =",
+    "232.3 ([230, 235]). Savage Rend's bleed has no stock scaling; the owner gave it the hit's 23.3% over its three",
+    "ticks, so the rank-1 tick (50498 effect 1, no roll) rises by 0.0777 x 5700 = 442.7 ([440, 446]). Pin 50245,",
+    "whose tick has no stock scaling, stays within its own roll ([-2, 2])."
+  ],
+  "timeout_ms": 120000,
+  "players": [
+    {
+      "id": "primalist",
+      "race": 1,
+      "class": 31,
+      "level": 60
+    }
+  ],
+  "creatures": [
+    {
+      "id": "beast",
+      "owner": "primalist",
+      "entry": 1188,
+      "level": 60,
+      "health": 100000,
+      "distance": 5
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let login hooks settle",
+      "ms": 3000
+    },
+    {
+      "action": "specialization",
+      "actor": "primalist",
+      "id": 59
+    },
+    {
+      "action": "learn",
+      "actor": "primalist",
+      "spell": 574301
+    },
+    {
+      "action": "cast",
+      "label": "Harness the animal spirit",
+      "actor": "primalist",
+      "spell": 574301,
+      "target": "beast"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the tamed pet is out",
+      "actor": "primalist",
+      "metric": "pet_entry",
+      "equals": 1188,
+      "within_ms": 24000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the pet wears Hunter Pet Scaling 01",
+      "actor": "primalist",
+      "metric": "pet_aura_stacks",
+      "spell": 34902,
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "wait",
+      "label": "Let the two-second scaling refresh settle",
+      "ms": 2500
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "attack_power",
+      "save_as": "base_owner_ap"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "pet_attack_power",
+      "save_as": "base_pet_ap"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_effect_value",
+      "spell": 16827,
+      "effect": 0,
+      "pet": true,
+      "save_as": "base_claw"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_effect_value",
+      "spell": 17253,
+      "effect": 0,
+      "pet": true,
+      "save_as": "base_bite"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_effect_value",
+      "spell": 35290,
+      "effect": 0,
+      "pet": true,
+      "save_as": "base_gore"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_effect_value",
+      "spell": 24844,
+      "effect": 0,
+      "pet": true,
+      "save_as": "base_lightning"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_effect_value",
+      "spell": 35387,
+      "effect": 0,
+      "pet": true,
+      "save_as": "base_poison_spit"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_effect_value",
+      "spell": 59881,
+      "effect": 1,
+      "pet": true,
+      "save_as": "base_rake_tick"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_effect_value",
+      "spell": 50498,
+      "effect": 1,
+      "pet": true,
+      "save_as": "base_savage_rend_tick"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_effect_value",
+      "spell": 50245,
+      "effect": 1,
+      "pet": true,
+      "save_as": "base_pin_tick"
+    },
+    {
+      "action": "set_aura",
+      "actor": "primalist",
+      "spell": 18787,
+      "stacks": 1,
+      "amount": 10000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: 18787 raises the owner's melee attack power by 10000",
+      "actor": "primalist",
+      "metric": "attack_power",
+      "relative_to": "base_owner_ap",
+      "equals": 10000,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the pet gains 57% of it as attack power",
+      "actor": "primalist",
+      "metric": "pet_attack_power",
+      "relative_to": "base_pet_ap",
+      "min": 5699,
+      "max": 5701,
+      "within_ms": 4500
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: Claw gains 16.3% of the pet's added attack power",
+      "actor": "primalist",
+      "metric": "spell_effect_value",
+      "spell": 16827,
+      "effect": 0,
+      "pet": true,
+      "relative_to": "base_claw",
+      "min": 925,
+      "max": 934
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: Bite gains 16.3% of the pet's added attack power",
+      "actor": "primalist",
+      "metric": "spell_effect_value",
+      "spell": 17253,
+      "effect": 0,
+      "pet": true,
+      "relative_to": "base_bite",
+      "min": 925,
+      "max": 934
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: Gore gains 16.3% of the pet's added attack power",
+      "actor": "primalist",
+      "metric": "spell_effect_value",
+      "spell": 35290,
+      "effect": 0,
+      "pet": true,
+      "relative_to": "base_gore",
+      "min": 925,
+      "max": 934
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: Lightning Breath gains 23.3% of the pet's added attack power",
+      "actor": "primalist",
+      "metric": "spell_effect_value",
+      "spell": 24844,
+      "effect": 0,
+      "pet": true,
+      "relative_to": "base_lightning",
+      "min": 1324,
+      "max": 1333
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: Poison Spit ticks gain 4.69% of the pet's added attack power",
+      "actor": "primalist",
+      "metric": "spell_effect_value",
+      "spell": 35387,
+      "effect": 0,
+      "pet": true,
+      "relative_to": "base_poison_spit",
+      "min": 263,
+      "max": 272
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: Rake ticks gain 4.08% of the pet's added attack power",
+      "actor": "primalist",
+      "metric": "spell_effect_value",
+      "spell": 59881,
+      "effect": 1,
+      "pet": true,
+      "relative_to": "base_rake_tick",
+      "min": 230,
+      "max": 235
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: Savage Rend bleed ticks gain 7.77% of the pet's added attack power",
+      "actor": "primalist",
+      "metric": "spell_effect_value",
+      "spell": 50498,
+      "effect": 1,
+      "pet": true,
+      "relative_to": "base_savage_rend_tick",
+      "min": 440,
+      "max": 446
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Pin ticks, unscaled for hunter pets, stay unscaled",
+      "actor": "primalist",
+      "metric": "spell_effect_value",
+      "spell": 50245,
+      "effect": 1,
+      "pet": true,
+      "relative_to": "base_pin_tick",
+      "min": -2,
+      "max": 2
+    }
+  ]
+}

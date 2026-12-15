@@ -436,7 +436,8 @@ class spell_greench_blizzard : public AuraScript
 
     void Register() override
     {
-        DoEffectCalcAmount += AuraEffectCalcAmountFn(spell_greench_blizzard::CalculateAmount, EFFECT_0, SPELL_AURA_PERIODIC_DAMAGE_PERCENT);
+        DoEffectCalcAmount += AuraEffectCalcAmountFn(spell_greench_blizzard::CalculateAmount, EFFECT_0,
+            SPELL_AURA_PERIODIC_DAMAGE_PERCENT);
     }
 };
 

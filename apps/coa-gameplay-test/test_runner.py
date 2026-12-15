@@ -208,6 +208,22 @@ class RunnerTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'in_container only applies'):
             run.validate(scenario)
 
+    def test_item_loot_items_is_a_non_empty_list_of_entries(self):
+        step = {'action': 'assert', 'actor': 'caster', 'metric': 'item_loot_item_rate', 'entry': 9426001, 'equals': 0}
+        scenario = copy.deepcopy(self.scenario)
+        scenario['steps'].append({**step, 'items': [9426002, 173178]})
+        self.assertIs(run.validate(scenario), scenario)
+        for items, message in (([], 'items must be a non-empty list'), ('9426002', 'items must be a non-empty list'),
+                               ([0], r'items\[0\]')):
+            scenario = copy.deepcopy(self.scenario)
+            scenario['steps'].append({**step, 'items': items})
+            with self.assertRaisesRegex(ValueError, message):
+                run.validate(scenario)
+        scenario = copy.deepcopy(self.scenario)
+        scenario['steps'].append({**step, 'item': 9426002, 'items': [173178]})
+        with self.assertRaisesRegex(ValueError, 'item or items, not both'):
+            run.validate(scenario)
+
     def test_collect_loot_all_is_a_boolean(self):
         for value in (True, False):
             scenario = copy.deepcopy(self.scenario)

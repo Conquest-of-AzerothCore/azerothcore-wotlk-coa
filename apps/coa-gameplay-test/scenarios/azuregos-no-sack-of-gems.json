@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "name": "Azuregos no longer drops the Sack of Gems",
+  "contract": [
+    "Azuregos (6109 and his boss-map copy 64601) keeps his other epics but never rolls the Sack of Gems (11938)."
+  ],
+  "timeout_ms": 60000,
+  "players": [
+    {
+      "id": "opener",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: another epic of his table still drops (Puissant Cape)",
+      "actor": "opener",
+      "metric": "creature_loot_item_rate",
+      "entry": 64601,
+      "item": 18541,
+      "min": 0.1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the Relic Coffer still gives the Sack of Gems",
+      "actor": "opener",
+      "metric": "gameobject_loot_item_rate",
+      "entry": 11105,
+      "item": 11938,
+      "min": 0.01
+    },
+    {
+      "action": "assert",
+      "label": "The boss-map Azuregos never drops the Sack of Gems",
+      "actor": "opener",
+      "metric": "creature_loot_item_rate",
+      "entry": 64601,
+      "item": 11938,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "The open-world Azuregos never drops it either",
+      "actor": "opener",
+      "metric": "creature_loot_item_rate",
+      "entry": 6109,
+      "item": 11938,
+      "equals": 0
+    }
+  ]
+}

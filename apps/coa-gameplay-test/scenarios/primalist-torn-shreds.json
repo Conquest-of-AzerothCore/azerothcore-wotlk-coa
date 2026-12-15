@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "Primalist Torn to Shreds: bleed applications, cap, duration and AP scaling",
-  "contract": "Totemic Smash and Rylak's Bite apply a 12-second bleed capped at two stacks. The active tooltip promises its scaled base plus 4.5% AP across four three-second ticks. First/highest Smash ranks, nearby targets, unlearning and unrelated damage are checked; +100 AP affects each tick by 1-2 after integer rounding, and +72 SP adds no damage. Lower-rank casts explicitly unlearn higher weapon ranks first, then relearn the tested rank; the native cast path stays enabled. Rank fixtures remove the grant from all specs, including the tested lower rank, before relearning it to restore native active-rank selection. Measure the four-tick lifetime on a fresh highest-rank application after the stacking test expires.",
+  "contract": "Totemic Smash and Rylak's Bite apply a 12-second bleed capped at two stacks. Each three-second tick deals the tooltip's scaled base plus 4.5% AP, as the original CoA server did (owner ruling 2026-12-15, Primalist ADR 0023). First/highest Smash ranks, nearby targets, unlearning and unrelated damage are checked; +100 AP affects each tick by 4-5 after integer rounding, and +72 SP adds no damage. Lower-rank casts explicitly unlearn higher weapon ranks first, then relearn the tested rank; the native cast path stays enabled. Rank fixtures remove the grant from all specs, including the tested lower rank, before relearning it to restore native active-rank selection. Measure the four-tick lifetime on a fresh highest-rank application after the stacking test expires.",
   "timeout_ms": 150000,
   "players": [
     {
@@ -82,9 +82,9 @@
       "metric": "spell_effect_value",
       "spell": 560313,
       "effect": 0,
-      "min": 62,
-      "max": 63,
-      "label": "quarter_of_level_scaled_total"
+      "min": 248,
+      "max": 249,
+      "label": "level_scaled_tick"
     },
     {
       "action": "learn",
@@ -487,8 +487,8 @@
       "spell": 560313,
       "effect": 0,
       "relative_to": "one_stack",
-      "min": 1,
-      "max": 2
+      "min": 4,
+      "max": 5
     },
     {
       "action": "snapshot",
