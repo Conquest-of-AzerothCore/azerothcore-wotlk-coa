@@ -12866,7 +12866,9 @@ void Unit::UpdateSpeed(UnitMoveType mtype, bool forced)
     if (mtype == MOVE_RUN && !IsMounted())
         if (AuraEffect const* hellknight = GetAuraEffect(ASCENSION_SPELL_HELLKNIGHT, EFFECT_0))
             main_speed_mod = std::max(main_speed_mod, -hellknight->GetAmount());
-    if (IsPlayer() && IsMounted() && HasAura(1005000) && (mtype == MOVE_RUN || mtype == MOVE_FLIGHT))
+    // Crow's Spite (1005000) nullifies mounts and mount-like travel forms (Running Wild 800175, Ghost Form 561083).
+    if (IsPlayer() && HasAura(1005000) && (mtype == MOVE_RUN || mtype == MOVE_FLIGHT) &&
+        (IsMounted() || HasAura(800175) || HasAura(561083)))
     {
         main_speed_mod = 0;
         stack_bonus = 1.0f;
