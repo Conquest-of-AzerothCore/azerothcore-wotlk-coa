@@ -218,15 +218,15 @@
       "action": "wait",
       "label": "Let the last missile land before reading",
       "ms": 3000
+    },    {
+      "action": "snapshot", "label": "Uncorrupted Bloodbolt total",
+      "actor": "bloodmage", "metric": "spell_damage_total", "spell": 578305, "target": "dummy", "save_as": "t0"
     },
+    { "action": "set_health", "actor": "bloodmage", "value": 1500, "label": "Fund the refresh Torment" },
+    { "action": "cast", "label": "Refresh Corrupted Blood (45 s DBC duration) right before measuring", "actor": "bloodmage", "spell": 800772, "target": "humanoid" },
     {
-      "action": "snapshot",
-      "label": "Uncorrupted Bloodbolt total",
-      "actor": "bloodmage",
-      "metric": "spell_damage_total",
-      "spell": 578305,
-      "target": "dummy",
-      "save_as": "t0"
+      "action": "assert", "label": "SETUP: Corrupted Blood is freshly applied for the whole arm",
+      "actor": "humanoid", "metric": "aura", "spell": 532623, "caster": "bloodmage", "equals": 1, "within_ms": 5000
     },
     {
       "action": "set_power",
