@@ -1,0 +1,94 @@
+{
+  "schema": 1,
+  "name": "Worldforged Night Elf Crate rests on the Starfall Village barrow den floor instead of floating (#15849)",
+  "contract": "#15849 reported the Night Elf Crate pickup (gameobject entry 518566, guid 6941919, holds Lonely Gauntlets) in the barrow den under Starfall Village, Winterspring, floating in front of Grum Redbeard. The realm-map pass placed it at (7099.400, -3817.700) and 2026_09_23_06 gave it the client's recorded height 735.169 from a sighting 2.2 yd away; the den floor at the map spot is lower (Grum stands 2.4 yd away at 734.583, the reporter stood 1.8 yd away at 734.232). rev_20261215_15849 restores that sighting, first-pass row 6900706 (7097.170, -3817.950, 735.169). Expected: the crate stands at that spot, within 0.4 yd of the floor (the old spot was about 0.6 to 0.9 yd above it), and opens with loot.",
+  "timeout_ms": 60000,
+  "location": {
+    "map": 1,
+    "x": 7100.98,
+    "y": -3815.95,
+    "z": 734.6,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 2,
+      "class": 12,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the pickup is in the den",
+      "actor": "p",
+      "metric": "nearby_gameobject_count",
+      "entry": 518566,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the crate stands at its recorded sighting (7097.170, -3817.950, 735.169) instead of 2.2 yd away",
+      "actor": "p",
+      "metric": "spawn_distance",
+      "x": 7097.170,
+      "y": -3817.950,
+      "z": 735.169,
+      "max": 0.3,
+      "guid": 6941919,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the crate rests on the den floor instead of floating above it",
+      "actor": "p",
+      "metric": "spawn_ground_gap",
+      "min": -0.4,
+      "max": 0.4,
+      "guid": 6941919,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 642,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "p",
+      "spell": 3365,
+      "target_gameobject": 518566
+    },
+    {
+      "action": "wait",
+      "ms": 5500
+    },
+    {
+      "action": "assert",
+      "label": "the crate is within reach and opens",
+      "actor": "p",
+      "metric": "cast_failure",
+      "spell": 3365,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "its loot is shown",
+      "actor": "p",
+      "metric": "loot_count",
+      "min": 1,
+      "within_ms": 3000
+    }
+  ]
+}
