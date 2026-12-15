@@ -6,9 +6,11 @@
 #include "SpellInfo.h"
 #include "TaskScheduler.h"
 #include "UnitDefines.h"
+#include <array>
 #include <list>
 #include <map>
 #include <set>
+#include <vector>
 class Player;
 class Spell;
 class Unit;
@@ -23,6 +25,23 @@ constexpr uint32 BlazeRoot = 805500;
 constexpr uint32 BlazeHealingReduction = 806958;
 constexpr uint32 DeathFromAboveSoar = 520404;
 constexpr uint32 DeathFromAboveGround = 520403;
+constexpr uint32 FieryPassion = 560525;
+constexpr uint32 FieryPassionArea = 573277;
+constexpr std::array<uint32, 5> FieryPassionRoots = {800791, 805500, 680962, 706874, 520826};
+struct SpreadEffect
+{
+    struct Part
+    {
+        bool present = false;
+        int32 amount = 0, periodicTimer = 0;
+        float critChance = 0.0f, pctMods = 1.0f;
+    };
+    uint32 id = 0;
+    uint8 stacks = 0;
+    int32 maxDuration = 0, duration = 0;
+    std::array<uint64, 3> values{};
+    std::array<Part, MAX_SPELL_EFFECTS> parts{};
+};
 struct PyromancerState
 {
     EventMap timers;
@@ -34,6 +53,9 @@ struct PyromancerState
     float surgeRate = 0.0f;
     UnitMoveType surgeMove = MOVE_RUN;
     bool event = false, refreshing = false, invoking = false;
+    ObjectGuid fallen;
+    uint64 fallenAtMs = 0;
+    std::vector<SpreadEffect> fallenEffects;
 };
 Player* Owner(Unit const* unit);
 PyromancerState& State(Player* player);
@@ -63,6 +85,8 @@ void ExtendOwned(Player* player, Unit* target, uint32 root, uint32 milliseconds,
 void SyncBlazeHealingReduction(Player* player, Unit* target, Aura const* blaze);
 uint32 Burning(Player* player, Unit* target);
 void Spread(Player* player, Unit* source, std::initializer_list<uint32> roots, uint32 count, float radius = 10);
+void RememberFallenEffect(Player* player, Unit* fallen, Aura const* aura);
+void SpreadFieryPassion(Player* player, Unit* source);
 void Accumulate(Player* player, Unit* target, uint32 id, uint32 total);
 uint32 Remaining(Aura const* aura);
 void AspectChain(Player* player, Unit* target, uint32 copy, uint32 damage, uint32 remaining);

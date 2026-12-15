@@ -297,8 +297,7 @@ class pyromancer_spells : public AllSpellScript
                 !spell->GetScriptValue(560525))
             {
                 spell->SetScriptValue(560525, 1);
-                Spread(player, target, {800791, 805500, 680962, 706874, 520826}, 1,
-                       sSpellMgr->GetSpellInfo(573277)->Effects[0].CalcRadius(player));
+                SpreadFieryPassion(player, target);
             }
             if (Any(info, {800790, 800792, 801915}) && player->HasAura(807146))
                 if (Aura* fumes = target->GetAura(807224, player->GetGUID()))

@@ -367,6 +367,8 @@ class pyromancer_scaling : public UnitScript
             application->GetBase()->GetId() == DeathFromAboveSoar &&
             application->GetBase()->GetCasterGUID() == unit->GetGUID())
             unit->RemoveDynObject(DeathFromAboveGround);
+        if (unit && application && mode == AURA_REMOVE_BY_DEATH)
+            RememberFallenEffect(Owner(application->GetBase()->GetCaster()), unit, application->GetBase());
     }
     void OnPeriodicDamageResult(Unit*, Unit* caster, uint32 damage, SpellInfo const* info) override
     {
