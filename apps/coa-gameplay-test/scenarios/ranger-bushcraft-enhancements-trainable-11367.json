@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "name": "Bushcraft weapon and utility enhancements train without item-use buff prerequisites (#11367)",
+  "contract": "Four Bushcraft recipes (803865 Knotted Cord, 803866 Skinner's Grip, 803867 Twineweave Line, 803869 Rider's Harness) previously required consumable item-use buff spells (800274, 802809, 802601, 800270) that are not player spellbook abilities. Removing those four buff rows and setting prerequisite 0 in SpellbookOfferData and trainer_spell (TrainerId 900021) lets a level-45 Ranger train all four recipes directly from both the Book of Ascension (75115) and a class trainer (503410), while neither window lists the four item-use buff spells.",
+  "timeout_ms": 60000,
+  "players": [
+    { "id": "ranger", "race": 1, "class": 21, "level": 45 }
+  ],
+  "creatures": [
+    { "id": "book", "owner": "ranger", "entry": 75115, "distance": 2, "faction": 35 },
+    { "id": "trainer", "owner": "ranger", "entry": 503410, "distance": 3, "faction": 35 }
+  ],
+  "steps": [
+    { "action": "wait", "label": "settle login", "ms": 3000 },
+    { "action": "money", "actor": "ranger", "copper": 2000000 },
+
+    { "action": "gossip_hello", "label": "open Ranger Book of Ascension", "actor": "ranger", "target": "book" },
+    { "action": "assert", "actor": "ranger", "metric": "trainer_list_packets", "equals": 1, "within_ms": 2000 },
+    { "action": "assert", "label": "book omits 800270", "actor": "ranger", "metric": "trainer_window_state", "spell": 800270, "equals": -1 },
+    { "action": "assert", "label": "book omits 800274", "actor": "ranger", "metric": "trainer_window_state", "spell": 800274, "equals": -1 },
+    { "action": "assert", "label": "book omits 802601", "actor": "ranger", "metric": "trainer_window_state", "spell": 802601, "equals": -1 },
+    { "action": "assert", "label": "book omits 802809", "actor": "ranger", "metric": "trainer_window_state", "spell": 802809, "equals": -1 },
+    { "action": "assert", "label": "book lists 803865 available", "actor": "ranger", "metric": "trainer_window_state", "spell": 803865, "equals": 0 },
+    { "action": "assert", "label": "book lists 803865 with ReqAbility 0", "actor": "ranger", "metric": "trainer_window_ability", "spell": 803865, "equals": 0 },
+    { "action": "assert", "label": "book lists 803866 available", "actor": "ranger", "metric": "trainer_window_state", "spell": 803866, "equals": 0 },
+    { "action": "assert", "label": "book lists 803866 with ReqAbility 0", "actor": "ranger", "metric": "trainer_window_ability", "spell": 803866, "equals": 0 },
+    { "action": "assert", "label": "book lists 803867 available", "actor": "ranger", "metric": "trainer_window_state", "spell": 803867, "equals": 0 },
+    { "action": "assert", "label": "book lists 803867 with ReqAbility 0", "actor": "ranger", "metric": "trainer_window_ability", "spell": 803867, "equals": 0 },
+    { "action": "assert", "label": "book lists 803869 available", "actor": "ranger", "metric": "trainer_window_state", "spell": 803869, "equals": 0 },
+    { "action": "assert", "label": "book lists 803869 with ReqAbility 0", "actor": "ranger", "metric": "trainer_window_ability", "spell": 803869, "equals": 0 },
+
+    { "action": "gossip_hello", "label": "open Ranger class trainer", "actor": "ranger", "target": "trainer" },
+    { "action": "gossip_select", "label": "open trainer list", "actor": "ranger", "option": 0 },
+    { "action": "assert", "actor": "ranger", "metric": "trainer_list_packets", "equals": 2, "within_ms": 2000 },
+    { "action": "assert", "label": "trainer omits 800270", "actor": "ranger", "metric": "trainer_window_state", "spell": 800270, "equals": -1 },
+    { "action": "assert", "label": "trainer omits 800274", "actor": "ranger", "metric": "trainer_window_state", "spell": 800274, "equals": -1 },
+    { "action": "assert", "label": "trainer omits 802601", "actor": "ranger", "metric": "trainer_window_state", "spell": 802601, "equals": -1 },
+    { "action": "assert", "label": "trainer omits 802809", "actor": "ranger", "metric": "trainer_window_state", "spell": 802809, "equals": -1 },
+    { "action": "assert", "label": "trainer lists 803865 available", "actor": "ranger", "metric": "trainer_window_state", "spell": 803865, "equals": 0 },
+    { "action": "assert", "label": "trainer lists 803865 with ReqAbility 0", "actor": "ranger", "metric": "trainer_window_ability", "spell": 803865, "equals": 0 },
+    { "action": "assert", "label": "trainer lists 803866 available", "actor": "ranger", "metric": "trainer_window_state", "spell": 803866, "equals": 0 },
+    { "action": "assert", "label": "trainer lists 803866 with ReqAbility 0", "actor": "ranger", "metric": "trainer_window_ability", "spell": 803866, "equals": 0 },
+    { "action": "assert", "label": "trainer lists 803867 available", "actor": "ranger", "metric": "trainer_window_state", "spell": 803867, "equals": 0 },
+    { "action": "assert", "label": "trainer lists 803867 with ReqAbility 0", "actor": "ranger", "metric": "trainer_window_ability", "spell": 803867, "equals": 0 },
+    { "action": "assert", "label": "trainer lists 803869 available", "actor": "ranger", "metric": "trainer_window_state", "spell": 803869, "equals": 0 },
+    { "action": "assert", "label": "trainer lists 803869 with ReqAbility 0", "actor": "ranger", "metric": "trainer_window_ability", "spell": 803869, "equals": 0 },
+
+    { "action": "trainer_buy", "actor": "ranger", "target": "trainer", "spell": 803865 },
+    { "action": "trainer_buy", "actor": "ranger", "target": "trainer", "spell": 803866 },
+    { "action": "trainer_buy", "actor": "ranger", "target": "trainer", "spell": 803867 },
+    { "action": "trainer_buy", "actor": "ranger", "target": "trainer", "spell": 803869 },
+    { "action": "assert", "actor": "ranger", "metric": "knows_spell", "spell": 803865, "equals": 1 },
+    { "action": "assert", "actor": "ranger", "metric": "knows_spell", "spell": 803866, "equals": 1 },
+    { "action": "assert", "actor": "ranger", "metric": "knows_spell", "spell": 803867, "equals": 1 },
+    { "action": "assert", "actor": "ranger", "metric": "knows_spell", "spell": 803869, "equals": 1 }
+  ]
+}
