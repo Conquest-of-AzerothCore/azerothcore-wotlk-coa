@@ -5,7 +5,9 @@ installed spell data: each proc aura that waits for its own item's use spell tri
 describes, each consumed mark is the debuff its tier's mark proc applies, each whetstone tier marker belongs to the
 tier whose damage spell the rule casts, each whetstone trinket marker belongs to the trinket whose use spell
 applies the enchant the rule removes, each whetstone passive is the equip spell of the enchant the rule clears,
-and each crystal buff stacks its own Corrupted Essence.
+each crystal buff stacks its own Corrupted Essence, each Niby's Training Collar rank buffs with its own collar
+spell power aura, each Blaze Runners rank burns with its own Blaze Running damage, and Spirited Shard and Heart of the
+Warpwood grant the next spell of the same name.
 """
 import argparse
 import os
@@ -40,6 +42,11 @@ ENCHANT_EQUIP_SPELL = 3
 ESSENCE = {901981: 901973, 313918: 313919, 317918: 317919, 321918: 321919}
 STACK_AMOUNT = 49
 ESSENCE_STACKS = 5
+SPELL_POWER_FLAT = 345
+SCHOOL_DAMAGE = 2
+NIBY = {202070: 202071, 312599: 312600, 316599: 316600, 320599: 320600}
+BLAZE = {321801: 321802, 317801: 317802, 313801: 313802, 985804: 985805, 985803: 985805}
+FOLLOW_UP = (901954, 313878, 317878, 321878, 355092, 313572, 317572, 321572)
 
 
 def records(path, wanted):
@@ -67,6 +74,8 @@ def check_dbc(path):
     wanted |= {spell for pair in MARK_PROCS.values() for spell in pair} | set(WHETSTONE) | set(WHETSTONE.values())
     wanted |= set(ESSENCE) | set(ESSENCE.values())
     wanted |= set(WHETSTONE_ENCHANTS) | {use for use, _ in WHETSTONE_ENCHANTS.values()}
+    wanted |= set(NIBY) | set(NIBY.values()) | set(BLAZE) | set(BLAZE.values())
+    wanted |= set(FOLLOW_UP) | {spell + 1 for spell in FOLLOW_UP}
     rows, text = records(path, wanted)
     assert set(rows) == wanted, sorted(wanted - set(rows))
     for aura, spell in REQUIRED.items():
@@ -85,6 +94,14 @@ def check_dbc(path):
         assert (rows[use][EFFECT + 1], rows[use][AURA + 1], rows[use][TRIGGER + 1]) == (
             APPLY_AURA, PROC_TRIGGER_SPELL, essence), use
         assert rows[essence][STACK_AMOUNT] == ESSENCE_STACKS, essence
+    for collar, buff in NIBY.items():
+        assert text(rows[collar][NAME]).startswith("Niby's Training Collar"), collar
+        assert (rows[buff][EFFECT], rows[buff][AURA]) == (APPLY_AURA, SPELL_POWER_FLAT), buff
+    for boots, damage in BLAZE.items():
+        assert text(rows[boots][NAME]) == "Blaze Runners", boots
+        assert text(rows[damage][NAME]) == "Blaze Running" and rows[damage][EFFECT] == SCHOOL_DAMAGE, damage
+    for spell in FOLLOW_UP:
+        assert text(rows[spell][NAME]) == text(rows[spell + 1][NAME]), spell
     enchants = path.with_name("SpellItemEnchantment.dbc").read_bytes()
     count, fields, size = struct.unpack_from("<3I", enchants, 4)
     found = {}

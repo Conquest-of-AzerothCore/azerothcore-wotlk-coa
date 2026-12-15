@@ -2,7 +2,9 @@
 
 #include "AscensionWorldforgedItemProcRules.h"
 #include "AscensionWorldforgedSpellContracts.h"
+#include "Containers.h"
 #include "Item.h"
+#include "Pet.h"
 #include "Player.h"
 #include "ScriptMgr.h"
 #include "SpellAuraEffects.h"
@@ -297,6 +299,234 @@ class spell_worldforged_rapid_mutation : public SpellScript
     }
 };
 
+class spell_worldforged_owlbeast_talon_random : public SpellScript
+{
+    PrepareSpellScript(spell_worldforged_owlbeast_talon_random);
+
+    using BuffPool = std::array<uint32, 5>;
+
+    static BuffPool const* PoolFor(uint32 randomizerSpellId)
+    {
+        static constexpr BuffPool Base = { 202153, 202154, 202155, 202156, 202157 };
+        static constexpr BuffPool TierOne = { 312759, 312760, 312763, 312764, 312765 };
+        static constexpr BuffPool TierTwo = { 316759, 316760, 316763, 316764, 316765 };
+        static constexpr BuffPool TierThree = { 320759, 320760, 320763, 320764, 320765 };
+
+        switch (randomizerSpellId)
+        {
+            case 202151: return &Base;
+            case 312762: return &TierOne;
+            case 316762: return &TierTwo;
+            case 320762: return &TierThree;
+            default: return nullptr;
+        }
+    }
+
+    bool Validate(SpellInfo const* spellInfo) override
+    {
+        BuffPool const* pool = PoolFor(spellInfo->Id);
+        return pool && ValidateSpellInfo(*pool);
+    }
+
+    void HandleRandomBuff(SpellEffIndex effIndex)
+    {
+        PreventHitDefaultEffect(effIndex);
+        BuffPool const* pool = PoolFor(GetSpellInfo()->Id);
+        if (Unit* caster = GetCaster(); caster && pool)
+            caster->CastSpell(caster, Acore::Containers::SelectRandomContainerElement(*pool), TRIGGERED_FULL_MASK);
+    }
+
+    void Register() override
+    {
+        OnEffectHit += SpellEffectFn(spell_worldforged_owlbeast_talon_random::HandleRandomBuff, EFFECT_0,
+            SPELL_EFFECT_ASCENSION_TRIGGER_RANDOM_SPELL);
+    }
+};
+
+class aura_worldforged_steam_pressure : public AuraScript
+{
+    PrepareAuraScript(aura_worldforged_steam_pressure);
+
+    static AuraEffect* WaterShield(Unit* owner)
+    {
+        return owner->GetAuraEffect(SPELL_AURA_PROC_TRIGGER_SPELL, SPELLFAMILY_SHAMAN, 0x00000000, 0x00000020,
+            0x00000000, owner->GetGUID());
+    }
+
+    bool CheckProc(ProcEventInfo&)
+    {
+        return WaterShield(GetTarget()) != nullptr;
+    }
+
+    void ConsumeOrb(AuraEffect const* aurEff, ProcEventInfo&)
+    {
+        PreventDefaultAction();
+        Unit* owner = GetTarget();
+        AuraEffect* waterShield = WaterShield(owner);
+        if (!waterShield)
+            return;
+
+        owner->CastSpell(owner, waterShield->GetSpellInfo()->Effects[waterShield->GetEffIndex()].TriggerSpell, true,
+            nullptr, aurEff);
+        waterShield->GetBase()->DropCharge();
+    }
+
+    void Register() override
+    {
+        DoCheckProc += AuraCheckProcFn(aura_worldforged_steam_pressure::CheckProc);
+        OnEffectProc += AuraEffectProcFn(aura_worldforged_steam_pressure::ConsumeOrb, EFFECT_1,
+            SPELL_AURA_PROC_TRIGGER_SPELL);
+    }
+};
+
+class aura_worldforged_molten_fang_counter : public AuraScript
+{
+    PrepareAuraScript(aura_worldforged_molten_fang_counter);
+
+    uint32 _landedAttacks = 0;
+
+    bool CheckProc(ProcEventInfo&)
+    {
+        return WorldforgedMoltenFangFires(++_landedAttacks);
+    }
+
+    void Register() override { DoCheckProc += AuraCheckProcFn(aura_worldforged_molten_fang_counter::CheckProc); }
+};
+
+class spell_worldforged_grant_next_spell : public SpellScript
+{
+    PrepareSpellScript(spell_worldforged_grant_next_spell);
+
+    bool Validate(SpellInfo const* spellInfo) override
+    {
+        uint32 const next = WorldforgedFollowUpSpell(spellInfo->Id);
+        return next && ValidateSpellInfo({ next });
+    }
+
+    void GrantNextSpell(SpellEffIndex)
+    {
+        PreventHitAura();
+        Unit* caster = GetCaster();
+        Unit* target = GetHitUnit();
+        if (caster && target)
+            caster->CastSpell(target, WorldforgedFollowUpSpell(GetSpellInfo()->Id), true);
+    }
+
+    void Register() override
+    {
+        OnEffectHitTarget += SpellEffectFn(spell_worldforged_grant_next_spell::GrantNextSpell, EFFECT_0,
+            SPELL_EFFECT_APPLY_AURA);
+    }
+};
+
+class aura_worldforged_niby_training_collar : public AuraScript
+{
+    PrepareAuraScript(aura_worldforged_niby_training_collar);
+
+    bool Validate(SpellInfo const* spellInfo) override
+    {
+        uint32 const buff = WorldforgedNibyCollarBuff(spellInfo->Id);
+        return buff && ValidateSpellInfo({ buff });
+    }
+
+    static std::array<Unit*, 2> Demons(Player* owner)
+    {
+        std::array<Unit*, 2> demons = { owner->GetPet(), owner->GetCharm() };
+        for (Unit*& demon : demons)
+            if (demon && demon->GetCreatureType() != CREATURE_TYPE_DEMON)
+                demon = nullptr;
+        return demons;
+    }
+
+    void Empower()
+    {
+        Player* owner = GetTarget()->ToPlayer();
+        if (!owner)
+            return;
+
+        uint32 const buff = WorldforgedNibyCollarBuff(GetId());
+        for (Unit* demon : Demons(owner))
+            if (demon && demon->IsAlive() && !demon->HasAura(buff))
+                demon->CastSpell(demon, buff, true);
+    }
+
+    void HandleApply(AuraEffect const*, AuraEffectHandleModes) { Empower(); }
+
+    void HandlePeriodic(AuraEffect const*) { Empower(); }
+
+    void HandleRemove(AuraEffect const*, AuraEffectHandleModes)
+    {
+        Player* owner = GetTarget()->ToPlayer();
+        if (!owner)
+            return;
+
+        uint32 const buff = WorldforgedNibyCollarBuff(GetId());
+        for (Unit* demon : Demons(owner))
+            if (demon)
+                demon->RemoveAurasDueToSpell(buff);
+    }
+
+    void Register() override
+    {
+        AfterEffectApply += AuraEffectApplyFn(aura_worldforged_niby_training_collar::HandleApply, EFFECT_0,
+            SPELL_AURA_PERIODIC_DUMMY, AURA_EFFECT_HANDLE_REAL);
+        OnEffectPeriodic += AuraEffectPeriodicFn(aura_worldforged_niby_training_collar::HandlePeriodic, EFFECT_0,
+            SPELL_AURA_PERIODIC_DUMMY);
+        AfterEffectRemove += AuraEffectRemoveFn(aura_worldforged_niby_training_collar::HandleRemove, EFFECT_0,
+            SPELL_AURA_PERIODIC_DUMMY, AURA_EFFECT_HANDLE_REAL);
+    }
+};
+
+constexpr uint32 BlazeRunning = 985806;
+
+class aura_worldforged_blaze_running : public AuraScript
+{
+    PrepareAuraScript(aura_worldforged_blaze_running);
+
+    void HandleTick(AuraEffect const*)
+    {
+        PreventDefaultAction();
+        Unit* runner = GetTarget();
+        for (uint32 boots : WorldforgedBlazeRunnersAuras())
+        {
+            if (!runner->HasAura(boots))
+                continue;
+
+            runner->CastSpell(runner, WorldforgedBlazeRunningDamage(boots), true);
+            return;
+        }
+    }
+
+    void Register() override
+    {
+        OnEffectPeriodic += AuraEffectPeriodicFn(aura_worldforged_blaze_running::HandleTick, EFFECT_1,
+            SPELL_AURA_PERIODIC_TRIGGER_SPELL);
+    }
+};
+
+class worldforged_blaze_runners_fall : public PlayerScript
+{
+public:
+    worldforged_blaze_runners_fall() : PlayerScript("worldforged_blaze_runners_fall",
+        { PLAYERHOOK_ON_PLAYER_ENVIRONMENTAL_DAMAGE }) { }
+
+    bool OnPlayerEnvironmentalDamage(Player* player, uint32 type, uint32 damage) override
+    {
+        if (type != DAMAGE_FALL || !damage)
+            return true;
+
+        for (uint32 boots : WorldforgedBlazeRunnersAuras())
+        {
+            if (!player->HasAura(boots))
+                continue;
+
+            player->CastSpell(player, BlazeRunning, true);
+            break;
+        }
+        return true;
+    }
+};
+
 class worldforged_item_spell_contracts : public GlobalScript
 {
 public:
@@ -323,4 +553,11 @@ void AddSC_AscensionWorldforgedItemProcs()
     RegisterSpellScript(aura_worldforged_corrupted_essence);
     RegisterSpellScript(aura_worldforged_shadows_strength);
     RegisterSpellScript(spell_worldforged_rapid_mutation);
+    RegisterSpellScript(spell_worldforged_owlbeast_talon_random);
+    RegisterSpellScript(aura_worldforged_steam_pressure);
+    RegisterSpellScript(aura_worldforged_molten_fang_counter);
+    RegisterSpellScript(spell_worldforged_grant_next_spell);
+    RegisterSpellScript(aura_worldforged_niby_training_collar);
+    RegisterSpellScript(aura_worldforged_blaze_running);
+    new worldforged_blaze_runners_fall();
 }

@@ -12,9 +12,13 @@ enum AuraType : uint32
 {
     SPELL_AURA_NONE = 0,
     SPELL_AURA_PERIODIC_DAMAGE = 3,
+    SPELL_AURA_DUMMY = 4,
     SPELL_AURA_PERIODIC_ENERGIZE = 24,
+    SPELL_AURA_PROC_TRIGGER_SPELL = 42,
     SPELL_AURA_MOD_POWER_REGEN = 85,
     SPELL_AURA_MOD_RATING = 189,
+    SPELL_AURA_PERIODIC_DUMMY = 226,
+    SPELL_AURA_ASCENSION_PROC_PERCENT_EVENT = 354,
 };
 enum Powers : int32
 {
@@ -57,7 +61,7 @@ struct SpellDurationEntry
 };
 SpellDurationEntry const Durations[] = { { 1, { 10000, 0, 10000 } }, { 8, { 15000, 0, 15000 } },
     { 9, { 30000, 0, 30000 } }, { 18, { 20000, 0, 20000 } }, { 29, { 12000, 0, 12000 } },
-    { 31, { 8000, 0, 8000 } }, { 63, { 25000, 0, 25000 } } };
+    { 21, { -1, 0, -1 } }, { 31, { 8000, 0, 8000 } }, { 63, { 25000, 0, 25000 } } };
 struct DurationStore
 {
     SpellDurationEntry const* LookupEntry(uint32 id) const
@@ -77,6 +81,7 @@ public:
     int32 BasePoints = 0;
     int32 DieSides = 1;
     int32 MiscValue = 0;
+    uint32 TriggerSpell = 0;
     bool IsAura(AuraType aura) const { return Effect == SPELL_EFFECT_APPLY_AURA && ApplyAuraName == aura; }
 };
 class SpellInfo
@@ -325,14 +330,51 @@ void CheckSpellValues()
     assert(otherBuff.GetMaxDuration() == 8000);
 }
 
+void CheckDeadProcContracts()
+{
+    for (uint32 id : { 201106u, 312368u, 316368u, 320368u })
+    {
+        SpellInfo fang = Aura(id, SPELLFAMILY_GENERIC, SPELL_AURA_ASCENSION_PROC_PERCENT_EVENT, 99, 0, 0);
+        fang.Effects[0].TriggerSpell = 201107;
+        Fix(fang);
+        assert(fang.Effects[0].IsAura(SPELL_AURA_PROC_TRIGGER_SPELL) && fang.Effects[0].TriggerSpell == 201107);
+    }
+    SpellInfo otherFang = Aura(201106, SPELLFAMILY_GENERIC, SPELL_AURA_ASCENSION_PROC_PERCENT_EVENT, 99, 0, 0);
+    otherFang.Effects[0].TriggerSpell = 201108;
+    Fix(otherFang);
+    assert(otherFang.Effects[0].IsAura(SPELL_AURA_ASCENSION_PROC_PERCENT_EVENT));
+
+    for (uint32 id : { 313810u, 317810u, 321810u, 985810u })
+    {
+        SpellInfo counter = Aura(id, SPELLFAMILY_GENERIC, SPELL_AURA_PROC_TRIGGER_SPELL, 0, 0, 29);
+        Fix(counter);
+        assert(counter.GetMaxDuration() == -1);
+    }
+    SpellInfo otherCounter = Aura(313811, SPELLFAMILY_GENERIC, SPELL_AURA_PROC_TRIGGER_SPELL, 0, 0, 29);
+    Fix(otherCounter);
+    assert(otherCounter.GetMaxDuration() == 12000);
+
+    for (uint32 id : { 202070u, 312599u, 316599u, 320599u })
+    {
+        SpellInfo collar = Aura(id, SPELLFAMILY_GENERIC, SPELL_AURA_DUMMY, 0, 0, 0);
+        Fix(collar);
+        assert(collar.Effects[0].IsAura(SPELL_AURA_PERIODIC_DUMMY) && collar.Effects[0].Amplitude == 5000);
+    }
+    SpellInfo otherCollar = Aura(202071, SPELLFAMILY_GENERIC, SPELL_AURA_DUMMY, 0, 0, 0);
+    Fix(otherCollar);
+    assert(otherCollar.Effects[0].IsAura(SPELL_AURA_DUMMY) && otherCollar.Effects[0].Amplitude == 0);
+}
+
 int main()
 {
     CheckAttackPower();
     CheckSpellValues();
+    CheckDeadProcContracts();
     std::cout << "PASS: Worldforged arrows, Scalding Shells, Arcane Bolt and Sorrow Bolt are switched to ranged AP; "
                  "Blessed Shell keeps its native ranged AP; Thistlefur cloak thorns and Fiery Charge use melee AP; "
                  "Branch of Mourning ticks 70/78/85, Moltenflow tiers heal 73-98/84-113/97-130, Eldara tiers last "
                  "12 sec, baby murlocs last 10/15/20/25 sec, Corrupted Mana grants 200/252/288/328 mana, Arcane Bolt "
-                 "deals 30/76/98/112\n";
+                 "deals 30/76/98/112, Infernal Fang procs its strike, Molten Fang keeps counting and Niby's Training "
+                 "Collar rechecks the demon every 5 sec\n";
     return 0;
 }

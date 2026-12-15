@@ -27,5 +27,10 @@ bool WorldforgedEssenceResets(uint32 stacks, uint32 maxStacks);
 uint32 WorldforgedWhetstoneEnchant(uint32 markerAura);
 std::span<WorldforgedMarkerEnchant const> WorldforgedWhetstoneMarkerEnchants();
 uint32 WorldforgedWhetstonePassiveEnchant(uint32 passiveAura);
+uint32 WorldforgedNibyCollarBuff(uint32 collarAura);
+uint32 WorldforgedBlazeRunningDamage(uint32 bootsAura);
+std::span<uint32 const> WorldforgedBlazeRunnersAuras();
+bool WorldforgedMoltenFangFires(uint32 landedAttacks);
+uint32 WorldforgedFollowUpSpell(uint32 spellId);
 
 #endif

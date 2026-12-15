@@ -64,8 +64,40 @@ int main()
     assert(!WorldforgedIsInstantCast(0, true));
     assert(!WorldforgedIsInstantCast(1500, false));
 
+    uint32 const collars[][2] = { { 202070, 202071 }, { 312599, 312600 }, { 316599, 316600 }, { 320599, 320600 } };
+    for (auto const& collar : collars)
+        assert(WorldforgedNibyCollarBuff(collar[0]) == collar[1]);
+    assert(WorldforgedNibyCollarBuff(202071) == 0);
+
+    uint32 const blaze[][2] = { { 321801, 321802 }, { 317801, 317802 }, { 313801, 313802 }, { 985804, 985805 },
+        { 985803, 985805 } };
+    std::span<uint32 const> runners = WorldforgedBlazeRunnersAuras();
+    assert(runners.size() == std::size(blaze));
+    for (std::size_t i = 0; i < runners.size(); ++i)
+    {
+        assert(runners[i] == blaze[i][0]);
+        assert(WorldforgedBlazeRunningDamage(runners[i]) == blaze[i][1]);
+    }
+    assert(WorldforgedBlazeRunningDamage(985806) == 0);
+
+    uint32 fired = 0;
+    for (uint32 attack = 1; attack <= 30; ++attack)
+        if (WorldforgedMoltenFangFires(attack))
+        {
+            assert(attack % 10 == 0);
+            ++fired;
+        }
+    assert(fired == 3 && !WorldforgedMoltenFangFires(0));
+
+    for (uint32 id : { 901954u, 313878u, 317878u, 321878u, 355092u, 313572u, 317572u, 321572u })
+        assert(WorldforgedFollowUpSpell(id) == id + 1);
+    for (uint32 id : { 313879u, 313573u, 313877u })
+        assert(WorldforgedFollowUpSpell(id) == 0);
+
     std::cout << "PASS: Worldforged item procs fire only from their own use spells, consume their marks, "
                  "pick the whetstone tier, map each whetstone trinket to its enchant, reset Corrupted Essence on "
-                 "its fifth stack and skip channeled spells for instant casts\n";
+                 "its fifth stack, skip channeled spells for instant casts, buff the collar's demon, burn with the "
+                 "worn Blaze Runners rank, fire Molten Fang on every 10th attack and grant the next spell for "
+                 "Spirited Shard and Heart of the Warpwood\n";
     return 0;
 }

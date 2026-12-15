@@ -66,6 +66,16 @@ constexpr ManaTick CorruptedDragonEyeManaTicks[] = { { 304176, SPELL_AURA_PERIOD
     { 321313, SPELL_AURA_MOD_POWER_REGEN, 81 } };
 constexpr uint32 OneSecondTick = 1000;
 
+constexpr uint32 InfernalFangProcs[] = { 201106, 312368, 316368, 320368 };
+constexpr uint32 InfernalFangStrike = 201107;
+
+constexpr uint32 MoltenFangCounters[] = { 313810, 317810, 321810, 985810 };
+constexpr int32 MoltenFangDbcDuration = 12000;
+constexpr uint32 PermanentDuration = 21;
+
+constexpr uint32 NibyTrainingCollars[] = { 202070, 312599, 316599, 320599 };
+constexpr uint32 NibyCollarRecheck = 5000;
+
 template <std::size_t Size>
 bool Listed(uint32 const (&ids)[Size], uint32 id)
 {
@@ -171,6 +181,32 @@ void TickCorruptedDragonEyeMana(SpellInfo* spellInfo)
     effect.Amplitude = OneSecondTick;
     effect.BasePoints = tick->basePoints;
 }
+
+void ProcInfernalFangStrike(SpellInfo* spellInfo)
+{
+    SpellEffectInfo& effect = spellInfo->Effects[EFFECT_0];
+    if (Listed(InfernalFangProcs, spellInfo->Id) && effect.IsAura(SPELL_AURA_ASCENSION_PROC_PERCENT_EVENT) &&
+        effect.TriggerSpell == InfernalFangStrike)
+        effect.ApplyAuraName = SPELL_AURA_PROC_TRIGGER_SPELL;
+}
+
+void KeepMoltenFangCounting(SpellInfo* spellInfo)
+{
+    if (Listed(MoltenFangCounters, spellInfo->Id) &&
+        spellInfo->Effects[EFFECT_0].IsAura(SPELL_AURA_PROC_TRIGGER_SPELL) &&
+        spellInfo->GetMaxDuration() == MoltenFangDbcDuration)
+        spellInfo->DurationEntry = sSpellDurationStore.LookupEntry(PermanentDuration);
+}
+
+void RecheckNibyCollarDemon(SpellInfo* spellInfo)
+{
+    SpellEffectInfo& effect = spellInfo->Effects[EFFECT_0];
+    if (!Listed(NibyTrainingCollars, spellInfo->Id) || !effect.IsAura(SPELL_AURA_DUMMY))
+        return;
+
+    effect.ApplyAuraName = SPELL_AURA_PERIODIC_DUMMY;
+    effect.Amplitude = NibyCollarRecheck;
+}
 }
 
 void ApplyWorldforgedItemSpellContracts(SpellInfo* spellInfo)
@@ -187,4 +223,7 @@ void ApplyWorldforgedItemSpellContracts(SpellInfo* spellInfo)
     ExtendEldarasStargazer(spellInfo);
     SummonBabyMurloc(spellInfo);
     TickCorruptedDragonEyeMana(spellInfo);
+    ProcInfernalFangStrike(spellInfo);
+    KeepMoltenFangCounting(spellInfo);
+    RecheckNibyCollarDemon(spellInfo);
 }
