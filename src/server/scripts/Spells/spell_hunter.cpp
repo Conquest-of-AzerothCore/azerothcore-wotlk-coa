@@ -214,10 +214,10 @@ class spell_hun_generic_scaling : public AuraScript
         {
             // xinef: by default 22% of RAP
             int32 modifier = 22;
-            // CoA: a Primalist's pet takes the owner's melee attack power instead, at the hunter's 22% plus the
-            // 20% more ranged attack power a hunter has than an equivalent melee class.
+            // CoA: a Primalist's pet takes 57% of the owner's melee attack power instead, fitted to the pet melee
+            // damage observed on the original CoA server.
             bool const primalistOwner = owner->getClass() == CLASS_WILDWALKER;
-            float primalistModifier = 26.4f;
+            float primalistModifier = 57.0f;
 
             // xinef: Wild Hunt bonus for AP
             if (AuraEffect* wildHuntEff = GetUnitOwner()->GetDummyAuraEffect(SPELLFAMILY_PET, 3748, EFFECT_1))

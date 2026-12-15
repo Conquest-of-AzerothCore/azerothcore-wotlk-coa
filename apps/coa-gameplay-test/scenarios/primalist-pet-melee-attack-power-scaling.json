@@ -5,11 +5,11 @@
     "The Primalist's tamed pet is a hunter pet, so it wears Hunter Pet Scaling 01 (34902), whose EFFECT_1 attack power",
     "and EFFECT_2 spell power amounts stock hunters derive from 22% and 12.87% of the owner's ranged attack power. The",
     "Primalist builds Strength and melee attack power (Druid caster formula: Strength x 2 - 20) while its ranged",
-    "attack power is only Agility - 10, so the pet barely scaled. Owner rulings 2026-12-12 (Primalist ADR 0023): a",
-    "Primalist's pet takes 26.4% of the owner's melee attack power as attack power (the hunter's 22% plus the 20% more",
-    "ranged attack power a hunter has than an equivalent melee class) and 14.7% of it as spell power.",
+    "attack power is only Agility - 10, so the pet barely scaled. Owner rulings 2026-12-12 and 2026-12-15 (Primalist",
+    "ADR 0023): a Primalist's pet takes 57% of the owner's melee attack power as attack power (fitted to the pet melee",
+    "damage on the original CoA server) and 14.7% of it as spell power.",
     "34902 recalculates every two seconds. +100 melee attack power (Heaven's Blessing 18787) raises the attack power",
-    "amount by 26 or 27 and the spell power amount by 14 or 15 (26.4 and 14.7 before truncating the totals); +100",
+    "amount by 56 to 58 and the spell power amount by 14 or 15 (57 and 14.7 before truncating the totals); +100",
     "ranged attack power (21013 forced to 100) leaves both unchanged, where the stock formulas added 22 and 12 or 13.",
     "The owner's ranged and melee attack power are read around each aura, so the zero-delta control proves 21013 added",
     "exactly 100 ranged and no melee attack power, and the contract proves 18787 added exactly 100 melee attack power."
@@ -178,14 +178,14 @@
     },
     {
       "action": "assert",
-      "label": "CONTRACT: +100 melee attack power adds 26.4% to the pet",
+      "label": "CONTRACT: +100 melee attack power adds 57% to the pet",
       "actor": "primalist",
       "metric": "pet_aura_amount",
       "spell": 34902,
       "effect": 1,
       "relative_to": "base_pet_ap",
-      "min": 26,
-      "max": 27,
+      "min": 56,
+      "max": 58,
       "within_ms": 4500
     },
     {
