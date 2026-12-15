@@ -976,6 +976,7 @@ public:
         bool echoesDirty = false;
         bool fistsDirty = false;
         bool primalistDirty = false;
+        bool actionButtonsDirty = false;
     };
 
     struct DeferredSwitchCompletion
@@ -3334,6 +3335,118 @@ public:
             StoreSlot(player, ActiveSlot(player), LiveSlot(player, GetActiveSpecialization(player)));
     }
 
+    static constexpr bool GainedRankRewritesStoredSlotBars = true;
+
+    static bool GainedRankMovesActionButtons(Player const* player)
+    {
+        return IsAscensionCustomClass(player) && !AscensionWildcard::IsWildcardHero(player);
+    }
+
+    static bool IsProgressionRank(uint32 spellId)
+    {
+        return GetProgressionTables().rankRequiredLevelBySpell.contains(spellId);
+    }
+
+    static uint32 HighestKnownLowerRank(Player const* player, uint32 rank)
+    {
+        for (uint32 lower = sSpellMgr->GetPrevSpellInChain(rank); lower; lower = sSpellMgr->GetPrevSpellInChain(lower))
+            if (player->HasSpell(lower))
+                return lower;
+        return 0;
+    }
+
+    static bool KnowsHigherRank(Player const* player, uint32 rank)
+    {
+        for (uint32 higher = sSpellMgr->GetNextSpellInChain(rank); higher;
+             higher = sSpellMgr->GetNextSpellInChain(higher))
+            if (player->HasSpell(higher))
+                return true;
+        return false;
+    }
+
+    static void MoveStoredSlotRecordButtons(Player* player, uint32 slotIndex, uint32 previousRank, uint32 gainedRank)
+    {
+        auto const* stored = player->FindPlayerSettings(SlotSetting(slotIndex));
+        if (!stored || stored->empty() || !(*stored)[0].value)
+            return;
+
+        std::vector<uint32> values;
+        for (auto const& setting : *stored)
+            values.push_back(setting.value);
+        AscensionCoATalentState::SpecializationSlot slot;
+        if (!AscensionCoATalentState::ParseSpecializationSlot(values, slot) || slot.ClassId != player->getClass())
+            return;
+
+        bool moved = false;
+        for (auto& buttonAction : slot.Actions)
+            if (ACTION_BUTTON_TYPE(buttonAction.second) == ACTION_BUTTON_SPELL &&
+                ACTION_BUTTON_ACTION(buttonAction.second) == previousRank)
+            {
+                buttonAction.second = gainedRank | (uint32(ACTION_BUTTON_SPELL) << 24);
+                moved = true;
+            }
+        if (moved)
+            StoreSlot(player, slotIndex, slot);
+    }
+
+    static void MoveStoredSpecializationBarButtons(Player* player, std::string const& setting, uint32 previousRank,
+        uint32 gainedRank)
+    {
+        PlayerSettingVector const* values = player->FindPlayerSettings(setting);
+        if (!values || values->empty())
+            return;
+
+        std::size_t const count = std::min<std::size_t>((*values)[0].value, (values->size() - 1) / 2);
+        std::vector<uint32> spellIndexes;
+        for (std::size_t index = 0; index < count; ++index)
+            if ((*values)[2 * index + 2].value == previousRank)
+                spellIndexes.push_back(uint32(2 * index + 2));
+        for (uint32 spellIndex : spellIndexes)
+            player->UpdatePlayerSetting(setting, spellIndex, gainedRank);
+    }
+
+    static void MoveStoredBarButtons(Player* player, uint32 previousRank, uint32 gainedRank)
+    {
+        std::unordered_set<uint32> trees = { 0 };
+        for (auto const& entry : AscensionCompatData::CoATalentEntries)
+            if (entry.ClassId == player->getClass())
+                trees.insert(entry.SpecId);
+        uint32 const activeSlot = ActiveSlot(player);
+        for (uint32 slot = 0; slot < AscensionWildcard::SPECIALIZATION_COUNT; ++slot)
+        {
+            if (slot != activeSlot)
+                MoveStoredSlotRecordButtons(player, slot, previousRank, gainedRank);
+            std::string const prefix = slot ? SlotSetting(slot) + ".bar." : "core.ascension_bar.";
+            for (uint32 tree : trees)
+                MoveStoredSpecializationBarButtons(player, prefix + std::to_string(tree), previousRank, gainedRank);
+        }
+    }
+
+    static bool MoveActionButtonsToGainedRank(Player* player, uint32 gainedRank)
+    {
+        if (!IsProgressionRank(gainedRank) || !player->HasActiveSpell(gainedRank) ||
+            KnowsHigherRank(player, gainedRank))
+            return false;
+
+        uint32 const previousRank = HighestKnownLowerRank(player, gainedRank);
+        if (!previousRank || !player->HasActiveSpell(previousRank))
+            return false;
+
+        bool liveBarChanged = false;
+        for (uint8 button = 0; button < MAX_ACTION_BUTTONS; ++button)
+        {
+            ActionButton const* action = player->GetActionButton(button);
+            if (action && action->GetType() == ACTION_BUTTON_SPELL && action->GetAction() == previousRank)
+                liveBarChanged = player->addActionButton(button, gainedRank, ACTION_BUTTON_SPELL) != nullptr ||
+                    liveBarChanged;
+        }
+
+        if constexpr (GainedRankRewritesStoredSlotBars)
+            MoveStoredBarButtons(player, previousRank, gainedRank);
+
+        return liveBarChanged;
+    }
+
     void ClearSlots(Player* player)
     {
         {
@@ -3883,6 +3996,12 @@ inline uint32 AscensionClassService::ProgressionBatchScope::Flush()
     {
         _batch->proficienciesDirty = false;
         _service.SynchronizeProficiencies(_player);
+    }
+    if (_batch->actionButtonsDirty)
+    {
+        _batch->actionButtonsDirty = false;
+        if (_player->IsInWorld())
+            _player->SendActionButtons(1);
     }
 
     return granted;
@@ -11256,6 +11375,15 @@ public:
         batch->taughtDirty = true;
       else
         service.SynchronizeTaughtAbilities(player);
+    }
+
+    if (AscensionClassService::GainedRankMovesActionButtons(player) &&
+        AscensionClassService::MoveActionButtonsToGainedRank(player, spellId))
+    {
+      if (batch)
+        batch->actionButtonsDirty = true;
+      else if (player->IsInWorld())
+        player->SendActionButtons(1);
     }
 
     if (service.AffectsTalentReplacements(spellId))

@@ -1,0 +1,136 @@
+{
+  "schema": 1,
+  "name": "A gained CoA rank takes over the buttons of the rank it follows (#15847)",
+  "contract": [
+    "Owner ruling, 2026-12-15: \"Swap only the buttons: after each rank learned, the server puts the new rank on the buttons that held the old one; the old ranks stay in the spellbook.\" Etching of the Dextrous 561237 has ranks 561238 (level 32), 561239 (46) and 561240 (60) (AscensionSpellProgressionData.h, spell_ranks rows 1-4 of chain 561237). Its ranks cost mana (PowerType 0) and are not passive, so SpellInfo::ComputeIsStackableWithRanks keeps every rank active and Player::addSpell sends no SMSG_SUPERCEDED_SPELL: before the fix the bar kept the old rank.",
+    "A level 60 Runemaster knows ranks 1 and 2, holds rank 2 on button 11 and rank 1 on button 12 (a deliberate downrank), and rank 2 on button 13 of specialization slot II. Buying rank 3 from the Book of Ascension (trainer row 900032/561239, 12696 copper) moves button 11 to 561239, leaves button 12 on 561237, keeps rank 2 known and active, and sends one SMSG_ACTION_BUTTONS (297) state 1 whose button 11 word is 561239. Button 0 holds Attack 6603, so the packet's first 32-bit field is 1 | 6603 << 8 = 1690369. Buying rank 4 moves button 11 to 561240 one step later; slot II's stored bar follows to 561240, and the live bar survives a relog.",
+    "Control: a stock Mage (class 8) learning Frostbolt rank 2 (205, spell_ranks 116/205) keeps Frostbolt rank 1 (116) on its button, since the rule covers CoA progression ranks of CoA class characters only."
+  ],
+  "timeout_ms": 180000,
+  "players": [
+    { "id": "rm", "race": 1, "class": 32, "level": 60 },
+    { "id": "mage", "race": 1, "class": 8, "level": 80 }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let login state settle", "ms": 5000 },
+    { "action": "unlearn", "label": "Start from no Etching of the Dextrous rank", "actor": "rm", "spell": 561237 },
+    { "action": "assert", "actor": "rm", "metric": "knows_spell", "spell": 561238, "equals": 0 },
+    { "action": "learn", "actor": "rm", "spell": 561237 },
+    { "action": "learn", "actor": "rm", "spell": 561238 },
+    { "action": "learn", "label": "Unlock specialization slot II", "actor": "rm", "spell": 979994 },
+    { "action": "cast", "label": "Switch to slot II", "actor": "rm", "spell": 979994 },
+    { "action": "wait", "ms": 6000 },
+    {
+      "action": "assert", "actor": "rm", "metric": "player_setting", "source": "core.ascension_slot.active",
+      "index": 0, "equals": 1
+    },
+    { "action": "set_action_button", "label": "Slot II holds rank 2 on button 13", "actor": "rm", "button": 13,
+      "spell": 561238 },
+    { "action": "cast", "label": "Switch back to slot I", "actor": "rm", "spell": 979993 },
+    { "action": "wait", "ms": 6000 },
+    {
+      "action": "assert", "actor": "rm", "metric": "player_setting", "source": "core.ascension_slot.active",
+      "index": 0, "equals": 0
+    },
+    { "action": "learn", "actor": "rm", "spell": 6603 },
+    { "action": "set_action_button", "label": "Attack on button 0 fixes the packet row", "actor": "rm", "button": 0,
+      "spell": 6603 },
+    { "action": "set_action_button", "label": "Current rank 2 on button 11", "actor": "rm", "button": 11,
+      "spell": 561238 },
+    { "action": "set_action_button", "label": "Deliberate downrank to rank 1 on button 12", "actor": "rm",
+      "button": 12, "spell": 561237 },
+    { "action": "money", "actor": "rm", "copper": 1000000 },
+    { "action": "learn", "actor": "rm", "spell": 97930 },
+    { "action": "cast", "label": "Summon the Book of Ascension", "actor": "rm", "spell": 97930 },
+    {
+      "action": "assert", "actor": "rm", "metric": "owned_creature_count", "entry": 75115, "equals": 1,
+      "within_ms": 5000
+    },
+    { "action": "gossip_hello", "actor": "rm" },
+    {
+      "action": "snapshot", "actor": "rm", "metric": "server_packets", "opcode": 297, "row": 1690369,
+      "save_as": "bars_before_rank_3"
+    },
+    { "action": "trainer_buy", "label": "Buy rank 3 from the Book", "actor": "rm", "spell": 561239 },
+    { "action": "assert", "actor": "rm", "metric": "knows_spell", "spell": 561239, "equals": 1, "within_ms": 1000 },
+    {
+      "action": "assert", "label": "The old rank stays in the spellbook", "actor": "rm", "metric": "knows_spell",
+      "spell": 561238, "equals": 1
+    },
+    {
+      "action": "assert", "label": "The old rank is not superseded", "actor": "rm", "metric": "spell_active",
+      "spell": 561238, "equals": 1
+    },
+    {
+      "action": "assert", "label": "The button that held rank 2 now holds rank 3", "actor": "rm",
+      "metric": "action_button", "button": 11, "equals": 561239
+    },
+    {
+      "action": "assert", "label": "The downranked button keeps rank 1", "actor": "rm", "metric": "action_button",
+      "button": 12, "equals": 561237
+    },
+    {
+      "action": "assert", "label": "The saved button holds rank 3", "actor": "rm",
+      "metric": "persisted_action_button", "button": 11, "equals": 561239
+    },
+    {
+      "action": "assert", "label": "The client is sent the rewritten bar", "actor": "rm", "metric": "server_packets",
+      "opcode": 297, "row": 1690369, "relative_to": "bars_before_rank_3", "min": 1
+    },
+    {
+      "action": "assert", "label": "The client's button 11 word is rank 3", "actor": "rm",
+      "metric": "server_packet_u32", "opcode": 297, "row": 1690369, "offset": 1, "index": 11, "equals": 561239
+    },
+    {
+      "action": "assert", "label": "The client's button 12 word stays rank 1", "actor": "rm",
+      "metric": "server_packet_u32", "opcode": 297, "row": 1690369, "offset": 1, "index": 12, "equals": 561237
+    },
+    { "action": "trainer_buy", "label": "Buy rank 4 from the Book", "actor": "rm", "spell": 561240 },
+    { "action": "assert", "actor": "rm", "metric": "knows_spell", "spell": 561240, "equals": 1, "within_ms": 1000 },
+    {
+      "action": "assert", "label": "The button follows to rank 4", "actor": "rm", "metric": "action_button",
+      "button": 11, "equals": 561240
+    },
+    {
+      "action": "assert", "actor": "rm", "metric": "action_button", "button": 12, "equals": 561237
+    },
+    {
+      "action": "assert", "actor": "rm", "metric": "server_packet_u32", "opcode": 297, "row": 1690369, "offset": 1,
+      "index": 11, "equals": 561240
+    },
+    { "action": "cast", "label": "Switch to slot II", "actor": "rm", "spell": 979994 },
+    { "action": "wait", "ms": 6000 },
+    {
+      "action": "assert", "actor": "rm", "metric": "player_setting", "source": "core.ascension_slot.active",
+      "index": 0, "equals": 1
+    },
+    {
+      "action": "assert", "label": "Slot II's stored button followed to rank 4", "actor": "rm",
+      "metric": "action_button", "button": 13, "equals": 561240
+    },
+    { "action": "cast", "label": "Switch back to slot I", "actor": "rm", "spell": 979993 },
+    { "action": "wait", "ms": 6000 },
+    { "action": "assert", "actor": "rm", "metric": "action_button", "button": 11, "equals": 561240 },
+    { "action": "assert", "actor": "rm", "metric": "action_button", "button": 12, "equals": 561237 },
+    { "action": "relog", "actor": "rm" },
+    { "action": "wait", "ms": 2000 },
+    {
+      "action": "assert", "label": "Rank 4 stays on button 11 after a relog", "actor": "rm",
+      "metric": "action_button", "button": 11, "equals": 561240, "within_ms": 8000
+    },
+    {
+      "action": "assert", "label": "The downrank stays after a relog", "actor": "rm", "metric": "action_button",
+      "button": 12, "equals": 561237
+    },
+    { "action": "assert", "actor": "rm", "metric": "knows_spell", "spell": 561239, "equals": 1 },
+    { "action": "unlearn", "label": "Control starts from Frostbolt rank 1 only", "actor": "mage", "spell": 116 },
+    { "action": "learn", "actor": "mage", "spell": 116 },
+    { "action": "set_action_button", "actor": "mage", "button": 11, "spell": 116 },
+    { "action": "learn", "actor": "mage", "spell": 205 },
+    { "action": "assert", "actor": "mage", "metric": "knows_spell", "spell": 205, "equals": 1 },
+    {
+      "action": "assert", "label": "Control: a stock class keeps its button on the old rank", "actor": "mage",
+      "metric": "action_button", "button": 11, "equals": 116
+    }
+  ]
+}
