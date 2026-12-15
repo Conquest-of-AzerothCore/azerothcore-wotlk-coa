@@ -127,8 +127,8 @@ constexpr float ENCOUNTER_RADIUS = 100.0f;
 struct Settings
 {
     bool enabled = false;
-    uint32 baseHealth = 33220000;
-    uint32 healthPerExtraPlayer = 1993200;
+    uint32 baseHealth = 24915000;
+    uint32 healthPerExtraPlayer = 1494900;
     uint32 minPlayers = CoAGreench::MinParticipants;
     uint32 warningMinutes = 20;
     uint32 intervalHours = 3;
@@ -178,8 +178,8 @@ inline Settings LoadSettings()
 {
     Settings s;
     s.enabled = sConfigMgr->GetOption<bool>("CoA.WinterVeilGreench.Enable", false);
-    s.baseHealth = std::max<uint32>(1, sConfigMgr->GetOption<uint32>("CoA.WinterVeilGreench.BaseHealth", 33220000));
-    s.healthPerExtraPlayer = sConfigMgr->GetOption<uint32>("CoA.WinterVeilGreench.HealthPerExtraPlayer", 1993200);
+    s.baseHealth = std::max<uint32>(1, sConfigMgr->GetOption<uint32>("CoA.WinterVeilGreench.BaseHealth", 24915000));
+    s.healthPerExtraPlayer = sConfigMgr->GetOption<uint32>("CoA.WinterVeilGreench.HealthPerExtraPlayer", 1494900);
     s.minPlayers = std::max<uint32>(1, sConfigMgr->GetOption<uint32>("CoA.WinterVeilGreench.MinPlayers", CoAGreench::MinParticipants));
     if (MinPlayersOverride())
         s.minPlayers = MinPlayersOverride();
@@ -215,11 +215,9 @@ public:
         _entries.try_emplace(guid);
     }
 
-    void OnDamage(ObjectGuid guid, uint32 nowMs)
+    void OnDamage(ObjectGuid guid)
     {
-        Entry& entry = _entries[guid];
-        entry.damaged = true;
-        entry.lastHitMs = nowMs;
+        _entries[guid].damaged = true;
     }
 
     uint32 UpdatePeak(uint32 current)
@@ -239,13 +237,10 @@ public:
         return guids;
     }
 
-    bool HasDamaged(ObjectGuid guid, uint32 nowMs, uint32& msSinceLastHit) const
+    bool HasDamaged(ObjectGuid guid) const
     {
         auto itr = _entries.find(guid);
-        if (itr == _entries.end() || !itr->second.damaged)
-            return false;
-        msSinceLastHit = nowMs - itr->second.lastHitMs;
-        return true;
+        return itr != _entries.end() && itr->second.damaged;
     }
 
     void Reset()
@@ -258,7 +253,6 @@ private:
     struct Entry
     {
         bool damaged = false;
-        uint32 lastHitMs = 0;
     };
 
     std::unordered_map<ObjectGuid, Entry> _entries;

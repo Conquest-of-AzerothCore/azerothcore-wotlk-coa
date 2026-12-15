@@ -65,11 +65,6 @@ constexpr uint8 GIFT_LEVEL = 60;
 constexpr uint32 CLEAR_HOLD_SECONDS = 600;
 constexpr uint32 CLEAR_REFRESH_MS = 30000;
 
-uint32 NowMs()
-{
-    return uint32(GameTime::GetGameTimeMS().count());
-}
-
 uint32 PctOf(uint32 maxHealth, float pct)
 {
     return CoAGreench::PctOfMaxHealth(maxHealth, pct);
@@ -260,7 +255,7 @@ struct boss_winter_veil_greench : public ScriptedAI
     {
         if (attacker)
             if (Player* player = attacker->GetCharmerOrOwnerPlayerOrPlayerItself())
-                _participants.OnDamage(player->GetGUID(), NowMs());
+                _participants.OnDamage(player->GetGUID());
 
         uint32 floor = 0;
         switch (_phase)

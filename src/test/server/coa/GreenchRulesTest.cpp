@@ -64,21 +64,16 @@ TEST(GreenchRules, MechanicCountGrowsWithPlayers)
 
 TEST(GreenchRules, EligibleNeedsLevelSixtyAndAHit)
 {
-    EXPECT_TRUE(CoAGreench::IsEligible(60, true, 0, 0.0f));
-    EXPECT_FALSE(CoAGreench::IsEligible(59, true, 0, 0.0f));
-    EXPECT_FALSE(CoAGreench::IsEligible(60, false, 0, 0.0f));
+    EXPECT_TRUE(CoAGreench::IsEligible(60, true, CoAGreench::WinterspringZone));
+    EXPECT_FALSE(CoAGreench::IsEligible(59, true, CoAGreench::WinterspringZone));
+    EXPECT_FALSE(CoAGreench::IsEligible(60, false, CoAGreench::WinterspringZone));
 }
 
-TEST(GreenchRules, EligibleWhileTheLastHitIsAtMostThirtySecondsOld)
+TEST(GreenchRules, EligibleAnywhereInWinterspring)
 {
-    EXPECT_TRUE(CoAGreench::IsEligible(60, true, 30000, 10.0f));
-    EXPECT_FALSE(CoAGreench::IsEligible(60, true, 30001, 10.0f));
-}
-
-TEST(GreenchRules, EligibleWithinOneHundredYardsOfTheGreench)
-{
-    EXPECT_TRUE(CoAGreench::IsEligible(60, true, 1000, 100.0f));
-    EXPECT_FALSE(CoAGreench::IsEligible(60, true, 1000, 100.5f));
+    EXPECT_TRUE(CoAGreench::IsEligible(60, true, 618));
+    EXPECT_FALSE(CoAGreench::IsEligible(60, true, 493));
+    EXPECT_FALSE(CoAGreench::IsEligible(60, true, 361));
 }
 
 TEST(GreenchRules, NextSlotIsTheNextFullHourDivisibleByTheInterval)

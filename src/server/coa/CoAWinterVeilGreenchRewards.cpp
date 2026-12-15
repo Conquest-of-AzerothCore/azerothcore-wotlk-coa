@@ -81,7 +81,6 @@ void GiveOrMail(Player* player, uint32 itemId, uint32 count, CharacterDatabaseTr
 void Greench::GrantRewards(Creature* boss, Participants const& participants)
 {
     std::int64_t const period = CurrentGiftPeriod(LoadSettings());
-    uint32 const now = uint32(GameTime::GetGameTimeMS().count());
     uint32 given = 0;
     for (ObjectGuid const& guid : participants.All())
     {
@@ -89,10 +88,7 @@ void Greench::GrantRewards(Creature* boss, Participants const& participants)
         if (!player)
             continue;
 
-        uint32 msSinceLastHit = 0;
-        if (!participants.HasDamaged(guid, now, msSinceLastHit))
-            continue;
-        if (!CoAGreench::IsEligible(player->GetLevel(), true, msSinceLastHit, player->GetExactDist(boss)))
+        if (!CoAGreench::IsEligible(player->GetLevel(), participants.HasDamaged(guid), player->GetZoneId()))
             continue;
         if (HasClaimed(player, period))
             continue;
@@ -227,8 +223,25 @@ public:
     }
 };
 
+class greench_present_level : public PlayerScript
+{
+public:
+    greench_present_level() : PlayerScript("greench_present_level", { PLAYERHOOK_ON_BEFORE_OPEN_ITEM }) { }
+
+    bool OnPlayerBeforeOpenItem(Player* player, Item* item) override
+    {
+        ItemTemplate const* proto = item->GetTemplate();
+        if (item->GetEntry() != ITEM_RETURNED_PRESENT || player->GetLevel() >= proto->RequiredLevel)
+            return true;
+        player->SendEquipError(EQUIP_ERR_CANT_EQUIP_LEVEL_I, item, nullptr, proto->ItemId);
+        player->SendLootRelease(item->GetGUID());
+        return false;
+    }
+};
+
 void AddSC_CoAWinterVeilGreenchRewards()
 {
     new greench_present_loot();
     new greench_gift_delete();
+    new greench_present_level();
 }
