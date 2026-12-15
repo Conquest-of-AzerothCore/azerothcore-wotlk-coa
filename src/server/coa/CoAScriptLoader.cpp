@@ -125,6 +125,8 @@ void AddAscensionArenaQueueScripts();
 void AddSC_AscensionArenaReadyCrystal();
 void AddCoAPlayerTicketScripts();
 void AddCoARotationAssistScripts();
+void AddCoAMythicShadowfangKeepScripts();
+void AddCoAMythicClassicDungeonsScripts();
 void AddAscensionWildcardScripts();
 void AddSC_AscensionWildcardRecuperate();
 void AddSC_AscensionWildcardArcane();
@@ -843,6 +845,8 @@ void AddCoAScripts()
     AddSC_AscensionArenaReadyCrystal();
     AddCoAPlayerTicketScripts();
     AddCoARotationAssistScripts();
+    AddCoAMythicShadowfangKeepScripts();
+    AddCoAMythicClassicDungeonsScripts();
     AddAscensionWildcardScripts();
     AddSC_AscensionWildcardRecuperate();
     AddSC_AscensionWildcardArcane();

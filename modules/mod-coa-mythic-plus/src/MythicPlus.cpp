@@ -2756,6 +2756,13 @@ bool InRunningKey(Map* map)
     return run && run->state == STATE_RUNNING;
 }
 
+float MythicPlusHealthFactor(Map* map)
+{
+    std::lock_guard<std::recursive_mutex> guard(g_lock);
+    Run* run = RunFor(map);
+    return run && run->state == STATE_RUNNING ? run->scaling.health : 1.0f;
+}
+
 std::vector<Player*> BoonTargets(Player* user);
 
 class npc_coa_mythic_boon : public CreatureScript
