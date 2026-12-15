@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "name": "Runemaster: Inscription: Leyline 561260-561263 is a buff the target can cancel (#13081)",
+  "contract": [
+    "Tooltip 561260: 'Attunes an ally to the leylines, increasing damage taken from spells by up to $s1 and healing spells by up to $s2.'",
+    "Both effects are auras on TARGET_UNIT_TARGET_RAID (57): aura 14 MOD_DAMAGE_TAKEN with a positive value and aura 115 MOD_HEALING, like Amplify Magic 1008.",
+    "SpellMgr counts a positive aura 14 as negative; without spell_custom_attr 100663296 (POSITIVE_EFF0 | POSITIVE_EFF1, the stock Amplify Magic value) a self-cast is applied as a debuff and CMSG_CANCEL_AURA refuses the spell on every target.",
+    "Rank 1 self-cast must be applied as a buff and be removed by cancel_aura.",
+    "Rank 4 cast on a grouped ally is applied as a buff (a friendly caster already gives that before the fix) and the ally's cancel_aura must remove it, which only passes when the spell itself is positive."
+  ],
+  "timeout_ms": 90000,
+  "players": [
+    {"id": "rm", "race": 1, "class": 32, "level": 60},
+    {"id": "ally", "race": 1, "class": 32, "level": 60}
+  ],
+  "steps": [
+    {"action": "wait", "ms": 5000},
+    {"action": "learn", "actor": "rm", "spell": 561260},
+    {"action": "learn", "actor": "rm", "spell": 561263},
+    {"action": "cast", "actor": "rm", "spell": 561260},
+    {
+      "action": "assert", "label": "SETUP: Inscription: Leyline rank 1 (561260) self-cast is on rm",
+      "actor": "rm", "metric": "aura", "spell": 561260, "equals": 1, "within_ms": 2000
+    },
+    {
+      "action": "assert", "label": "Inscription: Leyline rank 1 (561260) self-cast is applied as a buff",
+      "actor": "rm", "metric": "aura_positive", "spell": 561260, "equals": 1
+    },
+    {"action": "cancel_aura", "actor": "rm", "spell": 561260},
+    {
+      "action": "assert", "label": "Cancelling Inscription: Leyline rank 1 (561260) removes it from rm",
+      "actor": "rm", "metric": "aura", "spell": 561260, "equals": 0, "within_ms": 1000
+    },
+    {"action": "group", "actor": "rm", "target": "ally"},
+    {"action": "wait", "ms": 2500},
+    {"action": "cast", "actor": "rm", "spell": 561263, "target": "ally"},
+    {
+      "action": "assert", "label": "SETUP: Inscription: Leyline rank 4 (561263) ally-cast is on ally",
+      "actor": "ally", "metric": "aura", "spell": 561263, "equals": 1, "within_ms": 2000
+    },
+    {
+      "action": "assert", "label": "Inscription: Leyline rank 4 (561263) ally-cast is applied as a buff on ally",
+      "actor": "ally", "metric": "aura_positive", "spell": 561263, "equals": 1
+    },
+    {"action": "cancel_aura", "actor": "ally", "spell": 561263},
+    {
+      "action": "assert", "label": "The ally cancelling Inscription: Leyline rank 4 (561263) removes it",
+      "actor": "ally", "metric": "aura", "spell": 561263, "equals": 0, "within_ms": 1000
+    }
+  ]
+}
