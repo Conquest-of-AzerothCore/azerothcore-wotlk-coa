@@ -979,9 +979,9 @@ void HandleRangerAdvantageSpent(Player* player, uint8 amount)
 {
     if (player->HasAura(SPELL_RANGER_RUB_IT_IN))
     {
-        for (uint8 index = 0; index < amount; ++index)
-            if (roll_chance_i(RANGER_ADVANTAGE_REFUND_CHANCE))
-                AddRangerAdvantage(player, 1);
+        uint32 const chance = std::min<uint32>(100u, uint32(amount) * RANGER_ADVANTAGE_REFUND_CHANCE);
+        if (roll_chance_i(chance))
+            AddRangerAdvantage(player, 1);
     }
 
     if (player->HasAura(SPELL_RANGER_SNIPERS_FOCUS))
