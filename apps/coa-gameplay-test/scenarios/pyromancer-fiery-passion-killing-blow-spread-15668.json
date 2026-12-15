@@ -16,7 +16,10 @@
     "Explode is critical and the neighbour gets Blaze with the time the dying target's Blaze had left (within",
     "1.5 s below the snapshot taken just before the kill), not a fresh 15 s Blaze (DurationIndex 8).",
     "The surviving-target spread stays proven by the class conformance entries 560525 spread_explode,",
-    "spread_ignite, spread_neltharion, no_spread_noncrit and no_spread_without_fired_up."
+    "spread_ignite, spread_neltharion, no_spread_noncrit and no_spread_without_fired_up.",
+    "Blaze ticks once on application (AttributesEx5 0x200), so the setup waits for its next periodic tick.",
+    "Blaze and Explode share the 1.5 s global cooldown (StartRecoveryCategory 133, StartRecoveryTime 1500),",
+    "so each cast that follows another one waits it out first."
   ],
   "timeout_ms": 60000,
   "players": [
@@ -167,14 +170,19 @@
       "value": 1213
     },
     {
+      "action": "wait",
+      "label": "Let the global cooldown pass",
+      "ms": 1600
+    },
+    {
       "action": "assert",
-      "label": "SETUP: Blaze has ticked, so its next tick is about 3 s away and cannot take the kill",
+      "label": "SETUP: Blaze ticked again after its tick on application; its next tick, 3 s away, cannot take the kill",
       "actor": "p",
       "metric": "spell_damage_count",
       "spell": 572160,
       "target": "plain_target",
       "periodic": true,
-      "min": 1,
+      "min": 2,
       "within_ms": 3500
     },
     {
@@ -254,6 +262,11 @@
       "value": 1213
     },
     {
+      "action": "wait",
+      "label": "Let the global cooldown pass",
+      "ms": 1600
+    },
+    {
       "action": "cast",
       "actor": "p",
       "spell": 572160,
@@ -290,14 +303,19 @@
       "value": 1213
     },
     {
+      "action": "wait",
+      "label": "Let the global cooldown pass",
+      "ms": 1600
+    },
+    {
       "action": "assert",
-      "label": "SETUP: Blaze has ticked, so its next tick is about 3 s away and cannot take the kill",
+      "label": "SETUP: Blaze ticked again after its tick on application; its next tick, 3 s away, cannot take the kill",
       "actor": "p",
       "metric": "spell_damage_count",
       "spell": 572160,
       "target": "crit_target",
       "periodic": true,
-      "min": 1,
+      "min": 2,
       "within_ms": 3500
     },
     {
