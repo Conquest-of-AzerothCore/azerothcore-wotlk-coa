@@ -1,0 +1,514 @@
+{
+  "schema": 1,
+  "name": "Winter Veil vendors sell no epics",
+  "contract": [
+    "Stock npc_vendor rows sold wrapping paper under 17303 and 17304. Ascension re-used those ids for the epics",
+    "Musket of the Gate Warden and Crystalized Water Spike, so the Smokywood Pastures vendors sold raid gear.",
+    "The epics and Recipe: Hot Apple Cider 34413 are off all eight vendors (a vendor_price of -1 means the item is",
+    "not on the shelves); the remaining wrapping paper 17307 stays for sale."
+  ],
+  "timeout_ms": 60000,
+  "location": {
+    "map": 0,
+    "x": -8917.41,
+    "y": -115.853,
+    "z": 82.3711,
+    "o": 0.0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "creatures": [
+    {
+      "id": "penney",
+      "owner": "p",
+      "entry": 13420,
+      "faction": 35,
+      "level": 60,
+      "distance": 2
+    },
+    {
+      "id": "nardstrum",
+      "owner": "p",
+      "entry": 13429,
+      "faction": 35,
+      "level": 60,
+      "distance": 3
+    },
+    {
+      "id": "seersa",
+      "owner": "p",
+      "entry": 13432,
+      "faction": 35,
+      "level": 60,
+      "distance": 4
+    },
+    {
+      "id": "wulmort",
+      "owner": "p",
+      "entry": 13433,
+      "faction": 35,
+      "level": 60,
+      "distance": 2
+    },
+    {
+      "id": "khole",
+      "owner": "p",
+      "entry": 13435,
+      "faction": 35,
+      "level": 60,
+      "distance": 3
+    },
+    {
+      "id": "wolgren",
+      "owner": "p",
+      "entry": 23010,
+      "faction": 35,
+      "level": 60,
+      "distance": 4
+    },
+    {
+      "id": "hotoppik",
+      "owner": "p",
+      "entry": 23012,
+      "faction": 35,
+      "level": 60,
+      "distance": 2
+    },
+    {
+      "id": "eebee",
+      "owner": "p",
+      "entry": 23064,
+      "faction": 35,
+      "level": 60,
+      "distance": 3
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "client_packet",
+      "label": "Ask Penney Copperpinch for the wares",
+      "actor": "p",
+      "opcode": 414,
+      "fields": [
+        {
+          "actor_guid": "penney"
+        }
+      ],
+      "consumed": false
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the shop of Penney Copperpinch opens",
+      "actor": "p",
+      "metric": "vendor_list_packets",
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Penney Copperpinch still sells Purple Ribboned Wrapping Paper 17307",
+      "actor": "p",
+      "metric": "vendor_price",
+      "item": 17307,
+      "min": 0
+    },
+    {
+      "action": "assert",
+      "label": "Penney Copperpinch does not sell Musket of the Gate Warden 17303",
+      "actor": "p",
+      "metric": "vendor_price",
+      "item": 17303,
+      "equals": -1
+    },
+    {
+      "action": "assert",
+      "label": "Penney Copperpinch does not sell Crystalized Water Spike 17304",
+      "actor": "p",
+      "metric": "vendor_price",
+      "item": 17304,
+      "equals": -1
+    },
+    {
+      "action": "assert",
+      "label": "Penney Copperpinch does not sell Recipe: Hot Apple Cider 34413",
+      "actor": "p",
+      "metric": "vendor_price",
+      "item": 34413,
+      "equals": -1
+    },
+    {
+      "action": "client_packet",
+      "label": "Ask Nardstrum Copperpinch for the wares",
+      "actor": "p",
+      "opcode": 414,
+      "fields": [
+        {
+          "actor_guid": "nardstrum"
+        }
+      ],
+      "consumed": false
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the shop of Nardstrum Copperpinch opens",
+      "actor": "p",
+      "metric": "vendor_list_packets",
+      "equals": 2,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Nardstrum Copperpinch still sells Purple Ribboned Wrapping Paper 17307",
+      "actor": "p",
+      "metric": "vendor_price",
+      "item": 17307,
+      "min": 0
+    },
+    {
+      "action": "assert",
+      "label": "Nardstrum Copperpinch does not sell Musket of the Gate Warden 17303",
+      "actor": "p",
+      "metric": "vendor_price",
+      "item": 17303,
+      "equals": -1
+    },
+    {
+      "action": "assert",
+      "label": "Nardstrum Copperpinch does not sell Crystalized Water Spike 17304",
+      "actor": "p",
+      "metric": "vendor_price",
+      "item": 17304,
+      "equals": -1
+    },
+    {
+      "action": "assert",
+      "label": "Nardstrum Copperpinch does not sell Recipe: Hot Apple Cider 34413",
+      "actor": "p",
+      "metric": "vendor_price",
+      "item": 34413,
+      "equals": -1
+    },
+    {
+      "action": "client_packet",
+      "label": "Ask Seersa Copperpinch for the wares",
+      "actor": "p",
+      "opcode": 414,
+      "fields": [
+        {
+          "actor_guid": "seersa"
+        }
+      ],
+      "consumed": false
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the shop of Seersa Copperpinch opens",
+      "actor": "p",
+      "metric": "vendor_list_packets",
+      "equals": 3,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Seersa Copperpinch still sells Purple Ribboned Wrapping Paper 17307",
+      "actor": "p",
+      "metric": "vendor_price",
+      "item": 17307,
+      "min": 0
+    },
+    {
+      "action": "assert",
+      "label": "Seersa Copperpinch does not sell Musket of the Gate Warden 17303",
+      "actor": "p",
+      "metric": "vendor_price",
+      "item": 17303,
+      "equals": -1
+    },
+    {
+      "action": "assert",
+      "label": "Seersa Copperpinch does not sell Crystalized Water Spike 17304",
+      "actor": "p",
+      "metric": "vendor_price",
+      "item": 17304,
+      "equals": -1
+    },
+    {
+      "action": "assert",
+      "label": "Seersa Copperpinch does not sell Recipe: Hot Apple Cider 34413",
+      "actor": "p",
+      "metric": "vendor_price",
+      "item": 34413,
+      "equals": -1
+    },
+    {
+      "action": "client_packet",
+      "label": "Ask Wulmort Jinglepocket for the wares",
+      "actor": "p",
+      "opcode": 414,
+      "fields": [
+        {
+          "actor_guid": "wulmort"
+        }
+      ],
+      "consumed": false
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the shop of Wulmort Jinglepocket opens",
+      "actor": "p",
+      "metric": "vendor_list_packets",
+      "equals": 4,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Wulmort Jinglepocket still sells Purple Ribboned Wrapping Paper 17307",
+      "actor": "p",
+      "metric": "vendor_price",
+      "item": 17307,
+      "min": 0
+    },
+    {
+      "action": "assert",
+      "label": "Wulmort Jinglepocket does not sell Musket of the Gate Warden 17303",
+      "actor": "p",
+      "metric": "vendor_price",
+      "item": 17303,
+      "equals": -1
+    },
+    {
+      "action": "assert",
+      "label": "Wulmort Jinglepocket does not sell Crystalized Water Spike 17304",
+      "actor": "p",
+      "metric": "vendor_price",
+      "item": 17304,
+      "equals": -1
+    },
+    {
+      "action": "assert",
+      "label": "Wulmort Jinglepocket does not sell Recipe: Hot Apple Cider 34413",
+      "actor": "p",
+      "metric": "vendor_price",
+      "item": 34413,
+      "equals": -1
+    },
+    {
+      "action": "client_packet",
+      "label": "Ask Khole Jinglepocket for the wares",
+      "actor": "p",
+      "opcode": 414,
+      "fields": [
+        {
+          "actor_guid": "khole"
+        }
+      ],
+      "consumed": false
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the shop of Khole Jinglepocket opens",
+      "actor": "p",
+      "metric": "vendor_list_packets",
+      "equals": 5,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Khole Jinglepocket still sells Purple Ribboned Wrapping Paper 17307",
+      "actor": "p",
+      "metric": "vendor_price",
+      "item": 17307,
+      "min": 0
+    },
+    {
+      "action": "assert",
+      "label": "Khole Jinglepocket does not sell Musket of the Gate Warden 17303",
+      "actor": "p",
+      "metric": "vendor_price",
+      "item": 17303,
+      "equals": -1
+    },
+    {
+      "action": "assert",
+      "label": "Khole Jinglepocket does not sell Crystalized Water Spike 17304",
+      "actor": "p",
+      "metric": "vendor_price",
+      "item": 17304,
+      "equals": -1
+    },
+    {
+      "action": "assert",
+      "label": "Khole Jinglepocket does not sell Recipe: Hot Apple Cider 34413",
+      "actor": "p",
+      "metric": "vendor_price",
+      "item": 34413,
+      "equals": -1
+    },
+    {
+      "action": "client_packet",
+      "label": "Ask Wolgren Jinglepocket for the wares",
+      "actor": "p",
+      "opcode": 414,
+      "fields": [
+        {
+          "actor_guid": "wolgren"
+        }
+      ],
+      "consumed": false
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the shop of Wolgren Jinglepocket opens",
+      "actor": "p",
+      "metric": "vendor_list_packets",
+      "equals": 6,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Wolgren Jinglepocket still sells Purple Ribboned Wrapping Paper 17307",
+      "actor": "p",
+      "metric": "vendor_price",
+      "item": 17307,
+      "min": 0
+    },
+    {
+      "action": "assert",
+      "label": "Wolgren Jinglepocket does not sell Musket of the Gate Warden 17303",
+      "actor": "p",
+      "metric": "vendor_price",
+      "item": 17303,
+      "equals": -1
+    },
+    {
+      "action": "assert",
+      "label": "Wolgren Jinglepocket does not sell Crystalized Water Spike 17304",
+      "actor": "p",
+      "metric": "vendor_price",
+      "item": 17304,
+      "equals": -1
+    },
+    {
+      "action": "assert",
+      "label": "Wolgren Jinglepocket does not sell Recipe: Hot Apple Cider 34413",
+      "actor": "p",
+      "metric": "vendor_price",
+      "item": 34413,
+      "equals": -1
+    },
+    {
+      "action": "client_packet",
+      "label": "Ask Hotoppik Copperpinch for the wares",
+      "actor": "p",
+      "opcode": 414,
+      "fields": [
+        {
+          "actor_guid": "hotoppik"
+        }
+      ],
+      "consumed": false
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the shop of Hotoppik Copperpinch opens",
+      "actor": "p",
+      "metric": "vendor_list_packets",
+      "equals": 7,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Hotoppik Copperpinch still sells Purple Ribboned Wrapping Paper 17307",
+      "actor": "p",
+      "metric": "vendor_price",
+      "item": 17307,
+      "min": 0
+    },
+    {
+      "action": "assert",
+      "label": "Hotoppik Copperpinch does not sell Musket of the Gate Warden 17303",
+      "actor": "p",
+      "metric": "vendor_price",
+      "item": 17303,
+      "equals": -1
+    },
+    {
+      "action": "assert",
+      "label": "Hotoppik Copperpinch does not sell Crystalized Water Spike 17304",
+      "actor": "p",
+      "metric": "vendor_price",
+      "item": 17304,
+      "equals": -1
+    },
+    {
+      "action": "assert",
+      "label": "Hotoppik Copperpinch does not sell Recipe: Hot Apple Cider 34413",
+      "actor": "p",
+      "metric": "vendor_price",
+      "item": 34413,
+      "equals": -1
+    },
+    {
+      "action": "client_packet",
+      "label": "Ask Eebee Jinglepocket for the wares",
+      "actor": "p",
+      "opcode": 414,
+      "fields": [
+        {
+          "actor_guid": "eebee"
+        }
+      ],
+      "consumed": false
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the shop of Eebee Jinglepocket opens",
+      "actor": "p",
+      "metric": "vendor_list_packets",
+      "equals": 8,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Eebee Jinglepocket still sells Purple Ribboned Wrapping Paper 17307",
+      "actor": "p",
+      "metric": "vendor_price",
+      "item": 17307,
+      "min": 0
+    },
+    {
+      "action": "assert",
+      "label": "Eebee Jinglepocket does not sell Musket of the Gate Warden 17303",
+      "actor": "p",
+      "metric": "vendor_price",
+      "item": 17303,
+      "equals": -1
+    },
+    {
+      "action": "assert",
+      "label": "Eebee Jinglepocket does not sell Crystalized Water Spike 17304",
+      "actor": "p",
+      "metric": "vendor_price",
+      "item": 17304,
+      "equals": -1
+    },
+    {
+      "action": "assert",
+      "label": "Eebee Jinglepocket does not sell Recipe: Hot Apple Cider 34413",
+      "actor": "p",
+      "metric": "vendor_price",
+      "item": 34413,
+      "equals": -1
+    }
+  ]
+}
