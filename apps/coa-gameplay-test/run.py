@@ -2003,6 +2003,12 @@ def validate(scenario, clock=REAL_CLOCK):
             if metric == 'item_loot_item_rate':
                 require('entry' in step and ('item' in step or 'items' in step),
                         f'{where}: metric needs an item loot entry and an item or items')
+                if 'items' in step:
+                    require('item' not in step, f'{where}: give item or items, not both')
+                    require(isinstance(step['items'], list) and step['items'],
+                            f'{where}.items must be a non-empty list of item entries')
+                    for index, item in enumerate(step['items']):
+                        number(item, f'{where}.items[{index}]', 1, 2**32 - 1, True)
             if 'in_container' in step:
                 require(metric == 'item_loot_item_rate', f'{where}: in_container only applies to item loot rates')
                 require(type(step['in_container']) is bool, f'{where}.in_container must be a boolean')

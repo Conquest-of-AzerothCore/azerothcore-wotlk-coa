@@ -7044,12 +7044,16 @@ private:
         if (metric == "dynamic_object_count")
         {
             Require(sSpellMgr->GetSpellInfo(spell) != nullptr, "Unknown ground-effect spell");
+            Unit const* owner = player;
+            if (auto caster = step.get_optional<std::string>("caster"))
+                owner = GetUnit(*caster);
+            ObjectGuid const ownerGuid = owner->GetGUID();
             std::list<WorldObject*> objects;
-            auto check = [player, spell](WorldObject* object)
+            auto check = [ownerGuid, spell](WorldObject* object)
             {
                 DynamicObject const* ground = object->ToDynObject();
                 return ground && ground->IsInWorld() && ground->GetSpellId() == spell &&
-                    ground->GetCasterGUID() == player->GetGUID();
+                    ground->GetCasterGUID() == ownerGuid;
             };
             Acore::WorldObjectListSearcher<decltype(check)> search(player, objects, check,
                 GRID_MAP_TYPE_MASK_DYNAMICOBJECT);

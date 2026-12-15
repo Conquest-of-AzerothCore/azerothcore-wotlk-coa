@@ -28,6 +28,13 @@ inline std::uint32_t MechanicCount(std::uint32_t base, std::uint32_t participant
     return base + (std::max(participants, minParticipants) - minParticipants) / playersPerExtra;
 }
 
+constexpr std::uint32_t MaxBlizzardZones = 5;
+
+inline std::uint32_t BlizzardZones(std::uint32_t participants, std::uint32_t minParticipants = MinParticipants)
+{
+    return std::min(MechanicCount(3, participants, 5, minParticipants), MaxBlizzardZones);
+}
+
 constexpr std::uint32_t WinterspringZone = 618;
 
 inline bool IsEligible(std::uint8_t level, bool hasDamaged, std::uint32_t zoneId)

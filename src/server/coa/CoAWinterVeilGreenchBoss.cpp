@@ -724,12 +724,15 @@ private:
                     _events.Repeat(1s);
                     break;
                 case EVENT_BLIZZARD:
+                {
                     for (Player* player : ArenaPlayers())
                         me->EngageWithTarget(player);
-                    for (Unit* target : RandomPlayers(MechanicCount(3, 5), Tanks()))
+                    uint32 const zones = CoAGreench::BlizzardZones(_participants.PeakCount(), _settings.minPlayers);
+                    for (Unit* target : RandomPlayers(zones, Tanks()))
                         me->CastSpell(target, SPELL_BLIZZARD, true);
                     _events.Repeat(8s);
                     break;
+                }
                 case EVENT_PRESENT_BOMBS:
                     DropPresentBombs();
                     _events.Repeat(8s);
@@ -943,6 +946,7 @@ private:
                 player->RemoveAurasDueToSpell(SPELL_COAL_DUST);
             }
         }
+        me->RemoveDynObject(SPELL_BLIZZARD);
     }
 
     uint32 MechanicCount(uint32 base, uint32 playersPerExtra) const
