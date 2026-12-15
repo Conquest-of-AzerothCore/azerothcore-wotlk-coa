@@ -512,6 +512,7 @@ void AddSC_AscensionVoidPortal();
 void AddSC_AscensionWoollyPride();
 void AddSC_AscensionIdleGaze();
 void AddSC_AscensionDamageShields();
+void AddSC_CoAGrumpus();
 void AddSC_CoAWinterVeilGreench();
 void AddSC_CoAWinterVeilGreenchBoss();
 void AddSC_CoAWinterVeilGreenchAdds();
@@ -1032,6 +1033,7 @@ void AddCoAScripts()
     AddSC_AscensionWoollyPride();
     AddSC_AscensionIdleGaze();
     AddSC_AscensionDamageShields();
+    AddSC_CoAGrumpus();
     AddSC_CoAWinterVeilGreench();
     AddSC_CoAWinterVeilGreenchBoss();
     AddSC_CoAWinterVeilGreenchAdds();
