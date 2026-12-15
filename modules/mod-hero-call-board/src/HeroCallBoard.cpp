@@ -10,6 +10,7 @@
 #include "GlobalScript.h"
 #include "GossipDef.h"
 #include "Group.h"
+#include "HeroCallBoardPvpChallengesPolicy.h"
 #include "LFGMgr.h"
 #include "Map.h"
 #include "ObjectAccessor.h"
@@ -74,6 +75,12 @@ namespace
 
     constexpr uint16 SmsgAutoQuestUpdate = 0x0927;
     constexpr uint32 AutoQuestOffer = 0;
+    constexpr uint16 SmsgPatchQuest = 0x056F;
+    constexpr std::size_t ClientQuestFields = 29;
+    constexpr std::size_t ClientQuestSortField = 26;
+    constexpr std::array<uint32, 5> QuestsWithoutClientRow = { CallboardPvp::QUEST_KILLING_BLOWS,
+        CallboardPvp::QUEST_CLASSES, CallboardPvp::QUEST_WIN_STREAK, CallboardPvp::QUEST_HIGH_RISK_HUNTER,
+        CallboardPvp::QUEST_HIGH_RISK_RAMPAGE };
     constexpr uint32 HeroCallBoard = 402000;
     constexpr uint32 WarchiefCommandBoard = 402001;
     constexpr uint32 PaleReachIntroduction = 175207;
@@ -174,6 +181,18 @@ namespace
         player->SendDirectMessage(&offer);
     }
 
+    void SendClientQuestRow(Player* player, Quest const* quest)
+    {
+        std::array<int32, ClientQuestFields> row{};
+        row[0] = static_cast<int32>(quest->GetQuestId());
+        row[ClientQuestSortField] = quest->GetZoneOrSort();
+
+        WorldPacket patch(SmsgPatchQuest, sizeof(row));
+        for (int32 field : row)
+            patch << field;
+        player->SendDirectMessage(&patch);
+    }
+
     void OfferPaleReachIntroduction(Player* player, uint32 previousLevel)
     {
         if (Quest const* quest = PaleReachIntroductionFor(player); quest && quest->GetMinLevel() > previousLevel)
@@ -271,10 +290,19 @@ namespace
             if (menu.GetMenuItemCount() < GOSSIP_MAX_MENU_ITEMS)
                 menu.AddMenuItem(quest->GetQuestId(), 2);
 
-        // CallBoardLayout reads the quests' QuestSort synchronously, even on a cold client cache.
+        // CallBoardLayout reads the quests' QuestSort synchronously, even on a cold client cache. One quest without
+        // a client Quest.dbc row makes it drop the whole category.
         for (uint16 index = 0; index < menu.GetMenuItemCount(); ++index)
-            if (Quest const* quest = sObjectMgr->GetQuestTemplate(menu.GetItem(index).QuestId))
-                player->PlayerTalkClass->SendQuestQueryResponse(quest);
+        {
+            Quest const* quest = sObjectMgr->GetQuestTemplate(menu.GetItem(index).QuestId);
+            if (!quest)
+                continue;
+
+            if (std::find(QuestsWithoutClientRow.begin(), QuestsWithoutClientRow.end(), quest->GetQuestId())
+                != QuestsWithoutClientRow.end())
+                SendClientQuestRow(player, quest);
+            player->PlayerTalkClass->SendQuestQueryResponse(quest);
+        }
 
         AddGossipItemFor(player, GOSSIP_ICON_CHAT, "Return", GOSSIP_SENDER_MAIN, CategoryReturn);
         SendBoardMenu(player, board);
