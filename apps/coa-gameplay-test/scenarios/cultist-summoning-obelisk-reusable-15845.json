@@ -4,12 +4,13 @@
   "contract": [
     "Summoning Obelisk (1200011) 'places a summoning obelisk ... allowing you and another ally to summon",
     "party and raid members'. Its ritual 194110 completes into Summoning Obelisk Completion (1200013), which",
-    "places the obelisk 194113 for 300 s (DurationIndex 5). The live gameobject export (exiles-db 2026-09-13)",
-    "gives 194113 type 23 (meeting stone) display 1058194 'Eldritch Obelisk'. A party member who uses it with",
-    "another member selected casts Meeting Stone Summon (23598), which opens the two-participant Meeting Stone",
-    "Summoning Portal (179944); once a second member clicks it, Ritual of Summoning Effect (7720) leaves the",
-    "selected member with a pending summon. The obelisk stays after the first summon, and a second use",
-    "summons a second, different member. Before the fix the ritual summoned one target and left nothing."
+    "places the obelisk 194113 for 300 s (DurationIndex 5). The live client's gameobject cache (captured",
+    "2026-09-04) gives 194113 type 23 (meeting stone), display 1058194 'Eldritch Obelisk' and size 0.15.",
+    "A party member who uses it with another member selected casts Meeting Stone Summon (23598), which opens",
+    "the two-participant Meeting Stone Summoning Portal (179944); once a second member clicks it, Ritual of",
+    "Summoning Effect (7720) leaves the selected member with a pending summon. The obelisk stays after the",
+    "first summon, and a second use summons a second, different member. Before the fix the ritual summoned one",
+    "target and left nothing."
   ],
   "timeout_ms": 120000,
   "location": {
@@ -121,6 +122,15 @@
       "metric": "gameobject_display",
       "entry": 194113,
       "equals": 1058194
+    },
+    {
+      "action": "assert",
+      "label": "the obelisk uses the live size 0.15",
+      "actor": "cultist",
+      "metric": "gameobject_scale",
+      "entry": 194113,
+      "min": 0.149,
+      "max": 0.151
     },
     {
       "action": "assert",
