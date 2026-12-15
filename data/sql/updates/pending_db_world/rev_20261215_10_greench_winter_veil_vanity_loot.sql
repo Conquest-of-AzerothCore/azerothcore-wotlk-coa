@@ -3,8 +3,10 @@ CREATE TEMPORARY TABLE `greench_red_vestments` SELECT * FROM `item_template` WHE
 CREATE TEMPORARY TABLE `greench_green_vestments` SELECT * FROM `item_template` WHERE `entry` = 141493;
 UPDATE `greench_red_vestments` SET `entry` = 9426003, `name` = 'Red Christmas Vestments', `displayid` = 68170;
 UPDATE `greench_green_vestments` SET `entry` = 9426004, `name` = 'Green Christmas Vestments', `displayid` = 68166;
-INSERT IGNORE INTO `item_template` SELECT * FROM `greench_red_vestments`;
-INSERT IGNORE INTO `item_template` SELECT * FROM `greench_green_vestments`;
+INSERT INTO `item_template` SELECT * FROM `greench_red_vestments`
+ON DUPLICATE KEY UPDATE `name` = VALUES(`name`), `displayid` = VALUES(`displayid`);
+INSERT INTO `item_template` SELECT * FROM `greench_green_vestments`
+ON DUPLICATE KEY UPDATE `name` = VALUES(`name`), `displayid` = VALUES(`displayid`);
 DROP TEMPORARY TABLE `greench_red_vestments`, `greench_green_vestments`;
 
 DELETE FROM `item_dbc` WHERE `ID` IN (9426003, 9426004)
