@@ -18,6 +18,7 @@
 #include "LFGMgr.h"
 #include "LootMgr.h"
 #include "Map.h"
+#include "ObjectAccessor.h"
 #include "ObjectMgr.h"
 #include "Opcodes.h"
 #include "Player.h"
@@ -31,6 +32,7 @@
 #include <map>
 #include <memory>
 #include <mutex>
+#include <optional>
 #include <vector>
 
 namespace HighRisk
@@ -429,12 +431,72 @@ void ClaimGold(Player* player, GameObject* object)
     }
 }
 
+constexpr char KillNoteKey[] = "highrisk.kill_note";
+constexpr char OutOfLevelRangeKillerText[] =
+    "You've killed a player that wasn't in your level range (5 levels), no items were dropped.";
+constexpr char AcrossMaxLevelKillerText[] =
+    "High-Risk loot only drops when both players are max level or both are below it, no items were dropped.";
+constexpr char RefusedVictimText[] =
+    "You were killed by a player, but no items were dropped: High-Risk loot only drops when both players are "
+    "max level or both are below it and within 5 levels of each other.";
+
+struct KillRecord
+{
+    ObjectGuid killer;
+    KillVerdict verdict = KillVerdict::Drops;
+};
+
+struct KillNote : DataMap::Base
+{
+    KillRecord record;
+};
+
+void NoteKill(Player* victim, Player* killer)
+{
+    if (!killer || killer == victim)
+    {
+        victim->CustomData.Erase(KillNoteKey);
+        return;
+    }
+    KillNote* note = victim->CustomData.GetDefault<KillNote>(KillNoteKey);
+    note->record.killer = killer->GetGUID();
+    note->record.verdict = Verdict(killer->GetLevel(), victim->GetLevel(), killer->IsMaxLevel(),
+        victim->IsMaxLevel());
+}
+
+std::optional<KillRecord> TakeKillNote(Player* victim)
+{
+    KillNote const* note = victim->CustomData.Get<KillNote>(KillNoteKey);
+    if (!note)
+        return std::nullopt;
+    KillRecord const record = note->record;
+    victim->CustomData.Erase(KillNoteKey);
+    return record;
+}
+
+bool RefuseKillLoot(Player* victim, std::optional<KillRecord> const& kill)
+{
+    if (!kill || kill->verdict == KillVerdict::Drops)
+        return false;
+    ChatHandler(victim->GetSession()).SendSysMessage(RefusedVictimText);
+    if (Player* killer = ObjectAccessor::FindPlayer(kill->killer); killer && killer->GetSession())
+        ChatHandler(killer->GetSession()).SendSysMessage(kill->verdict == KillVerdict::OutOfLevelRange
+            ? OutOfLevelRangeKillerText : AcrossMaxLevelKillerText);
+    LOG_INFO("server.worldserver", "High Risk death for {}: killer {} outside the loot rules ({}); no chest",
+        victim->GetGUID().ToString(), kill->killer.ToString(),
+        kill->verdict == KillVerdict::OutOfLevelRange ? "level range" : "max level");
+    return true;
+}
+
 void Drop(Player* player)
 {
+    std::optional<KillRecord> const kill = TakeKillNote(player);
     if (!enabled || !loaded || !OpenWorld(player) || player->GetLevel() < MinimumLevel
         || player->GetSession()->IsBot())
         return;
     if (!Eligible(player->GetLevel(), InHighRisk(player), !OpenWorld(player), player->GetSession()->IsBot()))
+        return;
+    if (RefuseKillLoot(player, kill))
         return;
 
     std::vector<Item*> gear;
@@ -658,6 +720,18 @@ public:
     }
 };
 
+class RiskKills final : public UnitScript
+{
+public:
+    RiskKills() : UnitScript("highrisk_kills", true, {UNITHOOK_ON_UNIT_DEATH}) { }
+
+    void OnUnitDeath(Unit* unit, Unit* killer) override
+    {
+        if (Player* victim = unit ? unit->ToPlayer() : nullptr)
+            NoteKill(victim, killer ? killer->GetCharmerOrOwnerPlayerOrPlayerItself() : nullptr);
+    }
+};
+
 class RiskQueues final : public PlayerScript
 {
 public:
@@ -799,6 +873,7 @@ void AddSC_AscensionHighRisk()
 {
     new HighRisk::RiskWorld();
     new HighRisk::RiskPlayer();
+    new HighRisk::RiskKills();
     new HighRisk::RiskQueues();
     new HighRisk::RiskMaps();
     new HighRisk::RiskChest();

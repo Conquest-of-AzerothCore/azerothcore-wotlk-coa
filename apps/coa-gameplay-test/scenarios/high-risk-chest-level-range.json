@@ -1,0 +1,495 @@
+{
+  "schema": 1,
+  "name": "A High-Risk chest drops only for kills within 5 levels and on the same side of the max level",
+  "contract": [
+    "On a level 60 cap, a High-Risk player killed by a player more than 5 levels away, or by a player on",
+    "the other side of the max level (60 kills 59, 59 kills 60), drops no chest and loses no gold. The",
+    "killer is told the level range or the max-level rule refused the loot; the victim is told the rule.",
+    "40 kills 34: no chest, level-range line. 60 kills 59 and 59 kills 60: no chest, max-level line.",
+    "A second level 40 killer kills 35 (5 apart, both below max): the chest drops and it gets no line.",
+    "Every kill is a real killing blow at one spot, so the chest count stays 0 until the last kill;",
+    "no other scenario drops a High-Risk chest within 20 yards of it (the chest count is phase-wide).",
+    "Killer line, from the PR author's screenshot of original Ascension: \"You've killed a player that",
+    "wasn't in your level range (5 levels), no items were dropped.\" The max-level and victim lines are",
+    "this fork's wording (#15846).",
+    "Requires HighRisk.Losses = 1 and HighRisk.GearChance, HighRisk.ResourceChance and",
+    "HighRisk.GoldChance = 100 in coa.conf (as high-risk-chest-recovery.json)."
+  ],
+  "timeout_ms": 180000,
+  "max_player_level": 60,
+  "location": {
+    "map": 0,
+    "x": -10022.6,
+    "y": 1813.3,
+    "z": 37.9,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "k40",
+      "race": 2,
+      "class": 1,
+      "level": 40,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000,
+      "spell_hit_rating": 10000
+    },
+    {
+      "id": "v34",
+      "race": 1,
+      "class": 1,
+      "level": 34
+    },
+    {
+      "id": "v35",
+      "race": 1,
+      "class": 1,
+      "level": 35
+    },
+    {
+      "id": "k60",
+      "race": 2,
+      "class": 1,
+      "level": 60,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000,
+      "spell_hit_rating": 10000
+    },
+    {
+      "id": "v59",
+      "race": 1,
+      "class": 1,
+      "level": 59
+    },
+    {
+      "id": "k59",
+      "race": 2,
+      "class": 1,
+      "level": 59,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000,
+      "spell_hit_rating": 10000
+    },
+    {
+      "id": "v60",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "k40b",
+      "race": 2,
+      "class": 1,
+      "level": 40,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000,
+      "spell_hit_rating": 10000
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "set_aura",
+      "actor": "k40",
+      "spell": 1004019,
+      "stacks": 1
+    },
+    {
+      "action": "pvp",
+      "actor": "k40",
+      "enabled": true
+    },
+    {
+      "action": "set_aura",
+      "actor": "k60",
+      "spell": 1004019,
+      "stacks": 1
+    },
+    {
+      "action": "pvp",
+      "actor": "k60",
+      "enabled": true
+    },
+    {
+      "action": "set_aura",
+      "actor": "k59",
+      "spell": 1004019,
+      "stacks": 1
+    },
+    {
+      "action": "pvp",
+      "actor": "k59",
+      "enabled": true
+    },
+    {
+      "action": "set_aura",
+      "actor": "k40b",
+      "spell": 1004019,
+      "stacks": 1
+    },
+    {
+      "action": "pvp",
+      "actor": "k40b",
+      "enabled": true
+    },
+    {
+      "action": "set_aura",
+      "actor": "v34",
+      "spell": 1004019,
+      "stacks": 1
+    },
+    {
+      "action": "pvp",
+      "actor": "v34",
+      "enabled": true
+    },
+    {
+      "action": "add_item",
+      "actor": "v34",
+      "item": 723,
+      "count": 20
+    },
+    {
+      "action": "add_item",
+      "actor": "v34",
+      "item": 355242,
+      "count": 1
+    },
+    {
+      "action": "set_money",
+      "actor": "v34",
+      "value": 200000
+    },
+    {
+      "action": "set_aura",
+      "actor": "v35",
+      "spell": 1004019,
+      "stacks": 1
+    },
+    {
+      "action": "pvp",
+      "actor": "v35",
+      "enabled": true
+    },
+    {
+      "action": "add_item",
+      "actor": "v35",
+      "item": 723,
+      "count": 20
+    },
+    {
+      "action": "add_item",
+      "actor": "v35",
+      "item": 355242,
+      "count": 1
+    },
+    {
+      "action": "set_money",
+      "actor": "v35",
+      "value": 200000
+    },
+    {
+      "action": "set_aura",
+      "actor": "v59",
+      "spell": 1004019,
+      "stacks": 1
+    },
+    {
+      "action": "pvp",
+      "actor": "v59",
+      "enabled": true
+    },
+    {
+      "action": "add_item",
+      "actor": "v59",
+      "item": 723,
+      "count": 20
+    },
+    {
+      "action": "add_item",
+      "actor": "v59",
+      "item": 355242,
+      "count": 1
+    },
+    {
+      "action": "set_money",
+      "actor": "v59",
+      "value": 200000
+    },
+    {
+      "action": "set_aura",
+      "actor": "v60",
+      "spell": 1004019,
+      "stacks": 1
+    },
+    {
+      "action": "pvp",
+      "actor": "v60",
+      "enabled": true
+    },
+    {
+      "action": "add_item",
+      "actor": "v60",
+      "item": 723,
+      "count": 20
+    },
+    {
+      "action": "add_item",
+      "actor": "v60",
+      "item": 355242,
+      "count": 1
+    },
+    {
+      "action": "set_money",
+      "actor": "v60",
+      "value": 200000
+    },
+    {
+      "action": "set_health",
+      "actor": "v34",
+      "value": 1
+    },
+    {
+      "action": "attack",
+      "actor": "k40",
+      "target": "v34"
+    },
+    {
+      "action": "assert",
+      "label": "k40 kills v34",
+      "actor": "v34",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 8000
+    },
+    {
+      "action": "stop_attack",
+      "actor": "k40"
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: 6 levels apart drops no chest",
+      "actor": "k40",
+      "metric": "nearby_gameobject_count",
+      "entry": 994300,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "the killer is told the level range refused the loot",
+      "actor": "k40",
+      "metric": "system_message_contains",
+      "text": "wasn't in your level range (5 levels), no items were dropped",
+      "min": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "the victim is told the rule",
+      "actor": "v34",
+      "metric": "system_message_contains",
+      "text": "both are below it and within 5 levels of each other",
+      "min": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "v34 loses no gold",
+      "actor": "v34",
+      "metric": "carried_money",
+      "equals": 200000
+    },
+    {
+      "action": "set_health",
+      "actor": "v59",
+      "value": 1
+    },
+    {
+      "action": "attack",
+      "actor": "k60",
+      "target": "v59"
+    },
+    {
+      "action": "assert",
+      "label": "k60 kills v59",
+      "actor": "v59",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 8000
+    },
+    {
+      "action": "stop_attack",
+      "actor": "k60"
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: a max-level killer and a victim below max drop no chest",
+      "actor": "k60",
+      "metric": "nearby_gameobject_count",
+      "entry": 994300,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "the max-level killer is told the max-level rule",
+      "actor": "k60",
+      "metric": "system_message_contains",
+      "text": "both players are max level or both are below it, no items were dropped",
+      "min": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "the victim below max is told the rule",
+      "actor": "v59",
+      "metric": "system_message_contains",
+      "text": "both are below it and within 5 levels of each other",
+      "min": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "no level-range line within 5 levels",
+      "actor": "k60",
+      "metric": "system_message_contains",
+      "text": "wasn't in your level range (5 levels), no items were dropped",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "v59 loses no gold",
+      "actor": "v59",
+      "metric": "carried_money",
+      "equals": 200000
+    },
+    {
+      "action": "set_health",
+      "actor": "v60",
+      "value": 1
+    },
+    {
+      "action": "attack",
+      "actor": "k59",
+      "target": "v60"
+    },
+    {
+      "action": "assert",
+      "label": "k59 kills v60",
+      "actor": "v60",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 8000
+    },
+    {
+      "action": "stop_attack",
+      "actor": "k59"
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: a killer below max and a max-level victim drop no chest",
+      "actor": "k59",
+      "metric": "nearby_gameobject_count",
+      "entry": 994300,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "the killer below max is told the max-level rule",
+      "actor": "k59",
+      "metric": "system_message_contains",
+      "text": "both players are max level or both are below it, no items were dropped",
+      "min": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "the max-level victim is told the rule",
+      "actor": "v60",
+      "metric": "system_message_contains",
+      "text": "both are below it and within 5 levels of each other",
+      "min": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "v60 loses no gold",
+      "actor": "v60",
+      "metric": "carried_money",
+      "equals": 200000
+    },
+    {
+      "action": "set_health",
+      "actor": "v35",
+      "value": 1
+    },
+    {
+      "action": "attack",
+      "actor": "k40b",
+      "target": "v35"
+    },
+    {
+      "action": "assert",
+      "label": "k40b kills v35",
+      "actor": "v35",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 8000
+    },
+    {
+      "action": "stop_attack",
+      "actor": "k40b"
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "5 levels apart drops the chest",
+      "actor": "k40b",
+      "metric": "nearby_gameobject_count",
+      "entry": 994300,
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: no level-range line for the kill in range",
+      "actor": "k40b",
+      "metric": "system_message_contains",
+      "text": "wasn't in your level range (5 levels), no items were dropped",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "no max-level line for the kill in range",
+      "actor": "k40b",
+      "metric": "system_message_contains",
+      "text": "both players are max level or both are below it, no items were dropped",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "no victim line when the chest drops",
+      "actor": "v35",
+      "metric": "system_message_contains",
+      "text": "both are below it and within 5 levels of each other",
+      "equals": 0
+    }
+  ]
+}

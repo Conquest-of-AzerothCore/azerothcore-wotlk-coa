@@ -1,0 +1,225 @@
+{
+  "schema": 1,
+  "name": "A High-Risk pet killing blow counts as its owner's kill; a self death still drops the chest",
+  "contract": [
+    "A level 40 warlock's Imp (688) lands the killing blow on a level 30 High-Risk player: the owner's level",
+    "decides, so no chest drops, the owner gets the level-range line and the victim the rule line.",
+    "A level 40 High-Risk player who dies to its own damage (die) has no player killer: the chest drops",
+    "as before and no rule line is sent. The chest count stays 0 until the self death; no other",
+    "scenario drops a High-Risk chest within 20 yards of this spot (#15846).",
+    "Requires HighRisk.Losses = 1 and HighRisk.GearChance, HighRisk.ResourceChance and",
+    "HighRisk.GoldChance = 100 in coa.conf (as high-risk-chest-recovery.json)."
+  ],
+  "timeout_ms": 150000,
+  "max_player_level": 60,
+  "location": {
+    "map": 0,
+    "x": -10285,
+    "y": 800,
+    "z": 53,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "w",
+      "race": 2,
+      "class": 9,
+      "level": 40,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000,
+      "spell_hit_rating": 10000
+    },
+    {
+      "id": "v30",
+      "race": 1,
+      "class": 1,
+      "level": 30
+    },
+    {
+      "id": "s",
+      "race": 1,
+      "class": 1,
+      "level": 40
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "learn",
+      "actor": "w",
+      "spell": 688
+    },
+    {
+      "action": "cast",
+      "actor": "w",
+      "spell": 688
+    },
+    {
+      "action": "assert",
+      "label": "the Imp is summoned",
+      "actor": "w",
+      "metric": "pet_entry",
+      "equals": 416,
+      "within_ms": 15000
+    },
+    {
+      "action": "set_aura",
+      "actor": "w",
+      "spell": 1004019,
+      "stacks": 1
+    },
+    {
+      "action": "pvp",
+      "actor": "w",
+      "enabled": true
+    },
+    {
+      "action": "set_aura",
+      "actor": "v30",
+      "spell": 1004019,
+      "stacks": 1
+    },
+    {
+      "action": "pvp",
+      "actor": "v30",
+      "enabled": true
+    },
+    {
+      "action": "add_item",
+      "actor": "v30",
+      "item": 723,
+      "count": 20
+    },
+    {
+      "action": "add_item",
+      "actor": "v30",
+      "item": 355242,
+      "count": 1
+    },
+    {
+      "action": "set_money",
+      "actor": "v30",
+      "value": 200000
+    },
+    {
+      "action": "set_aura",
+      "actor": "s",
+      "spell": 1004019,
+      "stacks": 1
+    },
+    {
+      "action": "pvp",
+      "actor": "s",
+      "enabled": true
+    },
+    {
+      "action": "add_item",
+      "actor": "s",
+      "item": 723,
+      "count": 20
+    },
+    {
+      "action": "add_item",
+      "actor": "s",
+      "item": 355242,
+      "count": 1
+    },
+    {
+      "action": "set_money",
+      "actor": "s",
+      "value": 200000
+    },
+    {
+      "action": "set_health",
+      "actor": "v30",
+      "value": 1
+    },
+    {
+      "action": "attack",
+      "actor": "w",
+      "target": "v30",
+      "pet": true
+    },
+    {
+      "action": "assert",
+      "label": "w kills v30",
+      "actor": "v30",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 8000
+    },
+    {
+      "action": "stop_attack",
+      "actor": "w"
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the Imp's kill 10 levels apart drops no chest",
+      "actor": "w",
+      "metric": "nearby_gameobject_count",
+      "entry": 994300,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "the Imp's owner is told the level range refused the loot",
+      "actor": "w",
+      "metric": "system_message_contains",
+      "text": "wasn't in your level range (5 levels), no items were dropped",
+      "min": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "the victim is told the rule",
+      "actor": "v30",
+      "metric": "system_message_contains",
+      "text": "both are below it and within 5 levels of each other",
+      "min": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "v30 loses no gold",
+      "actor": "v30",
+      "metric": "carried_money",
+      "equals": 200000
+    },
+    {
+      "action": "die",
+      "actor": "s"
+    },
+    {
+      "action": "assert",
+      "label": "s dies",
+      "actor": "s",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "a death without a player killer drops the chest",
+      "actor": "w",
+      "metric": "nearby_gameobject_count",
+      "entry": 994300,
+      "equals": 1,
+      "within_ms": 8000
+    },
+    {
+      "action": "assert",
+      "label": "no rule line for a death without a player killer",
+      "actor": "s",
+      "metric": "system_message_contains",
+      "text": "both are below it and within 5 levels of each other",
+      "equals": 0
+    }
+  ]
+}
