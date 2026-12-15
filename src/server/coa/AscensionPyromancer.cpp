@@ -558,10 +558,10 @@ void Refresh(Player* player)
     for (auto const& pair : player->GetSpellMap())
         if (player->HasSpell(pair.first) && Named(sSpellMgr->GetSpellInfo(pair.first), 800792))
             player->SetTemporarySpellReplacement(pair.first, player->HasAura(520937) ? Highest(player, 802174) : 0);
+    SyncActionBars(player);
     if (!player->HasAura(520937))
         for (uint32 id : PyromancerEchoRanks)
             player->removeSpell(id, SPEC_MASK_ALL, false);
-    SyncActionBars(player);
     if (player->HasAura(300751) && Count(player, EmberAura))
     {
         if (!player->HasAura(807542))

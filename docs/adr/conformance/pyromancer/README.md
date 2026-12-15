@@ -63,6 +63,7 @@ to 1658.
 | [0053](0053-pyromancer-draconic-aspect-survives-mounting.md) | Draconic Aspect survives mounting | accepted; issue #13827 (owner ruling 2026-12-15) |
 | [0054](0054-pyromancer-kaels-command-dormancy-is-707060-on-the-phoenix-which-casts-its-heals.md) | Kael's Command dormancy is 707060 on the Phoenix, which casts its heals | accepted; issue #10224 (owner ruling 2026-12-15) |
 | [0055](0055-pyromancer-death-from-above-flies-forward-and-soar-ends-at-landing.md) | Death From Above flies forward and Soar ends at landing | accepted; issue #14407 (owner ruling 2026-12-15) |
+| [0056](0056-pyromancer-explode-returns-to-the-bar-before-the-echo-ranks-are-forgotten.md) | Explode returns to the bar before the Echo ranks are forgotten | accepted; issue #7120 (regression since #11283) |
 
 ## Count of record
 
