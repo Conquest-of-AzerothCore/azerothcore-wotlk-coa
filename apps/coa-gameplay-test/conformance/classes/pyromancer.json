@@ -11686,12 +11686,19 @@
       },
       "before_expected": 0,
       "expected": 9,
-      "observe_source": "Tooltip $520404d = 10 s over the 520403 amplitude of 1000 ms, one tick of tolerance each side (mentor M-2b-3; live: at most 11 ticks per target, none later than 12 s). The tooltip period $520404T2 (0.5 s) is a text-align candidate. Read 22 s after the cast.",
+      "observe_source": "Pyromancer ADR 0055 (owner ruling 2026-12-15, #14407): the caster flies 35 yd forward in 2.0 s and Soar ends at landing; the dummy 3 yd ahead lies in the first 520403 area (dropped 0.5 s after the cast, 6.75 yd along the flight) for its own 10 s (ticks 1.5 to 10.5 s at the 1000 ms amplitude) and maybe the second (one more tick at 11.0 s), one application per caster (Aura::CanStackWith): 9 to 11 (live: at most 11 ticks per target, none later than 12 s). The tooltip period $520404T2 (0.5 s) is a text-align candidate. Read 22 s after the cast.",
       "wait_ms": 22000,
       "after_at_least": 9,
       "after_at_most": 11,
       "target": "dummy",
       "cast_in_before": false,
+      "location": {
+        "map": 0,
+        "x": -8917.41,
+        "y": -115.853,
+        "z": 82.3711,
+        "o": 0
+      },
       "learn": [
         520402
       ],
@@ -11725,10 +11732,17 @@
       },
       "before_expected": 0,
       "expected": 1,
-      "observe_source": "Setup control of areas_gone: the caster owns at least one 520403 ground area while Soar 520404 runs.",
+      "observe_source": "Setup control of areas_gone: 3 s after the cast the caster owns at least one 520403 ground area, although Soar 520404 ended at landing 2.0 s after the cast (Pyromancer ADR 0055).",
       "wait_ms": 3000,
       "target": "dummy",
       "cast_in_before": false,
+      "location": {
+        "map": 0,
+        "x": -8917.41,
+        "y": -115.853,
+        "z": 82.3711,
+        "o": 0
+      },
       "learn": [
         520402
       ],
@@ -11751,7 +11765,7 @@
     },
     {
       "spell": 520402,
-      "name": "Death From Above: no ground area 12 s after the cast",
+      "name": "Death From Above: no ground area 13 s after the cast",
       "kind": "metric_delta",
       "variant": "areas_gone",
       "label_suffix": "areas_gone",
@@ -11763,10 +11777,17 @@
       },
       "before_expected": 0,
       "expected": 0,
-      "observe_source": "Tooltip $520404d = 10 s; live never ticks later than 12 s (M-2b-3): with no 520403 area left at 12 s nothing can tick afterwards.",
-      "wait_ms": 12000,
+      "observe_source": "Pyromancer ADR 0055: Soar 520404 drops 520403 areas only until the landing, 2.0 s after the cast on open ground (the last drop at most 2.05 s with one world step and the 50 ms landing poll), and each area keeps its own 10 s: none is left at 13 s, so nothing can tick afterwards (live never ticks later than 12 s, M-2b-3).",
+      "wait_ms": 13000,
       "target": "dummy",
       "cast_in_before": false,
+      "location": {
+        "map": 0,
+        "x": -8917.41,
+        "y": -115.853,
+        "z": 82.3711,
+        "o": 0
+      },
       "learn": [
         520402
       ],
@@ -11788,8 +11809,8 @@
       "tolerance": 0,
       "game_time": {
         "after": [
-          12000,
-          12600
+          13000,
+          13600
         ]
       }
     },
@@ -11815,6 +11836,13 @@
       "player_spell_power": 0,
       "target": "dummy",
       "cast_in_before": false,
+      "location": {
+        "map": 0,
+        "x": -8917.41,
+        "y": -115.853,
+        "z": 82.3711,
+        "o": 0
+      },
       "learn": [
         520402
       ],
@@ -11869,6 +11897,13 @@
       "player_spell_power": 1000,
       "target": "dummy",
       "cast_in_before": false,
+      "location": {
+        "map": 0,
+        "x": -8917.41,
+        "y": -115.853,
+        "z": 82.3711,
+        "o": 0
+      },
       "learn": [
         520402
       ],

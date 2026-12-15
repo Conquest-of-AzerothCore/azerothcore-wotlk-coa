@@ -18,7 +18,7 @@ to 1658.
 | [0008](0008-pyromancer-reborn-from-ash-self-resurrect-flat-amounts.md) | Reborn from Ash on self restores the flat health and mana | accepted; server fix F6 (Q-py-4 A) |
 | [0009](0009-pyromancer-destroyers-maw-cannot-be-resisted.md) | Destroyer's Maw cannot be resisted | accepted; server fix F7 |
 | [0010](0010-pyromancer-draconic-tempest-extends-blaze-once.md) | Draconic Tempest extends Blaze once per hit | accepted; server fix F8 |
-| [0011](0011-pyromancer-death-from-above-ground-damage-ends-with-soar.md) | Death From Above ground damage ends with Soar | accepted; server fix F9 |
+| [0011](0011-pyromancer-death-from-above-ground-damage-ends-with-soar.md) | Death From Above ground damage ends with Soar | accepted; server fix F9 (areas outlive Soar since 0055) |
 | [0012](0012-pyromancer-legacy-of-ragnaros-class-owns-the-charges.md) | Legacy of Ragnaros: the class owns the three charges | accepted; server fix F11 |
 | [0013](0013-pyromancer-shielded-by-flames-counts-the-whole-heal.md) | Shielded by Flames counts the whole critical heal | accepted; server fix F12 |
 | [0014](0014-pyromancer-lifebinders-fire-embers-only.md) | Lifebinder's Fire stacks only when an Ember is generated | accepted; server fix F14 |
@@ -62,6 +62,7 @@ to 1658.
 | [0052](0052-pyromancer-fiery-passion-spreads-to-the-enemy-that-needs-it-most.md) | Fiery Passion spreads to the enemy that needs it most | accepted; issue #15671 (owner ruling 2026-12-15) |
 | [0053](0053-pyromancer-draconic-aspect-survives-mounting.md) | Draconic Aspect survives mounting | accepted; issue #13827 (owner ruling 2026-12-15) |
 | [0054](0054-pyromancer-kaels-command-dormancy-is-707060-on-the-phoenix-which-casts-its-heals.md) | Kael's Command dormancy is 707060 on the Phoenix, which casts its heals | accepted; issue #10224 (owner ruling 2026-12-15) |
+| [0055](0055-pyromancer-death-from-above-flies-forward-and-soar-ends-at-landing.md) | Death From Above flies forward and Soar ends at landing | accepted; issue #14407 (owner ruling 2026-12-15) |
 
 ## Count of record
 

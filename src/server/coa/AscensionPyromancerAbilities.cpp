@@ -92,8 +92,22 @@ class pyromancer_spells : public AllSpellScript
     void OnSpellCheckCast(Spell* spell, bool, SpellCastResult& result) override
     {
         Unit* caster = spell->GetCaster();
-        if (result != SPELL_CAST_OK || !caster || !caster->IsPlayer() || !caster->GetMap()->IsBattleground() ||
-            !spell->m_targets.HasDst() || !Named(spell->GetSpellInfo(), 806611))
+        if (result != SPELL_CAST_OK || !caster || !caster->IsPlayer())
+            return;
+        if (Player* player = Owner(caster); player == caster)
+        {
+            uint32 const id = spell->GetSpellInfo()->Id;
+            bool const flying = State(player).deathFromAboveFlight;
+            if (id == DeathFromAboveSoar && !flying)
+                result = SPELL_FAILED_DONT_REPORT;
+            else if (flying && !spell->IsTriggered())
+                result = SPELL_FAILED_CANT_DO_THAT_RIGHT_NOW;
+            else if (id == DeathFromAbove && caster->HasUnitState(UNIT_STATE_ROOT))
+                result = SPELL_FAILED_ROOTED;
+            if (result != SPELL_CAST_OK)
+                return;
+        }
+        if (!caster->GetMap()->IsBattleground() || !spell->m_targets.HasDst() || !Named(spell->GetSpellInfo(), 806611))
             return;
         if (spell->m_targets.GetDstPos()->GetPositionZ() - caster->GetPositionZ() > DragonLeapMaxClimb)
             result = SPELL_FAILED_NOPATH;
@@ -155,6 +169,8 @@ class pyromancer_spells : public AllSpellScript
                 aura->SetScriptValue(id, spell->GetScriptValue(id));
         if (id == 800103 && player->HasAura(706894))
             Cast(player, player, 706895);
+        if (id == DeathFromAbove && caster == player)
+            StartDeathFromAbove(player, info);
         if (spell->IsTriggered())
             return;
         if (Named(info, 800790))

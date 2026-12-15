@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "name": "Pyromancer Death From Above: a wall ends the forward flight before Soar (#14407)",
+  "contract": [
+    "#14407, owner ruling 2026-12-15 (answer B), Pyromancer ADR 0055: the forward flight of Death From Above 520402",
+    "(35 yd in 2.0 s) ends earlier on a collision; its end point comes from WorldObject::MovePositionToFirstCollision.",
+    "Soar 520404 arrives 500 ms after the cast and ends at landing, so a flight shorter than 500 ms (8.75 yd at 17.5",
+    "yd/s) leaves no Soar and drops no area 520403 (the late Soar is refused). The caster stands on the Crossroads",
+    "watchtower floor facing the solid tower wall, the spot and wall where bloodmage-hunter-hunted-ally-wall-9973",
+    "stops a 20 yd blink within 3 yd (that scenario faces away at 2.60054; this one faces the wall at 2.60054 + pi",
+    "= 5.74213). Expected: the cast succeeds, the caster has landed by 1 s within 3 yd of the start and still on the",
+    "tower floor (z 128 to 131), and neither at 1 s nor at 3 s is there a Soar or an area. Before the change the",
+    "caster rose in place and Soar ran its 10 s, dropping areas from 0.5 s on."
+  ],
+  "timeout_ms": 60000,
+  "players": [
+    {
+      "id": "dfa",
+      "race": 1,
+      "class": 24,
+      "level": 60
+    }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let level scaling settle", "ms": 5000 },
+    { "action": "learn", "actor": "dfa", "spell": 520402 },
+    { "action": "set_aura", "actor": "dfa", "spell": 802117, "stacks": 1 },
+    {
+      "action": "teleport", "label": "Stand on the Crossroads watchtower facing its solid wall", "actor": "dfa",
+      "map": 1, "x": -514.459, "y": -2597.648, "z": 129.469, "o": 5.74213
+    },
+    { "action": "wait", "ms": 1500 },
+    { "action": "cast", "label": "Death From Above towards the wall", "actor": "dfa", "spell": 520402 },
+    {
+      "action": "assert", "label": "The cast succeeded",
+      "actor": "dfa", "metric": "cast_failure", "spell": 520402, "equals": 0, "within_ms": 1000
+    },
+    { "action": "wait", "label": "1 s after the cast", "ms": 1000 },
+    {
+      "action": "assert", "label": "SETUP: the caster has landed",
+      "actor": "dfa", "metric": "spline_remaining_ms", "equals": 0
+    },
+    {
+      "action": "assert", "label": "DISCRIMINATING: the wall ended the flight within 3 yd instead of 35 yd",
+      "actor": "dfa", "metric": "point_distance_2d", "x": -514.459, "y": -2597.648, "max": 3.0
+    },
+    {
+      "action": "assert", "label": "The caster stayed on the tower floor",
+      "actor": "dfa", "metric": "position_z", "min": 128.0, "max": 131.0
+    },
+    {
+      "action": "assert", "label": "DISCRIMINATING: a flight shorter than Soar's 500 ms delay leaves no Soar",
+      "actor": "dfa", "metric": "aura", "spell": 520404, "equals": 0
+    },
+    {
+      "action": "assert", "label": "DISCRIMINATING: no area was dropped",
+      "actor": "dfa", "metric": "dynamic_object_count", "spell": 520403, "equals": 0
+    },
+    { "action": "wait", "label": "3 s after the cast", "ms": 2000 },
+    {
+      "action": "assert", "label": "No Soar arrived late",
+      "actor": "dfa", "metric": "aura", "spell": 520404, "equals": 0
+    },
+    {
+      "action": "assert", "label": "Still no area",
+      "actor": "dfa", "metric": "dynamic_object_count", "spell": 520403, "equals": 0
+    }
+  ]
+}

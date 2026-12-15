@@ -70,7 +70,7 @@ void ApplyContracts(SpellInfo* info)
         }
     if (id == 503864 || id == 504751)
         info->Effects[0].Effect = SPELL_EFFECT_SCHOOL_DAMAGE;
-    if (id == 520868)
+    if (id == 520868 || id == DeathFromAbove)
         info->Effects[0].Effect = SPELL_EFFECT_DUMMY;
     if (id == 572806)
         info->Effects[1].Effect = info->Effects[2].Effect = 0;

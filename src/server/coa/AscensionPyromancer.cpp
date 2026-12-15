@@ -6,6 +6,7 @@
 #include "GridNotifiers.h"
 #include "GridNotifiersImpl.h"
 #include "MotionMaster.h"
+#include "MoveSpline.h"
 #include "Player.h"
 #include "Random.h"
 #include "ScriptMgr.h"
@@ -641,6 +642,29 @@ void UpdateDash(Player* player, uint32 diff)
         if (!state.surgeMs)
             player->UpdateSpeed(state.surgeMove, true);
     }
+}
+void StartDeathFromAbove(Player* player, SpellInfo const* info)
+{
+    float const speedXY = DeathFromAboveFlightYards * 1000.0f / DeathFromAboveFlightMs;
+    float const speedZ = info->Effects[EFFECT_0].CalcValue(player) / 10.0f;
+    Position end = player->GetPosition();
+    player->MovePositionToFirstCollision(end, DeathFromAboveFlightYards, 0.0f);
+    State(player).deathFromAboveFlight = true;
+    player->SetCanTeleport(true);
+    player->GetMotionMaster()->MoveJump(end.GetPositionX(), end.GetPositionY(), end.GetPositionZ(), speedXY, speedZ);
+    sScriptMgr->AnticheatSetUnderACKmount(player);
+    State(player).scheduler.Schedule(50ms,
+                                     [player](TaskContext context)
+                                     {
+                                         if (player->IsAlive() && player->IsInWorld() &&
+                                             !player->movespline->Finalized())
+                                         {
+                                             context.Repeat(50ms);
+                                             return;
+                                         }
+                                         State(player).deathFromAboveFlight = false;
+                                         player->RemoveAurasDueToSpell(DeathFromAboveSoar, player->GetGUID());
+                                     });
 }
 }
 namespace

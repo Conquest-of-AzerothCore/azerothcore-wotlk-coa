@@ -23,8 +23,11 @@ constexpr uint32 EmberAura = 807533;
 constexpr uint32 FlamecastingAura = 804301;
 constexpr uint32 BlazeRoot = 805500;
 constexpr uint32 BlazeHealingReduction = 806958;
+constexpr uint32 DeathFromAbove = 520402;
 constexpr uint32 DeathFromAboveSoar = 520404;
 constexpr uint32 DeathFromAboveGround = 520403;
+constexpr float DeathFromAboveFlightYards = 35.0f;
+constexpr uint32 DeathFromAboveFlightMs = 2000;
 constexpr uint32 FieryPassion = 560525;
 constexpr uint32 FieryPassionArea = 573277;
 constexpr std::array<uint32, 5> FieryPassionRoots = {800791, 805500, 680962, 706874, 520826};
@@ -52,7 +55,7 @@ struct PyromancerState
     uint32 surgeMs = 0;
     float surgeRate = 0.0f;
     UnitMoveType surgeMove = MOVE_RUN;
-    bool event = false, refreshing = false, invoking = false;
+    bool event = false, refreshing = false, invoking = false, deathFromAboveFlight = false;
     ObjectGuid fallen;
     uint64 fallenAtMs = 0;
     std::vector<SpreadEffect> fallenEffects;
@@ -97,6 +100,7 @@ void PhoenixCommand(Player* player, Unit* target, bool dive);
 bool CanPhoenixCommand(Player* player, Unit* target, bool dive);
 void StartDash(Player* player);
 void UpdateDash(Player* player, uint32 diff);
+void StartDeathFromAbove(Player* player, SpellInfo const* info);
 void ApplyContracts(SpellInfo* info);
 }
 #endif
