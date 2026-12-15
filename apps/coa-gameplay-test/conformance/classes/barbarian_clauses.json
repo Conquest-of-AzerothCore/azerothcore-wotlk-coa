@@ -1347,11 +1347,22 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": ".agents/plans/barbarian-conformance/c1/lot-h2/verdicts/h2final"
+    "source_prove": ".agents/plans/barbarian-conformance/c1/lot-h2/verdicts/h2final",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261215_text_batch_3.sql",
+      "commit": "558b165502",
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner ruling 2026-12-15 (decisions.md, T5a batch 1 owner rulings): BARB-1 bless as reword - 561397 guard enforced only while 804141 is up (!HasAura, Events.cpp:217), tooltip says cannot be refreshed while active; server value stands.",
+      "spell": 561397,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 561397,
-    "clause": "Once applied it cannot be applied again.",
+    "clause": "Once applied it cannot be refreshed while active.",
+    "dbc_clause": "Once applied it cannot be applied again.",
     "labels": [
       "561397 behaviour_metric_delta applied_once",
       "561397 behaviour_metric_delta once_gone",
@@ -1361,7 +1372,17 @@
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
     "source_prove": "c2-c2-b-fin1b",
-    "reason": "Berserker 804141 held 14.5 s after the first enraged ranged crit and gone at 15.5 s though a second crit came at 1.6 s, both runs (fin1b)."
+    "reason": "Berserker 804141 held 14.5 s after the first enraged ranged crit and gone at 15.5 s though a second crit came at 1.6 s, both runs (fin1b).",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261215_text_batch_3.sql",
+      "commit": "558b165502",
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner ruling 2026-12-15 (decisions.md, T5a batch 1 owner rulings): BARB-1 bless as reword - 561397 guard enforced only while 804141 is up (!HasAura, Events.cpp:217), tooltip says cannot be refreshed while active; server value stands.",
+      "spell": 561397,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 561397,
@@ -1372,7 +1393,17 @@
     "kind": "claim",
     "evidence": "behaviour",
     "source_prove": "class-end pair final1 + pair-long / pair-flips5",
-    "reason": "The chance_pct readback 561397 effect_value #0 is unmeasurable (no no-combat metric) and is replaced by the rate label, as rows 113 (681063) and 181 (706804) do. 804141 proc_rate: ok in both pair runs and in the long counted runs on the pair build."
+    "reason": "The chance_pct readback 561397 effect_value #0 is unmeasurable (no no-combat metric) and is replaced by the rate label, as rows 113 (681063) and 181 (706804) do. 804141 proc_rate: ok in both pair runs and in the long counted runs on the pair build.",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261215_text_batch_3.sql",
+      "commit": "558b165502",
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner ruling 2026-12-15 (decisions.md, T5a batch 1 owner rulings): BARB-1 bless as reword - 561397 guard enforced only while 804141 is up (!HasAura, Events.cpp:217), tooltip says cannot be refreshed while active; server value stands.",
+      "spell": 561397,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 561397,
@@ -1385,7 +1416,17 @@
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
     "source_prove": "c2-c2-a-fin1",
-    "reason": "Berserker Throw 520518 one hit 63 / 53 against 62.21 +-12.07, both runs."
+    "reason": "Berserker Throw 520518 one hit 63 / 53 against 62.21 +-12.07, both runs.",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261215_text_batch_3.sql",
+      "commit": "558b165502",
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner ruling 2026-12-15 (decisions.md, T5a batch 1 owner rulings): BARB-1 bless as reword - 561397 guard enforced only while 804141 is up (!HasAura, Events.cpp:217), tooltip says cannot be refreshed while active; server value stands.",
+      "spell": 561397,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 561397,
@@ -1399,7 +1440,17 @@
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
     "source_prove": "c2-c2-b-fin1b",
-    "reason": "Berserker 804141 held at 14.5 s and gone at 15.5 s (15000 ms), both runs (fin1b)."
+    "reason": "Berserker 804141 held at 14.5 s and gone at 15.5 s (15000 ms), both runs (fin1b).",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261215_text_batch_3.sql",
+      "commit": "558b165502",
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner ruling 2026-12-15 (decisions.md, T5a batch 1 owner rulings): BARB-1 bless as reword - 561397 guard enforced only while 804141 is up (!HasAura, Events.cpp:217), tooltip says cannot be refreshed while active; server value stands.",
+      "spell": 561397,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 561397,
@@ -1412,7 +1463,17 @@
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
     "source_prove": "c2-c2-b-fin1b",
-    "reason": "Berserker: three ranged abilities give 572531 stacks 0 -> 3 with 804141 set (and 0 without it), both runs (fin1b)."
+    "reason": "Berserker: three ranged abilities give 572531 stacks 0 -> 3 with 804141 set (and 0 without it), both runs (fin1b).",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261215_text_batch_3.sql",
+      "commit": "558b165502",
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner ruling 2026-12-15 (decisions.md, T5a batch 1 owner rulings): BARB-1 bless as reword - 561397 guard enforced only while 804141 is up (!HasAura, Events.cpp:217), tooltip says cannot be refreshed while active; server value stands.",
+      "spell": 561397,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 570122,
