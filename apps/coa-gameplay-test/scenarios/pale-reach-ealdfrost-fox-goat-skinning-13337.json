@@ -14,8 +14,8 @@
     }
   ],
   "creatures": [
-    { "id": "fox", "owner": "ranger", "entry": 164085, "level": 23, "health": 1, "distance": 2, "reaction": 2 },
-    { "id": "goat", "owner": "ranger", "entry": 164424, "level": 22, "health": 1, "distance": 2, "reaction": 2 }
+    { "id": "fox", "owner": "ranger", "entry": 164085, "level": 23, "health": 1, "distance": 2, "reaction": 0 },
+    { "id": "goat", "owner": "ranger", "entry": 164424, "level": 22, "health": 1, "distance": 2, "reaction": 0 }
   ],
   "steps": [
     { "action": "wait", "label": "Let spawn AI settle", "ms": 2000 },

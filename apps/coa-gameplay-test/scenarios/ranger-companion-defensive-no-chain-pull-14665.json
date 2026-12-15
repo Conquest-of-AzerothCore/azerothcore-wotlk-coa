@@ -21,8 +21,9 @@
   ],
   "steps": [
     { "action": "wait", "ms": 4000 },
-    { "action": "add_item", "actor": "ranger", "item": 3036 },
-    { "action": "equip", "actor": "ranger", "item": 3036, "slot": 17 },
+    { "action": "add_item", "actor": "ranger", "item": 3027 },
+    { "action": "equip", "actor": "ranger", "item": 3027, "slot": 17 },
+    { "action": "set_skill", "actor": "ranger", "skill": 45, "value": 300, "maximum": 300 },
     { "action": "learn", "actor": "ranger", "spell": 804715 },
     { "action": "learn", "actor": "ranger", "spell": 807119 },
     { "action": "learn", "actor": "ranger", "spell": 573056 },
@@ -32,9 +33,11 @@
     { "action": "snapshot", "actor": "bystander", "metric": "health", "save_as": "bystander_before" },
     { "action": "cast", "label": "Falcon Diving spawns War Falcon 50393 while hostile bystander is nearby", "actor": "ranger", "spell": 807119 },
     { "action": "assert", "label": "SETUP: 50393 summoned", "actor": "ranger", "metric": "owned_creature_count", "entry": 50393, "equals": 1, "within_ms": 2000 },
+    { "action": "wait", "ms": 1600 },
 
     { "action": "cast", "label": "Horn spawns Dragonhawk 52393 via Dragonhawk Tamer while idle", "actor": "ranger", "spell": 806360 },
     { "action": "assert", "label": "SETUP: 52393 summoned", "actor": "ranger", "metric": "owned_creature_count", "entry": 52393, "equals": 1, "within_ms": 2000 },
+    { "action": "wait", "ms": 1600 },
 
     { "action": "set_power", "actor": "ranger", "power": 2, "value": 100 },
     { "action": "cast", "label": "Falcon's Call on enemy spawns 50264 onto enemy only", "actor": "ranger", "spell": 804715, "target": "enemy" },
