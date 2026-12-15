@@ -1,0 +1,596 @@
+{
+  "schema": 1,
+  "name": "Crow's Cache: Running Wild and Ghost Form grant no speed bonus under Crow's Spite (#15806)",
+  "contract": "Issue #15806: Crow's Spite (1005000) nullifies mount bonuses and slows the carrier by 30% (0.7x run speed), but Bloodmage's Running Wild (800175) and Reaper's Ghost Form (561083) use transform + speed auras without SPELL_AURA_MOUNTED, so Crow's Spite skipped them and left carriers at 140% (up to 168% with mounted speed buffs). Controls in Elwynn Forest before the Barrens cache appears: level-60 High-Risk Mercenary Bloodmage with Journeyman Riding (33391), Running Wild (800175), and Crusader Aura (32223) runs at 2.40x on-foot speed; level-60 High-Risk Mercenary Reaper with Ghost Form (561083) and Improved Ghost Form (807084) runs at 2.00x on-foot speed. After Bloodmage claims the Barrens chest (994311), Crow's Spite reduces on-foot speed to 0.70x, and casting Running Wild keeps speed at 0.70x (1.00x of bm_spite_on_foot) with the cache carried. Carrying the cache 45 yards east of the Barrens chest point and leaving High-Risk (1004019) spawns the dropped chest (994312) outside the shared spawn point's lookup radius, removes Crow's Spite, and restores Bloodmage's active Running Wild speed to 2.40x. Reaper teleports to that isolated Barrens drop point, enters Ghost Form beforehand (2.00x), and claims the dropped chest: Ghost Form stays active and speed drops immediately to 0.70x; cancelling Ghost Form stays 0.70x, and recasting Ghost Form while carrying keeps speed at 0.70x (1.00x of reaper_spite_on_foot). Reaper then opens the cache in Ratchet to leave no chest behind. Requires CrowsCache.Enable=1, Bloodforged.Enable=1 with released Heroic Bloodforged rewards, PvpPower.Enable=1, and CrowsCache.RandomLocation=0.",
+  "timeout_ms": 180000,
+  "players": [
+    {
+      "id": "bloodmage",
+      "race": 1,
+      "class": 20,
+      "level": 60,
+      "allow_regeneration": false
+    },
+    {
+      "id": "reaper",
+      "race": 1,
+      "class": 30,
+      "level": 60,
+      "allow_regeneration": false
+    }
+  ],
+  "location": {
+    "map": 0,
+    "x": -8917.41,
+    "y": -115.853,
+    "z": 82.3711,
+    "o": 0
+  },
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let login scripts settle",
+      "ms": 3000
+    },
+    {
+      "action": "set_phase",
+      "actor": "bloodmage",
+      "value": 1
+    },
+    {
+      "action": "set_health",
+      "actor": "bloodmage",
+      "maximum": 100000,
+      "value": 100000
+    },
+    {
+      "action": "set_aura",
+      "actor": "bloodmage",
+      "spell": 9931032,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "bloodmage",
+      "spell": 1004119,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "bloodmage",
+      "spell": 1004019,
+      "stacks": 1
+    },
+    {
+      "action": "pvp",
+      "actor": "bloodmage",
+      "enabled": true
+    },
+    {
+      "action": "cast",
+      "actor": "bloodmage",
+      "spell": 9930874
+    },
+    {
+      "action": "assert",
+      "label": "bloodmage takes up Mercenary for Hire!",
+      "actor": "bloodmage",
+      "metric": "aura",
+      "spell": 9930874,
+      "equals": 1,
+      "within_ms": 15000
+    },
+    {
+      "action": "set_phase",
+      "actor": "reaper",
+      "value": 1
+    },
+    {
+      "action": "set_health",
+      "actor": "reaper",
+      "maximum": 100000,
+      "value": 100000
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 9931032,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 1004119,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "reaper",
+      "spell": 1004019,
+      "stacks": 1
+    },
+    {
+      "action": "pvp",
+      "actor": "reaper",
+      "enabled": true
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 9930874
+    },
+    {
+      "action": "assert",
+      "label": "reaper takes up Mercenary for Hire!",
+      "actor": "reaper",
+      "metric": "aura",
+      "spell": 9930874,
+      "equals": 1,
+      "within_ms": 15000
+    },
+    {
+      "action": "learn",
+      "actor": "bloodmage",
+      "spell": 33391
+    },
+    {
+      "action": "learn",
+      "actor": "bloodmage",
+      "spell": 800175
+    },
+    {
+      "action": "set_aura",
+      "actor": "bloodmage",
+      "spell": 32223,
+      "stacks": 1,
+      "label": "fixture: Crusader Aura on bloodmage"
+    },
+    {
+      "action": "snapshot",
+      "actor": "bloodmage",
+      "metric": "run_speed_rate",
+      "save_as": "bm_on_foot"
+    },
+    {
+      "action": "cast",
+      "actor": "bloodmage",
+      "spell": 800175
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: without the cache Running Wild applies",
+      "actor": "bloodmage",
+      "metric": "aura",
+      "spell": 800175,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Running Wild with Journeyman Riding and Crusader Aura reaches 2.4x",
+      "actor": "bloodmage",
+      "metric": "run_speed_rate",
+      "ratio_to": "bm_on_foot",
+      "min": 2.39,
+      "max": 2.41
+    },
+    {
+      "action": "cancel_aura",
+      "actor": "bloodmage",
+      "spell": 800175
+    },
+    {
+      "action": "assert",
+      "label": "Running Wild ends before claim",
+      "actor": "bloodmage",
+      "metric": "aura",
+      "spell": 800175,
+      "equals": 0,
+      "within_ms": 2000
+    },
+    {
+      "action": "learn",
+      "actor": "reaper",
+      "spell": 561083
+    },
+    {
+      "action": "learn",
+      "actor": "reaper",
+      "spell": 807084
+    },
+    {
+      "action": "snapshot",
+      "actor": "reaper",
+      "metric": "run_speed_rate",
+      "save_as": "reaper_on_foot"
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 561083
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: without the cache Ghost Form applies",
+      "actor": "reaper",
+      "metric": "aura",
+      "spell": 561083,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Ghost Form with Improved Ghost Form reaches 2.0x",
+      "actor": "reaper",
+      "metric": "run_speed_rate",
+      "ratio_to": "reaper_on_foot",
+      "min": 1.99,
+      "max": 2.01
+    },
+    {
+      "action": "cancel_aura",
+      "actor": "reaper",
+      "spell": 561083
+    },
+    {
+      "action": "assert",
+      "label": "Ghost Form ends before cache setup",
+      "actor": "reaper",
+      "metric": "aura",
+      "spell": 561083,
+      "equals": 0,
+      "within_ms": 2000
+    },
+    {
+      "action": "console",
+      "label": "Clear unclaimed Crow's Cache events another case left",
+      "command": "crows cancel"
+    },
+    {
+      "action": "console",
+      "command": "crows barrens 3",
+      "restore": "crows cancel"
+    },
+    {
+      "action": "wait",
+      "label": "Wait past the 3-second countdown outside the 30-yard knockback",
+      "ms": 4000
+    },
+    {
+      "action": "teleport",
+      "actor": "bloodmage",
+      "map": 1,
+      "x": -763.6296,
+      "y": -3191.6892,
+      "z": 91.666626,
+      "o": 2.3004022
+    },
+    {
+      "action": "wait",
+      "label": "Arrive at the Barrens chest spot",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "The Barrens cache appears",
+      "actor": "bloodmage",
+      "metric": "nearby_gameobject_count",
+      "entry": 994311,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "use_nearby_gameobject",
+      "actor": "bloodmage",
+      "entry": 994311
+    },
+    {
+      "action": "wait",
+      "label": "Let the ten-second claim finish",
+      "ms": 10500
+    },
+    {
+      "action": "assert",
+      "label": "Bloodmage holds the cache",
+      "actor": "bloodmage",
+      "metric": "item_count",
+      "item": 1615010,
+      "equals": 1,
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "and is under Crow's Spite",
+      "actor": "bloodmage",
+      "metric": "aura_stacks",
+      "spell": 1005000,
+      "equals": 1,
+      "within_ms": 1500
+    },
+    {
+      "action": "snapshot",
+      "actor": "bloodmage",
+      "metric": "run_speed_rate",
+      "save_as": "bm_spite_on_foot"
+    },
+    {
+      "action": "assert",
+      "label": "Crow's Spite slows the Bloodmage on foot to 0.7x",
+      "actor": "bloodmage",
+      "metric": "run_speed_rate",
+      "ratio_to": "bm_on_foot",
+      "min": 0.69,
+      "max": 0.71
+    },
+    {
+      "action": "wait",
+      "label": "Let the global cooldown pass",
+      "ms": 2000
+    },
+    {
+      "action": "cast",
+      "actor": "bloodmage",
+      "spell": 800175
+    },
+    {
+      "action": "assert",
+      "label": "Bloodmage can enter Running Wild while carrying",
+      "actor": "bloodmage",
+      "metric": "aura",
+      "spell": 800175,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Running Wild and Crusader Aura add no speed under Crow's Spite",
+      "actor": "bloodmage",
+      "metric": "run_speed_rate",
+      "ratio_to": "bm_spite_on_foot",
+      "min": 0.99,
+      "max": 1.01
+    },
+    {
+      "action": "assert",
+      "label": "Bloodmage still carries the cache",
+      "actor": "bloodmage",
+      "metric": "item_count",
+      "item": 1615010,
+      "equals": 1
+    },
+    {
+      "action": "teleport",
+      "actor": "bloodmage",
+      "map": 1,
+      "x": -718.6296,
+      "y": -3191.6892,
+      "z": 91.666626,
+      "o": 2.3004022
+    },
+    {
+      "action": "wait",
+      "label": "Carry the cache 45 yards away from the shared Barrens spawn point",
+      "ms": 1000
+    },
+    {
+      "action": "set_aura",
+      "actor": "bloodmage",
+      "spell": 1004019,
+      "stacks": 0,
+      "label": "Bloodmage leaves High-Risk to drop the cache"
+    },
+    {
+      "action": "assert",
+      "label": "Dropping the cache clears Crow's Spite from Bloodmage",
+      "actor": "bloodmage",
+      "metric": "aura",
+      "spell": 1005000,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "Running Wild remains active after the drop",
+      "actor": "bloodmage",
+      "metric": "aura",
+      "spell": 800175,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "Running Wild + Crusader Aura speed immediately restores to 2.4x without Crow's Spite",
+      "actor": "bloodmage",
+      "metric": "run_speed_rate",
+      "ratio_to": "bm_on_foot",
+      "min": 2.39,
+      "max": 2.41,
+      "within_ms": 2000
+    },
+    {
+      "action": "teleport",
+      "actor": "reaper",
+      "map": 1,
+      "x": -718.6296,
+      "y": -3191.6892,
+      "z": 91.666626,
+      "o": 2.3004022
+    },
+    {
+      "action": "wait",
+      "label": "Arrive beside the dropped cache 45 yards east of the Barrens spawn point",
+      "ms": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 561083
+    },
+    {
+      "action": "assert",
+      "label": "Reaper enters Ghost Form before picking up the dropped cache",
+      "actor": "reaper",
+      "metric": "aura",
+      "spell": 561083,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "Ghost Form runs at 2.0x before claiming",
+      "actor": "reaper",
+      "metric": "run_speed_rate",
+      "ratio_to": "reaper_on_foot",
+      "min": 1.99,
+      "max": 2.01
+    },
+    {
+      "action": "assert",
+      "label": "The dropped cache lies beside Reaper",
+      "actor": "reaper",
+      "metric": "nearby_gameobject_count",
+      "entry": 994312,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "use_nearby_gameobject",
+      "actor": "reaper",
+      "entry": 994312
+    },
+    {
+      "action": "assert",
+      "label": "Reaper picks up the dropped cache",
+      "actor": "reaper",
+      "metric": "item_count",
+      "item": 1615010,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "and receives Crow's Spite",
+      "actor": "reaper",
+      "metric": "aura_stacks",
+      "spell": 1005000,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "Ghost Form stays active on claim",
+      "actor": "reaper",
+      "metric": "aura",
+      "spell": 561083,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: pre-existing Ghost Form drops to 0.7x on claiming Crow's Cache",
+      "actor": "reaper",
+      "metric": "run_speed_rate",
+      "ratio_to": "reaper_on_foot",
+      "min": 0.69,
+      "max": 0.71,
+      "within_ms": 2000
+    },
+    {
+      "action": "cancel_aura",
+      "actor": "reaper",
+      "spell": 561083
+    },
+    {
+      "action": "assert",
+      "label": "Ghost Form cancels",
+      "actor": "reaper",
+      "metric": "aura",
+      "spell": 561083,
+      "equals": 0,
+      "within_ms": 2000
+    },
+    {
+      "action": "snapshot",
+      "actor": "reaper",
+      "metric": "run_speed_rate",
+      "save_as": "reaper_spite_on_foot"
+    },
+    {
+      "action": "assert",
+      "label": "Reaper on foot under Crow's Spite runs at 0.7x",
+      "actor": "reaper",
+      "metric": "run_speed_rate",
+      "ratio_to": "reaper_on_foot",
+      "min": 0.69,
+      "max": 0.71
+    },
+    {
+      "action": "wait",
+      "label": "Let Ghost Form's 5-second cooldown finish",
+      "ms": 5500
+    },
+    {
+      "action": "cast",
+      "actor": "reaper",
+      "spell": 561083
+    },
+    {
+      "action": "assert",
+      "label": "Reaper can cast Ghost Form while carrying",
+      "actor": "reaper",
+      "metric": "aura",
+      "spell": 561083,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Ghost Form cast while carrying adds no speed under Crow's Spite",
+      "actor": "reaper",
+      "metric": "run_speed_rate",
+      "ratio_to": "reaper_spite_on_foot",
+      "min": 0.99,
+      "max": 1.01
+    },
+    {
+      "action": "assert",
+      "label": "Reaper still carries the cache",
+      "actor": "reaper",
+      "metric": "item_count",
+      "item": 1615010,
+      "equals": 1
+    },
+    {
+      "action": "teleport",
+      "actor": "reaper",
+      "label": "Deliver to Ratchet so no dropped chest remains",
+      "map": 1,
+      "x": -956.664,
+      "y": -3754.71,
+      "z": 5.33239,
+      "o": 0.996637
+    },
+    {
+      "action": "assert",
+      "label": "Crow's Spite leaves in Ratchet",
+      "actor": "reaper",
+      "metric": "aura_stacks",
+      "spell": 1005000,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "use_item",
+      "actor": "reaper",
+      "item": 1615010,
+      "spell": 93461
+    },
+    {
+      "action": "assert",
+      "label": "Cache is opened and cleared",
+      "actor": "reaper",
+      "metric": "item_count",
+      "item": 1615010,
+      "equals": 0,
+      "within_ms": 2000
+    }
+  ]
+}
