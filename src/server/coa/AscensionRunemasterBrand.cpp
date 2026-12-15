@@ -1,7 +1,9 @@
 /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
 
 #include "AscensionRunemasterBrand.h"
+#include "GameTime.h"
 #include "Player.h"
+#include "Random.h"
 #include "ScriptMgr.h"
 #include "Spell.h"
 #include "SpellAuraEffects.h"
@@ -9,6 +11,7 @@
 #include "SpellMgr.h"
 #include "SpellScript.h"
 #include <algorithm>
+#include <array>
 #include <limits>
 #include <set>
 
@@ -30,6 +33,8 @@ constexpr uint32 SPELL_ICE_ENGRAVING_STRIKE = 653217;
 constexpr uint32 SPELL_ARCANE_ENGRAVING = 653267;
 constexpr uint32 SPELL_ARCANE_ENGRAVING_MARK = 653263;
 constexpr uint32 SPELL_AIR_ENGRAVING_REPLICA = 653225;
+constexpr uint32 SPELL_WATER_ENGRAVING_PROC = 653216;
+constexpr uint32 SPELL_EARTH_ENGRAVING_PROC = 653221;
 
 struct WeaponEngraving
 {
@@ -309,7 +314,8 @@ void ApplyFrigidFusionContracts(SpellInfo* info)
     }
 }
 
-constexpr uint32 HandBoundEngravings[] = {SPELL_FIRE_ENGRAVING, SPELL_ICE_ENGRAVING, SPELL_AIR_ENGRAVING_REPLICA};
+constexpr uint32 HandBoundEngravings[] = {SPELL_FIRE_ENGRAVING, SPELL_ICE_ENGRAVING, SPELL_AIR_ENGRAVING_REPLICA,
+    SPELL_WATER_ENGRAVING_PROC, SPELL_ARCANE_ENGRAVING, SPELL_EARTH_ENGRAVING_PROC};
 
 enum class WeaponHand
 {
@@ -356,12 +362,57 @@ WeaponHand HandOfEngraving(Player const* player, ObjectGuid engravedWeapon)
     return WeaponHand::None;
 }
 
-bool OffHandEngravingStandsInForMainHand(Player const* player)
+WeaponHand OtherHand(WeaponHand hand)
 {
-    ObjectGuid const mainHand = EquippedWeaponGuid(player, EQUIPMENT_SLOT_MAINHAND);
-    return !mainHand || std::none_of(std::begin(HandBoundEngravings), std::end(HandBoundEngravings),
-        [player, mainHand](uint32 engraving) { return player->GetAura(engraving, player->GetGUID(), mainHand); });
+    return hand == WeaponHand::Main ? WeaponHand::Off : WeaponHand::Main;
 }
+
+bool HasEngravingOnHand(Player const* player, WeaponHand hand)
+{
+    ObjectGuid const weapon = EquippedWeaponGuid(player,
+        hand == WeaponHand::Main ? EQUIPMENT_SLOT_MAINHAND : EQUIPMENT_SLOT_OFFHAND);
+    return weapon && std::any_of(std::begin(HandBoundEngravings), std::end(HandBoundEngravings),
+        [player, weapon](uint32 engraving) { return player->GetAura(engraving, player->GetGUID(), weapon); });
+}
+
+struct EngravingDraw
+{
+    ProcEventInfo const* Event = nullptr;
+    Spell const* Cast = nullptr;
+    DamageInfo const* Damage = nullptr;
+    ObjectGuid Owner;
+    ObjectGuid Victim;
+    Milliseconds Time = 0ms;
+    WeaponHand Hand = WeaponHand::None;
+
+    bool SameEvent(EngravingDraw const& other) const
+    {
+        return Event == other.Event && Cast == other.Cast && Damage == other.Damage && Owner == other.Owner &&
+            Victim == other.Victim && Time == other.Time;
+    }
+};
+
+thread_local std::array<EngravingDraw, 4> EngravingDraws;
+thread_local std::size_t NextEngravingDraw = 0;
+
+WeaponHand DrawnEngravingHand(Player const* player, ProcEventInfo& eventInfo)
+{
+    Unit const* target = eventInfo.GetActionTarget();
+    EngravingDraw draw{&eventInfo, eventInfo.GetProcSpell(), eventInfo.GetDamageInfo(), player->GetGUID(),
+        target ? target->GetGUID() : ObjectGuid::Empty, GameTime::GetGameTimeMS()};
+    for (EngravingDraw const& made : EngravingDraws)
+        if (made.Hand != WeaponHand::None && made.SameEvent(draw))
+            return made.Hand;
+    draw.Hand = urand(0, 1) ? WeaponHand::Off : WeaponHand::Main;
+    EngravingDraws[NextEngravingDraw] = draw;
+    NextEngravingDraw = (NextEngravingDraw + 1) % EngravingDraws.size();
+    return draw.Hand;
+}
+}
+
+void ForgetRunemasterEngravingDraws()
+{
+    EngravingDraws.fill(EngravingDraw());
 }
 
 void TriggerRunemasterWeaponEngravings(Unit* caster, Unit* target)
@@ -379,7 +430,8 @@ bool RunemasterEngravingRollsForDamageHand(Aura const* engraving, ProcEventInfo&
         return true;
     WeaponHand const damageHand = HandOfDamage(eventInfo);
     if (damageHand == WeaponHand::None)
-        return engravedHand == WeaponHand::Main || OffHandEngravingStandsInForMainHand(player);
+        return !HasEngravingOnHand(player, OtherHand(engravedHand)) ||
+            DrawnEngravingHand(player, eventInfo) == engravedHand;
     return damageHand == engravedHand;
 }
 

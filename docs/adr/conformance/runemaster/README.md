@@ -15,7 +15,7 @@ numbers ([ADR 0583](../../0583-class-conformance-adrs-live-in-a-per-class-folder
 | [0006](0006-runemaster-review-follow-up-i-1-to-i-3.md) | Runemaster review follow-up I-1 to I-3 | accepted (review RV-1 of PR #15180; its owner question answered by ruling O-p, appended) |
 | [0007](0007-fracture-and-warp-break-stealth.md) | Fracture and Warp break stealth | accepted (owner ruling of 2026-12-08, supersedes ADR 0003 Q-rm-1) |
 | [0008](0008-warpdagger-breaks-stealth-only-on-damage.md) | Warpdagger breaks stealth only on arrival damage | accepted (owner ruling of 2026-12-12, supersedes ADR 0007 for Warpdagger; owner exception against the DBC) |
-| [0009](0009-weapon-engravings-roll-on-their-own-weapon.md) | Weapon engravings roll on their own weapon's hits | accepted (owner ruling of 2026-12-15, supersedes the proc part of the #10466 precedent) |
+| [0009](0009-weapon-engravings-roll-on-their-own-weapon.md) | Weapon engravings roll on their own weapon's hits; a spell from no hand draws one engraving | accepted (owner ruling of 2026-12-15, afternoon: the weapon enchantment model replaces the morning rule; supersedes the proc part of the #10466 precedent) |
 | [0010](0010-phase-out-drops-combat-inside-dungeons.md) | Phase Out drops combat inside dungeons | accepted (owner ruling of 2026-12-15, a Runemaster exception to the stock sanctuary rule) |
 
 ## Count of record

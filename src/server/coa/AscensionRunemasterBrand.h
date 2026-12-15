@@ -11,6 +11,7 @@ class Unit;
 void ApplyAscensionRunemasterBrandContracts(SpellInfo* spellInfo);
 void TriggerRunemasterWeaponEngravings(Unit* caster, Unit* target);
 bool RunemasterEngravingRollsForDamageHand(Aura const* engraving, ProcEventInfo& eventInfo);
+void ForgetRunemasterEngravingDraws();
 void AddAscensionRunemasterBrandScripts();
 
 #endif

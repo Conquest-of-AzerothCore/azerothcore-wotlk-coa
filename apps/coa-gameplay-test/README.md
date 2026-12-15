@@ -702,7 +702,7 @@ Metrics: `health`, `max_health`, `creature_type`, `power`, `max_power`, `alive`,
 `dynamic_object_duration_ms`, `dynamic_object_height`, `dynamic_object_radius`, `dynamic_object_size`, `distance`,
 `target_facing_offset`,
 `spell_proc_count`, `spell_proc_chance`, `spell_proc_cooldown_ms`,
-`aura_proc_rate`, `spell_cast_count`, `temporary_spell_replacement`,
+`aura_proc_rate`, `aura_proc_pair_rate`, `spell_cast_count`, `temporary_spell_replacement`,
 `carried_aura_count` (how many of the `spells` list the unit carries, optionally only from `caster`; for an
 effect that picks one of several auras at random),
 `applied_aura_count` (how many aura applications the unit holds, any caster),
@@ -997,6 +997,10 @@ the actor with `incoming`. `trigger_spell` names the event's spell; `hit_mask` (
 swing of that hand or a spell of that attack type reports it. `item` (an item entry the actor holds) selects the
 aura instance whose cast item it is, for a spell that two weapons each apply. Assert
 a window around the expected chance; 40000 trials put six standard deviations inside 1.5 points.
+Each trial starts a new damage event for the Runemaster weapon engravings, which draw one engraving per event from
+no hand. `aura_proc_pair_rate` takes the same fields plus `other_spell` (a second aura on the actor) and
+`other_item`, runs both auras' proc decisions on each trial's event, and reports the percentage of trials whose
+`outcome` is `first` (only `spell` procs), `second` (only `other_spell`), `both` or `none`.
 Spell queries require `spell` and submit nothing: `spell_modifier` applies the player's native spell modifiers for
 `op` (`SpellModOp`) to the number `base`; `spell_effect_value` (optional `effect`) returns the effect's value as the
 player would cast it, including module base-value hooks, but before aura script `DoEffectCalcAmount` hooks;
