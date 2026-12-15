@@ -70,7 +70,8 @@ caster at a time (`Aura::CanStackWith`, `Aura::UpdateTargetMap`), so an enemy 3 
 
 Regressions:
 
-- `scenarios/pyromancer-death-from-above-forward-flight-14407.json` (new): 17.5 yd/s spline of at most 2000 ms;
+- `scenarios/pyromancer-death-from-above-forward-flight-14407.json` (new): 17.5 yd/s spline of at most 2001 ms
+  (`MoveSpline` counts 1 ms plus the 3D length over the speed);
   Dragon's Wrath refused (173) at 0.3 s and 0.8 s and cast before and after the flight; Soar present at 0.8 s and gone
   at 2.5 s; landing 31 to 32.5 yd past a dummy 3 yd ahead; 3 or 4 areas at 2.5 s and at 6 s; a dummy 25 yd ahead,
   out of reach of areas left where the caster stood, ticked 2 to 4 times between 2.5 and 6 s; no area at 13 s; no
@@ -80,6 +81,9 @@ Regressions:
   Soar and no area at 1 s and 3 s.
 - `scenarios/pyromancer-death-from-above-ground-duration.json` (ADR 0011's, rewritten): Soar ended by 3 s, no area at
   13 s instead of 12 s, ticks unchanged; it now starts at the fixed Northshire spot facing +x.
+- That spot is (-8917.41, -124.0, 81.6184): the navigation mesh is open for 45 yd along +x there, and the terrain
+  35 yd ahead lies 0.10 yd above the start. The usual Northshire spot (-8917.41, -115.853) is not: its mesh ends
+  17.2 yd ahead on +x, which cuts the flight to a 975 ms spline.
 
 ## Consequences
 

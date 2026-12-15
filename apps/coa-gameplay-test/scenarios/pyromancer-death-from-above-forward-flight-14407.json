@@ -15,7 +15,8 @@
     "s, i.e. 0.5, 1.0, 1.5 (2.0) s after the cast, at 8.75, 17.5, 26.25 (35) yd along the flight. Each area",
     "keeps its own 10 s (SpellDuration 1) and ticks every 1000 ms. One level 60 Pyromancer (Draconic Aspect",
     "802117, spell penetration 823764) stands at orientation 0 with a dummy 3 yd ahead and another 25 yd ahead,",
-    "both on +x. Expected: the cast starts a 17.5 yd/s spline of at most 2000 ms; Dragon's Wrath 802173",
+    "both on +x. Expected: the cast starts a 17.5 yd/s spline of at most 2001 ms (MoveSpline counts 1 ms plus",
+    "the 3D length over the speed: 35 yd on this level ground is 2000 ms); Dragon's Wrath 802173",
     "(instant, no global cooldown) is refused with SPELL_FAILED_CANT_DO_THAT_RIGHT_NOW (173) at 0.3 s (before",
     "Soar) and at 0.8 s (under Soar); Soar runs at 0.8 s and is gone at 2.5 s; the caster lands 35 yd ahead, 32",
     "yd from the near dummy (31 to 32.5: up to 1 yd of navigation-mesh rounding, never past 35 yd); 3 or 4",
@@ -29,10 +30,13 @@
     "s): 9 to 11 ticks. The far dummy lies in the 1.5 s area (centre 24.25 yd) and maybe the 1.0 s and 2.0 s",
     "ones: ticks from 2.0 or 2.5 s to 11.0 or 11.5 s, plus at most one per later area taking over (11.5 and",
     "12.0 s): 9 to 12 ticks. Control: Dragon's Wrath casts before Death From Above. The location doubles as the",
-    "flat-ground check: a shortened flight fails the spline duration and the landing distance."
+    "flat-ground check: a shortened flight fails the spline duration and the landing distance. The spot is 8.15",
+    "yd south of the usual Northshire spot (-8917.41, -115.853), whose navigation mesh ends 17.2 yd ahead on +x",
+    "and cut the flight to a 975 ms spline; from this spot the mesh is open for 45 yd along +x on parallel lines",
+    "3 and 5 yd to either side, and the terrain at 35 yd lies 0.10 yd above the start (map 0 tiles 48 32)."
   ],
   "timeout_ms": 60000,
-  "location": { "map": 0, "x": -8917.41, "y": -115.853, "z": 82.3711, "o": 0 },
+  "location": { "map": 0, "x": -8917.41, "y": -124.0, "z": 81.6184, "o": 0 },
   "players": [
     {
       "id": "dfa",
@@ -88,8 +92,8 @@
       "actor": "dfa", "metric": "spline_speed", "min": 17.4, "max": 17.6, "within_ms": 200
     },
     {
-      "action": "assert", "label": "DISCRIMINATING: the flight lasts at most 2000 ms, not cut short on this ground",
-      "actor": "dfa", "metric": "spline_remaining_ms", "min": 1700, "max": 2000
+      "action": "assert", "label": "DISCRIMINATING: the flight lasts at most 1 + 2000 ms, not cut short on this ground",
+      "actor": "dfa", "metric": "spline_remaining_ms", "min": 1700, "max": 2001
     },
     { "action": "wait", "label": "0.3 s after the cast, before Soar arrives", "ms": 300 },
     { "action": "cast", "label": "Dragon's Wrath during the flight, before Soar", "actor": "dfa", "spell": 802173,
