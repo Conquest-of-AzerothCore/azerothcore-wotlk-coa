@@ -1,0 +1,184 @@
+{
+  "schema": 1,
+  "name": "Ranks re-learned while levelling after a prestige take over the old rank's buttons (#15847)",
+  "contract": [
+    "Owner ruling, 2026-12-15: \"Swap only the buttons: after each rank learned, the server puts the new rank on the buttons that held the old one; the old ranks stay in the spellbook.\" Only a restore inside a specialization switch, a slot switch or the login load is exempt (ADR 1708); a rank re-learned while levelling after a prestige is a gain.",
+    "Glyphic Ruin 801179 is the free Glyphic (ChrSpecs 62) node CharacterAdvancement 66733 (RequiredEntry 4061, the identity, and 31102, whose spell 807842 is ChrSpecs 62's signature spell, so the specialization upload grants both). Its ranks 520067 (level 20), 520068 (28) and 520069 (36) follow it (AscensionSpellProgressionData.h, spell_ranks chain 801179) and cost 10% base mana without being passive, so every rank stays active.",
+    "A level 80 Runemaster in Glyphic knows ranks 1-4 and holds rank 4 on button 20. The relog's progression sync records ranks 2-4 in core.ascension_purchased_ranks. Chromie's prestige (CoAPrestige.cpp) remembers the bar, forgets every talent spell with its rank chain (ForgetAscensionClassTalents), drops to level 1 and clears button 20.",
+    "Levelling to 36 restores the signature (RestoreAscensionSpecializationSignature, identity level 10), so the sync grants 801179, which the prestige module's remembered bar places on button 20 (ClaimButtons takes the first learned spell of the chain), and RestorePurchasedRanks re-learns 520067, 520068 and 520069 one at a time. Each re-learn must move button 20 one rank up, ending on 520069. Before this rule every stored rank counted as owned and moved nothing, so button 20 stayed on 801179.",
+    "Prestige requires the realm level cap: the module reads MaxPlayerLevel once at config load, 80 in the harness, as in stormbringer-lightning-five-rank-prestige-5837."
+  ],
+  "timeout_ms": 120000,
+  "players": [
+    {
+      "id": "rm",
+      "race": 1,
+      "class": 32,
+      "level": 80
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let login state settle",
+      "ms": 3000
+    },
+    {
+      "action": "specialization",
+      "label": "Enter Glyphic: prestige needs a chosen specialization",
+      "actor": "rm",
+      "id": 62
+    },
+    {
+      "action": "assert",
+      "label": "Glyphic grants Glyphic Ruin rank 1",
+      "actor": "rm",
+      "metric": "knows_spell",
+      "spell": 801179,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "learn",
+      "actor": "rm",
+      "spell": 520067
+    },
+    {
+      "action": "learn",
+      "actor": "rm",
+      "spell": 520068
+    },
+    {
+      "action": "learn",
+      "actor": "rm",
+      "spell": 520069
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "set_action_button",
+      "label": "Glyphic Ruin rank 4 on button 20",
+      "actor": "rm",
+      "button": 20,
+      "spell": 520069
+    },
+    {
+      "action": "relog",
+      "label": "The login sync records the ranks the character owns",
+      "actor": "rm"
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "assert",
+      "actor": "rm",
+      "metric": "action_button",
+      "button": 20,
+      "equals": 520069,
+      "within_ms": 8000
+    },
+    {
+      "action": "gossip_hello",
+      "actor": "rm",
+      "target": "chromie"
+    },
+    {
+      "action": "gossip_select",
+      "actor": "rm",
+      "option": 0
+    },
+    {
+      "action": "assert",
+      "label": "Prestige drops the character to level 1",
+      "actor": "rm",
+      "metric": "level",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "Prestige forgets Glyphic Ruin",
+      "actor": "rm",
+      "metric": "knows_spell",
+      "spell": 801179,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "actor": "rm",
+      "metric": "knows_spell",
+      "spell": 520069,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Prestige clears the forgotten rank's button",
+      "actor": "rm",
+      "metric": "action_button",
+      "button": 20,
+      "equals": 0
+    },
+    {
+      "action": "set_level",
+      "label": "Level again past rank 4's level 36",
+      "actor": "rm",
+      "value": 36
+    },
+    {
+      "action": "assert",
+      "label": "Glyphic Ruin returns with the signature",
+      "actor": "rm",
+      "metric": "knows_spell",
+      "spell": 801179,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "The owned ranks are re-learned",
+      "actor": "rm",
+      "metric": "knows_spell",
+      "spell": 520069,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "The button follows the re-learned ranks to rank 4",
+      "actor": "rm",
+      "metric": "action_button",
+      "button": 20,
+      "equals": 520069,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "Rank 4 is saved on the button",
+      "actor": "rm",
+      "metric": "persisted_action_button",
+      "button": 20,
+      "equals": 520069
+    }
+  ],
+  "creatures": [
+    {
+      "id": "chromie",
+      "owner": "rm",
+      "entry": 178081,
+      "distance": 2,
+      "faction": 35
+    }
+  ],
+  "location": {
+    "map": 0,
+    "x": -8816.5,
+    "y": 627,
+    "z": 94.1,
+    "o": 3.8
+  }
+}

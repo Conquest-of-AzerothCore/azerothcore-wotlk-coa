@@ -992,7 +992,10 @@ public:
     public:
         RankGainSourceScope(Player const* player, RankGainSource source) : _previous(Slot())
         {
-            Slot() = { player->GetGUID().GetCounter(), source };
+            uint32 const scopedGuid = player->GetGUID().GetCounter();
+            bool const restoresOwnedRanks = source == RankGainSource::OwnedRankRestore ||
+                (_previous.guid == scopedGuid && _previous.restoresOwnedRanks);
+            Slot() = { scopedGuid, source, restoresOwnedRanks };
         }
         ~RankGainSourceScope() { Slot() = _previous; }
         RankGainSourceScope(RankGainSourceScope const&) = delete;
@@ -1006,11 +1009,18 @@ public:
             return current.source;
         }
 
+        static bool RestoresOwnedRanks(Player const* player)
+        {
+            ScopedSource const& current = Slot();
+            return current.guid && current.guid == player->GetGUID().GetCounter() && current.restoresOwnedRanks;
+        }
+
     private:
         struct ScopedSource
         {
             uint32 guid = 0;
             RankGainSource source = RankGainSource::DirectLearn;
+            bool restoresOwnedRanks = false;
         };
 
         static ScopedSource& Slot()
@@ -1949,7 +1959,10 @@ public:
         stored && stored->size() > 1 && (*stored)[0].value && (*stored)[1].value != player->getClass())
       ClearSlots(player);
     player->learnSpell(AscensionWildcard::SPECIALIZATION_SWAP_SPELLS[0]);
-    SynchronizeProgression(player);
+    {
+      RankGainSourceScope loginRestore(player, RankGainSource::OwnedRankRestore);
+      SynchronizeProgression(player);
+    }
     SynchronizeProficiencies(player);
     RepairStarterKit(player, false);
     QueueCharacterAdvancementState(player);
@@ -2739,6 +2752,9 @@ public:
 
     bool const activeSpecMissing = !activeSpecialization;
     DeferredSwitchCompletion deferredCompletion;
+    std::optional<RankGainSourceScope> switchRestore;
+    if (switching)
+      switchRestore.emplace(player, RankGainSource::OwnedRankRestore);
     std::optional<Player::ActionButtonsBatchScope> actionBarBatch;
     if (switching && activeSpecialization &&
         SpecializationSwitchRefusal(player, activeSpecialization, targetSpec).empty())
@@ -3238,6 +3254,7 @@ public:
       }
 
     bool const nestedBatch = IsBatchActiveFor(player);
+    RankGainSourceScope specializationRestore(player, RankGainSource::OwnedRankRestore);
     if (!previousSpecialization || previousSpecialization == specializationId)
     {
       if (!previousSpecialization && restoreStoredBuild)
@@ -3407,11 +3424,12 @@ public:
 
     static RankGainSource SourceOfLearnedRank(Player const* player, uint32 rank)
     {
-        if (IsOwnedRank(player, rank))
+        std::optional<RankGainSource> const scoped = RankGainSourceScope::Current(player);
+        if (!scoped)
+            return RankGainSource::DirectLearn;
+        if (RankGainSourceScope::RestoresOwnedRanks(player) && IsOwnedRank(player, rank))
             return RankGainSource::OwnedRankRestore;
-        if (std::optional<RankGainSource> const scoped = RankGainSourceScope::Current(player))
-            return *scoped;
-        return RankGainSource::DirectLearn;
+        return *scoped;
     }
 
     static bool IsButtonOnRank(uint32 type, uint32 action, uint32 rank)
@@ -3651,6 +3669,7 @@ public:
         auto const previous = LiveSlot(player, GetActiveSpecialization(player));
         {
             Player::ActionButtonsBatchScope actionBarBatch(player);
+            RankGainSourceScope slotRestore(player, RankGainSource::OwnedRankRestore);
             UpdateEntriesRefusal refusal;
             if (!ApplyKnownEntriesUpload(player, target.Entries, refusal, target.SpecId))
             {

@@ -5,7 +5,8 @@
 - **Decided by:** owner ruling, 2026-12-15 (decision page option B): "Swap only the buttons: after each rank
   learned, the server puts the new rank on the buttons that held the old one; the old ranks stay in the spellbook."
   Open questions Q1 = automatic progression and Book purchases, Q2 = no repair, Q3 = inactive slots too (taken for
-  the owner to confirm); re-learning owned ranks is not a gain (controller decision after review, 2026-12-15)
+  the owner to confirm); giving back ranks held a moment ago inside a specialization switch, a slot switch or the
+  login load is not a gain, and re-learning after a prestige is (controller decisions after review, 2026-12-15)
 - **Related:** #15847
 
 ## Context
@@ -25,9 +26,13 @@
 - B. Buttons only (chosen): keep every rank known and active, and move the buttons.
 - Q1, which gains count: (A) the automatic sync only; (B) every CoA progression rank gained, including Book
   purchases and GM or harness learns; (C) automatic progression and Book purchases, without GM and harness learns
-  (chosen). Under every option, re-learning a rank the character already owned is not a gain: a specialization or
-  slot switch removes talent-entry spells with their rank chains and re-learns the ranks one at a time, so counting
+  (chosen). Under every option, giving back a rank the character held a moment ago is not a gain: a specialization
+  or slot switch removes talent-entry spells with their rank chains and re-learns the ranks one at a time, so counting
   those re-learns would walk a deliberate downrank up to the top rank.
+- Which re-learns are restores: (A) every rank ever listed in `core.ascension_purchased_ranks`, a list nothing
+  shrinks, so ranks re-learned while levelling after a prestige moved no button and the bar kept the first rank the
+  prestige module placed; (B) only owned ranks re-learned inside a specialization switch, a slot switch or the login
+  load, where the bars already hold the player's choices (chosen).
 - Q2, bars that already hold an old rank: (A) no repair (chosen); (B) a one-time login pass to the top rank, which
   would also undo deliberate downranks.
 - Q3, inactive specialization slots: (A) rewrite their stored bars too (chosen); (B) the active bar only, which lets
@@ -42,13 +47,17 @@
     request), tagged by a `RankGainSourceScope`.
   - `BookPurchase` (moves): claimed by `OnPlayerLearnTrainerSpell`, which the Book of Ascension and
     `Trainer::TeachSpell` call after the learn.
-  - `OwnedRankRestore` (never moves): the rank is already listed in `core.ascension_purchased_ranks`, the record of
-    every rank the character owned (written before a specialization switch removes ranks, at each progression sync,
-    and by the Book for its purchases). This covers `RestorePurchasedRanks` after a specialization or slot switch,
-    at login and after a prestige, and the Book's free restore of previously learned rows. Loading the character
-    uses `addSpell` without the learn hook and never reaches the rule.
-  - `DirectLearn` (does not move): any other learn, such as GM `.learn` and the harness `learn`. It is decided one
-    tick after the learn, when no Book purchase claimed the rank. Harness `learn` steps are fixture setup that
+  - `OwnedRankRestore` (never moves): a `RankGainSourceScope` with this source is open around
+    `SwitchSpecialization` (with `RestoreBuilds`), the known-entries upload when it switches specialization,
+    `SwitchSlot` and the login progression sync, and the rank is listed in `core.ascension_purchased_ranks`, the
+    record of every rank the character owned (written before a specialization switch removes ranks, at each
+    progression sync, and by the Book for its purchases). A rank not listed there keeps the inner source, so a rank
+    first granted by automatic progression during a switch still moves. Loading the character uses `addSpell`
+    without the learn hook and never reaches the rule.
+  - `DirectLearn` (does not move): any other learn outside a scope, such as GM `.learn`, the harness `learn` and
+    the prestige module's `ReactivateRemainingRanks`. It is decided one tick after the learn, when no Book purchase
+    claimed the rank, so the Book's free re-learn of a previously bought row (`RestoreBookRanks`) is a
+    `BookPurchase`. Harness `learn` steps are fixture setup that
     author their own bars, so they keep the bars they set.
 - `OnPlayerLearnSpell` (it runs only when `addSpell` kept the lower ranks active) classifies the learn; the decision
   runs at once for automatic progression and owned ranks, at the trainer hook for a purchase, and one tick later for
@@ -56,7 +65,8 @@
 - The rule applies when the gained spell is a progression rank, no higher rank of its chain is known, and the
   highest known lower rank is active. Only spell buttons holding exactly that rank move to the gained rank
   (`IsButtonOnRank`); a button on a deeper rank stays. Several ranks gained in a row step one rank per learn.
-  Because restores never move, a deeper rank also stays through a specialization switch and back.
+  Because restores never move, a button on a talent entry's own rank stays on it through a specialization switch
+  and back (a switch does not keep buttons on rank 2 or above of a talent-entry chain at all).
 - Live bar: the buttons are rewritten and saved with the character; the client receives one `SMSG_ACTION_BUTTONS`
   state 1 after the `SMSG_LEARNED_SPELL` of the new rank, as `ReplaceSpellOnActionButtons` does in
   `Player::addSpell`: at the end of a progression batch, from the trainer hook after a purchase, or one tick after a
@@ -70,12 +80,15 @@
 
 - Stock classes, Wildcard heroes, pet bars, macros and superseding ranks keep their current behaviour.
 - A GM `.learn` or a harness `learn` of a progression rank moves no button.
-- Ranks re-learned after a prestige are owned ranks and move no button; the prestige module places them through
-  its own remembered bar.
+- After a prestige, the prestige module's remembered bar places the first re-learned spell of each chain on its
+  old buttons; every rank re-learned while levelling again (`RestorePurchasedRanks` from the level-up sync, the
+  Book's `RestoreBookRanks`) is a gain and moves those buttons one rank up. A deliberate downrank does not survive
+  a prestige.
 - A button that holds a temporary replacement of the old rank is left to the talent replacement system.
 - The client's drawing of a mid-session state 1 list is relied on through existing precedents (talent
   replacements, removed-spell reconcile); it has no client lab observation for this case.
 - The order of the learn and bar packets is not observable in the gameplay harness, which keeps per-opcode
   counts and payloads only.
-- Regression: gameplay scenario `runemaster-rank-up-moves-action-buttons-15847` (Book purchases, the restore through
-  a specialization switch and back, a direct learn).
+- Regression: gameplay scenarios `runemaster-rank-up-moves-action-buttons-15847` (Book purchases, the restore through
+  a specialization switch and back, a direct learn) and `runemaster-rank-up-after-prestige-moves-action-buttons-15847`
+  (ranks re-learned while levelling after a prestige).

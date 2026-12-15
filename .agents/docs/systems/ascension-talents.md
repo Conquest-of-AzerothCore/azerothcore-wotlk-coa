@@ -91,10 +91,11 @@ active, `AscensionClassService::MoveActionButtonsToGainedRank` moves every butto
 highest known rank to the new rank: the live bar, the other slots' records and every stored `.bar.<spec>` history.
 The bar is resent as `SMSG_ACTION_BUTTONS` state 1 after the rank's learn packet (at the end of a progression
 batch, or from the trainer hook after a purchase). `RankGainMovesActionButtons(RankGainSource)` decides which
-learns count: automatic progression (`SynchronizeProgression`) and Book of Ascension purchases move buttons; a rank
-already listed in `core.ascension_purchased_ranks` (the restore after a specialization or slot switch, at login or
-after a prestige) and a direct GM or harness learn do not. A button on a deeper rank therefore keeps it, also
-through a specialization switch and back (ADR 1708).
+learns count: automatic progression (`SynchronizeProgression`) and Book of Ascension purchases move buttons; a direct
+GM or harness learn does not, nor does a rank listed in `core.ascension_purchased_ranks` that is given back inside a
+specialization switch, a slot switch or the login sync (each opens a `RankGainSourceScope` with `OwnedRankRestore`).
+Ranks re-learned while levelling after a prestige are gains and move the buttons. A button on a deeper rank keeps
+it, and a button on a talent entry's own rank keeps it through a specialization switch and back (ADR 1708).
 
 These slots use the existing native packets and client spells. They do not implement named loadout requests
 `0x0778`–`0x077A` or the Mystic Enchant profiles also mentioned in the original Tome descriptions.
