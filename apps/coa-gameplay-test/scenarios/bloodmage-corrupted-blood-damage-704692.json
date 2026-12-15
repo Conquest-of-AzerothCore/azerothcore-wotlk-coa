@@ -1,91 +1,346 @@
 {
   "schema": 1,
   "name": "Corrupted Blood +10% reaches Bloodbolt on Humanoids, not Mechanicals (#704692)",
-  "contract": "704692: 'Torment on a Humanoid/Beast corrupts their blood: +10% damage dealt'. Owner ruling Q-bm-13/Bloodmage ADR 0012 extended 532623 to all Bloodmage damage: contract clears its mask to empty (Talents.cpp:2410, family-wide per SpellInfo.cpp:1477) for the spell path (Unit.cpp:10394 IsAffectedOnSpell) + ModifyMeleeDamage hook (Talents.cpp:311) for white swings. Existing bloodmage-corrupted-blood.json proves the debuff lands on Humanoids only; THIS scenario proves the damage scope the audit claimed missing: Bloodbolt (578305, (0,131072,0), outside the old Veinburst+Reave mask) gains +10% vs the corrupted Humanoid. spell_crit_rating 100000 forces every hit to crit in BOTH arms (guarded by a crit-chance assertion), so the 1.5x crit multiplier cancels and only the +10% remains; dice (+-11 on ~600 crits, 6 casts/arm) puts the expected ratio at 1.1 +- ~0.02, asserted [1.06,1.14]. Hit-capped (10000) removes misses/resists; counts prove every cast landed. Mechanical control gets no debuff. Rage refilled before every Bloodbolt (30 Rage each); health topped before every Torment (fixture max ~2100).",
+  "contract": "704692: 'Torment on a Humanoid/Beast corrupts their blood: +10% damage dealt'. Owner ruling Q-bm-13/Bloodmage ADR 0012 extended 532623 to all Bloodmage damage: contract clears its mask to empty (Talents.cpp:2410, family-wide per SpellInfo.cpp:1477) for the spell path (Unit.cpp:10394 IsAffectedOnSpell) + ModifyMeleeDamage hook (Talents.cpp:311) for white swings. Existing bloodmage-corrupted-blood.json proves the debuff lands on Humanoids only; THIS scenario proves the damage scope the audit claimed missing: Bloodbolt (578305, (0,131072,0), outside the old Veinburst+Reave mask) gains +10% vs the corrupted Humanoid. spell_crit_rating 100000 forces every hit to crit in BOTH arms (guarded by a crit-chance assertion), so the 1.5x crit multiplier cancels and only the +10% remains; dice (+-11 on ~600 crits, 6 casts/arm) puts the expected ratio at 1.1 +- ~0.02, asserted [1.06,1.14]. Hit-capped (10000) removes misses/resists; counts prove every cast landed. Mechanical control gets no debuff. Rage refilled before every Bloodbolt (30 Rage each); health topped before every Torment (fixture max ~2100). Target: Kobold Vermin (entry 6, passive Humanoid per the conformance hit_ratio records); entry 38 fights back and ate two casts.",
   "timeout_ms": 180000,
   "players": [
-    { "id": "bloodmage", "race": 1, "class": 20, "level": 60, "spell_hit_rating": 10000, "spell_crit_rating": 100000 }
+    {
+      "id": "bloodmage",
+      "race": 1,
+      "class": 20,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "spell_crit_rating": 100000
+    }
   ],
   "creatures": [
-    { "id": "humanoid", "owner": "bloodmage", "entry": 38, "level": 60, "health": 1000000, "distance": 5 },
-    { "id": "dummy", "owner": "bloodmage", "entry": 36, "level": 60, "health": 1000000, "distance": 5 }
+    {
+      "id": "humanoid",
+      "owner": "bloodmage",
+      "entry": 6,
+      "level": 60,
+      "health": 1000000,
+      "distance": 5
+    },
+    {
+      "id": "dummy",
+      "owner": "bloodmage",
+      "entry": 36,
+      "level": 60,
+      "health": 1000000,
+      "distance": 5
+    }
   ],
   "steps": [
-    { "action": "wait", "label": "Let spawn AI and level scaling settle", "ms": 4000 },
-    { "action": "learn", "actor": "bloodmage", "spell": 800772 },
-    { "action": "learn", "actor": "bloodmage", "spell": 578305 },
-    { "action": "learn", "actor": "bloodmage", "spell": 704692 },
     {
-      "action": "assert", "label": "SETUP: every Bloodbolt crits (multiplier cancels across arms)",
-      "actor": "bloodmage", "metric": "spell_done_crit_chance", "spell": 578305, "target": "dummy", "min": 100
-    },
-    { "action": "set_health", "actor": "bloodmage", "value": 1500, "label": "Fund one Torment cast" },
-    { "action": "cast", "label": "Corrupt the Humanoid with Torment", "actor": "bloodmage", "spell": 800772, "target": "humanoid" },
-    {
-      "action": "assert", "label": "SETUP: Humanoid carries Corrupted Blood",
-      "actor": "humanoid", "metric": "aura", "spell": 532623, "caster": "bloodmage", "equals": 1, "within_ms": 5000
+      "action": "wait",
+      "label": "Let spawn AI and level scaling settle",
+      "ms": 4000
     },
     {
-      "action": "assert", "label": "SETUP: the debuff grants +10% damage from the caster",
-      "actor": "humanoid", "metric": "aura_amount", "spell": 532623, "caster": "bloodmage", "equals": 10
-    },
-    { "action": "set_health", "actor": "bloodmage", "value": 1500, "label": "Fund one Torment cast" },
-    { "action": "cast", "label": "Torment the Mechanical control", "actor": "bloodmage", "spell": 800772, "target": "dummy" },
-    { "action": "wait", "label": "Let the second cast resolve", "ms": 3000 },
-    {
-      "action": "assert", "label": "CONTROL: Mechanical stays uncorrupted",
-      "actor": "dummy", "metric": "aura", "spell": 532623, "caster": "bloodmage", "equals": 0
-    },
-    { "action": "set_power", "actor": "bloodmage", "power": 1, "value": 1000 },
-    { "action": "cast", "actor": "bloodmage", "spell": 578305, "target": "dummy" },
-    { "action": "wait", "ms": 1600 },
-    { "action": "set_power", "actor": "bloodmage", "power": 1, "value": 1000 },
-    { "action": "cast", "actor": "bloodmage", "spell": 578305, "target": "dummy" },
-    { "action": "wait", "ms": 1600 },
-    { "action": "set_power", "actor": "bloodmage", "power": 1, "value": 1000 },
-    { "action": "cast", "actor": "bloodmage", "spell": 578305, "target": "dummy" },
-    { "action": "wait", "ms": 1600 },
-    { "action": "set_power", "actor": "bloodmage", "power": 1, "value": 1000 },
-    { "action": "cast", "actor": "bloodmage", "spell": 578305, "target": "dummy" },
-    { "action": "wait", "ms": 1600 },
-    { "action": "set_power", "actor": "bloodmage", "power": 1, "value": 1000 },
-    { "action": "cast", "actor": "bloodmage", "spell": 578305, "target": "dummy" },
-    { "action": "wait", "ms": 1600 },
-    { "action": "set_power", "actor": "bloodmage", "power": 1, "value": 1000 },
-    { "action": "cast", "actor": "bloodmage", "spell": 578305, "target": "dummy" },
-    {
-      "action": "snapshot", "label": "Uncorrupted Bloodbolt total",
-      "actor": "bloodmage", "metric": "spell_damage_total", "spell": 578305, "target": "dummy", "save_as": "t0"
-    },
-    { "action": "set_power", "actor": "bloodmage", "power": 1, "value": 1000 },
-    { "action": "cast", "actor": "bloodmage", "spell": 578305, "target": "humanoid" },
-    { "action": "wait", "ms": 1600 },
-    { "action": "set_power", "actor": "bloodmage", "power": 1, "value": 1000 },
-    { "action": "cast", "actor": "bloodmage", "spell": 578305, "target": "humanoid" },
-    { "action": "wait", "ms": 1600 },
-    { "action": "set_power", "actor": "bloodmage", "power": 1, "value": 1000 },
-    { "action": "cast", "actor": "bloodmage", "spell": 578305, "target": "humanoid" },
-    { "action": "wait", "ms": 1600 },
-    { "action": "set_power", "actor": "bloodmage", "power": 1, "value": 1000 },
-    { "action": "cast", "actor": "bloodmage", "spell": 578305, "target": "humanoid" },
-    { "action": "wait", "ms": 1600 },
-    { "action": "set_power", "actor": "bloodmage", "power": 1, "value": 1000 },
-    { "action": "cast", "actor": "bloodmage", "spell": 578305, "target": "humanoid" },
-    { "action": "wait", "ms": 1600 },
-    { "action": "set_power", "actor": "bloodmage", "power": 1, "value": 1000 },
-    { "action": "cast", "actor": "bloodmage", "spell": 578305, "target": "humanoid" },
-    {
-      "action": "assert", "label": "SETUP: all six uncorrupted casts landed",
-      "actor": "bloodmage", "metric": "spell_damage_count", "spell": 578305, "target": "dummy", "equals": 6
+      "action": "learn",
+      "actor": "bloodmage",
+      "spell": 800772
     },
     {
-      "action": "assert", "label": "SETUP: all six corrupted casts landed",
-      "actor": "bloodmage", "metric": "spell_damage_count", "spell": 578305, "target": "humanoid", "equals": 6
+      "action": "learn",
+      "actor": "bloodmage",
+      "spell": 578305
     },
     {
-      "action": "assert", "label": "DISCRIMINATING: corrupted total is ~10% higher",
-      "actor": "bloodmage", "metric": "spell_damage_total", "spell": 578305, "target": "humanoid",
-      "ratio_to": "t0", "min": 1.06, "max": 1.14
+      "action": "learn",
+      "actor": "bloodmage",
+      "spell": 704692
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: every Bloodbolt crits (multiplier cancels across arms)",
+      "actor": "bloodmage",
+      "metric": "spell_done_crit_chance",
+      "spell": 578305,
+      "target": "dummy",
+      "min": 100
+    },
+    {
+      "action": "set_health",
+      "actor": "bloodmage",
+      "value": 1500,
+      "label": "Fund one Torment cast"
+    },
+    {
+      "action": "cast",
+      "label": "Corrupt the Humanoid with Torment",
+      "actor": "bloodmage",
+      "spell": 800772,
+      "target": "humanoid"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Humanoid carries Corrupted Blood",
+      "actor": "humanoid",
+      "metric": "aura",
+      "spell": 532623,
+      "caster": "bloodmage",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the debuff grants +10% damage from the caster",
+      "actor": "humanoid",
+      "metric": "aura_amount",
+      "spell": 532623,
+      "caster": "bloodmage",
+      "equals": 10
+    },
+    {
+      "action": "set_health",
+      "actor": "bloodmage",
+      "value": 1500,
+      "label": "Fund one Torment cast"
+    },
+    {
+      "action": "cast",
+      "label": "Torment the Mechanical control",
+      "actor": "bloodmage",
+      "spell": 800772,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "label": "Let the second cast resolve",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Mechanical stays uncorrupted",
+      "actor": "dummy",
+      "metric": "aura",
+      "spell": 532623,
+      "caster": "bloodmage",
+      "equals": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "bloodmage",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "bloodmage",
+      "spell": 578305,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "bloodmage",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "bloodmage",
+      "spell": 578305,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "bloodmage",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "bloodmage",
+      "spell": 578305,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "bloodmage",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "bloodmage",
+      "spell": 578305,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "bloodmage",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "bloodmage",
+      "spell": 578305,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "bloodmage",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "bloodmage",
+      "spell": 578305,
+      "target": "dummy"
+    },
+    {
+      "action": "snapshot",
+      "label": "Uncorrupted Bloodbolt total",
+      "actor": "bloodmage",
+      "metric": "spell_damage_total",
+      "spell": 578305,
+      "target": "dummy",
+      "save_as": "t0"
+    },
+    {
+      "action": "set_power",
+      "actor": "bloodmage",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "bloodmage",
+      "spell": 578305,
+      "target": "humanoid"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "bloodmage",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "bloodmage",
+      "spell": 578305,
+      "target": "humanoid"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "bloodmage",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "bloodmage",
+      "spell": 578305,
+      "target": "humanoid"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "bloodmage",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "bloodmage",
+      "spell": 578305,
+      "target": "humanoid"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "bloodmage",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "bloodmage",
+      "spell": 578305,
+      "target": "humanoid"
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "bloodmage",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "bloodmage",
+      "spell": 578305,
+      "target": "humanoid"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: all six uncorrupted casts landed",
+      "actor": "bloodmage",
+      "metric": "spell_damage_count",
+      "spell": 578305,
+      "target": "dummy",
+      "equals": 6
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: all six corrupted casts landed",
+      "actor": "bloodmage",
+      "metric": "spell_damage_count",
+      "spell": 578305,
+      "target": "humanoid",
+      "equals": 6
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: corrupted total is ~10% higher",
+      "actor": "bloodmage",
+      "metric": "spell_damage_total",
+      "spell": 578305,
+      "target": "humanoid",
+      "ratio_to": "t0",
+      "min": 1.06,
+      "max": 1.14
     }
   ]
 }
