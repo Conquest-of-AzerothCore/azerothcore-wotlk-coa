@@ -17,7 +17,7 @@
     { "action": "learn", "actor": "bloodmage", "spell": 704692 },
     {
       "action": "assert", "label": "SETUP: every Bloodbolt crits (multiplier cancels across arms)",
-      "actor": "bloodmage", "metric": "spell_done_crit_chance", "spell": 578305, "min": 100
+      "actor": "bloodmage", "metric": "spell_done_crit_chance", "spell": 578305, "target": "dummy", "min": 100
     },
     { "action": "set_health", "actor": "bloodmage", "value": 1500, "label": "Fund one Torment cast" },
     { "action": "cast", "label": "Corrupt the Humanoid with Torment", "actor": "bloodmage", "spell": 800772, "target": "humanoid" },
