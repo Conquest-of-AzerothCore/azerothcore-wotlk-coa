@@ -1397,6 +1397,9 @@ std::vector<std::vector<uint32>> SpellMgr::LoadClientSpellRankChains() const
 
     for (auto const& [key, ladder] : byChain)
     {
+        // SpellRank.dbc chains distinct Bushcraft Cure Leather recipes as spell ranks (#15129).
+        if (key == 804790)
+            continue;
         std::vector<uint32> chain;
         for (auto const& [rank, spellId] : ladder)
         {
