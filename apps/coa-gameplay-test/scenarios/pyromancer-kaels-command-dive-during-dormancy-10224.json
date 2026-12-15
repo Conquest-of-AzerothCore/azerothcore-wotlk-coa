@@ -1,0 +1,287 @@
+{
+  "schema": 1,
+  "name": "Pyromancer: a Phoenix Dive ordered during Kael's Command flies at once and shields its path, and the dormant heals go on (#10224)",
+  "contract": "Pyromancer ADR 0054 (#10224, owner ruling 2026-12-15): Kael's Command 800816 puts 707060 on the Phoenix 50258 (Spell.dbc /srv/coa/server-data/dbc: DurationIndex 1 = 10 s, effect 0 MOD_STUN, effect 1 a periodic trigger of 706856 every 2000 ms, effect 2 MOD_SCALE 40). The ruling covers the dormancy only. Live logs (coa-history raw lines, 30 distinct Phoenix Dives 706854 cast within 10 s after a Kael's Command of the same player): 29 put Phoenix Shields 706855 on allies within 2 s of the dive, and in each of the 25 dormancies that had heals the Phoenix's 706856 heals kept arriving after the dive, about five per dormancy in all. So a dive during the dormancy behaves as before #10224: it ends the stun and the scale at once, the Phoenix charges and shields allies along its path, and the five dormant heals go on from where it lands (the dormancy blocks the follow). 706856 has radius 15 yd (EffectRadiusIndex 202) and 10 targets. Fixture: level 60 Pyromancer, Heat, Ember and Flamecasting cleared; two grouped allies at 1000 of 100000 health: the dive target 20 yd ahead and a path ally 10 yd ahead (the layout of pyromancer-phoenix-shield-ten-holders). Phoenix Dive needs one Ember 807533 (CasterAuraSpell), set as fixture state. 2.5 s after the command the Phoenix carries 707060 and has cast its first dormant heal on the path ally, and none on the dive target, out of its 15 yd. The dive is cast then. 1.2 s later (20 yd at charge speed 25 take 0.8 s) the path ally and the target hold 706855, the Phoenix stands at least 15 yd from its owner, without 707060 and at its own scale 0.5. By 11 s after the command the path ally, within 15 yd of the Phoenix before and after the dive, has received the five dormant heals (10 s / 2 s), and the dive target three or four of them since the dive (the heals of 4, 6, 8 and 10 s; three if the 4 s heal comes before the arrival). Before this fix the stun held the charge until the dormancy's end: no shield on the path ally, the Phoenix near its owner, and no dormant heal on the dive target.",
+  "timeout_ms": 90000,
+  "players": [
+    {
+      "id": "caster",
+      "race": 1,
+      "class": 24,
+      "level": 60
+    },
+    {
+      "id": "ally",
+      "race": 1,
+      "class": 24,
+      "level": 60
+    },
+    {
+      "id": "ally2",
+      "race": 1,
+      "class": 24,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let spawn AI and level scaling settle",
+      "ms": 5000
+    },
+    {
+      "action": "group",
+      "actor": "caster",
+      "target": "ally"
+    },
+    {
+      "action": "group",
+      "actor": "caster",
+      "target": "ally2"
+    },
+    {
+      "action": "learn",
+      "actor": "caster",
+      "spell": 800796
+    },
+    {
+      "action": "learn",
+      "actor": "caster",
+      "spell": 800816
+    },
+    {
+      "action": "learn",
+      "actor": "caster",
+      "spell": 706854
+    },
+    {
+      "action": "relocate",
+      "label": "Dive target 20 yd away",
+      "actor": "ally",
+      "dx": 20
+    },
+    {
+      "action": "relocate",
+      "label": "Path ally 10 yd away",
+      "actor": "ally2",
+      "dx": 10
+    },
+    {
+      "action": "set_health",
+      "actor": "ally",
+      "value": 1000,
+      "maximum": 100000
+    },
+    {
+      "action": "set_health",
+      "actor": "ally2",
+      "value": 1000,
+      "maximum": 100000
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 807533,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 0,
+      "value": 1213
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 681128,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "label": "Phoenix Egg",
+      "actor": "caster",
+      "spell": 800796,
+      "target": "caster"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the caster owns one Phoenix",
+      "actor": "caster",
+      "metric": "owned_creature_count",
+      "entry": 50258,
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Phoenix occupies the caster's pet slot",
+      "actor": "caster",
+      "metric": "pet_entry",
+      "equals": 50258,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Phoenix follows its owner",
+      "actor": "caster",
+      "metric": "pet_distance",
+      "max": 5,
+      "within_ms": 10000
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_heal_count",
+      "spell": 706856,
+      "caster_entry": 50258,
+      "target": "ally2",
+      "save_as": "path0"
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_heal_count",
+      "spell": 706856,
+      "caster_entry": 50258,
+      "target": "ally",
+      "save_as": "target0"
+    },
+    {
+      "action": "cast",
+      "label": "Kael's Command: the Phoenix goes dormant",
+      "actor": "caster",
+      "spell": 800816,
+      "target": "caster"
+    },
+    {
+      "action": "wait",
+      "ms": 2500
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the dormant Phoenix carries 707060",
+      "actor": "caster",
+      "metric": "pet_aura_stacks",
+      "spell": 707060,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Phoenix cast the first dormant heal on the path ally",
+      "actor": "caster",
+      "metric": "spell_heal_count",
+      "spell": 706856,
+      "caster_entry": 50258,
+      "target": "ally2",
+      "relative_to": "path0",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the dive target, 20 yd away, is outside the 15 yd dormant heal before the dive",
+      "actor": "caster",
+      "metric": "spell_heal_count",
+      "spell": 706856,
+      "caster_entry": 50258,
+      "target": "ally",
+      "relative_to": "target0",
+      "equals": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 807533,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "label": "Phoenix Dive to the target 20 yd away, during the dormancy",
+      "actor": "caster",
+      "spell": 706854,
+      "target": "ally"
+    },
+    {
+      "action": "wait",
+      "ms": 1200
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the ally on the dive path holds the shield at once",
+      "actor": "ally2",
+      "metric": "aura",
+      "spell": 706855,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The dive target holds the shield",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 706855,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the Phoenix reached the dive target",
+      "actor": "caster",
+      "metric": "pet_distance",
+      "min": 15
+    },
+    {
+      "action": "assert",
+      "label": "The dive ends the stun and the scale of 707060",
+      "actor": "caster",
+      "metric": "pet_aura_stacks",
+      "spell": 707060,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "The diving Phoenix has its own size",
+      "actor": "caster",
+      "metric": "pet_scale",
+      "min": 0.49,
+      "max": 0.51
+    },
+    {
+      "action": "wait",
+      "label": "To 11 s after the command",
+      "ms": 7300
+    },
+    {
+      "action": "assert",
+      "label": "The dive does not shorten the dormancy: five dormant heals on the path ally (10 s / 2 s from the DBC)",
+      "actor": "caster",
+      "metric": "spell_heal_count",
+      "spell": 706856,
+      "caster_entry": 50258,
+      "target": "ally2",
+      "relative_to": "path0",
+      "equals": 5
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the dormant heals go on from the dive target",
+      "actor": "caster",
+      "metric": "spell_heal_count",
+      "spell": 706856,
+      "caster_entry": 50258,
+      "target": "ally",
+      "relative_to": "target0",
+      "min": 3,
+      "max": 4
+    }
+  ]
+}

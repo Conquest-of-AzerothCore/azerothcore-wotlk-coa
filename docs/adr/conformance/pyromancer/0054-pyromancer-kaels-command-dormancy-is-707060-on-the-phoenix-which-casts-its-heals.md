@@ -82,6 +82,14 @@ again.
 - Lucifron's Rage 300932 and Invigoration 704863 put their proc aura on the summons
   (`SPELL_EFFECT_ASCENSION_APPLY_AURA_TO_SUMMONS`): the dormant heals now reach them through the Phoenix's application,
   not the player's. No scenario reads them with a dormant heal.
-- A Phoenix Dive during the dormancy now meets the stun: the charge waits for the stun's end
-  (`PointMovementGenerator` under `UNIT_STATE_NOT_MOVE`). Not checked.
+- A Phoenix Dive 706854 ordered during the dormancy behaves as it did before this change. The stun alone would hold
+  the charge until the dormancy's end (`PointMovementGenerator` under `UNIT_STATE_NOT_MOVE`), and the dive's 4 s
+  shield window would run out before the Phoenix moves. Live logs (`coa-history` raw lines, every Kael's Command with
+  its 800816 aura on a Phoenix: 111 windows, overlapping recordings included) hold 30 distinct dives cast within 10 s
+  after a command of the same player. 29 of them put Phoenix Shields 706855 on allies within 2 s. In each of the 25
+  of those dormancies that had heals, the Phoenix's 706856 heals kept arriving after the dive, about five per
+  dormancy in all. The other 5 dormancies show no 706856 at all, before or after the dive. So `DoAction(1)` removes
+  707060 from the Phoenix before the charge, which ends the stun and the scale as `ShowNativeModel` did. The
+  dormancy and its five heals go on from where the Phoenix lands, and the dormancy still blocks the follow.
+  Regression: `scenarios/pyromancer-kaels-command-dive-during-dormancy-10224.json`.
 - No engine file, no SQL and no other class.

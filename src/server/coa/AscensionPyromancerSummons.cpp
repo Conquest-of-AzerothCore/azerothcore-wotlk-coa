@@ -124,6 +124,7 @@ struct npc_ascension_pyromancer_summon : public ScriptedAI
                 shielded.clear();
                 firstShield = true;
                 diveTime = 4000;
+                me->RemoveAurasDueToSpell(707060);
                 me->GetMotionMaster()->Clear(false);
                 me->GetMotionMaster()->MoveCharge(target->GetPositionX(), target->GetPositionY(),
                                                   target->GetPositionZ(), 25);
