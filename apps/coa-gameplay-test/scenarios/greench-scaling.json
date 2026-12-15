@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "Winter Veil Greench: health scales with the players fighting him above the minimum, never down",
-  "contract": "Design: built for a minimum number of players (CoA.WinterVeilGreench.MinPlayers, 10 on the realm, set to 4 here with the GM command because a scenario has at most 8 players); participants are the players on his threat list, counted continuously, so the count is the most players fighting him at the same time; health grows by 1993200 per player above the minimum (HealthPerExtraPlayer, base BaseHealth 33220000) and never goes down during the fight. Melee is tuned to 0% (.greench tune melee) because the fixtures' raised health does not survive the fight; spell damage is unchanged.",
+  "contract": "Design: built for a minimum number of players (CoA.WinterVeilGreench.MinPlayers, 10 on the realm, set to 4 here with the GM command because a scenario has at most 8 players); participants are the players on his threat list, counted continuously, so the count is the most players fighting him at the same time; health grows by 1270665 per player above the minimum (HealthPerExtraPlayer, base BaseHealth 21177750) and never goes down during the fight. Melee is tuned to 0% (.greench tune melee) because the fixtures' raised health does not survive the fight; spell damage is unchanged.",
   "timeout_ms": 90000,
   "location": {
     "map": 1,
@@ -125,7 +125,7 @@
       "label": "CONTROL: the Greench starts at the base health",
       "metric": "nearby_creature_max_health",
       "entry": 9426000,
-      "equals": 33220000
+      "equals": 21177750
     },
     {
       "action": "console",
@@ -190,7 +190,7 @@
       "label": "DISCRIMINATING: fewer players than the minimum keep the base health",
       "metric": "nearby_creature_max_health",
       "entry": 9426000,
-      "equals": 33220000
+      "equals": 21177750
     },
     {
       "action": "attack",
@@ -205,10 +205,10 @@
     {
       "action": "assert",
       "actor": "p1",
-      "label": "DISCRIMINATING: one player above the minimum raises his health by 1993200",
+      "label": "DISCRIMINATING: one player above the minimum raises his health by 1270665",
       "metric": "nearby_creature_max_health",
       "entry": 9426000,
-      "equals": 35213200,
+      "equals": 22448415,
       "within_ms": 5000
     },
     {
@@ -225,7 +225,7 @@
       "label": "DISCRIMINATING: a death does not scale him back down",
       "metric": "nearby_creature_max_health",
       "entry": 9426000,
-      "equals": 35213200
+      "equals": 22448415
     },
     {
       "action": "attack",
@@ -242,7 +242,7 @@
       "label": "DISCRIMINATING: a replacement for the dead player keeps five fighting at once, so his health stays",
       "metric": "nearby_creature_max_health",
       "entry": 9426000,
-      "equals": 35213200
+      "equals": 22448415
     },
     {
       "action": "attack",
@@ -252,10 +252,10 @@
     {
       "action": "assert",
       "actor": "p1",
-      "label": "DISCRIMINATING: a sixth player fighting at the same time raises it to 2 x 1993200",
+      "label": "DISCRIMINATING: a sixth player fighting at the same time raises it to 2 x 1270665",
       "metric": "nearby_creature_max_health",
       "entry": 9426000,
-      "equals": 37206400,
+      "equals": 23719080,
       "within_ms": 5000
     }
   ]

@@ -78,10 +78,11 @@
       "actor": "p2",
       "label": "CONTROL: Blizzard pulls the bystander into the fight",
       "metric": "spell_damage_count",
-      "spell": 9426012,
+      "spell": 9426016,
       "caster": "greench",
       "min": 1,
-      "within_ms": 10000
+      "within_ms": 10000,
+      "periodic": true
     },
     {
       "action": "assert",
@@ -113,7 +114,7 @@
       "actor": "greench",
       "label": "DISCRIMINATING: he is back at full base health",
       "metric": "health",
-      "equals": 33220000,
+      "equals": 21177750,
       "within_ms": 10000
     },
     {

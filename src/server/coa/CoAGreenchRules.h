@@ -28,12 +28,35 @@ inline std::uint32_t MechanicCount(std::uint32_t base, std::uint32_t participant
     return base + (std::max(participants, minParticipants) - minParticipants) / playersPerExtra;
 }
 
-constexpr std::uint32_t RewardIdleMs = 30000;
-constexpr float RewardRange = 100.0f;
+constexpr std::uint32_t WinterspringZone = 618;
 
-inline bool IsEligible(std::uint8_t level, bool hasDamaged, std::uint32_t msSinceLastHit, float distance)
+inline bool IsEligible(std::uint8_t level, bool hasDamaged, std::uint32_t zoneId)
 {
-    return level >= 60 && hasDamaged && msSinceLastHit <= RewardIdleMs && distance <= RewardRange;
+    return level >= 60 && hasDamaged && zoneId == WinterspringZone;
+}
+
+struct ArenaRadii
+{
+    float trees;
+    float sleighCircle;
+    float patrol;
+    float arena;
+    float leash;
+    float encounter;
+    float clear;
+};
+
+inline ArenaRadii ArenaRadiiFor(float treeDistance, float arenaRadius, float clearRadius)
+{
+    ArenaRadii radii{};
+    radii.trees = std::max(treeDistance, 10.0f);
+    radii.sleighCircle = radii.trees + 8.0f;
+    radii.patrol = radii.trees + 25.0f;
+    radii.arena = std::max(arenaRadius, radii.trees + 10.0f);
+    radii.leash = radii.arena - 5.0f;
+    radii.encounter = radii.arena + 45.0f;
+    radii.clear = clearRadius > 0.0f ? std::max(clearRadius, radii.arena) : 0.0f;
+    return radii;
 }
 
 constexpr std::uint32_t DefaultIntervalHours = 3;
@@ -117,6 +140,51 @@ inline std::int64_t GiftPeriod(std::int64_t daysSinceAnchor, std::uint32_t perio
     std::int64_t const length = periodDays ? std::int64_t(periodDays) : 1;
     std::int64_t const period = daysSinceAnchor / length;
     return (daysSinceAnchor % length < 0) ? period - 1 : period;
+}
+
+inline std::int64_t GiftSecondsLeft(std::int64_t daysSinceAnchor, std::uint32_t periodDays, std::uint32_t secondsIntoDay)
+{
+    std::int64_t const length = periodDays ? std::int64_t(periodDays) : 1;
+    std::int64_t const nextStart = (GiftPeriod(daysSinceAnchor, periodDays) + 1) * length;
+    return (nextStart - daysSinceAnchor) * 86400 - std::int64_t(secondsIntoDay);
+}
+
+constexpr std::size_t RaidLockSize = 22;
+
+inline bool AppendRaidLock(std::vector<std::uint8_t>& packet, std::uint32_t mapId, std::uint64_t instanceGuid,
+    std::uint32_t resetSeconds)
+{
+    auto const read32 = [&packet](std::size_t at)
+    {
+        return std::uint32_t(packet[at]) | std::uint32_t(packet[at + 1]) << 8 | std::uint32_t(packet[at + 2]) << 16 |
+            std::uint32_t(packet[at + 3]) << 24;
+    };
+    auto const write32 = [](std::vector<std::uint8_t>& out, std::uint32_t value)
+    {
+        for (int i = 0; i < 4; ++i)
+            out.push_back(std::uint8_t(value >> (8 * i)));
+    };
+
+    if (packet.size() < 4)
+        return false;
+    std::uint32_t const count = read32(0);
+    if (packet.size() != 4 + std::size_t(count) * RaidLockSize)
+        return false;
+    for (std::uint32_t i = 0; i < count; ++i)
+        if (read32(4 + i * RaidLockSize) == mapId)
+            return false;
+
+    write32(packet, mapId);
+    write32(packet, 0);
+    write32(packet, std::uint32_t(instanceGuid));
+    write32(packet, std::uint32_t(instanceGuid >> 32));
+    packet.push_back(1);
+    packet.push_back(0);
+    write32(packet, resetSeconds);
+    std::uint32_t const total = count + 1;
+    for (int i = 0; i < 4; ++i)
+        packet[i] = std::uint8_t(total >> (8 * i));
+    return true;
 }
 
 constexpr std::uint32_t WavesBeforeSwoop(std::uint32_t reindeerFreed)

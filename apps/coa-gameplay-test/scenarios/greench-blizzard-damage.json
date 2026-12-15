@@ -1,0 +1,122 @@
+{
+  "schema": 1,
+  "name": "Winter Veil Greench: Blizzard zones tick for 20% of max health every second for 8 seconds",
+  "contract": "Design phase 1 (Pitho 12-14): while the sleigh is in the air, every 8 seconds the Greench drops a Blizzard (9426016) under 3 to 5 players who are not tanking, so at most five are up at once. Each Blizzard lasts 8 seconds; a player standing in it takes 20% of their max health per tick, once a second, and the first tick comes one second after it appears. Spell damage tuning stays at 100%, so a noncritical tick on a 1,000,000-health player is 200,000.",
+  "timeout_ms": 90000,
+  "location": {
+    "map": 1,
+    "x": 6753.0,
+    "y": -3047.6,
+    "z": 572.4,
+    "o": 0.0
+  },
+  "players": [
+    {
+      "id": "p1",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "p2",
+      "race": 2,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "console",
+      "command": ".greench tune melee 0",
+      "restore": ".greench tune melee 100"
+    },
+    {
+      "action": "console",
+      "command": ".greench tune minplayers 1",
+      "restore": ".greench tune minplayers 0"
+    },
+    {
+      "action": "console",
+      "command": ".greench tune spells 100"
+    },
+    {
+      "action": "summon",
+      "actor": "p1",
+      "as": "greench",
+      "entry": 9426000,
+      "distance": 6,
+      "unowned": true
+    },
+    {
+      "action": "set_health",
+      "actor": "p1",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_health",
+      "actor": "p2",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "wait",
+      "label": "Let the Greench board his sleigh on his first update",
+      "ms": 500
+    },
+    {
+      "action": "console",
+      "command": ".greench pull"
+    },
+    {
+      "action": "assert",
+      "actor": "greench",
+      "label": "CONTROL: ten seconds after Greatfather Winter's call the Greench pulls the raid in",
+      "metric": "combat",
+      "equals": 1,
+      "within_ms": 15000
+    },
+    {
+      "action": "assert",
+      "actor": "p2",
+      "label": "DISCRIMINATING: Blizzard ticks once a second",
+      "metric": "aura_amplitude_ms",
+      "spell": 9426016,
+      "equals": 1000,
+      "within_ms": 15000
+    },
+    {
+      "action": "assert",
+      "actor": "p2",
+      "label": "DISCRIMINATING: a fresh Blizzard lasts 8 seconds",
+      "metric": "aura_duration_ms",
+      "spell": 9426016,
+      "min": 6000,
+      "max": 8000
+    },
+    {
+      "action": "assert",
+      "actor": "p2",
+      "label": "CONTROL: the Blizzard tick lands",
+      "metric": "spell_damage_count",
+      "spell": 9426016,
+      "caster": "greench",
+      "periodic": true,
+      "critical": false,
+      "min": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "actor": "p2",
+      "label": "DISCRIMINATING: a noncritical Blizzard tick takes 20% of a 1,000,000-health player",
+      "metric": "spell_damage_max",
+      "spell": 9426016,
+      "caster": "greench",
+      "periodic": true,
+      "critical": false,
+      "min": 199000,
+      "max": 200000
+    }
+  ]
+}

@@ -80,7 +80,7 @@ bool InsideArena(Creature* me, Unit const* who)
     if (!boss)
         return true;
     Position const& home = boss->GetHomePosition();
-    return who->GetExactDist2d(home.GetPositionX(), home.GetPositionY()) <= ENCOUNTER_RADIUS;
+    return who->GetExactDist2d(home.GetPositionX(), home.GetPositionY()) <= LoadSettings().radii.encounter;
 }
 }
 
@@ -382,7 +382,6 @@ class spell_greench_health_pct_damage : public SpellScript
             case SPELL_SNOWBALL_BARRAGE:
                 pct = GetCaster() && GetCaster()->GetEntry() == NPC_WAVE_SNOWMAN ? SNOWMAN_SNOWBALL_PCT : 15.0f;
                 break;
-            case SPELL_BLIZZARD:           pct = 3.0f; break;
             case SPELL_TANTRUM:            pct = 20.0f; break;
             case SPELL_BELLY_FLOP:
             {
@@ -426,6 +425,21 @@ class spell_greench_avalanche : public AuraScript
     }
 };
 
+class spell_greench_blizzard : public AuraScript
+{
+    PrepareAuraScript(spell_greench_blizzard);
+
+    void CalculateAmount(AuraEffect const*, int32& amount, bool&)
+    {
+        amount = amount * int32(SpellDamagePct()) / 100;
+    }
+
+    void Register() override
+    {
+        DoEffectCalcAmount += AuraEffectCalcAmountFn(spell_greench_blizzard::CalculateAmount, EFFECT_0, SPELL_AURA_PERIODIC_DAMAGE_PERCENT);
+    }
+};
+
 class greench_wave_melee : public UnitScript
 {
 public:
@@ -460,4 +474,5 @@ void AddSC_CoAWinterVeilGreenchAdds()
     new go_greench_suspicious_present();
     RegisterSpellScript(spell_greench_health_pct_damage);
     RegisterSpellScript(spell_greench_avalanche);
+    RegisterSpellScript(spell_greench_blizzard);
 }

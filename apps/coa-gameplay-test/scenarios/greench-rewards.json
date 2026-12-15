@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "Winter Veil Greench: personal gift on surrender, once per 2-day gift period",
-  "contract": "Design rewards: when the Greench surrenders, every participant who is level 60, has damaged him, whose last hit was at most 30 s before the surrender and who is within 100 yards of him gets Greench's Returned Present (9426001), 500 Bazaar Tokens (975001, stored directly, not through the hourly cap) and 100 Marks of Triumph (1414502), once per 2-day gift period (CoA.WinterVeilGreench.GiftPeriodDays, tracked in the characters table coa_greench_gift). Full bags send the gift and the tokens by mail; the Marks of Triumph are a currency and always fit (Review Focus 3). A second fight in the same reset gives nothing (Review Focus 4). Melee is tuned to 0% (.greench tune melee) because the fixtures' raised health does not survive the fight; spell damage is unchanged.",
+  "contract": "Design rewards: when the Greench surrenders, every participant who is level 60, has damaged him in this fight and is in Winterspring (zone 618), dead or alive and however far from him, gets Greench's Returned Present (9426001), 500 Bazaar Tokens (975001, stored directly, not through the hourly cap) and 100 Marks of Triumph (1414502), once per 2-day gift period (CoA.WinterVeilGreench.GiftPeriodDays, tracked in the characters table coa_greench_gift). Full bags send the gift and the tokens by mail; the Marks of Triumph are a currency and always fit (Review Focus 3). A second fight in the same reset gives nothing (Review Focus 4). Melee is tuned to 0% (.greench tune melee) because the fixtures' raised health does not survive the fight; spell damage is unchanged.",
   "timeout_ms": 240000,
   "hour": 10,
   "location": {
@@ -45,6 +45,18 @@
     {
       "id": "far",
       "race": 2,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "dead",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "gone",
+      "race": 1,
       "class": 1,
       "level": 60
     }
@@ -174,6 +186,42 @@
     },
     {
       "action": "set_health",
+      "actor": "dead",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_health_pct",
+      "actor": "dead",
+      "target": "greench",
+      "pct": 95
+    },
+    {
+      "action": "die",
+      "actor": "dead"
+    },
+    {
+      "action": "set_health",
+      "actor": "gone",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_health_pct",
+      "actor": "gone",
+      "target": "greench",
+      "pct": 94
+    },
+    {
+      "action": "teleport",
+      "actor": "gone",
+      "map": 1,
+      "x": 7981.0,
+      "y": -2501.0,
+      "z": 492.6
+    },
+    {
+      "action": "set_health",
       "actor": "far",
       "value": 1000000,
       "maximum": 1000000
@@ -269,7 +317,7 @@
       "action": "set_health_pct",
       "actor": "full",
       "target": "greench",
-      "pct": 36
+      "pct": 45
     },
     {
       "action": "set_health_pct",
@@ -376,15 +424,34 @@
     {
       "action": "assert",
       "actor": "idle",
-      "label": "DISCRIMINATING: a player who stopped hitting him more than 30 s before the end gets no gift",
+      "label": "DISCRIMINATING: a player who stopped hitting him more than 30 s before the end still gets the gift",
       "metric": "item_count",
       "item": 9426001,
-      "equals": 0
+      "equals": 1,
+      "within_ms": 5000
     },
     {
       "action": "assert",
       "actor": "far",
-      "label": "DISCRIMINATING: a player more than 100 yards from the Greench at the end gets no gift",
+      "label": "DISCRIMINATING: a player in Everlook, far from the Greench but still in Winterspring, gets the gift",
+      "metric": "item_count",
+      "item": 9426001,
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "actor": "dead",
+      "label": "DISCRIMINATING: a player who died during the fight and is still dead gets the gift",
+      "metric": "item_count",
+      "item": 9426001,
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "actor": "gone",
+      "label": "DISCRIMINATING: a player who left Winterspring (Moonglade) gets no gift",
       "metric": "item_count",
       "item": 9426001,
       "equals": 0

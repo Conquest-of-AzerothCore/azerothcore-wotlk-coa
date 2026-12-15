@@ -1,0 +1,141 @@
+{
+  "schema": 1,
+  "name": "Winter Veil: Hellforged Reaper and Nightblade are two-handed swords",
+  "contract": "Design (Pitho 12-15): Hellforged Reaper (9580109) and Nightblade (9580110) are two-handed swords, so equipping one in the main hand takes the shield off the off-hand (the fixture first swaps its starting weapon for the one-handed Winter Snowflake Mace 9580107 so the shield fits). Their damage, speed and stat budget follow the Winter Snowflake Greatsword at the same item level.",
+  "timeout_ms": 90000,
+  "location": {
+    "map": 1,
+    "x": 6753.0,
+    "y": -3047.6,
+    "z": 572.4,
+    "o": 0.0
+  },
+  "players": [
+    {
+      "id": "reaper",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "night",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "add_item",
+      "actor": "reaper",
+      "item": 9580107,
+      "count": 1
+    },
+    {
+      "action": "equip",
+      "actor": "reaper",
+      "item": 9580107,
+      "slot": 15
+    },
+    {
+      "action": "add_item",
+      "actor": "reaper",
+      "item": 9580104,
+      "count": 1
+    },
+    {
+      "action": "equip",
+      "actor": "reaper",
+      "item": 9580104,
+      "slot": 16
+    },
+    {
+      "action": "assert",
+      "actor": "reaper",
+      "label": "CONTROL: the shield is in the off-hand",
+      "metric": "equipped_item",
+      "slot": 16,
+      "equals": 9580104
+    },
+    {
+      "action": "add_item",
+      "actor": "reaper",
+      "item": 9580109,
+      "count": 1
+    },
+    {
+      "action": "equip",
+      "actor": "reaper",
+      "item": 9580109,
+      "slot": 15
+    },
+    {
+      "action": "assert",
+      "actor": "reaper",
+      "label": "CONTROL: Hellforged Reaper is in the main hand",
+      "metric": "equipped_item",
+      "slot": 15,
+      "equals": 9580109
+    },
+    {
+      "action": "assert",
+      "actor": "reaper",
+      "label": "DISCRIMINATING: Hellforged Reaper is two-handed, so the shield comes off",
+      "metric": "equipped_item",
+      "slot": 16,
+      "equals": 0
+    },
+    {
+      "action": "add_item",
+      "actor": "night",
+      "item": 9580107,
+      "count": 1
+    },
+    {
+      "action": "equip",
+      "actor": "night",
+      "item": 9580107,
+      "slot": 15
+    },
+    {
+      "action": "add_item",
+      "actor": "night",
+      "item": 9580104,
+      "count": 1
+    },
+    {
+      "action": "equip",
+      "actor": "night",
+      "item": 9580104,
+      "slot": 16
+    },
+    {
+      "action": "add_item",
+      "actor": "night",
+      "item": 9580110,
+      "count": 1
+    },
+    {
+      "action": "equip",
+      "actor": "night",
+      "item": 9580110,
+      "slot": 15
+    },
+    {
+      "action": "assert",
+      "actor": "night",
+      "label": "CONTROL: Nightblade is in the main hand",
+      "metric": "equipped_item",
+      "slot": 15,
+      "equals": 9580110
+    },
+    {
+      "action": "assert",
+      "actor": "night",
+      "label": "DISCRIMINATING: Nightblade is two-handed, so the shield comes off",
+      "metric": "equipped_item",
+      "slot": 16,
+      "equals": 0
+    }
+  ]
+}

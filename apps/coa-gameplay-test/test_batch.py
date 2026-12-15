@@ -345,6 +345,7 @@ SHIPPED_EXCLUSIVE = {'personal-bank-gold-refund-mail', 'personal-bank-gold-refun
                      'greench-scaling', 'greench-phase1', 'greench-phase2', 'greench-phase3',
                      'greench-phase2-wipe', 'greench-rewards', 'greench-schedule', 'greench-pet-mount',
                      'greench-heart-shrink', 'greench-spawn', 'greench-ground-wipe', 'greench-wave-melee', 'greench-wave-melee-damage-taken',
+                     'greench-blizzard-damage', 'greench-arena-size', 'greench-surrender-command',
                      'mythic-plus-release-stage-keystone-stays-at-cap',
                      'mythic-plus-pack-tactics-ends-with-run',
                      'deadmines-sneed-gives-the-credit-12662',

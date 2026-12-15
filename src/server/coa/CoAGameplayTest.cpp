@@ -5857,7 +5857,12 @@ private:
         if (metric == "item_loot_item_rate")
         {
             uint32 const lootId = step.get<uint32>("entry");
-            uint32 const wanted = step.get<uint32>("item");
+            std::unordered_set<uint32> wanted;
+            if (auto items = step.get_child_optional("items"))
+                for (auto const& [key, entry] : *items)
+                    wanted.insert(entry.get_value<uint32>());
+            else
+                wanted.insert(step.get<uint32>("item"));
             Require(LootTemplates_Item.HaveLootFor(lootId), "Unknown item loot template");
             uint32 constexpr rolls = 10000;
             uint32 hits = 0;
@@ -5873,9 +5878,9 @@ private:
                 Loot loot;
                 loot.containerGUID = container;
                 loot.FillLoot(lootId, LootTemplates_Item, player, true, true);
-                hits += std::any_of(loot.items.begin(), loot.items.end(), [wanted](LootItem const& item)
+                hits += std::any_of(loot.items.begin(), loot.items.end(), [&wanted](LootItem const& item)
                 {
-                    return item.itemid == wanted;
+                    return wanted.count(item.itemid) > 0;
                 });
             }
             return 100.0 * hits / rolls;

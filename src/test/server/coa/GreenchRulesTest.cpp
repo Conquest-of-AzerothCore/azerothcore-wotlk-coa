@@ -1,6 +1,7 @@
 /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
 
 #include "CoAGreenchRules.h"
+#include <algorithm>
 #include <gtest/gtest.h>
 #include <set>
 
@@ -64,21 +65,85 @@ TEST(GreenchRules, MechanicCountGrowsWithPlayers)
 
 TEST(GreenchRules, EligibleNeedsLevelSixtyAndAHit)
 {
-    EXPECT_TRUE(CoAGreench::IsEligible(60, true, 0, 0.0f));
-    EXPECT_FALSE(CoAGreench::IsEligible(59, true, 0, 0.0f));
-    EXPECT_FALSE(CoAGreench::IsEligible(60, false, 0, 0.0f));
+    EXPECT_TRUE(CoAGreench::IsEligible(60, true, CoAGreench::WinterspringZone));
+    EXPECT_FALSE(CoAGreench::IsEligible(59, true, CoAGreench::WinterspringZone));
+    EXPECT_FALSE(CoAGreench::IsEligible(60, false, CoAGreench::WinterspringZone));
 }
 
-TEST(GreenchRules, EligibleWhileTheLastHitIsAtMostThirtySecondsOld)
+TEST(GreenchRules, EligibleAnywhereInWinterspring)
 {
-    EXPECT_TRUE(CoAGreench::IsEligible(60, true, 30000, 10.0f));
-    EXPECT_FALSE(CoAGreench::IsEligible(60, true, 30001, 10.0f));
+    EXPECT_TRUE(CoAGreench::IsEligible(60, true, 618));
+    EXPECT_FALSE(CoAGreench::IsEligible(60, true, 493));
+    EXPECT_FALSE(CoAGreench::IsEligible(60, true, 361));
 }
 
-TEST(GreenchRules, EligibleWithinOneHundredYardsOfTheGreench)
+TEST(GreenchRules, ArenaRadiiFollowTheTreesAndTheArena)
 {
-    EXPECT_TRUE(CoAGreench::IsEligible(60, true, 1000, 100.0f));
-    EXPECT_FALSE(CoAGreench::IsEligible(60, true, 1000, 100.5f));
+    CoAGreench::ArenaRadii const radii = CoAGreench::ArenaRadiiFor(50.0f, 85.0f, 100.0f);
+    EXPECT_FLOAT_EQ(radii.trees, 50.0f);
+    EXPECT_FLOAT_EQ(radii.sleighCircle, 58.0f);
+    EXPECT_FLOAT_EQ(radii.patrol, 75.0f);
+    EXPECT_FLOAT_EQ(radii.arena, 85.0f);
+    EXPECT_FLOAT_EQ(radii.leash, 80.0f);
+    EXPECT_FLOAT_EQ(radii.encounter, 130.0f);
+    EXPECT_FLOAT_EQ(radii.clear, 100.0f);
+}
+
+TEST(GreenchRules, ClearRadiusIsNeverSmallerThanTheArena)
+{
+    EXPECT_FLOAT_EQ(CoAGreench::ArenaRadiiFor(50.0f, 85.0f, 50.0f).clear, 85.0f);
+    EXPECT_FLOAT_EQ(CoAGreench::ArenaRadiiFor(50.0f, 85.0f, 0.0f).clear, 0.0f);
+}
+
+TEST(GreenchRules, ArenaStaysOutsideTheTrees)
+{
+    EXPECT_FLOAT_EQ(CoAGreench::ArenaRadiiFor(50.0f, 40.0f, 0.0f).arena, 60.0f);
+    EXPECT_FLOAT_EQ(CoAGreench::ArenaRadiiFor(2.0f, 85.0f, 0.0f).trees, 10.0f);
+}
+
+TEST(GreenchRules, GiftLockoutEndsWhenTheNextGiftPeriodStarts)
+{
+    EXPECT_EQ(CoAGreench::GiftSecondsLeft(0, 2, 0), 2 * 86400);
+    EXPECT_EQ(CoAGreench::GiftSecondsLeft(1, 2, 3600), 86400 - 3600);
+    EXPECT_EQ(CoAGreench::GiftSecondsLeft(2, 2, 0), 2 * 86400);
+    EXPECT_EQ(CoAGreench::GiftSecondsLeft(-1, 2, 0), 86400);
+}
+
+TEST(GreenchRules, RaidLockIsAppendedToTheRaidInfoList)
+{
+    std::vector<std::uint8_t> packet = {0, 0, 0, 0};
+    ASSERT_TRUE(CoAGreench::AppendRaidLock(packet, 892, 0x1F40000000000001ull, 3600));
+    ASSERT_EQ(packet.size(), 4u + 22u);
+    EXPECT_EQ(packet[0], 1);
+    EXPECT_EQ(packet[4] | packet[5] << 8, 892);
+    EXPECT_EQ(packet[20], 1);
+    EXPECT_EQ(packet[21], 0);
+    EXPECT_EQ(packet[22] | packet[23] << 8, 3600);
+}
+
+TEST(GreenchRules, RaidLockIsAddedOnlyOnce)
+{
+    std::vector<std::uint8_t> packet = {0, 0, 0, 0};
+    ASSERT_TRUE(CoAGreench::AppendRaidLock(packet, 892, 1, 60));
+    EXPECT_FALSE(CoAGreench::AppendRaidLock(packet, 892, 1, 60));
+    EXPECT_EQ(packet.size(), 4u + 22u);
+}
+
+TEST(GreenchRules, RaidLockKeepsTheInstancesAlreadyListed)
+{
+    std::vector<std::uint8_t> packet = {1, 0, 0, 0};
+    std::vector<std::uint8_t> const raid = {0x7B, 0x02, 0, 0, 1, 0, 0, 0, 5, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0x10, 0x0E, 0, 0};
+    packet.insert(packet.end(), raid.begin(), raid.end());
+    ASSERT_TRUE(CoAGreench::AppendRaidLock(packet, 892, 2, 60));
+    EXPECT_EQ(packet[0], 2);
+    EXPECT_TRUE(std::equal(raid.begin(), raid.end(), packet.begin() + 4));
+}
+
+TEST(GreenchRules, RaidLockLeavesAMalformedListAlone)
+{
+    std::vector<std::uint8_t> packet = {1, 0, 0, 0};
+    EXPECT_FALSE(CoAGreench::AppendRaidLock(packet, 892, 2, 60));
+    EXPECT_EQ(packet.size(), 4u);
 }
 
 TEST(GreenchRules, NextSlotIsTheNextFullHourDivisibleByTheInterval)

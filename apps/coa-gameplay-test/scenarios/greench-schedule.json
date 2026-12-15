@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "Winter Veil Greench: GM start, single active boss, arena clearing and despawn at the configured arena",
-  "contract": "Design spawn: .greench start brings the Greench to CoA.WinterVeilGreench.Arena, where he flies his sleigh loop with Greatfather Winter (9426001) 40 yards away and a server-wide announcement; the arena gets Winter Veil trees (GO 9426000) 30 yards out from the centre; only one Greench can be active (Review Focus 2/5: the schedule uses the same landing, which refuses while one is active); .greench despawn removes the boss, Greatfather Winter and the arena. While the Greench is there, spawned creatures without an NPC flag within CoA.WinterVeilGreench.ClearRadius (50 yards) of the arena are despawned (the Anguished Highborne 7524, spawn 42179, 45 yards from the arena) and they respawn CoA.WinterVeilGreench.ClearRespawnMinutes after he is gone; .greench tune respawn shortens that delay to 20 seconds so the case does not wait 5 minutes. The slot and announcement times are covered by GreenchRulesTest.",
+  "contract": "Design spawn: .greench start brings the Greench to CoA.WinterVeilGreench.Arena, where he flies his sleigh loop with Greatfather Winter (9426001) 40 yards away and a server-wide announcement; the arena gets Winter Veil trees (GO 9426000) CoA.WinterVeilGreench.TreeDistance (50) yards out from the centre; only one Greench can be active (Review Focus 2/5: the schedule uses the same landing, which refuses while one is active); .greench despawn removes the boss, Greatfather Winter and the arena. While the Greench is there, spawned creatures without an NPC flag within CoA.WinterVeilGreench.ClearRadius (100 yards, never less than the 85-yard arena) of the arena are despawned (the Anguished Highborne 7524, spawn 42179, 45 yards from the arena) and they respawn CoA.WinterVeilGreench.ClearRespawnMinutes after he is gone; .greench tune respawn shortens that delay to 20 seconds so the case does not wait 5 minutes. The slot and announcement times are covered by GreenchRulesTest.",
   "timeout_ms": 90000,
   "location": {
     "map": 1,
@@ -78,7 +78,7 @@
     {
       "action": "assert",
       "actor": "p1",
-      "label": "DISCRIMINATING: creatures within 50 yards of the arena are despawned while the Greench is there",
+      "label": "DISCRIMINATING: creatures within 100 yards of the arena are despawned while the Greench is there",
       "metric": "nearby_creature_count",
       "entry": 7524,
       "equals": 0,
@@ -105,18 +105,35 @@
       "action": "teleport",
       "actor": "p1",
       "map": 1,
-      "x": 6535.39,
-      "y": -3969.74,
+      "x": 6553.07,
+      "y": -3952.06,
       "z": 660.0
     },
     {
       "action": "assert",
       "actor": "p1",
-      "label": "DISCRIMINATING: a Winter Veil tree stands 30 yards out from the arena centre",
+      "label": "DISCRIMINATING: a Winter Veil tree stands 50 yards out from the arena centre (CoA.WinterVeilGreench.TreeDistance)",
       "metric": "nearby_gameobject_count",
       "entry": 9426000,
       "equals": 1,
       "within_ms": 5000
+    },
+    {
+      "action": "teleport",
+      "actor": "p1",
+      "map": 1,
+      "x": 6528.32,
+      "y": -3976.81,
+      "z": 659.0
+    },
+    {
+      "action": "assert",
+      "actor": "p1",
+      "label": "DISCRIMINATING: no tree stands at the old 30-yard spot (none within 20 yards of a point 20 yards out)",
+      "metric": "nearby_gameobject_count",
+      "entry": 9426000,
+      "equals": 0,
+      "within_ms": 3000
     },
     {
       "action": "teleport",
@@ -182,8 +199,8 @@
       "action": "teleport",
       "actor": "p1",
       "map": 1,
-      "x": 6535.39,
-      "y": -3969.74,
+      "x": 6553.07,
+      "y": -3952.06,
       "z": 660.0
     },
     {

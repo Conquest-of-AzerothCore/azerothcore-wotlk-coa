@@ -1,0 +1,86 @@
+{
+  "schema": 1,
+  "name": "Winter Veil Greench: the Returned Present opens only at level 60",
+  "contract": "Design (Pitho 12-15): Greench's Returned Present (9426001) requires level 60. A level 59 character who carries one cannot open it: no loot window opens and the present stays in the bags. A level 60 character opens it and gets its loot.",
+  "timeout_ms": 90000,
+  "location": {
+    "map": 1,
+    "x": 6753.0,
+    "y": -3047.6,
+    "z": 572.4,
+    "o": 0.0
+  },
+  "players": [
+    {
+      "id": "low",
+      "race": 1,
+      "class": 1,
+      "level": 59
+    },
+    {
+      "id": "ready",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let level scaling settle",
+      "ms": 3000
+    },
+    {
+      "action": "add_item",
+      "actor": "low",
+      "item": 9426001,
+      "count": 1
+    },
+    {
+      "action": "add_item",
+      "actor": "ready",
+      "item": 9426001,
+      "count": 1
+    },
+    {
+      "action": "open_item",
+      "actor": "low",
+      "item": 9426001
+    },
+    {
+      "action": "assert",
+      "actor": "low",
+      "label": "CONTROL: no loot window is open for the level 59 character",
+      "metric": "loot_count",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "actor": "low",
+      "label": "DISCRIMINATING: the refused present releases the client's looting state",
+      "metric": "item_loot_releases",
+      "item": 9426001,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "actor": "low",
+      "label": "CONTROL: the present stays in the level 59 character's bags",
+      "metric": "item_count",
+      "item": 9426001,
+      "equals": 1
+    },
+    {
+      "action": "open_item",
+      "actor": "ready",
+      "item": 9426001
+    },
+    {
+      "action": "assert",
+      "actor": "ready",
+      "label": "CONTROL: a level 60 character opens the present and sees its loot",
+      "metric": "loot_count",
+      "min": 1
+    }
+  ]
+}

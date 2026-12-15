@@ -1842,7 +1842,8 @@ def validate(scenario, clock=REAL_CLOCK):
                             f'{where}.items must be a non-empty list')
                     for index, item in enumerate(step['items']):
                         number(item, f'{where}.items[{index}]', 1, 2**32 - 1, True)
-            require('items' not in step or metric == 'item_count', f'{where}: items only applies to item counts')
+            require('items' not in step or metric in ('item_count', 'item_loot_item_rate'),
+                    f'{where}: items only applies to item counts and item loot rates')
             if metric == 'carried_item_stat':
                 number(step.get('stat'), f'{where}.stat', 0, 255, True)
             if metric in {'item_random_property', 'item_suffix_factor', 'item_enchantment',
@@ -2000,7 +2001,8 @@ def validate(scenario, clock=REAL_CLOCK):
             if metric == 'dialog_status':
                 require('entry' in step, f'{where}: metric needs creature entry')
             if metric == 'item_loot_item_rate':
-                require('entry' in step and 'item' in step, f'{where}: metric needs an item loot entry and an item')
+                require('entry' in step and ('item' in step or 'items' in step),
+                        f'{where}: metric needs an item loot entry and an item or items')
             if 'in_container' in step:
                 require(metric == 'item_loot_item_rate', f'{where}: in_container only applies to item loot rates')
                 require(type(step['in_container']) is bool, f'{where}.in_container must be a boolean')

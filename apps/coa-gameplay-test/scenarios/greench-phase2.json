@@ -1,8 +1,8 @@
 {
   "schema": 1,
   "name": "Winter Veil Greench: phase 1 sleigh fight, goon waves, Blizzard, reindeer lasso and crash",
-  "contract": "Design phase 1: the Greench flies his loop in the Stolen Sleigh (9426002) pulled by Metzen (9426003) and three Harnessed Reindeer and cannot be attacked until Greatfather Winter calls for help (.greench pull stands in for the gossip); ten seconds later he pulls everyone in the arena and the sleigh circles the Winter Veil trees. Blizzard (9426012) engages everyone in the arena, which scales the boss; a red ring (9426016, display 9426001, 6 yd) under each bomb shows where it will blow up; Present Bombs (9426011, the red gift model 406600) land among the raid every 8 seconds and blow up after 3 seconds; waves of goons (Abominable Brute 9426013, Greench Gremlins 9426012, Grumpy Snowmen 9426014) attack, and the next wave comes once the last one is dead. After every wave for the first three reindeer, and after every second wave for the last, the sleigh swoops low (.greench swoop forces it so the case does not clear three waves); a Candy Cane Lasso only works during a swoop, frees a reindeer (Freed Reindeer 9426007) and costs the Greench 5% of his health; four freed reindeer crash the sleigh and he lands at about 80%. Melee is tuned to 0% and spell damage to 20% because the fixtures' raised health does not survive the fight. The lasso only works on the harnessed reindeer, never on a player, and no reindeer can be damaged. Only one reindeer comes free per swoop: the sleigh climbs again as soon as one is freed.",
-  "timeout_ms": 240000,
+  "contract": "Design phase 1: the Greench flies his loop in the Stolen Sleigh (9426002) pulled by Metzen (9426003) and three Harnessed Reindeer and cannot be attacked until Greatfather Winter calls for help (.greench pull stands in for the gossip); ten seconds later he pulls everyone in the arena and the sleigh circles the Winter Veil trees. Blizzard (9426016) engages everyone in the arena, which scales the boss; a red ring (9426016, display 9426001, 6 yd) under each bomb shows where it will blow up; Present Bombs (9426011, the red gift model 406600) land among the raid every 8 seconds and blow up after 3 seconds; waves of goons (Abominable Brute 9426013, Greench Gremlins 9426012, Grumpy Snowmen 9426014) attack, and the next wave comes once the last one is dead. After every wave for the first three reindeer, and after every second wave for the last, the sleigh swoops low (.greench swoop forces it so the case does not clear three waves); a Candy Cane Lasso only works during a swoop, frees a reindeer (Freed Reindeer 9426007) and costs the Greench 5% of his health; four freed reindeer crash the sleigh and he lands at about 80%; the freed reindeer stay out of the fight and run to Greatfather Winter (summoned here 25 yards from the raid), so the raid cannot drag the Greench out of the arena without a reset. Melee is tuned to 0% and spell damage to 20%, and to 0% once Blizzard has been seen, because the fixtures stand still in the Blizzard and their raised health does not survive the fight. The lasso only works on the harnessed reindeer, never on a player, and no reindeer can be damaged. Only one reindeer comes free per swoop: the sleigh climbs again as soon as one is freed.",
+  "timeout_ms": 300000,
   "location": {
     "map": 1,
     "x": 6753.0,
@@ -46,6 +46,14 @@
       "as": "greench",
       "entry": 9426000,
       "distance": 6,
+      "unowned": true
+    },
+    {
+      "action": "summon",
+      "actor": "p1",
+      "as": "winter",
+      "entry": 9426001,
+      "distance": 25,
       "unowned": true
     },
     {
@@ -170,10 +178,16 @@
       "actor": "p2",
       "label": "DISCRIMINATING: Blizzard hits players under the sleigh",
       "metric": "spell_damage_count",
-      "spell": 9426012,
+      "spell": 9426016,
       "caster": "greench",
       "min": 1,
-      "within_ms": 10000
+      "within_ms": 10000,
+      "periodic": true
+    },
+    {
+      "action": "console",
+      "label": "Fixture: the players stand still in the Blizzard, so spell damage stops once it has been seen",
+      "command": ".greench tune spells 0"
     },
     {
       "action": "assert",
@@ -224,7 +238,7 @@
       "actor": "greench",
       "label": "DISCRIMINATING: everyone Blizzard engages is counted and scales the boss",
       "metric": "max_health",
-      "equals": 35213200,
+      "equals": 22448415,
       "within_ms": 5000
     },
     {
@@ -848,10 +862,36 @@
     {
       "action": "assert",
       "actor": "freed",
-      "label": "DISCRIMINATING: freed reindeer fight on the raid's side",
+      "label": "DISCRIMINATING: freed reindeer stay out of the fight",
       "metric": "combat",
-      "equals": 1,
+      "equals": 0,
       "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "actor": "freed",
+      "label": "DISCRIMINATING: freed reindeer run to Greatfather Winter (x)",
+      "metric": "position_x",
+      "min": 6770.0,
+      "max": 6786.0,
+      "within_ms": 20000
+    },
+    {
+      "action": "assert",
+      "actor": "freed",
+      "label": "DISCRIMINATING: freed reindeer run to Greatfather Winter (y)",
+      "metric": "position_y",
+      "min": -3056.0,
+      "max": -3039.0,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "actor": "greench",
+      "label": "CONTROL: the freed reindeer leave the Greench alone",
+      "metric": "health_pct",
+      "min": 79.5,
+      "max": 80.5
     },
     {
       "action": "wait",
@@ -893,6 +933,188 @@
       "entry": 9426015,
       "equals": 0,
       "within_ms": 15000
+    },
+    {
+      "action": "attack",
+      "actor": "p1",
+      "target": "greench"
+    },
+    {
+      "action": "attack",
+      "actor": "p2",
+      "target": "greench"
+    },
+    {
+      "action": "relocate",
+      "actor": "p1",
+      "dx": -15
+    },
+    {
+      "action": "relocate",
+      "actor": "p2",
+      "dx": -15
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_health",
+      "actor": "p1",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_health",
+      "actor": "p2",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "relocate",
+      "actor": "p1",
+      "dx": -15
+    },
+    {
+      "action": "relocate",
+      "actor": "p2",
+      "dx": -15
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_health",
+      "actor": "p1",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_health",
+      "actor": "p2",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "relocate",
+      "actor": "p1",
+      "dx": -15
+    },
+    {
+      "action": "relocate",
+      "actor": "p2",
+      "dx": -15
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_health",
+      "actor": "p1",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_health",
+      "actor": "p2",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "relocate",
+      "actor": "p1",
+      "dx": -15
+    },
+    {
+      "action": "relocate",
+      "actor": "p2",
+      "dx": -15
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_health",
+      "actor": "p1",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_health",
+      "actor": "p2",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "relocate",
+      "actor": "p1",
+      "dx": -15
+    },
+    {
+      "action": "relocate",
+      "actor": "p2",
+      "dx": -15
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_health",
+      "actor": "p1",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_health",
+      "actor": "p2",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "relocate",
+      "actor": "p1",
+      "dx": -15
+    },
+    {
+      "action": "relocate",
+      "actor": "p2",
+      "dx": -15
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_health",
+      "actor": "p1",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_health",
+      "actor": "p2",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "assert",
+      "actor": "greench",
+      "label": "DISCRIMINATING: dragged 90 yards out of the arena with the reindeer freed, the Greench resets",
+      "metric": "combat",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "actor": "greench",
+      "label": "DISCRIMINATING: the reset restores his health",
+      "metric": "health_pct",
+      "min": 99.0,
+      "within_ms": 5000
     }
   ]
 }

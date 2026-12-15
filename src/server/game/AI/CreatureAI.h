@@ -130,6 +130,8 @@ public:
     // Called for reaction when a new non-offline unit is added to the threat list
     virtual void JustStartedThreateningMe(Unit* who) { if (!IsEngaged()) EngagementStart(who); }
 
+    virtual float GetLeashRadius() const { return 0.0f; }
+
     /**
      * @brief Called for reaction when initially engaged - this happens _after_ JustEnteredCombat
      */

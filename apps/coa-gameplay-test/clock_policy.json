@@ -148,12 +148,15 @@
     "greench-phase2-wipe": "Changes the process-global Greench tuning and drives the one active Greench through .greench console commands",
     "greench-rewards": "Changes the process-global Greench tuning and drives the one active Greench through .greench console commands",
     "greench-schedule": "Changes the process-global Greench tuning and drives the one active Greench through .greench console commands",
+    "greench-arena-size": "Changes the process-global Greench tuning and drives the one active Greench through .greench console commands",
+    "greench-surrender-command": "Changes the process-global Greench tuning and drives the one active Greench through .greench console commands",
     "greench-pet-mount": "Drives the one active Greench test world through shared Winter Veil data; kept with the other Greench cases",
     "greench-heart-shrink": "Changes the process-global Greench tuning and drives the one active Greench through .greench console commands",
     "greench-spawn": "Summoning the Greench sets the process-global active boss that .greench commands and the schedule use",
     "greench-ground-wipe": "Changes the process-global Greench tuning and drives the one active Greench through .greench console commands",
     "greench-wave-melee": "Changes the process-global Greench melee tuning",
     "greench-wave-melee-damage-taken": "Changes the process-global Greench melee tuning",
+    "greench-blizzard-damage": "Changes the process-global Greench tuning and drives the one active Greench through .greench console commands",
     "pvp-callboard-arena-participation": "Uses the shared rated 2v2 solo queue and changes the arena season state",
     "pvp-callboard-rated-offer-gate": "Sets the process-global arena season state that gates rated arena queues and quests"
   }

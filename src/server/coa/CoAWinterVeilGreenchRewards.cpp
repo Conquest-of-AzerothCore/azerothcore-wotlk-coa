@@ -17,6 +17,9 @@
 #include "Random.h"
 #include "ScriptMgr.h"
 #include "Timer.h"
+#include "WorldPacket.h"
+#include "WorldSession.h"
+#include <algorithm>
 #include <ctime>
 
 using namespace Greench;
@@ -39,14 +42,20 @@ std::int64_t LocalDayNumber(int year, int month, int day)
     return std::int64_t(std::mktime(&tm)) / 86400;
 }
 
-std::int64_t CurrentGiftPeriod(Settings const& settings)
+std::int64_t DaysSinceGiftAnchor(Settings const& settings, std::uint32_t& secondsIntoDay)
 {
     std::time_t const now = GameTime::GetGameTime().count();
     std::tm local{};
     localtime_r(&now, &local);
+    secondsIntoDay = std::uint32_t(local.tm_hour * 3600 + local.tm_min * 60 + local.tm_sec);
     std::int64_t const today = LocalDayNumber(local.tm_year + 1900, local.tm_mon + 1, local.tm_mday);
-    std::int64_t const anchor = LocalDayNumber(settings.giftAnchorYear, settings.giftAnchorMonth, settings.giftAnchorDay);
-    return CoAGreench::GiftPeriod(today - anchor, settings.giftPeriodDays);
+    return today - LocalDayNumber(settings.giftAnchorYear, settings.giftAnchorMonth, settings.giftAnchorDay);
+}
+
+std::int64_t CurrentGiftPeriod(Settings const& settings)
+{
+    std::uint32_t secondsIntoDay = 0;
+    return CoAGreench::GiftPeriod(DaysSinceGiftAnchor(settings, secondsIntoDay), settings.giftPeriodDays);
 }
 
 bool HasClaimed(Player* player, std::int64_t period)
@@ -81,7 +90,6 @@ void GiveOrMail(Player* player, uint32 itemId, uint32 count, CharacterDatabaseTr
 void Greench::GrantRewards(Creature* boss, Participants const& participants)
 {
     std::int64_t const period = CurrentGiftPeriod(LoadSettings());
-    uint32 const now = uint32(GameTime::GetGameTimeMS().count());
     uint32 given = 0;
     for (ObjectGuid const& guid : participants.All())
     {
@@ -89,10 +97,7 @@ void Greench::GrantRewards(Creature* boss, Participants const& participants)
         if (!player)
             continue;
 
-        uint32 msSinceLastHit = 0;
-        if (!participants.HasDamaged(guid, now, msSinceLastHit))
-            continue;
-        if (!CoAGreench::IsEligible(player->GetLevel(), true, msSinceLastHit, player->GetExactDist(boss)))
+        if (!CoAGreench::IsEligible(player->GetLevel(), participants.HasDamaged(guid), player->GetZoneId()))
             continue;
         if (HasClaimed(player, period))
             continue;
@@ -227,8 +232,58 @@ public:
     }
 };
 
+class greench_present_level : public PlayerScript
+{
+public:
+    greench_present_level() : PlayerScript("greench_present_level", { PLAYERHOOK_ON_BEFORE_OPEN_ITEM }) { }
+
+    bool OnPlayerBeforeOpenItem(Player* player, Item* item) override
+    {
+        ItemTemplate const* proto = item->GetTemplate();
+        if (item->GetEntry() != ITEM_RETURNED_PRESENT || player->GetLevel() >= proto->RequiredLevel)
+            return true;
+        player->SendEquipError(EQUIP_ERR_CANT_EQUIP_LEVEL_I, item, nullptr, proto->ItemId);
+        player->SendLootRelease(item->GetGUID());
+        return false;
+    }
+};
+
+class greench_raid_lockout : public ServerScript
+{
+public:
+    greench_raid_lockout() : ServerScript("greench_raid_lockout", { SERVERHOOK_CAN_PACKET_SEND }) { }
+
+    bool CanPacketSend(WorldSession* session, WorldPacket const& packet) override
+    {
+        if (packet.GetOpcode() != SMSG_RAID_INSTANCE_INFO || !packet.size())
+            return true;
+        Player* player = session ? session->GetPlayer() : nullptr;
+        Settings const settings = LoadSettings();
+        if (!player || !settings.showLockout)
+            return true;
+
+        std::uint32_t secondsIntoDay = 0;
+        std::int64_t const days = DaysSinceGiftAnchor(settings, secondsIntoDay);
+        if (!HasClaimed(player, CoAGreench::GiftPeriod(days, settings.giftPeriodDays)))
+            return true;
+
+        std::vector<uint8> contents(packet.contents(), packet.contents() + packet.size());
+        std::int64_t const left = CoAGreench::GiftSecondsLeft(days, settings.giftPeriodDays, secondsIntoDay);
+        ObjectGuid const lock = ObjectGuid::Create<HighGuid::Instance>(LOCKOUT_MAP);
+        if (!CoAGreench::AppendRaidLock(contents, LOCKOUT_MAP, lock.GetRawValue(), uint32(std::max<std::int64_t>(0, left))))
+            return true;
+
+        WorldPacket data(SMSG_RAID_INSTANCE_INFO, contents.size());
+        data.append(contents.data(), contents.size());
+        session->SendPacket(&data);
+        return false;
+    }
+};
+
 void AddSC_CoAWinterVeilGreenchRewards()
 {
     new greench_present_loot();
     new greench_gift_delete();
+    new greench_present_level();
+    new greench_raid_lockout();
 }

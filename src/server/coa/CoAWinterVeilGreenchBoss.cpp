@@ -45,7 +45,6 @@ enum Events : uint32
     EVENT_WAVE_CHECK,
 };
 
-constexpr float TREE_DISTANCE = 30.0f;
 constexpr float SACK_TREE_OFFSET = 8.0f;
 constexpr uint32 SACKS_PER_TREE = 4;
 constexpr float BOMB_BOT_TREE_OFFSET = 4.0f;
@@ -65,14 +64,9 @@ constexpr uint8 GIFT_LEVEL = 60;
 constexpr uint32 CLEAR_HOLD_SECONDS = 600;
 constexpr uint32 CLEAR_REFRESH_MS = 30000;
 
-uint32 NowMs()
+uint32 PctOf(Unit const* unit, float pct)
 {
-    return uint32(GameTime::GetGameTimeMS().count());
-}
-
-uint32 PctOf(uint32 maxHealth, float pct)
-{
-    return CoAGreench::PctOfMaxHealth(maxHealth, pct);
+    return std::max<uint32>(1, unit->CountPctFromMaxHealth(int32(pct)));
 }
 
 std::vector<ObjectGuid::LowType> ArenaSpawns(Map const* map, Position const& center, float radius)
@@ -260,19 +254,19 @@ struct boss_winter_veil_greench : public ScriptedAI
     {
         if (attacker)
             if (Player* player = attacker->GetCharmerOrOwnerPlayerOrPlayerItself())
-                _participants.OnDamage(player->GetGUID(), NowMs());
+                _participants.OnDamage(player->GetGUID());
 
         uint32 floor = 0;
         switch (_phase)
         {
             case PHASE_GROUND:
-                floor = PctOf(me->GetMaxHealth(), WINTERS_WEIGHT_PCT);
+                floor = PctOf(me, WINTERS_WEIGHT_PCT);
                 break;
             case PHASE_CRASH:
-                floor = PctOf(me->GetMaxHealth(), SURRENDER_PCT);
+                floor = PctOf(me, SURRENDER_PCT);
                 break;
             case PHASE_PATROL:
-                floor = PctOf(me->GetMaxHealth(), PULL_FLOOR_PCT);
+                floor = PctOf(me, PULL_FLOOR_PCT);
                 break;
             default:
                 damage = 0;
@@ -284,6 +278,11 @@ struct boss_winter_veil_greench : public ScriptedAI
             damage = 0;
         else if (health - floor < damage)
             damage = health - floor;
+    }
+
+    float GetLeashRadius() const override
+    {
+        return _settings.radii.leash;
     }
 
     bool CanAIAttack(Unit const* target) const override
@@ -337,7 +336,7 @@ struct boss_winter_veil_greench : public ScriptedAI
                 if (_phase == PHASE_SLEIGH)
                 {
                     ++_reindeerFreed;
-                    uint32 const loss = PctOf(me->GetMaxHealth(), REINDEER_HEALTH_PCT);
+                    uint32 const loss = PctOf(me, REINDEER_HEALTH_PCT);
                     me->SetHealth(me->GetHealth() > loss ? me->GetHealth() - loss : 1);
                 }
                 break;
@@ -347,6 +346,17 @@ struct boss_winter_veil_greench : public ScriptedAI
                 if (Creature* sleigh = ObjectAccessor::GetCreature(*me, _sleighGuid))
                     sleigh->AI()->DoAction(ACTION_RESET);
                 Crash();
+                break;
+            case ACTION_FORCE_SURRENDER:
+                if (_phase == PHASE_PATROL || _phase == PHASE_DONE)
+                    break;
+                if (_phase == PHASE_SLEIGH)
+                {
+                    if (Creature* sleigh = ObjectAccessor::GetCreature(*me, _sleighGuid))
+                        sleigh->AI()->DoAction(ACTION_RESET);
+                    Crash();
+                }
+                Surrender();
                 break;
             default:
                 break;
@@ -443,10 +453,10 @@ struct boss_winter_veil_greench : public ScriptedAI
             return;
         }
 
-        if (!UpdateVictim())
+        if (CheckHealthThresholds())
             return;
 
-        if (CheckHealthThresholds())
+        if (!UpdateVictim())
             return;
 
         _events.Update(diff);
@@ -545,7 +555,7 @@ private:
     bool CheckHealthThresholds()
     {
         float const pct = me->GetHealthPct();
-        if (_phase == PHASE_GROUND && CoAGreench::ReachedPct(me->GetHealth(), me->GetMaxHealth(), WINTERS_WEIGHT_PCT))
+        if (_phase == PHASE_GROUND && me->GetHealth() <= PctOf(me, WINTERS_WEIGHT_PCT))
         {
             StartWintersWeight();
             return true;
@@ -570,7 +580,7 @@ private:
         for (uint32 i = 0; i < tantrums; ++i)
             DoCastSelf(SPELL_TANTRUM, true);
 
-        if (CoAGreench::ReachedPct(me->GetHealth(), me->GetMaxHealth(), SURRENDER_PCT))
+        if (me->GetHealth() <= PctOf(me, SURRENDER_PCT))
         {
             Surrender();
             return true;
@@ -584,7 +594,7 @@ private:
             return;
         _arenaSpawned = true;
         SpawnArena();
-        _clearedSpawns = ArenaSpawns(me->GetMap(), me->GetHomePosition(), _settings.clearRadius);
+        _clearedSpawns = ArenaSpawns(me->GetMap(), me->GetHomePosition(), _settings.radii.clear);
         Board();
     }
 
@@ -711,11 +721,8 @@ private:
                     for (Player* player : ArenaPlayers())
                         me->EngageWithTarget(player);
                     for (Unit* target : RandomPlayers(MechanicCount(3, 5), Tanks()))
-                    {
-                        me->CastSpell(target, SPELL_BLIZZARD_SHARDS, true);
                         me->CastSpell(target, SPELL_BLIZZARD, true);
-                    }
-                    _events.Repeat(3s);
+                    _events.Repeat(8s);
                     break;
                 case EVENT_PRESENT_BOMBS:
                     DropPresentBombs();
@@ -947,7 +954,7 @@ private:
     bool InEncounter(Player const* player) const
     {
         Position const& home = me->GetHomePosition();
-        return player->GetExactDist2d(home.GetPositionX(), home.GetPositionY()) <= ENCOUNTER_RADIUS;
+        return player->GetExactDist2d(home.GetPositionX(), home.GetPositionY()) <= _settings.radii.encounter;
     }
 
     std::vector<Player*> ArenaPlayers() const
@@ -957,7 +964,7 @@ private:
         me->GetMap()->DoForAllPlayers([&](Player* player)
         {
             if (player->IsAlive() && !player->IsGameMaster() && player->GetLevel() >= GIFT_LEVEL && player->InSamePhase(me)
-                && player->GetExactDist2d(home.GetPositionX(), home.GetPositionY()) <= ARENA_RADIUS)
+                && player->GetExactDist2d(home.GetPositionX(), home.GetPositionY()) <= _settings.radii.arena)
                 players.push_back(player);
         });
         return players;
@@ -1047,8 +1054,8 @@ private:
         for (uint32 i = 0; i < 4; ++i)
         {
             float const angle = float(M_PI) / 4.0f + float(i) * float(M_PI) / 2.0f;
-            float x = home.GetPositionX() + TREE_DISTANCE * std::cos(angle);
-            float y = home.GetPositionY() + TREE_DISTANCE * std::sin(angle);
+            float x = home.GetPositionX() + _settings.radii.trees * std::cos(angle);
+            float y = home.GetPositionY() + _settings.radii.trees * std::sin(angle);
             float z = home.GetPositionZ();
             me->UpdateGroundPositionZ(x, y, z);
             me->SummonGameObject(GO_TREE, x, y, z, angle, 0.0f, 0.0f, 0.0f, 0.0f, 0);
@@ -1063,8 +1070,8 @@ private:
                 SummonUsableObject(GO_LASSO_SACK, sx, sy, sz, angle, 0);
             }
 
-            float bx = home.GetPositionX() + (TREE_DISTANCE - BOMB_BOT_TREE_OFFSET) * std::cos(angle);
-            float by = home.GetPositionY() + (TREE_DISTANCE - BOMB_BOT_TREE_OFFSET) * std::sin(angle);
+            float bx = home.GetPositionX() + (_settings.radii.trees - BOMB_BOT_TREE_OFFSET) * std::cos(angle);
+            float by = home.GetPositionY() + (_settings.radii.trees - BOMB_BOT_TREE_OFFSET) * std::sin(angle);
             float bz = z;
             me->UpdateGroundPositionZ(bx, by, bz);
             _bombBotSpots.emplace_back(bx, by, bz, angle + float(M_PI));
