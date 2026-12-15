@@ -7,7 +7,8 @@
     "killer is told the level range or the max-level rule refused the loot; the victim is told the rule.",
     "40 kills 34: no chest, level-range line. 60 kills 59 and 59 kills 60: no chest, max-level line.",
     "40 kills 35 (5 apart, both below max): the chest drops and no further level-range line is sent.",
-    "Every kill is a real killing blow at one spot, so the chest count stays 0 until the last kill.",
+    "Every kill is a real killing blow at one spot, so the chest count stays 0 until the last kill;",
+    "no other scenario drops a High-Risk chest within 20 yards of it (the chest count is phase-wide).",
     "Killer line, from the PR author's screenshot of original Ascension: \"You've killed a player that",
     "wasn't in your level range (5 levels), no items were dropped.\" The max-level and victim lines are",
     "this fork's wording (#15846).",
@@ -18,9 +19,9 @@
   "max_player_level": 60,
   "location": {
     "map": 0,
-    "x": -9617.06,
-    "y": -288.949,
-    "z": 57.3053,
+    "x": -10022.6,
+    "y": 1813.3,
+    "z": 37.9,
     "o": 0
   },
   "players": [

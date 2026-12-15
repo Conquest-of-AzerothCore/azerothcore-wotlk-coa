@@ -5,7 +5,8 @@
     "A level 40 warlock's Imp (688) lands the killing blow on a level 30 High-Risk player: the owner's level",
     "decides, so no chest drops, the owner gets the level-range line and the victim the rule line.",
     "A level 40 High-Risk player who dies to its own damage (die) has no player killer: the chest drops",
-    "as before and no rule line is sent. The chest count stays 0 until the self death (#15846).",
+    "as before and no rule line is sent. The chest count stays 0 until the self death; no other",
+    "scenario drops a High-Risk chest within 20 yards of this spot (#15846).",
     "Requires HighRisk.Losses = 1 and HighRisk.GearChance, HighRisk.ResourceChance and",
     "HighRisk.GoldChance = 100 in coa.conf (as high-risk-chest-recovery.json)."
   ],
@@ -13,9 +14,9 @@
   "max_player_level": 60,
   "location": {
     "map": 0,
-    "x": -9617.06,
-    "y": -288.949,
-    "z": 57.3053,
+    "x": -10285,
+    "y": 800,
+    "z": 53,
     "o": 0
   },
   "players": [
