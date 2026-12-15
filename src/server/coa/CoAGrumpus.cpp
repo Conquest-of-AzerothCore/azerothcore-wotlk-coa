@@ -38,7 +38,9 @@ class CoAGrumpusTargetLevelDamage final : public UnitScript
 {
 public:
     CoAGrumpusTargetLevelDamage() : UnitScript("CoAGrumpusTargetLevelDamage", true,
-        { UNITHOOK_MODIFY_MELEE_DAMAGE_RANGE, UNITHOOK_MODIFY_SPELL_DAMAGE_TAKEN }) { }
+        { UNITHOOK_MODIFY_MELEE_DAMAGE_RANGE, UNITHOOK_MODIFY_SPELL_DAMAGE_TAKEN })
+    {
+    }
 
     void ModifyMeleeDamageRange(Unit* target, Unit* attacker, float& minDamage, float& maxDamage) override
     {
