@@ -3,7 +3,7 @@
   "name": "A gained CoA rank takes over the buttons of the rank it follows (#15847)",
   "contract": [
     "Owner ruling, 2026-12-15: \"Swap only the buttons: after each rank learned, the server puts the new rank on the buttons that held the old one; the old ranks stay in the spellbook.\" Etching of the Dextrous 561237 has ranks 561238 (level 32), 561239 (46) and 561240 (60) (AscensionSpellProgressionData.h, spell_ranks rows 1-4 of chain 561237). Its ranks cost mana (PowerType 0) and are not passive, so SpellInfo::ComputeIsStackableWithRanks keeps every rank active and Player::addSpell sends no SMSG_SUPERCEDED_SPELL: before the fix the bar kept the old rank.",
-    "A level 60 Runemaster knows ranks 1 and 2, holds rank 2 on button 11 and rank 1 on button 12 (a deliberate downrank), and rank 2 on button 13 of specialization slot II. Buying rank 3 from the Book of Ascension (trainer row 900032/561239, 12696 copper) moves button 11 to 561239, leaves button 12 on 561237, keeps rank 2 known and active, and sends one SMSG_ACTION_BUTTONS (297) state 1 whose button 11 word is 561239. Button 0 holds Attack 6603, so the packet's first 32-bit field is 1 | 6603 << 8 = 1690369. Buying rank 4 moves button 11 to 561240 one step later; slot II's stored bar follows to 561240, and the live bar survives a relog.",
+    "A level 60 Runemaster knows ranks 1 and 2, holds rank 2 on button 11 and rank 1 on button 12 (a deliberate downrank), and rank 2 on button 13 of specialization slot II. Buying rank 3 from the Book of Ascension (trainer row 900032/561239, 12696 copper) moves button 11 to 561239, leaves button 12 on 561237, keeps rank 2 known and active, and sends one SMSG_ACTION_BUTTONS (297) state 1 whose button 11 word is 561239. Button 0 holds Attack 6603, so the packet's first 32-bit field is 1 | 6603 << 8 = 1690369. Buying rank 4 moves button 11 to 561240 one step later; slot II's stored bar follows to 561240, and the live bar survives a relog. The Book summon 97930 starts a 1500 ms global cooldown in category 133, which the slot spell 979994 shares (Spell.dbc StartRecoveryTime, StartRecoveryCategory), so the scenario waits before switching to slot II again.",
     "Control: a stock Mage (class 8) learning Frostbolt rank 2 (205, spell_ranks 116/205) keeps Frostbolt rank 1 (116) on its button, since the rule covers CoA progression ranks of CoA class characters only."
   ],
   "timeout_ms": 180000,
@@ -98,6 +98,7 @@
       "action": "assert", "actor": "rm", "metric": "server_packet_u32", "opcode": 297, "row": 1690369, "offset": 1,
       "index": 11, "equals": 561240
     },
+    { "action": "wait", "label": "Let the Book summon's global cooldown end", "ms": 2000 },
     { "action": "cast", "label": "Switch to slot II", "actor": "rm", "spell": 979994 },
     { "action": "wait", "ms": 6000 },
     {
