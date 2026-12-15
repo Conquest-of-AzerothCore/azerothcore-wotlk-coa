@@ -64186,6 +64186,19 @@
             "expected": 1,
             "tolerance": 0,
             "source": "the dormant heal landed"
+          },
+          {
+            "actors": [
+              "caster"
+            ],
+            "metric": "pet_aura_stacks",
+            "fields": {
+              "spell": 82888
+            },
+            "before_expected": 1,
+            "expected": 1,
+            "tolerance": 0,
+            "source": "the bound Phoenix, the dormant heal's caster, carries the Crit 100% test buff 82888 before and after the trigger"
           }
         ]
       }

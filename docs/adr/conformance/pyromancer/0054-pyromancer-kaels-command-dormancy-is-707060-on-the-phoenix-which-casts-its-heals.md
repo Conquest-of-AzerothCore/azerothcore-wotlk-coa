@@ -72,12 +72,14 @@ again.
 
 - Updated scenarios: `pyromancer-fix-6312-phoenix-pet.json` (display 18987 at scale 0.9 during the dormancy in place of
   display 20245), `pyromancer-kaels-command-dormant-heals.json`,
-  `pyromancer-kaels-command-dormant-heal-never-critical.json` (the Phoenix's roll forced by Crit 100% test buff 82888)
-  and `pyromancer-kaels-command-egg-heal-during-dormancy.json` (the 706856 spacing read from the Phoenix's casts on an
+  `pyromancer-kaels-command-dormant-heal-never-critical.json` (the Phoenix's roll forced by Crit 100% test buff 82888,
+  which the Phoenix is shown to carry when it is set and when the heals are read) and
+  `pyromancer-kaels-command-egg-heal-during-dormancy.json` (the 706856 spacing read from the Phoenix's casts on an
   encounter timeline): their 706856 reads take `caster_entry` 50258.
 - Class entries: the twelve 800816 entries that read 706856 take `caster_entry` 50258; `crit_roll_none` binds the
-  Phoenix and forces its roll with 82888 instead of Cruelty 705109 on the player. Labels and expected values are
-  unchanged.
+  Phoenix and forces its roll with 82888 instead of Cruelty 705109 on the player; a second ally arm reads 82888 on the
+  Phoenix (`pet_aura_stacks`, 1 before and after the trigger), so a buff that missed the Phoenix fails the entry.
+  Labels and expected values are unchanged.
 - The alert `800796 attribution_phoenix` reads the Phoenix Egg heal 707110, which the player still casts: not resolved.
 - Lucifron's Rage 300932 and Invigoration 704863 put their proc aura on the summons
   (`SPELL_EFFECT_ASCENSION_APPLY_AURA_TO_SUMMONS`): the dormant heals now reach them through the Phoenix's application,
