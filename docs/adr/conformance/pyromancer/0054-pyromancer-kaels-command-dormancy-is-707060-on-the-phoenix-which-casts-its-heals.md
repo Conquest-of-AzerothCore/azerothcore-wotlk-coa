@@ -81,7 +81,14 @@ again.
 - The alert `800796 attribution_phoenix` reads the Phoenix Egg heal 707110, which the player still casts: not resolved.
 - Lucifron's Rage 300932 and Invigoration 704863 put their proc aura on the summons
   (`SPELL_EFFECT_ASCENSION_APPLY_AURA_TO_SUMMONS`): the dormant heals now reach them through the Phoenix's application,
-  not the player's. No scenario reads them with a dormant heal.
+  not the player's. A dormant heal on the damaged owner also reached the owner's own application, as a heal taken
+  from its summon (`aura_ascension_pyromancer_event::Check`, the `outgoing` clause): 10 Heat and two casts of 524624
+  for one heal. Their `case` now requires the healer's own application (`e.GetActor() == GetTarget()`), so each
+  Phoenix heal procs once, whoever it lands on. The two heals these procs read keep their single proc: the Phoenix
+  Egg heal 707110, cast by the player, procs the player's application; the dormant heal 706856, cast by the Phoenix,
+  procs the Phoenix's. No other Pyromancer event aura is applied to summons. Regression:
+  `scenarios/pyromancer-kaels-command-dormant-heal-on-owner-procs-once-10224.json` (5 Heat and one 524624 cast for a
+  dormant heal on another damaged ally and for one on the damaged owner).
 - A Phoenix Dive 706854 ordered during the dormancy behaves as it did before this change. The stun alone would hold
   the charge until the dormancy's end (`PointMovementGenerator` under `UNIT_STATE_NOT_MOVE`), and the dive's 4 s
   shield window would run out before the Phoenix moves. Live logs (`coa-history` raw lines, every Kael's Command with

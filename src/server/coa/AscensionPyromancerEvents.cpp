@@ -77,7 +77,7 @@ class aura_ascension_pyromancer_event : public AuraScript
             return healing && critical;
         case 300932:
         case 704863:
-            return healing && info && Any(info, {707110, 706856});
+            return healing && e.GetActor() == GetTarget() && info && Any(info, {707110, 706856});
         case 524624:
             return damage && e.GetActionTarget() != GetTarget() && e.GetActionTarget()->IsAlive() &&
                    roll_chance_i(GetSpellInfo()->ProcChance);
