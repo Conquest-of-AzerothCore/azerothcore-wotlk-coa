@@ -1,24 +1,24 @@
 {
   "schema": 1,
-  "name": "Pyromancer: Draconic Aspect dismounts on cast and is cancelled by mounting (COA-7766)",
+  "name": "Pyromancer: Draconic Aspect dismounts on cast and survives mounting (COA-7766, #13827)",
   "contract": [
     "Draconic Aspect (802117) shows the Dracthyr model 142067 while its aura is active; display 142067 uses",
     "CreatureModelData 8772, which lacks CREATURE_MODEL_DATA_FLAGS_CAN_MOUNT.",
     "Entering the form on a mount dismounts the caster and the form stays on. 802117 carries",
-    "SPELL_ATTR0_ALLOW_WHILE_MOUNTED, which exempts it from the engine's mounted-cast prevention at",
-    "Spell.cpp:6130-6139; Spell::CheckCasterAuras instead dismounts the caster and clears SPELL_AURA_MOUNTED,",
-    "then the cast completes normally, so the mount display is gone, the aura is up and the Dracthyr model is",
-    "shown. A taxi flight is the exception and is still answered with SPELL_FAILED_NOT_ON_TAXI (65).",
-    "Mounting while the form is active cancels the form and returns the native model. Because display 142067",
-    "cannot be mounted, Unit::IsInDisallowedMountForm used to report true and Spell::CheckCast refused the mount",
-    "with SPELL_FAILED_NOT_SHAPESHIFT (68); it now answers false for a display form whose spell carries",
-    "SPELL_ATTR0_ALLOW_WHILE_MOUNTED, so the mount is not refused. The aura script then puts",
-    "AURA_INTERRUPT_FLAG_MOUNT on 802117, and Unit::Mount removes auras carrying that flag after the mount",
-    "display is already set (Unit.cpp:11496 sets the mount, 11553 removes the flagged auras), so the mount lands",
-    "and the form and its model are released.",
+    "SPELL_ATTR0_ALLOW_WHILE_MOUNTED, which exempts it from the engine's mounted-cast prevention;",
+    "Spell::CheckCasterAuras instead dismounts the caster and clears SPELL_AURA_MOUNTED, then the cast completes",
+    "normally, so the mount display is gone, the aura is up and the Dracthyr model is shown. A taxi flight is the",
+    "exception and is still answered with SPELL_FAILED_NOT_ON_TAXI (65).",
+    "Mounting while the form is active keeps the form (#13827, owner ruling 2026-12-15, answer B, Pyromancer",
+    "ADR 0053): Spell.dbc gives 802117 AuraInterruptFlags 0, and the class no longer adds",
+    "AURA_INTERRUPT_FLAG_MOUNT, which made Unit::Mount remove the form (the #7779 behaviour this scenario pinned",
+    "before). Unit::IsInDisallowedMountForm answers false for a display form whose spell carries",
+    "SPELL_ATTR0_ALLOW_WHILE_MOUNTED (kept from #7779), so the mount is not refused with SPELL_FAILED_NOT_SHAPESHIFT",
+    "(68); the mount lands, the aura stays and the Dracthyr model stays the unit's display. Dismounting through the",
+    "client's mount-cancel request also keeps it.",
     "Evidence boundary: this observes native aura, display, cast-failure and mount state in a socketless",
     "session. It does not cover the flight-master/taxi branch (SPELL_FAILED_NOT_ON_TAXI), rendered client",
-    "appearance, animations or mount speed."
+    "appearance (how the client draws a rider whose model cannot mount), animations or mount speed."
   ],
   "timeout_ms": 60000,
   "location": {
@@ -141,35 +141,80 @@
       "within_ms": 4000
     },
     {
+      "action": "wait",
+      "label": "Let any mount-time aura removal run",
+      "ms": 1000
+    },
+    {
       "action": "assert",
-      "label": "DISCRIMINATING (R3): mounting cancels Draconic Aspect",
+      "label": "DISCRIMINATING (R3): mounting keeps Draconic Aspect",
       "actor": "p",
       "metric": "aura",
       "spell": 802117,
-      "equals": 0,
-      "within_ms": 4000
+      "equals": 1
     },
     {
       "action": "assert",
-      "label": "R3: the native model is restored by the mount",
+      "label": "R3: the Dracthyr model stays the unit's display while mounted",
       "actor": "p",
       "metric": "display_id",
-      "relative_to": "native",
-      "equals": 0,
-      "within_ms": 4000
+      "equals": 142067
+    },
+    {
+      "action": "assert",
+      "label": "R3: the caster is still mounted",
+      "actor": "p",
+      "metric": "mount_display_id",
+      "min": 1
     },
     {
       "action": "cancel_mount",
-      "label": "CONTROL: dismount through the client's mount-cancel request",
+      "label": "Dismount through the client's mount-cancel request",
       "actor": "p"
     },
     {
       "action": "assert",
-      "label": "CONTROL: the mount is gone",
+      "label": "The mount is gone",
       "actor": "p",
       "metric": "mount_display_id",
       "equals": 0,
       "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "R4: dismounting keeps Draconic Aspect",
+      "actor": "p",
+      "metric": "aura",
+      "spell": 802117,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "R4: the Dracthyr model stays after the dismount",
+      "actor": "p",
+      "metric": "display_id",
+      "equals": 142067
+    },
+    {
+      "action": "set_aura",
+      "label": "Leave the form",
+      "actor": "p",
+      "spell": 802117,
+      "stacks": 0
+    },
+    {
+      "action": "assert",
+      "label": "Leaving the form restores the native model",
+      "actor": "p",
+      "metric": "display_id",
+      "relative_to": "native",
+      "equals": 0,
+      "within_ms": 2000
+    },
+    {
+      "action": "wait",
+      "label": "Clear the global cooldown",
+      "ms": 1600
     },
     {
       "action": "cast",
@@ -187,6 +232,14 @@
       "within_ms": 3000
     },
     {
+      "action": "assert",
+      "label": "CONTROL: the on-foot cast shows the Dracthyr model",
+      "actor": "p",
+      "metric": "display_id",
+      "equals": 142067,
+      "within_ms": 2000
+    },
+    {
       "action": "set_aura",
       "label": "Restore the native state",
       "actor": "p",
@@ -195,7 +248,7 @@
     },
     {
       "action": "assert",
-      "label": "Leaving the form restores the native model",
+      "label": "Leaving the form again restores the native model",
       "actor": "p",
       "metric": "display_id",
       "relative_to": "native",
