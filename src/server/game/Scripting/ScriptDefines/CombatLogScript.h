@@ -157,6 +157,8 @@ public:
      *
      * Unlike per-event hooks, open-world lifecycle hooks are invoked without gating on
      * Map::IsCombatLoggingEnabled(), because Start activates spatially scoped logging on the map.
+     * At most one scoped open-world encounter can be active per Map* at a time; starting another
+     * retires the previous one as a wipe (kill = false).
      */
     virtual void OnCombatLogOpenWorldEncounterStart(Map* /*map*/, uint32 /*virtualMapId*/,
         Creature const* /*boss*/, float /*centerX*/, float /*centerY*/, float /*radius*/) { }

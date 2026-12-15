@@ -14,6 +14,7 @@
 #include "Item.h"
 #include "Log.h"
 #include "Map.h"
+#include "ObjectAccessor.h"
 #include "ObjectMgr.h"
 #include "Player.h"
 #include "ScriptMgr.h"
@@ -36,6 +37,7 @@ namespace CoaCombatLog
 namespace
 {
     constexpr int64 ROSTER_RECHECK_INTERVAL_MS = 2000;
+    constexpr int64 OPEN_WORLD_LIVENESS_INTERVAL_MS = 1000;
 
     static_assert(UNIT_STATE_MAX_POWERS == MAX_POWERS);
 
@@ -299,6 +301,7 @@ namespace
         std::vector<uint64> encounterBossGuids;
         UnitStateTracker unitStates;
         int64 lastStateSampleMs = 0;
+        int64 lastOpenWorldLivenessMs = 0;
         std::atomic<bool> needsMapUpdates{ false };
         std::unordered_map<uint64, RosterRecord> roster;
         std::unordered_map<uint32, EncounterIdentity> encounters;
@@ -315,7 +318,10 @@ namespace
 
         bool HasPendingWork() const { return pendingWorldBossEnd.has_value() || pendingRotateAt.has_value(); }
 
-        bool HasOpenEncounter() const { return !encounters.empty() || worldBossPull.IsOpen() || openWorldEncounterOpen; }
+        bool HasOpenEncounter() const
+        {
+            return !encounters.empty() || worldBossPull.IsOpen() || openWorldEncounterOpen;
+        }
 
         bool NeedsMapUpdates() const { return HasPendingWork() || HasOpenEncounter(); }
 
@@ -337,7 +343,8 @@ namespace
             ObjectGuid const ownerGuid = ResolveUnitOwnerGuid(unit);
             bool boss = false;
             if (Creature const* creature = unit->ToCreature())
-                boss = IsWorldBossCreature(creature) || creature->IsDungeonBoss();
+                boss = IsWorldBossCreature(creature) || creature->IsDungeonBoss() ||
+                    (scopedOpenWorld && guid == openWorldBossGuid);
             UnitSnapshot const snapshot{ unit->GetEntry(), ownerGuid.GetRawValue(), unit->IsPet(), boss };
             if (snapshot.boss && std::find(bossGuids.begin(), bossGuids.end(), guid) == bossGuids.end())
                 bossGuids.push_back(guid);
@@ -455,6 +462,8 @@ namespace
 
         uint32 StateSampleIntervalMs() const { return _stateSampleIntervalMs.load(std::memory_order_relaxed); }
 
+        int32 PendingMapUpdates() const { return _pendingMapUpdates.load(std::memory_order_relaxed); }
+
         std::shared_ptr<Config const> GetConfig() const
         {
             std::shared_lock guard(_registryLock);
@@ -487,8 +496,8 @@ namespace
             {
                 bool const keep = state->scopedOpenWorld
                     ? IsOpenWorldEncounterEligible(state->mapId, *applied)
-                    : (IsEligibleMap(state->mapId, state->isRaid, state->isNonRaidDungeon, state->spawnMode, *applied) &&
-                        state->worldBossMap == IsWorldBossMap(state->mapId, *applied));
+                    : (IsEligibleMap(state->mapId, state->isRaid, state->isNonRaidDungeon, state->spawnMode,
+                        *applied) && state->worldBossMap == IsWorldBossMap(state->mapId, *applied));
                 if (!keep)
                     Retire(state, EndReason::Destroy, true);
             }
@@ -627,12 +636,30 @@ namespace
                 return;
             if (state->spatialScope)
             {
+                uint64 const bossGuid = state->openWorldBossGuid;
                 bool const anyInScope = std::any_of(units.begin(), units.end(), [&](Unit const* unit)
                 {
-                    return IsUnitInScope(unit, *state->spatialScope);
+                    return IsUnitInScope(unit, *state->spatialScope) ||
+                        (unit && bossGuid && unit->GetGUID().GetRawValue() == bossGuid);
                 });
                 if (!anyInScope)
                     return;
+            }
+
+            std::array<Player const*, 3> candidates = { };
+            std::size_t candidateCount = 0;
+            bool const resolvePetOwners = state->spatialScope.has_value();
+            for (Unit const* unit : units)
+            {
+                if (!unit)
+                    continue;
+                Player const* player = unit->ToPlayer();
+                if (!player && resolvePetOwners)
+                    if (ObjectGuid const ownerGuid = ResolveUnitOwnerGuid(unit); ownerGuid.IsPlayer())
+                        player = ObjectAccessor::GetPlayer(map, ownerGuid);
+                if (player && std::find(candidates.begin(), candidates.begin() + candidateCount, player) ==
+                    candidates.begin() + candidateCount)
+                    candidates[candidateCount++] = player;
             }
 
             int64 const now = NowMs();
@@ -642,11 +669,9 @@ namespace
                 std::lock_guard guard(state->lock);
                 if (!state->active)
                     return;
-                for (Unit const* unit : units)
+                for (std::size_t i = 0; i < candidateCount; ++i)
                 {
-                    Player const* player = unit ? unit->ToPlayer() : nullptr;
-                    if (!player || std::find(due.begin(), due.begin() + dueCount, player) != due.begin() + dueCount)
-                        continue;
+                    Player const* player = candidates[i];
                     auto const record = state->roster.find(player->GetGUID().GetRawValue());
                     bool const known = record != state->roster.end();
                     bool const recheck = known && (check == RosterCheck::Force || (check == RosterCheck::Recheck &&
@@ -754,9 +779,14 @@ namespace
                     return;
                 if (existing->openWorldBossGuid == bossGuid && existing->mapId == virtualMapId)
                 {
-                    std::lock_guard guard(existing->lock);
-                    if (existing->active)
+                    bool active = false;
+                    {
+                        std::lock_guard guard(existing->lock);
+                        active = existing->active;
+                    }
+                    if (active)
                         return;
+                    UnregisterIfCurrent(existing);
                 }
                 else
                     RetireImpl(existing, EndReason::Destroy, true, map, false);
@@ -820,19 +850,28 @@ namespace
                 return;
             }
 
-            std::lock_guard guard(state->lock);
-            if (!state->active)
-                return;
-            int64 const now = NowMs();
-            for (RosterSnapshot& roster : rosters)
-                state->ApplyRoster(std::move(roster), now);
-            state->EnsureUnit(boss, now);
-            MutatePending(*state, [](InstanceState& s) { s.openWorldEncounterOpen = true; });
-            if (state->Push(now, EncounterStartEvent{ state->openWorldBossEntry, state->openWorldBossEntry,
-                state->openWorldBossName }))
-                ++state->significantEvents;
-            state->BeginUnitStates(map, now, StateSampleIntervalMs(), false);
-            map->SetCombatLoggingEnabled(true);
+            bool pushFailed = false;
+            {
+                std::lock_guard guard(state->lock);
+                if (!state->active)
+                    return;
+                int64 const now = std::max(NowMs(), createdMs);
+                for (RosterSnapshot& roster : rosters)
+                    state->ApplyRoster(std::move(roster), now);
+                state->EnsureUnit(boss, now);
+                if (state->Push(now, EncounterStartEvent{ state->openWorldBossEntry, state->openWorldBossEntry,
+                    state->openWorldBossName }))
+                {
+                    ++state->significantEvents;
+                    MutatePending(*state, [](InstanceState& s) { s.openWorldEncounterOpen = true; });
+                    state->BeginUnitStates(map, now, StateSampleIntervalMs(), false);
+                    map->SetCombatLoggingEnabled(true);
+                }
+                else
+                    pushFailed = true;
+            }
+            if (pushFailed)
+                RetireImpl(state, EndReason::Destroy, true, nullptr, false);
         }
 
         void EndOpenWorldEncounter(Map* map, uint32 virtualMapId, Creature const* boss, bool kill)
@@ -960,6 +999,7 @@ namespace
 
             int64 const now = NowMs();
             bool rotateNow = false;
+            bool retireStaleOpenWorld = false;
             {
                 std::lock_guard guard(state->lock);
                 if (!state->active)
@@ -967,25 +1007,41 @@ namespace
                     ClearPendingLocked(*state);
                     return;
                 }
-                if (uint32 const intervalMs = StateSampleIntervalMs(); state->IsStateSampleDue(now, intervalMs))
-                    state->SampleUnitStates(map, now, intervalMs);
-                if (!state->HasPendingWork())
-                    return;
-
-                MutatePending(*state, [&](InstanceState& s)
+                if (state->scopedOpenWorld && state->openWorldEncounterOpen &&
+                    now - state->lastOpenWorldLivenessMs >= OPEN_WORLD_LIVENESS_INTERVAL_MS)
                 {
-                    if (FlushPendingEndLocked(s, now, map, StateSampleIntervalMs()))
+                    state->lastOpenWorldLivenessMs = now;
+                    Creature const* boss = map->GetCreature(ObjectGuid(state->openWorldBossGuid));
+                    if (!boss || !boss->IsInWorld())
+                        retireStaleOpenWorld = true;
+                }
+                if (!retireStaleOpenWorld)
+                {
+                    if (uint32 const intervalMs = StateSampleIntervalMs(); state->IsStateSampleDue(now, intervalMs))
+                        state->SampleUnitStates(map, now, intervalMs);
+                    if (!state->HasPendingWork())
+                        return;
+
+                    MutatePending(*state, [&](InstanceState& s)
                     {
-                        if (!map->Instanceable() && !s.pendingRotateAt)
-                            s.pendingRotateAt = std::chrono::steady_clock::now() +
-                                std::chrono::milliseconds(WORLD_BOSS_ROTATE_GRACE_MS);
-                    }
-                    else if (s.pendingRotateAt && std::chrono::steady_clock::now() >= *s.pendingRotateAt)
-                    {
-                        s.pendingRotateAt.reset();
-                        rotateNow = true;
-                    }
-                });
+                        if (FlushPendingEndLocked(s, now, map, StateSampleIntervalMs()))
+                        {
+                            if (!map->Instanceable() && !s.pendingRotateAt)
+                                s.pendingRotateAt = std::chrono::steady_clock::now() +
+                                    std::chrono::milliseconds(WORLD_BOSS_ROTATE_GRACE_MS);
+                        }
+                        else if (s.pendingRotateAt && std::chrono::steady_clock::now() >= *s.pendingRotateAt)
+                        {
+                            s.pendingRotateAt.reset();
+                            rotateNow = true;
+                        }
+                    });
+                }
+            }
+            if (retireStaleOpenWorld)
+            {
+                RetireImpl(state, EndReason::Destroy, true, map, false);
+                return;
             }
             if (rotateNow)
                 Rotate(state, map);
@@ -1078,6 +1134,7 @@ namespace
                         s.worldBossPull = WorldBossPullTracker();
                         s.pendingWorldBossEnd.reset();
                         s.pendingRotateAt.reset();
+                        s.openWorldEncounterOpen = false;
                     });
                     state->significantEvents = 0;
                     for (RosterSnapshot& roster : rosters)
@@ -1108,6 +1165,17 @@ namespace
             emit(state, now);
         }
 
+        void UnregisterIfCurrent(StatePtr const& state)
+        {
+            std::unique_lock guard(_registryLock);
+            auto const itr = _states.find(state->registryKey);
+            if (itr != _states.end() && itr->second == state)
+            {
+                _states.erase(itr);
+                _generation.fetch_add(1, std::memory_order_acq_rel);
+            }
+        }
+
         // Stops logging an instance; the sink is closed outside the instance lock. When unregister is set the state
         // is also removed from the registry if it is still the one registered for its map.
         void Retire(StatePtr const& state, EndReason reason, bool unregister)
@@ -1119,44 +1187,39 @@ namespace
         {
             std::unique_ptr<ICombatLogSink> sink;
             uint64 significantEvents = 0;
+            bool retiredHere = false;
             {
                 std::lock_guard guard(state->lock);
                 if (!unregister)
                     state->map = nullptr;
-                if (!state->active)
-                    return;
-                if (openWorldMap && state->openWorldEncounterOpen)
+                if (state->active)
                 {
-                    int64 const now = NowMs();
-                    state->SampleUnitStates(openWorldMap, now, StateSampleIntervalMs());
-                    state->Push(now, EncounterEndEvent{ state->openWorldBossEntry, state->openWorldBossEntry,
-                        state->openWorldBossName, openWorldKill });
+                    if (openWorldMap && state->openWorldEncounterOpen)
+                    {
+                        int64 const now = NowMs();
+                        state->SampleUnitStates(openWorldMap, now, StateSampleIntervalMs());
+                        state->Push(now, EncounterEndEvent{ state->openWorldBossEntry, state->openWorldBossEntry,
+                            state->openWorldBossName, openWorldKill });
+                    }
+                    state->active = false;
+                    if (state->map)
+                        state->map->SetCombatLoggingEnabled(false);
+                    MutatePending(*state, [&](InstanceState& s)
+                    {
+                        FlushPendingEndLocked(s, NowMs(), nullptr, 0);
+                        s.pendingRotateAt.reset();
+                        s.encounters.clear();
+                        s.worldBossPull = WorldBossPullTracker();
+                        s.openWorldEncounterOpen = false;
+                    });
+                    sink = std::move(state->sink);
+                    significantEvents = state->significantEvents;
+                    retiredHere = true;
                 }
-                state->active = false;
-                if (state->map)
-                    state->map->SetCombatLoggingEnabled(false);
-                MutatePending(*state, [&](InstanceState& s)
-                {
-                    FlushPendingEndLocked(s, NowMs(), nullptr, 0);
-                    s.pendingRotateAt.reset();
-                    s.encounters.clear();
-                    s.worldBossPull = WorldBossPullTracker();
-                    s.openWorldEncounterOpen = false;
-                });
-                sink = std::move(state->sink);
-                significantEvents = state->significantEvents;
             }
             if (unregister)
-            {
-                std::unique_lock guard(_registryLock);
-                auto const itr = _states.find(state->registryKey);
-                if (itr != _states.end() && itr->second == state)
-                {
-                    _states.erase(itr);
-                    _generation.fetch_add(1, std::memory_order_acq_rel);
-                }
-            }
-            if (sink)
+                UnregisterIfCurrent(state);
+            if (retiredHere && sink)
                 sink->Close(reason, significantEvents < GetConfig()->minSignificantEvents);
         }
 
@@ -1484,12 +1547,11 @@ namespace
             else if (Creature const* attacker = WorldBossOf(source))
                 collector.StartWorldBossPull(attacker);
 
-            bool const significant = IsSignificantDamage(source, sourceGuid, target, amount);
             DamageEvent ev{ sourceGuid.GetRawValue(), RawGuid(target), spellId, schoolMask, kind, amount, overkill,
                 absorbed, resisted, blocked, crit };
             collector.Record(map, { source, target }, RosterCheck::FirstSight, [&](InstanceState& state, int64 now)
             {
-                if (state.Push(now, std::move(ev)) && significant)
+                if (state.Push(now, std::move(ev)) && IsSignificantDamage(source, sourceGuid, target, amount))
                     ++state.significantEvents;
             });
         }
@@ -1632,6 +1694,16 @@ namespace
 void SetSinkFactory(SinkFactory factory)
 {
     Collector::Instance().SetSinkFactory(std::move(factory));
+}
+
+void ApplyConfig(Config cfg)
+{
+    Collector::Instance().ApplyConfig(std::move(cfg));
+}
+
+int32 PendingMapUpdates()
+{
+    return Collector::Instance().PendingMapUpdates();
 }
 
 std::shared_ptr<Config const> CurrentConfig()

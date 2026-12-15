@@ -20,6 +20,10 @@ namespace CoaCombatLog
     // Without a factory no instance is activated, so the core hooks stay disabled on every map.
     void SetSinkFactory(SinkFactory factory);
 
+    void ApplyConfig(Config cfg);
+
+    int32 PendingMapUpdates();
+
     std::shared_ptr<Config const> CurrentConfig();
 
     std::string const& BootId();

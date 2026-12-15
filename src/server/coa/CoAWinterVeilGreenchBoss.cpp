@@ -128,6 +128,7 @@ struct boss_winter_veil_greench : public ScriptedAI
 
     ~boss_winter_veil_greench() override
     {
+        EndCombatLog(false);
         if (Active().guid == me->GetGUID())
             Active() = ActiveBoss();
     }
@@ -798,10 +799,10 @@ private:
         me->SetFaction(GREENCH_SURRENDER_FACTION);
         Talk(SAY_SURRENDER);
 
-        GrantRewards(me, _participants);
         ClearRaidAuras();
         me->CombatStop(true);
         EndCombatLog(true);
+        GrantRewards(me, _participants);
         _summons.DespawnAll();
 
         Creature* winter = ObjectAccessor::GetCreature(*me, _winterGuid);
@@ -1090,7 +1091,7 @@ private:
     {
         if (_combatLogOpen)
             return;
-        Map* map = me->GetMap();
+        Map* map = me->FindMap();
         if (!map)
             return;
         _combatLogOpen = true;
@@ -1104,7 +1105,7 @@ private:
         if (!_combatLogOpen)
             return;
         _combatLogOpen = false;
-        if (Map* map = me->GetMap())
+        if (Map* map = me->FindMap())
             sScriptMgr->OnCombatLogOpenWorldEncounterEnd(map, LOCKOUT_MAP, me, kill);
     }
 
