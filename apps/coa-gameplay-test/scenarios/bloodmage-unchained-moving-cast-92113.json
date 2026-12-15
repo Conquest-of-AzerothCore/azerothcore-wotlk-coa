@@ -4,82 +4,230 @@
   "contract": "92113 Unchained: 'Your damaging Mortal Form spells can now be cast while moving.' The moving gate is aura 313 from trigger 807528 (Unit::CanCastSpellWhileMoving, Unit.cpp:5231). DBC E0 mask [538968064,8192,3223322880] covered Bloodmoon Blast, Scarlet Delirium, Veinburst and Torment but neither 6 s cast: Vengeance ranks (262144,0,0) and Calamity ranks (131072,0,0), all cast idx 171. This batch widens table A_1 to 539361280 (+393216), matching exactly the 13 Vengeance/Calamity ranks, no remainder. R1 probes (560315 req 13, 560249 req 29, both idx 171, both ExcludeCasterAura 802877 Mortal-only) keep the run at level 60. Regression arm: Bloodmoon Blast R1 (0,8192,0) still moves. Negative control: Dark Liturgy R1 (0,2048,0, heal, idx 5) is still refused with 51 while moving. Health 4000 funds the health-cost casts (cf. bloodmage-blood-moon).",
   "timeout_ms": 120000,
   "players": [
-    { "id": "caster", "race": 1, "class": 20, "level": 60, "spell_hit_rating": 10000 }
+    {
+      "id": "caster",
+      "race": 1,
+      "class": 20,
+      "level": 60,
+      "spell_hit_rating": 10000
+    }
   ],
   "creatures": [
-    { "id": "dummy", "owner": "caster", "entry": 36, "level": 60, "health": 1000000, "distance": 5 }
+    {
+      "id": "dummy",
+      "owner": "caster",
+      "entry": 36,
+      "level": 60,
+      "health": 1000000,
+      "distance": 5
+    }
   ],
   "steps": [
-    { "action": "wait", "label": "Let spawn AI and level scaling settle", "ms": 4000 },
-    { "action": "learn", "actor": "caster", "spell": 560315 },
-    { "action": "learn", "actor": "caster", "spell": 560249 },
-    { "action": "learn", "actor": "caster", "spell": 500125 },
-    { "action": "learn", "actor": "caster", "spell": 501623 },
-    { "action": "set_health", "actor": "caster", "value": 4000 },
-    { "action": "set_moving", "label": "Start moving forward", "actor": "caster", "enabled": true },
     {
-      "action": "assert", "label": "SETUP: the caster is moving",
-      "actor": "caster", "metric": "moving", "equals": 1
+      "action": "wait",
+      "label": "Let spawn AI and level scaling settle",
+      "ms": 4000
     },
     {
-      "action": "cast", "label": "Vengeance while moving, no Unchained",
-      "actor": "caster", "spell": 560315, "target": "dummy"
+      "action": "learn",
+      "actor": "caster",
+      "spell": 560315
     },
     {
-      "action": "assert", "label": "Vengeance is refused with 51 while moving without Unchained",
-      "actor": "caster", "metric": "cast_failure", "spell": 560315, "equals": 51, "within_ms": 1000
-    },
-    { "action": "learn", "actor": "caster", "spell": 92113 },
-    {
-      "action": "assert", "label": "SETUP: still moving after learning Unchained",
-      "actor": "caster", "metric": "moving", "equals": 1
-    },
-    { "action": "set_health", "actor": "caster", "value": 4000 },
-    {
-      "action": "cast", "label": "Vengeance while moving with Unchained",
-      "actor": "caster", "spell": 560315, "target": "dummy"
+      "action": "learn",
+      "actor": "caster",
+      "spell": 560249
     },
     {
-      "action": "assert", "label": "DISCRIMINATING: moving Vengeance is casting, not refused",
-      "actor": "caster", "metric": "cast_remaining_ms", "spell": 560315, "min": 1, "within_ms": 1000
+      "action": "learn",
+      "actor": "caster",
+      "spell": 500125
     },
     {
-      "action": "assert", "label": "DISCRIMINATING: moving Vengeance is not refused",
-      "actor": "caster", "metric": "cast_failure", "spell": 560315, "equals": 0
+      "action": "learn",
+      "actor": "caster",
+      "spell": 501623
     },
     {
-      "action": "assert", "label": "DISCRIMINATING: moving Vengeance lands and damages",
-      "actor": "caster", "metric": "spell_damage_count", "spell": 560315, "target": "dummy", "min": 1, "within_ms": 9000
-    },
-    { "action": "set_health", "actor": "caster", "value": 4000 },
-    {
-      "action": "cast", "label": "Calamity while moving with Unchained",
-      "actor": "caster", "spell": 560249, "target": "dummy"
+      "action": "set_health",
+      "actor": "caster",
+      "value": 1500,
+      "label": "Fund one health-cost cast (fixture max ~2100)"
     },
     {
-      "action": "assert", "label": "DISCRIMINATING: moving Calamity is not refused",
-      "actor": "caster", "metric": "cast_failure", "spell": 560249, "equals": 0
+      "action": "set_moving",
+      "label": "Start moving forward",
+      "actor": "caster",
+      "enabled": true
     },
     {
-      "action": "assert", "label": "DISCRIMINATING: moving Calamity lands and damages",
-      "actor": "caster", "metric": "spell_damage_count", "spell": 560249, "target": "dummy", "min": 1, "within_ms": 9000
+      "action": "assert",
+      "label": "SETUP: the caster is moving",
+      "actor": "caster",
+      "metric": "moving",
+      "equals": 1
     },
     {
-      "action": "cast", "label": "Blast regression while moving with Unchained",
-      "actor": "caster", "spell": 500125, "target": "dummy"
+      "action": "set_health",
+      "actor": "caster",
+      "value": 1500,
+      "label": "Top up for one health-cost cast"
     },
     {
-      "action": "assert", "label": "REGRESSION: moving Blast still lands",
-      "actor": "caster", "metric": "spell_damage_count", "spell": 500125, "target": "dummy", "min": 1, "within_ms": 5000
+      "action": "cast",
+      "label": "Vengeance while moving, no Unchained",
+      "actor": "caster",
+      "spell": 560315,
+      "target": "dummy"
     },
     {
-      "action": "cast", "label": "CONTROL: Liturgy heal while moving",
-      "actor": "caster", "spell": 501623, "target": "caster"
+      "action": "assert",
+      "label": "Vengeance is refused with 51 while moving without Unchained",
+      "actor": "caster",
+      "metric": "cast_failure",
+      "spell": 560315,
+      "equals": 51,
+      "within_ms": 1000
     },
     {
-      "action": "assert", "label": "CONTROL: heal is still refused with 51 while moving",
-      "actor": "caster", "metric": "cast_failure", "spell": 501623, "equals": 51, "within_ms": 1000
+      "action": "learn",
+      "actor": "caster",
+      "spell": 92113
     },
-    { "action": "set_moving", "label": "Stop moving", "actor": "caster", "enabled": false }
+    {
+      "action": "assert",
+      "label": "SETUP: still moving after learning Unchained",
+      "actor": "caster",
+      "metric": "moving",
+      "equals": 1
+    },
+    {
+      "action": "set_health",
+      "actor": "caster",
+      "value": 1500,
+      "label": "Fund one health-cost cast (fixture max ~2100)"
+    },
+    {
+      "action": "set_health",
+      "actor": "caster",
+      "value": 1500,
+      "label": "Top up for one health-cost cast"
+    },
+    {
+      "action": "cast",
+      "label": "Vengeance while moving with Unchained",
+      "actor": "caster",
+      "spell": 560315,
+      "target": "dummy"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: moving Vengeance is casting, not refused",
+      "actor": "caster",
+      "metric": "cast_remaining_ms",
+      "spell": 560315,
+      "min": 1,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: moving Vengeance is not refused",
+      "actor": "caster",
+      "metric": "cast_failure",
+      "spell": 560315,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: moving Vengeance lands and damages",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 560315,
+      "target": "dummy",
+      "min": 1,
+      "within_ms": 9000
+    },
+    {
+      "action": "set_health",
+      "actor": "caster",
+      "value": 1500,
+      "label": "Fund one health-cost cast (fixture max ~2100)"
+    },
+    {
+      "action": "set_health",
+      "actor": "caster",
+      "value": 1500,
+      "label": "Top up for one health-cost cast"
+    },
+    {
+      "action": "cast",
+      "label": "Calamity while moving with Unchained",
+      "actor": "caster",
+      "spell": 560249,
+      "target": "dummy"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: moving Calamity is not refused",
+      "actor": "caster",
+      "metric": "cast_failure",
+      "spell": 560249,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: moving Calamity lands and damages",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 560249,
+      "target": "dummy",
+      "min": 1,
+      "within_ms": 9000
+    },
+    {
+      "action": "set_health",
+      "actor": "caster",
+      "value": 1500,
+      "label": "Top up for one health-cost cast"
+    },
+    {
+      "action": "cast",
+      "label": "Blast regression while moving with Unchained",
+      "actor": "caster",
+      "spell": 500125,
+      "target": "dummy"
+    },
+    {
+      "action": "assert",
+      "label": "REGRESSION: moving Blast still lands",
+      "actor": "caster",
+      "metric": "spell_damage_count",
+      "spell": 500125,
+      "target": "dummy",
+      "min": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "cast",
+      "label": "CONTROL: Liturgy heal while moving",
+      "actor": "caster",
+      "spell": 501623,
+      "target": "caster"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: heal is still refused with 51 while moving",
+      "actor": "caster",
+      "metric": "cast_failure",
+      "spell": 501623,
+      "equals": 51,
+      "within_ms": 1000
+    },
+    {
+      "action": "set_moving",
+      "label": "Stop moving",
+      "actor": "caster",
+      "enabled": false
+    }
   ]
 }

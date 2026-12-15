@@ -43,26 +43,11 @@
       "spell": 800772
     },
     {
-      "action": "cast",
+      "action": "set_power",
       "actor": "bloodmage",
-      "spell": 578305,
-      "target": "dummy"
-    },
-    {
-      "action": "wait",
-      "label": "Clear the global cooldown",
-      "ms": 1600
-    },
-    {
-      "action": "cast",
-      "actor": "bloodmage",
-      "spell": 578305,
-      "target": "dummy"
-    },
-    {
-      "action": "wait",
-      "label": "Clear the global cooldown",
-      "ms": 1600
+      "power": 1,
+      "value": 1000,
+      "label": "Refill Rage for one Bloodbolt (30 Rage each)"
     },
     {
       "action": "cast",
@@ -76,6 +61,13 @@
       "ms": 1600
     },
     {
+      "action": "set_power",
+      "actor": "bloodmage",
+      "power": 1,
+      "value": 1000,
+      "label": "Refill Rage for one Bloodbolt (30 Rage each)"
+    },
+    {
       "action": "cast",
       "actor": "bloodmage",
       "spell": 578305,
@@ -87,6 +79,13 @@
       "ms": 1600
     },
     {
+      "action": "set_power",
+      "actor": "bloodmage",
+      "power": 1,
+      "value": 1000,
+      "label": "Refill Rage for one Bloodbolt (30 Rage each)"
+    },
+    {
       "action": "cast",
       "actor": "bloodmage",
       "spell": 578305,
@@ -96,6 +95,49 @@
       "action": "wait",
       "label": "Clear the global cooldown",
       "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "bloodmage",
+      "power": 1,
+      "value": 1000,
+      "label": "Refill Rage for one Bloodbolt (30 Rage each)"
+    },
+    {
+      "action": "cast",
+      "actor": "bloodmage",
+      "spell": 578305,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "label": "Clear the global cooldown",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "bloodmage",
+      "power": 1,
+      "value": 1000,
+      "label": "Refill Rage for one Bloodbolt (30 Rage each)"
+    },
+    {
+      "action": "cast",
+      "actor": "bloodmage",
+      "spell": 578305,
+      "target": "dummy"
+    },
+    {
+      "action": "wait",
+      "label": "Clear the global cooldown",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "bloodmage",
+      "power": 1,
+      "value": 1000,
+      "label": "Refill Rage for one Bloodbolt (30 Rage each)"
     },
     {
       "action": "cast",
@@ -115,8 +157,15 @@
     {
       "action": "set_health",
       "actor": "bloodmage",
-      "value": 4000,
-      "label": "Re-fund the health-cost casts"
+      "value": 1500,
+      "label": "Fund health-cost casts (fixture max ~2100)"
+    },
+    {
+      "action": "set_power",
+      "actor": "bloodmage",
+      "power": 1,
+      "value": 1000,
+      "label": "Refill Rage for one Bloodbolt (30 Rage each)"
     },
     {
       "action": "cast",
@@ -130,26 +179,11 @@
       "ms": 1600
     },
     {
-      "action": "cast",
+      "action": "set_power",
       "actor": "bloodmage",
-      "spell": 578305,
-      "target": "humanoid"
-    },
-    {
-      "action": "wait",
-      "label": "Clear the global cooldown",
-      "ms": 1600
-    },
-    {
-      "action": "cast",
-      "actor": "bloodmage",
-      "spell": 578305,
-      "target": "humanoid"
-    },
-    {
-      "action": "wait",
-      "label": "Clear the global cooldown",
-      "ms": 1600
+      "power": 1,
+      "value": 1000,
+      "label": "Refill Rage for one Bloodbolt (30 Rage each)"
     },
     {
       "action": "cast",
@@ -163,6 +197,13 @@
       "ms": 1600
     },
     {
+      "action": "set_power",
+      "actor": "bloodmage",
+      "power": 1,
+      "value": 1000,
+      "label": "Refill Rage for one Bloodbolt (30 Rage each)"
+    },
+    {
       "action": "cast",
       "actor": "bloodmage",
       "spell": 578305,
@@ -172,6 +213,49 @@
       "action": "wait",
       "label": "Clear the global cooldown",
       "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "bloodmage",
+      "power": 1,
+      "value": 1000,
+      "label": "Refill Rage for one Bloodbolt (30 Rage each)"
+    },
+    {
+      "action": "cast",
+      "actor": "bloodmage",
+      "spell": 578305,
+      "target": "humanoid"
+    },
+    {
+      "action": "wait",
+      "label": "Clear the global cooldown",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "bloodmage",
+      "power": 1,
+      "value": 1000,
+      "label": "Refill Rage for one Bloodbolt (30 Rage each)"
+    },
+    {
+      "action": "cast",
+      "actor": "bloodmage",
+      "spell": 578305,
+      "target": "humanoid"
+    },
+    {
+      "action": "wait",
+      "label": "Clear the global cooldown",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "bloodmage",
+      "power": 1,
+      "value": 1000,
+      "label": "Refill Rage for one Bloodbolt (30 Rage each)"
     },
     {
       "action": "cast",
