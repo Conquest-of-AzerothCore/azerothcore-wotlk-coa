@@ -1,0 +1,1432 @@
+{
+  "schema": 1,
+  "name": "Pale Reach hostile humanoids grant pickpocket loot via Sticky Fingers (#13360)",
+  "contract": "Pale Reach custom humanoids previously had pickpocketloot = 0 across all spawns. Assigning stock tables 440 (level <=21), 436 (level 22-26), and 2586 (level >=27) lets a stealthed Ranger pickpocket items from representative spawns in all three bands (164004, 164033, 164308) using Sticky Fingers (804669).",
+  "timeout_ms": 90000,
+  "players": [
+    {
+      "id": "ranger",
+      "race": 1,
+      "class": 21,
+      "level": 60
+    }
+  ],
+  "creatures": [
+    {
+      "id": "low1",
+      "owner": "ranger",
+      "entry": 164004,
+      "level": 17,
+      "health": 10000,
+      "distance": 3,
+      "stationary": true
+    },
+    {
+      "id": "low2",
+      "owner": "ranger",
+      "entry": 164004,
+      "level": 17,
+      "health": 10000,
+      "distance": 3,
+      "stationary": true
+    },
+    {
+      "id": "low3",
+      "owner": "ranger",
+      "entry": 164004,
+      "level": 17,
+      "health": 10000,
+      "distance": 3,
+      "stationary": true
+    },
+    {
+      "id": "low4",
+      "owner": "ranger",
+      "entry": 164004,
+      "level": 17,
+      "health": 10000,
+      "distance": 3,
+      "stationary": true
+    },
+    {
+      "id": "low5",
+      "owner": "ranger",
+      "entry": 164004,
+      "level": 17,
+      "health": 10000,
+      "distance": 3,
+      "stationary": true
+    },
+    {
+      "id": "low6",
+      "owner": "ranger",
+      "entry": 164004,
+      "level": 17,
+      "health": 10000,
+      "distance": 3,
+      "stationary": true
+    },
+    {
+      "id": "low7",
+      "owner": "ranger",
+      "entry": 164004,
+      "level": 17,
+      "health": 10000,
+      "distance": 3,
+      "stationary": true
+    },
+    {
+      "id": "low8",
+      "owner": "ranger",
+      "entry": 164004,
+      "level": 17,
+      "health": 10000,
+      "distance": 3,
+      "stationary": true
+    },
+    {
+      "id": "low9",
+      "owner": "ranger",
+      "entry": 164004,
+      "level": 17,
+      "health": 10000,
+      "distance": 3,
+      "stationary": true
+    },
+    {
+      "id": "low10",
+      "owner": "ranger",
+      "entry": 164004,
+      "level": 17,
+      "health": 10000,
+      "distance": 3,
+      "stationary": true
+    },
+    {
+      "id": "low11",
+      "owner": "ranger",
+      "entry": 164004,
+      "level": 17,
+      "health": 10000,
+      "distance": 3,
+      "stationary": true
+    },
+    {
+      "id": "low12",
+      "owner": "ranger",
+      "entry": 164004,
+      "level": 17,
+      "health": 10000,
+      "distance": 3,
+      "stationary": true
+    },
+    {
+      "id": "low13",
+      "owner": "ranger",
+      "entry": 164004,
+      "level": 17,
+      "health": 10000,
+      "distance": 3,
+      "stationary": true
+    },
+    {
+      "id": "low14",
+      "owner": "ranger",
+      "entry": 164004,
+      "level": 17,
+      "health": 10000,
+      "distance": 3,
+      "stationary": true
+    },
+    {
+      "id": "low15",
+      "owner": "ranger",
+      "entry": 164004,
+      "level": 17,
+      "health": 10000,
+      "distance": 3,
+      "stationary": true
+    },
+    {
+      "id": "mid1",
+      "owner": "ranger",
+      "entry": 164033,
+      "level": 22,
+      "health": 10000,
+      "distance": 3,
+      "stationary": true
+    },
+    {
+      "id": "mid2",
+      "owner": "ranger",
+      "entry": 164033,
+      "level": 22,
+      "health": 10000,
+      "distance": 3,
+      "stationary": true
+    },
+    {
+      "id": "mid3",
+      "owner": "ranger",
+      "entry": 164033,
+      "level": 22,
+      "health": 10000,
+      "distance": 3,
+      "stationary": true
+    },
+    {
+      "id": "mid4",
+      "owner": "ranger",
+      "entry": 164033,
+      "level": 22,
+      "health": 10000,
+      "distance": 3,
+      "stationary": true
+    },
+    {
+      "id": "mid5",
+      "owner": "ranger",
+      "entry": 164033,
+      "level": 22,
+      "health": 10000,
+      "distance": 3,
+      "stationary": true
+    },
+    {
+      "id": "mid6",
+      "owner": "ranger",
+      "entry": 164033,
+      "level": 22,
+      "health": 10000,
+      "distance": 3,
+      "stationary": true
+    },
+    {
+      "id": "mid7",
+      "owner": "ranger",
+      "entry": 164033,
+      "level": 22,
+      "health": 10000,
+      "distance": 3,
+      "stationary": true
+    },
+    {
+      "id": "mid8",
+      "owner": "ranger",
+      "entry": 164033,
+      "level": 22,
+      "health": 10000,
+      "distance": 3,
+      "stationary": true
+    },
+    {
+      "id": "mid9",
+      "owner": "ranger",
+      "entry": 164033,
+      "level": 22,
+      "health": 10000,
+      "distance": 3,
+      "stationary": true
+    },
+    {
+      "id": "mid10",
+      "owner": "ranger",
+      "entry": 164033,
+      "level": 22,
+      "health": 10000,
+      "distance": 3,
+      "stationary": true
+    },
+    {
+      "id": "mid11",
+      "owner": "ranger",
+      "entry": 164033,
+      "level": 22,
+      "health": 10000,
+      "distance": 3,
+      "stationary": true
+    },
+    {
+      "id": "mid12",
+      "owner": "ranger",
+      "entry": 164033,
+      "level": 22,
+      "health": 10000,
+      "distance": 3,
+      "stationary": true
+    },
+    {
+      "id": "mid13",
+      "owner": "ranger",
+      "entry": 164033,
+      "level": 22,
+      "health": 10000,
+      "distance": 3,
+      "stationary": true
+    },
+    {
+      "id": "mid14",
+      "owner": "ranger",
+      "entry": 164033,
+      "level": 22,
+      "health": 10000,
+      "distance": 3,
+      "stationary": true
+    },
+    {
+      "id": "mid15",
+      "owner": "ranger",
+      "entry": 164033,
+      "level": 22,
+      "health": 10000,
+      "distance": 3,
+      "stationary": true
+    },
+    {
+      "id": "high1",
+      "owner": "ranger",
+      "entry": 164308,
+      "level": 29,
+      "health": 10000,
+      "distance": 3,
+      "stationary": true
+    },
+    {
+      "id": "high2",
+      "owner": "ranger",
+      "entry": 164308,
+      "level": 29,
+      "health": 10000,
+      "distance": 3,
+      "stationary": true
+    },
+    {
+      "id": "high3",
+      "owner": "ranger",
+      "entry": 164308,
+      "level": 29,
+      "health": 10000,
+      "distance": 3,
+      "stationary": true
+    },
+    {
+      "id": "high4",
+      "owner": "ranger",
+      "entry": 164308,
+      "level": 29,
+      "health": 10000,
+      "distance": 3,
+      "stationary": true
+    },
+    {
+      "id": "high5",
+      "owner": "ranger",
+      "entry": 164308,
+      "level": 29,
+      "health": 10000,
+      "distance": 3,
+      "stationary": true
+    },
+    {
+      "id": "high6",
+      "owner": "ranger",
+      "entry": 164308,
+      "level": 29,
+      "health": 10000,
+      "distance": 3,
+      "stationary": true
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let spawn AI settle",
+      "ms": 3000
+    },
+    {
+      "action": "add_item",
+      "actor": "ranger",
+      "item": 14156
+    },
+    {
+      "action": "equip",
+      "actor": "ranger",
+      "item": 14156,
+      "slot": 19
+    },
+    {
+      "action": "learn",
+      "actor": "ranger",
+      "spell": 801345
+    },
+    {
+      "action": "learn",
+      "actor": "ranger",
+      "spell": 804669
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 801345
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Ranger enters Elude",
+      "actor": "ranger",
+      "metric": "aura",
+      "spell": 801345,
+      "equals": 1,
+      "within_ms": 1500
+    },
+    {
+      "action": "snapshot",
+      "actor": "ranger",
+      "metric": "free_inventory_slots",
+      "save_as": "slots_before_low"
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 804669,
+      "target": "low1",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "ranger",
+      "metric": "cast_failure",
+      "spell": 804669,
+      "equals": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 804669,
+      "target": "low2",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "ranger",
+      "metric": "cast_failure",
+      "spell": 804669,
+      "equals": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 804669,
+      "target": "low3",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "ranger",
+      "metric": "cast_failure",
+      "spell": 804669,
+      "equals": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 804669,
+      "target": "low4",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "ranger",
+      "metric": "cast_failure",
+      "spell": 804669,
+      "equals": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 804669,
+      "target": "low5",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "ranger",
+      "metric": "cast_failure",
+      "spell": 804669,
+      "equals": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 804669,
+      "target": "low6",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "ranger",
+      "metric": "cast_failure",
+      "spell": 804669,
+      "equals": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 804669,
+      "target": "low7",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "ranger",
+      "metric": "cast_failure",
+      "spell": 804669,
+      "equals": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 804669,
+      "target": "low8",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "ranger",
+      "metric": "cast_failure",
+      "spell": 804669,
+      "equals": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 804669,
+      "target": "low9",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "ranger",
+      "metric": "cast_failure",
+      "spell": 804669,
+      "equals": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 804669,
+      "target": "low10",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "ranger",
+      "metric": "cast_failure",
+      "spell": 804669,
+      "equals": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 804669,
+      "target": "low11",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "ranger",
+      "metric": "cast_failure",
+      "spell": 804669,
+      "equals": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 804669,
+      "target": "low12",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "ranger",
+      "metric": "cast_failure",
+      "spell": 804669,
+      "equals": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 804669,
+      "target": "low13",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "ranger",
+      "metric": "cast_failure",
+      "spell": 804669,
+      "equals": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 804669,
+      "target": "low14",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "ranger",
+      "metric": "cast_failure",
+      "spell": 804669,
+      "equals": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 804669,
+      "target": "low15",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "ranger",
+      "metric": "cast_failure",
+      "spell": 804669,
+      "equals": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING (#13360): 164004 drops pickpocket loot from table 440",
+      "actor": "ranger",
+      "metric": "free_inventory_slots",
+      "relative_to": "slots_before_low",
+      "max": -1
+    },
+    {
+      "action": "snapshot",
+      "actor": "ranger",
+      "metric": "free_inventory_slots",
+      "save_as": "slots_before_mid"
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 804669,
+      "target": "mid1",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "ranger",
+      "metric": "cast_failure",
+      "spell": 804669,
+      "equals": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 804669,
+      "target": "mid2",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "ranger",
+      "metric": "cast_failure",
+      "spell": 804669,
+      "equals": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 804669,
+      "target": "mid3",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "ranger",
+      "metric": "cast_failure",
+      "spell": 804669,
+      "equals": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 804669,
+      "target": "mid4",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "ranger",
+      "metric": "cast_failure",
+      "spell": 804669,
+      "equals": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 804669,
+      "target": "mid5",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "ranger",
+      "metric": "cast_failure",
+      "spell": 804669,
+      "equals": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 804669,
+      "target": "mid6",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "ranger",
+      "metric": "cast_failure",
+      "spell": 804669,
+      "equals": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 804669,
+      "target": "mid7",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "ranger",
+      "metric": "cast_failure",
+      "spell": 804669,
+      "equals": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 804669,
+      "target": "mid8",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "ranger",
+      "metric": "cast_failure",
+      "spell": 804669,
+      "equals": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 804669,
+      "target": "mid9",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "ranger",
+      "metric": "cast_failure",
+      "spell": 804669,
+      "equals": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 804669,
+      "target": "mid10",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "ranger",
+      "metric": "cast_failure",
+      "spell": 804669,
+      "equals": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 804669,
+      "target": "mid11",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "ranger",
+      "metric": "cast_failure",
+      "spell": 804669,
+      "equals": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 804669,
+      "target": "mid12",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "ranger",
+      "metric": "cast_failure",
+      "spell": 804669,
+      "equals": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 804669,
+      "target": "mid13",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "ranger",
+      "metric": "cast_failure",
+      "spell": 804669,
+      "equals": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 804669,
+      "target": "mid14",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "ranger",
+      "metric": "cast_failure",
+      "spell": 804669,
+      "equals": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 804669,
+      "target": "mid15",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "ranger",
+      "metric": "cast_failure",
+      "spell": 804669,
+      "equals": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING (#13360): 164033 drops pickpocket loot from table 436",
+      "actor": "ranger",
+      "metric": "free_inventory_slots",
+      "relative_to": "slots_before_mid",
+      "max": -1
+    },
+    {
+      "action": "snapshot",
+      "actor": "ranger",
+      "metric": "free_inventory_slots",
+      "save_as": "slots_before_high"
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 804669,
+      "target": "high1",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "ranger",
+      "metric": "cast_failure",
+      "spell": 804669,
+      "equals": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 804669,
+      "target": "high2",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "ranger",
+      "metric": "cast_failure",
+      "spell": 804669,
+      "equals": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 804669,
+      "target": "high3",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "ranger",
+      "metric": "cast_failure",
+      "spell": 804669,
+      "equals": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 804669,
+      "target": "high4",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "ranger",
+      "metric": "cast_failure",
+      "spell": 804669,
+      "equals": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 804669,
+      "target": "high5",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "ranger",
+      "metric": "cast_failure",
+      "spell": 804669,
+      "equals": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 804669,
+      "target": "high6",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "ranger",
+      "metric": "cast_failure",
+      "spell": 804669,
+      "equals": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING (#13360): 164308 drops pickpocket loot from table 2586",
+      "actor": "ranger",
+      "metric": "free_inventory_slots",
+      "relative_to": "slots_before_high",
+      "max": -1
+    }
+  ]
+}
