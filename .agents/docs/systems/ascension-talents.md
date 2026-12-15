@@ -88,9 +88,13 @@ changes invalidate all these records and reset the active slot, preserving purch
 
 When a CoA class character gains a progression rank (`AscensionProgression::Ranks`) that keeps its lower ranks
 active, `AscensionClassService::MoveActionButtonsToGainedRank` moves every button holding exactly the previous
-highest known rank to the new rank: the live bar (resent as `SMSG_ACTION_BUTTONS` state 1, once per progression
-batch), the other slots' records and every stored `.bar.<spec>` history. Deeper ranks and old ranks stay
-(ADR 1708).
+highest known rank to the new rank: the live bar, the other slots' records and every stored `.bar.<spec>` history.
+The bar is resent as `SMSG_ACTION_BUTTONS` state 1 after the rank's learn packet (at the end of a progression
+batch, or from the trainer hook after a purchase). `RankGainMovesActionButtons(RankGainSource)` decides which
+learns count: automatic progression (`SynchronizeProgression`) and Book of Ascension purchases move buttons; a rank
+already listed in `core.ascension_purchased_ranks` (the restore after a specialization or slot switch, at login or
+after a prestige) and a direct GM or harness learn do not. A button on a deeper rank therefore keeps it, also
+through a specialization switch and back (ADR 1708).
 
 These slots use the existing native packets and client spells. They do not implement named loadout requests
 `0x0778`–`0x077A` or the Mystic Enchant profiles also mentioned in the original Tome descriptions.

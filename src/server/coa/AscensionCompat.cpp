@@ -979,6 +979,49 @@ public:
         bool actionButtonsDirty = false;
     };
 
+    enum class RankGainSource : uint8
+    {
+        AutomaticProgression,
+        BookPurchase,
+        OwnedRankRestore,
+        DirectLearn
+    };
+
+    class RankGainSourceScope
+    {
+    public:
+        RankGainSourceScope(Player const* player, RankGainSource source) : _previous(Slot())
+        {
+            Slot() = { player->GetGUID().GetCounter(), source };
+        }
+        ~RankGainSourceScope() { Slot() = _previous; }
+        RankGainSourceScope(RankGainSourceScope const&) = delete;
+        RankGainSourceScope& operator=(RankGainSourceScope const&) = delete;
+
+        static std::optional<RankGainSource> Current(Player const* player)
+        {
+            ScopedSource const& current = Slot();
+            if (!current.guid || current.guid != player->GetGUID().GetCounter())
+                return std::nullopt;
+            return current.source;
+        }
+
+    private:
+        struct ScopedSource
+        {
+            uint32 guid = 0;
+            RankGainSource source = RankGainSource::DirectLearn;
+        };
+
+        static ScopedSource& Slot()
+        {
+            static thread_local ScopedSource slot;
+            return slot;
+        }
+
+        ScopedSource _previous;
+    };
+
     struct DeferredSwitchCompletion
     {
         bool hasFirstActivationLog = false;
@@ -1056,6 +1099,7 @@ public:
       return 0;
 
     ProgressionBatchScope batch(*this, player, false);
+    RankGainSourceScope automaticProgression(player, RankGainSource::AutomaticProgression);
     StorePurchasedRanks(player);
 
     uint32 const activeSpec = GetActiveSpecialization(player);
@@ -3337,9 +3381,42 @@ public:
 
     static constexpr bool GainedRankRewritesStoredSlotBars = true;
 
-    static bool GainedRankMovesActionButtons(Player const* player)
+    static bool RankGainMovesActionButtons(RankGainSource source)
+    {
+        switch (source)
+        {
+            case RankGainSource::AutomaticProgression:
+            case RankGainSource::BookPurchase:
+                return true;
+            case RankGainSource::OwnedRankRestore:
+            case RankGainSource::DirectLearn:
+                return false;
+        }
+        return false;
+    }
+
+    static bool HoldsActionButtons(Player const* player)
     {
         return IsAscensionCustomClass(player) && !AscensionWildcard::IsWildcardHero(player);
+    }
+
+    static bool IsOwnedRank(Player const* player, uint32 rank)
+    {
+        return StoredPurchasedRanks(player).contains(rank);
+    }
+
+    static RankGainSource SourceOfLearnedRank(Player const* player, uint32 rank)
+    {
+        if (IsOwnedRank(player, rank))
+            return RankGainSource::OwnedRankRestore;
+        if (std::optional<RankGainSource> const scoped = RankGainSourceScope::Current(player))
+            return *scoped;
+        return RankGainSource::DirectLearn;
+    }
+
+    static bool IsButtonOnRank(uint32 type, uint32 action, uint32 rank)
+    {
+        return type == ACTION_BUTTON_SPELL && action == rank;
     }
 
     static bool IsProgressionRank(uint32 spellId)
@@ -3379,8 +3456,8 @@ public:
 
         bool moved = false;
         for (auto& buttonAction : slot.Actions)
-            if (ACTION_BUTTON_TYPE(buttonAction.second) == ACTION_BUTTON_SPELL &&
-                ACTION_BUTTON_ACTION(buttonAction.second) == previousRank)
+            if (IsButtonOnRank(ACTION_BUTTON_TYPE(buttonAction.second), ACTION_BUTTON_ACTION(buttonAction.second),
+                               previousRank))
             {
                 buttonAction.second = gainedRank | (uint32(ACTION_BUTTON_SPELL) << 24);
                 moved = true;
@@ -3399,7 +3476,7 @@ public:
         std::size_t const count = std::min<std::size_t>((*values)[0].value, (values->size() - 1) / 2);
         std::vector<uint32> spellIndexes;
         for (std::size_t index = 0; index < count; ++index)
-            if ((*values)[2 * index + 2].value == previousRank)
+            if (IsButtonOnRank(ACTION_BUTTON_SPELL, (*values)[2 * index + 2].value, previousRank))
                 spellIndexes.push_back(uint32(2 * index + 2));
         for (uint32 spellIndex : spellIndexes)
             player->UpdatePlayerSetting(setting, spellIndex, gainedRank);
@@ -3436,7 +3513,7 @@ public:
         for (uint8 button = 0; button < MAX_ACTION_BUTTONS; ++button)
         {
             ActionButton const* action = player->GetActionButton(button);
-            if (action && action->GetType() == ACTION_BUTTON_SPELL && action->GetAction() == previousRank)
+            if (action && IsButtonOnRank(action->GetType(), action->GetAction(), previousRank))
                 liveBarChanged = player->addActionButton(button, gainedRank, ACTION_BUTTON_SPELL) != nullptr ||
                     liveBarChanged;
         }
@@ -3445,6 +3522,59 @@ public:
             MoveStoredBarButtons(player, previousRank, gainedRank);
 
         return liveBarChanged;
+    }
+
+    void ApplyRankGain(Player* player, uint32 gainedRank, RankGainSource source)
+    {
+        if (!HoldsActionButtons(player) || !RankGainMovesActionButtons(source) ||
+            !MoveActionButtonsToGainedRank(player, gainedRank))
+            return;
+
+        if (ActiveBatch* batch = ActiveBatchFor(player))
+            batch->actionButtonsDirty = true;
+        else if (player->IsInWorld())
+            player->SendActionButtons(1);
+    }
+
+    void OnRankLearned(Player* player, uint32 gainedRank)
+    {
+        if (!HoldsActionButtons(player) || !IsProgressionRank(gainedRank))
+            return;
+
+        RankGainSource const source = SourceOfLearnedRank(player, gainedRank);
+        if (source != RankGainSource::DirectLearn)
+        {
+            ApplyRankGain(player, gainedRank, source);
+            return;
+        }
+
+        {
+            std::lock_guard<std::mutex> lock(_stateLock);
+            _unclaimedRankGains[player->GetGUID().GetCounter()].insert(gainedRank);
+        }
+        player->m_Events.AddEventAtOffset([player, gainedRank]()
+        {
+            AscensionClassService& service = Instance();
+            if (service.TakeUnclaimedRankGain(player, gainedRank))
+                service.ApplyRankGain(player, gainedRank, RankGainSource::DirectLearn);
+        }, 1ms);
+    }
+
+    void OnRankPurchased(Player* player, uint32 purchasedRank)
+    {
+        if (TakeUnclaimedRankGain(player, purchasedRank))
+            ApplyRankGain(player, purchasedRank, RankGainSource::BookPurchase);
+    }
+
+    bool TakeUnclaimedRankGain(Player const* player, uint32 rank)
+    {
+        std::lock_guard<std::mutex> lock(_stateLock);
+        auto const itr = _unclaimedRankGains.find(player->GetGUID().GetCounter());
+        if (itr == _unclaimedRankGains.end() || !itr->second.erase(rank))
+            return false;
+        if (itr->second.empty())
+            _unclaimedRankGains.erase(itr);
+        return true;
     }
 
     void ClearSlots(Player* player)
@@ -3577,6 +3707,7 @@ public:
     _proficiencySynchronizations.erase(player->GetGUID().GetCounter());
     _advancementPending.erase(player->GetGUID().GetCounter());
     _advancementSent.erase(player->GetGUID().GetCounter());
+    _unclaimedRankGains.erase(player->GetGUID().GetCounter());
     if (ReceivesClientRequests(player))
       _pendingTalentRequests.erase(player->GetSession()->GetAccountId());
   }
@@ -3858,6 +3989,7 @@ private:
   std::unordered_set<uint32> _proficiencySynchronizations;
   std::unordered_set<uint32> _advancementPending;
   std::unordered_set<uint32> _advancementSent;
+  std::unordered_map<uint32, std::unordered_set<uint32>> _unclaimedRankGains;
   struct TalentRequest
   {
     bool Reset = false;
@@ -11377,14 +11509,7 @@ public:
         service.SynchronizeTaughtAbilities(player);
     }
 
-    if (AscensionClassService::GainedRankMovesActionButtons(player) &&
-        AscensionClassService::MoveActionButtonsToGainedRank(player, spellId))
-    {
-      if (batch)
-        batch->actionButtonsDirty = true;
-      else if (player->IsInWorld())
-        player->SendActionButtons(1);
-    }
+    service.OnRankLearned(player, spellId);
 
     if (service.AffectsTalentReplacements(spellId))
     {
@@ -11407,8 +11532,11 @@ public:
 
     void OnPlayerLearnTrainerSpell(Player* player, Creature*, uint32 spellId) override
     {
-        if (ascensionCompatConfig.GetConfigValue<bool>(AscensionCompatConfig::ENABLED) &&
-            AscensionClassService::Instance().AffectsTalentReplacements(spellId))
+        if (!ascensionCompatConfig.GetConfigValue<bool>(AscensionCompatConfig::ENABLED))
+            return;
+
+        AscensionClassService::Instance().OnRankPurchased(player, spellId);
+        if (AscensionClassService::Instance().AffectsTalentReplacements(spellId))
             AscensionClassService::Instance().SynchronizeTalentReplacements(player);
     }
 
