@@ -105,6 +105,9 @@
       "equals": 1
     },
 
+    { "action": "assert", "label": "The cancelled Precision Shot is no longer casting", "actor": "ranger", "metric": "casting", "equals": 0 },
+    { "action": "assert", "label": "The cancelled Precision Shot dealt no damage", "actor": "ranger", "metric": "spell_damage_count", "spell": 500075, "equals": 0 },
+
     { "action": "reset_cooldown", "actor": "ranger", "spell": 500075 },
     { "action": "set_power", "actor": "ranger", "power": 2, "value": 100 },
     { "action": "set_aura", "actor": "ranger", "spell": 804329, "stacks": 1 },

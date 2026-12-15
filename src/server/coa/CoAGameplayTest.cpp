@@ -5619,6 +5619,24 @@ private:
                 return 0;
             return std::next(options.begin(), index)->second.Message == step.get<std::string>("text");
         }
+        if (metric == "skinning_loot_chance")
+        {
+            LootTemplate const* skinning = LootTemplates_Skinning.GetLootFor(step.get<uint32>("entry"));
+            if (!skinning)
+                return -1;
+            std::vector<LootStoreItem const*> rows;
+            skinning->CollectItems(rows, 0, LOOT_MODE_DEFAULT);
+            uint32 const item = step.get<uint32>("item");
+            double chance = -1;
+            for (LootStoreItem const* row : rows)
+                if (row->itemid == item)
+                {
+                    if (chance >= 0)
+                        return -1;
+                    chance = row->chance;
+                }
+            return chance;
+        }
         if (metric == "loot_received")
             return _actors.at(step.get<std::string>("actor")).lootReceived;
         if (metric == "loot_source_entry")
@@ -10257,48 +10275,52 @@ private:
         }
         else if (action == "collect_loot")
         {
-            Item* container = player->GetItemByGuid(player->GetLootGUID());
-            Require(container && !container->loot.items.empty(), "No open item loot");
+            ObjectGuid const guid = player->GetLootGUID();
+            Item* container = player->GetItemByGuid(guid);
             if (step.get<bool>("all", false))
             {
+                Loot* window = container ? &container->loot : nullptr;
+                Creature* corpse = nullptr;
+                if (auto target = step.get_optional<std::string>("target"))
+                {
+                    corpse = GetUnit(*target)->ToCreature();
+                    Require(corpse && !corpse->IsAlive(), "Loot target must be a creature corpse");
+                    Require(guid == corpse->GetGUID() || (!guid && corpse->loot.isLooted()),
+                        "Corpse loot is not open");
+                    window = &corpse->loot;
+                }
+                Require(window != nullptr, "No open loot");
                 uint32 collected = 0;
                 uint32 received = 0;
-                for (uint8 slot = 0; slot < container->loot.items.size(); ++slot)
+                for (uint32 slot = 0; slot < window->items.size(); ++slot)
                 {
-                    LootItem const& loot = container->loot.items[slot];
-                    bool looted = loot.is_looted;
-                    for (QuestItemMap const* map : { &container->loot.GetPlayerFFAItems(),
-                        &container->loot.GetPlayerNonQuestNonFFAConditionalItems() })
-                        if (auto own = map->find(player->GetGUID()); own != map->end())
-                            for (QuestItem const& item : *own->second)
-                                if (item.index == slot)
-                                    looted = item.is_looted;
-                    if (looted || !loot.count || !loot.AllowedForPlayer(player, container->GetGUID()))
+                    LootItem const* loot = window->LootItemInSlot(slot, player);
+                    if (!loot || !loot->count || !loot->AllowedForPlayer(player, guid))
                         continue;
-                    uint32 const entry = loot.itemid;
-                    uint32 const expected = loot.count;
+                    uint32 const entry = loot->itemid;
+                    uint32 const expected = loot->count;
                     ItemPosCountVec dest;
                     if (player->CanStoreNewItem(NULL_BAG, NULL_SLOT, dest, entry, expected) ==
                         EQUIP_ERR_CANT_CARRY_MORE_OF_THIS)
                         continue;
                     uint32 const before = player->GetItemCount(entry);
                     WorldPacket request(CMSG_AUTOSTORE_LOOT_ITEM, 1);
-                    request << slot;
+                    request << uint8(slot);
                     player->GetSession()->HandleAutostoreLootItemOpcode(request);
                     Require(player->GetItemCount(entry) == before + expected, "Loot did not reach the player's inventory");
                     received += expected;
                     ++collected;
-                    container = player->GetItemByGuid(player->GetLootGUID());
-                    if (!container)
+                    if (player->GetLootGUID() != guid)
                         break;
                 }
-                Require(collected > 0, "No loot slot was available");
+                Require(corpse || collected > 0, "No loot slot was available");
                 _actors.at(id).lootReceived = received;
                 record.put("collected", collected);
                 record.put("received", received);
             }
             else
             {
+                Require(container && !container->loot.items.empty(), "No open item loot");
                 LootItem const& loot = container->loot.items.front();
                 Require(!loot.is_looted && loot.count, "First loot slot is unavailable");
                 uint32 entry = loot.itemid;

@@ -59,6 +59,7 @@
     { "action": "cast", "label": "First Falconstrike after 5 Quick Shots", "actor": "ranger", "spell": 806443, "target": "enemy", "ignore_gcd": true },
     { "action": "assert", "actor": "ranger", "metric": "cast_failure", "spell": 806443, "equals": 0 },
     { "action": "assert", "actor": "ranger", "metric": "spell_cast_count", "spell": 520588, "equals": 1, "within_ms": 2000 },
+    { "action": "assert", "actor": "ranger", "metric": "owned_creature_count", "entry": 50393, "equals": 1 },
     {
       "action": "assert",
       "label": "DISCRIMINATING: Falconstrike 806443 leaves zero cooldown",
@@ -84,6 +85,7 @@
     { "action": "cast", "label": "DISCRIMINATING: Second Falconstrike fires immediately without 6s lockout", "actor": "ranger", "spell": 806443, "target": "enemy", "ignore_gcd": true },
     { "action": "assert", "actor": "ranger", "metric": "cast_failure", "spell": 806443, "equals": 0 },
     { "action": "assert", "actor": "ranger", "metric": "spell_cast_count", "spell": 520588, "equals": 2, "within_ms": 2000 },
+    { "action": "assert", "actor": "ranger", "metric": "owned_creature_count", "entry": 50393, "equals": 2 },
     { "action": "assert", "label": "CONTRACT: client never blocked the second Falconstrike", "actor": "ranger", "metric": "client_cooldown_blocked_casts", "spell": 806443, "equals": 0 }
   ]
 }

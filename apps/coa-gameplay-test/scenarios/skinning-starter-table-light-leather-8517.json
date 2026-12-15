@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "Starter skinning table 100001 drops Light Leather instead of Light Hide (#8517)",
-  "contract": "skinning_loot_template Entry 100001 (0-10 beasts) previously held item 783 (Light Hide) instead of item 2318 (Light Leather) alongside 2934 (Ruined Leather Scraps). Skinning 35 dynamically summoned beasts (entry 15274) using table 100001 (on a non-Bushcraft character to avoid Crude Leather interference) must yield Light Leather (2318) and Ruined Leather Scraps (2934) with zero Light Hide (783).",
+  "contract": "Starter skinning table 100001 contains 20% Light Leather (2318) and 80% Ruined Leather Scraps (2934) instead of Light Hide (783). Verify the configured chances directly. Skinning 35 Mana Wyrms (15274) on a non-Bushcraft character must yield one of the two valid items per corpse, with zero Light Hide in each skinning window.",
   "timeout_ms": 180000,
   "players": [
     {
@@ -15,6 +15,8 @@
   ],
   "creatures": [],
   "steps": [
+    { "action": "assert", "actor": "skinner", "metric": "skinning_loot_chance", "entry": 100001, "item": 2318, "equals": 20 },
+    { "action": "assert", "actor": "skinner", "metric": "skinning_loot_chance", "entry": 100001, "item": 2934, "equals": 80 },
     {
       "action": "wait",
       "label": "Let spawn AI settle",
@@ -118,9 +120,10 @@
       "action": "assert",
       "actor": "skinner",
       "metric": "loot_count",
-      "min": 1,
+      "equals": 1,
       "within_ms": 4000
     },
+    { "action": "assert", "actor": "skinner", "metric": "loot_count", "item": 783, "equals": 0 },
     {
       "action": "loot_slot",
       "actor": "skinner",
@@ -189,9 +192,10 @@
       "action": "assert",
       "actor": "skinner",
       "metric": "loot_count",
-      "min": 1,
+      "equals": 1,
       "within_ms": 4000
     },
+    { "action": "assert", "actor": "skinner", "metric": "loot_count", "item": 783, "equals": 0 },
     {
       "action": "loot_slot",
       "actor": "skinner",
@@ -260,9 +264,10 @@
       "action": "assert",
       "actor": "skinner",
       "metric": "loot_count",
-      "min": 1,
+      "equals": 1,
       "within_ms": 4000
     },
+    { "action": "assert", "actor": "skinner", "metric": "loot_count", "item": 783, "equals": 0 },
     {
       "action": "loot_slot",
       "actor": "skinner",
@@ -331,9 +336,10 @@
       "action": "assert",
       "actor": "skinner",
       "metric": "loot_count",
-      "min": 1,
+      "equals": 1,
       "within_ms": 4000
     },
+    { "action": "assert", "actor": "skinner", "metric": "loot_count", "item": 783, "equals": 0 },
     {
       "action": "loot_slot",
       "actor": "skinner",
@@ -402,9 +408,10 @@
       "action": "assert",
       "actor": "skinner",
       "metric": "loot_count",
-      "min": 1,
+      "equals": 1,
       "within_ms": 4000
     },
+    { "action": "assert", "actor": "skinner", "metric": "loot_count", "item": 783, "equals": 0 },
     {
       "action": "loot_slot",
       "actor": "skinner",
@@ -473,9 +480,10 @@
       "action": "assert",
       "actor": "skinner",
       "metric": "loot_count",
-      "min": 1,
+      "equals": 1,
       "within_ms": 4000
     },
+    { "action": "assert", "actor": "skinner", "metric": "loot_count", "item": 783, "equals": 0 },
     {
       "action": "loot_slot",
       "actor": "skinner",
@@ -544,9 +552,10 @@
       "action": "assert",
       "actor": "skinner",
       "metric": "loot_count",
-      "min": 1,
+      "equals": 1,
       "within_ms": 4000
     },
+    { "action": "assert", "actor": "skinner", "metric": "loot_count", "item": 783, "equals": 0 },
     {
       "action": "loot_slot",
       "actor": "skinner",
@@ -615,9 +624,10 @@
       "action": "assert",
       "actor": "skinner",
       "metric": "loot_count",
-      "min": 1,
+      "equals": 1,
       "within_ms": 4000
     },
+    { "action": "assert", "actor": "skinner", "metric": "loot_count", "item": 783, "equals": 0 },
     {
       "action": "loot_slot",
       "actor": "skinner",
@@ -686,9 +696,10 @@
       "action": "assert",
       "actor": "skinner",
       "metric": "loot_count",
-      "min": 1,
+      "equals": 1,
       "within_ms": 4000
     },
+    { "action": "assert", "actor": "skinner", "metric": "loot_count", "item": 783, "equals": 0 },
     {
       "action": "loot_slot",
       "actor": "skinner",
@@ -757,9 +768,10 @@
       "action": "assert",
       "actor": "skinner",
       "metric": "loot_count",
-      "min": 1,
+      "equals": 1,
       "within_ms": 4000
     },
+    { "action": "assert", "actor": "skinner", "metric": "loot_count", "item": 783, "equals": 0 },
     {
       "action": "loot_slot",
       "actor": "skinner",
@@ -828,9 +840,10 @@
       "action": "assert",
       "actor": "skinner",
       "metric": "loot_count",
-      "min": 1,
+      "equals": 1,
       "within_ms": 4000
     },
+    { "action": "assert", "actor": "skinner", "metric": "loot_count", "item": 783, "equals": 0 },
     {
       "action": "loot_slot",
       "actor": "skinner",
@@ -899,9 +912,10 @@
       "action": "assert",
       "actor": "skinner",
       "metric": "loot_count",
-      "min": 1,
+      "equals": 1,
       "within_ms": 4000
     },
+    { "action": "assert", "actor": "skinner", "metric": "loot_count", "item": 783, "equals": 0 },
     {
       "action": "loot_slot",
       "actor": "skinner",
@@ -970,9 +984,10 @@
       "action": "assert",
       "actor": "skinner",
       "metric": "loot_count",
-      "min": 1,
+      "equals": 1,
       "within_ms": 4000
     },
+    { "action": "assert", "actor": "skinner", "metric": "loot_count", "item": 783, "equals": 0 },
     {
       "action": "loot_slot",
       "actor": "skinner",
@@ -1041,9 +1056,10 @@
       "action": "assert",
       "actor": "skinner",
       "metric": "loot_count",
-      "min": 1,
+      "equals": 1,
       "within_ms": 4000
     },
+    { "action": "assert", "actor": "skinner", "metric": "loot_count", "item": 783, "equals": 0 },
     {
       "action": "loot_slot",
       "actor": "skinner",
@@ -1112,9 +1128,10 @@
       "action": "assert",
       "actor": "skinner",
       "metric": "loot_count",
-      "min": 1,
+      "equals": 1,
       "within_ms": 4000
     },
+    { "action": "assert", "actor": "skinner", "metric": "loot_count", "item": 783, "equals": 0 },
     {
       "action": "loot_slot",
       "actor": "skinner",
@@ -1183,9 +1200,10 @@
       "action": "assert",
       "actor": "skinner",
       "metric": "loot_count",
-      "min": 1,
+      "equals": 1,
       "within_ms": 4000
     },
+    { "action": "assert", "actor": "skinner", "metric": "loot_count", "item": 783, "equals": 0 },
     {
       "action": "loot_slot",
       "actor": "skinner",
@@ -1254,9 +1272,10 @@
       "action": "assert",
       "actor": "skinner",
       "metric": "loot_count",
-      "min": 1,
+      "equals": 1,
       "within_ms": 4000
     },
+    { "action": "assert", "actor": "skinner", "metric": "loot_count", "item": 783, "equals": 0 },
     {
       "action": "loot_slot",
       "actor": "skinner",
@@ -1325,9 +1344,10 @@
       "action": "assert",
       "actor": "skinner",
       "metric": "loot_count",
-      "min": 1,
+      "equals": 1,
       "within_ms": 4000
     },
+    { "action": "assert", "actor": "skinner", "metric": "loot_count", "item": 783, "equals": 0 },
     {
       "action": "loot_slot",
       "actor": "skinner",
@@ -1396,9 +1416,10 @@
       "action": "assert",
       "actor": "skinner",
       "metric": "loot_count",
-      "min": 1,
+      "equals": 1,
       "within_ms": 4000
     },
+    { "action": "assert", "actor": "skinner", "metric": "loot_count", "item": 783, "equals": 0 },
     {
       "action": "loot_slot",
       "actor": "skinner",
@@ -1467,9 +1488,10 @@
       "action": "assert",
       "actor": "skinner",
       "metric": "loot_count",
-      "min": 1,
+      "equals": 1,
       "within_ms": 4000
     },
+    { "action": "assert", "actor": "skinner", "metric": "loot_count", "item": 783, "equals": 0 },
     {
       "action": "loot_slot",
       "actor": "skinner",
@@ -1538,9 +1560,10 @@
       "action": "assert",
       "actor": "skinner",
       "metric": "loot_count",
-      "min": 1,
+      "equals": 1,
       "within_ms": 4000
     },
+    { "action": "assert", "actor": "skinner", "metric": "loot_count", "item": 783, "equals": 0 },
     {
       "action": "loot_slot",
       "actor": "skinner",
@@ -1609,9 +1632,10 @@
       "action": "assert",
       "actor": "skinner",
       "metric": "loot_count",
-      "min": 1,
+      "equals": 1,
       "within_ms": 4000
     },
+    { "action": "assert", "actor": "skinner", "metric": "loot_count", "item": 783, "equals": 0 },
     {
       "action": "loot_slot",
       "actor": "skinner",
@@ -1680,9 +1704,10 @@
       "action": "assert",
       "actor": "skinner",
       "metric": "loot_count",
-      "min": 1,
+      "equals": 1,
       "within_ms": 4000
     },
+    { "action": "assert", "actor": "skinner", "metric": "loot_count", "item": 783, "equals": 0 },
     {
       "action": "loot_slot",
       "actor": "skinner",
@@ -1751,9 +1776,10 @@
       "action": "assert",
       "actor": "skinner",
       "metric": "loot_count",
-      "min": 1,
+      "equals": 1,
       "within_ms": 4000
     },
+    { "action": "assert", "actor": "skinner", "metric": "loot_count", "item": 783, "equals": 0 },
     {
       "action": "loot_slot",
       "actor": "skinner",
@@ -1822,9 +1848,10 @@
       "action": "assert",
       "actor": "skinner",
       "metric": "loot_count",
-      "min": 1,
+      "equals": 1,
       "within_ms": 4000
     },
+    { "action": "assert", "actor": "skinner", "metric": "loot_count", "item": 783, "equals": 0 },
     {
       "action": "loot_slot",
       "actor": "skinner",
@@ -1893,9 +1920,10 @@
       "action": "assert",
       "actor": "skinner",
       "metric": "loot_count",
-      "min": 1,
+      "equals": 1,
       "within_ms": 4000
     },
+    { "action": "assert", "actor": "skinner", "metric": "loot_count", "item": 783, "equals": 0 },
     {
       "action": "loot_slot",
       "actor": "skinner",
@@ -1964,9 +1992,10 @@
       "action": "assert",
       "actor": "skinner",
       "metric": "loot_count",
-      "min": 1,
+      "equals": 1,
       "within_ms": 4000
     },
+    { "action": "assert", "actor": "skinner", "metric": "loot_count", "item": 783, "equals": 0 },
     {
       "action": "loot_slot",
       "actor": "skinner",
@@ -2035,9 +2064,10 @@
       "action": "assert",
       "actor": "skinner",
       "metric": "loot_count",
-      "min": 1,
+      "equals": 1,
       "within_ms": 4000
     },
+    { "action": "assert", "actor": "skinner", "metric": "loot_count", "item": 783, "equals": 0 },
     {
       "action": "loot_slot",
       "actor": "skinner",
@@ -2106,9 +2136,10 @@
       "action": "assert",
       "actor": "skinner",
       "metric": "loot_count",
-      "min": 1,
+      "equals": 1,
       "within_ms": 4000
     },
+    { "action": "assert", "actor": "skinner", "metric": "loot_count", "item": 783, "equals": 0 },
     {
       "action": "loot_slot",
       "actor": "skinner",
@@ -2177,9 +2208,10 @@
       "action": "assert",
       "actor": "skinner",
       "metric": "loot_count",
-      "min": 1,
+      "equals": 1,
       "within_ms": 4000
     },
+    { "action": "assert", "actor": "skinner", "metric": "loot_count", "item": 783, "equals": 0 },
     {
       "action": "loot_slot",
       "actor": "skinner",
@@ -2248,9 +2280,10 @@
       "action": "assert",
       "actor": "skinner",
       "metric": "loot_count",
-      "min": 1,
+      "equals": 1,
       "within_ms": 4000
     },
+    { "action": "assert", "actor": "skinner", "metric": "loot_count", "item": 783, "equals": 0 },
     {
       "action": "loot_slot",
       "actor": "skinner",
@@ -2319,9 +2352,10 @@
       "action": "assert",
       "actor": "skinner",
       "metric": "loot_count",
-      "min": 1,
+      "equals": 1,
       "within_ms": 4000
     },
+    { "action": "assert", "actor": "skinner", "metric": "loot_count", "item": 783, "equals": 0 },
     {
       "action": "loot_slot",
       "actor": "skinner",
@@ -2390,9 +2424,10 @@
       "action": "assert",
       "actor": "skinner",
       "metric": "loot_count",
-      "min": 1,
+      "equals": 1,
       "within_ms": 4000
     },
+    { "action": "assert", "actor": "skinner", "metric": "loot_count", "item": 783, "equals": 0 },
     {
       "action": "loot_slot",
       "actor": "skinner",
@@ -2461,9 +2496,10 @@
       "action": "assert",
       "actor": "skinner",
       "metric": "loot_count",
-      "min": 1,
+      "equals": 1,
       "within_ms": 4000
     },
+    { "action": "assert", "actor": "skinner", "metric": "loot_count", "item": 783, "equals": 0 },
     {
       "action": "loot_slot",
       "actor": "skinner",
@@ -2532,9 +2568,10 @@
       "action": "assert",
       "actor": "skinner",
       "metric": "loot_count",
-      "min": 1,
+      "equals": 1,
       "within_ms": 4000
     },
+    { "action": "assert", "actor": "skinner", "metric": "loot_count", "item": 783, "equals": 0 },
     {
       "action": "loot_slot",
       "actor": "skinner",
@@ -2546,27 +2583,11 @@
     },
     {
       "action": "assert",
-      "label": "DISCRIMINATING (#8517): Light Leather 2318 drops from table 100001",
+      "label": "Skinning yielded one valid drop from each corpse",
       "actor": "skinner",
       "metric": "item_count",
-      "item": 2318,
-      "min": 1
-    },
-    {
-      "action": "assert",
-      "label": "Ruined Leather Scraps 2934 still drops from table 100001",
-      "actor": "skinner",
-      "metric": "item_count",
-      "item": 2934,
-      "min": 1
-    },
-    {
-      "action": "assert",
-      "label": "DISCRIMINATING (#8517): Light Hide 783 never drops from table 100001",
-      "actor": "skinner",
-      "metric": "item_count",
-      "item": 783,
-      "equals": 0
+      "items": [2318, 2934],
+      "equals": 35
     }
   ]
 }
