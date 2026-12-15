@@ -43,7 +43,7 @@ to 1658.
 | [0033](0033-pyromancer-burning-crescendo-reaches-the-phoenix-egg-only.md) | Burning Crescendo reaches the Phoenix Egg only | accepted; server fix F33 |
 | [0034](0034-pyromancer-fueling-the-fire-belongs-to-the-summon-owner.md) | Fueling the Fire belongs to the summon's owner | accepted; server fix F34 |
 | [0035](0035-pyromancer-supernova-holds-its-channel-on-a-lone-immune-or-resistant-enemy.md) | Supernova holds its channel on a lone immune or resistant enemy | accepted; server fix F35 |
-| [0036](0036-pyromancer-dormant-phoenix-heal-is-never-critical.md) | Dormant Phoenix heal is never critical | accepted; server fix F36 |
+| [0036](0036-pyromancer-dormant-phoenix-heal-is-never-critical.md) | Dormant Phoenix heal is never critical | accepted; server fix F36 (the Phoenix casts 706856 since 0054) |
 | [0037](0037-pyromancer-flame-step-hits-once-at-the-cast-in-its-dbc-cone.md) | Flame Step hits once, at the cast, in its DBC cone | accepted; server fix F37 |
 | [0038](0038-pyromancer-shielded-by-flames-spirit-share.md) | Shielded by Flames adds 30% of the caster's Spirit | accepted; server fix F18 (Q-py-7 A) |
 | [0039](0039-pyromancer-an-ember-generated-at-the-cap-still-counts.md) | An Ember generated at the cap still counts | accepted; server fix F39 |

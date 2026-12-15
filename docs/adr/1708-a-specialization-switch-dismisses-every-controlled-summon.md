@@ -40,5 +40,11 @@
   Book up and used it afterwards now summon it again after the switch.
 - Every caller of `SwitchSpecialization` that takes the real-switch path gets the same removal, including the talent
   upload switch and `SwitchAscensionSpecialization`.
+- `RemoveAllControlled` does more than unsummon, as in stock `Player::ActivateSpec`. It first calls
+  `Player::StopCastingCharm`: the player exits a vehicle it drives (a switch made on a flying quest vehicle ejects it
+  where it is), a puppet is unsummoned, and the charm and possess auras on the charmed unit go. It then releases
+  every other unit the player charms (`RemoveCharmAuras`). Companion pets (SummonProperties Type 5, minions that
+  `Minion::InitStats` adds through `Unit::SetMinion`) and utility minions such as the Book of Descension are
+  dismissed with the combat summons.
 - Reactive states are not cleared on a switch, unlike the two precedents.
 - Regression: gameplay scenario `pyromancer-specialization-switch-dismisses-phoenix-14471`.

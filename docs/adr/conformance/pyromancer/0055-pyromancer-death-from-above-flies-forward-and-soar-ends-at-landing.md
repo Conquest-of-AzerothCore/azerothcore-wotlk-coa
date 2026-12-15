@@ -60,11 +60,13 @@ The first option, in the class's own files:
   A Soar that arrives after the landing is refused, so a flight shorter than Soar's 500 ms delay (an obstacle within
   8.75 yd) leaves no Soar and drops no area.
 - Removing Soar at landing is not an expiry, so ADR 0011's expiry hook leaves each area its own 10 s. The hook stays
-  for a Soar that reaches its 10 s without a flight, which no cast does.
+  for a Soar that reaches its 10 s without a flight: one cast by a unit that is not a Pyromancer player (no flight
+  and no landing gate), or, if the server restores it, a Soar saved by an instant logout in mid-flight.
 
 Expected on open ground, derived from the DBC and the two values: areas drop 0.5, 1.0 and 1.5 s after the cast (Soar's
-0, 0.5 and 1.0 s) and at 2.0 s when Soar's tick comes before the landing poll: 3 or 4 areas, 8.75, 17.5, 26.25 (35) yd
-along the flight; the last ends at most about 12.05 s after the cast. A target holds one application of 520403 per
+0, 0.5 and 1.0 s) and at 2.0 s when Soar's tick comes before the landing poll: 3 or 4 areas, dropped while the caster
+is 8.75, 17.5, 26.25 (35) yd along the flight and centred 2 yd behind it, at 6.75, 15.5, 24.25 (33) yd; the last ends
+at most about 12.05 s after the cast. A target holds one application of 520403 per
 caster at a time (`Aura::CanStackWith`, `Aura::UpdateTargetMap`), so an enemy 3 yd ahead is ticked by the first area
 (1.5 to 10.5 s) and maybe once more by the second: 9 to 11 ticks, the same window ADR 0011 measured.
 
