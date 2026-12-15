@@ -1099,7 +1099,7 @@ public:
       return 0;
 
     ProgressionBatchScope batch(*this, player, false);
-    RankGainSourceScope automaticProgression(player, RankGainSource::AutomaticProgression);
+    RankGainSourceScope automaticProgressionSource(player, RankGainSource::AutomaticProgression);
     StorePurchasedRanks(player);
 
     uint32 const activeSpec = GetActiveSpecialization(player);
