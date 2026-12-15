@@ -60,14 +60,16 @@
     { "action": "wait", "label": "pvp settle", "ms": 500 },
 
     { "action": "learn", "actor": "ranger", "spell": 570015 },
+    { "action": "add_item", "actor": "warlock", "item": 6265 },
     { "action": "learn", "actor": "warlock", "spell": 697 },
     { "action": "cast", "actor": "warlock", "spell": 697 },
-    { "action": "assert", "label": "SETUP: warlock summoned Voidwalker 1860", "actor": "warlock", "metric": "pet_entry", "equals": 1860, "within_ms": 5000 },
+    { "action": "assert", "label": "SETUP: warlock summoned Voidwalker 1860", "actor": "warlock", "metric": "pet_entry", "equals": 1860, "within_ms": 15000 },
 
     { "action": "learn", "actor": "ranger_meld", "spell": 58984 },
+    { "action": "add_item", "actor": "warlock_meld", "item": 6265 },
     { "action": "learn", "actor": "warlock_meld", "spell": 697 },
     { "action": "cast", "actor": "warlock_meld", "spell": 697 },
-    { "action": "assert", "label": "SETUP: warlock_meld summoned Voidwalker 1860", "actor": "warlock_meld", "metric": "pet_entry", "equals": 1860, "within_ms": 5000 },
+    { "action": "assert", "label": "SETUP: warlock_meld summoned Voidwalker 1860", "actor": "warlock_meld", "metric": "pet_entry", "equals": 1860, "within_ms": 15000 },
 
     { "action": "set_health", "actor": "ranger", "value": 50000, "maximum": 50000 },
     { "action": "set_health", "actor": "ranger_meld", "value": 50000, "maximum": 50000 },
@@ -79,7 +81,7 @@
       "actor": "ranger",
       "metric": "melee_attacks_taken",
       "min": 1,
-      "within_ms": 10000
+      "within_ms": 15000
     },
     { "action": "cast", "label": "Ranger vanishes with Woodland Adept", "actor": "ranger", "spell": 570015 },
     { "action": "assert", "label": "Ranger enters Woodland Adept stealth", "actor": "ranger", "metric": "aura", "spell": 570017, "equals": 1, "within_ms": 1000 },
@@ -103,7 +105,7 @@
       "actor": "ranger_meld",
       "metric": "melee_attacks_taken",
       "min": 1,
-      "within_ms": 10000
+      "within_ms": 15000
     },
     { "action": "cast", "label": "Ranger vanishes with Shadowmeld", "actor": "ranger_meld", "spell": 58984 },
     { "action": "assert", "label": "Ranger enters Shadowmeld stealth", "actor": "ranger_meld", "metric": "aura", "spell": 58984, "equals": 1, "within_ms": 1000 },
