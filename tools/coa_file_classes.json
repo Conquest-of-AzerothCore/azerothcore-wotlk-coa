@@ -481,6 +481,7 @@
     "src/server/coa/CoAFishingEvents.h": "fishing events: giant fish loot, fishing pools and hostile spawns on catches",
     "src/server/coa/CoAFishingEventsPolicy.h": "fishing events: giant fish loot, fishing pools and hostile spawns on catches",
     "src/server/coa/CoAGreenchRules.h": "Winter Veil world boss The Abominable Greench; no class mechanics",
+    "src/server/coa/CoAGrumpus.cpp": "Winter Veil world boss Grumpus; no class mechanics",
     "src/server/coa/CoAOtherSideDrakmath.cpp": "encounter scripts of one dungeon's creatures, spells and doors",
     "src/server/coa/CoAOtherSideEmbryo.cpp": "encounter scripts of one dungeon's creatures, spells and doors",
     "src/server/coa/CoAOtherSideMuzah.cpp": "encounter scripts of one dungeon's creatures, spells and doors",
