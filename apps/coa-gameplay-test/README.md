@@ -1237,7 +1237,7 @@ charmer holds the player (`Unit::IsCharmed`), else 0.
 `private_instance` checks membership in a scripted private map such as Manastorm.
 `dynamic_object` checks for the player's ground effect with the specified `spell`.
 `dynamic_object_count` counts the player's live ground effects with that `spell`, so overlapping casts can be
-told apart.
+told apart; with `caster` (a scenario unit) it counts that unit's ground effects within the player's grid instead.
 `dynamic_object_duration_ms` measures its remaining duration, or zero when absent.
 `dynamic_object_height` reads how far, in yards, the player's oldest ground effect with that `spell` sits above
 the map's top terrain/collision height at its X/Y; it fails when no such ground effect exists.

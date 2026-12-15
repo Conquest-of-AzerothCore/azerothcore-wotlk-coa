@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "Winter Veil Greench: Blizzard zones tick for 20% of max health every second for 8 seconds",
-  "contract": "Design phase 1 (Pitho 12-14): while the sleigh is in the air, every 8 seconds the Greench drops a Blizzard (9426016) under 3 to 5 players who are not tanking, so at most five are up at once. Each Blizzard lasts 8 seconds; a player standing in it takes 20% of their max health per tick, once a second, and the first tick comes one second after it appears. Spell damage tuning stays at 100%, so a noncritical tick on a 1,000,000-health player is 200,000.",
+  "contract": "Design phase 1 (Pitho 12-14): while the sleigh is in the air, every 8 seconds the Greench drops a Blizzard (9426016) under 3 to 5 players who are not tanking, so at most five are up at once. Each Blizzard lasts 8 seconds; a player standing in it takes 20% of their max health per tick, once a second, and the first tick comes one second after it appears. Spell damage tuning stays at 100%, so a noncritical tick on a 1,000,000-health player is 200,000. When the Greench resets, his Blizzard zones go with him: none is left on the ground.",
   "timeout_ms": 90000,
   "location": {
     "map": 1,
@@ -104,7 +104,8 @@
       "periodic": true,
       "critical": false,
       "min": 1,
-      "within_ms": 3000
+      "within_ms": 3000,
+      "target": "p2"
     },
     {
       "action": "assert",
@@ -116,7 +117,114 @@
       "periodic": true,
       "critical": false,
       "min": 199000,
-      "max": 200000
+      "max": 200000,
+      "target": "p2"
+    },
+    {
+      "action": "assert",
+      "actor": "p2",
+      "label": "CONTROL: the Greench's Blizzard zone is on the ground",
+      "metric": "dynamic_object_count",
+      "spell": 9426016,
+      "caster": "greench",
+      "min": 1
+    },
+    {
+      "action": "relocate",
+      "actor": "p1",
+      "dx": 20
+    },
+    {
+      "action": "relocate",
+      "actor": "p2",
+      "dx": 20
+    },
+    {
+      "action": "relocate",
+      "actor": "p1",
+      "dx": 20
+    },
+    {
+      "action": "relocate",
+      "actor": "p2",
+      "dx": 20
+    },
+    {
+      "action": "relocate",
+      "actor": "p1",
+      "dx": 20
+    },
+    {
+      "action": "relocate",
+      "actor": "p2",
+      "dx": 20
+    },
+    {
+      "action": "relocate",
+      "actor": "p1",
+      "dx": 20
+    },
+    {
+      "action": "relocate",
+      "actor": "p2",
+      "dx": 20
+    },
+    {
+      "action": "relocate",
+      "actor": "p1",
+      "dx": 20
+    },
+    {
+      "action": "relocate",
+      "actor": "p2",
+      "dx": 20
+    },
+    {
+      "action": "relocate",
+      "actor": "p1",
+      "dx": 20
+    },
+    {
+      "action": "relocate",
+      "actor": "p2",
+      "dx": 20
+    },
+    {
+      "action": "relocate",
+      "actor": "p1",
+      "dx": 20
+    },
+    {
+      "action": "relocate",
+      "actor": "p2",
+      "dx": 20
+    },
+    {
+      "action": "relocate",
+      "actor": "p1",
+      "dx": 20
+    },
+    {
+      "action": "relocate",
+      "actor": "p2",
+      "dx": 20
+    },
+    {
+      "action": "assert",
+      "actor": "greench",
+      "label": "CONTROL: with the raid 160 yards away the Greench resets",
+      "metric": "combat",
+      "equals": 0,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "actor": "p2",
+      "label": "DISCRIMINATING: the reset removes the Greench's Blizzard zones",
+      "metric": "dynamic_object_count",
+      "spell": 9426016,
+      "caster": "greench",
+      "equals": 0
     }
   ]
 }

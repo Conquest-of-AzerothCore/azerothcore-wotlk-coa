@@ -63,6 +63,14 @@ TEST(GreenchRules, MechanicCountGrowsWithPlayers)
     EXPECT_EQ(CoAGreench::MechanicCount(3, 4, 5), 3u);
 }
 
+TEST(GreenchRules, BlizzardZonesStopAtFive)
+{
+    EXPECT_EQ(CoAGreench::BlizzardZones(10), 3u);
+    EXPECT_EQ(CoAGreench::BlizzardZones(20), 5u);
+    EXPECT_EQ(CoAGreench::BlizzardZones(25), 5u);
+    EXPECT_EQ(CoAGreench::BlizzardZones(40), 5u);
+}
+
 TEST(GreenchRules, EligibleNeedsLevelSixtyAndAHit)
 {
     EXPECT_TRUE(CoAGreench::IsEligible(60, true, CoAGreench::WinterspringZone));
