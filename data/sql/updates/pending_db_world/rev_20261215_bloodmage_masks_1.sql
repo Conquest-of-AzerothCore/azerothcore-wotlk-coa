@@ -23,7 +23,7 @@
 -- named per spell. Non-enUS strings are NULL so the loader keeps the file values.
 --
 -- 92113 Unchained ("Your damaging Mortal Form spells can now be cast while moving."): the moving
--- gate is aura 313 from trigger 807528 Accursed (Unit::CanCastSpellWhileMoving, Unit.cpp:5231).
+-- gate is aura 313 from trigger 807528 Accursed (Unit::CanCastSpellWhileMoving, Unit.cpp:5216).
 -- DBC E0 mask [538968064,8192,3223322880] covers Bloodmoon Blast (0,8192,0), Scarlet Delirium
 -- (0,0,256), Veinburst (2097408,0,0) and Torment (0,0,2097152) but neither 6 s cast it names:
 -- Valanar's Vengeance ranks 560315/561027-561029/572793-572795 (262144,0,0, cast idx 171) nor
@@ -31,8 +31,9 @@
 -- re-checked raw-hex against run/data/dbc (IsAffected OR-semantics, SpellInfo.cpp:1469); the
 -- (393216,0,0) pair matches exactly these 13 family-26 spells, no remainder. Table A_1
 -- 538968064 -> 539361280 (+262144 Vengeance bit +131072 Calamity bit; Calamity is the same
--- tooltip sentence and the audit's suspected same-gap, confirmed here raw-hex). Conformance
--- bloodmage.json:32164 claims Tab-26 spells cannot co-own Accursed 92113 (spec exclusivity);
+-- tooltip sentence and the audit's suspected same-gap, confirmed here raw-hex). The
+-- bloodmage.json 92113 Unchained moving-cast record claims Tab-26 spells cannot co-own
+-- Accursed 92113 (spec exclusivity); DISAGREEMENT RECORDED in findings, and
 -- the widening is zero-risk either way (13 exact ranks, nothing else carries these bits) and
 -- correct under the tooltip-literal reading. Bloodmoon Blast stays covered (regression arm);
 -- Dark Liturgy (heal, e.g. 501623 (0,2048,0)) stays locked (negative control).
@@ -40,7 +41,7 @@
 -- 523727 Crimson Expedition ("crit of Bloodbolt, Blood Shards, Aortic Assault +10%"): DBC E0
 -- (aura 107 SPELLMOD_CRITICAL_CHANCE) mask [0,4194306,0] = word1 bits 1 (Blood Shard 504115)
 -- + 22 (helper 806502 (0,4194304,0)); Bloodbolt bit 17 arrives via load contract
--- (AscensionBloodmageTalents.cpp:2368 `SpellClassMask[1] |= BloodboltClassMask1`), verified
+-- (AscensionBloodmageTalents.cpp:2648 `SpellClassMask[1] |= BloodboltClassMask1`), verified
 -- present in-tree. Missing: main Aortic Assault 806212 (2048,0,0, CasterAura 524861) and tiers
 -- 807780-807785 (2048,0,0) -- 7 ranks re-checked raw-hex; helper 807373 (0,0,0 flags, internal
 -- duration helper) can never match a non-empty mask, unchanged by design. Table A_1 0 -> 2048.
