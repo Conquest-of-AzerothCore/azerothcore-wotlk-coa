@@ -1,0 +1,237 @@
+{
+  "schema": 1,
+  "name": "Summoning Obelisk leaves a reusable obelisk that summons party members (#15845)",
+  "contract": [
+    "Summoning Obelisk (1200011) 'places a summoning obelisk ... allowing you and another ally to summon",
+    "party and raid members'. Its ritual 194110 completes into Summoning Obelisk Completion (1200013), which",
+    "places the obelisk 194113 for 300 s (DurationIndex 5). The live client's gameobject cache (captured",
+    "2026-09-04) gives 194113 type 23 (meeting stone), display 1058194 'Eldritch Obelisk' and size 0.15.",
+    "A party member who uses it with another member selected casts Meeting Stone Summon (23598), which opens",
+    "the two-participant Meeting Stone Summoning Portal (179944); once a second member clicks it, Ritual of",
+    "Summoning Effect (7720) leaves the selected member with a pending summon. The obelisk stays after the",
+    "first summon, and a second use summons a second, different member. Before the fix the ritual summoned one",
+    "target and left nothing."
+  ],
+  "timeout_ms": 120000,
+  "location": {
+    "map": 0,
+    "x": -9458.0,
+    "y": 42.0,
+    "z": 55.5
+  },
+  "players": [
+    {
+      "id": "cultist",
+      "race": 1,
+      "class": 25,
+      "level": 43
+    },
+    {
+      "id": "ally",
+      "race": 1,
+      "class": 1,
+      "level": 43
+    },
+    {
+      "id": "first",
+      "race": 1,
+      "class": 1,
+      "level": 43
+    },
+    {
+      "id": "second",
+      "race": 1,
+      "class": 1,
+      "level": 43
+    }
+  ],
+  "steps": [
+    {
+      "action": "group",
+      "actor": "cultist",
+      "target": "ally"
+    },
+    {
+      "action": "group",
+      "actor": "cultist",
+      "target": "first"
+    },
+    {
+      "action": "group",
+      "actor": "cultist",
+      "target": "second"
+    },
+    {
+      "action": "teleport",
+      "actor": "first",
+      "map": 0,
+      "x": -9100.0,
+      "y": 400.0,
+      "z": 93.0
+    },
+    {
+      "action": "teleport",
+      "actor": "second",
+      "map": 0,
+      "x": -9100.0,
+      "y": 400.0,
+      "z": 93.0
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "learn",
+      "actor": "cultist",
+      "spell": 1200011
+    },
+    {
+      "action": "cast",
+      "actor": "cultist",
+      "spell": 1200011
+    },
+    {
+      "action": "assert",
+      "label": "Summoning Obelisk places the ritual object",
+      "actor": "cultist",
+      "metric": "owned_gameobject_count",
+      "entry": 194110,
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "use_nearby_gameobject",
+      "actor": "ally",
+      "entry": 194110,
+      "owner": "cultist"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the completed ritual places the obelisk",
+      "actor": "cultist",
+      "metric": "owned_gameobject_count",
+      "entry": 194113,
+      "equals": 1,
+      "within_ms": 12000
+    },
+    {
+      "action": "assert",
+      "label": "the obelisk uses the live Eldritch Obelisk display",
+      "actor": "cultist",
+      "metric": "gameobject_display",
+      "entry": 194113,
+      "equals": 1058194
+    },
+    {
+      "action": "assert",
+      "label": "the obelisk uses the live size 0.15",
+      "actor": "cultist",
+      "metric": "gameobject_scale",
+      "entry": 194113,
+      "min": 0.149,
+      "max": 0.151
+    },
+    {
+      "action": "assert",
+      "label": "the obelisk lasts the completion spell's 300 seconds",
+      "actor": "cultist",
+      "metric": "gameobject_remaining_ms",
+      "entry": 194113,
+      "min": 280000,
+      "max": 300000
+    },
+    {
+      "action": "select",
+      "actor": "ally",
+      "target": "first"
+    },
+    {
+      "action": "use_nearby_gameobject",
+      "actor": "ally",
+      "entry": 194113,
+      "owner": "cultist"
+    },
+    {
+      "action": "assert",
+      "label": "using the obelisk opens the meeting stone summoning portal",
+      "actor": "ally",
+      "metric": "owned_gameobject_count",
+      "entry": 179944,
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "use_nearby_gameobject",
+      "actor": "cultist",
+      "entry": 179944,
+      "owner": "ally"
+    },
+    {
+      "action": "assert",
+      "label": "the first selected member gets a summon",
+      "actor": "first",
+      "metric": "summon_pending",
+      "equals": 1,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the obelisk stays after the first summon",
+      "actor": "cultist",
+      "metric": "owned_gameobject_count",
+      "entry": 194113,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "BASELINE: the second member has no summon yet",
+      "actor": "second",
+      "metric": "summon_pending",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "the first portal has closed",
+      "actor": "ally",
+      "metric": "owned_gameobject_count",
+      "entry": 179944,
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "select",
+      "actor": "ally",
+      "target": "second"
+    },
+    {
+      "action": "use_nearby_gameobject",
+      "actor": "ally",
+      "entry": 194113,
+      "owner": "cultist"
+    },
+    {
+      "action": "assert",
+      "label": "the obelisk opens a second portal",
+      "actor": "ally",
+      "metric": "owned_gameobject_count",
+      "entry": 179944,
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "use_nearby_gameobject",
+      "actor": "cultist",
+      "entry": 179944,
+      "owner": "ally"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the reused obelisk summons a second member",
+      "actor": "second",
+      "metric": "summon_pending",
+      "equals": 1,
+      "within_ms": 10000
+    }
+  ]
+}

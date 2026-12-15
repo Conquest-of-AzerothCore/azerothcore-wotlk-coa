@@ -54752,14 +54752,16 @@
     },
     {
       "spell": 1200011,
-      "name": "Summoning Obelisk (direct 1-stage 2-participant summoning ritual)",
+      "name": "Summoning Obelisk (summoning ritual)",
       "kind": "summon_ritual",
       "variant": "summon_ritual",
       "label_suffix": "summon_ritual",
       "quote": "Places a summoning obelisk from the old gods, allowing you and another ally to summon party and raid members to your current location.",
       "ritual_entry": 194110,
+      "stone_entry": 194113,
+      "portal_entry": 179944,
       "cast_power": 2000,
-      "observe_source": "Spell.dbc 1200011 Summoning Obelisk Effect[0] SPELL_EFFECT_TRANS_DOOR (50), MiscValue 194110 (GAMEOBJECT_TYPE_SUMMONING_RITUAL, Data0 = 2 via rev_20261103_14_summoning_obelisk_two_participants_10961.sql, data1 = 7720 Ritual of Summoning Effect). Direct 1-stage summon_ritual mode (stone_entry and portal_entry omitted): caster selects faraway party member, casts 1200011 -> GO 194110 (0 -> 1, summon_pending stays 0); first ally clicks 194110 -> faraway summon_pending == 1. Reference search 2026-11-27: coa-history 1200011 4 casts + 4 SPELL_CREATE + 4 SPELL_SUMMON across 4 logs (2026-08-30 20:56:16.495); installed Spell.dbc governs."
+      "observe_source": "Spell.dbc 1200011 Summoning Obelisk Effect[0] SPELL_EFFECT_TRANS_DOOR (50), MiscValue 194110 (GAMEOBJECT_TYPE_SUMMONING_RITUAL, Data0 = 2 via rev_20261103_14_summoning_obelisk_two_participants_10961.sql, Data1 = 1200013 Summoning Obelisk Completion via rev_20261215_01_cultist_summoning_obelisk_completion.sql, #15845). 1200013 Effect[0] SPELL_EFFECT_TRANS_DOOR (50), MiscValue 194113 Eldritch Obelisk (GAMEOBJECT_TYPE_MEETINGSTONE, DurationIndex 5) -> 23598 -> 59782 -> GO 179944 Meeting Stone Summoning Portal -> 7720 Ritual of Summoning Effect setting summon_pending; modeled on apps/coa-gameplay-test/scenarios/cultist-summoning-obelisk-reusable-15845.json. Staged summon_ritual mode: caster casts 1200011 -> 194110 (0 -> 1); the first ally click completes the two-participant ritual and the second ally click is ignored by the full ritual -> 194113 (0 -> 1, faraway summon_pending stays 0); first selects faraway and clicks 194113 -> 179944 (0 -> 1, summon_pending stays 0); second clicks 179944 -> faraway summon_pending == 1. Live client gameobject cache (hertigservices ascension-data cachedata, conquest-of-azeroth mode, captured 2026-09-04): 194110 Data1 1200013, 194113 type 23; installed Spell.dbc governs."
     }
   ],
   "player_observations": [],

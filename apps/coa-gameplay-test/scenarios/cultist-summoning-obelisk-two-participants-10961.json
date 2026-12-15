@@ -1,8 +1,14 @@
 {
   "schema": 1,
-  "name": "Summoning Obelisk summons with the caster and one ally (#10961)",
-  "contract": "Summoning Obelisk (spell 1200011, gameobject 194110) 'allowing you and another ally to summon party and raid members' asks for two participants: the Cultist channeling it and one ally using it. With only those two, the selected party member is summoned.",
-  "timeout_ms": 90000,
+  "name": "Summoning Obelisk completes with the caster and one ally (#10961)",
+  "contract": [
+    "Summoning Obelisk (1200011) reads 'allowing you and another ally to summon party and raid members',",
+    "so its ritual object 194110 needs two participants: the channeling Cultist and one ally who clicks it.",
+    "With only those two, the ritual completes: it casts Summoning Obelisk Completion (1200013), whose",
+    "TRANS_DOOR effect places the obelisk 194113 (#15845), and the ritual object goes away. A third",
+    "participant is never added, so the obelisk appears only when two participants are enough."
+  ],
+  "timeout_ms": 60000,
   "location": {
     "map": 0,
     "x": -8917.41,
@@ -19,12 +25,6 @@
     },
     {
       "id": "a",
-      "race": 1,
-      "class": 12,
-      "level": 60
-    },
-    {
-      "id": "t",
       "race": 1,
       "class": 12,
       "level": 60
@@ -54,40 +54,14 @@
       "o": 0
     },
     {
-      "action": "teleport",
-      "actor": "t",
-      "map": 0,
-      "x": -8917.41,
-      "y": -55.852999999999994,
-      "z": 82.3711,
-      "o": 0
-    },
-    {
       "action": "group",
       "actor": "c",
       "target": "a"
     },
     {
-      "action": "group",
-      "actor": "c",
-      "target": "t"
-    },
-    {
       "action": "learn",
       "actor": "c",
       "spell": 1200011
-    },
-    {
-      "action": "client_packet",
-      "label": "The Cultist selects the target",
-      "actor": "c",
-      "opcode": 317,
-      "consumed": false,
-      "fields": [
-        {
-          "actor_guid": "t"
-        }
-      ]
     },
     {
       "action": "cast",
@@ -105,20 +79,20 @@
     },
     {
       "action": "assert",
-      "label": "the obelisk stands",
+      "label": "the ritual object stands",
       "actor": "c",
       "metric": "owned_gameobject_count",
       "entry": 194110,
-      "min": 1,
+      "equals": 1,
       "within_ms": 3000
     },
     {
       "action": "assert",
-      "label": "BASELINE: the target is far away",
-      "actor": "t",
-      "metric": "distance",
-      "target": "c",
-      "min": 50
+      "label": "BASELINE: no obelisk before the ally helps",
+      "actor": "c",
+      "metric": "owned_gameobject_count",
+      "entry": 194113,
+      "equals": 0
     },
     {
       "action": "use_nearby_gameobject",
@@ -127,31 +101,21 @@
       "owner": "c"
     },
     {
-      "action": "wait",
-      "ms": 8000
-    },
-    {
-      "action": "client_packet",
-      "label": "The target accepts the summon",
-      "actor": "t",
-      "opcode": 684,
-      "consumed": false,
-      "fields": [
-        {
-          "actor_guid": "c"
-        },
-        {
-          "u8": 1
-        }
-      ]
+      "action": "assert",
+      "label": "DISCRIMINATING: the caster and one ally complete the ritual into the obelisk",
+      "actor": "c",
+      "metric": "owned_gameobject_count",
+      "entry": 194113,
+      "equals": 1,
+      "within_ms": 12000
     },
     {
       "action": "assert",
-      "label": "DISCRIMINATING: the target arrives with the caster and one ally",
-      "actor": "t",
-      "metric": "distance",
-      "target": "c",
-      "max": 5,
+      "label": "the completed ritual object goes away",
+      "actor": "c",
+      "metric": "owned_gameobject_count",
+      "entry": 194110,
+      "equals": 0,
       "within_ms": 5000
     }
   ]
