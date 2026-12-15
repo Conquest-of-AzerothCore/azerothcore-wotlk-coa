@@ -59,6 +59,7 @@ to 1658.
 | [0049](0049-pyromancer-flame-step-surges-the-swim-speed-in-water.md) | Flame Step surges the swim speed in water | accepted; issue #13794 |
 | [0050](0050-pyromancer-aspect-of-time-copies-flames-of-neltharion-with-504751.md) | Aspect of Time copies Flames of Neltharion with 504751 | accepted; issue #15198 |
 | [0051](0051-pyromancer-fiery-passion-spreads-from-a-killed-target.md) | Fiery Passion spreads from a killed target | accepted; issue #15668 (owner ruling 2026-12-15) |
+| [0052](0052-pyromancer-fiery-passion-spreads-to-the-enemy-that-needs-it-most.md) | Fiery Passion spreads to the enemy that needs it most | accepted; issue #15671 (owner ruling 2026-12-15) |
 
 ## Count of record
 

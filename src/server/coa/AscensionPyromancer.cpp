@@ -393,6 +393,19 @@ bool SpreadTarget(Player* player, Unit* source, Unit* target)
 {
     return target != source && player->IsValidAttackTarget(target) && player->IsWithinLOSInMap(target);
 }
+using SpreadNeed = std::pair<bool, int32>;
+SpreadNeed Need(Player* player, Unit* target, std::vector<SpreadEffect> const& effects)
+{
+    bool carries = false;
+    int32 least = INT32_MAX;
+    for (SpreadEffect const& effect : effects)
+    {
+        Aura const* aura = target->GetAura(effect.id, player->GetGUID());
+        carries |= aura != nullptr;
+        least = std::min(least, !aura ? 0 : aura->GetDuration() < 0 ? INT32_MAX : aura->GetDuration());
+    }
+    return {carries, least};
+}
 std::vector<SpreadEffect> FieryPassionEffects(Player* player, Unit* source)
 {
     std::vector<SpreadEffect> result;
@@ -458,13 +471,17 @@ void SpreadFieryPassion(Player* player, Unit* source)
     if (effects.empty())
         return;
     float const radius = sSpellMgr->GetSpellInfo(FieryPassionArea)->Effects[0].CalcRadius(player);
+    std::vector<std::pair<SpreadNeed, Unit*>> candidates;
     for (Unit* target : Nearby(source, radius))
+        if (SpreadTarget(player, source, target))
+            candidates.emplace_back(Need(player, target, effects), target);
+    std::stable_sort(candidates.begin(), candidates.end(),
+                     [](auto const& a, auto const& b) { return a.first < b.first; });
+    for (auto const& candidate : candidates)
     {
-        if (!SpreadTarget(player, source, target))
-            continue;
         bool copied = false;
         for (SpreadEffect const& effect : effects)
-            copied |= CopyEffect(player, target, effect);
+            copied |= CopyEffect(player, candidate.second, effect);
         if (copied)
             break;
     }
