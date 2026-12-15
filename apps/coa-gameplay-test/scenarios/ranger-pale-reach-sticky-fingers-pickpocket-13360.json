@@ -11,332 +11,7 @@
       "level": 60
     }
   ],
-  "creatures": [
-    {
-      "id": "low1",
-      "owner": "ranger",
-      "entry": 164004,
-      "level": 17,
-      "health": 10000,
-      "distance": 3,
-      "stationary": true
-    },
-    {
-      "id": "low2",
-      "owner": "ranger",
-      "entry": 164004,
-      "level": 17,
-      "health": 10000,
-      "distance": 3,
-      "stationary": true
-    },
-    {
-      "id": "low3",
-      "owner": "ranger",
-      "entry": 164004,
-      "level": 17,
-      "health": 10000,
-      "distance": 3,
-      "stationary": true
-    },
-    {
-      "id": "low4",
-      "owner": "ranger",
-      "entry": 164004,
-      "level": 17,
-      "health": 10000,
-      "distance": 3,
-      "stationary": true
-    },
-    {
-      "id": "low5",
-      "owner": "ranger",
-      "entry": 164004,
-      "level": 17,
-      "health": 10000,
-      "distance": 3,
-      "stationary": true
-    },
-    {
-      "id": "low6",
-      "owner": "ranger",
-      "entry": 164004,
-      "level": 17,
-      "health": 10000,
-      "distance": 3,
-      "stationary": true
-    },
-    {
-      "id": "low7",
-      "owner": "ranger",
-      "entry": 164004,
-      "level": 17,
-      "health": 10000,
-      "distance": 3,
-      "stationary": true
-    },
-    {
-      "id": "low8",
-      "owner": "ranger",
-      "entry": 164004,
-      "level": 17,
-      "health": 10000,
-      "distance": 3,
-      "stationary": true
-    },
-    {
-      "id": "low9",
-      "owner": "ranger",
-      "entry": 164004,
-      "level": 17,
-      "health": 10000,
-      "distance": 3,
-      "stationary": true
-    },
-    {
-      "id": "low10",
-      "owner": "ranger",
-      "entry": 164004,
-      "level": 17,
-      "health": 10000,
-      "distance": 3,
-      "stationary": true
-    },
-    {
-      "id": "low11",
-      "owner": "ranger",
-      "entry": 164004,
-      "level": 17,
-      "health": 10000,
-      "distance": 3,
-      "stationary": true
-    },
-    {
-      "id": "low12",
-      "owner": "ranger",
-      "entry": 164004,
-      "level": 17,
-      "health": 10000,
-      "distance": 3,
-      "stationary": true
-    },
-    {
-      "id": "low13",
-      "owner": "ranger",
-      "entry": 164004,
-      "level": 17,
-      "health": 10000,
-      "distance": 3,
-      "stationary": true
-    },
-    {
-      "id": "low14",
-      "owner": "ranger",
-      "entry": 164004,
-      "level": 17,
-      "health": 10000,
-      "distance": 3,
-      "stationary": true
-    },
-    {
-      "id": "low15",
-      "owner": "ranger",
-      "entry": 164004,
-      "level": 17,
-      "health": 10000,
-      "distance": 3,
-      "stationary": true
-    },
-    {
-      "id": "mid1",
-      "owner": "ranger",
-      "entry": 164033,
-      "level": 22,
-      "health": 10000,
-      "distance": 3,
-      "stationary": true
-    },
-    {
-      "id": "mid2",
-      "owner": "ranger",
-      "entry": 164033,
-      "level": 22,
-      "health": 10000,
-      "distance": 3,
-      "stationary": true
-    },
-    {
-      "id": "mid3",
-      "owner": "ranger",
-      "entry": 164033,
-      "level": 22,
-      "health": 10000,
-      "distance": 3,
-      "stationary": true
-    },
-    {
-      "id": "mid4",
-      "owner": "ranger",
-      "entry": 164033,
-      "level": 22,
-      "health": 10000,
-      "distance": 3,
-      "stationary": true
-    },
-    {
-      "id": "mid5",
-      "owner": "ranger",
-      "entry": 164033,
-      "level": 22,
-      "health": 10000,
-      "distance": 3,
-      "stationary": true
-    },
-    {
-      "id": "mid6",
-      "owner": "ranger",
-      "entry": 164033,
-      "level": 22,
-      "health": 10000,
-      "distance": 3,
-      "stationary": true
-    },
-    {
-      "id": "mid7",
-      "owner": "ranger",
-      "entry": 164033,
-      "level": 22,
-      "health": 10000,
-      "distance": 3,
-      "stationary": true
-    },
-    {
-      "id": "mid8",
-      "owner": "ranger",
-      "entry": 164033,
-      "level": 22,
-      "health": 10000,
-      "distance": 3,
-      "stationary": true
-    },
-    {
-      "id": "mid9",
-      "owner": "ranger",
-      "entry": 164033,
-      "level": 22,
-      "health": 10000,
-      "distance": 3,
-      "stationary": true
-    },
-    {
-      "id": "mid10",
-      "owner": "ranger",
-      "entry": 164033,
-      "level": 22,
-      "health": 10000,
-      "distance": 3,
-      "stationary": true
-    },
-    {
-      "id": "mid11",
-      "owner": "ranger",
-      "entry": 164033,
-      "level": 22,
-      "health": 10000,
-      "distance": 3,
-      "stationary": true
-    },
-    {
-      "id": "mid12",
-      "owner": "ranger",
-      "entry": 164033,
-      "level": 22,
-      "health": 10000,
-      "distance": 3,
-      "stationary": true
-    },
-    {
-      "id": "mid13",
-      "owner": "ranger",
-      "entry": 164033,
-      "level": 22,
-      "health": 10000,
-      "distance": 3,
-      "stationary": true
-    },
-    {
-      "id": "mid14",
-      "owner": "ranger",
-      "entry": 164033,
-      "level": 22,
-      "health": 10000,
-      "distance": 3,
-      "stationary": true
-    },
-    {
-      "id": "mid15",
-      "owner": "ranger",
-      "entry": 164033,
-      "level": 22,
-      "health": 10000,
-      "distance": 3,
-      "stationary": true
-    },
-    {
-      "id": "high1",
-      "owner": "ranger",
-      "entry": 164308,
-      "level": 29,
-      "health": 10000,
-      "distance": 3,
-      "stationary": true
-    },
-    {
-      "id": "high2",
-      "owner": "ranger",
-      "entry": 164308,
-      "level": 29,
-      "health": 10000,
-      "distance": 3,
-      "stationary": true
-    },
-    {
-      "id": "high3",
-      "owner": "ranger",
-      "entry": 164308,
-      "level": 29,
-      "health": 10000,
-      "distance": 3,
-      "stationary": true
-    },
-    {
-      "id": "high4",
-      "owner": "ranger",
-      "entry": 164308,
-      "level": 29,
-      "health": 10000,
-      "distance": 3,
-      "stationary": true
-    },
-    {
-      "id": "high5",
-      "owner": "ranger",
-      "entry": 164308,
-      "level": 29,
-      "health": 10000,
-      "distance": 3,
-      "stationary": true
-    },
-    {
-      "id": "high6",
-      "owner": "ranger",
-      "entry": 164308,
-      "level": 29,
-      "health": 10000,
-      "distance": 3,
-      "stationary": true
-    }
-  ],
+  "creatures": [],
   "steps": [
     {
       "action": "wait",
@@ -353,6 +28,17 @@
       "actor": "ranger",
       "item": 14156,
       "slot": 19
+    },
+    {
+      "action": "add_item",
+      "actor": "ranger",
+      "item": 14156
+    },
+    {
+      "action": "equip",
+      "actor": "ranger",
+      "item": 14156,
+      "slot": 20
     },
     {
       "action": "learn",
@@ -385,6 +71,14 @@
       "save_as": "slots_before_low"
     },
     {
+      "action": "summon",
+      "actor": "ranger",
+      "as": "low1",
+      "entry": 164004,
+      "distance": 3,
+      "unowned": true
+    },
+    {
       "action": "cast",
       "actor": "ranger",
       "spell": 804669,
@@ -411,6 +105,14 @@
     {
       "action": "close_loot",
       "actor": "ranger"
+    },
+    {
+      "action": "summon",
+      "actor": "ranger",
+      "as": "low2",
+      "entry": 164004,
+      "distance": 3,
+      "unowned": true
     },
     {
       "action": "cast",
@@ -441,6 +143,14 @@
       "actor": "ranger"
     },
     {
+      "action": "summon",
+      "actor": "ranger",
+      "as": "low3",
+      "entry": 164004,
+      "distance": 3,
+      "unowned": true
+    },
+    {
       "action": "cast",
       "actor": "ranger",
       "spell": 804669,
@@ -467,6 +177,14 @@
     {
       "action": "close_loot",
       "actor": "ranger"
+    },
+    {
+      "action": "summon",
+      "actor": "ranger",
+      "as": "low4",
+      "entry": 164004,
+      "distance": 3,
+      "unowned": true
     },
     {
       "action": "cast",
@@ -497,6 +215,14 @@
       "actor": "ranger"
     },
     {
+      "action": "summon",
+      "actor": "ranger",
+      "as": "low5",
+      "entry": 164004,
+      "distance": 3,
+      "unowned": true
+    },
+    {
       "action": "cast",
       "actor": "ranger",
       "spell": 804669,
@@ -523,6 +249,14 @@
     {
       "action": "close_loot",
       "actor": "ranger"
+    },
+    {
+      "action": "summon",
+      "actor": "ranger",
+      "as": "low6",
+      "entry": 164004,
+      "distance": 3,
+      "unowned": true
     },
     {
       "action": "cast",
@@ -553,6 +287,14 @@
       "actor": "ranger"
     },
     {
+      "action": "summon",
+      "actor": "ranger",
+      "as": "low7",
+      "entry": 164004,
+      "distance": 3,
+      "unowned": true
+    },
+    {
       "action": "cast",
       "actor": "ranger",
       "spell": 804669,
@@ -579,6 +321,14 @@
     {
       "action": "close_loot",
       "actor": "ranger"
+    },
+    {
+      "action": "summon",
+      "actor": "ranger",
+      "as": "low8",
+      "entry": 164004,
+      "distance": 3,
+      "unowned": true
     },
     {
       "action": "cast",
@@ -609,6 +359,14 @@
       "actor": "ranger"
     },
     {
+      "action": "summon",
+      "actor": "ranger",
+      "as": "low9",
+      "entry": 164004,
+      "distance": 3,
+      "unowned": true
+    },
+    {
       "action": "cast",
       "actor": "ranger",
       "spell": 804669,
@@ -635,6 +393,14 @@
     {
       "action": "close_loot",
       "actor": "ranger"
+    },
+    {
+      "action": "summon",
+      "actor": "ranger",
+      "as": "low10",
+      "entry": 164004,
+      "distance": 3,
+      "unowned": true
     },
     {
       "action": "cast",
@@ -665,6 +431,14 @@
       "actor": "ranger"
     },
     {
+      "action": "summon",
+      "actor": "ranger",
+      "as": "low11",
+      "entry": 164004,
+      "distance": 3,
+      "unowned": true
+    },
+    {
       "action": "cast",
       "actor": "ranger",
       "spell": 804669,
@@ -691,6 +465,14 @@
     {
       "action": "close_loot",
       "actor": "ranger"
+    },
+    {
+      "action": "summon",
+      "actor": "ranger",
+      "as": "low12",
+      "entry": 164004,
+      "distance": 3,
+      "unowned": true
     },
     {
       "action": "cast",
@@ -721,6 +503,14 @@
       "actor": "ranger"
     },
     {
+      "action": "summon",
+      "actor": "ranger",
+      "as": "low13",
+      "entry": 164004,
+      "distance": 3,
+      "unowned": true
+    },
+    {
       "action": "cast",
       "actor": "ranger",
       "spell": 804669,
@@ -749,6 +539,14 @@
       "actor": "ranger"
     },
     {
+      "action": "summon",
+      "actor": "ranger",
+      "as": "low14",
+      "entry": 164004,
+      "distance": 3,
+      "unowned": true
+    },
+    {
       "action": "cast",
       "actor": "ranger",
       "spell": 804669,
@@ -775,6 +573,14 @@
     {
       "action": "close_loot",
       "actor": "ranger"
+    },
+    {
+      "action": "summon",
+      "actor": "ranger",
+      "as": "low15",
+      "entry": 164004,
+      "distance": 3,
+      "unowned": true
     },
     {
       "action": "cast",
@@ -819,6 +625,14 @@
       "save_as": "slots_before_mid"
     },
     {
+      "action": "summon",
+      "actor": "ranger",
+      "as": "mid1",
+      "entry": 164033,
+      "distance": 3,
+      "unowned": true
+    },
+    {
       "action": "cast",
       "actor": "ranger",
       "spell": 804669,
@@ -845,6 +659,14 @@
     {
       "action": "close_loot",
       "actor": "ranger"
+    },
+    {
+      "action": "summon",
+      "actor": "ranger",
+      "as": "mid2",
+      "entry": 164033,
+      "distance": 3,
+      "unowned": true
     },
     {
       "action": "cast",
@@ -875,6 +697,14 @@
       "actor": "ranger"
     },
     {
+      "action": "summon",
+      "actor": "ranger",
+      "as": "mid3",
+      "entry": 164033,
+      "distance": 3,
+      "unowned": true
+    },
+    {
       "action": "cast",
       "actor": "ranger",
       "spell": 804669,
@@ -901,6 +731,14 @@
     {
       "action": "close_loot",
       "actor": "ranger"
+    },
+    {
+      "action": "summon",
+      "actor": "ranger",
+      "as": "mid4",
+      "entry": 164033,
+      "distance": 3,
+      "unowned": true
     },
     {
       "action": "cast",
@@ -931,6 +769,14 @@
       "actor": "ranger"
     },
     {
+      "action": "summon",
+      "actor": "ranger",
+      "as": "mid5",
+      "entry": 164033,
+      "distance": 3,
+      "unowned": true
+    },
+    {
       "action": "cast",
       "actor": "ranger",
       "spell": 804669,
@@ -957,6 +803,14 @@
     {
       "action": "close_loot",
       "actor": "ranger"
+    },
+    {
+      "action": "summon",
+      "actor": "ranger",
+      "as": "mid6",
+      "entry": 164033,
+      "distance": 3,
+      "unowned": true
     },
     {
       "action": "cast",
@@ -987,6 +841,14 @@
       "actor": "ranger"
     },
     {
+      "action": "summon",
+      "actor": "ranger",
+      "as": "mid7",
+      "entry": 164033,
+      "distance": 3,
+      "unowned": true
+    },
+    {
       "action": "cast",
       "actor": "ranger",
       "spell": 804669,
@@ -1013,6 +875,14 @@
     {
       "action": "close_loot",
       "actor": "ranger"
+    },
+    {
+      "action": "summon",
+      "actor": "ranger",
+      "as": "mid8",
+      "entry": 164033,
+      "distance": 3,
+      "unowned": true
     },
     {
       "action": "cast",
@@ -1043,6 +913,14 @@
       "actor": "ranger"
     },
     {
+      "action": "summon",
+      "actor": "ranger",
+      "as": "mid9",
+      "entry": 164033,
+      "distance": 3,
+      "unowned": true
+    },
+    {
       "action": "cast",
       "actor": "ranger",
       "spell": 804669,
@@ -1069,6 +947,14 @@
     {
       "action": "close_loot",
       "actor": "ranger"
+    },
+    {
+      "action": "summon",
+      "actor": "ranger",
+      "as": "mid10",
+      "entry": 164033,
+      "distance": 3,
+      "unowned": true
     },
     {
       "action": "cast",
@@ -1099,6 +985,14 @@
       "actor": "ranger"
     },
     {
+      "action": "summon",
+      "actor": "ranger",
+      "as": "mid11",
+      "entry": 164033,
+      "distance": 3,
+      "unowned": true
+    },
+    {
       "action": "cast",
       "actor": "ranger",
       "spell": 804669,
@@ -1125,6 +1019,14 @@
     {
       "action": "close_loot",
       "actor": "ranger"
+    },
+    {
+      "action": "summon",
+      "actor": "ranger",
+      "as": "mid12",
+      "entry": 164033,
+      "distance": 3,
+      "unowned": true
     },
     {
       "action": "cast",
@@ -1155,6 +1057,14 @@
       "actor": "ranger"
     },
     {
+      "action": "summon",
+      "actor": "ranger",
+      "as": "mid13",
+      "entry": 164033,
+      "distance": 3,
+      "unowned": true
+    },
+    {
       "action": "cast",
       "actor": "ranger",
       "spell": 804669,
@@ -1183,6 +1093,14 @@
       "actor": "ranger"
     },
     {
+      "action": "summon",
+      "actor": "ranger",
+      "as": "mid14",
+      "entry": 164033,
+      "distance": 3,
+      "unowned": true
+    },
+    {
       "action": "cast",
       "actor": "ranger",
       "spell": 804669,
@@ -1209,6 +1127,14 @@
     {
       "action": "close_loot",
       "actor": "ranger"
+    },
+    {
+      "action": "summon",
+      "actor": "ranger",
+      "as": "mid15",
+      "entry": 164033,
+      "distance": 3,
+      "unowned": true
     },
     {
       "action": "cast",
@@ -1253,6 +1179,14 @@
       "save_as": "slots_before_high"
     },
     {
+      "action": "summon",
+      "actor": "ranger",
+      "as": "high1",
+      "entry": 164308,
+      "distance": 3,
+      "unowned": true
+    },
+    {
       "action": "cast",
       "actor": "ranger",
       "spell": 804669,
@@ -1279,6 +1213,14 @@
     {
       "action": "close_loot",
       "actor": "ranger"
+    },
+    {
+      "action": "summon",
+      "actor": "ranger",
+      "as": "high2",
+      "entry": 164308,
+      "distance": 3,
+      "unowned": true
     },
     {
       "action": "cast",
@@ -1309,6 +1251,14 @@
       "actor": "ranger"
     },
     {
+      "action": "summon",
+      "actor": "ranger",
+      "as": "high3",
+      "entry": 164308,
+      "distance": 3,
+      "unowned": true
+    },
+    {
       "action": "cast",
       "actor": "ranger",
       "spell": 804669,
@@ -1335,6 +1285,14 @@
     {
       "action": "close_loot",
       "actor": "ranger"
+    },
+    {
+      "action": "summon",
+      "actor": "ranger",
+      "as": "high4",
+      "entry": 164308,
+      "distance": 3,
+      "unowned": true
     },
     {
       "action": "cast",
@@ -1365,6 +1323,14 @@
       "actor": "ranger"
     },
     {
+      "action": "summon",
+      "actor": "ranger",
+      "as": "high5",
+      "entry": 164308,
+      "distance": 3,
+      "unowned": true
+    },
+    {
       "action": "cast",
       "actor": "ranger",
       "spell": 804669,
@@ -1391,6 +1357,14 @@
     {
       "action": "close_loot",
       "actor": "ranger"
+    },
+    {
+      "action": "summon",
+      "actor": "ranger",
+      "as": "high6",
+      "entry": 164308,
+      "distance": 3,
+      "unowned": true
     },
     {
       "action": "cast",

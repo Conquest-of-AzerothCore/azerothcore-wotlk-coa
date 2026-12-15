@@ -16,8 +16,6 @@
       "race": 2,
       "class": 9,
       "level": 60,
-      "dx": 25.0,
-      "dy": 0.0,
       "melee_hit_rating": 10000,
       "expertise_rating": 10000
     },
@@ -26,8 +24,6 @@
       "race": 4,
       "class": 21,
       "level": 60,
-      "dx": 0.0,
-      "dy": 50.0,
       "allow_regeneration": false
     },
     {
@@ -35,14 +31,15 @@
       "race": 2,
       "class": 9,
       "level": 60,
-      "dx": 25.0,
-      "dy": 50.0,
       "melee_hit_rating": 10000,
       "expertise_rating": 10000
     }
   ],
   "steps": [
     { "action": "wait", "label": "settle login", "ms": 4000 },
+    { "action": "relocate", "actor": "warlock", "dx": 20.0, "dy": 0.0 },
+    { "action": "relocate", "actor": "ranger_meld", "dx": 0.0, "dy": 20.0 },
+    { "action": "relocate", "actor": "warlock_meld", "dx": 20.0, "dy": 20.0 },
     { "action": "pvp", "actor": "ranger", "enabled": true },
     { "action": "pvp", "actor": "warlock", "enabled": true },
     { "action": "pvp", "actor": "ranger_meld", "enabled": true },

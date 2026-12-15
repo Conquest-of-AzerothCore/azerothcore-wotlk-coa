@@ -1,370 +1,19 @@
 {
   "schema": 1,
   "name": "Starter skinning table 100001 drops Light Leather instead of Light Hide (#8517)",
-  "contract": "skinning_loot_template Entry 100001 (0-10 beasts) previously held item 783 (Light Hide) instead of item 2318 (Light Leather) alongside 2934 (Ruined Leather Scraps). Skinning 35 empty-corpse wolves using table 100001 (on a non-Bushcraft character to avoid Crude Leather interference) must yield Light Leather (2318) and Ruined Leather Scraps (2934) with zero Light Hide (783).",
-  "timeout_ms": 150000,
+  "contract": "skinning_loot_template Entry 100001 (0-10 beasts) previously held item 783 (Light Hide) instead of item 2318 (Light Leather) alongside 2934 (Ruined Leather Scraps). Skinning 35 dynamically summoned beasts (entry 15274) using table 100001 (on a non-Bushcraft character to avoid Crude Leather interference) must yield Light Leather (2318) and Ruined Leather Scraps (2934) with zero Light Hide (783).",
+  "timeout_ms": 180000,
   "players": [
     {
       "id": "skinner",
       "race": 1,
       "class": 1,
-      "level": 10,
+      "level": 60,
       "melee_hit_rating": 10000,
       "expertise_rating": 10000
     }
   ],
-  "creatures": [
-    {
-      "id": "w1",
-      "owner": "skinner",
-      "entry": 5194,
-      "level": 7,
-      "health": 1,
-      "distance": 2.5,
-      "faction": 14,
-      "reaction": 2
-    },
-    {
-      "id": "w2",
-      "owner": "skinner",
-      "entry": 5194,
-      "level": 7,
-      "health": 1,
-      "distance": 2.5,
-      "faction": 14,
-      "reaction": 2
-    },
-    {
-      "id": "w3",
-      "owner": "skinner",
-      "entry": 5194,
-      "level": 7,
-      "health": 1,
-      "distance": 2.5,
-      "faction": 14,
-      "reaction": 2
-    },
-    {
-      "id": "w4",
-      "owner": "skinner",
-      "entry": 5194,
-      "level": 7,
-      "health": 1,
-      "distance": 2.5,
-      "faction": 14,
-      "reaction": 2
-    },
-    {
-      "id": "w5",
-      "owner": "skinner",
-      "entry": 5194,
-      "level": 7,
-      "health": 1,
-      "distance": 2.5,
-      "faction": 14,
-      "reaction": 2
-    },
-    {
-      "id": "w6",
-      "owner": "skinner",
-      "entry": 5194,
-      "level": 7,
-      "health": 1,
-      "distance": 2.5,
-      "faction": 14,
-      "reaction": 2
-    },
-    {
-      "id": "w7",
-      "owner": "skinner",
-      "entry": 5194,
-      "level": 7,
-      "health": 1,
-      "distance": 2.5,
-      "faction": 14,
-      "reaction": 2
-    },
-    {
-      "id": "w8",
-      "owner": "skinner",
-      "entry": 5194,
-      "level": 7,
-      "health": 1,
-      "distance": 2.5,
-      "faction": 14,
-      "reaction": 2
-    },
-    {
-      "id": "w9",
-      "owner": "skinner",
-      "entry": 5194,
-      "level": 7,
-      "health": 1,
-      "distance": 2.5,
-      "faction": 14,
-      "reaction": 2
-    },
-    {
-      "id": "w10",
-      "owner": "skinner",
-      "entry": 5194,
-      "level": 7,
-      "health": 1,
-      "distance": 2.5,
-      "faction": 14,
-      "reaction": 2
-    },
-    {
-      "id": "w11",
-      "owner": "skinner",
-      "entry": 5194,
-      "level": 7,
-      "health": 1,
-      "distance": 2.5,
-      "faction": 14,
-      "reaction": 2
-    },
-    {
-      "id": "w12",
-      "owner": "skinner",
-      "entry": 5194,
-      "level": 7,
-      "health": 1,
-      "distance": 2.5,
-      "faction": 14,
-      "reaction": 2
-    },
-    {
-      "id": "w13",
-      "owner": "skinner",
-      "entry": 5194,
-      "level": 7,
-      "health": 1,
-      "distance": 2.5,
-      "faction": 14,
-      "reaction": 2
-    },
-    {
-      "id": "w14",
-      "owner": "skinner",
-      "entry": 5194,
-      "level": 7,
-      "health": 1,
-      "distance": 2.5,
-      "faction": 14,
-      "reaction": 2
-    },
-    {
-      "id": "w15",
-      "owner": "skinner",
-      "entry": 5194,
-      "level": 7,
-      "health": 1,
-      "distance": 2.5,
-      "faction": 14,
-      "reaction": 2
-    },
-    {
-      "id": "w16",
-      "owner": "skinner",
-      "entry": 5194,
-      "level": 7,
-      "health": 1,
-      "distance": 2.5,
-      "faction": 14,
-      "reaction": 2
-    },
-    {
-      "id": "w17",
-      "owner": "skinner",
-      "entry": 5194,
-      "level": 7,
-      "health": 1,
-      "distance": 2.5,
-      "faction": 14,
-      "reaction": 2
-    },
-    {
-      "id": "w18",
-      "owner": "skinner",
-      "entry": 5194,
-      "level": 7,
-      "health": 1,
-      "distance": 2.5,
-      "faction": 14,
-      "reaction": 2
-    },
-    {
-      "id": "w19",
-      "owner": "skinner",
-      "entry": 5194,
-      "level": 7,
-      "health": 1,
-      "distance": 2.5,
-      "faction": 14,
-      "reaction": 2
-    },
-    {
-      "id": "w20",
-      "owner": "skinner",
-      "entry": 5194,
-      "level": 7,
-      "health": 1,
-      "distance": 2.5,
-      "faction": 14,
-      "reaction": 2
-    },
-    {
-      "id": "w21",
-      "owner": "skinner",
-      "entry": 5194,
-      "level": 7,
-      "health": 1,
-      "distance": 2.5,
-      "faction": 14,
-      "reaction": 2
-    },
-    {
-      "id": "w22",
-      "owner": "skinner",
-      "entry": 5194,
-      "level": 7,
-      "health": 1,
-      "distance": 2.5,
-      "faction": 14,
-      "reaction": 2
-    },
-    {
-      "id": "w23",
-      "owner": "skinner",
-      "entry": 5194,
-      "level": 7,
-      "health": 1,
-      "distance": 2.5,
-      "faction": 14,
-      "reaction": 2
-    },
-    {
-      "id": "w24",
-      "owner": "skinner",
-      "entry": 5194,
-      "level": 7,
-      "health": 1,
-      "distance": 2.5,
-      "faction": 14,
-      "reaction": 2
-    },
-    {
-      "id": "w25",
-      "owner": "skinner",
-      "entry": 5194,
-      "level": 7,
-      "health": 1,
-      "distance": 2.5,
-      "faction": 14,
-      "reaction": 2
-    },
-    {
-      "id": "w26",
-      "owner": "skinner",
-      "entry": 5194,
-      "level": 7,
-      "health": 1,
-      "distance": 2.5,
-      "faction": 14,
-      "reaction": 2
-    },
-    {
-      "id": "w27",
-      "owner": "skinner",
-      "entry": 5194,
-      "level": 7,
-      "health": 1,
-      "distance": 2.5,
-      "faction": 14,
-      "reaction": 2
-    },
-    {
-      "id": "w28",
-      "owner": "skinner",
-      "entry": 5194,
-      "level": 7,
-      "health": 1,
-      "distance": 2.5,
-      "faction": 14,
-      "reaction": 2
-    },
-    {
-      "id": "w29",
-      "owner": "skinner",
-      "entry": 5194,
-      "level": 7,
-      "health": 1,
-      "distance": 2.5,
-      "faction": 14,
-      "reaction": 2
-    },
-    {
-      "id": "w30",
-      "owner": "skinner",
-      "entry": 5194,
-      "level": 7,
-      "health": 1,
-      "distance": 2.5,
-      "faction": 14,
-      "reaction": 2
-    },
-    {
-      "id": "w31",
-      "owner": "skinner",
-      "entry": 5194,
-      "level": 7,
-      "health": 1,
-      "distance": 2.5,
-      "faction": 14,
-      "reaction": 2
-    },
-    {
-      "id": "w32",
-      "owner": "skinner",
-      "entry": 5194,
-      "level": 7,
-      "health": 1,
-      "distance": 2.5,
-      "faction": 14,
-      "reaction": 2
-    },
-    {
-      "id": "w33",
-      "owner": "skinner",
-      "entry": 5194,
-      "level": 7,
-      "health": 1,
-      "distance": 2.5,
-      "faction": 14,
-      "reaction": 2
-    },
-    {
-      "id": "w34",
-      "owner": "skinner",
-      "entry": 5194,
-      "level": 7,
-      "health": 1,
-      "distance": 2.5,
-      "faction": 14,
-      "reaction": 2
-    },
-    {
-      "id": "w35",
-      "owner": "skinner",
-      "entry": 5194,
-      "level": 7,
-      "health": 1,
-      "distance": 2.5,
-      "faction": 14,
-      "reaction": 2
-    }
-  ],
+  "creatures": [],
   "steps": [
     {
       "action": "wait",
@@ -375,6 +24,28 @@
       "action": "add_item",
       "actor": "skinner",
       "item": 7005
+    },
+    {
+      "action": "add_item",
+      "actor": "skinner",
+      "item": 14156
+    },
+    {
+      "action": "equip",
+      "actor": "skinner",
+      "item": 14156,
+      "slot": 19
+    },
+    {
+      "action": "add_item",
+      "actor": "skinner",
+      "item": 14156
+    },
+    {
+      "action": "equip",
+      "actor": "skinner",
+      "item": 14156,
+      "slot": 20
     },
     {
       "action": "learn",
@@ -389,9 +60,18 @@
       "maximum": 75
     },
     {
-      "action": "attack",
+      "action": "summon",
       "actor": "skinner",
-      "target": "w1"
+      "as": "w1",
+      "entry": 15274,
+      "distance": 2.5,
+      "unowned": true
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "skinner",
+      "entry": 15274,
+      "kill": true
     },
     {
       "action": "assert",
@@ -401,6 +81,34 @@
       "within_ms": 10000
     },
     {
+      "action": "loot_creature",
+      "actor": "skinner",
+      "target": "w1"
+    },
+    {
+      "action": "loot_slot",
+      "actor": "skinner",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "skinner",
+      "slot": 1
+    },
+    {
+      "action": "loot_slot",
+      "actor": "skinner",
+      "slot": 2
+    },
+    {
+      "action": "close_loot",
+      "actor": "skinner"
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
       "action": "cast",
       "actor": "skinner",
       "spell": 8613,
@@ -423,9 +131,18 @@
       "actor": "skinner"
     },
     {
-      "action": "attack",
+      "action": "summon",
       "actor": "skinner",
-      "target": "w2"
+      "as": "w2",
+      "entry": 15274,
+      "distance": 2.5,
+      "unowned": true
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "skinner",
+      "entry": 15274,
+      "kill": true
     },
     {
       "action": "assert",
@@ -435,6 +152,34 @@
       "within_ms": 10000
     },
     {
+      "action": "loot_creature",
+      "actor": "skinner",
+      "target": "w2"
+    },
+    {
+      "action": "loot_slot",
+      "actor": "skinner",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "skinner",
+      "slot": 1
+    },
+    {
+      "action": "loot_slot",
+      "actor": "skinner",
+      "slot": 2
+    },
+    {
+      "action": "close_loot",
+      "actor": "skinner"
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
       "action": "cast",
       "actor": "skinner",
       "spell": 8613,
@@ -457,9 +202,18 @@
       "actor": "skinner"
     },
     {
-      "action": "attack",
+      "action": "summon",
       "actor": "skinner",
-      "target": "w3"
+      "as": "w3",
+      "entry": 15274,
+      "distance": 2.5,
+      "unowned": true
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "skinner",
+      "entry": 15274,
+      "kill": true
     },
     {
       "action": "assert",
@@ -469,6 +223,34 @@
       "within_ms": 10000
     },
     {
+      "action": "loot_creature",
+      "actor": "skinner",
+      "target": "w3"
+    },
+    {
+      "action": "loot_slot",
+      "actor": "skinner",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "skinner",
+      "slot": 1
+    },
+    {
+      "action": "loot_slot",
+      "actor": "skinner",
+      "slot": 2
+    },
+    {
+      "action": "close_loot",
+      "actor": "skinner"
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
       "action": "cast",
       "actor": "skinner",
       "spell": 8613,
@@ -491,9 +273,18 @@
       "actor": "skinner"
     },
     {
-      "action": "attack",
+      "action": "summon",
       "actor": "skinner",
-      "target": "w4"
+      "as": "w4",
+      "entry": 15274,
+      "distance": 2.5,
+      "unowned": true
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "skinner",
+      "entry": 15274,
+      "kill": true
     },
     {
       "action": "assert",
@@ -503,6 +294,34 @@
       "within_ms": 10000
     },
     {
+      "action": "loot_creature",
+      "actor": "skinner",
+      "target": "w4"
+    },
+    {
+      "action": "loot_slot",
+      "actor": "skinner",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "skinner",
+      "slot": 1
+    },
+    {
+      "action": "loot_slot",
+      "actor": "skinner",
+      "slot": 2
+    },
+    {
+      "action": "close_loot",
+      "actor": "skinner"
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
       "action": "cast",
       "actor": "skinner",
       "spell": 8613,
@@ -525,9 +344,18 @@
       "actor": "skinner"
     },
     {
-      "action": "attack",
+      "action": "summon",
       "actor": "skinner",
-      "target": "w5"
+      "as": "w5",
+      "entry": 15274,
+      "distance": 2.5,
+      "unowned": true
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "skinner",
+      "entry": 15274,
+      "kill": true
     },
     {
       "action": "assert",
@@ -537,6 +365,34 @@
       "within_ms": 10000
     },
     {
+      "action": "loot_creature",
+      "actor": "skinner",
+      "target": "w5"
+    },
+    {
+      "action": "loot_slot",
+      "actor": "skinner",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "skinner",
+      "slot": 1
+    },
+    {
+      "action": "loot_slot",
+      "actor": "skinner",
+      "slot": 2
+    },
+    {
+      "action": "close_loot",
+      "actor": "skinner"
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
       "action": "cast",
       "actor": "skinner",
       "spell": 8613,
@@ -559,9 +415,18 @@
       "actor": "skinner"
     },
     {
-      "action": "attack",
+      "action": "summon",
       "actor": "skinner",
-      "target": "w6"
+      "as": "w6",
+      "entry": 15274,
+      "distance": 2.5,
+      "unowned": true
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "skinner",
+      "entry": 15274,
+      "kill": true
     },
     {
       "action": "assert",
@@ -571,6 +436,34 @@
       "within_ms": 10000
     },
     {
+      "action": "loot_creature",
+      "actor": "skinner",
+      "target": "w6"
+    },
+    {
+      "action": "loot_slot",
+      "actor": "skinner",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "skinner",
+      "slot": 1
+    },
+    {
+      "action": "loot_slot",
+      "actor": "skinner",
+      "slot": 2
+    },
+    {
+      "action": "close_loot",
+      "actor": "skinner"
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
       "action": "cast",
       "actor": "skinner",
       "spell": 8613,
@@ -593,9 +486,18 @@
       "actor": "skinner"
     },
     {
-      "action": "attack",
+      "action": "summon",
       "actor": "skinner",
-      "target": "w7"
+      "as": "w7",
+      "entry": 15274,
+      "distance": 2.5,
+      "unowned": true
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "skinner",
+      "entry": 15274,
+      "kill": true
     },
     {
       "action": "assert",
@@ -605,6 +507,34 @@
       "within_ms": 10000
     },
     {
+      "action": "loot_creature",
+      "actor": "skinner",
+      "target": "w7"
+    },
+    {
+      "action": "loot_slot",
+      "actor": "skinner",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "skinner",
+      "slot": 1
+    },
+    {
+      "action": "loot_slot",
+      "actor": "skinner",
+      "slot": 2
+    },
+    {
+      "action": "close_loot",
+      "actor": "skinner"
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
       "action": "cast",
       "actor": "skinner",
       "spell": 8613,
@@ -627,9 +557,18 @@
       "actor": "skinner"
     },
     {
-      "action": "attack",
+      "action": "summon",
       "actor": "skinner",
-      "target": "w8"
+      "as": "w8",
+      "entry": 15274,
+      "distance": 2.5,
+      "unowned": true
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "skinner",
+      "entry": 15274,
+      "kill": true
     },
     {
       "action": "assert",
@@ -639,6 +578,34 @@
       "within_ms": 10000
     },
     {
+      "action": "loot_creature",
+      "actor": "skinner",
+      "target": "w8"
+    },
+    {
+      "action": "loot_slot",
+      "actor": "skinner",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "skinner",
+      "slot": 1
+    },
+    {
+      "action": "loot_slot",
+      "actor": "skinner",
+      "slot": 2
+    },
+    {
+      "action": "close_loot",
+      "actor": "skinner"
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
       "action": "cast",
       "actor": "skinner",
       "spell": 8613,
@@ -661,9 +628,18 @@
       "actor": "skinner"
     },
     {
-      "action": "attack",
+      "action": "summon",
       "actor": "skinner",
-      "target": "w9"
+      "as": "w9",
+      "entry": 15274,
+      "distance": 2.5,
+      "unowned": true
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "skinner",
+      "entry": 15274,
+      "kill": true
     },
     {
       "action": "assert",
@@ -673,6 +649,34 @@
       "within_ms": 10000
     },
     {
+      "action": "loot_creature",
+      "actor": "skinner",
+      "target": "w9"
+    },
+    {
+      "action": "loot_slot",
+      "actor": "skinner",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "skinner",
+      "slot": 1
+    },
+    {
+      "action": "loot_slot",
+      "actor": "skinner",
+      "slot": 2
+    },
+    {
+      "action": "close_loot",
+      "actor": "skinner"
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
       "action": "cast",
       "actor": "skinner",
       "spell": 8613,
@@ -695,9 +699,18 @@
       "actor": "skinner"
     },
     {
-      "action": "attack",
+      "action": "summon",
       "actor": "skinner",
-      "target": "w10"
+      "as": "w10",
+      "entry": 15274,
+      "distance": 2.5,
+      "unowned": true
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "skinner",
+      "entry": 15274,
+      "kill": true
     },
     {
       "action": "assert",
@@ -707,6 +720,34 @@
       "within_ms": 10000
     },
     {
+      "action": "loot_creature",
+      "actor": "skinner",
+      "target": "w10"
+    },
+    {
+      "action": "loot_slot",
+      "actor": "skinner",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "skinner",
+      "slot": 1
+    },
+    {
+      "action": "loot_slot",
+      "actor": "skinner",
+      "slot": 2
+    },
+    {
+      "action": "close_loot",
+      "actor": "skinner"
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
       "action": "cast",
       "actor": "skinner",
       "spell": 8613,
@@ -729,9 +770,18 @@
       "actor": "skinner"
     },
     {
-      "action": "attack",
+      "action": "summon",
       "actor": "skinner",
-      "target": "w11"
+      "as": "w11",
+      "entry": 15274,
+      "distance": 2.5,
+      "unowned": true
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "skinner",
+      "entry": 15274,
+      "kill": true
     },
     {
       "action": "assert",
@@ -741,6 +791,34 @@
       "within_ms": 10000
     },
     {
+      "action": "loot_creature",
+      "actor": "skinner",
+      "target": "w11"
+    },
+    {
+      "action": "loot_slot",
+      "actor": "skinner",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "skinner",
+      "slot": 1
+    },
+    {
+      "action": "loot_slot",
+      "actor": "skinner",
+      "slot": 2
+    },
+    {
+      "action": "close_loot",
+      "actor": "skinner"
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
       "action": "cast",
       "actor": "skinner",
       "spell": 8613,
@@ -763,9 +841,18 @@
       "actor": "skinner"
     },
     {
-      "action": "attack",
+      "action": "summon",
       "actor": "skinner",
-      "target": "w12"
+      "as": "w12",
+      "entry": 15274,
+      "distance": 2.5,
+      "unowned": true
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "skinner",
+      "entry": 15274,
+      "kill": true
     },
     {
       "action": "assert",
@@ -775,6 +862,34 @@
       "within_ms": 10000
     },
     {
+      "action": "loot_creature",
+      "actor": "skinner",
+      "target": "w12"
+    },
+    {
+      "action": "loot_slot",
+      "actor": "skinner",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "skinner",
+      "slot": 1
+    },
+    {
+      "action": "loot_slot",
+      "actor": "skinner",
+      "slot": 2
+    },
+    {
+      "action": "close_loot",
+      "actor": "skinner"
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
       "action": "cast",
       "actor": "skinner",
       "spell": 8613,
@@ -797,9 +912,18 @@
       "actor": "skinner"
     },
     {
-      "action": "attack",
+      "action": "summon",
       "actor": "skinner",
-      "target": "w13"
+      "as": "w13",
+      "entry": 15274,
+      "distance": 2.5,
+      "unowned": true
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "skinner",
+      "entry": 15274,
+      "kill": true
     },
     {
       "action": "assert",
@@ -809,6 +933,34 @@
       "within_ms": 10000
     },
     {
+      "action": "loot_creature",
+      "actor": "skinner",
+      "target": "w13"
+    },
+    {
+      "action": "loot_slot",
+      "actor": "skinner",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "skinner",
+      "slot": 1
+    },
+    {
+      "action": "loot_slot",
+      "actor": "skinner",
+      "slot": 2
+    },
+    {
+      "action": "close_loot",
+      "actor": "skinner"
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
       "action": "cast",
       "actor": "skinner",
       "spell": 8613,
@@ -831,9 +983,18 @@
       "actor": "skinner"
     },
     {
-      "action": "attack",
+      "action": "summon",
       "actor": "skinner",
-      "target": "w14"
+      "as": "w14",
+      "entry": 15274,
+      "distance": 2.5,
+      "unowned": true
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "skinner",
+      "entry": 15274,
+      "kill": true
     },
     {
       "action": "assert",
@@ -843,6 +1004,34 @@
       "within_ms": 10000
     },
     {
+      "action": "loot_creature",
+      "actor": "skinner",
+      "target": "w14"
+    },
+    {
+      "action": "loot_slot",
+      "actor": "skinner",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "skinner",
+      "slot": 1
+    },
+    {
+      "action": "loot_slot",
+      "actor": "skinner",
+      "slot": 2
+    },
+    {
+      "action": "close_loot",
+      "actor": "skinner"
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
       "action": "cast",
       "actor": "skinner",
       "spell": 8613,
@@ -865,9 +1054,18 @@
       "actor": "skinner"
     },
     {
-      "action": "attack",
+      "action": "summon",
       "actor": "skinner",
-      "target": "w15"
+      "as": "w15",
+      "entry": 15274,
+      "distance": 2.5,
+      "unowned": true
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "skinner",
+      "entry": 15274,
+      "kill": true
     },
     {
       "action": "assert",
@@ -877,6 +1075,34 @@
       "within_ms": 10000
     },
     {
+      "action": "loot_creature",
+      "actor": "skinner",
+      "target": "w15"
+    },
+    {
+      "action": "loot_slot",
+      "actor": "skinner",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "skinner",
+      "slot": 1
+    },
+    {
+      "action": "loot_slot",
+      "actor": "skinner",
+      "slot": 2
+    },
+    {
+      "action": "close_loot",
+      "actor": "skinner"
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
       "action": "cast",
       "actor": "skinner",
       "spell": 8613,
@@ -899,9 +1125,18 @@
       "actor": "skinner"
     },
     {
-      "action": "attack",
+      "action": "summon",
       "actor": "skinner",
-      "target": "w16"
+      "as": "w16",
+      "entry": 15274,
+      "distance": 2.5,
+      "unowned": true
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "skinner",
+      "entry": 15274,
+      "kill": true
     },
     {
       "action": "assert",
@@ -911,6 +1146,34 @@
       "within_ms": 10000
     },
     {
+      "action": "loot_creature",
+      "actor": "skinner",
+      "target": "w16"
+    },
+    {
+      "action": "loot_slot",
+      "actor": "skinner",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "skinner",
+      "slot": 1
+    },
+    {
+      "action": "loot_slot",
+      "actor": "skinner",
+      "slot": 2
+    },
+    {
+      "action": "close_loot",
+      "actor": "skinner"
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
       "action": "cast",
       "actor": "skinner",
       "spell": 8613,
@@ -933,9 +1196,18 @@
       "actor": "skinner"
     },
     {
-      "action": "attack",
+      "action": "summon",
       "actor": "skinner",
-      "target": "w17"
+      "as": "w17",
+      "entry": 15274,
+      "distance": 2.5,
+      "unowned": true
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "skinner",
+      "entry": 15274,
+      "kill": true
     },
     {
       "action": "assert",
@@ -945,6 +1217,34 @@
       "within_ms": 10000
     },
     {
+      "action": "loot_creature",
+      "actor": "skinner",
+      "target": "w17"
+    },
+    {
+      "action": "loot_slot",
+      "actor": "skinner",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "skinner",
+      "slot": 1
+    },
+    {
+      "action": "loot_slot",
+      "actor": "skinner",
+      "slot": 2
+    },
+    {
+      "action": "close_loot",
+      "actor": "skinner"
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
       "action": "cast",
       "actor": "skinner",
       "spell": 8613,
@@ -967,9 +1267,18 @@
       "actor": "skinner"
     },
     {
-      "action": "attack",
+      "action": "summon",
       "actor": "skinner",
-      "target": "w18"
+      "as": "w18",
+      "entry": 15274,
+      "distance": 2.5,
+      "unowned": true
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "skinner",
+      "entry": 15274,
+      "kill": true
     },
     {
       "action": "assert",
@@ -979,6 +1288,34 @@
       "within_ms": 10000
     },
     {
+      "action": "loot_creature",
+      "actor": "skinner",
+      "target": "w18"
+    },
+    {
+      "action": "loot_slot",
+      "actor": "skinner",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "skinner",
+      "slot": 1
+    },
+    {
+      "action": "loot_slot",
+      "actor": "skinner",
+      "slot": 2
+    },
+    {
+      "action": "close_loot",
+      "actor": "skinner"
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
       "action": "cast",
       "actor": "skinner",
       "spell": 8613,
@@ -1001,9 +1338,18 @@
       "actor": "skinner"
     },
     {
-      "action": "attack",
+      "action": "summon",
       "actor": "skinner",
-      "target": "w19"
+      "as": "w19",
+      "entry": 15274,
+      "distance": 2.5,
+      "unowned": true
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "skinner",
+      "entry": 15274,
+      "kill": true
     },
     {
       "action": "assert",
@@ -1013,6 +1359,34 @@
       "within_ms": 10000
     },
     {
+      "action": "loot_creature",
+      "actor": "skinner",
+      "target": "w19"
+    },
+    {
+      "action": "loot_slot",
+      "actor": "skinner",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "skinner",
+      "slot": 1
+    },
+    {
+      "action": "loot_slot",
+      "actor": "skinner",
+      "slot": 2
+    },
+    {
+      "action": "close_loot",
+      "actor": "skinner"
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
       "action": "cast",
       "actor": "skinner",
       "spell": 8613,
@@ -1035,9 +1409,18 @@
       "actor": "skinner"
     },
     {
-      "action": "attack",
+      "action": "summon",
       "actor": "skinner",
-      "target": "w20"
+      "as": "w20",
+      "entry": 15274,
+      "distance": 2.5,
+      "unowned": true
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "skinner",
+      "entry": 15274,
+      "kill": true
     },
     {
       "action": "assert",
@@ -1047,6 +1430,34 @@
       "within_ms": 10000
     },
     {
+      "action": "loot_creature",
+      "actor": "skinner",
+      "target": "w20"
+    },
+    {
+      "action": "loot_slot",
+      "actor": "skinner",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "skinner",
+      "slot": 1
+    },
+    {
+      "action": "loot_slot",
+      "actor": "skinner",
+      "slot": 2
+    },
+    {
+      "action": "close_loot",
+      "actor": "skinner"
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
       "action": "cast",
       "actor": "skinner",
       "spell": 8613,
@@ -1069,9 +1480,18 @@
       "actor": "skinner"
     },
     {
-      "action": "attack",
+      "action": "summon",
       "actor": "skinner",
-      "target": "w21"
+      "as": "w21",
+      "entry": 15274,
+      "distance": 2.5,
+      "unowned": true
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "skinner",
+      "entry": 15274,
+      "kill": true
     },
     {
       "action": "assert",
@@ -1081,6 +1501,34 @@
       "within_ms": 10000
     },
     {
+      "action": "loot_creature",
+      "actor": "skinner",
+      "target": "w21"
+    },
+    {
+      "action": "loot_slot",
+      "actor": "skinner",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "skinner",
+      "slot": 1
+    },
+    {
+      "action": "loot_slot",
+      "actor": "skinner",
+      "slot": 2
+    },
+    {
+      "action": "close_loot",
+      "actor": "skinner"
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
       "action": "cast",
       "actor": "skinner",
       "spell": 8613,
@@ -1103,9 +1551,18 @@
       "actor": "skinner"
     },
     {
-      "action": "attack",
+      "action": "summon",
       "actor": "skinner",
-      "target": "w22"
+      "as": "w22",
+      "entry": 15274,
+      "distance": 2.5,
+      "unowned": true
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "skinner",
+      "entry": 15274,
+      "kill": true
     },
     {
       "action": "assert",
@@ -1115,6 +1572,34 @@
       "within_ms": 10000
     },
     {
+      "action": "loot_creature",
+      "actor": "skinner",
+      "target": "w22"
+    },
+    {
+      "action": "loot_slot",
+      "actor": "skinner",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "skinner",
+      "slot": 1
+    },
+    {
+      "action": "loot_slot",
+      "actor": "skinner",
+      "slot": 2
+    },
+    {
+      "action": "close_loot",
+      "actor": "skinner"
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
       "action": "cast",
       "actor": "skinner",
       "spell": 8613,
@@ -1137,9 +1622,18 @@
       "actor": "skinner"
     },
     {
-      "action": "attack",
+      "action": "summon",
       "actor": "skinner",
-      "target": "w23"
+      "as": "w23",
+      "entry": 15274,
+      "distance": 2.5,
+      "unowned": true
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "skinner",
+      "entry": 15274,
+      "kill": true
     },
     {
       "action": "assert",
@@ -1149,6 +1643,34 @@
       "within_ms": 10000
     },
     {
+      "action": "loot_creature",
+      "actor": "skinner",
+      "target": "w23"
+    },
+    {
+      "action": "loot_slot",
+      "actor": "skinner",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "skinner",
+      "slot": 1
+    },
+    {
+      "action": "loot_slot",
+      "actor": "skinner",
+      "slot": 2
+    },
+    {
+      "action": "close_loot",
+      "actor": "skinner"
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
       "action": "cast",
       "actor": "skinner",
       "spell": 8613,
@@ -1171,9 +1693,18 @@
       "actor": "skinner"
     },
     {
-      "action": "attack",
+      "action": "summon",
       "actor": "skinner",
-      "target": "w24"
+      "as": "w24",
+      "entry": 15274,
+      "distance": 2.5,
+      "unowned": true
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "skinner",
+      "entry": 15274,
+      "kill": true
     },
     {
       "action": "assert",
@@ -1183,6 +1714,34 @@
       "within_ms": 10000
     },
     {
+      "action": "loot_creature",
+      "actor": "skinner",
+      "target": "w24"
+    },
+    {
+      "action": "loot_slot",
+      "actor": "skinner",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "skinner",
+      "slot": 1
+    },
+    {
+      "action": "loot_slot",
+      "actor": "skinner",
+      "slot": 2
+    },
+    {
+      "action": "close_loot",
+      "actor": "skinner"
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
       "action": "cast",
       "actor": "skinner",
       "spell": 8613,
@@ -1205,9 +1764,18 @@
       "actor": "skinner"
     },
     {
-      "action": "attack",
+      "action": "summon",
       "actor": "skinner",
-      "target": "w25"
+      "as": "w25",
+      "entry": 15274,
+      "distance": 2.5,
+      "unowned": true
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "skinner",
+      "entry": 15274,
+      "kill": true
     },
     {
       "action": "assert",
@@ -1217,6 +1785,34 @@
       "within_ms": 10000
     },
     {
+      "action": "loot_creature",
+      "actor": "skinner",
+      "target": "w25"
+    },
+    {
+      "action": "loot_slot",
+      "actor": "skinner",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "skinner",
+      "slot": 1
+    },
+    {
+      "action": "loot_slot",
+      "actor": "skinner",
+      "slot": 2
+    },
+    {
+      "action": "close_loot",
+      "actor": "skinner"
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
       "action": "cast",
       "actor": "skinner",
       "spell": 8613,
@@ -1239,9 +1835,18 @@
       "actor": "skinner"
     },
     {
-      "action": "attack",
+      "action": "summon",
       "actor": "skinner",
-      "target": "w26"
+      "as": "w26",
+      "entry": 15274,
+      "distance": 2.5,
+      "unowned": true
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "skinner",
+      "entry": 15274,
+      "kill": true
     },
     {
       "action": "assert",
@@ -1251,6 +1856,34 @@
       "within_ms": 10000
     },
     {
+      "action": "loot_creature",
+      "actor": "skinner",
+      "target": "w26"
+    },
+    {
+      "action": "loot_slot",
+      "actor": "skinner",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "skinner",
+      "slot": 1
+    },
+    {
+      "action": "loot_slot",
+      "actor": "skinner",
+      "slot": 2
+    },
+    {
+      "action": "close_loot",
+      "actor": "skinner"
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
       "action": "cast",
       "actor": "skinner",
       "spell": 8613,
@@ -1273,9 +1906,18 @@
       "actor": "skinner"
     },
     {
-      "action": "attack",
+      "action": "summon",
       "actor": "skinner",
-      "target": "w27"
+      "as": "w27",
+      "entry": 15274,
+      "distance": 2.5,
+      "unowned": true
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "skinner",
+      "entry": 15274,
+      "kill": true
     },
     {
       "action": "assert",
@@ -1285,6 +1927,34 @@
       "within_ms": 10000
     },
     {
+      "action": "loot_creature",
+      "actor": "skinner",
+      "target": "w27"
+    },
+    {
+      "action": "loot_slot",
+      "actor": "skinner",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "skinner",
+      "slot": 1
+    },
+    {
+      "action": "loot_slot",
+      "actor": "skinner",
+      "slot": 2
+    },
+    {
+      "action": "close_loot",
+      "actor": "skinner"
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
       "action": "cast",
       "actor": "skinner",
       "spell": 8613,
@@ -1307,9 +1977,18 @@
       "actor": "skinner"
     },
     {
-      "action": "attack",
+      "action": "summon",
       "actor": "skinner",
-      "target": "w28"
+      "as": "w28",
+      "entry": 15274,
+      "distance": 2.5,
+      "unowned": true
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "skinner",
+      "entry": 15274,
+      "kill": true
     },
     {
       "action": "assert",
@@ -1319,6 +1998,34 @@
       "within_ms": 10000
     },
     {
+      "action": "loot_creature",
+      "actor": "skinner",
+      "target": "w28"
+    },
+    {
+      "action": "loot_slot",
+      "actor": "skinner",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "skinner",
+      "slot": 1
+    },
+    {
+      "action": "loot_slot",
+      "actor": "skinner",
+      "slot": 2
+    },
+    {
+      "action": "close_loot",
+      "actor": "skinner"
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
       "action": "cast",
       "actor": "skinner",
       "spell": 8613,
@@ -1341,9 +2048,18 @@
       "actor": "skinner"
     },
     {
-      "action": "attack",
+      "action": "summon",
       "actor": "skinner",
-      "target": "w29"
+      "as": "w29",
+      "entry": 15274,
+      "distance": 2.5,
+      "unowned": true
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "skinner",
+      "entry": 15274,
+      "kill": true
     },
     {
       "action": "assert",
@@ -1353,6 +2069,34 @@
       "within_ms": 10000
     },
     {
+      "action": "loot_creature",
+      "actor": "skinner",
+      "target": "w29"
+    },
+    {
+      "action": "loot_slot",
+      "actor": "skinner",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "skinner",
+      "slot": 1
+    },
+    {
+      "action": "loot_slot",
+      "actor": "skinner",
+      "slot": 2
+    },
+    {
+      "action": "close_loot",
+      "actor": "skinner"
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
       "action": "cast",
       "actor": "skinner",
       "spell": 8613,
@@ -1375,9 +2119,18 @@
       "actor": "skinner"
     },
     {
-      "action": "attack",
+      "action": "summon",
       "actor": "skinner",
-      "target": "w30"
+      "as": "w30",
+      "entry": 15274,
+      "distance": 2.5,
+      "unowned": true
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "skinner",
+      "entry": 15274,
+      "kill": true
     },
     {
       "action": "assert",
@@ -1387,6 +2140,34 @@
       "within_ms": 10000
     },
     {
+      "action": "loot_creature",
+      "actor": "skinner",
+      "target": "w30"
+    },
+    {
+      "action": "loot_slot",
+      "actor": "skinner",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "skinner",
+      "slot": 1
+    },
+    {
+      "action": "loot_slot",
+      "actor": "skinner",
+      "slot": 2
+    },
+    {
+      "action": "close_loot",
+      "actor": "skinner"
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
       "action": "cast",
       "actor": "skinner",
       "spell": 8613,
@@ -1409,9 +2190,18 @@
       "actor": "skinner"
     },
     {
-      "action": "attack",
+      "action": "summon",
       "actor": "skinner",
-      "target": "w31"
+      "as": "w31",
+      "entry": 15274,
+      "distance": 2.5,
+      "unowned": true
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "skinner",
+      "entry": 15274,
+      "kill": true
     },
     {
       "action": "assert",
@@ -1421,6 +2211,34 @@
       "within_ms": 10000
     },
     {
+      "action": "loot_creature",
+      "actor": "skinner",
+      "target": "w31"
+    },
+    {
+      "action": "loot_slot",
+      "actor": "skinner",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "skinner",
+      "slot": 1
+    },
+    {
+      "action": "loot_slot",
+      "actor": "skinner",
+      "slot": 2
+    },
+    {
+      "action": "close_loot",
+      "actor": "skinner"
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
       "action": "cast",
       "actor": "skinner",
       "spell": 8613,
@@ -1443,9 +2261,18 @@
       "actor": "skinner"
     },
     {
-      "action": "attack",
+      "action": "summon",
       "actor": "skinner",
-      "target": "w32"
+      "as": "w32",
+      "entry": 15274,
+      "distance": 2.5,
+      "unowned": true
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "skinner",
+      "entry": 15274,
+      "kill": true
     },
     {
       "action": "assert",
@@ -1455,6 +2282,34 @@
       "within_ms": 10000
     },
     {
+      "action": "loot_creature",
+      "actor": "skinner",
+      "target": "w32"
+    },
+    {
+      "action": "loot_slot",
+      "actor": "skinner",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "skinner",
+      "slot": 1
+    },
+    {
+      "action": "loot_slot",
+      "actor": "skinner",
+      "slot": 2
+    },
+    {
+      "action": "close_loot",
+      "actor": "skinner"
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
       "action": "cast",
       "actor": "skinner",
       "spell": 8613,
@@ -1477,9 +2332,18 @@
       "actor": "skinner"
     },
     {
-      "action": "attack",
+      "action": "summon",
       "actor": "skinner",
-      "target": "w33"
+      "as": "w33",
+      "entry": 15274,
+      "distance": 2.5,
+      "unowned": true
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "skinner",
+      "entry": 15274,
+      "kill": true
     },
     {
       "action": "assert",
@@ -1489,6 +2353,34 @@
       "within_ms": 10000
     },
     {
+      "action": "loot_creature",
+      "actor": "skinner",
+      "target": "w33"
+    },
+    {
+      "action": "loot_slot",
+      "actor": "skinner",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "skinner",
+      "slot": 1
+    },
+    {
+      "action": "loot_slot",
+      "actor": "skinner",
+      "slot": 2
+    },
+    {
+      "action": "close_loot",
+      "actor": "skinner"
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
       "action": "cast",
       "actor": "skinner",
       "spell": 8613,
@@ -1511,9 +2403,18 @@
       "actor": "skinner"
     },
     {
-      "action": "attack",
+      "action": "summon",
       "actor": "skinner",
-      "target": "w34"
+      "as": "w34",
+      "entry": 15274,
+      "distance": 2.5,
+      "unowned": true
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "skinner",
+      "entry": 15274,
+      "kill": true
     },
     {
       "action": "assert",
@@ -1521,6 +2422,34 @@
       "metric": "alive",
       "equals": 0,
       "within_ms": 10000
+    },
+    {
+      "action": "loot_creature",
+      "actor": "skinner",
+      "target": "w34"
+    },
+    {
+      "action": "loot_slot",
+      "actor": "skinner",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "skinner",
+      "slot": 1
+    },
+    {
+      "action": "loot_slot",
+      "actor": "skinner",
+      "slot": 2
+    },
+    {
+      "action": "close_loot",
+      "actor": "skinner"
+    },
+    {
+      "action": "wait",
+      "ms": 200
     },
     {
       "action": "cast",
@@ -1545,9 +2474,18 @@
       "actor": "skinner"
     },
     {
-      "action": "attack",
+      "action": "summon",
       "actor": "skinner",
-      "target": "w35"
+      "as": "w35",
+      "entry": 15274,
+      "distance": 2.5,
+      "unowned": true
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "skinner",
+      "entry": 15274,
+      "kill": true
     },
     {
       "action": "assert",
@@ -1555,6 +2493,34 @@
       "metric": "alive",
       "equals": 0,
       "within_ms": 10000
+    },
+    {
+      "action": "loot_creature",
+      "actor": "skinner",
+      "target": "w35"
+    },
+    {
+      "action": "loot_slot",
+      "actor": "skinner",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "skinner",
+      "slot": 1
+    },
+    {
+      "action": "loot_slot",
+      "actor": "skinner",
+      "slot": 2
+    },
+    {
+      "action": "close_loot",
+      "actor": "skinner"
+    },
+    {
+      "action": "wait",
+      "ms": 200
     },
     {
       "action": "cast",
