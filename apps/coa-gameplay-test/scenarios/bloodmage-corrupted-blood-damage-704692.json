@@ -215,6 +215,11 @@
       "target": "dummy"
     },
     {
+      "action": "wait",
+      "label": "Let the last missile land before reading",
+      "ms": 3000
+    },
+    {
       "action": "snapshot",
       "label": "Uncorrupted Bloodbolt total",
       "actor": "bloodmage",
@@ -314,6 +319,11 @@
       "actor": "bloodmage",
       "spell": 578305,
       "target": "humanoid"
+    },
+    {
+      "action": "wait",
+      "label": "Let the last missile land before reading",
+      "ms": 3000
     },
     {
       "action": "assert",
