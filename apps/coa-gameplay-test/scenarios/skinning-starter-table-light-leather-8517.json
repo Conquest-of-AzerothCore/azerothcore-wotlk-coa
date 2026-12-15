@@ -1,0 +1,1606 @@
+{
+  "schema": 1,
+  "name": "Starter skinning table 100001 drops Light Leather instead of Light Hide (#8517)",
+  "contract": "skinning_loot_template Entry 100001 (0-10 beasts) previously held item 783 (Light Hide) instead of item 2318 (Light Leather) alongside 2934 (Ruined Leather Scraps). Skinning 35 empty-corpse wolves using table 100001 (on a non-Bushcraft character to avoid Crude Leather interference) must yield Light Leather (2318) and Ruined Leather Scraps (2934) with zero Light Hide (783).",
+  "timeout_ms": 150000,
+  "players": [
+    {
+      "id": "skinner",
+      "race": 1,
+      "class": 1,
+      "level": 10,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "w1",
+      "owner": "skinner",
+      "entry": 5194,
+      "level": 7,
+      "health": 1,
+      "distance": 2.5,
+      "faction": 14,
+      "reaction": 2
+    },
+    {
+      "id": "w2",
+      "owner": "skinner",
+      "entry": 5194,
+      "level": 7,
+      "health": 1,
+      "distance": 2.5,
+      "faction": 14,
+      "reaction": 2
+    },
+    {
+      "id": "w3",
+      "owner": "skinner",
+      "entry": 5194,
+      "level": 7,
+      "health": 1,
+      "distance": 2.5,
+      "faction": 14,
+      "reaction": 2
+    },
+    {
+      "id": "w4",
+      "owner": "skinner",
+      "entry": 5194,
+      "level": 7,
+      "health": 1,
+      "distance": 2.5,
+      "faction": 14,
+      "reaction": 2
+    },
+    {
+      "id": "w5",
+      "owner": "skinner",
+      "entry": 5194,
+      "level": 7,
+      "health": 1,
+      "distance": 2.5,
+      "faction": 14,
+      "reaction": 2
+    },
+    {
+      "id": "w6",
+      "owner": "skinner",
+      "entry": 5194,
+      "level": 7,
+      "health": 1,
+      "distance": 2.5,
+      "faction": 14,
+      "reaction": 2
+    },
+    {
+      "id": "w7",
+      "owner": "skinner",
+      "entry": 5194,
+      "level": 7,
+      "health": 1,
+      "distance": 2.5,
+      "faction": 14,
+      "reaction": 2
+    },
+    {
+      "id": "w8",
+      "owner": "skinner",
+      "entry": 5194,
+      "level": 7,
+      "health": 1,
+      "distance": 2.5,
+      "faction": 14,
+      "reaction": 2
+    },
+    {
+      "id": "w9",
+      "owner": "skinner",
+      "entry": 5194,
+      "level": 7,
+      "health": 1,
+      "distance": 2.5,
+      "faction": 14,
+      "reaction": 2
+    },
+    {
+      "id": "w10",
+      "owner": "skinner",
+      "entry": 5194,
+      "level": 7,
+      "health": 1,
+      "distance": 2.5,
+      "faction": 14,
+      "reaction": 2
+    },
+    {
+      "id": "w11",
+      "owner": "skinner",
+      "entry": 5194,
+      "level": 7,
+      "health": 1,
+      "distance": 2.5,
+      "faction": 14,
+      "reaction": 2
+    },
+    {
+      "id": "w12",
+      "owner": "skinner",
+      "entry": 5194,
+      "level": 7,
+      "health": 1,
+      "distance": 2.5,
+      "faction": 14,
+      "reaction": 2
+    },
+    {
+      "id": "w13",
+      "owner": "skinner",
+      "entry": 5194,
+      "level": 7,
+      "health": 1,
+      "distance": 2.5,
+      "faction": 14,
+      "reaction": 2
+    },
+    {
+      "id": "w14",
+      "owner": "skinner",
+      "entry": 5194,
+      "level": 7,
+      "health": 1,
+      "distance": 2.5,
+      "faction": 14,
+      "reaction": 2
+    },
+    {
+      "id": "w15",
+      "owner": "skinner",
+      "entry": 5194,
+      "level": 7,
+      "health": 1,
+      "distance": 2.5,
+      "faction": 14,
+      "reaction": 2
+    },
+    {
+      "id": "w16",
+      "owner": "skinner",
+      "entry": 5194,
+      "level": 7,
+      "health": 1,
+      "distance": 2.5,
+      "faction": 14,
+      "reaction": 2
+    },
+    {
+      "id": "w17",
+      "owner": "skinner",
+      "entry": 5194,
+      "level": 7,
+      "health": 1,
+      "distance": 2.5,
+      "faction": 14,
+      "reaction": 2
+    },
+    {
+      "id": "w18",
+      "owner": "skinner",
+      "entry": 5194,
+      "level": 7,
+      "health": 1,
+      "distance": 2.5,
+      "faction": 14,
+      "reaction": 2
+    },
+    {
+      "id": "w19",
+      "owner": "skinner",
+      "entry": 5194,
+      "level": 7,
+      "health": 1,
+      "distance": 2.5,
+      "faction": 14,
+      "reaction": 2
+    },
+    {
+      "id": "w20",
+      "owner": "skinner",
+      "entry": 5194,
+      "level": 7,
+      "health": 1,
+      "distance": 2.5,
+      "faction": 14,
+      "reaction": 2
+    },
+    {
+      "id": "w21",
+      "owner": "skinner",
+      "entry": 5194,
+      "level": 7,
+      "health": 1,
+      "distance": 2.5,
+      "faction": 14,
+      "reaction": 2
+    },
+    {
+      "id": "w22",
+      "owner": "skinner",
+      "entry": 5194,
+      "level": 7,
+      "health": 1,
+      "distance": 2.5,
+      "faction": 14,
+      "reaction": 2
+    },
+    {
+      "id": "w23",
+      "owner": "skinner",
+      "entry": 5194,
+      "level": 7,
+      "health": 1,
+      "distance": 2.5,
+      "faction": 14,
+      "reaction": 2
+    },
+    {
+      "id": "w24",
+      "owner": "skinner",
+      "entry": 5194,
+      "level": 7,
+      "health": 1,
+      "distance": 2.5,
+      "faction": 14,
+      "reaction": 2
+    },
+    {
+      "id": "w25",
+      "owner": "skinner",
+      "entry": 5194,
+      "level": 7,
+      "health": 1,
+      "distance": 2.5,
+      "faction": 14,
+      "reaction": 2
+    },
+    {
+      "id": "w26",
+      "owner": "skinner",
+      "entry": 5194,
+      "level": 7,
+      "health": 1,
+      "distance": 2.5,
+      "faction": 14,
+      "reaction": 2
+    },
+    {
+      "id": "w27",
+      "owner": "skinner",
+      "entry": 5194,
+      "level": 7,
+      "health": 1,
+      "distance": 2.5,
+      "faction": 14,
+      "reaction": 2
+    },
+    {
+      "id": "w28",
+      "owner": "skinner",
+      "entry": 5194,
+      "level": 7,
+      "health": 1,
+      "distance": 2.5,
+      "faction": 14,
+      "reaction": 2
+    },
+    {
+      "id": "w29",
+      "owner": "skinner",
+      "entry": 5194,
+      "level": 7,
+      "health": 1,
+      "distance": 2.5,
+      "faction": 14,
+      "reaction": 2
+    },
+    {
+      "id": "w30",
+      "owner": "skinner",
+      "entry": 5194,
+      "level": 7,
+      "health": 1,
+      "distance": 2.5,
+      "faction": 14,
+      "reaction": 2
+    },
+    {
+      "id": "w31",
+      "owner": "skinner",
+      "entry": 5194,
+      "level": 7,
+      "health": 1,
+      "distance": 2.5,
+      "faction": 14,
+      "reaction": 2
+    },
+    {
+      "id": "w32",
+      "owner": "skinner",
+      "entry": 5194,
+      "level": 7,
+      "health": 1,
+      "distance": 2.5,
+      "faction": 14,
+      "reaction": 2
+    },
+    {
+      "id": "w33",
+      "owner": "skinner",
+      "entry": 5194,
+      "level": 7,
+      "health": 1,
+      "distance": 2.5,
+      "faction": 14,
+      "reaction": 2
+    },
+    {
+      "id": "w34",
+      "owner": "skinner",
+      "entry": 5194,
+      "level": 7,
+      "health": 1,
+      "distance": 2.5,
+      "faction": 14,
+      "reaction": 2
+    },
+    {
+      "id": "w35",
+      "owner": "skinner",
+      "entry": 5194,
+      "level": 7,
+      "health": 1,
+      "distance": 2.5,
+      "faction": 14,
+      "reaction": 2
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let spawn AI settle",
+      "ms": 2000
+    },
+    {
+      "action": "add_item",
+      "actor": "skinner",
+      "item": 7005
+    },
+    {
+      "action": "learn",
+      "actor": "skinner",
+      "spell": 8613
+    },
+    {
+      "action": "set_skill",
+      "actor": "skinner",
+      "skill": 393,
+      "value": 75,
+      "maximum": 75
+    },
+    {
+      "action": "attack",
+      "actor": "skinner",
+      "target": "w1"
+    },
+    {
+      "action": "assert",
+      "actor": "w1",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "cast",
+      "actor": "skinner",
+      "spell": 8613,
+      "target": "w1"
+    },
+    {
+      "action": "assert",
+      "actor": "skinner",
+      "metric": "loot_count",
+      "min": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "loot_slot",
+      "actor": "skinner",
+      "slot": 0
+    },
+    {
+      "action": "close_loot",
+      "actor": "skinner"
+    },
+    {
+      "action": "attack",
+      "actor": "skinner",
+      "target": "w2"
+    },
+    {
+      "action": "assert",
+      "actor": "w2",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "cast",
+      "actor": "skinner",
+      "spell": 8613,
+      "target": "w2"
+    },
+    {
+      "action": "assert",
+      "actor": "skinner",
+      "metric": "loot_count",
+      "min": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "loot_slot",
+      "actor": "skinner",
+      "slot": 0
+    },
+    {
+      "action": "close_loot",
+      "actor": "skinner"
+    },
+    {
+      "action": "attack",
+      "actor": "skinner",
+      "target": "w3"
+    },
+    {
+      "action": "assert",
+      "actor": "w3",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "cast",
+      "actor": "skinner",
+      "spell": 8613,
+      "target": "w3"
+    },
+    {
+      "action": "assert",
+      "actor": "skinner",
+      "metric": "loot_count",
+      "min": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "loot_slot",
+      "actor": "skinner",
+      "slot": 0
+    },
+    {
+      "action": "close_loot",
+      "actor": "skinner"
+    },
+    {
+      "action": "attack",
+      "actor": "skinner",
+      "target": "w4"
+    },
+    {
+      "action": "assert",
+      "actor": "w4",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "cast",
+      "actor": "skinner",
+      "spell": 8613,
+      "target": "w4"
+    },
+    {
+      "action": "assert",
+      "actor": "skinner",
+      "metric": "loot_count",
+      "min": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "loot_slot",
+      "actor": "skinner",
+      "slot": 0
+    },
+    {
+      "action": "close_loot",
+      "actor": "skinner"
+    },
+    {
+      "action": "attack",
+      "actor": "skinner",
+      "target": "w5"
+    },
+    {
+      "action": "assert",
+      "actor": "w5",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "cast",
+      "actor": "skinner",
+      "spell": 8613,
+      "target": "w5"
+    },
+    {
+      "action": "assert",
+      "actor": "skinner",
+      "metric": "loot_count",
+      "min": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "loot_slot",
+      "actor": "skinner",
+      "slot": 0
+    },
+    {
+      "action": "close_loot",
+      "actor": "skinner"
+    },
+    {
+      "action": "attack",
+      "actor": "skinner",
+      "target": "w6"
+    },
+    {
+      "action": "assert",
+      "actor": "w6",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "cast",
+      "actor": "skinner",
+      "spell": 8613,
+      "target": "w6"
+    },
+    {
+      "action": "assert",
+      "actor": "skinner",
+      "metric": "loot_count",
+      "min": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "loot_slot",
+      "actor": "skinner",
+      "slot": 0
+    },
+    {
+      "action": "close_loot",
+      "actor": "skinner"
+    },
+    {
+      "action": "attack",
+      "actor": "skinner",
+      "target": "w7"
+    },
+    {
+      "action": "assert",
+      "actor": "w7",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "cast",
+      "actor": "skinner",
+      "spell": 8613,
+      "target": "w7"
+    },
+    {
+      "action": "assert",
+      "actor": "skinner",
+      "metric": "loot_count",
+      "min": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "loot_slot",
+      "actor": "skinner",
+      "slot": 0
+    },
+    {
+      "action": "close_loot",
+      "actor": "skinner"
+    },
+    {
+      "action": "attack",
+      "actor": "skinner",
+      "target": "w8"
+    },
+    {
+      "action": "assert",
+      "actor": "w8",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "cast",
+      "actor": "skinner",
+      "spell": 8613,
+      "target": "w8"
+    },
+    {
+      "action": "assert",
+      "actor": "skinner",
+      "metric": "loot_count",
+      "min": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "loot_slot",
+      "actor": "skinner",
+      "slot": 0
+    },
+    {
+      "action": "close_loot",
+      "actor": "skinner"
+    },
+    {
+      "action": "attack",
+      "actor": "skinner",
+      "target": "w9"
+    },
+    {
+      "action": "assert",
+      "actor": "w9",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "cast",
+      "actor": "skinner",
+      "spell": 8613,
+      "target": "w9"
+    },
+    {
+      "action": "assert",
+      "actor": "skinner",
+      "metric": "loot_count",
+      "min": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "loot_slot",
+      "actor": "skinner",
+      "slot": 0
+    },
+    {
+      "action": "close_loot",
+      "actor": "skinner"
+    },
+    {
+      "action": "attack",
+      "actor": "skinner",
+      "target": "w10"
+    },
+    {
+      "action": "assert",
+      "actor": "w10",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "cast",
+      "actor": "skinner",
+      "spell": 8613,
+      "target": "w10"
+    },
+    {
+      "action": "assert",
+      "actor": "skinner",
+      "metric": "loot_count",
+      "min": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "loot_slot",
+      "actor": "skinner",
+      "slot": 0
+    },
+    {
+      "action": "close_loot",
+      "actor": "skinner"
+    },
+    {
+      "action": "attack",
+      "actor": "skinner",
+      "target": "w11"
+    },
+    {
+      "action": "assert",
+      "actor": "w11",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "cast",
+      "actor": "skinner",
+      "spell": 8613,
+      "target": "w11"
+    },
+    {
+      "action": "assert",
+      "actor": "skinner",
+      "metric": "loot_count",
+      "min": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "loot_slot",
+      "actor": "skinner",
+      "slot": 0
+    },
+    {
+      "action": "close_loot",
+      "actor": "skinner"
+    },
+    {
+      "action": "attack",
+      "actor": "skinner",
+      "target": "w12"
+    },
+    {
+      "action": "assert",
+      "actor": "w12",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "cast",
+      "actor": "skinner",
+      "spell": 8613,
+      "target": "w12"
+    },
+    {
+      "action": "assert",
+      "actor": "skinner",
+      "metric": "loot_count",
+      "min": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "loot_slot",
+      "actor": "skinner",
+      "slot": 0
+    },
+    {
+      "action": "close_loot",
+      "actor": "skinner"
+    },
+    {
+      "action": "attack",
+      "actor": "skinner",
+      "target": "w13"
+    },
+    {
+      "action": "assert",
+      "actor": "w13",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "cast",
+      "actor": "skinner",
+      "spell": 8613,
+      "target": "w13"
+    },
+    {
+      "action": "assert",
+      "actor": "skinner",
+      "metric": "loot_count",
+      "min": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "loot_slot",
+      "actor": "skinner",
+      "slot": 0
+    },
+    {
+      "action": "close_loot",
+      "actor": "skinner"
+    },
+    {
+      "action": "attack",
+      "actor": "skinner",
+      "target": "w14"
+    },
+    {
+      "action": "assert",
+      "actor": "w14",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "cast",
+      "actor": "skinner",
+      "spell": 8613,
+      "target": "w14"
+    },
+    {
+      "action": "assert",
+      "actor": "skinner",
+      "metric": "loot_count",
+      "min": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "loot_slot",
+      "actor": "skinner",
+      "slot": 0
+    },
+    {
+      "action": "close_loot",
+      "actor": "skinner"
+    },
+    {
+      "action": "attack",
+      "actor": "skinner",
+      "target": "w15"
+    },
+    {
+      "action": "assert",
+      "actor": "w15",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "cast",
+      "actor": "skinner",
+      "spell": 8613,
+      "target": "w15"
+    },
+    {
+      "action": "assert",
+      "actor": "skinner",
+      "metric": "loot_count",
+      "min": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "loot_slot",
+      "actor": "skinner",
+      "slot": 0
+    },
+    {
+      "action": "close_loot",
+      "actor": "skinner"
+    },
+    {
+      "action": "attack",
+      "actor": "skinner",
+      "target": "w16"
+    },
+    {
+      "action": "assert",
+      "actor": "w16",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "cast",
+      "actor": "skinner",
+      "spell": 8613,
+      "target": "w16"
+    },
+    {
+      "action": "assert",
+      "actor": "skinner",
+      "metric": "loot_count",
+      "min": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "loot_slot",
+      "actor": "skinner",
+      "slot": 0
+    },
+    {
+      "action": "close_loot",
+      "actor": "skinner"
+    },
+    {
+      "action": "attack",
+      "actor": "skinner",
+      "target": "w17"
+    },
+    {
+      "action": "assert",
+      "actor": "w17",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "cast",
+      "actor": "skinner",
+      "spell": 8613,
+      "target": "w17"
+    },
+    {
+      "action": "assert",
+      "actor": "skinner",
+      "metric": "loot_count",
+      "min": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "loot_slot",
+      "actor": "skinner",
+      "slot": 0
+    },
+    {
+      "action": "close_loot",
+      "actor": "skinner"
+    },
+    {
+      "action": "attack",
+      "actor": "skinner",
+      "target": "w18"
+    },
+    {
+      "action": "assert",
+      "actor": "w18",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "cast",
+      "actor": "skinner",
+      "spell": 8613,
+      "target": "w18"
+    },
+    {
+      "action": "assert",
+      "actor": "skinner",
+      "metric": "loot_count",
+      "min": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "loot_slot",
+      "actor": "skinner",
+      "slot": 0
+    },
+    {
+      "action": "close_loot",
+      "actor": "skinner"
+    },
+    {
+      "action": "attack",
+      "actor": "skinner",
+      "target": "w19"
+    },
+    {
+      "action": "assert",
+      "actor": "w19",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "cast",
+      "actor": "skinner",
+      "spell": 8613,
+      "target": "w19"
+    },
+    {
+      "action": "assert",
+      "actor": "skinner",
+      "metric": "loot_count",
+      "min": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "loot_slot",
+      "actor": "skinner",
+      "slot": 0
+    },
+    {
+      "action": "close_loot",
+      "actor": "skinner"
+    },
+    {
+      "action": "attack",
+      "actor": "skinner",
+      "target": "w20"
+    },
+    {
+      "action": "assert",
+      "actor": "w20",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "cast",
+      "actor": "skinner",
+      "spell": 8613,
+      "target": "w20"
+    },
+    {
+      "action": "assert",
+      "actor": "skinner",
+      "metric": "loot_count",
+      "min": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "loot_slot",
+      "actor": "skinner",
+      "slot": 0
+    },
+    {
+      "action": "close_loot",
+      "actor": "skinner"
+    },
+    {
+      "action": "attack",
+      "actor": "skinner",
+      "target": "w21"
+    },
+    {
+      "action": "assert",
+      "actor": "w21",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "cast",
+      "actor": "skinner",
+      "spell": 8613,
+      "target": "w21"
+    },
+    {
+      "action": "assert",
+      "actor": "skinner",
+      "metric": "loot_count",
+      "min": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "loot_slot",
+      "actor": "skinner",
+      "slot": 0
+    },
+    {
+      "action": "close_loot",
+      "actor": "skinner"
+    },
+    {
+      "action": "attack",
+      "actor": "skinner",
+      "target": "w22"
+    },
+    {
+      "action": "assert",
+      "actor": "w22",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "cast",
+      "actor": "skinner",
+      "spell": 8613,
+      "target": "w22"
+    },
+    {
+      "action": "assert",
+      "actor": "skinner",
+      "metric": "loot_count",
+      "min": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "loot_slot",
+      "actor": "skinner",
+      "slot": 0
+    },
+    {
+      "action": "close_loot",
+      "actor": "skinner"
+    },
+    {
+      "action": "attack",
+      "actor": "skinner",
+      "target": "w23"
+    },
+    {
+      "action": "assert",
+      "actor": "w23",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "cast",
+      "actor": "skinner",
+      "spell": 8613,
+      "target": "w23"
+    },
+    {
+      "action": "assert",
+      "actor": "skinner",
+      "metric": "loot_count",
+      "min": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "loot_slot",
+      "actor": "skinner",
+      "slot": 0
+    },
+    {
+      "action": "close_loot",
+      "actor": "skinner"
+    },
+    {
+      "action": "attack",
+      "actor": "skinner",
+      "target": "w24"
+    },
+    {
+      "action": "assert",
+      "actor": "w24",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "cast",
+      "actor": "skinner",
+      "spell": 8613,
+      "target": "w24"
+    },
+    {
+      "action": "assert",
+      "actor": "skinner",
+      "metric": "loot_count",
+      "min": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "loot_slot",
+      "actor": "skinner",
+      "slot": 0
+    },
+    {
+      "action": "close_loot",
+      "actor": "skinner"
+    },
+    {
+      "action": "attack",
+      "actor": "skinner",
+      "target": "w25"
+    },
+    {
+      "action": "assert",
+      "actor": "w25",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "cast",
+      "actor": "skinner",
+      "spell": 8613,
+      "target": "w25"
+    },
+    {
+      "action": "assert",
+      "actor": "skinner",
+      "metric": "loot_count",
+      "min": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "loot_slot",
+      "actor": "skinner",
+      "slot": 0
+    },
+    {
+      "action": "close_loot",
+      "actor": "skinner"
+    },
+    {
+      "action": "attack",
+      "actor": "skinner",
+      "target": "w26"
+    },
+    {
+      "action": "assert",
+      "actor": "w26",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "cast",
+      "actor": "skinner",
+      "spell": 8613,
+      "target": "w26"
+    },
+    {
+      "action": "assert",
+      "actor": "skinner",
+      "metric": "loot_count",
+      "min": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "loot_slot",
+      "actor": "skinner",
+      "slot": 0
+    },
+    {
+      "action": "close_loot",
+      "actor": "skinner"
+    },
+    {
+      "action": "attack",
+      "actor": "skinner",
+      "target": "w27"
+    },
+    {
+      "action": "assert",
+      "actor": "w27",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "cast",
+      "actor": "skinner",
+      "spell": 8613,
+      "target": "w27"
+    },
+    {
+      "action": "assert",
+      "actor": "skinner",
+      "metric": "loot_count",
+      "min": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "loot_slot",
+      "actor": "skinner",
+      "slot": 0
+    },
+    {
+      "action": "close_loot",
+      "actor": "skinner"
+    },
+    {
+      "action": "attack",
+      "actor": "skinner",
+      "target": "w28"
+    },
+    {
+      "action": "assert",
+      "actor": "w28",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "cast",
+      "actor": "skinner",
+      "spell": 8613,
+      "target": "w28"
+    },
+    {
+      "action": "assert",
+      "actor": "skinner",
+      "metric": "loot_count",
+      "min": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "loot_slot",
+      "actor": "skinner",
+      "slot": 0
+    },
+    {
+      "action": "close_loot",
+      "actor": "skinner"
+    },
+    {
+      "action": "attack",
+      "actor": "skinner",
+      "target": "w29"
+    },
+    {
+      "action": "assert",
+      "actor": "w29",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "cast",
+      "actor": "skinner",
+      "spell": 8613,
+      "target": "w29"
+    },
+    {
+      "action": "assert",
+      "actor": "skinner",
+      "metric": "loot_count",
+      "min": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "loot_slot",
+      "actor": "skinner",
+      "slot": 0
+    },
+    {
+      "action": "close_loot",
+      "actor": "skinner"
+    },
+    {
+      "action": "attack",
+      "actor": "skinner",
+      "target": "w30"
+    },
+    {
+      "action": "assert",
+      "actor": "w30",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "cast",
+      "actor": "skinner",
+      "spell": 8613,
+      "target": "w30"
+    },
+    {
+      "action": "assert",
+      "actor": "skinner",
+      "metric": "loot_count",
+      "min": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "loot_slot",
+      "actor": "skinner",
+      "slot": 0
+    },
+    {
+      "action": "close_loot",
+      "actor": "skinner"
+    },
+    {
+      "action": "attack",
+      "actor": "skinner",
+      "target": "w31"
+    },
+    {
+      "action": "assert",
+      "actor": "w31",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "cast",
+      "actor": "skinner",
+      "spell": 8613,
+      "target": "w31"
+    },
+    {
+      "action": "assert",
+      "actor": "skinner",
+      "metric": "loot_count",
+      "min": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "loot_slot",
+      "actor": "skinner",
+      "slot": 0
+    },
+    {
+      "action": "close_loot",
+      "actor": "skinner"
+    },
+    {
+      "action": "attack",
+      "actor": "skinner",
+      "target": "w32"
+    },
+    {
+      "action": "assert",
+      "actor": "w32",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "cast",
+      "actor": "skinner",
+      "spell": 8613,
+      "target": "w32"
+    },
+    {
+      "action": "assert",
+      "actor": "skinner",
+      "metric": "loot_count",
+      "min": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "loot_slot",
+      "actor": "skinner",
+      "slot": 0
+    },
+    {
+      "action": "close_loot",
+      "actor": "skinner"
+    },
+    {
+      "action": "attack",
+      "actor": "skinner",
+      "target": "w33"
+    },
+    {
+      "action": "assert",
+      "actor": "w33",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "cast",
+      "actor": "skinner",
+      "spell": 8613,
+      "target": "w33"
+    },
+    {
+      "action": "assert",
+      "actor": "skinner",
+      "metric": "loot_count",
+      "min": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "loot_slot",
+      "actor": "skinner",
+      "slot": 0
+    },
+    {
+      "action": "close_loot",
+      "actor": "skinner"
+    },
+    {
+      "action": "attack",
+      "actor": "skinner",
+      "target": "w34"
+    },
+    {
+      "action": "assert",
+      "actor": "w34",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "cast",
+      "actor": "skinner",
+      "spell": 8613,
+      "target": "w34"
+    },
+    {
+      "action": "assert",
+      "actor": "skinner",
+      "metric": "loot_count",
+      "min": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "loot_slot",
+      "actor": "skinner",
+      "slot": 0
+    },
+    {
+      "action": "close_loot",
+      "actor": "skinner"
+    },
+    {
+      "action": "attack",
+      "actor": "skinner",
+      "target": "w35"
+    },
+    {
+      "action": "assert",
+      "actor": "w35",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "cast",
+      "actor": "skinner",
+      "spell": 8613,
+      "target": "w35"
+    },
+    {
+      "action": "assert",
+      "actor": "skinner",
+      "metric": "loot_count",
+      "min": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "loot_slot",
+      "actor": "skinner",
+      "slot": 0
+    },
+    {
+      "action": "close_loot",
+      "actor": "skinner"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING (#8517): Light Leather 2318 drops from table 100001",
+      "actor": "skinner",
+      "metric": "item_count",
+      "item": 2318,
+      "min": 1
+    },
+    {
+      "action": "assert",
+      "label": "Ruined Leather Scraps 2934 still drops from table 100001",
+      "actor": "skinner",
+      "metric": "item_count",
+      "item": 2934,
+      "min": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING (#8517): Light Hide 783 never drops from table 100001",
+      "actor": "skinner",
+      "metric": "item_count",
+      "item": 783,
+      "equals": 0
+    }
+  ]
+}
