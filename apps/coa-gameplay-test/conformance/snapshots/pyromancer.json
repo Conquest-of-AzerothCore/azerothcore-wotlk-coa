@@ -5,7 +5,7 @@
     "all": {
       "arguments": [],
       "files": {
-        "manifest.json": "cbe894e15c42b2ddcbe3741df4f1600f9e3792708565787c7db3b2227e9086b4",
+        "manifest.json": "6651b0fbeed59268eb22248ed27f5c81d0f8838d90815525b46aef4540351e27",
         "scenarios/conformance-pyromancer-behaviour-1119751-exclusivity-descensions.json": "e4b271ccafbc16d476c371194840ccc069a59f85d3852dca46b49335113b5b24",
         "scenarios/conformance-pyromancer-behaviour-1119751-metric-delta-one-descension-reverse.json": "ce6a4f531b197fde5999433aa548db48f7f83e7a349392cf1b26e4da798e0550",
         "scenarios/conformance-pyromancer-behaviour-1119751-metric-delta-party-reach.json": "c7df9ea4e73c9c9f8aa2c89362d7536a970bb925196f6ed9efd4a98a602b0be6",
@@ -1228,7 +1228,7 @@
         "scenarios/conformance-pyromancer-behaviour-800811-metric-delta-two-burning.json": "fbdbdcbbbb8ac1b112a12dac47a74dff45bea0903894dbe66f84591d7e2763e8",
         "scenarios/conformance-pyromancer-behaviour-800816-metric-delta-amount-sp0.json": "08aaec4da843a42be13a6c853a77f9f261e7f4a540c55dd642704a141cae1073",
         "scenarios/conformance-pyromancer-behaviour-800816-metric-delta-amount-sp10000.json": "a4e52b2167a7306f22fee025f0ad869fbe3a27d72c7057d80035202eaf8e31bc",
-        "scenarios/conformance-pyromancer-behaviour-800816-metric-delta-crit-roll-none.json": "c9657cae3d8f4f58501bb2f0b9a4e9574b2ea791255b2a6fedd5da7ad6f3f291",
+        "scenarios/conformance-pyromancer-behaviour-800816-metric-delta-crit-roll-none.json": "f346de6abf5c463e288c4833cc844994f399afa43f2fff5751b19a46c671648d",
         "scenarios/conformance-pyromancer-behaviour-800816-metric-delta-dormant-five-at-13s.json": "0355bd95bb8fe7b331e92d68852445cc17e73471001d64302797a4357ce3c3dc",
         "scenarios/conformance-pyromancer-behaviour-800816-metric-delta-dormant-four-at-9s.json": "bbbaf2ad07cd5cdcc3c5fcc608e1e9b0036f1bafe1da0ba7e03f9bc7fde01d3c",
         "scenarios/conformance-pyromancer-behaviour-800816-metric-delta-dormant-one-at-3s.json": "4c3751154633bc3e57e7f8fd7ca6668268e7d68f3ba12ac8e68981619b37bc7f",
