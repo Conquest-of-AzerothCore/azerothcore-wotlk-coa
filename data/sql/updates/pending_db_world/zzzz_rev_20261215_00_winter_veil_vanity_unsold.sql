@@ -1,0 +1,6 @@
+UPDATE `coa_client_vanity_collection`
+SET `DonationPointCost` = 0, `SeasonalPointCost` = 0, `BazaarTokenCost` = 0
+WHERE `ItemID` IN (141493, 141494, 173178, 190197, 333993, 333994, 333995, 333997, 425948, 499180, 499187, 499188,
+    499189, 499190, 499191, 499192, 499193, 499194, 499195, 499196, 499197, 499198, 499199, 499200, 499201, 499679,
+    559457, 6300518)
+    AND EXISTS (SELECT 1 FROM (SELECT 1 FROM `coa_client_vanity_collection` WHERE `BazaarTokenCost` > 0) AS `g`);
