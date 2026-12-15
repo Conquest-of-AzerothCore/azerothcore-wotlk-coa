@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "name": "Primalist: can equip thrown weapons and keep them across relog, still no swords (#12327)",
+  "contract": [
+    "Issue #12327: Primalists (class 31) could not equip thrown weapons. Owner ruling, 2026-12-14: a Primalist",
+    "equips bows, thrown weapons and wands, not shields; swords stay unchanged. Bows (264) and wands (5009) were in",
+    "the class 31 rows of AscensionLiveBaseline::Proficiencies and Skills, Thrown (spell 2567, skill 176) was not,",
+    "and SkillRaceClassInfo 233 (the only row for skill 176) omitted class 31, so _LoadSkills dropped it at login.",
+    "Expected: a level 43 Primalist knows 2567 and skill 176, Light Throwing Knife (28979, RequiredLevel 1,",
+    "INVTYPE_THROWN) reads equip_result 0, is equipped in the ranged slot (17), stays there after a relog and is",
+    "not mailed. Control: Worn Shortsword (25, one-hand sword, skill 43, not in the class 31 baseline) is refused",
+    "in the main hand (15) with equip_result 8, EQUIP_ERR_NO_REQUIRED_PROFICIENCY."
+  ],
+  "timeout_ms": 60000,
+  "players": [
+    { "id": "primalist", "race": 1, "class": 31, "level": 43 }
+  ],
+  "steps": [
+    { "action": "wait", "ms": 3000 },
+    { "action": "assert", "label": "DISCRIMINATING: the Primalist knows Thrown (2567)", "actor": "primalist",
+      "metric": "knows_spell", "spell": 2567, "equals": 1 },
+    { "action": "assert", "label": "DISCRIMINATING: the Primalist has the Thrown skill (176)", "actor": "primalist",
+      "metric": "skill_value", "skill": 176, "min": 1 },
+    { "action": "add_item", "actor": "primalist", "item": 28979 },
+    { "action": "assert", "label": "DISCRIMINATING: Light Throwing Knife can be equipped in the ranged slot",
+      "actor": "primalist", "metric": "equip_result", "item": 28979, "slot": 17, "equals": 0 },
+    { "action": "equip", "actor": "primalist", "item": 28979, "slot": 17 },
+    { "action": "assert", "label": "DISCRIMINATING: the thrown weapon is equipped in the ranged slot",
+      "actor": "primalist", "metric": "equipped_item", "slot": 17, "equals": 28979, "within_ms": 3000 },
+    { "action": "relog", "actor": "primalist" },
+    { "action": "assert", "label": "DISCRIMINATING: the thrown weapon stays equipped after the relog",
+      "actor": "primalist", "metric": "equipped_item", "slot": 17, "equals": 28979, "within_ms": 3000 },
+    { "action": "assert", "label": "DISCRIMINATING: the thrown weapon was not mailed back", "actor": "primalist",
+      "metric": "mail_has_item", "item": 28979, "equals": 0 },
+    { "action": "assert", "label": "Thrown skill stays after the relog", "actor": "primalist",
+      "metric": "skill_value", "skill": 176, "min": 1 },
+    { "action": "add_item", "actor": "primalist", "item": 25 },
+    { "action": "assert", "label": "CONTROL: the Primalist has no One-Handed Swords skill (43)", "actor": "primalist",
+      "metric": "skill_value", "skill": 43, "equals": 0 },
+    { "action": "assert", "label": "CONTROL: Worn Shortsword is refused for want of proficiency", "actor": "primalist",
+      "metric": "equip_result", "item": 25, "slot": 15, "equals": 8 },
+    { "action": "equip", "actor": "primalist", "item": 25, "slot": 15, "rejected": true }
+  ]
+}

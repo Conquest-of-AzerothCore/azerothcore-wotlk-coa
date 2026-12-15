@@ -1,0 +1,517 @@
+{
+  "schema": 1,
+  "name": "Stratholme: a ziggurat whose acolytes die before its boss still opens the gates",
+  "contract": [
+    "Issue #15558: the Slaughter Square gate (175373) stayed shut after a group killed Baroness Anastari's Thuzadin",
+    "Acolytes (10399) before her. A ziggurat is done (instance data 2) when its Ash'ari Crystal (10415) shatters,",
+    "and the crystal only shattered on an acolyte death after its boss died; with every acolyte dead first, none",
+    "was left to die, so the ziggurat stayed at 1. The boss's death now finishes the ziggurat when no living acolyte",
+    "is within 60 yards of its crystal. Baroness Anastari and Maleki the Pallid die after their five acolytes; at",
+    "Nerub'enkan one acolyte outlives the boss and his crystal must wait for it. Then both gates (175373, 175374) open."
+  ],
+  "timeout_ms": 150000,
+  "location": {
+    "map": 329,
+    "x": 3848.18,
+    "y": -3747.74,
+    "z": 149.17,
+    "o": 0.0,
+    "ignore_access": true
+  },
+  "players": [
+    {
+      "id": "hero",
+      "race": 1,
+      "class": 20,
+      "level": 80
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "hero",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Baroness Anastari's ziggurat holds its crystal",
+      "actor": "hero",
+      "metric": "nearby_creature_count",
+      "entry": 10415,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Baroness Anastari's ziggurat holds five acolytes",
+      "actor": "hero",
+      "metric": "nearby_creature_count",
+      "entry": 10399,
+      "equals": 5
+    },
+    {
+      "action": "attack_nearby",
+      "label": "Kill acolyte 1 in Baroness Anastari's ziggurat",
+      "actor": "hero",
+      "entry": 10399,
+      "kill": true
+    },
+    {
+      "action": "wait",
+      "ms": 700
+    },
+    {
+      "action": "attack_nearby",
+      "label": "Kill acolyte 2 in Baroness Anastari's ziggurat",
+      "actor": "hero",
+      "entry": 10399,
+      "kill": true
+    },
+    {
+      "action": "wait",
+      "ms": 700
+    },
+    {
+      "action": "attack_nearby",
+      "label": "Kill acolyte 3 in Baroness Anastari's ziggurat",
+      "actor": "hero",
+      "entry": 10399,
+      "kill": true
+    },
+    {
+      "action": "wait",
+      "ms": 700
+    },
+    {
+      "action": "attack_nearby",
+      "label": "Kill acolyte 4 in Baroness Anastari's ziggurat",
+      "actor": "hero",
+      "entry": 10399,
+      "kill": true
+    },
+    {
+      "action": "wait",
+      "ms": 700
+    },
+    {
+      "action": "attack_nearby",
+      "label": "Kill acolyte 5 in Baroness Anastari's ziggurat",
+      "actor": "hero",
+      "entry": 10399,
+      "kill": true
+    },
+    {
+      "action": "wait",
+      "ms": 700
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Baroness Anastari's acolytes are dead",
+      "actor": "hero",
+      "metric": "nearby_creature_count",
+      "entry": 10399,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: her crystal stays while the Baroness lives",
+      "actor": "hero",
+      "metric": "nearby_creature_count",
+      "entry": 10415,
+      "equals": 1
+    },
+    {
+      "action": "teleport",
+      "actor": "hero",
+      "map": 329,
+      "x": 3857.34,
+      "y": -3715.75,
+      "z": 149.18,
+      "ignore_access": true
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "attack_nearby",
+      "label": "Kill Baroness Anastari after her acolytes",
+      "actor": "hero",
+      "entry": 10436,
+      "kill": true
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "teleport",
+      "actor": "hero",
+      "map": 329,
+      "x": 3848.18,
+      "y": -3747.74,
+      "z": 149.17,
+      "ignore_access": true
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "REALITY: Baroness Anastari's crystal shatters when she dies after her acolytes",
+      "actor": "hero",
+      "metric": "nearby_creature_count",
+      "entry": 10415,
+      "equals": 0,
+      "within_ms": 5000
+    },
+    {
+      "action": "teleport",
+      "actor": "hero",
+      "map": 329,
+      "x": 3839.72,
+      "y": -3500.14,
+      "z": 145.29,
+      "ignore_access": true
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Nerub'enkan's ziggurat holds its crystal",
+      "actor": "hero",
+      "metric": "nearby_creature_count",
+      "entry": 10415,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Nerub'enkan's ziggurat holds five acolytes",
+      "actor": "hero",
+      "metric": "nearby_creature_count",
+      "entry": 10399,
+      "equals": 5
+    },
+    {
+      "action": "attack_nearby",
+      "label": "Kill acolyte 1 in Nerub'enkan's ziggurat",
+      "actor": "hero",
+      "entry": 10399,
+      "kill": true
+    },
+    {
+      "action": "wait",
+      "ms": 700
+    },
+    {
+      "action": "attack_nearby",
+      "label": "Kill acolyte 2 in Nerub'enkan's ziggurat",
+      "actor": "hero",
+      "entry": 10399,
+      "kill": true
+    },
+    {
+      "action": "wait",
+      "ms": 700
+    },
+    {
+      "action": "attack_nearby",
+      "label": "Kill acolyte 3 in Nerub'enkan's ziggurat",
+      "actor": "hero",
+      "entry": 10399,
+      "kill": true
+    },
+    {
+      "action": "wait",
+      "ms": 700
+    },
+    {
+      "action": "attack_nearby",
+      "label": "Kill acolyte 4 in Nerub'enkan's ziggurat",
+      "actor": "hero",
+      "entry": 10399,
+      "kill": true
+    },
+    {
+      "action": "wait",
+      "ms": 700
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: one of Nerub'enkan's acolytes is still alive",
+      "actor": "hero",
+      "metric": "nearby_creature_count",
+      "entry": 10399,
+      "equals": 1
+    },
+    {
+      "action": "teleport",
+      "actor": "hero",
+      "map": 329,
+      "x": 3856.98,
+      "y": -3528.84,
+      "z": 145.29,
+      "ignore_access": true
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "attack_nearby",
+      "label": "Kill Nerub'enkan while one acolyte lives",
+      "actor": "hero",
+      "entry": 10437,
+      "kill": true
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "teleport",
+      "actor": "hero",
+      "map": 329,
+      "x": 3839.72,
+      "y": -3500.14,
+      "z": 145.29,
+      "ignore_access": true
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Nerub'enkan's crystal stays while an acolyte of his ziggurat lives",
+      "actor": "hero",
+      "metric": "nearby_creature_count",
+      "entry": 10415,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the last acolyte of Nerub'enkan's ziggurat is alive",
+      "actor": "hero",
+      "metric": "nearby_creature_count",
+      "entry": 10399,
+      "equals": 1
+    },
+    {
+      "action": "attack_nearby",
+      "label": "Kill the last acolyte in Nerub'enkan's ziggurat",
+      "actor": "hero",
+      "entry": 10399,
+      "kill": true
+    },
+    {
+      "action": "wait",
+      "ms": 700
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Nerub'enkan's crystal shatters after the last acolyte",
+      "actor": "hero",
+      "metric": "nearby_creature_count",
+      "entry": 10415,
+      "equals": 0,
+      "within_ms": 5000
+    },
+    {
+      "action": "teleport",
+      "actor": "hero",
+      "map": 329,
+      "x": 4057.55,
+      "y": -3666.56,
+      "z": 136.74,
+      "ignore_access": true
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Maleki the Pallid's ziggurat holds its crystal",
+      "actor": "hero",
+      "metric": "nearby_creature_count",
+      "entry": 10415,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Maleki the Pallid's ziggurat holds five acolytes",
+      "actor": "hero",
+      "metric": "nearby_creature_count",
+      "entry": 10399,
+      "equals": 5
+    },
+    {
+      "action": "attack_nearby",
+      "label": "Kill acolyte 1 in Maleki the Pallid's ziggurat",
+      "actor": "hero",
+      "entry": 10399,
+      "kill": true
+    },
+    {
+      "action": "wait",
+      "ms": 700
+    },
+    {
+      "action": "attack_nearby",
+      "label": "Kill acolyte 2 in Maleki the Pallid's ziggurat",
+      "actor": "hero",
+      "entry": 10399,
+      "kill": true
+    },
+    {
+      "action": "wait",
+      "ms": 700
+    },
+    {
+      "action": "attack_nearby",
+      "label": "Kill acolyte 3 in Maleki the Pallid's ziggurat",
+      "actor": "hero",
+      "entry": 10399,
+      "kill": true
+    },
+    {
+      "action": "wait",
+      "ms": 700
+    },
+    {
+      "action": "attack_nearby",
+      "label": "Kill acolyte 4 in Maleki the Pallid's ziggurat",
+      "actor": "hero",
+      "entry": 10399,
+      "kill": true
+    },
+    {
+      "action": "wait",
+      "ms": 700
+    },
+    {
+      "action": "attack_nearby",
+      "label": "Kill acolyte 5 in Maleki the Pallid's ziggurat",
+      "actor": "hero",
+      "entry": 10399,
+      "kill": true
+    },
+    {
+      "action": "wait",
+      "ms": 700
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Maleki the Pallid's acolytes are dead",
+      "actor": "hero",
+      "metric": "nearby_creature_count",
+      "entry": 10399,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: his crystal stays while Maleki the Pallid lives",
+      "actor": "hero",
+      "metric": "nearby_creature_count",
+      "entry": 10415,
+      "equals": 1
+    },
+    {
+      "action": "teleport",
+      "actor": "hero",
+      "map": 329,
+      "x": 4037.81,
+      "y": -3647.78,
+      "z": 136.74,
+      "ignore_access": true
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "attack_nearby",
+      "label": "Kill Maleki the Pallid after his acolytes",
+      "actor": "hero",
+      "entry": 10438,
+      "kill": true
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "teleport",
+      "actor": "hero",
+      "map": 329,
+      "x": 4057.55,
+      "y": -3666.56,
+      "z": 136.74,
+      "ignore_access": true
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "REALITY: Maleki the Pallid's crystal shatters when he dies after his acolytes",
+      "actor": "hero",
+      "metric": "nearby_creature_count",
+      "entry": 10415,
+      "equals": 0,
+      "within_ms": 5000
+    },
+    {
+      "action": "teleport",
+      "actor": "hero",
+      "map": 329,
+      "x": 4037.15,
+      "y": -3462.0,
+      "z": 122.8,
+      "ignore_access": true
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "REALITY: the Slaughter Square gate opens",
+      "actor": "hero",
+      "metric": "nearby_gameobject_state",
+      "entry": 175373,
+      "equals": 0,
+      "within_ms": 5000
+    },
+    {
+      "action": "teleport",
+      "actor": "hero",
+      "map": 329,
+      "x": 4039.97,
+      "y": -3497.0,
+      "z": 122.71,
+      "ignore_access": true
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "REALITY: the Gauntlet gate opens",
+      "actor": "hero",
+      "metric": "nearby_gameobject_state",
+      "entry": 175374,
+      "equals": 0,
+      "within_ms": 5000
+    }
+  ]
+}

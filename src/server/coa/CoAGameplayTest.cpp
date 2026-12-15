@@ -1575,6 +1575,7 @@ struct MeleeOutcomes
     uint32 plain = 0;
     uint32 blocked = 0;
     uint64 plainDamage = 0;
+    uint64 critDamage = 0;
     uint64 damage = 0;
     uint32 attackerEntry = 0;
     uint32 avoided = 0;
@@ -2498,7 +2499,10 @@ void ObservePacket(Actor& actor, WorldPacket const& packet)
             ++outcome.avoided;
         outcome.damage += damage;
         if (hitInfo & HITINFO_CRITICALHIT)
+        {
             ++outcome.crits;
+            outcome.critDamage += damage;
+        }
         else if (hitInfo & HITINFO_GLANCING)
             ++outcome.glancing;
         else if (damage)
@@ -4590,6 +4594,8 @@ private:
         }
         if (metric == "alive")
             return unit->IsAlive();
+        if (metric == "lootable")
+            return unit->HasDynamicFlag(UNIT_DYNFLAG_LOOTABLE);
         if (metric == "map_id")
             return unit->GetMapId();
         if (metric == "spell_power_cost")
@@ -6355,7 +6361,7 @@ private:
         }
         if (metric == "pet_melee_swings" || metric == "pet_melee_crits" || metric == "pet_melee_glancing" ||
             metric == "pet_melee_plain_count" || metric == "pet_melee_plain_damage" || metric == "pet_melee_damage" ||
-            metric == "pet_melee_hits" || metric == "pet_melee_blocked")
+            metric == "pet_melee_hits" || metric == "pet_melee_blocked" || metric == "pet_melee_crit_damage")
         {
             Require(unit->IsPlayer(), "Pet melee query needs a player");
             Actor const& actor = _actors.at(step.get<std::string>("actor"));
@@ -6372,6 +6378,7 @@ private:
                     sum.plain += outcome.plain;
                     sum.blocked += outcome.blocked;
                     sum.plainDamage += outcome.plainDamage;
+                    sum.critDamage += outcome.critDamage;
                     sum.damage += outcome.damage;
                 }
             if (metric == "pet_melee_swings")
@@ -6388,6 +6395,8 @@ private:
                 return sum.crits + sum.glancing + sum.plain;
             if (metric == "pet_melee_blocked")
                 return sum.blocked;
+            if (metric == "pet_melee_crit_damage")
+                return double(sum.critDamage);
             return double(sum.plainDamage);
         }
         if (metric == "melee_attack_count" || metric == "melee_damage_count" ||
@@ -7706,6 +7715,15 @@ private:
             Require(slot < EQUIPMENT_SLOT_END, "Equipment observation needs a slot from 0 through 18");
             Item const* item = player->GetItemByPos(INVENTORY_SLOT_BAG_0, uint8(slot));
             return item ? item->GetEntry() : 0;
+        }
+        if (metric == "equip_result")
+        {
+            uint32 slot = step.get<uint32>("slot");
+            Require(slot < EQUIPMENT_SLOT_END, "Equipment observation needs a slot from 0 through 18");
+            Item* item = player->GetItemByEntry(step.get<uint32>("item"));
+            Require(item != nullptr, "Equip result observation requires a carried item");
+            uint16 destination = 0;
+            return double(player->CanEquipItem(uint8(slot), destination, item, true));
         }
         if (metric == "vanity_owned")
             return AscensionVanityOwnership::OwnsItem(player, step.get<uint32>("item")) ? 1.0 : 0.0;
@@ -10224,6 +10242,8 @@ private:
             creature->loot.clear();
             creature->loot.lootOwnerGUID = player->GetGUID();
             creature->loot.AddItem(LootStoreItem(entry, 0, 100.0f, false, LOOT_MODE_DEFAULT, 0, 1, 1));
+            creature->loot.gold = step.get<uint32>("money", 0);
+            creature->SetDynamicFlag(UNIT_DYNFLAG_LOOTABLE);
             group->GroupLoot(&creature->loot, creature);
         }
         else if (action == "send_mail")

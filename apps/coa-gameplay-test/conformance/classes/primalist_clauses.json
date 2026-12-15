@@ -1383,7 +1383,17 @@
     "labels": [
       "503736 behaviour_metric_delta instant_mana_pct"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261214_15104_coa_therazanes_rage_periods_text.sql",
+      "commit": null,
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner ruling, 2026-12-14 (#15104): apply; the text states the Rage every $503735t1 sec (Effect[0] 1000 ms) and the mana every $503735t3 sec (Effect[2] 2000 ms) that the server and the Ascension logs give.",
+      "spell": 503736,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 503736,
@@ -1391,15 +1401,36 @@
     "labels": [
       "503736 behaviour_metric_delta instant_rage"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261214_15104_coa_therazanes_rage_periods_text.sql",
+      "commit": null,
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner ruling, 2026-12-14 (#15104): apply; the text states the Rage every $503735t1 sec (Effect[0] 1000 ms) and the mana every $503735t3 sec (Effect[2] 2000 ms) that the server and the Ascension logs give.",
+      "spell": 503736,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 503736,
-    "clause": "plus an additional $/10;503735s1 Rage",
+    "clause": "plus an additional $/10;503735s1 Rage every $503735t1 sec",
     "labels": [
       "503736 behaviour_metric_delta periodic_rage"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "dbc_clause": "plus an additional $/10;503735s1 Rage",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261214_15104_coa_therazanes_rage_periods_text.sql",
+      "commit": null,
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner ruling, 2026-12-14 (#15104): apply; the text states the Rage every $503735t1 sec (Effect[0] 1000 ms) and the mana every $503735t3 sec (Effect[2] 2000 ms) that the server and the Ascension logs give.",
+      "spell": 503736,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 503736,
@@ -1425,7 +1456,17 @@
           "503736 behaviour_metric_delta duration"
         ]
       }
-    ]
+    ],
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261214_15104_coa_therazanes_rage_periods_text.sql",
+      "commit": null,
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner ruling, 2026-12-14 (#15104): apply; the text states the Rage every $503735t1 sec (Effect[0] 1000 ms) and the mana every $503735t3 sec (Effect[2] 2000 ms) that the server and the Ascension logs give.",
+      "spell": 503736,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 504193,
@@ -2814,7 +2855,7 @@
   },
   {
     "spell": 560548,
-    "clause": "Increases your critical strike chance by $s2% and your citical strikes now grant allies Replenishment.",
+    "clause": "Increases your critical strike chance by $s2% and your critical strikes now grant allies Replenishment.",
     "kind": "claim",
     "claims": [
       {
@@ -2825,14 +2866,25 @@
         ]
       },
       {
-        "claim": "and your citical strikes now grant allies Replenishment.",
+        "claim": "and your critical strikes now grant allies Replenishment.",
         "labels": [
           "560548 behaviour_metric_delta proc_crit_ally",
           "560548 behaviour_metric_delta non_crit_no_proc",
           "560548 behaviour_metric_delta outsider_no_proc"
         ]
       }
-    ]
+    ],
+    "dbc_clause": "Increases your critical strike chance by $s2% and your citical strikes now grant allies Replenishment.",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261214_14822_coa_resources_of_the_earth_typo.sql",
+      "commit": null,
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner ruling, 2026-12-14 (#14822): apply; the Spell.dbc Description with \"citical\" corrected to \"critical\", no other change.",
+      "spell": 560548,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 560548,
@@ -2859,7 +2911,17 @@
           "560548 behaviour_metric_delta replenish_period_after"
         ]
       }
-    ]
+    ],
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261214_14822_coa_resources_of_the_earth_typo.sql",
+      "commit": null,
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner ruling, 2026-12-14 (#14822): apply; the Spell.dbc Description with \"citical\" corrected to \"critical\", no other change.",
+      "spell": 560548,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 561037,
@@ -2947,13 +3009,37 @@
   },
   {
     "spell": 561208,
-    "clause": "Reduces the Rage cost of Hand of the Earthmother by $/10;s1.",
-    "labels": [
-      "561208 cost_gate 502808 rage_cost without",
-      "561208 cost_gate 502808 rage_cost with",
-      "561208 cost_gate 502808 rage_cost beyond"
+    "clause": "Reduces the Rage cost of Hand of the Earthmother and Seismic Wave by $/10;s1.",
+    "kind": "claim",
+    "claims": [
+      {
+        "claim": "Reduces the Rage cost of Hand of the Earthmother",
+        "labels": [
+          "561208 cost_gate 502808 rage_cost without",
+          "561208 cost_gate 502808 rage_cost with",
+          "561208 cost_gate 502808 rage_cost beyond"
+        ]
+      },
+      {
+        "claim": "and Seismic Wave by $/10;s1",
+        "labels": [
+          "561208 cost_gate 572878 seismic_wave without",
+          "561208 cost_gate 572878 seismic_wave with",
+          "561208 cost_gate 572878 seismic_wave beyond"
+        ]
+      }
     ],
-    "kind": "claim"
+    "dbc_clause": "Reduces the Rage cost of Hand of the Earthmother by $/10;s1.",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261214_15279_coa_hand_of_a_god_seismic_wave_text.sql",
+      "commit": null,
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner ruling, 2026-12-14 (Primalist ADR 0024, supersedes #15103 / PR #15121): follow the DBC mask [0, 0x108, 0], so Hand of a God also lowers Seismic Wave's Rage cost and its text names Seismic Wave (#15279, #15378).",
+      "spell": 561208,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 570157,
@@ -4925,12 +5011,23 @@
   },
   {
     "spell": 706220,
-    "clause": "Damage dealt by your off hand weapon now has a $h% chance to launch a Geode at the enemy.",
+    "clause": "Damage dealt by your off hand weapon now has a 60% chance to launch a Geode at the enemy.",
     "labels": [
       "706220 proc_rate",
       "706220 behaviour_metric_delta mh_no_proc"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "dbc_clause": "Damage dealt by your off hand weapon now has a $h% chance to launch a Geode at the enemy.",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261214_13229_coa_terrasmash_proc_chance.sql",
+      "commit": null,
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner ruling, 2026-12-14 (#13229): Terrasmash procs at 60%, from the live patch of 20-22 August 2026 (kami-labs.fr, published 2026-08-23): \"Terrasmash now has a 60% chance to proc up from 30%.\" Spell.dbc ProcChance stays 30; spell_proc Chance is 60 and the text shows the literal 60%.",
+      "spell": 706220,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 706220,
@@ -4941,7 +5038,17 @@
       "706220 behaviour_metric_delta geode_sp_damage",
       "706220 behaviour_metric_delta geode_sp_magic_aura"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261214_13229_coa_terrasmash_proc_chance.sql",
+      "commit": null,
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner ruling, 2026-12-14 (#13229): Terrasmash procs at 60%, from the live patch of 20-22 August 2026 (kami-labs.fr, published 2026-08-23): \"Terrasmash now has a 60% chance to proc up from 30%.\" Spell.dbc ProcChance stays 30; spell_proc Chance is 60 and the text shows the literal 60%.",
+      "spell": 706220,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 706220,
@@ -4949,7 +5056,17 @@
     "labels": [
       "706220 behaviour_metric_delta geode_rage"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261214_13229_coa_terrasmash_proc_chance.sql",
+      "commit": null,
+      "pr": null,
+      "basis": "owner_ruling",
+      "ruling": "Owner ruling, 2026-12-14 (#13229): Terrasmash procs at 60%, from the live patch of 20-22 August 2026 (kami-labs.fr, published 2026-08-23): \"Terrasmash now has a 60% chance to proc up from 30%.\" Spell.dbc ProcChance stays 30; spell_proc Chance is 60 and the text shows the literal 60%.",
+      "spell": 706220,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 706338,
@@ -5188,7 +5305,7 @@
       {
         "claim": "Casting Primal Shred now empowers your pet, causing its auto attacks to strike up to $707369s1 nearby enemies",
         "labels": [
-          "707367 behaviour_metric_delta cleave_4_enemies"
+          "707367 behaviour_metric_delta strike_3_enemies"
         ]
       },
       {

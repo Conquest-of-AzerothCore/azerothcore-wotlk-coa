@@ -1,0 +1,442 @@
+{
+  "schema": 1,
+  "name": "primalist-replenishment-refresh-keeps-pending-tick",
+  "contract": "Resources of the Earth (560548) critical strikes apply Replenishment (1257670, 5% of maximum Mana every 5 s for 15 s) to the grouped ally. A second critical strike 3 s after the first refreshes the duration to 15 s but keeps the pending tick: the first tick lands 5 s after the first application, not 5 s after the refresh (8 s). A single application keeps three ticks at 5, 10 and 15 s. Crits are forced by Crit 100% test buff 82888 (+100% weapon critical strike chance) with 10000 melee hit and expertise rating; every cast asserts its critical strike.",
+  "timeout_ms": 180000,
+  "location": {
+    "map": 0,
+    "x": -9617.06,
+    "y": -288.949,
+    "z": 57.3053,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "primalist",
+      "race": 1,
+      "class": 31,
+      "level": 80,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    },
+    {
+      "id": "ally",
+      "race": 1,
+      "class": 8,
+      "level": 80
+    }
+  ],
+  "steps": [
+    {
+      "action": "specialization",
+      "actor": "primalist",
+      "id": 60
+    },
+    {
+      "action": "learn",
+      "actor": "primalist",
+      "spell": 196
+    },
+    {
+      "action": "learn",
+      "actor": "primalist",
+      "spell": 706342
+    },
+    {
+      "action": "add_item",
+      "actor": "primalist",
+      "item": 37
+    },
+    {
+      "action": "equip",
+      "actor": "primalist",
+      "item": 37,
+      "slot": 15
+    },
+    {
+      "action": "group",
+      "actor": "primalist",
+      "target": "ally"
+    },
+    {
+      "action": "set_aura",
+      "actor": "primalist",
+      "spell": 82888,
+      "stacks": 1
+    },
+    {
+      "action": "learn",
+      "actor": "primalist",
+      "spell": 560548
+    },
+    {
+      "action": "snapshot",
+      "actor": "ally",
+      "metric": "max_power",
+      "save_as": "ally_max_mana",
+      "label": "ally_max_mana",
+      "power": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "ally",
+      "power": 0,
+      "value": 0
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_energize_count",
+      "spell": 1257670,
+      "power": 0,
+      "target": "ally",
+      "save_as": "single_count_start",
+      "label": "single_count_start"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_energize_total",
+      "spell": 1257670,
+      "power": 0,
+      "target": "ally",
+      "save_as": "single_total_start",
+      "label": "single_total_start"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_count",
+      "save_as": "single_crits_before",
+      "label": "single_crits_before",
+      "spell": 706342,
+      "target": "target",
+      "critical": true
+    },
+    {
+      "action": "set_power",
+      "actor": "primalist",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "primalist",
+      "spell": 706342,
+      "target": "target"
+    },
+    {
+      "action": "wait",
+      "ms": 100
+    },
+    {
+      "action": "assert",
+      "actor": "primalist",
+      "metric": "spell_damage_count",
+      "spell": 706342,
+      "target": "target",
+      "critical": true,
+      "relative_to": "single_crits_before",
+      "equals": 1,
+      "label": "single Rylak's Bite is a critical strike"
+    },
+    {
+      "action": "assert",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 1257670,
+      "equals": 1,
+      "label": "single Replenishment on the ally"
+    },
+    {
+      "action": "wait",
+      "ms": 4300
+    },
+    {
+      "action": "assert",
+      "actor": "primalist",
+      "metric": "spell_energize_count",
+      "spell": 1257670,
+      "power": 0,
+      "target": "ally",
+      "relative_to": "single_count_start",
+      "equals": 0,
+      "label": "single: no tick before 5 s after the first application"
+    },
+    {
+      "action": "assert",
+      "actor": "primalist",
+      "metric": "spell_energize_count",
+      "spell": 1257670,
+      "power": 0,
+      "target": "ally",
+      "relative_to": "single_count_start",
+      "equals": 1,
+      "within_ms": 1500,
+      "label": "single: first tick 5 s after the first application"
+    },
+    {
+      "action": "assert",
+      "actor": "primalist",
+      "metric": "spell_energize_total",
+      "spell": 1257670,
+      "power": 0,
+      "target": "ally",
+      "relative_to": "single_total_start",
+      "ratio_to": "ally_max_mana",
+      "min": 0.049,
+      "max": 0.0501,
+      "label": "single: one tick is 5% of the ally maximum Mana"
+    },
+    {
+      "action": "wait",
+      "ms": 11000
+    },
+    {
+      "action": "assert",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 1257670,
+      "equals": 0,
+      "label": "single: Replenishment expired"
+    },
+    {
+      "action": "assert",
+      "actor": "primalist",
+      "metric": "spell_energize_count",
+      "spell": 1257670,
+      "power": 0,
+      "target": "ally",
+      "relative_to": "single_count_start",
+      "equals": 3,
+      "label": "single: three ticks over 15 s"
+    },
+    {
+      "action": "set_power",
+      "actor": "ally",
+      "power": 0,
+      "value": 0
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_energize_count",
+      "spell": 1257670,
+      "power": 0,
+      "target": "ally",
+      "save_as": "refresh_count_start",
+      "label": "refresh_count_start"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_energize_total",
+      "spell": 1257670,
+      "power": 0,
+      "target": "ally",
+      "save_as": "refresh_total_start",
+      "label": "refresh_total_start"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_count",
+      "save_as": "refresh_crits_before",
+      "label": "refresh_crits_before",
+      "spell": 706342,
+      "target": "target",
+      "critical": true
+    },
+    {
+      "action": "set_power",
+      "actor": "primalist",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "primalist",
+      "spell": 706342,
+      "target": "target"
+    },
+    {
+      "action": "wait",
+      "ms": 100
+    },
+    {
+      "action": "assert",
+      "actor": "primalist",
+      "metric": "spell_damage_count",
+      "spell": 706342,
+      "target": "target",
+      "critical": true,
+      "relative_to": "refresh_crits_before",
+      "equals": 1,
+      "label": "refresh Rylak's Bite is a critical strike"
+    },
+    {
+      "action": "assert",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 1257670,
+      "equals": 1,
+      "label": "refresh Replenishment on the ally"
+    },
+    {
+      "action": "wait",
+      "ms": 2900
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_count",
+      "save_as": "refresh_again_crits_before",
+      "label": "refresh_again_crits_before",
+      "spell": 706342,
+      "target": "target",
+      "critical": true
+    },
+    {
+      "action": "set_power",
+      "actor": "primalist",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "actor": "primalist",
+      "spell": 706342,
+      "target": "target"
+    },
+    {
+      "action": "wait",
+      "ms": 100
+    },
+    {
+      "action": "assert",
+      "actor": "primalist",
+      "metric": "spell_damage_count",
+      "spell": 706342,
+      "target": "target",
+      "critical": true,
+      "relative_to": "refresh_again_crits_before",
+      "equals": 1,
+      "label": "refresh_again Rylak's Bite is a critical strike"
+    },
+    {
+      "action": "assert",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 1257670,
+      "equals": 1,
+      "label": "refresh_again Replenishment on the ally"
+    },
+    {
+      "action": "assert",
+      "actor": "ally",
+      "metric": "aura_duration_ms",
+      "spell": 1257670,
+      "min": 14500,
+      "max": 15000,
+      "label": "refresh: duration restarts at 15 s"
+    },
+    {
+      "action": "assert",
+      "actor": "primalist",
+      "metric": "spell_energize_count",
+      "spell": 1257670,
+      "power": 0,
+      "target": "ally",
+      "relative_to": "refresh_count_start",
+      "equals": 0,
+      "label": "refresh: the refresh itself does not tick"
+    },
+    {
+      "action": "wait",
+      "ms": 1200
+    },
+    {
+      "action": "assert",
+      "actor": "primalist",
+      "metric": "spell_energize_count",
+      "spell": 1257670,
+      "power": 0,
+      "target": "ally",
+      "relative_to": "refresh_count_start",
+      "equals": 0,
+      "label": "refresh: no tick before 5 s after the first application"
+    },
+    {
+      "action": "assert",
+      "actor": "primalist",
+      "metric": "spell_energize_count",
+      "spell": 1257670,
+      "power": 0,
+      "target": "ally",
+      "relative_to": "refresh_count_start",
+      "equals": 1,
+      "within_ms": 1500,
+      "label": "refresh: first tick 5 s after the first application"
+    },
+    {
+      "action": "assert",
+      "actor": "primalist",
+      "metric": "spell_energize_total",
+      "spell": 1257670,
+      "power": 0,
+      "target": "ally",
+      "relative_to": "refresh_total_start",
+      "ratio_to": "ally_max_mana",
+      "min": 0.049,
+      "max": 0.0501,
+      "label": "refresh: one tick is 5% of the ally maximum Mana"
+    },
+    {
+      "action": "wait",
+      "ms": 14000
+    },
+    {
+      "action": "assert",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 1257670,
+      "equals": 0,
+      "label": "refresh: Replenishment expired"
+    },
+    {
+      "action": "assert",
+      "actor": "primalist",
+      "metric": "spell_energize_count",
+      "spell": 1257670,
+      "power": 0,
+      "target": "ally",
+      "relative_to": "refresh_count_start",
+      "equals": 3,
+      "label": "refresh: three ticks before the refreshed expiry"
+    },
+    {
+      "action": "assert",
+      "actor": "primalist",
+      "metric": "spell_energize_total",
+      "spell": 1257670,
+      "power": 0,
+      "target": "ally",
+      "relative_to": "refresh_total_start",
+      "ratio_to": "ally_max_mana",
+      "min": 0.147,
+      "max": 0.1503,
+      "label": "refresh: three ticks of 5% of the ally maximum Mana"
+    }
+  ],
+  "creatures": [
+    {
+      "id": "target",
+      "owner": "primalist",
+      "entry": 28168,
+      "level": 80,
+      "health": 100000,
+      "distance": 3
+    }
+  ]
+}

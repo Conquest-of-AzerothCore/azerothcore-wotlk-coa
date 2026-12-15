@@ -1,0 +1,123 @@
+{
+  "schema": 1,
+  "name": "Primal Rush is refused while rooted (#13594)",
+  "contract": [
+    "Primal Rush 502724 (rank 7 of the 500696 chain) has effect 1 SPELL_EFFECT_CHARGE_DEST (149, Spell.dbc).",
+    "Spell::CheckCast tests UNIT_STATE_ROOT only for SPELL_EFFECT_CHARGE, so a rooted Primalist's cast was",
+    "accepted and MotionMaster::MoveCharge queued the rush, which ran once the root ended.",
+    "spell_ascension_primal_rush_pet now registers OnCheckCast and fails the cast with SPELL_FAILED_ROOTED (103)",
+    "while UNIT_STATE_ROOT is set, the reason the Barbarian and Cultist charges use. Frostbite 12494 is applied",
+    "with set_aura only to raise UNIT_STATE_ROOT (barbarian-whirling-advance-root-check idiom). After the refused",
+    "cast the root is removed and the caster must stay within 1 yd of its start for 2 s, where the queued rush",
+    "would have moved it about 20 yd. Control: unrooted, the same cast is not refused and moves the caster",
+    "19 to 21 yd forward (primalist-rush-passing-targets-5032 bounds)."
+  ],
+  "timeout_ms": 60000,
+  "players": [
+    {
+      "id": "primalist",
+      "race": 1,
+      "class": 31,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "learn",
+      "actor": "primalist",
+      "spell": 502724
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "position_x",
+      "save_as": "start_x"
+    },
+    {
+      "action": "set_aura",
+      "actor": "primalist",
+      "spell": 12494,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "Fixture: the Primalist is rooted",
+      "actor": "primalist",
+      "metric": "rooted",
+      "equals": 1
+    },
+    {
+      "action": "cast",
+      "actor": "primalist",
+      "spell": 502724
+    },
+    {
+      "action": "assert",
+      "label": "Primal Rush fails with SPELL_FAILED_ROOTED while rooted",
+      "actor": "primalist",
+      "metric": "cast_failure",
+      "spell": 502724,
+      "equals": 103
+    },
+    {
+      "action": "set_aura",
+      "actor": "primalist",
+      "spell": 12494,
+      "stacks": 0
+    },
+    {
+      "action": "assert",
+      "label": "Fixture: the root is gone",
+      "actor": "primalist",
+      "metric": "rooted",
+      "equals": 0
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "No queued rush runs after the root ends",
+      "actor": "primalist",
+      "metric": "position_x",
+      "relative_to": "start_x",
+      "min": -1,
+      "max": 1
+    },
+    {
+      "action": "cast",
+      "actor": "primalist",
+      "spell": 502724
+    },
+    {
+      "action": "assert",
+      "label": "Primal Rush is not refused once unrooted",
+      "actor": "primalist",
+      "metric": "cast_failure",
+      "spell": 502724,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Primal Rush moves the unrooted caster forward",
+      "actor": "primalist",
+      "metric": "position_x",
+      "relative_to": "start_x",
+      "min": 19,
+      "max": 21,
+      "within_ms": 3000
+    }
+  ],
+  "location": {
+    "map": 0,
+    "x": -9617.06,
+    "y": -288.949,
+    "z": 57.3053,
+    "o": 0
+  }
+}

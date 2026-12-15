@@ -62,14 +62,67 @@ def main():
         print(f"Fixed-base source damage: {values['talented_source_damage']:g} -> "
               f"{values['power_source_damage']:g}")
     elif mode == 'spiritual-frenzy':
-        for phase in ['baseline', 'first', 'highest', 'removed']:
-            assert values[phase+'_target_delta'] < 0
-            extras = [values[f'{phase}_extra{i}_delta'] for i in range(1, 6)]
-            count = sum(value < 0 for value in extras)
-            expected = 3 if phase in ['first', 'highest'] else 0
-            assert count == expected, (phase, extras, expected)
-            assert values[phase+'_far_delta'] == 0
-            print(f'{phase}: primary plus {count} additional victims')
+        codes = {'baseline': 'base', 'first': 'first', 'highest': 'high', 'critical': 'crit', 'removed': 'rem'}
+        struck = {'t': 'target', 'e1': 'extra1', 'e2': 'extra2'}
+        spared = {'e3': 'extra3', 'e4': 'extra4', 'e5': 'extra5', 'far': 'far'}
+        plain_hits = 0
+        plain_damage = 0.0
+        plain_swings = 0.0
+        swing_damage_before_armor = 0.0
+        strike_terms = []
+        for phase, code in codes.items():
+            hits = values[code+'_hits']
+            melee = values[code+'_melee']
+            assert hits > 0 and melee > 0, (phase, hits, melee)
+            talented = phase in ['first', 'highest', 'critical']
+            for key, unit in struck.items():
+                strikes = values[f'{code}_{key}_sc']
+                assert strikes == (hits if talented else 0), (phase, unit, strikes, hits)
+                if key != 't':
+                    assert values[f'{phase}_{unit}_delta'] == -values[f'{code}_{key}_sd'], (phase, unit)
+            assert values[phase+'_target_delta'] == -(melee+values[code+'_t_sd']), (phase, melee)
+            for key, unit in spared.items():
+                assert values[f'{code}_{key}_sc'] == 0, (phase, unit)
+                assert values[f'{phase}_{unit}_delta'] == 0, (phase, unit)
+            if not talented:
+                print(f'{phase}: {hits:g} damaging swings, no Spiritual Frenzy strike')
+                continue
+            multiplier = (values[code+'_done_2000']-values[code+'_done_1000'])/1000
+            flat = values[code+'_done_1000']-1000*multiplier
+            armor = values[code+'_armor']/1000 if values[code+'_uses_armor'] else 1
+            forced_critical = phase == 'critical'
+            if forced_critical:
+                assert values[code+'_plain_count'] == 0, (phase, values[code+'_plain_count'])
+            else:
+                plain_swings += values[code+'_plain_count']
+                swing_damage_before_armor += values[code+'_plain_damage']/armor
+            crits = values[code+'_crits']
+            assert crits <= hits and (not forced_critical or 4*crits >= hits), (phase, crits, hits)
+            crit_base_total = values[code+'_crit_damage']/armor
+            count = sum(values[f'{code}_{key}_pc'] for key in struck)
+            damage = sum(values[f'{code}_{key}_pd'] for key in struck)
+            plain_hits += count
+            plain_damage += damage
+            strike_terms.append((phase, count, damage, hits, crits, crit_base_total, multiplier, flat, armor))
+            print(f'{phase}: {hits:g} damaging swings, {hits:g} strikes on each of 3 victims, '
+                  f'{count:g} noncritical strikes, {values[code+"_plain_count"]:g} plain swings, '
+                  f'{crits:g} critical swings ({crit_base_total:.1f} base), '
+                  f'done x{multiplier:.4f} {flat:+.1f}, armor x{armor:.4f}')
+        assert plain_hits >= 12, plain_hits
+        assert plain_swings >= 8, plain_swings
+        swing_before_mitigation = swing_damage_before_armor/plain_swings
+        expected = {phase: count*(((hits-crits)*swing_before_mitigation+crit_base_total)/hits*multiplier+flat)*armor
+                    for phase, count, _, hits, crits, crit_base_total, multiplier, flat, armor in strike_terms}
+        expected_damage = sum(expected.values())
+        ratio = plain_damage/expected_damage
+        assert abs(ratio-1) <= .06, (plain_damage, expected_damage, ratio)
+        critical_damage = next(damage for phase, _, damage, *_ in strike_terms if phase == 'critical')
+        critical_ratio = critical_damage/expected['critical']
+        assert abs(critical_ratio-1) <= .06, (critical_damage, expected['critical'], critical_ratio)
+        print(f'Forced-critical window: noncritical strike damage {critical_damage:g} vs expected '
+              f'{expected["critical"]:.1f} (x{critical_ratio:.4f})')
+        print(f'Swing before mitigation {swing_before_mitigation:.1f} over {plain_swings:g} plain swings; '
+              f'noncritical strike damage {plain_damage:g} vs expected {expected_damage:.1f} (x{ratio:.4f})')
     else:
         raise ValueError('Unknown check mode: '+mode)
 

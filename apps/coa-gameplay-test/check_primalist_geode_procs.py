@@ -16,7 +16,7 @@ def check(directory):
     offhand = result['scenario'] == 'primalist-terrasmash'
     trials = values['talented_offhand' if offhand else 'talented_hits']
     procs = values['talented_geodes']
-    chance = .3 if offhand else .1
+    chance = .6 if offhand else .1
     if trials < 180 or not 0 < procs <= trials:
         raise ValueError(f'Invalid or inadequate sample: {procs}/{trials}')
 

@@ -1,0 +1,450 @@
+{
+  "schema": 1,
+  "name": "Primalist Douse reacts to Seismic Grasp",
+  "contract": "Douse strikes an enemy hit by Seismic spells. A landed Seismic Grasp deals no damage but triggers one Douse strike and applies Doused; without Douse it triggers neither. A Seismic Crash cast still triggers exactly five Douse strikes, one per periodic strike, with none from its non-damaging application. A landed Stone Grip, a non-damaging Primalist spell that is not a Seismic spell, triggers no Douse strike. Douse has a 100 percent proc chance, and spell penetration 823764 on the caster keeps the level-80 target's linear monster resistance from fully resisting the binary Seismic Grasp and Stone Grip (about one cast in six otherwise), so every count is deterministic.",
+  "players": [
+    {
+      "id": "primalist",
+      "race": 1,
+      "class": 31,
+      "level": 80,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "target",
+      "owner": "primalist",
+      "entry": 36,
+      "health": 500000,
+      "level": 80,
+      "distance": 3,
+      "stationary": true
+    }
+  ],
+  "timeout_ms": 60000,
+  "steps": [
+    {
+      "action": "specialization",
+      "actor": "primalist",
+      "id": 95
+    },
+    {
+      "action": "teleport",
+      "actor": "primalist",
+      "map": 0,
+      "x": -9617.06,
+      "y": -288.949,
+      "z": 57.3053,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "set_aura",
+      "actor": "primalist",
+      "spell": 18787,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "primalist",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_health",
+      "actor": "primalist",
+      "maximum": 100000,
+      "value": 1000
+    },
+    {
+      "action": "set_power",
+      "actor": "primalist",
+      "power": 0,
+      "value": 2000
+    },
+    {
+      "action": "unlearn",
+      "actor": "primalist",
+      "spell": 807558,
+      "all_specs": true
+    },
+    {
+      "action": "unlearn",
+      "actor": "primalist",
+      "spell": 807432,
+      "all_specs": true
+    },
+    {
+      "action": "learn",
+      "actor": "primalist",
+      "spell": 807432
+    },
+    {
+      "action": "unlearn",
+      "actor": "primalist",
+      "spell": 803981,
+      "all_specs": true
+    },
+    {
+      "action": "unlearn",
+      "actor": "primalist",
+      "spell": 503266,
+      "all_specs": true
+    },
+    {
+      "action": "unlearn",
+      "actor": "primalist",
+      "spell": 503265,
+      "all_specs": true
+    },
+    {
+      "action": "unlearn",
+      "actor": "primalist",
+      "spell": 503264,
+      "all_specs": true
+    },
+    {
+      "action": "unlearn",
+      "actor": "primalist",
+      "spell": 503263,
+      "all_specs": true
+    },
+    {
+      "action": "unlearn",
+      "actor": "primalist",
+      "spell": 503262,
+      "all_specs": true
+    },
+    {
+      "action": "unlearn",
+      "actor": "primalist",
+      "spell": 503261,
+      "all_specs": true
+    },
+    {
+      "action": "unlearn",
+      "actor": "primalist",
+      "spell": 503260,
+      "all_specs": true
+    },
+    {
+      "action": "unlearn",
+      "actor": "primalist",
+      "spell": 503259,
+      "all_specs": true
+    },
+    {
+      "action": "unlearn",
+      "actor": "primalist",
+      "spell": 503258,
+      "all_specs": true
+    },
+    {
+      "action": "learn",
+      "actor": "primalist",
+      "spell": 503264
+    },
+    {
+      "action": "unlearn",
+      "actor": "primalist",
+      "spell": 800145,
+      "all_specs": true
+    },
+    {
+      "action": "learn",
+      "actor": "primalist",
+      "spell": 800145
+    },
+    {
+      "action": "set_health",
+      "actor": "target",
+      "value": 30000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "primalist",
+      "spell": 807432
+    },
+    {
+      "action": "set_power",
+      "actor": "primalist",
+      "power": 0,
+      "value": 2000
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_count",
+      "spell": 807559,
+      "save_as": "gatebefore"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_go_count",
+      "spell": 807432,
+      "save_as": "gatecast"
+    },
+    {
+      "action": "cast",
+      "actor": "primalist",
+      "spell": 807432,
+      "target": "target"
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "assert",
+      "actor": "primalist",
+      "metric": "spell_go_count",
+      "spell": 807432,
+      "relative_to": "gatecast",
+      "equals": 1,
+      "label": "Seismic Grasp is cast without Douse"
+    },
+    {
+      "action": "assert",
+      "actor": "target",
+      "metric": "aura",
+      "spell": 807432,
+      "equals": 1,
+      "label": "Seismic Grasp lands on the target"
+    },
+    {
+      "action": "assert",
+      "actor": "primalist",
+      "metric": "spell_damage_count",
+      "spell": 807559,
+      "relative_to": "gatebefore",
+      "equals": 0,
+      "label": "No Douse strike without the talent"
+    },
+    {
+      "action": "assert",
+      "actor": "target",
+      "metric": "aura",
+      "spell": 803514,
+      "equals": 0,
+      "label": "No Doused debuff without the talent"
+    },
+    {
+      "action": "learn",
+      "actor": "primalist",
+      "spell": 807558
+    },
+    {
+      "action": "set_health",
+      "actor": "target",
+      "value": 30000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "primalist",
+      "spell": 807432
+    },
+    {
+      "action": "set_power",
+      "actor": "primalist",
+      "power": 0,
+      "value": 2000
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_count",
+      "spell": 807559,
+      "save_as": "graspbefore"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_go_count",
+      "spell": 807432,
+      "save_as": "graspcast"
+    },
+    {
+      "action": "cast",
+      "actor": "primalist",
+      "spell": 807432,
+      "target": "target"
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "assert",
+      "actor": "primalist",
+      "metric": "spell_go_count",
+      "spell": 807432,
+      "relative_to": "graspcast",
+      "equals": 1,
+      "label": "Seismic Grasp is cast with Douse"
+    },
+    {
+      "action": "assert",
+      "actor": "target",
+      "metric": "aura",
+      "spell": 807432,
+      "equals": 1,
+      "label": "Seismic Grasp lands on the target"
+    },
+    {
+      "action": "assert",
+      "actor": "primalist",
+      "metric": "spell_damage_count",
+      "spell": 807559,
+      "relative_to": "graspbefore",
+      "equals": 1,
+      "label": "One Seismic Grasp hit triggers one Douse strike"
+    },
+    {
+      "action": "assert",
+      "actor": "target",
+      "metric": "aura",
+      "spell": 803514,
+      "equals": 1,
+      "label": "Seismic Grasp applies Doused"
+    },
+    {
+      "action": "set_health",
+      "actor": "target",
+      "value": 30000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "primalist",
+      "spell": 503264
+    },
+    {
+      "action": "set_power",
+      "actor": "primalist",
+      "power": 0,
+      "value": 2000
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_count",
+      "spell": 807559,
+      "save_as": "crashbefore"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_count",
+      "spell": 503264,
+      "save_as": "crashinput"
+    },
+    {
+      "action": "cast",
+      "actor": "primalist",
+      "spell": 503264,
+      "target": "target"
+    },
+    {
+      "action": "wait",
+      "ms": 4500
+    },
+    {
+      "action": "assert",
+      "actor": "primalist",
+      "metric": "spell_damage_count",
+      "spell": 503264,
+      "relative_to": "crashinput",
+      "min": 1,
+      "label": "The tested trigger must actually deal damage"
+    },
+    {
+      "action": "assert",
+      "actor": "primalist",
+      "metric": "spell_damage_count",
+      "spell": 807559,
+      "relative_to": "crashbefore",
+      "equals": 5,
+      "label": "Five Seismic Crash strikes trigger five Douse strikes; the non-damaging application adds none"
+    },
+    {
+      "action": "set_health",
+      "actor": "target",
+      "value": 30000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "primalist",
+      "spell": 800145
+    },
+    {
+      "action": "set_power",
+      "actor": "primalist",
+      "power": 0,
+      "value": 2000
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_damage_count",
+      "spell": 807559,
+      "save_as": "gripbefore"
+    },
+    {
+      "action": "snapshot",
+      "actor": "primalist",
+      "metric": "spell_go_count",
+      "spell": 800145,
+      "save_as": "gripcast"
+    },
+    {
+      "action": "cast",
+      "actor": "primalist",
+      "spell": 800145,
+      "target": "target"
+    },
+    {
+      "action": "assert",
+      "actor": "target",
+      "metric": "aura",
+      "spell": 800145,
+      "equals": 1,
+      "within_ms": 2500,
+      "label": "Stone Grip lands on the target"
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "actor": "primalist",
+      "metric": "spell_go_count",
+      "spell": 800145,
+      "relative_to": "gripcast",
+      "equals": 1,
+      "label": "Stone Grip is cast once"
+    },
+    {
+      "action": "assert",
+      "actor": "primalist",
+      "metric": "spell_damage_count",
+      "spell": 807559,
+      "relative_to": "gripbefore",
+      "equals": 0,
+      "label": "A non-damaging Primalist spell outside the Seismic family flags triggers no Douse strike"
+    }
+  ],
+  "location": {
+    "map": 0,
+    "x": -9617.06,
+    "y": -288.949,
+    "z": 57.3053,
+    "o": 0
+  }
+}

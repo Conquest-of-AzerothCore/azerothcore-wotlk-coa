@@ -28,6 +28,7 @@ RATE_HALF_WIDTH = 0.025
 BAND_RELATIVE = 0.05
 BAND_POINTS = 0.02
 CHANCE_KIND = 'chance_pct'
+LITERAL_CHANCE = re.compile(r'(?P<points>\d+(?:\.\d+)?)%')
 ADD_FLAT_MODIFIER = 107
 ADD_PCT_MODIFIER = 108
 SPELLMOD_CHANCE_OF_SUCCESS = 18
@@ -532,10 +533,22 @@ def chance_source(entry: dict) -> tuple[int, str]:
     return granted, PERCENT_KIND
 
 
+def literal_chance(class_file: dict, entry: dict, shown: int) -> float | None:
+    literal = LITERAL_CHANCE.fullmatch(entry['chance_token'])
+    if literal is None:
+        return None
+    description = records_of(class_file).field('Spell', shown, 'Description[enUS]') or ''
+    if not re.search(rf'(?<![\d.]){re.escape(entry["chance_token"])} chance', description):
+        raise ValueError(f'The tooltip of {shown} shows no literal chance {entry["chance_token"]}')
+    return float(literal.group('points'))
+
+
 def proc_chance(class_file: dict, entry: dict) -> float:
     shown, kind = chance_source(entry)
-    readout = read_tooltip(records_of(class_file).dbc, shown, reference_caster(class_file))
-    chance = chance_of(readout.values, entry['chance_token'], kind)
+    chance = literal_chance(class_file, entry, shown) if kind == CHANCE_KIND else None
+    if chance is None:
+        readout = read_tooltip(records_of(class_file).dbc, shown, reference_caster(class_file))
+        chance = chance_of(readout.values, entry['chance_token'], kind)
     if chance is None:
         raise ValueError(f'The tooltip of {shown} shows no chance token {entry["chance_token"]}')
     if reduces_chance(entry):

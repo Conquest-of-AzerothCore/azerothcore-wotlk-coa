@@ -54,7 +54,9 @@ enum CreatureIds
     NPC_JARIEN                          = 16101,
     NPC_SOTHOS                          = 16102,
     NPC_SPIRIT_OF_JARIEN                = 16103,
-    NPC_SPIRIT_OF_SOTHOS                = 16104
+    NPC_SPIRIT_OF_SOTHOS                = 16104,
+    NPC_THUZADIN_ACOLYTE                = 10399,
+    NPC_ASHARI_CRYSTAL                  = 10415
 };
 
 enum GameobjectIds

@@ -67,8 +67,8 @@ from procs import (ADD_FLAT_MODIFIER, ADD_PCT_MODIFIER, AMBIGUOUS_TOOLTIP, CAST,
                    DELTA_CHECK, DELTA_SANITY_FACTOR, PER_STACK_CHANCE, PER_STACK_MODE, PERCENT_OF_BASE, PER_TRIGGER,
                    PERCENT_KIND, PROC_CHECK, PROC_ENERGIZE_CHECK, SPELL_AURA_DUMMY, SPELLMOD_CHANCE_OF_SUCCESS,
                    STRIKER_SPELL_TRIALS, TAKEN_HIT_BLOCK_GUARDS,
-                   UNBLOCKED_DAMAGE, VOLLEY_ICD, VOLLEY_RESIDUAL, chance_of, event_chance, logged_volley_odds,
-                   rate_band, residual_note, wilson_interval)
+                   UNBLOCKED_DAMAGE, VOLLEY_ICD, VOLLEY_RESIDUAL, chance_of, event_chance, literal_chance,
+                   logged_volley_odds, rate_band, residual_note, wilson_interval)
 from profile import (DBC_DIR, WEAPON_REQUIREMENT_FIELDS, armed, caster_stats_from, known_aura_label, probe_aura_label,
                      require_server_sha, server_requirement)
 from questions import (DATA_ISSUE, READINGS_QUESTION, SERVER_BEHAVIOUR, TEXT_QUESTION, TOOLTIP_VALUE, asked, cleaned,
@@ -1552,8 +1552,14 @@ def stated_chance(manifest: dict, run: Run, expectation: Expectation, tooltips: 
     except KeyError as error:
         return replace(base, measured=measured, explanation=f'base measurement {error} is missing from {run.key}')
     shown = expectation.model.get('chance_spell', expectation.rank_id)
-    chance = chance_of(tooltips.read(shown, caster).values, expectation.displayed,
-                       expectation.model.get('chance_kind', CHANCE_KIND))
+    kind = expectation.model.get('chance_kind', CHANCE_KIND)
+    try:
+        literal = literal_chance(manifest['class_file'], {'chance_token': expectation.displayed}, shown) \
+            if kind == CHANCE_KIND else None
+    except ValueError:
+        literal = None
+    chance = literal if literal is not None else chance_of(tooltips.read(shown, caster).values,
+                                                           expectation.displayed, kind)
     if chance is None:
         return replace(base, measured=measured, explanation=f'the tooltip of {shown} no longer shows '
                                                             f'the chance token {expectation.displayed}')

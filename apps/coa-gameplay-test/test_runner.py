@@ -861,6 +861,16 @@ class RunnerTests(unittest.TestCase):
             with self.subTest(step=step), self.assertRaises(ValueError):
                 run.validate(invalid)
 
+    def test_group_loot_money_is_a_copper_amount(self):
+        scenario = run.read_json(Path(__file__).parent / 'scenarios' / 'group-roll-corpse-exhausted-6058.json')
+        self.assertIs(run.validate(scenario), scenario)
+        index = next(index for index, step in enumerate(scenario['steps']) if 'money' in step)
+        for money in ('100', 1.5, -1, 2**32, True):
+            invalid = copy.deepcopy(scenario)
+            invalid['steps'][index]['money'] = money
+            with self.subTest(money=money), self.assertRaises(ValueError):
+                run.validate(invalid)
+
     def test_optional_character_names(self):
         scenario = run.read_json(Path(__file__).parent / 'scenarios' / 'optional-character-names.json')
         self.assertIs(run.validate(scenario), scenario)

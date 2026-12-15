@@ -7,7 +7,8 @@
       "id": "primalist",
       "race": 1,
       "class": 31,
-      "level": 80
+      "level": 80,
+      "spell_hit_rating": 100000
     }
   ],
   "steps": [
@@ -89,6 +90,19 @@
       "spell": 500696
     },
     {
+      "action": "teleport",
+      "actor": "primalist",
+      "map": 0,
+      "x": -9617.06,
+      "y": -288.949,
+      "z": 57.3053,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
       "action": "cast",
       "actor": "primalist",
       "spell": 500696
@@ -149,6 +163,19 @@
       "action": "learn",
       "actor": "primalist",
       "spell": 502724
+    },
+    {
+      "action": "teleport",
+      "actor": "primalist",
+      "map": 0,
+      "x": -9617.06,
+      "y": -288.949,
+      "z": 57.3053,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 1000
     },
     {
       "action": "cast",
@@ -248,6 +275,19 @@
       "spell": 500696
     },
     {
+      "action": "teleport",
+      "actor": "primalist",
+      "map": 0,
+      "x": -9617.06,
+      "y": -288.949,
+      "z": 57.3053,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
       "action": "cast",
       "actor": "primalist",
       "spell": 500696
@@ -308,6 +348,19 @@
       "action": "learn",
       "actor": "primalist",
       "spell": 502724
+    },
+    {
+      "action": "teleport",
+      "actor": "primalist",
+      "map": 0,
+      "x": -9617.06,
+      "y": -288.949,
+      "z": 57.3053,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 1000
     },
     {
       "action": "cast",
@@ -407,6 +460,19 @@
       "spell": 500696
     },
     {
+      "action": "teleport",
+      "actor": "primalist",
+      "map": 0,
+      "x": -9617.06,
+      "y": -288.949,
+      "z": 57.3053,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
       "action": "cast",
       "actor": "primalist",
       "spell": 500696
@@ -469,6 +535,19 @@
       "spell": 502724
     },
     {
+      "action": "teleport",
+      "actor": "primalist",
+      "map": 0,
+      "x": -9617.06,
+      "y": -288.949,
+      "z": 57.3053,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
       "action": "cast",
       "actor": "primalist",
       "spell": 502724
@@ -499,5 +578,23 @@
       "ms": 1000
     }
   ],
-  "contract": "The active talent adds 10 Rage to Primal Rush. Both first and highest ranks use the normal cast path and energize logs: baseline/removal grant 20 Rage, talented casts grant 30. Reset only the native spell cooldown between independent cases. Lower-rank casts explicitly unlearn higher weapon ranks first, then relearn the tested rank; the native cast path stays enabled."
+  "contract": "The active talent adds 10 Rage to Primal Rush. Owner ruling, 2026-12-14: Primal Rush gives its Rage for each enemy it hits, so every cast starts from the scenario location facing one stationary Harvest Golem 5 yd ahead and hits exactly that enemy. Both first and highest ranks use the normal cast path and energize logs: baseline/removal grant 20 Rage, talented casts grant 30. Reset only the native spell cooldown between independent cases. Lower-rank casts explicitly unlearn higher weapon ranks first, then relearn the tested rank; the native cast path stays enabled.",
+  "creatures": [
+    {
+      "id": "golem",
+      "owner": "primalist",
+      "entry": 36,
+      "level": 80,
+      "health": 500000,
+      "distance": 5,
+      "stationary": true
+    }
+  ],
+  "location": {
+    "map": 0,
+    "x": -9617.06,
+    "y": -288.949,
+    "z": 57.3053,
+    "o": 0
+  }
 }

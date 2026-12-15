@@ -30,6 +30,13 @@ never renumbered once published. Decisions that bind every class stay in `docs/a
 | [0021](0021-owner-ruling-od-16-earthmaker-keeps-its-four-spell-subset.md) | Owner ruling OD-16: Earthmaker keeps its four-spell subset | accepted |
 | [0022](0022-primalist-fix-wave-ledger-completion.md) | Primalist fix-wave ledger completion | accepted |
 | [0023](0023-owner-rulings-pet-lithic-lance-primal-rush-and-mend-scaling.md) | Owner rulings: pet, Lithic Lance, Primal Rush and Mend Animal Spirit scaling | accepted |
+| [0024](0024-owner-ruling-hand-of-a-god-follows-its-dbc-mask.md) | Owner ruling: Hand of a God follows its DBC mask | accepted, supersedes PR #15121 |
+| [0025](0025-owner-ruling-primalist-parry-rating-from-strength.md) | Owner ruling: parry rating from 25% of Strength (818049) | accepted |
+| [0026](0026-owner-ruling-primal-rush-rage-per-enemy-hit.md) | Owner ruling: Primal Rush grants its Rage once per enemy hit | accepted |
+| [0027](0027-owner-ruling-primal-rush-enters-combat-on-cast.md) | Owner ruling: casting Primal Rush puts the caster in combat | accepted |
+| [0028](0028-owner-ruling-spiritual-frenzy-strikes-are-pet-spell-707370.md) | Owner ruling: Spiritual Frenzy strikes are the pet spell 707370 | accepted |
+| [0029](0029-owner-ruling-primalist-thrown-weapons-and-no-shields.md) | Owner ruling: Primalists equip thrown weapons and no shields | accepted |
+| [0030](0030-owner-ruling-dreamway-exit-ignored-by-monsters.md) | Owner ruling: monsters ignore a Dreamway traveller for 20 seconds | accepted |
 
 ## Count of record
 

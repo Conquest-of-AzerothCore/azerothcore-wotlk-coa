@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "primalist-terrasmash",
-  "contract": "Positive offhand melee hits have a 30% chance to launch one Geode. Native offhand hits are the sample denominator. Baseline, unlearning and main-hand-only attacks cannot proc.",
+  "contract": "Owner ruling 2026-12-14 (#13229, live patch 20-22 August 2026): positive offhand melee hits have a 60% chance to launch one Geode (spell_proc 706220 Chance 60; Spell.dbc ProcChance stays 30). Native offhand hits are the sample denominator. check_primalist_geode_procs.py runs an exact two-sided binomial test at 60% and fails below p = 0.001: at the 180-hit floor it accepts 86..129 Geodes, so a correct 60% fails with probability 0.00077 and the former 30% passes with probability 4.1e-7; more hits only shrink both. The streamed Description of 706220 shows the literal 60% in place of $h. Baseline, unlearning and main-hand-only attacks cannot proc.",
   "timeout_ms": 600000,
   "players": [
     {
@@ -34,6 +34,32 @@
     }
   ],
   "steps": [
+    {
+      "action": "wait",
+      "label": "Let the login patch stream settle",
+      "ms": 7000
+    },
+    {
+      "action": "assert",
+      "label": "Terrasmash 706220 streamed Description shows the 60% chance",
+      "actor": "primalist",
+      "metric": "server_packet_contains",
+      "opcode": 2346,
+      "row": 706220,
+      "text": "Damage dealt by your off hand weapon now has a 60% chance to launch a",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "Terrasmash 706220 streamed Description no longer reads $h",
+      "actor": "primalist",
+      "metric": "server_packet_contains",
+      "opcode": 2346,
+      "row": 706220,
+      "text": "$h% chance",
+      "equals": 0
+    },
     {
       "action": "specialization",
       "actor": "primalist",

@@ -117,7 +117,7 @@ METRICS = TIMELINE_METRICS | EVENT_TIME_METRICS | SPELL_DAMAGE_METRICS | SPELL_H
     'creature_query_rank', 'creature_query_quest_item', 'quest_level', 'quest_xp',
     'quest_log_sent_level', 'quest_log_sent_level_count', 'quest_log_sent_xp', 'quest_offer_sent_xp', 'quest_query_scaled', 'quest_query_reward_choice',
     'quest_query_text_contains', 'quest_query_type',
-    'health', 'health_pct', 'max_health', 'creature_type', 'respawn_remaining', 'power', 'max_power', 'alive', 'combat', 'can_attack', 'reaction_to', 'victim', 'unit_target', 'has_redirects', 'casting', 'level',
+    'health', 'health_pct', 'max_health', 'creature_type', 'respawn_remaining', 'power', 'max_power', 'alive', 'lootable', 'combat', 'can_attack', 'reaction_to', 'victim', 'unit_target', 'has_redirects', 'casting', 'level',
     'aura', 'aura_stacks', 'aura_charges', 'aura_duration_ms', 'aura_amount', 'aura_positive', 'aura_visible',
     'aura_seen_icons', 'aura_seen_count', 'aura_seen_group_icons',
     'carried_aura_count', 'applied_aura_count',
@@ -237,10 +237,10 @@ METRICS = TIMELINE_METRICS | EVENT_TIME_METRICS | SPELL_DAMAGE_METRICS | SPELL_H
     'spell_damage_with_resist_total',
     'spell_resist_chance', 'spell_uses_armor',
     'spell_heal_absorb_total',
-    'equipped_item', 'visible_item',
+    'equipped_item', 'visible_item', 'equip_result',
     'pet_aura_amount', 'pet_aura_amplitude_ms', 'pet_max_health', 'pet_stat', 'pet_health', 'pet_attack_power',
     'pet_melee_swings', 'pet_melee_crits', 'pet_melee_glancing', 'pet_melee_plain_count', 'pet_melee_plain_damage',
-    'pet_melee_damage', 'pet_melee_hits', 'pet_melee_blocked',
+    'pet_melee_damage', 'pet_melee_hits', 'pet_melee_blocked', 'pet_melee_crit_damage',
     'owned_creature_damage_total', 'owned_creature_damage_count', 'owned_creature_attack_count',
     'owned_creature_avoided_count',
     'owned_creature_heal_count', 'owned_creature_heal_total', 'owned_creature_effective_heal_total',
@@ -298,11 +298,11 @@ PLAYER_STAT_METRICS = SPELL_DAMAGE_METRICS | SPELL_HEAL_METRICS | {
     'spell_damage_with_resist_total',
     'spell_resist_chance', 'spell_uses_armor',
     'spell_heal_absorb_total',
-    'equipped_item', 'visible_item',
+    'equipped_item', 'visible_item', 'equip_result',
     'pet_aura_amount', 'pet_aura_amplitude_ms', 'pet_aura_duration_ms', 'pet_max_health', 'pet_stat', 'pet_health',
     'pet_attack_power',
     'pet_melee_swings', 'pet_melee_crits', 'pet_melee_glancing', 'pet_melee_plain_count', 'pet_melee_plain_damage',
-    'pet_melee_damage', 'pet_melee_hits', 'pet_melee_blocked',
+    'pet_melee_damage', 'pet_melee_hits', 'pet_melee_blocked', 'pet_melee_crit_damage',
     'owned_creature_damage_total', 'owned_creature_damage_count', 'owned_creature_attack_count',
     'owned_creature_avoided_count',
     'owned_creature_heal_count', 'owned_creature_heal_total', 'owned_creature_effective_heal_total',
@@ -455,7 +455,7 @@ ACTIONS = {
     'loot_slot': ({'actor'}, {'actor', 'slot', 'item'}),
     'loot_money': ({'actor'}, {'actor'}),
     'loot_roll': ({'actor', 'item', 'vote'}, {'actor', 'item', 'vote'}),
-    'start_group_loot': ({'actor', 'target', 'item'}, {'actor', 'target', 'item'}),
+    'start_group_loot': ({'actor', 'target', 'item'}, {'actor', 'target', 'item', 'money'}),
     'master_loot_give': ({'actor', 'item', 'target'}, {'actor', 'item', 'target'}),
     'send_mail': ({'actor', 'target'}, {'actor', 'target'}),
     'prepare_quest': ({'actor', 'quest'}, {'actor', 'quest', 'complete'}),
@@ -1129,6 +1129,8 @@ def validate(scenario, clock=REAL_CLOCK):
             number(step['dx'], f'{where}.dx', -100, 100)
             if 'dy' in step:
                 number(step['dy'], f'{where}.dy', -100, 100)
+        if action == 'start_group_loot' and 'money' in step:
+            number(step['money'], f'{where}.money', 0, 2**32 - 1, True)
         if action == 'set_item_random_property':
             number(step['item'], f'{where}.item', 1, 2**32 - 1, True)
             number(step['property'], f'{where}.property', -(2**31), 2**31 - 1, True)
@@ -1461,9 +1463,11 @@ def validate(scenario, clock=REAL_CLOCK):
                 require(type(step['creator_only']) is bool, f'{where}: creator_only must be boolean')
             if metric == 'owned_creature_count' and 'target' in step:
                 require(step['target'] in actor_ids, f'{where}: owned creature victim target must be a scenario unit')
-            if metric in {'equipped_item', 'visible_item'}:
+            if metric in {'equipped_item', 'visible_item', 'equip_result'}:
                 require(step['actor'] in player_ids, f'{where}: equipment metric needs a player')
                 number(step.get('slot'), f'{where}.slot', 0, 18, True)
+            if metric == 'equip_result':
+                number(step.get('item'), f'{where}.item', 1, 2**31 - 1, True)
             if metric in {'known_entry_rank', 'owned_creature_spell_proc_count', 'owned_creature_summon_count',
                           'owned_creature_spell_cast_count', 'owned_creature_total_cast_count'}:
                 require(step['actor'] in player_ids, f'{where}: metric needs a player')
