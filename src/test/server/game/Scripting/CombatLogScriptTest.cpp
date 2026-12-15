@@ -29,7 +29,8 @@ namespace
             : CombatLogScript("RecordingCombatLogScript", { COMBATLOGHOOK_ON_DAMAGE, COMBATLOGHOOK_ON_HEAL,
                 COMBATLOGHOOK_ON_AURA, COMBATLOGHOOK_ON_DISPEL, COMBATLOGHOOK_ON_ENERGIZE,
                 COMBATLOGHOOK_ON_ENCOUNTER_STATE, COMBATLOGHOOK_ON_MYTHIC_PLUS_START,
-                COMBATLOGHOOK_ON_MYTHIC_PLUS_END, COMBATLOGHOOK_ON_ABSORB }) { }
+                COMBATLOGHOOK_ON_MYTHIC_PLUS_END, COMBATLOGHOOK_ON_ABSORB,
+                COMBATLOGHOOK_ON_OPEN_WORLD_ENCOUNTER_START, COMBATLOGHOOK_ON_OPEN_WORLD_ENCOUNTER_END }) { }
 
         void OnCombatLogDamage(Map* map, Unit const* source, ObjectGuid sourceGuid, Unit const* /*target*/,
             uint32 spellId, uint32 schoolMask, CombatLogDamageKind kind, uint32 amount, uint32 overkill,
@@ -135,6 +136,27 @@ namespace
             ++deathCalls;
         }
 
+        void OnCombatLogOpenWorldEncounterStart(Map* map, uint32 virtualMapId, Creature const* boss, float centerX,
+            float centerY, float radius) override
+        {
+            ++openWorldStartCalls;
+            openWorldMap = map;
+            openWorldVirtualMapId = virtualMapId;
+            openWorldBoss = boss;
+            openWorldCenterX = centerX;
+            openWorldCenterY = centerY;
+            openWorldRadius = radius;
+        }
+
+        void OnCombatLogOpenWorldEncounterEnd(Map* map, uint32 virtualMapId, Creature const* boss, bool kill) override
+        {
+            ++openWorldEndCalls;
+            openWorldMap = map;
+            openWorldVirtualMapId = virtualMapId;
+            openWorldBoss = boss;
+            openWorldKill = kill;
+        }
+
         uint32 damageCalls = 0;
         Map* lastMap = nullptr;
         uint32 damageSpellId = 0;
@@ -194,6 +216,16 @@ namespace
         uint32 absorbAttackSpellId = 0;
 
         uint32 deathCalls = 0;
+
+        uint32 openWorldStartCalls = 0;
+        uint32 openWorldEndCalls = 0;
+        Map* openWorldMap = nullptr;
+        uint32 openWorldVirtualMapId = 0;
+        Creature const* openWorldBoss = nullptr;
+        float openWorldCenterX = 0.0f;
+        float openWorldCenterY = 0.0f;
+        float openWorldRadius = 0.0f;
+        bool openWorldKill = false;
     };
 
     RecordingCombatLogScript& Recorder()
@@ -380,4 +412,28 @@ TEST_F(CombatLogScriptTest, AbsorbHookForwardsEveryFieldIncludingDepartedCaster)
     EXPECT_EQ(recorder.absorbAttacker, shieldCaster);
     EXPECT_EQ(recorder.absorbAttackerGuid, shieldCasterGuid);
     EXPECT_EQ(recorder.absorbAttackSpellId, 0u);
+}
+
+TEST_F(CombatLogScriptTest, OpenWorldEncounterHooksForwardEveryField)
+{
+    RecordingCombatLogScript& recorder = Recorder();
+    TestCreature* boss = CreateTestCreature(55, 9426000, TEST_FACTION_HOSTILE_TO_ALL);
+    uint32 const startsBefore = recorder.openWorldStartCalls;
+    uint32 const endsBefore = recorder.openWorldEndCalls;
+
+    sScriptMgr->OnCombatLogOpenWorldEncounterStart(GetTestMap(), 892, boss, 6514.18f, -3990.95f, 130.0f);
+    EXPECT_EQ(recorder.openWorldStartCalls, startsBefore + 1);
+    EXPECT_EQ(recorder.openWorldMap, GetTestMap());
+    EXPECT_EQ(recorder.openWorldVirtualMapId, 892u);
+    EXPECT_EQ(recorder.openWorldBoss, boss);
+    EXPECT_FLOAT_EQ(recorder.openWorldCenterX, 6514.18f);
+    EXPECT_FLOAT_EQ(recorder.openWorldCenterY, -3990.95f);
+    EXPECT_FLOAT_EQ(recorder.openWorldRadius, 130.0f);
+
+    sScriptMgr->OnCombatLogOpenWorldEncounterEnd(GetTestMap(), 892, boss, true);
+    EXPECT_EQ(recorder.openWorldEndCalls, endsBefore + 1);
+    EXPECT_EQ(recorder.openWorldMap, GetTestMap());
+    EXPECT_EQ(recorder.openWorldVirtualMapId, 892u);
+    EXPECT_EQ(recorder.openWorldBoss, boss);
+    EXPECT_TRUE(recorder.openWorldKill);
 }

@@ -101,6 +101,19 @@ void ScriptMgr::OnCombatLogAbsorb(Map* map, Unit const* shieldCaster, ObjectGuid
         shieldCasterGuid, victim, shieldSpellId, absorbed, attacker, attackerGuid, attackSpellId));
 }
 
+void ScriptMgr::OnCombatLogOpenWorldEncounterStart(Map* map, uint32 virtualMapId, Creature const* boss,
+    float centerX, float centerY, float radius)
+{
+    CALL_ENABLED_HOOKS(CombatLogScript, COMBATLOGHOOK_ON_OPEN_WORLD_ENCOUNTER_START,
+        script->OnCombatLogOpenWorldEncounterStart(map, virtualMapId, boss, centerX, centerY, radius));
+}
+
+void ScriptMgr::OnCombatLogOpenWorldEncounterEnd(Map* map, uint32 virtualMapId, Creature const* boss, bool kill)
+{
+    CALL_ENABLED_HOOKS(CombatLogScript, COMBATLOGHOOK_ON_OPEN_WORLD_ENCOUNTER_END,
+        script->OnCombatLogOpenWorldEncounterEnd(map, virtualMapId, boss, kill));
+}
+
 CombatLogScript::CombatLogScript(char const* name, std::vector<uint16> enabledHooks)
     : ScriptObject(name, COMBATLOGHOOK_END)
 {

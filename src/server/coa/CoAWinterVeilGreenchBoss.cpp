@@ -14,6 +14,7 @@
 #include "Player.h"
 #include "PoolMgr.h"
 #include "Random.h"
+#include "ScriptMgr.h"
 #include "ScriptedCreature.h"
 #include "SpellAuras.h"
 #include "TemporarySummon.h"
@@ -174,6 +175,7 @@ struct boss_winter_veil_greench : public ScriptedAI
         }
         _settings = LoadSettings();
         _engaged = true;
+        StartCombatLog();
         _events.Reset();
         Talk(SAY_AGGRO);
         _events.ScheduleEvent(EVENT_SCALE, 1s);
@@ -187,6 +189,8 @@ struct boss_winter_veil_greench : public ScriptedAI
     {
         if (_phase == PHASE_DONE)
             return;
+
+        EndCombatLog(false);
 
         ClearRaidAuras();
         if (Creature* sleigh = ObjectAccessor::GetCreature(*me, _sleighGuid))
@@ -223,6 +227,7 @@ struct boss_winter_veil_greench : public ScriptedAI
 
     void JustDied(Unit*) override
     {
+        EndCombatLog(true);
         if (Creature* sleigh = ObjectAccessor::GetCreature(*me, _sleighGuid))
             sleigh->AI()->DoAction(ACTION_RESET);
         if (Creature* winter = ObjectAccessor::GetCreature(*me, _winterGuid))
@@ -796,6 +801,7 @@ private:
         GrantRewards(me, _participants);
         ClearRaidAuras();
         me->CombatStop(true);
+        EndCombatLog(true);
         _summons.DespawnAll();
 
         Creature* winter = ObjectAccessor::GetCreature(*me, _winterGuid);
@@ -814,6 +820,7 @@ private:
 
     void OnDespawn() override
     {
+        EndCombatLog(false);
         if (_phase != PHASE_DONE)
             ReleaseEncounterActors();
         ReleaseArenaSpawns();
@@ -840,6 +847,7 @@ private:
 
     void DespawnAll()
     {
+        EndCombatLog(false);
         ReleaseEncounterActors();
         _phase = PHASE_DONE;
         ReleaseArenaSpawns();
@@ -1078,6 +1086,28 @@ private:
         }
     }
 
+    void StartCombatLog()
+    {
+        if (_combatLogOpen)
+            return;
+        Map* map = me->GetMap();
+        if (!map)
+            return;
+        _combatLogOpen = true;
+        Position const& home = me->GetHomePosition();
+        sScriptMgr->OnCombatLogOpenWorldEncounterStart(map, LOCKOUT_MAP, me, home.GetPositionX(),
+            home.GetPositionY(), _settings.radii.encounter);
+    }
+
+    void EndCombatLog(bool kill)
+    {
+        if (!_combatLogOpen)
+            return;
+        _combatLogOpen = false;
+        if (Map* map = me->GetMap())
+            sScriptMgr->OnCombatLogOpenWorldEncounterEnd(map, LOCKOUT_MAP, me, kill);
+    }
+
     Settings _settings;
     Participants _participants;
     EventMap _events;
@@ -1105,6 +1135,7 @@ private:
     bool _engaged = false;
     bool _tantrumFirst = false;
     bool _tantrumSecond = false;
+    bool _combatLogOpen = false;
 };
 
 struct npc_greench_wrapped_present : public ScriptedAI
