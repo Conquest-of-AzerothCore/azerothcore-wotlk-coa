@@ -6,6 +6,6 @@
 -- first-pass row 6900706 (2026_09_16_00), where the recorded height belongs.
 UPDATE `gameobject` SET `position_x` = 7097.170, `position_y` = -3817.950, `position_z` = 735.169
 WHERE `guid` = 6941919 AND `id` = 518566 AND `map` = 1
-  AND `position_x` BETWEEN 7099.35 AND 7099.45
-  AND `position_y` BETWEEN -3817.75 AND -3817.65
-  AND `position_z` BETWEEN 735.16 AND 735.18;
+    AND `position_x` BETWEEN 7099.35 AND 7099.45
+    AND `position_y` BETWEEN -3817.75 AND -3817.65
+    AND `position_z` BETWEEN 735.16 AND 735.18;
