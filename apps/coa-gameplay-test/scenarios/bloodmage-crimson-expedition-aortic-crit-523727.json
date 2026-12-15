@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "name": "Crimson Expedition reaches main Aortic Assault; Blast stays out (#523727)",
+  "contract": "523727 Crimson Expedition: '+10% crit to Bloodbolt, Blood Shards, Aortic Assault'. DBC E0 (aura 107 SPELLMOD_CRITICAL_CHANCE) mask [0,4194306,0] covers Blood Shard 504115 (bit 1) and helper 806502 (bit 22); Bloodbolt bit 17 arrives via load contract (Talents.cpp:2368). Missing: main Aortic 806212 (2048,0,0) + tiers 807780-807785, fixed here via table A_1 0 -> 2048. spell_modifier reads the live mod without casting (806212's CasterAura 524861 irrelevant). Control arms: helper 806502 stays 10 (widening did not disturb it); Bloodmoon Blast 500125 (0,8192,0) stays 0 (non-target). Unlearn arm proves the source.",
+  "timeout_ms": 90000,
+  "players": [
+    { "id": "caster", "race": 1, "class": 20, "level": 60 }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let level scaling settle", "ms": 4000 },
+    {
+      "action": "assert", "label": "Main Aortic has no crit bonus before the talent",
+      "actor": "caster", "metric": "spell_modifier", "spell": 806212, "op": 7, "base": 0, "equals": 0
+    },
+    {
+      "action": "assert", "label": "Helper has no crit bonus before the talent",
+      "actor": "caster", "metric": "spell_modifier", "spell": 806502, "op": 7, "base": 0, "equals": 0
+    },
+    { "action": "learn", "actor": "caster", "spell": 523727 },
+    {
+      "action": "assert", "label": "DISCRIMINATING: main Aortic gains 10 crit",
+      "actor": "caster", "metric": "spell_modifier", "spell": 806212, "op": 7, "base": 0, "equals": 10
+    },
+    {
+      "action": "assert", "label": "Helper still gains 10 crit",
+      "actor": "caster", "metric": "spell_modifier", "spell": 806502, "op": 7, "base": 0, "equals": 10
+    },
+    {
+      "action": "assert", "label": "CONTROL: Blast gains nothing",
+      "actor": "caster", "metric": "spell_modifier", "spell": 500125, "op": 7, "base": 0, "equals": 0
+    },
+    { "action": "unlearn", "actor": "caster", "spell": 523727 },
+    {
+      "action": "assert", "label": "Unlearning removes the main-Aortic modifier",
+      "actor": "caster", "metric": "spell_modifier", "spell": 806212, "op": 7, "base": 0, "equals": 0
+    }
+  ]
+}

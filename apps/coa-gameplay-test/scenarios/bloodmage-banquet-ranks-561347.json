@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "name": "Blood Banquet covers Vengeance direct and Torment DoT on both ranks (#561347)",
+  "contract": "561347 Blood Banquet R2 (+30%) and 560250 R1 (+15%): the audit claimed only the SPELLMOD_DOT half works (Unit.cpp:10253). Raw-hex re-check shows BOTH ranks carry two effects: E0 misc 22 (DOT) + E1 misc 0 (DAMAGE), each masked (262144,0,2097152) = 7 Vengeance ranks (word0) + 8 Torment ranks (word2). Direct Vengeance reads SPELLMOD_DAMAGE, Torment ticks read SPELLMOD_DOT (Unit.cpp:10253 damagetype branch). spell_modifier queries both without casting. 572795 (req 56) + 802580 (req 56) are the level-60-owned ranks. Unlearn arms prove the source.",
+  "timeout_ms": 90000,
+  "players": [
+    { "id": "caster", "race": 1, "class": 20, "level": 60 }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let level scaling settle", "ms": 4000 },
+    {
+      "action": "assert", "label": "No direct bonus on Vengeance before Blood Banquet",
+      "actor": "caster", "metric": "spell_modifier", "spell": 572795, "op": 0, "base": 1000, "equals": 1000
+    },
+    {
+      "action": "assert", "label": "No DoT bonus on Torment before Blood Banquet",
+      "actor": "caster", "metric": "spell_modifier", "spell": 802580, "op": 22, "base": 1000, "equals": 1000
+    },
+    { "action": "learn", "actor": "caster", "spell": 560250 },
+    {
+      "action": "assert", "label": "Rank 1 adds 15% direct damage to Vengeance",
+      "actor": "caster", "metric": "spell_modifier", "spell": 572795, "op": 0, "base": 1000, "equals": 1150
+    },
+    {
+      "action": "assert", "label": "Rank 1 adds 15% DoT damage to Torment",
+      "actor": "caster", "metric": "spell_modifier", "spell": 802580, "op": 22, "base": 1000, "equals": 1150
+    },
+    { "action": "unlearn", "actor": "caster", "spell": 560250 },
+    { "action": "learn", "actor": "caster", "spell": 561347 },
+    {
+      "action": "assert", "label": "Rank 2 adds 30% direct damage to Vengeance",
+      "actor": "caster", "metric": "spell_modifier", "spell": 572795, "op": 0, "base": 1000, "equals": 1300
+    },
+    {
+      "action": "assert", "label": "Rank 2 adds 30% DoT damage to Torment",
+      "actor": "caster", "metric": "spell_modifier", "spell": 802580, "op": 22, "base": 1000, "equals": 1300
+    },
+    { "action": "unlearn", "actor": "caster", "spell": 561347 },
+    {
+      "action": "assert", "label": "Unlearning removes both modifiers",
+      "actor": "caster", "metric": "spell_modifier", "spell": 572795, "op": 0, "base": 1000, "equals": 1000
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "name": "Fearmonger speeds Torment ticks to 2308 ms and raises cost 30% (#501132)",
+  "contract": "501132 Fearmonger: '+30% tick rate and cost of Torment'. The audit read only the CalcPeriodic script (Talents.cpp:1140) and concluded the period lengthens ~10%. In fact the script pre-compensates (3000 -> 3300-ish intermediate) so that the engine's SPELLMOD_ACTIVATION_TIME (-30%, E0 misc 19 bp -31) then divides to exactly 2308 ms = 3000/1.3 (O-24/Q-bm-10); E1 (misc 14 COST, bp 29) adds +30% cost generically. Two dummies isolate fresh applications (amplitude is fixed at apply; recast on the same target only refreshes duration). Torment 802580 (req 56) + health 4000 fund the health-cost casts at level 60.",
+  "timeout_ms": 120000,
+  "players": [
+    { "id": "caster", "race": 1, "class": 20, "level": 60, "spell_hit_rating": 10000 }
+  ],
+  "creatures": [
+    { "id": "dummy_baseline", "owner": "caster", "entry": 36, "level": 60, "health": 1000000, "distance": 3 },
+    { "id": "dummy_boosted", "owner": "caster", "entry": 36, "level": 60, "health": 1000000, "distance": 6 }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let spawn AI and level scaling settle", "ms": 4000 },
+    { "action": "learn", "actor": "caster", "spell": 802580 },
+    { "action": "set_health", "actor": "caster", "value": 4000 },
+    {
+      "action": "snapshot", "label": "Baseline power cost",
+      "actor": "caster", "metric": "spell_power_cost", "spell": 802580, "save_as": "cost_before"
+    },
+    { "action": "cast", "actor": "caster", "spell": 802580, "target": "dummy_baseline" },
+    {
+      "action": "assert", "label": "Torment is applied to the baseline dummy",
+      "actor": "dummy_baseline", "metric": "aura", "spell": 802580, "caster": "caster", "equals": 1, "within_ms": 3000
+    },
+    {
+      "action": "assert", "label": "Baseline tick period is 3000ms",
+      "actor": "dummy_baseline", "metric": "aura_amplitude_ms", "spell": 802580, "effect": 0, "caster": "caster", "equals": 3000
+    },
+    { "action": "learn", "actor": "caster", "spell": 501132 },
+    {
+      "action": "assert", "label": "Fearmonger raises the power cost by ~30%",
+      "actor": "caster", "metric": "spell_power_cost", "spell": 802580, "ratio_to": "cost_before", "min": 1.25, "max": 1.35
+    },
+    { "action": "wait", "label": "Clear the global cooldown from the first cast", "ms": 2000 },
+    { "action": "set_health", "actor": "caster", "value": 4000 },
+    { "action": "cast", "actor": "caster", "spell": 802580, "target": "dummy_boosted" },
+    {
+      "action": "assert", "label": "Torment is applied to the boosted dummy",
+      "actor": "dummy_boosted", "metric": "aura", "spell": 802580, "caster": "caster", "equals": 1, "within_ms": 3000
+    },
+    {
+      "action": "assert", "label": "DISCRIMINATING: Fearmonger speeds a fresh application to 2308ms",
+      "actor": "dummy_boosted", "metric": "aura_amplitude_ms", "spell": 802580, "effect": 0, "caster": "caster", "equals": 2308
+    },
+    {
+      "action": "assert", "label": "The already-active baseline dummy keeps its original tick rate",
+      "actor": "dummy_baseline", "metric": "aura_amplitude_ms", "spell": 802580, "effect": 0, "caster": "caster", "equals": 3000
+    }
+  ]
+}

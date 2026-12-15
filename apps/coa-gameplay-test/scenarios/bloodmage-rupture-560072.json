@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "name": "Bloodwell Eruption raises Rupture radius and crit (#560072)",
+  "contract": "560072 Bloodwell Eruption: '+5 yds radius, +10% crit to Sanguine Rupture'. The audit claimed E0 (misc 6 RADIUS, mask (0,0,2^31)) matches nothing, misreading Rupture's flags as (0,2097152,0). Raw-hex: all 8 Rupture ranks (572907, 800774, 802456-802461) carry (0,0,2147483648) = word2 bit31, exactly E0/E1's mask. Crit half was never disputed (contract Talents.cpp:2451 adds the Rupture bit live). spell_modifier reads both ops without casting. 572907 (req 60) is the level-60-owned rank. Unlearn arm proves the source.",
+  "timeout_ms": 90000,
+  "players": [
+    { "id": "caster", "race": 1, "class": 20, "level": 60 }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let level scaling settle", "ms": 4000 },
+    {
+      "action": "assert", "label": "No radius bonus before Bloodwell Eruption",
+      "actor": "caster", "metric": "spell_modifier", "spell": 572907, "op": 6, "base": 0, "equals": 0
+    },
+    {
+      "action": "assert", "label": "No crit bonus before Bloodwell Eruption",
+      "actor": "caster", "metric": "spell_modifier", "spell": 572907, "op": 7, "base": 0, "equals": 0
+    },
+    { "action": "learn", "actor": "caster", "spell": 560072 },
+    {
+      "action": "assert", "label": "DISCRIMINATING: Bloodwell Eruption adds 5 yards of radius",
+      "actor": "caster", "metric": "spell_modifier", "spell": 572907, "op": 6, "base": 0, "equals": 5
+    },
+    {
+      "action": "assert", "label": "Bloodwell Eruption adds 10 crit percentage points",
+      "actor": "caster", "metric": "spell_modifier", "spell": 572907, "op": 7, "base": 0, "equals": 10
+    },
+    { "action": "unlearn", "actor": "caster", "spell": 560072 },
+    {
+      "action": "assert", "label": "Unlearning removes both modifiers",
+      "actor": "caster", "metric": "spell_modifier", "spell": 572907, "op": 6, "base": 0, "equals": 0
+    }
+  ]
+}
