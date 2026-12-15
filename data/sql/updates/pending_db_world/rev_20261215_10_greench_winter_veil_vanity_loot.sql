@@ -33,3 +33,20 @@ FROM (
     UNION ALL SELECT 6300518, 5, 'Greench''s Returned Present - Illusion: Rune of Razorice'
 ) AS `n`
 WHERE EXISTS (SELECT 1 FROM `item_template` WHERE `entry` = `n`.`Item`);
+
+DELETE FROM `ethereal_bazaar_set_cache` WHERE `cache_item` IN (9426003, 9426004);
+INSERT INTO `ethereal_bazaar_set_cache` (`cache_item`, `member_item`, `idx`, `count`)
+SELECT `n`.`cache_item`, `n`.`member_item`, `n`.`idx`, 1
+FROM (
+    SELECT 9426003 AS `cache_item`, 499193 AS `member_item`, 0 AS `idx`
+    UNION ALL SELECT 9426003, 499194, 1
+    UNION ALL SELECT 9426003, 499195, 2
+    UNION ALL SELECT 9426003, 499196, 3
+    UNION ALL SELECT 9426003, 499197, 4
+    UNION ALL SELECT 9426004, 499198, 0
+    UNION ALL SELECT 9426004, 499199, 1
+    UNION ALL SELECT 9426004, 499200, 2
+    UNION ALL SELECT 9426004, 499201, 3
+) AS `n`
+WHERE EXISTS (SELECT 1 FROM `item_template` WHERE `entry` = `n`.`cache_item`)
+    AND EXISTS (SELECT 1 FROM `item_template` WHERE `entry` = `n`.`member_item`);
