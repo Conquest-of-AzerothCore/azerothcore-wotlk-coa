@@ -9554,7 +9554,7 @@
       "kind": "metric_delta",
       "variant": "tick_one_stack_reference_rap",
       "label_suffix": "tick_one_stack_reference_rap",
-      "quote": "Ranged abilities fire a poisoned arrow, dealing ${$500104o1+$RAP*0.03*5} Nature damage over $500104d,",
+      "quote": "Ranged abilities fire a poisoned arrow, dealing ${($500104d*1000/$500104t1)*($500104m1+$500104ppl1+$RAP*0.03)} Nature damage over $500104d,",
       "trigger_spell": 572732,
       "setup_casts": [
         800260
@@ -9593,7 +9593,7 @@
       "kind": "metric_delta",
       "variant": "tick_one_stack_plus_1000_rap",
       "label_suffix": "tick_one_stack_plus_1000_rap",
-      "quote": "Ranged abilities fire a poisoned arrow, dealing ${$500104o1+$RAP*0.03*5} Nature damage over $500104d,",
+      "quote": "Ranged abilities fire a poisoned arrow, dealing ${($500104d*1000/$500104t1)*($500104m1+$500104ppl1+$RAP*0.03)} Nature damage over $500104d,",
       "trigger_spell": 572732,
       "setup_casts": [
         800260
@@ -21038,7 +21038,7 @@
       "kind": "metric_delta",
       "variant": "bleed_duration",
       "label_suffix": "bleed_duration",
-      "quote": "causing them to bleed for ${$801472o1+$RAP*0.045*4} Nature damage over $801472d,",
+      "quote": "causing them to bleed for ${(($801472d*1000/$801472t1)+1)*($801472m1+$801472ppl1+$RAP*0.045)} Nature damage over $801472d,",
       "trigger_spell": 501732,
       "target": "dummy",
       "measure_actor": "dummy",
@@ -21992,7 +21992,7 @@
       "kind": "metric_delta",
       "variant": "bleed_total",
       "label_suffix": "bleed_total",
-      "quote": "causing them to bleed for ${$801472o1+$RAP*0.045*4} Nature damage over $801472d,",
+      "quote": "causing them to bleed for ${(($801472d*1000/$801472t1)+1)*($801472m1+$801472ppl1+$RAP*0.045)} Nature damage over $801472d,",
       "trigger_spell": 501732,
       "target": "dummy",
       "cast_in_before": false,
@@ -22025,7 +22025,7 @@
       "kind": "metric_delta",
       "variant": "bleed_total_plus_1000_rap",
       "label_suffix": "bleed_total_plus_1000_rap",
-      "quote": "causing them to bleed for ${$801472o1+$RAP*0.045*4} Nature damage over $801472d,",
+      "quote": "causing them to bleed for ${(($801472d*1000/$801472t1)+1)*($801472m1+$801472ppl1+$RAP*0.045)} Nature damage over $801472d,",
       "trigger_spell": 501732,
       "target": "dummy",
       "cast_in_before": false,
@@ -22396,7 +22396,7 @@
         "800077 behaviour_metric_delta bleed_total_plus_1000_rap",
         "800077 spell_duration 801472 #0"
       ],
-      "arithmetic": "${$801472o1+$RAP*0.045*4} = the bleed 801472 over its duration at one stack. $801472o1: 801472 Effect[0] aura 3, EffectBasePoints 22 + DieSides 3 (23 to 25), RealPointsPerLevel 0.4 from BaseLevel 13 (+18 at level 60: b = 41 to 43, rolled once per application), EffectAmplitude[0] 3000 ms over DurationIndex 105 = 9000 ms with AttributesEx5 512 (a tick at the apply) = 4 ticks (server DBC set 4e4ed9ba). The server adds int(0.045 x RAP) per tick (Ranger ADR 0046: spell_bonus_data 801472 ap_dot_bonus 0.045, rev_20261129_05, and 801472 on the UseRangedAttackPowerForDamage line; basis owner Q-r47-1 live_calib), so the value per stack over the duration is 4 x (b + int(0.045 x RAP)) at level 60 before the creature tuning; a measured tick carries the tuning 887009 x 0.8 and the floor: floor((b + int(0.045 x RAP)) x 0.8). bleed_total reads the 4 ticks at the reference RAP 240 within 156 to 172 (160 to 168 by the roll, 1 per tick for the truncation) against 128 to 136 without the RAP term; bleed_total_plus_1000_rap reads them with QA Test +1000 RaP 300114 (RAP 1240, melee attack power 291) within 300 to 316 against 172 to 176 without the ranged flag, 248 to 256 at a coefficient of 0.03 and 320 to 328 at 0.049, so the term, its coefficient and its stat are separated; spell_duration 801472 #0 fixes the 9000 ms and so the 4 ticks"
+      "arithmetic": "${(($801472d*1000/$801472t1)+1)*($801472m1+$801472ppl1+$RAP*0.045)} = the bleed 801472 over its duration at one stack (streamed formula updated from $801472o1 under Ranger ADR 0048, avoiding unsupported $o1 in ${...}). 801472 Effect[0] aura 3, EffectBasePoints 22 + DieSides 3 (23 to 25), RealPointsPerLevel 0.4 from BaseLevel 13 (+18 at level 60: b = 41 to 43, rolled once per application), EffectAmplitude[0] 3000 ms over DurationIndex 105 = 9000 ms with AttributesEx5 512 (a tick at the apply) = 4 ticks (server DBC set 4e4ed9ba). The server adds int(0.045 x RAP) per tick (Ranger ADR 0046: spell_bonus_data 801472 ap_dot_bonus 0.045, rev_20261129_05, and 801472 on the UseRangedAttackPowerForDamage line; basis owner Q-r47-1 live_calib), so the value per stack over the duration is 4 x (b + int(0.045 x RAP)) at level 60 before the creature tuning; a measured tick carries the tuning 887009 x 0.8 and the floor: floor((b + int(0.045 x RAP)) x 0.8). bleed_total reads the 4 ticks at the reference RAP 240 within 156 to 172 (160 to 168 by the roll, 1 per tick for the truncation) against 128 to 136 without the RAP term; bleed_total_plus_1000_rap reads them with QA Test +1000 RaP 300114 (RAP 1240, melee attack power 291) within 300 to 316 against 172 to 176 without the ranged flag, 248 to 256 at a coefficient of 0.03 and 320 to 328 at 0.049, so the term, its coefficient and its stat are separated; spell_duration 801472 #0 fixes the 9000 ms and so the 4 ticks"
     },
     {
       "label": "520628 effect_value #0",
@@ -22428,7 +22428,7 @@
         "800260 behaviour_metric_delta tick_one_stack_plus_1000_rap",
         "800260 spell_duration 500104 #0"
       ],
-      "arithmetic": "$500104o1 = the flat token of 500104 (Effect[0] aura 3, BasePoints 5 + DieSides 1, RealPointsPerLevel 0.636364 from level 14; DurationIndex 8 = SpellDuration 15000 ms over EffectAmplitude[0] 3000 ms = 5 ticks, server DBC set 4e4ed9ba, StackAmount 3). The value the server delivers per stack over the duration is 5 ticks x (35 + int(0.03 x RAP)) at level 60 before the creature tuning (Ranger ADR 0043: spell_bonus_data 500104 ap_dot_bonus 0.03 and UseRangedAttackPowerForDamage, basis owner Q-rg-21); one measured tick carries the tuning 887009 x 0.8 and the floor: floor((35 + int(0.03 x RAP)) x 0.8). tick_one_stack_reference_rap reads 33 within 32 to 34 at the reference RAP 240 and tick_one_stack_plus_1000_rap reads 57 within 56 to 58 at 1240, against 28 without the RAP term and 34 without the ranged flag, so the coefficient and the flag are separated; spell_duration 500104 #0 fixes the 5 ticks"
+      "arithmetic": "${($500104d*1000/$500104t1)*($500104m1+$500104ppl1+$RAP*0.03)} = the poison 500104 over its duration at one stack (streamed formula updated from $500104o1 under Ranger ADR 0048, avoiding unsupported $o1 in ${...}; 500104 Effect[0] aura 3, BasePoints 5 + DieSides 1, RealPointsPerLevel 0.636364 from level 14; DurationIndex 8 = SpellDuration 15000 ms over EffectAmplitude[0] 3000 ms = 5 ticks, server DBC set 4e4ed9ba, StackAmount 3). The value the server delivers per stack over the duration is 5 ticks x (35 + int(0.03 x RAP)) at level 60 before the creature tuning (Ranger ADR 0043: spell_bonus_data 500104 ap_dot_bonus 0.03 and UseRangedAttackPowerForDamage, basis owner Q-rg-21); one measured tick carries the tuning 887009 x 0.8 and the floor: floor((35 + int(0.03 x RAP)) x 0.8). tick_one_stack_reference_rap reads 33 within 32 to 34 at the reference RAP 240 and tick_one_stack_plus_1000_rap reads 57 within 56 to 58 at 1240, against 28 without the RAP term and 34 without the ranged flag, so the coefficient and the flag are separated; spell_duration 500104 #0 fixes the 5 ticks"
     }
   ]
 }
