@@ -41,9 +41,7 @@ enum SleighPoints : uint32
 
 constexpr float FLIGHT_HEIGHT = 35.0f;
 constexpr float SWOOP_HEIGHT = 8.0f;
-constexpr float CIRCLE_RADIUS = 38.0f;
 constexpr uint32 CIRCLE_POINTS = 8;
-constexpr float PATROL_RADIUS = 55.0f;
 constexpr float PATROL_HEIGHT = 35.0f;
 constexpr uint32 PATROL_POINTS = 12;
 constexpr uint32 REINDEER_COUNT = 4;
@@ -97,6 +95,7 @@ struct npc_greench_sleigh : public ScriptedAI
     void IsSummonedBy(WorldObject* summoner) override
     {
         _center = summoner->ToUnit() && summoner->ToCreature() ? summoner->ToCreature()->GetHomePosition() : me->GetPosition();
+        _radii = LoadSettings().radii;
         me->SetCanFly(true);
         me->SetDisableGravity(true);
         me->SetReactState(REACT_PASSIVE);
@@ -278,16 +277,16 @@ private:
         {
             _point = (_point + 1) % PATROL_POINTS;
             float const angle = float(_point) * 2.0f * float(M_PI) / float(PATROL_POINTS);
-            MoveTeam(POINT_CIRCLE, _center.GetPositionX() + PATROL_RADIUS * std::cos(angle),
-                _center.GetPositionY() + PATROL_RADIUS * std::sin(angle), _center.GetPositionZ() + PATROL_HEIGHT);
+            MoveTeam(POINT_CIRCLE, _center.GetPositionX() + _radii.patrol * std::cos(angle),
+                _center.GetPositionY() + _radii.patrol * std::sin(angle), _center.GetPositionZ() + PATROL_HEIGHT);
             return;
         }
 
         _point = (_point + 1) % CIRCLE_POINTS;
         float const angle = float(_point) * 2.0f * float(M_PI) / float(CIRCLE_POINTS);
         float const height = _swooping ? SWOOP_HEIGHT : FLIGHT_HEIGHT;
-        MoveTeam(POINT_CIRCLE, _center.GetPositionX() + CIRCLE_RADIUS * std::cos(angle),
-            _center.GetPositionY() + CIRCLE_RADIUS * std::sin(angle), _center.GetPositionZ() + height);
+        MoveTeam(POINT_CIRCLE, _center.GetPositionX() + _radii.sleighCircle * std::cos(angle),
+            _center.GetPositionY() + _radii.sleighCircle * std::sin(angle), _center.GetPositionZ() + height);
     }
 
     void MoveTeam(uint32 pointId, float x, float y, float z)
@@ -362,6 +361,7 @@ private:
     SummonList _reindeer;
     ObjectGuid _bodyGuid;
     Position _center;
+    CoAGreench::ArenaRadii _radii = LoadSettings().radii;
     uint32 _point = 0;
     uint32 _freed = 0;
     std::array<bool, REINDEER_COUNT> _harnessed{};

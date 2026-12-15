@@ -97,6 +97,18 @@
       "within_ms": 3000
     },
     {
+      "action": "relocate",
+      "actor": "p1",
+      "dx": 20,
+      "dy": 18
+    },
+    {
+      "action": "relocate",
+      "actor": "p1",
+      "dx": 20,
+      "dy": 18
+    },
+    {
       "action": "wait",
       "ms": 12000
     },
@@ -136,7 +148,7 @@
     {
       "action": "assert",
       "actor": "p1",
-      "label": "CONTROL: the Candy Cane Lasso sacks stand at the trees",
+      "label": "CONTROL: the Candy Cane Lasso sacks stand at the tree p1 fights next to",
       "metric": "nearby_gameobject_count",
       "entry": 9426001,
       "min": 1

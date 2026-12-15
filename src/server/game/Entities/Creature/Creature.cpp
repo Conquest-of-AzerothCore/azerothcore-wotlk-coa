@@ -3066,6 +3066,10 @@ bool Creature::CanCreatureAttack(Unit const* victim, bool skipDistCheck) const
 
 bool Creature::IsWithinLeashArea() const
 {
+    if (IsAIEnabled)
+        if (float const own = AI()->GetLeashRadius())
+            return IsInDist2d(&m_homePosition, own);
+
     float dist = sWorld->getFloatConfig(CONFIG_CREATURE_LEASH_RADIUS);
     if (!dist)
         return true;

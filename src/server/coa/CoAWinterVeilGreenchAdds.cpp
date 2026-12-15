@@ -80,7 +80,7 @@ bool InsideArena(Creature* me, Unit const* who)
     if (!boss)
         return true;
     Position const& home = boss->GetHomePosition();
-    return who->GetExactDist2d(home.GetPositionX(), home.GetPositionY()) <= ENCOUNTER_RADIUS;
+    return who->GetExactDist2d(home.GetPositionX(), home.GetPositionY()) <= LoadSettings().radii.encounter;
 }
 }
 

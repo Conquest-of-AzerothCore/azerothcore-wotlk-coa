@@ -89,6 +89,7 @@ enum Actions : int32
     ACTION_DESPAWN      = 8,
     ACTION_ALLOW_PULL   = 9,
     ACTION_SLEIGH_ENGAGE = 10,
+    ACTION_FORCE_SURRENDER = 11,
 };
 
 enum Says : uint8
@@ -121,19 +122,22 @@ enum Phases : uint32
 };
 
 constexpr uint32 GAME_EVENT_WINTER_VEIL = 2;
-constexpr float ARENA_RADIUS = 60.0f;
-constexpr float ENCOUNTER_RADIUS = 100.0f;
+constexpr uint32 LOCKOUT_MAP = 892;
 
 struct Settings
 {
     bool enabled = false;
-    uint32 baseHealth = 24915000;
-    uint32 healthPerExtraPlayer = 1494900;
+    uint32 baseHealth = 21177750;
+    uint32 healthPerExtraPlayer = 1270665;
     uint32 minPlayers = CoAGreench::MinParticipants;
     uint32 warningMinutes = 20;
     uint32 intervalHours = 3;
     uint32 despawnMinutes = 60;
-    float clearRadius = 50.0f;
+    float treeDistance = 50.0f;
+    float arenaRadius = 85.0f;
+    float clearRadius = 100.0f;
+    CoAGreench::ArenaRadii radii = CoAGreench::ArenaRadiiFor(50.0f, 85.0f, 100.0f);
+    bool showLockout = true;
     uint32 clearRespawnSeconds = 300;
     uint32 giftPeriodDays = 2;
     int32 giftAnchorYear = 2026;
@@ -178,8 +182,8 @@ inline Settings LoadSettings()
 {
     Settings s;
     s.enabled = sConfigMgr->GetOption<bool>("CoA.WinterVeilGreench.Enable", false);
-    s.baseHealth = std::max<uint32>(1, sConfigMgr->GetOption<uint32>("CoA.WinterVeilGreench.BaseHealth", 24915000));
-    s.healthPerExtraPlayer = sConfigMgr->GetOption<uint32>("CoA.WinterVeilGreench.HealthPerExtraPlayer", 1494900);
+    s.baseHealth = std::max<uint32>(1, sConfigMgr->GetOption<uint32>("CoA.WinterVeilGreench.BaseHealth", 21177750));
+    s.healthPerExtraPlayer = sConfigMgr->GetOption<uint32>("CoA.WinterVeilGreench.HealthPerExtraPlayer", 1270665);
     s.minPlayers = std::max<uint32>(1, sConfigMgr->GetOption<uint32>("CoA.WinterVeilGreench.MinPlayers", CoAGreench::MinParticipants));
     if (MinPlayersOverride())
         s.minPlayers = MinPlayersOverride();
@@ -187,7 +191,11 @@ inline Settings LoadSettings()
     s.intervalHours = CoAGreench::ValidIntervalHours(sConfigMgr->GetOption<uint32>("CoA.WinterVeilGreench.IntervalHours",
         CoAGreench::DefaultIntervalHours));
     s.despawnMinutes = std::max<uint32>(1, sConfigMgr->GetOption<uint32>("CoA.WinterVeilGreench.DespawnMinutes", 60));
-    s.clearRadius = std::max(0.0f, sConfigMgr->GetOption<float>("CoA.WinterVeilGreench.ClearRadius", 50.0f));
+    s.treeDistance = sConfigMgr->GetOption<float>("CoA.WinterVeilGreench.TreeDistance", 50.0f);
+    s.arenaRadius = sConfigMgr->GetOption<float>("CoA.WinterVeilGreench.ArenaRadius", 85.0f);
+    s.clearRadius = std::max(0.0f, sConfigMgr->GetOption<float>("CoA.WinterVeilGreench.ClearRadius", 100.0f));
+    s.radii = CoAGreench::ArenaRadiiFor(s.treeDistance, s.arenaRadius, s.clearRadius);
+    s.showLockout = sConfigMgr->GetOption<bool>("CoA.WinterVeilGreench.ShowLockout", true);
     s.clearRespawnSeconds = sConfigMgr->GetOption<uint32>("CoA.WinterVeilGreench.ClearRespawnMinutes", 5) * 60;
     if (ClearRespawnSecondsOverride())
         s.clearRespawnSeconds = ClearRespawnSecondsOverride();

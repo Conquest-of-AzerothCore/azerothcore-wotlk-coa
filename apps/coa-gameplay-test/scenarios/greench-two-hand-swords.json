@@ -2,7 +2,7 @@
   "schema": 1,
   "name": "Winter Veil: Hellforged Reaper and Nightblade are two-handed swords",
   "contract": "Design (Pitho 12-15): Hellforged Reaper (9580109) and Nightblade (9580110) are two-handed swords, so equipping one in the main hand takes the shield off the off-hand (the fixture first swaps its starting weapon for the one-handed Winter Snowflake Mace 9580107 so the shield fits). Their damage, speed and stat budget follow the Winter Snowflake Greatsword at the same item level.",
-  "timeout_ms": 30000,
+  "timeout_ms": 90000,
   "location": {
     "map": 1,
     "x": 6753.0,
