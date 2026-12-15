@@ -1,0 +1,108 @@
+{
+  "schema": 1,
+  "name": "Pyromancer: a specialization switch dismisses the Phoenix, which stays without a switch (#14471)",
+  "contract": "#14471, owner ruling 2026-12-15 (answer C): a specialization switch dismisses every controlled summon, for all classes, as stock Player::ActivateSpec and the CoA free-pick slot switch (AscensionFreepick.cpp) do: after removing the pet they call UnsummonAllTotems and RemoveAllControlled. Phoenix Egg 800796 summons creature 50258 with SummonProperties 1561 (Spell.dbc EffectMiscValueB; SummonProperties.dbc Control 2, SUMMON_CATEGORY_PET), a Guardian whose Minion::InitStats puts it in its owner's controlled set (Unit::SetMinion), so RemoveAllControlled unsummons it; DurationIndex 21 gives it no expiry. The reporter saw the Phoenix stay after a specialization change. Fixture: a level 60 Pyromancer with 1000000 copper for the switch cost activates Incineration (38) first, which is no switch, learns Phoenix Egg and summons the Phoenix. Control: 5 s later, without a switch, it still owns one Phoenix in its pet slot. Then it switches to Draconic (39): within 2 s it owns no Phoenix and its pet slot is empty.",
+  "timeout_ms": 60000,
+  "players": [
+    {
+      "id": "pyro",
+      "race": 1,
+      "class": 24,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let login state settle",
+      "ms": 5000
+    },
+    {
+      "action": "money",
+      "actor": "pyro",
+      "copper": 1000000
+    },
+    {
+      "action": "specialization",
+      "label": "Activate Incineration (no switch)",
+      "actor": "pyro",
+      "id": 38
+    },
+    {
+      "action": "learn",
+      "actor": "pyro",
+      "spell": 800796
+    },
+    {
+      "action": "set_power",
+      "actor": "pyro",
+      "power": 0,
+      "value": 1213
+    },
+    {
+      "action": "cast",
+      "label": "Phoenix Egg",
+      "actor": "pyro",
+      "spell": 800796,
+      "target": "pyro"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Pyromancer owns one Phoenix",
+      "actor": "pyro",
+      "metric": "owned_creature_count",
+      "entry": 50258,
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Phoenix occupies the pet slot",
+      "actor": "pyro",
+      "metric": "pet_entry",
+      "equals": 50258,
+      "within_ms": 5000
+    },
+    {
+      "action": "wait",
+      "ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: without a switch the Phoenix stays",
+      "actor": "pyro",
+      "metric": "owned_creature_count",
+      "entry": 50258,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: without a switch the Phoenix keeps the pet slot",
+      "actor": "pyro",
+      "metric": "pet_entry",
+      "equals": 50258
+    },
+    {
+      "action": "specialization",
+      "label": "Switch to Draconic",
+      "actor": "pyro",
+      "id": 39
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the specialization switch dismisses the Phoenix",
+      "actor": "pyro",
+      "metric": "owned_creature_count",
+      "entry": 50258,
+      "equals": 0,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "The pet slot is empty after the switch",
+      "actor": "pyro",
+      "metric": "pet_entry",
+      "equals": 0
+    }
+  ]
+}

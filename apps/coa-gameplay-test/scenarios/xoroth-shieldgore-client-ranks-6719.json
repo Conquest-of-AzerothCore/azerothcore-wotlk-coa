@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "Xoroth Shieldgore hides Infernal trainer ranks and preserves client replacement (#6719)",
-  "contract": "Shieldgore301302 replaces Infernal Strike in Defiance. Book offers no Infernal ranks; level/helper and inactive-parent updates retain Shieldgore in the client.",
+  "contract": "Shieldgore301302 replaces Infernal Strike in Defiance. Book offers no Infernal ranks; level/helper and inactive-parent updates retain Shieldgore in the client. A specialization switch dismisses every controlled summon, the Book included (#14471), so the Book is summoned again after each switch before it is opened.",
   "timeout_ms": 90000,
   "players": [
     {
@@ -209,6 +209,29 @@
       "action": "set_level",
       "actor": "knight",
       "value": 24
+    },
+    {
+      "action": "assert",
+      "label": "#14471: the specialization switch dismissed the Book",
+      "actor": "knight",
+      "metric": "owned_creature_count",
+      "entry": 75115,
+      "equals": 0,
+      "within_ms": 2000
+    },
+    {
+      "action": "cast",
+      "label": "Summon the Book again",
+      "actor": "knight",
+      "spell": 97930
+    },
+    {
+      "action": "assert",
+      "actor": "knight",
+      "metric": "owned_creature_count",
+      "entry": 75115,
+      "equals": 1,
+      "within_ms": 5000
     },
     {
       "action": "gossip_hello",

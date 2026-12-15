@@ -3228,6 +3228,8 @@ public:
 
     if (Pet* pet = player->GetPet())
       player->RemovePet(pet, PET_SAVE_NOT_IN_SLOT);
+    player->UnsummonAllTotems();
+    player->RemoveAllControlled();
 
     Player::ActionButtonsBatchScope actionBarBatch(player);
     player->ClearDeferredActionButtons(true);
