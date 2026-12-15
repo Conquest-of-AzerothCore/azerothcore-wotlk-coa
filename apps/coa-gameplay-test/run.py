@@ -316,7 +316,7 @@ METRIC_FIELDS = {'actor', 'metric', 'notice', 'spell', 'power', 'field', 'mask',
                  'sheath_state', 'skill', 'amount', 'healing', 'absorb',
                  'cache', 'table', 'exclude', 'dungeon', 'source', 'opcode', 'from', 'slot', 'achievement', 'criteria', 'title',
                  'type_mask', 'hit_mask', 'spell_type_mask', 'items',
-                 'phase_mask', 'trigger_spell', 'trials', 'incoming', 'heal', 'quality', 'heroic',
+                 'phase_mask', 'trigger_spell', 'trials', 'incoming', 'heal', 'quality', 'heroic', 'attack_type',
                  'row', 'offset', 'skip_strings', 'from_end', 'x', 'y', 'min_required_level', 'max_required_level',
                  'flat_coefficient_modifier', 'dominant_stat', 'off_stat', 'below_armor_class', 'unwearable', 'tank_stats', 'reference', 'in_container', 'spells',
                  'inventory_type', 'min_level', 'max_level', 'min_home_distance', 'spawn', 'entries', 'dead', 'radius',
@@ -1782,6 +1782,10 @@ def validate(scenario, clock=REAL_CLOCK):
                         number(step[key], f'{where}.{key}', 0, 2**32 - 1, True)
                 if 'trials' in step:
                     number(step['trials'], f'{where}.trials', 1, 1000000, True)
+                if 'attack_type' in step:
+                    number(step['attack_type'], f'{where}.attack_type', 0, 2, True)
+                if 'item' in step:
+                    number(step['item'], f'{where}.item', 1, 2**32 - 1, True)
                 for key in ('incoming', 'heal'):
                     if key in step:
                         require(type(step[key]) is bool, f'{where}: {key} must be boolean')

@@ -5201,7 +5201,15 @@ private:
         }
         if (metric == "aura_proc_rate")
         {
-            Aura* aura = unit->GetAura(spell);
+            ObjectGuid castItem;
+            if (auto const weapon = step.get_optional<uint32>("item"))
+            {
+                Player* holder = unit->ToPlayer();
+                Item* item = holder ? holder->GetItemByEntry(*weapon) : nullptr;
+                Require(item != nullptr, "aura_proc_rate item is missing");
+                castItem = item->GetGUID();
+            }
+            Aura* aura = unit->GetAura(spell, ObjectGuid::Empty, castItem);
             Require(aura != nullptr, "aura_proc_rate needs the aura on the actor");
             AuraApplication* application = aura->GetApplicationOfTarget(unit->GetGUID());
             Unit* other = GetUnit(step.get<std::string>("target"));
@@ -5218,7 +5226,11 @@ private:
             SpellSchoolMask const school = trigger ? trigger->GetSchoolMask() : SPELL_SCHOOL_MASK_NORMAL;
             DamageEffectType const damageType = (typeMask & PERIODIC_PROC_FLAG_MASK) ? DOT
                 : trigger ? SPELL_DIRECT_DAMAGE : DIRECT_DAMAGE;
-            DamageInfo damage(actor, victim, 1000, trigger, school, damageType);
+            uint32 const attackType = step.get<uint32>("attack_type", BASE_ATTACK);
+            Require(attackType < MAX_ATTACK, "aura_proc_rate attack_type must be 0, 1 or 2");
+            SpellNonMeleeDamage dealt(actor, victim, trigger, school);
+            dealt.damage = 1000;
+            DamageInfo damage(dealt, damageType, WeaponAttackType(attackType), uint32(PROC_HIT_NONE));
             HealInfo healing(actor, victim, 1000, trigger, school);
             healing.SetEffectiveHeal(1000);
             ProcEventInfo event(actor, victim, victim, typeMask,

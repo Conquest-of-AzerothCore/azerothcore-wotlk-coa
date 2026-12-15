@@ -992,7 +992,10 @@ the aura's full proc decision, database filters, conditions, script CheckProc an
 times (default 40000) on one synthetic event. It reports the percentage that would proc, without running the proc.
 The event deals 1000 damage, or 1000 effective healing with `heal`, from the actor to `target`, or from `target` to
 the actor with `incoming`. `trigger_spell` names the event's spell; `hit_mask` (default 1, normal),
-`spell_type_mask` (default damage, or heal) and `phase_mask` (default 2, hit) set the remaining event masks. Assert
+`spell_type_mask` (default damage, or heal) and `phase_mask` (default 2, hit) set the remaining event masks.
+`attack_type` (0 main hand, the default, 1 off hand, 2 ranged) sets the damage event's weapon attack type, as a
+swing of that hand or a spell of that attack type reports it. `item` (an item entry the actor holds) selects the
+aura instance whose cast item it is, for a spell that two weapons each apply. Assert
 a window around the expected chance; 40000 trials put six standard deviations inside 1.5 points.
 Spell queries require `spell` and submit nothing: `spell_modifier` applies the player's native spell modifiers for
 `op` (`SpellModOp`) to the number `base`; `spell_effect_value` (optional `effect`) returns the effect's value as the

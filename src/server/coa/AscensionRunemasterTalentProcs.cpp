@@ -144,7 +144,7 @@ class aura_ascension_runemaster_air_engraving : public AuraScript
         SpellInfo const* info = eventInfo.GetSpellInfo();
         return IsRunemaster(owner) && GetCaster() == owner && eventInfo.GetActor() == owner && target &&
             target->IsAlive() && owner->IsValidAttackTarget(target) && damage && damage->GetDamage() &&
-            (!info || info->Id != SPELL_ENGRAVING_AIR);
+            (!info || info->Id != SPELL_ENGRAVING_AIR) && RunemasterEngravingRollsForDamageHand(GetAura(), eventInfo);
     }
 
     int32 ReplicaPercent(AuraEffect const* effect, Unit const* target)
@@ -172,6 +172,21 @@ class aura_ascension_runemaster_air_engraving : public AuraScript
         DoCheckProc += AuraCheckProcFn(aura_ascension_runemaster_air_engraving::CheckDirectDamage);
         OnEffectProc += AuraEffectProcFn(aura_ascension_runemaster_air_engraving::CopyDamage, EFFECT_0,
             AuraType(354));
+    }
+};
+
+class aura_ascension_runemaster_ice_engraving : public AuraScript
+{
+    PrepareAuraScript(aura_ascension_runemaster_ice_engraving);
+
+    bool CheckEngravedHand(ProcEventInfo& eventInfo)
+    {
+        return RunemasterEngravingRollsForDamageHand(GetAura(), eventInfo);
+    }
+
+    void Register() override
+    {
+        DoCheckProc += AuraCheckProcFn(aura_ascension_runemaster_ice_engraving::CheckEngravedHand);
     }
 };
 
@@ -545,6 +560,7 @@ void AddSC_AscensionRunemasterTalentProcs()
     RegisterSpellScript(spell_ascension_runemaster_ancient_warrior);
     RegisterSpellScript(aura_ascension_runemaster_decoder);
     RegisterSpellScript(aura_ascension_runemaster_air_engraving);
+    RegisterSpellScript(aura_ascension_runemaster_ice_engraving);
     RegisterSpellScript(aura_ascension_runemaster_engraving_per_weapon);
     RegisterSpellScript(aura_ascension_runemaster_leyfrost);
     new runemaster_leyfrost_cast_snapshot();
