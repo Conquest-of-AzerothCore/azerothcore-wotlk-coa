@@ -52,12 +52,6 @@
       "spell": 688
     },
     {
-      "action": "set_power",
-      "actor": "w",
-      "power": 0,
-      "value": 2500
-    },
-    {
       "action": "cast",
       "actor": "w",
       "spell": 688
