@@ -33,7 +33,8 @@
     "flat-ground check: a shortened flight fails the spline duration and the landing distance. The spot is 8.15",
     "yd south of the usual Northshire spot (-8917.41, -115.853), whose navigation mesh ends 17.2 yd ahead on +x",
     "and cut the flight to a 975 ms spline; from this spot the mesh is open for 45 yd along +x on parallel lines",
-    "3 and 5 yd to either side, and the terrain at 35 yd lies 0.10 yd above the start (map 0 tiles 48 32)."
+    "3 and 5 yd to either side, and the terrain at 35 yd lies 0.10 yd above the start (map 0 tiles 48 32).",
+    "A second flight ends in a relog while Soar is active. The login must restore neither Soar nor its damage areas."
   ],
   "timeout_ms": 60000,
   "location": { "map": 0, "x": -8917.41, "y": -124.0, "z": 81.6184, "o": 0 },
@@ -189,6 +190,26 @@
     {
       "action": "assert", "label": "The far dummy: 9 to 12 ticks in all",
       "actor": "dfa", "metric": "spell_damage_count", "spell": 520403, "target": "far", "min": 9, "max": 12
+    },
+    {
+      "action": "teleport", "label": "Return to the start for the relog check", "actor": "dfa",
+      "map": 0, "x": -8917.41, "y": -124.0, "z": 81.6184, "o": 0
+    },
+    { "action": "reset_cooldown", "actor": "dfa", "spell": 520402 },
+    { "action": "cast", "label": "Start another flight", "actor": "dfa", "spell": 520402, "target": "near" },
+    {
+      "action": "assert", "label": "SETUP: Soar is active before the relog",
+      "actor": "dfa", "metric": "aura", "spell": 520404, "equals": 1, "within_ms": 1000
+    },
+    { "action": "relog", "label": "Save and reload during Soar", "actor": "dfa" },
+    {
+      "action": "assert", "label": "Soar is absent after the relog",
+      "actor": "dfa", "metric": "aura", "spell": 520404, "equals": 0
+    },
+    { "action": "wait", "label": "Allow time for a restored Soar to drop an area", "ms": 1000 },
+    {
+      "action": "assert", "label": "No damage area appears after the relog",
+      "actor": "dfa", "metric": "dynamic_object_count", "spell": 520403, "equals": 0
     }
   ]
 }

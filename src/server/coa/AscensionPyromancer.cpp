@@ -7,6 +7,7 @@
 #include "GridNotifiersImpl.h"
 #include "MotionMaster.h"
 #include "MoveSpline.h"
+#include "ObjectAccessor.h"
 #include "Player.h"
 #include "Random.h"
 #include "ScriptMgr.h"
@@ -347,7 +348,10 @@ void SyncBlazeHealingReduction(Player* player, Unit* target, Aura const* blaze)
 }
 namespace
 {
-std::array<uint32, 3> SpreadValueKeys(uint32 id) { return {704856u, id, id + 1}; }
+std::array<uint32, 3> SpreadValueKeys(uint32 id)
+{
+    return {704856u, id, id + 1};
+}
 SpreadEffect Snapshot(Aura const* aura)
 {
     SpreadEffect result;
@@ -654,8 +658,11 @@ void StartDeathFromAbove(Player* player, SpellInfo const* info)
     player->GetMotionMaster()->MoveJump(end.GetPositionX(), end.GetPositionY(), end.GetPositionZ(), speedXY, speedZ);
     sScriptMgr->AnticheatSetUnderACKmount(player);
     State(player).scheduler.Schedule(50ms,
-                                     [player](TaskContext context)
+                                     [guid = player->GetGUID()](TaskContext context)
                                      {
+                                         Player* player = ObjectAccessor::FindConnectedPlayer(guid);
+                                         if (!player)
+                                             return;
                                          if (player->IsAlive() && player->IsInWorld() &&
                                              !player->movespline->Finalized())
                                          {

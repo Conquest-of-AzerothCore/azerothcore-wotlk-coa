@@ -6,11 +6,11 @@
     "effect 0 SpellRadius 9 = 20 yd). A moving caster is carried by a speed surge to the dash's 35 yd/s for 20 / 35 s",
     "(about 571 ms) instead of a forced spline (#6527). The surge raised only the run speed, so a swimming caster,",
     "who moves at swim speed, was not carried at all. The surge now uses the swim speed while the caster swims.",
-    "Control on dry land: a caster moving forward gets a run speed rate at least 1.5 over its own, the swim speed",
-    "rate stays, and both are back afterwards. Discriminating in water: the caster stands in liquid terrain at the",
+    "Control on dry land: a caster moving forward reaches a run speed rate of 5.0, the swim speed rate stays, and",
+    "both are back afterwards. Discriminating in water: the caster stands in liquid terrain at the",
     "depth of the existing water fixture (felsworn-sunder-water-5972), and an ordinary movement heartbeat with",
     "MOVEMENTFLAG_SWIMMING and MOVEMENTFLAG_FORWARD marks them as swimming forward; Flame Step raises the swim speed",
-    "rate by at least 1.5 over its own, leaves the run speed rate alone, and restores the swim speed rate once the",
+    "rate to about 7.41, leaves the run speed rate alone, and restores the swim speed rate once the",
     "surge ends. Before the fix the swim speed rate stayed and the run speed rate rose. Limit: a socketless session",
     "has no client to move the character, so the scenario reads the speed rates the client is sent, not a distance",
     "travelled (as pyromancer-flame-step-dash-movement does on land)."
@@ -93,8 +93,8 @@
       "label": "CONTROL: a running caster gets a run speed surge",
       "actor": "pyro",
       "metric": "run_speed_rate",
-      "relative_to": "run0",
-      "min": 1.5,
+      "min": 4.95,
+      "max": 5.05,
       "within_ms": 1000
     },
     {
@@ -232,8 +232,8 @@
       "label": "A swimming caster gets a swim speed surge",
       "actor": "pyro",
       "metric": "swim_speed_rate",
-      "relative_to": "swim0",
-      "min": 1.5,
+      "min": 7.36,
+      "max": 7.46,
       "within_ms": 1000
     },
     {
