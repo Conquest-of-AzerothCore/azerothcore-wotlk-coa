@@ -59103,6 +59103,7 @@
       "metric": "spell_heal_count",
       "fields": {
         "spell": 706856,
+        "caster_entry": 50258,
         "target": "ally"
       },
       "before_expected": 0,
@@ -59159,6 +59160,7 @@
       "metric": "spell_heal_count",
       "fields": {
         "spell": 706856,
+        "caster_entry": 50258,
         "target": "ally"
       },
       "before_expected": 0,
@@ -59215,6 +59217,7 @@
       "metric": "spell_heal_count",
       "fields": {
         "spell": 706856,
+        "caster_entry": 50258,
         "target": "ally"
       },
       "before_expected": 0,
@@ -59271,6 +59274,7 @@
       "metric": "spell_heal_count",
       "fields": {
         "spell": 706856,
+        "caster_entry": 50258,
         "target": "ally"
       },
       "before_expected": 0,
@@ -59327,6 +59331,7 @@
       "metric": "spell_heal_count",
       "fields": {
         "spell": 706856,
+        "caster_entry": 50258,
         "target": "ally"
       },
       "before_expected": 0,
@@ -59383,6 +59388,7 @@
       "metric": "spell_heal_count",
       "fields": {
         "spell": 706856,
+        "caster_entry": 50258,
         "target": "ally"
       },
       "before_expected": 0,
@@ -59439,6 +59445,7 @@
       "metric": "spell_heal_total",
       "fields": {
         "spell": 706856,
+        "caster_entry": 50258,
         "target": "ally"
       },
       "before_expected": 0,
@@ -59510,6 +59517,7 @@
       "metric": "spell_heal_total",
       "fields": {
         "spell": 706856,
+        "caster_entry": 50258,
         "target": "ally"
       },
       "before_expected": 0,
@@ -59582,6 +59590,7 @@
       "metric": "spell_heal_count",
       "fields": {
         "spell": 706856,
+        "caster_entry": 50258,
         "target": "ally"
       },
       "before_expected": 0,
@@ -59641,6 +59650,7 @@
       "metric": "spell_heal_count",
       "fields": {
         "spell": 706856,
+        "caster_entry": 50258,
         "target": "ally"
       },
       "before_expected": 0,
@@ -64073,20 +64083,23 @@
       "metric": "spell_heal_count",
       "fields": {
         "spell": 706856,
+        "caster_entry": 50258,
         "target": "ally",
         "critical": true
       },
       "before_expected": 0,
       "expected": 0,
-      "observe_source": "M-2g-10: live 0 critical 706856 heals of 3362; 705109 forces the roll.",
+      "observe_source": "M-2g-10: live 0 critical 706856 heals of 3362. Since Pyromancer ADR 0054 the Phoenix casts the heal: Crit 100% test buff 82888 (MOD_SPELL_CRIT_CHANCE_SCHOOL +100) on the Phoenix forces its roll.",
       "void_on_cast_failure": true,
       "cast_in_before": false,
       "expire_ms": 500,
       "wait_ms": 3000,
-      "setup_casts": [
-        800796
-      ],
-      "setup_wait_ms": 3000,
+      "bind_owned": {
+        "entry": 50258,
+        "as": "owned_phoenix",
+        "summon": 800796,
+        "summon_wait_ms": 3000
+      },
       "learn": [
         800796
       ],
@@ -64111,9 +64124,9 @@
           "caster"
         ],
         [
-          705109,
+          82888,
           1,
-          "caster",
+          "owned_phoenix",
           "caster"
         ]
       ],
@@ -64131,6 +64144,7 @@
             "metric": "spell_heal_count",
             "fields": {
               "spell": 706856,
+              "caster_entry": 50258,
               "target": "ally"
             },
             "before_expected": 0,
@@ -64139,14 +64153,7 @@
             "source": "the dormant heal landed"
           }
         ]
-      },
-      "phase_aura_amounts": [
-        [
-          705109,
-          0,
-          100
-        ]
-      ]
+      }
     },
     {
       "spell": 806747,
@@ -66398,6 +66405,7 @@
             "metric": "spell_heal_count",
             "fields": {
               "spell": 706856,
+              "caster_entry": 50258,
               "target": "ally"
             },
             "before_expected": 0,

@@ -1,0 +1,309 @@
+{
+  "schema": 1,
+  "name": "Pyromancer: Kael's Command keeps the Phoenix's model, grows and holds it in place, and the Phoenix casts the dormant heals (#10224)",
+  "contract": "#10224, owner ruling 2026-12-15 (answer C), Pyromancer ADR 0054. Kael's Command 800816 commands the Phoenix 50258 into the dormancy of 707060 (Spell.dbc /srv/coa/server-data/dbc): DurationIndex 1 (10 s), effect 0 MOD_STUN, effect 1 a periodic trigger of 706856 every 2000 ms, effect 2 MOD_SCALE BasePoints 39 + DieSides 1 = 40, and no transform effect, so the Phoenix keeps its own model, display 18987 at DisplayScale 0.5 (creature_template_model). Unit::RecalculateObjectScale adds 40 percent of 1.0 to the native 0.5: scale 0.9 while dormant, 0.5 after. Live logs (coa-history spell 706856 --by-source): all 3,362 heals of 706856 in 25 logs, 7 owners, have the Phoenix as their source. 706856 effect 0 rolls BasePoints 1000 + 1..22 (1001..1022) x 0.98743 (ScalingBase at level 60) + 0.728 x healing power 0 (tooltip ${$706856m1*$<scalingbp>+($BH*0.728)}): every dormant heal lies in [988, 1010]; it cannot crit (ADR 0036). Fixture: level 60 Pyromancer, Heat, Ember and Flamecasting cleared, a grouped ally at 1000 of 100000 health that stays damaged. Control outside the dormancy: the Phoenix shows 18987 at scale 0.5 without 707060, follows its owner to within 5 yards, and no 706856 heal has landed. 0.5 s after the command the Phoenix carries 707060 with effect 2 at 40, still shows 18987 and stands at scale 0.9. The caster then moves 15 yards away: 2 s later the dormant Phoenix is still at least 10 yards from it (MOD_STUN; it does not follow), and the first dormant heal, cast by creature 50258 (caster_entry), has landed on the ally. By 11 s after the command the Phoenix has cast five dormant heals on the ally, each in [988, 1010], and the player has cast none. After the dormancy 707060 is gone, the Phoenix is back at scale 0.5 with display 18987 and follows its owner again to within 5 yards.",
+  "timeout_ms": 90000,
+  "players": [
+    {
+      "id": "caster",
+      "race": 1,
+      "class": 24,
+      "level": 60
+    },
+    {
+      "id": "ally",
+      "race": 1,
+      "class": 24,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let spawn AI and level scaling settle",
+      "ms": 5000
+    },
+    {
+      "action": "group",
+      "actor": "caster",
+      "target": "ally"
+    },
+    {
+      "action": "learn",
+      "actor": "caster",
+      "spell": 800796
+    },
+    {
+      "action": "learn",
+      "actor": "caster",
+      "spell": 800816
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 807533,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "set_health",
+      "actor": "ally",
+      "value": 1000,
+      "maximum": 100000
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 0,
+      "value": 1213
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 681128,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "label": "Phoenix Egg",
+      "actor": "caster",
+      "spell": 800796,
+      "target": "caster"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the caster owns one Phoenix",
+      "actor": "caster",
+      "metric": "owned_creature_count",
+      "entry": 50258,
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Phoenix occupies the caster's pet slot",
+      "actor": "caster",
+      "metric": "pet_entry",
+      "equals": 50258,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: outside the dormancy the Phoenix follows its owner",
+      "actor": "caster",
+      "metric": "pet_distance",
+      "max": 5,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: outside the dormancy the Phoenix shows its own model",
+      "actor": "caster",
+      "metric": "pet_display",
+      "equals": 18987
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: outside the dormancy the Phoenix has its own size",
+      "actor": "caster",
+      "metric": "pet_scale",
+      "min": 0.49,
+      "max": 0.51
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: outside the dormancy the Phoenix carries no 707060",
+      "actor": "caster",
+      "metric": "pet_aura_stacks",
+      "spell": 707060,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: no dormant heal has landed before the command",
+      "actor": "caster",
+      "metric": "spell_heal_count",
+      "spell": 706856,
+      "caster_entry": 50258,
+      "target": "ally",
+      "equals": 0
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_heal_count",
+      "spell": 706856,
+      "caster_entry": 50258,
+      "target": "ally",
+      "save_as": "phoenix0"
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_heal_count",
+      "spell": 706856,
+      "target": "ally",
+      "save_as": "player0"
+    },
+    {
+      "action": "cast",
+      "label": "Kael's Command: the Phoenix goes dormant",
+      "actor": "caster",
+      "spell": 800816,
+      "target": "caster"
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the dormant Phoenix carries 707060",
+      "actor": "caster",
+      "metric": "pet_aura_stacks",
+      "spell": 707060,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "707060 effect 2 scales the Phoenix by 40 percent",
+      "actor": "caster",
+      "metric": "pet_aura_amount",
+      "spell": 707060,
+      "effect": 2,
+      "equals": 40
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the dormant Phoenix keeps its own model",
+      "actor": "caster",
+      "metric": "pet_display",
+      "equals": 18987
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the dormant Phoenix stands at scale 0.9",
+      "actor": "caster",
+      "metric": "pet_scale",
+      "min": 0.89,
+      "max": 0.91
+    },
+    {
+      "action": "relocate",
+      "label": "The owner moves 15 yards away",
+      "actor": "caster",
+      "dx": 15
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "The dormant Phoenix stays in place",
+      "actor": "caster",
+      "metric": "pet_distance",
+      "min": 10
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the Phoenix cast the first dormant heal",
+      "actor": "caster",
+      "metric": "spell_heal_count",
+      "spell": 706856,
+      "caster_entry": 50258,
+      "target": "ally",
+      "relative_to": "phoenix0",
+      "equals": 1
+    },
+    {
+      "action": "wait",
+      "ms": 8500
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the Phoenix cast five dormant heals (10 s / 2 s from the DBC)",
+      "actor": "caster",
+      "metric": "spell_heal_count",
+      "spell": 706856,
+      "caster_entry": 50258,
+      "target": "ally",
+      "relative_to": "phoenix0",
+      "equals": 5
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the player cast no dormant heal",
+      "actor": "caster",
+      "metric": "spell_heal_count",
+      "spell": 706856,
+      "target": "ally",
+      "relative_to": "player0",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Every dormant heal of the Phoenix is at least 988",
+      "actor": "caster",
+      "metric": "spell_heal_min",
+      "spell": 706856,
+      "caster_entry": 50258,
+      "target": "ally",
+      "min": 988
+    },
+    {
+      "action": "assert",
+      "label": "Every dormant heal of the Phoenix is at most 1010",
+      "actor": "caster",
+      "metric": "spell_heal_max",
+      "spell": 706856,
+      "caster_entry": 50258,
+      "target": "ally",
+      "max": 1010
+    },
+    {
+      "action": "assert",
+      "label": "707060 ends with the dormancy",
+      "actor": "caster",
+      "metric": "pet_aura_stacks",
+      "spell": 707060,
+      "equals": 0,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "The Phoenix returns to its own size",
+      "actor": "caster",
+      "metric": "pet_scale",
+      "min": 0.49,
+      "max": 0.51,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "The Phoenix keeps its own model after the dormancy",
+      "actor": "caster",
+      "metric": "pet_display",
+      "equals": 18987
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: after the dormancy the Phoenix follows its owner again",
+      "actor": "caster",
+      "metric": "pet_distance",
+      "max": 5,
+      "within_ms": 10000
+    }
+  ]
+}
