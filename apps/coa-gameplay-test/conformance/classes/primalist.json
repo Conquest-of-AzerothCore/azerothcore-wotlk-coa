@@ -9701,7 +9701,7 @@
       "wait_ms": 3500,
       "expire_ms": 16000,
       "void_on_cast_failure": true,
-      "observe_source": "rev_1789936973624039100.sql inserts (1033, 560288) into spell_group 1033 (stack_rule 1 SPELL_GROUP_STACK_RULE_EXCLUSIVE 'Bleed Debuffs', base spell_group_stack_rules.sql:59) alongside Mangle (Cat) 33876 (Effect[1] aura 255 MiscValue 15 MECHANIC_BLEED +30%). Both phases set Mangle (Cat) 33876 on dummy (precondition fixture), add player_attack_power 30000 (total AP 30126; rev_1789913112885178100.sql:12 ap_dot_bonus 0.01125 -> (38.75 + 30126*0.01125) * 0.85 class tuning 887019 * 1.30 Mangle = ~417 per tick, avoiding low-value truncation), and learn Torn to Shreds 500294, then cast Totemic Smash 802557 (force_crit 'melee', 33143 prevents bleed tick crit; phase_since true, expire_ms 16000 > 12000 ms bleed duration): bleed 560313 single-tick damage stays identical with 560286 learned (ratio 1.00 +- 0.02, strictly excluding additive +60% ratio 1.231 and multiplicative +69% ratio 1.300; bleed_damage proves 560286 alone gives 1.30). Reference search 2026-11-27: see bleed_damage."
+      "observe_source": "rev_1789936973624039100.sql inserts (1033, 560288) into spell_group 1033 (stack_rule 1 SPELL_GROUP_STACK_RULE_EXCLUSIVE 'Bleed Debuffs', base spell_group_stack_rules.sql:59) alongside Mangle (Cat) 33876 (Effect[1] aura 255 MiscValue 15 MECHANIC_BLEED +30%). Both phases set Mangle (Cat) 33876 on dummy (precondition fixture), add player_attack_power 30000 (total AP 30126; rev_1789913112885178100.sql:12 ap_dot_bonus 0.045 -> (153.05 + 30126*0.045) * 0.85 class tuning 887019 * 1.30 Mangle = ~1667 per tick, avoiding low-value truncation), and learn Torn to Shreds 500294, then cast Totemic Smash 802557 (force_crit 'melee', 33143 prevents bleed tick crit; phase_since true, expire_ms 16000 > 12000 ms bleed duration): bleed 560313 single-tick damage stays identical with 560286 learned (ratio 1.00 +- 0.02, strictly excluding additive +60% ratio 1.231 and multiplicative +69% ratio 1.300; bleed_damage proves 560286 alone gives 1.30). Reference search 2026-11-27: see bleed_damage."
     },
     {
       "spell": 561191,
@@ -28201,13 +28201,13 @@
         "target": "dummy"
       },
       "before_expected": 0,
-      "expected": 132,
-      "after_at_least": 128,
-      "after_at_most": 136,
+      "expected": 536,
+      "after_at_least": 530,
+      "after_at_most": 542,
       "wait_ms": 12500,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "500294 Effect[0] aura 42 triggers 560313 (rev_1789913112885178100.sql spell_proc Mask2 80 = 16 Totemic Smash | 64 Rylak's Bite, Chance 100; spell_bonus_data 560313 ap_dot_bonus 0.01125 = 0.045/4 per tick). Spell.dbc 560313 Effect[0] aura 3 SPELL_AURA_PERIODIC_DAMAGE, BasePoints 154 + DieSides 1 = 155, Amplitude 3000 ms, DurationIndex 29 = 12000 ms (4 ticks), Mechanic 15 Bleed (ignores armor). AscensionScalingBase.cpp:13-16 multiplies by ScalingBase(60) = 0.987431 -> 153.052; AscensionPrimalistTorn.cpp:25-26 divides by 4 ticks = 38.263/tick; + 126 * 0.01125 = 39.68/tick (total 158.72 raw = packet resolved tooltip); Primalist tuning 887019 (-15%, AscensionClassTuning.h:40) truncates per tick to 33 -> 4 ticks = 132 (bounds [128, 136] exclude 0, untuned 159, and 2-stack ~264). Paired with totemic_smash_bleed_ap and rylaks_bite_bleed. Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 582532 Seismic Spike 590 casts, 802557 Totemic Smash 1161 casts, 502724 Primal Rush 407 casts): 0 events for passive 500294, 560313 has 6752 SPELL_PERIODIC_DAMAGE and 596 APPLIED_DOSE events across 9 logs; bindmysoul and coabuildhub 500294 match verbatim; installed /srv/coa/server-data/dbc Spell.dbc governs."
+      "observe_source": "500294 Effect[0] aura 42 triggers 560313 (rev_1789913112885178100.sql spell_proc Mask2 80 = 16 Totemic Smash | 64 Rylak's Bite, Chance 100; rev_1797328900789902700.sql spell_bonus_data 560313 ap_dot_bonus 0.045 per tick, owner ruling 2026-12-15 in Primalist ADR 0023). Spell.dbc 560313 Effect[0] aura 3 SPELL_AURA_PERIODIC_DAMAGE, BasePoints 154 + DieSides 1 = 155, Amplitude 3000 ms, DurationIndex 29 = 12000 ms (4 ticks), Mechanic 15 Bleed (ignores armor). AscensionScalingBase.cpp:13-16 multiplies by ScalingBase(60) = 0.987431 -> 153.052 per tick (the tooltip amount, not divided by the tick count); + 126 * 0.045 = 158.72/tick; Primalist tuning 887019 (-15%, AscensionClassTuning.h:40) truncates per tick to 134 -> 4 ticks = 536 (bounds [530, 542] exclude 0, the old per-tick split 132, untuned 635, and 2-stack ~1072). Paired with totemic_smash_bleed_ap and rylaks_bite_bleed. Reference search 2026-11-27: coa-history (186 indexed logs, positive controls 503264 Seismic Crash 415 casts, 582532 Seismic Spike 590 casts, 802557 Totemic Smash 1161 casts, 502724 Primal Rush 407 casts): 0 events for passive 500294, 560313 has 6752 SPELL_PERIODIC_DAMAGE and 596 APPLIED_DOSE events across 9 logs; bindmysoul and coabuildhub 500294 match verbatim; installed /srv/coa/server-data/dbc Spell.dbc governs."
     },
     {
       "spell": 500294,
@@ -28228,13 +28228,13 @@
         "target": "dummy"
       },
       "before_expected": 0,
-      "expected": 896,
-      "after_at_least": 890,
-      "after_at_most": 904,
+      "expected": 3596,
+      "after_at_least": 3580,
+      "after_at_most": 3612,
       "wait_ms": 12500,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "AP-scaling arm for 500294 -> 560313 (rev_1789913112885178100.sql ap_dot_bonus 0.01125/tick = 0.045 total over 4 ticks, ignores armor): at AP = 126 + 20000 = 20126, per-tick raw = 38.263 + 226.4175 = 264.68, x 0.85 class tuning 887019 = 224/tick -> 4 ticks = 896 (bounds [890, 904] exclude unscaled ~132, half-AP ~514, and doubled AP ~1660). Reference search 2026-11-27: see totemic_smash_bleed_base."
+      "observe_source": "AP-scaling arm for 500294 -> 560313 (rev_1797328900789902700.sql ap_dot_bonus 0.045 per tick, ignores armor): at AP = 126 + 20000 = 20126, per-tick raw = 153.052 + 905.67 = 1058.72, x 0.85 class tuning 887019 = 899/tick -> 4 ticks = 3596 (bounds [3580, 3612] exclude the old per-tick split 896, unscaled ~536, half-AP ~2056, and doubled AP ~6676). Reference search 2026-11-27: see totemic_smash_bleed_base."
     },
     {
       "spell": 500294,
@@ -28273,13 +28273,13 @@
         "target": "dummy"
       },
       "before_expected": 0,
-      "expected": 132,
-      "after_at_least": 128,
-      "after_at_most": 136,
+      "expected": 536,
+      "after_at_least": 530,
+      "after_at_most": 542,
       "wait_ms": 12500,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "Second trigger spell for 500294 Torn to Shreds: Rylak's Bite 706494 (SpellFamilyFlags[2] 64 matching rev_1789913112885178100.sql Mask2 80 = 16|64). Reads 560313 bleed total over 4 ticks (12500 ms) at base AP 126: 0 in control -> [128, 136] (expected 132) after real learn of 500294. Reference search 2026-11-27: see totemic_smash_bleed_base."
+      "observe_source": "Second trigger spell for 500294 Torn to Shreds: Rylak's Bite 706494 (SpellFamilyFlags[2] 64 matching rev_1789913112885178100.sql Mask2 80 = 16|64). Reads 560313 bleed total over 4 ticks (12500 ms) at base AP 126: 0 in control -> [530, 542] (expected 536) after real learn of 500294. Reference search 2026-11-27: see totemic_smash_bleed_base."
     },
     {
       "spell": 500294,
@@ -45962,7 +45962,7 @@
       "wait_ms": 22000,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "Per-tick formula $504684m1+$504684ppl1+$AP*0.05 at level 60, ref AP 126 (Spell.dbc 504684 BasePoints 75 + DieSides 1 = 76, RealPointsPerLevel 0.458333, BaseLevel 55, MaxLevel 61 -> int32(76 + 5*0.458333) = 78; primalist_primal_shred_bleed AscensionPrimalistTalents.cpp:247,255-270 adds 0.05 * owner AP = 6.3 -> 84.3; note Spell.dbc 504684 AuraTT writes $AP*0.08 while cast spell 502732 Description and C++ use $AP*0.05 \u2014 G-7 cast spell governs; Bear family passive 17208 SkillLine 210 Effect[0] aura 79 adds +5% Physical -> int(84.3*1.05) = 88/tick; periodic bleed ignores armor and player tuning auras 887019/887084 do not apply to pet). D-9 / Q-pr-e2a-1: 504684 carries AttributesEx5 0x8200 (0x200 SPELL_ATTR5_EXTRA_INITIAL_PERIOD) over DurationIndex 86 (21000 ms) / Amplitude 3000 ms -> 8 ticks (1 immediate + 7 periodic; archived live Ascension coa-history confirms 648/648 immediate ticks and 109/115 full-duration 8-tick casts, e.g. 2026-08-16-18.59.34 19:03:20.118..19:03:41.089, vs the DBC 7-tick formula $504684d*1000/$504684t1 = 616); owner decision OD-19 A (2026-11-29, Primalist ADR 0019, Witch Hunter D-143 precedent) keeps 8 ticks and streams the formula as ${(($504684d*1000/$504684t1)+1)*(...)} (rev_20261129_40_primalist_client_texts.sql), so 8*88 = 704 ([696, 712]) proves the claim. Level-60 pet with settle_ms 3500 (61017) and 33143 on dummy (snapshotted at apply, AscensionPrimalistTalents.cpp:228-237); paired with bleed_ap. Reference search 2026-11-27: checked ~/CoaServer/reference snapshots (bindmysoul/talents.normalized.json, ascension-data/extracted/advancement.tsv, coabuildhub/spells_master_index.json) and ~/Projects/coa-log-history/coa-history (186 indexed logs, positive controls 574302 62 casts, 502732 515 casts, 706494 682 casts, 704098 1657 ticks); installed /srv/coa/server-data/dbc Spell.dbc and pending_db_world govern."
+      "observe_source": "Per-tick formula $504684m1+$504684ppl1+$AP*0.05 at level 60, ref AP 126 (Spell.dbc 504684 BasePoints 75 + DieSides 1 = 76, RealPointsPerLevel 0.458333, BaseLevel 55, MaxLevel 61 -> int32(76 + 5*0.458333) = 78; primalist_primal_shred_bleed AscensionPrimalistTalents.cpp:251,351-368 adds 0.05 * owner AP = 6.3 -> 84.3; note Spell.dbc 504684 AuraTT writes $AP*0.08 while cast spell 502732 Description and C++ use $AP*0.05 \u2014 G-7 cast spell governs; Bear family passive 17208 SkillLine 210 Effect[0] aura 79 adds +5% Physical -> int(84.3*1.05) = 88/tick; periodic bleed ignores armor and player tuning auras 887019/887084 do not apply to pet). D-9 / Q-pr-e2a-1: 504684 carries AttributesEx5 0x8200 (0x200 SPELL_ATTR5_EXTRA_INITIAL_PERIOD) over DurationIndex 86 (21000 ms) / Amplitude 3000 ms -> 8 ticks (1 immediate + 7 periodic; archived live Ascension coa-history confirms 648/648 immediate ticks and 109/115 full-duration 8-tick casts, e.g. 2026-08-16-18.59.34 19:03:20.118..19:03:41.089, vs the DBC 7-tick formula $504684d*1000/$504684t1 = 616); owner decision OD-19 A (2026-11-29, Primalist ADR 0019, Witch Hunter D-143 precedent) keeps 8 ticks and streams the formula as ${(($504684d*1000/$504684t1)+1)*(...)} (rev_20261129_40_primalist_client_texts.sql), so 8*88 = 704 ([696, 712]) proves the claim. Level-60 pet with settle_ms 3500 (61017) and 33143 on dummy (snapshotted at apply, AscensionPrimalistTalents.cpp:228-237); paired with bleed_ap. Reference search 2026-11-27: checked ~/CoaServer/reference snapshots (bindmysoul/talents.normalized.json, ascension-data/extracted/advancement.tsv, coabuildhub/spells_master_index.json) and ~/Projects/coa-log-history/coa-history (186 indexed logs, positive controls 574302 62 casts, 502732 515 casts, 706494 682 casts, 704098 1657 ticks); installed /srv/coa/server-data/dbc Spell.dbc and pending_db_world govern."
     },
     {
       "spell": 502732,
@@ -46025,7 +46025,7 @@
       "wait_ms": 22000,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "Owner AP scaling arm for Primal Shred 504684 (AscensionPrimalistTalents.cpp:247,267-268 adds 0.05 * owner AP per tick; note Spell.dbc 504684 AuraTT writes $AP*0.08 while cast spell 502732 Description and C++ use $AP*0.05 \u2014 G-7 cast spell governs; Bear passive 17208 adds +5% Physical). D-9 / Q-pr-e2a-1: 504684 AttributesEx5 0x200 EXTRA_INITIAL_PERIOD delivers 8 ticks (live coa-history 648/648 immediate + 109/115 full-duration 8-tick casts vs the DBC 7-tick formula 7966); owner decision OD-19 A (2026-11-29, Primalist ADR 0019) streams the 8-tick formula ${(($504684d*1000/$504684t1)+1)*(...)}, so owner AP 126 + 20000 = 20126 -> tick int((78 + 0.05*20126) * 1.05) = 1138 -> 8*1138 = 9104 ([9070, 9138]) proves the claim. Level-60 pet with settle_ms 3500 (61017) and 33143 snapshotted at apply on dummy; uncast control reads 0. Reference search 2026-11-27: checked ~/CoaServer/reference snapshots (bindmysoul/talents.normalized.json, ascension-data/extracted/advancement.tsv, coabuildhub/spells_master_index.json) and ~/Projects/coa-log-history/coa-history (186 indexed logs, positive controls 574302 62 casts, 502732 515 casts, 706494 682 casts, 704098 1657 ticks); installed /srv/coa/server-data/dbc Spell.dbc and pending_db_world govern."
+      "observe_source": "Owner AP scaling arm for Primal Shred 504684 (AscensionPrimalistTalents.cpp:251,345-349,366 adds 0.05 * owner AP per tick; note Spell.dbc 504684 AuraTT writes $AP*0.08 while cast spell 502732 Description and C++ use $AP*0.05 \u2014 G-7 cast spell governs; Bear passive 17208 adds +5% Physical). D-9 / Q-pr-e2a-1: 504684 AttributesEx5 0x200 EXTRA_INITIAL_PERIOD delivers 8 ticks (live coa-history 648/648 immediate + 109/115 full-duration 8-tick casts vs the DBC 7-tick formula 7966); owner decision OD-19 A (2026-11-29, Primalist ADR 0019) streams the 8-tick formula ${(($504684d*1000/$504684t1)+1)*(...)}, so owner AP 126 + 20000 = 20126 -> tick int((78 + 0.05*20126) * 1.05) = 1138 -> 8*1138 = 9104 ([9070, 9138]) proves the claim. Level-60 pet with settle_ms 3500 (61017) and 33143 snapshotted at apply on dummy; uncast control reads 0. Reference search 2026-11-27: checked ~/CoaServer/reference snapshots (bindmysoul/talents.normalized.json, ascension-data/extracted/advancement.tsv, coabuildhub/spells_master_index.json) and ~/Projects/coa-log-history/coa-history (186 indexed logs, positive controls 574302 62 casts, 502732 515 casts, 706494 682 casts, 704098 1657 ticks); installed /srv/coa/server-data/dbc Spell.dbc and pending_db_world govern."
     },
     {
       "spell": 502732,

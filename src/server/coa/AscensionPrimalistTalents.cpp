@@ -249,6 +249,104 @@ class aura_ascension_primal_shred_critical : public AuraScript
 
 constexpr uint32 PrimalShredBleeds[] = {504669, 504670, 504671, 504672, 504673, 504674, 504675, 504676, 504684};
 constexpr float PrimalShredAttackPowerCoefficient = 0.05f;
+constexpr float PetAbilityAttackPowerCoefficient = 0.233f;
+constexpr float StockPetAbilityAttackPowerCoefficient = 0.07f;
+constexpr float StockPetAbilitySpellPowerCoefficient = 0.333f;
+constexpr float SavageRendBleedTicks = 3.0f;
+
+constexpr float PhysicalPetAbility(float stockAttackPower)
+{
+    return stockAttackPower * (PetAbilityAttackPowerCoefficient / StockPetAbilityAttackPowerCoefficient - 1.0f);
+}
+
+constexpr float MagicPetAbility(float stockSpellPower)
+{
+    return stockSpellPower * PetAbilityAttackPowerCoefficient / StockPetAbilitySpellPowerCoefficient;
+}
+
+enum PetAbilityFirstRank : uint32
+{
+    SPELL_PET_CLAW = 16827,
+    SPELL_PET_BITE = 17253,
+    SPELL_PET_SMACK = 49966,
+    SPELL_PET_GORE = 35290,
+    SPELL_PET_SWIPE = 50256,
+    SPELL_PET_SAVAGE_REND = 50498,
+    SPELL_PET_RAVAGE = 50518,
+    SPELL_PET_SNATCH = 50541,
+    SPELL_PET_MONSTROUS_BITE = 54680,
+    SPELL_PET_DEMORALIZING_SCREECH = 24423,
+    SPELL_PET_THUNDERSTOMP = 63900,
+    SPELL_PET_RAKE = 59881,
+    SPELL_PET_LIGHTNING_BREATH = 24844,
+    SPELL_PET_FIRE_BREATH = 34889,
+    SPELL_PET_FROSTSTORM_BREATH = 54644,
+    SPELL_PET_LAVA_BREATH = 58604,
+    SPELL_PET_ACID_SPIT = 55749,
+    SPELL_PET_SONIC_BLAST = 50519,
+    SPELL_PET_STING = 56626,
+    SPELL_PET_STAMPEDE = 57386,
+    SPELL_PET_NETHER_SHOCK = 50479,
+    SPELL_PET_TENDON_RIP = 50271,
+    SPELL_PET_SPIRIT_STRIKE = 61193,
+    SPELL_PET_VENOM_WEB_SPRAY = 54706,
+    SPELL_PET_SPORE_CLOUD = 50274,
+    SPELL_PET_POISON_SPIT = 35387,
+    SPELL_PET_SCORPID_POISON = 24640
+};
+
+struct PetAbilityScaling
+{
+    uint32 FirstRank;
+    float Direct;
+    float Periodic;
+};
+
+constexpr PetAbilityScaling PetAbilities[] = {
+    {SPELL_PET_CLAW, PhysicalPetAbility(0.07f), 0.0f},
+    {SPELL_PET_BITE, PhysicalPetAbility(0.07f), 0.0f},
+    {SPELL_PET_SMACK, PhysicalPetAbility(0.07f), 0.0f},
+    {SPELL_PET_GORE, PhysicalPetAbility(0.07f), 0.0f},
+    {SPELL_PET_SWIPE, PhysicalPetAbility(0.07f), 0.0f},
+    {SPELL_PET_SAVAGE_REND, PhysicalPetAbility(0.07f), PetAbilityAttackPowerCoefficient / SavageRendBleedTicks},
+    {SPELL_PET_RAVAGE, PhysicalPetAbility(0.07f), 0.0f},
+    {SPELL_PET_SNATCH, PhysicalPetAbility(0.07f), 0.0f},
+    {SPELL_PET_MONSTROUS_BITE, PhysicalPetAbility(0.07f), 0.0f},
+    {SPELL_PET_DEMORALIZING_SCREECH, PhysicalPetAbility(0.07f), 0.0f},
+    {SPELL_PET_THUNDERSTOMP, PhysicalPetAbility(0.07f), 0.0f},
+    {SPELL_PET_RAKE, PhysicalPetAbility(0.0175f), PhysicalPetAbility(0.0175f)},
+    {SPELL_PET_LIGHTNING_BREATH, MagicPetAbility(0.333f), 0.0f},
+    {SPELL_PET_FIRE_BREATH, MagicPetAbility(0.333f), MagicPetAbility(0.167f)},
+    {SPELL_PET_FROSTSTORM_BREATH, MagicPetAbility(0.333f), 0.0f},
+    {SPELL_PET_LAVA_BREATH, MagicPetAbility(0.333f), 0.0f},
+    {SPELL_PET_ACID_SPIT, MagicPetAbility(0.333f), 0.0f},
+    {SPELL_PET_SONIC_BLAST, MagicPetAbility(0.333f), 0.0f},
+    {SPELL_PET_STING, MagicPetAbility(0.333f), 0.0f},
+    {SPELL_PET_STAMPEDE, MagicPetAbility(0.333f), 0.0f},
+    {SPELL_PET_NETHER_SHOCK, MagicPetAbility(0.333f), 0.0f},
+    {SPELL_PET_TENDON_RIP, MagicPetAbility(0.333f), 0.0f},
+    {SPELL_PET_SPIRIT_STRIKE, MagicPetAbility(0.333f), MagicPetAbility(0.333f)},
+    {SPELL_PET_VENOM_WEB_SPRAY, 0.0f, MagicPetAbility(0.333f)},
+    {SPELL_PET_SPORE_CLOUD, 0.0f, MagicPetAbility(0.333f)},
+    {SPELL_PET_POISON_SPIT, 0.0f, MagicPetAbility(0.067f)},
+    {SPELL_PET_SCORPID_POISON, 0.0f, MagicPetAbility(0.067f)}
+};
+
+bool IsPetCast(Unit const* caster)
+{
+    return caster && caster->IsPet();
+}
+
+Player* PrimalistPetOwner(Unit const* pet)
+{
+    return Primalist(static_cast<Pet const*>(pet)->GetOwner());
+}
+
+void AddAttackPowerBonus(float& value, float coefficient, float attackPower)
+{
+    double amount = double(value) + double(coefficient) * std::max(0.0f, attackPower);
+    value = float(std::clamp(amount, 0.0, double(std::numeric_limits<int32>::max()) - 128.0));
+}
 
 class primalist_primal_shred_bleed : public UnitScript
 {
@@ -259,18 +357,40 @@ public:
     void ModifySpellEffectBaseValue(Unit const* caster, SpellInfo const* info, uint8 index,
         float& value) override
     {
-        if (!caster || !caster->IsPet() || index != EFFECT_0 ||
+        if (!IsPetCast(caster) || index != EFFECT_0 ||
             info->Effects[EFFECT_0].ApplyAuraName != SPELL_AURA_PERIODIC_DAMAGE ||
             std::find(std::begin(PrimalShredBleeds), std::end(PrimalShredBleeds), info->Id) ==
                 std::end(PrimalShredBleeds))
             return;
-        Player* owner = Primalist(static_cast<Pet const*>(caster)->GetOwner());
-        if (!owner)
-            return;
+        if (Player* owner = PrimalistPetOwner(caster))
+            AddAttackPowerBonus(value, PrimalShredAttackPowerCoefficient, owner->GetTotalAttackPowerValue(BASE_ATTACK));
+    }
+};
 
-        double amount = double(value) +
-            PrimalShredAttackPowerCoefficient * std::max(0.0f, owner->GetTotalAttackPowerValue(BASE_ATTACK));
-        value = float(std::clamp(amount, 0.0, double(std::numeric_limits<int32>::max()) - 128.0));
+class primalist_pet_abilities : public UnitScript
+{
+public:
+    primalist_pet_abilities() : UnitScript("primalist_pet_abilities",
+        true, {UNITHOOK_MODIFY_SPELL_EFFECT_BASE_VALUE}) { }
+
+    void ModifySpellEffectBaseValue(Unit const* caster, SpellInfo const* info, uint8 index,
+        float& value) override
+    {
+        if (!IsPetCast(caster) || index >= MAX_SPELL_EFFECTS)
+            return;
+        SpellEffectInfo const& effect = info->Effects[index];
+        bool const direct = effect.Effect == SPELL_EFFECT_SCHOOL_DAMAGE;
+        bool const periodic = effect.ApplyAuraName == SPELL_AURA_PERIODIC_DAMAGE;
+        if (!direct && !periodic)
+            return;
+        uint32 const firstRank = sSpellMgr->GetFirstSpellInChain(info->Id);
+        auto const ability = std::find_if(std::begin(PetAbilities), std::end(PetAbilities),
+            [firstRank](PetAbilityScaling const& row) { return row.FirstRank == firstRank; });
+        if (ability == std::end(PetAbilities) || !PrimalistPetOwner(caster))
+            return;
+        float const coefficient = direct ? ability->Direct : ability->Periodic;
+        if (coefficient > 0.0f)
+            AddAttackPowerBonus(value, coefficient, caster->GetTotalAttackPowerValue(BASE_ATTACK));
     }
 };
 }
@@ -281,6 +401,7 @@ void AddSC_AscensionPrimalistTalents()
     new primalist_talent_events();
     new primalist_talent_casts();
     new primalist_primal_shred_bleed();
+    new primalist_pet_abilities();
     RegisterSpellScript(aura_ascension_natural_efficiency);
     RegisterSpellScript(spell_ascension_throat_clamp);
     RegisterSpellScript(aura_ascension_primal_shred_critical);
