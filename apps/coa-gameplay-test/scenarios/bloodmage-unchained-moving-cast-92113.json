@@ -88,11 +88,11 @@
       "spell": 560315,
       "equals": 51,
       "within_ms": 1000
-    },
+    },    { "action": "learn", "actor": "caster", "spell": 92113 },
+    { "action": "wait", "label": "Let the 10 s periodic trigger apply the moving gate", "ms": 12000 },
     {
-      "action": "learn",
-      "actor": "caster",
-      "spell": 92113
+      "action": "assert", "label": "SETUP: the moving-gate aura is live",
+      "actor": "caster", "metric": "aura", "spell": 807528, "equals": 1, "within_ms": 3000
     },
     {
       "action": "assert",
