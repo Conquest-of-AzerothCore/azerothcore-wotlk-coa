@@ -212,7 +212,7 @@ namespace CoaCombatLog
         uint64 spoolMaxBytes = 5368709120ULL;
         uint32 flushIntervalMs = 2000;
         uint32 queueCapacity = 32768;
-        std::set<uint32> worldBossMapIds = { 880, 881, 882, 883, 884, 889, 890 };
+        std::set<uint32> worldBossMapIds = { 880, 881, 882, 883, 884, 889, 890, 892 };
         std::set<uint32> raidMapIds = { 249, 309, 409, 469, 509, 531, 533 };
         uint32 minSignificantEvents = 1;
         uint32 stateSampleIntervalMs = 500;
@@ -271,6 +271,34 @@ namespace CoaCombatLog
         if (isNonRaidDungeon && spawnMode >= cfg.dungeonMinSpawnMode)
             return cfg.logDungeons;
         return false;
+    }
+
+    struct SpatialScope
+    {
+        float centerX = 0.0f;
+        float centerY = 0.0f;
+        float radiusSq = 0.0f;
+        uint32 phaseMask = 0;
+    };
+
+    inline SpatialScope MakeSpatialScope(float centerX, float centerY, float radius, uint32 phaseMask = 0)
+    {
+        float const clamped = std::max(0.0f, radius);
+        return SpatialScope{ centerX, centerY, clamped * clamped, phaseMask };
+    }
+
+    inline bool IsInSpatialScope(SpatialScope const& scope, float x, float y, uint32 unitPhaseMask = 1)
+    {
+        if (scope.phaseMask && (unitPhaseMask & scope.phaseMask) == 0)
+            return false;
+        float const dx = x - scope.centerX;
+        float const dy = y - scope.centerY;
+        return dx * dx + dy * dy <= scope.radiusSq;
+    }
+
+    inline bool IsOpenWorldEncounterEligible(uint32 virtualMapId, Config const& cfg)
+    {
+        return cfg.enabled && cfg.logWorldBosses && IsWorldBossMap(virtualMapId, cfg);
     }
 
     inline InstanceKind ClassifyMap(uint32 mapId, bool isRaid, Config const& cfg)

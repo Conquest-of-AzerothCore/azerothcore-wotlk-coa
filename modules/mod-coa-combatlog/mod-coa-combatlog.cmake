@@ -4,6 +4,8 @@ set_property(GLOBAL APPEND PROPERTY ACORE_MODULE_TEST_SOURCES
     "${CMAKE_SOURCE_DIR}/modules/mod-coa-combatlog/tests/CombatLogEligibilityTest.cpp")
 if(MODULE_MOD-COA-COMBATLOG STREQUAL "static")
     set_property(GLOBAL APPEND PROPERTY ACORE_MODULE_TEST_SOURCES
+        "${CMAKE_SOURCE_DIR}/modules/mod-coa-combatlog/tests/CombatLogCollectorTest.cpp")
+    set_property(GLOBAL APPEND PROPERTY ACORE_MODULE_TEST_SOURCES
         "${CMAKE_SOURCE_DIR}/modules/mod-coa-combatlog/tests/CombatLogSpoolTest.cpp")
 else()
     set_property(GLOBAL APPEND PROPERTY ACORE_MODULE_TEST_SOURCES

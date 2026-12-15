@@ -36,6 +36,8 @@ enum CombatLogHook
     COMBATLOGHOOK_ON_MYTHIC_PLUS_START,
     COMBATLOGHOOK_ON_MYTHIC_PLUS_END,
     COMBATLOGHOOK_ON_ABSORB,
+    COMBATLOGHOOK_ON_OPEN_WORLD_ENCOUNTER_START,
+    COMBATLOGHOOK_ON_OPEN_WORLD_ENCOUNTER_END,
     COMBATLOGHOOK_END
 };
 
@@ -149,6 +151,23 @@ public:
     virtual void OnCombatLogAbsorb(Map* /*map*/, Unit const* /*shieldCaster*/, ObjectGuid /*shieldCasterGuid*/,
         Unit const* /*victim*/, uint32 /*shieldSpellId*/, uint32 /*absorbed*/, Unit const* /*attacker*/,
         ObjectGuid /*attackerGuid*/, uint32 /*attackSpellId*/) { }
+
+    /**
+     * @brief Called when a scripted open-world boss pull starts on a continent map.
+     *
+     * Unlike per-event hooks, open-world lifecycle hooks are invoked without gating on
+     * Map::IsCombatLoggingEnabled(), because Start activates spatially scoped logging on the map.
+     * At most one scoped open-world encounter can be active per Map* at a time; starting another
+     * retires the previous one as a wipe (kill = false).
+     */
+    virtual void OnCombatLogOpenWorldEncounterStart(Map* /*map*/, uint32 /*virtualMapId*/,
+        Creature const* /*boss*/, float /*centerX*/, float /*centerY*/, float /*radius*/) { }
+
+    /**
+     * @brief Called when a scripted open-world boss pull ends on a continent map.
+     */
+    virtual void OnCombatLogOpenWorldEncounterEnd(Map* /*map*/, uint32 /*virtualMapId*/,
+        Creature const* /*boss*/, bool /*kill*/) { }
 };
 
 #endif

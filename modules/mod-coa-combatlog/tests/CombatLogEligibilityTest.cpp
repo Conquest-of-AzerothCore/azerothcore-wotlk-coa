@@ -64,12 +64,46 @@ TEST(CombatLogEligibility, WorldBossMapIsLoggedWhateverItsMapType)
 {
     Config const cfg = EnabledConfig();
     EXPECT_TRUE(IsEligibleMap(884, false, false, 0, cfg));
-    for (uint32 mapId : { 880u, 881u, 882u, 883u, 889u, 890u })
+    for (uint32 mapId : { 880u, 881u, 882u, 883u, 889u, 890u, 892u })
         EXPECT_TRUE(IsEligibleMap(mapId, true, false, 0, cfg)) << mapId;
     EXPECT_EQ(ClassifyMap(884, false, cfg), InstanceKind::WorldBoss);
     EXPECT_EQ(ClassifyMap(880, true, cfg), InstanceKind::WorldBoss);
+    EXPECT_EQ(ClassifyMap(892, false, cfg), InstanceKind::WorldBoss);
     EXPECT_EQ(ClassifyMap(409, true, cfg), InstanceKind::Raid);
     EXPECT_EQ(ClassifyMap(36, false, cfg), InstanceKind::Dungeon);
+}
+
+TEST(CombatLogEligibility, OpenWorldEncounterEligibilityAndSpatialScope)
+{
+    Config cfg = EnabledConfig();
+    EXPECT_TRUE(IsOpenWorldEncounterEligible(892, cfg));
+    EXPECT_FALSE(IsOpenWorldEncounterEligible(1, cfg));
+
+    cfg.logRaids = false;
+    cfg.logDungeons = false;
+    EXPECT_TRUE(IsOpenWorldEncounterEligible(892, cfg));
+
+    cfg.logWorldBosses = false;
+    EXPECT_FALSE(IsOpenWorldEncounterEligible(892, cfg));
+
+    cfg = EnabledConfig();
+    cfg.worldBossMapIds.erase(892);
+    EXPECT_FALSE(IsOpenWorldEncounterEligible(892, cfg));
+
+    cfg.enabled = false;
+    cfg.worldBossMapIds.insert(892);
+    EXPECT_FALSE(IsOpenWorldEncounterEligible(892, cfg));
+
+    SpatialScope const scope = MakeSpatialScope(100.0f, -200.0f, 50.0f, 1u);
+    EXPECT_TRUE(IsInSpatialScope(scope, 100.0f, -200.0f, 1u));
+    EXPECT_TRUE(IsInSpatialScope(scope, 150.0f, -200.0f, 1u));
+    EXPECT_TRUE(IsInSpatialScope(scope, 130.0f, -160.0f, 3u));
+    EXPECT_FALSE(IsInSpatialScope(scope, 151.0f, -200.0f, 1u));
+    EXPECT_FALSE(IsInSpatialScope(scope, 100.0f, -200.0f, 2u));
+
+    SpatialScope const wildcardPhase = MakeSpatialScope(0.0f, 0.0f, -10.0f, 0u);
+    EXPECT_TRUE(IsInSpatialScope(wildcardPhase, 0.0f, 0.0f, 4u));
+    EXPECT_FALSE(IsInSpatialScope(wildcardPhase, 1.0f, 0.0f, 4u));
 }
 
 TEST(CombatLogEligibility, OpenWorldAndUnlistedMapsAreNotLogged)

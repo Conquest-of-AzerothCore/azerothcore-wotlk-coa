@@ -19,6 +19,7 @@
 #include "ScriptDefines/CombatLogScript.h"
 #include "IntegrationTestFixture.h"
 #include "gtest/gtest.h"
+#include <atomic>
 
 namespace
 {
@@ -29,12 +30,15 @@ namespace
             : CombatLogScript("RecordingCombatLogScript", { COMBATLOGHOOK_ON_DAMAGE, COMBATLOGHOOK_ON_HEAL,
                 COMBATLOGHOOK_ON_AURA, COMBATLOGHOOK_ON_DISPEL, COMBATLOGHOOK_ON_ENERGIZE,
                 COMBATLOGHOOK_ON_ENCOUNTER_STATE, COMBATLOGHOOK_ON_MYTHIC_PLUS_START,
-                COMBATLOGHOOK_ON_MYTHIC_PLUS_END, COMBATLOGHOOK_ON_ABSORB }) { }
+                COMBATLOGHOOK_ON_MYTHIC_PLUS_END, COMBATLOGHOOK_ON_ABSORB,
+                COMBATLOGHOOK_ON_OPEN_WORLD_ENCOUNTER_START, COMBATLOGHOOK_ON_OPEN_WORLD_ENCOUNTER_END }) { }
 
         void OnCombatLogDamage(Map* map, Unit const* source, ObjectGuid sourceGuid, Unit const* /*target*/,
             uint32 spellId, uint32 schoolMask, CombatLogDamageKind kind, uint32 amount, uint32 overkill,
             uint32 absorbed, uint32 resisted, uint32 blocked, bool crit) override
         {
+            if (!active.load(std::memory_order_acquire))
+                return;
             ++damageCalls;
             damageSource = source;
             damageSourceGuid = sourceGuid;
@@ -54,6 +58,8 @@ namespace
             uint32 spellId, bool /*isPeriodic*/, uint32 /*amount*/, uint32 /*overheal*/, uint32 /*absorbed*/,
             bool /*crit*/) override
         {
+            if (!active.load(std::memory_order_acquire))
+                return;
             healSource = source;
             healSourceGuid = sourceGuid;
             healSpellId = spellId;
@@ -62,6 +68,8 @@ namespace
         void OnCombatLogEnergize(Map* /*map*/, Unit const* source, ObjectGuid sourceGuid, Unit const* /*target*/,
             uint32 spellId, uint8 /*powerType*/, uint32 /*amount*/) override
         {
+            if (!active.load(std::memory_order_acquire))
+                return;
             energizeSource = source;
             energizeSourceGuid = sourceGuid;
             energizeSpellId = spellId;
@@ -70,6 +78,8 @@ namespace
         void OnCombatLogAura(Map* /*map*/, Unit const* caster, ObjectGuid casterGuid, Unit const* /*target*/,
             uint32 spellId, CombatLogAuraOp op, uint16 stacks, bool isDebuff) override
         {
+            if (!active.load(std::memory_order_acquire))
+                return;
             auraCaster = caster;
             auraCasterGuid = casterGuid;
             auraSpellId = spellId;
@@ -81,6 +91,8 @@ namespace
         void OnCombatLogDispel(Map* /*map*/, Unit const* /*caster*/, Unit const* /*target*/, uint32 spellId,
             uint32 extraSpellId, CombatLogDispelOp op) override
         {
+            if (!active.load(std::memory_order_acquire))
+                return;
             dispelSpellId = spellId;
             dispelExtraSpellId = extraSpellId;
             dispelOp = op;
@@ -89,6 +101,8 @@ namespace
         void OnCombatLogEncounterState(Map* /*map*/, uint32 encounterId, uint32 bossEntry, char const* bossName,
             uint8 state) override
         {
+            if (!active.load(std::memory_order_acquire))
+                return;
             encounterIdSeen = encounterId;
             encounterBossEntry = bossEntry;
             encounterBossName = bossName;
@@ -98,6 +112,8 @@ namespace
         void OnCombatLogMythicPlusStart(Map* /*map*/, uint32 lfgId, uint32 level,
             std::vector<uint32> const& affixes, uint32 timeLimitMs, uint32 forcesReq) override
         {
+            if (!active.load(std::memory_order_acquire))
+                return;
             mythicLfgId = lfgId;
             mythicLevel = level;
             mythicAffixes = affixes;
@@ -108,6 +124,8 @@ namespace
         void OnCombatLogMythicPlusEnd(Map* /*map*/, bool completed, bool timed, uint32 elapsedMs, uint32 forces,
             uint32 forcesReq) override
         {
+            if (!active.load(std::memory_order_acquire))
+                return;
             mythicCompleted = completed;
             mythicTimed = timed;
             mythicElapsedMs = elapsedMs;
@@ -119,6 +137,8 @@ namespace
             uint32 shieldSpellId, uint32 absorbed, Unit const* attacker, ObjectGuid attackerGuid,
             uint32 attackSpellId) override
         {
+            if (!active.load(std::memory_order_acquire))
+                return;
             ++absorbCalls;
             absorbShieldCaster = shieldCaster;
             absorbShieldCasterGuid = shieldCasterGuid;
@@ -132,8 +152,37 @@ namespace
 
         void OnCombatLogDeath(Map* /*map*/, Unit const* /*victim*/, Unit const* /*killer*/) override
         {
+            if (!active.load(std::memory_order_acquire))
+                return;
             ++deathCalls;
         }
+
+        void OnCombatLogOpenWorldEncounterStart(Map* map, uint32 virtualMapId, Creature const* boss, float centerX,
+            float centerY, float radius) override
+        {
+            if (!active.load(std::memory_order_acquire))
+                return;
+            ++openWorldStartCalls;
+            openWorldMap = map;
+            openWorldVirtualMapId = virtualMapId;
+            openWorldBoss = boss;
+            openWorldCenterX = centerX;
+            openWorldCenterY = centerY;
+            openWorldRadius = radius;
+        }
+
+        void OnCombatLogOpenWorldEncounterEnd(Map* map, uint32 virtualMapId, Creature const* boss, bool kill) override
+        {
+            if (!active.load(std::memory_order_acquire))
+                return;
+            ++openWorldEndCalls;
+            openWorldMap = map;
+            openWorldVirtualMapId = virtualMapId;
+            openWorldBoss = boss;
+            openWorldKill = kill;
+        }
+
+        std::atomic<bool> active{ false };
 
         uint32 damageCalls = 0;
         Map* lastMap = nullptr;
@@ -194,6 +243,16 @@ namespace
         uint32 absorbAttackSpellId = 0;
 
         uint32 deathCalls = 0;
+
+        uint32 openWorldStartCalls = 0;
+        uint32 openWorldEndCalls = 0;
+        Map* openWorldMap = nullptr;
+        uint32 openWorldVirtualMapId = 0;
+        Creature const* openWorldBoss = nullptr;
+        float openWorldCenterX = 0.0f;
+        float openWorldCenterY = 0.0f;
+        float openWorldRadius = 0.0f;
+        bool openWorldKill = false;
     };
 
     RecordingCombatLogScript& Recorder()
@@ -208,7 +267,13 @@ namespace
         void SetUp() override
         {
             IntegrationTestFixture::SetUp();
-            Recorder();
+            Recorder().active.store(true, std::memory_order_release);
+        }
+
+        void TearDown() override
+        {
+            Recorder().active.store(false, std::memory_order_release);
+            IntegrationTestFixture::TearDown();
         }
     };
 }
@@ -380,4 +445,28 @@ TEST_F(CombatLogScriptTest, AbsorbHookForwardsEveryFieldIncludingDepartedCaster)
     EXPECT_EQ(recorder.absorbAttacker, shieldCaster);
     EXPECT_EQ(recorder.absorbAttackerGuid, shieldCasterGuid);
     EXPECT_EQ(recorder.absorbAttackSpellId, 0u);
+}
+
+TEST_F(CombatLogScriptTest, OpenWorldEncounterHooksForwardEveryField)
+{
+    RecordingCombatLogScript& recorder = Recorder();
+    TestCreature* boss = CreateTestCreature(55, 9426000, TEST_FACTION_HOSTILE_TO_ALL);
+    uint32 const startsBefore = recorder.openWorldStartCalls;
+    uint32 const endsBefore = recorder.openWorldEndCalls;
+
+    sScriptMgr->OnCombatLogOpenWorldEncounterStart(GetTestMap(), 892, boss, 6514.18f, -3990.95f, 130.0f);
+    EXPECT_EQ(recorder.openWorldStartCalls, startsBefore + 1);
+    EXPECT_EQ(recorder.openWorldMap, GetTestMap());
+    EXPECT_EQ(recorder.openWorldVirtualMapId, 892u);
+    EXPECT_EQ(recorder.openWorldBoss, boss);
+    EXPECT_FLOAT_EQ(recorder.openWorldCenterX, 6514.18f);
+    EXPECT_FLOAT_EQ(recorder.openWorldCenterY, -3990.95f);
+    EXPECT_FLOAT_EQ(recorder.openWorldRadius, 130.0f);
+
+    sScriptMgr->OnCombatLogOpenWorldEncounterEnd(GetTestMap(), 892, boss, true);
+    EXPECT_EQ(recorder.openWorldEndCalls, endsBefore + 1);
+    EXPECT_EQ(recorder.openWorldMap, GetTestMap());
+    EXPECT_EQ(recorder.openWorldVirtualMapId, 892u);
+    EXPECT_EQ(recorder.openWorldBoss, boss);
+    EXPECT_TRUE(recorder.openWorldKill);
 }
