@@ -57,9 +57,11 @@ triggering engravings.
   single place of the rule. The two proc checks of one event run in sequence on one thread, inside one
   `Unit::GetProcAurasTriggeredOnEvent` loop over one copy of the `ProcEventInfo`, so the draw is kept in a small
   `thread_local` ring keyed by that copy's address, the proc spell, the damage info, the player, the target and the
-  tick's game time: the second check of the event reads the first one's draw, a later event never matches, and
-  map threads never share a slot. The gameplay harness, which reuses one event object, forgets the draws before each
-  trial (`ForgetRunemasterEngravingDraws`).
+  tick's game time: the second check of the event reads the first one's draw, and map threads never share a slot. A
+  later event matches only if it repeats all six keys in the same tick; two events on the same target from the same
+  spell object in one game-time tick can therefore share one draw. The rates and "never both" are unaffected. The
+  gameplay harness, which reuses one event object, forgets the draws before each trial
+  (`ForgetRunemasterEngravingDraws`).
 - "Its own chance" is what the aura rolls alone: the DBC ProcChance with every `SPELLMOD_CHANCE_OF_SUCCESS` (Zenith,
   Master Engraver, the etchings, Flowing Rivers, Earthen Fists), Fire's Expansive Engraver bonus, and Arcane's 5 s
   proc cooldown, applied to the drawn engraving only. A drawn engraving that cannot roll gives nothing for that
@@ -73,8 +75,11 @@ triggering engravings.
 
 ## Consequences
 
-- Each hand's swings and abilities roll only that hand's engraving once; ranged attacks roll none.
-- A spell rolls one engraving: with two engravings, each at half its chance, and never both.
+- Each hand's swings and abilities roll only that hand's engraving once; ranged attacks roll none, which also
+  changes a single-engraving player who makes ranged attacks (they rolled every engraving before).
+- A spell rolls one engraving per damage event, and an event is one target hit: with two engravings, each at half its
+  chance, and never both from one event. An area spell draws once per target, so one cast can trigger different
+  engravings on different targets, as stock weapon enchantments are also rolled per target.
 - Water, Arcane and Earth no longer roll on the other hand's swings, nor twice when both weapons carry them.
   Unequipping one of two Water weapons no longer removes the other weapon's Water proc.
 - Regression: `apps/coa-gameplay-test/scenarios/runemaster-engraving-own-hand-15349.json` (`aura_proc_rate` gained
