@@ -465,6 +465,11 @@ bool IsRangerToxicDart(uint32 spellId)
     return spellId == 807237 || IsSpellInRange(spellId, 807324, 807330);
 }
 
+bool IsRangerPrecisionShot(uint32 spellId)
+{
+    return spellId == 500075 || IsSpellInRange(spellId, 572108, 572113);
+}
+
 void ApplyRangerEludeExitEffects(Player* player, bool removedByDeath)
 {
     if (!player || player->getClass() != CLASS_RANGER || removedByDeath || !player->IsAlive() ||
@@ -797,7 +802,7 @@ void ApplyRangerOffensiveSpellContracts(SpellInfo* spellInfo)
         return;
 
     bool const toxicDart = IsRangerToxicDart(spellInfo->Id);
-    bool const precisionShot = spellInfo->Id == 500075 || IsSpellInRange(spellInfo->Id, 572108, 572113);
+    bool const precisionShot = IsRangerPrecisionShot(spellInfo->Id);
     if (toxicDart || precisionShot)
     {
         SpellEffectInfo const& damage = spellInfo->Effects[EFFECT_0];
@@ -807,17 +812,20 @@ void ApplyRangerOffensiveSpellContracts(SpellInfo* spellInfo)
         SpellEffectInfo& helper = spellInfo->Effects[EFFECT_1];
         if (!expectedDamage || spellInfo->DmgClass != SPELL_DAMAGE_CLASS_RANGED ||
             (toxicDart && (helper.Effect != SPELL_EFFECT_TRIGGER_SPELL ||
-                (helper.TriggerSpell != 681293 && helper.TriggerSpell != 807821))))
+                (helper.TriggerSpell != 681293 && helper.TriggerSpell != 807821))) ||
+            (precisionShot && spellInfo->Effects[EFFECT_2].Effect != SPELL_EFFECT_APPLY_AURA))
         {
             LOG_ERROR("coa", "Skipped unexpected Ranger offensive spell {}", spellInfo->Id);
             return;
         }
 
-        spellInfo->AttributesEx &= ~SPELL_ATTR1_ALLOW_WHILE_STEALTHED;
         if (toxicDart)
         {
+            spellInfo->AttributesEx &= ~SPELL_ATTR1_ALLOW_WHILE_STEALTHED;
             helper.TriggerSpell = 807821;
         }
+        else
+            spellInfo->Effects[EFFECT_2].ChainTarget = 0;
     }
 
     if (spellInfo->Id == 570017)
@@ -1470,7 +1478,15 @@ void HandleAscensionClassMechanicsCast(Spell* spell)
             player->CastSpell(target, 281295, true);
     }
     if (player->getClass() == CLASS_RANGER)
+    {
         HandleRangerAdvantageCast(spell, player);
+        if (IsRangerPrecisionShot(info->Id) &&
+            !spell->HasTriggeredCastFlag(TRIGGERED_IGNORE_AURA_INTERRUPT_FLAGS))
+        {
+            player->RemoveAurasWithInterruptFlags(AURA_INTERRUPT_FLAG_CAST, 0, false, info);
+            player->RemoveAurasWithInterruptFlags(AURA_INTERRUPT_FLAG_SPELL_ATTACK, 0, false, info);
+        }
+    }
 
     if (player->getClass() == CLASS_RANGER &&
         info->CasterAuraSpell == SPELL_RANGER_ADVANTAGE)
