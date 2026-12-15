@@ -5,6 +5,7 @@
 #include "ScriptMgr.h"
 #include "IntegrationTestFixture.h"
 
+#include <algorithm>
 #include <atomic>
 #include <memory>
 #include <mutex>
@@ -87,6 +88,8 @@ private:
 class ScopedCreature final : public TestCreature
 {
 public:
+    ~ScopedCreature() override { m_creatureInfo = nullptr; }
+
     void Configure(Map* map, ObjectGuid::LowType guidLow, uint32 entry, std::string const& name, uint32 typeFlags,
         uint32 rank, float x, float y, uint32 phaseMask = 1)
     {
@@ -170,8 +173,6 @@ protected:
         {
             if (GetTestMap())
                 GetTestMap()->GetObjectsStore().Remove<Creature>(creature->GetGUID());
-            if (creature->IsInWorld())
-                creature->RemoveFromWorld();
         }
         _creatures.clear();
 
@@ -258,6 +259,7 @@ TEST_F(CombatLogCollectorTest, OpenWorldLifecycleSurrenderAndConsecutivePulls)
     TestPlayer* farPlayer = SpawnPlayer(1002, "FarBystander", HOME_X + 400.0f, HOME_Y, 1, true);
     ScopedCreature* boss = SpawnBoss(2001, NPC_GREENCH_ENTRY, "The Abominable Greench", HOME_X, HOME_Y);
 
+    boss->SetUnitFlag(UNIT_FLAG_IN_COMBAT);
     sScriptMgr->OnCombatLogOpenWorldEncounterStart(map, GREENCH_VIRTUAL_MAP, boss, HOME_X, HOME_Y, ENCOUNTER_RADIUS);
     EXPECT_TRUE(map->IsCombatLoggingEnabled());
     EXPECT_EQ(PendingMapUpdates(), 1);
@@ -271,8 +273,8 @@ TEST_F(CombatLogCollectorTest, OpenWorldLifecycleSurrenderAndConsecutivePulls)
     EXPECT_TRUE(map->IsCombatLoggingEnabled());
     EXPECT_EQ(Streams().size(), 1u);
 
-    boss->SetUnitFlag(UNIT_FLAG_IN_COMBAT);
     boss->SetHealth(1000);
+    boss->RemoveUnitFlag(UNIT_FLAG_IN_COMBAT);
     sScriptMgr->OnCombatLogOpenWorldEncounterEnd(map, GREENCH_VIRTUAL_MAP, boss, true);
     EXPECT_FALSE(map->IsCombatLoggingEnabled());
     EXPECT_EQ(PendingMapUpdates(), 0);
@@ -309,6 +311,10 @@ TEST_F(CombatLogCollectorTest, OpenWorldLifecycleSurrenderAndConsecutivePulls)
     EXPECT_EQ(ends[0].encounterId, NPC_GREENCH_ENTRY);
     EXPECT_EQ(ends[0].entry, std::optional<uint32>(NPC_GREENCH_ENTRY));
     EXPECT_TRUE(ends[0].kill);
+
+    auto const endTime = first->FirstTimeOf<EncounterEndEvent>();
+    ASSERT_TRUE(endTime.has_value());
+    EXPECT_GE(*endTime, *startTime);
 
     auto const rosters = first->EventsOf<RosterEvent>();
     EXPECT_EQ(rosters.size(), 1u);
@@ -347,6 +353,12 @@ TEST_F(CombatLogCollectorTest, OpenWorldLifecycleSurrenderAndConsecutivePulls)
     ASSERT_EQ(Streams().size(), 2u);
     std::shared_ptr<CapturedStream> second = Streams().at(1);
     EXPECT_NE(second->meta.uid, first->meta.uid);
+    auto const secondStarts = second->EventsOf<EncounterStartEvent>();
+    ASSERT_EQ(secondStarts.size(), 1u);
+    auto const secondStartTime = second->FirstTimeOf<EncounterStartEvent>();
+    auto const secondEndTime = second->FirstTimeOf<EncounterEndEvent>();
+    ASSERT_TRUE(secondStartTime.has_value() && secondEndTime.has_value());
+    EXPECT_GE(*secondEndTime, *secondStartTime);
     auto const secondEnds = second->EventsOf<EncounterEndEvent>();
     ASSERT_EQ(secondEnds.size(), 1u);
     EXPECT_FALSE(secondEnds[0].kill);
@@ -520,7 +532,10 @@ TEST_F(CombatLogCollectorTest, FailingEncounterStartPushAndNonRank3BossAndReplac
     ScopedCreature* regularBoss = SpawnBoss(2040, 9426050, "Rank0EventBoss", HOME_X, HOME_Y, 0, 0, 1);
     ScopedCreature* secondBoss = SpawnBoss(2041, NPC_GREENCH_ENTRY, "Greench", HOME_X, HOME_Y);
 
-    // 1. Failing Push(EncounterStartEvent) immediately retires without leaking _pendingMapUpdates or map logging.
+    // 1. Failing Push(EncounterStartEvent) discards unconditionally even with MinSignificantEvents = 0.
+    Config zeroMinSig = BaseConfig();
+    zeroMinSig.minSignificantEvents = 0;
+    ApplyConfig(zeroMinSig);
     InstallRecordingFactory(true);
     sScriptMgr->OnCombatLogOpenWorldEncounterStart(map, GREENCH_VIRTUAL_MAP, regularBoss, HOME_X, HOME_Y,
         ENCOUNTER_RADIUS);
@@ -534,6 +549,7 @@ TEST_F(CombatLogCollectorTest, FailingEncounterStartPushAndNonRank3BossAndReplac
     }
 
     // 2. Non-rank-3 creature still receives boss = true when passed as the open-world encounter boss.
+    ApplyConfig(BaseConfig());
     InstallRecordingFactory(false);
     sScriptMgr->OnCombatLogOpenWorldEncounterStart(map, GREENCH_VIRTUAL_MAP, regularBoss, HOME_X, HOME_Y,
         ENCOUNTER_RADIUS);

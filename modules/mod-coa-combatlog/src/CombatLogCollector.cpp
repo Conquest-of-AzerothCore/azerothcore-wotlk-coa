@@ -301,7 +301,8 @@ namespace
         std::vector<uint64> encounterBossGuids;
         UnitStateTracker unitStates;
         int64 lastStateSampleMs = 0;
-        int64 lastOpenWorldLivenessMs = 0;
+        int64 openWorldStartMs = 0;
+        std::optional<std::chrono::steady_clock::time_point> lastOpenWorldLivenessAt;
         std::atomic<bool> needsMapUpdates{ false };
         std::unordered_map<uint64, RosterRecord> roster;
         std::unordered_map<uint32, EncounterIdentity> encounters;
@@ -862,6 +863,7 @@ namespace
                 if (state->Push(now, EncounterStartEvent{ state->openWorldBossEntry, state->openWorldBossEntry,
                     state->openWorldBossName }))
                 {
+                    state->openWorldStartMs = now;
                     ++state->significantEvents;
                     MutatePending(*state, [](InstanceState& s) { s.openWorldEncounterOpen = true; });
                     state->BeginUnitStates(map, now, StateSampleIntervalMs(), false);
@@ -871,7 +873,7 @@ namespace
                     pushFailed = true;
             }
             if (pushFailed)
-                RetireImpl(state, EndReason::Destroy, true, nullptr, false);
+                RetireImpl(state, EndReason::Destroy, true, nullptr, false, true);
         }
 
         void EndOpenWorldEncounter(Map* map, uint32 virtualMapId, Creature const* boss, bool kill)
@@ -1007,13 +1009,17 @@ namespace
                     ClearPendingLocked(*state);
                     return;
                 }
-                if (state->scopedOpenWorld && state->openWorldEncounterOpen &&
-                    now - state->lastOpenWorldLivenessMs >= OPEN_WORLD_LIVENESS_INTERVAL_MS)
+                if (state->scopedOpenWorld && state->openWorldEncounterOpen)
                 {
-                    state->lastOpenWorldLivenessMs = now;
-                    Creature const* boss = map->GetCreature(ObjectGuid(state->openWorldBossGuid));
-                    if (!boss || !boss->IsInWorld())
-                        retireStaleOpenWorld = true;
+                    auto const steadyNow = std::chrono::steady_clock::now();
+                    if (!state->lastOpenWorldLivenessAt || steadyNow - *state->lastOpenWorldLivenessAt >=
+                        std::chrono::milliseconds(OPEN_WORLD_LIVENESS_INTERVAL_MS))
+                    {
+                        state->lastOpenWorldLivenessAt = steadyNow;
+                        Creature const* boss = map->GetCreature(ObjectGuid(state->openWorldBossGuid));
+                        if (!boss || !boss->IsInWorld())
+                            retireStaleOpenWorld = true;
+                    }
                 }
                 if (!retireStaleOpenWorld)
                 {
@@ -1183,7 +1189,8 @@ namespace
             RetireImpl(state, reason, unregister, nullptr, false);
         }
 
-        void RetireImpl(StatePtr const& state, EndReason reason, bool unregister, Map* openWorldMap, bool openWorldKill)
+        void RetireImpl(StatePtr const& state, EndReason reason, bool unregister, Map* openWorldMap, bool openWorldKill,
+            bool forceDiscard = false)
         {
             std::unique_ptr<ICombatLogSink> sink;
             uint64 significantEvents = 0;
@@ -1196,7 +1203,7 @@ namespace
                 {
                     if (openWorldMap && state->openWorldEncounterOpen)
                     {
-                        int64 const now = NowMs();
+                        int64 const now = std::max(NowMs(), state->openWorldStartMs);
                         state->SampleUnitStates(openWorldMap, now, StateSampleIntervalMs());
                         state->Push(now, EncounterEndEvent{ state->openWorldBossEntry, state->openWorldBossEntry,
                             state->openWorldBossName, openWorldKill });
@@ -1220,7 +1227,7 @@ namespace
             if (unregister)
                 UnregisterIfCurrent(state);
             if (retiredHere && sink)
-                sink->Close(reason, significantEvents < GetConfig()->minSignificantEvents);
+                sink->Close(reason, forceDiscard || significantEvents < GetConfig()->minSignificantEvents);
         }
 
         template<class Fn>
