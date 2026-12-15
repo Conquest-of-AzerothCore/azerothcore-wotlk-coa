@@ -18,7 +18,7 @@ to 1658.
 | [0008](0008-pyromancer-reborn-from-ash-self-resurrect-flat-amounts.md) | Reborn from Ash on self restores the flat health and mana | accepted; server fix F6 (Q-py-4 A) |
 | [0009](0009-pyromancer-destroyers-maw-cannot-be-resisted.md) | Destroyer's Maw cannot be resisted | accepted; server fix F7 |
 | [0010](0010-pyromancer-draconic-tempest-extends-blaze-once.md) | Draconic Tempest extends Blaze once per hit | accepted; server fix F8 |
-| [0011](0011-pyromancer-death-from-above-ground-damage-ends-with-soar.md) | Death From Above ground damage ends with Soar | accepted; server fix F9 |
+| [0011](0011-pyromancer-death-from-above-ground-damage-ends-with-soar.md) | Death From Above ground damage ends with Soar | accepted; server fix F9 (areas outlive Soar since 0055) |
 | [0012](0012-pyromancer-legacy-of-ragnaros-class-owns-the-charges.md) | Legacy of Ragnaros: the class owns the three charges | accepted; server fix F11 |
 | [0013](0013-pyromancer-shielded-by-flames-counts-the-whole-heal.md) | Shielded by Flames counts the whole critical heal | accepted; server fix F12 |
 | [0014](0014-pyromancer-lifebinders-fire-embers-only.md) | Lifebinder's Fire stacks only when an Ember is generated | accepted; server fix F14 |
@@ -43,7 +43,7 @@ to 1658.
 | [0033](0033-pyromancer-burning-crescendo-reaches-the-phoenix-egg-only.md) | Burning Crescendo reaches the Phoenix Egg only | accepted; server fix F33 |
 | [0034](0034-pyromancer-fueling-the-fire-belongs-to-the-summon-owner.md) | Fueling the Fire belongs to the summon's owner | accepted; server fix F34 |
 | [0035](0035-pyromancer-supernova-holds-its-channel-on-a-lone-immune-or-resistant-enemy.md) | Supernova holds its channel on a lone immune or resistant enemy | accepted; server fix F35 |
-| [0036](0036-pyromancer-dormant-phoenix-heal-is-never-critical.md) | Dormant Phoenix heal is never critical | accepted; server fix F36 |
+| [0036](0036-pyromancer-dormant-phoenix-heal-is-never-critical.md) | Dormant Phoenix heal is never critical | accepted; server fix F36 (the Phoenix casts 706856 since 0054) |
 | [0037](0037-pyromancer-flame-step-hits-once-at-the-cast-in-its-dbc-cone.md) | Flame Step hits once, at the cast, in its DBC cone | accepted; server fix F37 |
 | [0038](0038-pyromancer-shielded-by-flames-spirit-share.md) | Shielded by Flames adds 30% of the caster's Spirit | accepted; server fix F18 (Q-py-7 A) |
 | [0039](0039-pyromancer-an-ember-generated-at-the-cap-still-counts.md) | An Ember generated at the cap still counts | accepted; server fix F39 |
@@ -54,6 +54,16 @@ to 1658.
 | [0044](0044-pyromancer-phoenix-egg-heal-keeps-its-period-while-dormant.md) | Phoenix Egg heal keeps its period while dormant | accepted; server fix F44 |
 | [0045](0045-pyromancer-draconic-invocation-embers-are-not-generated-embers.md) | Draconic Invocation's Embers are not generated Embers | accepted; server fix F45 (Q-py-11 A) |
 | [0046](0046-pyromancer-fired-up-and-arsonist-reach-every-ember-spender.md) | Fired Up! and Arsonist reach every Ember spender | accepted; server fix F46 (Q-py-12 A) |
+| [0047](0047-pyromancer-inferno-counts-the-whole-critical-heal.md) | Inferno counts the whole critical heal | accepted; issue #15772 |
+| [0048](0048-pyromancer-scorched-reaches-the-ignis-ultimatus-hit.md) | Scorched reaches the Ignis Ultimatus hit | accepted; issue #15694 |
+| [0049](0049-pyromancer-flame-step-surges-the-swim-speed-in-water.md) | Flame Step surges the swim speed in water | accepted; issue #13794 |
+| [0050](0050-pyromancer-aspect-of-time-copies-flames-of-neltharion-with-504751.md) | Aspect of Time copies Flames of Neltharion with 504751 | accepted; issue #15198 |
+| [0051](0051-pyromancer-fiery-passion-spreads-from-a-killed-target.md) | Fiery Passion spreads from a killed target | accepted; issue #15668 (owner ruling 2026-12-15) |
+| [0052](0052-pyromancer-fiery-passion-spreads-to-the-enemy-that-needs-it-most.md) | Fiery Passion spreads to the enemy that needs it most | accepted; issue #15671 (owner ruling 2026-12-15) |
+| [0053](0053-pyromancer-draconic-aspect-survives-mounting.md) | Draconic Aspect survives mounting | accepted; issue #13827 (owner ruling 2026-12-15) |
+| [0054](0054-pyromancer-kaels-command-dormancy-is-707060-on-the-phoenix-which-casts-its-heals.md) | Kael's Command dormancy is 707060 on the Phoenix, which casts its heals | accepted; issue #10224 (owner ruling 2026-12-15) |
+| [0055](0055-pyromancer-death-from-above-flies-forward-and-soar-ends-at-landing.md) | Death From Above flies forward and Soar ends at landing | accepted; issue #14407 (owner ruling 2026-12-15) |
+| [0056](0056-pyromancer-explode-returns-to-the-bar-before-the-echo-ranks-are-forgotten.md) | Explode returns to the bar before the Echo ranks are forgotten | accepted; issue #7120 (regression since #11283) |
 
 ## Count of record
 

@@ -1,0 +1,263 @@
+{
+  "schema": 1,
+  "name": "Pyromancer: Flame Step dashes a swimming caster with a swim speed surge (#13794)",
+  "contract": [
+    "Flame Step 801911 reads 'Dash $801929a1 yds in the direction you're moving' with no exception for water (801929",
+    "effect 0 SpellRadius 9 = 20 yd). A moving caster is carried by a speed surge to the dash's 35 yd/s for 20 / 35 s",
+    "(about 571 ms) instead of a forced spline (#6527). The surge raised only the run speed, so a swimming caster,",
+    "who moves at swim speed, was not carried at all. The surge now uses the swim speed while the caster swims.",
+    "Control on dry land: a caster moving forward reaches a run speed rate of 5.0, the swim speed rate stays, and",
+    "both are back afterwards. Discriminating in water: the caster stands in liquid terrain at the",
+    "depth of the existing water fixture (felsworn-sunder-water-5972), and an ordinary movement heartbeat with",
+    "MOVEMENTFLAG_SWIMMING and MOVEMENTFLAG_FORWARD marks them as swimming forward; Flame Step raises the swim speed",
+    "rate to about 7.41, leaves the run speed rate alone, and restores the swim speed rate once the",
+    "surge ends. Before the fix the swim speed rate stayed and the run speed rate rose. Limit: a socketless session",
+    "has no client to move the character, so the scenario reads the speed rates the client is sent, not a distance",
+    "travelled (as pyromancer-flame-step-dash-movement does on land)."
+  ],
+  "timeout_ms": 90000,
+  "location": {
+    "map": 0,
+    "x": -8917.41,
+    "y": -115.853,
+    "z": 82.3711,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "pyro",
+      "race": 1,
+      "class": 24,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let spawn AI and level scaling settle",
+      "ms": 5000
+    },
+    {
+      "action": "learn",
+      "actor": "pyro",
+      "spell": 801911
+    },
+    {
+      "action": "learn",
+      "actor": "pyro",
+      "spell": 801929
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Pyromancer knows Flame Step",
+      "actor": "pyro",
+      "metric": "knows_spell",
+      "spell": 801911,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the caster is on dry land",
+      "actor": "pyro",
+      "metric": "terrain_in_water",
+      "equals": 0
+    },
+    {
+      "action": "snapshot",
+      "label": "Baseline run speed rate",
+      "actor": "pyro",
+      "metric": "run_speed_rate",
+      "save_as": "run0"
+    },
+    {
+      "action": "snapshot",
+      "label": "Baseline swim speed rate",
+      "actor": "pyro",
+      "metric": "swim_speed_rate",
+      "save_as": "swim0"
+    },
+    {
+      "action": "set_moving",
+      "label": "Move forward on dry land",
+      "actor": "pyro",
+      "enabled": true
+    },
+    {
+      "action": "cast",
+      "label": "CONTROL: Flame Step while running",
+      "actor": "pyro",
+      "spell": 801911
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: a running caster gets a run speed surge",
+      "actor": "pyro",
+      "metric": "run_speed_rate",
+      "min": 4.95,
+      "max": 5.05,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: a running caster's swim speed rate is unchanged",
+      "actor": "pyro",
+      "metric": "swim_speed_rate",
+      "relative_to": "swim0",
+      "min": -0.05,
+      "max": 0.05
+    },
+    {
+      "action": "wait",
+      "label": "Let the surge run out",
+      "ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the run speed rate is restored",
+      "actor": "pyro",
+      "metric": "run_speed_rate",
+      "relative_to": "run0",
+      "min": -0.05,
+      "max": 0.05
+    },
+    {
+      "action": "set_moving",
+      "label": "Stop moving",
+      "actor": "pyro",
+      "enabled": false
+    },
+    {
+      "action": "teleport",
+      "label": "Enter deep water",
+      "actor": "pyro",
+      "map": 0,
+      "x": -10650,
+      "y": 2200,
+      "z": -3,
+      "o": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the caster is in liquid terrain",
+      "actor": "pyro",
+      "metric": "terrain_in_water",
+      "equals": 1
+    },
+    {
+      "action": "client_packet",
+      "label": "Movement heartbeat swimming forward (MOVEMENTFLAG_SWIMMING | MOVEMENTFLAG_FORWARD)",
+      "actor": "pyro",
+      "opcode": 238,
+      "consumed": false,
+      "fields": [
+        {
+          "packed_actor_guid": "pyro"
+        },
+        {
+          "u32": 2097153
+        },
+        {
+          "u8": 0
+        },
+        {
+          "u8": 0
+        },
+        {
+          "u32": 0
+        },
+        {
+          "u32": 3324405760
+        },
+        {
+          "u32": 1158250496
+        },
+        {
+          "u32": 3225419776
+        },
+        {
+          "u32": 0
+        },
+        {
+          "u32": 0
+        },
+        {
+          "u32": 0
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the movement marks the caster as swimming",
+      "actor": "pyro",
+      "metric": "in_water",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the caster is moving",
+      "actor": "pyro",
+      "metric": "moving",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the swim speed rate is back at its baseline",
+      "actor": "pyro",
+      "metric": "swim_speed_rate",
+      "relative_to": "swim0",
+      "min": -0.05,
+      "max": 0.05
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "pyro",
+      "spell": 801911
+    },
+    {
+      "action": "cast",
+      "label": "Flame Step while swimming forward",
+      "actor": "pyro",
+      "spell": 801911
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Flame Step is accepted in water",
+      "actor": "pyro",
+      "metric": "cast_failure",
+      "spell": 801911,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "A swimming caster gets a swim speed surge",
+      "actor": "pyro",
+      "metric": "swim_speed_rate",
+      "min": 7.36,
+      "max": 7.46,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "A swimming caster's run speed rate is not surged",
+      "actor": "pyro",
+      "metric": "run_speed_rate",
+      "relative_to": "run0",
+      "min": -0.05,
+      "max": 0.05
+    },
+    {
+      "action": "wait",
+      "label": "Let the surge run out",
+      "ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "The swim speed rate is restored after the dash",
+      "actor": "pyro",
+      "metric": "swim_speed_rate",
+      "relative_to": "swim0",
+      "min": -0.05,
+      "max": 0.05
+    }
+  ]
+}

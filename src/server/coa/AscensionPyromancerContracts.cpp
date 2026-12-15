@@ -17,6 +17,8 @@ void ApplyContracts(SpellInfo* info)
         return;
     if ((info->Id == 680369 || info->Id == 280586) && info->Effects[EFFECT_1].IsAura(SPELL_AURA_MOD_ROOT))
         info->AttributesCu &= ~SPELL_ATTR0_CU_NEGATIVE;
+    if (info->Id == DeathFromAboveSoar)
+        info->AttributesCu |= SPELL_ATTR0_CU_AURA_CANNOT_BE_SAVED;
     if (info->Id == 900755)
     {
         info->DurationEntry = sSpellDurationStore.LookupEntry(21);
@@ -68,9 +70,9 @@ void ApplyContracts(SpellInfo* info)
                 SpellImplicitTargetInfo(helpful ? TARGET_UNIT_TARGET_ALLY : TARGET_UNIT_TARGET_ENEMY);
             info->Effects[0].TargetB = SpellImplicitTargetInfo();
         }
-    if (id == 503864)
+    if (id == 503864 || id == 504751)
         info->Effects[0].Effect = SPELL_EFFECT_SCHOOL_DAMAGE;
-    if (id == 520868)
+    if (id == 520868 || id == DeathFromAbove)
         info->Effects[0].Effect = SPELL_EFFECT_DUMMY;
     if (id == 572806)
         info->Effects[1].Effect = info->Effects[2].Effect = 0;
@@ -367,6 +369,8 @@ class pyromancer_scaling : public UnitScript
             application->GetBase()->GetId() == DeathFromAboveSoar &&
             application->GetBase()->GetCasterGUID() == unit->GetGUID())
             unit->RemoveDynObject(DeathFromAboveGround);
+        if (unit && application && mode == AURA_REMOVE_BY_DEATH)
+            RememberFallenEffect(Owner(application->GetBase()->GetCaster()), unit, application->GetBase());
     }
     void OnPeriodicDamageResult(Unit*, Unit* caster, uint32 damage, SpellInfo const* info) override
     {

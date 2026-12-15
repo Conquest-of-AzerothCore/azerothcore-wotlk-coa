@@ -4,7 +4,8 @@
   "contract": [
     "Independent current Draconic tree and CharacterAdvancement29857 assign520937 the Explode-to-Echo conversion; Incineration38 must not acquire its ranks. Use normal specialization and native Book purchases, with no direct Echo learn.",
     "The reported level57 rank567589 belongs to the same Draconic family as the first book offer803407. A missing book row and a refused purchase must preserve money and spellbook; Draconic39 must still grant its normally converted ranks.",
-    "Use the canonical ten Echo ranks shared with the native Pyromancer handler. All ranks must be absent from Incineration offers, including the reported rank and the level60 rank. Draconic keeps its existing conversion and level cap; the ordinary Book purchase supplies Explode when it was not acquired at character creation. No Echo or conversion talent is directly learned by the fixture."
+    "Use the canonical ten Echo ranks shared with the native Pyromancer handler. All ranks must be absent from Incineration offers, including the reported rank and the level60 rank. Draconic keeps its existing conversion and level cap; the ordinary Book purchase supplies Explode when it was not acquired at character creation. No Echo or conversion talent is directly learned by the fixture.",
+    "A specialization switch dismisses every controlled summon, the Book included (#14471), so the Book is summoned again after each switch before it is opened. Book of Descension 97930 shares the 1.5 s global cooldown (StartRecoveryCategory 133, StartRecoveryTime 1500), so the summon waits it out first."
   ],
   "timeout_ms": 90000,
   "players": [
@@ -272,6 +273,34 @@
       "equals": 800792,
       "within_ms": 1000,
       "label": "Incineration restores ordinary Explode"
+    },
+    {
+      "action": "assert",
+      "label": "#14471: the specialization switch dismissed the Book",
+      "actor": "pyro",
+      "metric": "owned_creature_count",
+      "entry": 75115,
+      "equals": 0,
+      "within_ms": 2000
+    },
+    {
+      "action": "wait",
+      "label": "Let the global cooldown pass",
+      "ms": 1600
+    },
+    {
+      "action": "cast",
+      "label": "Summon the Book again",
+      "actor": "pyro",
+      "spell": 97930
+    },
+    {
+      "action": "assert",
+      "actor": "pyro",
+      "metric": "owned_creature_count",
+      "entry": 75115,
+      "equals": 1,
+      "within_ms": 5000
     },
     {
       "action": "gossip_hello",

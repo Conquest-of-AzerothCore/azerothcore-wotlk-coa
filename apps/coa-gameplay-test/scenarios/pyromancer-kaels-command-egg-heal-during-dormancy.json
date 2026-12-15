@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "Pyromancer: the Phoenix Egg heal keeps its period while the Phoenix is dormant (lane F44)",
-  "contract": "Lane F44 (mentor M-2i-9): Kael's Command 800816 reads \"While dormant, it radiates healing ... every $707060t2 sec\" and is silent on the Phoenix Egg heal. Live (mentor's parse): in 83 of 84 dormant windows the same source also casts the Phoenix Egg heal 707110 on its own period, and in 73 of 73 windows with one Phoenix and at least five egg heals around the command the egg intervals stay within 0.4 s of the window's median. The Phoenix AI served both heals from one timer and suspended 707110 for the five dormant heals. It now keeps two timers: 707110 on the period read at the summon (ADR 0040), never rescheduled by Kael's Command, and the five dormant heals 706856 on 707060's amplitude (ADR 0032, 0036). Fixture: level 60 Pyromancer without haste (Heat, Ember and Flamecasting cleared, cast speed multiplier 1.00) and no Burning Crescendo, so the egg period is 5000 ms (712290 amplitude); a grouped ally at 1000 of 100000 health stays damaged. Command one second after the first egg heal: no 706856 by 1.5 s, one by 2.7 s, four by 9.3 s with at least one 707110 between 2.7 s and 9.3 s (an 8 s span of dormant heals against a 5 s period), five by 11 s, still five at 13.5 s, dormant heals 2000 ms apart (+-150 ms); every gap between consecutive 707110 heals since the Egg cast, the ones across the command included, is 5000 ms (+-150 ms, as ADR 0040).",
+  "contract": "Lane F44 (mentor M-2i-9): Kael's Command 800816 reads \"While dormant, it radiates healing ... every $707060t2 sec\" and is silent on the Phoenix Egg heal. Live (mentor's parse): in 83 of 84 dormant windows the same source also casts the Phoenix Egg heal 707110 on its own period, and in 73 of 73 windows with one Phoenix and at least five egg heals around the command the egg intervals stay within 0.4 s of the window's median. The Phoenix AI served both heals from one timer and suspended 707110 for the five dormant heals. It now keeps two timers: 707110 on the period read at the summon (ADR 0040), never rescheduled by Kael's Command, and the five dormant heals 706856 on 707060's amplitude (ADR 0032, 0036). Since #10224 (owner ruling 2026-12-15, Pyromancer ADR 0054) the Phoenix casts the dormant heals 706856, as in the live logs, while the player still casts 707110: the 706856 counts read the heals of creature 50258 (caster_entry), and their spacing is read from the Phoenix's recorded casts on the ally (encounter timeline on the Phoenix, source_entry 50258), the player's event stream holding only the player's own heals. Fixture: level 60 Pyromancer without haste (Heat, Ember and Flamecasting cleared, cast speed multiplier 1.00) and no Burning Crescendo, so the egg period is 5000 ms (712290 amplitude); a grouped ally at 1000 of 100000 health stays damaged. Command one second after the first egg heal: no 706856 by 1.5 s, one by 2.7 s, four by 9.3 s with at least one 707110 between 2.7 s and 9.3 s (an 8 s span of dormant heals against a 5 s period), five by 11 s, still five at 13.5 s, dormant heals 2000 ms apart (+-150 ms); every gap between consecutive 707110 heals since the Egg cast, the ones across the command included, is 5000 ms (+-150 ms, as ADR 0040).",
   "timeout_ms": 90000,
   "players": [
     {
@@ -119,6 +119,7 @@
       "actor": "caster",
       "metric": "spell_heal_count",
       "spell": 706856,
+      "caster_entry": 50258,
       "target": "ally",
       "save_as": "dormant0"
     },
@@ -129,6 +130,13 @@
       "spell": 707110,
       "target": "ally",
       "save_as": "egg0"
+    },
+    {
+      "action": "encounter_start",
+      "label": "Record the Phoenix's casts",
+      "actor": "caster",
+      "boss_entry": 50258,
+      "radius": 30
     },
     {
       "action": "cast",
@@ -147,6 +155,7 @@
       "actor": "caster",
       "metric": "spell_heal_count",
       "spell": 706856,
+      "caster_entry": 50258,
       "target": "ally",
       "relative_to": "dormant0",
       "equals": 0
@@ -161,6 +170,7 @@
       "actor": "caster",
       "metric": "spell_heal_count",
       "spell": 706856,
+      "caster_entry": 50258,
       "target": "ally",
       "relative_to": "dormant0",
       "equals": 1
@@ -184,6 +194,7 @@
       "actor": "caster",
       "metric": "spell_heal_count",
       "spell": 706856,
+      "caster_entry": 50258,
       "target": "ally",
       "relative_to": "dormant0",
       "equals": 4
@@ -208,6 +219,7 @@
       "actor": "caster",
       "metric": "spell_heal_count",
       "spell": 706856,
+      "caster_entry": 50258,
       "target": "ally",
       "relative_to": "dormant0",
       "equals": 5
@@ -222,6 +234,7 @@
       "actor": "caster",
       "metric": "spell_heal_count",
       "spell": 706856,
+      "caster_entry": 50258,
       "target": "ally",
       "relative_to": "dormant0",
       "equals": 5
@@ -230,11 +243,13 @@
       "action": "assert",
       "label": "Dormant heals 2000 ms apart",
       "actor": "caster",
-      "metric": "event_interval_median_ms",
-      "stream": "spell_heal",
+      "metric": "timeline_interval_median_ms",
+      "event": "cast",
       "spell": 706856,
-      "target": "ally",
-      "since_spell": 800816,
+      "source_entry": 50258,
+      "target_actors": [
+        "ally"
+      ],
       "min": 1850,
       "max": 2150
     },

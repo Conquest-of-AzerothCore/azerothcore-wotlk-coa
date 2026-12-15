@@ -1,0 +1,230 @@
+{
+  "schema": 1,
+  "name": "Pyromancer: Flames of the Firelord grants Eruption without touching its cooldown (#15691)",
+  "contract": [
+    "Characterization for #15691 (the report says a talent-granted Eruption resets or starts the Eruption cooldown).",
+    "Flames of the Firelord 538441 (Spell.dbc /srv/coa/server-data/dbc): 'Your periodic damage dealt now has a $h%",
+    "chance to grant you Eruption for $/1000;538442s1 sec.' (ProcChance 5, 538442 = 5000 ms). Eruption 800103 has a",
+    "120000 ms RecoveryTime. The text grants the buff and says nothing about the ability's cooldown. The class event",
+    "handler casts 800103 on the caster with TRIGGERED_FULL_MASK, which skips the spell and category cooldown, so the",
+    "server should neither start nor clear the Eruption cooldown. A SPELLMOD_CHANCE_OF_SUCCESS mutant of +2000% on",
+    "538441 raises the 5% roll to 105% (no coin flip); the instant Blaze 572160 ticks at once on the dummy. Arm 1,",
+    "Eruption ready: the granted Eruption appears, the server cooldown of 800103 stays 0 and the session receives no",
+    "SMSG_SPELL_COOLDOWN for it. Arm 2, Eruption on cooldown: a real cast starts its 120000 ms cooldown, the buff is",
+    "removed, 5 s later the granted Eruption appears, and the remaining cooldown is neither cleared nor restarted (it",
+    "only runs down, by less than 4 s, between the snapshot and the read). This reads the server state only: what",
+    "the client shows on the action button after the triggered SMSG_SPELL_GO is not covered."
+  ],
+  "timeout_ms": 90000,
+  "players": [
+    {
+      "id": "pyro",
+      "race": 1,
+      "class": 24,
+      "level": 60,
+      "spell_hit_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "dummy",
+      "owner": "pyro",
+      "entry": 36,
+      "level": 60,
+      "health": 10000000,
+      "distance": 10
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let spawn AI and level scaling settle",
+      "ms": 5000
+    },
+    {
+      "action": "learn",
+      "actor": "pyro",
+      "spell": 538441
+    },
+    {
+      "action": "learn",
+      "actor": "pyro",
+      "spell": 800103
+    },
+    {
+      "action": "learn",
+      "actor": "pyro",
+      "spell": 572160
+    },
+    {
+      "action": "spell_mod_mutant",
+      "label": "Force the Flames of the Firelord roll: 5% x (1 + 20) is above 100%",
+      "actor": "pyro",
+      "spell": 538441,
+      "op": 18,
+      "percent": 2000
+    },
+    {
+      "action": "set_aura",
+      "actor": "pyro",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "pyro",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Eruption is ready",
+      "actor": "pyro",
+      "metric": "cooldown_ms",
+      "spell": 800103,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the session has received no cooldown for Eruption",
+      "actor": "pyro",
+      "metric": "spell_cooldown_packet_ms",
+      "spell": 800103,
+      "equals": -1
+    },
+    {
+      "action": "set_aura",
+      "label": "Blaze consumes 1 Ember",
+      "actor": "pyro",
+      "spell": 807533,
+      "stacks": 3
+    },
+    {
+      "action": "cast",
+      "label": "Blaze on the dummy, Eruption ready",
+      "actor": "pyro",
+      "spell": 572160,
+      "target": "dummy"
+    },
+    {
+      "action": "assert",
+      "label": "Arm 1: the Blaze tick grants Eruption",
+      "actor": "pyro",
+      "metric": "aura",
+      "spell": 800103,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "Arm 1: the granted Eruption starts no server cooldown",
+      "actor": "pyro",
+      "metric": "cooldown_ms",
+      "spell": 800103,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Arm 1: the session receives no cooldown for Eruption",
+      "actor": "pyro",
+      "metric": "spell_cooldown_packet_ms",
+      "spell": 800103,
+      "equals": -1
+    },
+    {
+      "action": "set_aura",
+      "label": "Stop Blaze",
+      "actor": "pyro",
+      "target": "dummy",
+      "spell": 572160,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "Remove the granted Eruption",
+      "actor": "pyro",
+      "spell": 800103,
+      "stacks": 0
+    },
+    {
+      "action": "wait",
+      "label": "Let the global cooldown end",
+      "ms": 1600
+    },
+    {
+      "action": "cast",
+      "label": "Cast Eruption",
+      "actor": "pyro",
+      "spell": 800103
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the cast starts the 120000 ms Eruption cooldown",
+      "actor": "pyro",
+      "metric": "cooldown_ms",
+      "spell": 800103,
+      "min": 118000,
+      "max": 120000
+    },
+    {
+      "action": "wait",
+      "ms": 5000
+    },
+    {
+      "action": "set_aura",
+      "label": "Remove the cast Eruption buff so the granted one can be seen",
+      "actor": "pyro",
+      "spell": 800103,
+      "stacks": 0
+    },
+    {
+      "action": "snapshot",
+      "label": "Eruption cooldown left before the proc",
+      "actor": "pyro",
+      "metric": "cooldown_ms",
+      "spell": 800103,
+      "save_as": "cooldown_before"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: about 115 s of the Eruption cooldown are left",
+      "actor": "pyro",
+      "metric": "cooldown_ms",
+      "spell": 800103,
+      "min": 100000,
+      "max": 116000
+    },
+    {
+      "action": "set_aura",
+      "actor": "pyro",
+      "spell": 807533,
+      "stacks": 3
+    },
+    {
+      "action": "cast",
+      "label": "Blaze on the dummy, Eruption on cooldown",
+      "actor": "pyro",
+      "spell": 572160,
+      "target": "dummy"
+    },
+    {
+      "action": "assert",
+      "label": "Arm 2: the Blaze tick grants Eruption while it is on cooldown",
+      "actor": "pyro",
+      "metric": "aura",
+      "spell": 800103,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "Arm 2: the granted Eruption neither clears nor restarts the cooldown",
+      "actor": "pyro",
+      "metric": "cooldown_ms",
+      "spell": 800103,
+      "relative_to": "cooldown_before",
+      "min": -4000,
+      "max": 0
+    }
+  ]
+}

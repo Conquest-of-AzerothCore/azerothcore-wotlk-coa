@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "Pyromancer: the dormant Phoenix heal of Kael's Command is never critical",
-  "contract": "Kael's Command 800816 (Spell.dbc /srv/coa/server-data/dbc, sha 4e4ed9ba): 'While dormant, it radiates healing to nearby allies for ${$706856m1*$<scalingbp>+($BH*0.728)} every $707060t2 sec.' The text is silent on critical heals. Live (mentor record M-2h-2): 3,362 heals of 706856 in 25 logs, 0 critical, while minion heals as a whole do crit (5,726 of 650,525). The Phoenix Egg heal 707110 and its siblings 806743 and 712482 carry SPELL_ATTR2_CANT_CRIT in the DBC; 706856 does not, and the class casts it from the player, so it took the player's critical chance. Fixture: Cruelty 705109 at +100 critical chance on the caster, a grouped ally at 1000 of 100000 health (still damaged after five heals). 706856 effect 0 rolls BasePoints 1000 + 1..22 (1001..1022) x 0.98743 (scaling) + 0.728 x healing power 0: the non-critical range is [988, 1010] (lot G1 measured 1003 and 998); a critical heal is 1.5 times that, at least 1482, above the range. The five heals of one dormant window (10 s / 2 s) land by 11 s after the command, none critical, each within [988, 1010]. Control: Ember Touch 572894 on the ally with one Ember is critical under the same fixture, so the forced roll is live.",
+  "contract": "Kael's Command 800816 (Spell.dbc /srv/coa/server-data/dbc, sha 4e4ed9ba): 'While dormant, it radiates healing to nearby allies for ${$706856m1*$<scalingbp>+($BH*0.728)} every $707060t2 sec.' The text is silent on critical heals. Live (mentor record M-2h-2): 3,362 heals of 706856 in 25 logs, 0 critical, while minion heals as a whole do crit (5,726 of 650,525). The Phoenix Egg heal 707110 and its siblings 806743 and 712482 carry SPELL_ATTR2_CANT_CRIT in the DBC; 706856 does not, and the class cast it from the player, so it took the player's critical chance. Since #10224 (owner ruling 2026-12-15, Pyromancer ADR 0054) the Phoenix casts it, as in the live logs: the 706856 metrics read the heals of creature 50258 (caster_entry), and the Phoenix's own roll is forced by the Crit 100% test buff 82888 (effect 0 MOD_SPELL_CRIT_CHANCE_SCHOOL +100, all schools), which Unit::SpellDoneCritChance adds for a creature with a spell modifier owner; the Phoenix, in the caster's pet slot, is shown to carry 82888 right after it is set and again when the heals are read. Fixture: Cruelty 705109 at +100 critical chance on the caster, a grouped ally at 1000 of 100000 health (still damaged after five heals). 706856 effect 0 rolls BasePoints 1000 + 1..22 (1001..1022) x 0.98743 (scaling) + 0.728 x healing power 0: the non-critical range is [988, 1010] (lot G1 measured 1003 and 998); a critical heal is 1.5 times that, at least 1482, above the range. The five heals of one dormant window (10 s / 2 s) land by 11 s after the command, none critical, each within [988, 1010]. Control: Ember Touch 572894 on the ally with one Ember is critical under the same fixture, so the forced roll is live.",
   "timeout_ms": 60000,
   "players": [
     {
@@ -114,10 +114,34 @@
       "within_ms": 3000
     },
     {
+      "action": "set_aura",
+      "label": "Crit 100% test buff on the Phoenix, the dormant heal's caster",
+      "actor": "caster",
+      "owned_entry": 50258,
+      "spell": 82888,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Phoenix occupies the caster's pet slot",
+      "actor": "caster",
+      "metric": "pet_entry",
+      "equals": 50258
+    },
+    {
+      "action": "assert",
+      "label": "POSITIVE CONTROL: the Phoenix, the dormant heal's caster, carries the Crit 100% test buff 82888",
+      "actor": "caster",
+      "metric": "pet_aura_stacks",
+      "spell": 82888,
+      "equals": 1
+    },
+    {
       "action": "snapshot",
       "actor": "caster",
       "metric": "spell_heal_count",
       "spell": 706856,
+      "caster_entry": 50258,
       "target": "ally",
       "save_as": "heal0"
     },
@@ -138,9 +162,18 @@
       "actor": "caster",
       "metric": "spell_heal_count",
       "spell": 706856,
+      "caster_entry": 50258,
       "target": "ally",
       "equals": 5,
       "relative_to": "heal0"
+    },
+    {
+      "action": "assert",
+      "label": "POSITIVE CONTROL: the Phoenix still carries 82888 when the heals are read",
+      "actor": "caster",
+      "metric": "pet_aura_stacks",
+      "spell": 82888,
+      "equals": 1
     },
     {
       "action": "assert",
@@ -148,6 +181,7 @@
       "actor": "caster",
       "metric": "spell_heal_count",
       "spell": 706856,
+      "caster_entry": 50258,
       "target": "ally",
       "critical": true,
       "equals": 0
@@ -158,6 +192,7 @@
       "actor": "caster",
       "metric": "spell_heal_min",
       "spell": 706856,
+      "caster_entry": 50258,
       "target": "ally",
       "min": 988
     },
@@ -167,6 +202,7 @@
       "actor": "caster",
       "metric": "spell_heal_max",
       "spell": 706856,
+      "caster_entry": 50258,
       "target": "ally",
       "max": 1010
     },

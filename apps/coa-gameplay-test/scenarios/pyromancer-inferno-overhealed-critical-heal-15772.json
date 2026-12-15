@@ -1,0 +1,259 @@
+{
+  "schema": 1,
+  "name": "Pyromancer: a critical heal that only overheals still creates an Inferno (#15772)",
+  "contract": [
+    "Inferno 806736 (Spell.dbc /srv/coa/server-data/dbc): 'Direct healing critical strikes have a $h% chance to create",
+    "an Inferno around the target. Can only occur once every 5 sec.' (ProcChance 50). The text sets no condition on",
+    "the effective heal. Archived live logs (investigation of #15772): of 3,792 Inferno 807944 applications, 2,954",
+    "followed only critical heals that were entirely overheal. The class event handler read the effective heal for",
+    "806736, so a critical heal on a full-health ally (effective heal 0) never created an Inferno.",
+    "Both healers learn Ember Touch 572894 and Inferno 806736; a SPELLMOD_CHANCE_OF_SUCCESS mutant of +1000% on 806736",
+    "raises the 50% roll above 100% (no coin flip). The caster has 100000 spell critical strike rating; the second",
+    "healer carries 705109 at -100 so its heal cannot crit. All three players are grouped and the ally is at full",
+    "health for both casts. Control: the non-critical heal on the full-health ally creates no Inferno (the Inferno 5 s",
+    "gate is not started by a heal that does not pass the critical test). Discriminating: the critical heal on the",
+    "full-health ally, all overheal, creates Inferno 807944 on the ally. Before the fix it created none."
+  ],
+  "timeout_ms": 60000,
+  "players": [
+    {
+      "id": "caster",
+      "race": 1,
+      "class": 24,
+      "level": 60,
+      "spell_crit_rating": 100000
+    },
+    {
+      "id": "ally",
+      "race": 1,
+      "class": 24,
+      "level": 60
+    },
+    {
+      "id": "healer",
+      "race": 1,
+      "class": 24,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let spawn AI and level scaling settle",
+      "ms": 5000
+    },
+    {
+      "action": "group",
+      "actor": "caster",
+      "target": "ally"
+    },
+    {
+      "action": "group",
+      "actor": "caster",
+      "target": "healer"
+    },
+    {
+      "action": "learn",
+      "actor": "caster",
+      "spell": 572894
+    },
+    {
+      "action": "learn",
+      "actor": "caster",
+      "spell": 806736
+    },
+    {
+      "action": "spell_mod_mutant",
+      "label": "Force the caster's Inferno roll: 50% x (1 + 10) is above 100%",
+      "actor": "caster",
+      "spell": 806736,
+      "op": 18,
+      "percent": 1000
+    },
+    {
+      "action": "learn",
+      "actor": "healer",
+      "spell": 572894
+    },
+    {
+      "action": "learn",
+      "actor": "healer",
+      "spell": 806736
+    },
+    {
+      "action": "spell_mod_mutant",
+      "label": "Force the second healer's Inferno roll the same way",
+      "actor": "healer",
+      "spell": 806736,
+      "op": 18,
+      "percent": 1000
+    },
+    {
+      "action": "set_aura",
+      "actor": "healer",
+      "spell": 705109,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "label": "The second healer cannot crit",
+      "actor": "healer",
+      "spell": 705109,
+      "stacks": 1,
+      "effect": 0,
+      "amount": -100
+    },
+    {
+      "action": "set_aura",
+      "actor": "healer",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "healer",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "healer",
+      "spell": 807533,
+      "stacks": 3
+    },
+    {
+      "action": "set_health",
+      "actor": "ally",
+      "value": 30000,
+      "maximum": 30000
+    },
+    {
+      "action": "cast",
+      "label": "CONTROL: non-critical Ember Touch on the full-health ally",
+      "actor": "healer",
+      "spell": 572894,
+      "target": "ally"
+    },
+    {
+      "action": "wait",
+      "label": "Let the heal land and any proc resolve",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the second healer's Ember Touch landed on the ally",
+      "actor": "healer",
+      "metric": "spell_heal_count",
+      "spell": 572894,
+      "target": "ally",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the second healer's Ember Touch is not critical",
+      "actor": "healer",
+      "metric": "spell_heal_count",
+      "spell": 572894,
+      "target": "ally",
+      "critical": true,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the heal on the full-health ally is all overheal",
+      "actor": "healer",
+      "metric": "spell_effective_heal_total",
+      "spell": 572894,
+      "target": "ally",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: a non-critical heal creates no Inferno",
+      "actor": "healer",
+      "metric": "spell_cast_count",
+      "spell": 807944,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the ally carries no Inferno",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 807944,
+      "equals": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 807533,
+      "stacks": 3
+    },
+    {
+      "action": "set_health",
+      "actor": "ally",
+      "value": 30000,
+      "maximum": 30000
+    },
+    {
+      "action": "cast",
+      "label": "Critical Ember Touch on the full-health ally",
+      "actor": "caster",
+      "spell": 572894,
+      "target": "ally"
+    },
+    {
+      "action": "wait",
+      "label": "Let the heal land and its proc resolve",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the caster's Ember Touch on the full-health ally is critical",
+      "actor": "caster",
+      "metric": "spell_heal_count",
+      "spell": 572894,
+      "target": "ally",
+      "critical": true,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the critical heal on the full-health ally is all overheal",
+      "actor": "caster",
+      "metric": "spell_effective_heal_total",
+      "spell": 572894,
+      "target": "ally",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "A critical heal that only overheals creates one Inferno",
+      "actor": "caster",
+      "metric": "spell_cast_count",
+      "spell": 807944,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The full-health ally is engulfed by the caster's Inferno",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 807944,
+      "caster": "caster",
+      "equals": 1
+    }
+  ]
+}

@@ -1,0 +1,392 @@
+{
+  "schema": 1,
+  "name": "Pyromancer Fiery Passion spreads from a target the critical hit kills (#15668)",
+  "contract": [
+    "#15668, owner ruling 2026-12-15 (answer A): Fiery Passion 560525 reads \"Fired Up! now causes your critical",
+    "hits with Explode or Flames of Neltharion to spread your periodic damaging effects from your target. This can",
+    "only spread to one target per cast.\" The spread also happens when the critical hit kills the target: the",
+    "target's periodic effects are copied although it dies. The killing blow removes the target's auras",
+    "(Unit::Kill, setDeathState, RemoveAllAurasOnDeath) before the class reads them in OnSpellHitResult, so the",
+    "class keeps the effects the death removes in that same world update and spreads those (Pyromancer ADR 0051).",
+    "One level 60 Pyromancer under Fired Up! 704823 with Fiery Passion learned; two pairs of stationary dummies 36,",
+    "each a target and a neighbour 2 yd from it, inside the 5 yd radius of Fiery Passion 573277 effect 0 (radius",
+    "index 8), the pairs 16 yd apart. Each target gets the caster's Blaze 572160 and, right after a Blaze tick, 1",
+    "health; an Explode 570750 then kills it. Control arm: Cruelty 705109 at -100% critical chance, the killing",
+    "Explode is not critical and the neighbour gets no Blaze. Discriminating arm: Cruelty at +100%, the killing",
+    "Explode is critical and the neighbour gets Blaze with the time the dying target's Blaze had left (within",
+    "1.5 s below the snapshot taken just before the kill), not a fresh 15 s Blaze (DurationIndex 8).",
+    "The surviving-target spread stays proven by the class conformance entries 560525 spread_explode,",
+    "spread_ignite, spread_neltharion, no_spread_noncrit and no_spread_without_fired_up.",
+    "Blaze ticks once on application (AttributesEx5 0x200), so the setup waits for its next periodic tick.",
+    "Blaze and Explode share the 1.5 s global cooldown (StartRecoveryCategory 133, StartRecoveryTime 1500),",
+    "so each cast that follows another one waits it out first."
+  ],
+  "timeout_ms": 60000,
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 24,
+      "level": 60,
+      "spell_hit_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "plain_target",
+      "owner": "p",
+      "entry": 36,
+      "level": 60,
+      "dx": 3,
+      "dy": 16,
+      "stationary": true
+    },
+    {
+      "id": "plain_neighbour",
+      "owner": "p",
+      "entry": 36,
+      "level": 60,
+      "dx": 5,
+      "dy": 16,
+      "stationary": true
+    },
+    {
+      "id": "crit_target",
+      "owner": "p",
+      "entry": 36,
+      "level": 60,
+      "dx": 3,
+      "dy": 0,
+      "stationary": true
+    },
+    {
+      "id": "crit_neighbour",
+      "owner": "p",
+      "entry": 36,
+      "level": 60,
+      "dx": 5,
+      "dy": 0,
+      "stationary": true
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let spawn AI and level scaling settle",
+      "ms": 5000
+    },
+    {
+      "action": "learn",
+      "actor": "p",
+      "spell": 570750
+    },
+    {
+      "action": "learn",
+      "actor": "p",
+      "spell": 572160
+    },
+    {
+      "action": "learn",
+      "actor": "p",
+      "spell": 560525
+    },
+    {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 807389,
+      "stacks": 0,
+      "label": "No Heat"
+    },
+    {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 804301,
+      "stacks": 0,
+      "label": "No Flamecasting"
+    },
+    {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 705109,
+      "stacks": 1,
+      "label": "Cruelty 705109 carries the forced critical chance"
+    },
+    {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 705109,
+      "stacks": 1,
+      "effect": 0,
+      "amount": -100,
+      "label": "Rule out the critical hit: Cruelty 705109 effect 0 set to -100% critical chance"
+    },
+    {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 807533,
+      "stacks": 1,
+      "label": "One Ember for Blaze"
+    },
+    {
+      "action": "set_power",
+      "actor": "p",
+      "power": 0,
+      "value": 1213
+    },
+    {
+      "action": "cast",
+      "actor": "p",
+      "spell": 572160,
+      "target": "plain_target"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Blaze burns the non-critical arm's target",
+      "actor": "plain_target",
+      "metric": "aura",
+      "spell": 572160,
+      "caster": "p",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 704823,
+      "stacks": 1,
+      "label": "Fired Up! 704823 for the Explode"
+    },
+    {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 807533,
+      "stacks": 1,
+      "label": "One Ember for Explode"
+    },
+    {
+      "action": "set_power",
+      "actor": "p",
+      "power": 0,
+      "value": 1213
+    },
+    {
+      "action": "wait",
+      "label": "Let the global cooldown pass",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Blaze ticked again after its tick on application; its next tick, 3 s away, cannot take the kill",
+      "actor": "p",
+      "metric": "spell_damage_count",
+      "spell": 572160,
+      "target": "plain_target",
+      "periodic": true,
+      "min": 2,
+      "within_ms": 3500
+    },
+    {
+      "action": "set_health",
+      "label": "Leave the target 1 health so the Explode kills it",
+      "actor": "plain_target",
+      "value": 1
+    },
+    {
+      "action": "cast",
+      "actor": "p",
+      "spell": 570750,
+      "target": "plain_target"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Explode kills the target",
+      "actor": "plain_target",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the killing Explode is non-critical",
+      "actor": "p",
+      "metric": "spell_damage_count",
+      "spell": 570750,
+      "target": "plain_target",
+      "critical": false,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: no Explode of the other kind hit the target",
+      "actor": "p",
+      "metric": "spell_damage_count",
+      "spell": 570750,
+      "target": "plain_target",
+      "critical": true,
+      "equals": 0
+    },
+    {
+      "action": "wait",
+      "label": "Wait through the spread window",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: a non-critical killing blow spreads nothing",
+      "actor": "plain_neighbour",
+      "metric": "aura",
+      "spell": 572160,
+      "caster": "p",
+      "equals": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 705109,
+      "stacks": 1,
+      "effect": 0,
+      "amount": 100,
+      "label": "Force the critical hit: Cruelty 705109 effect 0 set to +100% critical chance"
+    },
+    {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 807533,
+      "stacks": 1,
+      "label": "One Ember for Blaze"
+    },
+    {
+      "action": "set_power",
+      "actor": "p",
+      "power": 0,
+      "value": 1213
+    },
+    {
+      "action": "wait",
+      "label": "Let the global cooldown pass",
+      "ms": 1600
+    },
+    {
+      "action": "cast",
+      "actor": "p",
+      "spell": 572160,
+      "target": "crit_target"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Blaze burns the critical arm's target",
+      "actor": "crit_target",
+      "metric": "aura",
+      "spell": 572160,
+      "caster": "p",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 704823,
+      "stacks": 1,
+      "label": "Fired Up! 704823 for the Explode"
+    },
+    {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 807533,
+      "stacks": 1,
+      "label": "One Ember for Explode"
+    },
+    {
+      "action": "set_power",
+      "actor": "p",
+      "power": 0,
+      "value": 1213
+    },
+    {
+      "action": "wait",
+      "label": "Let the global cooldown pass",
+      "ms": 1600
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Blaze ticked again after its tick on application; its next tick, 3 s away, cannot take the kill",
+      "actor": "p",
+      "metric": "spell_damage_count",
+      "spell": 572160,
+      "target": "crit_target",
+      "periodic": true,
+      "min": 2,
+      "within_ms": 3500
+    },
+    {
+      "action": "snapshot",
+      "label": "Blaze time left on the target just before the killing blow",
+      "actor": "crit_target",
+      "metric": "aura_duration_ms",
+      "spell": 572160,
+      "caster": "p",
+      "save_as": "dying_blaze"
+    },
+    {
+      "action": "set_health",
+      "label": "Leave the target 1 health so the Explode kills it",
+      "actor": "crit_target",
+      "value": 1
+    },
+    {
+      "action": "cast",
+      "actor": "p",
+      "spell": 570750,
+      "target": "crit_target"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Explode kills the target",
+      "actor": "crit_target",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the killing Explode is critical",
+      "actor": "p",
+      "metric": "spell_damage_count",
+      "spell": 570750,
+      "target": "crit_target",
+      "critical": true,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: no Explode of the other kind hit the target",
+      "actor": "p",
+      "metric": "spell_damage_count",
+      "spell": 570750,
+      "target": "crit_target",
+      "critical": false,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the critical killing blow spreads Blaze to the neighbour",
+      "actor": "crit_neighbour",
+      "metric": "aura",
+      "spell": 572160,
+      "caster": "p",
+      "equals": 1,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the neighbour's Blaze is the dying target's copy, not a fresh 15 s Blaze",
+      "actor": "crit_neighbour",
+      "metric": "aura_duration_ms",
+      "spell": 572160,
+      "caster": "p",
+      "relative_to": "dying_blaze",
+      "min": -1500,
+      "max": 0
+    }
+  ]
+}

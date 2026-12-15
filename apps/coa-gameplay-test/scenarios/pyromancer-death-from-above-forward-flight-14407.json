@@ -1,0 +1,215 @@
+{
+  "schema": 1,
+  "name": "Pyromancer Death From Above flies 35 yd forward in 2 s, Soar ends at landing (#14407)",
+  "contract": [
+    "#14407, owner ruling 2026-12-15 (answer B), Pyromancer ADR 0055. Death From Above 520402 reads \"Root",
+    "enemies in a line for $520385d and then soar forward in a blaze of glory\"; its effect 0 is a vertical",
+    "LEAP_BACK (base 149, MiscValue 0), so the caster used to rise and land where it stood. The caster now",
+    "flies forward from the cast along its facing for 35 yd in 2.0 s (17.5 yd/s, the controller's choice on the",
+    "owner's \"similar to the existing charges and the Pyromancer leap\": Dragon Leap 806611 reaches 35 yd,",
+    "SpellRange 35; live Soar ends 1.22-2.40 s after the cast), with the arc of effect 0's own vertical speed",
+    "(150 / 10 = 15.0). No spell is cast during the flight. Soar 520404 arrives 500 ms after the cast (effect",
+    "1, SPELL_EFFECT_ASCENSION_TRIGGER_SPELL_DELAYED, base 499 + 1) and ends at landing; its periodic trigger",
+    "(500 ms, SPELL_ATTR5_EXTRA_INITIAL_PERIOD) drops the 15 yd areas 520403 2 yd behind the caster",
+    "(TARGET_DEST_CASTER_BACK, SpellRadius 7) at Soar's 0, 0.5, 1.0 s and, if it comes before the landing, 1.5",
+    "s, i.e. 0.5, 1.0, 1.5 (2.0) s after the cast, at 8.75, 17.5, 26.25 (35) yd along the flight. Each area",
+    "keeps its own 10 s (SpellDuration 1) and ticks every 1000 ms. One level 60 Pyromancer (Draconic Aspect",
+    "802117, spell penetration 823764) stands at orientation 0 with a dummy 3 yd ahead and another 25 yd ahead,",
+    "both on +x. Expected: the cast starts a 17.5 yd/s spline of at most 2001 ms (MoveSpline counts 1 ms plus",
+    "the 3D length over the speed: 35 yd on this level ground is 2000 ms); Dragon's Wrath 802173",
+    "(instant, no global cooldown) is refused with SPELL_FAILED_CANT_DO_THAT_RIGHT_NOW (173) at 0.3 s (before",
+    "Soar) and at 0.8 s (under Soar); Soar runs at 0.8 s and is gone at 2.5 s; the caster lands 35 yd ahead, 32",
+    "yd from the near dummy (31 to 32.5: up to 1 yd of navigation-mesh rounding, never past 35 yd); 3 or 4",
+    "areas exist at 2.5 s and still at 6 s (no area after the landing; Soar running 10 s would have dropped 12",
+    "by 6 s); Dragon's Wrath casts again after the landing; the far dummy, out of reach of an area dropped",
+    "where the caster stood (27 yd), is ticked after the landing (2 to 4 ticks over 3.4 s); no area is left at",
+    "13 s (the last drop is at most 2.05 s after the cast); neither dummy is ticked after 13 s. A target holds",
+    "one 520403 application per caster at a time and keeps it while areas overlap (Aura::CanStackWith,",
+    "Aura::UpdateTargetMap); another area takes over, on its own 1000 ms phase, when the held one ends. The",
+    "near dummy lies in the first area (ticks 1.5 to 10.5 s, 9 or 10) and maybe the second (one more at 11.0",
+    "s): 9 to 11 ticks. The far dummy lies in the 1.5 s area (centre 24.25 yd) and maybe the 1.0 s and 2.0 s",
+    "ones: ticks from 2.0 or 2.5 s to 11.0 or 11.5 s, plus at most one per later area taking over (11.5 and",
+    "12.0 s): 9 to 12 ticks. Control: Dragon's Wrath casts before Death From Above. The location doubles as the",
+    "flat-ground check: a shortened flight fails the spline duration and the landing distance. The spot is 8.15",
+    "yd south of the usual Northshire spot (-8917.41, -115.853), whose navigation mesh ends 17.2 yd ahead on +x",
+    "and cut the flight to a 975 ms spline; from this spot the mesh is open for 45 yd along +x on parallel lines",
+    "3 and 5 yd to either side, and the terrain at 35 yd lies 0.10 yd above the start (map 0 tiles 48 32).",
+    "A second flight ends in a relog while Soar is active. The login must restore neither Soar nor its damage areas."
+  ],
+  "timeout_ms": 60000,
+  "location": { "map": 0, "x": -8917.41, "y": -124.0, "z": 81.6184, "o": 0 },
+  "players": [
+    {
+      "id": "dfa",
+      "race": 1,
+      "class": 24,
+      "level": 60,
+      "spell_hit_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "near",
+      "owner": "dfa",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "distance": 3,
+      "stationary": true,
+      "min_level_armor": true
+    },
+    {
+      "id": "far",
+      "owner": "dfa",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "distance": 25,
+      "stationary": true,
+      "min_level_armor": true
+    }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let spawn AI and level scaling settle", "ms": 5000 },
+    { "action": "learn", "actor": "dfa", "spell": 520402 },
+    { "action": "learn", "actor": "dfa", "spell": 802173 },
+    { "action": "set_aura", "actor": "dfa", "spell": 823764, "stacks": 1 },
+    { "action": "set_aura", "actor": "dfa", "spell": 802117, "stacks": 1 },
+    { "action": "cast", "label": "CONTROL: Dragon's Wrath before the flight", "actor": "dfa", "spell": 802173,
+      "target": "near", "ignore_gcd": true },
+    {
+      "action": "assert", "label": "CONTROL: Dragon's Wrath casts before Death From Above",
+      "actor": "dfa", "metric": "spell_cast_count", "spell": 802173, "equals": 1, "within_ms": 1000
+    },
+    { "action": "wait", "ms": 500 },
+    { "action": "cast", "label": "Death From Above at orientation 0", "actor": "dfa", "spell": 520402,
+      "target": "near" },
+    {
+      "action": "assert", "label": "The cast succeeded",
+      "actor": "dfa", "metric": "cast_failure", "spell": 520402, "equals": 0, "within_ms": 1000
+    },
+    {
+      "action": "assert", "label": "DISCRIMINATING: the caster flies a server spline at 35 yd / 2.0 s = 17.5 yd/s",
+      "actor": "dfa", "metric": "spline_speed", "min": 17.4, "max": 17.6, "within_ms": 200
+    },
+    {
+      "action": "assert", "label": "DISCRIMINATING: the flight lasts at most 1 + 2000 ms, not cut short on this ground",
+      "actor": "dfa", "metric": "spline_remaining_ms", "min": 1700, "max": 2001
+    },
+    { "action": "wait", "label": "0.3 s after the cast, before Soar arrives", "ms": 300 },
+    { "action": "cast", "label": "Dragon's Wrath during the flight, before Soar", "actor": "dfa", "spell": 802173,
+      "target": "near", "ignore_gcd": true },
+    {
+      "action": "assert", "label": "DISCRIMINATING: no spell is cast during the flight, from the cast on (173)",
+      "actor": "dfa", "metric": "cast_failure", "spell": 802173, "equals": 173, "within_ms": 200
+    },
+    {
+      "action": "assert", "label": "DISCRIMINATING: the refused Dragon's Wrath did not cast",
+      "actor": "dfa", "metric": "spell_cast_count", "spell": 802173, "equals": 1
+    },
+    { "action": "wait", "label": "0.8 s after the cast", "ms": 500 },
+    {
+      "action": "assert", "label": "SETUP: Soar arrived 500 ms after the cast and runs during the flight",
+      "actor": "dfa", "metric": "aura", "spell": 520404, "equals": 1
+    },
+    {
+      "action": "assert", "label": "CONTROL: the root 520385 holds the near dummy",
+      "actor": "near", "metric": "aura", "spell": 520385, "caster": "dfa", "equals": 1
+    },
+    { "action": "cast", "label": "Dragon's Wrath during the flight, under Soar", "actor": "dfa", "spell": 802173,
+      "target": "near", "ignore_gcd": true },
+    {
+      "action": "assert", "label": "DISCRIMINATING: still no spell under Soar",
+      "actor": "dfa", "metric": "spell_cast_count", "spell": 802173, "equals": 1
+    },
+    { "action": "wait", "label": "2.5 s after the cast, past the 2.0 s landing", "ms": 1700 },
+    {
+      "action": "assert", "label": "DISCRIMINATING: Soar ended at landing (it used to run its 10 s)",
+      "actor": "dfa", "metric": "aura", "spell": 520404, "equals": 0
+    },
+    {
+      "action": "assert", "label": "The caster has landed",
+      "actor": "dfa", "metric": "spline_remaining_ms", "equals": 0
+    },
+    {
+      "action": "assert", "label": "DISCRIMINATING: the caster landed 35 yd ahead, 32 yd past the near dummy",
+      "actor": "dfa", "metric": "distance_2d", "target": "near", "min": 31, "max": 32.5
+    },
+    {
+      "action": "assert", "label": "DISCRIMINATING: 3 or 4 areas dropped during the flight",
+      "actor": "dfa", "metric": "dynamic_object_count", "spell": 520403, "min": 3, "max": 4
+    },
+    { "action": "cast", "label": "Dragon's Wrath after the landing", "actor": "dfa", "spell": 802173,
+      "target": "near", "ignore_gcd": true },
+    {
+      "action": "assert", "label": "CONTROL: casting is back after the landing",
+      "actor": "dfa", "metric": "spell_cast_count", "spell": 802173, "equals": 2, "within_ms": 500
+    },
+    {
+      "action": "snapshot", "actor": "dfa", "metric": "spell_damage_count", "spell": 520403, "target": "far",
+      "save_as": "far_landed"
+    },
+    { "action": "wait", "label": "6 s after the cast", "ms": 3400 },
+    {
+      "action": "assert", "label": "DISCRIMINATING: no area dropped after the landing (Soar for 10 s: 12 by now)",
+      "actor": "dfa", "metric": "dynamic_object_count", "spell": 520403, "min": 3, "max": 4
+    },
+    {
+      "action": "assert", "label": "DISCRIMINATING: areas along the flight tick the far dummy after the landing",
+      "actor": "dfa", "metric": "spell_damage_count", "spell": 520403, "target": "far", "relative_to": "far_landed",
+      "min": 2, "max": 4
+    },
+    { "action": "wait", "label": "13 s after the cast", "ms": 7000 },
+    {
+      "action": "assert", "label": "Each area kept its own 10 s and none is left",
+      "actor": "dfa", "metric": "dynamic_object_count", "spell": 520403, "equals": 0
+    },
+    {
+      "action": "snapshot", "actor": "dfa", "metric": "spell_damage_count", "spell": 520403, "target": "near",
+      "save_as": "near_13s"
+    },
+    {
+      "action": "snapshot", "actor": "dfa", "metric": "spell_damage_count", "spell": 520403, "target": "far",
+      "save_as": "far_13s"
+    },
+    { "action": "wait", "label": "16 s after the cast", "ms": 3000 },
+    {
+      "action": "assert", "label": "No tick on the near dummy after 13 s",
+      "actor": "dfa", "metric": "spell_damage_count", "spell": 520403, "target": "near", "relative_to": "near_13s",
+      "equals": 0
+    },
+    {
+      "action": "assert", "label": "No tick on the far dummy after 13 s",
+      "actor": "dfa", "metric": "spell_damage_count", "spell": 520403, "target": "far", "relative_to": "far_13s",
+      "equals": 0
+    },
+    {
+      "action": "assert", "label": "The near dummy: 9 to 11 ticks in all",
+      "actor": "dfa", "metric": "spell_damage_count", "spell": 520403, "target": "near", "min": 9, "max": 11
+    },
+    {
+      "action": "assert", "label": "The far dummy: 9 to 12 ticks in all",
+      "actor": "dfa", "metric": "spell_damage_count", "spell": 520403, "target": "far", "min": 9, "max": 12
+    },
+    {
+      "action": "teleport", "label": "Return to the start for the relog check", "actor": "dfa",
+      "map": 0, "x": -8917.41, "y": -124.0, "z": 81.6184, "o": 0
+    },
+    { "action": "reset_cooldown", "actor": "dfa", "spell": 520402 },
+    { "action": "cast", "label": "Start another flight", "actor": "dfa", "spell": 520402, "target": "near" },
+    {
+      "action": "assert", "label": "SETUP: Soar is active before the relog",
+      "actor": "dfa", "metric": "aura", "spell": 520404, "equals": 1, "within_ms": 1000
+    },
+    { "action": "relog", "label": "Save and reload during Soar", "actor": "dfa" },
+    {
+      "action": "assert", "label": "Soar is absent after the relog",
+      "actor": "dfa", "metric": "aura", "spell": 520404, "equals": 0
+    },
+    { "action": "wait", "label": "Allow time for a restored Soar to drop an area", "ms": 1000 },
+    {
+      "action": "assert", "label": "No damage area appears after the relog",
+      "actor": "dfa", "metric": "dynamic_object_count", "spell": 520403, "equals": 0
+    }
+  ]
+}

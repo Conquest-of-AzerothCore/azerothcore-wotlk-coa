@@ -1233,7 +1233,7 @@
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
     "source_prove": "d2b-1",
-    "reason": "M-2b-3: 9 ticks in 22 s and no 520403 area at 12 s (F9). Text-align candidate on the period: the tooltip reads the emitter 0.5 s ($520404T2), the area amplitude and live are 1.0 s; proposed text \"every 1 sec\".",
+    "reason": "M-2b-3 (F9), revised by Pyromancer ADR 0055 (owner ruling 2026-12-15, #14407: forward flight, Soar ends at landing, each area keeps its 10 s): 9 to 11 ticks in 22 s and no 520403 area at 13 s. Text-align candidate on the period: the tooltip reads the emitter 0.5 s ($520404T2), the area amplitude and live are 1.0 s; proposed text \"every 1 sec\".",
     "dbc_clause": "and then soar forward in a blaze of glory, dealing ${$520403m1+$520403ppl1+$spfi*1} Fire damage every $520404T2 sec to enemies beneath you for $520404d.",
     "text_source": {
       "table": "coa_client_spell_description",

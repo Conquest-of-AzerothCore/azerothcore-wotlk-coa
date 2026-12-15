@@ -1,0 +1,342 @@
+{
+  "schema": 1,
+  "name": "Pyromancer: a dormant Phoenix heal on its damaged owner gives Invigoration and Lucifron's Rage once, as a heal on another ally does (#10224)",
+  "contract": "Pyromancer ADR 0054 (#10224, owner ruling 2026-12-15): the Phoenix 50258 casts the dormant heals 706856 of Kael's Command 800816. Invigoration 704863 reads 'Healing done by your Phoenix now generates you 5 Heat.' and Lucifron's Rage 300932 'Effective healing done by your Phoenix now causes allies to deal additional Fire damage with all attacks for $524624d.' (Spell.dbc /srv/coa/server-data/dbc). Each has one effect on the player (APPLY_AURA) and one SPELL_EFFECT_ASCENSION_APPLY_AURA_TO_SUMMONS (radius index 12, 100 yd), so the Phoenix holds its own application; spell_proc gives both ProcFlags 1048575 (heals done and taken). When the Phoenix healed its owner, its application procced on the heal done and the owner's on the heal taken: 10 Heat and two casts of 524624 for one heal. The class now lets only the healer's own application proc: one Phoenix heal, one proc, whoever it lands on. The Phoenix Egg heal 707110, which the player casts, procs the player's application as before. Fixture: level 60 Pyromancer without haste (cast speed multiplier 1.00), so the egg period is 5000 ms (712290 amplitude) and the egg heals 707110 land 5, 10 and 15 s after the Egg; Kael's Command right after the first egg heal puts the five dormant heals at 2, 4, 6, 8 and 10 s after the command (707060: 10 s, 2000 ms); Kael's Command's own 50 Heat ('Generates 50 Heat') is cleared 0.5 s after the command. Both talents learned, their applications on the Phoenix checked. Control window, the first dormant heal: owner at full health (no effective heal), grouped ally at 1000 of 100000: 5 Heat and one 524624 cast, with one 706856 and no 707110 on the ally in the window. Test window, the third dormant heal, set up right after the second egg heal: ally at full health, owner at 1000 of 100000: 5 Heat and one 524624 cast, with one 706856 and no 707110 on the owner in the window. Before the fix the test window read 10 Heat and two casts.",
+  "timeout_ms": 90000,
+  "players": [
+    {
+      "id": "caster",
+      "race": 1,
+      "class": 24,
+      "level": 60
+    },
+    {
+      "id": "ally",
+      "race": 1,
+      "class": 24,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let spawn AI and level scaling settle",
+      "ms": 5000
+    },
+    {
+      "action": "group",
+      "actor": "caster",
+      "target": "ally"
+    },
+    {
+      "action": "learn",
+      "actor": "caster",
+      "spell": 800796
+    },
+    {
+      "action": "learn",
+      "actor": "caster",
+      "spell": 800816
+    },
+    {
+      "action": "learn",
+      "label": "Invigoration",
+      "actor": "caster",
+      "spell": 704863
+    },
+    {
+      "action": "learn",
+      "label": "Lucifron's Rage",
+      "actor": "caster",
+      "spell": 300932
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 807533,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: no haste (cast speed multiplier 1.00)",
+      "actor": "caster",
+      "metric": "cast_speed_multiplier",
+      "min": 0.999,
+      "max": 1.001
+    },
+    {
+      "action": "set_health",
+      "actor": "ally",
+      "value": 1000,
+      "maximum": 100000
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 0,
+      "value": 1213
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 681128,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "label": "Phoenix Egg",
+      "actor": "caster",
+      "spell": 800796,
+      "target": "caster",
+      "destination_unit": "caster"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the caster owns one Phoenix",
+      "actor": "caster",
+      "metric": "owned_creature_count",
+      "entry": 50258,
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Phoenix occupies the caster's pet slot",
+      "actor": "caster",
+      "metric": "pet_entry",
+      "equals": 50258,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Phoenix holds its own Invigoration application",
+      "actor": "caster",
+      "metric": "pet_aura_stacks",
+      "spell": 704863,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Phoenix holds its own Lucifron's Rage application",
+      "actor": "caster",
+      "metric": "pet_aura_stacks",
+      "spell": 300932,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the first Phoenix Egg heal lands",
+      "actor": "caster",
+      "metric": "spell_heal_count",
+      "spell": 707110,
+      "target": "ally",
+      "min": 1,
+      "within_ms": 6000
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_heal_count",
+      "spell": 706856,
+      "caster_entry": 50258,
+      "target": "ally",
+      "save_as": "control_dormant0"
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_heal_count",
+      "spell": 707110,
+      "target": "ally",
+      "save_as": "control_egg0"
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_cast_count",
+      "spell": 524624,
+      "save_as": "control_rage0"
+    },
+    {
+      "action": "cast",
+      "label": "Kael's Command: the Phoenix goes dormant",
+      "actor": "caster",
+      "spell": 800816,
+      "target": "caster"
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "set_aura",
+      "label": "Clear Kael's Command's own 50 Heat",
+      "actor": "caster",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "wait",
+      "label": "To 2.5 s after the command, past the first dormant heal",
+      "ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: one dormant heal landed on the damaged ally",
+      "actor": "caster",
+      "metric": "spell_heal_count",
+      "spell": 706856,
+      "caster_entry": 50258,
+      "target": "ally",
+      "relative_to": "control_dormant0",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: no Phoenix Egg heal landed in the window",
+      "actor": "caster",
+      "metric": "spell_heal_count",
+      "spell": 707110,
+      "target": "ally",
+      "relative_to": "control_egg0",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: a dormant heal on another damaged ally gives 5 Heat (Invigoration tooltip)",
+      "actor": "caster",
+      "metric": "aura_stacks",
+      "spell": 807389,
+      "equals": 5
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: a dormant heal on another damaged ally casts Lucifron's Rage 524624 once",
+      "actor": "caster",
+      "metric": "spell_cast_count",
+      "spell": 524624,
+      "relative_to": "control_rage0",
+      "equals": 1
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_heal_count",
+      "spell": 707110,
+      "target": "ally",
+      "save_as": "egg1"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the second Phoenix Egg heal lands, 5 s after the first",
+      "actor": "caster",
+      "metric": "spell_heal_count",
+      "spell": 707110,
+      "target": "ally",
+      "relative_to": "egg1",
+      "min": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "set_health",
+      "label": "The ally is at full health: a heal on it is no effective heal",
+      "actor": "ally",
+      "value": 100000,
+      "maximum": 100000
+    },
+    {
+      "action": "set_health",
+      "label": "The owner is damaged",
+      "actor": "caster",
+      "value": 1000,
+      "maximum": 100000
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_heal_count",
+      "spell": 706856,
+      "caster_entry": 50258,
+      "target": "caster",
+      "save_as": "test_dormant0"
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_heal_count",
+      "spell": 707110,
+      "target": "caster",
+      "save_as": "test_egg0"
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_cast_count",
+      "spell": 524624,
+      "save_as": "test_rage0"
+    },
+    {
+      "action": "wait",
+      "label": "Past the third dormant heal (6 s after the command), before the fourth and the next egg heal",
+      "ms": 1800
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: one dormant heal landed on the damaged owner",
+      "actor": "caster",
+      "metric": "spell_heal_count",
+      "spell": 706856,
+      "caster_entry": 50258,
+      "target": "caster",
+      "relative_to": "test_dormant0",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: no Phoenix Egg heal landed on the owner in the window",
+      "actor": "caster",
+      "metric": "spell_heal_count",
+      "spell": 707110,
+      "target": "caster",
+      "relative_to": "test_egg0",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: a dormant heal on the damaged owner gives 5 Heat, not 10",
+      "actor": "caster",
+      "metric": "aura_stacks",
+      "spell": 807389,
+      "equals": 5
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: a dormant heal on the damaged owner casts Lucifron's Rage 524624 once, not twice",
+      "actor": "caster",
+      "metric": "spell_cast_count",
+      "spell": 524624,
+      "relative_to": "test_rage0",
+      "equals": 1
+    }
+  ]
+}

@@ -3,7 +3,8 @@
   "name": "Echo of Nozdormu hides every Explode rank from the Book of Ascension (#7120)",
   "contract": [
     "A level26 Draconic Pyromancer holding the Echo of Nozdormu conversion (aura520937) converts Explode800792 into Echo rank3803408. While the conversion is active the Book lists no Explode rank at all: neither the known rank1 as a used row nor its upgrades as trainable rows, and a direct purchase of the next rank is refused without taking money or teaching anything.",
-    "Returning to Incineration38 drops the conversion and restores ordinary Explode, so the rows come back. Buying the remaining Explode ranks there and returning to Draconic39 hides all five known ranks and converts each of them to the same Echo rank."
+    "Returning to Incineration38 drops the conversion and restores ordinary Explode, so the rows come back. Buying the remaining Explode ranks there and returning to Draconic39 hides all five known ranks and converts each of them to the same Echo rank.",
+    "A specialization switch dismisses every controlled summon, the Book included (#14471), so the Book is summoned again after each switch before it is opened. Book of Descension 97930 shares the 1.5 s global cooldown (StartRecoveryCategory 133, StartRecoveryTime 1500), so the summon waits it out first."
   ],
   "timeout_ms": 120000,
   "players": [
@@ -155,6 +156,34 @@
       "label": "The ordinary Explode button converts to the appropriate Echo rank"
     },
     {
+      "action": "assert",
+      "label": "#14471: the specialization switch dismissed the Book",
+      "actor": "pyro",
+      "metric": "owned_creature_count",
+      "entry": 75115,
+      "equals": 0,
+      "within_ms": 2000
+    },
+    {
+      "action": "wait",
+      "label": "Let the global cooldown pass",
+      "ms": 1600
+    },
+    {
+      "action": "cast",
+      "label": "Summon the Book again",
+      "actor": "pyro",
+      "spell": 97930
+    },
+    {
+      "action": "assert",
+      "actor": "pyro",
+      "metric": "owned_creature_count",
+      "entry": 75115,
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
       "action": "gossip_hello",
       "actor": "pyro"
     },
@@ -272,6 +301,34 @@
       "equals": 0,
       "within_ms": 2000,
       "label": "Incineration takes the Echo rank back"
+    },
+    {
+      "action": "assert",
+      "label": "#14471: the specialization switch dismissed the Book",
+      "actor": "pyro",
+      "metric": "owned_creature_count",
+      "entry": 75115,
+      "equals": 0,
+      "within_ms": 2000
+    },
+    {
+      "action": "wait",
+      "label": "Let the global cooldown pass",
+      "ms": 1600
+    },
+    {
+      "action": "cast",
+      "label": "Summon the Book again",
+      "actor": "pyro",
+      "spell": 97930
+    },
+    {
+      "action": "assert",
+      "actor": "pyro",
+      "metric": "owned_creature_count",
+      "entry": 75115,
+      "equals": 1,
+      "within_ms": 5000
     },
     {
       "action": "gossip_hello",
@@ -426,6 +483,34 @@
       "spell": 502060,
       "equals": 803408,
       "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "#14471: the specialization switch dismissed the Book",
+      "actor": "pyro",
+      "metric": "owned_creature_count",
+      "entry": 75115,
+      "equals": 0,
+      "within_ms": 2000
+    },
+    {
+      "action": "wait",
+      "label": "Let the global cooldown pass",
+      "ms": 1600
+    },
+    {
+      "action": "cast",
+      "label": "Summon the Book again",
+      "actor": "pyro",
+      "spell": 97930
+    },
+    {
+      "action": "assert",
+      "actor": "pyro",
+      "metric": "owned_creature_count",
+      "entry": 75115,
+      "equals": 1,
+      "within_ms": 5000
     },
     {
       "action": "gossip_hello",

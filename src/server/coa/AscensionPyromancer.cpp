@@ -2,9 +2,12 @@
 #include "AscensionPyromancer.h"
 #include "AscensionPyromancerData.h"
 #include "CellImpl.h"
+#include "GameTime.h"
 #include "GridNotifiers.h"
 #include "GridNotifiersImpl.h"
 #include "MotionMaster.h"
+#include "MoveSpline.h"
+#include "ObjectAccessor.h"
 #include "Player.h"
 #include "Random.h"
 #include "ScriptMgr.h"
@@ -57,7 +60,7 @@ bool Spender(SpellInfo const* info)
 }
 bool Derived(SpellInfo const* info)
 {
-    return info && Any(info, {503864, 704817, 804103, 680962, 704274, 707892, 707595, 807403});
+    return info && Any(info, {503864, 504751, 704817, 804103, 680962, 704274, 707892, 707595, 807403});
 }
 uint32 Count(Unit const* unit, uint32 id)
 {
@@ -343,43 +346,148 @@ void SyncBlazeHealingReduction(Player* player, Unit* target, Aura const* blaze)
     reduction->SetMaxDuration(blaze->GetMaxDuration());
     reduction->SetDuration(blaze->GetDuration());
 }
+namespace
+{
+std::array<uint32, 3> SpreadValueKeys(uint32 id)
+{
+    return {704856u, id, id + 1};
+}
+SpreadEffect Snapshot(Aura const* aura)
+{
+    SpreadEffect result;
+    result.id = aura->GetId();
+    result.stacks = aura->GetStackAmount();
+    result.maxDuration = aura->GetMaxDuration();
+    result.duration = aura->GetDuration();
+    auto const keys = SpreadValueKeys(result.id);
+    for (size_t i = 0; i < keys.size(); ++i)
+        result.values[i] = aura->GetScriptValue(keys[i]);
+    for (uint8 i = 0; i < MAX_SPELL_EFFECTS; ++i)
+        if (AuraEffect const* effect = aura->GetEffect(i))
+            result.parts[i] = {true, effect->GetAmount(), effect->GetPeriodicTimer(), effect->GetCritChance(),
+                               effect->GetPctMods()};
+    return result;
+}
+bool CopyEffect(Player* player, Unit* target, SpreadEffect const& effect)
+{
+    if (Aura* old = target->GetAura(effect.id, player->GetGUID()); old && old->GetDuration() >= effect.duration)
+        return false;
+    Aura* copy = player->AddAura(effect.id, target);
+    if (!copy)
+        return false;
+    copy->SetStackAmount(effect.stacks);
+    copy->SetMaxDuration(effect.maxDuration);
+    copy->SetDuration(effect.duration);
+    if (Named(copy->GetSpellInfo(), BlazeRoot))
+        SyncBlazeHealingReduction(player, target, copy);
+    auto const keys = SpreadValueKeys(effect.id);
+    for (size_t i = 0; i < keys.size(); ++i)
+        copy->SetScriptValue(keys[i], effect.values[i]);
+    for (uint8 i = 0; i < MAX_SPELL_EFFECTS; ++i)
+        if (effect.parts[i].present)
+            if (AuraEffect* next = copy->GetEffect(i))
+            {
+                next->ChangeAmount(effect.parts[i].amount);
+                next->SetCritChance(effect.parts[i].critChance);
+                next->SetPctMods(effect.parts[i].pctMods);
+                next->SetPeriodicTimer(effect.parts[i].periodicTimer);
+            }
+    return true;
+}
+bool SpreadTarget(Player* player, Unit* source, Unit* target)
+{
+    return target != source && player->IsValidAttackTarget(target) && player->IsWithinLOSInMap(target);
+}
+using SpreadNeed = std::pair<bool, int32>;
+SpreadNeed Need(Player* player, Unit* target, std::vector<SpreadEffect> const& effects)
+{
+    bool carries = false;
+    int32 least = INT32_MAX;
+    for (SpreadEffect const& effect : effects)
+    {
+        Aura const* aura = target->GetAura(effect.id, player->GetGUID());
+        carries |= aura != nullptr;
+        least = std::min(least, !aura ? 0 : aura->GetDuration() < 0 ? INT32_MAX : aura->GetDuration());
+    }
+    return {carries, least};
+}
+std::vector<SpreadEffect> FieryPassionEffects(Player* player, Unit* source)
+{
+    std::vector<SpreadEffect> result;
+    PyromancerState& state = State(player);
+    bool const fallen = !source->IsAlive() && state.fallen == source->GetGUID() &&
+                        state.fallenAtMs == uint64(GameTime::GetGameTimeMS().count());
+    for (uint32 root : FieryPassionRoots)
+        if (fallen)
+        {
+            auto const found = std::find_if(state.fallenEffects.begin(), state.fallenEffects.end(),
+                                            [root](SpreadEffect const& effect)
+                                            { return Named(sSpellMgr->GetSpellInfo(effect.id), root); });
+            if (found != state.fallenEffects.end())
+                result.push_back(*found);
+        }
+        else if (Aura const* aura = source->GetAuraOfRankedSpell(root, player->GetGUID()))
+            result.push_back(Snapshot(aura));
+    if (fallen)
+    {
+        state.fallen.Clear();
+        state.fallenEffects.clear();
+    }
+    return result;
+}
+}
 void Spread(Player* player, Unit* source, std::initializer_list<uint32> roots, uint32 count, float radius)
 {
     if (!source || !count)
         return;
     for (Unit* target : Nearby(source, radius))
     {
-        if (target == source || !player->IsValidAttackTarget(target) || !player->IsWithinLOSInMap(target))
+        if (!SpreadTarget(player, source, target))
             continue;
         bool copied = false;
         for (uint32 root : roots)
             if (Aura* aura = source->GetAuraOfRankedSpell(root, player->GetGUID()))
-            {
-                if (Aura* old = target->GetAura(aura->GetId(), player->GetGUID());
-                    old && old->GetDuration() >= aura->GetDuration())
-                    continue;
-                if (Aura* copy = player->AddAura(aura->GetId(), target))
-                {
-                    copy->SetStackAmount(aura->GetStackAmount());
-                    copy->SetMaxDuration(aura->GetMaxDuration());
-                    copy->SetDuration(aura->GetDuration());
-                    if (Named(copy->GetSpellInfo(), BlazeRoot))
-                        SyncBlazeHealingReduction(player, target, copy);
-                    for (uint32 key : {704856u, aura->GetId(), aura->GetId() + 1})
-                        copy->SetScriptValue(key, aura->GetScriptValue(key));
-                    for (uint8 i = 0; i < MAX_SPELL_EFFECTS; ++i)
-                        if (AuraEffect* effect = aura->GetEffect(i))
-                            if (AuraEffect* next = copy->GetEffect(i))
-                            {
-                                next->ChangeAmount(effect->GetAmount());
-                                next->SetCritChance(effect->GetCritChance());
-                                next->SetPctMods(effect->GetPctMods());
-                                next->SetPeriodicTimer(effect->GetPeriodicTimer());
-                            }
-                    copied = true;
-                }
-            }
+                copied |= CopyEffect(player, target, Snapshot(aura));
         if (copied && !--count)
+            break;
+    }
+}
+void RememberFallenEffect(Player* player, Unit* fallen, Aura const* aura)
+{
+    if (!player || !fallen || !aura || aura->GetCasterGUID() != player->GetGUID() || !player->HasAura(FieryPassion) ||
+        std::none_of(FieryPassionRoots.begin(), FieryPassionRoots.end(),
+                     [aura](uint32 root) { return Named(aura->GetSpellInfo(), root); }))
+        return;
+    PyromancerState& state = State(player);
+    uint64 const now = uint64(GameTime::GetGameTimeMS().count());
+    if (state.fallen != fallen->GetGUID() || state.fallenAtMs != now)
+    {
+        state.fallen = fallen->GetGUID();
+        state.fallenAtMs = now;
+        state.fallenEffects.clear();
+    }
+    state.fallenEffects.push_back(Snapshot(aura));
+}
+void SpreadFieryPassion(Player* player, Unit* source)
+{
+    if (!player || !source)
+        return;
+    std::vector<SpreadEffect> const effects = FieryPassionEffects(player, source);
+    if (effects.empty())
+        return;
+    float const radius = sSpellMgr->GetSpellInfo(FieryPassionArea)->Effects[0].CalcRadius(player);
+    std::vector<std::pair<SpreadNeed, Unit*>> candidates;
+    for (Unit* target : Nearby(source, radius))
+        if (SpreadTarget(player, source, target))
+            candidates.emplace_back(Need(player, target, effects), target);
+    std::stable_sort(candidates.begin(), candidates.end(),
+                     [](auto const& a, auto const& b) { return a.first < b.first; });
+    for (auto const& candidate : candidates)
+    {
+        bool copied = false;
+        for (SpreadEffect const& effect : effects)
+            copied |= CopyEffect(player, candidate.second, effect);
+        if (copied)
             break;
     }
 }
@@ -414,7 +522,7 @@ void Accumulate(Player* player, Unit* target, uint32 id, uint32 total)
         aura->SetScriptValue(id + 1, ticks);
     }
 }
-void AspectChain(Player* player, Unit* target, uint32 damage, uint32 remaining)
+void AspectChain(Player* player, Unit* target, uint32 copy, uint32 damage, uint32 remaining)
 {
     uint32 const next = CalculatePct(damage, Amount(504750));
     if (!next || !target || !target->IsAlive())
@@ -424,15 +532,15 @@ void AspectChain(Player* player, Unit* target, uint32 damage, uint32 remaining)
     uint32 const previousRemaining = state.aspectRemaining;
     state.event = true;
     state.aspectRemaining = remaining;
-    Copy(player, target, 503864, next);
+    Copy(player, target, copy, next);
     state.aspectRemaining = previousRemaining;
     state.event = previousEvent;
 }
-void Aspect(Player* player, Unit* target, uint32 damage, bool guaranteed)
+void Aspect(Player* player, Unit* target, uint32 copy, uint32 damage, bool guaranteed)
 {
     if (!damage || !target || !target->IsAlive() || (!guaranteed && !Chance(player, 504750)))
         return;
-    AspectChain(player, target, damage, 3);
+    AspectChain(player, target, copy, damage, 3);
 }
 void Refresh(Player* player)
 {
@@ -454,10 +562,10 @@ void Refresh(Player* player)
     for (auto const& pair : player->GetSpellMap())
         if (player->HasSpell(pair.first) && Named(sSpellMgr->GetSpellInfo(pair.first), 800792))
             player->SetTemporarySpellReplacement(pair.first, player->HasAura(520937) ? Highest(player, 802174) : 0);
+    SyncActionBars(player);
     if (!player->HasAura(520937))
         for (uint32 id : PyromancerEchoRanks)
             player->removeSpell(id, SPEC_MASK_ALL, false);
-    SyncActionBars(player);
     if (player->HasAura(300751) && Count(player, EmberAura))
     {
         if (!player->HasAura(807542))
@@ -510,14 +618,16 @@ void StartDash(Player* player)
         distance = 15;
     if (forward || strafe)
     {
-        float rate = player->GetSpeedRate(MOVE_RUN);
-        float speed = player->GetSpeed(MOVE_RUN);
+        UnitMoveType const move = player->HasUnitMovementFlag(MOVEMENTFLAG_SWIMMING) ? MOVE_SWIM : MOVE_RUN;
+        float rate = player->GetSpeedRate(move);
+        float speed = player->GetSpeed(move);
         if (speed > 0 && speed < 35.0f)
         {
             float surge = rate * 35.0f / speed;
             state.surgeMs = uint32(1000.0f * distance / 35.0f);
             state.surgeRate = surge;
-            player->SetSpeed(MOVE_RUN, surge, true);
+            state.surgeMove = move;
+            player->SetSpeed(move, surge, true);
         }
         return;
     }
@@ -530,12 +640,38 @@ void UpdateDash(Player* player, uint32 diff)
     auto& state = State(player);
     if (state.surgeMs)
     {
-        if (player->IsAlive() && player->GetSpeedRate(MOVE_RUN) != state.surgeRate)
-            player->SetSpeed(MOVE_RUN, state.surgeRate, true);
+        if (player->IsAlive() && player->GetSpeedRate(state.surgeMove) != state.surgeRate)
+            player->SetSpeed(state.surgeMove, state.surgeRate, true);
         state.surgeMs = state.surgeMs > diff ? state.surgeMs - diff : 0;
         if (!state.surgeMs)
-            player->UpdateSpeed(MOVE_RUN, true);
+            player->UpdateSpeed(state.surgeMove, true);
     }
+}
+void StartDeathFromAbove(Player* player, SpellInfo const* info)
+{
+    float const speedXY = DeathFromAboveFlightYards * 1000.0f / DeathFromAboveFlightMs;
+    float const speedZ = info->Effects[EFFECT_0].CalcValue(player) / 10.0f;
+    Position end = player->GetPosition();
+    player->MovePositionToFirstCollision(end, DeathFromAboveFlightYards, 0.0f);
+    State(player).deathFromAboveFlight = true;
+    player->SetCanTeleport(true);
+    player->GetMotionMaster()->MoveJump(end.GetPositionX(), end.GetPositionY(), end.GetPositionZ(), speedXY, speedZ);
+    sScriptMgr->AnticheatSetUnderACKmount(player);
+    State(player).scheduler.Schedule(50ms,
+                                     [guid = player->GetGUID()](TaskContext context)
+                                     {
+                                         Player* player = ObjectAccessor::FindConnectedPlayer(guid);
+                                         if (!player)
+                                             return;
+                                         if (player->IsAlive() && player->IsInWorld() &&
+                                             !player->movespline->Finalized())
+                                         {
+                                             context.Repeat(50ms);
+                                             return;
+                                         }
+                                         State(player).deathFromAboveFlight = false;
+                                         player->RemoveAurasDueToSpell(DeathFromAboveSoar, player->GetGUID());
+                                     });
 }
 }
 namespace

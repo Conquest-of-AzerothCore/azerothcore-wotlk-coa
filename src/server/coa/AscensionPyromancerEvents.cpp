@@ -24,7 +24,8 @@ class aura_ascension_pyromancer_event : public AuraScript
     {
         if (!e.GetHealInfo())
             return 0;
-        return id == 704275 ? e.GetHealInfo()->GetHeal() : e.GetHealInfo()->GetEffectiveHeal();
+        bool whole = id == 704275 || (id == 806736 && !Any(e.GetSpellInfo(), {806742}));
+        return whole ? e.GetHealInfo()->GetHeal() : e.GetHealInfo()->GetEffectiveHeal();
     }
     bool Check(ProcEventInfo& e)
     {
@@ -76,7 +77,7 @@ class aura_ascension_pyromancer_event : public AuraScript
             return healing && critical;
         case 300932:
         case 704863:
-            return healing && info && Any(info, {707110, 706856});
+            return healing && e.GetActor() == GetTarget() && info && Any(info, {707110, 706856});
         case 524624:
             return damage && e.GetActionTarget() != GetTarget() && e.GetActionTarget()->IsAlive() &&
                    roll_chance_i(GetSpellInfo()->ProcChance);
@@ -91,7 +92,7 @@ class aura_ascension_pyromancer_event : public AuraScript
         case 704800:
             return periodic && Chance(player, id);
         case 704801:
-            return damage && critical && !periodic && Spender(info);
+            return damage && critical && !periodic && (Spender(info) || (info && info->Id == 680371));
         case 704855:
             return healing && info && Any(info, {800806, 803819});
         case 706464:

@@ -1,0 +1,258 @@
+{
+  "schema": 1,
+  "name": "Pyromancer: a critical Ignis Ultimatus hit Scorches the target (#15694)",
+  "contract": [
+    "Scorched 704801 (Spell.dbc /srv/coa/server-data/dbc): 'Direct critical strikes with Ember spenders now Scorch",
+    "the target, Burning them for an additional 30% of the damage dealt over $680962d.' 680962 lasts 6000 ms with a",
+    "2000 ms period (3 ticks). Ignis Ultimatus 680369 reads 'Consumes 1 Ember' and deals its damage through a",
+    "separate spell, 680371 (SPELL_EFFECT_SCHOOL_DAMAGE, cone in front of the caster), cast when the channel ends.",
+    "The class event handler tested the damage spell against the Ember spender list, which names 680369 but not",
+    "680371, so a critical Ignis Ultimatus hit never applied Scorched. The caster carries Cruelty 705109",
+    "(SPELL_AURA_MOD_CRIT_PCT) set to -100 for the control and +100 for the discriminating cast, so neither outcome",
+    "is rolled; 10000 spell hit rating and spell penetration 823764 keep the hit whole. Flamecasting 804301 is",
+    "cleared so Ignis Ultimatus adds no stack bonus. Control: a non-critical Ignis Ultimatus hit applies no",
+    "Scorched. Discriminating: a critical hit applies 680962, whose 3 ticks total 30% of that hit (each tick is the",
+    "floor of a third of the total, within 0.003). Before the fix the critical hit applied no Scorched."
+  ],
+  "timeout_ms": 90000,
+  "players": [
+    {
+      "id": "pyro",
+      "race": 1,
+      "class": 24,
+      "level": 60,
+      "spell_hit_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "dummy",
+      "owner": "pyro",
+      "entry": 36,
+      "level": 60,
+      "health": 1000000,
+      "distance": 10
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let spawn AI and level scaling settle",
+      "ms": 5000
+    },
+    {
+      "action": "learn",
+      "actor": "pyro",
+      "spell": 680369
+    },
+    {
+      "action": "learn",
+      "actor": "pyro",
+      "spell": 704801
+    },
+    {
+      "action": "set_aura",
+      "label": "Spell penetration fixture: no partial resists",
+      "actor": "pyro",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "pyro",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "pyro",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "pyro",
+      "spell": 705109,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "label": "CONTROL: the caster cannot crit",
+      "actor": "pyro",
+      "spell": 705109,
+      "stacks": 1,
+      "effect": 0,
+      "amount": -100
+    },
+    {
+      "action": "set_aura",
+      "label": "Ignis Ultimatus consumes 1 Ember",
+      "actor": "pyro",
+      "spell": 807533,
+      "stacks": 1
+    },
+    {
+      "action": "select",
+      "actor": "pyro",
+      "target": "dummy"
+    },
+    {
+      "action": "cast",
+      "label": "CONTROL: channel Ignis Ultimatus at the dummy",
+      "actor": "pyro",
+      "spell": 680369,
+      "target": "dummy"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Ignis Ultimatus cast is accepted",
+      "actor": "pyro",
+      "metric": "cast_failure",
+      "spell": 680369,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the line hit 680371 lands on the dummy when the channel ends",
+      "actor": "pyro",
+      "metric": "spell_damage_count",
+      "spell": 680371,
+      "target": "dummy",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the line hit is not critical",
+      "actor": "pyro",
+      "metric": "spell_damage_count",
+      "spell": 680371,
+      "target": "dummy",
+      "critical": true,
+      "equals": 0
+    },
+    {
+      "action": "wait",
+      "label": "Let any proc resolve",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: a non-critical Ignis Ultimatus hit applies no Scorched",
+      "actor": "dummy",
+      "metric": "aura",
+      "spell": 680962,
+      "equals": 0
+    },
+    {
+      "action": "snapshot",
+      "label": "Ignis Ultimatus damage before the critical cast",
+      "actor": "pyro",
+      "metric": "spell_damage_total",
+      "spell": 680371,
+      "target": "dummy",
+      "save_as": "ignis_before"
+    },
+    {
+      "action": "set_aura",
+      "label": "The caster always crits",
+      "actor": "pyro",
+      "spell": 705109,
+      "stacks": 1,
+      "effect": 0,
+      "amount": 100
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "pyro",
+      "spell": 680369
+    },
+    {
+      "action": "set_aura",
+      "actor": "pyro",
+      "spell": 804301,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "pyro",
+      "spell": 807533,
+      "stacks": 1
+    },
+    {
+      "action": "wait",
+      "label": "Let the global cooldown end",
+      "ms": 1600
+    },
+    {
+      "action": "cast",
+      "label": "Channel Ignis Ultimatus at the dummy, critical",
+      "actor": "pyro",
+      "spell": 680369,
+      "target": "dummy"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the second Ignis Ultimatus cast is accepted",
+      "actor": "pyro",
+      "metric": "cast_failure",
+      "spell": 680369,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the second line hit is critical",
+      "actor": "pyro",
+      "metric": "spell_damage_count",
+      "spell": 680371,
+      "target": "dummy",
+      "critical": true,
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "snapshot",
+      "label": "The critical Ignis Ultimatus hit",
+      "actor": "pyro",
+      "metric": "spell_damage_total",
+      "spell": 680371,
+      "target": "dummy",
+      "relative_to": "ignis_before",
+      "save_as": "ignis_crit"
+    },
+    {
+      "action": "assert",
+      "label": "A critical Ignis Ultimatus hit Scorches the dummy",
+      "actor": "dummy",
+      "metric": "aura",
+      "spell": 680962,
+      "equals": 1,
+      "within_ms": 500
+    },
+    {
+      "action": "wait",
+      "label": "Let Scorched run its 6000 ms (3 ticks of 2000 ms)",
+      "ms": 6500
+    },
+    {
+      "action": "assert",
+      "label": "Scorched ticks 3 times",
+      "actor": "pyro",
+      "metric": "spell_damage_count",
+      "spell": 680962,
+      "target": "dummy",
+      "equals": 3
+    },
+    {
+      "action": "assert",
+      "label": "Scorched deals 30% of the critical Ignis Ultimatus hit",
+      "actor": "pyro",
+      "metric": "spell_damage_total",
+      "spell": 680962,
+      "target": "dummy",
+      "ratio_to": "ignis_crit",
+      "min": 0.297,
+      "max": 0.3001
+    }
+  ]
+}
