@@ -6,7 +6,7 @@
     "the other side of the max level (60 kills 59, 59 kills 60), drops no chest and loses no gold. The",
     "killer is told the level range or the max-level rule refused the loot; the victim is told the rule.",
     "40 kills 34: no chest, level-range line. 60 kills 59 and 59 kills 60: no chest, max-level line.",
-    "40 kills 35 (5 apart, both below max): the chest drops and no further level-range line is sent.",
+    "A second level 40 killer kills 35 (5 apart, both below max): the chest drops and it gets no line.",
     "Every kill is a real killing blow at one spot, so the chest count stays 0 until the last kill;",
     "no other scenario drops a High-Risk chest within 20 yards of it (the chest count is phase-wide).",
     "Killer line, from the PR author's screenshot of original Ascension: \"You've killed a player that",
@@ -75,6 +75,15 @@
       "race": 1,
       "class": 1,
       "level": 60
+    },
+    {
+      "id": "k40b",
+      "race": 2,
+      "class": 1,
+      "level": 40,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000,
+      "spell_hit_rating": 10000
     }
   ],
   "steps": [
@@ -113,6 +122,17 @@
     {
       "action": "pvp",
       "actor": "k59",
+      "enabled": true
+    },
+    {
+      "action": "set_aura",
+      "actor": "k40b",
+      "spell": 1004019,
+      "stacks": 1
+    },
+    {
+      "action": "pvp",
+      "actor": "k40b",
       "enabled": true
     },
     {
@@ -419,12 +439,12 @@
     },
     {
       "action": "attack",
-      "actor": "k40",
+      "actor": "k40b",
       "target": "v35"
     },
     {
       "action": "assert",
-      "label": "k40 kills v35",
+      "label": "k40b kills v35",
       "actor": "v35",
       "metric": "alive",
       "equals": 0,
@@ -432,7 +452,7 @@
     },
     {
       "action": "stop_attack",
-      "actor": "k40"
+      "actor": "k40b"
     },
     {
       "action": "wait",
@@ -441,7 +461,7 @@
     {
       "action": "assert",
       "label": "5 levels apart drops the chest",
-      "actor": "k40",
+      "actor": "k40b",
       "metric": "nearby_gameobject_count",
       "entry": 994300,
       "equals": 1,
@@ -449,11 +469,19 @@
     },
     {
       "action": "assert",
-      "label": "no second level-range line for the kill in range",
-      "actor": "k40",
+      "label": "DISCRIMINATING: no level-range line for the kill in range",
+      "actor": "k40b",
       "metric": "system_message_contains",
       "text": "wasn't in your level range (5 levels), no items were dropped",
-      "equals": 1
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "no max-level line for the kill in range",
+      "actor": "k40b",
+      "metric": "system_message_contains",
+      "text": "both players are max level or both are below it, no items were dropped",
+      "equals": 0
     },
     {
       "action": "assert",
