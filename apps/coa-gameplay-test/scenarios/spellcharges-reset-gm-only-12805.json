@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "name": ".spellcharges reset is a Game Master command (#12805)",
+  "contract": ".spellcharges reset refills every spell-charge pool of the caller (Player::RestoreAllSpellCharges), so on a player account it removes every charge limit. It was registered at SEC_PLAYER. Mongoose Bite 901004 has 3 charges (SpellCharges.dbc category 2, 10 second recharge). A player account spends one charge and sends the command: it is refused and the pool stays at 2. A Game Master account (security 2) does the same: the command is accepted and the pool is back at 3 well inside the recharge time.",
+  "timeout_ms": 90000,
+  "players": [
+    {"id": "player", "race": 1, "class": 10, "level": 60, "melee_hit_rating": 10000, "expertise_rating": 10000},
+    {"id": "gm", "race": 1, "class": 10, "level": 60, "security": 2, "melee_hit_rating": 10000, "expertise_rating": 10000}
+  ],
+  "creatures": [
+    {"id": "enemy", "owner": "player", "entry": 36, "level": 60, "health": 500000, "distance": 3},
+    {"id": "gm_enemy", "owner": "gm", "entry": 36, "level": 60, "health": 500000, "distance": 3}
+  ],
+  "steps": [
+    {"action": "wait", "label": "Let login hooks and spawn AI settle", "ms": 3000},
+    {"action": "learn", "actor": "player", "spell": 901004},
+    {"action": "learn", "actor": "gm", "spell": 901004},
+    {"action": "cast", "actor": "player", "spell": 901004, "target": "enemy"},
+    {"action": "assert", "label": "The player spends one charge", "actor": "player", "metric": "spell_charges", "spell": 901004, "equals": 2, "within_ms": 4000},
+    {"action": "command", "label": "DISCRIMINATING: a player account cannot use .spellcharges reset", "actor": "player", "command": ".spellcharges reset", "rejected": true},
+    {"action": "assert", "label": "The spent charge stays spent", "actor": "player", "metric": "spell_charges", "spell": 901004, "equals": 2},
+    {"action": "cast", "actor": "gm", "spell": 901004, "target": "gm_enemy"},
+    {"action": "assert", "label": "The Game Master spends one charge", "actor": "gm", "metric": "spell_charges", "spell": 901004, "equals": 2, "within_ms": 4000},
+    {"action": "command", "label": "A Game Master account can use .spellcharges reset", "actor": "gm", "command": ".spellcharges reset"},
+    {"action": "assert", "label": "The Game Master's pool is full again before the recharge", "actor": "gm", "metric": "spell_charges", "spell": 901004, "equals": 3}
+  ]
+}
