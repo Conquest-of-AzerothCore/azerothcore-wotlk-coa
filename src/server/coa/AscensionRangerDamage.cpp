@@ -1,5 +1,6 @@
 /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
 
+#include "AscensionClientSpellPatches.h"
 #include "AscensionRangerDamage.h"
 #include "ItemTemplate.h"
 #include "Log.h"
@@ -101,6 +102,7 @@ void ApplyFalconstrikeCooldownContract(SpellInfo* spellInfo)
 
     spellInfo->RecoveryTime = 0;
     spellInfo->CategoryRecoveryTime = 0;
+    Ascension::ClientSpellPatches::Instance().Register(spellInfo->Id);
 }
 
 bool IsRustyShivContract(SpellInfo const* spellInfo)

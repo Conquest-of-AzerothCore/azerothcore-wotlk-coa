@@ -23,7 +23,7 @@ struct Offer
     std::uint32_t SpellId;
 };
 
-inline constexpr std::array<Offer, 116> Offers =
+inline constexpr std::array<Offer, 112> Offers =
 {{
     { 14, 26, 0, 535598 },
     { 14, 30, 0, 535599 },

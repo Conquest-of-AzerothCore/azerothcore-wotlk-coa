@@ -5150,34 +5150,40 @@ void Spell::EffectSanctuary(SpellEffIndex /*effIndex*/)
 
     // Stop player-controlled attackers before CombatStop clears unitTarget's attacker state so pets
     // drop their chase, active attack, and queued forced commands instead of immediately re-engaging.
-    for (Unit* enemy : targets)
+    if (unitTarget->IsPlayer())
     {
-        Creature* creature = enemy->ToCreature();
-        if (!creature || creature == unitTarget ||
-            (!creature->IsControlledByPlayer() && !creature->GetCharmerOrOwnerPlayerOrPlayerItself()))
-            continue;
+        for (Unit* enemy : targets)
+        {
+            Creature* creature = enemy->ToCreature();
+            if (!creature || creature == unitTarget ||
+                (!creature->IsControlledByPlayer() && !creature->GetCharmerOrOwnerPlayerOrPlayerItself()))
+                continue;
 
-        if (CharmInfo* charmInfo = creature->GetCharmInfo())
-        {
-            if (creature->GetVictim() == unitTarget || creature->GetTarget() == unitTarget->GetGUID() ||
-                charmInfo->GetForcedTarget() == unitTarget->GetGUID())
+            if (CharmInfo* charmInfo = creature->GetCharmInfo())
             {
-                charmInfo->SetForcedSpell(0);
-                charmInfo->SetForcedTargetGUID();
-                if (CreatureAI* ai = creature->AI())
-                    ai->PetStopAttack();
+                if (creature->GetVictim() == unitTarget || creature->GetTarget() == unitTarget->GetGUID() ||
+                    charmInfo->GetForcedTarget() == unitTarget->GetGUID())
+                {
+                    charmInfo->SetForcedSpell(0);
+                    charmInfo->SetForcedTargetGUID();
+                    if (CreatureAI* ai = creature->AI())
+                        ai->PetStopAttack();
+                }
             }
-        }
-        else if (creature->GetVictim() == unitTarget || creature->GetTarget() == unitTarget->GetGUID())
-        {
-            creature->InterruptNonMeleeSpells(false);
-            creature->AttackStop();
-            creature->SetTarget(ObjectGuid::Empty);
-            if (Unit* owner = creature->GetCharmerOrOwner())
+            else if (creature->GetVictim() == unitTarget || creature->GetTarget() == unitTarget->GetGUID())
             {
-                creature->GetMotionMaster()->Clear(false);
-                creature->GetMotionMaster()->MoveFollow(
-                    owner, PET_FOLLOW_DIST, creature->GetFollowAngle(), MOTION_SLOT_ACTIVE);
+                creature->InterruptNonMeleeSpells(false);
+                creature->AttackStop();
+                creature->SetTarget(ObjectGuid::Empty);
+                if (!creature->IsTotem())
+                {
+                    if (Unit* owner = creature->GetCharmerOrOwner())
+                    {
+                        creature->GetMotionMaster()->Clear(false);
+                        creature->GetMotionMaster()->MoveFollow(
+                            owner, PET_FOLLOW_DIST, creature->GetFollowAngle(), MOTION_SLOT_ACTIVE);
+                    }
+                }
             }
         }
     }

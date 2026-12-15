@@ -6,7 +6,6 @@
 #include "Player.h"
 #include "Random.h"
 #include "ScriptMgr.h"
-#include <array>
 
 namespace
 {
@@ -35,40 +34,9 @@ public:
             loot->AddItem(LootStoreItem(ITEM_CRUDE_LEATHER, 0, 100.0f, false, LOOT_MODE_DEFAULT, 0, 1, 1));
     }
 };
-
-constexpr std::array<uint32, 7> CURE_LEATHER_SPELLS = {
-    804790, 804791, 804792, 804793, 804794, 804795, 804796
-};
-
-class bushcraft_cure_leather_recovery : public PlayerScript
-{
-public:
-    bushcraft_cure_leather_recovery() : PlayerScript("bushcraft_cure_leather_recovery",
-        {PLAYERHOOK_ON_LOGIN}) { }
-
-    void OnPlayerLogin(Player* player) override
-    {
-        if (!player)
-            return;
-
-        PlayerSpellMap& spells = player->GetSpellMap();
-        for (uint32 spellId : CURE_LEATHER_SPELLS)
-        {
-            auto itr = spells.find(spellId);
-            if (itr == spells.end() || itr->second->State == PLAYERSPELL_REMOVED || itr->second->Active)
-                continue;
-
-            itr->second->Active = true;
-            if (itr->second->State == PLAYERSPELL_UNCHANGED)
-                itr->second->State = PLAYERSPELL_CHANGED;
-            player->SendLearnPacket(spellId, true);
-        }
-    }
-};
 }
 
 void AddSC_AscensionBushcraft()
 {
     new bushcraft_crude_leather();
-    new bushcraft_cure_leather_recovery();
 }

@@ -465,11 +465,6 @@ bool IsRangerToxicDart(uint32 spellId)
     return spellId == 807237 || IsSpellInRange(spellId, 807324, 807330);
 }
 
-bool IsRangerPrecisionShot(uint32 spellId)
-{
-    return spellId == 500075 || IsSpellInRange(spellId, 572108, 572113);
-}
-
 void ApplyRangerEludeExitEffects(Player* player, bool removedByDeath)
 {
     if (!player || player->getClass() != CLASS_RANGER || removedByDeath || !player->IsAlive() ||
@@ -1124,6 +1119,11 @@ void ApplyClientSpellCharges(SpellInfo* spellInfo)
     spellInfo->ChargeRecoveryKey = ChargeRankRoot(spellInfo->Id);
     spellInfo->ChargeCategoryId = charge->second.Category;
 }
+}
+
+bool IsRangerPrecisionShot(std::uint32_t spellId)
+{
+    return spellId == 500075 || IsSpellInRange(spellId, 572108, 572113);
 }
 
 void ApplyAscensionClassMechanics(SpellInfo* spellInfo)
