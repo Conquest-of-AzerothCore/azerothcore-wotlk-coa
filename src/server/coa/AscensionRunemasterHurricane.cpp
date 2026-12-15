@@ -86,9 +86,10 @@ bool StrikeHurricane(Unit* player, Aura* aura)
     {
         if (player->IsUnderWater())
             z = std::max(z, target->GetPositionZ());
-        player->NearTeleportTo(x, y, z, player->GetOrientation());
+        player->NearTeleportTo(x, y, z, Position(x, y, z).GetAbsoluteAngle(target));
     }
-    player->SetFacingToObject(target);
+    else
+        player->SetFacingToObject(target);
     player->CastSpell(target,
         aura->GetId() == SPELL_RUNIC_HURRICANE ? SPELL_RUNIC_HURRICANE_HIT : SPELL_HURRICANE_HIT, true);
     return true;

@@ -5122,6 +5122,10 @@ private:
         }
         if (metric == "distance")
             return unit->GetExactDist2d(GetUnit(step.get<std::string>("target")));
+        if (metric == "target_facing_offset")
+            return std::fabs(Position::NormalizeOrientation(
+                unit->GetRelativeAngle(GetUnit(step.get<std::string>("target"))) + float(M_PI)) - float(M_PI))
+                * 180.0 / M_PI;
         if (metric == "threat_per_damage")
         {
             Creature* creature = unit->ToCreature();

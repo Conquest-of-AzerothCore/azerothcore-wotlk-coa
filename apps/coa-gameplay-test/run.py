@@ -245,7 +245,7 @@ METRICS = TIMELINE_METRICS | EVENT_TIME_METRICS | SPELL_DAMAGE_METRICS | SPELL_H
     'owned_creature_avoided_count',
     'owned_creature_heal_count', 'owned_creature_heal_total', 'owned_creature_effective_heal_total',
     'pet_run_speed_rate',
-    'distance', 'spawn_active', 'spawn_display', 'threat', 'threat_per_damage',
+    'distance', 'target_facing_offset', 'spawn_active', 'spawn_display', 'threat', 'threat_per_damage',
     'spell_proc_count', 'spell_proc_chance', 'spell_proc_cooldown_ms', 'aura_proc_rate',
     'temporary_spell_replacement',
     'aura_apply_count',
@@ -1785,7 +1785,7 @@ def validate(scenario, clock=REAL_CLOCK):
                 for key in ('incoming', 'heal'):
                     if key in step:
                         require(type(step[key]) is bool, f'{where}: {key} must be boolean')
-            if metric == 'distance':
+            if metric in {'distance', 'target_facing_offset'}:
                 require('target' in step, f'{where}: {metric} metric needs target')
             if metric == 'has_aura_state':
                 require('target' in step, f'{where}: {metric} metric needs target')
