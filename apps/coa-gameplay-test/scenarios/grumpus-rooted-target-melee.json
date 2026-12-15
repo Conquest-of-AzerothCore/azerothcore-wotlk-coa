@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "name": "Grumpus keeps hitting a rooted player after Knock Away",
+  "contract": [
+    "Grumpus 499455 roots players with Frost Nova 11831. Cast as an ordinary SmartAI spell, Knock Away 10101 made",
+    "him back away from a rooted victim in melee range and stay at that distance without swinging. The player here",
+    "stays rooted (42716) from the start, and the first Knock Away comes 5 to 7 seconds into combat, so the old",
+    "script leaves melee every time. He must cast Knock Away, stay in melee range and go on swinging."
+  ],
+  "timeout_ms": 120000,
+  "location": {"map": 0, "x": 211.93, "y": -248.34, "z": 146.0, "o": 2.5},
+  "players": [
+    { "id": "mid", "race": 1, "class": 2, "level": 35 }
+  ],
+  "creatures": [
+    { "id": "grumpus", "owner": "mid", "entry": 499455, "level": 35, "health": 1000000, "distance": 3 }
+  ],
+  "steps": [
+    { "action": "game_event", "event": 2, "active": false },
+    { "action": "wait", "ms": 3000 },
+    { "action": "set_health", "actor": "mid", "value": 10000000, "maximum": 10000000 },
+    { "action": "set_aura", "actor": "mid", "spell": 42716, "stacks": 1 },
+    { "action": "assert", "label": "SETUP: the player is rooted", "actor": "mid", "metric": "rooted", "equals": 1 },
+    { "action": "creature_attack", "actor": "grumpus", "target": "mid" },
+    { "action": "wait", "ms": 12000 },
+    { "action": "assert", "label": "Grumpus casts Knock Away on the rooted player", "actor": "grumpus",
+      "metric": "spell_cast_count", "spell": 10101, "min": 1 },
+    { "action": "assert", "label": "SETUP: the player is still rooted", "actor": "mid", "metric": "rooted",
+      "equals": 1 },
+    { "action": "assert", "label": "DISCRIMINATING: Grumpus stays in melee range (about 13 yards away before)",
+      "actor": "grumpus", "metric": "distance", "target": "mid", "max": 6 },
+    { "action": "snapshot", "actor": "mid", "metric": "melee_attacks_taken", "target": "grumpus",
+      "save_as": "swings" },
+    { "action": "wait", "ms": 30000 },
+    { "action": "assert", "label": "DISCRIMINATING: Grumpus goes on swinging (none before)", "actor": "mid",
+      "metric": "melee_attacks_taken", "target": "grumpus", "relative_to": "swings", "min": 8 },
+    { "action": "assert", "label": "Grumpus is still in melee range after 42 seconds", "actor": "grumpus",
+      "metric": "distance", "target": "mid", "max": 6 }
+  ]
+}
