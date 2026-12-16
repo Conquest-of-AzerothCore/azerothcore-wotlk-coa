@@ -1,0 +1,183 @@
+{
+  "schema": 1,
+  "name": "Cultist: Twilight Shieldtoss throws one shield and applies no slow (#10222)",
+  "contract": [
+    "#10222: a thrown Twilight Shieldtoss played a second shield animation, then slowed the target. The tooltip",
+    "(524876, the same on every rank) reads 'Hurl a cursed shield, dealing ${$m1+$AP*0.09+$SP*0.23} Shadow damage to",
+    "up to $x1 enemies, reduced by ...% with each jump. Damage increased by $500706s1% for each stack of Insanity.'",
+    "It names no slow, and no Spell.dbc tooltip refers to 524880. Live Ascension combat logs agree: 12 Shieldtoss hits",
+    "by 3 Cultists (2026-07-19, 2026-08-17 and 2026-08-22, ranks 524876 and 572141) log only 524876/572141",
+    "SPELL_CAST_SUCCESS and SPELL_DAMAGE, and 524880 has no cast and no aura, although the same logs record those",
+    "casters' other debuffs on the same targets. 524880 'Twilight Shieldtoss' is a missile (Speed 35, SpellVisual",
+    "832725, the same as the main spell) that applies MOD_DECREASE_SPEED -50% for 2000 ms. The DBC links it only as",
+    "EffectTriggerSpell of a DUMMY effect, which the engine does not cast. AscensionClassMechanics.cpp cast it on every",
+    "non-missed hostile Shieldtoss hit, which threw the second shield and applied the slow. A level-20 Cultist",
+    "(rank 804208, levels 18-24, which needs an equipped shield; it carries the same DUMMY link to 524880) with",
+    "spell_hit_rating 10000 throws one Shieldtoss at a stationary dummy 8 yd away, which bounces to a second dummy",
+    "2.8 yd from it. Both hits are required first. spell_cast_count of 524880 must then read 0 (before the fix it reads",
+    "2, one triggered cast per hit, whether the slow lands or not), and the 524880 aura must be absent on both dummies",
+    "about 0.7 s and 1.3 s after the hits are seen. Before the fix the second missile (8-10 yd at 35 yd/s, under 0.3 s)",
+    "had landed by then, and its 2 s slow was still running. A spell_cast_count of 1 for 804208 shows that the metric",
+    "counts this caster's casts."
+  ],
+  "timeout_ms": 60000,
+  "players": [
+    {
+      "id": "cultist",
+      "race": 1,
+      "class": 25,
+      "level": 20,
+      "spell_hit_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "dummy",
+      "owner": "cultist",
+      "entry": 36,
+      "faction": 7,
+      "health": 1000000,
+      "distance": 8,
+      "stationary": true
+    },
+    {
+      "id": "bounce",
+      "owner": "cultist",
+      "entry": 36,
+      "faction": 7,
+      "health": 1000000,
+      "dx": 10,
+      "dy": 2,
+      "stationary": true
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let level scaling settle",
+      "ms": 3000
+    },
+    {
+      "action": "learn",
+      "actor": "cultist",
+      "spell": 9116
+    },
+    {
+      "action": "add_item",
+      "actor": "cultist",
+      "item": 2362
+    },
+    {
+      "action": "equip",
+      "actor": "cultist",
+      "item": 2362,
+      "slot": 16
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: a shield is equipped for Twilight Shieldtoss",
+      "actor": "cultist",
+      "metric": "equipped_item",
+      "slot": 16,
+      "equals": 2362
+    },
+    {
+      "action": "learn",
+      "actor": "cultist",
+      "spell": 804208
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: no 524880 cast before the throw",
+      "actor": "cultist",
+      "metric": "spell_cast_count",
+      "spell": 524880,
+      "equals": 0
+    },
+    {
+      "action": "cast",
+      "label": "Throw one Twilight Shieldtoss",
+      "actor": "cultist",
+      "spell": 804208,
+      "target": "dummy"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the Shieldtoss hit the primary dummy",
+      "actor": "cultist",
+      "metric": "spell_damage_count",
+      "spell": 804208,
+      "target": "dummy",
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the Shieldtoss bounced to the second dummy",
+      "actor": "cultist",
+      "metric": "spell_damage_count",
+      "spell": 804208,
+      "target": "bounce",
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "wait",
+      "label": "Let a second missile land, inside the 2 s window its slow would last",
+      "ms": 700
+    },
+    {
+      "action": "assert",
+      "label": "The primary dummy is not slowed (#10222)",
+      "actor": "dummy",
+      "metric": "aura",
+      "spell": 524880,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "The bounced dummy is not slowed (#10222)",
+      "actor": "bounce",
+      "metric": "aura",
+      "spell": 524880,
+      "equals": 0
+    },
+    {
+      "action": "wait",
+      "label": "Sample again, still inside the 2 s window",
+      "ms": 600
+    },
+    {
+      "action": "assert",
+      "label": "The primary dummy is still not slowed (#10222)",
+      "actor": "dummy",
+      "metric": "aura",
+      "spell": 524880,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "The bounced dummy is still not slowed (#10222)",
+      "actor": "bounce",
+      "metric": "aura",
+      "spell": 524880,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "No second shield missile 524880 is cast for either hit (#10222)",
+      "actor": "cultist",
+      "metric": "spell_cast_count",
+      "spell": 524880,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the metric counts this caster's one Shieldtoss cast",
+      "actor": "cultist",
+      "metric": "spell_cast_count",
+      "spell": 804208,
+      "equals": 1
+    }
+  ]
+}
