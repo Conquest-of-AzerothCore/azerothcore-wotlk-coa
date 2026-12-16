@@ -239,6 +239,17 @@ class RunnerTests(unittest.TestCase):
             with self.subTest(value=value), self.assertRaisesRegex(ValueError, 'all must be a boolean'):
                 run.validate(scenario)
 
+    def test_collect_loot_requires_all_for_a_creature_target(self):
+        step = {'action': 'collect_loot', 'actor': 'caster', 'all': True, 'target': 'target'}
+        scenario = copy.deepcopy(self.scenario)
+        scenario['steps'].append(step)
+        self.assertIs(run.validate(scenario), scenario)
+        for override in ({'all': False}, {'target': 'caster'}):
+            with self.subTest(override=override):
+                scenario['steps'][-1] = {**step, **override}
+                with self.assertRaisesRegex(ValueError, 'collecting corpse loot requires all and a creature target'):
+                    run.validate(scenario)
+
     def test_pool_reference_narrows_loot_pools_only(self):
         step = {'action': 'assert', 'actor': 'caster', 'metric': 'carried_pool_item_count', 'cache': 9426001,
                 'equals': 6}

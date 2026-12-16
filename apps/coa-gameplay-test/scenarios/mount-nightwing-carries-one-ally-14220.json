@@ -1,0 +1,86 @@
+{
+  "schema": 1,
+  "name": "Heart of the Nightwing carries one ally on the player's back (#14220)",
+  "contract": [
+    "Spell 500315 says: Teaches you how to transform into an Obsidian Nightwing, allowing you to carry an ally on",
+    "your back. Its mount creature 500145 uses the client's one-seat vehicle 815 (seat 7784). Boarding is the",
+    "client's CMSG_PLAYER_VEHICLE_ENTER 1192, which the core accepts from party or raid members within 5 yards. A",
+    "player outside the party must be refused, one member must get the seat, a second member must be refused while",
+    "the first stays seated, and dismounting must drop the passenger. Seat looks are client rendering."
+  ],
+  "timeout_ms": 90000,
+  "location": { "map": 0, "x": -9377.45, "y": -1295.63, "z": 56.7373, "o": 0 },
+  "players": [
+    { "id": "owner", "race": 1, "class": 25, "level": 20 },
+    { "id": "friend", "race": 1, "class": 25, "level": 20 },
+    { "id": "second", "race": 1, "class": 25, "level": 20 },
+    { "id": "outsider", "race": 1, "class": 25, "level": 20 }
+  ],
+  "steps": [
+    { "action": "wait", "ms": 4000 },
+    { "action": "set_skill", "actor": "owner", "skill": 762, "value": 75, "maximum": 75 },
+    { "action": "learn", "actor": "owner", "spell": 500315 },
+    { "action": "group", "actor": "owner", "target": "friend" },
+    { "action": "group", "actor": "owner", "target": "second" },
+    { "action": "cast", "actor": "owner", "spell": 500315 },
+    {
+      "action": "assert", "label": "SETUP: the owner is on Nightwing",
+      "actor": "owner", "metric": "mount_display_id", "equals": 42498, "within_ms": 4000
+    },
+    {
+      "action": "assert", "label": "Nightwing starts without a passenger",
+      "actor": "owner", "metric": "vehicle_passengers", "equals": 0
+    },
+    {
+      "action": "assert", "label": "SETUP: the outsider is within boarding range",
+      "actor": "outsider", "metric": "distance_2d", "target": "owner", "max": 5
+    },
+    {
+      "action": "client_packet", "actor": "outsider", "opcode": 1192, "fields": [{"actor_guid": "owner"}],
+      "consumed": false
+    },
+    { "action": "wait", "ms": 1000 },
+    {
+      "action": "assert", "label": "A player outside the party is refused",
+      "actor": "owner", "metric": "vehicle_passengers", "equals": 0
+    },
+    {
+      "action": "client_packet", "actor": "friend", "opcode": 1192, "fields": [{"actor_guid": "owner"}],
+      "consumed": false
+    },
+    {
+      "action": "assert", "label": "A party member rides on the player's back",
+      "actor": "owner", "metric": "vehicle_passengers", "target": "friend", "equals": 1, "within_ms": 2000
+    },
+    {
+      "action": "client_packet", "actor": "second", "opcode": 1192, "fields": [{"actor_guid": "owner"}],
+      "consumed": false
+    },
+    { "action": "wait", "ms": 1000 },
+    {
+      "action": "assert", "label": "A second party member finds no seat",
+      "actor": "owner", "metric": "vehicle_passengers", "target": "second", "equals": 0
+    },
+    {
+      "action": "assert", "label": "Nightwing carries exactly one ally",
+      "actor": "owner", "metric": "vehicle_passengers", "equals": 1
+    },
+    {
+      "action": "assert", "label": "The first passenger keeps the seat",
+      "actor": "owner", "metric": "vehicle_passengers", "target": "friend", "equals": 1
+    },
+    { "action": "cancel_mount", "actor": "owner" },
+    {
+      "action": "assert", "label": "The owner has dismounted",
+      "actor": "owner", "metric": "mount_display_id", "equals": 0, "within_ms": 4000
+    },
+    {
+      "action": "assert", "label": "Dismounting drops the passenger",
+      "actor": "owner", "metric": "vehicle_passengers", "equals": 0
+    },
+    {
+      "action": "assert", "label": "The passenger is alive",
+      "actor": "friend", "metric": "alive", "equals": 1
+    }
+  ]
+}

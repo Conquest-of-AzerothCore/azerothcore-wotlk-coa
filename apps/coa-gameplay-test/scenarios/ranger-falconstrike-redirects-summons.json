@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "Ranger Falconstrike redirects the active summons to its target (806443)",
-  "contract": "Ranger ADR 0036 regression (mentor decision 25, M-r34). Falconstrike 806443 reads 'Redirects all active summons to attack your target.' Each Ranger casts Falcon's Call 804715 at a dummy 10 yd away; a second dummy stands 25 yd away on the same line; the control Ranger's two dummies stand 16 yd to the side, out of reach of the treatment Falcon's Call and the one War Falcon 50264 settles on it (owned count 1, at most 3 yd from it, asserted before the shot so a geometry change fails instead of passing). The treatment Ranger then casts Falconstrike 806443 at the near dummy and 3000 ms later the falcon is at most 5 yd from it. The control Ranger casts Quick Shot 572732 at its near dummy, without the ready aura, and its falcon stays on the far dummy, so the stock owner-attack assist is not what moves the treatment falcon. Passed only with the AfterCast hook of spell_ascension_ranger_falconstrike.",
+  "contract": "Ranger ADR 0036 regression (mentor decision 25, M-r34). Falconstrike 806443 reads 'Redirects all active summons to attack your target.' Each Ranger casts Falcon's Call 804715 directly at its far dummy (25 yd away; the near dummy stands 10 yd away on the same line and the control Ranger's two dummies stand 16 yd to the side) and the one defensive War Falcon 50264 settles on the far dummy (owned count 1, at most 3 yd from it, asserted before the shot so a geometry change fails instead of passing). The treatment Ranger then casts Falconstrike 806443 at the near dummy and 3000 ms later the falcon is at most 5 yd from it. The control Ranger casts Quick Shot 572732 at its near dummy, without the ready aura, and its falcon stays on the far dummy, so the stock owner-attack assist is not what moves the treatment falcon. Passed only with the AfterCast hook of spell_ascension_ranger_falconstrike.",
   "timeout_ms": 120000,
   "players": [
     {
@@ -223,7 +223,7 @@
       "action": "cast",
       "actor": "treat",
       "spell": 804715,
-      "target": "d_treat"
+      "target": "area_treat"
     },
     {
       "action": "set_power",
@@ -240,7 +240,7 @@
       "action": "cast",
       "actor": "ctrl",
       "spell": 804715,
-      "target": "d_ctrl"
+      "target": "area_ctrl"
     },
     {
       "action": "wait",

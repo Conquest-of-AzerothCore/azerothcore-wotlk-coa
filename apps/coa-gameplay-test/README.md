@@ -792,6 +792,8 @@ reports whether the player carries it (for example `8` customize, `64` faction c
 `creature_type` reads the native type used by creature-type targeting and effects.
 `mount_display_id` reads the unit's actual mount display; zero means the unit is dismounted.
 `vehicle_base_entry` reads the entry of the unit the actor rides as a vehicle passenger; zero means it rides none.
+`vehicle_passengers` counts the occupied seats of the actor's own vehicle, zero without one, and works for a player
+whose mount is a vehicle. With `target` it is 1 when that unit sits in one of them, otherwise 0.
 `can_fly` is 1 while the unit may fly, and `flight_speed_rate` reads its current flight speed rate.
 `cast_speed_multiplier` observes the native cast-time multiplier; smaller values mean faster casts.
 `spell_crit_chance` observes the player's Shadow spell critical chance, in percentage points.
@@ -1058,13 +1060,17 @@ creature passive. Its swings are read with `melee_attacks_taken` on the victim, 
 packet hooks first as `WorldSession::Update` does. `close_loot` takes `actor`
 and closes its current loot window. `collect_loot` takes `actor`, collects slot zero, verifies that its full rolled
 quantity reached inventory and records the item/count. With `all: true` it collects every unlooted slot in order, verifying each, and
-records how many it collected. It supports ordinary container loot, not quest-only slots.
+records how many it collected. With `all: true` and a dead creature `target`, it collects ordinary slots from
+that corpse's open loot window or succeeds without picking up items if the corpse was already empty. Neither
+form collects quest-only slots or money.
 `loot_count` and `loot_entry` report the actor's current uncollected item slots and first entry; `loot_received`
 reports the inventory increase from its last successful `collect_loot`. Closed windows return zero slots/entry.
 `loot_unlooted_count` reads the open window's count of items still to collect, the value that decides when the
 loot counts as looted. `loot_source_entry` names the entry of the creature or gameobject whose loot the actor has open
 (0 without one). `corpse_loot_template`, `corpse_loot_min_gold` and `corpse_loot_max_gold` read the open creature
 corpse's template loot ID and money bounds before rate scaling. They return -1 without an open creature corpse.
+`skinning_loot_chance` reads the configured chance for `item` in the default loot mode of skinning table `entry`
+before rolling. It returns -1 if the item has no matching row or more than one matching row.
 `fishing_event_armed` is 1 while the actor has a `.fishingevent force` event waiting for its next
 open-water catch. `fishing_event_misses` counts the actor's open-water catches in a row without a fishing event while
 events are enabled (the bad-luck protection count); an event resets it to 0.

@@ -184,7 +184,7 @@ METRICS = TIMELINE_METRICS | EVENT_TIME_METRICS | SPELL_DAMAGE_METRICS | SPELL_H
     'cast_speed_multiplier', 'spell_crit_chance', 'spell_power_cost', 'skill_line_for_spell', 'spell_damage_done', 'melee_damage_done',
     'who_count', 'who_class', 'friend_status', 'friend_area', 'friend_notices',
     'player_name', 'name_lookup', 'loot_count', 'loot_entry', 'loot_received',
-    'loot_offered_item_count', 'loot_unlooted_count', 'loot_source_entry', 'fishing_event_armed',
+    'loot_offered_item_count', 'loot_unlooted_count', 'loot_source_entry', 'skinning_loot_chance', 'fishing_event_armed',
     'fishing_event_misses', 'corpse_loot_template', 'corpse_loot_min_gold', 'corpse_loot_max_gold',
     'loot_gold', 'loot_bloodforged', 'loot_required_level', 'loot_item_level', 'loot_base_entry', 'loot_item_armor',
     'carried_item_level', 'carried_item_required_level', 'carried_item_armor', 'carried_item_scaling_level',
@@ -216,7 +216,7 @@ METRICS = TIMELINE_METRICS | EVENT_TIME_METRICS | SPELL_DAMAGE_METRICS | SPELL_H
     'attack_timer_ms',
     'attack_time_ms', 'pet_attack_time_ms', 'run_speed_rate', 'flight_speed_rate', 'display_id', 'target_entry', 'mount_display_id',
     'display_of_creature',
-    'vehicle_base_entry', 'can_fly',
+    'vehicle_base_entry', 'vehicle_passengers', 'can_fly',
     'aura_amplitude_ms', 'melee_crit_chance', 'melee_crit_chance_refreshed', 'dodge_chance', 'parry_chance',
     'expertise', 'combat_rating',
     'spell_modifier', 'spell_cast_time_ms', 'client_cast_time_ms', 'client_attributes', 'client_spell_targets', 'spell_start_unit_target', 'spell_max_range', 'spell_ignores_los', 'spell_max_stacks', 'spell_healing_done',
@@ -432,7 +432,7 @@ ACTIONS = {
     'gossip_select': ({'actor', 'option'}, {'actor', 'option', 'code', 'code_actor'}),
     'who': ({'actor'}, {'actor', 'target', 'race_mask', 'class_mask'}),
     'open_item': ({'actor', 'item'}, {'actor', 'item'}),
-    'collect_loot': ({'actor'}, {'actor', 'all'}),
+    'collect_loot': ({'actor'}, {'actor', 'all', 'target'}),
     'close_loot': ({'actor'}, {'actor'}),
     'set_money': ({'actor', 'value'}, {'actor', 'value'}),
     'set_honor': ({'actor', 'value'}, {'actor', 'value'}),
@@ -1173,6 +1173,9 @@ def validate(scenario, clock=REAL_CLOCK):
                 require(step['radius'] > 0, f'{where}: radius must be positive')
             if action == 'attack_nearby' and 'all' in step:
                 require(type(step['all']) is bool, f'{where}: all must be boolean')
+        if action == 'collect_loot' and 'target' in step:
+            require(step.get('all') is True and step['target'] in actor_ids - player_ids,
+                    f'{where}: collecting corpse loot requires all and a creature target')
         if action == 'collect_loot' and 'all' in step:
             require(type(step['all']) is bool, f'{where}: all must be a boolean')
         if action == 'lfg_join':
@@ -1837,6 +1840,9 @@ def validate(scenario, clock=REAL_CLOCK):
                           'carried_item_scaling_level', 'carried_item_stat', 'loot_offered_item_count',
                           'forced_loot_count', 'bank_item_count'}:
                 require('item' in step, f'{where}: metric needs item')
+            if metric == 'skinning_loot_chance':
+                number(step.get('entry'), f'{where}.entry', 1, 2**32 - 1, True)
+                number(step.get('item'), f'{where}.item', 1, 2**32 - 1, True)
             if metric == 'bank_item_count':
                 require(step['actor'] in player_ids, f'{where}: bank_item_count needs a player')
             if metric == 'item_count':
@@ -2145,7 +2151,7 @@ def validate(scenario, clock=REAL_CLOCK):
                           'who_count', 'who_class', 'friend_status', 'friend_area', 'friend_notices',
                           'loot_count', 'loot_entry', 'loot_required_level', 'loot_item_level', 'loot_received',
                           'loot_offered_item_count', 'loot_unlooted_count', 'loot_source_entry',
-                          'corpse_loot_template', 'corpse_loot_min_gold', 'corpse_loot_max_gold',
+                          'corpse_loot_template', 'corpse_loot_min_gold', 'corpse_loot_max_gold', 'skinning_loot_chance',
                           'fishing_event_armed', 'fishing_event_misses',
                           'quest_rewarded', 'has_achievement', 'achievement_criteria_progress',
                           'loot_base_entry', 'loot_item_armor',

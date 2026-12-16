@@ -1,0 +1,139 @@
+{
+  "schema": 1,
+  "name": "Heart of the Nightwing and The Hivemind transform the rider into the mount (#6974)",
+  "contract": [
+    "Items 500005 and 500002 say: Teaches you how to transform into this mount. Spells 500315 and 500221 mount the",
+    "player on creatures 500145 (display 42498) and 500022 (display 88835). Only the mount may be seen, so the",
+    "player takes the invisible display 11686 while mounted. Flip Out 8219 transforms into creature 5946: gaining",
+    "and losing it while mounted must not reveal the rider, dismounting under it must show it, and dismounting",
+    "without it must bring back the player's own display. Ealdir Attire 365016 has a creature_display_preset, whose",
+    "own display script must not fight the hidden display. In the client the weapons floated over both mounts, so",
+    "the main hand, off hand and ranged slots are sent empty while mounted, also when a weapon is equipped then,",
+    "and are sent again after dismounting. These are server fields, not client rendering."
+  ],
+  "timeout_ms": 90000,
+  "location": { "map": 0, "x": -9377.45, "y": -1295.63, "z": 56.7373, "o": 0 },
+  "players": [
+    { "id": "rider", "race": 4, "class": 3, "level": 20 }
+  ],
+  "steps": [
+    { "action": "wait", "ms": 4000 },
+    { "action": "set_skill", "actor": "rider", "skill": 762, "value": 75, "maximum": 75 },
+    { "action": "snapshot", "actor": "rider", "metric": "display_id", "save_as": "native" },
+    { "action": "add_item", "actor": "rider", "item": 25 },
+    { "action": "add_item", "actor": "rider", "item": 2092 },
+    { "action": "add_item", "actor": "rider", "item": 2504 },
+    { "action": "equip", "actor": "rider", "item": 25, "slot": 15 },
+    { "action": "equip", "actor": "rider", "item": 2504, "slot": 17 },
+    {
+      "action": "assert", "label": "SETUP: the main hand weapon is drawn on foot",
+      "actor": "rider", "metric": "visible_item", "slot": 15, "equals": 25
+    },
+    {
+      "action": "assert", "label": "SETUP: the bow is drawn on foot",
+      "actor": "rider", "metric": "visible_item", "slot": 17, "equals": 2504
+    },
+    { "action": "learn", "actor": "rider", "spell": 500315 },
+    { "action": "learn", "actor": "rider", "spell": 500221 },
+    { "action": "cast", "actor": "rider", "spell": 500315 },
+    {
+      "action": "assert", "label": "Nightwing shows its own model",
+      "actor": "rider", "metric": "mount_display_id", "equals": 42498, "within_ms": 4000
+    },
+    {
+      "action": "assert", "label": "Nightwing hides the rider",
+      "actor": "rider", "metric": "display_id", "equals": 11686
+    },
+    {
+      "action": "assert", "label": "Nightwing hides the main hand weapon",
+      "actor": "rider", "metric": "visible_item", "slot": 15, "equals": 0
+    },
+    {
+      "action": "assert", "label": "Nightwing hides the bow",
+      "actor": "rider", "metric": "visible_item", "slot": 17, "equals": 0
+    },
+    { "action": "equip", "actor": "rider", "item": 2092, "slot": 15 },
+    {
+      "action": "assert", "label": "SETUP: another weapon is equipped on Nightwing",
+      "actor": "rider", "metric": "equipped_item", "slot": 15, "equals": 2092
+    },
+    {
+      "action": "assert", "label": "A weapon equipped on Nightwing stays hidden",
+      "actor": "rider", "metric": "visible_item", "slot": 15, "equals": 0
+    },
+    { "action": "set_aura", "actor": "rider", "spell": 8219, "stacks": 1 },
+    {
+      "action": "assert", "label": "A transform gained on Nightwing keeps the rider hidden",
+      "actor": "rider", "metric": "display_id", "equals": 11686
+    },
+    { "action": "cancel_mount", "actor": "rider" },
+    {
+      "action": "assert", "label": "The player has dismounted Nightwing",
+      "actor": "rider", "metric": "mount_display_id", "equals": 0, "within_ms": 4000
+    },
+    {
+      "action": "assert", "label": "Dismounting shows the transform that is still active",
+      "actor": "rider", "metric": "display_of_creature", "entry": 5946, "equals": 1
+    },
+    {
+      "action": "assert", "label": "Dismounting shows the new main hand weapon",
+      "actor": "rider", "metric": "visible_item", "slot": 15, "equals": 2092
+    },
+    {
+      "action": "assert", "label": "Dismounting shows the bow",
+      "actor": "rider", "metric": "visible_item", "slot": 17, "equals": 2504
+    },
+    { "action": "set_aura", "actor": "rider", "spell": 8219, "stacks": 0 },
+    {
+      "action": "assert", "label": "The player's own display is back without the transform",
+      "actor": "rider", "metric": "display_id", "relative_to": "native", "equals": 0
+    },
+    { "action": "wait", "ms": 2000 },
+    { "action": "cast", "actor": "rider", "spell": 500221 },
+    {
+      "action": "assert", "label": "Hivemind shows its own model",
+      "actor": "rider", "metric": "mount_display_id", "equals": 88835, "within_ms": 4000
+    },
+    {
+      "action": "assert", "label": "Hivemind hides the rider",
+      "actor": "rider", "metric": "display_id", "equals": 11686
+    },
+    {
+      "action": "assert", "label": "Hivemind hides the main hand weapon",
+      "actor": "rider", "metric": "visible_item", "slot": 15, "equals": 0
+    },
+    {
+      "action": "assert", "label": "Hivemind hides the bow",
+      "actor": "rider", "metric": "visible_item", "slot": 17, "equals": 0
+    },
+    { "action": "set_aura", "actor": "rider", "spell": 8219, "stacks": 1 },
+    { "action": "set_aura", "actor": "rider", "spell": 8219, "stacks": 0 },
+    {
+      "action": "assert", "label": "A transform lost on Hivemind keeps the rider hidden",
+      "actor": "rider", "metric": "display_id", "equals": 11686
+    },
+    { "action": "set_aura", "actor": "rider", "spell": 365016, "stacks": 1 },
+    {
+      "action": "assert", "label": "SETUP: the preset transform is active",
+      "actor": "rider", "metric": "aura", "spell": 365016, "equals": 1
+    },
+    {
+      "action": "assert", "label": "A preset transform gained on Hivemind keeps the rider hidden",
+      "actor": "rider", "metric": "display_id", "equals": 11686
+    },
+    { "action": "set_aura", "actor": "rider", "spell": 365016, "stacks": 0 },
+    { "action": "cancel_mount", "actor": "rider" },
+    {
+      "action": "assert", "label": "The player has dismounted Hivemind",
+      "actor": "rider", "metric": "mount_display_id", "equals": 0, "within_ms": 4000
+    },
+    {
+      "action": "assert", "label": "Dismounting Hivemind brings back the player's own display",
+      "actor": "rider", "metric": "display_id", "relative_to": "native", "equals": 0
+    },
+    {
+      "action": "assert", "label": "Dismounting Hivemind shows the weapon again",
+      "actor": "rider", "metric": "visible_item", "slot": 15, "equals": 2092
+    }
+  ]
+}
