@@ -1,5 +1,6 @@
 #include "AllCreatureScript.h"
 #include "CellImpl.h"
+#include "CoAMythicExtras.h"
 #include "Creature.h"
 #include "DungeonModePolicy.h"
 #include "GameTime.h"
@@ -27,7 +28,6 @@
 #include <utility>
 #include <vector>
 
-bool CoAMythicExtrasEnabled();
 
 namespace
 {
@@ -245,6 +245,7 @@ namespace
         uint32 ravageAt = 0;
         uint8 ravageHits = 0;
         uint32 ravageNext = 0;
+        ObjectGuid scented;
         ObjectGuid link;
         uint32 linkEnd = 0;
         uint32 linkPool = 0;
@@ -320,7 +321,8 @@ namespace
             --dot.left;
             dot.next += 1000;
         }
-        state.dots.erase(std::remove_if(state.dots.begin(), state.dots.end(), [](Dot const& dot) { return !dot.left; }), state.dots.end());
+        state.dots.erase(std::remove_if(state.dots.begin(), state.dots.end(), [](Dot const& dot) { return !dot.left; }),
+            state.dots.end());
     }
 
     void AddDot(BossState& state, Unit* target, uint32 spell, uint32 amount, uint8 ticks)
@@ -348,6 +350,17 @@ namespace
             it = it->second.owner == key ? Minions.erase(it) : std::next(it);
     }
 
+    void DropScentThreat(Creature* boss, BossState& state)
+    {
+        Unit* target = state.scented ? ObjectAccessor::GetUnit(*boss, state.scented) : nullptr;
+        state.scented.Clear();
+        if (!target)
+            return;
+        for (SlowedWolf const& entry : state.slowed)
+            if (Creature* wolf = ObjectAccessor::GetCreature(*boss, entry.guid); wolf && wolf->IsAlive())
+                wolf->AddThreat(target, -1000000.0f);
+    }
+
     void UpdateRethilgore(Creature* boss, BossState& state)
     {
         if (!state.first)
@@ -364,7 +377,8 @@ namespace
                     if (!target || !target->IsAlive())
                         return;
                     SendCastGo(boss, SpellStrangulate, target, { target });
-                    target->SetHealth(std::max<uint32>(1, target->CountPctFromMaxHealth(10)));
+                    target->SetHealth(std::max<uint32>(1,
+                        std::min<uint32>(target->GetHealth(), target->CountPctFromMaxHealth(10))));
                     Apply(boss, target, SpellStrangulate, 10000);
                     Apply(boss, target, SpellHiddenStun, 10000);
                     state.grasp = target->GetGUID();
@@ -412,7 +426,8 @@ namespace
             for (uint8 i = 0; i < 2 && alive + i < 2; ++i)
             {
                 Position pos = boss->GetFirstCollisionPosition(21.0f, i ? 1.5f : -1.5f);
-                TempSummon* servant = boss->SummonCreature(NpcServant, pos.GetPositionX(), pos.GetPositionY(), pos.GetPositionZ(), boss->GetOrientation(), TEMPSUMMON_MANUAL_DESPAWN);
+                TempSummon* servant = boss->SummonCreature(NpcServant, pos.GetPositionX(), pos.GetPositionY(),
+                    pos.GetPositionZ(), boss->GetOrientation(), TEMPSUMMON_MANUAL_DESPAWN);
                 if (!servant)
                     continue;
                 servant->SetMaxHealth(40000);
@@ -511,13 +526,15 @@ namespace
                     lowest = player;
             if (lowest)
             {
-                TempSummon* pup = boss->SummonCreature(NpcPup, boss->GetPositionX(), boss->GetPositionY(), boss->GetPositionZ(), boss->GetOrientation(), TEMPSUMMON_TIMED_DESPAWN, 8000);
+                TempSummon* pup = boss->SummonCreature(NpcPup, boss->GetPositionX(), boss->GetPositionY(),
+                    boss->GetPositionZ(), boss->GetOrientation(), TEMPSUMMON_TIMED_DESPAWN, 8000);
                 if (pup)
                 {
                     pup->SetReactState(REACT_PASSIVE);
                     pup->SetUnitFlag(UNIT_FLAG_NOT_SELECTABLE);
                     pup->SetUnitFlag(UNIT_FLAG_NON_ATTACKABLE);
-                    pup->GetMotionMaster()->MoveCharge(lowest->GetPositionX(), lowest->GetPositionY(), lowest->GetPositionZ());
+                    pup->GetMotionMaster()->MoveCharge(lowest->GetPositionX(), lowest->GetPositionY(),
+                        lowest->GetPositionZ());
                     MinionState minion;
                     minion.owner = KeyOf(boss);
                     minion.target = lowest->GetGUID();
@@ -545,7 +562,8 @@ namespace
                     if (!target || !target->IsAlive())
                         return;
                     SendCastGo(boss, SpellShadowBite, target, { target });
-                    boss->GetMotionMaster()->MoveCharge(target->GetPositionX(), target->GetPositionY(), target->GetPositionZ());
+                    boss->GetMotionMaster()->MoveCharge(target->GetPositionX(), target->GetPositionY(),
+                        target->GetPositionZ());
                     state.chaseTarget = target->GetGUID();
                     state.chaseHit = Now() + uint32(boss->GetExactDist(target) / SPEED_CHARGE * 1000.0f) + 150;
                 });
@@ -600,9 +618,12 @@ namespace
                         return;
                     SendCastGo(boss, SpellScentOfBlood, target, { target });
                     Apply(boss, target, SpellScentMark, 10000);
+                    DropScentThreat(boss, state);
+                    state.scented = target->GetGUID();
                     for (Creature* wolf : Wolves(boss))
                     {
-                        auto known = std::find_if(state.slowed.begin(), state.slowed.end(), [wolf](SlowedWolf const& s) { return s.guid == wolf->GetGUID(); });
+                        auto known = std::find_if(state.slowed.begin(), state.slowed.end(),
+                            [wolf](SlowedWolf const& s) { return s.guid == wolf->GetGUID(); });
                         float rate = wolf->GetSpeedRate(MOVE_RUN);
                         if (known == state.slowed.end())
                             state.slowed.push_back({ wolf->GetGUID(), rate });
@@ -623,6 +644,7 @@ namespace
         if (Due(state.slowEnd))
         {
             state.slowEnd = 0;
+            DropScentThreat(boss, state);
             for (SlowedWolf const& entry : state.slowed)
                 if (Creature* wolf = ObjectAccessor::GetCreature(*boss, entry.guid))
                     wolf->SetSpeed(MOVE_RUN, entry.rate);
@@ -640,7 +662,8 @@ namespace
                     if (!target || !target->IsAlive())
                         return;
                     SendCastGo(boss, SpellRavage, target, { target });
-                    boss->GetMotionMaster()->MoveCharge(target->GetPositionX(), target->GetPositionY(), target->GetPositionZ());
+                    boss->GetMotionMaster()->MoveCharge(target->GetPositionX(), target->GetPositionY(),
+                        target->GetPositionZ());
                     state.chaseTarget = target->GetGUID();
                     state.ravageNext = Now() + uint32(boss->GetExactDist(target) / SPEED_CHARGE * 1000.0f) + 150;
                     state.ravageHits = 4;
@@ -694,7 +717,8 @@ namespace
             state.once = true;
             if (Player* target = RandomOf(PlayersNear(boss)))
             {
-                boss->TextEmote("Archmage Arugal begins to bind his essence to " + target->GetName() + "!", target, true);
+                boss->TextEmote("Archmage Arugal begins to bind his essence to " + target->GetName() + "!", target,
+                    true);
                 Begin(boss, state, SpellUnstableVoid, target, [](Creature* boss, BossState& state, Unit* unit)
                 {
                     Player* target = unit ? unit->ToPlayer() : nullptr;
@@ -703,7 +727,8 @@ namespace
                     SendCastGo(boss, SpellUnstableVoid, target, { target });
                     Apply(boss, target, SpellUnstableVoid, 5000);
                     Apply(boss, target, SpellLinkTether, 5000);
-                    boss->TextEmote("Arugal's void link binds " + target->GetName() + "! Damage to Arugal now hurts them too.", target, true);
+                    boss->TextEmote("Arugal's void link binds " + target->GetName()
+                        + "! Damage to Arugal now hurts them too.", target, true);
                     state.link = target->GetGUID();
                     state.linkEnd = Now() + 5000;
                 });
@@ -762,7 +787,8 @@ namespace
             if (Now() >= minion.nextMove)
             {
                 minion.nextMove = Now() + 500;
-                servant->GetMotionMaster()->MovePoint(1, target->GetPositionX(), target->GetPositionY(), target->GetPositionZ());
+                servant->GetMotionMaster()->MovePoint(1, target->GetPositionX(), target->GetPositionY(),
+                    target->GetPositionZ());
             }
         }
         if (Due(minion.nextPulse))
@@ -799,11 +825,15 @@ public:
 
     void OnAllCreatureUpdate(Creature* creature, uint32) override
     {
-        if (!IsMythicShadowfang(creature))
+        Map const* map = creature->GetMap();
+        if (!map || map->GetId() != MapShadowfangKeep || !map->IsDungeon())
             return;
+        std::lock_guard<std::recursive_mutex> guard(CoAMythicExtrasLock());
         uint32 const entry = creature->GetEntry();
         if (entry == NpcServant || entry == NpcPup)
         {
+            if (!IsMythicShadowfang(creature))
+                return;
             auto it = Minions.find(KeyOf(creature));
             if (it == Minions.end())
             {
@@ -831,7 +861,7 @@ public:
                 return;
         }
         auto it = Bosses.find(KeyOf(creature));
-        if (!creature->IsAlive() || !creature->IsInCombat())
+        if (!IsMythicShadowfang(creature) || !creature->IsAlive() || !creature->IsInCombat())
         {
             if (it != Bosses.end())
             {
@@ -868,10 +898,12 @@ public:
 
     void OnDamage(Unit*, Unit* victim, uint32& damage) override
     {
-        if (!victim || !damage || victim->GetEntry() != NpcArugal || !victim->ToCreature() || !IsMythicShadowfang(victim))
+        if (!victim || !damage || victim->GetEntry() != NpcArugal || !victim->ToCreature()
+            || !IsMythicShadowfang(victim))
             return;
+        std::lock_guard<std::recursive_mutex> guard(CoAMythicExtrasLock());
         auto it = Bosses.find(KeyOf(victim));
-        if (it != Bosses.end() && it->second.linkEnd && it->second.link)
+        if (it != Bosses.end() && it->second.linkEnd && Now() < it->second.linkEnd && it->second.link)
             it->second.linkPool += damage * 3 / 10;
     }
 };
@@ -883,7 +915,10 @@ public:
 
     void OnPlayerSpellCast(Player* player, Spell* spell, bool) override
     {
-        if (!player || !spell || spell->IsTriggered() || Located.empty())
+        if (!player || !spell || spell->IsTriggered() || player->GetMapId() != MapShadowfangKeep)
+            return;
+        std::lock_guard<std::recursive_mutex> guard(CoAMythicExtrasLock());
+        if (Located.empty())
             return;
         auto it = Located.find(player->GetGUID());
         if (it != Located.end() && Now() < it->second.second)

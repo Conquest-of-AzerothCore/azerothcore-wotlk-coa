@@ -2,6 +2,7 @@
 #include "AllSpellScript.h"
 #include "Chat.h"
 #include "ChatCommand.h"
+#include "CoAMythicExtras.h"
 #include "CommandScript.h"
 #include "Config.h"
 #include "Containers.h"
@@ -10,6 +11,7 @@
 #include "DynamicObject.h"
 #include "GameObject.h"
 #include "GameTime.h"
+#include "InstanceScript.h"
 #include "LFGMgr.h"
 #include "LootMgr.h"
 #include "Map.h"
@@ -30,6 +32,7 @@
 #include "WorldScript.h"
 #include "WorldSession.h"
 #include <algorithm>
+#include <atomic>
 #include <cmath>
 #include <functional>
 #include <list>
@@ -38,10 +41,6 @@
 #include <string>
 #include <utility>
 #include <vector>
-
-bool CoAMythicExtrasEnabled();
-
-float MythicPlusHealthFactor(Map* map);
 
 namespace
 {
@@ -772,16 +771,26 @@ namespace
         return uint32(GameTime::GetGameTimeMS().count());
     }
 
+    bool InMythicDungeon(WorldObject const* object)
+    {
+        Map const* map = object ? object->GetMap() : nullptr;
+        return map && map->IsDungeon() && map->GetSpawnMode() == DungeonMode::SpawnModeMythic;
+    }
+
     bool IsMythicClassic(WorldObject const* object)
     {
         Map const* map = object ? object->GetMap() : nullptr;
-        if (!CoAMythicExtrasEnabled() || !map || !map->IsDungeon() || map->GetSpawnMode() != DungeonMode::SpawnModeMythic)
+        if (!CoAMythicExtrasEnabled() || !map || !map->IsDungeon()
+            || map->GetSpawnMode() != DungeonMode::SpawnModeMythic)
             return false;
         uint32 const id = map->GetId();
-        return id == MapStockade || id == MapDeadmines || id == MapWailingCaverns || id == MapRazorfenKraul || id == MapBlackfathom
-            || id == MapUldaman || id == MapGnomeregan || id == MapSunkenTemple || id == MapRazorfenDowns || id == MapScarletMonastery
+        return id == MapStockade || id == MapDeadmines || id == MapWailingCaverns || id == MapRazorfenKraul
+            || id == MapBlackfathom
+            || id == MapUldaman || id == MapGnomeregan || id == MapSunkenTemple || id == MapRazorfenDowns
+                || id == MapScarletMonastery
             || id == MapZulFarrak || id == MapBlackrockSpire || id == MapBlackrockDepths
-            || id == MapScholomance || id == MapStratholme || id == MapMaraudon || id == MapRagefireChasm || id == MapDireMaul;
+            || id == MapScholomance || id == MapStratholme || id == MapMaraudon || id == MapRagefireChasm
+                || id == MapDireMaul;
     }
 
     std::vector<Player*> PlayersNear(Unit* source, float range = 100.0f)
@@ -828,7 +837,8 @@ namespace
     std::vector<Player*> ByDistanceDesc(Creature* boss)
     {
         std::vector<Player*> players = PlayersNear(boss);
-        std::sort(players.begin(), players.end(), [boss](Player* a, Player* b) { return boss->GetExactDist2d(a) > boss->GetExactDist2d(b); });
+        std::sort(players.begin(), players.end(),
+            [boss](Player* a, Player* b) { return boss->GetExactDist2d(a) > boss->GetExactDist2d(b); });
         return players;
     }
 
@@ -837,16 +847,19 @@ namespace
         return std::vector<Unit*>(players.begin(), players.end());
     }
 
-    uint32 Hit(Unit* source, Unit* target, uint32 spellId, uint32 amount, SpellSchoolMask school = SPELL_SCHOOL_MASK_NONE, bool raw = false)
+    uint32 Hit(Unit* source, Unit* target, uint32 spellId, uint32 amount,
+        SpellSchoolMask school = SPELL_SCHOOL_MASK_NONE, bool raw = false)
     {
         SpellInfo const* info = sSpellMgr->GetSpellInfo(spellId);
         if (!info || !source || !target || !target->IsAlive())
             return 0;
-        SpellNonMeleeDamage damage(source, target, info, school != SPELL_SCHOOL_MASK_NONE ? school : info->GetSchoolMask());
+        SpellNonMeleeDamage damage(source, target, info,
+            school != SPELL_SCHOOL_MASK_NONE ? school : info->GetSchoolMask());
         if (raw)
             damage.damage = amount;
         else
-            source->CalculateSpellDamageTaken(&damage, int32(target->SpellDamageBonusTaken(source, info, amount, SPELL_DIRECT_DAMAGE)), info);
+            source->CalculateSpellDamageTaken(&damage,
+                int32(target->SpellDamageBonusTaken(source, info, amount, SPELL_DIRECT_DAMAGE)), info);
         Unit::DealDamageMods(target, damage.damage, &damage.absorb);
         source->SendSpellNonMeleeDamageLog(&damage);
         source->DealSpellDamage(&damage, true);
@@ -914,7 +927,8 @@ namespace
         caster->SendMessageToSet(&data, true);
     }
 
-    void SendCastGo(Unit* caster, uint32 spellId, Unit* target, std::vector<Unit*> const& hits, Position const* dest = nullptr)
+    void SendCastGo(Unit* caster, uint32 spellId, Unit* target, std::vector<Unit*> const& hits,
+        Position const* dest = nullptr)
     {
         WorldPacket data(SMSG_SPELL_GO, 60 + hits.size() * 8);
         data << caster->GetPackGUID();
@@ -1166,6 +1180,7 @@ namespace
         ObjectGuid potRing;
         uint32 dodgeUntil = 0;
         uint32 quietUntil = 0;
+        bool golemsCalled = false;
         std::map<ObjectGuid, uint32> touched;
     };
 
@@ -1187,20 +1202,23 @@ namespace
         bool flag = false;
     };
 
-    std::set<ObjectGuid>& SeenBombs()
+    std::set<Key>& SeenBombs()
     {
-        static std::set<ObjectGuid> seen;
+        static std::set<Key> seen;
         return seen;
     }
 
     std::map<Key, BossState> Bosses;
     std::map<Key, MinionState> Minions;
-    uint32 SarevessRay = 984513;
-    uint32 LaneSpell = SpellStampedeLaneBrown;
+    constexpr uint32 SarevessRay = 984513;
+    std::atomic<float (*)(Map*)> HealthFactorSource{ nullptr };
+    float GhamooraHealthFactor = 1.0f;
+    uint32 OwnAuraCasts = 0;
     Aura* CastAura(Unit* source, Unit* target, uint32 spellId, int32 duration = 0);
     void RunStrikes(BossState& state, std::function<void(Strike const&)> const& fire);
     TempSummon* Stalker(Creature* boss, BossState& state, Position const& pos, uint32 duration);
-    void AddZone(Creature* boss, BossState& state, uint32 spell, Position const& pos, float radius, uint32 duration, uint32 amount, uint32 debuff, int32 debuffDuration);
+    void AddZone(Creature* boss, BossState& state, uint32 spell, Position const& pos, float radius, uint32 duration,
+        uint32 amount, uint32 debuff, int32 debuffDuration);
     Position OnGround(Creature* boss, Position pos);
     void HoldGround(Creature* boss, BossState& state);
     bool Ready(Creature* boss, BossState const& state);
@@ -1246,7 +1264,8 @@ namespace
         }
         boss->resetAttackTimer(BASE_ATTACK);
         if (boss->haveOffhandWeapon())
-            boss->setAttackTimer(OFF_ATTACK, boss->getAttackTimer(BASE_ATTACK) + int32(boss->GetAttackTime(OFF_ATTACK) / 2));
+            boss->setAttackTimer(OFF_ATTACK,
+                boss->getAttackTimer(BASE_ATTACK) + int32(boss->GetAttackTime(OFF_ATTACK) / 2));
     }
 
     void StaggerOffhand(Creature* boss)
@@ -1259,7 +1278,8 @@ namespace
             boss->setAttackTimer(OFF_ATTACK, base + half);
     }
 
-    void Begin(Creature* boss, BossState& state, uint32 spellId, Unit* target, uint32 castMs, bool hold, bool interruptible, Finish finish, Position const* dest = nullptr)
+    void Begin(Creature* boss, BossState& state, uint32 spellId, Unit* target, uint32 castMs, bool hold,
+        bool interruptible, Finish finish, Position const* dest = nullptr)
     {
         SendCastStart(boss, spellId, target, castMs, dest);
         state.castSpell = spellId;
@@ -1271,7 +1291,8 @@ namespace
             Hold(boss, state);
     }
 
-    void Channel(Creature* boss, BossState& state, uint32 spellId, uint32 beamSpell, Unit* target, uint32 duration, uint32 period, bool interruptible, Tick tick)
+    void Channel(Creature* boss, BossState& state, uint32 spellId, uint32 beamSpell, Unit* target, uint32 duration,
+        uint32 period, bool interruptible, Tick tick)
     {
         SendChannelStart(boss, spellId, beamSpell, target, duration);
         state.channelSpell = spellId;
@@ -1379,7 +1400,8 @@ namespace
             --dot.left;
             dot.next += dot.period;
         }
-        state.dots.erase(std::remove_if(state.dots.begin(), state.dots.end(), [](Dot const& dot) { return !dot.left; }), state.dots.end());
+        state.dots.erase(std::remove_if(state.dots.begin(), state.dots.end(), [](Dot const& dot) { return !dot.left; }),
+            state.dots.end());
     }
 
     void Arm(DynamicObject* dyn, Unit* caster, uint32 spellId, int32 duration)
@@ -1409,11 +1431,13 @@ namespace
                 Position pos = zone.pos;
                 pos.m_positionX += zone.tiled * std::cos(angle);
                 pos.m_positionY += zone.tiled * std::sin(angle);
-                float const ground = boss->GetMapHeight(pos.GetPositionX(), pos.GetPositionY(), pos.GetPositionZ() + 2.0f);
+                float const ground = boss->GetMapHeight(pos.GetPositionX(), pos.GetPositionY(),
+                    pos.GetPositionZ() + 2.0f);
                 if (ground > INVALID_HEIGHT)
                     pos.m_positionZ = ground;
                 DynamicObject* dyn = new DynamicObject();
-                if (dyn->CreateDynamicObject(boss->GetMap()->GenerateLowGuid<HighGuid::DynamicObject>(), boss, zone.spell, pos, 5.0f, DYNAMIC_OBJECT_AREA_SPELL))
+                if (dyn->CreateDynamicObject(boss->GetMap()->GenerateLowGuid<HighGuid::DynamicObject>(), boss,
+                    zone.spell, pos, 5.0f, DYNAMIC_OBJECT_AREA_SPELL))
                 {
                     int32 const duration = int32(zone.end > Now() ? zone.end - Now() : 1000);
                     dyn->SetDuration(duration);
@@ -1437,7 +1461,8 @@ namespace
                     dyn->Remove();
             zone.end = 0;
         }
-        state.zones.erase(std::remove_if(state.zones.begin(), state.zones.end(), [](Zone const& zone) { return !zone.end; }), state.zones.end());
+        state.zones.erase(std::remove_if(state.zones.begin(), state.zones.end(),
+            [](Zone const& zone) { return !zone.end; }), state.zones.end());
     }
 
     void RunZones(Creature* boss, BossState& state)
@@ -1474,7 +1499,8 @@ namespace
                         dyn->Remove();
                 zone.end = 0;
             }
-        state.zones.erase(std::remove_if(state.zones.begin(), state.zones.end(), [](Zone const& zone) { return !zone.end; }), state.zones.end());
+        state.zones.erase(std::remove_if(state.zones.begin(), state.zones.end(),
+            [](Zone const& zone) { return !zone.end; }), state.zones.end());
     }
 
     bool Casting(Unit* caster, uint32 spellId)
@@ -1501,8 +1527,10 @@ namespace
             return;
         state.guarded = active;
         boss->ApplySpellImmune(spellId, IMMUNITY_EFFECT, SPELL_EFFECT_INTERRUPT_CAST, active);
-        for (uint32 mechanic : { MECHANIC_SILENCE, MECHANIC_STUN, MECHANIC_FEAR, MECHANIC_KNOCKOUT, MECHANIC_SLEEP, MECHANIC_POLYMORPH,
-                 MECHANIC_HORROR, MECHANIC_DISORIENTED, MECHANIC_SAPPED, MECHANIC_CHARM, MECHANIC_BANISH, MECHANIC_FREEZE, MECHANIC_INTERRUPT })
+        for (uint32 mechanic : { MECHANIC_SILENCE, MECHANIC_STUN, MECHANIC_FEAR, MECHANIC_KNOCKOUT, MECHANIC_SLEEP,
+            MECHANIC_POLYMORPH,
+                 MECHANIC_HORROR, MECHANIC_DISORIENTED, MECHANIC_SAPPED, MECHANIC_CHARM, MECHANIC_BANISH,
+                     MECHANIC_FREEZE, MECHANIC_INTERRUPT })
             boss->ApplySpellImmune(spellId, IMMUNITY_MECHANIC, mechanic, active);
     }
 
@@ -1513,6 +1541,9 @@ namespace
     void Cleanup(Creature* boss, BossState& state)
     {
         Guard(boss, state, false);
+        for (Lunge const& lunge : state.lunges)
+            if (Creature* add = lunge.chargeAt ? ObjectAccessor::GetCreature(*boss, lunge.add) : nullptr)
+                add->SetControlled(false, UNIT_STATE_ROOT);
         for (ObjectGuid const& guid : state.summons)
             if (Creature* summon = ObjectAccessor::GetCreature(*boss, guid))
                 summon->DespawnOrUnsummon();
@@ -1544,7 +1575,9 @@ namespace
             boss->RemoveAurasDueToSpell(SpellGhostVisual);
             boss->RemoveAurasDueToSpell(SpellTribalFury);
         }
-        for (uint32 spell : { SpellEmpoweredShell, SpellShatteredShell, SpellRedGlowTag, SpellMirrorCarapace, SpellExposed, SpellOverdrive, SpellCoreMeltdown, SpellBloodBond, SpellTotemFrenzy, SpellExposedChieftain, SpellVoidShield, SpellLivingBark, SpellLivingRoots, SpellIllyannaGrief })
+        for (uint32 spell : { SpellEmpoweredShell, SpellShatteredShell, SpellRedGlowTag, SpellMirrorCarapace,
+            SpellExposed, SpellOverdrive, SpellCoreMeltdown, SpellBloodBond, SpellTotemFrenzy, SpellExposedChieftain,
+            SpellVoidShield, SpellLivingBark, SpellLivingRoots, SpellIllyannaGrief })
             boss->RemoveAurasDueToSpell(spell);
         for (auto const& bleed : state.bleeds)
             if (Player* player = ObjectAccessor::GetPlayer(*boss, bleed.first))
@@ -1567,7 +1600,8 @@ namespace
             }
         for (ObjectGuid const& guid : state.afflicted)
             if (Player* player = ObjectAccessor::GetPlayer(*boss, guid))
-                for (uint32 spell : { SpellCurseOfBlood, SpellPositiveCharge, SpellPositiveIcon, SpellNegativeCharge, SpellNegativeIcon, SpellOverheatedCore, SpellBloodhoundsScent, SpellMauled, SpellCursedVenom })
+                for (uint32 spell : { SpellCurseOfBlood, SpellPositiveCharge, SpellPositiveIcon, SpellNegativeCharge,
+                    SpellNegativeIcon, SpellOverheatedCore, SpellBloodhoundsScent, SpellMauled, SpellCursedVenom })
                     player->RemoveAurasDueToSpell(spell);
         if (Player* player = state.tortured ? ObjectAccessor::GetPlayer(*boss, state.tortured) : nullptr)
             player->RemoveAurasDueToSpell(SpellTortured);
@@ -1608,9 +1642,12 @@ namespace
         }
         if (boss->GetEntry() == NpcTortheldrin)
             boss->RemoveAurasDueToSpell(SpellDecayEmpower);
-        if (boss->GetEntry() == NpcImmolthar || boss->GetEntry() == NpcTortheldrin || boss->GetEntry() == NpcMoldar || boss->GetEntry() == NpcKreeg || boss->GetEntry() == NpcFengus || boss->GetEntry() == NpcKromcrush)
+        if (boss->GetEntry() == NpcImmolthar || boss->GetEntry() == NpcTortheldrin || boss->GetEntry() == NpcMoldar
+            || boss->GetEntry() == NpcKreeg || boss->GetEntry() == NpcFengus || boss->GetEntry() == NpcKromcrush)
             for (Player* player : PlayersNear(boss, 500.0f))
-                for (uint32 spell : { SpellShaken, SpellArcaneWard, SpellBookSilence, SpellDecayWither, SpellChallengeLost, SpellOgreDuel, SpellRedBrew, SpellGreenBrew, SpellBlueBrew, SpellRedBrewHangover,
+                for (uint32 spell : { SpellShaken, SpellArcaneWard, SpellBookSilence, SpellDecayWither,
+                    SpellChallengeLost, SpellOgreDuel, SpellRedBrew, SpellGreenBrew, SpellBlueBrew,
+                    SpellRedBrewHangover,
                          SpellBlueBrewFrozen, SpellBlueBrewChill, SpellOgreGrab, SpellExecuteOrder })
                     player->RemoveAurasDueToSpell(spell);
         if (boss->GetEntry() == NpcHydrospawn)
@@ -1627,8 +1664,11 @@ namespace
         }
         if (Player* player = state.marked ? ObjectAccessor::GetPlayer(*boss, state.marked) : nullptr)
         {
-            for (uint32 spell : { SpellEmeraldNightmare, SpellFuneralPyre, SpellHexOfTheDead, SpellInstrumentOfTorture, SpellSinfulBurden, SpellCrusadersJudgementMark, SpellOgresTantrum, SpellWeightedNet,
-                     SpellPsychicBrand, SpellPsychicBrandMark, SpellBloodhoundsScent, SpellBackdraft, SpellSapperCharge, SpellChampionsChallenge, SpellChallengeMark, SpellVolatileFormula, SpellSoloMark, SpellSoloWaves, SpellSoloMarch, SpellSoloStun, SpellDeadlyMark, SpellAmbushZone })
+            for (uint32 spell : { SpellEmeraldNightmare, SpellFuneralPyre, SpellHexOfTheDead, SpellInstrumentOfTorture,
+                SpellSinfulBurden, SpellCrusadersJudgementMark, SpellOgresTantrum, SpellWeightedNet,
+                     SpellPsychicBrand, SpellPsychicBrandMark, SpellBloodhoundsScent, SpellBackdraft, SpellSapperCharge,
+                         SpellChampionsChallenge, SpellChallengeMark, SpellVolatileFormula, SpellSoloMark,
+                         SpellSoloWaves, SpellSoloMarch, SpellSoloStun, SpellDeadlyMark, SpellAmbushZone })
                 player->RemoveAurasDueToSpell(spell);
             player->RemoveAurasDueToSpell(SpellHuntersMark);
             player->RemoveAurasDueToSpell(SpellHexOfTheSwine);
@@ -1652,7 +1692,8 @@ namespace
 
     Position Ahead(Creature* boss, float angle, float distance)
     {
-        return Position(boss->GetPositionX() + std::cos(angle) * distance, boss->GetPositionY() + std::sin(angle) * distance, boss->GetPositionZ(), angle);
+        return Position(boss->GetPositionX() + std::cos(angle) * distance,
+            boss->GetPositionY() + std::sin(angle) * distance, boss->GetPositionZ(), angle);
     }
 
     bool InLine(Creature* boss, Player* player, float angle, float length, float halfWidth)
@@ -1672,16 +1713,19 @@ namespace
         SendCastGo(boss, SpellPocketSand, target, { target });
         Mark(boss, target, SpellPocketSand, 4000);
         Position const dest = target->GetPosition();
-        TempSummon* dummy = boss->SummonCreature(NpcInvisibleStalker, dest.GetPositionX(), dest.GetPositionY(), dest.GetPositionZ(), 0.0f, TEMPSUMMON_TIMED_DESPAWN, 7000);
+        TempSummon* dummy = boss->SummonCreature(NpcInvisibleStalker, dest.GetPositionX(), dest.GetPositionY(),
+            dest.GetPositionZ(), 0.0f, TEMPSUMMON_TIMED_DESPAWN, 7000);
         if (dummy)
         {
             dummy->SetReactState(REACT_PASSIVE);
             dummy->SetUnitFlag(UNIT_FLAG_NOT_SELECTABLE);
         }
-        boss->TextEmote("Targorr throws sand in " + target->GetName() + "'s eyes and hurls a boulder where they stood! Dodge it!", target, true);
+        boss->TextEmote("Targorr throws sand in " + target->GetName()
+            + "'s eyes and hurls a boulder where they stood! Dodge it!", target, true);
         if (TempSummon* mark = Stalker(boss, state, dest, 5500))
             Apply(mark, mark, SpellBoulderMark, 5000);
-        Begin(boss, state, SpellPocketSandBoulder, dummy, 5000, true, false, [dest](Creature* boss, BossState&, Unit* unit)
+        Begin(boss, state, SpellPocketSandBoulder, dummy, 5000, true, false,
+            [dest](Creature* boss, BossState&, Unit* unit)
         {
             std::vector<Player*> hit = PlayersAround(boss, dest, 3.0f);
             SendCastGo(boss, SpellPocketSandBoulder, unit, AsUnits(hit), &dest);
@@ -1736,7 +1780,8 @@ namespace
             for (uint8 i = 0; i < 3; ++i)
             {
                 Position pos = Ahead(boss, boss->GetOrientation() + float(M_PI) * (0.5f + i * 0.5f), 6.0f);
-                TempSummon* rioter = boss->SummonCreature(NpcRioter, pos.GetPositionX(), pos.GetPositionY(), pos.GetPositionZ(), boss->GetOrientation(), TEMPSUMMON_MANUAL_DESPAWN);
+                TempSummon* rioter = boss->SummonCreature(NpcRioter, pos.GetPositionX(), pos.GetPositionY(),
+                    pos.GetPositionZ(), boss->GetOrientation(), TEMPSUMMON_MANUAL_DESPAWN);
                 if (!rioter)
                     continue;
                 rioter->SetMaxHealth(40000);
@@ -1795,7 +1840,8 @@ namespace
         if (!target)
             return;
         boss->TextEmote("Kam Deepfury pulls the pin on a shrapnel grenade!", target, true);
-        Begin(boss, state, SpellShrapnelBomb, target, 1000, false, false, [](Creature* boss, BossState& state, Unit* unit)
+        Begin(boss, state, SpellShrapnelBomb, target, 1000, false, false,
+            [](Creature* boss, BossState& state, Unit* unit)
         {
             if (!unit)
                 return;
@@ -1835,7 +1881,8 @@ namespace
             return;
         Position const dest = target->GetPosition();
         boss->TextEmote("Rhahk'Zor smashes the ground beneath " + target->GetName() + "!", target, true);
-        Begin(boss, state, SpellTunnelCollapse, target, 1000, true, false, [dest](Creature* boss, BossState& state, Unit*)
+        Begin(boss, state, SpellTunnelCollapse, target, 1000, true, false,
+            [dest](Creature* boss, BossState& state, Unit*)
         {
             SendCastGo(boss, SpellTunnelCollapse, nullptr, {}, &dest);
             Zone zone;
@@ -1843,17 +1890,20 @@ namespace
             zone.radius = 6.0f;
             zone.end = Now() + 6000;
             zone.next = Now();
-            if (TempSummon* marker = boss->SummonCreature(NpcInvisibleStalker, dest.GetPositionX(), dest.GetPositionY(), dest.GetPositionZ(), 0.0f, TEMPSUMMON_TIMED_DESPAWN, 6000))
+            if (TempSummon* marker = boss->SummonCreature(NpcInvisibleStalker, dest.GetPositionX(), dest.GetPositionY(),
+                dest.GetPositionZ(), 0.0f, TEMPSUMMON_TIMED_DESPAWN, 6000))
             {
                 marker->SetReactState(REACT_PASSIVE);
                 marker->SetUnitFlag(UNIT_FLAG_NOT_SELECTABLE);
                 Apply(marker, marker, SpellRumblingIndicator, 6000);
                 state.summons.push_back(marker->GetGUID());
             }
-            for (std::pair<uint32, float> const visual : { std::make_pair(uint32(SpellRumblingEarth), 6.0f), std::make_pair(uint32(SpellRockShower), 4.0f) })
+            for (std::pair<uint32, float> const visual :
+                { std::make_pair(uint32(SpellRumblingEarth), 6.0f), std::make_pair(uint32(SpellRockShower), 4.0f) })
             {
                 DynamicObject* dyn = new DynamicObject();
-                if (dyn->CreateDynamicObject(boss->GetMap()->GenerateLowGuid<HighGuid::DynamicObject>(), boss, visual.first, dest, visual.second, DYNAMIC_OBJECT_AREA_SPELL))
+                if (dyn->CreateDynamicObject(boss->GetMap()->GenerateLowGuid<HighGuid::DynamicObject>(), boss,
+                    visual.first, dest, visual.second, DYNAMIC_OBJECT_AREA_SPELL))
                 {
                     dyn->SetDuration(6000);
                     zone.dyns.push_back(dyn->GetGUID());
@@ -1922,7 +1972,8 @@ namespace
             boss->TextEmote("Gilnid stokes the furnace! Interrupt the heat wave!", nullptr, true);
             Begin(boss, state, SpellHeatWave, nullptr, 3000, true, false, [](Creature* boss, BossState& state, Unit*)
             {
-                Channel(boss, state, SpellHeatWave, SpellHeatWave, nullptr, 10000, 2000, true, [](Creature* boss, BossState&, Unit*)
+                Channel(boss, state, SpellHeatWave, SpellHeatWave, nullptr, 10000, 2000, true,
+                    [](Creature* boss, BossState&, Unit*)
                 {
                     std::vector<Player*> players = PlayersNear(boss);
                     SendCastGo(boss, SpellHeatWave, nullptr, AsUnits(players));
@@ -1972,7 +2023,8 @@ namespace
         state.chaseAt = 0;
         state.pendingPos = boss->GetPosition();
         boss->SendPlaySpellVisual(KitWhirlwindCast);
-        Channel(boss, state, SpellWhirlwindCharge, 0, nullptr, 3000, 1000, false, [](Creature* boss, BossState& state, Unit*)
+        Channel(boss, state, SpellWhirlwindCharge, 0, nullptr, 3000, 1000, false,
+            [](Creature* boss, BossState& state, Unit*)
         {
             boss->SendPlaySpellVisual(KitWhirlwindCast);
             for (Player* player : PlayersAround(boss, state.pendingPos, 8.0f))
@@ -2006,7 +2058,8 @@ namespace
         if (!target)
             return;
         Position pos = Ahead(boss, boss->GetOrientation() + float(M_PI) / 2.0f, 2.5f);
-        TempSummon* parrot = boss->SummonCreature(NpcParrot, pos.GetPositionX(), pos.GetPositionY(), pos.GetPositionZ() + 2.0f, boss->GetOrientation(), TEMPSUMMON_TIMED_DESPAWN, 10000);
+        TempSummon* parrot = boss->SummonCreature(NpcParrot, pos.GetPositionX(), pos.GetPositionY(),
+            pos.GetPositionZ() + 2.0f, boss->GetOrientation(), TEMPSUMMON_TIMED_DESPAWN, 10000);
         if (!parrot)
             return;
         parrot->SetObjectScale(parrot->GetObjectScale() * 0.2f);
@@ -2035,7 +2088,8 @@ namespace
                 return;
             }
             SendCastGo(parrot, SpellParrotDive, target, { target });
-            parrot->GetMotionMaster()->MoveCharge(target->GetPositionX(), target->GetPositionY(), target->GetPositionZ());
+            parrot->GetMotionMaster()->MoveCharge(target->GetPositionX(), target->GetPositionY(),
+                target->GetPositionZ());
             minion.hitAt = Now() + uint32(parrot->GetExactDist(target) / SPEED_CHARGE * 1000.0f) + 150;
             return;
         }
@@ -2046,7 +2100,8 @@ namespace
         {
             target->InterruptNonMeleeSpells(false);
             Creature* boss = ObjectAccessor::GetCreature(*parrot, minion.owner.second);
-            Hit(boss ? static_cast<Unit*>(boss) : parrot, target, SpellParrotDive, target->CountPctFromMaxHealth(22), SPELL_SCHOOL_MASK_NORMAL, true);
+            Hit(boss ? static_cast<Unit*>(boss) : parrot, target, SpellParrotDive, target->CountPctFromMaxHealth(22),
+                SPELL_SCHOOL_MASK_NORMAL, true);
         }
         auto owner = Bosses.find(minion.owner);
         if (owner != Bosses.end())
@@ -2181,7 +2236,8 @@ namespace
         Player* target = RandomOf(PlayersNear(boss));
         if (!target)
             return;
-        boss->TextEmote("Lord Pythas charges " + target->GetName() + " with arcing lightning! Stay away from them!", target, true);
+        boss->TextEmote("Lord Pythas charges " + target->GetName() + " with arcing lightning! Stay away from them!",
+            target, true);
         SendCastGo(boss, SpellArcingLightning, target, { target });
         Mark(boss, target, SpellArcingLightning, 10000);
         state.marked = target->GetGUID();
@@ -2199,7 +2255,8 @@ namespace
                 splash.push_back(player);
         Hit(boss, unit, SpellLightningStrikeCast, unit->CountPctFromMaxHealth(70), SPELL_SCHOOL_MASK_NATURE, true);
         for (Player* player : splash)
-            Hit(boss, player, SpellLightningStrikeCast, player->CountPctFromMaxHealth(35), SPELL_SCHOOL_MASK_NATURE, true);
+            Hit(boss, player, SpellLightningStrikeCast, player->CountPctFromMaxHealth(35), SPELL_SCHOOL_MASK_NATURE,
+                true);
     }
 
     void UpdateSerpentis(Creature* boss, BossState& state)
@@ -2222,7 +2279,8 @@ namespace
         state.counter = 1;
         state.marked = target->GetGUID();
         state.first = Now() + 20000;
-        boss->TextEmote("Lord Serpentis calls the wrath of the sky upon " + target->GetName() + "! Interrupt him!", target, true);
+        boss->TextEmote("Lord Serpentis calls the wrath of the sky upon " + target->GetName() + "! Interrupt him!",
+            target, true);
     }
 
     void UpdateVerdan(Creature* boss, BossState& state)
@@ -2236,7 +2294,8 @@ namespace
         if (!target || IsTank(boss, target))
             return;
         boss->TextEmote("Verdan the Everliving devours " + target->GetName() + "'s essence!", target, true);
-        Channel(boss, state, SpellDevourEssence, SpellDrainLife, target, 8000, 1000, false, [](Creature* boss, BossState&, Unit* unit)
+        Channel(boss, state, SpellDevourEssence, SpellDrainLife, target, 8000, 1000, false,
+            [](Creature* boss, BossState&, Unit* unit)
         {
             if (!unit || !unit->IsAlive())
                 return false;
@@ -2269,9 +2328,11 @@ namespace
         return ObjectAccessor::GetCreature(*minion, state.owner.second);
     }
 
-    TempSummon* SummonMinion(Creature* boss, BossState& state, uint32 entry, Position const& pos, uint32 health, Unit* target)
+    TempSummon* SummonMinion(Creature* boss, BossState& state, uint32 entry, Position const& pos, uint32 health,
+        Unit* target)
     {
-        TempSummon* summon = boss->SummonCreature(entry, pos.GetPositionX(), pos.GetPositionY(), pos.GetPositionZ(), boss->GetOrientation(), TEMPSUMMON_MANUAL_DESPAWN);
+        TempSummon* summon = boss->SummonCreature(entry, pos.GetPositionX(), pos.GetPositionY(), pos.GetPositionZ(),
+            boss->GetOrientation(), TEMPSUMMON_MANUAL_DESPAWN);
         if (!summon)
             return nullptr;
         summon->SetMaxHealth(health);
@@ -2416,7 +2477,8 @@ namespace
         Player* target = RandomOf(PlayersNear(boss));
         if (!target)
             return;
-        boss->TextEmote("Aggem Thorncurse places the Hex of the Swine on " + target->GetName() + "! Dispel it or keep your distance!", target, true);
+        boss->TextEmote("Aggem Thorncurse places the Hex of the Swine on " + target->GetName()
+            + "! Dispel it or keep your distance!", target, true);
         SendCastGo(boss, SpellHexOfTheSwine, target, { target });
         Swine(boss, state, target);
     }
@@ -2425,7 +2487,9 @@ namespace
     {
         std::vector<Player*> picks;
         for (Player* player : PlayersNear(boss))
-            if (!IsTank(boss, player) && ((sLFGMgr->GetRoles(player->GetGUID()) & lfg::PLAYER_ROLE_HEALER) || boss->GetExactDist2d(player) >= 10.0f))
+            if (!IsTank(boss, player)
+                && ((sLFGMgr->GetRoles(player->GetGUID()) & lfg::PLAYER_ROLE_HEALER)
+                || boss->GetExactDist2d(player) >= 10.0f))
                 picks.push_back(player);
         return picks.empty() ? RandomNonTank(boss) : RandomOf(picks);
     }
@@ -2442,7 +2506,8 @@ namespace
             state.once = true;
             state.step = 0;
             boss->TextEmote("Death Speaker Jargba begins a wail of the damned!", nullptr, true);
-            Channel(boss, state, SpellWailPulse, 0, nullptr, 3000, 1000, false, [](Creature* boss, BossState& state, Unit*)
+            Channel(boss, state, SpellWailPulse, 0, nullptr, 3000, 1000, false,
+                [](Creature* boss, BossState& state, Unit*)
             {
                 std::vector<Player*> players = PlayersNear(boss);
                 SendCastGo(boss, SpellWailPulse, nullptr, AsUnits(players));
@@ -2478,7 +2543,8 @@ namespace
         root->SetControlled(true, UNIT_STATE_ROOT);
         Minions[KeyOf(root)].aura = SpellGraspRoot;
         Minions[KeyOf(root)].castAt = Now() + 1000;
-        boss->TextEmote("Death Speaker Jargba binds " + target->GetName() + " in a grasp of decay! Destroy the thorns!", target, true);
+        boss->TextEmote("Death Speaker Jargba binds " + target->GetName() + " in a grasp of decay! Destroy the thorns!",
+            target, true);
         SendCastGo(boss, SpellGraspRoot, target, { target });
         Mark(boss, target, SpellGraspRoot, 60000);
     }
@@ -2550,7 +2616,8 @@ namespace
                 Player* target = ObjectAccessor::GetPlayer(*boss, lunge.target);
                 if (!add || !add->IsAlive() || !target || !target->IsAlive())
                     continue;
-                add->GetMotionMaster()->MoveCharge(target->GetPositionX(), target->GetPositionY(), target->GetPositionZ());
+                add->GetMotionMaster()->MoveCharge(target->GetPositionX(), target->GetPositionY(),
+                    target->GetPositionZ());
                 lunge.hitAt = Now() + uint32(add->GetExactDist(target) / SPEED_CHARGE * 1000.0f) + 150;
                 continue;
             }
@@ -2573,7 +2640,8 @@ namespace
             if (add->AI())
                 add->AI()->AttackStart(target);
         }
-        state.lunges.erase(std::remove_if(state.lunges.begin(), state.lunges.end(), [](Lunge const& lunge) { return !lunge.hitAt && !lunge.chargeAt; }), state.lunges.end());
+        state.lunges.erase(std::remove_if(state.lunges.begin(), state.lunges.end(),
+            [](Lunge const& lunge) { return !lunge.hitAt && !lunge.chargeAt; }), state.lunges.end());
     }
 
     void UpdateRamtusk(Creature* boss, BossState& state)
@@ -2612,7 +2680,8 @@ namespace
             Unit* last = chain.back();
             Player* next = nullptr;
             for (Player* player : pool)
-                if (std::find(chain.begin(), chain.end(), player) == chain.end() && last->GetExactDist(player) <= 12.0f && (!next || last->GetExactDist(player) < last->GetExactDist(next)))
+                if (std::find(chain.begin(), chain.end(), player) == chain.end() && last->GetExactDist(player) <= 12.0f
+                    && (!next || last->GetExactDist(player) < last->GetExactDist(next)))
                     next = player;
             if (!next)
                 break;
@@ -2705,7 +2774,8 @@ namespace
             {
                 state.twice = true;
                 state.feastEnd = Now() + 3000;
-                boss->GetMotionMaster()->MoveCharge(target->GetPositionX(), target->GetPositionY(), target->GetPositionZ());
+                boss->GetMotionMaster()->MoveCharge(target->GetPositionX(), target->GetPositionY(),
+                    target->GetPositionZ());
                 return;
             }
             if (!boss->IsWithinMeleeRange(target))
@@ -2714,11 +2784,13 @@ namespace
             boss->TextEmote("Agathelos catches " + target->GetName() + " and feasts!", target, true);
             Apply(boss, target, SpellHiddenStun, 3000);
             state.munched = 0;
-            Channel(boss, state, SpellFeast, SpellFeast, target, 3000, 1000, false, [](Creature* boss, BossState& state, Unit* unit)
+            Channel(boss, state, SpellFeast, SpellFeast, target, 3000, 1000, false,
+                [](Creature* boss, BossState& state, Unit* unit)
             {
                 if (!unit || !unit->IsAlive())
                     return false;
-                state.munched += Hit(boss, unit, SpellFeast, unit->CountPctFromMaxHealth(25), SPELL_SCHOOL_MASK_NORMAL, true);
+                state.munched += Hit(boss, unit, SpellFeast, unit->CountPctFromMaxHealth(25), SPELL_SCHOOL_MASK_NORMAL,
+                    true);
                 if (Aura* shield = Apply(boss, boss, SpellFeastShield, 30000))
                     if (AuraEffect* effect = shield->GetEffect(EFFECT_0))
                         effect->ChangeAmount(int32(state.munched * 3 / 2));
@@ -2790,7 +2862,8 @@ namespace
             minion.castAt = Now() + 1000;
         }
         if (bat->GetExactDist2d(target) > 4.0f)
-            bat->NearTeleportTo(target->GetPositionX(), target->GetPositionY(), target->GetPositionZ(), target->GetOrientation());
+            bat->NearTeleportTo(target->GetPositionX(), target->GetPositionY(), target->GetPositionZ(),
+                target->GetOrientation());
         if (!Due(minion.castAt))
             return;
         minion.castAt += 1000;
@@ -2811,7 +2884,8 @@ namespace
             for (uint32 i = 0; i < 5 && !targets.empty(); ++i)
             {
                 Player* target = targets[i % targets.size()];
-                TempSummon* bat = SummonMinion(boss, state, NpcScreechBat, Ahead(boss, float(i) * 2.0f * float(M_PI) / 5.0f, 3.0f), 31000, target);
+                TempSummon* bat = SummonMinion(boss, state, NpcScreechBat,
+                    Ahead(boss, float(i) * 2.0f * float(M_PI) / 5.0f, 3.0f), 31000, target);
                 if (!bat)
                     continue;
                 bat->SetReactState(REACT_PASSIVE);
@@ -2851,7 +2925,8 @@ namespace
             state.scents.emplace_back(player->GetGUID(), player->GetPosition());
         }
         state.scentEnd = Now() + 12000;
-        boss->TextEmote("The Blind Hunter catches the scent of blood! Marked players leave a trail when they move!", nullptr, true);
+        boss->TextEmote("The Blind Hunter catches the scent of blood! Marked players leave a trail when they move!",
+            nullptr, true);
     }
 
     void RunScent(Creature* boss, BossState& state)
@@ -2905,7 +2980,8 @@ namespace
         Position const& next = state.pools.front();
         boss->GetMotionMaster()->MoveJump(next.GetPositionX(), next.GetPositionY(), next.GetPositionZ(), 30.0f, 6.0f);
         state.leaping = true;
-        state.poolNext = Now() + std::max<uint32>(400, uint32(boss->GetExactDist2d(next.GetPositionX(), next.GetPositionY()) / 30.0f * 1000.0f) + 200);
+        state.poolNext = Now() + std::max<uint32>(400,
+            uint32(boss->GetExactDist2d(next.GetPositionX(), next.GetPositionY()) / 30.0f * 1000.0f) + 200);
     }
 
     void UpdateBlindHunter(Creature* boss, BossState& state)
@@ -3009,7 +3085,8 @@ namespace
             {
                 state.second = Now() + 40000;
                 Creature* dummy = boss->FindNearestCreature(NpcGhamooraDummy, 150.0f);
-                boss->CastSpell(dummy ? static_cast<Unit*>(dummy) : victim, SpellTorrent, TRIGGERED_IGNORE_POWER_AND_REAGENT_COST);
+                boss->CastSpell(dummy ? static_cast<Unit*>(dummy) : victim, SpellTorrent,
+                    TRIGGERED_IGNORE_POWER_AND_REAGENT_COST);
                 return;
             }
         if (state.once || boss->GetHealthPct() > 30.0f || !Ready(boss, state))
@@ -3018,7 +3095,7 @@ namespace
         if (Aura* shell = CastAura(boss, boss, SpellEmpoweredShell, 10500))
         {
             if (AuraEffect* absorb = shell->GetEffect(EFFECT_0))
-                absorb->ChangeAmount(int32(float(absorb->GetAmount()) * MythicPlusHealthFactor(boss->GetMap())));
+                absorb->ChangeAmount(int32(float(absorb->GetAmount()) * GhamooraHealthFactor));
             state.markEnd = Now() + 10000;
             boss->TextEmote("Ghamoo-ra retracts into his empowered shell!", nullptr, true);
         }
@@ -3082,7 +3159,8 @@ namespace
                 EndTether(boss, state);
             else if (Now() >= state.tetherGrace && a->GetExactDist(b) > 15.0f)
             {
-                boss->TextEmote("The frozen tether between " + a->GetName() + " and " + b->GetName() + " snaps!", nullptr, true);
+                boss->TextEmote("The frozen tether between " + a->GetName() + " and " + b->GetName() + " snaps!",
+                    nullptr, true);
                 EndTether(boss, state);
                 SendCastGo(boss, SpellTetherFreeze, a, { a, b });
                 for (Player* player : { a, b })
@@ -3106,11 +3184,13 @@ namespace
         std::vector<Player*> pair = ClosestPair(boss);
         if (pair.size() < 2)
             return;
-        boss->TextEmote("Lady Sarevess binds " + pair[0]->GetName() + " and " + pair[1]->GetName() + " with a frozen tether! Stay close together!", nullptr, true);
+        boss->TextEmote("Lady Sarevess binds " + pair[0]->GetName() + " and " + pair[1]->GetName()
+            + " with a frozen tether! Stay close together!", nullptr, true);
         SendCastGo(boss, SpellFrozenTether, pair[0], AsUnits(pair));
         for (Player* player : pair)
             TetherMark(boss, player);
-        if (TempSummon* beam = boss->SummonCreature(NpcInvisibleStalker, pair[0]->GetPositionX(), pair[0]->GetPositionY(), pair[0]->GetPositionZ(), 0.0f, TEMPSUMMON_TIMED_DESPAWN, 9000))
+        if (TempSummon* beam = boss->SummonCreature(NpcInvisibleStalker, pair[0]->GetPositionX(),
+            pair[0]->GetPositionY(), pair[0]->GetPositionZ(), 0.0f, TEMPSUMMON_TIMED_DESPAWN, 9000))
         {
             beam->SetReactState(REACT_PASSIVE);
             beam->SetUnitFlag(UNIT_FLAG_NOT_SELECTABLE);
@@ -3130,8 +3210,10 @@ namespace
     {
         creature->ApplySpellImmune(0, IMMUNITY_EFFECT, SPELL_EFFECT_ATTACK_ME, true);
         creature->ApplySpellImmune(0, IMMUNITY_STATE, SPELL_AURA_MOD_TAUNT, true);
-        for (uint32 mechanic : { MECHANIC_CHARM, MECHANIC_DISORIENTED, MECHANIC_FEAR, MECHANIC_ROOT, MECHANIC_SLEEP, MECHANIC_SNARE, MECHANIC_STUN,
-            MECHANIC_FREEZE, MECHANIC_KNOCKOUT, MECHANIC_POLYMORPH, MECHANIC_BANISH, MECHANIC_HORROR, MECHANIC_SAPPED, MECHANIC_SILENCE,
+        for (uint32 mechanic : { MECHANIC_CHARM, MECHANIC_DISORIENTED, MECHANIC_FEAR, MECHANIC_ROOT, MECHANIC_SLEEP,
+            MECHANIC_SNARE, MECHANIC_STUN,
+            MECHANIC_FREEZE, MECHANIC_KNOCKOUT, MECHANIC_POLYMORPH, MECHANIC_BANISH, MECHANIC_HORROR, MECHANIC_SAPPED,
+                MECHANIC_SILENCE,
             MECHANIC_INTERRUPT, MECHANIC_DAZE, MECHANIC_GRIP, MECHANIC_TURN, MECHANIC_SHACKLE })
             creature->ApplySpellImmune(0, IMMUNITY_MECHANIC, mechanic, true);
     }
@@ -3145,14 +3227,16 @@ namespace
             state.chaseAt = 0;
             boss->SetFacingTo(1.5825362f);
             boss->TextEmote("Gelihast calls the tide!", nullptr, true);
-            Begin(boss, state, SpellTidalMurlocSwarm, nullptr, 3000, true, false, [](Creature* boss, BossState& state, Unit*)
+            Begin(boss, state, SpellTidalMurlocSwarm, nullptr, 3000, true, false,
+                [](Creature* boss, BossState& state, Unit*)
             {
                 boss->SetReactState(REACT_AGGRESSIVE);
                 std::vector<Player*> players = PlayersNear(boss);
                 boss->TextEmote("Tidal Murlocs swarm from the water!", nullptr, true);
                 for (std::size_t i = 0; i < players.size(); ++i)
                 {
-                    TempSummon* murloc = SummonMinion(boss, state, NpcTidalMurloc, Ahead(boss, float(M_PI) * 2.0f * float(i) / float(players.size()), 5.0f), 32000, players[i]);
+                    TempSummon* murloc = SummonMinion(boss, state, NpcTidalMurloc,
+                        Ahead(boss, float(M_PI) * 2.0f * float(i) / float(players.size()), 5.0f), 32000, players[i]);
                     if (!murloc)
                         continue;
                     MakeRelentless(murloc);
@@ -3229,7 +3313,8 @@ namespace
         if (!Due(state.first) || Busy(state))
             return;
         state.first = Now() + 30000;
-        TempSummon* totem = SummonMinion(boss, state, NpcLightningTotem, Ahead(boss, boss->GetOrientation() + float(M_PI), 4.0f), 38000, nullptr);
+        TempSummon* totem = SummonMinion(boss, state, NpcLightningTotem,
+            Ahead(boss, boss->GetOrientation() + float(M_PI), 4.0f), 38000, nullptr);
         if (!totem)
             return;
         totem->SetReactState(REACT_PASSIVE);
@@ -3380,7 +3465,9 @@ namespace
         CustomSpellValues values;
         if (duration > 0)
             values.AddSpellMod(SPELLVALUE_AURA_DURATION, duration);
+        ++OwnAuraCasts;
         source->CastCustomSpell(spellId, values, target, TRIGGERED_FULL_MASK);
+        --OwnAuraCasts;
         return target->GetAura(spellId, source->GetGUID());
     }
 
@@ -3455,7 +3542,8 @@ namespace
         SendCastGo(boss, SpellCallAncestors, nullptr, {});
         for (float side : { -0.5f, 0.5f })
         {
-            TempSummon* spirit = SummonObject(boss, state, NpcTroggSpirit, Ahead(boss, boss->GetOrientation() + float(M_PI) * side, 6.0f), 26000);
+            TempSummon* spirit = SummonObject(boss, state, NpcTroggSpirit,
+                Ahead(boss, boss->GetOrientation() + float(M_PI) * side, 6.0f), 26000);
             if (!spirit)
                 continue;
             Permanent(spirit, spirit, SpellGhostVisual);
@@ -3485,7 +3573,8 @@ namespace
         minion.castAt = Now() + 500;
         std::set<ObjectGuid> taken;
         for (auto const& other : Minions)
-            if (&other.second != &minion && other.second.owner == minion.owner && !other.second.done && other.second.target)
+            if (&other.second != &minion && other.second.owner == minion.owner && !other.second.done
+                && other.second.target)
                 taken.insert(other.second.target);
         Player* target = nullptr;
         for (Player* player : PlayersNear(boss))
@@ -3505,7 +3594,8 @@ namespace
         auto it = Minions.find(KeyOf(minionUnit));
         if (it == Minions.end() || it->second.done)
             return;
-        if ((minionUnit->GetEntry() == NpcBookOfFlames || minionUnit->GetEntry() == NpcBookOfSilence || minionUnit->GetEntry() == NpcBookOfDecay) && minionUnit->IsAlive())
+        if ((minionUnit->GetEntry() == NpcBookOfFlames || minionUnit->GetEntry() == NpcBookOfSilence
+            || minionUnit->GetEntry() == NpcBookOfDecay) && minionUnit->IsAlive())
         {
             CloseBook(minionUnit, it->second, credit);
             return;
@@ -3513,7 +3603,8 @@ namespace
         if (minionUnit->GetEntry() == NpcTidecaller && minionUnit->IsAlive() && it->second.hitAt)
         {
             it->second.done = true;
-            minionUnit->TextEmote(credit->GetName() + " disrupts the tidecaller elemental and it collapses!", credit, false);
+            minionUnit->TextEmote(credit->GetName() + " disrupts the tidecaller elemental and it collapses!", credit,
+                false);
             SendCastFailed(minionUnit, SpellTidalFrostboltVolley);
             Unit::Kill(credit, minionUnit);
             return;
@@ -3551,7 +3642,8 @@ namespace
         Player* target = RandomOf(PlayersNear(boss));
         if (!target)
             return;
-        boss->TextEmote("Ironaya charges " + target->GetName() + " with titan energy! Share the detonation!", target, true);
+        boss->TextEmote("Ironaya charges " + target->GetName() + " with titan energy! Share the detonation!", target,
+            true);
         CastAura(boss, target, SpellOverload, 4500);
         state.marked = target->GetGUID();
         state.markEnd = Now() + 4000;
@@ -3563,7 +3655,8 @@ namespace
         while (state.counter < 4 && boss->GetHealthPct() <= marks[state.counter])
         {
             ++state.counter;
-            boss->TextEmote("Obsidian Sentinel bursts into sharp splinters! Keep moving to lessen the bleeding!", nullptr, true);
+            boss->TextEmote("Obsidian Sentinel bursts into sharp splinters! Keep moving to lessen the bleeding!",
+                nullptr, true);
             for (Player* player : Pick(boss, 3))
                 if (CastAura(boss, player, SpellObsidianShards, 7000))
                     state.bleeds.emplace_back(player->GetGUID(), Now() + 7000);
@@ -3580,7 +3673,8 @@ namespace
                     Hit(boss, player, SpellObsidianShards, player->isMoving() ? 300 : 800, SPELL_SCHOOL_MASK_NORMAL);
             }
             uint32 const now = Now();
-            state.bleeds.erase(std::remove_if(state.bleeds.begin(), state.bleeds.end(), [now](std::pair<ObjectGuid, uint32> const& bleed) { return now >= bleed.second; }), state.bleeds.end());
+            state.bleeds.erase(std::remove_if(state.bleeds.begin(), state.bleeds.end(),
+                [now](std::pair<ObjectGuid, uint32> const& bleed) { return now >= bleed.second; }), state.bleeds.end());
             if (state.bleeds.empty())
                 state.bleedNext = 0;
         }
@@ -3592,7 +3686,8 @@ namespace
         state.charges = 3;
         if (Aura* mirror = CastAura(boss, boss, SpellMirrorCarapace))
             mirror->SetCharges(3);
-        boss->TextEmote("Obsidian Sentinel's carapace turns to mirror! The next three spells are reflected!", nullptr, true);
+        boss->TextEmote("Obsidian Sentinel's carapace turns to mirror! The next three spells are reflected!", nullptr,
+            true);
     }
 
     void ReflectCarapace(Unit* boss, Unit* attacker, int32& damage)
@@ -3629,7 +3724,8 @@ namespace
             marker->SetFacingTo(angle);
             Apply(marker, marker, SpellCrushingCone, 2000);
         }
-        Begin(boss, state, SpellCrushingSands, tank, 2000, true, false, [angle](Creature* boss, BossState&, Unit* target)
+        Begin(boss, state, SpellCrushingSands, tank, 2000, true, false,
+            [angle](Creature* boss, BossState&, Unit* target)
         {
             std::vector<Player*> hit;
             for (Player* player : PlayersNear(boss, 30.0f))
@@ -3681,7 +3777,8 @@ namespace
         Player* target = RandomOf(PlayersNear(boss));
         if (!target || !CastAura(boss, target, SpellBurdenOfStone, 20000))
             return;
-        boss->TextEmote("Ancient Stone Keeper covers " + target->GetName() + " in petrifying dust! Dispel it!", target, true);
+        boss->TextEmote("Ancient Stone Keeper covers " + target->GetName() + " in petrifying dust! Dispel it!", target,
+            true);
         state.marked = target->GetGUID();
         state.stackNext = Now() + 3000;
     }
@@ -3693,13 +3790,16 @@ namespace
             {
                 state.once = true;
                 state.counter = 0;
-                boss->TextEmote("Galgann Firehammer channels a cauterizing flame on " + target->GetName() + "! Interrupt him!", target, true);
+                boss->TextEmote("Galgann Firehammer channels a cauterizing flame on " + target->GetName()
+                    + "! Interrupt him!", target, true);
                 Hit(boss, target, SpellCauterize, 303, SPELL_SCHOOL_MASK_FIRE);
-                Channel(boss, state, SpellCauterize, SpellFireBeam, target, 10000, 1000, true, [](Creature* boss, BossState& state, Unit* target)
+                Channel(boss, state, SpellCauterize, SpellFireBeam, target, 10000, 1000, true,
+                    [](Creature* boss, BossState& state, Unit* target)
                 {
                     if (!target || !target->IsAlive())
                         return false;
-                    Hit(boss, target, SpellCauterize, std::min<uint32>(400 + 100 * state.counter++, 1300), SPELL_SCHOOL_MASK_FIRE);
+                    Hit(boss, target, SpellCauterize, std::min<uint32>(400 + 100 * state.counter++, 1300),
+                        SPELL_SCHOOL_MASK_FIRE);
                     return true;
                 });
                 return;
@@ -3713,7 +3813,9 @@ namespace
         if (!anchor)
             return;
         float const angle = frand(0.0f, 2.0f * float(M_PI));
-        Position const pos = OnGround(boss, Position(anchor->GetPositionX() + std::cos(angle) * 4.0f, anchor->GetPositionY() + std::sin(angle) * 4.0f, anchor->GetPositionZ(), 0.0f));
+        Position const pos = OnGround(boss,
+            Position(anchor->GetPositionX() + std::cos(angle) * 4.0f, anchor->GetPositionY() + std::sin(angle) * 4.0f,
+            anchor->GetPositionZ(), 0.0f));
         TempSummon* keg = SummonObject(boss, state, NpcFireKeg, pos, 27000);
         if (!keg)
             return;
@@ -3752,7 +3854,8 @@ namespace
         if (!Due(state.first) || Busy(state))
             return;
         state.first = Now() + 18000;
-        TempSummon* totem = SummonObject(boss, state, NpcFrenzyTotem, Ahead(boss, boss->GetOrientation() + float(M_PI), 4.0f), 25000);
+        TempSummon* totem = SummonObject(boss, state, NpcFrenzyTotem,
+            Ahead(boss, boss->GetOrientation() + float(M_PI), 4.0f), 25000);
         if (!totem)
             return;
         Minions[KeyOf(totem)].castAt = Now();
@@ -3773,7 +3876,8 @@ namespace
         minion.castAt += 1000;
         std::vector<Unit*> buffed;
         for (auto const& [spawnId, creature] : totem->GetMap()->GetCreatureBySpawnIdStore())
-            if (creature && creature != boss && creature->IsAlive() && creature->IsInCombat() && creature->IsHostileToPlayers() && totem->GetExactDist(creature) <= 20.0f)
+            if (creature && creature != boss && creature->IsAlive() && creature->IsInCombat()
+                && creature->IsHostileToPlayers() && totem->GetExactDist(creature) <= 20.0f)
                 buffed.push_back(creature);
         if (totem->GetExactDist(boss) <= 30.0f)
             buffed.push_back(boss);
@@ -3828,10 +3932,12 @@ namespace
         uint32 const other = dead->GetEntry() == NpcChomper ? NpcGrubbis : NpcChomper;
         for (auto const& [spawnId, creature] : dead->GetMap()->GetCreatureBySpawnIdStore())
         {
-            if (!creature || creature->GetEntry() != other || !creature->IsAlive() || dead->GetExactDist(creature) > 60.0f)
+            if (!creature || creature->GetEntry() != other || !creature->IsAlive()
+                || dead->GetExactDist(creature) > 60.0f)
                 continue;
             CastAura(creature, creature, SpellBloodBond);
-            creature->TextEmote(creature->GetName() + " flies into a rage as " + dead->GetName() + " falls!", nullptr, true);
+            creature->TextEmote(creature->GetName() + " flies into a rage as " + dead->GetName() + " falls!", nullptr,
+                true);
         }
     }
 
@@ -3864,7 +3970,8 @@ namespace
         zone.growNext = Now() + 2000;
         zone.tiled = 0.0f;
         DynamicObject* dyn = new DynamicObject();
-        if (dyn->CreateDynamicObject(boss->GetMap()->GenerateLowGuid<HighGuid::DynamicObject>(), boss, SpellElectrifiedGround, pos, zone.radius, DYNAMIC_OBJECT_AREA_SPELL))
+        if (dyn->CreateDynamicObject(boss->GetMap()->GenerateLowGuid<HighGuid::DynamicObject>(), boss,
+            SpellElectrifiedGround, pos, zone.radius, DYNAMIC_OBJECT_AREA_SPELL))
         {
             dyn->SetDuration(3600000);
             Arm(dyn, boss, SpellElectrifiedGround, 3600000);
@@ -3892,9 +3999,13 @@ namespace
 
     void Pin(Creature* summon)
     {
-        for (uint32 effect : { SPELL_EFFECT_KNOCK_BACK, SPELL_EFFECT_KNOCK_BACK_DEST, SPELL_EFFECT_PULL_TOWARDS, SPELL_EFFECT_PULL_TOWARDS_DEST, SPELL_EFFECT_JUMP, SPELL_EFFECT_JUMP_DEST, SPELL_EFFECT_TELEPORT_UNITS, SPELL_EFFECT_LEAP_BACK })
+        for (uint32 effect : { SPELL_EFFECT_KNOCK_BACK, SPELL_EFFECT_KNOCK_BACK_DEST, SPELL_EFFECT_PULL_TOWARDS,
+            SPELL_EFFECT_PULL_TOWARDS_DEST, SPELL_EFFECT_JUMP, SPELL_EFFECT_JUMP_DEST, SPELL_EFFECT_TELEPORT_UNITS,
+            SPELL_EFFECT_LEAP_BACK })
             summon->ApplySpellImmune(0, IMMUNITY_EFFECT, effect, true);
-        for (uint32 mechanic : { MECHANIC_GRIP, MECHANIC_STUN, MECHANIC_ROOT, MECHANIC_FEAR, MECHANIC_CHARM, MECHANIC_DISORIENTED, MECHANIC_KNOCKOUT, MECHANIC_SNARE, MECHANIC_POLYMORPH, MECHANIC_BANISH, MECHANIC_SAPPED, MECHANIC_HORROR })
+        for (uint32 mechanic : { MECHANIC_GRIP, MECHANIC_STUN, MECHANIC_ROOT, MECHANIC_FEAR, MECHANIC_CHARM,
+            MECHANIC_DISORIENTED, MECHANIC_KNOCKOUT, MECHANIC_SNARE, MECHANIC_POLYMORPH, MECHANIC_BANISH,
+            MECHANIC_SAPPED, MECHANIC_HORROR })
             summon->ApplySpellImmune(0, IMMUNITY_MECHANIC, mechanic, true);
     }
 
@@ -3914,11 +4025,13 @@ namespace
                 state.chaseAt = 0;
                 boss->StopMoving();
                 if (boss->GetExactDist2d(&ElectrocutionerSpot) > 1.0f)
-                    boss->NearTeleportTo(ElectrocutionerSpot.GetPositionX(), ElectrocutionerSpot.GetPositionY(), ElectrocutionerSpot.GetPositionZ(), ElectrocutionerSpot.GetOrientation());
+                    boss->NearTeleportTo(ElectrocutionerSpot.GetPositionX(), ElectrocutionerSpot.GetPositionY(),
+                        ElectrocutionerSpot.GetPositionZ(), ElectrocutionerSpot.GetOrientation());
                 boss->SetFacingToObject(capacitor);
                 boss->TextEmote("Electrocutioner 6000 overcharges the capacitor! Destroy it!", nullptr, true);
                 CastAura(boss, boss, SpellOvercharged);
-                Channel(boss, state, SpellOvercharge, SpellLightningBeam, capacitor, 600000, 1000, false, [](Creature* boss, BossState&, Unit* target)
+                Channel(boss, state, SpellOvercharge, SpellLightningBeam, capacitor, 600000, 1000, false,
+                    [](Creature* boss, BossState&, Unit* target)
                 {
                     if (!target || !target->IsAlive())
                         return false;
@@ -3951,7 +4064,8 @@ namespace
         if (capacitor->IsAlive())
         {
             if (capacitor->GetExactDist2d(&CapacitorSpot) > 0.5f)
-                capacitor->NearTeleportTo(CapacitorSpot.GetPositionX(), CapacitorSpot.GetPositionY(), CapacitorSpot.GetPositionZ(), CapacitorSpot.GetOrientation());
+                capacitor->NearTeleportTo(CapacitorSpot.GetPositionX(), CapacitorSpot.GetPositionY(),
+                    CapacitorSpot.GetPositionZ(), CapacitorSpot.GetOrientation());
             return;
         }
         minion.done = true;
@@ -4004,8 +4118,10 @@ namespace
             Player* target = ObjectAccessor::GetPlayer(*boss, state.jumpTarget);
             if (target && target->IsAlive())
             {
-                boss->GetMotionMaster()->MoveJump(target->GetPositionX(), target->GetPositionY(), target->GetPositionZ(), 20.0f, 12.0f);
-                state.landAt = Now() + 1000;
+                float const flight = boss->GetExactDist2d(target) / 20.0f * 1000.0f;
+                boss->GetMotionMaster()->MoveJump(target->GetPositionX(), target->GetPositionY(),
+                    target->GetPositionZ(), 20.0f, 12.0f);
+                state.landAt = Now() + std::max<uint32>(1000, uint32(flight) + 150);
             }
             else
             {
@@ -4040,7 +4156,8 @@ namespace
         CastAura(boss, target, SpellShrinkRay, 8000);
         CastAura(boss, target, SpellStompTarget, 7000);
         Hit(boss, target, SpellShrinkRay, target->CountPctFromMaxHealth(30), SPELL_SCHOOL_MASK_ARCANE, true);
-        boss->TextEmote("Mekgineer Thermaplugg shrinks " + target->GetName() + " and gets ready to stomp them!", target, true);
+        boss->TextEmote("Mekgineer Thermaplugg shrinks " + target->GetName() + " and gets ready to stomp them!", target,
+            true);
         state.jumpTarget = target->GetGUID();
         state.jumpAt = Now() + 5000;
     }
@@ -4055,7 +4172,7 @@ namespace
     void HandleBomb(Creature* bomb)
     {
         auto& seen = SeenBombs();
-        if (!seen.insert(bomb->GetGUID()).second)
+        if (!seen.insert(KeyOf(bomb)).second)
             return;
         WeakenBomb(bomb);
         for (auto const& [key, state] : Bosses)
@@ -4065,9 +4182,11 @@ namespace
             Creature* boss = ObjectAccessor::GetCreature(*bomb, key.second);
             if (!boss || boss->GetEntry() != NpcThermaplugg)
                 continue;
-            if (Creature* extra = boss->SummonCreature(bomb->GetEntry(), bomb->GetPositionX() + frand(-2.0f, 2.0f), bomb->GetPositionY() + frand(-2.0f, 2.0f), bomb->GetPositionZ(), bomb->GetOrientation(), TEMPSUMMON_CORPSE_TIMED_DESPAWN, 5000))
+            if (Creature* extra = boss->SummonCreature(bomb->GetEntry(), bomb->GetPositionX() + frand(-2.0f, 2.0f),
+                bomb->GetPositionY() + frand(-2.0f, 2.0f), bomb->GetPositionZ(), bomb->GetOrientation(),
+                TEMPSUMMON_CORPSE_TIMED_DESPAWN, 5000))
             {
-                seen.insert(extra->GetGUID());
+                seen.insert(KeyOf(extra));
                 WeakenBomb(extra);
                 extra->SetInCombatWithZone();
             }
@@ -4085,7 +4204,8 @@ namespace
             return RandomOf(picks);
         Player* best = nullptr;
         for (Player* player : PlayersNear(boss))
-            if (!IsTank(boss, player) && player->GetMaxPower(POWER_MANA) > 0 && (!best || player->GetMaxPower(POWER_MANA) > best->GetMaxPower(POWER_MANA)))
+            if (!IsTank(boss, player) && player->GetMaxPower(POWER_MANA) > 0
+                && (!best || player->GetMaxPower(POWER_MANA) > best->GetMaxPower(POWER_MANA)))
                 best = player;
         return best ? best : RandomNonTank(boss);
     }
@@ -4099,7 +4219,8 @@ namespace
         return RandomOf(picks);
     }
 
-    void AddZone(Creature* boss, BossState& state, uint32 spell, Position const& pos, float radius, uint32 duration, uint32 amount, uint32 debuff = 0, int32 debuffDuration = 0)
+    void AddZone(Creature* boss, BossState& state, uint32 spell, Position const& pos, float radius, uint32 duration,
+        uint32 amount, uint32 debuff = 0, int32 debuffDuration = 0)
     {
         Zone zone;
         zone.pos = pos;
@@ -4112,7 +4233,8 @@ namespace
         zone.debuff = debuff;
         zone.debuffDuration = debuffDuration;
         DynamicObject* dyn = new DynamicObject();
-        if (dyn->CreateDynamicObject(boss->GetMap()->GenerateLowGuid<HighGuid::DynamicObject>(), boss, spell, pos, radius, DYNAMIC_OBJECT_AREA_SPELL))
+        if (dyn->CreateDynamicObject(boss->GetMap()->GenerateLowGuid<HighGuid::DynamicObject>(), boss, spell, pos,
+            radius, DYNAMIC_OBJECT_AREA_SPELL))
         {
             dyn->SetDuration(int32(duration));
             Arm(dyn, boss, spell, int32(duration));
@@ -4134,12 +4256,14 @@ namespace
 
     bool Feigning(Creature* boss)
     {
-        return boss->HasUnitFlag(UNIT_FLAG_NOT_SELECTABLE) || boss->getStandState() == UNIT_STAND_STATE_DEAD || boss->HealthBelowPct(2);
+        return boss->HasUnitFlag(UNIT_FLAG_NOT_SELECTABLE) || boss->getStandState() == UNIT_STAND_STATE_DEAD
+            || boss->HealthBelowPct(2);
     }
 
     bool Ready(Creature* boss, BossState const& state)
     {
-        return !Busy(state) && !boss->IsNonMeleeSpellCast(false) && !Feigning(boss) && boss->GetMotionMaster()->GetCurrentMovementGeneratorType() != EFFECT_MOTION_TYPE;
+        return !Busy(state) && !boss->IsNonMeleeSpellCast(false) && !Feigning(boss)
+            && boss->GetMotionMaster()->GetCurrentMovementGeneratorType() != EFFECT_MOTION_TYPE;
     }
 
     void UpdateAtalalarion(Creature* boss, BossState& state)
@@ -4219,8 +4343,10 @@ namespace
             return;
         boss->InterruptNonMeleeSpells(false);
         boss->SetFacingToObject(healer);
-        boss->TextEmote("Ogom the Wretched siphons the hope out of " + healer->GetName() + "! Interrupt him!", healer, true);
-        Channel(boss, state, SpellSiphonOfDespair, SpellSiphonOfDespair, healer, 5000, 1000, true, [](Creature* boss, BossState&, Unit* target)
+        boss->TextEmote("Ogom the Wretched siphons the hope out of " + healer->GetName() + "! Interrupt him!", healer,
+            true);
+        Channel(boss, state, SpellSiphonOfDespair, SpellSiphonOfDespair, healer, 5000, 1000, true,
+            [](Creature* boss, BossState&, Unit* target)
         {
             if (!target || !target->IsAlive())
                 return false;
@@ -4271,7 +4397,8 @@ namespace
                 else if (Due(state.markNext))
                 {
                     state.markNext += 1000;
-                    Hit(boss, target, SpellEmeraldNightmare, target->CountPctFromMaxHealth(7), SPELL_SCHOOL_MASK_NATURE, true);
+                    Hit(boss, target, SpellEmeraldNightmare, target->CountPctFromMaxHealth(7), SPELL_SCHOOL_MASK_NATURE,
+                        true);
                     if (target->GetHealthPct() < 90.0f)
                         state.twice = true;
                 }
@@ -4285,7 +4412,8 @@ namespace
         Player* target = RandomNonTank(boss);
         if (!target || !CastAura(boss, target, SpellEmeraldNightmare, 60000))
             return;
-        boss->TextEmote(target->GetName() + " is trapped in the Emerald Nightmare! Heal them to 90% health to wake them!", target, true);
+        boss->TextEmote(target->GetName()
+            + " is trapped in the Emerald Nightmare! Heal them to 90% health to wake them!", target, true);
         state.marked = target->GetGUID();
         state.markEnd = Now() + 60000;
         state.markNext = Now() + 1000;
@@ -4304,7 +4432,8 @@ namespace
             if (targets.size() > 3)
                 targets.resize(3);
             for (Player* target : targets)
-                AddZone(boss, state, SpellShadowMiasma, OnGround(boss, target->GetPosition()), 5.0f, 3600000, 824, SpellShadowMiasmaSlow, 2000);
+                AddZone(boss, state, SpellShadowMiasma, OnGround(boss, target->GetPosition()), 5.0f, 3600000, 824,
+                    SpellShadowMiasmaSlow, 2000);
             if (!targets.empty())
                 boss->TextEmote("Shadow miasma seeps up beneath your feet!", nullptr, true);
         }
@@ -4334,7 +4463,8 @@ namespace
         Permanent(essence, essence, SpellEssenceSpotlight);
         state.castObject = essence->GetGUID();
         Minions[KeyOf(essence)].castAt = Now() + 1000;
-        boss->TextEmote("A corrupted essence of the dream appears! Heal it to full health to purify it!", nullptr, true);
+        boss->TextEmote("A corrupted essence of the dream appears! Heal it to full health to purify it!", nullptr,
+            true);
     }
 
     void UpdateCorruptedEssence(Creature* essence, MinionState& minion)
@@ -4366,8 +4496,10 @@ namespace
     void RainOfBlood(Creature* boss, BossState& state, uint32 count)
     {
         boss->InterruptNonMeleeSpells(false);
-        boss->TextEmote("The Avatar of Hakkar calls down a rain of corrupted blood! Stop the blood slimes!", nullptr, true);
-        Channel(boss, state, SpellRainOfBlood, SpellRainOfBlood, nullptr, 5000, 1000, false, [](Creature* boss, BossState&, Unit*)
+        boss->TextEmote("The Avatar of Hakkar calls down a rain of corrupted blood! Stop the blood slimes!", nullptr,
+            true);
+        Channel(boss, state, SpellRainOfBlood, SpellRainOfBlood, nullptr, 5000, 1000, false,
+            [](Creature* boss, BossState&, Unit*)
         {
             HitAll(boss, boss, SpellRainOfBlood, 389, SPELL_SCHOOL_MASK_SHADOW);
             return true;
@@ -4420,7 +4552,8 @@ namespace
             SendCastGo(boss, SpellBloodNova, nullptr, AsUnits(players));
             for (Player* player : players)
                 Hit(boss, player, SpellBloodNova, 934, SPELL_SCHOOL_MASK_SHADOW);
-            boss->TextEmote("A blood slime merges with the Avatar of Hakkar and bursts into a blood nova!", nullptr, true);
+            boss->TextEmote("A blood slime merges with the Avatar of Hakkar and bursts into a blood nova!", nullptr,
+                true);
             slime->DespawnOrUnsummon();
             minion.done = true;
             return;
@@ -4442,7 +4575,8 @@ namespace
             for (Player* target : NonTanks(boss, 2))
             {
                 SendCastGo(boss, SpellVenomousSplash, target, { target });
-                AddZone(boss, state, SpellVenomousSplash, OnGround(boss, target->GetPosition()), 4.0f, 15000, 0, SpellVenomousPoison, 5000);
+                AddZone(boss, state, SpellVenomousSplash, OnGround(boss, target->GetPosition()), 4.0f, 15000, 0,
+                    SpellVenomousPoison, 5000);
             }
             return;
         }
@@ -4482,7 +4616,8 @@ namespace
             return;
         minion.castAt += 1000;
         Creature* boss = OwnerOf(web, minion);
-        Hit(boss ? static_cast<Unit*>(boss) : web, target, SpellCocoonWrap, target->CountPctFromMaxHealth(6), SPELL_SCHOOL_MASK_NATURE, true);
+        Hit(boss ? static_cast<Unit*>(boss) : web, target, SpellCocoonWrap, target->CountPctFromMaxHealth(6),
+            SPELL_SCHOOL_MASK_NATURE, true);
     }
 
     void UpdateMordresh(Creature* boss, BossState& state)
@@ -4509,13 +4644,16 @@ namespace
             boss->InterruptNonMeleeSpells(false);
             state.focus = target->GetGUID();
             boss->SetFacingToObject(target);
-            boss->TextEmote("Mordresh fixes his burning eye on " + target->GetName() + "! Stand in the gaze to share the burn!", target, true);
-            Begin(boss, state, SpellSearingGaze, target, 4000, true, false, [](Creature* boss, BossState& state, Unit* target)
+            boss->TextEmote("Mordresh fixes his burning eye on " + target->GetName()
+                + "! Stand in the gaze to share the burn!", target, true);
+            Begin(boss, state, SpellSearingGaze, target, 4000, true, false,
+                [](Creature* boss, BossState& state, Unit* target)
             {
                 if (!target || !target->IsAlive())
                     return;
                 state.focus = target->GetGUID();
-                Channel(boss, state, SpellSearingGaze, SpellChainBeam, target, 8000, 1000, false, [](Creature* boss, BossState&, Unit* target)
+                Channel(boss, state, SpellSearingGaze, SpellChainBeam, target, 8000, 1000, false,
+                    [](Creature* boss, BossState&, Unit* target)
                 {
                     if (!target || !target->IsAlive())
                         return false;
@@ -4715,7 +4853,8 @@ namespace
                 state.tetherB = picks[1]->GetGUID();
                 state.tetherEnd = Now() + 5000;
                 state.tetherNext = Now() + 1000;
-                boss->TextEmote("Interrogator Vishas brands " + picks[0]->GetName() + " and " + picks[1]->GetName() + " as heretics! Keep them apart!", nullptr, true);
+                boss->TextEmote("Interrogator Vishas brands " + picks[0]->GetName() + " and " + picks[1]->GetName()
+                    + " as heretics! Keep them apart!", nullptr, true);
             }
             return;
         }
@@ -4727,7 +4866,8 @@ namespace
         Player* target = RandomNonTank(boss);
         if (!target || !CastAura(boss, target, SpellInstrumentOfTorture, 3000))
             return;
-        boss->TextEmote(target->GetName() + " is put to the instrument of torture! Their damage turns against them!", target, true);
+        boss->TextEmote(target->GetName() + " is put to the instrument of torture! Their damage turns against them!",
+            target, true);
         state.marked = target->GetGUID();
         state.markEnd = Now() + 3000;
         state.counter = 0;
@@ -4852,7 +4992,8 @@ namespace
             ++state.counter;
             for (uint32 i = 0; i < count; ++i)
             {
-                Position const pos = OnGround(boss, boss->GetFirstCollisionPosition(6.0f, float(M_PI) * 2.0f * float(i) / float(count)));
+                Position const pos = OnGround(boss,
+                    boss->GetFirstCollisionPosition(6.0f, float(M_PI) * 2.0f * float(i) / float(count)));
                 TempSummon* hound = SummonMinion(boss, state, NpcLokseyHound, pos, 40000, nullptr);
                 if (!hound)
                     continue;
@@ -4880,7 +5021,8 @@ namespace
         {
             std::set<ObjectGuid> taken;
             for (auto const& other : Minions)
-                if (&other.second != &minion && other.second.owner == minion.owner && !other.second.done && other.second.target)
+                if (&other.second != &minion && other.second.owner == minion.owner && !other.second.done
+                    && other.second.target)
                     taken.insert(other.second.target);
             std::vector<Player*> free;
             std::vector<Player*> any;
@@ -4928,7 +5070,8 @@ namespace
         MinionState& minion = Minions[KeyOf(tome)];
         minion.target = target->GetGUID();
         minion.castAt = Now() + 1500;
-        boss->TextEmote("Arcanist Doan animates a tome! It fires at " + target->GetName() + " until destroyed!", target, true);
+        boss->TextEmote("Arcanist Doan animates a tome! It fires at " + target->GetName() + " until destroyed!", target,
+            true);
     }
 
     void UpdateArcaneTome(Creature* tome, MinionState& minion)
@@ -5015,7 +5158,8 @@ namespace
                     state.stacks = state.stacks * 3 / 2;
                     if (CastAura(boss, next, SpellSinfulBurden, int32(state.stacks)))
                     {
-                        boss->TextEmote("The sinful burden passes from " + target->GetName() + " to " + next->GetName() + "!", next, true);
+                        boss->TextEmote("The sinful burden passes from " + target->GetName() + " to " + next->GetName()
+                            + "!", next, true);
                         state.marked = next->GetGUID();
                         state.markEnd = Now() + state.stacks;
                     }
@@ -5031,7 +5175,8 @@ namespace
             if (target)
             {
                 boss->SetFacingToObject(target);
-                Begin(boss, state, SpellPurgingFlame, target, 3000, true, true, [](Creature* boss, BossState&, Unit* target)
+                Begin(boss, state, SpellPurgingFlame, target, 3000, true, true,
+                    [](Creature* boss, BossState&, Unit* target)
                 {
                     if (!target || !target->IsAlive())
                         return;
@@ -5108,7 +5253,8 @@ namespace
         for (Player* player : targets)
             guids.push_back(player->GetGUID());
         boss->TextEmote("High Inquisitor Whitemane channels a mass penance!", nullptr, true);
-        Channel(boss, state, SpellMassPenance, 47540, targets.front(), 3000, 1000, false, [guids](Creature* boss, BossState&, Unit*)
+        Channel(boss, state, SpellMassPenance, 47540, targets.front(), 3000, 1000, false,
+            [guids](Creature* boss, BossState&, Unit*)
         {
             for (ObjectGuid const& guid : guids)
                 if (Player* player = ObjectAccessor::GetPlayer(*boss, guid); player && player->IsAlive())
@@ -5135,7 +5281,8 @@ namespace
 
     TempSummon* Stalker(Creature* boss, BossState& state, Position const& pos, uint32 duration)
     {
-        TempSummon* stalker = boss->SummonCreature(NpcInvisibleStalker, pos.GetPositionX(), pos.GetPositionY(), pos.GetPositionZ(), pos.GetOrientation(), TEMPSUMMON_TIMED_DESPAWN, duration);
+        TempSummon* stalker = boss->SummonCreature(NpcInvisibleStalker, pos.GetPositionX(), pos.GetPositionY(),
+            pos.GetPositionZ(), pos.GetOrientation(), TEMPSUMMON_TIMED_DESPAWN, duration);
         if (!stalker)
             return nullptr;
         stalker->SetReactState(REACT_PASSIVE);
@@ -5230,7 +5377,8 @@ namespace
                 SendCastGo(boss, SpellEscapePotion, nullptr, {}, &dest);
                 Strike strike;
                 strike.pos = dest;
-                strike.at = Now() + uint32(boss->GetExactDist2d(dest.GetPositionX(), dest.GetPositionY()) / 20.0f * 1000.0f);
+                strike.at = Now() + uint32(boss->GetExactDist2d(dest.GetPositionX(),
+                    dest.GetPositionY()) / 20.0f * 1000.0f);
                 state.strikes.push_back(strike);
             }
         });
@@ -5240,7 +5388,8 @@ namespace
     {
         std::vector<uint32> lanes = { 0, 1, 2 };
         Acore::Containers::RandomShuffle(lanes);
-        boss->TextEmote("Antu'sul's roar echoes through the cavern! Basilisks stampede out of the cave!", nullptr, true);
+        boss->TextEmote("Antu'sul's roar echoes through the cavern! Basilisks stampede out of the cave!", nullptr,
+            true);
         SendCastGo(boss, SpellCavernStampede, nullptr, {});
         OverflowPot(boss, state);
         for (uint32 i = 0; i < lanes.size(); ++i)
@@ -5270,7 +5419,7 @@ namespace
         run.from = from->GetGUID();
         run.to = to->GetGUID();
         from->SetFacingTo(run.start.GetOrientation());
-        SendCastStart(from, LaneSpell, nullptr, duration);
+        SendCastStart(from, SpellStampedeLaneBrown, nullptr, duration);
         return true;
     }
 
@@ -5332,7 +5481,8 @@ namespace
     void UpdateStampede(Creature* runner, MinionState& minion)
     {
         Creature* boss = OwnerOf(runner, minion);
-        if (!runner->IsAlive() || !boss || !boss->IsAlive() || Now() >= minion.endAt || runner->GetExactDist2d(&minion.dest) <= 1.0f)
+        if (!runner->IsAlive() || !boss || !boss->IsAlive() || Now() >= minion.endAt
+            || runner->GetExactDist2d(&minion.dest) <= 1.0f)
         {
             Unsummon(runner, minion.from);
             Unsummon(runner, minion.to);
@@ -5391,7 +5541,8 @@ namespace
             return;
         state.once = true;
         boss->TextEmote("Theka the Martyr calls down a swarm of scarabs!", nullptr, true);
-        Channel(boss, state, SpellSwarmOfTheScarab, SpellSwarmOfTheScarab, nullptr, 10000, 1000, false, [](Creature* boss, BossState& state, Unit*)
+        Channel(boss, state, SpellSwarmOfTheScarab, SpellSwarmOfTheScarab, nullptr, 10000, 1000, false,
+            [](Creature* boss, BossState& state, Unit*)
         {
             if (Player* target = RandomOf(PlayersNear(boss)))
             {
@@ -5432,7 +5583,8 @@ namespace
             spots.push_back(grave->GetPosition());
         Acore::Containers::RandomShuffle(spots);
         while (spots.size() < 5)
-            spots.push_back(OnGround(boss, boss->GetFirstCollisionPosition(frand(10.0f, 20.0f), frand(0.0f, 2.0f * float(M_PI)))));
+            spots.push_back(OnGround(boss,
+                boss->GetFirstCollisionPosition(frand(10.0f, 20.0f), frand(0.0f, 2.0f * float(M_PI)))));
         spots.resize(5);
         std::vector<Player*> targets = Shuffled(PlayersNear(boss));
         boss->TextEmote("Witch Doctor Zum'rah tears open the graves! The dead hunt their prey!", nullptr, true);
@@ -5508,7 +5660,8 @@ namespace
             return;
         }
         if (boss->GetEntry() == NpcRuuzlu)
-            if (Creature* ukorz = boss->FindNearestCreature(NpcUkorz, 100.0f, true); ukorz && !(StateOf(ukorz) && StateOf(ukorz)->spirited))
+            if (Creature* ukorz = boss->FindNearestCreature(NpcUkorz, 100.0f, true); ukorz
+                && !(StateOf(ukorz) && StateOf(ukorz)->spirited))
                 return;
         if (!state.first)
             state.first = state.start + 8000;
@@ -5609,7 +5762,8 @@ namespace
         Player* looter = dead->GetLootRecipient();
         if (!looter)
             return;
-        dead->loot.FillLoot(dead->GetCreatureTemplate()->lootid, LootTemplates_Creature, looter, false, false, dead->GetLootMode(), dead);
+        dead->loot.FillLoot(dead->GetCreatureTemplate()->lootid, LootTemplates_Creature, looter, false, false,
+            dead->GetLootMode(), dead);
         dead->loot.generateMoneyLoot(dead->GetCreatureTemplate()->mingold, dead->GetCreatureTemplate()->maxgold);
         if (!dead->loot.empty())
             dead->SetDynamicFlag(UNIT_DYNFLAG_LOOTABLE);
@@ -5617,12 +5771,14 @@ namespace
 
     Unit* Controller(Unit* unit)
     {
-        for (AuraType type : { SPELL_AURA_MOD_STUN, SPELL_AURA_MOD_FEAR, SPELL_AURA_MOD_CONFUSE, SPELL_AURA_MOD_SILENCE, SPELL_AURA_MOD_PACIFY_SILENCE,
+        for (AuraType type : { SPELL_AURA_MOD_STUN, SPELL_AURA_MOD_FEAR, SPELL_AURA_MOD_CONFUSE, SPELL_AURA_MOD_SILENCE,
+            SPELL_AURA_MOD_PACIFY_SILENCE,
                  SPELL_AURA_MOD_CHARM, SPELL_AURA_MOD_POSSESS })
             for (AuraEffect const* effect : unit->GetAuraEffectsByType(type))
                 if (Unit* caster = effect->GetCaster())
                     return caster->GetCharmerOrOwnerOrSelf();
-        if (unit->HasAuraWithMechanic((1 << MECHANIC_BANISH) | (1 << MECHANIC_SLEEP) | (1 << MECHANIC_POLYMORPH) | (1 << MECHANIC_SAPPED) | (1 << MECHANIC_HORROR)))
+        if (unit->HasAuraWithMechanic((1 << MECHANIC_BANISH) | (1 << MECHANIC_SLEEP) | (1 << MECHANIC_POLYMORPH)
+            | (1 << MECHANIC_SAPPED) | (1 << MECHANIC_HORROR)))
             return unit;
         return nullptr;
     }
@@ -5632,7 +5788,8 @@ namespace
         if (state.counter >= 2 || boss->GetHealthPct() > (state.counter ? 30.0f : 75.0f) || Busy(state))
             return;
         ++state.counter;
-        boss->TextEmote("Hydromancer Velratha calls upon the tides! Interrupt or control the elementals to destroy them!", nullptr, true);
+        boss->TextEmote("Hydromancer Velratha calls upon the tides! "
+            "Interrupt or control the elementals to destroy them!", nullptr, true);
         SendCastGo(boss, SpellCallOfTheTides, nullptr, {});
         for (float side : { -1.0f, 1.0f })
         {
@@ -5717,7 +5874,8 @@ namespace
                 strike.at = 0;
                 fire(strike);
             }
-        state.strikes.erase(std::remove_if(state.strikes.begin(), state.strikes.end(), [](Strike const& strike) { return !strike.at; }), state.strikes.end());
+        state.strikes.erase(std::remove_if(state.strikes.begin(), state.strikes.end(),
+            [](Strike const& strike) { return !strike.at; }), state.strikes.end());
     }
 
     void UpdateOmokk(Creature* boss, BossState& state)
@@ -5762,7 +5920,8 @@ namespace
         state.marked = target->GetGUID();
         state.markNext = Now() + 1500;
         state.markEnd = Now() + 6100;
-        boss->TextEmote("Highlord Omokk throws a tantrum and hurls boulders at " + target->GetName() + "!", target, true);
+        boss->TextEmote("Highlord Omokk throws a tantrum and hurls boulders at " + target->GetName() + "!", target,
+            true);
     }
 
     void CurseEnds(Creature* boss, BossState& state, Player* player)
@@ -5790,7 +5949,8 @@ namespace
         }
         for (ObjectGuid const& guid : ended)
         {
-            state.afflicted.erase(std::remove(state.afflicted.begin(), state.afflicted.end(), guid), state.afflicted.end());
+            state.afflicted.erase(std::remove(state.afflicted.begin(), state.afflicted.end(), guid),
+                state.afflicted.end());
             if (Player* player = ObjectAccessor::GetPlayer(*boss, guid); player && player->IsAlive())
                 CurseEnds(boss, state, player);
         }
@@ -5839,7 +5999,8 @@ namespace
             else if (rend.second > 0.0f)
                 player->RemoveAurasDueToSpell(SpellRendingWound);
         }
-        state.rends.erase(std::remove_if(state.rends.begin(), state.rends.end(), [boss](std::pair<ObjectGuid, float> const& rend)
+        state.rends.erase(std::remove_if(state.rends.begin(), state.rends.end(),
+            [boss](std::pair<ObjectGuid, float> const& rend)
         {
             Player* player = ObjectAccessor::GetPlayer(*boss, rend.first);
             return !player || !player->IsAlive() || !player->HasAura(SpellRendingWound);
@@ -5854,7 +6015,8 @@ namespace
         if (Landed(state))
         {
             Position const& spot = state.pendingPos;
-            float const angle = std::atan2(spot.GetPositionY() - state.chargeFrom.GetPositionY(), spot.GetPositionX() - state.chargeFrom.GetPositionX());
+            float const angle = std::atan2(spot.GetPositionY() - state.chargeFrom.GetPositionY(),
+                spot.GetPositionX() - state.chargeFrom.GetPositionX());
             float const length = state.chargeFrom.GetExactDist2d(spot.GetPositionX(), spot.GetPositionY());
             std::vector<Player*> struck = PlayersAround(boss, spot, 5.0f);
             SendCastGo(boss, SpellAxeCharge, nullptr, AsUnits(struck), &spot);
@@ -5971,8 +6133,10 @@ namespace
     void IncendiaryVolley(Creature* boss, BossState& state)
     {
         boss->InterruptNonMeleeSpells(false);
-        boss->TextEmote("Quartermaster Zigris fires volley after volley of burning arrows! Get out of his sight!", nullptr, true);
-        Channel(boss, state, SpellIncendiaryVolley, SpellIncendiaryVolley, nullptr, 5000, 1000, false, [](Creature* boss, BossState& state, Unit*)
+        boss->TextEmote("Quartermaster Zigris fires volley after volley of burning arrows! Get out of his sight!",
+            nullptr, true);
+        Channel(boss, state, SpellIncendiaryVolley, SpellIncendiaryVolley, nullptr, 5000, 1000, false,
+            [](Creature* boss, BossState& state, Unit*)
         {
             std::vector<Player*> seen;
             for (Player* player : PlayersNear(boss))
@@ -5982,7 +6146,8 @@ namespace
             if (Player* player = RandomOf(PlayersNear(boss)))
             {
                 Strike strike;
-                strike.pos = OnGround(boss, player->GetFirstCollisionPosition(frand(0.0f, 3.0f), frand(0.0f, 2.0f * float(M_PI))));
+                strike.pos = OnGround(boss,
+                    player->GetFirstCollisionPosition(frand(0.0f, 3.0f), frand(0.0f, 2.0f * float(M_PI))));
                 strike.at = Now() + 1000;
                 strike.kind = SpellIncendiaryArrow;
                 state.strikes.push_back(strike);
@@ -6025,7 +6190,8 @@ namespace
         for (float distance : { 4.0f, 7.0f, 10.0f })
             for (uint32 i = 0; i < 8; ++i)
             {
-                Position const spot = OnGround(boss, boss->GetFirstCollisionPosition(distance, float(i) * float(M_PI) / 4.0f));
+                Position const spot = OnGround(boss,
+                    boss->GetFirstCollisionPosition(distance, float(i) * float(M_PI) / 4.0f));
                 if (InZone(state, spot))
                     continue;
                 boss->GetMotionMaster()->MovePoint(0, spot, FORCED_MOVEMENT_RUN);
@@ -6045,7 +6211,8 @@ namespace
                 SendCastGo(boss, SpellIncendiaryArrow, nullptr, {}, &strike.pos);
                 Strike land = strike;
                 land.kind = SpellIncendiaryPatch;
-                land.at = Now() + uint32(boss->GetExactDist2d(strike.pos.GetPositionX(), strike.pos.GetPositionY()) / 40.0f * 1000.0f);
+                land.at = Now() + uint32(boss->GetExactDist2d(strike.pos.GetPositionX(),
+                    strike.pos.GetPositionY()) / 40.0f * 1000.0f);
                 state.pendingStrikes.push_back(land);
                 return;
             }
@@ -6059,7 +6226,8 @@ namespace
         if (state.quietUntil && !Due(state.quietUntil))
         {
             Unit* victim = boss->GetVictim();
-            if (victim && !Busy(state) && boss->GetMotionMaster()->GetCurrentMovementGeneratorType() != CHASE_MOTION_TYPE)
+            if (victim && !Busy(state)
+                && boss->GetMotionMaster()->GetCurrentMovementGeneratorType() != CHASE_MOTION_TYPE)
             {
                 Release(boss, state);
                 boss->SetCombatMovement(true);
@@ -6086,8 +6254,10 @@ namespace
         state.focus = target->GetGUID();
         boss->SetGuidValue(UNIT_FIELD_CHANNEL_OBJECT, target->GetGUID());
         boss->SetUInt32Value(UNIT_CHANNEL_SPELL, SpellRedBeam);
-        boss->TextEmote("Quartermaster Zigris nets " + target->GetName() + " and takes aim! Block the shot!", target, true);
-        Begin(boss, state, SpellPiercingShot, target, 5000, true, false, [](Creature* boss, BossState& state, Unit* target)
+        boss->TextEmote("Quartermaster Zigris nets " + target->GetName() + " and takes aim! Block the shot!", target,
+            true);
+        Begin(boss, state, SpellPiercingShot, target, 5000, true, false,
+            [](Creature* boss, BossState& state, Unit* target)
         {
             SendChannelStop(boss);
             state.marked.Clear();
@@ -6133,7 +6303,8 @@ namespace
         {
             Player* a = ObjectAccessor::GetPlayer(*boss, state.tetherA);
             Player* b = ObjectAccessor::GetPlayer(*boss, state.tetherB);
-            bool const intact = a && b && a->IsAlive() && b->IsAlive() && a->HasAura(SpellSearingBrand) && b->HasAura(SpellSearingBrand);
+            bool const intact = a && b && a->IsAlive() && b->IsAlive() && a->HasAura(SpellSearingBrand)
+                && b->HasAura(SpellSearingBrand);
             if (intact && a->GetExactDist(b) <= 2.5f)
             {
                 std::vector<Player*> others;
@@ -6178,8 +6349,10 @@ namespace
                     ring->SetObjectScale(5.0f / 4.2f);
                 }
                 state.pendingPos = pos;
-                boss->TextEmote("Overlord Wyrmthalak prepares to execute " + target->GetName() + "! Share the impact!", target, true);
-                Begin(boss, state, SpellWarlordsExecution, nullptr, 4000, true, false, [](Creature* boss, BossState& state, Unit*)
+                boss->TextEmote("Overlord Wyrmthalak prepares to execute " + target->GetName() + "! Share the impact!",
+                    target, true);
+                Begin(boss, state, SpellWarlordsExecution, nullptr, 4000, true, false,
+                    [](Creature* boss, BossState& state, Unit*)
                 {
                     ChargeSpot(boss, state, state.pendingPos, 2);
                 }, &pos);
@@ -6203,7 +6376,8 @@ namespace
         state.tetherB = picks[1]->GetGUID();
         state.tetherEnd = Now() + 600000;
         state.tetherNext = Now() + 1000;
-        boss->TextEmote(picks[0]->GetName() + " and " + picks[1]->GetName() + " are branded! Touch each other to end it!", nullptr, true);
+        boss->TextEmote(picks[0]->GetName() + " and " + picks[1]->GetName()
+            + " are branded! Touch each other to end it!", nullptr, true);
     }
 
     void UpdateGerstahn(Creature* boss, BossState& state)
@@ -6233,8 +6407,10 @@ namespace
             state.second = Now() + 28000;
             if (Unit* tank = boss->GetVictim())
             {
-                boss->TextEmote("High Interrogator Gerstahn tortures " + tank->GetName() + " with shadow! Stay away from the tank!", tank, true);
-                Channel(boss, state, SpellAgonizingTorment, SpellAgonizingTorment, tank, 4000, 2000, false, [](Creature* boss, BossState&, Unit* tank)
+                boss->TextEmote("High Interrogator Gerstahn tortures " + tank->GetName()
+                    + " with shadow! Stay away from the tank!", tank, true);
+                Channel(boss, state, SpellAgonizingTorment, SpellAgonizingTorment, tank, 4000, 2000, false,
+                    [](Creature* boss, BossState&, Unit* tank)
                 {
                     if (!tank || !tank->IsAlive())
                         return false;
@@ -6259,7 +6435,8 @@ namespace
         CastAura(boss, target, SpellPsychicBrandMark, 4000);
         state.marked = target->GetGUID();
         state.markEnd = Now() + 4000;
-        boss->TextEmote(target->GetName() + " is marked with a psychic brand! Move away from your allies!", target, true);
+        boss->TextEmote(target->GetName() + " is marked with a psychic brand! Move away from your allies!", target,
+            true);
     }
 
     void UpdateRoccor(Creature* boss, BossState& state)
@@ -6355,13 +6532,16 @@ namespace
             hound->AddThreat(target, 10000000.0f);
             if (hound->AI())
                 hound->AI()->AttackStart(target);
-            hound->GetMotionMaster()->MoveCharge(target->GetPositionX(), target->GetPositionY(), target->GetPositionZ());
+            hound->GetMotionMaster()->MoveCharge(target->GetPositionX(), target->GetPositionY(),
+                target->GetPositionZ());
             Minions[KeyOf(hound)].castAt = Now() + 1000;
         }
         if (picks.front() == picks.back())
-            boss->TextEmote("Houndmaster Grebmar sets his bloodhounds on " + picks.front()->GetName() + "!", picks.front(), true);
+            boss->TextEmote("Houndmaster Grebmar sets his bloodhounds on " + picks.front()->GetName() + "!",
+                picks.front(), true);
         else
-            boss->TextEmote("Houndmaster Grebmar sets his bloodhounds on " + picks.front()->GetName() + " and " + picks.back()->GetName() + "!", nullptr, true);
+            boss->TextEmote("Houndmaster Grebmar sets his bloodhounds on " + picks.front()->GetName() + " and "
+                + picks.back()->GetName() + "!", nullptr, true);
     }
 
     void PackFrenzy(Creature* hound)
@@ -6387,17 +6567,20 @@ namespace
 
     bool IsRingChampion(uint32 entry)
     {
-        return entry == NpcGorosh || entry == NpcGrizzle || entry == NpcEviscerator || entry == NpcOkthor || entry == NpcAnubshiah || entry == NpcHedrum || entry == NpcTheldren;
+        return entry == NpcGorosh || entry == NpcGrizzle || entry == NpcEviscerator || entry == NpcOkthor
+            || entry == NpcAnubshiah || entry == NpcHedrum || entry == NpcTheldren;
     }
 
-    constexpr uint32 RingEntries[] = { 8925, 8926, 8927, 8928, 8932, 8933, NpcGorosh, NpcGrizzle, NpcEviscerator, NpcOkthor, NpcAnubshiah, NpcHedrum,
+    constexpr uint32 RingEntries[] = { 8925, 8926, 8927, 8928, 8932, 8933, NpcGorosh, NpcGrizzle, NpcEviscerator,
+        NpcOkthor, NpcAnubshiah, NpcHedrum,
         NpcTheldren, 16049, 16050, 16051, 16052, 16053, 16054, 16055, 16058 };
 
     void EndChallenge(Creature* grimstone, BossState& state)
     {
         Player* target = state.marked ? ObjectAccessor::GetPlayer(*grimstone, state.marked) : nullptr;
         for (ObjectGuid const& guid : state.afflicted)
-            if (Creature* fighter = ObjectAccessor::GetCreature(*grimstone, guid); fighter && fighter->IsAlive() && target)
+            if (Creature* fighter = ObjectAccessor::GetCreature(*grimstone, guid); fighter && fighter->IsAlive()
+                && target)
                 Unfixate(fighter, target);
         if (target)
             for (uint32 spell : { SpellChampionsChallenge, SpellChallengeMark })
@@ -6470,7 +6653,8 @@ namespace
         if (!state.once && state.focus && source->GetHealthPct() <= 50.0f)
         {
             state.once = true;
-            grimstone->TextEmote("The crowd turns on the challengers! Rocks and rotten tomatoes rain into the arena!", nullptr, true);
+            grimstone->TextEmote("The crowd turns on the challengers! Rocks and rotten tomatoes rain into the arena!",
+                nullptr, true);
         }
         if (state.markEnd && Due(state.markEnd))
             EndChallenge(grimstone, state);
@@ -6508,7 +6692,8 @@ namespace
                 Fixate(fighter, target);
                 Slow(source, fighter, 20, 5000);
             }
-        grimstone->TextEmote("The spotlight falls on " + target->GetName() + "! The whole arena hunts the champion!", target, true);
+        grimstone->TextEmote("The spotlight falls on " + target->GetName() + "! The whole arena hunts the champion!",
+            target, true);
     }
 
     void UpdateLoregrain(Creature* boss, BossState& state)
@@ -6541,7 +6726,8 @@ namespace
                 CastAura(boss, healer, SpellBackdraft, 5200);
                 state.marked = healer->GetGUID();
                 state.markEnd = Now() + 5000;
-                boss->TextEmote(healer->GetName() + " is afflicted with Backdraft! Do not be casting when it expires!", healer, true);
+                boss->TextEmote(healer->GetName() + " is afflicted with Backdraft! Do not be casting when it expires!",
+                    healer, true);
                 return;
             }
         }
@@ -6580,7 +6766,8 @@ namespace
             return;
         float const angle = boss->GetAngle(target);
         boss->TextEmote("Verek turns to " + target->GetName() + " and breathes shadowflame!", target, true);
-        Channel(boss, state, SpellShadowflameBreath, SpellShadowflameBreath, nullptr, 3000, 1000, false, [angle](Creature* boss, BossState&, Unit*)
+        Channel(boss, state, SpellShadowflameBreath, SpellShadowflameBreath, nullptr, 3000, 1000, false,
+            [angle](Creature* boss, BossState&, Unit*)
         {
             boss->SetTarget(ObjectGuid::Empty);
             boss->SetFacingTo(angle);
@@ -6692,7 +6879,8 @@ namespace
             return;
         state.first = Now() + 20000;
         boss->TextEmote("Bael'Gar unleashes a seismic roar! Share the damage!", nullptr, true);
-        Channel(boss, state, SpellSeismicRoar, SpellSeismicRoar, nullptr, 3000, 1000, false, [](Creature* boss, BossState&, Unit*)
+        Channel(boss, state, SpellSeismicRoar, SpellSeismicRoar, nullptr, 3000, 1000, false,
+            [](Creature* boss, BossState&, Unit*)
         {
             std::vector<Player*> nearby = PlayersAround(boss, boss->GetPosition(), 10.0f + boss->GetCombatReach());
             SendCastGo(boss, SpellSeismicShock, nullptr, AsUnits(nearby));
@@ -6709,7 +6897,8 @@ namespace
         {
             Position const pos = OnGround(boss, player->GetPosition());
             DynamicObject* dyn = new DynamicObject();
-            if (dyn->CreateDynamicObject(boss->GetMap()->GenerateLowGuid<HighGuid::DynamicObject>(), boss, SpellMortarMark, pos, 4.0f, DYNAMIC_OBJECT_AREA_SPELL))
+            if (dyn->CreateDynamicObject(boss->GetMap()->GenerateLowGuid<HighGuid::DynamicObject>(), boss,
+                SpellMortarMark, pos, 4.0f, DYNAMIC_OBJECT_AREA_SPELL))
             {
                 dyn->SetDuration(4500);
                 Arm(dyn, boss, SpellMortarMark, 4500);
@@ -6757,10 +6946,13 @@ namespace
         for (std::size_t i = 0; i < players.size(); ++i)
         {
             float const offset = (float(i) - (count - 1.0f) / 2.0f) * 2.5f;
-            Position pos(boss->GetPositionX() + std::cos(facing) * 5.0f + std::cos(facing + float(M_PI) / 2.0f) * offset,
-                boss->GetPositionY() + std::sin(facing) * 5.0f + std::sin(facing + float(M_PI) / 2.0f) * offset, boss->GetPositionZ());
+            Position pos(boss->GetPositionX() + std::cos(facing) * 5.0f
+                + std::cos(facing + float(M_PI) / 2.0f) * offset,
+                boss->GetPositionY() + std::sin(facing) * 5.0f + std::sin(facing + float(M_PI) / 2.0f) * offset,
+                    boss->GetPositionZ());
             pos = OnGround(boss, pos);
-            players[i]->NearTeleportTo(pos.GetPositionX(), pos.GetPositionY(), pos.GetPositionZ() + 0.5f, facing + float(M_PI));
+            players[i]->NearTeleportTo(pos.GetPositionX(), pos.GetPositionY(), pos.GetPositionZ() + 0.5f,
+                facing + float(M_PI));
             CastAura(boss, players[i], SpellLineStun, 3000);
         }
         Player* middle = players[players.size() / 2];
@@ -6791,18 +6983,16 @@ namespace
         state.markEnd = 0;
     }
 
+    constexpr uint32 ArgelmachInitData = 31;
+    constexpr uint32 ArgelmachAddsData = 32;
+
     void PolarityBlast(Creature* boss, BossState& state)
     {
         std::vector<Player*> positive;
         std::vector<Player*> negative;
-        for (ObjectGuid const& guid : state.afflicted)
-            if (Player* player = ObjectAccessor::GetPlayer(*boss, guid); player && player->IsAlive())
-            {
-                if (player->HasAura(SpellPositiveCharge))
-                    positive.push_back(player);
-                else if (player->HasAura(SpellNegativeCharge))
-                    negative.push_back(player);
-            }
+        for (std::size_t i = 0; i < state.afflicted.size(); ++i)
+            if (Player* player = ObjectAccessor::GetPlayer(*boss, state.afflicted[i]); player && player->IsAlive())
+                (i % 2 == 0 ? positive : negative).push_back(player);
         EndPolarity(boss, state);
         auto blast = [boss](std::vector<Player*> const& charged, std::vector<Player*> const& opposite, uint32 nova)
         {
@@ -6823,6 +7013,18 @@ namespace
 
     void UpdateArgelmach(Creature* boss, BossState& state)
     {
+        if (!state.golemsCalled)
+        {
+            state.golemsCalled = true;
+            InstanceScript* instance = boss->GetInstanceScript();
+            if (instance && boss->GetReactState() == REACT_PASSIVE && boss->AI())
+            {
+                boss->AI()->SetData(ArgelmachInitData, DONE);
+                boss->StopMoving();
+                boss->GetMotionMaster()->Clear();
+                instance->SetData(ArgelmachAddsData, IN_PROGRESS);
+            }
+        }
         if (state.markEnd)
         {
             if (state.afflictNext && Due(state.afflictNext) && !Busy(state))
@@ -6831,7 +7033,8 @@ namespace
                 boss->InterruptNonMeleeSpells(false);
                 uint32 const left = state.markEnd > Now() ? state.markEnd - Now() : 0;
                 boss->TextEmote("Golem Lord Argelmach unleashes Polarity Blast!", nullptr, true);
-                Begin(boss, state, SpellPolarityBlast, nullptr, std::max<uint32>(left, 500), true, false, [](Creature* boss, BossState& state, Unit*)
+                Begin(boss, state, SpellPolarityBlast, nullptr, std::max<uint32>(left, 500), true, false,
+                    [](Creature* boss, BossState& state, Unit*)
                 {
                     PolarityBlast(boss, state);
                 });
@@ -6857,7 +7060,8 @@ namespace
         }
         state.markEnd = Now() + 8000;
         state.afflictNext = Now() + 6000;
-        boss->TextEmote("Golem Lord Argelmach charges his enemies with static polarity! Keep opposite charges apart!", nullptr, true);
+        boss->TextEmote("Golem Lord Argelmach charges his enemies with static polarity! Keep opposite charges apart!",
+            nullptr, true);
     }
 
     void UpdateHurley(Creature* boss, BossState& state)
@@ -6941,7 +7145,8 @@ namespace
         uint32 const kind = urand(0, 2);
         float const angle = frand(0.0f, 2.0f * float(M_PI));
         float const distance = frand(0.0f, 4.0f);
-        Position pos(target->GetPositionX() + std::cos(angle) * distance, target->GetPositionY() + std::sin(angle) * distance, target->GetPositionZ());
+        Position pos(target->GetPositionX() + std::cos(angle) * distance,
+            target->GetPositionY() + std::sin(angle) * distance, target->GetPositionZ());
         pos = OnGround(boss, pos);
         SendCastGo(boss, vials[kind], nullptr, {}, &pos);
         Strike strike;
@@ -6978,7 +7183,8 @@ namespace
         CastAura(boss, target, SpellSapperCharge, 5000);
         state.marked = target->GetGUID();
         state.markEnd = Now() + 5000;
-        boss->TextEmote("Ribbly Screwspigot straps a sapper charge to " + target->GetName() + "! Get away from the group!", target, true);
+        boss->TextEmote("Ribbly Screwspigot straps a sapper charge to " + target->GetName()
+            + "! Get away from the group!", target, true);
     }
 
     constexpr float CrossLength = 30.0f;
@@ -6991,7 +7197,9 @@ namespace
 
     Position LanePoint(Creature* boss, Position const& origin, float angle, float along, float side)
     {
-        return OnGround(boss, Position(origin.GetPositionX() + std::cos(angle) * along - std::sin(angle) * side, origin.GetPositionY() + std::sin(angle) * along + std::cos(angle) * side, origin.GetPositionZ(), angle));
+        return OnGround(boss,
+            Position(origin.GetPositionX() + std::cos(angle) * along - std::sin(angle) * side,
+            origin.GetPositionY() + std::sin(angle) * along + std::cos(angle) * side, origin.GetPositionZ(), angle));
     }
 
     void SpawnSwirl(Creature* boss, BossState& state, Strike const& strike)
@@ -7054,7 +7262,9 @@ namespace
                 continue;
             erupted = true;
             for (uint32 step = 0; step < SwirlSteps; ++step)
-                if (TempSummon* spot = Stalker(boss, state, LanePoint(boss, roll.start, roll.angle, SwirlSpacing * float(step + 1), SwirlSide(roll.lane, step)), 2000))
+                if (TempSummon* spot = Stalker(boss, state,
+                    LanePoint(boss, roll.start, roll.angle, SwirlSpacing * float(step + 1), SwirlSide(roll.lane, step)),
+                    2000))
                     SendCastGo(spot, SpellMagmaEruption, nullptr, {});
             for (Player* player : PlayersNear(boss))
                 if (OnRay(player, roll, 2.0f))
@@ -7068,7 +7278,8 @@ namespace
             SendCastGo(boss, SpellMagmaEruption, player, { player });
             Hit(boss, player, SpellMagmaEruption, 2455, SPELL_SCHOOL_MASK_FIRE);
         }
-        state.rolls.erase(std::remove_if(state.rolls.begin(), state.rolls.end(), [](Roll const& roll) { return !roll.at; }), state.rolls.end());
+        state.rolls.erase(std::remove_if(state.rolls.begin(), state.rolls.end(),
+            [](Roll const& roll) { return !roll.at; }), state.rolls.end());
     }
 
     void UpdateMagmus(Creature* boss, BossState& state)
@@ -7183,10 +7394,13 @@ namespace
                 state.pendingPos = pos;
                 if (TempSummon* mark = Stalker(boss, state, pos, 7000))
                     CastAura(boss, mark, SpellSwoopMark, 6000);
-                boss->TextEmote("Kirtonos the Herald takes to the air and fixes on " + target->GetName() + "'s position!", target, true);
-                Begin(boss, state, SpellGargoyleSwoop, nullptr, 4000, true, false, [](Creature* boss, BossState& state, Unit*)
+                boss->TextEmote("Kirtonos the Herald takes to the air and fixes on " + target->GetName()
+                    + "'s position!", target, true);
+                Begin(boss, state, SpellGargoyleSwoop, nullptr, 4000, true, false,
+                    [](Creature* boss, BossState& state, Unit*)
                 {
-                    float const dist = boss->GetExactDist2d(state.pendingPos.GetPositionX(), state.pendingPos.GetPositionY());
+                    float const dist = boss->GetExactDist2d(state.pendingPos.GetPositionX(),
+                        state.pendingPos.GetPositionY());
                     boss->GetMotionMaster()->MoveJump(state.pendingPos, 30.0f, 8.0f);
                     state.pendingAt = Now() + std::max<uint32>(400, uint32(dist / 30.0f * 1000.0f) + 150);
                 }, &pos);
@@ -7278,6 +7492,8 @@ namespace
             target = RandomOf(PlayersNear(boss));
             minion.target = target ? target->GetGUID() : ObjectGuid::Empty;
             minion.hitAt = 0;
+            if (!minion.castAt)
+                minion.castAt = Now() + 500;
             if (!target)
                 return;
         }
@@ -7313,7 +7529,8 @@ namespace
                 EndMirror(boss, state);
                 for (Player* player : Pick(boss, 3))
                     CastAura(boss, player, SpellLingeringShadows, 10000);
-                boss->TextEmote("Jandice Barov reappears and curses her attackers with lingering shadows!", nullptr, true);
+                boss->TextEmote("Jandice Barov reappears and curses her attackers with lingering shadows!", nullptr,
+                    true);
                 return;
             }
             if (Due(state.third) && !Busy(state))
@@ -7331,7 +7548,8 @@ namespace
         }
         if (!boss->IsVisible())
             boss->SetVisible(true);
-        if (!Busy(state) && ((!state.once && boss->GetHealthPct() <= 70.0f) || (!state.twice && boss->GetHealthPct() <= 35.0f)))
+        if (!Busy(state)
+            && ((!state.once && boss->GetHealthPct() <= 70.0f) || (!state.twice && boss->GetHealthPct() <= 35.0f)))
         {
             if (!state.once)
                 state.once = true;
@@ -7365,7 +7583,8 @@ namespace
                 CastAura(boss, spike, SpellBoneSpike, 2500);
             for (Player* player : PlayersAround(boss, strike.pos, 2.0f))
             {
-                if (std::find(state.afflicted.begin(), state.afflicted.end(), player->GetGUID()) != state.afflicted.end())
+                if (std::find(state.afflicted.begin(), state.afflicted.end(),
+                    player->GetGUID()) != state.afflicted.end())
                     continue;
                 state.afflicted.push_back(player->GetGUID());
                 SendCastGo(boss, SpellBoneSpikes, player, { player });
@@ -7390,7 +7609,9 @@ namespace
             uint32 step = 0;
             for (float dist = 3.0f; dist <= reach; dist += 3.5f, ++step)
             {
-                Position const pos = OnGround(boss, Position(boss->GetPositionX() + dist * std::cos(angle), boss->GetPositionY() + dist * std::sin(angle), boss->GetPositionZ(), angle));
+                Position const pos = OnGround(boss,
+                    Position(boss->GetPositionX() + dist * std::cos(angle),
+                    boss->GetPositionY() + dist * std::sin(angle), boss->GetPositionZ(), angle));
                 if (TempSummon* mark = Stalker(boss, state, pos, 2000 + step * 100))
                     CastAura(boss, mark, SpellSwoopMark, 2000 + step * 100);
                 Strike strike;
@@ -7430,7 +7651,8 @@ namespace
             {
                 state.stacks = 0;
                 CastAura(boss, target, SpellUnendingCorruption, 24000);
-                boss->TextEmote("Instructor Malicia afflicts " + target->GetName() + " with unending corruption!", target, true);
+                boss->TextEmote("Instructor Malicia afflicts " + target->GetName() + " with unending corruption!",
+                    target, true);
             }
         }
         if (!state.first)
@@ -7443,7 +7665,8 @@ namespace
             return;
         boss->TextEmote("Instructor Malicia lashes " + target->GetName() + " with agony! Interrupt her!", target, true);
         state.counter = 1;
-        Channel(boss, state, SpellAgonizingLash, SpellAgonizingLash, target, 4000, 1000, true, [](Creature* boss, BossState&, Unit* target)
+        Channel(boss, state, SpellAgonizingLash, SpellAgonizingLash, target, 4000, 1000, true,
+            [](Creature* boss, BossState&, Unit* target)
         {
             if (!target || !target->IsAlive())
                 return false;
@@ -7504,7 +7727,8 @@ namespace
         CastAura(boss, target, SpellVolatileFormula, 5000);
         state.marked = target->GetGUID();
         state.markEnd = Now() + 5000;
-        boss->TextEmote("Lorekeeper Polkelt tosses a volatile formula onto " + target->GetName() + "! Move away from your allies!", target, true);
+        boss->TextEmote("Lorekeeper Polkelt tosses a volatile formula onto " + target->GetName()
+            + "! Move away from your allies!", target, true);
     }
 
     void UpdateUnforgiven(Creature* boss, BossState& state)
@@ -7519,7 +7743,8 @@ namespace
             return;
         state.focus = target->GetGUID();
         boss->SetFacingToObject(target);
-        boss->TextEmote("The Unforgiven turns to " + target->GetName() + " and begins to wail! Interrupt it!", target, true);
+        boss->TextEmote("The Unforgiven turns to " + target->GetName() + " and begins to wail! Interrupt it!", target,
+            true);
         Begin(boss, state, SpellWailingCone, target, 3000, true, true, [](Creature* boss, BossState&, Unit* target)
         {
             float const angle = target ? boss->GetAngle(target) : boss->GetOrientation();
@@ -7547,13 +7772,16 @@ namespace
         for (uint32 aura : { SpellSoloMark, SpellSoloWaves, SpellSoloMarch })
             CastAura(boss, target, aura, 8000);
         state.marked = target->GetGUID();
-        boss->TextEmote("Hearthsinger Forresten tunes up a piercing solo for " + target->GetName() + "! Share the sound!", target, true);
-        Begin(boss, state, SpellSoloPrelude, target, 3000, true, false, [](Creature* boss, BossState& state, Unit* target)
+        boss->TextEmote("Hearthsinger Forresten tunes up a piercing solo for " + target->GetName()
+            + "! Share the sound!", target, true);
+        Begin(boss, state, SpellSoloPrelude, target, 3000, true, false,
+            [](Creature* boss, BossState& state, Unit* target)
         {
             if (!target || !target->IsAlive())
                 return;
             CastAura(boss, target, SpellSoloStun, 5000);
-            Channel(boss, state, SpellPiercingSolo, SpellPiercingSolo, target, 5000, 1000, false, [](Creature* boss, BossState&, Unit* target)
+            Channel(boss, state, SpellPiercingSolo, SpellPiercingSolo, target, 5000, 1000, false,
+                [](Creature* boss, BossState&, Unit* target)
             {
                 if (!target || !target->IsAlive())
                     return false;
@@ -7619,12 +7847,14 @@ namespace
         state.first = Now() + 15000;
         Player* furthest = nullptr;
         for (Player* player : PlayersNear(boss, 40.0f))
-            if (player->IsAlive() && !IsTank(boss, player) && (!furthest || boss->GetExactDist(player) > boss->GetExactDist(furthest)))
+            if (player->IsAlive() && !IsTank(boss, player)
+                && (!furthest || boss->GetExactDist(player) > boss->GetExactDist(furthest)))
                 furthest = player;
         if (!furthest)
             return;
         boss->TextEmote("Timmy the Cruel crouches and eyes " + furthest->GetName() + "!", furthest, true);
-        Begin(boss, state, SpellRavenousPounce, furthest, 2000, true, false, [](Creature* boss, BossState& state, Unit* target)
+        Begin(boss, state, SpellRavenousPounce, furthest, 2000, true, false,
+            [](Creature* boss, BossState& state, Unit* target)
         {
             if (!target || !target->IsAlive())
                 return;
@@ -7652,14 +7882,17 @@ namespace
             state.second = Now() + 18000;
             if (Player* target = RandomNonTank(boss))
             {
-                boss->TextEmote("Cannon Master Willey takes aim at " + target->GetName() + "! Break line of sight!", target, true);
-                Channel(boss, state, SpellSnipersAim, SpellSnipersAim, target, 3500, 3500, false, [](Creature* boss, BossState&, Unit* target)
+                boss->TextEmote("Cannon Master Willey takes aim at " + target->GetName() + "! Break line of sight!",
+                    target, true);
+                Channel(boss, state, SpellSnipersAim, SpellSnipersAim, target, 3500, 3500, false,
+                    [](Creature* boss, BossState&, Unit* target)
                 {
                     if (!target || !target->IsAlive())
                         return false;
                     if (!boss->IsWithinLOSInMap(target))
                     {
-                        boss->TextEmote("Cannon Master Willey loses sight of " + target->GetName() + ".", nullptr, true);
+                        boss->TextEmote("Cannon Master Willey loses sight of " + target->GetName() + ".", nullptr,
+                            true);
                         return true;
                     }
                     SendCastGo(boss, SpellSniperShot, target, { target });
@@ -7678,7 +7911,8 @@ namespace
         if (!target)
             return;
         boss->TextEmote("Cannon Master Willey turns his cannons on " + target->GetName() + "!", target, true);
-        Channel(boss, state, SpellCannonBarrage, SpellCannonBarrage, target, 8000, 2500, false, [](Creature* boss, BossState& state, Unit* target)
+        Channel(boss, state, SpellCannonBarrage, SpellCannonBarrage, target, 8000, 2500, false,
+            [](Creature* boss, BossState& state, Unit* target)
         {
             if (!target || !target->IsAlive())
                 return false;
@@ -7695,7 +7929,8 @@ namespace
                 float const across = -dx * std::sin(angle) + dy * std::cos(angle);
                 if (along < 2.0f || along > length - 1.0f || std::fabs(across) > 2.5f)
                     continue;
-                Knock(player, boss->GetPositionX() + along * std::cos(angle), boss->GetPositionY() + along * std::sin(angle), 12.0f, 6.0f);
+                Knock(player, boss->GetPositionX() + along * std::cos(angle),
+                    boss->GetPositionY() + along * std::sin(angle), 12.0f, 6.0f);
             }
             Strike strike;
             strike.target = target->GetGUID();
@@ -7723,7 +7958,8 @@ namespace
         {
             Player* a = ObjectAccessor::GetPlayer(*boss, state.tetherA);
             Player* b = ObjectAccessor::GetPlayer(*boss, state.tetherB);
-            if (!a || !b || !a->IsAlive() || !b->IsAlive() || !a->HasAura(SpellSearingChains) || !b->HasAura(SpellSearingChains) || a->GetExactDist2d(b) >= 10.0f)
+            if (!a || !b || !a->IsAlive() || !b->IsAlive() || !a->HasAura(SpellSearingChains)
+                || !b->HasAura(SpellSearingChains) || a->GetExactDist2d(b) >= 10.0f)
             {
                 if (a && b && a->IsAlive() && b->IsAlive())
                     boss->TextEmote("The searing chains snap!", nullptr, true);
@@ -7756,7 +7992,8 @@ namespace
             SendChannelStart(beam, SpellChainBeam, SpellChainBeam, picks[1], 120000);
             state.castObject = beam->GetGUID();
         }
-        boss->TextEmote("Archivist Galford binds " + picks[0]->GetName() + " and " + picks[1]->GetName() + " with searing chains! Run apart!", nullptr, true);
+        boss->TextEmote("Archivist Galford binds " + picks[0]->GetName() + " and " + picks[1]->GetName()
+            + " with searing chains! Run apart!", nullptr, true);
     }
 
     void UpdateNoxxion(Creature* boss, BossState& state)
@@ -7777,11 +8014,13 @@ namespace
             {
                 if (!spawn->IsAlive() || !spawn->IsInCombat())
                     continue;
-                if (std::any_of(state.lunges.begin(), state.lunges.end(), [spawn](Lunge const& lunge) { return lunge.add == spawn->GetGUID(); }))
+                if (std::any_of(state.lunges.begin(), state.lunges.end(),
+                    [spawn](Lunge const& lunge) { return lunge.add == spawn->GetGUID(); }))
                     continue;
                 Player* pick = nullptr;
                 for (Player* player : free)
-                    if (std::none_of(state.lunges.begin(), state.lunges.end(), [player](Lunge const& lunge) { return lunge.target == player->GetGUID(); }))
+                    if (std::none_of(state.lunges.begin(), state.lunges.end(),
+                        [player](Lunge const& lunge) { return lunge.target == player->GetGUID(); }))
                     {
                         pick = player;
                         break;
@@ -7835,16 +8074,19 @@ namespace
                 CastAura(boss, player, SpellRazorRend, 9000);
             boss->TextEmote("Razorlash whips through the room!", nullptr, true);
         }
-        bool const volley = (!state.once && boss->GetHealthPct() <= 66.0f) || (!state.twice && boss->GetHealthPct() <= 20.0f);
+        bool const volley = (!state.once && boss->GetHealthPct() <= 66.0f)
+            || (!state.twice && boss->GetHealthPct() <= 20.0f);
         if (volley && Ready(boss, state))
         {
             bool& done = state.once ? state.twice : state.once;
             done = true;
             boss->TextEmote("Razorlash bristles with thorns!", nullptr, true);
-            Begin(boss, state, SpellRazorlashVolley, nullptr, 2000, true, false, [](Creature* boss, BossState& state, Unit*)
+            Begin(boss, state, SpellRazorlashVolley, nullptr, 2000, true, false,
+                [](Creature* boss, BossState& state, Unit*)
             {
                 state.counter = 1;
-                Channel(boss, state, SpellRazorlashBarrage, SpellRazorlashBarrage, nullptr, 10000, 1000, false, [](Creature* boss, BossState& state, Unit*)
+                Channel(boss, state, SpellRazorlashBarrage, SpellRazorlashBarrage, nullptr, 10000, 1000, false,
+                    [](Creature* boss, BossState& state, Unit*)
                 {
                     std::vector<Player*> targets = Shuffled(PlayersNear(boss, 60.0f));
                     if (targets.size() > 3)
@@ -7908,7 +8150,9 @@ namespace
         if (!target || !target->IsAlive() || !boss->IsWithinDistInMap(target, 100.0f))
             return;
         float const behind = target->GetOrientation() + float(M_PI);
-        Position const spot = OnGround(boss, Position(target->GetPositionX() + std::cos(behind) * 2.0f, target->GetPositionY() + std::sin(behind) * 2.0f, target->GetPositionZ(), target->GetOrientation()));
+        Position const spot = OnGround(boss,
+            Position(target->GetPositionX() + std::cos(behind) * 2.0f, target->GetPositionY() + std::sin(behind) * 2.0f,
+            target->GetPositionZ(), target->GetOrientation()));
         SendCastGo(boss, SpellVyleShadowstep, nullptr, {});
         boss->NearTeleportTo(spot.GetPositionX(), spot.GetPositionY(), spot.GetPositionZ(), target->GetOrientation());
         SendCastGo(boss, SpellShadowstepBurst, target, { target });
@@ -7997,7 +8241,9 @@ namespace
     {
         creature->StopMoving();
         creature->SetControlled(true, UNIT_STATE_ROOT);
-        for (SpellEffects effect : { SPELL_EFFECT_KNOCK_BACK, SPELL_EFFECT_KNOCK_BACK_DEST, SPELL_EFFECT_PULL_TOWARDS, SPELL_EFFECT_PULL_TOWARDS_DEST, SPELL_EFFECT_JUMP, SPELL_EFFECT_JUMP_DEST, SPELL_EFFECT_LEAP_BACK, SPELL_EFFECT_CHARGE_DEST })
+        for (SpellEffects effect : { SPELL_EFFECT_KNOCK_BACK, SPELL_EFFECT_KNOCK_BACK_DEST, SPELL_EFFECT_PULL_TOWARDS,
+            SPELL_EFFECT_PULL_TOWARDS_DEST, SPELL_EFFECT_JUMP, SPELL_EFFECT_JUMP_DEST, SPELL_EFFECT_LEAP_BACK,
+            SPELL_EFFECT_CHARGE_DEST })
             creature->ApplySpellImmune(0, IMMUNITY_EFFECT, effect, true);
     }
 
@@ -8061,7 +8307,8 @@ namespace
         uint32 const chosen = urand(0, 2);
         for (uint32 i = 0; i < 3; ++i)
         {
-            Position const pos = OnGround(boss, Ahead(boss, boss->GetOrientation() + float(i) * 2.0f * float(M_PI) / 3.0f, 9.0f));
+            Position const pos = OnGround(boss,
+                Ahead(boss, boss->GetOrientation() + float(i) * 2.0f * float(M_PI) / 3.0f, 9.0f));
             TempSummon* trogg = SummonMinion(boss, state, NpcOggleFollower, pos, 35000, nullptr);
             if (!trogg)
                 continue;
@@ -8115,7 +8362,8 @@ namespace
         {
             AddZone(boss, state, SpellHungerPool, boss->GetPosition(), 5.0f, 3600000, 718);
             state.step = 0;
-            Channel(boss, state, SpellHungerChannel, 0, nullptr, 10000, 250, false, [](Creature* boss, BossState& state, Unit*)
+            Channel(boss, state, SpellHungerChannel, 0, nullptr, 10000, 250, false,
+                [](Creature* boss, BossState& state, Unit*)
             {
                 std::vector<Player*> players = PlayersNear(boss, 80.0f);
                 bool const pulse = ++state.step % 4 == 0;
@@ -8164,7 +8412,8 @@ namespace
         }
         uint32 const offsets[3] = { 0, state.step, 7 };
         float const* spot = FelEyeSpots[(state.phase + offsets[std::min<uint32>(state.counter, 2)]) % 10];
-        TempSummon* eye = SummonObject(boss, state, NpcFelEye, OnGround(boss, Position(spot[0], spot[1], spot[2], 0.0f)), 1000);
+        TempSummon* eye = SummonObject(boss, state, NpcFelEye,
+            OnGround(boss, Position(spot[0], spot[1], spot[2], 0.0f)), 1000);
         if (!eye)
             return;
         Prepare(boss, eye);
@@ -8183,7 +8432,8 @@ namespace
         std::vector<TempSummon*> anchors;
         for (Creature* eye : eyes)
         {
-            Position const center(eye->GetPositionX(), eye->GetPositionY(), eye->GetPositionZ() + eye->GetCollisionHeight() * 0.2f, 0.0f);
+            Position const center(eye->GetPositionX(), eye->GetPositionY(),
+                eye->GetPositionZ() + eye->GetCollisionHeight() * 0.2f, 0.0f);
             TempSummon* anchor = Stalker(boss, state, center, 600000);
             if (!anchor)
                 return;
@@ -8218,7 +8468,8 @@ namespace
                 Apply(wave, wave, SpellFelWave, int32(travel + 500));
                 wave->SetWalk(false);
                 wave->SetSpeed(MOVE_RUN, FelNovaSpeed / 7.0f, true);
-                Position const dest(roll.start.GetPositionX() + std::cos(angle) * FelNovaRange, roll.start.GetPositionY() + std::sin(angle) * FelNovaRange, roll.start.GetPositionZ(), angle);
+                Position const dest(roll.start.GetPositionX() + std::cos(angle) * FelNovaRange,
+                    roll.start.GetPositionY() + std::sin(angle) * FelNovaRange, roll.start.GetPositionZ(), angle);
                 wave->GetMotionMaster()->MovePoint(0, dest, FORCED_MOVEMENT_RUN, 0.0f, false);
             }
             eye->DespawnOrUnsummon();
@@ -8241,7 +8492,8 @@ namespace
     {
         if (player->IsFalling())
             return true;
-        float const ground = boss->GetMapHeight(player->GetPositionX(), player->GetPositionY(), player->GetPositionZ() + 2.0f);
+        float const ground = boss->GetMapHeight(player->GetPositionX(), player->GetPositionY(),
+            player->GetPositionZ() + 2.0f);
         return ground > INVALID_HEIGHT && player->GetPositionZ() > ground + 0.8f;
     }
 
@@ -8257,7 +8509,8 @@ namespace
             {
                 if (std::find(roll.hit.begin(), roll.hit.end(), player->GetGUID()) != roll.hit.end())
                     continue;
-                if (std::fabs(player->GetExactDist2d(roll.start.GetPositionX(), roll.start.GetPositionY()) - front) > 1.5f || Airborne(boss, player))
+                if (std::fabs(player->GetExactDist2d(roll.start.GetPositionX(),
+                    roll.start.GetPositionY()) - front) > 1.5f || Airborne(boss, player))
                     continue;
                 roll.hit.push_back(player->GetGUID());
                 Hit(boss, player, SpellFelNova, 1031, SPELL_SCHOOL_MASK_FIRE);
@@ -8274,7 +8527,8 @@ namespace
         float const dx = b.GetPositionX() - a.GetPositionX();
         float const dy = b.GetPositionY() - a.GetPositionY();
         float const length = dx * dx + dy * dy;
-        float t = length > 0.0f ? ((point.GetPositionX() - a.GetPositionX()) * dx + (point.GetPositionY() - a.GetPositionY()) * dy) / length : 0.0f;
+        float t = length > 0.0f ? ((point.GetPositionX() - a.GetPositionX()) * dx
+            + (point.GetPositionY() - a.GetPositionY()) * dy) / length : 0.0f;
         t = std::clamp(t, 0.0f, 1.0f);
         return point.GetExactDist2d(a.GetPositionX() + t * dx, a.GetPositionY() + t * dy);
     }
@@ -8293,7 +8547,8 @@ namespace
             if (next && !Due(next))
                 continue;
             for (std::size_t i = 0; i < anchors.size(); ++i)
-                if (SegmentDistance(player->GetPosition(), anchors[i]->GetPosition(), anchors[(i + 1) % anchors.size()]->GetPosition()) <= 1.0f)
+                if (SegmentDistance(player->GetPosition(), anchors[i]->GetPosition(),
+                    anchors[(i + 1) % anchors.size()]->GetPosition()) <= 1.0f)
                 {
                     Hit(boss, player, SpellNetworkBurn, 2037, SPELL_SCHOOL_MASK_FIRE);
                     next = Now() + 1000;
@@ -8341,7 +8596,8 @@ namespace
     bool InToxicTrail(Creature* boss, BossState const& state)
     {
         for (Zone const& zone : state.zones)
-            if (zone.spell == SpellToxicTrail && boss->GetExactDist2d(zone.pos.GetPositionX(), zone.pos.GetPositionY()) <= zone.radius)
+            if (zone.spell == SpellToxicTrail
+                && boss->GetExactDist2d(zone.pos.GetPositionX(), zone.pos.GetPositionY()) <= zone.radius)
                 return true;
         return false;
     }
@@ -8371,10 +8627,12 @@ namespace
             state.trail = boss->GetPosition();
             state.trailed = true;
         }
-        else if (!boss->movespline->Finalized() && state.zones.size() < 40 && boss->GetExactDist2d(state.trail.GetPositionX(), state.trail.GetPositionY()) >= 5.0f)
+        else if (!boss->movespline->Finalized() && state.zones.size() < 40
+            && boss->GetExactDist2d(state.trail.GetPositionX(), state.trail.GetPositionY()) >= 5.0f)
         {
             float const heading = state.trail.GetAngle(boss->GetPositionX(), boss->GetPositionY());
-            Position const behind(boss->GetPositionX() - std::cos(heading) * 1.5f, boss->GetPositionY() - std::sin(heading) * 1.5f, boss->GetPositionZ(), heading);
+            Position const behind(boss->GetPositionX() - std::cos(heading) * 1.5f,
+                boss->GetPositionY() - std::sin(heading) * 1.5f, boss->GetPositionZ(), heading);
             AddZone(boss, state, SpellToxicTrail, OnGround(boss, behind), 3.0f, 3600000, 0);
             state.trail = boss->GetPosition();
         }
@@ -8390,14 +8648,16 @@ namespace
         CastAura(boss, target, SpellDeadlyMark, 5000);
         CastAura(boss, target, SpellAmbushZone, 5000);
         boss->TextEmote("Bazzalan marks " + target->GetName() + " for death! Share the ambush!", target, true);
-        Begin(boss, state, SpellDeadlyAmbush, target, 5000, true, false, [](Creature* boss, BossState& state, Unit* target)
+        Begin(boss, state, SpellDeadlyAmbush, target, 5000, true, false,
+            [](Creature* boss, BossState& state, Unit* target)
         {
             state.marked.Clear();
             if (!target || !target->IsAlive())
                 return;
             state.pendingPos = target->GetPosition();
             state.trailed = false;
-            boss->GetMotionMaster()->MoveJump(target->GetPositionX(), target->GetPositionY(), target->GetPositionZ(), 25.0f, 10.0f);
+            boss->GetMotionMaster()->MoveJump(target->GetPositionX(), target->GetPositionY(), target->GetPositionZ(),
+                25.0f, 10.0f);
             state.pendingAt = Now() + uint32(boss->GetExactDist2d(target) / 25.0f * 1000.0f) + 200;
         });
     }
@@ -8489,7 +8749,8 @@ namespace
                     Hit(boss, player, SpellRunePulse, 258, SPELL_SCHOOL_MASK_SHADOW);
             }
         }
-        state.runes.erase(std::remove_if(state.runes.begin(), state.runes.end(), [](Rune const& rune) { return !rune.end; }), state.runes.end());
+        state.runes.erase(std::remove_if(state.runes.begin(), state.runes.end(),
+            [](Rune const& rune) { return !rune.end; }), state.runes.end());
     }
 
     constexpr float HotSpring[12][2] =
@@ -8551,16 +8812,16 @@ namespace
             Hit(boss, player, SpellHydrolingCollapse, 812, SPELL_SCHOOL_MASK_FROST);
     }
 
-    std::map<ObjectGuid, std::pair<ObjectGuid, uint32>>& HydrolingFocus()
+    std::map<Key, std::pair<ObjectGuid, uint32>>& HydrolingFocus()
     {
-        static std::map<ObjectGuid, std::pair<ObjectGuid, uint32>> focus;
+        static std::map<Key, std::pair<ObjectGuid, uint32>> focus;
         return focus;
     }
 
     void FocusHydroling(Creature* hydroling)
     {
         auto& focus = HydrolingFocus();
-        auto it = focus.find(hydroling->GetGUID());
+        auto it = focus.find(KeyOf(hydroling));
         if (!hydroling->IsAlive())
         {
             if (it != focus.end())
@@ -8578,7 +8839,7 @@ namespace
             Fixate(hydroling, tank);
             if (hydroling->IsAIEnabled)
                 hydroling->AI()->AttackStart(tank);
-            focus[hydroling->GetGUID()] = { tank->GetGUID(), Now() + 1000 };
+            focus[KeyOf(hydroling)] = { tank->GetGUID(), Now() + 1000 };
             return;
         }
         if (!it->second.second || !Due(it->second.second))
@@ -8723,7 +8984,8 @@ namespace
         for (Player* player : PlayersNear(boss))
             if (player != tank)
                 others.push_back(player);
-        std::sort(others.begin(), others.end(), [tank](Player* a, Player* b) { return tank->GetExactDist2d(a) < tank->GetExactDist2d(b); });
+        std::sort(others.begin(), others.end(),
+            [tank](Player* a, Player* b) { return tank->GetExactDist2d(a) < tank->GetExactDist2d(b); });
         std::vector<Unit*> hits { tank };
         for (std::size_t i = 0; i < others.size() && i < 2; ++i)
             hits.push_back(others[i]);
@@ -8810,9 +9072,11 @@ namespace
         for (Roll& roll : state.rolls)
             for (Player* player : players)
             {
-                if (std::find(roll.hit.begin(), roll.hit.end(), player->GetGUID()) != roll.hit.end() || !OnRay(player, roll, 2.0f))
+                if (std::find(roll.hit.begin(), roll.hit.end(), player->GetGUID()) != roll.hit.end()
+                    || !OnRay(player, roll, 2.0f))
                     continue;
-                float const along = (player->GetPositionX() - roll.start.GetPositionX()) * std::cos(roll.angle) + (player->GetPositionY() - roll.start.GetPositionY()) * std::sin(roll.angle);
+                float const along = (player->GetPositionX() - roll.start.GetPositionX()) * std::cos(roll.angle)
+                    + (player->GetPositionY() - roll.start.GetPositionY()) * std::sin(roll.angle);
                 uint32 const reach = roll.at + uint32(std::max(0.0f, along) / BrambleSpeed * 1000.0f);
                 if (Now() + 150 < reach || Now() > reach + BrambleLife)
                     continue;
@@ -8821,7 +9085,8 @@ namespace
                 Hit(boss, player, SpellCreepingBramble, 1961, SPELL_SCHOOL_MASK_NATURE);
                 CastAura(boss, player, SpellBrambleRoot, 3000);
             }
-        state.rolls.erase(std::remove_if(state.rolls.begin(), state.rolls.end(), [](Roll const& roll) { return Now() >= roll.at + BrambleLinger; }), state.rolls.end());
+        state.rolls.erase(std::remove_if(state.rolls.begin(), state.rolls.end(),
+            [](Roll const& roll) { return Now() >= roll.at + BrambleLinger; }), state.rolls.end());
     }
 
     void UpdateTendris(Creature* boss, BossState& state)
@@ -8847,7 +9112,9 @@ namespace
             Permanent(boss, boss, SpellLivingRoots);
             for (uint32 i = 0; i < 3; ++i)
             {
-                Position const pos = OnGround(boss, Ahead(boss, boss->GetOrientation() + float(M_PI) / 3.0f + float(i) * 2.0f * float(M_PI) / 3.0f, boss->GetCombatReach() + 1.5f));
+                Position const pos = OnGround(boss,
+                    Ahead(boss, boss->GetOrientation() + float(M_PI) / 3.0f + float(i) * 2.0f * float(M_PI) / 3.0f,
+                    boss->GetCombatReach() + 1.5f));
                 if (TempSummon* root = SummonObject(boss, state, NpcLivingRoot, pos, 30000))
                 {
                     Prepare(boss, root);
@@ -8885,7 +9152,8 @@ namespace
             }
         }
         boss->TextEmote("Brambles creep through the ground!", nullptr, true);
-        Begin(boss, state, SpellCreepingBramble, nullptr, 2000, true, false, [angles, origin](Creature* boss, BossState& state, Unit*)
+        Begin(boss, state, SpellCreepingBramble, nullptr, 2000, true, false,
+            [angles, origin](Creature* boss, BossState& state, Unit*)
         {
             for (uint32 lane = 0; lane < angles.size(); ++lane)
             {
@@ -9150,7 +9418,8 @@ namespace
         {
             case 0:
                 state.phase = PhaseGnawCharge;
-                ferra->GetMotionMaster()->MoveCharge(target->GetPositionX(), target->GetPositionY(), target->GetPositionZ());
+                ferra->GetMotionMaster()->MoveCharge(target->GetPositionX(), target->GetPositionY(),
+                    target->GetPositionZ());
                 state.step = Now() + uint32(ferra->GetExactDist(target) / SPEED_CHARGE * 1000.0f) + 150;
                 boss->TextEmote("Illyanna sends Ferra to maul " + target->GetName() + "!", target, true);
                 break;
@@ -9198,7 +9467,8 @@ namespace
             roll.angle = minion.dest.GetOrientation();
             roll.length = ShadowWaveLength;
             roll.at = Now();
-            Position const end(roll.start.GetPositionX() + std::cos(roll.angle) * roll.length, roll.start.GetPositionY() + std::sin(roll.angle) * roll.length, roll.start.GetPositionZ(), roll.angle);
+            Position const end(roll.start.GetPositionX() + std::cos(roll.angle) * roll.length,
+                roll.start.GetPositionY() + std::sin(roll.angle) * roll.length, roll.start.GetPositionZ(), roll.angle);
             SendCastGo(clone, SpellShadowWave, nullptr, {}, &end);
             owner->second.rolls.push_back(roll);
             return;
@@ -9218,7 +9488,8 @@ namespace
             SendCastStart(from, SpellShadowWaveMark, nullptr, 2000);
         }
         clone->SetTarget(target->GetGUID());
-        clone->CastSpell(clone, SpellShadowWaveCast, TriggerCastFlags(TRIGGERED_IGNORE_GCD | TRIGGERED_IGNORE_SPELL_AND_CATEGORY_CD | TRIGGERED_IGNORE_POWER_AND_REAGENT_COST));
+        clone->CastSpell(clone, SpellShadowWaveCast, TriggerCastFlags(TRIGGERED_IGNORE_GCD
+            | TRIGGERED_IGNORE_SPELL_AND_CATEGORY_CD | TRIGGERED_IGNORE_POWER_AND_REAGENT_COST));
         minion.hitAt = Now() + 2000;
     }
 
@@ -9232,14 +9503,17 @@ namespace
             float const front = float(Now() - roll.at) / 1000.0f * ShadowWaveSpeed;
             for (Player* player : players)
             {
-                if (std::find(roll.hit.begin(), roll.hit.end(), player->GetGUID()) != roll.hit.end() || !OnRay(player, roll, 2.0f))
+                if (std::find(roll.hit.begin(), roll.hit.end(), player->GetGUID()) != roll.hit.end()
+                    || !OnRay(player, roll, 2.0f))
                     continue;
-                float const along = (player->GetPositionX() - roll.start.GetPositionX()) * std::cos(roll.angle) + (player->GetPositionY() - roll.start.GetPositionY()) * std::sin(roll.angle);
+                float const along = (player->GetPositionX() - roll.start.GetPositionX()) * std::cos(roll.angle)
+                    + (player->GetPositionY() - roll.start.GetPositionY()) * std::sin(roll.angle);
                 if (along > front || along < front - 3.0f)
                     continue;
                 roll.hit.push_back(player->GetGUID());
                 Hit(boss, player, SpellShadowWave, 1838, SPELL_SCHOOL_MASK_SHADOW);
-                Knock(player, player->GetPositionX() - std::cos(roll.angle), player->GetPositionY() - std::sin(roll.angle), 12.0f, 5.0f);
+                Knock(player, player->GetPositionX() - std::cos(roll.angle),
+                    player->GetPositionY() - std::sin(roll.angle), 12.0f, 5.0f);
             }
         }
         state.rolls.erase(std::remove_if(state.rolls.begin(), state.rolls.end(), [](Roll const& roll)
@@ -9257,7 +9531,8 @@ namespace
             return;
         state.first = Now() + 25000;
         boss->TextEmote("Kalendris projects phantasmal clones!", nullptr, true);
-        Begin(boss, state, SpellPhantasmalShockwave, nullptr, 2000, true, false, [](Creature* boss, BossState& state, Unit*)
+        Begin(boss, state, SpellPhantasmalShockwave, nullptr, 2000, true, false,
+            [](Creature* boss, BossState& state, Unit*)
         {
             for (uint32 i = 0; i < 3; ++i)
             {
@@ -9284,18 +9559,21 @@ namespace
         state.once = true;
         boss->InterruptNonMeleeSpells(false);
         Apply(boss, boss, SpellArcaneOverload, 15000);
-        Channel(boss, state, SpellArcaneOverloadChannel, SpellArcaneOverloadChannel, nullptr, 15000, 1000, false, [](Creature*, BossState&, Unit*) { return true; });
+        Channel(boss, state, SpellArcaneOverloadChannel, SpellArcaneOverloadChannel, nullptr, 15000, 1000, false,
+            [](Creature*, BossState&, Unit*) { return true; });
         state.pendingAt = Now() + 15000;
         for (Player* player : PlayersNear(boss))
             for (uint32 i = 0; i < 5; ++i)
             {
                 float const angle = frand(0.0f, 2.0f * float(M_PI));
                 float distance = frand(5.0f, 20.0f);
-                Position pos(player->GetPositionX() + std::cos(angle) * distance, player->GetPositionY() + std::sin(angle) * distance, player->GetPositionZ());
+                Position pos(player->GetPositionX() + std::cos(angle) * distance,
+                    player->GetPositionY() + std::sin(angle) * distance, player->GetPositionZ());
                 if (!player->IsWithinLOS(pos.GetPositionX(), pos.GetPositionY(), pos.GetPositionZ() + 2.0f))
                 {
                     distance = 5.0f;
-                    pos = Position(player->GetPositionX() + std::cos(angle) * distance, player->GetPositionY() + std::sin(angle) * distance, player->GetPositionZ());
+                    pos = Position(player->GetPositionX() + std::cos(angle) * distance,
+                        player->GetPositionY() + std::sin(angle) * distance, player->GetPositionZ());
                 }
                 pos = OnGround(boss, pos);
                 pos.m_positionZ += 1.0f;
@@ -9306,7 +9584,8 @@ namespace
                 orb->SetDisableGravity(true);
                 Minions[KeyOf(orb)].endAt = Now() + 15000;
             }
-        boss->TextEmote("Immol'thar overloads with arcane energy! Gather the arcane orbs to shield yourself from the blast!", nullptr, true);
+        boss->TextEmote("Immol'thar overloads with arcane energy! "
+            "Gather the arcane orbs to shield yourself from the blast!", nullptr, true);
     }
 
     void UpdateImmolthar(Creature* boss, BossState& state)
@@ -9329,7 +9608,8 @@ namespace
         boss->TextEmote("Immol'thar prepares an Unstable Stomp! Interrupt him!", nullptr, true);
         Begin(boss, state, SpellUnstableStomp, nullptr, 3000, true, true, [](Creature* boss, BossState& state, Unit*)
         {
-            Channel(boss, state, SpellUnstableStompChannel, SpellUnstableStompChannel, nullptr, 5000, 1000, false, [](Creature* boss, BossState&, Unit*)
+            Channel(boss, state, SpellUnstableStompChannel, SpellUnstableStompChannel, nullptr, 5000, 1000, false,
+                [](Creature* boss, BossState&, Unit*)
             {
                 std::vector<Player*> players = PlayersNear(boss);
                 SendCastGo(boss, SpellStompQuake, nullptr, AsUnits(players));
@@ -9446,7 +9726,8 @@ namespace
             return;
         state.first = Now() + 45000;
         SendCastGo(boss, SpellForbiddenKnowledge, nullptr, {});
-        boss->TextEmote("Prince Tortheldrin opens his forbidden books! Interrupt or control them to close them!", nullptr, true);
+        boss->TextEmote("Prince Tortheldrin opens his forbidden books! Interrupt or control them to close them!",
+            nullptr, true);
         std::vector<uint32> books = { NpcBookOfFlames, NpcBookOfSilence, NpcBookOfDecay };
         Acore::Containers::RandomShuffle(books);
         for (std::size_t i = 0; i < books.size(); ++i)
@@ -9454,11 +9735,13 @@ namespace
             Player* anchor = picks[i % picks.size()];
             float const angle = anchor->GetOrientation() + float(M_PI);
             float distance = 5.0f;
-            Position pos(anchor->GetPositionX() + std::cos(angle) * distance, anchor->GetPositionY() + std::sin(angle) * distance, anchor->GetPositionZ());
+            Position pos(anchor->GetPositionX() + std::cos(angle) * distance,
+                anchor->GetPositionY() + std::sin(angle) * distance, anchor->GetPositionZ());
             if (!anchor->IsWithinLOS(pos.GetPositionX(), pos.GetPositionY(), pos.GetPositionZ() + 2.0f))
             {
                 distance = 2.5f;
-                pos = Position(anchor->GetPositionX() + std::cos(angle) * distance, anchor->GetPositionY() + std::sin(angle) * distance, anchor->GetPositionZ());
+                pos = Position(anchor->GetPositionX() + std::cos(angle) * distance,
+                    anchor->GetPositionY() + std::sin(angle) * distance, anchor->GetPositionZ());
             }
             pos = OnGround(boss, pos);
             pos.m_positionZ += 2.5f;
@@ -9510,7 +9793,8 @@ namespace
         GameObject* flag = new GameObject();
         G3D::Quat const rotation = G3D::Quat::fromAxisAngleRotation(G3D::Vector3::unitZ(), a->GetOrientation());
         if (!flag->Create(map->GenerateLowGuid<HighGuid::GameObject>(), 21680, map, a->GetPhaseMask(),
-                (a->GetPositionX() + b->GetPositionX()) / 2.0f, (a->GetPositionY() + b->GetPositionY()) / 2.0f, a->GetPositionZ(),
+                (a->GetPositionX() + b->GetPositionX()) / 2.0f, (a->GetPositionY() + b->GetPositionY()) / 2.0f,
+                    a->GetPositionZ(),
                 a->GetOrientation(), rotation, 0, GO_STATE_READY))
         {
             delete flag;
@@ -9556,11 +9840,13 @@ namespace
             return;
         Player* a = ObjectAccessor::GetPlayer(*boss, state.tetherA);
         Player* b = ObjectAccessor::GetPlayer(*boss, state.tetherB);
-        bool const running = a && b && a->IsAlive() && b->IsAlive() && a->duel && b->duel && a->duel->Opponent == b && a->duel->State != DUEL_STATE_COMPLETED;
+        bool const alive = a && b && a->IsAlive() && b->IsAlive();
+        bool const running = alive && a->duel && b->duel && a->duel->Opponent == b
+            && a->duel->State != DUEL_STATE_COMPLETED;
         Player* loser = nullptr;
-        if (running && a->duel->State == DUEL_STATE_IN_PROGRESS)
+        if (alive && (!running || a->duel->State == DUEL_STATE_IN_PROGRESS))
         {
-            if (a->GetHealthPct() <= 10.0f)
+            if (a->GetHealthPct() <= 10.0f && a->GetHealthPct() <= b->GetHealthPct())
                 loser = a;
             else if (b->GetHealthPct() <= 10.0f)
                 loser = b;
@@ -9586,14 +9872,17 @@ namespace
             float const front = float(Now() - roll.at) / 1000.0f * GroundbreakerSpeed;
             for (Player* player : players)
             {
-                if (std::find(roll.hit.begin(), roll.hit.end(), player->GetGUID()) != roll.hit.end() || !OnRay(player, roll, 2.5f))
+                if (std::find(roll.hit.begin(), roll.hit.end(), player->GetGUID()) != roll.hit.end()
+                    || !OnRay(player, roll, 2.5f))
                     continue;
-                float const along = (player->GetPositionX() - roll.start.GetPositionX()) * std::cos(roll.angle) + (player->GetPositionY() - roll.start.GetPositionY()) * std::sin(roll.angle);
+                float const along = (player->GetPositionX() - roll.start.GetPositionX()) * std::cos(roll.angle)
+                    + (player->GetPositionY() - roll.start.GetPositionY()) * std::sin(roll.angle);
                 if (along > front || along < front - 4.0f)
                     continue;
                 roll.hit.push_back(player->GetGUID());
                 Hit(boss, player, SpellGroundbreaker, 2437, SPELL_SCHOOL_MASK_NORMAL);
-                Knock(player, player->GetPositionX() - std::cos(roll.angle), player->GetPositionY() - std::sin(roll.angle), 6.0f, 6.0f);
+                Knock(player, player->GetPositionX() - std::cos(roll.angle),
+                    player->GetPositionY() - std::sin(roll.angle), 6.0f, 6.0f);
             }
         }
         state.rolls.erase(std::remove_if(state.rolls.begin(), state.rolls.end(), [](Roll const& roll)
@@ -9622,7 +9911,8 @@ namespace
                 for (Player* fighter : fighters)
                     CastAura(boss, fighter, SpellOgreDuel, 60000);
                 SendCastGo(boss, SpellOgresChallenge, nullptr, AsUnits(fighters));
-                boss->TextEmote("Mol'dar demands a contest! " + fighters[0]->GetName() + " and " + fighters[1]->GetName() + " must fight each other!", nullptr, true);
+                boss->TextEmote("Mol'dar demands a contest! " + fighters[0]->GetName() + " and "
+                    + fighters[1]->GetName() + " must fight each other!", nullptr, true);
             }
         }
         if (!state.second)
@@ -9646,7 +9936,8 @@ namespace
             }
         }
         boss->TextEmote("Mol'dar raises his fists to break the ground!", nullptr, true);
-        Begin(boss, state, SpellGroundbreaker, nullptr, 2000, true, false, [angles](Creature* boss, BossState& state, Unit*)
+        Begin(boss, state, SpellGroundbreaker, nullptr, 2000, true, false,
+            [angles](Creature* boss, BossState& state, Unit*)
         {
             for (float angle : angles)
             {
@@ -9655,7 +9946,8 @@ namespace
                 roll.angle = angle;
                 roll.length = GroundbreakerLength;
                 roll.at = Now();
-                Position const end(roll.start.GetPositionX() + std::cos(angle) * roll.length, roll.start.GetPositionY() + std::sin(angle) * roll.length, roll.start.GetPositionZ(), angle);
+                Position const end(roll.start.GetPositionX() + std::cos(angle) * roll.length,
+                    roll.start.GetPositionY() + std::sin(angle) * roll.length, roll.start.GetPositionZ(), angle);
                 SendCastGo(boss, SpellGroundbreaker, nullptr, {}, &end);
                 state.rolls.push_back(roll);
             }
@@ -9714,7 +10006,8 @@ namespace
                 CastAura(boss, player, SpellBlueBrewChill, 7000);
             }
         }
-        state.brews.erase(std::remove_if(state.brews.begin(), state.brews.end(), [](Brew const& brew) { return !brew.end; }), state.brews.end());
+        state.brews.erase(std::remove_if(state.brews.begin(), state.brews.end(),
+            [](Brew const& brew) { return !brew.end; }), state.brews.end());
     }
 
     void UpdateKreeg(Creature* boss, BossState& state)
@@ -9751,7 +10044,8 @@ namespace
             SendCastGo(boss, TossOf(kinds[i]), nullptr, {}, &pos);
             Strike strike;
             strike.pos = pos;
-            strike.at = Now() + uint32(boss->GetExactDist2d(pos.GetPositionX(), pos.GetPositionY()) / 15.0f * 1000.0f) + 100;
+            strike.at = Now() + uint32(boss->GetExactDist2d(pos.GetPositionX(),
+                pos.GetPositionY()) / 15.0f * 1000.0f) + 100;
             strike.kind = kinds[i];
             state.strikes.push_back(strike);
         }
@@ -9777,22 +10071,27 @@ namespace
         std::vector<Player*> nearby = PlayersAround(bottle, bottle->GetPosition(), 2.5f);
         if (nearby.empty())
             return;
-        Player* drinker = nearby.front();
         uint32 const spell = BrewOf(bottle->GetEntry());
-        if (Apply(drinker, drinker, spell, 15000))
-        {
-            state->brews.erase(std::remove_if(state->brews.begin(), state->brews.end(), [drinker, spell](Brew const& brew)
+        Player* drinker = nullptr;
+        for (Player* player : nearby)
+            if (Apply(player, player, spell, 15000))
             {
-                return brew.player == drinker->GetGUID() && brew.spell == spell;
-            }), state->brews.end());
-            Brew brew;
-            brew.player = drinker->GetGUID();
-            brew.spell = spell;
-            brew.end = Now() + 15000;
-            brew.next = Now();
-            state->brews.push_back(brew);
-            boss->TextEmote(drinker->GetName() + " drinks the " + bottle->GetName() + "!", nullptr, true);
-        }
+                drinker = player;
+                break;
+            }
+        if (!drinker)
+            return;
+        state->brews.erase(std::remove_if(state->brews.begin(), state->brews.end(), [drinker, spell](Brew const& brew)
+        {
+            return brew.player == drinker->GetGUID() && brew.spell == spell;
+        }), state->brews.end());
+        Brew brew;
+        brew.player = drinker->GetGUID();
+        brew.spell = spell;
+        brew.end = Now() + 15000;
+        brew.next = Now();
+        state->brews.push_back(brew);
+        boss->TextEmote(drinker->GetName() + " drinks the " + bottle->GetName() + "!", nullptr, true);
         bottle->DespawnOrUnsummon();
         minion.done = true;
     }
@@ -9814,12 +10113,14 @@ namespace
                 Knock(target, boss->GetPositionX(), boss->GetPositionY(), 10.0f, 6.0f);
             }
         }
-        if (boss->IsAlive() && player->HasAura(SpellGreenBrew) && !boss->HasAura(SpellGreenBrewPoison) && roll_chance_i(7))
+        if (boss->IsAlive() && player->HasAura(SpellGreenBrew) && !boss->HasAura(SpellGreenBrewPoison)
+            && roll_chance_i(7))
         {
             Apply(player, boss, SpellGreenBrewPoison, 0);
             boss->TextEmote("Kreeg is poisoned by the green brew!", nullptr, true);
         }
-        if (boss->IsAlive() && player->HasAura(SpellBlueBrew) && !boss->HasAura(SpellBlueBrewFreeze) && roll_chance_i(7))
+        if (boss->IsAlive() && player->HasAura(SpellBlueBrew) && !boss->HasAura(SpellBlueBrewFreeze)
+            && roll_chance_i(7))
             if (BossState* state = StateOf(boss))
             {
                 Apply(player, boss, SpellBlueBrewFreeze, 3000);
@@ -9835,7 +10136,8 @@ namespace
         RunStrikes(state, [boss](Strike const& strike)
         {
             std::vector<Player*> hit = PlayersAround(boss, strike.pos, 5.0f);
-            if (Player* thrown = ObjectAccessor::GetPlayer(*boss, strike.target); thrown && thrown->IsAlive() && std::find(hit.begin(), hit.end(), thrown) == hit.end())
+            if (Player* thrown = ObjectAccessor::GetPlayer(*boss, strike.target); thrown && thrown->IsAlive()
+                && std::find(hit.begin(), hit.end(), thrown) == hit.end())
                 hit.push_back(thrown);
             SendCastGo(boss, SpellOgreTossImpact, nullptr, AsUnits(hit), &strike.pos);
             uint32 const share = 12187 / uint32(std::max<std::size_t>(hit.size(), 1));
@@ -9850,14 +10152,19 @@ namespace
             Player* other = RandomOther(boss, victim);
             Position land = other ? other->GetPosition() : Ahead(boss, boss->GetOrientation(), 15.0f);
             float const offset = frand(0.0f, 2.0f * float(M_PI));
-            land = OnGround(boss, Position(land.GetPositionX() + std::cos(offset) * 2.0f, land.GetPositionY() + std::sin(offset) * 2.0f, land.GetPositionZ()));
+            land = OnGround(boss,
+                Position(land.GetPositionX() + std::cos(offset) * 2.0f, land.GetPositionY() + std::sin(offset) * 2.0f,
+                land.GetPositionZ()));
             state.pendingPos = land;
             CastAura(boss, victim, SpellOgreGrab, 7000);
             Position const hold = Ahead(boss, boss->GetOrientation(), 1.5f);
-            victim->NearTeleportTo(hold.GetPositionX(), hold.GetPositionY(), boss->GetPositionZ() + 1.0f, victim->GetOrientation());
+            victim->NearTeleportTo(hold.GetPositionX(), hold.GetPositionY(), boss->GetPositionZ() + 1.0f,
+                victim->GetOrientation());
             if (TempSummon* mark = Stalker(boss, state, land, 7000))
                 Apply(mark, mark, SpellOgreTossMark, 7000);
-            boss->TextEmote("Fengus grabs " + victim->GetName() + (other ? " and prepares to hurl them at " + other->GetName() + "!" : " and prepares to hurl them!"), victim, true);
+            boss->TextEmote("Fengus grabs " + victim->GetName()
+                + (other ? " and prepares to hurl them at " + other->GetName() + "!" : " and prepares to hurl them!"),
+                victim, true);
             Begin(boss, state, SpellOgreToss, victim, 5000, true, false, [](Creature*, BossState& state, Unit* target)
             {
                 Player* victim = target ? target->ToPlayer() : nullptr;
@@ -9871,7 +10178,8 @@ namespace
                 float const flight = 2.0f * speedZ / 19.29f;
                 float const speedXY = std::max(std::sqrt(dx * dx + dy * dy) / flight, 1.0f);
                 float const angle = std::atan2(dy, dx);
-                Knock(victim, victim->GetPositionX() - std::cos(angle), victim->GetPositionY() - std::sin(angle), speedXY, speedZ);
+                Knock(victim, victim->GetPositionX() - std::cos(angle), victim->GetPositionY() - std::sin(angle),
+                    speedXY, speedZ);
                 Strike strike;
                 strike.pos = land;
                 strike.at = Now() + uint32(flight * 1000.0f) + 200;
@@ -9918,7 +10226,8 @@ namespace
     Position LaneEnd(Unit* from, Unit* to)
     {
         float const angle = from->GetAngle(to);
-        return Position(from->GetPositionX() + std::cos(angle) * ExecutionLength, from->GetPositionY() + std::sin(angle) * ExecutionLength, from->GetPositionZ());
+        return Position(from->GetPositionX() + std::cos(angle) * ExecutionLength,
+            from->GetPositionY() + std::sin(angle) * ExecutionLength, from->GetPositionZ());
     }
 
     void ClearExecutionLanes(Creature* boss, BossState& state)
@@ -9951,7 +10260,8 @@ namespace
         Creature* b = ObjectAccessor::GetCreature(*boss, state.queue[1]);
         if (!a || !b || !a->IsAlive() || !b->IsAlive() || a->GetExactDist2d(b) > ExecutionReach)
             return;
-        state.strikes.erase(std::remove_if(state.strikes.begin(), state.strikes.end(), [](Strike const& strike) { return strike.kind == 2; }), state.strikes.end());
+        state.strikes.erase(std::remove_if(state.strikes.begin(), state.strikes.end(),
+            [](Strike const& strike) { return strike.kind == 2; }), state.strikes.end());
         for (Creature* guard : { a, b })
         {
             SendCastGo(guard, SpellExecutionCharge, nullptr, {});
@@ -9980,13 +10290,16 @@ namespace
             players.push_back(player && player->IsAlive() ? player : nullptr);
         }
         Position cross;
-        if (guards.size() == 2 && players[0] && players[1] && Crossing(guards[0]->GetPosition(), LaneEnd(guards[0], players[0]), guards[1]->GetPosition(), LaneEnd(guards[1], players[1]), cross))
+        if (guards.size() == 2 && players[0] && players[1]
+            && Crossing(guards[0]->GetPosition(), LaneEnd(guards[0], players[0]), guards[1]->GetPosition(),
+            LaneEnd(guards[1], players[1]), cross))
         {
             uint32 travel = 0;
             for (Creature* guard : guards)
             {
                 guard->GetMotionMaster()->MoveCharge(cross.GetPositionX(), cross.GetPositionY(), guard->GetPositionZ());
-                travel = std::max(travel, uint32(guard->GetExactDist2d(cross.GetPositionX(), cross.GetPositionY()) / SPEED_CHARGE * 1000.0f));
+                travel = std::max(travel,
+                    uint32(guard->GetExactDist2d(cross.GetPositionX(), cross.GetPositionY()) / SPEED_CHARGE * 1000.0f));
             }
             Strike strike;
             strike.pos = cross;
@@ -10004,7 +10317,8 @@ namespace
                 guards[i]->DespawnOrUnsummon();
                 continue;
             }
-            guards[i]->GetMotionMaster()->MoveCharge(player->GetPositionX(), player->GetPositionY(), player->GetPositionZ());
+            guards[i]->GetMotionMaster()->MoveCharge(player->GetPositionX(), player->GetPositionY(),
+                player->GetPositionZ());
             Strike strike;
             strike.pos = player->GetPosition();
             strike.at = Now() + uint32(guards[i]->GetExactDist(player) / SPEED_CHARGE * 1000.0f) + 150;
@@ -10059,37 +10373,52 @@ namespace
         state.queue.clear();
         state.afflicted.clear();
         ClearExecutionLanes(boss, state);
+        std::vector<TempSummon*> guards;
         for (std::size_t i = 0; i < 2; ++i)
         {
             float const angle = boss->GetOrientation() + (i ? -1.0f : 1.0f) * float(M_PI) / 2.0f;
-            TempSummon* guard = SummonObject(boss, state, NpcGordokExecutioner, OnGround(boss, Ahead(boss, angle, 8.0f)), 100000);
+            TempSummon* guard = SummonObject(boss, state, NpcGordokExecutioner,
+                OnGround(boss, Ahead(boss, angle, 8.0f)), 100000);
             if (!guard)
-                continue;
+                break;
+            guards.push_back(guard);
+        }
+        if (guards.size() < 2)
+        {
+            for (TempSummon* guard : guards)
+                guard->DespawnOrUnsummon();
+            return;
+        }
+        for (std::size_t i = 0; i < 2; ++i)
+        {
+            TempSummon* guard = guards[i];
             Prepare(boss, guard);
             guard->SetFacingToObject(picks[i]);
             guard->SetObjectScale(1.6f);
             SendCastStart(guard, SpellExecuteOrder, picks[i], 6000);
             Apply(boss, picks[i], SpellExecuteOrder, 8000);
             float const aim = guard->GetAngle(picks[i]);
-            if (TempSummon* lane = Stalker(boss, state, Position(guard->GetPositionX(), guard->GetPositionY(), guard->GetPositionZ(), aim), 6500))
+            TempSummon* lane = Stalker(boss, state,
+                Position(guard->GetPositionX(), guard->GetPositionY(), guard->GetPositionZ(), aim), 6500);
+            if (lane)
             {
                 lane->SetFacingTo(aim);
                 SendCastStart(lane, SpellExecutionLane, nullptr, 6000);
-                state.adds.push_back(lane->GetGUID());
             }
+            state.adds.push_back(lane ? lane->GetGUID() : ObjectGuid::Empty);
             state.queue.push_back(guard->GetGUID());
             state.afflicted.push_back(picks[i]->GetGUID());
         }
-        if (state.queue.size() < 2)
-            return;
         state.markEnd = Now() + 6000;
         SendCastGo(boss, SpellExecuteOrder, nullptr, AsUnits(picks));
-        boss->TextEmote("Kromcrush orders his executioners to crush " + picks[0]->GetName() + " and " + picks[1]->GetName() + "! Cross their paths!", nullptr, true);
+        boss->TextEmote("Kromcrush orders his executioners to crush " + picks[0]->GetName() + " and "
+            + picks[1]->GetName() + "! Cross their paths!", nullptr, true);
     }
 
     void RaiseAddHealth(Creature* creature)
     {
-        if (!creature->IsAlive() || creature->GetMaxHealth() >= 12000 || creature->GetMapId() != MapRagefireChasm || !IsMythicClassic(creature))
+        if (!creature->IsAlive() || creature->GetMaxHealth() >= 12000 || creature->GetMapId() != MapRagefireChasm
+            || !IsMythicClassic(creature))
             return;
         creature->SetCreateHealth(12000);
         creature->SetStatFlatModifier(UNIT_MOD_HEALTH, BASE_VALUE, 12000.0f);
@@ -10106,18 +10435,25 @@ namespace
             case NpcSerpentis: case NpcVerdan: case NpcRoogug: case NpcAggem: case NpcJargba: case NpcRamtusk:
             case NpcHalmgar: case NpcAgathelos: case NpcBlindHunter: case NpcGhamoora: case NpcSarevess:
             case NpcGelihast: case NpcLorgus: case NpcKelris: case NpcSerrakis: case NpcAkumai:
-            case NpcRevelosh: case NpcIronaya: case NpcObsidianSentinel: case NpcStoneKeeper: case NpcGalgann: case NpcGrimlok:
+            case NpcRevelosh: case NpcIronaya: case NpcObsidianSentinel: case NpcStoneKeeper: case NpcGalgann:
+            case NpcGrimlok:
             case NpcGrubbis: case NpcFallout: case NpcElectrocutioner: case NpcPummeler: case NpcThermaplugg:
-            case NpcAtalalarion: case NpcJammalan: case NpcOgom: case NpcMorphaz: case NpcWeaver: case NpcDreamscythe: case NpcHazzas:
-            case NpcEranikus: case NpcAvatar: case NpcTutenkash: case NpcMordresh: case NpcRagglesnout: case NpcVishas: case NpcThalnos:
+            case NpcAtalalarion: case NpcJammalan: case NpcOgom: case NpcMorphaz: case NpcWeaver: case NpcDreamscythe:
+            case NpcHazzas:
+            case NpcEranikus: case NpcAvatar: case NpcTutenkash: case NpcMordresh: case NpcRagglesnout: case NpcVishas:
+            case NpcThalnos:
             case NpcLoksey: case NpcDoan: case NpcHerod: case NpcFairbanks: case NpcMograine: case NpcWhitemane:
             case NpcAntusul: case NpcTheka: case NpcZumrah: case NpcUkorz: case NpcRuuzlu: case NpcVelratha:
             case NpcOmokk: case NpcVoshgajin: case NpcVoone: case NpcSmolderweb: case NpcZigris: case NpcWyrmthalak:
-            case NpcGerstahn: case NpcRoccor: case NpcGrebmar: case NpcLoregrain: case NpcStilgiss: case NpcVerek: case NpcIncendius:
-            case NpcBaelgar: case NpcAngerforge: case NpcArgelmach: case NpcHurley: case NpcSpazzring: case NpcScrewspigot: case NpcMagmus:
-            case NpcKirtonos: case NpcJandice: case NpcRattlegore: case NpcMalicia: case NpcPolkelt: case NpcUnforgiven: case NpcForresten:
+            case NpcGerstahn: case NpcRoccor: case NpcGrebmar: case NpcLoregrain: case NpcStilgiss: case NpcVerek:
+            case NpcIncendius:
+            case NpcBaelgar: case NpcAngerforge: case NpcArgelmach: case NpcHurley: case NpcSpazzring:
+            case NpcScrewspigot: case NpcMagmus:
+            case NpcKirtonos: case NpcJandice: case NpcRattlegore: case NpcMalicia: case NpcPolkelt: case NpcUnforgiven:
+            case NpcForresten:
             case NpcTimmy: case NpcWilley: case NpcGalford: case NpcNoxxion: case NpcRazorlash: case NpcVyletongue:
-            case NpcOggleflint: case NpcTaragaman: case NpcJergosh: case NpcBazzalan: case NpcPusillin: case NpcZevrim: case NpcHydrospawn: case NpcLethtendris: case NpcTendris: case NpcIllyanna: case NpcKalendris:
+            case NpcOggleflint: case NpcTaragaman: case NpcJergosh: case NpcBazzalan: case NpcPusillin: case NpcZevrim:
+            case NpcHydrospawn: case NpcLethtendris: case NpcTendris: case NpcIllyanna: case NpcKalendris:
             case NpcImmolthar: case NpcTortheldrin: case NpcMoldar: case NpcKreeg: case NpcFengus: case NpcKromcrush:
                 return true;
             default:
@@ -10128,7 +10464,8 @@ namespace
     std::vector<uint32> DebugCredits(Map* map)
     {
         std::vector<uint32> credits;
-        for (Difficulty difficulty : { Difficulty(map->GetDifficulty()), Difficulty(map->GetSpawnMode()), DUNGEON_DIFFICULTY_NORMAL, DUNGEON_DIFFICULTY_HEROIC })
+        for (Difficulty difficulty : { Difficulty(map->GetDifficulty()), Difficulty(map->GetSpawnMode()),
+            DUNGEON_DIFFICULTY_NORMAL, DUNGEON_DIFFICULTY_HEROIC })
             if (DungeonEncounterList const* encounters = sObjectMgr->GetDungeonEncounterList(map->GetId(), difficulty))
                 for (DungeonEncounter const* encounter : *encounters)
                     if (encounter->creditType == ENCOUNTER_CREDIT_KILL_CREATURE)
@@ -10146,11 +10483,15 @@ namespace
     {
         switch (entry)
         {
-            case NpcGerstahn: case NpcRoccor: case NpcGrebmar: case NpcLoregrain: case NpcStilgiss: case NpcVerek: case NpcIncendius:
-            case NpcBaelgar: case NpcAngerforge: case NpcArgelmach: case NpcHurley: case NpcSpazzring: case NpcScrewspigot: case NpcMagmus:
-            case NpcKirtonos: case NpcJandice: case NpcRattlegore: case NpcMalicia: case NpcPolkelt: case NpcUnforgiven: case NpcForresten:
+            case NpcGerstahn: case NpcRoccor: case NpcGrebmar: case NpcLoregrain: case NpcStilgiss: case NpcVerek:
+            case NpcIncendius:
+            case NpcBaelgar: case NpcAngerforge: case NpcArgelmach: case NpcHurley: case NpcSpazzring:
+            case NpcScrewspigot: case NpcMagmus:
+            case NpcKirtonos: case NpcJandice: case NpcRattlegore: case NpcMalicia: case NpcPolkelt: case NpcUnforgiven:
+            case NpcForresten:
             case NpcTimmy: case NpcWilley: case NpcGalford: case NpcNoxxion: case NpcRazorlash: case NpcVyletongue:
-            case NpcOggleflint: case NpcTaragaman: case NpcJergosh: case NpcBazzalan: case NpcPusillin: case NpcZevrim: case NpcHydrospawn: case NpcLethtendris: case NpcTendris: case NpcIllyanna: case NpcKalendris:
+            case NpcOggleflint: case NpcTaragaman: case NpcJergosh: case NpcBazzalan: case NpcPusillin: case NpcZevrim:
+            case NpcHydrospawn: case NpcLethtendris: case NpcTendris: case NpcIllyanna: case NpcKalendris:
             case NpcImmolthar: case NpcTortheldrin: case NpcMoldar: case NpcKreeg: case NpcFengus: case NpcKromcrush:
                 return true;
             default:
@@ -10174,7 +10515,13 @@ public:
 
     void OnAllCreatureUpdate(Creature* creature, uint32) override
     {
+        if (!InMythicDungeon(creature))
+            return;
         uint32 const entry = creature->GetEntry();
+        float (*source)(Map*) = HealthFactorSource;
+        float const healthFactor = entry == NpcGhamoora && source ? source(creature->GetMap()) : 1.0f;
+        std::lock_guard<std::recursive_mutex> guard(CoAMythicExtrasLock());
+        GhamooraHealthFactor = healthFactor;
         if (entry == NpcVoidwalkerMinion || entry == NpcSummonedMagmaTotem)
         {
             RaiseAddHealth(creature);
@@ -10188,18 +10535,25 @@ public:
         }
         if (entry == NpcWalkingBomb || entry == NpcKitBomb)
         {
-            if (creature->IsAlive() && IsMythicClassic(creature))
+            if (!creature->IsAlive())
+                SeenBombs().erase(KeyOf(creature));
+            else if (IsMythicClassic(creature))
                 HandleBomb(creature);
             return;
         }
-        if (entry == NpcParrot || entry == NpcRioter || entry == NpcScreechBat || entry == NpcGraspRoot || entry == NpcTidalMurloc || entry == NpcLightningTotem
+        if (entry == NpcParrot || entry == NpcRioter || entry == NpcScreechBat || entry == NpcGraspRoot
+            || entry == NpcTidalMurloc || entry == NpcLightningTotem
             || entry == NpcTroggSpirit || entry == NpcFireKeg || entry == NpcFrenzyTotem || entry == NpcCapacitor
-            || entry == NpcSunkenSpirit || entry == NpcBloodSlime || entry == NpcCorruptedEssence || entry == NpcCocoonWeb || entry == NpcSanguineOrb || entry == NpcArcaneTome || entry == NpcLokseyHound
+            || entry == NpcSunkenSpirit || entry == NpcBloodSlime || entry == NpcCorruptedEssence
+                || entry == NpcCocoonWeb || entry == NpcSanguineOrb || entry == NpcArcaneTome || entry == NpcLokseyHound
             || entry == NpcBroodHatchling || entry == NpcGraveZombie || entry == NpcSandVortex
             || entry == NpcStampede || entry == NpcTidecaller || entry == NpcAcidWeb
-            || entry == NpcMagmaCrystal || entry == NpcBloodhound || entry == NpcMagmaShell || entry == NpcRollingBoulder || entry == NpcMirrorImage
-            || entry == NpcOggleFollower || entry == NpcLethVoidwalker || entry == NpcLethSuccubus || entry == NpcLethFelhunter || entry == NpcPhantasmalClone
-            || entry == NpcArcaneOrb || entry == NpcBookOfFlames || entry == NpcBookOfSilence || entry == NpcBookOfDecay || entry == NpcRedBrew || entry == NpcGreenBrew || entry == NpcBlueBrew)
+            || entry == NpcMagmaCrystal || entry == NpcBloodhound || entry == NpcMagmaShell
+                || entry == NpcRollingBoulder || entry == NpcMirrorImage
+            || entry == NpcOggleFollower || entry == NpcLethVoidwalker || entry == NpcLethSuccubus
+                || entry == NpcLethFelhunter || entry == NpcPhantasmalClone
+            || entry == NpcArcaneOrb || entry == NpcBookOfFlames || entry == NpcBookOfSilence || entry == NpcBookOfDecay
+                || entry == NpcRedBrew || entry == NpcGreenBrew || entry == NpcBlueBrew)
         {
             if (!IsMythicClassic(creature))
                 return;
@@ -10229,15 +10583,18 @@ public:
                     case NpcCocoonWeb: UpdateCocoonWeb(creature, it->second); break;
                     case NpcSanguineOrb: UpdateSanguineOrb(creature, it->second); break;
                     case NpcArcaneTome: UpdateArcaneTome(creature, it->second); break;
-                    case NpcLokseyHound: case NpcBroodHatchling: case NpcBloodhound: FixateNonTank(creature, it->second); break;
+                    case NpcLokseyHound: case NpcBroodHatchling:
+                    case NpcBloodhound: FixateNonTank(creature, it->second); break;
                     case NpcMagmaCrystal: UpdateMagmaCrystal(creature, it->second); break;
                     case NpcMagmaShell: UpdateMagmaShell(creature, it->second); break;
                     case NpcMirrorImage: UpdateMirrorImage(creature, it->second); break;
                     case NpcOggleFollower: UpdateOggleFollower(creature, it->second); break;
-                    case NpcLethVoidwalker: case NpcLethSuccubus: case NpcLethFelhunter: UpdateLethPet(creature, it->second); break;
+                    case NpcLethVoidwalker: case NpcLethSuccubus:
+                    case NpcLethFelhunter: UpdateLethPet(creature, it->second); break;
                     case NpcPhantasmalClone: UpdatePhantasmalClone(creature, it->second); break;
                     case NpcArcaneOrb: UpdateArcaneOrb(creature, it->second); break;
-                    case NpcBookOfFlames: case NpcBookOfSilence: case NpcBookOfDecay: UpdateBook(creature, it->second); break;
+                    case NpcBookOfFlames: case NpcBookOfSilence:
+                    case NpcBookOfDecay: UpdateBook(creature, it->second); break;
                     case NpcRedBrew: case NpcGreenBrew: case NpcBlueBrew: UpdateBrewBottle(creature, it->second); break;
                     case NpcGraveZombie: UpdateGraveZombie(creature, it->second); break;
                     case NpcSandVortex: UpdateSandVortex(creature, it->second); break;
@@ -10268,10 +10625,10 @@ public:
             }
             return;
         }
-        if (!IsClassicBoss(entry) || !IsMythicClassic(creature))
+        if (!IsClassicBoss(entry))
             return;
         auto it = Bosses.find(KeyOf(creature));
-        if (!creature->IsAlive() || !creature->IsInCombat())
+        if (!IsMythicClassic(creature) || !creature->IsAlive() || !creature->IsInCombat())
         {
             if (it != Bosses.end())
             {
@@ -10332,7 +10689,8 @@ public:
             case NpcThermaplugg: UpdateThermaplugg(creature, state); break;
             case NpcAtalalarion: UpdateAtalalarion(creature, state); break;
             case NpcOgom: UpdateOgom(creature, state); break;
-            case NpcMorphaz: case NpcWeaver: case NpcDreamscythe: case NpcHazzas: UpdateDreamDragon(creature, state); break;
+            case NpcMorphaz: case NpcWeaver: case NpcDreamscythe:
+            case NpcHazzas: UpdateDreamDragon(creature, state); break;
             case NpcEranikus: UpdateEranikus(creature, state); break;
             case NpcAvatar: UpdateAvatar(creature, state); break;
             case NpcTutenkash: UpdateTutenkash(creature, state); break;
@@ -10409,14 +10767,21 @@ public:
 class CoAMythicClassicDungeonsUnits final : public UnitScript
 {
 public:
-    CoAMythicClassicDungeonsUnits() : UnitScript("CoAMythicClassicDungeonsUnits", true, { UNITHOOK_MODIFY_MELEE_DAMAGE, UNITHOOK_MODIFY_SPELL_DAMAGE_TAKEN, UNITHOOK_ON_UNIT_DEATH, UNITHOOK_ON_DAMAGE, UNITHOOK_MODIFY_PERIODIC_DAMAGE_AURAS_TICK, UNITHOOK_ON_AURA_REMOVE, UNITHOOK_MODIFY_HEAL_RECEIVED }) { }
+    CoAMythicClassicDungeonsUnits() : UnitScript("CoAMythicClassicDungeonsUnits", true,
+        { UNITHOOK_MODIFY_MELEE_DAMAGE, UNITHOOK_MODIFY_SPELL_DAMAGE_TAKEN, UNITHOOK_ON_UNIT_DEATH, UNITHOOK_ON_DAMAGE,
+        UNITHOOK_MODIFY_PERIODIC_DAMAGE_AURAS_TICK, UNITHOOK_ON_AURA_REMOVE, UNITHOOK_MODIFY_HEAL_RECEIVED }) { }
 
     void OnAuraRemove(Unit* unit, AuraApplication* aurApp, AuraRemoveMode mode) override
     {
-        if (mode == AURA_REMOVE_BY_EXPIRE && unit && unit->IsPlayer() && aurApp && aurApp->GetBase()->GetId() == SpellCursedVenom)
+        if (!InMythicDungeon(unit))
+            return;
+        std::lock_guard<std::recursive_mutex> guard(CoAMythicExtrasLock());
+        if (mode == AURA_REMOVE_BY_EXPIRE && unit && unit->IsPlayer() && aurApp
+            && aurApp->GetBase()->GetId() == SpellCursedVenom)
         {
             Unit* caster = aurApp->GetBase()->GetCaster();
-            if (caster && caster->GetEntry() == NpcVyletongue && caster->ToCreature() && caster->IsAlive() && IsMythicClassic(caster))
+            if (caster && caster->GetEntry() == NpcVyletongue && caster->ToCreature() && caster->IsAlive()
+                && IsMythicClassic(caster))
                 DetonateVenom(caster->ToCreature(), unit);
             return;
         }
@@ -10441,12 +10806,16 @@ public:
         if (id != SpellFeveredPlague && id != SpellFeveredPlagueKit)
             return;
         Unit* caster = aurApp->GetBase()->GetCaster();
-        if (caster && caster->GetEntry() == NpcTheka && caster->ToCreature() && caster->IsAlive() && IsMythicClassic(caster))
+        if (caster && caster->GetEntry() == NpcTheka && caster->ToCreature() && caster->IsAlive()
+            && IsMythicClassic(caster))
             PlagueBurst(caster->ToCreature(), unit);
     }
 
     void OnUnitDeath(Unit* unit, Unit* killer) override
     {
+        if (!InMythicDungeon(unit))
+            return;
+        std::lock_guard<std::recursive_mutex> guard(CoAMythicExtrasLock());
         Creature* creature = unit ? unit->ToCreature() : nullptr;
         if (!creature || !creature->GetMap() || !creature->GetMap()->IsDungeon())
             return;
@@ -10457,7 +10826,8 @@ public:
         }
         if ((creature->GetEntry() == NpcChomper || creature->GetEntry() == NpcGrubbis) && IsMythicClassic(creature))
             BloodBond(creature);
-        if ((creature->GetEntry() == NpcTrackingHound || creature->GetEntry() == NpcLokseyHound) && IsMythicClassic(creature))
+        if ((creature->GetEntry() == NpcTrackingHound || creature->GetEntry() == NpcLokseyHound)
+            && IsMythicClassic(creature))
             PackFerocity(creature);
         if (creature->GetEntry() == NpcBloodhound && IsMythicClassic(creature))
             PackFrenzy(creature);
@@ -10472,7 +10842,8 @@ public:
         if (creature->GetEntry() == NpcHydroling && IsMythicClassic(creature))
             HydrolingCollapse(creature);
         Map* map = creature->GetMap();
-        if (DebugHidden().find(map->GetInstanceId()) == DebugHidden().end() || !DebugIsBoss(creature, DebugCredits(map)))
+        if (DebugHidden().find(map->GetInstanceId()) == DebugHidden().end()
+            || !DebugIsBoss(creature, DebugCredits(map)))
             return;
         for (MapReference const& ref : map->GetPlayers())
         {
@@ -10487,12 +10858,18 @@ public:
 
     void ModifyHealReceivedFor(Unit* recipient, Unit*, Unit*, uint32& heal, SpellInfo const*) override
     {
+        if (!InMythicDungeon(recipient))
+            return;
+        std::lock_guard<std::recursive_mutex> guard(CoAMythicExtrasLock());
         if (recipient && heal && recipient->HasAura(SpellOgreDuel) && IsMythicClassic(recipient))
             heal = 0;
     }
 
     void ModifyMeleeDamage(Unit* target, Unit* attacker, uint32& damage) override
     {
+        if (!InMythicDungeon(attacker))
+            return;
+        std::lock_guard<std::recursive_mutex> guard(CoAMythicExtrasLock());
         if (!attacker || !damage || !attacker->ToCreature() || !IsMythicClassic(attacker))
             return;
         uint32 const entry = attacker->GetEntry();
@@ -10595,8 +10972,12 @@ public:
 
     void OnDamage(Unit* attacker, Unit* victim, uint32& damage) override
     {
+        if (!InMythicDungeon(victim ? static_cast<WorldObject const*>(victim) : attacker))
+            return;
+        std::lock_guard<std::recursive_mutex> guard(CoAMythicExtrasLock());
         if (attacker && victim && damage && attacker != victim)
-            if (Player* fighter = attacker->GetCharmerOrOwnerPlayerOrPlayerItself(); fighter && fighter->HasAura(SpellOgreDuel) && IsMythicClassic(fighter))
+            if (Player* fighter = attacker->GetCharmerOrOwnerPlayerOrPlayerItself(); fighter
+                && fighter->HasAura(SpellOgreDuel) && IsMythicClassic(fighter))
             {
                 Player* opponent = fighter->duel ? fighter->duel->Opponent : nullptr;
                 if (!opponent || victim->GetCharmerOrOwnerPlayerOrPlayerItself() != opponent)
@@ -10605,31 +10986,46 @@ public:
                     return;
                 }
             }
-        if (victim && damage && (victim->GetEntry() == NpcUkorz || victim->GetEntry() == NpcRuuzlu) && victim->ToCreature() && IsMythicClassic(victim))
+        if (victim && damage && (victim->GetEntry() == NpcUkorz || victim->GetEntry() == NpcRuuzlu)
+            && victim->ToCreature() && IsMythicClassic(victim))
             TribalFury(victim->ToCreature(), damage);
-        if (victim && damage && victim->IsPlayer() && damage >= victim->GetHealth() && victim->HasAura(SpellTortured) && IsMythicClassic(victim))
+        if (victim && damage && victim->IsPlayer() && damage >= victim->GetHealth() && victim->HasAura(SpellTortured)
+            && IsMythicClassic(victim))
             damage = victim->GetHealth() > 1 ? victim->GetHealth() - 1 : 0;
-        if (attacker && damage && attacker->IsPlayer() && attacker->HasAura(SpellInstrumentOfTorture) && IsMythicClassic(attacker))
+        if (attacker && damage && attacker->IsPlayer() && attacker->HasAura(SpellInstrumentOfTorture)
+            && IsMythicClassic(attacker))
             TortureDamage(attacker, victim, damage);
-        if (attacker && victim && damage && attacker->IsPlayer() && victim->GetEntry() == NpcTendris && victim->ToCreature() && victim->HasAura(SpellLivingBark) && IsMythicClassic(victim))
+        if (attacker && victim && damage && attacker->IsPlayer() && victim->GetEntry() == NpcTendris
+            && victim->ToCreature() && victim->HasAura(SpellLivingBark) && IsMythicClassic(victim))
             BarkThorns(victim->ToCreature(), attacker);
-        if (attacker && victim && damage && victim->GetEntry() == NpcFerra && attacker->HasAura(SpellFreshWounds) && IsMythicClassic(victim))
+        if (attacker && victim && damage && victim->GetEntry() == NpcFerra && attacker->HasAura(SpellFreshWounds)
+            && IsMythicClassic(victim))
             damage = damage * 110 / 100;
-        if (attacker && victim && damage && attacker->IsPlayer() && victim->GetEntry() == NpcKreeg && victim->ToCreature() && IsMythicClassic(victim))
+        if (attacker && victim && damage && attacker->IsPlayer() && victim->GetEntry() == NpcKreeg
+            && victim->ToCreature() && IsMythicClassic(victim))
             BrewProc(victim->ToCreature(), attacker->ToPlayer());
     }
 
     void ModifyPeriodicDamageAurasTick(Unit*, Unit* attacker, uint32& damage, SpellInfo const* spellInfo) override
     {
-        if (attacker && damage && spellInfo && spellInfo->Id == SpellTutenkashDrainLife && attacker->GetEntry() == NpcTutenkash && IsMythicClassic(attacker))
+        if (!InMythicDungeon(attacker))
+            return;
+        std::lock_guard<std::recursive_mutex> guard(CoAMythicExtrasLock());
+        if (attacker && damage && spellInfo && spellInfo->Id == SpellTutenkashDrainLife
+            && attacker->GetEntry() == NpcTutenkash && IsMythicClassic(attacker))
             damage = damage * 7 / 10;
-        if (attacker && damage && attacker->GetEntry() == NpcElectrocutioner && spellInfo && spellInfo->GetSchoolMask() != SPELL_SCHOOL_MASK_NORMAL && IsMythicClassic(attacker))
+        if (attacker && damage && attacker->GetEntry() == NpcElectrocutioner && spellInfo
+            && spellInfo->GetSchoolMask() != SPELL_SCHOOL_MASK_NORMAL && IsMythicClassic(attacker))
             damage = damage * 4 / 5;
     }
 
     void ModifySpellDamageTaken(Unit* target, Unit* attacker, int32& damage, SpellInfo const* spellInfo) override
     {
-        if (attacker && damage > 0 && spellInfo && spellInfo->Id == SpellRamtuskThunderClap && attacker->GetEntry() == NpcRamtusk && IsMythicClassic(attacker))
+        if (!InMythicDungeon(attacker ? static_cast<WorldObject const*>(attacker) : target))
+            return;
+        std::lock_guard<std::recursive_mutex> guard(CoAMythicExtrasLock());
+        if (attacker && damage > 0 && spellInfo && spellInfo->Id == SpellRamtuskThunderClap
+            && attacker->GetEntry() == NpcRamtusk && IsMythicClassic(attacker))
         {
             damage = damage * 13 / 10;
             return;
@@ -10643,17 +11039,20 @@ public:
                 damage = 2058;
             return;
         }
-        if (attacker && damage > 0 && attacker->GetEntry() == NpcElectrocutioner && spellInfo && spellInfo->GetSchoolMask() != SPELL_SCHOOL_MASK_NORMAL && IsMythicClassic(attacker))
+        if (attacker && damage > 0 && attacker->GetEntry() == NpcElectrocutioner && spellInfo
+            && spellInfo->GetSchoolMask() != SPELL_SCHOOL_MASK_NORMAL && IsMythicClassic(attacker))
         {
             damage = damage * 4 / 5;
             return;
         }
-        if (target && attacker && damage > 0 && target->GetEntry() == NpcObsidianSentinel && target->ToCreature() && IsMythicClassic(target))
+        if (target && attacker && damage > 0 && target->GetEntry() == NpcObsidianSentinel && target->ToCreature()
+            && IsMythicClassic(target))
         {
             ReflectCarapace(target, attacker, damage);
             return;
         }
-        if (!attacker || damage <= 0 || attacker->GetEntry() != NpcGreenskin || !attacker->ToCreature() || !IsMythicClassic(attacker))
+        if (!attacker || damage <= 0 || attacker->GetEntry() != NpcGreenskin || !attacker->ToCreature()
+            || !IsMythicClassic(attacker))
             return;
         if (BossState* state = StateOf(attacker))
             damage = damage * int32(100 + 5 * state->stacks) / 100;
@@ -10663,32 +11062,37 @@ public:
 class CoAMythicClassicDungeonsSpells final : public AllSpellScript
 {
 public:
-    CoAMythicClassicDungeonsSpells() : AllSpellScript("CoAMythicClassicDungeonsSpells", { ALLSPELLHOOK_CAN_PREPARE, ALLSPELLHOOK_ON_HIT_RESULT, ALLSPELLHOOK_ON_CAST }) { }
+    CoAMythicClassicDungeonsSpells() : AllSpellScript("CoAMythicClassicDungeonsSpells",
+        { ALLSPELLHOOK_CAN_PREPARE, ALLSPELLHOOK_ON_HIT_RESULT, ALLSPELLHOOK_ON_CAST }) { }
 
     void OnSpellCast(Spell* spell, Unit* caster, SpellInfo const* spellInfo, bool) override
     {
         if (!spell || !caster || !spellInfo)
             return;
         if (caster->GetCharmerOrOwnerOrSelf() && caster->GetCharmerOrOwnerOrSelf()->IsPlayer())
-        {
-            TryInterrupt(spell, spell->m_targets.GetUnitTarget());
             return;
-        }
-        if ((spellInfo->Id == SpellZevrimSacrifice || spellInfo->Id == SpellZevrimSacrificeKit) && caster->GetEntry() == NpcZevrim && caster->ToCreature() && IsMythicClassic(caster))
+        if (!InMythicDungeon(caster))
+            return;
+        std::lock_guard<std::recursive_mutex> guard(CoAMythicExtrasLock());
+        if ((spellInfo->Id == SpellZevrimSacrifice || spellInfo->Id == SpellZevrimSacrificeKit)
+            && caster->GetEntry() == NpcZevrim && caster->ToCreature() && IsMythicClassic(caster))
             if (BossState* state = StateOf(caster))
                 AltarRunes(caster->ToCreature(), *state);
-        if ((spellInfo->Id == SpellMassiveFireNova || spellInfo->Id == SpellMassiveFireNovaMythic) && caster->GetEntry() == NpcTaragaman && IsMythicClassic(caster))
+        if ((spellInfo->Id == SpellMassiveFireNova || spellInfo->Id == SpellMassiveFireNovaMythic)
+            && caster->GetEntry() == NpcTaragaman && IsMythicClassic(caster))
             if (BossState* state = StateOf(caster))
             {
                 state->counter = 2;
                 state->pendingAt = Now() + 2000;
             }
-        if (spellInfo->Id == SpellVyleSmokeBomb && caster->GetEntry() == NpcVyletongue && caster->ToCreature() && IsMythicClassic(caster))
+        if (spellInfo->Id == SpellVyleSmokeBomb && caster->GetEntry() == NpcVyletongue && caster->ToCreature()
+            && IsMythicClassic(caster))
             if (BossState* state = StateOf(caster))
                 Shadowstep(caster->ToCreature(), *state);
         if (spellInfo->Id == SpellLightningStrikeCast && caster->GetEntry() == NpcSerpentis && IsMythicClassic(caster))
             if (BossState* state = StateOf(caster))
-                if (Unit* target = spell->m_targets.GetUnitTarget(); state->counter && target && target->GetGUID() == state->marked)
+                if (Unit* target = spell->m_targets.GetUnitTarget(); state->counter && target
+                    && target->GetGUID() == state->marked)
                 {
                     state->counter = 0;
                     state->marked.Clear();
@@ -10708,14 +11112,16 @@ public:
         if (!credit || !credit->IsPlayer())
             return;
         if (boss->GetEntry() == NpcTroggSpirit || boss->GetEntry() == NpcCapacitor || boss->GetEntry() == NpcTidecaller
-            || boss->GetEntry() == NpcBookOfFlames || boss->GetEntry() == NpcBookOfSilence || boss->GetEntry() == NpcBookOfDecay)
+            || boss->GetEntry() == NpcBookOfFlames || boss->GetEntry() == NpcBookOfSilence
+                || boss->GetEntry() == NpcBookOfDecay)
         {
             InterruptMinion(boss, credit);
             return;
         }
         if (BossState* state = StateOf(boss))
         {
-            bool const cauterize = boss->GetEntry() == NpcGalgann && state->channelEnd && state->channelSpell == SpellCauterize;
+            bool const cauterize = boss->GetEntry() == NpcGalgann && state->channelEnd
+                && state->channelSpell == SpellCauterize;
             if (Interrupt(boss, *state))
             {
                 boss->TextEmote(credit->GetName() + " interrupts " + boss->GetName() + "!", credit, false);
@@ -10727,16 +11133,21 @@ public:
 
     void OnSpellHitResult(Spell* spell, Unit* target, uint8 missInfo, uint32, uint32, bool) override
     {
+        if (!InMythicDungeon(target))
+            return;
+        std::lock_guard<std::recursive_mutex> guard(CoAMythicExtrasLock());
         if (spell && target && missInfo == SPELL_MISS_NONE)
         {
             Unit* caster = spell->GetCaster();
             uint32 const id = spell->GetSpellInfo()->Id;
-            if (caster && caster->GetEntry() == NpcJammalan && (id == SpellHexOfJammalan || id == SpellHexOfJammalanCharm) && IsMythicClassic(caster))
+            if (caster && caster->GetEntry() == NpcJammalan
+                && (id == SpellHexOfJammalan || id == SpellHexOfJammalanCharm) && IsMythicClassic(caster))
                 HexEcho(caster, target);
-            else if (caster && caster->GetEntry() == NpcForresten && target->IsPlayer() && IsMythicClassic(caster) && std::string(spell->GetSpellInfo()->SpellName[0]) == "Multi-Shot")
+            else if (caster && caster->GetEntry() == NpcForresten && target->IsPlayer() && IsMythicClassic(caster)
+                && std::string(spell->GetSpellInfo()->SpellName[0]) == "Multi-Shot")
                 Knock(target, caster->GetPositionX(), caster->GetPositionY(), 8.0f, 4.0f);
         }
-        if (missInfo == SPELL_MISS_NONE || missInfo == SPELL_MISS_IMMUNE || missInfo == SPELL_MISS_IMMUNE2 || missInfo == SPELL_MISS_RESIST)
+        if (missInfo == SPELL_MISS_NONE || missInfo == SPELL_MISS_IMMUNE || missInfo == SPELL_MISS_IMMUNE2)
             TryInterrupt(spell, target);
     }
 
@@ -10744,20 +11155,35 @@ public:
     {
         if (!spell)
             return true;
+        if (!InMythicDungeon(spell->GetCaster()))
+            return true;
+        std::lock_guard<std::recursive_mutex> guard(CoAMythicExtrasLock());
+        if (OwnAuraCasts)
+            return true;
         Unit* caster = spell->GetCaster();
-        if (caster && caster->GetEntry() == NpcAlzzin && spell->GetSpellInfo()->Id == SpellAlzzinWrath && (caster->HasAura(SpellAlzzinWolfForm) || caster->HasAura(SpellAlzzinTreeForm)))
+        if (caster && caster->GetEntry() == NpcAlzzin && spell->GetSpellInfo()->Id == SpellAlzzinWrath
+            && (caster->HasAura(SpellAlzzinWolfForm) || caster->HasAura(SpellAlzzinTreeForm))
+                && IsMythicClassic(caster))
             return false;
-        if (caster && !spell->IsTriggered() && (caster->GetEntry() == NpcUkorz || caster->GetEntry() == NpcRuuzlu) && IsMythicClassic(caster))
+        if (caster && !spell->IsTriggered() && (caster->GetEntry() == NpcUkorz || caster->GetEntry() == NpcRuuzlu)
+            && IsMythicClassic(caster))
             if (BossState* state = StateOf(caster); state && state->spirited)
                 return false;
         if (caster && !spell->IsTriggered() && caster->ToCreature() && IsMythicClassic(caster))
-            if (uint32 const guarded = GuardedSpell(caster->GetEntry()); guarded && spell->GetSpellInfo()->Id != guarded && Casting(caster, guarded))
+            if (uint32 const guarded = GuardedSpell(caster->GetEntry()); guarded && spell->GetSpellInfo()->Id != guarded
+                && Casting(caster, guarded))
                 return false;
-        if (caster && (caster->GetEntry() == NpcHalmgar || caster->GetEntry() == NpcKelris || caster->GetEntry() == NpcGhamoora || caster->GetEntry() == NpcAgathelos || caster->GetEntry() == NpcGelihast || caster->GetEntry() == NpcGalgann
-            || caster->GetEntry() == NpcGrimlok || caster->GetEntry() == NpcElectrocutioner || caster->GetEntry() == NpcPummeler
+        if (caster
+            && (caster->GetEntry() == NpcHalmgar || caster->GetEntry() == NpcKelris || caster->GetEntry() == NpcGhamoora
+            || caster->GetEntry() == NpcAgathelos || caster->GetEntry() == NpcGelihast
+            || caster->GetEntry() == NpcGalgann
+            || caster->GetEntry() == NpcGrimlok || caster->GetEntry() == NpcElectrocutioner
+                || caster->GetEntry() == NpcPummeler
             || caster->GetEntry() == NpcOgom || caster->GetEntry() == NpcMordresh || caster->GetEntry() == NpcTheka
-            || caster->GetEntry() == NpcOmokk || caster->GetEntry() == NpcVoshgajin || caster->GetEntry() == NpcVoone || caster->GetEntry() == NpcSmolderweb
-            || caster->GetEntry() == NpcZigris || caster->GetEntry() == NpcWyrmthalak || UsesBusyGuard(caster->GetEntry())) && IsMythicClassic(caster))
+            || caster->GetEntry() == NpcOmokk || caster->GetEntry() == NpcVoshgajin || caster->GetEntry() == NpcVoone
+                || caster->GetEntry() == NpcSmolderweb
+            || caster->GetEntry() == NpcZigris || caster->GetEntry() == NpcWyrmthalak
+                || UsesBusyGuard(caster->GetEntry())) && IsMythicClassic(caster))
         {
             BossState* state = StateOf(caster);
             if (!state)
@@ -10774,9 +11200,11 @@ public:
                 case NpcGrimlok: return !caster->HasAura(SpellTotemFrenzy);
                 case NpcElectrocutioner: return !state->castObject;
                 case NpcPummeler: return !state->once;
-                case NpcOgom: case NpcMordresh: case NpcOmokk: case NpcVoshgajin: case NpcVoone: case NpcSmolderweb: return !Busy(*state);
+                case NpcOgom: case NpcMordresh: case NpcOmokk: case NpcVoshgajin: case NpcVoone:
+                case NpcSmolderweb: return !Busy(*state);
                 case NpcZigris: return !Busy(*state) && (!state->quietUntil || Now() >= state->quietUntil);
-                case NpcWyrmthalak: return id != SpellWyrmthalakKnockAway && id != SpellWyrmthalakBlastKnock && !Busy(*state);
+                case NpcWyrmthalak: return id != SpellWyrmthalakKnockAway && id != SpellWyrmthalakBlastKnock
+                && !Busy(*state);
                 case NpcMagmus: return !Busy(*state) && !state->thrice;
                 case NpcJandice: return id != SpellSummonIllusions && !Busy(*state) && !state->thrice;
                 case NpcUnforgiven: return id != SpellUnforgivenStealth && !Busy(*state);
@@ -10784,10 +11212,12 @@ public:
                 case NpcIllyanna: return !Busy(*state) && state->phase != PhaseRevenge;
                 case NpcKirtonos: return spell->IsTriggered() || (!Busy(*state) && !state->pendingAt);
                 case NpcTheka: return !Busy(*state) || id == SpellThekaTransform;
-                default: return UsesBusyGuard(caster->GetEntry()) ? !Busy(*state) : (id != SpellTorrent || !state->once);
+                default: return UsesBusyGuard(caster->GetEntry()) ? !Busy(*state) : (id != SpellTorrent
+                    || !state->once);
             }
         }
-        if (caster && !spell->IsTriggered() && caster->ToCreature() && IsClassicBoss(caster->GetEntry()) && IsMythicClassic(caster))
+        if (caster && !spell->IsTriggered() && caster->ToCreature() && IsClassicBoss(caster->GetEntry())
+            && IsMythicClassic(caster))
             if (BossState* state = StateOf(caster); state && Busy(*state))
                 return false;
         if (spell->GetSpellInfo()->Id != SpellAnacondraSleep)
@@ -10821,6 +11251,7 @@ public:
 
     static bool HandleGround(ChatHandler* handler, uint32 spellId, Optional<float> radius)
     {
+        std::lock_guard<std::recursive_mutex> guard(CoAMythicExtrasLock());
         Player* player = handler->GetSession() ? handler->GetSession()->GetPlayer() : nullptr;
         if (!player || !sSpellMgr->GetSpellInfo(spellId))
         {
@@ -10829,7 +11260,8 @@ public:
         }
         float const size = radius ? *radius : 5.0f;
         DynamicObject* dyn = new DynamicObject();
-        if (!dyn->CreateDynamicObject(player->GetMap()->GenerateLowGuid<HighGuid::DynamicObject>(), player, spellId, player->GetPosition(), size, DYNAMIC_OBJECT_AREA_SPELL))
+        if (!dyn->CreateDynamicObject(player->GetMap()->GenerateLowGuid<HighGuid::DynamicObject>(), player, spellId,
+            player->GetPosition(), size, DYNAMIC_OBJECT_AREA_SPELL))
         {
             delete dyn;
             handler->SendSysMessage("mground: could not place the ground effect.");
@@ -10842,6 +11274,7 @@ public:
 
     static bool HandleLine(ChatHandler* handler, uint32 spellId)
     {
+        std::lock_guard<std::recursive_mutex> guard(CoAMythicExtrasLock());
         Player* player = handler->GetSession() ? handler->GetSession()->GetPlayer() : nullptr;
         if (!player || !sSpellMgr->GetSpellInfo(spellId))
         {
@@ -10849,7 +11282,8 @@ public:
             return true;
         }
         Position const pos = player->GetFirstCollisionPosition(2.0f, 0.0f);
-        TempSummon* stalker = player->SummonCreature(NpcInvisibleStalker, pos.GetPositionX(), pos.GetPositionY(), pos.GetPositionZ(), player->GetOrientation(), TEMPSUMMON_TIMED_DESPAWN, 15000);
+        TempSummon* stalker = player->SummonCreature(NpcInvisibleStalker, pos.GetPositionX(), pos.GetPositionY(),
+            pos.GetPositionZ(), player->GetOrientation(), TEMPSUMMON_TIMED_DESPAWN, 15000);
         if (!stalker)
         {
             handler->SendSysMessage("mline: could not place the line.");
@@ -10859,13 +11293,13 @@ public:
         stalker->SetUnitFlag(UNIT_FLAG_NOT_SELECTABLE);
         stalker->SetFacingTo(player->GetOrientation());
         SendCastStart(stalker, spellId, nullptr, 15000);
-        LaneSpell = spellId;
-        handler->PSendSysMessage("mline: precast of spell {} for 15 sec in front of you. Antu'sul's stampede lanes now use it.", spellId);
+        handler->PSendSysMessage("mline: precast of spell {} for 15 sec in front of you.", spellId);
         return true;
     }
 
     static bool HandleBeam(ChatHandler* handler, uint32 spellId)
     {
+        std::lock_guard<std::recursive_mutex> guard(CoAMythicExtrasLock());
         Player* player = handler->GetSession() ? handler->GetSession()->GetPlayer() : nullptr;
         if (!player || !sSpellMgr->GetSpellInfo(spellId))
         {
@@ -10874,8 +11308,10 @@ public:
         }
         Position const from = player->GetFirstCollisionPosition(3.0f, 0.0f);
         Position const to = player->GetFirstCollisionPosition(20.0f, 0.0f);
-        TempSummon* a = player->SummonCreature(NpcInvisibleStalker, from.GetPositionX(), from.GetPositionY(), from.GetPositionZ(), 0.0f, TEMPSUMMON_TIMED_DESPAWN, 15000);
-        TempSummon* b = player->SummonCreature(NpcInvisibleStalker, to.GetPositionX(), to.GetPositionY(), to.GetPositionZ(), 0.0f, TEMPSUMMON_TIMED_DESPAWN, 15000);
+        TempSummon* a = player->SummonCreature(NpcInvisibleStalker, from.GetPositionX(), from.GetPositionY(),
+            from.GetPositionZ(), 0.0f, TEMPSUMMON_TIMED_DESPAWN, 15000);
+        TempSummon* b = player->SummonCreature(NpcInvisibleStalker, to.GetPositionX(), to.GetPositionY(),
+            to.GetPositionZ(), 0.0f, TEMPSUMMON_TIMED_DESPAWN, 15000);
         if (!a || !b)
         {
             handler->SendSysMessage("mbeam: could not place the beam.");
@@ -10891,14 +11327,9 @@ public:
         return true;
     }
 
-    static bool HandleDebug(ChatHandler* handler, Optional<uint32> ray)
+    static bool HandleDebug(ChatHandler* handler)
     {
-        if (ray)
-        {
-            SarevessRay = *ray;
-            handler->PSendSysMessage("mdebug: Lady Sarevess' tether now shows spell {}.", *ray);
-            return true;
-        }
+        std::lock_guard<std::recursive_mutex> guard(CoAMythicExtrasLock());
         Player* player = handler->GetSession() ? handler->GetSession()->GetPlayer() : nullptr;
         Map* map = player ? player->GetMap() : nullptr;
         if (!map || !map->IsDungeon())
@@ -10946,7 +11377,8 @@ public:
             list.emplace_back(creature->GetGUID(), creature->GetPhaseMask());
             creature->SetPhaseMask(0x40000000, true);
         }
-        handler->PSendSysMessage("mdebug: {} creatures hidden, {} bosses kept. Use .mdebug again to show them.", uint32(list.size()), uint32(bosses.size()));
+        handler->PSendSysMessage("mdebug: {} creatures hidden, {} bosses kept. Use .mdebug again to show them.",
+            uint32(list.size()), uint32(bosses.size()));
         hidden[map->GetInstanceId()] = std::move(list);
         return true;
     }
@@ -10966,12 +11398,23 @@ public:
 
 namespace
 {
-    bool MythicExtrasEnabled = false;
+    std::atomic<bool> MythicExtrasEnabled{ false };
 }
 
 bool CoAMythicExtrasEnabled()
 {
     return MythicExtrasEnabled;
+}
+
+std::recursive_mutex& CoAMythicExtrasLock()
+{
+    static std::recursive_mutex lock;
+    return lock;
+}
+
+void CoAMythicExtrasSetHealthFactorSource(float (*source)(Map*))
+{
+    HealthFactorSource = source;
 }
 
 class CoAMythicExtrasConfig final : public WorldScript

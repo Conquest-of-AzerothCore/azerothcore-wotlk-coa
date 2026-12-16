@@ -73,6 +73,7 @@
 #include "AscensionSpecLoot.h"
 #include "CoADungeonCompletion.h"
 #include "CoADungeonTuning.h"
+#include "CoAMythicExtras.h"
 #include "CoAEconomyLog.h"
 #include "SpellAuras.h"
 #include "SpellMgr.h"
@@ -3546,6 +3547,7 @@ void AddCoaMythicPlusScripts()
     new coa_mythic_plus_boss_casts();
     new coa_mythic_plus_boss_kills();
     new coa_mythic_plus_keystone_use();
+    CoAMythicExtrasSetHealthFactorSource(MythicPlusHealthFactor);
     RegisterSpellScript(spell_coa_mythic_life_steal);
     RegisterSpellScript(spell_coa_mythic_horde);
 }
