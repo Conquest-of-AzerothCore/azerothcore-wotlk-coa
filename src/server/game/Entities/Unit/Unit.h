@@ -1399,7 +1399,8 @@ public:
         ExclusiveAuraRules comparedRules = ExclusiveAuraRules::All);
     bool IsHighestExclusiveAuraEffect(SpellInfo const* spellInfo, AuraType auraType, int32 effectAmount,
         int32 effectMiscValue, uint8 auraEffectMask, bool removeOtherAuraApplications = false,
-        ExclusiveAuraRules comparedRules = ExclusiveAuraRules::All);
+        ExclusiveAuraRules comparedRules = ExclusiveAuraRules::All,
+        ObjectGuid refreshingCasterGuid = ObjectGuid::Empty);
 
     // aura apply/remove helpers - you should better not use these
     Aura* _TryStackingOrRefreshingExistingAura(SpellInfo const* newAura, uint8 effMask, Unit* caster, int32* baseAmount = nullptr, Item* castItem = nullptr, ObjectGuid casterGUID = ObjectGuid::Empty, bool periodicReset = false);

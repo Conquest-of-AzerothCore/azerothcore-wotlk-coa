@@ -683,6 +683,21 @@ void Aura::UpdateTargetMap(Unit* caster, bool apply)
                         }
                     }
                 }
+                // CoA: the owner who swapped this area aura for a buff of his own under the strongest rule keeps it.
+                else if (IsArea())
+                {
+                    for (auto const& applied : itr->first->GetAppliedAuras())
+                    {
+                        Aura const* aura = applied.second->GetBase();
+                        if (aura != this && aura->GetOwner() == GetOwner() &&
+                            sSpellMgr->CheckSpellGroupStackRules(GetSpellInfo(), aura->GetSpellInfo()) ==
+                                SPELL_GROUP_STACK_RULE_EXCLUSIVE_STRONGEST && !CanStackWith(aura))
+                        {
+                            addUnit = false;
+                            break;
+                        }
+                    }
+                }
             }
         }
         if (!addUnit)

@@ -37,6 +37,8 @@ STRONGEST_RULE_MIGRATION = 'rev_20261216_15288_coa_class_buff_categories_stronge
 STRONGEST_RULE_GROUPS = {1039, 1040, 1041, 1042, 1043, 1044, 1116, 2110001, 2110002, 2110003, 2110004, 2110005, 2110006,
                          2110012, 2113001, 2113004, 2113005, 2113008, 2113009, 2113013, 2113014}
 ALWAYS_ON_AURA_CATEGORIES = {2113002, 2113003, 2113006, 2113007, 2113010, 2113011, 2113012, 2113015}
+ONE_PER_CASTER_MIGRATION = 'rev_20261216_15288_coa_class_buff_one_per_caster_families.sql'
+ONE_PER_CASTER_GROUPS = {1135, 1136, 1138, 1154, 1160, 1171, 1210, 103955}
 
 
 class SignatureTests(unittest.TestCase):
@@ -589,6 +591,19 @@ class PendingFileTests(unittest.TestCase):
         self.assertEqual({model.EXCLUSIVE_STRONGEST}, set(rules.values()))
         self.assertEqual(STRONGEST_RULE_GROUPS, set(rules))
         self.assertEqual(set(), set(rules) & ALWAYS_ON_AURA_CATEGORIES)
+
+    def test_one_per_caster_subgroups_hang_under_their_rule_two_groups_only(self):
+        pending = model.ROOT / 'data' / 'sql' / 'updates' / 'pending_db_world'
+        text = (pending / ONE_PER_CASTER_MIGRATION).read_text(encoding='utf-8')
+        members = re.findall(r'^\((\d+), (\d+)\)', text, re.MULTILINE)
+        links = re.findall(r'^\((\d+), -(\d+)\)', text, re.MULTILINE)
+        subgroups = {int(group) for group, _ in members}
+        self.assertEqual(subgroups, {int(subgroup) for _, subgroup in links})
+        self.assertEqual(ONE_PER_CASTER_GROUPS, {int(parent) for parent, _ in links})
+        self.assertEqual(len(links), len({int(subgroup) for _, subgroup in links}))
+        self.assertTrue(all(subgroup > LOCAL_PAIR_GROUP_CEILING for subgroup in subgroups))
+        self.assertEqual(set(), subgroups & set(model.migration_groups(pending / STRONGEST_RULE_MIGRATION)))
+        self.assertEqual([], model.files_after_migration(pending, ONE_PER_CASTER_MIGRATION, subgroups))
 
     def test_unapplied_pending_world_file_reported(self):
         with tempfile.TemporaryDirectory() as folder:

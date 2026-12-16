@@ -7104,7 +7104,8 @@ SpellCastResult Spell::CheckCast(bool strict, uint32* /*param1*/, uint32* /*para
             if (Unit* target = m_targets.GetUnitTarget())
                 if (!target->IsHighestExclusiveAuraEffect(m_spellInfo, AuraType(m_spellInfo->Effects[i].ApplyAuraName),
                     m_spellInfo->Effects[i].CalcValue(m_caster, &m_spellValue->EffectBasePoints[i]),
-                    m_spellInfo->Effects[i].MiscValue, approximateAuraEffectMask, false))
+                    m_spellInfo->Effects[i].MiscValue, approximateAuraEffectMask, false, ExclusiveAuraRules::All,
+                    m_originalCasterGUID))
                     return SPELL_FAILED_AURA_BOUNCED;
 
         // CoA: a cosmetic visual kit beside the aura does not exempt a strongest-rule buff from that refusal.
@@ -7114,7 +7115,7 @@ SpellCastResult Spell::CheckCast(bool strict, uint32* /*param1*/, uint32* /*para
                 if (!target->IsHighestExclusiveAuraEffect(m_spellInfo, AuraType(m_spellInfo->Effects[i].ApplyAuraName),
                     m_spellInfo->Effects[i].CalcValue(m_caster, &m_spellValue->EffectBasePoints[i]),
                     m_spellInfo->Effects[i].MiscValue, approximateAuraEffectMask, false,
-                    ExclusiveAuraRules::StrongestOnly))
+                    ExclusiveAuraRules::StrongestOnly, m_originalCasterGUID))
                     return SPELL_FAILED_AURA_BOUNCED;
     }
 
