@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "name": "Starcaller: Starfire Power's Drawstring of Elune does not lock the client's Drawstring button (#15958)",
+  "contract": [
+    "Starfire Power 707639 (ProcChance 20) makes Starfire Shot 801978 cast 807673 on success, whose effect 178",
+    "casts Drawstring of Elune 801975 triggered for 5 seconds (AscensionStarcallerAbilities.cpp OnSpellCast). The",
+    "triggered cast stores no server cooldown, but the client starts 801975's own cooldown from SMSG_SPELL_GO and",
+    "greys out the Drawstring button (the report). After the proc the server must send SMSG_CLEAR_COOLDOWN (478)",
+    "for 801975, as Tinker #12207 does for Sticky Bomb. A Drawstring cast by hand keeps its real cooldown: the",
+    "proc does not reset it, so the server keeps the cooldown and sends no clear packet. The 20% roll is forced:",
+    "Chance applies SPELLMOD_CHANCE_OF_SUCCESS (18) to 707639, and a +1000% mutant on 707639 raises 20 to 220,",
+    "clamped to 100, so every Starfire Shot procs. Starfire Shot needs a ranged weapon (Worn Shortbow 2504) and a",
+    "target holding Scattered Stars, which Huntress Shot 680220 supplies before each shot; waits follow the",
+    "authored cast times (2000 ms and 2500 ms) as in starcaller-starfire-barrage-three-stacks."
+  ],
+  "timeout_ms": 120000,
+  "players": [
+    {
+      "id": "starcaller",
+      "race": 4,
+      "class": 26,
+      "level": 80,
+      "spell_hit_rating": 10000,
+      "ranged_hit_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "target",
+      "owner": "starcaller",
+      "entry": 36,
+      "level": 80,
+      "health": 10000000,
+      "distance": 10
+    }
+  ],
+  "steps": [
+    {"action": "wait", "label": "Let spawn AI and level scaling settle", "ms": 5000},
+    {"action": "add_item", "label": "Starfire Shot needs a ranged weapon", "actor": "starcaller", "item": 2504},
+    {"action": "equip", "actor": "starcaller", "item": 2504, "slot": 17},
+    {"action": "learn", "actor": "starcaller", "spell": 801978},
+    {"action": "learn", "label": "Huntress Shot supplies the Scattered Star", "actor": "starcaller", "spell": 680220},
+    {"action": "learn", "label": "The Drawstring of Elune ability", "actor": "starcaller", "spell": 801975},
+    {"action": "learn", "label": "The Starfire Power talent", "actor": "starcaller", "spell": 707639},
+    {"action": "assert", "label": "SETUP: the talent aura is on", "actor": "starcaller", "metric": "aura", "spell": 707639, "equals": 1, "within_ms": 3000},
+    {"action": "spell_mod_mutant", "label": "Fixture: force the 20% roll", "actor": "starcaller", "spell": 707639, "op": 18, "percent": 1000},
+    {"action": "assert", "label": "SETUP: Drawstring is ready", "actor": "starcaller", "metric": "cooldown_ms", "spell": 801975, "equals": 0},
+    {"action": "snapshot", "actor": "starcaller", "metric": "server_packets", "opcode": 478, "row": 801975, "save_as": "clears_before"},
+    {"action": "cast", "label": "Huntress Shot marks the target", "actor": "starcaller", "spell": 680220, "target": "target"},
+    {"action": "wait", "ms": 2500},
+    {"action": "cast", "label": "Starfire Shot procs Starfire Power", "actor": "starcaller", "spell": 801978, "target": "target"},
+    {"action": "assert", "label": "The proc grants Drawstring of Elune", "actor": "starcaller", "metric": "aura", "spell": 801975, "equals": 1, "within_ms": 4000},
+    {"action": "assert", "label": "The triggered Drawstring leaves no server cooldown", "actor": "starcaller", "metric": "cooldown_ms", "spell": 801975, "equals": 0},
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the server clears the client's Drawstring cooldown with SMSG_CLEAR_COOLDOWN for 801975",
+      "actor": "starcaller",
+      "metric": "server_packets",
+      "opcode": 478,
+      "row": 801975,
+      "relative_to": "clears_before",
+      "min": 1,
+      "within_ms": 2000
+    },
+    {"action": "assert", "label": "DISCRIMINATING: the client's Drawstring button is ready after the proc", "actor": "starcaller", "metric": "client_cooldown_ready", "spell": 801975, "equals": 1},
+    {"action": "set_aura", "label": "Fixture: end the proc's Drawstring", "actor": "starcaller", "spell": 801975, "stacks": 0},
+    {"action": "wait", "label": "Let the global cooldown clear", "ms": 1700},
+    {"action": "cast", "label": "Use Drawstring of Elune by hand", "actor": "starcaller", "spell": 801975},
+    {"action": "assert", "label": "SETUP: the manual Drawstring has a server cooldown", "actor": "starcaller", "metric": "cooldown_ms", "spell": 801975, "min": 1, "within_ms": 2000},
+    {"action": "set_aura", "label": "Fixture: end the manual Drawstring so the proc can fire", "actor": "starcaller", "spell": 801975, "stacks": 0},
+    {"action": "wait", "label": "Let the global cooldown clear", "ms": 1700},
+    {"action": "snapshot", "actor": "starcaller", "metric": "server_packets", "opcode": 478, "row": 801975, "save_as": "manual_clears_before"},
+    {"action": "cast", "label": "Huntress Shot marks the target", "actor": "starcaller", "spell": 680220, "target": "target"},
+    {"action": "wait", "ms": 2500},
+    {"action": "cast", "label": "Starfire Shot procs during the manual cooldown", "actor": "starcaller", "spell": 801978, "target": "target"},
+    {"action": "assert", "label": "The proc grants Drawstring of Elune again", "actor": "starcaller", "metric": "aura", "spell": 801975, "equals": 1, "within_ms": 4000},
+    {"action": "wait", "label": "Give a clear packet time to arrive", "ms": 1000},
+    {"action": "assert", "label": "DISCRIMINATING: the client's Drawstring button stays locked by the manual cooldown", "actor": "starcaller", "metric": "client_cooldown_ready", "spell": 801975, "equals": 0},
+    {"action": "assert", "label": "DISCRIMINATING: the manual Drawstring cooldown is kept", "actor": "starcaller", "metric": "cooldown_ms", "spell": 801975, "min": 1},
+    {"action": "assert", "label": "DISCRIMINATING: no SMSG_CLEAR_COOLDOWN for the manual cooldown", "actor": "starcaller", "metric": "server_packets", "opcode": 478, "row": 801975, "relative_to": "manual_clears_before", "max": 0}
+  ]
+}
