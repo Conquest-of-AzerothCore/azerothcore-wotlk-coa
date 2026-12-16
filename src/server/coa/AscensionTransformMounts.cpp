@@ -14,6 +14,7 @@
 
 namespace
 {
+constexpr uint32 MaldraxxianCorpsefly = 100398;
 constexpr uint32 TheHivemind = 500022;
 constexpr uint32 ObsidianNightwing = 500145;
 constexpr uint32 HiddenRiderDisplay = 11686;
@@ -21,7 +22,7 @@ constexpr std::array<uint8, 3> WeaponSlots = { EQUIPMENT_SLOT_MAINHAND, EQUIPMEN
 
 bool IsTransformMount(uint32 creature)
 {
-    return creature == TheHivemind || creature == ObsidianNightwing;
+    return creature == MaldraxxianCorpsefly || creature == TheHivemind || creature == ObsidianNightwing;
 }
 }
 

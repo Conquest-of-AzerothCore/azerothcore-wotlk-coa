@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "name": "Maldraxxian Corpsefly transforms the rider into the mount (#11325)",
+  "contract": [
+    "Spell 900052 says: Transforms you into a Maldraxxian Corpsefly. Item 400044 says: Teaches you how to transform",
+    "into this mount. The spell mounts the player on creature 100398, whose display 101179 uses the client model",
+    "flymaldraxxus_nosaddle. Only the fly may be seen, so the player takes the invisible display 11686 and the main",
+    "hand weapon is sent empty while mounted; dismounting brings both back. Qiraji Corpsefly 900968 says: Summons",
+    "and dismisses, and its display 126253 uses the saddled flymaldraxxus model, so its rider must stay visible.",
+    "These are server fields, not client rendering."
+  ],
+  "timeout_ms": 90000,
+  "location": { "map": 0, "x": -9377.45, "y": -1295.63, "z": 56.7373, "o": 0 },
+  "players": [
+    { "id": "rider", "race": 4, "class": 29, "level": 20 }
+  ],
+  "steps": [
+    { "action": "wait", "ms": 4000 },
+    { "action": "set_skill", "actor": "rider", "skill": 762, "value": 75, "maximum": 75 },
+    { "action": "snapshot", "actor": "rider", "metric": "display_id", "save_as": "native" },
+    { "action": "add_item", "actor": "rider", "item": 2092 },
+    { "action": "equip", "actor": "rider", "item": 2092, "slot": 15 },
+    {
+      "action": "assert", "label": "SETUP: the main hand weapon is drawn on foot",
+      "actor": "rider", "metric": "visible_item", "slot": 15, "equals": 2092
+    },
+    { "action": "learn", "actor": "rider", "spell": 900052 },
+    { "action": "learn", "actor": "rider", "spell": 900968 },
+    { "action": "cast", "actor": "rider", "spell": 900052 },
+    {
+      "action": "assert", "label": "Maldraxxian Corpsefly shows its own model",
+      "actor": "rider", "metric": "mount_display_id", "equals": 101179, "within_ms": 4000
+    },
+    {
+      "action": "assert", "label": "Maldraxxian Corpsefly hides the rider",
+      "actor": "rider", "metric": "display_id", "equals": 11686
+    },
+    {
+      "action": "assert", "label": "Maldraxxian Corpsefly hides the main hand weapon",
+      "actor": "rider", "metric": "visible_item", "slot": 15, "equals": 0
+    },
+    { "action": "cancel_mount", "actor": "rider" },
+    {
+      "action": "assert", "label": "The player has dismounted Maldraxxian Corpsefly",
+      "actor": "rider", "metric": "mount_display_id", "equals": 0, "within_ms": 4000
+    },
+    {
+      "action": "assert", "label": "Dismounting brings back the player's own display",
+      "actor": "rider", "metric": "display_id", "relative_to": "native", "equals": 0
+    },
+    {
+      "action": "assert", "label": "Dismounting shows the main hand weapon again",
+      "actor": "rider", "metric": "visible_item", "slot": 15, "equals": 2092
+    },
+    { "action": "wait", "ms": 2000 },
+    { "action": "cast", "actor": "rider", "spell": 900968 },
+    {
+      "action": "assert", "label": "Qiraji Corpsefly shows its own model",
+      "actor": "rider", "metric": "mount_display_id", "equals": 126253, "within_ms": 4000
+    },
+    {
+      "action": "assert", "label": "Qiraji Corpsefly keeps the rider visible",
+      "actor": "rider", "metric": "display_id", "relative_to": "native", "equals": 0
+    }
+  ]
+}
