@@ -3,6 +3,10 @@
 -- The boss migrations merged after rev_20261113_21 put Lord Kazzak's, The Will of Soggoth's and Kaldros' items back
 -- in 978060 and dropped 978064 from chest 1615011. The server picks the pool (AscensionRaidRelease.cpp): conditions
 -- on a loot row that points at a reference are never read, so those rows go.
+DELETE `dest` FROM `reference_loot_template` `dest`
+JOIN `reference_loot_template` `src` ON `src`.`Item` = `dest`.`Item` AND `src`.`Entry` = 978060
+WHERE `dest`.`Entry` = 978064;
+
 INSERT IGNORE INTO `reference_loot_template` (`Entry`, `Item`, `Reference`, `Chance`, `QuestRequired`, `LootMode`,
   `GroupId`, `MinCount`, `MaxCount`, `Comment`)
 SELECT 978064, `Item`, 0, 0, 0, 1, 1, 1, 1, 'Treasures of Azeroth - Molten Core stage world boss item'
