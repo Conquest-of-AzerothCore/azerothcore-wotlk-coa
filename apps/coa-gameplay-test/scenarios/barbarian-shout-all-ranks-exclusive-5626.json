@@ -347,7 +347,7 @@
     },
     {
       "action": "assert",
-      "label": "A different caster's Brutal Shout stays beside Enduring Shout",
+      "label": "The first Barbarian's Enduring Shout stays beside a different caster's Brutal Shout on the ally",
       "actor": "ally",
       "metric": "aura",
       "spell": 681441,
@@ -356,6 +356,7 @@
     },
     {
       "action": "assert",
+      "label": "A different caster's Brutal Shout reaches the first Barbarian",
       "actor": "high",
       "metric": "aura",
       "spell": 300883,
@@ -365,7 +366,7 @@
     },
     {
       "action": "assert",
-      "label": "A different caster's Brutal Shout stays beside Enduring Shout",
+      "label": "The first Barbarian's own Enduring Shout stays beside it",
       "actor": "high",
       "metric": "aura",
       "spell": 681441,

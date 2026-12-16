@@ -10,10 +10,11 @@
     "since #15288, SPELL_GROUP_STACK_RULE_EXCLUSIVE_STRONGEST) holds it beside Horn of War 800086 (Ranger, class 21,",
     "30 seconds, +5%). Both reach the ally only through their raid area auras (AscensionRangerTalents.cpp moves Horn",
     "of War's effect 1 to its caster). Owner ruling, 2026-12-16 (#15288, ADR 1709, OQ3 A): two equal group auras keep",
-    "the first one, an accepted limit; Aura::UpdateTargetMap refuses an area aura on a member holding an aura it cannot",
-    "stack with. Expected: the Ranger carries his Horn of War, while the grouped ally keeps the Banner of Conquest",
-    "aura and does not receive Horn of War, also after several area aura updates. A rule 3 decision (both stay) or a",
-    "newest-replaces reading would put Horn of War on the ally."
+    "the first one, an accepted limit; Aura::UpdateTargetMap refuses an area aura on a member holding an aura it",
+    "cannot stack with. Expected: the Ranger carries his Horn of War, while the grouped ally keeps the Banner of",
+    "Conquest aura and does not receive Horn of War, also after several area aura updates. The LIMIT steps give the",
+    "same result under stock rule 1 and rule 5; a rule 3 decision (both stay) or a newest-replaces reading would put",
+    "Horn of War on the ally."
   ],
   "timeout_ms": 60000,
   "players": [
@@ -114,7 +115,7 @@
     },
     {
       "action": "assert",
-      "label": "DISCRIMINATING (OQ3): the equal Horn of War does not replace the Banner aura on the ally",
+      "label": "LIMIT (OQ3): the equal Horn of War does not replace the Banner aura on the ally",
       "actor": "ally",
       "metric": "aura",
       "spell": 800086,
@@ -123,7 +124,7 @@
     },
     {
       "action": "assert",
-      "label": "DISCRIMINATING (OQ3): the ally keeps the first support crit aura, Banner of Conquest",
+      "label": "LIMIT (OQ3): the ally keeps the first support crit aura, Banner of Conquest",
       "actor": "ally",
       "metric": "aura",
       "spell": 500264,

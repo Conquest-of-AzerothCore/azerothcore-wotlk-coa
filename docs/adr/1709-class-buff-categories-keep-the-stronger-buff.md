@@ -23,8 +23,8 @@
   (`rev_20260928_97_felsworn_illidari_intuition_exclusivity.sql`), 1160
   (`rev_20260929_70_templar_zeal_fervor_exclusivity.sql`), 1171 (`rev_20260929_88_stormbringer_calls_exclusivity.sql`),
   1210 (`rev_20260930_95_barbarian_shout_exclusivity.sql`) and 103955 (`rev_1790822517061585293.sql`), "one buff per
-  caster: from one caster the newest replaces, from two casters both stay"; these groups keep deciding pairs of two
-  categories
+  caster: from one caster the newest replaces; from two casters both stay for two different spells of the family,
+  and the newest replaces for two ranks of one chain"; these groups keep deciding pairs of two categories
 - **Related:** #15288, #7045, #13237, #5385, #11990; Felsworn ADR 0033 (D-6, Illidari and Man'ari Intuition one per
   caster, two categories), Felsworn ADR 0034 and Ranger ADR 0047 stay valid
 
@@ -61,7 +61,8 @@
   `MOD_RESISTANCE_EXCLUSIVE`, `ASCENSION_MOD_SPELL_POWER_FLAT`, `MOD_DAMAGE_PERCENT_DONE`,
   `MOD_POWER_COST_SCHOOL_PCT`, `MOD_POWER_REGEN`, `PERIODIC_ENERGIZE`, `MOD_MELEE_ATTACK_POWER_VERSUS`), the same misc
   value (Q3); equal amounts count as highest, with no effect-count tie-break (Q2).
-- Own refresh (OQ4): `Spell::CheckCast` passes the casting unit to `Unit::IsHighestExclusiveAuraEffect`, which does
+- Own refresh (OQ4): `Spell::CheckCast` passes the original caster's GUID (`m_originalCasterGUID`, the GUID the aura
+  is created with) to `Unit::IsHighestExclusiveAuraEffect`, which does
   not compare a rule-5 aura of the same caster and the same spell id (`IsCasterRefreshingOwnBuff` in `Unit.cpp`, the
   one place to change this reading). The cast then refreshes that aura through
   `Unit::_TryStackingOrRefreshingExistingAura`, which gives it the new cast's value. Another rank of the same chain by
@@ -97,11 +98,11 @@
   Illidari Intuition; 1160 Gift of Zeal, Gift of Fervor; 1171 Call of the Wind; 1210 Brutal Shout, Enduring Shout;
   103955 Grove and Primal Instinct, each with its Greater form. 1210 is not among the seven families of card
   Q3-rm-1; it has the same shape and Q1 ("the same rule for every class, two casters of one class included") covers
-  it. A pair scan of every first rank sharing a group (DBC and the test database of the branch) changes exactly the
-  35 same-category pairs of these groups and no other pair. Families whose pairs another group decides before the
-  rule 2 group are left as they are: Nozdormu's Wisdom and Call of the Storm (Intellect, no rule-5 category; group
-  1083, rule 4, and the rule 2 group within the family), Man'ari Intuition and its Greater form (group 1089, rule
-  4), Toxic Pheromones (group 1116, already rule 5).
+  it. A pair scan of every first rank sharing a group (`spell_group` rebuilt from the tree's SQL, ranks from the
+  client SpellRank.dbc) changes exactly the 35 same-category pairs of these groups and no other pair. Families
+  whose pairs another group decides before the rule 2 group are left as they are: Nozdormu's Wisdom and Call of
+  the Storm (Intellect, no rule-5 category; group 1083, rule 4, and the rule 2 group within the family), Man'ari
+  Intuition and its Greater form (group 1089, rule 4), Toxic Pheromones (group 1116, already rule 5).
 - Rule 5 goes on the timed buff and support buff categories 2110001-2110006, 2110012, 2113001, 2113004, 2113005,
   2113008, 2113009, 2113013, 2113014 and on the pair groups 1039-1044 and 1116 (Q1). The always-on aura categories
   2113002, 2113003, 2113006, 2113007, 2113010, 2113011, 2113012 and 2113015 keep rule 1 (Q4).
@@ -122,7 +123,10 @@
 - The owner of a group aura who receives a stronger or equal buff of its category keeps that buff, and the rest of
   the group keeps the group aura until it ends (OQ2; the equal case follows Q2, the newest replaces). While the owner
   has no application of his area aura, its effects that reach only the owner are off for him too (Tailwind's +10%
-  damage done, for example). The area aura still expires and keeps updating its targets through the owner's owned
+  damage done, for example), and scripts that look the area aura up through the owner's application find nothing:
+  Barbarian talent 705162 does not extend its owner's Uniting Voice 560946 while he holds Horn of Alacrity
+  (`Extend` in `AscensionBarbarianCompletion.cpp` uses `Unit::GetAura`), so the group's Uniting Voice can end
+  earlier. The area aura still expires and keeps updating its targets through the owner's owned
   auras (`Aura::UpdateOwner`), and is removed with every application it has when the owner dies or leaves the world
   (`Unit::RemoveAllAurasOnDeath`, `Unit::RemoveAllAuras` from `Unit::CleanupBeforeRemoveFromMap`,
   `Aura::_Remove`); `Aura::_UnapplyForTarget` starts a cooldown on event only for spells with that attribute, which
@@ -131,15 +135,20 @@
   - Two equal group auras: on a member who already holds one, the other does not replace it; the first stays
     (`Aura::UpdateTargetMap`, its `CanStackWith` loop, which stops two nearby area aura owners from swapping the buff
     every update), as under rule 1. Accepted by the owner as a limit (OQ3, A, 2026-12-16; card Q3-rm-3: "the first
-    stays, accepted limit; live replaced with the newest"). The example recorded from live, Uniting Voice over Horn
-    of Alacrity, is a pair that stack rule 3 group 2000182 decides before category 2113008: on this server both
-    auras stay applied and only the higher haste counts. A rule-5 pair of two equal area auras is, for example,
-    Tailwind and Vitality Surge.
+    stays, accepted limit; live replaced with the newest"). The example seen live, Uniting Voice over Horn of
+    Alacrity, shows this limit: their only common group is 2113008 (stack rule 3 group 2000182 holds Uniting Voice
+    but not Horn of Alacrity), so a member holding Horn of Alacrity keeps it and does not receive Uniting Voice. In
+    the other order the per-target Horn of Alacrity replaces Uniting Voice: only an arriving area aura is refused.
+    Another rule-5 pair of two equal area auras is Tailwind and Vitality Surge.
   - The owner of a weaker rule-5 area aura does not receive a stronger area aura of another owner: the other aura's
     target update refuses him while his own area aura is applied (`Aura::UpdateTargetMap`, the same loop), as under
     rule 1 and stock rule 4. Today's data has no stronger rule-5 area aura over a weaker one.
   - A buff stronger in one effect and weaker in another of the same form is refused both ways (the first stays).
     Today's data has no such pair.
+  - In the target update gap (up to 500 ms) after the owner's received buff ends, and likewise after a C1 start or
+    a relog, the owner has no application of his area aura: a weaker buff of the category he receives then lands,
+    and `Aura::UpdateTargetMap` (the owner branch, which has no strength check) keeps him off his stronger area aura
+    until that buff ends.
   - After a relog, an owner who had swapped gets back the state the load order gives: the aura loaded last goes
     through the same rules (`PlayerStorage` aura loading, not changed).
 - `Spell::CheckCast` uses `SpellEffectInfo::CalcValue` with the caster's modifiers; the per-target check uses the
@@ -159,4 +168,4 @@
   `coa-class-buff-spell-power-7106`, `coa-class-buff-spell-power-mandate-pheromones-11990`,
   `witch-hunter-edicts-exclusive`, `primalist-instinct-same-caster-exclusive-3955`,
   `barbarian-shout-all-ranks-exclusive-5626`, `templar-4449-zeal-fervor-exclusivity`,
-  `felsworn-illidari-intuition-exclusivity`.
+  `felsworn-illidari-intuition-exclusivity`, `class-buff-support-crit-banner-and-horn` (OQ3).
