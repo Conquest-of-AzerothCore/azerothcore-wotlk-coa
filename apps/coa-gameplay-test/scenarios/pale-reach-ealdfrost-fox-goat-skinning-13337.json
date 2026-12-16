@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "name": "Pale Reach Ealdfrost Fox 164085 and Ealdfrost Goat 164424 are skinnable (#13337)",
+  "contract": "Requires CoALegendaryItems.DropChance=0. Ealdfrost Fox (164085) and Ealdfrost Goat (164424) had skinloot = 0 because their minlevel/maxlevel stayed at 1/1. Assigning skinloot = 100005 (matching neighboring level 21-25 Pale Reach beasts) makes both corpses skinnable once looted.",
+  "timeout_ms": 90000,
+  "players": [
+    {
+      "id": "ranger",
+      "race": 1,
+      "class": 21,
+      "level": 36,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    }
+  ],
+  "creatures": [
+    { "id": "fox", "owner": "ranger", "entry": 164085, "level": 23, "health": 1, "distance": 2, "reaction": 0 },
+    { "id": "goat", "owner": "ranger", "entry": 164424, "level": 22, "health": 1, "distance": 2, "reaction": 0 }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let spawn AI settle", "ms": 2000 },
+    { "action": "add_item", "actor": "ranger", "item": 7005 },
+    { "action": "learn", "actor": "ranger", "spell": 10768 },
+    { "action": "set_skill", "actor": "ranger", "skill": 393, "value": 150, "maximum": 300 },
+
+    { "action": "attack", "actor": "ranger", "target": "fox" },
+    { "action": "assert", "actor": "fox", "metric": "alive", "equals": 0, "within_ms": 15000 },
+    { "action": "wait", "ms": 400 },
+    { "action": "loot_creature", "actor": "ranger", "target": "fox" },
+    { "action": "collect_loot", "actor": "ranger", "target": "fox", "all": true },
+    { "action": "loot_money", "actor": "ranger" },
+    { "action": "assert", "actor": "ranger", "metric": "loot_unlooted_count", "equals": 0 },
+    { "action": "close_loot", "actor": "ranger" },
+    { "action": "wait", "ms": 300 },
+    { "action": "cast", "actor": "ranger", "spell": 10768, "target": "fox" },
+    { "action": "assert", "label": "Ealdfrost Fox 164085 accepts Skinning", "actor": "ranger", "metric": "cast_failure", "spell": 10768, "equals": 0 },
+    { "action": "assert", "label": "DISCRIMINATING: Ealdfrost Fox opens skinning loot", "actor": "ranger", "metric": "loot_count", "min": 1, "within_ms": 4000 },
+    { "action": "close_loot", "actor": "ranger" },
+
+    { "action": "attack", "actor": "ranger", "target": "goat" },
+    { "action": "assert", "actor": "goat", "metric": "alive", "equals": 0, "within_ms": 15000 },
+    { "action": "wait", "ms": 400 },
+    { "action": "loot_creature", "actor": "ranger", "target": "goat" },
+    { "action": "collect_loot", "actor": "ranger", "target": "goat", "all": true },
+    { "action": "loot_money", "actor": "ranger" },
+    { "action": "assert", "actor": "ranger", "metric": "loot_unlooted_count", "equals": 0 },
+    { "action": "close_loot", "actor": "ranger" },
+    { "action": "wait", "ms": 300 },
+    { "action": "cast", "actor": "ranger", "spell": 10768, "target": "goat" },
+    { "action": "assert", "label": "Ealdfrost Goat 164424 accepts Skinning", "actor": "ranger", "metric": "cast_failure", "spell": 10768, "equals": 0 },
+    { "action": "assert", "label": "DISCRIMINATING: Ealdfrost Goat opens skinning loot", "actor": "ranger", "metric": "loot_count", "min": 1, "within_ms": 4000 }
+  ]
+}

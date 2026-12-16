@@ -1,0 +1,147 @@
+{
+  "schema": 1,
+  "name": "Ranger Rub It In rolls a single cumulative refund of 1 Advantage stack (#10847)",
+  "contract": "Rub It In (705085) reads 'Each stack of Advantage spent now gives you a 20% chance to refund 1 stack of Advantage.' Spending 5 stacks of Advantage (804329) via Skullpiercer (802036) must have a cumulative 100% chance to refund exactly 1 stack — never 0 stacks and never 2 or more stacks. The old per-stack roll loop refunded 0 stacks ~32.8% of the time and >= 2 stacks ~26.3% of the time; across 10 consecutive 5-stack spends with high ranged hit, every spend must leave Advantage at exactly 1 stack while the un-talented control leaves 0 stacks.",
+  "timeout_ms": 90000,
+  "players": [
+    {
+      "id": "treat",
+      "race": 1,
+      "class": 21,
+      "level": 60,
+      "ranged_hit_rating": 10000
+    },
+    {
+      "id": "ctrl",
+      "race": 1,
+      "class": 21,
+      "level": 60,
+      "ranged_hit_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "dummy_treat",
+      "owner": "treat",
+      "entry": 36,
+      "level": 60,
+      "health": 5000000,
+      "dx": 15.0,
+      "dy": 0.0,
+      "stationary": true
+    },
+    {
+      "id": "dummy_ctrl",
+      "owner": "ctrl",
+      "entry": 36,
+      "level": 60,
+      "health": 5000000,
+      "dx": 15.0,
+      "dy": -12.0,
+      "stationary": true
+    }
+  ],
+  "steps": [
+    { "action": "wait", "label": "settle login", "ms": 4000 },
+    { "action": "add_item", "actor": "treat", "item": 2504 },
+    { "action": "equip", "actor": "treat", "item": 2504, "slot": 17 },
+    { "action": "add_item", "actor": "ctrl", "item": 2504 },
+    { "action": "equip", "actor": "ctrl", "item": 2504, "slot": 17 },
+    { "action": "learn", "actor": "treat", "spell": 802036 },
+    { "action": "learn", "actor": "treat", "spell": 705085 },
+    { "action": "learn", "actor": "ctrl", "spell": 802036 },
+    { "action": "wait", "ms": 1500 },
+
+    { "action": "set_power", "actor": "ctrl", "power": 2, "value": 100 },
+    { "action": "set_aura", "actor": "ctrl", "spell": 804329, "stacks": 5 },
+    { "action": "cast", "actor": "ctrl", "spell": 802036, "target": "dummy_ctrl" },
+    { "action": "wait", "ms": 200 },
+    {
+      "action": "assert",
+      "label": "CONTROL: spending 5 Advantage without Rub It In leaves 0 stacks",
+      "actor": "ctrl",
+      "metric": "aura_stacks",
+      "spell": 804329,
+      "equals": 0
+    },
+
+    { "action": "set_power", "actor": "treat", "power": 2, "value": 100 },
+    { "action": "reset_cooldown", "actor": "treat", "spell": 802036 },
+    { "action": "set_aura", "actor": "treat", "spell": 804329, "stacks": 5 },
+    { "action": "cast", "actor": "treat", "spell": 802036, "target": "dummy_treat" },
+    { "action": "wait", "ms": 200 },
+    { "action": "assert", "label": "cycle 1 refunds exactly 1 stack", "actor": "treat", "metric": "aura_stacks", "spell": 804329, "equals": 1 },
+
+    { "action": "wait", "ms": 1600 },
+    { "action": "set_power", "actor": "treat", "power": 2, "value": 100 },
+    { "action": "reset_cooldown", "actor": "treat", "spell": 802036 },
+    { "action": "set_aura", "actor": "treat", "spell": 804329, "stacks": 5 },
+    { "action": "cast", "actor": "treat", "spell": 802036, "target": "dummy_treat" },
+    { "action": "wait", "ms": 200 },
+    { "action": "assert", "label": "cycle 2 refunds exactly 1 stack", "actor": "treat", "metric": "aura_stacks", "spell": 804329, "equals": 1 },
+
+    { "action": "wait", "ms": 1600 },
+    { "action": "set_power", "actor": "treat", "power": 2, "value": 100 },
+    { "action": "reset_cooldown", "actor": "treat", "spell": 802036 },
+    { "action": "set_aura", "actor": "treat", "spell": 804329, "stacks": 5 },
+    { "action": "cast", "actor": "treat", "spell": 802036, "target": "dummy_treat" },
+    { "action": "wait", "ms": 200 },
+    { "action": "assert", "label": "cycle 3 refunds exactly 1 stack", "actor": "treat", "metric": "aura_stacks", "spell": 804329, "equals": 1 },
+
+    { "action": "wait", "ms": 1600 },
+    { "action": "set_power", "actor": "treat", "power": 2, "value": 100 },
+    { "action": "reset_cooldown", "actor": "treat", "spell": 802036 },
+    { "action": "set_aura", "actor": "treat", "spell": 804329, "stacks": 5 },
+    { "action": "cast", "actor": "treat", "spell": 802036, "target": "dummy_treat" },
+    { "action": "wait", "ms": 200 },
+    { "action": "assert", "label": "cycle 4 refunds exactly 1 stack", "actor": "treat", "metric": "aura_stacks", "spell": 804329, "equals": 1 },
+
+    { "action": "wait", "ms": 1600 },
+    { "action": "set_power", "actor": "treat", "power": 2, "value": 100 },
+    { "action": "reset_cooldown", "actor": "treat", "spell": 802036 },
+    { "action": "set_aura", "actor": "treat", "spell": 804329, "stacks": 5 },
+    { "action": "cast", "actor": "treat", "spell": 802036, "target": "dummy_treat" },
+    { "action": "wait", "ms": 200 },
+    { "action": "assert", "label": "cycle 5 refunds exactly 1 stack", "actor": "treat", "metric": "aura_stacks", "spell": 804329, "equals": 1 },
+
+    { "action": "wait", "ms": 1600 },
+    { "action": "set_power", "actor": "treat", "power": 2, "value": 100 },
+    { "action": "reset_cooldown", "actor": "treat", "spell": 802036 },
+    { "action": "set_aura", "actor": "treat", "spell": 804329, "stacks": 5 },
+    { "action": "cast", "actor": "treat", "spell": 802036, "target": "dummy_treat" },
+    { "action": "wait", "ms": 200 },
+    { "action": "assert", "label": "cycle 6 refunds exactly 1 stack", "actor": "treat", "metric": "aura_stacks", "spell": 804329, "equals": 1 },
+
+    { "action": "wait", "ms": 1600 },
+    { "action": "set_power", "actor": "treat", "power": 2, "value": 100 },
+    { "action": "reset_cooldown", "actor": "treat", "spell": 802036 },
+    { "action": "set_aura", "actor": "treat", "spell": 804329, "stacks": 5 },
+    { "action": "cast", "actor": "treat", "spell": 802036, "target": "dummy_treat" },
+    { "action": "wait", "ms": 200 },
+    { "action": "assert", "label": "cycle 7 refunds exactly 1 stack", "actor": "treat", "metric": "aura_stacks", "spell": 804329, "equals": 1 },
+
+    { "action": "wait", "ms": 1600 },
+    { "action": "set_power", "actor": "treat", "power": 2, "value": 100 },
+    { "action": "reset_cooldown", "actor": "treat", "spell": 802036 },
+    { "action": "set_aura", "actor": "treat", "spell": 804329, "stacks": 5 },
+    { "action": "cast", "actor": "treat", "spell": 802036, "target": "dummy_treat" },
+    { "action": "wait", "ms": 200 },
+    { "action": "assert", "label": "cycle 8 refunds exactly 1 stack", "actor": "treat", "metric": "aura_stacks", "spell": 804329, "equals": 1 },
+
+    { "action": "wait", "ms": 1600 },
+    { "action": "set_power", "actor": "treat", "power": 2, "value": 100 },
+    { "action": "reset_cooldown", "actor": "treat", "spell": 802036 },
+    { "action": "set_aura", "actor": "treat", "spell": 804329, "stacks": 5 },
+    { "action": "cast", "actor": "treat", "spell": 802036, "target": "dummy_treat" },
+    { "action": "wait", "ms": 200 },
+    { "action": "assert", "label": "cycle 9 refunds exactly 1 stack", "actor": "treat", "metric": "aura_stacks", "spell": 804329, "equals": 1 },
+
+    { "action": "wait", "ms": 1600 },
+    { "action": "set_power", "actor": "treat", "power": 2, "value": 100 },
+    { "action": "reset_cooldown", "actor": "treat", "spell": 802036 },
+    { "action": "set_aura", "actor": "treat", "spell": 804329, "stacks": 5 },
+    { "action": "cast", "actor": "treat", "spell": 802036, "target": "dummy_treat" },
+    { "action": "wait", "ms": 200 },
+    { "action": "assert", "label": "cycle 10 refunds exactly 1 stack", "actor": "treat", "metric": "aura_stacks", "spell": 804329, "equals": 1 }
+  ]
+}

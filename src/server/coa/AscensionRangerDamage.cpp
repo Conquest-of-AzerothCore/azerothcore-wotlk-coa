@@ -1,5 +1,6 @@
 /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
 
+#include "AscensionClientSpellPatches.h"
 #include "AscensionRangerDamage.h"
 #include "ItemTemplate.h"
 #include "Log.h"
@@ -82,6 +83,26 @@ void ApplyFalconstrikeRangedWeaponContract(SpellInfo* spellInfo)
         spellInfo->EquippedItemSubClassMask = FALCONSTRIKE_RANGED_SUBCLASS_MASK;
     else
         LOG_ERROR("coa", "Skipped unexpected Falconstrike ranged weapon record {}", spellInfo->Id);
+}
+
+void ApplyFalconstrikeCooldownContract(SpellInfo* spellInfo)
+{
+    auto const rank = std::find_if(FALCONSTRIKE_RANKS.begin(), FALCONSTRIKE_RANKS.end(),
+        [spellInfo](FalconstrikeRank const& value) { return value.SpellId == spellInfo->Id; });
+    if (rank == FALCONSTRIKE_RANKS.end())
+        return;
+
+    if (spellInfo->SpellFamilyName != RANGER_SPELL_FAMILY ||
+        (spellInfo->RecoveryTime != 6000 && spellInfo->RecoveryTime != 0) ||
+        (spellInfo->CategoryRecoveryTime != 6000 && spellInfo->CategoryRecoveryTime != 0))
+    {
+        LOG_ERROR("coa", "Skipped unexpected Falconstrike cooldown record {}", spellInfo->Id);
+        return;
+    }
+
+    spellInfo->RecoveryTime = 0;
+    spellInfo->CategoryRecoveryTime = 0;
+    Ascension::ClientSpellPatches::Instance().Register(spellInfo->Id);
 }
 
 bool IsRustyShivContract(SpellInfo const* spellInfo)
@@ -244,6 +265,7 @@ void ApplyAscensionRangerDamageContracts(SpellInfo* spellInfo)
     ApplyWildStrikeOffHandContract(spellInfo);
     ApplyFalconstrikeWeaponContract(spellInfo);
     ApplyFalconstrikeRangedWeaponContract(spellInfo);
+    ApplyFalconstrikeCooldownContract(spellInfo);
 
     if (spellInfo->Id != SPELL_RANGER_RUSTY_SHIV ||
         spellInfo->SpellFamilyName != RANGER_SPELL_FAMILY)

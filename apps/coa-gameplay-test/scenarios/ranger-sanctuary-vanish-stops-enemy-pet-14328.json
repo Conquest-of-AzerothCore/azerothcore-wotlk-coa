@@ -1,0 +1,124 @@
+{
+  "schema": 1,
+  "name": "Sanctuary effects disengage attacking enemy player pets on Woodland Adept and Shadowmeld (#14328)",
+  "contract": "In PvP, when an enemy player's pet is actively attacking a Ranger and the Ranger uses Woodland Adept (570015 -> sanctuary 555728 + stealth 570017/801345) or Shadowmeld (58984 -> linked sanctuary 59646 + stealth), Spell::EffectSanctuary previously called CombatStop/RemoveAllAttackers which only ran Unit::AttackStop() and left PetAI command-attack, MoveChase, and ForcedTarget intact, letting the pet break vanish immediately. Stopping attacking player-controlled pets (PetStopAttack + clearing ForcedSpell/ForcedTarget) before CombatStop keeps the Ranger in stealth and returns the pet toward its owner with zero further swings.",
+  "timeout_ms": 90000,
+  "location": { "map": 0, "x": -9617.06, "y": -288.949, "z": 57.3053, "o": 0 },
+  "players": [
+    {
+      "id": "ranger",
+      "race": 4,
+      "class": 21,
+      "level": 60,
+      "allow_regeneration": false
+    },
+    {
+      "id": "warlock",
+      "race": 2,
+      "class": 9,
+      "level": 60,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    },
+    {
+      "id": "ranger_meld",
+      "race": 4,
+      "class": 21,
+      "level": 60,
+      "allow_regeneration": false
+    },
+    {
+      "id": "warlock_meld",
+      "race": 2,
+      "class": 9,
+      "level": 60,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    }
+  ],
+  "steps": [
+    { "action": "wait", "label": "settle login", "ms": 4000 },
+    { "action": "relocate", "actor": "warlock", "dx": 20.0, "dy": 0.0 },
+    { "action": "relocate", "actor": "ranger_meld", "dx": 0.0, "dy": 20.0 },
+    { "action": "relocate", "actor": "warlock_meld", "dx": 20.0, "dy": 20.0 },
+    { "action": "set_aura", "label": "War Mode", "actor": "ranger", "spell": 9931032, "stacks": 0 },
+    { "action": "set_aura", "actor": "ranger", "spell": 1004019, "stacks": 0 },
+    { "action": "set_aura", "actor": "ranger", "spell": 1004119, "stacks": 1 },
+    { "action": "pvp", "actor": "ranger", "enabled": true },
+    { "action": "set_aura", "label": "War Mode", "actor": "warlock", "spell": 9931032, "stacks": 0 },
+    { "action": "set_aura", "actor": "warlock", "spell": 1004019, "stacks": 0 },
+    { "action": "set_aura", "actor": "warlock", "spell": 1004119, "stacks": 1 },
+    { "action": "pvp", "actor": "warlock", "enabled": true },
+    { "action": "set_aura", "label": "War Mode", "actor": "ranger_meld", "spell": 9931032, "stacks": 0 },
+    { "action": "set_aura", "actor": "ranger_meld", "spell": 1004019, "stacks": 0 },
+    { "action": "set_aura", "actor": "ranger_meld", "spell": 1004119, "stacks": 1 },
+    { "action": "pvp", "actor": "ranger_meld", "enabled": true },
+    { "action": "set_aura", "label": "War Mode", "actor": "warlock_meld", "spell": 9931032, "stacks": 0 },
+    { "action": "set_aura", "actor": "warlock_meld", "spell": 1004019, "stacks": 0 },
+    { "action": "set_aura", "actor": "warlock_meld", "spell": 1004119, "stacks": 1 },
+    { "action": "pvp", "actor": "warlock_meld", "enabled": true },
+    { "action": "wait", "label": "pvp settle", "ms": 500 },
+
+    { "action": "learn", "actor": "ranger", "spell": 570015 },
+    { "action": "add_item", "actor": "warlock", "item": 6265 },
+    { "action": "learn", "actor": "warlock", "spell": 697 },
+    { "action": "cast", "actor": "warlock", "spell": 697 },
+    { "action": "assert", "label": "SETUP: warlock summoned Voidwalker 1860", "actor": "warlock", "metric": "pet_entry", "equals": 1860, "within_ms": 15000 },
+
+    { "action": "learn", "actor": "ranger_meld", "spell": 58984 },
+    { "action": "add_item", "actor": "warlock_meld", "item": 6265 },
+    { "action": "learn", "actor": "warlock_meld", "spell": 697 },
+    { "action": "cast", "actor": "warlock_meld", "spell": 697 },
+    { "action": "assert", "label": "SETUP: warlock_meld summoned Voidwalker 1860", "actor": "warlock_meld", "metric": "pet_entry", "equals": 1860, "within_ms": 15000 },
+
+    { "action": "set_health", "actor": "ranger", "value": 50000, "maximum": 50000 },
+    { "action": "set_health", "actor": "ranger_meld", "value": 50000, "maximum": 50000 },
+
+    { "action": "attack", "label": "Voidwalker attacks Ranger", "actor": "warlock", "target": "ranger", "pet": true },
+    {
+      "action": "assert",
+      "label": "SETUP: Voidwalker lands at least one melee swing on Ranger",
+      "actor": "ranger",
+      "metric": "melee_attacks_taken",
+      "min": 1,
+      "within_ms": 15000
+    },
+    { "action": "cast", "label": "Ranger vanishes with Woodland Adept", "actor": "ranger", "spell": 570015 },
+    { "action": "assert", "label": "Ranger enters Woodland Adept stealth", "actor": "ranger", "metric": "aura", "spell": 570017, "equals": 1, "within_ms": 1000 },
+    { "action": "assert", "label": "Ranger enters Elude stealth", "actor": "ranger", "metric": "aura", "spell": 801345, "equals": 1, "within_ms": 1000 },
+    { "action": "snapshot", "actor": "ranger", "metric": "melee_attacks_taken", "save_as": "hits_at_vanish" },
+    { "action": "wait", "label": "Observe past melee swing and PetAI update ticks", "ms": 3000 },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING (#14328): Voidwalker lands zero attacks after Woodland Adept vanish",
+      "actor": "ranger",
+      "metric": "melee_attacks_taken",
+      "relative_to": "hits_at_vanish",
+      "equals": 0
+    },
+    { "action": "assert", "label": "Ranger remains in Elude after vanish", "actor": "ranger", "metric": "aura", "spell": 801345, "equals": 1 },
+
+    { "action": "attack", "label": "Second Voidwalker attacks Shadowmeld Ranger", "actor": "warlock_meld", "target": "ranger_meld", "pet": true },
+    {
+      "action": "assert",
+      "label": "SETUP: Voidwalker lands at least one melee swing on Shadowmeld Ranger",
+      "actor": "ranger_meld",
+      "metric": "melee_attacks_taken",
+      "min": 1,
+      "within_ms": 15000
+    },
+    { "action": "cast", "label": "Ranger vanishes with Shadowmeld", "actor": "ranger_meld", "spell": 58984 },
+    { "action": "assert", "label": "Ranger enters Shadowmeld stealth", "actor": "ranger_meld", "metric": "aura", "spell": 58984, "equals": 1, "within_ms": 1000 },
+    { "action": "snapshot", "actor": "ranger_meld", "metric": "melee_attacks_taken", "save_as": "hits_at_meld" },
+    { "action": "wait", "label": "Observe Shadowmeld past melee swing and PetAI ticks", "ms": 3000 },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING (#14328): Voidwalker lands zero attacks after Shadowmeld",
+      "actor": "ranger_meld",
+      "metric": "melee_attacks_taken",
+      "relative_to": "hits_at_meld",
+      "equals": 0
+    },
+    { "action": "assert", "label": "Ranger stays in Shadowmeld", "actor": "ranger_meld", "metric": "aura", "spell": 58984, "equals": 1 }
+  ]
+}

@@ -1,0 +1,1646 @@
+{
+  "schema": 1,
+  "name": "Pale Reach hostile humanoids grant pickpocket loot via Sticky Fingers (#13360)",
+  "contract": "Pale Reach custom humanoids previously had pickpocketloot = 0 across all spawns. Assigning stock tables 440 (level <=21), 436 (level 22-26), and 2586 (level >=27) lets a stealthed Ranger pickpocket items from representative spawns in all three bands (164004, 164033, 164308) using Sticky Fingers (804669). At default loot rates, the probability of rolling no items is below 1e-6 in each of the low and mid bands (35 attempts each), and about 7.24e-6 in the high band (6 attempts).",
+  "timeout_ms": 90000,
+  "players": [
+    {
+      "id": "ranger",
+      "race": 1,
+      "class": 21,
+      "level": 60
+    }
+  ],
+  "creatures": [],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let spawn AI settle",
+      "ms": 3000
+    },
+    {
+      "action": "add_item",
+      "actor": "ranger",
+      "item": 14156
+    },
+    {
+      "action": "equip",
+      "actor": "ranger",
+      "item": 14156,
+      "slot": 19
+    },
+    {
+      "action": "add_item",
+      "actor": "ranger",
+      "item": 14156
+    },
+    {
+      "action": "equip",
+      "actor": "ranger",
+      "item": 14156,
+      "slot": 20
+    },
+    {
+      "action": "learn",
+      "actor": "ranger",
+      "spell": 801345
+    },
+    {
+      "action": "learn",
+      "actor": "ranger",
+      "spell": 804669
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 801345
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Ranger enters Elude",
+      "actor": "ranger",
+      "metric": "aura",
+      "spell": 801345,
+      "equals": 1,
+      "within_ms": 1500
+    },
+    {
+      "action": "snapshot",
+      "actor": "ranger",
+      "metric": "free_inventory_slots",
+      "save_as": "slots_before_low"
+    },
+    {
+      "action": "summon",
+      "actor": "ranger",
+      "as": "low1",
+      "entry": 164004,
+      "distance": 3,
+      "unowned": true
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 804669,
+      "target": "low1",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "ranger",
+      "metric": "cast_failure",
+      "spell": 804669,
+      "equals": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "summon",
+      "actor": "ranger",
+      "as": "low2",
+      "entry": 164004,
+      "distance": 3,
+      "unowned": true
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 804669,
+      "target": "low2",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "ranger",
+      "metric": "cast_failure",
+      "spell": 804669,
+      "equals": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "summon",
+      "actor": "ranger",
+      "as": "low3",
+      "entry": 164004,
+      "distance": 3,
+      "unowned": true
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 804669,
+      "target": "low3",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "ranger",
+      "metric": "cast_failure",
+      "spell": 804669,
+      "equals": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "summon",
+      "actor": "ranger",
+      "as": "low4",
+      "entry": 164004,
+      "distance": 3,
+      "unowned": true
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 804669,
+      "target": "low4",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "ranger",
+      "metric": "cast_failure",
+      "spell": 804669,
+      "equals": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "summon",
+      "actor": "ranger",
+      "as": "low5",
+      "entry": 164004,
+      "distance": 3,
+      "unowned": true
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 804669,
+      "target": "low5",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "ranger",
+      "metric": "cast_failure",
+      "spell": 804669,
+      "equals": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "summon",
+      "actor": "ranger",
+      "as": "low6",
+      "entry": 164004,
+      "distance": 3,
+      "unowned": true
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 804669,
+      "target": "low6",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "ranger",
+      "metric": "cast_failure",
+      "spell": 804669,
+      "equals": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "summon",
+      "actor": "ranger",
+      "as": "low7",
+      "entry": 164004,
+      "distance": 3,
+      "unowned": true
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 804669,
+      "target": "low7",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "ranger",
+      "metric": "cast_failure",
+      "spell": 804669,
+      "equals": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "summon",
+      "actor": "ranger",
+      "as": "low8",
+      "entry": 164004,
+      "distance": 3,
+      "unowned": true
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 804669,
+      "target": "low8",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "ranger",
+      "metric": "cast_failure",
+      "spell": 804669,
+      "equals": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "summon",
+      "actor": "ranger",
+      "as": "low9",
+      "entry": 164004,
+      "distance": 3,
+      "unowned": true
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 804669,
+      "target": "low9",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "ranger",
+      "metric": "cast_failure",
+      "spell": 804669,
+      "equals": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "summon",
+      "actor": "ranger",
+      "as": "low10",
+      "entry": 164004,
+      "distance": 3,
+      "unowned": true
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 804669,
+      "target": "low10",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "ranger",
+      "metric": "cast_failure",
+      "spell": 804669,
+      "equals": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "summon",
+      "actor": "ranger",
+      "as": "low11",
+      "entry": 164004,
+      "distance": 3,
+      "unowned": true
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 804669,
+      "target": "low11",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "ranger",
+      "metric": "cast_failure",
+      "spell": 804669,
+      "equals": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "summon",
+      "actor": "ranger",
+      "as": "low12",
+      "entry": 164004,
+      "distance": 3,
+      "unowned": true
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 804669,
+      "target": "low12",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "ranger",
+      "metric": "cast_failure",
+      "spell": 804669,
+      "equals": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "summon",
+      "actor": "ranger",
+      "as": "low13",
+      "entry": 164004,
+      "distance": 3,
+      "unowned": true
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 804669,
+      "target": "low13",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "ranger",
+      "metric": "cast_failure",
+      "spell": 804669,
+      "equals": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "summon",
+      "actor": "ranger",
+      "as": "low14",
+      "entry": 164004,
+      "distance": 3,
+      "unowned": true
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 804669,
+      "target": "low14",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "ranger",
+      "metric": "cast_failure",
+      "spell": 804669,
+      "equals": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "summon",
+      "actor": "ranger",
+      "as": "low15",
+      "entry": 164004,
+      "distance": 3,
+      "unowned": true
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 804669,
+      "target": "low15",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "ranger",
+      "metric": "cast_failure",
+      "spell": 804669,
+      "equals": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    { "action": "summon", "actor": "ranger", "as": "low16", "entry": 164004, "distance": 3, "unowned": true },
+    { "action": "cast", "actor": "ranger", "spell": 804669, "target": "low16", "ignore_gcd": true },
+    { "action": "assert", "actor": "ranger", "metric": "cast_failure", "spell": 804669, "equals": 0 },
+    { "action": "loot_slot", "actor": "ranger", "slot": 0 },
+    { "action": "loot_slot", "actor": "ranger", "slot": 1 },
+    { "action": "close_loot", "actor": "ranger" },
+    { "action": "summon", "actor": "ranger", "as": "low17", "entry": 164004, "distance": 3, "unowned": true },
+    { "action": "cast", "actor": "ranger", "spell": 804669, "target": "low17", "ignore_gcd": true },
+    { "action": "assert", "actor": "ranger", "metric": "cast_failure", "spell": 804669, "equals": 0 },
+    { "action": "loot_slot", "actor": "ranger", "slot": 0 },
+    { "action": "loot_slot", "actor": "ranger", "slot": 1 },
+    { "action": "close_loot", "actor": "ranger" },
+    { "action": "summon", "actor": "ranger", "as": "low18", "entry": 164004, "distance": 3, "unowned": true },
+    { "action": "cast", "actor": "ranger", "spell": 804669, "target": "low18", "ignore_gcd": true },
+    { "action": "assert", "actor": "ranger", "metric": "cast_failure", "spell": 804669, "equals": 0 },
+    { "action": "loot_slot", "actor": "ranger", "slot": 0 },
+    { "action": "loot_slot", "actor": "ranger", "slot": 1 },
+    { "action": "close_loot", "actor": "ranger" },
+    { "action": "summon", "actor": "ranger", "as": "low19", "entry": 164004, "distance": 3, "unowned": true },
+    { "action": "cast", "actor": "ranger", "spell": 804669, "target": "low19", "ignore_gcd": true },
+    { "action": "assert", "actor": "ranger", "metric": "cast_failure", "spell": 804669, "equals": 0 },
+    { "action": "loot_slot", "actor": "ranger", "slot": 0 },
+    { "action": "loot_slot", "actor": "ranger", "slot": 1 },
+    { "action": "close_loot", "actor": "ranger" },
+    { "action": "summon", "actor": "ranger", "as": "low20", "entry": 164004, "distance": 3, "unowned": true },
+    { "action": "cast", "actor": "ranger", "spell": 804669, "target": "low20", "ignore_gcd": true },
+    { "action": "assert", "actor": "ranger", "metric": "cast_failure", "spell": 804669, "equals": 0 },
+    { "action": "loot_slot", "actor": "ranger", "slot": 0 },
+    { "action": "loot_slot", "actor": "ranger", "slot": 1 },
+    { "action": "close_loot", "actor": "ranger" },
+    { "action": "summon", "actor": "ranger", "as": "low21", "entry": 164004, "distance": 3, "unowned": true },
+    { "action": "cast", "actor": "ranger", "spell": 804669, "target": "low21", "ignore_gcd": true },
+    { "action": "assert", "actor": "ranger", "metric": "cast_failure", "spell": 804669, "equals": 0 },
+    { "action": "loot_slot", "actor": "ranger", "slot": 0 },
+    { "action": "loot_slot", "actor": "ranger", "slot": 1 },
+    { "action": "close_loot", "actor": "ranger" },
+    { "action": "summon", "actor": "ranger", "as": "low22", "entry": 164004, "distance": 3, "unowned": true },
+    { "action": "cast", "actor": "ranger", "spell": 804669, "target": "low22", "ignore_gcd": true },
+    { "action": "assert", "actor": "ranger", "metric": "cast_failure", "spell": 804669, "equals": 0 },
+    { "action": "loot_slot", "actor": "ranger", "slot": 0 },
+    { "action": "loot_slot", "actor": "ranger", "slot": 1 },
+    { "action": "close_loot", "actor": "ranger" },
+    { "action": "summon", "actor": "ranger", "as": "low23", "entry": 164004, "distance": 3, "unowned": true },
+    { "action": "cast", "actor": "ranger", "spell": 804669, "target": "low23", "ignore_gcd": true },
+    { "action": "assert", "actor": "ranger", "metric": "cast_failure", "spell": 804669, "equals": 0 },
+    { "action": "loot_slot", "actor": "ranger", "slot": 0 },
+    { "action": "loot_slot", "actor": "ranger", "slot": 1 },
+    { "action": "close_loot", "actor": "ranger" },
+    { "action": "summon", "actor": "ranger", "as": "low24", "entry": 164004, "distance": 3, "unowned": true },
+    { "action": "cast", "actor": "ranger", "spell": 804669, "target": "low24", "ignore_gcd": true },
+    { "action": "assert", "actor": "ranger", "metric": "cast_failure", "spell": 804669, "equals": 0 },
+    { "action": "loot_slot", "actor": "ranger", "slot": 0 },
+    { "action": "loot_slot", "actor": "ranger", "slot": 1 },
+    { "action": "close_loot", "actor": "ranger" },
+    { "action": "summon", "actor": "ranger", "as": "low25", "entry": 164004, "distance": 3, "unowned": true },
+    { "action": "cast", "actor": "ranger", "spell": 804669, "target": "low25", "ignore_gcd": true },
+    { "action": "assert", "actor": "ranger", "metric": "cast_failure", "spell": 804669, "equals": 0 },
+    { "action": "loot_slot", "actor": "ranger", "slot": 0 },
+    { "action": "loot_slot", "actor": "ranger", "slot": 1 },
+    { "action": "close_loot", "actor": "ranger" },
+    { "action": "summon", "actor": "ranger", "as": "low26", "entry": 164004, "distance": 3, "unowned": true },
+    { "action": "cast", "actor": "ranger", "spell": 804669, "target": "low26", "ignore_gcd": true },
+    { "action": "assert", "actor": "ranger", "metric": "cast_failure", "spell": 804669, "equals": 0 },
+    { "action": "loot_slot", "actor": "ranger", "slot": 0 },
+    { "action": "loot_slot", "actor": "ranger", "slot": 1 },
+    { "action": "close_loot", "actor": "ranger" },
+    { "action": "summon", "actor": "ranger", "as": "low27", "entry": 164004, "distance": 3, "unowned": true },
+    { "action": "cast", "actor": "ranger", "spell": 804669, "target": "low27", "ignore_gcd": true },
+    { "action": "assert", "actor": "ranger", "metric": "cast_failure", "spell": 804669, "equals": 0 },
+    { "action": "loot_slot", "actor": "ranger", "slot": 0 },
+    { "action": "loot_slot", "actor": "ranger", "slot": 1 },
+    { "action": "close_loot", "actor": "ranger" },
+    { "action": "summon", "actor": "ranger", "as": "low28", "entry": 164004, "distance": 3, "unowned": true },
+    { "action": "cast", "actor": "ranger", "spell": 804669, "target": "low28", "ignore_gcd": true },
+    { "action": "assert", "actor": "ranger", "metric": "cast_failure", "spell": 804669, "equals": 0 },
+    { "action": "loot_slot", "actor": "ranger", "slot": 0 },
+    { "action": "loot_slot", "actor": "ranger", "slot": 1 },
+    { "action": "close_loot", "actor": "ranger" },
+    { "action": "summon", "actor": "ranger", "as": "low29", "entry": 164004, "distance": 3, "unowned": true },
+    { "action": "cast", "actor": "ranger", "spell": 804669, "target": "low29", "ignore_gcd": true },
+    { "action": "assert", "actor": "ranger", "metric": "cast_failure", "spell": 804669, "equals": 0 },
+    { "action": "loot_slot", "actor": "ranger", "slot": 0 },
+    { "action": "loot_slot", "actor": "ranger", "slot": 1 },
+    { "action": "close_loot", "actor": "ranger" },
+    { "action": "summon", "actor": "ranger", "as": "low30", "entry": 164004, "distance": 3, "unowned": true },
+    { "action": "cast", "actor": "ranger", "spell": 804669, "target": "low30", "ignore_gcd": true },
+    { "action": "assert", "actor": "ranger", "metric": "cast_failure", "spell": 804669, "equals": 0 },
+    { "action": "loot_slot", "actor": "ranger", "slot": 0 },
+    { "action": "loot_slot", "actor": "ranger", "slot": 1 },
+    { "action": "close_loot", "actor": "ranger" },
+    { "action": "summon", "actor": "ranger", "as": "low31", "entry": 164004, "distance": 3, "unowned": true },
+    { "action": "cast", "actor": "ranger", "spell": 804669, "target": "low31", "ignore_gcd": true },
+    { "action": "assert", "actor": "ranger", "metric": "cast_failure", "spell": 804669, "equals": 0 },
+    { "action": "loot_slot", "actor": "ranger", "slot": 0 },
+    { "action": "loot_slot", "actor": "ranger", "slot": 1 },
+    { "action": "close_loot", "actor": "ranger" },
+    { "action": "summon", "actor": "ranger", "as": "low32", "entry": 164004, "distance": 3, "unowned": true },
+    { "action": "cast", "actor": "ranger", "spell": 804669, "target": "low32", "ignore_gcd": true },
+    { "action": "assert", "actor": "ranger", "metric": "cast_failure", "spell": 804669, "equals": 0 },
+    { "action": "loot_slot", "actor": "ranger", "slot": 0 },
+    { "action": "loot_slot", "actor": "ranger", "slot": 1 },
+    { "action": "close_loot", "actor": "ranger" },
+    { "action": "summon", "actor": "ranger", "as": "low33", "entry": 164004, "distance": 3, "unowned": true },
+    { "action": "cast", "actor": "ranger", "spell": 804669, "target": "low33", "ignore_gcd": true },
+    { "action": "assert", "actor": "ranger", "metric": "cast_failure", "spell": 804669, "equals": 0 },
+    { "action": "loot_slot", "actor": "ranger", "slot": 0 },
+    { "action": "loot_slot", "actor": "ranger", "slot": 1 },
+    { "action": "close_loot", "actor": "ranger" },
+    { "action": "summon", "actor": "ranger", "as": "low34", "entry": 164004, "distance": 3, "unowned": true },
+    { "action": "cast", "actor": "ranger", "spell": 804669, "target": "low34", "ignore_gcd": true },
+    { "action": "assert", "actor": "ranger", "metric": "cast_failure", "spell": 804669, "equals": 0 },
+    { "action": "loot_slot", "actor": "ranger", "slot": 0 },
+    { "action": "loot_slot", "actor": "ranger", "slot": 1 },
+    { "action": "close_loot", "actor": "ranger" },
+    { "action": "summon", "actor": "ranger", "as": "low35", "entry": 164004, "distance": 3, "unowned": true },
+    { "action": "cast", "actor": "ranger", "spell": 804669, "target": "low35", "ignore_gcd": true },
+    { "action": "assert", "actor": "ranger", "metric": "cast_failure", "spell": 804669, "equals": 0 },
+    { "action": "loot_slot", "actor": "ranger", "slot": 0 },
+    { "action": "loot_slot", "actor": "ranger", "slot": 1 },
+    { "action": "close_loot", "actor": "ranger" },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING (#13360): 164004 drops pickpocket loot from table 440",
+      "actor": "ranger",
+      "metric": "free_inventory_slots",
+      "relative_to": "slots_before_low",
+      "max": -1
+    },
+    {
+      "action": "snapshot",
+      "actor": "ranger",
+      "metric": "free_inventory_slots",
+      "save_as": "slots_before_mid"
+    },
+    {
+      "action": "summon",
+      "actor": "ranger",
+      "as": "mid1",
+      "entry": 164033,
+      "distance": 3,
+      "unowned": true
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 804669,
+      "target": "mid1",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "ranger",
+      "metric": "cast_failure",
+      "spell": 804669,
+      "equals": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "summon",
+      "actor": "ranger",
+      "as": "mid2",
+      "entry": 164033,
+      "distance": 3,
+      "unowned": true
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 804669,
+      "target": "mid2",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "ranger",
+      "metric": "cast_failure",
+      "spell": 804669,
+      "equals": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "summon",
+      "actor": "ranger",
+      "as": "mid3",
+      "entry": 164033,
+      "distance": 3,
+      "unowned": true
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 804669,
+      "target": "mid3",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "ranger",
+      "metric": "cast_failure",
+      "spell": 804669,
+      "equals": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "summon",
+      "actor": "ranger",
+      "as": "mid4",
+      "entry": 164033,
+      "distance": 3,
+      "unowned": true
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 804669,
+      "target": "mid4",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "ranger",
+      "metric": "cast_failure",
+      "spell": 804669,
+      "equals": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "summon",
+      "actor": "ranger",
+      "as": "mid5",
+      "entry": 164033,
+      "distance": 3,
+      "unowned": true
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 804669,
+      "target": "mid5",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "ranger",
+      "metric": "cast_failure",
+      "spell": 804669,
+      "equals": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "summon",
+      "actor": "ranger",
+      "as": "mid6",
+      "entry": 164033,
+      "distance": 3,
+      "unowned": true
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 804669,
+      "target": "mid6",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "ranger",
+      "metric": "cast_failure",
+      "spell": 804669,
+      "equals": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "summon",
+      "actor": "ranger",
+      "as": "mid7",
+      "entry": 164033,
+      "distance": 3,
+      "unowned": true
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 804669,
+      "target": "mid7",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "ranger",
+      "metric": "cast_failure",
+      "spell": 804669,
+      "equals": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "summon",
+      "actor": "ranger",
+      "as": "mid8",
+      "entry": 164033,
+      "distance": 3,
+      "unowned": true
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 804669,
+      "target": "mid8",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "ranger",
+      "metric": "cast_failure",
+      "spell": 804669,
+      "equals": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "summon",
+      "actor": "ranger",
+      "as": "mid9",
+      "entry": 164033,
+      "distance": 3,
+      "unowned": true
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 804669,
+      "target": "mid9",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "ranger",
+      "metric": "cast_failure",
+      "spell": 804669,
+      "equals": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "summon",
+      "actor": "ranger",
+      "as": "mid10",
+      "entry": 164033,
+      "distance": 3,
+      "unowned": true
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 804669,
+      "target": "mid10",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "ranger",
+      "metric": "cast_failure",
+      "spell": 804669,
+      "equals": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "summon",
+      "actor": "ranger",
+      "as": "mid11",
+      "entry": 164033,
+      "distance": 3,
+      "unowned": true
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 804669,
+      "target": "mid11",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "ranger",
+      "metric": "cast_failure",
+      "spell": 804669,
+      "equals": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "summon",
+      "actor": "ranger",
+      "as": "mid12",
+      "entry": 164033,
+      "distance": 3,
+      "unowned": true
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 804669,
+      "target": "mid12",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "ranger",
+      "metric": "cast_failure",
+      "spell": 804669,
+      "equals": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "summon",
+      "actor": "ranger",
+      "as": "mid13",
+      "entry": 164033,
+      "distance": 3,
+      "unowned": true
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 804669,
+      "target": "mid13",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "ranger",
+      "metric": "cast_failure",
+      "spell": 804669,
+      "equals": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "summon",
+      "actor": "ranger",
+      "as": "mid14",
+      "entry": 164033,
+      "distance": 3,
+      "unowned": true
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 804669,
+      "target": "mid14",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "ranger",
+      "metric": "cast_failure",
+      "spell": 804669,
+      "equals": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "summon",
+      "actor": "ranger",
+      "as": "mid15",
+      "entry": 164033,
+      "distance": 3,
+      "unowned": true
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 804669,
+      "target": "mid15",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "ranger",
+      "metric": "cast_failure",
+      "spell": 804669,
+      "equals": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    { "action": "summon", "actor": "ranger", "as": "mid16", "entry": 164033, "distance": 3, "unowned": true },
+    { "action": "cast", "actor": "ranger", "spell": 804669, "target": "mid16", "ignore_gcd": true },
+    { "action": "assert", "actor": "ranger", "metric": "cast_failure", "spell": 804669, "equals": 0 },
+    { "action": "loot_slot", "actor": "ranger", "slot": 0 },
+    { "action": "loot_slot", "actor": "ranger", "slot": 1 },
+    { "action": "close_loot", "actor": "ranger" },
+    { "action": "summon", "actor": "ranger", "as": "mid17", "entry": 164033, "distance": 3, "unowned": true },
+    { "action": "cast", "actor": "ranger", "spell": 804669, "target": "mid17", "ignore_gcd": true },
+    { "action": "assert", "actor": "ranger", "metric": "cast_failure", "spell": 804669, "equals": 0 },
+    { "action": "loot_slot", "actor": "ranger", "slot": 0 },
+    { "action": "loot_slot", "actor": "ranger", "slot": 1 },
+    { "action": "close_loot", "actor": "ranger" },
+    { "action": "summon", "actor": "ranger", "as": "mid18", "entry": 164033, "distance": 3, "unowned": true },
+    { "action": "cast", "actor": "ranger", "spell": 804669, "target": "mid18", "ignore_gcd": true },
+    { "action": "assert", "actor": "ranger", "metric": "cast_failure", "spell": 804669, "equals": 0 },
+    { "action": "loot_slot", "actor": "ranger", "slot": 0 },
+    { "action": "loot_slot", "actor": "ranger", "slot": 1 },
+    { "action": "close_loot", "actor": "ranger" },
+    { "action": "summon", "actor": "ranger", "as": "mid19", "entry": 164033, "distance": 3, "unowned": true },
+    { "action": "cast", "actor": "ranger", "spell": 804669, "target": "mid19", "ignore_gcd": true },
+    { "action": "assert", "actor": "ranger", "metric": "cast_failure", "spell": 804669, "equals": 0 },
+    { "action": "loot_slot", "actor": "ranger", "slot": 0 },
+    { "action": "loot_slot", "actor": "ranger", "slot": 1 },
+    { "action": "close_loot", "actor": "ranger" },
+    { "action": "summon", "actor": "ranger", "as": "mid20", "entry": 164033, "distance": 3, "unowned": true },
+    { "action": "cast", "actor": "ranger", "spell": 804669, "target": "mid20", "ignore_gcd": true },
+    { "action": "assert", "actor": "ranger", "metric": "cast_failure", "spell": 804669, "equals": 0 },
+    { "action": "loot_slot", "actor": "ranger", "slot": 0 },
+    { "action": "loot_slot", "actor": "ranger", "slot": 1 },
+    { "action": "close_loot", "actor": "ranger" },
+    { "action": "summon", "actor": "ranger", "as": "mid21", "entry": 164033, "distance": 3, "unowned": true },
+    { "action": "cast", "actor": "ranger", "spell": 804669, "target": "mid21", "ignore_gcd": true },
+    { "action": "assert", "actor": "ranger", "metric": "cast_failure", "spell": 804669, "equals": 0 },
+    { "action": "loot_slot", "actor": "ranger", "slot": 0 },
+    { "action": "loot_slot", "actor": "ranger", "slot": 1 },
+    { "action": "close_loot", "actor": "ranger" },
+    { "action": "summon", "actor": "ranger", "as": "mid22", "entry": 164033, "distance": 3, "unowned": true },
+    { "action": "cast", "actor": "ranger", "spell": 804669, "target": "mid22", "ignore_gcd": true },
+    { "action": "assert", "actor": "ranger", "metric": "cast_failure", "spell": 804669, "equals": 0 },
+    { "action": "loot_slot", "actor": "ranger", "slot": 0 },
+    { "action": "loot_slot", "actor": "ranger", "slot": 1 },
+    { "action": "close_loot", "actor": "ranger" },
+    { "action": "summon", "actor": "ranger", "as": "mid23", "entry": 164033, "distance": 3, "unowned": true },
+    { "action": "cast", "actor": "ranger", "spell": 804669, "target": "mid23", "ignore_gcd": true },
+    { "action": "assert", "actor": "ranger", "metric": "cast_failure", "spell": 804669, "equals": 0 },
+    { "action": "loot_slot", "actor": "ranger", "slot": 0 },
+    { "action": "loot_slot", "actor": "ranger", "slot": 1 },
+    { "action": "close_loot", "actor": "ranger" },
+    { "action": "summon", "actor": "ranger", "as": "mid24", "entry": 164033, "distance": 3, "unowned": true },
+    { "action": "cast", "actor": "ranger", "spell": 804669, "target": "mid24", "ignore_gcd": true },
+    { "action": "assert", "actor": "ranger", "metric": "cast_failure", "spell": 804669, "equals": 0 },
+    { "action": "loot_slot", "actor": "ranger", "slot": 0 },
+    { "action": "loot_slot", "actor": "ranger", "slot": 1 },
+    { "action": "close_loot", "actor": "ranger" },
+    { "action": "summon", "actor": "ranger", "as": "mid25", "entry": 164033, "distance": 3, "unowned": true },
+    { "action": "cast", "actor": "ranger", "spell": 804669, "target": "mid25", "ignore_gcd": true },
+    { "action": "assert", "actor": "ranger", "metric": "cast_failure", "spell": 804669, "equals": 0 },
+    { "action": "loot_slot", "actor": "ranger", "slot": 0 },
+    { "action": "loot_slot", "actor": "ranger", "slot": 1 },
+    { "action": "close_loot", "actor": "ranger" },
+    { "action": "summon", "actor": "ranger", "as": "mid26", "entry": 164033, "distance": 3, "unowned": true },
+    { "action": "cast", "actor": "ranger", "spell": 804669, "target": "mid26", "ignore_gcd": true },
+    { "action": "assert", "actor": "ranger", "metric": "cast_failure", "spell": 804669, "equals": 0 },
+    { "action": "loot_slot", "actor": "ranger", "slot": 0 },
+    { "action": "loot_slot", "actor": "ranger", "slot": 1 },
+    { "action": "close_loot", "actor": "ranger" },
+    { "action": "summon", "actor": "ranger", "as": "mid27", "entry": 164033, "distance": 3, "unowned": true },
+    { "action": "cast", "actor": "ranger", "spell": 804669, "target": "mid27", "ignore_gcd": true },
+    { "action": "assert", "actor": "ranger", "metric": "cast_failure", "spell": 804669, "equals": 0 },
+    { "action": "loot_slot", "actor": "ranger", "slot": 0 },
+    { "action": "loot_slot", "actor": "ranger", "slot": 1 },
+    { "action": "close_loot", "actor": "ranger" },
+    { "action": "summon", "actor": "ranger", "as": "mid28", "entry": 164033, "distance": 3, "unowned": true },
+    { "action": "cast", "actor": "ranger", "spell": 804669, "target": "mid28", "ignore_gcd": true },
+    { "action": "assert", "actor": "ranger", "metric": "cast_failure", "spell": 804669, "equals": 0 },
+    { "action": "loot_slot", "actor": "ranger", "slot": 0 },
+    { "action": "loot_slot", "actor": "ranger", "slot": 1 },
+    { "action": "close_loot", "actor": "ranger" },
+    { "action": "summon", "actor": "ranger", "as": "mid29", "entry": 164033, "distance": 3, "unowned": true },
+    { "action": "cast", "actor": "ranger", "spell": 804669, "target": "mid29", "ignore_gcd": true },
+    { "action": "assert", "actor": "ranger", "metric": "cast_failure", "spell": 804669, "equals": 0 },
+    { "action": "loot_slot", "actor": "ranger", "slot": 0 },
+    { "action": "loot_slot", "actor": "ranger", "slot": 1 },
+    { "action": "close_loot", "actor": "ranger" },
+    { "action": "summon", "actor": "ranger", "as": "mid30", "entry": 164033, "distance": 3, "unowned": true },
+    { "action": "cast", "actor": "ranger", "spell": 804669, "target": "mid30", "ignore_gcd": true },
+    { "action": "assert", "actor": "ranger", "metric": "cast_failure", "spell": 804669, "equals": 0 },
+    { "action": "loot_slot", "actor": "ranger", "slot": 0 },
+    { "action": "loot_slot", "actor": "ranger", "slot": 1 },
+    { "action": "close_loot", "actor": "ranger" },
+    { "action": "summon", "actor": "ranger", "as": "mid31", "entry": 164033, "distance": 3, "unowned": true },
+    { "action": "cast", "actor": "ranger", "spell": 804669, "target": "mid31", "ignore_gcd": true },
+    { "action": "assert", "actor": "ranger", "metric": "cast_failure", "spell": 804669, "equals": 0 },
+    { "action": "loot_slot", "actor": "ranger", "slot": 0 },
+    { "action": "loot_slot", "actor": "ranger", "slot": 1 },
+    { "action": "close_loot", "actor": "ranger" },
+    { "action": "summon", "actor": "ranger", "as": "mid32", "entry": 164033, "distance": 3, "unowned": true },
+    { "action": "cast", "actor": "ranger", "spell": 804669, "target": "mid32", "ignore_gcd": true },
+    { "action": "assert", "actor": "ranger", "metric": "cast_failure", "spell": 804669, "equals": 0 },
+    { "action": "loot_slot", "actor": "ranger", "slot": 0 },
+    { "action": "loot_slot", "actor": "ranger", "slot": 1 },
+    { "action": "close_loot", "actor": "ranger" },
+    { "action": "summon", "actor": "ranger", "as": "mid33", "entry": 164033, "distance": 3, "unowned": true },
+    { "action": "cast", "actor": "ranger", "spell": 804669, "target": "mid33", "ignore_gcd": true },
+    { "action": "assert", "actor": "ranger", "metric": "cast_failure", "spell": 804669, "equals": 0 },
+    { "action": "loot_slot", "actor": "ranger", "slot": 0 },
+    { "action": "loot_slot", "actor": "ranger", "slot": 1 },
+    { "action": "close_loot", "actor": "ranger" },
+    { "action": "summon", "actor": "ranger", "as": "mid34", "entry": 164033, "distance": 3, "unowned": true },
+    { "action": "cast", "actor": "ranger", "spell": 804669, "target": "mid34", "ignore_gcd": true },
+    { "action": "assert", "actor": "ranger", "metric": "cast_failure", "spell": 804669, "equals": 0 },
+    { "action": "loot_slot", "actor": "ranger", "slot": 0 },
+    { "action": "loot_slot", "actor": "ranger", "slot": 1 },
+    { "action": "close_loot", "actor": "ranger" },
+    { "action": "summon", "actor": "ranger", "as": "mid35", "entry": 164033, "distance": 3, "unowned": true },
+    { "action": "cast", "actor": "ranger", "spell": 804669, "target": "mid35", "ignore_gcd": true },
+    { "action": "assert", "actor": "ranger", "metric": "cast_failure", "spell": 804669, "equals": 0 },
+    { "action": "loot_slot", "actor": "ranger", "slot": 0 },
+    { "action": "loot_slot", "actor": "ranger", "slot": 1 },
+    { "action": "close_loot", "actor": "ranger" },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING (#13360): 164033 drops pickpocket loot from table 436",
+      "actor": "ranger",
+      "metric": "free_inventory_slots",
+      "relative_to": "slots_before_mid",
+      "max": -1
+    },
+    {
+      "action": "snapshot",
+      "actor": "ranger",
+      "metric": "free_inventory_slots",
+      "save_as": "slots_before_high"
+    },
+    {
+      "action": "summon",
+      "actor": "ranger",
+      "as": "high1",
+      "entry": 164308,
+      "distance": 3,
+      "unowned": true
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 804669,
+      "target": "high1",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "ranger",
+      "metric": "cast_failure",
+      "spell": 804669,
+      "equals": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "summon",
+      "actor": "ranger",
+      "as": "high2",
+      "entry": 164308,
+      "distance": 3,
+      "unowned": true
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 804669,
+      "target": "high2",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "ranger",
+      "metric": "cast_failure",
+      "spell": 804669,
+      "equals": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "summon",
+      "actor": "ranger",
+      "as": "high3",
+      "entry": 164308,
+      "distance": 3,
+      "unowned": true
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 804669,
+      "target": "high3",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "ranger",
+      "metric": "cast_failure",
+      "spell": 804669,
+      "equals": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "summon",
+      "actor": "ranger",
+      "as": "high4",
+      "entry": 164308,
+      "distance": 3,
+      "unowned": true
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 804669,
+      "target": "high4",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "ranger",
+      "metric": "cast_failure",
+      "spell": 804669,
+      "equals": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "summon",
+      "actor": "ranger",
+      "as": "high5",
+      "entry": 164308,
+      "distance": 3,
+      "unowned": true
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 804669,
+      "target": "high5",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "ranger",
+      "metric": "cast_failure",
+      "spell": 804669,
+      "equals": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "summon",
+      "actor": "ranger",
+      "as": "high6",
+      "entry": 164308,
+      "distance": 3,
+      "unowned": true
+    },
+    {
+      "action": "cast",
+      "actor": "ranger",
+      "spell": 804669,
+      "target": "high6",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "actor": "ranger",
+      "metric": "cast_failure",
+      "spell": 804669,
+      "equals": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 0
+    },
+    {
+      "action": "loot_slot",
+      "actor": "ranger",
+      "slot": 1
+    },
+    {
+      "action": "close_loot",
+      "actor": "ranger"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING (#13360): 164308 drops pickpocket loot from table 2586",
+      "actor": "ranger",
+      "metric": "free_inventory_slots",
+      "relative_to": "slots_before_high",
+      "max": -1
+    }
+  ]
+}

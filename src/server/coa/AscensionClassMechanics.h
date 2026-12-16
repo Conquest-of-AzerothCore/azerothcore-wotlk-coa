@@ -22,5 +22,6 @@ void HandleAscensionClassMechanicsCast(Spell* spell);
 void HandleAscensionClassMechanicsBlock(Player* player);
 void HandleAscensionClassMechanicsAuraApply(Player* player, std::uint32_t spellId);
 void HandleAscensionClassMechanicsAuraRemove(Player* player, std::uint32_t spellId, bool removedByDeath);
+bool IsRangerPrecisionShot(std::uint32_t spellId);
 
 #endif

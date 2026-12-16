@@ -371,6 +371,55 @@ private:
                 aura->RecalculateAmountOfEffects();
     }
 };
+
+class spell_ascension_ranger_waterskin : public SpellScript
+{
+    PrepareSpellScript(spell_ascension_ranger_waterskin);
+
+    bool Validate(SpellInfo const* spellInfo) override
+    {
+        return spellInfo && (spellInfo->Id == 800269 || (spellInfo->Id >= 501748 && spellInfo->Id <= 501756)) &&
+            spellInfo->SpellFamilyName == uint32(CLASS_RANGER) + 6 &&
+            spellInfo->Effects[EFFECT_1].Effect == SPELL_EFFECT_ENERGIZE_PCT &&
+            spellInfo->Effects[EFFECT_1].MiscValueB == 1 &&
+            spellInfo->Effects[EFFECT_2].Effect == SPELL_EFFECT_ENERGIZE_PCT &&
+            spellInfo->Effects[EFFECT_2].MiscValueB == 1;
+    }
+
+    void EnergizeMissingPower(SpellEffIndex index)
+    {
+        PreventHitDefaultEffect(index);
+        Unit* caster = GetCaster();
+        Unit* target = GetHitUnit();
+        if (!caster || !target || !target->IsAlive())
+            return;
+        if (target->HasUnitState(UNIT_STATE_ISOLATED))
+        {
+            caster->SendSpellDamageImmune(target, GetSpellInfo()->Id);
+            return;
+        }
+        int32 misc = GetSpellInfo()->Effects[index].MiscValue;
+        if (misc < 0 || misc >= int32(MAX_POWERS))
+            return;
+        Powers power = Powers(misc);
+        if (target->IsPlayer() && !target->CanReceivePowerFromSpell(power))
+            return;
+        uint32 maximum = target->GetMaxPower(power);
+        uint32 current = target->GetPower(power);
+        if (maximum <= current)
+            return;
+        if (uint32 gain = CalculatePct(maximum - current, GetEffectValue()))
+            caster->EnergizeBySpell(target, GetSpellInfo()->Id, gain, power);
+    }
+
+    void Register() override
+    {
+        OnEffectHitTarget += SpellEffectFn(spell_ascension_ranger_waterskin::EnergizeMissingPower,
+            EFFECT_1, SPELL_EFFECT_ENERGIZE_PCT);
+        OnEffectHitTarget += SpellEffectFn(spell_ascension_ranger_waterskin::EnergizeMissingPower,
+            EFFECT_2, SPELL_EFFECT_ENERGIZE_PCT);
+    }
+};
 }
 
 void AddAscensionRangerScalingScripts()
@@ -379,6 +428,7 @@ void AddAscensionRangerScalingScripts()
     RegisterSpellScript(spell_ascension_ranger_nerve_venom);
     RegisterSpellScript(spell_ascension_ranger_burning_toxin);
     RegisterSpellAndAuraScriptPair(spell_ascension_ranger_toxic_dart, aura_ascension_ranger_toxic_dart);
+    RegisterSpellScript(spell_ascension_ranger_waterskin);
     new ranger_quick_witted_scaling();
     new ranger_sharpshooter_contract();
     new ranger_sharpshooter_scaling();
