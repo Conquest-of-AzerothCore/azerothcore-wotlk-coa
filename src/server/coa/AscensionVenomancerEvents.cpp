@@ -82,8 +82,8 @@ class aura_ascension_venomancer_event : public AuraScript
             case 560200: return healing && periodic && Named(info,800901) &&
                 !(event.GetTypeMask() & TAKEN_HIT_PROC_FLAG_MASK) && Chance(player,id);
             case 560264: return damage && periodic && Chance(player,id);
-            case 560281: return healing && periodic && !(event.GetTypeMask() & TAKEN_HIT_PROC_FLAG_MASK) &&
-                Chance(player,id);
+            case 560281: return event.GetHealInfo() && event.GetHealInfo()->GetHeal() && periodic &&
+                !(event.GetTypeMask() & TAKEN_HIT_PROC_FLAG_MASK) && Chance(player,id);
             case 574354: return (damage && automatic && player->HasAura(805776) && Chance(player,id)) ||
                 (damage && critical);
             case 680768: return event.GetHealInfo() && event.GetHealInfo()->GetHeal() && !periodic &&
