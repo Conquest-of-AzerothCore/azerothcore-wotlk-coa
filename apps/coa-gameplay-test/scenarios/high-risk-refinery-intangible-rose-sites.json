@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "High-Risk refinery: Intangible Roses grow on the elven graves of Winterspring and Silithus",
-  "contract": "The client map holds the same elven grave (a moon gate, two rune stones and two mounds) at ten places in Winterspring and ten in Silithus. One Intangible Rose (395812 in Winterspring, 394922 in Silithus, lock 2008) grows between the mounds of each, and one more at the foot of a pine in Dun Mandarr. A level 60 High-Risk character watering a rose with an Ancient Tear (1303742) uses up the tear, gets one Spectral Rose (1303715), and the rose disappears.",
+  "contract": "The client map holds the same elven grave (a moon gate, two rune stones and two mounds) at ten places in Winterspring and ten in Silithus. One Intangible Rose (395812 in Winterspring, 394922 in Silithus, lock 2008) grows between the mounds of each, and one more at the foot of a pine in Dun Mandarr. A level 60 High-Risk character watering a rose with an Ancient Tear (1303742) uses up the tear, gets one Spectral Rose (1303715), and the rose disappears. A second tear on the picked rose gives nothing.",
   "timeout_ms": 300000,
   "players": [
     {
@@ -152,13 +152,14 @@
     { "action": "wait", "ms": 1500 },
     { "action": "assert", "label": "Silithus grave 10: one rose grows", "actor": "p", "metric": "nearby_gameobject_count", "entry": 394922, "equals": 1, "within_ms": 3000 },
     { "action": "assert", "label": "Silithus grave 10: the rose rests on the grave", "actor": "p", "metric": "spawn_ground_gap", "guid": 12101139, "spawn_type": "gameobject", "min": -0.3, "max": 0.3 },
-    { "action": "teleport", "actor": "p", "map": 1, "x": 5687.2, "y": -4430.4, "z": 783.5 },
+    { "action": "teleport", "actor": "p", "map": 1, "x": 5687.5, "y": -4424.5, "z": 784.14 },
     { "action": "wait", "ms": 1500 },
     { "action": "set_phase", "label": "Join world phase 1, where the stations are spawned", "actor": "p", "value": 1 },
     { "action": "wait", "ms": 1500 },
     { "action": "assert", "label": "Dun Mandarr: one rose grows at the pine", "actor": "p", "metric": "nearby_gameobject_count", "entry": 395812, "equals": 1, "within_ms": 3000 },
     { "action": "assert", "label": "Dun Mandarr: the rose rests on the ground", "actor": "p", "metric": "spawn_ground_gap", "guid": 12101140, "spawn_type": "gameobject", "min": -0.3, "max": 0.3 },
     { "action": "assert", "label": "The rose's display exists in the client", "actor": "p", "metric": "spawn_display_state", "guid": 12101140, "spawn_type": "gameobject", "equals": 2 },
+    { "action": "assert", "label": "Dun Mandarr: the rose stands where the PR author measured it", "actor": "p", "metric": "spawn_distance", "guid": 12101140, "spawn_type": "gameobject", "x": 5686.04, "y": -4422.996, "z": 784.438, "max": 0.05 },
     { "action": "assert", "label": "Dun Mandarr: the player sees the rose", "actor": "p", "metric": "nearby_gameobject_at_client", "entry": 395812, "equals": 1, "within_ms": 3000 },
     { "action": "use_item", "actor": "p", "item": 1303742, "spell": 1303742, "target_gameobject": 395812 },
     { "action": "assert", "label": "Dun Mandarr: the watered rose opens", "actor": "p", "metric": "loot_count", "item": 1303715, "equals": 1, "within_ms": 8000 },
@@ -166,6 +167,9 @@
     { "action": "assert", "label": "Dun Mandarr: the player gets one Spectral Rose", "actor": "p", "metric": "item_count", "item": 1303715, "equals": 3, "within_ms": 3000 },
     { "action": "assert", "label": "Dun Mandarr: the Ancient Tear is used up", "actor": "p", "metric": "item_count", "item": 1303742, "equals": 2, "within_ms": 3000 },
     { "action": "close_loot", "actor": "p" },
-    { "action": "assert", "label": "Dun Mandarr: the picked rose is gone", "actor": "p", "metric": "nearby_gameobject_at_client", "entry": 395812, "equals": 0, "within_ms": 5000 }
+    { "action": "assert", "label": "Dun Mandarr: the picked rose is gone", "actor": "p", "metric": "nearby_gameobject_at_client", "entry": 395812, "equals": 0, "within_ms": 5000 },
+    { "action": "use_item", "actor": "p", "item": 1303742, "spell": 1303742, "target_gameobject": 395812 },
+    { "action": "wait", "ms": 4000 },
+    { "action": "assert", "label": "Dun Mandarr: a second tear on the picked rose gives nothing", "actor": "p", "metric": "item_count", "item": 1303715, "equals": 3 }
   ]
 }
