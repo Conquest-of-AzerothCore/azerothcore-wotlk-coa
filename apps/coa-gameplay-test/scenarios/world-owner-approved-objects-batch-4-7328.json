@@ -1,0 +1,214 @@
+{
+  "schema": 1,
+  "name": "Owner-approved Runeforges, grounded Worldforged pickups, and Darnassus portal batch 4 (#7328, #10963, #9271, #4493)",
+  "contract": "rev_20261216_4476_coa_owner_approved_world_batch4.sql adds gameobject_template 2201001-2201003 for Portable Runeforges (#7328), spawns permanent Stormwind portal 195139 (guid 9020020) in Darnassus (#4493), lowers Prancefin Ring 6942038 onto server ground (-7493.1, -1808.5, -271.869) (#9271), and moves Plains Bolter 6940897 to LootCollector pin (-862.6, -2309.6, 53.642) (#10963). Expected: all 3 Portable Runeforges spawn on peaceful item use in Darnassus, the Darnassus Stormwind portal is active and grounded, and both pickups rest grounded and active at their updated coordinates.",
+  "timeout_ms": 120000,
+  "location": {
+    "map": 1,
+    "x": 9922.5,
+    "y": 2614.45,
+    "z": 1316.42,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    { "action": "add_item", "actor": "p", "item": 1777007 },
+    { "action": "add_item", "actor": "p", "item": 1777008 },
+    { "action": "add_item", "actor": "p", "item": 1777009 },
+    { "action": "use_item", "actor": "p", "item": 1777007, "spell": 399101, "destination": { "x": 9923.5, "y": 2614.45, "z": 1316.42 } },
+    { "action": "wait", "ms": 500 },
+    { "action": "use_item", "actor": "p", "item": 1777008, "spell": 399102, "destination": { "x": 9922.5, "y": 2615.45, "z": 1316.42 } },
+    { "action": "wait", "ms": 500 },
+    { "action": "use_item", "actor": "p", "item": 1777009, "spell": 399103, "destination": { "x": 9921.5, "y": 2614.45, "z": 1316.42 } },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "DISCRIMINATING: #7328 Portable Runeforge (Red) 2201001 spawns on item use",
+      "metric": "nearby_gameobject_count",
+      "entry": 2201001,
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "DISCRIMINATING: #7328 Portable Runeforge (Blue) 2201002 spawns on item use",
+      "metric": "nearby_gameobject_count",
+      "entry": 2201002,
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "DISCRIMINATING: #7328 Portable Runeforge (Green) 2201003 spawns on item use",
+      "metric": "nearby_gameobject_count",
+      "entry": 2201003,
+      "equals": 1,
+      "within_ms": 5000
+    },
+
+    { "action": "set_phase", "actor": "p", "value": 1 },
+    { "action": "wait", "ms": 3000 },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "DISCRIMINATING: #4493 permanent Portal to Stormwind (195139) stands in Darnassus",
+      "metric": "nearby_gameobject_count",
+      "entry": 195139,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "#4493 Portal 9020020 stands at its Darnassus coordinates",
+      "metric": "spawn_distance",
+      "spawn_type": "gameobject",
+      "guid": 9020020,
+      "x": 9923.9,
+      "y": 2614.45,
+      "z": 1316.42,
+      "max": 0.3
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "#4493 Portal 9020020 rests on Darnassus floor",
+      "metric": "spawn_ground_gap",
+      "spawn_type": "gameobject",
+      "guid": 9020020,
+      "min": -0.35,
+      "max": 0.35
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "#4493 Portal 9020020 passes placement verdict",
+      "metric": "spawn_placement",
+      "spawn_type": "gameobject",
+      "guid": 9020020,
+      "tolerance": 0.8,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "#4493 Portal 9020020 is active",
+      "metric": "spawn_active",
+      "spawn": 9020020,
+      "equals": 1
+    },
+
+    { "action": "teleport", "actor": "p", "map": 1, "x": -7491.5, "y": -1808.5, "z": -271.5, "o": 0 },
+    { "action": "wait", "ms": 3000 },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "DISCRIMINATING: #9271 Prancefin Ring 6942038 sits at grounded height instead of -189.603",
+      "metric": "spawn_distance",
+      "spawn_type": "gameobject",
+      "guid": 6942038,
+      "x": -7493.1,
+      "y": -1808.5,
+      "z": -271.869,
+      "max": 0.3
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "#9271 Prancefin Ring 6942038 rests on server ground",
+      "metric": "spawn_ground_gap",
+      "spawn_type": "gameobject",
+      "guid": 6942038,
+      "min": -0.35,
+      "max": 0.35
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "#9271 Prancefin Ring 6942038 passes placement verdict",
+      "metric": "spawn_placement",
+      "spawn_type": "gameobject",
+      "guid": 6942038,
+      "tolerance": 0.8,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "#9271 Prancefin Ring 6942038 is not submerged",
+      "metric": "spawn_submerged",
+      "spawn_type": "gameobject",
+      "guid": 6942038,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "#9271 Prancefin Ring 6942038 is active",
+      "metric": "spawn_active",
+      "spawn": 6942038,
+      "equals": 1
+    },
+
+    { "action": "teleport", "actor": "p", "map": 0, "x": -861.0, "y": -2309.6, "z": 54.0, "o": 0 },
+    { "action": "assert", "actor": "p", "label": "Arrived in Arathi Highlands", "metric": "map_id", "equals": 0, "within_ms": 10000 },
+    { "action": "wait", "ms": 3000 },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "DISCRIMINATING: #10963 Plains Bolter 6940897 stands at LootCollector pin (40.1, 30.4)",
+      "metric": "spawn_distance",
+      "spawn_type": "gameobject",
+      "guid": 6940897,
+      "x": -862.6,
+      "y": -2309.6,
+      "z": 53.642,
+      "max": 0.3
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "#10963 Plains Bolter 6940897 rests on server ground",
+      "metric": "spawn_ground_gap",
+      "spawn_type": "gameobject",
+      "guid": 6940897,
+      "min": -0.35,
+      "max": 0.35
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "#10963 Plains Bolter 6940897 passes placement verdict",
+      "metric": "spawn_placement",
+      "spawn_type": "gameobject",
+      "guid": 6940897,
+      "tolerance": 0.8,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "#10963 Plains Bolter 6940897 is not submerged",
+      "metric": "spawn_submerged",
+      "spawn_type": "gameobject",
+      "guid": 6940897,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "#10963 Plains Bolter 6940897 is active",
+      "metric": "spawn_active",
+      "spawn": 6940897,
+      "equals": 1
+    }
+  ]
+}
