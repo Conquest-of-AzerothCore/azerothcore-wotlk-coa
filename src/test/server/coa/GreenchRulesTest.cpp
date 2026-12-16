@@ -154,42 +154,29 @@ TEST(GreenchRules, RaidLockLeavesAMalformedListAlone)
     EXPECT_EQ(packet.size(), 4u);
 }
 
-TEST(GreenchRules, NextSlotIsTheNextFullHourDivisibleByTheInterval)
+TEST(GreenchRules, AGreenchNeverDefeatedLandsAtOnce)
 {
-    EXPECT_EQ(CoAGreench::NextSlot(LocalTime(15, 2, 59, 59), 3), LocalTime(15, 3, 0, 0));
-    EXPECT_EQ(CoAGreench::NextSlot(LocalTime(15, 3, 0, 0), 3), LocalTime(15, 6, 0, 0));
-    EXPECT_EQ(CoAGreench::NextSlot(LocalTime(15, 23, 30, 0), 3), LocalTime(16, 0, 0, 0));
+    time_t const now = LocalTime(15, 3, 0, 0);
+    EXPECT_EQ(CoAGreench::NextLanding(now, 0, 3600), now);
 }
 
-TEST(GreenchRules, CurrentSlotIsTheLastFullHourDivisibleByTheInterval)
+TEST(GreenchRules, TheNextGreenchLandsTheRespawnTimeAfterTheDefeat)
 {
-    EXPECT_EQ(CoAGreench::CurrentSlot(LocalTime(15, 2, 59, 59), 3), LocalTime(15, 0, 0, 0));
-    EXPECT_EQ(CoAGreench::CurrentSlot(LocalTime(15, 3, 0, 0), 3), LocalTime(15, 3, 0, 0));
-    EXPECT_EQ(CoAGreench::CurrentSlot(LocalTime(15, 0, 30, 0), 3), LocalTime(15, 0, 0, 0));
-    EXPECT_EQ(CoAGreench::CurrentSlot(LocalTime(15, 23, 30, 0), 3), LocalTime(15, 21, 0, 0));
+    time_t const now = LocalTime(15, 3, 10, 0);
+    EXPECT_EQ(CoAGreench::NextLanding(now, LocalTime(15, 3, 0, 0), 3600), LocalTime(15, 4, 0, 0));
+    EXPECT_EQ(CoAGreench::NextLanding(now, LocalTime(15, 1, 0, 0), 3600), LocalTime(15, 2, 0, 0));
 }
 
-TEST(GreenchRules, CurrentSlotNeverLiesInTheFuture)
+TEST(GreenchRules, ADefeatTimeInTheFutureWaitsNoLongerThanTheRespawnTime)
 {
-    for (int hour = 0; hour < 24; ++hour)
-        for (std::uint32_t interval : { 1u, 2u, 3u, 4u, 6u, 8u, 12u, 24u })
-            EXPECT_LE(CoAGreench::CurrentSlot(LocalTime(15, hour, 30, 0), interval), LocalTime(15, hour, 30, 0));
+    time_t const now = LocalTime(15, 3, 0, 0);
+    EXPECT_EQ(CoAGreench::NextLanding(now, LocalTime(16, 3, 0, 0), 3600), LocalTime(15, 4, 0, 0));
 }
 
-TEST(GreenchRules, LandingWindowOnlyCoversTheFirstSecondsAfterASlot)
+TEST(GreenchRules, AnnouncementComesTwentyMinutesBeforeTheLanding)
 {
-    time_t const slot = LocalTime(15, 3, 0, 0);
-    EXPECT_TRUE(CoAGreench::InLandingWindow(slot, slot, 60));
-    EXPECT_TRUE(CoAGreench::InLandingWindow(slot + 59, slot, 60));
-    EXPECT_FALSE(CoAGreench::InLandingWindow(slot + 60, slot, 60));
-    EXPECT_FALSE(CoAGreench::InLandingWindow(slot + 20 * 60, slot, 60));
-    EXPECT_FALSE(CoAGreench::InLandingWindow(slot - 1, slot, 60));
-}
-
-TEST(GreenchRules, AnnouncementComesTwentyMinutesBeforeTheSlot)
-{
-    time_t const slot = LocalTime(15, 6, 0, 0);
-    EXPECT_EQ(CoAGreench::AnnounceTime(slot, 20), LocalTime(15, 5, 40, 0));
+    time_t const landing = LocalTime(15, 6, 0, 0);
+    EXPECT_EQ(CoAGreench::AnnounceTime(landing, 20), LocalTime(15, 5, 40, 0));
 }
 
 TEST(GreenchRules, ScalingNeverGoesDown)
@@ -284,22 +271,12 @@ TEST(GreenchRules, TakenItemsAreSkipped)
     EXPECT_TRUE(CoAGreench::WithoutTaken(std::vector<int>{ 5 }, [](int item) { return item == 5; }).empty());
 }
 
-TEST(GreenchRules, ScheduledLandingNeedsTheConfigAndWinterVeil)
+TEST(GreenchRules, LandingNeedsTheConfigAndWinterVeil)
 {
-    EXPECT_TRUE(CoAGreench::MayLandOnSchedule(true, true));
-    EXPECT_FALSE(CoAGreench::MayLandOnSchedule(true, false));
-    EXPECT_FALSE(CoAGreench::MayLandOnSchedule(false, true));
-    EXPECT_FALSE(CoAGreench::MayLandOnSchedule(false, false));
-}
-
-TEST(GreenchRules, IntervalMustDivideTheDay)
-{
-    EXPECT_EQ(CoAGreench::ValidIntervalHours(3), 3u);
-    EXPECT_EQ(CoAGreench::ValidIntervalHours(8), 8u);
-    EXPECT_EQ(CoAGreench::ValidIntervalHours(24), 24u);
-    EXPECT_EQ(CoAGreench::ValidIntervalHours(5), 3u);
-    EXPECT_EQ(CoAGreench::ValidIntervalHours(0), 3u);
-    EXPECT_EQ(CoAGreench::ValidIntervalHours(48), 3u);
+    EXPECT_TRUE(CoAGreench::MayLand(true, true));
+    EXPECT_FALSE(CoAGreench::MayLand(true, false));
+    EXPECT_FALSE(CoAGreench::MayLand(false, true));
+    EXPECT_FALSE(CoAGreench::MayLand(false, false));
 }
 
 TEST(GreenchRules, TunePercentIsCapped)

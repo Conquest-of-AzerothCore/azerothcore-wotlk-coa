@@ -1,0 +1,347 @@
+{
+  "schema": 1,
+  "name": "Winter Veil Greench: when Winter Veil ends, a running fight is finished before he leaves",
+  "contract": "Pitho 12-16: when Winter Veil ends the Greench flies away, but not in the middle of a fight. A pull Greatfather Winter has already called still starts, the fight goes on to the end, and when it is lost he flies away instead of waiting for another pull. .greench tune enable 1 turns the landing on, since the test realm config does not set CoA.WinterVeilGreench.Enable.",
+  "timeout_ms": 180000,
+  "location": {
+    "map": 1,
+    "x": 6514.18,
+    "y": -3990.95,
+    "z": 658.42,
+    "o": 1.38
+  },
+  "players": [
+    {
+      "id": "p1",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "p2",
+      "race": 2,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p1",
+      "value": 1
+    },
+    {
+      "action": "set_phase",
+      "actor": "p2",
+      "value": 1
+    },
+    {
+      "action": "game_event",
+      "event": 2,
+      "active": false
+    },
+    {
+      "action": "console",
+      "command": ".greench despawn"
+    },
+    {
+      "action": "console",
+      "command": ".greench tune enable 1",
+      "restore": ".greench tune enable 0"
+    },
+    {
+      "action": "console",
+      "command": ".greench tune return 1",
+      "restore": ".greench tune return 0"
+    },
+    {
+      "action": "console",
+      "command": ".greench tune respawn 5",
+      "restore": ".greench tune respawn 0"
+    },
+    {
+      "action": "console",
+      "command": ".greench tune melee 0",
+      "restore": ".greench tune melee 100"
+    },
+    {
+      "action": "console",
+      "command": ".greench tune spells 0",
+      "restore": ".greench tune spells 100"
+    },
+    {
+      "action": "console",
+      "command": ".greench tune minplayers 1",
+      "restore": ".greench tune minplayers 0"
+    },
+    {
+      "action": "console",
+      "command": ".greench status",
+      "restore": ".greench despawn"
+    },
+    {
+      "action": "set_health",
+      "actor": "p1",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_health",
+      "actor": "p2",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "game_event",
+      "event": 2,
+      "active": true
+    },
+    {
+      "action": "assert",
+      "actor": "p1",
+      "label": "CONTROL: during Winter Veil the Greench lands",
+      "metric": "nearest_creature_distance",
+      "entry": 9426000,
+      "radius": 200,
+      "min": 0,
+      "within_ms": 20000
+    },
+    {
+      "action": "bind_nearby",
+      "actor": "p1",
+      "as": "greench",
+      "entry": 9426000,
+      "radius": 200
+    },
+    {
+      "action": "wait",
+      "label": "Let the Greench board his sleigh",
+      "ms": 1000
+    },
+    {
+      "action": "console",
+      "command": ".greench pull"
+    },
+    {
+      "action": "game_event",
+      "event": 2,
+      "active": false
+    },
+    {
+      "action": "assert",
+      "actor": "greench",
+      "label": "DISCRIMINATING: the pull Greatfather Winter called before Winter Veil ended still starts",
+      "metric": "combat",
+      "equals": 1,
+      "within_ms": 15000
+    },
+    {
+      "action": "wait",
+      "label": "The fight runs on after Winter Veil ended",
+      "ms": 15000
+    },
+    {
+      "action": "assert",
+      "actor": "greench",
+      "label": "DISCRIMINATING: a running fight is not cut off",
+      "metric": "combat",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "actor": "p1",
+      "label": "DISCRIMINATING: the Greench stays for the running fight",
+      "metric": "nearest_creature_distance",
+      "entry": 9426000,
+      "radius": 200,
+      "min": 0
+    },
+    {
+      "action": "relocate",
+      "actor": "p1",
+      "dx": 20
+    },
+    {
+      "action": "relocate",
+      "actor": "p2",
+      "dx": 20
+    },
+    {
+      "action": "relocate",
+      "actor": "p1",
+      "dx": 20
+    },
+    {
+      "action": "relocate",
+      "actor": "p2",
+      "dx": 20
+    },
+    {
+      "action": "relocate",
+      "actor": "p1",
+      "dx": 20
+    },
+    {
+      "action": "relocate",
+      "actor": "p2",
+      "dx": 20
+    },
+    {
+      "action": "relocate",
+      "actor": "p1",
+      "dx": 20
+    },
+    {
+      "action": "relocate",
+      "actor": "p2",
+      "dx": 20
+    },
+    {
+      "action": "relocate",
+      "actor": "p1",
+      "dx": 20
+    },
+    {
+      "action": "relocate",
+      "actor": "p2",
+      "dx": 20
+    },
+    {
+      "action": "relocate",
+      "actor": "p1",
+      "dx": 20
+    },
+    {
+      "action": "relocate",
+      "actor": "p2",
+      "dx": 20
+    },
+    {
+      "action": "relocate",
+      "actor": "p1",
+      "dx": 20
+    },
+    {
+      "action": "relocate",
+      "actor": "p2",
+      "dx": 20
+    },
+    {
+      "action": "relocate",
+      "actor": "p1",
+      "dx": 20
+    },
+    {
+      "action": "relocate",
+      "actor": "p2",
+      "dx": 20
+    },
+    {
+      "action": "assert",
+      "actor": "p1",
+      "label": "CONTROL: with the raid 160 yards away the fight ends",
+      "metric": "combat",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "relocate",
+      "actor": "p1",
+      "dx": -20
+    },
+    {
+      "action": "relocate",
+      "actor": "p2",
+      "dx": -20
+    },
+    {
+      "action": "relocate",
+      "actor": "p1",
+      "dx": -20
+    },
+    {
+      "action": "relocate",
+      "actor": "p2",
+      "dx": -20
+    },
+    {
+      "action": "relocate",
+      "actor": "p1",
+      "dx": -20
+    },
+    {
+      "action": "relocate",
+      "actor": "p2",
+      "dx": -20
+    },
+    {
+      "action": "relocate",
+      "actor": "p1",
+      "dx": -20
+    },
+    {
+      "action": "relocate",
+      "actor": "p2",
+      "dx": -20
+    },
+    {
+      "action": "relocate",
+      "actor": "p1",
+      "dx": -20
+    },
+    {
+      "action": "relocate",
+      "actor": "p2",
+      "dx": -20
+    },
+    {
+      "action": "relocate",
+      "actor": "p1",
+      "dx": -20
+    },
+    {
+      "action": "relocate",
+      "actor": "p2",
+      "dx": -20
+    },
+    {
+      "action": "relocate",
+      "actor": "p1",
+      "dx": -20
+    },
+    {
+      "action": "relocate",
+      "actor": "p2",
+      "dx": -20
+    },
+    {
+      "action": "relocate",
+      "actor": "p1",
+      "dx": -20
+    },
+    {
+      "action": "relocate",
+      "actor": "p2",
+      "dx": -20
+    },
+    {
+      "action": "assert",
+      "actor": "p1",
+      "label": "DISCRIMINATING: after the lost fight he flies away instead of waiting for another pull",
+      "metric": "nearest_creature_distance",
+      "entry": 9426000,
+      "radius": 200,
+      "equals": -1,
+      "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "actor": "p1",
+      "label": "CONTROL: the creatures cleared from the lake are back once he has left",
+      "metric": "nearby_creature_count",
+      "entry": 7524,
+      "equals": 1,
+      "within_ms": 20000
+    }
+  ]
+}

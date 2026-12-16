@@ -1,0 +1,152 @@
+{
+  "schema": 1,
+  "name": "Winter Veil Greench: the end of Winter Veil sends away only the Greench present then",
+  "contract": "Pitho 12-16 with CodeRabbit on #15981: when Winter Veil ends, the Greench in Winterspring at that moment flies away, also one a GM started while automatic landings are off. A Greench a GM starts after Winter Veil has ended stays.",
+  "timeout_ms": 180000,
+  "location": {
+    "map": 1,
+    "x": 6514.18,
+    "y": -3990.95,
+    "z": 658.42,
+    "o": 1.38
+  },
+  "players": [
+    {
+      "id": "p1",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p1",
+      "value": 1
+    },
+    {
+      "action": "game_event",
+      "event": 2,
+      "active": false
+    },
+    {
+      "action": "console",
+      "command": ".greench despawn"
+    },
+    {
+      "action": "console",
+      "command": ".greench tune respawn 5",
+      "restore": ".greench tune respawn 0"
+    },
+    {
+      "action": "console",
+      "command": ".greench status",
+      "restore": ".greench despawn"
+    },
+    {
+      "action": "game_event",
+      "event": 2,
+      "active": true
+    },
+    {
+      "action": "console",
+      "command": ".greench start"
+    },
+    {
+      "action": "assert",
+      "actor": "p1",
+      "label": "CONTROL: a GM starts the Greench during Winter Veil while automatic landings are off",
+      "metric": "nearest_creature_distance",
+      "entry": 9426000,
+      "radius": 200,
+      "min": 0,
+      "within_ms": 5000
+    },
+    {
+      "action": "game_event",
+      "event": 2,
+      "active": false
+    },
+    {
+      "action": "assert",
+      "actor": "p1",
+      "label": "DISCRIMINATING: when Winter Veil ends that Greench leaves too",
+      "metric": "nearest_creature_distance",
+      "entry": 9426000,
+      "radius": 200,
+      "equals": -1,
+      "within_ms": 25000
+    },
+    {
+      "action": "console",
+      "command": ".greench tune enable 1",
+      "restore": ".greench tune enable 0"
+    },
+    {
+      "action": "console",
+      "command": ".greench tune return 600",
+      "restore": ".greench tune return 0"
+    },
+    {
+      "action": "game_event",
+      "event": 2,
+      "active": true
+    },
+    {
+      "action": "wait",
+      "label": "A landing, if one is due, happens",
+      "ms": 12000
+    },
+    {
+      "action": "console",
+      "command": ".greench despawn"
+    },
+    {
+      "action": "wait",
+      "label": "A landing check runs with no Greench present",
+      "ms": 11000
+    },
+    {
+      "action": "assert",
+      "actor": "p1",
+      "label": "CONTROL: no Greench is there before Winter Veil ends",
+      "metric": "nearest_creature_distance",
+      "entry": 9426000,
+      "radius": 200,
+      "equals": -1
+    },
+    {
+      "action": "game_event",
+      "event": 2,
+      "active": false
+    },
+    {
+      "action": "console",
+      "command": ".greench start"
+    },
+    {
+      "action": "assert",
+      "actor": "p1",
+      "label": "CONTROL: a GM starts the Greench right after Winter Veil ended",
+      "metric": "nearest_creature_distance",
+      "entry": 9426000,
+      "radius": 200,
+      "min": 0,
+      "within_ms": 5000
+    },
+    {
+      "action": "wait",
+      "label": "Several landing checks pass",
+      "ms": 25000
+    },
+    {
+      "action": "assert",
+      "actor": "p1",
+      "label": "DISCRIMINATING: a Greench started after Winter Veil ended is not sent away",
+      "metric": "nearest_creature_distance",
+      "entry": 9426000,
+      "radius": 200,
+      "min": 0
+    }
+  ]
+}

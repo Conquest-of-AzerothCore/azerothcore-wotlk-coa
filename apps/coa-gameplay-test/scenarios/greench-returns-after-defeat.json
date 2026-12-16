@@ -1,0 +1,218 @@
+{
+  "schema": 1,
+  "name": "Winter Veil Greench: always there during Winter Veil, back an hour after a defeat",
+  "contract": "Pitho 12-16: during Winter Veil the Greench is always in Winterspring. After a defeat he lands again CoA.WinterVeilGreench.RespawnMinutes (60) later, and that time is kept across restarts. When Winter Veil ends he flies off on his sleigh once no fight with him is running. The scenario shortens the respawn time to 40 seconds with .greench tune return. .greench tune enable 1 turns the landing on, since the test realm config does not set CoA.WinterVeilGreench.Enable.",
+  "timeout_ms": 240000,
+  "location": {
+    "map": 1,
+    "x": 6514.18,
+    "y": -3990.95,
+    "z": 658.42,
+    "o": 1.38
+  },
+  "players": [
+    {
+      "id": "p1",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p1",
+      "value": 1
+    },
+    {
+      "action": "game_event",
+      "event": 2,
+      "active": false
+    },
+    {
+      "action": "console",
+      "command": ".greench despawn"
+    },
+    {
+      "action": "console",
+      "command": ".greench tune enable 1",
+      "restore": ".greench tune enable 0"
+    },
+    {
+      "action": "console",
+      "command": ".greench tune return 1",
+      "restore": ".greench tune return 0"
+    },
+    {
+      "action": "console",
+      "command": ".greench tune respawn 5",
+      "restore": ".greench tune respawn 0"
+    },
+    {
+      "action": "console",
+      "command": ".greench tune melee 0",
+      "restore": ".greench tune melee 100"
+    },
+    {
+      "action": "console",
+      "command": ".greench tune spells 0",
+      "restore": ".greench tune spells 100"
+    },
+    {
+      "action": "console",
+      "command": ".greench tune minplayers 1",
+      "restore": ".greench tune minplayers 0"
+    },
+    {
+      "action": "console",
+      "command": ".greench status",
+      "restore": ".greench despawn"
+    },
+    {
+      "action": "set_health",
+      "actor": "p1",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "assert",
+      "actor": "p1",
+      "label": "CONTROL: before Winter Veil starts no Greench is there",
+      "metric": "nearest_creature_distance",
+      "entry": 9426000,
+      "radius": 200,
+      "equals": -1
+    },
+    {
+      "action": "game_event",
+      "event": 2,
+      "active": true
+    },
+    {
+      "action": "assert",
+      "actor": "p1",
+      "label": "DISCRIMINATING: once Winter Veil runs the Greench lands without a GM start",
+      "metric": "nearest_creature_distance",
+      "entry": 9426000,
+      "radius": 200,
+      "min": 0,
+      "within_ms": 20000
+    },
+    {
+      "action": "bind_nearby",
+      "actor": "p1",
+      "as": "greench",
+      "entry": 9426000,
+      "radius": 200
+    },
+    {
+      "action": "console",
+      "command": ".greench pull"
+    },
+    {
+      "action": "assert",
+      "actor": "greench",
+      "label": "CONTROL: the Greench pulls the player in",
+      "metric": "combat",
+      "equals": 1,
+      "within_ms": 15000
+    },
+    {
+      "action": "console",
+      "command": ".greench tune return 40"
+    },
+    {
+      "action": "console",
+      "command": ".greench surrender"
+    },
+    {
+      "action": "assert",
+      "actor": "greench",
+      "label": "CONTROL: the surrender ends the fight",
+      "metric": "combat",
+      "equals": 0,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "actor": "p1",
+      "label": "CONTROL: the defeated Greench leaves",
+      "metric": "nearest_creature_distance",
+      "entry": 9426000,
+      "radius": 200,
+      "equals": -1,
+      "within_ms": 25000
+    },
+    {
+      "action": "wait",
+      "label": "Part of the 40-second respawn time passes",
+      "ms": 8000
+    },
+    {
+      "action": "assert",
+      "actor": "p1",
+      "label": "DISCRIMINATING: he does not land again straight after his defeat",
+      "metric": "nearest_creature_distance",
+      "entry": 9426000,
+      "radius": 200,
+      "equals": -1
+    },
+    {
+      "action": "assert",
+      "actor": "p1",
+      "label": "DISCRIMINATING: he lands again once the respawn time after the defeat has passed",
+      "metric": "nearest_creature_distance",
+      "entry": 9426000,
+      "radius": 200,
+      "min": 0,
+      "within_ms": 45000
+    },
+    {
+      "action": "game_event",
+      "event": 2,
+      "active": false
+    },
+    {
+      "action": "assert",
+      "actor": "p1",
+      "label": "DISCRIMINATING: when Winter Veil ends the Greench leaves",
+      "metric": "nearest_creature_distance",
+      "entry": 9426000,
+      "radius": 200,
+      "equals": -1,
+      "within_ms": 25000
+    },
+    {
+      "action": "assert",
+      "actor": "p1",
+      "label": "DISCRIMINATING: his sleigh flies off instead of vanishing on the spot",
+      "metric": "nearest_creature_distance",
+      "entry": 9426015,
+      "radius": 200,
+      "min": 0
+    },
+    {
+      "action": "assert",
+      "actor": "p1",
+      "label": "DISCRIMINATING: Greatfather Winter leaves with him",
+      "metric": "nearby_creature_count",
+      "entry": 9426001,
+      "equals": 0,
+      "within_ms": 5000
+    },
+    {
+      "action": "wait",
+      "label": "Longer than the respawn time",
+      "ms": 45000
+    },
+    {
+      "action": "assert",
+      "actor": "p1",
+      "label": "DISCRIMINATING: outside Winter Veil he does not land again",
+      "metric": "nearest_creature_distance",
+      "entry": 9426000,
+      "radius": 200,
+      "equals": -1
+    }
+  ]
+}

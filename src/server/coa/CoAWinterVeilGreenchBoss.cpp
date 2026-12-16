@@ -1,6 +1,7 @@
 /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
 
 #include "CoAWinterVeilGreench.h"
+#include "Chat.h"
 #include "Containers.h"
 #include "CreatureScript.h"
 #include "GameObject.h"
@@ -41,7 +42,6 @@ enum Events : uint32
     EVENT_WIPE_CHECK,
     EVENT_GIFT_WRAP,
     EVENT_AVALANCHE,
-    EVENT_IDLE_DESPAWN,
     EVENT_NEXT_WAVE,
     EVENT_WAVE_CHECK,
 };
@@ -156,7 +156,6 @@ struct boss_winter_veil_greench : public ScriptedAI
         _tantrumSecond = false;
         _settings = LoadSettings();
         ApplyMaxHealth(_settings.baseHealth, true);
-        _events.ScheduleEvent(EVENT_IDLE_DESPAWN, Minutes(_settings.despawnMinutes));
     }
 
     void JustEngagedWith(Unit*) override
@@ -217,17 +216,18 @@ struct boss_winter_veil_greench : public ScriptedAI
         _boardPending = true;
         _pullAllowed = false;
         _autoPullTimer = 0;
+        _pullCalled = false;
         ScriptedAI::EnterEvadeMode(why);
         _events.Reset();
         _participants.Reset();
         _tantrumFirst = false;
         _tantrumSecond = false;
         ApplyMaxHealth(_settings.baseHealth, true);
-        _events.ScheduleEvent(EVENT_IDLE_DESPAWN, Minutes(_settings.despawnMinutes));
     }
 
     void JustDied(Unit*) override
     {
+        RecordDefeat();
         EndCombatLog(true);
         if (Creature* sleigh = ObjectAccessor::GetCreature(*me, _sleighGuid))
             sleigh->AI()->DoAction(ACTION_RESET);
@@ -330,12 +330,19 @@ struct boss_winter_veil_greench : public ScriptedAI
             case ACTION_DESPAWN:
                 DespawnAll();
                 break;
+            case ACTION_FLY_AWAY:
+                _leaving = true;
+                break;
+            case ACTION_STAY:
+                _leaving = false;
+                break;
             case ACTION_ALLOW_PULL:
                 _pullAllowed = true;
                 if (_phase == PHASE_PATROL)
                 {
                     me->SetImmuneToPC(false);
                     _autoPullTimer = AUTO_PULL_MS;
+                    _pullCalled = true;
                 }
                 break;
             case ACTION_REINDEER_FREED:
@@ -412,6 +419,11 @@ struct boss_winter_veil_greench : public ScriptedAI
 
         if (!me->IsInCombat())
         {
+            if (_leaving && !_pullCalled)
+            {
+                FlyAway();
+                return;
+            }
             if (_boardPending && !me->HasUnitState(UNIT_STATE_EVADE))
             {
                 if (_boardRetryTimer <= diff)
@@ -424,6 +436,7 @@ struct boss_winter_veil_greench : public ScriptedAI
                 if (_autoPullTimer <= diff)
                 {
                     _autoPullTimer = AUTO_PULL_RETRY_MS;
+                    _pullCalled = false;
                     for (Player* player : ArenaPlayers())
                     {
                         me->EngageWithTarget(player);
@@ -436,11 +449,6 @@ struct boss_winter_veil_greench : public ScriptedAI
                 else
                     _autoPullTimer -= diff;
             }
-            if (_engaged)
-                return;
-            _events.Update(diff);
-            if (_events.ExecuteEvent() == EVENT_IDLE_DESPAWN)
-                DespawnAll();
             return;
         }
 
@@ -804,6 +812,7 @@ private:
 
         ClearRaidAuras();
         me->CombatStop(true);
+        RecordDefeat();
         EndCombatLog(true);
         GrantRewards(me, _participants);
         _summons.DespawnAll();
@@ -857,6 +866,20 @@ private:
         ReleaseArenaSpawns();
         DespawnLooseObjects();
         me->DespawnOrUnsummon();
+    }
+
+    void FlyAway()
+    {
+        if (!ObjectAccessor::GetCreature(*me, _sleighGuid))
+            Board();
+        if (Creature* sleigh = ObjectAccessor::GetCreature(*me, _sleighGuid))
+        {
+            _summons.Despawn(sleigh);
+            sleigh->AI()->DoAction(ACTION_FLY_AWAY);
+        }
+        _sleighGuid.Clear();
+        ChatHandler(nullptr).SendWorldText("The Abominable Greench has flown away from Winterspring!");
+        DespawnAll();
     }
 
     void ReleaseFlopRoot()
@@ -1130,11 +1153,13 @@ private:
     bool _waveCleared = true;
     bool _pullAllowed = false;
     uint32 _autoPullTimer = 0;
+    bool _pullCalled = false;
     bool _boardPending = false;
     uint32 _boardRetryTimer = 0;
     bool _inSleigh = false;
     bool _flopRooted = false;
     uint32 _clearTimer = 0;
+    bool _leaving = false;
     uint32 _phase = PHASE_PATROL;
     bool _arenaSpawned = false;
     bool _engaged = false;
