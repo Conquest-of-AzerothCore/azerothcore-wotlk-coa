@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "Winter Veil Greench: presents give gear for the opener's role and main stat",
-  "contract": "Design (christmas_models/design.md, Pitho 12-12): Greench's Returned Present (9426001) always gives two different Mythic 0 items the opener's class can use (CanUseItem, weapon/armor skill known, armor with wearable stats), with no best-armor-type limit. A spec is a tank when its ChrSpecs primary stats list Stamina; items with defense, dodge, parry, block rating or block value never go to other specs. The spec's main stat (its first listed attribute, never Stamina) has priority, then a shared stat, then anything usable; among those, a tank gets the items with tank stats first. Black Knight (ChrSpecs 97: Agility, Stamina) is a tank whose main stat is Agility, because Agility gives attack power and parry and attack power gives a Witch Hunter more health, so it gets Agility tank gear; a Venom Venomancer (54: Intellect) gets Intellect gear and never tank gear; a character without a specialization still gets two usable items from every present.",
+  "contract": "Design (christmas_models/design.md, Pitho 12-12): Greench's Returned Present (9426001) always gives two different Mythic 0 items the opener's class can use (CanUseItem, weapon/armor skill known, armor with wearable stats), with no best-armor-type limit. A spec is a tank when its ChrSpecs primary stats list Stamina; items with defense, dodge, parry, block rating or block value never go to other specs. The spec's main stat (its first listed attribute, never Stamina) has priority, then a shared stat, then anything usable; among those, a tank gets the items with tank stats first. Black Knight (ChrSpecs 97: Agility, Stamina) is a tank whose main stat is Agility, because Agility gives attack power and parry and attack power gives a Witch Hunter more health, so it gets Agility tank gear; a Venom Venomancer (54: Intellect) gets Intellect gear and never tank gear; a character without a specialization still gets two usable items from every present. The fixtures own the unique Winter Veil vanity from the present (vanity_ownership starter items), so the present never drops it and collecting all loot cannot stall on a unique item; only Mythic 0 pool items are counted.",
   "timeout_ms": 180000,
   "location": {
     "map": 0,
@@ -457,5 +457,18 @@
       "tank_stats": true,
       "equals": 0
     }
-  ]
+  ],
+  "vanity_ownership": {
+    "unlock_all": false,
+    "starter_items": [
+      499187,
+      499188,
+      499189,
+      499190,
+      499191,
+      499192,
+      499679,
+      6300518
+    ]
+  }
 }

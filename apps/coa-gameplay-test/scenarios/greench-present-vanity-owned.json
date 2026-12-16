@@ -1,0 +1,151 @@
+{
+  "schema": 1,
+  "name": "Winter Veil Greench: a present never drops vanity the account already owns",
+  "contract": "Design (Pitho 12-15): Greench's Returned Present (9426001) never drops a vanity item that the opener's account already owns in its Vanity collection, even when the mount or pet it teaches is not learned (both characters here have the Rudolthorn mount spells unlearned). Rudolthorn's Reins (173178, 5%) stands in for the Winter Veil vanity items: with the Reins in the account's collection the present never holds them; an account without them still gets them about one present in twenty.",
+  "timeout_ms": 120000,
+  "location": {
+    "map": 0,
+    "x": -8914.0,
+    "y": -133.0,
+    "z": 80.6
+  },
+  "vanity_ownership": {
+    "unlock_all": false,
+    "starter_items": [
+      173178
+    ]
+  },
+  "players": [
+    {
+      "id": "owner",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "fresh",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let level scaling settle",
+      "ms": 3000
+    },
+    {
+      "action": "forget_vanity",
+      "actor": "fresh",
+      "item": 173178
+    },
+    {
+      "action": "unlearn",
+      "actor": "owner",
+      "spell": 953674
+    },
+    {
+      "action": "unlearn",
+      "actor": "owner",
+      "spell": 953675
+    },
+    {
+      "action": "unlearn",
+      "actor": "owner",
+      "spell": 953676
+    },
+    {
+      "action": "unlearn",
+      "actor": "owner",
+      "spell": 953677
+    },
+    {
+      "action": "unlearn",
+      "actor": "owner",
+      "spell": 953678
+    },
+    {
+      "action": "unlearn",
+      "actor": "fresh",
+      "spell": 953674
+    },
+    {
+      "action": "unlearn",
+      "actor": "fresh",
+      "spell": 953675
+    },
+    {
+      "action": "unlearn",
+      "actor": "fresh",
+      "spell": 953676
+    },
+    {
+      "action": "unlearn",
+      "actor": "fresh",
+      "spell": 953677
+    },
+    {
+      "action": "unlearn",
+      "actor": "fresh",
+      "spell": 953678
+    },
+    {
+      "action": "assert",
+      "actor": "owner",
+      "label": "CONTROL: the owner has not learned the Rudolthorn mount",
+      "metric": "knows_spell",
+      "spell": 953674,
+      "equals": 0
+    },
+    {
+      "action": "add_item",
+      "actor": "owner",
+      "item": 9426001,
+      "count": 1
+    },
+    {
+      "action": "add_item",
+      "actor": "fresh",
+      "item": 9426001,
+      "count": 1
+    },
+    {
+      "action": "assert",
+      "actor": "owner",
+      "label": "CONTROL: the owner's account has Rudolthorn's Reins in its Vanity collection",
+      "metric": "vanity_owned",
+      "item": 173178,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "actor": "fresh",
+      "label": "CONTROL: the other account does not",
+      "metric": "vanity_owned",
+      "item": 173178,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "actor": "fresh",
+      "label": "CONTROL: without the Reins in the collection, about one present in twenty holds them",
+      "metric": "item_loot_item_rate",
+      "entry": 9426001,
+      "item": 173178,
+      "in_container": true,
+      "min": 3,
+      "max": 7
+    },
+    {
+      "action": "assert",
+      "actor": "owner",
+      "label": "DISCRIMINATING: with the Reins in the collection, the present never holds them",
+      "metric": "item_loot_item_rate",
+      "entry": 9426001,
+      "item": 173178,
+      "in_container": true,
+      "equals": 0
+    }
+  ]
+}

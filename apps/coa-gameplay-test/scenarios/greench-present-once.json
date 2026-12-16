@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "Winter Veil Greench: a learned Rudolthorn's Reins or Little Greench never drops from a present again",
-  "contract": "Design (Pitho 12-13): Greench's Returned Present (9426001) has a 5% chance at Rudolthorn's Reins (173178, teaches mount 953674) and 20% at Little Greench (9426002, teaches companion 9426014). Once a character has learned the mount or the pet, the present never drops that item for them again. Carrying the item without learning it does not block it. Over 10000 fills from a present in the opener's bags the rates are about 5% and 20%, and 0% after learning.",
+  "contract": "Design (Pitho 12-13): Greench's Returned Present (9426001) has a 5% chance at Rudolthorn's Reins (173178, teaches mount 953674) and 20% at Little Greench (9426002, teaches companion 9426014). Once a character has learned the mount or the pet, the present never drops that item for them again. Carrying an unlearned Little Greench does not block it. Vanity the account owns is covered by greench-present-vanity-owned. Over 10000 fills from a present in the opener's bags the rates are about 5% and 20%, and 0% after learning.",
   "timeout_ms": 120000,
   "location": {
     "map": 0,
@@ -96,25 +96,8 @@
     {
       "action": "add_item",
       "actor": "carrier",
-      "item": 173178,
-      "count": 1
-    },
-    {
-      "action": "add_item",
-      "actor": "carrier",
       "item": 9426002,
       "count": 1
-    },
-    {
-      "action": "assert",
-      "actor": "carrier",
-      "label": "CONTROL: carrying unlearned Reins does not stop them dropping",
-      "metric": "item_loot_item_rate",
-      "entry": 9426001,
-      "item": 173178,
-      "in_container": true,
-      "min": 3,
-      "max": 7
     },
     {
       "action": "assert",
