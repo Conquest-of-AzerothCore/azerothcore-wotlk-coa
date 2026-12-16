@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "High-Risk: the twenty items that say Requires High-Risk need it",
-  "contract": "Twenty High-Risk materials say Requires High-Risk: sixteen that are refined at a station and four that are used on an Intangible Rose, Carnivorous Clam, Lava Bloom or Ravenous Scourgethorn. Without High-Risk (1004019) every one of them is refused with SPELL_FAILED_CANT_DO_THAT_RIGHT_NOW (173), also next to its station, and nothing is used up. In High-Risk the refusal is gone: away from its station a material only lacks the spell focus (102), and the Altar of Bones and the Lava Bloom work.",
+  "contract": "Twenty High-Risk materials say Requires High-Risk: sixteen that are refined at a station and four that are used on an Intangible Rose, Carnivorous Clam, Lava Bloom or Ravenous Scourgethorn. Without High-Risk (1004019) every one of them is refused with SPELL_FAILED_CANT_DO_THAT_RIGHT_NOW (173), also next to its station, and nothing is used up. In High-Risk the refusal is gone: away from its station a material only lacks the spell focus (102), a material for a world object used without one has a bad target (12), and the Altar of Bones and the Lava Bloom work.",
   "timeout_ms": 180000,
   "players": [
     {
@@ -103,13 +103,13 @@
     { "action": "use_item", "actor": "p", "item": 1303737, "spell": 1979743 },
     { "action": "assert", "label": "In High-Risk, Void Idol only lacks its refinery", "actor": "p", "metric": "cast_failure", "spell": 1979743, "equals": 102, "within_ms": 1000 },
     { "action": "use_item", "actor": "p", "item": 1303739, "spell": 1303739 },
-    { "action": "assert", "label": "In High-Risk, Arkkoran Chum only lacks its object", "actor": "p", "metric": "cast_failure", "spell": 1303739, "max": 172, "within_ms": 1000 },
+    { "action": "assert", "label": "In High-Risk, Arkkoran Chum only lacks its object", "actor": "p", "metric": "cast_failure", "spell": 1303739, "equals": 12, "within_ms": 1000 },
     { "action": "use_item", "actor": "p", "item": 1303740, "spell": 1303740 },
-    { "action": "assert", "label": "In High-Risk, Fatty Blubber only lacks its object", "actor": "p", "metric": "cast_failure", "spell": 1303740, "max": 172, "within_ms": 1000 },
+    { "action": "assert", "label": "In High-Risk, Fatty Blubber only lacks its object", "actor": "p", "metric": "cast_failure", "spell": 1303740, "equals": 12, "within_ms": 1000 },
     { "action": "use_item", "actor": "p", "item": 1303741, "spell": 1303741 },
-    { "action": "assert", "label": "In High-Risk, Scarlet Human Flesh only lacks its object", "actor": "p", "metric": "cast_failure", "spell": 1303741, "max": 172, "within_ms": 1000 },
+    { "action": "assert", "label": "In High-Risk, Scarlet Human Flesh only lacks its object", "actor": "p", "metric": "cast_failure", "spell": 1303741, "equals": 12, "within_ms": 1000 },
     { "action": "use_item", "actor": "p", "item": 1303742, "spell": 1303742 },
-    { "action": "assert", "label": "In High-Risk, Ancient Tear only lacks its object", "actor": "p", "metric": "cast_failure", "spell": 1303742, "max": 172, "within_ms": 1000 },
+    { "action": "assert", "label": "In High-Risk, Ancient Tear only lacks its object", "actor": "p", "metric": "cast_failure", "spell": 1303742, "equals": 12, "within_ms": 1000 },
     { "action": "use_item", "actor": "q", "item": 1303744, "spell": 1979735 },
     { "action": "assert", "label": "In High-Risk, Plagued Leather only lacks its refinery", "actor": "q", "metric": "cast_failure", "spell": 1979735, "equals": 102, "within_ms": 1000 },
     { "action": "use_item", "actor": "q", "item": 1303745, "spell": 1979751 },
