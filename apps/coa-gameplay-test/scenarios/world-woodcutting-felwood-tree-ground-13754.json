@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "name": "Felwood Tree 8000830 stands on the ground and is active (#13754)",
+  "contract": "#13754 reported a Felwood woodcutting tree clipped under the ground. Spawn 8000830 (entry 244633) lay 11.71 yd underground at z 347.638; rev_20261216_14174_coa_woodcutting_trees_batch2.sql raises it to the server ground height (359.344). Expected: the tree sits at its coordinates on the ground, unsubmerged and active.",
+  "timeout_ms": 60000,
+  "location": {
+    "map": 1,
+    "x": 5548.46,
+    "y": -586.849,
+    "z": 359.844,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 12,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "spawn 8000830 is at its grounded coordinates",
+      "metric": "spawn_distance",
+      "x": 5549.46,
+      "y": -586.849,
+      "z": 359.344,
+      "max": 0.3,
+      "guid": 8000830,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "DISCRIMINATING: Felwood Tree 8000830 rests on server ground instead of 11.71 yd under it",
+      "metric": "spawn_ground_gap",
+      "min": -0.35,
+      "max": 0.35,
+      "guid": 8000830,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "spawn 8000830 is grounded within 0.8 yd",
+      "metric": "spawn_placement",
+      "tolerance": 0.8,
+      "equals": 0,
+      "guid": 8000830,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "spawn 8000830 is not submerged",
+      "metric": "spawn_submerged",
+      "equals": 0,
+      "guid": 8000830,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "spawn 8000830 is active in world",
+      "metric": "spawn_active",
+      "spawn": 8000830,
+      "equals": 1
+    }
+  ]
+}
