@@ -1,0 +1,119 @@
+{
+  "schema": 1,
+  "name": "Winter Veil Greench: Heart Shrink deals damage for every stack",
+  "contract": "Pitho 12-15: players ignored Heart Shrink (9426002), so each stack now also deals 2% of max health as Physical damage every 2 seconds until the player reaches a Winter Veil tree; the Greench adds a stack every 10 seconds. The damage follows .greench tune spells like his other spells. The stacks are set as a fixture so the tick can be read per stack count.",
+  "timeout_ms": 60000,
+  "location": {
+    "map": 0,
+    "x": -8914.0,
+    "y": -133.0,
+    "z": 80.6
+  },
+  "players": [
+    {
+      "id": "p1",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_health",
+      "actor": "p1",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_aura",
+      "actor": "p1",
+      "spell": 9426002,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "actor": "p1",
+      "label": "DISCRIMINATING: Heart Shrink hurts: a tick lands within 2 seconds",
+      "metric": "spell_damage_count",
+      "min": 1,
+      "within_ms": 3000,
+      "spell": 9426002,
+      "periodic": true,
+      "critical": false,
+      "target": "p1"
+    },
+    {
+      "action": "assert",
+      "actor": "p1",
+      "label": "DISCRIMINATING: with one stack a noncritical tick takes 2% of a 1,000,000-health player",
+      "metric": "spell_damage_max",
+      "min": 19900,
+      "max": 20000,
+      "spell": 9426002,
+      "periodic": true,
+      "critical": false,
+      "target": "p1"
+    },
+    {
+      "action": "set_health",
+      "actor": "p1",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_aura",
+      "actor": "p1",
+      "spell": 9426002,
+      "stacks": 3
+    },
+    {
+      "action": "assert",
+      "actor": "p1",
+      "label": "DISCRIMINATING: with three stacks a noncritical tick takes 6%",
+      "metric": "spell_damage_max",
+      "min": 59900,
+      "max": 60000,
+      "within_ms": 3000,
+      "spell": 9426002,
+      "periodic": true,
+      "critical": false,
+      "target": "p1"
+    },
+    {
+      "action": "set_aura",
+      "actor": "p1",
+      "spell": 9426002,
+      "stacks": 0
+    },
+    {
+      "action": "set_health",
+      "actor": "p1",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "console",
+      "command": ".greench tune spells 75",
+      "restore": ".greench tune spells 100"
+    },
+    {
+      "action": "set_aura",
+      "actor": "p1",
+      "spell": 9426002,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "actor": "p1",
+      "label": "DISCRIMINATING: the tick follows the Greench spell damage tuning exactly: at 75% one stack takes 1.5%",
+      "metric": "spell_damage_min",
+      "min": 14900,
+      "max": 15000,
+      "within_ms": 3000,
+      "spell": 9426002,
+      "periodic": true,
+      "critical": false,
+      "target": "p1"
+    }
+  ]
+}

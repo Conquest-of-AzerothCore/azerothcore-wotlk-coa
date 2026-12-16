@@ -129,8 +129,8 @@ constexpr uint32 LOCKOUT_MAP = 892;
 struct Settings
 {
     bool enabled = false;
-    uint32 baseHealth = 21177750;
-    uint32 healthPerExtraPlayer = 1270665;
+    uint32 baseHealth = 18001088;
+    uint32 healthPerExtraPlayer = 1080065;
     uint32 minPlayers = CoAGreench::MinParticipants;
     uint32 warningMinutes = 20;
     uint32 intervalHours = 3;
@@ -184,8 +184,8 @@ inline Settings LoadSettings()
 {
     Settings s;
     s.enabled = sConfigMgr->GetOption<bool>("CoA.WinterVeilGreench.Enable", false);
-    s.baseHealth = std::max<uint32>(1, sConfigMgr->GetOption<uint32>("CoA.WinterVeilGreench.BaseHealth", 21177750));
-    s.healthPerExtraPlayer = sConfigMgr->GetOption<uint32>("CoA.WinterVeilGreench.HealthPerExtraPlayer", 1270665);
+    s.baseHealth = std::max<uint32>(1, sConfigMgr->GetOption<uint32>("CoA.WinterVeilGreench.BaseHealth", 18001088));
+    s.healthPerExtraPlayer = sConfigMgr->GetOption<uint32>("CoA.WinterVeilGreench.HealthPerExtraPlayer", 1080065);
     s.minPlayers = std::max<uint32>(1, sConfigMgr->GetOption<uint32>("CoA.WinterVeilGreench.MinPlayers", CoAGreench::MinParticipants));
     if (MinPlayersOverride())
         s.minPlayers = MinPlayersOverride();

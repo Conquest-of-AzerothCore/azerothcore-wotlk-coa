@@ -1585,9 +1585,9 @@ CoA.Ping.MaxPointDistance = 300
 # GMs can always start him with .greench start.
 CoA.WinterVeilGreench.Enable = 1
 # BaseHealth: the Greench's health for up to MinPlayers players.
-CoA.WinterVeilGreench.BaseHealth = 21177750
+CoA.WinterVeilGreench.BaseHealth = 18001088
 # HealthPerExtraPlayer: extra health for each player above MinPlayers.
-CoA.WinterVeilGreench.HealthPerExtraPlayer = 1270665
+CoA.WinterVeilGreench.HealthPerExtraPlayer = 1080065
 # MinPlayers: the fight is tuned for at least this many players and never scales below it.
 CoA.WinterVeilGreench.MinPlayers = 10
 # WarningMinutes: minutes before the landing that the server-wide announcement goes out.
