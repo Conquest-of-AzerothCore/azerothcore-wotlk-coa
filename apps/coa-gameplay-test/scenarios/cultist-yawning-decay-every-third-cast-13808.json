@@ -1,0 +1,110 @@
+{
+  "schema": 1,
+  "name": "Yawning Decay empowers every third Horrorbolt after the first bonus (#13808)",
+  "contract": [
+    "Tooltip of Yawning Decay 706909: 'Every 3rd Horrorbolt cast causes your next successful Horrorbolt to deal an",
+    "additional 50% of the initial damage to the target over 3 sec' (706910 ticks every 1000 ms: 3 ticks). Every",
+    "Horrorbolt cast counts, the one that takes the bonus included, so casts 3 and 6 arm it and casts 4 and 7 take it.",
+    "Spell.dbc agrees: 706909 is a plain proc aura that adds the counter 712291 (3 stacks) with no exception while a",
+    "bonus is pending. #13808: the cast that took the bonus was not counted, so the bonus came on casts 4, 8 and 12.",
+    "With that defect the counter reads 0 after cast 4 and 2 after cast 6, and cast 7 adds no tick. With the fix it",
+    "reads 1 and 3, and cast 7 adds exactly 3 ticks. Cast 4's ticks end about 1.4 sec before the snapshot taken",
+    "before cast 7, so they cannot count for it. Nothing is random: the hit rating and spell penetration fixtures rule",
+    "out misses and resists, a critical hit does not change the tick count, and the enemy is passive and stationary."
+  ],
+  "timeout_ms": 90000,
+  "players": [
+    {"id": "cultist", "race": 1, "class": 25, "level": 60, "spell_hit_rating": 10000}
+  ],
+  "creatures": [
+    {
+      "id": "mob", "owner": "cultist", "entry": 36, "level": 60, "health": 5000000, "distance": 3, "reaction": 0,
+      "stationary": true
+    }
+  ],
+  "steps": [
+    {"action": "wait", "label": "Let spawn AI and level scaling settle", "ms": 5000},
+    {"action": "learn", "actor": "cultist", "spell": 800416},
+    {"action": "learn", "label": "Yawning Decay", "actor": "cultist", "spell": 706909},
+    {"action": "set_aura", "actor": "cultist", "spell": 712291, "stacks": 0},
+    {"action": "set_aura", "label": "Start without Insanity", "actor": "cultist", "spell": 500706, "stacks": 0},
+    {
+      "action": "set_aura", "label": "Spell penetration fixture: no resisted Horrorbolt", "actor": "cultist",
+      "spell": 823764, "stacks": 1
+    },
+    {"action": "reset_cooldown", "actor": "cultist", "spell": 800416},
+    {"action": "set_power", "actor": "cultist", "power": 0, "value": 2000},
+    {"action": "cast", "label": "Horrorbolt 1", "actor": "cultist", "spell": 800416, "target": "mob"},
+    {"action": "wait", "label": "1500 ms cast, 120 ms flight, 1500 ms global cooldown", "ms": 2000},
+    {"action": "reset_cooldown", "actor": "cultist", "spell": 800416},
+    {"action": "cast", "label": "Horrorbolt 2", "actor": "cultist", "spell": 800416, "target": "mob"},
+    {"action": "wait", "label": "1500 ms cast, 120 ms flight, 1500 ms global cooldown", "ms": 2000},
+    {"action": "reset_cooldown", "actor": "cultist", "spell": 800416},
+    {"action": "cast", "label": "Horrorbolt 3", "actor": "cultist", "spell": 800416, "target": "mob"},
+    {"action": "wait", "label": "1500 ms cast, 120 ms flight, 1500 ms global cooldown", "ms": 2000},
+    {
+      "action": "assert", "label": "SETUP: three completed Horrorbolts", "actor": "cultist",
+      "metric": "spell_cast_count", "spell": 800416, "equals": 3
+    },
+    {
+      "action": "assert", "label": "SETUP: three casts arm the bonus", "actor": "cultist", "metric": "aura_stacks",
+      "spell": 712291, "equals": 3
+    },
+    {
+      "action": "assert", "label": "The third cast itself carries no bonus", "actor": "cultist",
+      "metric": "spell_damage_count", "spell": 706910, "target": "mob", "equals": 0
+    },
+    {"action": "reset_cooldown", "actor": "cultist", "spell": 800416},
+    {"action": "set_power", "actor": "cultist", "power": 0, "value": 2000},
+    {
+      "action": "cast", "label": "Horrorbolt 4: takes the first bonus and counts as cast 1 of the next three",
+      "actor": "cultist", "spell": 800416, "target": "mob"
+    },
+    {"action": "wait", "label": "1500 ms cast, 120 ms flight, 1500 ms global cooldown", "ms": 2000},
+    {
+      "action": "assert", "label": "#13808: the cast that takes the bonus counts toward the next three",
+      "actor": "cultist", "metric": "aura_stacks", "spell": 712291, "equals": 1
+    },
+    {"action": "reset_cooldown", "actor": "cultist", "spell": 800416},
+    {"action": "cast", "label": "Horrorbolt 5", "actor": "cultist", "spell": 800416, "target": "mob"},
+    {"action": "wait", "label": "1500 ms cast, 120 ms flight, 1500 ms global cooldown", "ms": 2000},
+    {"action": "reset_cooldown", "actor": "cultist", "spell": 800416},
+    {"action": "cast", "label": "Horrorbolt 6", "actor": "cultist", "spell": 800416, "target": "mob"},
+    {"action": "wait", "label": "1500 ms cast, 120 ms flight, 1500 ms global cooldown", "ms": 2000},
+    {
+      "action": "assert", "label": "SETUP: six completed Horrorbolts", "actor": "cultist",
+      "metric": "spell_cast_count", "spell": 800416, "equals": 6
+    },
+    {
+      "action": "assert", "label": "SETUP: the fourth cast dealt its whole bonus of three ticks", "actor": "cultist",
+      "metric": "spell_damage_count", "spell": 706910, "target": "mob", "equals": 3
+    },
+    {
+      "action": "assert", "label": "#13808: the sixth cast arms the next bonus", "actor": "cultist",
+      "metric": "aura_stacks", "spell": 712291, "equals": 3
+    },
+    {
+      "action": "snapshot", "actor": "cultist", "metric": "spell_damage_count", "spell": 706910, "target": "mob",
+      "save_as": "first_bonus"
+    },
+    {"action": "reset_cooldown", "actor": "cultist", "spell": 800416},
+    {"action": "set_power", "actor": "cultist", "power": 0, "value": 2000},
+    {
+      "action": "cast", "label": "Horrorbolt 7: takes the second bonus", "actor": "cultist", "spell": 800416,
+      "target": "mob"
+    },
+    {"action": "wait", "label": "1620 ms to the hit, then 3000 ms of ticks", "ms": 5500},
+    {
+      "action": "assert", "label": "SETUP: seven completed Horrorbolts", "actor": "cultist",
+      "metric": "spell_cast_count", "spell": 800416, "equals": 7
+    },
+    {
+      "action": "assert", "label": "#13808: the seventh cast takes the second bonus", "actor": "cultist",
+      "metric": "spell_damage_count", "spell": 706910, "target": "mob", "relative_to": "first_bonus", "equals": 3
+    },
+    {
+      "action": "assert", "label": "#13808: the seventh cast starts the next count", "actor": "cultist",
+      "metric": "aura_stacks", "spell": 712291, "equals": 1
+    }
+  ]
+}
