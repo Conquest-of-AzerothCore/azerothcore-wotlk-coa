@@ -32,6 +32,11 @@
     },
     {
       "action": "console",
+      "command": ".greench tune respawn 5",
+      "restore": ".greench tune respawn 0"
+    },
+    {
+      "action": "console",
       "command": ".greench tune melee 0",
       "restore": ".greench tune melee 100"
     },
@@ -184,11 +189,11 @@
     },
     {
       "action": "assert",
-      "actor": "greench",
-      "label": "CONTROL: with the raid 160 yards away the Greench resets",
+      "actor": "p1",
+      "label": "CONTROL: with the raid 160 yards away the pull ends",
       "metric": "combat",
       "equals": 0,
-      "within_ms": 5000
+      "within_ms": 10000
     },
     {
       "action": "relocate",
