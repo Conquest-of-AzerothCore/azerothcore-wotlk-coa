@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "name": "Cultist: Embrace the Void prevents death by falling and counts the fall toward its end heal (#12934)",
+  "contract": [
+    "Tooltip of Embrace the Void 582591: 'preventing you from dying for $d (6 sec), or until you take damage equal to a maximum of 100% of your total health. When the effect ends you instantly regenerate health equal to $s1% (50%) of the damage taken while active.'",
+    "A 41 yd fall costs about half of 10000 maximum health (measured by a calibration fall at full health without Embrace the Void), so it is lethal at 2000 health but stays inside the 10000 budget.",
+    "Control: the same fall at 2000/10000 health without Embrace the Void kills. Treatment: with 582591 active the Cultist survives at exactly 1 health, the aura stays (the budget is not used up), and at expiry 680769 heals 50% of the measured fall damage. Before the fix, fall damage never reached the absorb handler, so the treatment died like the control."
+  ],
+  "timeout_ms": 60000,
+  "location": { "map": 0, "x": -9617.06, "y": -288.949, "z": 57.3053, "o": 0 },
+  "players": [
+    { "id": "cultist", "race": 1, "class": 25, "level": 80, "allow_regeneration": false },
+    { "id": "control", "race": 1, "class": 25, "level": 80, "allow_regeneration": false }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let level scaling settle", "ms": 5000 },
+    { "action": "learn", "actor": "cultist", "spell": 582591 },
+    { "action": "set_health", "actor": "cultist", "value": 10000, "maximum": 10000 },
+    { "action": "snapshot", "actor": "cultist", "metric": "health", "save_as": "full_health" },
+    { "action": "fall", "label": "Calibration fall without Embrace the Void", "actor": "cultist", "height": 41 },
+    {
+      "action": "assert", "label": "The fall costs more than 2000 health and less than the 10000 budget",
+      "actor": "cultist", "metric": "health", "relative_to": "full_health", "min": -6000, "max": -3000
+    },
+    {
+      "action": "snapshot", "actor": "cultist", "metric": "health", "relative_to": "full_health",
+      "save_as": "negative_fall_damage"
+    },
+    { "action": "set_health", "actor": "control", "value": 2000, "maximum": 10000 },
+    { "action": "fall", "label": "Same fall without Embrace the Void", "actor": "control", "height": 41 },
+    {
+      "action": "assert", "label": "Control: the fall kills a Cultist at 2000 health",
+      "actor": "control", "metric": "alive", "equals": 0
+    },
+    { "action": "set_health", "actor": "cultist", "value": 2000, "maximum": 10000 },
+    { "action": "cast", "actor": "cultist", "spell": 582591 },
+    {
+      "action": "assert", "label": "Embrace the Void is active",
+      "actor": "cultist", "metric": "aura", "spell": 582591, "equals": 1, "within_ms": 1000
+    },
+    { "action": "fall", "label": "Same fall under Embrace the Void", "actor": "cultist", "height": 41 },
+    {
+      "action": "assert", "label": "Embrace the Void prevents death by falling (#12934)",
+      "actor": "cultist", "metric": "alive", "equals": 1
+    },
+    {
+      "action": "assert", "label": "The lethal part of the fall is absorbed down to 1 health",
+      "actor": "cultist", "metric": "health", "equals": 1
+    },
+    {
+      "action": "assert", "label": "The maximum health of both falls is the same",
+      "actor": "cultist", "metric": "max_health", "equals": 10000
+    },
+    {
+      "action": "assert", "label": "A fall inside the budget does not end Embrace the Void",
+      "actor": "cultist", "metric": "aura", "spell": 582591, "equals": 1
+    },
+    {
+      "action": "assert", "label": "No end heal before the effect ends",
+      "actor": "cultist", "metric": "spell_heal_total", "spell": 680769, "equals": 0
+    },
+    { "action": "wait", "label": "Embrace the Void expires after 6 s", "ms": 6500 },
+    {
+      "action": "assert", "label": "Embrace the Void has ended",
+      "actor": "cultist", "metric": "aura", "spell": 582591, "equals": 0, "within_ms": 1000
+    },
+    {
+      "action": "assert", "label": "The end heal is 50% of the fall damage",
+      "actor": "cultist", "metric": "spell_heal_total", "spell": 680769, "target": "cultist",
+      "ratio_to": "negative_fall_damage", "min": -0.505, "max": -0.495, "within_ms": 1000
+    }
+  ]
+}

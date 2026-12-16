@@ -283,6 +283,7 @@ enum PlayerHook
     PLAYERHOOK_ON_AFTER_TRADE_ITEM,
     PLAYERHOOK_ON_AFTER_TRADE_MONEY,
     PLAYERHOOK_ON_OPEN_WATER_FISHING_CATCH,
+    PLAYERHOOK_ON_MODIFY_ENVIRONMENTAL_DAMAGE,
     PLAYERHOOK_END
 };
 
@@ -1027,6 +1028,17 @@ public:
      * @return true if the environmental damage should be applied
      */
     virtual bool OnPlayerEnvironmentalDamage(Player* /*player*/, uint32 /*type*/, uint32 /*damage*/) { return true; }
+
+    /**
+     * @brief This hook is called for environmental damage that OnPlayerEnvironmentalDamage allowed, before it is dealt.
+     *
+     * @param player Contains information about the Player
+     * @param type The EnviromentalDamage type (DAMAGE_EXHAUSTED, DAMAGE_DROWNING, ...)
+     * @param damage The damage that will be dealt
+     * @param absorb The absorbed amount that will be reported to the client
+     */
+    virtual void OnPlayerModifyEnvironmentalDamage(Player* /*player*/, uint32 /*type*/, uint32& /*damage*/,
+        uint32& /*absorb*/) { }
 
     /**
      * @brief Called by Player::HandleDrowning. Return true to invert breathing:

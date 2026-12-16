@@ -1073,6 +1073,12 @@ bool ScriptMgr::OnPlayerEnvironmentalDamage(Player* player, uint32 type, uint32 
     CALL_ENABLED_BOOLEAN_HOOKS(PlayerScript, PLAYERHOOK_ON_PLAYER_ENVIRONMENTAL_DAMAGE, !script->OnPlayerEnvironmentalDamage(player, type, damage));
 }
 
+void ScriptMgr::OnPlayerModifyEnvironmentalDamage(Player* player, uint32 type, uint32& damage, uint32& absorb)
+{
+    CALL_ENABLED_HOOKS(PlayerScript, PLAYERHOOK_ON_MODIFY_ENVIRONMENTAL_DAMAGE,
+        script->OnPlayerModifyEnvironmentalDamage(player, type, damage, absorb));
+}
+
 bool ScriptMgr::OnPlayerBreathInverted(Player* player)
 {
     CALL_ENABLED_BOOLEAN_HOOKS_WITH_DEFAULT_FALSE(PlayerScript, PLAYERHOOK_ON_PLAYER_BREATH_INVERTED, script->OnPlayerBreathInverted(player));
