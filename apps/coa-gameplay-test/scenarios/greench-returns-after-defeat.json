@@ -31,6 +31,10 @@
     },
     {
       "action": "console",
+      "command": ".greench despawn"
+    },
+    {
+      "action": "console",
       "command": ".greench tune enable 1",
       "restore": ".greench tune enable 0"
     },
