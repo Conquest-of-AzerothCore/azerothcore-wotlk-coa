@@ -256,6 +256,7 @@ public:
             { "melee",      HandleTuneMelee,      SEC_GAMEMASTER, Console::Yes },
             { "respawn",    HandleTuneRespawn,    SEC_GAMEMASTER, Console::Yes },
             { "spells",     HandleTuneSpells,     SEC_GAMEMASTER, Console::Yes },
+            { "leave",      HandleTuneLeave,      SEC_GAMEMASTER, Console::Yes },
         };
         static ChatCommandTable greenchTable =
         {
@@ -349,6 +350,14 @@ public:
         ClearRespawnSecondsOverride() = seconds;
         handler->PSendSysMessage("Creatures around the arena respawn {} seconds after the Greench is gone.",
             LoadSettings().clearRespawnSeconds);
+        return true;
+    }
+
+    static bool HandleTuneLeave(ChatHandler* handler, uint32 seconds)
+    {
+        LeaveSecondsOverride() = seconds;
+        handler->PSendSysMessage("The next Greench flies away {} seconds after landing unless a fight is running.",
+            LoadSettings().leaveSeconds);
         return true;
     }
 

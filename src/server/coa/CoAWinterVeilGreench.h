@@ -90,6 +90,7 @@ enum Actions : int32
     ACTION_ALLOW_PULL   = 9,
     ACTION_SLEIGH_ENGAGE = 10,
     ACTION_FORCE_SURRENDER = 11,
+    ACTION_FLY_AWAY     = 12,
 };
 
 enum Says : uint8
@@ -132,7 +133,7 @@ struct Settings
     uint32 minPlayers = CoAGreench::MinParticipants;
     uint32 warningMinutes = 20;
     uint32 intervalHours = 3;
-    uint32 despawnMinutes = 60;
+    uint32 leaveSeconds = 2400;
     float treeDistance = 50.0f;
     float arenaRadius = 85.0f;
     float clearRadius = 100.0f;
@@ -178,6 +179,12 @@ inline uint32& ClearRespawnSecondsOverride()
     return value;
 }
 
+inline uint32& LeaveSecondsOverride()
+{
+    static uint32 value = 0;
+    return value;
+}
+
 inline Settings LoadSettings()
 {
     Settings s;
@@ -190,7 +197,10 @@ inline Settings LoadSettings()
     s.warningMinutes = sConfigMgr->GetOption<uint32>("CoA.WinterVeilGreench.WarningMinutes", 20);
     s.intervalHours = CoAGreench::ValidIntervalHours(sConfigMgr->GetOption<uint32>("CoA.WinterVeilGreench.IntervalHours",
         CoAGreench::DefaultIntervalHours));
-    s.despawnMinutes = std::max<uint32>(1, sConfigMgr->GetOption<uint32>("CoA.WinterVeilGreench.DespawnMinutes", 60));
+    s.leaveSeconds = std::max<uint32>(1, sConfigMgr->GetOption<uint32>("CoA.WinterVeilGreench.DespawnMinutes", 40))
+        * 60;
+    if (LeaveSecondsOverride())
+        s.leaveSeconds = LeaveSecondsOverride();
     s.treeDistance = sConfigMgr->GetOption<float>("CoA.WinterVeilGreench.TreeDistance", 50.0f);
     s.arenaRadius = sConfigMgr->GetOption<float>("CoA.WinterVeilGreench.ArenaRadius", 85.0f);
     s.clearRadius = std::max(0.0f, sConfigMgr->GetOption<float>("CoA.WinterVeilGreench.ClearRadius", 100.0f));

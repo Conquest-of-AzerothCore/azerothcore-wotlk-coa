@@ -37,6 +37,7 @@ enum SleighPoints : uint32
     POINT_SWOOP_CENTER = 3,
     POINT_TEAM = 4,
     POINT_WINTER = 5,
+    POINT_LEAVE = 6,
 };
 
 constexpr float FLIGHT_HEIGHT = 35.0f;
@@ -51,6 +52,9 @@ constexpr float FREED_SLOWDOWN = 0.85f;
 constexpr float RIDE_HEIGHT = 1.0f;
 constexpr float SEAT_FORWARD = 1.0f;
 constexpr float SLEIGH_SCALE = 1.0f;
+constexpr float LEAVE_DISTANCE = 150.0f;
+constexpr float LEAVE_CLIMB = 60.0f;
+constexpr Milliseconds LEAVE_DESPAWN = 30s;
 
 struct FormationSlot
 {
@@ -178,6 +182,9 @@ struct npc_greench_sleigh : public ScriptedAI
                 _reindeer.DespawnAll();
                 me->DespawnOrUnsummon();
                 break;
+            case ACTION_FLY_AWAY:
+                FlyAway();
+                break;
             default:
                 break;
         }
@@ -188,7 +195,14 @@ struct npc_greench_sleigh : public ScriptedAI
         if (type != POINT_MOTION_TYPE)
             return;
 
-        if (id == POINT_SWOOP_CENTER && !_crashing)
+        if (id == POINT_LEAVE)
+        {
+            _reindeer.DespawnAll();
+            me->DespawnOrUnsummon();
+        }
+        else if (_leaving)
+            return;
+        else if (id == POINT_SWOOP_CENTER && !_crashing)
         {
             _point = (_point + CIRCLE_POINTS / 2 - 1) % CIRCLE_POINTS;
             _events.ScheduleEvent(EVENT_SWOOP_END, SWOOP_WINDOW);
@@ -245,7 +259,7 @@ struct npc_greench_sleigh : public ScriptedAI
 private:
     void StartSwoop()
     {
-        if (_crashing || _patrol)
+        if (_crashing || _patrol || _leaving)
             return;
         if (_swooping)
         {
@@ -326,6 +340,22 @@ private:
         follow(SummonerCreature(me), BODY_FORWARD + SEAT_FORWARD, 0.0f, RIDE_HEIGHT);
     }
 
+    void FlyAway()
+    {
+        if (_crashing || _leaving)
+            return;
+        _leaving = true;
+        _swooping = false;
+        _queuedSwoops = 0;
+        _events.Reset();
+        _events.ScheduleEvent(EVENT_FORMATION, Milliseconds(FORMATION_UPDATE_MS));
+        float const heading = std::atan2(me->GetPositionY() - _center.GetPositionY(),
+            me->GetPositionX() - _center.GetPositionX());
+        MoveTeam(POINT_LEAVE, me->GetPositionX() + LEAVE_DISTANCE * std::cos(heading),
+            me->GetPositionY() + LEAVE_DISTANCE * std::sin(heading), me->GetPositionZ() + LEAVE_CLIMB);
+        me->DespawnOrUnsummon(LEAVE_DESPAWN);
+    }
+
     void Crash()
     {
         _crashing = true;
@@ -370,6 +400,7 @@ private:
     uint32 _queuedSwoops = 0;
     bool _patrol = true;
     bool _crashing = false;
+    bool _leaving = false;
 };
 
 struct npc_greench_reindeer : public ScriptedAI

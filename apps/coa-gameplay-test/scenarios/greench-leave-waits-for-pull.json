@@ -1,0 +1,284 @@
+{
+  "schema": 1,
+  "name": "Winter Veil Greench: a pull that runs past his time is fought to the end, then he flies away",
+  "contract": "Pitho 12-15: a pull that is still running when the Greench's 40 minutes are up is not cancelled. If the raid wipes or leaves after that, he does not take another pull: he flies away. The scenario shortens his stay to 20 seconds with .greench tune leave.",
+  "timeout_ms": 120000,
+  "location": {
+    "map": 1,
+    "x": 6753.0,
+    "y": -3047.6,
+    "z": 572.4,
+    "o": 0.0
+  },
+  "players": [
+    {
+      "id": "p1",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "p2",
+      "race": 2,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "console",
+      "command": ".greench tune leave 20",
+      "restore": ".greench tune leave 0"
+    },
+    {
+      "action": "console",
+      "command": ".greench tune melee 0",
+      "restore": ".greench tune melee 100"
+    },
+    {
+      "action": "console",
+      "command": ".greench tune spells 0",
+      "restore": ".greench tune spells 100"
+    },
+    {
+      "action": "console",
+      "command": ".greench tune minplayers 1",
+      "restore": ".greench tune minplayers 0"
+    },
+    {
+      "action": "summon",
+      "actor": "p1",
+      "as": "greench",
+      "entry": 9426000,
+      "distance": 6,
+      "unowned": true
+    },
+    {
+      "action": "set_health",
+      "actor": "p1",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_health",
+      "actor": "p2",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "wait",
+      "label": "Let the Greench board his sleigh on his first update",
+      "ms": 500
+    },
+    {
+      "action": "console",
+      "command": ".greench pull"
+    },
+    {
+      "action": "assert",
+      "actor": "greench",
+      "label": "CONTROL: the Greench pulls the raid in",
+      "metric": "combat",
+      "equals": 1,
+      "within_ms": 15000
+    },
+    {
+      "action": "wait",
+      "label": "The pull runs past his 20 seconds",
+      "ms": 25000
+    },
+    {
+      "action": "assert",
+      "actor": "greench",
+      "label": "CONTROL: past his time the running pull goes on",
+      "metric": "combat",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "actor": "p1",
+      "label": "CONTROL: the Greench stays for the running pull",
+      "metric": "nearby_creature_count",
+      "entry": 9426000,
+      "equals": 1
+    },
+    {
+      "action": "relocate",
+      "actor": "p1",
+      "dx": 20
+    },
+    {
+      "action": "relocate",
+      "actor": "p2",
+      "dx": 20
+    },
+    {
+      "action": "relocate",
+      "actor": "p1",
+      "dx": 20
+    },
+    {
+      "action": "relocate",
+      "actor": "p2",
+      "dx": 20
+    },
+    {
+      "action": "relocate",
+      "actor": "p1",
+      "dx": 20
+    },
+    {
+      "action": "relocate",
+      "actor": "p2",
+      "dx": 20
+    },
+    {
+      "action": "relocate",
+      "actor": "p1",
+      "dx": 20
+    },
+    {
+      "action": "relocate",
+      "actor": "p2",
+      "dx": 20
+    },
+    {
+      "action": "relocate",
+      "actor": "p1",
+      "dx": 20
+    },
+    {
+      "action": "relocate",
+      "actor": "p2",
+      "dx": 20
+    },
+    {
+      "action": "relocate",
+      "actor": "p1",
+      "dx": 20
+    },
+    {
+      "action": "relocate",
+      "actor": "p2",
+      "dx": 20
+    },
+    {
+      "action": "relocate",
+      "actor": "p1",
+      "dx": 20
+    },
+    {
+      "action": "relocate",
+      "actor": "p2",
+      "dx": 20
+    },
+    {
+      "action": "relocate",
+      "actor": "p1",
+      "dx": 20
+    },
+    {
+      "action": "relocate",
+      "actor": "p2",
+      "dx": 20
+    },
+    {
+      "action": "assert",
+      "actor": "greench",
+      "label": "CONTROL: with the raid 160 yards away the Greench resets",
+      "metric": "combat",
+      "equals": 0,
+      "within_ms": 5000
+    },
+    {
+      "action": "relocate",
+      "actor": "p1",
+      "dx": -20
+    },
+    {
+      "action": "relocate",
+      "actor": "p2",
+      "dx": -20
+    },
+    {
+      "action": "relocate",
+      "actor": "p1",
+      "dx": -20
+    },
+    {
+      "action": "relocate",
+      "actor": "p2",
+      "dx": -20
+    },
+    {
+      "action": "relocate",
+      "actor": "p1",
+      "dx": -20
+    },
+    {
+      "action": "relocate",
+      "actor": "p2",
+      "dx": -20
+    },
+    {
+      "action": "relocate",
+      "actor": "p1",
+      "dx": -20
+    },
+    {
+      "action": "relocate",
+      "actor": "p2",
+      "dx": -20
+    },
+    {
+      "action": "relocate",
+      "actor": "p1",
+      "dx": -20
+    },
+    {
+      "action": "relocate",
+      "actor": "p2",
+      "dx": -20
+    },
+    {
+      "action": "relocate",
+      "actor": "p1",
+      "dx": -20
+    },
+    {
+      "action": "relocate",
+      "actor": "p2",
+      "dx": -20
+    },
+    {
+      "action": "relocate",
+      "actor": "p1",
+      "dx": -20
+    },
+    {
+      "action": "relocate",
+      "actor": "p2",
+      "dx": -20
+    },
+    {
+      "action": "relocate",
+      "actor": "p1",
+      "dx": -20
+    },
+    {
+      "action": "relocate",
+      "actor": "p2",
+      "dx": -20
+    },
+    {
+      "action": "assert",
+      "actor": "p1",
+      "label": "DISCRIMINATING: after the pull his time is up, so the Greench flies away instead of waiting for another pull",
+      "metric": "nearest_creature_distance",
+      "entry": 9426000,
+      "radius": 200,
+      "equals": -1,
+      "within_ms": 30000
+    }
+  ]
+}

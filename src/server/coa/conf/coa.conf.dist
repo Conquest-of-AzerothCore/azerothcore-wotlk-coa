@@ -1592,11 +1592,12 @@ CoA.WinterVeilGreench.HealthPerExtraPlayer = 1270665
 CoA.WinterVeilGreench.MinPlayers = 10
 # WarningMinutes: minutes before the landing that the server-wide announcement goes out.
 CoA.WinterVeilGreench.WarningMinutes = 20
-# IntervalHours: hours between landings, counted from midnight server time (3 = 00:00, 03:00, 06:00, ...). Must divide 24
+# IntervalHours: hours between landings, counted from midnight server time (1 = 00:00, 01:00, 02:00, ...). Must divide 24
 # (1, 2, 3, 4, 6, 8, 12 or 24); any other value falls back to 3.
-CoA.WinterVeilGreench.IntervalHours = 3
-# DespawnMinutes: minutes the Greench waits for a fight before he leaves again.
-CoA.WinterVeilGreench.DespawnMinutes = 60
+CoA.WinterVeilGreench.IntervalHours = 1
+# DespawnMinutes: minutes after landing that the Greench stays. When they are up he flies away, unless a fight with him
+# is still running: that fight goes on to the end, and he flies away after it if it is lost.
+CoA.WinterVeilGreench.DespawnMinutes = 40
 # Arena: where the Greench lands, as "map x y z orientation" (Lake Kel'Theril, Winterspring).
 CoA.WinterVeilGreench.Arena = "1 6514.18 -3990.95 658.42 1.38"
 # GreatfatherWinter: where Greatfather Winter stands on the arena map, as "x y z orientation".
