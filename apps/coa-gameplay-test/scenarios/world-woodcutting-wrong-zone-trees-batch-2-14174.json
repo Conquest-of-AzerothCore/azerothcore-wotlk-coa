@@ -1,0 +1,308 @@
+{
+  "schema": 1,
+  "name": "Misplaced wrong-zone and underwater woodcutting trees removed while valid controls remain (#14174)",
+  "contract": "rev_20261216_14174_coa_woodcutting_trees_batch2.sql deletes 10 misplaced woodcutting trees covering #14174/#15155, #14575, #14113/#15155, #15481, #15491, #15945, #15948, #15167, #15020, and #15096. Expected: none of those 10 spawns or entries appear at the reported spots, while co-located Wetlands Tree 8001096 and legitimate zone trees still spawn.",
+  "timeout_ms": 120000,
+  "location": {
+    "map": 0,
+    "x": -4103.33,
+    "y": -3055.94,
+    "z": 8.6,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 12,
+      "level": 60
+    }
+  ],
+  "steps": [
+    { "action": "set_phase", "actor": "p", "value": 1 },
+    { "action": "wait", "ms": 3000 },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "DISCRIMINATING: #15481 no Dun Morogh Tree stands in Wetlands",
+      "metric": "nearby_gameobject_count",
+      "entry": 244620,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "spawn 8000226 is not active",
+      "metric": "spawn_active",
+      "spawn": 8000226,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "CONTROL: stacked Wetlands Tree 8001096 still spawns at the same spot",
+      "metric": "spawn_active",
+      "spawn": 8001096,
+      "equals": 1
+    },
+
+    { "action": "teleport", "actor": "p", "map": 0, "x": -5378.26, "y": -3011.53, "z": 341.0, "o": 0 },
+    { "action": "wait", "ms": 3000 },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "DISCRIMINATING: #15020 no floating Dun Morogh Tree stands in Thelsamar",
+      "metric": "nearby_gameobject_count",
+      "entry": 244620,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "spawn 8000264 is not active",
+      "metric": "spawn_active",
+      "spawn": 8000264,
+      "equals": 0
+    },
+
+    { "action": "teleport", "actor": "p", "map": 0, "x": 1643.45, "y": -1148.03, "z": 60.0, "o": 0 },
+    { "action": "wait", "ms": 3000 },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "DISCRIMINATING: #15491 no Tirisfal Tree stands in Western Plaguelands",
+      "metric": "nearby_gameobject_count",
+      "entry": 244624,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "spawn 8000434 is not active",
+      "metric": "spawn_active",
+      "spawn": 8000434,
+      "equals": 0
+    },
+
+    { "action": "teleport", "actor": "p", "map": 0, "x": -532.697, "y": -1021.43, "z": 53.0, "o": 0 },
+    { "action": "wait", "ms": 3000 },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "DISCRIMINATING: #15945 no Arathi Tree stands in Hillsbrad Foothills",
+      "metric": "nearby_gameobject_count",
+      "entry": 1244638,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "spawn 8001300 is not active",
+      "metric": "spawn_active",
+      "spawn": 8001300,
+      "equals": 0
+    },
+
+    { "action": "teleport", "actor": "p", "map": 0, "x": 633.557, "y": -1308.4, "z": 110.5, "o": 0 },
+    { "action": "wait", "ms": 3000 },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "DISCRIMINATING: #15948 no Plagueland Tree stands in Alterac Mountains",
+      "metric": "nearby_gameobject_count",
+      "entry": 244626,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "spawn 8000522 is not active",
+      "metric": "spawn_active",
+      "spawn": 8000522,
+      "equals": 0
+    },
+
+    { "action": "teleport", "actor": "p", "map": 0, "x": -1025.75, "y": -2815.12, "z": 49.5, "o": 0 },
+    { "action": "wait", "ms": 3000 },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "DISCRIMINATING: #15167 no Hinterland Tree stands in Arathi Highlands",
+      "metric": "nearby_gameobject_count",
+      "entry": 244622,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "spawn 8000315 is not active",
+      "metric": "spawn_active",
+      "spawn": 8000315,
+      "equals": 0
+    },
+
+    { "action": "teleport", "actor": "p", "map": 0, "x": -5418.69, "y": -2980.69, "z": 351.0, "o": 0 },
+    { "action": "wait", "ms": 3000 },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "CONTROL: Loch Modan Tree 8000184 near Thelsamar still spawns",
+      "metric": "spawn_active",
+      "spawn": 8000184,
+      "equals": 1
+    },
+
+    { "action": "teleport", "actor": "p", "map": 0, "x": -4233.56, "y": -2325.35, "z": 208.3, "o": 0 },
+    { "action": "wait", "ms": 3000 },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "CONTROL: Dun Morogh Tree 8000244 in Dun Morogh still spawns",
+      "metric": "spawn_active",
+      "spawn": 8000244,
+      "equals": 1
+    },
+
+    { "action": "teleport", "actor": "p", "map": 0, "x": 1303.09, "y": -1454.28, "z": 51.2, "o": 0 },
+    { "action": "wait", "ms": 3000 },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "CONTROL: Tirisfal Tree 8000405 in Tirisfal Glades still spawns",
+      "metric": "spawn_active",
+      "spawn": 8000405,
+      "equals": 1
+    },
+
+    { "action": "teleport", "actor": "p", "map": 0, "x": -2483.69, "y": -2474.65, "z": 81.4, "o": 0 },
+    { "action": "wait", "ms": 3000 },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "CONTROL: Arathi Tree 8001260 in Arathi Highlands still spawns",
+      "metric": "spawn_active",
+      "spawn": 8001260,
+      "equals": 1
+    },
+
+    { "action": "teleport", "actor": "p", "map": 0, "x": 500.248, "y": -953.113, "z": 137.5, "o": 0 },
+    { "action": "wait", "ms": 3000 },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "CONTROL: Plagueland Tree 8000495 in Western Plaguelands still spawns",
+      "metric": "spawn_active",
+      "spawn": 8000495,
+      "equals": 1
+    },
+
+    { "action": "teleport", "actor": "p", "map": 0, "x": 1221.33, "y": -4320.34, "z": 273.5, "o": 0 },
+    { "action": "wait", "ms": 3000 },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "CONTROL: Hinterland Tree 8000316 in The Hinterlands still spawns",
+      "metric": "spawn_active",
+      "spawn": 8000316,
+      "equals": 1
+    },
+
+    { "action": "teleport", "actor": "p", "map": 1, "x": -2442.83, "y": -1491.25, "z": 41.8, "o": 0 },
+    { "action": "wait", "ms": 3000 },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "DISCRIMINATING: #14174 no Dustwallow Tree stands in Mulgore by the harpies",
+      "metric": "nearby_gameobject_count",
+      "entry": 1244625,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "spawn 8001144 is not active",
+      "metric": "spawn_active",
+      "spawn": 8001144,
+      "equals": 0
+    },
+
+    { "action": "teleport", "actor": "p", "map": 1, "x": -2700.24, "y": -1079.53, "z": 8.4, "o": 0 },
+    { "action": "wait", "ms": 3000 },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "DISCRIMINATING: #14575 no Dustwallow Tree stands in Mulgore Rolling Plains",
+      "metric": "nearby_gameobject_count",
+      "entry": 1244625,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "spawn 8001138 is not active",
+      "metric": "spawn_active",
+      "spawn": 8001138,
+      "equals": 0
+    },
+
+    { "action": "teleport", "actor": "p", "map": 1, "x": -2269.25, "y": -2100.64, "z": 96.7, "o": 0 },
+    { "action": "wait", "ms": 3000 },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "DISCRIMINATING: #14113 no Dustwallow Tree stands on the Mulgore/Barrens ridge",
+      "metric": "nearby_gameobject_count",
+      "entry": 1244625,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "spawn 8001133 is not active",
+      "metric": "spawn_active",
+      "spawn": 8001133,
+      "equals": 0
+    },
+
+    { "action": "teleport", "actor": "p", "map": 1, "x": 9545.92, "y": 844.598, "z": 1228.5, "o": 0 },
+    { "action": "wait", "ms": 3000 },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "DISCRIMINATING: #15096 no underwater Teldrassil Tree stands in Lake Al'Ameth",
+      "metric": "nearby_gameobject_count",
+      "entry": 244632,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "spawn 8000791 is not active",
+      "metric": "spawn_active",
+      "spawn": 8000791,
+      "equals": 0
+    },
+
+    { "action": "teleport", "actor": "p", "map": 1, "x": -4894.61, "y": -3372.75, "z": 35.2, "o": 0 },
+    { "action": "wait", "ms": 3000 },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "CONTROL: Dustwallow Tree 8001125 in Dustwallow Marsh still spawns",
+      "metric": "spawn_active",
+      "spawn": 8001125,
+      "equals": 1
+    },
+
+    { "action": "teleport", "actor": "p", "map": 1, "x": 9893.04, "y": 196.516, "z": 1388.2, "o": 0 },
+    { "action": "wait", "ms": 3000 },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "CONTROL: Teldrassil Tree 8000767 on land in Teldrassil still spawns",
+      "metric": "spawn_active",
+      "spawn": 8000767,
+      "equals": 1
+    }
+  ]
+}
