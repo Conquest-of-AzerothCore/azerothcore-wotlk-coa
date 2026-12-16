@@ -36,6 +36,11 @@
       "value": 1
     },
     {
+      "action": "game_event",
+      "event": 2,
+      "active": false
+    },
+    {
       "action": "console",
       "command": ".greench tune enable 1",
       "restore": ".greench tune enable 0"

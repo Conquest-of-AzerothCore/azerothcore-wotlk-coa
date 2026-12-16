@@ -25,6 +25,11 @@
       "value": 1
     },
     {
+      "action": "game_event",
+      "event": 2,
+      "active": false
+    },
+    {
       "action": "console",
       "command": ".greench tune respawn 5",
       "restore": ".greench tune respawn 0"
