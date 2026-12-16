@@ -49,6 +49,19 @@ ZoneScrollEntry const* ScrollForItem(uint32 itemEntry)
     return nullptr;
 }
 
+constexpr uint32 kKeepersScrollSpells[] = {
+    84840, 84842, 91601, 91769, 91770, 91775, 91776, 91777, 91778, 91779, 91780, 91781, 91782, 91783, 91784, 91785,
+    91787, 91789, 91790, 91791, 91792, 91794, 91795, 91796, 91797, 91799, 91800, 91802, 91803, 91805, 91810, 91814,
+    92055, 92443, 993943, 993955, 993957, 993959, 993961,
+};
+
+SpellInfo const* KeepersScrollSpell(ItemTemplate const* proto)
+{
+    uint32 const spellId = proto->Spells[0].SpellId;
+    return std::ranges::find(kKeepersScrollSpells, spellId) != std::ranges::end(kKeepersScrollSpells)
+        ? sSpellMgr->GetSpellInfo(spellId) : nullptr;
+}
+
 constexpr char const* ANNOUNCE_TAG_COLOR = "ffa54a";
 
 std::string ItemIcon(ItemTemplate const* proto)
@@ -130,6 +143,14 @@ void SyncGhostRunner(Player* player)
 
 void SyncZoneBlessings(Player* player, uint32 zoneId)
 {
+    if (player->GetMap()->IsDungeon())
+    {
+        for (uint32 spellId : kKeepersScrollSpells)
+            player->RemoveAurasDueToSpell(spellId);
+        SyncGhostRunner(player);
+        return;
+    }
+
     time_t now = GameTime::GetGameTime().count();
     for (ZoneScrollEntry const& entry : kZoneScrolls)
     {
@@ -246,6 +267,15 @@ public:
     bool OnPlayerCanCastItemUseSpell(Player* player, Item* item, SpellCastTargets const&,
         uint8 castCount, uint32) override
     {
+        SpellInfo const* itemSpell = KeepersScrollSpell(item->GetTemplate());
+        if (itemSpell && player->GetMap()->IsDungeon())
+        {
+            Spell::SendCastResult(player, itemSpell, castCount, SPELL_FAILED_NOT_HERE);
+            ChatHandler(player->GetSession()).PSendSysMessage(
+                "{} cannot be used in dungeons or raids.", itemSpell->SpellName[LOCALE_enUS]);
+            return false;
+        }
+
         ZoneScrollEntry const* scroll = ScrollForItem(item->GetEntry());
         if (!scroll)
             return true;
