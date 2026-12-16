@@ -297,9 +297,9 @@ TEST(GreenchRules, IntervalMustDivideTheDay)
     EXPECT_EQ(CoAGreench::ValidIntervalHours(3), 3u);
     EXPECT_EQ(CoAGreench::ValidIntervalHours(8), 8u);
     EXPECT_EQ(CoAGreench::ValidIntervalHours(24), 24u);
-    EXPECT_EQ(CoAGreench::ValidIntervalHours(5), 3u);
-    EXPECT_EQ(CoAGreench::ValidIntervalHours(0), 3u);
-    EXPECT_EQ(CoAGreench::ValidIntervalHours(48), 3u);
+    EXPECT_EQ(CoAGreench::ValidIntervalHours(5), 1u);
+    EXPECT_EQ(CoAGreench::ValidIntervalHours(0), 1u);
+    EXPECT_EQ(CoAGreench::ValidIntervalHours(48), 1u);
 }
 
 TEST(GreenchRules, TunePercentIsCapped)
