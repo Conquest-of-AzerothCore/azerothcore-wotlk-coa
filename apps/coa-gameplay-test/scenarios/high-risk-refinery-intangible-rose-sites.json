@@ -170,6 +170,7 @@
     { "action": "assert", "label": "Dun Mandarr: the picked rose is gone", "actor": "p", "metric": "nearby_gameobject_at_client", "entry": 395812, "equals": 0, "within_ms": 5000 },
     { "action": "use_item", "actor": "p", "item": 1303742, "spell": 1303742, "target_gameobject": 395812 },
     { "action": "wait", "ms": 4000 },
+    { "action": "assert", "label": "Dun Mandarr: a second tear opens no loot on the picked rose", "actor": "p", "metric": "loot_count", "item": 1303715, "equals": 0 },
     { "action": "assert", "label": "Dun Mandarr: a second tear on the picked rose gives nothing", "actor": "p", "metric": "item_count", "item": 1303715, "equals": 3 }
   ]
 }
