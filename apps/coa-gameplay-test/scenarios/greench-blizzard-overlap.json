@@ -121,6 +121,30 @@
       "equals": 1
     },
     {
+      "action": "assert",
+      "actor": "p1",
+      "label": "DISCRIMINATING: a player under several overlapping zones carries one Blizzard, not one per zone",
+      "metric": "timeline_count",
+      "event": "aura_applied",
+      "spell": 9426016,
+      "target_actors": [
+        "p1"
+      ],
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "actor": "p3",
+      "label": "DISCRIMINATING: a player under several overlapping zones carries one Blizzard, not one per zone",
+      "metric": "timeline_count",
+      "event": "aura_applied",
+      "spell": 9426016,
+      "target_actors": [
+        "p3"
+      ],
+      "equals": 1
+    },
+    {
       "action": "wait",
       "label": "Stand in the overlapping zones for three ticks",
       "ms": 3000
@@ -134,6 +158,20 @@
     },
     {
       "action": "assert",
+      "actor": "p1",
+      "label": "DISCRIMINATING: three seconds in the overlapping zones cost three ticks of 20%, so the player is still alive",
+      "metric": "alive",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "actor": "p3",
+      "label": "DISCRIMINATING: three seconds in the overlapping zones cost three ticks of 20%, so the player is still alive",
+      "metric": "alive",
+      "equals": 1
+    },
+    {
+      "action": "assert",
       "actor": "p2",
       "label": "DISCRIMINATING: the player took one tick a second, not one per zone",
       "metric": "spell_damage_count",
@@ -141,6 +179,30 @@
       "caster": "greench",
       "periodic": true,
       "target": "p2",
+      "min": 2,
+      "max": 4
+    },
+    {
+      "action": "assert",
+      "actor": "p1",
+      "label": "DISCRIMINATING: the player took one tick a second, not one per zone",
+      "metric": "spell_damage_count",
+      "spell": 9426016,
+      "caster": "greench",
+      "periodic": true,
+      "target": "p1",
+      "min": 2,
+      "max": 4
+    },
+    {
+      "action": "assert",
+      "actor": "p3",
+      "label": "DISCRIMINATING: the player took one tick a second, not one per zone",
+      "metric": "spell_damage_count",
+      "spell": 9426016,
+      "caster": "greench",
+      "periodic": true,
+      "target": "p3",
       "min": 2,
       "max": 4
     }
