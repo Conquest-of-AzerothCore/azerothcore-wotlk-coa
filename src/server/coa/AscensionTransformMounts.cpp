@@ -111,8 +111,25 @@ public:
     }
 };
 
+class coa_transform_mount_passenger_save : public PlayerScript
+{
+public:
+    coa_transform_mount_passenger_save() : PlayerScript("coa_transform_mount_passenger_save",
+        { PLAYERHOOK_ON_SAVE }) { }
+
+    void OnPlayerSave(Player* player) override
+    {
+        Unit const* base = player->GetVehicleBase();
+        Player const* mount = base ? base->ToPlayer() : nullptr;
+        if (mount && AscensionTransformMounts::IsWorn(mount))
+            player->Relocate(mount->GetPositionX(), mount->GetPositionY(), mount->GetPositionZ(),
+                player->GetOrientation());
+    }
+};
+
 void AddSC_AscensionTransformMounts()
 {
     new coa_transform_mount_rider();
     new coa_transform_mount_weapons();
+    new coa_transform_mount_passenger_save();
 }
