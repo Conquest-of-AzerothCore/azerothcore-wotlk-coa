@@ -441,19 +441,16 @@ class spell_greench_blizzard : public AuraScript
     }
 };
 
-class spell_greench_heart_shrink : public AuraScript
+class greench_heart_shrink_tick : public UnitScript
 {
-    PrepareAuraScript(spell_greench_heart_shrink);
+public:
+    greench_heart_shrink_tick() : UnitScript("greench_heart_shrink_tick", true,
+        { UNITHOOK_MODIFY_PERIODIC_DAMAGE_AURAS_TICK }) { }
 
-    void CalculateAmount(AuraEffect const*, int32& amount, bool&)
+    void ModifyPeriodicDamageAurasTick(Unit*, Unit*, uint32& damage, SpellInfo const* spellInfo) override
     {
-        amount = amount * int32(SpellDamagePct()) / 100;
-    }
-
-    void Register() override
-    {
-        DoEffectCalcAmount += AuraEffectCalcAmountFn(spell_greench_heart_shrink::CalculateAmount, EFFECT_2,
-            SPELL_AURA_PERIODIC_DAMAGE_PERCENT);
+        if (spellInfo && spellInfo->Id == SPELL_HEART_SHRINK && SpellDamagePct() != 100)
+            damage = uint32(uint64(damage) * SpellDamagePct() / 100);
     }
 };
 
@@ -486,11 +483,11 @@ void AddSC_CoAWinterVeilGreenchAdds()
     RegisterCreatureAI(npc_greench_bomb_bot);
     RegisterCreatureAI(npc_greench_wave_mob);
     new greench_wave_melee();
+    new greench_heart_shrink_tick();
     new npc_greench_greatfather_winter();
     RegisterGameObjectAI(go_greench_tree);
     new go_greench_suspicious_present();
     RegisterSpellScript(spell_greench_health_pct_damage);
     RegisterSpellScript(spell_greench_avalanche);
-    RegisterSpellScript(spell_greench_heart_shrink);
     RegisterSpellScript(spell_greench_blizzard);
 }

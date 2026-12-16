@@ -93,7 +93,7 @@
     },
     {
       "action": "console",
-      "command": ".greench tune spells 50",
+      "command": ".greench tune spells 75",
       "restore": ".greench tune spells 100"
     },
     {
@@ -105,10 +105,10 @@
     {
       "action": "assert",
       "actor": "p1",
-      "label": "DISCRIMINATING: the tick follows the Greench spell damage tuning: at 50% one stack takes 1%",
+      "label": "DISCRIMINATING: the tick follows the Greench spell damage tuning exactly: at 75% one stack takes 1.5%",
       "metric": "spell_damage_min",
-      "min": 9900,
-      "max": 10000,
+      "min": 14900,
+      "max": 15000,
       "within_ms": 3000,
       "spell": 9426002,
       "periodic": true,
