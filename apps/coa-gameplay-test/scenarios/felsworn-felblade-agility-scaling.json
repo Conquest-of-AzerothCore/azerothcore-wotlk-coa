@@ -4,7 +4,7 @@
   "contract": [
     "Felblade 574146 (level 40 passive) makes Fel Fireball, Sargeron Smite and Twin Slice additionally scale with Agility; its client aura 804105 only carries placeholder 1-point modifiers, so the amount is server side.",
     "Recorded Ascension combat logs put level 60 Fel Fireball 501288 non-critical hits at 1.4k-1.6k median against a 499-532 base and no spell power conversion; the per-Agility factors 2.5 (Fel Fireball), 1.0 (Sargeron Smite) and 0.5 (each Twin Slice strike) are estimates from those logs.",
-    "Agility is fixed at 1130 through the Agility aura 8115 on two fixtures: f without bonus power and g with 600 spell power and 1500 attack power. On both, the effect-0 value gained by learning Felblade, divided by Agility, must match each factor within the spell's random die range, for Fel Fireball, Sargeron Smite and both Twin Slice strikes, so the Agility term does not depend on spell power or attack power.",
+    "Agility is fixed at 1130 through the Agility aura 8115 on three fixtures: f without bonus power, s with 600 spell power only and a with 1500 attack power only. On each, the effect-0 value gained by learning Felblade, divided by Agility, must match each factor within the spell's random die range, for Fel Fireball, Sargeron Smite and both Twin Slice strikes, so the Agility term does not depend on spell power or attack power.",
     "f also casts Fel Fireball and Sargeron Smite three times before and after learning Felblade, each phase on its own target, with level resistance removed by a -100000 target resistance aura 570338; the plain hits must land in the unmodified range before and exactly 2825 (2.5 x 1130) and 1130 (1.0 x 1130) higher after, so the final hit carries the term once."
   ],
   "timeout_ms": 120000,
@@ -18,13 +18,21 @@
       "allow_regeneration": false
     },
     {
-      "id": "g",
+      "id": "s",
       "race": 1,
       "class": 14,
       "level": 60,
       "spell_hit_rating": 10000,
       "allow_regeneration": false,
-      "spell_power": 600,
+      "spell_power": 600
+    },
+    {
+      "id": "a",
+      "race": 1,
+      "class": 14,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "allow_regeneration": false,
       "attack_power": 1500
     }
   ],
@@ -70,17 +78,32 @@
     },
     {
       "action": "learn",
-      "actor": "g",
+      "actor": "s",
       "spell": 501288
     },
     {
       "action": "learn",
-      "actor": "g",
+      "actor": "s",
       "spell": 501321
     },
     {
       "action": "learn",
-      "actor": "g",
+      "actor": "s",
+      "spell": 801901
+    },
+    {
+      "action": "learn",
+      "actor": "a",
+      "spell": 501288
+    },
+    {
+      "action": "learn",
+      "actor": "a",
+      "spell": 501321
+    },
+    {
+      "action": "learn",
+      "actor": "a",
       "spell": 801901
     },
     {
@@ -93,11 +116,19 @@
     },
     {
       "action": "assert",
-      "actor": "g",
+      "actor": "s",
       "metric": "aura",
       "spell": 574146,
       "equals": 0,
-      "label": "g: the fixture starts without Felblade"
+      "label": "s: the fixture starts without Felblade"
+    },
+    {
+      "action": "assert",
+      "actor": "a",
+      "metric": "aura",
+      "spell": 574146,
+      "equals": 0,
+      "label": "a: the fixture starts without Felblade"
     },
     {
       "action": "set_aura",
@@ -124,26 +155,49 @@
     },
     {
       "action": "set_aura",
-      "actor": "g",
+      "actor": "s",
       "spell": 8115,
       "stacks": 1,
       "amount": 1000
     },
     {
       "action": "assert",
-      "actor": "g",
+      "actor": "s",
       "metric": "stat",
       "stat": 1,
       "min": 1130,
       "max": 1130,
-      "label": "g: Agility is fixed at 1130"
+      "label": "s: Agility is fixed at 1130"
     },
     {
       "action": "snapshot",
-      "actor": "g",
+      "actor": "s",
       "metric": "stat",
       "stat": 1,
-      "save_as": "g_agility"
+      "save_as": "s_agility"
+    },
+    {
+      "action": "set_aura",
+      "actor": "a",
+      "spell": 8115,
+      "stacks": 1,
+      "amount": 1000
+    },
+    {
+      "action": "assert",
+      "actor": "a",
+      "metric": "stat",
+      "stat": 1,
+      "min": 1130,
+      "max": 1130,
+      "label": "a: Agility is fixed at 1130"
+    },
+    {
+      "action": "snapshot",
+      "actor": "a",
+      "metric": "stat",
+      "stat": 1,
+      "save_as": "a_agility"
     },
     {
       "action": "assert",
@@ -194,35 +248,67 @@
     },
     {
       "action": "snapshot",
-      "actor": "g",
+      "actor": "s",
       "metric": "spell_effect_value",
       "spell": 501288,
       "effect": 0,
-      "save_as": "g_fireball_before"
+      "save_as": "s_fireball_before"
     },
     {
       "action": "snapshot",
-      "actor": "g",
+      "actor": "s",
       "metric": "spell_effect_value",
       "spell": 501321,
       "effect": 0,
-      "save_as": "g_smite_before"
+      "save_as": "s_smite_before"
     },
     {
       "action": "snapshot",
-      "actor": "g",
+      "actor": "s",
       "metric": "spell_effect_value",
       "spell": 808303,
       "effect": 0,
-      "save_as": "g_twin_main_before"
+      "save_as": "s_twin_main_before"
     },
     {
       "action": "snapshot",
-      "actor": "g",
+      "actor": "s",
       "metric": "spell_effect_value",
       "spell": 808304,
       "effect": 0,
-      "save_as": "g_twin_off_before"
+      "save_as": "s_twin_off_before"
+    },
+    {
+      "action": "snapshot",
+      "actor": "a",
+      "metric": "spell_effect_value",
+      "spell": 501288,
+      "effect": 0,
+      "save_as": "a_fireball_before"
+    },
+    {
+      "action": "snapshot",
+      "actor": "a",
+      "metric": "spell_effect_value",
+      "spell": 501321,
+      "effect": 0,
+      "save_as": "a_smite_before"
+    },
+    {
+      "action": "snapshot",
+      "actor": "a",
+      "metric": "spell_effect_value",
+      "spell": 808303,
+      "effect": 0,
+      "save_as": "a_twin_main_before"
+    },
+    {
+      "action": "snapshot",
+      "actor": "a",
+      "metric": "spell_effect_value",
+      "spell": 808304,
+      "effect": 0,
+      "save_as": "a_twin_off_before"
     },
     {
       "action": "set_power",
@@ -477,12 +563,25 @@
     },
     {
       "action": "learn",
-      "actor": "g",
+      "actor": "s",
       "spell": 574146
     },
     {
       "action": "assert",
-      "actor": "g",
+      "actor": "s",
+      "metric": "aura",
+      "spell": 574146,
+      "equals": 1,
+      "within_ms": 1000
+    },
+    {
+      "action": "learn",
+      "actor": "a",
+      "spell": 574146
+    },
+    {
+      "action": "assert",
+      "actor": "a",
       "metric": "aura",
       "spell": 574146,
       "equals": 1,
@@ -538,51 +637,99 @@
     },
     {
       "action": "assert",
-      "actor": "g",
+      "actor": "s",
       "metric": "spell_effect_value",
       "spell": 501288,
       "effect": 0,
-      "relative_to": "g_fireball_before",
-      "ratio_to": "g_agility",
+      "relative_to": "s_fireball_before",
+      "ratio_to": "s_agility",
       "min": 2.46,
       "max": 2.54,
-      "label": "g: Felblade adds 2.5 x Agility to Fel Fireball"
+      "label": "s: Felblade adds 2.5 x Agility to Fel Fireball"
     },
     {
       "action": "assert",
-      "actor": "g",
+      "actor": "s",
       "metric": "spell_effect_value",
       "spell": 501321,
       "effect": 0,
-      "relative_to": "g_smite_before",
-      "ratio_to": "g_agility",
+      "relative_to": "s_smite_before",
+      "ratio_to": "s_agility",
       "min": 0.96,
       "max": 1.04,
-      "label": "g: Felblade adds 1.0 x Agility to Sargeron Smite"
+      "label": "s: Felblade adds 1.0 x Agility to Sargeron Smite"
     },
     {
       "action": "assert",
-      "actor": "g",
+      "actor": "s",
       "metric": "spell_effect_value",
       "spell": 808303,
       "effect": 0,
-      "relative_to": "g_twin_main_before",
-      "ratio_to": "g_agility",
+      "relative_to": "s_twin_main_before",
+      "ratio_to": "s_agility",
       "min": 0.49,
       "max": 0.51,
-      "label": "g: Felblade adds 0.5 x Agility to the Twin Slice main-hand strike"
+      "label": "s: Felblade adds 0.5 x Agility to the Twin Slice main-hand strike"
     },
     {
       "action": "assert",
-      "actor": "g",
+      "actor": "s",
       "metric": "spell_effect_value",
       "spell": 808304,
       "effect": 0,
-      "relative_to": "g_twin_off_before",
-      "ratio_to": "g_agility",
+      "relative_to": "s_twin_off_before",
+      "ratio_to": "s_agility",
       "min": 0.49,
       "max": 0.51,
-      "label": "g: Felblade adds 0.5 x Agility to the Twin Slice off-hand strike"
+      "label": "s: Felblade adds 0.5 x Agility to the Twin Slice off-hand strike"
+    },
+    {
+      "action": "assert",
+      "actor": "a",
+      "metric": "spell_effect_value",
+      "spell": 501288,
+      "effect": 0,
+      "relative_to": "a_fireball_before",
+      "ratio_to": "a_agility",
+      "min": 2.46,
+      "max": 2.54,
+      "label": "a: Felblade adds 2.5 x Agility to Fel Fireball"
+    },
+    {
+      "action": "assert",
+      "actor": "a",
+      "metric": "spell_effect_value",
+      "spell": 501321,
+      "effect": 0,
+      "relative_to": "a_smite_before",
+      "ratio_to": "a_agility",
+      "min": 0.96,
+      "max": 1.04,
+      "label": "a: Felblade adds 1.0 x Agility to Sargeron Smite"
+    },
+    {
+      "action": "assert",
+      "actor": "a",
+      "metric": "spell_effect_value",
+      "spell": 808303,
+      "effect": 0,
+      "relative_to": "a_twin_main_before",
+      "ratio_to": "a_agility",
+      "min": 0.49,
+      "max": 0.51,
+      "label": "a: Felblade adds 0.5 x Agility to the Twin Slice main-hand strike"
+    },
+    {
+      "action": "assert",
+      "actor": "a",
+      "metric": "spell_effect_value",
+      "spell": 808304,
+      "effect": 0,
+      "relative_to": "a_twin_off_before",
+      "ratio_to": "a_agility",
+      "min": 0.49,
+      "max": 0.51,
+      "label": "a: Felblade adds 0.5 x Agility to the Twin Slice off-hand strike"
     },
     {
       "action": "set_power",
