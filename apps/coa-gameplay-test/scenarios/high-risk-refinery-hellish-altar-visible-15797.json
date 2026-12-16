@@ -11,7 +11,7 @@
     { "action": "set_health", "actor": "p", "value": 5000000, "maximum": 5000000 },
     { "action": "set_aura", "actor": "p", "spell": 1004019, "stacks": 1 },
     { "action": "add_item", "actor": "p", "item": 1303735, "count": 5 },
-    { "action": "teleport", "actor": "p", "map": 0, "x": -12418.44, "y": -3021.52, "z": 116.79 },
+    { "action": "teleport", "actor": "p", "map": 0, "x": -11357.97, "y": -3485.75, "z": 49.1 },
     { "action": "wait", "ms": 1500 },
     { "action": "set_phase", "label": "Join world phase 1, where the altar is spawned", "actor": "p", "value": 1 },
     { "action": "wait", "ms": 2500 },

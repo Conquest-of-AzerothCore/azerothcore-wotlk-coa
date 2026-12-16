@@ -16,7 +16,7 @@
     { "action": "use_item", "actor": "p", "item": 1303736, "spell": 1979733 },
     { "action": "wait", "ms": 4000 },
     { "action": "assert", "label": "CONTROL: no dust away from the altar", "actor": "p", "metric": "item_count", "item": 1303709, "equals": 0 },
-    { "action": "teleport", "actor": "p", "map": 0, "x": 2863.58, "y": -5415.86, "z": 163.55 },
+    { "action": "teleport", "actor": "p", "map": 0, "x": 2856.5, "y": -5416.3, "z": 168.9 },
     { "action": "wait", "ms": 1500 },
     { "action": "set_phase", "label": "Join world phase 1, where the altar is spawned", "actor": "p", "value": 1 },
     { "action": "wait", "ms": 2500 },
@@ -24,7 +24,7 @@
     { "action": "assert", "label": "Its Dark Enchantress guard is spawned", "actor": "p", "metric": "nearby_creature_count", "entry": 918550, "min": 1 },
     { "action": "use_item", "actor": "p", "item": 1303736, "spell": 1979733 },
     { "action": "assert", "label": "Next to the altar the bone is refined into dust", "actor": "p", "metric": "item_count", "item": 1303709, "min": 1, "within_ms": 8000 },
-    { "action": "teleport", "actor": "p", "map": 0, "x": -12418.44, "y": -3021.52, "z": 116.79 },
+    { "action": "teleport", "actor": "p", "map": 0, "x": -11357.97, "y": -3485.75, "z": 49.1 },
     { "action": "wait", "ms": 3000 },
     { "action": "assert", "label": "The Hellish Altar is spawned", "actor": "p", "metric": "nearby_gameobject_count", "entry": 395754, "equals": 1, "within_ms": 3000 }
   ]

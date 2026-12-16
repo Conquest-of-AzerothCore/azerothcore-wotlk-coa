@@ -11,7 +11,7 @@
     { "action": "set_health", "actor": "p", "value": 5000000, "maximum": 5000000 },
     { "action": "set_aura", "actor": "p", "spell": 1004019, "stacks": 1 },
     { "action": "add_item", "actor": "p", "item": 1303748, "count": 5 },
-    { "action": "teleport", "actor": "p", "map": 1, "x": 6257.48, "y": -4579.55, "z": 696.84 },
+    { "action": "teleport", "actor": "p", "map": 1, "x": 5953.66, "y": -4624.57, "z": 718.4 },
     { "action": "wait", "ms": 1500 },
     { "action": "set_phase", "label": "Join world phase 1, where the firepit is spawned", "actor": "p", "value": 1 },
     { "action": "wait", "ms": 2500 },
