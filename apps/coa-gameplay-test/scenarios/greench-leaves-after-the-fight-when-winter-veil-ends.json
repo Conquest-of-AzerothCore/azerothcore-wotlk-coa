@@ -1,14 +1,14 @@
 {
   "schema": 1,
-  "name": "Winter Veil Greench: a pull that runs past his time is fought to the end, then he flies away",
-  "contract": "Pitho 12-15: a pull that is still running when the Greench's 40 minutes are up is not cancelled. If the raid wipes or leaves after that, he does not take another pull: he flies away. The scenario shortens his stay to 20 seconds with .greench tune leave.",
-  "timeout_ms": 120000,
+  "name": "Winter Veil Greench: when Winter Veil ends, a running fight is finished before he leaves",
+  "contract": "Pitho 12-16: when Winter Veil ends the Greench flies away, but not in the middle of a fight. A pull Greatfather Winter has already called still starts, the fight goes on to the end, and when it is lost he flies away instead of waiting for another pull.",
+  "timeout_ms": 180000,
   "location": {
     "map": 1,
-    "x": 6753.0,
-    "y": -3047.6,
-    "z": 572.4,
-    "o": 0.0
+    "x": 6514.18,
+    "y": -3990.95,
+    "z": 658.42,
+    "o": 1.38
   },
   "players": [
     {
@@ -26,9 +26,19 @@
   ],
   "steps": [
     {
+      "action": "set_phase",
+      "actor": "p1",
+      "value": 1
+    },
+    {
+      "action": "set_phase",
+      "actor": "p2",
+      "value": 1
+    },
+    {
       "action": "console",
-      "command": ".greench tune leave 20",
-      "restore": ".greench tune leave 0"
+      "command": ".greench tune return 1",
+      "restore": ".greench tune return 0"
     },
     {
       "action": "console",
@@ -51,12 +61,9 @@
       "restore": ".greench tune minplayers 0"
     },
     {
-      "action": "summon",
-      "actor": "p1",
-      "as": "greench",
-      "entry": 9426000,
-      "distance": 6,
-      "unowned": true
+      "action": "console",
+      "command": ".greench status",
+      "restore": ".greench despawn"
     },
     {
       "action": "set_health",
@@ -71,38 +78,65 @@
       "maximum": 1000000
     },
     {
+      "action": "game_event",
+      "event": 2,
+      "active": true
+    },
+    {
+      "action": "assert",
+      "actor": "p1",
+      "label": "CONTROL: during Winter Veil the Greench lands",
+      "metric": "nearest_creature_distance",
+      "entry": 9426000,
+      "radius": 200,
+      "min": 0,
+      "within_ms": 20000
+    },
+    {
+      "action": "bind_nearby",
+      "actor": "p1",
+      "as": "greench",
+      "entry": 9426000,
+      "radius": 200
+    },
+    {
       "action": "wait",
-      "label": "Let the Greench board his sleigh on his first update",
-      "ms": 500
+      "label": "Let the Greench board his sleigh",
+      "ms": 1000
     },
     {
       "action": "console",
       "command": ".greench pull"
     },
     {
+      "action": "game_event",
+      "event": 2,
+      "active": false
+    },
+    {
       "action": "assert",
       "actor": "greench",
-      "label": "CONTROL: the Greench pulls the raid in",
+      "label": "DISCRIMINATING: the pull Greatfather Winter called before Winter Veil ended still starts",
       "metric": "combat",
       "equals": 1,
       "within_ms": 15000
     },
     {
       "action": "wait",
-      "label": "The pull runs past his 20 seconds",
-      "ms": 25000
+      "label": "The fight runs on after Winter Veil ended",
+      "ms": 15000
     },
     {
       "action": "assert",
       "actor": "greench",
-      "label": "CONTROL: past his time the running pull goes on",
+      "label": "DISCRIMINATING: a running fight is not cut off",
       "metric": "combat",
       "equals": 1
     },
     {
       "action": "assert",
       "actor": "p1",
-      "label": "CONTROL: the Greench stays for the running pull",
+      "label": "DISCRIMINATING: the Greench stays for the running fight",
       "metric": "nearest_creature_distance",
       "entry": 9426000,
       "radius": 200,
@@ -191,7 +225,7 @@
     {
       "action": "assert",
       "actor": "p1",
-      "label": "CONTROL: with the raid 160 yards away the pull ends",
+      "label": "CONTROL: with the raid 160 yards away the fight ends",
       "metric": "combat",
       "equals": 0,
       "within_ms": 10000
@@ -279,7 +313,7 @@
     {
       "action": "assert",
       "actor": "p1",
-      "label": "DISCRIMINATING: after the pull his time is up, so the Greench flies away instead of waiting for another pull",
+      "label": "DISCRIMINATING: after the lost fight he flies away instead of waiting for another pull",
       "metric": "nearest_creature_distance",
       "entry": 9426000,
       "radius": 200,

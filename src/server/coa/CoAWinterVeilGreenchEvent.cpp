@@ -23,6 +23,7 @@
 #include <shared_mutex>
 #include "TemporarySummon.h"
 #include "WorldScript.h"
+#include "WorldState.h"
 #include <cmath>
 #include <mutex>
 
@@ -33,7 +34,8 @@ namespace
 {
 constexpr uint8 SAY_WINTER_ARRIVAL = 0;
 constexpr uint32 SCHEDULE_CHECK_MS = 10000;
-constexpr std::time_t LATE_LANDING_SECONDS = 60;
+constexpr uint32 WORLD_STATE_LAST_DEFEAT = 20140;
+constexpr std::time_t LANDING_RETRY_SECONDS = 60;
 constexpr uint32 PIN_CACHE_ID = 9426000;
 constexpr uint32 PIN_FLAGS = 0x10;
 constexpr uint32 PIN_CHECK_MS = 1000;
@@ -102,6 +104,12 @@ void Announce(std::string const& text)
     ChatHandler(nullptr).SendWorldText("{}", text);
 }
 
+std::time_t NextLanding(Settings const& settings, std::time_t now)
+{
+    return CoAGreench::NextLanding(now, std::time_t(sWorldState->getWorldState(WORLD_STATE_LAST_DEFEAT)),
+        settings.respawnSeconds);
+}
+
 Creature* Land(Settings const& settings)
 {
     if (FindActiveBoss())
@@ -160,6 +168,11 @@ Creature* Land(Settings const& settings)
 }
 }
 
+void Greench::RecordDefeat()
+{
+    sWorldState->setWorldState(WORLD_STATE_LAST_DEFEAT, uint64(GameTime::GetGameTime().count()));
+}
+
 Creature* Greench::FindActiveBoss()
 {
     ActiveBoss const& active = Active();
@@ -191,56 +204,47 @@ public:
         _timer = 0;
 
         Settings const settings = LoadSettings();
-        std::time_t const now = std::time_t(GameTime::GetGameTime().count());
-        bool const mayLand = CoAGreench::MayLandOnSchedule(settings.enabled,
-            sGameEventMgr->IsActiveEvent(GAME_EVENT_WINTER_VEIL));
-        if (_pendingSlot && _pendingInterval != settings.intervalHours)
-            _pendingSlot = 0;
-        if (_pendingSlot && now >= _pendingSlot)
-        {
-            bool const onTime = CoAGreench::InLandingWindow(now, _pendingSlot, LATE_LANDING_SECONDS);
-            _landedSlot = _pendingSlot;
-            _pendingSlot = 0;
-            if (mayLand && onTime)
-                Land(settings);
-        }
+        bool const mayLand = CoAGreench::MayLand(settings.enabled, sGameEventMgr->IsActiveEvent(GAME_EVENT_WINTER_VEIL));
+        if (_mayLand && !mayLand)
+            _leaving = true;
+        else if (mayLand)
+            _leaving = false;
+        _mayLand = mayLand;
 
-        if (!mayLand)
+        Creature* boss = FindActiveBoss();
+        if (_leaving)
         {
-            _pendingSlot = 0;
+            if (boss && boss->AI())
+                boss->AI()->DoAction(ACTION_FLY_AWAY);
+            else
+                _leaving = false;
             return;
         }
+        if (!mayLand || boss)
+            return;
 
-        std::time_t const currentSlot = CoAGreench::CurrentSlot(now, settings.intervalHours);
-        if (currentSlot != _landedSlot && CoAGreench::InLandingWindow(now, currentSlot, LATE_LANDING_SECONDS))
+        std::time_t const now = std::time_t(GameTime::GetGameTime().count());
+        std::time_t const landing = NextLanding(settings, now);
+        if (now >= landing)
         {
-            _landedSlot = currentSlot;
-            Land(settings);
+            if (now >= _retryAt && !Land(settings))
+                _retryAt = now + LANDING_RETRY_SECONDS;
+            return;
         }
-
-        std::time_t const slot = CoAGreench::NextSlot(now, settings.intervalHours);
-        if (now >= CoAGreench::AnnounceTime(slot, settings.warningMinutes))
+        if (now >= CoAGreench::AnnounceTime(landing, settings.warningMinutes) && landing != _announcedLanding)
         {
-            if (slot != _pendingSlot && slot != _landedSlot)
-            {
-                _pendingSlot = slot;
-                _pendingInterval = settings.intervalHours;
-            }
-            if (slot != _announcedSlot && !FindActiveBoss())
-            {
-                _announcedSlot = slot;
-                Announce(WarningText(uint32((slot - now + 59) / 60)));
-            }
+            _announcedLanding = landing;
+            Announce(WarningText(uint32((landing - now + 59) / 60)));
         }
     }
 
 private:
     uint32 _timer = 0;
     uint32 _pinTimer = 0;
-    std::time_t _announcedSlot = 0;
-    std::time_t _pendingSlot = 0;
-    uint32 _pendingInterval = 0;
-    std::time_t _landedSlot = 0;
+    bool _mayLand = false;
+    bool _leaving = false;
+    std::time_t _announcedLanding = 0;
+    std::time_t _retryAt = 0;
 };
 
 class winter_veil_greench_commands : public CommandScript
@@ -256,7 +260,7 @@ public:
             { "melee",      HandleTuneMelee,      SEC_GAMEMASTER, Console::Yes },
             { "respawn",    HandleTuneRespawn,    SEC_GAMEMASTER, Console::Yes },
             { "spells",     HandleTuneSpells,     SEC_GAMEMASTER, Console::Yes },
-            { "leave",      HandleTuneLeave,      SEC_GAMEMASTER, Console::Yes },
+            { "return",     HandleTuneReturn,     SEC_GAMEMASTER, Console::Yes },
         };
         static ChatCommandTable greenchTable =
         {
@@ -296,11 +300,11 @@ public:
     {
         Settings const settings = LoadSettings();
         std::time_t const now = std::time_t(GameTime::GetGameTime().count());
-        std::time_t const slot = CoAGreench::NextSlot(now, settings.intervalHours);
+        std::time_t const landing = NextLanding(settings, now);
         handler->PSendSysMessage("Greench: {} | Winter Veil {} | next landing in {} minutes | minimum players {}.",
             settings.enabled ? "enabled" : "disabled",
             sGameEventMgr->IsActiveEvent(GAME_EVENT_WINTER_VEIL) ? "active" : "inactive",
-            uint32((slot - now + 59) / 60), settings.minPlayers);
+            uint32((std::max(landing, now) - now + 59) / 60), settings.minPlayers);
         if (Creature* boss = FindActiveBoss())
             handler->PSendSysMessage("Active Greench: phase {}, health {}/{} ({:.1f}%).", boss->AI()->GetData(DATA_PHASE),
                 boss->GetHealth(), boss->GetMaxHealth(), boss->GetHealthPct());
@@ -318,6 +322,7 @@ public:
             return true;
         }
         boss->AI()->DoAction(ACTION_DESPAWN);
+        RecordDefeat();
         handler->SendSysMessage("The Greench has left.");
         return true;
     }
@@ -353,11 +358,10 @@ public:
         return true;
     }
 
-    static bool HandleTuneLeave(ChatHandler* handler, uint32 seconds)
+    static bool HandleTuneReturn(ChatHandler* handler, uint32 seconds)
     {
-        LeaveSecondsOverride() = std::min<uint32>(seconds, DAY);
-        handler->PSendSysMessage("The next Greench flies away {} seconds after landing unless a fight is running.",
-            LoadSettings().leaveSeconds);
+        RespawnSecondsOverride() = std::min<uint32>(seconds, DAY);
+        handler->PSendSysMessage("The Greench lands again {} seconds after a defeat.", LoadSettings().respawnSeconds);
         return true;
     }
 

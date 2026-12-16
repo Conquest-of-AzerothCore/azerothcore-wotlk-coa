@@ -1581,8 +1581,8 @@ CoA.Ping.ActionDurationMs = 4000
 CoA.Ping.MaxPointDistance = 300
 
 # Winter Veil world boss The Abominable Greench in Winterspring.
-# Enable: 1 lands the Greench every IntervalHours hours while Winter Veil (game event 2) is active.
-# GMs can always start him with .greench start.
+# Enable: 1 keeps the Greench in Winterspring while Winter Veil (game event 2) is active. When Winter Veil ends he flies
+# away once no fight with him is running. GMs can always start him with .greench start.
 CoA.WinterVeilGreench.Enable = 1
 # BaseHealth: the Greench's health for up to MinPlayers players.
 CoA.WinterVeilGreench.BaseHealth = 21177750
@@ -1590,14 +1590,11 @@ CoA.WinterVeilGreench.BaseHealth = 21177750
 CoA.WinterVeilGreench.HealthPerExtraPlayer = 1270665
 # MinPlayers: the fight is tuned for at least this many players and never scales below it.
 CoA.WinterVeilGreench.MinPlayers = 10
-# WarningMinutes: minutes before the landing that the server-wide announcement goes out.
+# WarningMinutes: minutes before he lands again after a defeat that the server-wide announcement goes out.
 CoA.WinterVeilGreench.WarningMinutes = 20
-# IntervalHours: hours between landings, counted from midnight server time (1 = 00:00, 01:00, 02:00, ...). Must divide 24
-# (1, 2, 3, 4, 6, 8, 12 or 24); any other value falls back to 1.
-CoA.WinterVeilGreench.IntervalHours = 1
-# DespawnMinutes: minutes after landing that the Greench stays. When they are up he flies away, unless a fight with him
-# is still running: that fight goes on to the end, and he flies away after it if it is lost.
-CoA.WinterVeilGreench.DespawnMinutes = 40
+# RespawnMinutes: minutes after the Greench is defeated or removed with .greench despawn before he lands again. The time
+# of the defeat is kept across restarts.
+CoA.WinterVeilGreench.RespawnMinutes = 60
 # Arena: where the Greench lands, as "map x y z orientation" (Lake Kel'Theril, Winterspring).
 CoA.WinterVeilGreench.Arena = "1 6514.18 -3990.95 658.42 1.38"
 # GreatfatherWinter: where Greatfather Winter stands on the arena map, as "x y z orientation".

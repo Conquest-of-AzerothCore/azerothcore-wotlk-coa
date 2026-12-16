@@ -132,8 +132,7 @@ struct Settings
     uint32 healthPerExtraPlayer = 1270665;
     uint32 minPlayers = CoAGreench::MinParticipants;
     uint32 warningMinutes = 20;
-    uint32 intervalHours = 1;
-    uint32 leaveSeconds = 2400;
+    uint32 respawnSeconds = 3600;
     float treeDistance = 50.0f;
     float arenaRadius = 85.0f;
     float clearRadius = 100.0f;
@@ -179,7 +178,7 @@ inline uint32& ClearRespawnSecondsOverride()
     return value;
 }
 
-inline uint32& LeaveSecondsOverride()
+inline uint32& RespawnSecondsOverride()
 {
     static uint32 value = 0;
     return value;
@@ -195,12 +194,9 @@ inline Settings LoadSettings()
     if (MinPlayersOverride())
         s.minPlayers = MinPlayersOverride();
     s.warningMinutes = sConfigMgr->GetOption<uint32>("CoA.WinterVeilGreench.WarningMinutes", 20);
-    s.intervalHours = CoAGreench::ValidIntervalHours(sConfigMgr->GetOption<uint32>("CoA.WinterVeilGreench.IntervalHours",
-        CoAGreench::DefaultIntervalHours));
-    s.leaveSeconds = std::max<uint32>(1, sConfigMgr->GetOption<uint32>("CoA.WinterVeilGreench.DespawnMinutes", 40))
-        * 60;
-    if (LeaveSecondsOverride())
-        s.leaveSeconds = LeaveSecondsOverride();
+    s.respawnSeconds = sConfigMgr->GetOption<uint32>("CoA.WinterVeilGreench.RespawnMinutes", 60) * 60;
+    if (RespawnSecondsOverride())
+        s.respawnSeconds = RespawnSecondsOverride();
     s.treeDistance = sConfigMgr->GetOption<float>("CoA.WinterVeilGreench.TreeDistance", 50.0f);
     s.arenaRadius = sConfigMgr->GetOption<float>("CoA.WinterVeilGreench.ArenaRadius", 85.0f);
     s.clearRadius = std::max(0.0f, sConfigMgr->GetOption<float>("CoA.WinterVeilGreench.ClearRadius", 100.0f));
@@ -290,6 +286,7 @@ inline ActiveBoss& Active()
 }
 
 Creature* FindActiveBoss();
+void RecordDefeat();
 GameObjectAI* NewBossBoundAI(GameObject* go);
 void GrantRewards(Creature* boss, Participants const& participants);
 LootStoreItem* PickPresentItem(Player const* player, std::list<LootStoreItem*> const& entries, Loot const& loot);

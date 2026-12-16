@@ -136,7 +136,6 @@ struct boss_winter_veil_greench : public ScriptedAI
     void InitializeAI() override
     {
         _settings = LoadSettings();
-        _leaveTimer = _settings.leaveSeconds * IN_MILLISECONDS;
         ApplyMaxHealth(_settings.baseHealth, true);
         Active() = ActiveBoss{ me->GetGUID(), me->GetMapId() };
         ScriptedAI::InitializeAI();
@@ -228,6 +227,7 @@ struct boss_winter_veil_greench : public ScriptedAI
 
     void JustDied(Unit*) override
     {
+        RecordDefeat();
         EndCombatLog(true);
         if (Creature* sleigh = ObjectAccessor::GetCreature(*me, _sleighGuid))
             sleigh->AI()->DoAction(ACTION_RESET);
@@ -330,6 +330,9 @@ struct boss_winter_veil_greench : public ScriptedAI
             case ACTION_DESPAWN:
                 DespawnAll();
                 break;
+            case ACTION_FLY_AWAY:
+                _leaving = true;
+                break;
             case ACTION_ALLOW_PULL:
                 _pullAllowed = true;
                 if (_phase == PHASE_PATROL)
@@ -397,8 +400,6 @@ struct boss_winter_veil_greench : public ScriptedAI
         if (_phase == PHASE_DONE)
             return;
 
-        _leaveTimer = _leaveTimer > diff ? _leaveTimer - diff : 0;
-
         if (_clearTimer <= diff)
         {
             SetArenaRespawn(me->GetMap(), _clearedSpawns, CLEAR_HOLD_SECONDS, true);
@@ -415,7 +416,7 @@ struct boss_winter_veil_greench : public ScriptedAI
 
         if (!me->IsInCombat())
         {
-            if (!_leaveTimer && !_pullCalled)
+            if (_leaving && !_pullCalled)
             {
                 FlyAway();
                 return;
@@ -808,6 +809,7 @@ private:
 
         ClearRaidAuras();
         me->CombatStop(true);
+        RecordDefeat();
         EndCombatLog(true);
         GrantRewards(me, _participants);
         _summons.DespawnAll();
@@ -1154,7 +1156,7 @@ private:
     bool _inSleigh = false;
     bool _flopRooted = false;
     uint32 _clearTimer = 0;
-    uint32 _leaveTimer = 0;
+    bool _leaving = false;
     uint32 _phase = PHASE_PATROL;
     bool _arenaSpawned = false;
     bool _engaged = false;
