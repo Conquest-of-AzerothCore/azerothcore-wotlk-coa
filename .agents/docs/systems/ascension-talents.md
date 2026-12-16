@@ -86,6 +86,19 @@ legacy `core.ascension_build.<spec>` / `core.ascension_bar.<spec>` archetype his
 `core.ascension_slot.<index>.build.<spec>` / `.bar.<spec>` so histories cannot leak between slots. Class
 changes invalidate all these records and reset the active slot, preserving purchased unlock spells.
 
+When a CoA class character gains a progression rank (`AscensionProgression::Ranks`) that keeps its lower ranks
+active, `AscensionClassService::MoveActionButtonsToGainedRank` moves every button holding exactly the previous
+highest known rank to the new rank: the live bar, the other slots' records and every stored `.bar.<spec>` history.
+The bar is resent as `SMSG_ACTION_BUTTONS` state 1 after the rank's learn packet (at the end of a progression
+batch, or from the trainer hook after a purchase). `RankGainMovesActionButtons(RankGainSource)` decides which
+learns count: automatic progression (`SynchronizeProgression`) and Book of Ascension purchases move buttons; a direct
+GM or harness learn does not, nor does a rank listed in `core.ascension_purchased_ranks` (a record nothing shrinks)
+that is learned inside a specialization switch, a slot switch, a known-entries upload that switches specialization or
+the login sync (each opens a `RankGainSourceScope` with `OwnedRankRestore`). Ranks re-learned while levelling after a
+prestige, outside those scopes, are gains and move the buttons; inside a switch back to the levelling specialization
+they are restores (known limitation in ADR 1708). A button on a deeper rank keeps it, and a button on a talent
+entry's own rank keeps it through a specialization switch and back (ADR 1708).
+
 These slots use the existing native packets and client spells. They do not implement named loadout requests
 `0x0778`–`0x077A` or the Mystic Enchant profiles also mentioned in the original Tome descriptions.
 

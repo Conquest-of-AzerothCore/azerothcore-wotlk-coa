@@ -22,12 +22,28 @@ struct KnownEntry
     std::uint32_t LearnOrder = 0;
 };
 
+struct SavedActionButton
+{
+    std::uint32_t Button;
+    std::uint32_t Action;
+    std::uint32_t PreviousRank = 0;
+
+    static constexpr std::uint32_t ButtonIndex(std::uint32_t storedButton) { return storedButton & 0xFF; }
+    static constexpr SavedActionButton FromRecord(std::uint32_t storedButton, std::uint32_t action)
+    {
+        return { ButtonIndex(storedButton), action, storedButton >> 8 };
+    }
+
+    std::uint32_t StoredButton() const { return Button | (PreviousRank << 8); }
+    bool operator==(SavedActionButton const&) const = default;
+};
+
 struct SpecializationSlot
 {
     std::uint32_t ClassId = 0;
     std::uint32_t SpecId = 0;
     std::vector<KnownEntry> Entries;
-    std::vector<std::pair<std::uint32_t, std::uint32_t>> Actions;
+    std::vector<SavedActionButton> Actions;
 };
 
 std::vector<std::uint32_t> SpecializationSlotRecord(SpecializationSlot const& slot);
