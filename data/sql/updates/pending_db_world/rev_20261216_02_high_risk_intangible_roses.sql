@@ -1,0 +1,75 @@
+START TRANSACTION;
+
+INSERT INTO `gameobject_template` (`entry`, `type`, `displayId`, `name`, `IconName`, `castBarCaption`, `unk1`, `size`, `Data0`, `Data1`, `Data2`, `Data3`, `Data4`, `Data5`, `Data6`, `Data7`, `Data8`, `Data9`, `Data10`, `Data11`, `Data12`, `Data13`, `Data14`, `Data15`, `Data16`, `Data17`, `Data18`, `Data19`, `Data20`, `Data21`, `Data22`, `Data23`, `AIName`, `ScriptName`, `VerifiedBuild`) VALUES
+(394922, 3, 1065339, 'Intangible Rose', '', '', '', 0.25, 2008, 395812, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '', '', 0),
+(395812, 3, 1065339, 'Intangible Rose', '', '', '', 0.25, 2008, 395812, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, '', '', 0) ON DUPLICATE KEY UPDATE `type` = VALUES(`type`), `displayId` = VALUES(`displayId`), `name` = VALUES(`name`), `size` = VALUES(`size`), `Data0` = VALUES(`Data0`), `Data1` = VALUES(`Data1`), `Data3` = VALUES(`Data3`), `Data10` = VALUES(`Data10`), `Data12` = VALUES(`Data12`);
+
+DELETE FROM `gameobject_loot_template` WHERE `Entry` = 395812;
+INSERT INTO `gameobject_loot_template` (`Entry`, `Item`, `Reference`, `Chance`, `QuestRequired`, `LootMode`, `GroupId`, `MinCount`, `MaxCount`, `Comment`) VALUES
+(395812, 1303715, 0, 100, 0, 1, 0, 1, 1, 'Intangible Rose - Spectral Rose');
+
+DELETE FROM `gameobject` WHERE `guid` BETWEEN 12101120 AND 12101180;
+INSERT INTO `gameobject` (`guid`, `id`, `map`, `zoneId`, `areaId`, `spawnMask`, `phaseMask`, `position_x`, `position_y`, `position_z`, `orientation`, `rotation0`, `rotation1`, `rotation2`, `rotation3`, `spawntimesecs`, `animprogress`, `state`, `ScriptName`, `VerifiedBuild`, `Comment`) VALUES
+(12101120, 395812, 1, 618, 0, 1, 1, 7728.020, -3790.660, 727.908, 0, 0, 0, 0, 1, 300, 100, 1, '', 0, 'Intangible Rose (High-Risk refinery)'),
+(12101121, 395812, 1, 618, 0, 1, 1, 7724.350, -3793.850, 727.995, 0, 0, 0, 0, 1, 300, 100, 1, '', 0, 'Intangible Rose (High-Risk refinery)'),
+(12101122, 395812, 1, 618, 0, 1, 1, 7725.510, -3791.260, 727.504, 0, 0, 0, 0, 1, 300, 100, 1, '', 0, 'Intangible Rose (High-Risk refinery)'),
+(12101123, 395812, 1, 618, 0, 1, 1, 7468.230, -5117.480, 741.593, 0, 0, 0, 0, 1, 300, 100, 1, '', 0, 'Intangible Rose (High-Risk refinery)'),
+(12101124, 395812, 1, 618, 0, 1, 1, 7463.940, -5115.070, 741.651, 0, 0, 0, 0, 1, 300, 100, 1, '', 0, 'Intangible Rose (High-Risk refinery)'),
+(12101125, 395812, 1, 618, 0, 1, 1, 7466.680, -5115.230, 741.113, 0, 0, 0, 0, 1, 300, 100, 1, '', 0, 'Intangible Rose (High-Risk refinery)'),
+(12101126, 395812, 1, 618, 0, 1, 1, 7136.320, -4552.820, 603.497, 0, 0, 0, 0, 1, 300, 100, 1, '', 0, 'Intangible Rose (High-Risk refinery)'),
+(12101127, 395812, 1, 618, 0, 1, 1, 7131.250, -4552.530, 603.709, 0, 0, 0, 0, 1, 300, 100, 1, '', 0, 'Intangible Rose (High-Risk refinery)'),
+(12101128, 395812, 1, 618, 0, 1, 1, 7133.850, -4551.480, 603.014, 0, 0, 0, 0, 1, 300, 100, 1, '', 0, 'Intangible Rose (High-Risk refinery)'),
+(12101129, 395812, 1, 618, 0, 1, 1, 6644.630, -2550.360, 530.317, 0, 0, 0, 0, 1, 300, 100, 1, '', 0, 'Intangible Rose (High-Risk refinery)'),
+(12101130, 395812, 1, 618, 0, 1, 1, 6646.680, -2545.890, 530.364, 0, 0, 0, 0, 1, 300, 100, 1, '', 0, 'Intangible Rose (High-Risk refinery)'),
+(12101131, 395812, 1, 618, 0, 1, 1, 6646.730, -2548.670, 529.596, 0, 0, 0, 0, 1, 300, 100, 1, '', 0, 'Intangible Rose (High-Risk refinery)'),
+(12101132, 395812, 1, 618, 0, 1, 1, 6407.010, -4816.340, 724.275, 0, 0, 0, 0, 1, 300, 100, 1, '', 0, 'Intangible Rose (High-Risk refinery)'),
+(12101133, 395812, 1, 618, 0, 1, 1, 6411.730, -4814.290, 724.204, 0, 0, 0, 0, 1, 300, 100, 1, '', 0, 'Intangible Rose (High-Risk refinery)'),
+(12101134, 395812, 1, 618, 0, 1, 1, 6409.760, -4816.450, 723.506, 0, 0, 0, 0, 1, 300, 100, 1, '', 0, 'Intangible Rose (High-Risk refinery)'),
+(12101135, 395812, 1, 618, 0, 1, 1, 6400.730, -3301.500, 596.130, 0, 0, 0, 0, 1, 300, 100, 1, '', 0, 'Intangible Rose (High-Risk refinery)'),
+(12101136, 395812, 1, 618, 0, 1, 1, 6400.470, -3296.430, 596.061, 0, 0, 0, 0, 1, 300, 100, 1, '', 0, 'Intangible Rose (High-Risk refinery)'),
+(12101137, 395812, 1, 618, 0, 1, 1, 6401.800, -3298.980, 595.103, 0, 0, 0, 0, 1, 300, 100, 1, '', 0, 'Intangible Rose (High-Risk refinery)'),
+(12101138, 395812, 1, 618, 0, 1, 1, 6303.250, -3904.060, 688.109, 0, 0, 0, 0, 1, 300, 100, 1, '', 0, 'Intangible Rose (High-Risk refinery)'),
+(12101139, 395812, 1, 618, 0, 1, 1, 6307.370, -3906.220, 688.158, 0, 0, 0, 0, 1, 300, 100, 1, '', 0, 'Intangible Rose (High-Risk refinery)'),
+(12101140, 395812, 1, 618, 0, 1, 1, 6305.920, -3904.110, 687.494, 0, 0, 0, 0, 1, 300, 100, 1, '', 0, 'Intangible Rose (High-Risk refinery)'),
+(12101141, 395812, 1, 618, 0, 1, 1, 6160.970, -5090.160, 789.832, 0, 0, 0, 0, 1, 300, 100, 1, '', 0, 'Intangible Rose (High-Risk refinery)'),
+(12101142, 395812, 1, 618, 0, 1, 1, 6166.030, -5090.440, 789.620, 0, 0, 0, 0, 1, 300, 100, 1, '', 0, 'Intangible Rose (High-Risk refinery)'),
+(12101143, 395812, 1, 618, 0, 1, 1, 6163.570, -5089.100, 789.055, 0, 0, 0, 0, 1, 300, 100, 1, '', 0, 'Intangible Rose (High-Risk refinery)'),
+(12101144, 395812, 1, 618, 0, 1, 1, 5768.700, -4542.810, 764.034, 0, 0, 0, 0, 1, 300, 100, 1, '', 0, 'Intangible Rose (High-Risk refinery)'),
+(12101145, 395812, 1, 618, 0, 1, 1, 5765.070, -4539.720, 763.858, 0, 0, 0, 0, 1, 300, 100, 1, '', 0, 'Intangible Rose (High-Risk refinery)'),
+(12101146, 395812, 1, 618, 0, 1, 1, 5766.040, -4542.110, 763.269, 0, 0, 0, 0, 1, 300, 100, 1, '', 0, 'Intangible Rose (High-Risk refinery)'),
+(12101147, 395812, 1, 618, 0, 1, 1, 5117.550, -4971.440, 879.680, 0, 0, 0, 0, 1, 300, 100, 1, '', 0, 'Intangible Rose (High-Risk refinery)'),
+(12101148, 395812, 1, 618, 0, 1, 1, 5112.540, -4970.670, 879.893, 0, 0, 0, 0, 1, 300, 100, 1, '', 0, 'Intangible Rose (High-Risk refinery)'),
+(12101149, 395812, 1, 618, 0, 1, 1, 5115.230, -4969.870, 879.160, 0, 0, 0, 0, 1, 300, 100, 1, '', 0, 'Intangible Rose (High-Risk refinery)'),
+(12101150, 394922, 1, 1377, 0, 1, 1, -6268.350, 383.790, 17.461, 0, 0, 0, 0, 1, 300, 100, 1, '', 0, 'Intangible Rose (High-Risk refinery)'),
+(12101151, 394922, 1, 1377, 0, 1, 1, -6263.630, 384.390, 17.309, 0, 0, 0, 0, 1, 300, 100, 1, '', 0, 'Intangible Rose (High-Risk refinery)'),
+(12101152, 394922, 1, 1377, 0, 1, 1, -6266.160, 385.280, 16.801, 0, 0, 0, 0, 1, 300, 100, 1, '', 0, 'Intangible Rose (High-Risk refinery)'),
+(12101153, 394922, 1, 1377, 0, 1, 1, -6274.360, 906.990, 11.043, 0, 0, 0, 0, 1, 300, 100, 1, '', 0, 'Intangible Rose (High-Risk refinery)'),
+(12101154, 394922, 1, 1377, 0, 1, 1, -6275.140, 902.610, 11.000, 0, 0, 0, 0, 1, 300, 100, 1, '', 0, 'Intangible Rose (High-Risk refinery)'),
+(12101155, 394922, 1, 1377, 0, 1, 1, -6275.930, 904.990, 10.495, 0, 0, 0, 0, 1, 300, 100, 1, '', 0, 'Intangible Rose (High-Risk refinery)'),
+(12101156, 394922, 1, 1377, 0, 1, 1, -6467.180, 1524.690, 6.840, 0, 0, 0, 0, 1, 300, 100, 1, '', 0, 'Intangible Rose (High-Risk refinery)'),
+(12101157, 394922, 1, 1377, 0, 1, 1, -6462.530, 1525.060, 6.836, 0, 0, 0, 0, 1, 300, 100, 1, '', 0, 'Intangible Rose (High-Risk refinery)'),
+(12101158, 394922, 1, 1377, 0, 1, 1, -6464.740, 1523.680, 6.370, 0, 0, 0, 0, 1, 300, 100, 1, '', 0, 'Intangible Rose (High-Risk refinery)'),
+(12101159, 394922, 1, 1377, 0, 1, 1, -6821.270, 1859.480, 5.441, 0, 0, 0, 0, 1, 300, 100, 1, '', 0, 'Intangible Rose (High-Risk refinery)'),
+(12101160, 394922, 1, 1377, 0, 1, 1, -6824.860, 1856.490, 5.444, 0, 0, 0, 0, 1, 300, 100, 1, '', 0, 'Intangible Rose (High-Risk refinery)'),
+(12101161, 394922, 1, 1377, 0, 1, 1, -6822.280, 1857.080, 4.982, 0, 0, 0, 0, 1, 300, 100, 1, '', 0, 'Intangible Rose (High-Risk refinery)'),
+(12101162, 394922, 1, 1377, 0, 1, 1, -6915.330, 23.180, 9.171, 0, 0, 0, 0, 1, 300, 100, 1, '', 0, 'Intangible Rose (High-Risk refinery)'),
+(12101163, 394922, 1, 1377, 0, 1, 1, -6919.170, 25.880, 9.119, 0, 0, 0, 0, 1, 300, 100, 1, '', 0, 'Intangible Rose (High-Risk refinery)'),
+(12101164, 394922, 1, 1377, 0, 1, 1, -6916.550, 25.510, 8.651, 0, 0, 0, 0, 1, 300, 100, 1, '', 0, 'Intangible Rose (High-Risk refinery)'),
+(12101165, 394922, 1, 1377, 0, 1, 1, -7171.900, 917.140, 11.351, 0, 0, 0, 0, 1, 300, 100, 1, '', 0, 'Intangible Rose (High-Risk refinery)'),
+(12101166, 394922, 1, 1377, 0, 1, 1, -7171.710, 912.660, 11.008, 0, 0, 0, 0, 1, 300, 100, 1, '', 0, 'Intangible Rose (High-Risk refinery)'),
+(12101167, 394922, 1, 1377, 0, 1, 1, -7170.600, 914.950, 10.797, 0, 0, 0, 0, 1, 300, 100, 1, '', 0, 'Intangible Rose (High-Risk refinery)'),
+(12101168, 394922, 1, 1377, 0, 1, 1, -7223.850, 301.180, 42.613, 0, 0, 0, 0, 1, 300, 100, 1, '', 0, 'Intangible Rose (High-Risk refinery)'),
+(12101169, 394922, 1, 1377, 0, 1, 1, -7228.340, 301.350, 42.877, 0, 0, 0, 0, 1, 300, 100, 1, '', 0, 'Intangible Rose (High-Risk refinery)'),
+(12101170, 394922, 1, 1377, 0, 1, 1, -7226.020, 302.460, 42.334, 0, 0, 0, 0, 1, 300, 100, 1, '', 0, 'Intangible Rose (High-Risk refinery)'),
+(12101171, 394922, 1, 1377, 0, 1, 1, -7564.990, 1715.700, 6.124, 0, 0, 0, 0, 1, 300, 100, 1, '', 0, 'Intangible Rose (High-Risk refinery)'),
+(12101172, 394922, 1, 1377, 0, 1, 1, -7569.450, 1716.020, 6.065, 0, 0, 0, 0, 1, 300, 100, 1, '', 0, 'Intangible Rose (High-Risk refinery)'),
+(12101173, 394922, 1, 1377, 0, 1, 1, -7567.300, 1714.660, 5.658, 0, 0, 0, 0, 1, 300, 100, 1, '', 0, 'Intangible Rose (High-Risk refinery)'),
+(12101174, 394922, 1, 1377, 0, 1, 1, -8060.490, 696.820, 6.137, 0, 0, 0, 0, 1, 300, 100, 1, '', 0, 'Intangible Rose (High-Risk refinery)'),
+(12101175, 394922, 1, 1377, 0, 1, 1, -8060.620, 701.310, 6.175, 0, 0, 0, 0, 1, 300, 100, 1, '', 0, 'Intangible Rose (High-Risk refinery)'),
+(12101176, 394922, 1, 1377, 0, 1, 1, -8059.360, 699.100, 5.664, 0, 0, 0, 0, 1, 300, 100, 1, '', 0, 'Intangible Rose (High-Risk refinery)'),
+(12101177, 394922, 1, 1377, 0, 1, 1, -8068.180, 1751.430, 0.383, 0, 0, 0, 0, 1, 300, 100, 1, '', 0, 'Intangible Rose (High-Risk refinery)'),
+(12101178, 394922, 1, 1377, 0, 1, 1, -8063.720, 1751.110, 0.419, 0, 0, 0, 0, 1, 300, 100, 1, '', 0, 'Intangible Rose (High-Risk refinery)'),
+(12101179, 394922, 1, 1377, 0, 1, 1, -8066.030, 1750.070, -0.104, 0, 0, 0, 0, 1, 300, 100, 1, '', 0, 'Intangible Rose (High-Risk refinery)'),
+(12101180, 395812, 1, 618, 0, 1, 1, 5685.200, -4428.400, 783.410, 0, 0, 0, 0, 1, 300, 100, 1, '', 0, 'Intangible Rose (High-Risk refinery)');
+
+COMMIT;
