@@ -4,20 +4,26 @@
  */
 
 #include "AscensionCompatOpcodes.h"
+#include "CellImpl.h"
 #include "CoABugReportService.h"
 #include "Config.h"
+#include "Creature.h"
+#include "GameObject.h"
 #include "GameTime.h"
 #include "GitRevision.h"
+#include "GridNotifiersImpl.h"
 #include "Log.h"
+#include "Map.h"
 #include "Player.h"
 #include "ScriptMgr.h"
 #include "WorldPacket.h"
 #include "WorldSession.h"
+#include <algorithm>
 #include <atomic>
+#include <cmath>
 #include <deque>
 #include <memory>
 #include <mutex>
-#include <sstream>
 #include <unordered_map>
 
 namespace
@@ -89,15 +95,95 @@ namespace
         player->SendDirectMessage(&packet);
     }
 
+    class NearestVisibleGameObjectCheck
+    {
+    public:
+        NearestVisibleGameObjectCheck(Player const& player, float range) : _player(player), _range(range) { }
+
+        bool operator()(GameObject const* object)
+        {
+            if (!object || !object->isSpawned() || !_player.CanSeeOrDetect(object, false, true))
+                return false;
+            if (!_player.IsWithinDistInMap(object, _range))
+                return false;
+            _range = _player.GetDistance(object);
+            return true;
+        }
+
+    private:
+        Player const& _player;
+        float _range;
+    };
+
     std::string ServerContext(Player* player, CoABugReport::Report const& report)
     {
-        std::ostringstream context;
-        context << "\n\n### Server context\nCategory ID: " << report.Category << "\nPriority: " << report.Priority
-            << "\nClass ID: " << uint32(player->getClass()) << "\nLevel: " << uint32(player->GetLevel())
-            << "\nMap ID: " << player->GetMapId() << "\nPosition: " << player->GetPositionX() << ", "
-            << player->GetPositionY() << ", " << player->GetPositionZ() << "\nCore revision: "
-            << GitRevision::GetHash() << '\n';
-        return context.str();
+        CoABugReport::ContextSnapshot snapshot;
+        snapshot.Category = report.Category;
+        snapshot.Priority = report.Priority;
+        snapshot.ClassId = player->getClass();
+        snapshot.Level = player->GetLevel();
+        snapshot.MapId = player->GetMapId();
+        snapshot.ZoneId = player->GetZoneId();
+        snapshot.AreaId = player->GetAreaId();
+        snapshot.PhaseMask = player->GetPhaseMask();
+        Map const* map = player->FindMap();
+        if (map)
+            snapshot.Difficulty = static_cast<uint32>(map->GetDifficulty());
+        snapshot.PosX = player->GetPositionX();
+        snapshot.PosY = player->GetPositionY();
+        snapshot.PosZ = player->GetPositionZ();
+        snapshot.InCombat = player->IsInCombat();
+        snapshot.Mounted = player->IsMounted();
+        snapshot.InWater = player->IsInWater();
+        snapshot.InBattleground = player->InBattleground();
+
+        if (Unit const* target = map ? player->GetSelectedUnit() : nullptr;
+            target && player->CanSeeOrDetect(target, false, true))
+        {
+            CoABugReport::TargetSnapshot targetInfo;
+            targetInfo.Level = target->GetLevel();
+            targetInfo.HealthPct = static_cast<uint8>(std::clamp(std::lround(target->GetHealthPct()), 0l, 100l));
+            if (Creature const* creature = target->ToCreature())
+            {
+                targetInfo.Kind = "creature";
+                targetInfo.Entry = creature->GetEntry();
+                targetInfo.SpawnId = creature->GetSpawnId();
+            }
+            else if (target->IsPlayer())
+                targetInfo.Kind = "player";
+            else
+            {
+                targetInfo.Kind = "unit";
+                targetInfo.Entry = target->GetEntry();
+            }
+            snapshot.Target = std::move(targetInfo);
+        }
+
+        if (map)
+        {
+            GameObject* nearest = nullptr;
+            NearestVisibleGameObjectCheck check(*player, 25.0f);
+            Acore::GameObjectLastSearcher<NearestVisibleGameObjectCheck> searcher(player, nearest, check);
+            Cell::VisitObjects(player, searcher, 25.0f);
+            if (nearest)
+            {
+                long const dist = std::max(0l, std::lround(player->GetDistance(nearest)));
+                snapshot.NearestObject = CoABugReport::GameObjectSnapshot{
+                    nearest->GetEntry(),
+                    nearest->GetSpawnId(),
+                    static_cast<uint32>(dist)
+                };
+            }
+        }
+
+        for (auto const& [questId, status] : player->getQuestStatusMap())
+        {
+            if (status.Status == QUEST_STATUS_INCOMPLETE || status.Status == QUEST_STATUS_COMPLETE)
+                snapshot.ActiveQuests.push_back(questId);
+        }
+
+        snapshot.CoreRevision = GitRevision::GetHash();
+        return CoABugReport::FormatContext(snapshot);
     }
 
     void Submit(Player* player, CoABugReport::Report const& report)

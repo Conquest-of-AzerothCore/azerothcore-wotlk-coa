@@ -7,20 +7,148 @@
 #define COA_BUG_REPORT_SERVICE_H
 
 #include <algorithm>
+#include <cmath>
 #include <cstdint>
 #include <cstdio>
 #include <filesystem>
 #include <fstream>
+#include <optional>
+#include <sstream>
 #include <string>
 #include <string_view>
 #include <unordered_map>
 #include <utility>
+#include <vector>
 
 namespace CoABugReport
 {
     constexpr std::size_t MaxPayload = 12000;
     constexpr std::size_t MaxTitle = 0x80;
     constexpr std::size_t MaxDescription = 0x1000;
+    constexpr std::size_t MaxActiveQuestsInContext = 25;
+
+    struct TargetSnapshot
+    {
+        std::string Kind;
+        uint32_t Entry = 0;
+        uint32_t SpawnId = 0;
+        uint8_t Level = 0;
+        uint8_t HealthPct = 0;
+    };
+
+    struct GameObjectSnapshot
+    {
+        uint32_t Entry = 0;
+        uint32_t SpawnId = 0;
+        uint32_t DistanceYards = 0;
+    };
+
+    struct ContextSnapshot
+    {
+        uint32_t Category = 0;
+        uint32_t Priority = 0;
+        uint8_t ClassId = 0;
+        uint8_t Level = 0;
+        uint32_t MapId = 0;
+        uint32_t ZoneId = 0;
+        uint32_t AreaId = 0;
+        uint32_t PhaseMask = 1;
+        uint32_t Difficulty = 0;
+        float PosX = 0.0f;
+        float PosY = 0.0f;
+        float PosZ = 0.0f;
+        bool InCombat = false;
+        bool Mounted = false;
+        bool InWater = false;
+        bool InBattleground = false;
+        std::optional<TargetSnapshot> Target;
+        std::optional<GameObjectSnapshot> NearestObject;
+        std::vector<uint32_t> ActiveQuests;
+        std::string CoreRevision;
+    };
+
+    inline std::string FormatContext(ContextSnapshot const& snapshot)
+    {
+        std::ostringstream context;
+        context << "\n\n### Server context\n"
+            << "Category ID: " << snapshot.Category
+            << "\nPriority: " << snapshot.Priority
+            << "\nClass ID: " << uint32_t(snapshot.ClassId)
+            << "\nLevel: " << uint32_t(snapshot.Level)
+            << "\nMap ID: " << snapshot.MapId
+            << "\nZone ID: " << snapshot.ZoneId
+            << "\nArea ID: " << snapshot.AreaId
+            << "\nPhase mask: " << snapshot.PhaseMask
+            << "\nDifficulty: " << snapshot.Difficulty
+            << "\nPosition: " << snapshot.PosX << ", " << snapshot.PosY << ", " << snapshot.PosZ;
+
+        std::vector<std::string_view> states;
+        if (snapshot.InCombat)
+            states.push_back("combat");
+        if (snapshot.Mounted)
+            states.push_back("mounted");
+        if (snapshot.InWater)
+            states.push_back("water");
+        if (snapshot.InBattleground)
+            states.push_back("battleground");
+        if (!states.empty())
+        {
+            context << "\nState: ";
+            for (std::size_t i = 0; i < states.size(); ++i)
+            {
+                if (i > 0)
+                    context << ", ";
+                context << states[i];
+            }
+        }
+
+        if (snapshot.Target)
+        {
+            TargetSnapshot const& target = *snapshot.Target;
+            if (target.Kind == "player")
+            {
+                context << "\nTarget: player level " << uint32_t(target.Level)
+                    << " hp " << uint32_t(target.HealthPct) << '%';
+            }
+            else
+            {
+                context << "\nTarget: " << target.Kind << " entry " << target.Entry;
+                if (target.SpawnId)
+                    context << " spawn " << target.SpawnId;
+                context << " level " << uint32_t(target.Level)
+                    << " hp " << uint32_t(target.HealthPct) << '%';
+            }
+        }
+
+        if (snapshot.NearestObject)
+        {
+            GameObjectSnapshot const& object = *snapshot.NearestObject;
+            context << "\nNearest object: entry " << object.Entry;
+            if (object.SpawnId)
+                context << " spawn " << object.SpawnId;
+            context << " dist " << object.DistanceYards << "yd";
+        }
+
+        if (!snapshot.ActiveQuests.empty())
+        {
+            std::vector<uint32_t> quests = snapshot.ActiveQuests;
+            std::sort(quests.begin(), quests.end());
+            quests.erase(std::unique(quests.begin(), quests.end()), quests.end());
+            std::size_t const shown = std::min(quests.size(), MaxActiveQuestsInContext);
+            context << "\nActive quests: ";
+            for (std::size_t i = 0; i < shown; ++i)
+            {
+                if (i > 0)
+                    context << ", ";
+                context << quests[i];
+            }
+            if (quests.size() > shown)
+                context << " (+" << (quests.size() - shown) << " more)";
+        }
+
+        context << "\nCore revision: " << snapshot.CoreRevision << '\n';
+        return context.str();
+    }
 
     struct Report
     {
