@@ -1,3 +1,5 @@
+START TRANSACTION;
+
 UPDATE `gameobject` SET `position_x` = 4930.857, `position_y` = -6955.314, `position_z` = 133.889, `orientation` = 3.033, `rotation0` = -0.730143, `rotation1` = 0.038693, `rotation2` = 0.681126, `rotation3` = 0.038227 WHERE `guid` = 12101009 AND `id` = 395797;
 
 DELETE FROM `gameobject` WHERE `guid` BETWEEN 12101110 AND 12101118;
@@ -16,3 +18,5 @@ DELETE FROM `creature` WHERE `guid` IN (12101110, 12101111);
 INSERT INTO `creature` (`guid`, `id`, `map`, `zoneId`, `areaId`, `spawnMask`, `phaseMask`, `equipment_id`, `position_x`, `position_y`, `position_z`, `orientation`, `spawntimesecs`, `wander_distance`, `currentwaypoint`, `curhealth`, `curmana`, `MovementType`, `npcflag`, `unit_flags`, `dynamicflags`, `ScriptName`, `VerifiedBuild`, `CreateObject`, `Comment`) VALUES
 (12101110, 997440, 1, 618, 0, 1, 1, 0, 6831.310, -2524.607, 558.368, 0, 2700, 0, 0, 1, 0, 0, 0, 0, 0, '', 0, 0, 'Winterfall Brewer (High-Risk elite)'),
 (12101111, 997440, 1, 618, 0, 1, 1, 0, 6870.201, -5020.832, 692.491, 2.649, 2700, 0, 0, 1, 0, 0, 0, 0, 0, '', 0, 0, 'Winterfall Brewer (High-Risk elite)');
+
+COMMIT;
