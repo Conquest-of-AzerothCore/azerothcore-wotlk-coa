@@ -65,6 +65,10 @@ accepted that this touches a shared engine file.
   Obliteration.
 - `CoARotationAssist` (`GetCastReplacement`) now sees Primordial Blast as itself during the buff, and the top rank for
   a lower rank.
+- While an Elemental Mastery alteration buff and the Runic Obliteration buff stand together, a Primordial Blast
+  request by name casts the plain highest-rank blast, not the altered blast it casts once `805742` is gone; the
+  owner kept this on 2026-12-16 (card Q3-rm-5, option A). Whether the two buffs can coexist on one Runemaster was
+  not verified.
 - `Player::SetTemporarySpellReplacement` (the single-change call) never sets `CastAs` and erases the original's
   entry in both of its branches, so only a batch can publish a cast target. No single call sets a Primordial Blast
   replacement today.
