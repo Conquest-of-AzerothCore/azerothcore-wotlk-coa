@@ -1,0 +1,185 @@
+{
+  "schema": 1,
+  "name": "Cultist: an Eldritch Bastion reset keeps Twilight Shieldtoss's global cooldown sweep (#15488)",
+  "contract": [
+    "Eldritch Bastion 561336 (Spell.dbc) 'gives you a $h% chance on Shadow Damage dealt to reset the cooldown of",
+    "Twilight Shieldtoss' ($h = ProcChance 10). #15488: after a reset from an instant Shadow ability the button",
+    "looked ready while the server refused it. Those instants and Shieldtoss share StartRecoveryCategory 133, and",
+    "the proc runs inside the instant's cast, before its 1.5 s global cooldown starts. The reset sent",
+    "SMSG_CLEAR_COOLDOWN, which also clears the client's global cooldown sweep of that button, and nothing sent",
+    "the sweep again. The merged decisions are that a reset re-sends the remaining global cooldown as",
+    "SMSG_SPELL_COOLDOWN (Electrocutioner #11288, Dawn's Arrival #12086) and that a reset of a spell that is not",
+    "cooling sends no clear (#15655). The trigger is Hammer of Twilight 806830 (instant, Shadow,",
+    "StartRecoveryTime 1500). Its Insanity cost and the 40 Insanity marker 680602 are set as fixtures, and 823764",
+    "removes Shadow resists. The 10% roll is forced to 100% with a +1000% SPELLMOD_CHANCE_OF_SUCCESS mutant on",
+    "561336, so no assertion depends on chance. CONTROL: without 561336 neither Shieldtoss nor Hammer of Twilight",
+    "sends a cooldown packet for 572141 and the 8 s cooldown stays. DISCRIMINATING: after the reset the last",
+    "SMSG_SPELL_COOLDOWN of 572141 carries 1..1500 ms; without the re-send none is ever sent (-1).",
+    "DISCRIMINATING: a second Shadow hit while Shieldtoss is ready sends no further SMSG_CLEAR_COOLDOWN (opcode",
+    "478) for 572141; the unconditional reset sent one and wiped the sweep again. The server refuses Shieldtoss",
+    "with SPELL_FAILED_NOT_READY (67) during the global cooldown and accepts it afterwards. 561336 is unlearned",
+    "before that last cast, because Shieldtoss's own Shadow hit would otherwise reset it."
+  ],
+  "timeout_ms": 60000,
+  "players": [
+    {
+      "id": "cultist",
+      "race": 1,
+      "class": 25,
+      "level": 60,
+      "melee_hit_rating": 10000,
+      "spell_hit_rating": 10000,
+      "expertise_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "dummy",
+      "owner": "cultist",
+      "entry": 36,
+      "level": 60,
+      "health": 1000000,
+      "distance": 3,
+      "stationary": true
+    }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let spawn AI and level scaling settle", "ms": 5000 },
+    { "action": "add_item", "actor": "cultist", "item": 2534 },
+    { "action": "equip", "actor": "cultist", "item": 2534, "slot": 15 },
+    { "action": "add_item", "actor": "cultist", "item": 2129 },
+    { "action": "equip", "actor": "cultist", "item": 2129, "slot": 16 },
+    { "action": "set_skill", "actor": "cultist", "skill": 173, "value": 300, "maximum": 300 },
+    { "action": "learn", "actor": "cultist", "spell": 572141 },
+    { "action": "learn", "actor": "cultist", "spell": 806830 },
+    { "action": "set_aura", "actor": "cultist", "spell": 823764, "stacks": 1 },
+    { "action": "set_power", "actor": "cultist", "power": 0, "value": 1500 },
+    {
+      "action": "cast", "label": "Put Twilight Shieldtoss on its 8 s cooldown without Eldritch Bastion",
+      "actor": "cultist", "spell": 572141, "target": "dummy"
+    },
+    {
+      "action": "assert", "label": "SETUP: Twilight Shieldtoss is accepted",
+      "actor": "cultist", "metric": "cast_failure", "spell": 572141, "equals": 0
+    },
+    {
+      "action": "assert", "label": "SETUP: Twilight Shieldtoss lands before Eldritch Bastion is learned",
+      "actor": "cultist", "metric": "spell_damage_count", "spell": 572141, "target": "dummy", "equals": 1,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert", "label": "Wait for Twilight Shieldtoss's global cooldown",
+      "actor": "cultist", "metric": "global_cooldown_ms", "spell": 572141, "equals": 0, "within_ms": 2000
+    },
+    { "action": "set_aura", "actor": "cultist", "spell": 500706, "stacks": 40 },
+    { "action": "set_aura", "actor": "cultist", "spell": 680602, "stacks": 1 },
+    {
+      "action": "cast", "label": "Hammer of Twilight without Eldritch Bastion",
+      "actor": "cultist", "spell": 806830, "target": "dummy"
+    },
+    { "action": "wait", "label": "Pass the next player update", "ms": 100 },
+    {
+      "action": "assert", "label": "SETUP: the first Hammer of Twilight deals Shadow damage",
+      "actor": "cultist", "metric": "spell_damage_count", "spell": 806830, "target": "dummy", "equals": 1
+    },
+    {
+      "action": "assert", "label": "CONTROL: without Eldritch Bastion the Shadow hit leaves Shieldtoss cooling",
+      "actor": "cultist", "metric": "cooldown_ms", "spell": 572141, "min": 1
+    },
+    {
+      "action": "assert", "label": "CONTROL: without a reset no cooldown packet is sent for Shieldtoss",
+      "actor": "cultist", "metric": "spell_cooldown_packet_ms", "spell": 572141, "equals": -1
+    },
+    { "action": "learn", "actor": "cultist", "spell": 561336 },
+    {
+      "action": "spell_mod_mutant", "label": "Force Eldritch Bastion's 10% roll",
+      "actor": "cultist", "spell": 561336, "op": 18, "percent": 1000
+    },
+    {
+      "action": "assert", "label": "Wait for the first Hammer of Twilight's global cooldown",
+      "actor": "cultist", "metric": "global_cooldown_ms", "spell": 572141, "equals": 0, "within_ms": 2000
+    },
+    { "action": "set_aura", "actor": "cultist", "spell": 500706, "stacks": 40 },
+    { "action": "set_aura", "actor": "cultist", "spell": 680602, "stacks": 1 },
+    {
+      "action": "assert", "label": "SETUP: Shieldtoss is still cooling before the resetting hit",
+      "actor": "cultist", "metric": "cooldown_ms", "spell": 572141, "min": 1
+    },
+    {
+      "action": "cast", "label": "Hammer of Twilight resets Twilight Shieldtoss",
+      "actor": "cultist", "spell": 806830, "target": "dummy"
+    },
+    { "action": "wait", "label": "Let the next-update global cooldown re-send run", "ms": 100 },
+    {
+      "action": "assert", "label": "SETUP: the resetting Hammer of Twilight deals Shadow damage",
+      "actor": "cultist", "metric": "spell_damage_count", "spell": 806830, "target": "dummy", "equals": 2
+    },
+    {
+      "action": "assert", "label": "CONTRACT: Eldritch Bastion resets Twilight Shieldtoss on the server",
+      "actor": "cultist", "metric": "cooldown_ms", "spell": 572141, "equals": 0
+    },
+    {
+      "action": "assert", "label": "SETUP: the triggering instant's global cooldown is running",
+      "actor": "cultist", "metric": "global_cooldown_ms", "spell": 572141, "min": 1, "max": 1500
+    },
+    {
+      "action": "assert", "label": "DISCRIMINATING: the client is sent the remaining global cooldown for Shieldtoss",
+      "actor": "cultist", "metric": "spell_cooldown_packet_ms", "spell": 572141, "min": 1, "max": 1500
+    },
+    {
+      "action": "cast", "label": "Try Twilight Shieldtoss during the global cooldown",
+      "actor": "cultist", "spell": 572141, "target": "dummy"
+    },
+    {
+      "action": "assert", "label": "CONTRACT: the server refuses Shieldtoss while the sweep is shown",
+      "actor": "cultist", "metric": "cast_failure", "spell": 572141, "equals": 67
+    },
+    {
+      "action": "assert", "label": "Wait for the resetting hit's global cooldown",
+      "actor": "cultist", "metric": "global_cooldown_ms", "spell": 572141, "equals": 0, "within_ms": 2000
+    },
+    {
+      "action": "snapshot", "label": "Count the clears before a hit with Shieldtoss ready",
+      "actor": "cultist", "metric": "server_packets", "opcode": 478, "row": 572141, "save_as": "clears"
+    },
+    { "action": "set_aura", "actor": "cultist", "spell": 500706, "stacks": 40 },
+    { "action": "set_aura", "actor": "cultist", "spell": 680602, "stacks": 1 },
+    {
+      "action": "cast", "label": "Hammer of Twilight while Twilight Shieldtoss is ready",
+      "actor": "cultist", "spell": 806830, "target": "dummy"
+    },
+    { "action": "wait", "label": "Pass the next player update", "ms": 100 },
+    {
+      "action": "assert", "label": "SETUP: the third Hammer of Twilight deals Shadow damage",
+      "actor": "cultist", "metric": "spell_damage_count", "spell": 806830, "target": "dummy", "equals": 3
+    },
+    {
+      "action": "assert", "label": "DISCRIMINATING: a ready Shieldtoss is not cleared again",
+      "actor": "cultist", "metric": "server_packets", "opcode": 478, "row": 572141, "relative_to": "clears",
+      "equals": 0
+    },
+    { "action": "unlearn", "label": "Stop Shieldtoss from resetting itself", "actor": "cultist", "spell": 561336 },
+    {
+      "action": "assert", "label": "Wait for the third Hammer of Twilight's global cooldown",
+      "actor": "cultist", "metric": "global_cooldown_ms", "spell": 572141, "equals": 0, "within_ms": 2000
+    },
+    { "action": "set_power", "actor": "cultist", "power": 0, "value": 1500 },
+    {
+      "action": "cast", "label": "Cast the reset Twilight Shieldtoss after the global cooldown",
+      "actor": "cultist", "spell": 572141, "target": "dummy"
+    },
+    {
+      "action": "assert", "label": "CONTRACT: the reset Twilight Shieldtoss is accepted after the global cooldown",
+      "actor": "cultist", "metric": "cast_failure", "spell": 572141, "equals": 0
+    },
+    {
+      "action": "assert", "label": "CONTRACT: the second Twilight Shieldtoss lands",
+      "actor": "cultist", "metric": "spell_damage_count", "spell": 572141, "target": "dummy", "equals": 2,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert", "label": "CONTRACT: it starts its own cooldown again",
+      "actor": "cultist", "metric": "cooldown_ms", "spell": 572141, "min": 6000, "max": 8000
+    }
+  ]
+}

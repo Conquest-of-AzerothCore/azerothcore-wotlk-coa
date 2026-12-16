@@ -27218,8 +27218,10 @@
       "label_suffix": "reset_rate",
       "quote": "and gives you a $h% chance on Shadow Damage dealt to reset the cooldown of Twilight Shieldtoss.",
       "talent": 560091,
-      "trigger_spell": 806830,
+      "trigger_spell": 572141,
       "reset_spell": 572141,
+      "reset_between_attempts": true,
+      "base_mana_per_attempt": true,
       "chance_pct": 5,
       "control_casts": 50,
       "casts": 1500,
@@ -27229,22 +27231,12 @@
       "min_detectable": 4,
       "attempt_auras": [
         {
-          "spell": 500706,
-          "stacks": 40,
-          "source": "precondition fixture: Hammer of Twilight 806830 requires >= 40 Insanity and drains 40 Insanity on cast (AscensionCultistAbilities.cpp:53-54,88-89)"
-        },
-        {
-          "spell": 680602,
-          "stacks": 1,
-          "source": "precondition fixture: CasterAuraSpell 680602 (40 Insanity helper marker) required by Hammer of Twilight 806830 (Spell.dbc)"
-        },
-        {
           "spell": 823764,
           "stacks": 1,
-          "source": "precondition fixture: removes Shadow full resists on Hammer of Twilight 806830 so every cast lands Shadow damage"
+          "source": "precondition fixture: removes Shadow full resists on Twilight Shieldtoss 572141 so every cast lands Shadow damage"
         }
       ],
-      "observe_source": "Dreadnought weapon set (2534 Rondel dagger satisfies 806830 EquippedItemSubClassMask 173555; 2129 shield equipped via for_entry). $h = 5 (560091 Spell.dbc ProcChance 5; AscensionCultistEvents.cpp:90,200 checks dealt && Shadow && Chance(player, 560091) via roll_chance_f and calls Reduce(player, 524876, INT32_MAX) -> RemoveSpellCooldown(572141, true) sending SMSG_CLEAR_COOLDOWN 0x1DE). Trigger: Hammer of Twilight 806830 (SchoolMask 32 Shadow, 0 mana, instant, 1500 ms GCD). Control: 50 casts x 4 parts = 200 hits unlearned (0 resets). Treatment: 4 pooled parts x 1500 casts = 6000 damaging Shadow hits (>= 5755 needed for residual_target 0.001 per pair, min_detectable 4 pts, G-20 +-2 pt band around 5%). Reference search 2026-11-25: coa-history 560091/561365 0 events (passive/proc; 572141 Twilight Shieldtoss 4 casts); coabuildhub spells_master_index.json 560091 carries an older version ('Increases your Armor contribution from your shield by 15%.', omitting the reset clause, G-9); installed server Spell.dbc (15% shield armor, 5% Shadow damage reset) governs."
+      "observe_source": "Dreadnought weapon set (2129 shield satisfies 572141 EquippedItemClass 4 SubClassMask 64). $h = 5 (560091 Spell.dbc ProcChance 5; aura_ascension_cultist_event in AscensionCultistEvents.cpp checks dealt && Shadow && Chance(player, 560091) via roll_chance_f and calls ModifyAscensionCooldown(player, 524876, 0, false), which sends one SMSG_CLEAR_COOLDOWN 0x1DE for each Twilight Shieldtoss rank that is cooling and none for a ready one (#15488), so 572141 must be cooling when the roll happens). Trigger: Twilight Shieldtoss 572141 itself (SchoolMask 32 Shadow, Speed 35, 15% base mana, SPELL_ATTR7 NO_ATTACK_MISS): its 8 s cooldown starts at the cast and its one hit on the single dummy rolls after that, one roll per trial. Hammer of Twilight 806830 with a primed Shieldtoss would roll twice per trial, because the priming Shieldtoss also deals Shadow damage. Control: 50 casts x 4 parts = 200 hits unlearned (only the fixture resets). Treatment: 4 pooled parts x 1500 casts = 6000 damaging Shadow hits (>= 5755 needed for residual_target 0.001 per pair, min_detectable 4 pts, G-20 +-2 pt band around 5%). Reference search 2026-11-25: coa-history 560091/561365 0 events (passive/proc; 572141 Twilight Shieldtoss 4 casts); coabuildhub spells_master_index.json 560091 carries an older version ('Increases your Armor contribution from your shield by 15%.', omitting the reset clause, G-9); installed server Spell.dbc (15% shield armor, 5% Shadow damage reset) governs."
     },
     {
       "spell": 561336,
@@ -27308,8 +27300,10 @@
       "label_suffix": "reset_rate",
       "quote": "and gives you a $h% chance on Shadow Damage dealt to reset the cooldown of Twilight Shieldtoss.",
       "talent": 561336,
-      "trigger_spell": 806830,
+      "trigger_spell": 572141,
       "reset_spell": 572141,
+      "reset_between_attempts": true,
+      "base_mana_per_attempt": true,
       "chance_pct": 10,
       "control_casts": 50,
       "casts": 1800,
@@ -27319,22 +27313,12 @@
       "min_detectable": 4,
       "attempt_auras": [
         {
-          "spell": 500706,
-          "stacks": 40,
-          "source": "precondition fixture: Hammer of Twilight 806830 requires >= 40 Insanity and drains 40 Insanity on cast (AscensionCultistAbilities.cpp:53-54,88-89)"
-        },
-        {
-          "spell": 680602,
-          "stacks": 1,
-          "source": "precondition fixture: CasterAuraSpell 680602 (40 Insanity helper marker) required by Hammer of Twilight 806830 (Spell.dbc)"
-        },
-        {
           "spell": 823764,
           "stacks": 1,
-          "source": "precondition fixture: removes Shadow full resists on Hammer of Twilight 806830 so every cast lands Shadow damage"
+          "source": "precondition fixture: removes Shadow full resists on Twilight Shieldtoss 572141 so every cast lands Shadow damage"
         }
       ],
-      "observe_source": "Dreadnought weapon set (2534 Rondel dagger satisfies 806830; 2129 shield equipped via for_entry). $h = 10 (561336 Spell.dbc ProcChance 10; AscensionCultistEvents.cpp:90,200 checks dealt && Shadow && Chance(player, 561336) via roll_chance_f and calls Reduce(player, 524876, INT32_MAX) -> RemoveSpellCooldown(572141, true) sending SMSG_CLEAR_COOLDOWN 0x1DE). Trigger: Hammer of Twilight 806830 (SchoolMask 32 Shadow, 0 mana, instant, 1500 ms GCD). Control: 50 casts x 7 parts = 350 hits unlearned (0 resets). Treatment: 7 pooled parts x 1800 casts = 12600 damaging Shadow hits (>= 10905 needed for residual_target 0.001 per pair, min_detectable 4 pts, G-20 +-2 pt band around 10%). Reference search 2026-11-25: coa-history 561336/561365 0 events (passive/proc; 572141 Twilight Shieldtoss 4 casts); coabuildhub spells_master_index.json has no entry for rank 2 561336; installed server Spell.dbc (30% shield armor, 10% Shadow damage reset) governs."
+      "observe_source": "Dreadnought weapon set (2129 shield satisfies 572141 EquippedItemClass 4 SubClassMask 64). $h = 10 (561336 Spell.dbc ProcChance 10; aura_ascension_cultist_event in AscensionCultistEvents.cpp checks dealt && Shadow && Chance(player, 561336) via roll_chance_f and calls ModifyAscensionCooldown(player, 524876, 0, false), which sends one SMSG_CLEAR_COOLDOWN 0x1DE for each Twilight Shieldtoss rank that is cooling and none for a ready one (#15488), so 572141 must be cooling when the roll happens). Trigger: Twilight Shieldtoss 572141 itself (SchoolMask 32 Shadow, Speed 35, 15% base mana, SPELL_ATTR7 NO_ATTACK_MISS): its 8 s cooldown starts at the cast and its one hit on the single dummy rolls after that, one roll per trial. Hammer of Twilight 806830 with a primed Shieldtoss would roll twice per trial, because the priming Shieldtoss also deals Shadow damage. Control: 50 casts x 7 parts = 350 hits unlearned (only the fixture resets). Treatment: 7 pooled parts x 1800 casts = 12600 damaging Shadow hits (>= 10905 needed for residual_target 0.001 per pair, min_detectable 4 pts, G-20 +-2 pt band around 10%). Reference search 2026-11-25: coa-history 561336/561365 0 events (passive/proc; 572141 Twilight Shieldtoss 4 casts); coabuildhub spells_master_index.json has no entry for rank 2 561336; installed server Spell.dbc (30% shield armor, 10% Shadow damage reset) governs."
     },
     {
       "spell": 300287,

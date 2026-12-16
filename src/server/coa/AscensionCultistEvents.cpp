@@ -9,6 +9,7 @@
 #include "Player.h"
 #include "Random.h"
 #include "ScriptMgr.h"
+#include "Spell.h"
 #include "SpellAuraEffects.h"
 #include "SpellAuras.h"
 #include "SpellMgr.h"
@@ -231,7 +232,7 @@ class aura_ascension_cultist_event : public AuraScript
                 }
                 break;
             case 525065: Cast(player, target, 525066); break;
-            case 560091: case 561336: Reduce(player, 524876, INT32_MAX); break;
+            case 560091: case 561336: ModifyAscensionCooldown(player, 524876, 0, false); break;
             case 560320:
                 Reduce(player, 806222, INT32_MAX);
                 Cast(player, player, 561288);
