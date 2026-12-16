@@ -95,6 +95,26 @@ namespace
         player->SendDirectMessage(&packet);
     }
 
+    class NearestVisibleGameObjectCheck
+    {
+    public:
+        NearestVisibleGameObjectCheck(Player const& player, float range) : _player(player), _range(range) { }
+
+        bool operator()(GameObject const* object)
+        {
+            if (!object || !object->isSpawned() || !_player.CanSeeOrDetect(object, false, true))
+                return false;
+            if (!_player.IsWithinDistInMap(object, _range))
+                return false;
+            _range = _player.GetDistance(object);
+            return true;
+        }
+
+    private:
+        Player const& _player;
+        float _range;
+    };
+
     std::string ServerContext(Player* player, CoABugReport::Report const& report)
     {
         CoABugReport::ContextSnapshot snapshot;
@@ -117,7 +137,8 @@ namespace
         snapshot.InWater = player->IsInWater();
         snapshot.InBattleground = player->InBattleground();
 
-        if (Unit const* target = map ? player->GetSelectedUnit() : nullptr)
+        if (Unit const* target = map ? player->GetSelectedUnit() : nullptr;
+            target && player->CanSeeOrDetect(target, false, true))
         {
             CoABugReport::TargetSnapshot targetInfo;
             targetInfo.Level = target->GetLevel();
@@ -141,10 +162,10 @@ namespace
         if (map)
         {
             GameObject* nearest = nullptr;
-            Acore::NearestGameObjectCheck check(*player);
-            Acore::GameObjectLastSearcher<Acore::NearestGameObjectCheck> searcher(player, nearest, check);
+            NearestVisibleGameObjectCheck check(*player, 25.0f);
+            Acore::GameObjectLastSearcher<NearestVisibleGameObjectCheck> searcher(player, nearest, check);
             Cell::VisitObjects(player, searcher, 25.0f);
-            if (nearest && nearest->isSpawned() && player->IsWithinDistInMap(nearest, 25.0f))
+            if (nearest)
             {
                 long const dist = std::max(0l, std::lround(player->GetDistance(nearest)));
                 snapshot.NearestObject = CoABugReport::GameObjectSnapshot{
