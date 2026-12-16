@@ -106,8 +106,13 @@ void Announce(std::string const& text)
 
 std::time_t NextLanding(Settings const& settings, std::time_t now)
 {
-    return CoAGreench::NextLanding(now, std::time_t(sWorldState->getWorldState(WORLD_STATE_LAST_DEFEAT)),
-        settings.respawnSeconds);
+    std::time_t lastDefeat = std::time_t(sWorldState->getWorldState(WORLD_STATE_LAST_DEFEAT));
+    if (lastDefeat > now)
+    {
+        lastDefeat = now;
+        sWorldState->setWorldState(WORLD_STATE_LAST_DEFEAT, uint64(now));
+    }
+    return CoAGreench::NextLanding(now, lastDefeat, settings.respawnSeconds);
 }
 
 Creature* Land(Settings const& settings)
@@ -204,7 +209,8 @@ public:
         _timer = 0;
 
         Settings const settings = LoadSettings();
-        bool const mayLand = CoAGreench::MayLand(settings.enabled, sGameEventMgr->IsActiveEvent(GAME_EVENT_WINTER_VEIL));
+        bool const mayLand = CoAGreench::MayLand(settings.enabled,
+            sGameEventMgr->IsActiveEvent(GAME_EVENT_WINTER_VEIL));
         Creature* boss = FindActiveBoss();
         if (_mayLand && !mayLand && boss)
             _leavingGuid = boss->GetGUID();
