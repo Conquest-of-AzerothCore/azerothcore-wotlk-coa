@@ -103,6 +103,7 @@
 #include "UpdateFields.h"
 #include "VMapFactory.h"
 #include "VMapMgr2.h"
+#include "Vehicle.h"
 #include "World.h"
 #include "WorldPacket.h"
 #include "WorldSession.h"
@@ -4566,6 +4567,18 @@ private:
         {
             Unit const* base = unit->GetVehicleBase();
             return base ? base->GetEntry() : 0;
+        }
+        if (metric == "vehicle_passengers")
+        {
+            Vehicle const* vehicle = unit->GetVehicleKit();
+            if (!vehicle)
+                return 0;
+            auto const target = step.get_optional<std::string>("target");
+            ObjectGuid const wanted = target ? GetUnit(*target)->GetGUID() : ObjectGuid::Empty;
+            return double(std::ranges::count_if(vehicle->Seats, [&](auto const& seat)
+            {
+                return !seat.second.IsEmpty() && (!target || seat.second.Passenger.Guid == wanted);
+            }));
         }
         if (metric == "can_fly")
             return unit->CanFly();

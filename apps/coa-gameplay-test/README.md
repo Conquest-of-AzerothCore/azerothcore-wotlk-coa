@@ -792,6 +792,8 @@ reports whether the player carries it (for example `8` customize, `64` faction c
 `creature_type` reads the native type used by creature-type targeting and effects.
 `mount_display_id` reads the unit's actual mount display; zero means the unit is dismounted.
 `vehicle_base_entry` reads the entry of the unit the actor rides as a vehicle passenger; zero means it rides none.
+`vehicle_passengers` counts the occupied seats of the actor's own vehicle, zero without one, and works for a player
+whose mount is a vehicle. With `target` it is 1 when that unit sits in one of them, otherwise 0.
 `can_fly` is 1 while the unit may fly, and `flight_speed_rate` reads its current flight speed rate.
 `cast_speed_multiplier` observes the native cast-time multiplier; smaller values mean faster casts.
 `spell_crit_chance` observes the player's Shadow spell critical chance, in percentage points.
