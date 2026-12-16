@@ -1,0 +1,432 @@
+{
+  "schema": 1,
+  "name": "A by-name Primordial Blast during Runic Obliteration casts the highest rank and keeps the buff (#15697)",
+  "contract": [
+    "Report #15697: a level 57 Runemaster owning Primordial Blast ranks 1 to 6 (800732, 502823 to 502827) loses the",
+    "Runic Obliteration buff 805742 to a Primordial Blast macro. While the buff is up, the rank 6 button holds Runic",
+    "Obliteration 805794 and only rank 6 is superseded in the client spellbook; the lower ranks stay listed. The lab",
+    "client (2026-12-15) sends 805794 for the button and rank 5 502826 for a typed or macro /cast Primordial Blast,",
+    "which the server redirected to 805794, consuming the buff. Owner ruling, 2026-12-15: only the transformed button",
+    "casts Runic Obliteration; a Primordial Blast request stays Primordial Blast and keeps the buff. Owner ruling,",
+    "2026-12-16: during the buff a lower-rank request is cast as the highest rank the player owns (rank 6, base 511",
+    "against 305 for rank 5). The gameplay cast action builds a real CMSG_CAST_SPELL with the requested id, so",
+    "spell_damage_count per rank id separates the cast rank. Controls: without the buff, before and after, a rank 5",
+    "request casts rank 5; a rank 6 request during the buff is a plain rank 6 blast; the button (805794) still fires",
+    "three 807014 missiles and consumes the buff. Primordial Blast shares category 785 (8 s); reset_cooldown clears",
+    "ranks 5 and 6 before each blast and ignore_gcd skips the 1 s global cooldown."
+  ],
+  "timeout_ms": 90000,
+  "location": {
+    "map": 0,
+    "x": -8949.95,
+    "y": -132.493,
+    "z": 83.5312,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 32,
+      "level": 57,
+      "allow_regeneration": false,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "enemy",
+      "owner": "p",
+      "entry": 36,
+      "level": 57,
+      "health": 1000000,
+      "distance": 10
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let login hooks and class synchronisation settle",
+      "ms": 3000
+    },
+    {
+      "action": "learn",
+      "actor": "p",
+      "spell": 800732
+    },
+    {
+      "action": "learn",
+      "actor": "p",
+      "spell": 502823
+    },
+    {
+      "action": "learn",
+      "actor": "p",
+      "spell": 502824
+    },
+    {
+      "action": "learn",
+      "actor": "p",
+      "spell": 502825
+    },
+    {
+      "action": "learn",
+      "actor": "p",
+      "spell": 502826
+    },
+    {
+      "action": "learn",
+      "actor": "p",
+      "spell": 502827
+    },
+    {
+      "action": "relog",
+      "actor": "p"
+    },
+    {
+      "action": "wait",
+      "label": "Let login state settle",
+      "ms": 3000
+    },
+    {
+      "action": "set_action_button",
+      "label": "Primordial Blast rank 6 on the first button, as in the report",
+      "actor": "p",
+      "button": 0,
+      "spell": 502827
+    },
+    {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 10040,
+      "stacks": 3
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the mana pool holds several blasts",
+      "actor": "p",
+      "metric": "max_power",
+      "power": 0,
+      "min": 20000,
+      "within_ms": 2000
+    },
+    {
+      "action": "set_power",
+      "actor": "p",
+      "power": 0,
+      "value": 20000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: rank 5 is active beside rank 6",
+      "actor": "p",
+      "metric": "spell_active",
+      "spell": 502826,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: rank 6 is active",
+      "actor": "p",
+      "metric": "spell_active",
+      "spell": 502827,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the client spellbook lists rank 5",
+      "actor": "p",
+      "metric": "client_knows_spell",
+      "spell": 502826,
+      "equals": 1
+    },
+    {
+      "action": "cast",
+      "label": "Control without the buff: a rank 5 request",
+      "actor": "p",
+      "spell": 502826,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: without the buff a rank 5 request casts rank 5",
+      "actor": "p",
+      "metric": "spell_damage_count",
+      "spell": 502826,
+      "target": "enemy",
+      "within_ms": 4000,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: without the buff no rank 6 damage",
+      "actor": "p",
+      "metric": "spell_damage_count",
+      "spell": 502827,
+      "target": "enemy",
+      "equals": 0
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "p",
+      "spell": 502826
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "p",
+      "spell": 502827
+    },
+    {
+      "action": "set_power",
+      "actor": "p",
+      "power": 0,
+      "value": 20000
+    },
+    {
+      "action": "set_aura",
+      "label": "Runic Obliteration 805742 transforms Primordial Blast",
+      "actor": "p",
+      "spell": 805742,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: rank 5 is replaced on the server",
+      "actor": "p",
+      "metric": "temporary_spell_replacement",
+      "spell": 502826,
+      "equals": 805794,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the rank 6 button holds Runic Obliteration",
+      "actor": "p",
+      "metric": "action_button",
+      "button": 0,
+      "equals": 805794
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the client spellbook shows Runic Obliteration",
+      "actor": "p",
+      "metric": "client_knows_spell",
+      "spell": 805794,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: rank 6 is superseded in the client spellbook",
+      "actor": "p",
+      "metric": "client_knows_spell",
+      "spell": 502827,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: rank 5 stays in the client spellbook, so a typed /cast Primordial Blast sends it",
+      "actor": "p",
+      "metric": "client_knows_spell",
+      "spell": 502826,
+      "equals": 1
+    },
+    {
+      "action": "cast",
+      "label": "A by-name /cast Primordial Blast during the buff sends rank 5 (lab, 2026-12-15)",
+      "actor": "p",
+      "spell": 502826,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "label": "FIX: the rank 5 request is cast as the highest rank, rank 6 (owner ruling, 2026-12-16)",
+      "actor": "p",
+      "metric": "spell_damage_count",
+      "spell": 502827,
+      "target": "enemy",
+      "within_ms": 4000,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "FIX: the rank 5 request adds no rank 5 damage",
+      "actor": "p",
+      "metric": "spell_damage_count",
+      "spell": 502826,
+      "target": "enemy",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "FIX: no Runic Obliteration missile",
+      "actor": "p",
+      "metric": "spell_damage_count",
+      "spell": 807014,
+      "target": "enemy",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "FIX: the by-name Primordial Blast keeps the buff (owner ruling, 2026-12-15)",
+      "actor": "p",
+      "metric": "aura",
+      "spell": 805742,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "FIX: the button stays transformed",
+      "actor": "p",
+      "metric": "action_button",
+      "button": 0,
+      "equals": 805794
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "p",
+      "spell": 502826
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "p",
+      "spell": 502827
+    },
+    {
+      "action": "set_power",
+      "actor": "p",
+      "power": 0,
+      "value": 20000
+    },
+    {
+      "action": "cast",
+      "label": "A rank 6 request during the buff",
+      "actor": "p",
+      "spell": 502827,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "label": "FIX: the rank 6 request is a plain rank 6 blast",
+      "actor": "p",
+      "metric": "spell_damage_count",
+      "spell": 502827,
+      "target": "enemy",
+      "within_ms": 4000,
+      "equals": 2
+    },
+    {
+      "action": "assert",
+      "label": "FIX: no Runic Obliteration missile after the rank 6 request",
+      "actor": "p",
+      "metric": "spell_damage_count",
+      "spell": 807014,
+      "target": "enemy",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "FIX: the rank 6 request keeps the buff",
+      "actor": "p",
+      "metric": "aura",
+      "spell": 805742,
+      "equals": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "p",
+      "power": 0,
+      "value": 20000
+    },
+    {
+      "action": "cast",
+      "label": "Press the transformed button: the client requests Runic Obliteration 805794",
+      "actor": "p",
+      "spell": 805794,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "label": "The button casts Runic Obliteration: three missiles",
+      "actor": "p",
+      "metric": "spell_damage_count",
+      "spell": 807014,
+      "target": "enemy",
+      "within_ms": 4000,
+      "equals": 3
+    },
+    {
+      "action": "assert",
+      "label": "Runic Obliteration consumes the buff",
+      "actor": "p",
+      "metric": "aura",
+      "spell": 805742,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "The replacement is lifted",
+      "actor": "p",
+      "metric": "temporary_spell_replacement",
+      "spell": 502826,
+      "equals": 502826,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "The button is saved as rank 6",
+      "actor": "p",
+      "metric": "persisted_action_button",
+      "button": 0,
+      "equals": 502827
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "p",
+      "spell": 502826
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "p",
+      "spell": 502827
+    },
+    {
+      "action": "set_power",
+      "actor": "p",
+      "power": 0,
+      "value": 20000
+    },
+    {
+      "action": "cast",
+      "label": "Control after the buff: a rank 5 request",
+      "actor": "p",
+      "spell": 502826,
+      "target": "enemy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: after the buff a rank 5 request casts rank 5 again",
+      "actor": "p",
+      "metric": "spell_damage_count",
+      "spell": 502826,
+      "target": "enemy",
+      "within_ms": 4000,
+      "equals": 2
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: no extra rank 6 damage after the buff",
+      "actor": "p",
+      "metric": "spell_damage_count",
+      "spell": 502827,
+      "target": "enemy",
+      "equals": 2
+    }
+  ]
+}

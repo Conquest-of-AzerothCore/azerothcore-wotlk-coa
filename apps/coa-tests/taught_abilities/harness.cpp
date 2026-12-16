@@ -141,6 +141,7 @@ struct Player
         uint32 Replacement = 0;
         bool Redirect = true;
         bool ClientSwap = true;
+        uint32 CastAs = 0;
     };
 
     uint32 cls = 16, level = 80, learnPackets = 0;
@@ -151,6 +152,7 @@ struct Player
     std::map<uint32, uint32> m_temporarySpellReplacements;
     std::map<uint32, uint32> m_temporarySpellReplacementOrigins;
     std::map<uint32, uint8> m_temporarySpellReplacementKeepsCast;
+    std::map<uint32, uint32> m_temporarySpellReplacementCastAs;
     std::unordered_set<uint32> m_temporarySpellReplacementServerOnly;
     std::map<uint32, Aura> auras;
     Session session;
@@ -485,6 +487,46 @@ void CheckReplacements()
         << " transformation routes, rank gates, callbacks, native routing and ownership cleanup\n";
 }
 
+void CheckNamedPrimordialBlastDuringRunicObliteration()
+{
+    auto& service = AscensionClassService::Instance();
+    std::array<uint32, 6> const ranks = { 800732, 502823, 502824, 502825, 502826, 502827 };
+    for (std::size_t index = 0; index < ranks.size(); ++index)
+    {
+        manager.records[ranks[index]].Id = ranks[index];
+        manager.roots[ranks[index]] = ranks.front();
+        manager.rankNumbers[ranks[index]] = uint32(index + 1);
+    }
+    Player runemaster;
+    runemaster.cls = 32;
+    for (uint32 rank : ranks)
+        runemaster.Put(rank);
+    runemaster.auras[805742] = {false, 1};
+    service.SynchronizeTalentReplacements(&runemaster);
+    for (uint32 rank : ranks)
+    {
+        assert(runemaster.GetTemporarySpellReplacement(rank) == 805794);
+        assert(runemaster.m_temporarySpellReplacementKeepsCast.contains(rank));
+        assert(runemaster.m_temporarySpellReplacementCastAs.contains(rank) == (rank != ranks.back()));
+        assert(runemaster.IsTemporarySpellReplacementServerOnly(rank) == (rank != ranks.back()));
+    }
+    assert(runemaster.m_temporarySpellReplacementCastAs.at(ranks.front()) == ranks.back());
+    runemaster.auras.erase(805742);
+    service.SynchronizeTalentReplacements(&runemaster);
+    assert(runemaster.m_temporarySpellReplacementKeepsCast.empty());
+    assert(runemaster.m_temporarySpellReplacementCastAs.empty());
+    assert(!runemaster.HasSpell(805794));
+    runemaster.auras[713003] = {false, 1};
+    service.SynchronizeTalentReplacements(&runemaster);
+    for (uint32 rank : ranks)
+    {
+        assert(runemaster.GetTemporarySpellReplacement(rank) == 712668);
+        assert(!runemaster.m_temporarySpellReplacementKeepsCast.contains(rank));
+        assert(!runemaster.m_temporarySpellReplacementCastAs.contains(rank));
+    }
+    std::cout << "PASS: Runic Obliteration keeps named Primordial Blast casts, lower ranks cast the top rank\n";
+}
+
 int main()
 {
     auto& service = AscensionClassService::Instance();
@@ -614,6 +656,7 @@ int main()
     for (uint32 parent : {537218u, 300728u, 504088u, 806302u, 520925u})
         assert(!service.AffectsTaughtAbilities(parent));
     CheckReplacements();
+    CheckNamedPrimordialBlastDuringRunicObliteration();
     std::cout << "PASS: explicit active grants, Shadowhound utilities, Eternal dual wield, and all "
         << AscensionCompatData::TaughtAbilities.size()
               << " parent/level/spec/native ownership/save lifecycles\n";

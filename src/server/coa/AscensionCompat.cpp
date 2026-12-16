@@ -1360,6 +1360,8 @@ public:
         std::set<uint32> candidates;
         std::map<uint32, uint32> replacements;
         std::map<uint32, bool> clientSwap;
+        std::map<uint32, bool> keepsOriginalCast;
+        std::map<uint32, uint32> castAs;
         for (AscensionCompatData::TalentReplacement const* entry : cls->talentReplacements)
         {
             std::vector<uint32> reachedRanks;
@@ -1401,6 +1403,8 @@ public:
                     !player->IsTemporarySpellReplacementServerOnly(orig);
                 clientSwap[orig] = !singleAuraProc || index == 0 || alreadyClientSwapped ||
                     hasSpellOnActionBar(player, orig);
+                keepsOriginalCast[orig] = !entry->RedirectsOriginalCast;
+                castAs[orig] = keepsOriginalCast[orig] && !clientSwap[orig] ? activeOriginals.front() : 0;
             }
         }
 
@@ -1513,7 +1517,8 @@ public:
         std::vector<Player::TemporarySpellReplacementChange> applyBatch;
         applyBatch.reserve(byRank.size());
         for (auto const& [id, replacement] : byRank)
-            applyBatch.push_back({ id, replacement, true, replacement ? clientSwap[id] : true });
+            applyBatch.push_back({ id, replacement, !replacement || !keepsOriginalCast[id],
+                replacement ? clientSwap[id] : true, replacement ? castAs[id] : 0 });
         player->SetTemporarySpellReplacements(applyBatch);
 
         if (!hasHigherRankToRemove)
