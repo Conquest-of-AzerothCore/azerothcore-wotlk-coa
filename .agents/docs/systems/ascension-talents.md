@@ -54,8 +54,9 @@ immutable, budget. A rank above the held one must fit the tree's budget (`Spent`
 and characters at level 10 or below have no removal charge. `SwitchSpecialization` removes every class talent
 spell when the specialization changes, then grants the new specialization's automatic entries. `ResetPaidTalents` removes every paid rank of the class; automatic grants
 and the specialization stay. Clients reach them only through the native packets below. Game masters reach
-`ResetPaidTalents` through `.reset talents` and `.reset all talents`: `ResetAscensionTalents` runs it without a price,
-at once for an online character and through `AT_LOGIN_RESET_TALENTS` at the next login otherwise.
+`ResetPaidTalents` through `.reset talents` and `.reset all talents`: `ResetAscensionTalents` runs it without a price.
+`.reset talents` resets an online character immediately and an offline character at the next login;
+`.reset all talents` resets all characters at their next login through `AT_LOGIN_RESET_TALENTS`.
 `Player::resetTalents` alone clears only the stock talent map and leaves CoA talents untouched.
 
 ## Stored builds
