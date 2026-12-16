@@ -29026,10 +29026,11 @@
             "metric": "spell_heal_total",
             "count_metric": "spell_heal_count",
             "fields": {
-              "spell": 500773,
+              "spell": 806767,
+              "caster_entry": 50096,
               "target": "ally"
             },
-            "source": "Twisted Sanity 706187 heals Black Blood ally via Copy 500773 (AscensionCultistSummons.cpp:354-357)"
+            "source": "Twisted Sanity 706187 heals Black Blood ally via Copy 806767 cast by the Tentacle (AscensionCultistSummons.cpp:515-518)"
           },
           {
             "actors": [
@@ -29056,7 +29057,8 @@
       },
       "metric": "spell_heal_count",
       "fields": {
-        "spell": 500773,
+        "spell": 806767,
+        "caster_entry": 50096,
         "target": "ally"
       },
       "before_expected": 0,
@@ -29064,7 +29066,7 @@
       "wait_ms": 1500,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "Twisted Sanity 706187 Effect[0] BasePoints 29 + DieSides 1 = 30% ($s1 = 30; Spell.dbc); AscensionCultistSummons.cpp:354-357 heals grouped allies carrying Black Blood 804153 for CalculatePct(damage, 30) via 500773. Control (before 706187): 0 heals; treatment (after 706187): 1 heal at exact 0.30 ratio to Tentacle 50096 damage. Reference search 2026-11-25: coabuildhub spells_master_index.json matches installed Spell.dbc; coa-history checked (0 events for passives/802044/560321). Installed Spell.dbc governs (G-9)."
+      "observe_source": "Twisted Sanity 706187 Effect[0] BasePoints 29 + DieSides 1 = 30% ($s1 = 30; Spell.dbc); AscensionCultistSummons.cpp:515-518 heals grouped allies carrying Black Blood 804153 for CalculatePct(damage, 30) via 806767 cast by the Tentacle (#9436). Control (before 706187): 0 heals; treatment (after 706187): 1 heal at exact 0.30 ratio to Tentacle 50096 damage. Reference search 2026-11-25: coabuildhub spells_master_index.json matches installed Spell.dbc; coa-history checked (0 events for passives/802044/560321). Installed Spell.dbc governs (G-9)."
     },
     {
       "spell": 706187,
@@ -29121,7 +29123,8 @@
       },
       "metric": "spell_heal_count",
       "fields": {
-        "spell": 500773,
+        "spell": 806767,
+        "caster_entry": 50096,
         "target": "ally"
       },
       "before_expected": 0,
@@ -29129,7 +29132,7 @@
       "wait_ms": 1500,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "Negative Black Blood gate for Twisted Sanity 706187: with 706187 learned and Tentacle 50096 dealing damage, ally without Black Blood 804153 receives 0 heals from 500773. Reference search 2026-11-25: coabuildhub spells_master_index.json matches installed Spell.dbc; coa-history checked (0 events for passives/802044/560321). Installed Spell.dbc governs (G-9)."
+      "observe_source": "Negative Black Blood gate for Twisted Sanity 706187: with 706187 learned and Tentacle 50096 dealing damage, ally without Black Blood 804153 receives 0 heals from 806767 cast by the Tentacle. Reference search 2026-11-25: coabuildhub spells_master_index.json matches installed Spell.dbc; coa-history checked (0 events for passives/802044/560321). Installed Spell.dbc governs (G-9)."
     },
     {
       "spell": 704878,

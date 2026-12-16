@@ -351,7 +351,8 @@ public:
             }
         bool tentacle = caster->GetEntry() == CthunTentacle || caster->GetEntry() == 501464 || caster->GetEntry() == 500465 ||
                         caster->GetEntry() == 50096 || caster->GetEntry() == 500464;
-        if (caster != player && tentacle && State(player).summons.count(caster->GetGUID()) && player->HasAura(802048))
+        if (caster != player && tentacle && !Derived(info) && State(player).summons.count(caster->GetGUID()) &&
+            player->HasAura(802048))
             value *= 1 + Amount(802048) / 100.0f;
         value = std::clamp(value, float(INT32_MIN / 2), float(INT32_MAX / 2));
     }
