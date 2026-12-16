@@ -205,20 +205,21 @@ public:
 
         Settings const settings = LoadSettings();
         bool const mayLand = CoAGreench::MayLand(settings.enabled, sGameEventMgr->IsActiveEvent(GAME_EVENT_WINTER_VEIL));
-        if (_mayLand && !mayLand)
-            _leaving = true;
+        Creature* boss = FindActiveBoss();
+        if (_mayLand && !mayLand && boss)
+            _leavingGuid = boss->GetGUID();
         else if (mayLand)
-            _leaving = false;
+            _leavingGuid.Clear();
         _mayLand = mayLand;
 
-        Creature* boss = FindActiveBoss();
-        if (_leaving)
+        if (_leavingGuid)
         {
-            if (boss && boss->AI())
+            if (boss && boss->GetGUID() == _leavingGuid && boss->AI())
+            {
                 boss->AI()->DoAction(ACTION_FLY_AWAY);
-            else
-                _leaving = false;
-            return;
+                return;
+            }
+            _leavingGuid.Clear();
         }
         if (!mayLand || boss)
             return;
@@ -242,7 +243,7 @@ private:
     uint32 _timer = 0;
     uint32 _pinTimer = 0;
     bool _mayLand = false;
-    bool _leaving = false;
+    ObjectGuid _leavingGuid;
     std::time_t _announcedLanding = 0;
     std::time_t _retryAt = 0;
 };

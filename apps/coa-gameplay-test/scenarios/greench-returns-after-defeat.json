@@ -31,7 +31,7 @@
     },
     {
       "action": "console",
-      "command": ".greench tune return 40",
+      "command": ".greench tune return 1",
       "restore": ".greench tune return 0"
     },
     {
@@ -107,6 +107,10 @@
       "metric": "combat",
       "equals": 1,
       "within_ms": 15000
+    },
+    {
+      "action": "console",
+      "command": ".greench tune return 40"
     },
     {
       "action": "console",
