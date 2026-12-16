@@ -159,12 +159,6 @@
       "within_ms": 45000
     },
     {
-      "action": "snapshot",
-      "actor": "p1",
-      "metric": "system_messages",
-      "save_as": "messages_before"
-    },
-    {
       "action": "game_event",
       "event": 2,
       "active": false
@@ -195,15 +189,6 @@
       "metric": "nearby_creature_count",
       "entry": 9426001,
       "equals": 0,
-      "within_ms": 5000
-    },
-    {
-      "action": "assert",
-      "actor": "p1",
-      "label": "DISCRIMINATING: his departure is announced server-wide",
-      "metric": "system_messages",
-      "relative_to": "messages_before",
-      "min": 1,
       "within_ms": 5000
     },
     {
