@@ -1,0 +1,183 @@
+{
+  "schema": 1,
+  "name": "Anvilrage Footmen hit as hard as Anvilrage Guardsmen on Heroic and Mythic",
+  "contract": [
+    "Anvilrage Footman (8892) and Anvilrage Guardsman (8891) are level 61 warriors with the same swing timer on",
+    "Heroic and Mythic, and the Footman hits a little harder on Normal. His Heroic and Mythic damage was about a",
+    "fifth of the Guardsman's (#14793)."
+  ],
+  "timeout_ms": 120000,
+  "location": {
+    "map": 0,
+    "x": -8914.0,
+    "y": -133.0,
+    "z": 80.6,
+    "o": 0.0
+  },
+  "players": [
+    {
+      "id": "heroic",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "mythic",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "ascension_dungeon_difficulty_packet",
+      "actor": "heroic",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "teleport",
+      "actor": "heroic",
+      "map": 230,
+      "x": 456.929,
+      "y": 34.0923,
+      "z": -68.0896,
+      "o": 0.0,
+      "ignore_access": true
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: heroic is in a Heroic Blackrock Depths",
+      "actor": "heroic",
+      "metric": "map_difficulty",
+      "equals": 1,
+      "within_ms": 15000
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_health",
+      "actor": "heroic",
+      "value": 100000000,
+      "maximum": 100000000
+    },
+    {
+      "action": "summon",
+      "actor": "heroic",
+      "as": "heroic_guardsman",
+      "entry": 8891,
+      "distance": 3
+    },
+    {
+      "action": "summon",
+      "actor": "heroic",
+      "as": "heroic_footman",
+      "entry": 8892,
+      "distance": 3
+    },
+    {
+      "action": "snapshot",
+      "actor": "heroic_guardsman",
+      "metric": "weapon_damage_min",
+      "save_as": "heroic_guard"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the Heroic Guardsman has melee damage",
+      "actor": "heroic_guardsman",
+      "metric": "weapon_damage_min",
+      "min": 100
+    },
+    {
+      "action": "assert",
+      "label": "The Heroic Footman hits as hard as the Guardsman",
+      "actor": "heroic_footman",
+      "metric": "weapon_damage_min",
+      "relative_to": "heroic_guard",
+      "min": -1,
+      "max": 1
+    },
+    {
+      "action": "ascension_dungeon_difficulty_packet",
+      "actor": "mythic",
+      "value": 2
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "teleport",
+      "actor": "mythic",
+      "map": 230,
+      "x": 456.929,
+      "y": 34.0923,
+      "z": -68.0896,
+      "o": 0.0,
+      "ignore_access": true
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: mythic is in a Mythic Blackrock Depths",
+      "actor": "mythic",
+      "metric": "map_difficulty",
+      "equals": 2,
+      "within_ms": 15000
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_health",
+      "actor": "mythic",
+      "value": 100000000,
+      "maximum": 100000000
+    },
+    {
+      "action": "summon",
+      "actor": "mythic",
+      "as": "mythic_guardsman",
+      "entry": 8891,
+      "distance": 3
+    },
+    {
+      "action": "summon",
+      "actor": "mythic",
+      "as": "mythic_footman",
+      "entry": 8892,
+      "distance": 3
+    },
+    {
+      "action": "snapshot",
+      "actor": "mythic_guardsman",
+      "metric": "weapon_damage_min",
+      "save_as": "mythic_guard"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the Mythic Guardsman has melee damage",
+      "actor": "mythic_guardsman",
+      "metric": "weapon_damage_min",
+      "min": 100
+    },
+    {
+      "action": "assert",
+      "label": "The Mythic Footman hits as hard as the Guardsman",
+      "actor": "mythic_footman",
+      "metric": "weapon_damage_min",
+      "relative_to": "mythic_guard",
+      "min": -1,
+      "max": 1
+    }
+  ]
+}
