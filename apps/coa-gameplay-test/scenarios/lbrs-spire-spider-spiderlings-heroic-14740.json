@@ -1,0 +1,102 @@
+{
+  "schema": 1,
+  "name": "Spire Spiders release spiderlings when they die on Heroic",
+  "contract": [
+    "A Spire Spider (10374) casts Summon Spire Spiderling (16103) when it dies. That script row ran on Normal",
+    "only (#14740). Here one dies in Heroic Lower Blackrock Spire."
+  ],
+  "timeout_ms": 120000,
+  "location": {
+    "map": 0,
+    "x": -8914.0,
+    "y": -133.0,
+    "z": 80.6,
+    "o": 0.0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "ascension_dungeon_difficulty_packet",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 229,
+      "x": -137.85,
+      "y": -474.1,
+      "z": 13.6,
+      "o": 1.5,
+      "ignore_access": true
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: p is in a Heroic Lower Blackrock Spire",
+      "actor": "p",
+      "metric": "map_difficulty",
+      "equals": 1,
+      "within_ms": 15000
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_health",
+      "actor": "p",
+      "value": 100000000,
+      "maximum": 100000000
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "as": "spider",
+      "entry": 10374,
+      "distance": 3,
+      "unowned": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "snapshot",
+      "actor": "p",
+      "metric": "nearby_creature_count",
+      "entry": 10375,
+      "save_as": "before"
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 10374,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "label": "The dead Spire Spider releases Spire Spiderlings",
+      "actor": "p",
+      "metric": "nearby_creature_count",
+      "entry": 10375,
+      "relative_to": "before",
+      "min": 1,
+      "within_ms": 5000
+    }
+  ]
+}

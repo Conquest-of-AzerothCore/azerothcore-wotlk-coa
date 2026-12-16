@@ -1,0 +1,271 @@
+{
+  "schema": 1,
+  "name": "Baron Rivendare drops his quest head on Heroic and Mythic",
+  "contract": [
+    "Above and Beyond (5263) needs the Head of Baron Rivendare (13251), a quest drop of Baron Rivendare (10440).",
+    "His Heroic (110440) and Mythic (210440) templates have loot tables of their own, which lacked the quest rows",
+    "of the Normal one (#15222). A player on the quest kills him on each difficulty and loots the head."
+  ],
+  "timeout_ms": 120000,
+  "location": {
+    "map": 0,
+    "x": -8914.0,
+    "y": -133.0,
+    "z": 80.6,
+    "o": 0.0
+  },
+  "players": [
+    {
+      "id": "heroic",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "mythic",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "ascension_dungeon_difficulty_packet",
+      "actor": "heroic",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "teleport",
+      "actor": "heroic",
+      "map": 329,
+      "x": 4035.8,
+      "y": -3340.3,
+      "z": 115.1,
+      "o": 1.57,
+      "ignore_access": true
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: heroic is in a Heroic Stratholme",
+      "actor": "heroic",
+      "metric": "map_difficulty",
+      "equals": 1,
+      "within_ms": 15000
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_health",
+      "actor": "heroic",
+      "value": 100000000,
+      "maximum": 100000000
+    },
+    {
+      "action": "prepare_quest",
+      "actor": "heroic",
+      "quest": 5263,
+      "complete": false
+    },
+    {
+      "action": "destroy_item",
+      "actor": "heroic",
+      "item": 13251
+    },
+    {
+      "action": "summon",
+      "actor": "heroic",
+      "as": "heroic_baron",
+      "entry": 10440,
+      "distance": 3,
+      "unowned": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: heroic still needs the head",
+      "actor": "heroic",
+      "metric": "quest_status",
+      "quest": 5263,
+      "equals": 3,
+      "within_ms": 2000
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "heroic",
+      "entry": 10440,
+      "kill": true
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "client_packet",
+      "label": "heroic loots the Baron's corpse",
+      "actor": "heroic",
+      "opcode": 349,
+      "consumed": false,
+      "fields": [
+        {
+          "nearest_creature_guid": 10440
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "The Heroic corpse offers one Head of Baron Rivendare",
+      "actor": "heroic",
+      "metric": "loot_offered_item_count",
+      "item": 13251,
+      "equals": 1
+    },
+    {
+      "action": "loot_slot",
+      "actor": "heroic",
+      "item": 13251
+    },
+    {
+      "action": "close_loot",
+      "actor": "heroic"
+    },
+    {
+      "action": "assert",
+      "label": "Heroic: the quest is complete",
+      "actor": "heroic",
+      "metric": "quest_status",
+      "quest": 5263,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "ascension_dungeon_difficulty_packet",
+      "actor": "mythic",
+      "value": 2
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "teleport",
+      "actor": "mythic",
+      "map": 329,
+      "x": 4035.8,
+      "y": -3340.3,
+      "z": 115.1,
+      "o": 1.57,
+      "ignore_access": true
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: mythic is in a Mythic Stratholme",
+      "actor": "mythic",
+      "metric": "map_difficulty",
+      "equals": 2,
+      "within_ms": 15000
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_health",
+      "actor": "mythic",
+      "value": 100000000,
+      "maximum": 100000000
+    },
+    {
+      "action": "prepare_quest",
+      "actor": "mythic",
+      "quest": 5263,
+      "complete": false
+    },
+    {
+      "action": "destroy_item",
+      "actor": "mythic",
+      "item": 13251
+    },
+    {
+      "action": "summon",
+      "actor": "mythic",
+      "as": "mythic_baron",
+      "entry": 10440,
+      "distance": 3,
+      "unowned": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: mythic still needs the head",
+      "actor": "mythic",
+      "metric": "quest_status",
+      "quest": 5263,
+      "equals": 3,
+      "within_ms": 2000
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "mythic",
+      "entry": 10440,
+      "kill": true
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "client_packet",
+      "label": "mythic loots the Baron's corpse",
+      "actor": "mythic",
+      "opcode": 349,
+      "consumed": false,
+      "fields": [
+        {
+          "nearest_creature_guid": 10440
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "The Mythic corpse offers one Head of Baron Rivendare",
+      "actor": "mythic",
+      "metric": "loot_offered_item_count",
+      "item": 13251,
+      "equals": 1
+    },
+    {
+      "action": "loot_slot",
+      "actor": "mythic",
+      "item": 13251
+    },
+    {
+      "action": "close_loot",
+      "actor": "mythic"
+    },
+    {
+      "action": "assert",
+      "label": "Mythic: the quest is complete",
+      "actor": "mythic",
+      "metric": "quest_status",
+      "quest": 5263,
+      "equals": 1,
+      "within_ms": 2000
+    }
+  ]
+}

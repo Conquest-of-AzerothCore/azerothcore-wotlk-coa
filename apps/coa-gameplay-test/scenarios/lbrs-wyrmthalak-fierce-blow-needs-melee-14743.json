@@ -1,0 +1,99 @@
+{
+  "schema": 1,
+  "name": "Overlord Wyrmthalak's Fierce Blow needs melee range",
+  "contract": [
+    "Fierce Blow (975011) is a next-swing attack in Overlord Wyrmthalak's (9568) kit. His kit cast it as a triggered",
+    "spell, which skipped the swing and hit players who were kiting him (#14743). He stands still here: he must not",
+    "use it on a player 15 yards away, and must use it once the player is in melee range."
+  ],
+  "timeout_ms": 120000,
+  "location": {
+    "map": 229,
+    "x": 78.5083,
+    "y": -225.044,
+    "z": 49.839,
+    "o": 0.0,
+    "ignore_access": true
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "creatures": [
+    {
+      "id": "wyrmthalak",
+      "owner": "p",
+      "entry": 9568,
+      "level": 60,
+      "health": 1000000,
+      "distance": 15,
+      "stationary": true
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "set_health",
+      "actor": "p",
+      "value": 100000000,
+      "maximum": 100000000
+    },
+    {
+      "action": "creature_attack",
+      "actor": "wyrmthalak",
+      "target": "p"
+    },
+    {
+      "action": "wait",
+      "ms": 20000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Wyrmthalak is fighting p",
+      "actor": "wyrmthalak",
+      "metric": "combat",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: p is out of his melee range",
+      "actor": "p",
+      "metric": "distance",
+      "target": "wyrmthalak",
+      "min": 9
+    },
+    {
+      "action": "assert",
+      "label": "He does not use Fierce Blow at range",
+      "actor": "p",
+      "metric": "spell_go_count",
+      "caster": "wyrmthalak",
+      "spell": 975011,
+      "equals": 0
+    },
+    {
+      "action": "relocate",
+      "label": "p steps into melee range",
+      "actor": "p",
+      "dx": 12.5,
+      "dy": 0.0
+    },
+    {
+      "action": "assert",
+      "label": "He uses Fierce Blow in melee range",
+      "actor": "p",
+      "metric": "spell_go_count",
+      "caster": "wyrmthalak",
+      "spell": 975011,
+      "min": 1,
+      "within_ms": 20000
+    }
+  ]
+}
