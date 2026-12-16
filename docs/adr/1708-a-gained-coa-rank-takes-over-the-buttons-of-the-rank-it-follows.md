@@ -4,8 +4,8 @@
 - **Date:** 2026-12-15
 - **Decided by:** owner ruling, 2026-12-15 (decision page option B): "Swap only the buttons: after each rank
   learned, the server puts the new rank on the buttons that held the old one; the old ranks stay in the spellbook."
-  Open questions Q1 = automatic progression and Book purchases, Q2 = no repair, Q3 = inactive slots too (taken for
-  the owner to confirm); a rank listed in the stored purchased-ranks record that is learned inside a specialization
+  Q1 = automatic progression and Book purchases, Q2 = no repair, Q3 = inactive slots too (confirmed by owner ruling,
+  2026-12-16); a rank listed in the stored purchased-ranks record that is learned inside a specialization
   switch, a slot switch, a known-entries upload that switches specialization or the login synchronisation is a
   restore, not a gain, and every other learn of a progression rank follows its own source (controller decisions after
   review, 2026-12-15)
@@ -95,7 +95,7 @@
   record, so they are restores and move nothing: the button stays on the rank it held (rank 1 after a prestige)
   although higher ranks are known. A never-prestiged character on the same path is not affected. A fix would need the
   owned ranks recorded per specialization or slot at store time. No scenario covers this path.
-- Awaiting the owner's confirmation, behaviours that follow from the rule:
+- Behaviours that follow from the rule, accepted as implemented by owner ruling, 2026-12-16:
   - Talent reset or refund, then re-buy: the re-buy in a non-switching upload re-learns the stored ranks one at a
     time as automatic progression, and each step moves every button on the previous rank, so a button kept on a lower
     rank on purpose walks to the top rank at the re-buy, not at the reset. The same re-buy inside a switching upload
