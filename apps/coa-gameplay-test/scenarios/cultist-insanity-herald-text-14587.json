@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "name": "Insanity's text gives Herald of the Depths and Dreadnought the no-Total-Madness branch (#14587)",
+  "contract": [
+    "Issue #14587: the madness bar hover still warned about Total Madness after the player took Herald of the",
+    "Depths 92131. The tooltips of 92131 and Dreadnought 680750 read 'Reaching 100 Insanity no longer causes Total",
+    "Madness.', and AscensionCultist.cpp already skips Total Madness for 92131, 805120 and 680750. The Insanity",
+    "resource 500706's Spell.dbc Description shows its 'You find peace in your inner turmoil.' branch only for",
+    "$?s805120, a legacy id current Cultists never learn. coa_client_spell_description now streams the text with",
+    "$?s805120|s92131|s680750[, the rest of the Spell.dbc string unchanged. Row 805649 (Necromancer Command refund",
+    "text) is the control that the stream is captured. Before the fix no override row existed, so row 500706 was",
+    "either not streamed or carried '$?s805120['; the equals-0 assert fails on the old gate. The rendered bar",
+    "hover is outside this harness."
+  ],
+  "timeout_ms": 60000,
+  "location": {"map": 0, "x": -8949.95, "y": -132.493, "z": 83.5312, "o": 0},
+  "players": [
+    {"id": "c", "race": 1, "class": 25, "level": 16}
+  ],
+  "steps": [
+    {"action": "wait", "ms": 7000},
+    {"action": "assert", "label": "CONTROL: the shared description table still streams row 805649", "actor": "c",
+     "metric": "server_packet_contains", "opcode": 2346, "row": 805649, "text": "refund 10 Runic Power",
+     "equals": 1, "within_ms": 5000},
+    {"action": "assert", "label": "SETUP: the Insanity row 500706 is streamed", "actor": "c",
+     "metric": "server_packets", "opcode": 2346, "row": 500706, "min": 1, "within_ms": 5000},
+    {"action": "assert", "label": "row 500706: the peace branch also covers Herald 92131 and Dreadnought 680750",
+     "actor": "c", "metric": "server_packet_contains", "opcode": 2346, "row": 500706,
+     "text": "$?s805120|s92131|s680750[You find peace in your inner turmoil.]", "equals": 1},
+    {"action": "assert", "label": "row 500706: the legacy-only gate is gone", "actor": "c",
+     "metric": "server_packet_contains", "opcode": 2346, "row": 500706, "text": "$?s805120[", "equals": 0},
+    {"action": "assert", "label": "row 500706: the Total Madness branch keeps its Spell.dbc text", "actor": "c",
+     "metric": "server_packet_contains", "opcode": 2346, "row": 500706,
+     "text": "$500728q1 |cffcfa6ffInsanity|r every $500727t1 sec while not in combat. @s:803061:0@]",
+     "equals": 1}
+  ]
+}
