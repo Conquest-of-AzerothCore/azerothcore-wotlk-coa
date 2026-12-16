@@ -348,6 +348,7 @@ SHIPPED_EXCLUSIVE = {'personal-bank-gold-refund-mail', 'personal-bank-gold-refun
                      'greench-blizzard-damage', 'greench-arena-size', 'greench-surrender-command',
                      'greench-returns-after-defeat',
                      'greench-leaves-after-the-fight-when-winter-veil-ends',
+                     'greench-winter-veil-end-sends-away-only-the-greench-present',
                      'mythic-plus-release-stage-keystone-stays-at-cap',
                      'mythic-plus-pack-tactics-ends-with-run',
                      'deadmines-sneed-gives-the-credit-12662',
