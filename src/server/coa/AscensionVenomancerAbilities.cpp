@@ -4,6 +4,7 @@
 #include "Containers.h"
 #include "DynamicObject.h"
 #include "Map.h"
+#include "MotionMaster.h"
 #include "ObjectAccessor.h"
 #include "Player.h"
 #include "Random.h"
@@ -280,6 +281,15 @@ public:
             ApplyVenoms(player,target);
     }
 };
+void InterruptPulledCast(Unit* target)
+{
+    Creature* creature = target->ToCreature();
+    if (!creature || creature->GetMotionMaster()->GetCurrentMovementGeneratorType() != EFFECT_MOTION_TYPE)
+        return;
+    Spell const* spell = creature->GetCurrentSpell(CURRENT_GENERIC_SPELL);
+    if (spell && (spell->GetSpellInfo()->InterruptFlags & SPELL_INTERRUPT_FLAG_MOVEMENT))
+        creature->InterruptSpell(CURRENT_GENERIC_SPELL,false);
+}
 class spell_ascension_venomancer_ability : public SpellScript
 {
     PrepareSpellScript(spell_ascension_venomancer_ability);
@@ -310,6 +320,7 @@ class spell_ascension_venomancer_ability : public SpellScript
             if (ripped)
             {
                 Cast(player,target,803208);
+                InterruptPulledCast(target);
                 stinger->Remove();
                 target->RemoveAurasDueToSpell(680854,player->GetGUID());
             }
