@@ -25,7 +25,9 @@
 #include "DungeonSpellReach.h"
 #include "SpellMgr.h"
 #include "Player.h"
+#include "AllSpellScript.h"
 #include "UnitScript.h"
+#include <limits>
 #include <memory>
 #include <mutex>
 #include <unordered_map>
@@ -40,17 +42,53 @@ namespace
     constexpr uint32 SpellNoxxionToxicVolley = 2100914;
     constexpr uint32 NoxxionToxicVolleyStacks = 3;
 
+    constexpr uint32 SpellTorrent = 2102687;
+
+    G3D::Vector3 TorrentGround(Unit* dummy, WaypointNode const& node)
+    {
+        float const ground = dummy->GetMapHeight(node.X, node.Y, node.Z + 2.0f);
+        return { node.X, node.Y, ground > INVALID_HEIGHT ? ground : node.Z };
+    }
+
+    size_t TorrentFacedNode(Unit* boss, std::vector<WaypointNode> const& nodes)
+    {
+        float const facing = boss->GetVictim() ? boss->GetAngle(boss->GetVictim()) : boss->GetOrientation();
+        size_t best = 0;
+        float bestOffset = 2.0f * float(M_PI);
+        for (size_t i = 0; i < nodes.size(); ++i)
+        {
+            float offset = Position::NormalizeOrientation(boss->GetAngle(nodes[i].X, nodes[i].Y) - facing);
+            offset = std::min(offset, 2.0f * float(M_PI) - offset);
+            if (offset < bestOffset)
+            {
+                bestOffset = offset;
+                best = i;
+            }
+        }
+        return best;
+    }
+
+    size_t TorrentNearestNode(Unit* dummy, std::vector<WaypointNode> const& nodes)
+    {
+        size_t best = 0;
+        float bestDist = std::numeric_limits<float>::max();
+        for (size_t i = 0; i < nodes.size(); ++i)
+        {
+            float const dist = dummy->GetExactDist2dSq(nodes[i].X, nodes[i].Y);
+            if (dist < bestDist)
+            {
+                bestDist = dist;
+                best = i;
+            }
+        }
+        return best;
+    }
+
     class spell_coa_torrent_spin : public AuraScript
     {
         PrepareAuraScript(spell_coa_torrent_spin);
 
         ReactStates _react = REACT_AGGRESSIVE;
-
-        static G3D::Vector3 Ground(Creature* dummy, WaypointNode const& node)
-        {
-            float const ground = dummy->GetMapHeight(node.X, node.Y, node.Z + 2.0f);
-            return { node.X, node.Y, ground > INVALID_HEIGHT ? ground : node.Z };
-        }
 
         static void WalkPath(Creature* dummy)
         {
@@ -58,14 +96,15 @@ namespace
             if (!path || path->Nodes.size() < 2)
                 return;
             std::vector<WaypointNode> const& nodes = path->Nodes;
-            size_t const first = urand(0, nodes.size() - 1);
-            G3D::Vector3 const start = Ground(dummy, nodes[first]);
-            dummy->NearTeleportTo(start.x, start.y, start.z, dummy->GetOrientation());
+            size_t const first = TorrentNearestNode(dummy, nodes);
+            G3D::Vector3 const start = TorrentGround(dummy, nodes[first]);
+            if (dummy->GetExactDist(start.x, start.y, start.z) >= 0.5f)
+                dummy->NearTeleportTo(start.x, start.y, start.z, dummy->GetOrientation());
             Movement::PointsArray points;
             points.push_back(start);
             for (size_t step = 1; step <= nodes.size() * TorrentLaps; ++step)
             {
-                G3D::Vector3 const next = Ground(dummy, nodes[(first + step) % nodes.size()]);
+                G3D::Vector3 const next = TorrentGround(dummy, nodes[(first + step) % nodes.size()]);
                 if ((next - points.back()).length() >= 0.5f)
                     points.push_back(next);
             }
@@ -87,6 +126,7 @@ namespace
             Creature* dummy = GetTarget()->ToCreature();
             if (!boss || !dummy)
                 return;
+            WalkPath(dummy);
             _react = boss->GetReactState();
             boss->SetReactState(REACT_PASSIVE);
             boss->AttackStop();
@@ -94,7 +134,6 @@ namespace
             boss->GetMotionMaster()->Clear();
             boss->StopMoving();
             boss->RemoveUnitMovementFlag(MOVEMENTFLAG_MASK_MOVING);
-            WalkPath(dummy);
             boss->SetFacingToObject(dummy);
         }
 
@@ -118,6 +157,29 @@ namespace
                 SPELL_AURA_PERIODIC_TRIGGER_SPELL, AURA_EFFECT_HANDLE_REAL);
             AfterEffectRemove += AuraEffectRemoveFn(spell_coa_torrent_spin::Stop, EFFECT_1,
                 SPELL_AURA_PERIODIC_TRIGGER_SPELL, AURA_EFFECT_HANDLE_REAL);
+        }
+    };
+
+    class CoATorrentAim final : public AllSpellScript
+    {
+    public:
+        CoATorrentAim() : AllSpellScript("CoATorrentAim", {ALLSPELLHOOK_ON_PREPARE}) { }
+
+        void OnSpellPrepare(Spell* spell, Unit* caster, SpellInfo const* spellInfo) override
+        {
+            if (spellInfo->Id != SpellTorrent || !caster->IsCreature())
+                return;
+            Unit* target = spell->m_targets.GetUnitTarget();
+            Creature* dummy = target ? target->ToCreature() : nullptr;
+            if (!dummy || dummy == caster)
+                return;
+            WaypointPath const* path = sWaypointMgr->GetPath(TorrentPath);
+            if (!path || path->Nodes.size() < 2)
+                return;
+            G3D::Vector3 const start = TorrentGround(dummy, path->Nodes[TorrentFacedNode(caster, path->Nodes)]);
+            dummy->StopMoving();
+            dummy->NearTeleportTo(start.x, start.y, start.z, dummy->GetOrientation());
+            caster->SetFacingTo(caster->GetAngle(start.x, start.y));
         }
     };
 
@@ -754,6 +816,7 @@ void AddSC_CoADungeonBossSpells()
     RegisterSpellScript(spell_coa_massive_fire_nova);
     RegisterSpellScript(spell_coa_torrent_spin);
     RegisterSpellScript(spell_coa_torrent_knockback);
+    new CoATorrentAim();
     RegisterSpellScript(spell_coa_bouncing_saw_blade);
     RegisterSpellScript(spell_coa_skum_overrun);
     RegisterSpellScript(spell_coa_divine_retribution);
