@@ -132,7 +132,7 @@ struct Settings
     uint32 healthPerExtraPlayer = 1270665;
     uint32 minPlayers = CoAGreench::MinParticipants;
     uint32 warningMinutes = 20;
-    uint32 intervalHours = 3;
+    uint32 intervalHours = 1;
     uint32 leaveSeconds = 2400;
     float treeDistance = 50.0f;
     float arenaRadius = 85.0f;

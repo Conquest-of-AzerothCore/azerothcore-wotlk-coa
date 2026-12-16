@@ -1593,7 +1593,7 @@ CoA.WinterVeilGreench.MinPlayers = 10
 # WarningMinutes: minutes before the landing that the server-wide announcement goes out.
 CoA.WinterVeilGreench.WarningMinutes = 20
 # IntervalHours: hours between landings, counted from midnight server time (1 = 00:00, 01:00, 02:00, ...). Must divide 24
-# (1, 2, 3, 4, 6, 8, 12 or 24); any other value falls back to 3.
+# (1, 2, 3, 4, 6, 8, 12 or 24); any other value falls back to 1.
 CoA.WinterVeilGreench.IntervalHours = 1
 # DespawnMinutes: minutes after landing that the Greench stays. When they are up he flies away, unless a fight with him
 # is still running: that fight goes on to the end, and he flies away after it if it is lost.

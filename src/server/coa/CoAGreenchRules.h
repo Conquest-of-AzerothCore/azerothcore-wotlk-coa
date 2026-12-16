@@ -66,7 +66,7 @@ inline ArenaRadii ArenaRadiiFor(float treeDistance, float arenaRadius, float cle
     return radii;
 }
 
-constexpr std::uint32_t DefaultIntervalHours = 3;
+constexpr std::uint32_t DefaultIntervalHours = 1;
 constexpr std::uint32_t MaxTunePct = 1000;
 
 constexpr std::uint32_t ValidIntervalHours(std::uint32_t hours)
