@@ -203,7 +203,8 @@
       "label": "DISCRIMINATING: his departure is announced server-wide",
       "metric": "system_messages",
       "relative_to": "messages_before",
-      "min": 1
+      "min": 1,
+      "within_ms": 5000
     },
     {
       "action": "wait",

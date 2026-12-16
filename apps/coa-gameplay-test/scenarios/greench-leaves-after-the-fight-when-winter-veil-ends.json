@@ -324,6 +324,15 @@
       "radius": 200,
       "equals": -1,
       "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "actor": "p1",
+      "label": "CONTROL: the creatures cleared from the lake are back once he has left",
+      "metric": "nearby_creature_count",
+      "entry": 7524,
+      "equals": 1,
+      "within_ms": 20000
     }
   ]
 }
