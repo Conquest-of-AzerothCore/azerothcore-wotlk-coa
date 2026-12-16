@@ -178,6 +178,12 @@ inline uint32& ClearRespawnSecondsOverride()
     return value;
 }
 
+inline bool& EnabledOverride()
+{
+    static bool value = false;
+    return value;
+}
+
 inline uint32& RespawnSecondsOverride()
 {
     static uint32 value = 0;
@@ -187,7 +193,7 @@ inline uint32& RespawnSecondsOverride()
 inline Settings LoadSettings()
 {
     Settings s;
-    s.enabled = sConfigMgr->GetOption<bool>("CoA.WinterVeilGreench.Enable", false);
+    s.enabled = EnabledOverride() || sConfigMgr->GetOption<bool>("CoA.WinterVeilGreench.Enable", false);
     s.baseHealth = std::max<uint32>(1, sConfigMgr->GetOption<uint32>("CoA.WinterVeilGreench.BaseHealth", 21177750));
     s.healthPerExtraPlayer = sConfigMgr->GetOption<uint32>("CoA.WinterVeilGreench.HealthPerExtraPlayer", 1270665);
     s.minPlayers = std::max<uint32>(1, sConfigMgr->GetOption<uint32>("CoA.WinterVeilGreench.MinPlayers", CoAGreench::MinParticipants));

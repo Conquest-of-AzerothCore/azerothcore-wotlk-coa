@@ -261,6 +261,7 @@ public:
             { "respawn",    HandleTuneRespawn,    SEC_GAMEMASTER, Console::Yes },
             { "spells",     HandleTuneSpells,     SEC_GAMEMASTER, Console::Yes },
             { "return",     HandleTuneReturn,     SEC_GAMEMASTER, Console::Yes },
+            { "enable",     HandleTuneEnable,     SEC_GAMEMASTER, Console::Yes },
         };
         static ChatCommandTable greenchTable =
         {
@@ -362,6 +363,14 @@ public:
     {
         RespawnSecondsOverride() = std::min<uint32>(seconds, DAY);
         handler->PSendSysMessage("The Greench lands again {} seconds after a defeat.", LoadSettings().respawnSeconds);
+        return true;
+    }
+
+    static bool HandleTuneEnable(ChatHandler* handler, bool enable)
+    {
+        EnabledOverride() = enable;
+        handler->PSendSysMessage("The Greench stays in Winterspring during Winter Veil: {}.",
+            LoadSettings().enabled ? "yes" : "no");
         return true;
     }
 

@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "Winter Veil Greench: when Winter Veil ends, a running fight is finished before he leaves",
-  "contract": "Pitho 12-16: when Winter Veil ends the Greench flies away, but not in the middle of a fight. A pull Greatfather Winter has already called still starts, the fight goes on to the end, and when it is lost he flies away instead of waiting for another pull.",
+  "contract": "Pitho 12-16: when Winter Veil ends the Greench flies away, but not in the middle of a fight. A pull Greatfather Winter has already called still starts, the fight goes on to the end, and when it is lost he flies away instead of waiting for another pull. .greench tune enable 1 turns the landing on, since the test realm config does not set CoA.WinterVeilGreench.Enable.",
   "timeout_ms": 180000,
   "location": {
     "map": 1,
@@ -34,6 +34,11 @@
       "action": "set_phase",
       "actor": "p2",
       "value": 1
+    },
+    {
+      "action": "console",
+      "command": ".greench tune enable 1",
+      "restore": ".greench tune enable 0"
     },
     {
       "action": "console",

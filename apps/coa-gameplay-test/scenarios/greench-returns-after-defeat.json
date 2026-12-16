@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "Winter Veil Greench: always there during Winter Veil, back an hour after a defeat",
-  "contract": "Pitho 12-16: during Winter Veil the Greench is always in Winterspring. After a defeat he lands again CoA.WinterVeilGreench.RespawnMinutes (60) later, and that time is kept across restarts. When Winter Veil ends he flies off on his sleigh once no fight with him is running. The scenario shortens the respawn time to 40 seconds with .greench tune return.",
+  "contract": "Pitho 12-16: during Winter Veil the Greench is always in Winterspring. After a defeat he lands again CoA.WinterVeilGreench.RespawnMinutes (60) later, and that time is kept across restarts. When Winter Veil ends he flies off on his sleigh once no fight with him is running. The scenario shortens the respawn time to 40 seconds with .greench tune return. .greench tune enable 1 turns the landing on, since the test realm config does not set CoA.WinterVeilGreench.Enable.",
   "timeout_ms": 240000,
   "location": {
     "map": 1,
@@ -23,6 +23,11 @@
       "action": "set_phase",
       "actor": "p1",
       "value": 1
+    },
+    {
+      "action": "console",
+      "command": ".greench tune enable 1",
+      "restore": ".greench tune enable 0"
     },
     {
       "action": "console",
