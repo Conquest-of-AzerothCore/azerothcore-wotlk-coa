@@ -62,6 +62,7 @@
       "min": 1,
       "within_ms": 2000
     },
+    {"action": "assert", "label": "DISCRIMINATING: the client's Drawstring button is ready after the proc", "actor": "starcaller", "metric": "client_cooldown_ready", "spell": 801975, "equals": 1},
     {"action": "set_aura", "label": "Fixture: end the proc's Drawstring", "actor": "starcaller", "spell": 801975, "stacks": 0},
     {"action": "wait", "label": "Let the global cooldown clear", "ms": 1700},
     {"action": "cast", "label": "Use Drawstring of Elune by hand", "actor": "starcaller", "spell": 801975},
@@ -74,6 +75,7 @@
     {"action": "cast", "label": "Starfire Shot procs during the manual cooldown", "actor": "starcaller", "spell": 801978, "target": "target"},
     {"action": "assert", "label": "The proc grants Drawstring of Elune again", "actor": "starcaller", "metric": "aura", "spell": 801975, "equals": 1, "within_ms": 4000},
     {"action": "wait", "label": "Give a clear packet time to arrive", "ms": 1000},
+    {"action": "assert", "label": "DISCRIMINATING: the client's Drawstring button stays locked by the manual cooldown", "actor": "starcaller", "metric": "client_cooldown_ready", "spell": 801975, "equals": 0},
     {"action": "assert", "label": "DISCRIMINATING: the manual Drawstring cooldown is kept", "actor": "starcaller", "metric": "cooldown_ms", "spell": 801975, "min": 1},
     {"action": "assert", "label": "DISCRIMINATING: no SMSG_CLEAR_COOLDOWN for the manual cooldown", "actor": "starcaller", "metric": "server_packets", "opcode": 478, "row": 801975, "relative_to": "manual_clears_before", "max": 0}
   ]
