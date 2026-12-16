@@ -9,6 +9,7 @@
 #include "CreatureAI.h"
 #include "DBCStores.h"
 #include "GameEventMgr.h"
+#include "GameEventScript.h"
 #include "GameTime.h"
 #include "Log.h"
 #include "StringFormat.h"
@@ -102,6 +103,12 @@ std::string WarningText(uint32 minutes)
 void Announce(std::string const& text)
 {
     ChatHandler(nullptr).SendWorldText("{}", text);
+}
+
+ObjectGuid& LeavingGuid()
+{
+    static ObjectGuid guid;
+    return guid;
 }
 
 std::time_t NextLanding(Settings const& settings, std::time_t now)
@@ -212,20 +219,14 @@ public:
         bool const mayLand = CoAGreench::MayLand(settings.enabled,
             sGameEventMgr->IsActiveEvent(GAME_EVENT_WINTER_VEIL));
         Creature* boss = FindActiveBoss();
-        if (_mayLand && !mayLand && boss)
-            _leavingGuid = boss->GetGUID();
-        else if (mayLand)
-            _leavingGuid.Clear();
-        _mayLand = mayLand;
-
-        if (_leavingGuid)
+        if (LeavingGuid())
         {
-            if (boss && boss->GetGUID() == _leavingGuid && boss->AI())
+            if (boss && boss->GetGUID() == LeavingGuid() && boss->AI())
             {
                 boss->AI()->DoAction(ACTION_FLY_AWAY);
                 return;
             }
-            _leavingGuid.Clear();
+            LeavingGuid().Clear();
         }
         if (!mayLand || boss)
             return;
@@ -248,10 +249,33 @@ public:
 private:
     uint32 _timer = 0;
     uint32 _pinTimer = 0;
-    bool _mayLand = false;
-    ObjectGuid _leavingGuid;
     std::time_t _announcedLanding = 0;
     std::time_t _retryAt = 0;
+};
+
+class winter_veil_greench_event : public GameEventScript
+{
+public:
+    winter_veil_greench_event() : GameEventScript("winter_veil_greench_event",
+        { GAMEEVENTHOOK_ON_START, GAMEEVENTHOOK_ON_STOP }) { }
+
+    void OnStart(uint16 eventId) override
+    {
+        if (eventId != GAME_EVENT_WINTER_VEIL)
+            return;
+        if (Creature* boss = FindActiveBoss())
+            if (boss->GetGUID() == LeavingGuid() && boss->AI())
+                boss->AI()->DoAction(ACTION_STAY);
+        LeavingGuid().Clear();
+    }
+
+    void OnStop(uint16 eventId) override
+    {
+        if (eventId != GAME_EVENT_WINTER_VEIL)
+            return;
+        Creature* boss = FindActiveBoss();
+        LeavingGuid() = boss ? boss->GetGUID() : ObjectGuid::Empty;
+    }
 };
 
 class winter_veil_greench_commands : public CommandScript
@@ -488,6 +512,7 @@ void AddSC_CoAWinterVeilGreench()
     for (uint32 item : { ITEM_CANDY_CANE_LASSO, ITEM_RETURNED_PRESENT, ITEM_LITTLE_GREENCH })
         Ascension::ClientItemPatches::Instance().Register(item);
     new winter_veil_greench_schedule();
+    new winter_veil_greench_event();
     new winter_veil_greench_pin();
     new winter_veil_greench_map_leave();
     new winter_veil_greench_commands();

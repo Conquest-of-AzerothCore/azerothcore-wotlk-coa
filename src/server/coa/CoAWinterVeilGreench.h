@@ -91,6 +91,7 @@ enum Actions : int32
     ACTION_SLEIGH_ENGAGE = 10,
     ACTION_FORCE_SURRENDER = 11,
     ACTION_FLY_AWAY     = 12,
+    ACTION_STAY         = 13,
 };
 
 enum Says : uint8

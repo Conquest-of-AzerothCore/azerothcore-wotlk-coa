@@ -333,6 +333,9 @@ struct boss_winter_veil_greench : public ScriptedAI
             case ACTION_FLY_AWAY:
                 _leaving = true;
                 break;
+            case ACTION_STAY:
+                _leaving = false;
+                break;
             case ACTION_ALLOW_PULL:
                 _pullAllowed = true;
                 if (_phase == PHASE_PATROL)
