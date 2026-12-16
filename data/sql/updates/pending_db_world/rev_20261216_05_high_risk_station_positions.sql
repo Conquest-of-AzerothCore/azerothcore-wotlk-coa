@@ -16,7 +16,8 @@ UPDATE `gameobject` SET `position_x` = 2854.500, `position_y` = -5416.300, `posi
     `orientation` = 0, `rotation2` = 0.0, `rotation3` = 1.0 WHERE `guid` = 12101001;
 UPDATE `gameobject` SET `position_x` = -7419.900, `position_y` = 1827.600, `position_z` = -34.510,
     `orientation` = 4.712389, `rotation2` = 0.707107, `rotation3` = -0.707107 WHERE `guid` = 12101011;
-UPDATE `gameobject` SET `position_z` = 61.670 WHERE `guid` = 12101005;
+UPDATE `gameobject` SET `position_x` = 1669.220, `position_y` = -2363.609, `position_z` = 66.413,
+    `orientation` = 5.494531, `rotation2` = 0.384187, `rotation3` = -0.923255 WHERE `guid` = 12101005;
 UPDATE `gameobject` SET `position_z` = 60.060 WHERE `guid` = 12101012;
 
 UPDATE `creature` SET `position_x` = -11360.187, `position_y` = -3483.723, `position_z` = 48.760,
@@ -27,7 +28,8 @@ UPDATE `creature` SET `position_x` = 3859.800, `position_y` = -7178.870, `positi
     `orientation` = 5.875916 WHERE `guid` = 12101004;
 UPDATE `creature` SET `position_x` = 2860.000, `position_y` = -5416.300, `position_z` = 167.500,
     `orientation` = 0 WHERE `guid` = 12101001;
-UPDATE `creature` SET `position_z` = 61.590 WHERE `guid` = 12101002;
+UPDATE `creature` SET `position_x` = 1673.000, `position_y` = -2362.500, `position_z` = 66.400,
+    `orientation` = 5.497787 WHERE `guid` = 12101002;
 UPDATE `creature` SET `position_z` = -34.570 WHERE `guid` = 12101009;
 UPDATE `creature` SET `position_z` = -34.150 WHERE `guid` = 12101012;
 UPDATE `creature` SET `position_z` = -34.950 WHERE `guid` = 12101013;

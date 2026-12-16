@@ -99,7 +99,7 @@
     { "action": "assert", "label": "Unearthed Ancient Altar: the Enthralled Silithid is hostile to the player", "actor": "silithid", "metric": "reaction_to", "target": "p", "equals": 1 },
     { "action": "use_item", "actor": "p", "item": 1303737, "spell": 1979743 },
     { "action": "assert", "label": "Unearthed Ancient Altar: the raw material is refined", "actor": "p", "metric": "item_count", "item": 1303710, "equals": 1, "within_ms": 8000 },
-    { "action": "teleport", "actor": "p", "map": 0, "x": 1676.49, "y": -2364.59, "z": 61.97 },
+    { "action": "teleport", "actor": "p", "map": 0, "x": 1670.63, "y": -2365.03, "z": 66.7 },
     { "action": "wait", "ms": 1500 },
     { "action": "set_phase", "label": "Join world phase 1, where the stations are spawned", "actor": "p", "value": 1 },
     { "action": "wait", "ms": 2000 },
