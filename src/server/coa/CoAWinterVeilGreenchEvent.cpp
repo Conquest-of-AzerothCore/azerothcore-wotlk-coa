@@ -355,7 +355,7 @@ public:
 
     static bool HandleTuneLeave(ChatHandler* handler, uint32 seconds)
     {
-        LeaveSecondsOverride() = seconds;
+        LeaveSecondsOverride() = std::min<uint32>(seconds, DAY);
         handler->PSendSysMessage("The next Greench flies away {} seconds after landing unless a fight is running.",
             LoadSettings().leaveSeconds);
         return true;

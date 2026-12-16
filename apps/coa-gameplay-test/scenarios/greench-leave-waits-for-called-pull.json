@@ -1,0 +1,105 @@
+{
+  "schema": 1,
+  "name": "Winter Veil Greench: a pull called just before his time is up is not cancelled",
+  "contract": "Pitho 12-15: a pull must not be cancelled by his time running out. Greatfather Winter's call starts the pull ten seconds later; when the call comes in the last seconds of his stay, the Greench waits for that pull instead of flying away. The scenario shortens his stay to 20 seconds with .greench tune leave and calls the pull at 15 seconds.",
+  "timeout_ms": 90000,
+  "location": {
+    "map": 1,
+    "x": 6753.0,
+    "y": -3047.6,
+    "z": 572.4,
+    "o": 0.0
+  },
+  "players": [
+    {
+      "id": "p1",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "p2",
+      "race": 2,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "console",
+      "command": ".greench tune leave 20",
+      "restore": ".greench tune leave 0"
+    },
+    {
+      "action": "console",
+      "command": ".greench tune respawn 5",
+      "restore": ".greench tune respawn 0"
+    },
+    {
+      "action": "console",
+      "command": ".greench tune melee 0",
+      "restore": ".greench tune melee 100"
+    },
+    {
+      "action": "console",
+      "command": ".greench tune spells 0",
+      "restore": ".greench tune spells 100"
+    },
+    {
+      "action": "console",
+      "command": ".greench tune minplayers 1",
+      "restore": ".greench tune minplayers 0"
+    },
+    {
+      "action": "summon",
+      "actor": "p1",
+      "as": "greench",
+      "entry": 9426000,
+      "distance": 6,
+      "unowned": true
+    },
+    {
+      "action": "set_health",
+      "actor": "p1",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_health",
+      "actor": "p2",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "wait",
+      "label": "Let the Greench board his sleigh on his first update",
+      "ms": 500
+    },
+    {
+      "action": "wait",
+      "label": "Most of his stay passes before anyone talks to Greatfather Winter",
+      "ms": 15000
+    },
+    {
+      "action": "console",
+      "command": ".greench pull"
+    },
+    {
+      "action": "assert",
+      "actor": "greench",
+      "label": "DISCRIMINATING: a pull called just before his time is up still starts: he does not fly off while it gathers the raid",
+      "metric": "combat",
+      "equals": 1,
+      "within_ms": 15000
+    },
+    {
+      "action": "assert",
+      "actor": "p1",
+      "label": "CONTROL: the called pull keeps him in Winterspring past his time",
+      "metric": "nearest_creature_distance",
+      "entry": 9426000,
+      "radius": 200,
+      "min": 0
+    }
+  ]
+}

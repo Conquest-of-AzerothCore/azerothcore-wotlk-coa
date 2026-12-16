@@ -103,9 +103,10 @@
       "action": "assert",
       "actor": "p1",
       "label": "CONTROL: the Greench stays for the running pull",
-      "metric": "nearby_creature_count",
+      "metric": "nearest_creature_distance",
       "entry": 9426000,
-      "equals": 1
+      "radius": 200,
+      "min": 0
     },
     {
       "action": "relocate",

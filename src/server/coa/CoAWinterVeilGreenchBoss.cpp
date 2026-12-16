@@ -217,6 +217,7 @@ struct boss_winter_veil_greench : public ScriptedAI
         _boardPending = true;
         _pullAllowed = false;
         _autoPullTimer = 0;
+        _pullCalled = false;
         ScriptedAI::EnterEvadeMode(why);
         _events.Reset();
         _participants.Reset();
@@ -335,6 +336,7 @@ struct boss_winter_veil_greench : public ScriptedAI
                 {
                     me->SetImmuneToPC(false);
                     _autoPullTimer = AUTO_PULL_MS;
+                    _pullCalled = true;
                 }
                 break;
             case ACTION_REINDEER_FREED:
@@ -413,7 +415,7 @@ struct boss_winter_veil_greench : public ScriptedAI
 
         if (!me->IsInCombat())
         {
-            if (!_leaveTimer && !_engaged && !me->HasUnitState(UNIT_STATE_EVADE))
+            if (!_leaveTimer && !_pullCalled)
             {
                 FlyAway();
                 return;
@@ -430,6 +432,7 @@ struct boss_winter_veil_greench : public ScriptedAI
                 if (_autoPullTimer <= diff)
                 {
                     _autoPullTimer = AUTO_PULL_RETRY_MS;
+                    _pullCalled = false;
                     for (Player* player : ArenaPlayers())
                     {
                         me->EngageWithTarget(player);
@@ -1145,6 +1148,7 @@ private:
     bool _waveCleared = true;
     bool _pullAllowed = false;
     uint32 _autoPullTimer = 0;
+    bool _pullCalled = false;
     bool _boardPending = false;
     uint32 _boardRetryTimer = 0;
     bool _inSleigh = false;

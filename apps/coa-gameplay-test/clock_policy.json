@@ -160,6 +160,7 @@
     "greench-blizzard-damage": "Changes the process-global Greench tuning and drives the one active Greench through .greench console commands",
     "greench-leaves-when-time-is-up": "Changes the process-global Greench tuning and drives the one active Greench through .greench console commands",
     "greench-leave-waits-for-pull": "Changes the process-global Greench tuning and drives the one active Greench through .greench console commands",
+    "greench-leave-waits-for-called-pull": "Changes the process-global Greench tuning and drives the one active Greench through .greench console commands",
     "pvp-callboard-arena-participation": "Uses the shared rated 2v2 solo queue and changes the arena season state",
     "pvp-callboard-rated-offer-gate": "Sets the process-global arena season state that gates rated arena queues and quests"
   }
