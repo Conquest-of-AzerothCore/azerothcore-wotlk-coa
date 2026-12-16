@@ -7,15 +7,17 @@
     "carries an extra bonus (Q2), and only effects of the same form are compared, the same aura type and, where the",
     "aura handler reads it, the same misc value (stat, school mask, power type); buffs that give a thing under",
     "different forms are not compared and the newest replaces (Q3). Spell.dbc amounts (BasePoints + 1): Greater",
-    "Devotion of Dawn 572390 gives +232 melee attack power (MOD_ATTACK_POWER misc 0) to the raid and +232 ranged",
-    "attack power only to its explicit target (here the Sun Cleric); Power Module rank 4 707348 gives +85 melee",
-    "attack power with misc 1 (the attack power handler ignores misc) and +85 ranged; Greater Grove Instinct 572817",
+    "Devotion of Dawn 572390 gives +232 melee attack power (MOD_ATTACK_POWER misc 0) and +232 ranged attack power to",
+    "the raid (AscensionSunClericContracts.cpp moves effect 1 to TARGET_UNIT_CASTER_AREA_RAID); Power Module rank 4",
+    "707348 gives +85 melee attack power with misc 1 (the attack power handler ignores misc) and +85 ranged. The",
+    "fixture lowers the raid member's ranged part of Greater Devotion of Dawn to 1, so only the melee effects (misc 1",
+    "against misc 0) can refuse Power Module. Greater Grove Instinct 572817",
     "33 mana per 5 s; Mana Module 803658 10 mana per 5 s plus an ASCENSION_PLAY_SPELL_VISUAL_KIT effect; Earthen",
     "Endurance 570752 +150 armor (MOD_RESISTANCE_EXCLUSIVE misc 1), +6 attributes, +5 all resistances",
     "(MOD_RESISTANCE_EXCLUSIVE misc 126); Greater Earthen Endurance 570756 +285, +12, +20 in the same forms; Beetle",
     "Pheromones rank 6 803655 +285 armor as MOD_RESISTANCE and +12 attributes; Greater Mark of Rivendare 803730 +54",
     "Stamina and +60 frost resistance; Greater Foul Mandate 680286 +54 Stamina. Expected: Power Module is refused",
-    "(9) on a raid member holding only the melee part of Greater Devotion of Dawn; Mana Module is refused (9) on",
+    "(9) on that raid member (a misc-sensitive attack power comparison would let it land); Mana Module is refused (9) on",
     "Greater Grove Instinct despite its visual kit effect; Greater Earthen Endurance replaces Earthen Endurance and",
     "the lesser one cast back is refused; Greater Earthen Endurance and Beetle Pheromones replace each other (equal",
     "attributes, armor in two forms); Greater Foul Mandate and Greater Mark of Rivendare replace each other (equal",
@@ -137,7 +139,7 @@
     },
     {
       "action": "cast",
-      "label": "Greater Devotion of Dawn with the Sun Cleric as its explicit target",
+      "label": "Greater Devotion of Dawn on the raid, the Sun Cleric as its explicit target",
       "actor": "sun_cleric",
       "spell": 572390,
       "target": "sun_cleric"
@@ -163,12 +165,43 @@
     },
     {
       "action": "assert",
-      "label": "SETUP: the raid member got no ranged part",
+      "label": "SETUP: the server gives the ranged part to the raid member too",
       "actor": "member",
       "metric": "ranged_attack_power",
       "relative_to": "member_ranged",
-      "min": -0.5,
-      "max": 0.5
+      "min": 231.5,
+      "max": 232.5
+    },
+    {
+      "action": "set_aura",
+      "label": "Lower the raid member's ranged part to 1, below Power Module's 85",
+      "actor": "sun_cleric",
+      "target": "member",
+      "caster": "sun_cleric",
+      "spell": 572390,
+      "stacks": 1,
+      "effect": 1,
+      "amount": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the ranged part reads 1",
+      "actor": "member",
+      "metric": "aura_amount",
+      "spell": 572390,
+      "caster": "sun_cleric",
+      "effect": 1,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the melee part is still stronger than Power Module's 85",
+      "actor": "member",
+      "metric": "aura_amount",
+      "spell": 572390,
+      "caster": "sun_cleric",
+      "effect": 0,
+      "min": 86
     },
     {
       "action": "set_power",

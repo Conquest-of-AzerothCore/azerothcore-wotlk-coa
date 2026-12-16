@@ -6,7 +6,8 @@
     "Owner ruling, 2026-12-16 (#15288, ADR 1709, OQ1): within one shout the category's strongest rule decides, two",
     "Barbarians included (subgroups 2110749 Brutal Shout and 2110750 Enduring Shout in group 1210, categories 2110001",
     "Agility and 2110002 Stamina; Spell.dbc rank 3 300883 +20 Agility, rank 7 300887 +86). Another Barbarian's weaker",
-    "rank 3 skips the members holding rank 7, lands once no Brutal Shout is left beside Enduring Shout, and a",
+    "rank 3 skips the members holding rank 7, himself included (he is in the party that received rank 7; ADR 1709:",
+    "\"skips the members, the caster included\"), lands once no Brutal Shout is left beside Enduring Shout, and a",
     "stronger rank 7 replaces it. Group 1210 still keeps one shout per Barbarian across the two kinds."
   ],
   "timeout_ms": 90000,
@@ -218,11 +219,28 @@
       "action": "assert",
       "label": "SETUP: the other Barbarian's rank 3 went off",
       "actor": "other",
+      "metric": "spell_cast_count",
+      "spell": 300883,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING (OQ1): the weaker rank 3 skips its own caster, who holds rank 7",
+      "actor": "other",
       "metric": "aura",
       "spell": 300883,
       "caster": "other",
-      "equals": 1,
-      "within_ms": 2000
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING (OQ1): the other Barbarian keeps the stronger rank 7",
+      "actor": "other",
+      "metric": "aura",
+      "spell": 300887,
+      "caster": "high",
+      "equals": 1
     },
     {
       "action": "assert",
