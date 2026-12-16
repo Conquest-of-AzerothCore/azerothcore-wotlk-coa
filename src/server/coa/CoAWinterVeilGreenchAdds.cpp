@@ -441,6 +441,22 @@ class spell_greench_blizzard : public AuraScript
     }
 };
 
+class spell_greench_heart_shrink : public AuraScript
+{
+    PrepareAuraScript(spell_greench_heart_shrink);
+
+    void CalculateAmount(AuraEffect const*, int32& amount, bool&)
+    {
+        amount = amount * int32(SpellDamagePct()) / 100;
+    }
+
+    void Register() override
+    {
+        DoEffectCalcAmount += AuraEffectCalcAmountFn(spell_greench_heart_shrink::CalculateAmount, EFFECT_2,
+            SPELL_AURA_PERIODIC_DAMAGE_PERCENT);
+    }
+};
+
 class greench_wave_melee : public UnitScript
 {
 public:
@@ -475,5 +491,6 @@ void AddSC_CoAWinterVeilGreenchAdds()
     new go_greench_suspicious_present();
     RegisterSpellScript(spell_greench_health_pct_damage);
     RegisterSpellScript(spell_greench_avalanche);
+    RegisterSpellScript(spell_greench_heart_shrink);
     RegisterSpellScript(spell_greench_blizzard);
 }
