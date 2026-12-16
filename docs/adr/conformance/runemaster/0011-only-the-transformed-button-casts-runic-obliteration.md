@@ -65,16 +65,15 @@ accepted that this touches a shared engine file.
   Obliteration.
 - `CoARotationAssist` (`GetCastReplacement`) now sees Primordial Blast as itself during the buff, and the top rank for
   a lower rank.
-- `Player::SetTemporarySpellReplacement` (the single-change call) does not write `CastAs`; a single clear leaves a
-  stale entry inert because `GetCastReplacement` only reads it while the original is replaced. No single call sets a
-  Primordial Blast replacement today.
+- `Player::SetTemporarySpellReplacement` (the single-change call) never sets `CastAs` and erases the original's
+  entry in both of its branches, so only a batch can publish a cast target. No single call sets a Primordial Blast
+  replacement today.
 - Regressions: `runemaster-runic-obliteration-native-replacement-6381` (the button is `805794`; a request for
   `800732` during the buff is a plain blast that keeps the buff) and
   `runemaster-runic-obliteration-named-blast-15697` (ranks 1 to 6: a rank 5 request during the buff deals rank 6
   damage, no missile, buff kept; a rank 6 request is a plain blast; `805794` fires three missiles and consumes the
-  buff; rank 5 without the buff before and after), the unit test
-  `TemporarySpellReplacementTest.CastAsSendsLowerRankRequestsToTheTopRankWhileTheReplacementStands` and the
-  `taught_abilities` harness check `CheckNamedPrimordialBlastDuringRunicObliteration`.
+  buff; rank 5 without the buff before and after) and the unit test
+  `TemporarySpellReplacementTest.CastAsSendsLowerRankRequestsToTheTopRankWhileTheReplacementStands`.
 - Conformance: Runemaster behaviours `805794 missiles`, `missiles_sp`, `glyph_flame`, `glyph_arcane` and `scales`
   cast `805794` (the button) instead of `800732`; the first four skip the cast in the before arm
   (`cast_in_before: false`), where `805794` would be refused without the buff. Their labels and expected values are

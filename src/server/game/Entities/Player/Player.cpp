@@ -14516,6 +14516,7 @@ void Player::SetTemporarySpellReplacement(uint32 original, uint32 replacement, b
         m_temporarySpellReplacements.erase(original);
         m_temporarySpellReplacementKeepsCast.erase(original);
         m_temporarySpellReplacementServerOnly.erase(original);
+        m_temporarySpellReplacementCastAs.erase(original);
         replacement = original;
     }
     else
@@ -14523,6 +14524,7 @@ void Player::SetTemporarySpellReplacement(uint32 original, uint32 replacement, b
         if (!HasActiveSpell(original) || !HasActiveSpell(replacement))
             return;
         m_temporarySpellReplacementServerOnly.erase(original);
+        m_temporarySpellReplacementCastAs.erase(original);
         m_temporarySpellReplacements[original] = replacement;
         m_temporarySpellReplacementOrigins[replacement] = original;
         if (redirect)
