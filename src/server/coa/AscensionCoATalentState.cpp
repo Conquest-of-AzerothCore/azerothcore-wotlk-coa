@@ -56,10 +56,10 @@ std::vector<std::uint32_t> SpecializationSlotRecord(SpecializationSlot const& sl
         record.push_back(entry.Rank);
     }
     record.push_back(std::uint32_t(slot.Actions.size()));
-    for (auto const& [button, action] : slot.Actions)
+    for (auto const& button : slot.Actions)
     {
-        record.push_back(button);
-        record.push_back(action);
+        record.push_back(button.StoredButton());
+        record.push_back(button.Action);
     }
     return record;
 }
@@ -83,9 +83,11 @@ bool ParseSpecializationSlot(std::vector<std::uint32_t> const& record, Specializ
     std::unordered_set<std::uint32_t> buttons;
     for (std::uint32_t index = 0; index < actions; ++index, cursor += 2)
     {
-        if (record[cursor] >= 144 || !record[cursor + 1] || !buttons.insert(record[cursor]).second)
+        auto const button = SavedActionButton::FromRecord(record[cursor], record[cursor + 1]);
+        if (button.Button >= 144 || !button.Action || (button.PreviousRank && (button.Action >> 24)) ||
+            !buttons.insert(button.Button).second)
             return false;
-        parsed.Actions.emplace_back(record[cursor], record[cursor + 1]);
+        parsed.Actions.push_back(button);
     }
     if (std::any_of(record.begin() + cursor, record.end(), [](std::uint32_t value) { return value != 0; }))
         return false;

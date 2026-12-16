@@ -987,15 +987,20 @@ public:
         DirectLearn
     };
 
+    using RankReplacements = std::vector<std::pair<uint32, uint32>>;
+
     class RankGainSourceScope
     {
     public:
-        RankGainSourceScope(Player const* player, RankGainSource source) : _previous(Slot())
+        RankGainSourceScope(Player const* player, RankGainSource source, RankReplacements* replacements = nullptr)
+            : _previous(Slot())
         {
             uint32 const scopedGuid = player->GetGUID().GetCounter();
             bool const restoresOwnedRanks = source == RankGainSource::OwnedRankRestore ||
                 (_previous.guid == scopedGuid && _previous.restoresOwnedRanks);
-            Slot() = { scopedGuid, source, restoresOwnedRanks };
+            if (!replacements && _previous.guid == scopedGuid)
+                replacements = _previous.replacements;
+            Slot() = { scopedGuid, source, restoresOwnedRanks, replacements };
         }
         ~RankGainSourceScope() { Slot() = _previous; }
         RankGainSourceScope(RankGainSourceScope const&) = delete;
@@ -1015,12 +1020,19 @@ public:
             return current.guid && current.guid == player->GetGUID().GetCounter() && current.restoresOwnedRanks;
         }
 
+        static RankReplacements* Replacements(Player const* player)
+        {
+            ScopedSource const& current = Slot();
+            return current.guid == player->GetGUID().GetCounter() ? current.replacements : nullptr;
+        }
+
     private:
         struct ScopedSource
         {
             uint32 guid = 0;
             RankGainSource source = RankGainSource::DirectLearn;
             bool restoresOwnedRanks = false;
+            RankReplacements* replacements = nullptr;
         };
 
         static ScopedSource& Slot()
@@ -3015,23 +3027,26 @@ public:
     return (slot ? SlotSetting(slot) + ".bar." : "core.ascension_bar.") + std::to_string(specializationId);
   }
 
-  static std::vector<std::pair<uint8, uint32>> StoredBar(Player const* player, uint32 specializationId)
+  static std::vector<AscensionCoATalentState::SavedActionButton> StoredBar(Player const* player, uint32 specializationId)
   {
-    std::vector<std::pair<uint8, uint32>> bar;
+    std::vector<AscensionCoATalentState::SavedActionButton> bar;
     PlayerSettingVector const* values = player->FindPlayerSettings(BarSetting(player, specializationId));
     if (!values || values->empty())
       return bar;
 
     std::size_t const count = std::min<std::size_t>((*values)[0].value, (values->size() - 1) / 2);
     for (std::size_t index = 0; index < count; ++index)
-      if (uint32 const button = (*values)[2 * index + 1].value; button < MAX_ACTION_BUTTONS)
-        if (uint32 const spell = (*values)[2 * index + 2].value)
-          bar.emplace_back(uint8(button), spell);
+    {
+      auto const button = AscensionCoATalentState::SavedActionButton::FromRecord(
+          (*values)[2 * index + 1].value, (*values)[2 * index + 2].value);
+      if (button.Button < MAX_ACTION_BUTTONS && button.Action)
+        bar.push_back(button);
+    }
     return bar;
   }
 
   static void StoreBar(Player* player, uint32 specializationId,
-                       std::vector<std::pair<uint8, uint32>> const& bar)
+                       std::vector<AscensionCoATalentState::SavedActionButton> const& bar)
   {
     std::string const setting = BarSetting(player, specializationId);
     std::size_t previous = 0;
@@ -3041,8 +3056,8 @@ public:
     player->UpdatePlayerSetting(setting, 0, uint32(bar.size()));
     for (std::size_t index = 0; index < bar.size(); ++index)
     {
-      player->UpdatePlayerSetting(setting, uint32(2 * index + 1), bar[index].first);
-      player->UpdatePlayerSetting(setting, uint32(2 * index + 2), bar[index].second);
+      player->UpdatePlayerSetting(setting, uint32(2 * index + 1), bar[index].StoredButton());
+      player->UpdatePlayerSetting(setting, uint32(2 * index + 2), bar[index].Action);
     }
     for (std::size_t index = 2 * bar.size() + 1; index < previous; ++index)
       player->UpdatePlayerSetting(setting, uint32(index), 0);
@@ -3051,7 +3066,8 @@ public:
   static void RememberBarButtons(Player* player, uint32 specializationId,
                                  std::unordered_set<uint32> const& spells)
   {
-    std::vector<std::pair<uint8, uint32>> bar;
+    auto const previousBar = StoredBar(player, specializationId);
+    std::vector<AscensionCoATalentState::SavedActionButton> bar;
     for (uint8 button = 0; button < MAX_ACTION_BUTTONS; ++button)
     {
       ActionButton const* action = player->GetActionButton(button);
@@ -3059,26 +3075,46 @@ public:
         continue;
 
       uint32 const saved = player->GetSavedActionButtonSpell(action->GetAction());
-      if (!spells.contains(action->GetAction()) && !spells.contains(saved))
+      auto const prior = std::find_if(previousBar.begin(), previousBar.end(), [button, saved](auto const& binding)
+      {
+        return binding.Button == button && binding.Action == saved && binding.PreviousRank;
+      });
+      if (!spells.contains(action->GetAction()) && !spells.contains(saved) &&
+          (prior == previousBar.end() || !spells.contains(sSpellMgr->GetFirstSpellInChain(prior->PreviousRank))))
         continue;
 
-      bar.emplace_back(button, saved);
+      if (prior != previousBar.end())
+        bar.push_back(*prior);
+      else
+        bar.emplace_back(button, saved);
       player->removeActionButton(button);
     }
     StoreBar(player, specializationId, bar);
+  }
+
+  static uint32 ResolveSavedBarSpell(Player* player, uint32 preferredRank, uint32 previousRank)
+  {
+    auto resolve = [player](uint32 spell)
+    {
+      sScriptMgr->OnPlayerNormalizeActionButtonSpell(player, spell, true);
+      return player->ResolveActiveActionButtonSpell(spell);
+    };
+
+    uint32 spell = resolve(preferredRank);
+    for (uint32 rank = previousRank; rank && !player->HasSpell(spell); rank = sSpellMgr->GetPrevSpellInChain(rank))
+      spell = resolve(rank);
+    return spell;
   }
 
   static void RestoreBarButtons(Player* player, uint32 specializationId, uint32 previousSpecialization)
   {
     uint32 const source = player->FindPlayerSettings(BarSetting(player, specializationId))
         ? specializationId : previousSpecialization;
-    for (auto const& [button, storedSpell] : StoredBar(player, source))
+    for (auto const& button : StoredBar(player, source))
     {
-      uint32 spell = storedSpell;
-      sScriptMgr->OnPlayerNormalizeActionButtonSpell(player, spell, true);
-      spell = player->ResolveActiveActionButtonSpell(spell);
-      if (player->HasSpell(spell) && !player->GetActionButton(button))
-        player->addActionButton(button, spell, ACTION_BUTTON_SPELL);
+      uint32 const spell = ResolveSavedBarSpell(player, button.Action, button.PreviousRank);
+      if (player->HasSpell(spell) && !player->GetActionButton(uint8(button.Button)))
+        player->addActionButton(uint8(button.Button), spell, ACTION_BUTTON_SPELL);
     }
 
     player->SendInitialActionButtons();
@@ -3355,6 +3391,15 @@ public:
     return true;
   }
 
+    static bool ReadSlot(Player const* player, PlayerSettingVector const& stored,
+        AscensionCoATalentState::SpecializationSlot& slot)
+    {
+        std::vector<uint32> values;
+        for (auto const& setting : stored)
+            values.push_back(setting.value);
+        return AscensionCoATalentState::ParseSpecializationSlot(values, slot) && slot.ClassId == player->getClass();
+    }
+
     static AscensionCoATalentState::SpecializationSlot LiveSlot(Player* player, uint32 specializationId)
     {
         AscensionCoATalentState::SpecializationSlot slot;
@@ -3377,6 +3422,16 @@ public:
                 if (uint32 const deferred = player->GetDeferredActionButtonPacked(button))
                     slot.Actions.emplace_back(button, deferred);
         }
+        AscensionCoATalentState::SpecializationSlot stored;
+        if (auto const* settings = player->FindPlayerSettings(SlotSetting(ActiveSlot(player)));
+            settings && ReadSlot(player, *settings, stored))
+            for (auto& button : slot.Actions)
+                for (auto const& prior : stored.Actions)
+                    if (prior.Button == button.Button && prior.Action == button.Action)
+                    {
+                        button.PreviousRank = prior.PreviousRank;
+                        break;
+                    }
         return slot;
     }
 
@@ -3459,28 +3514,31 @@ public:
         return false;
     }
 
+    static bool MoveSlotButtons(AscensionCoATalentState::SpecializationSlot& slot, uint32 previousRank,
+        uint32 gainedRank)
+    {
+        bool moved = false;
+        for (auto& button : slot.Actions)
+            if (IsButtonOnRank(ACTION_BUTTON_TYPE(button.Action), ACTION_BUTTON_ACTION(button.Action), previousRank))
+            {
+                button.Action = gainedRank;
+                button.PreviousRank = previousRank;
+                moved = true;
+            }
+        return moved;
+    }
+
     static void MoveStoredSlotRecordButtons(Player* player, uint32 slotIndex, uint32 previousRank, uint32 gainedRank)
     {
         auto const* stored = player->FindPlayerSettings(SlotSetting(slotIndex));
         if (!stored || stored->empty() || !(*stored)[0].value)
             return;
 
-        std::vector<uint32> values;
-        for (auto const& setting : *stored)
-            values.push_back(setting.value);
         AscensionCoATalentState::SpecializationSlot slot;
-        if (!AscensionCoATalentState::ParseSpecializationSlot(values, slot) || slot.ClassId != player->getClass())
+        if (!ReadSlot(player, *stored, slot))
             return;
 
-        bool moved = false;
-        for (auto& buttonAction : slot.Actions)
-            if (IsButtonOnRank(ACTION_BUTTON_TYPE(buttonAction.second), ACTION_BUTTON_ACTION(buttonAction.second),
-                               previousRank))
-            {
-                buttonAction.second = gainedRank | (uint32(ACTION_BUTTON_SPELL) << 24);
-                moved = true;
-            }
-        if (moved)
+        if (MoveSlotButtons(slot, previousRank, gainedRank))
             StoreSlot(player, slotIndex, slot);
     }
 
@@ -3492,12 +3550,18 @@ public:
             return;
 
         std::size_t const count = std::min<std::size_t>((*values)[0].value, (values->size() - 1) / 2);
-        std::vector<uint32> spellIndexes;
         for (std::size_t index = 0; index < count; ++index)
-            if (IsButtonOnRank(ACTION_BUTTON_SPELL, (*values)[2 * index + 2].value, previousRank))
-                spellIndexes.push_back(uint32(2 * index + 2));
-        for (uint32 spellIndex : spellIndexes)
-            player->UpdatePlayerSetting(setting, spellIndex, gainedRank);
+        {
+            uint32 const buttonIndex = uint32(2 * index + 1);
+            auto button = AscensionCoATalentState::SavedActionButton::FromRecord(
+                (*values)[buttonIndex].value, (*values)[buttonIndex + 1].value);
+            if (button.Action != previousRank)
+                continue;
+
+            button.PreviousRank = previousRank;
+            player->UpdatePlayerSetting(setting, buttonIndex, button.StoredButton());
+            player->UpdatePlayerSetting(setting, buttonIndex + 1, gainedRank);
+        }
     }
 
     static void MoveStoredBarButtons(Player* player, uint32 previousRank, uint32 gainedRank)
@@ -3526,6 +3590,9 @@ public:
         uint32 const previousRank = HighestKnownLowerRank(player, gainedRank);
         if (!previousRank || !player->HasActiveSpell(previousRank))
             return false;
+
+        if (RankReplacements* replacements = RankGainSourceScope::Replacements(player))
+            replacements->emplace_back(previousRank, gainedRank);
 
         bool liveBarChanged = false;
         for (uint8 button = 0; button < MAX_ACTION_BUTTONS; ++button)
@@ -3570,11 +3637,15 @@ public:
             std::lock_guard<std::mutex> lock(_stateLock);
             _unclaimedRankGains[player->GetGUID().GetCounter()].insert(gainedRank);
         }
-        player->m_Events.AddEventAtOffset([player, gainedRank]()
+        player->m_Events.AddEventAtOffset([guid = player->GetGUID(), gainedRank]()
         {
+            Player* current = ObjectAccessor::FindConnectedPlayer(guid);
+            if (!current)
+                return;
+
             AscensionClassService& service = Instance();
-            if (service.TakeUnclaimedRankGain(player, gainedRank))
-                service.ApplyRankGain(player, gainedRank, RankGainSource::DirectLearn);
+            if (service.TakeUnclaimedRankGain(current, gainedRank))
+                service.ApplyRankGain(current, gainedRank, RankGainSource::DirectLearn);
         }, 1ms);
     }
 
@@ -3654,11 +3725,7 @@ public:
         if (auto const* stored = player->FindPlayerSettings(SlotSetting(index));
             stored && !stored->empty() && (*stored)[0].value)
         {
-            std::vector<uint32> values;
-            for (auto const& setting : *stored)
-                values.push_back(setting.value);
-            if (!AscensionCoATalentState::ParseSpecializationSlot(values, target) ||
-                target.ClassId != player->getClass())
+            if (!ReadSlot(player, *stored, target))
             {
                 error = "The saved specialization slot is invalid for this character.";
                 return false;
@@ -3666,10 +3733,11 @@ public:
         }
 
         uint32 const previousIndex = ActiveSlot(player);
-        auto const previous = LiveSlot(player, GetActiveSpecialization(player));
+        auto previous = LiveSlot(player, GetActiveSpecialization(player));
         {
             Player::ActionButtonsBatchScope actionBarBatch(player);
-            RankGainSourceScope slotRestore(player, RankGainSource::OwnedRankRestore);
+            RankReplacements replacements;
+            RankGainSourceScope slotRestore(player, RankGainSource::OwnedRankRestore, &replacements);
             UpdateEntriesRefusal refusal;
             if (!ApplyKnownEntriesUpload(player, target.Entries, refusal, target.SpecId))
             {
@@ -3677,20 +3745,22 @@ public:
                 return false;
             }
 
+            for (auto const& [previousRank, gainedRank] : replacements)
+            {
+                MoveSlotButtons(previous, previousRank, gainedRank);
+                MoveSlotButtons(target, previousRank, gainedRank);
+            }
             StoreSlot(player, previousIndex, previous);
             player->ClearDeferredActionButtons(true);
             for (uint8 button = 0; button < MAX_ACTION_BUTTONS; ++button)
                 player->removeActionButton(button);
-            for (auto const& [button, action] : target.Actions)
+            for (auto const& button : target.Actions)
             {
-                uint8 const type = uint8(ACTION_BUTTON_TYPE(action));
-                uint32 spell = ACTION_BUTTON_ACTION(action);
+                uint8 const type = uint8(ACTION_BUTTON_TYPE(button.Action));
+                uint32 action = ACTION_BUTTON_ACTION(button.Action);
                 if (type == ACTION_BUTTON_SPELL)
-                {
-                    sScriptMgr->OnPlayerNormalizeActionButtonSpell(player, spell, true);
-                    spell = player->ResolveActiveActionButtonSpell(spell);
-                }
-                player->addActionButton(uint8(button), spell, type);
+                    action = ResolveSavedBarSpell(player, action, button.PreviousRank);
+                player->addActionButton(uint8(button.Button), action, type);
             }
             SynchronizeTalentReplacements(player);
             player->UpdatePlayerSetting("core.ascension_slot.active", 0, index);

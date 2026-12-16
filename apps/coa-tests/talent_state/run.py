@@ -260,6 +260,15 @@ int main(int, char** argv)
     Check(!ParseSpecializationSlot(SpecializationSlotRecord(saved), restored),
           "slot records reject duplicated action buttons");
 
+    saved.Actions = { { 11, 561238, 561237 }, { 12, 561237 }, { 143, 0x40000001 } };
+    auto upgradedRecord = SpecializationSlotRecord(saved);
+    upgradedRecord.push_back(0);
+    Check(ParseSpecializationSlot(upgradedRecord, restored) && restored.Actions == saved.Actions,
+          "rewritten spell buttons retain the exact prior rank while ordinary spell and item buttons do not");
+    saved.Actions = { { 11, 561238, 561237 }, { 11, 561237 } };
+    Check(!ParseSpecializationSlot(SpecializationSlotRecord(saved), restored),
+          "an upgraded button with a fallback still occupies the original button index");
+
     ResetCredits const fresh{};
     UnlearnPrice const unlearn13 = UnlearnPriceAt(13, fresh);
     Check(unlearn13.Money == 104 && unlearn13.Marks == 52, "a level 13 unlearn costs 1g 4c or 52 marks");
