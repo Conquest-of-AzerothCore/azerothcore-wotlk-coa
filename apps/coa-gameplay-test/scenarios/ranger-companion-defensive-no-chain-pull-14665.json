@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "name": "Ranger War Falcons and Dragonhawks spawn REACT_DEFENSIVE and do not chain-pull nearby hostiles (#14665, #13856)",
+  "contract": "All Ranger combat companions summoned through spells — War Falcon from Falcon's Call (50264 via 804715), War Falcon from Falcon Diving (50393 via 807119), and Dragonhawk from Dragonhawk Tamer (52393 via 573056 + Horn 806360) — must enter REACT_DEFENSIVE instead of stock Guardian REACT_AGGRESSIVE. When summoned with no combat victim or on a single targeted enemy, none of the three companions may chain-pull a separate nearby hostile bystander (faction 14, reaction 0).",
+  "timeout_ms": 90000,
+  "location": { "map": 0, "x": -8917.41, "y": -115.853, "z": 82.3711, "o": 0 },
+  "players": [
+    {
+      "id": "ranger",
+      "race": 1,
+      "class": 21,
+      "level": 60,
+      "ranged_hit_rating": 10000,
+      "spell_hit_rating": 10000,
+      "allow_regeneration": false
+    }
+  ],
+  "creatures": [
+    { "id": "enemy", "owner": "ranger", "entry": 36, "level": 60, "health": 1000000, "dx": 10.0, "dy": 0.0, "faction": 14, "reaction": 0, "stationary": true },
+    { "id": "bystander", "owner": "ranger", "entry": 36, "level": 60, "health": 1000000, "dx": 10.0, "dy": 14.0, "faction": 14, "reaction": 0, "stationary": true }
+  ],
+  "steps": [
+    { "action": "wait", "ms": 4000 },
+    { "action": "add_item", "actor": "ranger", "item": 3027 },
+    { "action": "equip", "actor": "ranger", "item": 3027, "slot": 17 },
+    { "action": "set_skill", "actor": "ranger", "skill": 45, "value": 300, "maximum": 300 },
+    { "action": "learn", "actor": "ranger", "spell": 804715 },
+    { "action": "learn", "actor": "ranger", "spell": 807119 },
+    { "action": "learn", "actor": "ranger", "spell": 573056 },
+    { "action": "learn", "actor": "ranger", "spell": 806360 },
+    { "action": "wait", "ms": 1500 },
+
+    { "action": "snapshot", "actor": "bystander", "metric": "health", "save_as": "bystander_before" },
+    { "action": "cast", "label": "Falcon Diving spawns War Falcon 50393 while hostile bystander is nearby", "actor": "ranger", "spell": 807119 },
+    { "action": "assert", "label": "SETUP: 50393 summoned", "actor": "ranger", "metric": "owned_creature_count", "entry": 50393, "equals": 1, "within_ms": 2000 },
+    { "action": "wait", "ms": 1600 },
+
+    { "action": "cast", "label": "Horn spawns Dragonhawk 52393 via Dragonhawk Tamer while idle", "actor": "ranger", "spell": 806360 },
+    { "action": "assert", "label": "SETUP: 52393 summoned", "actor": "ranger", "metric": "owned_creature_count", "entry": 52393, "equals": 1, "within_ms": 2000 },
+    { "action": "wait", "ms": 1600 },
+
+    { "action": "set_power", "actor": "ranger", "power": 2, "value": 100 },
+    { "action": "cast", "label": "Falcon's Call on enemy spawns 50264 onto enemy only", "actor": "ranger", "spell": 804715, "target": "enemy" },
+    { "action": "assert", "label": "SETUP: 50264 summoned", "actor": "ranger", "metric": "owned_creature_count", "entry": 50264, "equals": 1, "within_ms": 2000 },
+
+    { "action": "wait", "label": "Let companions act for 2.5 seconds", "ms": 2500 },
+
+    { "action": "assert", "label": "50264 engages the Falcon's Call target", "actor": "ranger", "metric": "owned_creature_victim", "entry": 50264, "target": "enemy", "equals": 1 },
+    { "action": "assert", "label": "50264 never pulls bystander", "actor": "ranger", "metric": "owned_creature_victim", "entry": 50264, "target": "bystander", "equals": 0 },
+    { "action": "assert", "label": "50393 never pulls bystander", "actor": "ranger", "metric": "owned_creature_victim", "entry": 50393, "target": "bystander", "equals": 0 },
+    { "action": "assert", "label": "52393 never pulls bystander", "actor": "ranger", "metric": "owned_creature_victim", "entry": 52393, "target": "bystander", "equals": 0 },
+    { "action": "assert", "label": "bystander takes zero damage", "actor": "bystander", "metric": "health", "relative_to": "bystander_before", "equals": 0 },
+    { "action": "assert", "label": "bystander stays out of combat", "actor": "bystander", "metric": "combat", "equals": 0 }
+  ]
+}

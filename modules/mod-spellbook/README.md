@@ -56,7 +56,7 @@ ranks above it.
 
 | table | built from |
 |---|---|
-| `SpellbookOfferData.h` | the services the captured original trainer window sold (`Some DATA/CoA_SkillDump.lua`), all 21 classes, and the rank below each |
+| `SpellbookOfferData.h` | the services the captured original trainer window sold (`Some DATA/CoA_SkillDump.lua`), all 21 classes, and the rank below each (excluding Ranger item-use weapon-enhancement buff spells `800270`, `800274`, `802601`, `802809` per `#11367`) |
 | `SpellbookRankData.h` | the client's own rank ladders - coa-datamine's ability identity layer (live talent nodes, the CAD table, `NPCTrainer`, `SpellRank`) |
 | `SpellbookTrainerData.h` | the realm's `NPCTrainer.dbc`, kept only as the continuation of an ability the class really sells |
 | `SpellbookTreeSpellData.h` | the client's talent trees (`CoATalentNodeData.lua`), cross-checked against `CharacterAdvancement.dbc` |

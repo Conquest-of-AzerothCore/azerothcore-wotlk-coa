@@ -2,6 +2,7 @@
 
 #include "CoAWinterVeilGreench.h"
 #include "AscensionSpecLoot.h"
+#include "AscensionVanityOwnership.h"
 #include "CoAEconomyLog.h"
 #include "CoAGreenchRules.h"
 #include "Creature.h"
@@ -182,13 +183,12 @@ public:
     bool OnItemRoll(Player const* player, LootStoreItem const* item, float& chance, Loot& loot,
         LootStore const& store) override
     {
-        if (!player || !item || &store != &LootTemplates_Item ||
-            (item->itemid != ITEM_RUDOLTHORNS_REINS && item->itemid != ITEM_LITTLE_GREENCH))
+        if (!player || !item || item->reference || &store != &LootTemplates_Item)
             return true;
         Item const* container = player->GetItemByGuid(loot.containerGUID);
         if (!container || container->GetEntry() != ITEM_RETURNED_PRESENT)
             return true;
-        if (KnowsTaughtSpell(player, item->itemid))
+        if (KnowsTaughtSpell(player, item->itemid) || AscensionVanityOwnership::OwnsItem(player, item->itemid))
             chance = 0.0f;
         return true;
     }

@@ -9554,7 +9554,7 @@
       "kind": "metric_delta",
       "variant": "tick_one_stack_reference_rap",
       "label_suffix": "tick_one_stack_reference_rap",
-      "quote": "Ranged abilities fire a poisoned arrow, dealing ${$500104o1+$RAP*0.03*5} Nature damage over $500104d,",
+      "quote": "Ranged abilities fire a poisoned arrow, dealing ${($500104d*1000/$500104t1)*($500104m1+$500104ppl1+$RAP*0.03)} Nature damage over $500104d,",
       "trigger_spell": 572732,
       "setup_casts": [
         800260
@@ -9593,7 +9593,7 @@
       "kind": "metric_delta",
       "variant": "tick_one_stack_plus_1000_rap",
       "label_suffix": "tick_one_stack_plus_1000_rap",
-      "quote": "Ranged abilities fire a poisoned arrow, dealing ${$500104o1+$RAP*0.03*5} Nature damage over $500104d,",
+      "quote": "Ranged abilities fire a poisoned arrow, dealing ${($500104d*1000/$500104t1)*($500104m1+$500104ppl1+$RAP*0.03)} Nature damage over $500104d,",
       "trigger_spell": 572732,
       "setup_casts": [
         800260
@@ -20281,7 +20281,9 @@
       "setup_casts": [
         804715
       ],
-      "setup_target": "dummy",
+      "setup_cast_targets": [
+        "area1"
+      ],
       "setup_in_before": true,
       "setup_wait_ms": 2500,
       "cast_power": 100,
@@ -20310,7 +20312,7 @@
       "expected": 2,
       "after_at_least": 0,
       "after_at_most": 5,
-      "observe_source": "The @ext extension text of Falconstrike 806443 (and 806345): 'Redirects all active summons to attack your target.' Ranger ADR 0036: the AfterCast hook of spell_ascension_ranger_falconstrike in AscensionRangerFalconstrike.cpp sends every active summon of the caster to the target, because the stock PetAI::OwnerAttacked (called by Spell.cpp:3937-3942 on every harmful unit-targeted cast) keeps a summon on a live current victim. Falcon's Call 804715 is cast at the dummy 10 yd away; a second dummy area1 stands 25 yd away on the same line. Its one War Falcon 50264 (owned count 1) settles on area1, 2 yd from it and 13 yd from the dummy 2500 ms after the cast (s7b prove-02 diagnostic reads, both runs), so the falcon has a current victim other than the dummy when Falconstrike (30 yd, RangeIndex 4) is cast at the dummy. The talent 573060 is learned between the phases (the gate) and its ready aura 573338 set on the caster at the start of each phase (falcon_lasts). Each phase casts Falcon's Call at the dummy and waits 2500 ms; the control phase casts nothing more, the treatment phase casts Falconstrike 806443 at the dummy. 3000 ms later the War Falcon 50264's distance to the dummy: about 13 yd in the control (on area1, band [7, 19]) and at most 5 yd after (it attacks the dummy). Reference search 2026-11-28: coa-history spell 520588 (Falconstrike Summon): 3854 SPELL_SUMMON by players in 15 logs (aggregates only). Live study 2026-11-29 on the raw combat logs, mentor decision 25: after a Falconstrike the next swing of a War Falcon that was hitting another unit hit the cast target in 731 of 1134 cases (64.5%), against 357 of 4547 (7.9%, the stock background) after a Quick Shot.",
+      "observe_source": "The @ext extension text of Falconstrike 806443 (and 806345): 'Redirects all active summons to attack your target.' Ranger ADR 0036: the AfterCast hook of spell_ascension_ranger_falconstrike in AscensionRangerFalconstrike.cpp sends every active summon of the caster to the target, because the stock PetAI::OwnerAttacked (called by Spell.cpp:3937-3942 on every harmful unit-targeted cast) keeps a summon on a live current victim. Falcon's Call 804715 is cast at area1 (25 yd away; the dummy stands 10 yd away on the same line, out of Falcon's Call 10 yd radius). Its defensive War Falcon 50264 (owned count 1) settles on area1, 2 yd from it and 13 yd from the dummy 2500 ms after the cast, so the falcon has a current victim other than the dummy when Falconstrike (30 yd, RangeIndex 4) is cast at the dummy. The talent 573060 is learned between the phases (the gate) and its ready aura 573338 set on the caster at the start of each phase (falcon_lasts). Each phase casts Falcon's Call at area1 and waits 2500 ms; the control phase casts nothing more, the treatment phase casts Falconstrike 806443 at the dummy. 3000 ms later the War Falcon 50264's distance to the dummy: about 13 yd in the control (on area1, band [7, 19]) and at most 5 yd after (it attacks the dummy). Reference search 2026-11-28: coa-history spell 520588 (Falconstrike Summon): 3854 SPELL_SUMMON by players in 15 logs (aggregates only). Live study 2026-11-29 on the raw combat logs, mentor decision 25: after a Falconstrike the next swing of a War Falcon that was hitting another unit hit the cast target in 731 of 1134 cases (64.5%), against 357 of 4547 (7.9%, the stock background) after a Quick Shot.",
       "cast_in_before": false,
       "ally_arm": {
         "allies": 0,
@@ -20357,7 +20359,9 @@
       "setup_casts": [
         804715
       ],
-      "setup_target": "dummy",
+      "setup_cast_targets": [
+        "area1"
+      ],
       "setup_in_before": true,
       "setup_wait_ms": 2500,
       "cast_power": 100,
@@ -20378,7 +20382,7 @@
       "expected": 13,
       "after_at_least": 7,
       "after_at_most": 19,
-      "observe_source": "The @ext extension text of Falconstrike 806443 (and 806345): 'Redirects all active summons to attack your target.' Ranger ADR 0036: the AfterCast hook of spell_ascension_ranger_falconstrike in AscensionRangerFalconstrike.cpp sends every active summon of the caster to the target, because the stock PetAI::OwnerAttacked (called by Spell.cpp:3937-3942 on every harmful unit-targeted cast) keeps a summon on a live current victim. Falcon's Call 804715 is cast at the dummy 10 yd away; a second dummy area1 stands 25 yd away on the same line. Its one War Falcon 50264 (owned count 1) settles on area1, 2 yd from it and 13 yd from the dummy 2500 ms after the cast (s7b prove-02 diagnostic reads, both runs), so the falcon has a current victim other than the dummy when Falconstrike (30 yd, RangeIndex 4) is cast at the dummy. The talent 573060 is learned between the phases (the gate) and its ready aura 573338 set on the caster at the start of each phase (falcon_lasts). Control of summon_redirect: the treatment phase casts Quick Shot 572732, a harmful ranged cast at the dummy that is not Falconstrike, instead. 3000 ms later the War Falcon 50264 is still about 13 yd from the dummy (band [7, 19]) and on area1 in both phases, so a switch in summon_redirect comes from Falconstrike, not from the stock owner-attack assist. Reference search 2026-11-28: coa-history spell 520588 (Falconstrike Summon): 3854 SPELL_SUMMON by players in 15 logs (aggregates only). Live study 2026-11-29 on the raw combat logs, mentor decision 25: after a Falconstrike the next swing of a War Falcon that was hitting another unit hit the cast target in 731 of 1134 cases (64.5%), against 357 of 4547 (7.9%, the stock background) after a Quick Shot.",
+      "observe_source": "The @ext extension text of Falconstrike 806443 (and 806345): 'Redirects all active summons to attack your target.' Ranger ADR 0036: the AfterCast hook of spell_ascension_ranger_falconstrike in AscensionRangerFalconstrike.cpp sends every active summon of the caster to the target, because the stock PetAI::OwnerAttacked (called by Spell.cpp:3937-3942 on every harmful unit-targeted cast) keeps a summon on a live current victim. Falcon's Call 804715 is cast at area1 (25 yd away; the dummy stands 10 yd away on the same line, out of Falcon's Call 10 yd radius). Its defensive War Falcon 50264 (owned count 1) settles on area1, 2 yd from it and 13 yd from the dummy 2500 ms after the cast, so the falcon has a current victim other than the dummy when Falconstrike (30 yd, RangeIndex 4) is cast at the dummy. The talent 573060 is learned between the phases (the gate) and its ready aura 573338 set on the caster at the start of each phase (falcon_lasts). Control of summon_redirect: the treatment phase casts Quick Shot 572732, a harmful ranged cast at the dummy that is not Falconstrike, instead. 3000 ms later the War Falcon 50264 is still about 13 yd from the dummy (band [7, 19]) and on area1 in both phases, so a switch in summon_redirect comes from Falconstrike, not from the stock owner-attack assist. Reference search 2026-11-28: coa-history spell 520588 (Falconstrike Summon): 3854 SPELL_SUMMON by players in 15 logs (aggregates only). Live study 2026-11-29 on the raw combat logs, mentor decision 25: after a Falconstrike the next swing of a War Falcon that was hitting another unit hit the cast target in 731 of 1134 cases (64.5%), against 357 of 4547 (7.9%, the stock background) after a Quick Shot.",
       "cast_in_before": false,
       "ally_arm": {
         "allies": 0,
@@ -21034,7 +21038,7 @@
       "kind": "metric_delta",
       "variant": "bleed_duration",
       "label_suffix": "bleed_duration",
-      "quote": "causing them to bleed for ${$801472o1+$RAP*0.045*4} Nature damage over $801472d,",
+      "quote": "causing them to bleed for ${(($801472d*1000/$801472t1)+1)*($801472m1+$801472ppl1+$RAP*0.045)} Nature damage over $801472d,",
       "trigger_spell": 501732,
       "target": "dummy",
       "measure_actor": "dummy",
@@ -21658,7 +21662,7 @@
       "quote": "Your War Falcons and Dragonhawks now have a $h% chance to deal additional Physical damage to $570749x nearby enemies.",
       "trigger_spell": 572732,
       "target": "dummy",
-      "dummy_distance": 14,
+      "dummy_distance": 10,
       "cast_power": 100,
       "gate_spell": 570737,
       "setup_casts": [
@@ -21673,13 +21677,6 @@
       "area_dummies": {
         "placed": [
           {
-            "dx": 13,
-            "dy": 0,
-            "before_expected": 0,
-            "expected": 4,
-            "tolerance": 3.5
-          },
-          {
             "dx": 11.5,
             "dy": 0,
             "before_expected": 0,
@@ -21687,11 +21684,17 @@
             "tolerance": 3.5
           },
           {
-            "dx": 10,
+            "dx": 13,
             "dy": 0,
             "before_expected": 0,
             "expected": 4,
             "tolerance": 3.5
+          },
+          {
+            "dx": 14.5,
+            "dy": 0,
+            "before_expected": 0,
+            "expected": 0
           }
         ]
       },
@@ -21701,11 +21704,12 @@
         "target": "dummy"
       },
       "before_expected": 0,
-      "expected": 0,
+      "expected": 4,
+      "tolerance": 3.5,
       "wait_ms": 8000,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "Pecking 570737 Effect[0] SPELL_EFFECT_ASCENSION_APPLY_AURA_TO_SUMMONS (190), aura 42 on Pecking 570749 (SCHOOL_DAMAGE, TargetA 6 enemy target, EffectChainTarget[0] 3, DmgClass 2 melee, $570749x = 3). Chain: Spell::SearchChainTargets (Spell.cpp:2204-2300) takes a jump radius of 10 yd for DmgClass melee, keeps the targets in the front half-circle of the caster (the War Falcon) and each jump takes the closest remaining candidate to the last target struck. The roll is forced with the ADR 0588 mutant (SPELLMOD_CHANCE_OF_SUCCESS +1000% on 570737; Aura::CalcProcChance applies the spell-mod owner of the aura caster, the summon's owner player), an effect claim, never a rate: peck_rate holds the 25%. Falcon Diving 807119 summons a War Falcon 50393 (setup_only_after: the talent is learned at the start, the before phase summons nothing; setup_target dummy because area_dummies needs it) and Quick Shot 572732 at the dummy sends it in. The falcon does not attack the cast target: it attacked the last placed dummy in every layout of flow/s8 prove-03 to prove-05 (placed list order, not distance), so the layout is built for that victim: the dummy (the cast target) stands at 14 yd and three placed dummies on the +x line at 13, 11.5 and 10 yd, the last (10 yd) being the falcon's victim. Every Pecking strikes the victim at 10 yd, jumps to the 11.5 yd dummy and then to the 13 yd dummy (1.5 yd steps, nearest first); the 14 yd dummy is the fourth candidate, 4 yd from the victim and inside the 10 yd jump radius, and is never struck: the cast-target read is exactly 0. The 570749 damage events, which the harness logs under the owner (read by caster_entry 50393 they read 0), are read on the three placed dummies, each between 1 and 7 hits (expected 4 +- 3.5; the falcon cast Pecking 5 times in 8 s in the diagnostics and every landed swing procs under the forced roll), the in-run control of the 0 on the 14 yd dummy (a falcon that never engaged would read 0 everywhere and alert). The before phase has no falcon: 0 everywhere."
+      "observe_source": "Pecking 570737 Effect[0] SPELL_EFFECT_ASCENSION_APPLY_AURA_TO_SUMMONS (190), aura 42 on Pecking 570749 (SCHOOL_DAMAGE, TargetA 6 enemy target, EffectChainTarget[0] 3, DmgClass 2 melee, $570749x = 3). Chain: Spell::SearchChainTargets (Spell.cpp:2204-2300) takes a jump radius of 10 yd for DmgClass melee, keeps the targets in the front half-circle of the caster (the defensive War Falcon facing +x) and each jump takes the closest remaining candidate to the last target struck. The roll is forced with the ADR 0588 mutant (SPELLMOD_CHANCE_OF_SUCCESS +1000% on 570737; Aura::CalcProcChance applies the spell-mod owner of the aura caster, the summon's owner player), an effect claim, never a rate: peck_rate holds the 25%. Falcon Diving 807119 summons a defensive War Falcon 50393 (setup_only_after: the talent is learned at the start, the before phase summons nothing) and Quick Shot 572732 at the dummy (10 yd on +x) sends it onto dummy, facing +x toward the placed dummies at 11.5, 13.0 and 14.5 yd. Every Pecking strikes dummy at 10 yd, jumps to 11.5 yd and then to 13.0 yd (1.5 yd steps, nearest first); the 14.5 yd dummy is the fourth candidate inside the 10 yd jump radius and is never struck (read 0). The before phase has no falcon: 0 everywhere."
     },
     {
       "spell": 705053,
@@ -21988,7 +21992,7 @@
       "kind": "metric_delta",
       "variant": "bleed_total",
       "label_suffix": "bleed_total",
-      "quote": "causing them to bleed for ${$801472o1+$RAP*0.045*4} Nature damage over $801472d,",
+      "quote": "causing them to bleed for ${(($801472d*1000/$801472t1)+1)*($801472m1+$801472ppl1+$RAP*0.045)} Nature damage over $801472d,",
       "trigger_spell": 501732,
       "target": "dummy",
       "cast_in_before": false,
@@ -22021,7 +22025,7 @@
       "kind": "metric_delta",
       "variant": "bleed_total_plus_1000_rap",
       "label_suffix": "bleed_total_plus_1000_rap",
-      "quote": "causing them to bleed for ${$801472o1+$RAP*0.045*4} Nature damage over $801472d,",
+      "quote": "causing them to bleed for ${(($801472d*1000/$801472t1)+1)*($801472m1+$801472ppl1+$RAP*0.045)} Nature damage over $801472d,",
       "trigger_spell": 501732,
       "target": "dummy",
       "cast_in_before": false,
@@ -22392,7 +22396,7 @@
         "800077 behaviour_metric_delta bleed_total_plus_1000_rap",
         "800077 spell_duration 801472 #0"
       ],
-      "arithmetic": "${$801472o1+$RAP*0.045*4} = the bleed 801472 over its duration at one stack. $801472o1: 801472 Effect[0] aura 3, EffectBasePoints 22 + DieSides 3 (23 to 25), RealPointsPerLevel 0.4 from BaseLevel 13 (+18 at level 60: b = 41 to 43, rolled once per application), EffectAmplitude[0] 3000 ms over DurationIndex 105 = 9000 ms with AttributesEx5 512 (a tick at the apply) = 4 ticks (server DBC set 4e4ed9ba). The server adds int(0.045 x RAP) per tick (Ranger ADR 0046: spell_bonus_data 801472 ap_dot_bonus 0.045, rev_20261129_05, and 801472 on the UseRangedAttackPowerForDamage line; basis owner Q-r47-1 live_calib), so the value per stack over the duration is 4 x (b + int(0.045 x RAP)) at level 60 before the creature tuning; a measured tick carries the tuning 887009 x 0.8 and the floor: floor((b + int(0.045 x RAP)) x 0.8). bleed_total reads the 4 ticks at the reference RAP 240 within 156 to 172 (160 to 168 by the roll, 1 per tick for the truncation) against 128 to 136 without the RAP term; bleed_total_plus_1000_rap reads them with QA Test +1000 RaP 300114 (RAP 1240, melee attack power 291) within 300 to 316 against 172 to 176 without the ranged flag, 248 to 256 at a coefficient of 0.03 and 320 to 328 at 0.049, so the term, its coefficient and its stat are separated; spell_duration 801472 #0 fixes the 9000 ms and so the 4 ticks"
+      "arithmetic": "${(($801472d*1000/$801472t1)+1)*($801472m1+$801472ppl1+$RAP*0.045)} = the bleed 801472 over its duration at one stack (streamed formula updated from $801472o1 under Ranger ADR 0048, avoiding unsupported $o1 in ${...}). 801472 Effect[0] aura 3, EffectBasePoints 22 + DieSides 3 (23 to 25), RealPointsPerLevel 0.4 from BaseLevel 13 (+18 at level 60: b = 41 to 43, rolled once per application), EffectAmplitude[0] 3000 ms over DurationIndex 105 = 9000 ms with AttributesEx5 512 (a tick at the apply) = 4 ticks (server DBC set 4e4ed9ba). The server adds int(0.045 x RAP) per tick (Ranger ADR 0046: spell_bonus_data 801472 ap_dot_bonus 0.045, rev_20261129_05, and 801472 on the UseRangedAttackPowerForDamage line; basis owner Q-r47-1 live_calib), so the value per stack over the duration is 4 x (b + int(0.045 x RAP)) at level 60 before the creature tuning; a measured tick carries the tuning 887009 x 0.8 and the floor: floor((b + int(0.045 x RAP)) x 0.8). bleed_total reads the 4 ticks at the reference RAP 240 within 156 to 172 (160 to 168 by the roll, 1 per tick for the truncation) against 128 to 136 without the RAP term; bleed_total_plus_1000_rap reads them with QA Test +1000 RaP 300114 (RAP 1240, melee attack power 291) within 300 to 316 against 172 to 176 without the ranged flag, 248 to 256 at a coefficient of 0.03 and 320 to 328 at 0.049, so the term, its coefficient and its stat are separated; spell_duration 801472 #0 fixes the 9000 ms and so the 4 ticks"
     },
     {
       "label": "520628 effect_value #0",
@@ -22424,7 +22428,7 @@
         "800260 behaviour_metric_delta tick_one_stack_plus_1000_rap",
         "800260 spell_duration 500104 #0"
       ],
-      "arithmetic": "$500104o1 = the flat token of 500104 (Effect[0] aura 3, BasePoints 5 + DieSides 1, RealPointsPerLevel 0.636364 from level 14; DurationIndex 8 = SpellDuration 15000 ms over EffectAmplitude[0] 3000 ms = 5 ticks, server DBC set 4e4ed9ba, StackAmount 3). The value the server delivers per stack over the duration is 5 ticks x (35 + int(0.03 x RAP)) at level 60 before the creature tuning (Ranger ADR 0043: spell_bonus_data 500104 ap_dot_bonus 0.03 and UseRangedAttackPowerForDamage, basis owner Q-rg-21); one measured tick carries the tuning 887009 x 0.8 and the floor: floor((35 + int(0.03 x RAP)) x 0.8). tick_one_stack_reference_rap reads 33 within 32 to 34 at the reference RAP 240 and tick_one_stack_plus_1000_rap reads 57 within 56 to 58 at 1240, against 28 without the RAP term and 34 without the ranged flag, so the coefficient and the flag are separated; spell_duration 500104 #0 fixes the 5 ticks"
+      "arithmetic": "${($500104d*1000/$500104t1)*($500104m1+$500104ppl1+$RAP*0.03)} = the poison 500104 over its duration at one stack (streamed formula updated from $500104o1 under Ranger ADR 0048, avoiding unsupported $o1 in ${...}; 500104 Effect[0] aura 3, BasePoints 5 + DieSides 1, RealPointsPerLevel 0.636364 from level 14; DurationIndex 8 = SpellDuration 15000 ms over EffectAmplitude[0] 3000 ms = 5 ticks, server DBC set 4e4ed9ba, StackAmount 3). The value the server delivers per stack over the duration is 5 ticks x (35 + int(0.03 x RAP)) at level 60 before the creature tuning (Ranger ADR 0043: spell_bonus_data 500104 ap_dot_bonus 0.03 and UseRangedAttackPowerForDamage, basis owner Q-rg-21); one measured tick carries the tuning 887009 x 0.8 and the floor: floor((35 + int(0.03 x RAP)) x 0.8). tick_one_stack_reference_rap reads 33 within 32 to 34 at the reference RAP 240 and tick_one_stack_plus_1000_rap reads 57 within 56 to 58 at 1240, against 28 without the RAP term and 34 without the ranged flag, so the coefficient and the flag are separated; spell_duration 500104 #0 fixes the 5 ticks"
     }
   ]
 }

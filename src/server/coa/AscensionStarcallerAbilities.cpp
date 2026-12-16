@@ -410,7 +410,12 @@ class starcaller_spells : public AllSpellScript
                 Reduce(player, root, root == 801987 ? 3000 : 2000);
         if (!spell->IsTriggered() && Named(info, 801978) && !player->HasAura(801975) &&
             Chance(player, 707639))
+        {
+            bool const cooling = player->HasSpellCooldown(801975);
             Cast(player, player, 807673);
+            if (!cooling)
+                player->RemoveSpellCooldown(801975, true);
+        }
         if (Named(info, 805508))
         {
             if (player->HasAura(680212))

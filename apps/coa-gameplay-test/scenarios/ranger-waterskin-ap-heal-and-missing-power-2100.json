@@ -1,0 +1,233 @@
+{
+  "schema": 1,
+  "name": "Ranger Waterskin scales 100% with Attack Power and restores missing Mana/Focus (#2100, #14729)",
+  "contract": "Waterskin drink spells (800269 Crude through 501756; items 10521-10528) promise ${$m1+0+$AP*1} health and $s2% of your missing Mana or Focus. Native Spell::EffectHeal requires spell_bonus_data rows for AP scaling, and native Spell::EffectEnergizePct restores a share of maximum power while ignoring MiscValueB=1. With spell_bonus_data ap_bonus=1 and spell_ascension_ranger_waterskin, adding +1000 AP (619740) raises spell_healing_done by +1000 on 800269 and 501752 and produces one live Crude Waterskin heal of at least 1100. Its ceiling allows a critical heal on a conservative 1000 base heal plus the boosted AP contribution. At 60/100 Focus Crude Waterskin restores 10 Focus (25% of 40 missing, not 25) and 0 at 100/100 Focus; for a Mana-using Mage ally, starting 500 Mana below empty lowers Mana restored by 100 (20% of 500) and full Mana restores 0.",
+  "timeout_ms": 90000,
+  "players": [
+    {
+      "id": "ranger_base",
+      "race": 1,
+      "class": 21,
+      "level": 60,
+      "allow_regeneration": false
+    },
+    {
+      "id": "ranger_partial",
+      "race": 1,
+      "class": 21,
+      "level": 60,
+      "allow_regeneration": false
+    },
+    {
+      "id": "ranger_full",
+      "race": 1,
+      "class": 21,
+      "level": 60,
+      "allow_regeneration": false
+    },
+    {
+      "id": "mage_zero",
+      "race": 1,
+      "class": 8,
+      "level": 60,
+      "allow_regeneration": false
+    },
+    {
+      "id": "mage_partial",
+      "race": 1,
+      "class": 8,
+      "level": 60,
+      "allow_regeneration": false
+    },
+    {
+      "id": "mage_full",
+      "race": 1,
+      "class": 8,
+      "level": 60,
+      "allow_regeneration": false
+    }
+  ],
+  "steps": [
+    { "action": "wait", "label": "settle login and stats", "ms": 4000 },
+    { "action": "add_item", "actor": "ranger_base", "item": 10521, "count": 1 },
+    { "action": "add_item", "actor": "ranger_partial", "item": 10521, "count": 1 },
+    { "action": "add_item", "actor": "ranger_full", "item": 10521, "count": 1 },
+    { "action": "add_item", "actor": "mage_zero", "item": 10521, "count": 1 },
+    { "action": "add_item", "actor": "mage_partial", "item": 10521, "count": 1 },
+    { "action": "add_item", "actor": "mage_full", "item": 10521, "count": 1 },
+
+    {
+      "action": "snapshot",
+      "label": "baseline healing_done on Crude Waterskin 800269",
+      "actor": "ranger_base",
+      "metric": "spell_healing_done",
+      "spell": 800269,
+      "target": "ranger_base",
+      "save_as": "crude_base_heal"
+    },
+    {
+      "action": "snapshot",
+      "label": "baseline healing_done on Expert Waterskin 501752",
+      "actor": "ranger_base",
+      "metric": "spell_healing_done",
+      "spell": 501752,
+      "target": "ranger_base",
+      "save_as": "expert_base_heal"
+    },
+    { "action": "set_aura", "actor": "ranger_base", "spell": 619740, "stacks": 1 },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: +1000 AP adds +1000 to Crude Waterskin spell_healing_done",
+      "actor": "ranger_base",
+      "metric": "spell_healing_done",
+      "spell": 800269,
+      "target": "ranger_base",
+      "relative_to": "crude_base_heal",
+      "equals": 1000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: +1000 AP adds +1000 to Expert Waterskin spell_healing_done",
+      "actor": "ranger_base",
+      "metric": "spell_healing_done",
+      "spell": 501752,
+      "target": "ranger_base",
+      "relative_to": "expert_base_heal",
+      "equals": 1000
+    },
+
+    {
+      "action": "assert",
+      "label": "The 1000-point healing probe bounds the Crude Waterskin base effect",
+      "actor": "ranger_base",
+      "metric": "spell_effect_value",
+      "spell": 800269,
+      "max": 1000
+    },
+    {
+      "action": "snapshot",
+      "label": "Healing ceiling before critical bonus, using the fixed 1000-point probe",
+      "actor": "ranger_base",
+      "metric": "spell_healing_done",
+      "spell": 800269,
+      "target": "ranger_base",
+      "save_as": "crude_heal_ceiling"
+    },
+    { "action": "set_health", "actor": "ranger_base", "value": 100 },
+    { "action": "set_power", "actor": "ranger_base", "power": 2, "value": 0 },
+    { "action": "use_item", "actor": "ranger_base", "item": 10521, "spell": 800269 },
+    { "action": "wait", "ms": 1000 },
+    {
+      "action": "assert",
+      "label": "Live Crude Waterskin heal reflects +1000 AP",
+      "actor": "ranger_base",
+      "metric": "spell_heal_total",
+      "spell": 800269,
+      "min": 1100
+    },
+    {
+      "action": "assert",
+      "label": "Live Crude Waterskin healing stays within the single-heal ceiling including a critical bonus",
+      "actor": "ranger_base",
+      "metric": "spell_heal_total",
+      "spell": 800269,
+      "ratio_to": "crude_heal_ceiling",
+      "max": 2
+    },
+    {
+      "action": "assert",
+      "label": "One Waterskin produces one heal",
+      "actor": "ranger_base",
+      "metric": "spell_heal_count",
+      "spell": 800269,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "Ranger at 0/100 Focus restores 25 Focus",
+      "actor": "ranger_base",
+      "metric": "spell_energize_total",
+      "spell": 800269,
+      "power": 2,
+      "equals": 25
+    },
+
+    { "action": "set_power", "actor": "ranger_partial", "power": 2, "value": 60 },
+    { "action": "use_item", "actor": "ranger_partial", "item": 10521, "spell": 800269 },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Ranger at 60/100 Focus restores 25% of 40 missing = 10",
+      "actor": "ranger_partial",
+      "metric": "spell_energize_total",
+      "spell": 800269,
+      "power": 2,
+      "equals": 10
+    },
+
+    { "action": "set_power", "actor": "ranger_full", "power": 2, "value": 100 },
+    { "action": "use_item", "actor": "ranger_full", "item": 10521, "spell": 800269 },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Ranger at 100/100 Focus restores 0",
+      "actor": "ranger_full",
+      "metric": "spell_energize_total",
+      "spell": 800269,
+      "power": 2,
+      "equals": 0
+    },
+
+    {
+      "action": "assert",
+      "label": "SETUP: Mage has more than 800 max Mana",
+      "actor": "mage_zero",
+      "metric": "max_power",
+      "power": 0,
+      "min": 800
+    },
+    { "action": "set_power", "actor": "mage_zero", "power": 0, "value": 0 },
+    { "action": "use_item", "actor": "mage_zero", "item": 10521, "spell": 800269 },
+    {
+      "action": "snapshot",
+      "label": "Mana restored on Mage at 0 Mana",
+      "actor": "mage_zero",
+      "metric": "spell_energize_total",
+      "spell": 800269,
+      "power": 0,
+      "save_as": "mage_zero_energize"
+    },
+    {
+      "action": "assert",
+      "label": "Mage at 0 Mana restores positive Mana",
+      "actor": "mage_zero",
+      "metric": "spell_energize_total",
+      "spell": 800269,
+      "power": 0,
+      "min": 150
+    },
+
+    { "action": "set_power", "actor": "mage_partial", "power": 0, "value": 500 },
+    { "action": "use_item", "actor": "mage_partial", "item": 10521, "spell": 800269 },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Mage at 500 Mana restores 20% of (max - 500) = 100 less than at 0 Mana",
+      "actor": "mage_partial",
+      "metric": "spell_energize_total",
+      "spell": 800269,
+      "power": 0,
+      "relative_to": "mage_zero_energize",
+      "min": -101,
+      "max": -99
+    },
+
+    { "action": "use_item", "actor": "mage_full", "item": 10521, "spell": 800269 },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Mage at full Mana restores 0",
+      "actor": "mage_full",
+      "metric": "spell_energize_total",
+      "spell": 800269,
+      "power": 0,
+      "equals": 0
+    }
+  ]
+}

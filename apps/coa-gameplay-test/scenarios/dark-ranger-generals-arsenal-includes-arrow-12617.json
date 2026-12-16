@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "name": "Dark Ranger General's Arsenal hands out its Arrow Incarnation too (#12617, #15333)",
+  "contract": "Dark Ranger General's Arsenal 217560 (item_ethereal_set_cache, spell 60034) only gave Dark Ranger General's Longbow 181374 (idx 0) and omitted Incarnation: Dark Ranger General's Arrow 217559. Expected: using 217560 consumes the Arsenal and stores both 181374 and 217559.",
+  "timeout_ms": 60000,
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 21,
+      "level": 60
+    }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let login hooks settle", "ms": 3000 },
+    { "action": "add_item", "actor": "p", "item": 217560 },
+    { "action": "assert", "label": "SETUP: no Longbow yet", "actor": "p", "metric": "item_count", "item": 181374, "equals": 0 },
+    { "action": "assert", "label": "SETUP: no Arrow Incarnation yet", "actor": "p", "metric": "item_count", "item": 217559, "equals": 0 },
+    { "action": "use_item", "label": "Open Dark Ranger General's Arsenal", "actor": "p", "item": 217560, "spell": 60034 },
+    { "action": "assert", "label": "Arsenal opens without failure", "actor": "p", "metric": "cast_failure", "spell": 60034, "equals": 0 },
+    { "action": "assert", "label": "Arsenal cache is consumed", "actor": "p", "metric": "item_count", "item": 217560, "equals": 0, "within_ms": 2000 },
+    { "action": "assert", "label": "Dark Ranger General's Longbow is handed out", "actor": "p", "metric": "item_count", "item": 181374, "equals": 1 },
+    { "action": "assert", "label": "DISCRIMINATING: Incarnation: Dark Ranger General's Arrow 217559 is handed out", "actor": "p", "metric": "item_count", "item": 217559, "equals": 1 }
+  ]
+}

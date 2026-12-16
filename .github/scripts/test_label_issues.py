@@ -212,6 +212,35 @@ class LabelIssuesTests(unittest.TestCase):
             with self.subTest(issue=issue):
                 self.assertEqual(label_issues.determine_labels(issue), expected)
 
+    def test_worldforged_pvp_and_battleground_detection(self):
+        for issue, expected in (
+            ({"title": "[Zone/World] WF Ancient Horde Blade", "body": "**Category:** Zone/World\n"}, ["Worldforged"]),
+            ({"title": "[Worldforged Items] Crate missing"}, ["Worldforged"]),
+            ({"title": "Floating crate", "body": "#### Issue\nWF object is buried in Tanaris\n\nLocation: 1 2 3 0"},
+             ["Worldforged"]),
+            ({"title": "Spawn check", "body": "Only local change: worldforged disabled"}, []),
+            ({"title": "Solo queue pops late",
+              "body": "**Category:** PvP\n### Description\n\n```text\nArena queue bug\n```"},
+             ["PvP", "Bug"]),
+            ({"title": "Flag carrier speed",
+              "body": "#### Issue\nIn Warsong Gulch battleground flag fails\n\nLocation: 1 2 3 0"},
+             ["Battleground", "Bug"]),
+            ({"title": "fix(CoA/Worldforged): adjust crate height", "pull_request": {"url": "fixture"}},
+             ["Worldforged"]),
+            ({"title": "fix(CoA/Battleground): fix WSG gate", "pull_request": {"url": "fixture"}}, ["Battleground"]),
+            ({"title": "fix(CoA/PvP): arena dampening timer", "pull_request": {"url": "fixture"}}, ["PvP"]),
+            ({"title": "fix(CoA/Raid): restrict Mandokir targeting to the arena circle",
+              "pull_request": {"url": "fixture"}}, ["Raid"]),
+            ({"title": "Boss leaves the arena floor",
+              "body": "#### Dungeon\nThe boss runs outside the arena circle.\n\nLocation: 1 2 3 0"}, ["Dungeon"]),
+            ({"title": "2v2 Arena rating not updating"}, ["PvP"]),
+            ({"title": "[Arena] Dampening stuck"}, ["PvP"]),
+            ({"title": "fix(Core): adjust timers", "body": "Tested in arena battleground and worldforged.",
+              "pull_request": {"url": "fixture"}}, []),
+        ):
+            with self.subTest(issue=issue):
+                self.assertEqual(label_issues.determine_labels(issue), expected)
+
     def test_pull_request_title_scope_and_type(self):
         for title, expected in (
             ("feat(CoA/Manastorm): add loadouts", ["Feature", "Manastorm"]),

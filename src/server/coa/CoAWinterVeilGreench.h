@@ -53,10 +53,12 @@ enum GameObjects : uint32
 
 enum Items : uint32
 {
-    ITEM_CANDY_CANE_LASSO  = 9426000,
-    ITEM_RETURNED_PRESENT  = 9426001,
-    ITEM_LITTLE_GREENCH    = 9426002,
-    ITEM_RUDOLTHORNS_REINS = 173178,
+    ITEM_CANDY_CANE_LASSO          = 9426000,
+    ITEM_RETURNED_PRESENT          = 9426001,
+    ITEM_LITTLE_GREENCH            = 9426002,
+    ITEM_RED_CHRISTMAS_VESTMENTS   = 9426003,
+    ITEM_GREEN_CHRISTMAS_VESTMENTS = 9426004,
+    ITEM_RUDOLTHORNS_REINS         = 173178,
 };
 
 enum Spells : uint32
@@ -127,8 +129,8 @@ constexpr uint32 LOCKOUT_MAP = 892;
 struct Settings
 {
     bool enabled = false;
-    uint32 baseHealth = 21177750;
-    uint32 healthPerExtraPlayer = 1270665;
+    uint32 baseHealth = 18001088;
+    uint32 healthPerExtraPlayer = 1080065;
     uint32 minPlayers = CoAGreench::MinParticipants;
     uint32 warningMinutes = 20;
     uint32 intervalHours = 3;
@@ -182,8 +184,8 @@ inline Settings LoadSettings()
 {
     Settings s;
     s.enabled = sConfigMgr->GetOption<bool>("CoA.WinterVeilGreench.Enable", false);
-    s.baseHealth = std::max<uint32>(1, sConfigMgr->GetOption<uint32>("CoA.WinterVeilGreench.BaseHealth", 21177750));
-    s.healthPerExtraPlayer = sConfigMgr->GetOption<uint32>("CoA.WinterVeilGreench.HealthPerExtraPlayer", 1270665);
+    s.baseHealth = std::max<uint32>(1, sConfigMgr->GetOption<uint32>("CoA.WinterVeilGreench.BaseHealth", 18001088));
+    s.healthPerExtraPlayer = sConfigMgr->GetOption<uint32>("CoA.WinterVeilGreench.HealthPerExtraPlayer", 1080065);
     s.minPlayers = std::max<uint32>(1, sConfigMgr->GetOption<uint32>("CoA.WinterVeilGreench.MinPlayers", CoAGreench::MinParticipants));
     if (MinPlayersOverride())
         s.minPlayers = MinPlayersOverride();

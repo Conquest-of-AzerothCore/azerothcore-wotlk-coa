@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "name": "The Hivemind is a three person mount (#13438)",
+  "contract": [
+    "Item 500002 says: This is a three person mount. Its mount creature 500022 uses the client's two-seat vehicle",
+    "816, so the transformed player carries two party members and a third is refused. Seats 7785 and 7786 carry",
+    "VEHICLE_SEAT_FLAG_HIDE_PASSENGER and an attachment offset of z -2, so a seated player stands 2 yd under the",
+    "mount on the server. Logging out there would save a place under the ground: the passenger must log in at the",
+    "mount's height, while the other one stays seated. Hiding the passengers is client rendering."
+  ],
+  "timeout_ms": 90000,
+  "location": { "map": 0, "x": -9377.45, "y": -1295.63, "z": 56.7373, "o": 0 },
+  "players": [
+    { "id": "owner", "race": 1, "class": 25, "level": 20 },
+    { "id": "first", "race": 1, "class": 25, "level": 20 },
+    { "id": "second", "race": 1, "class": 25, "level": 20 },
+    { "id": "third", "race": 1, "class": 25, "level": 20 }
+  ],
+  "steps": [
+    { "action": "wait", "ms": 4000 },
+    { "action": "set_skill", "actor": "owner", "skill": 762, "value": 75, "maximum": 75 },
+    { "action": "learn", "actor": "owner", "spell": 500221 },
+    { "action": "group", "actor": "owner", "target": "first" },
+    { "action": "group", "actor": "owner", "target": "second" },
+    { "action": "group", "actor": "owner", "target": "third" },
+    { "action": "cast", "actor": "owner", "spell": 500221 },
+    {
+      "action": "assert", "label": "SETUP: the owner is on Hivemind",
+      "actor": "owner", "metric": "mount_display_id", "equals": 88835, "within_ms": 4000
+    },
+    { "action": "snapshot", "actor": "owner", "metric": "position_z", "save_as": "mount_height" },
+    {
+      "action": "client_packet", "actor": "first", "opcode": 1192, "fields": [{"actor_guid": "owner"}],
+      "consumed": false
+    },
+    {
+      "action": "assert", "label": "The first party member boards",
+      "actor": "owner", "metric": "vehicle_passengers", "target": "first", "equals": 1, "within_ms": 2000
+    },
+    {
+      "action": "client_packet", "actor": "second", "opcode": 1192, "fields": [{"actor_guid": "owner"}],
+      "consumed": false
+    },
+    {
+      "action": "assert", "label": "The second party member boards",
+      "actor": "owner", "metric": "vehicle_passengers", "target": "second", "equals": 1, "within_ms": 2000
+    },
+    {
+      "action": "client_packet", "actor": "third", "opcode": 1192, "fields": [{"actor_guid": "owner"}],
+      "consumed": false
+    },
+    { "action": "wait", "ms": 1000 },
+    {
+      "action": "assert", "label": "A third party member finds no seat",
+      "actor": "owner", "metric": "vehicle_passengers", "target": "third", "equals": 0
+    },
+    {
+      "action": "assert", "label": "Hivemind carries exactly two allies",
+      "actor": "owner", "metric": "vehicle_passengers", "equals": 2
+    },
+    {
+      "action": "assert", "label": "SETUP: the seat holds the passenger 2 yd under the mount",
+      "actor": "first", "metric": "position_z", "relative_to": "mount_height", "min": -2.3, "max": -1.7,
+      "within_ms": 2000
+    },
+    { "action": "relog", "actor": "first" },
+    {
+      "action": "assert", "label": "The passenger logs in at the mount's height",
+      "actor": "first", "metric": "position_z", "relative_to": "mount_height", "min": -0.3, "max": 0.3
+    },
+    {
+      "action": "assert", "label": "The other passenger stays seated",
+      "actor": "owner", "metric": "vehicle_passengers", "target": "second", "equals": 1
+    },
+    {
+      "action": "assert", "label": "The relogged passenger is off the mount",
+      "actor": "owner", "metric": "vehicle_passengers", "equals": 1
+    }
+  ]
+}
