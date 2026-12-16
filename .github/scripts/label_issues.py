@@ -10,6 +10,7 @@ REPO = os.environ.get("GITHUB_REPOSITORY", "")
 
 MANAGED_LABELS = [
     "Barbarian",
+    "Battleground",
     "Bloodmage",
     "Bug",
     "Chronomancer",
@@ -35,6 +36,7 @@ MANAGED_LABELS = [
     "Paladin",
     "Primalist",
     "Priest",
+    "PvP",
     "Pyromancer",
     "Quest",
     "Raid",
@@ -57,6 +59,7 @@ MANAGED_LABELS = [
     "Wildcard",
     "Witch Doctor",
     "Witch Hunter",
+    "Worldforged",
 ]
 
 
@@ -138,6 +141,12 @@ REPORT_SECTION_LABELS = {
     "object": "Object",
     "gameobject": "Object",
     "warcraftreborn": "WarcraftReborn",
+    "worldforged": "Worldforged",
+    "worldforged items": "Worldforged",
+    "battleground": "Battleground",
+    "battlegrounds": "Battleground",
+    "pvp": "PvP",
+    "arena": "PvP",
 }
 
 
@@ -162,6 +171,12 @@ SCOPE_LABELS = {
     "gameobject": "Object",
     "gameobjects": "Object",
     "warcraftreborn": "WarcraftReborn",
+    "worldforged": "Worldforged",
+    "battleground": "Battleground",
+    "battlegrounds": "Battleground",
+    "bg": "Battleground",
+    "pvp": "PvP",
+    "arena": "PvP",
     **{label.replace(" ", "").casefold(): label for label in CLASS_ID_LABELS.values()},
     **{label.casefold(): label for label in REBORN_CLASS_ID_LABELS.values()},
 }
@@ -170,6 +185,9 @@ SCOPE_LABELS = {
 TITLE_PATTERNS = {
     "Dungeon": r"\bdungeons?\b",
     "Raid": r"\braids?\b",
+    "Worldforged": r"\bworldforged\b|\bwf\b",
+    "Battleground": r"\bbattlegrounds?\b",
+    "PvP": r"\bpvp\b|\barena\b",
     "Crash Fix": (
         r"\b(?:client|server|game|realm|worldserver|instant|core)\s+crash"
         r"|\bcrash(?:es|ed|ing)?\s+(?:the\s+|my\s+)?(?:client|server|game|realm|worldserver|wow)\b"
@@ -182,6 +200,14 @@ TITLE_PATTERNS = {
 DESCRIPTION_PATTERNS = {
     "Manastorm": r"\bmanastorm\b",
     "Wildcard": r"\bwildcard\b",
+    "Worldforged": (
+        r"\bworldforged\b"
+        r"|\bwf\s+(?:item|object|spawn|pickup|chest|crate|weapon|armor|blade|missing|misplaced|floating|buried)\b"
+    ),
+    "Battleground": (
+        r"\bbattlegrounds?\b|\bwarsong\s+gulch\b|\barathi\s+basin\b|\balterac\s+valley\b|\beye\s+of\s+the\s+storm\b"
+    ),
+    "PvP": r"\bpvp\b|\barena\b",
     "WarcraftReborn": (
         r"\bwarcraft\s*reborn\b"
         r"|\breborn\s+(?:warrior|paladin|hunter|rogue|priest|death\s+knight|shaman|mage|warlock|druid)s?\b"
