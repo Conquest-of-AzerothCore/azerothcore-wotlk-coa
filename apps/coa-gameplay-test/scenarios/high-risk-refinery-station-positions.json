@@ -69,7 +69,7 @@
     { "action": "assert", "label": "Dreadmaul Emberloom: the station rests on the floor", "actor": "p", "metric": "spawn_ground_gap", "guid": 12101002, "spawn_type": "gameobject", "min": -0.35, "max": 0.35 },
     { "action": "use_item", "actor": "p", "item": 1303731, "spell": 1979734 },
     { "action": "assert", "label": "Dreadmaul Emberloom: the raw material is refined", "actor": "p", "metric": "item_count", "item": 1303704, "min": 1, "within_ms": 8000 },
-    { "action": "teleport", "actor": "p", "map": 1, "x": 6327.7, "y": -2539.55, "z": 533.98 },
+    { "action": "teleport", "actor": "p", "map": 1, "x": 6324.92, "y": -2542.43, "z": 533.98 },
     { "action": "wait", "ms": 1500 },
     { "action": "set_phase", "label": "Join world phase 1, where the stations are spawned", "actor": "p", "value": 1 },
     { "action": "wait", "ms": 2000 },

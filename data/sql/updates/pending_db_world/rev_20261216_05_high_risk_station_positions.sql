@@ -11,7 +11,7 @@ UPDATE `gameobject` SET `position_x` = -6538.410, `position_y` = 1765.981, `posi
 UPDATE `gameobject` SET `position_x` = -7880.686, `position_y` = -2681.524, `position_z` = 251.070,
     `orientation` = 2.228964, `rotation2` = 0.897683, `rotation3` = 0.440643 WHERE `guid` = 12101002;
 UPDATE `gameobject` SET `position_x` = 6326.311, `position_y` = -2540.991, `position_z` = 533.677,
-    `orientation` = 0.802244, `rotation2` = 0.390452, `rotation3` = 0.920623 WHERE `guid` = 12101015;
+    `orientation` = 3.943837, `rotation2` = 0.920623, `rotation3` = -0.390452 WHERE `guid` = 12101015;
 UPDATE `gameobject` SET `position_x` = 2854.500, `position_y` = -5416.300, `position_z` = 168.620,
     `orientation` = 0, `rotation2` = 0.0, `rotation3` = 1.0 WHERE `guid` = 12101001;
 UPDATE `gameobject` SET `position_x` = -7419.900, `position_y` = 1827.600, `position_z` = -34.510,
@@ -40,7 +40,7 @@ INSERT INTO `gameobject` (`guid`, `id`, `map`, `zoneId`, `areaId`, `spawnMask`, 
     '', 0, 'Hellish Altar (High-Risk refinery)'),
 (12101142, 395754, 0, 4, 0, 1, 1, -11859.276, -3339.825, 9.561, 0.012927, 0, 0, 0.006463, 0.999979, 120, 100, 1,
     '', 0, 'Hellish Altar (High-Risk refinery)'),
-(12101143, 395754, 0, 4, 0, 1, 1, -11302.334, -2604.320, 89.651, 1.151355, 0, 0, 0.544403, 0.838824, 120, 100, 1,
+(12101143, 395754, 0, 4, 0, 1, 1, -11302.741, -2605.233, 89.651, 1.151355, 0, 0, 0.544403, 0.838824, 120, 100, 1,
     '', 0, 'Hellish Altar (High-Risk refinery)'),
 (12101144, 395754, 0, 4, 0, 1, 1, -11533.069, -2684.656, 8.259, 5.604974, 0, 0, 0.332644, -0.943053, 120, 100, 1,
     '', 0, 'Hellish Altar (High-Risk refinery)'),
@@ -48,7 +48,7 @@ INSERT INTO `gameobject` (`guid`, `id`, `map`, `zoneId`, `areaId`, `spawnMask`, 
     '', 0, 'Hellish Altar Prop (High-Risk refinery)'),
 (12101146, 255024, 0, 4, 0, 1, 1, -11859.276, -3339.825, 9.561, 0.012927, 0, 0, 0.006463, 0.999979, 120, 100, 1,
     '', 0, 'Hellish Altar Prop (High-Risk refinery)'),
-(12101147, 255024, 0, 4, 0, 1, 1, -11302.334, -2604.320, 89.651, 1.151355, 0, 0, 0.544403, 0.838824, 120, 100, 1,
+(12101147, 255024, 0, 4, 0, 1, 1, -11302.741, -2605.233, 89.651, 1.151355, 0, 0, 0.544403, 0.838824, 120, 100, 1,
     '', 0, 'Hellish Altar Prop (High-Risk refinery)'),
 (12101148, 255024, 0, 4, 0, 1, 1, -11533.069, -2684.656, 8.259, 5.604974, 0, 0, 0.332644, -0.943053, 120, 100, 1,
     '', 0, 'Hellish Altar Prop (High-Risk refinery)'),
