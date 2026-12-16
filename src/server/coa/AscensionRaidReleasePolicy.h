@@ -42,9 +42,9 @@ struct RaidStage
 };
 
 constexpr std::array<RaidStage, 13> RaidStages = {{
+    { MapSetis, StageMythicDungeons },
+    { MapAzuregos, StageMythicDungeons },
     { MapZulGurub, StageZulGurub },
-    { MapSetis, StageZulGurub },
-    { MapAzuregos, StageZulGurub },
     { MapMoltenCore, StageMoltenCore },
     { MapLordKazzak, StageMoltenCore },
     { MapWillOfSoggoth, StageMoltenCore },

@@ -387,6 +387,7 @@ SHIPPED_EXCLUSIVE = {'personal-bank-gold-refund-mail', 'personal-bank-gold-refun
                      'test-zone-bonus-command', 'test-zone-bonus-westfall', 'void-portal-capture',
                      'path-to-ascension-arena-solo-queue-tutorial', 'pvp-armor-arena-10463',
                      'molten-core-lucifron-encounter', 'setis-world-boss-altar-loot',
+                     'azuregos-world-boss-instance',
                      'snowgrave-world-boss-instance', 'lfg-mythic-dungeons-follow-release-stage',
                      'kazzak-throne-follows-release-stage', 'ascension-reward-items',
                      'battleground-spirit-guide-queue-follows-range',
