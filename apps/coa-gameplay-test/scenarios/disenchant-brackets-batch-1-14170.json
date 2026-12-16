@@ -1,0 +1,773 @@
+{
+  "schema": 1,
+  "name": "Disenchant: missing brackets for batch 1 items (#14170)",
+  "contract": "Items with RequiredDisenchantSkill set (>= 0) but DisenchantID 0 failed Disenchant 13262 with 'Item cannot be disenchanted'. Kodo Mallet 57230 (#14170) now uses uncommon weapon bracket 21 (10938 or 10940, 1-2), Inn Town Ring 2302045 (#14223) uses uncommon armor bracket 1 (10938 or 10940, 1-2), upgraded Brown Linen Pants 1155871 (#14459) uses rare bracket 41 (Small Glimmering Shard 10978), Stockade boss rares 1897, 1903, 1985, 2827, 3432 and 5305 (#14604) use rare bracket 42 (Large Glimmering Shard 11084), Throwing Stars of Westfall 2078488 (#14814) uses uncommon weapon bracket 22 (10939, 10940 or 10978, 1-3), Defiant Mask of the Underminer 2060035 (#15763) uses uncommon armor bracket 2 (10939, 10940 or 10978, 1-3), and Gracious Cape 249747 (#15776) and Subterranean Cape 1564149 (#15777) use epic bracket 65 (Nexus Crystal 20725, 1-2). A level 60 Pyromancer with Enchanting 300 disenchants all 13 items, verifies each loot window matches its bracket and consumes the item on close.",
+  "timeout_ms": 120000,
+  "players": [
+    {
+      "id": "enchanter",
+      "race": 1,
+      "class": 24,
+      "level": 60
+    }
+  ],
+  "location": {
+    "map": 0,
+    "x": -8949.95,
+    "y": -132.493,
+    "z": 83.5312,
+    "o": 0
+  },
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "set_skill",
+      "actor": "enchanter",
+      "skill": 333,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "learn",
+      "actor": "enchanter",
+      "spell": 13262
+    },
+
+    {
+      "action": "add_item",
+      "actor": "enchanter",
+      "item": 57230
+    },
+    {
+      "action": "cast",
+      "label": "Disenchant Kodo Mallet 57230 (#14170)",
+      "actor": "enchanter",
+      "spell": 13262,
+      "target_item": 57230
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING (#14170): Kodo Mallet 57230 opens a disenchant loot window",
+      "actor": "enchanter",
+      "metric": "loot_count",
+      "equals": 1,
+      "within_ms": 6000
+    },
+    {
+      "action": "assert",
+      "label": "Kodo Mallet 57230 drops from bracket 21",
+      "actor": "enchanter",
+      "metric": "loot_entry",
+      "min": 10938,
+      "max": 10940
+    },
+    {
+      "action": "assert",
+      "label": "Kodo Mallet 57230 does not drop Greater Magic Essence",
+      "actor": "enchanter",
+      "metric": "loot_count",
+      "item": 10939,
+      "equals": 0
+    },
+    {
+      "action": "collect_loot",
+      "actor": "enchanter"
+    },
+    {
+      "action": "assert",
+      "label": "Kodo Mallet 57230 gives bracket 21 stack size",
+      "actor": "enchanter",
+      "metric": "loot_received",
+      "min": 1,
+      "max": 2
+    },
+    {
+      "action": "close_loot",
+      "actor": "enchanter"
+    },
+    {
+      "action": "assert",
+      "label": "closing loot consumes Kodo Mallet 57230",
+      "actor": "enchanter",
+      "metric": "item_count",
+      "item": 57230,
+      "equals": 0,
+      "within_ms": 2000
+    },
+
+    {
+      "action": "add_item",
+      "actor": "enchanter",
+      "item": 2302045
+    },
+    {
+      "action": "cast",
+      "label": "Disenchant Inn Town Ring 2302045 (#14223)",
+      "actor": "enchanter",
+      "spell": 13262,
+      "target_item": 2302045
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING (#14223): Inn Town Ring 2302045 opens a disenchant loot window",
+      "actor": "enchanter",
+      "metric": "loot_count",
+      "equals": 1,
+      "within_ms": 6000
+    },
+    {
+      "action": "assert",
+      "label": "Inn Town Ring 2302045 drops from bracket 1",
+      "actor": "enchanter",
+      "metric": "loot_entry",
+      "min": 10938,
+      "max": 10940
+    },
+    {
+      "action": "assert",
+      "label": "Inn Town Ring 2302045 does not drop Greater Magic Essence",
+      "actor": "enchanter",
+      "metric": "loot_count",
+      "item": 10939,
+      "equals": 0
+    },
+    {
+      "action": "collect_loot",
+      "actor": "enchanter"
+    },
+    {
+      "action": "assert",
+      "label": "Inn Town Ring 2302045 gives bracket 1 stack size",
+      "actor": "enchanter",
+      "metric": "loot_received",
+      "min": 1,
+      "max": 2
+    },
+    {
+      "action": "close_loot",
+      "actor": "enchanter"
+    },
+    {
+      "action": "assert",
+      "label": "closing loot consumes Inn Town Ring 2302045",
+      "actor": "enchanter",
+      "metric": "item_count",
+      "item": 2302045,
+      "equals": 0,
+      "within_ms": 2000
+    },
+
+    {
+      "action": "add_item",
+      "actor": "enchanter",
+      "item": 1155871
+    },
+    {
+      "action": "cast",
+      "label": "Disenchant Brown Linen Pants 1155871 (#14459)",
+      "actor": "enchanter",
+      "spell": 13262,
+      "target_item": 1155871
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING (#14459): Brown Linen Pants 1155871 opens a disenchant loot window",
+      "actor": "enchanter",
+      "metric": "loot_count",
+      "equals": 1,
+      "within_ms": 6000
+    },
+    {
+      "action": "assert",
+      "label": "Brown Linen Pants 1155871 drops Small Glimmering Shard 10978",
+      "actor": "enchanter",
+      "metric": "loot_entry",
+      "min": 10978,
+      "max": 10978
+    },
+    {
+      "action": "collect_loot",
+      "actor": "enchanter"
+    },
+    {
+      "action": "assert",
+      "label": "Brown Linen Pants 1155871 gives 1 shard",
+      "actor": "enchanter",
+      "metric": "loot_received",
+      "min": 1,
+      "max": 1
+    },
+    {
+      "action": "close_loot",
+      "actor": "enchanter"
+    },
+    {
+      "action": "assert",
+      "label": "closing loot consumes Brown Linen Pants 1155871",
+      "actor": "enchanter",
+      "metric": "item_count",
+      "item": 1155871,
+      "equals": 0,
+      "within_ms": 2000
+    },
+
+    {
+      "action": "add_item",
+      "actor": "enchanter",
+      "item": 1897
+    },
+    {
+      "action": "cast",
+      "label": "Disenchant Behander 1897 (#14604)",
+      "actor": "enchanter",
+      "spell": 13262,
+      "target_item": 1897
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING (#14604): Behander 1897 opens a disenchant loot window",
+      "actor": "enchanter",
+      "metric": "loot_count",
+      "equals": 1,
+      "within_ms": 6000
+    },
+    {
+      "action": "assert",
+      "label": "Behander 1897 drops Large Glimmering Shard 11084",
+      "actor": "enchanter",
+      "metric": "loot_entry",
+      "min": 11084,
+      "max": 11084
+    },
+    {
+      "action": "collect_loot",
+      "actor": "enchanter"
+    },
+    {
+      "action": "assert",
+      "label": "Behander 1897 gives 1 shard",
+      "actor": "enchanter",
+      "metric": "loot_received",
+      "min": 1,
+      "max": 1
+    },
+    {
+      "action": "close_loot",
+      "actor": "enchanter"
+    },
+    {
+      "action": "assert",
+      "label": "closing loot consumes Behander 1897",
+      "actor": "enchanter",
+      "metric": "item_count",
+      "item": 1897,
+      "equals": 0,
+      "within_ms": 2000
+    },
+
+    {
+      "action": "add_item",
+      "actor": "enchanter",
+      "item": 1903
+    },
+    {
+      "action": "cast",
+      "label": "Disenchant Knee Cracker 1903 (#14604)",
+      "actor": "enchanter",
+      "spell": 13262,
+      "target_item": 1903
+    },
+    {
+      "action": "assert",
+      "label": "Knee Cracker 1903 opens a disenchant loot window",
+      "actor": "enchanter",
+      "metric": "loot_count",
+      "equals": 1,
+      "within_ms": 6000
+    },
+    {
+      "action": "assert",
+      "label": "Knee Cracker 1903 drops Large Glimmering Shard 11084",
+      "actor": "enchanter",
+      "metric": "loot_entry",
+      "min": 11084,
+      "max": 11084
+    },
+    {
+      "action": "collect_loot",
+      "actor": "enchanter"
+    },
+    {
+      "action": "assert",
+      "label": "Knee Cracker 1903 gives 1 shard",
+      "actor": "enchanter",
+      "metric": "loot_received",
+      "min": 1,
+      "max": 1
+    },
+    {
+      "action": "close_loot",
+      "actor": "enchanter"
+    },
+    {
+      "action": "assert",
+      "label": "closing loot consumes Knee Cracker 1903",
+      "actor": "enchanter",
+      "metric": "item_count",
+      "item": 1903,
+      "equals": 0,
+      "within_ms": 2000
+    },
+
+    {
+      "action": "add_item",
+      "actor": "enchanter",
+      "item": 1985
+    },
+    {
+      "action": "cast",
+      "label": "Disenchant Kam's Buckler 1985 (#14604)",
+      "actor": "enchanter",
+      "spell": 13262,
+      "target_item": 1985
+    },
+    {
+      "action": "assert",
+      "label": "Kam's Buckler 1985 opens a disenchant loot window",
+      "actor": "enchanter",
+      "metric": "loot_count",
+      "equals": 1,
+      "within_ms": 6000
+    },
+    {
+      "action": "assert",
+      "label": "Kam's Buckler 1985 drops Large Glimmering Shard 11084",
+      "actor": "enchanter",
+      "metric": "loot_entry",
+      "min": 11084,
+      "max": 11084
+    },
+    {
+      "action": "collect_loot",
+      "actor": "enchanter"
+    },
+    {
+      "action": "assert",
+      "label": "Kam's Buckler 1985 gives 1 shard",
+      "actor": "enchanter",
+      "metric": "loot_received",
+      "min": 1,
+      "max": 1
+    },
+    {
+      "action": "close_loot",
+      "actor": "enchanter"
+    },
+    {
+      "action": "assert",
+      "label": "closing loot consumes Kam's Buckler 1985",
+      "actor": "enchanter",
+      "metric": "item_count",
+      "item": 1985,
+      "equals": 0,
+      "within_ms": 2000
+    },
+
+    {
+      "action": "add_item",
+      "actor": "enchanter",
+      "item": 2827
+    },
+    {
+      "action": "cast",
+      "label": "Disenchant Hamhock's Ham Hacker 2827 (#14604)",
+      "actor": "enchanter",
+      "spell": 13262,
+      "target_item": 2827
+    },
+    {
+      "action": "assert",
+      "label": "Hamhock's Ham Hacker 2827 opens a disenchant loot window",
+      "actor": "enchanter",
+      "metric": "loot_count",
+      "equals": 1,
+      "within_ms": 6000
+    },
+    {
+      "action": "assert",
+      "label": "Hamhock's Ham Hacker 2827 drops Large Glimmering Shard 11084",
+      "actor": "enchanter",
+      "metric": "loot_entry",
+      "min": 11084,
+      "max": 11084
+    },
+    {
+      "action": "collect_loot",
+      "actor": "enchanter"
+    },
+    {
+      "action": "assert",
+      "label": "Hamhock's Ham Hacker 2827 gives 1 shard",
+      "actor": "enchanter",
+      "metric": "loot_received",
+      "min": 1,
+      "max": 1
+    },
+    {
+      "action": "close_loot",
+      "actor": "enchanter"
+    },
+    {
+      "action": "assert",
+      "label": "closing loot consumes Hamhock's Ham Hacker 2827",
+      "actor": "enchanter",
+      "metric": "item_count",
+      "item": 2827,
+      "equals": 0,
+      "within_ms": 2000
+    },
+
+    {
+      "action": "add_item",
+      "actor": "enchanter",
+      "item": 3432
+    },
+    {
+      "action": "cast",
+      "label": "Disenchant Unnecessary Big Shanker 3432 (#14604)",
+      "actor": "enchanter",
+      "spell": 13262,
+      "target_item": 3432
+    },
+    {
+      "action": "assert",
+      "label": "Unnecessary Big Shanker 3432 opens a disenchant loot window",
+      "actor": "enchanter",
+      "metric": "loot_count",
+      "equals": 1,
+      "within_ms": 6000
+    },
+    {
+      "action": "assert",
+      "label": "Unnecessary Big Shanker 3432 drops Large Glimmering Shard 11084",
+      "actor": "enchanter",
+      "metric": "loot_entry",
+      "min": 11084,
+      "max": 11084
+    },
+    {
+      "action": "collect_loot",
+      "actor": "enchanter"
+    },
+    {
+      "action": "assert",
+      "label": "Unnecessary Big Shanker 3432 gives 1 shard",
+      "actor": "enchanter",
+      "metric": "loot_received",
+      "min": 1,
+      "max": 1
+    },
+    {
+      "action": "close_loot",
+      "actor": "enchanter"
+    },
+    {
+      "action": "assert",
+      "label": "closing loot consumes Unnecessary Big Shanker 3432",
+      "actor": "enchanter",
+      "metric": "item_count",
+      "item": 3432,
+      "equals": 0,
+      "within_ms": 2000
+    },
+
+    {
+      "action": "add_item",
+      "actor": "enchanter",
+      "item": 5305
+    },
+    {
+      "action": "cast",
+      "label": "Disenchant Dreadful Blade 5305 (#14604)",
+      "actor": "enchanter",
+      "spell": 13262,
+      "target_item": 5305
+    },
+    {
+      "action": "assert",
+      "label": "Dreadful Blade 5305 opens a disenchant loot window",
+      "actor": "enchanter",
+      "metric": "loot_count",
+      "equals": 1,
+      "within_ms": 6000
+    },
+    {
+      "action": "assert",
+      "label": "Dreadful Blade 5305 drops Large Glimmering Shard 11084",
+      "actor": "enchanter",
+      "metric": "loot_entry",
+      "min": 11084,
+      "max": 11084
+    },
+    {
+      "action": "collect_loot",
+      "actor": "enchanter"
+    },
+    {
+      "action": "assert",
+      "label": "Dreadful Blade 5305 gives 1 shard",
+      "actor": "enchanter",
+      "metric": "loot_received",
+      "min": 1,
+      "max": 1
+    },
+    {
+      "action": "close_loot",
+      "actor": "enchanter"
+    },
+    {
+      "action": "assert",
+      "label": "closing loot consumes Dreadful Blade 5305",
+      "actor": "enchanter",
+      "metric": "item_count",
+      "item": 5305,
+      "equals": 0,
+      "within_ms": 2000
+    },
+
+    {
+      "action": "add_item",
+      "actor": "enchanter",
+      "item": 2078488
+    },
+    {
+      "action": "cast",
+      "label": "Disenchant Throwing Stars of Westfall 2078488 (#14814)",
+      "actor": "enchanter",
+      "spell": 13262,
+      "target_item": 2078488
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING (#14814): Throwing Stars of Westfall 2078488 opens a disenchant loot window",
+      "actor": "enchanter",
+      "metric": "loot_count",
+      "equals": 1,
+      "within_ms": 6000
+    },
+    {
+      "action": "assert",
+      "label": "Throwing Stars of Westfall 2078488 drops from bracket 22",
+      "actor": "enchanter",
+      "metric": "loot_entry",
+      "min": 10939,
+      "max": 10978
+    },
+    {
+      "action": "assert",
+      "label": "Throwing Stars of Westfall 2078488 does not drop Lesser Magic Essence",
+      "actor": "enchanter",
+      "metric": "loot_count",
+      "item": 10938,
+      "equals": 0
+    },
+    {
+      "action": "collect_loot",
+      "actor": "enchanter"
+    },
+    {
+      "action": "assert",
+      "label": "Throwing Stars of Westfall 2078488 gives bracket 22 stack size",
+      "actor": "enchanter",
+      "metric": "loot_received",
+      "min": 1,
+      "max": 3
+    },
+    {
+      "action": "close_loot",
+      "actor": "enchanter"
+    },
+    {
+      "action": "assert",
+      "label": "closing loot consumes Throwing Stars of Westfall 2078488",
+      "actor": "enchanter",
+      "metric": "item_count",
+      "item": 2078488,
+      "equals": 0,
+      "within_ms": 2000
+    },
+
+    {
+      "action": "add_item",
+      "actor": "enchanter",
+      "item": 2060035
+    },
+    {
+      "action": "cast",
+      "label": "Disenchant Defiant Mask of the Underminer 2060035 (#15763)",
+      "actor": "enchanter",
+      "spell": 13262,
+      "target_item": 2060035
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING (#15763): Defiant Mask of the Underminer 2060035 opens a disenchant loot window",
+      "actor": "enchanter",
+      "metric": "loot_count",
+      "equals": 1,
+      "within_ms": 6000
+    },
+    {
+      "action": "assert",
+      "label": "Defiant Mask of the Underminer 2060035 drops from bracket 2",
+      "actor": "enchanter",
+      "metric": "loot_entry",
+      "min": 10939,
+      "max": 10978
+    },
+    {
+      "action": "assert",
+      "label": "Defiant Mask of the Underminer 2060035 does not drop Lesser Magic Essence",
+      "actor": "enchanter",
+      "metric": "loot_count",
+      "item": 10938,
+      "equals": 0
+    },
+    {
+      "action": "collect_loot",
+      "actor": "enchanter"
+    },
+    {
+      "action": "assert",
+      "label": "Defiant Mask of the Underminer 2060035 gives bracket 2 stack size",
+      "actor": "enchanter",
+      "metric": "loot_received",
+      "min": 1,
+      "max": 3
+    },
+    {
+      "action": "close_loot",
+      "actor": "enchanter"
+    },
+    {
+      "action": "assert",
+      "label": "closing loot consumes Defiant Mask of the Underminer 2060035",
+      "actor": "enchanter",
+      "metric": "item_count",
+      "item": 2060035,
+      "equals": 0,
+      "within_ms": 2000
+    },
+
+    {
+      "action": "add_item",
+      "actor": "enchanter",
+      "item": 249747
+    },
+    {
+      "action": "cast",
+      "label": "Disenchant Gracious Cape 249747 (#15776)",
+      "actor": "enchanter",
+      "spell": 13262,
+      "target_item": 249747
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING (#15776): Gracious Cape 249747 opens a disenchant loot window",
+      "actor": "enchanter",
+      "metric": "loot_count",
+      "equals": 1,
+      "within_ms": 6000
+    },
+    {
+      "action": "assert",
+      "label": "Gracious Cape 249747 drops Nexus Crystal 20725",
+      "actor": "enchanter",
+      "metric": "loot_entry",
+      "min": 20725,
+      "max": 20725
+    },
+    {
+      "action": "collect_loot",
+      "actor": "enchanter"
+    },
+    {
+      "action": "assert",
+      "label": "Gracious Cape 249747 gives bracket 65 stack size",
+      "actor": "enchanter",
+      "metric": "loot_received",
+      "min": 1,
+      "max": 2
+    },
+    {
+      "action": "close_loot",
+      "actor": "enchanter"
+    },
+    {
+      "action": "assert",
+      "label": "closing loot consumes Gracious Cape 249747",
+      "actor": "enchanter",
+      "metric": "item_count",
+      "item": 249747,
+      "equals": 0,
+      "within_ms": 2000
+    },
+
+    {
+      "action": "add_item",
+      "actor": "enchanter",
+      "item": 1564149
+    },
+    {
+      "action": "cast",
+      "label": "Disenchant Subterranean Cape 1564149 (#15777)",
+      "actor": "enchanter",
+      "spell": 13262,
+      "target_item": 1564149
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING (#15777): Subterranean Cape 1564149 opens a disenchant loot window",
+      "actor": "enchanter",
+      "metric": "loot_count",
+      "equals": 1,
+      "within_ms": 6000
+    },
+    {
+      "action": "assert",
+      "label": "Subterranean Cape 1564149 drops Nexus Crystal 20725",
+      "actor": "enchanter",
+      "metric": "loot_entry",
+      "min": 20725,
+      "max": 20725
+    },
+    {
+      "action": "collect_loot",
+      "actor": "enchanter"
+    },
+    {
+      "action": "assert",
+      "label": "Subterranean Cape 1564149 gives bracket 65 stack size",
+      "actor": "enchanter",
+      "metric": "loot_received",
+      "min": 1,
+      "max": 2
+    },
+    {
+      "action": "close_loot",
+      "actor": "enchanter"
+    },
+    {
+      "action": "assert",
+      "label": "closing loot consumes Subterranean Cape 1564149",
+      "actor": "enchanter",
+      "metric": "item_count",
+      "item": 1564149,
+      "equals": 0,
+      "within_ms": 2000
+    }
+  ]
+}
