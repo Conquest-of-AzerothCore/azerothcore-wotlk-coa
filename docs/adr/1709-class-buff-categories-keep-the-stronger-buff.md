@@ -13,7 +13,9 @@
   Q3-rm-4): the "one per caster" families follow the rule now (OQ1, B); when the owner of a group aura receives a
   stronger buff of the category, only the owner swaps and the rest of the group keeps the aura until it ends
   (OQ2, B); two equal group auras keep the first one, an accepted limit (OQ3, A); a caster can always refresh his
-  own buff, even with a lower value (OQ4, B)
+  own buff, even with a lower value (OQ4, B). Owner rulings 2026-12-16 on the second review: the Barbarian shouts
+  (group 1210) follow the rule (card Q4-rm-1, A); Uniting Voice's talent keeps extending the group's Uniting Voice
+  while the Barbarian holds Horn of Alacrity (card Q4-rm-2, B)
 - **Supersedes:** the stack rule 1 decision recorded in `rev_20261009_50_coa_class_buff_categories.sql` (lines 1-7,
   #7045) and kept by `rev_20261122_01_coa_class_buff_cross_class_categories.sql` (#13237), "the newest buff replaces
   the older one"; for the pair groups 1039-1044 (`rev_1790528029285116425.sql`, #5385) and 1116
@@ -97,9 +99,9 @@
   rule. Groups: 1135 Chromie's Wisdom; 1136 Power Module, Mana Module; 1138 Spider and Beetle Pheromones; 1154
   Illidari Intuition; 1160 Gift of Zeal, Gift of Fervor; 1171 Call of the Wind; 1210 Brutal Shout, Enduring Shout;
   103955 Grove and Primal Instinct, each with its Greater form. 1210 is not among the seven families of card
-  Q3-rm-1; it has the same shape and Q1 ("the same rule for every class, two casters of one class included") covers
-  it. A pair scan of every first rank sharing a group (`spell_group` rebuilt from the tree's SQL, ranks from the
-  client SpellRank.dbc) changes exactly the 35 same-category pairs of these groups and no other pair. Families
+  Q3-rm-1; the owner confirmed it under the rule on 2026-12-16 (card Q4-rm-1, A). A pair scan of every first rank
+  sharing a group (`spell_group` rebuilt from the tree's SQL, ranks from the client SpellRank.dbc) changes exactly
+  the 35 same-category pairs of these groups and no other pair. Families
   whose pairs another group decides before the rule 2 group are left as they are: Nozdormu's Wisdom and Call of
   the Storm (Intellect, no rule-5 category; group 1083, rule 4, and the rule 2 group within the family), Man'ari
   Intuition and its Greater form (group 1089, rule 4), Toxic Pheromones (group 1116, already rule 5).
@@ -123,10 +125,10 @@
 - The owner of a group aura who receives a stronger or equal buff of its category keeps that buff, and the rest of
   the group keeps the group aura until it ends (OQ2; the equal case follows Q2, the newest replaces). While the owner
   has no application of his area aura, its effects that reach only the owner are off for him too (Tailwind's +10%
-  damage done, for example), and scripts that look the area aura up through the owner's application find nothing:
-  Barbarian talent 705162 does not extend its owner's Uniting Voice 560946 while he holds Horn of Alacrity
-  (`Extend` in `AscensionBarbarianCompletion.cpp` uses `Unit::GetAura`), so the group's Uniting Voice can end
-  earlier. The area aura still expires and keeps updating its targets through the owner's owned
+  damage done, for example). Barbarian talent 705162 still extends the group's Uniting Voice 560946 on its owner's
+  critical strikes while he holds Horn of Alacrity (owner ruling, 2026-12-16 (card Q4-rm-2 B)): `Extend` in
+  `AscensionBarbarianCompletion.cpp` finds the aura among the owner's owned auras (`Unit::GetOwnedAura`) before his
+  applications. The area aura still expires and keeps updating its targets through the owner's owned
   auras (`Aura::UpdateOwner`), and is removed with every application it has when the owner dies or leaves the world
   (`Unit::RemoveAllAurasOnDeath`, `Unit::RemoveAllAuras` from `Unit::CleanupBeforeRemoveFromMap`,
   `Aura::_Remove`); `Aura::_UnapplyForTarget` starts a cooldown on event only for spells with that attribute, which
@@ -162,7 +164,8 @@
   negative rows.
 - Regressions: gameplay scenarios `class-buff-weaker-refused-15288`, `class-buff-strength-same-form-15288`,
   `class-buff-group-skips-stronger-15288`, `class-buff-one-per-caster-families-15288` (OQ1),
-  `class-buff-area-aura-owner-swaps-15288` (OQ2), `class-buff-own-refresh-15288` (OQ4); scenarios rewritten to the
+  `class-buff-area-aura-owner-swaps-15288` (OQ2), `class-buff-own-refresh-15288` (OQ4),
+  `barbarian-uniting-voice-extends-while-owner-swapped-15288` (Q4-rm-2); scenarios rewritten to the
   ruled behaviour: `class-buff-categories-exclusive`, `class-buff-category-strength`,
   `class-buff-category-mana-regeneration`, `class-buff-category-mana-regeneration-devotion`,
   `coa-class-buff-spell-power-7106`, `coa-class-buff-spell-power-mandate-pheromones-11990`,
