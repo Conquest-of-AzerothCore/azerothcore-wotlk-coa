@@ -10,6 +10,7 @@
 #include "GlobalScript.h"
 #include "Language.h"
 #include "LFGMgr.h"
+#include "LootMgr.h"
 #include "ObjectAccessor.h"
 #include "Player.h"
 #include "PlayerScript.h"
@@ -134,6 +135,18 @@ public:
     }
 };
 
+class ascension_world_boss_chest_loot : public GlobalScript
+{
+public:
+    ascension_world_boss_chest_loot()
+        : GlobalScript("ascension_world_boss_chest_loot", { GLOBALHOOK_ON_ITEM_ROLL }) { }
+
+    bool OnItemRoll(Player const*, LootStoreItem const* item, float&, Loot&, LootStore const&) override
+    {
+        return RaidRelease::IsLootReferenceReleased(item->reference, g_raidReleaseStage);
+    }
+};
+
 class ascension_raid_release_commands : public CommandScript
 {
 public:
@@ -197,5 +210,6 @@ void AddSC_AscensionRaidRelease()
     new ascension_raid_release_config();
     new ascension_raid_release_player();
     new ascension_dungeon_finder_release_locks();
+    new ascension_world_boss_chest_loot();
     new ascension_raid_release_commands();
 }

@@ -3,15 +3,15 @@
   "name": "Setis: the shrine takes the raid to his map, he pays every player and leaves no portal",
   "contract": [
     "rev_20261104_10_coa_setis_world_boss spawns the Shrine of Setis (64600) by the Scarab Wall. On a",
-    "heroic raid difficulty it refuses. His map (880) opens with Zul'Gurub: at release stage 2 the shrine",
-    "leaves the player in Silithus, and at stage 3 its gossip 'Challenge Setis the Gate Warden' on a Normal",
-    "difficulty takes the player to Setis' map (880). Setis (64600) has 470000 health per player, counted from 10 to",
-    "40, so 4700000 for one player. For a single player he drops one epic item of item level 68 (one for",
-    "every four players, never none), and every player gets 250 Runes of Ascension (375250), 100 to 150",
+    "heroic raid difficulty it refuses. His map (880) opens with the Mythic dungeons: at release stage 1 the shrine",
+    "leaves the player in Silithus, and at stage 2 its gossip 'Challenge Setis the Gate Warden' on a Normal",
+    "difficulty takes the raid group's leader to Setis' map (880). Setis (64600) has 470000 health per player,",
+    "counted from 10 to 40, so 4700000 for one player. For a single player he drops one epic item of item level 68",
+    "(one for every four players, never none), and every player gets 250 Runes of Ascension (375250), 100 to 150",
     "Bazaar Tokens (975001) and a Treasures of Azeroth chest (1615011). No exit portal",
     "(64601) opens after the kill. His loot always holds the Idol of the Old Gods (1005032). A character who",
-    "logs in inside his map stays there at stage 3 and is moved out at stage 2. The case clears the stage",
-    "override when it ends, also after a failure."
+    "logs in inside his map stays there at stage 2 and is moved out at stage 1. The case clears the stage override",
+    "when it ends, also after a failure."
   ],
   "timeout_ms": 180000,
   "location": {
@@ -28,6 +28,36 @@
       "level": 60,
       "melee_hit_rating": 10000,
       "expertise_rating": 10000
+    },
+    {
+      "id": "mate1",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "mate2",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "mate3",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "mate4",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "mate5",
+      "race": 1,
+      "class": 1,
+      "level": 60
     }
   ],
   "steps": [
@@ -96,9 +126,40 @@
       "ms": 500
     },
     {
+      "action": "group",
+      "actor": "raider",
+      "target": "mate1",
+      "label": "Back on Normal, the raider leads a raid group, as his map takes only raids",
+      "loot_method": 0
+    },
+    {
+      "action": "group",
+      "actor": "raider",
+      "target": "mate2"
+    },
+    {
+      "action": "group",
+      "actor": "raider",
+      "target": "mate3"
+    },
+    {
+      "action": "group",
+      "actor": "raider",
+      "target": "mate4"
+    },
+    {
+      "action": "group",
+      "actor": "raider",
+      "target": "mate5"
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
       "action": "console",
-      "label": "SETUP: the realm is at the Mythic Dungeons release stage, before Zul'Gurub",
-      "command": "raidphase set 2",
+      "label": "SETUP: the realm is at the Heroic Dungeons release stage, before Mythic Dungeons",
+      "command": "raidphase set 1",
       "restore": "raidphase clear"
     },
     {
@@ -117,15 +178,15 @@
     },
     {
       "action": "assert",
-      "label": "DISCRIMINATING: before the Zul'Gurub stage his map stays closed",
+      "label": "DISCRIMINATING: before the Mythic Dungeons stage his map stays closed",
       "actor": "raider",
       "metric": "map_id",
       "equals": 1
     },
     {
       "action": "console",
-      "label": "SETUP: the realm reaches the Zul'Gurub release stage",
-      "command": "raidphase set 3"
+      "label": "SETUP: the realm reaches the Mythic Dungeons release stage",
+      "command": "raidphase set 2"
     },
     {
       "action": "use_gameobject",
@@ -311,15 +372,15 @@
     },
     {
       "action": "assert",
-      "label": "CONTROL: at the Zul'Gurub stage a character logging in inside his map stays there",
+      "label": "CONTROL: at the Mythic Dungeons stage a character logging in inside his map stays there",
       "actor": "raider",
       "metric": "map_id",
       "equals": 880
     },
     {
       "action": "console",
-      "label": "SETUP: the realm falls back below the Zul'Gurub stage while the player is inside",
-      "command": "raidphase set 2"
+      "label": "SETUP: the realm falls back below the Mythic Dungeons stage while the player is inside",
+      "command": "raidphase set 1"
     },
     {
       "action": "relog",

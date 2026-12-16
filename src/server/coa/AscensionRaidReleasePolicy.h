@@ -32,6 +32,9 @@ constexpr std::uint32_t StageAhnQiraj = 7;
 constexpr std::uint32_t StageNaxxramas = 8;
 constexpr std::uint32_t AllReleased = StageNaxxramas;
 
+constexpr std::int32_t MythicStageWorldBossLoot = 978060;
+constexpr std::int32_t MoltenCoreStageWorldBossLoot = 978064;
+
 constexpr std::uint32_t DungeonDifficultyHeroic = 1;
 constexpr std::uint32_t DungeonDifficultyMythic = 2;
 
@@ -42,9 +45,9 @@ struct RaidStage
 };
 
 constexpr std::array<RaidStage, 13> RaidStages = {{
+    { MapSetis, StageMythicDungeons },
+    { MapAzuregos, StageMythicDungeons },
     { MapZulGurub, StageZulGurub },
-    { MapSetis, StageZulGurub },
-    { MapAzuregos, StageZulGurub },
     { MapMoltenCore, StageMoltenCore },
     { MapLordKazzak, StageMoltenCore },
     { MapWillOfSoggoth, StageMoltenCore },
@@ -71,6 +74,15 @@ constexpr bool IsDungeonDifficultyReleased(std::uint32_t difficulty, std::uint32
         return StageHeroicDungeons <= releasedStage;
     if (difficulty >= DungeonDifficultyMythic)
         return StageMythicDungeons <= releasedStage;
+    return true;
+}
+
+constexpr bool IsLootReferenceReleased(std::int32_t reference, std::uint32_t releasedStage)
+{
+    if (reference == MythicStageWorldBossLoot)
+        return releasedStage >= StageMythicDungeons && releasedStage < StageMoltenCore;
+    if (reference == MoltenCoreStageWorldBossLoot)
+        return releasedStage >= StageMoltenCore;
     return true;
 }
 
