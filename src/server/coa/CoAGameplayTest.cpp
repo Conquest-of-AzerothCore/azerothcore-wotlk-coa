@@ -21,6 +21,7 @@
 #include "AscensionPersonalBank.h"
 #include "AscensionPingConfig.h"
 #include "AscensionQuestLog.h"
+#include "AscensionRunemasterBrand.h"
 #include "AscensionSpecialization.h"
 #include "AscensionVanityOwnership.h"
 #include "AscensionVoidPortal.h"
@@ -5141,6 +5142,10 @@ private:
         }
         if (metric == "distance")
             return unit->GetExactDist2d(GetUnit(step.get<std::string>("target")));
+        if (metric == "target_facing_offset")
+            return std::fabs(Position::NormalizeOrientation(
+                unit->GetRelativeAngle(GetUnit(step.get<std::string>("target"))) + float(M_PI)) - float(M_PI))
+                * 180.0 / M_PI;
         if (metric == "threat_per_damage")
         {
             Creature* creature = unit->ToCreature();
@@ -5214,11 +5219,32 @@ private:
             Require(entry != nullptr, "Spell has no proc entry");
             return double(entry->Cooldown.count());
         }
-        if (metric == "aura_proc_rate")
+        if (metric == "aura_proc_rate" || metric == "aura_proc_pair_rate")
         {
-            Aura* aura = unit->GetAura(spell);
-            Require(aura != nullptr, "aura_proc_rate needs the aura on the actor");
+            auto const procAura = [&](uint32 auraSpell, char const* itemField) -> Aura*
+            {
+                ObjectGuid castItem;
+                if (auto const weapon = step.get_optional<uint32>(itemField))
+                {
+                    Player* holder = unit->ToPlayer();
+                    Item* item = holder ? holder->GetItemByEntry(*weapon) : nullptr;
+                    Require(item != nullptr, metric + " " + itemField + " is missing");
+                    castItem = item->GetGUID();
+                }
+                Aura* found = unit->GetAura(auraSpell, ObjectGuid::Empty, castItem);
+                Require(found != nullptr, metric + " needs the aura on the actor");
+                return found;
+            };
+            Aura* aura = procAura(spell, "item");
             AuraApplication* application = aura->GetApplicationOfTarget(unit->GetGUID());
+            bool const pairMetric = metric == "aura_proc_pair_rate";
+            Aura* otherAura = pairMetric ? procAura(step.get<uint32>("other_spell"), "other_item") : nullptr;
+            Require(otherAura != aura, "aura_proc_pair_rate needs two different auras");
+            AuraApplication* otherApplication =
+                otherAura ? otherAura->GetApplicationOfTarget(unit->GetGUID()) : nullptr;
+            std::string const outcome = pairMetric ? step.get<std::string>("outcome") : "";
+            Require(!pairMetric || outcome == "first" || outcome == "second" || outcome == "both" || outcome == "none",
+                "aura_proc_pair_rate outcome must be first, second, both or none");
             Unit* other = GetUnit(step.get<std::string>("target"));
             bool const incoming = step.get<bool>("incoming", false);
             Unit* actor = incoming ? other : unit;
@@ -5233,7 +5259,11 @@ private:
             SpellSchoolMask const school = trigger ? trigger->GetSchoolMask() : SPELL_SCHOOL_MASK_NORMAL;
             DamageEffectType const damageType = (typeMask & PERIODIC_PROC_FLAG_MASK) ? DOT
                 : trigger ? SPELL_DIRECT_DAMAGE : DIRECT_DAMAGE;
-            DamageInfo damage(actor, victim, 1000, trigger, school, damageType);
+            uint32 const attackType = step.get<uint32>("attack_type", BASE_ATTACK);
+            Require(attackType < MAX_ATTACK, "aura_proc_rate attack_type must be 0, 1 or 2");
+            SpellNonMeleeDamage dealt(actor, victim, trigger, school);
+            dealt.damage = 1000;
+            DamageInfo damage(dealt, damageType, WeaponAttackType(attackType), uint32(PROC_HIT_NONE));
             HealInfo healing(actor, victim, 1000, trigger, school);
             healing.SetEffectiveHeal(1000);
             ProcEventInfo event(actor, victim, victim, typeMask,
@@ -5243,7 +5273,19 @@ private:
             TimePoint const now = GameTime::SteadyNow();
             uint32 procs = 0;
             for (uint32 trial = 0; trial < trials; ++trial)
-                procs += aura->GetProcEffectMask(application, event, now) != 0;
+            {
+                ForgetRunemasterEngravingDraws();
+                bool const first = aura->GetProcEffectMask(application, event, now) != 0;
+                if (!pairMetric)
+                {
+                    procs += first;
+                    continue;
+                }
+                bool const second = otherAura->GetProcEffectMask(otherApplication, event, now) != 0;
+                procs += outcome == "first" ? first && !second : outcome == "second" ? second && !first
+                    : outcome == "both" ? first && second : !first && !second;
+            }
+            ForgetRunemasterEngravingDraws();
             return 100.0 * procs / trials;
         }
         if (metric == "spell_damage_taken" || metric == "melee_damage_taken")

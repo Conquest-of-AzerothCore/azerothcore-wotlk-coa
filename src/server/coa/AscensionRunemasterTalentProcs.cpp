@@ -32,6 +32,8 @@ enum RunemasterTalentProcSpells : uint32
     SPELL_AIR_ENGRAVING_EQUIP = 653223,
     SPELL_EARTH_ENGRAVING_EQUIP = 653219,
     SPELL_EARTH_ENGRAVING_PROC = 653221,
+    SPELL_WATER_ENGRAVING_EQUIP = 653214,
+    SPELL_WATER_ENGRAVING_PROC = 653216,
     SPELL_ICE_ENGRAVING_PROC = 653266,
     SPELL_ICE_ENGRAVING_SLOW = 653231,
     SPELL_ICEBOUND_MOMENTUM = 712490,
@@ -144,7 +146,7 @@ class aura_ascension_runemaster_air_engraving : public AuraScript
         SpellInfo const* info = eventInfo.GetSpellInfo();
         return IsRunemaster(owner) && GetCaster() == owner && eventInfo.GetActor() == owner && target &&
             target->IsAlive() && owner->IsValidAttackTarget(target) && damage && damage->GetDamage() &&
-            (!info || info->Id != SPELL_ENGRAVING_AIR);
+            (!info || info->Id != SPELL_ENGRAVING_AIR) && RunemasterEngravingRollsForDamageHand(GetAura(), eventInfo);
     }
 
     int32 ReplicaPercent(AuraEffect const* effect, Unit const* target)
@@ -175,6 +177,21 @@ class aura_ascension_runemaster_air_engraving : public AuraScript
     }
 };
 
+class aura_ascension_runemaster_engraving_hand : public AuraScript
+{
+    PrepareAuraScript(aura_ascension_runemaster_engraving_hand);
+
+    bool CheckEngravedHand(ProcEventInfo& eventInfo)
+    {
+        return RunemasterEngravingRollsForDamageHand(GetAura(), eventInfo);
+    }
+
+    void Register() override
+    {
+        DoCheckProc += AuraCheckProcFn(aura_ascension_runemaster_engraving_hand::CheckEngravedHand);
+    }
+};
+
 class aura_ascension_runemaster_engraving_per_weapon : public AuraScript
 {
     PrepareAuraScript(aura_ascension_runemaster_engraving_per_weapon);
@@ -187,6 +204,8 @@ class aura_ascension_runemaster_engraving_per_weapon : public AuraScript
                 return SPELL_AIR_ENGRAVING_PROC;
             case SPELL_EARTH_ENGRAVING_EQUIP:
                 return SPELL_EARTH_ENGRAVING_PROC;
+            case SPELL_WATER_ENGRAVING_EQUIP:
+                return SPELL_WATER_ENGRAVING_PROC;
             default:
                 return 0;
         }
@@ -545,6 +564,7 @@ void AddSC_AscensionRunemasterTalentProcs()
     RegisterSpellScript(spell_ascension_runemaster_ancient_warrior);
     RegisterSpellScript(aura_ascension_runemaster_decoder);
     RegisterSpellScript(aura_ascension_runemaster_air_engraving);
+    RegisterSpellScript(aura_ascension_runemaster_engraving_hand);
     RegisterSpellScript(aura_ascension_runemaster_engraving_per_weapon);
     RegisterSpellScript(aura_ascension_runemaster_leyfrost);
     new runemaster_leyfrost_cast_snapshot();

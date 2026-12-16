@@ -1,4 +1,5 @@
 /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
+#include "Map.h"
 #include "Player.h"
 #include "ScriptMgr.h"
 #include "Spell.h"
@@ -50,6 +51,34 @@ class spell_ascension_runemaster_phase_out : public SpellScript
     {
         OnEffectHitTarget += SpellEffectFn(spell_ascension_runemaster_phase_out::ApplyRuneshroud,
             EFFECT_2, SPELL_EFFECT_ASCENSION_MODIFY_COOLDOWN);
+    }
+};
+
+class spell_ascension_runemaster_phase_out_dungeon_combat : public SpellScript
+{
+    PrepareSpellScript(spell_ascension_runemaster_phase_out_dungeon_combat);
+
+    bool Validate(SpellInfo const* info) override
+    {
+        return info->Id == SPELL_PHASE_OUT && info->Effects[EFFECT_1].Effect == SPELL_EFFECT_SANCTUARY;
+    }
+
+    bool Load() override
+    {
+        Unit* caster = GetCaster();
+        return caster && caster->IsPlayer() && caster->getClass() == CLASS_SPIRIT_MAGE;
+    }
+
+    void LeaveDungeonCombat()
+    {
+        Unit* target = GetHitUnit();
+        if (target && target->IsPlayer() && target->GetMap()->IsDungeon())
+            target->CombatStop(false, false);
+    }
+
+    void Register() override
+    {
+        AfterHit += SpellHitFn(spell_ascension_runemaster_phase_out_dungeon_combat::LeaveDungeonCombat);
     }
 };
 
@@ -127,4 +156,5 @@ void AddSC_AscensionRunemasterDisappearance()
     new runemaster_glyph_of_disappearance();
     RegisterSpellScript(spell_ascension_runemaster_disappearance_window);
     RegisterSpellScript(spell_ascension_runemaster_phase_out);
+    RegisterSpellScript(spell_ascension_runemaster_phase_out_dungeon_combat);
 }

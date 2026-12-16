@@ -1,7 +1,9 @@
 /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
 
 #include "AscensionRunemasterBrand.h"
+#include "GameTime.h"
 #include "Player.h"
+#include "Random.h"
 #include "ScriptMgr.h"
 #include "Spell.h"
 #include "SpellAuraEffects.h"
@@ -9,6 +11,7 @@
 #include "SpellMgr.h"
 #include "SpellScript.h"
 #include <algorithm>
+#include <array>
 #include <limits>
 #include <set>
 
@@ -29,6 +32,9 @@ constexpr uint32 SPELL_ICE_ENGRAVING = 653266;
 constexpr uint32 SPELL_ICE_ENGRAVING_STRIKE = 653217;
 constexpr uint32 SPELL_ARCANE_ENGRAVING = 653267;
 constexpr uint32 SPELL_ARCANE_ENGRAVING_MARK = 653263;
+constexpr uint32 SPELL_AIR_ENGRAVING_REPLICA = 653225;
+constexpr uint32 SPELL_WATER_ENGRAVING_PROC = 653216;
+constexpr uint32 SPELL_EARTH_ENGRAVING_PROC = 653221;
 
 struct WeaponEngraving
 {
@@ -307,6 +313,106 @@ void ApplyFrigidFusionContracts(SpellInfo* info)
         info->Effects[EFFECT_0].BonusMultiplier = 0.0f;
     }
 }
+
+constexpr uint32 HandBoundEngravings[] = {SPELL_FIRE_ENGRAVING, SPELL_ICE_ENGRAVING, SPELL_AIR_ENGRAVING_REPLICA,
+    SPELL_WATER_ENGRAVING_PROC, SPELL_ARCANE_ENGRAVING, SPELL_EARTH_ENGRAVING_PROC};
+
+enum class WeaponHand
+{
+    Main,
+    Off,
+    Ranged,
+    None
+};
+
+bool StrikesWithWeapon(SpellInfo const* info)
+{
+    return info->HasEffect(SPELL_EFFECT_WEAPON_DAMAGE) || info->HasEffect(SPELL_EFFECT_WEAPON_DAMAGE_NOSCHOOL) ||
+        info->HasEffect(SPELL_EFFECT_NORMALIZED_WEAPON_DMG) || info->HasEffect(SPELL_EFFECT_WEAPON_PERCENT_DAMAGE);
+}
+
+WeaponHand HandOfDamage(ProcEventInfo& eventInfo)
+{
+    DamageInfo const* damage = eventInfo.GetDamageInfo();
+    WeaponAttackType const attackType = damage ? damage->GetAttackType() : BASE_ATTACK;
+    if (attackType == OFF_ATTACK)
+        return WeaponHand::Off;
+    if (attackType == RANGED_ATTACK)
+        return WeaponHand::Ranged;
+    SpellInfo const* info = eventInfo.GetSpellInfo();
+    Spell const* spell = eventInfo.GetProcSpell();
+    bool const scriptedMainHand = spell && spell->GetScriptMeleeAttackType() == BASE_ATTACK;
+    return !info || scriptedMainHand || StrikesWithWeapon(info) ? WeaponHand::Main : WeaponHand::None;
+}
+
+ObjectGuid EquippedWeaponGuid(Player const* player, uint8 slot)
+{
+    Item const* weapon = player->GetItemByPos(INVENTORY_SLOT_BAG_0, slot);
+    return weapon ? weapon->GetGUID() : ObjectGuid::Empty;
+}
+
+WeaponHand HandOfEngraving(Player const* player, ObjectGuid engravedWeapon)
+{
+    if (!engravedWeapon)
+        return WeaponHand::None;
+    if (engravedWeapon == EquippedWeaponGuid(player, EQUIPMENT_SLOT_MAINHAND))
+        return WeaponHand::Main;
+    if (engravedWeapon == EquippedWeaponGuid(player, EQUIPMENT_SLOT_OFFHAND))
+        return WeaponHand::Off;
+    return WeaponHand::None;
+}
+
+WeaponHand OtherHand(WeaponHand hand)
+{
+    return hand == WeaponHand::Main ? WeaponHand::Off : WeaponHand::Main;
+}
+
+bool HasEngravingOnHand(Player const* player, WeaponHand hand)
+{
+    ObjectGuid const weapon = EquippedWeaponGuid(player,
+        hand == WeaponHand::Main ? EQUIPMENT_SLOT_MAINHAND : EQUIPMENT_SLOT_OFFHAND);
+    return weapon && std::any_of(std::begin(HandBoundEngravings), std::end(HandBoundEngravings),
+        [player, weapon](uint32 engraving) { return player->GetAura(engraving, player->GetGUID(), weapon); });
+}
+
+struct EngravingDraw
+{
+    ProcEventInfo const* Event = nullptr;
+    Spell const* Cast = nullptr;
+    DamageInfo const* Damage = nullptr;
+    ObjectGuid Owner;
+    ObjectGuid Victim;
+    Milliseconds Time = 0ms;
+    WeaponHand Hand = WeaponHand::None;
+
+    bool SameEvent(EngravingDraw const& other) const
+    {
+        return Event == other.Event && Cast == other.Cast && Damage == other.Damage && Owner == other.Owner &&
+            Victim == other.Victim && Time == other.Time;
+    }
+};
+
+thread_local std::array<EngravingDraw, 4> EngravingDraws;
+thread_local std::size_t NextEngravingDraw = 0;
+
+WeaponHand DrawnEngravingHand(Player const* player, ProcEventInfo& eventInfo)
+{
+    Unit const* target = eventInfo.GetActionTarget();
+    EngravingDraw draw{&eventInfo, eventInfo.GetProcSpell(), eventInfo.GetDamageInfo(), player->GetGUID(),
+        target ? target->GetGUID() : ObjectGuid::Empty, GameTime::GetGameTimeMS()};
+    for (EngravingDraw const& made : EngravingDraws)
+        if (made.Hand != WeaponHand::None && made.SameEvent(draw))
+            return made.Hand;
+    draw.Hand = urand(0, 1) ? WeaponHand::Off : WeaponHand::Main;
+    EngravingDraws[NextEngravingDraw] = draw;
+    NextEngravingDraw = (NextEngravingDraw + 1) % EngravingDraws.size();
+    return draw.Hand;
+}
+}
+
+void ForgetRunemasterEngravingDraws()
+{
+    EngravingDraws.fill(EngravingDraw());
 }
 
 void TriggerRunemasterWeaponEngravings(Unit* caster, Unit* target)
@@ -314,6 +420,19 @@ void TriggerRunemasterWeaponEngravings(Unit* caster, Unit* target)
     for (WeaponEngraving const& engraving : WeaponEngravings)
         if (target->IsAlive() && caster->HasAura(engraving.Aura, caster->GetGUID()))
             caster->CastSpell(target, engraving.Effect, TRIGGERED_FULL_MASK);
+}
+
+bool RunemasterEngravingRollsForDamageHand(Aura const* engraving, ProcEventInfo& eventInfo)
+{
+    Player const* player = engraving->GetUnitOwner()->ToPlayer();
+    WeaponHand const engravedHand = player ? HandOfEngraving(player, engraving->GetCastItemGUID()) : WeaponHand::None;
+    if (engravedHand == WeaponHand::None)
+        return true;
+    WeaponHand const damageHand = HandOfDamage(eventInfo);
+    if (damageHand == WeaponHand::None)
+        return !HasEngravingOnHand(player, OtherHand(engravedHand)) ||
+            DrawnEngravingHand(player, eventInfo) == engravedHand;
+    return damageHand == engravedHand;
 }
 
 void ApplyAscensionRunemasterBrandContracts(SpellInfo* info)

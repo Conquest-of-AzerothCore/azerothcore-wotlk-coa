@@ -245,8 +245,8 @@ METRICS = TIMELINE_METRICS | EVENT_TIME_METRICS | SPELL_DAMAGE_METRICS | SPELL_H
     'owned_creature_avoided_count',
     'owned_creature_heal_count', 'owned_creature_heal_total', 'owned_creature_effective_heal_total',
     'pet_run_speed_rate',
-    'distance', 'spawn_active', 'spawn_display', 'threat', 'threat_per_damage',
-    'spell_proc_count', 'spell_proc_chance', 'spell_proc_cooldown_ms', 'aura_proc_rate',
+    'distance', 'target_facing_offset', 'spawn_active', 'spawn_display', 'threat', 'threat_per_damage',
+    'spell_proc_count', 'spell_proc_chance', 'spell_proc_cooldown_ms', 'aura_proc_rate', 'aura_proc_pair_rate',
     'temporary_spell_replacement',
     'aura_apply_count',
     'spell_family_flags',
@@ -316,7 +316,8 @@ METRIC_FIELDS = {'actor', 'metric', 'notice', 'spell', 'power', 'field', 'mask',
                  'sheath_state', 'skill', 'amount', 'healing', 'absorb',
                  'cache', 'table', 'exclude', 'dungeon', 'source', 'opcode', 'from', 'slot', 'achievement', 'criteria', 'title',
                  'type_mask', 'hit_mask', 'spell_type_mask', 'items',
-                 'phase_mask', 'trigger_spell', 'trials', 'incoming', 'heal', 'quality', 'heroic',
+                 'phase_mask', 'trigger_spell', 'trials', 'incoming', 'heal', 'quality', 'heroic', 'attack_type',
+                 'other_spell', 'other_item', 'outcome',
                  'row', 'offset', 'skip_strings', 'from_end', 'x', 'y', 'min_required_level', 'max_required_level',
                  'flat_coefficient_modifier', 'dominant_stat', 'off_stat', 'below_armor_class', 'unwearable', 'tank_stats', 'reference', 'in_container', 'spells',
                  'inventory_type', 'min_level', 'max_level', 'min_home_distance', 'spawn', 'entries', 'dead', 'radius',
@@ -1698,7 +1699,7 @@ def validate(scenario, clock=REAL_CLOCK):
                     'spell_uses_armor', 'pet_aura_amount', 'pet_aura_amplitude_ms', 'spell_heal_absorb_total',
                     'spell_energize_count', 'spell_energize_total', 'spell_proc_count', 'spell_proc_chance',
                     'spell_proc_cooldown_ms',
-                    'aura_proc_rate',
+                    'aura_proc_rate', 'aura_proc_pair_rate',
                     'temporary_spell_replacement',
                     'cast_failure',
                     'trainer_window_state', 'trainer_window_ability', 'spellbook_superseded_for',
@@ -1781,7 +1782,13 @@ def validate(scenario, clock=REAL_CLOCK):
                 number(step.get('school_mask'), f'{where}.school_mask', 1, 127, True)
             elif metric in SPELL_DAMAGE_METRICS and 'school_mask' in step:
                 number(step['school_mask'], f'{where}.school_mask', 1, 127, True)
-            if metric == 'aura_proc_rate':
+            if metric == 'aura_proc_pair_rate':
+                number(step.get('other_spell'), f'{where}.other_spell', 1, 2**32 - 1, True)
+                if 'other_item' in step:
+                    number(step['other_item'], f'{where}.other_item', 1, 2**32 - 1, True)
+                require(step.get('outcome') in ('first', 'second', 'both', 'none'),
+                        f'{where}: outcome must be first, second, both or none')
+            if metric in ('aura_proc_rate', 'aura_proc_pair_rate'):
                 require('target' in step, f'{where}: {metric} metric needs target')
                 number(step.get('type_mask'), f'{where}.type_mask', 1, 2**32 - 1, True)
                 for key in ('trigger_spell', 'hit_mask', 'spell_type_mask', 'phase_mask'):
@@ -1789,10 +1796,14 @@ def validate(scenario, clock=REAL_CLOCK):
                         number(step[key], f'{where}.{key}', 0, 2**32 - 1, True)
                 if 'trials' in step:
                     number(step['trials'], f'{where}.trials', 1, 1000000, True)
+                if 'attack_type' in step:
+                    number(step['attack_type'], f'{where}.attack_type', 0, 2, True)
+                if 'item' in step:
+                    number(step['item'], f'{where}.item', 1, 2**32 - 1, True)
                 for key in ('incoming', 'heal'):
                     if key in step:
                         require(type(step[key]) is bool, f'{where}: {key} must be boolean')
-            if metric == 'distance':
+            if metric in {'distance', 'target_facing_offset'}:
                 require('target' in step, f'{where}: {metric} metric needs target')
             if metric == 'has_aura_state':
                 require('target' in step, f'{where}: {metric} metric needs target')

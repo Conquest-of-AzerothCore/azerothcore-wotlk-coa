@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "name": "Runic Obliteration proc buff transforms the actual Blast and restores it (#6381)",
-  "contract": "An owned Runic Obliteration buff replaces known Primordial Blast. A normal cast through the original button fires three native missiles and generates Frost, Flame and Arcane glyphs, consumes the buff and restores the parent. Natural expiry, unlearning/relearning and a real relog also restore routing while preserving an independently owned child. Native Elemental Burst proc acquisition is covered by runemaster-audit-2734-runic-obliteration. Before equipping the independently authored 145-SP staff, calculate a native damage control from 63 base damage, the integer contribution of 44% of 145. With the staff equipped, a zero-base missile must match that control through the same damage modifiers. No glyph talents are active during this coefficient check.",
+  "name": "Runic Obliteration proc buff transforms the Blast button and restores it (#6381, #15697)",
+  "contract": "An owned Runic Obliteration buff replaces known Primordial Blast. The transformed button (a cast request for Runic Obliteration 805794) fires three native missiles and generates Frost, Flame and Arcane glyphs, consumes the buff and restores the parent. A cast request for Primordial Blast 800732 itself while the buff is up stays a plain Primordial Blast: no missile, the buff and the replacement stay (owner ruling, 2026-12-15, #15697). Natural expiry, unlearning/relearning and a real relog also restore routing while preserving an independently owned child. Native Elemental Burst proc acquisition is covered by runemaster-audit-2734-runic-obliteration. Before equipping the independently authored 145-SP staff, calculate a native damage control from 63 base damage, the integer contribution of 44% of 145. With the staff equipped, a zero-base missile must match that control through the same damage modifiers. No glyph talents are active during this coefficient check.",
   "timeout_ms": 120000,
   "location": {
     "map": 0,
@@ -168,8 +168,9 @@
     },
     {
       "action": "cast",
+      "label": "Press the transformed button: the client requests Runic Obliteration 805794",
       "actor": "p",
-      "spell": 800732,
+      "spell": 805794,
       "target": "enemy"
     },
     {
@@ -242,6 +243,48 @@
       "within_ms": 2000
     },
     {
+      "action": "cast",
+      "label": "A Primordial Blast request during the buff (owner ruling, 2026-12-15)",
+      "actor": "p",
+      "spell": 800732,
+      "target": "enemy"
+    },
+    {
+      "action": "assert",
+      "label": "FIX: the request is cast as plain Primordial Blast",
+      "actor": "p",
+      "metric": "spell_damage_count",
+      "spell": 800732,
+      "target": "enemy",
+      "within_ms": 4000,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "FIX: no Runic Obliteration missile follows the Primordial Blast request",
+      "actor": "p",
+      "metric": "spell_damage_count",
+      "spell": 807014,
+      "target": "enemy",
+      "equals": 3
+    },
+    {
+      "action": "assert",
+      "label": "FIX: the Primordial Blast request does not consume the buff",
+      "actor": "p",
+      "metric": "aura",
+      "spell": 805742,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "FIX: the button stays transformed",
+      "actor": "p",
+      "metric": "temporary_spell_replacement",
+      "spell": 800732,
+      "equals": 805794
+    },
+    {
       "action": "wait",
       "ms": 11000
     },
@@ -284,7 +327,7 @@
       "metric": "spell_damage_count",
       "spell": 800732,
       "target": "enemy",
-      "min": 1,
+      "equals": 2,
       "within_ms": 4000
     },
     {

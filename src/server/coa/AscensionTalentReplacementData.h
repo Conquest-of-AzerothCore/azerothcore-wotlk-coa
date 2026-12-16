@@ -22,6 +22,7 @@ struct TalentReplacement
     std::array<ReplacementRank, 9> Ranks;
     bool RequiresAura = false;
     std::uint8_t MinAuraStacks = 0;
+    bool RedirectsOriginalCast = true;
 };
 
 inline constexpr std::array<TalentReplacement, 31> TalentReplacements =
@@ -73,7 +74,7 @@ inline constexpr std::array<TalentReplacement, 31> TalentReplacements =
     { 32, 0, 717070, 800732, {{ { 712858, 0 } }}, true },
     { 32, 0, 718040, 800732, {{ { 713002, 0 } }}, true },
     { 32, 0, 721085, 800732, {{ { 712404, 0 } }}, true },
-    { 32, 0, 805742, 800732, {{ { 805794, 0 } }}, true },
+    { 32, 0, 805742, 800732, {{ { 805794, 0 } }}, true, 0, false },
     { 32, 0, 572358, 707141, {{ { 803736, 0 } }}, true, 3 },
     { 15, 0, 802272, 680238, {{ { 680376, 0 } }}, true },
     { 15, 0, 802272, 681445, {{ { 681562, 0 } }}, true },
