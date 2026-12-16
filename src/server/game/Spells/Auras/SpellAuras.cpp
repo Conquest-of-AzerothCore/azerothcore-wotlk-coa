@@ -2123,6 +2123,7 @@ bool Aura::CanStackWith(Aura const* existingAura) const
     {
         case SPELL_GROUP_STACK_RULE_EXCLUSIVE:
         case SPELL_GROUP_STACK_RULE_EXCLUSIVE_HIGHEST: // if it reaches this point, existing aura is lower/equal
+        case SPELL_GROUP_STACK_RULE_EXCLUSIVE_STRONGEST:
             return false;
         case SPELL_GROUP_STACK_RULE_EXCLUSIVE_FROM_SAME_CASTER:
             if (sameCaster)
