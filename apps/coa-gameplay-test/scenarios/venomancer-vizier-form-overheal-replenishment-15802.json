@@ -1,0 +1,516 @@
+{
+  "schema": 1,
+  "name": "Venomancer: overhealing periodic heals grant Vizier Form Replenishment (#15802)",
+  "contract": [
+    "#15802: Vizier Form (800912) says \"causing your periodic healing to have a $560281h% chance to grant allies",
+    "Replenishment\" (560281 ProcChance 20). The text does not ask for effective healing, unlike Cycle of Rebirth",
+    "(560200, \"Effective periodic healing\"). A Venomancer at full health keeps Green Salve (800902, 6 ticks of 1 s) on",
+    "itself for 18 casts, so every tick is a full overheal: the healing count reaches at least 100 ticks while the",
+    "effective healing stays 0. Replenishment (1257670) must still be cast and give mana. Each tick rolls 20%, so 100",
+    "ticks all miss with probability 0.8^100 = 2.0e-10. The rate on effective heals is measured by conformance entry",
+    "800912 replenish_rate."
+  ],
+  "timeout_ms": 240000,
+  "location": {
+    "map": 0,
+    "x": -8949.95,
+    "y": -132.493,
+    "z": 83.5312,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "v",
+      "race": 1,
+      "class": 29,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let spawn settle",
+      "ms": 3000
+    },
+    {
+      "action": "learn",
+      "actor": "v",
+      "spell": 504798
+    },
+    {
+      "action": "learn",
+      "actor": "v",
+      "spell": 800912
+    },
+    {
+      "action": "learn",
+      "actor": "v",
+      "spell": 800902
+    },
+    {
+      "action": "cast",
+      "actor": "v",
+      "spell": 800912
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Vizier Form is active",
+      "actor": "v",
+      "metric": "aura",
+      "spell": 800912,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "wait",
+      "label": "Global cooldown",
+      "ms": 2000
+    },
+    {
+      "action": "set_health",
+      "actor": "v",
+      "value": 5000,
+      "maximum": 5000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: no Replenishment before the first heal",
+      "actor": "v",
+      "metric": "spell_cast_count",
+      "spell": 1257670,
+      "equals": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "v",
+      "power": 0,
+      "value": 1500
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "v",
+      "spell": 800902
+    },
+    {
+      "action": "cast",
+      "label": "Green Salve 1 at full health",
+      "actor": "v",
+      "spell": 800902,
+      "target": "v"
+    },
+    {
+      "action": "wait",
+      "ms": 6500
+    },
+    {
+      "action": "set_power",
+      "actor": "v",
+      "power": 0,
+      "value": 1500
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "v",
+      "spell": 800902
+    },
+    {
+      "action": "cast",
+      "label": "Green Salve 2 at full health",
+      "actor": "v",
+      "spell": 800902,
+      "target": "v"
+    },
+    {
+      "action": "wait",
+      "ms": 6500
+    },
+    {
+      "action": "set_power",
+      "actor": "v",
+      "power": 0,
+      "value": 1500
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "v",
+      "spell": 800902
+    },
+    {
+      "action": "cast",
+      "label": "Green Salve 3 at full health",
+      "actor": "v",
+      "spell": 800902,
+      "target": "v"
+    },
+    {
+      "action": "wait",
+      "ms": 6500
+    },
+    {
+      "action": "set_power",
+      "actor": "v",
+      "power": 0,
+      "value": 1500
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "v",
+      "spell": 800902
+    },
+    {
+      "action": "cast",
+      "label": "Green Salve 4 at full health",
+      "actor": "v",
+      "spell": 800902,
+      "target": "v"
+    },
+    {
+      "action": "wait",
+      "ms": 6500
+    },
+    {
+      "action": "set_power",
+      "actor": "v",
+      "power": 0,
+      "value": 1500
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "v",
+      "spell": 800902
+    },
+    {
+      "action": "cast",
+      "label": "Green Salve 5 at full health",
+      "actor": "v",
+      "spell": 800902,
+      "target": "v"
+    },
+    {
+      "action": "wait",
+      "ms": 6500
+    },
+    {
+      "action": "set_power",
+      "actor": "v",
+      "power": 0,
+      "value": 1500
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "v",
+      "spell": 800902
+    },
+    {
+      "action": "cast",
+      "label": "Green Salve 6 at full health",
+      "actor": "v",
+      "spell": 800902,
+      "target": "v"
+    },
+    {
+      "action": "wait",
+      "ms": 6500
+    },
+    {
+      "action": "set_power",
+      "actor": "v",
+      "power": 0,
+      "value": 1500
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "v",
+      "spell": 800902
+    },
+    {
+      "action": "cast",
+      "label": "Green Salve 7 at full health",
+      "actor": "v",
+      "spell": 800902,
+      "target": "v"
+    },
+    {
+      "action": "wait",
+      "ms": 6500
+    },
+    {
+      "action": "set_power",
+      "actor": "v",
+      "power": 0,
+      "value": 1500
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "v",
+      "spell": 800902
+    },
+    {
+      "action": "cast",
+      "label": "Green Salve 8 at full health",
+      "actor": "v",
+      "spell": 800902,
+      "target": "v"
+    },
+    {
+      "action": "wait",
+      "ms": 6500
+    },
+    {
+      "action": "set_power",
+      "actor": "v",
+      "power": 0,
+      "value": 1500
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "v",
+      "spell": 800902
+    },
+    {
+      "action": "cast",
+      "label": "Green Salve 9 at full health",
+      "actor": "v",
+      "spell": 800902,
+      "target": "v"
+    },
+    {
+      "action": "wait",
+      "ms": 6500
+    },
+    {
+      "action": "set_power",
+      "actor": "v",
+      "power": 0,
+      "value": 1500
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "v",
+      "spell": 800902
+    },
+    {
+      "action": "cast",
+      "label": "Green Salve 10 at full health",
+      "actor": "v",
+      "spell": 800902,
+      "target": "v"
+    },
+    {
+      "action": "wait",
+      "ms": 6500
+    },
+    {
+      "action": "set_power",
+      "actor": "v",
+      "power": 0,
+      "value": 1500
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "v",
+      "spell": 800902
+    },
+    {
+      "action": "cast",
+      "label": "Green Salve 11 at full health",
+      "actor": "v",
+      "spell": 800902,
+      "target": "v"
+    },
+    {
+      "action": "wait",
+      "ms": 6500
+    },
+    {
+      "action": "set_power",
+      "actor": "v",
+      "power": 0,
+      "value": 1500
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "v",
+      "spell": 800902
+    },
+    {
+      "action": "cast",
+      "label": "Green Salve 12 at full health",
+      "actor": "v",
+      "spell": 800902,
+      "target": "v"
+    },
+    {
+      "action": "wait",
+      "ms": 6500
+    },
+    {
+      "action": "set_power",
+      "actor": "v",
+      "power": 0,
+      "value": 1500
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "v",
+      "spell": 800902
+    },
+    {
+      "action": "cast",
+      "label": "Green Salve 13 at full health",
+      "actor": "v",
+      "spell": 800902,
+      "target": "v"
+    },
+    {
+      "action": "wait",
+      "ms": 6500
+    },
+    {
+      "action": "set_power",
+      "actor": "v",
+      "power": 0,
+      "value": 1500
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "v",
+      "spell": 800902
+    },
+    {
+      "action": "cast",
+      "label": "Green Salve 14 at full health",
+      "actor": "v",
+      "spell": 800902,
+      "target": "v"
+    },
+    {
+      "action": "wait",
+      "ms": 6500
+    },
+    {
+      "action": "set_power",
+      "actor": "v",
+      "power": 0,
+      "value": 1500
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "v",
+      "spell": 800902
+    },
+    {
+      "action": "cast",
+      "label": "Green Salve 15 at full health",
+      "actor": "v",
+      "spell": 800902,
+      "target": "v"
+    },
+    {
+      "action": "wait",
+      "ms": 6500
+    },
+    {
+      "action": "set_power",
+      "actor": "v",
+      "power": 0,
+      "value": 1500
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "v",
+      "spell": 800902
+    },
+    {
+      "action": "cast",
+      "label": "Green Salve 16 at full health",
+      "actor": "v",
+      "spell": 800902,
+      "target": "v"
+    },
+    {
+      "action": "wait",
+      "ms": 6500
+    },
+    {
+      "action": "set_power",
+      "actor": "v",
+      "power": 0,
+      "value": 1500
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "v",
+      "spell": 800902
+    },
+    {
+      "action": "cast",
+      "label": "Green Salve 17 at full health",
+      "actor": "v",
+      "spell": 800902,
+      "target": "v"
+    },
+    {
+      "action": "wait",
+      "ms": 6500
+    },
+    {
+      "action": "set_power",
+      "actor": "v",
+      "power": 0,
+      "value": 1500
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "v",
+      "spell": 800902
+    },
+    {
+      "action": "cast",
+      "label": "Green Salve 18 at full health",
+      "actor": "v",
+      "spell": 800902,
+      "target": "v"
+    },
+    {
+      "action": "wait",
+      "ms": 6500
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: at least 100 Green Salve ticks landed",
+      "actor": "v",
+      "metric": "spell_heal_count",
+      "spell": 800902,
+      "target": "v",
+      "min": 100
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: every tick was a full overheal",
+      "actor": "v",
+      "metric": "spell_effective_heal_total",
+      "spell": 800902,
+      "target": "v",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: overhealing ticks grant Replenishment",
+      "actor": "v",
+      "metric": "spell_cast_count",
+      "spell": 1257670,
+      "min": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the caster gains Replenishment mana",
+      "actor": "v",
+      "metric": "spell_energize_count",
+      "spell": 1257670,
+      "power": 0,
+      "target": "v",
+      "min": 1
+    }
+  ]
+}
