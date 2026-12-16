@@ -11,6 +11,7 @@
 #include "GameObjectScript.h"
 #include "GridNotifiers.h"
 #include "Player.h"
+#include "PlayerScript.h"
 #include "ScriptedCreature.h"
 #include "ScriptedGossip.h"
 #include "TemporarySummon.h"
@@ -454,6 +455,18 @@ public:
     }
 };
 
+class greench_heart_shrink_leave_combat : public PlayerScript
+{
+public:
+    greench_heart_shrink_leave_combat() : PlayerScript("greench_heart_shrink_leave_combat",
+        { PLAYERHOOK_ON_PLAYER_LEAVE_COMBAT }) { }
+
+    void OnPlayerLeaveCombat(Player* player) override
+    {
+        player->RemoveAurasDueToSpell(SPELL_HEART_SHRINK);
+    }
+};
+
 class greench_wave_melee : public UnitScript
 {
 public:
@@ -484,6 +497,7 @@ void AddSC_CoAWinterVeilGreenchAdds()
     RegisterCreatureAI(npc_greench_wave_mob);
     new greench_wave_melee();
     new greench_heart_shrink_tick();
+    new greench_heart_shrink_leave_combat();
     new npc_greench_greatfather_winter();
     RegisterGameObjectAI(go_greench_tree);
     new go_greench_suspicious_present();

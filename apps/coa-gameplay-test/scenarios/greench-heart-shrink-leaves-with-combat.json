@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "name": "Winter Veil Greench: Heart Shrink fades when the player leaves combat",
+  "contract": "Pitho 12-16: Heart Shrink (9426002) deals 2% of max health per stack every 2 seconds, so a player who leaves the fight, for example with a hearthstone to a town on the same continent, must not keep taking it. The aura stays while the player is in combat and is removed when the player leaves combat.",
+  "timeout_ms": 60000,
+  "location": {
+    "map": 0,
+    "x": -8914.0,
+    "y": -133.0,
+    "z": 80.6
+  },
+  "players": [
+    {
+      "id": "p1",
+      "race": 1,
+      "class": 1,
+      "level": 1
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "set_health",
+      "actor": "p1",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_phase",
+      "actor": "p1",
+      "value": 1
+    },
+    {
+      "action": "teleport",
+      "actor": "p1",
+      "map": 0,
+      "x": -8854.0,
+      "y": -133.0,
+      "z": 80.6
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p1",
+      "entry": 299,
+      "damage_pct": 50
+    },
+    {
+      "action": "assert",
+      "actor": "p1",
+      "label": "CONTROL: the player is in combat",
+      "metric": "combat",
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "set_aura",
+      "actor": "p1",
+      "spell": 9426002,
+      "stacks": 3
+    },
+    {
+      "action": "wait",
+      "ms": 2500
+    },
+    {
+      "action": "assert",
+      "actor": "p1",
+      "label": "CONTROL: Heart Shrink stays while the player is in combat",
+      "metric": "aura_stacks",
+      "spell": 9426002,
+      "equals": 3
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p1",
+      "entry": 299,
+      "kill": true
+    },
+    {
+      "action": "assert",
+      "actor": "p1",
+      "label": "CONTROL: the player leaves combat",
+      "metric": "combat",
+      "equals": 0,
+      "within_ms": 10000
+    },
+    {
+      "action": "assert",
+      "actor": "p1",
+      "label": "DISCRIMINATING: Heart Shrink is gone once the player is out of combat",
+      "metric": "aura",
+      "spell": 9426002,
+      "equals": 0,
+      "within_ms": 1000
+    }
+  ]
+}
