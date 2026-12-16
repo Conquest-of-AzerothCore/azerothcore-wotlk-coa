@@ -53,7 +53,10 @@ immutable, budget. A rank above the held one must fit the tree's budget (`Spent`
 `IsUnpricedRemoval` excludes automatic entries and archetype signatures, while original FREE_UNLEARN entries
 and characters at level 10 or below have no removal charge. `SwitchSpecialization` removes every class talent
 spell when the specialization changes, then grants the new specialization's automatic entries. `ResetPaidTalents` removes every paid rank of the class; automatic grants
-and the specialization stay. Clients reach them only through the native packets below; there is no chat command.
+and the specialization stay. Clients reach them only through the native packets below. Game masters reach
+`ResetPaidTalents` through `.reset talents` and `.reset all talents`: `ResetAscensionTalents` runs it without a price,
+at once for an online character and through `AT_LOGIN_RESET_TALENTS` at the next login otherwise.
+`Player::resetTalents` alone clears only the stock talent map and leaves CoA talents untouched.
 
 ## Stored builds
 
@@ -155,5 +158,6 @@ Opcodes and layouts come from the reconstructed `Extensions.dll` (`firstoni-dev/
   which inject the same 0x0727 upload through the early packet hook.
 - `character-advancement-specialization-*` scenarios cover independent builds, full action bars, native
   cast refusals, all Tome unlocks, large saved builds, real database relogs and class-change invalidation.
+- `character-advancement-reset-talents-command` covers `.reset talents` online and at the next login.
 - Ghost `e2e/coa/talents/authority_test.go`: persistence across a relog, budget refusal, reset, the 0x0725/0x0726
   sequence and the 0x0727 upload against a running slot.

@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "name": "The GM command .reset talents removes purchased CoA talents online and at the next login",
+  "contract": "CoA classes keep purchased talents as spells, outside the stock talent map that Player::resetTalents\nclears. A Bloodmage (class 20) at level 80 enters Eternal (ChrSpecs 99) and buys Rotclaw (entry 30191,\nspell 804197). Expected: the stock talent removal that other callers share leaves Rotclaw alone; the\nconsole command `reset talents` removes it at once from an online character; for an offline character the\ncommand stores AT_LOGIN_RESET_TALENTS (4), and the next login removes it and clears the flag. Both keep\nEternal active (player setting core.ascension_active_spec) and charge nothing. As after the client's own\ntalent reset, the signature Blood Pact (entry 31117, spell 801955) is removed too and has to be bought before\nother Eternal talents; both can be bought again, and a later login without the flag keeps them.",
+  "timeout_ms": 60000,
+  "players": [
+    { "id": "bloodmage", "race": 1, "class": 20, "level": 80 }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let login hooks and class synchronisation settle", "ms": 5000 },
+    { "action": "set_money", "label": "Hold a purse that a charged reset would reduce", "actor": "bloodmage",
+      "value": 1000000 },
+    { "action": "specialization", "label": "Enter Eternal", "actor": "bloodmage", "id": 99 },
+    { "action": "advancement_rank", "label": "Buy Rotclaw", "actor": "bloodmage", "entry": 30191, "rank": 1 },
+    { "action": "assert", "label": "Rotclaw is owned", "actor": "bloodmage", "metric": "knows_spell",
+      "spell": 804197, "equals": 1 },
+    { "action": "snapshot", "actor": "bloodmage", "metric": "carried_money", "save_as": "purse" },
+
+    { "action": "reset_talents", "label": "Remove stock talents only", "actor": "bloodmage" },
+    { "action": "assert", "label": "The shared stock removal keeps Rotclaw", "actor": "bloodmage",
+      "metric": "knows_spell", "spell": 804197, "equals": 1 },
+
+    { "action": "console", "label": "Reset the online character", "command": "reset talents Harnessa" },
+    { "action": "assert", "label": "The command removes Rotclaw", "actor": "bloodmage", "metric": "knows_spell",
+      "spell": 804197, "equals": 0 },
+    { "action": "assert", "label": "The command removes Blood Pact", "actor": "bloodmage", "metric": "knows_spell",
+      "spell": 801955, "equals": 0 },
+    { "action": "assert", "label": "The command keeps Eternal active", "actor": "bloodmage",
+      "metric": "player_setting", "source": "core.ascension_active_spec", "index": 0, "equals": 99 },
+    { "action": "assert", "label": "The command is free", "actor": "bloodmage", "metric": "carried_money",
+      "relative_to": "purse", "equals": 0 },
+
+    { "action": "advancement_rank", "label": "Buy Blood Pact again", "actor": "bloodmage", "entry": 31117,
+      "rank": 1 },
+    { "action": "advancement_rank", "label": "Buy Rotclaw again", "actor": "bloodmage", "entry": 30191, "rank": 1 },
+    { "action": "assert", "label": "The refunded point buys Rotclaw again", "actor": "bloodmage",
+      "metric": "knows_spell", "spell": 804197, "equals": 1 },
+    { "action": "add_at_login_flag", "label": "Store the flag the command gives an offline character",
+      "actor": "bloodmage", "id": 4 },
+    { "action": "relog", "actor": "bloodmage" },
+    { "action": "wait", "ms": 1000 },
+    { "action": "assert", "label": "The login removes Rotclaw", "actor": "bloodmage", "metric": "knows_spell",
+      "spell": 804197, "equals": 0 },
+    { "action": "assert", "label": "The login removes Blood Pact", "actor": "bloodmage", "metric": "knows_spell",
+      "spell": 801955, "equals": 0 },
+    { "action": "assert", "label": "The login clears the flag", "actor": "bloodmage", "metric": "at_login_flag",
+      "id": 4, "equals": 0 },
+    { "action": "assert", "label": "The login keeps Eternal active", "actor": "bloodmage",
+      "metric": "player_setting", "source": "core.ascension_active_spec", "index": 0, "equals": 99 },
+    { "action": "assert", "label": "The login reset is free", "actor": "bloodmage", "metric": "carried_money",
+      "relative_to": "purse", "equals": 0 },
+
+    { "action": "advancement_rank", "label": "Buy Blood Pact after the login reset", "actor": "bloodmage", "entry": 31117,
+      "rank": 1 },
+    { "action": "advancement_rank", "label": "Buy Rotclaw after the login reset", "actor": "bloodmage",
+      "entry": 30191, "rank": 1 },
+    { "action": "relog", "actor": "bloodmage" },
+    { "action": "wait", "ms": 1000 },
+    { "action": "assert", "label": "A later login keeps the new purchase", "actor": "bloodmage",
+      "metric": "knows_spell", "spell": 804197, "equals": 1 }
+  ]
+}
