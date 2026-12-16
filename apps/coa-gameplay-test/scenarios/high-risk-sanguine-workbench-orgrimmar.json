@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "name": "High-Risk: the Sanguine Workbench in Orgrimmar cures Feralhide",
+  "contract": "A Sanguine Workbench (967019, spell focus 1651) stands in Horthus's reagent shop in Orgrimmar's Valley of Strength, as in Stormwind. A level 60 High-Risk character next to it turns one Feralhide (1303743, spell 1979756) into one Cured Feralhide (1303716); 11 yards away the same use does nothing.",
+  "timeout_ms": 120000,
+  "players": [
+    {
+      "id": "p",
+      "race": 2,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    { "action": "wait", "ms": 1000 },
+    { "action": "set_health", "actor": "p", "value": 5000000, "maximum": 5000000 },
+    { "action": "set_aura", "actor": "p", "spell": 1004019, "stacks": 1 },
+    { "action": "add_item", "actor": "p", "item": 1303743, "count": 5 },
+    { "action": "teleport", "actor": "p", "map": 1, "x": 1738.0, "y": -4320.0, "z": 33.85 },
+    { "action": "wait", "ms": 1500 },
+    { "action": "set_phase", "label": "Join world phase 1, where the stations are spawned", "actor": "p", "value": 1 },
+    { "action": "wait", "ms": 1500 },
+    { "action": "use_item", "actor": "p", "item": 1303743, "spell": 1979756 },
+    { "action": "wait", "ms": 4000 },
+    { "action": "assert", "label": "CONTROL: no hide is cured 11 yards from the bench", "actor": "p", "metric": "item_count", "item": 1303716, "equals": 0 },
+    { "action": "teleport", "actor": "p", "map": 1, "x": 1746.0, "y": -4315.4, "z": 33.6 },
+    { "action": "wait", "ms": 1500 },
+    { "action": "set_phase", "label": "Join world phase 1, where the stations are spawned", "actor": "p", "value": 1 },
+    { "action": "wait", "ms": 1500 },
+    { "action": "assert", "label": "The Sanguine Workbench stands in Horthus's shop", "actor": "p", "metric": "nearby_gameobject_count", "entry": 967019, "equals": 1, "within_ms": 3000 },
+    { "action": "assert", "label": "The bench rests on the floor", "actor": "p", "metric": "spawn_ground_gap", "guid": 12101181, "spawn_type": "gameobject", "min": -0.2, "max": 0.2 },
+    { "action": "use_item", "actor": "p", "item": 1303743, "spell": 1979756 },
+    { "action": "assert", "label": "Next to the bench the hide is cured", "actor": "p", "metric": "item_count", "item": 1303716, "equals": 1, "within_ms": 8000 }
+  ]
+}

@@ -1,0 +1,192 @@
+{
+  "schema": 1,
+  "name": "Ranger Precision Shot keeps Elude until launch and hits only its target (#13189, #15798, #13190)",
+  "contract": "Precision Shot (500075; ranks 2-7 572108-572113) carries SPELL_ATTR1_ALLOW_WHILE_STEALTHED ('Usable while in Elude.') and must keep Elude (801345) active through the cast bar, keeping Elude if cancelled and breaking Elude at launch (granting Elusive Character 705046 when 560340 is learned), while Quick Shot control still breaks Elude at cast start. Effect[2] in Spell.dbc also carried a stray EffectChainTarget=3 that chained onto nearby enemies within 7.5 yd and pulled them into combat without damage; clearing ChainTarget=0 keeps Precision Shot strictly single-target.",
+  "timeout_ms": 90000,
+  "players": [
+    {
+      "id": "ranger",
+      "race": 1,
+      "class": 21,
+      "level": 60,
+      "ranged_hit_rating": 10000
+    },
+    {
+      "id": "ctrl",
+      "race": 1,
+      "class": 21,
+      "level": 60,
+      "ranged_hit_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "primary",
+      "owner": "ranger",
+      "entry": 36,
+      "level": 60,
+      "health": 5000000,
+      "dx": 15.0,
+      "dy": 0.0,
+      "stationary": true
+    },
+    {
+      "id": "bystander",
+      "owner": "ranger",
+      "entry": 36,
+      "level": 60,
+      "health": 5000000,
+      "dx": 15.0,
+      "dy": 3.0,
+      "stationary": true
+    },
+    {
+      "id": "dummy_ctrl",
+      "owner": "ctrl",
+      "entry": 36,
+      "level": 60,
+      "health": 5000000,
+      "dx": 15.0,
+      "dy": -18.0,
+      "stationary": true
+    }
+  ],
+  "steps": [
+    { "action": "wait", "label": "settle login", "ms": 4000 },
+    { "action": "add_item", "actor": "ranger", "item": 2504 },
+    { "action": "equip", "actor": "ranger", "item": 2504, "slot": 17 },
+    { "action": "add_item", "actor": "ctrl", "item": 2504 },
+    { "action": "equip", "actor": "ctrl", "item": 2504, "slot": 17 },
+    { "action": "learn", "actor": "ranger", "spell": 801345 },
+    { "action": "learn", "actor": "ranger", "spell": 560340 },
+    { "action": "learn", "actor": "ranger", "spell": 500075 },
+    { "action": "learn", "actor": "ctrl", "spell": 801345 },
+    { "action": "learn", "actor": "ctrl", "spell": 500074 },
+    { "action": "wait", "ms": 1500 },
+
+    { "action": "cast", "actor": "ranger", "spell": 801345 },
+    { "action": "assert", "label": "SETUP: ranger enters Elude", "actor": "ranger", "metric": "aura", "spell": 801345, "equals": 1, "within_ms": 1500 },
+    { "action": "set_power", "actor": "ranger", "power": 2, "value": 100 },
+    { "action": "set_aura", "actor": "ranger", "spell": 804329, "stacks": 1 },
+    { "action": "cast", "actor": "ranger", "spell": 500075, "target": "primary" },
+    { "action": "wait", "label": "mid-cast check", "ms": 500 },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING (#13189): Elude remains active mid-cast during Precision Shot",
+      "actor": "ranger",
+      "metric": "aura",
+      "spell": 801345,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "Precision Shot is still casting",
+      "actor": "ranger",
+      "metric": "casting",
+      "equals": 1
+    },
+    {
+      "action": "client_packet",
+      "actor": "ranger",
+      "opcode": 303,
+      "fields": [
+        { "u8": 0 },
+        { "u32": 500075 }
+      ],
+      "consumed": false
+    },
+    { "action": "wait", "ms": 400 },
+    {
+      "action": "assert",
+      "label": "Cancelling Precision Shot mid-cast keeps Elude active",
+      "actor": "ranger",
+      "metric": "aura",
+      "spell": 801345,
+      "equals": 1
+    },
+
+    { "action": "assert", "label": "The cancelled Precision Shot is no longer casting", "actor": "ranger", "metric": "casting", "equals": 0 },
+    { "action": "assert", "label": "The cancelled Precision Shot dealt no damage", "actor": "ranger", "metric": "spell_damage_count", "spell": 500075, "equals": 0 },
+
+    { "action": "reset_cooldown", "actor": "ranger", "spell": 500075 },
+    { "action": "set_power", "actor": "ranger", "power": 2, "value": 100 },
+    { "action": "set_aura", "actor": "ranger", "spell": 804329, "stacks": 1 },
+    { "action": "cast", "actor": "ranger", "spell": 500075, "target": "primary" },
+    { "action": "wait", "label": "verify still in Elude before launch", "ms": 500 },
+    {
+      "action": "assert",
+      "label": "Elude remains active during second Precision Shot cast bar",
+      "actor": "ranger",
+      "metric": "aura",
+      "spell": 801345,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "Precision Shot launches and hits primary dummy",
+      "actor": "ranger",
+      "metric": "spell_damage_count",
+      "spell": 500075,
+      "target": "primary",
+      "min": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING (#13189): Precision Shot breaks Elude upon launch",
+      "actor": "ranger",
+      "metric": "aura",
+      "spell": 801345,
+      "equals": 0,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "Elusive Character procs when Elude breaks on launch",
+      "actor": "ranger",
+      "metric": "aura",
+      "spell": 705046,
+      "equals": 1,
+      "within_ms": 1000
+    },
+    { "action": "wait", "ms": 400 },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING (#13190): bystander 3 yd from primary is not hit by Precision Shot",
+      "actor": "ranger",
+      "metric": "spell_damage_count",
+      "spell": 500075,
+      "target": "bystander",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING (#13190): bystander receives no Precision Shot aura",
+      "actor": "bystander",
+      "metric": "aura",
+      "spell": 500075,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING (#13190): bystander stays out of combat",
+      "actor": "bystander",
+      "metric": "combat",
+      "equals": 0
+    },
+
+    { "action": "cast", "actor": "ctrl", "spell": 801345 },
+    { "action": "assert", "label": "CONTROL: ctrl enters Elude", "actor": "ctrl", "metric": "aura", "spell": 801345, "equals": 1, "within_ms": 1500 },
+    { "action": "set_power", "actor": "ctrl", "power": 2, "value": 100 },
+    { "action": "cast", "actor": "ctrl", "spell": 500074, "target": "dummy_ctrl" },
+    {
+      "action": "assert",
+      "label": "CONTROL: Quick Shot still breaks Elude immediately",
+      "actor": "ctrl",
+      "metric": "aura",
+      "spell": 801345,
+      "equals": 0,
+      "within_ms": 1000
+    }
+  ]
+}

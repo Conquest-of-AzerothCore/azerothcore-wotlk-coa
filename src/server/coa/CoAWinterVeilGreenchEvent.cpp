@@ -456,7 +456,8 @@ public:
 
 void AddSC_CoAWinterVeilGreench()
 {
-    for (uint32 item : { ITEM_CANDY_CANE_LASSO, ITEM_RETURNED_PRESENT, ITEM_LITTLE_GREENCH })
+    for (uint32 item : { ITEM_CANDY_CANE_LASSO, ITEM_RETURNED_PRESENT, ITEM_LITTLE_GREENCH,
+        ITEM_RED_CHRISTMAS_VESTMENTS, ITEM_GREEN_CHRISTMAS_VESTMENTS })
         Ascension::ClientItemPatches::Instance().Register(item);
     new winter_veil_greench_schedule();
     new winter_veil_greench_pin();

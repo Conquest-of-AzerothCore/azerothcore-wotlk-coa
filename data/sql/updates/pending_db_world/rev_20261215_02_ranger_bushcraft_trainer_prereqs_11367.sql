@@ -1,0 +1,10 @@
+START TRANSACTION;
+DELETE FROM `trainer_spell`
+WHERE `TrainerId` = 900021
+    AND `SpellId` IN (800270, 800274, 802601, 802809);
+
+UPDATE `trainer_spell`
+SET `ReqAbility1` = 0
+WHERE `TrainerId` = 900021
+    AND `SpellId` IN (803865, 803866, 803867, 803869);
+COMMIT;

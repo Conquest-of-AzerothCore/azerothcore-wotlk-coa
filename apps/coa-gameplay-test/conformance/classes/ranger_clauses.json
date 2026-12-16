@@ -3880,7 +3880,7 @@
   },
   {
     "spell": 800077,
-    "clause": "Damage dealt by Wild Strike, Flank and Quills will now tear into enemies, causing them to bleed for ${$801472o1+$RAP*0.045*4} Nature damage over $801472d,",
+    "clause": "Damage dealt by Wild Strike, Flank and Quills will now tear into enemies, causing them to bleed for ${(($801472d*1000/$801472t1)+1)*($801472m1+$801472ppl1+$RAP*0.045)} Nature damage over $801472d,",
     "labels": [
       "800077 spell_duration 801472 #0",
       "800077 effect_value #4",
@@ -3896,15 +3896,15 @@
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
     "source_prove": "answers/b2/runs262",
     "claim_index": 262,
-    "note": "Settled: school by owner Q-t18-1 (text Nature, Ranger ADR 0045); amount by owner Q-r47-1 (Ranger ADR 0046), value label closed by the M-r49 value link",
+    "note": "Settled: school by owner Q-t18-1 (text Nature, Ranger ADR 0045); amount by owner Q-r47-1 (Ranger ADR 0046) and valid DoT formula by owner q-15625 A (Ranger ADR 0048), value label closed by the M-r49 value link",
     "dbc_clause": "Damage dealt by Wild Strike, Flank and Quills will now tear into enemies, causing them to bleed for $801472o1 Physical damage over $801472d,",
     "text_source": {
       "table": "coa_client_spell_description",
-      "file": "rev_20261129_04_ranger_client_texts.sql",
-      "commit": "6d9bb91c3d",
+      "file": "rev_20261215_03_ranger_client_texts_dot_formulas_15625.sql",
+      "commit": null,
       "pr": null,
       "basis": "owner_ruling",
-      "ruling": "Owner answer Q-t18-1 (nature_fix_text, 2026-11-29, Ranger ADR 0045): Barbed Quills' bleed 801472 stays Nature (SchoolMask 8); client text updates 'Physical damage' -> 'Nature damage'. Owner answer Q-r47-1 (live_calib, 2026-11-29, Ranger ADR 0046): the bleed total reads ${$801472o1+$RAP*0.045*4} (0.045 per tick on ranged attack power, 4 ticks).",
+      "ruling": "Owner answer Q-t18-1 (nature_fix_text, 2026-11-29, Ranger ADR 0045), Q-r47-1 (live_calib, Ranger ADR 0046), and q-15625 A (2026-12-15, Ranger ADR 0048): Barbed Quills' bleed 801472 stays Nature and reads ${(($801472d*1000/$801472t1)+1)*($801472m1+$801472ppl1+$RAP*0.045)} (avoiding unsupported $o1 inside ${...}).",
       "spell": 800077,
       "dbc_differs": "Description differs from Spell.dbc"
     },
@@ -3926,11 +3926,11 @@
     "note": "stack_cap ok/ok in both runs: the caster's 801472 on the dummy 0 before 800077 and 4 after five Quills 561186 hits, still exactly 4 after the proc row fix (AttributesMask 2 lets triggered damage proc). max_stacks 801472 #1 ok in c0b (801472 StackAmount 4).",
     "text_source": {
       "table": "coa_client_spell_description",
-      "file": "rev_20261129_04_ranger_client_texts.sql",
-      "commit": "6d9bb91c3d",
+      "file": "rev_20261215_03_ranger_client_texts_dot_formulas_15625.sql",
+      "commit": null,
       "pr": null,
       "basis": "owner_ruling",
-      "ruling": "Owner answer Q-t18-1 (nature_fix_text, 2026-11-29, Ranger ADR 0045): Barbed Quills' bleed 801472 stays Nature (SchoolMask 8); client text updates 'Physical damage' -> 'Nature damage'. Owner answer Q-r47-1 (live_calib, 2026-11-29, Ranger ADR 0046): the bleed total reads ${$801472o1+$RAP*0.045*4} (0.045 per tick on ranged attack power, 4 ticks).",
+      "ruling": "Owner answer Q-t18-1 (nature_fix_text, 2026-11-29, Ranger ADR 0045), Q-r47-1 (live_calib, Ranger ADR 0046), and q-15625 A (2026-12-15, Ranger ADR 0048): Barbed Quills' bleed 801472 stays Nature and reads ${(($801472d*1000/$801472t1)+1)*($801472m1+$801472ppl1+$RAP*0.045)} (avoiding unsupported $o1 inside ${...}).",
       "spell": 800077,
       "dbc_differs": "Description differs from Spell.dbc"
     }
@@ -3952,11 +3952,11 @@
     "note": "spread_cap ok/ok (area1-5 at 6.0-8.0 yd 0->1, area6 at 9.0 yd and area7 at 14 yd 0->0) and spread_radius ok/ok, now with a placed dummy 11.3 yd from the primary (10% inside the 12.55 yd effective edge, 16.8 yd from the caster): copied at 9.5 yd (x2) and 11.3 yd, not at 13.5 yd (x2), both runs. effect_value #2 (unmodelled) and #5 (unreadable $560965a) close through the value links of classes/ranger.json (#5 needs ADR 1390 and its safeguard (a)-(c): the arithmetic names 560965 EffectRadiusIndex 13 = 10.0 yd, the arms bracket the edge within 10%, no group B label) at the class-end pair, where the value scenario runs with the entries.",
     "text_source": {
       "table": "coa_client_spell_description",
-      "file": "rev_20261129_04_ranger_client_texts.sql",
-      "commit": "6d9bb91c3d",
+      "file": "rev_20261215_03_ranger_client_texts_dot_formulas_15625.sql",
+      "commit": null,
       "pr": null,
       "basis": "owner_ruling",
-      "ruling": "Owner answer Q-t18-1 (nature_fix_text, 2026-11-29, Ranger ADR 0045): Barbed Quills' bleed 801472 stays Nature (SchoolMask 8); client text updates 'Physical damage' -> 'Nature damage'. Owner answer Q-r47-1 (live_calib, 2026-11-29, Ranger ADR 0046): the bleed total reads ${$801472o1+$RAP*0.045*4} (0.045 per tick on ranged attack power, 4 ticks).",
+      "ruling": "Owner answer Q-t18-1 (nature_fix_text, 2026-11-29, Ranger ADR 0045), Q-r47-1 (live_calib, Ranger ADR 0046), and q-15625 A (2026-12-15, Ranger ADR 0048): Barbed Quills' bleed 801472 stays Nature and reads ${(($801472d*1000/$801472t1)+1)*($801472m1+$801472ppl1+$RAP*0.045)} (avoiding unsupported $o1 inside ${...}).",
       "spell": 800077,
       "dbc_differs": "Description differs from Spell.dbc"
     }
@@ -3977,11 +3977,11 @@
     "note": "extend_ravage and extend_ravage_control ok/ok in both runs of the fix build (game_time_anchor, ADR 1389); effect_value 561161e0 #3 ok in c0b (2000).",
     "text_source": {
       "table": "coa_client_spell_description",
-      "file": "rev_20261129_04_ranger_client_texts.sql",
-      "commit": "6d9bb91c3d",
+      "file": "rev_20261215_03_ranger_client_texts_dot_formulas_15625.sql",
+      "commit": null,
       "pr": null,
       "basis": "owner_ruling",
-      "ruling": "Owner answer Q-t18-1 (nature_fix_text, 2026-11-29, Ranger ADR 0045): Barbed Quills' bleed 801472 stays Nature (SchoolMask 8); client text updates 'Physical damage' -> 'Nature damage'. Owner answer Q-r47-1 (live_calib, 2026-11-29, Ranger ADR 0046): the bleed total reads ${$801472o1+$RAP*0.045*4} (0.045 per tick on ranged attack power, 4 ticks).",
+      "ruling": "Owner answer Q-t18-1 (nature_fix_text, 2026-11-29, Ranger ADR 0045), Q-r47-1 (live_calib, Ranger ADR 0046), and q-15625 A (2026-12-15, Ranger ADR 0048): Barbed Quills' bleed 801472 stays Nature and reads ${(($801472d*1000/$801472t1)+1)*($801472m1+$801472ppl1+$RAP*0.045)} (avoiding unsupported $o1 inside ${...}).",
       "spell": 800077,
       "dbc_differs": "Description differs from Spell.dbc"
     }
@@ -4351,7 +4351,7 @@
   },
   {
     "spell": 800260,
-    "clause": "Ranged abilities fire a poisoned arrow, dealing ${$500104o1+$RAP*0.03*5} Nature damage over $500104d,",
+    "clause": "Ranged abilities fire a poisoned arrow, dealing ${($500104d*1000/$500104t1)*($500104m1+$500104ppl1+$RAP*0.03)} Nature damage over $500104d,",
     "labels": [
       "800260 effect_value #2",
       "800260 spell_duration 500104 #0",
@@ -4361,11 +4361,11 @@
     "kind": "claim",
     "text_source": {
       "table": "coa_client_spell_description",
-      "file": "rev_20261129_04_ranger_client_texts.sql",
-      "commit": "6d9bb91c3d",
+      "file": "rev_20261215_03_ranger_client_texts_dot_formulas_15625.sql",
+      "commit": null,
       "pr": null,
       "basis": "owner_ruling",
-      "ruling": "Owner ruling Q-rg-21 (calibrated on ranged attack power, 2026-11-29, Ranger ADR 0043): the poison total over the duration reads ${$500104o1+$RAP*0.03*5} (0.03 per tick on ranged attack power, 5 ticks); the Description is the Spell.dbc string with that one token replaced, not an alignment to the server.",
+      "ruling": "Owner ruling Q-rg-21 (calibrated on ranged attack power, Ranger ADR 0043) and q-15625 A (2026-12-15, Ranger ADR 0048): the poison total reads ${($500104d*1000/$500104t1)*($500104m1+$500104ppl1+$RAP*0.03)} (avoiding unsupported $o1 inside ${...}).",
       "spell": 800260,
       "dbc_differs": "Description differs from Spell.dbc"
     },
@@ -4391,11 +4391,11 @@
     "claim_index": 293,
     "text_source": {
       "table": "coa_client_spell_description",
-      "file": "rev_20261129_04_ranger_client_texts.sql",
-      "commit": "6d9bb91c3d",
+      "file": "rev_20261215_03_ranger_client_texts_dot_formulas_15625.sql",
+      "commit": null,
       "pr": null,
       "basis": "owner_ruling",
-      "ruling": "Owner ruling Q-rg-21 (calibrated on ranged attack power, 2026-11-29, Ranger ADR 0043): the poison total over the duration reads ${$500104o1+$RAP*0.03*5} (0.03 per tick on ranged attack power, 5 ticks); the Description is the Spell.dbc string with that one token replaced, not an alignment to the server.",
+      "ruling": "Owner ruling Q-rg-21 (calibrated on ranged attack power, Ranger ADR 0043) and q-15625 A (2026-12-15, Ranger ADR 0048): the poison total reads ${($500104d*1000/$500104t1)*($500104m1+$500104ppl1+$RAP*0.03)} (avoiding unsupported $o1 inside ${...}).",
       "spell": 800260,
       "dbc_differs": "Description differs from Spell.dbc"
     }
@@ -4413,11 +4413,11 @@
     "claim_index": 294,
     "text_source": {
       "table": "coa_client_spell_description",
-      "file": "rev_20261129_04_ranger_client_texts.sql",
-      "commit": "6d9bb91c3d",
+      "file": "rev_20261215_03_ranger_client_texts_dot_formulas_15625.sql",
+      "commit": null,
       "pr": null,
       "basis": "owner_ruling",
-      "ruling": "Owner ruling Q-rg-21 (calibrated on ranged attack power, 2026-11-29, Ranger ADR 0043): the poison total over the duration reads ${$500104o1+$RAP*0.03*5} (0.03 per tick on ranged attack power, 5 ticks); the Description is the Spell.dbc string with that one token replaced, not an alignment to the server.",
+      "ruling": "Owner ruling Q-rg-21 (calibrated on ranged attack power, Ranger ADR 0043) and q-15625 A (2026-12-15, Ranger ADR 0048): the poison total reads ${($500104d*1000/$500104t1)*($500104m1+$500104ppl1+$RAP*0.03)} (avoiding unsupported $o1 inside ${...}).",
       "spell": 800260,
       "dbc_differs": "Description differs from Spell.dbc"
     }
@@ -4439,11 +4439,11 @@
     ],
     "text_source": {
       "table": "coa_client_spell_description",
-      "file": "rev_20261129_04_ranger_client_texts.sql",
-      "commit": "6d9bb91c3d",
+      "file": "rev_20261215_03_ranger_client_texts_dot_formulas_15625.sql",
+      "commit": null,
       "pr": null,
       "basis": "owner_ruling",
-      "ruling": "Owner ruling Q-rg-21 (calibrated on ranged attack power, 2026-11-29, Ranger ADR 0043): the poison total over the duration reads ${$500104o1+$RAP*0.03*5} (0.03 per tick on ranged attack power, 5 ticks); the Description is the Spell.dbc string with that one token replaced, not an alignment to the server.",
+      "ruling": "Owner ruling Q-rg-21 (calibrated on ranged attack power, Ranger ADR 0043) and q-15625 A (2026-12-15, Ranger ADR 0048): the poison total reads ${($500104d*1000/$500104t1)*($500104m1+$500104ppl1+$RAP*0.03)} (avoiding unsupported $o1 inside ${...}).",
       "spell": 800260,
       "dbc_differs": "Description differs from Spell.dbc"
     }

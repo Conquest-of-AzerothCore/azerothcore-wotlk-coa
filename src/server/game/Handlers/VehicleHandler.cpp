@@ -157,6 +157,9 @@ void WorldSession::HandleEnterPlayerVehicle(WorldPacket& data)
         // Xinef:
         if (!_player->FindMap() || _player->FindMap()->IsBattleArena())
             return;
+        // CoA: the ride aura of a newcomer would replace the first passenger's on a full mount
+        if (!player->GetVehicleKit()->GetAvailableSeatCount())
+            return;
 
         _player->EnterVehicle(player);
     }

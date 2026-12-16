@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "name": "High-Risk refinery: the Pots of Firewater at Frostfire Hot Springs and Winterfall Village cure hides",
+  "contract": "Besides Timbermaw Post, a Pot of Firewater (395934, spell focus 1680) stands in the totem circle at Frostfire Hot Springs and in the one at Winterfall Village, Winterspring, each guarded by one Winterfall Brewer (997440). A level 60 High-Risk character next to either pot turns one Icecrusted Yeti Hide (1303746, spell 1979744) into one Firewater Cured Yeti Hide (1303719). 15 yards away the same use does nothing.",
+  "timeout_ms": 150000,
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    { "action": "wait", "ms": 1000 },
+    { "action": "set_health", "actor": "p", "value": 5000000, "maximum": 5000000 },
+    { "action": "set_aura", "actor": "p", "spell": 1004019, "stacks": 1 },
+    { "action": "add_item", "actor": "p", "item": 1303746, "count": 12 },
+    { "action": "teleport", "actor": "p", "map": 1, "x": 6836.3, "y": -2509.6, "z": 559.0 },
+    { "action": "wait", "ms": 1500 },
+    { "action": "set_phase", "label": "Join world phase 1, where the stations are spawned", "actor": "p", "value": 1 },
+    { "action": "wait", "ms": 2500 },
+    { "action": "use_item", "actor": "p", "item": 1303746, "spell": 1979744 },
+    { "action": "wait", "ms": 4000 },
+    { "action": "assert", "label": "CONTROL: no hide is cured 15 yards from the pot", "actor": "p", "metric": "item_count", "item": 1303719, "equals": 0 },
+    { "action": "teleport", "actor": "p", "map": 1, "x": 6838.2, "y": -2524.6, "z": 558.6 },
+    { "action": "wait", "ms": 1500 },
+    { "action": "set_phase", "label": "Join world phase 1, where the stations are spawned", "actor": "p", "value": 1 },
+    { "action": "wait", "ms": 2500 },
+    { "action": "assert", "label": "Frostfire Hot Springs: one pot is spawned", "actor": "p", "metric": "nearby_gameobject_count", "entry": 395934, "equals": 1, "within_ms": 3000 },
+    { "action": "assert", "label": "Frostfire Hot Springs: the pot stands in the middle of the stone ring", "actor": "p", "metric": "spawn_distance", "guid": 12101117, "spawn_type": "gameobject", "x": 6836.31, "y": -2524.607, "z": 558.467, "max": 0.05 },
+    { "action": "assert", "label": "Frostfire Hot Springs: the pot rests on the ground", "actor": "p", "metric": "spawn_ground_gap", "guid": 12101117, "spawn_type": "gameobject", "min": -0.2, "max": 0.2 },
+    { "action": "assert", "label": "Frostfire Hot Springs: one Winterfall Brewer guards it", "actor": "p", "metric": "nearby_creature_count", "entry": 997440, "equals": 1 },
+    { "action": "assert", "label": "Frostfire Hot Springs: the Brewer stands on the ground", "actor": "p", "metric": "spawn_ground_gap", "guid": 12101110, "spawn_type": "creature", "min": -0.2, "max": 0.2 },
+    { "action": "use_item", "actor": "p", "item": 1303746, "spell": 1979744 },
+    { "action": "assert", "label": "Frostfire Hot Springs: the hide is cured", "actor": "p", "metric": "item_count", "item": 1303719, "equals": 1, "within_ms": 8000 },
+    { "action": "teleport", "actor": "p", "map": 1, "x": 6864.5, "y": -5017.8, "z": 692.6 },
+    { "action": "wait", "ms": 1500 },
+    { "action": "set_phase", "label": "Join world phase 1, where the stations are spawned", "actor": "p", "value": 1 },
+    { "action": "wait", "ms": 2500 },
+    { "action": "assert", "label": "Winterfall Village: one pot is spawned", "actor": "p", "metric": "nearby_gameobject_count", "entry": 395934, "equals": 1, "within_ms": 3000 },
+    { "action": "assert", "label": "Winterfall Village: the pot rests on the ground", "actor": "p", "metric": "spawn_ground_gap", "guid": 12101118, "spawn_type": "gameobject", "min": -0.2, "max": 0.2 },
+    { "action": "assert", "label": "Winterfall Village: one Winterfall Brewer guards it", "actor": "p", "metric": "nearby_creature_count", "entry": 997440, "equals": 1 },
+    { "action": "assert", "label": "Winterfall Village: the Brewer stands on the ground", "actor": "p", "metric": "spawn_ground_gap", "guid": 12101111, "spawn_type": "creature", "min": -0.2, "max": 0.2 },
+    { "action": "use_item", "actor": "p", "item": 1303746, "spell": 1979744 },
+    { "action": "assert", "label": "Winterfall Village: the hide is cured", "actor": "p", "metric": "item_count", "item": 1303719, "equals": 2, "within_ms": 8000 }
+  ]
+}

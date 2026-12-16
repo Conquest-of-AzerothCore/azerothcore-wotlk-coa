@@ -1,4 +1,5 @@
 /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
+#include "AscensionClassMechanics.h"
 #include "CellImpl.h"
 #include "GridNotifiers.h"
 #include "GridNotifiersImpl.h"
@@ -343,9 +344,11 @@ public:
     bool CanPrepare(Spell* spell, SpellCastTargets const*, AuraEffect const*) override
     {
         Player* player = spell->GetCaster() ? spell->GetCaster()->ToPlayer() : nullptr;
-        if (!player || player->getClass() != CLASS_RANGER || spell->IsTriggered() ||
-            !spell->GetSpellInfo()->IsBreakingStealth() || !player->HasAura(WoodlandStalker) ||
-            !player->HasAura(Elude))
+        if (!player || player->getClass() != CLASS_RANGER || spell->IsTriggered())
+            return true;
+        bool const breaksStealth = spell->GetSpellInfo()->IsBreakingStealth() ||
+            IsRangerPrecisionShot(spell->GetSpellInfo()->Id);
+        if (!breaksStealth || !player->HasAura(WoodlandStalker) || !player->HasAura(Elude))
             return true;
         if (AuraEffect const* eludeCritical = player->GetAuraEffect(EludeCriticalStrike, EFFECT_1))
             if (eludeCritical->GetAmount() > 0)

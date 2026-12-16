@@ -1,5 +1,6 @@
 /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
 #include "AscensionCreaturePreset.h"
+#include "AscensionTransformMounts.h"
 #include "ObjectMgr.h"
 #include "Player.h"
 #include "ScriptMgr.h"
@@ -96,7 +97,7 @@ public:
     void OnDisplayIdChange(Unit* unit, uint32 displayId) override
     {
         Player* player = unit->ToPlayer();
-        if (!player)
+        if (!player || AscensionTransformMounts::IsWorn(player))
             return;
 
         CreatureDisplayPreset const* preset = sAscensionPresets->GetActivePresetOverride(player->GetGUID());
