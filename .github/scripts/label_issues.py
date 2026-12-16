@@ -182,12 +182,20 @@ SCOPE_LABELS = {
 }
 
 
+PVP_ARENA_PATTERN = (
+    r"\bpvp\b"
+    r"|\b(?:solo|2v2|3v3|5v5|rated|skirmish|pvp)\s+arena\b"
+    r"|\barena\s+(?:solo\s+queue|queue|teams?|match(?:es|making)?|rating|points|season|"
+    r"dampening|skirmish|bracket|vendor|npc|master|pvp)\b"
+)
+
+
 TITLE_PATTERNS = {
     "Dungeon": r"\bdungeons?\b",
     "Raid": r"\braids?\b",
     "Worldforged": r"\bworldforged\b|\bwf\b",
     "Battleground": r"\bbattlegrounds?\b",
-    "PvP": r"\bpvp\b|\barena\b",
+    "PvP": PVP_ARENA_PATTERN,
     "Crash Fix": (
         r"\b(?:client|server|game|realm|worldserver|instant|core)\s+crash"
         r"|\bcrash(?:es|ed|ing)?\s+(?:the\s+|my\s+)?(?:client|server|game|realm|worldserver|wow)\b"
@@ -207,7 +215,7 @@ DESCRIPTION_PATTERNS = {
     "Battleground": (
         r"\bbattlegrounds?\b|\bwarsong\s+gulch\b|\barathi\s+basin\b|\balterac\s+valley\b|\beye\s+of\s+the\s+storm\b"
     ),
-    "PvP": r"\bpvp\b|\barena\b",
+    "PvP": PVP_ARENA_PATTERN,
     "WarcraftReborn": (
         r"\bwarcraft\s*reborn\b"
         r"|\breborn\s+(?:warrior|paladin|hunter|rogue|priest|death\s+knight|shaman|mage|warlock|druid)s?\b"

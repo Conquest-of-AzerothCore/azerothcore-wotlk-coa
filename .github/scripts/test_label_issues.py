@@ -229,6 +229,12 @@ class LabelIssuesTests(unittest.TestCase):
              ["Worldforged"]),
             ({"title": "fix(CoA/Battleground): fix WSG gate", "pull_request": {"url": "fixture"}}, ["Battleground"]),
             ({"title": "fix(CoA/PvP): arena dampening timer", "pull_request": {"url": "fixture"}}, ["PvP"]),
+            ({"title": "fix(CoA/Raid): restrict Mandokir targeting to the arena circle",
+              "pull_request": {"url": "fixture"}}, ["Raid"]),
+            ({"title": "Boss leaves the arena floor",
+              "body": "#### Dungeon\nThe boss runs outside the arena circle.\n\nLocation: 1 2 3 0"}, ["Dungeon"]),
+            ({"title": "2v2 Arena rating not updating"}, ["PvP"]),
+            ({"title": "[Arena] Dampening stuck"}, ["PvP"]),
             ({"title": "fix(Core): adjust timers", "body": "Tested in arena battleground and worldforged.",
               "pull_request": {"url": "fixture"}}, []),
         ):
