@@ -14,6 +14,7 @@
 #include "SpellScript.h"
 #include <algorithm>
 #include <cmath>
+#include <iterator>
 #include <utility>
 
 namespace
@@ -43,7 +44,8 @@ enum WitchHunterCastSpells
     SPELL_SHADOWSTORM_LEECH = 520794,
     SPELL_SMITE_EVIL_WICKEDNESS = 802844,
     SPELL_COLLECT_BOUNTY = 504687,
-    SPELL_PAVISE_EFFECT = 1108180
+    SPELL_PAVISE_EFFECT = 1108180,
+    SPELL_TWILIGHT_FRENZY_DAMAGE = 805752
 };
 
 enum WitchHunterHounds
@@ -310,6 +312,17 @@ class witch_hunter_casts : public AllSpellScript
   public:
     witch_hunter_casts() : AllSpellScript("witch_hunter_casts") {}
 
+    bool CanPrepare(Spell* spell, SpellCastTargets const*, AuraEffect const*) override
+    {
+        SpellInfo const* info = spell->GetSpellInfo();
+        if (!info || info->Id != SPELL_TWILIGHT_FRENZY_DAMAGE)
+            return true;
+        if (Player* player = Owner(spell->GetCaster()))
+            if (player->InBattleground() || player->InArena())
+                spell->SetSpellValue(SPELLVALUE_MAX_TARGETS, 8);
+        return true;
+    }
+
     void OnSpellCritChance(Spell* spell, Unit* target, float& chance) override
     {
         Unit* striker = spell->GetCaster();
@@ -342,8 +355,15 @@ class witch_hunter_casts : public AllSpellScript
             return;
 
         if (info->Id == SPELL_WITCHBANE_SHOT && Family(channel, 1, 4194304) &&
-            player->HasAura(SPELL_ARBALEST_MASTERY))
-            Cast(player, player, SPELL_ARBALEST_MASTERY_PROGRESS);
+            player->HasAura(SPELL_ARBALEST_MASTERY) && player->IsAlive())
+        {
+            Unit* victim = spell->m_targets.GetUnitTarget();
+            if (victim && !victim->IsCharmedOwnedByPlayerOrPlayer())
+                player->CastCustomSpell(SPELL_ARBALEST_MASTERY_PROGRESS, SPELLVALUE_AURA_DURATION, 4000, player,
+                                        true);
+            else
+                Cast(player, player, SPELL_ARBALEST_MASTERY_PROGRESS);
+        }
         if (info->Id == SPELL_SIXFOLD_SHOT_DAMAGE && channel->Id == SPELL_SIXFOLD_SHOT)
             Cast(player, player, SPELL_SIXFOLD_SHOT_ENERGIZE);
     }
@@ -352,6 +372,17 @@ class witch_hunter_casts : public AllSpellScript
     {
         PaviseDeflectFromBehind(spell, info);
         WitchblightMiss(spell, caster, info);
+        if (caster && info->Id == SPELL_TWILIGHT_FRENZY_DAMAGE)
+        {
+            std::list<TargetInfo>* targets = spell->GetUniqueTargetInfo();
+            if (targets && targets->size() > 8 &&
+                std::any_of(targets->begin(), targets->end(), [caster](TargetInfo const& targetInfo)
+                {
+                    Unit* target = ObjectAccessor::GetUnit(*caster, targetInfo.targetGUID);
+                    return target && target->IsCharmedOwnedByPlayerOrPlayer();
+                }))
+                targets->erase(std::next(targets->begin(), 8), targets->end());
+        }
         Player* player = Owner(caster);
         if (!player || spell->IsTriggered())
             return;
@@ -360,8 +391,11 @@ class witch_hunter_casts : public AllSpellScript
             uint32 extra = player->GetPower(POWER_RAGE);
             spell->SetScriptExtraPowerSpent(extra);
             player->ModifyPower(POWER_RAGE, -int32(extra));
-            spell->SetSpellValue(SPELLVALUE_BASE_POINT1, info->Effects[EFFECT_1].BasePoints + 1 +
-                                                             int32((extra / 10) * player->GetLevel() * 0.5f));
+            int32 bonus = info->Effects[EFFECT_1].BasePoints + 1 + int32((extra / 10) * player->GetLevel() * 0.5f);
+            Unit* target = spell->m_targets.GetUnitTarget();
+            if (extra > 0 && target && !target->IsCharmedOwnedByPlayerOrPlayer())
+                bonus += int32((extra / 10) * player->GetTotalAttackPowerValue(RANGED_ATTACK) * 0.015f);
+            spell->SetSpellValue(SPELLVALUE_BASE_POINT1, bonus);
         }
     }
 
