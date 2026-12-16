@@ -1,15 +1,16 @@
 {
   "schema": 1,
-  "name": "Class buffs: the newest buff of a stat category replaces another class's buff on the same target",
+  "name": "Class buffs: the stronger or equal buff of a stat category replaces another class's buff on the same target",
   "contract": [
     "Brutal Shout 300886 (Barbarian, +77 Agility to the party) and Inquisitor's Edict 707355 (Witch Hunter, +77",
-    "Agility to one ally) are different classes' versions of one Agility buff. Ascension combat logs",
-    "from 2026-05 to 2026-08 show the newest buff of such a category replacing the previous",
-    "one whoever cast it, also when it is weaker. spell_group 2110001 (rule 1, SPELL_GROUP_STACK_RULE_EXCLUSIVE)",
-    "holds the Agility buffs, so on a grouped warrior ally each cast replaces the other and Agility rises by",
-    "77, not 154. Knight's Edict 523485 belongs to the armor and all attributes category and coexists with",
-    "Brutal Shout. Rank 1 Inquisitor's Edict 706741 (+3 Agility) from a third caster still replaces rank 6",
-    "Brutal Shout, because the rule is EXCLUSIVE, not EXCLUSIVE_HIGHEST."
+    "Agility to one ally) are different classes' versions of one Agility buff. spell_group 2110001 holds the",
+    "Agility buffs with stack rule 5 (SPELL_GROUP_STACK_RULE_EXCLUSIVE_STRONGEST). Owner ruling, 2026-12-15",
+    "(#15288, ADR 1709): a weaker buff of a category is refused while the target holds a stronger one ('A more",
+    "powerful spell is already active'); owner ruling, 2026-12-16 (Q2): at equal strength the newest replaces. So",
+    "on a grouped warrior ally each +77 cast replaces the other and Agility rises by 77, not 154. Knight's Edict",
+    "523485 belongs to the armor and all attributes category and coexists with Brutal Shout. Rank 1 Inquisitor's",
+    "Edict 706741 (+3 Agility) from a third caster is refused with SPELL_FAILED_AURA_BOUNCED (9): rank 6 Brutal",
+    "Shout and Knight's Edict stay."
   ],
   "timeout_ms": 90000,
   "players": [
@@ -238,21 +239,39 @@
     },
     {
       "action": "assert",
-      "label": "The weaker rank 1 Edict lands",
-      "actor": "ally",
-      "metric": "aura",
+      "label": "DISCRIMINATING: the weaker rank 1 Edict is refused with SPELL_FAILED_AURA_BOUNCED (9)",
+      "actor": "low_rank",
+      "metric": "cast_failure",
       "spell": 706741,
-      "caster": "low_rank",
-      "equals": 1,
+      "equals": 9,
       "within_ms": 2000
     },
     {
       "action": "assert",
-      "label": "The newest Agility buff replaced rank 6 Brutal Shout",
+      "label": "DISCRIMINATING: the rank 1 Edict is not on the ally",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 706741,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the stronger rank 6 Brutal Shout stays",
       "actor": "ally",
       "metric": "aura",
       "spell": 300886,
-      "equals": 0
+      "caster": "barbarian",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "Agility is still +77",
+      "actor": "ally",
+      "metric": "stat",
+      "stat": 1,
+      "relative_to": "agility_alone",
+      "min": 70,
+      "max": 85
     },
     {
       "action": "assert",

@@ -1,0 +1,408 @@
+{
+  "schema": 1,
+  "name": "Class buffs: a weaker buff of a category is refused while the target holds a stronger one (#15288)",
+  "contract": [
+    "#15288: a Runemaster's Etching of the Dextrous was replaced by another class's weaker Agility buff. Owner",
+    "ruling, 2026-12-15 (ADR 1709): a weaker class buff of a category is refused while the target holds a stronger",
+    "one, with SPELL_FAILED_AURA_BOUNCED (9, 'A more powerful spell is already active'), and nothing is spent.",
+    "Owner ruling, 2026-12-16: the same rule holds for two casters of one class (Q1) and an equal buff replaces the",
+    "older one (Q2). The categories and the Edict, Etching and Toxic Pheromones pair groups carry stack rule 5",
+    "(SPELL_GROUP_STACK_RULE_EXCLUSIVE_STRONGEST). Spell.dbc amounts (BasePoints + 1): Etching of the Dextrous rank",
+    "3 561239 +36 Agility (rank 1 561237 +10, Greater 561241 +77; spell_group 2110001, pair group 1042), Illidari",
+    "Intuition 800212 +20 Agility (Felsworn, 15 energy), Devotion of Dawn rank 6 572389 +232 and rank 3 572386 +85",
+    "attack power (Sun Cleric chain 572384, decided by 2110003 alone). Expected: the Felsworn's weaker buff on an",
+    "ally holding the Etching is refused, the Etching and the Agility stay and no energy is spent; on a second ally",
+    "the stronger Etching replaces Illidari Intuition; a second Runemaster's rank 1 Etching is refused on an ally",
+    "holding the first Runemaster's Greater Etching; a second Sun Cleric's rank 3 Devotion of Dawn is refused on",
+    "rank 6, and the same rank 6 from the second Sun Cleric replaces the first one's."
+  ],
+  "timeout_ms": 120000,
+  "players": [
+    {
+      "id": "runemaster",
+      "race": 1,
+      "class": 32,
+      "level": 60
+    },
+    {
+      "id": "runemaster2",
+      "race": 1,
+      "class": 32,
+      "level": 60
+    },
+    {
+      "id": "felsworn",
+      "race": 1,
+      "class": 14,
+      "level": 60
+    },
+    {
+      "id": "sun_cleric",
+      "race": 1,
+      "class": 27,
+      "level": 60
+    },
+    {
+      "id": "sun_cleric2",
+      "race": 1,
+      "class": 27,
+      "level": 60
+    },
+    {
+      "id": "ally",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "ally2",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "ally3",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "location": {
+    "map": 0,
+    "x": -8949.95,
+    "y": -132.493,
+    "z": 83.5312,
+    "o": 0
+  },
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let level scaling settle",
+      "ms": 5000
+    },
+    {
+      "action": "learn",
+      "actor": "runemaster",
+      "spell": 561239
+    },
+    {
+      "action": "learn",
+      "actor": "runemaster2",
+      "spell": 561237
+    },
+    {
+      "action": "learn",
+      "actor": "felsworn",
+      "spell": 800212
+    },
+    {
+      "action": "learn",
+      "actor": "sun_cleric",
+      "spell": 572389
+    },
+    {
+      "action": "learn",
+      "actor": "sun_cleric2",
+      "spell": 572386
+    },
+    {
+      "action": "learn",
+      "actor": "sun_cleric2",
+      "spell": 572389
+    },
+    {
+      "action": "snapshot",
+      "actor": "ally",
+      "metric": "stat",
+      "stat": 1,
+      "save_as": "agility_alone"
+    },
+    {
+      "action": "cast",
+      "label": "Etching of the Dextrous rank 3 on the ally (the reporter's buff)",
+      "actor": "runemaster",
+      "spell": 561239,
+      "target": "ally"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the ally carries the Etching",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 561239,
+      "caster": "runemaster",
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Etching adds more Agility than Illidari Intuition's 20 (Spell.dbc 36)",
+      "actor": "ally",
+      "metric": "stat",
+      "stat": 1,
+      "relative_to": "agility_alone",
+      "min": 21,
+      "max": 80
+    },
+    {
+      "action": "snapshot",
+      "actor": "ally",
+      "metric": "stat",
+      "stat": 1,
+      "save_as": "agility_etched"
+    },
+    {
+      "action": "set_power",
+      "actor": "felsworn",
+      "power": 3,
+      "value": 100
+    },
+    {
+      "action": "snapshot",
+      "actor": "felsworn",
+      "metric": "power",
+      "power": 3,
+      "save_as": "felsworn_energy"
+    },
+    {
+      "action": "cast",
+      "label": "Illidari Intuition (+20) on the ally holding the +36 Etching",
+      "actor": "felsworn",
+      "spell": 800212,
+      "target": "ally"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the weaker buff is refused with SPELL_FAILED_AURA_BOUNCED (9)",
+      "actor": "felsworn",
+      "metric": "cast_failure",
+      "spell": 800212,
+      "equals": 9,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Illidari Intuition is not on the ally",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 800212,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the stronger Etching stays",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 561239,
+      "caster": "runemaster",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the ally's Agility is unchanged",
+      "actor": "ally",
+      "metric": "stat",
+      "stat": 1,
+      "relative_to": "agility_etched",
+      "min": -0.5,
+      "max": 0.5
+    },
+    {
+      "action": "assert",
+      "label": "The refused cast spends no energy",
+      "actor": "felsworn",
+      "metric": "power",
+      "power": 3,
+      "relative_to": "felsworn_energy",
+      "min": -1
+    },
+    {
+      "action": "cast",
+      "label": "CONTROL: Illidari Intuition on a second ally",
+      "actor": "felsworn",
+      "spell": 800212,
+      "target": "ally2"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the second ally carries Illidari Intuition",
+      "actor": "ally2",
+      "metric": "aura",
+      "spell": 800212,
+      "caster": "felsworn",
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "wait",
+      "label": "Let the global cooldown end",
+      "ms": 1600
+    },
+    {
+      "action": "cast",
+      "label": "CONTROL: the stronger Etching on the second ally",
+      "actor": "runemaster",
+      "spell": 561239,
+      "target": "ally2"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the stronger Etching is not refused",
+      "actor": "runemaster",
+      "metric": "cast_failure",
+      "spell": 561239,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the second ally carries the Etching",
+      "actor": "ally2",
+      "metric": "aura",
+      "spell": 561239,
+      "caster": "runemaster",
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the stronger Etching replaced Illidari Intuition",
+      "actor": "ally2",
+      "metric": "aura",
+      "spell": 800212,
+      "equals": 0,
+      "within_ms": 1000
+    },
+    {
+      "action": "set_aura",
+      "actor": "ally3",
+      "spell": 561241,
+      "stacks": 1,
+      "caster": "runemaster"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the third ally carries the first Runemaster's Greater Etching",
+      "actor": "ally3",
+      "metric": "aura",
+      "spell": 561241,
+      "caster": "runemaster",
+      "equals": 1,
+      "within_ms": 1000
+    },
+    {
+      "action": "cast",
+      "label": "A second Runemaster's rank 1 Etching (+10) on the Greater Etching (+77)",
+      "actor": "runemaster2",
+      "spell": 561237,
+      "target": "ally3"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING (Q1): the same class's weaker Etching is refused with SPELL_FAILED_AURA_BOUNCED (9)",
+      "actor": "runemaster2",
+      "metric": "cast_failure",
+      "spell": 561237,
+      "equals": 9,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING (Q1): the rank 1 Etching is not on the third ally",
+      "actor": "ally3",
+      "metric": "aura",
+      "spell": 561237,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING (Q1): the Greater Etching stays",
+      "actor": "ally3",
+      "metric": "aura",
+      "spell": 561241,
+      "caster": "runemaster",
+      "equals": 1
+    },
+    {
+      "action": "cast",
+      "label": "Devotion of Dawn rank 6 (+232) on the second ally",
+      "actor": "sun_cleric",
+      "spell": 572389,
+      "target": "ally2"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the second ally carries rank 6",
+      "actor": "ally2",
+      "metric": "aura",
+      "spell": 572389,
+      "caster": "sun_cleric",
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "cast",
+      "label": "A second Sun Cleric's rank 3 (+85) on rank 6",
+      "actor": "sun_cleric2",
+      "spell": 572386,
+      "target": "ally2"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the lower rank from another caster is refused with SPELL_FAILED_AURA_BOUNCED (9)",
+      "actor": "sun_cleric2",
+      "metric": "cast_failure",
+      "spell": 572386,
+      "equals": 9,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: rank 3 is not on the second ally",
+      "actor": "ally2",
+      "metric": "aura",
+      "spell": 572386,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the first Sun Cleric's rank 6 stays",
+      "actor": "ally2",
+      "metric": "aura",
+      "spell": 572389,
+      "caster": "sun_cleric",
+      "equals": 1
+    },
+    {
+      "action": "wait",
+      "label": "Let the global cooldown end",
+      "ms": 1600
+    },
+    {
+      "action": "cast",
+      "label": "The second Sun Cleric's equal rank 6",
+      "actor": "sun_cleric2",
+      "spell": 572389,
+      "target": "ally2"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING (Q2): the equal rank 6 lands",
+      "actor": "ally2",
+      "metric": "aura",
+      "spell": 572389,
+      "caster": "sun_cleric2",
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING (Q2): it replaced the first Sun Cleric's rank 6",
+      "actor": "ally2",
+      "metric": "aura",
+      "spell": 572389,
+      "caster": "sun_cleric",
+      "equals": 0,
+      "within_ms": 1000
+    }
+  ]
+}

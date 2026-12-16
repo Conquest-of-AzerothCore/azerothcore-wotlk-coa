@@ -683,6 +683,21 @@ void Aura::UpdateTargetMap(Unit* caster, bool apply)
                         }
                     }
                 }
+                // CoA: the owner who swapped this area aura for a buff of his own under the strongest rule keeps it.
+                else if (IsArea())
+                {
+                    for (auto const& applied : itr->first->GetAppliedAuras())
+                    {
+                        Aura const* aura = applied.second->GetBase();
+                        if (aura != this && aura->GetOwner() == GetOwner() &&
+                            sSpellMgr->CheckSpellGroupStackRules(GetSpellInfo(), aura->GetSpellInfo()) ==
+                                SPELL_GROUP_STACK_RULE_EXCLUSIVE_STRONGEST && !CanStackWith(aura))
+                        {
+                            addUnit = false;
+                            break;
+                        }
+                    }
+                }
             }
         }
         if (!addUnit)
@@ -2125,6 +2140,7 @@ bool Aura::CanStackWith(Aura const* existingAura) const
     {
         case SPELL_GROUP_STACK_RULE_EXCLUSIVE:
         case SPELL_GROUP_STACK_RULE_EXCLUSIVE_HIGHEST: // if it reaches this point, existing aura is lower/equal
+        case SPELL_GROUP_STACK_RULE_EXCLUSIVE_STRONGEST:
             return false;
         case SPELL_GROUP_STACK_RULE_EXCLUSIVE_FROM_SAME_CASTER:
             if (sameCaster)

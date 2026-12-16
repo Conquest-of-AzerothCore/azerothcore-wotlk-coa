@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "name": "Gift of Fervor and Gift of Zeal (and their raid versions) overwrite each other (#4449)",
- "contract": "Gift of Fervor 572629, Greater Gift of Fervor 572630, Gift of Zeal 706634 and Greater Gift of Zeal 680306 share spell_group 1160 with an exclusive stack rule: casting a later one removes any earlier one already held, so a Templar never carries more than one of the four at once.",
+ "contract": "Gift of Fervor 572629, Greater Gift of Fervor 572630, Gift of Zeal 706634 and Greater Gift of Zeal 680306 share spell_group 1160 (stack rule 2, one per Templar): a Gift of the other kind replaces the earlier one, so a Templar never carries more than one of the four at once. Owner ruling, 2026-12-16 (#15288, ADR 1709, OQ1): within one kind the category's strongest rule decides (subgroups 2110746 Gift of Zeal and 2110747 Gift of Fervor, categories 2110001 Agility and 2110006 all stats percent): Greater Gift of Fervor (+10%) replaces the equal Gift of Fervor (+10%), Greater Gift of Zeal (+77 Agility, Spell.dbc BasePoints + 1) replaces Gift of Zeal rank 1 (+3), and Gift of Zeal cast afterwards is refused with SPELL_FAILED_AURA_BOUNCED (9) while the Templar holds his own stronger Greater Gift of Zeal.",
  "timeout_ms": 90000,
  "players": [
   { "id": "templar", "race": 1, "class": 19, "level": 80 }
@@ -25,6 +25,11 @@
   { "action": "wait", "label": "Global cooldown", "ms": 1600 },
   { "action": "cast", "actor": "templar", "spell": 680306, "target": "templar" },
   { "action": "assert", "label": "Greater Gift of Zeal applies", "actor": "templar", "metric": "aura", "spell": 680306, "equals": 1, "within_ms": 2000 },
-  { "action": "assert", "label": "Gift of Zeal is overwritten, not stacked", "actor": "templar", "metric": "aura", "spell": 706634, "equals": 0 }
+  { "action": "assert", "label": "Gift of Zeal is overwritten, not stacked", "actor": "templar", "metric": "aura", "spell": 706634, "equals": 0 },
+  { "action": "wait", "label": "Global cooldown", "ms": 1600 },
+  { "action": "cast", "actor": "templar", "spell": 706634, "target": "templar" },
+  { "action": "assert", "label": "DISCRIMINATING (OQ1): the weaker Gift of Zeal is refused on the Templar's own Greater Gift of Zeal (9)", "actor": "templar", "metric": "cast_failure", "spell": 706634, "equals": 9, "within_ms": 2000 },
+  { "action": "assert", "label": "DISCRIMINATING (OQ1): Greater Gift of Zeal stays", "actor": "templar", "metric": "aura", "spell": 680306, "equals": 1 },
+  { "action": "assert", "label": "Gift of Zeal is not back", "actor": "templar", "metric": "aura", "spell": 706634, "equals": 0 }
  ]
 }

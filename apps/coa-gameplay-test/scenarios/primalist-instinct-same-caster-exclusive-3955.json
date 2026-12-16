@@ -3,7 +3,14 @@
   "name": "Primalist Instincts are exclusive per caster, including Greater variants (#3955)",
   "contract": [
     "The active Grove and Primal Instinct descriptions permit one Instinct per Primalist on each recipient. The rule applies to their raid-wide Greater versions too, while preserving Instincts supplied by another Primalist.",
-    "Normal single-target and grouped Greater casts exercise replacement in both directions. Highest current single-target ranks are used to avoid rank replacement hiding the conflict."
+    "Normal single-target and grouped Greater casts exercise replacement in both directions. Highest current single-target ranks are used to avoid rank replacement hiding the conflict.",
+    "Owner ruling, 2026-12-16 (#15288, ADR 1709, OQ1 option B): within one kind the category's strongest rule",
+    "decides, two Primalists included. Grove and Greater Grove Instinct share subgroup 2110751 and category 2113013",
+    "(Spell.dbc mana per 5 s: Grove rank 7 572816 41, Greater Grove 572817 33); Primal and Greater Primal Instinct",
+    "share subgroup 2110752 and category 2110003 (+232 attack power each). The other Primalist's stronger Grove",
+    "Instinct makes the group Greater Grove skip that ally, and an equal Primal or Greater Primal Instinct replaces",
+    "the other Primalist's one, so an ally never carries two Instincts of one kind. Instincts of different kinds from",
+    "two Primalists still coexist (stack rule 2 group 103955)."
   ],
   "timeout_ms": 90000,
   "players": [
@@ -159,7 +166,8 @@
     },
     {
       "action": "assert",
-      "actor": "ally",
+      "label": "SETUP: the first Primalist's Greater Grove Instinct reaches the party",
+      "actor": "two",
       "metric": "aura",
       "spell": 572817,
       "caster": "one",
@@ -168,19 +176,29 @@
     },
     {
       "action": "assert",
+      "label": "DISCRIMINATING (OQ1): Greater Grove (+33) skips the ally holding the other's Grove Instinct (+41)",
       "actor": "ally",
       "metric": "aura",
-      "spell": 573349,
+      "spell": 572817,
       "caster": "one",
-      "equals": 0,
-      "label": "Greater Grove also replaces the same caster's Primal Instinct"
+      "equals": 0
     },
     {
       "action": "assert",
+      "label": "DISCRIMINATING (OQ1): the other Primalist's stronger Grove Instinct stays",
       "actor": "ally",
       "metric": "aura",
       "spell": 572816,
       "caster": "two",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The skipped Greater Grove leaves the first Primalist's Primal Instinct on that ally",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 573349,
+      "caster": "one",
       "equals": 1
     },
     {
@@ -199,12 +217,59 @@
     },
     {
       "action": "assert",
+      "label": "Greater Primal also replaces the same caster's Grove Instinct",
       "actor": "ally",
       "metric": "aura",
       "spell": 572816,
       "caster": "two",
-      "equals": 0,
-      "label": "Greater Primal also replaces the same caster's Grove Instinct"
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING (OQ1, Q2): the other's equal Greater Primal (+232) replaces Primal Instinct",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 573349,
+      "caster": "one",
+      "equals": 0
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "cast",
+      "actor": "one",
+      "spell": 573349,
+      "target": "ally"
+    },
+    {
+      "action": "assert",
+      "label": "The equal Primal Instinct lands",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 573349,
+      "caster": "one",
+      "equals": 1,
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING (OQ1, Q2): it replaces the other Primalist's Greater Primal Instinct",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 680310,
+      "caster": "two",
+      "equals": 0
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "cast",
+      "actor": "one",
+      "spell": 572817
     },
     {
       "action": "assert",
@@ -213,7 +278,43 @@
       "spell": 572817,
       "caster": "one",
       "equals": 1,
-      "label": "Cross-caster Greater Instincts remain valid"
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "Greater Grove also replaces the same caster's Primal Instinct",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 573349,
+      "caster": "one",
+      "equals": 0
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "cast",
+      "actor": "two",
+      "spell": 680310
+    },
+    {
+      "action": "assert",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 680310,
+      "caster": "two",
+      "equals": 1,
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "Cross-caster Greater Instincts of different kinds remain valid",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 572817,
+      "caster": "one",
+      "equals": 1
     }
   ]
 }

@@ -1,0 +1,278 @@
+{
+  "schema": 1,
+  "name": "Barbarian: Uniting Voice crits extend the group's aura while the Barbarian holds Horn of Alacrity (#15288)",
+  "contract": [
+    "Owner ruling, 2026-12-16 (#15288, ADR 1709, card Q4-rm-2 option B): the Uniting Voice talent keeps extending",
+    "Uniting Voice for the group even while the Barbarian himself holds Horn of Alacrity. Spell.dbc: Uniting Voice",
+    "560946 is an APPLY_AREA_AURA_RAID of +5% melee and +5% spell haste for 20 s (SpellDuration 18); Horn of Alacrity",
+    "806360 a per-target buff of the same +5% / +5% for 30 s (SpellDuration 9); their only common group is 2113008,",
+    "stack rule 5, so the newer equal Horn swaps the owner only (OQ2): the Barbarian holds Horn and no application of",
+    "his Uniting Voice, the party member keeps it. Talent 705162: \"Critical strikes extend the duration of the buff",
+    "by $/1000;573259s1 sec\"; 573259 Effect[0] BasePoints 999 = 1000 ms; AscensionBarbarianEvents.cpp calls",
+    "Extend(owner, 560946, 1000) with no cap on an outgoing critical damage proc (spell_proc HitMask 2). The member's",
+    "application shares the owner's Aura, so its remaining duration shows the extension. The crit is forced: 100000",
+    "melee crit rating and one Whirling Advance 504915 (melee damage class) on a single enemy, its crit asserted, no",
+    "auto-attack landing. Control: the same crit before the talent is learned does not extend Uniting Voice (the",
+    "remaining duration only runs down). Discriminating: with the talent, one crit extends it by 1000 ms."
+  ],
+  "timeout_ms": 90000,
+  "location": {
+    "map": 0,
+    "x": -9617.06,
+    "y": -288.949,
+    "z": 57.3053,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "b",
+      "race": 1,
+      "class": 12,
+      "level": 60,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000,
+      "melee_crit_rating": 100000
+    },
+    {
+      "id": "ally",
+      "race": 1,
+      "class": 12,
+      "level": 60
+    },
+    {
+      "id": "ranger",
+      "race": 1,
+      "class": 21,
+      "level": 60
+    }
+  ],
+  "creatures": [
+    {
+      "id": "e1",
+      "owner": "b",
+      "entry": 1601,
+      "level": 60,
+      "health": 500000,
+      "distance": 3,
+      "stationary": true
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let spawn AI settle",
+      "ms": 3000
+    },
+    {
+      "action": "group",
+      "actor": "b",
+      "target": "ally"
+    },
+    {
+      "action": "learn",
+      "actor": "b",
+      "spell": 504915
+    },
+    {
+      "action": "set_power",
+      "actor": "b",
+      "power": 3,
+      "value": 100
+    },
+    {
+      "action": "set_aura",
+      "label": "The Barbarian's Uniting Voice (area aura, +5% haste)",
+      "actor": "b",
+      "spell": 560946,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Uniting Voice reaches the party member",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 560946,
+      "caster": "b",
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "set_aura",
+      "label": "The Ranger gives the Barbarian Horn of Alacrity (equal +5% haste)",
+      "actor": "b",
+      "spell": 806360,
+      "stacks": 1,
+      "caster": "ranger"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Barbarian holds Horn of Alacrity",
+      "actor": "b",
+      "metric": "aura",
+      "spell": 806360,
+      "caster": "ranger",
+      "equals": 1,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Barbarian holds no Uniting Voice application (the owner swapped)",
+      "actor": "b",
+      "metric": "aura",
+      "spell": 560946,
+      "caster": "b",
+      "equals": 0,
+      "within_ms": 1000
+    },
+    {
+      "action": "wait",
+      "label": "Let Uniting Voice run two target updates",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the party member keeps Uniting Voice",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 560946,
+      "caster": "b",
+      "equals": 1
+    },
+    {
+      "action": "snapshot",
+      "actor": "ally",
+      "metric": "aura_duration_ms",
+      "spell": 560946,
+      "caster": "b",
+      "save_as": "no_talent_before"
+    },
+    {
+      "action": "cast",
+      "actor": "b",
+      "spell": 504915,
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Whirling Advance critically hits the single enemy (no talent)",
+      "actor": "b",
+      "metric": "spell_damage_count",
+      "spell": 504915,
+      "critical": true,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: no auto-attack lands (no other crit source)",
+      "actor": "b",
+      "metric": "melee_attack_count",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: without the talent the crit does not extend Uniting Voice on the member",
+      "actor": "ally",
+      "metric": "aura_duration_ms",
+      "spell": 560946,
+      "caster": "b",
+      "relative_to": "no_talent_before",
+      "min": -6000,
+      "max": 0
+    },
+    {
+      "action": "learn",
+      "actor": "b",
+      "spell": 705162
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Uniting Voice talent is on the Barbarian",
+      "actor": "b",
+      "metric": "aura",
+      "spell": 705162,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "teleport",
+      "actor": "b",
+      "map": 0,
+      "x": -9617.06,
+      "y": -288.949,
+      "z": 57.3053,
+      "o": 0
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "b",
+      "spell": 504915
+    },
+    {
+      "action": "set_power",
+      "actor": "b",
+      "power": 3,
+      "value": 100
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Barbarian still holds Horn of Alacrity",
+      "actor": "b",
+      "metric": "aura",
+      "spell": 806360,
+      "caster": "ranger",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Barbarian still holds no Uniting Voice application",
+      "actor": "b",
+      "metric": "aura",
+      "spell": 560946,
+      "caster": "b",
+      "equals": 0
+    },
+    {
+      "action": "snapshot",
+      "actor": "ally",
+      "metric": "aura_duration_ms",
+      "spell": 560946,
+      "caster": "b",
+      "save_as": "talent_before"
+    },
+    {
+      "action": "cast",
+      "actor": "b",
+      "spell": 504915,
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the second Whirling Advance critically hits the single enemy",
+      "actor": "b",
+      "metric": "spell_damage_count",
+      "spell": 504915,
+      "critical": true,
+      "equals": 2,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: no auto-attack lands (one crit, one extension)",
+      "actor": "b",
+      "metric": "melee_attack_count",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: one crit extends Uniting Voice on the member by 1000 ms while the Barbarian holds Horn",
+      "actor": "ally",
+      "metric": "aura_duration_ms",
+      "spell": 560946,
+      "caster": "b",
+      "relative_to": "talent_before",
+      "min": 700,
+      "max": 1100
+    }
+  ]
+}

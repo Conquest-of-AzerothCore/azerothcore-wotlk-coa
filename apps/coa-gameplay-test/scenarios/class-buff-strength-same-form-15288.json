@@ -1,0 +1,544 @@
+{
+  "schema": 1,
+  "name": "Class buffs: strength is compared only between effects of the same form (#15288)",
+  "contract": [
+    "Owner ruling, 2026-12-15 (#15288, ADR 1709): a weaker class buff of a category is refused while the target holds",
+    "a stronger one. Owner rulings, 2026-12-16: an equal buff replaces the older one even when the older one carries",
+    "an extra bonus (Q2), and only effects of the same form are compared, the same aura type and, where the aura",
+    "handler reads it, the same misc value (stat, school mask, power type); buffs that give a thing under different",
+    "forms are not compared and the newest replaces (Q3). Spell.dbc amounts (BasePoints + 1): Greater Devotion of Dawn",
+    "572390 gives +232 melee attack power (MOD_ATTACK_POWER misc 0) and +232 ranged attack power to the raid",
+    "(AscensionSunClericContracts.cpp moves effect 1 to TARGET_UNIT_CASTER_AREA_RAID); Power Module rank 4 707348",
+    "gives +85 melee attack power with misc 1 (the attack power handler ignores misc) and +85 ranged. The fixture",
+    "lowers the raid member's ranged part of Greater Devotion of Dawn to 1, so only the melee effects (misc 1 against",
+    "misc 0) can refuse Power Module. Greater Grove Instinct 572817 33 mana per 5 s; Mana Module 803658 10 mana per 5",
+    "s plus an ASCENSION_PLAY_SPELL_VISUAL_KIT effect; Earthen Endurance 570752 +150 armor (MOD_RESISTANCE_EXCLUSIVE",
+    "misc 1), +6 attributes, +5 all resistances (MOD_RESISTANCE_EXCLUSIVE misc 126); Greater Earthen Endurance 570756",
+    "+285, +12, +20 in the same forms; Beetle Pheromones rank 6 803655 +285 armor as MOD_RESISTANCE and +12",
+    "attributes; Greater Mark of Rivendare 803730 +54 Stamina and +60 frost resistance; Greater Foul Mandate 680286",
+    "+54 Stamina. Expected: Power Module is refused (9) on that raid member (a misc-sensitive attack power comparison",
+    "would let it land); Mana Module is refused (9) on Greater Grove Instinct despite its visual kit effect; Greater",
+    "Earthen Endurance replaces Earthen Endurance and the lesser one cast back is refused; Greater Earthen Endurance",
+    "and Beetle Pheromones replace each other (equal attributes, armor in two forms); Greater Foul Mandate and Greater",
+    "Mark of Rivendare replace each other (equal Stamina). Stock rule 4 would refuse the plain buff in the last two",
+    "pairs by its effect-count tie-break and would refuse Greater Earthen Endurance by comparing +20 resistances with",
+    "+150 armor. CONTROL (stock, unchanged): Battle Shout 11551 (+49 Strength and Agility, three aura effects) and",
+    "Blessing of Might 19838 (+49 each, two aura effects) share the stock rule 4 group 1004 (first ranks 6673 and",
+    "19740), which keeps comparing them by aura type alone with its effect-count tie-break. Blessing of Might also",
+    "targets the party around its target (TARGET_UNIT_SRC_AREA_PARTY), so Spell::CheckCast skips its exclusive aura",
+    "check (IsTargetingArea) and the cast succeeds; on the ally, Unit::_RemoveNoStackAurasDueToAura removes it at",
+    "once, because the tie-break ranks the equal Blessing of Might (two effects) below Battle Shout (three). Battle",
+    "Shout stays."
+  ],
+  "timeout_ms": 120000,
+  "players": [
+    {
+      "id": "sun_cleric",
+      "race": 1,
+      "class": 27,
+      "level": 60
+    },
+    {
+      "id": "tinker",
+      "race": 1,
+      "class": 28,
+      "level": 60
+    },
+    {
+      "id": "primalist",
+      "race": 1,
+      "class": 31,
+      "level": 60
+    },
+    {
+      "id": "warrior",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "paladin",
+      "race": 1,
+      "class": 2,
+      "level": 60
+    },
+    {
+      "id": "member",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "ally2",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "ally4",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "location": {
+    "map": 0,
+    "x": -8949.95,
+    "y": -132.493,
+    "z": 83.5312,
+    "o": 0
+  },
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let level scaling settle",
+      "ms": 5000
+    },
+    {
+      "action": "group",
+      "actor": "sun_cleric",
+      "target": "member"
+    },
+    {
+      "action": "learn",
+      "actor": "sun_cleric",
+      "spell": 572390
+    },
+    {
+      "action": "learn",
+      "actor": "tinker",
+      "spell": 707348
+    },
+    {
+      "action": "learn",
+      "actor": "tinker",
+      "spell": 803658
+    },
+    {
+      "action": "learn",
+      "actor": "primalist",
+      "spell": 570752
+    },
+    {
+      "action": "learn",
+      "actor": "warrior",
+      "spell": 11551
+    },
+    {
+      "action": "learn",
+      "actor": "paladin",
+      "spell": 19838
+    },
+    {
+      "action": "group",
+      "actor": "warrior",
+      "target": "ally4"
+    },
+    {
+      "action": "snapshot",
+      "actor": "member",
+      "metric": "ranged_attack_power",
+      "save_as": "member_ranged"
+    },
+    {
+      "action": "cast",
+      "label": "Greater Devotion of Dawn on the raid, the Sun Cleric as its explicit target",
+      "actor": "sun_cleric",
+      "spell": 572390,
+      "target": "sun_cleric"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the raid member carries Greater Devotion of Dawn",
+      "actor": "member",
+      "metric": "aura",
+      "spell": 572390,
+      "caster": "sun_cleric",
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: its melee part is stronger than Power Module's 85",
+      "actor": "member",
+      "metric": "aura_amount",
+      "spell": 572390,
+      "effect": 0,
+      "min": 86
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the server gives the ranged part to the raid member too",
+      "actor": "member",
+      "metric": "ranged_attack_power",
+      "relative_to": "member_ranged",
+      "min": 231.5,
+      "max": 232.5
+    },
+    {
+      "action": "set_aura",
+      "label": "Lower the raid member's ranged part to 1, below Power Module's 85",
+      "actor": "sun_cleric",
+      "target": "member",
+      "caster": "sun_cleric",
+      "spell": 572390,
+      "stacks": 1,
+      "effect": 1,
+      "amount": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the ranged part reads 1",
+      "actor": "member",
+      "metric": "aura_amount",
+      "spell": 572390,
+      "caster": "sun_cleric",
+      "effect": 1,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the melee part is still stronger than Power Module's 85",
+      "actor": "member",
+      "metric": "aura_amount",
+      "spell": 572390,
+      "caster": "sun_cleric",
+      "effect": 0,
+      "min": 86
+    },
+    {
+      "action": "set_power",
+      "actor": "tinker",
+      "value": 1700
+    },
+    {
+      "action": "cast",
+      "label": "Power Module rank 4 on the raid member",
+      "actor": "tinker",
+      "spell": 707348,
+      "target": "member"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: attack power is compared whatever its misc value, so Power Module is refused (9)",
+      "actor": "tinker",
+      "metric": "cast_failure",
+      "spell": 707348,
+      "equals": 9,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Power Module is not on the raid member",
+      "actor": "member",
+      "metric": "aura",
+      "spell": 707348,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Greater Devotion of Dawn stays",
+      "actor": "member",
+      "metric": "aura",
+      "spell": 572390,
+      "caster": "sun_cleric",
+      "equals": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "ally2",
+      "spell": 572817,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the ally carries Greater Grove Instinct",
+      "actor": "ally2",
+      "metric": "aura",
+      "spell": 572817,
+      "equals": 1,
+      "within_ms": 1000
+    },
+    {
+      "action": "set_power",
+      "actor": "tinker",
+      "value": 1700
+    },
+    {
+      "action": "cast",
+      "label": "Mana Module (10 MP5, visual kit) on Greater Grove Instinct (33)",
+      "actor": "tinker",
+      "spell": 803658,
+      "target": "ally2"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the visual kit does not exempt Mana Module from the refusal (9)",
+      "actor": "tinker",
+      "metric": "cast_failure",
+      "spell": 803658,
+      "equals": 9,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Mana Module is not on the ally",
+      "actor": "ally2",
+      "metric": "aura",
+      "spell": 803658,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Greater Grove Instinct stays",
+      "actor": "ally2",
+      "metric": "aura",
+      "spell": 572817,
+      "equals": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "ally2",
+      "spell": 570752,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the ally carries Earthen Endurance",
+      "actor": "ally2",
+      "metric": "aura",
+      "spell": 570752,
+      "equals": 1,
+      "within_ms": 1000
+    },
+    {
+      "action": "set_aura",
+      "actor": "ally2",
+      "spell": 570756,
+      "stacks": 1,
+      "refusable": true
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING (Q3): armor meets armor, resistances meet resistances: the Greater one lands",
+      "actor": "ally2",
+      "metric": "aura",
+      "spell": 570756,
+      "equals": 1,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING (Q3): it replaced Earthen Endurance",
+      "actor": "ally2",
+      "metric": "aura",
+      "spell": 570752,
+      "equals": 0
+    },
+    {
+      "action": "cast",
+      "label": "Earthen Endurance cast back on the Greater one",
+      "actor": "primalist",
+      "spell": 570752,
+      "target": "ally2"
+    },
+    {
+      "action": "assert",
+      "label": "The lesser Earthen Endurance, weaker in every form, is refused (9)",
+      "actor": "primalist",
+      "metric": "cast_failure",
+      "spell": 570752,
+      "equals": 9,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "Greater Earthen Endurance stays",
+      "actor": "ally2",
+      "metric": "aura",
+      "spell": 570756,
+      "equals": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "ally4",
+      "spell": 803655,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the ally carries Beetle Pheromones",
+      "actor": "ally4",
+      "metric": "aura",
+      "spell": 803655,
+      "equals": 1,
+      "within_ms": 1000
+    },
+    {
+      "action": "set_aura",
+      "actor": "ally4",
+      "spell": 570756,
+      "stacks": 1,
+      "refusable": true
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING (Q3): equal attributes, armor in another form, so Greater Earthen Endurance replaces",
+      "actor": "ally4",
+      "metric": "aura",
+      "spell": 570756,
+      "equals": 1,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING (Q3): Beetle Pheromones is gone",
+      "actor": "ally4",
+      "metric": "aura",
+      "spell": 803655,
+      "equals": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "ally4",
+      "spell": 803655,
+      "stacks": 1,
+      "refusable": true
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING (Q2, Q3): Beetle Pheromones with fewer effects replaces back",
+      "actor": "ally4",
+      "metric": "aura",
+      "spell": 803655,
+      "equals": 1,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING (Q2, Q3): Greater Earthen Endurance is gone",
+      "actor": "ally4",
+      "metric": "aura",
+      "spell": 570756,
+      "equals": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "member",
+      "spell": 803730,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the ally carries Greater Mark of Rivendare",
+      "actor": "member",
+      "metric": "aura",
+      "spell": 803730,
+      "equals": 1,
+      "within_ms": 1000
+    },
+    {
+      "action": "set_aura",
+      "actor": "member",
+      "spell": 680286,
+      "stacks": 1,
+      "refusable": true
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING (Q2): the equal Greater Foul Mandate replaces the buff with the extra frost resistance",
+      "actor": "member",
+      "metric": "aura",
+      "spell": 680286,
+      "equals": 1,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING (Q2): Greater Mark of Rivendare is gone",
+      "actor": "member",
+      "metric": "aura",
+      "spell": 803730,
+      "equals": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "member",
+      "spell": 803730,
+      "stacks": 1,
+      "refusable": true
+    },
+    {
+      "action": "assert",
+      "label": "Q2: Greater Mark of Rivendare replaces back",
+      "actor": "member",
+      "metric": "aura",
+      "spell": 803730,
+      "equals": 1,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "Q2: Greater Foul Mandate is gone",
+      "actor": "member",
+      "metric": "aura",
+      "spell": 680286,
+      "equals": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "warrior",
+      "power": 1,
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "label": "CONTROL: Battle Shout on the warrior's party",
+      "actor": "warrior",
+      "spell": 11551
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL SETUP: the ally carries Battle Shout",
+      "actor": "ally4",
+      "metric": "aura",
+      "spell": 11551,
+      "caster": "warrior",
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "cast",
+      "label": "CONTROL: Blessing of Might on the ally",
+      "actor": "paladin",
+      "spell": 19838,
+      "target": "ally4"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL SETUP: its party targeting skips the cast check, so Blessing of Might is cast",
+      "actor": "paladin",
+      "metric": "spell_cast_count",
+      "spell": 19838,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: stock rule 4 keeps its tie-break, so the equal Blessing of Might leaves the ally at once",
+      "actor": "ally4",
+      "metric": "aura",
+      "spell": 19838,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Battle Shout stays",
+      "actor": "ally4",
+      "metric": "aura",
+      "spell": 11551,
+      "caster": "warrior",
+      "equals": 1
+    }
+  ]
+}

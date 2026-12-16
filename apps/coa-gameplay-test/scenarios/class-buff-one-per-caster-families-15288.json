@@ -1,0 +1,851 @@
+{
+  "schema": 2,
+  "name": "Class buffs: 'one per caster' families follow the strongest rule, two casters of a class too (#15288)",
+  "contract": [
+    "Owner ruling, 2026-12-16 (#15288, ADR 1709, OQ1 option B): the 'one per caster' class buff families follow the",
+    "strongest rule of their category, also between two casters of one class: a weaker buff of the family is refused",
+    "('A more powerful spell is already active', SPELL_FAILED_AURA_BOUNCED 9), a player never carries two buffs of",
+    "one family and category at once, and one caster's weaker buff no longer replaces his own stronger one. Their",
+    "stack rule 2 groups (1135, 1136, 1138, 1154, 1160, 1171, 1210, 103955) keep deciding pairs of different",
+    "categories: one Module per Tinker, and a second Tinker's Module of another category stays beside the first.",
+    "Data: subgroups 2110740-2110752 in rev_20261216_15288_coa_class_buff_one_per_caster_families.sql. Spell.dbc",
+    "amounts (BasePoints + 1): Illidari Intuition 800212 +20 Agility (15 energy), Greater Illidari Intuition 680308",
+    "+77 (raid); Power Module 706742 +19 attack power, Greater Power Module 680315 +232 (raid), Mana Module 803658 10",
+    "mana per 5 s, Greater Mana Module 803665 33; Spider Pheromones 803177 +6 Agility, Greater Spider Pheromones",
+    "680312 +77; Beetle Pheromones 803651 +105 armor and +4 stats, Greater Beetle Pheromones 803657 +285 and +12;",
+    "Gift of Zeal 706634 +3 Agility, Greater Gift of Zeal 680306 +77; Gift of Fervor 572629 and Greater Gift of",
+    "Fervor 572630 +10% stats; Chromie's Wisdom 801523 +10 Spirit, Greater Chromie's Wisdom 680307 +40; Call of the",
+    "Wind 804018 10 mana per 5 s, Greater Call of the Wind 680291 33; Enduring Shout rank 1 680302 +20 Stamina, rank",
+    "4 681441 +54. The Felsworn and Tinker parts use two players of the class; the other families hold the stronger",
+    "buff as a fixture aura from another player (the rule reads the two spells, SpellMgr::CheckSpellGroupStackRules,",
+    "never the caster's class). Primalist Instincts and Brutal Shout are covered by",
+    "primalist-instinct-same-caster-exclusive-3955 and barbarian-shout-all-ranks-exclusive-5626."
+  ],
+  "timeout_ms": 180000,
+  "players": [
+    {
+      "id": "felsworn",
+      "race": 1,
+      "class": 14,
+      "level": 60
+    },
+    {
+      "id": "felsworn2",
+      "race": 1,
+      "class": 14,
+      "level": 60
+    },
+    {
+      "id": "tinker",
+      "race": 1,
+      "class": 28,
+      "level": 60
+    },
+    {
+      "id": "tinker2",
+      "race": 1,
+      "class": 28,
+      "level": 60
+    },
+    {
+      "id": "venomancer",
+      "race": 1,
+      "class": 29,
+      "level": 60
+    },
+    {
+      "id": "templar",
+      "race": 1,
+      "class": 19,
+      "level": 60
+    },
+    {
+      "id": "chronomancer",
+      "race": 1,
+      "class": 22,
+      "level": 60
+    },
+    {
+      "id": "stormbringer",
+      "race": 1,
+      "class": 16,
+      "level": 60
+    },
+    {
+      "id": "barbarian",
+      "race": 1,
+      "class": 12,
+      "level": 60
+    },
+    {
+      "id": "ally_a",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "ally_b",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "ally_c",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "ally_d",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "ally_e",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "ally_f",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "location": {
+    "map": 0,
+    "x": -8949.95,
+    "y": -132.493,
+    "z": 83.5312,
+    "o": 0
+  },
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let level scaling settle",
+      "ms": 5000
+    },
+    {
+      "action": "group",
+      "actor": "felsworn2",
+      "target": "ally_a"
+    },
+    {
+      "action": "group",
+      "actor": "tinker",
+      "target": "ally_c"
+    },
+    {
+      "action": "group",
+      "actor": "templar",
+      "target": "ally_e"
+    },
+    {
+      "action": "group",
+      "actor": "barbarian",
+      "target": "ally_d"
+    },
+    {
+      "action": "learn",
+      "actor": "felsworn",
+      "spell": 800212
+    },
+    {
+      "action": "learn",
+      "actor": "felsworn2",
+      "spell": 800212
+    },
+    {
+      "action": "learn",
+      "actor": "felsworn2",
+      "spell": 680308
+    },
+    {
+      "action": "learn",
+      "actor": "tinker",
+      "spell": 706742
+    },
+    {
+      "action": "learn",
+      "actor": "tinker",
+      "spell": 803658
+    },
+    {
+      "action": "learn",
+      "actor": "tinker",
+      "spell": 680315
+    },
+    {
+      "action": "learn",
+      "actor": "tinker2",
+      "spell": 706742
+    },
+    {
+      "action": "learn",
+      "actor": "venomancer",
+      "spell": 803177
+    },
+    {
+      "action": "learn",
+      "actor": "venomancer",
+      "spell": 803651
+    },
+    {
+      "action": "learn",
+      "actor": "templar",
+      "spell": 706634
+    },
+    {
+      "action": "learn",
+      "actor": "templar",
+      "spell": 572630
+    },
+    {
+      "action": "learn",
+      "actor": "chronomancer",
+      "spell": 801523
+    },
+    {
+      "action": "learn",
+      "actor": "stormbringer",
+      "spell": 804018
+    },
+    {
+      "action": "learn",
+      "actor": "barbarian",
+      "spell": 680302
+    },
+    {
+      "action": "set_aura",
+      "label": "The first Felsworn's Greater Illidari Intuition (+77) on ally B",
+      "actor": "ally_b",
+      "spell": 680308,
+      "stacks": 1,
+      "caster": "felsworn"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: ally B carries the Greater Illidari Intuition",
+      "actor": "ally_b",
+      "metric": "aura",
+      "spell": 680308,
+      "caster": "felsworn",
+      "equals": 1,
+      "within_ms": 1000
+    },
+    {
+      "action": "set_power",
+      "actor": "felsworn2",
+      "power": 3,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "label": "The second Felsworn's Illidari Intuition (+20) on ally B",
+      "actor": "felsworn2",
+      "spell": 800212,
+      "target": "ally_b"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the weaker buff of the same family is refused with SPELL_FAILED_AURA_BOUNCED (9)",
+      "actor": "felsworn2",
+      "metric": "cast_failure",
+      "spell": 800212,
+      "equals": 9,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: ally B does not carry two Illidari Intuitions",
+      "actor": "ally_b",
+      "metric": "aura",
+      "spell": 800212,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "The first Felsworn's Greater Illidari Intuition stays",
+      "actor": "ally_b",
+      "metric": "aura",
+      "spell": 680308,
+      "caster": "felsworn",
+      "equals": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "felsworn",
+      "power": 3,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "label": "The first Felsworn's Illidari Intuition (+20) on ally A",
+      "actor": "felsworn",
+      "spell": 800212,
+      "target": "ally_a"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: ally A carries the first Felsworn's Illidari Intuition",
+      "actor": "ally_a",
+      "metric": "aura",
+      "spell": 800212,
+      "caster": "felsworn",
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "wait",
+      "label": "Let the global cooldown end",
+      "ms": 1600
+    },
+    {
+      "action": "cast",
+      "label": "The second Felsworn's Greater Illidari Intuition (+77) on his party",
+      "actor": "felsworn2",
+      "spell": 680308
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: ally A carries the second Felsworn's Greater Illidari Intuition",
+      "actor": "ally_a",
+      "metric": "aura",
+      "spell": 680308,
+      "caster": "felsworn2",
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the stronger Greater buff replaced the other Felsworn's Illidari Intuition",
+      "actor": "ally_a",
+      "metric": "aura",
+      "spell": 800212,
+      "caster": "felsworn",
+      "equals": 0,
+      "within_ms": 1000
+    },
+    {
+      "action": "wait",
+      "label": "Let the global cooldown end",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "felsworn2",
+      "power": 3,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "label": "The second Felsworn's own Illidari Intuition (+20) on his Greater one",
+      "actor": "felsworn2",
+      "spell": 800212,
+      "target": "ally_a"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: one caster's weaker buff is refused on his own stronger one (9)",
+      "actor": "felsworn2",
+      "metric": "cast_failure",
+      "spell": 800212,
+      "equals": 9,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: his Greater Illidari Intuition stays",
+      "actor": "ally_a",
+      "metric": "aura",
+      "spell": 680308,
+      "caster": "felsworn2",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "Illidari Intuition is not on ally A",
+      "actor": "ally_a",
+      "metric": "aura",
+      "spell": 800212,
+      "equals": 0
+    },
+    {
+      "action": "cast",
+      "label": "CONTROL: the first Tinker's Power Module (+19 attack power) on ally C",
+      "actor": "tinker",
+      "spell": 706742,
+      "target": "ally_c"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: ally C carries the first Tinker's Power Module",
+      "actor": "ally_c",
+      "metric": "aura",
+      "spell": 706742,
+      "caster": "tinker",
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "wait",
+      "label": "Let the global cooldown end",
+      "ms": 1600
+    },
+    {
+      "action": "cast",
+      "label": "CONTROL: the same Tinker's Mana Module (mana regeneration) on ally C",
+      "actor": "tinker",
+      "spell": 803658,
+      "target": "ally_c"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: ally C carries the Mana Module",
+      "actor": "ally_c",
+      "metric": "aura",
+      "spell": 803658,
+      "caster": "tinker",
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: one Module per Tinker across categories, so his Power Module is gone",
+      "actor": "ally_c",
+      "metric": "aura",
+      "spell": 706742,
+      "caster": "tinker",
+      "equals": 0,
+      "within_ms": 1000
+    },
+    {
+      "action": "cast",
+      "label": "CONTROL: the second Tinker's Power Module on ally C",
+      "actor": "tinker2",
+      "spell": 706742,
+      "target": "ally_c"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the second Tinker's Power Module (attack power) lands",
+      "actor": "ally_c",
+      "metric": "aura",
+      "spell": 706742,
+      "caster": "tinker2",
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: it stays beside the first Tinker's Mana Module (another category)",
+      "actor": "ally_c",
+      "metric": "aura",
+      "spell": 803658,
+      "caster": "tinker",
+      "equals": 1
+    },
+    {
+      "action": "wait",
+      "label": "Let the global cooldown end",
+      "ms": 1600
+    },
+    {
+      "action": "cast",
+      "label": "The first Tinker's Greater Power Module (+232) on his party",
+      "actor": "tinker",
+      "spell": 680315
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: ally C carries the Greater Power Module",
+      "actor": "ally_c",
+      "metric": "aura",
+      "spell": 680315,
+      "caster": "tinker",
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the stronger Greater Power Module replaced the second Tinker's Power Module",
+      "actor": "ally_c",
+      "metric": "aura",
+      "spell": 706742,
+      "caster": "tinker2",
+      "equals": 0,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the first Tinker's own Mana Module gives way to his Greater Power Module",
+      "actor": "ally_c",
+      "metric": "aura",
+      "spell": 803658,
+      "caster": "tinker",
+      "equals": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "The second Tinker's Greater Mana Module (33) on ally B",
+      "actor": "ally_b",
+      "spell": 803665,
+      "stacks": 1,
+      "caster": "tinker2"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: ally B carries the Greater Mana Module",
+      "actor": "ally_b",
+      "metric": "aura",
+      "spell": 803665,
+      "caster": "tinker2",
+      "equals": 1,
+      "within_ms": 1000
+    },
+    {
+      "action": "wait",
+      "label": "Let the global cooldown end",
+      "ms": 1600
+    },
+    {
+      "action": "cast",
+      "label": "The first Tinker's Mana Module (10) on ally B",
+      "actor": "tinker",
+      "spell": 803658,
+      "target": "ally_b"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the weaker Mana Module is refused (9)",
+      "actor": "tinker",
+      "metric": "cast_failure",
+      "spell": 803658,
+      "equals": 9,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: ally B does not carry two Mana Modules",
+      "actor": "ally_b",
+      "metric": "aura",
+      "spell": 803658,
+      "equals": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "Greater Spider Pheromones (+77) on ally D from another player",
+      "actor": "ally_d",
+      "spell": 680312,
+      "stacks": 1,
+      "caster": "ally_e"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: ally D carries Greater Spider Pheromones",
+      "actor": "ally_d",
+      "metric": "aura",
+      "spell": 680312,
+      "equals": 1,
+      "within_ms": 1000
+    },
+    {
+      "action": "cast",
+      "label": "Spider Pheromones (+6) on ally D",
+      "actor": "venomancer",
+      "spell": 803177,
+      "target": "ally_d"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the weaker Spider Pheromones is refused (9)",
+      "actor": "venomancer",
+      "metric": "cast_failure",
+      "spell": 803177,
+      "equals": 9,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: ally D does not carry two Spider Pheromones",
+      "actor": "ally_d",
+      "metric": "aura",
+      "spell": 803177,
+      "equals": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "Greater Beetle Pheromones (+285 armor) on ally F from another player",
+      "actor": "ally_f",
+      "spell": 803657,
+      "stacks": 1,
+      "caster": "ally_e"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: ally F carries Greater Beetle Pheromones",
+      "actor": "ally_f",
+      "metric": "aura",
+      "spell": 803657,
+      "equals": 1,
+      "within_ms": 1000
+    },
+    {
+      "action": "wait",
+      "label": "Let the global cooldown end",
+      "ms": 1600
+    },
+    {
+      "action": "cast",
+      "label": "Beetle Pheromones (+105 armor) on ally F",
+      "actor": "venomancer",
+      "spell": 803651,
+      "target": "ally_f"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the weaker Beetle Pheromones is refused (9)",
+      "actor": "venomancer",
+      "metric": "cast_failure",
+      "spell": 803651,
+      "equals": 9,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: ally F does not carry two Beetle Pheromones",
+      "actor": "ally_f",
+      "metric": "aura",
+      "spell": 803651,
+      "equals": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "Greater Gift of Zeal (+77) on ally B from another player",
+      "actor": "ally_b",
+      "spell": 680306,
+      "stacks": 1,
+      "caster": "ally_e"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: ally B carries Greater Gift of Zeal",
+      "actor": "ally_b",
+      "metric": "aura",
+      "spell": 680306,
+      "equals": 1,
+      "within_ms": 1000
+    },
+    {
+      "action": "cast",
+      "label": "Gift of Zeal (+3) on ally B",
+      "actor": "templar",
+      "spell": 706634,
+      "target": "ally_b"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the weaker Gift of Zeal is refused (9)",
+      "actor": "templar",
+      "metric": "cast_failure",
+      "spell": 706634,
+      "equals": 9,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: ally B does not carry two Gifts of Zeal",
+      "actor": "ally_b",
+      "metric": "aura",
+      "spell": 706634,
+      "equals": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "Gift of Fervor (+10%) on ally E from another player",
+      "actor": "ally_e",
+      "spell": 572629,
+      "stacks": 1,
+      "caster": "ally_f"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: ally E carries Gift of Fervor",
+      "actor": "ally_e",
+      "metric": "aura",
+      "spell": 572629,
+      "equals": 1,
+      "within_ms": 1000
+    },
+    {
+      "action": "wait",
+      "label": "Let the global cooldown end",
+      "ms": 1600
+    },
+    {
+      "action": "cast",
+      "label": "Greater Gift of Fervor (+10%) on the party",
+      "actor": "templar",
+      "spell": 572630
+    },
+    {
+      "action": "assert",
+      "label": "The equal Greater Gift of Fervor lands on ally E",
+      "actor": "ally_e",
+      "metric": "aura",
+      "spell": 572630,
+      "caster": "templar",
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: it replaced Gift of Fervor (ally E never carries both)",
+      "actor": "ally_e",
+      "metric": "aura",
+      "spell": 572629,
+      "equals": 0,
+      "within_ms": 1000
+    },
+    {
+      "action": "set_aura",
+      "label": "Greater Chromie's Wisdom (+40 Spirit) on ally F from another player",
+      "actor": "ally_f",
+      "spell": 680307,
+      "stacks": 1,
+      "caster": "ally_e"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: ally F carries Greater Chromie's Wisdom",
+      "actor": "ally_f",
+      "metric": "aura",
+      "spell": 680307,
+      "equals": 1,
+      "within_ms": 1000
+    },
+    {
+      "action": "cast",
+      "label": "Chromie's Wisdom (+10 Spirit) on ally F",
+      "actor": "chronomancer",
+      "spell": 801523,
+      "target": "ally_f"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the weaker Chromie's Wisdom is refused (9)",
+      "actor": "chronomancer",
+      "metric": "cast_failure",
+      "spell": 801523,
+      "equals": 9,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: ally F does not carry two Chromie's Wisdoms",
+      "actor": "ally_f",
+      "metric": "aura",
+      "spell": 801523,
+      "equals": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "Greater Call of the Wind (33) on ally F from another player",
+      "actor": "ally_f",
+      "spell": 680291,
+      "stacks": 1,
+      "caster": "ally_e"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: ally F carries Greater Call of the Wind",
+      "actor": "ally_f",
+      "metric": "aura",
+      "spell": 680291,
+      "equals": 1,
+      "within_ms": 1000
+    },
+    {
+      "action": "cast",
+      "label": "Call of the Wind (10) on ally F",
+      "actor": "stormbringer",
+      "spell": 804018,
+      "target": "ally_f"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the weaker Call of the Wind is refused (9)",
+      "actor": "stormbringer",
+      "metric": "cast_failure",
+      "spell": 804018,
+      "equals": 9,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: ally F does not carry two Calls of the Wind",
+      "actor": "ally_f",
+      "metric": "aura",
+      "spell": 804018,
+      "equals": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "Enduring Shout rank 4 (+54 Stamina) on ally D from another player",
+      "actor": "ally_d",
+      "spell": 681441,
+      "stacks": 1,
+      "caster": "ally_e"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: ally D carries Enduring Shout rank 4",
+      "actor": "ally_d",
+      "metric": "aura",
+      "spell": 681441,
+      "equals": 1,
+      "within_ms": 1000
+    },
+    {
+      "action": "set_power",
+      "actor": "barbarian",
+      "power": 3,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "label": "Enduring Shout rank 1 (+20) on the party",
+      "actor": "barbarian",
+      "spell": 680302
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the shout went off (the Barbarian carries it)",
+      "actor": "barbarian",
+      "metric": "aura",
+      "spell": 680302,
+      "caster": "barbarian",
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the weaker rank skips ally D, who holds rank 4",
+      "actor": "ally_d",
+      "metric": "aura",
+      "spell": 680302,
+      "caster": "barbarian",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: ally D keeps rank 4",
+      "actor": "ally_d",
+      "metric": "aura",
+      "spell": 681441,
+      "equals": 1
+    }
+  ]
+}

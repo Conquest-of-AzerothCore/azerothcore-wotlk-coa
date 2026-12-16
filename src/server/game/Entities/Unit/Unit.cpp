@@ -5547,17 +5547,51 @@ int32 Unit::GetHighestExclusiveSameEffectSpellGroupValue(AuraEffect const* aurEf
     return val;
 }
 
-bool Unit::IsHighestExclusiveAura(Aura const* aura, bool removeOtherAuraApplications /*= false*/)
+bool Unit::IsHighestExclusiveAura(Aura const* aura, bool removeOtherAuraApplications /*= false*/,
+    ExclusiveAuraRules comparedRules /*= ExclusiveAuraRules::All*/)
 {
     for (uint32 i = 0 ; i < MAX_SPELL_EFFECTS; ++i)
         if (AuraEffect const* aurEff = aura->GetEffect(i))
-            if (!IsHighestExclusiveAuraEffect(aura->GetSpellInfo(), aurEff->GetAuraType(), aurEff->GetAmount(), aura->GetEffectMask(), removeOtherAuraApplications))
+            if (!IsHighestExclusiveAuraEffect(aura->GetSpellInfo(), aurEff->GetAuraType(), aurEff->GetAmount(),
+                aurEff->GetMiscValue(), aura->GetEffectMask(), removeOtherAuraApplications, comparedRules))
                 return false;
 
     return true;
 }
 
-bool Unit::IsHighestExclusiveAuraEffect(SpellInfo const* spellInfo, AuraType auraType, int32 effectAmount, uint8 auraEffectMask, bool removeOtherAuraApplications /*= false*/)
+// The handlers of these aura types read the misc value as a stat, a school mask, a power type or a creature type mask.
+static bool IsMiscValuePartOfAuraForm(AuraType auraType)
+{
+    switch (auraType)
+    {
+        case SPELL_AURA_MOD_STAT:
+        case SPELL_AURA_MOD_TOTAL_STAT_PERCENTAGE:
+        case SPELL_AURA_MOD_RESISTANCE:
+        case SPELL_AURA_MOD_RESISTANCE_EXCLUSIVE:
+        case SPELL_AURA_ASCENSION_MOD_SPELL_POWER_FLAT:
+        case SPELL_AURA_MOD_DAMAGE_PERCENT_DONE:
+        case SPELL_AURA_MOD_POWER_COST_SCHOOL_PCT:
+        case SPELL_AURA_MOD_POWER_REGEN:
+        case SPELL_AURA_PERIODIC_ENERGIZE:
+        case SPELL_AURA_MOD_MELEE_ATTACK_POWER_VERSUS:
+            return true;
+        default:
+            return false;
+    }
+}
+
+// CoA: under the strongest rule a caster may always refresh his own buff with the same spell, even at a lower value.
+static bool IsCasterRefreshingOwnBuff(SpellInfo const* spellInfo, ObjectGuid refreshingCasterGuid,
+    AuraEffect const* existingAurEff)
+{
+    return refreshingCasterGuid && existingAurEff->GetCasterGUID() == refreshingCasterGuid &&
+        existingAurEff->GetId() == spellInfo->Id;
+}
+
+bool Unit::IsHighestExclusiveAuraEffect(SpellInfo const* spellInfo, AuraType auraType, int32 effectAmount,
+    int32 effectMiscValue, uint8 auraEffectMask, bool removeOtherAuraApplications /*= false*/,
+    ExclusiveAuraRules comparedRules /*= ExclusiveAuraRules::All*/,
+    ObjectGuid refreshingCasterGuid /*= ObjectGuid::Empty*/)
 {
     AuraEffectList const& auras = GetAuraEffectsByType(auraType);
     for (Unit::AuraEffectList::const_iterator itr = auras.begin(); itr != auras.end();)
@@ -5565,10 +5599,18 @@ bool Unit::IsHighestExclusiveAuraEffect(SpellInfo const* spellInfo, AuraType aur
         AuraEffect const* existingAurEff = (*itr);
         ++itr;
 
-        if (sSpellMgr->CheckSpellGroupStackRules(spellInfo, existingAurEff->GetSpellInfo()) == SPELL_GROUP_STACK_RULE_EXCLUSIVE_HIGHEST)
+        SpellGroupStackRule const rule = sSpellMgr->CheckSpellGroupStackRules(spellInfo,
+            existingAurEff->GetSpellInfo());
+        bool const highest = rule == SPELL_GROUP_STACK_RULE_EXCLUSIVE_HIGHEST &&
+            comparedRules != ExclusiveAuraRules::StrongestOnly;
+        bool const strongest = rule == SPELL_GROUP_STACK_RULE_EXCLUSIVE_STRONGEST &&
+            comparedRules != ExclusiveAuraRules::HighestOnly &&
+            (!IsMiscValuePartOfAuraForm(auraType) || existingAurEff->GetMiscValue() == effectMiscValue) &&
+            !IsCasterRefreshingOwnBuff(spellInfo, refreshingCasterGuid, existingAurEff);
+        if (highest || strongest)
         {
             int32 diff = abs(effectAmount) - abs(existingAurEff->GetAmount());
-            if (!diff)
+            if (!diff && highest)
                 for (int32 i = 0; i < MAX_SPELL_EFFECTS; ++i)
                     diff += int32((auraEffectMask & (1 << i)) >> i) - int32((existingAurEff->GetBase()->GetEffectMask() & (1 << i)) >> i);
 
@@ -5919,14 +5961,51 @@ void Unit::_RemoveNoStackAurasDueToAura(Aura* aura, bool owned)
     //    return;
 
     ASSERT(aura);
+    // CoA: an area aura its owner outranks under the strongest rule still reaches the rest of the group;
+    // Aura::UpdateTargetMap keeps it off the owner, and the owner keeps the stronger aura.
+    bool keepsAreaAuraForGroup = false;
     if (!IsHighestExclusiveAura(aura))
     {
-        aura->Remove();
-        return;
+        keepsAreaAuraForGroup = owned && aura->IsArea() &&
+            IsHighestExclusiveAura(aura, false, ExclusiveAuraRules::HighestOnly);
+        if (!keepsAreaAuraForGroup)
+        {
+            aura->Remove();
+            return;
+        }
     }
 
     if (owned)
-        RemoveOwnedAuras([aura](Aura const* ownedAura) { return !aura->CanStackWith(ownedAura); });
+    {
+        // CoA: a buff the owner of an area aura receives under the strongest rule takes only the owner's application;
+        // the rest of the group keeps the area aura, and Aura::UpdateTargetMap keeps the owner off while he holds it.
+        auto keepsOwnedAuraForGroup = [aura, keepsAreaAuraForGroup](Aura const* ownedAura)
+        {
+            return (keepsAreaAuraForGroup || (!aura->IsArea() && ownedAura->IsArea())) &&
+                sSpellMgr->CheckSpellGroupStackRules(aura->GetSpellInfo(), ownedAura->GetSpellInfo()) ==
+                    SPELL_GROUP_STACK_RULE_EXCLUSIVE_STRONGEST;
+        };
+
+        std::vector<Aura*> areaAurasLeftToGroup;
+        if (!aura->IsArea())
+            for (auto const& ownedEntry : m_ownedAuras)
+            {
+                Aura* ownedAura = ownedEntry.second;
+                if (ownedAura != aura && !aura->CanStackWith(ownedAura) && keepsOwnedAuraForGroup(ownedAura))
+                    areaAurasLeftToGroup.push_back(ownedAura);
+            }
+
+        for (Aura* areaAura : areaAurasLeftToGroup)
+            if (!areaAura->IsRemoved())
+                if (AuraApplication* ownerApplication = areaAura->GetApplicationOfTarget(GetGUID()))
+                    if (!ownerApplication->GetRemoveMode())
+                        _UnapplyAura(ownerApplication, AURA_REMOVE_BY_DEFAULT);
+
+        RemoveOwnedAuras([aura, &keepsOwnedAuraForGroup](Aura const* ownedAura)
+        {
+            return !aura->CanStackWith(ownedAura) && !keepsOwnedAuraForGroup(ownedAura);
+        });
+    }
     else
         RemoveAppliedAuras([aura](AuraApplication const* appliedAura) { return !aura->CanStackWith(appliedAura->GetBase()); });
 }

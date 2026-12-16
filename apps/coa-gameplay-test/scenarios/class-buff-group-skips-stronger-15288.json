@@ -1,0 +1,353 @@
+{
+  "schema": 1,
+  "name": "Class buffs: a group buff skips members holding a stronger buff and still reaches the others (#15288)",
+  "contract": [
+    "Owner ruling, 2026-12-15 (#15288, ADR 1709): a group buff skips, without a message, the members who hold a",
+    "stronger buff of its category and still lands on the others. Spell.dbc amounts (BasePoints + 1): Brutal Shout",
+    "rank 5 300885 +54 Agility to the party (per-target auras, 20 energy); Etching of the Dextrous rank 4 561240",
+    "+77; Illidari Intuition 800212 +20 (all spell_group 2110001, stack rule 5). Inspiration 803958 is an",
+    "APPLY_AREA_AURA_RAID on its owner, +25 attack power and +25 spell power for 10 s; Battle Screech 705070 +65",
+    "and Song of Steel 704540 +95 of the same forms (spell_group 2113001, stack rule 5). Expected: Brutal Shout is",
+    "not refused; the member with nothing and the member with Illidari Intuition carry it, the member and the",
+    "Barbarian holding the Etching keep the Etching without Brutal Shout. Inspiration on a Guardian holding Battle",
+    "Screech reaches the party member with nothing, not the member holding Song of Steel; the Guardian keeps Battle",
+    "Screech and gets no Inspiration application (design review C1: the area aura is not deleted for the whole",
+    "group). CONTROL (owner ruling, 2026-12-16, Q4): the always-on aura category 2113011 keeps stack rule 1, so",
+    "Rejuvenating Shadows 704623 (+6% healing taken) replaces Sun Disc 560547 even when Sun Disc's amount is raised",
+    "to 50."
+  ],
+  "timeout_ms": 120000,
+  "players": [
+    {
+      "id": "barbarian",
+      "race": 1,
+      "class": 12,
+      "level": 60
+    },
+    {
+      "id": "ally_a",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "ally_b",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "ally_c",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "guardian",
+      "race": 1,
+      "class": 18,
+      "level": 60
+    },
+    {
+      "id": "ally_d",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "ally_e",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "aura_owner",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "location": {
+    "map": 0,
+    "x": -8949.95,
+    "y": -132.493,
+    "z": 83.5312,
+    "o": 0
+  },
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let level scaling settle",
+      "ms": 5000
+    },
+    {
+      "action": "group",
+      "actor": "barbarian",
+      "target": "ally_a"
+    },
+    {
+      "action": "group",
+      "actor": "barbarian",
+      "target": "ally_b"
+    },
+    {
+      "action": "group",
+      "actor": "barbarian",
+      "target": "ally_c"
+    },
+    {
+      "action": "group",
+      "actor": "guardian",
+      "target": "ally_d"
+    },
+    {
+      "action": "group",
+      "actor": "guardian",
+      "target": "ally_e"
+    },
+    {
+      "action": "learn",
+      "actor": "barbarian",
+      "spell": 300885
+    },
+    {
+      "action": "set_aura",
+      "actor": "barbarian",
+      "spell": 561240,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "ally_a",
+      "spell": 561240,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "ally_b",
+      "spell": 800212,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Barbarian holds the +77 Etching",
+      "actor": "barbarian",
+      "metric": "aura",
+      "spell": 561240,
+      "equals": 1,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the first member holds the +77 Etching",
+      "actor": "ally_a",
+      "metric": "aura",
+      "spell": 561240,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the second member holds the +20 Illidari Intuition",
+      "actor": "ally_b",
+      "metric": "aura",
+      "spell": 800212,
+      "equals": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "barbarian",
+      "power": 3,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "label": "Brutal Shout rank 5 (+54) on the party",
+      "actor": "barbarian",
+      "spell": 300885
+    },
+    {
+      "action": "assert",
+      "label": "The group cast is not refused",
+      "actor": "barbarian",
+      "metric": "cast_failure",
+      "spell": 300885,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the member with nothing carries Brutal Shout",
+      "actor": "ally_c",
+      "metric": "aura",
+      "spell": 300885,
+      "caster": "barbarian",
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the member with the weaker buff carries Brutal Shout",
+      "actor": "ally_b",
+      "metric": "aura",
+      "spell": 300885,
+      "caster": "barbarian",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Brutal Shout replaced the weaker Illidari Intuition",
+      "actor": "ally_b",
+      "metric": "aura",
+      "spell": 800212,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the member holding the stronger Etching is skipped",
+      "actor": "ally_a",
+      "metric": "aura",
+      "spell": 300885,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: that member keeps the Etching",
+      "actor": "ally_a",
+      "metric": "aura",
+      "spell": 561240,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the Barbarian holding the stronger Etching is skipped",
+      "actor": "barbarian",
+      "metric": "aura",
+      "spell": 300885,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the Barbarian keeps the Etching",
+      "actor": "barbarian",
+      "metric": "aura",
+      "spell": 561240,
+      "equals": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "guardian",
+      "spell": 705070,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "ally_e",
+      "spell": 704540,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Guardian holds Battle Screech (+65)",
+      "actor": "guardian",
+      "metric": "aura",
+      "spell": 705070,
+      "equals": 1,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the second party member holds Song of Steel (+95)",
+      "actor": "ally_e",
+      "metric": "aura",
+      "spell": 704540,
+      "equals": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "guardian",
+      "spell": 803958,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING (C1): Inspiration reaches the party member with nothing",
+      "actor": "ally_d",
+      "metric": "aura",
+      "spell": 803958,
+      "caster": "guardian",
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "Inspiration skips the member holding the stronger Song of Steel",
+      "actor": "ally_e",
+      "metric": "aura",
+      "spell": 803958,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "That member keeps Song of Steel",
+      "actor": "ally_e",
+      "metric": "aura",
+      "spell": 704540,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING (C1): the Guardian keeps his stronger Battle Screech",
+      "actor": "guardian",
+      "metric": "aura",
+      "spell": 705070,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "The Guardian gets no Inspiration application",
+      "actor": "guardian",
+      "metric": "aura",
+      "spell": 803958,
+      "equals": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "aura_owner",
+      "spell": 560547,
+      "stacks": 1,
+      "amount": 50
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL SETUP: Sun Disc is raised to 50",
+      "actor": "aura_owner",
+      "metric": "aura_amount",
+      "spell": 560547,
+      "effect": 0,
+      "equals": 50,
+      "within_ms": 1000
+    },
+    {
+      "action": "set_aura",
+      "actor": "aura_owner",
+      "spell": 704623,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL (Q4): the always-on aura category keeps rule 1, so Rejuvenating Shadows lands",
+      "actor": "aura_owner",
+      "metric": "aura",
+      "spell": 704623,
+      "equals": 1,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL (Q4): it replaced the stronger Sun Disc",
+      "actor": "aura_owner",
+      "metric": "aura",
+      "spell": 560547,
+      "equals": 0
+    }
+  ]
+}

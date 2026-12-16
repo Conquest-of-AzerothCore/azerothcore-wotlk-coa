@@ -595,6 +595,13 @@ enum class SearchMethod
     MatchAny
 };
 
+enum class ExclusiveAuraRules : uint8
+{
+    All,
+    HighestOnly,
+    StrongestOnly
+};
+
 typedef std::list<Player*> SharedVisionList;
 
 enum class DualWieldMode : uint8
@@ -1388,8 +1395,12 @@ public:
     void SetAuraStack(uint32 spellId, Unit* target, uint32 stack);
 
     int32 GetHighestExclusiveSameEffectSpellGroupValue(AuraEffect const* aurEff, AuraType auraType, bool checkMiscValue = false, int32 miscValue = 0) const;
-    bool IsHighestExclusiveAura(Aura const* aura, bool removeOtherAuraApplications = false);
-    bool IsHighestExclusiveAuraEffect(SpellInfo const* spellInfo, AuraType auraType, int32 effectAmount, uint8 auraEffectMask, bool removeOtherAuraApplications = false);
+    bool IsHighestExclusiveAura(Aura const* aura, bool removeOtherAuraApplications = false,
+        ExclusiveAuraRules comparedRules = ExclusiveAuraRules::All);
+    bool IsHighestExclusiveAuraEffect(SpellInfo const* spellInfo, AuraType auraType, int32 effectAmount,
+        int32 effectMiscValue, uint8 auraEffectMask, bool removeOtherAuraApplications = false,
+        ExclusiveAuraRules comparedRules = ExclusiveAuraRules::All,
+        ObjectGuid refreshingCasterGuid = ObjectGuid::Empty);
 
     // aura apply/remove helpers - you should better not use these
     Aura* _TryStackingOrRefreshingExistingAura(SpellInfo const* newAura, uint8 effMask, Unit* caster, int32* baseAmount = nullptr, Item* castItem = nullptr, ObjectGuid casterGUID = ObjectGuid::Empty, bool periodicReset = false);

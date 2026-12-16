@@ -74,7 +74,10 @@ void ReadyToKill(Player* player)
 
 void Extend(Unit* owner, uint32 id, int32 amount, int32 cap)
 {
-    if (Aura* aura = owner->GetAura(id, owner->GetGUID()))
+    Aura* aura = owner->GetOwnedAura(id, owner->GetGUID());
+    if (!aura)
+        aura = owner->GetAura(id, owner->GetGUID());
+    if (aura)
     {
         int32 duration = aura->GetDuration();
         if (duration <= 0)

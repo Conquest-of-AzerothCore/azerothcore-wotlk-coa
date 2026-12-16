@@ -2,12 +2,14 @@
   "schema": 1,
   "name": "Class buffs: Devotion of Grace joins the mana regeneration category",
   "contract": [
-    "Devotion of Grace rank 2 300858 (Sun Cleric, class 27; SPELL_AURA_MOD_POWER_REGEN mana, base points 9: 10",
-    "mana per 5 seconds, plus -7% spell cost) and Grove Instinct 572810 (Primalist, class 31,",
-    "SPELL_AURA_MOD_POWER_REGEN mana, base points 4: 5) are two classes' MP5 buffs. Maintainer decision",
-    "2026-11-22: Devotion of Grace belongs to the MP5 category. Its chain head 800852 joins spell_group 2113013",
-    "(rule 1, SPELL_GROUP_STACK_RULE_EXCLUSIVE) next to Grove Instinct. Expected: on a grouped ally each cast",
-    "replaces the other."
+    "Devotion of Grace rank 2 300858 (Sun Cleric, class 27; SPELL_AURA_MOD_POWER_REGEN mana, base points 9: 10 mana",
+    "per 5 seconds, plus -7% spell cost) and Grove Instinct 572810 (Primalist, class 31, SPELL_AURA_MOD_POWER_REGEN",
+    "mana, base points 4: 5) are two classes' MP5 buffs. Maintainer decision 2026-11-22: Devotion of Grace belongs",
+    "to the MP5 category. Its chain head 800852 joins spell_group 2113013 (stack rule 5,",
+    "SPELL_GROUP_STACK_RULE_EXCLUSIVE_STRONGEST) next to Grove Instinct. Owner ruling, 2026-12-15 (#15288, ADR",
+    "1709): a weaker buff of a category is refused while the target holds a stronger one. Expected: on a grouped",
+    "ally Devotion of Grace replaces Grove Instinct, and Grove Instinct cast again is refused with",
+    "SPELL_FAILED_AURA_BOUNCED (9) while Devotion of Grace stays."
   ],
   "timeout_ms": 90000,
   "players": [
@@ -65,6 +67,32 @@
     },
     {
       "action": "cast",
+      "label": "Grove Instinct on the ally",
+      "actor": "primalist",
+      "spell": 572810,
+      "target": "ally"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the ally carries Grove Instinct",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 572810,
+      "caster": "primalist",
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "Grove Instinct applies its DBC amount",
+      "actor": "ally",
+      "metric": "aura_amount",
+      "spell": 572810,
+      "effect": 0,
+      "equals": 5
+    },
+    {
+      "action": "cast",
       "label": "Devotion of Grace on the ally",
       "actor": "sun_cleric",
       "spell": 300858,
@@ -90,68 +118,53 @@
       "equals": 10
     },
     {
+      "action": "assert",
+      "label": "DISCRIMINATING: the stronger Devotion of Grace replaced Grove Instinct",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 572810,
+      "caster": "primalist",
+      "equals": 0,
+      "within_ms": 1000
+    },
+    {
       "action": "wait",
       "label": "Let the global cooldown end",
       "ms": 1600
     },
     {
       "action": "cast",
-      "label": "Grove Instinct on the ally",
+      "label": "Grove Instinct again on the ally",
       "actor": "primalist",
       "spell": 572810,
       "target": "ally"
     },
     {
       "action": "assert",
-      "label": "SETUP: the ally carries Grove Instinct",
-      "actor": "ally",
-      "metric": "aura",
+      "label": "DISCRIMINATING: the weaker Grove Instinct is refused with SPELL_FAILED_AURA_BOUNCED (9)",
+      "actor": "primalist",
+      "metric": "cast_failure",
       "spell": 572810,
-      "caster": "primalist",
-      "equals": 1,
+      "equals": 9,
       "within_ms": 2000
     },
     {
       "action": "assert",
-      "label": "DISCRIMINATING: Grove Instinct replaced Devotion of Grace",
-      "actor": "ally",
-      "metric": "aura",
-      "spell": 300858,
-      "caster": "sun_cleric",
-      "equals": 0,
-      "within_ms": 1000
-    },
-    {
-      "action": "wait",
-      "label": "Let the global cooldown end",
-      "ms": 1600
-    },
-    {
-      "action": "cast",
-      "label": "Devotion of Grace again on the ally",
-      "actor": "sun_cleric",
-      "spell": 300858,
-      "target": "ally"
-    },
-    {
-      "action": "assert",
-      "label": "SETUP: the ally carries Devotion of Grace again",
-      "actor": "ally",
-      "metric": "aura",
-      "spell": 300858,
-      "caster": "sun_cleric",
-      "equals": 1,
-      "within_ms": 2000
-    },
-    {
-      "action": "assert",
-      "label": "DISCRIMINATING: the newest buff wins, so Devotion of Grace replaced Grove Instinct",
+      "label": "DISCRIMINATING: Grove Instinct is not on the ally",
       "actor": "ally",
       "metric": "aura",
       "spell": 572810,
       "caster": "primalist",
-      "equals": 0,
-      "within_ms": 1000
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the stronger Devotion of Grace stays",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 300858,
+      "caster": "sun_cleric",
+      "equals": 1
     }
   ]
 }
