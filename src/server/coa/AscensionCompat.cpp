@@ -92,6 +92,7 @@
 #include "AscensionSpecialization.h"
 #include "AscensionSpellProgressionData.h"
 #include "AscensionTalentReplacementData.h"
+#include "AscensionTalentReset.h"
 #include "AscensionTrainerProficiency.h"
 #include "AscensionTaughtAbilityData.h"
 #include "AscensionPooledVitality.h"
@@ -13343,6 +13344,17 @@ void ClearAscensionSpecializationSlots(Player* player)
 {
     if (player)
         AscensionClassService::Instance().ClearSlots(player);
+}
+
+void ResetAscensionTalents(Player* player)
+{
+    if (!player || !ascensionCompatConfig.GetConfigValue<bool>(AscensionCompatConfig::ENABLED) ||
+        !IsAscensionCustomClass(player))
+        return;
+
+    AscensionClassService& service = AscensionClassService::Instance();
+    service.ResetPaidTalents(player);
+    service.SendCharacterAdvancementKnownEntries(player);
 }
 
 uint32 ForgetAscensionClassTalents(Player* player)
