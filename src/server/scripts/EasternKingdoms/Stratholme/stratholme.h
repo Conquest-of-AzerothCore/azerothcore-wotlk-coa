@@ -108,6 +108,7 @@ enum MiscIds
     EVENT_GATE2_TRAP                    = 9,
     EVENT_GATE2_DELAY                   = 10,
     EVENT_GATE2_CRITTER_DELAY           = 11,
+    EVENT_COMPLETE_WAITING_ZIGGURATS    = 12,
 
     SPELL_BARON_ULTIMATUM               = 27861
 };
