@@ -353,6 +353,7 @@ SHIPPED_EXCLUSIVE = {'personal-bank-gold-refund-mail', 'personal-bank-gold-refun
                      'greench-heart-shrink-damage',
                      'mythic-plus-release-stage-keystone-stays-at-cap',
                      'mythic-plus-pack-tactics-ends-with-run',
+                     'keepers-scroll-refused-in-mythic-plus',
                      'deadmines-sneed-gives-the-credit-12662',
                      'mythic-dungeon-loot-and-edrim-fixes',
                      'mythic-plus-boon-click-from-afar',

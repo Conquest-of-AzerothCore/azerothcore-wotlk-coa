@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "Keeper's Scroll blesses the user's faction in the zone, and their group across factions",
-  "contract": "A Keeper's Scroll blessing belongs to the zone it was used in. It reaches every player in that zone of the user's faction, grouped or not, and players of the other faction only while they are in the user's group; the announcement goes to exactly those players. A player entering the zone later receives it on the same terms, and joining or leaving the user's group grants or removes it at once. Only a player who already holds the blessing is refused, so the other faction in the zone can still use its own scroll. The blessing does not follow a player into another zone or instance, and scrolls are usable inside instances.",
+  "contract": "A Keeper's Scroll blessing belongs to the zone it was used in. It reaches every player in that zone of the user's faction, grouped or not, and players of the other faction only while they are in the user's group; the announcement goes to exactly those players. A player entering the zone later receives it on the same terms, and joining or leaving the user's group grants or removes it at once. Only a player who already holds the blessing is refused, so the other faction in the zone can still use its own scroll. The blessing does not follow a player into another zone or instance, and scrolls are refused inside dungeons.",
   "timeout_ms": 180000,
   "location": { "map": 1, "x": 340.0, "y": -4686.0, "z": 16.5 },
   "players": [
@@ -71,7 +71,10 @@
       "metric": "aura", "spell": 91814, "equals": 0, "within_ms": 4000 },
     { "action": "add_item", "actor": "ally", "item": 1179269 },
     { "action": "use_item", "actor": "ally", "item": 1179269, "spell": 91814 },
-    { "action": "assert", "label": "a scroll can be used inside a dungeon", "actor": "ally",
-      "metric": "aura", "spell": 91814, "equals": 1, "within_ms": 4000 }
+    { "action": "wait", "ms": 2000 },
+    { "action": "assert", "label": "a scroll cannot be used inside a dungeon", "actor": "ally",
+      "metric": "aura", "spell": 91814, "equals": 0 },
+    { "action": "assert", "label": "and the scroll is kept", "actor": "ally",
+      "metric": "item_count", "item": 1179269, "equals": 1 }
   ]
 }

@@ -429,7 +429,9 @@ separate output and never packages or installs a client archive.
 
 A Keeper's Scroll blesses the zone it is used in, not the player: everyone in the
 zone gets its buff, players entering later get it for the time left, and a second
-scroll of the same kind is refused while one is active. The registry lives in
+scroll of the same kind is refused while one is active. No Keeper's Scroll works in
+a dungeon or raid, on any difficulty: using one there is refused without spending it,
+and entering one removes the buff. The registry lives in
 memory, so a restart clears active blessings.
 
 Keeper's Scroll: Steadfast's item spell (91770) is an empty dummy with no tooltip,
