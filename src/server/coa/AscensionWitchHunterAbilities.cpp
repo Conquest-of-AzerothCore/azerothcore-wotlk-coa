@@ -307,11 +307,16 @@ void PaviseDeflectFromBehind(Spell* spell, SpellInfo const* info)
     }
 }
 
-bool ArbalestPvPExpired(Aura const* mastery)
+uint8 ArbalestPvPStacks(Aura const* mastery)
 {
-    int32 base = mastery->GetSpellInfo()->GetMaxDuration();
-    return base > 0 && mastery->GetMaxDuration() > base &&
-           (mastery->GetMaxDuration() - mastery->GetDuration()) > base;
+    int32 const base = mastery->GetSpellInfo()->GetMaxDuration();
+    if (base > 0 && mastery->GetMaxDuration() > base &&
+        (mastery->GetMaxDuration() - mastery->GetDuration()) > base)
+        return 0;
+    uint64 const tracked = mastery->GetScriptValue(SPELL_ARBALEST_MASTERY_PROGRESS);
+    if (!tracked)
+        return mastery->GetStackAmount();
+    return uint8(std::min<uint64>(tracked, mastery->GetStackAmount()));
 }
 
 class witch_hunter_casts : public AllSpellScript
@@ -364,16 +369,24 @@ class witch_hunter_casts : public AllSpellScript
         if (info->Id == SPELL_WITCHBANE_SHOT && Family(channel, 1, 4194304) &&
             player->HasAura(SPELL_ARBALEST_MASTERY) && player->IsAlive())
         {
+            Aura* existing = player->GetAura(SPELL_ARBALEST_MASTERY_PROGRESS);
+            uint8 const prevPvP = existing ? ArbalestPvPStacks(existing) : 0;
             Unit* victim = spell->m_targets.GetUnitTarget();
             if (victim && !victim->IsCharmedOwnedByPlayerOrPlayer())
                 player->CastCustomSpell(SPELL_ARBALEST_MASTERY_PROGRESS, SPELLVALUE_AURA_DURATION, 4000, player,
                                         true);
             else
             {
-                if (Aura* mastery = player->GetAura(SPELL_ARBALEST_MASTERY_PROGRESS))
-                    if (ArbalestPvPExpired(mastery))
-                        player->RemoveAurasDueToSpell(SPELL_ARBALEST_MASTERY_PROGRESS);
+                if (existing && prevPvP == 0)
+                    player->RemoveAurasDueToSpell(SPELL_ARBALEST_MASTERY_PROGRESS);
+                else if (existing && existing->GetStackAmount() != prevPvP)
+                    existing->SetStackAmount(prevPvP);
                 Cast(player, player, SPELL_ARBALEST_MASTERY_PROGRESS);
+            }
+            if (Aura* updated = player->GetAura(SPELL_ARBALEST_MASTERY_PROGRESS))
+            {
+                uint8 const nextPvP = uint8(std::min<uint32>(uint32(prevPvP) + 1, updated->GetStackAmount()));
+                updated->SetScriptValue(SPELL_ARBALEST_MASTERY_PROGRESS, nextPvP);
             }
         }
         if (info->Id == SPELL_SIXFOLD_SHOT_DAMAGE && channel->Id == SPELL_SIXFOLD_SHOT)
@@ -427,8 +440,11 @@ class witch_hunter_casts : public AllSpellScript
             multiplier *= 1.2f;
         if (info->Id == SPELL_WITCHBANE_SHOT && player->HasAura(SPELL_ARBALEST_MASTERY))
             if (Aura* mastery = player->GetAura(SPELL_ARBALEST_MASTERY_PROGRESS))
-                if (!target->IsCharmedOwnedByPlayerOrPlayer() || !ArbalestPvPExpired(mastery))
-                    multiplier *= 1.0f + mastery->GetStackAmount() * 0.15f;
+            {
+                uint8 const stacks = target->IsCharmedOwnedByPlayerOrPlayer() ? ArbalestPvPStacks(mastery) :
+                                                                                mastery->GetStackAmount();
+                multiplier *= 1.0f + stacks * 0.15f;
+            }
         multiplier *= SilverBulletsCreatureTypeShare(player, target, info);
         hit.damage = int32(hit.damage * multiplier);
         hit.damageBeforeTakenMods = int32(hit.damageBeforeTakenMods * multiplier);
