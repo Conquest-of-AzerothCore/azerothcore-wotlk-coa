@@ -21,7 +21,7 @@ INSERT INTO `smart_scripts` (`entryorguid`, `source_type`, `id`, `link`, `event_
 DELETE FROM `creature_text` WHERE `CreatureID` = 918647 AND `GroupID` IN (0, 1) AND `ID` = 0;
 INSERT INTO `creature_text` (`CreatureID`, `GroupID`, `ID`, `Text`, `Type`, `Language`, `Probability`, `Emote`,
     `Duration`, `Sound`, `BroadcastTextId`, `TextRange`, `comment`) VALUES
-(918647, 0, 0, 'Note to self... smaller fuse.', 14, 0, 100, 0, 0, 0, 0, 0, 'Goblin Tanner - On Death'),
+(918647, 0, 0, 'Note to self... smaller fuse...', 14, 0, 100, 0, 0, 0, 0, 0, 'Goblin Tanner - On Death'),
 (918647, 1, 0, 'Perfect! A live target for my prototype!', 14, 0, 100, 0, 0, 0, 0, 0, 'Goblin Tanner - On Aggro');
 
 COMMIT;
