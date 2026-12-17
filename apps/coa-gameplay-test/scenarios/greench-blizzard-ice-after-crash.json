@@ -250,7 +250,16 @@
       "action": "set_health_pct",
       "actor": "p1",
       "target": "greench",
-      "pct": 30
+      "pct": 35
+    },
+    {
+      "action": "assert",
+      "actor": "p1",
+      "label": "CONTROL: Winter's Weight takes the wrecked sleigh away",
+      "metric": "nearby_creature_count",
+      "entry": 9426015,
+      "equals": 0,
+      "within_ms": 1000
     },
     {
       "action": "assert",
