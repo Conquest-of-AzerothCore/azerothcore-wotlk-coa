@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "Challenger Ildrailya stands at her Shadowglen camp (#11509)",
-  "contract": "#11509: the Shadowglen challenger Challenger Ildrailya (10157256) had no template and no spawn, though the client's map marker challenger-shadowglen (map 1 at 10313.30, 819.55) and the camp props of rev_20261125_11 (banner guid 9007710) mark her place. Expected: she stands on the marker on the ground (spawn guid 9013516), with the stand-in display 4849, and players can see her.",
+  "contract": "#11509: the Shadowglen challenger Challenger Ildrailya (10157256) had no template and no spawn, though the client's map marker challenger-shadowglen (map 1 at 10313.30, 819.55) and the camp props of rev_20261125_11 (banner guid 9007710) mark her place. Expected: she stands on the marker on the ground (spawn guid 9013516), with the stand-in display 4849, mounted on Ildrailya's Warsaber (mount display 48640), and players can see her.",
   "timeout_ms": 60000,
   "location": {
     "map": 1,
@@ -65,6 +65,14 @@
       "metric": "nearby_creature_display",
       "entry": 10157256,
       "equals": 4849
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "She rides Ildrailya's Warsaber",
+      "metric": "nearby_creature_mount_display",
+      "entry": 10157256,
+      "equals": 48640
     }
   ]
 }

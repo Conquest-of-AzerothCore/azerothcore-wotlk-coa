@@ -22,6 +22,6 @@ INSERT INTO `creature_template_model` (`CreatureID`, `Idx`, `CreatureDisplayID`,
 DELETE FROM `creature_template_addon` WHERE `entry` = 10157256;
 INSERT INTO `creature_template_addon` (`entry`, `path_id`, `mount`, `bytes1`, `bytes2`, `emote`, `visibilityDistanceType`, `auras`) VALUES
 (10157256, 0, 48640, 0, 0, 0, 0, '');
-DELETE FROM `creature` WHERE `guid` = 9013516;
+DELETE FROM `creature` WHERE `guid` = 9013516 AND `id` = 10157256;
 INSERT INTO `creature` (`guid`, `id`, `map`, `zoneId`, `areaId`, `spawnMask`, `phaseMask`, `equipment_id`, `position_x`, `position_y`, `position_z`, `orientation`, `spawntimesecs`, `wander_distance`, `currentwaypoint`, `curhealth`, `curmana`, `MovementType`, `npcflag`, `unit_flags`, `dynamicflags`, `ScriptName`, `VerifiedBuild`, `CreateObject`, `Comment`) VALUES
 (9013516, 10157256, 1, 0, 0, 1, 1, 0, 10313.3, 819.55, 1326.47, 1.5, 300, 0, 0, 1, 0, 0, 0, 0, 0, '', NULL, 0, 'CoA Shadowglen: Challenger Ildrailya on her map marker by the camp banner, facing Ilthalaine');
