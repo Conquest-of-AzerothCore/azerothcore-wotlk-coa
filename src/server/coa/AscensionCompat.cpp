@@ -5726,6 +5726,7 @@ private:
 
   static constexpr uint32 SPELL_ATTRIBUTES_FIELD = 4;
   static constexpr uint32 X53_TOURING_ROCKET_SUMMON = 75973;
+  static constexpr uint32 CUCKOO_COSMETIC_AURA = 84387;
   static constexpr std::size_t SWAP_ENTRY_ID_POOL = 4096;
   static constexpr uint8 CLIENT_AUTOPLACE_MAX_LEVEL = 10;
   static constexpr std::size_t SPELL_WIRE_RANK = 2;
@@ -7019,7 +7020,8 @@ private:
       Ascension::ClientSpellPatches::Instance().Register(spellId);
     Ascension::ClientSpellPatches::Instance().Register(TinkerReplenishmentFieldAura);
     for (uint32 const spellId : {801292u, 501836u, 501837u, 501838u, 501839u, 501840u, 574346u, 567543u, 567544u,
-        805027u, 807938u, 807939u, 807940u, 807941u, X53_TOURING_ROCKET_SUMMON})
+        805027u, 807938u, 807939u, 807940u, 807941u, X53_TOURING_ROCKET_SUMMON,
+        CUCKOO_COSMETIC_AURA})
       Ascension::ClientSpellPatches::Instance().Register(spellId);
     Ascension::ClientSpellPatches::Instance().Register(VAULT_CLIENT_SPELL);
     for (uint32 const spellId : AscensionGlobalCooldown::GuardianReprisalRanks)
@@ -7319,7 +7321,7 @@ public:
 
     static uint32 ResolveCosmeticSpell(uint32 appearance, uint32 display, uint32 alternate)
     {
-        if (appearance == 2992 || appearance == 51444 || appearance == 52428)
+        if (appearance == 51444 || appearance == 52428)
             return 0;
         if (appearance == 2714)
             display = 985235;
@@ -7347,6 +7349,25 @@ public:
             return 0;
         }
         return 0;
+    }
+
+    void AddCosmeticSpellPatch(ClientDBC::Record const& record, uint32 cosmeticSpell)
+    {
+        if (!cosmeticSpell || sSpellMgr->GetSpellInfo(record.GetUInt32(3)))
+            return;
+
+        std::array<uint32, 17> patch{};
+        for (uint32 field = 0; field < patch.size(); ++field)
+            patch[field] = record.GetUInt32(field);
+        patch[2] = 0;
+        patch[3] = cosmeticSpell;
+        _cosmeticSpellPatches[std::string(record.GetString(2))].push_back(patch);
+    }
+
+    void SendCosmeticSpellPatches(Player* player) const
+    {
+        for (auto const& [displayType, rows] : _cosmeticSpellPatches)
+            SendAppearancePatches(player, rows, displayType.c_str());
     }
 
     static uint32 ResolveShadowhoundDisplay(uint32 creatureId)
@@ -7431,6 +7452,7 @@ public:
     _illusionAppearancePatches.clear();
     _itemSetCollisionPatches.clear();
     _setPieceCategoryPatches.clear();
+    _cosmeticSpellPatches.clear();
     _incarnationCategories.clear();
     _petCategories.clear();
     _petTokens.clear();
@@ -7481,8 +7503,11 @@ public:
                          record.GetUInt32(7), displayId};
       AppearanceInfo& appearance = _appearances[appearanceId];
       if (IsCosmeticCategory(appearance.PrimaryCategory))
+      {
         appearance.CosmeticSpell = ResolveCosmeticSpell(appearanceId,
             displayId, record.GetUInt32(8));
+        AddCosmeticSpellPatch(record, appearance.CosmeticSpell);
+      }
       if (appearance.PrimaryCategory == APPEARANCE_CATEGORY_SHADOWHOUND)
         appearance.CreatureDisplay = ResolveShadowhoundDisplay(displayId);
       if (_petCategories.contains(appearance.PrimaryCategory))
@@ -7723,6 +7748,7 @@ public:
     SendAppearancePatches(player, _illusionAppearancePatches, "APPEARANCE_DISPLAY_TYPE_ITEM_ENCHANT");
     SendAppearancePatches(player, _itemSetCollisionPatches, "APPEARANCE_DISPLAY_TYPE_ITEM");
     SendAppearancePatches(player, _setPieceCategoryPatches, "APPEARANCE_DISPLAY_TYPE_ITEM");
+    SendCosmeticSpellPatches(player);
 
     std::shared_ptr<PlayerCollectionState> state = TakeLoginState(player);
     if (!state)
@@ -10371,6 +10397,7 @@ private:
     std::vector<std::array<uint32, 17>> _illusionAppearancePatches;
     std::vector<std::array<uint32, 17>> _itemSetCollisionPatches;
     std::vector<std::array<uint32, 17>> _setPieceCategoryPatches;
+    std::map<std::string, std::vector<std::array<uint32, 17>>> _cosmeticSpellPatches;
     std::vector<std::array<uint32, 3>> _woodworkingItemAppearancePatches;
     std::mutex _woodworkingRowMutex;
     std::unordered_map<uint32, std::unordered_set<uint32>> _sentWoodworkingItems;
