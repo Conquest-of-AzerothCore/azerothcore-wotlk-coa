@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "name": "High-Risk refinery: the Starving Cultist guards the Elementium Cookfire",
+  "contract": "Ascension footage shows a level 55 elite Starving Cultist (911881) at the Elementium Cookfire in Silithus, casting Shadow Bolt, Belch and Fear. Shadow Bolt 992368 matches the mana she loses per cast, and Belch 992363 is the creature spell beside it. Her Fear costs no mana, like 12542. She stands on the ground, is hostile and casts each spell within 45 seconds.",
+  "timeout_ms": 420000,
+  "players": [
+    { "id": "p", "race": 1, "class": 1, "level": 55 }
+  ],
+  "steps": [
+    { "action": "wait", "ms": 1000 },
+    { "action": "set_health", "actor": "p", "value": 5000000, "maximum": 5000000 },
+    { "action": "teleport", "actor": "p", "map": 1, "x": -6540.243, "y": 1766.78, "z": 5.3 },
+    { "action": "wait", "ms": 1500 },
+    { "action": "set_phase", "label": "Join world phase 1, where the guard is spawned", "actor": "p", "value": 1 },
+    { "action": "wait", "ms": 1000 },
+    { "action": "bind_nearby", "actor": "p", "as": "cultist", "entry": 911881, "radius": 20 },
+    { "action": "assert", "label": "The Cultist stands on the ground", "actor": "p", "metric": "spawn_ground_gap", "guid": 12101163, "spawn_type": "creature", "min": -0.35, "max": 0.35 },
+    { "action": "assert", "label": "The Cultist is hostile", "actor": "cultist", "metric": "reaction_to", "target": "p", "equals": 1 },
+    { "action": "creature_attack", "label": "The guard fights the player", "actor": "cultist", "target": "p" },
+    { "action": "assert", "label": "The Cultist casts Shadow Bolt", "actor": "cultist", "metric": "spell_cast_count", "spell": 992368, "min": 2, "within_ms": 20000 },
+    { "action": "assert", "label": "Shadow Bolt damages the player", "actor": "p", "metric": "spell_damage_count", "spell": 992368, "caster": "cultist", "target": "p", "min": 1, "within_ms": 20000 },
+    { "action": "assert", "label": "The Cultist casts Belch", "actor": "cultist", "metric": "spell_cast_count", "spell": 992363, "min": 1, "within_ms": 45000 },
+    { "action": "assert", "label": "Belch damages the player", "actor": "p", "metric": "spell_damage_count", "spell": 992364, "caster": "cultist", "target": "p", "min": 1, "within_ms": 60000 },
+    { "action": "assert", "label": "The Cultist casts Fear", "actor": "cultist", "metric": "spell_cast_count", "spell": 12542, "min": 1, "within_ms": 60000 },
+    { "action": "snapshot", "actor": "cultist", "metric": "spell_cast_count", "spell": 992368, "save_as": "bolts_at_fear" },
+    { "action": "assert", "label": "Fear is on the player", "actor": "p", "metric": "aura", "spell": 12542, "min": 1, "within_ms": 130000 },
+    { "action": "assert", "label": "The Cultist goes on casting Shadow Bolt after Fear", "actor": "cultist", "metric": "spell_cast_count", "spell": 992368, "relative_to": "bolts_at_fear", "min": 2, "within_ms": 30000 }
+  ]
+}

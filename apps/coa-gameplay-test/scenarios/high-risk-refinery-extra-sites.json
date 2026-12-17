@@ -8,8 +8,8 @@
   ],
   "steps": [
     { "action": "wait", "ms": 1000 },
-    { "action": "set_health", "actor": "p", "value": 5000000, "maximum": 5000000 },
     { "action": "set_aura", "actor": "p", "spell": 1004019, "stacks": 1 },
+    { "action": "set_health", "actor": "p", "value": 5000000, "maximum": 5000000 },
     { "action": "add_item", "actor": "p", "item": 1303735, "count": 6 },
     { "action": "add_item", "actor": "p", "item": 1303744, "count": 2 },
     { "action": "add_item", "actor": "p", "item": 1303753, "count": 2 },
@@ -100,7 +100,7 @@
     { "action": "wait", "ms": 2000 },
     { "action": "assert", "label": "Lava Bloom 4, Burning Steppes: one plant is spawned", "actor": "p", "metric": "nearby_gameobject_count", "entry": 395804, "equals": 1, "within_ms": 3000 },
     { "action": "assert", "label": "Lava Bloom 4, Burning Steppes: the plant rests on the ground", "actor": "p", "metric": "spawn_ground_gap", "guid": 12101154, "spawn_type": "gameobject", "min": -0.35, "max": 0.35 },
-    { "action": "teleport", "actor": "p", "map": 0, "x": 2906.99, "y": -3926.27, "z": 111.86 },
+    { "action": "teleport", "actor": "p", "map": 0, "x": 2918.92, "y": -3927.36, "z": 109.4 },
     { "action": "wait", "ms": 1500 },
     { "action": "set_phase", "label": "Join world phase 1, where the stations are spawned", "actor": "p", "value": 1 },
     { "action": "wait", "ms": 2000 },
