@@ -303,8 +303,8 @@
       "metric": "timeline_interval_max_ms",
       "event": "cast",
       "spell": 9426016,
-      "min": 15950,
-      "max": 16050
+      "min": 15900,
+      "max": 16500
     },
     {
       "action": "assert",

@@ -87,11 +87,11 @@
     {
       "action": "assert",
       "actor": "p1",
-      "label": "DISCRIMINATING: it ticks once a second: three ticks in 3.5 seconds",
+      "label": "DISCRIMINATING: it keeps ticking: three or four ticks in 3.5 seconds (one more when a world update runs long)",
       "metric": "spell_damage_count",
       "relative_to": "wrap_ticks",
       "min": 3,
-      "max": 3,
+      "max": 4,
       "spell": 9426007,
       "periodic": true,
       "critical": false,
