@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "High-Risk refinery: moved and raised stations rest on the floor and refine",
-  "contract": "Ascension footage and the client map place the Hellish Altar between the hooded statues of Serpent's Coil, the Altar of the Sea God on the pedestal in the Temple of Arkkoran, the Arcane Firepit in Mazthoril, the Elementium Cookfire in the north-west Silithus camp, the Dreadmaul Emberloom on top of Dreadmaul Rock and the Forge of Ice between its two lamps. The Altar of Bones and the Unearthed Ancient Altar stand on their chamber floors, and the Shadowflame Cookfire and the Ghost-Touched Loom stand on theirs instead of inside them. A level 60 High-Risk character two yards from each station refines one raw material into one product, and every guard stands on the floor. The Enthralled Silithid is hostile like the silithids of Hive'Zora around it. Nothing is left at the old Hellish Altar spot.",
+  "contract": "Ascension footage and the client map place the Hellish Altar between the hooded statues of Serpent's Coil, the Altar of the Sea God on the pedestal in the Temple of Arkkoran, the Arcane Firepit in Mazthoril, the Elementium Cookfire in the north-west Silithus camp, the Dreadmaul Emberloom on top of Dreadmaul Rock and the Forge of Ice between its two lamps. The Altar of Bones and the Unearthed Ancient Altar stand on their chamber floors, the latter in the lower cave of Hive'Zora, and the Shadowflame Cookfire and the Ghost-Touched Loom stand on theirs instead of inside them. A level 60 High-Risk character two yards from each station refines one raw material into one product, and every guard stands on the floor. The Enthralled Silithid is hostile like the silithids of Hive'Zora around it. Nothing is left at the old Hellish Altar spot.",
   "timeout_ms": 300000,
   "players": [
     { "id": "p", "race": 1, "class": 1, "level": 60 }
@@ -86,11 +86,12 @@
     { "action": "assert", "label": "Altar of Bones: the Dark Enchantress stands on the floor", "actor": "p", "metric": "spawn_ground_gap", "guid": 12101001, "spawn_type": "creature", "min": -0.35, "max": 0.35 },
     { "action": "use_item", "actor": "p", "item": 1303736, "spell": 1979733 },
     { "action": "assert", "label": "Altar of Bones: the raw material is refined", "actor": "p", "metric": "item_count", "item": 1303709, "equals": 1, "within_ms": 8000 },
-    { "action": "teleport", "actor": "p", "map": 1, "x": -7419.9, "y": 1825.6, "z": -34.21 },
+    { "action": "teleport", "actor": "p", "map": 1, "x": -7418.486, "y": 1822.961, "z": -101.0 },
     { "action": "wait", "ms": 1500 },
     { "action": "set_phase", "label": "Join world phase 1, where the stations are spawned", "actor": "p", "value": 1 },
     { "action": "wait", "ms": 2000 },
     { "action": "assert", "label": "Unearthed Ancient Altar: one station is spawned", "actor": "p", "metric": "nearby_gameobject_count", "entry": 395763, "equals": 1, "within_ms": 3000 },
+    { "action": "assert", "label": "Unearthed Ancient Altar: the station is in the lower chamber", "actor": "p", "metric": "spawn_distance", "guid": 12101011, "spawn_type": "gameobject", "x": -7418.486, "y": 1824.961, "z": -101.24, "max": 0.5 },
     { "action": "assert", "label": "Unearthed Ancient Altar: the station rests on the floor", "actor": "p", "metric": "spawn_ground_gap", "guid": 12101011, "spawn_type": "gameobject", "min": -0.35, "max": 0.35 },
     { "action": "assert", "label": "Unearthed Ancient Altar: the Twilight Delver stands on the floor", "actor": "p", "metric": "spawn_ground_gap", "guid": 12101009, "spawn_type": "creature", "min": -0.35, "max": 0.35 },
     { "action": "assert", "label": "Unearthed Ancient Altar: the first Enthralled Silithid stands on the floor", "actor": "p", "metric": "spawn_ground_gap", "guid": 12101012, "spawn_type": "creature", "min": -0.35, "max": 0.35 },
