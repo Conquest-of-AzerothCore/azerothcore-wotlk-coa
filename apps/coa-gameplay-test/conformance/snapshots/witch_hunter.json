@@ -5,7 +5,7 @@
     "all": {
       "arguments": [],
       "files": {
-        "manifest.json": "8528a4a08097e11b5bc4b027eeac5815652c5d7df88fce0d6f2c90485ae6df2b",
+        "manifest.json": "9f44051b78cf1dd4823d5c7d5ed0effeaf45f016eff562ce01a285a5bcc85c79",
         "scenarios/conformance-witch-hunter-behaviour-1257670-aura-presence-ally.json": "d60dbd0d261b7c1cdb30e18706336406dbdf1669b778240c7d52b95fe932bd1e",
         "scenarios/conformance-witch-hunter-behaviour-1257670-cast-applies-aura-replenish-duration.json": "d506569b44479495095186b1bda07063a6b0ab43e4960489b46b284b68e0e6aa",
         "scenarios/conformance-witch-hunter-behaviour-1257670-metric-delta-replenish-held.json": "cfd27f7262301c71976674ccaa46bed1556fedb920086fe3a981bfc80011b20e",
@@ -1500,8 +1500,8 @@
         "scenarios/conformance-witch-hunter-behaviour-705533-metric-delta-sip-heal.json": "22bb86b030010e2887738064b53cf57d64f8bd87430684a665aa594dd48ddec1",
         "scenarios/conformance-witch-hunter-behaviour-705533-metric-delta-sip-mana.json": "f6d690b864a1587b5a93f3515b895ff3843ee0a30d4e147aa3de1c12bc500c25",
         "scenarios/conformance-witch-hunter-behaviour-705534-script-hit-strike-back.json": "494285127ce52c98f63bbeebcbcaaf00aa4fd4752ef45fad8c412ae308c574fc",
-        "scenarios/conformance-witch-hunter-behaviour-706240-metric-delta-arbalest-cap.json": "4683c8059ddc0b84bd6b8acac9ef03a2a3b6696ad6853a8c3142b54fa6acf74b",
-        "scenarios/conformance-witch-hunter-behaviour-706240-shot-ramp-witchbane-ramp.json": "f53b357c62fe23dd7662bffc85e816ae69b918b2b384883d6dc2a868dd8f0acf",
+        "scenarios/conformance-witch-hunter-behaviour-706240-metric-delta-arbalest-cap.json": "3f3d9a04032b0a5bfdfced166ccd7e5af12f2028b54f5a82da9913d0316cbd44",
+        "scenarios/conformance-witch-hunter-behaviour-706240-shot-ramp-witchbane-ramp.json": "622c7a913e213a0907259ffdd960ae51287a2a4c8adc47f238820319a0c3b53e",
         "scenarios/conformance-witch-hunter-behaviour-706260-cast-period-leap-arms-control.json": "53c599f000172fc3ca43d13a215a410b4c3b481b98d58090ab6638ec44542c3e",
         "scenarios/conformance-witch-hunter-behaviour-706260-cast-period-leap-arms-treatment.json": "2770f4ca296eeb0a897e48d95c71596e076692a895420c87e9c6382fc07f7a96",
         "scenarios/conformance-witch-hunter-behaviour-706260-cast-period-scent-duration-control.json": "2ad4cb1693de8401f62e9f9841b3dc7b81461fdda58ad5c803e2ed0daaffff00",

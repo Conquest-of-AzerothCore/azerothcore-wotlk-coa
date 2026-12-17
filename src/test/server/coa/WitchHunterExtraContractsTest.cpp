@@ -102,3 +102,49 @@ TEST(WitchHunterExtraContractsTest, BrandOfTheDamnedDamageUsesTwilightSchoolMask
     EXPECT_FLOAT_EQ(found->sp, 1.0f);
     EXPECT_EQ(found->school, uint32(SPELL_SCHOOL_MASK_HOLY | SPELL_SCHOOL_MASK_SHADOW));
 }
+
+TEST(WitchHunterExtraContractsTest, TwilightFrenzyDamageRaisesTargetCapToTwelve)
+{
+    auto frenzy = SpellInfoBuilder()
+        .WithId(805751)
+        .WithSpellFamilyName(21)
+        .WithSpellFamilyFlags(0, 1048576, 0)
+        .BuildUnique();
+    frenzy->MaxAffectedTargets = 0;
+
+    auto damage = SpellInfoBuilder()
+        .WithId(805752)
+        .WithSpellFamilyName(21)
+        .WithEffect(EFFECT_0, SPELL_EFFECT_TRIGGER_SPELL)
+        .WithEffectTriggerSpell(EFFECT_0, 805753)
+        .BuildUnique();
+    damage->MaxAffectedTargets = 8;
+
+    auto shot = SpellInfoBuilder()
+        .WithId(805753)
+        .WithSpellFamilyName(21)
+        .WithSpellFamilyFlags(33554432, 0, 0)
+        .BuildUnique();
+    shot->MaxAffectedTargets = 0;
+
+    AscensionWitchHunter::ApplyContracts(frenzy.get());
+    AscensionWitchHunter::ApplyContracts(damage.get());
+    AscensionWitchHunter::ApplyContracts(shot.get());
+
+    EXPECT_EQ(frenzy->MaxAffectedTargets, 0u);
+    EXPECT_EQ(damage->MaxAffectedTargets, 12u);
+    EXPECT_EQ(shot->MaxAffectedTargets, 0u);
+}
+
+TEST(WitchHunterExtraContractsTest, TwilightFrenzyDamageLeavesNonWitchHunterFamilyUntouched)
+{
+    auto foreign = SpellInfoBuilder()
+        .WithId(805752)
+        .WithSpellFamilyName(0)
+        .BuildUnique();
+    foreign->MaxAffectedTargets = 8;
+
+    AscensionWitchHunter::ApplyContracts(foreign.get());
+
+    EXPECT_EQ(foreign->MaxAffectedTargets, 8u);
+}
