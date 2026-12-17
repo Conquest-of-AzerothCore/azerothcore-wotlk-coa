@@ -915,10 +915,11 @@ Bloodforged.HighRiskEliteRespawnMinutes = "45 60"
 #                     the elite rules: Bloodforged.EliteEpicPercent, Bloodforged.EliteHeroicUpgradePercent,
 #                     the elite Ephemeral Key chance and elite Marks of War. Every other elite drops like a
 #                     normal mob. The default lists Ascension's High-Risk elites (Scarlet Master Smith and
-#                     Skinner, Cult of the Damned, Azshara, Silithus and elemental elites, 918530-919450).
-#        Default:     "918530 918547 918550 918555 918562 918563 918578 918588 918589 918590 918591 918647 918648 918690 919448 919450"
+#                     Skinner, Cult of the Damned, Azshara, Silithus and elemental elites, and the
+#                     other refinery guards).
+#        Default:     "110941 911881 911882 918530 918547 918550 918555 918562 918563 918578 918588 918589 918590 918591 918647 918648 918690 919448 919450 997440"
 
-Bloodforged.HighRiskEliteEntries = "918530 918547 918550 918555 918562 918563 918578 918588 918589 918590 918591 918647 918648 918690 919448 919450"
+Bloodforged.HighRiskEliteEntries = "110941 911881 911882 918530 918547 918550 918555 918562 918563 918578 918588 918589 918590 918591 918647 918648 918690 919448 919450 997440"
 
 #    Bloodforged.EndgameRareMinRequiredLevel
 #        Description: In the level 60 zones listed under Bloodforged.Level60EndgameZonesOnly, rare and
