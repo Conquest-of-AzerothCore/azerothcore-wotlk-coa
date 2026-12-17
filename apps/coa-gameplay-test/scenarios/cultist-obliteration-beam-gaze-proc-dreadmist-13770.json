@@ -1,0 +1,979 @@
+{
+  "schema": 1,
+  "name": "Obliteration Beam and Gaze of C'Thun proc the Dreadmist 3-piece (#13770)",
+  "contract": [
+    "#13770: the Dreadmist 3-piece bonus 823716 reads 'Casting damaging spells has a chance to unleash Mythical",
+    "Volley, dealing Chaos damage to all enemies in combat' (Spell.dbc ProcChance 25). Obliteration Beam 806897 and",
+    "Gaze of C'Thun 502143 are damaging spells whose damage is dealt by the triggered helpers 805573 and 520332",
+    "(SPELL_EFFECT_TRIGGER_SPELL_WITH_VALUE). The bonus's spell_proc row takes damage hits only, so the undamaging",
+    "parent hit never rolled, and Aura::GetProcEffectMask refused the helpers as triggered spells. A level-80, hit-",
+    "capped Cultist casts both spells at ten clustered dummies, first without the bonus (no Mythical Volley may",
+    "appear), then with it: six Beams strike up to ten dummies each and fifteen Gazes strike up to four each, 60",
+    "rolls per spell. spell_proc_count reads the casts 823716 itself triggered and spell_damage_count the Mythical",
+    "Volley 823697 hits; each is read relative to a snapshot taken before that spell's casts, so one spell's procs",
+    "cannot pass for the other's. The chance of no proc at 25% is 0.75^60 = 3.2e-8 per spell, and at most 0.75^40 =",
+    "1.0e-5 at the 40-hit floor the setup requires. Without the repair neither helper can roll, so both counts stay 0",
+    "whatever the dice say. Whether periodic channel damage (Eldritch Devastation, Psychic Suppression) should count",
+    "is not covered here. The bonus has a 15 s internal cooldown (rev_20261216_520): a live combat log of 2026-08-17",
+    "shows 114 volleys of one player, never less than 14.5 s apart. Six Beams take about 5 s and fifteen Gazes about",
+    "12 s, so each phase must proc exactly once; the 16 s wait between them ends the first cooldown."
+  ],
+  "timeout_ms": 120000,
+  "players": [
+    {
+      "id": "cultist",
+      "race": 1,
+      "class": 25,
+      "level": 80,
+      "spell_hit_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "d00",
+      "owner": "cultist",
+      "entry": 36,
+      "level": 80,
+      "health": 5000000,
+      "dx": 12,
+      "dy": 0,
+      "stationary": true
+    },
+    {
+      "id": "d01",
+      "owner": "cultist",
+      "entry": 36,
+      "level": 80,
+      "health": 5000000,
+      "dx": 13.5,
+      "dy": 0,
+      "stationary": true
+    },
+    {
+      "id": "d02",
+      "owner": "cultist",
+      "entry": 36,
+      "level": 80,
+      "health": 5000000,
+      "dx": 10.5,
+      "dy": 0,
+      "stationary": true
+    },
+    {
+      "id": "d03",
+      "owner": "cultist",
+      "entry": 36,
+      "level": 80,
+      "health": 5000000,
+      "dx": 12,
+      "dy": 1.5,
+      "stationary": true
+    },
+    {
+      "id": "d04",
+      "owner": "cultist",
+      "entry": 36,
+      "level": 80,
+      "health": 5000000,
+      "dx": 12,
+      "dy": -1.5,
+      "stationary": true
+    },
+    {
+      "id": "d05",
+      "owner": "cultist",
+      "entry": 36,
+      "level": 80,
+      "health": 5000000,
+      "dx": 13.5,
+      "dy": 1.5,
+      "stationary": true
+    },
+    {
+      "id": "d06",
+      "owner": "cultist",
+      "entry": 36,
+      "level": 80,
+      "health": 5000000,
+      "dx": 13.5,
+      "dy": -1.5,
+      "stationary": true
+    },
+    {
+      "id": "d07",
+      "owner": "cultist",
+      "entry": 36,
+      "level": 80,
+      "health": 5000000,
+      "dx": 10.5,
+      "dy": 1.5,
+      "stationary": true
+    },
+    {
+      "id": "d08",
+      "owner": "cultist",
+      "entry": 36,
+      "level": 80,
+      "health": 5000000,
+      "dx": 10.5,
+      "dy": -1.5,
+      "stationary": true
+    },
+    {
+      "id": "d09",
+      "owner": "cultist",
+      "entry": 36,
+      "level": 80,
+      "health": 5000000,
+      "dx": 15,
+      "dy": 0,
+      "stationary": true
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let spawn AI and level scaling settle",
+      "ms": 5000
+    },
+    {
+      "action": "learn",
+      "actor": "cultist",
+      "spell": 806897
+    },
+    {
+      "action": "learn",
+      "actor": "cultist",
+      "spell": 502143
+    },
+    {
+      "action": "set_aura",
+      "actor": "cultist",
+      "spell": 500706,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "cultist",
+      "power": 0,
+      "value": 2000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "cultist",
+      "spell": 806897
+    },
+    {
+      "action": "cast",
+      "label": "CONTROL: Obliteration Beam without the set bonus",
+      "actor": "cultist",
+      "spell": 806897,
+      "target": "d00",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 800
+    },
+    {
+      "action": "set_aura",
+      "actor": "cultist",
+      "spell": 500706,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "cultist",
+      "power": 0,
+      "value": 2000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "cultist",
+      "spell": 502143
+    },
+    {
+      "action": "cast",
+      "label": "CONTROL: Gaze of C'Thun without the set bonus",
+      "actor": "cultist",
+      "spell": 502143,
+      "target": "d00",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 800
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the control Beam damages its targets",
+      "actor": "cultist",
+      "metric": "spell_damage_count",
+      "spell": 805573,
+      "min": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the control Gaze damages its targets",
+      "actor": "cultist",
+      "metric": "spell_damage_count",
+      "spell": 520332,
+      "min": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: no Mythical Volley without the set bonus",
+      "actor": "cultist",
+      "metric": "spell_damage_count",
+      "spell": 823697,
+      "equals": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "Dreadmist 3-piece bonus",
+      "actor": "cultist",
+      "spell": 823716,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the set bonus is active",
+      "actor": "cultist",
+      "metric": "aura",
+      "spell": 823716,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the set bonus rolls 25%",
+      "actor": "cultist",
+      "metric": "spell_proc_chance",
+      "spell": 823716,
+      "equals": 25
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the set bonus has its 15 s cooldown",
+      "actor": "cultist",
+      "metric": "spell_proc_cooldown_ms",
+      "spell": 823716,
+      "equals": 15000
+    },
+    {
+      "action": "snapshot",
+      "actor": "cultist",
+      "metric": "spell_damage_count",
+      "spell": 805573,
+      "save_as": "beam_hits"
+    },
+    {
+      "action": "snapshot",
+      "actor": "cultist",
+      "metric": "spell_proc_count",
+      "spell": 823716,
+      "save_as": "beam_procs"
+    },
+    {
+      "action": "snapshot",
+      "actor": "cultist",
+      "metric": "spell_damage_count",
+      "spell": 823697,
+      "save_as": "beam_volley"
+    },
+    {
+      "action": "set_aura",
+      "actor": "cultist",
+      "spell": 500706,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "cultist",
+      "power": 0,
+      "value": 2000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "cultist",
+      "spell": 806897
+    },
+    {
+      "action": "cast",
+      "label": "Obliteration Beam 1 with the set bonus",
+      "actor": "cultist",
+      "spell": 806897,
+      "target": "d00",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 800
+    },
+    {
+      "action": "set_aura",
+      "actor": "cultist",
+      "spell": 500706,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "cultist",
+      "power": 0,
+      "value": 2000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "cultist",
+      "spell": 806897
+    },
+    {
+      "action": "cast",
+      "label": "Obliteration Beam 2 with the set bonus",
+      "actor": "cultist",
+      "spell": 806897,
+      "target": "d00",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 800
+    },
+    {
+      "action": "set_aura",
+      "actor": "cultist",
+      "spell": 500706,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "cultist",
+      "power": 0,
+      "value": 2000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "cultist",
+      "spell": 806897
+    },
+    {
+      "action": "cast",
+      "label": "Obliteration Beam 3 with the set bonus",
+      "actor": "cultist",
+      "spell": 806897,
+      "target": "d00",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 800
+    },
+    {
+      "action": "set_aura",
+      "actor": "cultist",
+      "spell": 500706,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "cultist",
+      "power": 0,
+      "value": 2000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "cultist",
+      "spell": 806897
+    },
+    {
+      "action": "cast",
+      "label": "Obliteration Beam 4 with the set bonus",
+      "actor": "cultist",
+      "spell": 806897,
+      "target": "d00",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 800
+    },
+    {
+      "action": "set_aura",
+      "actor": "cultist",
+      "spell": 500706,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "cultist",
+      "power": 0,
+      "value": 2000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "cultist",
+      "spell": 806897
+    },
+    {
+      "action": "cast",
+      "label": "Obliteration Beam 5 with the set bonus",
+      "actor": "cultist",
+      "spell": 806897,
+      "target": "d00",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 800
+    },
+    {
+      "action": "set_aura",
+      "actor": "cultist",
+      "spell": 500706,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "cultist",
+      "power": 0,
+      "value": 2000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "cultist",
+      "spell": 806897
+    },
+    {
+      "action": "cast",
+      "label": "Obliteration Beam 6 with the set bonus",
+      "actor": "cultist",
+      "spell": 806897,
+      "target": "d00",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 800
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Obliteration Beam landed at least 40 damage hits",
+      "actor": "cultist",
+      "metric": "spell_damage_count",
+      "spell": 805573,
+      "relative_to": "beam_hits",
+      "min": 40,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Obliteration Beam procs the set bonus, once within its 15 s cooldown",
+      "actor": "cultist",
+      "metric": "spell_proc_count",
+      "spell": 823716,
+      "relative_to": "beam_procs",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Mythical Volley damages enemies after Obliteration Beam",
+      "actor": "cultist",
+      "metric": "spell_damage_count",
+      "spell": 823697,
+      "relative_to": "beam_volley",
+      "min": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "wait",
+      "label": "Let the set bonus's 15 s cooldown end before Gaze",
+      "ms": 16000
+    },
+    {
+      "action": "snapshot",
+      "actor": "cultist",
+      "metric": "spell_damage_count",
+      "spell": 520332,
+      "save_as": "gaze_hits"
+    },
+    {
+      "action": "snapshot",
+      "actor": "cultist",
+      "metric": "spell_proc_count",
+      "spell": 823716,
+      "save_as": "gaze_procs"
+    },
+    {
+      "action": "snapshot",
+      "actor": "cultist",
+      "metric": "spell_damage_count",
+      "spell": 823697,
+      "save_as": "gaze_volley"
+    },
+    {
+      "action": "set_aura",
+      "actor": "cultist",
+      "spell": 500706,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "cultist",
+      "power": 0,
+      "value": 2000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "cultist",
+      "spell": 502143
+    },
+    {
+      "action": "cast",
+      "label": "Gaze of C'Thun 1 with the set bonus",
+      "actor": "cultist",
+      "spell": 502143,
+      "target": "d00",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 800
+    },
+    {
+      "action": "set_aura",
+      "actor": "cultist",
+      "spell": 500706,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "cultist",
+      "power": 0,
+      "value": 2000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "cultist",
+      "spell": 502143
+    },
+    {
+      "action": "cast",
+      "label": "Gaze of C'Thun 2 with the set bonus",
+      "actor": "cultist",
+      "spell": 502143,
+      "target": "d00",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 800
+    },
+    {
+      "action": "set_aura",
+      "actor": "cultist",
+      "spell": 500706,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "cultist",
+      "power": 0,
+      "value": 2000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "cultist",
+      "spell": 502143
+    },
+    {
+      "action": "cast",
+      "label": "Gaze of C'Thun 3 with the set bonus",
+      "actor": "cultist",
+      "spell": 502143,
+      "target": "d00",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 800
+    },
+    {
+      "action": "set_aura",
+      "actor": "cultist",
+      "spell": 500706,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "cultist",
+      "power": 0,
+      "value": 2000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "cultist",
+      "spell": 502143
+    },
+    {
+      "action": "cast",
+      "label": "Gaze of C'Thun 4 with the set bonus",
+      "actor": "cultist",
+      "spell": 502143,
+      "target": "d00",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 800
+    },
+    {
+      "action": "set_aura",
+      "actor": "cultist",
+      "spell": 500706,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "cultist",
+      "power": 0,
+      "value": 2000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "cultist",
+      "spell": 502143
+    },
+    {
+      "action": "cast",
+      "label": "Gaze of C'Thun 5 with the set bonus",
+      "actor": "cultist",
+      "spell": 502143,
+      "target": "d00",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 800
+    },
+    {
+      "action": "set_aura",
+      "actor": "cultist",
+      "spell": 500706,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "cultist",
+      "power": 0,
+      "value": 2000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "cultist",
+      "spell": 502143
+    },
+    {
+      "action": "cast",
+      "label": "Gaze of C'Thun 6 with the set bonus",
+      "actor": "cultist",
+      "spell": 502143,
+      "target": "d00",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 800
+    },
+    {
+      "action": "set_aura",
+      "actor": "cultist",
+      "spell": 500706,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "cultist",
+      "power": 0,
+      "value": 2000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "cultist",
+      "spell": 502143
+    },
+    {
+      "action": "cast",
+      "label": "Gaze of C'Thun 7 with the set bonus",
+      "actor": "cultist",
+      "spell": 502143,
+      "target": "d00",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 800
+    },
+    {
+      "action": "set_aura",
+      "actor": "cultist",
+      "spell": 500706,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "cultist",
+      "power": 0,
+      "value": 2000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "cultist",
+      "spell": 502143
+    },
+    {
+      "action": "cast",
+      "label": "Gaze of C'Thun 8 with the set bonus",
+      "actor": "cultist",
+      "spell": 502143,
+      "target": "d00",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 800
+    },
+    {
+      "action": "set_aura",
+      "actor": "cultist",
+      "spell": 500706,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "cultist",
+      "power": 0,
+      "value": 2000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "cultist",
+      "spell": 502143
+    },
+    {
+      "action": "cast",
+      "label": "Gaze of C'Thun 9 with the set bonus",
+      "actor": "cultist",
+      "spell": 502143,
+      "target": "d00",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 800
+    },
+    {
+      "action": "set_aura",
+      "actor": "cultist",
+      "spell": 500706,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "cultist",
+      "power": 0,
+      "value": 2000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "cultist",
+      "spell": 502143
+    },
+    {
+      "action": "cast",
+      "label": "Gaze of C'Thun 10 with the set bonus",
+      "actor": "cultist",
+      "spell": 502143,
+      "target": "d00",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 800
+    },
+    {
+      "action": "set_aura",
+      "actor": "cultist",
+      "spell": 500706,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "cultist",
+      "power": 0,
+      "value": 2000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "cultist",
+      "spell": 502143
+    },
+    {
+      "action": "cast",
+      "label": "Gaze of C'Thun 11 with the set bonus",
+      "actor": "cultist",
+      "spell": 502143,
+      "target": "d00",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 800
+    },
+    {
+      "action": "set_aura",
+      "actor": "cultist",
+      "spell": 500706,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "cultist",
+      "power": 0,
+      "value": 2000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "cultist",
+      "spell": 502143
+    },
+    {
+      "action": "cast",
+      "label": "Gaze of C'Thun 12 with the set bonus",
+      "actor": "cultist",
+      "spell": 502143,
+      "target": "d00",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 800
+    },
+    {
+      "action": "set_aura",
+      "actor": "cultist",
+      "spell": 500706,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "cultist",
+      "power": 0,
+      "value": 2000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "cultist",
+      "spell": 502143
+    },
+    {
+      "action": "cast",
+      "label": "Gaze of C'Thun 13 with the set bonus",
+      "actor": "cultist",
+      "spell": 502143,
+      "target": "d00",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 800
+    },
+    {
+      "action": "set_aura",
+      "actor": "cultist",
+      "spell": 500706,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "cultist",
+      "power": 0,
+      "value": 2000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "cultist",
+      "spell": 502143
+    },
+    {
+      "action": "cast",
+      "label": "Gaze of C'Thun 14 with the set bonus",
+      "actor": "cultist",
+      "spell": 502143,
+      "target": "d00",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 800
+    },
+    {
+      "action": "set_aura",
+      "actor": "cultist",
+      "spell": 500706,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "cultist",
+      "power": 0,
+      "value": 2000
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "cultist",
+      "spell": 502143
+    },
+    {
+      "action": "cast",
+      "label": "Gaze of C'Thun 15 with the set bonus",
+      "actor": "cultist",
+      "spell": 502143,
+      "target": "d00",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 800
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Gaze of C'Thun landed at least 40 damage hits",
+      "actor": "cultist",
+      "metric": "spell_damage_count",
+      "spell": 520332,
+      "relative_to": "gaze_hits",
+      "min": 40,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Gaze of C'Thun procs the set bonus, once within its 15 s cooldown",
+      "actor": "cultist",
+      "metric": "spell_proc_count",
+      "spell": 823716,
+      "relative_to": "gaze_procs",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Mythical Volley damages enemies after Gaze of C'Thun",
+      "actor": "cultist",
+      "metric": "spell_damage_count",
+      "spell": 823697,
+      "relative_to": "gaze_volley",
+      "min": 1,
+      "within_ms": 2000
+    }
+  ]
+}

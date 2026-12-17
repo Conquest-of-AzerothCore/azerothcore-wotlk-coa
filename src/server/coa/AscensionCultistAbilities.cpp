@@ -312,6 +312,7 @@ public:
         {
             Accumulate(player, target, 706910, damage / 2);
             player->RemoveAurasDueToSpell(712291);
+            Cast(player, player, 712291);
         }
         if (Named(info, 500714) && damage)
         {

@@ -907,6 +907,8 @@ uint32 Player::EnvironmentalDamage(EnviromentalDamage type, uint32 damage)
             break;
     }
 
+    sScriptMgr->OnPlayerModifyEnvironmentalDamage(this, type, damage, absorb);
+
     Unit::DealDamageMods(this, damage, &absorb);
 
     WorldPackets::CombatLog::EnvironmentalDamageLog packet;

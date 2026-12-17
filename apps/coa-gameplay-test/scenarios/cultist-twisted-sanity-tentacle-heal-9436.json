@@ -1,0 +1,164 @@
+{
+  "schema": 1,
+  "name": "Cultist: Twisted Sanity heals Black Blood allies as the Tentacle's own Twisted Sanity heal (#9436)",
+  "contract": [
+    "Twisted Sanity 706187 (Spell.dbc, $s1 = 30): 'Allies affected by your Black Blood are now healed for $s1% of the",
+    "damage dealt by your Tentacles.' Its own heal is 806767 'Twisted Sanity' ('Twisted Sanity heals you.'), and live",
+    "combat logs of August 2026 show a Tentacle casting 806767 on each party member in the millisecond of its hit.",
+    "Shadow Pennant 500773 is another talent's heal; the player cast it here, so Twisted Sanity never appeared in the",
+    "combat log (#9436). A Cultist marks two allies with Black Blood through Malevolence, one ally loses it, and",
+    "Tentacle of Y'shaarj 50096 slams the dummy once per summon. Each slam must heal the marked ally once by 806767",
+    "from the creature for 0.30 of the slam, never by 500773, and must not heal the unmarked ally. The slam scales",
+    "with Stamina, so 2000 fixture Stamina makes it large enough that flooring each heal moves the ratio by under",
+    "0.005. Corruptor's Gaze 802048 ('Increases the damage of your Tentacles by 20%') raises the slam, not the share:",
+    "applied again to the heal the Tentacle casts it would read 0.36. The slam cannot miss: a spell modifier doubles",
+    "its hit chance and Ice Lock stuns the dummy, so it neither dodges nor parries."
+  ],
+  "timeout_ms": 90000,
+  "location": { "map": 0, "x": -8949.95, "y": -132.493, "z": 83.5312, "o": 0 },
+  "players": [
+    {
+      "id": "cultist", "race": 1, "class": 25, "level": 80, "spell_hit_rating": 10000, "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    },
+    { "id": "ally", "race": 1, "class": 1, "level": 80 },
+    { "id": "unmarked", "race": 1, "class": 1, "level": 80 }
+  ],
+  "creatures": [
+    {
+      "id": "dummy", "owner": "cultist", "entry": 36, "level": 80, "health": 5000000, "distance": 3,
+      "stationary": true
+    }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let spawn AI and level scaling settle", "ms": 5000 },
+    { "action": "group", "actor": "cultist", "target": "ally" },
+    { "action": "group", "actor": "cultist", "target": "unmarked" },
+    { "action": "learn", "label": "Malevolence", "actor": "cultist", "spell": 500714 },
+    { "action": "learn", "label": "Tentacle of Y'shaarj", "actor": "cultist", "spell": 802044 },
+    { "action": "learn", "label": "Twisted Sanity", "actor": "cultist", "spell": 706187 },
+    {
+      "action": "assert", "label": "SETUP: Twisted Sanity is active",
+      "actor": "cultist", "metric": "aura", "spell": 706187, "equals": 1, "within_ms": 2000
+    },
+    {
+      "action": "assert", "label": "SETUP: the Cultist starts without Corruptor's Gaze",
+      "actor": "cultist", "metric": "aura", "spell": 802048, "equals": 0
+    },
+    {
+      "action": "spell_mod_mutant", "label": "Double the slam's hit chance so it cannot miss", "actor": "cultist",
+      "spell": 802046, "op": 16, "percent": 100
+    },
+    {
+      "action": "set_aura", "label": "Ice Lock stuns the dummy so it cannot dodge or parry", "actor": "cultist",
+      "target": "dummy", "spell": 22856, "stacks": 1
+    },
+    {
+      "action": "assert", "label": "SETUP: the dummy is stunned",
+      "actor": "dummy", "metric": "stunned", "equals": 1, "within_ms": 1000
+    },
+    { "action": "set_health", "label": "Injure the ally", "actor": "ally", "value": 20000, "maximum": 100000 },
+    {
+      "action": "set_health", "label": "Injure the unmarked ally", "actor": "unmarked", "value": 20000,
+      "maximum": 100000
+    },
+    {
+      "action": "set_aura", "label": "Power Word: Fortitude set to 2000 Stamina enlarges the slam", "actor": "cultist",
+      "spell": 48161, "stacks": 1, "effect": 0, "amount": 2000
+    },
+    { "action": "select", "actor": "cultist", "target": "dummy" },
+    { "action": "set_power", "label": "Fill mana", "actor": "cultist", "power": 0, "value": 3000 },
+    {
+      "action": "cast", "label": "Malevolence spreads Black Blood and starts combat", "actor": "cultist",
+      "spell": 500714, "target": "dummy"
+    },
+    {
+      "action": "assert", "label": "SETUP: Malevolence marks the ally with the Cultist's Black Blood",
+      "actor": "ally", "metric": "aura", "spell": 804153, "caster": "cultist", "equals": 1, "within_ms": 4000
+    },
+    {
+      "action": "assert", "label": "SETUP: Malevolence marks the second ally too",
+      "actor": "unmarked", "metric": "aura", "spell": 804153, "caster": "cultist", "equals": 1, "within_ms": 1000
+    },
+    {
+      "action": "set_aura", "label": "Take Black Blood off the second ally", "actor": "unmarked", "spell": 804153,
+      "stacks": 0
+    },
+    { "action": "set_power", "label": "Fill mana", "actor": "cultist", "power": 0, "value": 3000 },
+    { "action": "wait", "label": "Clear the global cooldown", "ms": 500 },
+    { "action": "cast", "label": "Summon the first Tentacle of Y'shaarj", "actor": "cultist", "spell": 802044 },
+    {
+      "action": "assert", "label": "SETUP: the first Tentacle slams the dummy once",
+      "actor": "cultist", "metric": "owned_creature_damage_count", "entry": 50096, "equals": 1, "within_ms": 2000
+    },
+    {
+      "action": "snapshot", "label": "Damage of the first slam",
+      "actor": "cultist", "metric": "owned_creature_damage_total", "entry": 50096, "save_as": "first_slam"
+    },
+    {
+      "action": "assert", "label": "SETUP: the first slam is large enough for the ratio",
+      "actor": "cultist", "metric": "owned_creature_damage_total", "entry": 50096, "min": 200
+    },
+    {
+      "action": "assert", "label": "DISCRIMINATING: the Tentacle heals the marked ally with Twisted Sanity",
+      "actor": "cultist", "metric": "spell_heal_count", "spell": 806767, "caster_entry": 50096, "target": "ally",
+      "equals": 1, "within_ms": 1000
+    },
+    {
+      "action": "assert", "label": "Twisted Sanity heals for 30% of the slam",
+      "actor": "cultist", "metric": "spell_heal_total", "spell": 806767, "caster_entry": 50096, "target": "ally",
+      "ratio_to": "first_slam", "min": 0.295, "max": 0.3001
+    },
+    {
+      "action": "assert", "label": "DISCRIMINATING: no Shadow Pennant heal stands in for Twisted Sanity",
+      "actor": "cultist", "metric": "spell_heal_count", "spell": 500773, "equals": 0
+    },
+    {
+      "action": "assert", "label": "CONTROL: the ally without Black Blood is not healed",
+      "actor": "cultist", "metric": "spell_heal_count", "spell": 806767, "caster_entry": 50096,
+      "target": "unmarked", "equals": 0
+    },
+    {
+      "action": "snapshot", "label": "Healing of the first slam",
+      "actor": "cultist", "metric": "spell_heal_total", "spell": 806767, "caster_entry": 50096, "target": "ally",
+      "save_as": "first_heal"
+    },
+    { "action": "learn", "label": "Corruptor's Gaze", "actor": "cultist", "spell": 802048 },
+    {
+      "action": "assert", "label": "SETUP: Corruptor's Gaze is active",
+      "actor": "cultist", "metric": "aura", "spell": 802048, "equals": 1, "within_ms": 1000
+    },
+    { "action": "set_power", "label": "Fill mana", "actor": "cultist", "power": 0, "value": 3000 },
+    { "action": "reset_cooldown", "actor": "cultist", "spell": 802044 },
+    { "action": "wait", "label": "Clear the global cooldown", "ms": 1600 },
+    {
+      "action": "assert", "label": "SETUP: the ally still carries Black Blood",
+      "actor": "ally", "metric": "aura", "spell": 804153, "caster": "cultist", "equals": 1
+    },
+    { "action": "cast", "label": "Summon a Tentacle under Corruptor's Gaze", "actor": "cultist", "spell": 802044 },
+    {
+      "action": "assert", "label": "SETUP: the second Tentacle slams the dummy once",
+      "actor": "cultist", "metric": "owned_creature_damage_count", "entry": 50096, "equals": 2, "within_ms": 2000
+    },
+    {
+      "action": "snapshot", "label": "Damage of the second slam",
+      "actor": "cultist", "metric": "owned_creature_damage_total", "entry": 50096, "relative_to": "first_slam",
+      "save_as": "second_slam"
+    },
+    {
+      "action": "assert", "label": "The second slam heals the marked ally once more",
+      "actor": "cultist", "metric": "spell_heal_count", "spell": 806767, "caster_entry": 50096, "target": "ally",
+      "equals": 2, "within_ms": 1000
+    },
+    {
+      "action": "assert", "label": "DISCRIMINATING: Corruptor's Gaze raises the slam, not the 30% share",
+      "actor": "cultist", "metric": "spell_heal_total", "spell": 806767, "caster_entry": 50096, "target": "ally",
+      "relative_to": "first_heal", "ratio_to": "second_slam", "min": 0.295, "max": 0.3001
+    },
+    {
+      "action": "assert", "label": "CONTROL: the ally without Black Blood is still not healed",
+      "actor": "cultist", "metric": "spell_heal_count", "spell": 806767, "caster_entry": 50096,
+      "target": "unmarked", "equals": 0
+    }
+  ]
+}

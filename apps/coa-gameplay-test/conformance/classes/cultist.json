@@ -11002,11 +11002,11 @@
           }
         ]
       },
-      "observe_source": "Yawning Decay 706909 (passive, Spell.dbc Effect[0] aura 42 EffectTriggerSpell 712291, StackAmount 3): AscensionCultistAbilities.cpp:86-87,176-177,257-261 grants 1 stack of 712291 per Horrorbolt cast up to 3, and only the next successful Horrorbolt at 3 stacks triggers 706910 and removes 712291. Three real casts of Horrorbolt 800416 (1500 ms cast, 25 yd/s at 3 yd -> ~1620 ms hit; wait 2000 ms; 823764 prevents full resist, precondition fixture) read 712291 stacks 0 -> 3 and 706910 ticks 0 -> 0. Paired with fourth_cast_triggers. Reference search 2026-11-24: coa-history 706909/706910/712291: 0 events in 186 logs; coabuildhub spells_master_index.json 706909 matches verbatim."
+      "observe_source": "Yawning Decay 706909 (passive, Spell.dbc Effect[0] aura 42 EffectTriggerSpell 712291, StackAmount 3): AscensionCultistAbilities.cpp:86-87,176-177,257-261 grants 1 stack of 712291 per Horrorbolt cast up to 3, and only the next successful Horrorbolt at 3 stacks triggers 706910 and restarts 712291 at 1 stack. Three real casts of Horrorbolt 800416 (1500 ms cast, 25 yd/s at 3 yd -> ~1620 ms hit; wait 2000 ms; 823764 prevents full resist, precondition fixture) read 712291 stacks 0 -> 3 and 706910 ticks 0 -> 0. Paired with fourth_cast_triggers. Reference search 2026-11-24: coa-history 706909/706910/712291: 0 events in 186 logs; coabuildhub spells_master_index.json 706909 matches verbatim."
     },
     {
       "spell": 706909,
-      "name": "Yawning Decay (4th Horrorbolt triggers 706910 DoT and consumes 712291)",
+      "name": "Yawning Decay (4th Horrorbolt triggers 706910 DoT and restarts 712291 at 1 stack)",
       "kind": "metric_delta",
       "variant": "fourth_cast_triggers",
       "label_suffix": "fourth_cast_triggers",
@@ -11069,13 +11069,13 @@
               "spell": 712291
             },
             "before_expected": 0,
-            "expected": 0,
+            "expected": 1,
             "tolerance": 0,
-            "source": "AscensionCultistAbilities.cpp:257-261: 4th Horrorbolt hit triggers 706910 and removes 712291"
+            "source": "706909 tooltip ('Every 3rd Horrorbolt cast'): the 4th Horrorbolt, which triggers 706910, is itself the first of the next three casts (#13808)"
           }
         ]
       },
-      "observe_source": "Yawning Decay 706909 (AscensionCultistAbilities.cpp:86-87,176-177,257-261): after 3 Horrorbolt 800416 setup casts build 3 stacks of 712291, the 4th Horrorbolt (502182, 2500 ms cast + ~120 ms flight) triggers 706910 (DurationIndex 27 = 3000 ms, EffectAmplitude 1000 ms -> 3 ticks) and removes 712291. Wait 6200 ms (> 2620 + 3000 ms) reads 706910 ticks 0 (unlearned control) -> 3 (learned) and 712291 stacks 0 -> 0. Paired with third_cast_ready. Reference search 2026-11-24: coa-history 706909/706910/712291: 0 events in 186 logs; coabuildhub spells_master_index.json 706909 matches verbatim."
+      "observe_source": "Yawning Decay 706909 (AscensionCultistAbilities.cpp:86-87,176-177,257-261): after 3 Horrorbolt 800416 setup casts build 3 stacks of 712291, the 4th Horrorbolt (502182, 2500 ms cast + ~120 ms flight) triggers 706910 (DurationIndex 27 = 3000 ms, EffectAmplitude 1000 ms -> 3 ticks) and restarts 712291 at 1 stack. Wait 6200 ms (> 2620 + 3000 ms) reads 706910 ticks 0 (unlearned control) -> 3 (learned) and 712291 stacks 0 -> 1. Paired with third_cast_ready. Reference search 2026-11-24: coa-history 706909/706910/712291: 0 events in 186 logs; coabuildhub spells_master_index.json 706909 matches verbatim."
     },
     {
       "spell": 706909,
@@ -27218,8 +27218,10 @@
       "label_suffix": "reset_rate",
       "quote": "and gives you a $h% chance on Shadow Damage dealt to reset the cooldown of Twilight Shieldtoss.",
       "talent": 560091,
-      "trigger_spell": 806830,
+      "trigger_spell": 572141,
       "reset_spell": 572141,
+      "reset_between_attempts": true,
+      "base_mana_per_attempt": true,
       "chance_pct": 5,
       "control_casts": 50,
       "casts": 1500,
@@ -27229,22 +27231,12 @@
       "min_detectable": 4,
       "attempt_auras": [
         {
-          "spell": 500706,
-          "stacks": 40,
-          "source": "precondition fixture: Hammer of Twilight 806830 requires >= 40 Insanity and drains 40 Insanity on cast (AscensionCultistAbilities.cpp:53-54,88-89)"
-        },
-        {
-          "spell": 680602,
-          "stacks": 1,
-          "source": "precondition fixture: CasterAuraSpell 680602 (40 Insanity helper marker) required by Hammer of Twilight 806830 (Spell.dbc)"
-        },
-        {
           "spell": 823764,
           "stacks": 1,
-          "source": "precondition fixture: removes Shadow full resists on Hammer of Twilight 806830 so every cast lands Shadow damage"
+          "source": "precondition fixture: removes Shadow full resists on Twilight Shieldtoss 572141 so every cast lands Shadow damage"
         }
       ],
-      "observe_source": "Dreadnought weapon set (2534 Rondel dagger satisfies 806830 EquippedItemSubClassMask 173555; 2129 shield equipped via for_entry). $h = 5 (560091 Spell.dbc ProcChance 5; AscensionCultistEvents.cpp:90,200 checks dealt && Shadow && Chance(player, 560091) via roll_chance_f and calls Reduce(player, 524876, INT32_MAX) -> RemoveSpellCooldown(572141, true) sending SMSG_CLEAR_COOLDOWN 0x1DE). Trigger: Hammer of Twilight 806830 (SchoolMask 32 Shadow, 0 mana, instant, 1500 ms GCD). Control: 50 casts x 4 parts = 200 hits unlearned (0 resets). Treatment: 4 pooled parts x 1500 casts = 6000 damaging Shadow hits (>= 5755 needed for residual_target 0.001 per pair, min_detectable 4 pts, G-20 +-2 pt band around 5%). Reference search 2026-11-25: coa-history 560091/561365 0 events (passive/proc; 572141 Twilight Shieldtoss 4 casts); coabuildhub spells_master_index.json 560091 carries an older version ('Increases your Armor contribution from your shield by 15%.', omitting the reset clause, G-9); installed server Spell.dbc (15% shield armor, 5% Shadow damage reset) governs."
+      "observe_source": "Dreadnought weapon set (2129 shield satisfies 572141 EquippedItemClass 4 SubClassMask 64). $h = 5 (560091 Spell.dbc ProcChance 5; aura_ascension_cultist_event in AscensionCultistEvents.cpp checks dealt && Shadow && Chance(player, 560091) via roll_chance_f and calls ModifyAscensionCooldown(player, 524876, 0, false), which sends one SMSG_CLEAR_COOLDOWN 0x1DE for each Twilight Shieldtoss rank that is cooling and none for a ready one (#15488), so 572141 must be cooling when the roll happens). Trigger: Twilight Shieldtoss 572141 itself (SchoolMask 32 Shadow, Speed 35, 15% base mana, SPELL_ATTR7 NO_ATTACK_MISS): its 8 s cooldown starts at the cast and its one hit on the single dummy rolls after that, one roll per trial. Hammer of Twilight 806830 with a primed Shieldtoss would roll twice per trial, because the priming Shieldtoss also deals Shadow damage. Control: 50 casts x 4 parts = 200 hits unlearned (only the fixture resets). Treatment: 4 pooled parts x 1500 casts = 6000 damaging Shadow hits (>= 5755 needed for residual_target 0.001 per pair, min_detectable 4 pts, G-20 +-2 pt band around 5%). Reference search 2026-11-25: coa-history 560091/561365 0 events (passive/proc; 572141 Twilight Shieldtoss 4 casts); coabuildhub spells_master_index.json 560091 carries an older version ('Increases your Armor contribution from your shield by 15%.', omitting the reset clause, G-9); installed server Spell.dbc (15% shield armor, 5% Shadow damage reset) governs."
     },
     {
       "spell": 561336,
@@ -27308,8 +27300,10 @@
       "label_suffix": "reset_rate",
       "quote": "and gives you a $h% chance on Shadow Damage dealt to reset the cooldown of Twilight Shieldtoss.",
       "talent": 561336,
-      "trigger_spell": 806830,
+      "trigger_spell": 572141,
       "reset_spell": 572141,
+      "reset_between_attempts": true,
+      "base_mana_per_attempt": true,
       "chance_pct": 10,
       "control_casts": 50,
       "casts": 1800,
@@ -27319,22 +27313,12 @@
       "min_detectable": 4,
       "attempt_auras": [
         {
-          "spell": 500706,
-          "stacks": 40,
-          "source": "precondition fixture: Hammer of Twilight 806830 requires >= 40 Insanity and drains 40 Insanity on cast (AscensionCultistAbilities.cpp:53-54,88-89)"
-        },
-        {
-          "spell": 680602,
-          "stacks": 1,
-          "source": "precondition fixture: CasterAuraSpell 680602 (40 Insanity helper marker) required by Hammer of Twilight 806830 (Spell.dbc)"
-        },
-        {
           "spell": 823764,
           "stacks": 1,
-          "source": "precondition fixture: removes Shadow full resists on Hammer of Twilight 806830 so every cast lands Shadow damage"
+          "source": "precondition fixture: removes Shadow full resists on Twilight Shieldtoss 572141 so every cast lands Shadow damage"
         }
       ],
-      "observe_source": "Dreadnought weapon set (2534 Rondel dagger satisfies 806830; 2129 shield equipped via for_entry). $h = 10 (561336 Spell.dbc ProcChance 10; AscensionCultistEvents.cpp:90,200 checks dealt && Shadow && Chance(player, 561336) via roll_chance_f and calls Reduce(player, 524876, INT32_MAX) -> RemoveSpellCooldown(572141, true) sending SMSG_CLEAR_COOLDOWN 0x1DE). Trigger: Hammer of Twilight 806830 (SchoolMask 32 Shadow, 0 mana, instant, 1500 ms GCD). Control: 50 casts x 7 parts = 350 hits unlearned (0 resets). Treatment: 7 pooled parts x 1800 casts = 12600 damaging Shadow hits (>= 10905 needed for residual_target 0.001 per pair, min_detectable 4 pts, G-20 +-2 pt band around 10%). Reference search 2026-11-25: coa-history 561336/561365 0 events (passive/proc; 572141 Twilight Shieldtoss 4 casts); coabuildhub spells_master_index.json has no entry for rank 2 561336; installed server Spell.dbc (30% shield armor, 10% Shadow damage reset) governs."
+      "observe_source": "Dreadnought weapon set (2129 shield satisfies 572141 EquippedItemClass 4 SubClassMask 64). $h = 10 (561336 Spell.dbc ProcChance 10; aura_ascension_cultist_event in AscensionCultistEvents.cpp checks dealt && Shadow && Chance(player, 561336) via roll_chance_f and calls ModifyAscensionCooldown(player, 524876, 0, false), which sends one SMSG_CLEAR_COOLDOWN 0x1DE for each Twilight Shieldtoss rank that is cooling and none for a ready one (#15488), so 572141 must be cooling when the roll happens). Trigger: Twilight Shieldtoss 572141 itself (SchoolMask 32 Shadow, Speed 35, 15% base mana, SPELL_ATTR7 NO_ATTACK_MISS): its 8 s cooldown starts at the cast and its one hit on the single dummy rolls after that, one roll per trial. Hammer of Twilight 806830 with a primed Shieldtoss would roll twice per trial, because the priming Shieldtoss also deals Shadow damage. Control: 50 casts x 7 parts = 350 hits unlearned (only the fixture resets). Treatment: 7 pooled parts x 1800 casts = 12600 damaging Shadow hits (>= 10905 needed for residual_target 0.001 per pair, min_detectable 4 pts, G-20 +-2 pt band around 10%). Reference search 2026-11-25: coa-history 561336/561365 0 events (passive/proc; 572141 Twilight Shieldtoss 4 casts); coabuildhub spells_master_index.json has no entry for rank 2 561336; installed server Spell.dbc (30% shield armor, 10% Shadow damage reset) governs."
     },
     {
       "spell": 300287,
@@ -29026,10 +29010,11 @@
             "metric": "spell_heal_total",
             "count_metric": "spell_heal_count",
             "fields": {
-              "spell": 500773,
+              "spell": 806767,
+              "caster_entry": 50096,
               "target": "ally"
             },
-            "source": "Twisted Sanity 706187 heals Black Blood ally via Copy 500773 (AscensionCultistSummons.cpp:354-357)"
+            "source": "Twisted Sanity 706187 heals Black Blood ally via Copy 806767 cast by the Tentacle (AscensionCultistSummons.cpp:515-518)"
           },
           {
             "actors": [
@@ -29056,7 +29041,8 @@
       },
       "metric": "spell_heal_count",
       "fields": {
-        "spell": 500773,
+        "spell": 806767,
+        "caster_entry": 50096,
         "target": "ally"
       },
       "before_expected": 0,
@@ -29064,7 +29050,7 @@
       "wait_ms": 1500,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "Twisted Sanity 706187 Effect[0] BasePoints 29 + DieSides 1 = 30% ($s1 = 30; Spell.dbc); AscensionCultistSummons.cpp:354-357 heals grouped allies carrying Black Blood 804153 for CalculatePct(damage, 30) via 500773. Control (before 706187): 0 heals; treatment (after 706187): 1 heal at exact 0.30 ratio to Tentacle 50096 damage. Reference search 2026-11-25: coabuildhub spells_master_index.json matches installed Spell.dbc; coa-history checked (0 events for passives/802044/560321). Installed Spell.dbc governs (G-9)."
+      "observe_source": "Twisted Sanity 706187 Effect[0] BasePoints 29 + DieSides 1 = 30% ($s1 = 30; Spell.dbc); AscensionCultistSummons.cpp:515-518 heals grouped allies carrying Black Blood 804153 for CalculatePct(damage, 30) via 806767 cast by the Tentacle (#9436). Control (before 706187): 0 heals; treatment (after 706187): 1 heal at exact 0.30 ratio to Tentacle 50096 damage. Reference search 2026-11-25: coabuildhub spells_master_index.json matches installed Spell.dbc; coa-history checked (0 events for passives/802044/560321). Installed Spell.dbc governs (G-9)."
     },
     {
       "spell": 706187,
@@ -29121,7 +29107,8 @@
       },
       "metric": "spell_heal_count",
       "fields": {
-        "spell": 500773,
+        "spell": 806767,
+        "caster_entry": 50096,
         "target": "ally"
       },
       "before_expected": 0,
@@ -29129,7 +29116,7 @@
       "wait_ms": 1500,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "Negative Black Blood gate for Twisted Sanity 706187: with 706187 learned and Tentacle 50096 dealing damage, ally without Black Blood 804153 receives 0 heals from 500773. Reference search 2026-11-25: coabuildhub spells_master_index.json matches installed Spell.dbc; coa-history checked (0 events for passives/802044/560321). Installed Spell.dbc governs (G-9)."
+      "observe_source": "Negative Black Blood gate for Twisted Sanity 706187: with 706187 learned and Tentacle 50096 dealing damage, ally without Black Blood 804153 receives 0 heals from 806767 cast by the Tentacle. Reference search 2026-11-25: coabuildhub spells_master_index.json matches installed Spell.dbc; coa-history checked (0 events for passives/802044/560321). Installed Spell.dbc governs (G-9)."
     },
     {
       "spell": 704878,

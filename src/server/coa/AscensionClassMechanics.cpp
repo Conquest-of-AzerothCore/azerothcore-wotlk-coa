@@ -192,8 +192,6 @@ constexpr uint8 RANGER_ADVANTAGE_REFUND_CHANCE = 20;
 constexpr uint8 RANGER_ADVANTAGE_CAST_EVENT = 30;
 constexpr uint8 RANGER_ARCHERY_MASTER_EVENT = 31;
 
-constexpr uint32 SPELL_CULTIST_TWILIGHT_SHIELDTOSS_SLOW = 524880;
-
 constexpr std::array<uint32, 3> GUARDIAN_FORMATIONS =
 {{
     SPELL_GUARDIAN_TOWER_FORMATION,
@@ -842,23 +840,6 @@ bool IsRangerBountyHunterTrigger(uint32 spellId)
         spellId == SPELL_RANGER_RUSTY_SHIV_DAMAGE;
 }
 
-bool IsCultistTwilightShieldtoss(uint32 spellId)
-{
-    switch (spellId)
-    {
-        case 503487:
-        case 503488:
-        case 524876:
-        case 572140:
-        case 572141:
-        case 572715:
-        case 804208:
-            return true;
-        default:
-            return false;
-    }
-}
-
 void AddRangerAdvantage(Player* player, uint8 amount)
 {
     for (uint8 index = 0; index < amount; ++index)
@@ -1441,12 +1422,6 @@ void HandleAscensionClassMechanicsHit(Spell* spell, Player* player,
             player->CastSpell(target, SPELL_GUARDIAN_PINNED_DOWN_REFRESH,
                 true);
         }
-        return;
-    }
-
-    if (player->getClass() == CLASS_CULTIST && IsCultistTwilightShieldtoss(spellId))
-    {
-        player->CastSpell(target, SPELL_CULTIST_TWILIGHT_SHIELDTOSS_SLOW, true);
         return;
     }
 

@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "name": "Hour of Twilight is in the Corruption tab, not General",
+  "contract": [
+    "Issue #14603. Hour of Twilight (255275) had no SkillLineAbility row, so the client filed it under General.",
+    "The talent (CharacterAdvancement 33953) sits in Tab 65 (Corruption) with Corrupting Whispers, whose spell",
+    "92130 is in SkillLine 89 (Corruption) through row 24176. Row 846, a duplicate of row 12778 (Disengage 781)",
+    "that differs only in MinSkillLineRank, is repurposed for 255275 at SkillLine 89, and the client patch streams",
+    "that row after the spell is learned. Before the fix 255275 has no row, so skill_line_for_spell is not 89 and",
+    "no skill line patch follows the learn."
+  ],
+  "timeout_ms": 120000,
+  "players": [
+    {"id": "cultist", "race": 1, "class": 25, "level": 60}
+  ],
+  "steps": [
+    {"action": "assert", "actor": "cultist", "metric": "skill_line_for_spell", "spell": 92130, "equals": 89,
+     "label": "CONTROL: Corrupting Whispers shares Tab 65 in the Corruption line"},
+    {"action": "assert", "actor": "cultist", "metric": "skill_line_for_spell", "spell": 781, "equals": 50,
+     "label": "CONTROL: row 846's old spell keeps its line through the twin rows"},
+    {"action": "assert", "actor": "cultist", "metric": "skill_line_for_spell", "spell": 255275, "equals": 89,
+     "label": "Hour of Twilight carries the Corruption line"},
+    {"action": "learn", "actor": "cultist", "spell": 255275, "label": "learn Hour of Twilight"},
+    {"action": "assert", "actor": "cultist", "metric": "skill_line_after_learned", "spell": 255275, "equals": 1,
+     "within_ms": 5000, "label": "the row follows the learn announcement"},
+    {"action": "assert", "actor": "cultist", "metric": "skill_line_ability", "spell": 255275, "equals": 89,
+     "within_ms": 5000, "label": "the client patch carries SkillLine 89 for Hour of Twilight"}
+  ]
+}
