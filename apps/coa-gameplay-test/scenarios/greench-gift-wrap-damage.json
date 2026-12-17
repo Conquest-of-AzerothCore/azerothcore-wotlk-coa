@@ -33,6 +33,15 @@
     {
       "action": "assert",
       "actor": "p1",
+      "label": "DISCRIMINATING: the Gift Wrap damage ticks every 1000 ms",
+      "metric": "aura_amplitude_ms",
+      "spell": 9426007,
+      "effect": 1,
+      "equals": 1000
+    },
+    {
+      "action": "assert",
+      "actor": "p1",
       "label": "DISCRIMINATING: Gift Wrap hurts: a tick lands within a second",
       "metric": "spell_damage_count",
       "min": 1,
