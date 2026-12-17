@@ -1,0 +1,278 @@
+{
+  "schema": 1,
+  "name": "Worldforged Batch 8 display models, scales, and duplicate cleanup (#15037)",
+  "contract": "Verifies display, scale, height, and duplicate cleanup fixes in rev_20261217_13944_coa_worldforged_objects_batch8.sql: #15037 (The One Candle 90239 / 6941210 scaled to 0.35 and raised to 26.324), #15227 (Dead Slave 68406 / 6941099 switched from paper display 1015781 to corpse display 2612 at 1.0 and 178.119), #15940 (Earth Infused Offering 95763 / 6940407 switched from giant 63518 to 1070109 at 0.25 and 17.370), #10114 (duplicate 6940819 removed while Ogre Camp 6940590 remains grounded), and #15960 (Fisher's Misfortune 515834 / 6941737 switched from giant 63518 to 1070109 at 0.25).",
+  "timeout_ms": 90000,
+  "location": {
+    "map": 0,
+    "x": -9759.47,
+    "y": 106.95,
+    "z": 26.32,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 12,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "#15037 The One Candle 90239 present",
+      "actor": "p",
+      "metric": "nearby_gameobject_count",
+      "entry": 90239,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "#15037 The One Candle 6941210 displayId",
+      "actor": "p",
+      "metric": "spawn_display",
+      "spawn": 6941210,
+      "equals": 1049447
+    },
+    {
+      "action": "assert",
+      "label": "#15037 The One Candle 90239 scaled to 0.35",
+      "actor": "p",
+      "metric": "nearby_gameobject_scale",
+      "entry": 90239,
+      "min": 0.34,
+      "max": 0.36
+    },
+    {
+      "action": "assert",
+      "label": "#15037 The One Candle 6941210 grounded",
+      "actor": "p",
+      "metric": "spawn_ground_gap",
+      "guid": 6941210,
+      "spawn_type": "gameobject",
+      "min": -0.15,
+      "max": 0.15
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -6904.2,
+      "y": -1209.7,
+      "z": 178.12,
+      "o": 0
+    },
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "#15227 Dead Slave 68406 present",
+      "actor": "p",
+      "metric": "nearby_gameobject_count",
+      "entry": 68406,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "#15227 Dead Slave 6941099 uses corpse displayId 2612",
+      "actor": "p",
+      "metric": "spawn_display",
+      "spawn": 6941099,
+      "equals": 2612
+    },
+    {
+      "action": "assert",
+      "label": "#15227 Dead Slave 68406 scale is 1.00",
+      "actor": "p",
+      "metric": "nearby_gameobject_scale",
+      "entry": 68406,
+      "min": 0.99,
+      "max": 1.01
+    },
+    {
+      "action": "assert",
+      "label": "#15227 Dead Slave 6941099 grounded",
+      "actor": "p",
+      "metric": "spawn_ground_gap",
+      "guid": 6941099,
+      "spawn_type": "gameobject",
+      "min": -0.15,
+      "max": 0.15
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -1503.2,
+      "y": -2163.4,
+      "z": 17.37,
+      "o": 0
+    },
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "#15940 Earth Infused Offering 95763 present",
+      "actor": "p",
+      "metric": "nearby_gameobject_count",
+      "entry": 95763,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "#15940 Earth Infused Offering 6940407 uses flat ring displayId 1070109",
+      "actor": "p",
+      "metric": "spawn_display",
+      "spawn": 6940407,
+      "equals": 1070109
+    },
+    {
+      "action": "assert",
+      "label": "#15940 Earth Infused Offering 95763 scale is 0.25",
+      "actor": "p",
+      "metric": "nearby_gameobject_scale",
+      "entry": 95763,
+      "min": 0.24,
+      "max": 0.26
+    },
+    {
+      "action": "assert",
+      "label": "#15940 Earth Infused Offering 6940407 grounded",
+      "actor": "p",
+      "metric": "spawn_ground_gap",
+      "guid": 6940407,
+      "spawn_type": "gameobject",
+      "min": -0.15,
+      "max": 0.15
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -7056.2,
+      "y": -2464.2,
+      "z": 250.42,
+      "o": 0
+    },
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "#10114 duplicate Ogre Cloth 6940819 removed",
+      "actor": "p",
+      "metric": "nearby_gameobject_count",
+      "entry": 1345102,
+      "equals": 0
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 0,
+      "x": -7139.1,
+      "y": -2422.2,
+      "z": 240.54,
+      "o": 0
+    },
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "#10114 Ogre Camp Ogre Cloth 6940590 kept",
+      "actor": "p",
+      "metric": "nearby_gameobject_count",
+      "entry": 1345102,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "#10114 Ogre Camp Ogre Cloth 6940590 grounded",
+      "actor": "p",
+      "metric": "spawn_ground_gap",
+      "guid": 6940590,
+      "spawn_type": "gameobject",
+      "min": -0.15,
+      "max": 0.15
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": -6930.29,
+      "y": -4925.2,
+      "z": 0.715,
+      "o": 0
+    },
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "#15960 Fisher's Misfortune 515834 present",
+      "actor": "p",
+      "metric": "nearby_gameobject_count",
+      "entry": 515834,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "#15960 Fisher's Misfortune 6941737 uses flat ring displayId 1070109",
+      "actor": "p",
+      "metric": "spawn_display",
+      "spawn": 6941737,
+      "equals": 1070109
+    },
+    {
+      "action": "assert",
+      "label": "#15960 Fisher's Misfortune 515834 scale is 0.25",
+      "actor": "p",
+      "metric": "nearby_gameobject_scale",
+      "entry": 515834,
+      "min": 0.24,
+      "max": 0.26
+    }
+  ]
+}
