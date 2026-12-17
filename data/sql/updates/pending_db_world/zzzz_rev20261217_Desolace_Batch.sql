@@ -157,7 +157,7 @@ UPDATE `gameobject` SET `position_x` = -1261.1155, `position_y` = 2909.1487, `po
 UPDATE `gameobject` SET `position_x` = -1163.1255, `position_y` = 2955.9880, `position_z` = 64.2620,
     `orientation` = 1.8019, `rotation0` = 0.197282, `rotation1` = 0.259053, `rotation2` = 0.739862,
     `rotation3` = 0.588706 WHERE `guid` = 6942158;
-    
+
 -- moved gameobject 6941791 Greataxe of Kolk
 UPDATE `gameobject` SET `position_x` = -1364.4429, `position_y` = 2911.7783, `position_z` = 77.1472,
     `orientation` = 4.0686, `rotation0` = -0.000000, `rotation1` = -0.000000, `rotation2` = -0.894501,
