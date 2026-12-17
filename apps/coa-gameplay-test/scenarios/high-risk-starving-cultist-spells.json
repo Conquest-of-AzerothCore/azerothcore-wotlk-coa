@@ -19,6 +19,7 @@
     { "action": "creature_attack", "label": "The guard fights the player", "actor": "cultist", "target": "p" },
     { "action": "assert", "label": "The Cultist casts Shadow Bolt", "actor": "cultist", "metric": "spell_cast_count", "spell": 992368, "min": 2, "within_ms": 20000 },
     { "action": "assert", "label": "The Cultist casts Belch", "actor": "cultist", "metric": "spell_cast_count", "spell": 992363, "min": 1, "within_ms": 45000 },
-    { "action": "assert", "label": "The Cultist casts Fear", "actor": "cultist", "metric": "spell_cast_count", "spell": 12542, "min": 1, "within_ms": 45000 }
+    { "action": "assert", "label": "The Cultist casts Fear", "actor": "cultist", "metric": "spell_cast_count", "spell": 12542, "min": 1, "within_ms": 45000 },
+    { "action": "assert", "label": "The Cultist goes on casting Shadow Bolt after the other spells", "actor": "cultist", "metric": "spell_cast_count", "spell": 992368, "min": 8, "within_ms": 40000 }
   ]
 }

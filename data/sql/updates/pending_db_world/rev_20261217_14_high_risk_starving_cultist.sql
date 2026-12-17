@@ -32,19 +32,29 @@ INSERT INTO `creature_loot_template` (`Entry`, `Item`, `Reference`, `Chance`, `Q
     `MinCount`, `MaxCount`, `Comment`) VALUES
 (911881, 970000, 970000, 35.5, 0, 1, 0, 1, 1, 'Starving Cultist - Blackmarket recipes');
 
-DELETE FROM `smart_scripts` WHERE `entryorguid` = 911881 AND `source_type` = 0 AND `id` BETWEEN 0 AND 3 AND `link` = 0;
+DELETE FROM `smart_scripts` WHERE `entryorguid` = 911881 AND `source_type` = 0 AND `id` BETWEEN 0 AND 8;
 INSERT INTO `smart_scripts` (`entryorguid`, `source_type`, `id`, `link`, `event_type`, `event_phase_mask`,
     `event_chance`, `event_flags`, `event_param1`, `event_param2`, `event_param3`, `event_param4`, `event_param5`,
     `event_param6`, `action_type`, `action_param1`, `action_param2`, `action_param3`, `action_param4`,
     `action_param5`, `action_param6`, `target_type`, `target_param1`, `target_param2`, `target_param3`,
     `target_param4`, `target_x`, `target_y`, `target_z`, `target_o`, `comment`) VALUES
-(911881, 0, 0, 0, 0, 0, 100, 0, 15000, 20000, 30000, 40000, 0, 0, 11, 12542, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0,
-    'Starving Cultist - In Combat - Cast \'Fear\''),
-(911881, 0, 1, 0, 0, 0, 100, 0, 8000, 12000, 15000, 20000, 0, 0, 11, 992363, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0,
-    'Starving Cultist - In Combat - Cast \'Belch\''),
-(911881, 0, 2, 0, 0, 0, 100, 0, 0, 0, 3000, 3000, 0, 0, 11, 992368, 64, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0,
+(911881, 0, 0, 0, 0, 1, 100, 0, 0, 0, 3000, 3000, 0, 0, 11, 992368, 64, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0,
     'Starving Cultist - In Combat - Cast \'Shadow Bolt\''),
-(911881, 0, 3, 0, 6, 0, 100, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0,
+(911881, 0, 1, 3, 0, 2, 100, 0, 0, 0, 100, 100, 0, 0, 11, 992363, 64, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0,
+    'Starving Cultist - In Combat - Cast \'Belch\''),
+(911881, 0, 2, 4, 0, 4, 100, 0, 0, 0, 100, 100, 0, 0, 11, 12542, 64, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0,
+    'Starving Cultist - In Combat - Cast \'Fear\''),
+(911881, 0, 3, 0, 61, 0, 100, 0, 0, 0, 0, 0, 0, 0, 22, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0,
+    'Starving Cultist - In Combat - Set Event Phase 1'),
+(911881, 0, 4, 0, 61, 0, 100, 0, 0, 0, 0, 0, 0, 0, 22, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0,
+    'Starving Cultist - In Combat - Set Event Phase 1'),
+(911881, 0, 5, 0, 0, 1, 100, 0, 8000, 12000, 15000, 20000, 0, 0, 22, 2, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0,
+    'Starving Cultist - In Combat - Set Event Phase 2'),
+(911881, 0, 6, 0, 0, 1, 100, 0, 15000, 20000, 30000, 40000, 0, 0, 22, 3, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0,
+    'Starving Cultist - In Combat - Set Event Phase 3'),
+(911881, 0, 7, 0, 4, 0, 100, 0, 0, 0, 0, 0, 0, 0, 22, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0,
+    'Starving Cultist - On Aggro - Set Event Phase 1'),
+(911881, 0, 8, 0, 6, 0, 100, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0,
     'Starving Cultist - On Death - Say Line 0');
 
 DELETE FROM `creature_text` WHERE `CreatureID` = 911881 AND `GroupID` = 0 AND `ID` = 0;

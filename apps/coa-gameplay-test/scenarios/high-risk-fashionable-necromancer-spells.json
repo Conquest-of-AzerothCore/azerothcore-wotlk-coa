@@ -18,6 +18,8 @@
     { "action": "assert", "label": "The Necromancer is hostile", "actor": "necromancer", "metric": "reaction_to", "target": "p", "equals": 1 },
     { "action": "creature_attack", "label": "The guard fights the player", "actor": "necromancer", "target": "p" },
     { "action": "assert", "label": "The Necromancer casts Shadow Bolt", "actor": "necromancer", "metric": "spell_cast_count", "spell": 992972, "min": 2, "within_ms": 20000 },
-    { "action": "assert", "label": "The Necromancer casts Corruption", "actor": "necromancer", "metric": "spell_cast_count", "spell": 992973, "min": 1, "within_ms": 20000 }
+    { "action": "assert", "label": "The Necromancer casts Corruption", "actor": "necromancer", "metric": "spell_cast_count", "spell": 992973, "min": 1, "within_ms": 20000 },
+    { "action": "assert", "label": "The Necromancer repeats the rotation with a second Corruption", "actor": "necromancer", "metric": "spell_cast_count", "spell": 992973, "min": 2, "within_ms": 20000 },
+    { "action": "assert", "label": "The Necromancer casts two Shadow Bolts for each Corruption", "actor": "necromancer", "metric": "spell_cast_count", "spell": 992972, "min": 5, "within_ms": 10000 }
   ]
 }

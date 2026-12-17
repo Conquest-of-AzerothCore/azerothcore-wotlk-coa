@@ -16,6 +16,7 @@
     { "action": "bind_nearby", "actor": "p", "as": "tanner", "entry": 918647, "radius": 20 },
     { "action": "creature_attack", "label": "The guard fights the player", "actor": "tanner", "target": "p" },
     { "action": "assert", "label": "The tanner chains Scrap Shot", "actor": "tanner", "metric": "spell_cast_count", "spell": 355476, "min": 5, "within_ms": 18000 },
-    { "action": "assert", "label": "The tanner casts Rocket Launcher", "actor": "tanner", "metric": "spell_cast_count", "spell": 355477, "min": 1, "within_ms": 45000 }
+    { "action": "assert", "label": "The tanner casts Rocket Launcher", "actor": "tanner", "metric": "spell_cast_count", "spell": 355477, "min": 1, "within_ms": 45000 },
+    { "action": "assert", "label": "The tanner goes back to Scrap Shot after the Rocket Launcher", "actor": "tanner", "metric": "spell_cast_count", "spell": 355476, "min": 18, "within_ms": 40000 }
   ]
 }

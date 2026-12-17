@@ -17,6 +17,8 @@
     { "action": "creature_attack", "label": "The guard fights the player", "actor": "chosen", "target": "p" },
     { "action": "assert", "label": "The guard chains Waterbolt", "actor": "chosen", "metric": "spell_cast_count", "spell": 993918, "min": 3, "within_ms": 15000 },
     { "action": "assert", "label": "The guard casts Water Nova", "actor": "chosen", "metric": "spell_cast_count", "spell": 993920, "min": 1, "within_ms": 30000 },
-    { "action": "assert", "label": "The Water Nova pool affects the player", "actor": "p", "metric": "aura_stacks", "spell": 993920, "min": 1, "within_ms": 30000 }
+    { "action": "assert", "label": "The Water Nova pool affects the player", "actor": "p", "metric": "aura_stacks", "spell": 993920, "min": 1, "within_ms": 30000 },
+    { "action": "assert", "label": "The guard repeats the rotation with a second Water Nova", "actor": "chosen", "metric": "spell_cast_count", "spell": 993920, "min": 2, "within_ms": 20000 },
+    { "action": "assert", "label": "The guard casts two Waterbolts for each Water Nova", "actor": "chosen", "metric": "spell_cast_count", "spell": 993918, "min": 5, "within_ms": 10000 }
   ]
 }
