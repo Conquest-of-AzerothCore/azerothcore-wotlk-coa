@@ -9574,12 +9574,15 @@ private:
         if (!step.get<bool>("stored", false))
         {
             player->CompletedAchievement(achievement);
+            Require(player->HasAchieved(achievement->ID), "The achievement was not completed");
             return;
         }
         Require(!player->HasAchieved(achievement->ID), "Stored fixture achievement is already completed");
         CharacterDatabase.DirectExecute(
             "INSERT INTO character_achievement (guid, achievement, date) VALUES ({}, {}, {})",
             player->GetGUID().GetCounter(), achievement->ID, GameTime::GetGameTime().count());
+        Require(CharacterDatabase.Query("SELECT 1 FROM character_achievement WHERE guid = {} AND achievement = {}",
+            player->GetGUID().GetCounter(), achievement->ID) != nullptr, "The stored achievement was not written");
     }
 
     void Act(Tree const& step, Tree& record)

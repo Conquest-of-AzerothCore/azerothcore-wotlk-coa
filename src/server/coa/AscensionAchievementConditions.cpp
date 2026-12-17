@@ -4,6 +4,7 @@
 #include "AchievementScript.h"
 #include "DBCStores.h"
 #include "Map.h"
+#include "ObjectAccessor.h"
 #include "Player.h"
 #include "RBAC.h"
 #include "ScriptMgr.h"
@@ -130,8 +131,14 @@ public:
 
     void OnPlayerLogin(Player* player) override
     {
-        if (EarnedLoremaster(player))
-            player->m_Events.AddEventAtOffset([player] { CompleteEarnedLoremaster(player); }, 1s);
+        if (!EarnedLoremaster(player))
+            return;
+
+        player->m_Events.AddEventAtOffset([guid = player->GetGUID()]
+        {
+            if (Player* current = ObjectAccessor::FindPlayer(guid))
+                CompleteEarnedLoremaster(current);
+        }, 1s);
     }
 
     void OnPlayerAchievementComplete(Player* player, AchievementEntry const* achievement) override
