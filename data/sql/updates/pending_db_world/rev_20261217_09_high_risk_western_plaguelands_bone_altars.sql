@@ -10,7 +10,7 @@ INSERT INTO `gameobject` (`guid`, `id`, `map`, `zoneId`, `areaId`, `spawnMask`, 
     '', 0, 'Altar of Bones (High-Risk refinery)'),
 (12101161, 395715, 0, 28, 0, 1, 1, 1916.332, -1640.077, 60.410, 2.252813, 0, 0, 0.902873, 0.429907, 120, 100, 1,
     '', 0, 'Altar of Bones (High-Risk refinery)'),
-(12101162, 395715, 0, 28, 0, 1, 1, 1792.484, -1253.340, 59.850, 2.421695, 0, 0, 0.935915, 0.352227, 120, 100, 1,
+(12101162, 395715, 0, 28, 0, 1, 1, 1791.288, -1251.837, 59.842, 2.292416, 0, 0, 0.911208, 0.411946, 120, 100, 1,
     '', 0, 'Altar of Bones (High-Risk refinery)');
 
 DELETE FROM `creature` WHERE `guid` BETWEEN 12101159 AND 12101162;
