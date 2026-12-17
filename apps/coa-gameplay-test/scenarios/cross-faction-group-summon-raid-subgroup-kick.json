@@ -1,0 +1,143 @@
+{
+  "schema": 1,
+  "name": "In a raid, an opposite-faction summon is friendly across subgroups until the player is kicked",
+  "contract": [
+    "Summons of opposite-faction members follow the owner's whole group or raid. An Orc Knight of Xoroth leads",
+    "a raid with four Orcs, which fills its subgroup (5 members), so the Human Warrior joining sixth is in the",
+    "second subgroup. Knight and Human are in War Mode 1004119. The Knight's Hellfire Abyssal 50375 (805074)",
+    "must be sent to the Human with the Human faction (1) and refuse its attacks. The Knight then kicks the",
+    "Human (CMSG_GROUP_UNINVITE_GUID 118). The raid keeps five members, so this is the member removal without a",
+    "disband: the Human must be sent the Orc faction (2) and be able to attack the same Abyssal."
+  ],
+  "two_side": {"group": true},
+  "timeout_ms": 120000,
+  "location": {"map": 0, "x": -9625.06, "y": -288.949, "z": 57.3053, "o": 0},
+  "players": [
+    { "id": "knight", "race": 2, "class": 17, "level": 60 },
+    { "id": "ally", "race": 1, "class": 1, "level": 60 },
+    { "id": "orc1", "race": 2, "class": 1, "level": 60 },
+    { "id": "orc2", "race": 2, "class": 1, "level": 60 },
+    { "id": "orc3", "race": 2, "class": 1, "level": 60 },
+    { "id": "orc4", "race": 2, "class": 1, "level": 60 }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let login scripts settle", "ms": 3000 },
+    { "action": "teleport", "actor": "knight", "map": 0, "x": -9625.06, "y": -288.949, "z": 57.3053, "o": 0 },
+    { "action": "teleport", "actor": "ally", "map": 0, "x": -9615.06, "y": -286.949, "z": 57.3053, "o": 3.14159 },
+    { "action": "teleport", "actor": "orc1", "map": 0, "x": -9625.06, "y": -288.949, "z": 57.3053, "o": 0 },
+    { "action": "teleport", "actor": "orc2", "map": 0, "x": -9625.06, "y": -288.949, "z": 57.3053, "o": 0 },
+    { "action": "teleport", "actor": "orc3", "map": 0, "x": -9625.06, "y": -288.949, "z": 57.3053, "o": 0 },
+    { "action": "teleport", "actor": "orc4", "map": 0, "x": -9625.06, "y": -288.949, "z": 57.3053, "o": 0 },
+    { "action": "set_aura", "actor": "knight", "spell": 9931032, "stacks": 0 },
+    { "action": "set_aura", "actor": "knight", "spell": 1004019, "stacks": 0 },
+    { "action": "set_aura", "actor": "knight", "spell": 1004119, "stacks": 1 },
+    { "action": "pvp", "actor": "knight", "enabled": true },
+    { "action": "set_health", "actor": "knight", "maximum": 100000, "value": 100000 },
+    { "action": "set_aura", "actor": "ally", "spell": 9931032, "stacks": 0 },
+    { "action": "set_aura", "actor": "ally", "spell": 1004019, "stacks": 0 },
+    { "action": "set_aura", "actor": "ally", "spell": 1004119, "stacks": 1 },
+    { "action": "pvp", "actor": "ally", "enabled": true },
+    { "action": "set_health", "actor": "ally", "maximum": 100000, "value": 100000 },
+    {
+      "action": "assert",
+      "label": "SETUP: the Knight is flagged for PvP",
+      "actor": "knight",
+      "metric": "pvp_flagged",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Human is flagged for PvP",
+      "actor": "ally",
+      "metric": "pvp_flagged",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    { "action": "group", "actor": "knight", "target": "orc1", "raid": true },
+    { "action": "group", "actor": "knight", "target": "orc2" },
+    { "action": "group", "actor": "knight", "target": "orc3" },
+    { "action": "group", "actor": "knight", "target": "orc4" },
+    { "action": "group", "actor": "knight", "target": "ally" },
+    { "action": "learn", "actor": "knight", "spell": 805074 },
+    { "action": "wait", "label": "Let everyone see each other", "ms": 2000 },
+    { "action": "reset_cooldown", "actor": "knight", "spell": 805074 },
+    { "action": "set_power", "actor": "knight", "power": 1, "value": 1000 },
+    {
+      "action": "cast",
+      "label": "The Knight calls the Abyssal",
+      "actor": "knight",
+      "spell": 805074,
+      "ignore_gcd": true,
+      "destination": {
+        "x": -9625.06,
+        "y": -288.949,
+        "z": 57.3053
+      }
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Hellfire Abyssal is out",
+      "actor": "knight",
+      "metric": "owned_creature_count",
+      "entry": 50375,
+      "min": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: in the other subgroup, the Human is sent its own faction",
+      "actor": "knight",
+      "metric": "owned_creature_sent_faction",
+      "entry": 50375,
+      "target": "ally",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: and cannot attack the Abyssal",
+      "actor": "knight",
+      "metric": "owned_creature_attackable",
+      "entry": 50375,
+      "target": "ally",
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "client_packet",
+      "label": "The Knight kicks the Human (CMSG_GROUP_UNINVITE_GUID)",
+      "actor": "knight",
+      "opcode": 118,
+      "consumed": false,
+      "fields": [
+        {
+          "actor_guid": "ally"
+        },
+        {
+          "string": ""
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: after the kick, the Human is sent the Orc faction",
+      "actor": "knight",
+      "metric": "owned_creature_sent_faction",
+      "entry": 50375,
+      "target": "ally",
+      "equals": 2,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: and can attack the Abyssal",
+      "actor": "knight",
+      "metric": "owned_creature_attackable",
+      "entry": 50375,
+      "target": "ally",
+      "equals": 1,
+      "within_ms": 3000
+    }
+  ]
+}

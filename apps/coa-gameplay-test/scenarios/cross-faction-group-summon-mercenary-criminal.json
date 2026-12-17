@@ -1,0 +1,248 @@
+{
+  "schema": 1,
+  "name": "Mercenary and Criminal: a summon is friendly in the group and hostile outside it",
+  "contract": [
+    "The PR author's ruling (2026-12-17): summons of opposite-faction group members are friendly, without",
+    "changing PvE Mode, War Mode, Mercenary or Criminal. Grouped Mercenaries are already allies (#14495). An",
+    "Orc Knight of Xoroth and a Human, both High-Risk 1004019 Mercenaries 9930874, share a group; a High-Risk",
+    "Human who is no Mercenary stays outside. The Knight's Hellfire Abyssal 50375 (805074) must be sent to the",
+    "grouped Human with its race faction (1) and refuse its attacks; the outsider is sent the Mercenary faction",
+    "1163 and can attack it. The same holds while the Knight carries Criminal: Blood On Your Hands 9930873,",
+    "which it keeps, and the grouped Human gains no Criminal. Out of the group the Human Mercenary is sent 1163",
+    "and can attack the Abyssal."
+  ],
+  "two_side": {"group": true},
+  "timeout_ms": 150000,
+  "location": {"map": 0, "x": -9625.06, "y": -288.949, "z": 57.3053, "o": 0},
+  "players": [
+    { "id": "knight", "race": 2, "class": 17, "level": 60 },
+    { "id": "ally", "race": 1, "class": 1, "level": 60 },
+    { "id": "outsider", "race": 1, "class": 1, "level": 60 }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let login scripts settle", "ms": 3000 },
+    { "action": "teleport", "actor": "knight", "map": 0, "x": -9625.06, "y": -288.949, "z": 57.3053, "o": 0 },
+    { "action": "teleport", "actor": "ally", "map": 0, "x": -9615.06, "y": -286.949, "z": 57.3053, "o": 3.14159 },
+    { "action": "teleport", "actor": "outsider", "map": 0, "x": -9615.06, "y": -290.949, "z": 57.3053, "o": 3.14159 },
+    { "action": "set_aura", "actor": "knight", "spell": 9931032, "stacks": 0 },
+    { "action": "set_aura", "actor": "knight", "spell": 1004119, "stacks": 0 },
+    { "action": "set_aura", "actor": "knight", "spell": 1004019, "stacks": 1 },
+    { "action": "pvp", "actor": "knight", "enabled": true },
+    { "action": "set_health", "actor": "knight", "maximum": 100000, "value": 100000 },
+    { "action": "set_aura", "actor": "ally", "spell": 9931032, "stacks": 0 },
+    { "action": "set_aura", "actor": "ally", "spell": 1004119, "stacks": 0 },
+    { "action": "set_aura", "actor": "ally", "spell": 1004019, "stacks": 1 },
+    { "action": "pvp", "actor": "ally", "enabled": true },
+    { "action": "set_health", "actor": "ally", "maximum": 100000, "value": 100000 },
+    { "action": "set_aura", "actor": "outsider", "spell": 9931032, "stacks": 0 },
+    { "action": "set_aura", "actor": "outsider", "spell": 1004119, "stacks": 0 },
+    { "action": "set_aura", "actor": "outsider", "spell": 1004019, "stacks": 1 },
+    { "action": "pvp", "actor": "outsider", "enabled": true },
+    { "action": "set_health", "actor": "outsider", "maximum": 100000, "value": 100000 },
+    { "action": "cast", "actor": "knight", "spell": 9930874 },
+    {
+      "action": "assert",
+      "label": "SETUP: knight takes up Mercenary for Hire!",
+      "actor": "knight",
+      "metric": "aura",
+      "spell": 9930874,
+      "equals": 1,
+      "within_ms": 15000
+    },
+    { "action": "cast", "actor": "ally", "spell": 9930874 },
+    {
+      "action": "assert",
+      "label": "SETUP: ally takes up Mercenary for Hire!",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 9930874,
+      "equals": 1,
+      "within_ms": 15000
+    },
+    { "action": "group", "actor": "knight", "target": "ally" },
+    { "action": "learn", "actor": "knight", "spell": 805074 },
+    { "action": "wait", "label": "Let everyone see each other", "ms": 2000 },
+    { "action": "reset_cooldown", "actor": "knight", "spell": 805074 },
+    { "action": "set_power", "actor": "knight", "power": 1, "value": 1000 },
+    {
+      "action": "cast",
+      "label": "The Mercenary Knight calls the Abyssal",
+      "actor": "knight",
+      "spell": 805074,
+      "ignore_gcd": true,
+      "destination": {
+        "x": -9625.06,
+        "y": -288.949,
+        "z": 57.3053
+      }
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Hellfire Abyssal is out",
+      "actor": "knight",
+      "metric": "owned_creature_count",
+      "entry": 50375,
+      "min": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: the grouped Mercenary is sent the Abyssal with its race faction",
+      "actor": "knight",
+      "metric": "owned_creature_sent_faction",
+      "entry": 50375,
+      "target": "ally",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: the grouped Mercenary cannot attack it",
+      "actor": "knight",
+      "metric": "owned_creature_attackable",
+      "entry": 50375,
+      "target": "ally",
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the High-Risk Human outside the group is sent 1163",
+      "actor": "knight",
+      "metric": "owned_creature_sent_faction",
+      "entry": 50375,
+      "target": "outsider",
+      "equals": 1163,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the High-Risk Human outside the group can attack it",
+      "actor": "knight",
+      "metric": "owned_creature_attackable",
+      "entry": 50375,
+      "target": "outsider",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    { "action": "wait", "label": "Let the first Abyssal expire", "ms": 16000 },
+    { "action": "set_aura", "actor": "knight", "spell": 9930873, "stacks": 1 },
+    {
+      "action": "assert",
+      "label": "SETUP: the Knight is a Criminal",
+      "actor": "knight",
+      "metric": "aura",
+      "spell": 9930873,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    { "action": "reset_cooldown", "actor": "knight", "spell": 805074 },
+    { "action": "set_power", "actor": "knight", "power": 1, "value": 1000 },
+    {
+      "action": "cast",
+      "label": "The Criminal Knight calls another Abyssal",
+      "actor": "knight",
+      "spell": 805074,
+      "ignore_gcd": true,
+      "destination": {
+        "x": -9625.06,
+        "y": -288.949,
+        "z": 57.3053
+      }
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Hellfire Abyssal is out",
+      "actor": "knight",
+      "metric": "owned_creature_count",
+      "entry": 50375,
+      "min": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: with Criminal, the grouped Mercenary is sent the Abyssal with its race faction",
+      "actor": "knight",
+      "metric": "owned_creature_sent_faction",
+      "entry": 50375,
+      "target": "ally",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: with Criminal, the grouped Mercenary cannot attack it",
+      "actor": "knight",
+      "metric": "owned_creature_attackable",
+      "entry": 50375,
+      "target": "ally",
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: with Criminal, the High-Risk Human outside the group is sent 1163",
+      "actor": "knight",
+      "metric": "owned_creature_sent_faction",
+      "entry": 50375,
+      "target": "outsider",
+      "equals": 1163,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: with Criminal, the High-Risk Human outside the group can attack it",
+      "actor": "knight",
+      "metric": "owned_creature_attackable",
+      "entry": 50375,
+      "target": "outsider",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    { "action": "leave_group", "actor": "ally" },
+    {
+      "action": "assert",
+      "label": "CONTROL: out of the group, the Human Mercenary is sent 1163",
+      "actor": "knight",
+      "metric": "owned_creature_sent_faction",
+      "entry": 50375,
+      "target": "ally",
+      "equals": 1163,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: and can attack the Abyssal",
+      "actor": "knight",
+      "metric": "owned_creature_attackable",
+      "entry": 50375,
+      "target": "ally",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the Knight is still a Mercenary",
+      "actor": "knight",
+      "metric": "aura",
+      "spell": 9930874,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the Knight is still a Criminal",
+      "actor": "knight",
+      "metric": "aura",
+      "spell": 9930873,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the Human is no Criminal",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 9930873,
+      "equals": 0
+    }
+  ]
+}

@@ -1,0 +1,198 @@
+{
+  "schema": 1,
+  "name": "A Mercenary and a non-Mercenary in one group treat summons like their owners",
+  "contract": [
+    "PR author's ruling (2026-12-01, mercenary-grouped-non-mercenary-ally-14495): a Mercenary and its group",
+    "members who are no Mercenaries are allies and cannot attack each other. Their plain summons follow their",
+    "owners. An Orc Knight of Xoroth with Mercenary for Hire! 9930874 groups a Human Knight of Xoroth without",
+    "it, both in High-Risk 1004019 in the open world, and each calls a Hellfire Abyssal 50375 (805074). Neither",
+    "may attack the other or the other's Abyssal; the Human is sent the Mercenary's Abyssal with the Human",
+    "faction (1) and the Mercenary is sent the Human's with the Orc faction (2). Out of the group both can",
+    "attack each other and both Abyssals, and the Human is sent the Mercenary's Abyssal as 1163."
+  ],
+  "two_side": {"group": true},
+  "timeout_ms": 120000,
+  "location": {"map": 0, "x": -9625.06, "y": -288.949, "z": 57.3053, "o": 0},
+  "players": [
+    { "id": "knight", "race": 2, "class": 17, "level": 60 },
+    { "id": "ally", "race": 1, "class": 17, "level": 60 }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let login scripts settle", "ms": 3000 },
+    { "action": "teleport", "actor": "knight", "map": 0, "x": -9625.06, "y": -288.949, "z": 57.3053, "o": 0 },
+    { "action": "teleport", "actor": "ally", "map": 0, "x": -9615.06, "y": -286.949, "z": 57.3053, "o": 3.14159 },
+    { "action": "set_aura", "actor": "knight", "spell": 9931032, "stacks": 0 },
+    { "action": "set_aura", "actor": "knight", "spell": 1004119, "stacks": 0 },
+    { "action": "set_aura", "actor": "knight", "spell": 1004019, "stacks": 1 },
+    { "action": "pvp", "actor": "knight", "enabled": true },
+    { "action": "set_health", "actor": "knight", "maximum": 100000, "value": 100000 },
+    { "action": "set_aura", "actor": "ally", "spell": 9931032, "stacks": 0 },
+    { "action": "set_aura", "actor": "ally", "spell": 1004119, "stacks": 0 },
+    { "action": "set_aura", "actor": "ally", "spell": 1004019, "stacks": 1 },
+    { "action": "pvp", "actor": "ally", "enabled": true },
+    { "action": "set_health", "actor": "ally", "maximum": 100000, "value": 100000 },
+    { "action": "cast", "actor": "knight", "spell": 9930874 },
+    {
+      "action": "assert",
+      "label": "SETUP: the Orc takes up Mercenary for Hire!",
+      "actor": "knight",
+      "metric": "aura",
+      "spell": 9930874,
+      "equals": 1,
+      "within_ms": 15000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Human is no Mercenary",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 9930874,
+      "equals": 0
+    },
+    { "action": "group", "actor": "knight", "target": "ally" },
+    { "action": "learn", "actor": "knight", "spell": 805074 },
+    { "action": "wait", "label": "Let both see each other", "ms": 2000 },
+    { "action": "reset_cooldown", "actor": "knight", "spell": 805074 },
+    { "action": "set_power", "actor": "knight", "power": 1, "value": 1000 },
+    {
+      "action": "cast",
+      "label": "The Mercenary calls the Abyssal",
+      "actor": "knight",
+      "spell": 805074,
+      "ignore_gcd": true,
+      "destination": {
+        "x": -9625.06,
+        "y": -288.949,
+        "z": 57.3053
+      }
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Hellfire Abyssal is out",
+      "actor": "knight",
+      "metric": "owned_creature_count",
+      "entry": 50375,
+      "min": 1,
+      "within_ms": 3000
+    },
+    { "action": "learn", "actor": "ally", "spell": 805074 },
+    { "action": "reset_cooldown", "actor": "ally", "spell": 805074 },
+    { "action": "set_power", "actor": "ally", "power": 1, "value": 1000 },
+    {
+      "action": "cast",
+      "label": "The Human Knight calls an Abyssal too",
+      "actor": "ally",
+      "spell": 805074,
+      "ignore_gcd": true,
+      "destination": {
+        "x": -9615.06,
+        "y": -286.949,
+        "z": 57.3053
+      }
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Human's Abyssal is out",
+      "actor": "ally",
+      "metric": "owned_creature_count",
+      "entry": 50375,
+      "min": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the Human cannot attack the Mercenary in its group",
+      "actor": "ally",
+      "metric": "can_attack",
+      "target": "knight",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: nor the Mercenary the Human",
+      "actor": "knight",
+      "metric": "can_attack",
+      "target": "ally",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: the Human cannot attack the Mercenary's Abyssal",
+      "actor": "knight",
+      "metric": "owned_creature_attackable",
+      "entry": 50375,
+      "target": "ally",
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: nor the Mercenary the Human's Abyssal",
+      "actor": "ally",
+      "metric": "owned_creature_attackable",
+      "entry": 50375,
+      "target": "knight",
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: the Human is sent the Mercenary's Abyssal with the Human faction",
+      "actor": "knight",
+      "metric": "owned_creature_sent_faction",
+      "entry": 50375,
+      "target": "ally",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: the Mercenary is sent the Human's Abyssal with the Orc faction",
+      "actor": "ally",
+      "metric": "owned_creature_sent_faction",
+      "entry": 50375,
+      "target": "knight",
+      "equals": 2,
+      "within_ms": 3000
+    },
+    { "action": "leave_group", "actor": "ally" },
+    {
+      "action": "assert",
+      "label": "CONTROL: out of the group, the Human can attack the Mercenary",
+      "actor": "ally",
+      "metric": "can_attack",
+      "target": "knight",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: and the Mercenary's Abyssal",
+      "actor": "knight",
+      "metric": "owned_creature_attackable",
+      "entry": 50375,
+      "target": "ally",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: and the Mercenary can attack the Human's Abyssal",
+      "actor": "ally",
+      "metric": "owned_creature_attackable",
+      "entry": 50375,
+      "target": "knight",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: the Human is sent the Mercenary's Abyssal as 1163",
+      "actor": "knight",
+      "metric": "owned_creature_sent_faction",
+      "entry": 50375,
+      "target": "ally",
+      "equals": 1163,
+      "within_ms": 3000
+    }
+  ]
+}

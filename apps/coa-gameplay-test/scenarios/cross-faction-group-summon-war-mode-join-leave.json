@@ -1,0 +1,176 @@
+{
+  "schema": 1,
+  "name": "War Mode: an opposite-faction summon is friendly only while its owner is in the group",
+  "contract": [
+    "Unit::PatchValuesUpdate and Unit::GetReactionTo made a summon friendly to an opposite-faction group member",
+    "only when it carried UNIT_FLAG_PLAYER_CONTROLLED, which plain summons owned by a player do not. An Orc",
+    "Knight of Xoroth and two Humans are in War Mode 1004119 and flagged for PvP. The Knight calls a Hellfire",
+    "Abyssal 50375 (805074) while grouped with one Human: that Human must be sent the Abyssal with its own",
+    "faction (1) and must not be able to attack it, while the Human outside the group is sent the Orc faction",
+    "(2) and can attack it, so War Mode hostility is unchanged. The summon is not in the owner's controlled",
+    "list, so a group change did not resend it: once the Human leaves the group it must be sent 2 and can",
+    "attack, and after rejoining it must be sent 1 and cannot. The Abyssal lasts 15 seconds, and the group",
+    "changes happen within one summon."
+  ],
+  "two_side": {"group": true},
+  "timeout_ms": 120000,
+  "location": {"map": 0, "x": -9625.06, "y": -288.949, "z": 57.3053, "o": 0},
+  "players": [
+    { "id": "knight", "race": 2, "class": 17, "level": 60 },
+    { "id": "ally", "race": 1, "class": 1, "level": 60 },
+    { "id": "outsider", "race": 1, "class": 1, "level": 60 }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let login scripts settle", "ms": 3000 },
+    { "action": "teleport", "actor": "knight", "map": 0, "x": -9625.06, "y": -288.949, "z": 57.3053, "o": 0 },
+    { "action": "teleport", "actor": "ally", "map": 0, "x": -9615.06, "y": -286.949, "z": 57.3053, "o": 3.14159 },
+    { "action": "teleport", "actor": "outsider", "map": 0, "x": -9615.06, "y": -290.949, "z": 57.3053, "o": 3.14159 },
+    { "action": "set_aura", "actor": "knight", "spell": 9931032, "stacks": 0 },
+    { "action": "set_aura", "actor": "knight", "spell": 1004019, "stacks": 0 },
+    { "action": "set_aura", "actor": "knight", "spell": 1004119, "stacks": 1 },
+    { "action": "pvp", "actor": "knight", "enabled": true },
+    { "action": "set_health", "actor": "knight", "maximum": 100000, "value": 100000 },
+    { "action": "set_aura", "actor": "ally", "spell": 9931032, "stacks": 0 },
+    { "action": "set_aura", "actor": "ally", "spell": 1004019, "stacks": 0 },
+    { "action": "set_aura", "actor": "ally", "spell": 1004119, "stacks": 1 },
+    { "action": "pvp", "actor": "ally", "enabled": true },
+    { "action": "set_health", "actor": "ally", "maximum": 100000, "value": 100000 },
+    { "action": "set_aura", "actor": "outsider", "spell": 9931032, "stacks": 0 },
+    { "action": "set_aura", "actor": "outsider", "spell": 1004019, "stacks": 0 },
+    { "action": "set_aura", "actor": "outsider", "spell": 1004119, "stacks": 1 },
+    { "action": "pvp", "actor": "outsider", "enabled": true },
+    { "action": "set_health", "actor": "outsider", "maximum": 100000, "value": 100000 },
+    {
+      "action": "assert",
+      "label": "SETUP: the Knight is flagged for PvP",
+      "actor": "knight",
+      "metric": "pvp_flagged",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the outsider is flagged for PvP",
+      "actor": "outsider",
+      "metric": "pvp_flagged",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    { "action": "group", "actor": "knight", "target": "ally" },
+    { "action": "learn", "actor": "knight", "spell": 805074 },
+    { "action": "wait", "label": "Let everyone see each other", "ms": 2000 },
+    { "action": "reset_cooldown", "actor": "knight", "spell": 805074 },
+    { "action": "set_power", "actor": "knight", "power": 1, "value": 1000 },
+    {
+      "action": "cast",
+      "label": "The Knight calls the Abyssal",
+      "actor": "knight",
+      "spell": 805074,
+      "ignore_gcd": true,
+      "destination": {
+        "x": -9625.06,
+        "y": -288.949,
+        "z": 57.3053
+      }
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Hellfire Abyssal is out",
+      "actor": "knight",
+      "metric": "owned_creature_count",
+      "entry": 50375,
+      "min": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: the grouped Human is sent the Abyssal with the Human faction",
+      "actor": "knight",
+      "metric": "owned_creature_sent_faction",
+      "entry": 50375,
+      "target": "ally",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: and cannot attack it",
+      "actor": "knight",
+      "metric": "owned_creature_attackable",
+      "entry": 50375,
+      "target": "ally",
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the Human outside the group is sent the Orc faction",
+      "actor": "knight",
+      "metric": "owned_creature_sent_faction",
+      "entry": 50375,
+      "target": "outsider",
+      "equals": 2,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: and can attack it",
+      "actor": "knight",
+      "metric": "owned_creature_attackable",
+      "entry": 50375,
+      "target": "outsider",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    { "action": "leave_group", "actor": "ally" },
+    {
+      "action": "assert",
+      "label": "CONTRACT: after leaving, the Human is sent the Orc faction",
+      "actor": "knight",
+      "metric": "owned_creature_sent_faction",
+      "entry": 50375,
+      "target": "ally",
+      "equals": 2,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: and can attack the Abyssal",
+      "actor": "knight",
+      "metric": "owned_creature_attackable",
+      "entry": 50375,
+      "target": "ally",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    { "action": "group", "actor": "knight", "target": "ally" },
+    {
+      "action": "assert",
+      "label": "CONTRACT: after rejoining, the Human is sent its own faction again",
+      "actor": "knight",
+      "metric": "owned_creature_sent_faction",
+      "entry": 50375,
+      "target": "ally",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: and cannot attack the Abyssal",
+      "actor": "knight",
+      "metric": "owned_creature_attackable",
+      "entry": 50375,
+      "target": "ally",
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the Knight keeps War Mode",
+      "actor": "knight",
+      "metric": "aura",
+      "spell": 1004119,
+      "equals": 1
+    }
+  ]
+}
