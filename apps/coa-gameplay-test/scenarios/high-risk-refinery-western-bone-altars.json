@@ -20,7 +20,7 @@
     { "action": "assert", "label": "Altar of Bones, the first farm: the Dark Enchantress stands on the floor", "actor": "p", "metric": "spawn_ground_gap", "guid": 12101159, "spawn_type": "creature", "min": -0.35, "max": 0.35 },
     { "action": "use_item", "actor": "p", "item": 1303736, "spell": 1979733 },
     { "action": "assert", "label": "Altar of Bones, the first farm: the raw material is refined", "actor": "p", "metric": "item_count", "item": 1303709, "equals": 1, "within_ms": 8000 },
-    { "action": "teleport", "actor": "p", "map": 0, "x": 1753.435, "y": -2335.647, "z": 60.13 },
+    { "action": "teleport", "actor": "p", "map": 0, "x": 1752.607, "y": -2333.09, "z": 60.13 },
     { "action": "wait", "ms": 1500 },
     { "action": "set_phase", "label": "Join world phase 1, where the altar is spawned", "actor": "p", "value": 1 },
     { "action": "wait", "ms": 2000 },
