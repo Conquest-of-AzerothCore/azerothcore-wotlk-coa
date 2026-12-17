@@ -2,10 +2,13 @@
 #include "AchievementCriteriaScript.h"
 #include "AchievementMgr.h"
 #include "AchievementScript.h"
+#include "DBCStores.h"
 #include "Map.h"
+#include "ObjectAccessor.h"
 #include "Player.h"
 #include "RBAC.h"
 #include "ScriptMgr.h"
+#include "World.h"
 #include "WorldSession.h"
 
 namespace
@@ -103,6 +106,79 @@ public:
     }
 };
 
+struct LoremasterContinent
+{
+    uint32 Alliance;
+    uint32 Horde;
+    uint32 MinimumLevelCap;
+};
+
+constexpr LoremasterContinent LOREMASTER_CONTINENTS[] = {
+    { 1676, 1677, 0 },
+    { 1678, 1680, 0 },
+    { 1262, 1274, 70 },
+    { 41, 1360, 80 }
+};
+
+constexpr uint32 THE_LOREMASTER_ALLIANCE = 1681;
+constexpr uint32 THE_LOREMASTER_HORDE = 1682;
+
+class ReleasedContentLoremaster final : public PlayerScript
+{
+public:
+    ReleasedContentLoremaster()
+        : PlayerScript("ReleasedContentLoremaster", { PLAYERHOOK_ON_LOGIN, PLAYERHOOK_ON_ACHI_COMPLETE }) { }
+
+    void OnPlayerLogin(Player* player) override
+    {
+        if (!EarnedLoremaster(player))
+            return;
+
+        player->m_Events.AddEventAtOffset([guid = player->GetGUID()]
+        {
+            if (Player* current = ObjectAccessor::FindPlayer(guid))
+                CompleteEarnedLoremaster(current);
+        }, 1s);
+    }
+
+    void OnPlayerAchievementComplete(Player* player, AchievementEntry const* achievement) override
+    {
+        for (LoremasterContinent const& continent : LOREMASTER_CONTINENTS)
+            if (achievement->ID == AchievementOf(player, continent.Alliance, continent.Horde))
+            {
+                CompleteEarnedLoremaster(player);
+                return;
+            }
+    }
+
+private:
+    static uint32 AchievementOf(Player const* player, uint32 alliance, uint32 horde)
+    {
+        return player->GetTeamId(true) == TEAM_ALLIANCE ? alliance : horde;
+    }
+
+    static AchievementEntry const* EarnedLoremaster(Player const* player)
+    {
+        uint32 const loremaster = AchievementOf(player, THE_LOREMASTER_ALLIANCE, THE_LOREMASTER_HORDE);
+        if (player->IsGameMaster() || player->HasAchieved(loremaster))
+            return nullptr;
+
+        uint32 const levelCap = sWorld->getIntConfig(CONFIG_MAX_PLAYER_LEVEL);
+        for (LoremasterContinent const& continent : LOREMASTER_CONTINENTS)
+            if (levelCap >= continent.MinimumLevelCap
+                && !player->HasAchieved(AchievementOf(player, continent.Alliance, continent.Horde)))
+                return nullptr;
+
+        return sAchievementStore.LookupEntry(loremaster);
+    }
+
+    static void CompleteEarnedLoremaster(Player* player)
+    {
+        if (AchievementEntry const* loremaster = EarnedLoremaster(player))
+            player->CompletedAchievement(loremaster);
+    }
+};
+
 class LearnSkillLineSpellsCriteriaDataGate final : public AchievementScript
 {
 public:
@@ -130,5 +206,6 @@ void AddAscensionAchievementConditionScripts()
         new AchievementDifficultyCriteria(criteria);
 
     new RealmFirstAchievementPermission();
+    new ReleasedContentLoremaster();
     new LearnSkillLineSpellsCriteriaDataGate();
 }
