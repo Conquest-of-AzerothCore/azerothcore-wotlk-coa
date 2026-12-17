@@ -232,6 +232,27 @@ class aura_ascension_barbarian_volley : public AuraScript
     }
 };
 
+class spell_ascension_barbarian_ancestral_whirl : public SpellScript
+{
+    PrepareSpellScript(spell_ascension_barbarian_ancestral_whirl);
+
+    void AddWeaponDamage(SpellEffIndex)
+    {
+        Unit* caster = GetCaster();
+        float const physicalMultiplier = caster->GetPctModifierValue(UNIT_MOD_DAMAGE_MAINHAND, TOTAL_PCT);
+        if (physicalMultiplier <= 0.0f)
+            return;
+        float const swing = float(caster->CalculateDamage(BASE_ATTACK, false, true));
+        SetEffectValue(GetEffectValue() + int32(std::lround(swing / physicalMultiplier)));
+    }
+
+    void Register() override
+    {
+        OnEffectLaunchTarget += SpellEffectFn(spell_ascension_barbarian_ancestral_whirl::AddWeaponDamage,
+            EFFECT_0, SPELL_EFFECT_SCHOOL_DAMAGE);
+    }
+};
+
 class spell_ascension_hero_spite_leap_back : public SpellScript
 {
     PrepareSpellScript(spell_ascension_hero_spite_leap_back);
@@ -266,5 +287,6 @@ void AddAscensionBarbarianAbilityScripts()
 {
     RegisterSpellScript(spell_ascension_barbarian_ability);
     RegisterSpellScript(aura_ascension_barbarian_volley);
+    RegisterSpellScript(spell_ascension_barbarian_ancestral_whirl);
     RegisterSpellScript(spell_ascension_hero_spite_leap_back);
 }

@@ -3016,7 +3016,11 @@ void UnitAura::FillTargetMap(std::map<Unit*, uint8>& targets, Unit* caster)
                         }
                     case SPELL_EFFECT_APPLY_AREA_AURA_ENEMY:
                         {
-                            Acore::AnyAoETargetUnitInObjectRangeCheck u_check(GetUnitOwner(), GetUnitOwner(), radius); // No GetCharmer in searcher
+                            // CoA: an enemy area aura that reveals (MOD_STALKED, Spirit of the Hunt 707763) must reach
+                            // the stealthed and invisible enemies it exists to reveal; every other check still applies.
+                            bool const revealsHidden = GetSpellInfo()->HasAura(SPELL_AURA_MOD_STALKED);
+                            Acore::AnyAoETargetUnitInObjectRangeCheck u_check(GetUnitOwner(), GetUnitOwner(), radius,
+                                revealsHidden); // No GetCharmer in searcher
                             Acore::UnitListSearcher<Acore::AnyAoETargetUnitInObjectRangeCheck> searcher(GetUnitOwner(), targetList, u_check);
                             Cell::VisitObjects(GetUnitOwner(), searcher, radius);
                             break;

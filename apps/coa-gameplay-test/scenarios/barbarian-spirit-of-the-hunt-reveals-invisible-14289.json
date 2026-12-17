@@ -1,0 +1,150 @@
+{
+  "schema": 1,
+  "name": "Barbarian: Spirit of the Hunt reveals invisible and stealthed enemies that come near (#14289, #14751)",
+  "contract": [
+    "Spirit of the Hunt 707763 (Spell.dbc): \"Your hunting instincts unsettle nearby enemies, reducing their",
+    "movement speed by $s1% and allowing them to be seen even when stealthed or invisible.\" Both effects are",
+    "enemy area auras: aura 33 (BasePoints -21, DieSides 1 = -20%) and aura 68 MOD_STALKED, SpellRadius 13 = 10",
+    "yd. Vital Spirit 805835 adds 10 yd (BasePoints 9, DieSides 1). The area search used to skip every enemy",
+    "the Barbarian could not already detect, so one that was hidden before it came near never got the aura that",
+    "reveals it. A mage under Invisibility 32612 walks from 25 yd to 6 yd: it must get the aura, become",
+    "detectable and run at 80% speed while still invisible. Players have no native invisibility detection, so",
+    "only the aura can reveal it. Back at 25 yd it is hidden again. A rogue in Stealth 1787 stands 15 yd behind",
+    "the Barbarian, out of reach of the native front-only stealth detection: it stays hidden at the 10 yd",
+    "radius and is revealed once Vital Spirit widens it to 20 yd. Guard: 707763 has",
+    "SPELL_ATTR2_ALLOW_DEAD_TARGET and SPELL_ATTR3_ALLOW_AURA_WHILE_DEAD, but a dead enemy in range must still",
+    "lose the aura and not get it back."
+  ],
+  "timeout_ms": 90000,
+  "location": { "map": 0, "x": -9617.06, "y": -288.949, "z": 57.3053, "o": 0 },
+  "players": [
+    { "id": "b", "race": 2, "class": 12, "level": 80 },
+    { "id": "mage", "race": 1, "class": 8, "level": 80 },
+    { "id": "rogue", "race": 1, "class": 4, "level": 80 },
+    { "id": "victim", "race": 1, "class": 1, "level": 80 }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let login and class synchronisation settle", "ms": 3000 },
+    { "action": "set_aura", "label": "War Mode", "actor": "b", "spell": 9931032, "stacks": 0 },
+    { "action": "set_aura", "actor": "b", "spell": 1004019, "stacks": 0 },
+    { "action": "set_aura", "actor": "b", "spell": 1004119, "stacks": 1 },
+    { "action": "pvp", "actor": "b", "enabled": true },
+    { "action": "set_aura", "label": "War Mode", "actor": "mage", "spell": 9931032, "stacks": 0 },
+    { "action": "set_aura", "actor": "mage", "spell": 1004019, "stacks": 0 },
+    { "action": "set_aura", "actor": "mage", "spell": 1004119, "stacks": 1 },
+    { "action": "pvp", "actor": "mage", "enabled": true },
+    { "action": "set_aura", "label": "War Mode", "actor": "rogue", "spell": 9931032, "stacks": 0 },
+    { "action": "set_aura", "actor": "rogue", "spell": 1004019, "stacks": 0 },
+    { "action": "set_aura", "actor": "rogue", "spell": 1004119, "stacks": 1 },
+    { "action": "pvp", "actor": "rogue", "enabled": true },
+    { "action": "set_aura", "label": "War Mode", "actor": "victim", "spell": 9931032, "stacks": 0 },
+    { "action": "set_aura", "actor": "victim", "spell": 1004019, "stacks": 0 },
+    { "action": "set_aura", "actor": "victim", "spell": 1004119, "stacks": 1 },
+    { "action": "pvp", "actor": "victim", "enabled": true },
+    { "action": "relocate", "label": "The mage stands 25 yd in front of the Barbarian", "actor": "mage", "dx": 20 },
+    { "action": "relocate", "actor": "mage", "dx": 5 },
+    { "action": "relocate", "label": "The rogue stands 15 yd behind the Barbarian", "actor": "rogue", "dx": -15 },
+    { "action": "relocate", "label": "The third enemy stands 4 yd in front", "actor": "victim", "dx": 4 },
+    {
+      "action": "assert", "label": "SETUP: the Barbarian can attack the mage", "actor": "b",
+      "metric": "can_attack", "target": "mage", "equals": 1, "within_ms": 5000
+    },
+    {
+      "action": "assert", "label": "SETUP: the Barbarian can attack the rogue", "actor": "b",
+      "metric": "can_attack", "target": "rogue", "equals": 1, "within_ms": 5000
+    },
+    {
+      "action": "assert", "label": "SETUP: the Barbarian can attack the third enemy", "actor": "b",
+      "metric": "can_attack", "target": "victim", "equals": 1, "within_ms": 5000
+    },
+    { "action": "set_aura", "label": "The mage turns invisible", "actor": "mage", "spell": 32612, "stacks": 1 },
+    { "action": "set_aura", "label": "The rogue enters Stealth", "actor": "rogue", "spell": 1787, "stacks": 1 },
+    {
+      "action": "assert", "label": "CONTROL: the Barbarian cannot detect the invisible mage", "actor": "b",
+      "metric": "can_detect", "target": "mage", "equals": 0, "within_ms": 2000
+    },
+    {
+      "action": "assert", "label": "CONTROL: the Barbarian cannot detect the stealthed rogue", "actor": "b",
+      "metric": "can_detect", "target": "rogue", "equals": 0, "within_ms": 2000
+    },
+    { "action": "snapshot", "actor": "mage", "metric": "run_speed_rate", "save_as": "mage_speed" },
+
+    { "action": "learn", "actor": "b", "spell": 707763 },
+    { "action": "set_power", "actor": "b", "power": 3, "value": 100 },
+    { "action": "cast", "actor": "b", "spell": 707763 },
+    {
+      "action": "assert", "label": "SETUP: Spirit of the Hunt is active", "actor": "b",
+      "metric": "aura", "spell": 707763, "equals": 1, "within_ms": 3000
+    },
+    {
+      "action": "assert", "label": "CONTROL: a visible enemy in range gets the aura", "actor": "victim",
+      "metric": "aura", "spell": 707763, "caster": "b", "equals": 1, "within_ms": 2000
+    },
+    { "action": "wait", "label": "Let the area aura search twice more", "ms": 1200 },
+    {
+      "action": "assert", "label": "CONTROL: the invisible mage is out of range at 25 yd", "actor": "mage",
+      "metric": "aura", "spell": 707763, "caster": "b", "equals": 0
+    },
+    {
+      "action": "assert", "label": "CONTROL: the stealthed rogue is out of range at 15 yd", "actor": "rogue",
+      "metric": "aura", "spell": 707763, "caster": "b", "equals": 0
+    },
+
+    { "action": "relocate", "label": "The invisible mage walks to 6 yd", "actor": "mage", "dx": -19 },
+    {
+      "action": "assert", "label": "DISCRIMINATING: the invisible mage gets the aura", "actor": "mage",
+      "metric": "aura", "spell": 707763, "caster": "b", "equals": 1, "within_ms": 2000
+    },
+    {
+      "action": "assert", "label": "CONTROL: the mage is still invisible", "actor": "mage",
+      "metric": "aura", "spell": 32612, "equals": 1
+    },
+    {
+      "action": "assert", "label": "DISCRIMINATING: the Barbarian detects the invisible mage", "actor": "b",
+      "metric": "can_detect", "target": "mage", "equals": 1
+    },
+    {
+      "action": "assert", "label": "DISCRIMINATING: the invisible mage runs at 80% speed", "actor": "mage",
+      "metric": "run_speed_rate", "ratio_to": "mage_speed", "min": 0.795, "max": 0.805
+    },
+
+    { "action": "die", "label": "The third enemy dies in range", "actor": "victim" },
+    {
+      "action": "assert", "label": "GUARD: the dead enemy loses the aura", "actor": "victim",
+      "metric": "aura", "spell": 707763, "caster": "b", "equals": 0, "within_ms": 2000
+    },
+    { "action": "wait", "label": "Let the area aura search twice more", "ms": 1200 },
+    {
+      "action": "assert", "label": "GUARD: the dead enemy does not get the aura back", "actor": "victim",
+      "metric": "aura", "spell": 707763, "caster": "b", "equals": 0
+    },
+
+    { "action": "relocate", "label": "The invisible mage walks back to 25 yd", "actor": "mage", "dx": 19 },
+    {
+      "action": "assert", "label": "The aura leaves the mage out of range", "actor": "mage",
+      "metric": "aura", "spell": 707763, "caster": "b", "equals": 0, "within_ms": 2000
+    },
+    {
+      "action": "assert", "label": "CONTROL: the mage is still invisible out of range", "actor": "mage",
+      "metric": "aura", "spell": 32612, "equals": 1
+    },
+    {
+      "action": "assert", "label": "The Barbarian no longer detects the mage", "actor": "b",
+      "metric": "can_detect", "target": "mage", "equals": 0
+    },
+
+    { "action": "learn", "label": "Vital Spirit: +10 yd", "actor": "b", "spell": 805835 },
+    {
+      "action": "assert", "label": "DISCRIMINATING: the stealthed rogue gets the aura at 15 yd", "actor": "rogue",
+      "metric": "aura", "spell": 707763, "caster": "b", "equals": 1, "within_ms": 3000
+    },
+    {
+      "action": "assert", "label": "CONTROL: the rogue is still stealthed", "actor": "rogue",
+      "metric": "aura", "spell": 1787, "equals": 1
+    },
+    {
+      "action": "assert", "label": "DISCRIMINATING: the Barbarian detects the stealthed rogue", "actor": "b",
+      "metric": "can_detect", "target": "rogue", "equals": 1
+    }
+  ]
+}

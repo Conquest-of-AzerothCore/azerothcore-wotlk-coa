@@ -1102,8 +1102,9 @@ namespace Acore
     class AnyAoETargetUnitInObjectRangeCheck
     {
     public:
-        AnyAoETargetUnitInObjectRangeCheck(WorldObject const* obj, Unit const* funit, float range)
-            : i_obj(obj), i_funit(funit), _spellInfo(nullptr), i_range(range)
+        AnyAoETargetUnitInObjectRangeCheck(WorldObject const* obj, Unit const* funit, float range,
+            bool ignoreStealth = false)
+            : i_obj(obj), i_funit(funit), _spellInfo(nullptr), i_range(range), _ignoreStealth(ignoreStealth)
         {
             Unit const* check = i_funit;
             Unit const* owner = i_funit->GetOwner();
@@ -1129,7 +1130,7 @@ namespace Acore
                 }
             }
 
-            if (i_funit->_IsValidAttackTarget(u, _spellInfo, i_obj->IsDynamicObject() ? i_obj : nullptr) && i_obj->IsWithinDistInMap(u, i_range,true,false, true))
+            if (i_funit->_IsValidAttackTarget(u, _spellInfo, i_obj->IsDynamicObject() ? i_obj : nullptr, _ignoreStealth) && i_obj->IsWithinDistInMap(u, i_range,true,false, true))
 
                 return true;
 
@@ -1141,6 +1142,7 @@ namespace Acore
         Unit const* i_funit;
         SpellInfo const* _spellInfo;
         float i_range;
+        bool _ignoreStealth;
     };
 
     class AnyAttackableUnitExceptForOriginalCasterInObjectRangeCheck
