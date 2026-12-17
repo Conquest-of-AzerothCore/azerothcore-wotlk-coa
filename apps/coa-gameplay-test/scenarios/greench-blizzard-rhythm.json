@@ -40,6 +40,24 @@
       "race": 1,
       "class": 1,
       "level": 60
+    },
+    {
+      "id": "p6",
+      "race": 2,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "p7",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "p8",
+      "race": 2,
+      "class": 1,
+      "level": 60
     }
   ],
   "steps": [
@@ -97,6 +115,24 @@
       "maximum": 1000000
     },
     {
+      "action": "set_health",
+      "actor": "p6",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_health",
+      "actor": "p7",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_health",
+      "actor": "p8",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
       "action": "wait",
       "label": "Let the Greench board his sleigh on his first update",
       "ms": 500
@@ -121,12 +157,12 @@
     {
       "action": "assert",
       "actor": "p2",
-      "label": "CONTROL: the first Blizzards land",
+      "label": "CONTROL: four Blizzards land for eight players",
       "metric": "dynamic_object_count",
       "spell": 9426016,
       "caster": "greench",
-      "min": 1,
-      "within_ms": 15000
+      "within_ms": 15000,
+      "equals": 4
     },
     {
       "action": "snapshot",
