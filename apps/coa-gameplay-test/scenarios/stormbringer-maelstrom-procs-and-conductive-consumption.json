@@ -10,7 +10,7 @@
     "hits, <=1 Summon: Thunder Orb 801802 cast), and manual 801802 casts cap active Thunder Orbs (50074) at 3.",
     "3) Spheres of Power (706434) ignores triggered Orb Shock (801868) hits (0 Power Sphere 503201 summons),",
     "spawns a live Power Sphere from melee Shock via cast_until_owned_creature, refuses melee detonation for",
-    "750 ms after spawn while keeping 706434 active, and detonates that same sphere cleanly after 1000 ms."
+    "750 ms after spawn while keeping 706434 active, and detonates that same sphere at >=1000 ms (event_first_ms)."
   ],
   "timeout_ms": 180000,
   "location": {
@@ -261,6 +261,9 @@
     { "action": "assert", "label": "FIX #4: the same Power Sphere detonates cleanly after the 1000 ms flight floor",
       "actor": "storm", "metric": "spell_damage_count", "spell": 706433, "target": "melee_d", "equals": 1, "within_ms": 1500 },
     { "action": "assert", "label": "FIX #4: Power Sphere despawns after detonating",
-      "actor": "storm", "metric": "owned_creature_count", "entry": 503201, "equals": 0, "within_ms": 500 }
+      "actor": "storm", "metric": "owned_creature_count", "entry": 503201, "equals": 0, "within_ms": 500 },
+    { "action": "assert", "label": "FIX #4: Power Sphere detonation occurs at least 1000 ms after the spawning Shock cast",
+      "actor": "storm", "metric": "event_first_ms", "stream": "spell_damage", "spell": 706433,
+      "target": "melee_d", "since_spell": 804020, "min": 1000, "max": 1500 }
   ]
 }
