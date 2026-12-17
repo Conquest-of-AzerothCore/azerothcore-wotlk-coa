@@ -65,6 +65,7 @@
 #include "Guild.h"
 #include "GuildMgr.h"
 #include "InstanceScript.h"
+#include "InstanceSaveMgr.h"
 #include "Item.h"
 #include "LFGMgr.h"
 #include "LFGPackets.h"
@@ -7068,6 +7069,12 @@ private:
             PetStable const* stable = player->GetPetStable();
             return stable ? std::count_if(stable->StabledPets.begin(), stable->StabledPets.end(),
                 [](Optional<PetStable::PetInfo> const& pet) { return pet.has_value(); }) : 0;
+        }
+        if (metric == "permanent_instance_bind")
+        {
+            InstancePlayerBind const* bind = sInstanceSaveMgr->PlayerGetBoundInstance(player->GetGUID(),
+                step.get<uint32>("id"), RAID_DIFFICULTY_10MAN_NORMAL);
+            return bind && bind->perm;
         }
         if (metric == "instance_binds_listed")
             return ListedInstanceBinds(step);

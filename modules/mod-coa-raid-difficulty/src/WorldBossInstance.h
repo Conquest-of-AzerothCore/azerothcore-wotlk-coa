@@ -6,6 +6,7 @@
 #include "Creature.h"
 #include "GameObject.h"
 #include "GameObjectScript.h"
+#include "Group.h"
 #include "InstanceSaveMgr.h"
 #include "Item.h"
 #include "LootMgr.h"
@@ -98,6 +99,13 @@ namespace coa_world_boss_instance
         CharacterDatabase.CommitTransaction(trans);
     }
 
+    inline bool IsNormalRaid(Player* player)
+    {
+        Group const* group = player->GetGroup();
+        return player->GetRaidDifficulty() == RAID_DIFFICULTY_10MAN_NORMAL &&
+            (!group || group->GetRaidDifficulty() == RAID_DIFFICULTY_10MAN_NORMAL);
+    }
+
     class go_altar : public GameObjectScript
     {
     public:
@@ -122,13 +130,13 @@ namespace coa_world_boss_instance
             if (action != GOSSIP_ACTION_INFO_DEF + 1 || !player->IsAlive())
                 return true;
             // Only Normal is open for now: Heroic, Mythic and Ascended (raid difficulties 1-3) are refused.
-            if (player->GetRaidDifficulty() != RAID_DIFFICULTY_10MAN_NORMAL)
+            if (!IsNormalRaid(player))
             {
                 ChatHandler(player->GetSession()).SendNotification("{} only answers the Normal difficulty.",
                     _config.boss);
                 return true;
             }
-            if (!RaidRelease::IsRaidReleased(_config.bossMap, RaidRelease::ReleasedStage()))
+            if (!player->IsGameMaster() && !RaidRelease::IsRaidReleased(_config.bossMap, RaidRelease::ReleasedStage()))
             {
                 ChatHandler(player->GetSession()).SendNotification("{} is not available yet.", _config.boss);
                 return true;

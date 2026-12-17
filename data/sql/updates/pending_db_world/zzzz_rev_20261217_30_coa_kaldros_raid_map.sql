@@ -20,3 +20,6 @@ SELECT `script`, `allowMount` INTO @KALDROS_SCRIPT, @KALDROS_MOUNT FROM `instanc
 DELETE FROM `instance_template` WHERE `map` = 884;
 INSERT INTO `instance_template` (`map`, `parent`, `script`, `allowMount`)
 VALUES (884, 1, @KALDROS_SCRIPT, @KALDROS_MOUNT);
+
+UPDATE `creature` SET `spawntimesecs` = 604800 WHERE `guid` = 9780920 AND `id` = 978080;
+UPDATE `creature` SET `spawntimesecs` = 604800 WHERE `guid` = 9780100 AND `id` = 64604;
