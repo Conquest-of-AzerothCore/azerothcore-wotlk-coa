@@ -154,6 +154,7 @@ struct boss_winter_veil_greench : public ScriptedAI
         _reindeerFreed = 0;
         _waveCleared = true;
         _waveMobs.clear();
+        ClearBlizzardIce();
         me->SetImmuneToPC(!_pullAllowed);
         _tantrumFirst = false;
         _tantrumSecond = false;
@@ -222,6 +223,7 @@ struct boss_winter_veil_greench : public ScriptedAI
         _pullCalled = false;
         ScriptedAI::EnterEvadeMode(why);
         _events.Reset();
+        ClearBlizzardIce();
         _participants.Reset();
         _tantrumFirst = false;
         _tantrumSecond = false;
@@ -815,10 +817,13 @@ private:
         _waveMobs.clear();
         _waveCleared = true;
 
+        Milliseconds const nextIce = _events.GetTimeUntilEvent(EVENT_BLIZZARD_ICE);
         _events.Reset();
         _events.ScheduleEvent(EVENT_SCALE, 1s);
-        if (_blizzardIceLeft && !_blizzardSpots.empty())
-            _events.ScheduleEvent(EVENT_BLIZZARD_ICE, Milliseconds(BLIZZARD_ICE_MS));
+        if (nextIce != Milliseconds::max())
+            _events.ScheduleEvent(EVENT_BLIZZARD_ICE, std::max(nextIce, Milliseconds::zero()));
+        else
+            ClearBlizzardIce();
         ScheduleGroundPhase();
     }
 
@@ -1085,6 +1090,12 @@ private:
                 if (InEncounter(player))
                     if (Aura* aura = player->GetAura(SPELL_HEART_SHRINK))
                         aura->ModStackAmount(1);
+    }
+
+    void ClearBlizzardIce()
+    {
+        _blizzardSpots.clear();
+        _blizzardIceLeft = 0;
     }
 
     void ReplayBlizzardIce()
