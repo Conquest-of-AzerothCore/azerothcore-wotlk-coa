@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "name": "The talent search full-filter fix reaches a hot-patch client at login",
+  "contract": [
+    "C_CharacterAdvancement.SetFilteredEntries narrows the previous results when the new query contains the old one.",
+    "A new CharacterAdvancement row (SMSG 0x64A, sent for swap entries) resets the filter to an empty query with no",
+    "results, so the next search in the CoA talent tree narrows nothing and stays empty until a backspace. At login the",
+    "server queues interface Lua COA_TALENT_SEARCH_FULL_FILTER. It wraps C_CharacterAdvancement.SetFilteredEntries, so it",
+    "works whatever the talents addon is called (Ascension_ or Descension_CoATalents), and before the first search and",
+    "after each CHARACTER_ADVANCEMENT_ENTRY_PATCHED it first sends the query plus one character, so the search itself",
+    "is shorter than the last one and runs in full, as after a backspace. The queue is flushed",
+    "when the client announces the hot-patch channel (0x8F1, opcode 2289) and the chunk arrives on 0x8F0 (opcode",
+    "2288). apps/coa-tests/coa_talent_search runs the Lua itself against the talent tree's UpdateSearch."
+  ],
+  "timeout_ms": 30000,
+  "players": [
+    { "id": "searcher", "race": 1, "class": 1, "level": 60 }
+  ],
+  "steps": [
+    { "action": "wait", "ms": 1000 },
+    { "action": "assert", "label": "SETUP: nothing is sent before the client announces the channel", "actor": "searcher",
+      "metric": "server_packet_contains", "opcode": 2288, "text": "COA_TALENT_SEARCH_FULL_FILTER", "equals": 0 },
+    { "action": "client_packet", "label": "The client announces its hot-patch channel", "actor": "searcher",
+      "opcode": 2289, "fields": [{ "u32": 1 }, { "u8": 0 }] },
+    { "action": "assert", "label": "DISCRIMINATING: the talent search chunk is sent once", "actor": "searcher",
+      "metric": "server_packet_contains", "opcode": 2288, "text": "COA_TALENT_SEARCH_FULL_FILTER", "equals": 1,
+      "within_ms": 2000 },
+    { "action": "assert", "label": "It wraps the native search function", "actor": "searcher",
+      "metric": "server_packet_contains", "opcode": 2288, "text": "api.SetFilteredEntries = function", "equals": 1 },
+    { "action": "assert", "label": "It sends the longer query first", "actor": "searcher",
+      "metric": "server_packet_contains", "opcode": 2288, "text": "setFilteredEntries(query ..", "equals": 1 }
+  ]
+}
