@@ -758,8 +758,9 @@ private:
                 }
                 case EVENT_BLIZZARD_ICE:
                     for (Position const& spot : _blizzardSpots)
-                        me->CastSpell(spot.GetPositionX(), spot.GetPositionY(), spot.GetPositionZ(), SPELL_BLIZZARD_ICE, true);
-                    if (--_blizzardIceLeft > 0)
+                        me->CastSpell(spot.GetPositionX(), spot.GetPositionY(), spot.GetPositionZ(),
+                            SPELL_BLIZZARD_ICE, true);
+                    if (_blizzardIceLeft && --_blizzardIceLeft)
                         _events.Repeat(Milliseconds(BLIZZARD_ICE_MS));
                     else
                         _blizzardSpots.clear();

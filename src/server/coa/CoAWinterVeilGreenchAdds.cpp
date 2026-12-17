@@ -450,7 +450,9 @@ public:
 
     void ModifyPeriodicDamageAurasTick(Unit*, Unit*, uint32& damage, SpellInfo const* spellInfo) override
     {
-        if (spellInfo && (spellInfo->Id == SPELL_HEART_SHRINK || spellInfo->Id == SPELL_GIFT_WRAP) && SpellDamagePct() != 100)
+        if (!spellInfo || SpellDamagePct() == 100)
+            return;
+        if (spellInfo->Id == SPELL_HEART_SHRINK || spellInfo->Id == SPELL_GIFT_WRAP)
             damage = uint32(uint64(damage) * SpellDamagePct() / 100);
     }
 };
@@ -477,7 +479,7 @@ public:
         if (!gain || !healer || !receiver)
             return;
         Player* player = healer->GetCharmerOrOwnerPlayerOrPlayerItself();
-        if (!player || !receiver->IsPlayer())
+        if (!player || !receiver->IsPlayer() || receiver->GetCharmerOrOwnerPlayerOrPlayerItself() == player)
             return;
         ActiveBoss const active = Active();
         if (!active.guid || healer->GetMapId() != active.mapId)
