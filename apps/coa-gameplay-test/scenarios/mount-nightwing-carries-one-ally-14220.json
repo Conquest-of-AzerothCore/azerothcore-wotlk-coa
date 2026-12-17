@@ -3,10 +3,11 @@
   "name": "Heart of the Nightwing carries one ally on the player's back (#14220)",
   "contract": [
     "Spell 500315 says: Teaches you how to transform into an Obsidian Nightwing, allowing you to carry an ally on",
-    "your back. Its mount creature 500145 uses the client's one-seat vehicle 815 (seat 7784). Boarding is the",
-    "client's CMSG_PLAYER_VEHICLE_ENTER 1192, which the core accepts from party or raid members within 5 yards. A",
-    "player outside the party must be refused, one member must get the seat, a second member must be refused while",
-    "the first stays seated, and dismounting must drop the passenger. Seat looks are client rendering."
+    "your back. Its mount creature 500145 uses the client's one-seat vehicle 107 (seat 1559), whose passenger",
+    "keeps the Mount pose 91 after a gesture. Boarding is the client's CMSG_PLAYER_VEHICLE_ENTER 1192, which the",
+    "core accepts from party or raid members within 5 yards. A player outside the party must be refused, one",
+    "member must get the seat, a second member must be refused while the first stays seated, and dismounting must",
+    "drop the passenger. Seat looks are client rendering."
   ],
   "timeout_ms": 90000,
   "location": { "map": 0, "x": -9377.45, "y": -1295.63, "z": 56.7373, "o": 0 },
