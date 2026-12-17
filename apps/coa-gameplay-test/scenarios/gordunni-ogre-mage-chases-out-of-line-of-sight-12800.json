@@ -1,0 +1,83 @@
+{
+  "schema": 1,
+  "name": "Gordunni Ogre Mage closes in on a victim it cannot see (#12800)",
+  "contract": "Gordunni Ogre Mage 5237 disables its combat movement on reset (smart_scripts id 0) and casts Lightning Bolt 9532 (ids 1 and 3); only its range rows re-enable movement, beyond 35 yd or within 5 yd. A victim 15-35 yd away behind a wall made the bolt fail on line of sight, and without castFlag SMARTCAST_ENABLE_COMBAT_MOVE_ON_LOS (512) the mage stood still and retried forever. The player stands in the front room of the Goldshire inn; the mage is summoned 25 yd away, outside, and the geometry step asserts that a wall blocks the mage's line of sight to the player. A damage hit, which needs no line of sight, makes the player its victim. A mage that chases must close in: its distance to the idle player must fall below 20 yd. The player never moves.",
+  "timeout_ms": 90000,
+  "location": {
+    "map": 0,
+    "x": -9478.0,
+    "y": -20.0,
+    "z": 56.963,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 1,
+      "level": 45
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_health",
+      "actor": "p",
+      "value": 100000,
+      "maximum": 100000
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "entry": 5237,
+      "as": "mage",
+      "distance": 25
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the mage starts 23-27 yd from the player",
+      "actor": "mage",
+      "metric": "distance",
+      "target": "p",
+      "min": 23,
+      "max": 27
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: a wall of the inn blocks the mage's line of sight to the player",
+      "actor": "mage",
+      "metric": "point_line_of_sight",
+      "x": -9478.0,
+      "y": -20.0,
+      "z": 58.5,
+      "equals": 0
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 5237,
+      "damage_pct": 5
+    },
+    {
+      "action": "assert",
+      "label": "The hit makes the player the mage's victim",
+      "actor": "mage",
+      "metric": "victim",
+      "target": "p",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the mage closes in on the player it cannot see",
+      "actor": "mage",
+      "metric": "distance",
+      "target": "p",
+      "max": 20,
+      "within_ms": 15000
+    }
+  ]
+}

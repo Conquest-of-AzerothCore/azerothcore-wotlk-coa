@@ -1,0 +1,83 @@
+{
+  "schema": 1,
+  "name": "Black Lotus 201040 under the Darrowshire chapel floor is removed (#13810)",
+  "contract": [
+    "Black Lotus spawn guid 201040 (entry 176589, pool 20048) stood at z 81.65, 1.27 yd under the floor of the Darrowshire chapel that the client's patch-WB1 builds over it (floor z 82.92).",
+    "zzzz_rev_20261217_13810 deletes the spawn and its pool membership, as #14803 did for guid 201055. Pool 20048 keeps its other members (control 201041).",
+    "The pool and ObjectMgr checks do not depend on the pool roll; the nearby count does only while the pool had spawned 201040."
+  ],
+  "timeout_ms": 60000,
+  "location": {
+    "map": 0,
+    "x": 1480.74,
+    "y": -3725.31,
+    "z": 80.15,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "security": 3
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "command",
+      "label": "CONTROL: query pool 20048",
+      "actor": "p",
+      "command": ".pool info 20048"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: pool 20048 keeps member 201041",
+      "actor": "p",
+      "metric": "system_message_contains",
+      "text": "GUID 201041",
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: 201040 is no longer in pool 20048",
+      "actor": "p",
+      "metric": "system_message_contains",
+      "text": "GUID 201040",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: spawn 201040 is inactive",
+      "actor": "p",
+      "metric": "spawn_active",
+      "spawn": 201040,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: no Black Lotus (176589) near the chapel",
+      "actor": "p",
+      "metric": "nearby_gameobject_count",
+      "entry": 176589,
+      "equals": 0
+    },
+    {
+      "action": "command",
+      "label": "DISCRIMINATING: spawn 201040 is gone from ObjectMgr",
+      "actor": "p",
+      "command": ".go gameobject 201040",
+      "rejected": true
+    }
+  ]
+}
