@@ -109,11 +109,12 @@
     { "action": "assert", "label": "Shadowflame Cookfire: the Vile Butcher stands on the floor", "actor": "p", "metric": "spawn_ground_gap", "guid": 12101002, "spawn_type": "creature", "min": -0.35, "max": 0.35 },
     { "action": "use_item", "actor": "p", "item": 1303750, "spell": 1979736 },
     { "action": "assert", "label": "Shadowflame Cookfire: the raw material is refined", "actor": "p", "metric": "item_count", "item": 1303723, "equals": 1, "within_ms": 8000 },
-    { "action": "teleport", "actor": "p", "map": 0, "x": 1150.86, "y": -2555.9, "z": 60.36 },
+    { "action": "teleport", "actor": "p", "map": 0, "x": 1150.8, "y": -2556.6, "z": 60.36 },
     { "action": "wait", "ms": 1500 },
     { "action": "set_phase", "label": "Join world phase 1, where the stations are spawned", "actor": "p", "value": 1 },
     { "action": "wait", "ms": 2000 },
     { "action": "assert", "label": "Ghost-Touched Loom: one station is spawned", "actor": "p", "metric": "nearby_gameobject_count", "entry": 395787, "equals": 1, "within_ms": 3000 },
+    { "action": "assert", "label": "Ghost-Touched Loom: the station stands at its reviewed spot", "actor": "p", "metric": "spawn_distance", "guid": 12101012, "spawn_type": "gameobject", "x": 1152.515, "y": -2557.563, "z": 60.08, "max": 0.5 },
     { "action": "assert", "label": "Ghost-Touched Loom: the station rests on the floor", "actor": "p", "metric": "spawn_ground_gap", "guid": 12101012, "spawn_type": "gameobject", "min": -0.35, "max": 0.35 },
     { "action": "use_item", "actor": "p", "item": 1303732, "spell": 1979745 },
     { "action": "assert", "label": "Ghost-Touched Loom: the raw material is refined", "actor": "p", "metric": "item_count", "item": 1303705, "equals": 1, "within_ms": 8000 }

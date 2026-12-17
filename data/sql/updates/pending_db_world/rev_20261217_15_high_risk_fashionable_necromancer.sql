@@ -51,7 +51,7 @@ INSERT INTO `creature` (`guid`, `id`, `map`, `zoneId`, `areaId`, `spawnMask`, `p
     `position_x`, `position_y`, `position_z`, `orientation`, `spawntimesecs`, `wander_distance`, `currentwaypoint`,
     `curhealth`, `curmana`, `MovementType`, `npcflag`, `unit_flags`, `dynamicflags`, `ScriptName`, `VerifiedBuild`,
     `CreateObject`, `Comment`) VALUES
-(12101164, 110941, 0, 28, 0, 1, 1, 0, 1148.054, -2555.013, 60.059, 2.957167, 2700, 0, 0, 1, 0, 0, 0, 0, 0, '', 0, 0,
+(12101164, 110941, 0, 28, 0, 1, 1, 0, 1148.054, -2555.013, 60.060, 5.763894, 2700, 0, 0, 1, 0, 0, 0, 0, 0, '', 0, 0,
     'Fashionable Necromancer (High-Risk elite)');
 
 COMMIT;
