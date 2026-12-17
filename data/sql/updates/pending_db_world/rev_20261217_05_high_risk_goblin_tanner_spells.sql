@@ -3,7 +3,7 @@ START TRANSACTION;
 UPDATE `creature_template` SET `AIName` = 'SmartAI', `unit_class` = 8, `HealthModifier` = 8.573,
     `ManaModifier` = 2.493 WHERE `entry` = 918647;
 
-DELETE FROM `smart_scripts` WHERE `entryorguid` = 918647 AND `source_type` = 0 AND `id` BETWEEN 0 AND 6;
+DELETE FROM `smart_scripts` WHERE `entryorguid` = 918647 AND `source_type` = 0;
 INSERT INTO `smart_scripts` (`entryorguid`, `source_type`, `id`, `link`, `event_type`, `event_phase_mask`,
     `event_chance`, `event_flags`, `event_param1`, `event_param2`, `event_param3`, `event_param4`, `event_param5`,
     `event_param6`, `action_type`, `action_param1`, `action_param2`, `action_param3`, `action_param4`,
