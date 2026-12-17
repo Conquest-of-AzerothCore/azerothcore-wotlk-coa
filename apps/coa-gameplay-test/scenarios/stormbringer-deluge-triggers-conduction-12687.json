@@ -4,12 +4,11 @@
   "contract": [
     "Every Deluge rank (806400, 807713-807717) reads 'Envelop enemies in the target area in water, dealing ... Frost",
     "damage, triggering Conduction and reducing their attack power'. Conduction is 567560, a Frost direct-damage",
-    "spell on the target; the tooltip sets no condition on Conductive. Deluge's own effects are only damage and an",
-    "attack power debuff (806399), so nothing cast Conduction. A Stormbringer hit-result hook now casts it on each",
-    "enemy a non-triggered Deluge (family 22, SpellFamilyFlags1 bit 0x8000) damages. Brine 807105 is another",
-    "family-22 Frost hit without that bit and is the negative control. Deluge is instant and ground targeted, costs",
-    "50 Static (803102) and requires 'At Least 50 Static' (707050), so Static is set before each cast. Spell hit",
-    "rating forces every cast to land."
+    "spell on the target. A Stormbringer hit-result hook casts Conduction on each enemy a non-triggered Deluge",
+    "(family 22, SpellFamilyFlags1 bit 0x8000) damages only while Conductive (567559) is active on the caster: 0 hits",
+    "when 567559 is absent and 1 hit once 567559 is active. Brine 807105 is another family-22 Frost hit without that",
+    "bit and is the negative control. Deluge is instant and ground targeted, costs 50 Static (803102) and requires",
+    "'At Least 50 Static' (707050), so Static is set before each cast. Spell hit rating forces every cast to land."
   ],
   "timeout_ms": 60000,
   "players": [
@@ -40,9 +39,25 @@
       "actor": "storm", "metric": "cast_failure", "spell": 807713, "equals": 0 },
     { "action": "assert", "label": "SETUP: Deluge damages the enemy",
       "actor": "storm", "metric": "spell_damage_count", "spell": 807713, "min": 1, "within_ms": 5000 },
-    { "action": "assert", "label": "SETUP: no Conductive stack is involved",
+    { "action": "assert", "label": "SETUP: no Conductive stack is held",
       "actor": "storm", "metric": "aura_stacks", "spell": 567559, "equals": 0 },
-    { "action": "assert", "label": "FIX: Deluge triggers Conduction on the enemy it hit",
+    { "action": "wait", "label": "Give Conduction time if it were triggered", "ms": 1000 },
+    { "action": "assert", "label": "FIX: Deluge does not trigger Conduction without Conductive active",
+      "actor": "storm", "metric": "spell_damage_count", "spell": 567560, "equals": 0 },
+
+    { "action": "wait", "label": "Clear the global cooldown", "ms": 1600 },
+    { "action": "set_power", "actor": "storm", "value": 1000 },
+    { "action": "set_aura", "actor": "storm", "spell": 803102, "stacks": 100 },
+    { "action": "set_aura", "actor": "storm", "spell": 567559, "stacks": 1 },
+    { "action": "cast", "actor": "storm", "spell": 807713, "target": "enemy",
+      "destination": { "x": -8917.41, "y": -115.853, "z": 82.3711 } },
+    { "action": "assert", "label": "SETUP: the second Deluge cast was accepted",
+      "actor": "storm", "metric": "cast_failure", "spell": 807713, "equals": 0 },
+    { "action": "assert", "label": "SETUP: the second Deluge damages the enemy",
+      "actor": "storm", "metric": "spell_damage_count", "spell": 807713, "min": 2, "within_ms": 5000 },
+    { "action": "assert", "label": "SETUP: Conductive is active",
+      "actor": "storm", "metric": "aura_stacks", "spell": 567559, "equals": 1 },
+    { "action": "assert", "label": "FIX: Deluge triggers Conduction when Conductive is active",
       "actor": "storm", "metric": "spell_damage_count", "spell": 567560, "equals": 1, "within_ms": 1000 }
   ]
 }

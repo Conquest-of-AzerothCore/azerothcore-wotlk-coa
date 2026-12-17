@@ -422,7 +422,7 @@
       "proc_spell": 801802,
       "events_per_proc": 1,
       "proc_spell_source": "EffectTriggerSpell[0] of 707542 (aura 42 PROC_TRIGGER_SPELL): Summon: Thunder Orb 801802 (Effect[0] SUMMON of creature 50074, Effect[1] trigger 804084)",
-      "handler": "native PROC_TRIGGER_SPELL: spell_proc 707542 selects Conduction 567560 (SpellFamilyName 22, SpellFamilyMask0 32768, ProcFlags 65536, Chance 60, AttributesMask 2 so a triggered cast can proc, #12920). Trigger: a landed Deluge 807716, which casts one Conduction per struck enemy (AscensionStormbringerTalents.cpp:301-302, DELUGE_FAMILY_FLAG_ONE); one Conduction hit and one roll per cast on one dummy; M-1-5 W4 chance and W6.",
+      "handler": "native PROC_TRIGGER_SPELL: spell_proc 707542 selects Conduction 567560 (SpellFamilyName 22, SpellFamilyMask0 32768, ProcFlags 65536, Chance 60, Cooldown 1000 ms, AttributesMask 2 so a triggered cast can proc, #12920). Trigger: a landed Deluge 807716 with Conductive 567559 held, which casts one Conduction per struck enemy (AscensionStormbringerTalents.cpp); one Conduction hit and one roll per cast (interval >= 1500 ms GCD > 1000 ms Cooldown) on one dummy; M-1-5 W4 chance and W6.",
       "dbc": {
         "707542": {
           "ProcChance": 60,
@@ -435,13 +435,18 @@
           "ProcFlags": 65536,
           "Chance": 60,
           "ProcsPerMinute": 0,
-          "Cooldown": 0,
+          "Cooldown": 1000,
           "Charges": 0
         }
       },
-      "internal_cooldown_ms": 0,
+      "internal_cooldown_ms": 1000,
       "dummy_distance": 8,
       "attempt_auras": [
+        {
+          "spell": 567559,
+          "stacks": 1,
+          "source": "precondition fixture, not the subject: Deluge 807716 only triggers Conduction 567560 while Conductive 567559 is active on the caster (AscensionStormbringerTalents.cpp)"
+        },
         {
           "spell": 803102,
           "stacks": 100,
@@ -13655,6 +13660,12 @@
           1,
           "caster",
           "caster"
+        ],
+        [
+          567559,
+          1,
+          "caster",
+          "caster"
         ]
       ],
       "name": "Deluge (triggers one Conduction hit)",
@@ -17752,6 +17763,12 @@
         ],
         [
           16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          567559,
           1,
           "caster",
           "caster"
@@ -22863,6 +22880,12 @@
           1,
           "caster",
           "caster"
+        ],
+        [
+          567559,
+          1,
+          "caster",
+          "caster"
         ]
       ],
       "phase_aura_amounts": [
@@ -23004,6 +23027,12 @@
         ],
         [
           7697,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          567559,
           1,
           "caster",
           "caster"
@@ -28209,6 +28238,12 @@
         ],
         [
           16255,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          567559,
           1,
           "caster",
           "caster"

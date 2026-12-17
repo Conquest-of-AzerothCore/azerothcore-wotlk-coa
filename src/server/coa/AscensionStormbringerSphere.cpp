@@ -26,7 +26,8 @@ enum SphereSpells : uint32
 enum SphereEntries : uint32
 {
     NPC_POWER_SPHERE = 503201,
-    SUMMON_PROPERTIES_SPHERE = 61
+    SUMMON_PROPERTIES_SPHERE = 61,
+    SPHERE_MIN_FLIGHT_MS = 1000
 };
 
 struct npc_ascension_power_sphere : ScriptedAI
@@ -35,6 +36,7 @@ struct npc_ascension_power_sphere : ScriptedAI
     ObjectGuid targetGuid;
     bool spent = false;
     uint32 timer = 0;
+    uint32 elapsed = 0;
 
     void AttackStart(Unit*) override { }
     void MoveInLineOfSight(Unit*) override { }
@@ -61,6 +63,8 @@ struct npc_ascension_power_sphere : ScriptedAI
     {
         if (spent)
             return;
+        if (elapsed < SPHERE_MIN_FLIGHT_MS)
+            elapsed += diff;
         if (timer > diff)
         {
             timer -= diff;
@@ -78,7 +82,7 @@ struct npc_ascension_power_sphere : ScriptedAI
             me->DespawnOrUnsummon();
             return;
         }
-        if (!me->IsWithinDistInMap(target, CONTACT_DISTANCE))
+        if (elapsed < SPHERE_MIN_FLIGHT_MS || !me->IsWithinDistInMap(target, CONTACT_DISTANCE))
             return;
 
         spent = true;
@@ -131,7 +135,10 @@ public:
                 sphere->AI()->SetGUID(target->GetGUID());
             return;
         }
-        if (sphere || !damage || !roll_chance_i(sSpellMgr->GetSpellInfo(SPELL_SPHERES_OF_POWER)->ProcChance))
+        if (sphere || !damage || spell->IsTriggered() || spell->GetScriptValue(SPELL_SPHERES_OF_POWER))
+            return;
+        spell->SetScriptValue(SPELL_SPHERES_OF_POWER, 1);
+        if (!roll_chance_i(sSpellMgr->GetSpellInfo(SPELL_SPHERES_OF_POWER)->ProcChance))
             return;
 
         TempSummon* summon = owner->GetMap()->SummonCreature(NPC_POWER_SPHERE, owner->GetPosition(),

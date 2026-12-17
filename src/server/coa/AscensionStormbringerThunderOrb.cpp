@@ -2,12 +2,14 @@
 #include "Creature.h"
 #include "EventMap.h"
 #include "MotionMaster.h"
+#include "ObjectAccessor.h"
 #include "Player.h"
 #include "ScriptMgr.h"
 #include "ScriptedCreature.h"
 #include "SpellAuras.h"
 #include "SpellScript.h"
 #include "TemporarySummon.h"
+#include <deque>
 
 namespace
 {
@@ -21,6 +23,14 @@ enum ThunderOrbEntries : uint32
 {
     NPC_THUNDER_ORB = 50074,
     EVENT_THUNDER_ORB_OWNER_CHECK = 1
+};
+
+constexpr uint8 MAX_ACTIVE_THUNDER_ORBS = 3;
+constexpr char ACTIVE_THUNDER_ORBS_KEY[] = "stormbringer_active_thunder_orbs";
+
+struct ActiveThunderOrbs final : DataMap::Base
+{
+    std::deque<ObjectGuid> Orbs;
 };
 
 bool HasThunderOrbOwner(Creature* orb)
@@ -91,13 +101,28 @@ class spell_ascension_summon_thunder_orb : public SpellScript
         Player* player = GetCaster()->ToPlayer();
         Unit* target = GetExplTargetUnit();
         WorldLocation const* location = GetHitDest();
-        if ((!target || target == player) && !location)
+        if (!player || ((!target || target == player) && !location))
             return;
         Position destination = target && target != player ? target->GetPosition() : location->GetPosition();
         int32 duration = GetSpellInfo()->GetDuration();
         player->ApplySpellMod(SPELL_SUMMON_THUNDER_ORB, SPELLMOD_DURATION, duration);
         if (duration <= 0)
             return;
+        std::deque<ObjectGuid>& orbGuids =
+            player->CustomData.GetDefault<ActiveThunderOrbs>(ACTIVE_THUNDER_ORBS_KEY)->Orbs;
+        for (auto it = orbGuids.begin(); it != orbGuids.end();)
+        {
+            if (!HasThunderOrbOwner(ObjectAccessor::GetCreature(*player, *it)))
+                it = orbGuids.erase(it);
+            else
+                ++it;
+        }
+        while (orbGuids.size() >= MAX_ACTIVE_THUNDER_ORBS)
+        {
+            if (Creature* oldest = ObjectAccessor::GetCreature(*player, orbGuids.front()))
+                oldest->DespawnOrUnsummon();
+            orbGuids.pop_front();
+        }
         TempSummon* orb = player->SummonCreature(NPC_THUNDER_ORB, destination,
             TEMPSUMMON_TIMED_OR_DEAD_DESPAWN, uint32(duration));
         if (!orb)
@@ -108,6 +133,7 @@ class spell_ascension_summon_thunder_orb : public SpellScript
         {
             aura->SetMaxDuration(duration);
             aura->SetDuration(duration);
+            orbGuids.push_back(orb->GetGUID());
         }
         else
             orb->DespawnOrUnsummon();
