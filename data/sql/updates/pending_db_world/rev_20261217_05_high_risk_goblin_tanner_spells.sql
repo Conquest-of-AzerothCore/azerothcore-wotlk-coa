@@ -3,7 +3,7 @@ START TRANSACTION;
 UPDATE `creature_template` SET `AIName` = 'SmartAI', `unit_class` = 8, `HealthModifier` = 8.573,
     `ManaModifier` = 2.493 WHERE `entry` = 918647;
 
-DELETE FROM `smart_scripts` WHERE `entryorguid` = 918647 AND `source_type` = 0 AND `id` BETWEEN 0 AND 2 AND `link` = 0;
+DELETE FROM `smart_scripts` WHERE `entryorguid` = 918647 AND `source_type` = 0 AND `id` BETWEEN 0 AND 3 AND `link` = 0;
 INSERT INTO `smart_scripts` (`entryorguid`, `source_type`, `id`, `link`, `event_type`, `event_phase_mask`,
     `event_chance`, `event_flags`, `event_param1`, `event_param2`, `event_param3`, `event_param4`, `event_param5`,
     `event_param6`, `action_type`, `action_param1`, `action_param2`, `action_param3`, `action_param4`,
@@ -14,11 +14,14 @@ INSERT INTO `smart_scripts` (`entryorguid`, `source_type`, `id`, `link`, `event_
 (918647, 0, 1, 0, 0, 0, 100, 0, 0, 0, 2000, 2000, 0, 0, 11, 355476, 64, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0,
     'Goblin Tanner - In Combat - Cast \'Scrap Shot\''),
 (918647, 0, 2, 0, 6, 0, 100, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0,
-    'Goblin Tanner - On Death - Say Line 0');
+    'Goblin Tanner - On Death - Say Line 0'),
+(918647, 0, 3, 0, 4, 0, 100, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0,
+    'Goblin Tanner - On Aggro - Say Line 1');
 
-DELETE FROM `creature_text` WHERE `CreatureID` = 918647 AND `GroupID` = 0 AND `ID` = 0;
+DELETE FROM `creature_text` WHERE `CreatureID` = 918647 AND `GroupID` IN (0, 1) AND `ID` = 0;
 INSERT INTO `creature_text` (`CreatureID`, `GroupID`, `ID`, `Text`, `Type`, `Language`, `Probability`, `Emote`,
     `Duration`, `Sound`, `BroadcastTextId`, `TextRange`, `comment`) VALUES
-(918647, 0, 0, 'Note to self... smaller fuse.', 14, 0, 100, 0, 0, 0, 0, 0, 'Goblin Tanner - On Death');
+(918647, 0, 0, 'Note to self... smaller fuse.', 14, 0, 100, 0, 0, 0, 0, 0, 'Goblin Tanner - On Death'),
+(918647, 1, 0, 'Perfect! A live target for my prototype!', 14, 0, 100, 0, 0, 0, 0, 0, 'Goblin Tanner - On Aggro');
 
 COMMIT;
