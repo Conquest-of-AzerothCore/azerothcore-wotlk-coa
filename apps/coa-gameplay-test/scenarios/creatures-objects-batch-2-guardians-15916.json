@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "name": "Creatures and objects batch 2: Guardian of Time (9780012) spawns in 6 remaining capital cities (#15916)",
+  "contract": [
+    "#15916: rev_20261217_14803_coa_creatures_objects_batch2.sql spawns Guardian of Time (9780012) beside the Hero's Call / Warchief's Command Boards in Ironforge (5300700), Darnassus (5300701), Exodar (5300702), Thunder Bluff (5300703), Undercity (5300704), and Silvermoon (5300705).",
+    "Expected: all 6 creature spawns rest flush on solid ground (|ground_gap| <= 0.20 yd, clearance >= 1.0 yd, headroom >= 2.0 yd) and spawn a selectable Guardian of Time beside each capital board."
+  ],
+  "timeout_ms": 240000,
+  "location": {
+    "map": 0,
+    "x": -4900.84,
+    "y": -966.12,
+    "z": 501.5,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 12,
+      "level": 60
+    }
+  ],
+  "steps": [
+    { "action": "set_phase", "actor": "p", "value": 1 },
+    { "action": "wait", "ms": 2000 },
+
+    { "action": "assert", "label": "DISCRIMINATING: #15916 Ironforge 5300700 ground_gap", "actor": "p", "metric": "spawn_ground_gap", "guid": 5300700, "spawn_type": "creature", "min": -0.2, "max": 0.2 },
+    { "action": "assert", "label": "DISCRIMINATING: #15916 Ironforge 5300700 clearance", "actor": "p", "metric": "spawn_clearance", "guid": 5300700, "spawn_type": "creature", "min": 1.0 },
+    { "action": "assert", "label": "DISCRIMINATING: #15916 Ironforge 5300700 headroom", "actor": "p", "metric": "spawn_headroom", "guid": 5300700, "spawn_type": "creature", "min": 2.0 },
+
+    { "action": "assert", "label": "DISCRIMINATING: #15916 Darnassus 5300701 ground_gap", "actor": "p", "metric": "spawn_ground_gap", "guid": 5300701, "spawn_type": "creature", "min": -0.2, "max": 0.2 },
+    { "action": "assert", "label": "DISCRIMINATING: #15916 Darnassus 5300701 clearance", "actor": "p", "metric": "spawn_clearance", "guid": 5300701, "spawn_type": "creature", "min": 1.0 },
+    { "action": "assert", "label": "DISCRIMINATING: #15916 Darnassus 5300701 headroom", "actor": "p", "metric": "spawn_headroom", "guid": 5300701, "spawn_type": "creature", "min": 2.0 },
+
+    { "action": "assert", "label": "DISCRIMINATING: #15916 Exodar 5300702 ground_gap", "actor": "p", "metric": "spawn_ground_gap", "guid": 5300702, "spawn_type": "creature", "min": -0.2, "max": 0.2 },
+    { "action": "assert", "label": "DISCRIMINATING: #15916 Exodar 5300702 clearance", "actor": "p", "metric": "spawn_clearance", "guid": 5300702, "spawn_type": "creature", "min": 1.0 },
+    { "action": "assert", "label": "DISCRIMINATING: #15916 Exodar 5300702 headroom", "actor": "p", "metric": "spawn_headroom", "guid": 5300702, "spawn_type": "creature", "min": 2.0 },
+
+    { "action": "assert", "label": "DISCRIMINATING: #15916 Thunder Bluff 5300703 ground_gap", "actor": "p", "metric": "spawn_ground_gap", "guid": 5300703, "spawn_type": "creature", "min": -0.2, "max": 0.2 },
+    { "action": "assert", "label": "DISCRIMINATING: #15916 Thunder Bluff 5300703 clearance", "actor": "p", "metric": "spawn_clearance", "guid": 5300703, "spawn_type": "creature", "min": 1.0 },
+    { "action": "assert", "label": "DISCRIMINATING: #15916 Thunder Bluff 5300703 headroom", "actor": "p", "metric": "spawn_headroom", "guid": 5300703, "spawn_type": "creature", "min": 2.0 },
+
+    { "action": "assert", "label": "DISCRIMINATING: #15916 Undercity 5300704 ground_gap", "actor": "p", "metric": "spawn_ground_gap", "guid": 5300704, "spawn_type": "creature", "min": -0.2, "max": 0.2 },
+    { "action": "assert", "label": "DISCRIMINATING: #15916 Undercity 5300704 clearance", "actor": "p", "metric": "spawn_clearance", "guid": 5300704, "spawn_type": "creature", "min": 1.0 },
+    { "action": "assert", "label": "DISCRIMINATING: #15916 Undercity 5300704 headroom", "actor": "p", "metric": "spawn_headroom", "guid": 5300704, "spawn_type": "creature", "min": 2.0 },
+
+    { "action": "assert", "label": "DISCRIMINATING: #15916 Silvermoon 5300705 ground_gap", "actor": "p", "metric": "spawn_ground_gap", "guid": 5300705, "spawn_type": "creature", "min": -0.2, "max": 0.2 },
+    { "action": "assert", "label": "DISCRIMINATING: #15916 Silvermoon 5300705 clearance", "actor": "p", "metric": "spawn_clearance", "guid": 5300705, "spawn_type": "creature", "min": 1.0 },
+    { "action": "assert", "label": "DISCRIMINATING: #15916 Silvermoon 5300705 headroom", "actor": "p", "metric": "spawn_headroom", "guid": 5300705, "spawn_type": "creature", "min": 2.0 },
+
+    { "action": "assert", "label": "DISCRIMINATING: #15916 Ironforge Guardian of Time spawned", "actor": "p", "metric": "nearby_creature_count", "entry": 9780012, "equals": 1, "within_ms": 3000 },
+    { "action": "assert", "label": "DISCRIMINATING: #15916 Ironforge Guardian of Time selectable", "actor": "p", "metric": "nearby_creature_selectable", "entry": 9780012, "equals": 1 },
+
+    { "action": "teleport", "actor": "p", "map": 0, "x": 1557.5, "y": 243.6, "z": -43.103, "o": 0 },
+    { "action": "wait", "ms": 1500 },
+    { "action": "assert", "label": "DISCRIMINATING: #15916 Undercity Guardian of Time spawned", "actor": "p", "metric": "nearby_creature_count", "entry": 9780012, "equals": 1, "within_ms": 3000 },
+    { "action": "assert", "label": "DISCRIMINATING: #15916 Undercity Guardian of Time selectable", "actor": "p", "metric": "nearby_creature_selectable", "entry": 9780012, "equals": 1 },
+
+    { "action": "teleport", "actor": "p", "map": 1, "x": 9937.51, "y": 2274.17, "z": 1341.39, "o": 0 },
+    { "action": "assert", "label": "Arrived at Darnassus", "actor": "p", "metric": "map_id", "equals": 1, "within_ms": 10000 },
+    { "action": "wait", "ms": 1500 },
+    { "action": "assert", "label": "DISCRIMINATING: #15916 Darnassus Guardian of Time spawned", "actor": "p", "metric": "nearby_creature_count", "entry": 9780012, "equals": 1, "within_ms": 3000 },
+    { "action": "assert", "label": "DISCRIMINATING: #15916 Darnassus Guardian of Time selectable", "actor": "p", "metric": "nearby_creature_selectable", "entry": 9780012, "equals": 1 },
+
+    { "action": "teleport", "actor": "p", "map": 1, "x": -1250.98, "y": 80.45, "z": 128.173, "o": 0 },
+    { "action": "wait", "ms": 1500 },
+    { "action": "assert", "label": "DISCRIMINATING: #15916 Thunder Bluff Guardian of Time spawned", "actor": "p", "metric": "nearby_creature_count", "entry": 9780012, "equals": 1, "within_ms": 3000 },
+    { "action": "assert", "label": "DISCRIMINATING: #15916 Thunder Bluff Guardian of Time selectable", "actor": "p", "metric": "nearby_creature_selectable", "entry": 9780012, "equals": 1 },
+
+    { "action": "teleport", "actor": "p", "map": 530, "x": -3932.38, "y": -11633.29, "z": -138.4, "o": 0 },
+    { "action": "assert", "label": "Arrived at Exodar", "actor": "p", "metric": "map_id", "equals": 530, "within_ms": 10000 },
+    { "action": "wait", "ms": 1500 },
+    { "action": "assert", "label": "DISCRIMINATING: #15916 Exodar Guardian of Time spawned", "actor": "p", "metric": "nearby_creature_count", "entry": 9780012, "equals": 1, "within_ms": 3000 },
+    { "action": "assert", "label": "DISCRIMINATING: #15916 Exodar Guardian of Time selectable", "actor": "p", "metric": "nearby_creature_selectable", "entry": 9780012, "equals": 1 },
+
+    { "action": "teleport", "actor": "p", "map": 530, "x": 9490.99, "y": -7270.7, "z": 14.33, "o": 0 },
+    { "action": "wait", "ms": 1500 },
+    { "action": "assert", "label": "DISCRIMINATING: #15916 Silvermoon Guardian of Time spawned", "actor": "p", "metric": "nearby_creature_count", "entry": 9780012, "equals": 1, "within_ms": 3000 },
+    { "action": "assert", "label": "DISCRIMINATING: #15916 Silvermoon Guardian of Time selectable", "actor": "p", "metric": "nearby_creature_selectable", "entry": 9780012, "equals": 1 }
+  ]
+}
