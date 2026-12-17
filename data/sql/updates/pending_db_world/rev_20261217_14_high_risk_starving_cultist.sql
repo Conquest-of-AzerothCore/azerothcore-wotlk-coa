@@ -51,12 +51,19 @@ INSERT INTO `creature_text` (`CreatureID`, `GroupID`, `ID`, `Text`, `Type`, `Lan
     `Duration`, `Sound`, `BroadcastTextId`, `TextRange`, `comment`) VALUES
 (911881, 0, 0, 'The hunger... Never... Ends!', 14, 0, 100, 0, 0, 0, 0, 0, 'Starving Cultist - On Death');
 
+DELETE FROM `gameobject` WHERE `guid` = 12101163;
+INSERT INTO `gameobject` (`guid`, `id`, `map`, `zoneId`, `areaId`, `spawnMask`, `phaseMask`,
+    `position_x`, `position_y`, `position_z`, `orientation`, `rotation0`, `rotation1`, `rotation2`, `rotation3`,
+    `spawntimesecs`, `animprogress`, `state`, `ScriptName`, `VerifiedBuild`, `Comment`) VALUES
+(12101163, 395749, 1, 1377, 0, 1, 1, -6366.921, 1528.551, 3.190, 4.680882, 0, 0, 0.718158, -0.695880, 120, 100, 1,
+    '', 0, 'Elementium Cookfire (High-Risk refinery)');
+
 DELETE FROM `creature` WHERE `guid` = 12101163;
 INSERT INTO `creature` (`guid`, `id`, `map`, `zoneId`, `areaId`, `spawnMask`, `phaseMask`, `equipment_id`,
     `position_x`, `position_y`, `position_z`, `orientation`, `spawntimesecs`, `wander_distance`, `currentwaypoint`,
     `curhealth`, `curmana`, `MovementType`, `npcflag`, `unit_flags`, `dynamicflags`, `ScriptName`, `VerifiedBuild`,
     `CreateObject`, `Comment`) VALUES
-(12101163, 911881, 1, 1377, 0, 1, 1, 0, -6542.077, 1767.580, 4.790, 5.871994, 2700, 0, 0, 1, 0, 0, 0, 0, 0, '', 0, 0,
+(12101163, 911881, 1, 1377, 0, 1, 1, 0, -6367.047, 1524.553, 3.310, 1.539289, 2700, 0, 0, 1, 0, 0, 0, 0, 0, '', 0, 0,
     'Starving Cultist (High-Risk elite)');
 
 COMMIT;

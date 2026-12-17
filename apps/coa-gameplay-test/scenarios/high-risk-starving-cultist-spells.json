@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "name": "High-Risk refinery: the Starving Cultist guards the Elementium Cookfire",
-  "contract": "Ascension footage shows a level 55 elite Starving Cultist (911881) at the Elementium Cookfire in Silithus, casting Shadow Bolt, Belch and Fear. Shadow Bolt 992368 matches the mana she loses per cast, and Belch 992363 is the creature spell beside it. Her Fear costs no mana, like 12542. She stands on the ground, is hostile and casts each spell within 45 seconds.",
+  "name": "High-Risk refinery: the Starving Cultist guards the second Elementium Cookfire",
+  "contract": "Ascension footage shows a level 55 elite Starving Cultist (911881) at an Elementium Cookfire in Silithus, casting Shadow Bolt, Belch and Fear. Shadow Bolt 992368 matches the mana she loses per cast, and Belch 992363 is the creature spell beside it. Her Fear costs no mana, like 12542. She stands on the ground, is hostile and casts each spell within 45 seconds.",
   "timeout_ms": 150000,
   "players": [
     { "id": "p", "race": 1, "class": 1, "level": 60 }
@@ -9,7 +9,7 @@
   "steps": [
     { "action": "wait", "ms": 1000 },
     { "action": "set_health", "actor": "p", "value": 5000000, "maximum": 5000000 },
-    { "action": "teleport", "actor": "p", "map": 1, "x": -6540.243, "y": 1766.78, "z": 5.3 },
+    { "action": "teleport", "actor": "p", "map": 1, "x": -6368.92, "y": 1528.61, "z": 3.7 },
     { "action": "wait", "ms": 1500 },
     { "action": "set_phase", "label": "Join world phase 1, where the guard is spawned", "actor": "p", "value": 1 },
     { "action": "wait", "ms": 1000 },
