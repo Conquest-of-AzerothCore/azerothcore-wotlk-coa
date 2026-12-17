@@ -8347,8 +8347,8 @@ static bool OwnersShareCrossFactionRaid(Unit const* unit, Unit const* other)
 {
     Player const* unitOwner = unit->GetAffectingPlayer();
     Player const* otherOwner = other->GetAffectingPlayer();
-    if (!unitOwner || !otherOwner || unitOwner == otherOwner || unitOwner->GetTeamId(true) == otherOwner->GetTeamId(true)
-        || !unitOwner->IsInSameRaidWith(otherOwner))
+    if (!unitOwner || !otherOwner || unitOwner == otherOwner
+        || unitOwner->GetTeamId(true) == otherOwner->GetTeamId(true) || !unitOwner->IsInSameRaidWith(otherOwner))
         return false;
 
     return !unitOwner->duel || unitOwner->duel->Opponent != otherOwner
