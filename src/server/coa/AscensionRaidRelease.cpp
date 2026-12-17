@@ -107,7 +107,6 @@ public:
         bool released = RaidRelease::IsRaidReleased(entry->MapID, g_raidReleaseStage);
         if (released && CoAIsWorldBossMap(entry->MapID))
         {
-            // New instances use the group's difficulty, even when the player's selection differs.
             Group const* group = player->GetGroup();
             released = player->GetRaidDifficulty() == RAID_DIFFICULTY_10MAN_NORMAL &&
                 (!group || group->GetRaidDifficulty() == RAID_DIFFICULTY_10MAN_NORMAL);
