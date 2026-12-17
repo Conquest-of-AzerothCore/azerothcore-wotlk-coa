@@ -1,0 +1,103 @@
+{
+  "schema": 1,
+  "name": "Owner-approved creature spawns, faction, and health batch 4 (#4476, #5303, #8167, #8902)",
+  "contract": "rev_20261216_4476_coa_owner_approved_world_batch4.sql trims Lord Melenas (2038) pool 387 to cave-end spawn 49850 (#4476), sets Heggin Stonewhisker (5847) HealthModifier=0.9 and rank=2 (#5303), sets Sinister Triad (161793-161795) to neutral faction 7 (#8167), and trims the Ridgepoint Tower Defias Bandit (116) camp from 11 spawns down to the 8 SUB spawns (#8902). Expected: cave-end spawn 49850 is the sole Lord Melenas spawn, Heggin has ~586 max HP (not ~488), Sinister Triad creatures spawn at faction 7, and exactly 8 Defias Bandits stand in the Elwynn camp.",
+  "timeout_ms": 120000,
+  "location": {
+    "map": 1,
+    "x": 10105.0,
+    "y": 1206.0,
+    "z": 1312.0,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    { "action": "set_phase", "actor": "p", "value": 1 },
+    { "action": "wait", "ms": 3000 },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "CONTROL: #4476 Lord Melenas cave-end spawn 49850 remains at its coordinates",
+      "metric": "spawn_distance",
+      "spawn_type": "creature",
+      "guid": 49850,
+      "x": 10107.1,
+      "y": 1206.24,
+      "z": 1311.55,
+      "max": 0.5
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "DISCRIMINATING: #4476 only 1 Lord Melenas (2038) exists in Fel Rock pool 387",
+      "metric": "nearby_creature_count",
+      "entry": 2038,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "DISCRIMINATING: #4476 Lord Melenas always spawns at the cave-end spot 49850",
+      "metric": "nearest_creature_distance",
+      "entry": 2038,
+      "max": 4.0
+    },
+
+    { "action": "teleport", "actor": "p", "map": 1, "x": -4041.05, "y": -2140.55, "z": 90.5, "o": 0 },
+    { "action": "wait", "ms": 3000 },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "DISCRIMINATING: #5303 Barrens Heggin Stonewhisker (5847) has 0.9 HealthModifier max health (~586, not 488)",
+      "metric": "nearby_creature_max_health",
+      "entry": 5847,
+      "min": 570,
+      "max": 605
+    },
+
+    { "action": "summon", "actor": "p", "as": "bat", "entry": 161793, "distance": 3, "unowned": true },
+    { "action": "summon", "actor": "p", "as": "snake", "entry": 161794, "distance": 4, "unowned": true },
+    { "action": "summon", "actor": "p", "as": "spider", "entry": 161795, "distance": 5, "unowned": true },
+    { "action": "wait", "ms": 500 },
+    {
+      "action": "assert",
+      "actor": "bat",
+      "label": "DISCRIMINATING: #8167 Sinister Bat (161793) uses neutral faction 7",
+      "metric": "faction",
+      "equals": 7
+    },
+    {
+      "action": "assert",
+      "actor": "snake",
+      "label": "DISCRIMINATING: #8167 Sinister Snake (161794) uses neutral faction 7",
+      "metric": "faction",
+      "equals": 7
+    },
+    {
+      "action": "assert",
+      "actor": "spider",
+      "label": "DISCRIMINATING: #8167 Sinister Spider (161795) uses neutral faction 7",
+      "metric": "faction",
+      "equals": 7
+    },
+
+    { "action": "teleport", "actor": "p", "map": 0, "x": -9775.0, "y": -1565.0, "z": 45.0, "o": 0 },
+    { "action": "assert", "actor": "p", "label": "Arrived in Elwynn Forest", "metric": "map_id", "equals": 0, "within_ms": 10000 },
+    { "action": "wait", "ms": 3000 },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "DISCRIMINATING: #8902 Ridgepoint Tower Defias Bandit camp keeps 8 SUB spawns instead of 11",
+      "metric": "nearby_creature_count",
+      "entry": 116,
+      "equals": 8
+    }
+  ]
+}
