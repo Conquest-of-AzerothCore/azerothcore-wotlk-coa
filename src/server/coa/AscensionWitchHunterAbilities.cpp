@@ -307,6 +307,13 @@ void PaviseDeflectFromBehind(Spell* spell, SpellInfo const* info)
     }
 }
 
+bool ArbalestPvPExpired(Aura const* mastery)
+{
+    int32 base = mastery->GetSpellInfo()->GetMaxDuration();
+    return base > 0 && mastery->GetMaxDuration() > base &&
+           (mastery->GetMaxDuration() - mastery->GetDuration()) > base;
+}
+
 class witch_hunter_casts : public AllSpellScript
 {
   public:
@@ -362,7 +369,12 @@ class witch_hunter_casts : public AllSpellScript
                 player->CastCustomSpell(SPELL_ARBALEST_MASTERY_PROGRESS, SPELLVALUE_AURA_DURATION, 4000, player,
                                         true);
             else
+            {
+                if (Aura* mastery = player->GetAura(SPELL_ARBALEST_MASTERY_PROGRESS))
+                    if (ArbalestPvPExpired(mastery))
+                        player->RemoveAurasDueToSpell(SPELL_ARBALEST_MASTERY_PROGRESS);
                 Cast(player, player, SPELL_ARBALEST_MASTERY_PROGRESS);
+            }
         }
         if (info->Id == SPELL_SIXFOLD_SHOT_DAMAGE && channel->Id == SPELL_SIXFOLD_SHOT)
             Cast(player, player, SPELL_SIXFOLD_SHOT_ENERGIZE);
@@ -415,7 +427,8 @@ class witch_hunter_casts : public AllSpellScript
             multiplier *= 1.2f;
         if (info->Id == SPELL_WITCHBANE_SHOT && player->HasAura(SPELL_ARBALEST_MASTERY))
             if (Aura* mastery = player->GetAura(SPELL_ARBALEST_MASTERY_PROGRESS))
-                multiplier *= 1.0f + mastery->GetStackAmount() * 0.15f;
+                if (!target->IsCharmedOwnedByPlayerOrPlayer() || !ArbalestPvPExpired(mastery))
+                    multiplier *= 1.0f + mastery->GetStackAmount() * 0.15f;
         multiplier *= SilverBulletsCreatureTypeShare(player, target, info);
         hit.damage = int32(hit.damage * multiplier);
         hit.damageBeforeTakenMods = int32(hit.damageBeforeTakenMods * multiplier);
