@@ -3,7 +3,8 @@ START TRANSACTION;
 INSERT INTO `creature_template` (
     `entry`, `name`, `subname`, `minlevel`, `maxlevel`, `exp`, `faction`, `speed_walk`, `speed_run`,
     `detection_range`, `rank`, `DamageModifier`, `BaseAttackTime`, `RangeAttackTime`, `unit_class`, `unit_flags`,
-    `unit_flags2`, `type`, `lootid`, `mingold`, `maxgold`, `AIName`, `HealthModifier`, `ManaModifier`, `RegenHealth`) VALUES
+    `unit_flags2`, `type`, `lootid`, `mingold`, `maxgold`, `AIName`, `HealthModifier`, `ManaModifier`,
+    `RegenHealth`) VALUES
 (911881, 'Starving Cultist', 'Twilight''s Hammer', 55, 55, 0, 16, 1, 1.14286, 20, 1, 1, 2000, 2000, 8,
     32768, 2048, 7, 911881, 367, 2067, 'SmartAI', 8.0, 6.0, 1)
 ON DUPLICATE KEY UPDATE
