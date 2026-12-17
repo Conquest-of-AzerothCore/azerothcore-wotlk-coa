@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "name": "Barbarian: Ancestral Evolution is in the Ancestry tab, not General (#14252)",
+  "contract": [
+    "Issue #14252. Ancestral Evolution (806229) is a Barbarian Ancestry spell (SpellbookTreeSpellData {12, 806229},",
+    "conformance tab map 'Ancestry'); its siblings Thane's Guard (800132, row 86199) and War Cry (500995, row 86130)",
+    "sit in SkillLine 47 (Ancestry). 806229 had no SkillLineAbility row, so the client filed it under General and",
+    "skill_line_for_spell returned -1. Row 832, a duplicate of row 12792 (Wing Clip 2974, SkillLine 50) that differs",
+    "only in MinSkillLineRank, is repurposed for 806229 at SkillLine 47, and the client patch streams that row after",
+    "the spell is learned. Wing Clip keeps SkillLine 50 through rows 12792 and 10137. The harness observes the",
+    "server store and the streamed SMSG_PATCH_SKILL_LINE_ABILITY row, not the client-rendered tab itself."
+  ],
+  "timeout_ms": 60000,
+  "players": [
+    {"id": "barbarian", "race": 1, "class": 12, "level": 60}
+  ],
+  "steps": [
+    {"action": "assert", "actor": "barbarian", "metric": "skill_line_for_spell", "spell": 800132, "equals": 47,
+     "label": "CONTROL: Thane's Guard is in the Ancestry line"},
+    {"action": "assert", "actor": "barbarian", "metric": "skill_line_for_spell", "spell": 2974, "equals": 50,
+     "label": "GUARD: row 832's old spell keeps its line through the twin rows"},
+    {"action": "assert", "actor": "barbarian", "metric": "skill_line_for_spell", "spell": 806229, "equals": 47,
+     "label": "DISCRIMINATING: Ancestral Evolution carries the Ancestry line (-1 without a row)"},
+    {"action": "assert", "actor": "barbarian", "metric": "knows_spell", "spell": 806229, "equals": 0,
+     "label": "SETUP: Ancestral Evolution is not yet known, so the learn below is announced"},
+    {"action": "learn", "actor": "barbarian", "spell": 806229, "label": "learn Ancestral Evolution"},
+    {"action": "assert", "actor": "barbarian", "metric": "knows_spell", "spell": 806229, "equals": 1,
+     "within_ms": 5000, "label": "SETUP: Ancestral Evolution is known"},
+    {"action": "assert", "actor": "barbarian", "metric": "skill_line_after_learned", "spell": 806229, "equals": 1,
+     "within_ms": 5000, "label": "DISCRIMINATING: the row follows the learn announcement"},
+    {"action": "assert", "actor": "barbarian", "metric": "skill_line_ability", "spell": 806229, "equals": 47,
+     "within_ms": 5000, "label": "DISCRIMINATING: the client patch carries SkillLine 47 for Ancestral Evolution"}
+  ]
+}
