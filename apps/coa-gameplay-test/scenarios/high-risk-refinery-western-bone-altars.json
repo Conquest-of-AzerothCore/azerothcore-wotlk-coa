@@ -8,8 +8,8 @@
   ],
   "steps": [
     { "action": "wait", "ms": 1000 },
-    { "action": "set_health", "actor": "p", "value": 5000000, "maximum": 5000000 },
     { "action": "set_aura", "actor": "p", "spell": 1004019, "stacks": 1 },
+    { "action": "set_health", "actor": "p", "value": 5000000, "maximum": 5000000 },
     { "action": "add_item", "actor": "p", "item": 1303736, "count": 4 },
     { "action": "teleport", "actor": "p", "map": 0, "x": 1441.19, "y": -1934.638, "z": 60.65 },
     { "action": "wait", "ms": 1500 },
