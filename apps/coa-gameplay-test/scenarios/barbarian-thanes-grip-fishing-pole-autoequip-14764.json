@@ -1,0 +1,102 @@
+{
+  "schema": 1,
+  "name": "Barbarian Thane's Grip lets a right-clicked one-hander replace a fishing pole (#14764)",
+  "contract": [
+    "Thane's Grip 803798 (Ancestry talent entry 11219) reads \"Allows you to wield a Two-Handed Axe, Mace, or",
+    "Sword in each hand.\" It adds an option and covers no fishing pole (weapon subclass 20), so it must not take",
+    "normal equipping away. A right-click sends CMSG_AUTOEQUIP_ITEM and the server picks the slot",
+    "(Player::FindEquipSlot). With Fishing Pole 6256 in the main hand, Worn Shortsword 25 must replace it there,",
+    "as it does for a Barbarian without the talent (the plain player). Before the fix FindEquipSlot offered the",
+    "empty off hand as soon as the player had grip, CanEquipItem refused it with",
+    "EQUIP_ERR_CANT_EQUIP_WITH_TWOHANDED, and slot 15 kept 6256. The guard keeps grip intact: with two-handed axe",
+    "2479 in the main hand, a right-clicked one-hander still goes to the off hand."
+  ],
+  "timeout_ms": 60000,
+  "players": [
+    { "id": "thane", "race": 1, "class": 12, "level": 60 },
+    { "id": "plain", "race": 1, "class": 12, "level": 60 }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Settle login", "ms": 4000 },
+    { "action": "learn", "label": "FIXTURE: dual wield, so the off hand is an option", "actor": "thane", "spell": 674 },
+    {
+      "action": "set_skill", "label": "FIXTURE: the Fishing skill a fishing pole needs", "actor": "thane",
+      "skill": 356, "value": 1, "maximum": 75
+    },
+    {
+      "action": "specialization", "label": "Enter Ancestry with eight Ancestry points and Thane's Grip",
+      "actor": "thane", "id": 3,
+      "entries": [29284, 29799, 31153, 31220, 34258, 34259, 34260, 34306, 11219]
+    },
+    {
+      "action": "assert", "label": "SETUP: Thane's Grip is learned in Ancestry", "actor": "thane",
+      "metric": "knows_spell", "spell": 803798, "equals": 1
+    },
+    { "action": "learn", "label": "FIXTURE: one-handed swords", "actor": "thane", "spell": 201 },
+    { "action": "add_item", "actor": "thane", "item": 2479 },
+    { "action": "add_item", "actor": "thane", "item": 2491 },
+    { "action": "add_item", "actor": "thane", "item": 6256 },
+    { "action": "add_item", "actor": "thane", "item": 25 },
+    { "action": "wait", "label": "Let the automatic equipping of new items finish", "ms": 1000 },
+    { "action": "equip", "label": "Two-handed axe in the main hand", "actor": "thane", "item": 2479, "slot": 15 },
+    {
+      "action": "equip", "label": "SETUP: Thane's Grip allows a second two-handed axe in the off hand",
+      "actor": "thane", "item": 2491, "slot": 16
+    },
+    {
+      "action": "assert", "label": "SETUP: the second two-handed axe is in the off hand", "actor": "thane",
+      "metric": "equipped_item", "slot": 16, "equals": 2491
+    },
+    { "action": "equip", "label": "Fishing Pole in the main hand", "actor": "thane", "item": 6256, "slot": 15 },
+    {
+      "action": "assert", "label": "SETUP: the Fishing Pole is in the main hand", "actor": "thane",
+      "metric": "equipped_item", "slot": 15, "equals": 6256
+    },
+    {
+      "action": "assert", "label": "SETUP: the Fishing Pole empties the off hand", "actor": "thane",
+      "metric": "equipped_item", "slot": 16, "equals": 0
+    },
+    { "action": "auto_equip", "label": "Right-click Worn Shortsword", "actor": "thane", "item": 25 },
+    {
+      "action": "assert", "label": "THE FIX: the sword replaces the Fishing Pole in the main hand", "actor": "thane",
+      "metric": "equipped_item", "slot": 15, "equals": 25
+    },
+    {
+      "action": "assert", "label": "THE FIX: the off hand stays empty", "actor": "thane",
+      "metric": "equipped_item", "slot": 16, "equals": 0
+    },
+    { "action": "equip", "label": "Two-handed axe back in the main hand", "actor": "thane", "item": 2479, "slot": 15 },
+    { "action": "auto_equip", "label": "Right-click Worn Shortsword again", "actor": "thane", "item": 25 },
+    {
+      "action": "assert", "label": "GUARD: beside a gripped two-hander the sword still goes to the off hand",
+      "actor": "thane", "metric": "equipped_item", "slot": 16, "equals": 25
+    },
+    {
+      "action": "assert", "label": "GUARD: the gripped two-hander stays in the main hand", "actor": "thane",
+      "metric": "equipped_item", "slot": 15, "equals": 2479
+    },
+    { "action": "learn", "label": "FIXTURE: dual wield", "actor": "plain", "spell": 674 },
+    { "action": "learn", "label": "FIXTURE: one-handed swords", "actor": "plain", "spell": 201 },
+    {
+      "action": "set_skill", "label": "FIXTURE: the Fishing skill a fishing pole needs", "actor": "plain",
+      "skill": 356, "value": 1, "maximum": 75
+    },
+    {
+      "action": "assert", "label": "CONTROL: the plain Barbarian has no Thane's Grip", "actor": "plain",
+      "metric": "knows_spell", "spell": 803798, "equals": 0
+    },
+    { "action": "add_item", "actor": "plain", "item": 6256 },
+    { "action": "add_item", "actor": "plain", "item": 25 },
+    { "action": "wait", "label": "Let the automatic equipping of new items finish", "ms": 1000 },
+    { "action": "equip", "label": "Fishing Pole in the main hand", "actor": "plain", "item": 6256, "slot": 15 },
+    {
+      "action": "assert", "label": "SETUP: the Fishing Pole is in the main hand", "actor": "plain",
+      "metric": "equipped_item", "slot": 15, "equals": 6256
+    },
+    { "action": "auto_equip", "label": "Right-click Worn Shortsword", "actor": "plain", "item": 25 },
+    {
+      "action": "assert", "label": "CONTROL: without the talent the sword replaces the Fishing Pole", "actor": "plain",
+      "metric": "equipped_item", "slot": 15, "equals": 25
+    }
+  ]
+}

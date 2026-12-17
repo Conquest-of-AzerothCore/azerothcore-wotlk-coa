@@ -260,13 +260,15 @@ uint8 Player::FindEquipSlot(ItemTemplate const* proto, uint32 slot, bool swap) c
     }
     else
     {
+        Item const* mainItem = GetItemByPos(INVENTORY_SLOT_BAG_0, EQUIPMENT_SLOT_MAINHAND);
+        ItemTemplate const* mainProto = mainItem ? mainItem->GetTemplate() : nullptr;
+        bool const twoHandUsed = mainProto && mainProto->InventoryType == INVTYPE_2HWEAPON && !CanTitanGrip(mainProto);
+
         // search free slot at first
         for (uint8 i = 0; i < 4; ++i)
             if (slots[i] != NULL_SLOT && !GetItemByPos(INVENTORY_SLOT_BAG_0, slots[i]))
-                // in case 2hand equipped weapon (without titan grip) offhand slot empty but not free
-                if (slots[i] != EQUIPMENT_SLOT_OFFHAND || !IsTwoHandUsed() ||
-                    (GetItemByPos(INVENTORY_SLOT_BAG_0, EQUIPMENT_SLOT_MAINHAND) &&
-                     CanUseTwoHandWithShield(GetItemByPos(INVENTORY_SLOT_BAG_0, EQUIPMENT_SLOT_MAINHAND)->GetTemplate(), proto)))
+                // in case 2hand equipped weapon (not covered by titan grip) offhand slot empty but not free
+                if (slots[i] != EQUIPMENT_SLOT_OFFHAND || !twoHandUsed || CanUseTwoHandWithShield(mainProto, proto))
                     return slots[i];
 
         // CoA dual two-handed builds (Burning Commander / Valkyr Grip) work the second slot through right-click
