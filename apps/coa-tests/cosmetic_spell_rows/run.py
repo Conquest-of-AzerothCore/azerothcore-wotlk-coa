@@ -129,7 +129,7 @@ int main(int, char** argv)
     for (uint32 row = 0; row < appearances.GetRecordCount(); ++row)
     {
         ClientDBC::Record const record = appearances.GetRecord(row);
-        if (!Collection::IsCosmeticCategory(record.GetUInt32(7)))
+        if (!Collection::IsCosmeticCategory(record.GetUInt32(5)))
             continue;
         uint32 const id = record.GetUInt32(0);
         clientRows[id] = row;
