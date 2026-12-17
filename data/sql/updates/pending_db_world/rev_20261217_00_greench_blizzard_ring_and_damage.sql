@@ -14,9 +14,9 @@ DROP TEMPORARY TABLE `greench_blizzard_display`;
 
 CREATE TEMPORARY TABLE `greench_blizzard_ring` ENGINE=InnoDB AS
     SELECT * FROM `creature_template` WHERE `entry` = 9426016;
-UPDATE `greench_blizzard_ring` SET `entry` = 9426017, `name` = 'Blizzard Ring';
+UPDATE `greench_blizzard_ring` SET `entry` = 9426017, `name` = 'Blizzard Ring', `ScriptName` = 'npc_greench_blizzard_ring';
 INSERT INTO `creature_template` SELECT * FROM `greench_blizzard_ring`
-ON DUPLICATE KEY UPDATE `name` = VALUES(`name`);
+ON DUPLICATE KEY UPDATE `name` = VALUES(`name`), `ScriptName` = VALUES(`ScriptName`);
 DROP TEMPORARY TABLE `greench_blizzard_ring`;
 
 DELETE FROM `creature_template_model` WHERE `CreatureID` = 9426017;

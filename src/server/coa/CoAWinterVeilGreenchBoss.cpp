@@ -37,7 +37,6 @@ enum Events : uint32
     EVENT_BELLY_FLOP,
     EVENT_SNOWBALL_BARRAGE,
     EVENT_BLIZZARD,
-    EVENT_BLIZZARD_ICE,
     EVENT_PRESENT_BOMBS,
     EVENT_STOCKING_STUFFERS,
     EVENT_WIPE_CHECK,
@@ -154,7 +153,6 @@ struct boss_winter_veil_greench : public ScriptedAI
         _reindeerFreed = 0;
         _waveCleared = true;
         _waveMobs.clear();
-        ClearBlizzardIce();
         me->SetImmuneToPC(!_pullAllowed);
         _tantrumFirst = false;
         _tantrumSecond = false;
@@ -223,7 +221,6 @@ struct boss_winter_veil_greench : public ScriptedAI
         _pullCalled = false;
         ScriptedAI::EnterEvadeMode(why);
         _events.Reset();
-        ClearBlizzardIce();
         _participants.Reset();
         _tantrumFirst = false;
         _tantrumSecond = false;
@@ -496,9 +493,6 @@ struct boss_winter_veil_greench : public ScriptedAI
                     UpdateScaling();
                     _events.Repeat(1s);
                     break;
-                case EVENT_BLIZZARD_ICE:
-                    ReplayBlizzardIce();
-                    break;
                 case EVENT_WIPE_CHECK:
                     if (ThreatPlayers().empty())
                     {
@@ -746,24 +740,15 @@ private:
                     for (Player* player : ArenaPlayers())
                         me->EngageWithTarget(player);
                     uint32 const zones = CoAGreench::BlizzardZones(_participants.PeakCount(), _settings.minPlayers);
-                    _blizzardSpots.clear();
                     for (Unit* target : RandomPlayers(zones, Tanks()))
                     {
                         Position const spot = target->GetPosition();
-                        if (me->CastSpell(target, SPELL_BLIZZARD, true) != SPELL_CAST_OK)
-                            continue;
-                        _blizzardSpots.push_back(spot);
-                        me->SummonCreature(NPC_BLIZZARD_RING, spot, TEMPSUMMON_TIMED_DESPAWN, BLIZZARD_ZONE_MS);
+                        if (me->CastSpell(target, SPELL_BLIZZARD, true) == SPELL_CAST_OK)
+                            me->SummonCreature(NPC_BLIZZARD_RING, spot, TEMPSUMMON_TIMED_DESPAWN, BLIZZARD_ZONE_MS);
                     }
-                    _blizzardIceLeft = BLIZZARD_ZONE_MS / BLIZZARD_ICE_MS - 1;
-                    if (!_blizzardSpots.empty())
-                        _events.ScheduleEvent(EVENT_BLIZZARD_ICE, Milliseconds(BLIZZARD_ICE_MS));
                     _events.Repeat(Milliseconds(2 * BLIZZARD_ZONE_MS));
                     break;
                 }
-                case EVENT_BLIZZARD_ICE:
-                    ReplayBlizzardIce();
-                    break;
                 case EVENT_PRESENT_BOMBS:
                     DropPresentBombs();
                     _events.Repeat(8s);
@@ -817,13 +802,8 @@ private:
         _waveMobs.clear();
         _waveCleared = true;
 
-        Milliseconds const nextIce = _events.GetTimeUntilEvent(EVENT_BLIZZARD_ICE);
         _events.Reset();
         _events.ScheduleEvent(EVENT_SCALE, 1s);
-        if (nextIce != Milliseconds::max())
-            _events.ScheduleEvent(EVENT_BLIZZARD_ICE, std::max(nextIce, Milliseconds::zero()));
-        else
-            ClearBlizzardIce();
         ScheduleGroundPhase();
     }
 
@@ -1092,22 +1072,6 @@ private:
                         aura->ModStackAmount(1);
     }
 
-    void ClearBlizzardIce()
-    {
-        _blizzardSpots.clear();
-        _blizzardIceLeft = 0;
-    }
-
-    void ReplayBlizzardIce()
-    {
-        for (Position const& spot : _blizzardSpots)
-            me->CastSpell(spot.GetPositionX(), spot.GetPositionY(), spot.GetPositionZ(), SPELL_BLIZZARD_ICE, true);
-        if (_blizzardIceLeft && --_blizzardIceLeft)
-            _events.ScheduleEvent(EVENT_BLIZZARD_ICE, Milliseconds(BLIZZARD_ICE_MS));
-        else
-            _blizzardSpots.clear();
-    }
-
     void DropPresentBombs()
     {
         for (Unit* target : RandomPlayers(MechanicCount(3, 5)))
@@ -1203,8 +1167,6 @@ private:
     bool _inSleigh = false;
     bool _flopRooted = false;
     uint32 _clearTimer = 0;
-    std::vector<Position> _blizzardSpots;
-    uint32 _blizzardIceLeft = 0;
     bool _leaving = false;
     uint32 _phase = PHASE_PATROL;
     bool _arenaSpawned = false;
@@ -1252,6 +1214,35 @@ private:
     }
 
     ObjectGuid _wrapped;
+};
+
+struct npc_greench_blizzard_ring : public ScriptedAI
+{
+    explicit npc_greench_blizzard_ring(Creature* creature) : ScriptedAI(creature) { }
+
+    void InitializeAI() override
+    {
+        me->SetReactState(REACT_PASSIVE);
+        ScriptedAI::InitializeAI();
+    }
+
+    void UpdateAI(uint32 diff) override
+    {
+        if (!_iceLeft)
+            return;
+        if (_iceTimer > diff)
+        {
+            _iceTimer -= diff;
+            return;
+        }
+        _iceTimer = BLIZZARD_ICE_MS - std::min(diff - _iceTimer, BLIZZARD_ICE_MS);
+        --_iceLeft;
+        me->CastSpell(me->GetPositionX(), me->GetPositionY(), me->GetPositionZ(), SPELL_BLIZZARD_ICE, true);
+    }
+
+private:
+    uint32 _iceTimer = BLIZZARD_ICE_MS;
+    uint32 _iceLeft = BLIZZARD_ZONE_MS / BLIZZARD_ICE_MS - 1;
 };
 
 struct npc_greench_present_bomb : public ScriptedAI
@@ -1307,5 +1298,6 @@ void AddSC_CoAWinterVeilGreenchBoss()
 {
     RegisterCreatureAI(boss_winter_veil_greench);
     RegisterCreatureAI(npc_greench_wrapped_present);
+    RegisterCreatureAI(npc_greench_blizzard_ring);
     RegisterCreatureAI(npc_greench_present_bomb);
 }
