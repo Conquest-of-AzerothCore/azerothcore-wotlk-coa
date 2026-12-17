@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "name": "The Vanity tab cosmetic preview patch reaches a hot-patch client at login",
+  "contract": [
+    "The Vanity tab previews only creatures and wearable items, so the 233 cosmetics it lists show an empty sheet.",
+    "At login the server queues interface Lua COA_VANITY_COSMETIC_PREVIEW, which makes a cosmetic preview itself and",
+    "draws its spell with SetSpellVisual, as the wardrobe does. The queue is flushed when the client announces the",
+    "hot-patch channel (0x8F1, opcode 2289) and the chunk arrives on 0x8F0 (opcode 2288).",
+    "apps/coa-tests/vanity_cosmetic_preview runs the Lua itself."
+  ],
+  "timeout_ms": 30000,
+  "players": [
+    { "id": "shopper", "race": 1, "class": 1, "level": 60 }
+  ],
+  "steps": [
+    { "action": "wait", "ms": 1000 },
+    { "action": "assert", "label": "SETUP: nothing is sent before the client announces the channel", "actor": "shopper",
+      "metric": "server_packet_contains", "opcode": 2288, "text": "COA_VANITY_COSMETIC_PREVIEW", "equals": 0 },
+    { "action": "client_packet", "label": "The client announces its hot-patch channel", "actor": "shopper",
+      "opcode": 2289, "fields": [{ "u32": 1 }, { "u8": 0 }] },
+    { "action": "assert", "label": "The preview patch is sent once", "actor": "shopper",
+      "metric": "server_packet_contains", "opcode": 2288, "text": "COA_VANITY_COSMETIC_PREVIEW", "equals": 1,
+      "within_ms": 2000 },
+    { "action": "assert", "label": "It draws the cosmetic's spell", "actor": "shopper",
+      "metric": "server_packet_contains", "opcode": 2288, "text": "self:SetSpellVisual(spellID, visualID)", "equals": 1 }
+  ]
+}
