@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "Winter Veil Greench: Blizzard ice keeps falling through the sleigh crash",
-  "contract": "Pitho 12-17 with CodeRabbit on #16083: a Blizzard zone that is still down when the sleigh crashes keeps its falling ice every second until it ends; the crash only stops new Blizzard rounds. The ice keeps its one-second rhythm through the crash.",
+  "contract": "Pitho 12-17 with CodeRabbit on #16083: a Blizzard zone that is still down when the sleigh crashes keeps its falling ice every second until it ends; the crash only stops new Blizzard rounds. The ice keeps its one-second rhythm through the crash. Winter's Weight does not stop it either.",
   "timeout_ms": 90000,
   "location": {
     "map": 1,
@@ -245,6 +245,44 @@
       "event": "cast",
       "spell": 9426017,
       "max": 1100
+    },
+    {
+      "action": "set_health_pct",
+      "actor": "p1",
+      "target": "greench",
+      "pct": 30
+    },
+    {
+      "action": "assert",
+      "actor": "p1",
+      "label": "CONTROL: Winter's Weight starts while the zones are down",
+      "metric": "dynamic_object_count",
+      "spell": 9426016,
+      "caster": "greench",
+      "min": 1
+    },
+    {
+      "action": "snapshot",
+      "actor": "p1",
+      "save_as": "ice_after_weight",
+      "metric": "timeline_count",
+      "event": "cast",
+      "spell": 9426017
+    },
+    {
+      "action": "wait",
+      "label": "Another second and a half",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "actor": "p1",
+      "label": "DISCRIMINATING: the ice keeps falling through Winter's Weight",
+      "relative_to": "ice_after_weight",
+      "metric": "timeline_count",
+      "event": "cast",
+      "spell": 9426017,
+      "min": 1
     }
   ]
 }
