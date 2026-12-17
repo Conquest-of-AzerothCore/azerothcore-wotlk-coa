@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "High-Risk refinery: the Goblin Tanner casts Scrap Shot and Rocket Launcher",
-  "contract": "Ascension footage shows the Goblin Tanner (918647) chaining Scrap Shot with a cast bar that cannot be interrupted, and casting Rocket Launcher once after about 13 shots. Scrap Shot 355476 and Rocket Launcher 355477 match the mana of 157 and 50 that he loses per cast. He needs mana to cast them, so he has a mana pool. A fight shows at least five Scrap Shots within 18 seconds and a Rocket Launcher within 45 more seconds. A rocket can miss, so its damage has about six casts, 45 seconds apart, to show.",
+  "contract": "Ascension footage shows the Goblin Tanner (918647) chaining Scrap Shot with a cast bar that cannot be interrupted, and casting Rocket Launcher once after about 13 shots. Scrap Shot 355476 and Rocket Launcher 355477 match the mana of 157 and 50 that he loses per cast. He needs mana to cast them, so he has a mana pool. A fight shows at least five Scrap Shots within 18 seconds and a Rocket Launcher within 45 more seconds. A rocket can miss, so its damage gets several casts, 45 seconds apart, to show.",
   "timeout_ms": 480000,
   "players": [
     { "id": "p", "race": 1, "class": 1, "level": 55 }
