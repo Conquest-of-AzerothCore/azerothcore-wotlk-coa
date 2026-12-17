@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "High-Risk refinery: the Chosen of Arkkoran casts Waterbolt and Water Nova",
-  "contract": "Ascension footage shows both Chosen of Arkkoran (918578) casting Waterbolt with the frostbolt icon and Water Nova with the blue flame ring icon. Waterbolt 993918 and Water Nova 993920 are the pair of creature spells with these icons and a cast bar. A guard fighting a player casts each of them within 30 seconds, and Water Nova leaves its damaging pool on the player.",
+  "contract": "Ascension footage shows both Chosen of Arkkoran (918578) casting Waterbolt with the frostbolt icon and Water Nova with the blue flame ring icon. Waterbolt 993918 and Water Nova 993920 match these icons and the mana of 598 and 122 that the guard loses per cast. The guard chains Waterbolt without a pause, so a fight shows at least three within 15 seconds, and it casts Water Nova within 30 seconds. Water Nova leaves its damaging pool on the player.",
   "timeout_ms": 90000,
   "players": [
     { "id": "p", "race": 1, "class": 1, "level": 60 }
@@ -15,7 +15,7 @@
     { "action": "wait", "ms": 1000 },
     { "action": "bind_nearby", "actor": "p", "as": "chosen", "entry": 918578, "radius": 20 },
     { "action": "creature_attack", "label": "The guard fights the player", "actor": "chosen", "target": "p" },
-    { "action": "assert", "label": "The guard casts Waterbolt", "actor": "chosen", "metric": "spell_cast_count", "spell": 993918, "min": 1, "within_ms": 30000 },
+    { "action": "assert", "label": "The guard chains Waterbolt", "actor": "chosen", "metric": "spell_cast_count", "spell": 993918, "min": 3, "within_ms": 15000 },
     { "action": "assert", "label": "The guard casts Water Nova", "actor": "chosen", "metric": "spell_cast_count", "spell": 993920, "min": 1, "within_ms": 30000 },
     { "action": "assert", "label": "The Water Nova pool affects the player", "actor": "p", "metric": "aura_stacks", "spell": 993920, "min": 1, "within_ms": 30000 }
   ]

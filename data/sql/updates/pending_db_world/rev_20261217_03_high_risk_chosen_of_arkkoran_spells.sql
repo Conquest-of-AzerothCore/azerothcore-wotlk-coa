@@ -8,9 +8,9 @@ INSERT INTO `smart_scripts` (`entryorguid`, `source_type`, `id`, `link`, `event_
     `event_param6`, `action_type`, `action_param1`, `action_param2`, `action_param3`, `action_param4`,
     `action_param5`, `action_param6`, `target_type`, `target_param1`, `target_param2`, `target_param3`,
     `target_param4`, `target_x`, `target_y`, `target_z`, `target_o`, `comment`) VALUES
-(918578, 0, 0, 0, 0, 0, 100, 0, 3000, 3000, 5000, 5000, 0, 0, 11, 993918, 64, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0,
-    'Chosen of Arkkoran - In Combat - Cast \'Waterbolt\''),
-(918578, 0, 1, 0, 0, 0, 100, 0, 10000, 12000, 15000, 17000, 0, 0, 11, 993920, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0,
-    0, 'Chosen of Arkkoran - In Combat - Cast \'Water Nova\'');
+(918578, 0, 0, 0, 0, 0, 100, 0, 0, 7500, 12000, 16000, 0, 0, 11, 993920, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0,
+    'Chosen of Arkkoran - In Combat - Cast \'Water Nova\''),
+(918578, 0, 1, 0, 0, 0, 100, 0, 0, 0, 2500, 2500, 0, 0, 11, 993918, 64, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0,
+    'Chosen of Arkkoran - In Combat - Cast \'Waterbolt\'');
 
 COMMIT;
