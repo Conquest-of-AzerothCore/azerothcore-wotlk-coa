@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "name": "Weathered Ranger's Garments hands out Weathered Ranger's Vest too (#8768)",
+  "contract": "Weathered Ranger's Garments 331102 (item_ethereal_set_cache, spell 60034) only granted idx 0-10 (345730-345740) and omitted chest piece Weathered Ranger's Vest (345741). Expected: using 331102 consumes the cache and stores both existing piece 345730 and missing chest piece 345741.",
+  "timeout_ms": 60000,
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 21,
+      "level": 60
+    }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let login hooks settle", "ms": 3000 },
+    { "action": "add_item", "actor": "p", "item": 331102 },
+    { "action": "add_item", "label": "18-slot bag for the twelve set pieces", "actor": "p", "item": 14156 },
+    { "action": "equip", "actor": "p", "item": 14156, "slot": 19 },
+    { "action": "wait", "ms": 500 },
+    { "action": "assert", "label": "SETUP: at least twelve free slots", "actor": "p", "metric": "free_inventory_slots", "min": 12 },
+    { "action": "assert", "label": "SETUP: no Vest yet", "actor": "p", "metric": "item_count", "item": 345741, "equals": 0 },
+    { "action": "use_item", "label": "Open Weathered Ranger's Garments", "actor": "p", "item": 331102, "spell": 60034 },
+    { "action": "assert", "label": "Garments opens without failure", "actor": "p", "metric": "cast_failure", "spell": 60034, "equals": 0 },
+    { "action": "assert", "label": "Garments cache is consumed", "actor": "p", "metric": "item_count", "item": 331102, "equals": 0, "within_ms": 2000 },
+    { "action": "assert", "label": "Existing piece 345730 is handed out", "actor": "p", "metric": "item_count", "item": 345730, "equals": 1 },
+    { "action": "assert", "label": "DISCRIMINATING: Weathered Ranger's Vest 345741 is handed out", "actor": "p", "metric": "item_count", "item": 345741, "equals": 1 }
+  ]
+}

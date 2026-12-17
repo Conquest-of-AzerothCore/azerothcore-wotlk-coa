@@ -101,6 +101,56 @@ int main(int, char** argv)
     Check(missing.Submit(11, Public("Title", "Body"), context, now).Error == Storage,
           "a missing spool directory is reported as a storage failure");
 
+    ContextSnapshot minimal;
+    minimal.Category = 3;
+    minimal.Priority = 1;
+    minimal.ClassId = 31;
+    minimal.Level = 60;
+    minimal.MapId = 1;
+    minimal.ZoneId = 14;
+    minimal.AreaId = 363;
+    minimal.PhaseMask = 1;
+    minimal.Difficulty = 0;
+    minimal.PosX = -618.5f;
+    minimal.PosY = -4251.0f;
+    minimal.PosZ = 38.7f;
+    minimal.CoreRevision = "0123456789ab";
+    std::string const minimalText = FormatContext(minimal);
+    Check(minimalText.find("Zone ID: 14\nArea ID: 363\nPhase mask: 1\nDifficulty: 0\n") != std::string::npos,
+          "minimal snapshot emits zone, area, phase mask and difficulty");
+    Check(minimalText.find("State:") == std::string::npos &&
+              minimalText.find("Target:") == std::string::npos &&
+              minimalText.find("Nearest object:") == std::string::npos &&
+              minimalText.find("Active quests:") == std::string::npos,
+          "minimal snapshot omits absent optional sections");
+
+    ContextSnapshot enriched = minimal;
+    enriched.InCombat = true;
+    enriched.InWater = true;
+    enriched.Target = TargetSnapshot{"creature", 3296, 4412, 12, 75};
+    enriched.NearestObject = GameObjectSnapshot{184849, 9910, 6};
+    for (uint32_t q = 100; q < 128; ++q)
+        enriched.ActiveQuests.push_back(q);
+    enriched.ActiveQuests.push_back(100);
+    enriched.ActiveQuests.push_back(50);
+    std::string const enrichedText = FormatContext(enriched);
+    Check(enrichedText.find("State: combat, water\n") != std::string::npos &&
+              enrichedText.find("Target: creature entry 3296 spawn 4412 level 12 hp 75%\n") != std::string::npos &&
+              enrichedText.find("Nearest object: entry 184849 spawn 9910 dist 6yd\n") != std::string::npos &&
+              enrichedText.find("Active quests: 50, 100, 101") != std::string::npos &&
+              enrichedText.find("(+4 more)\n") != std::string::npos,
+          "enriched snapshot formats states, creature target, nearest object and capped quest list");
+
+    ContextSnapshot playerTarget = minimal;
+    playerTarget.Target = TargetSnapshot{"player", 0, 0, 60, 100};
+    std::string const playerTargetText = FormatContext(playerTarget);
+    Check(playerTargetText.find("Target: player level 60 hp 100%\n") != std::string::npos &&
+              playerTargetText.find("entry") == std::string::npos,
+          "player target omits entry and spawn identifiers");
+
+    Check(service.Submit(12, Public("Enriched report", "Body"), enrichedText, now).Error.empty(),
+          "a report with enriched server context is accepted");
+
     return failures ? 1 : 0;
 }
 """
@@ -142,7 +192,7 @@ def main():
                 relay().read_report(path)
             except ValueError:
                 parsed = False
-        accepted = parsed and len(reports) == 5
+        accepted = parsed and len(reports) == 6
         print(f"{'PASS' if accepted else 'FAIL'}: the relay reads every spool file the service wrote")
         raise SystemExit(result.returncode or (0 if accepted else 1))
 

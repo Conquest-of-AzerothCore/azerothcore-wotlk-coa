@@ -53,7 +53,11 @@ immutable, budget. A rank above the held one must fit the tree's budget (`Spent`
 `IsUnpricedRemoval` excludes automatic entries and archetype signatures, while original FREE_UNLEARN entries
 and characters at level 10 or below have no removal charge. `SwitchSpecialization` removes every class talent
 spell when the specialization changes, then grants the new specialization's automatic entries. `ResetPaidTalents` removes every paid rank of the class; automatic grants
-and the specialization stay. Clients reach them only through the native packets below; there is no chat command.
+and the specialization stay. Clients reach them only through the native packets below. Game masters reach
+`ResetPaidTalents` through `.reset talents` and `.reset all talents`: `ResetAscensionTalents` runs it without a price.
+`.reset talents` resets an online character immediately and an offline character at the next login;
+`.reset all talents` resets all characters at their next login through `AT_LOGIN_RESET_TALENTS`.
+`Player::resetTalents` alone clears only the stock talent map and leaves CoA talents untouched.
 
 ## Stored builds
 
@@ -85,6 +89,19 @@ login reads the active spellbook and action bar rather than reapplying a stale s
 legacy `core.ascension_build.<spec>` / `core.ascension_bar.<spec>` archetype histories; the other slots use
 `core.ascension_slot.<index>.build.<spec>` / `.bar.<spec>` so histories cannot leak between slots. Class
 changes invalidate all these records and reset the active slot, preserving purchased unlock spells.
+
+When a CoA class character gains a progression rank (`AscensionProgression::Ranks`) that keeps its lower ranks
+active, `AscensionClassService::MoveActionButtonsToGainedRank` moves every button holding exactly the previous
+highest known rank to the new rank: the live bar, the other slots' records and every stored `.bar.<spec>` history.
+The bar is resent as `SMSG_ACTION_BUTTONS` state 1 after the rank's learn packet (at the end of a progression
+batch, or from the trainer hook after a purchase). `RankGainMovesActionButtons(RankGainSource)` decides which
+learns count: automatic progression (`SynchronizeProgression`) and Book of Ascension purchases move buttons; a direct
+GM or harness learn does not, nor does a rank listed in `core.ascension_purchased_ranks` (a record nothing shrinks)
+that is learned inside a specialization switch, a slot switch, a known-entries upload that switches specialization or
+the login sync (each opens a `RankGainSourceScope` with `OwnedRankRestore`). Ranks re-learned while levelling after a
+prestige, outside those scopes, are gains and move the buttons; inside a switch back to the levelling specialization
+they are restores (known limitation in ADR 1708). A button on a deeper rank keeps it, and a button on a talent
+entry's own rank keeps it through a specialization switch and back (ADR 1708).
 
 These slots use the existing native packets and client spells. They do not implement named loadout requests
 `0x0778`–`0x077A` or the Mystic Enchant profiles also mentioned in the original Tome descriptions.
@@ -155,5 +172,6 @@ Opcodes and layouts come from the reconstructed `Extensions.dll` (`firstoni-dev/
   which inject the same 0x0727 upload through the early packet hook.
 - `character-advancement-specialization-*` scenarios cover independent builds, full action bars, native
   cast refusals, all Tome unlocks, large saved builds, real database relogs and class-change invalidation.
+- `character-advancement-reset-talents-command` covers `.reset talents` online and at the next login.
 - Ghost `e2e/coa/talents/authority_test.go`: persistence across a relog, budget refusal, reset, the 0x0725/0x0726
   sequence and the 0x0727 upload against a running slot.

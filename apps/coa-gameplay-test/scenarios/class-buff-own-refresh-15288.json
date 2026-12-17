@@ -1,0 +1,253 @@
+{
+  "schema": 1,
+  "name": "Class buffs: a caster can always refresh his own buff, even with a lower value (#15288)",
+  "contract": [
+    "Owner ruling, 2026-12-16 (#15288, ADR 1709, OQ4 option B): a caster can always refresh his own buff, even with a",
+    "lower value. Reading implemented: the same caster recasting the same spell id is not compared with his own copy",
+    "on the target (Unit.cpp IsCasterRefreshingOwnBuff, checked by Spell::CheckCast), and the refresh",
+    "(Unit::_TryStackingOrRefreshingExistingAura) gives the aura the new cast's value. Another rank of the chain by",
+    "the same caster, and the same spell from another caster, stay under the general rule: refused while weaker.",
+    "Spell.dbc (BasePoints + 1): Illidari Intuition 800212 +20 Agility (15 energy) and 501326 +28 (both chain 800212,",
+    "decided by 2110001 through subgroup 2110745). The caster's copy is raised to 60 by the fixture (set_aura",
+    "amount), and his rank 501326 copy is a fixture aura with him as caster; the raised copy is the state a buff cast",
+    "while the caster was raised (battleground rank lift, a temporary bonus) leaves behind. Expected: the second",
+    "Felsworn's equal-rank cast is refused (9) on the raised copy; the first Felsworn's recast is not refused and",
+    "brings the copy back to 20; his rank 501326 copy (+28) then refuses his own 800212 (+20) with 9."
+  ],
+  "timeout_ms": 120000,
+  "players": [
+    {
+      "id": "felsworn",
+      "race": 1,
+      "class": 14,
+      "level": 60
+    },
+    {
+      "id": "felsworn2",
+      "race": 1,
+      "class": 14,
+      "level": 60
+    },
+    {
+      "id": "ally",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "ally2",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "location": {
+    "map": 0,
+    "x": -8949.95,
+    "y": -132.493,
+    "z": 83.5312,
+    "o": 0
+  },
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let level scaling settle",
+      "ms": 5000
+    },
+    {
+      "action": "learn",
+      "actor": "felsworn",
+      "spell": 800212
+    },
+    {
+      "action": "learn",
+      "actor": "felsworn2",
+      "spell": 800212
+    },
+    {
+      "action": "set_power",
+      "actor": "felsworn",
+      "power": 3,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "label": "The first Felsworn's Illidari Intuition (+20) on the ally",
+      "actor": "felsworn",
+      "spell": 800212,
+      "target": "ally"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the ally carries it",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 800212,
+      "caster": "felsworn",
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: it applies its DBC amount",
+      "actor": "ally",
+      "metric": "aura_amount",
+      "spell": 800212,
+      "caster": "felsworn",
+      "effect": 0,
+      "equals": 20
+    },
+    {
+      "action": "set_aura",
+      "label": "Raise the first Felsworn's copy to 60, as if cast while raised",
+      "actor": "ally",
+      "spell": 800212,
+      "stacks": 1,
+      "caster": "felsworn",
+      "amount": 60,
+      "effect": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the copy now carries 60",
+      "actor": "ally",
+      "metric": "aura_amount",
+      "spell": 800212,
+      "caster": "felsworn",
+      "effect": 0,
+      "equals": 60,
+      "within_ms": 1000
+    },
+    {
+      "action": "set_power",
+      "actor": "felsworn2",
+      "power": 3,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "label": "CONTROL: the second Felsworn's Illidari Intuition (+20) on the raised copy",
+      "actor": "felsworn2",
+      "spell": 800212,
+      "target": "ally"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: another caster's weaker cast of the same spell is still refused (9)",
+      "actor": "felsworn2",
+      "metric": "cast_failure",
+      "spell": 800212,
+      "equals": 9,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the second Felsworn's buff is not on the ally",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 800212,
+      "caster": "felsworn2",
+      "equals": 0
+    },
+    {
+      "action": "wait",
+      "label": "Let the global cooldown end",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "felsworn",
+      "power": 3,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "label": "The first Felsworn refreshes his own Illidari Intuition (+20) on his raised copy",
+      "actor": "felsworn",
+      "spell": 800212,
+      "target": "ally"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING (OQ4): the caster's own refresh is not refused",
+      "actor": "felsworn",
+      "metric": "cast_failure",
+      "spell": 800212,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING (OQ4): the refresh replaced the raised copy with the new value",
+      "actor": "ally",
+      "metric": "aura_amount",
+      "spell": 800212,
+      "caster": "felsworn",
+      "effect": 0,
+      "equals": 20,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "The ally carries one Illidari Intuition from the first Felsworn",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 800212,
+      "caster": "felsworn",
+      "equals": 1
+    },
+    {
+      "action": "set_aura",
+      "label": "The first Felsworn's other rank 501326 (+28) on a second ally",
+      "actor": "ally2",
+      "spell": 501326,
+      "stacks": 1,
+      "caster": "felsworn"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the second ally carries rank 501326",
+      "actor": "ally2",
+      "metric": "aura",
+      "spell": 501326,
+      "caster": "felsworn",
+      "equals": 1,
+      "within_ms": 1000
+    },
+    {
+      "action": "wait",
+      "label": "Let the global cooldown end",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "felsworn",
+      "power": 3,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "label": "CONTROL: the same Felsworn's weaker rank 800212 (+20) on his own rank 501326",
+      "actor": "felsworn",
+      "spell": 800212,
+      "target": "ally2"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: another rank of the chain from the same caster is refused (9)",
+      "actor": "felsworn",
+      "metric": "cast_failure",
+      "spell": 800212,
+      "equals": 9,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: rank 501326 stays",
+      "actor": "ally2",
+      "metric": "aura",
+      "spell": 501326,
+      "caster": "felsworn",
+      "equals": 1
+    }
+  ]
+}

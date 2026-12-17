@@ -1,0 +1,120 @@
+{
+  "schema": 1,
+  "name": "Marduk Blackpool keeps hitting a rooted player after Shadow Bolt Volley",
+  "contract": [
+    "Marduk Blackpool (10433) casts Shadow Bolt Volley (2100054, on Normal its rank 2100053) at a random player. Cast as an ordinary SmartAI",
+    "spell, it made him back away from a rooted target in melee range and keep that distance for the rest of the",
+    "fight, casting without swinging (#14384). The player here stays rooted (42716) from the start. Marduk must cast",
+    "the volley, stay in melee range and go on swinging."
+  ],
+  "timeout_ms": 120000,
+  "location": {
+    "map": 289,
+    "x": 150.37,
+    "y": 116.22,
+    "z": 104.66,
+    "o": 0.0,
+    "ignore_access": true
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "creatures": [
+    {
+      "id": "marduk",
+      "owner": "p",
+      "entry": 10433,
+      "level": 58,
+      "health": 10000000,
+      "distance": 3
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "set_health",
+      "actor": "p",
+      "value": 100000000,
+      "maximum": 100000000
+    },
+    {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 42716,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: p is rooted",
+      "actor": "p",
+      "metric": "rooted",
+      "equals": 1
+    },
+    {
+      "action": "creature_attack",
+      "actor": "marduk",
+      "target": "p"
+    },
+    {
+      "action": "assert",
+      "label": "Marduk casts Shadow Bolt Volley",
+      "actor": "p",
+      "metric": "spell_go_count",
+      "caster": "marduk",
+      "spell": 2100053,
+      "min": 1,
+      "within_ms": 25000
+    },
+    {
+      "action": "assert",
+      "label": "Marduk stays in melee range",
+      "actor": "marduk",
+      "metric": "distance",
+      "target": "p",
+      "max": 6
+    },
+    {
+      "action": "snapshot",
+      "actor": "p",
+      "metric": "melee_attacks_taken",
+      "target": "marduk",
+      "save_as": "swings"
+    },
+    {
+      "action": "wait",
+      "ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: p is still rooted",
+      "actor": "p",
+      "metric": "rooted",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "Marduk goes on swinging",
+      "actor": "p",
+      "metric": "melee_attacks_taken",
+      "target": "marduk",
+      "relative_to": "swings",
+      "min": 5
+    },
+    {
+      "action": "assert",
+      "label": "Marduk is still in melee range",
+      "actor": "marduk",
+      "metric": "distance",
+      "target": "p",
+      "max": 6
+    }
+  ]
+}

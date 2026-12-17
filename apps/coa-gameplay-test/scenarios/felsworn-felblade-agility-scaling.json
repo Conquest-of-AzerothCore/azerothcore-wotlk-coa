@@ -1,0 +1,973 @@
+{
+  "schema": 1,
+  "name": "Felblade adds Agility to Fel Fireball, Sargeron Smite and Twin Slice",
+  "contract": [
+    "Felblade 574146 (level 40 passive) makes Fel Fireball, Sargeron Smite and Twin Slice additionally scale with Agility; its client aura 804105 only carries placeholder 1-point modifiers, so the amount is server side.",
+    "Recorded Ascension combat logs put level 60 Fel Fireball 501288 non-critical hits at 1.4k-1.6k median against a 499-532 base and no spell power conversion; the per-Agility factors 2.5 (Fel Fireball), 1.0 (Sargeron Smite) and 0.5 (each Twin Slice strike) are estimates from those logs.",
+    "Agility is fixed at 1130 through the Agility aura 8115 on three fixtures: f without bonus power, s with 600 spell power only and a with 1500 attack power only. On each, the effect-0 value gained by learning Felblade, divided by Agility, must match each factor within the spell's random die range, for Fel Fireball, Sargeron Smite and both Twin Slice strikes, so the Agility term does not depend on spell power or attack power.",
+    "f also casts Fel Fireball and Sargeron Smite three times before and after learning Felblade, each phase on its own target, with level resistance removed by a -100000 target resistance aura 570338; the plain hits must land in the unmodified range before and exactly 2825 (2.5 x 1130) and 1130 (1.0 x 1130) higher after, so the final hit carries the term once."
+  ],
+  "timeout_ms": 120000,
+  "players": [
+    {
+      "id": "f",
+      "race": 1,
+      "class": 14,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "allow_regeneration": false
+    },
+    {
+      "id": "s",
+      "race": 1,
+      "class": 14,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "allow_regeneration": false,
+      "spell_power": 600
+    },
+    {
+      "id": "a",
+      "race": 1,
+      "class": 14,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "allow_regeneration": false,
+      "attack_power": 1500
+    }
+  ],
+  "creatures": [
+    {
+      "id": "e1",
+      "owner": "f",
+      "entry": 36,
+      "level": 60,
+      "health": 10000000,
+      "distance": 5,
+      "stationary": true
+    },
+    {
+      "id": "e2",
+      "owner": "f",
+      "entry": 36,
+      "level": 60,
+      "health": 10000000,
+      "dy": 5,
+      "stationary": true
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "learn",
+      "actor": "f",
+      "spell": 501288
+    },
+    {
+      "action": "learn",
+      "actor": "f",
+      "spell": 501321
+    },
+    {
+      "action": "learn",
+      "actor": "f",
+      "spell": 801901
+    },
+    {
+      "action": "learn",
+      "actor": "s",
+      "spell": 501288
+    },
+    {
+      "action": "learn",
+      "actor": "s",
+      "spell": 501321
+    },
+    {
+      "action": "learn",
+      "actor": "s",
+      "spell": 801901
+    },
+    {
+      "action": "learn",
+      "actor": "a",
+      "spell": 501288
+    },
+    {
+      "action": "learn",
+      "actor": "a",
+      "spell": 501321
+    },
+    {
+      "action": "learn",
+      "actor": "a",
+      "spell": 801901
+    },
+    {
+      "action": "assert",
+      "actor": "f",
+      "metric": "aura",
+      "spell": 574146,
+      "equals": 0,
+      "label": "f: the fixture starts without Felblade"
+    },
+    {
+      "action": "assert",
+      "actor": "s",
+      "metric": "aura",
+      "spell": 574146,
+      "equals": 0,
+      "label": "s: the fixture starts without Felblade"
+    },
+    {
+      "action": "assert",
+      "actor": "a",
+      "metric": "aura",
+      "spell": 574146,
+      "equals": 0,
+      "label": "a: the fixture starts without Felblade"
+    },
+    {
+      "action": "set_aura",
+      "actor": "f",
+      "spell": 8115,
+      "stacks": 1,
+      "amount": 1000
+    },
+    {
+      "action": "assert",
+      "actor": "f",
+      "metric": "stat",
+      "stat": 1,
+      "min": 1130,
+      "max": 1130,
+      "label": "f: Agility is fixed at 1130"
+    },
+    {
+      "action": "snapshot",
+      "actor": "f",
+      "metric": "stat",
+      "stat": 1,
+      "save_as": "f_agility"
+    },
+    {
+      "action": "set_aura",
+      "actor": "s",
+      "spell": 8115,
+      "stacks": 1,
+      "amount": 1000
+    },
+    {
+      "action": "assert",
+      "actor": "s",
+      "metric": "stat",
+      "stat": 1,
+      "min": 1130,
+      "max": 1130,
+      "label": "s: Agility is fixed at 1130"
+    },
+    {
+      "action": "snapshot",
+      "actor": "s",
+      "metric": "stat",
+      "stat": 1,
+      "save_as": "s_agility"
+    },
+    {
+      "action": "set_aura",
+      "actor": "a",
+      "spell": 8115,
+      "stacks": 1,
+      "amount": 1000
+    },
+    {
+      "action": "assert",
+      "actor": "a",
+      "metric": "stat",
+      "stat": 1,
+      "min": 1130,
+      "max": 1130,
+      "label": "a: Agility is fixed at 1130"
+    },
+    {
+      "action": "snapshot",
+      "actor": "a",
+      "metric": "stat",
+      "stat": 1,
+      "save_as": "a_agility"
+    },
+    {
+      "action": "assert",
+      "actor": "f",
+      "metric": "attack_power",
+      "min": 1312,
+      "max": 1312,
+      "label": "f: attack power is the unbuffed fixture value"
+    },
+    {
+      "action": "set_aura",
+      "actor": "f",
+      "spell": 570338,
+      "stacks": 1,
+      "amount": -100000
+    },
+    {
+      "action": "snapshot",
+      "actor": "f",
+      "metric": "spell_effect_value",
+      "spell": 501288,
+      "effect": 0,
+      "save_as": "f_fireball_before"
+    },
+    {
+      "action": "snapshot",
+      "actor": "f",
+      "metric": "spell_effect_value",
+      "spell": 501321,
+      "effect": 0,
+      "save_as": "f_smite_before"
+    },
+    {
+      "action": "snapshot",
+      "actor": "f",
+      "metric": "spell_effect_value",
+      "spell": 808303,
+      "effect": 0,
+      "save_as": "f_twin_main_before"
+    },
+    {
+      "action": "snapshot",
+      "actor": "f",
+      "metric": "spell_effect_value",
+      "spell": 808304,
+      "effect": 0,
+      "save_as": "f_twin_off_before"
+    },
+    {
+      "action": "snapshot",
+      "actor": "s",
+      "metric": "spell_effect_value",
+      "spell": 501288,
+      "effect": 0,
+      "save_as": "s_fireball_before"
+    },
+    {
+      "action": "snapshot",
+      "actor": "s",
+      "metric": "spell_effect_value",
+      "spell": 501321,
+      "effect": 0,
+      "save_as": "s_smite_before"
+    },
+    {
+      "action": "snapshot",
+      "actor": "s",
+      "metric": "spell_effect_value",
+      "spell": 808303,
+      "effect": 0,
+      "save_as": "s_twin_main_before"
+    },
+    {
+      "action": "snapshot",
+      "actor": "s",
+      "metric": "spell_effect_value",
+      "spell": 808304,
+      "effect": 0,
+      "save_as": "s_twin_off_before"
+    },
+    {
+      "action": "snapshot",
+      "actor": "a",
+      "metric": "spell_effect_value",
+      "spell": 501288,
+      "effect": 0,
+      "save_as": "a_fireball_before"
+    },
+    {
+      "action": "snapshot",
+      "actor": "a",
+      "metric": "spell_effect_value",
+      "spell": 501321,
+      "effect": 0,
+      "save_as": "a_smite_before"
+    },
+    {
+      "action": "snapshot",
+      "actor": "a",
+      "metric": "spell_effect_value",
+      "spell": 808303,
+      "effect": 0,
+      "save_as": "a_twin_main_before"
+    },
+    {
+      "action": "snapshot",
+      "actor": "a",
+      "metric": "spell_effect_value",
+      "spell": 808304,
+      "effect": 0,
+      "save_as": "a_twin_off_before"
+    },
+    {
+      "action": "set_power",
+      "actor": "f",
+      "power": 3,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "actor": "f",
+      "spell": 501288,
+      "target": "e1"
+    },
+    {
+      "action": "assert",
+      "actor": "f",
+      "metric": "spell_damage_count",
+      "spell": 501288,
+      "target": "e1",
+      "equals": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
+      "action": "set_power",
+      "actor": "f",
+      "power": 3,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "actor": "f",
+      "spell": 501288,
+      "target": "e1"
+    },
+    {
+      "action": "assert",
+      "actor": "f",
+      "metric": "spell_damage_count",
+      "spell": 501288,
+      "target": "e1",
+      "equals": 2,
+      "within_ms": 4000
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
+      "action": "set_power",
+      "actor": "f",
+      "power": 3,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "actor": "f",
+      "spell": 501288,
+      "target": "e1"
+    },
+    {
+      "action": "assert",
+      "actor": "f",
+      "metric": "spell_damage_count",
+      "spell": 501288,
+      "target": "e1",
+      "equals": 3,
+      "within_ms": 4000
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
+      "action": "set_power",
+      "actor": "f",
+      "power": 3,
+      "value": 100
+    },
+    {
+      "action": "set_aura",
+      "actor": "f",
+      "spell": 800058,
+      "stacks": 2
+    },
+    {
+      "action": "cast",
+      "actor": "f",
+      "spell": 501321,
+      "target": "e1"
+    },
+    {
+      "action": "assert",
+      "actor": "f",
+      "metric": "spell_damage_count",
+      "spell": 501321,
+      "target": "e1",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "wait",
+      "ms": 1700
+    },
+    {
+      "action": "set_power",
+      "actor": "f",
+      "power": 3,
+      "value": 100
+    },
+    {
+      "action": "set_aura",
+      "actor": "f",
+      "spell": 800058,
+      "stacks": 2
+    },
+    {
+      "action": "cast",
+      "actor": "f",
+      "spell": 501321,
+      "target": "e1"
+    },
+    {
+      "action": "assert",
+      "actor": "f",
+      "metric": "spell_damage_count",
+      "spell": 501321,
+      "target": "e1",
+      "equals": 2,
+      "within_ms": 3000
+    },
+    {
+      "action": "wait",
+      "ms": 1700
+    },
+    {
+      "action": "set_power",
+      "actor": "f",
+      "power": 3,
+      "value": 100
+    },
+    {
+      "action": "set_aura",
+      "actor": "f",
+      "spell": 800058,
+      "stacks": 2
+    },
+    {
+      "action": "cast",
+      "actor": "f",
+      "spell": 501321,
+      "target": "e1"
+    },
+    {
+      "action": "assert",
+      "actor": "f",
+      "metric": "spell_damage_count",
+      "spell": 501321,
+      "target": "e1",
+      "equals": 3,
+      "within_ms": 3000
+    },
+    {
+      "action": "wait",
+      "ms": 1700
+    },
+    {
+      "action": "assert",
+      "actor": "f",
+      "metric": "spell_damage_count",
+      "spell": 501288,
+      "target": "e1",
+      "critical": false,
+      "resisted": false,
+      "min": 1,
+      "label": "without Felblade: at least one plain Fel Fireball hit landed"
+    },
+    {
+      "action": "assert",
+      "actor": "f",
+      "metric": "spell_damage_min",
+      "spell": 501288,
+      "target": "e1",
+      "critical": false,
+      "resisted": false,
+      "min": 499,
+      "max": 533,
+      "label": "without Felblade: smallest plain Fel Fireball hit"
+    },
+    {
+      "action": "assert",
+      "actor": "f",
+      "metric": "spell_damage_max",
+      "spell": 501288,
+      "target": "e1",
+      "critical": false,
+      "resisted": false,
+      "min": 499,
+      "max": 533,
+      "label": "without Felblade: largest plain Fel Fireball hit"
+    },
+    {
+      "action": "assert",
+      "actor": "f",
+      "metric": "spell_damage_count",
+      "spell": 501321,
+      "target": "e1",
+      "critical": false,
+      "resisted": false,
+      "min": 1,
+      "label": "without Felblade: at least one plain Sargeron Smite hit landed"
+    },
+    {
+      "action": "assert",
+      "actor": "f",
+      "metric": "spell_damage_min",
+      "spell": 501321,
+      "target": "e1",
+      "critical": false,
+      "resisted": false,
+      "min": 668,
+      "max": 706,
+      "label": "without Felblade: smallest plain Sargeron Smite hit"
+    },
+    {
+      "action": "assert",
+      "actor": "f",
+      "metric": "spell_damage_max",
+      "spell": 501321,
+      "target": "e1",
+      "critical": false,
+      "resisted": false,
+      "min": 668,
+      "max": 706,
+      "label": "without Felblade: largest plain Sargeron Smite hit"
+    },
+    {
+      "action": "learn",
+      "actor": "f",
+      "spell": 574146
+    },
+    {
+      "action": "assert",
+      "actor": "f",
+      "metric": "aura",
+      "spell": 574146,
+      "equals": 1,
+      "within_ms": 1000
+    },
+    {
+      "action": "learn",
+      "actor": "s",
+      "spell": 574146
+    },
+    {
+      "action": "assert",
+      "actor": "s",
+      "metric": "aura",
+      "spell": 574146,
+      "equals": 1,
+      "within_ms": 1000
+    },
+    {
+      "action": "learn",
+      "actor": "a",
+      "spell": 574146
+    },
+    {
+      "action": "assert",
+      "actor": "a",
+      "metric": "aura",
+      "spell": 574146,
+      "equals": 1,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "actor": "f",
+      "metric": "spell_effect_value",
+      "spell": 501288,
+      "effect": 0,
+      "relative_to": "f_fireball_before",
+      "ratio_to": "f_agility",
+      "min": 2.46,
+      "max": 2.54,
+      "label": "f: Felblade adds 2.5 x Agility to Fel Fireball"
+    },
+    {
+      "action": "assert",
+      "actor": "f",
+      "metric": "spell_effect_value",
+      "spell": 501321,
+      "effect": 0,
+      "relative_to": "f_smite_before",
+      "ratio_to": "f_agility",
+      "min": 0.96,
+      "max": 1.04,
+      "label": "f: Felblade adds 1.0 x Agility to Sargeron Smite"
+    },
+    {
+      "action": "assert",
+      "actor": "f",
+      "metric": "spell_effect_value",
+      "spell": 808303,
+      "effect": 0,
+      "relative_to": "f_twin_main_before",
+      "ratio_to": "f_agility",
+      "min": 0.49,
+      "max": 0.51,
+      "label": "f: Felblade adds 0.5 x Agility to the Twin Slice main-hand strike"
+    },
+    {
+      "action": "assert",
+      "actor": "f",
+      "metric": "spell_effect_value",
+      "spell": 808304,
+      "effect": 0,
+      "relative_to": "f_twin_off_before",
+      "ratio_to": "f_agility",
+      "min": 0.49,
+      "max": 0.51,
+      "label": "f: Felblade adds 0.5 x Agility to the Twin Slice off-hand strike"
+    },
+    {
+      "action": "assert",
+      "actor": "s",
+      "metric": "spell_effect_value",
+      "spell": 501288,
+      "effect": 0,
+      "relative_to": "s_fireball_before",
+      "ratio_to": "s_agility",
+      "min": 2.46,
+      "max": 2.54,
+      "label": "s: Felblade adds 2.5 x Agility to Fel Fireball"
+    },
+    {
+      "action": "assert",
+      "actor": "s",
+      "metric": "spell_effect_value",
+      "spell": 501321,
+      "effect": 0,
+      "relative_to": "s_smite_before",
+      "ratio_to": "s_agility",
+      "min": 0.96,
+      "max": 1.04,
+      "label": "s: Felblade adds 1.0 x Agility to Sargeron Smite"
+    },
+    {
+      "action": "assert",
+      "actor": "s",
+      "metric": "spell_effect_value",
+      "spell": 808303,
+      "effect": 0,
+      "relative_to": "s_twin_main_before",
+      "ratio_to": "s_agility",
+      "min": 0.49,
+      "max": 0.51,
+      "label": "s: Felblade adds 0.5 x Agility to the Twin Slice main-hand strike"
+    },
+    {
+      "action": "assert",
+      "actor": "s",
+      "metric": "spell_effect_value",
+      "spell": 808304,
+      "effect": 0,
+      "relative_to": "s_twin_off_before",
+      "ratio_to": "s_agility",
+      "min": 0.49,
+      "max": 0.51,
+      "label": "s: Felblade adds 0.5 x Agility to the Twin Slice off-hand strike"
+    },
+    {
+      "action": "assert",
+      "actor": "a",
+      "metric": "spell_effect_value",
+      "spell": 501288,
+      "effect": 0,
+      "relative_to": "a_fireball_before",
+      "ratio_to": "a_agility",
+      "min": 2.46,
+      "max": 2.54,
+      "label": "a: Felblade adds 2.5 x Agility to Fel Fireball"
+    },
+    {
+      "action": "assert",
+      "actor": "a",
+      "metric": "spell_effect_value",
+      "spell": 501321,
+      "effect": 0,
+      "relative_to": "a_smite_before",
+      "ratio_to": "a_agility",
+      "min": 0.96,
+      "max": 1.04,
+      "label": "a: Felblade adds 1.0 x Agility to Sargeron Smite"
+    },
+    {
+      "action": "assert",
+      "actor": "a",
+      "metric": "spell_effect_value",
+      "spell": 808303,
+      "effect": 0,
+      "relative_to": "a_twin_main_before",
+      "ratio_to": "a_agility",
+      "min": 0.49,
+      "max": 0.51,
+      "label": "a: Felblade adds 0.5 x Agility to the Twin Slice main-hand strike"
+    },
+    {
+      "action": "assert",
+      "actor": "a",
+      "metric": "spell_effect_value",
+      "spell": 808304,
+      "effect": 0,
+      "relative_to": "a_twin_off_before",
+      "ratio_to": "a_agility",
+      "min": 0.49,
+      "max": 0.51,
+      "label": "a: Felblade adds 0.5 x Agility to the Twin Slice off-hand strike"
+    },
+    {
+      "action": "set_power",
+      "actor": "f",
+      "power": 3,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "actor": "f",
+      "spell": 501288,
+      "target": "e2"
+    },
+    {
+      "action": "assert",
+      "actor": "f",
+      "metric": "spell_damage_count",
+      "spell": 501288,
+      "target": "e2",
+      "equals": 1,
+      "within_ms": 4000
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
+      "action": "set_power",
+      "actor": "f",
+      "power": 3,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "actor": "f",
+      "spell": 501288,
+      "target": "e2"
+    },
+    {
+      "action": "assert",
+      "actor": "f",
+      "metric": "spell_damage_count",
+      "spell": 501288,
+      "target": "e2",
+      "equals": 2,
+      "within_ms": 4000
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
+      "action": "set_power",
+      "actor": "f",
+      "power": 3,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "actor": "f",
+      "spell": 501288,
+      "target": "e2"
+    },
+    {
+      "action": "assert",
+      "actor": "f",
+      "metric": "spell_damage_count",
+      "spell": 501288,
+      "target": "e2",
+      "equals": 3,
+      "within_ms": 4000
+    },
+    {
+      "action": "wait",
+      "ms": 200
+    },
+    {
+      "action": "set_power",
+      "actor": "f",
+      "power": 3,
+      "value": 100
+    },
+    {
+      "action": "set_aura",
+      "actor": "f",
+      "spell": 800058,
+      "stacks": 2
+    },
+    {
+      "action": "cast",
+      "actor": "f",
+      "spell": 501321,
+      "target": "e2"
+    },
+    {
+      "action": "assert",
+      "actor": "f",
+      "metric": "spell_damage_count",
+      "spell": 501321,
+      "target": "e2",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "wait",
+      "ms": 1700
+    },
+    {
+      "action": "set_power",
+      "actor": "f",
+      "power": 3,
+      "value": 100
+    },
+    {
+      "action": "set_aura",
+      "actor": "f",
+      "spell": 800058,
+      "stacks": 2
+    },
+    {
+      "action": "cast",
+      "actor": "f",
+      "spell": 501321,
+      "target": "e2"
+    },
+    {
+      "action": "assert",
+      "actor": "f",
+      "metric": "spell_damage_count",
+      "spell": 501321,
+      "target": "e2",
+      "equals": 2,
+      "within_ms": 3000
+    },
+    {
+      "action": "wait",
+      "ms": 1700
+    },
+    {
+      "action": "set_power",
+      "actor": "f",
+      "power": 3,
+      "value": 100
+    },
+    {
+      "action": "set_aura",
+      "actor": "f",
+      "spell": 800058,
+      "stacks": 2
+    },
+    {
+      "action": "cast",
+      "actor": "f",
+      "spell": 501321,
+      "target": "e2"
+    },
+    {
+      "action": "assert",
+      "actor": "f",
+      "metric": "spell_damage_count",
+      "spell": 501321,
+      "target": "e2",
+      "equals": 3,
+      "within_ms": 3000
+    },
+    {
+      "action": "wait",
+      "ms": 1700
+    },
+    {
+      "action": "assert",
+      "actor": "f",
+      "metric": "spell_damage_count",
+      "spell": 501288,
+      "target": "e2",
+      "critical": false,
+      "resisted": false,
+      "min": 1,
+      "label": "with Felblade: at least one plain Fel Fireball hit landed"
+    },
+    {
+      "action": "assert",
+      "actor": "f",
+      "metric": "spell_damage_min",
+      "spell": 501288,
+      "target": "e2",
+      "critical": false,
+      "resisted": false,
+      "min": 3324,
+      "max": 3358,
+      "label": "with Felblade: smallest plain Fel Fireball hit"
+    },
+    {
+      "action": "assert",
+      "actor": "f",
+      "metric": "spell_damage_max",
+      "spell": 501288,
+      "target": "e2",
+      "critical": false,
+      "resisted": false,
+      "min": 3324,
+      "max": 3358,
+      "label": "with Felblade: largest plain Fel Fireball hit"
+    },
+    {
+      "action": "assert",
+      "actor": "f",
+      "metric": "spell_damage_count",
+      "spell": 501321,
+      "target": "e2",
+      "critical": false,
+      "resisted": false,
+      "min": 1,
+      "label": "with Felblade: at least one plain Sargeron Smite hit landed"
+    },
+    {
+      "action": "assert",
+      "actor": "f",
+      "metric": "spell_damage_min",
+      "spell": 501321,
+      "target": "e2",
+      "critical": false,
+      "resisted": false,
+      "min": 1798,
+      "max": 1836,
+      "label": "with Felblade: smallest plain Sargeron Smite hit"
+    },
+    {
+      "action": "assert",
+      "actor": "f",
+      "metric": "spell_damage_max",
+      "spell": 501321,
+      "target": "e2",
+      "critical": false,
+      "resisted": false,
+      "min": 1798,
+      "max": 1836,
+      "label": "with Felblade: largest plain Sargeron Smite hit"
+    }
+  ]
+}

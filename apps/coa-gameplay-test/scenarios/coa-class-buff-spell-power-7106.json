@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "CoA class buffs: spell power buffs from different classes do not stack (COA-7106)",
-  "contract": "Witching Edict 707684, Whispers of C'thun 572791 and Devotion of Radiance 575040 all grant spell power and form one exclusive category: each new one replaces the previous one on the target.",
+  "contract": "Witching Edict 707684 (+25), Whispers of C'thun 572791 (+37) and Devotion of Radiance 575040 (+28) all grant spell power (Spell.dbc SPELL_AURA_ASCENSION_MOD_SPELL_POWER_FLAT, BasePoints + 1) and form one category, spell_group 2110012 with stack rule 5 (SPELL_GROUP_STACK_RULE_EXCLUSIVE_STRONGEST). Owner ruling, 2026-12-15 (#15288, ADR 1709): a stronger buff replaces the one on the target and a weaker one is refused. So Whispers of C'thun replaces Witching Edict, and Devotion of Radiance is refused while Whispers of C'thun stays; neither pair stacks.",
   "timeout_ms": 30000,
   "players": [
     { "id": "target", "race": 1, "class": 1, "level": 60 }
@@ -16,10 +16,10 @@
       "metric": "aura", "spell": 572791, "equals": 1, "within_ms": 2000 },
     { "action": "assert", "label": "it replaces Witching Edict", "actor": "target",
       "metric": "aura", "spell": 707684, "equals": 0 },
-    { "action": "set_aura", "actor": "target", "spell": 575040, "stacks": 1 },
-    { "action": "assert", "label": "Devotion of Radiance is applied", "actor": "target",
-      "metric": "aura", "spell": 575040, "equals": 1, "within_ms": 2000 },
-    { "action": "assert", "label": "it replaces Whispers of C'thun", "actor": "target",
-      "metric": "aura", "spell": 572791, "equals": 0 }
+    { "action": "set_aura", "actor": "target", "spell": 575040, "stacks": 1, "refusable": true },
+    { "action": "assert", "label": "the weaker Devotion of Radiance is refused", "actor": "target",
+      "metric": "aura", "spell": 575040, "equals": 0, "within_ms": 1000 },
+    { "action": "assert", "label": "the stronger Whispers of C'thun stays", "actor": "target",
+      "metric": "aura", "spell": 572791, "equals": 1 }
   ]
 }

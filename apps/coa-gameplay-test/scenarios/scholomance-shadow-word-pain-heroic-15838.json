@@ -1,0 +1,107 @@
+{
+  "schema": 1,
+  "name": "Shadow Word: Pain in classic Heroic dungeons is not the Halls of Stone version",
+  "contract": [
+    "Creatures of classic dungeons, such as the Risen Protector (10487) in Scholomance, cast Shadow Word: Pain",
+    "(15654). The difficulty table turned it into the Heroic Halls of Stone spell (59864, level 80) in every",
+    "Heroic dungeon (#15838). On Heroic the protector now applies 15654."
+  ],
+  "timeout_ms": 120000,
+  "location": {
+    "map": 0,
+    "x": -8914.0,
+    "y": -133.0,
+    "z": 80.6,
+    "o": 0.0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "melee_hit_rating": 10000
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "ascension_dungeon_difficulty_packet",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 289,
+      "x": 196.4,
+      "y": 127.1,
+      "z": 134.9,
+      "o": 0.0,
+      "ignore_access": true
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: p is in a Heroic Scholomance",
+      "actor": "p",
+      "metric": "map_difficulty",
+      "equals": 1,
+      "within_ms": 15000
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_health",
+      "actor": "p",
+      "value": 100000000,
+      "maximum": 100000000
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "as": "protector",
+      "entry": 10487,
+      "distance": 2
+    },
+    {
+      "action": "assert",
+      "label": "Shadow Word: Pain keeps its own spell on Heroic",
+      "actor": "p",
+      "metric": "spell_id_for_difficulty",
+      "spell": 15654,
+      "target": "protector",
+      "equals": 15654
+    },
+    {
+      "action": "attack",
+      "actor": "p",
+      "target": "protector"
+    },
+    {
+      "action": "assert",
+      "label": "The Risen Protector casts Shadow Word: Pain on p",
+      "actor": "p",
+      "metric": "aura",
+      "spell": 15654,
+      "equals": 1,
+      "within_ms": 30000
+    },
+    {
+      "action": "assert",
+      "label": "p does not get the Halls of Stone version",
+      "actor": "p",
+      "metric": "aura",
+      "spell": 59864,
+      "equals": 0
+    }
+  ]
+}

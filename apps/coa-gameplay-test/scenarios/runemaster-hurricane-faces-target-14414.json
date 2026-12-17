@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "name": "Runemaster Hurricane leaves the player facing the target (#14414)",
+  "contract": [
+    "#14414: after Hurricane (645435) the Runemaster often stood with its back to the target. Expected (the report): the player faces the target after each strike and after the last one.",
+    "StrikeHurricane (AscensionRunemasterHurricane.cpp) blinks the player to a point 1.5 yd around the target at (facing + n * 72 degrees) for strike n. It teleported with the pre-strike orientation, and the SetFacingToObject that followed turned the player from the position it was leaving. A strike inside the aura tick runs during Player::Update, so Player::TeleportTo stores the destination with that old orientation and the teleport ack lands the player with it. The player kept the cast-time facing o through all five strikes: strike 0 lands at o, straight behind the target, so the target sits 180 degrees from the facing; the last strike lands at o + 288 and leaves the target 108 degrees off, outside the 180 degree frontal arc.",
+    "The landing teleport now carries the direction from the landing point to the target, and SetFacingToObject only turns a player whose strike found no valid landing. The ring angle no longer reads the player's facing: the cast stores the cast-time facing o in an aura script value and strike n lands at o + n * 72 degrees, so the five strikes still land on five different sides of the target (#7745). Read per strike, the turned facing would have folded the ring onto three points (o, o + 252, o + 216, o + 252, o).",
+    "Northshire, open ground (the #7717 spot), facing +x with the dummy 5 yd along +x, so o = 0. After strike 0 and after the aura ends, target_facing_offset to the dummy is at most 5 degrees (broken: 180 and 108). The dummy stands at start + (5, 0) (the harness adds the creature distance to X). The final landing is the strike 4 ring point at o + 288 degrees: start + (5 + 1.5 cos 288, 1.5 sin 288) = start + (5.46, -1.43) yd, 1.5 yd from the dummy. A ring read from the turned facing would end at o: start + (6.5, 0). Strike 0 is read within 250 ms of the cast, before the first 500 ms tick.",
+    "The harness acknowledges the near teleport itself (CompleteTransfer sends MSG_MOVE_TELEPORT_ACK), as a client does; the orientation it lands with is the one the server stored, so the server-side facing is what this scenario proves. The facing the game client renders is a separate real-session check."
+  ],
+  "timeout_ms": 120000,
+  "location": {"map": 0, "x": -8949.95, "y": -132.493, "z": 83.5312, "o": 0},
+  "players": [
+    {"id": "rm", "race": 1, "class": 32, "level": 60, "melee_hit_rating": 10000, "expertise_rating": 10000}
+  ],
+  "creatures": [
+    {"id": "dummy", "owner": "rm", "entry": 36, "level": 60, "health": 1000000, "distance": 5}
+  ],
+  "steps": [
+    {"action": "wait", "label": "Let spawn AI, level scaling and the login patch stream settle", "ms": 7000},
+    {"action": "learn", "actor": "rm", "spell": 197},
+    {"action": "add_item", "actor": "rm", "item": 12784},
+    {"action": "equip", "label": "Hurricane requires a main-hand weapon", "actor": "rm", "item": 12784, "slot": 15},
+    {"action": "learn", "actor": "rm", "spell": 645435},
+    {
+      "action": "assert", "label": "CONTROL: the Runemaster starts facing the dummy",
+      "actor": "rm", "metric": "target_facing_offset", "target": "dummy", "max": 5
+    },
+    {"action": "snapshot", "actor": "rm", "metric": "position_x", "save_as": "start_x"},
+    {"action": "snapshot", "actor": "rm", "metric": "position_y", "save_as": "start_y"},
+    {"action": "cast", "label": "Start the ability facing the dummy", "actor": "rm", "spell": 645435, "target": "dummy"},
+    {
+      "action": "assert", "label": "DISCRIMINATING: after the first strike lands behind the dummy, the Runemaster faces it",
+      "actor": "rm", "metric": "target_facing_offset", "target": "dummy", "max": 5, "within_ms": 250
+    },
+    {
+      "action": "assert", "label": "SETUP: the first strike blinked the Runemaster onto the 1.5 yd ring",
+      "actor": "rm", "metric": "distance", "target": "dummy", "min": 1.4, "max": 1.6
+    },
+    {"action": "assert", "label": "the ability ends on its own", "actor": "rm", "metric": "aura", "spell": 645435, "equals": 0, "within_ms": 12000},
+    {"action": "assert", "label": "the ability still lands strikes", "actor": "rm", "metric": "spell_damage_count", "spell": 645437, "target": "dummy", "min": 1},
+    {"action": "assert", "label": "still on map 0", "actor": "rm", "metric": "map_id", "equals": 0},
+    {
+      "action": "assert", "label": "DISCRIMINATING: after the last strike the Runemaster faces the dummy",
+      "actor": "rm", "metric": "target_facing_offset", "target": "dummy", "max": 5
+    },
+    {
+      "action": "assert", "label": "the last strike landed on the 1.5 yd ring",
+      "actor": "rm", "metric": "distance", "target": "dummy", "min": 1.4, "max": 1.6
+    },
+    {
+      "action": "assert", "label": "RING: strike 4 lands on the fifth ring side, o + 288: x = start + 5.46",
+      "actor": "rm", "metric": "position_x", "relative_to": "start_x", "min": 5.26, "max": 5.66
+    },
+    {
+      "action": "assert", "label": "RING: strike 4 lands on the fifth ring side, o + 288: y = start - 1.43",
+      "actor": "rm", "metric": "position_y", "relative_to": "start_y", "min": -1.63, "max": -1.23
+    }
+  ]
+}

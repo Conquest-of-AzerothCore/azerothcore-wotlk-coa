@@ -18,7 +18,8 @@ INTELLECT_SUBGROUP_FLOOR = 2110710
 LEFT_ALONE_GROUPS = frozenset({INTELLECT_GROUP})
 FIRST_NEW_CATEGORY = 2113001
 EXCLUSIVE = 1
-RULE_OUTCOMES = {1: 'exclusive', 2: 'per_caster', 3: 'same_effect', 4: 'highest'}
+EXCLUSIVE_STRONGEST = 5
+RULE_OUTCOMES = {1: 'exclusive', 2: 'per_caster', 3: 'same_effect', 4: 'highest', 5: 'strongest'}
 INTELLECT_ONLY = frozenset({'stat:3'})
 
 CLASS_FAMILIES = range(18, 39)
@@ -431,7 +432,7 @@ def apply_plan(groups, plan):
     descriptions = dict(groups.descriptions)
     for group_id, spells in plan.members.items():
         members[group_id] = members.get(group_id, set()) | spells
-        rules.setdefault(group_id, EXCLUSIVE)
+        rules.setdefault(group_id, EXCLUSIVE if group_id in plan.auras else EXCLUSIVE_STRONGEST)
         kind = 'auras' if group_id in plan.auras else 'support buffs' if group_id in plan.support else 'buffs'
         descriptions.setdefault(group_id, f'CoA class {kind}: {_signature_label(plan.categories[group_id])}')
     for group_id, spells in plan.intellect_subgroups.items():

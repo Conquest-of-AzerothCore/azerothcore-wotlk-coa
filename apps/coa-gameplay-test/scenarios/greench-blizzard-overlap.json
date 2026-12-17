@@ -1,0 +1,210 @@
+{
+  "schema": 1,
+  "name": "Winter Veil Greench: a player standing in several Blizzard zones takes one tick a second",
+  "contract": "Pitho 12-15: a Blizzard (9426016) deals 20% of max health per tick, once a second, however many of the Greench's zones a player stands in. Three players stand together, so the zones dropped under them overlap: each player carries one Blizzard, takes one tick a second and is still alive after three seconds, instead of one tick per zone (three zones killed a 1,000,000-health player in two seconds).",
+  "timeout_ms": 60000,
+  "location": {
+    "map": 1,
+    "x": 6753.0,
+    "y": -3047.6,
+    "z": 572.4,
+    "o": 0.0
+  },
+  "players": [
+    {
+      "id": "p1",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "p2",
+      "race": 2,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "p3",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "console",
+      "command": ".greench tune melee 0",
+      "restore": ".greench tune melee 100"
+    },
+    {
+      "action": "console",
+      "command": ".greench tune minplayers 1",
+      "restore": ".greench tune minplayers 0"
+    },
+    {
+      "action": "console",
+      "command": ".greench tune spells 100"
+    },
+    {
+      "action": "summon",
+      "actor": "p1",
+      "as": "greench",
+      "entry": 9426000,
+      "distance": 6,
+      "unowned": true
+    },
+    {
+      "action": "set_health",
+      "actor": "p1",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_health",
+      "actor": "p2",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "set_health",
+      "actor": "p3",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "wait",
+      "label": "Let the Greench board his sleigh on his first update",
+      "ms": 500
+    },
+    {
+      "action": "encounter_start",
+      "actor": "p1",
+      "boss_entry": 9426000
+    },
+    {
+      "action": "console",
+      "command": ".greench pull"
+    },
+    {
+      "action": "assert",
+      "actor": "greench",
+      "label": "CONTROL: ten seconds after Greatfather Winter's call the Greench pulls the raid in",
+      "metric": "combat",
+      "equals": 1,
+      "within_ms": 15000
+    },
+    {
+      "action": "assert",
+      "actor": "p2",
+      "label": "CONTROL: the Greench drops several Blizzards on the players standing together",
+      "metric": "dynamic_object_count",
+      "spell": 9426016,
+      "caster": "greench",
+      "min": 2,
+      "within_ms": 15000
+    },
+    {
+      "action": "wait",
+      "label": "Let the zones pick up the players under them",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "actor": "p2",
+      "label": "DISCRIMINATING: a player under several overlapping zones carries one Blizzard, not one per zone",
+      "metric": "timeline_count",
+      "event": "aura_applied",
+      "spell": 9426016,
+      "target_actors": [
+        "p2"
+      ],
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "actor": "p1",
+      "label": "DISCRIMINATING: a player under several overlapping zones carries one Blizzard, not one per zone",
+      "metric": "timeline_count",
+      "event": "aura_applied",
+      "spell": 9426016,
+      "target_actors": [
+        "p1"
+      ],
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "actor": "p3",
+      "label": "DISCRIMINATING: a player under several overlapping zones carries one Blizzard, not one per zone",
+      "metric": "timeline_count",
+      "event": "aura_applied",
+      "spell": 9426016,
+      "target_actors": [
+        "p3"
+      ],
+      "equals": 1
+    },
+    {
+      "action": "wait",
+      "label": "Stand in the overlapping zones for three ticks",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "actor": "p2",
+      "label": "DISCRIMINATING: three seconds in the overlapping zones cost three ticks of 20%, so the player is still alive",
+      "metric": "alive",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "actor": "p1",
+      "label": "DISCRIMINATING: three seconds in the overlapping zones cost three ticks of 20%, so the player is still alive",
+      "metric": "alive",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "actor": "p3",
+      "label": "DISCRIMINATING: three seconds in the overlapping zones cost three ticks of 20%, so the player is still alive",
+      "metric": "alive",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "actor": "p2",
+      "label": "DISCRIMINATING: the player took one tick a second, not one per zone",
+      "metric": "spell_damage_count",
+      "spell": 9426016,
+      "caster": "greench",
+      "periodic": true,
+      "target": "p2",
+      "min": 2,
+      "max": 4
+    },
+    {
+      "action": "assert",
+      "actor": "p1",
+      "label": "DISCRIMINATING: the player took one tick a second, not one per zone",
+      "metric": "spell_damage_count",
+      "spell": 9426016,
+      "caster": "greench",
+      "periodic": true,
+      "target": "p1",
+      "min": 2,
+      "max": 4
+    },
+    {
+      "action": "assert",
+      "actor": "p3",
+      "label": "DISCRIMINATING: the player took one tick a second, not one per zone",
+      "metric": "spell_damage_count",
+      "spell": 9426016,
+      "caster": "greench",
+      "periodic": true,
+      "target": "p3",
+      "min": 2,
+      "max": 4
+    }
+  ]
+}

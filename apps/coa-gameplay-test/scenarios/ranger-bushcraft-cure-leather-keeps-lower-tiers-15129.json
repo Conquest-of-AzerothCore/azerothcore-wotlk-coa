@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "name": "Bushcraft Cure Leather tiers stay learned independently (#15129, #15736)",
+  "contract": "SpellRank.dbc erroneously chained Cure Light/Medium/Heavy/Thick/Rugged/Knothide/Borean Leather (804790-804796) under first spell 804790, causing learning a higher tier to deactivate and unlearn lower tiers and causing trainers to report lower tiers as already known. Skipping chain 804790 keeps all tiers active in both server and client spellbooks so 804790 remains usable to craft Crude Leather (2000155) from Light Leather (2318) after learning 804791 and 804792, while a second Ranger holding 804791 still sees 804790 offered in the Book of Ascension.",
+  "timeout_ms": 60000,
+  "players": [
+    { "id": "ranger", "race": 1, "class": 21, "level": 50 },
+    { "id": "reverse", "race": 1, "class": 21, "level": 50 }
+  ],
+  "creatures": [
+    { "id": "book", "owner": "reverse", "entry": 75115, "distance": 2, "faction": 35 }
+  ],
+  "steps": [
+    { "action": "wait", "label": "settle login", "ms": 3000 },
+    { "action": "add_item", "actor": "ranger", "item": 2318, "count": 2 },
+
+    { "action": "learn", "actor": "ranger", "spell": 804790 },
+    { "action": "assert", "actor": "ranger", "metric": "knows_spell", "spell": 804790, "equals": 1 },
+    { "action": "learn", "actor": "ranger", "spell": 804791 },
+    { "action": "learn", "actor": "ranger", "spell": 804792 },
+
+    { "action": "assert", "label": "DISCRIMINATING: Cure Light Leather stays known server-side", "actor": "ranger", "metric": "knows_spell", "spell": 804790, "equals": 1 },
+    { "action": "assert", "label": "DISCRIMINATING: Cure Light Leather stays known client-side", "actor": "ranger", "metric": "client_knows_spell", "spell": 804790, "equals": 1 },
+    { "action": "assert", "label": "Cure Medium Leather stays known", "actor": "ranger", "metric": "knows_spell", "spell": 804791, "equals": 1 },
+    { "action": "assert", "label": "Cure Heavy Leather stays known", "actor": "ranger", "metric": "knows_spell", "spell": 804792, "equals": 1 },
+
+    { "action": "cast", "label": "Craft Crude Leather via Cure Light Leather after learning higher tiers", "actor": "ranger", "spell": 804790 },
+    { "action": "assert", "actor": "ranger", "metric": "cast_failure", "spell": 804790, "equals": 0 },
+    { "action": "assert", "actor": "ranger", "metric": "item_count", "item": 2000155, "min": 1, "within_ms": 3000 },
+
+    { "action": "learn", "actor": "reverse", "spell": 804791 },
+    { "action": "gossip_hello", "actor": "reverse", "target": "book" },
+    { "action": "assert", "actor": "reverse", "metric": "trainer_list_packets", "equals": 1, "within_ms": 2000 },
+    { "action": "assert", "label": "Cure Light Leather remains purchasable even after Cure Medium Leather", "actor": "reverse", "metric": "trainer_window_state", "spell": 804790, "equals": 0 }
+  ]
+}

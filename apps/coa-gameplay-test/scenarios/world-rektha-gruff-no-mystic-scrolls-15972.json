@@ -1,0 +1,95 @@
+{
+  "schema": 1,
+  "name": "Rektha Gruff no longer opens a Mystic Scroll vendor shop (#15972)",
+  "contract": "#15972 reported that Rektha Gruff (449290) in Tanaris sold Mystic Scrolls on CoA. rev_20261216_15332_coa_vanity_set_caches_and_vendor_batch3.sql clears her npc_vendor rows and UNIT_NPC_FLAG_VENDOR bit. Expected: querying Rektha Gruff's inventory sends no vendor list, while control Tanaris vendor Importer Sprocketspring (41676) still sends his vendor list.",
+  "timeout_ms": 60000,
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 12,
+      "level": 60
+    }
+  ],
+  "creatures": [
+    {
+      "id": "rektha",
+      "owner": "p",
+      "entry": 449290,
+      "faction": 35,
+      "level": 42,
+      "distance": 2
+    },
+    {
+      "id": "sprocketspring",
+      "owner": "p",
+      "entry": 41676,
+      "faction": 35,
+      "level": 60,
+      "distance": 3
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "client_packet",
+      "label": "Ask Rektha Gruff for her vendor list",
+      "actor": "p",
+      "opcode": 414,
+      "fields": [
+        {
+          "actor_guid": "rektha"
+        }
+      ],
+      "consumed": false
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Rektha Gruff sends no vendor list packet",
+      "actor": "p",
+      "metric": "vendor_list_packets",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Rektha Gruff exposes no vendor items",
+      "actor": "p",
+      "metric": "vendor_items",
+      "equals": 0
+    },
+    {
+      "action": "client_packet",
+      "label": "Ask control Tanaris vendor Importer Sprocketspring for his wares",
+      "actor": "p",
+      "opcode": 414,
+      "fields": [
+        {
+          "actor_guid": "sprocketspring"
+        }
+      ],
+      "consumed": false
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Importer Sprocketspring still opens his shop",
+      "actor": "p",
+      "metric": "vendor_list_packets",
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Importer Sprocketspring lists his wares",
+      "actor": "p",
+      "metric": "vendor_items",
+      "min": 1
+    }
+  ]
+}

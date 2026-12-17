@@ -1,3 +1,4 @@
+import re
 import struct
 import tempfile
 import unittest
@@ -29,6 +30,15 @@ def cooldown(spell_id, family, *effects):
 
 def groups(members, rules=None):
     return Groups({key: set(value) for key, value in members.items()}, dict(rules or {}), {})
+
+
+LOCAL_PAIR_GROUP_CEILING = 2000000
+STRONGEST_RULE_MIGRATION = 'rev_20261216_15288_coa_class_buff_categories_strongest.sql'
+STRONGEST_RULE_GROUPS = {1039, 1040, 1041, 1042, 1043, 1044, 1116, 2110001, 2110002, 2110003, 2110004, 2110005, 2110006,
+                         2110012, 2113001, 2113004, 2113005, 2113008, 2113009, 2113013, 2113014}
+ALWAYS_ON_AURA_CATEGORIES = {2113002, 2113003, 2113006, 2113007, 2113010, 2113011, 2113012, 2113015}
+ONE_PER_CASTER_MIGRATION = 'rev_20261216_15288_coa_class_buff_one_per_caster_families.sql'
+ONE_PER_CASTER_GROUPS = {1135, 1136, 1138, 1154, 1160, 1171, 1210, 103955}
 
 
 class SignatureTests(unittest.TestCase):
@@ -121,10 +131,11 @@ class StackRuleTests(unittest.TestCase):
         self.assertEqual('family', model.pair_outcome(buff(1, 20), buff(2, 20), groups({}), {}))
 
     def test_rule_names(self):
-        state = groups({10: {1, 2}, 11: {3, 4}, 12: {5, 6}}, {10: 2, 11: 3, 12: 4})
+        state = groups({10: {1, 2}, 11: {3, 4}, 12: {5, 6}, 13: {7, 8}}, {10: 2, 11: 3, 12: 4, 13: 5})
         self.assertEqual('per_caster', model.pair_outcome(buff(1, 20), buff(2, 21), state, {}))
         self.assertEqual('same_effect', model.pair_outcome(buff(3, 20), buff(4, 21), state, {}))
         self.assertEqual('highest', model.pair_outcome(buff(5, 20), buff(6, 21), state, {}))
+        self.assertEqual('strongest', model.pair_outcome(buff(7, 20), buff(8, 21), state, {}))
 
 
 class PlanTests(unittest.TestCase):
@@ -353,7 +364,7 @@ class PlanTests(unittest.TestCase):
         crit = aura('SPELL_AURA_MOD_CRIT_PCT')
         after = model.apply_plan(self.existing(), self.plan([support_buff(12, 27, crit), support_buff(13, 18, crit)]))
         self.assertEqual('CoA class support buffs: crit:SPELL_AURA_MOD_CRIT_PCT', after.descriptions[2113001])
-        self.assertEqual(1, after.rules[2113001])
+        self.assertEqual(model.EXCLUSIVE_STRONGEST, after.rules[2113001])
 
     def test_apply_plan_names_aura_categories(self):
         crit = aura('SPELL_AURA_MOD_CRIT_PCT')
@@ -361,7 +372,8 @@ class PlanTests(unittest.TestCase):
         after = model.apply_plan(self.existing(), self.plan(buffs))
         self.assertTrue(after.descriptions[2113001].startswith('CoA class buffs: '))
         self.assertTrue(after.descriptions[2113002].startswith('CoA class auras: '))
-        self.assertEqual(1, after.rules[2113002])
+        self.assertEqual(model.EXCLUSIVE_STRONGEST, after.rules[2113001])
+        self.assertEqual(model.EXCLUSIVE, after.rules[2113002])
 
     def test_apply_plan_adds_members_and_rules(self):
         buffs = [buff(10, 19, aura('SPELL_AURA_MOD_RESISTANCE', 4)), buff(11, 22, aura('SPELL_AURA_MOD_RESISTANCE', 4)),
@@ -369,7 +381,7 @@ class PlanTests(unittest.TestCase):
         state = self.existing()
         after = model.apply_plan(state, self.plan(buffs))
         self.assertEqual({10, 11}, after.members[2113001])
-        self.assertEqual(1, after.rules[2113001])
+        self.assertEqual(model.EXCLUSIVE_STRONGEST, after.rules[2113001])
         self.assertEqual('CoA class buffs: resistance:4', after.descriptions[2113001])
         self.assertIn(-2110714, after.members[1083])
         self.assertEqual({40}, after.members[2110714])
@@ -565,12 +577,33 @@ class PendingFileTests(unittest.TestCase):
 
     def test_committed_class_buff_migrations_sort_last(self):
         pending = model.ROOT / 'data' / 'sql' / 'updates' / 'pending_db_world'
-        for name in ('rev_20261122_01_coa_class_buff_cross_class_categories.sql',
-                     'rev_20261122_02_coa_class_buff_greater_pairs.sql'):
+        for name in ('rev_20261122_02_coa_class_buff_greater_pairs.sql',
+                     STRONGEST_RULE_MIGRATION):
             with self.subTest(name=name):
-                groups = model.migration_groups(pending / name)
+                groups = {group for group in model.migration_groups(pending / name) if group > LOCAL_PAIR_GROUP_CEILING}
                 self.assertTrue({2110001, 2113001} <= groups or {2106090, 2106096} <= groups)
                 self.assertEqual([], model.files_after_migration(pending, name, groups))
+
+    def test_strongest_rule_covers_timed_categories_and_pair_groups_only(self):
+        path = model.ROOT / 'data' / 'sql' / 'updates' / 'pending_db_world' / STRONGEST_RULE_MIGRATION
+        rows = re.findall(r'^\((\d+), (\d+), ', path.read_text(encoding='utf-8'), re.MULTILINE)
+        rules = {int(group): int(rule) for group, rule in rows}
+        self.assertEqual({model.EXCLUSIVE_STRONGEST}, set(rules.values()))
+        self.assertEqual(STRONGEST_RULE_GROUPS, set(rules))
+        self.assertEqual(set(), set(rules) & ALWAYS_ON_AURA_CATEGORIES)
+
+    def test_one_per_caster_subgroups_hang_under_their_rule_two_groups_only(self):
+        pending = model.ROOT / 'data' / 'sql' / 'updates' / 'pending_db_world'
+        text = (pending / ONE_PER_CASTER_MIGRATION).read_text(encoding='utf-8')
+        members = re.findall(r'^\((\d+), (\d+)\)', text, re.MULTILINE)
+        links = re.findall(r'^\((\d+), -(\d+)\)', text, re.MULTILINE)
+        subgroups = {int(group) for group, _ in members}
+        self.assertEqual(subgroups, {int(subgroup) for _, subgroup in links})
+        self.assertEqual(ONE_PER_CASTER_GROUPS, {int(parent) for parent, _ in links})
+        self.assertEqual(len(links), len({int(subgroup) for _, subgroup in links}))
+        self.assertTrue(all(subgroup > LOCAL_PAIR_GROUP_CEILING for subgroup in subgroups))
+        self.assertEqual(set(), subgroups & set(model.migration_groups(pending / STRONGEST_RULE_MIGRATION)))
+        self.assertEqual([], model.files_after_migration(pending, ONE_PER_CASTER_MIGRATION, subgroups))
 
     def test_unapplied_pending_world_file_reported(self):
         with tempfile.TemporaryDirectory() as folder:
@@ -678,7 +711,7 @@ class OutputTests(unittest.TestCase):
         self.assertIn('INSERT INTO `spell_group` (`id`, `spell_id`) VALUES', lines)
         self.assertIn('INSERT INTO `spell_group_stack_rules` (`group_id`, `stack_rule`, `description`) VALUES', lines)
         self.assertIn('(1083, 4, \'Intellect, \\\'highest\\\'\'),', lines)
-        self.assertIn("(2113001, 1, 'CoA class buffs: resistance:4');", lines)
+        self.assertIn("(2113001, 5, 'CoA class buffs: resistance:4');", lines)
         member_rows = [line for line in lines if line.startswith('(') and "'" not in line]
         self.assertEqual(['(1083, -2110711),', '(1083, -2110710),', '(2110001, 20),', '(2110001, 21),',
                           '(2110001, 300857),', '(2110711, 40),', '(2113001, 30),', '(2113001, 31);'], member_rows)

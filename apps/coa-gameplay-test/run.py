@@ -184,7 +184,7 @@ METRICS = TIMELINE_METRICS | EVENT_TIME_METRICS | SPELL_DAMAGE_METRICS | SPELL_H
     'cast_speed_multiplier', 'spell_crit_chance', 'spell_power_cost', 'skill_line_for_spell', 'spell_damage_done', 'melee_damage_done',
     'who_count', 'who_class', 'friend_status', 'friend_area', 'friend_notices',
     'player_name', 'name_lookup', 'loot_count', 'loot_entry', 'loot_received',
-    'loot_offered_item_count', 'loot_unlooted_count', 'loot_source_entry', 'fishing_event_armed',
+    'loot_offered_item_count', 'loot_unlooted_count', 'loot_source_entry', 'skinning_loot_chance', 'fishing_event_armed',
     'fishing_event_misses', 'corpse_loot_template', 'corpse_loot_min_gold', 'corpse_loot_max_gold',
     'loot_gold', 'loot_bloodforged', 'loot_required_level', 'loot_item_level', 'loot_base_entry', 'loot_item_armor',
     'carried_item_level', 'carried_item_required_level', 'carried_item_armor', 'carried_item_scaling_level',
@@ -216,7 +216,7 @@ METRICS = TIMELINE_METRICS | EVENT_TIME_METRICS | SPELL_DAMAGE_METRICS | SPELL_H
     'attack_timer_ms',
     'attack_time_ms', 'pet_attack_time_ms', 'run_speed_rate', 'flight_speed_rate', 'display_id', 'target_entry', 'mount_display_id',
     'display_of_creature',
-    'vehicle_base_entry', 'can_fly',
+    'vehicle_base_entry', 'vehicle_passengers', 'can_fly',
     'aura_amplitude_ms', 'melee_crit_chance', 'melee_crit_chance_refreshed', 'dodge_chance', 'parry_chance',
     'expertise', 'combat_rating',
     'spell_modifier', 'spell_cast_time_ms', 'client_cast_time_ms', 'client_attributes', 'client_spell_targets', 'spell_start_unit_target', 'spell_max_range', 'spell_ignores_los', 'spell_max_stacks', 'spell_healing_done',
@@ -245,8 +245,8 @@ METRICS = TIMELINE_METRICS | EVENT_TIME_METRICS | SPELL_DAMAGE_METRICS | SPELL_H
     'owned_creature_avoided_count',
     'owned_creature_heal_count', 'owned_creature_heal_total', 'owned_creature_effective_heal_total',
     'pet_run_speed_rate',
-    'distance', 'spawn_active', 'spawn_display', 'threat', 'threat_per_damage',
-    'spell_proc_count', 'spell_proc_chance', 'spell_proc_cooldown_ms', 'aura_proc_rate',
+    'distance', 'target_facing_offset', 'spawn_active', 'spawn_display', 'threat', 'threat_per_damage',
+    'spell_proc_count', 'spell_proc_chance', 'spell_proc_cooldown_ms', 'aura_proc_rate', 'aura_proc_pair_rate',
     'temporary_spell_replacement',
     'aura_apply_count',
     'spell_family_flags',
@@ -316,7 +316,8 @@ METRIC_FIELDS = {'actor', 'metric', 'notice', 'spell', 'power', 'field', 'mask',
                  'sheath_state', 'skill', 'amount', 'healing', 'absorb',
                  'cache', 'table', 'exclude', 'dungeon', 'source', 'opcode', 'from', 'slot', 'achievement', 'criteria', 'title',
                  'type_mask', 'hit_mask', 'spell_type_mask', 'items',
-                 'phase_mask', 'trigger_spell', 'trials', 'incoming', 'heal', 'quality', 'heroic',
+                 'phase_mask', 'trigger_spell', 'trials', 'incoming', 'heal', 'quality', 'heroic', 'attack_type',
+                 'other_spell', 'other_item', 'outcome',
                  'row', 'offset', 'skip_strings', 'from_end', 'x', 'y', 'min_required_level', 'max_required_level',
                  'flat_coefficient_modifier', 'dominant_stat', 'off_stat', 'below_armor_class', 'unwearable', 'tank_stats', 'reference', 'in_container', 'spells',
                  'inventory_type', 'min_level', 'max_level', 'min_home_distance', 'spawn', 'entries', 'dead', 'radius',
@@ -432,7 +433,7 @@ ACTIONS = {
     'gossip_select': ({'actor', 'option'}, {'actor', 'option', 'code', 'code_actor'}),
     'who': ({'actor'}, {'actor', 'target', 'race_mask', 'class_mask'}),
     'open_item': ({'actor', 'item'}, {'actor', 'item'}),
-    'collect_loot': ({'actor'}, {'actor', 'all'}),
+    'collect_loot': ({'actor'}, {'actor', 'all', 'target'}),
     'close_loot': ({'actor'}, {'actor'}),
     'set_money': ({'actor', 'value'}, {'actor', 'value'}),
     'set_honor': ({'actor', 'value'}, {'actor', 'value'}),
@@ -1173,6 +1174,9 @@ def validate(scenario, clock=REAL_CLOCK):
                 require(step['radius'] > 0, f'{where}: radius must be positive')
             if action == 'attack_nearby' and 'all' in step:
                 require(type(step['all']) is bool, f'{where}: all must be boolean')
+        if action == 'collect_loot' and 'target' in step:
+            require(step.get('all') is True and step['target'] in actor_ids - player_ids,
+                    f'{where}: collecting corpse loot requires all and a creature target')
         if action == 'collect_loot' and 'all' in step:
             require(type(step['all']) is bool, f'{where}: all must be a boolean')
         if action == 'lfg_join':
@@ -1695,7 +1699,7 @@ def validate(scenario, clock=REAL_CLOCK):
                     'spell_uses_armor', 'pet_aura_amount', 'pet_aura_amplitude_ms', 'spell_heal_absorb_total',
                     'spell_energize_count', 'spell_energize_total', 'spell_proc_count', 'spell_proc_chance',
                     'spell_proc_cooldown_ms',
-                    'aura_proc_rate',
+                    'aura_proc_rate', 'aura_proc_pair_rate',
                     'temporary_spell_replacement',
                     'cast_failure',
                     'trainer_window_state', 'trainer_window_ability', 'spellbook_superseded_for',
@@ -1778,7 +1782,13 @@ def validate(scenario, clock=REAL_CLOCK):
                 number(step.get('school_mask'), f'{where}.school_mask', 1, 127, True)
             elif metric in SPELL_DAMAGE_METRICS and 'school_mask' in step:
                 number(step['school_mask'], f'{where}.school_mask', 1, 127, True)
-            if metric == 'aura_proc_rate':
+            if metric == 'aura_proc_pair_rate':
+                number(step.get('other_spell'), f'{where}.other_spell', 1, 2**32 - 1, True)
+                if 'other_item' in step:
+                    number(step['other_item'], f'{where}.other_item', 1, 2**32 - 1, True)
+                require(step.get('outcome') in ('first', 'second', 'both', 'none'),
+                        f'{where}: outcome must be first, second, both or none')
+            if metric in ('aura_proc_rate', 'aura_proc_pair_rate'):
                 require('target' in step, f'{where}: {metric} metric needs target')
                 number(step.get('type_mask'), f'{where}.type_mask', 1, 2**32 - 1, True)
                 for key in ('trigger_spell', 'hit_mask', 'spell_type_mask', 'phase_mask'):
@@ -1786,10 +1796,14 @@ def validate(scenario, clock=REAL_CLOCK):
                         number(step[key], f'{where}.{key}', 0, 2**32 - 1, True)
                 if 'trials' in step:
                     number(step['trials'], f'{where}.trials', 1, 1000000, True)
+                if 'attack_type' in step:
+                    number(step['attack_type'], f'{where}.attack_type', 0, 2, True)
+                if 'item' in step:
+                    number(step['item'], f'{where}.item', 1, 2**32 - 1, True)
                 for key in ('incoming', 'heal'):
                     if key in step:
                         require(type(step[key]) is bool, f'{where}: {key} must be boolean')
-            if metric == 'distance':
+            if metric in {'distance', 'target_facing_offset'}:
                 require('target' in step, f'{where}: {metric} metric needs target')
             if metric == 'has_aura_state':
                 require('target' in step, f'{where}: {metric} metric needs target')
@@ -1837,6 +1851,9 @@ def validate(scenario, clock=REAL_CLOCK):
                           'carried_item_scaling_level', 'carried_item_stat', 'loot_offered_item_count',
                           'forced_loot_count', 'bank_item_count'}:
                 require('item' in step, f'{where}: metric needs item')
+            if metric == 'skinning_loot_chance':
+                number(step.get('entry'), f'{where}.entry', 1, 2**32 - 1, True)
+                number(step.get('item'), f'{where}.item', 1, 2**32 - 1, True)
             if metric == 'bank_item_count':
                 require(step['actor'] in player_ids, f'{where}: bank_item_count needs a player')
             if metric == 'item_count':
@@ -2145,7 +2162,7 @@ def validate(scenario, clock=REAL_CLOCK):
                           'who_count', 'who_class', 'friend_status', 'friend_area', 'friend_notices',
                           'loot_count', 'loot_entry', 'loot_required_level', 'loot_item_level', 'loot_received',
                           'loot_offered_item_count', 'loot_unlooted_count', 'loot_source_entry',
-                          'corpse_loot_template', 'corpse_loot_min_gold', 'corpse_loot_max_gold',
+                          'corpse_loot_template', 'corpse_loot_min_gold', 'corpse_loot_max_gold', 'skinning_loot_chance',
                           'fishing_event_armed', 'fishing_event_misses',
                           'quest_rewarded', 'has_achievement', 'achievement_criteria_progress',
                           'loot_base_entry', 'loot_item_armor',

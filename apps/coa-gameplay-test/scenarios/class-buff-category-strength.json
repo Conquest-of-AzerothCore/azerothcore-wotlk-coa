@@ -2,12 +2,13 @@
   "schema": 1,
   "name": "Class buffs: Honor and Rite of Power share the Strength category",
   "contract": [
-    "Honor 300856 (Guardian, class 18, SPELL_AURA_MOD_STAT Strength, base points 3: +4) and Rite of Power",
-    "578126 (Reaper, class 30, SPELL_AURA_MOD_STAT Strength, base points 19: +20) are two classes' Strength",
-    "buffs on one ally. Maintainer decision 2026-11-22: they form one Strength category. spell_group 2113014",
-    "(rule 1, SPELL_GROUP_STACK_RULE_EXCLUSIVE) holds both, and no lower shared group decides the pair.",
-    "Expected: on a grouped warrior ally Rite of Power replaces Honor, Strength rises by 20, not 24, and Honor",
-    "cast again replaces the stronger Rite of Power, because the rule is EXCLUSIVE, not EXCLUSIVE_HIGHEST."
+    "Honor 300856 (Guardian, class 18, SPELL_AURA_MOD_STAT Strength, base points 3: +4) and Rite of Power 578126",
+    "(Reaper, class 30, SPELL_AURA_MOD_STAT Strength, base points 19: +20) are two classes' Strength buffs on one",
+    "ally. Maintainer decision 2026-11-22: they form one Strength category. spell_group 2113014 holds both with",
+    "stack rule 5 (SPELL_GROUP_STACK_RULE_EXCLUSIVE_STRONGEST), and no lower shared group decides the pair. Owner",
+    "ruling, 2026-12-15 (#15288, ADR 1709): a weaker buff of a category is refused while the target holds a",
+    "stronger one. Expected: on a grouped warrior ally Rite of Power replaces Honor and Strength rises by 20, not",
+    "24; Honor cast again is refused with SPELL_FAILED_AURA_BOUNCED (9) and Rite of Power stays."
   ],
   "timeout_ms": 90000,
   "players": [
@@ -180,23 +181,40 @@
     },
     {
       "action": "assert",
-      "label": "SETUP: the ally carries Honor again",
-      "actor": "ally",
-      "metric": "aura",
+      "label": "DISCRIMINATING: the weaker Honor is refused with SPELL_FAILED_AURA_BOUNCED (9)",
+      "actor": "guardian",
+      "metric": "cast_failure",
       "spell": 300856,
-      "caster": "guardian",
-      "equals": 1,
+      "equals": 9,
       "within_ms": 2000
     },
     {
       "action": "assert",
-      "label": "DISCRIMINATING: the newest buff wins, so Honor replaced Rite of Power",
+      "label": "DISCRIMINATING: Honor is not on the ally",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 300856,
+      "caster": "guardian",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the stronger Rite of Power stays",
       "actor": "ally",
       "metric": "aura",
       "spell": 578126,
       "caster": "reaper",
-      "equals": 0,
-      "within_ms": 1000
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "Strength is still +20",
+      "actor": "ally",
+      "metric": "stat",
+      "relative_to": "alone",
+      "min": 19,
+      "max": 21,
+      "stat": 0
     }
   ]
 }

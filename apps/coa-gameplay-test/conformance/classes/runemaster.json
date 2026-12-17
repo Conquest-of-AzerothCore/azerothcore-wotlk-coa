@@ -4441,7 +4441,7 @@
       "variant": "missiles",
       "label_suffix": "missiles",
       "quote": "Hurl powerful elemental missiles at an enemy, dealing ${$807014m1+$807014ppl1+$SP*0.44} Elemental Damage every $t1 sec for $d.",
-      "trigger_spell": 800732,
+      "trigger_spell": 805794,
       "target": "dummy",
       "dummy_distance": 10,
       "weapon_set": "Glyphic",
@@ -4479,8 +4479,9 @@
       "wait_ms": 1500,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "Runic Obliteration 805742 is set on the caster as a precondition fixture in the after arm (the chance to get it is proven by 705560 proc_rate); the real Primordial Blast 800732 is then replaced by Runic Obliteration 805794 (aura 23 PERIODIC_TRIGGER_SPELL 807014 every 300 ms, DurationIndex 36), whose missile 807014 (Effect[0] SCHOOL_DAMAGE BasePoints 249 + DieSides 1 = 250, EffectRealPointsPerLevel 0.495 x (60 - BaseLevel 60) = 0, spell_bonus_data 0.44 per spell power) lands three times (three missiles, runemaster-runic-obliteration-native-replacement-6381); control arm: the same cast without 805742 is the plain Primordial Blast and casts no 807014. 823764 and 984954 on the caster in both arms. Expected 3 x 250 x the caster's done multiplier 1.110 (observed in p03, source untraced) = 832.5 at spell power 0.",
-      "cast_power": 1480
+      "observe_source": "Runic Obliteration 805742 is set on the caster as a precondition fixture in the after arm (the chance to get it is proven by 705560 proc_rate); the buff turns the Primordial Blast button into Runic Obliteration 805794 and the after arm casts 805794, the transformed button (owner ruling, 2026-12-15, Runemaster ADR 0011: a Primordial Blast request during the buff stays Primordial Blast). 805794 is aura 23 PERIODIC_TRIGGER_SPELL 807014 every 300 ms (DurationIndex 36), whose missile 807014 (Effect[0] SCHOOL_DAMAGE BasePoints 249 + DieSides 1 = 250, EffectRealPointsPerLevel 0.495 x (60 - BaseLevel 60) = 0, spell_bonus_data 0.44 per spell power) lands three times (three missiles, runemaster-runic-obliteration-native-replacement-6381); control arm: without 805742 the button is plain Primordial Blast and 805794 is refused (CasterAuraSpell 805742), so the before arm casts nothing (cast_in_before false) and reads no 807014. 823764 and 984954 on the caster in both arms. Expected 3 x 250 x the caster's done multiplier 1.110 (observed in p03, source untraced) = 832.5 at spell power 0.",
+      "cast_power": 1480,
+      "cast_in_before": false
     },
     {
       "spell": 805794,
@@ -4489,7 +4490,7 @@
       "variant": "missiles_sp",
       "label_suffix": "missiles_sp",
       "quote": "Hurl powerful elemental missiles at an enemy, dealing ${$807014m1+$807014ppl1+$SP*0.44} Elemental Damage every $t1 sec for $d.",
-      "trigger_spell": 800732,
+      "trigger_spell": 805794,
       "target": "dummy",
       "dummy_distance": 10,
       "weapon_set": "Glyphic",
@@ -4527,12 +4528,13 @@
       "wait_ms": 1500,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "Runic Obliteration 805742 is set on the caster as a precondition fixture in the after arm (the chance to get it is proven by 705560 proc_rate); the real Primordial Blast 800732 is then replaced by Runic Obliteration 805794 (aura 23 PERIODIC_TRIGGER_SPELL 807014 every 300 ms, DurationIndex 36), whose missile 807014 (Effect[0] SCHOOL_DAMAGE BasePoints 249 + DieSides 1 = 250, EffectRealPointsPerLevel 0.495 x (60 - BaseLevel 60) = 0, spell_bonus_data 0.44 per spell power) lands three times (three missiles, runemaster-runic-obliteration-native-replacement-6381); control arm: the same cast without 805742 is the plain Primordial Blast and casts no 807014. 823764 and 984954 on the caster in both arms. Spell power 20000: 3 x (250 + 0.44 x 20000) x 1.110 = 30138.",
+      "observe_source": "Runic Obliteration 805742 is set on the caster as a precondition fixture in the after arm (the chance to get it is proven by 705560 proc_rate); the buff turns the Primordial Blast button into Runic Obliteration 805794 and the after arm casts 805794, the transformed button (owner ruling, 2026-12-15, Runemaster ADR 0011: a Primordial Blast request during the buff stays Primordial Blast). 805794 is aura 23 PERIODIC_TRIGGER_SPELL 807014 every 300 ms (DurationIndex 36), whose missile 807014 (Effect[0] SCHOOL_DAMAGE BasePoints 249 + DieSides 1 = 250, EffectRealPointsPerLevel 0.495 x (60 - BaseLevel 60) = 0, spell_bonus_data 0.44 per spell power) lands three times (three missiles, runemaster-runic-obliteration-native-replacement-6381); control arm: without 805742 the button is plain Primordial Blast and 805794 is refused (CasterAuraSpell 805742), so the before arm casts nothing (cast_in_before false) and reads no 807014. 823764 and 984954 on the caster in both arms. Spell power 20000: 3 x (250 + 0.44 x 20000) x 1.110 = 30138.",
       "player_spell_power": {
         "amount": 20000,
         "hit_arm": true
       },
-      "cast_power": 1480
+      "cast_power": 1480,
+      "cast_in_before": false
     },
     {
       "spell": 805794,
@@ -4541,7 +4543,7 @@
       "variant": "glyph_flame",
       "label_suffix": "glyph_flame",
       "quote": "Each missile grants you a Glyph.",
-      "trigger_spell": 800732,
+      "trigger_spell": 805794,
       "target": "dummy",
       "dummy_distance": 10,
       "weapon_set": "Glyphic",
@@ -4565,13 +4567,14 @@
       "wait_ms": 1500,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "Frost 92152, Flame 705625 and Arcane 805727 Glyph talents are learned; no Glyph held before the cast (phase fixtures of the harness). One plain Primordial Blast grants exactly one Glyph (Frost, proven by 92152 pb_grants), so reading the second Glyph of the chain (Flame) or the third (Arcane) after a Runic Obliteration cast shows one grant per missile (3 missiles = Frost, Flame, Arcane). Control arm: the plain cast reads 0.",
+      "observe_source": "Frost 92152, Flame 705625 and Arcane 805727 Glyph talents are learned; no Glyph held before the cast (phase fixtures of the harness). One plain Primordial Blast grants exactly one Glyph (Frost, proven by 92152 pb_grants), so reading the second Glyph of the chain (Flame) or the third (Arcane) after a Runic Obliteration cast shows one grant per missile (3 missiles = Frost, Flame, Arcane). The after arm casts Runic Obliteration 805794 with 805742 held, the transformed button (owner ruling, 2026-12-15, Runemaster ADR 0011: a Primordial Blast request during the buff stays Primordial Blast). Control arm: without 805742, 805794 is refused (CasterAuraSpell 805742), so the before arm casts nothing (cast_in_before false) and reads 0.",
       "learn": [
         92152,
         705625,
         805727
       ],
-      "cast_power": 1480
+      "cast_power": 1480,
+      "cast_in_before": false
     },
     {
       "spell": 805794,
@@ -4580,7 +4583,7 @@
       "variant": "glyph_arcane",
       "label_suffix": "glyph_arcane",
       "quote": "Each missile grants you a Glyph.",
-      "trigger_spell": 800732,
+      "trigger_spell": 805794,
       "target": "dummy",
       "dummy_distance": 10,
       "weapon_set": "Glyphic",
@@ -4604,13 +4607,14 @@
       "wait_ms": 1500,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "Frost 92152, Flame 705625 and Arcane 805727 Glyph talents are learned; no Glyph held before the cast (phase fixtures of the harness). One plain Primordial Blast grants exactly one Glyph (Frost, proven by 92152 pb_grants), so reading the second Glyph of the chain (Flame) or the third (Arcane) after a Runic Obliteration cast shows one grant per missile (3 missiles = Frost, Flame, Arcane). Control arm: the plain cast reads 0.",
+      "observe_source": "Frost 92152, Flame 705625 and Arcane 805727 Glyph talents are learned; no Glyph held before the cast (phase fixtures of the harness). One plain Primordial Blast grants exactly one Glyph (Frost, proven by 92152 pb_grants), so reading the second Glyph of the chain (Flame) or the third (Arcane) after a Runic Obliteration cast shows one grant per missile (3 missiles = Frost, Flame, Arcane). The after arm casts Runic Obliteration 805794 with 805742 held, the transformed button (owner ruling, 2026-12-15, Runemaster ADR 0011: a Primordial Blast request during the buff stays Primordial Blast). Control arm: without 805742, 805794 is refused (CasterAuraSpell 805742), so the before arm casts nothing (cast_in_before false) and reads 0.",
       "learn": [
         92152,
         705625,
         805727
       ],
-      "cast_power": 1480
+      "cast_power": 1480,
+      "cast_in_before": false
     },
     {
       "spell": 805794,
@@ -4619,7 +4623,7 @@
       "variant": "scales",
       "label_suffix": "scales",
       "quote": "Scales with modifiers to Primordial Blast.",
-      "trigger_spell": 800732,
+      "trigger_spell": 805794,
       "target": "dummy",
       "dummy_distance": 10,
       "weapon_set": "Glyphic",
@@ -4656,7 +4660,7 @@
       "wait_ms": 1500,
       "expire_ms": 3600,
       "void_on_cast_failure": true,
-      "observe_source": "Glyph Seeker 705627 (p05: Primordial Blast and Thaumaturgy damage +20%, SPELLMOD_DAMAGE class mask of Primordial Blast) is learned between the arms. Both arms hold Runic Obliteration 805742 and cast Primordial Blast 800732 (replaced by 805794, three missiles of 807014); without the modifier the three missiles read 831 (missiles entry); a missile that follows the modifiers of Primordial Blast reads 3 x int(250 x 1.2 x 1.110) = 3 x 333 = 999; spell_damage_total counts the damage of the whole scenario on the dummy, so the second read is 831 + 999 = 1830. 823764 and 984954 on the caster in both arms (Eye of the Beholder gave the same +25% on the second arm: 831 + 1038 = 1869).",
+      "observe_source": "Glyph Seeker 705627 (p05: Primordial Blast and Thaumaturgy damage +20%, SPELLMOD_DAMAGE class mask of Primordial Blast) is learned between the arms. Both arms hold Runic Obliteration 805742 and cast Runic Obliteration 805794, the transformed Primordial Blast button (owner ruling, 2026-12-15, Runemaster ADR 0011), three missiles of 807014; without the modifier the three missiles read 831 (missiles entry); a missile that follows the modifiers of Primordial Blast reads 3 x int(250 x 1.2 x 1.110) = 3 x 333 = 999; spell_damage_total counts the damage of the whole scenario on the dummy, so the second read is 831 + 999 = 1830. 823764 and 984954 on the caster in both arms (Eye of the Beholder gave the same +25% on the second arm: 831 + 1038 = 1869).",
       "cast_power": 1480,
       "gate_spell": 705627
     },

@@ -683,6 +683,21 @@ void Aura::UpdateTargetMap(Unit* caster, bool apply)
                         }
                     }
                 }
+                // CoA: the owner who swapped this area aura for a buff of his own under the strongest rule keeps it.
+                else if (IsArea())
+                {
+                    for (auto const& applied : itr->first->GetAppliedAuras())
+                    {
+                        Aura const* aura = applied.second->GetBase();
+                        if (aura != this && aura->GetOwner() == GetOwner() &&
+                            sSpellMgr->CheckSpellGroupStackRules(GetSpellInfo(), aura->GetSpellInfo()) ==
+                                SPELL_GROUP_STACK_RULE_EXCLUSIVE_STRONGEST && !CanStackWith(aura))
+                        {
+                            addUnit = false;
+                            break;
+                        }
+                    }
+                }
             }
         }
         if (!addUnit)
@@ -2087,9 +2102,11 @@ bool Aura::CanStackWith(Aura const* existingAura) const
         // xinef: desecration lag fix - bound this condition to periodics
         if (sameCaster && GetSpellInfo()->Id == existingSpellInfo->Id && GetSpellInfo()->HasAura(SPELL_AURA_PERIODIC_DAMAGE))
             return false;
-        // CoA: a target takes ticks from one Reaper Deathwind (800174, 502989-503000) per caster.
+        // CoA: a target takes ticks from one Reaper Deathwind (800174, 502989-503000) and one Greench Blizzard
+        // (9426016) per caster.
         uint32 const id = GetSpellInfo()->Id;
-        if (sameCaster && id == existingSpellInfo->Id && (id == 800174 || (id >= 502989 && id <= 503000)))
+        if (sameCaster && id == existingSpellInfo->Id
+            && (id == 800174 || (id >= 502989 && id <= 503000) || id == 9426016))
             return false;
         return true;
     }
@@ -2123,6 +2140,7 @@ bool Aura::CanStackWith(Aura const* existingAura) const
     {
         case SPELL_GROUP_STACK_RULE_EXCLUSIVE:
         case SPELL_GROUP_STACK_RULE_EXCLUSIVE_HIGHEST: // if it reaches this point, existing aura is lower/equal
+        case SPELL_GROUP_STACK_RULE_EXCLUSIVE_STRONGEST:
             return false;
         case SPELL_GROUP_STACK_RULE_EXCLUSIVE_FROM_SAME_CASTER:
             if (sameCaster)

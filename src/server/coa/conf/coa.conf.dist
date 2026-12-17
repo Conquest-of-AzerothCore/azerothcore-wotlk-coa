@@ -1120,8 +1120,8 @@ Ascension.PrestigiousCache.TbcStages = 0
 #                     releases the stages before it:
 #                     0 - normal dungeons only
 #                     1 - Heroic Dungeons
-#                     2 - Mythic Dungeons
-#                     3 - Zul'Gurub and the world boss Setis (map 880)
+#                     2 - Mythic Dungeons and the world bosses Setis (map 880) and Azuregos (map 881)
+#                     3 - Zul'Gurub
 #                     4 - Molten Core and the world boss Korrim Snowgrave (map 889)
 #                     5 - Onyxia's Lair
 #                     6 - Blackwing Lair
@@ -1581,22 +1581,20 @@ CoA.Ping.ActionDurationMs = 4000
 CoA.Ping.MaxPointDistance = 300
 
 # Winter Veil world boss The Abominable Greench in Winterspring.
-# Enable: 1 lands the Greench every IntervalHours hours while Winter Veil (game event 2) is active.
-# GMs can always start him with .greench start.
+# Enable: 1 keeps the Greench in Winterspring while Winter Veil (game event 2) is active. When Winter Veil ends he flies
+# away once no fight with him is running. GMs can always start him with .greench start.
 CoA.WinterVeilGreench.Enable = 1
 # BaseHealth: the Greench's health for up to MinPlayers players.
-CoA.WinterVeilGreench.BaseHealth = 21177750
+CoA.WinterVeilGreench.BaseHealth = 18001088
 # HealthPerExtraPlayer: extra health for each player above MinPlayers.
-CoA.WinterVeilGreench.HealthPerExtraPlayer = 1270665
+CoA.WinterVeilGreench.HealthPerExtraPlayer = 1080065
 # MinPlayers: the fight is tuned for at least this many players and never scales below it.
 CoA.WinterVeilGreench.MinPlayers = 10
-# WarningMinutes: minutes before the landing that the server-wide announcement goes out.
+# WarningMinutes: minutes before he lands again after a defeat that the server-wide announcement goes out.
 CoA.WinterVeilGreench.WarningMinutes = 20
-# IntervalHours: hours between landings, counted from midnight server time (3 = 00:00, 03:00, 06:00, ...). Must divide 24
-# (1, 2, 3, 4, 6, 8, 12 or 24); any other value falls back to 3.
-CoA.WinterVeilGreench.IntervalHours = 3
-# DespawnMinutes: minutes the Greench waits for a fight before he leaves again.
-CoA.WinterVeilGreench.DespawnMinutes = 60
+# RespawnMinutes: minutes after the Greench is defeated or removed with .greench despawn before he lands again. The time
+# of the defeat is kept across restarts.
+CoA.WinterVeilGreench.RespawnMinutes = 60
 # Arena: where the Greench lands, as "map x y z orientation" (Lake Kel'Theril, Winterspring).
 CoA.WinterVeilGreench.Arena = "1 6514.18 -3990.95 658.42 1.38"
 # GreatfatherWinter: where Greatfather Winter stands on the arena map, as "x y z orientation".

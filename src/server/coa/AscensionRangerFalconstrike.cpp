@@ -20,7 +20,9 @@ enum FalconstrikeSpells : uint32
     SPELL_FALCONSTRIKE_COUNTER = 573248,
     SPELL_FALCONSTRIKE_READY = 573338,
     SPELL_FALCONSTRIKE_SUMMON = 520588,
-    NPC_WAR_FALCON = 50393
+    NPC_FALCONS_CALL_FALCON = 50264,
+    NPC_WAR_FALCON = 50393,
+    NPC_DRAGONHAWK = 52393
 };
 
 constexpr std::array<uint32, 7> QuickShots = {500074, 572727, 572728, 572729, 572730, 572731, 572732};
@@ -158,12 +160,24 @@ public:
     {
         if (!spell || !spell->GetSpellInfo() || !summon)
             return;
-        if (spell->GetSpellInfo()->Id == SPELL_FALCONSTRIKE_SUMMON)
-            summon->SetReactState(REACT_DEFENSIVE);
-        if (summon->GetEntry() != NPC_WAR_FALCON)
-            return;
         Player* owner = summon->GetOwner() ? summon->GetOwner()->ToPlayer() : nullptr;
         if (!owner || owner->getClass() != CLASS_RANGER)
+            return;
+        uint32 const entry = summon->GetEntry();
+        if (entry != NPC_FALCONS_CALL_FALCON && entry != NPC_WAR_FALCON && entry != NPC_DRAGONHAWK)
+            return;
+        summon->SetReactState(REACT_DEFENSIVE);
+        Unit* target = spell->m_targets.GetUnitTarget();
+        if (!target || target == owner || target == summon || !target->IsAlive() ||
+            !summon->IsValidAttackTarget(target))
+            target = spell->GetOriginalTarget();
+        if (!target || target == owner || target == summon || !target->IsAlive() ||
+            !summon->IsValidAttackTarget(target))
+            target = owner->GetVictim();
+        if (target && target != owner && target != summon && target->IsAlive() &&
+            summon->IsValidAttackTarget(target) && summon->AI())
+            summon->AI()->AttackStart(target);
+        if (entry != NPC_WAR_FALCON)
             return;
         std::list<Creature*> falcons;
         owner->GetAllMinionsByEntry(falcons, summon->GetEntry());

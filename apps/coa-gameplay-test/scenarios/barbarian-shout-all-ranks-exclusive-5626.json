@@ -1,7 +1,15 @@
 {
   "schema": 1,
   "name": "Barbarian: all Brutal and Enduring Shout ranks are exclusive per caster (#5626)",
-  "contract": "Main PR5917 establishes spell-group1210 EXCLUSIVE_SAME_CASTER for Brutal and Enduring Shout. The reported pair300883/680302 must replace each other in both cast orders. Current Spell.dbc additionally contains level65 Brutal rank7 spell300887, absent from both that group and the native spell_ranks chain. It must follow the same exclusivity contract with highest Enduring681441 on the caster and a party recipient, while another Barbarian's300883 remains. Normal casts with native Energy drive all applications; the highest-rank grant is a fixture because current automatic progression stops at level60.",
+  "contract": [
+    "Main PR5917 establishes spell-group1210 EXCLUSIVE_SAME_CASTER for Brutal and Enduring Shout. The reported pair300883/680302 must replace each other in both cast orders. Current Spell.dbc additionally contains level65 Brutal rank7 spell300887, absent from both that group and the native spell_ranks chain. It must follow the same exclusivity contract with highest Enduring681441 on the caster and a party recipient. Normal casts with native Energy drive all applications; the highest-rank grant is a fixture because current automatic progression stops at level60.",
+    "Owner ruling, 2026-12-16 (#15288, ADR 1709, OQ1): within one shout the category's strongest rule decides, two",
+    "Barbarians included (subgroups 2110749 Brutal Shout and 2110750 Enduring Shout in group 1210, categories 2110001",
+    "Agility and 2110002 Stamina; Spell.dbc rank 3 300883 +20 Agility, rank 7 300887 +86). Another Barbarian's weaker",
+    "rank 3 skips the members holding rank 7, himself included (he is in the party that received rank 7; ADR 1709:",
+    "\"skips the members, the caster included\"), lands once no Brutal Shout is left beside Enduring Shout, and a",
+    "stronger rank 7 replaces it. Group 1210 still keeps one shout per Barbarian across the two kinds."
+  ],
   "timeout_ms": 90000,
   "players": [
     {
@@ -209,21 +217,57 @@
     },
     {
       "action": "assert",
+      "label": "SETUP: the other Barbarian's rank 3 went off",
       "actor": "other",
-      "metric": "aura",
+      "metric": "spell_cast_count",
       "spell": 300883,
-      "caster": "other",
       "equals": 1,
       "within_ms": 2000
     },
     {
       "action": "assert",
+      "label": "DISCRIMINATING (OQ1): the weaker rank 3 skips its own caster, who holds rank 7",
+      "actor": "other",
+      "metric": "aura",
+      "spell": 300883,
+      "caster": "other",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING (OQ1): the other Barbarian keeps the stronger rank 7",
+      "actor": "other",
+      "metric": "aura",
+      "spell": 300887,
+      "caster": "high",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING (OQ1): another Barbarian's rank 3 (+20) skips the ally holding rank 7 (+86)",
       "actor": "ally",
       "metric": "aura",
       "spell": 300883,
       "caster": "other",
-      "equals": 1,
-      "within_ms": 2000
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING (OQ1): the ally keeps the stronger rank 7",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 300887,
+      "caster": "high",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING (OQ1): the weaker rank 3 also skips the Barbarian holding rank 7",
+      "actor": "high",
+      "metric": "aura",
+      "spell": 300883,
+      "caster": "other",
+      "equals": 0
     },
     {
       "action": "wait",
@@ -251,29 +295,12 @@
     },
     {
       "action": "assert",
-      "actor": "high",
-      "metric": "aura",
-      "spell": 681441,
-      "caster": "high",
-      "equals": 1
-    },
-    {
-      "action": "assert",
+      "label": "The highest Brutal rank is replaced by the same caster's Enduring Shout",
       "actor": "high",
       "metric": "aura",
       "spell": 300887,
       "caster": "high",
-      "equals": 0,
-      "label": "The highest Brutal rank is replaced by the same caster's Enduring Shout"
-    },
-    {
-      "action": "assert",
-      "actor": "high",
-      "metric": "aura",
-      "spell": 300883,
-      "caster": "other",
-      "equals": 1,
-      "label": "A different caster's Brutal Shout remains"
+      "equals": 0
     },
     {
       "action": "assert",
@@ -281,25 +308,70 @@
       "metric": "aura",
       "spell": 681441,
       "caster": "high",
-      "equals": 1
+      "equals": 1,
+      "within_ms": 2000
     },
     {
       "action": "assert",
+      "label": "The highest Brutal rank is replaced by the same caster's Enduring Shout",
       "actor": "ally",
       "metric": "aura",
       "spell": 300887,
       "caster": "high",
-      "equals": 0,
-      "label": "The highest Brutal rank is replaced by the same caster's Enduring Shout"
+      "equals": 0
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_power",
+      "actor": "other",
+      "power": 3,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "actor": "other",
+      "spell": 300883
     },
     {
       "action": "assert",
+      "label": "With no Brutal Shout left on the ally, the other Barbarian's rank 3 lands",
       "actor": "ally",
       "metric": "aura",
       "spell": 300883,
       "caster": "other",
       "equals": 1,
-      "label": "A different caster's Brutal Shout remains"
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "The first Barbarian's Enduring Shout stays beside a different caster's Brutal Shout on the ally",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 681441,
+      "caster": "high",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "A different caster's Brutal Shout reaches the first Barbarian",
+      "actor": "high",
+      "metric": "aura",
+      "spell": 300883,
+      "caster": "other",
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "The first Barbarian's own Enduring Shout stays beside it",
+      "actor": "high",
+      "metric": "aura",
+      "spell": 681441,
+      "caster": "high",
+      "equals": 1
     },
     {
       "action": "wait",
@@ -327,37 +399,12 @@
     },
     {
       "action": "assert",
+      "label": "Highest ranks are exclusive in the reverse order",
       "actor": "high",
       "metric": "aura",
       "spell": 681441,
       "caster": "high",
-      "equals": 0,
-      "label": "Highest ranks are exclusive in the reverse order"
-    },
-    {
-      "action": "assert",
-      "actor": "high",
-      "metric": "aura",
-      "spell": 300887,
-      "caster": "high",
-      "equals": 1
-    },
-    {
-      "action": "assert",
-      "actor": "high",
-      "metric": "aura",
-      "spell": 300883,
-      "caster": "other",
-      "equals": 1
-    },
-    {
-      "action": "assert",
-      "actor": "ally",
-      "metric": "aura",
-      "spell": 681441,
-      "caster": "high",
-      "equals": 0,
-      "label": "Highest ranks are exclusive in the reverse order"
+      "equals": 0
     },
     {
       "action": "assert",
@@ -365,15 +412,35 @@
       "metric": "aura",
       "spell": 300887,
       "caster": "high",
-      "equals": 1
+      "equals": 1,
+      "within_ms": 2000
     },
     {
       "action": "assert",
+      "label": "Highest ranks are exclusive in the reverse order",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 681441,
+      "caster": "high",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING (OQ1): the stronger rank 7 replaces the other Barbarian's rank 3",
       "actor": "ally",
       "metric": "aura",
       "spell": 300883,
       "caster": "other",
-      "equals": 1
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING (OQ1): the same on the Barbarian holding rank 7",
+      "actor": "high",
+      "metric": "aura",
+      "spell": 300883,
+      "caster": "other",
+      "equals": 0
     }
   ]
 }

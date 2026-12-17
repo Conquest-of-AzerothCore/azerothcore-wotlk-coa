@@ -6430,6 +6430,7 @@ SpellCastResult Spell::CheckCast(bool strict, uint32* /*param1*/, uint32* /*para
 
     uint8 approximateAuraEffectMask = 0;
     uint8 nonAuraEffectMask = 0;
+    uint8 visualKitEffectMask = 0;
     for (uint8 i = 0; i < MAX_SPELL_EFFECTS; ++i)
     {
         // for effects of spells that have only one target
@@ -6918,6 +6919,9 @@ SpellCastResult Spell::CheckCast(bool strict, uint32* /*param1*/, uint32* /*para
             approximateAuraEffectMask |= 1 << i;
         else if (m_spellInfo->Effects[i].IsEffect())
             nonAuraEffectMask |= 1 << i;
+
+        if (m_spellInfo->Effects[i].Effect == SPELL_EFFECT_ASCENSION_PLAY_SPELL_VISUAL_KIT)
+            visualKitEffectMask |= 1 << i;
     }
 
     for (uint8 i = 0; i < MAX_SPELL_EFFECTS; ++i)
@@ -7099,7 +7103,19 @@ SpellCastResult Spell::CheckCast(bool strict, uint32* /*param1*/, uint32* /*para
         if (!nonAuraEffectMask && (approximateAuraEffectMask & (1 << i)) && !m_spellInfo->IsTargetingArea())
             if (Unit* target = m_targets.GetUnitTarget())
                 if (!target->IsHighestExclusiveAuraEffect(m_spellInfo, AuraType(m_spellInfo->Effects[i].ApplyAuraName),
-                    m_spellInfo->Effects[i].CalcValue(m_caster, &m_spellValue->EffectBasePoints[i]), approximateAuraEffectMask, false))
+                    m_spellInfo->Effects[i].CalcValue(m_caster, &m_spellValue->EffectBasePoints[i]),
+                    m_spellInfo->Effects[i].MiscValue, approximateAuraEffectMask, false, ExclusiveAuraRules::All,
+                    m_originalCasterGUID))
+                    return SPELL_FAILED_AURA_BOUNCED;
+
+        // CoA: a cosmetic visual kit beside the aura does not exempt a strongest-rule buff from that refusal.
+        if (nonAuraEffectMask && !(nonAuraEffectMask & ~visualKitEffectMask) &&
+            (approximateAuraEffectMask & (1 << i)) && !m_spellInfo->IsTargetingArea())
+            if (Unit* target = m_targets.GetUnitTarget())
+                if (!target->IsHighestExclusiveAuraEffect(m_spellInfo, AuraType(m_spellInfo->Effects[i].ApplyAuraName),
+                    m_spellInfo->Effects[i].CalcValue(m_caster, &m_spellValue->EffectBasePoints[i]),
+                    m_spellInfo->Effects[i].MiscValue, approximateAuraEffectMask, false,
+                    ExclusiveAuraRules::StrongestOnly, m_originalCasterGUID))
                     return SPELL_FAILED_AURA_BOUNCED;
     }
 
@@ -7392,6 +7408,7 @@ bool Spell::CanAutoCast(Unit* target)
                     break;
                 case SPELL_GROUP_STACK_RULE_EXCLUSIVE_SAME_EFFECT: // this one has further checks, but i don't think they're necessary for autocast logic
                 case SPELL_GROUP_STACK_RULE_EXCLUSIVE_HIGHEST:
+                case SPELL_GROUP_STACK_RULE_EXCLUSIVE_STRONGEST:
                     if (abs(spellEffectInfo.BasePoints) <= abs((*auraIt)->GetAmount()))
                         return false;
                     break;

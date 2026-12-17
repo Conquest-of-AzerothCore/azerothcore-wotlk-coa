@@ -4,6 +4,8 @@
     "personal-bank-gold-refund-mail": "Mails back and deletes every stored Personal and Realm bank gold row on the server, including rows other cases seed",
     "personal-bank-gold-refund-trial-account": "Mails back and deletes every stored Personal and Realm bank gold row on the server, including rows other cases seed",
     "setis-world-boss-altar-loot": "Sets the process-global raid release stage (.raidphase) that gates every raid map",
+    "treasures-of-azeroth-follows-release-stage": "Sets the process-global raid release stage (.raidphase) that gates every raid map",
+    "azuregos-world-boss-instance": "Sets the process-global raid release stage (.raidphase) that gates every raid map",
     "snowgrave-world-boss-instance": "Sets the process-global raid release stage (.raidphase) that gates every raid map",
     "ascension-reward-items": "Sets the process-global raid release stage (.raidphase) that gates every raid map",
     "kazzak-throne-follows-release-stage": "Sets the process-global raid release stage (.raidphase) that gates every raid map",
@@ -158,6 +160,11 @@
     "greench-wave-melee": "Changes the process-global Greench melee tuning",
     "greench-wave-melee-damage-taken": "Changes the process-global Greench melee tuning",
     "greench-blizzard-damage": "Changes the process-global Greench tuning and drives the one active Greench through .greench console commands",
+    "greench-blizzard-overlap": "Changes the process-global Greench tuning and drives the one active Greench through .greench console commands",
+    "greench-returns-after-defeat": "Changes the process-global Greench tuning and drives the one active Greench through .greench console commands",
+    "greench-leaves-after-the-fight-when-winter-veil-ends": "Changes the process-global Greench tuning and drives the one active Greench through .greench console commands",
+    "greench-winter-veil-end-sends-away-only-the-greench-present": "Changes the process-global Greench tuning and drives the one active Greench through .greench console commands",
+    "greench-heart-shrink-damage": "Changes the process-global Greench spell damage tuning",
     "pvp-callboard-arena-participation": "Uses the shared rated 2v2 solo queue and changes the arena season state",
     "pvp-callboard-rated-offer-gate": "Sets the process-global arena season state that gates rated arena queues and quests"
   }

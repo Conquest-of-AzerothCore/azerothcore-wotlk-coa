@@ -11,6 +11,7 @@
 #include "GameObjectScript.h"
 #include "GridNotifiers.h"
 #include "Player.h"
+#include "PlayerScript.h"
 #include "ScriptedCreature.h"
 #include "ScriptedGossip.h"
 #include "TemporarySummon.h"
@@ -441,6 +442,31 @@ class spell_greench_blizzard : public AuraScript
     }
 };
 
+class greench_heart_shrink_tick : public UnitScript
+{
+public:
+    greench_heart_shrink_tick() : UnitScript("greench_heart_shrink_tick", true,
+        { UNITHOOK_MODIFY_PERIODIC_DAMAGE_AURAS_TICK }) { }
+
+    void ModifyPeriodicDamageAurasTick(Unit*, Unit*, uint32& damage, SpellInfo const* spellInfo) override
+    {
+        if (spellInfo && spellInfo->Id == SPELL_HEART_SHRINK && SpellDamagePct() != 100)
+            damage = uint32(uint64(damage) * SpellDamagePct() / 100);
+    }
+};
+
+class greench_heart_shrink_leave_combat : public PlayerScript
+{
+public:
+    greench_heart_shrink_leave_combat() : PlayerScript("greench_heart_shrink_leave_combat",
+        { PLAYERHOOK_ON_PLAYER_LEAVE_COMBAT }) { }
+
+    void OnPlayerLeaveCombat(Player* player) override
+    {
+        player->RemoveAurasDueToSpell(SPELL_HEART_SHRINK);
+    }
+};
+
 class greench_wave_melee : public UnitScript
 {
 public:
@@ -470,6 +496,8 @@ void AddSC_CoAWinterVeilGreenchAdds()
     RegisterCreatureAI(npc_greench_bomb_bot);
     RegisterCreatureAI(npc_greench_wave_mob);
     new greench_wave_melee();
+    new greench_heart_shrink_tick();
+    new greench_heart_shrink_leave_combat();
     new npc_greench_greatfather_winter();
     RegisterGameObjectAI(go_greench_tree);
     new go_greench_suspicious_present();

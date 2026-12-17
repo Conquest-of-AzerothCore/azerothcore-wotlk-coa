@@ -16,6 +16,7 @@
  */
 
 #include "AchievementMgr.h"
+#include "AscensionTalentReset.h"
 #include "Chat.h"
 #include "CommandScript.h"
 #include "Language.h"
@@ -244,6 +245,7 @@ public:
         if (targetPlayer)
         {
             targetPlayer->resetTalents(true);
+            ResetAscensionTalents(targetPlayer);
             targetPlayer->SendTalentsInfoData(false);
             ChatHandler(targetPlayer->GetSession()).SendSysMessage(LANG_RESET_TALENTS);
             if (!handler->GetSession() || handler->GetSession()->GetPlayer() != targetPlayer)

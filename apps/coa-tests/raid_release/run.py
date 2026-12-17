@@ -10,7 +10,7 @@ ROOT = HERE.parents[2]
 method = runpy.run_path(str(HERE.parent / 'client_compat/run.py'))['method']
 
 EXPECTED_STAGES = {
-    309: 3, 880: 3, 881: 3, 409: 4, 882: 4, 883: 4, 884: 4, 889: 4, 890: 4, 249: 5, 469: 6, 509: 7, 531: 7,
+    880: 2, 881: 2, 309: 3, 409: 4, 882: 4, 883: 4, 884: 4, 889: 4, 890: 4, 249: 5, 469: 6, 509: 7, 531: 7,
 }
 DIFFICULTY_STAGES = {0: 0, 1: 1, 2: 2}
 UNGATED_MAPS = (0, 1, 36, 229, 230, 532, 533, 535, 603, 951)
@@ -158,6 +158,13 @@ int main()
     assert(online.refreshes == 2);
     ObjectAccessor::players.clear();
     static_assert(RaidRelease::AllReleased == 8);
+    for (uint32 stage = 0; stage <= RaidRelease::AllReleased; ++stage)
+    {{
+        assert(RaidRelease::IsLootReferenceReleased(978060, stage) == (stage == 2 || stage == 3));
+        assert(RaidRelease::IsLootReferenceReleased(978064, stage) == (stage >= 4));
+        assert(RaidRelease::IsLootReferenceReleased(978059, stage));
+        assert(RaidRelease::IsLootReferenceReleased(0, stage));
+    }}
     static_assert(RaidRelease::RaidLootStage(309) == RaidRelease::StageZulGurub);
     static_assert(RaidRelease::RaidLootStage(533) == RaidRelease::StageNaxxramas);
     static_assert(RaidRelease::RaidLootStage(36) == 0);
@@ -191,6 +198,9 @@ int main()
 
     g_raidReleaseStage = RaidRelease::StageMythicDungeons;
     assert(Enter(hook, 36, DUNGEON_DIFFICULTY_EPIC));
+    assert(Enter(hook, 880, DUNGEON_DIFFICULTY_NORMAL));
+    assert(Enter(hook, 881, DUNGEON_DIFFICULTY_NORMAL));
+    assert(!Enter(hook, 309, DUNGEON_DIFFICULTY_NORMAL));
     assert(!Enter(hook, 409, DUNGEON_DIFFICULTY_NORMAL));
 
     g_raidReleaseStage = RaidRelease::StageHeroicDungeons;
@@ -277,6 +287,7 @@ def main():
     assert '"Ascension.CallboardCache.ReleaseStage"' in source
     assert 'WORLDHOOK_ON_STARTUP, WORLDHOOK_ON_AFTER_CONFIG_LOAD' in source
     assert loader.count('AddSC_AscensionRaidRelease()') == 2
+    assert 'GLOBALHOOK_ON_ITEM_ROLL' in source and 'new ascension_world_boss_chest_loot()' in source
     assert '\nAscension.CallboardCache.ReleaseStage = 3\n' in config
     assert 'AutoAdvance' not in config and 'AutoAdvance' not in source
     assert '\nAscension.PrestigiousCache.PreviousStageOnly = 0\n' in config
@@ -294,10 +305,12 @@ def main():
         subprocess.run(command(cpp, exe), cwd=out, check=True, timeout=60)
         subprocess.run([str(exe)], cwd=out, check=True, timeout=15)
     print('PASS: Heroic and Mythic dungeon difficulties and the Classic raids open in release-stage order (Zul\'Gurub '
-          'before Molten Core, Setis with Zul\'Gurub and Lord Kazzak, The Will of Soggoth, Korrim Snowgrave and '
+          'before Molten Core, Setis and Azuregos with the Mythic dungeons and Lord Kazzak, '
+          'The Will of Soggoth, Korrim Snowgrave and '
           'Atal\'zul with Molten Core), each stage keeps the earlier ones open, closed content refuses entry and '
           'login with "Instance is closed", normal dungeons, Wrath Naxxramas and other maps stay open, the default opens up to '
-          'Molten Core, and the stage comes only from the config or .raidphase, never from raid kills')
+          'Molten Core, the Treasures of Azeroth chests roll one world boss pool from the Mythic stage on, and the stage '
+          'comes only from the config or .raidphase, never from raid kills')
 
 
 if __name__ == '__main__':

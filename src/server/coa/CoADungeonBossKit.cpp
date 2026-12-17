@@ -105,6 +105,10 @@ namespace
         Unit* target = SelectKitTarget(me, kit);
         if (!target)
             return false;
+        bool nextSwing = spellInfo->HasAttribute(SPELL_ATTR0_ON_NEXT_SWING_NO_DAMAGE)
+            || spellInfo->HasAttribute(SPELL_ATTR0_ON_NEXT_SWING);
+        if (triggered && nextSwing && !me->IsWithinMeleeRange(target))
+            return false;
         if ((kit.castFlags & KIT_CAST_AURA_NOT_PRESENT) && target->HasAura(kit.spell))
             return true;
         if (kit.castFlags & KIT_CAST_INTERRUPT)

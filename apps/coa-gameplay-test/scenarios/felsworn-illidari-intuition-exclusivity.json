@@ -1,7 +1,14 @@
 {
   "schema": 1,
   "name": "Illidari Intuition and Greater Illidari Intuition cannot both be active (#4718)",
-  "contract": "Illidari Intuition (800212, +19 Agility) and Greater Illidari Intuition (680308, +76 Agility, raid radius) both apply SPELL_AURA_MOD_STAT/agility directly to the target with no shared party-buff-slot aura id, and neither had a spell_group exclusivity entry: rev_20260909_05_felsworn_completion.sql's spell_group 1078 covers the differently themed Man'ari Intuition pair (523478, 523495) instead. rev_20260928_97_felsworn_illidari_intuition_exclusivity.sql adds a fresh group (1143, confirmed unused) with SPELL_GROUP_STACK_RULE_EXCLUSIVE_FROM_SAME_CASTER (2), the same rule the Man'ari and Chronomancer Wisdom groups already use, so casting the second rank from the same caster replaces the first via Aura::CanStackWith rather than letting both sit on the target at once.",
+  "contract": [
+    "Illidari Intuition (800212, +19 Agility) and Greater Illidari Intuition (680308, +76 Agility, raid radius) both apply SPELL_AURA_MOD_STAT/agility directly to the target with no shared party-buff-slot aura id, and neither had a spell_group exclusivity entry: rev_20260909_05_felsworn_completion.sql's spell_group 1078 covers the differently themed Man'ari Intuition pair (523478, 523495) instead. rev_20260928_97_felsworn_illidari_intuition_exclusivity.sql adds a fresh group (1143, confirmed unused) with SPELL_GROUP_STACK_RULE_EXCLUSIVE_FROM_SAME_CASTER (2), the same rule the Man'ari and Chronomancer Wisdom groups already use, so casting the second rank from the same caster replaces the first via Aura::CanStackWith rather than letting both sit on the target at once.",
+    "Owner ruling, 2026-12-16 (#15288, ADR 1709, OQ1): within the family the category's strongest rule decides",
+    "(subgroup 2110745 in group 1154, category 2110001 Agility; Spell.dbc BasePoints + 1: 800212 +20, 680308 +77):",
+    "Greater Illidari Intuition still replaces Illidari Intuition, and Illidari Intuition cast afterwards is refused",
+    "with SPELL_FAILED_AURA_BOUNCED (9) while the Felsworn holds his own stronger Greater one, instead of replacing",
+    "it."
+  ],
   "timeout_ms": 90000,
   "players": [
     {
@@ -80,6 +87,50 @@
       "spell": 680308,
       "caster": "felsworn",
       "equals": 1
+    },
+    {
+      "action": "wait",
+      "label": "Clear the 1000ms StartRecoveryCategory 133 before casting the base rank again",
+      "ms": 1500
+    },
+    {
+      "action": "set_power",
+      "actor": "felsworn",
+      "power": 3,
+      "value": 100
+    },
+    {
+      "action": "cast",
+      "actor": "felsworn",
+      "spell": 800212,
+      "target": "felsworn"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING (OQ1): Illidari Intuition is refused on his own Greater Illidari Intuition (9)",
+      "actor": "felsworn",
+      "metric": "cast_failure",
+      "spell": 800212,
+      "equals": 9,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING (OQ1): Greater Illidari Intuition stays",
+      "actor": "felsworn",
+      "metric": "aura",
+      "spell": 680308,
+      "caster": "felsworn",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "Illidari Intuition is not back",
+      "actor": "felsworn",
+      "metric": "aura",
+      "spell": 800212,
+      "caster": "felsworn",
+      "equals": 0
     }
   ]
 }

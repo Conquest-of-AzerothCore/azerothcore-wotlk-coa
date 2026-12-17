@@ -701,8 +701,9 @@ Metrics: `health`, `max_health`, `creature_type`, `power`, `max_power`, `alive`,
 `owned_creature_remaining_ms`, `charm_entry`, `charm_distance`, `charm_aura_stacks`, `owned_creature_sent_faction`,
 `controls_self`, `charmed`, `private_instance`, `dynamic_object`, `dynamic_object_count`,
 `dynamic_object_duration_ms`, `dynamic_object_height`, `dynamic_object_radius`, `dynamic_object_size`, `distance`,
+`target_facing_offset`,
 `spell_proc_count`, `spell_proc_chance`, `spell_proc_cooldown_ms`,
-`aura_proc_rate`, `spell_cast_count`, `temporary_spell_replacement`,
+`aura_proc_rate`, `aura_proc_pair_rate`, `spell_cast_count`, `temporary_spell_replacement`,
 `carried_aura_count` (how many of the `spells` list the unit carries, optionally only from `caster`; for an
 effect that picks one of several auras at random),
 `applied_aura_count` (how many aura applications the unit holds, any caster),
@@ -792,6 +793,8 @@ reports whether the player carries it (for example `8` customize, `64` faction c
 `creature_type` reads the native type used by creature-type targeting and effects.
 `mount_display_id` reads the unit's actual mount display; zero means the unit is dismounted.
 `vehicle_base_entry` reads the entry of the unit the actor rides as a vehicle passenger; zero means it rides none.
+`vehicle_passengers` counts the occupied seats of the actor's own vehicle, zero without one, and works for a player
+whose mount is a vehicle. With `target` it is 1 when that unit sits in one of them, otherwise 0.
 `can_fly` is 1 while the unit may fly, and `flight_speed_rate` reads its current flight speed rate.
 `cast_speed_multiplier` observes the native cast-time multiplier; smaller values mean faster casts.
 `spell_crit_chance` observes the player's Shadow spell critical chance, in percentage points.
@@ -946,6 +949,8 @@ numeric `SpellCastResult` reasons. These diagnose a rejected submission; effect 
 `distance` requires `target` and measures the native two-dimensional distance, in yards, between the actor and
 that target. It reads position and nothing else, so displacement from a knockback, pull or teleport shows up as
 the difference between two observations; take a `snapshot` first and assert `relative_to` it. Height is excluded.
+`target_facing_offset` requires `target` and reads the angle, in degrees from 0 to 180, between the actor's
+facing and the direction to that target: 0 when the actor faces it, 90 at its side, 180 behind it.
 `position_x`, `position_y` and `position_z` read the unit's native coordinates on its current map, so a
 teleport's landing can be held to its destination with `min`/`max` bounds; pair them with `map_id`.
 `area_id` reads a player's current AreaTable area, the one area scripts and `OnPlayerUpdateArea` see, e.g. to
@@ -994,8 +999,15 @@ the aura's full proc decision, database filters, conditions, script CheckProc an
 times (default 40000) on one synthetic event. It reports the percentage that would proc, without running the proc.
 The event deals 1000 damage, or 1000 effective healing with `heal`, from the actor to `target`, or from `target` to
 the actor with `incoming`. `trigger_spell` names the event's spell; `hit_mask` (default 1, normal),
-`spell_type_mask` (default damage, or heal) and `phase_mask` (default 2, hit) set the remaining event masks. Assert
+`spell_type_mask` (default damage, or heal) and `phase_mask` (default 2, hit) set the remaining event masks.
+`attack_type` (0 main hand, the default, 1 off hand, 2 ranged) sets the damage event's weapon attack type, as a
+swing of that hand or a spell of that attack type reports it. `item` (an item entry the actor holds) selects the
+aura instance whose cast item it is, for a spell that two weapons each apply. Assert
 a window around the expected chance; 40000 trials put six standard deviations inside 1.5 points.
+Each trial starts a new damage event for the Runemaster weapon engravings, which draw one engraving per event from
+no hand. `aura_proc_pair_rate` takes the same fields plus `other_spell` (a second aura on the actor) and
+`other_item`, runs both auras' proc decisions on each trial's event, and reports the percentage of trials whose
+`outcome` is `first` (only `spell` procs), `second` (only `other_spell`), `both` or `none`.
 Spell queries require `spell` and submit nothing: `spell_modifier` applies the player's native spell modifiers for
 `op` (`SpellModOp`) to the number `base`; `spell_effect_value` (optional `effect`) returns the effect's value as the
 player would cast it, including module base-value hooks, but before aura script `DoEffectCalcAmount` hooks;
@@ -1058,13 +1070,17 @@ creature passive. Its swings are read with `melee_attacks_taken` on the victim, 
 packet hooks first as `WorldSession::Update` does. `close_loot` takes `actor`
 and closes its current loot window. `collect_loot` takes `actor`, collects slot zero, verifies that its full rolled
 quantity reached inventory and records the item/count. With `all: true` it collects every unlooted slot in order, verifying each, and
-records how many it collected. It supports ordinary container loot, not quest-only slots.
+records how many it collected. With `all: true` and a dead creature `target`, it collects ordinary slots from
+that corpse's open loot window or succeeds without picking up items if the corpse was already empty. Neither
+form collects quest-only slots or money.
 `loot_count` and `loot_entry` report the actor's current uncollected item slots and first entry; `loot_received`
 reports the inventory increase from its last successful `collect_loot`. Closed windows return zero slots/entry.
 `loot_unlooted_count` reads the open window's count of items still to collect, the value that decides when the
 loot counts as looted. `loot_source_entry` names the entry of the creature or gameobject whose loot the actor has open
 (0 without one). `corpse_loot_template`, `corpse_loot_min_gold` and `corpse_loot_max_gold` read the open creature
 corpse's template loot ID and money bounds before rate scaling. They return -1 without an open creature corpse.
+`skinning_loot_chance` reads the configured chance for `item` in the default loot mode of skinning table `entry`
+before rolling. It returns -1 if the item has no matching row or more than one matching row.
 `fishing_event_armed` is 1 while the actor has a `.fishingevent force` event waiting for its next
 open-water catch. `fishing_event_misses` counts the actor's open-water catches in a row without a fishing event while
 events are enabled (the bad-luck protection count); an event resets it to 0.

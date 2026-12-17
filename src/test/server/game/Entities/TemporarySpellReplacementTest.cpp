@@ -161,6 +161,10 @@ constexpr std::array<uint32, 8> REAP_RANKS = {
 };
 constexpr uint32 SPELL_THRESH = 505170;
 constexpr uint32 SPELL_BLOODSHATTER = 505326;
+constexpr std::array<uint32, 6> PRIMORDIAL_BLAST_RANKS = {
+    800732, 502823, 502824, 502825, 502826, 502827
+};
+constexpr uint32 SPELL_RUNIC_OBLITERATION = 805794;
 }
 
 TEST_F(TemporarySpellReplacementTest, BatchDeduplicatesIdenticalMultiRankTransitions)
@@ -378,4 +382,49 @@ TEST_F(TemporarySpellReplacementTest, DeactivatedNonStackableReplacementRankSupe
     EXPECT_TRUE(log.learned.empty());
     EXPECT_TRUE(log.removed.empty());
     EXPECT_EQ(player->GetTemporarySpellReplacement(flamesOfXoroth), warbringerR2);
+}
+
+TEST_F(TemporarySpellReplacementTest, CastAsSendsLowerRankRequestsToTheTopRankWhileTheReplacementStands)
+{
+    RecordedPackets log;
+    ReplacementTestPlayer* player = CreateReplacementPlayer(log);
+    for (uint32 rank : PRIMORDIAL_BLAST_RANKS)
+        player->AddActiveSpellForTest(rank);
+    player->AddActiveSpellForTest(SPELL_RUNIC_OBLITERATION);
+    uint32 const top = PRIMORDIAL_BLAST_RANKS.back();
+    uint32 const lower = PRIMORDIAL_BLAST_RANKS[4];
+
+    std::vector<Player::TemporarySpellReplacementChange> applyBatch;
+    for (uint32 rank : PRIMORDIAL_BLAST_RANKS)
+        applyBatch.push_back({ rank, SPELL_RUNIC_OBLITERATION, false, rank == top, rank == top ? 0 : top });
+    player->SetTemporarySpellReplacements(applyBatch);
+
+    for (uint32 rank : PRIMORDIAL_BLAST_RANKS)
+    {
+        EXPECT_EQ(player->GetTemporarySpellReplacement(rank), SPELL_RUNIC_OBLITERATION);
+        EXPECT_EQ(player->GetCastReplacement(rank), top);
+    }
+    EXPECT_EQ(player->GetCastReplacement(SPELL_RUNIC_OBLITERATION), SPELL_RUNIC_OBLITERATION);
+
+    player->SetSpellActiveForTest(top, false);
+    EXPECT_EQ(player->GetCastReplacement(lower), lower);
+    player->SetSpellActiveForTest(top, true);
+
+    player->SetTemporarySpellReplacement(lower, 0);
+    EXPECT_EQ(player->GetCastReplacement(lower), lower);
+
+    std::vector<Player::TemporarySpellReplacementChange> redirectBatch;
+    for (uint32 rank : PRIMORDIAL_BLAST_RANKS)
+        redirectBatch.push_back({ rank, SPELL_RUNIC_OBLITERATION, true, rank == top });
+    player->SetTemporarySpellReplacements(redirectBatch);
+    for (uint32 rank : PRIMORDIAL_BLAST_RANKS)
+        EXPECT_EQ(player->GetCastReplacement(rank), SPELL_RUNIC_OBLITERATION);
+
+    player->SetTemporarySpellReplacements(applyBatch);
+    std::vector<Player::TemporarySpellReplacementChange> clearBatch;
+    for (uint32 rank : PRIMORDIAL_BLAST_RANKS)
+        clearBatch.push_back({ rank, 0, true, true });
+    player->SetTemporarySpellReplacements(clearBatch);
+    for (uint32 rank : PRIMORDIAL_BLAST_RANKS)
+        EXPECT_EQ(player->GetCastReplacement(rank), rank);
 }

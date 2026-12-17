@@ -1,0 +1,171 @@
+{
+  "schema": 1,
+  "name": "Princess Theradras can be tanked at the shore on Heroic",
+  "contract": [
+    "Groups tank Princess Theradras (12201) at the water's edge below her ledge, about 68 yards from her spawn.",
+    "Her Heroic and Mythic leash of 50 yards reset her there (#14836); it now reaches the shore."
+  ],
+  "timeout_ms": 120000,
+  "location": {
+    "map": 0,
+    "x": -8914.0,
+    "y": -133.0,
+    "z": 80.6,
+    "o": 0.0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "melee_hit_rating": 10000
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "ascension_dungeon_difficulty_packet",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 349,
+      "x": 27.9,
+      "y": 80.2,
+      "z": -124.4,
+      "o": 1.57,
+      "ignore_access": true
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: p is in a Heroic Maraudon",
+      "actor": "p",
+      "metric": "map_difficulty",
+      "equals": 1,
+      "within_ms": 15000
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_health",
+      "actor": "p",
+      "value": 100000000,
+      "maximum": 100000000
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "as": "theradras",
+      "entry": 12201,
+      "distance": 3,
+      "unowned": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p",
+      "entry": 12201
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "relocate",
+      "label": "p pulls her toward the shore, step 1",
+      "actor": "p",
+      "dx": 0.0,
+      "dy": -17.0
+    },
+    {
+      "action": "wait",
+      "ms": 4000
+    },
+    {
+      "action": "relocate",
+      "label": "p pulls her toward the shore, step 2",
+      "actor": "p",
+      "dx": 0.0,
+      "dy": -17.0
+    },
+    {
+      "action": "wait",
+      "ms": 4000
+    },
+    {
+      "action": "relocate",
+      "label": "p pulls her toward the shore, step 3",
+      "actor": "p",
+      "dx": 0.0,
+      "dy": -17.0
+    },
+    {
+      "action": "wait",
+      "ms": 4000
+    },
+    {
+      "action": "relocate",
+      "label": "p pulls her toward the shore, step 4",
+      "actor": "p",
+      "dx": 0.0,
+      "dy": -17.0
+    },
+    {
+      "action": "wait",
+      "ms": 4000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Theradras followed p more than 55 yards from her spawn",
+      "actor": "p",
+      "metric": "nearby_creature_count",
+      "entry": 12201,
+      "min_home_distance": 55,
+      "equals": 1,
+      "within_ms": 20000
+    },
+    {
+      "action": "wait",
+      "ms": 8000
+    },
+    {
+      "action": "assert",
+      "label": "She keeps fighting p at the shore",
+      "actor": "p",
+      "metric": "nearby_creature_count",
+      "entry": 12201,
+      "min_home_distance": 55,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "p is still in combat with her",
+      "actor": "p",
+      "metric": "combat",
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "She does not reset",
+      "actor": "p",
+      "metric": "nearby_creature_at_client",
+      "entry": 12201,
+      "equals": 1
+    }
+  ]
+}

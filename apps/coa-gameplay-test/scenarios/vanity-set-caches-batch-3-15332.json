@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "name": "Vanity set caches grant all missing bows, arrow incarnations, and alternate set pieces (#15332)",
+  "contract": "rev_20261216_15332_coa_vanity_set_caches_and_vendor_batch3.sql completes ethereal_bazaar_set_cache rows for Eagletalon Arsenals (#15332), Oathsworn Arsenals (#13560), Thirsty Gladiator's Chain Armorset (#15385), Matriarch's Ceremonial Regalia boxes (#15988), Fireplume Regalia (#11629), and Untethered Oracle's Vestiture (Refs #15314). Expected: opening representative caches 410241, 262648, 1005774, 406316, 299773, and 295311 succeeds without failure, consumes each cache, and places both existing and newly added member items in inventory.",
+  "timeout_ms": 90000,
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 29,
+      "level": 60
+    }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let login hooks settle", "ms": 3000 },
+    { "action": "add_item", "actor": "p", "item": 14156, "count": 4 },
+    { "action": "equip", "actor": "p", "item": 14156, "slot": 19 },
+    { "action": "equip", "actor": "p", "item": 14156, "slot": 20 },
+    { "action": "equip", "actor": "p", "item": 14156, "slot": 21 },
+    { "action": "equip", "actor": "p", "item": 14156, "slot": 22 },
+    { "action": "wait", "ms": 500 },
+    {
+      "action": "assert",
+      "label": "SETUP: at least 75 free bag slots for all opened set pieces",
+      "actor": "p",
+      "metric": "free_inventory_slots",
+      "min": 75
+    },
+
+    { "action": "add_item", "actor": "p", "item": 410241 },
+    { "action": "use_item", "label": "Open Verdant Eagletalon Arsenal (#15332)", "actor": "p", "item": 410241, "spell": 60034 },
+    { "action": "wait", "ms": 500 },
+    { "action": "assert", "label": "#15332 set box opens without failure", "actor": "p", "metric": "cast_failure", "spell": 60034, "equals": 0 },
+    { "action": "assert", "label": "#15332 existing Verdant Eagletalon Recurve 399221 delivered", "actor": "p", "metric": "item_count", "item": 399221, "equals": 1 },
+    { "action": "assert", "label": "DISCRIMINATING: #15332 missing Verdant Eagletalon Bow 399228 delivered", "actor": "p", "metric": "item_count", "item": 399228, "equals": 1 },
+    { "action": "assert", "label": "DISCRIMINATING: #15332 missing Incarnation: Verdant Eagletalon Arrow 399242 delivered", "actor": "p", "metric": "item_count", "item": 399242, "equals": 1 },
+    { "action": "assert", "label": "#15332 Verdant Eagletalon Arsenal consumed", "actor": "p", "metric": "item_count", "item": 410241, "equals": 0 },
+
+    { "action": "add_item", "actor": "p", "item": 262648 },
+    { "action": "use_item", "label": "Open Cerulean Oathsworn Arsenal (#13560)", "actor": "p", "item": 262648, "spell": 60034 },
+    { "action": "wait", "ms": 500 },
+    { "action": "assert", "label": "#13560 existing Cerulean Oathsworn Bow 108428 delivered", "actor": "p", "metric": "item_count", "item": 108428, "equals": 1 },
+    { "action": "assert", "label": "DISCRIMINATING: #13560 missing Incarnation: Cerulean Oathsworn Arrow 124526 delivered", "actor": "p", "metric": "item_count", "item": 124526, "equals": 1 },
+    { "action": "assert", "label": "#13560 Cerulean Oathsworn Arsenal consumed", "actor": "p", "metric": "item_count", "item": 262648, "equals": 0 },
+
+    { "action": "add_item", "actor": "p", "item": 1005774 },
+    { "action": "use_item", "label": "Open Thirsty Gladiator's Chain Armorset (#15385)", "actor": "p", "item": 1005774, "spell": 60034 },
+    { "action": "wait", "ms": 500 },
+    { "action": "assert", "label": "#15385 existing Thirsty Gladiator's Chain Links 1005765 delivered", "actor": "p", "metric": "item_count", "item": 1005765, "equals": 1 },
+    { "action": "assert", "label": "DISCRIMINATING: #15385 missing Thirsty Gladiator's Chain Spaulders 1005772 delivered", "actor": "p", "metric": "item_count", "item": 1005772, "equals": 1 },
+    { "action": "assert", "label": "#15385 Thirsty Gladiator's Chain Armorset consumed", "actor": "p", "metric": "item_count", "item": 1005774, "equals": 0 },
+
+    { "action": "add_item", "actor": "p", "item": 406316 },
+    { "action": "use_item", "label": "Open Autumnal Matriarch's Ceremonial Regalia (#15988)", "actor": "p", "item": 406316, "spell": 60034 },
+    { "action": "wait", "ms": 500 },
+    { "action": "assert", "label": "#15988 existing Autumnal Matriarch's Ceremonial Bracers 406342 delivered", "actor": "p", "metric": "item_count", "item": 406342, "equals": 1 },
+    { "action": "assert", "label": "DISCRIMINATING: #15988 Branches 406351 delivered", "actor": "p", "metric": "item_count", "item": 406351, "equals": 1 },
+    { "action": "assert", "label": "DISCRIMINATING: #15988 Flowers 406352 delivered", "actor": "p", "metric": "item_count", "item": 406352, "equals": 1 },
+    { "action": "assert", "label": "DISCRIMINATING: #15988 Garment 406353 delivered", "actor": "p", "metric": "item_count", "item": 406353, "equals": 1 },
+    { "action": "assert", "label": "DISCRIMINATING: #15988 Diadem 406403 delivered", "actor": "p", "metric": "item_count", "item": 406403, "equals": 1 },
+    { "action": "assert", "label": "DISCRIMINATING: #15988 Skirt 406409 delivered", "actor": "p", "metric": "item_count", "item": 406409, "equals": 1 },
+    { "action": "assert", "label": "DISCRIMINATING: #15988 Breeches 406415 delivered", "actor": "p", "metric": "item_count", "item": 406415, "equals": 1 },
+    { "action": "assert", "label": "DISCRIMINATING: #15988 Blooming Wake 300112 delivered", "actor": "p", "metric": "item_count", "item": 300112, "equals": 1 },
+    { "action": "assert", "label": "#15988 Autumnal Matriarch's Ceremonial Regalia consumed", "actor": "p", "metric": "item_count", "item": 406316, "equals": 0 },
+
+    { "action": "add_item", "actor": "p", "item": 299773 },
+    { "action": "use_item", "label": "Open Fireplume Regalia (#11629)", "actor": "p", "item": 299773, "spell": 60034 },
+    { "action": "wait", "ms": 500 },
+    { "action": "assert", "label": "#11629 existing Fireplume Bands 393621 delivered", "actor": "p", "metric": "item_count", "item": 393621, "equals": 1 },
+    { "action": "assert", "label": "DISCRIMINATING: #11629 Fireplume Pauldrons 393629 delivered", "actor": "p", "metric": "item_count", "item": 393629, "equals": 1 },
+    { "action": "assert", "label": "DISCRIMINATING: #11629 Fireplume Buckle 393630 delivered", "actor": "p", "metric": "item_count", "item": 393630, "equals": 1 },
+    { "action": "assert", "label": "DISCRIMINATING: #11629 Fireplume Blouse 393631 delivered", "actor": "p", "metric": "item_count", "item": 393631, "equals": 1 },
+    { "action": "assert", "label": "DISCRIMINATING: #11629 Fireplume Mask 393632 delivered", "actor": "p", "metric": "item_count", "item": 393632, "equals": 1 },
+    { "action": "assert", "label": "DISCRIMINATING: #11629 Fireplume Halter 393633 delivered", "actor": "p", "metric": "item_count", "item": 393633, "equals": 1 },
+    { "action": "assert", "label": "DISCRIMINATING: #11629 Fireplume Shorts 393634 delivered", "actor": "p", "metric": "item_count", "item": 393634, "equals": 1 },
+    { "action": "assert", "label": "#11629 Fireplume Regalia consumed", "actor": "p", "metric": "item_count", "item": 299773, "equals": 0 },
+
+    { "action": "add_item", "actor": "p", "item": 295311 },
+    { "action": "use_item", "label": "Open Untethered Oracle's Vestiture (Refs #15314)", "actor": "p", "item": 295311, "spell": 60034 },
+    { "action": "wait", "ms": 500 },
+    { "action": "assert", "label": "#15314 existing Untethered Oracle's Bands 393538 delivered", "actor": "p", "metric": "item_count", "item": 393538, "equals": 1 },
+    { "action": "assert", "label": "DISCRIMINATING: #15314 Adornment 393547 delivered", "actor": "p", "metric": "item_count", "item": 393547, "equals": 1 },
+    { "action": "assert", "label": "DISCRIMINATING: #15314 Cord 393548 delivered", "actor": "p", "metric": "item_count", "item": 393548, "equals": 1 },
+    { "action": "assert", "label": "DISCRIMINATING: #15314 Tunic 393549 delivered", "actor": "p", "metric": "item_count", "item": 393549, "equals": 1 },
+    { "action": "assert", "label": "DISCRIMINATING: #15314 Crown 393599 delivered", "actor": "p", "metric": "item_count", "item": 393599, "equals": 1 },
+    { "action": "assert", "label": "DISCRIMINATING: #15314 Shirt 393605 delivered", "actor": "p", "metric": "item_count", "item": 393605, "equals": 1 },
+    { "action": "assert", "label": "#15314 Untethered Oracle's Vestiture consumed", "actor": "p", "metric": "item_count", "item": 295311, "equals": 0 }
+  ]
+}

@@ -1,15 +1,20 @@
 {
   "schema": 1,
-  "name": "Class buffs: Banner of Conquest and Horn of War are support crit buffs that replace each other",
+  "name": "Class buffs: Banner of Conquest and Horn of War keep the first support crit aura on a member",
   "contract": [
     "Class reviewer feedback 2026-11-22 (PR #13237): Horn of War, Focal Point, Fleshbending, Frozen Blades,",
     "Banner of Conquest and Infused With Power are the 5% crit buffs of the support specs and keep one at a time.",
     "Banner of Conquest 500264 (Guardian, class 18) is a 20 second raid area aura, SPELL_AURA_MOD_CRIT_PCT base",
     "points 4: +5%, that the endless Banner of Conquest 500261 pulses; 500261's tooltip says it does not stack",
-    "with similar effects, and the generator lists 500264 as a support buff, so spell_group 2113005 (rule 1,",
-    "SPELL_GROUP_STACK_RULE_EXCLUSIVE) holds it beside Horn of War 800086 (Ranger, class 21, 30 seconds, +5%).",
-    "Expected: on a grouped ally Horn of War replaces the Banner of Conquest aura, and the banner's area updates",
-    "do not put it back while Horn of War lasts."
+    "with similar effects, and the generator lists 500264 as a support buff, so spell_group 2113005 (rule 5",
+    "since #15288, SPELL_GROUP_STACK_RULE_EXCLUSIVE_STRONGEST) holds it beside Horn of War 800086 (Ranger, class 21,",
+    "30 seconds, +5%). Both reach the ally only through their raid area auras (AscensionRangerTalents.cpp moves Horn",
+    "of War's effect 1 to its caster). Owner ruling, 2026-12-16 (#15288, ADR 1709, OQ3 A): two equal group auras keep",
+    "the first one, an accepted limit; Aura::UpdateTargetMap refuses an area aura on a member holding an aura it",
+    "cannot stack with. Expected: the Ranger carries his Horn of War, while the grouped ally keeps the Banner of",
+    "Conquest aura and does not receive Horn of War, also after several area aura updates. The LIMIT steps give the",
+    "same result under stock rule 1 and rule 5; a rule 3 decision (both stay) or a newest-replaces reading would put",
+    "Horn of War on the ally."
   ],
   "timeout_ms": 60000,
   "players": [
@@ -95,8 +100,8 @@
     },
     {
       "action": "assert",
-      "label": "SETUP: Horn of War reaches the ally",
-      "actor": "ally",
+      "label": "SETUP: Horn of War went off on the Ranger",
+      "actor": "ranger",
       "metric": "aura",
       "spell": 800086,
       "caster": "ranger",
@@ -105,25 +110,25 @@
     },
     {
       "action": "wait",
-      "label": "Give the banner's area aura updates time to try the ally again",
+      "label": "Give Horn of War's area aura updates time to try the ally",
       "ms": 4000
     },
     {
       "action": "assert",
-      "label": "DISCRIMINATING: support crit buffs keep one, so Horn of War replaced the Banner of Conquest aura",
-      "actor": "ally",
-      "metric": "aura",
-      "spell": 500264,
-      "caster": "guardian",
-      "equals": 0
-    },
-    {
-      "action": "assert",
-      "label": "DISCRIMINATING: the banner does not push Horn of War off the ally",
+      "label": "LIMIT (OQ3): the equal Horn of War does not replace the Banner aura on the ally",
       "actor": "ally",
       "metric": "aura",
       "spell": 800086,
       "caster": "ranger",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "LIMIT (OQ3): the ally keeps the first support crit aura, Banner of Conquest",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 500264,
+      "caster": "guardian",
       "equals": 1
     }
   ]
