@@ -13,6 +13,7 @@
 #include "GlobalScript.h"
 #include "Group.h"
 #include "Item.h"
+#include "LFGMgr.h"
 #include "ItemScript.h"
 #include "Log.h"
 #include "LootMgr.h"
@@ -175,6 +176,15 @@ namespace
         return group && group->isLFGGroup();
     }
 
+    bool QueuedRandomDungeon(Player const* player)
+    {
+        if (!InDungeonFinderGroup(player))
+            return false;
+        lfg::LfgDungeonSet const& selected = sLFGMgr->GetSelectedDungeons(player->GetGUID());
+        lfg::LFGDungeonData const* dungeon = selected.empty() ? nullptr : sLFGMgr->GetLFGDungeon(*selected.begin());
+        return dungeon && dungeon->type == lfg::LFG_TYPE_RANDOM;
+    }
+
     bool IsDungeonSpoils(Item const* item)
     {
         return item && item->GetTemplate()->HasFlag(ITEM_FLAG_HAS_LOOT) &&
@@ -295,12 +305,14 @@ public:
         uint32 const reward = FinalBossReward(map);
         if (!reward)
             return;
-        map->DoForAllPlayers([reward](Player* player)
+        bool const mythicSpoils = map->GetSpawnMode() == 2;
+        map->DoForAllPlayers([reward, mythicSpoils](Player* player)
         {
-            if (reward == DungeonSpoils && InDungeonFinderGroup(player))
-                return;
             CoAEconomyLog::GainScope scope(player, CoAEconomyLog::Tag(CoAEconomyEvent::Reward, CoAGrantSource::DungeonBoss));
-            player->AddItem(reward, 1);
+            if (reward != DungeonSpoils || !InDungeonFinderGroup(player))
+                player->AddItem(reward, 1);
+            if (mythicSpoils && !QueuedRandomDungeon(player))
+                player->AddItem(DungeonSpoilsMythic, 1);
         });
     }
 
