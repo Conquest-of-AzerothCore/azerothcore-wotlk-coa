@@ -222,6 +222,15 @@
     },
     {
       "action": "assert",
+      "label": "Entering alone does not lock the raid",
+      "actor": "raider",
+      "metric": "permanent_instance_bind",
+      "id": 881,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
       "label": "CONTROL: the map is on the normal difficulty",
       "actor": "raider",
       "metric": "map_difficulty",
@@ -306,6 +315,15 @@
     {
       "action": "close_loot",
       "actor": "raider"
+    },
+    {
+      "action": "assert",
+      "label": "Permanent Normal bind after the kill",
+      "actor": "raider",
+      "metric": "permanent_instance_bind",
+      "id": 881,
+      "equals": 1,
+      "within_ms": 3000
     },
     {
       "action": "assert",

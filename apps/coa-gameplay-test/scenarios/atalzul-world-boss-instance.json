@@ -199,6 +199,15 @@
       "within_ms": 8000
     },
     {
+      "action": "assert",
+      "label": "Entering alone does not lock the raid",
+      "actor": "raider",
+      "metric": "permanent_instance_bind",
+      "id": 890,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
       "action": "summon",
       "actor": "raider",
       "entry": 67532,
@@ -271,6 +280,15 @@
     {
       "action": "close_loot",
       "actor": "raider"
+    },
+    {
+      "action": "assert",
+      "label": "Permanent Normal bind after the kill",
+      "actor": "raider",
+      "metric": "permanent_instance_bind",
+      "id": 890,
+      "equals": 1,
+      "within_ms": 3000
     },
     {
       "action": "assert",

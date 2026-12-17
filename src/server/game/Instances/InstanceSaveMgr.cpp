@@ -804,7 +804,8 @@ void InstanceSaveMgr::_ResetOrWarnAll(uint32 mapid, Difficulty difficulty, bool 
     }
 }
 
-InstancePlayerBind* InstanceSaveMgr::PlayerBindToInstance(ObjectGuid guid, InstanceSave* save, bool permanent, Player* player /*= nullptr*/)
+InstancePlayerBind* InstanceSaveMgr::PlayerBindToInstance(ObjectGuid guid, InstanceSave* save, bool permanent, Player* player,
+    CharacterDatabaseTransaction trans)
 {
     bool const persistBinding = !sToCloud9Sidecar->ClusterModeEnabled() || sToCloud9Sidecar->IsMapAssigned(save->GetMapId());
     InstancePlayerBind& bind = playerBindStorage[guid]->m[save->GetDifficulty()][save->GetMapId()];
@@ -822,7 +823,7 @@ InstancePlayerBind* InstanceSaveMgr::PlayerBindToInstance(ObjectGuid guid, Insta
             stmt->SetData(2, guid.GetCounter());
             stmt->SetData(3, bind.save->GetInstanceId());
             if (persistBinding)
-                CharacterDatabase.Execute(stmt);
+                CharacterDatabase.ExecuteOrAppend(trans, stmt);
         }
     }
     else
@@ -850,7 +851,7 @@ InstancePlayerBind* InstanceSaveMgr::PlayerBindToInstance(ObjectGuid guid, Insta
         stmt->SetData(1, save->GetInstanceId());
         stmt->SetData(2, permanent);
         if (persistBinding)
-            CharacterDatabase.Execute(stmt);
+            CharacterDatabase.ExecuteOrAppend(trans, stmt);
 
         if (player)
             player->UpdateAchievementCriteria(ACHIEVEMENT_CRITERIA_TYPE_COMPLETE_RAID, 1);

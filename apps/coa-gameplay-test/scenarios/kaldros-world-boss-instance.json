@@ -24,6 +24,36 @@
       "level": 60,
       "melee_hit_rating": 10000,
       "expertise_rating": 10000
+    },
+    {
+      "id": "mate1",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "mate2",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "mate3",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "mate4",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "mate5",
+      "race": 1,
+      "class": 1,
+      "level": 60
     }
   ],
   "steps": [
@@ -102,6 +132,69 @@
       "ms": 500
     },
     {
+      "action": "group",
+      "actor": "raider",
+      "target": "mate1",
+      "label": "Back on Normal, the raider leads a raid group, as his map takes only raids",
+      "loot_method": 0
+    },
+    {
+      "action": "group",
+      "actor": "raider",
+      "target": "mate2"
+    },
+    {
+      "action": "group",
+      "actor": "raider",
+      "target": "mate3"
+    },
+    {
+      "action": "group",
+      "actor": "raider",
+      "target": "mate4"
+    },
+    {
+      "action": "group",
+      "actor": "raider",
+      "target": "mate5"
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "console",
+      "label": "SETUP: the realm is at the Zul'Gurub release stage",
+      "command": "raidphase set 3",
+      "restore": "raidphase clear"
+    },
+    {
+      "action": "use_gameobject",
+      "actor": "raider",
+      "entry": 978080
+    },
+    {
+      "action": "gossip_select",
+      "actor": "raider",
+      "option": 0
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: at the Zul'Gurub stage his map stays closed",
+      "actor": "raider",
+      "metric": "map_id",
+      "equals": 1
+    },
+    {
+      "action": "console",
+      "label": "SETUP: the realm reaches the Molten Core release stage",
+      "command": "raidphase set 4"
+    },
+    {
       "action": "use_gameobject",
       "actor": "raider",
       "entry": 978080
@@ -119,6 +212,15 @@
       "metric": "map_id",
       "equals": 884,
       "within_ms": 8000
+    },
+    {
+      "action": "assert",
+      "label": "Entering alone does not lock the raid",
+      "actor": "raider",
+      "metric": "permanent_instance_bind",
+      "id": 884,
+      "equals": 0,
+      "within_ms": 3000
     },
     {
       "action": "summon",
@@ -281,6 +383,13 @@
       "within_ms": 15000
     },
     {
+      "action": "snapshot",
+      "actor": "raider",
+      "metric": "item_count",
+      "item": 975001,
+      "save_as": "tokens_before_boss"
+    },
+    {
       "action": "attack_nearby",
       "actor": "raider",
       "entry": 978080,
@@ -312,6 +421,15 @@
     },
     {
       "action": "assert",
+      "label": "Permanent Normal bind after the kill",
+      "actor": "raider",
+      "metric": "permanent_instance_bind",
+      "id": 884,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
       "label": "250 Runes of Ascension",
       "actor": "raider",
       "metric": "item_count",
@@ -326,7 +444,8 @@
       "metric": "item_count",
       "item": 975001,
       "min": 100,
-      "max": 152
+      "max": 152,
+      "relative_to": "tokens_before_boss"
     },
     {
       "action": "assert",
