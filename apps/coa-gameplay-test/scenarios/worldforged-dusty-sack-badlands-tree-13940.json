@@ -1,0 +1,93 @@
+{
+  "schema": 1,
+  "name": "Worldforged Dusty Sack hangs in its Badlands tree (#13940)",
+  "contract": "#13940 reported the hanging Dusty Sack pickup (gameobject entry 518346, guid 6940392) half buried. 2026_09_23_05 had moved it to a rounded map pin at (-6966.7, -2302.8) and #10519 put it on the ground there, so the lower 2.7 yd of the hanging model was in the ground. rev_20261217_13940 restores the realm catalogue position (8 sightings) in the tree, (-6961.47, -2296.15, 247.669). Expected: the sack hangs in the tree and a player standing under it can open it.",
+  "timeout_ms": 60000,
+  "location": {
+    "map": 0,
+    "x": -6960.0,
+    "y": -2294.5,
+    "z": 242.5,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "SETUP: the pickup is in the area",
+      "metric": "nearby_gameobject_count",
+      "entry": 518346,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "DISCRIMINATING: the sack hangs in the tree instead of 8.8 yd away in the ground",
+      "metric": "spawn_distance",
+      "x": -6961.47,
+      "y": -2296.15,
+      "z": 247.669,
+      "max": 0.3,
+      "guid": 6940392,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "it is not under water",
+      "metric": "spawn_submerged",
+      "equals": 0,
+      "guid": 6940392,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 642,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "p",
+      "spell": 3365,
+      "target_gameobject": 518346
+    },
+    {
+      "action": "wait",
+      "ms": 5500
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "the pickup is within reach and opens",
+      "metric": "cast_failure",
+      "spell": 3365,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "its loot is shown",
+      "metric": "loot_count",
+      "min": 1,
+      "within_ms": 3000
+    }
+  ]
+}

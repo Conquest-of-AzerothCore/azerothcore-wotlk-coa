@@ -1,0 +1,103 @@
+{
+  "schema": 1,
+  "name": "Worldforged Mutated Threshadon Heart lies on the Fresh Threshadon Carcass in Un'Goro (#14366)",
+  "contract": "#14366 reported the Mutated Threshadon Heart pickup (gameobject entry 96184, guid 6942168) beside the carcass instead of on it. A terrain-only height pass had moved it to the ground at (-7373.4, -2009.7, -270.09), 5.6 yd from the realm dump position on the Fresh Threshadon Carcass gameobject. rev_20261217_14366 restores (-7371.22, -2006.36, -266.137). The carcass is a gameobject the terrain measure does not see, so the heart stands about 3.7 yd above the terrain. Expected: the heart lies on the carcass and opens.",
+  "timeout_ms": 60000,
+  "location": {
+    "map": 1,
+    "x": -7373.0,
+    "y": -2004.0,
+    "z": -269.8,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 1,
+      "level": 52
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "SETUP: the pickup is in the area",
+      "metric": "nearby_gameobject_count",
+      "entry": 96184,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "DISCRIMINATING: the heart lies on the carcass instead of 5.6 yd away on the ground",
+      "metric": "spawn_distance",
+      "x": -7371.22,
+      "y": -2006.36,
+      "z": -266.137,
+      "max": 0.3,
+      "guid": 6942168,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "it lies on top of the carcass, above the terrain",
+      "metric": "spawn_ground_gap",
+      "min": 3.4,
+      "max": 4.0,
+      "guid": 6942168,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "it is not under water",
+      "metric": "spawn_submerged",
+      "equals": 0,
+      "guid": 6942168,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 642,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "p",
+      "spell": 3365,
+      "target_gameobject": 96184
+    },
+    {
+      "action": "wait",
+      "ms": 5500
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "the pickup is within reach and opens",
+      "metric": "cast_failure",
+      "spell": 3365,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "its loot is shown",
+      "metric": "loot_count",
+      "min": 1,
+      "within_ms": 3000
+    }
+  ]
+}

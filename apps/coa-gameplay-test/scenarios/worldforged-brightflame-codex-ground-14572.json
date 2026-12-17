@@ -1,0 +1,103 @@
+{
+  "schema": 1,
+  "name": "Worldforged Brightflame Codex lies on the hillside instead of in it (#14572)",
+  "contract": "#14572 reported the Brightflame Codex pickup (gameobject entry 340114, guid 6940186) clipping into the ground. It is at the right spot, but the book lies flat on a 0.5 slope, so its uphill edge was 0.13 yd in the ground at z 112.75. rev_20261217_14572 raises it to z 112.877, where the uphill edge rests on the ground. Expected: the codex lies on the slope and opens.",
+  "timeout_ms": 60000,
+  "location": {
+    "map": 0,
+    "x": 2507.5,
+    "y": -1648.5,
+    "z": 112.6,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 12,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "SETUP: the pickup is in the area",
+      "metric": "nearby_gameobject_count",
+      "entry": 340114,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "the codex stays at its spot",
+      "metric": "spawn_distance",
+      "x": 2506.4,
+      "y": -1647.9,
+      "z": 112.877,
+      "max": 0.05,
+      "guid": 6940186,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "DISCRIMINATING: the codex is raised so its uphill edge is not in the ground",
+      "metric": "spawn_ground_gap",
+      "min": 0.3,
+      "max": 0.6,
+      "guid": 6940186,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "it is not under water",
+      "metric": "spawn_submerged",
+      "equals": 0,
+      "guid": 6940186,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 642,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "p",
+      "spell": 3365,
+      "target_gameobject": 340114
+    },
+    {
+      "action": "wait",
+      "ms": 5500
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "the pickup is within reach and opens",
+      "metric": "cast_failure",
+      "spell": 3365,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "its loot is shown",
+      "metric": "loot_count",
+      "min": 1,
+      "within_ms": 3000
+    }
+  ]
+}
