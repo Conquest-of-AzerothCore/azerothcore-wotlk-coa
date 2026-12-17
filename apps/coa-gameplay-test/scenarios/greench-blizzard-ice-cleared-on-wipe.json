@@ -116,11 +116,11 @@
     },
     {
       "action": "console",
-      "command": ".revive Harness<a>"
+      "command": "revive Harnessa"
     },
     {
       "action": "console",
-      "command": ".revive Harness<b>"
+      "command": "revive Harnessb"
     },
     {
       "action": "set_health",
