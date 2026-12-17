@@ -1,8 +1,9 @@
 {
   "schema": 1,
   "name": "The Loremaster: characters who already hold both achievements receive it at login",
-  "contract": "A character stored with Loremaster of Eastern Kingdoms (1677) and Loremaster of Kalimdor (1680) receives The Loremaster (1682), CharTitles 125 and one mail with Loremaster's Colors (43300) at its next login, and no second mail at later logins. A character stored with only one of the two receives nothing.",
+  "contract": "With a level cap of 60: A character stored with Loremaster of Eastern Kingdoms (1677) and Loremaster of Kalimdor (1680) receives The Loremaster (1682), CharTitles 125 and one mail with Loremaster's Colors (43300) at its next login, and no second mail at later logins. A character stored with only one of the two receives nothing.",
   "timeout_ms": 120000,
+  "max_player_level": 60,
   "location": {
     "map": 1,
     "x": 1583.18,

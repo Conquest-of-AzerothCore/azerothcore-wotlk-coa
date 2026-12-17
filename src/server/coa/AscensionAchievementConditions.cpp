@@ -7,6 +7,7 @@
 #include "Player.h"
 #include "RBAC.h"
 #include "ScriptMgr.h"
+#include "World.h"
 #include "WorldSession.h"
 
 namespace
@@ -104,21 +105,28 @@ public:
     }
 };
 
-struct AzerothLoremasterAchievements
+struct LoremasterContinent
 {
-    uint32 EasternKingdoms;
-    uint32 Kalimdor;
-    uint32 Loremaster;
+    uint32 Alliance;
+    uint32 Horde;
+    uint32 MinimumLevelCap;
 };
 
-constexpr AzerothLoremasterAchievements ALLIANCE_AZEROTH_LOREMASTER = { 1676, 1678, 1681 };
-constexpr AzerothLoremasterAchievements HORDE_AZEROTH_LOREMASTER = { 1677, 1680, 1682 };
+constexpr LoremasterContinent LOREMASTER_CONTINENTS[] = {
+    { 1676, 1677, 0 },
+    { 1678, 1680, 0 },
+    { 1262, 1274, 70 },
+    { 41, 1360, 80 }
+};
 
-class AzerothLoremaster final : public PlayerScript
+constexpr uint32 THE_LOREMASTER_ALLIANCE = 1681;
+constexpr uint32 THE_LOREMASTER_HORDE = 1682;
+
+class ReleasedContentLoremaster final : public PlayerScript
 {
 public:
-    AzerothLoremaster()
-        : PlayerScript("AzerothLoremaster", { PLAYERHOOK_ON_LOGIN, PLAYERHOOK_ON_ACHI_COMPLETE }) { }
+    ReleasedContentLoremaster()
+        : PlayerScript("ReleasedContentLoremaster", { PLAYERHOOK_ON_LOGIN, PLAYERHOOK_ON_ACHI_COMPLETE }) { }
 
     void OnPlayerLogin(Player* player) override
     {
@@ -128,25 +136,33 @@ public:
 
     void OnPlayerAchievementComplete(Player* player, AchievementEntry const* achievement) override
     {
-        AzerothLoremasterAchievements const& azeroth = AchievementsOf(player);
-        if (achievement->ID == azeroth.EasternKingdoms || achievement->ID == azeroth.Kalimdor)
-            CompleteEarnedLoremaster(player);
+        for (LoremasterContinent const& continent : LOREMASTER_CONTINENTS)
+            if (achievement->ID == AchievementOf(player, continent.Alliance, continent.Horde))
+            {
+                CompleteEarnedLoremaster(player);
+                return;
+            }
     }
 
 private:
-    static AzerothLoremasterAchievements const& AchievementsOf(Player const* player)
+    static uint32 AchievementOf(Player const* player, uint32 alliance, uint32 horde)
     {
-        return player->GetTeamId(true) == TEAM_ALLIANCE ? ALLIANCE_AZEROTH_LOREMASTER : HORDE_AZEROTH_LOREMASTER;
+        return player->GetTeamId(true) == TEAM_ALLIANCE ? alliance : horde;
     }
 
     static AchievementEntry const* EarnedLoremaster(Player const* player)
     {
-        AzerothLoremasterAchievements const& azeroth = AchievementsOf(player);
-        if (player->IsGameMaster() || player->HasAchieved(azeroth.Loremaster)
-            || !player->HasAchieved(azeroth.EasternKingdoms) || !player->HasAchieved(azeroth.Kalimdor))
+        uint32 const loremaster = AchievementOf(player, THE_LOREMASTER_ALLIANCE, THE_LOREMASTER_HORDE);
+        if (player->IsGameMaster() || player->HasAchieved(loremaster))
             return nullptr;
 
-        return sAchievementStore.LookupEntry(azeroth.Loremaster);
+        uint32 const levelCap = sWorld->getIntConfig(CONFIG_MAX_PLAYER_LEVEL);
+        for (LoremasterContinent const& continent : LOREMASTER_CONTINENTS)
+            if (levelCap >= continent.MinimumLevelCap
+                && !player->HasAchieved(AchievementOf(player, continent.Alliance, continent.Horde)))
+                return nullptr;
+
+        return sAchievementStore.LookupEntry(loremaster);
     }
 
     static void CompleteEarnedLoremaster(Player* player)
@@ -183,6 +199,6 @@ void AddAscensionAchievementConditionScripts()
         new AchievementDifficultyCriteria(criteria);
 
     new RealmFirstAchievementPermission();
-    new AzerothLoremaster();
+    new ReleasedContentLoremaster();
     new LearnSkillLineSpellsCriteriaDataGate();
 }

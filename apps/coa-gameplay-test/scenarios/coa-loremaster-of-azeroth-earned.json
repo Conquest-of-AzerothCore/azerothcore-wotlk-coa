@@ -1,8 +1,9 @@
 {
   "schema": 1,
   "name": "The Loremaster: earned with the Eastern Kingdoms and Kalimdor achievements",
-  "contract": "Loremaster of Eastern Kingdoms and Loremaster of Kalimdor (Alliance 1676 and 1678, Horde 1677 and 1680) complete The Loremaster (Alliance 1681, Horde 1682), whose achievement_reward row gives CharTitles 125 and Loremaster's Colors (43300) by mail. One of the two alone gives nothing.",
+  "contract": "With a level cap of 60: Loremaster of Eastern Kingdoms and Loremaster of Kalimdor (Alliance 1676 and 1678, Horde 1677 and 1680) complete The Loremaster (Alliance 1681, Horde 1682), whose achievement_reward row gives CharTitles 125 and Loremaster's Colors (43300) by mail. One of the two alone gives nothing.",
   "timeout_ms": 90000,
+  "max_player_level": 60,
   "location": {
     "map": 1,
     "x": 1583.18,

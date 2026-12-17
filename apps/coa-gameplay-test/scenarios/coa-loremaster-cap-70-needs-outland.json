@@ -1,0 +1,169 @@
+{
+  "schema": 1,
+  "name": "The Loremaster: a level cap of 70 adds Loremaster of Outland",
+  "contract": "With a level cap of 70, The Loremaster (Alliance 1681, Horde 1682) needs Loremaster of Eastern Kingdoms, of Kalimdor and of Outland (Alliance 1262, Horde 1274), and not Northrend. It then gives CharTitles 125 and Loremaster's Colors (43300) by mail.",
+  "timeout_ms": 90000,
+  "max_player_level": 70,
+  "location": {
+    "map": 1,
+    "x": 1583.18,
+    "y": -4417.3,
+    "z": 8.35,
+    "o": 0.0
+  },
+  "players": [
+    {
+      "id": "horde",
+      "race": 2,
+      "class": 20,
+      "level": 60
+    },
+    {
+      "id": "alliance",
+      "race": 1,
+      "class": 20,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let the fixture settle",
+      "ms": 3000
+    },
+    {
+      "action": "complete_achievement",
+      "label": "Horde: earn Loremaster of Eastern Kingdoms",
+      "actor": "horde",
+      "achievement": 1677
+    },
+    {
+      "action": "complete_achievement",
+      "label": "Horde: earn Loremaster of Kalimdor",
+      "actor": "horde",
+      "achievement": 1680
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "The Loremaster still needs Outland",
+      "actor": "horde",
+      "metric": "has_achievement",
+      "equals": 0,
+      "within_ms": 5000,
+      "achievement": 1682
+    },
+    {
+      "action": "assert",
+      "label": "and so does its title",
+      "actor": "horde",
+      "metric": "has_title",
+      "equals": 0,
+      "within_ms": 5000,
+      "title": 125
+    },
+    {
+      "action": "complete_achievement",
+      "label": "Horde: earn Loremaster of Outland",
+      "actor": "horde",
+      "achievement": 1274
+    },
+    {
+      "action": "assert",
+      "label": "The Loremaster is earned",
+      "actor": "horde",
+      "metric": "has_achievement",
+      "equals": 1,
+      "within_ms": 5000,
+      "achievement": 1682
+    },
+    {
+      "action": "assert",
+      "label": "with the title 'Loremaster Name'",
+      "actor": "horde",
+      "metric": "has_title",
+      "equals": 1,
+      "within_ms": 5000,
+      "title": 125
+    },
+    {
+      "action": "assert",
+      "label": "and Loremaster's Colors by mail",
+      "actor": "horde",
+      "metric": "mail_has_item",
+      "equals": 1,
+      "within_ms": 5000,
+      "item": 43300
+    },
+    {
+      "action": "complete_achievement",
+      "label": "Alliance: earn Loremaster of Eastern Kingdoms",
+      "actor": "alliance",
+      "achievement": 1676
+    },
+    {
+      "action": "complete_achievement",
+      "label": "Alliance: earn Loremaster of Kalimdor",
+      "actor": "alliance",
+      "achievement": 1678
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "The Loremaster still needs Outland",
+      "actor": "alliance",
+      "metric": "has_achievement",
+      "equals": 0,
+      "within_ms": 5000,
+      "achievement": 1681
+    },
+    {
+      "action": "assert",
+      "label": "and so does its title",
+      "actor": "alliance",
+      "metric": "has_title",
+      "equals": 0,
+      "within_ms": 5000,
+      "title": 125
+    },
+    {
+      "action": "complete_achievement",
+      "label": "Alliance: earn Loremaster of Outland",
+      "actor": "alliance",
+      "achievement": 1262
+    },
+    {
+      "action": "assert",
+      "label": "The Loremaster is earned",
+      "actor": "alliance",
+      "metric": "has_achievement",
+      "equals": 1,
+      "within_ms": 5000,
+      "achievement": 1681
+    },
+    {
+      "action": "assert",
+      "label": "with the title 'Loremaster Name'",
+      "actor": "alliance",
+      "metric": "has_title",
+      "equals": 1,
+      "within_ms": 5000,
+      "title": 125
+    },
+    {
+      "action": "assert",
+      "label": "and Loremaster's Colors by mail",
+      "actor": "alliance",
+      "metric": "mail_has_item",
+      "equals": 1,
+      "within_ms": 5000,
+      "item": 43300
+    }
+  ]
+}
