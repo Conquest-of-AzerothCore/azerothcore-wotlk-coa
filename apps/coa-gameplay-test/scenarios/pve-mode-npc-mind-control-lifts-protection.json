@@ -11,7 +11,8 @@
     "The friend has 2000 melee hit and expertise rating, so Hamstring cannot miss, be dodged or parried. Once the",
     "15 s charm ends, the friend can no longer attack the formerly charmed player. 1000 direct damage run through the",
     "registered Unit::DealDamage hooks stays above 0 from the friend while the charm lasts and becomes 0 after it.",
-    "The dummy has 100 spell hit, because its Dominate Mind otherwise missed in about one run out of five."
+    "The dummy fights a level 20 player at level 16, so its Dominate Mind would miss 20% of the time. Krosh Hit",
+    "Buff 2132158 (Spell.dbc: +100% spell hit for 10 s) on the dummy rules that out."
   ],
   "timeout_ms": 60000,
   "location": { "map": 1, "x": 6387.91, "y": -2862.41, "z": 608.648, "o": 0 },
@@ -20,9 +21,6 @@
     {
       "id": "friend", "race": 1, "class": 1, "level": 20, "melee_hit_rating": 2000, "expertise_rating": 2000
     }
-  ],
-  "creatures": [
-    { "id": "dummy", "owner": "charmed", "entry": 12385, "level": 20, "distance": 5, "spell_hit_bonus": 100 }
   ],
   "steps": [
     { "action": "wait", "label": "Let login scripts settle", "ms": 3000 },
@@ -35,6 +33,14 @@
     { "action": "group", "label": "The friend joins the other player's group", "actor": "charmed", "target": "friend" },
     { "action": "set_health", "actor": "charmed", "value": 1000000, "maximum": 1000000 },
     { "action": "set_health", "actor": "friend", "value": 1000000, "maximum": 1000000 },
+    {
+      "action": "summon", "label": "A hostile dummy stands next to them", "actor": "charmed", "as": "dummy",
+      "entry": 12385, "distance": 5, "unowned": true
+    },
+    {
+      "action": "set_aura", "label": "The dummy gets 100 spell hit", "actor": "charmed", "target": "dummy",
+      "spell": 2132158, "stacks": 1
+    },
     {
       "action": "assert", "label": "SETUP: the dummy's spells cannot miss", "actor": "dummy",
       "metric": "spell_hit_chance", "equals": 100
