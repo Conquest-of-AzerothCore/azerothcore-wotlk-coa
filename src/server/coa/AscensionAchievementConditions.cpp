@@ -2,6 +2,7 @@
 #include "AchievementCriteriaScript.h"
 #include "AchievementMgr.h"
 #include "AchievementScript.h"
+#include "DBCStores.h"
 #include "Map.h"
 #include "Player.h"
 #include "RBAC.h"
@@ -103,6 +104,58 @@ public:
     }
 };
 
+struct AzerothLoremasterAchievements
+{
+    uint32 EasternKingdoms;
+    uint32 Kalimdor;
+    uint32 Loremaster;
+};
+
+constexpr AzerothLoremasterAchievements ALLIANCE_AZEROTH_LOREMASTER = { 1676, 1678, 1681 };
+constexpr AzerothLoremasterAchievements HORDE_AZEROTH_LOREMASTER = { 1677, 1680, 1682 };
+
+class AzerothLoremaster final : public PlayerScript
+{
+public:
+    AzerothLoremaster()
+        : PlayerScript("AzerothLoremaster", { PLAYERHOOK_ON_LOGIN, PLAYERHOOK_ON_ACHI_COMPLETE }) { }
+
+    void OnPlayerLogin(Player* player) override
+    {
+        if (EarnedLoremaster(player))
+            player->m_Events.AddEventAtOffset([player] { CompleteEarnedLoremaster(player); }, 1s);
+    }
+
+    void OnPlayerAchievementComplete(Player* player, AchievementEntry const* achievement) override
+    {
+        AzerothLoremasterAchievements const& azeroth = AchievementsOf(player);
+        if (achievement->ID == azeroth.EasternKingdoms || achievement->ID == azeroth.Kalimdor)
+            CompleteEarnedLoremaster(player);
+    }
+
+private:
+    static AzerothLoremasterAchievements const& AchievementsOf(Player const* player)
+    {
+        return player->GetTeamId(true) == TEAM_ALLIANCE ? ALLIANCE_AZEROTH_LOREMASTER : HORDE_AZEROTH_LOREMASTER;
+    }
+
+    static AchievementEntry const* EarnedLoremaster(Player const* player)
+    {
+        AzerothLoremasterAchievements const& azeroth = AchievementsOf(player);
+        if (player->IsGameMaster() || player->HasAchieved(azeroth.Loremaster)
+            || !player->HasAchieved(azeroth.EasternKingdoms) || !player->HasAchieved(azeroth.Kalimdor))
+            return nullptr;
+
+        return sAchievementStore.LookupEntry(azeroth.Loremaster);
+    }
+
+    static void CompleteEarnedLoremaster(Player* player)
+    {
+        if (AchievementEntry const* loremaster = EarnedLoremaster(player))
+            player->CompletedAchievement(loremaster);
+    }
+};
+
 class LearnSkillLineSpellsCriteriaDataGate final : public AchievementScript
 {
 public:
@@ -130,5 +183,6 @@ void AddAscensionAchievementConditionScripts()
         new AchievementDifficultyCriteria(criteria);
 
     new RealmFirstAchievementPermission();
+    new AzerothLoremaster();
     new LearnSkillLineSpellsCriteriaDataGate();
 }

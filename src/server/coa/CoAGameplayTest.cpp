@@ -9567,6 +9567,21 @@ private:
         record.put("mutants_active", SpellModMutants::Count(player));
     }
 
+    void CompleteAchievement(Player* player, Tree const& step)
+    {
+        AchievementEntry const* achievement = sAchievementStore.LookupEntry(step.get<uint32>("achievement"));
+        Require(achievement != nullptr, "complete_achievement needs an achievement from Achievement.dbc");
+        if (!step.get<bool>("stored", false))
+        {
+            player->CompletedAchievement(achievement);
+            return;
+        }
+        Require(!player->HasAchieved(achievement->ID), "Stored fixture achievement is already completed");
+        CharacterDatabase.DirectExecute(
+            "INSERT INTO character_achievement (guid, achievement, date) VALUES ({}, {}, {})",
+            player->GetGUID().GetCounter(), achievement->ID, GameTime::GetGameTime().count());
+    }
+
     void Act(Tree const& step, Tree& record)
     {
         std::string action = step.get<std::string>("action");
@@ -9711,6 +9726,11 @@ private:
             sScriptMgr->OnAfterLootTemplateProcess(&loot, nullptr, store, &mapless, true, true, LOOT_MODE_DEFAULT);
             Require(loot.items.empty(), "The mapless loot hook generated an item");
             record.put("loot_items", loot.items.size());
+            return;
+        }
+        if (action == "complete_achievement")
+        {
+            CompleteAchievement(player, step);
             return;
         }
         if (auto const found = _actors.find(id); found != _actors.end())

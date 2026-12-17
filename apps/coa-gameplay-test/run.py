@@ -484,6 +484,7 @@ ACTIONS = {
     'give_xp': ({'actor', 'amount'}, {'actor', 'amount'}),
     'set_xp_enabled': ({'actor', 'enabled'}, {'actor', 'enabled'}),
     'set_level': ({'actor', 'value'}, {'actor', 'value'}),
+    'complete_achievement': ({'actor', 'achievement'}, {'actor', 'achievement', 'stored'}),
     'set_reputation': ({'actor', 'id', 'value'}, {'actor', 'id', 'value'}),
     'set_health': ({'actor', 'value'}, {'actor', 'value', 'pet', 'maximum'}),
     'set_health_pct': ({'actor', 'pct'}, {'actor', 'pct', 'entry', 'target'}),
@@ -1252,6 +1253,8 @@ def validate(scenario, clock=REAL_CLOCK):
             require(step['winner'] in {'alliance', 'horde', 'draw'}, f'{where}: winner must be alliance, horde or draw')
         if action == 'set_level':
             number(step['value'], f'{where}.value', 1, 80, True)
+        if action == 'complete_achievement':
+            require(type(step.get('stored', False)) is bool, f'{where}: stored must be boolean')
         if action == 'set_reputation':
             number(step['id'], f'{where}.id', 1, 2**16 - 1, True)
             number(step['value'], f'{where}.value', -42000, 42999, True)
