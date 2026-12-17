@@ -1,0 +1,261 @@
+{
+  "schema": 1,
+  "name": "Elune's Glow procs Volley of Arrows (202066) at 2 ppm on Auto Shot (#15822)",
+  "contract": [
+    "#15822: Elune's Glow (515633) carries Volley of Arrows (spellid_1 = 202066, spelltrigger_1 = 2) with spellppmRate_1 = 0 while ItemSpells.dbc (row 36546) and its six RPG tiers (1379480..1393480) give 2 ppm. With spellppmRate_1 = 0 and ProcChance 101, Player::CastItemCombatSpell falls back to Unit::GetWeaponProcChance(), which returns 0 during ranged Auto Shot because Spell::cast resets BASE_ATTACK's timer.",
+    "Before the fix, item_spell_ppm for 515633 slot 0 reads 0 and 480 s of Auto Shot yields 0 casts/hits of 202066 on both a Hunter (172 hits) and a Starcaller (227 hits). After restoring spellppmRate_1 = 2 in rev_20261217_15822_coa_worldforged_batch9.sql, both classes proc Volley of Arrows onto the primary target and nearby dummy (3..40 hits over 480 s; ~16 expected at 2 ppm)."
+  ],
+  "timeout_ms": 600000,
+  "location": {
+    "map": 0,
+    "x": -9617.06,
+    "y": -288.949,
+    "z": 57.3053,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "h1",
+      "race": 1,
+      "class": 3,
+      "level": 60,
+      "ranged_hit_rating": 10000,
+      "spell_hit_rating": 10000
+    },
+    {
+      "id": "sc",
+      "race": 1,
+      "class": 26,
+      "level": 60,
+      "ranged_hit_rating": 10000,
+      "spell_hit_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "d1",
+      "owner": "h1",
+      "entry": 36,
+      "level": 60,
+      "health": 100000000,
+      "dx": 15,
+      "dy": 0
+    },
+    {
+      "id": "d1b",
+      "owner": "h1",
+      "entry": 36,
+      "level": 60,
+      "health": 100000000,
+      "dx": 16,
+      "dy": 0
+    },
+    {
+      "id": "d3",
+      "owner": "sc",
+      "entry": 36,
+      "level": 60,
+      "health": 100000000,
+      "dx": 15,
+      "dy": 40
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "teleport",
+      "actor": "sc",
+      "map": 0,
+      "x": -9617.06,
+      "y": -248.949,
+      "z": 57.3053,
+      "o": 0
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Elune's Glow (515633) slot 0 stores 2 ppm",
+      "actor": "h1",
+      "metric": "item_spell_ppm",
+      "item": 515633,
+      "slot": 0,
+      "equals": 2
+    },
+    {
+      "action": "learn",
+      "actor": "h1",
+      "spell": 264
+    },
+    {
+      "action": "set_skill",
+      "actor": "h1",
+      "skill": 45,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "learn",
+      "actor": "h1",
+      "spell": 75
+    },
+    {
+      "action": "set_aura",
+      "actor": "h1",
+      "spell": 46699,
+      "stacks": 1
+    },
+    {
+      "action": "add_item",
+      "actor": "h1",
+      "item": 515633
+    },
+    {
+      "action": "equip",
+      "actor": "h1",
+      "item": 515633,
+      "slot": 17
+    },
+    {
+      "action": "learn",
+      "actor": "sc",
+      "spell": 264
+    },
+    {
+      "action": "set_skill",
+      "actor": "sc",
+      "skill": 45,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "learn",
+      "actor": "sc",
+      "spell": 75
+    },
+    {
+      "action": "add_item",
+      "actor": "sc",
+      "item": 515633
+    },
+    {
+      "action": "equip",
+      "actor": "sc",
+      "item": 515633,
+      "slot": 17
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Hunter has Elune's Glow equipped in ranged slot",
+      "actor": "h1",
+      "metric": "equipped_item",
+      "slot": 17,
+      "equals": 515633
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Starcaller has Elune's Glow equipped in ranged slot",
+      "actor": "sc",
+      "metric": "equipped_item",
+      "slot": 17,
+      "equals": 515633
+    },
+    {
+      "action": "cast",
+      "actor": "h1",
+      "spell": 75,
+      "target": "d1"
+    },
+    {
+      "action": "cast",
+      "actor": "sc",
+      "spell": 75,
+      "target": "d3"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Hunter Auto Shot starts cleanly",
+      "actor": "h1",
+      "metric": "cast_failure",
+      "spell": 75,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Starcaller Auto Shot starts cleanly",
+      "actor": "sc",
+      "metric": "cast_failure",
+      "spell": 75,
+      "equals": 0
+    },
+    {
+      "action": "wait",
+      "ms": 480000
+    },
+    {
+      "action": "stop_attack",
+      "actor": "h1"
+    },
+    {
+      "action": "stop_attack",
+      "actor": "sc"
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "Hunter Auto Shot lands repeatedly over 480 s",
+      "actor": "h1",
+      "metric": "spell_damage_count",
+      "spell": 75,
+      "target": "d1",
+      "min": 100
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Hunter Auto Shot procs Volley of Arrows (202066) onto primary target at 2 ppm",
+      "actor": "h1",
+      "metric": "spell_damage_count",
+      "spell": 202066,
+      "target": "d1",
+      "min": 3,
+      "max": 40
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Volley of Arrows (202066) AoE also hits the nearby dummy",
+      "actor": "h1",
+      "metric": "spell_damage_count",
+      "spell": 202066,
+      "target": "d1b",
+      "min": 3,
+      "max": 40
+    },
+    {
+      "action": "assert",
+      "label": "Starcaller Auto Shot lands repeatedly over 480 s",
+      "actor": "sc",
+      "metric": "spell_damage_count",
+      "spell": 75,
+      "target": "d3",
+      "min": 150
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Starcaller Auto Shot procs Volley of Arrows (202066) at 2 ppm",
+      "actor": "sc",
+      "metric": "spell_damage_count",
+      "spell": 202066,
+      "target": "d3",
+      "min": 3,
+      "max": 40
+    }
+  ]
+}
