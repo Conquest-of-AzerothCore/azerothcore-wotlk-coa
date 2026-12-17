@@ -10801,6 +10801,10 @@ public:
         if (!unit || !target || pos.UnitFieldFlagsPos < 0 || unit->GetEntry() != NpcMoldar
             || !target->HasAura(SpellOgreDuel) || !IsMythicClassic(unit))
             return;
+        std::lock_guard<std::recursive_mutex> guard(CoAMythicExtrasLock());
+        BossState const* state = StateOf(unit);
+        if (!state || (state->tetherA != target->GetGUID() && state->tetherB != target->GetGUID()))
+            return;
         data.put(pos.UnitFieldFlagsPos, data.read<uint32>(pos.UnitFieldFlagsPos) | UNIT_FLAG_NOT_SELECTABLE);
     }
 
@@ -10809,6 +10813,12 @@ public:
         if (!InMythicDungeon(unit))
             return;
         std::lock_guard<std::recursive_mutex> guard(CoAMythicExtrasLock());
+        if (unit && aurApp && aurApp->GetBase()->GetId() == SpellOgreDuel)
+        {
+            if (Creature* boss = unit->FindNearestCreature(NpcMoldar, 250.0f, false))
+                boss->ForceValuesUpdateAtIndex(UNIT_FIELD_FLAGS);
+            return;
+        }
         if (mode == AURA_REMOVE_BY_EXPIRE && unit && unit->IsPlayer() && aurApp
             && aurApp->GetBase()->GetId() == SpellCursedVenom)
         {
@@ -11044,7 +11054,7 @@ public:
         if (!InMythicDungeon(attacker))
             return;
         std::lock_guard<std::recursive_mutex> guard(CoAMythicExtrasLock());
-        if (DuelBlocked(attacker, target))
+        if (!(spellInfo && spellInfo->IsPositive()) && DuelBlocked(attacker, target))
         {
             damage = 0;
             return;
@@ -11194,7 +11204,7 @@ public:
             TryInterrupt(spell, target);
     }
 
-    bool CanPrepare(Spell* spell, SpellCastTargets const* targets, AuraEffect const*) override
+    bool CanPrepare(Spell* spell, SpellCastTargets const*, AuraEffect const*) override
     {
         if (!spell)
             return true;
@@ -11204,8 +11214,8 @@ public:
         if (OwnAuraCasts)
             return true;
         Unit* caster = spell->GetCaster();
-        if (caster && caster->IsPlayer() && !spell->IsTriggered() && targets)
-            if (Unit* target = targets->GetUnitTarget(); target && !spell->GetSpellInfo()->IsPositive()
+        if (caster && caster->IsPlayer() && !spell->IsTriggered())
+            if (Unit* target = spell->m_targets.GetUnitTarget(); target && !spell->GetSpellInfo()->IsPositive()
                 && DuelBlocked(caster, target))
                 return false;
         if (caster && caster->GetEntry() == NpcAlzzin && spell->GetSpellInfo()->Id == SpellAlzzinWrath
