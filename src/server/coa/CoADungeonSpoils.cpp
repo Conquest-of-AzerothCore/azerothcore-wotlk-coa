@@ -4,6 +4,7 @@
 
 #include "AscensionCacheRewards.h"
 #include "AscensionSpecLoot.h"
+#include "CoADungeonTuning.h"
 #include "CoAEconomyLog.h"
 #include "Containers.h"
 #include "Creature.h"
@@ -41,10 +42,11 @@ namespace
 
     std::unordered_set<uint32> MarkBosses;
 
-    bool IsHeroicVanillaDungeon(Map const* map)
+    bool GivesMarkOfTriumph(Map const* map)
     {
-        return map && map->IsNonRaidDungeon() && DungeonHealth::IsVanillaDungeon(map->GetId()) &&
-            map->GetSpawnMode() == 1;
+        if (!map || !map->IsNonRaidDungeon() || !DungeonHealth::IsVanillaDungeon(map->GetId()))
+            return false;
+        return map->GetSpawnMode() == 1 || (map->GetSpawnMode() == 2 && !DungeonTuning::IsMythicPlusRun(map));
     }
 
     bool PlayerCanWear(Player const* player, ItemTemplate const* item)
@@ -290,7 +292,7 @@ public:
     {
         if (!dungeonCompleted || !map || !map->IsNonRaidDungeon() || !DungeonHealth::IsVanillaDungeon(map->GetId()))
             return;
-        uint32 const reward = FinalBossReward(map->GetSpawnMode());
+        uint32 const reward = FinalBossReward(map);
         if (!reward)
             return;
         map->DoForAllPlayers([reward](Player* player)
@@ -303,17 +305,11 @@ public:
     }
 
 private:
-    static uint32 FinalBossReward(uint8 spawnMode)
+    static uint32 FinalBossReward(Map const* map)
     {
-        switch (spawnMode)
-        {
-            case 0:
-                return DungeonSpoils;
-            case 1:
-                return MarkOfTriumph;
-            default:
-                return 0;
-        }
+        if (map->GetSpawnMode() == 0)
+            return DungeonSpoils;
+        return GivesMarkOfTriumph(map) ? MarkOfTriumph : 0;
     }
 };
 
@@ -332,7 +328,7 @@ public:
                 MarkBosses.insert(result->Fetch()[0].Get<uint32>());
             } while (result->NextRow());
         }
-        LOG_INFO("server.loading", ">> Loaded {} CoA dungeon bosses that give a Mark of Triumph on Heroic", MarkBosses.size());
+        LOG_INFO("server.loading", ">> Loaded {} CoA dungeon bosses that give a Mark of Triumph on Heroic and Mythic", MarkBosses.size());
     }
 };
 
@@ -344,7 +340,7 @@ public:
     void OnUnitDeath(Unit* unit, Unit*) override
     {
         Creature const* boss = unit ? unit->ToCreature() : nullptr;
-        if (!boss || !MarkBosses.count(boss->GetEntry()) || !IsHeroicVanillaDungeon(boss->GetMap()))
+        if (!boss || !MarkBosses.count(boss->GetEntry()) || !GivesMarkOfTriumph(boss->GetMap()))
             return;
         boss->GetMap()->DoForAllPlayers([](Player* player)
         {
