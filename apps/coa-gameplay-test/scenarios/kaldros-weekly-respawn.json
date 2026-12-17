@@ -204,12 +204,12 @@
     },
     {
       "action": "assert",
-      "label": "The saved spawn has a seven-day respawn",
+      "label": "ObjectMgr extends weekly raid spawns to fourteen days to cover late resets",
       "actor": "raider",
       "metric": "spawn_respawn_remaining",
       "spawn": 9780920,
-      "min": 604770,
-      "max": 604800,
+      "min": 1209570,
+      "max": 1209600,
       "within_ms": 20000
     },
     {

@@ -23,3 +23,6 @@ VALUES (884, 1, @KALDROS_SCRIPT, @KALDROS_MOUNT);
 
 UPDATE `creature` SET `spawntimesecs` = 604800 WHERE `guid` = 9780920 AND `id` = 978080;
 UPDATE `creature` SET `spawntimesecs` = 604800 WHERE `guid` = 9780100 AND `id` = 64604;
+
+UPDATE `creature_template` SET `flags_extra` = `flags_extra` & ~1
+WHERE `entry` IN (64600, 64601, 64604, 64605, 64627, 67532, 978080);

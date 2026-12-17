@@ -798,6 +798,13 @@
       "within_ms": 3000
     },
     {
+      "action": "snapshot",
+      "actor": "raider",
+      "metric": "item_count",
+      "item": 975001,
+      "save_as": "tokens_before_boss"
+    },
+    {
       "action": "attack_nearby",
       "actor": "raider",
       "entry": 64605,
@@ -838,7 +845,8 @@
       "metric": "item_count",
       "item": 975001,
       "min": 100,
-      "max": 150
+      "max": 150,
+      "relative_to": "tokens_before_boss"
     },
     {
       "action": "assert",
