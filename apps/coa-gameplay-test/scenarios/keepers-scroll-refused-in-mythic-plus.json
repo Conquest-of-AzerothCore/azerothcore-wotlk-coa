@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "name": "Keeper's Scrolls are refused during a Mythic+ run",
+  "contract": [
+    "Maintainer ruling: Keeper's Scrolls do not work in dungeons or raids on any difficulty, Mythic+ included. A +10",
+    "Scarlet Monastery Armory key starts a run as in mythic-plus-pack-tactics-ends-with-run; with affix week 39 the",
+    "run itself gives the player Pack Tactics 80054, so holding it shows that the run is active. A Norgannon scroll",
+    "696662 used then must be refused with a message, give no buff 993943 and stay in the bags."
+  ],
+  "timeout_ms": 90000,
+  "location": { "map": 0, "x": -8914.0, "y": -133.0, "z": 80.6 },
+  "players": [
+    { "id": "hero", "race": 1, "class": 1, "level": 60 }
+  ],
+  "steps": [
+    {
+      "action": "console", "label": "SETUP: Mythic+ released up to +40",
+      "command": "mythic stage 4", "restore": "mythic stage"
+    },
+    {
+      "action": "console", "label": "SETUP: affix week 39, the players get Pack Tactics on a +10 key",
+      "command": "mythic week 39", "restore": "mythic week"
+    },
+    { "action": "wait", "ms": 1000 },
+    { "action": "set_health", "actor": "hero", "value": 5000000, "maximum": 5000000 },
+    { "action": "ascension_dungeon_difficulty_packet", "actor": "hero", "value": 2 },
+    { "action": "wait", "ms": 250 },
+    { "action": "teleport", "actor": "hero", "map": 189, "x": 1630.3, "y": -333.9, "z": 18.6 },
+    { "action": "wait", "ms": 1500 },
+    { "action": "add_item", "actor": "hero", "item": 1233153, "count": 1 },
+    { "action": "use_item", "actor": "hero", "item": 1233153, "spell": 161 },
+    {
+      "action": "assert", "label": "CONTROL: the +10 key opens the socket",
+      "actor": "hero", "metric": "server_packets", "opcode": 2310, "equals": 1, "within_ms": 1000
+    },
+    { "action": "client_packet", "actor": "hero", "opcode": 1319 },
+    { "action": "wait", "ms": 10500 },
+    {
+      "action": "assert", "label": "CONTROL: the countdown is over",
+      "actor": "hero", "metric": "rooted", "equals": 0, "within_ms": 2000
+    },
+    {
+      "action": "assert", "label": "CONTROL: the Mythic+ run is active",
+      "actor": "hero", "metric": "aura", "spell": 80054, "equals": 1, "within_ms": 3000
+    },
+    { "action": "add_item", "actor": "hero", "item": 696662 },
+    { "action": "use_item", "actor": "hero", "item": 696662, "spell": 993943 },
+    { "action": "wait", "ms": 2000 },
+    {
+      "action": "assert", "label": "The player is told why",
+      "actor": "hero", "metric": "system_message_contains",
+      "text": "Norgannon cannot be used in dungeons", "equals": 1
+    },
+    {
+      "action": "assert", "label": "The scroll gives no buff",
+      "actor": "hero", "metric": "aura", "spell": 993943, "equals": 0
+    },
+    {
+      "action": "assert", "label": "The scroll is kept",
+      "actor": "hero", "metric": "item_count", "item": 696662, "equals": 1
+    },
+    {
+      "action": "assert", "label": "CONTROL: the run is still active",
+      "actor": "hero", "metric": "aura", "spell": 80054, "equals": 1
+    }
+  ]
+}
