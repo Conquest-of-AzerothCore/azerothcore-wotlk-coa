@@ -50,7 +50,8 @@ def minion_cooldown_model(baseline: int, attempts: int) -> dict:
             'measurements': cooldown_measurement_labels(PANDEMIC)}
 
 
-def minion_cooldown_steps(baseline_cuts: list[float], measured_cuts: list[float], per_window: int = 2) -> list:
+def minion_cooldown_steps(baseline_cuts: list[float], measured_cuts: list[float], per_window: int = 2,
+                          measured_events: list[int] | None = None) -> list:
     steps, events = [], 0
     for phase, cuts in (('baseline', baseline_cuts), ('measured', measured_cuts)):
         for index, cut in enumerate(cuts):
@@ -58,7 +59,7 @@ def minion_cooldown_steps(baseline_cuts: list[float], measured_cuts: list[float]
             steps.append(assert_step(cooldown_trial_label(PANDEMIC, phase, index, 'before'), str(before)))
             steps.append(assert_step(minion_cooldown_event_label(PANDEMIC, phase, index, 'before'), str(events)))
             steps.append({'action': 'wait', 'label': 'window', 'status': 'completed', 'elapsed_ms': str(WINDOW_MS)})
-            events += per_window
+            events += measured_events[index] if phase == 'measured' and measured_events is not None else per_window
             steps.append(assert_step(cooldown_trial_label(PANDEMIC, phase, index, 'after'),
                                      str(before - WINDOW_MS - cut)))
             steps.append(assert_step(minion_cooldown_event_label(PANDEMIC, phase, index, 'after'), str(events)))
@@ -100,12 +101,14 @@ class MinionJudgeTest(unittest.TestCase):
         self.assertEqual(verdict.status, 'alert')
         self.assertIn('without the passive', verdict.explanation)
 
-    def minion_cooldown_probabilistic(self, measured_cut: float, proc_chance: float = 0.35):
+    def minion_cooldown_probabilistic(self, measured_cut: float, proc_chance: float = 0.35,
+                                      measured_events: list[int] | None = None):
         model = {**minion_cooldown_model(20, 200), 'expected_delta_ms': 500, 'proc_chance': proc_chance}
         expectation = Expectation(cooldown_label(PANDEMIC), COOLDOWN_CHECK, PANDEMIC, PANDEMIC, None, 'Damage',
                                   'rule', model)
         self.workspace.scenario('conformance-necromancer-trigger-560798-part-1', 'trigger', [expectation],
-                                steps=minion_cooldown_steps([0] * 20, [measured_cut] * 200))
+                                steps=minion_cooldown_steps([0] * 20, [measured_cut] * 200,
+                                                            measured_events=measured_events))
         return self.verdict(COOLDOWN_CHECK)
 
     def test_probabilistic_minion_cooldown_passes(self):
@@ -118,6 +121,14 @@ class MinionJudgeTest(unittest.TestCase):
 
     def test_probabilistic_minion_cooldown_zero_alerts(self):
         self.assertEqual(self.minion_cooldown_probabilistic(0.0).status, 'alert')
+
+    def test_probabilistic_minion_cooldown_sparse_events_returns_insufficient_trials(self):
+        sparse = self.minion_cooldown_probabilistic(0.0, proc_chance=0.35, measured_events=[1] + [0] * 199)
+        self.assertEqual(sparse.status, 'insufficient_trials')
+
+    def test_probabilistic_minion_cooldown_wide_band_returns_insufficient_trials(self):
+        low_band = self.minion_cooldown_probabilistic(0.0, proc_chance=0.05, measured_events=[1] * 200)
+        self.assertEqual(low_band.status, 'insufficient_trials')
 
     def test_probabilistic_minion_cooldown_one_and_validation(self):
         ok = self.minion_cooldown_probabilistic(1000.0, proc_chance=1.0)

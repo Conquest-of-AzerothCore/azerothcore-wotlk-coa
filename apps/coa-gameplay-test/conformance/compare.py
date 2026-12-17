@@ -2507,6 +2507,10 @@ def judge_minion_cooldown(parts: list[ProcPart]) -> Verdict:
         return replace(judged, status='insufficient_trials',
                        explanation=f'{counts}; {len(windows["measured"])} windows, fewer than the '
                                    f'{model["minimum_trials"]} the check needs ({notes})')
+    if proc_chance is not None and (measured[2] < model['minimum_trials'] or low <= FLOAT_EPSILON):
+        return replace(judged, status='insufficient_trials',
+                       explanation=f'{counts}; {measured[2]:g} events too sparse to test a '
+                                   f'{float(proc_chance):g} proc chance ({notes})')
     status = 'ok' if measured[0] <= high + FLOAT_EPSILON and measured[1] >= low - FLOAT_EPSILON else 'alert'
     return replace(judged, status=status, explanation=f'{counts}; {expectation.rule} ({notes})')
 

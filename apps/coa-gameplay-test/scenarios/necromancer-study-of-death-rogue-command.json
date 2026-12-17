@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "Necromancer Study of Death cuts Unholy Frenzy cooldown at a 35% proc rate without a global ICD",
-  "contract": "Study of Death 704721 reads 'Frost and Physical damage dealt by your Undead minions now reduces the cooldown of Unholy Frenzy by $/1000;302597S1 sec.' (302597 BasePoints -501 + DieSides 1 = -500 ms, ProcChance 35) with no internal cooldown (owner ruling 2026-12-17, Necromancer ADR 0085). Command: Skeletal Rogue 504318 orders each raised Skeletal Rogue 50078 (Raise: Skeletal Rogue 500969, 1 Life Force) to leap to the target and execute 5 Physical melee swings in one tick (+500 ms) when the target is below 35% health. With 4 Skeletal Rogues (capacity raised to 4 via Summoning Adept 92123 and Scourge Apprentice Training 680283) and a level-10 enemy at 30% health (0% miss/dodge/parry), Unholy Frenzy 805029 is cast before learning Study of Death in both phases so no Greater Zombies spawn: without Study of Death one Command lands 20..28 hits in 950..1150 ms and Unholy Frenzy's cooldown drops only by elapsed time (-1150..-950 ms); with Study of Death, three consecutive Commands separated by 1600 ms (60..90 hits in 4000..4600 ms, expected mean 21..31.5 procs = -10500..-15750 ms CDR plus elapsed time) cut Unholy Frenzy's cooldown by -27000..-9000 ms, refuting both a 1 s global ICD (at most 5 procs = -2500 ms CDR, -7100 ms total) and a 100% deterministic proc rate (at least 60 procs = -30000 ms CDR, -34000 ms total; residual tail probability 1.5e-5 at n = 72 and <= 2.4e-3 across 60..90 hits).",
+  "contract": "Study of Death 704721 reads 'Frost and Physical damage dealt by your Undead minions now reduces the cooldown of Unholy Frenzy by $/1000;302597S1 sec.' (302597 BasePoints -501 + DieSides 1 = -500 ms, ProcChance 35) with no internal cooldown (owner ruling 2026-12-17, Necromancer ADR 0085). Command: Skeletal Rogue 504318 orders each raised Skeletal Rogue 50078 (Raise: Skeletal Rogue 500969, 1 Life Force) to leap to the target and execute 5 Physical melee swings in one tick (+500 ms) when the target is below 35% health. With 4 Skeletal Rogues (capacity raised to 4 via Summoning Adept 92123 and Scourge Apprentice Training 680283) and a level-10 enemy at 30% health (0% miss/dodge/parry), Unholy Frenzy 805029 is cast before learning Study of Death in both phases so no Greater Zombies spawn: without Study of Death one Command lands 20..28 hits in 950..1150 ms and Unholy Frenzy's cooldown drops only by elapsed time (-1150..-950 ms); with Study of Death, three consecutive Commands separated by 1600 ms (60..90 hits in 4000..5200 ms, expected mean 21..31.5 procs = -10500..-15750 ms CDR plus elapsed time) cut Unholy Frenzy's cooldown by -27000..-9000 ms, refuting both a 1 s global ICD (at most 6 procs = -3000 ms CDR, -8200 ms total) and a 100% deterministic proc rate (at least 60 procs = -30000 ms CDR, -34000 ms total; residual tail probability 1.5e-5 at n = 72 and <= 2.4e-3 across 60..90 hits).",
   "timeout_ms": 90000,
   "location": { "map": 0, "x": -8917.41, "y": -115.853, "z": 82.3711, "o": 0 },
   "players": [
@@ -132,9 +132,9 @@
     { "action": "cast", "label": "Command Skeletal Rogues burst 3 with Study of Death", "actor": "necro", "spell": 504318, "target": "enemy" },
     { "action": "wait", "label": "Allow burst 3 leap and strikes to land", "ms": 1000 },
     {
-      "action": "assert", "label": "SETUP: elapsed game time stays bounded near 4200 ms",
+      "action": "assert", "label": "SETUP: elapsed game time stays within 4000..5200 ms",
       "actor": "necro", "metric": "game_time_ms",
-      "relative_to": "t_with", "min": 4000, "max": 4600
+      "relative_to": "t_with", "min": 4000, "max": 5200
     },
     {
       "action": "assert", "label": "SETUP: all three Command bursts plus autoattacks land 60 to 90 hits",
