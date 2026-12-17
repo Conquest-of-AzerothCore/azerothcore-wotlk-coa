@@ -79,7 +79,7 @@ struct WorldSession
     uint32 messages = 0;
     void SendAreaTriggerMessage(uint32 text) {{ assert(text == LANG_INSTANCE_CLOSED); ++messages; }}
 }};
-struct Group {{ }};
+struct Group {{ uint32 difficulty = 0; uint32 GetRaidDifficulty() const {{ return difficulty; }} }};
 struct Player
 {{
     bool inWorld = true;
@@ -123,9 +123,10 @@ struct Hook
 {hook}
 }};
 
-bool Enter(Hook& hook, uint32 mapId, Difficulty difficulty, bool login = false)
+bool Enter(Hook& hook, uint32 mapId, Difficulty difficulty, bool login = false, Group* group = nullptr)
 {{
     Player player;
+    player.group = group;
     player.dungeonDifficulty = difficulty;
     MapEntry entry{{ mapId }};
     bool const open = hook.OnPlayerCanEnterMap(&player, &entry, nullptr, nullptr, login);
@@ -201,6 +202,10 @@ int main()
         assert(Enter(hook, 409, DUNGEON_DIFFICULTY_NORMAL));
     }}
     raidDifficulty = 0;
+    Group heroicRaid{{1}};
+    assert(!Enter(hook, 881, DUNGEON_DIFFICULTY_NORMAL, false, &heroicRaid));
+    assert(!Enter(hook, 884, DUNGEON_DIFFICULTY_NORMAL, false, &heroicRaid));
+    assert(Enter(hook, 409, DUNGEON_DIFFICULTY_NORMAL, false, &heroicRaid));
     assert(Enter(hook, 884, DUNGEON_DIFFICULTY_NORMAL));
     g_raidReleaseStage = RaidRelease::StageZulGurub;
     assert(!Enter(hook, 884, DUNGEON_DIFFICULTY_NORMAL));

@@ -9,6 +9,7 @@
 #include "DBCStores.h"
 #include "DBCStructure.h"
 #include "GlobalScript.h"
+#include "Group.h"
 #include "Language.h"
 #include "LFGMgr.h"
 #include "LootMgr.h"
@@ -105,7 +106,12 @@ public:
     {
         bool released = RaidRelease::IsRaidReleased(entry->MapID, g_raidReleaseStage);
         if (released && CoAIsWorldBossMap(entry->MapID))
-            released = player->GetRaidDifficulty() == RAID_DIFFICULTY_10MAN_NORMAL;
+        {
+            // New instances use the group's difficulty, even when the player's selection differs.
+            Group const* group = player->GetGroup();
+            released = player->GetRaidDifficulty() == RAID_DIFFICULTY_10MAN_NORMAL &&
+                (!group || group->GetRaidDifficulty() == RAID_DIFFICULTY_10MAN_NORMAL);
+        }
         else if (released && !entry->IsRaid())
         {
             Difficulty difficulty = player->GetDifficulty(false);
