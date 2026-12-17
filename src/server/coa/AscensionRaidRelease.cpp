@@ -1,6 +1,7 @@
 /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
 
 #include "AscensionRaidReleasePolicy.h"
+#include "AscensionWorldBossMap.h"
 #include "Chat.h"
 #include "ChatCommand.h"
 #include "CommandScript.h"
@@ -103,7 +104,9 @@ public:
         bool) override
     {
         bool released = RaidRelease::IsRaidReleased(entry->MapID, g_raidReleaseStage);
-        if (released && !entry->IsRaid())
+        if (released && CoAIsWorldBossMap(entry->MapID))
+            released = player->GetRaidDifficulty() == RAID_DIFFICULTY_10MAN_NORMAL;
+        else if (released && !entry->IsRaid())
         {
             Difficulty difficulty = player->GetDifficulty(false);
             GetDownscaledMapDifficultyData(entry->MapID, difficulty);

@@ -1,6 +1,7 @@
 #ifndef MOD_COA_RAID_DIFFICULTY_WORLD_BOSS_INSTANCE_H
 #define MOD_COA_RAID_DIFFICULTY_WORLD_BOSS_INSTANCE_H
 
+#include "AscensionRaidReleasePolicy.h"
 #include "Chat.h"
 #include "Creature.h"
 #include "GameObject.h"
@@ -73,6 +74,21 @@ namespace coa_world_boss_instance
         CharacterDatabase.CommitTransaction(trans);
     }
 
+    inline bool BindForKill(Player* player, InstanceSave* save)
+    {
+        if (!save)
+            return true;
+        InstancePlayerBind* bind = sInstanceSaveMgr->PlayerGetBoundInstance(player->GetGUID(),
+            save->GetMapId(), save->GetDifficulty());
+        if (bind && bind->perm)
+            return false;
+        WorldPacket data(SMSG_INSTANCE_SAVE_CREATED, 4);
+        data << uint32(0);
+        player->SendDirectMessage(&data);
+        sInstanceSaveMgr->PlayerBindToInstance(player->GetGUID(), save, true, player);
+        return true;
+    }
+
     class go_altar : public GameObjectScript
     {
     public:
@@ -101,6 +117,11 @@ namespace coa_world_boss_instance
             {
                 ChatHandler(player->GetSession()).SendNotification("{} only answers the Normal difficulty.",
                     _config.boss);
+                return true;
+            }
+            if (!RaidRelease::IsRaidReleased(_config.bossMap, RaidRelease::ReleasedStage()))
+            {
+                ChatHandler(player->GetSession()).SendNotification("{} is not available yet.", _config.boss);
                 return true;
             }
             player->TeleportTo(_config.bossMap, _config.entrance.GetPositionX(), _config.entrance.GetPositionY(),
@@ -167,17 +188,8 @@ namespace coa_world_boss_instance
             InstanceSave* save = instance ? sInstanceSaveMgr->GetInstanceSave(instance->GetInstanceId()) : nullptr;
             map->DoForAllPlayers([&sender, save](Player* player)
             {
-                if (save)
-                {
-                    InstancePlayerBind* bind = sInstanceSaveMgr->PlayerGetBoundInstance(player->GetGUID(),
-                        save->GetMapId(), save->GetDifficulty());
-                    if (bind && bind->perm)
-                        return;
-                    WorldPacket data(SMSG_INSTANCE_SAVE_CREATED, 4);
-                    data << uint32(0);
-                    player->SendDirectMessage(&data);
-                    sInstanceSaveMgr->PlayerBindToInstance(player->GetGUID(), save, true, player);
-                }
+                if (!BindForKill(player, save))
+                    return;
                 GiveOrMail(player, sender, ITEM_RUNE_OF_ASCENSION, RUNES);
                 GiveOrMail(player, sender, ITEM_BAZAAR_TOKEN, urand(TOKENS_MIN, TOKENS_MAX));
                 GiveOrMail(player, sender, ITEM_TREASURES_OF_AZEROTH, 1);

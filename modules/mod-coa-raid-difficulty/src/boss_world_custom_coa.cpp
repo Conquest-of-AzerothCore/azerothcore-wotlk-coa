@@ -116,7 +116,7 @@
 #include "SpellInfo.h"
 #include "SpellMgr.h"
 #include "TemporarySummon.h"
-#include "SetisLoot.h"
+#include "WorldBossInstance.h"
 #include "zg_coa_common.h"
 
 #include <algorithm>
@@ -432,9 +432,11 @@ namespace
                 for (uint32 i = coa_setis::MinItems; i < coa_setis::LootItems(raid); ++i)
                     loot->Process(me->loot, LootTemplates_Creature, me->GetLootMode(), looter, group);
             }
-            map->DoForAllPlayers([](Player* player)
+            InstanceSave* save = map->GetId() == SETIS_MAP
+                ? sInstanceSaveMgr->GetInstanceSave(map->GetInstanceId()) : nullptr;
+            map->DoForAllPlayers([save](Player* player)
             {
-                if (player->IsGameMaster())
+                if (player->IsGameMaster() || !coa_world_boss_instance::BindForKill(player, save))
                     return;
                 GiveOrMail(player, ITEM_RUNE_OF_ASCENSION, SETIS_RUNES);
                 GiveOrMail(player, ITEM_BAZAAR_TOKEN, urand(SETIS_TOKENS_MIN, SETIS_TOKENS_MAX));
@@ -521,10 +523,14 @@ namespace
             CloseGossipMenuFor(player);
             if (action != GOSSIP_ACTION_INFO_DEF + 1 || !player->IsAlive())
                 return true;
-            // Only the Normal difficulties are open for now.
-            if (player->GetRaidDifficulty() > RAID_DIFFICULTY_25MAN_NORMAL)
+            if (player->GetRaidDifficulty() != RAID_DIFFICULTY_10MAN_NORMAL)
             {
                 ChatHandler(player->GetSession()).SendNotification("Setis only answers the Normal difficulty.");
+                return true;
+            }
+            if (!RaidRelease::IsRaidReleased(SETIS_MAP, RaidRelease::ReleasedStage()))
+            {
+                ChatHandler(player->GetSession()).SendNotification("Setis is not available yet.");
                 return true;
             }
             player->TeleportTo(SETIS_MAP, SetisEntrance.GetPositionX(), SetisEntrance.GetPositionY(),
