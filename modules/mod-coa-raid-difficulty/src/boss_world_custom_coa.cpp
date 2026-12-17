@@ -304,39 +304,11 @@ namespace
     constexpr int32 SETIS_METEOR_CAP = 14000;
     constexpr uint32 SETIS_MAP = 880;
     constexpr uint32 SETIS_SHRINE_TEXT = 64600;
-    constexpr uint32 ITEM_RUNE_OF_ASCENSION = 375250;
-    constexpr uint32 ITEM_BAZAAR_TOKEN = 975001;
-    constexpr uint32 ITEM_TREASURES_OF_AZEROTH = 1615011;
-    constexpr uint32 SETIS_RUNES = 250;
-    constexpr uint32 SETIS_TOKENS_MIN = 100;
-    constexpr uint32 SETIS_TOKENS_MAX = 150;
     constexpr uint8 SETIS_NORMAL_GROUP = 1;
     constexpr uint8 SETIS_HEROIC_GROUP = 2;
     Position const SetisEntrance = { -7922.047f, 1675.575f, 0.046f, 4.773f };
     Position const SetisShrine = { -7864.724f, 1326.674f, -7.357f, 5.4786f };
     constexpr float SETIS_SHRINE_ARRIVAL = 20.0f;
-
-    void GiveOrMail(Player* player, uint32 item, uint32 count)
-    {
-        ItemPosCountVec dest;
-        uint32 noSpace = 0;
-        player->CanStoreNewItem(NULL_BAG, NULL_SLOT, dest, item, count, &noSpace);
-        if (count > noSpace)
-            if (Item* stored = player->StoreNewItem(dest, item, true))
-                player->SendNewItem(stored, count - noSpace, true, false);
-        count = noSpace;
-        if (!count)
-            return;
-        CharacterDatabaseTransaction trans = CharacterDatabase.BeginTransaction();
-        MailDraft draft("Setis", "Your bags were full, so this part of your reward was sent by mail.");
-        if (Item* mailed = Item::CreateItem(item, count, player))
-        {
-            mailed->SaveToDB(trans);
-            draft.AddItem(mailed);
-        }
-        draft.SendMailTo(trans, MailReceiver(player), MailSender(MAIL_NORMAL, 0, MAIL_STATIONERY_GM));
-        CharacterDatabase.CommitTransaction(trans);
-    }
 
     struct boss_setis_coa : public custom_world_boss_coa
     {
@@ -436,11 +408,8 @@ namespace
                 ? sInstanceSaveMgr->GetInstanceSave(map->GetInstanceId()) : nullptr;
             map->DoForAllPlayers([save](Player* player)
             {
-                if (player->IsGameMaster() || !coa_world_boss_instance::BindForKill(player, save))
-                    return;
-                GiveOrMail(player, ITEM_RUNE_OF_ASCENSION, SETIS_RUNES);
-                GiveOrMail(player, ITEM_BAZAAR_TOKEN, urand(SETIS_TOKENS_MIN, SETIS_TOKENS_MAX));
-                GiveOrMail(player, ITEM_TREASURES_OF_AZEROTH, 1);
+                if (!player->IsGameMaster())
+                    coa_world_boss_instance::RewardKill(player, save, "Setis");
             });
         }
 

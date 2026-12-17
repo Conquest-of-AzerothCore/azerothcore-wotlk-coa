@@ -52,7 +52,8 @@ namespace coa_world_boss_instance
         float arrivalLift = 20.0f;
     };
 
-    inline void GiveOrMail(Player* player, std::string const& sender, uint32 item, uint32 count)
+    inline void GiveOrMail(Player* player, std::string const& sender, uint32 item, uint32 count,
+        CharacterDatabaseTransaction& trans)
     {
         ItemPosCountVec dest;
         uint32 noSpace = 0;
@@ -63,7 +64,6 @@ namespace coa_world_boss_instance
         count = noSpace;
         if (!count)
             return;
-        CharacterDatabaseTransaction trans = CharacterDatabase.BeginTransaction();
         MailDraft draft(sender, "Your bags were full, so this part of your reward was sent by mail.");
         if (Item* mailed = Item::CreateItem(item, count, player))
         {
@@ -71,22 +71,31 @@ namespace coa_world_boss_instance
             draft.AddItem(mailed);
         }
         draft.SendMailTo(trans, MailReceiver(player), MailSender(MAIL_NORMAL, 0, MAIL_STATIONERY_GM));
-        CharacterDatabase.CommitTransaction(trans);
     }
 
-    inline bool BindForKill(Player* player, InstanceSave* save)
+    inline void RewardKill(Player* player, InstanceSave* save, std::string const& sender)
     {
-        if (!save)
-            return true;
-        InstancePlayerBind* bind = sInstanceSaveMgr->PlayerGetBoundInstance(player->GetGUID(),
-            save->GetMapId(), save->GetDifficulty());
-        if (bind && bind->perm)
-            return false;
-        WorldPacket data(SMSG_INSTANCE_SAVE_CREATED, 4);
-        data << uint32(0);
-        player->SendDirectMessage(&data);
-        sInstanceSaveMgr->PlayerBindToInstance(player->GetGUID(), save, true, player);
-        return true;
+        if (save)
+        {
+            InstancePlayerBind* bind = sInstanceSaveMgr->PlayerGetBoundInstance(player->GetGUID(),
+                save->GetMapId(), save->GetDifficulty());
+            if (bind && bind->perm)
+                return;
+        }
+
+        CharacterDatabaseTransaction trans = CharacterDatabase.BeginTransaction();
+        GiveOrMail(player, sender, ITEM_RUNE_OF_ASCENSION, RUNES, trans);
+        GiveOrMail(player, sender, ITEM_BAZAAR_TOKEN, urand(TOKENS_MIN, TOKENS_MAX), trans);
+        GiveOrMail(player, sender, ITEM_TREASURES_OF_AZEROTH, 1, trans);
+        player->SaveInventoryAndGoldToDB(trans);
+        if (save)
+        {
+            WorldPacket data(SMSG_INSTANCE_SAVE_CREATED, 4);
+            data << uint32(0);
+            player->SendDirectMessage(&data);
+            sInstanceSaveMgr->PlayerBindToInstance(player->GetGUID(), save, true, player, trans);
+        }
+        CharacterDatabase.CommitTransaction(trans);
     }
 
     class go_altar : public GameObjectScript
@@ -188,11 +197,7 @@ namespace coa_world_boss_instance
             InstanceSave* save = instance ? sInstanceSaveMgr->GetInstanceSave(instance->GetInstanceId()) : nullptr;
             map->DoForAllPlayers([&sender, save](Player* player)
             {
-                if (!BindForKill(player, save))
-                    return;
-                GiveOrMail(player, sender, ITEM_RUNE_OF_ASCENSION, RUNES);
-                GiveOrMail(player, sender, ITEM_BAZAAR_TOKEN, urand(TOKENS_MIN, TOKENS_MAX));
-                GiveOrMail(player, sender, ITEM_TREASURES_OF_AZEROTH, 1);
+                RewardKill(player, save, sender);
             });
         }
 
