@@ -494,6 +494,9 @@ struct boss_winter_veil_greench : public ScriptedAI
                     UpdateScaling();
                     _events.Repeat(1s);
                     break;
+                case EVENT_BLIZZARD_ICE:
+                    ReplayBlizzardIce();
+                    break;
                 case EVENT_WIPE_CHECK:
                     if (ThreatPlayers().empty())
                     {
@@ -757,13 +760,7 @@ private:
                     break;
                 }
                 case EVENT_BLIZZARD_ICE:
-                    for (Position const& spot : _blizzardSpots)
-                        me->CastSpell(spot.GetPositionX(), spot.GetPositionY(), spot.GetPositionZ(),
-                            SPELL_BLIZZARD_ICE, true);
-                    if (_blizzardIceLeft && --_blizzardIceLeft)
-                        _events.Repeat(Milliseconds(BLIZZARD_ICE_MS));
-                    else
-                        _blizzardSpots.clear();
+                    ReplayBlizzardIce();
                     break;
                 case EVENT_PRESENT_BOMBS:
                     DropPresentBombs();
@@ -820,6 +817,8 @@ private:
 
         _events.Reset();
         _events.ScheduleEvent(EVENT_SCALE, 1s);
+        if (_blizzardIceLeft && !_blizzardSpots.empty())
+            _events.ScheduleEvent(EVENT_BLIZZARD_ICE, Milliseconds(BLIZZARD_ICE_MS));
         ScheduleGroundPhase();
     }
 
@@ -1086,6 +1085,16 @@ private:
                 if (InEncounter(player))
                     if (Aura* aura = player->GetAura(SPELL_HEART_SHRINK))
                         aura->ModStackAmount(1);
+    }
+
+    void ReplayBlizzardIce()
+    {
+        for (Position const& spot : _blizzardSpots)
+            me->CastSpell(spot.GetPositionX(), spot.GetPositionY(), spot.GetPositionZ(), SPELL_BLIZZARD_ICE, true);
+        if (_blizzardIceLeft && --_blizzardIceLeft)
+            _events.ScheduleEvent(EVENT_BLIZZARD_ICE, Milliseconds(BLIZZARD_ICE_MS));
+        else
+            _blizzardSpots.clear();
     }
 
     void DropPresentBombs()

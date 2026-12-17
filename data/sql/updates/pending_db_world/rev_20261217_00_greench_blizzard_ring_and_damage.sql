@@ -32,6 +32,10 @@ DELETE FROM `spell_dbc` WHERE `ID` = 9426017;
 INSERT INTO `spell_dbc` SELECT * FROM `greench_blizzard_ice`;
 DROP TEMPORARY TABLE `greench_blizzard_ice`;
 
+DELETE FROM `coa_client_spell_description` WHERE `ID` = 9426017;
+INSERT INTO `coa_client_spell_description` (`ID`, `Description`, `ToolTip`) VALUES
+(9426017, 'Ice falls from the sky over the area.', NULL);
+
 UPDATE `spell_dbc` SET `EffectBasePoints_3` = 3, `EffectDieSides_3` = 1 WHERE `ID` = 9426002;
 
 UPDATE `spell_dbc` SET `Effect_2` = 6, `EffectAura_2` = 89, `EffectAuraPeriod_2` = 1000, `EffectBasePoints_2` = 4,
