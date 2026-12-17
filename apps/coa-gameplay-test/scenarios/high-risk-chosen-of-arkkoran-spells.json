@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "High-Risk refinery: the Chosen of Arkkoran casts Waterbolt and Water Nova",
-  "contract": "Ascension footage shows both Chosen of Arkkoran (918578) casting Waterbolt with the frostbolt icon and Water Nova with the blue flame ring icon. Waterbolt 993918 and Water Nova 993920 match these icons and the mana of 598 and 122 that the guard loses per cast. The guard chains Waterbolt without a pause, so a fight shows at least three within 15 seconds, and it casts Water Nova within 30 seconds. Water Nova leaves its damaging pool on the player.",
+  "contract": "Ascension footage shows both Chosen of Arkkoran (918578) casting Waterbolt with the frostbolt icon and Water Nova with the blue flame ring icon. Waterbolt 993918 and Water Nova 993920 match these icons and the mana of 598 and 122 that the guard loses per cast. The guard casts two Waterbolts and then one Water Nova, without a pause, so a fight shows at least three within 15 seconds, and it casts Water Nova within 30 seconds. Water Nova leaves its damaging pool on the player.",
   "timeout_ms": 90000,
   "players": [
     { "id": "p", "race": 1, "class": 1, "level": 60 }
