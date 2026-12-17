@@ -1,0 +1,103 @@
+{
+  "schema": 1,
+  "name": "Worldforged Batch 5 Kalimdor pickups are deduplicated, reachable, and grounded (#13542, #15009, #15975, #15872, #15154, #14363)",
+  "contract": [
+    "#13542 hides the buried Shadowglen duplicate 6941971 (90626) while keeping editor-placed Moss Picker's Pouch 6941970 (1344099, drops 450672).",
+    "#15009 (guid 6942432), #15975 (guid 6941419 moved off cliff to reporter's standing spot), #15872 (guid 6941638 moved off brazier to sighting 6900674), #15154 (guid 6941525), and #14363 (guid 6941660) stand flush on terrain, clear of obstacles, and open with loot."
+  ],
+  "timeout_ms": 180000,
+  "location": {
+    "map": 1,
+    "x": 10298.7,
+    "y": 969.7,
+    "z": 1337.0,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 4,
+      "class": 12,
+      "level": 60
+    }
+  ],
+  "steps": [
+    { "action": "set_phase", "actor": "p", "value": 1 },
+    { "action": "wait", "ms": 3000 },
+
+    { "action": "assert", "label": "#13542: buried Shadowglen duplicate 6941971 (90626) is hidden", "actor": "p", "metric": "nearby_gameobject_count", "entry": 90626, "equals": 0 },
+
+    { "action": "teleport", "actor": "p", "map": 1, "x": 10262.2, "y": 970.1, "z": 1341.5, "o": 0 },
+    { "action": "wait", "ms": 2500 },
+    { "action": "assert", "label": "#13542: Moss Picker's Pouch 6941970 (1344099) remains spawned", "actor": "p", "metric": "nearby_gameobject_count", "entry": 1344099, "equals": 1 },
+    { "action": "set_aura", "actor": "p", "spell": 642, "stacks": 1 },
+    { "action": "cast", "actor": "p", "spell": 3365, "target_gameobject": 1344099 },
+    { "action": "wait", "ms": 5500 },
+    { "action": "assert", "label": "#13542: Moss Picker's Pouch opens", "actor": "p", "metric": "cast_failure", "spell": 3365, "equals": 0 },
+    { "action": "assert", "label": "#13542: Moss Picker's Pouch offers item 450672", "actor": "p", "metric": "loot_count", "item": 450672, "min": 1, "within_ms": 3000 },
+    { "action": "close_loot", "actor": "p" },
+
+    { "action": "teleport", "actor": "p", "map": 1, "x": -8831.8, "y": -4776.1, "z": 2.8, "o": 0 },
+    { "action": "wait", "ms": 2500 },
+    { "action": "assert", "label": "#15009: Winkey's Misplaced Wrench (515823) is spawned", "actor": "p", "metric": "nearby_gameobject_count", "entry": 515823, "equals": 1 },
+    { "action": "assert", "label": "#15009: Winkey's Misplaced Wrench stands at z 2.466", "actor": "p", "metric": "spawn_distance", "guid": 6942432, "spawn_type": "gameobject", "x": -8832.8, "y": -4776.1, "z": 2.466, "max": 0.2 },
+    { "action": "assert", "label": "#15009: Winkey's Misplaced Wrench rests on terrain", "actor": "p", "metric": "spawn_ground_gap", "guid": 6942432, "spawn_type": "gameobject", "min": -0.3, "max": 0.3 },
+    { "action": "set_aura", "actor": "p", "spell": 642, "stacks": 1 },
+    { "action": "cast", "actor": "p", "spell": 3365, "target_gameobject": 515823 },
+    { "action": "wait", "ms": 5500 },
+    { "action": "assert", "label": "#15009: Winkey's Misplaced Wrench opens", "actor": "p", "metric": "cast_failure", "spell": 3365, "equals": 0 },
+    { "action": "assert", "label": "#15009: Winkey's Misplaced Wrench offers loot", "actor": "p", "metric": "loot_count", "min": 1, "within_ms": 3000 },
+    { "action": "close_loot", "actor": "p" },
+
+    { "action": "teleport", "actor": "p", "map": 1, "x": 6176.95, "y": -4091.93, "z": 759.04, "o": 0 },
+    { "action": "wait", "ms": 2500 },
+    { "action": "assert", "label": "#15975: Climbing Pick (356443) is spawned", "actor": "p", "metric": "nearby_gameobject_count", "entry": 356443, "equals": 1 },
+    { "action": "assert", "label": "#15975: Climbing Pick stands at reporter's standing spot (6175.950, -4091.930, 758.744)", "actor": "p", "metric": "spawn_distance", "guid": 6941419, "spawn_type": "gameobject", "x": 6175.95, "y": -4091.93, "z": 758.744, "max": 0.2 },
+    { "action": "assert", "label": "#15975: Climbing Pick rests on terrain", "actor": "p", "metric": "spawn_ground_gap", "guid": 6941419, "spawn_type": "gameobject", "min": -0.3, "max": 0.3 },
+    { "action": "assert", "label": "#15975: Climbing Pick clears surrounding walls/geometry", "actor": "p", "metric": "spawn_clearance", "guid": 6941419, "spawn_type": "gameobject", "min": 0.5 },
+    { "action": "assert", "label": "#15975: Climbing Pick is not under water", "actor": "p", "metric": "spawn_submerged", "guid": 6941419, "spawn_type": "gameobject", "equals": 0 },
+    { "action": "set_aura", "actor": "p", "spell": 642, "stacks": 1 },
+    { "action": "cast", "actor": "p", "spell": 3365, "target_gameobject": 356443 },
+    { "action": "wait", "ms": 5500 },
+    { "action": "assert", "label": "#15975: Climbing Pick opens", "actor": "p", "metric": "cast_failure", "spell": 3365, "equals": 0 },
+    { "action": "assert", "label": "#15975: Climbing Pick offers loot", "actor": "p", "metric": "loot_count", "min": 1, "within_ms": 3000 },
+    { "action": "close_loot", "actor": "p" },
+
+    { "action": "teleport", "actor": "p", "map": 1, "x": -6243.4, "y": 67.72, "z": 17.6, "o": 0 },
+    { "action": "wait", "ms": 2500 },
+    { "action": "assert", "label": "#15872: Discarded Belongings (518172) is spawned", "actor": "p", "metric": "nearby_gameobject_count", "entry": 518172, "equals": 1 },
+    { "action": "assert", "label": "#15872: Discarded Belongings stands at sighting (-6244.424, 67.717, 17.261)", "actor": "p", "metric": "spawn_distance", "guid": 6941638, "spawn_type": "gameobject", "x": -6244.424, "y": 67.717, "z": 17.261, "max": 0.2 },
+    { "action": "assert", "label": "#15872: Discarded Belongings rests on terrain", "actor": "p", "metric": "spawn_ground_gap", "guid": 6941638, "spawn_type": "gameobject", "min": -0.3, "max": 0.3 },
+    { "action": "assert", "label": "#15872: Discarded Belongings clears the brazier obstacle", "actor": "p", "metric": "spawn_clearance", "guid": 6941638, "spawn_type": "gameobject", "min": 0.3 },
+    { "action": "set_aura", "actor": "p", "spell": 642, "stacks": 1 },
+    { "action": "cast", "actor": "p", "spell": 3365, "target_gameobject": 518172 },
+    { "action": "wait", "ms": 5500 },
+    { "action": "assert", "label": "#15872: Discarded Belongings opens", "actor": "p", "metric": "cast_failure", "spell": 3365, "equals": 0 },
+    { "action": "assert", "label": "#15872: Discarded Belongings offers loot", "actor": "p", "metric": "loot_count", "min": 1, "within_ms": 3000 },
+    { "action": "close_loot", "actor": "p" },
+
+    { "action": "teleport", "actor": "p", "map": 1, "x": -9071.0, "y": -3690.8, "z": 40.7, "o": 0 },
+    { "action": "wait", "ms": 2500 },
+    { "action": "assert", "label": "#15154: Carapace Carver (515775) is spawned", "actor": "p", "metric": "nearby_gameobject_count", "entry": 515775, "equals": 1 },
+    { "action": "assert", "label": "#15154: Carapace Carver stands at z 40.417", "actor": "p", "metric": "spawn_distance", "guid": 6941525, "spawn_type": "gameobject", "x": -9072.0, "y": -3690.8, "z": 40.417, "max": 0.2 },
+    { "action": "assert", "label": "#15154: Carapace Carver rests on terrain", "actor": "p", "metric": "spawn_ground_gap", "guid": 6941525, "spawn_type": "gameobject", "min": -0.3, "max": 0.3 },
+    { "action": "set_aura", "actor": "p", "spell": 642, "stacks": 1 },
+    { "action": "cast", "actor": "p", "spell": 3365, "target_gameobject": 515775 },
+    { "action": "wait", "ms": 5500 },
+    { "action": "assert", "label": "#15154: Carapace Carver opens", "actor": "p", "metric": "cast_failure", "spell": 3365, "equals": 0 },
+    { "action": "assert", "label": "#15154: Carapace Carver offers loot", "actor": "p", "metric": "loot_count", "min": 1, "within_ms": 3000 },
+    { "action": "close_loot", "actor": "p" },
+
+    { "action": "teleport", "actor": "p", "map": 1, "x": -7718.5, "y": -4635.58, "z": 10.8, "o": 0 },
+    { "action": "wait", "ms": 2500 },
+    { "action": "assert", "label": "#14363: Stolen Caravan Crate (515902) is spawned", "actor": "p", "metric": "nearby_gameobject_count", "entry": 515902, "equals": 1 },
+    { "action": "assert", "label": "#14363: Stolen Caravan Crate stands at sighting (-7719.572, -4635.582, 10.535)", "actor": "p", "metric": "spawn_distance", "guid": 6941660, "spawn_type": "gameobject", "x": -7719.572, "y": -4635.582, "z": 10.535, "max": 0.2 },
+    { "action": "assert", "label": "#14363: Stolen Caravan Crate rests on terrain", "actor": "p", "metric": "spawn_ground_gap", "guid": 6941660, "spawn_type": "gameobject", "min": -0.3, "max": 0.3 },
+    { "action": "set_aura", "actor": "p", "spell": 642, "stacks": 1 },
+    { "action": "cast", "actor": "p", "spell": 3365, "target_gameobject": 515902 },
+    { "action": "wait", "ms": 5500 },
+    { "action": "assert", "label": "#14363: Stolen Caravan Crate opens", "actor": "p", "metric": "cast_failure", "spell": 3365, "equals": 0 },
+    { "action": "assert", "label": "#14363: Stolen Caravan Crate offers loot", "actor": "p", "metric": "loot_count", "min": 1, "within_ms": 3000 },
+    { "action": "close_loot", "actor": "p" }
+  ]
+}
