@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "Winter Veil Greench: Blizzard ice keeps falling through the sleigh crash",
-  "contract": "Pitho 12-17 with CodeRabbit on #16083: a Blizzard zone that is still down when the sleigh crashes keeps its falling ice every second until it ends; the crash only stops new Blizzard rounds.",
+  "contract": "Pitho 12-17 with CodeRabbit on #16083: a Blizzard zone that is still down when the sleigh crashes keeps its falling ice every second until it ends; the crash only stops new Blizzard rounds. The ice keeps its one-second rhythm through the crash.",
   "timeout_ms": 90000,
   "location": {
     "map": 1,
@@ -165,6 +165,30 @@
       "equals": 4
     },
     {
+      "action": "snapshot",
+      "actor": "p1",
+      "save_as": "ice_before_crash",
+      "metric": "timeline_count",
+      "event": "cast",
+      "spell": 9426017
+    },
+    {
+      "action": "assert",
+      "actor": "p1",
+      "label": "CONTROL: an ice tick falls in the zones",
+      "relative_to": "ice_before_crash",
+      "within_ms": 1500,
+      "metric": "timeline_count",
+      "event": "cast",
+      "spell": 9426017,
+      "min": 1
+    },
+    {
+      "action": "wait",
+      "label": "The sleigh crashes late in the ice tick's second",
+      "ms": 850
+    },
+    {
       "action": "console",
       "command": ".greench crash"
     },
@@ -212,6 +236,15 @@
       "event": "cast",
       "spell": 9426017,
       "min": 1
+    },
+    {
+      "action": "assert",
+      "actor": "p1",
+      "label": "DISCRIMINATING: the crash keeps the one-second ice rhythm: no gap between ticks grows past a second and a world step",
+      "metric": "timeline_interval_max_ms",
+      "event": "cast",
+      "spell": 9426017,
+      "max": 1100
     }
   ]
 }
