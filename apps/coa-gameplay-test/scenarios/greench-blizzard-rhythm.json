@@ -184,17 +184,63 @@
     },
     {
       "action": "wait",
-      "label": "Part of the 8 seconds the zones stay",
-      "ms": 3000
+      "label": "Past the first second of the zones",
+      "ms": 1500
     },
     {
       "action": "assert",
       "actor": "p1",
-      "label": "DISCRIMINATING: the ice keeps falling in the zone, not only when it lands",
+      "label": "DISCRIMINATING: the ice falls again a second after the zones land",
       "metric": "timeline_count",
       "event": "cast",
       "spell": 9426017,
-      "min": 2
+      "min": 4
+    },
+    {
+      "action": "snapshot",
+      "actor": "p1",
+      "save_as": "ice_1",
+      "metric": "timeline_count",
+      "event": "cast",
+      "spell": 9426017
+    },
+    {
+      "action": "wait",
+      "label": "Another second",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "actor": "p1",
+      "label": "DISCRIMINATING: and again in the next second",
+      "relative_to": "ice_1",
+      "metric": "timeline_count",
+      "event": "cast",
+      "spell": 9426017,
+      "min": 4
+    },
+    {
+      "action": "snapshot",
+      "actor": "p1",
+      "save_as": "ice_2",
+      "metric": "timeline_count",
+      "event": "cast",
+      "spell": 9426017
+    },
+    {
+      "action": "wait",
+      "label": "Another second",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "actor": "p1",
+      "label": "DISCRIMINATING: and again in the second after that",
+      "relative_to": "ice_2",
+      "metric": "timeline_count",
+      "event": "cast",
+      "spell": 9426017,
+      "min": 4
     },
     {
       "action": "assert",
@@ -218,13 +264,13 @@
     },
     {
       "action": "wait",
-      "label": "Into the pause after the zones",
-      "ms": 4000
+      "label": "To the end of the 8-second pause",
+      "ms": 7400
     },
     {
       "action": "assert",
       "actor": "p2",
-      "label": "DISCRIMINATING: 8 seconds without Blizzard follow the zones",
+      "label": "DISCRIMINATING: no Blizzard is down at the end of the pause",
       "metric": "dynamic_object_count",
       "spell": 9426016,
       "caster": "greench",
@@ -243,12 +289,22 @@
     {
       "action": "assert",
       "actor": "p2",
-      "label": "DISCRIMINATING: the next Blizzards land after the pause",
+      "label": "DISCRIMINATING: the next Blizzards land right after the pause",
       "metric": "dynamic_object_count",
       "spell": 9426016,
       "caster": "greench",
       "min": 1,
-      "within_ms": 8000
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "actor": "p1",
+      "label": "DISCRIMINATING: the rounds start 16 seconds apart",
+      "metric": "timeline_interval_max_ms",
+      "event": "cast",
+      "spell": 9426016,
+      "min": 15950,
+      "max": 16050
     },
     {
       "action": "assert",

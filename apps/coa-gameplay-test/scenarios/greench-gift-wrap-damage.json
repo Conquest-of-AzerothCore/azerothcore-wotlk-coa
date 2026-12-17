@@ -61,12 +61,28 @@
       "maximum": 1000000
     },
     {
+      "action": "snapshot",
+      "actor": "p1",
+      "metric": "spell_damage_count",
+      "save_as": "wrap_ticks",
+      "spell": 9426007,
+      "periodic": true,
+      "critical": false,
+      "target": "p1"
+    },
+    {
+      "action": "wait",
+      "label": "Three and a half seconds of Gift Wrap",
+      "ms": 3500
+    },
+    {
       "action": "assert",
       "actor": "p1",
-      "label": "DISCRIMINATING: it ticks once a second",
+      "label": "DISCRIMINATING: it ticks once a second: three ticks in 3.5 seconds",
       "metric": "spell_damage_count",
+      "relative_to": "wrap_ticks",
       "min": 3,
-      "within_ms": 3500,
+      "max": 3,
       "spell": 9426007,
       "periodic": true,
       "critical": false,
