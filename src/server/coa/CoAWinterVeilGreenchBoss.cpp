@@ -52,6 +52,7 @@ constexpr float BOMB_BOT_TREE_OFFSET = 4.0f;
 constexpr float WINTERS_WEIGHT_PCT = 35.0f;
 constexpr uint32 BLIZZARD_ZONE_MS = 8000;
 constexpr uint32 BLIZZARD_ICE_MS = 1000;
+constexpr uint32 BLIZZARD_ICE_CASTS = BLIZZARD_ZONE_MS / BLIZZARD_ICE_MS - 1;
 constexpr float PULL_FLOOR_PCT = 95.0f;
 constexpr float REINDEER_HEALTH_PCT = 5.0f;
 constexpr uint32 AUTO_PULL_MS = 10000;
@@ -1224,25 +1225,18 @@ struct npc_greench_blizzard_ring : public ScriptedAI
     {
         me->SetReactState(REACT_PASSIVE);
         ScriptedAI::InitializeAI();
+        scheduler.Schedule(Milliseconds(BLIZZARD_ICE_MS), [this](TaskContext context)
+        {
+            me->CastSpell(me->GetPositionX(), me->GetPositionY(), me->GetPositionZ(), SPELL_BLIZZARD_ICE, true);
+            if (context.GetRepeatCounter() + 1 < BLIZZARD_ICE_CASTS)
+                context.Repeat();
+        });
     }
 
     void UpdateAI(uint32 diff) override
     {
-        if (!_iceLeft)
-            return;
-        if (_iceTimer > diff)
-        {
-            _iceTimer -= diff;
-            return;
-        }
-        _iceTimer = BLIZZARD_ICE_MS - std::min(diff - _iceTimer, BLIZZARD_ICE_MS);
-        --_iceLeft;
-        me->CastSpell(me->GetPositionX(), me->GetPositionY(), me->GetPositionZ(), SPELL_BLIZZARD_ICE, true);
+        scheduler.Update(diff);
     }
-
-private:
-    uint32 _iceTimer = BLIZZARD_ICE_MS;
-    uint32 _iceLeft = BLIZZARD_ZONE_MS / BLIZZARD_ICE_MS - 1;
 };
 
 struct npc_greench_present_bomb : public ScriptedAI
