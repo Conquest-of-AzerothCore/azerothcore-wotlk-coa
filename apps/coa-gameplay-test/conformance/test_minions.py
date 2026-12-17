@@ -119,14 +119,11 @@ class MinionJudgeTest(unittest.TestCase):
     def test_probabilistic_minion_cooldown_zero_alerts(self):
         self.assertEqual(self.minion_cooldown_probabilistic(0.0).status, 'alert')
 
-    def test_probabilistic_minion_cooldown_one_and_scenario_validation(self):
+    def test_probabilistic_minion_cooldown_one_and_validation(self):
         ok = self.minion_cooldown_probabilistic(1000.0, proc_chance=1.0)
         self.assertEqual(ok.status, 'ok')
         self.assertAlmostEqual(ok.expected, 500.0)
         entry = {**necromancer_entry('triggers', STUDY_OF_DEATH, 'cooldown_delta'), 'proc_chance': 0.35}
-        _, [expectation] = minion_cooldown_scenario(NECROMANCER, entry)
-        self.assertEqual(expectation.model['proc_chance'], 0.35)
-        self.assertIn('175 ms (500 ms at 0.35 proc chance)', expectation.rule)
         for bad in (0, -0.1, 1.5, True, False, '0.35', math.nan, math.inf):
             with self.assertRaises(ValueError):
                 checked_entry({**entry, 'proc_chance': bad})
@@ -490,6 +487,12 @@ class MinionScenarioTest(unittest.TestCase):
         self.assertIn(minion_cooldown_event_label(PANDEMIC, 'measured', 0, 'after'), labels)
         cleared = [step for step in scenario['steps'] if step['action'] == 'set_aura' and step['spell'] == 803782]
         self.assertTrue(cleared and all(step['stacks'] == 0 for step in cleared))
+
+    def test_probabilistic_minion_cooldown_scenario_propagates_proc_chance(self):
+        entry = {**necromancer_entry('triggers', STUDY_OF_DEATH, 'cooldown_delta'), 'proc_chance': 0.35}
+        _, [expectation] = minion_cooldown_scenario(NECROMANCER, entry)
+        self.assertEqual(expectation.model['proc_chance'], 0.35)
+        self.assertIn('175 ms (500 ms at 0.35 proc chance)', expectation.rule)
 
     def test_pandemic_gate_attempts_virulency_in_both_arms(self):
         entry = necromancer_entry('triggers', PANDEMIC, 'cooldown_gate')
