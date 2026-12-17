@@ -1,13 +1,13 @@
 {
   "schema": 1,
   "name": "Worldforged Minstrel's Magic rests on the ground (#12716)",
-  "contract": "#12716 reported the Minstrel's Magic pickup (entry 517223, guid 6941957) misplaced: it lay 1.88 yd under the ground the server measures (the first-pass spot, row 6900587, is under water) and is raised to it. Expected: it is at that spot and grounded, and it opens.",
+  "contract": "#12716 reported the Minstrel's Magic pickup (entry 517223, guid 6941957) misplaced: it lay 1.88 yd under the ground the server measures (the first-pass spot, row 6900587, is under water) and was raised to it. #15868 then reported it clipped inside two trees in Felwood, so rev_20261217 moves 6941957 4.4 yd clear of the trees to (4144.851, -839.236, 256.609). Expected: it stands clear of trees at that spot, grounded, and opens.",
   "timeout_ms": 60000,
   "location": {
     "map": 1,
-    "x": 4142.7,
-    "y": -836.2,
-    "z": 257.037,
+    "x": 4145.85,
+    "y": -839.24,
+    "z": 256.61,
     "o": 0
   },
   "players": [
@@ -39,12 +39,21 @@
     {
       "action": "assert",
       "actor": "p",
-      "label": "the pickup stays at its spot",
+      "label": "the pickup stays at its cleared spot",
       "metric": "spawn_distance",
-      "x": 4141.7,
-      "y": -836.2,
-      "z": 256.537,
+      "x": 4144.851,
+      "y": -839.236,
+      "z": 256.609,
       "max": 0.3,
+      "guid": 6941957,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "DISCRIMINATING: the pickup is clear of the two Felwood trees",
+      "metric": "spawn_clearance",
+      "min": 0.8,
       "guid": 6941957,
       "spawn_type": "gameobject"
     },

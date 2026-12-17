@@ -1,0 +1,829 @@
+{
+  "schema": 1,
+  "name": "Worldforged Batch 8 pickups are grounded, reachable, and clear of obstacles (#13944)",
+  "contract": "Verifies all 16 moved or re-grounded Worldforged pickup spawns in rev_20261217_13944_coa_worldforged_objects_batch8.sql (#13944, #13952, #14686, #15933, #15868, #14991, #16054, #15429, #14383, #14507, #13943, #14765, #15406, #15433, #15939, #15434, #15970): each sits within 0.2 yd of its target coordinate, rests within 0.15 yd of walkable ground without submerging, clears surrounding collision geometry, and has headroom where previously buried under a surface.",
+  "timeout_ms": 60000,
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 12,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "#13944 Ancient Wand 6941319 stays at target spot",
+      "actor": "p",
+      "metric": "spawn_distance",
+      "guid": 6941319,
+      "spawn_type": "gameobject",
+      "x": -6797.3,
+      "y": -3422.5,
+      "z": 241.666,
+      "max": 0.2
+    },
+    {
+      "action": "assert",
+      "label": "#13944 Ancient Wand 6941319 rests on ground",
+      "actor": "p",
+      "metric": "spawn_ground_gap",
+      "guid": 6941319,
+      "spawn_type": "gameobject",
+      "min": -0.15,
+      "max": 0.15
+    },
+    {
+      "action": "assert",
+      "label": "#13944 Ancient Wand 6941319 placement is grounded",
+      "actor": "p",
+      "metric": "spawn_placement",
+      "guid": 6941319,
+      "spawn_type": "gameobject",
+      "tolerance": 0.5,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "#13944 Ancient Wand 6941319 is not submerged",
+      "actor": "p",
+      "metric": "spawn_submerged",
+      "guid": 6941319,
+      "spawn_type": "gameobject",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "#13944 Ancient Wand 6941319 clearance",
+      "actor": "p",
+      "metric": "spawn_clearance",
+      "guid": 6941319,
+      "spawn_type": "gameobject",
+      "min": 0.8
+    },
+    {
+      "action": "assert",
+      "label": "#13952 Havenfire Crown 6940602 stays at target spot",
+      "actor": "p",
+      "metric": "spawn_distance",
+      "guid": 6940602,
+      "spawn_type": "gameobject",
+      "x": 3354.6,
+      "y": -3173.8,
+      "z": 146.791,
+      "max": 0.2
+    },
+    {
+      "action": "assert",
+      "label": "#13952 Havenfire Crown 6940602 rests on ground",
+      "actor": "p",
+      "metric": "spawn_ground_gap",
+      "guid": 6940602,
+      "spawn_type": "gameobject",
+      "min": -0.15,
+      "max": 0.15
+    },
+    {
+      "action": "assert",
+      "label": "#13952 Havenfire Crown 6940602 placement is grounded",
+      "actor": "p",
+      "metric": "spawn_placement",
+      "guid": 6940602,
+      "spawn_type": "gameobject",
+      "tolerance": 0.5,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "#13952 Havenfire Crown 6940602 is not submerged",
+      "actor": "p",
+      "metric": "spawn_submerged",
+      "guid": 6940602,
+      "spawn_type": "gameobject",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "#13952 Havenfire Crown 6940602 clearance",
+      "actor": "p",
+      "metric": "spawn_clearance",
+      "guid": 6940602,
+      "spawn_type": "gameobject",
+      "min": 0.8
+    },
+    {
+      "action": "assert",
+      "label": "#14686 Rot Hide Harness 6940976 stays at target spot",
+      "actor": "p",
+      "metric": "spawn_distance",
+      "guid": 6940976,
+      "spawn_type": "gameobject",
+      "x": 992.323,
+      "y": 599.01,
+      "z": 54.95,
+      "max": 0.2
+    },
+    {
+      "action": "assert",
+      "label": "#14686 Rot Hide Harness 6940976 rests on ground",
+      "actor": "p",
+      "metric": "spawn_ground_gap",
+      "guid": 6940976,
+      "spawn_type": "gameobject",
+      "min": -0.15,
+      "max": 0.15
+    },
+    {
+      "action": "assert",
+      "label": "#14686 Rot Hide Harness 6940976 placement is grounded",
+      "actor": "p",
+      "metric": "spawn_placement",
+      "guid": 6940976,
+      "spawn_type": "gameobject",
+      "tolerance": 0.5,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "#14686 Rot Hide Harness 6940976 is not submerged",
+      "actor": "p",
+      "metric": "spawn_submerged",
+      "guid": 6940976,
+      "spawn_type": "gameobject",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "#14686 Rot Hide Harness 6940976 clears Fenris wall",
+      "actor": "p",
+      "metric": "spawn_clearance",
+      "guid": 6940976,
+      "spawn_type": "gameobject",
+      "min": 0.8
+    },
+    {
+      "action": "assert",
+      "label": "#15933 Forgotten Shipment 6940500 stays at target spot",
+      "actor": "p",
+      "metric": "spawn_distance",
+      "guid": 6940500,
+      "spawn_type": "gameobject",
+      "x": -9901.212,
+      "y": 810.274,
+      "z": 22.93,
+      "max": 0.2
+    },
+    {
+      "action": "assert",
+      "label": "#15933 Forgotten Shipment 6940500 rests on ground",
+      "actor": "p",
+      "metric": "spawn_ground_gap",
+      "guid": 6940500,
+      "spawn_type": "gameobject",
+      "min": -0.15,
+      "max": 0.15
+    },
+    {
+      "action": "assert",
+      "label": "#15933 Forgotten Shipment 6940500 placement is grounded",
+      "actor": "p",
+      "metric": "spawn_placement",
+      "guid": 6940500,
+      "spawn_type": "gameobject",
+      "tolerance": 0.5,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "#15933 Forgotten Shipment 6940500 is not submerged",
+      "actor": "p",
+      "metric": "spawn_submerged",
+      "guid": 6940500,
+      "spawn_type": "gameobject",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "#15933 Forgotten Shipment 6940500 clears tree",
+      "actor": "p",
+      "metric": "spawn_clearance",
+      "guid": 6940500,
+      "spawn_type": "gameobject",
+      "min": 0.8
+    },
+    {
+      "action": "assert",
+      "label": "#15868 Minstrel's Banjo 6941957 stays at target spot",
+      "actor": "p",
+      "metric": "spawn_distance",
+      "guid": 6941957,
+      "spawn_type": "gameobject",
+      "x": 4144.851,
+      "y": -839.236,
+      "z": 256.609,
+      "max": 0.2
+    },
+    {
+      "action": "assert",
+      "label": "#15868 Minstrel's Banjo 6941957 rests on ground",
+      "actor": "p",
+      "metric": "spawn_ground_gap",
+      "guid": 6941957,
+      "spawn_type": "gameobject",
+      "min": -0.15,
+      "max": 0.15
+    },
+    {
+      "action": "assert",
+      "label": "#15868 Minstrel's Banjo 6941957 placement is grounded",
+      "actor": "p",
+      "metric": "spawn_placement",
+      "guid": 6941957,
+      "spawn_type": "gameobject",
+      "tolerance": 0.5,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "#15868 Minstrel's Banjo 6941957 is not submerged",
+      "actor": "p",
+      "metric": "spawn_submerged",
+      "guid": 6941957,
+      "spawn_type": "gameobject",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "#15868 Minstrel's Banjo 6941957 clears trees",
+      "actor": "p",
+      "metric": "spawn_clearance",
+      "guid": 6941957,
+      "spawn_type": "gameobject",
+      "min": 0.8
+    },
+    {
+      "action": "assert",
+      "label": "#14991 Fine Silk Wraps 6941732 stays at target spot",
+      "actor": "p",
+      "metric": "spawn_distance",
+      "guid": 6941732,
+      "spawn_type": "gameobject",
+      "x": 3173.2,
+      "y": -1817.3,
+      "z": 175.546,
+      "max": 0.2
+    },
+    {
+      "action": "assert",
+      "label": "#14991 Fine Silk Wraps 6941732 rests on ground",
+      "actor": "p",
+      "metric": "spawn_ground_gap",
+      "guid": 6941732,
+      "spawn_type": "gameobject",
+      "min": -0.15,
+      "max": 0.15
+    },
+    {
+      "action": "assert",
+      "label": "#14991 Fine Silk Wraps 6941732 placement is grounded",
+      "actor": "p",
+      "metric": "spawn_placement",
+      "guid": 6941732,
+      "spawn_type": "gameobject",
+      "tolerance": 0.5,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "#14991 Fine Silk Wraps 6941732 is not submerged",
+      "actor": "p",
+      "metric": "spawn_submerged",
+      "guid": 6941732,
+      "spawn_type": "gameobject",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "#14991 Fine Silk Wraps 6941732 headroom above ground",
+      "actor": "p",
+      "metric": "spawn_headroom",
+      "guid": 6941732,
+      "spawn_type": "gameobject",
+      "min": 2.0
+    },
+    {
+      "action": "assert",
+      "label": "#16054 Zamael's Corrupted Twilight 6941365 stays at target spot",
+      "actor": "p",
+      "metric": "spawn_distance",
+      "guid": 6941365,
+      "spawn_type": "gameobject",
+      "x": -6488.4,
+      "y": -989.6,
+      "z": 337.532,
+      "max": 0.2
+    },
+    {
+      "action": "assert",
+      "label": "#16054 Zamael's Corrupted Twilight 6941365 rests on ground",
+      "actor": "p",
+      "metric": "spawn_ground_gap",
+      "guid": 6941365,
+      "spawn_type": "gameobject",
+      "min": -0.15,
+      "max": 0.15
+    },
+    {
+      "action": "assert",
+      "label": "#16054 Zamael's Corrupted Twilight 6941365 placement is grounded",
+      "actor": "p",
+      "metric": "spawn_placement",
+      "guid": 6941365,
+      "spawn_type": "gameobject",
+      "tolerance": 0.5,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "#16054 Zamael's Corrupted Twilight 6941365 is not submerged",
+      "actor": "p",
+      "metric": "spawn_submerged",
+      "guid": 6941365,
+      "spawn_type": "gameobject",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "#16054 Zamael's Corrupted Twilight 6941365 clearance",
+      "actor": "p",
+      "metric": "spawn_clearance",
+      "guid": 6941365,
+      "spawn_type": "gameobject",
+      "min": 0.8
+    },
+    {
+      "action": "assert",
+      "label": "#15429 Ogre Fire Poker 6940822 stays at target spot",
+      "actor": "p",
+      "metric": "spawn_distance",
+      "guid": 6940822,
+      "spawn_type": "gameobject",
+      "x": -6837.4,
+      "y": -2819.1,
+      "z": 241.681,
+      "max": 0.2
+    },
+    {
+      "action": "assert",
+      "label": "#15429 Ogre Fire Poker 6940822 rests on ground",
+      "actor": "p",
+      "metric": "spawn_ground_gap",
+      "guid": 6940822,
+      "spawn_type": "gameobject",
+      "min": -0.15,
+      "max": 0.15
+    },
+    {
+      "action": "assert",
+      "label": "#15429 Ogre Fire Poker 6940822 placement is grounded",
+      "actor": "p",
+      "metric": "spawn_placement",
+      "guid": 6940822,
+      "spawn_type": "gameobject",
+      "tolerance": 0.5,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "#15429 Ogre Fire Poker 6940822 is not submerged",
+      "actor": "p",
+      "metric": "spawn_submerged",
+      "guid": 6940822,
+      "spawn_type": "gameobject",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "#15429 Ogre Fire Poker 6940822 clearance",
+      "actor": "p",
+      "metric": "spawn_clearance",
+      "guid": 6940822,
+      "spawn_type": "gameobject",
+      "min": 0.8
+    },
+    {
+      "action": "assert",
+      "label": "#14383 Old Ogre Relic 6940837 stays at target spot",
+      "actor": "p",
+      "metric": "spawn_distance",
+      "guid": 6940837,
+      "spawn_type": "gameobject",
+      "x": -7733.8024,
+      "y": -2792.3808,
+      "z": 164.401,
+      "max": 0.2
+    },
+    {
+      "action": "assert",
+      "label": "#14383 Old Ogre Relic 6940837 rests on ground",
+      "actor": "p",
+      "metric": "spawn_ground_gap",
+      "guid": 6940837,
+      "spawn_type": "gameobject",
+      "min": -0.15,
+      "max": 0.15
+    },
+    {
+      "action": "assert",
+      "label": "#14383 Old Ogre Relic 6940837 placement is grounded",
+      "actor": "p",
+      "metric": "spawn_placement",
+      "guid": 6940837,
+      "spawn_type": "gameobject",
+      "tolerance": 0.5,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "#14383 Old Ogre Relic 6940837 is not submerged",
+      "actor": "p",
+      "metric": "spawn_submerged",
+      "guid": 6940837,
+      "spawn_type": "gameobject",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "#14383 Old Ogre Relic 6940837 clearance",
+      "actor": "p",
+      "metric": "spawn_clearance",
+      "guid": 6940837,
+      "spawn_type": "gameobject",
+      "min": 0.8
+    },
+    {
+      "action": "assert",
+      "label": "#14507 Scarlet Knight Sword 6941024 stays at target spot",
+      "actor": "p",
+      "metric": "spawn_distance",
+      "guid": 6941024,
+      "spawn_type": "gameobject",
+      "x": 2308.7,
+      "y": -1867.2,
+      "z": 91.028,
+      "max": 0.2
+    },
+    {
+      "action": "assert",
+      "label": "#14507 Scarlet Knight Sword 6941024 rests on ground",
+      "actor": "p",
+      "metric": "spawn_ground_gap",
+      "guid": 6941024,
+      "spawn_type": "gameobject",
+      "min": -0.15,
+      "max": 0.15
+    },
+    {
+      "action": "assert",
+      "label": "#14507 Scarlet Knight Sword 6941024 placement is grounded",
+      "actor": "p",
+      "metric": "spawn_placement",
+      "guid": 6941024,
+      "spawn_type": "gameobject",
+      "tolerance": 0.5,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "#14507 Scarlet Knight Sword 6941024 is not submerged",
+      "actor": "p",
+      "metric": "spawn_submerged",
+      "guid": 6941024,
+      "spawn_type": "gameobject",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "#14507 Scarlet Knight Sword 6941024 clearance",
+      "actor": "p",
+      "metric": "spawn_clearance",
+      "guid": 6941024,
+      "spawn_type": "gameobject",
+      "min": 0.8
+    },
+    {
+      "action": "assert",
+      "label": "#13943 Half Buried Chest 6940493 stays at target spot",
+      "actor": "p",
+      "metric": "spawn_distance",
+      "guid": 6940493,
+      "spawn_type": "gameobject",
+      "x": -7481.9,
+      "y": -2272.4,
+      "z": 233.409,
+      "max": 0.2
+    },
+    {
+      "action": "assert",
+      "label": "#13943 Half Buried Chest 6940493 rests on ground",
+      "actor": "p",
+      "metric": "spawn_ground_gap",
+      "guid": 6940493,
+      "spawn_type": "gameobject",
+      "min": -0.15,
+      "max": 0.15
+    },
+    {
+      "action": "assert",
+      "label": "#13943 Half Buried Chest 6940493 placement is grounded",
+      "actor": "p",
+      "metric": "spawn_placement",
+      "guid": 6940493,
+      "spawn_type": "gameobject",
+      "tolerance": 0.5,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "#13943 Half Buried Chest 6940493 is not submerged",
+      "actor": "p",
+      "metric": "spawn_submerged",
+      "guid": 6940493,
+      "spawn_type": "gameobject",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "#13943 Half Buried Chest 6940493 clearance",
+      "actor": "p",
+      "metric": "spawn_clearance",
+      "guid": 6940493,
+      "spawn_type": "gameobject",
+      "min": 0.8
+    },
+    {
+      "action": "assert",
+      "label": "#14765 Fragment of K'aresh 6940506 stays at target spot",
+      "actor": "p",
+      "metric": "spawn_distance",
+      "guid": 6940506,
+      "spawn_type": "gameobject",
+      "x": -11182.752,
+      "y": -1922.75,
+      "z": -14.683,
+      "max": 0.2
+    },
+    {
+      "action": "assert",
+      "label": "#14765 Fragment of K'aresh 6940506 rests on cellar floor",
+      "actor": "p",
+      "metric": "spawn_ground_gap",
+      "guid": 6940506,
+      "spawn_type": "gameobject",
+      "min": -0.15,
+      "max": 0.15
+    },
+    {
+      "action": "assert",
+      "label": "#14765 Fragment of K'aresh 6940506 placement is grounded",
+      "actor": "p",
+      "metric": "spawn_placement",
+      "guid": 6940506,
+      "spawn_type": "gameobject",
+      "tolerance": 0.5,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "#14765 Fragment of K'aresh 6940506 is not submerged",
+      "actor": "p",
+      "metric": "spawn_submerged",
+      "guid": 6940506,
+      "spawn_type": "gameobject",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "#14765 Fragment of K'aresh 6940506 clearance",
+      "actor": "p",
+      "metric": "spawn_clearance",
+      "guid": 6940506,
+      "spawn_type": "gameobject",
+      "min": 0.8
+    },
+    {
+      "action": "assert",
+      "label": "#15406 #15433 Embershard Choker 6940425 stays at target spot",
+      "actor": "p",
+      "metric": "spawn_distance",
+      "guid": 6940425,
+      "spawn_type": "gameobject",
+      "x": -7885.941,
+      "y": -1141.911,
+      "z": 198.098,
+      "max": 0.2
+    },
+    {
+      "action": "assert",
+      "label": "#15406 #15433 Embershard Choker 6940425 rests on bridge floor",
+      "actor": "p",
+      "metric": "spawn_ground_gap",
+      "guid": 6940425,
+      "spawn_type": "gameobject",
+      "min": -0.15,
+      "max": 0.15
+    },
+    {
+      "action": "assert",
+      "label": "#15406 #15433 Embershard Choker 6940425 placement is grounded",
+      "actor": "p",
+      "metric": "spawn_placement",
+      "guid": 6940425,
+      "spawn_type": "gameobject",
+      "tolerance": 0.5,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "#15406 #15433 Embershard Choker 6940425 is not submerged",
+      "actor": "p",
+      "metric": "spawn_submerged",
+      "guid": 6940425,
+      "spawn_type": "gameobject",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "#15406 #15433 Embershard Choker 6940425 clearance",
+      "actor": "p",
+      "metric": "spawn_clearance",
+      "guid": 6940425,
+      "spawn_type": "gameobject",
+      "min": 0.8
+    },
+    {
+      "action": "assert",
+      "label": "#15939 Muckrake's Soup Bowl 6940777 stays at target spot",
+      "actor": "p",
+      "metric": "spawn_distance",
+      "guid": 6940777,
+      "spawn_type": "gameobject",
+      "x": 630.426,
+      "y": -302.707,
+      "z": 152.887,
+      "max": 0.2
+    },
+    {
+      "action": "assert",
+      "label": "#15939 Muckrake's Soup Bowl 6940777 rests on ground",
+      "actor": "p",
+      "metric": "spawn_ground_gap",
+      "guid": 6940777,
+      "spawn_type": "gameobject",
+      "min": -0.15,
+      "max": 0.15
+    },
+    {
+      "action": "assert",
+      "label": "#15939 Muckrake's Soup Bowl 6940777 placement is grounded",
+      "actor": "p",
+      "metric": "spawn_placement",
+      "guid": 6940777,
+      "spawn_type": "gameobject",
+      "tolerance": 0.5,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "#15939 Muckrake's Soup Bowl 6940777 is not submerged",
+      "actor": "p",
+      "metric": "spawn_submerged",
+      "guid": 6940777,
+      "spawn_type": "gameobject",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "#15939 Muckrake's Soup Bowl 6940777 clearance",
+      "actor": "p",
+      "metric": "spawn_clearance",
+      "guid": 6940777,
+      "spawn_type": "gameobject",
+      "min": 0.8
+    },
+    {
+      "action": "assert",
+      "label": "#15939 Muckrake's Soup Bowl 6940777 headroom",
+      "actor": "p",
+      "metric": "spawn_headroom",
+      "guid": 6940777,
+      "spawn_type": "gameobject",
+      "min": 2.5
+    },
+    {
+      "action": "assert",
+      "label": "#15434 Gordunni Thumbtack 6941998 stays at target spot",
+      "actor": "p",
+      "metric": "spawn_distance",
+      "guid": 6941998,
+      "spawn_type": "gameobject",
+      "x": -3561.6,
+      "y": 222.3,
+      "z": 149.909,
+      "max": 0.2
+    },
+    {
+      "action": "assert",
+      "label": "#15434 Gordunni Thumbtack 6941998 rests on ground",
+      "actor": "p",
+      "metric": "spawn_ground_gap",
+      "guid": 6941998,
+      "spawn_type": "gameobject",
+      "min": -0.15,
+      "max": 0.15
+    },
+    {
+      "action": "assert",
+      "label": "#15434 Gordunni Thumbtack 6941998 placement is grounded",
+      "actor": "p",
+      "metric": "spawn_placement",
+      "guid": 6941998,
+      "spawn_type": "gameobject",
+      "tolerance": 0.5,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "#15434 Gordunni Thumbtack 6941998 is not submerged",
+      "actor": "p",
+      "metric": "spawn_submerged",
+      "guid": 6941998,
+      "spawn_type": "gameobject",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "#15434 Gordunni Thumbtack 6941998 clearance",
+      "actor": "p",
+      "metric": "spawn_clearance",
+      "guid": 6941998,
+      "spawn_type": "gameobject",
+      "min": 0.8
+    },
+    {
+      "action": "assert",
+      "label": "#15970 Infiltrator's Shield 6941868 stays at target spot",
+      "actor": "p",
+      "metric": "spawn_distance",
+      "guid": 6941868,
+      "spawn_type": "gameobject",
+      "x": 1820.317,
+      "y": -2748.491,
+      "z": 47.79,
+      "max": 0.2
+    },
+    {
+      "action": "assert",
+      "label": "#15970 Infiltrator's Shield 6941868 rests on barrow den floor",
+      "actor": "p",
+      "metric": "spawn_ground_gap",
+      "guid": 6941868,
+      "spawn_type": "gameobject",
+      "min": -0.15,
+      "max": 0.15
+    },
+    {
+      "action": "assert",
+      "label": "#15970 Infiltrator's Shield 6941868 placement is grounded",
+      "actor": "p",
+      "metric": "spawn_placement",
+      "guid": 6941868,
+      "spawn_type": "gameobject",
+      "tolerance": 0.5,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "#15970 Infiltrator's Shield 6941868 is not submerged",
+      "actor": "p",
+      "metric": "spawn_submerged",
+      "guid": 6941868,
+      "spawn_type": "gameobject",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "#15970 Infiltrator's Shield 6941868 clearance",
+      "actor": "p",
+      "metric": "spawn_clearance",
+      "guid": 6941868,
+      "spawn_type": "gameobject",
+      "min": 0.8
+    }
+  ]
+}
