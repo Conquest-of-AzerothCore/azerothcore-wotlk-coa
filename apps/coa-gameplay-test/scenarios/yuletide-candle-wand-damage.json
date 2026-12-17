@@ -1,0 +1,116 @@
+{
+  "schema": 1,
+  "name": "Winter Veil: the Yuletide Candle shoots within its fire damage range",
+  "contract": "Pitho 12-17: the Greench's Yuletide Candle (9580003, wand, item level 64, 78-104 Fire, speed 1.2) deals about 76 damage per second like other item level 63-65 epic wands; its extra 170 Fire damage line is a mistake. A normal Shoot hit on a level 60 target stays within 78-104.",
+  "timeout_ms": 90000,
+  "location": {
+    "map": 0,
+    "x": -8917.41,
+    "y": -115.853,
+    "z": 82.3711,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "mage",
+      "race": 1,
+      "class": 8,
+      "level": 60,
+      "allow_regeneration": false,
+      "spell_hit_rating": 10000,
+      "ranged_hit_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "golem",
+      "owner": "mage",
+      "entry": 36,
+      "level": 60,
+      "distance": 10
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_health",
+      "actor": "mage",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the golem can take more than ten hits of the old damage",
+      "actor": "golem",
+      "metric": "health",
+      "min": 3000
+    },
+    {
+      "action": "learn",
+      "label": "The mage learns Wands 5009",
+      "actor": "mage",
+      "spell": 5009
+    },
+    {
+      "action": "set_skill",
+      "actor": "mage",
+      "skill": 228,
+      "value": 300,
+      "maximum": 300
+    },
+    {
+      "action": "add_item",
+      "actor": "mage",
+      "item": 9580003
+    },
+    {
+      "action": "equip",
+      "label": "The mage equips the Yuletide Candle in the ranged slot",
+      "actor": "mage",
+      "item": 9580003,
+      "slot": 17
+    },
+    {
+      "action": "learn",
+      "actor": "mage",
+      "spell": 5019
+    },
+    {
+      "action": "cast",
+      "label": "The mage starts shooting the golem",
+      "actor": "mage",
+      "spell": 5019,
+      "target": "golem"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: five normal Shoot hits land on the golem",
+      "metric": "spell_damage_count",
+      "min": 5,
+      "within_ms": 30000,
+      "actor": "mage",
+      "spell": 5019,
+      "target": "golem",
+      "critical": false
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: no normal hit goes above the wand's 104 Fire damage",
+      "metric": "spell_damage_max",
+      "max": 104,
+      "actor": "mage",
+      "spell": 5019,
+      "target": "golem",
+      "critical": false
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: a normal hit reaches the wand's 78 minimum",
+      "metric": "spell_damage_max",
+      "min": 78,
+      "actor": "mage",
+      "spell": 5019,
+      "target": "golem",
+      "critical": false
+    }
+  ]
+}
