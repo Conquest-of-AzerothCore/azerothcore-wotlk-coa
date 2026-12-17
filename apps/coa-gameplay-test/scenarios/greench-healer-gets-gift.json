@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "Winter Veil Greench: healing the raid earns the gift like damaging the Greench",
-  "contract": "Pitho 12-17: healers who only heal must get the gift too. A player at level 60 in Winterspring is eligible after damaging the Greench or healing a player who is fighting him; someone who did neither gets nothing.",
+  "contract": "Pitho 12-17: healers who only heal must get the gift too. A player at level 60 in Winterspring is eligible after damaging the Greench or healing another player who is fighting him; someone who did neither gets nothing.",
   "timeout_ms": 90000,
   "location": {
     "map": 1,
@@ -27,6 +27,12 @@
       "id": "p3",
       "race": 2,
       "class": 1,
+      "level": 60
+    },
+    {
+      "id": "p4",
+      "race": 1,
+      "class": 5,
       "level": 60
     }
   ],
@@ -73,8 +79,19 @@
       "maximum": 1000000
     },
     {
+      "action": "set_health",
+      "actor": "p4",
+      "value": 1000000,
+      "maximum": 1000000
+    },
+    {
       "action": "learn",
       "actor": "p2",
+      "spell": 2061
+    },
+    {
+      "action": "learn",
+      "actor": "p4",
       "spell": 2061
     },
     {
@@ -121,6 +138,33 @@
       "within_ms": 5000
     },
     {
+      "action": "assert",
+      "actor": "p4",
+      "label": "CONTROL: the self-healer is in the fight",
+      "metric": "combat",
+      "equals": 1,
+      "within_ms": 15000
+    },
+    {
+      "action": "set_health",
+      "actor": "p4",
+      "value": 500000,
+      "maximum": 1000000
+    },
+    {
+      "action": "cast",
+      "actor": "p4",
+      "spell": 2061
+    },
+    {
+      "action": "assert",
+      "actor": "p4",
+      "label": "CONTROL: the player heals only themself",
+      "metric": "health",
+      "min": 500001,
+      "within_ms": 5000
+    },
+    {
       "action": "console",
       "command": ".greench surrender"
     },
@@ -154,6 +198,14 @@
       "action": "assert",
       "actor": "p3",
       "label": "CONTROL: a player who neither hit nor healed gets nothing",
+      "metric": "item_count",
+      "item": 9426001,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "actor": "p4",
+      "label": "DISCRIMINATING: healing only yourself earns nothing",
       "metric": "item_count",
       "item": 9426001,
       "equals": 0
