@@ -1,0 +1,283 @@
+{
+  "schema": 1,
+  "name": "Scarlet Shield (6970048) and Emberheart Talisman (6970016) replace placeholder templates (#14569, #13913)",
+  "contract": [
+    "#14569 (guid 6970048, Western Plaguelands): spawned LootCollector placeholder 9900042 (Sturdy Coffin Lid, displayId 515386) instead of realm template 340113 (Scarlet Shield, displayId 515479, loot 410023); keeps clear grounded coordinates (2878.920, -1476.630, 146.236) and takes the 5-record realm sighting orientation.",
+    "#13913 (guid 6970016, Dustwallow Marsh): spawned placeholder 9900018 (Icon of Khan Maraudos, displayId 1034276) instead of realm template 515942 (Emberheart Talisman, displayId 1031225, GeoBoxMinZ -0.042, loot 515224); lifted +0.045 yd to z = 42.749.",
+    "Both spawns load their real template/displayId, remove the placeholder entry from the spot, stay grounded and clear, and open cleanly with their expected item loot."
+  ],
+  "timeout_ms": 60000,
+  "location": {
+    "map": 0,
+    "x": 2878.92,
+    "y": -1476.63,
+    "z": 146.236,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 12,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 642,
+      "stacks": 1
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: #14569 Scarlet Shield 6970048 uses Scarlet Shield displayId 515479",
+      "actor": "p",
+      "metric": "spawn_display",
+      "spawn": 6970048,
+      "equals": 515479
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Scarlet Shield template 340113 is present at the Hearthglen spot",
+      "actor": "p",
+      "metric": "nearby_gameobject_count",
+      "entry": 340113,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "Placeholder template 9900042 (Sturdy Coffin Lid) is gone from Hearthglen spot",
+      "actor": "p",
+      "metric": "nearby_gameobject_count",
+      "entry": 9900042,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "#14569 Scarlet Shield 6970048 sits at its target Hearthglen coordinates",
+      "actor": "p",
+      "metric": "spawn_distance",
+      "guid": 6970048,
+      "spawn_type": "gameobject",
+      "x": 2878.92,
+      "y": -1476.63,
+      "z": 146.236,
+      "max": 0.2
+    },
+    {
+      "action": "assert",
+      "label": "#14569 Scarlet Shield 6970048 rests flush on walkable terrain",
+      "actor": "p",
+      "metric": "spawn_ground_gap",
+      "guid": 6970048,
+      "spawn_type": "gameobject",
+      "min": -0.15,
+      "max": 0.15
+    },
+    {
+      "action": "assert",
+      "label": "#14569 Scarlet Shield 6970048 placement is grounded",
+      "actor": "p",
+      "metric": "spawn_placement",
+      "guid": 6970048,
+      "spawn_type": "gameobject",
+      "tolerance": 0.5,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "#14569 Scarlet Shield 6970048 clears surrounding obstacles",
+      "actor": "p",
+      "metric": "spawn_clearance",
+      "guid": 6970048,
+      "spawn_type": "gameobject",
+      "min": 0.35
+    },
+    {
+      "action": "assert",
+      "label": "#14569 Scarlet Shield 6970048 has open headroom",
+      "actor": "p",
+      "metric": "spawn_headroom",
+      "guid": 6970048,
+      "spawn_type": "gameobject",
+      "min": 1.5
+    },
+    {
+      "action": "cast",
+      "actor": "p",
+      "spell": 3365,
+      "target_gameobject": 340113
+    },
+    {
+      "action": "wait",
+      "ms": 5500
+    },
+    {
+      "action": "assert",
+      "label": "#14569 Scarlet Shield opens within reach",
+      "actor": "p",
+      "metric": "cast_failure",
+      "spell": 3365,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "#14569 Scarlet Shield produces loot",
+      "actor": "p",
+      "metric": "loot_count",
+      "min": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: #14569 Scarlet Shield drops Scarlet Shield (410023)",
+      "actor": "p",
+      "metric": "loot_entry",
+      "equals": 410023
+    },
+    {
+      "action": "close_loot",
+      "actor": "p"
+    },
+    {
+      "action": "teleport",
+      "actor": "p",
+      "map": 1,
+      "x": -4691.83,
+      "y": -3964.09,
+      "z": 42.749,
+      "o": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 642,
+      "stacks": 1
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: #13913 Emberheart Talisman 6970016 uses displayId 1031225",
+      "actor": "p",
+      "metric": "spawn_display",
+      "spawn": 6970016,
+      "equals": 1031225
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Emberheart Talisman template 515942 is present at the Wyrmbog spot",
+      "actor": "p",
+      "metric": "nearby_gameobject_count",
+      "entry": 515942,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "Placeholder template 9900018 (Icon of Khan Maraudos) is gone from Wyrmbog spot",
+      "actor": "p",
+      "metric": "nearby_gameobject_count",
+      "entry": 9900018,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "#13913 Emberheart Talisman 6970016 sits at lifted Wyrmbog coordinates",
+      "actor": "p",
+      "metric": "spawn_distance",
+      "guid": 6970016,
+      "spawn_type": "gameobject",
+      "x": -4691.83,
+      "y": -3964.09,
+      "z": 42.749,
+      "max": 0.2
+    },
+    {
+      "action": "assert",
+      "label": "#13913 Emberheart Talisman 6970016 clears mesh floor bottom cleanly",
+      "actor": "p",
+      "metric": "spawn_ground_gap",
+      "guid": 6970016,
+      "spawn_type": "gameobject",
+      "min": 0.0,
+      "max": 0.15
+    },
+    {
+      "action": "assert",
+      "label": "#13913 Emberheart Talisman 6970016 placement is grounded",
+      "actor": "p",
+      "metric": "spawn_placement",
+      "guid": 6970016,
+      "spawn_type": "gameobject",
+      "tolerance": 0.5,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "#13913 Emberheart Talisman 6970016 clears surrounding obstacles",
+      "actor": "p",
+      "metric": "spawn_clearance",
+      "guid": 6970016,
+      "spawn_type": "gameobject",
+      "min": 1.0
+    },
+    {
+      "action": "assert",
+      "label": "#13913 Emberheart Talisman 6970016 has open headroom",
+      "actor": "p",
+      "metric": "spawn_headroom",
+      "guid": 6970016,
+      "spawn_type": "gameobject",
+      "min": 1.5
+    },
+    {
+      "action": "cast",
+      "actor": "p",
+      "spell": 3365,
+      "target_gameobject": 515942
+    },
+    {
+      "action": "wait",
+      "ms": 5500
+    },
+    {
+      "action": "assert",
+      "label": "#13913 Emberheart Talisman opens within reach",
+      "actor": "p",
+      "metric": "cast_failure",
+      "spell": 3365,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "#13913 Emberheart Talisman produces loot",
+      "actor": "p",
+      "metric": "loot_count",
+      "min": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: #13913 Emberheart Talisman drops Emberheart Talisman (515224)",
+      "actor": "p",
+      "metric": "loot_entry",
+      "equals": 515224
+    },
+    {
+      "action": "close_loot",
+      "actor": "p"
+    }
+  ]
+}
