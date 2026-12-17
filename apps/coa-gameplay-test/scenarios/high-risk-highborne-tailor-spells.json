@@ -12,6 +12,7 @@
   "steps": [
     { "action": "set_health", "actor": "p", "value": 5000000, "maximum": 5000000 },
     { "action": "creature_attack", "label": "The Tailor fights the player", "actor": "tailor", "target": "p" },
-    { "action": "assert", "label": "The Tailor casts Lunarfire", "actor": "tailor", "metric": "spell_cast_count", "spell": 993094, "min": 2, "within_ms": 15000 }
+    { "action": "assert", "label": "The Tailor casts Lunarfire", "actor": "tailor", "metric": "spell_cast_count", "spell": 993094, "min": 2, "within_ms": 15000 },
+    { "action": "assert", "label": "Lunarfire damages the player", "actor": "p", "metric": "spell_damage_count", "spell": 993094, "caster": "tailor", "target": "p", "min": 1, "within_ms": 15000 }
   ]
 }

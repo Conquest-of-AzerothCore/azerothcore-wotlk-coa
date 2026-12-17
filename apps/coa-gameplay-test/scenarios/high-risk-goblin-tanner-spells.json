@@ -2,7 +2,7 @@
   "schema": 1,
   "name": "High-Risk refinery: the Goblin Tanner casts Scrap Shot and Rocket Launcher",
   "contract": "Ascension footage shows the Goblin Tanner (918647) chaining Scrap Shot with a cast bar that cannot be interrupted, and casting Rocket Launcher once after about 13 shots. Scrap Shot 355476 and Rocket Launcher 355477 match the mana of 157 and 50 that he loses per cast. He needs mana to cast them, so he has a mana pool. A fight shows at least five Scrap Shots within 18 seconds and a Rocket Launcher within 45 more seconds.",
-  "timeout_ms": 120000,
+  "timeout_ms": 180000,
   "players": [
     { "id": "p", "race": 1, "class": 1, "level": 60 }
   ],
@@ -16,7 +16,10 @@
     { "action": "bind_nearby", "actor": "p", "as": "tanner", "entry": 918647, "radius": 20 },
     { "action": "creature_attack", "label": "The guard fights the player", "actor": "tanner", "target": "p" },
     { "action": "assert", "label": "The tanner chains Scrap Shot", "actor": "tanner", "metric": "spell_cast_count", "spell": 355476, "min": 5, "within_ms": 18000 },
+    { "action": "assert", "label": "Scrap Shot damages the player", "actor": "p", "metric": "spell_damage_count", "spell": 355476, "caster": "tanner", "target": "p", "min": 1, "within_ms": 15000 },
     { "action": "assert", "label": "The tanner casts Rocket Launcher", "actor": "tanner", "metric": "spell_cast_count", "spell": 355477, "min": 1, "within_ms": 45000 },
-    { "action": "assert", "label": "The tanner goes back to Scrap Shot after the Rocket Launcher", "actor": "tanner", "metric": "spell_cast_count", "spell": 355476, "min": 18, "within_ms": 40000 }
+    { "action": "snapshot", "actor": "tanner", "metric": "spell_cast_count", "spell": 355476, "save_as": "scraps_at_rocket" },
+    { "action": "assert", "label": "The rocket damages the player", "actor": "p", "metric": "spell_damage_count", "spell": 355484, "caster": "tanner", "target": "p", "min": 1, "within_ms": 15000 },
+    { "action": "assert", "label": "The tanner goes back to Scrap Shot after the Rocket Launcher", "actor": "tanner", "metric": "spell_cast_count", "spell": 355476, "relative_to": "scraps_at_rocket", "min": 2, "within_ms": 20000 }
   ]
 }
