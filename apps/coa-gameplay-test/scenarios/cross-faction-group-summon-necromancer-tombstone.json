@@ -1,0 +1,105 @@
+{
+  "schema": 1,
+  "name": "An opposite-faction group member receives a Necromancer's Tombstones as friendly",
+  "contract": [
+    "The PR author's in-game report (2026-12-17): the Tombstones 542064 of Graveyard 805197 are hostile to",
+    "opposite-faction group members. Unit::PatchValuesUpdate and Unit::GetReactionTo made a summon friendly to",
+    "an opposite-faction group member only when it carried UNIT_FLAG_PLAYER_CONTROLLED, which plain summons",
+    "owned by a player do not. The Necromancer summons stationary minions with SummonProperties 64, so the",
+    "Tombstones are such plain summons. An Undead Necromancer (faction 5) and two Humans are in War Mode. The",
+    "grouped Human must be sent a Tombstone with the Human faction (1) and must not be able to attack it; the",
+    "Human outside the group is sent 5 and can attack it."
+  ],
+  "two_side": {"group": true},
+  "timeout_ms": 120000,
+  "location": {"map": 0, "x": -9625.06, "y": -288.949, "z": 57.3053, "o": 0},
+  "players": [
+    { "id": "necromancer", "race": 5, "class": 23, "level": 60 },
+    { "id": "ally", "race": 1, "class": 1, "level": 60 },
+    { "id": "outsider", "race": 1, "class": 1, "level": 60 }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let login scripts settle", "ms": 3000 },
+    { "action": "teleport", "actor": "necromancer", "map": 0, "x": -9625.06, "y": -288.949, "z": 57.3053, "o": 0 },
+    { "action": "teleport", "actor": "ally", "map": 0, "x": -9615.06, "y": -286.949, "z": 57.3053, "o": 3.14159 },
+    { "action": "teleport", "actor": "outsider", "map": 0, "x": -9615.06, "y": -290.949, "z": 57.3053, "o": 3.14159 },
+    { "action": "set_aura", "actor": "necromancer", "spell": 9931032, "stacks": 0 },
+    { "action": "set_aura", "actor": "necromancer", "spell": 1004019, "stacks": 0 },
+    { "action": "set_aura", "actor": "necromancer", "spell": 1004119, "stacks": 1 },
+    { "action": "pvp", "actor": "necromancer", "enabled": true },
+    { "action": "set_health", "actor": "necromancer", "maximum": 100000, "value": 100000 },
+    { "action": "set_aura", "actor": "ally", "spell": 9931032, "stacks": 0 },
+    { "action": "set_aura", "actor": "ally", "spell": 1004019, "stacks": 0 },
+    { "action": "set_aura", "actor": "ally", "spell": 1004119, "stacks": 1 },
+    { "action": "pvp", "actor": "ally", "enabled": true },
+    { "action": "set_health", "actor": "ally", "maximum": 100000, "value": 100000 },
+    { "action": "set_aura", "actor": "outsider", "spell": 9931032, "stacks": 0 },
+    { "action": "set_aura", "actor": "outsider", "spell": 1004019, "stacks": 0 },
+    { "action": "set_aura", "actor": "outsider", "spell": 1004119, "stacks": 1 },
+    { "action": "pvp", "actor": "outsider", "enabled": true },
+    { "action": "set_health", "actor": "outsider", "maximum": 100000, "value": 100000 },
+    { "action": "group", "actor": "necromancer", "target": "ally" },
+    { "action": "learn", "actor": "necromancer", "spell": 805197 },
+    { "action": "wait", "label": "Let everyone see each other", "ms": 2000 },
+    {
+      "action": "cast",
+      "label": "The Necromancer creates a Graveyard",
+      "actor": "necromancer",
+      "spell": 805197,
+      "destination": {
+        "x": -9625.06,
+        "y": -288.949,
+        "z": 57.3053
+      }
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: a Tombstone stands",
+      "actor": "necromancer",
+      "metric": "owned_creature_count",
+      "entry": 542064,
+      "min": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: the grouped Human is sent the Tombstone with the Human faction",
+      "actor": "necromancer",
+      "metric": "owned_creature_sent_faction",
+      "entry": 542064,
+      "target": "ally",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: and cannot attack it",
+      "actor": "necromancer",
+      "metric": "owned_creature_attackable",
+      "entry": 542064,
+      "target": "ally",
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the Human outside the group is sent the Undead faction",
+      "actor": "necromancer",
+      "metric": "owned_creature_sent_faction",
+      "entry": 542064,
+      "target": "outsider",
+      "equals": 5,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: and can attack it",
+      "actor": "necromancer",
+      "metric": "owned_creature_attackable",
+      "entry": 542064,
+      "target": "outsider",
+      "equals": 1,
+      "within_ms": 3000
+    }
+  ]
+}
