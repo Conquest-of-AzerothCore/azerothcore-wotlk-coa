@@ -18,4 +18,26 @@ INSERT INTO `creature_text` (`CreatureID`, `GroupID`, `ID`, `Text`, `Type`, `Lan
     `Duration`, `Sound`, `BroadcastTextId`, `TextRange`, `comment`) VALUES
 (918588, 0, 0, 'No... my work...', 14, 0, 100, 0, 0, 0, 0, 0, 'Highborne Tailor - On Death');
 
+DELETE FROM `creature` WHERE `guid` BETWEEN 12101166 AND 12101173;
+INSERT INTO `creature` (`guid`, `id`, `map`, `zoneId`, `areaId`, `spawnMask`, `phaseMask`, `equipment_id`,
+    `position_x`, `position_y`, `position_z`, `orientation`, `spawntimesecs`, `wander_distance`, `currentwaypoint`,
+    `curhealth`, `curmana`, `MovementType`, `npcflag`, `unit_flags`, `dynamicflags`, `ScriptName`, `VerifiedBuild`,
+    `CreateObject`, `Comment`) VALUES
+(12101166, 918588, 1, 618, 0, 1, 1, 0, 6353.515, -3945.985, 685.590, 5.929593, 2700, 0, 0, 1, 0, 0, 0, 0, 0, '', 0, 0,
+    'Highborne Tailor (High-Risk elite)'),
+(12101167, 918588, 1, 618, 0, 1, 1, 0, 6618.000, -3828.251, 654.230, 1.155407, 2700, 0, 0, 1, 0, 0, 0, 0, 0, '', 0, 0,
+    'Highborne Tailor (High-Risk elite)'),
+(12101168, 918588, 1, 618, 0, 1, 1, 0, 6623.373, -4077.966, 662.520, 5.047593, 2700, 0, 0, 1, 0, 0, 0, 0, 0, '', 0, 0,
+    'Highborne Tailor (High-Risk elite)'),
+(12101169, 918588, 1, 618, 0, 1, 1, 0, 6421.349, -4311.305, 666.740, 3.950593, 2700, 0, 0, 1, 0, 0, 0, 0, 0, '', 0, 0,
+    'Highborne Tailor (High-Risk elite)'),
+(12101170, 918588, 1, 16, 0, 1, 1, 0, 4927.378, -6954.935, 134.240, 6.174593, 2700, 0, 0, 1, 0, 0, 0, 0, 0, '', 0, 0,
+    'Highborne Tailor (High-Risk elite)'),
+(12101171, 918588, 1, 16, 0, 1, 1, 0, 4635.828, -6779.767, 216.360, 5.970593, 2700, 0, 0, 1, 0, 0, 0, 0, 0, '', 0, 0,
+    'Highborne Tailor (High-Risk elite)'),
+(12101172, 918588, 1, 16, 0, 1, 1, 0, 4310.904, -6857.323, 121.250, 2.915407, 2700, 0, 0, 1, 0, 0, 0, 0, 0, '', 0, 0,
+    'Highborne Tailor (High-Risk elite)'),
+(12101173, 918588, 1, 16, 0, 1, 1, 0, 4607.727, -7161.480, 122.160, 4.703593, 2700, 0, 0, 1, 0, 0, 0, 0, 0, '', 0, 0,
+    'Highborne Tailor (High-Risk elite)');
+
 COMMIT;
