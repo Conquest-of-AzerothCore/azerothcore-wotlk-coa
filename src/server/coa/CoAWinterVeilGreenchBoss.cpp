@@ -37,6 +37,7 @@ enum Events : uint32
     EVENT_BELLY_FLOP,
     EVENT_SNOWBALL_BARRAGE,
     EVENT_BLIZZARD,
+    EVENT_BLIZZARD_ICE,
     EVENT_PRESENT_BOMBS,
     EVENT_STOCKING_STUFFERS,
     EVENT_WIPE_CHECK,
@@ -50,6 +51,8 @@ constexpr float SACK_TREE_OFFSET = 8.0f;
 constexpr uint32 SACKS_PER_TREE = 4;
 constexpr float BOMB_BOT_TREE_OFFSET = 4.0f;
 constexpr float WINTERS_WEIGHT_PCT = 35.0f;
+constexpr uint32 BLIZZARD_ZONE_MS = 8000;
+constexpr uint32 BLIZZARD_ICE_MS = 1000;
 constexpr float PULL_FLOOR_PCT = 95.0f;
 constexpr float REINDEER_HEALTH_PCT = 5.0f;
 constexpr uint32 AUTO_PULL_MS = 10000;
@@ -260,7 +263,7 @@ struct boss_winter_veil_greench : public ScriptedAI
     {
         if (attacker)
             if (Player* player = attacker->GetCharmerOrOwnerPlayerOrPlayerItself())
-                _participants.OnDamage(player->GetGUID());
+                _participants.OnHelp(player->GetGUID());
 
         uint32 floor = 0;
         switch (_phase)
@@ -313,6 +316,8 @@ struct boss_winter_veil_greench : public ScriptedAI
     {
         if (id == DATA_SLEIGH_WRECK)
             _wreckGuid = guid;
+        else if (id == DATA_HEALER && _phase != PHASE_PATROL && _phase != PHASE_DONE)
+            _participants.OnHelp(guid);
     }
 
     void DoAction(int32 action) override
@@ -736,11 +741,29 @@ private:
                     for (Player* player : ArenaPlayers())
                         me->EngageWithTarget(player);
                     uint32 const zones = CoAGreench::BlizzardZones(_participants.PeakCount(), _settings.minPlayers);
+                    _blizzardSpots.clear();
                     for (Unit* target : RandomPlayers(zones, Tanks()))
-                        me->CastSpell(target, SPELL_BLIZZARD, true);
-                    _events.Repeat(8s);
+                    {
+                        Position const spot = target->GetPosition();
+                        if (me->CastSpell(target, SPELL_BLIZZARD, true) != SPELL_CAST_OK)
+                            continue;
+                        _blizzardSpots.push_back(spot);
+                        me->SummonCreature(NPC_BLIZZARD_RING, spot, TEMPSUMMON_TIMED_DESPAWN, BLIZZARD_ZONE_MS);
+                    }
+                    _blizzardIceLeft = BLIZZARD_ZONE_MS / BLIZZARD_ICE_MS - 1;
+                    if (!_blizzardSpots.empty())
+                        _events.ScheduleEvent(EVENT_BLIZZARD_ICE, Milliseconds(BLIZZARD_ICE_MS));
+                    _events.Repeat(Milliseconds(2 * BLIZZARD_ZONE_MS));
                     break;
                 }
+                case EVENT_BLIZZARD_ICE:
+                    for (Position const& spot : _blizzardSpots)
+                        me->CastSpell(spot.GetPositionX(), spot.GetPositionY(), spot.GetPositionZ(), SPELL_BLIZZARD_ICE, true);
+                    if (--_blizzardIceLeft > 0)
+                        _events.Repeat(Milliseconds(BLIZZARD_ICE_MS));
+                    else
+                        _blizzardSpots.clear();
+                    break;
                 case EVENT_PRESENT_BOMBS:
                     DropPresentBombs();
                     _events.Repeat(8s);
@@ -1159,6 +1182,8 @@ private:
     bool _inSleigh = false;
     bool _flopRooted = false;
     uint32 _clearTimer = 0;
+    std::vector<Position> _blizzardSpots;
+    uint32 _blizzardIceLeft = 0;
     bool _leaving = false;
     uint32 _phase = PHASE_PATROL;
     bool _arenaSpawned = false;

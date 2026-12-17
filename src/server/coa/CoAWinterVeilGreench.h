@@ -37,6 +37,7 @@ enum Creatures : uint32
     NPC_WAVE_SNOWMAN       = 9426014,
     NPC_SLEIGH_BODY        = 9426015,
     NPC_PRESENT_BOMB_RING  = 9426016,
+    NPC_BLIZZARD_RING      = 9426017,
 };
 
 constexpr uint32 DISPLAY_INVISIBLE = 11686;
@@ -76,6 +77,7 @@ enum Spells : uint32
     SPELL_BELLY_FLOP         = 9426010,
     SPELL_SNOWBALL_BARRAGE   = 9426011,
     SPELL_BLIZZARD           = 9426016,
+    SPELL_BLIZZARD_ICE       = 9426017,
     SPELL_TANTRUM            = 9426013,
 };
 
@@ -114,6 +116,7 @@ enum Data : uint32
     DATA_PULL_ALLOWED = 5,
     DATA_WAVE = 6,
     DATA_SLEIGH_WRECK = 7,
+    DATA_HEALER = 8,
 };
 
 enum Phases : uint32
@@ -238,9 +241,9 @@ public:
         _entries.try_emplace(guid);
     }
 
-    void OnDamage(ObjectGuid guid)
+    void OnHelp(ObjectGuid guid)
     {
-        _entries[guid].damaged = true;
+        _entries[guid].helped = true;
     }
 
     uint32 UpdatePeak(uint32 current)
@@ -260,10 +263,10 @@ public:
         return guids;
     }
 
-    bool HasDamaged(ObjectGuid guid) const
+    bool HasHelped(ObjectGuid guid) const
     {
         auto itr = _entries.find(guid);
-        return itr != _entries.end() && itr->second.damaged;
+        return itr != _entries.end() && itr->second.helped;
     }
 
     void Reset()
@@ -275,7 +278,7 @@ public:
 private:
     struct Entry
     {
-        bool damaged = false;
+        bool helped = false;
     };
 
     std::unordered_map<ObjectGuid, Entry> _entries;
