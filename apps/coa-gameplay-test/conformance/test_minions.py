@@ -100,6 +100,41 @@ class MinionJudgeTest(unittest.TestCase):
         self.assertEqual(verdict.status, 'alert')
         self.assertIn('without the passive', verdict.explanation)
 
+    def minion_cooldown_probabilistic(self, measured_cut: float, proc_chance: float = 0.35):
+        model = {**minion_cooldown_model(20, 200), 'expected_delta_ms': 500, 'proc_chance': proc_chance}
+        expectation = Expectation(cooldown_label(PANDEMIC), COOLDOWN_CHECK, PANDEMIC, PANDEMIC, None, 'Damage',
+                                  'rule', model)
+        self.workspace.scenario('conformance-necromancer-trigger-560798-part-1', 'trigger', [expectation],
+                                steps=minion_cooldown_steps([0] * 20, [measured_cut] * 200))
+        return self.verdict(COOLDOWN_CHECK)
+
+    def test_probabilistic_minion_cooldown_passes(self):
+        ok = self.minion_cooldown_probabilistic(350.0)
+        self.assertEqual(ok.status, 'ok')
+        self.assertAlmostEqual(ok.expected, 175.0)
+
+    def test_probabilistic_minion_cooldown_high_alerts(self):
+        self.assertEqual(self.minion_cooldown_probabilistic(1000.0).status, 'alert')
+
+    def test_probabilistic_minion_cooldown_zero_alerts(self):
+        self.assertEqual(self.minion_cooldown_probabilistic(0.0).status, 'alert')
+
+    def test_probabilistic_minion_cooldown_one_and_scenario_validation(self):
+        ok = self.minion_cooldown_probabilistic(1000.0, proc_chance=1.0)
+        self.assertEqual(ok.status, 'ok')
+        self.assertAlmostEqual(ok.expected, 500.0)
+        entry = {**necromancer_entry('triggers', STUDY_OF_DEATH, 'cooldown_delta'), 'proc_chance': 0.35}
+        _, [expectation] = minion_cooldown_scenario(NECROMANCER, entry)
+        self.assertEqual(expectation.model['proc_chance'], 0.35)
+        self.assertIn('175 ms (500 ms at 0.35 proc chance)', expectation.rule)
+        for bad in (0, -0.1, 1.5, True, False, '0.35', math.nan, math.inf):
+            with self.assertRaises(ValueError):
+                checked_entry({**entry, 'proc_chance': bad})
+        cast_entry = {**entry, 'trigger': {'action': 'cast', 'target': 'dummy', 'spell': VIRULENCY},
+                      'expected_delta_ms': 500}
+        with self.assertRaises(ValueError):
+            checked_entry(cast_entry)
+
     def cooldown_gate(self, without: int, with_: int):
         model = {'arms': {arm: cooldown_gate_label(PANDEMIC, arm) for arm in ('without', 'with')},
                  'events': {arm: f'{cooldown_gate_label(PANDEMIC, arm)} events' for arm in ('without', 'with')},

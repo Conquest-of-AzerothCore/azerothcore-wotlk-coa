@@ -141,8 +141,6 @@ uint32 AttackSpell(uint32 entry)
         return 800609;
     case 50323:
         return 803406;
-    case 500484:
-        return 801513;
     default:
         return 0;
     }
@@ -186,7 +184,7 @@ bool Responds(uint32 entry, uint32 command)
     case 504907:
     case 504908:
     case 805871:
-        return !Stationary(entry) && entry != 523032;
+        return !Stationary(entry) && entry != 523032 && entry != 542065;
     default:
         return false;
     }
@@ -498,6 +496,7 @@ class npc_ascension_necromancer : public ScriptedAI
     uint32 _command = 0;
     uint32 _spell = 0;
     uint8 _cost = 0;
+    uint8 _raises = 0;
     bool _exploded = false;
     bool _expelling = false;
     float _inheritedSpeed = 1.0f;
@@ -562,7 +561,7 @@ class npc_ascension_necromancer : public ScriptedAI
         if (me->GetEntry() == 50133 || me->GetEntry() == 50303)
             _events.ScheduleEvent(3, Milliseconds(sSpellMgr->GetSpellInfo(807640)->Effects[1].Amplitude));
         if (me->GetEntry() == 542064)
-            _events.ScheduleEvent(4, 2s);
+            _events.ScheduleEvent(4, 500ms);
         if (EmitsZombiePlague(me->GetEntry()))
             _events.ScheduleEvent(11, ZombiePlaguePeriod());
         if (me->GetEntry() == 50309)
@@ -753,21 +752,8 @@ class npc_ascension_necromancer : public ScriptedAI
                 Copy(me, target, 505225, mana);
             break;
         }
-        case 50309:
-            Cast(me, me, 801412);
-            break;
-        case 503030:
-        case 503031:
-        case 503032:
-            me->GetMotionMaster()->MoveCharge(target->GetPositionX(), target->GetPositionY(), target->GetPositionZ());
-            Cast(me, me, 504022);
-            break;
         case 50067:
             Cast(me, target, 707598);
-            break;
-        case 50133:
-        case 50303:
-            Cast(me, target, 801518);
             break;
         case 50076:
             if (_command == 504319)
@@ -777,10 +763,6 @@ class npc_ascension_necromancer : public ScriptedAI
             Cast(me, target, 822074);
             break;
         default:
-            if (uint32 ability = AttackSpell(entry))
-                Cast(me, target, ability);
-            else
-                Cast(me, me, 504022);
             break;
         }
     }
@@ -917,10 +899,12 @@ class npc_ascension_necromancer : public ScriptedAI
                     Cast(me, me, 500585);
                 me->DespawnOrUnsummon(100ms);
             }
-            if (event == 4)
+            if (event == 4 && _raises < 5)
             {
+                ++_raises;
                 player->CastSpell(me->GetPositionX(), me->GetPositionY(), me->GetPositionZ(), 500365, true);
-                _events.ScheduleEvent(4, 3s);
+                if (_raises < 5)
+                    _events.ScheduleEvent(4, 5s);
             }
             if (event == 6 && !Pacified(player) && !me->HasUnitState(UNIT_STATE_CONTROLLED))
                 if (Unit* victim = ObjectAccessor::GetUnit(*me, _target))

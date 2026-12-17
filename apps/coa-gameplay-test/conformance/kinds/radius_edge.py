@@ -178,9 +178,11 @@ def radius_edge_scenario(class_file: dict, spec: RadiusEdgeSpec) -> tuple[dict, 
                      f'same casts after it. {spec.hit_spell} {reading} per '
                      f'dummy are read after each arm: in the treatment '
                      f'the inside dummy is struck and the outside one never; the control strikes neither.'
-                     + (f' The primary is a creature {spec.corpse[0]} killed by {spec.corpse[2]} first, a corpse whose '
-                        f'object size {spec.corpse[3]:g} yd the edge adds too (WorldObject::IsWithinDistInMap, both '
-                        f'radii).' if spec.corpse else '')
+                     + (f' The primary is a creature {spec.corpse[0]} killed by {spec.corpse[2]} first, a corpse'
+                        + (f' whose object size {spec.corpse[3]:g} yd the edge adds too '
+                           f'(WorldObject::IsWithinDistInMap, both radii).' if spec.corpse[3] > 0
+                           else ' used as the dest center without adding its object size.')
+                        if spec.corpse else '')
                      + (f' The primary is a living creature whose object size {spec.center_reach:g} yd the edge adds '
                         f'too (WorldObject::IsWithinDistInMap, both radii); it stands {spec.primary_yd:g} yd from the '
                         f'caster.' if spec.center_reach else '')
@@ -194,12 +196,16 @@ def radius_edge_scenario(class_file: dict, spec: RadiusEdgeSpec) -> tuple[dict, 
         'players': [player_fixture(class_file)],
         'creatures': creatures,
         'steps': steps}
+    corpse_center = spec.corpse is not None
+    center_size = (spec.corpse is not None and spec.corpse[3] > 0) or spec.center_reach > 0
     model = {'kind': KIND, 'metric': spec.hit_metric, 'quote': entry.quote, 'radius': spec.radius,
-             'center_size': spec.corpse is not None or spec.center_reach > 0,
+             'center_size': center_size,
              'reach': {dummy: label(f'{dummy} combat_reach') for dummy in DUMMIES},
              'height': {dummy: label(f'{dummy} position_z') for dummy in DUMMIES},
              'distance': {dummy: label(f'{dummy} distance_2d primary') for dummy in (INSIDE, OUTSIDE)},
              'arms': {arm_name: {dummy: label(f'{arm_name} {dummy}') for dummy in DUMMIES} for arm_name in ARMS}}
+    if corpse_center:
+        model['corpse_center'] = True
     if spec.center_reach > 0:
         model['center_struck'] = True
     if spec.leeway:
@@ -239,7 +245,8 @@ def radius_edge_verdict(base, run, model: dict):
               + (f' + leeway {leeway:g} (caster run speed rate {rate:g} x {PLAYER_BASE_RUN_SPEED:g} = '
                  f'{rate * PLAYER_BASE_RUN_SPEED:g} yd/s against {LEEWAY_MIN_MOVE_SPEED:g}, run mode required by '
                  f'construction: no movement step, no walking flag)' if rate is not None else '') + ' yd')
-    if treatment[PRIMARY] < 1 and (not model.get('center_size') or model.get('center_struck')):
+    if treatment[PRIMARY] < 1 and (not model.get('center_size') and not model.get('corpse_center')
+                                   or model.get('center_struck')):
         return replace(base, status='unmeasured', explanation=f'the treatment never struck the primary; {layout}')
     if any(control.values()):
         return replace(base, status='alert', measured=control[INSIDE],
