@@ -47,8 +47,8 @@ INSERT INTO `smart_scripts` (`entryorguid`, `source_type`, `id`, `link`, `event_
     'Fashionable Necromancer - In Combat - Set Event Phase 3'),
 (110941, 0, 5, 0, 61, 0, 100, 0, 0, 0, 0, 0, 0, 0, 22, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0,
     'Fashionable Necromancer - In Combat - Set Event Phase 1'),
-(110941, 0, 6, 0, 4, 0, 100, 0, 0, 0, 0, 0, 0, 0, 22, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0,
-    'Fashionable Necromancer - On Aggro - Set Event Phase 1'),
+(110941, 0, 6, 0, 25, 0, 100, 0, 0, 0, 0, 0, 0, 0, 22, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0,
+    'Fashionable Necromancer - On Reset - Set Event Phase 1'),
 (110941, 0, 7, 0, 6, 0, 100, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0,
     'Fashionable Necromancer - On Death - Say Line 0');
 

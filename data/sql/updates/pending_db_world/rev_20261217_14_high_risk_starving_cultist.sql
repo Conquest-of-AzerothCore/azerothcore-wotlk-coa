@@ -52,8 +52,8 @@ INSERT INTO `smart_scripts` (`entryorguid`, `source_type`, `id`, `link`, `event_
     'Starving Cultist - In Combat - Set Event Phase 2'),
 (911881, 0, 6, 0, 0, 1, 100, 0, 15000, 20000, 30000, 40000, 0, 0, 22, 3, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0,
     'Starving Cultist - In Combat - Set Event Phase 3'),
-(911881, 0, 7, 0, 4, 0, 100, 0, 0, 0, 0, 0, 0, 0, 22, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0,
-    'Starving Cultist - On Aggro - Set Event Phase 1'),
+(911881, 0, 7, 0, 25, 0, 100, 0, 0, 0, 0, 0, 0, 0, 22, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0,
+    'Starving Cultist - On Reset - Set Event Phase 1'),
 (911881, 0, 8, 0, 6, 0, 100, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0,
     'Starving Cultist - On Death - Say Line 0');
 

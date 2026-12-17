@@ -20,7 +20,7 @@ INSERT INTO `smart_scripts` (`entryorguid`, `source_type`, `id`, `link`, `event_
     'Chosen of Arkkoran - In Combat - Set Event Phase 3'),
 (918578, 0, 5, 0, 61, 0, 100, 0, 0, 0, 0, 0, 0, 0, 22, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0,
     'Chosen of Arkkoran - In Combat - Set Event Phase 1'),
-(918578, 0, 6, 0, 4, 0, 100, 0, 0, 0, 0, 0, 0, 0, 22, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0,
-    'Chosen of Arkkoran - On Aggro - Set Event Phase 1');
+(918578, 0, 6, 0, 25, 0, 100, 0, 0, 0, 0, 0, 0, 0, 22, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0,
+    'Chosen of Arkkoran - On Reset - Set Event Phase 1');
 
 COMMIT;
