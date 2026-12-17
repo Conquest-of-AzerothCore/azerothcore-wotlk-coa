@@ -4,7 +4,7 @@
   "contract": [
     "rev_20261217_14803_coa_creatures_objects_batch2.sql fixes 5 world/mechanic issues:",
     "1) #15499: Vaelthara custom spells (1004200, 1004210, 1004220, 1004221, 1004230, 1004240, 1004250) stream 'Vaelthara' instead of stale 'Shadra' via SMSG_PATCH_SPELL (opcode 2346).",
-    "2) #14803: Removes underground Black Lotus spawn (guid 201055, entry 176589) from Eastern Plaguelands pool 20048 beneath the Naxxramas teleporter.",
+    "2) #14803: Removes underground Black Lotus spawn (guid 201055, entry 176589) from Eastern Plaguelands pool 20048 beneath the Naxxramas teleporter, verified independently of the pool roll via pool 20048 membership and ObjectMgr spawn existence checks.",
     "3) #13482: Removes 3 Frostmane Raider spawns (guids 9961763, 9961807, 9961808, entry 164438) inside the Gryphon Breeding Bastion guard tower while keeping outdoor camp spawns.",
     "4) #14112: Enables patrol wander (MovementType=1, wander_distance=10) on stationary Searing Infernals 33201 and 33202 (entry 6073) in Ashenvale.",
     "5) #15716: Gives Tanaris rare elites Mordok Charstone (542311), Thaladorius Rex (542312), and Ze'bulba (542313) gold (550-750c) and creature_loot_template tables (~15% rare gear, 35% Silk Cloth)."
@@ -22,7 +22,8 @@
       "id": "p",
       "race": 1,
       "class": 12,
-      "level": 60
+      "level": 60,
+      "security": 3
     }
   ],
   "steps": [
@@ -46,8 +47,13 @@
 
     { "action": "set_phase", "actor": "p", "value": 1 },
     { "action": "wait", "ms": 1000 },
+    { "action": "command", "label": "CONTROL: #14803 query pool 20048 members", "actor": "p", "command": ".pool info 20048" },
+    { "action": "assert", "label": "CONTROL: #14803 pool 20048 lists kept Black Lotus member 201040", "actor": "p", "metric": "system_message_contains", "text": "GUID 201040", "equals": 1, "within_ms": 2000 },
+    { "action": "assert", "label": "DISCRIMINATING: #14803 spawn 201055 is absent from pool 20048", "actor": "p", "metric": "system_message_contains", "text": "GUID 201055", "equals": 0 },
+    { "action": "command", "label": "DISCRIMINATING: #14803 spawn definition 201055 is absent from ObjectMgr", "actor": "p", "command": ".go gameobject 201055", "rejected": true },
     { "action": "assert", "label": "DISCRIMINATING: #14803 underground Black Lotus spawn 201055 is inactive", "actor": "p", "metric": "spawn_active", "spawn": 201055, "equals": 0 },
     { "action": "assert", "label": "DISCRIMINATING: #14803 no Black Lotus (176589) spawns beneath teleporter", "actor": "p", "metric": "nearby_gameobject_count", "entry": 176589, "equals": 0 },
+    { "action": "command", "label": "CONTROL: #14803 kept Black Lotus spawn definition 201040 exists in ObjectMgr", "actor": "p", "command": ".go gameobject 201040" },
 
     { "action": "teleport", "actor": "p", "map": 0, "x": -6877.87, "y": 388.57, "z": 567.93, "o": 0 },
     { "action": "wait", "ms": 2000 },
