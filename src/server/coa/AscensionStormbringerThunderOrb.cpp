@@ -28,9 +28,16 @@ enum ThunderOrbEntries : uint32
 constexpr uint8 MAX_ACTIVE_THUNDER_ORBS = 3;
 constexpr char ACTIVE_THUNDER_ORBS_KEY[] = "stormbringer_active_thunder_orbs";
 
+struct TrackedThunderOrb
+{
+    ObjectGuid Guid;
+    uint32 MapId = 0;
+    uint32 InstanceId = 0;
+};
+
 struct ActiveThunderOrbs final : DataMap::Base
 {
-    std::deque<ObjectGuid> Orbs;
+    std::deque<TrackedThunderOrb> Orbs;
 };
 
 bool HasThunderOrbOwner(Creature* orb)
@@ -40,6 +47,16 @@ bool HasThunderOrbOwner(Creature* orb)
     Player* owner = orb->GetCharmerOrOwnerPlayerOrPlayerItself();
     return owner && owner->GetGUID() == orb->GetOwnerGUID() && owner->getClass() == CLASS_STORMBRINGER &&
         owner->IsAlive() && owner->IsInWorld() && owner->GetMap() == orb->GetMap() && owner->InSamePhase(orb);
+}
+
+Creature* FindOwnedThunderOrb(Player* player, TrackedThunderOrb const& tracked)
+{
+    if (!player || tracked.MapId != player->GetMapId() || tracked.InstanceId != player->GetInstanceId())
+        return nullptr;
+    Creature* orb = ObjectAccessor::GetCreature(*player, tracked.Guid);
+    if (!HasThunderOrbOwner(orb) || orb->GetOwnerGUID() != player->GetGUID())
+        return nullptr;
+    return orb;
 }
 
 struct npc_ascension_thunder_orb : ScriptedAI
@@ -108,35 +125,36 @@ class spell_ascension_summon_thunder_orb : public SpellScript
         player->ApplySpellMod(SPELL_SUMMON_THUNDER_ORB, SPELLMOD_DURATION, duration);
         if (duration <= 0)
             return;
-        std::deque<ObjectGuid>& orbGuids =
-            player->CustomData.GetDefault<ActiveThunderOrbs>(ACTIVE_THUNDER_ORBS_KEY)->Orbs;
-        for (auto it = orbGuids.begin(); it != orbGuids.end();)
-        {
-            if (!HasThunderOrbOwner(ObjectAccessor::GetCreature(*player, *it)))
-                it = orbGuids.erase(it);
-            else
-                ++it;
-        }
-        while (orbGuids.size() >= MAX_ACTIVE_THUNDER_ORBS)
-        {
-            if (Creature* oldest = ObjectAccessor::GetCreature(*player, orbGuids.front()))
-                oldest->DespawnOrUnsummon();
-            orbGuids.pop_front();
-        }
         TempSummon* orb = player->SummonCreature(NPC_THUNDER_ORB, destination,
             TEMPSUMMON_TIMED_OR_DEAD_DESPAWN, uint32(duration));
         if (!orb)
             return;
         orb->SetUInt32Value(UNIT_CREATED_BY_SPELL, SPELL_SUMMON_THUNDER_ORB);
         player->CastSpell(orb, SPELL_ORB_SHOCK_PERIODIC, true);
-        if (Aura* aura = orb->GetAura(SPELL_ORB_SHOCK_PERIODIC, player->GetGUID()))
+        Aura* aura = orb->GetAura(SPELL_ORB_SHOCK_PERIODIC, player->GetGUID());
+        if (!aura)
         {
-            aura->SetMaxDuration(duration);
-            aura->SetDuration(duration);
-            orbGuids.push_back(orb->GetGUID());
-        }
-        else
             orb->DespawnOrUnsummon();
+            return;
+        }
+        aura->SetMaxDuration(duration);
+        aura->SetDuration(duration);
+        std::deque<TrackedThunderOrb>& orbGuids =
+            player->CustomData.GetDefault<ActiveThunderOrbs>(ACTIVE_THUNDER_ORBS_KEY)->Orbs;
+        for (auto it = orbGuids.begin(); it != orbGuids.end();)
+        {
+            if (!FindOwnedThunderOrb(player, *it))
+                it = orbGuids.erase(it);
+            else
+                ++it;
+        }
+        while (orbGuids.size() >= MAX_ACTIVE_THUNDER_ORBS)
+        {
+            if (Creature* oldest = FindOwnedThunderOrb(player, orbGuids.front()))
+                oldest->DespawnOrUnsummon();
+            orbGuids.pop_front();
+        }
+        orbGuids.push_back({ orb->GetGUID(), player->GetMapId(), player->GetInstanceId() });
     }
 
     void Register() override
