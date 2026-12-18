@@ -3,6 +3,7 @@
 #include "CoACreatureScaling.h"
 #include "CoACreatureScalingPolicy.h"
 #include "CoADungeonNormal.h"
+#include "CoAFierceBlow.h"
 #include "AllCreatureScript.h"
 #include "Config.h"
 #include "Creature.h"
@@ -264,7 +265,7 @@ public:
 
     void ModifySpellDamageTaken(Unit* target, Unit* attacker, int32& damage, SpellInfo const* spellInfo) override
     {
-        if (!CoADungeonNormal::TunesSpell(attacker, spellInfo))
+        if (!CoADungeonNormal::TunesSpell(attacker, spellInfo) && !CoAFierceBlow::Is(spellInfo))
             ScaleDamage(damage, target, attacker, spellInfo);
     }
 

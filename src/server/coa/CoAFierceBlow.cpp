@@ -2,6 +2,7 @@
  * Copyright (C) 2016+ AzerothCore <www.azerothcore.org>, released under GNU AGPL v3 license: https://github.com/azerothcore/azerothcore-wotlk/blob/master/LICENSE-AGPL3
  */
 
+#include "CoAFierceBlow.h"
 #include "AllCreatureScript.h"
 #include "AllSpellScript.h"
 #include "Config.h"
@@ -12,14 +13,16 @@
 #include "GameTime.h"
 #include "Log.h"
 #include "QueryResult.h"
+#include "ScriptMgr.h"
 #include "Spell.h"
 #include "SpellInfo.h"
+#include "SpellScript.h"
 #include "WorldScript.h"
 #include <unordered_set>
 
 namespace
 {
-    constexpr uint32 SPELL_FIERCE_BLOW = 975011;
+    constexpr uint32 SPELL_FIERCE_BLOW = CoAFierceBlow::SpellId;
     constexpr uint32 FIERCE_BLOW_MIN_MS = 6000;
     constexpr uint32 FIERCE_BLOW_MAX_MS = 9500;
     constexpr uint32 SCRIPTED_CREATURE_FIRST_MIN_MS = 20000;
@@ -174,9 +177,32 @@ public:
     }
 };
 
+class spell_coa_fierce_blow : public SpellScript
+{
+    PrepareSpellScript(spell_coa_fierce_blow);
+
+    void HandleHit()
+    {
+        Unit* caster = GetCaster();
+        Unit* target = GetHitUnit();
+        if (!caster || !target || !caster->IsCreature() || !GetHitDamage())
+            return;
+        uint32 blow = caster->CalculateDamage(BASE_ATTACK, false, true, 0, target);
+        blow = caster->MeleeDamageBonusDone(target, blow, BASE_ATTACK, GetSpellInfo(), SPELL_SCHOOL_MASK_NORMAL);
+        blow = target->MeleeDamageBonusTaken(caster, blow, BASE_ATTACK, GetSpellInfo(), SPELL_SCHOOL_MASK_NORMAL);
+        SetHitDamage(int32(blow));
+    }
+
+    void Register() override
+    {
+        OnHit += SpellHitFn(spell_coa_fierce_blow::HandleHit);
+    }
+};
+
 void AddSC_CoAFierceBlow()
 {
     new CoAFierceBlowWorld();
     new CoAFierceBlow();
     new CoAFierceBlowOwnership();
+    RegisterSpellScript(spell_coa_fierce_blow);
 }

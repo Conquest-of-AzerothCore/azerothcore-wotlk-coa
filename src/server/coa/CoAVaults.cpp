@@ -2157,42 +2157,6 @@ class spell_coa_vaults_void_wrath_tick : public SpellScript
     }
 };
 
-class spell_coa_custom_dungeon_fierce_blow : public SpellScript
-{
-    PrepareSpellScript(spell_coa_custom_dungeon_fierce_blow);
-
-    void HandleHit()
-    {
-        Unit* caster = GetCaster();
-        Unit* target = GetHitUnit();
-        if (!caster || !target || !caster->IsCreature())
-            return;
-        uint32 const mapId = caster->GetMapId();
-        if (mapId != VAULTS_MAP_ID && mapId != OTHER_SIDE_MAP_ID)
-            return;
-        PreventHitDamage();
-        uint32 blow = caster->CalculateDamage(BASE_ATTACK, false, true, 0, target);
-        blow = caster->MeleeDamageBonusDone(target, blow, BASE_ATTACK, nullptr, SPELL_SCHOOL_MASK_NORMAL);
-        blow = target->MeleeDamageBonusTaken(caster, blow, BASE_ATTACK, nullptr, SPELL_SCHOOL_MASK_NORMAL);
-        sScriptMgr->ModifyMeleeDamage(target, caster, blow);
-        uint32 const mitigated = Unit::CalcArmorReducedDamage(caster, target, blow, nullptr, 0, BASE_ATTACK);
-        DamageInfo absorb(caster, target, mitigated, GetSpellInfo(), SPELL_SCHOOL_MASK_NORMAL, SPELL_DIRECT_DAMAGE, blow - mitigated);
-        Unit::CalcAbsorbResist(absorb);
-        SpellNonMeleeDamage damage(caster, target, GetSpellInfo(), SPELL_SCHOOL_MASK_NORMAL);
-        damage.damage = absorb.GetDamage();
-        damage.absorb = absorb.GetAbsorb();
-        damage.resist = absorb.GetResist();
-        damage.cleanDamage = blow - mitigated;
-        caster->DealSpellDamage(&damage, true);
-        caster->SendSpellNonMeleeDamageLog(&damage);
-    }
-
-    void Register() override
-    {
-        OnHit += SpellHitFn(spell_coa_custom_dungeon_fierce_blow::HandleHit);
-    }
-};
-
 class vaults_spell_attributes : public GlobalScript
 {
 public:
@@ -2244,6 +2208,5 @@ void AddSC_CoAVaults()
     RegisterSpellScript(spell_coa_vaults_spectral_strike);
     RegisterSpellScript(spell_coa_vaults_void_wrath);
     RegisterSpellScript(spell_coa_vaults_void_wrath_tick);
-    RegisterSpellScript(spell_coa_custom_dungeon_fierce_blow);
     new vaults_spell_attributes();
 }
