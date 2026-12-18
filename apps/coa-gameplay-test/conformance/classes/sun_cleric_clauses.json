@@ -2076,8 +2076,8 @@
       "file": "rev_20261210_20_sun_cleric_client_texts.sql",
       "commit": "6cf3302d4d",
       "pr": "#15436",
-      "basis": "live_source",
-      "ruling": "PR #15436 (fixes #14219; mentor ruling D-96): Nysoni's Blessing Description checks the server-granted specialization passives ($?s92137/$?s92135/$?s92136/$?s707072) so the client tooltip displays the active specialization effect.",
+      "basis": "align_to_server",
+      "ruling": null,
       "spell": 520639,
       "dbc_differs": "Description differs from Spell.dbc"
     },
@@ -2093,8 +2093,8 @@
       "file": "rev_20261210_20_sun_cleric_client_texts.sql",
       "commit": "6cf3302d4d",
       "pr": "#15436",
-      "basis": "live_source",
-      "ruling": "PR #15436 (fixes #14219; mentor ruling D-96): Nysoni's Blessing Description checks the server-granted specialization passives ($?s92137/$?s92135/$?s92136/$?s707072) so the client tooltip displays the active specialization effect.",
+      "basis": "align_to_server",
+      "ruling": null,
       "spell": 520639,
       "dbc_differs": "Description differs from Spell.dbc"
     },

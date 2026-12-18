@@ -180,9 +180,21 @@
     "spell": 92098,
     "clause": "and increasing Conduction and Deluge damage by $567573s1% per stack.",
     "dbc_clause": "stacking $567559u times.",
-    "labels": [
-      "92098 effect_value 567573e0 #2",
-      "807716 behaviour_metric_delta conduction_stacks"
+    "claims": [
+      {
+        "claim": "increasing Conduction damage by $567573s1% per stack",
+        "labels": [
+          "92098 effect_value 567573e0 #2",
+          "807716 behaviour_metric_delta conduction_stacks"
+        ]
+      },
+      {
+        "claim": "increasing Deluge damage by $567573s1% per stack",
+        "labels": [
+          "92098 effect_value 567573e0 #2",
+          "92098 behaviour_metric_delta deluge_stacks"
+        ]
+      }
     ],
     "kind": "claim",
     "evidence": "behaviour",
@@ -203,9 +215,31 @@
     "spell": 92098,
     "clause": "Torrential Wrath and Deluge trigger Conduction and consume all Conductive damage stacks.",
     "dbc_clause": "Torrential Wrath triggers Conduction while an enemy has Conductive active.",
-    "labels": [
-      "92098 behaviour_metric_delta wrath_conduction",
-      "807716 behaviour_metric_delta conduction_hit"
+    "claims": [
+      {
+        "claim": "Torrential Wrath triggers Conduction",
+        "labels": [
+          "92098 behaviour_metric_delta wrath_conduction"
+        ]
+      },
+      {
+        "claim": "Deluge triggers Conduction",
+        "labels": [
+          "807716 behaviour_metric_delta conduction_hit"
+        ]
+      },
+      {
+        "claim": "Torrential Wrath consumes all Conductive damage stacks",
+        "labels": [
+          "92098 behaviour_metric_delta wrath_consumes"
+        ]
+      },
+      {
+        "claim": "Deluge consumes all Conductive damage stacks",
+        "labels": [
+          "92098 behaviour_metric_delta deluge_consumes"
+        ]
+      }
     ],
     "kind": "claim",
     "evidence": "behaviour",
@@ -226,12 +260,25 @@
     "spell": 92098,
     "clause": "Deals ${$cond($gt($spfr, $spn), $567560m1*$<scalingbp>+$spfr*.585, $567560m1*$<scalingbp>+$spn*.35)} Frost Damage, increased by $567573s1% for each stack of Conductive (consuming all stacks).",
     "dbc_clause": "Deals ${$cond($gt($spfr, $spn), $567560m1*$<scalingbp>+$spfr*.585, $567560m1*$<scalingbp>+$spn*.35)} Frost Damage, increased for each stack of Conductive.",
-    "labels": [
-      "92098 effect_value 567560e0 #3",
-      "92098 effect_value 567573e0 #4",
-      "807716 behaviour_metric_delta conduction_m_sp0b",
-      "807716 behaviour_metric_delta conduction_m_sp10b",
-      "807716 behaviour_metric_delta conduction_m_frostb"
+    "claims": [
+      {
+        "claim": "Deals ${$cond($gt($spfr, $spn), $567560m1*$<scalingbp>+$spfr*.585, $567560m1*$<scalingbp>+$spn*.35)} Frost Damage, increased by $567573s1% for each stack of Conductive",
+        "labels": [
+          "92098 effect_value 567560e0 #3",
+          "92098 effect_value 567573e0 #4",
+          "807716 behaviour_metric_delta conduction_m_sp0b",
+          "807716 behaviour_metric_delta conduction_m_sp10b",
+          "807716 behaviour_metric_delta conduction_m_frostb",
+          "807716 behaviour_metric_delta conduction_stacks"
+        ]
+      },
+      {
+        "claim": "consuming all stacks",
+        "labels": [
+          "92098 behaviour_metric_delta wrath_consumes",
+          "92098 behaviour_metric_delta deluge_consumes"
+        ]
+      }
     ],
     "kind": "claim",
     "evidence": "behaviour",
@@ -1346,12 +1393,25 @@
   {
     "spell": 560020,
     "clause": "Deals ${$cond($gt($spfr, $spn), $567560m1*$<scalingbp>+$spfr*.585, $567560m1*$<scalingbp>+$spn*.35)} Frost Damage, increased by $567573s1% for each stack of Conductive (consuming all stacks).",
-    "labels": [
-      "560020 effect_value 567560e0 #2",
-      "560020 effect_value 567573e0 #3",
-      "807716 behaviour_metric_delta conduction_m_sp0b",
-      "807716 behaviour_metric_delta conduction_m_sp10b",
-      "807716 behaviour_metric_delta conduction_m_frostb"
+    "claims": [
+      {
+        "claim": "Deals ${$cond($gt($spfr, $spn), $567560m1*$<scalingbp>+$spfr*.585, $567560m1*$<scalingbp>+$spn*.35)} Frost Damage, increased by $567573s1% for each stack of Conductive",
+        "labels": [
+          "560020 effect_value 567560e0 #2",
+          "560020 effect_value 567573e0 #3",
+          "807716 behaviour_metric_delta conduction_m_sp0b",
+          "807716 behaviour_metric_delta conduction_m_sp10b",
+          "807716 behaviour_metric_delta conduction_m_frostb",
+          "807716 behaviour_metric_delta conduction_stacks"
+        ]
+      },
+      {
+        "claim": "consuming all stacks",
+        "labels": [
+          "92098 behaviour_metric_delta wrath_consumes",
+          "92098 behaviour_metric_delta deluge_consumes"
+        ]
+      }
     ],
     "kind": "claim",
     "evidence": "behaviour",
@@ -5274,12 +5334,24 @@
   {
     "spell": 807716,
     "clause": "Deals ${$cond($gt($spfr, $spn), $567560m1*$<scalingbp>+$spfr*.585, $567560m1*$<scalingbp>+$spn*.35)} Frost Damage, increased by $567573s1% for each stack of Conductive (consuming all stacks).",
-    "labels": [
-      "807716 effect_value 567560e0 #3",
-      "807716 effect_value 567573e0 #4",
-      "807716 behaviour_metric_delta conduction_hit",
-      "807716 behaviour_metric_delta conduction_sp0",
-      "807716 behaviour_metric_delta conduction_stacks"
+    "claims": [
+      {
+        "claim": "Deals ${$cond($gt($spfr, $spn), $567560m1*$<scalingbp>+$spfr*.585, $567560m1*$<scalingbp>+$spn*.35)} Frost Damage, increased by $567573s1% for each stack of Conductive",
+        "labels": [
+          "807716 effect_value 567560e0 #3",
+          "807716 effect_value 567573e0 #4",
+          "807716 behaviour_metric_delta conduction_hit",
+          "807716 behaviour_metric_delta conduction_sp0",
+          "807716 behaviour_metric_delta conduction_stacks"
+        ]
+      },
+      {
+        "claim": "consuming all stacks",
+        "labels": [
+          "92098 behaviour_metric_delta wrath_consumes",
+          "92098 behaviour_metric_delta deluge_consumes"
+        ]
+      }
     ],
     "kind": "claim",
     "evidence": "behaviour",

@@ -251,6 +251,26 @@ class SourceSelectionTests(unittest.TestCase):
                                                              base='HEAD', root=root)
             self.assertEqual(found, {desc_sql, attr_sql})
 
+    def test_conformance_sql_sources_scans_base_when_modified_file_drops_tracked_table(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            pending = root / 'data/sql/updates/pending_db_world'
+            pending.mkdir(parents=True)
+            dropped_sql = 'data/sql/updates/pending_db_world/rev_dropped.sql'
+            unrelated_sql = 'data/sql/updates/pending_db_world/rev_unrelated.sql'
+            (root / dropped_sql).write_text('DELETE FROM creature_template WHERE entry = 1;\n', encoding='utf-8')
+            (root / unrelated_sql).write_text('DELETE FROM creature_template WHERE entry = 2;\n', encoding='utf-8')
+
+            def fake_git_show(command, **_kwargs):
+                if command == ['git', 'show', f'HEAD:{dropped_sql}']:
+                    return subprocess.CompletedProcess(
+                        command, 0, "INSERT INTO `coa_client_spell_description` VALUES (1, 'a', NULL);\n", '')
+                return subprocess.CompletedProcess(command, 0, 'DELETE FROM creature_template WHERE entry = 2;\n', '')
+
+            with patch.object(check_source.subprocess, 'run', side_effect=fake_git_show):
+                found = check_source.conformance_sql_sources([dropped_sql, unrelated_sql], base='HEAD', root=root)
+            self.assertEqual(found, {dropped_sql})
+
     def test_class_buff_audit_changes_run_its_tests(self):
         for path in ['tools/coa_class_buffs.py', 'tools/test_coa_class_buffs.py',
                      'data/sql/updates/pending_db_world/rev_20261201_00_later.sql']:

@@ -220,14 +220,16 @@ def conformance_sql_sources(paths, base='HEAD', root=ROOT):
         candidate = root / path
         if candidate.is_file():
             text = candidate.read_text(encoding='utf-8', errors='replace')
-        else:
-            try:
-                result = subprocess.run(['git', 'show', f'{base}:{path}'], cwd=root, capture_output=True, text=True,
-                                        check=False)
-                text = result.stdout if result.returncode == 0 else ''
-            except OSError:
-                text = ''
-        if CONFORMANCE_SQL_TABLES.search(text):
+            if CONFORMANCE_SQL_TABLES.search(text):
+                matched.add(path)
+                continue
+        try:
+            result = subprocess.run(['git', 'show', f'{base}:{path}'], cwd=root, capture_output=True, text=True,
+                                    check=False)
+            base_text = result.stdout if result.returncode == 0 else ''
+        except OSError:
+            base_text = ''
+        if CONFORMANCE_SQL_TABLES.search(base_text):
             matched.add(path)
     return matched
 

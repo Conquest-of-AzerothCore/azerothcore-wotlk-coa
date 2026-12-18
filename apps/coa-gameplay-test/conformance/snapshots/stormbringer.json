@@ -5,7 +5,7 @@
     "all": {
       "arguments": [],
       "files": {
-        "manifest.json": "5b5039644d313653e8eac43ed3571f00e86ef61c63518a79270b88ad016b8459",
+        "manifest.json": "747f764398917876b184d5b8fe15d97213140f93bec780ed8168a5315ec74bdd",
         "scenarios/conformance-stormbringer-behaviour-300593-metric-delta-ds-cap.json": "9599ab560d22de974da269e71ace3680f116440f9bb44dffe4bf0b4d96063832",
         "scenarios/conformance-stormbringer-behaviour-300593-metric-delta-ds-crit-removes.json": "19a4b3c28371aa1aa659083d0e58fe26d8f33f7b22eed9c2f6e648811ea488df",
         "scenarios/conformance-stormbringer-behaviour-300593-metric-delta-ds-stack.json": "d10f62f861e1c1ce30561256f981ad752d61b577da3c31645156f9fde7132576",
@@ -1969,9 +1969,12 @@
         "scenarios/conformance-stormbringer-behaviour-808073-metric-delta-tankard-drink.json": "68e89530f74af45e64e3887e3a6700586fc318342ff8f05bd1a9ea0af2281e67",
         "scenarios/conformance-stormbringer-behaviour-808073-metric-delta-tankards.json": "9011be23df67da5e32da792ae7fe0f4e57301f7f005a312f1ed2cafcd86e1c21",
         "scenarios/conformance-stormbringer-behaviour-92097-metric-delta-teaches.json": "b41e564784516be242f9ecf4185affafc4563b5e3b7647832be1181de7e640c3",
-        "scenarios/conformance-stormbringer-behaviour-92098-metric-delta-shock-stack.json": "008072bbff08547b5208464af61ac9d901cb1ae28cccf54078f3b5543c9cf303",
-        "scenarios/conformance-stormbringer-behaviour-92098-metric-delta-stack-cap.json": "db2331565cffc227ebbfb5860f6bd5ade2e696fcb2345b6ba15e898a2a42f651",
+        "scenarios/conformance-stormbringer-behaviour-92098-metric-delta-deluge-consumes.json": "e881bb11827282cbc00364b76794cfaad8c25cb1e64cd6fbe8ebe6df7fa8d692",
+        "scenarios/conformance-stormbringer-behaviour-92098-metric-delta-deluge-stacks.json": "cb5e124175a26c0db60c5be12ef68da942bdff7e1ad4b887412520b7b367b605",
+        "scenarios/conformance-stormbringer-behaviour-92098-metric-delta-shock-stack.json": "a87b32b44fcb6b695538abfac7c577c01196fa4a5fd0206649d67aa32068e7df",
+        "scenarios/conformance-stormbringer-behaviour-92098-metric-delta-stack-cap.json": "4e08441c4d8260a70d4b806e22e01ff3098324abb8c087078e035c5f40f9e2bd",
         "scenarios/conformance-stormbringer-behaviour-92098-metric-delta-wrath-conduction.json": "8c0b9ceb95625c08a54ef9e89465013af325b70b48ad910eb811ea2fd22c6f18",
+        "scenarios/conformance-stormbringer-behaviour-92098-metric-delta-wrath-consumes.json": "5d5aa0b2b1a4a32e194fd12c8639fca0da56f00abd78659ac50f5f3e15ffb264",
         "scenarios/conformance-stormbringer-expiry-707365-cast-applies-aura-duration.json": "200c2b16db1e17840fdfcff3da45a06ad82e9245767c2a81b93ab189280c1e09",
         "scenarios/conformance-stormbringer-hit-501395-part-1.json": "2ad536a46ab323f3b9aed87861ff67bcf3addbb49932d972b726aba168a49900",
         "scenarios/conformance-stormbringer-hit-501395-part-2.json": "c7595e678356ae5730fd6222ff55ae3098f6c0f4ee06bb946643d982a8f9009e",
