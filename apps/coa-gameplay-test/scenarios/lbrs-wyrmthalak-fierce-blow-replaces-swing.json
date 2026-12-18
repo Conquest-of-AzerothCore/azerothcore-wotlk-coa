@@ -1,0 +1,145 @@
+{
+  "schema": 1,
+  "name": "Overlord Wyrmthalak's kit Fierce Blow takes the place of a melee swing",
+  "contract": [
+    "Fierce Blow (975011) is a next-swing attack. Overlord Wyrmthalak (9568) casts it from his coa_dungeon_boss_kit",
+    "row with the triggered flag, which cast it at once, 25-400 ms next to one of his 2.0 s swings. Taking the place",
+    "of a swing, it lands one swing interval after the swing before it, and the next swing follows one interval later.",
+    "The scenario waits for each of his first two Fierce Blows and checks that no white swing reached p within",
+    "1000 ms before or after it; the harness sees the cast at most a few hundred ms late."
+  ],
+  "timeout_ms": 120000,
+  "location": {
+    "map": 229,
+    "x": 78.5083,
+    "y": -225.044,
+    "z": 49.839,
+    "o": 0.0,
+    "ignore_access": true
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "creatures": [
+    {
+      "id": "wyrmthalak",
+      "owner": "p",
+      "entry": 9568,
+      "level": 60,
+      "health": 1000000,
+      "distance": 2,
+      "stationary": true
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "set_health",
+      "actor": "p",
+      "value": 100000000,
+      "maximum": 100000000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Wyrmthalak swings every 2.0 s",
+      "actor": "wyrmthalak",
+      "metric": "attack_time_ms",
+      "min": 1900,
+      "max": 2100
+    },
+    {
+      "action": "creature_attack",
+      "actor": "wyrmthalak",
+      "target": "p"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Wyrmthalak swings at p",
+      "actor": "p",
+      "metric": "melee_attacks_taken",
+      "target": "wyrmthalak",
+      "min": 2,
+      "within_ms": 8000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Wyrmthalak casts his first Fierce Blow",
+      "actor": "p",
+      "metric": "spell_go_count",
+      "caster": "wyrmthalak",
+      "spell": 975011,
+      "min": 1,
+      "within_ms": 15000
+    },
+    {
+      "action": "snapshot",
+      "actor": "p",
+      "metric": "game_time_ms",
+      "save_as": "first_blow"
+    },
+    {
+      "action": "assert",
+      "label": "No swing landed within 1000 ms before the first Fierce Blow",
+      "actor": "p",
+      "metric": "melee_attack_taken_last_ms",
+      "relative_to": "first_blow",
+      "max": -1000
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "The next swing came at least 1000 ms after the first Fierce Blow",
+      "actor": "p",
+      "metric": "melee_attack_taken_last_ms",
+      "relative_to": "first_blow",
+      "min": 1000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Wyrmthalak casts his second Fierce Blow",
+      "actor": "p",
+      "metric": "spell_go_count",
+      "caster": "wyrmthalak",
+      "spell": 975011,
+      "min": 2,
+      "within_ms": 12000
+    },
+    {
+      "action": "snapshot",
+      "actor": "p",
+      "metric": "game_time_ms",
+      "save_as": "second_blow"
+    },
+    {
+      "action": "assert",
+      "label": "No swing landed within 1000 ms before the second Fierce Blow",
+      "actor": "p",
+      "metric": "melee_attack_taken_last_ms",
+      "relative_to": "second_blow",
+      "max": -1000
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "The next swing came at least 1000 ms after the second Fierce Blow",
+      "actor": "p",
+      "metric": "melee_attack_taken_last_ms",
+      "relative_to": "second_blow",
+      "min": 1000
+    }
+  ]
+}
