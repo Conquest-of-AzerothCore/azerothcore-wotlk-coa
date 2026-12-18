@@ -255,6 +255,9 @@ public:
         if (!player)
             return true;
 
+        if (me->m_groupLootTimer && !me->loot.isLooted())
+            return true;
+
         if (!WorldforgedLootStore::Instance().HasLooted(player->GetGUID().GetCounter(), me->GetSpawnId()))
             return false;
 
