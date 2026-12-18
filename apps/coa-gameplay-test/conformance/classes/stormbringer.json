@@ -2387,7 +2387,7 @@
       "name": "Conductive (Torrential Wrath triggers Conduction on a Conductive enemy)",
       "variant": "wrath_conduction",
       "label_suffix": "wrath_conduction",
-      "quote": "Torrential Wrath triggers Conduction while an enemy has Conductive active.",
+      "quote": "Torrential Wrath and Deluge trigger Conduction and consume all Conductive damage stacks.",
       "trigger_spell": 503359,
       "gate_spell": 92098,
       "target": "dummy",

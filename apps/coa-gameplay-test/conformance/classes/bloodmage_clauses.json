@@ -459,7 +459,17 @@
         ]
       }
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261213_01_bloodmage_batch_fixes.sql",
+      "commit": "9317b6bd26",
+      "pr": "#15764",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 501679,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 501682,
@@ -468,7 +478,17 @@
       "501682 behaviour_metric_delta damage_base",
       "501682 behaviour_metric_delta damage_ap"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261213_01_bloodmage_batch_fixes.sql",
+      "commit": "9317b6bd26",
+      "pr": "#15764",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 501682,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 501682,
@@ -487,7 +507,17 @@
         ]
       }
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261213_01_bloodmage_batch_fixes.sql",
+      "commit": "9317b6bd26",
+      "pr": "#15764",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 501682,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 501614,
@@ -574,9 +604,9 @@
     "dbc_clause": "Leap behind an enemy, dealing ${$804866m2+$804866ppl2+$AP*0.2} Physical Damage,",
     "text_source": {
       "table": "coa_client_spell_description",
-      "file": "rev_20261127_04_bloodmage_client_texts.sql",
-      "commit": "df5dcbbeab",
-      "pr": null,
+      "file": "rev_20261213_01_bloodmage_batch_fixes.sql",
+      "commit": "9317b6bd26",
+      "pr": "#15764",
       "basis": "owner_ruling",
       "ruling": "Owner ruling Q-bm-1 (keep_edit_text, 2026-11-26, Bloodmage ADR 0040): Lunge keeps 109..113 base damage with 0 AP scaling; client removes $804866 and $AP*0.2.",
       "spell": 500126,
@@ -592,9 +622,9 @@
     "kind": "claim",
     "text_source": {
       "table": "coa_client_spell_description",
-      "file": "rev_20261127_04_bloodmage_client_texts.sql",
-      "commit": "df5dcbbeab",
-      "pr": null,
+      "file": "rev_20261213_01_bloodmage_batch_fixes.sql",
+      "commit": "9317b6bd26",
+      "pr": "#15764",
       "basis": "owner_ruling",
       "ruling": "Owner ruling Q-bm-1 (keep_edit_text, 2026-11-26, Bloodmage ADR 0040): Lunge keeps 109..113 base damage with 0 AP scaling; client removes $804866 and $AP*0.2.",
       "spell": 500126,
@@ -610,9 +640,9 @@
     "kind": "claim",
     "text_source": {
       "table": "coa_client_spell_description",
-      "file": "rev_20261127_04_bloodmage_client_texts.sql",
-      "commit": "df5dcbbeab",
-      "pr": null,
+      "file": "rev_20261213_01_bloodmage_batch_fixes.sql",
+      "commit": "9317b6bd26",
+      "pr": "#15764",
       "basis": "owner_ruling",
       "ruling": "Owner ruling Q-bm-1 (keep_edit_text, 2026-11-26, Bloodmage ADR 0040): Lunge keeps 109..113 base damage with 0 AP scaling; client removes $804866 and $AP*0.2.",
       "spell": 500126,
@@ -627,7 +657,17 @@
       "500444 behaviour_metric_delta damage_ap",
       "500444 behaviour_metric_delta damage_sp"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261213_01_bloodmage_batch_fixes.sql",
+      "commit": "9317b6bd26",
+      "pr": "#15764",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 500444,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 500445,
@@ -972,13 +1012,13 @@
     "dbc_clause": "Curse an enemy, causing them to bleed for $o1 Shadow damage over $d$?s680731[ and instantly regenerate $805912s1% of your maximum Rage][].",
     "text_source": {
       "table": "coa_client_spell_description",
-      "file": "rev_20261127_04_bloodmage_client_texts.sql",
-      "commit": "df5dcbbeab",
-      "pr": null,
+      "file": "rev_20261213_01_bloodmage_batch_fixes.sql",
+      "commit": "9317b6bd26",
+      "pr": "#15764",
       "basis": "owner_ruling",
       "ruling": "Owner ruling Q-bm-6 (fix_20_instant_edit_text, 2026-11-26, Bloodmage ADR 0030): Vampyr's Kiss grants 20% max Rage instantly on cast and replaces $805912s1% with $681031s1%.",
       "spell": 504281,
-      "dbc_differs": "Description differs from Spell.dbc"
+      "dbc_differs": "ToolTip differs from Spell.dbc"
     }
   },
   {
@@ -991,13 +1031,13 @@
     "kind": "claim",
     "text_source": {
       "table": "coa_client_spell_description",
-      "file": "rev_20261127_04_bloodmage_client_texts.sql",
-      "commit": "df5dcbbeab",
-      "pr": null,
+      "file": "rev_20261213_01_bloodmage_batch_fixes.sql",
+      "commit": "9317b6bd26",
+      "pr": "#15764",
       "basis": "owner_ruling",
       "ruling": "Owner ruling Q-bm-6 (fix_20_instant_edit_text, 2026-11-26, Bloodmage ADR 0030): Vampyr's Kiss grants 20% max Rage instantly on cast and replaces $805912s1% with $681031s1%.",
       "spell": 504281,
-      "dbc_differs": "Description differs from Spell.dbc"
+      "dbc_differs": "ToolTip differs from Spell.dbc"
     }
   },
   {
@@ -3455,7 +3495,17 @@
         ]
       }
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261213_01_bloodmage_batch_fixes.sql",
+      "commit": "9317b6bd26",
+      "pr": "#15764",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 681190,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 681190,
@@ -3475,7 +3525,17 @@
         ]
       }
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261213_01_bloodmage_batch_fixes.sql",
+      "commit": "9317b6bd26",
+      "pr": "#15764",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 681190,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 681190,
@@ -3483,7 +3543,17 @@
     "labels": [
       "681190 behaviour_metric_delta once_per_aura"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261213_01_bloodmage_batch_fixes.sql",
+      "commit": "9317b6bd26",
+      "pr": "#15764",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 681190,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 681304,
@@ -4817,13 +4887,33 @@
       "572551 behaviour_metric_delta damage_ap",
       "572551 behaviour_metric_delta damage_sp"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261213_01_bloodmage_batch_fixes.sql",
+      "commit": "9317b6bd26",
+      "pr": "#15764",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 572551,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 572551,
     "clause": "Dealing damage to this target with auto attacks now restores health to you equal to 50% of the damage dealt.",
     "labels": [],
-    "kind": "claim"
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261213_01_bloodmage_batch_fixes.sql",
+      "commit": "9317b6bd26",
+      "pr": "#15764",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 572551,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 800175,
@@ -4863,7 +4953,17 @@
         ]
       }
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261213_01_bloodmage_batch_fixes.sql",
+      "commit": "9317b6bd26",
+      "pr": "#15764",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 802469,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 802469,
@@ -4873,7 +4973,17 @@
       "802469 behaviour_metric_delta cond_bleed",
       "802469 behaviour_metric_delta cond_execute"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261213_01_bloodmage_batch_fixes.sql",
+      "commit": "9317b6bd26",
+      "pr": "#15764",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 802469,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 802469,
@@ -4883,7 +4993,17 @@
       "802469 behaviour_metric_delta cond_front",
       "802469 behaviour_metric_delta cond_all_three"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261213_01_bloodmage_batch_fixes.sql",
+      "commit": "9317b6bd26",
+      "pr": "#15764",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 802469,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 800766,
@@ -5202,7 +5322,17 @@
       "800782 aggro_redirect edge primary after",
       "800782 aggro_redirect edge extra1 after"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261213_01_bloodmage_batch_fixes.sql",
+      "commit": "9317b6bd26",
+      "pr": "#15764",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 800782,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 800782,
@@ -5211,7 +5341,17 @@
       "800782 aggro_redirect range primary after",
       "800782 behaviour_metric_delta duration"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261213_01_bloodmage_batch_fixes.sql",
+      "commit": "9317b6bd26",
+      "pr": "#15764",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 800782,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 800785,
@@ -5512,7 +5652,17 @@
       "801957 aggro_redirect extra1 after",
       "801957 behaviour_metric_delta duration"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261213_01_bloodmage_batch_fixes.sql",
+      "commit": "9317b6bd26",
+      "pr": "#15764",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 801957,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 801959,
@@ -5605,7 +5755,17 @@
     "labels": [
       "801962 behaviour_metric_delta duration"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261213_01_bloodmage_batch_fixes.sql",
+      "commit": "9317b6bd26",
+      "pr": "#15764",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 801962,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 801962,
@@ -5630,7 +5790,17 @@
         ]
       }
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261213_01_bloodmage_batch_fixes.sql",
+      "commit": "9317b6bd26",
+      "pr": "#15764",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 801962,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 801963,
@@ -5824,7 +5994,17 @@
     "labels": [
       "503484 behaviour_metric_delta charges_2"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261213_01_bloodmage_batch_fixes.sql",
+      "commit": "9317b6bd26",
+      "pr": "#15764",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 503484,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 503484,
@@ -5833,7 +6013,17 @@
       "503484 behaviour_metric_delta recharge_early",
       "503484 behaviour_metric_delta recharge_late"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261213_01_bloodmage_batch_fixes.sql",
+      "commit": "9317b6bd26",
+      "pr": "#15764",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 503484,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 503484,
@@ -5842,7 +6032,17 @@
       "503484 behaviour_metric_delta direct_base",
       "503484 behaviour_metric_delta direct_ap"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261213_01_bloodmage_batch_fixes.sql",
+      "commit": "9317b6bd26",
+      "pr": "#15764",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 503484,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 503484,
@@ -5863,7 +6063,17 @@
         ]
       }
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261213_01_bloodmage_batch_fixes.sql",
+      "commit": "9317b6bd26",
+      "pr": "#15764",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 503484,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 804199,
@@ -5947,7 +6157,17 @@
         ]
       }
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261213_01_bloodmage_batch_fixes.sql",
+      "commit": "9317b6bd26",
+      "pr": "#15764",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 804207,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 804223,
@@ -6145,7 +6365,17 @@
     "labels": [
       "804811 behaviour_metric_delta enrage_duration"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261213_01_bloodmage_batch_fixes.sql",
+      "commit": "9317b6bd26",
+      "pr": "#15764",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 804811,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 804811,
@@ -6174,7 +6404,17 @@
         ]
       }
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261213_01_bloodmage_batch_fixes.sql",
+      "commit": "9317b6bd26",
+      "pr": "#15764",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 804811,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 804811,
@@ -6182,7 +6422,17 @@
     "labels": [
       "804811 behaviour_metric_delta shadow_bats_count"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261213_01_bloodmage_batch_fixes.sql",
+      "commit": "9317b6bd26",
+      "pr": "#15764",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 804811,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 804811,
@@ -6202,7 +6452,17 @@
           "804811 behaviour_metric_delta bat_bite_heal_ratio"
         ]
       }
-    ]
+    ],
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261213_01_bloodmage_batch_fixes.sql",
+      "commit": "9317b6bd26",
+      "pr": "#15764",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 804811,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 804849,
@@ -6466,7 +6726,17 @@
       "806177 behaviour_metric_delta ally_root_immune",
       "806177 behaviour_metric_delta duration"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261213_01_bloodmage_batch_fixes.sql",
+      "commit": "9317b6bd26",
+      "pr": "#15764",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 806177,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 806182,
@@ -6526,7 +6796,17 @@
       "807785 behaviour_metric_delta cursed_form_extend",
       "807785 behaviour_metric_delta cursed_form_base_control"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261213_01_bloodmage_batch_fixes.sql",
+      "commit": "9317b6bd26",
+      "pr": "#15764",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 807785,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 807785,
@@ -6546,7 +6826,17 @@
         ]
       }
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261213_01_bloodmage_batch_fixes.sql",
+      "commit": "9317b6bd26",
+      "pr": "#15764",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 807785,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 807785,
@@ -6555,7 +6845,17 @@
       "807785 behaviour_metric_delta strike_damage_base",
       "807785 behaviour_metric_delta strike_damage_ap"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261213_01_bloodmage_batch_fixes.sql",
+      "commit": "9317b6bd26",
+      "pr": "#15764",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 807785,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 807785,
@@ -6566,7 +6866,17 @@
       "807785 behaviour_metric_delta clotting_damage_base",
       "807785 behaviour_metric_delta clotting_damage_ap"
     ],
-    "kind": "claim"
+    "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261213_01_bloodmage_batch_fixes.sql",
+      "commit": "9317b6bd26",
+      "pr": "#15764",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 807785,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 806274,
