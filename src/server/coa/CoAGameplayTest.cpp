@@ -201,6 +201,7 @@ constexpr uint16 KnownEntriesUploadOpcode = 0x0727;
 constexpr uint16 KnownEntriesOpcode = 0x0726;
 constexpr uint16 UpdateEntriesResultOpcode = 0x072C;
 constexpr uint32 TalentRequestWindowMs = 2000;
+constexpr std::size_t QuestQuerySortOffset = 16;
 constexpr std::size_t QuestQueryTypeOffset = 20;
 constexpr std::size_t QuestQueryFlagsOffset = 80;
 constexpr std::size_t QuestQueryFirstChoiceItemOffset = 136;
@@ -4953,6 +4954,16 @@ private:
             uint32 type = 0;
             std::memcpy(&type, itr->second.data() + QuestQueryTypeOffset, sizeof(type));
             return int64(type);
+        }
+        if (metric == "quest_query_sort")
+        {
+            Actor& actor = _actors.at(step.get<std::string>("actor"));
+            auto itr = actor.questQueryResponse.find(step.get<uint32>("quest"));
+            if (itr == actor.questQueryResponse.end() || itr->second.size() < QuestQuerySortOffset + sizeof(int32))
+                return -1;
+            int32 sort = 0;
+            std::memcpy(&sort, itr->second.data() + QuestQuerySortOffset, sizeof(sort));
+            return int64(sort);
         }
         if (metric == "creature_query_rank")
         {
