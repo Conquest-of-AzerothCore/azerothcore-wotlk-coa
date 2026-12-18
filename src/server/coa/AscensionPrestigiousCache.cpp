@@ -232,7 +232,7 @@ std::vector<AscensionCacheRewards::Reward> PickRewards(Player* player, CachePool
             picked.push_back(*reward);
             std::erase_if(remaining, [reward](AscensionCacheRewards::Reward const* other) { return other->itemId == reward->itemId; });
         }
-        if (!picked.empty())
+        if (picked.size() >= count)
             return picked;
     }
 
