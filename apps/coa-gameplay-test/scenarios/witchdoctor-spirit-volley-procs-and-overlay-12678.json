@@ -3,10 +3,10 @@
   "name": "Witch Doctor: Spirit Volley re-procs, Mimic Ward procs (#12678), and 505211 overlay cleanup",
   "contract": [
     "1) Removing or consuming Spirit Volley Ready (505158) also removes the hidden SpellActivationOverlay aura 505211.",
-    "2) Spirit Volley (504582) itself can re-proc Spirit Volley Ready (505158) at 30% when Spirit Volley (503712) is known, and consumption occurs before the re-proc roll.",
-    "3) Mimic Ward (300659) mirrored casts of Malefic Arrow / Reclamation / Spirit Volley also roll the 30% Spirit Volley Ready proc (#12678)."
+    "2) Spirit Volley (504582) consumes existing 505158 before rolling its 30% re-proc (when Spirit Volley 503712 is known), verified via 40 paired casts where Cast B has no set_aura and succeeds only when Cast A's re-proc is retained, with bounded trial counts excluding both 0% and 100% rates (exact single-source rate checks also live in class 13 conformance).",
+    "3) Mimic Ward (300659) mirrored casts of Malefic Arrow / Reclamation / Spirit Volley also roll Spirit Volley Ready (505158) (#12678), checked with statistical lower and upper bounds over 160 combined casts."
   ],
-  "timeout_ms": 240000,
+  "timeout_ms": 480000,
   "players": [
     {
       "id": "caster",
@@ -186,6 +186,13 @@
     {
       "action": "snapshot",
       "actor": "caster",
+      "metric": "spell_go_count",
+      "spell": 504582,
+      "save_as": "volley_self_go_before"
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
       "metric": "spell_cast_count",
       "spell": 505158,
       "save_as": "volley_self_before"
@@ -204,13 +211,7 @@
     },
     {
       "action": "wait",
-      "ms": 2200
-    },
-    {
-      "action": "set_aura",
-      "actor": "caster",
-      "spell": 505158,
-      "stacks": 1
+      "ms": 3100
     },
     {
       "action": "cast",
@@ -220,480 +221,1283 @@
     },
     {
       "action": "wait",
-      "ms": 2200
-    },
-    {
-      "action": "set_aura",
-      "actor": "caster",
-      "spell": 505158,
-      "stacks": 1
-    },
-    {
-      "action": "cast",
-      "actor": "caster",
-      "spell": 504582,
-      "target": "enemy0"
-    },
-    {
-      "action": "wait",
-      "ms": 2200
-    },
-    {
-      "action": "set_aura",
-      "actor": "caster",
-      "spell": 505158,
-      "stacks": 1
-    },
-    {
-      "action": "cast",
-      "actor": "caster",
-      "spell": 504582,
-      "target": "enemy0"
-    },
-    {
-      "action": "wait",
-      "ms": 2200
-    },
-    {
-      "action": "set_aura",
-      "actor": "caster",
-      "spell": 505158,
-      "stacks": 1
-    },
-    {
-      "action": "cast",
-      "actor": "caster",
-      "spell": 504582,
-      "target": "enemy0"
-    },
-    {
-      "action": "wait",
-      "ms": 2200
-    },
-    {
-      "action": "set_aura",
-      "actor": "caster",
-      "spell": 505158,
-      "stacks": 1
-    },
-    {
-      "action": "cast",
-      "actor": "caster",
-      "spell": 504582,
-      "target": "enemy0"
-    },
-    {
-      "action": "wait",
-      "ms": 2200
-    },
-    {
-      "action": "set_aura",
-      "actor": "caster",
-      "spell": 505158,
-      "stacks": 1
-    },
-    {
-      "action": "cast",
-      "actor": "caster",
-      "spell": 504582,
-      "target": "enemy0"
-    },
-    {
-      "action": "wait",
-      "ms": 2200
-    },
-    {
-      "action": "set_aura",
-      "actor": "caster",
-      "spell": 505158,
-      "stacks": 1
-    },
-    {
-      "action": "cast",
-      "actor": "caster",
-      "spell": 504582,
-      "target": "enemy0"
-    },
-    {
-      "action": "wait",
-      "ms": 2200
-    },
-    {
-      "action": "set_aura",
-      "actor": "caster",
-      "spell": 505158,
-      "stacks": 1
-    },
-    {
-      "action": "cast",
-      "actor": "caster",
-      "spell": 504582,
-      "target": "enemy0"
-    },
-    {
-      "action": "wait",
-      "ms": 2200
-    },
-    {
-      "action": "set_aura",
-      "actor": "caster",
-      "spell": 505158,
-      "stacks": 1
-    },
-    {
-      "action": "cast",
-      "actor": "caster",
-      "spell": 504582,
-      "target": "enemy0"
-    },
-    {
-      "action": "wait",
-      "ms": 2200
-    },
-    {
-      "action": "set_aura",
-      "actor": "caster",
-      "spell": 505158,
-      "stacks": 1
-    },
-    {
-      "action": "cast",
-      "actor": "caster",
-      "spell": 504582,
-      "target": "enemy0"
-    },
-    {
-      "action": "wait",
-      "ms": 2200
-    },
-    {
-      "action": "set_aura",
-      "actor": "caster",
-      "spell": 505158,
-      "stacks": 1
-    },
-    {
-      "action": "cast",
-      "actor": "caster",
-      "spell": 504582,
-      "target": "enemy0"
-    },
-    {
-      "action": "wait",
-      "ms": 2200
-    },
-    {
-      "action": "set_aura",
-      "actor": "caster",
-      "spell": 505158,
-      "stacks": 1
-    },
-    {
-      "action": "cast",
-      "actor": "caster",
-      "spell": 504582,
-      "target": "enemy0"
-    },
-    {
-      "action": "wait",
-      "ms": 2200
-    },
-    {
-      "action": "set_aura",
-      "actor": "caster",
-      "spell": 505158,
-      "stacks": 1
-    },
-    {
-      "action": "cast",
-      "actor": "caster",
-      "spell": 504582,
-      "target": "enemy0"
-    },
-    {
-      "action": "wait",
-      "ms": 2200
-    },
-    {
-      "action": "set_aura",
-      "actor": "caster",
-      "spell": 505158,
-      "stacks": 1
-    },
-    {
-      "action": "cast",
-      "actor": "caster",
-      "spell": 504582,
-      "target": "enemy0"
-    },
-    {
-      "action": "wait",
-      "ms": 2200
-    },
-    {
-      "action": "set_aura",
-      "actor": "caster",
-      "spell": 505158,
-      "stacks": 1
-    },
-    {
-      "action": "cast",
-      "actor": "caster",
-      "spell": 504582,
-      "target": "enemy0"
-    },
-    {
-      "action": "wait",
-      "ms": 2200
-    },
-    {
-      "action": "set_aura",
-      "actor": "caster",
-      "spell": 505158,
-      "stacks": 1
-    },
-    {
-      "action": "cast",
-      "actor": "caster",
-      "spell": 504582,
-      "target": "enemy0"
-    },
-    {
-      "action": "wait",
-      "ms": 2200
-    },
-    {
-      "action": "set_aura",
-      "actor": "caster",
-      "spell": 505158,
-      "stacks": 1
-    },
-    {
-      "action": "cast",
-      "actor": "caster",
-      "spell": 504582,
-      "target": "enemy0"
-    },
-    {
-      "action": "wait",
-      "ms": 2200
-    },
-    {
-      "action": "set_aura",
-      "actor": "caster",
-      "spell": 505158,
-      "stacks": 1
-    },
-    {
-      "action": "cast",
-      "actor": "caster",
-      "spell": 504582,
-      "target": "enemy0"
-    },
-    {
-      "action": "wait",
-      "ms": 2200
-    },
-    {
-      "action": "set_aura",
-      "actor": "caster",
-      "spell": 505158,
-      "stacks": 1
-    },
-    {
-      "action": "cast",
-      "actor": "caster",
-      "spell": 504582,
-      "target": "enemy0"
-    },
-    {
-      "action": "wait",
-      "ms": 2200
-    },
-    {
-      "action": "set_aura",
-      "actor": "caster",
-      "spell": 505158,
-      "stacks": 1
-    },
-    {
-      "action": "cast",
-      "actor": "caster",
-      "spell": 504582,
-      "target": "enemy0"
-    },
-    {
-      "action": "wait",
-      "ms": 2200
-    },
-    {
-      "action": "set_aura",
-      "actor": "caster",
-      "spell": 505158,
-      "stacks": 1
-    },
-    {
-      "action": "cast",
-      "actor": "caster",
-      "spell": 504582,
-      "target": "enemy0"
-    },
-    {
-      "action": "wait",
-      "ms": 2200
-    },
-    {
-      "action": "set_aura",
-      "actor": "caster",
-      "spell": 505158,
-      "stacks": 1
-    },
-    {
-      "action": "cast",
-      "actor": "caster",
-      "spell": 504582,
-      "target": "enemy0"
-    },
-    {
-      "action": "wait",
-      "ms": 2200
-    },
-    {
-      "action": "set_aura",
-      "actor": "caster",
-      "spell": 505158,
-      "stacks": 1
-    },
-    {
-      "action": "cast",
-      "actor": "caster",
-      "spell": 504582,
-      "target": "enemy0"
-    },
-    {
-      "action": "wait",
-      "ms": 2200
-    },
-    {
-      "action": "set_aura",
-      "actor": "caster",
-      "spell": 505158,
-      "stacks": 1
-    },
-    {
-      "action": "cast",
-      "actor": "caster",
-      "spell": 504582,
-      "target": "enemy0"
-    },
-    {
-      "action": "wait",
-      "ms": 2200
-    },
-    {
-      "action": "set_aura",
-      "actor": "caster",
-      "spell": 505158,
-      "stacks": 1
-    },
-    {
-      "action": "cast",
-      "actor": "caster",
-      "spell": 504582,
-      "target": "enemy0"
-    },
-    {
-      "action": "wait",
-      "ms": 2200
-    },
-    {
-      "action": "set_aura",
-      "actor": "caster",
-      "spell": 505158,
-      "stacks": 1
-    },
-    {
-      "action": "cast",
-      "actor": "caster",
-      "spell": 504582,
-      "target": "enemy0"
-    },
-    {
-      "action": "wait",
-      "ms": 2200
-    },
-    {
-      "action": "set_aura",
-      "actor": "caster",
-      "spell": 505158,
-      "stacks": 1
-    },
-    {
-      "action": "cast",
-      "actor": "caster",
-      "spell": 504582,
-      "target": "enemy0"
-    },
-    {
-      "action": "wait",
-      "ms": 2200
-    },
-    {
-      "action": "set_aura",
-      "actor": "caster",
-      "spell": 505158,
-      "stacks": 1
-    },
-    {
-      "action": "cast",
-      "actor": "caster",
-      "spell": 504582,
-      "target": "enemy0"
-    },
-    {
-      "action": "wait",
-      "ms": 2200
-    },
-    {
-      "action": "set_aura",
-      "actor": "caster",
-      "spell": 505158,
-      "stacks": 1
-    },
-    {
-      "action": "cast",
-      "actor": "caster",
-      "spell": 504582,
-      "target": "enemy0"
-    },
-    {
-      "action": "wait",
-      "ms": 2200
-    },
-    {
-      "action": "assert",
-      "label": "All 30 Spirit Volley casts completed",
-      "actor": "caster",
-      "metric": "spell_go_count",
-      "spell": 504582,
-      "equals": 31,
-      "within_ms": 3000
-    },
-    {
-      "action": "assert",
-      "label": "Spirit Volley itself can re-proc Spirit Volley Ready 505158",
-      "actor": "caster",
-      "metric": "spell_cast_count",
-      "spell": 505158,
-      "relative_to": "volley_self_before",
-      "min": 1,
-      "within_ms": 1000
+      "ms": 3100
     },
     {
       "action": "set_aura",
       "actor": "caster",
       "spell": 505158,
       "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 505158,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 504582,
+      "target": "enemy0"
+    },
+    {
+      "action": "wait",
+      "ms": 3100
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 504582,
+      "target": "enemy0"
+    },
+    {
+      "action": "wait",
+      "ms": 3100
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 505158,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 505158,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 504582,
+      "target": "enemy0"
+    },
+    {
+      "action": "wait",
+      "ms": 3100
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 504582,
+      "target": "enemy0"
+    },
+    {
+      "action": "wait",
+      "ms": 3100
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 505158,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 505158,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 504582,
+      "target": "enemy0"
+    },
+    {
+      "action": "wait",
+      "ms": 3100
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 504582,
+      "target": "enemy0"
+    },
+    {
+      "action": "wait",
+      "ms": 3100
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 505158,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 505158,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 504582,
+      "target": "enemy0"
+    },
+    {
+      "action": "wait",
+      "ms": 3100
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 504582,
+      "target": "enemy0"
+    },
+    {
+      "action": "wait",
+      "ms": 3100
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 505158,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 505158,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 504582,
+      "target": "enemy0"
+    },
+    {
+      "action": "wait",
+      "ms": 3100
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 504582,
+      "target": "enemy0"
+    },
+    {
+      "action": "wait",
+      "ms": 3100
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 505158,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 505158,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 504582,
+      "target": "enemy0"
+    },
+    {
+      "action": "wait",
+      "ms": 3100
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 504582,
+      "target": "enemy0"
+    },
+    {
+      "action": "wait",
+      "ms": 3100
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 505158,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 505158,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 504582,
+      "target": "enemy0"
+    },
+    {
+      "action": "wait",
+      "ms": 3100
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 504582,
+      "target": "enemy0"
+    },
+    {
+      "action": "wait",
+      "ms": 3100
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 505158,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 505158,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 504582,
+      "target": "enemy0"
+    },
+    {
+      "action": "wait",
+      "ms": 3100
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 504582,
+      "target": "enemy0"
+    },
+    {
+      "action": "wait",
+      "ms": 3100
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 505158,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 505158,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 504582,
+      "target": "enemy0"
+    },
+    {
+      "action": "wait",
+      "ms": 3100
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 504582,
+      "target": "enemy0"
+    },
+    {
+      "action": "wait",
+      "ms": 3100
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 505158,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 505158,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 504582,
+      "target": "enemy0"
+    },
+    {
+      "action": "wait",
+      "ms": 3100
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 504582,
+      "target": "enemy0"
+    },
+    {
+      "action": "wait",
+      "ms": 3100
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 505158,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 505158,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 504582,
+      "target": "enemy0"
+    },
+    {
+      "action": "wait",
+      "ms": 3100
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 504582,
+      "target": "enemy0"
+    },
+    {
+      "action": "wait",
+      "ms": 3100
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 505158,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 505158,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 504582,
+      "target": "enemy0"
+    },
+    {
+      "action": "wait",
+      "ms": 3100
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 504582,
+      "target": "enemy0"
+    },
+    {
+      "action": "wait",
+      "ms": 3100
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 505158,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 505158,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 504582,
+      "target": "enemy0"
+    },
+    {
+      "action": "wait",
+      "ms": 3100
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 504582,
+      "target": "enemy0"
+    },
+    {
+      "action": "wait",
+      "ms": 3100
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 505158,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 505158,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 504582,
+      "target": "enemy0"
+    },
+    {
+      "action": "wait",
+      "ms": 3100
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 504582,
+      "target": "enemy0"
+    },
+    {
+      "action": "wait",
+      "ms": 3100
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 505158,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 505158,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 504582,
+      "target": "enemy0"
+    },
+    {
+      "action": "wait",
+      "ms": 3100
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 504582,
+      "target": "enemy0"
+    },
+    {
+      "action": "wait",
+      "ms": 3100
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 505158,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 505158,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 504582,
+      "target": "enemy0"
+    },
+    {
+      "action": "wait",
+      "ms": 3100
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 504582,
+      "target": "enemy0"
+    },
+    {
+      "action": "wait",
+      "ms": 3100
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 505158,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 505158,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 504582,
+      "target": "enemy0"
+    },
+    {
+      "action": "wait",
+      "ms": 3100
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 504582,
+      "target": "enemy0"
+    },
+    {
+      "action": "wait",
+      "ms": 3100
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 505158,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 505158,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 504582,
+      "target": "enemy0"
+    },
+    {
+      "action": "wait",
+      "ms": 3100
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 504582,
+      "target": "enemy0"
+    },
+    {
+      "action": "wait",
+      "ms": 3100
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 505158,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 505158,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 504582,
+      "target": "enemy0"
+    },
+    {
+      "action": "wait",
+      "ms": 3100
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 504582,
+      "target": "enemy0"
+    },
+    {
+      "action": "wait",
+      "ms": 3100
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 505158,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 505158,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 504582,
+      "target": "enemy0"
+    },
+    {
+      "action": "wait",
+      "ms": 3100
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 504582,
+      "target": "enemy0"
+    },
+    {
+      "action": "wait",
+      "ms": 3100
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 505158,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 505158,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 504582,
+      "target": "enemy0"
+    },
+    {
+      "action": "wait",
+      "ms": 3100
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 504582,
+      "target": "enemy0"
+    },
+    {
+      "action": "wait",
+      "ms": 3100
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 505158,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 505158,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 504582,
+      "target": "enemy0"
+    },
+    {
+      "action": "wait",
+      "ms": 3100
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 504582,
+      "target": "enemy0"
+    },
+    {
+      "action": "wait",
+      "ms": 3100
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 505158,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 505158,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 504582,
+      "target": "enemy0"
+    },
+    {
+      "action": "wait",
+      "ms": 3100
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 504582,
+      "target": "enemy0"
+    },
+    {
+      "action": "wait",
+      "ms": 3100
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 505158,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 505158,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 504582,
+      "target": "enemy0"
+    },
+    {
+      "action": "wait",
+      "ms": 3100
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 504582,
+      "target": "enemy0"
+    },
+    {
+      "action": "wait",
+      "ms": 3100
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 505158,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 505158,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 504582,
+      "target": "enemy0"
+    },
+    {
+      "action": "wait",
+      "ms": 3100
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 504582,
+      "target": "enemy0"
+    },
+    {
+      "action": "wait",
+      "ms": 3100
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 505158,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 505158,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 504582,
+      "target": "enemy0"
+    },
+    {
+      "action": "wait",
+      "ms": 3100
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 504582,
+      "target": "enemy0"
+    },
+    {
+      "action": "wait",
+      "ms": 3100
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 505158,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 505158,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 504582,
+      "target": "enemy0"
+    },
+    {
+      "action": "wait",
+      "ms": 3100
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 504582,
+      "target": "enemy0"
+    },
+    {
+      "action": "wait",
+      "ms": 3100
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 505158,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 505158,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 504582,
+      "target": "enemy0"
+    },
+    {
+      "action": "wait",
+      "ms": 3100
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 504582,
+      "target": "enemy0"
+    },
+    {
+      "action": "wait",
+      "ms": 3100
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 505158,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 505158,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 504582,
+      "target": "enemy0"
+    },
+    {
+      "action": "wait",
+      "ms": 3100
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 504582,
+      "target": "enemy0"
+    },
+    {
+      "action": "wait",
+      "ms": 3100
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 505158,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 505158,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 504582,
+      "target": "enemy0"
+    },
+    {
+      "action": "wait",
+      "ms": 3100
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 504582,
+      "target": "enemy0"
+    },
+    {
+      "action": "wait",
+      "ms": 3100
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 505158,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 505158,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 504582,
+      "target": "enemy0"
+    },
+    {
+      "action": "wait",
+      "ms": 3100
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 504582,
+      "target": "enemy0"
+    },
+    {
+      "action": "wait",
+      "ms": 3100
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 505158,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 505158,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 504582,
+      "target": "enemy0"
+    },
+    {
+      "action": "wait",
+      "ms": 3100
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 504582,
+      "target": "enemy0"
+    },
+    {
+      "action": "wait",
+      "ms": 3100
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 505158,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 505158,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 504582,
+      "target": "enemy0"
+    },
+    {
+      "action": "wait",
+      "ms": 3100
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 504582,
+      "target": "enemy0"
+    },
+    {
+      "action": "wait",
+      "ms": 3100
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 505158,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 505158,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 504582,
+      "target": "enemy0"
+    },
+    {
+      "action": "wait",
+      "ms": 3100
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 504582,
+      "target": "enemy0"
+    },
+    {
+      "action": "wait",
+      "ms": 3100
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 505158,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 505158,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 504582,
+      "target": "enemy0"
+    },
+    {
+      "action": "wait",
+      "ms": 3100
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 504582,
+      "target": "enemy0"
+    },
+    {
+      "action": "wait",
+      "ms": 3100
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 505158,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 505158,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 504582,
+      "target": "enemy0"
+    },
+    {
+      "action": "wait",
+      "ms": 3100
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 504582,
+      "target": "enemy0"
+    },
+    {
+      "action": "wait",
+      "ms": 3100
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 505158,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 505158,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 504582,
+      "target": "enemy0"
+    },
+    {
+      "action": "wait",
+      "ms": 3100
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 504582,
+      "target": "enemy0"
+    },
+    {
+      "action": "wait",
+      "ms": 3100
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 505158,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 505158,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 504582,
+      "target": "enemy0"
+    },
+    {
+      "action": "wait",
+      "ms": 3100
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 504582,
+      "target": "enemy0"
+    },
+    {
+      "action": "wait",
+      "ms": 3100
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 505158,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 505158,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 504582,
+      "target": "enemy0"
+    },
+    {
+      "action": "wait",
+      "ms": 3100
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 504582,
+      "target": "enemy0"
+    },
+    {
+      "action": "wait",
+      "ms": 3100
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 505158,
+      "stacks": 0
+    },
+    {
+      "action": "assert",
+      "label": "Spirit Volley consumes 505158 before re-proc and retains successful re-procs (bounded 40-pair trial)",
+      "actor": "caster",
+      "metric": "spell_go_count",
+      "spell": 504582,
+      "relative_to": "volley_self_go_before",
+      "min": 41,
+      "max": 66,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "Spirit Volley itself re-procs 505158 within statistical bounds",
+      "actor": "caster",
+      "metric": "spell_cast_count",
+      "spell": 505158,
+      "relative_to": "volley_self_before",
+      "min": 1,
+      "max": 45,
+      "within_ms": 1000
     },
     {
       "action": "learn",
@@ -1772,7 +2576,8 @@
       "spell": 505158,
       "relative_to": "mimic_before",
       "min": 26,
-      "within_ms": 1000
+      "within_ms": 1000,
+      "max": 75
     }
   ]
 }

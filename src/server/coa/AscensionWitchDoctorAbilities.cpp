@@ -335,7 +335,10 @@ class witch_doctor_casts : public AllSpellScript
                     active = false;
                 }
             }
-            ~DeferReplacementSync() { Release(); }
+            ~DeferReplacementSync()
+            {
+                Release();
+            }
         };
         DeferReplacementSync deferSync(State(player));
         auto consume = [spell, player](uint32 buff, bool eligible)
@@ -343,6 +346,8 @@ class witch_doctor_casts : public AllSpellScript
             if (eligible && spell->GetScriptValue(buff))
                 player->RemoveAurasDueToSpell(buff);
         };
+        if (id == Volley && spell->GetScriptValue(VolleyReady))
+            player->RemoveAurasDueToSpell(VolleyRequirement);
         consume(VolleyReady, id == Volley);
         uint8 count = uint8(spell->GetScriptValue(Spirit));
         Unit* target = spell->m_targets.GetUnitTarget();
@@ -350,12 +355,9 @@ class witch_doctor_casts : public AllSpellScript
         {
             GainSpirit(player);
             if (Family(info, 1, 4) && id != Volley && player->HasAura(LoaEcho) && target && target->IsAlive() &&
-                roll_chance_i(count * 5))
-            {
-                Cast(player, target, id);
-                if (player->HasAura(VolleyTalent) && roll_chance_i(30))
-                    Cast(player, player, VolleyReady);
-            }
+                roll_chance_i(count * 5) && player->CastSpell(target, id, true) == SPELL_CAST_OK &&
+                player->IsAlive() && player->HasAura(VolleyTalent) && roll_chance_i(30))
+                Cast(player, player, VolleyReady);
             if (id == Volley)
                 Reduce(player, Glaive, std::abs(Amount(VolleyCooldown)));
         }

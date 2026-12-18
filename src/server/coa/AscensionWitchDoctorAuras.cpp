@@ -101,7 +101,8 @@ void SyncReplacements(Player* player)
         for (uint32 rank : reclamationRanks)
             if (player->HasActiveSpell(rank))
                 top = rank;
-        bool const volleyActive = top && (player->HasAura(VolleyReady) || (player->HasAura(Gift) && HasSummon(player, NpcMimic)));
+        bool const volleyActive = top &&
+            (player->HasAura(VolleyReady) || (player->HasAura(Gift) && HasSummon(player, NpcMimic)));
         if (volleyActive && !player->HasSpell(Volley))
             player->learnSpell(Volley, true);
         std::vector<Player::TemporarySpellReplacementChange> batch;
@@ -116,7 +117,7 @@ void SyncReplacements(Player* player)
             bool const alreadyClientSwapped = player->GetTemporarySpellReplacement(rank) == Volley &&
                                               !player->IsTemporarySpellReplacementServerOnly(rank);
             bool const clientSwap = rank == top || alreadyClientSwapped || HasSpellOnActionBar(player, rank);
-            batch.push_back({ rank, Volley, false, clientSwap, clientSwap ? 0u : top });
+            batch.push_back({ rank, Volley, false, clientSwap, rank == top ? 0u : top });
         }
         player->SetTemporarySpellReplacements(batch);
     }
@@ -524,7 +525,12 @@ class witch_doctor_update : public UnitScript
         Player* player = Owner(unit);
         if (!player || player != unit)
             return;
-        player->RemoveAurasDueToSpell(VolleyRequirement);
+        if (player->HasAura(VolleyRequirement))
+            player->m_Events.AddEventAtOffset([player]()
+            {
+                if (!player->HasAura(VolleyReady))
+                    player->RemoveAurasDueToSpell(VolleyRequirement);
+            }, 1ms);
         if (mode != AURA_REMOVE_BY_DEATH && player->IsInWorld() && !State(player).deferReplacementSync)
             SyncReplacements(player);
     }
