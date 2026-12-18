@@ -21,6 +21,7 @@
 #include "AscensionDisplayPatch.h"
 #include "AscensionGlobalCooldown.h"
 #include "AscensionPooledVitality.h"
+#include "AscensionSmartHeal.h"
 #include "BattlefieldMgr.h"
 #include "Battleground.h"
 #include "BossControlTargeting.h"
@@ -1331,10 +1332,16 @@ void Spell::SelectImplicitConeTargets(SpellEffIndex effIndex, SpellImplicitTarge
             // Other special target selection goes here
             if (uint32 maxTargets = m_spellValue->MaxAffectedTargets)
             {
-                maxTargets += m_caster->GetTotalAuraModifierByAffectMask(SPELL_AURA_MOD_MAX_AFFECTED_TARGETS, m_spellInfo);
+                int32 adjusted = int32(maxTargets) +
+                    m_caster->GetTotalAuraModifierByAffectMask(SPELL_AURA_MOD_MAX_AFFECTED_TARGETS, m_spellInfo);
+                maxTargets = adjusted > 0 ? uint32(adjusted) : 0u;
                 if (Player* modOwner = m_caster->GetSpellModOwner())
                     modOwner->ApplySpellMod(m_spellInfo->Id, SPELLMOD_MAX_TARGETS, maxTargets, this);
-                Acore::Containers::RandomResize(targets, maxTargets);
+                if (AscensionSmartHeal::IsPlayerOwnedCaster(m_caster) &&
+                    AscensionSmartHeal::IsSmartHealSpell(m_spellInfo, effMask, targetType))
+                    AscensionSmartHeal::SelectTargets(targets, maxTargets);
+                else
+                    Acore::Containers::RandomResize(targets, maxTargets);
             }
 
             for (std::list<WorldObject*>::iterator itr = targets.begin(); itr != targets.end(); ++itr)
@@ -1446,7 +1453,9 @@ void Spell::SelectImplicitAreaTargets(SpellEffIndex effIndex, SpellImplicitTarge
         // Other special target selection goes here
         if (uint32 maxTargets = m_spellValue->MaxAffectedTargets)
         {
-            maxTargets += m_caster->GetTotalAuraModifierByAffectMask(SPELL_AURA_MOD_MAX_AFFECTED_TARGETS, m_spellInfo);
+            int32 adjusted = int32(maxTargets) +
+                m_caster->GetTotalAuraModifierByAffectMask(SPELL_AURA_MOD_MAX_AFFECTED_TARGETS, m_spellInfo);
+            maxTargets = adjusted > 0 ? uint32(adjusted) : 0u;
             if (Player* modOwner = m_caster->GetSpellModOwner())
                 modOwner->ApplySpellMod(m_spellInfo->Id, SPELLMOD_MAX_TARGETS, maxTargets, this);
             if (Unit* explicitTarget = DeadExplicitCorpseEffectTarget(m_spellInfo, m_targets, effIndex))
@@ -1454,7 +1463,11 @@ void Spell::SelectImplicitAreaTargets(SpellEffIndex effIndex, SpellImplicitTarge
                 targets.remove(explicitTarget);
                 maxTargets = maxTargets ? maxTargets - 1 : 0;
             }
-            Acore::Containers::RandomResize(targets, maxTargets);
+            if (AscensionSmartHeal::IsPlayerOwnedCaster(m_caster) &&
+                AscensionSmartHeal::IsSmartHealSpell(m_spellInfo, effMask, targetType))
+                AscensionSmartHeal::SelectTargets(targets, maxTargets);
+            else
+                Acore::Containers::RandomResize(targets, maxTargets);
         }
 
         for (std::list<WorldObject*>::iterator itr = targets.begin(); itr != targets.end(); ++itr)
@@ -2304,16 +2317,39 @@ void Spell::SearchChainTargets(std::list<WorldObject*>& targets, uint32 chainTar
         // get unit with highest hp deficit in dist
         if (isChainHeal)
         {
-            uint32 maxHPDeficit = 0;
-            for (std::list<WorldObject*>::iterator itr = tempTargets.begin(); itr != tempTargets.end(); ++itr)
+            if (AscensionSmartHeal::IsPlayerOwnedCaster(m_caster))
             {
-                if (Unit* unit = (*itr)->ToUnit())
+                Unit* bestUnit = nullptr;
+                for (std::list<WorldObject*>::iterator itr = tempTargets.begin(); itr != tempTargets.end(); ++itr)
                 {
-                    uint32 deficit = unit->GetMaxHealth() - unit->GetHealth();
-                    if (deficit > maxHPDeficit && chainSource->IsWithinDist(unit, jumpRadius) && chainSource->IsWithinLOSInMap(unit, VMAP::ModelIgnoreFlags::M2))
+                    if (Unit* unit = (*itr)->ToUnit())
                     {
-                        foundItr = itr;
-                        maxHPDeficit = deficit;
+                        if (unit->GetHealth() < unit->GetMaxHealth() &&
+                            chainSource->IsWithinDist(unit, jumpRadius) &&
+                            chainSource->IsWithinLOSInMap(unit, VMAP::ModelIgnoreFlags::M2) &&
+                            (!bestUnit || AscensionSmartHeal::IsBetterChainHealTarget(unit, bestUnit)))
+                        {
+                            foundItr = itr;
+                            bestUnit = unit;
+                        }
+                    }
+                }
+            }
+            else
+            {
+                uint32 maxHPDeficit = 0;
+                for (std::list<WorldObject*>::iterator itr = tempTargets.begin(); itr != tempTargets.end(); ++itr)
+                {
+                    if (Unit* unit = (*itr)->ToUnit())
+                    {
+                        uint32 deficit = unit->GetMaxHealth() - unit->GetHealth();
+                        if (deficit > maxHPDeficit &&
+                            chainSource->IsWithinDist(unit, jumpRadius) &&
+                            chainSource->IsWithinLOSInMap(unit, VMAP::ModelIgnoreFlags::M2))
+                        {
+                            foundItr = itr;
+                            maxHPDeficit = deficit;
+                        }
                     }
                 }
             }

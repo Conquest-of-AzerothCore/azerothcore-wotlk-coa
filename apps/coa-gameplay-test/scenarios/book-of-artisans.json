@@ -9,8 +9,10 @@
     "placed trainer's own rules, with a rank above their skill absent from the window rather than painted red, and",
     "a rank they already hold absent too, since the client redraws a held rank row as available after the next",
     "spell is learned. The second option opens the original 29-row trade-supply shelf plus the free replacement",
-    "Lumber Axe 6954 added by rev_20260928_85_lumber_axe_shelf.sql; the original 41440-copper price sum is",
-    "unchanged. The beginner's book carries the same page and the same shelves, but its trainer holds one row per",
+    "Lumber Axe 6954 added by rev_20260928_85_lumber_axe_shelf.sql and the three Tailoring dyes",
+    "(Green Dye 2605 at 100c, Blue Dye 6260 at 50c, Orange Dye 6261 at 1000c) added by",
+    "rev_20261218_9475_coa_owner_approved_world_batch5.sql (#11377), bringing the shelf to 33 rows and a",
+    "42590-copper price sum. The beginner's book carries the same page and the same shelves, but its trainer holds one row per",
     "profession: it teaches the first rank and nothing above it. Purchases go through the same requirement checks",
     "wherever they are made.",
     "Bushcraft is another class's profession (SkillLineAbility classMask 0x100000), so it is not a row for this warrior."
@@ -205,8 +207,8 @@
       "action": "assert",
       "actor": "artisan",
       "metric": "vendor_items",
-      "equals": 30,
-      "label": "The original 29 supplies plus the Lumber Axe added by rev_20260928_85"
+      "equals": 33,
+      "label": "The original 29 supplies plus the Lumber Axe (rev_20260928_85) and 3 Tailoring dyes (#11377)"
     },
     {
       "action": "assert",
@@ -215,6 +217,30 @@
       "item": 6954,
       "equals": 0,
       "label": "The merged replacement Lumber Axe is available without a charge"
+    },
+    {
+      "action": "assert",
+      "actor": "artisan",
+      "metric": "vendor_price",
+      "item": 2605,
+      "equals": 100,
+      "label": "Green Dye 2605 is stocked on the Book of Artisans shelf (#11377)"
+    },
+    {
+      "action": "assert",
+      "actor": "artisan",
+      "metric": "vendor_price",
+      "item": 6260,
+      "equals": 50,
+      "label": "Blue Dye 6260 is stocked on the Book of Artisans shelf (#11377)"
+    },
+    {
+      "action": "assert",
+      "actor": "artisan",
+      "metric": "vendor_price",
+      "item": 6261,
+      "equals": 1000,
+      "label": "Orange Dye 6261 is stocked on the Book of Artisans shelf (#11377)"
     },
     {
       "action": "assert",
@@ -252,8 +278,8 @@
       "action": "assert",
       "actor": "artisan",
       "metric": "vendor_price_sum",
-      "equals": 41440,
-      "label": "The original supply prices are unchanged; the replacement Lumber Axe is free"
+      "equals": 42590,
+      "label": "The original supply prices plus the 3 Tailoring dyes total 42590 copper; the replacement Lumber Axe is free"
     },
     {
       "action": "assert",
@@ -566,8 +592,8 @@
       "action": "assert",
       "actor": "artisan",
       "metric": "vendor_items",
-      "equals": 30,
-      "label": "The original 29 supplies plus the Lumber Axe added by rev_20260928_85"
+      "equals": 33,
+      "label": "The original 29 supplies plus the Lumber Axe (rev_20260928_85) and 3 Tailoring dyes (#11377)"
     },
     {
       "action": "assert",
@@ -580,9 +606,33 @@
     {
       "action": "assert",
       "actor": "artisan",
+      "metric": "vendor_price",
+      "item": 2605,
+      "equals": 100,
+      "label": "Green Dye 2605 is stocked on the Beginner's Book shelf (#11377)"
+    },
+    {
+      "action": "assert",
+      "actor": "artisan",
+      "metric": "vendor_price",
+      "item": 6260,
+      "equals": 50,
+      "label": "Blue Dye 6260 is stocked on the Beginner's Book shelf (#11377)"
+    },
+    {
+      "action": "assert",
+      "actor": "artisan",
+      "metric": "vendor_price",
+      "item": 6261,
+      "equals": 1000,
+      "label": "Orange Dye 6261 is stocked on the Beginner's Book shelf (#11377)"
+    },
+    {
+      "action": "assert",
+      "actor": "artisan",
       "metric": "vendor_price_sum",
-      "equals": 41440,
-      "label": "The original supply prices are unchanged; the replacement Lumber Axe is free"
+      "equals": 42590,
+      "label": "The original supply prices plus the 3 Tailoring dyes total 42590 copper; the replacement Lumber Axe is free"
     }
   ]
 }

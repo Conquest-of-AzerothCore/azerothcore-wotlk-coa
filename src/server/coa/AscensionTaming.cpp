@@ -1,5 +1,6 @@
 /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
 
+#include "AscensionSmartHeal.h"
 #include "AscensionTaming.h"
 #include "AscensionTamingData.h"
 #include "AscensionWildcard.h"
@@ -472,9 +473,7 @@ class spell_ascension_pet_lowest_health_allies : public SpellScript
 
     void FilterTargets(std::list<WorldObject*>& targets)
     {
-        targets.sort(Acore::HealthPctOrderPred());
-        if (uint32 const limit = GetSpellInfo()->MaxAffectedTargets; targets.size() > limit)
-            targets.resize(limit);
+        AscensionSmartHeal::SelectTargets(targets, GetSpellInfo()->MaxAffectedTargets);
     }
 
     void Register() override

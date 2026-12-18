@@ -1,4 +1,5 @@
 /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
+#include "AscensionSmartHeal.h"
 #include "AscensionTinker.h"
 #include "AscensionTinkerData.h"
 #include "Creature.h"
@@ -266,8 +267,12 @@ public:
             Cast(player,target,560736);
         if (uint32 shotHealing = spell->GetScriptHealingIncludingOverheal(); shotHealing && critical &&
             Named(info,680196) && player->HasAura(805306))
-            for (Unit* ally : Allies(player,target,Radius(706255),sSpellMgr->GetSpellInfo(706255)->MaxAffectedTargets))
+        {
+            SpellInfo const* gasInfo = sSpellMgr->GetSpellInfo(706255);
+            for (Unit* ally : AscensionSmartHeal::CollectRaidAllies(player, target, Radius(706255),
+                     gasInfo ? gasInfo->MaxAffectedTargets : 0, false, gasInfo))
                 Copy(player,ally,706255,CalculatePct(shotHealing,15));
+        }
         if (healing && Named(info,680196) && player->HasAura(560787))
             for (Creature* device : Devices(player))
                 for (Unit* ally : Allies(player,device,Radius(681513),1))

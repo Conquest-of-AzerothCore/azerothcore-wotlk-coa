@@ -1005,8 +1005,8 @@ class ShortRerunTest(RerunCase):
         for entry in document['entries']:
             self.assertEqual(set(entry), ENTRY_KEYS)
         self.assertEqual(self.entries(document)[NECRO]['scenarios'], 6)
-        self.assertEqual(argument(self.runner.of_kind(COMPARE)[-1], '--manifest'),
-                         str(self.out / 'generated' / NECRO / 'manifest.json'))
+        self.assertEqual({argument(command, '--manifest') for command in self.runner.of_kind(COMPARE)},
+                         {str(self.out / 'generated' / name / 'manifest.json') for name in SELECTED})
         self.assertFalse((self.out / 'short').exists())
 
     def test_command_line_reaches_the_short_options(self):

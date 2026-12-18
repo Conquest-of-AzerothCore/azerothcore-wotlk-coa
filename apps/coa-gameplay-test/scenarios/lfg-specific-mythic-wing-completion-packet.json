@@ -1,0 +1,157 @@
+{
+  "schema": 1,
+  "name": "A Dungeon Finder group queued for a specific Mythic wing is told the wing is complete",
+  "contract": "A Dungeon Finder group queued for one Mythic wing itself, here Blackrock Depths - Prison (2030), earns no Dungeon Finder reward, so the server sent its members no SMSG_LFG_PLAYER_REWARD when the wing ended. The client's objective tracker shows the wing's final encounter from DungeonEncounterExtra.dbc and ticks it off on that packet or on the boss's death; the Prison's final encounter is the Ring of Law, credited by High Justice Grimstone, who never dies, so it stayed at Defeat: Ring of Law 0/1. Every member in the instance is now sent one completion packet for the wing without money, experience or items.",
+  "timeout_ms": 120000,
+  "location": {
+    "map": 0,
+    "x": -8914.0,
+    "y": -133.0,
+    "z": 80.6
+  },
+  "players": [
+    {
+      "id": "p1",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "p2",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "group",
+      "actor": "p1",
+      "target": "p2"
+    },
+    {
+      "action": "ascension_dungeon_difficulty_packet",
+      "actor": "p1",
+      "value": 2
+    },
+    {
+      "action": "wait",
+      "ms": 250
+    },
+    {
+      "action": "lfg_dungeon",
+      "label": "The group is queued for Blackrock Depths - Prison Mythic itself (2030)",
+      "actor": "p1",
+      "dungeon": 2030
+    },
+    {
+      "action": "lfg_teleport",
+      "actor": "p1"
+    },
+    {
+      "action": "lfg_teleport",
+      "actor": "p2"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: p1 enters Blackrock Depths",
+      "actor": "p1",
+      "metric": "map_id",
+      "equals": 230,
+      "within_ms": 15000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: p2 enters Blackrock Depths",
+      "actor": "p2",
+      "metric": "map_id",
+      "equals": 230,
+      "within_ms": 15000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Blackrock Depths is Mythic",
+      "actor": "p1",
+      "metric": "map_difficulty",
+      "equals": 2
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: no completion packet before the Ring of Law",
+      "actor": "p1",
+      "metric": "server_packets",
+      "opcode": 511,
+      "equals": 0
+    },
+    {
+      "action": "encounter_credit",
+      "label": "High Justice Grimstone credits the Ring of Law, the final encounter of the Prison",
+      "actor": "p1",
+      "entry": 10096
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the Dungeon Finder marks the Prison finished",
+      "actor": "p1",
+      "metric": "lfg_state",
+      "equals": 6,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: p1 is sent one Dungeon Finder completion",
+      "actor": "p1",
+      "metric": "server_packets",
+      "opcode": 511,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "p1's completion names the Prison (2030, type 1) as the finished dungeon",
+      "actor": "p1",
+      "metric": "server_packet_u32",
+      "opcode": 511,
+      "index": 1,
+      "equals": 16779246
+    },
+    {
+      "action": "assert",
+      "label": "p1's completion lists no reward item",
+      "actor": "p1",
+      "metric": "server_packet_u8",
+      "opcode": 511,
+      "index": 29,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: p2 is sent one Dungeon Finder completion",
+      "actor": "p2",
+      "metric": "server_packets",
+      "opcode": 511,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "p2's completion names the Prison (2030, type 1) as the finished dungeon",
+      "actor": "p2",
+      "metric": "server_packet_u32",
+      "opcode": 511,
+      "index": 1,
+      "equals": 16779246
+    },
+    {
+      "action": "assert",
+      "label": "p2's completion lists no reward item",
+      "actor": "p2",
+      "metric": "server_packet_u8",
+      "opcode": 511,
+      "index": 29,
+      "equals": 0
+    }
+  ]
+}

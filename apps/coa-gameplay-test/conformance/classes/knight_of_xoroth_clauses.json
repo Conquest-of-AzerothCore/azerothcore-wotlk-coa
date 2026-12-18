@@ -5012,18 +5012,40 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "e15"
+    "source_prove": "e15",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261211_71_xoroth_call_hellfire_imp_count_text.sql",
+      "commit": "bb84aa1633",
+      "pr": "#15618",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 804883,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 804883,
-    "clause": "Beckon $805966s1 Hellfire Imp$?s706754[s][] to aid you in battle for $805966d",
+    "clause": "Beckon $?s706754[${$805966s1+$706754s1}][$805966s1] Hellfire Imp$?s706754[s][] to aid you in battle for $805966d",
+    "dbc_clause": "Beckon $805966s1 Hellfire Imp$?s706754[s][] to aid you in battle for $805966d",
     "labels": [
-      "804883 behaviour_metric_delta imp"
+      "804883 behaviour_metric_delta imp",
+      "706754 behaviour_metric_delta imps"
     ],
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "e15"
+    "source_prove": "e15",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261211_71_xoroth_call_hellfire_imp_count_text.sql",
+      "commit": "bb84aa1633",
+      "pr": "#15618",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 804883,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 804883,
@@ -5034,7 +5056,17 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "e15"
+    "source_prove": "e15",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261211_71_xoroth_call_hellfire_imp_count_text.sql",
+      "commit": "bb84aa1633",
+      "pr": "#15618",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 804883,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 804883,
@@ -5046,7 +5078,17 @@
     "kind": "claim",
     "evidence": "behaviour",
     "spell_dbc_sha256": "4e4ed9ba1c2e10089b543182da6836b2298fdeafd61f8602dc25f79fe5facfa7",
-    "source_prove": "e15"
+    "source_prove": "e15",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261211_71_xoroth_call_hellfire_imp_count_text.sql",
+      "commit": "bb84aa1633",
+      "pr": "#15618",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 804883,
+      "dbc_differs": "Description differs from Spell.dbc"
+    }
   },
   {
     "spell": 804947,

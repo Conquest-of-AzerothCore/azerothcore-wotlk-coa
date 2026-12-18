@@ -120,6 +120,19 @@ void ApplyContracts(SpellInfo* info)
         info->Attributes |= SPELL_ATTR0_PASSIVE;
     if (id == 803216)
         info->Effects[1].ApplyAuraName = SPELL_AURA_230;
+    if (id == 804288)
+    {
+        info->Attributes &= ~SPELL_ATTR0_NOT_SHAPESHIFTED;
+        info->Attributes |= SPELL_ATTR0_PASSIVE;
+    }
+    if (id == 804099)
+    {
+        info->Attributes &= ~SPELL_ATTR0_NOT_SHAPESHIFTED;
+        info->EquippedItemClass = -1;
+        info->EquippedItemSubClassMask = 0;
+        info->StartRecoveryCategory = 0;
+        info->StartRecoveryTime = 0;
+    }
     if (id == 805139)
     {
         info->CasterAuraSpell = Beetle;

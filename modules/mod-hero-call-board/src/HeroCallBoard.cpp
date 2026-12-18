@@ -1,6 +1,7 @@
 /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
 
 #include "AllBattlegroundScript.h"
+#include "AscensionLfgObjective.h"
 #include "Battleground.h"
 #include "ConditionMgr.h"
 #include "Config.h"
@@ -349,6 +350,12 @@ namespace
         if (!hostile && own && lodge->IsFriendlyTo(*own))
             player->StopAttackFaction(SilvermoonRemnantFaction);
     }
+
+    bool InFinderDungeon(ObjectGuid guid)
+    {
+        lfg::LfgState const state = sLFGMgr->GetOldState(guid);
+        return state == lfg::LFG_STATE_DUNGEON || state == lfg::LFG_STATE_FINISHED_DUNGEON;
+    }
 }
 
 class go_hero_call_board final : public GameObjectScript
@@ -512,8 +519,8 @@ class HeroCallBoardDungeons final : public GlobalScript
 public:
     HeroCallBoardDungeons() : GlobalScript("HeroCallBoardDungeons", { GLOBALHOOK_ON_AFTER_UPDATE_ENCOUNTER_STATE }) { }
 
-    void OnAfterUpdateEncounterState(Map* map, EncounterCreditType /*type*/, uint32 /*creditEntry*/, Unit* source,
-        Difficulty /*difficulty*/, std::list<DungeonEncounter const*> const* /*encounters*/, uint32 dungeonId,
+    void OnAfterUpdateEncounterState(Map* map, EncounterCreditType type, uint32 creditEntry, Unit* source,
+        Difficulty /*difficulty*/, std::list<DungeonEncounter const*> const* encounters, uint32 dungeonId,
         bool updated) override
     {
         if (!enabled.load() || !dungeonId || !map || !map->IsNonRaidDungeon()
@@ -524,10 +531,11 @@ public:
             return;
 
         auto const* dungeon = sLFGMgr->GetLFGDungeon(dungeonId);
-        if (!dungeon || dungeon->map != map->GetId() || dungeon->difficulty != map->GetDifficulty())
+        if (!dungeon || dungeon->map != map->GetId())
             return;
 
-        CreditDungeonLeader(map, source);
+        if (dungeon->difficulty == map->GetDifficulty())
+            CreditDungeonLeader(map, source);
 
         uint32 credit = 0;
         switch (map->GetDifficulty())
@@ -544,12 +552,18 @@ public:
             if (!player || !player->IsInWorld() || !player->IsAtGroupRewardDistance(source))
                 continue;
 
-            // The dailies require a dungeon finder group assigned to this dungeon; the durable state keeps the
-            // assignment while the group looks for a replacement.
+            // The dailies require a dungeon finder group whose assigned dungeon, on this map and difficulty, this
+            // encounter finishes; the durable state keeps the assignment while the group looks for a replacement,
+            // and reads finished once the CoA finder hook has already completed the assigned dungeon.
             Group const* group = player->GetGroup();
-            if (group && group->isLFGGroup() && sLFGMgr->GetDungeon(group->GetGUID()) == dungeonId
-                && sLFGMgr->GetOldState(group->GetGUID()) == lfg::LFG_STATE_DUNGEON
-                && sLFGMgr->GetOldState(player->GetGUID()) == lfg::LFG_STATE_DUNGEON)
+            if (!group || !group->isLFGGroup() || !InFinderDungeon(group->GetGUID())
+                || !InFinderDungeon(player->GetGUID()))
+                continue;
+
+            uint32 const queued = sLFGMgr->GetDungeon(group->GetGUID());
+            auto const* assigned = sLFGMgr->GetLFGDungeon(queued);
+            if (assigned && assigned->map == map->GetId() && assigned->difficulty == map->GetDifficulty()
+                && FinishesAscensionLfgDungeon(encounters, queued, dungeonId, type, creditEntry))
                 player->KilledMonsterCredit(credit);
         }
     }

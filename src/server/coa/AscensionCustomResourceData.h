@@ -109,7 +109,7 @@ struct ResourceGainRule
     std::uint8_t ChancePercent = 100;
 };
 
-inline constexpr std::array<ResourceGainRule, 179> ResourceGainRules =
+inline constexpr std::array<ResourceGainRule, 180> ResourceGainRules =
 {{
     {14, 524706, 524706, 800058, 1, ResourceMutation::AuraStacks,
         ResourceGainEvent::FirstSuccessfulHostileTarget},
@@ -238,7 +238,9 @@ inline constexpr std::array<ResourceGainRule, 179> ResourceGainRules =
     {24, 803819, 803825, 807389, 20, ResourceMutation::AuraStacks},
     {24, 556833, 556837, 807389, 10, ResourceMutation::AuraStacks,
         ResourceGainEvent::EachSuccessfulDamagingHit},
-    {24, 572890, 572890, 807389, 10, ResourceMutation::AuraStacks,
+    {24, 572890, 572891, 807389, 10, ResourceMutation::AuraStacks,
+        ResourceGainEvent::EachSuccessfulDamagingHit},
+    {24, 572161, 572161, 807389, 10, ResourceMutation::AuraStacks,
         ResourceGainEvent::EachSuccessfulDamagingHit},
     {24, 500649, 500652, 807389, 50, ResourceMutation::AuraStacks},
     {24, 535650, 535651, 807389, 30, ResourceMutation::AuraStacks},
@@ -406,7 +408,7 @@ inline constexpr std::array<ResourceGainRule, 179> ResourceGainRules =
     {30, 502989, 502994, 500363, 1, ResourceMutation::AuraStacks,
         ResourceGainEvent::Cast},
 
-    {31, 503258, 503264, 680441, 2, ResourceMutation::AuraStacks,
+    {31, 503258, 503266, 680441, 2, ResourceMutation::AuraStacks,
         ResourceGainEvent::Cast, 92149},
     {31, 803981, 803981, 680441, 2, ResourceMutation::AuraStacks,
         ResourceGainEvent::Cast, 92149},
@@ -475,7 +477,7 @@ struct ResourceCostRule
     std::uint8_t PreserveCostChancePercent = 0;
 };
 
-inline constexpr std::array<ResourceCostRule, 76> ResourceCostRules =
+inline constexpr std::array<ResourceCostRule, 78> ResourceCostRules =
 {{
     {14, 801904, 801904, 800058, 2, ResourceConsumption::Fixed,
         705137, 30},
@@ -507,6 +509,7 @@ inline constexpr std::array<ResourceCostRule, 76> ResourceCostRules =
     {16, 501450, 501458, 803102, 50, ResourceConsumption::Fixed},
     {16, 532751, 532751, 803102, 50, ResourceConsumption::Fixed},
     {16, 567555, 567555, 803102, 20, ResourceConsumption::None},
+    {16, 572861, 572867, 803102, 20, ResourceConsumption::None},
     {16, 705672, 705672, 803102, 20, ResourceConsumption::None},
     {16, 706625, 706625, 803102, 50, ResourceConsumption::Fixed},
     {16, 707543, 707543, 803102, 10, ResourceConsumption::Fixed},
@@ -519,6 +522,7 @@ inline constexpr std::array<ResourceCostRule, 76> ResourceCostRules =
     {16, 804035, 804035, 803102, 20, ResourceConsumption::Fixed},
     {16, 804830, 804830, 803102, 40, ResourceConsumption::Fixed},
     {16, 805288, 805288, 803102, 20, ResourceConsumption::None},
+    {16, 807254, 807259, 803102, 20, ResourceConsumption::None},
     {16, 806124, 806124, 803102, 40, ResourceConsumption::Fixed},
     {16, 806430, 806436, 803102, 40, ResourceConsumption::Fixed},
     {16, 806400, 806400, 803102, 50, ResourceConsumption::Fixed},

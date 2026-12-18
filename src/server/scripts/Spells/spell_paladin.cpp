@@ -15,6 +15,7 @@
  * with this program. If not, see <http://www.gnu.org/licenses/>.
  */
 
+#include "AscensionSmartHeal.h"
 #include "GameTime.h"
 #include "Group.h"
 #include "Player.h"
@@ -776,10 +777,7 @@ class spell_pal_glyph_of_holy_light : public SpellScript
 
         uint32 const maxTargets = GetSpellInfo()->MaxAffectedTargets;
         if (targets.size() > maxTargets)
-        {
-            targets.sort(Acore::HealthPctOrderPred());
-            targets.resize(maxTargets);
-        }
+            AscensionSmartHeal::SelectTargets(targets, maxTargets);
     }
 
     void Register() override

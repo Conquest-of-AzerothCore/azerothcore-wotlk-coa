@@ -11658,6 +11658,8 @@ void Player::InitDataForForm(bool reapplyMods)
     else
         SetRegularAttackTime();
 
+    Powers const previousPower = getPowerType();
+    uint32 const savedEnergy = GetPower(POWER_ENERGY);
     switch (form)
     {
         case FORM_GHOUL:
@@ -11695,6 +11697,14 @@ void Player::InitDataForForm(bool reapplyMods)
                 }
                 break;
             }
+    }
+
+    if (getPowerType() != previousPower)
+    {
+        UpdateMaxPower(getPowerType());
+        // Preserve current Energy above base 100 after max-Energy bonuses are restored.
+        if (getPowerType() == POWER_ENERGY && savedEnergy > GetPower(POWER_ENERGY))
+            SetPower(POWER_ENERGY, std::min(savedEnergy, GetMaxPower(POWER_ENERGY)));
     }
 
     // update auras at form change, ignore this at mods reapply (.reset stats/etc) when form not change.

@@ -1,0 +1,119 @@
+{
+  "schema": 1,
+  "name": "Necromancer Animation parity: Corpse Explosion AoE soft cap/school/rank and Graveyard Tombstone cadence",
+  "contract": [
+    "Verifies two Animation AoE/summon parity fixes: (1) Corpse Explosion 533236/533239 deals Plague (SchoolMask 40) damage via native 533240 AoE targeting, honors the cast spell rank (triggered Rank 1 533236 deals ~180 even while Rank 4 533239 ~528 is known), scales with Nature-only spell power (+1000 Nature SP via 7690 adds +550 -> ~1078, verifying NecromancerCoefficients school 40 vs legacy 32), and applies the engine's >10 target AoE soft cap including the dead enemy corpse in target count (11 living enemies + 1 dead enemy corpse = 12 targets -> 10/12 = ~0.833 of un-capped damage); (2) Graveyard 805197's 5 Tombstones 542064 each emit 500365 starting at 500 ms and every 5 s thereafter, totaling exactly 25 casts over 25 s instead of 40."
+  ],
+  "timeout_ms": 90000,
+  "location": {
+    "map": 0,
+    "x": -8917.41,
+    "y": -115.853,
+    "z": 82.3711,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "ce_single",
+      "race": 5,
+      "class": 23,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "allow_regeneration": false
+    },
+    {
+      "id": "ce_crowd",
+      "race": 5,
+      "class": 23,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "allow_regeneration": false
+    },
+    {
+      "id": "gy_necro",
+      "race": 5,
+      "class": 23,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "allow_regeneration": false
+    }
+  ],
+  "creatures": [
+    { "id": "corpse_s4", "owner": "ce_single", "entry": 6, "level": 60, "health": 100, "dx": -7, "dy": -4, "stationary": true },
+    { "id": "corpse_s1", "owner": "ce_single", "entry": 6, "level": 60, "health": 100, "dx": 7, "dy": -4, "stationary": true },
+    { "id": "corpse_nat", "owner": "ce_single", "entry": 6, "level": 60, "health": 100, "dx": 0, "dy": 8, "stationary": true },
+    { "id": "s1", "owner": "ce_single", "entry": 36, "level": 60, "health": 5000000, "dx": 0, "dy": 0, "stationary": true },
+
+    { "id": "corpse_c", "owner": "ce_crowd", "entry": 6, "level": 60, "health": 100, "dx": -18, "dy": -15, "stationary": true },
+    { "id": "c1", "owner": "ce_crowd", "entry": 36, "level": 60, "health": 5000000, "dx": -19, "dy": -15, "stationary": true },
+    { "id": "c2", "owner": "ce_crowd", "entry": 36, "level": 60, "health": 5000000, "dx": -19, "dy": -14, "stationary": true },
+    { "id": "c3", "owner": "ce_crowd", "entry": 36, "level": 60, "health": 5000000, "dx": -19, "dy": -13, "stationary": true },
+    { "id": "c4", "owner": "ce_crowd", "entry": 36, "level": 60, "health": 5000000, "dx": -18, "dy": -13, "stationary": true },
+    { "id": "c5", "owner": "ce_crowd", "entry": 36, "level": 60, "health": 5000000, "dx": -17, "dy": -13, "stationary": true },
+    { "id": "c6", "owner": "ce_crowd", "entry": 36, "level": 60, "health": 5000000, "dx": -17, "dy": -14, "stationary": true },
+    { "id": "c7", "owner": "ce_crowd", "entry": 36, "level": 60, "health": 5000000, "dx": -17, "dy": -15, "stationary": true },
+    { "id": "c8", "owner": "ce_crowd", "entry": 36, "level": 60, "health": 5000000, "dx": -17, "dy": -16, "stationary": true },
+    { "id": "c9", "owner": "ce_crowd", "entry": 36, "level": 60, "health": 5000000, "dx": -18, "dy": -16, "stationary": true },
+    { "id": "c10", "owner": "ce_crowd", "entry": 36, "level": 60, "health": 5000000, "dx": -19, "dy": -16, "stationary": true },
+    { "id": "c11", "owner": "ce_crowd", "entry": 36, "level": 60, "health": 5000000, "dx": -20, "dy": -15, "stationary": true }
+  ],
+  "steps": [
+    { "action": "relocate", "actor": "ce_crowd", "dx": -18, "dy": -18 },
+    { "action": "relocate", "actor": "gy_necro", "dx": 18, "dy": -18 },
+    { "action": "wait", "label": "Let spawns and scaling settle", "ms": 3000 },
+
+    { "action": "learn", "actor": "ce_single", "spell": 92559 },
+    { "action": "learn", "actor": "ce_single", "spell": 533239 },
+    { "action": "set_aura", "actor": "ce_single", "spell": 823764, "stacks": 1 },
+    { "action": "set_aura", "actor": "ce_single", "spell": 984954, "stacks": 1, "effect": 0, "amount": -1000 },
+    { "action": "cast", "actor": "ce_single", "spell": 92559, "target": "corpse_s4" },
+    { "action": "assert", "actor": "corpse_s4", "metric": "alive", "equals": 0, "within_ms": 2000 },
+    { "action": "wait", "ms": 1600 },
+    { "action": "set_power", "actor": "ce_single", "power": 6, "value": 1000 },
+    { "action": "cast", "label": "C5 single: Corpse Explosion Rank 4 on 1 dummy + 1 corpse", "actor": "ce_single", "spell": 533239 },
+    { "action": "assert", "label": "C5: 533240 hits with Plague SchoolMask 40", "actor": "ce_single", "metric": "spell_damage_count", "spell": 533240, "target": "s1", "school_mask": 40, "equals": 1, "within_ms": 2000 },
+    { "action": "snapshot", "actor": "ce_single", "metric": "spell_damage_total", "spell": 533240, "target": "s1", "save_as": "ce_base" },
+    { "action": "assert", "label": "C5: Rank 4 base damage matches ~528", "actor": "ce_single", "metric": "spell_damage_total", "spell": 533240, "target": "s1", "min": 515, "max": 540 },
+
+    { "action": "cast", "actor": "ce_single", "spell": 92559, "target": "corpse_s1" },
+    { "action": "assert", "actor": "corpse_s1", "metric": "alive", "equals": 0, "within_ms": 2000 },
+    { "action": "wait", "ms": 1600 },
+    { "action": "cast", "label": "C5 rank: triggered Corpse Explosion Rank 1 while Rank 4 is known", "actor": "ce_single", "spell": 533236, "target": "ce_single", "triggered": true },
+    { "action": "assert", "label": "C5: Rank 1 533240 hits with Plague SchoolMask 40", "actor": "ce_single", "metric": "spell_damage_count", "spell": 533240, "target": "s1", "school_mask": 40, "equals": 2, "within_ms": 2000 },
+    { "action": "assert", "label": "C5: triggered Rank 1 deals ~180 even when Rank 4 is known (not ~528)", "actor": "ce_single", "metric": "spell_damage_total", "spell": 533240, "target": "s1", "relative_to": "ce_base", "min": 170, "max": 190 },
+    { "action": "snapshot", "actor": "ce_single", "metric": "spell_damage_total", "spell": 533240, "target": "s1", "save_as": "ce_after_r1" },
+
+    { "action": "set_aura", "actor": "ce_single", "spell": 7690, "stacks": 1, "effect": 0, "amount": 1000 },
+    { "action": "cast", "actor": "ce_single", "spell": 92559, "target": "corpse_nat" },
+    { "action": "assert", "actor": "corpse_nat", "metric": "alive", "equals": 0, "within_ms": 2000 },
+    { "action": "wait", "ms": 1600 },
+    { "action": "reset_cooldown", "actor": "ce_single", "spell": 533239 },
+    { "action": "set_power", "actor": "ce_single", "power": 6, "value": 1000 },
+    { "action": "cast", "label": "C5 Nature SP: Corpse Explosion Rank 4 with +1000 Nature-only SP", "actor": "ce_single", "spell": 533239 },
+    { "action": "assert", "actor": "ce_single", "metric": "spell_damage_count", "spell": 533240, "target": "s1", "equals": 3, "within_ms": 2000 },
+    { "action": "assert", "label": "C5: +1000 Nature SP scales 533240 to ~1078 (school 40, rejecting legacy 32 at ~528)", "actor": "ce_single", "metric": "spell_damage_total", "spell": 533240, "target": "s1", "relative_to": "ce_after_r1", "min": 1065, "max": 1090 },
+
+    { "action": "learn", "actor": "ce_crowd", "spell": 92559 },
+    { "action": "learn", "actor": "ce_crowd", "spell": 533239 },
+    { "action": "set_aura", "actor": "ce_crowd", "spell": 823764, "stacks": 1 },
+    { "action": "set_aura", "actor": "ce_crowd", "spell": 984954, "stacks": 1, "effect": 0, "amount": -1000 },
+    { "action": "cast", "actor": "ce_crowd", "spell": 92559, "target": "corpse_c" },
+    { "action": "assert", "actor": "corpse_c", "metric": "alive", "equals": 0, "within_ms": 2000 },
+    { "action": "wait", "ms": 1600 },
+    { "action": "set_power", "actor": "ce_crowd", "power": 6, "value": 1000 },
+    { "action": "cast", "label": "C5 crowd: Corpse Explosion Rank 4 on 11 dummies + 1 corpse = 12 targets", "actor": "ce_crowd", "spell": 533239 },
+    { "action": "assert", "actor": "ce_crowd", "metric": "spell_damage_count", "spell": 533240, "target": "c1", "equals": 1, "within_ms": 2000 },
+    { "action": "assert", "label": "C5: 12-target soft cap scales per-target damage to 10/12 (~0.833) of single-target", "actor": "ce_crowd", "metric": "spell_damage_total", "spell": 533240, "target": "c1", "ratio_to": "ce_base", "min": 0.80, "max": 0.86 },
+
+    { "action": "learn", "actor": "gy_necro", "spell": 805197 },
+    { "action": "set_power", "actor": "gy_necro", "power": 0, "value": 1500 },
+    { "action": "cast", "label": "M2: cast Graveyard at gy_necro destination", "actor": "gy_necro", "spell": 805197, "destination_unit": "gy_necro" },
+    { "action": "assert", "label": "M2: Graveyard summons 5 Tombstones 542064", "actor": "gy_necro", "metric": "owned_creature_count", "entry": 542064, "equals": 5, "within_ms": 2000 },
+    { "action": "assert", "label": "M2: wave 1 emits 5 casts of 500365", "actor": "gy_necro", "metric": "spell_cast_count", "spell": 500365, "equals": 5, "within_ms": 2000 },
+    { "action": "wait", "label": "M2: wait across t=4s past 3s spacing before wave 2 at 5.5s", "ms": 3500 },
+    { "action": "assert", "label": "M2: still only 5 casts before t=5s (no 3s pulse)", "actor": "gy_necro", "metric": "spell_cast_count", "spell": 500365, "equals": 5 },
+    { "action": "assert", "label": "M2: wave 2 arrives by ~5.5s (10 casts total)", "actor": "gy_necro", "metric": "spell_cast_count", "spell": 500365, "equals": 10, "within_ms": 2500 },
+    { "action": "assert", "label": "M2: all 5 Tombstones despawn after 25 s", "actor": "gy_necro", "metric": "owned_creature_count", "entry": 542064, "equals": 0, "within_ms": 22000 },
+    { "action": "assert", "label": "M2: total 500365 casts equals 25 (5 per Tombstone, not 40)", "actor": "gy_necro", "metric": "spell_cast_count", "spell": 500365, "equals": 25 }
+  ]
+}

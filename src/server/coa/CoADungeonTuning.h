@@ -52,6 +52,7 @@ public:
 };
 
 void OnMythicPlusStart(Map* map);
+bool IsMythicPlusRun(Map const* map);
 }
 
 #endif

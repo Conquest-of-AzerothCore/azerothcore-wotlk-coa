@@ -116,7 +116,7 @@ METRICS = TIMELINE_METRICS | EVENT_TIME_METRICS | SPELL_DAMAGE_METRICS | SPELL_H
     'sent_loot_preview_flag', 'sent_loot_preview_flag_count',
     'creature_query_rank', 'creature_query_quest_item', 'quest_level', 'quest_xp',
     'quest_log_sent_level', 'quest_log_sent_level_count', 'quest_log_sent_xp', 'quest_offer_sent_xp', 'quest_query_scaled', 'quest_query_reward_choice',
-    'quest_query_text_contains', 'quest_query_type',
+    'quest_query_text_contains', 'quest_query_type', 'quest_query_sort',
     'health', 'health_pct', 'max_health', 'creature_type', 'respawn_remaining', 'power', 'max_power', 'alive', 'lootable', 'combat', 'can_attack', 'reaction_to', 'victim', 'unit_target', 'has_redirects', 'casting', 'level',
     'aura', 'aura_stacks', 'aura_charges', 'aura_duration_ms', 'aura_amount', 'aura_positive', 'aura_visible',
     'aura_seen_icons', 'aura_seen_count', 'aura_seen_group_icons',
@@ -128,7 +128,8 @@ METRICS = TIMELINE_METRICS | EVENT_TIME_METRICS | SPELL_DAMAGE_METRICS | SPELL_H
     'carried_pool_item_count', 'carried_variant_item_count', 'carried_statless_armor_count',
     'client_knows_spell', 'client_spellbook_copies', 'client_cooldown_ready', 'client_cooldown_clears',
     'client_cooldown_blocked_casts', 'initial_spells_at', 'learned_spell_at',
-    'skill_line_ability', 'skill_line_ability_at', 'skill_line_after_initial', 'skill_line_after_learned',
+    'skill_line_ability', 'skill_line_ability_at', 'skill_line_ability_race_mask', 'skill_line_after_initial',
+    'skill_line_after_learned',
     'pool_variant_count', 'pool_retired_item_count', 'pool_row_count', 'pool_item_present',
     'pool_wieldable_item_count', 'cache_token_count', 'cache_token_stage', 'cache_token_present',
     'free_inventory_slots', 'mail_count', 'mail_item_count', 'mail_has_item', 'chat_log_rows', 'chat_log_dropped',
@@ -154,7 +155,7 @@ METRICS = TIMELINE_METRICS | EVENT_TIME_METRICS | SPELL_DAMAGE_METRICS | SPELL_H
     'melee_crit_chance_against', 'threat_multiplier', 'owned_aura',
     'unit_scale', 'combat_reach',
     'token_count', 'item_sell_price', 'item_quality', 'item_spell_ppm', 'monster_chat_count', 'creature_model_scale', 'creature_model_display',
-    'taxi_node', 'in_flight', 'taxi_destination', 'stabled_pet_count', 'stable_result', 'pet_rows', 'instance_binds_listed', 'pet_entry', 'pet_aura_stacks', 'pet_aura_duration_ms', 'pet_is_banker', 'pet_display', 'pet_flags', 'pet_mirror_image', 'pet_name_is',
+    'taxi_node', 'in_flight', 'taxi_destination', 'stabled_pet_count', 'stable_result', 'pet_rows', 'permanent_instance_bind', 'instance_binds_listed', 'pet_entry', 'pet_aura_stacks', 'pet_aura_duration_ms', 'pet_is_banker', 'pet_display', 'pet_flags', 'pet_mirror_image', 'pet_name_is',
     'pet_native_display', 'race', 'faction', 'pet_scale', 'pet_knows_spell', 'pet_distance', 'pet_bearing',
     'pet_casting', 'pet_loading', 'pet_spell_bar_count',
     'controlled_aura_count', 'controlled_aura_min_damage', 'controlled_aura_max_damage',
@@ -176,7 +177,7 @@ METRICS = TIMELINE_METRICS | EVENT_TIME_METRICS | SPELL_DAMAGE_METRICS | SPELL_H
     'vendor_list_packets', 'vendor_items', 'vendor_price', 'vendor_price_sum', 'vendor_extended_cost', 'vendor_stock',
     'spellbook_superseded_packets', 'spellbook_superseded_for', 'spellbook_loud_supersedes_for',
     'client_chat_lines_for', 'client_removals_keeping_buttons_for', 'client_placing_learns_for',
-    'client_placing_supersedes_for', 'client_spell_rank_for', 'client_spell_caster_aura_for',
+    'client_placing_supersedes_for', 'client_spell_rank_for', 'client_spell_caster_aura_for', 'client_spell_field',
     'client_spell_row_restored',
     'spellbook_client_notable', 'spellbook_notify_id_mismatches',
     'spellbook_cues_in_last_buy', 'spellbook_last_buy_cued',
@@ -1669,7 +1670,8 @@ def validate(scenario, clock=REAL_CLOCK):
                 number(step.get('dungeon'), f'{where}.dungeon', 1, 2**24 - 1, True)
             if metric in {'quest_level', 'quest_xp', 'quest_log_sent_level', 'quest_log_sent_level_count', 'quest_log_sent_xp',
                           'quest_offer_sent_xp', 'quest_query_scaled',
-                          'quest_query_reward_choice', 'quest_query_text_contains', 'quest_query_type'}:
+                          'quest_query_reward_choice', 'quest_query_text_contains', 'quest_query_type',
+                          'quest_query_sort'}:
                 require(step['actor'] in player_ids and 'quest' in step,
                         f'{where}: quest metric needs a player and quest')
             if metric == 'quest_query_text_contains':
@@ -1680,7 +1682,8 @@ def validate(scenario, clock=REAL_CLOCK):
                     'spell_cooldown_modify_count', 'sent_aura_amount', 'global_cooldown_ms', 'spell_charges', 'cast_remaining_ms', 'has_talent',
                     'pet_knows_spell', 'client_knows_spell', 'client_spellbook_copies', 'learned_spell_at',
                     'client_cooldown_ready', 'client_cooldown_clears', 'client_cooldown_blocked_casts',
-                    'skill_line_ability', 'skill_line_ability_at', 'skill_line_after_initial', 'skill_line_after_learned',
+                    'skill_line_ability', 'skill_line_ability_at', 'skill_line_ability_race_mask',
+                    'skill_line_after_initial', 'skill_line_after_learned',
                     'pet_aura_stacks', 'pet_aura_duration_ms', 'charm_aura_stacks', 'spell_active',
                     'dynamic_object', 'dynamic_object_count', 'dynamic_object_duration_ms', 'dynamic_object_height',
                     'dynamic_object_radius', 'dynamic_object_size', 'spell_power_cost',
@@ -1711,7 +1714,7 @@ def validate(scenario, clock=REAL_CLOCK):
                     'spellbook_notify_id_mismatches', 'client_chat_lines_for',
                     'client_removals_keeping_buttons_for', 'client_placing_learns_for',
                     'client_placing_supersedes_for', 'client_spell_rank_for', 'client_spell_caster_aura_for',
-                    'client_spell_row_restored'} | SPELL_DAMAGE_METRICS | SPELL_HEAL_METRICS:
+                    'client_spell_row_restored', 'client_spell_field'} | SPELL_DAMAGE_METRICS | SPELL_HEAL_METRICS:
                 require('spell' in step, f'{where}: metric needs spell')
                 if metric == 'spell_id_for_difficulty':
                     require('target' in step, f'{where}: spell_id_for_difficulty needs a target')
@@ -1845,6 +1848,9 @@ def validate(scenario, clock=REAL_CLOCK):
                        -(2**31), 2**31 - 1, True)
             if metric == 'spell_family_flags':
                 number(step.get('index', 0), f'{where}.index', 0, 2, True)
+            if metric == 'client_spell_field':
+                require('field' in step, f'{where}: client_spell_field needs a field')
+                number(step['field'], f'{where}.field', 0, 135, True)
             if 'hand' in step:
                 maximum = 1 if metric in {'melee_attack_count', 'melee_damage_count', 'melee_damage_total',
                                           'melee_misses_dealt', 'melee_dodges_dealt', 'melee_parries_dealt'} else 2
@@ -1883,13 +1889,16 @@ def validate(scenario, clock=REAL_CLOCK):
                 for option in ('dominant_stat', 'off_stat'):
                     if option in step:
                         number(step[option], f'{where}.{option}', 3, 6, True)
-                if 'below_armor_class' in step:
-                    number(step['below_armor_class'], f'{where}.below_armor_class', 2, 4, True)
                 if 'unwearable' in step:
                     require(isinstance(step['unwearable'], bool), f'{where}.unwearable must be a boolean')
+            if 'below_armor_class' in step:
+                require(metric in {'carried_pool_item_count', 'loot_count'},
+                        f'{where}: below_armor_class applies only to cache rewards and the open loot window')
+                number(step['below_armor_class'], f'{where}.below_armor_class', 2, 4, True)
             if 'reference' in step:
-                require(metric == 'carried_pool_item_count' and step.get('table') == 'loot',
-                        f'{where}: reference only applies to loot pools')
+                require(metric == 'loot_count' or
+                        (metric == 'carried_pool_item_count' and step.get('table') == 'loot'),
+                        f'{where}: reference only applies to loot pools and the open loot window')
                 number(step['reference'], f'{where}.reference', 1, 2**32 - 1, True)
             if 'tank_stats' in step:
                 require(metric in {'carried_item_count', 'carried_pool_item_count'},
@@ -1982,8 +1991,8 @@ def validate(scenario, clock=REAL_CLOCK):
                 require('target' in step, f'{where}: metric needs the unit as target')
                 number(step.get('field'), f'{where}.field', 1, 2, True)
                 number(step.get('mask'), f'{where}.mask', 1, 2**32 - 1, True)
-            elif 'field' in step or 'mask' in step:
-                require(False, f'{where}: field and mask only apply to unit_flag_set')
+            elif 'mask' in step or ('field' in step and metric != 'client_spell_field'):
+                require(False, f'{where}: field and mask only apply to unit_flag_set and field to client_spell_field')
             if metric == 'owned_creature_health_modifier':
                 require('part' in step, f'{where}: metric needs the health modifier part')
                 number(step['part'], f'{where}.part', 0, 3, True)
@@ -2113,7 +2122,7 @@ def validate(scenario, clock=REAL_CLOCK):
                           'carried_statless_armor_count',
                           'bank_bag_slots', 'guild_bank_tabs', 'taxi_node', 'in_flight', 'taxi_destination',
                           'stabled_pet_count',
-                          'stable_result', 'pet_rows', 'instance_binds_listed', 'spell_active',
+                          'stable_result', 'pet_rows', 'permanent_instance_bind', 'instance_binds_listed', 'spell_active',
                           'cast_pushback_ms',
                           'bank_shows', 'system_messages', 'system_message_contains', 'whispers_received',
                           'whisper_contains',
@@ -2158,7 +2167,7 @@ def validate(scenario, clock=REAL_CLOCK):
                           'spellbook_superseded_for', 'spellbook_loud_supersedes_for', 'client_chat_lines_for',
                           'client_removals_keeping_buttons_for', 'client_placing_learns_for',
                           'client_placing_supersedes_for', 'client_spell_rank_for', 'client_spell_caster_aura_for',
-                          'client_spell_row_restored',
+                          'client_spell_row_restored', 'client_spell_field',
                           'spellbook_client_notable',
                           'spellbook_cues_in_last_buy', 'spellbook_last_buy_cued',
                           'cast_speed_multiplier', 'spell_crit_chance', 'spell_power_cost', 'skill_line_for_spell',

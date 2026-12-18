@@ -37,10 +37,9 @@ namespace ClassicPlusReputation
         std::array<SpilloverTarget, 5> targets;
     };
 
-    // vmangos reputation_spillover_template (1.12). Exodar and Silvermoon City join the vanilla capitals.
-    constexpr std::array<Spillover, 13> Spillovers = { {
-        { 47, {} }, { 54, {} }, { 68, {} }, { 69, {} }, { 72, {} }, { 76, {} }, { 81, {} }, { 530, {} },
-        { 911, {} }, { 930, {} },
+    // Umbrella factions (67 Horde, 169 Steamwheedle, 469 Alliance) use vmangos 1.12 spillover up to level 60;
+    // individual capitals fall through to reputation_spillover_template for 25% sibling-capital spillover (#7301).
+    constexpr std::array<Spillover, 3> Spillovers = { {
         { 67, { { { 68, 0.25f }, { 76, 0.25f }, { 81, 0.25f }, { 530, 0.25f }, { 911, 0.25f } } } },
         { 169, { { { 21, 1.0f }, { 369, 1.0f }, { 470, 1.0f }, { 577, 1.0f }, { 0, 0.0f } } } },
         { 469, { { { 47, 0.25f }, { 54, 0.25f }, { 69, 0.25f }, { 72, 0.25f }, { 930, 0.25f } } } },

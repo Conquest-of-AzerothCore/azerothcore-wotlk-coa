@@ -15,6 +15,7 @@
  * with this program. If not, see <http://www.gnu.org/licenses/>.
  */
 
+#include "AscensionSmartHeal.h"
 #include "GridNotifiers.h"
 #include "ObjectAccessor.h"
 #include "Player.h"
@@ -419,11 +420,7 @@ class spell_sha_ancestral_awakening_proc : public SpellScript
         if (targets.size() < 2)
             return;
 
-        targets.sort(Acore::HealthPctOrderPred());
-
-        WorldObject* target = targets.front();
-        targets.clear();
-        targets.push_back(target);
+        AscensionSmartHeal::SelectTargets(targets, 1);
     }
 
     void HandleDummy(SpellEffIndex /*effIndex*/)

@@ -2591,10 +2591,11 @@ Rate.Reputation.Gain.AV = 1
 
 #
 #    ClassicPlus.ReputationSpillover
-#        Description: Characters up to level 60 use the vanilla 1.12 reputation spillover: Alliance and
-#                     Horde reputation spills 25% to each of their capitals, Steamwheedle Cartel 100% to
-#                     each goblin town, and capitals do not spill to each other. Higher levels keep the
-#                     reputation_spillover_template and Faction.dbc spillover.
+#        Description: Characters up to level 60 use the vanilla 1.12 reputation spillover for umbrella
+#                     factions: Alliance and Horde reputation spills 25% to each of their capitals, and
+#                     Steamwheedle Cartel 100% to each goblin town, while individual capitals fall through to
+#                     reputation_spillover_template (25% sibling-capital spillover at all levels). Higher
+#                     levels keep reputation_spillover_template and Faction.dbc spillover for all factions.
 #        Default:     1 - Enabled
 #                     0 - Disabled
 
@@ -5270,6 +5271,13 @@ Cluster.IsCrossrealm=0
 # Conflicting notes or more than 50 friend accounts require administrator reconciliation.
 # Ignore lists remain character-specific. Restart required; default disabled.
 Social.AccountWideFriends = 0
+
+# Social.RealIdFriends
+# Account-level "Real ID" friends: invite by email or account id, presence and whispers follow the
+# friend's current character. Protocol: docs/coa/realid-friends.md.
+# Requires the Real ID client support (Coa64 / Extensions.dll); default 0.
+# Restart required.
+Social.RealIdFriends = 0
 
 #
 #    CoA.Mythic.ExtraAbilities.Enable

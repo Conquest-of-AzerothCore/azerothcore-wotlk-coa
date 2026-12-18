@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "name": "High-Risk refinery: the Highborne Tailor casts Lunarfire",
+  "contract": "Ascension footage shows the Highborne Tailor (918588) casting Lunarfire (993094), the only spell with that name. A Tailor fighting a player casts it at least twice within 15 seconds.",
+  "timeout_ms": 60000,
+  "players": [
+    { "id": "p", "race": 1, "class": 1, "level": 60 }
+  ],
+  "creatures": [
+    { "id": "tailor", "owner": "p", "entry": 918588, "faction": 14, "level": 57, "health": 1000000, "distance": 10 }
+  ],
+  "steps": [
+    { "action": "set_health", "actor": "p", "value": 5000000, "maximum": 5000000 },
+    { "action": "creature_attack", "label": "The Tailor fights the player", "actor": "tailor", "target": "p" },
+    { "action": "assert", "label": "The Tailor casts Lunarfire", "actor": "tailor", "metric": "spell_cast_count", "spell": 993094, "min": 2, "within_ms": 15000 },
+    { "action": "assert", "label": "Lunarfire damages the player", "actor": "p", "metric": "spell_damage_count", "spell": 993094, "caster": "tailor", "target": "p", "min": 1, "within_ms": 15000 }
+  ]
+}

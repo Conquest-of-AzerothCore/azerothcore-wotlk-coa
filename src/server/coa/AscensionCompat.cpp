@@ -4441,11 +4441,11 @@ public:
 
     void CheckCast(Spell* spell, SpellCastResult& result) const
     {
-        if (!spell || spell->IsTriggered() || result != SPELL_CAST_OK)
+        if (!spell || result != SPELL_CAST_OK)
             return;
 
         Player* player = spell->GetCaster()->ToPlayer();
-        if (!player)
+        if (!player || (spell->IsTriggered() && !IsStormbringerCastWhileCasting(player, spell)))
             return;
 
         SpellInfo const* spellInfo = spell->GetSpellInfo();
@@ -4569,6 +4569,9 @@ public:
                 player->RemoveAurasDueToSpell(rule.ResourceSpellId);
                 ExtendUnshackleOnStaticDepleted(player, rule);
             }
+            else if (rule.ClassId == CLASS_STORMBRINGER && rule.ResourceSpellId == SPELL_STORMBRINGER_STATIC &&
+                     rule.Amount > 0)
+                ExtendUnshackleOnStaticDepleted(player, rule);
             break;
         }
 
@@ -4589,11 +4592,12 @@ public:
     void OnSpellHitResult(Spell* spell, Unit* target, uint8 missInfo,
         uint32 damage, bool critical) const
     {
-        if (!spell || spell->IsTriggered() || !target)
+        if (!spell || !target)
             return;
 
         Player* player = spell->GetCaster()->ToPlayer();
-        if (!player || !IsAscensionCustomClass(player))
+        if (!player || !IsAscensionCustomClass(player) ||
+            (spell->IsTriggered() && !IsStormbringerCastWhileCasting(player, spell)))
             return;
 
         bool successful = missInfo == SPELL_MISS_NONE;
@@ -5670,6 +5674,7 @@ private:
       680220, 680586, 680587, 680588, 680589,
       801978, 804463, 804464, 804465, 804466, 804467, 804468, 804469};
   static constexpr uint32 SPELL_LEVEL_FIELD = 39;
+  static constexpr uint32 SPELL_DURATION_INDEX_FIELD = 40;
   static constexpr uint32 SPELL_MANA_COST_FIELD = 42;
   static constexpr uint32 SPELL_RANGE_INDEX_FIELD = 46;
   static constexpr uint32 SPELL_VISUAL_FIELD = 131;
@@ -6902,6 +6907,12 @@ private:
       row.Values[SPELL_ATTRIBUTES_FIELD] = info->Attributes;
       row.Values[SPELL_ATTRIBUTES_FIELD + 5] = info->AttributesEx5;
     }
+    if (info->Id == AscensionStormbringer::SPELL_CONDUCTIVE ||
+        info->Id == AscensionStormbringer::SPELL_CONDUCTIVE_DAMAGE)
+    {
+      row.Values[SPELL_ATTRIBUTES_FIELD] = info->Attributes;
+      row.Values[SPELL_ATTRIBUTES_FIELD + 1] = info->AttributesEx;
+    }
     if (info->Id == X53_TOURING_ROCKET_SUMMON)
     {
       row.Values[SPELL_ATTRIBUTES_FIELD + 4] = info->AttributesEx4;
@@ -6919,6 +6930,11 @@ private:
       row.Values[SPELL_WIRE_SLOT(SPELL_CATEGORY_FIELD)] = info->GetCategory();
       row.Values[SPELL_WIRE_SLOT(SPELL_RECOVERY_TIME_FIELD)] = info->RecoveryTime;
       row.Values[SPELL_WIRE_SLOT(SPELL_CATEGORY_RECOVERY_TIME_FIELD)] = info->CategoryRecoveryTime;
+    }
+    if (info->Id == AscensionPyromancer::ConjureCampfire && info->DurationEntry)
+    {
+      row.Values[SPELL_WIRE_SLOT(SPELL_DURATION_INDEX_FIELD)] = info->DurationEntry->ID;
+      row.Values[SPELL_WIRE_SLOT(SPELL_RECOVERY_TIME_FIELD)] = info->RecoveryTime;
     }
     if (AscensionGlobalCooldown::IsUsableDuringGlobalCooldown(info))
     {
@@ -12912,6 +12928,21 @@ class spell_ascension_local_mount : public SpellScript
         return 0;
     }
 
+    SpellCastResult CheckRidingSkill()
+    {
+        Player const* player = GetCaster()->ToPlayer();
+        if (!player)
+            return SPELL_CAST_OK;
+
+        if (player->GetBaseSkillValue(SKILL_RIDING) < RIDING_SKILL_NOVICE)
+        {
+            SetCustomCastResultMessage(SPELL_CUSTOM_ERROR_CANT_USE_THAT_MOUNT);
+            return SPELL_FAILED_CUSTOM_ERROR;
+        }
+
+        return SPELL_CAST_OK;
+    }
+
     void HandleMount(SpellEffIndex effIndex)
     {
         PreventHitDefaultEffect(effIndex);
@@ -12944,6 +12975,7 @@ class spell_ascension_local_mount : public SpellScript
 
     void Register() override
     {
+        OnCheckCast += SpellCheckCastFn(spell_ascension_local_mount::CheckRidingSkill);
         OnEffectHitTarget += SpellEffectFn(spell_ascension_local_mount::HandleMount, EFFECT_2, SPELL_EFFECT_SCRIPT_EFFECT);
     }
 };

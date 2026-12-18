@@ -1,6 +1,7 @@
 /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
 
 #include "AscensionBattlegroundCombat.h"
+#include "AscensionSmartHeal.h"
 #include "AscensionWitchDoctorCompletion.h"
 #include "AscensionWitchDoctorCoefficients.h"
 #include "CellImpl.h"
@@ -62,19 +63,8 @@ bool Friendly(Player* player, Unit* target)
 }
 std::list<Unit*> Allies(Player* player, Unit* center, float range, uint32 cap)
 {
-    auto units = Nearby(center, range);
-    units.remove_if([player, center](Unit* unit)
-                    { return !Friendly(player, unit) || !center->IsWithinLOSInMap(unit); });
-    units.sort(
-        [](Unit* a, Unit* b)
-        {
-            if (a->GetHealthPct() != b->GetHealthPct())
-                return a->GetHealthPct() < b->GetHealthPct();
-            return a->GetGUID() < b->GetGUID();
-        });
-    if (cap && units.size() > cap)
-        units.resize(cap);
-    return units;
+    return AscensionSmartHeal::CollectRaidAllies(player, center, range, cap, true, nullptr,
+        AscensionSmartHeal::TieBreak::Random, cap > 0);
 }
 int32 Amount(uint32 id, uint8 effect, Unit* caster)
 {

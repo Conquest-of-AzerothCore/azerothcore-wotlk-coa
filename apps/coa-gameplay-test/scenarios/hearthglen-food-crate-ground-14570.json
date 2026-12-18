@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "name": "Hearthglen Food Crate rests on the ground (#14570)",
+  "contract": "#14570 reported the Food Crate (gameobject entry 153471, guid 45487) outside the Hearthglen court hall floating. The stock row stood at z 146.347, about 0.6 yd above flat terrain at 145.74. rev_20261217_14570 rests it on the terrain. Expected: the crate is grounded at its spot.",
+  "timeout_ms": 60000,
+  "location": {
+    "map": 0,
+    "x": 2834.5,
+    "y": -1431.5,
+    "z": 146.1,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "SETUP: the crate is in the area",
+      "metric": "nearby_gameobject_count",
+      "entry": 153471,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "the crate stays at its spot",
+      "metric": "spawn_distance",
+      "x": 2833.18,
+      "y": -1430.73,
+      "z": 145.746,
+      "max": 0.3,
+      "guid": 45487,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "DISCRIMINATING: the crate rests on the ground instead of 0.6 yd above it",
+      "metric": "spawn_ground_gap",
+      "min": -0.2,
+      "max": 0.2,
+      "guid": 45487,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "it is not under water",
+      "metric": "spawn_submerged",
+      "equals": 0,
+      "guid": 45487,
+      "spawn_type": "gameobject"
+    }
+  ]
+}

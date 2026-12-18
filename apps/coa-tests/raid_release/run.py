@@ -63,6 +63,9 @@ struct MapEntry
 }};
 struct InstanceTemplate {{ }};
 struct MapDifficulty {{ }};
+bool CoAIsWorldBossMap(uint32 id) {{ return id >= 880 && id <= 890; }}
+constexpr uint32 RAID_DIFFICULTY_10MAN_NORMAL = 0;
+uint32 raidDifficulty = 0;
 Difficulty g_mapTopDifficulty = DUNGEON_DIFFICULTY_EPIC;
 MapDifficulty const* GetDownscaledMapDifficultyData(uint32, Difficulty& difficulty)
 {{
@@ -76,7 +79,7 @@ struct WorldSession
     uint32 messages = 0;
     void SendAreaTriggerMessage(uint32 text) {{ assert(text == LANG_INSTANCE_CLOSED); ++messages; }}
 }};
-struct Group {{ }};
+struct Group {{ uint32 difficulty = 0; uint32 GetRaidDifficulty() const {{ return difficulty; }} }};
 struct Player
 {{
     bool inWorld = true;
@@ -88,6 +91,7 @@ struct Player
     WorldSession session;
     Difficulty dungeonDifficulty = DUNGEON_DIFFICULTY_NORMAL;
     WorldSession* GetSession() {{ return &session; }}
+    uint32 GetRaidDifficulty() const {{ return raidDifficulty; }}
     Difficulty GetDifficulty(bool isRaid) const {{ return isRaid ? DUNGEON_DIFFICULTY_NORMAL : dungeonDifficulty; }}
 }};
 uint32 g_raidReleaseStage = RaidRelease::AllReleased;
@@ -119,9 +123,10 @@ struct Hook
 {hook}
 }};
 
-bool Enter(Hook& hook, uint32 mapId, Difficulty difficulty, bool login = false)
+bool Enter(Hook& hook, uint32 mapId, Difficulty difficulty, bool login = false, Group* group = nullptr)
 {{
     Player player;
+    player.group = group;
     player.dungeonDifficulty = difficulty;
     MapEntry entry{{ mapId }};
     bool const open = hook.OnPlayerCanEnterMap(&player, &entry, nullptr, nullptr, login);
@@ -189,7 +194,21 @@ int main()
             }}
     }}
 
+    g_raidReleaseStage = RaidRelease::StageMoltenCore;
+    for (raidDifficulty = 1; raidDifficulty <= 3; ++raidDifficulty)
+    {{
+        for (uint32 id = 880; id <= 890; ++id)
+            assert(!Enter(hook, id, DUNGEON_DIFFICULTY_NORMAL));
+        assert(Enter(hook, 409, DUNGEON_DIFFICULTY_NORMAL));
+    }}
+    raidDifficulty = 0;
+    Group heroicRaid{{1}};
+    assert(!Enter(hook, 881, DUNGEON_DIFFICULTY_NORMAL, false, &heroicRaid));
+    assert(!Enter(hook, 884, DUNGEON_DIFFICULTY_NORMAL, false, &heroicRaid));
+    assert(Enter(hook, 409, DUNGEON_DIFFICULTY_NORMAL, false, &heroicRaid));
+    assert(Enter(hook, 884, DUNGEON_DIFFICULTY_NORMAL));
     g_raidReleaseStage = RaidRelease::StageZulGurub;
+    assert(!Enter(hook, 884, DUNGEON_DIFFICULTY_NORMAL));
     assert(Enter(hook, 309, DUNGEON_DIFFICULTY_NORMAL));
     assert(!Enter(hook, 409, DUNGEON_DIFFICULTY_NORMAL));
     assert(!Enter(hook, 249, DUNGEON_DIFFICULTY_NORMAL));

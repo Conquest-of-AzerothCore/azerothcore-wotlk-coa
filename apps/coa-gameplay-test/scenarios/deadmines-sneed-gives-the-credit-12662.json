@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "Deadmines: Sneed, not Sneed's Shredder, gives the Heroic Mark of Triumph and the Mythic+ boss credit (#12662)",
-  "contract": "#12662: killing Sneed's Shredder (642) gave the Heroic Mark of Triumph and counted as the Sneed encounter of a Mythic+ run, because coa_dungeon_mark_bosses and the client's DungeonEncounterExtra.dbc (encounter 2162 for Deadmines lfg 2696) name the Shredder. The Shredder ejects Sneed (643) when it dies (Eject Sneed, 5141); Sneed is the boss. On Heroic the Shredder kill now gives no Mark and Sneed's kill gives one. In a +2 Deadmines key the Shredder kill leaves the progress packet (2313) without encounters and Sneed's kill adds encounter 2162.",
+  "contract": "#12662: killing Sneed's Shredder (642) gave the Heroic Mark of Triumph and counted as the Sneed encounter of a Mythic+ run, because coa_dungeon_mark_bosses and the client's DungeonEncounterExtra.dbc (encounter 2162 for Deadmines lfg 2696) name the Shredder. The Shredder ejects Sneed (643) when it dies (Eject Sneed, 5141); Sneed is the boss. On Heroic the Shredder kill now gives no Mark and Sneed's kill gives one. In a +2 Deadmines key the Shredder kill leaves the progress packet (2313) without encounters and Sneed's kill adds encounter 2162 and, as a Mythic+ run, gives no Mark of Triumph.",
   "timeout_ms": 150000,
   "location": {
     "map": 0,
@@ -267,6 +267,18 @@
       "index": 1,
       "equals": 2162,
       "within_ms": 15000
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: a boss in a Mythic+ run gives no Mark of Triumph",
+      "actor": "keyed",
+      "metric": "item_count",
+      "item": 1414502,
+      "equals": 0
     }
   ]
 }

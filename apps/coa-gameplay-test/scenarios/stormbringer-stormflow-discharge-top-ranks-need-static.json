@@ -1,0 +1,171 @@
+{
+  "schema": 1,
+  "name": "Stormflow rank 8 and Discharge rank 7 need 20 Static like their first ranks",
+  "contract": [
+    "Stormflow (567555, 572861-572867) and Discharge (805288, 807254-807259) carry Effect[2] 175 with -20 on Static",
+    "803102 at every rank (Spell.dbc), and the server's Static cost rules covered only their first ranks: a level 80",
+    "Stormbringer could cast the top ranks with no Static. With 0 Static, Stormflow 572867 and Discharge 807259 are",
+    "refused with SPELL_FAILED_NO_POWER 85; with 20 Static, Stormflow channels and Discharge hits."
+  ],
+  "timeout_ms": 60000,
+  "players": [
+    {
+      "id": "storm",
+      "race": 1,
+      "class": 16,
+      "level": 80,
+      "spell_hit_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "dummy",
+      "owner": "storm",
+      "entry": 36,
+      "level": 80,
+      "health": 50000000,
+      "distance": 8,
+      "stationary": true,
+      "min_level_armor": true
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let spawn AI settle",
+      "ms": 5000
+    },
+    {
+      "action": "learn",
+      "actor": "storm",
+      "spell": 572867
+    },
+    {
+      "action": "learn",
+      "actor": "storm",
+      "spell": 807259
+    },
+    {
+      "action": "set_power",
+      "actor": "storm",
+      "power": 0,
+      "value": 2000
+    },
+    {
+      "action": "set_aura",
+      "label": "No Static",
+      "actor": "storm",
+      "spell": 803102,
+      "stacks": 0
+    },
+    {
+      "action": "cast",
+      "actor": "storm",
+      "spell": 572867,
+      "target": "dummy"
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Stormflow rank 8 needs Static",
+      "actor": "storm",
+      "metric": "cast_failure",
+      "spell": 572867,
+      "equals": 85,
+      "within_ms": 1500
+    },
+    {
+      "action": "cast",
+      "actor": "storm",
+      "spell": 807259,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Discharge rank 7 needs Static",
+      "actor": "storm",
+      "metric": "cast_failure",
+      "spell": 807259,
+      "equals": 85,
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "No Discharge hit without Static",
+      "actor": "storm",
+      "metric": "spell_damage_count",
+      "spell": 807259,
+      "target": "dummy",
+      "equals": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "20 Static",
+      "actor": "storm",
+      "spell": 803102,
+      "stacks": 20
+    },
+    {
+      "action": "cast",
+      "actor": "storm",
+      "spell": 807259,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Discharge rank 7 casts with 20 Static",
+      "actor": "storm",
+      "metric": "cast_failure",
+      "spell": 807259,
+      "equals": 0,
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Discharge rank 7 hits",
+      "actor": "storm",
+      "metric": "spell_damage_count",
+      "spell": 807259,
+      "target": "dummy",
+      "min": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_aura",
+      "label": "20 Static",
+      "actor": "storm",
+      "spell": 803102,
+      "stacks": 20
+    },
+    {
+      "action": "cast",
+      "actor": "storm",
+      "spell": 572867,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Stormflow rank 8 casts with 20 Static",
+      "actor": "storm",
+      "metric": "cast_failure",
+      "spell": 572867,
+      "equals": 0,
+      "within_ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the Stormflow channel is live",
+      "actor": "storm",
+      "metric": "cast_remaining_ms",
+      "spell": 572867,
+      "min": 1,
+      "within_ms": 1500
+    }
+  ]
+}

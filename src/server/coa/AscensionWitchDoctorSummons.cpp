@@ -1,5 +1,6 @@
 /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
 
+#include "AscensionSmartHeal.h"
 #include "AscensionWitchDoctorCompletion.h"
 #include "Creature.h"
 #include "DBCStores.h"
@@ -526,7 +527,8 @@ class npc_ascension_witch_doctor : public ScriptedAI
         }
         if (entry == NpcHealing)
         {
-            for (Unit* ally : Allies(player, me, 30.0f, 8))
+            for (Unit* ally : AscensionSmartHeal::CollectRaidAllies(player, me, 30.0f, 8, true,
+                     sSpellMgr->GetSpellInfo(WardHeal)))
                 me->CastSpell(ally, WardHeal, true, nullptr, nullptr, _owner);
             _timer = 2500;
         }

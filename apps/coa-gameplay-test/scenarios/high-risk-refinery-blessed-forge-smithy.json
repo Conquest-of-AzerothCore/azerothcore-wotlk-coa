@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "name": "High-Risk refinery: the Blessed Forge in the Tyr's Hand smithy refines",
+  "contract": "Ascension footage shows a Blessed Forge (395676, spell focus 1667) inside the smithy of Tyr's Hand, besides the one outdoors at 73.7, 75.9. The forge stands on the smithy floor, and a level 60 High-Risk character two yards from it refines one Abomination Hook (1303754) into one Cleansed Plague Iron (1303727).",
+  "timeout_ms": 60000,
+  "players": [
+    { "id": "p", "race": 1, "class": 1, "level": 60 }
+  ],
+  "steps": [
+    { "action": "wait", "ms": 1000 },
+    { "action": "set_aura", "actor": "p", "spell": 1004019, "stacks": 1 },
+    { "action": "set_health", "actor": "p", "value": 5000000, "maximum": 5000000 },
+    { "action": "add_item", "actor": "p", "item": 1303754, "count": 1 },
+    { "action": "teleport", "actor": "p", "map": 0, "x": 1551.08, "y": -5385.91, "z": 80.3 },
+    { "action": "wait", "ms": 1500 },
+    { "action": "set_phase", "label": "Join world phase 1, where the forge is spawned", "actor": "p", "value": 1 },
+    { "action": "wait", "ms": 2000 },
+    { "action": "assert", "label": "One Blessed Forge stands in the smithy", "actor": "p", "metric": "nearby_gameobject_count", "entry": 395676, "equals": 1, "within_ms": 3000 },
+    { "action": "assert", "label": "The forge rests on the smithy floor", "actor": "p", "metric": "spawn_ground_gap", "guid": 12101158, "spawn_type": "gameobject", "min": -0.35, "max": 0.35 },
+    { "action": "use_item", "actor": "p", "item": 1303754, "spell": 1979748 },
+    { "action": "assert", "label": "The raw material is refined into one product", "actor": "p", "metric": "item_count", "item": 1303727, "equals": 1, "within_ms": 8000 }
+  ]
+}

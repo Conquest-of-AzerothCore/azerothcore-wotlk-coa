@@ -102,7 +102,7 @@ namespace
         LOG_INFO("server.loading", ">> Loaded health for {} world bosses", uint32(g_worldHealth.size()));
     }
 
-    void ApplyWorldHealth(Creature* me)
+    void ApplyWorldHealth(Creature* me, bool refresh = false)
     {
         auto it = g_worldHealth.find(me->GetEntry());
         if (it == g_worldHealth.end())
@@ -120,7 +120,7 @@ namespace
             });
             health = w.perPlayer * std::clamp(players, w.minPlayers, w.maxPlayers);
         }
-        if (!health)
+        if (!health || (refresh && me->GetCreateHealth() == health))
             return;
 
         float const pct = me->GetMaxHealth() ? me->GetHealthPct() : 100.0f;
@@ -128,7 +128,8 @@ namespace
         me->SetStatFlatModifier(UNIT_MOD_HEALTH, BASE_VALUE, float(health));
         me->UpdateMaxHealth();
         me->SetHealth(std::max<uint32>(1, uint32(me->GetMaxHealth() * pct / 100.0f)));
-        me->ResetPlayerDamageReq();
+        if (!refresh)
+            me->ResetPlayerDamageReq();
     }
 
     class coa_world_boss_loader : public WorldScript
@@ -196,8 +197,17 @@ namespace
         virtual void Execute(uint32 eventId) = 0;
         virtual void Tick(uint32 /*eventId*/) { }
 
+        uint32 _healthTimer = 0;
+
         void UpdateAI(uint32 diff) override
         {
+            if (_healthTimer <= diff)
+            {
+                _healthTimer = 1000;
+                ApplyWorldHealth(me, true);
+            }
+            else
+                _healthTimer -= diff;
             if (!UpdateVictim())
                 return;
 

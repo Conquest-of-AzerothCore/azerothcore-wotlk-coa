@@ -1,6 +1,7 @@
 /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
 
 #include "AscensionDummyFixes.h"
+#include "AscensionSmartHeal.h"
 #include "CellImpl.h"
 #include "Containers.h"
 #include "Creature.h"
@@ -492,14 +493,12 @@ constexpr std::size_t ADORNED_HOLY_SHOCK_HEALS = 3;
 
 std::vector<Unit*> MostInjuredAllies(Unit* caster, Unit* center, float range, std::size_t count, Unit* exclude)
 {
-    std::vector<Unit*> allies;
+    std::list<Unit*> allies;
     for (Unit* unit : FriendsNear(center, caster, range))
         if (unit != exclude && unit->IsAlive() && !unit->IsFullHealth() && !unit->IsTotem())
             allies.push_back(unit);
-    std::sort(allies.begin(), allies.end(), [](Unit* a, Unit* b) { return a->GetHealthPct() < b->GetHealthPct(); });
-    if (allies.size() > count)
-        allies.resize(count);
-    return allies;
+    AscensionSmartHeal::SelectUnits(allies, uint32(count), AscensionSmartHeal::TieBreak::Random, true);
+    return { allies.begin(), allies.end() };
 }
 
 class spell_dummysystem_healing_adorned_by_light : public AuraScript

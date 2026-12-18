@@ -15,6 +15,7 @@
  * with this program. If not, see <http://www.gnu.org/licenses/>.
  */
 
+#include "AscensionSmartHeal.h"
 #include "Containers.h"
 #include "GameTime.h"
 #include "GridNotifiers.h"
@@ -1176,7 +1177,7 @@ class spell_dru_t10_restoration_4p_bonus : public SpellScript
                 return;
             }
 
-            tempTargets.sort(Acore::HealthPctOrderPred());
+            AscensionSmartHeal::SelectUnits(tempTargets, 1, AscensionSmartHeal::TieBreak::Random, true);
             targets.clear();
             targets.push_back(tempTargets.front());
         }
@@ -1207,10 +1208,7 @@ class spell_dru_wild_growth : public SpellScript
         uint32 const maxTargets = GetCaster()->HasAuraOrTwin(SPELL_DRUID_GLYPH_OF_WILD_GROWTH) ? 6 : 5;
 
         if (targets.size() > maxTargets)
-        {
-            targets.sort(Acore::HealthPctOrderPred());
-            targets.resize(maxTargets);
-        }
+            AscensionSmartHeal::SelectTargets(targets, maxTargets);
 
         _targets = targets;
     }

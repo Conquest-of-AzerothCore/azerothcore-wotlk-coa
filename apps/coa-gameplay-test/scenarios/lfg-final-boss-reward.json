@@ -185,6 +185,14 @@
     },
     {
       "action": "assert",
+      "label": "CONTROL: p1 is sent the Classic Random reward once, not also an empty completion",
+      "actor": "p1",
+      "metric": "server_packets",
+      "opcode": 511,
+      "equals": 1
+    },
+    {
+      "action": "assert",
       "label": "p1 holds the Adventurer's Cache from the completion",
       "actor": "p1",
       "metric": "item_count",

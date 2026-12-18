@@ -7,6 +7,7 @@
 #include "Map.h"
 #include "ObjectAccessor.h"
 #include "ObjectMgr.h"
+#include "Opcodes.h"
 #include "Player.h"
 #include "ScriptMgr.h"
 #include "WorldPacket.h"
@@ -77,6 +78,54 @@ bool IsCreditedFinalEncounter(std::list<DungeonEncounter const*> const* encounte
         });
 }
 
+bool RewardedByDungeonFinder(Player* player, uint32 dungeonId)
+{
+    lfg::LfgDungeonSet const& selected = sLFGMgr->GetSelectedDungeons(player->GetGUID());
+    lfg::LFGDungeonData const* chosen = selected.empty() ? nullptr : sLFGMgr->GetLFGDungeon(*selected.begin());
+    if (!chosen || (chosen->type != lfg::LFG_TYPE_RANDOM && !chosen->seasonal))
+        chosen = sLFGMgr->GetClassicRandomFallback(dungeonId);
+    if (!chosen || (chosen->type != lfg::LFG_TYPE_RANDOM && !chosen->seasonal))
+        return false;
+    if (player->HasPlayerFlag(PLAYER_FLAGS_NO_PLAY_TIME))
+        return false;
+
+    lfg::LfgReward const* reward = sLFGMgr->GetRandomDungeonReward(chosen->id, player->GetLevel());
+    if (!reward)
+        return false;
+    Quest const* first = sObjectMgr->GetQuestTemplate(reward->firstQuest);
+    if (!first)
+        return false;
+    return player->CanRewardQuest(first, false) || sObjectMgr->GetQuestTemplate(reward->otherQuest);
+}
+
+void SendUnrewardedCompletion(Map* map, ObjectGuid groupGuid, uint32 dungeonId)
+{
+    lfg::LFGDungeonData const* dungeon = sLFGMgr->GetLFGDungeon(dungeonId);
+    if (!dungeon || sLFGMgr->GetState(groupGuid) == lfg::LFG_STATE_FINISHED_DUNGEON)
+        return;
+
+    map->DoForAllPlayers([dungeon, groupGuid, dungeonId](Player* player)
+    {
+        Group const* group = player->GetGroup();
+        if (!group || group->GetGUID() != groupGuid ||
+            sLFGMgr->GetState(player->GetGUID()) == lfg::LFG_STATE_FINISHED_DUNGEON ||
+            RewardedByDungeonFinder(player, dungeonId))
+            return;
+
+        WorldPacket data(SMSG_LFG_PLAYER_REWARD, 4 + 4 + 1 + 4 + 4 + 4 + 4 + 4 + 1);
+        data << uint32(dungeon->Entry());
+        data << uint32(dungeon->Entry());
+        data << uint8(0);
+        data << uint32(1);
+        data << uint32(0);
+        data << uint32(0);
+        data << uint32(0);
+        data << uint32(0);
+        data << uint8(0);
+        player->SendDirectMessage(&data);
+    });
+}
+
 class lfg_final_boss_reward : public GlobalScript
 {
 public:
@@ -101,18 +150,32 @@ public:
                 continue;
 
             uint32 const queued = sLFGMgr->GetDungeon(group->GetGUID());
-            if (queued && queued != dungeonCompleted &&
-                (IsCreditedFinalEncounter(encounters, queued, type, creditEntry) ||
-                    !HasOwnFinalEncounter(encounters, queued)))
+            if (queued == dungeonCompleted)
+            {
+                SendUnrewardedCompletion(map, group->GetGUID(), queued);
+                return;
+            }
+
+            if (FinishesAscensionLfgDungeon(encounters, queued, dungeonCompleted, type, creditEntry))
             {
                 lfg::LFGDungeonData const* selected = sLFGMgr->GetLFGDungeon(queued);
                 if (selected && selected->map == completed->map)
+                {
+                    SendUnrewardedCompletion(map, group->GetGUID(), queued);
                     sLFGMgr->FinishDungeon(group->GetGUID(), queued, map);
+                }
             }
             return;
         }
     }
 };
+}
+
+bool FinishesAscensionLfgDungeon(std::list<DungeonEncounter const*> const* encounters, uint32 queued, uint32 completed,
+    EncounterCreditType type, uint32 creditEntry)
+{
+    return queued && completed && (queued == completed ||
+        IsCreditedFinalEncounter(encounters, queued, type, creditEntry) || !HasOwnFinalEncounter(encounters, queued));
 }
 
 void SendAscensionLfgObjectiveDungeon(Player* player)

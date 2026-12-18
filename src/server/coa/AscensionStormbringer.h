@@ -6,6 +6,8 @@ class Player;
 namespace AscensionStormbringer
 {
 constexpr uint32 SPELL_ATMOSPHERIC_PRESSURE = 803565;
+constexpr uint32 SPELL_CONDUCTIVE = 567559;
+constexpr uint32 SPELL_CONDUCTIVE_DAMAGE = 567573;
 
 void ApplyContracts(SpellInfo* info);
 void AddDrowningStack(Player* player);

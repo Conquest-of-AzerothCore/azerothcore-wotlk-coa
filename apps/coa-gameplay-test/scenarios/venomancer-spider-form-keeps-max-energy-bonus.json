@@ -1,0 +1,135 @@
+{
+  "schema": 1,
+  "name": "A form that changes the power type keeps the maximum power bonuses of that power",
+  "contract": [
+    "Player::InitDataForForm switches a Venomancer into Energy in Spider Form 800841 through Unit::setPowerType, which",
+    "resets the maximum to the create value (clamping current Energy > 100 down to 100 in Unit::SetMaxPower). The fix",
+    "recomputes the maximum with Player::UpdateMaxPower whenever the form changes the power type and restores saved",
+    "Energy above 100 up to the new maximum. Vigor 14983 (+10 Max Energy) is the fixture."
+  ],
+  "timeout_ms": 60000,
+  "players": [
+    {
+      "id": "caster",
+      "race": 1,
+      "class": 29,
+      "level": 60,
+      "allow_regeneration": false
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let the login settle",
+      "ms": 3000
+    },
+    {
+      "action": "set_aura",
+      "label": "Spider Form without a bonus",
+      "actor": "caster",
+      "spell": 800841,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Spider Form uses Energy",
+      "actor": "caster",
+      "metric": "max_power",
+      "power": 3,
+      "min": 1,
+      "within_ms": 1000
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "max_power",
+      "power": 3,
+      "save_as": "spider_energy"
+    },
+    {
+      "action": "set_aura",
+      "label": "Leave Spider Form",
+      "actor": "caster",
+      "spell": 800841,
+      "stacks": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Spider Form is gone",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 800841,
+      "equals": 0,
+      "within_ms": 1000
+    },
+    {
+      "action": "set_aura",
+      "label": "Vigor fixture in caster form",
+      "actor": "caster",
+      "spell": 14983,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Vigor is held",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 14983,
+      "equals": 1
+    },
+    {
+      "action": "set_aura",
+      "label": "Spider Form again",
+      "actor": "caster",
+      "spell": 800841,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the form keeps Vigor's +10 maximum Energy",
+      "actor": "caster",
+      "metric": "max_power",
+      "power": 3,
+      "relative_to": "spider_energy",
+      "equals": 10,
+      "within_ms": 1000
+    },
+    {
+      "action": "set_power",
+      "label": "Fill Energy to 110 in Spider Form, then leave and re-enter Spider Form",
+      "actor": "caster",
+      "power": 3,
+      "value": 110
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 800841,
+      "stacks": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: left Spider Form",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 800841,
+      "equals": 0,
+      "within_ms": 1000
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 800841,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: re-entering Spider Form preserves 110 current Energy (not clamped to 100)",
+      "actor": "caster",
+      "metric": "power",
+      "power": 3,
+      "equals": 110,
+      "within_ms": 1000
+    }
+  ]
+}

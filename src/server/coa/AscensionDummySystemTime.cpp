@@ -1,6 +1,7 @@
 /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
 
 #include "AscensionDummyFixes.h"
+#include "AscensionSmartHeal.h"
 #include "CellImpl.h"
 #include "Creature.h"
 #include "DBCStores.h"
@@ -294,9 +295,7 @@ class spell_dummysystem_time_synchronize_heal : public SpellScript
         }
         if (GetSpellInfo()->Id != SYNCHRONIZE_PLUS_THREE_HEAL)
             return;
-        others.sort([](WorldObject* a, WorldObject* b) { return a->ToUnit()->GetHealthPct() < b->ToUnit()->GetHealthPct(); });
-        if (others.size() > SYNCHRONIZE_EXTRA_ALLIES)
-            others.resize(SYNCHRONIZE_EXTRA_ALLIES);
+        AscensionSmartHeal::SelectTargets(others, SYNCHRONIZE_EXTRA_ALLIES);
         targets.splice(targets.end(), others);
     }
 

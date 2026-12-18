@@ -1,4 +1,5 @@
 /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
+#include "AscensionSmartHeal.h"
 #include "AscensionTinker.h"
 #include "AscensionTinkerData.h"
 #include "CellImpl.h"
@@ -195,21 +196,7 @@ std::list<Unit*> Nearby(Unit* center, float range)
 }
 std::list<Unit*> Allies(Player* player, Unit* center, float range, uint32 count)
 {
-    auto result = Nearby(center, range);
-    if (center->IsAlive() && std::find(result.begin(), result.end(), center) == result.end())
-        result.push_back(center);
-    result.remove_if([player](Unit* unit)
-    {
-        return (unit != player && !player->IsInRaidWith(unit)) || !player->IsFriendlyTo(unit);
-    });
-    result.sort([](Unit* a, Unit* b)
-    {
-        return a->GetHealthPct() == b->GetHealthPct() ? a->GetGUID() < b->GetGUID()
-                                                   : a->GetHealthPct() < b->GetHealthPct();
-    });
-    if (count && result.size() > count)
-        result.resize(count);
-    return result;
+    return AscensionSmartHeal::CollectRaidAllies(player, center, range, count, false);
 }
 bool Chance(Player* player, uint32 id, uint32 cooldown)
 {

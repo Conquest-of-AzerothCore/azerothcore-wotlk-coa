@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "name": "The Demon Scarred Cloak (quest 770) keeps one cloak on accept/abandon and consumes item 4854 on turn-in (#14916)",
+  "contract": [
+    "#14916: Quest 770 (The Demon Scarred Cloak) set StartItem = 4854 with RequiredItemId1 = 0, and",
+    "item_template 4854 had maxcount = 0 instead of WotLK maxcount = 1. Together those spawned a",
+    "duplicate cloak or dropped item 4854 on item-accept, and Player::RewardQuest never consumed",
+    "item 4854 on turn-in. Setting item_template 4854 maxcount = 1 and quest_template 770",
+    "RequiredItemId1 = 4854, RequiredItemCount1 = 1 keeps one cloak across item-accept and",
+    "abandon, and consumes item 4854 when rewarding quest 770."
+  ],
+  "timeout_ms": 60000,
+  "players": [
+    {"id": "p", "race": 6, "class": 1, "level": 12}
+  ],
+  "steps": [
+    {"action": "wait", "label": "Let login hooks settle", "ms": 2000},
+    {"action": "add_item", "actor": "p", "item": 4854, "count": 1},
+    {"action": "assert", "label": "SETUP: carries one Demon Scarred Cloak 4854", "actor": "p",
+     "metric": "item_count", "item": 4854, "equals": 1},
+    {"action": "client_packet", "label": "Accept quest 770 from Demon Scarred Cloak 4854", "actor": "p",
+     "opcode": 393, "consumed": false, "fields": [{"item_guid": 4854}, {"u32": 770}, {"u32": 0}]},
+    {"action": "wait", "ms": 200},
+    {"action": "assert", "label": "Quest 770 is complete on item-accept", "actor": "p",
+     "metric": "quest_status", "quest": 770, "equals": 1},
+    {"action": "assert", "label": "DISCRIMINATING (#14916): item-accept does not duplicate or destroy cloak 4854", "actor": "p",
+     "metric": "item_count", "item": 4854, "equals": 1},
+    {"action": "quest_abandon", "actor": "p", "quest": 770},
+    {"action": "assert", "label": "Quest 770 is cleared after abandon", "actor": "p",
+     "metric": "quest_status", "quest": 770, "equals": 0},
+    {"action": "assert", "label": "DISCRIMINATING (#14916): abandon preserves Demon Scarred Cloak 4854", "actor": "p",
+     "metric": "item_count", "item": 4854, "equals": 1},
+    {"action": "client_packet", "label": "Re-accept quest 770 from Demon Scarred Cloak 4854", "actor": "p",
+     "opcode": 393, "consumed": false, "fields": [{"item_guid": 4854}, {"u32": 770}, {"u32": 0}]},
+    {"action": "wait", "ms": 200},
+    {"action": "assert", "label": "Quest 770 is complete after re-accept", "actor": "p",
+     "metric": "quest_status", "quest": 770, "equals": 1},
+    {"action": "assert", "label": "Still carries exactly one Demon Scarred Cloak before turn-in", "actor": "p",
+     "metric": "item_count", "item": 4854, "equals": 1},
+    {"action": "reward_quest", "actor": "p", "quest": 770},
+    {"action": "assert", "label": "Quest 770 is rewarded", "actor": "p",
+     "metric": "quest_rewarded", "quest": 770, "equals": 1},
+    {"action": "assert", "label": "DISCRIMINATING (#14916): Demon Scarred Cloak 4854 is consumed on turn-in", "actor": "p",
+     "metric": "item_count", "item": 4854, "equals": 0}
+  ]
+}

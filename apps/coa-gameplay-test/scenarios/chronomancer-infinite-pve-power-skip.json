@@ -1,0 +1,105 @@
+{
+  "schema": 1,
+  "name": "Chronomancer Infinite: AscensionInheritsPowerScaling skips PvE Power double-dip on 801269 and 807570",
+  "contract": [
+    "Verifies AscensionInheritsPowerScaling = true on Shifting Chaos splash (801269) and Melt Reality copy (807570) inside Deadmines (map 36) at level 60 with Starfire +234 PvE Power gear (+234 * 5 bps = +11.7%, Chronomancer ADR 0049):",
+    "1) Direct unconfounded AscensionPvePower controls (script_spell_damage_dealt on base 1000): Anomaly Spike (503826) scales to 1117 (catching inactive PvePower at 1000), untouched Fatebreaker (504725) scales to 1117, while Shifting Chaos (801269) and Melt Reality copy (807570) stay at 1000.",
+    "2) End-to-end geared combat ratios in Deadmines: Shifting Chaos splash (801269) off geared Anomaly Spike (503826) stays in [0.190, 0.208] of geared Spike rather than double-scaling to ~22.34%.",
+    "3) End-to-end geared combat ratios in Deadmines: Melt Reality copy (807570) off geared Melt Reality (572835) tick #1 stays in [0.190, 0.208] of geared Melt tick rather than double-scaling to ~22.34%, while leaving mr_boss at 0 hits."
+  ],
+  "timeout_ms": 90000,
+  "location": { "map": 36, "x": -16.4, "y": -383.07, "z": 61.78, "o": 0, "ignore_access": true },
+  "players": [
+    {
+      "id": "mr_caster", "race": 1, "class": 22, "level": 60,
+      "spell_hit_rating": 10000
+    }
+  ],
+  "creatures": [
+    { "id": "mr_boss", "owner": "mr_caster", "entry": 36, "level": 60, "health": 5000000, "distance": 5, "stationary": true },
+    { "id": "mr_bystander", "owner": "mr_caster", "entry": 36, "level": 60, "health": 5000000, "distance": 8, "stationary": true }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let spawns settle", "ms": 3000 },
+    { "action": "learn", "actor": "mr_caster", "spell": 9078 },
+    { "action": "learn", "actor": "mr_caster", "spell": 572835 },
+    { "action": "learn", "actor": "mr_caster", "spell": 503826 },
+    { "action": "learn", "actor": "mr_caster", "spell": 706059 },
+    { "action": "set_aura", "actor": "mr_caster", "spell": 823764, "stacks": 1 },
+    { "action": "set_aura", "actor": "mr_caster", "spell": 984954, "stacks": 1, "effect": 0, "amount": -1000 },
+
+    { "action": "add_item", "actor": "mr_caster", "item": 24601 },
+    { "action": "add_item", "actor": "mr_caster", "item": 24603 },
+    { "action": "add_item", "actor": "mr_caster", "item": 24599 },
+    { "action": "add_item", "actor": "mr_caster", "item": 24597 },
+    { "action": "add_item", "actor": "mr_caster", "item": 24602 },
+    { "action": "add_item", "actor": "mr_caster", "item": 24598 },
+    { "action": "add_item", "actor": "mr_caster", "item": 24604 },
+    { "action": "add_item", "actor": "mr_caster", "item": 24600 },
+    { "action": "equip", "actor": "mr_caster", "item": 24601, "slot": 0 },
+    { "action": "equip", "actor": "mr_caster", "item": 24603, "slot": 2 },
+    { "action": "equip", "actor": "mr_caster", "item": 24599, "slot": 4 },
+    { "action": "equip", "actor": "mr_caster", "item": 24597, "slot": 5 },
+    { "action": "equip", "actor": "mr_caster", "item": 24602, "slot": 6 },
+    { "action": "equip", "actor": "mr_caster", "item": 24598, "slot": 7 },
+    { "action": "equip", "actor": "mr_caster", "item": 24604, "slot": 8 },
+    { "action": "equip", "actor": "mr_caster", "item": 24600, "slot": 9 },
+    { "action": "wait", "ms": 500 },
+
+    {
+      "action": "assert", "label": "CONTROL: +234 PvE Power scales base Anomaly Spike 503826 once to 1117",
+      "actor": "mr_caster", "metric": "script_spell_damage_dealt", "target": "mr_boss", "spell": 503826, "equals": 1117
+    },
+    {
+      "action": "assert", "label": "DISCRIMINATING: Shifting Chaos 801269 carries AscensionInheritsPowerScaling and skips PvE Power",
+      "actor": "mr_caster", "metric": "script_spell_damage_dealt", "target": "mr_boss", "spell": 801269, "equals": 1000
+    },
+    {
+      "action": "assert", "label": "DISCRIMINATING: Melt Reality copy 807570 carries AscensionInheritsPowerScaling and skips PvE Power",
+      "actor": "mr_caster", "metric": "script_spell_damage_dealt", "target": "mr_boss", "spell": 807570, "equals": 1000
+    },
+    {
+      "action": "assert", "label": "NEGATIVE CONTROL: untouched Fatebreaker 504725 remains scaled to 1117",
+      "actor": "mr_caster", "metric": "script_spell_damage_dealt", "target": "mr_boss", "spell": 504725, "equals": 1117
+    },
+
+    { "action": "cast", "label": "Geared Chronomancer casts Anomaly Spike to verify end-to-end 801269 ratio", "actor": "mr_caster", "spell": 503826, "target": "mr_boss", "ignore_gcd": true },
+    {
+      "action": "assert", "label": "SETUP: geared Anomaly Spike hit landed",
+      "actor": "mr_caster", "metric": "spell_damage_count", "spell": 503826, "target": "mr_boss", "equals": 1, "within_ms": 2000
+    },
+    { "action": "snapshot", "actor": "mr_caster", "metric": "spell_damage_total", "spell": 503826, "target": "mr_boss", "save_as": "geared_spike" },
+    {
+      "action": "assert", "label": "SETUP: Shifting Chaos splash hit bystander",
+      "actor": "mr_caster", "metric": "spell_damage_count", "spell": 801269, "target": "mr_bystander", "equals": 1, "within_ms": 1500
+    },
+    {
+      "action": "assert", "label": "DISCRIMINATING: geared Shifting Chaos stays 20% ([0.190, 0.208], rejecting 0.223 double-dip)",
+      "actor": "mr_caster", "metric": "spell_damage_total", "spell": 801269, "target": "mr_bystander", "ratio_to": "geared_spike", "min": 0.190, "max": 0.208
+    },
+
+    { "action": "cast", "label": "Geared Chronomancer applies Melt Reality on mr_boss", "actor": "mr_caster", "spell": 572835, "target": "mr_boss", "ignore_gcd": true },
+    {
+      "action": "assert", "label": "SETUP: geared Melt Reality tick #1 landed on mr_boss",
+      "actor": "mr_caster", "metric": "spell_damage_count", "spell": 572835, "target": "mr_boss", "periodic": true, "equals": 1, "within_ms": 8000
+    },
+    {
+      "action": "set_aura", "label": "Remove Melt Reality cleanly after tick #1",
+      "actor": "mr_caster", "target": "mr_boss", "caster": "mr_caster", "spell": 572835, "stacks": 0
+    },
+    { "action": "wait", "ms": 400 },
+    { "action": "snapshot", "actor": "mr_caster", "metric": "spell_damage_total", "spell": 572835, "target": "mr_boss", "periodic": true, "save_as": "geared_melt_tick" },
+    {
+      "action": "assert", "label": "SETUP: 1 copy landed on mr_bystander from geared Melt tick",
+      "actor": "mr_caster", "metric": "spell_damage_count", "spell": 807570, "target": "mr_bystander", "equals": 1, "within_ms": 1500
+    },
+    {
+      "action": "assert", "label": "DISCRIMINATING: geared Melt copy stays 20% ([0.190, 0.208], rejecting 0.223 double-dip)",
+      "actor": "mr_caster", "metric": "spell_damage_total", "spell": 807570, "target": "mr_bystander", "ratio_to": "geared_melt_tick", "min": 0.190, "max": 0.208
+    },
+    {
+      "action": "assert", "label": "Melt Reality copies never strike the Melt target mr_boss",
+      "actor": "mr_caster", "metric": "spell_damage_count", "spell": 807570, "target": "mr_boss", "equals": 0
+    }
+  ]
+}

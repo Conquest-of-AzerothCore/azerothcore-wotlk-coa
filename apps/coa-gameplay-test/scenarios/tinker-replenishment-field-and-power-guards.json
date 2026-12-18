@@ -1,0 +1,303 @@
+{
+  "schema": 1,
+  "name": "Tinker Replenishment Field 560765 drops its 50-Energy tick and Beacon/Battery respect CanReceivePowerFromSpell",
+  "contract": [
+    "Part 1: Beacon Replenishment 560765 has Spell.dbc Effect[0..1] SPELL_AURA_PERIODIC_ENERGIZE for +50 Energy / +5 RP",
+    "every 2500 ms. ApplyReplenishmentFieldAura converts it to SPELL_AURA_DUMMY with Amplitude 0 so keeping 560765",
+    "active past its 2500 ms DBC periodic interval cannot tick +50 Energy onto an Energy ally.",
+    "Part 2: Replenishment Beacon 500360 and Battery Recharge Station 506051 guard non-Mana energizes with",
+    "Unit::CanReceivePowerFromSpell, so a grouped pure-Mana Witch Doctor (class 13) gains Mana (561267)",
+    "and 0 Rage, Energy, or Runic Power (0 560751 / 570715)."
+  ],
+  "timeout_ms": 60000,
+  "players": [
+    {
+      "id": "tinker",
+      "race": 1,
+      "class": 28,
+      "level": 60,
+      "allow_regeneration": false
+    },
+    {
+      "id": "energy_ally",
+      "race": 1,
+      "class": 12,
+      "level": 60,
+      "allow_regeneration": false
+    },
+    {
+      "id": "mana_ally",
+      "race": 1,
+      "class": 13,
+      "level": 60,
+      "allow_regeneration": false
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let login settle",
+      "ms": 3000
+    },
+    {
+      "action": "group",
+      "actor": "tinker",
+      "target": "mana_ally"
+    },
+    {
+      "action": "set_power",
+      "actor": "energy_ally",
+      "power": 3,
+      "value": 0
+    },
+    {
+      "action": "cast",
+      "label": "Part 1: apply 560765 onto Energy ally",
+      "actor": "tinker",
+      "spell": 560765,
+      "target": "energy_ally",
+      "triggered": true
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: 560765 field aura is active",
+      "actor": "energy_ally",
+      "metric": "aura",
+      "spell": 560765,
+      "equals": 1,
+      "within_ms": 500
+    },
+    {
+      "action": "wait",
+      "label": "Wait past 2500 ms DBC periodic amplitude without resetting timer",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: 560765 field aura remained active across full 2500 ms interval",
+      "actor": "energy_ally",
+      "metric": "aura",
+      "spell": 560765,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: 560765 never fires a periodic Energy energize",
+      "actor": "tinker",
+      "target": "energy_ally",
+      "metric": "spell_energize_count",
+      "spell": 560765,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Energy ally remains at 0 Energy",
+      "actor": "energy_ally",
+      "metric": "power",
+      "power": 3,
+      "equals": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "mana_ally",
+      "power": 0,
+      "value": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "mana_ally",
+      "power": 1,
+      "value": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "mana_ally",
+      "power": 3,
+      "value": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "mana_ally",
+      "power": 6,
+      "value": 0
+    },
+    {
+      "action": "learn",
+      "actor": "tinker",
+      "spell": 560750
+    },
+    {
+      "action": "set_power",
+      "actor": "tinker",
+      "power": 0,
+      "value": 1700
+    },
+    {
+      "action": "cast",
+      "label": "Part 2a: summon Replenishment Beacon near grouped Witch Doctor",
+      "actor": "tinker",
+      "spell": 560750
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Replenishment Beacon creature 500360 spawned",
+      "actor": "tinker",
+      "metric": "owned_creature_count",
+      "entry": 500360,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "wait",
+      "label": "Wait past first 2500 ms pulse",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Beacon restored Mana 561267 to Witch Doctor",
+      "actor": "tinker",
+      "target": "mana_ally",
+      "metric": "spell_energize_count",
+      "spell": 561267,
+      "min": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Beacon did not energize non-Mana 560751 on Witch Doctor",
+      "actor": "tinker",
+      "target": "mana_ally",
+      "metric": "spell_energize_count",
+      "spell": 560751,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Witch Doctor stayed at 0 Rage",
+      "actor": "mana_ally",
+      "metric": "power",
+      "power": 1,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Witch Doctor stayed at 0 Energy",
+      "actor": "mana_ally",
+      "metric": "power",
+      "power": 3,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Witch Doctor stayed at 0 Runic Power",
+      "actor": "mana_ally",
+      "metric": "power",
+      "power": 6,
+      "equals": 0
+    },
+    {
+      "action": "learn",
+      "actor": "tinker",
+      "spell": 805308
+    },
+    {
+      "action": "set_power",
+      "actor": "tinker",
+      "power": 0,
+      "value": 1700
+    },
+    {
+      "action": "set_power",
+      "actor": "mana_ally",
+      "power": 0,
+      "value": 0
+    },
+    {
+      "action": "cast",
+      "label": "Part 2b: summon Battery Recharge Station",
+      "actor": "tinker",
+      "spell": 805308
+    },
+    {
+      "action": "wait",
+      "label": "Wait past 1500 ms Battery cast time",
+      "ms": 1800
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Battery Recharge Station 506051 spawned",
+      "actor": "tinker",
+      "metric": "owned_creature_count",
+      "entry": 506051,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "snapshot",
+      "actor": "tinker",
+      "target": "mana_ally",
+      "metric": "spell_energize_count",
+      "spell": 561267,
+      "save_as": "mana_before_battery"
+    },
+    {
+      "action": "gossip_hello",
+      "label": "Grouped Witch Doctor clicks Battery Recharge Station",
+      "actor": "mana_ally",
+      "entry": 506051
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Battery granted 570716 cooldown aura and 561267 Mana",
+      "actor": "mana_ally",
+      "metric": "aura",
+      "spell": 570716,
+      "equals": 1,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Battery energized Mana 561267 on Witch Doctor",
+      "actor": "tinker",
+      "target": "mana_ally",
+      "metric": "spell_energize_count",
+      "spell": 561267,
+      "relative_to": "mana_before_battery",
+      "equals": 1,
+      "within_ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Battery did not fire 570715 on Witch Doctor",
+      "actor": "tinker",
+      "target": "mana_ally",
+      "metric": "spell_energize_count",
+      "spell": 570715,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Witch Doctor stayed at 0 Rage after Battery",
+      "actor": "mana_ally",
+      "metric": "power",
+      "power": 1,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Witch Doctor stayed at 0 Energy after Battery",
+      "actor": "mana_ally",
+      "metric": "power",
+      "power": 3,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Witch Doctor stayed at 0 Runic Power after Battery",
+      "actor": "mana_ally",
+      "metric": "power",
+      "power": 6,
+      "equals": 0
+    }
+  ]
+}

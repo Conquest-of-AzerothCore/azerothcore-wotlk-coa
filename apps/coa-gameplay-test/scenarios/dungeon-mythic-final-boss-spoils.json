@@ -1,0 +1,269 @@
+{
+  "schema": 1,
+  "name": "Mythic final boss gives Dungeon Spoils (Mythic) outside the random Dungeon Finder",
+  "contract": "The boss that completes a Mythic vanilla dungeon outside Mythic+ gives every player in the instance a Mark of Triumph and Dungeon Spoils (Mythic) (1027965). A group queued for a random dungeon gets the spoils from the Dungeon Finder reward quest instead (lfg-random-classic-mythic-spoils), so only that group goes without them here. A player who walked in and a group queued for Deadmines Mythic (2696) itself both get them when Edwin VanCleef is credited. A player whose bags are full gets the Dungeon Spoils by mail instead of losing them; the Mark, a currency token, still goes to the currency tab.",
+  "timeout_ms": 120000,
+  "location": {
+    "map": 0,
+    "x": -8914.0,
+    "y": -133.0,
+    "z": 80.6
+  },
+  "players": [
+    {
+      "id": "walkin",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "lead",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "member",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "full",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "ascension_dungeon_difficulty_packet",
+      "actor": "walkin",
+      "value": 2
+    },
+    {
+      "action": "wait",
+      "ms": 250
+    },
+    {
+      "action": "teleport",
+      "actor": "walkin",
+      "map": 36,
+      "x": -16.4,
+      "y": -383.07,
+      "z": 61.78
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the walk-in player is in the Deadmines on Mythic",
+      "actor": "walkin",
+      "metric": "map_difficulty",
+      "equals": 2
+    },
+    {
+      "action": "encounter_credit",
+      "label": "Edwin VanCleef, final boss of the Deadmines, is credited",
+      "actor": "walkin",
+      "entry": 639
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the walk-in player gets Dungeon Spoils (Mythic) at the final boss",
+      "actor": "walkin",
+      "metric": "item_count",
+      "item": 1027965,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "the walk-in player gets the completion Mark of Triumph",
+      "actor": "walkin",
+      "metric": "item_count",
+      "item": 1414502,
+      "equals": 1
+    },
+    {
+      "action": "group",
+      "actor": "lead",
+      "target": "member"
+    },
+    {
+      "action": "ascension_dungeon_difficulty_packet",
+      "actor": "lead",
+      "value": 2
+    },
+    {
+      "action": "wait",
+      "ms": 250
+    },
+    {
+      "action": "lfg_dungeon",
+      "label": "The group is queued for Deadmines Mythic itself (2696), not for a random dungeon",
+      "actor": "lead",
+      "dungeon": 2696
+    },
+    {
+      "action": "lfg_teleport",
+      "actor": "lead"
+    },
+    {
+      "action": "lfg_teleport",
+      "actor": "member"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the leader enters the Deadmines",
+      "actor": "lead",
+      "metric": "map_id",
+      "equals": 36,
+      "within_ms": 15000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the member enters the Deadmines",
+      "actor": "member",
+      "metric": "map_id",
+      "equals": 36,
+      "within_ms": 15000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the group's Deadmines is Mythic",
+      "actor": "lead",
+      "metric": "map_difficulty",
+      "equals": 2
+    },
+    {
+      "action": "encounter_credit",
+      "label": "Edwin VanCleef is credited for the group",
+      "actor": "lead",
+      "entry": 639
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the Dungeon Finder marks the dungeon finished",
+      "actor": "lead",
+      "metric": "lfg_state",
+      "equals": 6,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: lead gets Dungeon Spoils (Mythic) for the specific queue",
+      "actor": "lead",
+      "metric": "item_count",
+      "item": 1027965,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "lead gets the completion Mark of Triumph",
+      "actor": "lead",
+      "metric": "item_count",
+      "item": 1414502,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: member gets Dungeon Spoils (Mythic) for the specific queue",
+      "actor": "member",
+      "metric": "item_count",
+      "item": 1027965,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "member gets the completion Mark of Triumph",
+      "actor": "member",
+      "metric": "item_count",
+      "item": 1414502,
+      "equals": 1
+    },
+    {
+      "action": "ascension_dungeon_difficulty_packet",
+      "actor": "full",
+      "value": 2
+    },
+    {
+      "action": "wait",
+      "ms": 250
+    },
+    {
+      "action": "teleport",
+      "actor": "full",
+      "map": 36,
+      "x": -16.4,
+      "y": -383.07,
+      "z": 61.78
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the player with full bags is in the Deadmines on Mythic",
+      "actor": "full",
+      "metric": "map_difficulty",
+      "equals": 2
+    },
+    {
+      "action": "fill_bags",
+      "actor": "full",
+      "slots": 1
+    },
+    {
+      "action": "add_item",
+      "label": "one more weapon takes the last free slot fill_bags leaves",
+      "actor": "full",
+      "item": 25
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the bags are full",
+      "actor": "full",
+      "metric": "free_inventory_slots",
+      "equals": 0
+    },
+    {
+      "action": "encounter_credit",
+      "label": "Edwin VanCleef is credited in the full-bags player's instance",
+      "actor": "full",
+      "entry": 639
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Dungeon Spoils (Mythic) that do not fit are mailed",
+      "actor": "full",
+      "metric": "mail_has_item",
+      "item": 1027965,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "the completion Mark of Triumph still arrives: it is a currency token and needs no bag slot",
+      "actor": "full",
+      "metric": "item_count",
+      "item": 1414502,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "nothing landed in the full bags",
+      "actor": "full",
+      "metric": "item_count",
+      "item": 1027965,
+      "equals": 0
+    }
+  ]
+}

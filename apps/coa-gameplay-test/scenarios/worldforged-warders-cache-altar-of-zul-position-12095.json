@@ -1,0 +1,112 @@
+{
+  "schema": 1,
+  "name": "Worldforged Warder's Cache stands on the Altar of Zul ziggurat floor (#12095)",
+  "contract": "#12095 reported the Warder's Cache pickup (gameobject entry 95902, guid 6941370) at the Altar of Zul on a slope. 2026_09_23_05 put it on the rounded realm-map pin at the ADT height (-330.2, -3384.5, 152.557), on a steep slope at the foot of the ziggurat, 33.7 yd from and 13 yd below where the realm object was seen. zzzz_rev_20261217_12095 moves it to that spot on the ziggurat floor (-311.57, -3412.53, 165.984). Expected: the cache stands there, flat on the floor, and opens with loot.",
+  "timeout_ms": 60000,
+  "location": {
+    "map": 0,
+    "x": -313.5,
+    "y": -3411.5,
+    "z": 166.1,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 1,
+      "level": 50
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the pickup is in the area",
+      "actor": "p",
+      "metric": "nearby_gameobject_count",
+      "entry": 95902,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the cache stands on the ziggurat floor instead of 33.7 yd away on the slope",
+      "actor": "p",
+      "metric": "spawn_distance",
+      "x": -311.57,
+      "y": -3412.53,
+      "z": 165.984,
+      "max": 0.3,
+      "guid": 6941370,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "assert",
+      "label": "it stands on the ground",
+      "actor": "p",
+      "metric": "spawn_ground_gap",
+      "min": -0.1,
+      "max": 0.4,
+      "guid": 6941370,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "assert",
+      "label": "no model surface lies just above it",
+      "actor": "p",
+      "metric": "spawn_headroom",
+      "min": 5,
+      "guid": 6941370,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "assert",
+      "label": "it is not under water",
+      "actor": "p",
+      "metric": "spawn_submerged",
+      "equals": 0,
+      "guid": 6941370,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 642,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "p",
+      "spell": 3365,
+      "target_gameobject": 95902
+    },
+    {
+      "action": "wait",
+      "ms": 5500
+    },
+    {
+      "action": "assert",
+      "label": "the pickup is within reach and opens",
+      "actor": "p",
+      "metric": "cast_failure",
+      "spell": 3365,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "its loot is shown",
+      "actor": "p",
+      "metric": "loot_count",
+      "min": 1,
+      "within_ms": 3000
+    }
+  ]
+}

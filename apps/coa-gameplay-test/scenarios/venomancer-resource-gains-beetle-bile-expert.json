@@ -1,0 +1,691 @@
+{
+  "schema": 1,
+  "name": "Venomancer Beetle Form Rage, Bile Eruption Energy gate and Venomancy Expert interrupt gain",
+  "contract": [
+    "Beetle Form 804288 (aura 231 on physical hits taken, triggers Rage Generation 804099 with 100, 1000 ms ICD) is",
+    "the Rage helper the server holds in Beetle Form 803183. Arm 1 verifies four properties against striker",
+    "hits: (a) a non-physical magic hit (Light of the Naaru 41394) yields 0 804099 procs; (b) a physical hit",
+    "(32247) yields 100 internal Rage via 804099; (c) a second physical hit within 1000 ms is blocked by the 1 s",
+    "ICD while one after >= 1100 ms procs again; (d) a physical hit fully absorbed by Power Word: Shield 48066",
+    "still yields 100 internal Rage via 804099.",
+    "Arm 2: Bile Eruption 500230 'Triggering a Venom now has a 25% chance to generate you 5 Energy': outside an",
+    "Energy form the caster cannot receive Energy, so 16 Debilitating Venom 805895 casts give no 525041 energize.",
+    "Arm 3: Venomancy Expert 706027 Effect[1] triggers 707393 (15 Rage / 15 Energy) on a successful interrupt.",
+    "In Beetle Form, Nullifying Toxin 805096 interrupts the dummy's Evocation 12051 and energizes 150 internal Rage."
+  ],
+  "timeout_ms": 120000,
+  "players": [
+    {
+      "id": "caster",
+      "race": 1,
+      "class": 29,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000,
+      "allow_regeneration": false
+    }
+  ],
+  "creatures": [
+    {
+      "id": "striker",
+      "owner": "caster",
+      "entry": 36,
+      "level": 60,
+      "health": 1000000,
+      "distance": 3.0,
+      "reaction": 0,
+      "melee_hit_bonus": 100,
+      "spell_hit_bonus": 100,
+      "stationary": true,
+      "min_level_armor": true
+    },
+    {
+      "id": "dummy",
+      "owner": "caster",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "distance": 3,
+      "stationary": true,
+      "min_level_armor": true
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let spawn AI settle",
+      "ms": 5000
+    },
+    {
+      "action": "add_item",
+      "actor": "caster",
+      "item": 2533
+    },
+    {
+      "action": "equip",
+      "actor": "caster",
+      "item": 2533,
+      "slot": 15
+    },
+    {
+      "action": "set_health",
+      "actor": "caster",
+      "value": 10000,
+      "maximum": 10000
+    },
+    {
+      "action": "set_aura",
+      "label": "Arm 1: Beetle Form",
+      "actor": "caster",
+      "spell": 803183,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Beetle Form holds its Rage helper 804288",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 804288,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "set_combat_avoidance",
+      "label": "SETUP: disable dodge and parry so striker physical hits land deterministically",
+      "actor": "caster",
+      "dodge": 0,
+      "parry": 0
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 1,
+      "value": 0
+    },
+    {
+      "action": "set_health",
+      "actor": "caster",
+      "value": 100000,
+      "maximum": 100000
+    },
+    {
+      "action": "cast",
+      "label": "Arm 1a: non-physical Holy magic hit does not proc 804099",
+      "actor": "striker",
+      "spell": 41394,
+      "target": "caster",
+      "triggered": false
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Holy spell 41394 landed on caster",
+      "actor": "caster",
+      "caster": "striker",
+      "target": "caster",
+      "metric": "spell_damage_total",
+      "spell": 41394,
+      "min": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Holy spell hit grants 0 804099 procs",
+      "actor": "caster",
+      "metric": "spell_energize_count",
+      "spell": 804099,
+      "power": 1,
+      "equals": 0
+    },
+    {
+      "action": "cast",
+      "label": "Arm 1b: physical hit 32247 hits caster (proc #1)",
+      "actor": "striker",
+      "spell": 32247,
+      "target": "caster",
+      "triggered": false
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: physical hit in Beetle Form yields 804099 proc #1",
+      "actor": "caster",
+      "metric": "spell_energize_count",
+      "spell": 804099,
+      "power": 1,
+      "equals": 1,
+      "within_ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: proc #1 yields 100 internal Rage",
+      "actor": "caster",
+      "metric": "spell_energize_total",
+      "spell": 804099,
+      "power": 1,
+      "equals": 100
+    },
+    {
+      "action": "wait",
+      "ms": 300
+    },
+    {
+      "action": "cast",
+      "label": "Arm 1c: physical hit 32247 inside 1000 ms ICD",
+      "actor": "striker",
+      "spell": 32247,
+      "target": "caster",
+      "triggered": false
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: second physical hit 32247 landed on caster inside ICD",
+      "actor": "caster",
+      "caster": "striker",
+      "target": "caster",
+      "metric": "spell_damage_count",
+      "spell": 32247,
+      "equals": 2
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: second physical hit inside 1 s ICD yields 0 extra procs",
+      "actor": "caster",
+      "metric": "spell_energize_count",
+      "spell": 804099,
+      "power": 1,
+      "equals": 1
+    },
+    {
+      "action": "wait",
+      "label": "Let 1000 ms ICD expire",
+      "ms": 800
+    },
+    {
+      "action": "cast",
+      "label": "Arm 1d: physical hit 32247 after ICD expires (proc #2)",
+      "actor": "striker",
+      "spell": 32247,
+      "target": "caster",
+      "triggered": false
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: physical hit after 1 s ICD yields proc #2",
+      "actor": "caster",
+      "metric": "spell_energize_count",
+      "spell": 804099,
+      "power": 1,
+      "equals": 2,
+      "within_ms": 500
+    },
+    {
+      "action": "wait",
+      "label": "Let 1000 ms ICD expire before absorb arm",
+      "ms": 1200
+    },
+    {
+      "action": "set_health",
+      "actor": "caster",
+      "value": 100000,
+      "maximum": 100000
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "health",
+      "save_as": "caster_before_absorb"
+    },
+    {
+      "action": "set_aura",
+      "label": "Arm 1e: shield caster with Power Word: Shield 48066",
+      "actor": "caster",
+      "spell": 48066,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "label": "Physical hit 32247 into absorb shield (proc #3)",
+      "actor": "striker",
+      "spell": 32247,
+      "target": "caster",
+      "triggered": false
+    },
+    {
+      "action": "wait",
+      "ms": 400
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: absorb shield swallowed the physical hit completely",
+      "actor": "caster",
+      "metric": "health",
+      "relative_to": "caster_before_absorb",
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: fully absorbed physical hit still triggers 804099 proc #3",
+      "actor": "caster",
+      "metric": "spell_energize_count",
+      "spell": 804099,
+      "power": 1,
+      "equals": 3
+    },
+    {
+      "action": "assert",
+      "label": "Three Beetle Form procs generate exactly 300 internal Rage",
+      "actor": "caster",
+      "metric": "spell_energize_total",
+      "spell": 804099,
+      "power": 1,
+      "equals": 300
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 48066,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "label": "Leave Beetle Form",
+      "actor": "caster",
+      "spell": 803183,
+      "stacks": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Beetle Form is gone",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803183,
+      "equals": 0,
+      "within_ms": 1000
+    },
+    {
+      "action": "learn",
+      "label": "Arm 2: Bile Eruption outside the Energy form",
+      "actor": "caster",
+      "spell": 500230
+    },
+    {
+      "action": "learn",
+      "actor": "caster",
+      "spell": 805895
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 805895
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 805895,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 805895
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 805895,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 805895
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 805895,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 805895
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 805895,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 805895
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 805895,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 805895
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 805895,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 805895
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 805895,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 805895
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 805895,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 805895
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 805895,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 805895
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 805895,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 805895
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 805895,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 805895
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 805895,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 805895
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 805895,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 805895
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 805895,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 805895
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 805895,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 805895
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 805895,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the venoms were cast",
+      "actor": "caster",
+      "metric": "spell_cast_count",
+      "spell": 805895,
+      "min": 12
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Bile Eruption grants no Energy outside an Energy form",
+      "actor": "caster",
+      "metric": "spell_energize_count",
+      "spell": 525041,
+      "equals": 0
+    },
+    {
+      "action": "learn",
+      "label": "Arm 3: Venomancy Expert on a successful interrupt",
+      "actor": "caster",
+      "spell": 706027
+    },
+    {
+      "action": "learn",
+      "actor": "caster",
+      "spell": 805096
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Venomancy Expert is active",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 706027,
+      "equals": 1,
+      "within_ms": 1000
+    },
+    {
+      "action": "set_aura",
+      "label": "Enter Beetle Form so Venomancy Expert Rage energize applies",
+      "actor": "caster",
+      "spell": 803183,
+      "stacks": 1
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 1,
+      "value": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 803184,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "dummy",
+      "spell": 12051
+    },
+    {
+      "action": "wait",
+      "label": "Let the channel start",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the dummy channels",
+      "actor": "dummy",
+      "metric": "casting",
+      "equals": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 805096
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 805096,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Nullifying Toxin interrupts the channel",
+      "actor": "dummy",
+      "metric": "casting",
+      "equals": 0,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the interrupt triggers Venomancy Expert 707393",
+      "actor": "caster",
+      "metric": "spell_cast_count",
+      "spell": 707393,
+      "equals": 1,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Venomancy Expert energizes 150 internal Rage in Beetle Form",
+      "actor": "caster",
+      "metric": "spell_energize_total",
+      "spell": 707393,
+      "power": 1,
+      "equals": 150,
+      "within_ms": 1000
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "name": "Level 20 capital quest spills 25% reputation to sibling capitals (#7301)",
+  "contract": [
+    "#7301 (owner decision B): ClassicPlusReputation previously listed the 10 playable capital factions with",
+    "empty spillover targets up to level 60, blocking WotLK's reputation_spillover_template at levels 1-60.",
+    "Removing the 10 empty capital rows lets individual capital quests fall through to reputation_spillover_template.",
+    "A level 20 Dwarf Warrior (no Human Diplomacy racial) turning in Deliver Thomas' Report (quest 39,",
+    "RewardFactionID1 = 72 Stormwind) gains 150 Stormwind reputation and bounded 25% spillover (37-39) to",
+    "Ironforge (47), Gnomeregan Exiles (54), Darnassus (69), and Exodar (930)."
+  ],
+  "timeout_ms": 60000,
+  "players": [
+    {"id": "p", "race": 3, "class": 1, "level": 20}
+  ],
+  "steps": [
+    {"action": "wait", "label": "Let login hooks settle", "ms": 2000},
+    {"action": "set_reputation", "actor": "p", "id": 72, "value": 0},
+    {"action": "set_reputation", "actor": "p", "id": 47, "value": 0},
+    {"action": "set_reputation", "actor": "p", "id": 54, "value": 0},
+    {"action": "set_reputation", "actor": "p", "id": 69, "value": 0},
+    {"action": "set_reputation", "actor": "p", "id": 930, "value": 0},
+    {"action": "prepare_quest", "actor": "p", "quest": 39},
+    {"action": "reward_quest", "actor": "p", "quest": 39},
+    {"action": "assert", "label": "Stormwind receives 150 reputation from quest 39", "actor": "p",
+     "metric": "reputation", "id": 72, "equals": 150},
+    {"action": "assert", "label": "DISCRIMINATING (#7301): Ironforge receives 25% spillover (37-39)", "actor": "p",
+     "metric": "reputation", "id": 47, "min": 37, "max": 39},
+    {"action": "assert", "label": "DISCRIMINATING (#7301): Gnomeregan Exiles receives 25% spillover (37-39)", "actor": "p",
+     "metric": "reputation", "id": 54, "min": 37, "max": 39},
+    {"action": "assert", "label": "DISCRIMINATING (#7301): Darnassus receives 25% spillover (37-39)", "actor": "p",
+     "metric": "reputation", "id": 69, "min": 37, "max": 39},
+    {"action": "assert", "label": "DISCRIMINATING (#7301): Exodar receives 25% spillover (37-39)", "actor": "p",
+     "metric": "reputation", "id": 930, "min": 37, "max": 39}
+  ]
+}

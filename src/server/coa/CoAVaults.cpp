@@ -2,6 +2,7 @@
  * Copyright (C) 2016+ AzerothCore <www.azerothcore.org>, released under GNU AGPL v3 license: https://github.com/azerothcore/azerothcore-wotlk/blob/master/LICENSE-AGPL3
  */
 
+#include "AscensionDungeonRelease.h"
 #include "CoAOtherSideDamage.h"
 #include "Containers.h"
 #include "Creature.h"
@@ -402,6 +403,10 @@ uint32 GateBoss(uint32 gateEntry)
     }
 }
 
+Position const EchoCheckpoint(-6776.3677f, -5805.9707f, 169.51845f, 3.1036868f);
+Position const DarkandleCheckpoint(-6547.042f, -5957.5464f, 142.51057f, 6.096842f);
+Position const DeceiverCheckpoint(-6658.4126f, -6073.8193f, 165.29485f, 4.6838846f);
+
 struct go_coa_vaults_jail_door : public GameObjectAI
 {
     explicit go_coa_vaults_jail_door(GameObject* go) : GameObjectAI(go) { }
@@ -543,6 +548,7 @@ struct boss_coa_vaults_echo : public ScriptedAI
     void JustDied(Unit*) override
     {
         Talk(SAY_DEATH);
+        CoASetDungeonReleaseStart(me->GetMap(), EchoCheckpoint);
         _summons.DespawnAll();
     }
 
@@ -873,6 +879,7 @@ struct boss_coa_vaults_darkandle : public ScriptedAI
     void JustDied(Unit*) override
     {
         Talk(SAY_DEATH);
+        CoASetDungeonReleaseStart(me->GetMap(), DarkandleCheckpoint);
         _summons.DespawnAll();
         me->RemoveAllDynObjects();
     }
@@ -1201,6 +1208,7 @@ struct boss_coa_vaults_deceiver : public ScriptedAI
     void JustDied(Unit*) override
     {
         Talk(SAY_DEATH);
+        CoASetDungeonReleaseStart(me->GetMap(), DeceiverCheckpoint);
         _summons.DespawnAll();
     }
 

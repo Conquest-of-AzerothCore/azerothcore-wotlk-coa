@@ -1,0 +1,122 @@
+{
+  "schema": 1,
+  "name": "Firefall ranks 8 and 9 generate 10 Heat per damaging hit like the lower ranks",
+  "contract": [
+    "Firefall builds Heat 807389, 10 stacks per successful damaging hit (server gain rule). The rule stopped at rank 7",
+    "572890; ranks 8 572891 and 9 572161 carry the same effects (Spell.dbc diff) and generated no Heat. A level 80",
+    "Pyromancer casts each top rank at a dummy from 0 Heat: each hit leaves 10 Heat."
+  ],
+  "timeout_ms": 60000,
+  "players": [
+    {
+      "id": "pyro",
+      "race": 1,
+      "class": 24,
+      "level": 80,
+      "spell_hit_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "dummy",
+      "owner": "pyro",
+      "entry": 36,
+      "level": 80,
+      "health": 50000000,
+      "distance": 8,
+      "stationary": true,
+      "min_level_armor": true
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let spawn AI settle",
+      "ms": 5000
+    },
+    {
+      "action": "learn",
+      "actor": "pyro",
+      "spell": 572891
+    },
+    {
+      "action": "learn",
+      "actor": "pyro",
+      "spell": 572161
+    },
+    {
+      "action": "set_power",
+      "actor": "pyro",
+      "power": 0,
+      "value": 2000
+    },
+    {
+      "action": "set_aura",
+      "actor": "pyro",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "cast",
+      "actor": "pyro",
+      "spell": 572891,
+      "target": "dummy"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Firefall rank 8 hits once",
+      "actor": "pyro",
+      "metric": "spell_damage_count",
+      "spell": 572891,
+      "target": "dummy",
+      "equals": 1,
+      "within_ms": 6000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: rank 8 generates 10 Heat",
+      "actor": "pyro",
+      "metric": "aura_stacks",
+      "spell": 807389,
+      "equals": 10,
+      "within_ms": 1000
+    },
+    {
+      "action": "set_aura",
+      "actor": "pyro",
+      "spell": 807389,
+      "stacks": 0
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "pyro",
+      "spell": 572161
+    },
+    {
+      "action": "cast",
+      "actor": "pyro",
+      "spell": 572161,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Firefall rank 9 hits once",
+      "actor": "pyro",
+      "metric": "spell_damage_count",
+      "spell": 572161,
+      "target": "dummy",
+      "equals": 1,
+      "within_ms": 6000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: rank 9 generates 10 Heat",
+      "actor": "pyro",
+      "metric": "aura_stacks",
+      "spell": 807389,
+      "equals": 10,
+      "within_ms": 1000
+    }
+  ]
+}

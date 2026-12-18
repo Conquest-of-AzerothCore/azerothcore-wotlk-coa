@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "name": "High-Risk refinery: the Chosen of Arkkoran casts Waterbolt and Water Nova",
+  "contract": "Ascension footage shows both Chosen of Arkkoran (918578) casting Waterbolt with the frostbolt icon and Water Nova with the blue flame ring icon. Waterbolt 993918 and Water Nova 993920 match these icons and the mana of 598 and 122 that the guard loses per cast. The guard casts two Waterbolts and then one Water Nova, without a pause, so exactly two Waterbolts lie between two Water Novas. Water Nova leaves its damaging pool on the player.",
+  "timeout_ms": 150000,
+  "players": [
+    { "id": "p", "race": 1, "class": 1, "level": 60 }
+  ],
+  "steps": [
+    { "action": "wait", "ms": 1000 },
+    { "action": "set_health", "actor": "p", "value": 5000000, "maximum": 5000000 },
+    { "action": "teleport", "actor": "p", "map": 1, "x": 4115.64, "y": -6932.93, "z": 1.95 },
+    { "action": "wait", "ms": 1500 },
+    { "action": "set_phase", "label": "Join world phase 1, where the guards are spawned", "actor": "p", "value": 1 },
+    { "action": "wait", "ms": 1000 },
+    { "action": "bind_nearby", "actor": "p", "as": "chosen", "entry": 918578, "radius": 20 },
+    { "action": "creature_attack", "label": "The guard fights the player", "actor": "chosen", "target": "p" },
+    { "action": "assert", "label": "The guard casts Waterbolt", "actor": "chosen", "metric": "spell_cast_count", "spell": 993918, "min": 2, "within_ms": 20000 },
+    { "action": "assert", "label": "The guard casts Water Nova", "actor": "chosen", "metric": "spell_cast_count", "spell": 993920, "min": 1, "within_ms": 30000 },
+    { "action": "snapshot", "actor": "chosen", "metric": "spell_cast_count", "spell": 993918, "save_as": "bolts_at_first" },
+    { "action": "assert", "label": "The guard casts a second Water Nova", "actor": "chosen", "metric": "spell_cast_count", "spell": 993920, "min": 2, "within_ms": 20000 },
+    { "action": "assert", "label": "The guard casts exactly two Waterbolts between two Water Nova casts", "actor": "chosen", "metric": "spell_cast_count", "spell": 993918, "relative_to": "bolts_at_first", "equals": 2 },
+    { "action": "assert", "label": "Waterbolt damages the player", "actor": "p", "metric": "spell_damage_count", "spell": 993918, "caster": "chosen", "target": "p", "min": 1, "within_ms": 15000 },
+    { "action": "assert", "label": "The Water Nova pool affects the player", "actor": "p", "metric": "aura_stacks", "spell": 993920, "min": 1, "within_ms": 30000 }
+  ]
+}

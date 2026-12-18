@@ -58,6 +58,49 @@ inline bool isNasty(uint8 c)
     return false;
 }
 
+// Text checks of a non-addon chat message: cut at the first newline, reject control characters, collapse spaces
+// (ChatFakeMessagePreventing) and validate hyperlinks (may kick). Returns false if the message must be dropped.
+bool WorldSession::ValidateChatMessage(std::string& msg)
+{
+    // cut at the first newline or carriage return
+    std::string::size_type pos = msg.find_first_of("\n\r");
+
+    if (pos == 0)
+        return false;
+    else if (pos != std::string::npos)
+        msg.erase(pos);
+
+    // abort on any sort of nasty character
+    for (uint8 c : msg)
+    {
+        if (isNasty(c))
+        {
+            LOG_ERROR("network", "Player {} {} sent a message containing invalid character {} - blocked",
+                GetPlayer()->GetName(), GetPlayer()->GetGUID().ToString(), uint8(c));
+            return false;
+        }
+    }
+
+    // collapse multiple spaces into one
+    if (sWorld->getBoolConfig(CONFIG_CHAT_FAKE_MESSAGE_PREVENTING))
+    {
+        auto end = std::unique(msg.begin(), msg.end(), [](char c1, char c2) { return (c1 == ' ') && (c2 == ' '); });
+        msg.erase(end, msg.end());
+    }
+
+    // mod_playerbots: its commands carry "Hfound:" links that the hyperlink validation rejects. Only skip the
+    // validation when the module is built, so servers without it keep validating every message.
+#ifdef MOD_PLAYERBOTS
+    bool const playerbotsHyperlink = msg.find("Hfound:") != std::string::npos;
+#else
+    bool const playerbotsHyperlink = false;
+#endif
+    if (!playerbotsHyperlink && !ValidateHyperlinksAndMaybeKick(msg))
+        return false;
+
+    return true;
+}
+
 void WorldSession::HandleMessagechatOpcode(WorldPacket& recvData)
 {
     uint32 type;
@@ -319,47 +362,9 @@ void WorldSession::HandleMessagechatOpcode(WorldPacket& recvData)
     // do message validity checks
     if (lang != LANG_ADDON)
     {
-        // cut at the first newline or carriage return
-        std::string::size_type pos = msg.find_first_of("\n\r");
-
-        if (pos == 0)
-        {
-            return;
-        }
-        else if (pos != std::string::npos)
-        {
-            msg.erase(pos);
-        }
-
-        // abort on any sort of nasty character
-        for (uint8 c : msg)
-        {
-            if (isNasty(c))
-            {
-                LOG_ERROR("network", "Player {} {} sent a message containing invalid character {} - blocked", GetPlayer()->GetName(),
-                    GetPlayer()->GetGUID().ToString(), uint8(c));
-                return;
-            }
-        }
-
-        // collapse multiple spaces into one
-        if (sWorld->getBoolConfig(CONFIG_CHAT_FAKE_MESSAGE_PREVENTING))
-        {
-            auto end = std::unique(msg.begin(), msg.end(), [](char c1, char c2) { return (c1 == ' ') && (c2 == ' '); });
-            msg.erase(end, msg.end());
-        }
-
-        // mod_playerbots: its commands carry "Hfound:" links that the hyperlink validation rejects. Only skip the
-        // validation when the module is built, so servers without it keep validating every message.
-#ifdef MOD_PLAYERBOTS
-        bool const playerbotsHyperlink = msg.find("Hfound:") != std::string::npos;
-#else
-        bool const playerbotsHyperlink = false;
-#endif
-        if (!playerbotsHyperlink && !ValidateHyperlinksAndMaybeKick(msg))
+        if (!ValidateChatMessage(msg))
             return;
     }
-
     else
     {
         ++_addonMessageReceiveCount;

@@ -20402,7 +20402,7 @@
     },
     {
       "spell": 503484,
-      "name": "Rotclaw (generates Rage via 805352)",
+      "name": "Rotclaw (generates Rage via 522124)",
       "kind": "metric_delta",
       "variant": "rage",
       "label_suffix": "rage",
@@ -20412,17 +20412,17 @@
       "cast_in_before": false,
       "metric": "spell_energize_total",
       "fields": {
-        "spell": 805352,
+        "spell": 522124,
         "power": 1
       },
       "before_expected": 0,
-      "expected": 50,
-      "after_at_least": 30,
-      "after_at_most": 70,
+      "expected": 115,
+      "after_at_least": 63,
+      "after_at_most": 167,
       "wait_ms": 500,
       "expire_ms": 500,
       "void_on_cast_failure": true,
-      "observe_source": "503484 hits trigger 805352 energize (AscensionBloodmageSecondary.cpp:327-331): Spell.dbc 805352 Effect[0] SPELL_EFFECT_ENERGIZE PowerType 1 (Rage), BasePoints 29 + DieSides 41 = 30..70 internal (3..7 displayed Rage). Reads 0 before and 30..70 after. Reference search 2026-11-26: coa-history 805352: 2479 SPELL_ENERGIZE events (min 5, max 9, mean 7.0) across 27 logs; coabuildhub 804197 states 'generating Rage'."
+      "observe_source": "503484 hits cast 522124 once per cast (AscensionBloodmageSecondary.cpp SPELL_ROTCLAW_ENERGIZE): Spell.dbc 522124 \"Energize +7-15 Rage\" Effect[0] SPELL_EFFECT_ENERGIZE PowerType 1 (Rage), BasePoints 62 + DieSides 105 = 63..167 internal (6..16 displayed Rage). Reads 0 before and 63..167 after. Reference search 2026-12-18: coa-history 522124: 2040 SPELL_ENERGIZE events (min 6, max 16, mean 11.0) across 20 logs; the live 805352 events (min 5, max 9) match Ravenous Strike's 51..91 internal, not the former Rotclaw 805352 range 30..70; coabuildhub 804197 states 'generating Rage'."
     },
     {
       "spell": 572551,

@@ -968,7 +968,10 @@ and `stable_result` is the code of the last `SMSG_STABLE_RESULT` they received (
 `instance_binds_listed` decodes the player's last `SMSG_QUERY_INSTANCE_BINDS_RESULT` (0x06FE): the number of
 binds it lists, only those on map `id` when given, or -1 when it carries another result than `_OK`.
 `loot_count` and `loot_entry` accept `quality` to select only unlooted items of that exact quality in the open
-loot window. `loot_required_level` and `loot_item_level` read those fields from the first matching item.
+loot window. `loot_count` also accepts `below_armor_class` (2 leather, 3 mail, 4 plate) to count only cloth,
+leather or mail body armor of a lower armor class, cloaks excluded, and `reference` to count only items of that
+`reference_loot_template` pool. `loot_required_level` and `loot_item_level` read those fields from the first
+matching item.
 These values inspect generated loot through the native item template, without changing it.
 
 `server_packets`, `server_packet_u8`, `server_packet_u32` and `server_packet_contains` accept `row` to capture
@@ -1191,6 +1194,8 @@ button. `client_placing_supersedes_for` counts the superseded notices adding tha
 such a spell on an empty button. `client_spell_rank_for` returns that number for the last row sent, or -1.
 `client_spell_caster_aura_for` returns the CasterAuraSpell of the last `SMSG_PATCH_SPELL` row sent for `spell`, or -1
 when none was sent; the client refuses a cast without that aura before the request reaches the server.
+`client_spell_field` returns Spell.dbc field `field` (0 to 135, the numeric fields before the name) of that last
+row, or -1 when none was sent.
 `client_removals_keeping_buttons_for` counts its removed notices ending in a zero byte, which Extensions.dll
 answers without clearing the spell's action buttons. `client_spell_row_restored` returns 1 when the last two
 `SMSG_PATCH_SPELL` rows for `spell` are the same row, first with `SPELL_ATTR0_DO_NOT_DISPLAY` and then without.
@@ -1492,6 +1497,8 @@ for that quest contains that text anywhere (title, log, tracker or completion st
 before one arrives.
 `quest_query_type` takes the same arguments and returns the quest type (`QuestInfoID`, 1 for Group) in the last quest
 query response for that quest, or -1 before one arrives.
+`quest_query_sort` takes the same arguments and returns the quest's zone or sort (`QuestSortID`; an AreaTable id, or a
+negative QuestSort id) in the last quest query response for that quest, or -1 before one arrives.
 
 `dungeon_difficulty_packet` takes a player `actor` and `value` (0, 1 or 2), sends the native dungeon
 selection packet through the packet hook and typed session handler, and does not bypass its group or

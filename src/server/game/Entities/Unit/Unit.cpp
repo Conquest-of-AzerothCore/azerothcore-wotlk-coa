@@ -23,6 +23,7 @@
 #include "ArenaSpectator.h"
 #include "AscensionBattlegroundCombat.h"
 #include "AscensionResilientConstitution.h"
+#include "AscensionSmartHeal.h"
 #include "AscensionTankStances.h"
 #include "Battlefield.h"
 #include "BattlefieldMgr.h"
@@ -1350,6 +1351,9 @@ uint32 Unit::DealDamage(Unit* attacker, Unit* victim, uint32 damage, CleanDamage
                 break;
         }
     }
+    else if (attacker && damagetype == SPELL_DIRECT_DAMAGE && spellProto && spellProto->Id == 75 &&
+             attacker != victim && attacker->HasActivePowerType(POWER_RAGE))
+        attacker->RewardRage(rage_damage, 0, true);
 
     if (!damage)
     {
@@ -1359,7 +1363,7 @@ uint32 Unit::DealDamage(Unit* attacker, Unit* victim, uint32 damage, CleanDamage
         // the absorbed amount, so a fully absorbed weapon swing has just been rewarded to the attacker
         // by the melee branch - with its weapon-speed factor - and paying again here doubled it. That
         // branch is also the one that decides what earns attacker rage at all, so rewarding here would
-        // additionally pay for fully absorbed spells and ranged attacks, which earn none.
+        // additionally pay for fully absorbed spells and non-Auto-Shot ranged attacks, which earn none.
         if (cleanDamage && cleanDamage->absorbed_damage && victim->HasActivePowerType(POWER_RAGE))
             victim->RewardRage(cleanDamage->absorbed_damage, 0, false);
 
@@ -7984,7 +7988,7 @@ void Unit::ProcSkillsAndAuras(Unit* actor, Unit* victim, uint32 procAttacker, ui
         }
         else if (healInfo && healInfo->GetHeal())
             spellTypeMask = PROC_SPELL_TYPE_HEAL;
-        else if (damageInfo && (damageInfo->GetDamage() || damageInfo->GetAbsorb()))
+        else if (damageInfo && (damageInfo->GetDamage() || damageInfo->GetAbsorb() || damageInfo->GetBlock()))
             spellTypeMask = PROC_SPELL_TYPE_DAMAGE;
         else if (procSpellInfo)
             spellTypeMask = PROC_SPELL_TYPE_NO_DMG_HEAL;
@@ -15821,7 +15825,7 @@ bool Unit::HandleAuraRaidProcFromChargeWithValue(AuraEffect* triggeredByAura)
 
                 if (!nearMembers.empty())
                 {
-                    nearMembers.sort(Acore::HealthPctOrderPred());
+                    AscensionSmartHeal::SelectUnits(nearMembers, 1, AscensionSmartHeal::TieBreak::Random, true);
                     if (Unit* target = nearMembers.front())
                     {
                         CastSpell(target, 41637 /*Dummy visual effect triggered by main spell cast*/, true);

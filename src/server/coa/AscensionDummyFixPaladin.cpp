@@ -2,6 +2,7 @@
 
 #include "AscensionDummyFixes.h"
 #include "AscensionDummySystemMelee.h"
+#include "AscensionSmartHeal.h"
 #include "CellImpl.h"
 #include "GridNotifiers.h"
 #include "GridNotifiersImpl.h"
@@ -71,10 +72,8 @@ void FilterInjuredAllies(std::list<WorldObject*>& targets, Unit* explicitTarget,
         Unit* unit = object->ToUnit();
         return !unit || unit == explicitTarget || !unit->IsAlive() || unit->IsFullHealth();
     });
-    targets.sort([](WorldObject* a, WorldObject* b) { return a->ToUnit()->GetHealthPct() < b->ToUnit()->GetHealthPct(); });
     std::size_t const extra = info->MaxAffectedTargets > 1 ? info->MaxAffectedTargets - 1 : 0;
-    if (targets.size() > extra)
-        targets.resize(extra);
+    AscensionSmartHeal::SelectTargets(targets, uint32(extra));
 }
 
 void BeaconTargetOnHit(Unit* caster, Unit* target, uint32 castId)

@@ -118,6 +118,10 @@ def checked_minion_cooldown_entry(entry: dict) -> dict:
                 or entry.get('observe_target') != TARGET:
             raise ValueError(f'Minion cooldown-delta trigger {aura} sets {{"spell", "source"}} auras on the dummy '
                              f'it casts its observed spell at')
+    if (proc_chance := entry.get('proc_chance')) is not None \
+            and (isinstance(proc_chance, bool) or not isinstance(proc_chance, (int, float))
+                 or not 0 < proc_chance <= 1):
+        raise ValueError(f'Minion cooldown-delta trigger {aura} proc_chance must lie in (0, 1], not {proc_chance!r}')
     return entry
 
 
@@ -129,6 +133,8 @@ def checked_cooldown_entry(entry: dict) -> dict:
                          f'the casts of a cast trigger')
     if trigger['action'] == MINION:
         return checked_minion_cooldown_entry(entry)
+    if entry.get('proc_chance') is not None:
+        raise ValueError(f'Cooldown-delta trigger {aura} only supports proc_chance on minion triggers')
     if trigger['action'] != CAST:
         raise ValueError(f'Cooldown-delta trigger {aura} must cast, not {trigger["action"]!r}')
     if trigger.get('target') not in TRIGGER_TARGETS:
@@ -1168,10 +1174,14 @@ def minion_cooldown_rule(entry: dict) -> str:
     if entry.get('observe_settle_ms'):
         held += (f'; each window starts {entry["observe_settle_ms"]} ms after the cast of {entry["observe_spell"]}, '
                  f'once what that cast raises has expired')
+    expected = f'{entry["expected_delta_ms"]:g} ms within 5%'
+    if (proc_chance := entry.get('proc_chance')) is not None:
+        expected = (f'{entry["expected_delta_ms"] * proc_chance:g} ms ({entry["expected_delta_ms"]:g} ms at '
+                    f'{proc_chance:g} proc chance) within 5% + 3.29 SE')
     return (f'cooldown_ms of {entry["observe_spell"]} read before and after a {entry["window_ms"]} ms window in which '
             f'the creature {trigger["entry"]} raised by {trigger["spell"]} attacks the dummy with the caster; the '
             f'drop less the elapsed time, summed over at least {TRIGGER_TRIALS} windows, per {entry["trial_metric"]} '
-            f'event in them, matches {entry["expected_delta_ms"]:g} ms within 5%, and is 0 per event in '
+            f'event in them, matches {expected}, and is 0 per event in '
             f'{BASELINE_ATTEMPTS} windows without the passive ("{entry["per_trigger_text"]}"){held}')
 
 
@@ -1280,6 +1290,8 @@ def minion_cooldown_scenario(class_file: dict, entry: dict, part: int = 0) -> tu
              'observe_metric': entry['observe_metric'], 'expected_delta_ms': entry['expected_delta_ms'],
              'trial_metric': entry['trial_metric'], 'window_ms': entry['window_ms'],
              'minion_auras': [dict(aura) for aura in entry.get('minion_auras', [])], 'measurements': labels}
+    if entry.get('proc_chance') is not None:
+        model['proc_chance'] = entry['proc_chance']
     label = cooldown_label(aura, entry['observe_spell']) if shares_cooldown_aura(class_file, entry) \
         else cooldown_label(aura)
     expectation = Expectation(label, COOLDOWN_CHECK, aura, aura, None, entry['trigger_text'],

@@ -86,6 +86,15 @@ class HealSumTests(unittest.TestCase):
         self.assertEqual(len(expectation.model['units']), 10)
         self.assertEqual(sum(step.get('action') == 'group' for step in raid['steps']), 9)
 
+    def test_caster_health_sets_caster_fixture_and_disables_regeneration(self):
+        wounded_entry = {**BOOMS_ENTRY, 'caster_health': [500, 50000]}
+        scenario, _ = scenario_of(wounded_entry)
+        run.validate(scenario)
+        self.assertIs(scenario['players'][0]['allow_regeneration'], False)
+        self.assertIn({'action': 'set_health', 'actor': CASTER, 'value': 500, 'maximum': 50000}, scenario['steps'])
+        with self.assertRaises(ValueError):
+            scenario_of({**BOOMS_ENTRY, 'caster_health': [50000, 50000]})
+
     def test_cap_judges_the_sum_and_the_control(self):
         _, [expectation] = scenario_of(BOOMS_ENTRY)
         units = expectation.model['units']

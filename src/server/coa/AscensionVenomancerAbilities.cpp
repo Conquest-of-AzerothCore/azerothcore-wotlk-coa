@@ -1,4 +1,5 @@
 /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
+#include "AscensionSmartHeal.h"
 #include "AscensionVenomancer.h"
 #include "AscensionVenomancerData.h"
 #include "Containers.h"
@@ -57,7 +58,8 @@ class venomancer_spells : public AllSpellScript
 public:
     venomancer_spells() : AllSpellScript("venomancer_spells",
         {ALLSPELLHOOK_ON_SPELL_CHECK_CAST,ALLSPELLHOOK_ON_BEFORE_EFFECTS,ALLSPELLHOOK_ON_CAST,
-         ALLSPELLHOOK_ON_CALCULATED_TARGET,ALLSPELLHOOK_ON_CRIT_CHANCE,ALLSPELLHOOK_ON_HIT_RESULT}) { }
+         ALLSPELLHOOK_ON_CALCULATED_TARGET,ALLSPELLHOOK_ON_CRIT_CHANCE,ALLSPELLHOOK_ON_HIT_RESULT,
+         ALLSPELLHOOK_ON_SUCCESSFUL_INTERRUPT}) { }
     void OnSpellCheckCast(Spell* spell, bool, SpellCastResult& result) override
     {
         Player* player = Owner(spell->GetCaster());
@@ -171,8 +173,8 @@ public:
         Player* player = Owner(caster);
         if (!player || caster != player)
             return;
-        if (Venom(info) && Chance(player,500230))
-            player->EnergizeBySpell(player,525041,5,POWER_ENERGY);
+        if (Venom(info) && player->CanReceivePowerFromSpell(POWER_ENERGY) && Chance(player,500230))
+            player->EnergizeBySpell(player,525041,Amount(525041),POWER_ENERGY);
         if (spell->IsTriggered())
             return;
         Finish(player,spell);
@@ -244,7 +246,8 @@ public:
         if (id == 706021)
         {
             Mana(player,CalculatePct(player->GetMaxPower(POWER_MANA),Amount(706022)));
-            for (Unit* ally : Allies(player,player,40))
+            for (Unit* ally : AscensionSmartHeal::CollectRaidAllies(player, player, 40, 0, false, nullptr,
+                AscensionSmartHeal::TieBreak::Deterministic, false))
                 ally->RemoveAurasDueToSpell(806454,player->GetGUID());
         }
         if (id == 800841 || id == 803183 || id == 804980 || id == 800912)
@@ -279,6 +282,17 @@ public:
         }
         if (info->Id == 805097 && spell->GetScriptValue(805097))
             ApplyVenoms(player,target);
+    }
+    void OnSpellSuccessfulInterrupt(Spell* spell, Unit*) override
+    {
+        if (!spell || spell->GetScriptValue(707393))
+            return;
+        Player* player = Owner(spell->GetCaster());
+        if (player && player == spell->GetCaster() && player->HasAura(706027))
+        {
+            spell->SetScriptValue(707393, 1);
+            Cast(player,player,707393);
+        }
     }
 };
 void InterruptPulledCast(Unit* target)

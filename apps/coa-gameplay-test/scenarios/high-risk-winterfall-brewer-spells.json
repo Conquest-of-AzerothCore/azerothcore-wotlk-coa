@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "name": "High-Risk refinery: the Winterfall Brewer casts Lightning Shield",
+  "contract": "Ascension footage shows the Winterfall Brewer (997440) with Lightning Shield: five balls of lightning, a 25 percent chance, 19 Nature damage and five minutes, which is spell 2100127. A Brewer fighting a player has the shield within 10 seconds.",
+  "timeout_ms": 150000,
+  "players": [
+    { "id": "p", "race": 1, "class": 1, "level": 60 }
+  ],
+  "steps": [
+    { "action": "wait", "ms": 1000 },
+    { "action": "set_health", "actor": "p", "value": 5000000, "maximum": 5000000 },
+    { "action": "teleport", "actor": "p", "map": 1, "x": 6833.31, "y": -2524.6, "z": 559.0 },
+    { "action": "wait", "ms": 1500 },
+    { "action": "set_phase", "label": "Join world phase 1, where the guard is spawned", "actor": "p", "value": 1 },
+    { "action": "wait", "ms": 1000 },
+    { "action": "bind_nearby", "actor": "p", "as": "brewer", "entry": 997440, "radius": 20 },
+    { "action": "creature_attack", "label": "The guard fights the player", "actor": "brewer", "target": "p" },
+    { "action": "assert", "label": "The Brewer casts Lightning Shield", "actor": "brewer", "metric": "spell_cast_count", "spell": 2100127, "min": 1, "within_ms": 10000 },
+    { "action": "assert", "label": "Lightning Shield is on the Brewer", "actor": "brewer", "metric": "aura", "spell": 2100127, "min": 1, "within_ms": 5000 }
+  ]
+}

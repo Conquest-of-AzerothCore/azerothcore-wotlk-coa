@@ -147,6 +147,38 @@
       "ms": 500
     },
     {
+      "action": "console",
+      "label": "SETUP: the realm is at the Zul'Gurub release stage",
+      "command": "raidphase set 3",
+      "restore": "raidphase clear"
+    },
+    {
+      "action": "use_gameobject",
+      "actor": "raider",
+      "entry": 280137
+    },
+    {
+      "action": "gossip_select",
+      "actor": "raider",
+      "option": 0
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: at the Zul'Gurub stage his map stays closed",
+      "actor": "raider",
+      "metric": "map_id",
+      "equals": 0
+    },
+    {
+      "action": "console",
+      "label": "SETUP: the realm reaches the Molten Core release stage",
+      "command": "raidphase set 4"
+    },
+    {
       "action": "use_gameobject",
       "actor": "raider",
       "entry": 280137
@@ -164,6 +196,15 @@
       "metric": "map_id",
       "equals": 882,
       "within_ms": 8000
+    },
+    {
+      "action": "assert",
+      "label": "Entering alone does not lock the raid",
+      "actor": "raider",
+      "metric": "permanent_instance_bind",
+      "id": 882,
+      "equals": 0,
+      "within_ms": 3000
     },
     {
       "action": "assert",
@@ -227,6 +268,15 @@
     {
       "action": "close_loot",
       "actor": "raider"
+    },
+    {
+      "action": "assert",
+      "label": "Permanent Normal bind after the kill",
+      "actor": "raider",
+      "metric": "permanent_instance_bind",
+      "id": 882,
+      "equals": 1,
+      "within_ms": 3000
     },
     {
       "action": "assert",

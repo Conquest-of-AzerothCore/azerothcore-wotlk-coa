@@ -17,6 +17,8 @@ constexpr uint32 SPELL_REAPED_SOUL = 500363;
 constexpr uint32 SPELL_BEYOND_DEATH = 301193;
 constexpr uint32 SPELL_SOUL_BOLT = 500627;
 constexpr uint32 SPELL_SHATTERED_BLOOD = 525304;
+constexpr uint32 SPELL_RELIQUARY_OF_THE_LOST = 500631;
+constexpr uint32 SOUL_BOLT_RUNIC_POWER = 100;
 constexpr uint32 FIRST_BOLT_MS = 1500;
 constexpr uint32 BOLT_INTERVAL_MS = 1750;
 
@@ -30,6 +32,8 @@ public:
         if (!_caster->IsAlive())
             return true;
 
+        if (_caster->CanReceivePowerFromSpell(POWER_RUNIC_POWER))
+            _caster->EnergizeBySpell(_caster, SPELL_RELIQUARY_OF_THE_LOST, SOUL_BOLT_RUNIC_POWER, POWER_RUNIC_POWER);
         _caster->CastSpell(_caster, SPELL_PROJECTILES[_index], true);
         _caster->RemoveAurasDueToSpell(SPELL_VISUAL_BOLTS[_index], _caster->GetGUID());
         _caster->CastSpell(_caster, SPELL_ATTACK_BOLTS[_index], true);

@@ -1,0 +1,112 @@
+{
+  "schema": 1,
+  "name": "Worldforged Executioner's Axe rests on the ground in Gadgetzan (#14359)",
+  "contract": "#14359 reported the Executioner's Axe pickup (gameobject entry 90492, guid 6941710) sunk into the ground. Its origin sat on the terrain at z 8.435, but its item model is centred on the origin, so its lower half was buried. rev_20261217_14359 raises it to z 8.715, where the lowest vertex of the model rests on the terrain. Expected: the axe rests on the ground and opens.",
+  "timeout_ms": 60000,
+  "location": {
+    "map": 1,
+    "x": -7179.5,
+    "y": -3975.3,
+    "z": 8.5,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 1,
+      "level": 50
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "SETUP: the pickup is in the area",
+      "metric": "nearby_gameobject_count",
+      "entry": 90492,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "the axe stays at its spot",
+      "metric": "spawn_distance",
+      "x": -7182.8,
+      "y": -3975.0,
+      "z": 8.715,
+      "max": 0.3,
+      "guid": 6941710,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "DISCRIMINATING: the axe model rests on the ground instead of half buried in it",
+      "metric": "spawn_ground_gap",
+      "min": 0.25,
+      "max": 0.35,
+      "guid": 6941710,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "no model surface lies just above it",
+      "metric": "spawn_headroom",
+      "min": 5,
+      "guid": 6941710,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "it is not under water",
+      "metric": "spawn_submerged",
+      "equals": 0,
+      "guid": 6941710,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 642,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "p",
+      "spell": 3365,
+      "target_gameobject": 90492
+    },
+    {
+      "action": "wait",
+      "ms": 5500
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "the pickup is within reach and opens",
+      "metric": "cast_failure",
+      "spell": 3365,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "its loot is shown",
+      "metric": "loot_count",
+      "min": 1,
+      "within_ms": 3000
+    }
+  ]
+}

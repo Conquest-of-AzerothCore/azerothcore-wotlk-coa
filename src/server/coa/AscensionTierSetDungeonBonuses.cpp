@@ -14,12 +14,10 @@ namespace
 {
 
 constexpr uint32 IMPOSING_PRESENCE_MARK = 823706;
-constexpr uint32 CADAVEROUS_FIXATING_PRESENCE = 823725;
-constexpr uint32 DEATHBONE_FIXATING_PRESENCE = 823743;
+constexpr std::array<uint32, 5> FIXATING_PRESENCE_BONUSES = {823725, 823735, 823737, 823743, 823779};
 constexpr std::array<uint32, 3> FIXATING_PRESENCE_EFFECTS = {823757, 823758, 823759};
 constexpr uint32 NURTURING_TOUCH = 823753;
-constexpr uint32 DEVOUT_MYTHICAL_PROTECTOR = 823712;
-constexpr uint32 WILDHEART_MYTHICAL_PROTECTOR = 823720;
+constexpr std::array<uint32, 4> MYTHICAL_PROTECTOR_BONUSES = {823712, 823720, 823728, 823744};
 constexpr uint32 MYTHICAL_PROTECTOR = 823707;
 constexpr uint32 DEPLETED_SOUL = 823756;
 
@@ -104,7 +102,8 @@ public:
         Creature* creature = unit->ToCreature();
         Player* player = victim ? victim->ToPlayer() : nullptr;
         if (!creature || !player || creature->IsControlledByPlayer() ||
-            !player->HasAnyAuras(CADAVEROUS_FIXATING_PRESENCE, DEATHBONE_FIXATING_PRESENCE))
+            std::none_of(FIXATING_PRESENCE_BONUSES.begin(), FIXATING_PRESENCE_BONUSES.end(),
+                [player](uint32 spellId) { return player->HasAura(spellId); }))
             return;
 
         if (player->GetVictim() != creature && player->GetTarget() != creature->GetGUID())
@@ -120,7 +119,8 @@ public:
         if (!player || aura->GetSpellInfo()->IsPositive() || !PreventsCasting(aura))
             return;
 
-        if (!player->HasAnyAuras(DEVOUT_MYTHICAL_PROTECTOR, WILDHEART_MYTHICAL_PROTECTOR) ||
+        if (std::none_of(MYTHICAL_PROTECTOR_BONUSES.begin(), MYTHICAL_PROTECTOR_BONUSES.end(),
+                [player](uint32 spellId) { return player->HasAura(spellId); }) ||
             player->HasAura(DEPLETED_SOUL))
             return;
 

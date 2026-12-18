@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "name": "High-Risk refinery: the Vile Butcher uses Gift of Ragnaros",
+  "contract": "Ascension footage shows the Vile Butcher (918555) using Gift of Ragnaros (7891), the only spell with that name. A Butcher fighting a player uses it within 30 seconds.",
+  "timeout_ms": 240000,
+  "players": [
+    { "id": "p", "race": 1, "class": 1, "level": 55 }
+  ],
+  "steps": [
+    { "action": "wait", "ms": 1000 },
+    { "action": "set_health", "actor": "p", "value": 5000000, "maximum": 5000000 },
+    { "action": "teleport", "actor": "p", "map": 0, "x": 1671.0, "y": -2364.5, "z": 66.9 },
+    { "action": "wait", "ms": 1500 },
+    { "action": "set_phase", "label": "Join world phase 1, where the guard is spawned", "actor": "p", "value": 1 },
+    { "action": "wait", "ms": 1000 },
+    { "action": "bind_nearby", "actor": "p", "as": "butcher", "entry": 918555, "radius": 20 },
+    { "action": "creature_attack", "label": "The guard fights the player", "actor": "butcher", "target": "p" },
+    { "action": "assert", "label": "The Butcher casts Gift of Ragnaros", "actor": "butcher", "metric": "spell_cast_count", "spell": 7891, "min": 1, "within_ms": 30000 },
+    { "action": "assert", "label": "Gift of Ragnaros damages the player", "actor": "p", "metric": "spell_damage_count", "spell": 7891, "caster": "butcher", "target": "p", "min": 1, "within_ms": 160000 }
+  ]
+}

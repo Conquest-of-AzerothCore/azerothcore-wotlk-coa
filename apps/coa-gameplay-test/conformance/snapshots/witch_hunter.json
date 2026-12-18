@@ -5,7 +5,7 @@
     "all": {
       "arguments": [],
       "files": {
-        "manifest.json": "9f44051b78cf1dd4823d5c7d5ed0effeaf45f016eff562ce01a285a5bcc85c79",
+        "manifest.json": "d25002019fa890acd4c19de65662ed4c26e75be332b9e361bc88df8ecf7fa63f",
         "scenarios/conformance-witch-hunter-behaviour-1257670-aura-presence-ally.json": "d60dbd0d261b7c1cdb30e18706336406dbdf1669b778240c7d52b95fe932bd1e",
         "scenarios/conformance-witch-hunter-behaviour-1257670-cast-applies-aura-replenish-duration.json": "d506569b44479495095186b1bda07063a6b0ab43e4960489b46b284b68e0e6aa",
         "scenarios/conformance-witch-hunter-behaviour-1257670-metric-delta-replenish-held.json": "cfd27f7262301c71976674ccaa46bed1556fedb920086fe3a981bfc80011b20e",
@@ -2475,7 +2475,7 @@
         "scenarios/conformance-witch-hunter-behaviour-92091-hit-ratio-extra-shot-rap-part-2.json": "cc454f510e1ccc8c72f8de058477097f0d6a30a2ab138274c14e4d4c96d7faf1",
         "scenarios/conformance-witch-hunter-behaviour-92091-metric-delta-extra-shot-rage.json": "4454a0b2c45a60ed5b4ead4202eaca74033196fb939a60ca4bd7fb4b8ae381ea",
         "scenarios/conformance-witch-hunter-behaviour-92091-metric-delta-moving-cast.json": "3a363f8f69e157cac2584ec4e7c116288f11159c8fbf123d57042b035bef3367",
-        "scenarios/conformance-witch-hunter-behaviour-92093-metric-delta-auto-shot-rage.json": "7d219391cc77f30ff1695b24b35d01986ffdc7bc1b3f2d8a6add5ec2793cc21a",
+        "scenarios/conformance-witch-hunter-behaviour-92093-metric-delta-auto-shot-rage.json": "e7289cc7e806f3adc3608a1e1695fc0ee42e77aa05e2b366d25bbe199b8fe6c2",
         "scenarios/conformance-witch-hunter-behaviour-92093-metric-delta-shadowblast-crit.json": "611acdd5c3ce1a6f13d6c42c8c330005038695611ce4d9075f1d828ff17af9a3",
         "scenarios/conformance-witch-hunter-behaviour-92094-metric-delta-flames-extension-absent.json": "465e8f99e1dc37ecaa6e13693d9a46453adaf10cfe5a5103e7263e87f32a2d47",
         "scenarios/conformance-witch-hunter-behaviour-92094-metric-delta-flames-extension-present.json": "59fe531ccf74934263e556e87542b7637bcc2151ea741dc4bda7bc7feb463f35",

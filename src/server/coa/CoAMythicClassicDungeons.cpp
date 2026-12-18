@@ -251,6 +251,9 @@ namespace
         NpcKreeg = 14322,
         NpcFengus = 14321,
         NpcKromcrush = 14325,
+        NpcSlipkik = 14323,
+        NpcChorush = 14324,
+        NpcKingGordok = 11501,
         NpcAlzzin = 11492,
     };
 
@@ -515,6 +518,12 @@ namespace
         SpellSapperBlast = 9985173,
         SpellOverheatedCore = 9985174,
         SpellCorePulse = 9985175,
+        SpellSoakMarkerPurple = 9985425,
+        SpellSoakMarkerWhite = 9985426,
+        SpellSoakMarkerRed = 9985427,
+        SpellSoakMarkerGreen = 9985428,
+        SpellSoakMarkerBrown = 9985429,
+        SpellSoakMarkerRedLarge = 9985430,
         SpellAnvilResonance = 9985176,
         SpellResonanceWave = 9985177,
         SpellGetOutLane = 9985178,
@@ -812,6 +821,25 @@ namespace
             if (player->GetExactDist2d(pos.GetPositionX(), pos.GetPositionY()) <= radius)
                 result.push_back(player);
         return result;
+    }
+
+    bool IsDireMaulNorthBoss(Unit const* unit)
+    {
+        if (!unit || !unit->ToCreature())
+            return false;
+        switch (unit->GetEntry())
+        {
+            case NpcMoldar: case NpcKreeg: case NpcFengus: case NpcSlipkik: case NpcKromcrush: case NpcChorush:
+            case NpcKingGordok:
+                return IsMythicClassic(unit);
+            default:
+                return false;
+        }
+    }
+
+    bool IsPhysical(SpellInfo const* spellInfo)
+    {
+        return spellInfo && (spellInfo->GetSchoolMask() & SPELL_SCHOOL_MASK_NORMAL);
     }
 
     bool IsTank(Creature* boss, Player* player)
@@ -1673,6 +1701,8 @@ namespace
             player->RemoveAurasDueToSpell(SpellHuntersMark);
             player->RemoveAurasDueToSpell(SpellHexOfTheSwine);
             player->RemoveAurasDueToSpell(SpellOverload);
+            for (uint32 spell : { SpellSoakMarkerPurple, SpellSoakMarkerWhite, SpellSoakMarkerGreen })
+                player->RemoveAurasDueToSpell(spell);
             player->RemoveAurasDueToSpell(SpellBurdenOfStone);
         }
         Key const key = KeyOf(boss);
@@ -3628,7 +3658,7 @@ namespace
             {
                 target->RemoveAurasDueToSpell(SpellOverload);
                 std::vector<Player*> hit = PlayersAround(boss, *target, 6.0f);
-                uint32 const share = 12306 / uint32(std::max<std::size_t>(hit.size(), 1));
+                uint32 const share = 8302 / uint32(std::max<std::size_t>(hit.size(), 1));
                 SendCastGo(target, SpellArcaneDetonation, nullptr, AsUnits(hit));
                 for (Player* player : hit)
                     Hit(boss, player, SpellArcaneDetonation, share, SPELL_SCHOOL_MASK_ARCANE);
@@ -3645,6 +3675,7 @@ namespace
         boss->TextEmote("Ironaya charges " + target->GetName() + " with titan energy! Share the detonation!", target,
             true);
         CastAura(boss, target, SpellOverload, 4500);
+        CastAura(boss, target, SpellSoakMarkerPurple, 4500);
         state.marked = target->GetGUID();
         state.markEnd = Now() + 4000;
     }
@@ -6347,6 +6378,7 @@ namespace
                 {
                     ring->SetDisplayId(DisplaySoakRing);
                     ring->SetObjectScale(5.0f / 4.2f);
+                    Apply(ring, ring, SpellSoakMarkerRed, 4600);
                 }
                 state.pendingPos = pos;
                 boss->TextEmote("Overlord Wyrmthalak prepares to execute " + target->GetName() + "! Share the impact!",
@@ -6879,6 +6911,7 @@ namespace
             return;
         state.first = Now() + 20000;
         boss->TextEmote("Bael'Gar unleashes a seismic roar! Share the damage!", nullptr, true);
+        CastAura(boss, boss, SpellSoakMarkerRedLarge, 3000);
         Channel(boss, state, SpellSeismicRoar, SpellSeismicRoar, nullptr, 3000, 1000, false,
             [](Creature* boss, BossState&, Unit*)
         {
@@ -7769,7 +7802,7 @@ namespace
         Player* target = RandomNonTank(boss);
         if (!target)
             return;
-        for (uint32 aura : { SpellSoloMark, SpellSoloWaves, SpellSoloMarch })
+        for (uint32 aura : { SpellSoloMark, SpellSoloWaves, SpellSoloMarch, SpellSoakMarkerWhite })
             CastAura(boss, target, aura, 8000);
         state.marked = target->GetGUID();
         boss->TextEmote("Hearthsinger Forresten tunes up a piercing solo for " + target->GetName()
@@ -8646,7 +8679,7 @@ namespace
         state.first = Now() + 30000;
         state.marked = target->GetGUID();
         CastAura(boss, target, SpellDeadlyMark, 5000);
-        CastAura(boss, target, SpellAmbushZone, 5000);
+        CastAura(boss, target, SpellSoakMarkerGreen, 5000);
         boss->TextEmote("Bazzalan marks " + target->GetName() + " for death! Share the ambush!", target, true);
         Begin(boss, state, SpellDeadlyAmbush, target, 5000, true, false,
             [](Creature* boss, BossState& state, Unit* target)
@@ -9595,7 +9628,7 @@ namespace
             state.pendingAt = 0;
             boss->RemoveAurasDueToSpell(SpellArcaneOverload);
             boss->TextEmote("Immol'thar's arcane shield explodes!", nullptr, true);
-            HitAll(boss, boss, SpellOverloadBlast, 7617, SPELL_SCHOOL_MASK_SHADOW);
+            HitAll(boss, boss, SpellOverloadBlast, 5332, SPELL_SCHOOL_MASK_SHADOW);
         }
         if (!state.once && boss->GetHealthPct() <= 50.0f && Ready(boss, state))
         {
@@ -9778,7 +9811,7 @@ namespace
         std::vector<Player*> players = PlayersNear(boss);
         SendCastGo(book, SpellFlamePulse, nullptr, AsUnits(players));
         for (Player* player : players)
-            Hit(book, player, SpellFlamePulse, 983, SPELL_SCHOOL_MASK_FIRE);
+            Hit(book, player, SpellFlamePulse, 737, SPELL_SCHOOL_MASK_FIRE);
     }
 
     constexpr float ChallengeThresholds[2] = { 66.0f, 33.0f };
@@ -9832,6 +9865,18 @@ namespace
         state.tetherA.Clear();
         state.tetherB.Clear();
         state.markEnd = 0;
+        boss->ForceValuesUpdateAtIndex(UNIT_FIELD_FLAGS);
+    }
+
+    bool DuelBlocked(Unit* attacker, Unit* victim)
+    {
+        if (!attacker || !victim || attacker == victim)
+            return false;
+        Player* fighter = attacker->GetCharmerOrOwnerPlayerOrPlayerItself();
+        if (!fighter || !fighter->HasAura(SpellOgreDuel) || !IsMythicClassic(fighter))
+            return false;
+        Player* opponent = fighter->duel ? fighter->duel->Opponent : nullptr;
+        return !opponent || victim->GetCharmerOrOwnerPlayerOrPlayerItself() != opponent;
     }
 
     void RunChallenge(Creature* boss, BossState& state)
@@ -9852,7 +9897,12 @@ namespace
                 loser = b;
         }
         if (running && !loser && !Due(state.markEnd))
+        {
+            for (Player* fighter : { a, b })
+                if (Unit* victim = fighter->GetVictim(); victim && DuelBlocked(fighter, victim))
+                    fighter->AttackStop();
             return;
+        }
         EndOgreChallenge(boss, state);
         if (!loser)
             return;
@@ -9910,6 +9960,7 @@ namespace
                 state.markEnd = Now() + 60000;
                 for (Player* fighter : fighters)
                     CastAura(boss, fighter, SpellOgreDuel, 60000);
+                boss->ForceValuesUpdateAtIndex(UNIT_FIELD_FLAGS);
                 SendCastGo(boss, SpellOgresChallenge, nullptr, AsUnits(fighters));
                 boss->TextEmote("Mol'dar demands a contest! " + fighters[0]->GetName() + " and "
                     + fighters[1]->GetName() + " must fight each other!", nullptr, true);
@@ -9924,15 +9975,20 @@ namespace
             return;
         state.second = Now() + 20000;
         std::vector<float> angles;
+        Position const origin = boss->GetPosition();
         for (Player* target : targets)
         {
             float const angle = boss->GetAngle(target);
+            uint32 const lane = uint32(angles.size());
             angles.push_back(angle);
-            Position const from(boss->GetPositionX(), boss->GetPositionY(), boss->GetPositionZ(), angle);
-            if (TempSummon* lane = Stalker(boss, state, from, 2500))
+            for (uint32 step = 0; step < SwirlSteps; ++step)
             {
-                lane->SetFacingTo(angle);
-                SendCastStart(lane, SpellGroundbreakerLane, nullptr, 2000);
+                float const along = SwirlSpacing * float(step + 1);
+                Strike strike;
+                strike.pos = LanePoint(boss, origin, angle, along, SwirlSide(lane, step));
+                strike.until = Now() + 2000 + uint32(along / GroundbreakerSpeed * 1000.0f);
+                strike.kind = SpellGroundbreakerLane;
+                SpawnSwirl(boss, state, strike);
             }
         }
         boss->TextEmote("Mol'dar raises his fists to break the ground!", nullptr, true);
@@ -10161,7 +10217,7 @@ namespace
             victim->NearTeleportTo(hold.GetPositionX(), hold.GetPositionY(), boss->GetPositionZ() + 1.0f,
                 victim->GetOrientation());
             if (TempSummon* mark = Stalker(boss, state, land, 7000))
-                Apply(mark, mark, SpellOgreTossMark, 7000);
+                Apply(mark, mark, SpellSoakMarkerBrown, 7000);
             boss->TextEmote("Fengus grabs " + victim->GetName()
                 + (other ? " and prepares to hurl them at " + other->GetName() + "!" : " and prepares to hurl them!"),
                 victim, true);
@@ -10769,13 +10825,33 @@ class CoAMythicClassicDungeonsUnits final : public UnitScript
 public:
     CoAMythicClassicDungeonsUnits() : UnitScript("CoAMythicClassicDungeonsUnits", true,
         { UNITHOOK_MODIFY_MELEE_DAMAGE, UNITHOOK_MODIFY_SPELL_DAMAGE_TAKEN, UNITHOOK_ON_UNIT_DEATH, UNITHOOK_ON_DAMAGE,
-        UNITHOOK_MODIFY_PERIODIC_DAMAGE_AURAS_TICK, UNITHOOK_ON_AURA_REMOVE, UNITHOOK_MODIFY_HEAL_RECEIVED }) { }
+        UNITHOOK_MODIFY_PERIODIC_DAMAGE_AURAS_TICK, UNITHOOK_ON_AURA_REMOVE, UNITHOOK_MODIFY_HEAL_RECEIVED,
+        UNITHOOK_ON_PATCH_VALUES_UPDATE }) { }
+
+    void OnPatchValuesUpdate(Unit const* unit, ByteBuffer& data, BuildValuesCachePosPointers& pos,
+        Player* target) override
+    {
+        if (!unit || !target || pos.UnitFieldFlagsPos < 0 || unit->GetEntry() != NpcMoldar
+            || !target->HasAura(SpellOgreDuel) || !IsMythicClassic(unit))
+            return;
+        std::lock_guard<std::recursive_mutex> guard(CoAMythicExtrasLock());
+        BossState const* state = StateOf(unit);
+        if (!state || (state->tetherA != target->GetGUID() && state->tetherB != target->GetGUID()))
+            return;
+        data.put(pos.UnitFieldFlagsPos, data.read<uint32>(pos.UnitFieldFlagsPos) | UNIT_FLAG_NOT_SELECTABLE);
+    }
 
     void OnAuraRemove(Unit* unit, AuraApplication* aurApp, AuraRemoveMode mode) override
     {
         if (!InMythicDungeon(unit))
             return;
         std::lock_guard<std::recursive_mutex> guard(CoAMythicExtrasLock());
+        if (unit && aurApp && aurApp->GetBase()->GetId() == SpellOgreDuel)
+        {
+            if (Creature* boss = unit->FindNearestCreature(NpcMoldar, 250.0f, false))
+                boss->ForceValuesUpdateAtIndex(UNIT_FIELD_FLAGS);
+            return;
+        }
         if (mode == AURA_REMOVE_BY_EXPIRE && unit && unit->IsPlayer() && aurApp
             && aurApp->GetBase()->GetId() == SpellCursedVenom)
         {
@@ -10870,9 +10946,16 @@ public:
         if (!InMythicDungeon(attacker))
             return;
         std::lock_guard<std::recursive_mutex> guard(CoAMythicExtrasLock());
+        if (DuelBlocked(attacker, target))
+        {
+            damage = 0;
+            return;
+        }
         if (!attacker || !damage || !attacker->ToCreature() || !IsMythicClassic(attacker))
             return;
         uint32 const entry = attacker->GetEntry();
+        if (IsDireMaulNorthBoss(attacker))
+            damage = damage * 85 / 100;
         if (entry == NpcFengus)
         {
             damage = damage * 4 / 5;
@@ -10975,17 +11058,11 @@ public:
         if (!InMythicDungeon(victim ? static_cast<WorldObject const*>(victim) : attacker))
             return;
         std::lock_guard<std::recursive_mutex> guard(CoAMythicExtrasLock());
-        if (attacker && victim && damage && attacker != victim)
-            if (Player* fighter = attacker->GetCharmerOrOwnerPlayerOrPlayerItself(); fighter
-                && fighter->HasAura(SpellOgreDuel) && IsMythicClassic(fighter))
-            {
-                Player* opponent = fighter->duel ? fighter->duel->Opponent : nullptr;
-                if (!opponent || victim->GetCharmerOrOwnerPlayerOrPlayerItself() != opponent)
-                {
-                    damage = 0;
-                    return;
-                }
-            }
+        if (damage && DuelBlocked(attacker, victim))
+        {
+            damage = 0;
+            return;
+        }
         if (victim && damage && (victim->GetEntry() == NpcUkorz || victim->GetEntry() == NpcRuuzlu)
             && victim->ToCreature() && IsMythicClassic(victim))
             TribalFury(victim->ToCreature(), damage);
@@ -11006,11 +11083,19 @@ public:
             BrewProc(victim->ToCreature(), attacker->ToPlayer());
     }
 
-    void ModifyPeriodicDamageAurasTick(Unit*, Unit* attacker, uint32& damage, SpellInfo const* spellInfo) override
+    void ModifyPeriodicDamageAurasTick(Unit* target, Unit* attacker, uint32& damage,
+        SpellInfo const* spellInfo) override
     {
         if (!InMythicDungeon(attacker))
             return;
         std::lock_guard<std::recursive_mutex> guard(CoAMythicExtrasLock());
+        if (!(spellInfo && spellInfo->IsPositive()) && DuelBlocked(attacker, target))
+        {
+            damage = 0;
+            return;
+        }
+        if (damage && IsPhysical(spellInfo) && IsDireMaulNorthBoss(attacker))
+            damage = damage * 85 / 100;
         if (attacker && damage && spellInfo && spellInfo->Id == SpellTutenkashDrainLife
             && attacker->GetEntry() == NpcTutenkash && IsMythicClassic(attacker))
             damage = damage * 7 / 10;
@@ -11024,6 +11109,13 @@ public:
         if (!InMythicDungeon(attacker ? static_cast<WorldObject const*>(attacker) : target))
             return;
         std::lock_guard<std::recursive_mutex> guard(CoAMythicExtrasLock());
+        if (damage > 0 && DuelBlocked(attacker, target))
+        {
+            damage = 0;
+            return;
+        }
+        if (damage > 0 && IsPhysical(spellInfo) && IsDireMaulNorthBoss(attacker))
+            damage = damage * 85 / 100;
         if (attacker && damage > 0 && spellInfo && spellInfo->Id == SpellRamtuskThunderClap
             && attacker->GetEntry() == NpcRamtusk && IsMythicClassic(attacker))
         {
@@ -11161,6 +11253,10 @@ public:
         if (OwnAuraCasts)
             return true;
         Unit* caster = spell->GetCaster();
+        if (caster && caster->IsPlayer() && !spell->IsTriggered())
+            if (Unit* target = spell->m_targets.GetUnitTarget(); target && !spell->GetSpellInfo()->IsPositive()
+                && DuelBlocked(caster, target))
+                return false;
         if (caster && caster->GetEntry() == NpcAlzzin && spell->GetSpellInfo()->Id == SpellAlzzinWrath
             && (caster->HasAura(SpellAlzzinWolfForm) || caster->HasAura(SpellAlzzinTreeForm))
                 && IsMythicClassic(caster))

@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "name": "Bloodforged Fiery Retributer Fire Strike scales independently with SP and AP (#14773)",
+  "contract": "Bloodforged Fiery Retributer (6019968) procs 909156 -> Fire Strike (909160, base damage 2), whose tooltip specifies +0.01*$SP + 0.007*$AP scaling. Two independent level-60 Human Warriors vary SP and AP separately: sp_warrior (+10000 spell_power, base AP) hits non-crit/unresisted in [102, 107] (100 from SP + 2 base + ~2 from base AP), while ap_warrior (+10000 attack_power, 0 added SP) hits non-crit/unresisted in [72, 77] (70 from added AP + 2 base + ~2 from base AP).",
+  "timeout_ms": 90000,
+  "players": [
+    {
+      "id": "sp_warrior",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "spell_power": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    },
+    {
+      "id": "ap_warrior",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "attack_power": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "dummy_sp",
+      "owner": "sp_warrior",
+      "entry": 36,
+      "level": 60,
+      "health": 1000000,
+      "distance": 3,
+      "stationary": true
+    },
+    {
+      "id": "dummy_ap",
+      "owner": "ap_warrior",
+      "entry": 36,
+      "level": 60,
+      "health": 1000000,
+      "distance": 3,
+      "stationary": true
+    }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let spawn AI settle", "ms": 3000 },
+    { "action": "add_item", "actor": "sp_warrior", "item": 6019968, "count": 1 },
+    { "action": "equip", "actor": "sp_warrior", "item": 6019968, "slot": 15 },
+    { "action": "add_item", "actor": "ap_warrior", "item": 6019968, "count": 1 },
+    { "action": "equip", "actor": "ap_warrior", "item": 6019968, "slot": 15 },
+    { "action": "wait", "ms": 300 },
+    { "action": "assert", "label": "SETUP: sp_warrior equips Bloodforged Fiery Retributer mainhand", "actor": "sp_warrior", "metric": "equipped_item", "slot": 15, "equals": 6019968 },
+    { "action": "assert", "label": "SETUP: sp_warrior has proc aura 909156", "actor": "sp_warrior", "metric": "aura", "spell": 909156, "equals": 1 },
+    { "action": "assert", "label": "SETUP: ap_warrior equips Bloodforged Fiery Retributer mainhand", "actor": "ap_warrior", "metric": "equipped_item", "slot": 15, "equals": 6019968 },
+    { "action": "assert", "label": "SETUP: ap_warrior has proc aura 909156", "actor": "ap_warrior", "metric": "aura", "spell": 909156, "equals": 1 },
+    { "action": "attack_until_swings", "label": "sp_warrior swings 25 times against dummy_sp", "actor": "sp_warrior", "target": "dummy_sp", "swings": 25, "timeout_ms": 60000 },
+    { "action": "attack_until_swings", "label": "ap_warrior swings 25 times against dummy_ap", "actor": "ap_warrior", "target": "dummy_ap", "swings": 25, "timeout_ms": 60000 },
+    { "action": "wait", "ms": 300 },
+    { "action": "assert", "label": "sp_warrior scores non-crit unresisted Fire Strike 909160 hits", "actor": "sp_warrior", "metric": "spell_damage_count", "spell": 909160, "target": "dummy_sp", "critical": false, "resisted": false, "min": 5 },
+    { "action": "assert", "label": "DISCRIMINATING (#14773): SP-only Fire Strike 909160 min bound (0.01*SP)", "actor": "sp_warrior", "metric": "spell_damage_min", "spell": 909160, "target": "dummy_sp", "critical": false, "resisted": false, "min": 102, "max": 107 },
+    { "action": "assert", "label": "DISCRIMINATING (#14773): SP-only Fire Strike 909160 max bound (0.01*SP)", "actor": "sp_warrior", "metric": "spell_damage_max", "spell": 909160, "target": "dummy_sp", "critical": false, "resisted": false, "min": 102, "max": 107 },
+    { "action": "assert", "label": "ap_warrior scores non-crit unresisted Fire Strike 909160 hits", "actor": "ap_warrior", "metric": "spell_damage_count", "spell": 909160, "target": "dummy_ap", "critical": false, "resisted": false, "min": 5 },
+    { "action": "assert", "label": "DISCRIMINATING (#14773): AP-only Fire Strike 909160 min bound (0.007*AP)", "actor": "ap_warrior", "metric": "spell_damage_min", "spell": 909160, "target": "dummy_ap", "critical": false, "resisted": false, "min": 72, "max": 77 },
+    { "action": "assert", "label": "DISCRIMINATING (#14773): AP-only Fire Strike 909160 max bound (0.007*AP)", "actor": "ap_warrior", "metric": "spell_damage_max", "spell": 909160, "target": "dummy_ap", "critical": false, "resisted": false, "min": 72, "max": 77 }
+  ]
+}

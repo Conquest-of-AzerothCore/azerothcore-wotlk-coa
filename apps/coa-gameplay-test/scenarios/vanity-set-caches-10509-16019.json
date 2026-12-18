@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "name": "Vanity set caches grant missing Carapace and Skyforged Shirt pieces (#10509, #16019)",
+  "contract": "Opening Vestments of Insatiable Greed (295143) delivers existing pieces and the previously missing Carapace of Insatiable Greed (295148); opening Skyforged Ore-namental Attire (284101) delivers existing pieces and the previously missing Skyforged Ore-namental Shirt (284118). Both caches are consumed.",
+  "timeout_ms": 90000,
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 29,
+      "level": 60
+    }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let login hooks settle", "ms": 3000 },
+    { "action": "add_item", "actor": "p", "item": 14156, "count": 4 },
+    { "action": "equip", "actor": "p", "item": 14156, "slot": 19 },
+    { "action": "equip", "actor": "p", "item": 14156, "slot": 20 },
+    { "action": "equip", "actor": "p", "item": 14156, "slot": 21 },
+    { "action": "equip", "actor": "p", "item": 14156, "slot": 22 },
+    { "action": "wait", "ms": 500 },
+    {
+      "action": "assert",
+      "label": "SETUP: enough free bag slots for both set caches",
+      "actor": "p",
+      "metric": "free_inventory_slots",
+      "min": 30
+    },
+
+    { "action": "add_item", "actor": "p", "item": 295143 },
+    { "action": "use_item", "label": "Open Vestments of Insatiable Greed (#10509)", "actor": "p", "item": 295143, "spell": 60034 },
+    { "action": "wait", "ms": 500 },
+    { "action": "assert", "label": "#10509 cache opens without failure", "actor": "p", "metric": "cast_failure", "spell": 60034, "equals": 0 },
+    { "action": "assert", "label": "#10509 existing member 295144 delivered", "actor": "p", "metric": "item_count", "item": 295144, "equals": 1 },
+    { "action": "assert", "label": "DISCRIMINATING (#10509): missing Carapace of Insatiable Greed 295148 delivered", "actor": "p", "metric": "item_count", "item": 295148, "equals": 1 },
+    { "action": "assert", "label": "#10509 cache 295143 consumed", "actor": "p", "metric": "item_count", "item": 295143, "equals": 0 },
+
+    { "action": "add_item", "actor": "p", "item": 284101 },
+    { "action": "use_item", "label": "Open Skyforged Ore-namental Attire (#16019)", "actor": "p", "item": 284101, "spell": 60034 },
+    { "action": "wait", "ms": 500 },
+    { "action": "assert", "label": "#16019 cache opens without failure", "actor": "p", "metric": "cast_failure", "spell": 60034, "equals": 0 },
+    { "action": "assert", "label": "#16019 existing member 284108 delivered", "actor": "p", "metric": "item_count", "item": 284108, "equals": 1 },
+    { "action": "assert", "label": "DISCRIMINATING (#16019): missing Skyforged Ore-namental Shirt 284118 delivered", "actor": "p", "metric": "item_count", "item": 284118, "equals": 1 },
+    { "action": "assert", "label": "#16019 cache 284101 consumed", "actor": "p", "metric": "item_count", "item": 284101, "equals": 0 }
+  ]
+}

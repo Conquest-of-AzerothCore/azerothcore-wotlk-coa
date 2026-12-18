@@ -2279,8 +2279,8 @@ void AuraEffect::HandleAuraModShapeshift(AuraApplication const* aurApp, uint8 mo
                 target->setPowerType(PowerType);
                 if (Player* player = target->ToPlayer())
                     player->UpdateMaxPower(PowerType);
-                if (powerAlreadyActive)
-                    target->SetPower(PowerType, oldPower);
+                if (powerAlreadyActive || (PowerType == POWER_ENERGY && oldPower > target->GetPower(POWER_ENERGY)))
+                    target->SetPower(PowerType, std::min(oldPower, target->GetMaxPower(PowerType)));
             }
 
             switch (form)

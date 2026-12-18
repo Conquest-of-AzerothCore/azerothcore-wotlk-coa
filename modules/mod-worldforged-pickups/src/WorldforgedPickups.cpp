@@ -72,6 +72,7 @@
 #include "GridNotifiers.h"
 #include "GridNotifiersImpl.h"
 #include "Group.h"
+#include "GroupMgr.h"
 #include "Item.h"
 #include "Log.h"
 #include "LootMgr.h"
@@ -253,6 +254,10 @@ public:
     bool GossipHello(Player* player, bool /*reportUse*/) override
     {
         if (!player)
+            return true;
+
+        Group const* group = sGroupMgr->GetGroupByGUID(me->lootingGroupLowGUID);
+        if (group && group->HasPendingRollFor(&me->loot))
             return true;
 
         if (!WorldforgedLootStore::Instance().HasLooted(player->GetGUID().GetCounter(), me->GetSpawnId()))

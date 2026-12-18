@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "name": "Reaper Reliquary of the Lost restores 10 Runic Power per Soul Bolt",
+  "contract": [
+    "Reliquary of the Lost 500631 turns stored Reaped Souls into Soul Bolts 500627. Live Ascension logs record",
+    "3224 Reliquary of the Lost energizes of 10 Runic Power against 1204 casts, one per launched bolt. A Reaper",
+    "stores 3 Reaped Souls 500363 (with Soul Infusion 803031, precondition fixtures) and casts Reliquary at a dummy:",
+    "3 bolts hit, 3 energizes of 500631 land and they restore 300 internal Runic Power (10 displayed each).",
+    "Before the fix the Reliquary restored no Runic Power."
+  ],
+  "timeout_ms": 60000,
+  "players": [
+    {"id": "reaper", "race": 2, "class": 30, "level": 60, "spell_hit_rating": 10000, "melee_hit_rating": 10000,
+     "allow_regeneration": false}
+  ],
+  "creatures": [
+    {"id": "enemy", "owner": "reaper", "entry": 36, "level": 60, "distance": 6, "health": 1000000}
+  ],
+  "steps": [
+    {"action": "wait", "ms": 5000},
+    {"action": "learn", "actor": "reaper", "spell": 500631},
+    {"action": "reset_cooldown", "actor": "reaper", "spell": 500631},
+    {"action": "set_power", "label": "Start from empty Runic Power", "actor": "reaper", "power": 6, "value": 0},
+    {"action": "set_aura", "actor": "reaper", "spell": 500363, "stacks": 3},
+    {"action": "set_aura", "actor": "reaper", "spell": 803031, "stacks": 1},
+    {"action": "assert", "label": "SETUP: 3 Reaped Souls stored", "actor": "reaper", "metric": "aura_stacks",
+     "spell": 500363, "equals": 3},
+    {"action": "cast", "actor": "reaper", "spell": 500631, "target": "enemy"},
+    {"action": "wait", "ms": 8000},
+    {"action": "assert", "label": "SETUP: 3 Soul Bolts hit", "actor": "reaper", "metric": "spell_damage_count",
+     "spell": 500627, "target": "enemy", "equals": 3},
+    {"action": "assert", "label": "DISCRIMINATING: one Runic Power energize per Soul Bolt", "actor": "reaper",
+     "metric": "spell_energize_count", "spell": 500631, "power": 6, "equals": 3},
+    {"action": "assert", "label": "DISCRIMINATING: each energize restores 10 Runic Power", "actor": "reaper",
+     "metric": "spell_energize_total", "spell": 500631, "power": 6, "equals": 300}
+  ]
+}

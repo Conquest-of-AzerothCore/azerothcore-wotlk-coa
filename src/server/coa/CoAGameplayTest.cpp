@@ -65,6 +65,7 @@
 #include "Guild.h"
 #include "GuildMgr.h"
 #include "InstanceScript.h"
+#include "InstanceSaveMgr.h"
 #include "Item.h"
 #include "LFGMgr.h"
 #include "LFGPackets.h"
@@ -200,6 +201,7 @@ constexpr uint16 KnownEntriesUploadOpcode = 0x0727;
 constexpr uint16 KnownEntriesOpcode = 0x0726;
 constexpr uint16 UpdateEntriesResultOpcode = 0x072C;
 constexpr uint32 TalentRequestWindowMs = 2000;
+constexpr std::size_t QuestQuerySortOffset = 16;
 constexpr std::size_t QuestQueryTypeOffset = 20;
 constexpr std::size_t QuestQueryFlagsOffset = 80;
 constexpr std::size_t QuestQueryFirstChoiceItemOffset = 136;
@@ -1608,6 +1610,7 @@ struct Actor
     std::set<uint32> clientSpells;
     std::map<uint32, uint32> clientSpellbookCopies;
     std::map<uint32, uint32> skillLineAbilityRows;
+    std::map<uint32, uint32> skillLineAbilityRaceMasks;
     std::map<uint32, uint32> skillLineAbilityAt;
     std::map<uint32, uint32> learnedSpellAt;
     uint32 initialSpellsAt = 0;
@@ -2081,7 +2084,8 @@ void ObserveExtensionPacket(Actor& actor, WorldPacket const& packet)
         packet.GetOpcode() != SMSG_INVENTORY_CHANGE_FAILURE && packet.GetOpcode() != SMSG_QUEST_POI_QUERY_RESPONSE &&
         packet.GetOpcode() != SMSG_AUCTION_LIST_RESULT && packet.GetOpcode() != SMSG_SPELLLOGEXECUTE &&
         packet.GetOpcode() != SMSG_LOOT_START_ROLL && packet.GetOpcode() != SMSG_LOOT_ROLL &&
-        packet.GetOpcode() != SMSG_GUILD_BANK_LIST && packet.GetOpcode() != SMSG_TAXINODE_STATUS)
+        packet.GetOpcode() != SMSG_GUILD_BANK_LIST && packet.GetOpcode() != SMSG_TAXINODE_STATUS &&
+        packet.GetOpcode() != SMSG_LFG_PLAYER_REWARD)
         return;
 
     ++actor.extensionPackets[packet.GetOpcode()];
@@ -2681,6 +2685,7 @@ void ObservePacket(Actor& actor, WorldPacket const& packet)
         uint32 const skillLine = packet.read<uint32>(sizeof(uint32));
         uint32 const spell = packet.read<uint32>(2 * sizeof(uint32));
         actor.skillLineAbilityRows[spell] = skillLine;
+        actor.skillLineAbilityRaceMasks[spell] = packet.read<uint32>(3 * sizeof(uint32));
         actor.skillLineAbilityAt[spell] = actor.packetOrdinal;
     }
 
@@ -4952,6 +4957,16 @@ private:
             std::memcpy(&type, itr->second.data() + QuestQueryTypeOffset, sizeof(type));
             return int64(type);
         }
+        if (metric == "quest_query_sort")
+        {
+            Actor& actor = _actors.at(step.get<std::string>("actor"));
+            auto itr = actor.questQueryResponse.find(step.get<uint32>("quest"));
+            if (itr == actor.questQueryResponse.end() || itr->second.size() < QuestQuerySortOffset + sizeof(int32))
+                return -1;
+            int32 sort = 0;
+            std::memcpy(&sort, itr->second.data() + QuestQuerySortOffset, sizeof(sort));
+            return int64(sort);
+        }
         if (metric == "creature_query_rank")
         {
             Actor& actor = _actors.at(step.get<std::string>("actor"));
@@ -5428,9 +5443,15 @@ private:
         }
         if (metric == "initial_spells_at")
             return _actors.at(step.get<std::string>("actor")).initialSpellsAt;
-        if (metric == "learned_spell_at" || metric == "skill_line_ability_at" || metric == "skill_line_ability")
+        if (metric == "learned_spell_at" || metric == "skill_line_ability_at" || metric == "skill_line_ability" ||
+            metric == "skill_line_ability_race_mask")
         {
             Actor const& actor = _actors.at(step.get<std::string>("actor"));
+            if (metric == "skill_line_ability_race_mask")
+            {
+                auto const found = actor.skillLineAbilityRaceMasks.find(spell);
+                return found == actor.skillLineAbilityRaceMasks.end() ? -1.0 : double(found->second);
+            }
             if (metric == "learned_spell_at")
             {
                 auto const found = actor.learnedSpellAt.find(spell);
@@ -5578,6 +5599,20 @@ private:
             uint32 aura = 0;
             std::memcpy(&aura, found->second[1].data() + CasterAuraSpellOffset, sizeof(aura));
             return double(aura);
+        }
+        if (metric == "client_spell_field")
+        {
+            constexpr uint32 NumericFieldsBeforeName = 136;
+            uint32 const field = step.get<uint32>("field");
+            Require(field < NumericFieldsBeforeName, "client_spell_field reads fields 0..135");
+            std::size_t const offset = field * sizeof(uint32);
+            auto const& rows = _actors.at(step.get<std::string>("actor")).clientSpellRows;
+            auto const found = rows.find(spell);
+            if (found == rows.end() || found->second[1].size() < offset + sizeof(uint32))
+                return -1.0;
+            uint32 value = 0;
+            std::memcpy(&value, found->second[1].data() + offset, sizeof(value));
+            return double(value);
         }
         if (metric == "client_spell_rank_for")
         {
@@ -6255,13 +6290,31 @@ private:
                 return window->unlootedCount;
             uint32 count = 0;
             auto const wanted = step.get_optional<uint32>("item");
+            auto const belowArmorClass = step.get_optional<uint32>("below_armor_class");
+            std::unordered_set<uint32> referencePool;
+            auto const reference = step.get_optional<uint32>("reference");
+            if (reference)
+            {
+                LootTemplate const* pool = LootTemplates_Reference.GetLootFor(*reference);
+                Require(pool != nullptr, "No reference loot template has that entry");
+                std::vector<LootStoreItem const*> poolItems;
+                pool->CollectItems(poolItems);
+                for (LootStoreItem const* poolItem : poolItems)
+                    referencePool.insert(poolItem->itemid);
+            }
             for (LootItem const& item : window->items)
                 if (!item.is_looted
                     && (!wanted || item.itemid == *wanted || ItemScaling::BaseEntry(item.itemid) == *wanted))
                 {
+                    if (reference && !referencePool.contains(item.itemid) &&
+                        !referencePool.contains(ItemScaling::BaseEntry(item.itemid)))
+                        continue;
                     ItemTemplate const* proto = sObjectMgr->GetItemTemplate(item.itemid);
                     if (!proto || (step.get_optional<uint32>("quality") &&
                         proto->Quality != step.get<uint32>("quality")))
+                        continue;
+                    if (belowArmorClass && (proto->Class != ITEM_CLASS_ARMOR || proto->InventoryType == INVTYPE_CLOAK ||
+                        proto->SubClass < ITEM_SUBCLASS_ARMOR_CLOTH || proto->SubClass >= *belowArmorClass))
                         continue;
                     if (metric == "loot_gear_item_level")
                     {
@@ -7068,6 +7121,12 @@ private:
             PetStable const* stable = player->GetPetStable();
             return stable ? std::count_if(stable->StabledPets.begin(), stable->StabledPets.end(),
                 [](Optional<PetStable::PetInfo> const& pet) { return pet.has_value(); }) : 0;
+        }
+        if (metric == "permanent_instance_bind")
+        {
+            InstancePlayerBind const* bind = sInstanceSaveMgr->PlayerGetBoundInstance(player->GetGUID(),
+                step.get<uint32>("id"), RAID_DIFFICULTY_10MAN_NORMAL);
+            return bind && bind->perm;
         }
         if (metric == "instance_binds_listed")
             return ListedInstanceBinds(step);
@@ -10991,19 +11050,27 @@ private:
         {
             uint32 const target = step.get<uint32>("slots", 0);
             uint32 filled = 0;
-            for (auto const& stored : *sObjectMgr->GetItemTemplateStore())
+            auto fillWithArmor = [&](bool allowUsable)
             {
-                if (player->GetFreeInventorySpace() <= target)
-                    break;
+                for (auto const& stored : *sObjectMgr->GetItemTemplateStore())
+                {
+                    if (player->GetFreeInventorySpace() <= target)
+                        return;
 
-                ItemTemplate const& proto = stored.second;
-                if (proto.Class != ITEM_CLASS_ARMOR || proto.GetMaxStackSize() > 1 ||
-                    proto.MaxCount > 0 || proto.ItemLevel < 1 || player->GetItemCount(stored.first))
-                    continue;
+                    ItemTemplate const& proto = stored.second;
+                    if (proto.Class != ITEM_CLASS_ARMOR || proto.GetMaxStackSize() > 1 ||
+                        proto.MaxCount > 0 || proto.ItemLevel < 1 || player->GetItemCount(stored.first))
+                        continue;
 
-                if (player->AddItem(stored.first, 1))
-                    ++filled;
-            }
+                    if (!allowUsable && player->CanUseItem(&proto) == EQUIP_ERR_OK)
+                        continue;
+
+                    if (player->AddItem(stored.first, 1))
+                        ++filled;
+                }
+            };
+            fillWithArmor(false);
+            fillWithArmor(true);
             Require(player->GetFreeInventorySpace() <= target,
                 "The bags could not be filled for the full inventory fixture");
             LOG_DEBUG("coa", "gameplay test filled {} bag slots for {}",

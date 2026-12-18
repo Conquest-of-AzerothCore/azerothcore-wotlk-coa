@@ -1963,9 +1963,14 @@
     "kind": "claim",
     "dbc_clause": "Spin and strike with both weapons dealing $524857s1% Weapon Damage plus ${$524857m2+$spfi*0.2} to up to $i enemies within $a1 yds. Your main-hand strike will deal Physical damage and your off-hand strike will deal Fire damage.",
     "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261123_300_sun_cleric_justice_tooltip_per_hand.sql",
+      "commit": "b04f369edf",
+      "pr": "#13385",
       "basis": "owner_ruling",
+      "ruling": "O-33 / O-38 (2026-11-23): the client text states each hand as an additional flat plus 20% spell power amount, ${$572850m2+$spfi*0.2} Physical for the main hand and ${$572045m2+$spfi*0.2} Fire for the off hand, in place of the DBC single figure $524857m2 = 6 (served 157 and 105); neither 572850 nor 572045 effect 1 carries points per level (EffectRealPointsPerLevel 0.0, O-37).",
       "spell": 572848,
-      "ruling": "O-33 / O-38 (2026-11-23): the client text states each hand as an additional flat plus 20% spell power amount, ${$572850m2+$spfi*0.2} Physical for the main hand and ${$572045m2+$spfi*0.2} Fire for the off hand, in place of the DBC single figure $524857m2 = 6 (served 157 and 105); neither 572850 nor 572045 effect 1 carries points per level (EffectRealPointsPerLevel 0.0, O-37)."
+      "dbc_differs": "no field differs from Spell.dbc"
     },
     "claims": [
       {
@@ -1997,9 +2002,14 @@
     "kind": "claim",
     "dbc_clause": "Spin and strike with both weapons dealing $524857s1% Weapon Damage plus ${$524857m2+$spfi*0.2} to up to $i enemies within $a1 yds. Your main-hand strike will deal Physical damage and your off-hand strike will deal Fire damage.",
     "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261123_300_sun_cleric_justice_tooltip_per_hand.sql",
+      "commit": "b04f369edf",
+      "pr": "#13385",
       "basis": "owner_ruling",
+      "ruling": "O-33 / O-38 (2026-11-23): the client text states each hand as an additional flat plus 20% spell power amount, ${$572850m2+$spfi*0.2} Physical for the main hand and ${$572045m2+$spfi*0.2} Fire for the off hand, in place of the DBC single figure $524857m2 = 6 (served 157 and 105); neither 572850 nor 572045 effect 1 carries points per level (EffectRealPointsPerLevel 0.0, O-37).",
       "spell": 572848,
-      "ruling": "O-33 / O-38 (2026-11-23): the client text states each hand as an additional flat plus 20% spell power amount, ${$572850m2+$spfi*0.2} Physical for the main hand and ${$572045m2+$spfi*0.2} Fire for the off hand, in place of the DBC single figure $524857m2 = 6 (served 157 and 105); neither 572850 nor 572045 effect 1 carries points per level (EffectRealPointsPerLevel 0.0, O-37)."
+      "dbc_differs": "no field differs from Spell.dbc"
     },
     "claims": [
       {
@@ -2025,9 +2035,14 @@
     "kind": "claim",
     "dbc_clause": "Spin and strike with both weapons dealing $524857s1% Weapon Damage plus ${$524857m2+$spfi*0.2} to up to $i enemies within $a1 yds. Your main-hand strike will deal Physical damage and your off-hand strike will deal Fire damage.",
     "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261123_300_sun_cleric_justice_tooltip_per_hand.sql",
+      "commit": "b04f369edf",
+      "pr": "#13385",
       "basis": "owner_ruling",
+      "ruling": "O-33 / O-38 (2026-11-23): the client text states each hand as an additional flat plus 20% spell power amount, ${$572850m2+$spfi*0.2} Physical for the main hand and ${$572045m2+$spfi*0.2} Fire for the off hand, in place of the DBC single figure $524857m2 = 6 (served 157 and 105); neither 572850 nor 572045 effect 1 carries points per level (EffectRealPointsPerLevel 0.0, O-37).",
       "spell": 572848,
-      "ruling": "O-33 / O-38 (2026-11-23): the client text states each hand as an additional flat plus 20% spell power amount, ${$572850m2+$spfi*0.2} Physical for the main hand and ${$572045m2+$spfi*0.2} Fire for the off hand, in place of the DBC single figure $524857m2 = 6 (served 157 and 105); neither 572850 nor 572045 effect 1 carries points per level (EffectRealPointsPerLevel 0.0, O-37)."
+      "dbc_differs": "no field differs from Spell.dbc"
     },
     "claims": [
       {
@@ -2056,12 +2071,33 @@
       "520639 behaviour_metric_delta helper_500209",
       "520639 behaviour_metric_delta helper_680627"
     ],
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261210_20_sun_cleric_client_texts.sql",
+      "commit": "6cf3302d4d",
+      "pr": "#15436",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 520639,
+      "dbc_differs": "Description differs from Spell.dbc"
+    },
     "reason": "Measured with the Seraphim passive 92137 for the first branch: PR #11520 (issue #11431) changed the server test from 800586 to 92137 on purpose, both being named Angelic Presence, 92137 being the Level 10 Passive this server grants (mentor ruling D-96). The tooltip's $?s800586 is a client-side condition (observation only). Pair 20261122-054615 / 20261122-054649, build b0637b14, no flip, control: helper aura absent before Nysoni's Blessing is learned, present after, for 92137, 500207, 500209 and 680627. Specialization auras are precondition fixtures (set_aura), not the subject. Reference search: coa-history 520641 57 applications in 4 logs; nothing beyond the tooltip."
   },
   {
     "spell": 520639,
-    "clause": "$?s800586[][]$?s500207[][]$?s500209[][]$?s680627[][]",
+    "clause": "$?s92137[][]$?s92135[][]$?s92136[][]$?s707072[][]",
+    "dbc_clause": "$?s800586[][]$?s500207[][]$?s500209[][]$?s680627[][]",
     "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261210_20_sun_cleric_client_texts.sql",
+      "commit": "6cf3302d4d",
+      "pr": "#15436",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 520639,
+      "dbc_differs": "Description differs from Spell.dbc"
+    },
     "claims": [
       {
         "claim": "Seraphim's Light with specialization 92137 (the tooltip's $?s800586 is a client-side condition, PR #11520)",
@@ -8874,6 +8910,16 @@
     "spell": 807732,
     "clause": "Your devotion to the sun knows no bounds, increasing your threat generated by $s3% plus an additional ${$m1-$m3}% from Holy and Fire spells and abilities.",
     "kind": "claim",
+    "text_source": {
+      "table": "coa_client_spell_description",
+      "file": "rev_20261210_20_sun_cleric_client_texts.sql",
+      "commit": "6cf3302d4d",
+      "pr": "#15436",
+      "basis": "align_to_server",
+      "ruling": null,
+      "spell": 807732,
+      "dbc_differs": "ToolTip differs from Spell.dbc"
+    },
     "claims": [
       {
         "claim": "increasing your threat generated by $s3% (non-Holy/Fire +85%, live 3.70x with tank stance)",

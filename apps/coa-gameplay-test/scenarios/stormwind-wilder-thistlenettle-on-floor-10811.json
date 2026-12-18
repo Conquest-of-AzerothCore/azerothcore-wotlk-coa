@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "name": "Stormwind: Wilder Thistlenettle stands on a floor (#10811)",
+  "contract": "#10811 reported Wilder Thistlenettle (656, creature guid 2435) standing in the air in Stormwind. #8559 moved her to -8467.814, 519.875, 97.445. Expected: she stands at that point, on the ground.",
+  "timeout_ms": 60000,
+  "location": {
+    "map": 0,
+    "x": -8465.8,
+    "y": 519.9,
+    "z": 98.0,
+    "o": 3.14
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "Wilder Thistlenettle stands at her #8559 spot",
+      "metric": "spawn_distance",
+      "guid": 2435,
+      "spawn_type": "creature",
+      "x": -8467.814,
+      "y": 519.875,
+      "z": 97.445,
+      "max": 0.3
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "DISCRIMINATING: she stands on the ground (-0.3 to 0.3 yd)",
+      "metric": "spawn_ground_gap",
+      "guid": 2435,
+      "spawn_type": "creature",
+      "min": -0.3,
+      "max": 0.3
+    }
+  ]
+}

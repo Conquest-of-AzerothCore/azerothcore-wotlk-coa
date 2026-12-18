@@ -85,6 +85,32 @@
     },
     {
       "action": "assert",
+      "label": "Log before the 75 percent damage modifier gives 2250 per unresisted tick",
+      "actor": "tank",
+      "caster": "setis",
+      "target": "tank",
+      "metric": "spell_damage_max",
+      "spell": 2119054,
+      "periodic": true,
+      "min": 3000,
+      "max": 3000,
+      "resisted": false
+    },
+    {
+      "action": "assert",
+      "label": "Solo meteor before the 75 percent damage modifier gives 18000",
+      "actor": "tank",
+      "caster": "setis",
+      "target": "tank",
+      "metric": "spell_damage_max",
+      "spell": 83360,
+      "periodic": false,
+      "min": 24000,
+      "max": 24000,
+      "resisted": false
+    },
+    {
+      "action": "assert",
       "label": "CONTROL: no Seeking Shadow Bolts",
       "actor": "setis",
       "metric": "spell_cast_count",

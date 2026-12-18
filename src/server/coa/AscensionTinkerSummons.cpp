@@ -575,7 +575,8 @@ struct npc_ascension_tinker_device : ScriptedAI
                         {
                             Mana(ally,CalculatePct(ally->GetCreateMana(),Amount(560819)),player);
                             for (Powers power : {POWER_RAGE,POWER_ENERGY,POWER_FOCUS,POWER_RUNIC_POWER})
-                                if (ally->GetMaxPower(power))
+                                if (ally->GetMaxPower(power) &&
+                                    (!ally->IsPlayer() || ally->CanReceivePowerFromSpell(power)))
                                     player->EnergizeBySpell(ally,560751,power == POWER_RAGE || power == POWER_RUNIC_POWER ?
                                         Amount(560751) : Amount(560751)/10,power);
                             if (ally->IsPlayer())
@@ -653,7 +654,7 @@ struct npc_ascension_tinker_device : ScriptedAI
             player->ModifyHealth(player->CountPctFromMaxHealth(Amount(570715)));
             Mana(player,CalculatePct(player->GetMaxPower(POWER_MANA),Amount(570715)),creator);
             for (Powers power : {POWER_RAGE,POWER_ENERGY,POWER_FOCUS,POWER_RUNIC_POWER})
-                if (player->GetMaxPower(power))
+                if (player->GetMaxPower(power) && player->CanReceivePowerFromSpell(power))
                     creator->EnergizeBySpell(player,570715,CalculatePct(player->GetMaxPower(power),Amount(570715,1)),power);
             player->RemoveAurasDueToSpell(560774);
             Cast(player,player,570716);

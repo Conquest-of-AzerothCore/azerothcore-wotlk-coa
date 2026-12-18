@@ -1,15 +1,94 @@
 {
   "schema": 1,
-  "name": "Worldforged Quilbow rests on its crate, not buried under the slope (#9337)",
-  "contract": "The Discarded Bow pickup (entry 95625, guid 6942054, item 450696) kept its dump-sighting height after the realm-map pass moved it 6.4 yd up a steep slope, leaving it 1.92 yd under the Orccrate02 top it stands on. Restore it to the crate top.",
+  "name": "Worldforged Quilbow lies at its Durotar catalogue spot, not on the crate at the map pin (#9337, #16077)",
+  "contract": "The Quilbow pickup (entry 95625, guid 6942054, item 450696) was moved 7.1 yd by the realm-map pass to a crate pin and buried (#9337); #9682 then lifted it onto the Orccrate02 top, where it lay unnaturally on the crate (#16077). The live object stands at the first-pass and AscensionDB catalogue spot (93.508, -4548.590, 57.451; 6 sightings). Expected: the bow lies there, not buried, and opens with loot.",
   "timeout_ms": 60000,
-  "location": { "map": 1, "x": 89.0, "y": -4544.1, "z": 59.6, "o": 0 },
-  "players": [ { "id": "p", "race": 1, "class": 12, "level": 20 } ],
+  "location": {
+    "map": 1,
+    "x": 92.5,
+    "y": -4547.6,
+    "z": 57.0,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 12,
+      "level": 20
+    }
+  ],
   "steps": [
-    { "action": "set_phase", "actor": "p", "value": 1 },
-    { "action": "wait", "ms": 3000 },
-    { "action": "assert", "label": "SETUP: the Discarded Bow stands in the area", "actor": "p", "metric": "nearby_gameobject_count", "entry": 95625, "equals": 1 },
-    { "action": "assert", "label": "DISCRIMINATING: it rests on the crate, not sunk into the slope", "actor": "p", "metric": "spawn_ground_gap", "guid": 6942054, "spawn_type": "gameobject", "min": -0.3, "max": 0.3 },
-    { "action": "assert", "label": "it is grounded", "actor": "p", "metric": "spawn_placement", "guid": 6942054, "spawn_type": "gameobject", "tolerance": 0.5, "equals": 0 }
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the pickup is in the area",
+      "actor": "p",
+      "metric": "nearby_gameobject_count",
+      "entry": 95625,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the bow lies at its catalogue spot instead of 7.1 yd away on the crate",
+      "actor": "p",
+      "metric": "spawn_distance",
+      "x": 93.508,
+      "y": -4548.59,
+      "z": 57.451,
+      "max": 0.3,
+      "guid": 6942054,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "assert",
+      "label": "the bow is not buried",
+      "actor": "p",
+      "metric": "spawn_ground_gap",
+      "min": 0.0,
+      "max": 0.9,
+      "guid": 6942054,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 642,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "p",
+      "spell": 3365,
+      "target_gameobject": 95625
+    },
+    {
+      "action": "wait",
+      "ms": 5500
+    },
+    {
+      "action": "assert",
+      "label": "the bow is within reach and opens",
+      "actor": "p",
+      "metric": "cast_failure",
+      "spell": 3365,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "its loot is shown",
+      "actor": "p",
+      "metric": "loot_count",
+      "min": 1,
+      "within_ms": 3000
+    }
   ]
 }
