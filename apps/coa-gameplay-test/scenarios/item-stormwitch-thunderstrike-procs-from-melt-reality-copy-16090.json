@@ -37,11 +37,11 @@
     { "action": "wait", "label": "Let the copy and its proc land", "ms": 1500 },
     {
       "action": "assert", "label": "SETUP: the triggered copy hit the bystander", "actor": "chronomancer",
-      "metric": "spell_damage_count", "spell": 807570, "target": "bystander", "min": 1
+      "metric": "spell_damage_count", "spell": 807570, "target": "bystander", "equals": 1
     },
     {
       "action": "assert", "label": "DISCRIMINATING: the copy procs Thunderstrike 312856", "actor": "chronomancer",
-      "metric": "spell_cast_count", "spell": 312856, "min": 1
+      "metric": "spell_cast_count", "spell": 312856, "equals": 1
     }
   ]
 }
