@@ -322,12 +322,19 @@ void ApplyReplenishmentFieldAura(SpellInfo* info)
     if (!info || info->Id != TinkerReplenishmentFieldAura)
         return;
     for (SpellEffectInfo& effect : info->Effects)
+    {
         if (effect.Effect == SPELL_EFFECT_PERSISTENT_AREA_AURA)
         {
             effect.Effect = SPELL_EFFECT_APPLY_AURA;
             effect.TargetA = SpellImplicitTargetInfo(TARGET_UNIT_TARGET_ALLY);
             effect.TargetB = SpellImplicitTargetInfo();
         }
+        if (effect.ApplyAuraName == SPELL_AURA_PERIODIC_ENERGIZE)
+        {
+            effect.ApplyAuraName = SPELL_AURA_DUMMY;
+            effect.Amplitude = 0;
+        }
+    }
     info->_InitializeExplicitTargetMask();
 }
 }

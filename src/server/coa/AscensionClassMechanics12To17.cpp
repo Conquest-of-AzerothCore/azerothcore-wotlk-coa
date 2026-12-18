@@ -2,6 +2,7 @@
 
 #include "AscensionClassMechanics12To17.h"
 #include "Creature.h"
+#include "GameTime.h"
 #include "Player.h"
 #include "Spell.h"
 #include <array>
@@ -21,6 +22,7 @@ constexpr std::uint32_t SPELL_BARBARIAN_HEADHUNTER_ENERGIZE = 706816;
 constexpr std::uint32_t SPELL_BARBARIAN_THIRST_FOR_BATTLE = 570236;
 constexpr std::uint32_t SPELL_BARBARIAN_THIRST_ENERGIZE = 560463;
 constexpr std::uint8_t BARBARIAN_RELENTLESS_ENERGY = 10;
+constexpr char const* BattleRhythmProcKey = "coa_barbarian_battle_rhythm_proc";
 constexpr float BARBARIAN_GIANT_TOSSER_MINIMUM_DISTANCE = 20.0f;
 
 constexpr std::uint32_t SPELL_FELSWORN_TYRANTS_GAZE = 805240;
@@ -91,6 +93,22 @@ bool IsSuccessfulHostileHit(Player const* player, Unit const* target,
         !player->IsFriendlyTo(target);
 }
 
+struct BattleRhythmProc final : DataMap::Base
+{
+    Milliseconds Time = Milliseconds::zero();
+};
+
+bool ClaimBattleRhythmProc(Player* player)
+{
+    Milliseconds const now = GameTime::GetGameTimeMS();
+    BattleRhythmProc* last = player->CustomData.GetDefault<BattleRhythmProc>(BattleRhythmProcKey);
+    if (last->Time == now)
+        return false;
+
+    last->Time = now;
+    return true;
+}
+
 bool IsTrainingDummy(Unit const* unit)
 {
     Creature const* creature = unit ? unit->ToCreature() : nullptr;
@@ -122,10 +140,21 @@ void HandleAscensionClassMechanics12To17CalculatedTarget(Spell* spell,
 void HandleAscensionClassMechanics12To17Hit(Spell* spell, Player* player,
     Unit* target, std::uint8_t missInfo, std::uint32_t damage, bool critical)
 {
-    if (!spell || !player || spell->IsTriggered())
+    if (!spell || !player)
         return;
 
-    std::uint32_t spellId = spell->GetSpellInfo()->Id;
+    SpellInfo const* info = spell->GetSpellInfo();
+    if (player->getClass() == CLASS_BARBARIAN && critical &&
+        info->Id != SPELL_BARBARIAN_BATTLE_RHYTHM_ENERGIZE &&
+        (!spell->IsTriggered() || info->SpellFamilyName == uint32(CLASS_BARBARIAN) + 6) &&
+        player->HasAura(SPELL_BARBARIAN_BATTLE_RHYTHM) && IsSuccessfulHostileHit(player, target, missInfo, damage) &&
+        ClaimBattleRhythmProc(player))
+        player->CastSpell(player, SPELL_BARBARIAN_BATTLE_RHYTHM_ENERGIZE, true);
+
+    if (spell->IsTriggered())
+        return;
+
+    std::uint32_t spellId = info->Id;
     if (player->getClass() == CLASS_BARBARIAN && player->HasAura(SPELL_BARBARIAN_THIRST_FOR_BATTLE) &&
         IsSpellInRanges(spellId, BARBARIAN_SMASH) &&
         IsSuccessfulHostileHit(player, target, missInfo, damage ? damage : IsTrainingDummy(target)))
@@ -157,12 +186,6 @@ void HandleAscensionClassMechanics12To17Hit(Spell* spell, Player* player,
             {
                 player->ModifyPower(POWER_ENERGY,
                     BARBARIAN_RELENTLESS_ENERGY);
-            }
-
-            if (critical && player->HasAura(SPELL_BARBARIAN_BATTLE_RHYTHM))
-            {
-                player->CastSpell(player,
-                    SPELL_BARBARIAN_BATTLE_RHYTHM_ENERGIZE, true);
             }
 
             if (player->HasAura(SPELL_BARBARIAN_BEHEADER) &&

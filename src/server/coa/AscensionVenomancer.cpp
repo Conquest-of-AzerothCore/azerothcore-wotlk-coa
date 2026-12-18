@@ -372,6 +372,7 @@ void Refresh(Player* player)
     bool beetle = player->IsAlive() && player->HasAura(Beetle);
     SetHelper(player, 803216, beetle);
     SetHelper(player, 807726, beetle);
+    SetHelper(player, 804288, beetle);
     SetHelper(player, 805098, beetle && (player->HasAura(92144) || player->HasSpell(92144)));
     SetHelper(player, 804981, player->IsAlive() && player->HasAura(804980));
     SetHelper(player, 560281, player->IsAlive() && player->HasAura(800912));

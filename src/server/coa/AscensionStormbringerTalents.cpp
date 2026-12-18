@@ -109,7 +109,7 @@ bool SpendsStatic(uint32 spellId)
     for (AscensionCompatData::ResourceCostRule const& rule : AscensionCompatData::ResourceCostRules)
         if (rule.ClassId == CLASS_STORMBRINGER && rule.ResourceSpellId == SPELL_STATIC &&
             spellId >= rule.FirstSpellId && spellId <= rule.LastSpellId)
-            return rule.Consumption != AscensionCompatData::ResourceConsumption::None;
+            return rule.Amount > 0;
     return false;
 }
 

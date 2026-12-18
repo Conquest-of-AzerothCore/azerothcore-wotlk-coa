@@ -5,7 +5,7 @@
     "all": {
       "arguments": [],
       "files": {
-        "manifest.json": "6e12c8276036e407c7c02a80bce06d613e574d1bc07b6422d4b263c4af5138e3",
+        "manifest.json": "eba482b23af51d216a7f5d24eb5e52a1348a2540128c9d8d633036d018d8ab97",
         "scenarios/conformance-bloodmage-behaviour-1108493-cast-applies-aura.json": "76894a0a6e2ca6bebd2e161ae6bc40671a5575309f04dd188101efbc8739a55a",
         "scenarios/conformance-bloodmage-behaviour-1108493-metric-delta-healing-taken.json": "e5dcb5fe0a2e4da4d08bb7a71ad456ba4fd1f8dcab90951ca7660b2d1598f83a",
         "scenarios/conformance-bloodmage-behaviour-1108493-metric-delta-spell-damage-taken.json": "1a1a47d63e2b1c5cf52e09c1d7d3dbfe0c67a8e6826aa05254e91298f3edd57b",
@@ -112,7 +112,7 @@
         "scenarios/conformance-bloodmage-behaviour-503484-metric-delta-direct-ap.json": "fc0c7be3d11224dbbe14e328336444e0a1860c1812d10130e1557bc37390f14b",
         "scenarios/conformance-bloodmage-behaviour-503484-metric-delta-direct-base.json": "3d5a7aedf8cc2332da0e11fb88e21c8195091950cbece99e4d01d4b7006a2699",
         "scenarios/conformance-bloodmage-behaviour-503484-metric-delta-duration.json": "02557c203a11611c36513781dff7f151dc80742dd29c357015ad6af9021975e8",
-        "scenarios/conformance-bloodmage-behaviour-503484-metric-delta-rage.json": "5e209f2f2e65a36d96f2d01776e30eab180e8dcab8f50554f1256cee41e04c9e",
+        "scenarios/conformance-bloodmage-behaviour-503484-metric-delta-rage.json": "38a990fd56f5dd12f5746b23c713fb80e8f2e04230e33895429b266ca3a8ab3a",
         "scenarios/conformance-bloodmage-behaviour-503484-metric-delta-recharge-early.json": "96553c9f4675ffb1686a28baadfcb45088c6ea3e7c90dfd9ae823ff1d0a88eec",
         "scenarios/conformance-bloodmage-behaviour-503484-metric-delta-recharge-late.json": "73b24bbaa0caf48b120dcea991ce7f961e6ae7b7598b470772dc955c073097c7",
         "scenarios/conformance-bloodmage-behaviour-504071-metric-delta-eight-stacks-no-extend.json": "9faba1b0a188de62c1d324016ae1e1a3155c61dcbd31576bd057bc64c71b6d23",

@@ -33320,7 +33320,7 @@
       },
       "ally_arm": {
         "allies": 1,
-        "ally_class": 13,
+        "ally_class": 15,
         "ally_power": [
           [
             1,
@@ -33335,7 +33335,7 @@
         "entry": 506051,
         "aura": 570716
       },
-      "observe_source": "805308 Effect[1] summons the Battery Recharge Station 506051; its gossip hello charges a grouped interacting player once (AscensionTinkerSummons.cpp:623-642): 50% ($570715s2, Effect[1] BasePoints 49 + 1) of maximum Rage through EnergizeBySpell 570715, each CalculatePct of the player's maximum (integer, rounded down: the ratio lies within 0.001 of 0.5). The ally is a level 60 Witch Doctor 13, a CoA class whose maximum of power 1 is above 0 (probe 2026-12-06: every CoA class 12-32 has Rage 1000, Energy 100 and Runic Power 1000; Focus 100 only on Ranger 21; mana on 13, 15, 16, 22-29, 31, 32). Each phase sets the ally's power 1 to 0 before the trigger and neither unit regenerates, so the read holds only what the interaction restores, divided by the ally's maximum: 0 in the ungrouped control (refused), 0.5 once grouped."
+      "observe_source": "805308 Effect[1] summons the Battery Recharge Station 506051; its gossip hello charges a grouped interacting player once (AscensionTinkerSummons.cpp:623-642): 50% ($570715s2, Effect[1] BasePoints 49 + 1) of maximum Rage through EnergizeBySpell 570715, each CalculatePct of the player's maximum (integer, rounded down: the ratio lies within 0.001 of 0.5). The ally is a level 60 Witch Hunter 15, a CoA class that receives power 1 from spells: the station skips a power the player cannot receive (Unit::CanReceivePowerFromSpell), so a pure-mana Witch Doctor 13 gains none; its Rage pool is active (witch_hunter_resources reports POWER_RAGE active and Unit::CanReceivePowerFromSpell accepts Rage for Witch Hunter). Each phase sets the ally's power 1 to 0 before the trigger and neither unit regenerates, so the read holds only what the interaction restores, divided by the ally's maximum: 0 in the ungrouped control (refused), 0.5 once grouped."
     },
     {
       "spell": 805308,
@@ -33378,7 +33378,7 @@
       },
       "ally_arm": {
         "allies": 1,
-        "ally_class": 13,
+        "ally_class": 12,
         "ally_power": [
           [
             3,
@@ -33393,7 +33393,7 @@
         "entry": 506051,
         "aura": 570716
       },
-      "observe_source": "805308 Effect[1] summons the Battery Recharge Station 506051; its gossip hello charges a grouped interacting player once (AscensionTinkerSummons.cpp:623-642): 50% ($570715s2) of maximum Energy through EnergizeBySpell 570715, each CalculatePct of the player's maximum (integer, rounded down: the ratio lies within 0.001 of 0.5). The ally is a level 60 Witch Doctor 13, a CoA class whose maximum of power 3 is above 0 (probe 2026-12-06: every CoA class 12-32 has Rage 1000, Energy 100 and Runic Power 1000; Focus 100 only on Ranger 21; mana on 13, 15, 16, 22-29, 31, 32). Each phase sets the ally's power 3 to 0 before the trigger and neither unit regenerates, so the read holds only what the interaction restores, divided by the ally's maximum: 0 in the ungrouped control (refused), 0.5 once grouped."
+      "observe_source": "805308 Effect[1] summons the Battery Recharge Station 506051; its gossip hello charges a grouped interacting player once (AscensionTinkerSummons.cpp:623-642): 50% ($570715s2) of maximum Energy through EnergizeBySpell 570715, each CalculatePct of the player's maximum (integer, rounded down: the ratio lies within 0.001 of 0.5). The ally is a level 60 Barbarian 12, a CoA class that receives power 3 from spells: the station skips a power the player cannot receive (Unit::CanReceivePowerFromSpell), so a pure-mana Witch Doctor 13 gains none; Energy is its ChrClasses.dbc power type (3). Each phase sets the ally's power 3 to 0 before the trigger and neither unit regenerates, so the read holds only what the interaction restores, divided by the ally's maximum: 0 in the ungrouped control (refused), 0.5 once grouped."
     },
     {
       "spell": 805308,
@@ -33436,7 +33436,7 @@
       },
       "ally_arm": {
         "allies": 1,
-        "ally_class": 13,
+        "ally_class": 30,
         "ally_power": [
           [
             6,
@@ -33451,7 +33451,7 @@
         "entry": 506051,
         "aura": 570716
       },
-      "observe_source": "805308 Effect[1] summons the Battery Recharge Station 506051; its gossip hello charges a grouped interacting player once (AscensionTinkerSummons.cpp:623-642): 50% ($570715s2) of maximum Runic Power through EnergizeBySpell 570715, each CalculatePct of the player's maximum (integer, rounded down: the ratio lies within 0.001 of 0.5). The ally is a level 60 Witch Doctor 13, a CoA class whose maximum of power 6 is above 0 (probe 2026-12-06: every CoA class 12-32 has Rage 1000, Energy 100 and Runic Power 1000; Focus 100 only on Ranger 21; mana on 13, 15, 16, 22-29, 31, 32). Each phase sets the ally's power 6 to 0 before the trigger and neither unit regenerates, so the read holds only what the interaction restores, divided by the ally's maximum: 0 in the ungrouped control (refused), 0.5 once grouped."
+      "observe_source": "805308 Effect[1] summons the Battery Recharge Station 506051; its gossip hello charges a grouped interacting player once (AscensionTinkerSummons.cpp:623-642): 50% ($570715s2) of maximum Runic Power through EnergizeBySpell 570715, each CalculatePct of the player's maximum (integer, rounded down: the ratio lies within 0.001 of 0.5). The ally is a level 60 Reaper 30, a CoA class that receives power 6 from spells: the station skips a power the player cannot receive (Unit::CanReceivePowerFromSpell), so a pure-mana Witch Doctor 13 gains none; Runic Power is its ChrClasses.dbc power type (6). Each phase sets the ally's power 6 to 0 before the trigger and neither unit regenerates, so the read holds only what the interaction restores, divided by the ally's maximum: 0 in the ungrouped control (refused), 0.5 once grouped."
     },
     {
       "spell": 805308,

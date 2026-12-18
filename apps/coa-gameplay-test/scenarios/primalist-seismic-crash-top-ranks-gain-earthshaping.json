@@ -1,0 +1,143 @@
+{
+  "schema": 1,
+  "name": "Seismic Crash rank 10 generates 2 Earthshaping like the lower ranks",
+  "contract": [
+    "Seismic Crash builds 2 Earthshaping 680441 per cast while 92149 is known (server gain rule). The rule stopped at",
+    "rank 8 503264; ranks 9-10 (503265, 503266 top) carry the same effects (Spell.dbc diff) and generated none. A",
+    "level 80 Primalist in specialization 95 with only rank 10 known casts it from 0 Earthshaping: 2 stacks."
+  ],
+  "timeout_ms": 60000,
+  "players": [
+    {
+      "id": "primalist",
+      "race": 1,
+      "class": 31,
+      "level": 80,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "target",
+      "owner": "primalist",
+      "entry": 28168,
+      "health": 500000,
+      "level": 80,
+      "distance": 3
+    }
+  ],
+  "steps": [
+    {
+      "action": "specialization",
+      "actor": "primalist",
+      "id": 95
+    },
+    {
+      "action": "learn",
+      "actor": "primalist",
+      "spell": 92149
+    },
+    {
+      "action": "unlearn",
+      "actor": "primalist",
+      "spell": 503266,
+      "all_specs": true
+    },
+    {
+      "action": "unlearn",
+      "actor": "primalist",
+      "spell": 503265,
+      "all_specs": true
+    },
+    {
+      "action": "unlearn",
+      "actor": "primalist",
+      "spell": 503264,
+      "all_specs": true
+    },
+    {
+      "action": "unlearn",
+      "actor": "primalist",
+      "spell": 503263,
+      "all_specs": true
+    },
+    {
+      "action": "unlearn",
+      "actor": "primalist",
+      "spell": 503262,
+      "all_specs": true
+    },
+    {
+      "action": "unlearn",
+      "actor": "primalist",
+      "spell": 503261,
+      "all_specs": true
+    },
+    {
+      "action": "unlearn",
+      "actor": "primalist",
+      "spell": 503260,
+      "all_specs": true
+    },
+    {
+      "action": "unlearn",
+      "actor": "primalist",
+      "spell": 503259,
+      "all_specs": true
+    },
+    {
+      "action": "unlearn",
+      "actor": "primalist",
+      "spell": 503258,
+      "all_specs": true
+    },
+    {
+      "action": "learn",
+      "actor": "primalist",
+      "spell": 503266
+    },
+    {
+      "action": "wait",
+      "label": "Let spawn AI settle",
+      "ms": 3000
+    },
+    {
+      "action": "set_power",
+      "actor": "primalist",
+      "power": 0,
+      "value": 2000
+    },
+    {
+      "action": "set_aura",
+      "actor": "primalist",
+      "spell": 680441,
+      "stacks": 0
+    },
+    {
+      "action": "cast",
+      "actor": "primalist",
+      "spell": 503266,
+      "target": "target"
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Seismic Crash rank 10 is cast",
+      "actor": "primalist",
+      "metric": "spell_go_count",
+      "spell": 503266,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: rank 10 generates 2 Earthshaping",
+      "actor": "primalist",
+      "metric": "aura_stacks",
+      "spell": 680441,
+      "equals": 2,
+      "within_ms": 1000
+    }
+  ]
+}

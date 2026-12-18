@@ -1,31 +1,31 @@
 {
   "schema": 1,
-  "name": "Witch Hunter Deadeye pays native damage-based rage for each ranged auto attack (#7290, #7659)",
+  "name": "Witch Hunter Auto Shot pays damage-based rage without a weapon speed factor (#7290, #7659)",
   "contract": [
-    "Deadeye 92093 (Houndmaster passive, 'Your ranged auto attacks now generate Rage') used to pay a flat 50 internal",
-    "rage per Auto Shot whatever the shot hit for. Ascension scales Auto Shot rage with damage (Zandalari Windreaver",
-    "902137 raises it through SPELL_AURA_MOD_RAGE_FROM_DAMAGE_DEALT, which only scales the damage-based part), so a shot",
-    "now pays Unit::RewardRage(damage, ranged speed x 3.5, crit doubled) like a main-hand swing. At level 60 the rage",
-    "conversion is 230.6; with the 2.5 s Light Crossbow (factor 8) every shot below 82 damage, and every crit below 164,",
-    "is capped by the damage term 15 x damage / 230.6, so rage per point of shot damage is 150 / 230.6 = 0.65 internal",
-    "less up to one truncated point per shot. Expected: shots of 25-70 damage and 0.58-0.67 internal rage per point of",
-    "Auto Shot damage. The old flat 50 gives at least 0.71 at those damage values."
+    "Every Witch Hunter Auto Shot 75 earns Rage from the damage it deals: Unit::DealDamage rewards the attacker",
+    "with RewardRage(damage, 0, true), the melee formula without its weapon speed factor, so a shot pays",
+    "(7.5 x damage / conversion) / 2. At level 60 the rage conversion is 230.6, so one point of Auto Shot damage",
+    "earns 37.5 / 230.6 = 0.1626 internal Rage, less up to one truncated point per shot. Deadeye 92093 adds its",
+    "own Energize Rage 521239 per shot on top; it is unlearned here, so no 521239 may land and the Rage comes from",
+    "the damage alone. Expected: shots of 25-70 damage and 0.12-0.165 internal Rage per point of Auto Shot damage;",
+    "the earlier weapon speed formula paid at least 0.58 and a Witch Hunter without Deadeye used to earn none."
   ],
   "timeout_ms": 90000,
   "location": {"map": 0, "x": -8917.41, "y": -115.853, "z": 82.3711, "o": 0},
   "players": [
-    {"id": "wh", "race": 1, "class": 15, "level": 60, "ranged_hit_rating": 10000, "allow_regeneration": false}
+    {"id": "wh", "race": 1, "class": 15, "level": 60, "ranged_hit_rating": 10000, "spell_hit_rating": 10000,
+     "allow_regeneration": false}
   ],
   "creatures": [
-    {"id": "dummy", "owner": "wh", "entry": 36, "level": 60, "health": 1000000, "distance": 15}
+    {"id": "dummy", "owner": "wh", "entry": 36, "level": 60, "health": 1000000, "distance": 15, "stationary": true}
   ],
   "steps": [
     {"action": "wait", "label": "Let spawn AI and level scaling settle", "ms": 5000},
     {"action": "learn", "actor": "wh", "spell": 5011},
     {"action": "learn", "actor": "wh", "spell": 75},
-    {"action": "learn", "actor": "wh", "spell": 92093},
-    {"action": "assert", "label": "SETUP: Deadeye is active", "actor": "wh", "metric": "aura", "spell": 92093,
-     "equals": 1, "within_ms": 3000},
+    {"action": "unlearn", "actor": "wh", "spell": 92093},
+    {"action": "assert", "label": "SETUP: Deadeye is not active", "actor": "wh", "metric": "aura", "spell": 92093,
+     "equals": 0, "within_ms": 3000},
     {"action": "add_item", "actor": "wh", "item": 15807},
     {"action": "equip", "actor": "wh", "item": 15807, "slot": 17},
     {"action": "wait", "label": "Let the weapon swap cooldown expire", "ms": 2000},
@@ -41,9 +41,11 @@
      "save_as": "shots"},
     {"action": "snapshot", "actor": "wh", "metric": "spell_damage_total", "spell": 75, "target": "dummy",
      "save_as": "shot_damage"},
-    {"action": "assert", "label": "SETUP: Light Crossbow shots stay in the damage-capped band", "actor": "wh",
+    {"action": "assert", "label": "SETUP: Light Crossbow shots stay in the measured damage band", "actor": "wh",
      "metric": "spell_damage_total", "spell": 75, "target": "dummy", "ratio_to": "shots", "min": 25, "max": 70},
-    {"action": "assert", "label": "Rage scales with shot damage at 150 / 230.6 internal per point", "actor": "wh",
-     "metric": "power", "power": 1, "ratio_to": "shot_damage", "min": 0.58, "max": 0.67}
+    {"action": "assert", "label": "SETUP: no Deadeye Energize Rage landed", "actor": "wh",
+     "metric": "spell_energize_count", "spell": 521239, "equals": 0},
+    {"action": "assert", "label": "DISCRIMINATING: Rage scales with shot damage at 37.5 / 230.6 internal per point",
+     "actor": "wh", "metric": "power", "power": 1, "ratio_to": "shot_damage", "min": 0.12, "max": 0.165}
   ]
 }
