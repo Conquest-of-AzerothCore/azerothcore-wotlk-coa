@@ -39,6 +39,10 @@ for the email lookup (see Deploy notes).
   it only if the character is not a GM, not in Mercenary mode and not in a high-risk zone. Otherwise the stored name is
   kept, so a hidden session leaves no trace (no packet, no new name, no logout time). The logout itself sends nothing;
   friends see it with the next presence poll (see Presence timing).
+  The stored name is also replaced as soon as a friend is shown a visible character under another name
+  (`RealId::LearnsName`, in the poll and in `SMSG_LIST`). Without that, a friend seen online as `NewAlt` who then went
+  hidden would fall back to the older stored name, while a real logout would leave `NewAlt`: the name would tell the
+  two apart.
 - Invite rows (`displayName` in an Invite) show the character that sent the invite.
 
 ## Privacy rule
@@ -209,7 +213,9 @@ script veto (`OnPlayerCanUseChat`). A dropped `CMSG_HELLO` gets no `SMSG_FEATURE
 - The note reaches someone who is not yet a friend, so it is dropped (the invite and its `SMSG_RESULT` are
   unchanged) when the sender is muted (same checks as a Real ID whisper, see Whispers step 3), is a trial account
   while `Trial.Restriction.Chat` is on, or is below `ChatLevelReq.Whisper` - the gates a stock whisper to a stranger
-  uses (`RealId::InviteNoteAllowed`).
+  uses (`RealId::InviteNoteAllowed`). It is also dropped when it contains a control character or `|` (so no
+  newlines, colour codes, textures or links: `RealId::NoteTextAllowed`), or when `ChatFilter.Whisper` is on and the
+  chat filter matches it.
 - Removing a friend and deleting an invite (decline, expired, inviter full) are synchronous characters-DB writes, done
   before the caches change, so a later login or reinvite never reads a row that is about to be deleted.
 - Pending invites expire after 30 days. Expired rows are purged once at worldserver startup (when the feature is

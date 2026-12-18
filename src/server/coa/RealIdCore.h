@@ -54,6 +54,7 @@ namespace RealId
 
     bool Visible(Viewer const& viewer, Presence const& target);
     bool UpdateOfflineName(Presence const& leaving, Viewer const* onlineFriend);
+    bool LearnsName(FriendRecord const& shown, std::string const& offlineName);
     FriendRecord BuildRecord(std::uint32_t presenceId, std::string const& note, std::string const& offlineName,
                              Presence const* target, Viewer const& viewer);
 
@@ -117,6 +118,7 @@ namespace RealId
     };
 
     bool InviteNoteAllowed(bool muted, bool trialRestricted, std::uint32_t level, std::uint32_t whisperLevelReq);
+    bool NoteTextAllowed(std::string const& note);
 
     Result SenderResult(std::optional<InviteTarget> const& target, bool throttleAllowed, std::uint32_t senderFriendCount);
 }

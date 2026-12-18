@@ -70,6 +70,11 @@ namespace RealId
         return !leaving.gm && !leaving.mercenary && !leaving.highRisk;
     }
 
+    bool LearnsName(FriendRecord const& shown, std::string const& offlineName)
+    {
+        return shown.online && shown.charName != offlineName;
+    }
+
     std::optional<Result> WhisperBlock(bool senderCanSpeak, Presence const& sender, Viewer const& senderView,
                                        Presence const* receiver, Viewer const& receiverView)
     {
@@ -314,6 +319,15 @@ namespace RealId
     bool InviteNoteAllowed(bool muted, bool trialRestricted, std::uint32_t level, std::uint32_t whisperLevelReq)
     {
         return !muted && !trialRestricted && level >= whisperLevelReq;
+    }
+
+    bool NoteTextAllowed(std::string const& note)
+    {
+        return std::none_of(note.begin(), note.end(), [](char c)
+            {
+                auto const byte = static_cast<std::uint8_t>(c);
+                return byte < 0x20 || byte == 0x7F || c == '|';
+            });
     }
 
     Result SenderResult(std::optional<InviteTarget> const& target, bool throttleAllowed, std::uint32_t senderFriendCount)

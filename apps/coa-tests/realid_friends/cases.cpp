@@ -209,5 +209,24 @@ int main()
         assert(!InviteNoteAllowed(false, false, 9, 10));
         assert(InviteNoteAllowed(false, false, 10, 10));
     }
+    {
+        assert(NoteTextAllowed("") && NoteTextAllowed("hi, it's me") && NoteTextAllowed("gr\xC3\xBC\xC3\x9F" "e"));
+        assert(!NoteTextAllowed("line\nbreak") && !NoteTextAllowed("tab\there") && !NoteTextAllowed(std::string("a\0b", 3)));
+        assert(!NoteTextAllowed("del\x7F") && !NoteTextAllowed("|cffff0000red|r") && !NoteTextAllowed("|Hitem:1|h[x]|h"));
+    }
+    {
+        Presence alt{9, "NewAlt", 1, 2, 10, 14, 0, 1, false, false, false};
+        Viewer const enemy{0, false};
+        std::string stored = "OldMain";
+        auto const seen = BuildRecord(5, "", stored, &alt, enemy);
+        assert(seen.online && LearnsName(seen, stored));
+        stored = seen.charName;
+        assert(!LearnsName(seen, stored));
+        alt.highRisk = true;
+        auto const hiddenNow = BuildRecord(5, "", stored, &alt, enemy);
+        auto const loggedOut = BuildRecord(5, "", stored, nullptr, enemy);
+        assert(!hiddenNow.online && hiddenNow == loggedOut && hiddenNow.displayName == "NewAlt");
+        assert(!LearnsName(hiddenNow, "OldMain") && !LearnsName(loggedOut, "OldMain"));
+    }
     return 0;
 }

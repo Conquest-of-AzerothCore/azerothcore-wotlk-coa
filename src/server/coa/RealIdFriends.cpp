@@ -221,6 +221,24 @@ namespace
         return result ? result->Fetch()[0].Get<uint32>() : 0;
     }
 
+    void RememberSeenName(RealIdFriendship& friendship, uint32 presenceId, RealId::FriendRecord const& shown)
+    {
+        if (!RealId::LearnsName(shown, friendship.friendOfflineName))
+            return;
+        friendship.friendOfflineName = shown.charName;
+        CharacterDatabasePreparedStatement* stmt = CharacterDatabase.GetPreparedStatement(
+            friendship.isAccountLo ? CHAR_UPD_REALID_CHAR_HI : CHAR_UPD_REALID_CHAR_LO);
+        stmt->SetData(0, shown.charName);
+        stmt->SetData(1, presenceId);
+        CharacterDatabase.Execute(stmt);
+    }
+
+    bool NoteTextAccepted(std::string const& note)
+    {
+        return RealId::NoteTextAllowed(note)
+            && !(sWorld->getBoolConfig(CONFIG_CHAT_FILTER_WHISPER) && Player::IsChatFiltered(note));
+    }
+
     enum class Acceptance { Befriended, Consumed, Failed };
 
     Acceptance Befriend(Player* player, uint32 account, RealIdAccount& me, uint32 inviteId,
@@ -282,11 +300,12 @@ void RealIdFriends::OnHello(Player* player)
 
     RealId::Viewer const viewer = ViewerOf(player);
     std::vector<RealId::FriendRecord> records;
-    for (auto const& [presenceId, friendship] : me.friends)
+    for (auto& [presenceId, friendship] : me.friends)
     {
         std::optional<RealId::Presence> target = TargetPresence(friendship.other);
         records.push_back(RealId::BuildRecord(presenceId, friendship.note, friendship.friendOfflineName,
             target ? &*target : nullptr, viewer));
+        RememberSeenName(friendship, presenceId, records.back());
     }
     std::vector<RealId::InviteRecord> invites;
     uint32 const cutoff = InviteCutoff();
@@ -352,7 +371,7 @@ void RealIdFriends::PollPresence()
         return;
 
     std::map<uint32, std::optional<RealId::Presence>> presences;
-    for (auto const& [viewer, data] : Online)
+    for (auto& [viewer, data] : Online)
     {
         if (!data.announcedSupport)
             continue;
@@ -360,7 +379,7 @@ void RealIdFriends::PollPresence()
         if (!viewerPlayer)
             continue;
         RealId::Viewer const view = ViewerOf(viewerPlayer);
-        for (auto const& [presenceId, friendship] : data.friends)
+        for (auto& [presenceId, friendship] : data.friends)
         {
             auto known = presences.find(friendship.other);
             if (known == presences.end())
@@ -368,6 +387,7 @@ void RealIdFriends::PollPresence()
             std::optional<RealId::Presence> const& target = known->second;
             RealId::FriendRecord const record = RealId::BuildRecord(presenceId, friendship.note,
                 friendship.friendOfflineName, target ? &*target : nullptr, view);
+            RememberSeenName(friendship, presenceId, record);
             if (std::optional<RealId::Bytes> bytes = Tracker.Diff(viewer, record))
                 Send(viewerPlayer, RealId::SMSG_FRIEND_UPDATE, *bytes);
         }
@@ -384,6 +404,8 @@ void RealIdFriends::HandleInvite(Player* player, std::string target, std::string
         && player->GetSession()->IsTrialAccount();
     note = RealId::InviteNoteAllowed(Muted(player), trialRestricted, player->GetLevel(),
         sWorld->getIntConfig(CONFIG_CHAT_WHISPER_LEVEL_REQ)) ? RealId::TruncateUtf8(note, RealId::NoteMaxChars) : "";
+    if (!NoteTextAccepted(note))
+        note.clear();
 
     std::optional<RealId::InviteTarget> parsed = RealId::ParseTarget(target);
     bool const allowed = parsed && Throttle.Allow(account, Now());
