@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "name": "Dire Maul North guards space their strikes 3.5 seconds apart",
-  "contract": "Guard Fengus (14321) chained Counter Strike (2100195, from Retaliation 2100194), Fierce Blow (975011), Strike (15580) and Mortal Strike (2100005) within a fraction of a second, and Retaliation fired a Counter Strike on every melee ability that hit him. Captain Kromcrush (14325) did the same with his Retaliation strike (22858), Fierce Blow, Cleave (2100004), Mortal Cleave (22859), Bloodthirst (2100268) and Bruising Blow (2100002). Expected: each of these abilities waits until 3.5 seconds have passed since the boss's last one; a refused cast is dropped.",
+  "name": "Dire Maul North bosses space their melee strikes 3.5 seconds apart",
+  "contract": "Guard Fengus (14321) chained Counter Strike (2100195, from Retaliation 2100194), Fierce Blow (975011), Strike (15580) and Mortal Strike (2100005) within a fraction of a second, and Retaliation fired a Counter Strike on every melee ability that hit him. Captain Kromcrush (14325) did the same with his Retaliation strike (22858), Fierce Blow, Cleave (2100004), Mortal Cleave (22859), Bloodthirst (2100268) and Bruising Blow (2100002). Guard Mol'dar (14326), Guard Slip'kik (14323), Stomper Kreeg (14322) and King Gordok (11501) run the same kind of independent melee timers. Expected: each of these abilities waits until 3.5 seconds have passed since the boss's last one; a refused cast is dropped.",
   "timeout_ms": 90000,
   "location": {
     "map": 0,
@@ -164,6 +164,82 @@
       "actor": "kromcrush",
       "metric": "creature_cast_result",
       "spell": 22858,
+      "equals": 187
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "as": "moldar",
+      "entry": 14326,
+      "distance": 2
+    },
+    {
+      "action": "cast",
+      "label": "Mol'dar casts Cleave",
+      "actor": "moldar",
+      "spell": 2100004,
+      "target": "p"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Cleave starts",
+      "actor": "moldar",
+      "metric": "creature_cast_result",
+      "spell": 2100004,
+      "equals": 255
+    },
+    {
+      "action": "cast",
+      "label": "Mol'dar tries Bloodthirst right after Cleave",
+      "actor": "moldar",
+      "spell": 2100268,
+      "target": "p",
+      "allowed_refusal": 187
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Mol'dar's Bloodthirst within 3.5 s of Cleave is refused",
+      "actor": "moldar",
+      "metric": "creature_cast_result",
+      "spell": 2100268,
+      "equals": 187
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "as": "gordok",
+      "entry": 11501,
+      "distance": 2
+    },
+    {
+      "action": "cast",
+      "label": "King Gordok casts Mortal Strike",
+      "actor": "gordok",
+      "spell": 2100005,
+      "target": "p"
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Mortal Strike starts",
+      "actor": "gordok",
+      "metric": "creature_cast_result",
+      "spell": 2100005,
+      "equals": 255
+    },
+    {
+      "action": "cast",
+      "label": "King Gordok tries Fierce Blow right after Mortal Strike",
+      "actor": "gordok",
+      "spell": 975011,
+      "target": "p",
+      "allowed_refusal": 187
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: King Gordok's Fierce Blow within 3.5 s of Mortal Strike is refused",
+      "actor": "gordok",
+      "metric": "creature_cast_result",
+      "spell": 975011,
       "equals": 187
     }
   ]
