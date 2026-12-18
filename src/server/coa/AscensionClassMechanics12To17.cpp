@@ -96,18 +96,16 @@ bool IsSuccessfulHostileHit(Player const* player, Unit const* target,
 struct BattleRhythmProc final : DataMap::Base
 {
     Milliseconds Time = Milliseconds::zero();
-    bool Triggered = false;
 };
 
-bool ClaimBattleRhythmProc(Player* player, bool triggered)
+bool ClaimBattleRhythmProc(Player* player)
 {
     Milliseconds const now = GameTime::GetGameTimeMS();
     BattleRhythmProc* last = player->CustomData.GetDefault<BattleRhythmProc>(BattleRhythmProcKey);
-    if (last->Time == now && (triggered || last->Triggered))
+    if (last->Time == now)
         return false;
 
     last->Time = now;
-    last->Triggered = triggered;
     return true;
 }
 
@@ -150,7 +148,7 @@ void HandleAscensionClassMechanics12To17Hit(Spell* spell, Player* player,
         info->Id != SPELL_BARBARIAN_BATTLE_RHYTHM_ENERGIZE &&
         (!spell->IsTriggered() || info->SpellFamilyName == uint32(CLASS_BARBARIAN) + 6) &&
         player->HasAura(SPELL_BARBARIAN_BATTLE_RHYTHM) && IsSuccessfulHostileHit(player, target, missInfo, damage) &&
-        ClaimBattleRhythmProc(player, spell->IsTriggered()))
+        ClaimBattleRhythmProc(player))
         player->CastSpell(player, SPELL_BARBARIAN_BATTLE_RHYTHM_ENERGIZE, true);
 
     if (spell->IsTriggered())

@@ -3,7 +3,7 @@
   "name": "Seismic Crash rank 10 generates 2 Earthshaping like the lower ranks",
   "contract": [
     "Seismic Crash builds 2 Earthshaping 680441 per cast while 92149 is known (server gain rule). The rule stopped at",
-    "rank 7 503264; ranks 8-10 (503265, 503266 top) carry the same effects (Spell.dbc diff) and generated none. A",
+    "rank 8 503264; ranks 9-10 (503265, 503266 top) carry the same effects (Spell.dbc diff) and generated none. A",
     "level 80 Primalist in specialization 95 with only rank 10 known casts it from 0 Earthshaping: 2 stacks."
   ],
   "timeout_ms": 60000,

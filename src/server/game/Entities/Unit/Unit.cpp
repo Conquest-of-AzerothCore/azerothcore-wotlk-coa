@@ -1362,7 +1362,7 @@ uint32 Unit::DealDamage(Unit* attacker, Unit* victim, uint32 damage, CleanDamage
         // the absorbed amount, so a fully absorbed weapon swing has just been rewarded to the attacker
         // by the melee branch - with its weapon-speed factor - and paying again here doubled it. That
         // branch is also the one that decides what earns attacker rage at all, so rewarding here would
-        // additionally pay for fully absorbed spells and ranged attacks, which earn none.
+        // additionally pay for fully absorbed spells and non-Auto-Shot ranged attacks, which earn none.
         if (cleanDamage && cleanDamage->absorbed_damage && victim->HasActivePowerType(POWER_RAGE))
             victim->RewardRage(cleanDamage->absorbed_damage, 0, false);
 

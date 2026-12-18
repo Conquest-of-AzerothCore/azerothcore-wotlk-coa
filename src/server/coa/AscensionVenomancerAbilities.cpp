@@ -173,7 +173,7 @@ public:
         if (!player || caster != player)
             return;
         if (Venom(info) && player->CanReceivePowerFromSpell(POWER_ENERGY) && Chance(player,500230))
-            player->EnergizeBySpell(player,525041,5,POWER_ENERGY);
+            player->EnergizeBySpell(player,525041,Amount(525041),POWER_ENERGY);
         if (spell->IsTriggered())
             return;
         Finish(player,spell);
@@ -283,9 +283,14 @@ public:
     }
     void OnSpellSuccessfulInterrupt(Spell* spell, Unit*) override
     {
+        if (!spell || spell->GetScriptValue(707393))
+            return;
         Player* player = Owner(spell->GetCaster());
         if (player && player == spell->GetCaster() && player->HasAura(706027))
+        {
+            spell->SetScriptValue(707393, 1);
             Cast(player,player,707393);
+        }
     }
 };
 void InterruptPulledCast(Unit* target)
