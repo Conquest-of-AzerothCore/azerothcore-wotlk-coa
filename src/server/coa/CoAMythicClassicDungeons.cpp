@@ -1679,6 +1679,8 @@ namespace
             player->RemoveAurasDueToSpell(SpellHuntersMark);
             player->RemoveAurasDueToSpell(SpellHexOfTheSwine);
             player->RemoveAurasDueToSpell(SpellOverload);
+            for (uint32 spell : { SpellSoakMarkerPurple, SpellSoakMarkerWhite, SpellSoakMarkerGreen })
+                player->RemoveAurasDueToSpell(spell);
             player->RemoveAurasDueToSpell(SpellBurdenOfStone);
         }
         Key const key = KeyOf(boss);
