@@ -61,7 +61,7 @@ class aura_ascension_templar_event : public AuraScript
                    (id == 520007 || roll_chance_f(chance));
         }
         case 704116:
-            return damage && crit && (Named(info, 801443) || Named(info, 801446));
+            return damage && crit && (Named(info, 801443) || Named(info, 801446) || (info && info->Id == 500689));
         case 706385:
             return damage && periodic && Named(info, 804906);
         case 707391:
@@ -98,9 +98,12 @@ class aura_ascension_templar_event : public AuraScript
         case 803893:
         case 801463:
         case 801466:
+            return damage && !periodic && (Ability(info) || consecratedZealotry);
         case 804932:
         case 806516:
-            return damage && !periodic && (Ability(info) || consecratedZealotry);
+            return !periodic && Ability(info) &&
+                   (damage || ((Named(info, 804906) || Named(info, 803872)) &&
+                               (event.GetHitMask() & (PROC_HIT_NORMAL | PROC_HIT_CRITICAL))));
         default:
             return false;
         }
@@ -210,8 +213,6 @@ class aura_ascension_templar_event : public AuraScript
                 Cast(player, player, 807648);
             break;
         case 806516:
-            if (Aura* aura = player->GetAura(805390))
-                aura->SetScriptValue(805390, std::max(0, aura->GetDuration()));
             Cast(player, player, 805390);
             break;
         default:
