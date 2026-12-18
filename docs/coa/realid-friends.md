@@ -58,7 +58,7 @@ Little endian. `str` = `u32 length` followed by that many raw bytes (no terminat
 | Opcode | Value | Dir | Payload |
 |---|---|---|---|
 | CMSG_HELLO | 0x5EA | C->S | client announces support; server replies `SMSG_FEATURE` then `SMSG_LIST`. When the feature is disabled the reply is only `SMSG_FEATURE` with `enabled=0, ownAccountId=0` (no `SMSG_LIST`) |
-| CMSG_INVITE | 0x5EB | C->S | `str target`, `str note` (note max 127 chars). `target` is an email (contains `@`) or an all-digit account id |
+| CMSG_INVITE | 0x5EB | C->S | `str target`, `str note` (note max 127 chars). `target` containing `@` is an email; otherwise it must be 1-10 ASCII digits with value 1..4294967295 (an account id) |
 | CMSG_INVITE_RESPOND | 0x5EC | C->S | `u32 inviteId`, `u8 accept` |
 | CMSG_REMOVE | 0x5ED | C->S | `u32 presenceId` |
 | CMSG_SET_NOTE | 0x5EE | C->S | `u32 presenceId`, `str note` (max 127 chars) |
@@ -103,7 +103,7 @@ Offline/hidden Record: `u32 presenceId, str displayName, str note, u8 0` and not
 | Code | Name | Meaning |
 |---|---|---|
 | 0 | INVITE_SENT | returned for every well-formed target, whether or not it exists, is self, or is already a friend |
-| 1 | INVALID_TARGET | target is empty, contains '@'-less non-digits, or is all digits but not 1–10 digits with value 1..4294967295 |
+| 1 | INVALID_TARGET | target is empty, has no '@' and contains non-digits, or is all digits but not 1-10 digits with value 1..4294967295 |
 | 2 | THROTTLED | more than 10 well-formed invites in the rolling hour (every well-formed invite counts, whatever its outcome) |
 | 3 | FRIEND_LIMIT | the sender's own friend list is already at 100 |
 | 4 | WHISPER_OFFLINE | target offline or hidden (indistinguishable) |
@@ -122,5 +122,5 @@ Offline/hidden Record: `u32 presenceId, str displayName, str note, u8 0` and not
 - `FRIEND_LIMIT` applies only to the sender's own list being at 100.
 - Throttling: 10 invites per rolling hour per sender. EVERY well-formed invite counts toward the throttle,
   whatever its outcome (dropped, unknown target, self, existing friend). The throttle is checked before any
-  lookup, so `THROTTLED` cannot be used as a side channel to probe targets.
+  lookup, so `THROTTLED` cannot be used as a side channel to probe targets. A request rejected with `THROTTLED` does not itself count.
 - Pending invites expire after 30 days.
