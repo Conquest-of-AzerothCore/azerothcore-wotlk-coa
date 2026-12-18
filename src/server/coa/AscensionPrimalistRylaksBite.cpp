@@ -125,7 +125,6 @@ class spell_ascension_primal_rush_pet : public SpellScript
         _enemiesInLine = !targets.empty();
     }
 
-    // A rush with no enemy in its line keeps the flat Rage; otherwise each enemy hit grants it.
     void SkipFlatRage(SpellEffIndex effIndex)
     {
         if (_enemiesInLine)
