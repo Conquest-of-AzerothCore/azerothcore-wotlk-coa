@@ -8655,7 +8655,6 @@ namespace
         state.first = Now() + 30000;
         state.marked = target->GetGUID();
         CastAura(boss, target, SpellDeadlyMark, 5000);
-        CastAura(boss, target, SpellAmbushZone, 5000);
         CastAura(boss, target, SpellSoakMarkerGreen, 5000);
         boss->TextEmote("Bazzalan marks " + target->GetName() + " for death! Share the ambush!", target, true);
         Begin(boss, state, SpellDeadlyAmbush, target, 5000, true, false,
@@ -10194,10 +10193,7 @@ namespace
             victim->NearTeleportTo(hold.GetPositionX(), hold.GetPositionY(), boss->GetPositionZ() + 1.0f,
                 victim->GetOrientation());
             if (TempSummon* mark = Stalker(boss, state, land, 7000))
-            {
-                Apply(mark, mark, SpellOgreTossMark, 7000);
                 Apply(mark, mark, SpellSoakMarkerBrown, 7000);
-            }
             boss->TextEmote("Fengus grabs " + victim->GetName()
                 + (other ? " and prepares to hurl them at " + other->GetName() + "!" : " and prepares to hurl them!"),
                 victim, true);
