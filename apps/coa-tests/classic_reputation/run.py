@@ -28,7 +28,6 @@ def expected_rows():
         if faction in TBC_CAPITALS:
             targets[TBC_CAPITALS[faction]] = 0.25
         rows.append((faction, targets))
-    rows += [(capital, {}) for capital in CAPITALS]
     return rows
 
 
@@ -48,6 +47,8 @@ def main():
                       f'got[t.faction] = t.rate;')
         expected = ', '.join(f'{{{target}, {rate}f}}' for target, rate in sorted(targets.items()))
         checks.append(f'      assert((got == std::map<uint32, float>{{ {expected} }})); }}')
+    for capital in CAPITALS:
+        checks.append(f'    assert(!Find({capital}));')
     code = '''#include "ClassicPlusReputation.h"
 #include <cassert>
 #include <map>
@@ -70,8 +71,8 @@ int main()
                         '-I', str(ROOT / 'src/server/game/Reputation'), '-I', str(ROOT / 'src/common'),
                         str(out / 'main.cpp'), '-o', str(exe)], check=True)
         subprocess.run([str(exe)], check=True)
-    print('PASS: vanilla Alliance, Horde and Steamwheedle spillover, no capital-to-capital spillover, '
-          'gated by ClassicPlus.ReputationSpillover and level 60 before the database template')
+    print('PASS: vanilla Alliance, Horde and Steamwheedle spillover; individual capitals fall through to '
+          'reputation_spillover_template before level 61, gated by ClassicPlus.ReputationSpillover and level 60')
 
 
 if __name__ == '__main__':
