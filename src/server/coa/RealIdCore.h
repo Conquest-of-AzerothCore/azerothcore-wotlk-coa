@@ -1,6 +1,7 @@
 #ifndef COA_REAL_ID_CORE_H
 #define COA_REAL_ID_CORE_H
 
+#include <cstddef>
 #include <cstdint>
 #include <deque>
 #include <map>
@@ -26,6 +27,9 @@ namespace RealId
 
     constexpr std::uint32_t FriendLimit = 100, InvitesPerHour = 10, PendingIncomingLimit = 50,
         InviteExpirySeconds = 30 * 24 * 3600, NoteMaxChars = 127, WhisperMaxChars = 255;
+    constexpr std::uint32_t RequestBurst = 16, RequestRefillPerSecond = 4;
+
+    std::string TruncateUtf8(std::string const& text, std::size_t maxChars);
 
     enum PresenceFlags : std::uint8_t { PRESENCE_AFK = 1, PRESENCE_DND = 2 };
 
@@ -86,6 +90,18 @@ namespace RealId
 
     private:
         std::map<std::uint32_t, std::deque<std::uint32_t>> m_sent;
+    };
+
+    class RequestLimiter
+    {
+    public:
+        bool Allow(std::uint32_t account, std::uint64_t nowMs);
+        void Prune(std::uint64_t nowMs);
+        std::size_t Tracked() const { return m_buckets.size(); }
+
+    private:
+        struct Bucket { std::uint64_t milliTokens, lastMs; };
+        std::map<std::uint32_t, Bucket> m_buckets;
     };
 
     Result SenderResult(std::optional<InviteTarget> const& target, bool throttleAllowed, std::uint32_t senderFriendCount);

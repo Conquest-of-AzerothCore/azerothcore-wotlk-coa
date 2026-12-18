@@ -1,5 +1,7 @@
 #include "RealIdCore.h"
 #include "AscensionPresencePrivacyPolicy.h"
+#include <algorithm>
+#include <limits>
 
 namespace RealId
 {
@@ -171,7 +173,8 @@ namespace RealId
 
     void PresenceTracker::ForgetViewer(std::uint32_t viewerAccount)
     {
-        _sent.erase(_sent.lower_bound({viewerAccount, 0}), _sent.upper_bound({viewerAccount, UINT32_MAX}));
+        std::uint32_t const last = std::numeric_limits<std::uint32_t>::max();
+        _sent.erase(_sent.lower_bound({viewerAccount, 0}), _sent.upper_bound({viewerAccount, last}));
     }
 
     void PresenceTracker::ForgetFriend(std::uint32_t viewerAccount, std::uint32_t presenceId)
@@ -198,7 +201,7 @@ namespace RealId
                 return std::nullopt;
             value = value * 10 + std::uint64_t(c - '0');
         }
-        if (value == 0 || value > UINT32_MAX)
+        if (value == 0 || value > std::numeric_limits<std::uint32_t>::max())
             return std::nullopt;
         return InviteTarget{false, {}, static_cast<std::uint32_t>(value)};
     }
@@ -212,6 +215,78 @@ namespace RealId
             return false;
         sent.push_back(now);
         return true;
+    }
+
+    std::string TruncateUtf8(std::string const& text, std::size_t maxChars)
+    {
+        std::string out;
+        std::size_t chars = 0, i = 0;
+        while (i < text.size() && chars < maxChars)
+        {
+            auto const lead = static_cast<std::uint8_t>(text[i]);
+            std::size_t length = 0;
+            std::uint32_t code = 0;
+            if (lead < 0x80)
+                length = 1, code = lead;
+            else if (lead >= 0xC2 && lead <= 0xDF)
+                length = 2, code = lead & 0x1Fu;
+            else if (lead >= 0xE0 && lead <= 0xEF)
+                length = 3, code = lead & 0x0Fu;
+            else if (lead >= 0xF0 && lead <= 0xF4)
+                length = 4, code = lead & 0x07u;
+
+            bool valid = length != 0 && i + length <= text.size();
+            for (std::size_t k = 1; valid && k < length; ++k)
+            {
+                auto const next = static_cast<std::uint8_t>(text[i + k]);
+                valid = (next & 0xC0) == 0x80;
+                code = (code << 6) | (next & 0x3Fu);
+            }
+            if (valid && length == 3)
+                valid = code >= 0x800 && (code < 0xD800 || code > 0xDFFF);
+            if (valid && length == 4)
+                valid = code >= 0x10000 && code <= 0x10FFFF;
+
+            if (!valid)
+            {
+                ++i;
+                continue;
+            }
+            out.append(text, i, length);
+            i += length;
+            ++chars;
+        }
+        return out;
+    }
+
+    bool RequestLimiter::Allow(std::uint32_t account, std::uint64_t nowMs)
+    {
+        constexpr std::uint64_t full = std::uint64_t(RequestBurst) * 1000;
+        auto [it, added] = m_buckets.try_emplace(account, Bucket{full, nowMs});
+        Bucket& bucket = it->second;
+        if (!added && nowMs > bucket.lastMs)
+        {
+            std::uint64_t const elapsed = std::min<std::uint64_t>(nowMs - bucket.lastMs, full);
+            bucket.milliTokens = std::min(full, bucket.milliTokens + elapsed * RequestRefillPerSecond);
+            bucket.lastMs = nowMs;
+        }
+        if (bucket.milliTokens < 1000)
+            return false;
+        bucket.milliTokens -= 1000;
+        return true;
+    }
+
+    void RequestLimiter::Prune(std::uint64_t nowMs)
+    {
+        constexpr std::uint64_t full = std::uint64_t(RequestBurst) * 1000;
+        for (auto it = m_buckets.begin(); it != m_buckets.end();)
+        {
+            std::uint64_t const elapsed = nowMs > it->second.lastMs ? nowMs - it->second.lastMs : 0;
+            if (it->second.milliTokens + std::min(elapsed, full) * RequestRefillPerSecond >= full)
+                it = m_buckets.erase(it);
+            else
+                ++it;
+        }
     }
 
     Result SenderResult(std::optional<InviteTarget> const& target, bool throttleAllowed, std::uint32_t senderFriendCount)

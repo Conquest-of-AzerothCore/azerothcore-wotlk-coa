@@ -1,5 +1,4 @@
 using namespace RealId;
-using u8 = std::uint8_t;
 static uint32 word(Bytes const& b, size_t& i)
 {
     assert(i + 4 <= b.size()); uint32 n = 0; for (int k = 0; k < 4; ++k) n |= uint32(b[i++]) << (k * 8); return n;
@@ -142,6 +141,49 @@ int main()
         leaving.mercenary = false; leaving.gm = true;
         assert(!UpdateOfflineName(leaving, &sameTeam));
         assert(!UpdateOfflineName(leaving, nullptr));
+    }
+    {
+        assert(TruncateUtf8("hello", 3) == "hel" && TruncateUtf8("hi", 10) == "hi" && TruncateUtf8("", 5).empty());
+        assert(TruncateUtf8("hello", 0).empty());
+        std::string const two = "\xC3\xA9", three = "\xE2\x82\xAC", four = "\xF0\x9F\x98\x80";
+        assert(TruncateUtf8("a" + two + "b", 2) == "a" + two);
+        assert(TruncateUtf8(two + two, 1) == two);
+        assert(TruncateUtf8("a" + three + "b", 1) == "a" && TruncateUtf8("a" + three + "b", 2) == "a" + three);
+        assert(TruncateUtf8(three + three, 1) == three);
+        assert(TruncateUtf8("a" + four + "b", 2) == "a" + four && TruncateUtf8(four + four, 1) == four);
+        std::string many;
+        for (int k = 0; k < 256; ++k) many += four;
+        std::string const cut = TruncateUtf8(many, WhisperMaxChars);
+        assert(cut.size() == 255 * 4 && cut == many.substr(0, 255 * 4));
+        assert(TruncateUtf8("\x80" "a", 5) == "a");
+        assert(TruncateUtf8("a\xC3", 5) == "a");
+        assert(TruncateUtf8("\xC0\xAF" "b", 5) == "b");
+        assert(TruncateUtf8("\xED\xA0\x80" "c", 5) == "c");
+        assert(TruncateUtf8("\xF4\x90\x80\x80" "d", 5) == "d");
+        assert(TruncateUtf8("\xE0\x80\x80" "e", 5) == "e");
+        assert(TruncateUtf8("\xFF" "b\xFE", 5) == "b");
+        assert(TruncateUtf8("\xE2\x82" "c", 5) == "c");
+        assert(TruncateUtf8("a" + four.substr(0, 3), 5) == "a");
+        assert(TruncateUtf8("\x80\x80" "ab", 1) == "a");
+    }
+    {
+        RequestLimiter r;
+        for (int k = 0; k < 16; ++k) assert(r.Allow(1, 1000));
+        assert(!r.Allow(1, 1000));
+        assert(!r.Allow(1, 1249));
+        assert(r.Allow(1, 1250) && !r.Allow(1, 1250));
+        assert(r.Allow(2, 1000));
+        r.Prune(1100);
+        assert(r.Tracked() == 2);
+        r.Prune(1250);
+        assert(r.Tracked() == 1);
+        r.Prune(5250);
+        assert(r.Tracked() == 0);
+        for (int k = 0; k < 16; ++k) assert(r.Allow(1, 9000));
+        assert(!r.Allow(1, 9000));
+        assert(r.Allow(1, 9000 + 1000) && r.Allow(1, 10000) && r.Allow(1, 10000) && r.Allow(1, 10000));
+        assert(!r.Allow(1, 10000));
+        assert(!r.Allow(1, 5000));
     }
     return 0;
 }
