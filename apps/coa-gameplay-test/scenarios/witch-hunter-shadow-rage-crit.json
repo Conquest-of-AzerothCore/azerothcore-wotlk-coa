@@ -309,6 +309,7 @@
       "actor": "wh",
       "metric": "spell_damage_count",
       "spell": 567570,
+      "pet": true,
       "target": "golem",
       "critical": true,
       "min": 5
@@ -319,6 +320,7 @@
       "actor": "wh",
       "metric": "spell_damage_count",
       "spell": 567570,
+      "pet": true,
       "target": "golem",
       "critical": false,
       "equals": 0
