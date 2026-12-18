@@ -45,6 +45,8 @@
 #include "ArenaTeam.h"
 #include "ArenaTeamMgr.h"
 
+#include <algorithm>
+
 Roll::Roll(ObjectGuid _guid, LootItem const& li) : itemGUID(_guid), itemid(li.itemid),
     itemRandomPropId(li.randomPropertyId), itemRandomSuffix(li.randomSuffix), itemCount(li.count),
     totalPlayersRolling(0), totalNeed(0), totalGreed(0), totalPass(0), itemSlot(0),
@@ -1568,6 +1570,11 @@ bool Group::CountRollVote(ObjectGuid playerGUID, ObjectGuid Guid, uint8 Choice)
         return true;
     }
     return false;
+}
+
+bool Group::HasPendingRollFor(Loot const* loot) const
+{
+    return std::ranges::any_of(RollId, [loot](Roll* roll) { return roll->getLoot() == loot; });
 }
 
 //called when roll timer expires

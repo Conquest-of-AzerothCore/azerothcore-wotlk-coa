@@ -72,6 +72,7 @@
 #include "GridNotifiers.h"
 #include "GridNotifiersImpl.h"
 #include "Group.h"
+#include "GroupMgr.h"
 #include "Item.h"
 #include "Log.h"
 #include "LootMgr.h"
@@ -255,7 +256,8 @@ public:
         if (!player)
             return true;
 
-        if (me->m_groupLootTimer && !me->loot.isLooted())
+        Group const* group = sGroupMgr->GetGroupByGUID(me->lootingGroupLowGUID);
+        if (group && group->HasPendingRollFor(&me->loot))
             return true;
 
         if (!WorldforgedLootStore::Instance().HasLooted(player->GetGUID().GetCounter(), me->GetSpawnId()))

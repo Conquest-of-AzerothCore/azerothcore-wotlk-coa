@@ -3,8 +3,8 @@
   "name": "A Worldforged cache cannot be reopened while its group roll is pending (#14790)",
   "contract": [
     "Issue #14790: Redfang's Cache (spawn 6942481, entry 835953, Melika's Ring 500813 at 100%) went back to GO_READY while its group roll was still pending. Opening it again generated a new loot, which cancelled the open roll and started another one, so the group saw endless rolls.",
-    "WorldforgedPickupAI::GossipHello now refuses a use while the object's group loot timer runs and its loot is not taken. Redridge gnolls guard the cache, so each opener carries a fixture Divine Shield 642 while it casts.",
-    "Expected: under group loot, the second member's open shows no loot while the first roll is pending; that roll still resolves (need wins over pass), the winner carries exactly one ring and finds the cache spent."
+    "WorldforgedPickupAI::GossipHello now refuses a use while a group roll is pending for the cache's loot. Redridge gnolls guard the cache, so each opener carries a fixture Divine Shield 642 while it casts.",
+    "Expected: under group loot, the second member's open shows no loot while the first roll is pending; both members can pass and reopen before the original timer expires; need then wins the next roll, and the winner finds the cache spent."
   ],
   "timeout_ms": 120000,
   "location": {
@@ -156,6 +156,49 @@
       "action": "loot_roll",
       "actor": "roller",
       "item": 500813,
+      "vote": 0
+    },
+    {
+      "action": "loot_roll",
+      "actor": "other",
+      "item": 500813,
+      "vote": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "roller",
+      "spell": 642,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "roller",
+      "spell": 642,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "roller",
+      "spell": 3365,
+      "target_gameobject": 835953
+    },
+    {
+      "action": "wait",
+      "ms": 5500
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the cache reopens after both players pass, before the roll timer expires",
+      "actor": "roller",
+      "metric": "loot_entry",
+      "item": 500813,
+      "equals": 500813,
+      "within_ms": 2000
+    },
+    {
+      "action": "loot_roll",
+      "actor": "roller",
+      "item": 500813,
       "vote": 1
     },
     {
@@ -166,7 +209,7 @@
     },
     {
       "action": "assert",
-      "label": "DISCRIMINATING: the first roll was still open, and the need roll wins the ring",
+      "label": "DISCRIMINATING: a new roll starts after reopening, and the need roll wins the ring",
       "actor": "roller",
       "metric": "item_count",
       "item": 500813,
