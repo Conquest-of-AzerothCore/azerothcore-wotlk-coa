@@ -185,8 +185,12 @@ when the accepter's list is full.
 - Accept (`CMSG_INVITE_RESPOND` with `accept = 1`): if the accepter's own list is at 100 the server answers
   `FRIEND_LIMIT` and the invite stays pending. If only the inviter's list is full, nothing is said; the invite is
   removed (`SMSG_INVITE_REMOVED`) and no friendship is made. When a friendship is made, a pending invite in the other
-  direction is removed too (`SMSG_INVITE_REMOVED` to its receiver if online). The new friend appears with the next
-  presence poll. Decline removes the invite silently for the inviter.
+  direction is removed too (`SMSG_INVITE_REMOVED` to its receiver if online). The new friendship and the removal of
+  both invites are one characters-DB transaction; if it fails, the invite stays pending and nothing is sent. The new
+  friend appears with the next presence poll. Decline removes the invite silently for the inviter.
+- A muted sender (same checks as a Real ID whisper, see Whispers step 3) can still invite, but the note is dropped.
+- Removing a friend and deleting an invite (decline, expired, inviter full) are synchronous characters-DB writes, done
+  before the caches change, so a later login or reinvite never reads a row that is about to be deleted.
 - Pending invites expire after 30 days. Expired rows are purged once at worldserver startup (when the feature is
   enabled) and skipped by every read.
 
@@ -197,7 +201,8 @@ A Real ID whisper goes through the same moderation as a normal whisper, in this 
 1. the text is cut to 255 chars (`TruncateUtf8`); empty text or text containing `|0` is dropped;
 2. `WorldSession::ValidateChatMessage` (shared with `HandleMessagechatOpcode`): cut at the first newline, drop on a
    control character, collapse spaces (`ChatFakeMessagePreventing`), hyperlink validation (may kick);
-3. `RealId::WhisperBlock`: muted (`CanSpeak`, GM silence aura 1852) -> `MUTED`; receiver offline, hidden or without
+3. `RealId::WhisperBlock`: muted (`CanSpeak`, GM silence aura 1852, or under the `Chat.MuteFirstLogin` played time
+   without the skip permission) -> `MUTED`; receiver offline, hidden or without
    `CMSG_HELLO` -> `WHISPER_OFFLINE`; sender hidden from the receiver -> `WHISPER_SENDER_HIDDEN`;
 4. `OnPlayerCanUseChat(sender, CHAT_MSG_WHISPER, LANG_UNIVERSAL, text, receiver)`: false drops the whisper silently;
    scripts may rewrite the text, and the rewritten text is what is sent;
@@ -220,12 +225,14 @@ These packets bypass the session AntiDOS, so the queue limits them itself (exces
 - every request except `CMSG_HELLO` takes a token from a per-account bucket (burst 16, refilled at 4 per second,
   `RealId::RequestLimiter`); a request without a token is dropped silently;
 - 4096 queued requests in total;
-- at most one pending `CMSG_HELLO` per account (a repeat while one is queued or waiting is ignored);
+- at most one pending `CMSG_HELLO` per session (a repeat while one is queued or waiting is ignored);
 - at most 5 Real ID whispers per account per rolling 10 s, checked on the world thread before `HandleWhisper`; a
   whisper over the cap is answered with `THROTTLED`.
 
-The world thread drains the queue in `WorldScript::OnUpdate`, re-resolving the player from the account id; a request
-whose player is not in world is dropped, except `CMSG_HELLO`, which waits up to 30 s for the player to enter the world.
+The world thread drains the queue in `WorldScript::OnUpdate`. Each request is bound to the session that sent it: it is
+applied only while that session is still the account's session and its player is in world; otherwise it is dropped,
+except `CMSG_HELLO`, which waits up to 30 s for that session's player to enter the world (a replacement session must
+send its own `CMSG_HELLO`).
 A player is only in world after `OnPlayerLogin` has run (both happen in the same world-thread call), so a `CMSG_HELLO`
 is never answered before the login hook resets the account cache. `PollPresence` runs every 1000 ms on the world
 thread and also completes pending invite lookups.
@@ -254,8 +261,11 @@ source and build stages:
 
 ```
 python -B apps/coa-tests/realid_friends/run.py
-python -B tools/verify_all.py --stages source,build --base main --settings conf/verify-realid.json
+python -B tools/verify_all.py --stages source,build --base main
 ```
+
+`verify_all.py` reads `conf/verify-all.json` when present (local, not in git). To build into a separate directory,
+pass your own local settings file with `--settings <file>` (for example one that sets `build_directory`).
 
 The full `harness` stage is left out: on the development machine it has about 329 failures that come from the
 environment (missing modules and compilers such as `g++`), not from this feature. The `realid_friends` harness is

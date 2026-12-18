@@ -66,21 +66,17 @@ bool WorldSession::ValidateChatMessage(std::string& msg)
     std::string::size_type pos = msg.find_first_of("\n\r");
 
     if (pos == 0)
-    {
         return false;
-    }
     else if (pos != std::string::npos)
-    {
         msg.erase(pos);
-    }
 
     // abort on any sort of nasty character
     for (uint8 c : msg)
     {
         if (isNasty(c))
         {
-            LOG_ERROR("network", "Player {} {} sent a message containing invalid character {} - blocked", GetPlayer()->GetName(),
-                GetPlayer()->GetGUID().ToString(), uint8(c));
+            LOG_ERROR("network", "Player {} {} sent a message containing invalid character {} - blocked",
+                GetPlayer()->GetName(), GetPlayer()->GetGUID().ToString(), uint8(c));
             return false;
         }
     }

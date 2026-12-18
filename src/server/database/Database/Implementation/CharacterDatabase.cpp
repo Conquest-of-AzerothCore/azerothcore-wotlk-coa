@@ -1074,7 +1074,7 @@ void CharacterDatabaseConnection::DoPrepareStatements()
     PrepareStatement(CHAR_INS_REALID_FRIEND,
         "INSERT INTO realid_friend (account_lo, account_hi, char_lo, char_hi, created) VALUES (?, ?, ?, ?, ?)",
         CONNECTION_SYNCH);
-    PrepareStatement(CHAR_DEL_REALID_FRIEND, "DELETE FROM realid_friend WHERE id = ?", CONNECTION_ASYNC);
+    PrepareStatement(CHAR_DEL_REALID_FRIEND, "DELETE FROM realid_friend WHERE id = ?", CONNECTION_SYNCH);
     PrepareStatement(CHAR_UPD_REALID_NOTE_LO, "UPDATE realid_friend SET note_lo = ? WHERE id = ?", CONNECTION_ASYNC);
     PrepareStatement(CHAR_UPD_REALID_NOTE_HI, "UPDATE realid_friend SET note_hi = ? WHERE id = ?", CONNECTION_ASYNC);
     PrepareStatement(CHAR_UPD_REALID_CHAR_LO, "UPDATE realid_friend SET char_lo = ? WHERE id = ?", CONNECTION_ASYNC);
@@ -1089,9 +1089,9 @@ void CharacterDatabaseConnection::DoPrepareStatements()
         CONNECTION_SYNCH);
     PrepareStatement(CHAR_SEL_REALID_INVITE_EXISTS, "SELECT 1 FROM realid_invite WHERE id = ? AND receiver = ?",
         CONNECTION_SYNCH);
-    PrepareStatement(CHAR_DEL_REALID_INVITE, "DELETE FROM realid_invite WHERE id = ?", CONNECTION_ASYNC);
+    PrepareStatement(CHAR_DEL_REALID_INVITE, "DELETE FROM realid_invite WHERE id = ?", CONNECTION_SYNCH);
     PrepareStatement(CHAR_DEL_REALID_INVITE_PAIR, "DELETE FROM realid_invite WHERE sender = ? AND receiver = ?",
-        CONNECTION_ASYNC);
+        CONNECTION_SYNCH);
     PrepareStatement(CHAR_DEL_REALID_EXPIRED_INVITE_PAIR,
         "DELETE FROM realid_invite WHERE sender = ? AND receiver = ? AND created <= ?", CONNECTION_SYNCH);
     PrepareStatement(CHAR_DEL_REALID_EXPIRED_INVITES, "DELETE FROM realid_invite WHERE created <= ?", CONNECTION_ASYNC);

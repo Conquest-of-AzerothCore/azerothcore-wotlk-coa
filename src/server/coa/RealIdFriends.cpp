@@ -6,6 +6,7 @@
 #include "Log.h"
 #include "Player.h"
 #include "QueryCallback.h"
+#include "RBAC.h"
 #include "RealIdCore.h"
 #include "ScriptMgr.h"
 #include "SharedDefines.h"
@@ -127,11 +128,22 @@ namespace
 
     RealId::Presence Snapshot(Player* player)
     {
-        uint8 const flags = uint8((player->isAFK() ? RealId::PRESENCE_AFK : 0) | (player->isDND() ? RealId::PRESENCE_DND : 0));
-        return RealId::Presence{player->GetGUID().GetRawValue(), player->GetName(), player->getClass(), player->getRace(),
-            player->GetLevel(), player->GetZoneId(), flags, uint8(player->GetTeamId()),
+        uint8 const flags = uint8((player->isAFK() ? RealId::PRESENCE_AFK : 0) |
+            (player->isDND() ? RealId::PRESENCE_DND : 0));
+        return RealId::Presence{player->GetGUID().GetRawValue(), player->GetName(), player->getClass(),
+            player->getRace(), player->GetLevel(), player->GetZoneId(), flags, uint8(player->GetTeamId()),
             PresencePrivacy::InHighRisk(player), PresencePrivacy::InMercenary(player),
             player->GetSession()->IsGMAccount()};
+    }
+
+    bool Muted(Player* player)
+    {
+        if (!player->CanSpeak() || player->HasAura(GmSilenceAura))
+            return true;
+        if (!sWorld->getBoolConfig(CONFIG_CHAT_MUTE_FIRST_LOGIN)
+            || player->GetSession()->HasPermission(rbac::RBAC_PERM_SKIP_CHECK_CHAT_CHANNEL_REQ))
+            return false;
+        return player->GetTotalPlayedTime() < sWorld->getIntConfig(CONFIG_CHAT_TIME_MUTE_FIRST_LOGIN) * MINUTE;
     }
 
     RealId::Viewer ViewerOf(Player* player)
@@ -164,11 +176,6 @@ namespace
 
     void DropReverseInvite(uint32 from, uint32 to)
     {
-        CharacterDatabasePreparedStatement* stmt = CharacterDatabase.GetPreparedStatement(CHAR_DEL_REALID_INVITE_PAIR);
-        stmt->SetData(0, from);
-        stmt->SetData(1, to);
-        CharacterDatabase.Execute(stmt);
-
         RealIdAccount* data = Cached(to);
         if (!data)
             return;
@@ -185,41 +192,64 @@ namespace
         }
     }
 
-    void Befriend(Player* player, uint32 account, RealIdAccount& me, RealIdInvite const& invite)
+    bool InvitePending(uint32 inviteId, uint32 receiver)
+    {
+        CharacterDatabasePreparedStatement* stmt =
+            CharacterDatabase.GetPreparedStatement(CHAR_SEL_REALID_INVITE_EXISTS);
+        stmt->SetData(0, inviteId);
+        stmt->SetData(1, receiver);
+        return bool(CharacterDatabase.Query(stmt));
+    }
+
+    bool CanBefriend(uint32 account, RealIdAccount const& me, uint32 sender)
+    {
+        if (sender == account || me.friends.size() >= RealId::FriendLimit)
+            return false;
+        if (std::any_of(me.friends.begin(), me.friends.end(), [&](auto const& f) { return f.second.other == sender; }))
+            return false;
+        RealIdAccount const* senderData = Cached(sender);
+        std::size_t const senderCount = senderData ? senderData->friends.size() : LoadFriends(sender).size();
+        return senderCount < RealId::FriendLimit;
+    }
+
+    bool Befriend(Player* player, uint32 account, RealIdAccount& me, uint32 inviteId, RealIdInvite const& invite)
     {
         uint32 const sender = invite.sender;
-        if (sender == account || me.friends.size() >= RealId::FriendLimit)
-            return;
-        if (std::any_of(me.friends.begin(), me.friends.end(), [&](auto const& f) { return f.second.other == sender; }))
-            return;
-        RealIdAccount* senderData = Cached(sender);
-        std::size_t const senderCount = senderData ? senderData->friends.size() : LoadFriends(sender).size();
-        if (senderCount >= RealId::FriendLimit)
-            return;
-
         std::string const myName = player->GetName();
         bool const iAmLo = account < sender;
+        CharacterDatabaseTransaction trans = CharacterDatabase.BeginTransaction();
         CharacterDatabasePreparedStatement* stmt = CharacterDatabase.GetPreparedStatement(CHAR_INS_REALID_FRIEND);
         stmt->SetData(0, iAmLo ? account : sender);
         stmt->SetData(1, iAmLo ? sender : account);
         stmt->SetData(2, iAmLo ? myName : invite.senderChar);
         stmt->SetData(3, iAmLo ? invite.senderChar : myName);
         stmt->SetData(4, Now());
-        CharacterDatabase.DirectExecute(stmt);
+        trans->Append(stmt);
+        stmt = CharacterDatabase.GetPreparedStatement(CHAR_DEL_REALID_INVITE);
+        stmt->SetData(0, inviteId);
+        trans->Append(stmt);
+        stmt = CharacterDatabase.GetPreparedStatement(CHAR_DEL_REALID_INVITE_PAIR);
+        stmt->SetData(0, account);
+        stmt->SetData(1, sender);
+        trans->Append(stmt);
+        CharacterDatabase.DirectCommitTransaction(trans);
+        if (InvitePending(inviteId, account))
+            return false;
 
         uint32 presenceId = 0;
         for (auto const& [id, friendship] : LoadFriends(account))
             if (friendship.other == sender)
                 presenceId = id;
         if (!presenceId)
-            return;
+            return false;
 
         me.friends[presenceId] = RealIdFriendship{sender, iAmLo, {}, invite.senderChar};
-        if (senderData)
+        if (RealIdAccount* senderData = Cached(sender))
             senderData->friends[presenceId] = RealIdFriendship{account, !iAmLo, {}, myName};
         DropReverseInvite(account, sender);
         LOG_INFO("server.realid", "Real ID: account {} accepted the invite of account {} (friendship {}).", account,
             sender, presenceId);
+        return true;
     }
 }
 
@@ -341,7 +371,7 @@ void RealIdFriends::HandleInvite(Player* player, std::string target, std::string
         return;
     uint32 const account = player->GetSession()->GetAccountId();
     RealIdAccount const& me = Mine(account);
-    note = RealId::TruncateUtf8(note, RealId::NoteMaxChars);
+    note = Muted(player) ? std::string() : RealId::TruncateUtf8(note, RealId::NoteMaxChars);
 
     std::optional<RealId::InviteTarget> parsed = RealId::ParseTarget(target);
     bool const allowed = parsed && Throttle.Allow(account, Now());
@@ -459,21 +489,26 @@ void RealIdFriends::HandleRespond(Player* player, uint32 inviteId, bool accept)
         return;
     }
     RealIdInvite const invite = it->second;
-    me.invites.erase(it);
 
-    CharacterDatabasePreparedStatement* exists = CharacterDatabase.GetPreparedStatement(CHAR_SEL_REALID_INVITE_EXISTS);
-    exists->SetData(0, inviteId);
-    exists->SetData(1, account);
-    bool const stillPending = bool(CharacterDatabase.Query(exists));
-
-    CharacterDatabasePreparedStatement* stmt = CharacterDatabase.GetPreparedStatement(CHAR_DEL_REALID_INVITE);
-    stmt->SetData(0, inviteId);
-    CharacterDatabase.Execute(stmt);
-
-    if (accept && stillPending && invite.created > InviteCutoff())
-        Befriend(player, account, me, invite);
-    else if (!accept)
-        LOG_INFO("server.realid", "Real ID: account {} declined the invite of account {}.", account, invite.sender);
+    if (accept && InvitePending(inviteId, account) && invite.created > InviteCutoff()
+        && CanBefriend(account, me, invite.sender))
+    {
+        if (!Befriend(player, account, me, inviteId, invite))
+        {
+            LOG_ERROR("server.realid", "Real ID: account {} could not accept the invite of account {}.", account,
+                invite.sender);
+            return;
+        }
+    }
+    else
+    {
+        CharacterDatabasePreparedStatement* stmt = CharacterDatabase.GetPreparedStatement(CHAR_DEL_REALID_INVITE);
+        stmt->SetData(0, inviteId);
+        CharacterDatabase.DirectExecute(stmt);
+        if (!accept)
+            LOG_INFO("server.realid", "Real ID: account {} declined the invite of account {}.", account, invite.sender);
+    }
+    me.invites.erase(inviteId);
     Send(player, RealId::SMSG_INVITE_REMOVED, RealId::EncodeU32(inviteId));
 }
 
@@ -491,7 +526,7 @@ void RealIdFriends::HandleRemove(Player* player, uint32 presenceId)
 
     CharacterDatabasePreparedStatement* stmt = CharacterDatabase.GetPreparedStatement(CHAR_DEL_REALID_FRIEND);
     stmt->SetData(0, presenceId);
-    CharacterDatabase.Execute(stmt);
+    CharacterDatabase.DirectExecute(stmt);
 
     if (RealIdAccount* otherData = Cached(other))
         otherData->friends.erase(presenceId);
@@ -516,8 +551,8 @@ void RealIdFriends::HandleSetNote(Player* player, uint32 presenceId, std::string
     note = RealId::TruncateUtf8(note, RealId::NoteMaxChars);
     it->second.note = note;
 
-    CharacterDatabasePreparedStatement* stmt =
-        CharacterDatabase.GetPreparedStatement(it->second.isAccountLo ? CHAR_UPD_REALID_NOTE_LO : CHAR_UPD_REALID_NOTE_HI);
+    CharacterDatabasePreparedStatement* stmt = CharacterDatabase.GetPreparedStatement(
+        it->second.isAccountLo ? CHAR_UPD_REALID_NOTE_LO : CHAR_UPD_REALID_NOTE_HI);
     stmt->SetData(0, note);
     stmt->SetData(1, presenceId);
     CharacterDatabase.Execute(stmt);
@@ -546,8 +581,7 @@ void RealIdFriends::HandleWhisper(Player* player, uint32 presenceId, std::string
         receiver = nullptr;
     RealId::Viewer const receiverView = receiver ? ViewerOf(receiver) : RealId::Viewer{0, false};
 
-    bool const canSpeak = player->CanSpeak() && !player->HasAura(GmSilenceAura);
-    if (std::optional<RealId::Result> blocked = RealId::WhisperBlock(canSpeak, Snapshot(player), ViewerOf(player),
+    if (std::optional<RealId::Result> blocked = RealId::WhisperBlock(!Muted(player), Snapshot(player), ViewerOf(player),
             target ? &*target : nullptr, receiverView))
     {
         SendResult(player, *blocked);

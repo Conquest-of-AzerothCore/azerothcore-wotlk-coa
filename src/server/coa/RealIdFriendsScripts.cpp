@@ -33,6 +33,7 @@ namespace
     struct Request
     {
         std::uint32_t account = 0;
+        WorldSession const* session = nullptr;
         std::uint16_t opcode = 0;
         std::uint32_t id = 0;
         bool accept = false;
@@ -46,7 +47,7 @@ namespace
     std::mutex PendingMutex;
     std::vector<Request> Pending;
     RealId::RequestLimiter RequestLimits;
-    std::unordered_set<std::uint32_t> HelloAccounts;
+    std::unordered_set<WorldSession const*> HelloSessions;
 
     std::deque<Request> DeferredHellos;
     std::unordered_map<std::uint32_t, std::deque<std::uint64_t>> RecentWhispers;
@@ -103,6 +104,7 @@ namespace
 
         Request request;
         request.account = session->GetAccountId();
+        request.session = session;
         request.opcode = opcode;
         try
         {
@@ -121,7 +123,7 @@ namespace
             return true;
         if (opcode == RealId::CMSG_HELLO)
         {
-            if (!HelloAccounts.insert(request.account).second)
+            if (!HelloSessions.insert(session).second)
                 return true;
         }
         else if (!RequestLimits.Allow(request.account, SteadyMs()))
@@ -136,10 +138,10 @@ namespace
         RequestLimits.Prune(SteadyMs());
     }
 
-    void ForgetHello(std::uint32_t account)
+    void ForgetHello(WorldSession const* session)
     {
         std::lock_guard lock(PendingMutex);
-        HelloAccounts.erase(account);
+        HelloSessions.erase(session);
     }
 
     bool AllowWhisper(std::uint32_t account)
@@ -166,10 +168,10 @@ namespace
         }
     }
 
-    Player* InWorldPlayer(std::uint32_t account)
+    Player* InWorldPlayer(Request const& request)
     {
-        WorldSession* session = sWorldSessionMgr->FindSession(account);
-        if (!session || session->PlayerLoading() || session->PlayerLogout())
+        WorldSession* session = sWorldSessionMgr->FindSession(request.account);
+        if (!session || session != request.session || session->PlayerLoading() || session->PlayerLogout())
             return nullptr;
         Player* player = session->GetPlayer();
         return player && player->IsInWorld() ? player : nullptr;
@@ -212,17 +214,18 @@ namespace
         {
             Request request = std::move(DeferredHellos.front());
             DeferredHellos.pop_front();
-            if (Player* player = InWorldPlayer(request.account))
+            if (Player* player = InWorldPlayer(request))
             {
-                ForgetHello(request.account);
+                ForgetHello(request.session);
                 Apply(player, request);
                 continue;
             }
             request.helloWaitedMs += diff;
-            if (request.helloWaitedMs < HelloRetryMs && sWorldSessionMgr->FindSession(request.account))
+            if (request.helloWaitedMs < HelloRetryMs
+                && sWorldSessionMgr->FindSession(request.account) == request.session)
                 DeferredHellos.push_back(std::move(request));
             else
-                ForgetHello(request.account);
+                ForgetHello(request.session);
         }
     }
 
@@ -237,10 +240,10 @@ namespace
         for (Request& request : requests)
         {
             bool const hello = request.opcode == RealId::CMSG_HELLO;
-            if (Player* player = InWorldPlayer(request.account))
+            if (Player* player = InWorldPlayer(request))
             {
                 if (hello)
-                    ForgetHello(request.account);
+                    ForgetHello(request.session);
                 Apply(player, request);
             }
             else if (hello)
