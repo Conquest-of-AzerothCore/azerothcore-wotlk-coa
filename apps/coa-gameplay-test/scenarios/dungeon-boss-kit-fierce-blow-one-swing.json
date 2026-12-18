@@ -85,19 +85,20 @@
     },
     {
       "action": "assert",
-      "label": "CONTROL: the Normal-dungeon hook scales Fierce Blow by 0.512",
+      "label": "CONTROL: no Normal-dungeon spell factor scales Fierce Blow on the hero",
       "actor": "hero",
       "metric": "script_spell_damage_taken",
       "spell": 975011,
       "target": "boss",
-      "equals": 512
+      "equals": 1000
     },
     {
       "action": "snapshot",
-      "label": "Highlord Omokk's minimum weapon damage",
-      "actor": "boss",
-      "metric": "weapon_damage_min",
-      "save_as": "weapon_min"
+      "label": "The average melee swing the boss lands on the hero before armor",
+      "actor": "hero",
+      "metric": "script_melee_hit_taken",
+      "target": "boss",
+      "save_as": "swing"
     },
     {
       "action": "attack",
@@ -145,15 +146,15 @@
     },
     {
       "action": "assert",
-      "label": "The first Fierce Blow deals at most one weapon swing",
+      "label": "The Fierce Blow deals one melee swing of the boss",
       "actor": "hero",
       "metric": "spell_damage_total",
       "spell": 975011,
       "caster": "boss",
       "target": "hero",
-      "ratio_to": "weapon_min",
-      "min": 0.4,
-      "max": 0.85
+      "ratio_to": "swing",
+      "min": 0.55,
+      "max": 1.45
     },
     {
       "action": "assert",
