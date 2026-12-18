@@ -155,3 +155,12 @@ TEST(SpecLootProfile, FitnessBandIsMeasuredPerSlot)
     };
     EXPECT_EQ(Choose(Caster(), items, Rolled(true, true, true), 0.6f), std::vector<std::size_t>({ 0, 1, 3 }));
 }
+
+TEST(SpecLootProfile, OffHandGearHasItsOwnFitnessBand)
+{
+    std::vector<ItemView> const items = {
+        Weapon(ITEM_SUBCLASS_WEAPON_SWORD, INVTYPE_WEAPON, { { ITEM_MOD_STRENGTH, 30 }, { ITEM_MOD_DEFENSE_SKILL_RATING, 5 } }),
+        Armor(ITEM_SUBCLASS_ARMOR_SHIELD, INVTYPE_SHIELD, { { ITEM_MOD_STAMINA, 30 }, { ITEM_MOD_DEFENSE_SKILL_RATING, 20 } }),
+    };
+    EXPECT_EQ(Choose(PlateTank(), items, Rolled(true, true, true), 0.6f), std::vector<std::size_t>({ 0, 1 }));
+}

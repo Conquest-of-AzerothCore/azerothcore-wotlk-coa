@@ -382,11 +382,12 @@ std::vector<std::size_t> Choose(Profile const& profile, std::vector<ItemView> co
                 return uint32(INVTYPE_CHEST);
             case INVTYPE_WEAPON:
             case INVTYPE_WEAPONMAINHAND:
-            case INVTYPE_WEAPONOFFHAND:
             case INVTYPE_2HWEAPON:
+                return uint32(INVTYPE_WEAPON);
+            case INVTYPE_WEAPONOFFHAND:
             case INVTYPE_SHIELD:
             case INVTYPE_HOLDABLE:
-                return uint32(INVTYPE_WEAPON);
+                return uint32(INVTYPE_SHIELD);
             case INVTYPE_RANGEDRIGHT:
             case INVTYPE_THROWN:
             case INVTYPE_RELIC:

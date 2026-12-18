@@ -29,6 +29,7 @@ CREATE TABLE `coa_spec_loot_profile` (
   PRIMARY KEY (`spec_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
+DELETE FROM `coa_spec_loot_profile` WHERE `spec_id` IN (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 95, 96, 97, 98, 99, 100, 101);
 INSERT INTO `coa_spec_loot_profile` (`spec_id`, `class_name`, `spec_name`, `role`, `armor_subclass`, `weapon_styles`, `strength`, `agility`, `intellect`, `spirit`, `stamina`, `spell_power`, `attack_power`, `ranged_attack_power`, `crit`, `hit`, `haste`, `expertise`, `armor_penetration`, `spell_penetration`, `mana_regeneration`, `defense`, `dodge`, `parry`, `block`, `block_value`) VALUES
 (1, 'Barbarian', 'Headhunting', 0, 2, 77, 0, 1.473, 0, 0, 0, 0, 1, 1, 0.65, 0, 0.6, 0, 0.45, 0, 0, 0, 0, 0, 0, 0),
 (2, 'Barbarian', 'Brutality', 0, 2, 77, 2.188, 2.195, 0, 0, 0, 0, 1, 1, 0.761, 0.5, 0.6, 0.5, 0.45, 0, 0, 0, 0, 0, 0, 0),

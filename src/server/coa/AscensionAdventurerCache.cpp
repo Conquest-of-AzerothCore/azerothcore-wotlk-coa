@@ -176,7 +176,7 @@ std::vector<int32> ProfileAffixes(AscensionSpecLoot::Profile const& profile, Ite
     }
     std::vector<int32> chosen;
     for (std::size_t index = 0; index < affixes.size(); ++index)
-        if (best > 0.0f && fitness[index] >= best * AscensionSpecLoot::CurrentChances().Band)
+        if (fitness[index] > 0.0f && fitness[index] >= best * AscensionSpecLoot::CurrentChances().Band)
             chosen.push_back(affixes[index]);
     return chosen;
 }
