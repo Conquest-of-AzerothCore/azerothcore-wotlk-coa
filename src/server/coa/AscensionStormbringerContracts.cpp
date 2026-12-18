@@ -151,6 +151,18 @@ void ApplyContracts(SpellInfo* info)
         info->AttributesEx5 |= SPELL_ATTR5_NO_TARGET_AURA_ICON;
         Ascension::ClientSpellPatches::Instance().Register(info->Id);
     }
+    if (info->Id == SPELL_CONDUCTIVE && !info->HasAttribute(SPELL_ATTR1_NO_AURA_ICON))
+    {
+        info->Attributes |= SPELL_ATTR0_DO_NOT_LOG;
+        info->AttributesEx |= SPELL_ATTR1_NO_AURA_ICON;
+        Ascension::ClientSpellPatches::Instance().Register(info->Id);
+    }
+    if (info->Id == SPELL_CONDUCTIVE_DAMAGE && info->HasAttribute(SPELL_ATTR1_NO_AURA_ICON))
+    {
+        info->Attributes &= ~SPELL_ATTR0_DO_NOT_LOG;
+        info->AttributesEx &= ~SPELL_ATTR1_NO_AURA_ICON;
+        Ascension::ClientSpellPatches::Instance().Register(info->Id);
+    }
     if (info->Id == SPELL_SHOCKING_AEGIS)
     {
         SpellEffectInfo& critTaken = info->Effects[EFFECT_1];
