@@ -5,8 +5,19 @@ Server-side account-level friends ("Real ID"). This document is the protocol sou
 
 ## Config
 
-Feature toggle and tuning are read by the server glue (later task); the client learns the toggle through
-`SMSG_FEATURE`. When disabled, all `CMSG_*` below are ignored and `SMSG_FEATURE` reports `enabled = 0`.
+`Social.RealIdFriends` (bool, default 0, not reloadable) enables the feature. The client learns the toggle through
+`SMSG_FEATURE`.
+
+When disabled: `CMSG_HELLO` is answered with `SMSG_FEATURE(enabled=0, ownAccountId=0)` only (no `SMSG_LIST`), and
+every other `CMSG_*` below is ignored.
+
+## Identity and display
+
+- `presenceId` is `realid_friend.id`. It is stable per friendship and is the only handle the client uses.
+- Clients never receive another player's account id (only their own, in `SMSG_FEATURE`).
+- `displayName` is the current character name when the friend is online and visible. Otherwise it is the stored
+  offline name: the character that sent or accepted the request, replaced at logout by the last logged-out character.
+- Invite rows (`displayName` in an Invite) show the character that sent the invite.
 
 ## Privacy rule
 
@@ -91,10 +102,20 @@ Offline/hidden Record: `u32 presenceId, str displayName, str note, u8 0` and not
 
 | Code | Name | Meaning |
 |---|---|---|
-| 0 | INVITE_SENT | invite accepted for delivery |
-| 1 | INVALID_TARGET | no such target, self, or already a friend |
+| 0 | INVITE_SENT | returned for every well-formed target, whether or not it exists, is self, or is already a friend |
+| 1 | INVALID_TARGET | malformed `target` only (neither an email nor all digits) |
 | 2 | THROTTLED | more than 10 invites in the last hour |
-| 3 | FRIEND_LIMIT | friend list (or target's pending invites) full |
+| 3 | FRIEND_LIMIT | the sender's own friend list is already at 100 |
 | 4 | WHISPER_OFFLINE | target offline or hidden (indistinguishable) |
 | 5 | WHISPER_SENDER_HIDDEN | sender is hidden from the target and may not whisper |
 | 6 | MUTED | sender is muted |
+
+## Invite rules
+
+- Target parsing: contains `@` -> email; all digits -> account id; anything else -> `INVALID_TARGET`.
+- The sender always gets `INVITE_SENT` for a well-formed target. Nothing about the target (existence, self, already
+  friends, blocked, pending-invite cap) is revealed; such invites are silently dropped. Excess pending incoming
+  invites (over 50 for the target) are likewise silently dropped.
+- `FRIEND_LIMIT` applies only to the sender's own list being at 100.
+- Throttling: more than 10 invites per hour from a sender answers `THROTTLED`.
+- Pending invites expire after 30 days.
