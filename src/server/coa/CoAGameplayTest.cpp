@@ -1610,6 +1610,7 @@ struct Actor
     std::set<uint32> clientSpells;
     std::map<uint32, uint32> clientSpellbookCopies;
     std::map<uint32, uint32> skillLineAbilityRows;
+    std::map<uint32, uint32> skillLineAbilityRaceMasks;
     std::map<uint32, uint32> skillLineAbilityAt;
     std::map<uint32, uint32> learnedSpellAt;
     uint32 initialSpellsAt = 0;
@@ -2684,6 +2685,7 @@ void ObservePacket(Actor& actor, WorldPacket const& packet)
         uint32 const skillLine = packet.read<uint32>(sizeof(uint32));
         uint32 const spell = packet.read<uint32>(2 * sizeof(uint32));
         actor.skillLineAbilityRows[spell] = skillLine;
+        actor.skillLineAbilityRaceMasks[spell] = packet.read<uint32>(3 * sizeof(uint32));
         actor.skillLineAbilityAt[spell] = actor.packetOrdinal;
     }
 
@@ -5441,9 +5443,15 @@ private:
         }
         if (metric == "initial_spells_at")
             return _actors.at(step.get<std::string>("actor")).initialSpellsAt;
-        if (metric == "learned_spell_at" || metric == "skill_line_ability_at" || metric == "skill_line_ability")
+        if (metric == "learned_spell_at" || metric == "skill_line_ability_at" || metric == "skill_line_ability" ||
+            metric == "skill_line_ability_race_mask")
         {
             Actor const& actor = _actors.at(step.get<std::string>("actor"));
+            if (metric == "skill_line_ability_race_mask")
+            {
+                auto const found = actor.skillLineAbilityRaceMasks.find(spell);
+                return found == actor.skillLineAbilityRaceMasks.end() ? -1.0 : double(found->second);
+            }
             if (metric == "learned_spell_at")
             {
                 auto const found = actor.learnedSpellAt.find(spell);
