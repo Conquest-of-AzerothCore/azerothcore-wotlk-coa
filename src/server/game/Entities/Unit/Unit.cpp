@@ -3875,6 +3875,8 @@ bool Unit::isSpellBlocked(Unit* victim, SpellInfo const* spellProto, WeaponAttac
         else
             blockChance += (weaponSkill - victimMaxSkill) * 0.04f;
 
+        sScriptMgr->ModifySpellBlockChance(this, victim, spellProto, blockChance);
+
         // xinef: cant block while casting or while stunned
         if (blockChance < 0.0f ||
             victim->IsNonMeleeSpellCast(false, victim->CanDefendDuringChannel(this), true, false, true,
