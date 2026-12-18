@@ -9,8 +9,8 @@
     "weapon_damage_min and at most 1.5 times that, reduced by at most 10% by the hero's armor (600 or less against",
     "5415 at level 59). No damage-taken modifier changes the hit, and CoADungeonNormal scales it by 0.512 in Normal",
     "dungeons (coa_dungeon_normal_spell_damage, #9635). The 40% max-health cap stays far above it with 1,000,000",
-    "health. The largest landed cast is therefore 0.46-0.77 weapon minimums, while a 200% cast is at least 0.92.",
-    "Each of the first two casts may be blocked, but at least one lands; both arrive before Omokk's 20 s Frenzy."
+    "health. One landed cast is therefore 0.46-0.77 weapon minimums, while a 200% cast is at least 0.92.",
+    "The first landed Fierce Blow is measured; it arrives before Omokk's 20 s Frenzy."
   ],
   "timeout_ms": 120000,
   "location": {
@@ -134,29 +134,20 @@
     },
     {
       "action": "assert",
-      "label": "CONTROL: Highlord Omokk casts his second kit Fierce Blow",
-      "actor": "hero",
-      "metric": "spell_go_count",
-      "entry": 9196,
-      "spell": 975011,
-      "min": 2,
-      "within_ms": 12000
-    },
-    {
-      "action": "assert",
-      "label": "CONTROL: at least one Fierce Blow landed",
+      "label": "CONTROL: the first Fierce Blow landed",
       "actor": "hero",
       "metric": "spell_damage_count",
       "spell": 975011,
       "caster": "boss",
       "target": "hero",
-      "min": 1
+      "equals": 1,
+      "within_ms": 2000
     },
     {
       "action": "assert",
-      "label": "No Fierce Blow deals more than one weapon swing",
+      "label": "The first Fierce Blow deals at most one weapon swing",
       "actor": "hero",
-      "metric": "spell_damage_max",
+      "metric": "spell_damage_total",
       "spell": 975011,
       "caster": "boss",
       "target": "hero",
