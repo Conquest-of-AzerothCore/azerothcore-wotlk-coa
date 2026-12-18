@@ -1,0 +1,511 @@
+{
+  "schema": 1,
+  "name": "Heroic Dungeon Diving counts a Heroic Blackrock Depths Upper City clear that killed Panzor first (#15128)",
+  "contract": [
+    "#15128: a Heroic Blackrock Depths Upper City clear did not complete Heroic Dungeon Diving (81245). On Heroic,",
+    "Panzor the Invincible (instance_encounters 1140) and Emperor Dagran Thaurissan (1245) shared encounter bit 18.",
+    "Killing Panzor first set the bit, so the Emperor's kill updated nothing and the Hero Call Board skipped the",
+    "Heroic Dungeon Completion Credit (81041). Normal has no Panzor row; with 1140 removed a Heroic Dungeon Finder",
+    "group queued for Upper City (1276) that kills Panzor and then the Emperor gets the credit."
+  ],
+  "timeout_ms": 240000,
+  "location": {
+    "map": 0,
+    "x": -8914.0,
+    "y": -133.0,
+    "z": 80.6
+  },
+  "players": [
+    {
+      "id": "p1",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "p2",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "p3",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "p4",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "p5",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "group",
+      "actor": "p1",
+      "target": "p2"
+    },
+    {
+      "action": "group",
+      "actor": "p1",
+      "target": "p3"
+    },
+    {
+      "action": "group",
+      "actor": "p1",
+      "target": "p4"
+    },
+    {
+      "action": "group",
+      "actor": "p1",
+      "target": "p5"
+    },
+    {
+      "action": "add_item",
+      "actor": "p1",
+      "item": 1008202
+    },
+    {
+      "action": "equip",
+      "label": "Every member is geared for the Heroic queue",
+      "actor": "p1",
+      "item": 1008202,
+      "slot": 1
+    },
+    {
+      "action": "add_item",
+      "actor": "p1",
+      "item": 1008243
+    },
+    {
+      "action": "equip",
+      "actor": "p1",
+      "item": 1008243,
+      "slot": 14
+    },
+    {
+      "action": "add_item",
+      "actor": "p1",
+      "item": 1008280
+    },
+    {
+      "action": "equip",
+      "actor": "p1",
+      "item": 1008280,
+      "slot": 12
+    },
+    {
+      "action": "add_item",
+      "actor": "p2",
+      "item": 1008202
+    },
+    {
+      "action": "equip",
+      "actor": "p2",
+      "item": 1008202,
+      "slot": 1
+    },
+    {
+      "action": "add_item",
+      "actor": "p2",
+      "item": 1008243
+    },
+    {
+      "action": "equip",
+      "actor": "p2",
+      "item": 1008243,
+      "slot": 14
+    },
+    {
+      "action": "add_item",
+      "actor": "p2",
+      "item": 1008280
+    },
+    {
+      "action": "equip",
+      "actor": "p2",
+      "item": 1008280,
+      "slot": 12
+    },
+    {
+      "action": "add_item",
+      "actor": "p3",
+      "item": 1008202
+    },
+    {
+      "action": "equip",
+      "actor": "p3",
+      "item": 1008202,
+      "slot": 1
+    },
+    {
+      "action": "add_item",
+      "actor": "p3",
+      "item": 1008243
+    },
+    {
+      "action": "equip",
+      "actor": "p3",
+      "item": 1008243,
+      "slot": 14
+    },
+    {
+      "action": "add_item",
+      "actor": "p3",
+      "item": 1008280
+    },
+    {
+      "action": "equip",
+      "actor": "p3",
+      "item": 1008280,
+      "slot": 12
+    },
+    {
+      "action": "add_item",
+      "actor": "p4",
+      "item": 1008202
+    },
+    {
+      "action": "equip",
+      "actor": "p4",
+      "item": 1008202,
+      "slot": 1
+    },
+    {
+      "action": "add_item",
+      "actor": "p4",
+      "item": 1008243
+    },
+    {
+      "action": "equip",
+      "actor": "p4",
+      "item": 1008243,
+      "slot": 14
+    },
+    {
+      "action": "add_item",
+      "actor": "p4",
+      "item": 1008280
+    },
+    {
+      "action": "equip",
+      "actor": "p4",
+      "item": 1008280,
+      "slot": 12
+    },
+    {
+      "action": "add_item",
+      "actor": "p5",
+      "item": 1008202
+    },
+    {
+      "action": "equip",
+      "actor": "p5",
+      "item": 1008202,
+      "slot": 1
+    },
+    {
+      "action": "add_item",
+      "actor": "p5",
+      "item": 1008243
+    },
+    {
+      "action": "equip",
+      "actor": "p5",
+      "item": 1008243,
+      "slot": 14
+    },
+    {
+      "action": "add_item",
+      "actor": "p5",
+      "item": 1008280
+    },
+    {
+      "action": "equip",
+      "actor": "p5",
+      "item": 1008280,
+      "slot": 12
+    },
+    {
+      "action": "prepare_quest",
+      "actor": "p1",
+      "quest": 81245,
+      "complete": false,
+      "label": "SETUP: p1 has Heroic Dungeon Diving, not yet complete"
+    },
+    {
+      "action": "prepare_quest",
+      "actor": "p2",
+      "quest": 81245,
+      "complete": false,
+      "label": "SETUP: p2 has Heroic Dungeon Diving, not yet complete"
+    },
+    {
+      "action": "prepare_quest",
+      "actor": "p3",
+      "quest": 81245,
+      "complete": false,
+      "label": "SETUP: p3 has Heroic Dungeon Diving, not yet complete"
+    },
+    {
+      "action": "prepare_quest",
+      "actor": "p4",
+      "quest": 81245,
+      "complete": false,
+      "label": "SETUP: p4 has Heroic Dungeon Diving, not yet complete"
+    },
+    {
+      "action": "prepare_quest",
+      "actor": "p5",
+      "quest": 81245,
+      "complete": false,
+      "label": "SETUP: p5 has Heroic Dungeon Diving, not yet complete"
+    },
+    {
+      "action": "lfg_join",
+      "label": "The leader queues the group for Blackrock Depths - Upper City (Heroic)",
+      "actor": "p1",
+      "dungeons": [
+        1276
+      ],
+      "roles": 3
+    },
+    {
+      "action": "lfg_set_roles",
+      "actor": "p2",
+      "roles": 4
+    },
+    {
+      "action": "lfg_set_roles",
+      "actor": "p3",
+      "roles": 8
+    },
+    {
+      "action": "lfg_set_roles",
+      "actor": "p4",
+      "roles": 8
+    },
+    {
+      "action": "lfg_set_roles",
+      "actor": "p5",
+      "roles": 8
+    },
+    {
+      "action": "wait",
+      "ms": 20000
+    },
+    {
+      "action": "lfg_accept",
+      "actor": "p1"
+    },
+    {
+      "action": "lfg_accept",
+      "actor": "p2"
+    },
+    {
+      "action": "lfg_accept",
+      "actor": "p3"
+    },
+    {
+      "action": "lfg_accept",
+      "actor": "p4"
+    },
+    {
+      "action": "lfg_accept",
+      "actor": "p5"
+    },
+    {
+      "action": "assert",
+      "label": "p1 enters Blackrock Depths",
+      "actor": "p1",
+      "metric": "map_id",
+      "within_ms": 20000,
+      "equals": 230
+    },
+    {
+      "action": "assert",
+      "label": "p2 enters Blackrock Depths",
+      "actor": "p2",
+      "metric": "map_id",
+      "within_ms": 20000,
+      "equals": 230
+    },
+    {
+      "action": "assert",
+      "label": "p3 enters Blackrock Depths",
+      "actor": "p3",
+      "metric": "map_id",
+      "within_ms": 20000,
+      "equals": 230
+    },
+    {
+      "action": "assert",
+      "label": "p4 enters Blackrock Depths",
+      "actor": "p4",
+      "metric": "map_id",
+      "within_ms": 20000,
+      "equals": 230
+    },
+    {
+      "action": "assert",
+      "label": "p5 enters Blackrock Depths",
+      "actor": "p5",
+      "metric": "map_id",
+      "within_ms": 20000,
+      "equals": 230
+    },
+    {
+      "action": "set_health",
+      "actor": "p1",
+      "value": 50000000,
+      "maximum": 50000000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Blackrock Depths runs on Heroic",
+      "actor": "p1",
+      "metric": "map_difficulty",
+      "equals": 1
+    },
+    {
+      "action": "summon",
+      "label": "Panzor the Invincible, killed first as in a full clear",
+      "actor": "p1",
+      "as": "panzor",
+      "unowned": true,
+      "entry": 8923,
+      "distance": 4
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the Heroic Panzor",
+      "actor": "p1",
+      "metric": "nearby_creature_template",
+      "entry": 8923,
+      "equals": 108923
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p1",
+      "entry": 8923,
+      "kill": true,
+      "label": "p1 kills Panzor"
+    },
+    {
+      "action": "assert",
+      "actor": "panzor",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 30000
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Panzor gives no completion credit",
+      "actor": "p1",
+      "metric": "quest_objective_count",
+      "quest": 81245,
+      "index": 0,
+      "equals": 0
+    },
+    {
+      "action": "summon",
+      "actor": "p1",
+      "as": "emperor",
+      "unowned": true,
+      "entry": 9019,
+      "distance": 4
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the Heroic Emperor",
+      "actor": "p1",
+      "metric": "nearby_creature_template",
+      "entry": 9019,
+      "equals": 109019
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "p1",
+      "entry": 9019,
+      "kill": true,
+      "label": "p1 kills Emperor Dagran Thaurissan"
+    },
+    {
+      "action": "assert",
+      "actor": "emperor",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 30000
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: p1 has the Heroic Dungeon Completion Credit after Panzor died first",
+      "actor": "p1",
+      "metric": "quest_objective_count",
+      "quest": 81245,
+      "index": 0,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "p2 has the Heroic Dungeon Completion Credit after Panzor died first",
+      "actor": "p2",
+      "metric": "quest_objective_count",
+      "quest": 81245,
+      "index": 0,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "p3 has the Heroic Dungeon Completion Credit after Panzor died first",
+      "actor": "p3",
+      "metric": "quest_objective_count",
+      "quest": 81245,
+      "index": 0,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "p4 has the Heroic Dungeon Completion Credit after Panzor died first",
+      "actor": "p4",
+      "metric": "quest_objective_count",
+      "quest": 81245,
+      "index": 0,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "p5 has the Heroic Dungeon Completion Credit after Panzor died first",
+      "actor": "p5",
+      "metric": "quest_objective_count",
+      "quest": 81245,
+      "index": 0,
+      "equals": 1,
+      "within_ms": 3000
+    }
+  ]
+}
