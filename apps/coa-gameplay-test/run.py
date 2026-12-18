@@ -1887,13 +1887,16 @@ def validate(scenario, clock=REAL_CLOCK):
                 for option in ('dominant_stat', 'off_stat'):
                     if option in step:
                         number(step[option], f'{where}.{option}', 3, 6, True)
-                if 'below_armor_class' in step:
-                    number(step['below_armor_class'], f'{where}.below_armor_class', 2, 4, True)
                 if 'unwearable' in step:
                     require(isinstance(step['unwearable'], bool), f'{where}.unwearable must be a boolean')
+            if 'below_armor_class' in step:
+                require(metric in {'carried_pool_item_count', 'loot_count'},
+                        f'{where}: below_armor_class applies only to cache rewards and the open loot window')
+                number(step['below_armor_class'], f'{where}.below_armor_class', 2, 4, True)
             if 'reference' in step:
-                require(metric == 'carried_pool_item_count' and step.get('table') == 'loot',
-                        f'{where}: reference only applies to loot pools')
+                require(metric == 'loot_count' or
+                        (metric == 'carried_pool_item_count' and step.get('table') == 'loot'),
+                        f'{where}: reference only applies to loot pools and the open loot window')
                 number(step['reference'], f'{where}.reference', 1, 2**32 - 1, True)
             if 'tank_stats' in step:
                 require(metric in {'carried_item_count', 'carried_pool_item_count'},

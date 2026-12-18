@@ -1,0 +1,1022 @@
+{
+  "schema": 1,
+  "name": "Treasures of Azeroth picks its Heroic Dungeon epic for the opener like Dungeon Spoils",
+  "contract": [
+    "Treasures of Azeroth (1615011, every world boss kill; its source chest 978059 holds the same loot) gives a",
+    "Heroic Dungeon epic from reference 978059. Like Dungeon Spoils and Cache of the Blood God, that epic is chosen",
+    "from the gear the opener can wear and their specialization profile (PR #16295) instead of a plain roll of the",
+    "whole pool. The 5% world boss item (references 978060 and 978064) keeps its plain roll, so the armor check",
+    "counts only items of reference 978059. Eight level 60 Warriors who know Plate Mail each open two chests:",
+    "every loot window still offers the Raider's Commendations and exactly one Heroic Dungeon epic, and that epic",
+    "is never cloth, leather or mail body armor. 492 of the 1160 items in reference 978059 are such lower armor",
+    "(cloaks excluded), so a plain roll passes all sixteen windows in about 1.5 runs out of 10,000."
+  ],
+  "timeout_ms": 120000,
+  "location": {
+    "map": 0,
+    "x": -8914.0,
+    "y": -133.0,
+    "z": 80.6
+  },
+  "players": [
+    {
+      "id": "w1",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "w2",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "w3",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "w4",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "w5",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "w6",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "w7",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "w8",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let level scaling settle",
+      "ms": 2000
+    },
+    {
+      "action": "learn",
+      "actor": "w1",
+      "spell": 750,
+      "label": "w1 knows Plate Mail"
+    },
+    {
+      "action": "add_item",
+      "actor": "w1",
+      "item": 1615011,
+      "count": 1
+    },
+    {
+      "action": "open_item",
+      "label": "w1 opens Treasures of Azeroth 1",
+      "actor": "w1",
+      "item": 1615011
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: w1's chest 1 offers its 15 Raider's Commendations",
+      "actor": "w1",
+      "metric": "loot_count",
+      "item": 400750,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "w1's chest 1 offers one Heroic Dungeon epic",
+      "actor": "w1",
+      "metric": "loot_count",
+      "reference": 978059,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "w1's Heroic Dungeon epic 1 is no cloth, leather or mail body armor",
+      "actor": "w1",
+      "metric": "loot_count",
+      "reference": 978059,
+      "below_armor_class": 4,
+      "equals": 0
+    },
+    {
+      "action": "close_loot",
+      "actor": "w1"
+    },
+    {
+      "action": "destroy_item",
+      "label": "w1 throws chest 1 away",
+      "actor": "w1",
+      "item": 1615011
+    },
+    {
+      "action": "assert",
+      "actor": "w1",
+      "metric": "item_count",
+      "item": 1615011,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "add_item",
+      "actor": "w1",
+      "item": 1615011,
+      "count": 1
+    },
+    {
+      "action": "open_item",
+      "label": "w1 opens Treasures of Azeroth 2",
+      "actor": "w1",
+      "item": 1615011
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: w1's chest 2 offers its 15 Raider's Commendations",
+      "actor": "w1",
+      "metric": "loot_count",
+      "item": 400750,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "w1's chest 2 offers one Heroic Dungeon epic",
+      "actor": "w1",
+      "metric": "loot_count",
+      "reference": 978059,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "w1's Heroic Dungeon epic 2 is no cloth, leather or mail body armor",
+      "actor": "w1",
+      "metric": "loot_count",
+      "reference": 978059,
+      "below_armor_class": 4,
+      "equals": 0
+    },
+    {
+      "action": "close_loot",
+      "actor": "w1"
+    },
+    {
+      "action": "destroy_item",
+      "label": "w1 throws chest 2 away",
+      "actor": "w1",
+      "item": 1615011
+    },
+    {
+      "action": "assert",
+      "actor": "w1",
+      "metric": "item_count",
+      "item": 1615011,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "learn",
+      "actor": "w2",
+      "spell": 750,
+      "label": "w2 knows Plate Mail"
+    },
+    {
+      "action": "add_item",
+      "actor": "w2",
+      "item": 1615011,
+      "count": 1
+    },
+    {
+      "action": "open_item",
+      "label": "w2 opens Treasures of Azeroth 1",
+      "actor": "w2",
+      "item": 1615011
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: w2's chest 1 offers its 15 Raider's Commendations",
+      "actor": "w2",
+      "metric": "loot_count",
+      "item": 400750,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "w2's chest 1 offers one Heroic Dungeon epic",
+      "actor": "w2",
+      "metric": "loot_count",
+      "reference": 978059,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "w2's Heroic Dungeon epic 1 is no cloth, leather or mail body armor",
+      "actor": "w2",
+      "metric": "loot_count",
+      "reference": 978059,
+      "below_armor_class": 4,
+      "equals": 0
+    },
+    {
+      "action": "close_loot",
+      "actor": "w2"
+    },
+    {
+      "action": "destroy_item",
+      "label": "w2 throws chest 1 away",
+      "actor": "w2",
+      "item": 1615011
+    },
+    {
+      "action": "assert",
+      "actor": "w2",
+      "metric": "item_count",
+      "item": 1615011,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "add_item",
+      "actor": "w2",
+      "item": 1615011,
+      "count": 1
+    },
+    {
+      "action": "open_item",
+      "label": "w2 opens Treasures of Azeroth 2",
+      "actor": "w2",
+      "item": 1615011
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: w2's chest 2 offers its 15 Raider's Commendations",
+      "actor": "w2",
+      "metric": "loot_count",
+      "item": 400750,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "w2's chest 2 offers one Heroic Dungeon epic",
+      "actor": "w2",
+      "metric": "loot_count",
+      "reference": 978059,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "w2's Heroic Dungeon epic 2 is no cloth, leather or mail body armor",
+      "actor": "w2",
+      "metric": "loot_count",
+      "reference": 978059,
+      "below_armor_class": 4,
+      "equals": 0
+    },
+    {
+      "action": "close_loot",
+      "actor": "w2"
+    },
+    {
+      "action": "destroy_item",
+      "label": "w2 throws chest 2 away",
+      "actor": "w2",
+      "item": 1615011
+    },
+    {
+      "action": "assert",
+      "actor": "w2",
+      "metric": "item_count",
+      "item": 1615011,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "learn",
+      "actor": "w3",
+      "spell": 750,
+      "label": "w3 knows Plate Mail"
+    },
+    {
+      "action": "add_item",
+      "actor": "w3",
+      "item": 1615011,
+      "count": 1
+    },
+    {
+      "action": "open_item",
+      "label": "w3 opens Treasures of Azeroth 1",
+      "actor": "w3",
+      "item": 1615011
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: w3's chest 1 offers its 15 Raider's Commendations",
+      "actor": "w3",
+      "metric": "loot_count",
+      "item": 400750,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "w3's chest 1 offers one Heroic Dungeon epic",
+      "actor": "w3",
+      "metric": "loot_count",
+      "reference": 978059,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "w3's Heroic Dungeon epic 1 is no cloth, leather or mail body armor",
+      "actor": "w3",
+      "metric": "loot_count",
+      "reference": 978059,
+      "below_armor_class": 4,
+      "equals": 0
+    },
+    {
+      "action": "close_loot",
+      "actor": "w3"
+    },
+    {
+      "action": "destroy_item",
+      "label": "w3 throws chest 1 away",
+      "actor": "w3",
+      "item": 1615011
+    },
+    {
+      "action": "assert",
+      "actor": "w3",
+      "metric": "item_count",
+      "item": 1615011,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "add_item",
+      "actor": "w3",
+      "item": 1615011,
+      "count": 1
+    },
+    {
+      "action": "open_item",
+      "label": "w3 opens Treasures of Azeroth 2",
+      "actor": "w3",
+      "item": 1615011
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: w3's chest 2 offers its 15 Raider's Commendations",
+      "actor": "w3",
+      "metric": "loot_count",
+      "item": 400750,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "w3's chest 2 offers one Heroic Dungeon epic",
+      "actor": "w3",
+      "metric": "loot_count",
+      "reference": 978059,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "w3's Heroic Dungeon epic 2 is no cloth, leather or mail body armor",
+      "actor": "w3",
+      "metric": "loot_count",
+      "reference": 978059,
+      "below_armor_class": 4,
+      "equals": 0
+    },
+    {
+      "action": "close_loot",
+      "actor": "w3"
+    },
+    {
+      "action": "destroy_item",
+      "label": "w3 throws chest 2 away",
+      "actor": "w3",
+      "item": 1615011
+    },
+    {
+      "action": "assert",
+      "actor": "w3",
+      "metric": "item_count",
+      "item": 1615011,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "learn",
+      "actor": "w4",
+      "spell": 750,
+      "label": "w4 knows Plate Mail"
+    },
+    {
+      "action": "add_item",
+      "actor": "w4",
+      "item": 1615011,
+      "count": 1
+    },
+    {
+      "action": "open_item",
+      "label": "w4 opens Treasures of Azeroth 1",
+      "actor": "w4",
+      "item": 1615011
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: w4's chest 1 offers its 15 Raider's Commendations",
+      "actor": "w4",
+      "metric": "loot_count",
+      "item": 400750,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "w4's chest 1 offers one Heroic Dungeon epic",
+      "actor": "w4",
+      "metric": "loot_count",
+      "reference": 978059,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "w4's Heroic Dungeon epic 1 is no cloth, leather or mail body armor",
+      "actor": "w4",
+      "metric": "loot_count",
+      "reference": 978059,
+      "below_armor_class": 4,
+      "equals": 0
+    },
+    {
+      "action": "close_loot",
+      "actor": "w4"
+    },
+    {
+      "action": "destroy_item",
+      "label": "w4 throws chest 1 away",
+      "actor": "w4",
+      "item": 1615011
+    },
+    {
+      "action": "assert",
+      "actor": "w4",
+      "metric": "item_count",
+      "item": 1615011,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "add_item",
+      "actor": "w4",
+      "item": 1615011,
+      "count": 1
+    },
+    {
+      "action": "open_item",
+      "label": "w4 opens Treasures of Azeroth 2",
+      "actor": "w4",
+      "item": 1615011
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: w4's chest 2 offers its 15 Raider's Commendations",
+      "actor": "w4",
+      "metric": "loot_count",
+      "item": 400750,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "w4's chest 2 offers one Heroic Dungeon epic",
+      "actor": "w4",
+      "metric": "loot_count",
+      "reference": 978059,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "w4's Heroic Dungeon epic 2 is no cloth, leather or mail body armor",
+      "actor": "w4",
+      "metric": "loot_count",
+      "reference": 978059,
+      "below_armor_class": 4,
+      "equals": 0
+    },
+    {
+      "action": "close_loot",
+      "actor": "w4"
+    },
+    {
+      "action": "destroy_item",
+      "label": "w4 throws chest 2 away",
+      "actor": "w4",
+      "item": 1615011
+    },
+    {
+      "action": "assert",
+      "actor": "w4",
+      "metric": "item_count",
+      "item": 1615011,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "learn",
+      "actor": "w5",
+      "spell": 750,
+      "label": "w5 knows Plate Mail"
+    },
+    {
+      "action": "add_item",
+      "actor": "w5",
+      "item": 1615011,
+      "count": 1
+    },
+    {
+      "action": "open_item",
+      "label": "w5 opens Treasures of Azeroth 1",
+      "actor": "w5",
+      "item": 1615011
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: w5's chest 1 offers its 15 Raider's Commendations",
+      "actor": "w5",
+      "metric": "loot_count",
+      "item": 400750,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "w5's chest 1 offers one Heroic Dungeon epic",
+      "actor": "w5",
+      "metric": "loot_count",
+      "reference": 978059,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "w5's Heroic Dungeon epic 1 is no cloth, leather or mail body armor",
+      "actor": "w5",
+      "metric": "loot_count",
+      "reference": 978059,
+      "below_armor_class": 4,
+      "equals": 0
+    },
+    {
+      "action": "close_loot",
+      "actor": "w5"
+    },
+    {
+      "action": "destroy_item",
+      "label": "w5 throws chest 1 away",
+      "actor": "w5",
+      "item": 1615011
+    },
+    {
+      "action": "assert",
+      "actor": "w5",
+      "metric": "item_count",
+      "item": 1615011,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "add_item",
+      "actor": "w5",
+      "item": 1615011,
+      "count": 1
+    },
+    {
+      "action": "open_item",
+      "label": "w5 opens Treasures of Azeroth 2",
+      "actor": "w5",
+      "item": 1615011
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: w5's chest 2 offers its 15 Raider's Commendations",
+      "actor": "w5",
+      "metric": "loot_count",
+      "item": 400750,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "w5's chest 2 offers one Heroic Dungeon epic",
+      "actor": "w5",
+      "metric": "loot_count",
+      "reference": 978059,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "w5's Heroic Dungeon epic 2 is no cloth, leather or mail body armor",
+      "actor": "w5",
+      "metric": "loot_count",
+      "reference": 978059,
+      "below_armor_class": 4,
+      "equals": 0
+    },
+    {
+      "action": "close_loot",
+      "actor": "w5"
+    },
+    {
+      "action": "destroy_item",
+      "label": "w5 throws chest 2 away",
+      "actor": "w5",
+      "item": 1615011
+    },
+    {
+      "action": "assert",
+      "actor": "w5",
+      "metric": "item_count",
+      "item": 1615011,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "learn",
+      "actor": "w6",
+      "spell": 750,
+      "label": "w6 knows Plate Mail"
+    },
+    {
+      "action": "add_item",
+      "actor": "w6",
+      "item": 1615011,
+      "count": 1
+    },
+    {
+      "action": "open_item",
+      "label": "w6 opens Treasures of Azeroth 1",
+      "actor": "w6",
+      "item": 1615011
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: w6's chest 1 offers its 15 Raider's Commendations",
+      "actor": "w6",
+      "metric": "loot_count",
+      "item": 400750,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "w6's chest 1 offers one Heroic Dungeon epic",
+      "actor": "w6",
+      "metric": "loot_count",
+      "reference": 978059,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "w6's Heroic Dungeon epic 1 is no cloth, leather or mail body armor",
+      "actor": "w6",
+      "metric": "loot_count",
+      "reference": 978059,
+      "below_armor_class": 4,
+      "equals": 0
+    },
+    {
+      "action": "close_loot",
+      "actor": "w6"
+    },
+    {
+      "action": "destroy_item",
+      "label": "w6 throws chest 1 away",
+      "actor": "w6",
+      "item": 1615011
+    },
+    {
+      "action": "assert",
+      "actor": "w6",
+      "metric": "item_count",
+      "item": 1615011,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "add_item",
+      "actor": "w6",
+      "item": 1615011,
+      "count": 1
+    },
+    {
+      "action": "open_item",
+      "label": "w6 opens Treasures of Azeroth 2",
+      "actor": "w6",
+      "item": 1615011
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: w6's chest 2 offers its 15 Raider's Commendations",
+      "actor": "w6",
+      "metric": "loot_count",
+      "item": 400750,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "w6's chest 2 offers one Heroic Dungeon epic",
+      "actor": "w6",
+      "metric": "loot_count",
+      "reference": 978059,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "w6's Heroic Dungeon epic 2 is no cloth, leather or mail body armor",
+      "actor": "w6",
+      "metric": "loot_count",
+      "reference": 978059,
+      "below_armor_class": 4,
+      "equals": 0
+    },
+    {
+      "action": "close_loot",
+      "actor": "w6"
+    },
+    {
+      "action": "destroy_item",
+      "label": "w6 throws chest 2 away",
+      "actor": "w6",
+      "item": 1615011
+    },
+    {
+      "action": "assert",
+      "actor": "w6",
+      "metric": "item_count",
+      "item": 1615011,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "learn",
+      "actor": "w7",
+      "spell": 750,
+      "label": "w7 knows Plate Mail"
+    },
+    {
+      "action": "add_item",
+      "actor": "w7",
+      "item": 1615011,
+      "count": 1
+    },
+    {
+      "action": "open_item",
+      "label": "w7 opens Treasures of Azeroth 1",
+      "actor": "w7",
+      "item": 1615011
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: w7's chest 1 offers its 15 Raider's Commendations",
+      "actor": "w7",
+      "metric": "loot_count",
+      "item": 400750,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "w7's chest 1 offers one Heroic Dungeon epic",
+      "actor": "w7",
+      "metric": "loot_count",
+      "reference": 978059,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "w7's Heroic Dungeon epic 1 is no cloth, leather or mail body armor",
+      "actor": "w7",
+      "metric": "loot_count",
+      "reference": 978059,
+      "below_armor_class": 4,
+      "equals": 0
+    },
+    {
+      "action": "close_loot",
+      "actor": "w7"
+    },
+    {
+      "action": "destroy_item",
+      "label": "w7 throws chest 1 away",
+      "actor": "w7",
+      "item": 1615011
+    },
+    {
+      "action": "assert",
+      "actor": "w7",
+      "metric": "item_count",
+      "item": 1615011,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "add_item",
+      "actor": "w7",
+      "item": 1615011,
+      "count": 1
+    },
+    {
+      "action": "open_item",
+      "label": "w7 opens Treasures of Azeroth 2",
+      "actor": "w7",
+      "item": 1615011
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: w7's chest 2 offers its 15 Raider's Commendations",
+      "actor": "w7",
+      "metric": "loot_count",
+      "item": 400750,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "w7's chest 2 offers one Heroic Dungeon epic",
+      "actor": "w7",
+      "metric": "loot_count",
+      "reference": 978059,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "w7's Heroic Dungeon epic 2 is no cloth, leather or mail body armor",
+      "actor": "w7",
+      "metric": "loot_count",
+      "reference": 978059,
+      "below_armor_class": 4,
+      "equals": 0
+    },
+    {
+      "action": "close_loot",
+      "actor": "w7"
+    },
+    {
+      "action": "destroy_item",
+      "label": "w7 throws chest 2 away",
+      "actor": "w7",
+      "item": 1615011
+    },
+    {
+      "action": "assert",
+      "actor": "w7",
+      "metric": "item_count",
+      "item": 1615011,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "learn",
+      "actor": "w8",
+      "spell": 750,
+      "label": "w8 knows Plate Mail"
+    },
+    {
+      "action": "add_item",
+      "actor": "w8",
+      "item": 1615011,
+      "count": 1
+    },
+    {
+      "action": "open_item",
+      "label": "w8 opens Treasures of Azeroth 1",
+      "actor": "w8",
+      "item": 1615011
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: w8's chest 1 offers its 15 Raider's Commendations",
+      "actor": "w8",
+      "metric": "loot_count",
+      "item": 400750,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "w8's chest 1 offers one Heroic Dungeon epic",
+      "actor": "w8",
+      "metric": "loot_count",
+      "reference": 978059,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "w8's Heroic Dungeon epic 1 is no cloth, leather or mail body armor",
+      "actor": "w8",
+      "metric": "loot_count",
+      "reference": 978059,
+      "below_armor_class": 4,
+      "equals": 0
+    },
+    {
+      "action": "close_loot",
+      "actor": "w8"
+    },
+    {
+      "action": "destroy_item",
+      "label": "w8 throws chest 1 away",
+      "actor": "w8",
+      "item": 1615011
+    },
+    {
+      "action": "assert",
+      "actor": "w8",
+      "metric": "item_count",
+      "item": 1615011,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "add_item",
+      "actor": "w8",
+      "item": 1615011,
+      "count": 1
+    },
+    {
+      "action": "open_item",
+      "label": "w8 opens Treasures of Azeroth 2",
+      "actor": "w8",
+      "item": 1615011
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: w8's chest 2 offers its 15 Raider's Commendations",
+      "actor": "w8",
+      "metric": "loot_count",
+      "item": 400750,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "w8's chest 2 offers one Heroic Dungeon epic",
+      "actor": "w8",
+      "metric": "loot_count",
+      "reference": 978059,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "w8's Heroic Dungeon epic 2 is no cloth, leather or mail body armor",
+      "actor": "w8",
+      "metric": "loot_count",
+      "reference": 978059,
+      "below_armor_class": 4,
+      "equals": 0
+    },
+    {
+      "action": "close_loot",
+      "actor": "w8"
+    },
+    {
+      "action": "destroy_item",
+      "label": "w8 throws chest 2 away",
+      "actor": "w8",
+      "item": 1615011
+    },
+    {
+      "action": "assert",
+      "actor": "w8",
+      "metric": "item_count",
+      "item": 1615011,
+      "equals": 0,
+      "within_ms": 3000
+    }
+  ]
+}

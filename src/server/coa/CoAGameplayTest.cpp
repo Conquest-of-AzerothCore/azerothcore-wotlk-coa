@@ -6282,13 +6282,31 @@ private:
                 return window->unlootedCount;
             uint32 count = 0;
             auto const wanted = step.get_optional<uint32>("item");
+            auto const belowArmorClass = step.get_optional<uint32>("below_armor_class");
+            std::unordered_set<uint32> referencePool;
+            auto const reference = step.get_optional<uint32>("reference");
+            if (reference)
+            {
+                LootTemplate const* pool = LootTemplates_Reference.GetLootFor(*reference);
+                Require(pool != nullptr, "No reference loot template has that entry");
+                std::vector<LootStoreItem const*> poolItems;
+                pool->CollectItems(poolItems);
+                for (LootStoreItem const* poolItem : poolItems)
+                    referencePool.insert(poolItem->itemid);
+            }
             for (LootItem const& item : window->items)
                 if (!item.is_looted
                     && (!wanted || item.itemid == *wanted || ItemScaling::BaseEntry(item.itemid) == *wanted))
                 {
+                    if (reference && !referencePool.contains(item.itemid) &&
+                        !referencePool.contains(ItemScaling::BaseEntry(item.itemid)))
+                        continue;
                     ItemTemplate const* proto = sObjectMgr->GetItemTemplate(item.itemid);
                     if (!proto || (step.get_optional<uint32>("quality") &&
                         proto->Quality != step.get<uint32>("quality")))
+                        continue;
+                    if (belowArmorClass && (proto->Class != ITEM_CLASS_ARMOR || proto->InventoryType == INVTYPE_CLOAK ||
+                        proto->SubClass < ITEM_SUBCLASS_ARMOR_CLOTH || proto->SubClass >= *belowArmorClass))
                         continue;
                     if (metric == "loot_gear_item_level")
                     {

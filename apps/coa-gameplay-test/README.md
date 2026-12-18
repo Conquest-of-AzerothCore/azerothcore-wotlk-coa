@@ -968,7 +968,10 @@ and `stable_result` is the code of the last `SMSG_STABLE_RESULT` they received (
 `instance_binds_listed` decodes the player's last `SMSG_QUERY_INSTANCE_BINDS_RESULT` (0x06FE): the number of
 binds it lists, only those on map `id` when given, or -1 when it carries another result than `_OK`.
 `loot_count` and `loot_entry` accept `quality` to select only unlooted items of that exact quality in the open
-loot window. `loot_required_level` and `loot_item_level` read those fields from the first matching item.
+loot window. `loot_count` also accepts `below_armor_class` (2 leather, 3 mail, 4 plate) to count only cloth,
+leather or mail body armor of a lower armor class, cloaks excluded, and `reference` to count only items of that
+`reference_loot_template` pool. `loot_required_level` and `loot_item_level` read those fields from the first
+matching item.
 These values inspect generated loot through the native item template, without changing it.
 
 `server_packets`, `server_packet_u8`, `server_packet_u32` and `server_packet_contains` accept `row` to capture
