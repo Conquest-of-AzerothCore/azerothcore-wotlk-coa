@@ -1,0 +1,401 @@
+{
+  "schema": 1,
+  "name": "Stratholme: a stray Thuzadin Acolyte near a crystal does not hold its ziggurat open",
+  "contract": [
+    "Issue #16137: the Slaughter Square gate stayed shut after every ziggurat was cleared. When a ziggurat's five",
+    "Thuzadin Acolytes (10399) die before its boss, the boss's death finishes the ziggurat, but it checked for any living",
+    "acolyte within 60 yards of the Ash'ari Crystal (10415). The lone courtyard acolyte (spawn 53267), pulled along or",
+    "fallen through the floor nearby, counted, and nothing finished the ziggurat later. The check now looks only at the",
+    "ziggurat's own five acolyte spawns. Baroness Anastari's acolytes die, an unrelated acolyte stands beside her crystal,",
+    "she dies, and the crystal still shatters. At Nerub'enkan one own acolyte outlives",
+    "him; it dies while a stray acolyte stands within 50 yards, where the acolyte's own death script stays silent, and",
+    "the crystal still shatters, because the instance now finishes a ziggurat on the death of its own last acolyte."
+  ],
+  "timeout_ms": 120000,
+  "location": {
+    "map": 329,
+    "x": 3848.18,
+    "y": -3747.74,
+    "z": 149.17,
+    "o": 0.0,
+    "ignore_access": true
+  },
+  "players": [
+    {
+      "id": "hero",
+      "race": 1,
+      "class": 1,
+      "level": 80
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "hero",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "set_health",
+      "actor": "hero",
+      "value": 5000000,
+      "maximum": 5000000
+    },
+    {
+      "action": "assert",
+      "actor": "hero",
+      "label": "CONTROL: Baroness Anastari's ziggurat holds its crystal",
+      "metric": "nearby_creature_count",
+      "entry": 10415,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "actor": "hero",
+      "label": "CONTROL: Baroness Anastari's ziggurat holds five acolytes",
+      "metric": "nearby_creature_count",
+      "entry": 10399,
+      "equals": 5
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "hero",
+      "label": "Kill acolyte 1 in Baroness Anastari's ziggurat",
+      "entry": 10399,
+      "kill": true
+    },
+    {
+      "action": "wait",
+      "ms": 700
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "hero",
+      "label": "Kill acolyte 2 in Baroness Anastari's ziggurat",
+      "entry": 10399,
+      "kill": true
+    },
+    {
+      "action": "wait",
+      "ms": 700
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "hero",
+      "label": "Kill acolyte 3 in Baroness Anastari's ziggurat",
+      "entry": 10399,
+      "kill": true
+    },
+    {
+      "action": "wait",
+      "ms": 700
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "hero",
+      "label": "Kill acolyte 4 in Baroness Anastari's ziggurat",
+      "entry": 10399,
+      "kill": true
+    },
+    {
+      "action": "wait",
+      "ms": 700
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "hero",
+      "label": "Kill acolyte 5 in Baroness Anastari's ziggurat",
+      "entry": 10399,
+      "kill": true
+    },
+    {
+      "action": "wait",
+      "ms": 700
+    },
+    {
+      "action": "assert",
+      "actor": "hero",
+      "label": "CONTROL: Baroness Anastari's acolytes are dead",
+      "metric": "nearby_creature_count",
+      "entry": 10399,
+      "equals": 0
+    },
+    {
+      "action": "summon",
+      "actor": "hero",
+      "as": "stray",
+      "entry": 10399,
+      "distance": 5,
+      "unowned": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "actor": "hero",
+      "label": "CONTROL: a stray Thuzadin Acolyte from elsewhere stands beside the crystal",
+      "metric": "nearby_creature_count",
+      "entry": 10399,
+      "equals": 1
+    },
+    {
+      "action": "teleport",
+      "actor": "hero",
+      "map": 329,
+      "x": 3857.34,
+      "y": -3715.75,
+      "z": 149.18,
+      "ignore_access": true
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "hero",
+      "label": "Kill Baroness Anastari",
+      "entry": 10436,
+      "kill": true
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "actor": "hero",
+      "label": "CONTROL: Baroness Anastari is dead",
+      "metric": "nearby_creature_count",
+      "entry": 10436,
+      "dead": true,
+      "equals": 1
+    },
+    {
+      "action": "teleport",
+      "actor": "hero",
+      "map": 329,
+      "x": 3848.18,
+      "y": -3747.74,
+      "z": 149.17,
+      "ignore_access": true
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "actor": "hero",
+      "label": "CONTROL: the stray acolyte is still alive near the crystal",
+      "metric": "nearby_creature_count",
+      "entry": 10399,
+      "min": 1
+    },
+    {
+      "action": "assert",
+      "actor": "hero",
+      "label": "REALITY: Baroness Anastari's crystal shatters although a stray acolyte stands near it",
+      "metric": "nearby_creature_count",
+      "entry": 10415,
+      "equals": 0,
+      "within_ms": 5000
+    },
+    {
+      "action": "teleport",
+      "actor": "hero",
+      "map": 329,
+      "x": 3839.72,
+      "y": -3500.14,
+      "z": 145.29,
+      "ignore_access": true
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "actor": "hero",
+      "label": "CONTROL: Nerub'enkan's ziggurat holds its crystal",
+      "metric": "nearby_creature_count",
+      "entry": 10415,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "actor": "hero",
+      "label": "CONTROL: Nerub'enkan's ziggurat holds five acolytes",
+      "metric": "nearby_creature_count",
+      "entry": 10399,
+      "equals": 5
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "hero",
+      "label": "Kill acolyte 1 in Nerub'enkan's ziggurat",
+      "entry": 10399,
+      "kill": true
+    },
+    {
+      "action": "wait",
+      "ms": 700
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "hero",
+      "label": "Kill acolyte 2 in Nerub'enkan's ziggurat",
+      "entry": 10399,
+      "kill": true
+    },
+    {
+      "action": "wait",
+      "ms": 700
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "hero",
+      "label": "Kill acolyte 3 in Nerub'enkan's ziggurat",
+      "entry": 10399,
+      "kill": true
+    },
+    {
+      "action": "wait",
+      "ms": 700
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "hero",
+      "label": "Kill acolyte 4 in Nerub'enkan's ziggurat",
+      "entry": 10399,
+      "kill": true
+    },
+    {
+      "action": "wait",
+      "ms": 700
+    },
+    {
+      "action": "assert",
+      "actor": "hero",
+      "label": "CONTROL: one of Nerub'enkan's acolytes is left",
+      "metric": "nearby_creature_count",
+      "entry": 10399,
+      "equals": 1
+    },
+    {
+      "action": "teleport",
+      "actor": "hero",
+      "map": 329,
+      "x": 3856.98,
+      "y": -3528.84,
+      "z": 145.29,
+      "ignore_access": true
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "hero",
+      "label": "Kill Nerub'enkan while one of his acolytes lives",
+      "entry": 10437,
+      "kill": true
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "teleport",
+      "actor": "hero",
+      "map": 329,
+      "x": 3839.72,
+      "y": -3500.14,
+      "z": 145.29,
+      "ignore_access": true
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "actor": "hero",
+      "label": "CONTROL: his own surviving acolyte holds Nerub'enkan's crystal",
+      "metric": "nearby_creature_count",
+      "entry": 10415,
+      "equals": 1
+    },
+    {
+      "action": "relocate_to_creature",
+      "actor": "hero",
+      "entry": 10399
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "summon",
+      "actor": "hero",
+      "as": "stray2",
+      "entry": 10399,
+      "distance": 20,
+      "unowned": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "actor": "hero",
+      "label": "CONTROL: a stray acolyte stands within 50 yards of the survivor",
+      "metric": "nearby_creature_count",
+      "entry": 10399,
+      "equals": 2
+    },
+    {
+      "action": "assert",
+      "actor": "hero",
+      "label": "CONTROL: the survivor is the acolyte next to the hero",
+      "metric": "nearest_creature_distance",
+      "entry": 10399,
+      "max": 3
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "hero",
+      "label": "Kill Nerub'enkan's last own acolyte",
+      "entry": 10399,
+      "kill": true
+    },
+    {
+      "action": "wait",
+      "ms": 700
+    },
+    {
+      "action": "assert",
+      "actor": "hero",
+      "label": "CONTROL: only the stray acolyte is left",
+      "metric": "nearby_creature_count",
+      "entry": 10399,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "actor": "hero",
+      "label": "REALITY: Nerub'enkan's crystal shatters when his last own acolyte dies beside a stray one",
+      "metric": "nearby_creature_count",
+      "entry": 10415,
+      "equals": 0,
+      "within_ms": 5000
+    }
+  ]
+}
