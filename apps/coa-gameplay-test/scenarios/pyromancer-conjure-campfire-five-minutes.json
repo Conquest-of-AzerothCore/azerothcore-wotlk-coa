@@ -5,8 +5,8 @@
     "Conjure Campfire (570121) places the cooking Brazier (194528). Its Spell.dbc row gives a 30 s duration (index 9) and a",
     "30 s cooldown; CoA lengthens both to Basic Campfire's 5 minutes (duration index 5, 300000 ms), and the login spell",
     "patch sends the client the same duration index and cooldown so the tooltip and cooldown match. Cast, the Brazier still",
-    "stands 60 s later (gone at 30 s before), the cooldown has more than 4 minutes left, and the Brazier is gone after",
-    "5 minutes."
+    "stands 60 s later (gone at 30 s before) and 4 minutes 40 seconds later with about 20 s of cooldown left, and the",
+    "Brazier is gone after 5 minutes."
   ],
   "timeout_ms": 420000,
   "players": [
@@ -46,7 +46,16 @@
       "action": "assert", "label": "DISCRIMINATING: more than 4 minutes of cooldown remain", "actor": "pyro",
       "metric": "cooldown_ms", "spell": 570121, "min": 230000
     },
-    { "action": "wait", "label": "Past 5 minutes", "ms": 245000 },
+    { "action": "wait", "label": "To 4 minutes 40 seconds after the cast", "ms": 220000 },
+    {
+      "action": "assert", "label": "DISCRIMINATING: the Brazier still stands at 4 minutes 40 seconds", "actor": "pyro",
+      "metric": "nearby_gameobject_count", "entry": 194528, "equals": 1
+    },
+    {
+      "action": "assert", "label": "About 20 s of cooldown remain", "actor": "pyro",
+      "metric": "cooldown_ms", "spell": 570121, "min": 10000, "max": 25000
+    },
+    { "action": "wait", "label": "Past 5 minutes", "ms": 25000 },
     {
       "action": "assert", "label": "The Brazier is gone after 5 minutes", "actor": "pyro",
       "metric": "nearby_gameobject_count", "entry": 194528, "equals": 0, "within_ms": 5000
