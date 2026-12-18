@@ -1,0 +1,778 @@
+{
+  "schema": 1,
+  "name": "Hellfire Forgemaster raises a Knight of Xoroth's chance to block Fierce Blow by 60%",
+  "contract": [
+    "Hellfire Forgemaster (560655) reads 'you have a 60% increased chance to block fierce blows', the value of its",
+    "companion 986051 (base points 6000, shown /100). Fierce Blow (975011) is a physical spell, so its block comes from",
+    "the spell block roll, which the old crushing-blow conversion never reached. A level 60 brute in front of the knight",
+    "casts 30 Fierce Blows without the passive and 30 with it. The knight's plain block chance is below 20%, so at most",
+    "12 of 30 blows are blocked without it (binomial tail below 0.3%), and with the +60 points at least 15 of 30 are",
+    "blocked (below 0.1% to miss). Ascension knights blocked 45-70% of Fierce Blows."
+  ],
+  "timeout_ms": 90000,
+  "location": {
+    "map": 229,
+    "x": 78.5083,
+    "y": -225.044,
+    "z": 49.839,
+    "o": 0.0,
+    "ignore_access": true
+  },
+  "players": [
+    {
+      "id": "knight",
+      "race": 1,
+      "class": 17,
+      "level": 60,
+      "allow_regeneration": false
+    }
+  ],
+  "creatures": [
+    {
+      "id": "brute",
+      "owner": "knight",
+      "entry": 9583,
+      "level": 60,
+      "health": 1000000,
+      "distance": 2,
+      "stationary": true
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let spawn AI and level scaling settle",
+      "ms": 3000
+    },
+    {
+      "action": "set_health",
+      "actor": "knight",
+      "value": 10000000,
+      "maximum": 10000000
+    },
+    {
+      "action": "add_item",
+      "actor": "knight",
+      "item": 629951
+    },
+    {
+      "action": "equip",
+      "label": "One-handed weapon so a shield fits",
+      "actor": "knight",
+      "item": 629951,
+      "slot": 15
+    },
+    {
+      "action": "add_item",
+      "actor": "knight",
+      "item": 2362
+    },
+    {
+      "action": "equip",
+      "label": "Shield in the off hand",
+      "actor": "knight",
+      "item": 2362,
+      "slot": 16
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the knight's plain block chance is below 20%",
+      "actor": "knight",
+      "metric": "block_chance",
+      "min": 1,
+      "max": 20
+    },
+    {
+      "action": "cast",
+      "label": "Fierce Blow 1 (without Forgemaster)",
+      "actor": "brute",
+      "target": "knight",
+      "spell": 975011
+    },
+    {
+      "action": "wait",
+      "ms": 100
+    },
+    {
+      "action": "cast",
+      "actor": "brute",
+      "target": "knight",
+      "spell": 975011
+    },
+    {
+      "action": "wait",
+      "ms": 100
+    },
+    {
+      "action": "cast",
+      "actor": "brute",
+      "target": "knight",
+      "spell": 975011
+    },
+    {
+      "action": "wait",
+      "ms": 100
+    },
+    {
+      "action": "cast",
+      "actor": "brute",
+      "target": "knight",
+      "spell": 975011
+    },
+    {
+      "action": "wait",
+      "ms": 100
+    },
+    {
+      "action": "cast",
+      "actor": "brute",
+      "target": "knight",
+      "spell": 975011
+    },
+    {
+      "action": "wait",
+      "ms": 100
+    },
+    {
+      "action": "cast",
+      "actor": "brute",
+      "target": "knight",
+      "spell": 975011
+    },
+    {
+      "action": "wait",
+      "ms": 100
+    },
+    {
+      "action": "cast",
+      "actor": "brute",
+      "target": "knight",
+      "spell": 975011
+    },
+    {
+      "action": "wait",
+      "ms": 100
+    },
+    {
+      "action": "cast",
+      "actor": "brute",
+      "target": "knight",
+      "spell": 975011
+    },
+    {
+      "action": "wait",
+      "ms": 100
+    },
+    {
+      "action": "cast",
+      "actor": "brute",
+      "target": "knight",
+      "spell": 975011
+    },
+    {
+      "action": "wait",
+      "ms": 100
+    },
+    {
+      "action": "cast",
+      "actor": "brute",
+      "target": "knight",
+      "spell": 975011
+    },
+    {
+      "action": "wait",
+      "ms": 100
+    },
+    {
+      "action": "cast",
+      "actor": "brute",
+      "target": "knight",
+      "spell": 975011
+    },
+    {
+      "action": "wait",
+      "ms": 100
+    },
+    {
+      "action": "cast",
+      "actor": "brute",
+      "target": "knight",
+      "spell": 975011
+    },
+    {
+      "action": "wait",
+      "ms": 100
+    },
+    {
+      "action": "cast",
+      "actor": "brute",
+      "target": "knight",
+      "spell": 975011
+    },
+    {
+      "action": "wait",
+      "ms": 100
+    },
+    {
+      "action": "cast",
+      "actor": "brute",
+      "target": "knight",
+      "spell": 975011
+    },
+    {
+      "action": "wait",
+      "ms": 100
+    },
+    {
+      "action": "cast",
+      "actor": "brute",
+      "target": "knight",
+      "spell": 975011
+    },
+    {
+      "action": "wait",
+      "ms": 100
+    },
+    {
+      "action": "cast",
+      "actor": "brute",
+      "target": "knight",
+      "spell": 975011
+    },
+    {
+      "action": "wait",
+      "ms": 100
+    },
+    {
+      "action": "cast",
+      "actor": "brute",
+      "target": "knight",
+      "spell": 975011
+    },
+    {
+      "action": "wait",
+      "ms": 100
+    },
+    {
+      "action": "cast",
+      "actor": "brute",
+      "target": "knight",
+      "spell": 975011
+    },
+    {
+      "action": "wait",
+      "ms": 100
+    },
+    {
+      "action": "cast",
+      "actor": "brute",
+      "target": "knight",
+      "spell": 975011
+    },
+    {
+      "action": "wait",
+      "ms": 100
+    },
+    {
+      "action": "cast",
+      "actor": "brute",
+      "target": "knight",
+      "spell": 975011
+    },
+    {
+      "action": "wait",
+      "ms": 100
+    },
+    {
+      "action": "cast",
+      "actor": "brute",
+      "target": "knight",
+      "spell": 975011
+    },
+    {
+      "action": "wait",
+      "ms": 100
+    },
+    {
+      "action": "cast",
+      "actor": "brute",
+      "target": "knight",
+      "spell": 975011
+    },
+    {
+      "action": "wait",
+      "ms": 100
+    },
+    {
+      "action": "cast",
+      "actor": "brute",
+      "target": "knight",
+      "spell": 975011
+    },
+    {
+      "action": "wait",
+      "ms": 100
+    },
+    {
+      "action": "cast",
+      "actor": "brute",
+      "target": "knight",
+      "spell": 975011
+    },
+    {
+      "action": "wait",
+      "ms": 100
+    },
+    {
+      "action": "cast",
+      "actor": "brute",
+      "target": "knight",
+      "spell": 975011
+    },
+    {
+      "action": "wait",
+      "ms": 100
+    },
+    {
+      "action": "cast",
+      "actor": "brute",
+      "target": "knight",
+      "spell": 975011
+    },
+    {
+      "action": "wait",
+      "ms": 100
+    },
+    {
+      "action": "cast",
+      "actor": "brute",
+      "target": "knight",
+      "spell": 975011
+    },
+    {
+      "action": "wait",
+      "ms": 100
+    },
+    {
+      "action": "cast",
+      "actor": "brute",
+      "target": "knight",
+      "spell": 975011
+    },
+    {
+      "action": "wait",
+      "ms": 100
+    },
+    {
+      "action": "cast",
+      "actor": "brute",
+      "target": "knight",
+      "spell": 975011
+    },
+    {
+      "action": "wait",
+      "ms": 100
+    },
+    {
+      "action": "cast",
+      "actor": "brute",
+      "target": "knight",
+      "spell": 975011
+    },
+    {
+      "action": "wait",
+      "ms": 100
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the 30 blows landed",
+      "actor": "knight",
+      "metric": "spell_damage_count",
+      "spell": 975011,
+      "caster": "brute",
+      "target": "knight",
+      "min": 30,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: without Forgemaster at most 12 of 30 blows are blocked",
+      "actor": "knight",
+      "metric": "spell_damage_count",
+      "spell": 975011,
+      "caster": "brute",
+      "target": "knight",
+      "blocked": true,
+      "max": 12
+    },
+    {
+      "action": "snapshot",
+      "actor": "knight",
+      "metric": "spell_damage_count",
+      "spell": 975011,
+      "caster": "brute",
+      "target": "knight",
+      "blocked": true,
+      "save_as": "blocked_plain"
+    },
+    {
+      "action": "snapshot",
+      "actor": "knight",
+      "metric": "spell_damage_count",
+      "spell": 975011,
+      "caster": "brute",
+      "target": "knight",
+      "save_as": "landed_plain"
+    },
+    {
+      "action": "learn",
+      "actor": "knight",
+      "spell": 560655
+    },
+    {
+      "action": "set_aura",
+      "label": "Hellfire Forgemaster",
+      "actor": "knight",
+      "spell": 560655,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Hellfire Forgemaster is active",
+      "actor": "knight",
+      "metric": "aura",
+      "spell": 560655,
+      "equals": 1,
+      "within_ms": 1000
+    },
+    {
+      "action": "cast",
+      "label": "Fierce Blow 1 (with Forgemaster)",
+      "actor": "brute",
+      "target": "knight",
+      "spell": 975011
+    },
+    {
+      "action": "wait",
+      "ms": 100
+    },
+    {
+      "action": "cast",
+      "actor": "brute",
+      "target": "knight",
+      "spell": 975011
+    },
+    {
+      "action": "wait",
+      "ms": 100
+    },
+    {
+      "action": "cast",
+      "actor": "brute",
+      "target": "knight",
+      "spell": 975011
+    },
+    {
+      "action": "wait",
+      "ms": 100
+    },
+    {
+      "action": "cast",
+      "actor": "brute",
+      "target": "knight",
+      "spell": 975011
+    },
+    {
+      "action": "wait",
+      "ms": 100
+    },
+    {
+      "action": "cast",
+      "actor": "brute",
+      "target": "knight",
+      "spell": 975011
+    },
+    {
+      "action": "wait",
+      "ms": 100
+    },
+    {
+      "action": "cast",
+      "actor": "brute",
+      "target": "knight",
+      "spell": 975011
+    },
+    {
+      "action": "wait",
+      "ms": 100
+    },
+    {
+      "action": "cast",
+      "actor": "brute",
+      "target": "knight",
+      "spell": 975011
+    },
+    {
+      "action": "wait",
+      "ms": 100
+    },
+    {
+      "action": "cast",
+      "actor": "brute",
+      "target": "knight",
+      "spell": 975011
+    },
+    {
+      "action": "wait",
+      "ms": 100
+    },
+    {
+      "action": "cast",
+      "actor": "brute",
+      "target": "knight",
+      "spell": 975011
+    },
+    {
+      "action": "wait",
+      "ms": 100
+    },
+    {
+      "action": "cast",
+      "actor": "brute",
+      "target": "knight",
+      "spell": 975011
+    },
+    {
+      "action": "wait",
+      "ms": 100
+    },
+    {
+      "action": "cast",
+      "actor": "brute",
+      "target": "knight",
+      "spell": 975011
+    },
+    {
+      "action": "wait",
+      "ms": 100
+    },
+    {
+      "action": "cast",
+      "actor": "brute",
+      "target": "knight",
+      "spell": 975011
+    },
+    {
+      "action": "wait",
+      "ms": 100
+    },
+    {
+      "action": "cast",
+      "actor": "brute",
+      "target": "knight",
+      "spell": 975011
+    },
+    {
+      "action": "wait",
+      "ms": 100
+    },
+    {
+      "action": "cast",
+      "actor": "brute",
+      "target": "knight",
+      "spell": 975011
+    },
+    {
+      "action": "wait",
+      "ms": 100
+    },
+    {
+      "action": "cast",
+      "actor": "brute",
+      "target": "knight",
+      "spell": 975011
+    },
+    {
+      "action": "wait",
+      "ms": 100
+    },
+    {
+      "action": "cast",
+      "actor": "brute",
+      "target": "knight",
+      "spell": 975011
+    },
+    {
+      "action": "wait",
+      "ms": 100
+    },
+    {
+      "action": "cast",
+      "actor": "brute",
+      "target": "knight",
+      "spell": 975011
+    },
+    {
+      "action": "wait",
+      "ms": 100
+    },
+    {
+      "action": "cast",
+      "actor": "brute",
+      "target": "knight",
+      "spell": 975011
+    },
+    {
+      "action": "wait",
+      "ms": 100
+    },
+    {
+      "action": "cast",
+      "actor": "brute",
+      "target": "knight",
+      "spell": 975011
+    },
+    {
+      "action": "wait",
+      "ms": 100
+    },
+    {
+      "action": "cast",
+      "actor": "brute",
+      "target": "knight",
+      "spell": 975011
+    },
+    {
+      "action": "wait",
+      "ms": 100
+    },
+    {
+      "action": "cast",
+      "actor": "brute",
+      "target": "knight",
+      "spell": 975011
+    },
+    {
+      "action": "wait",
+      "ms": 100
+    },
+    {
+      "action": "cast",
+      "actor": "brute",
+      "target": "knight",
+      "spell": 975011
+    },
+    {
+      "action": "wait",
+      "ms": 100
+    },
+    {
+      "action": "cast",
+      "actor": "brute",
+      "target": "knight",
+      "spell": 975011
+    },
+    {
+      "action": "wait",
+      "ms": 100
+    },
+    {
+      "action": "cast",
+      "actor": "brute",
+      "target": "knight",
+      "spell": 975011
+    },
+    {
+      "action": "wait",
+      "ms": 100
+    },
+    {
+      "action": "cast",
+      "actor": "brute",
+      "target": "knight",
+      "spell": 975011
+    },
+    {
+      "action": "wait",
+      "ms": 100
+    },
+    {
+      "action": "cast",
+      "actor": "brute",
+      "target": "knight",
+      "spell": 975011
+    },
+    {
+      "action": "wait",
+      "ms": 100
+    },
+    {
+      "action": "cast",
+      "actor": "brute",
+      "target": "knight",
+      "spell": 975011
+    },
+    {
+      "action": "wait",
+      "ms": 100
+    },
+    {
+      "action": "cast",
+      "actor": "brute",
+      "target": "knight",
+      "spell": 975011
+    },
+    {
+      "action": "wait",
+      "ms": 100
+    },
+    {
+      "action": "cast",
+      "actor": "brute",
+      "target": "knight",
+      "spell": 975011
+    },
+    {
+      "action": "wait",
+      "ms": 100
+    },
+    {
+      "action": "cast",
+      "actor": "brute",
+      "target": "knight",
+      "spell": 975011
+    },
+    {
+      "action": "wait",
+      "ms": 100
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the next 30 blows landed",
+      "actor": "knight",
+      "metric": "spell_damage_count",
+      "spell": 975011,
+      "caster": "brute",
+      "target": "knight",
+      "relative_to": "landed_plain",
+      "min": 30,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "With Forgemaster at least 15 of 30 blows are blocked",
+      "actor": "knight",
+      "metric": "spell_damage_count",
+      "spell": 975011,
+      "caster": "brute",
+      "target": "knight",
+      "blocked": true,
+      "relative_to": "blocked_plain",
+      "min": 15
+    }
+  ]
+}
