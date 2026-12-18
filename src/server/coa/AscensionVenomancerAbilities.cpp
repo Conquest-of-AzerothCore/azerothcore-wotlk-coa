@@ -469,10 +469,52 @@ class spell_ascension_venomancer_target_cap : public SpellScript
             EFFECT_0,TARGET_UNIT_DEST_AREA_ENEMY);
     }
 };
+class spell_ascension_venomancer_mending_mist_targets : public SpellScript
+{
+    PrepareSpellScript(spell_ascension_venomancer_mending_mist_targets);
+    void Prioritize(std::list<WorldObject*>& targets)
+    {
+        Unit* caster = GetCaster();
+        uint32 cap = GetSpellValue()->MaxAffectedTargets;
+        if (!cap)
+            return;
+        cap += caster->GetTotalAuraModifierByAffectMask(SPELL_AURA_MOD_MAX_AFFECTED_TARGETS, GetSpellInfo());
+        if (Player* modOwner = caster->GetSpellModOwner())
+            modOwner->ApplySpellMod(GetSpellInfo()->Id, SPELLMOD_MAX_TARGETS, cap);
+        bool const hot = Named(GetSpellInfo(),800899);
+        ObjectGuid const casterGuid = caster->GetGUID();
+        auto misted = [&](WorldObject* object)
+        {
+            Unit* unit = object->ToUnit();
+            return hot && unit && unit->GetAuraOfRankedSpell(800899,casterGuid);
+        };
+        auto health = [](WorldObject* object)
+        {
+            Unit* unit = object->ToUnit();
+            return unit ? unit->GetHealthPct() : 100.0f;
+        };
+        targets.sort([&](WorldObject* a, WorldObject* b)
+        {
+            if (misted(a) != misted(b))
+                return !misted(a);
+            if (health(a) != health(b))
+                return health(a) < health(b);
+            return a->GetGUID() < b->GetGUID();
+        });
+        if (targets.size() > cap)
+            targets.resize(cap);
+    }
+    void Register() override
+    {
+        OnObjectAreaTargetSelect += SpellObjectAreaTargetSelectFn(
+            spell_ascension_venomancer_mending_mist_targets::Prioritize,EFFECT_0,TARGET_UNIT_SRC_AREA_ALLY);
+    }
+};
 }
 void AddSC_AscensionVenomancerAbilities()
 {
     new venomancer_spells();
     RegisterSpellScript(spell_ascension_venomancer_ability);
     RegisterSpellScript(spell_ascension_venomancer_target_cap);
+    RegisterSpellScript(spell_ascension_venomancer_mending_mist_targets);
 }

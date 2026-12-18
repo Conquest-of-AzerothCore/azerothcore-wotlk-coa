@@ -68,7 +68,7 @@ CHAT_TYPES = {
     'battleground', 'battleground_leader', 'guild', 'officer', 'channel', 'mail',
 }
 CHAT_LOG_FLAGS = ('chat_has_position', 'chat_has_group', 'chat_has_guild', 'chat_has_mail_id')
-MAX_SPELL_MOD_OP = 31
+MAX_SPELL_MOD_OP = 46
 MIN_MUTANT_PERCENT = -100
 MAX_MUTANT_PERCENT = 10000
 ECONOMY_EVENTS = {
