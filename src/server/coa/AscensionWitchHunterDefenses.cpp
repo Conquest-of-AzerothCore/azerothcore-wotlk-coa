@@ -310,7 +310,8 @@ class aura_ascension_witch_hunter_lifecycle : public AuraScript
     bool Check(ProcEventInfo& event)
     {
         Spell const* spell = event.GetProcSpell();
-        if (spell && PulseOfEffectNotLaunchedUnderWitchblight(spell, spell->GetSpellInfo(), GetTarget()))
+        if (spell && (spell->GetSpellInfo()->HasAttribute(SPELL_ATTR7_NO_ATTACK_MISS) ||
+                      PulseOfEffectNotLaunchedUnderWitchblight(spell, spell->GetSpellInfo(), GetTarget())))
             return false;
         return event.GetActor() == GetTarget() &&
                (event.GetTypeMask() & (PROC_FLAG_DONE_MELEE_AUTO_ATTACK | PROC_FLAG_DONE_RANGED_AUTO_ATTACK |
