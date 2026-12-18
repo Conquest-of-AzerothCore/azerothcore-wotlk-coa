@@ -1,0 +1,207 @@
+{
+  "schema": 1,
+  "name": "Tinker ZIGGI-6K Gear Toss scales with the Tinker's Nature spell power (#15794)",
+  "contract": [
+    "Gear Toss 520368 (ZIGGI-6K, pet 500481) tooltip, Spell.dbc SpellDescriptionVariableID 182: deals",
+    "${$m1*$<scalingbp>+$SP*0.45} Nature damage to the enemy target and heals the lowest health nearby ally",
+    "for the damage dealt. Spell.dbc Effect[0] SCHOOL_DAMAGE BasePoints 125 DieSides 1 ($m1 = 126),",
+    "RealPointsPerLevel 0, EffectBonusMultiplier 0, School 8 (Nature). ScalingBase(60) = 0.0267291844060354 +",
+    "0.0048541098014737*60 + 0.0001859597762293*3600 = 0.987431, so a level 60 Tinker with 2000 Nature spell",
+    "power gives 126 x 0.987431 + 0.45 x 2000 = 1024.42, truncated to 1024 by SpellEffectInfo::CalcValue",
+    "on the pet. The reported defect gave 124 (the curve-scaled base only): the spell had no spell power",
+    "term. Live combat logs (2026-06 to 2026-08) show level 60 hits of about 1300-1800 and a 520375 heal of",
+    "the same amount. Blessed Resilience 33143 on the target prevents critical hits. Pets take their spell",
+    "penetration from the spell modifier owner (Unit::CalculateAverageResistReduction), so the penetration",
+    "aura 823764 on the Tinker removes partial resists. The guardian carries no damage done aura and the",
+    "golem no damage taken aura, so one Gear Toss hit deals exactly the effect value, 1024: neither the 124 of",
+    "the defect nor a doubled spell power term (1924). DeviceEvent copies the damage as 561267 onto the",
+    "Tinker, set to 1000 health as the most wounded ally, within 1%."
+  ],
+  "timeout_ms": 90000,
+  "players": [
+    {
+      "id": "tinker",
+      "race": 1,
+      "class": 28,
+      "level": 60,
+      "spell_power": 2000
+    }
+  ],
+  "creatures": [
+    {
+      "id": "golem",
+      "owner": "tinker",
+      "entry": 36,
+      "level": 60,
+      "distance": 5,
+      "health": 1000000
+    }
+  ],
+  "location": {
+    "map": 0,
+    "x": -8917.41,
+    "y": -115.853,
+    "z": 82.3711,
+    "o": 0
+  },
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let spawn AI and level scaling settle",
+      "ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Tinker has 2000 Nature spell power",
+      "actor": "tinker",
+      "metric": "spell_power",
+      "school": 3,
+      "equals": 2000
+    },
+    {
+      "action": "learn",
+      "label": "Build: ZIGGI-6K passive",
+      "actor": "tinker",
+      "spell": 92140
+    },
+    {
+      "action": "learn",
+      "label": "Build: ZIGGI-6K",
+      "actor": "tinker",
+      "spell": 524840
+    },
+    {
+      "action": "cast",
+      "label": "Build: ZIGGI-6K",
+      "actor": "tinker",
+      "spell": 524840
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: ZIGGI-6K is built",
+      "actor": "tinker",
+      "metric": "pet_entry",
+      "equals": 500481,
+      "within_ms": 9000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: ZIGGI-6K knows Gear Toss",
+      "actor": "tinker",
+      "metric": "pet_knows_spell",
+      "spell": 520368,
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "Gear Toss effect 0 on ZIGGI-6K is 126 x ScalingBase(60) + 0.45 x the Tinker's Nature spell power",
+      "actor": "tinker",
+      "metric": "spell_effect_value",
+      "spell": 520368,
+      "effect": 0,
+      "pet": true,
+      "equals": 1024
+    },
+    {
+      "action": "set_aura",
+      "label": "Supply the original pet hit and expertise fixture",
+      "actor": "tinker",
+      "spell": 984948,
+      "pet": true,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "label": "The Tinker's spell penetration, inherited by the pet, removes partial resists of Gear Toss",
+      "actor": "tinker",
+      "spell": 823764,
+      "stacks": 1
+    },
+    {
+      "action": "wait",
+      "label": "ZIGGI-6K settles beside the Tinker",
+      "ms": 2000
+    },
+    {
+      "action": "set_health",
+      "label": "The Tinker is the most wounded ally near ZIGGI-6K",
+      "actor": "tinker",
+      "value": 1000
+    },
+    {
+      "action": "cast",
+      "label": "Blessed Resilience prevents critical Gear Toss hits on the golem",
+      "actor": "golem",
+      "spell": 33143
+    },
+    {
+      "action": "cast_charm",
+      "label": "ZIGGI-6K casts Gear Toss",
+      "actor": "tinker",
+      "spell": 520368,
+      "target": "golem",
+      "pet": true
+    },
+    {
+      "action": "assert",
+      "label": "The pet cast is accepted",
+      "actor": "tinker",
+      "metric": "cast_failure",
+      "spell": 520368,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "Gear Toss hits the golem",
+      "actor": "tinker",
+      "metric": "spell_damage_count",
+      "spell": 520368,
+      "target": "golem",
+      "pet": true,
+      "min": 1,
+      "within_ms": 6000
+    },
+    {
+      "action": "assert",
+      "label": "One Gear Toss hit carries the spell power term: 1024, not 124",
+      "actor": "tinker",
+      "metric": "spell_damage_max",
+      "spell": 520368,
+      "target": "golem",
+      "pet": true,
+      "equals": 1024
+    },
+    {
+      "action": "assert",
+      "label": "Every Gear Toss hit carries the spell power term",
+      "actor": "tinker",
+      "metric": "spell_damage_min",
+      "spell": 520368,
+      "target": "golem",
+      "pet": true,
+      "equals": 1024
+    },
+    {
+      "action": "snapshot",
+      "save_as": "toss",
+      "actor": "tinker",
+      "metric": "spell_damage_total",
+      "spell": 520368,
+      "target": "golem",
+      "pet": true
+    },
+    {
+      "action": "assert",
+      "label": "Gear Toss heals the Tinker, the lowest health ally, for the damage dealt",
+      "actor": "tinker",
+      "metric": "spell_heal_total",
+      "spell": 561267,
+      "target": "tinker",
+      "within_ms": 3000,
+      "ratio_to": "toss",
+      "min": 0.99,
+      "max": 1.01
+    }
+  ]
+}
