@@ -5670,6 +5670,7 @@ private:
       680220, 680586, 680587, 680588, 680589,
       801978, 804463, 804464, 804465, 804466, 804467, 804468, 804469};
   static constexpr uint32 SPELL_LEVEL_FIELD = 39;
+  static constexpr uint32 SPELL_DURATION_INDEX_FIELD = 40;
   static constexpr uint32 SPELL_MANA_COST_FIELD = 42;
   static constexpr uint32 SPELL_RANGE_INDEX_FIELD = 46;
   static constexpr uint32 SPELL_VISUAL_FIELD = 131;
@@ -6919,6 +6920,11 @@ private:
       row.Values[SPELL_WIRE_SLOT(SPELL_CATEGORY_FIELD)] = info->GetCategory();
       row.Values[SPELL_WIRE_SLOT(SPELL_RECOVERY_TIME_FIELD)] = info->RecoveryTime;
       row.Values[SPELL_WIRE_SLOT(SPELL_CATEGORY_RECOVERY_TIME_FIELD)] = info->CategoryRecoveryTime;
+    }
+    if (info->Id == AscensionPyromancer::ConjureCampfire && info->DurationEntry)
+    {
+      row.Values[SPELL_WIRE_SLOT(SPELL_DURATION_INDEX_FIELD)] = info->DurationEntry->ID;
+      row.Values[SPELL_WIRE_SLOT(SPELL_RECOVERY_TIME_FIELD)] = info->RecoveryTime;
     }
     if (AscensionGlobalCooldown::IsUsableDuringGlobalCooldown(info))
     {

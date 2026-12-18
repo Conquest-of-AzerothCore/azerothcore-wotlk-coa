@@ -19,6 +19,9 @@ class Aura;
 namespace AscensionPyromancer
 {
 constexpr uint32 HeatAura = 807389;
+constexpr uint32 ConjureCampfire = 570121;
+constexpr uint32 ConjureCampfireDurationEntry = 5;
+constexpr uint32 ConjureCampfireCooldownMs = 300000;
 constexpr uint32 EmberAura = 807533;
 constexpr uint32 FlamecastingAura = 804301;
 constexpr uint32 BlazeRoot = 805500;
