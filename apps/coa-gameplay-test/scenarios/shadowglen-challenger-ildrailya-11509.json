@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "name": "Challenger Ildrailya stands at her Shadowglen camp (#11509)",
+  "contract": "#11509: the Shadowglen challenger Challenger Ildrailya (10157256) had no template and no spawn, though the client's map marker challenger-shadowglen (map 1 at 10313.30, 819.55) and the camp props of rev_20261125_11 (banner guid 9007710) mark her place. Expected: she stands on the marker on the ground (spawn guid 9013516), with the stand-in display 4849, mounted on Ildrailya's Warsaber (mount display 48640), and players can see her.",
+  "timeout_ms": 60000,
+  "location": {
+    "map": 1,
+    "x": 10313.3,
+    "y": 823.5,
+    "z": 1327.0,
+    "o": 4.7
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 4,
+      "class": 1,
+      "level": 1
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "DISCRIMINATING: Challenger Ildrailya is in Shadowglen",
+      "metric": "nearby_creature_count",
+      "entry": 10157256,
+      "min": 1
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "She stands on her map marker by the camp banner",
+      "metric": "spawn_distance",
+      "guid": 9013516,
+      "spawn_type": "creature",
+      "x": 10313.3,
+      "y": 819.55,
+      "z": 1326.47,
+      "max": 0.3
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "She stands on the ground (-0.2 to 0.35 yd)",
+      "metric": "spawn_ground_gap",
+      "guid": 9013516,
+      "spawn_type": "creature",
+      "min": -0.2,
+      "max": 0.35
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "She shows the stand-in display",
+      "metric": "nearby_creature_display",
+      "entry": 10157256,
+      "equals": 4849
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "She rides Ildrailya's Warsaber",
+      "metric": "nearby_creature_mount_display",
+      "entry": 10157256,
+      "equals": 48640
+    }
+  ]
+}

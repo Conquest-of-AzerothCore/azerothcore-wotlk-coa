@@ -1,6 +1,7 @@
 /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
 #include "Creature.h"
 #include "DBCStores.h"
+#include "EventMap.h"
 #include "Map.h"
 #include "MotionMaster.h"
 #include "ObjectAccessor.h"
@@ -26,15 +27,23 @@ enum SphereSpells : uint32
 enum SphereEntries : uint32
 {
     NPC_POWER_SPHERE = 503201,
-    SUMMON_PROPERTIES_SPHERE = 61
+    SUMMON_PROPERTIES_SPHERE = 61,
+    SPHERE_MIN_FLIGHT_MS = 1000
+};
+
+enum SphereEvents : uint32
+{
+    EVENT_SPHERE_CHECK = 1,
+    EVENT_SPHERE_ARM = 2
 };
 
 struct npc_ascension_power_sphere : ScriptedAI
 {
     explicit npc_ascension_power_sphere(Creature* creature) : ScriptedAI(creature) { }
     ObjectGuid targetGuid;
+    EventMap events;
     bool spent = false;
-    uint32 timer = 0;
+    bool armed = false;
 
     void AttackStart(Unit*) override { }
     void MoveInLineOfSight(Unit*) override { }
@@ -46,6 +55,8 @@ struct npc_ascension_power_sphere : ScriptedAI
             me->SetFaction(owner->GetFaction());
         me->SetReactState(REACT_PASSIVE);
         me->SetUnitFlag(UNIT_FLAG_NON_ATTACKABLE | UNIT_FLAG_NOT_SELECTABLE);
+        events.ScheduleEvent(EVENT_SPHERE_CHECK, Milliseconds(0));
+        events.ScheduleEvent(EVENT_SPHERE_ARM, Milliseconds(SPHERE_MIN_FLIGHT_MS));
     }
 
     void SetGUID(ObjectGuid const& guid, int32 = 0) override
@@ -61,40 +72,47 @@ struct npc_ascension_power_sphere : ScriptedAI
     {
         if (spent)
             return;
-        if (timer > diff)
+        events.Update(diff);
+        while (uint32 eventId = events.ExecuteEvent())
         {
-            timer -= diff;
-            return;
-        }
-        timer = 100;
-        Player* owner = me->GetCharmerOrOwnerPlayerOrPlayerItself();
-        Unit* target = ObjectAccessor::GetUnit(*me, targetGuid);
-        if (!owner || owner->getClass() != CLASS_STORMBRINGER || !owner->IsAlive() || !owner->IsInWorld() ||
-            !owner->HasAura(SPELL_SPHERES_OF_POWER) || owner->GetMap() != me->GetMap() || !owner->InSamePhase(me) ||
-            !target || !target->IsAlive() || !target->IsInWorld() || target->GetMap() != me->GetMap() ||
-            !me->InSamePhase(target) || !owner->IsValidAttackTarget(target))
-        {
+            if (eventId == EVENT_SPHERE_ARM)
+            {
+                armed = true;
+                continue;
+            }
+            if (eventId != EVENT_SPHERE_CHECK)
+                continue;
+            events.ScheduleEvent(EVENT_SPHERE_CHECK, Milliseconds(100));
+            Player* owner = me->GetCharmerOrOwnerPlayerOrPlayerItself();
+            Unit* target = ObjectAccessor::GetUnit(*me, targetGuid);
+            if (!owner || owner->getClass() != CLASS_STORMBRINGER || !owner->IsAlive() || !owner->IsInWorld() ||
+                !owner->HasAura(SPELL_SPHERES_OF_POWER) || owner->GetMap() != me->GetMap() || !owner->InSamePhase(me) ||
+                !target || !target->IsAlive() || !target->IsInWorld() || target->GetMap() != me->GetMap() ||
+                !me->InSamePhase(target) || !owner->IsValidAttackTarget(target))
+            {
+                spent = true;
+                me->DespawnOrUnsummon();
+                return;
+            }
+            if (!armed || !me->IsWithinDistInMap(target, CONTACT_DISTANCE))
+                continue;
+
             spent = true;
+            SpellInfo const* info = sSpellMgr->GetSpellInfo(SPELL_POWER_SPHERE);
+            if (info)
+            {
+                int32 power = std::max(owner->SpellBaseDamageBonusDone(SPELL_SCHOOL_MASK_ARCANE),
+                    owner->SpellBaseDamageBonusDone(SPELL_SCHOOL_MASK_NATURE));
+                CustomSpellValues values;
+                values.AddSpellMod(SPELLVALUE_BASE_POINT0, info->Effects[EFFECT_0].CalcValue(owner) + int32(power * 0.485f));
+                SpellCastTargets targets;
+                targets.SetUnitTarget(target);
+                targets.SetDst(*target);
+                me->CastSpell(targets, info, &values, TRIGGERED_FULL_MASK, nullptr, nullptr, owner->GetGUID());
+            }
             me->DespawnOrUnsummon();
             return;
         }
-        if (!me->IsWithinDistInMap(target, CONTACT_DISTANCE))
-            return;
-
-        spent = true;
-        SpellInfo const* info = sSpellMgr->GetSpellInfo(SPELL_POWER_SPHERE);
-        if (info)
-        {
-            int32 power = std::max(owner->SpellBaseDamageBonusDone(SPELL_SCHOOL_MASK_ARCANE),
-                owner->SpellBaseDamageBonusDone(SPELL_SCHOOL_MASK_NATURE));
-            CustomSpellValues values;
-            values.AddSpellMod(SPELLVALUE_BASE_POINT0, info->Effects[EFFECT_0].CalcValue(owner) + int32(power * 0.485f));
-            SpellCastTargets targets;
-            targets.SetUnitTarget(target);
-            targets.SetDst(*target);
-            me->CastSpell(targets, info, &values, TRIGGERED_FULL_MASK, nullptr, nullptr, owner->GetGUID());
-        }
-        me->DespawnOrUnsummon();
     }
 };
 
@@ -131,7 +149,10 @@ public:
                 sphere->AI()->SetGUID(target->GetGUID());
             return;
         }
-        if (sphere || !damage || !roll_chance_i(sSpellMgr->GetSpellInfo(SPELL_SPHERES_OF_POWER)->ProcChance))
+        if (sphere || !damage || spell->IsTriggered() || spell->GetScriptValue(SPELL_SPHERES_OF_POWER))
+            return;
+        spell->SetScriptValue(SPELL_SPHERES_OF_POWER, 1);
+        if (!roll_chance_i(sSpellMgr->GetSpellInfo(SPELL_SPHERES_OF_POWER)->ProcChance))
             return;
 
         TempSummon* summon = owner->GetMap()->SummonCreature(NPC_POWER_SPHERE, owner->GetPosition(),

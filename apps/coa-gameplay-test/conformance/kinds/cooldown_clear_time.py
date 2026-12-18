@@ -1,4 +1,5 @@
 from dataclasses import dataclass, replace
+import math
 from pathlib import Path
 
 from behaviours import BEHAVIOUR_METRIC_DELTA, behaviour_entry, hit_ratio_cast, prose_rule, waited_ms
@@ -30,15 +31,22 @@ class CooldownClearSpec:
     attempt_step_ms: int
     settle_ms: int = 3000
     label_suffix: str = 'clear_time'
+    proc_chance: float | None = None
 
 
 def cooldown_clear_spec(entry: dict) -> CooldownClearSpec:
+    raw_proc = entry.get('proc_chance')
+    if raw_proc is not None and (isinstance(raw_proc, bool) or not isinstance(raw_proc, (int, float))):
+        raise ValueError(f'{entry["spell"]} cooldown_clear_time proc_chance must lie in (0, 1], not {raw_proc!r}')
+    proc_chance = float(raw_proc) if raw_proc is not None else None
     spec = CooldownClearSpec(int(entry['spell']), entry['name'], entry['quote'], int(entry['raise_spell']),
                              int(entry['minion_entry']), int(entry['observe_spell']), int(entry['observe_power']),
                              int(entry['cooldown_ms']), float(entry['expected_cut_ms']),
                              int(entry['first_attempt_ms']), int(entry['last_attempt_ms']),
                              int(entry['attempt_step_ms']), int(entry.get('settle_ms', 3000)),
-                             entry.get('label_suffix', 'clear_time'))
+                             entry.get('label_suffix', 'clear_time'), proc_chance)
+    if proc_chance is not None and not 0 < proc_chance <= 1:
+        raise ValueError(f'{spec.spell} cooldown_clear_time proc_chance must lie in (0, 1], not {proc_chance!r}')
     if not 0 < spec.first_attempt_ms < spec.last_attempt_ms < spec.cooldown_ms or spec.attempt_step_ms < 250:
         raise ValueError(f'{spec.spell} cooldown_clear_time attempts inside the cooldown, every 250 ms or more')
     if (spec.last_attempt_ms - spec.first_attempt_ms) // spec.attempt_step_ms > 200:
@@ -79,6 +87,9 @@ def cooldown_clear_scenario(class_file: dict, spec: CooldownClearSpec) -> tuple[
                   {'action': 'wait', 'label': 'attempt spacing', 'ms': spec.attempt_step_ms}]
         attempts.append(labels)
     steps.append({'action': 'stop_attack', 'actor': CASTER})
+    mean_cut = spec.expected_cut_ms * spec.proc_chance if spec.proc_chance is not None else spec.expected_cut_ms
+    band_text = (f'{mean_cut:g} ms ({spec.expected_cut_ms:g} ms at {spec.proc_chance:g} proc chance, 5% + 3.29 SE)'
+                 if spec.proc_chance is not None else f'the G-19 band of {spec.expected_cut_ms:g} ms')
     scenario = {
         'schema': 1,
         'name': f'Conformance {class_file["name"]} {spec.name} {spec.spell} behaviour cooldown clear time',
@@ -87,7 +98,7 @@ def cooldown_clear_scenario(class_file: dict, spec: CooldownClearSpec) -> tuple[
                      f'From {spec.first_attempt_ms} to {spec.last_attempt_ms} ms after the learn it is attempted '
                      f'every {spec.attempt_step_ms} ms, with the game time and the creature\'s damage events. The '
                      f'last refusal and the first cast bracket the cut per event, (cooldown - elapsed) / events, '
-                     f'which must lie inside the G-19 band of {spec.expected_cut_ms:g} ms.'),
+                     f'which must lie inside {band_text}.'),
         'players': [player_fixture(class_file)],
         'creatures': [creature_fixture(class_file)],
         'steps': steps}
@@ -95,8 +106,10 @@ def cooldown_clear_scenario(class_file: dict, spec: CooldownClearSpec) -> tuple[
              'primed': clear_label(spec, 'primed result'), 'start': [clear_label(spec, f'learned {read}')
                                                                     for read in ('time', 'events')],
              'cooldown_ms': spec.cooldown_ms, 'expected': spec.expected_cut_ms}
+    if spec.proc_chance is not None:
+        model['proc_chance'] = spec.proc_chance
     expectation = Expectation(f'{spec.spell} {BEHAVIOUR_METRIC_DELTA} {spec.label_suffix}', BEHAVIOUR_METRIC_DELTA,
-                              spec.spell, spec.spell, None, f'{spec.expected_cut_ms:g}',
+                              spec.spell, spec.spell, None, f'{mean_cut:g}',
                               prose_rule(entry.quote, spec.spell), model)
     return timed(scenario, waited_ms(steps)), [expectation]
 
@@ -125,7 +138,14 @@ def cooldown_clear_verdict(base, run, model: dict):
     if low is None or high is None:
         return replace(base, status='unmeasured', explanation='no damage event before the bracketing attempts')
     expected = float(model['expected'])
-    band = bonus_band(expected)
+    if (proc_chance := model.get('proc_chance')) is not None:
+        events = rows[first][2] - start_events
+        mean = expected * float(proc_chance)
+        se = expected * math.sqrt(float(proc_chance) * (1.0 - float(proc_chance)) / events)
+        band = bonus_band(mean) + 3.29 * se
+        expected = mean
+    else:
+        band = bonus_band(expected)
     inside = expected - band <= low and high <= expected + band
     outside = high < expected - band or low > expected + band
     status = 'ok' if inside else 'alert' if outside else 'unmeasured'

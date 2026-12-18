@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "name": "No flower bed covers the Chapel of Final Grace nave (#11793)",
+  "contract": "rev_20260926_12 dressed the grave frame (guid 7916273, entry 97488) in the Chapel of Final Grace with three flower clumps. The pink clump (guid 7916275, entry 97490) uses display 1009366, a flower bed model about 21 x 24 yd wide, so flowers grew out of the bare nave floor where the reporter stood. zzzz_rev_20261217_11793 removes it. Expected: no pink flower clump near the chapel; the grave frame and the two small clumps stay.",
+  "timeout_ms": 60000,
+  "location": {
+    "map": 0,
+    "x": 1918.9,
+    "y": -155.0,
+    "z": 38.33,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 5,
+      "class": 1,
+      "level": 14
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the grave frame is still there",
+      "actor": "p",
+      "metric": "nearby_gameobject_count",
+      "entry": 97488,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the orange flower clump is still there",
+      "actor": "p",
+      "metric": "nearby_gameobject_count",
+      "entry": 97489,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the 21 x 24 yd pink flower bed is gone",
+      "actor": "p",
+      "metric": "nearby_gameobject_count",
+      "entry": 97490,
+      "equals": 0
+    }
+  ]
+}

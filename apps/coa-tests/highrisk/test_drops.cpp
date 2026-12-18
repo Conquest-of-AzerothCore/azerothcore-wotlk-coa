@@ -1,7 +1,9 @@
 #include "../../../src/server/coa/AscensionBloodforgedPolicy.h"
 #include <cassert>
 #include <cmath>
+#include <initializer_list>
 #include <iostream>
+#include <string_view>
 
 int main()
 {
@@ -61,6 +63,8 @@ int main()
     assert(DefaultHighRiskEliteRespawnMinutes[0] == 45 && DefaultHighRiskEliteRespawnMinutes[1] == 60);
     assert(DefaultEphemeralKeyPercent[0] == 8.0f && DefaultEphemeralKeyPercent[1] == 50.0f);
     assert(DefaultHighRiskEliteExtraKeyPercent == 10.0f);
+    for (std::string_view refineryGuard : {"110941", "911881", "911882", "997440"})
+        assert(std::string_view(DefaultHighRiskEliteEntries).find(refineryGuard) != std::string_view::npos);
     assert(DefaultExtraBluePercent == 50 && DefaultExtraBlueRaidItemPercent == 50);
     assert(DefaultEphemeralKeyPercent[2] == 100.0f && DefaultEphemeralKeyPercent[3] == 100.0f);
     assert(NormalMobMarks.silver == 0 && NormalMobMarks.extraSilverPercent == 5.0f && NormalMobMarks.extraGoldPercent == 0.5f);

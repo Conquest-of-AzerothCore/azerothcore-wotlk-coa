@@ -1,0 +1,137 @@
+{
+  "schema": 1,
+  "name": "A duel between opposite-faction group members keeps their summons attackable",
+  "contract": [
+    "Summons of opposite-faction group members are friendly, but a duel makes the opponent and its summons",
+    "hostile. An Orc Knight of Xoroth and a Human Warrior in one group duel in Goldshire (Duel 7266,",
+    "CMSG_DUEL_ACCEPTED 364). A Hellfire Abyssal 50375 (805074) called during the countdown must be sent to the",
+    "Human with the Human faction (1). Once the duel starts the Human must be sent the Orc faction (2) and be",
+    "able to attack it, and once the Human yields (CMSG_DUEL_CANCELLED 365) it must be sent 1 again and cannot",
+    "attack it. The Abyssal lasts 15 seconds, so one summon covers the whole duel."
+  ],
+  "two_side": {"group": true},
+  "timeout_ms": 120000,
+  "location": {"map": 0, "x": -9451.3, "y": 62.8, "z": 55.9, "o": 0},
+  "players": [
+    { "id": "knight", "race": 2, "class": 17, "level": 60 },
+    { "id": "ally", "race": 1, "class": 1, "level": 60 }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let login scripts settle", "ms": 3000 },
+    { "action": "teleport", "actor": "knight", "map": 0, "x": -9451.3, "y": 62.8, "z": 55.9, "o": 0 },
+    { "action": "teleport", "actor": "ally", "map": 0, "x": -9449.3, "y": 62.8, "z": 55.9, "o": 3.14159 },
+    { "action": "set_health", "actor": "knight", "maximum": 100000, "value": 100000 },
+    { "action": "set_health", "actor": "ally", "maximum": 100000, "value": 100000 },
+    { "action": "group", "actor": "knight", "target": "ally" },
+    { "action": "learn", "actor": "knight", "spell": 805074 },
+    { "action": "learn", "actor": "ally", "spell": 7266 },
+    { "action": "wait", "label": "Let both see each other", "ms": 2000 },
+    { "action": "cast", "actor": "ally", "spell": 7266, "target": "knight" },
+    {
+      "action": "assert",
+      "label": "SETUP: the Knight receives the duel request",
+      "actor": "knight",
+      "metric": "server_packets",
+      "opcode": 359,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "client_packet",
+      "label": "The Knight accepts",
+      "actor": "knight",
+      "opcode": 364,
+      "consumed": false,
+      "fields": [
+        {
+          "duel_arbiter": "knight"
+        }
+      ]
+    },
+    { "action": "reset_cooldown", "actor": "knight", "spell": 805074 },
+    { "action": "set_power", "actor": "knight", "power": 1, "value": 1000 },
+    {
+      "action": "cast",
+      "label": "The Knight calls the Abyssal during the countdown",
+      "actor": "knight",
+      "spell": 805074,
+      "ignore_gcd": true,
+      "destination": {
+        "x": -9451.3,
+        "y": 62.8,
+        "z": 55.9
+      }
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Hellfire Abyssal is out",
+      "actor": "knight",
+      "metric": "owned_creature_count",
+      "entry": 50375,
+      "min": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: before the duel starts, the Human is sent its own faction",
+      "actor": "knight",
+      "metric": "owned_creature_sent_faction",
+      "entry": 50375,
+      "target": "ally",
+      "equals": 1,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: in the duel, the Human can attack the Abyssal",
+      "actor": "knight",
+      "metric": "owned_creature_attackable",
+      "entry": 50375,
+      "target": "ally",
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: and is sent the Orc faction",
+      "actor": "knight",
+      "metric": "owned_creature_sent_faction",
+      "entry": 50375,
+      "target": "ally",
+      "equals": 2,
+      "within_ms": 1000
+    },
+    {
+      "action": "client_packet",
+      "label": "The Human yields",
+      "actor": "ally",
+      "opcode": 365,
+      "consumed": false,
+      "fields": [
+        {
+          "duel_arbiter": "ally"
+        }
+      ]
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: after the duel, the Human is sent its own faction again",
+      "actor": "knight",
+      "metric": "owned_creature_sent_faction",
+      "entry": 50375,
+      "target": "ally",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: and cannot attack the Abyssal",
+      "actor": "knight",
+      "metric": "owned_creature_attackable",
+      "entry": 50375,
+      "target": "ally",
+      "equals": 0,
+      "within_ms": 3000
+    }
+  ]
+}

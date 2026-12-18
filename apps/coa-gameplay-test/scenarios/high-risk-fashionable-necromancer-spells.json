@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "name": "High-Risk refinery: the Fashionable Necromancer guards the Ghost-Touched Loom",
+  "contract": "Ascension footage shows a level 55 elite Fashionable Necromancer (110941) at the Ghost-Touched Loom in Caer Darrow, casting two Shadow Bolts and then Corruption without auto attacks. Shadow Bolt 992972 and Corruption 992973 are the neighbouring creature spells with these names. She stands on the floor, is hostile, and casts exactly two Shadow Bolts between two Corruptions.",
+  "timeout_ms": 150000,
+  "players": [
+    { "id": "p", "race": 1, "class": 1, "level": 60 }
+  ],
+  "steps": [
+    { "action": "wait", "ms": 1000 },
+    { "action": "set_health", "actor": "p", "value": 5000000, "maximum": 5000000 },
+    { "action": "teleport", "actor": "p", "map": 0, "x": 1144.122, "y": -2554.279, "z": 60.5 },
+    { "action": "wait", "ms": 1500 },
+    { "action": "set_phase", "label": "Join world phase 1, where the guard is spawned", "actor": "p", "value": 1 },
+    { "action": "wait", "ms": 1000 },
+    { "action": "bind_nearby", "actor": "p", "as": "necromancer", "entry": 110941, "radius": 20 },
+    { "action": "assert", "label": "The Necromancer stands on the floor", "actor": "p", "metric": "spawn_ground_gap", "guid": 12101164, "spawn_type": "creature", "min": -0.35, "max": 0.35 },
+    { "action": "assert", "label": "The Necromancer is hostile", "actor": "necromancer", "metric": "reaction_to", "target": "p", "equals": 1 },
+    { "action": "creature_attack", "label": "The guard fights the player", "actor": "necromancer", "target": "p" },
+    { "action": "assert", "label": "The Necromancer casts Shadow Bolt", "actor": "necromancer", "metric": "spell_cast_count", "spell": 992972, "min": 2, "within_ms": 20000 },
+    { "action": "assert", "label": "The Necromancer casts Corruption", "actor": "necromancer", "metric": "spell_cast_count", "spell": 992973, "min": 1, "within_ms": 30000 },
+    { "action": "snapshot", "actor": "necromancer", "metric": "spell_cast_count", "spell": 992972, "save_as": "bolts_at_first" },
+    { "action": "assert", "label": "The Necromancer casts a second Corruption", "actor": "necromancer", "metric": "spell_cast_count", "spell": 992973, "min": 2, "within_ms": 20000 },
+    { "action": "assert", "label": "The Necromancer casts exactly two Shadow Bolts between two Corruption casts", "actor": "necromancer", "metric": "spell_cast_count", "spell": 992972, "relative_to": "bolts_at_first", "equals": 2 },
+    { "action": "assert", "label": "Shadow Bolt damages the player", "actor": "p", "metric": "spell_damage_count", "spell": 992972, "caster": "necromancer", "target": "p", "min": 1, "within_ms": 15000 },
+    { "action": "assert", "label": "Corruption is on the player", "actor": "p", "metric": "aura", "spell": 992973, "min": 1, "within_ms": 20000 }
+  ]
+}

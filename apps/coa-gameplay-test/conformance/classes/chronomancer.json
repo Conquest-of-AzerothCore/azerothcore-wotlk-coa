@@ -5696,7 +5696,7 @@
         ]
       ],
       "void_on_cast_failure": true,
-      "observe_source": "Spell.dbc 504727 Effect[0] BasePoints 19 (+1 = 20, $504727s1); AscensionChronomancerSecondary.cpp chronomancer_melt_periodic casts the copy 807570 (SPELL_EFFECT_SCHOOL_DAMAGE, TARGET_DEST_TARGET_ENEMY, radius index 8, MaxAffectedTargets 5) for 20 % of each periodic damage tick on a Melt Reality target; the copy cannot crit. Two more dummies stand within 5 yd of the primary dummy; Melt Reality (2500 ms cast, first tick at 4000 ms, 779 per tick at level 60: 770 + 2.20086 x 4 + 1) is read 7200 ms after the cast: the copy dealt to the first extra dummy is 20 % of 779 = 155 (integer percent of the tick)."
+      "observe_source": "Spell.dbc 504727 Effect[0] BasePoints 19 (+1 = 20, $504727s1); AscensionChronomancerSecondary.cpp aura_ascension_melt_reality_replication casts the copy 807570 (SPELL_EFFECT_SCHOOL_DAMAGE, TARGET_DEST_TARGET_ENEMY, radius index 8, MaxAffectedTargets 5) for 20 % of each periodic damage tick on a Melt Reality target; the copy cannot crit. Two more dummies stand within 5 yd of the primary dummy; Melt Reality (2500 ms cast, first tick at 4000 ms, 779 per tick at level 60: 770 + 2.20086 x 4 + 1) is read 7200 ms after the cast: the copy dealt to the first extra dummy is 20 % of 779 = 155 (integer percent of the tick)."
     },
     {
       "spell": 572835,
@@ -5736,7 +5736,7 @@
         ]
       ],
       "void_on_cast_failure": true,
-      "observe_source": "Spell.dbc 504727 Effect[0] BasePoints 19 (+1 = 20, $504727s1); AscensionChronomancerSecondary.cpp chronomancer_melt_periodic casts the copy 807570 (SPELL_EFFECT_SCHOOL_DAMAGE, TARGET_DEST_TARGET_ENEMY, radius index 8, MaxAffectedTargets 5) for 20 % of each periodic damage tick on a Melt Reality target; the copy cannot crit. Melt Reality is cast first (its first tick is 4000 ms after its own cast completes, past this read), then Timerend 572578 (131 per tick): the largest copy on the extra dummy within 1500 ms is the first Timerend tick, 20 % of 131 = 26 (the copy of the Melt tick, 155, would read later)."
+      "observe_source": "Spell.dbc 504727 Effect[0] BasePoints 19 (+1 = 20, $504727s1); AscensionChronomancerSecondary.cpp aura_ascension_melt_reality_replication casts the copy 807570 (SPELL_EFFECT_SCHOOL_DAMAGE, TARGET_DEST_TARGET_ENEMY, radius index 8, MaxAffectedTargets 5) for 20 % of each periodic damage tick on a Melt Reality target; the copy cannot crit. Melt Reality is cast first (its first tick is 4000 ms after its own cast completes, past this read), then Timerend 572578 (131 per tick): the largest copy on the extra dummy within 1500 ms is the first Timerend tick, 20 % of 131 = 26 (the copy of the Melt tick, 155, would read later)."
     },
     {
       "spell": 572835,
@@ -5776,7 +5776,7 @@
         ]
       ],
       "void_on_cast_failure": true,
-      "observe_source": "Spell.dbc 504727 Effect[0] BasePoints 19 (+1 = 20, $504727s1); AscensionChronomancerSecondary.cpp chronomancer_melt_periodic casts the copy 807570 (SPELL_EFFECT_SCHOOL_DAMAGE, TARGET_DEST_TARGET_ENEMY, radius index 8, MaxAffectedTargets 5) for 20 % of each periodic damage tick on a Melt Reality target; the copy cannot crit. Melt Reality is on the dummy; a direct Wand of Time 520707 hit (not periodic) is read within 1500 ms, before the first Melt tick: no copy event on the extra dummy."
+      "observe_source": "Spell.dbc 504727 Effect[0] BasePoints 19 (+1 = 20, $504727s1); AscensionChronomancerSecondary.cpp aura_ascension_melt_reality_replication casts the copy 807570 (SPELL_EFFECT_SCHOOL_DAMAGE, TARGET_DEST_TARGET_ENEMY, radius index 8, MaxAffectedTargets 5) for 20 % of each periodic damage tick on a Melt Reality target; the copy cannot crit. Melt Reality is on the dummy; a direct Wand of Time 520707 hit (not periodic) is read within 1500 ms, before the first Melt tick: no copy event on the extra dummy."
     },
     {
       "spell": 707557,
@@ -13067,7 +13067,7 @@
         ]
       ],
       "void_on_cast_failure": true,
-      "observe_source": "Spell.dbc 807569 Effect[0] aura 42 -> 807571 (Time Loop), ProcChance 10 ($h); pending_db_world/rev_20260919_91_chronomancer_pure_chaos_proc.sql: ProcFlags 332116, SpellTypeMask 1, SpellPhaseMask 2, Chance 10, condition (source type 24) aura 570067 on the caster. Incarnation of Chaos is cast in both phases and Unmake 574345 ticks with the roll forced to 100 %: the Chromatic Shard 801292 hits of the Time Loop (807571 -> 807989 -> 801292, one per second) land on the dummy with 807569 learned (7 in 4000 ms in the first runs, the loop renewing itself on its own hits), none without. A read of the aura 807571 on the caster at 3000 ms returned 0 although the shards landed (gaps.md)."
+      "observe_source": "Spell.dbc 807569 Effect[0] aura 42 -> 807571 (Time Loop), ProcChance 10 ($h); pending_db_world/rev_20260919_91_chronomancer_pure_chaos_proc.sql: ProcFlags 332116, SpellTypeMask 1, SpellPhaseMask 2, Chance 10, condition (source type 24) aura 570067 on the caster; AscensionChronomancerSecondary.cpp enforces a 3000 ms internal cooldown and prevents refreshing an active Time Loop. Incarnation of Chaos is cast in both phases and Unmake 574345 ticks with the roll forced to 100 %: wait_ms 4000 (2000 ms after Unmake's first tick) observes 2 of the 4 Chromatic Shard 801292 hits of the single Time Loop (807571 -> 807989 -> 801292 at 0, 1, 2 and 3 s) on the dummy with 807569 learned, none without. A read of the aura 807571 on the caster at 3000 ms returned 0 although the shards landed (gaps.md)."
     },
     {
       "spell": 807569,
@@ -13111,7 +13111,7 @@
       "label_suffix": "loop_rate",
       "quote": "While Incarnation of Chaos is active, all damage dealt now has a $h% chance to lock yourself in a time loop for $807571d, making you unable to cast any spells other than Chromatic Shard.",
       "chance_pct": 10,
-      "trigger_spell": 574345,
+      "trigger_spell": 520707,
       "trigger_target": "dummy",
       "dummy_distance": 3,
       "cast_power": 1376,
@@ -13119,10 +13119,10 @@
         {
           "spell": 823764,
           "stacks": 1,
-          "source": "precondition fixture: caster aura 823764 (spell penetration, target resistance -9999 on all schools) so every Unmake tick deals damage and enters the proc check (test-only aura, no player cast)"
+          "source": "precondition fixture: caster aura 823764 (spell penetration, target resistance -9999 on all schools) so every Wand of Time hit deals damage and enters the proc check (test-only aura, no player cast)"
         }
       ],
-      "cast_wait_ms": 8000,
+      "cast_wait_ms": 5500,
       "learn": [
         570067
       ],
@@ -13135,27 +13135,23 @@
       "setup_wait_ms": 1700,
       "trial": {
         "metric": "spell_damage_count",
-        "spell": 574345,
-        "target": "dummy",
-        "periodic": true,
-        "also_spells": [
-          801292
-        ]
+        "spell": 520707,
+        "target": "dummy"
       },
       "event": {
         "metric": "spell_cast_count",
         "spell": 807571
       },
-      "cycles": 43,
+      "cycles": 80,
       "unlearned_cycles": 3,
-      "trials_per_cycle": 7,
-      "parts": 5,
-      "streams": 6,
+      "trials_per_cycle": 1,
+      "parts": 16,
+      "streams": 8,
       "isolation": {
-        "reach_yd": 5.0,
-        "source": "Unmake 574345 Effect[0] TargetA 6 and the Chromatic Shard 801292 hit one enemy; Time Loop 807571 and Incarnation of Chaos 570067 are caster-only; the streams stand 100/(streams-1) yd apart and are ungrouped."
+        "reach_yd": 8,
+        "source": "Wand of Time 520707 hits one enemy (the jump radius is 7.5 yd and needs Flux Emitter, not learned); Time Loop 807571 and Incarnation of Chaos 570067 are caster-only; the streams stand 100/(streams-1) = 14.3 yd apart and are ungrouped."
       },
-      "observe_source": "Spell.dbc 807569 Effect[0] aura 42 -> 807571 (Time Loop), ProcChance 10 ($h); pending_db_world/rev_20260919_91_chronomancer_pure_chaos_proc.sql: ProcFlags 332116, SpellTypeMask 1, SpellPhaseMask 2, Chance 10, condition (source type 24) aura 570067 on the caster. Each cycle casts Incarnation of Chaos (cooldown reset by the fixture) and Unmake 574345 (7 periodic ticks), waits 8000 ms so a Time Loop lock (3 s, renewed by its own shard hits) ends before the next cycle; the trials are the Unmake ticks plus the Chromatic Shard 801292 hits of the loop (also_spells: they are damage dealt too and roll again), the events the 807571 casts. Control: 630 trials, no events. Treatment 43 x 7 x 5 x 6 = 9030 trials (>= 8916, the flip-proof size for 10 % with the 2-point band over 5 parts)."
+      "observe_source": "Spell.dbc 807569 Effect[0] aura 42 -> 807571 (Time Loop), ProcChance 10 ($h); pending_db_world/rev_20260919_91_chronomancer_pure_chaos_proc.sql: ProcFlags 332116, SpellTypeMask 1, SpellPhaseMask 2, Chance 10, condition (source type 24) aura 570067 on the caster; AscensionChronomancerSecondary.cpp enforces a 3000 ms ICD and blocks refreshes while Time Loop is active. Each cycle casts Incarnation of Chaos (cooldown reset by the fixture) and one Wand of Time 520707 (5000 ms cooldown, 1 direct hit), then waits 5500 ms so both the 5000 ms Wand cooldown and any triggered 3000 ms Time Loop lock and ICD expire before the next cycle; Time Loop's own Chromatic Shards 801292 do not proc Pure Chaos (AttributesMask 0). Control: 3 x 1 x 16 x 8 = 384 trials, 0 events. Treatment: 80 x 1 x 16 x 8 = 10240 trials (>= 10112, flip-proof for 10 % with the 2-point band over 16 parts)."
     },
     {
       "spell": 567544,
@@ -36294,11 +36290,11 @@
         ]
       ],
       "void_on_cast_failure": true,
-      "observe_source": "Real path: Incarnation of Chaos 570067 is the setup cast and Unmake 574345 the trigger (2000 ms cast, periodic Arcane damage every 250 ms for 1500 ms) in both phases; Pure Chaos 807569 is learned at the gate and its roll is forced (mutant +1000 %), so every Unmake tick procs Time Loop 807571 (Spell.dbc Effect[0] aura 23 at the enemy, Effect[1] aura 33 and Effect[2] at the caster, SPELL_ATTR1_IS_SELF_CHANNELED, DurationIndex 27 = 3000 ms): the caster channels it (Spell.cpp:3787 current channeled spell, Spell.cpp:4232-4252 channel start), each proc restarting the channel (same spell: Spell::cancel(bySelf) keeps the aura). The loop's own shards do not proc Pure Chaos (lane FX diagnostic: 7 Time Loop casts for 7 Unmake ticks, the last one at most 3500 ms after the Unmake cast). The caster knows Chromatic Shard 801292 and 567544: the loop fires the owned rank 567544 (spell_ascension_time_loop_shard) and the hand cast is rank 1 801292 (after_trigger_casts), cast at the dummy 4000 ms after the Unmake cast, inside the last loop (it ends about 6100 ms after the Unmake cast). Read 1500 ms after the hand cast: 807571 is still on the caster when the hand cast leaves the channel running (1); none in the control phase (no Pure Chaos, no loop). The control phase waits 7000 ms after its reading: Pure Chaos is learned there while that phase's Unmake still ticks, and the loops those ticks start must end before the treatment phase casts Incarnation of Chaos (a first draft with 4000 ms saw that cast refused by the Time Loop lock, 105). Before class ADR 0046 (amended by lane FX) the hand cast broke the channel (Unit.cpp:4952-4957, 807571 has no SPELL_ATTR5_ALLOW_ACTION_DURING_CHANNEL; Spell::cancel removes the aura, Spell.cpp:3849-3855) and the read was 0 (lane FX diagnostic: the loop's 567544 casts stopped at the hand cast).",
+      "observe_source": "Real path: Incarnation of Chaos 570067 is the setup cast and Unmake 574345 the trigger (2000 ms cast, periodic Arcane damage every 250 ms for 1500 ms) in both phases; Pure Chaos 807569 is learned at the gate and its roll is forced (mutant +1000 %), so Unmake's first tick at about 2000 ms procs one Time Loop 807571 (Spell.dbc Effect[0] aura 23 at the enemy, Effect[1] aura 33 and Effect[2] at the caster, SPELL_ATTR1_IS_SELF_CHANNELED, DurationIndex 27 = 3000 ms) and subsequent ticks are blocked by the 3000 ms ICD and active-loop guard so the single loop ends at about 5000 ms. The caster knows Chromatic Shard 801292 and 567544: the loop fires the owned rank 567544 (spell_ascension_time_loop_shard) and the hand cast is rank 1 801292 (after_trigger_casts), cast at the dummy 2600 ms after the Unmake cast starts, inside the active loop (about 600 ms after it starts). Read 1500 ms after the hand cast (4100 ms total): 807571 is still on the caster when the hand cast leaves the channel running (1); none in the control phase (no Pure Chaos, no loop). The control phase waits 7000 ms after its reading: Pure Chaos is learned there while that phase's Unmake still ticks, and any loop that tick starts must end before the treatment phase casts Incarnation of Chaos. Before class ADR 0046 (amended by lane FX) the hand cast broke the channel (Unit.cpp:4952-4957, 807571 has no SPELL_ATTR5_ALLOW_ACTION_DURING_CHANNEL; Spell::cancel removes the aura, Spell.cpp:3849-3855) and the read was 0.",
       "after_trigger_casts": [
         {
           "spell": 801292,
-          "delay_ms": 4000,
+          "delay_ms": 2600,
           "target": "dummy"
         }
       ],
@@ -36344,11 +36340,11 @@
         ]
       ],
       "void_on_cast_failure": true,
-      "observe_source": "Real path: Incarnation of Chaos 570067 is the setup cast and Unmake 574345 the trigger (2000 ms cast, periodic Arcane damage every 250 ms for 1500 ms) in both phases; Pure Chaos 807569 is learned at the gate and its roll is forced (mutant +1000 %), so every Unmake tick procs Time Loop 807571 (Spell.dbc Effect[0] aura 23 at the enemy, Effect[1] aura 33 and Effect[2] at the caster, SPELL_ATTR1_IS_SELF_CHANNELED, DurationIndex 27 = 3000 ms): the caster channels it (Spell.cpp:3787 current channeled spell, Spell.cpp:4232-4252 channel start), each proc restarting the channel (same spell: Spell::cancel(bySelf) keeps the aura). The loop's own shards do not proc Pure Chaos (lane FX diagnostic: 7 Time Loop casts for 7 Unmake ticks, the last one at most 3500 ms after the Unmake cast). The caster knows Chromatic Shard 801292 and 567544: the loop fires the owned rank 567544 (spell_ascension_time_loop_shard) and the hand cast is rank 1 801292 (after_trigger_casts), cast at the dummy 4000 ms after the Unmake cast, inside the last loop (it ends about 6100 ms after the Unmake cast). The hand shard 801292 is cast in both phases (in_before) and lands once in each (running total: 1 after the control phase, 2 after the treatment phase), read 4200 ms after its 3500 ms cast starts; the loop's own shards are the 567544 rank and are not counted.",
+      "observe_source": "Real path: Incarnation of Chaos 570067 is the setup cast and Unmake 574345 the trigger (2000 ms cast, periodic Arcane damage every 250 ms for 1500 ms) in both phases; Pure Chaos 807569 is learned at the gate and its roll is forced (mutant +1000 %), so Unmake's first tick at about 2000 ms procs one Time Loop 807571 (Spell.dbc Effect[0] aura 23 at the enemy, Effect[1] aura 33 and Effect[2] at the caster, SPELL_ATTR1_IS_SELF_CHANNELED, DurationIndex 27 = 3000 ms) and subsequent ticks are blocked by the 3000 ms ICD and active-loop guard so the single loop ends at about 5000 ms. The caster knows Chromatic Shard 801292 and 567544: the loop fires the owned rank 567544 (spell_ascension_time_loop_shard) and the hand cast is rank 1 801292 (after_trigger_casts), cast at the dummy 2600 ms after the Unmake cast starts, inside the active loop (about 600 ms after it starts). The hand shard 801292 is cast in both phases (in_before) and lands once in each (running total: 1 after the control phase, 2 after the treatment phase), read 4200 ms after its 3500 ms cast starts; the loop's own shards are the 567544 rank and are not counted.",
       "after_trigger_casts": [
         {
           "spell": 801292,
-          "delay_ms": 4000,
+          "delay_ms": 2600,
           "target": "dummy",
           "in_before": true
         }

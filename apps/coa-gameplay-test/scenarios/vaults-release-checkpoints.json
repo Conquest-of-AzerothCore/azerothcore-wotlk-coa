@@ -1,0 +1,249 @@
+{
+  "schema": 1,
+  "name": "Vaults of the Inquisition: a released player returns at the checkpoint of the last boss killed",
+  "contract": "A player who dies in the Vaults of the Inquisition and releases is revived inside the instance. Before any boss is dead that is the dungeon start (-6658.5, -5569.5). After Merciless Echo (162700) dies it is the checkpoint in front of his room (-6776.4, -5806.0); after The Deceiver's Presence (162704) it is the checkpoint at his chamber (-6658.4, -6073.8). His Majesty Darkandle (162703) sets the checkpoint at (-6547.0, -5957.5) the same way; his intro keeps him out of this test.",
+  "timeout_ms": 180000,
+  "location": {
+    "map": 0,
+    "x": -8914.0,
+    "y": -133.0,
+    "z": 80.6
+  },
+  "players": [
+    {
+      "id": "hero",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_health",
+      "actor": "hero",
+      "value": 5000000,
+      "maximum": 5000000
+    },
+    {
+      "action": "ascension_dungeon_difficulty_packet",
+      "actor": "hero",
+      "value": 2
+    },
+    {
+      "action": "wait",
+      "ms": 250
+    },
+    {
+      "action": "teleport",
+      "actor": "hero",
+      "map": 936,
+      "x": -6658.5054,
+      "y": -5569.4795,
+      "z": 175.07286
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Vaults of the Inquisition on Mythic",
+      "actor": "hero",
+      "metric": "map_difficulty",
+      "equals": 2
+    },
+    {
+      "action": "die",
+      "actor": "hero"
+    },
+    {
+      "action": "release_spirit",
+      "actor": "hero",
+      "label": "release the spirit the dungeon start before any boss"
+    },
+    {
+      "action": "assert",
+      "actor": "hero",
+      "metric": "map_id",
+      "equals": 936,
+      "within_ms": 5000,
+      "label": "the player stays in the Vaults the dungeon start before any boss"
+    },
+    {
+      "action": "assert",
+      "actor": "hero",
+      "metric": "alive",
+      "equals": 1,
+      "label": "the player is revived the dungeon start before any boss"
+    },
+    {
+      "action": "assert",
+      "actor": "hero",
+      "metric": "point_distance_2d",
+      "x": -6658.5054,
+      "y": -5569.4795,
+      "max": 3,
+      "label": "DISCRIMINATING: the player stands at the dungeon start before any boss"
+    },
+    {
+      "action": "set_health",
+      "actor": "hero",
+      "value": 5000000,
+      "maximum": 5000000
+    },
+    {
+      "action": "teleport",
+      "actor": "hero",
+      "map": 936,
+      "x": -6806.836,
+      "y": -5805.8115,
+      "z": 169.43356
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "summon",
+      "actor": "hero",
+      "entry": 162700,
+      "as": "echo",
+      "distance": 1,
+      "unowned": true
+    },
+    {
+      "action": "wait",
+      "ms": 15000
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "hero",
+      "entry": 162700,
+      "kill": true,
+      "radius": 3
+    },
+    {
+      "action": "assert",
+      "label": "Merciless Echo dies",
+      "actor": "echo",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 15000
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "die",
+      "actor": "hero"
+    },
+    {
+      "action": "release_spirit",
+      "actor": "hero",
+      "label": "release the spirit Merciless Echo's checkpoint"
+    },
+    {
+      "action": "assert",
+      "actor": "hero",
+      "metric": "map_id",
+      "equals": 936,
+      "within_ms": 5000,
+      "label": "the player stays in the Vaults Merciless Echo's checkpoint"
+    },
+    {
+      "action": "assert",
+      "actor": "hero",
+      "metric": "alive",
+      "equals": 1,
+      "label": "the player is revived Merciless Echo's checkpoint"
+    },
+    {
+      "action": "assert",
+      "actor": "hero",
+      "metric": "point_distance_2d",
+      "x": -6776.3677,
+      "y": -5805.9707,
+      "max": 3,
+      "label": "DISCRIMINATING: the player stands at Merciless Echo's checkpoint"
+    },
+    {
+      "action": "set_health",
+      "actor": "hero",
+      "value": 5000000,
+      "maximum": 5000000
+    },
+    {
+      "action": "summon",
+      "actor": "hero",
+      "entry": 162704,
+      "as": "deceiver",
+      "distance": 4,
+      "unowned": true
+    },
+    {
+      "action": "wait",
+      "ms": 25000
+    },
+    {
+      "action": "attack_nearby",
+      "actor": "hero",
+      "entry": 162704,
+      "kill": true,
+      "radius": 8
+    },
+    {
+      "action": "assert",
+      "label": "The Deceiver's Presence dies",
+      "actor": "deceiver",
+      "metric": "alive",
+      "equals": 0,
+      "within_ms": 15000
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "die",
+      "actor": "hero"
+    },
+    {
+      "action": "release_spirit",
+      "actor": "hero",
+      "label": "release the spirit The Deceiver's Presence's checkpoint"
+    },
+    {
+      "action": "assert",
+      "actor": "hero",
+      "metric": "map_id",
+      "equals": 936,
+      "within_ms": 5000,
+      "label": "the player stays in the Vaults The Deceiver's Presence's checkpoint"
+    },
+    {
+      "action": "assert",
+      "actor": "hero",
+      "metric": "alive",
+      "equals": 1,
+      "label": "the player is revived The Deceiver's Presence's checkpoint"
+    },
+    {
+      "action": "assert",
+      "actor": "hero",
+      "metric": "point_distance_2d",
+      "x": -6658.4126,
+      "y": -6073.8193,
+      "max": 3,
+      "label": "DISCRIMINATING: the player stands at The Deceiver's Presence's checkpoint"
+    },
+    {
+      "action": "set_health",
+      "actor": "hero",
+      "value": 5000000,
+      "maximum": 5000000
+    }
+  ]
+}

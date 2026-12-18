@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "name": "Owner-approved world batch 5 (#9475, #11368, #11408)",
+  "contract": [
+    "Verifies the world-DB fixes in rev_20261218_9475_coa_owner_approved_world_batch5.sql alongside",
+    "book-of-artisans.json (#11377):",
+    "1) #9475 (Refs #15352): Maraudine Scout 4654 and Dustwallow Firemane 4328, 4329, 4331, 4334 (rank = 0) are",
+    "   lowered to HealthModifier 1.192 (matching Maraudine Wrangler 4655): unit_class 1 entries (4655 and 4654 at",
+    "   level 37-38: 1592..1663; 4329 at level 39-40: 1739..1817) and unit_class 2 entries (4328 and 4331 at level",
+    "   40-41: 1461..1511; 4334 at level 41-42: 1511..1575) replace the 3.81x..5.016x health outliers.",
+    "2) #11408: The 45 Swamp Stump (244625) spawns guids 8000450..8000494 placed in Redridge are deleted,",
+    "   while Redridge Tree (244616) guid 8000045 remains present.",
+    "3) #11368: Night Elf hunter pet quests 6063..6722 include the Draenei race bit (1024) in AllowableRaces",
+    "   and Seek Huntress Kella Nightbow (9757) is removed from creature_queststarter, so a level-10 Draenei",
+    "   Hunter is offered 6071 by Ayanna Everstride (3596) and 6063 by Dazalar (3601) without 9757, while a",
+    "   Human Hunter control sees neither Night Elf race-gated quest nor 9757."
+  ],
+  "timeout_ms": 60000,
+  "location": {
+    "map": 1,
+    "x": 10458.5,
+    "y": 827.868,
+    "z": 1381.02,
+    "o": 2.1
+  },
+  "players": [
+    {"id": "gm", "race": 1, "class": 12, "level": 60, "security": 3},
+    {"id": "draenei", "race": 11, "class": 3, "level": 10},
+    {"id": "human", "race": 1, "class": 3, "level": 10}
+  ],
+  "creatures": [
+    {"id": "ayanna_d", "owner": "draenei", "entry": 3596, "faction": 35, "distance": 2},
+    {"id": "ayanna_h", "owner": "human", "entry": 3596, "faction": 35, "distance": 2},
+    {"id": "dazalar_d", "owner": "draenei", "entry": 3601, "faction": 35, "distance": 2},
+    {"id": "dazalar_h", "owner": "human", "entry": 3601, "faction": 35, "distance": 2}
+  ],
+  "steps": [
+    {"action": "wait", "label": "Let login scripts settle", "ms": 3000},
+    {"action": "set_health", "actor": "gm", "value": 2000000, "maximum": 2000000},
+    {"action": "summon", "actor": "gm", "entry": 4655, "as": "ctrl_4655", "distance": 6},
+    {"action": "summon", "actor": "gm", "entry": 4654, "as": "scout_4654", "distance": 7},
+    {"action": "summon", "actor": "gm", "entry": 4329, "as": "fire_4329", "distance": 8},
+    {"action": "summon", "actor": "gm", "entry": 4328, "as": "fire_4328", "distance": 9},
+    {"action": "summon", "actor": "gm", "entry": 4331, "as": "fire_4331", "distance": 10},
+    {"action": "summon", "actor": "gm", "entry": 4334, "as": "fire_4334", "distance": 11},
+    {"action": "assert", "label": "#9475: control Maraudine Wrangler 4655 at normal 1.192x HP", "actor": "gm", "metric": "nearby_creature_max_health", "entry": 4655, "min": 1550, "max": 1700, "within_ms": 5000},
+    {"action": "assert", "label": "#9475: Maraudine Scout 4654 lowered to normal 1.192x HP", "actor": "gm", "metric": "nearby_creature_max_health", "entry": 4654, "min": 1550, "max": 1700, "within_ms": 5000},
+    {"action": "assert", "label": "#9475: Firemane Scout 4329 lowered to normal 1.192x HP", "actor": "gm", "metric": "nearby_creature_max_health", "entry": 4329, "min": 1700, "max": 1860, "within_ms": 5000},
+    {"action": "assert", "label": "#9475: Firemane Scalebane 4328 lowered to normal 1.192x HP", "actor": "gm", "metric": "nearby_creature_max_health", "entry": 4328, "min": 1430, "max": 1550, "within_ms": 5000},
+    {"action": "assert", "label": "#9475: Firemane Ash Tail 4331 lowered to normal 1.192x HP", "actor": "gm", "metric": "nearby_creature_max_health", "entry": 4331, "min": 1430, "max": 1550, "within_ms": 5000},
+    {"action": "assert", "label": "#9475: Firemane Flamecaller 4334 lowered to normal 1.192x HP", "actor": "gm", "metric": "nearby_creature_max_health", "entry": 4334, "min": 1480, "max": 1610, "within_ms": 5000},
+
+    {"action": "assert", "label": "#11368: Draenei Hunter can take quest 6071", "actor": "draenei", "metric": "quest_takeable", "quest": 6071, "equals": 1},
+    {"action": "assert", "label": "#11368: Draenei Hunter can take quest 6063", "actor": "draenei", "metric": "quest_takeable", "quest": 6063, "equals": 1},
+    {"action": "gossip_hello", "label": "#11368: Draenei Hunter talks to Ayanna Everstride 3596", "actor": "draenei", "target": "ayanna_d"},
+    {"action": "assert", "label": "#11368: Ayanna 3596 offers 6071 to Draenei Hunter", "actor": "draenei", "metric": "quest_menu_has", "quest": 6071, "equals": 1, "within_ms": 3000},
+    {"action": "assert", "label": "#11368: Ayanna 3596 no longer offers Azuremyst quest 9757", "actor": "draenei", "metric": "quest_menu_has", "quest": 9757, "equals": 0},
+    {"action": "gossip_hello", "label": "#11368: Draenei Hunter talks to Dazalar 3601", "actor": "draenei", "target": "dazalar_d"},
+    {"action": "assert", "label": "#11368: Dazalar 3601 offers 6063 to Draenei Hunter", "actor": "draenei", "metric": "quest_menu_has", "quest": 6063, "equals": 1, "within_ms": 3000},
+    {"action": "assert", "label": "#11368: Human Hunter control cannot take 6071", "actor": "human", "metric": "quest_takeable", "quest": 6071, "equals": 0},
+    {"action": "assert", "label": "#11368: Human Hunter control cannot take 6063", "actor": "human", "metric": "quest_takeable", "quest": 6063, "equals": 0},
+    {"action": "gossip_hello", "label": "#11368: Human Hunter control talks to Ayanna Everstride 3596", "actor": "human", "target": "ayanna_h"},
+    {"action": "assert", "label": "#11368: Ayanna 3596 offers neither 6071 nor 9757 to Human Hunter", "actor": "human", "metric": "quest_menu_has", "quest": 9757, "equals": 0},
+
+    {"action": "set_phase", "actor": "gm", "value": 1},
+    {"action": "wait", "ms": 1000},
+    {"action": "command", "label": "#11408: removed Swamp Stump guid 8000450 is absent", "actor": "gm", "command": ".go gameobject 8000450", "rejected": true},
+    {"action": "command", "label": "#11408: removed Swamp Stump guid 8000494 is absent", "actor": "gm", "command": ".go gameobject 8000494", "rejected": true},
+    {"action": "command", "label": "#11408: control Redridge Tree guid 8000045 remains spawned", "actor": "gm", "command": ".go gameobject 8000045"}
+  ]
+}

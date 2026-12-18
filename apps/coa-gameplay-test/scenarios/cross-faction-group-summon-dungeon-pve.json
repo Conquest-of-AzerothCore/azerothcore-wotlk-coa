@@ -1,0 +1,134 @@
+{
+  "schema": 1,
+  "name": "In a dungeon, a PvE Mode group member receives an opposite-faction Hellfire Abyssal as friendly",
+  "contract": [
+    "The PR author's in-game report (2026-12-17, Stratholme): a Hellfire Abyssal 50375 (Call: Hellfire Abyssal",
+    "805074) of an opposite-faction group member had a red name but was an invalid target.",
+    "Unit::PatchValuesUpdate and Unit::GetReactionTo made a summon friendly to an opposite-faction group member",
+    "only when it carried UNIT_FLAG_PLAYER_CONTROLLED, which plain summons owned by a player do not. PvE Mode",
+    "9931032 refused the attack through the owner, so the client showed an enemy nobody could attack. In the",
+    "Deadmines an Orc Knight of Xoroth and a Human Warrior, both in PvE Mode, share a group: the Human must be",
+    "sent the Abyssal with the Human faction (1) and must not be able to attack it. The Knight is sent its real",
+    "faction (2), so the change is per viewer."
+  ],
+  "two_side": {"group": true},
+  "timeout_ms": 120000,
+  "location": {"map": 0, "x": -9625.06, "y": -288.949, "z": 57.3053, "o": 0},
+  "players": [
+    { "id": "knight", "race": 2, "class": 17, "level": 60 },
+    { "id": "ally", "race": 1, "class": 1, "level": 60 }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let login scripts settle", "ms": 3000 },
+    {
+      "action": "assert",
+      "label": "SETUP: the Knight is in PvE Mode",
+      "actor": "knight",
+      "metric": "aura",
+      "spell": 9931032,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Human is in PvE Mode",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 9931032,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    { "action": "group", "actor": "knight", "target": "ally" },
+    {
+      "action": "teleport",
+      "actor": "knight",
+      "map": 36,
+      "x": -16.4,
+      "y": -383.07,
+      "z": 61.78,
+      "o": 0,
+      "ignore_access": true
+    },
+    {
+      "action": "teleport",
+      "actor": "ally",
+      "map": 36,
+      "x": -16.4,
+      "y": -383.07,
+      "z": 61.78,
+      "o": 0,
+      "ignore_access": true
+    },
+    { "action": "wait", "label": "Let both arrive in the Deadmines", "ms": 3000 },
+    { "action": "learn", "actor": "knight", "spell": 805074 },
+    { "action": "reset_cooldown", "actor": "knight", "spell": 805074 },
+    { "action": "set_power", "actor": "knight", "power": 1, "value": 1000 },
+    {
+      "action": "cast",
+      "label": "The Knight calls the Abyssal",
+      "actor": "knight",
+      "spell": 805074,
+      "ignore_gcd": true,
+      "destination": {
+        "x": -16.4,
+        "y": -383.07,
+        "z": 61.78
+      }
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the Hellfire Abyssal is out",
+      "actor": "knight",
+      "metric": "owned_creature_count",
+      "entry": 50375,
+      "min": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: the Human is sent the Abyssal with the Human faction",
+      "actor": "knight",
+      "metric": "owned_creature_sent_faction",
+      "entry": 50375,
+      "target": "ally",
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTRACT: the Human cannot attack it",
+      "actor": "knight",
+      "metric": "owned_creature_attackable",
+      "entry": 50375,
+      "target": "ally",
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the Knight is sent the Abyssal's real faction",
+      "actor": "knight",
+      "metric": "owned_creature_sent_faction",
+      "entry": 50375,
+      "target": "knight",
+      "equals": 2,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the Knight keeps PvE Mode",
+      "actor": "knight",
+      "metric": "aura",
+      "spell": 9931032,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the Human keeps PvE Mode",
+      "actor": "ally",
+      "metric": "aura",
+      "spell": 9931032,
+      "equals": 1
+    }
+  ]
+}

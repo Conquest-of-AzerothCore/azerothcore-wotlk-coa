@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "name": "High-Risk refinery: the Dark Enchantress casts her four spells",
+  "contract": "The tooltip of the Dark Enchantress (918550) in Ascension footage lists a spell with the Fire Blast icon, Arcane Bolt, Fireball and Flamestrike. Red Wyrmkin (1046) uses the same four creature spells: Fire Blast 14145, Arcane Bolt 15230, Fireball 15242 and Flamestrike 18399. An Enchantress fighting a player casts each of them within 45 seconds.",
+  "timeout_ms": 600000,
+  "players": [
+    { "id": "p", "race": 1, "class": 1, "level": 55 }
+  ],
+  "steps": [
+    { "action": "wait", "ms": 1000 },
+    { "action": "set_health", "actor": "p", "value": 5000000, "maximum": 5000000 },
+    { "action": "teleport", "actor": "p", "map": 0, "x": 1441.19, "y": -1934.638, "z": 60.65 },
+    { "action": "wait", "ms": 1500 },
+    { "action": "set_phase", "label": "Join world phase 1, where the guard is spawned", "actor": "p", "value": 1 },
+    { "action": "wait", "ms": 1000 },
+    { "action": "bind_nearby", "actor": "p", "as": "enchantress", "entry": 918550, "radius": 20 },
+    { "action": "creature_attack", "label": "The guard fights the player", "actor": "enchantress", "target": "p" },
+    { "action": "assert", "label": "The Enchantress casts Fireball", "actor": "enchantress", "metric": "spell_cast_count", "spell": 15242, "min": 1, "within_ms": 45000 },
+    { "action": "assert", "label": "Fireball damages the player", "actor": "p", "metric": "spell_damage_count", "spell": 15242, "caster": "enchantress", "target": "p", "min": 1, "within_ms": 110000 },
+    { "action": "assert", "label": "The Enchantress casts Arcane Bolt", "actor": "enchantress", "metric": "spell_cast_count", "spell": 15230, "min": 1, "within_ms": 45000 },
+    { "action": "assert", "label": "Arcane Bolt damages the player", "actor": "p", "metric": "spell_damage_count", "spell": 15230, "caster": "enchantress", "target": "p", "min": 1, "within_ms": 110000 },
+    { "action": "assert", "label": "The Enchantress casts Fire Blast", "actor": "enchantress", "metric": "spell_cast_count", "spell": 14145, "min": 1, "within_ms": 45000 },
+    { "action": "assert", "label": "Fire Blast damages the player", "actor": "p", "metric": "spell_damage_count", "spell": 14145, "caster": "enchantress", "target": "p", "min": 1, "within_ms": 110000 },
+    { "action": "assert", "label": "The Enchantress casts Flamestrike", "actor": "enchantress", "metric": "spell_cast_count", "spell": 18399, "min": 1, "within_ms": 45000 },
+    { "action": "assert", "label": "Flamestrike damages the player", "actor": "p", "metric": "spell_damage_count", "spell": 18399, "caster": "enchantress", "target": "p", "min": 1, "within_ms": 110000 }
+  ]
+}

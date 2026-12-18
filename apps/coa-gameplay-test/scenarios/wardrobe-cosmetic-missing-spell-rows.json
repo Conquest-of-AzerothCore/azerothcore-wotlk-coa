@@ -1,0 +1,137 @@
+{
+  "schema": 1,
+  "name": "Wardrobe cosmetics: backpacks whose client row names a missing spell wear their own spell",
+  "contract": [
+    "Appearances 1801, 1802, 2714, 42965 and 2992 name spells 506721, 506722, 558314, 273763 and 84387, none of which is in Spell.dbc.",
+    "Their items teach 1131816, 1131817, 985235, 935566 and 84387. Selecting the appearance applies that spell as the worn aura and takes the previous backpack off.",
+    "84387 comes from spell_dbc; before it existed, Cuckoo could be selected but nothing was worn.",
+    "Server auras only; the client rows are checked by the cosmetic_spell_rows harness."
+  ],
+  "timeout_ms": 60000,
+  "players": [
+    {
+      "id": "wearer",
+      "race": 1,
+      "class": 12,
+      "level": 80
+    }
+  ],
+  "steps": [
+    {
+      "action": "apply_appearances",
+      "actor": "wearer",
+      "selection": {
+        "56": 1801
+      }
+    },
+    {
+      "action": "assert",
+      "label": "Wastelander's Engine wears its own aura",
+      "actor": "wearer",
+      "metric": "aura",
+      "spell": 1131816,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "apply_appearances",
+      "actor": "wearer",
+      "selection": {
+        "56": 1802
+      }
+    },
+    {
+      "action": "assert",
+      "label": "Scavenger's Engine wears its own aura",
+      "actor": "wearer",
+      "metric": "aura",
+      "spell": 1131817,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "Wastelander's Engine comes off",
+      "actor": "wearer",
+      "metric": "aura",
+      "spell": 1131816,
+      "equals": 0,
+      "within_ms": 2000
+    },
+    {
+      "action": "apply_appearances",
+      "actor": "wearer",
+      "selection": {
+        "56": 2714
+      }
+    },
+    {
+      "action": "assert",
+      "label": "Noir Clockwork Steam Engine wears its own aura",
+      "actor": "wearer",
+      "metric": "aura",
+      "spell": 985235,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "Scavenger's Engine comes off",
+      "actor": "wearer",
+      "metric": "aura",
+      "spell": 1131817,
+      "equals": 0,
+      "within_ms": 2000
+    },
+    {
+      "action": "apply_appearances",
+      "actor": "wearer",
+      "selection": {
+        "56": 42965
+      }
+    },
+    {
+      "action": "assert",
+      "label": "Scribe's Noble Parchment Pouch wears its own aura",
+      "actor": "wearer",
+      "metric": "aura",
+      "spell": 935566,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "Noir Clockwork Steam Engine comes off",
+      "actor": "wearer",
+      "metric": "aura",
+      "spell": 985235,
+      "equals": 0,
+      "within_ms": 2000
+    },
+    {
+      "action": "apply_appearances",
+      "actor": "wearer",
+      "selection": {
+        "56": 2992
+      }
+    },
+    {
+      "action": "assert",
+      "label": "Cuckoo wears its own aura",
+      "actor": "wearer",
+      "metric": "aura",
+      "spell": 84387,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "Scribe's Noble Parchment Pouch comes off",
+      "actor": "wearer",
+      "metric": "aura",
+      "spell": 935566,
+      "equals": 0,
+      "within_ms": 2000
+    }
+  ]
+}

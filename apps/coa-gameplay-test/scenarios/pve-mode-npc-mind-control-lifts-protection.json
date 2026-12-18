@@ -10,7 +10,9 @@
     "of them. While charmed, each can attack the other and the friend's Hamstring 1715 lands on the charmed player.",
     "The friend has 2000 melee hit and expertise rating, so Hamstring cannot miss, be dodged or parried. Once the",
     "15 s charm ends, the friend can no longer attack the formerly charmed player. 1000 direct damage run through the",
-    "registered Unit::DealDamage hooks stays above 0 from the friend while the charm lasts and becomes 0 after it."
+    "registered Unit::DealDamage hooks stays above 0 from the friend while the charm lasts and becomes 0 after it.",
+    "The dummy fights a level 20 player at level 16, so its Dominate Mind would miss 20% of the time. Krosh Hit",
+    "Buff 2132158 (Spell.dbc: +100% spell hit for 10 s) on the dummy rules that out."
   ],
   "timeout_ms": 60000,
   "location": { "map": 1, "x": 6387.91, "y": -2862.41, "z": 608.648, "o": 0 },
@@ -34,6 +36,14 @@
     {
       "action": "summon", "label": "A hostile dummy stands next to them", "actor": "charmed", "as": "dummy",
       "entry": 12385, "distance": 5, "unowned": true
+    },
+    {
+      "action": "set_aura", "label": "The dummy gets 100 spell hit", "actor": "charmed", "target": "dummy",
+      "spell": 2132158, "stacks": 1
+    },
+    {
+      "action": "assert", "label": "SETUP: the dummy's spells cannot miss", "actor": "dummy",
+      "metric": "spell_hit_chance", "equals": 100
     },
     {
       "action": "assert", "label": "CONTROL: before the mind control the friend cannot attack the PvE Mode player",

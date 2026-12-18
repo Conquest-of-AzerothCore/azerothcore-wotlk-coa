@@ -65,6 +65,7 @@
 #include "Guild.h"
 #include "GuildMgr.h"
 #include "InstanceScript.h"
+#include "InstanceSaveMgr.h"
 #include "Item.h"
 #include "LFGMgr.h"
 #include "LFGPackets.h"
@@ -5579,6 +5580,20 @@ private:
             std::memcpy(&aura, found->second[1].data() + CasterAuraSpellOffset, sizeof(aura));
             return double(aura);
         }
+        if (metric == "client_spell_field")
+        {
+            constexpr uint32 NumericFieldsBeforeName = 136;
+            uint32 const field = step.get<uint32>("field");
+            Require(field < NumericFieldsBeforeName, "client_spell_field reads fields 0..135");
+            std::size_t const offset = field * sizeof(uint32);
+            auto const& rows = _actors.at(step.get<std::string>("actor")).clientSpellRows;
+            auto const found = rows.find(spell);
+            if (found == rows.end() || found->second[1].size() < offset + sizeof(uint32))
+                return -1.0;
+            uint32 value = 0;
+            std::memcpy(&value, found->second[1].data() + offset, sizeof(value));
+            return double(value);
+        }
         if (metric == "client_spell_rank_for")
         {
             auto const& ranks = _actors.at(step.get<std::string>("actor")).clientSpellRank;
@@ -7068,6 +7083,12 @@ private:
             PetStable const* stable = player->GetPetStable();
             return stable ? std::count_if(stable->StabledPets.begin(), stable->StabledPets.end(),
                 [](Optional<PetStable::PetInfo> const& pet) { return pet.has_value(); }) : 0;
+        }
+        if (metric == "permanent_instance_bind")
+        {
+            InstancePlayerBind const* bind = sInstanceSaveMgr->PlayerGetBoundInstance(player->GetGUID(),
+                step.get<uint32>("id"), RAID_DIFFICULTY_10MAN_NORMAL);
+            return bind && bind->perm;
         }
         if (metric == "instance_binds_listed")
             return ListedInstanceBinds(step);

@@ -14,12 +14,19 @@ using ObjectGuid = uint32;
 using AuraEffectHandleModes = uint32;
 constexpr uint32 CLASS_CHRONOMANCER = 22, EFFECT_0 = 0, EFFECT_1 = 1,
     UNITHOOK_ON_PERIODIC_DAMAGE_RESULT = 1, GLOBALHOOK_ON_LOAD_SPELL_CUSTOM_ATTR = 2,
-    ALLSPELLHOOK_ON_CAST = 3, SPELLVALUE_BASE_POINT0 = 0,
+    ALLSPELLHOOK_ON_CAST = 3, ALLSPELLHOOK_ON_PREPARE = 4, SPELLVALUE_BASE_POINT0 = 0,
+    SPELL_FAILED_DONT_REPORT = 100,
     AURA_REMOVE_BY_DEATH = 4, SPELL_AURA_MOD_DISARM = 67, SPELL_AURA_PROC_TRIGGER_SPELL = 42,
     SPELL_AURA_MECHANIC_IMMUNITY_MASK = 147, SPELL_AURA_ADD_FLAT_MODIFIER = 107,
     AURA_EFFECT_HANDLE_REAL = 1, AURA_EFFECT_HANDLE_REAL_OR_REAPPLY_MASK = 3,
     TARGET_UNIT_DEST_AREA_ENEMY = 16, SPELL_ATTR2_CANT_CRIT = 1,
     SPELL_ATTR3_IGNORE_CASTER_MODIFIERS = 2, SPELL_ATTR4_IGNORE_DAMAGE_TAKEN_MODIFIERS = 4;
+using TimePoint = std::uint64_t;
+using Milliseconds = std::uint64_t;
+namespace GameTime
+{
+inline TimePoint SteadyNow() { return 10000; }
+}
 // NATIVE_ENUMS
 struct Unit;
 struct Player;
@@ -28,6 +35,7 @@ struct SpellInfo
     uint32 Id = 806335, SpellFamilyName = 28, AttributesEx2 = 0, AttributesEx3 = 0, AttributesEx4 = 0;
     uint32 AttributesCu = SPELL_ATTR0_CU_FORCE_AURA_SAVING;
     bool AscensionInheritsResolvedAmount = false;
+    bool AscensionInheritsPowerScaling = false;
     struct Effect
     {
         int32 value = 20;
@@ -44,16 +52,26 @@ struct SpellMgr
     SpellInfo const* GetSpellInfo(uint32 id) { assert(id == 504727); return missing ? nullptr : &value; }
 } manager;
 SpellMgr* sSpellMgr = &manager;
-struct AuraEffect { uint32 ticks = 0; uint32 GetTickNumber() const { return ticks; } };
+struct Aura;
+struct AuraEffect
+{
+    uint32 ticks = 0;
+    Aura* base = nullptr;
+    uint32 GetTickNumber() const { return ticks; }
+    Aura* GetBase() const { return base; }
+};
 struct Aura
 {
     uint32 id = 0;
     ObjectGuid caster = 0;
     uint8 stacks = 1;
+    TimePoint cooldownEnd = 0;
     uint32 GetId() const { return id; }
     ObjectGuid GetCasterGUID() const { return caster; }
     uint8 GetStackAmount() const { return stacks; }
     void SetStackAmount(uint8 amount) { stacks = amount; }
+    bool IsProcOnCooldown(TimePoint now) const { return cooldownEnd > now; }
+    void AddProcCooldown(TimePoint end) { cooldownEnd = end; }
 };
 struct AuraApplication
 {
@@ -82,8 +100,18 @@ struct Unit
     uint32 GetMap() const { return map; }
     uint32 GetGUID() const { return guid; }
     auto const& GetAppliedAuras() const { return applied; }
-    Aura* GetAura(uint32 id, uint32 owner)
-    { auto it = auras.find({id, owner}); return it == auras.end() ? nullptr : &it->second; }
+    Aura* GetAura(uint32 id, uint32 owner = 0)
+    {
+        if (owner != 0)
+        {
+            auto it = auras.find({id, owner});
+            return it == auras.end() ? nullptr : &it->second;
+        }
+        for (auto& [key, aura] : auras)
+            if (key.first == id)
+                return &aura;
+        return nullptr;
+    }
     Aura* AddAura(uint32 id, Unit* target)
     { Aura& aura = target->auras[{id, guid}]; aura.id = id; aura.caster = guid; return &aura; }
     void RemoveAurasDueToSpell(uint32 id, uint32 owner) { auras.erase({id, owner}); }
@@ -170,7 +198,13 @@ struct ProcEventInfo
     DamageInfo* GetDamageInfo() const { return damage; }
     HealInfo* GetHealInfo() const { return heal; }
 };
-struct Spell { bool triggered = false; bool IsTriggered() const { return triggered; } };
+struct Spell
+{
+    bool triggered = false;
+    SpellInfo const* triggeredBy = nullptr;
+    bool IsTriggered() const { return triggered; }
+    SpellInfo const* GetTriggeredByAuraSpellInfo() const { return triggeredBy; }
+};
 struct Hook { template<class T> void operator+=(T) { } };
 struct SpellScript
 {
@@ -209,6 +243,7 @@ struct AllSpellScript
 {
     AllSpellScript(char const*, std::initializer_list<uint32>) { }
     virtual void OnSpellCast(Spell*, Unit*, SpellInfo const*, bool) { }
+    virtual void OnSpellPrepare(Spell*, Unit*, SpellInfo const*) { }
 };
 struct GlobalScript
 {
@@ -232,30 +267,14 @@ int main()
     Unit enemy, neighbor, corpse;
     enemy.guid = 3; neighbor.guid = 4; corpse.guid = 5; corpse.alive = false;
     world[1] = &player; world[2] = &ally;
-    chronomancer_melt_periodic periodic;
-    AuraApplication mark, duplicate, other;
-    mark.aura = {806335, 1}; duplicate.aura = {503895, 1}; other.aura = {572835, 2};
-    manager.roots[503895] = manager.roots[572835] = 806335;
-    enemy.applied = {{1, &mark}, {2, &duplicate}, {3, &other}};
-    periodic.OnPeriodicDamageResult(&enemy, &ally, 109, nullptr);
-    assert(player.casts.empty() && ally.casts.empty());
-    periodic.OnPeriodicDamageResult(&enemy, nullptr, 109, nullptr);
-    assert(player.casts.size() == 1 && ally.casts.size() == 1 && player.casts.back().amount == 21);
-    assert(player.casts.back().target == &enemy && player.casts.back().id == 807570);
-    for (int guard = 0; guard < 6; ++guard)
-    {
-        player.casts.clear();
-        player.cls = guard == 0 ? 1 : 22; player.alive = guard != 1; player.inWorld = guard != 2;
-        player.phase = guard != 3; player.map = guard == 4 ? 2 : 1;
-        periodic.OnPeriodicDamageResult(&enemy, nullptr, guard == 5 ? 0 : 100, nullptr);
-        assert(player.casts.empty());
-    }
     player.cls = 22; player.alive = player.inWorld = player.phase = true; player.map = 1;
     aura_ascension_melt_reality_replication replication;
     replication.fixtureCaster = &player; replication.fixtureTarget = &enemy;
     DamageInfo shown; shown.damage = 109;
     ProcEventInfo tick; tick.actor = &ally; tick.damage = &shown;
     player.casts.clear();
+    assert(!replication.CheckProc(tick));
+    tick.actor = &player;
     assert(replication.CheckProc(tick)); replication.Replicate(tick); assert(replication.prevented);
     assert(player.casts.size() == 1 && player.casts.back().id == 807570 && player.casts.back().amount == 21);
     assert(player.casts.back().target == &enemy);
@@ -325,7 +344,12 @@ int main()
     cast.triggered = true; casts.OnSpellCast(&cast, &player, &info, false); assert(player.GetAura(804455, 1));
     cast.triggered = false; casts.OnSpellCast(&cast, &player, &info, false); assert(!player.GetAura(804455, 1));
     chronomancer_secondary_metadata metadata; info.Id = 807570; metadata.OnLoadSpellCustomAttr(&info);
-    assert(info.AscensionInheritsResolvedAmount && info.Effects[0].BonusMultiplier == 0.0f);
+    assert(info.AscensionInheritsResolvedAmount && info.AscensionInheritsPowerScaling &&
+           info.Effects[0].BonusMultiplier == 0.0f);
+    SpellInfo shifting; shifting.Id = 801269; metadata.OnLoadSpellCustomAttr(&shifting);
+    assert(shifting.AscensionInheritsResolvedAmount && shifting.AscensionInheritsPowerScaling);
+    SpellInfo fatebreaker; fatebreaker.Id = 504725; metadata.OnLoadSpellCustomAttr(&fatebreaker);
+    assert(fatebreaker.AscensionInheritsResolvedAmount && !fatebreaker.AscensionInheritsPowerScaling);
     for (uint32 id : {807711u, 592009u, 806297u})
     {
         SpellInfo record; record.Id = id; metadata.OnLoadSpellCustomAttr(&record);

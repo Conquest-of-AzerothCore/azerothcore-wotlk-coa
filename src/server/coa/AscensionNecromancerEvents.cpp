@@ -196,7 +196,9 @@ class aura_ascension_necromancer_event : public AuraScript
                 Copy(actor, target, 561318, uint64(damage) * std::max(0, Amount(561319)) / 100);
             if (player->HasAura(704721) &&
                 (!info || (info->SchoolMask & (SPELL_SCHOOL_MASK_NORMAL | SPELL_SCHOOL_MASK_FROST))))
-                Reduce(player, 805029, std::abs(Amount(302597)) + 1000 * Count(player, {50068, 50115}));
+                if (SpellInfo const* study = sSpellMgr->GetSpellInfo(302597);
+                    study && roll_chance_i(study->ProcChance))
+                    Reduce(player, 805029, std::abs(Amount(302597)) + 1000 * Count(player, {50068, 50115}));
             if (Aura* diabolical = target->GetAura(707133, player->GetGUID()))
             {
                 Copy(actor, target, 570050, uint64(damage) * std::max(0, Amount(707133)) / 100);

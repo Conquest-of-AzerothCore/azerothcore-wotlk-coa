@@ -10,10 +10,8 @@
     "Fix: drop SpellFamilyMask1 to 0 on 583248 (keeping SpellFamilyMask2 = 33554432 = 0x02000000, unique to",
     "Chromatic Shard ranks, and AttributesMask = 2 for Time Loop #13614) and guard aura_ascension_aeon_rend",
     "with DoCheckProc checking IsChromaticShardRank.",
-    "Phase 1 fires 10 Anomaly Spikes (503826) into 6 clustered dummies within 8 yd (~60 Shifting Chaos 801269 hits,",
-    "P(0 procs) < 3.2e-8 pre-fix) and verifies 0 Aeon Rend procs and 0 Chromatic Shard casts.",
-    "Phase 2 fires 40 owned Chromatic Shard rank 9 (567544) casts with Shifting Chaos active ((0.75)^40 < 1.1e-5)",
-    "and verifies Aeon Rend still procs between 1 and 40 times without looping through Shifting Chaos."
+    "Phase 1 fires 10 Anomaly Spikes (503826) into 6 clustered dummies within 8 yd, spaced 1100 ms apart past Shifting Chaos's 1000 ms ICD (~60 Shifting Chaos 801269 hits, P(0 procs) < 3.2e-8 pre-fix), and verifies 0 Aeon Rend procs and 0 Chromatic Shard casts.",
+    "Phase 2 fires 40 owned Chromatic Shard rank 9 (567544) casts spaced 1700 ms apart with Shifting Chaos active ((0.75)^40 < 1.1e-5; Aeon Rend restrikes within the 1000 ms ICD are suppressed from splashing) and verifies Aeon Rend procs between 1 and 40 times without looping through Shifting Chaos."
   ],
   "timeout_ms": 180000,
   "players": [
@@ -140,7 +138,7 @@
     },
     {
       "action": "wait",
-      "ms": 500
+      "ms": 1100
     },
     {
       "action": "cast",
@@ -151,7 +149,7 @@
     },
     {
       "action": "wait",
-      "ms": 500
+      "ms": 1100
     },
     {
       "action": "cast",
@@ -162,7 +160,7 @@
     },
     {
       "action": "wait",
-      "ms": 500
+      "ms": 1100
     },
     {
       "action": "cast",
@@ -173,7 +171,7 @@
     },
     {
       "action": "wait",
-      "ms": 500
+      "ms": 1100
     },
     {
       "action": "cast",
@@ -184,7 +182,7 @@
     },
     {
       "action": "wait",
-      "ms": 500
+      "ms": 1100
     },
     {
       "action": "cast",
@@ -195,7 +193,7 @@
     },
     {
       "action": "wait",
-      "ms": 500
+      "ms": 1100
     },
     {
       "action": "cast",
@@ -206,7 +204,7 @@
     },
     {
       "action": "wait",
-      "ms": 500
+      "ms": 1100
     },
     {
       "action": "cast",
@@ -217,7 +215,7 @@
     },
     {
       "action": "wait",
-      "ms": 500
+      "ms": 1100
     },
     {
       "action": "cast",
@@ -228,7 +226,7 @@
     },
     {
       "action": "wait",
-      "ms": 500
+      "ms": 1100
     },
     {
       "action": "cast",
@@ -239,7 +237,7 @@
     },
     {
       "action": "wait",
-      "ms": 500
+      "ms": 1100
     },
     {
       "action": "wait",

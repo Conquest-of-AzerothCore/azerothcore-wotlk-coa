@@ -5,13 +5,14 @@
     "#12920: Binder of Storms 707542 reads 'Damage dealt by Conduction now has a 60% chance to summon a Thunder",
     "Orb.' #3133 gave it a spell_proc row that selects Conduction 567560, and",
     "stormbringer-fix-thunder-orb-summons-binder proves it with Conduction cast directly. In play Conduction is",
-    "always a triggered cast: Deluge and Torrential Wrath cast it from a hit-result hook",
-    "(stormbringer-deluge-triggers-conduction-12687). A proc entry without PROC_ATTR_TRIGGERED_CAN_PROC skips",
-    "triggered spells in Aura::GetProcEffectMask, and Conduction does not carry SPELL_ATTR3_NOT_A_PROC, so no orb",
-    "ever appeared. The row now sets AttributesMask 2. A level 60 Stormbringer with Binder of Storms casts Deluge",
-    "807713 12 times at an enemy; each cast triggers one Conduction (asserted), and at a 60% ProcChance the",
-    "chance of no proc in 12 hits is 0.4^12 = 1.7e-5. Deluge costs 50 Static (803102), so Static is set before",
-    "each cast, and spell hit rating forces every cast to land."
+    "always a triggered cast: Deluge and Torrential Wrath cast it from a hit-result hook while Conductive 567559",
+    "is active on the caster (stormbringer-deluge-triggers-conduction-12687). A proc entry without",
+    "PROC_ATTR_TRIGGERED_CAN_PROC skips triggered spells in Aura::GetProcEffectMask, and Conduction does not carry",
+    "SPELL_ATTR3_NOT_A_PROC, so no orb ever appeared. The row now sets AttributesMask 2 (and Cooldown 1000 ms).",
+    "A level 60 Stormbringer with Binder of Storms and Conductive 567559 held casts Deluge 807713 12 times at",
+    "an enemy (1600 ms apart); each cast triggers one Conduction (asserted), and at a 60% ProcChance the chance",
+    "of no proc in 12 hits is 0.4^12 = 1.7e-5. Deluge costs 50 Static (803102), so Static is set before each",
+    "cast, and spell hit rating forces every cast to land."
   ],
   "timeout_ms": 120000,
   "players": [
@@ -75,23 +76,8 @@
     {
       "action": "set_aura",
       "actor": "storm",
-      "spell": 803102,
-      "stacks": 100
-    },
-    {
-      "action": "cast",
-      "actor": "storm",
-      "spell": 807713,
-      "target": "enemy",
-      "destination": {
-        "x": -8917.41,
-        "y": -115.853,
-        "z": 82.3711
-      }
-    },
-    {
-      "action": "wait",
-      "ms": 1600
+      "spell": 567559,
+      "stacks": 1
     },
     {
       "action": "set_aura",
@@ -117,23 +103,8 @@
     {
       "action": "set_aura",
       "actor": "storm",
-      "spell": 803102,
-      "stacks": 100
-    },
-    {
-      "action": "cast",
-      "actor": "storm",
-      "spell": 807713,
-      "target": "enemy",
-      "destination": {
-        "x": -8917.41,
-        "y": -115.853,
-        "z": 82.3711
-      }
-    },
-    {
-      "action": "wait",
-      "ms": 1600
+      "spell": 567559,
+      "stacks": 1
     },
     {
       "action": "set_aura",
@@ -159,23 +130,8 @@
     {
       "action": "set_aura",
       "actor": "storm",
-      "spell": 803102,
-      "stacks": 100
-    },
-    {
-      "action": "cast",
-      "actor": "storm",
-      "spell": 807713,
-      "target": "enemy",
-      "destination": {
-        "x": -8917.41,
-        "y": -115.853,
-        "z": 82.3711
-      }
-    },
-    {
-      "action": "wait",
-      "ms": 1600
+      "spell": 567559,
+      "stacks": 1
     },
     {
       "action": "set_aura",
@@ -201,23 +157,8 @@
     {
       "action": "set_aura",
       "actor": "storm",
-      "spell": 803102,
-      "stacks": 100
-    },
-    {
-      "action": "cast",
-      "actor": "storm",
-      "spell": 807713,
-      "target": "enemy",
-      "destination": {
-        "x": -8917.41,
-        "y": -115.853,
-        "z": 82.3711
-      }
-    },
-    {
-      "action": "wait",
-      "ms": 1600
+      "spell": 567559,
+      "stacks": 1
     },
     {
       "action": "set_aura",
@@ -243,23 +184,8 @@
     {
       "action": "set_aura",
       "actor": "storm",
-      "spell": 803102,
-      "stacks": 100
-    },
-    {
-      "action": "cast",
-      "actor": "storm",
-      "spell": 807713,
-      "target": "enemy",
-      "destination": {
-        "x": -8917.41,
-        "y": -115.853,
-        "z": 82.3711
-      }
-    },
-    {
-      "action": "wait",
-      "ms": 1600
+      "spell": 567559,
+      "stacks": 1
     },
     {
       "action": "set_aura",
@@ -285,6 +211,12 @@
     {
       "action": "set_aura",
       "actor": "storm",
+      "spell": 567559,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "storm",
       "spell": 803102,
       "stacks": 100
     },
@@ -302,6 +234,147 @@
     {
       "action": "wait",
       "ms": 1600
+    },
+    {
+      "action": "set_aura",
+      "actor": "storm",
+      "spell": 567559,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "storm",
+      "spell": 803102,
+      "stacks": 100
+    },
+    {
+      "action": "cast",
+      "actor": "storm",
+      "spell": 807713,
+      "target": "enemy",
+      "destination": {
+        "x": -8917.41,
+        "y": -115.853,
+        "z": 82.3711
+      }
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_aura",
+      "actor": "storm",
+      "spell": 567559,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "storm",
+      "spell": 803102,
+      "stacks": 100
+    },
+    {
+      "action": "cast",
+      "actor": "storm",
+      "spell": 807713,
+      "target": "enemy",
+      "destination": {
+        "x": -8917.41,
+        "y": -115.853,
+        "z": 82.3711
+      }
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_aura",
+      "actor": "storm",
+      "spell": 567559,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "storm",
+      "spell": 803102,
+      "stacks": 100
+    },
+    {
+      "action": "cast",
+      "actor": "storm",
+      "spell": 807713,
+      "target": "enemy",
+      "destination": {
+        "x": -8917.41,
+        "y": -115.853,
+        "z": 82.3711
+      }
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_aura",
+      "actor": "storm",
+      "spell": 567559,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "storm",
+      "spell": 803102,
+      "stacks": 100
+    },
+    {
+      "action": "cast",
+      "actor": "storm",
+      "spell": 807713,
+      "target": "enemy",
+      "destination": {
+        "x": -8917.41,
+        "y": -115.853,
+        "z": 82.3711
+      }
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_aura",
+      "actor": "storm",
+      "spell": 567559,
+      "stacks": 1
+    },
+    {
+      "action": "set_aura",
+      "actor": "storm",
+      "spell": 803102,
+      "stacks": 100
+    },
+    {
+      "action": "cast",
+      "actor": "storm",
+      "spell": 807713,
+      "target": "enemy",
+      "destination": {
+        "x": -8917.41,
+        "y": -115.853,
+        "z": 82.3711
+      }
+    },
+    {
+      "action": "wait",
+      "ms": 1600
+    },
+    {
+      "action": "set_aura",
+      "actor": "storm",
+      "spell": 567559,
+      "stacks": 1
     },
     {
       "action": "set_aura",

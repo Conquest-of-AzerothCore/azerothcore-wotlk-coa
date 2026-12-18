@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "name": "The Sepulcher: Sebastian Meloche stands on the surface (#11630)",
+  "contract": "#11630 reported Sebastian Meloche (3553, creature guid 17623) out of reach in The Sepulcher. His stock spot (508.911, 1630.16, 104.895) is under the floor of the CoA Sepulcher. #13708 moved him to the surface at 572.9, 1577.243, 132.203. Expected: he stands there, on the ground.",
+  "timeout_ms": 60000,
+  "location": {
+    "map": 0,
+    "x": 570.9,
+    "y": 1577.2,
+    "z": 132.8,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 5,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "DISCRIMINATING: Sebastian Meloche stands at his surface spot, not 30 yd below it",
+      "metric": "spawn_distance",
+      "guid": 17623,
+      "spawn_type": "creature",
+      "x": 572.9,
+      "y": 1577.243,
+      "z": 132.203,
+      "max": 0.3
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "He stands on the ground (-0.3 to 0.3 yd)",
+      "metric": "spawn_ground_gap",
+      "guid": 17623,
+      "spawn_type": "creature",
+      "min": -0.3,
+      "max": 0.3
+    }
+  ]
+}

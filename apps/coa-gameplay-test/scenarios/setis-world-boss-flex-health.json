@@ -1,0 +1,575 @@
+{
+  "schema": 2,
+  "name": "Setis scales as the eleventh raider enters and leaves",
+  "contract": "The ten-player floor changes to eleven shares without a reset, and returns to ten when one leaves.",
+  "timeout_ms": 180000,
+  "location": {
+    "map": 1,
+    "x": -7867.0,
+    "y": 1329.0,
+    "z": -7.3
+  },
+  "players": [
+    {
+      "id": "raider",
+      "race": 1,
+      "class": 1,
+      "level": 60,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000
+    },
+    {
+      "id": "mate1",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "mate2",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "mate3",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "mate4",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "mate5",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "mate6",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "mate7",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "mate8",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "mate9",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "mate10",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "set_health",
+      "actor": "raider",
+      "value": 50000000,
+      "maximum": 50000000
+    },
+    {
+      "action": "assert",
+      "label": "The shrine stands by the Scarab Wall",
+      "actor": "raider",
+      "metric": "spawn_active",
+      "spawn": 9780102,
+      "equals": 1,
+      "within_ms": 3000
+    },
+    {
+      "action": "raid_difficulty_packet",
+      "actor": "raider",
+      "value": 2
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "summon_gameobject",
+      "actor": "raider",
+      "entry": 380138,
+      "distance": 2
+    },
+    {
+      "action": "use_gameobject",
+      "actor": "raider",
+      "entry": 380138
+    },
+    {
+      "action": "gossip_select",
+      "actor": "raider",
+      "option": 0
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "On a heroic difficulty the shrine refuses",
+      "actor": "raider",
+      "metric": "map_id",
+      "equals": 1
+    },
+    {
+      "action": "raid_difficulty_packet",
+      "actor": "raider",
+      "value": 0
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "group",
+      "actor": "raider",
+      "target": "mate1",
+      "label": "Back on Normal, the raider leads a raid group, as his map takes only raids",
+      "loot_method": 0
+    },
+    {
+      "action": "group",
+      "actor": "raider",
+      "target": "mate2"
+    },
+    {
+      "action": "group",
+      "actor": "raider",
+      "target": "mate3"
+    },
+    {
+      "action": "group",
+      "actor": "raider",
+      "target": "mate4"
+    },
+    {
+      "action": "group",
+      "actor": "raider",
+      "target": "mate5"
+    },
+    {
+      "action": "group",
+      "actor": "raider",
+      "target": "mate6"
+    },
+    {
+      "action": "group",
+      "actor": "raider",
+      "target": "mate7"
+    },
+    {
+      "action": "group",
+      "actor": "raider",
+      "target": "mate8"
+    },
+    {
+      "action": "group",
+      "actor": "raider",
+      "target": "mate9"
+    },
+    {
+      "action": "group",
+      "actor": "raider",
+      "target": "mate10"
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "console",
+      "label": "SETUP: the realm is at the Heroic Dungeons release stage, before Mythic Dungeons",
+      "command": "raidphase set 1",
+      "restore": "raidphase clear"
+    },
+    {
+      "action": "use_gameobject",
+      "actor": "raider",
+      "entry": 380138
+    },
+    {
+      "action": "gossip_select",
+      "actor": "raider",
+      "option": 0
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: before the Mythic Dungeons stage his map stays closed",
+      "actor": "raider",
+      "metric": "map_id",
+      "equals": 1
+    },
+    {
+      "action": "console",
+      "label": "SETUP: the realm reaches the Mythic Dungeons release stage",
+      "command": "raidphase set 2"
+    },
+    {
+      "action": "use_gameobject",
+      "actor": "raider",
+      "entry": 380138
+    },
+    {
+      "action": "gossip_select",
+      "actor": "raider",
+      "option": 0,
+      "label": "Challenge Setis the Gate Warden"
+    },
+    {
+      "action": "assert",
+      "label": "The shrine takes the player into Setis' map",
+      "actor": "raider",
+      "metric": "map_id",
+      "equals": 880,
+      "within_ms": 8000
+    },
+    {
+      "action": "assert",
+      "label": "Entering alone does not lock the raid",
+      "actor": "raider",
+      "metric": "permanent_instance_bind",
+      "id": 880,
+      "equals": 0,
+      "within_ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: the map is on the normal difficulty",
+      "actor": "raider",
+      "metric": "map_difficulty",
+      "equals": 0
+    },
+    {
+      "action": "summon",
+      "actor": "raider",
+      "entry": 64600,
+      "as": "setis",
+      "distance": 4
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "Setis stands at three times his model's size",
+      "actor": "setis",
+      "metric": "unit_scale",
+      "min": 2.9,
+      "max": 3.1
+    },
+    {
+      "action": "assert",
+      "label": "His health is ten players' worth for a lone player",
+      "actor": "raider",
+      "metric": "nearby_creature_max_health",
+      "entry": 64600,
+      "equals": 4700000,
+      "within_ms": 3000
+    },
+    {
+      "action": "summon_gameobject",
+      "actor": "mate1",
+      "entry": 380138,
+      "distance": 2
+    },
+    {
+      "action": "use_gameobject",
+      "actor": "mate1",
+      "entry": 380138
+    },
+    {
+      "action": "gossip_select",
+      "actor": "mate1",
+      "option": 0,
+      "label": "Challenge Setis the Gate Warden"
+    },
+    {
+      "action": "assert",
+      "label": "The shrine takes the player into Setis' map",
+      "actor": "mate1",
+      "metric": "map_id",
+      "equals": 880,
+      "within_ms": 8000
+    },
+    {
+      "action": "summon_gameobject",
+      "actor": "mate2",
+      "entry": 380138,
+      "distance": 2
+    },
+    {
+      "action": "use_gameobject",
+      "actor": "mate2",
+      "entry": 380138
+    },
+    {
+      "action": "gossip_select",
+      "actor": "mate2",
+      "option": 0,
+      "label": "Challenge Setis the Gate Warden"
+    },
+    {
+      "action": "assert",
+      "label": "The shrine takes the player into Setis' map",
+      "actor": "mate2",
+      "metric": "map_id",
+      "equals": 880,
+      "within_ms": 8000
+    },
+    {
+      "action": "summon_gameobject",
+      "actor": "mate3",
+      "entry": 380138,
+      "distance": 2
+    },
+    {
+      "action": "use_gameobject",
+      "actor": "mate3",
+      "entry": 380138
+    },
+    {
+      "action": "gossip_select",
+      "actor": "mate3",
+      "option": 0,
+      "label": "Challenge Setis the Gate Warden"
+    },
+    {
+      "action": "assert",
+      "label": "The shrine takes the player into Setis' map",
+      "actor": "mate3",
+      "metric": "map_id",
+      "equals": 880,
+      "within_ms": 8000
+    },
+    {
+      "action": "summon_gameobject",
+      "actor": "mate4",
+      "entry": 380138,
+      "distance": 2
+    },
+    {
+      "action": "use_gameobject",
+      "actor": "mate4",
+      "entry": 380138
+    },
+    {
+      "action": "gossip_select",
+      "actor": "mate4",
+      "option": 0,
+      "label": "Challenge Setis the Gate Warden"
+    },
+    {
+      "action": "assert",
+      "label": "The shrine takes the player into Setis' map",
+      "actor": "mate4",
+      "metric": "map_id",
+      "equals": 880,
+      "within_ms": 8000
+    },
+    {
+      "action": "summon_gameobject",
+      "actor": "mate5",
+      "entry": 380138,
+      "distance": 2
+    },
+    {
+      "action": "use_gameobject",
+      "actor": "mate5",
+      "entry": 380138
+    },
+    {
+      "action": "gossip_select",
+      "actor": "mate5",
+      "option": 0,
+      "label": "Challenge Setis the Gate Warden"
+    },
+    {
+      "action": "assert",
+      "label": "The shrine takes the player into Setis' map",
+      "actor": "mate5",
+      "metric": "map_id",
+      "equals": 880,
+      "within_ms": 8000
+    },
+    {
+      "action": "summon_gameobject",
+      "actor": "mate6",
+      "entry": 380138,
+      "distance": 2
+    },
+    {
+      "action": "use_gameobject",
+      "actor": "mate6",
+      "entry": 380138
+    },
+    {
+      "action": "gossip_select",
+      "actor": "mate6",
+      "option": 0,
+      "label": "Challenge Setis the Gate Warden"
+    },
+    {
+      "action": "assert",
+      "label": "The shrine takes the player into Setis' map",
+      "actor": "mate6",
+      "metric": "map_id",
+      "equals": 880,
+      "within_ms": 8000
+    },
+    {
+      "action": "summon_gameobject",
+      "actor": "mate7",
+      "entry": 380138,
+      "distance": 2
+    },
+    {
+      "action": "use_gameobject",
+      "actor": "mate7",
+      "entry": 380138
+    },
+    {
+      "action": "gossip_select",
+      "actor": "mate7",
+      "option": 0,
+      "label": "Challenge Setis the Gate Warden"
+    },
+    {
+      "action": "assert",
+      "label": "The shrine takes the player into Setis' map",
+      "actor": "mate7",
+      "metric": "map_id",
+      "equals": 880,
+      "within_ms": 8000
+    },
+    {
+      "action": "summon_gameobject",
+      "actor": "mate8",
+      "entry": 380138,
+      "distance": 2
+    },
+    {
+      "action": "use_gameobject",
+      "actor": "mate8",
+      "entry": 380138
+    },
+    {
+      "action": "gossip_select",
+      "actor": "mate8",
+      "option": 0,
+      "label": "Challenge Setis the Gate Warden"
+    },
+    {
+      "action": "assert",
+      "label": "The shrine takes the player into Setis' map",
+      "actor": "mate8",
+      "metric": "map_id",
+      "equals": 880,
+      "within_ms": 8000
+    },
+    {
+      "action": "summon_gameobject",
+      "actor": "mate9",
+      "entry": 380138,
+      "distance": 2
+    },
+    {
+      "action": "use_gameobject",
+      "actor": "mate9",
+      "entry": 380138
+    },
+    {
+      "action": "gossip_select",
+      "actor": "mate9",
+      "option": 0,
+      "label": "Challenge Setis the Gate Warden"
+    },
+    {
+      "action": "assert",
+      "label": "The shrine takes the player into Setis' map",
+      "actor": "mate9",
+      "metric": "map_id",
+      "equals": 880,
+      "within_ms": 8000
+    },
+    {
+      "action": "summon_gameobject",
+      "actor": "mate10",
+      "entry": 380138,
+      "distance": 2
+    },
+    {
+      "action": "use_gameobject",
+      "actor": "mate10",
+      "entry": 380138
+    },
+    {
+      "action": "gossip_select",
+      "actor": "mate10",
+      "option": 0,
+      "label": "Challenge Setis the Gate Warden"
+    },
+    {
+      "action": "assert",
+      "label": "The shrine takes the player into Setis' map",
+      "actor": "mate10",
+      "metric": "map_id",
+      "equals": 880,
+      "within_ms": 8000
+    },
+    {
+      "action": "assert",
+      "label": "Eleven raiders inside the map",
+      "actor": "raider",
+      "metric": "nearby_creature_max_health",
+      "entry": 64600,
+      "equals": 5170000,
+      "within_ms": 6000
+    },
+    {
+      "action": "teleport",
+      "actor": "mate10",
+      "map": 1,
+      "x": -7867.0,
+      "y": 1329.0,
+      "z": -7.3
+    },
+    {
+      "action": "assert",
+      "label": "Back to ten after one leaves",
+      "actor": "raider",
+      "metric": "nearby_creature_max_health",
+      "entry": 64600,
+      "equals": 4700000,
+      "within_ms": 6000
+    }
+  ]
+}

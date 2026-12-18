@@ -1,0 +1,182 @@
+{
+  "schema": 1,
+  "name": "Chronomancer Infinite: Pure Chaos 3s ICD/no-refresh and Shifting Chaos 1s shared ICD",
+  "contract": [
+    "Verifies two Chronomancer Infinite live-parity ICD fixes across isolated casters (Chronomancer ADR 0049):",
+    "1) Pure Chaos (807569 -> Time Loop 807571, forced proc): stays at 1 Time Loop cast and 4 Chromatic Shards (567544 at T+0,1,2,3 s via EXTRA_INITIAL_PERIOD) with 0 mid-loop refreshes and 0 multi-target debuff stacking while Unmake (574345) and Timerend (572578) tick across two enemies; on early target death (pc_icd kills icd_fragile on Shard 1), the 3000 ms ICD from proc start still suppresses re-procs off Timerend until >= 3000 ms have elapsed.",
+    "2) Shifting Chaos (706059 -> 801269): enforces a shared 1000 ms internal cooldown across Anomaly Spike (503826) and instant Chromatic Shard (567544 with 10 stacks of 503829) hits (< 500 ms gaps are suppressed; > 1200 ms gaps trigger cleanly)."
+  ],
+  "timeout_ms": 120000,
+  "location": { "map": 0, "x": -8917.41, "y": -115.853, "z": 82.3711, "o": 0 },
+  "players": [
+    {
+      "id": "pc_loop", "race": 1, "class": 22, "level": 60,
+      "spell_hit_rating": 10000, "allow_regeneration": false
+    },
+    {
+      "id": "pc_icd", "race": 1, "class": 22, "level": 60,
+      "spell_hit_rating": 10000, "allow_regeneration": false
+    },
+    {
+      "id": "sc_icd", "race": 1, "class": 22, "level": 80,
+      "spell_hit_rating": 10000
+    }
+  ],
+  "creatures": [
+    { "id": "pc_primary", "owner": "pc_loop", "entry": 36, "level": 60, "health": 5000000, "dx": 6, "dy": 0, "stationary": true },
+    { "id": "pc_other", "owner": "pc_loop", "entry": 36, "level": 60, "health": 5000000, "dx": 9, "dy": 0, "stationary": true },
+    { "id": "icd_fragile", "owner": "pc_icd", "entry": 36, "level": 60, "health": 1000, "dx": 6, "dy": -12, "stationary": true },
+    { "id": "icd_bystander", "owner": "pc_icd", "entry": 36, "level": 60, "health": 5000000, "dx": 9, "dy": -12, "stationary": true },
+    { "id": "sc_target", "owner": "sc_icd", "entry": 36, "level": 80, "health": 5000000, "dx": 6, "dy": 12, "stationary": true }
+  ],
+  "steps": [
+    { "action": "relocate", "actor": "pc_icd", "dx": 0, "dy": -12 },
+    { "action": "relocate", "actor": "sc_icd", "dx": 0, "dy": 12 },
+    { "action": "wait", "label": "Let spawns settle", "ms": 3000 },
+
+    { "action": "learn", "actor": "pc_loop", "spell": 570067 },
+    { "action": "learn", "actor": "pc_loop", "spell": 574345 },
+    { "action": "learn", "actor": "pc_loop", "spell": 567544 },
+    { "action": "learn", "actor": "pc_loop", "spell": 572578 },
+    { "action": "learn", "actor": "pc_loop", "spell": 503826 },
+    { "action": "spell_mod_mutant", "actor": "pc_loop", "spell": 807569, "op": 18, "percent": 1000 },
+    { "action": "learn", "actor": "pc_loop", "spell": 807569 },
+    { "action": "set_aura", "actor": "pc_loop", "spell": 823764, "stacks": 1 },
+    { "action": "set_aura", "actor": "pc_loop", "spell": 984954, "stacks": 1, "effect": 0, "amount": -1000 },
+
+    { "action": "set_power", "actor": "pc_loop", "power": 0, "value": 1500 },
+    { "action": "cast", "label": "Cast Unmake on primary target before Incarnation", "actor": "pc_loop", "spell": 574345, "target": "pc_primary" },
+    {
+      "action": "assert", "label": "SETUP: Unmake tick #1 landed cleanly on pc_primary",
+      "actor": "pc_loop", "metric": "spell_damage_count", "spell": 574345, "target": "pc_primary", "periodic": true, "min": 1, "within_ms": 3500
+    },
+    { "action": "cast", "label": "Apply Timerend on second target", "actor": "pc_loop", "spell": 572578, "target": "pc_other", "ignore_gcd": true },
+    { "action": "cast", "label": "Open Incarnation of Chaos", "actor": "pc_loop", "spell": 570067, "ignore_gcd": true },
+    { "action": "cast", "label": "Cast Anomaly Spike on primary target to force Time Loop on pc_primary first", "actor": "pc_loop", "spell": 503826, "target": "pc_primary", "ignore_gcd": true },
+    {
+      "action": "assert", "label": "SETUP: Time Loop triggered on primary target",
+      "actor": "pc_loop", "metric": "spell_cast_count", "spell": 807571, "equals": 1, "within_ms": 1500
+    },
+    {
+      "action": "assert", "label": "SETUP: Time Loop debuff active on pc_primary",
+      "actor": "pc_primary", "metric": "aura", "spell": 807571, "equals": 1
+    },
+    {
+      "action": "assert", "label": "SETUP: Unmake finished all 7 ticks on pc_primary during Time Loop",
+      "actor": "pc_loop", "metric": "spell_damage_count", "spell": 574345, "target": "pc_primary", "periodic": true, "equals": 7, "within_ms": 2500
+    },
+    {
+      "action": "assert", "label": "SETUP: Timerend ticked >= 2 times on pc_other during active Time Loop",
+      "actor": "pc_loop", "metric": "spell_damage_count", "spell": 572578, "target": "pc_other", "periodic": true, "min": 2, "within_ms": 2500
+    },
+    { "action": "set_aura", "actor": "pc_loop", "spell": 570067, "stacks": 0 },
+    { "action": "wait", "label": "Let remaining Time Loop Shards land and Time Loop debuff expire", "ms": 1800 },
+    {
+      "action": "assert", "label": "DISCRIMINATING: no mid-loop refreshes during 3s Time Loop",
+      "actor": "pc_loop", "metric": "spell_cast_count", "spell": 807571, "equals": 1
+    },
+    {
+      "action": "assert", "label": "DISCRIMINATING: full 3s Time Loop fires exact 4 base Shards (0 extra refresh Shards)",
+      "actor": "pc_loop", "metric": "spell_damage_count", "spell": 567544, "target": "pc_primary", "equals": 4
+    },
+    {
+      "action": "assert", "label": "DISCRIMINATING: Time Loop never stacks onto second target",
+      "actor": "pc_loop", "metric": "spell_damage_count", "spell": 567544, "target": "pc_other", "equals": 0
+    },
+    {
+      "action": "assert", "label": "Time Loop debuff has expired",
+      "actor": "pc_primary", "metric": "aura", "spell": 807571, "equals": 0
+    },
+
+    { "action": "learn", "actor": "pc_icd", "spell": 570067 },
+    { "action": "learn", "actor": "pc_icd", "spell": 574345 },
+    { "action": "learn", "actor": "pc_icd", "spell": 567544 },
+    { "action": "learn", "actor": "pc_icd", "spell": 572578 },
+    { "action": "spell_mod_mutant", "actor": "pc_icd", "spell": 807569, "op": 18, "percent": 1000 },
+    { "action": "learn", "actor": "pc_icd", "spell": 807569 },
+    { "action": "set_aura", "actor": "pc_icd", "spell": 823764, "stacks": 1 },
+    { "action": "set_aura", "actor": "pc_icd", "spell": 984954, "stacks": 1, "effect": 0, "amount": -1000 },
+    { "action": "set_power", "actor": "pc_icd", "power": 0, "value": 1500 },
+    { "action": "cast", "label": "Cast Unmake on 1000-HP fragile target before Incarnation", "actor": "pc_icd", "spell": 574345, "target": "icd_fragile" },
+    {
+      "action": "assert", "label": "SETUP: Unmake tick #1 landed on fragile target",
+      "actor": "pc_icd", "metric": "spell_damage_count", "spell": 574345, "target": "icd_fragile", "periodic": true, "min": 1, "within_ms": 3500
+    },
+    { "action": "cast", "label": "Pre-dot icd_bystander with Timerend", "actor": "pc_icd", "spell": 572578, "target": "icd_bystander", "ignore_gcd": true },
+    { "action": "snapshot", "actor": "pc_icd", "metric": "spell_cast_count", "spell": 807571, "save_as": "tl_icd0" },
+    { "action": "cast", "label": "Open Incarnation of Chaos for early-death ICD test", "actor": "pc_icd", "spell": 570067, "ignore_gcd": true },
+    {
+      "action": "assert", "label": "SETUP: Time Loop proc #1 fires on fragile target",
+      "actor": "pc_icd", "metric": "spell_cast_count", "spell": 807571, "relative_to": "tl_icd0", "equals": 1, "within_ms": 1500
+    },
+    { "action": "snapshot", "actor": "pc_icd", "metric": "game_time_ms", "save_as": "t_proc1" },
+    {
+      "action": "assert", "label": "SETUP: first Time Loop Shard kills fragile target and ends loop early",
+      "actor": "icd_fragile", "metric": "alive", "equals": 0, "within_ms": 1000
+    },
+    {
+      "action": "assert", "label": "SETUP: Time Loop channel ended on early target death (ActiveTimeLoop no longer gating)",
+      "actor": "pc_icd", "metric": "cast_remaining_ms", "spell": 807571, "equals": 0, "within_ms": 500
+    },
+    {
+      "action": "assert", "label": "SETUP: Timerend ticked >= 2 times on icd_bystander inside 3000 ms ICD after target died",
+      "actor": "pc_icd", "metric": "spell_damage_count", "spell": 572578, "target": "icd_bystander", "periodic": true, "min": 2, "within_ms": 2500
+    },
+    {
+      "action": "assert", "label": "SETUP: still inside 3000 ms ICD window",
+      "actor": "pc_icd", "metric": "game_time_ms", "relative_to": "t_proc1", "max": 2700
+    },
+    {
+      "action": "assert", "label": "DISCRIMINATING: 3000 ms ICD blocks early re-proc even after target died",
+      "actor": "pc_icd", "metric": "spell_cast_count", "spell": 807571, "relative_to": "tl_icd0", "equals": 1
+    },
+    {
+      "action": "assert", "label": "DISCRIMINATING: after 3000 ms ICD passes, Timerend triggers Time Loop #2",
+      "actor": "pc_icd", "metric": "spell_cast_count", "spell": 807571, "relative_to": "tl_icd0", "equals": 2, "within_ms": 3500
+    },
+    {
+      "action": "assert", "label": "DISCRIMINATING: Time Loop #2 landed >= 2900 ms after proc #1 (proving 3000 ms ICD)",
+      "actor": "pc_icd", "metric": "game_time_ms", "relative_to": "t_proc1", "min": 2900
+    },
+
+    { "action": "learn", "actor": "sc_icd", "spell": 706059 },
+    { "action": "learn", "actor": "sc_icd", "spell": 503826 },
+    { "action": "learn", "actor": "sc_icd", "spell": 567544 },
+    { "action": "set_aura", "actor": "sc_icd", "spell": 823764, "stacks": 1 },
+    { "action": "set_aura", "actor": "sc_icd", "spell": 984954, "stacks": 1, "effect": 0, "amount": -1000 },
+    { "action": "set_aura", "actor": "sc_icd", "spell": 503829, "stacks": 10 },
+    { "action": "cast", "label": "SC #1: Anomaly Spike arms Shifting Chaos 1000 ms ICD", "actor": "sc_icd", "spell": 503826, "target": "sc_target", "ignore_gcd": true },
+    {
+      "action": "assert", "label": "SETUP: Anomaly Spike splash #1 hits target",
+      "actor": "sc_icd", "metric": "spell_damage_count", "spell": 801269, "target": "sc_target", "equals": 1, "within_ms": 1500
+    },
+    { "action": "cast", "label": "SC #2: instant Chromatic Shard within 1000 ms ICD", "actor": "sc_icd", "spell": 567544, "target": "sc_target", "ignore_gcd": true },
+    {
+      "action": "assert", "label": "SETUP: Chromatic Shard #1 landed",
+      "actor": "sc_icd", "metric": "spell_damage_count", "spell": 567544, "target": "sc_target", "equals": 1, "within_ms": 1500
+    },
+    { "action": "wait", "ms": 150 },
+    {
+      "action": "assert", "label": "DISCRIMINATING: Spike -> Shard within 1000 ms ICD produces 0 extra splash",
+      "actor": "sc_icd", "metric": "spell_damage_count", "spell": 801269, "target": "sc_target", "equals": 1
+    },
+    { "action": "wait", "label": "Clear Shifting Chaos 1000 ms ICD", "ms": 1200 },
+    { "action": "reset_cooldown", "actor": "sc_icd", "spell": 567544 },
+    { "action": "set_aura", "actor": "sc_icd", "spell": 503829, "stacks": 10 },
+    { "action": "cast", "label": "SC #3: instant Chromatic Shard past 1000 ms ICD splashes again", "actor": "sc_icd", "spell": 567544, "target": "sc_target", "ignore_gcd": true },
+    {
+      "action": "assert", "label": "SETUP: Chromatic Shard #2 landed and triggered splash #2",
+      "actor": "sc_icd", "metric": "spell_damage_count", "spell": 801269, "target": "sc_target", "equals": 2, "within_ms": 1500
+    },
+    { "action": "cast", "label": "SC #4: Anomaly Spike within 1000 ms ICD of Shard splash", "actor": "sc_icd", "spell": 503826, "target": "sc_target", "ignore_gcd": true },
+    {
+      "action": "assert", "label": "SETUP: Anomaly Spike #2 landed",
+      "actor": "sc_icd", "metric": "spell_damage_count", "spell": 503826, "target": "sc_target", "equals": 2, "within_ms": 1500
+    },
+    { "action": "wait", "ms": 150 },
+    {
+      "action": "assert", "label": "DISCRIMINATING: Shard -> Spike within 1000 ms ICD produces 0 extra splash",
+      "actor": "sc_icd", "metric": "spell_damage_count", "spell": 801269, "target": "sc_target", "equals": 2
+    }
+  ]
+}

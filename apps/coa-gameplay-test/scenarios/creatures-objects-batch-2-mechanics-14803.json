@@ -1,0 +1,91 @@
+{
+  "schema": 1,
+  "name": "Creatures and objects batch 2: Black Lotus 201055, Tanaris rare elites loot, Vaelthara spells, Infernal wander, Frostmane Raiders (#14803)",
+  "contract": [
+    "rev_20261217_14803_coa_creatures_objects_batch2.sql fixes 5 world/mechanic issues:",
+    "1) #15499: Vaelthara custom spells (1004200, 1004210, 1004220, 1004221, 1004230, 1004240, 1004250) stream 'Vaelthara' instead of stale 'Shadra' via SMSG_PATCH_SPELL (opcode 2346).",
+    "2) #14803: Removes underground Black Lotus spawn (guid 201055, entry 176589) from Eastern Plaguelands pool 20048 beneath the Naxxramas teleporter, verified independently of the pool roll via pool 20048 membership and ObjectMgr spawn existence checks.",
+    "3) #13482: Removes 3 Frostmane Raider spawns (guids 9961763, 9961807, 9961808, entry 164438) inside the Gryphon Breeding Bastion guard tower while keeping outdoor camp spawns.",
+    "4) #14112: Enables patrol wander (MovementType=1, wander_distance=10) on stationary Searing Infernals 33201 and 33202 (entry 6073) in Ashenvale.",
+    "5) #15716: Gives Tanaris rare elites Mordok Charstone (542311), Thaladorius Rex (542312), and Ze'bulba (542313) gold (550-750c) and creature_loot_template tables (~15% rare gear, 35% Silk Cloth)."
+  ],
+  "timeout_ms": 120000,
+  "location": {
+    "map": 0,
+    "x": 3151.29,
+    "y": -3728.18,
+    "z": -61.49,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 12,
+      "level": 60,
+      "security": 3
+    }
+  ],
+  "steps": [
+    { "action": "wait", "label": "Let login patch stream settle", "ms": 7000 },
+
+    { "action": "assert", "label": "DISCRIMINATING: #15499 Spell 1004200 streams Vaelthara", "actor": "p", "metric": "server_packet_contains", "opcode": 2346, "row": 1004200, "text": "Vaelthara", "equals": 1, "within_ms": 5000 },
+    { "action": "assert", "label": "DISCRIMINATING: #15499 Spell 1004200 drops stale Shadra", "actor": "p", "metric": "server_packet_contains", "opcode": 2346, "row": 1004200, "text": "Shadra", "equals": 0 },
+    { "action": "assert", "label": "DISCRIMINATING: #15499 Spell 1004210 streams Vaelthara", "actor": "p", "metric": "server_packet_contains", "opcode": 2346, "row": 1004210, "text": "Vaelthara", "equals": 1, "within_ms": 5000 },
+    { "action": "assert", "label": "DISCRIMINATING: #15499 Spell 1004210 drops stale Shadra", "actor": "p", "metric": "server_packet_contains", "opcode": 2346, "row": 1004210, "text": "Shadra", "equals": 0 },
+    { "action": "assert", "label": "DISCRIMINATING: #15499 Spell 1004220 streams Vaelthara", "actor": "p", "metric": "server_packet_contains", "opcode": 2346, "row": 1004220, "text": "Vaelthara", "equals": 1, "within_ms": 5000 },
+    { "action": "assert", "label": "DISCRIMINATING: #15499 Spell 1004220 drops stale Shadra", "actor": "p", "metric": "server_packet_contains", "opcode": 2346, "row": 1004220, "text": "Shadra", "equals": 0 },
+    { "action": "assert", "label": "DISCRIMINATING: #15499 Spell 1004221 streams Vaelthara", "actor": "p", "metric": "server_packet_contains", "opcode": 2346, "row": 1004221, "text": "Vaelthara", "equals": 1, "within_ms": 5000 },
+    { "action": "assert", "label": "DISCRIMINATING: #15499 Spell 1004221 drops stale Shadra", "actor": "p", "metric": "server_packet_contains", "opcode": 2346, "row": 1004221, "text": "Shadra", "equals": 0 },
+    { "action": "assert", "label": "DISCRIMINATING: #15499 Spell 1004230 streams Vaelthara", "actor": "p", "metric": "server_packet_contains", "opcode": 2346, "row": 1004230, "text": "Vaelthara", "equals": 1, "within_ms": 5000 },
+    { "action": "assert", "label": "DISCRIMINATING: #15499 Spell 1004230 drops stale Shadra", "actor": "p", "metric": "server_packet_contains", "opcode": 2346, "row": 1004230, "text": "Shadra", "equals": 0 },
+    { "action": "assert", "label": "DISCRIMINATING: #15499 Spell 1004240 streams Vaelthara", "actor": "p", "metric": "server_packet_contains", "opcode": 2346, "row": 1004240, "text": "Vaelthara", "equals": 1, "within_ms": 5000 },
+    { "action": "assert", "label": "DISCRIMINATING: #15499 Spell 1004240 drops stale Shadra", "actor": "p", "metric": "server_packet_contains", "opcode": 2346, "row": 1004240, "text": "Shadra", "equals": 0 },
+    { "action": "assert", "label": "DISCRIMINATING: #15499 Spell 1004250 streams Vaelthara", "actor": "p", "metric": "server_packet_contains", "opcode": 2346, "row": 1004250, "text": "Vaelthara", "equals": 1, "within_ms": 5000 },
+    { "action": "assert", "label": "DISCRIMINATING: #15499 Spell 1004250 keeps AuraDescription", "actor": "p", "metric": "server_packet_contains", "opcode": 2346, "row": 1004250, "text": "Damage, attack speed and movement speed increased.", "equals": 1 },
+    { "action": "assert", "label": "DISCRIMINATING: #15499 Spell 1004250 drops stale Shadra", "actor": "p", "metric": "server_packet_contains", "opcode": 2346, "row": 1004250, "text": "Shadra", "equals": 0 },
+
+    { "action": "set_phase", "actor": "p", "value": 1 },
+    { "action": "wait", "ms": 1000 },
+    { "action": "command", "label": "CONTROL: #14803 query pool 20048 members", "actor": "p", "command": ".pool info 20048" },
+    { "action": "assert", "label": "CONTROL: #14803 pool 20048 lists kept Black Lotus member 201041", "actor": "p", "metric": "system_message_contains", "text": "GUID 201041", "equals": 1, "within_ms": 2000 },
+    { "action": "assert", "label": "DISCRIMINATING: #14803 spawn 201055 is absent from pool 20048", "actor": "p", "metric": "system_message_contains", "text": "GUID 201055", "equals": 0 },
+    { "action": "command", "label": "DISCRIMINATING: #14803 spawn definition 201055 is absent from ObjectMgr", "actor": "p", "command": ".go gameobject 201055", "rejected": true },
+    { "action": "assert", "label": "DISCRIMINATING: #14803 underground Black Lotus spawn 201055 is inactive", "actor": "p", "metric": "spawn_active", "spawn": 201055, "equals": 0 },
+    { "action": "assert", "label": "DISCRIMINATING: #14803 no Black Lotus (176589) spawns beneath teleporter", "actor": "p", "metric": "nearby_gameobject_count", "entry": 176589, "equals": 0 },
+    { "action": "command", "label": "CONTROL: #14803 kept Black Lotus spawn definition 201041 exists in ObjectMgr", "actor": "p", "command": ".go gameobject 201041" },
+
+    { "action": "teleport", "actor": "p", "map": 0, "x": -6877.87, "y": 388.57, "z": 567.93, "o": 0 },
+    { "action": "wait", "ms": 2000 },
+    { "action": "assert", "label": "DISCRIMINATING: #13482 no Frostmane Raider (164438) within 16 yd of Guard Durnik (9961807/9961808 removed)", "actor": "p", "metric": "nearest_creature_distance", "entry": 164438, "radius": 16.0, "equals": -1 },
+
+    { "action": "teleport", "actor": "p", "map": 0, "x": -6887.69, "y": 373.70, "z": 571.81, "o": 0 },
+    { "action": "wait", "ms": 1500 },
+    { "action": "assert", "label": "DISCRIMINATING: #13482 no Frostmane Raider (164438) within 14 yd of 9961763 spot", "actor": "p", "metric": "nearest_creature_distance", "entry": 164438, "radius": 14.0, "equals": -1 },
+
+    { "action": "teleport", "actor": "p", "map": 0, "x": -6837.17, "y": 403.93, "z": 561.73, "o": 0 },
+    { "action": "wait", "ms": 1500 },
+    { "action": "assert", "label": "CONTROL: #13482 outdoor Frostmane Raider camp remains populated", "actor": "p", "metric": "nearby_creature_count", "entry": 164438, "min": 3 },
+
+    { "action": "teleport", "actor": "p", "map": 1, "x": 1720.0, "y": -3203.0, "z": 122.0, "o": 0 },
+    { "action": "assert", "label": "Arrived near Demonic Canyon Searing Infernals", "actor": "p", "metric": "map_id", "equals": 1, "within_ms": 10000 },
+    { "action": "wait", "ms": 2000 },
+    { "action": "assert", "label": "CONTROL: #14112 both Searing Infernals (33201, 33202) are spawned nearby", "actor": "p", "metric": "nearby_creature_count", "entry": 6073, "equals": 2 },
+    { "action": "assert", "label": "CONTROL: #14112 observer is out of combat before wander check", "actor": "p", "metric": "combat", "equals": 0 },
+    { "action": "assert", "label": "DISCRIMINATING: #14112 both Searing Infernals wander >= 0.5 yd from home without combat", "actor": "p", "metric": "nearby_creature_count", "entry": 6073, "min_home_distance": 0.5, "equals": 2, "within_ms": 25000 },
+    { "action": "assert", "label": "CONTROL: #14112 observer remains out of combat after wander check", "actor": "p", "metric": "combat", "equals": 0 },
+
+    { "action": "assert", "label": "DISCRIMINATING: #15716 Mordok Charstone (542311) rare loot rate matches ~15%", "actor": "p", "metric": "creature_loot_quality_rate", "entry": 542311, "rolls": 2000, "min": 10, "max": 21 },
+    { "action": "assert", "label": "DISCRIMINATING: #15716 Thaladorius Rex (542312) rare loot rate matches ~15%", "actor": "p", "metric": "creature_loot_quality_rate", "entry": 542312, "rolls": 2000, "min": 10, "max": 21 },
+    { "action": "assert", "label": "DISCRIMINATING: #15716 Ze'bulba (542313) rare loot rate matches ~15%", "actor": "p", "metric": "creature_loot_quality_rate", "entry": 542313, "rolls": 2000, "min": 10, "max": 21 },
+    { "action": "assert", "label": "DISCRIMINATING: #15716 Mordok Charstone (542311) drops Silk Cloth (4306) ~35%", "actor": "p", "metric": "creature_loot_item_rate", "entry": 542311, "item": 4306, "rolls": 1000, "min": 20, "max": 50 },
+
+    { "action": "summon", "actor": "p", "as": "mordok", "entry": 542311, "distance": 3, "unowned": true },
+    { "action": "attack_nearby", "actor": "p", "entry": 542311, "radius": 20, "kill": true },
+    { "action": "assert", "label": "#15716 Mordok dies", "actor": "mordok", "metric": "alive", "equals": 0, "within_ms": 5000 },
+    { "action": "assert", "label": "#15716 Mordok corpse is lootable", "actor": "mordok", "metric": "lootable", "equals": 1, "within_ms": 3000 },
+    { "action": "loot_creature", "actor": "p", "target": "mordok" },
+    { "action": "assert", "label": "DISCRIMINATING: #15716 Mordok drops 550..750 copper", "actor": "p", "metric": "loot_gold", "min": 550, "max": 750 },
+    { "action": "assert", "label": "DISCRIMINATING: #15716 Mordok offers at least one item", "actor": "p", "metric": "loot_count", "min": 1 }
+  ]
+}

@@ -13,7 +13,10 @@
     "Mountain Avatar's proc chance is a genuine 5% roll (spell_proc Chance=5), so Geode (803138) is cast",
     "repeatedly to make the false-failure probability negligible (spell_cast_count is used rather than",
     "spell_proc_count because PreventDefaultAction() in the script means the native proc-cast-count never",
-    "attributes the cast to the aura, per the gameplay-test README's own guidance for that case)."
+    "attributes the cast to the aura, per the gameplay-test README's own guidance for that case).",
+    "#16020: when the real 180s cooldown is already running, the triggered cast still restarts the client's",
+    "local 180s swipe, so the proc must resend the remaining server cooldown with SMSG_SPELL_COOLDOWN;",
+    "the last packet for 680421 therefore carries less than the full 180000 ms."
   ],
   "timeout_ms": 480000,
   "players": [
@@ -3836,6 +3839,15 @@
       "metric": "cooldown_ms",
       "spell": 680421,
       "min": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING (#16020): the proc resends the remaining real cooldown instead of leaving the client's restarted 180s swipe",
+      "actor": "primalist",
+      "metric": "spell_cooldown_packet_ms",
+      "spell": 680421,
+      "min": 1,
+      "max": 179999
     }
   ]
 }

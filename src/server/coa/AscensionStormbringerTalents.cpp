@@ -328,7 +328,8 @@ public:
             (info->SpellFamilyFlags[2] & TORRENTIAL_WRATH_FAMILY_FLAG_TWO) && player->HasAura(SPELL_CONDUCTIVE))
             player->CastSpell(target, SPELL_CONDUCTION, true);
 
-        if (damage && !spell->IsTriggered() && (info->SpellFamilyFlags[1] & DELUGE_FAMILY_FLAG_ONE))
+        if (damage && !spell->IsTriggered() && (info->SpellFamilyFlags[1] & DELUGE_FAMILY_FLAG_ONE) &&
+            player->HasAura(SPELL_CONDUCTIVE))
             player->CastSpell(target, SPELL_CONDUCTION, true);
 
         if (damage && !spell->IsTriggered() &&
