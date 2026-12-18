@@ -507,6 +507,7 @@
     "src/server/coa/RealIdCore.cpp": "Real ID account friends: storage, presence and whispers; no class mechanics",
     "src/server/coa/RealIdCore.h": "Real ID account friends: storage, presence and whispers; no class mechanics",
     "src/server/coa/RealIdFriends.cpp": "Real ID account friends: storage, presence and whispers; no class mechanics",
-    "src/server/coa/RealIdFriends.h": "Real ID account friends: storage, presence and whispers; no class mechanics"
+    "src/server/coa/RealIdFriends.h": "Real ID account friends: storage, presence and whispers; no class mechanics",
+    "src/server/coa/RealIdFriendsScripts.cpp": "Real ID account friends: opcode and hook wiring; no class mechanics"
   }
 }

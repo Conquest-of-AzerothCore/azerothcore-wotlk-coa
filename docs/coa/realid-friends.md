@@ -141,4 +141,30 @@ Offline/hidden Record: `u32 presenceId, str displayName, str note, u8 0` and not
 - Throttling: 10 invites per rolling hour per sender. EVERY well-formed invite counts toward the throttle,
   whatever its outcome (dropped, unknown target, self, existing friend). The throttle is checked before any
   lookup, so `THROTTLED` cannot be used as a side channel to probe targets. A request rejected with `THROTTLED` does not itself count.
-- Pending invites expire after 30 days.
+- Pending invites expire after 30 days. Expired rows are purged once at worldserver startup (when the feature is
+  enabled) and skipped by every read.
+
+## Server wiring
+
+`src/server/coa/RealIdFriendsScripts.cpp` claims the six `CMSG_*` opcodes through `AscensionCompatOpcodes`. Those
+handlers run on the network thread: they only parse the payload and queue `{accountId, opcode, values}`. A malformed
+payload (short read, a `str` longer than the remaining bytes or than 1024 bytes) is dropped silently. While the
+feature is disabled only `CMSG_HELLO` is queued; the others are consumed and ignored.
+
+The world thread drains the queue in `WorldScript::OnUpdate`, re-resolving the player from the account id; a request
+whose player is not in world is dropped, except `CMSG_HELLO`, which waits up to 30 s for the player to enter the world.
+A player is only in world after `OnPlayerLogin` has run (both happen in the same world-thread call), so a `CMSG_HELLO`
+is never answered before the login hook resets the account cache. `PollPresence` runs every 1000 ms on the world
+thread and also completes pending invite lookups.
+
+## Verification
+
+From the repository root, inside the MSVC environment (`vcvars64.bat`):
+
+```
+python -B apps/coa-tests/realid_friends/run.py
+python -B tools/verify_all.py --stages source,build --base main --settings conf/verify-realid.json
+```
+
+Live end-to-end check deferred to the Coa64 client plan (two accounts; mixed-case email invite; accept; presence;
+high-risk aura with enemy-team viewer -> offline, same-team viewer -> online).

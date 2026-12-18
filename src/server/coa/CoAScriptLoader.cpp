@@ -28,6 +28,7 @@ void AddSC_AscensionMercenaryCriminal();
 void AddSC_AscensionHighRisk();
 void AddSC_AscensionHighRiskMaterials();
 void AddSC_AscensionPresencePrivacy();
+void AddSC_RealIdFriends();
 void AddSC_AscensionHonorableCombat();
 void AddSC_AscensionPveProtection();
 void AddSC_AscensionAuraController();
@@ -938,6 +939,7 @@ void AddCoAScripts()
     AddSC_AscensionHighRisk();
     AddSC_AscensionHighRiskMaterials();
     AddSC_AscensionPresencePrivacy();
+    AddSC_RealIdFriends();
     AddSC_AscensionHonorableCombat();
     AddSC_AscensionPveProtection();
     AddSC_AscensionAuraController();
