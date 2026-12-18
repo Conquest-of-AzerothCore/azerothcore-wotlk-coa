@@ -1086,7 +1086,7 @@ public:
     {
         Creature* creature = attacker ? attacker->ToCreature() : nullptr;
         Player* player = OwningPlayer(target);
-        if (!creature || !player || damage <= 0 || CoAFierceBlow::Is(spellInfo))
+        if (!creature || !player || damage <= 0 || CoAFierceBlowSpell::Is(spellInfo))
             return;
 
         CreatureView view;

@@ -7,7 +7,7 @@
 
 #include "SpellInfo.h"
 
-namespace CoAFierceBlow
+namespace CoAFierceBlowSpell
 {
     constexpr uint32 SpellId = 975011;
 

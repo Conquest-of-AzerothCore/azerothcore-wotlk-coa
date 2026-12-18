@@ -265,7 +265,7 @@ public:
 
     void ModifySpellDamageTaken(Unit* target, Unit* attacker, int32& damage, SpellInfo const* spellInfo) override
     {
-        if (!CoADungeonNormal::TunesSpell(attacker, spellInfo) && !CoAFierceBlow::Is(spellInfo))
+        if (!CoADungeonNormal::TunesSpell(attacker, spellInfo) && !CoAFierceBlowSpell::Is(spellInfo))
             ScaleDamage(damage, target, attacker, spellInfo);
     }
 

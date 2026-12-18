@@ -22,7 +22,7 @@
 
 namespace
 {
-    constexpr uint32 SPELL_FIERCE_BLOW = CoAFierceBlow::SpellId;
+    constexpr uint32 SPELL_FIERCE_BLOW = CoAFierceBlowSpell::SpellId;
     constexpr uint32 FIERCE_BLOW_MIN_MS = 6000;
     constexpr uint32 FIERCE_BLOW_MAX_MS = 9500;
     constexpr uint32 SCRIPTED_CREATURE_FIRST_MIN_MS = 20000;
