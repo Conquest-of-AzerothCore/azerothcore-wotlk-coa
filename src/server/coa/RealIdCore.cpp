@@ -62,6 +62,18 @@ namespace RealId
         return !PresencePrivacy::RealIdHidden(viewer.team == target.team, target.highRisk, target.mercenary);
     }
 
+    std::optional<Result> WhisperBlock(bool senderCanSpeak, Presence const& sender, Viewer const& senderView,
+                                       Presence const* receiver, Viewer const& receiverView)
+    {
+        if (!senderCanSpeak)
+            return MUTED;
+        if (!receiver || !Visible(senderView, *receiver))
+            return WHISPER_OFFLINE;
+        if (!Visible(receiverView, sender))
+            return WHISPER_SENDER_HIDDEN;
+        return std::nullopt;
+    }
+
     FriendRecord BuildRecord(std::uint32_t presenceId, std::string const& note, std::string const& offlineName,
                              Presence const* target, Viewer const& viewer)
     {

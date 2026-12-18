@@ -53,6 +53,11 @@ namespace RealId
     FriendRecord BuildRecord(std::uint32_t presenceId, std::string const& note, std::string const& offlineName,
                              Presence const* target, Viewer const& viewer);
 
+    // sender = whisperer presence, receiver = target presence (nullptr if offline).
+    // nullopt = deliverable, else the Result to send the sender. Offline and hidden are indistinguishable.
+    std::optional<Result> WhisperBlock(bool senderCanSpeak, Presence const& sender, Viewer const& senderView,
+                                       Presence const* receiver, Viewer const& receiverView);
+
     using Bytes = std::vector<std::uint8_t>;
     Bytes EncodeFeature(bool enabled, std::uint32_t ownAccountId);
     Bytes EncodeList(std::vector<FriendRecord> const&, std::vector<InviteRecord> const&);

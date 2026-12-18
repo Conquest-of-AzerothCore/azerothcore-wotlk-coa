@@ -115,5 +115,23 @@ int main()
     assert(SenderResult(std::nullopt, true, 0) == INVALID_TARGET);
     assert(SenderResult(std::nullopt, false, 100) == INVALID_TARGET);
     assert(SenderResult(ParseTarget("x@y"), false, 100) == THROTTLED);
+
+    // Whisper decision: reuses Visible(); offline and hidden are indistinguishable to the sender.
+    {
+        Presence normalA{1, "A", 1, 1, 80, 1, 0, /*team*/0, false, false, false};
+        Presence normalA2{2, "A2", 1, 1, 80, 1, 0, /*team*/0, false, false, false};
+        Presence riskyH{3, "H", 1, 1, 80, 1, 0, /*team*/1, true, false, false};
+        Presence normalH{4, "NH", 1, 1, 80, 1, 0, /*team*/1, false, false, false};
+        Viewer vA{0, false}, vH{1, false};
+        assert(WhisperBlock(true, normalA, vA, &normalA2, vA) == std::nullopt);       // same team, deliverable
+        assert(WhisperBlock(false, normalA, vA, nullptr, vA) == MUTED);               // muted wins over offline
+        assert(WhisperBlock(false, normalA, vA, &normalA2, vA) == MUTED);
+        assert(WhisperBlock(true, normalA, vA, nullptr, vA) == WHISPER_OFFLINE);      // offline
+        assert(WhisperBlock(true, normalA, vA, &riskyH, vH) == WHISPER_OFFLINE);      // hidden high-risk enemy
+        assert(EncodeResult(*WhisperBlock(true, normalA, vA, nullptr, vA))
+               == EncodeResult(*WhisperBlock(true, normalA, vA, &riskyH, vH)));       // identical bytes
+        assert(WhisperBlock(true, riskyH, vH, &normalA, vA) == WHISPER_SENDER_HIDDEN); // receiver may not see sender
+        assert(WhisperBlock(true, normalA, vA, &normalH, vH) == std::nullopt);        // normal enemy-team
+    }
     return 0;
 }
