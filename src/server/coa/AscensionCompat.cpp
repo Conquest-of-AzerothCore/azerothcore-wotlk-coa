@@ -6907,6 +6907,12 @@ private:
       row.Values[SPELL_ATTRIBUTES_FIELD] = info->Attributes;
       row.Values[SPELL_ATTRIBUTES_FIELD + 5] = info->AttributesEx5;
     }
+    if (info->Id == AscensionStormbringer::SPELL_CONDUCTIVE ||
+        info->Id == AscensionStormbringer::SPELL_CONDUCTIVE_DAMAGE)
+    {
+      row.Values[SPELL_ATTRIBUTES_FIELD] = info->Attributes;
+      row.Values[SPELL_ATTRIBUTES_FIELD + 1] = info->AttributesEx;
+    }
     if (info->Id == X53_TOURING_ROCKET_SUMMON)
     {
       row.Values[SPELL_ATTRIBUTES_FIELD + 4] = info->AttributesEx4;
