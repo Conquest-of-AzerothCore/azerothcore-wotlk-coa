@@ -289,6 +289,28 @@ namespace RealId
         }
     }
 
+    bool HelloCooldown::Allow(std::uint32_t account, std::uint64_t nowMs)
+    {
+        auto [it, added] = m_last.try_emplace(account, nowMs);
+        if (added)
+            return true;
+        if (nowMs < it->second + HelloCooldownMs)
+            return false;
+        it->second = nowMs;
+        return true;
+    }
+
+    void HelloCooldown::Prune(std::uint64_t nowMs)
+    {
+        for (auto it = m_last.begin(); it != m_last.end();)
+        {
+            if (nowMs >= it->second + HelloCooldownMs)
+                it = m_last.erase(it);
+            else
+                ++it;
+        }
+    }
+
     Result SenderResult(std::optional<InviteTarget> const& target, bool throttleAllowed, std::uint32_t senderFriendCount)
     {
         if (!target)

@@ -590,12 +590,13 @@ void RealIdFriends::HandleWhisper(Player* player, uint32 presenceId, std::string
 
     if (!sScriptMgr->OnPlayerCanUseChat(player, CHAT_MSG_WHISPER, LANG_UNIVERSAL, text, receiver))
         return;
-    bool const filtered = sWorld->getBoolConfig(CONFIG_CHAT_FILTER_WHISPER) && Player::IsChatFiltered(text);
-    if (!filtered)
+    if (sWorld->getBoolConfig(CONFIG_CHAT_FILTER_WHISPER) && Player::IsChatFiltered(text))
     {
-        Send(receiver, RealId::SMSG_WHISPER, RealId::EncodeWhisper(presenceId, false, text));
-        sScriptMgr->OnPlayerAfterChat(player, CHAT_MSG_WHISPER, LANG_UNIVERSAL, text, receiver);
+        SendResult(player, RealId::FILTERED);
+        return;
     }
+    Send(receiver, RealId::SMSG_WHISPER, RealId::EncodeWhisper(presenceId, false, text));
+    sScriptMgr->OnPlayerAfterChat(player, CHAT_MSG_WHISPER, LANG_UNIVERSAL, text, receiver);
     Send(player, RealId::SMSG_WHISPER, RealId::EncodeWhisper(presenceId, true, text));
 }
 

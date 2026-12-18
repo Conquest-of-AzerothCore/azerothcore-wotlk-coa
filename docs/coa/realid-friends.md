@@ -71,13 +71,24 @@ cache and the stored names. `SMSG_FRIEND_REMOVED`, `SMSG_INVITE_ADDED`/`SMSG_INV
 to `CMSG_HELLO` (sent only to the requester, current state) are immediate. `apps/coa-tests/realid_friends/run.py`
 fails if `SMSG_FRIEND_UPDATE` is sent from anywhere else.
 
-### Known exception: accepting while hidden
+### Known exceptions
 
 Accepting an invite is a voluntary action. If the accepter is hidden from the inviter at that moment (enemy team in
 a high-risk zone, or Mercenary mode), the inviter still learns that the accepter was online when the friendship
 appeared and the accepter's current character name (it becomes the stored name for that side). Location, level,
 class and zone are never revealed: after the friendship exists the normal rule applies and the accepter shows as
 offline to the inviter while hidden.
+
+The other voluntary actions whose timing reaches the other side at once, whatever the presence rules:
+
+- removing a friend: `SMSG_FRIEND_REMOVED` goes to the other side immediately;
+- accepting an invite while an invite in the other direction is pending: that reverse invite is removed and its
+  receiver gets `SMSG_INVITE_REMOVED` immediately;
+- sending an invite: `SMSG_INVITE_ADDED` carries the inviter's current character name, even when the inviter is
+  hidden from the receiver.
+
+Real ID whisper text is limited to 255 code points (up to 1020 bytes of UTF-8), not to the 255 bytes of a stock
+whisper.
 
 ## Limits
 
@@ -91,6 +102,7 @@ offline to the inviter while hidden.
 | WhisperMaxChars | 255 |
 | Requests per account (all `CMSG_*` except `CMSG_HELLO`) | burst 16, refill 4 per second |
 | Whispers per account | 5 per rolling 10 s |
+| `CMSG_HELLO` per account | 1 per 5 s |
 
 "Chars" are Unicode code points. Notes and whisper text are cut with `RealId::TruncateUtf8`, which never splits a
 UTF-8 sequence and drops invalid UTF-8 (stray continuation bytes, overlong forms, surrogates, values above
@@ -164,10 +176,13 @@ Offline/hidden Record: `u32 presenceId, str displayName, str note, u8 0` and not
 | 4 | WHISPER_OFFLINE | target offline or hidden (indistinguishable) |
 | 5 | WHISPER_SENDER_HIDDEN | sender is hidden from the target and may not whisper |
 | 6 | MUTED | sender is muted |
+| 7 | FILTERED | the whisper was blocked by `ChatFilter.Whisper`; it is not delivered and the sender gets no outgoing copy |
 
-`SMSG_RESULT` carries no request id. A client correlates results with its own actions by order: each
-`CMSG_INVITE` gets exactly one result; a `CMSG_WHISPER` gets a result only when it is refused; an accept gets one only
-when the accepter's list is full.
+`SMSG_RESULT` carries no request id. A client correlates results with its own actions by order: a `CMSG_INVITE`
+gets one result, a `CMSG_WHISPER` gets one only when it is refused, and an accept gets one only when the accepter's
+list is full. Requests dropped by the flood limits (the per-account token bucket, the global queue cap, the
+`CMSG_HELLO` cooldown) get no result, and neither do whispers dropped for empty text, invalid text or links, or a
+script veto (`OnPlayerCanUseChat`).
 
 ## Invite rules
 
@@ -207,7 +222,8 @@ A Real ID whisper goes through the same moderation as a normal whisper, in this 
 4. `OnPlayerCanUseChat(sender, CHAT_MSG_WHISPER, LANG_UNIVERSAL, text, receiver)`: false drops the whisper silently;
    scripts may rewrite the text, and the rewritten text is what is sent;
 5. `ChatFilter.Whisper`: a filtered message is not delivered to the receiver (and not logged by
-   `OnPlayerAfterChat`); the sender still gets its outgoing copy, as with a normal filtered whisper.
+   `OnPlayerAfterChat`); the sender gets `FILTERED` instead of its outgoing copy, as a normal filtered whisper gets
+   `CHAT_MSG_FILTERED` instead of the inform.
 
 Steps 1-2 depend only on the text, so they reveal nothing about the receiver. A delivered whisper is logged through
 `OnPlayerAfterChat`.
@@ -226,6 +242,8 @@ These packets bypass the session AntiDOS, so the queue limits them itself (exces
   `RealId::RequestLimiter`); a request without a token is dropped silently;
 - 4096 queued requests in total;
 - at most one pending `CMSG_HELLO` per session (a repeat while one is queued or waiting is ignored);
+- at most one `CMSG_HELLO` per account per 5 s (`RealId::HelloCooldown`); a `CMSG_HELLO` inside the cooldown is
+  dropped silently;
 - at most 5 Real ID whispers per account per rolling 10 s, checked on the world thread before `HandleWhisper`; a
   whisper over the cap is answered with `THROTTLED`.
 

@@ -48,6 +48,7 @@ namespace
     std::vector<Request> Pending;
     RealId::RequestLimiter RequestLimits;
     std::unordered_set<WorldSession const*> HelloSessions;
+    RealId::HelloCooldown HelloLimits;
 
     std::deque<Request> DeferredHellos;
     std::unordered_map<std::uint32_t, std::deque<std::uint64_t>> RecentWhispers;
@@ -123,8 +124,9 @@ namespace
             return true;
         if (opcode == RealId::CMSG_HELLO)
         {
-            if (!HelloSessions.insert(session).second)
+            if (HelloSessions.count(session) || !HelloLimits.Allow(request.account, SteadyMs()))
                 return true;
+            HelloSessions.insert(session);
         }
         else if (!RequestLimits.Allow(request.account, SteadyMs()))
             return true;
@@ -132,10 +134,12 @@ namespace
         return true;
     }
 
-    void PruneRequestLimits()
+    void PruneLimits()
     {
         std::lock_guard lock(PendingMutex);
-        RequestLimits.Prune(SteadyMs());
+        std::uint64_t const now = SteadyMs();
+        RequestLimits.Prune(now);
+        HelloLimits.Prune(now);
     }
 
     void ForgetHello(WorldSession const* session)
@@ -275,7 +279,7 @@ namespace
                 return;
             PollTimer = 0;
             PruneWhispers();
-            PruneRequestLimits();
+            PruneLimits();
             RealIdFriends::PollPresence();
         }
     };

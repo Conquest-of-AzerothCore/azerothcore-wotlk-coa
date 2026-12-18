@@ -22,12 +22,13 @@ namespace RealId
     enum Result : std::uint8_t
     {
         INVITE_SENT = 0, INVALID_TARGET = 1, THROTTLED = 2, FRIEND_LIMIT = 3,
-        WHISPER_OFFLINE = 4, WHISPER_SENDER_HIDDEN = 5, MUTED = 6
+        WHISPER_OFFLINE = 4, WHISPER_SENDER_HIDDEN = 5, MUTED = 6, FILTERED = 7
     };
 
     constexpr std::uint32_t FriendLimit = 100, InvitesPerHour = 10, PendingIncomingLimit = 50,
         InviteExpirySeconds = 30 * 24 * 3600, NoteMaxChars = 127, WhisperMaxChars = 255;
     constexpr std::uint32_t RequestBurst = 16, RequestRefillPerSecond = 4;
+    constexpr std::uint64_t HelloCooldownMs = 5000;
 
     std::string TruncateUtf8(std::string const& text, std::size_t maxChars);
 
@@ -102,6 +103,17 @@ namespace RealId
     private:
         struct Bucket { std::uint64_t milliTokens, lastMs; };
         std::map<std::uint32_t, Bucket> m_buckets;
+    };
+
+    class HelloCooldown
+    {
+    public:
+        bool Allow(std::uint32_t account, std::uint64_t nowMs);
+        void Prune(std::uint64_t nowMs);
+        std::size_t Tracked() const { return m_last.size(); }
+
+    private:
+        std::map<std::uint32_t, std::uint64_t> m_last;
     };
 
     Result SenderResult(std::optional<InviteTarget> const& target, bool throttleAllowed, std::uint32_t senderFriendCount);

@@ -185,5 +185,21 @@ int main()
         assert(!r.Allow(1, 10000));
         assert(!r.Allow(1, 5000));
     }
+    {
+        static_assert(FILTERED == 7);
+        assert(EncodeResult(FILTERED) == Bytes{7});
+        static_assert(HelloCooldownMs == 5000);
+        HelloCooldown h;
+        assert(h.Allow(1, 1000));
+        assert(!h.Allow(1, 1000) && !h.Allow(1, 5999));
+        assert(h.Allow(2, 1000));
+        assert(h.Allow(1, 6000) && !h.Allow(1, 6001));
+        assert(!h.Allow(1, 500));
+        h.Prune(10999);
+        assert(h.Tracked() == 1);
+        h.Prune(11000);
+        assert(h.Tracked() == 0);
+        assert(h.Allow(1, 11000));
+    }
     return 0;
 }
