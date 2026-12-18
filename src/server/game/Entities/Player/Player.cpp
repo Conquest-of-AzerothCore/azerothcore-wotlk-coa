@@ -11658,6 +11658,7 @@ void Player::InitDataForForm(bool reapplyMods)
     else
         SetRegularAttackTime();
 
+    Powers const previousPower = getPowerType();
     switch (form)
     {
         case FORM_GHOUL:
@@ -11696,6 +11697,9 @@ void Player::InitDataForForm(bool reapplyMods)
                 break;
             }
     }
+
+    if (getPowerType() != previousPower)
+        UpdateMaxPower(getPowerType());
 
     // update auras at form change, ignore this at mods reapply (.reset stats/etc) when form not change.
     if (!reapplyMods)

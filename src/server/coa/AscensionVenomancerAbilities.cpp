@@ -57,7 +57,8 @@ class venomancer_spells : public AllSpellScript
 public:
     venomancer_spells() : AllSpellScript("venomancer_spells",
         {ALLSPELLHOOK_ON_SPELL_CHECK_CAST,ALLSPELLHOOK_ON_BEFORE_EFFECTS,ALLSPELLHOOK_ON_CAST,
-         ALLSPELLHOOK_ON_CALCULATED_TARGET,ALLSPELLHOOK_ON_CRIT_CHANCE,ALLSPELLHOOK_ON_HIT_RESULT}) { }
+         ALLSPELLHOOK_ON_CALCULATED_TARGET,ALLSPELLHOOK_ON_CRIT_CHANCE,ALLSPELLHOOK_ON_HIT_RESULT,
+         ALLSPELLHOOK_ON_SUCCESSFUL_INTERRUPT}) { }
     void OnSpellCheckCast(Spell* spell, bool, SpellCastResult& result) override
     {
         Player* player = Owner(spell->GetCaster());
@@ -171,7 +172,7 @@ public:
         Player* player = Owner(caster);
         if (!player || caster != player)
             return;
-        if (Venom(info) && Chance(player,500230))
+        if (Venom(info) && player->CanReceivePowerFromSpell(POWER_ENERGY) && Chance(player,500230))
             player->EnergizeBySpell(player,525041,5,POWER_ENERGY);
         if (spell->IsTriggered())
             return;
@@ -279,6 +280,12 @@ public:
         }
         if (info->Id == 805097 && spell->GetScriptValue(805097))
             ApplyVenoms(player,target);
+    }
+    void OnSpellSuccessfulInterrupt(Spell* spell, Unit*) override
+    {
+        Player* player = Owner(spell->GetCaster());
+        if (player && player == spell->GetCaster() && player->HasAura(706027))
+            Cast(player,player,707393);
     }
 };
 void InterruptPulledCast(Unit* target)

@@ -1350,6 +1350,9 @@ uint32 Unit::DealDamage(Unit* attacker, Unit* victim, uint32 damage, CleanDamage
                 break;
         }
     }
+    else if (attacker && damagetype == SPELL_DIRECT_DAMAGE && spellProto && spellProto->Id == 75 &&
+             attacker != victim && attacker->HasActivePowerType(POWER_RAGE))
+        attacker->RewardRage(rage_damage, 0, true);
 
     if (!damage)
     {
@@ -7984,7 +7987,7 @@ void Unit::ProcSkillsAndAuras(Unit* actor, Unit* victim, uint32 procAttacker, ui
         }
         else if (healInfo && healInfo->GetHeal())
             spellTypeMask = PROC_SPELL_TYPE_HEAL;
-        else if (damageInfo && (damageInfo->GetDamage() || damageInfo->GetAbsorb()))
+        else if (damageInfo && (damageInfo->GetDamage() || damageInfo->GetAbsorb() || damageInfo->GetBlock()))
             spellTypeMask = PROC_SPELL_TYPE_DAMAGE;
         else if (procSpellInfo)
             spellTypeMask = PROC_SPELL_TYPE_NO_DMG_HEAL;

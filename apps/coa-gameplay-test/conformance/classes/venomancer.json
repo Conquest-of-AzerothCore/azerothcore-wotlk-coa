@@ -771,6 +771,13 @@
         "action": "cast",
         "spell": 805895
       },
+      "attempt_auras": [
+        {
+          "spell": 800841,
+          "stacks": 1,
+          "source": "Spider Form held before every venom cast: the clause's condition (Bile Eruption generates Energy, so the server rolls it only while the caster can receive Energy, AscensionVenomancerAbilities.cpp OnSpellCast; Spider Form is the Venomancer's Energy form), not its subject."
+        }
+      ],
       "trial_casts": true,
       "trigger_text": "Triggering a Venom",
       "event_metric": "spell_energize_count",

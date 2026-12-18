@@ -4441,11 +4441,11 @@ public:
 
     void CheckCast(Spell* spell, SpellCastResult& result) const
     {
-        if (!spell || spell->IsTriggered() || result != SPELL_CAST_OK)
+        if (!spell || result != SPELL_CAST_OK)
             return;
 
         Player* player = spell->GetCaster()->ToPlayer();
-        if (!player)
+        if (!player || (spell->IsTriggered() && !IsStormbringerCastWhileCasting(player, spell)))
             return;
 
         SpellInfo const* spellInfo = spell->GetSpellInfo();
@@ -4569,6 +4569,9 @@ public:
                 player->RemoveAurasDueToSpell(rule.ResourceSpellId);
                 ExtendUnshackleOnStaticDepleted(player, rule);
             }
+            else if (rule.ClassId == CLASS_STORMBRINGER && rule.ResourceSpellId == SPELL_STORMBRINGER_STATIC &&
+                     rule.Amount > 0)
+                ExtendUnshackleOnStaticDepleted(player, rule);
             break;
         }
 
@@ -4589,11 +4592,12 @@ public:
     void OnSpellHitResult(Spell* spell, Unit* target, uint8 missInfo,
         uint32 damage, bool critical) const
     {
-        if (!spell || spell->IsTriggered() || !target)
+        if (!spell || !target)
             return;
 
         Player* player = spell->GetCaster()->ToPlayer();
-        if (!player || !IsAscensionCustomClass(player))
+        if (!player || !IsAscensionCustomClass(player) ||
+            (spell->IsTriggered() && !IsStormbringerCastWhileCasting(player, spell)))
             return;
 
         bool successful = missInfo == SPELL_MISS_NONE;

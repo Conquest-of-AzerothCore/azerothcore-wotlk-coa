@@ -22663,13 +22663,13 @@
       "target": "dummy",
       "dummy_distance": 17.5,
       "disable_regeneration": true,
-      "metric": "power",
+      "metric": "spell_energize_count",
       "fields": {
-        "power": 1
+        "spell": 521239
       },
       "wait_ms": 15000,
       "expire_ms": 3000,
-      "observe_source": "Auto Shot 75 is cast at the dummy at 17.5 yd in both phases and left to repeat for 15000 ms (about eight shots at the hasted 2100 ms / 1.15 ranged speed); the caster's Rage is set to 0 before each phase (phase_power) and read before the cast and after the wait. Control (before, 92093 not learned): 0 Rage. After 92093 learned: at least 1 Rage. The tooltip states no amount. Per-shot miss chance measured at 0 of 271 shots (upper bound 3.34% at 99.99%), so the residual failure probability is at most 4.5e-11 per run.",
+      "observe_source": "Auto Shot 75 is cast at the dummy at 17.5 yd in both phases and left to repeat for 15000 ms (about eight shots at the hasted 2100 ms / 1.15 ranged speed); the count of Energize Rage 521239 (Spell.dbc: Effect[0] SPELL_EFFECT_ENERGIZE Rage, BasePoints 19 + DieSides 79, Rank \"Houndmaster ONLY\") cast on the caster is read before the cast and after the wait. Every Witch Hunter Auto Shot pays damage-based Rage through Unit::DealDamage (RewardRage with weapon speed factor 0), so the power reading no longer isolates Deadeye; its own Rage is the 521239 energize per shot (aura_ascension_witch_hunter_event, case 92093). Control (before, 92093 not learned): 0 energizes. After 92093 learned: at least 1. Reference search 2026-12-18: coa-history 521239: 1428 SPELL_ENERGIZE events across 9 logs (2..9 Rage, mean 5.0). Per-shot miss chance measured at 0 of 271 shots (upper bound 3.34% at 99.99%), so the residual failure probability is at most 4.5e-11 per run.",
       "cast_power": 0,
       "phase_power": [
         1,

@@ -1,0 +1,565 @@
+{
+  "schema": 1,
+  "name": "Venomancer Beetle Form Rage, Bile Eruption Energy gate and Venomancy Expert interrupt gain",
+  "contract": [
+    "Beetle Form 804288 (aura 231 on hits taken, triggers Rage Generation 804099 with 100) is the Rage helper the",
+    "server must hold while the Venomancer is in Beetle Form 803183; live logs record 804099 energizes. Arm 1: in",
+    "Beetle Form the helper is present and each hit taken from a striker's Light of the Naaru 41394 (cast without trigger flags, so it can proc) energizes 100",
+    "internal Rage. Before the fix 804288 was never applied and no 804099 landed.",
+    "Arm 2: Bile Eruption 500230 'Triggering a Venom now has a 25% chance to generate you 5 Energy': outside an",
+    "Energy form the caster cannot receive Energy, so 16 Debilitating Venom 805895 casts give no 525041 energize",
+    "(the old roll had a 0.75^16 = 1% chance of none).",
+    "Arm 3: Venomancy Expert 706027 Effect[1] triggers 707393 (15 Rage and 15 Energy) on a successful interrupt; its",
+    "DBC proc is dummied, so the server casts it from the interrupt hook. Nullifying Toxin 805096 interrupts the",
+    "dummy's Evocation 12051 channel and 707393 is cast once. Before the fix it never was."
+  ],
+  "timeout_ms": 120000,
+  "players": [
+    {
+      "id": "caster",
+      "race": 1,
+      "class": 29,
+      "level": 60,
+      "spell_hit_rating": 10000,
+      "melee_hit_rating": 10000,
+      "expertise_rating": 10000,
+      "allow_regeneration": false
+    }
+  ],
+  "creatures": [
+    {
+      "id": "striker",
+      "owner": "caster",
+      "entry": 36,
+      "level": 60,
+      "health": 1000000,
+      "distance": 3.0,
+      "reaction": 0,
+      "stationary": true,
+      "min_level_armor": true
+    },
+    {
+      "id": "dummy",
+      "owner": "caster",
+      "entry": 36,
+      "level": 60,
+      "health": 50000000,
+      "distance": 3,
+      "stationary": true,
+      "min_level_armor": true
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "label": "Let spawn AI settle",
+      "ms": 5000
+    },
+    {
+      "action": "add_item",
+      "actor": "caster",
+      "item": 2533
+    },
+    {
+      "action": "equip",
+      "actor": "caster",
+      "item": 2533,
+      "slot": 15
+    },
+    {
+      "action": "set_health",
+      "actor": "caster",
+      "value": 10000,
+      "maximum": 10000
+    },
+    {
+      "action": "set_aura",
+      "label": "Arm 1: Beetle Form",
+      "actor": "caster",
+      "spell": 803183,
+      "stacks": 1
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Beetle Form holds its Rage helper 804288",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 804288,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "set_power",
+      "actor": "caster",
+      "power": 1,
+      "value": 0
+    },
+    {
+      "action": "set_health",
+      "actor": "caster",
+      "value": 10000,
+      "maximum": 10000
+    },
+    {
+      "action": "cast",
+      "actor": "striker",
+      "spell": 41394,
+      "target": "caster",
+      "triggered": false
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_health",
+      "actor": "caster",
+      "value": 10000,
+      "maximum": 10000
+    },
+    {
+      "action": "cast",
+      "actor": "striker",
+      "spell": 41394,
+      "target": "caster",
+      "triggered": false
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_health",
+      "actor": "caster",
+      "value": 10000,
+      "maximum": 10000
+    },
+    {
+      "action": "cast",
+      "actor": "striker",
+      "spell": 41394,
+      "target": "caster",
+      "triggered": false
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "set_health",
+      "actor": "caster",
+      "value": 10000,
+      "maximum": 10000
+    },
+    {
+      "action": "cast",
+      "actor": "striker",
+      "spell": 41394,
+      "target": "caster",
+      "triggered": false
+    },
+    {
+      "action": "wait",
+      "ms": 1500
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: hits taken in Beetle Form generate Rage 804099",
+      "actor": "caster",
+      "metric": "spell_energize_count",
+      "spell": 804099,
+      "power": 1,
+      "min": 1
+    },
+    {
+      "action": "snapshot",
+      "actor": "caster",
+      "metric": "spell_energize_count",
+      "spell": 804099,
+      "power": 1,
+      "save_as": "beetle_gains"
+    },
+    {
+      "action": "assert",
+      "label": "Each hit taken generates 10 Rage (100 internal)",
+      "actor": "caster",
+      "metric": "spell_energize_total",
+      "spell": 804099,
+      "power": 1,
+      "ratio_to": "beetle_gains",
+      "min": 100,
+      "max": 100
+    },
+    {
+      "action": "set_aura",
+      "label": "Leave Beetle Form",
+      "actor": "caster",
+      "spell": 803183,
+      "stacks": 0
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Beetle Form is gone",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 803183,
+      "equals": 0,
+      "within_ms": 1000
+    },
+    {
+      "action": "learn",
+      "label": "Arm 2: Bile Eruption outside the Energy form",
+      "actor": "caster",
+      "spell": 500230
+    },
+    {
+      "action": "learn",
+      "actor": "caster",
+      "spell": 805895
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 805895
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 805895,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 805895
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 805895,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 805895
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 805895,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 805895
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 805895,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 805895
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 805895,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 805895
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 805895,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 805895
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 805895,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 805895
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 805895,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 805895
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 805895,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 805895
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 805895,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 805895
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 805895,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 805895
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 805895,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 805895
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 805895,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 805895
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 805895,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 805895
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 805895,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 805895
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 805895,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the venoms were cast",
+      "actor": "caster",
+      "metric": "spell_cast_count",
+      "spell": 805895,
+      "min": 12
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Bile Eruption grants no Energy outside an Energy form",
+      "actor": "caster",
+      "metric": "spell_energize_count",
+      "spell": 525041,
+      "equals": 0
+    },
+    {
+      "action": "learn",
+      "label": "Arm 3: Venomancy Expert on a successful interrupt",
+      "actor": "caster",
+      "spell": 706027
+    },
+    {
+      "action": "learn",
+      "actor": "caster",
+      "spell": 805096
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Venomancy Expert is active",
+      "actor": "caster",
+      "metric": "aura",
+      "spell": 706027,
+      "equals": 1,
+      "within_ms": 1000
+    },
+    {
+      "action": "set_aura",
+      "actor": "caster",
+      "spell": 803184,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "dummy",
+      "spell": 12051
+    },
+    {
+      "action": "wait",
+      "label": "Let the channel start",
+      "ms": 300
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: the dummy channels",
+      "actor": "dummy",
+      "metric": "casting",
+      "equals": 1
+    },
+    {
+      "action": "reset_cooldown",
+      "actor": "caster",
+      "spell": 805096
+    },
+    {
+      "action": "cast",
+      "actor": "caster",
+      "spell": 805096,
+      "target": "dummy",
+      "ignore_gcd": true
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Nullifying Toxin interrupts the channel",
+      "actor": "dummy",
+      "metric": "casting",
+      "equals": 0,
+      "within_ms": 1000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the interrupt triggers Venomancy Expert 707393",
+      "actor": "caster",
+      "metric": "spell_cast_count",
+      "spell": 707393,
+      "equals": 1,
+      "within_ms": 1000
+    }
+  ]
+}

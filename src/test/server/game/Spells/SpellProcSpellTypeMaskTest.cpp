@@ -57,7 +57,7 @@ protected:
         }
         else if (healInfo && healInfo->GetHeal())
             spellTypeMask = PROC_SPELL_TYPE_HEAL;
-        else if (damageInfo && damageInfo->GetDamage())
+        else if (damageInfo && (damageInfo->GetDamage() || damageInfo->GetAbsorb() || damageInfo->GetBlock()))
             spellTypeMask = PROC_SPELL_TYPE_DAMAGE;
         else if (hasSpellInfo)
             spellTypeMask = PROC_SPELL_TYPE_NO_DMG_HEAL;
@@ -92,6 +92,20 @@ TEST_F(SpellProcSpellTypeMaskTest, HitPhase_WithDamage_UsesDamageType)
 {
     auto* spellInfo = CreateSpellInfo(12345, 15, 0);
     DamageInfo damageInfo(nullptr, nullptr, 100, spellInfo, SPELL_SCHOOL_MASK_FROST, SPELL_DIRECT_DAMAGE);
+
+    uint32 result = CalculateSpellTypeMask(PROC_SPELL_PHASE_HIT, &damageInfo, nullptr, true);
+    EXPECT_EQ(result, PROC_SPELL_TYPE_DAMAGE);
+}
+
+TEST_F(SpellProcSpellTypeMaskTest, HitPhase_FullyBlockedDamage_UsesDamageType)
+{
+    // A physical spell whose whole damage was blocked still counts as damage,
+    // so "taking or blocking physical damage" procs (Recuperation 801121) fire.
+    auto* spellInfo = CreateSpellInfo(12345, 15, 0);
+    DamageInfo damageInfo(nullptr, nullptr, 100, spellInfo, SPELL_SCHOOL_MASK_NORMAL, SPELL_DIRECT_DAMAGE);
+    damageInfo.BlockDamage(100);
+    ASSERT_EQ(damageInfo.GetDamage(), 0u);
+    ASSERT_EQ(damageInfo.GetBlock(), 100u);
 
     uint32 result = CalculateSpellTypeMask(PROC_SPELL_PHASE_HIT, &damageInfo, nullptr, true);
     EXPECT_EQ(result, PROC_SPELL_TYPE_DAMAGE);
