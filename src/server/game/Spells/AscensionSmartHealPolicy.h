@@ -225,18 +225,44 @@ std::size_t SelectOrderedIndices(std::span<Candidate const> candidates, std::siz
             std::swap(outIndices[i], outIndices[pick]);
         }
 
-        std::stable_sort(outIndices.data(), outIndices.data() + count,
-            [&candidates](std::size_t left, std::size_t right)
+        struct RankedIndex
+        {
+            std::size_t Index = 0;
+            std::size_t Rank = 0;
+        };
+
+        std::array<RankedIndex, InlineCapacity> inlineRanked{};
+        std::vector<RankedIndex> heapRanked;
+        RankedIndex* ranked = inlineRanked.data();
+        if (count > InlineCapacity)
+        {
+            heapRanked.resize(count);
+            ranked = heapRanked.data();
+        }
+
+        for (std::size_t i = 0; i < count; ++i)
+            ranked[i] = { outIndices[i], i };
+
+        std::sort(ranked, ranked + count,
+            [&candidates](RankedIndex const& left, RankedIndex const& right)
             {
-                Tier const leftTier = candidates[left].Bucket;
-                Tier const rightTier = candidates[right].Bucket;
+                Tier const leftTier = candidates[left.Index].Bucket;
+                Tier const rightTier = candidates[right.Index].Bucket;
                 if (leftTier != rightTier)
                     return static_cast<std::uint8_t>(leftTier) < static_cast<std::uint8_t>(rightTier);
-                if (!IsInjuredTier(leftTier))
-                    return false;
-                return CompareHealthRatio(candidates[left].Health, candidates[left].MaxHealth,
-                    candidates[right].Health, candidates[right].MaxHealth) < 0;
+                if (IsInjuredTier(leftTier))
+                {
+                    int const cmp = CompareHealthRatio(
+                        candidates[left.Index].Health, candidates[left.Index].MaxHealth,
+                        candidates[right.Index].Health, candidates[right.Index].MaxHealth);
+                    if (cmp != 0)
+                        return cmp < 0;
+                }
+                return left.Rank < right.Rank;
             });
+
+        for (std::size_t i = 0; i < count; ++i)
+            outIndices[i] = ranked[i].Index;
         return count;
     }
 

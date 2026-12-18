@@ -1332,7 +1332,8 @@ void Spell::SelectImplicitConeTargets(SpellEffIndex effIndex, SpellImplicitTarge
             // Other special target selection goes here
             if (uint32 maxTargets = m_spellValue->MaxAffectedTargets)
             {
-                int32 adjusted = int32(maxTargets) + m_caster->GetTotalAuraModifierByAffectMask(SPELL_AURA_MOD_MAX_AFFECTED_TARGETS, m_spellInfo);
+                int32 adjusted = int32(maxTargets) +
+                    m_caster->GetTotalAuraModifierByAffectMask(SPELL_AURA_MOD_MAX_AFFECTED_TARGETS, m_spellInfo);
                 maxTargets = adjusted > 0 ? uint32(adjusted) : 0u;
                 if (Player* modOwner = m_caster->GetSpellModOwner())
                     modOwner->ApplySpellMod(m_spellInfo->Id, SPELLMOD_MAX_TARGETS, maxTargets, this);
@@ -1452,7 +1453,8 @@ void Spell::SelectImplicitAreaTargets(SpellEffIndex effIndex, SpellImplicitTarge
         // Other special target selection goes here
         if (uint32 maxTargets = m_spellValue->MaxAffectedTargets)
         {
-            int32 adjusted = int32(maxTargets) + m_caster->GetTotalAuraModifierByAffectMask(SPELL_AURA_MOD_MAX_AFFECTED_TARGETS, m_spellInfo);
+            int32 adjusted = int32(maxTargets) +
+                m_caster->GetTotalAuraModifierByAffectMask(SPELL_AURA_MOD_MAX_AFFECTED_TARGETS, m_spellInfo);
             maxTargets = adjusted > 0 ? uint32(adjusted) : 0u;
             if (Player* modOwner = m_caster->GetSpellModOwner())
                 modOwner->ApplySpellMod(m_spellInfo->Id, SPELLMOD_MAX_TARGETS, maxTargets, this);
@@ -2341,7 +2343,9 @@ void Spell::SearchChainTargets(std::list<WorldObject*>& targets, uint32 chainTar
                     if (Unit* unit = (*itr)->ToUnit())
                     {
                         uint32 deficit = unit->GetMaxHealth() - unit->GetHealth();
-                        if (deficit > maxHPDeficit && chainSource->IsWithinDist(unit, jumpRadius) && chainSource->IsWithinLOSInMap(unit, VMAP::ModelIgnoreFlags::M2))
+                        if (deficit > maxHPDeficit &&
+                            chainSource->IsWithinDist(unit, jumpRadius) &&
+                            chainSource->IsWithinLOSInMap(unit, VMAP::ModelIgnoreFlags::M2))
                         {
                             foundItr = itr;
                             maxHPDeficit = deficit;

@@ -1,4 +1,5 @@
 /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
+#include "AscensionSmartHeal.h"
 #include "AscensionVenomancer.h"
 #include "AscensionVenomancerData.h"
 #include "Containers.h"
@@ -244,7 +245,8 @@ public:
         if (id == 706021)
         {
             Mana(player,CalculatePct(player->GetMaxPower(POWER_MANA),Amount(706022)));
-            for (Unit* ally : Allies(player,player,40))
+            for (Unit* ally : AscensionSmartHeal::CollectRaidAllies(player, player, 40, 0, false, nullptr,
+                AscensionSmartHeal::TieBreak::Deterministic, false))
                 ally->RemoveAurasDueToSpell(806454,player->GetGUID());
         }
         if (id == 800841 || id == 803183 || id == 804980 || id == 800912)

@@ -3,13 +3,24 @@
 #include <array>
 #include <gtest/gtest.h>
 #include <numeric>
-#include <random>
 #include <vector>
 
 using namespace AscensionSmartHeal;
 
 namespace
 {
+std::uint32_t NextSplitMix32(std::uint64_t& state, std::uint32_t bound)
+{
+    if (bound <= 1)
+        return 0;
+    state += 0x9E3779B97F4A7C15ULL;
+    std::uint64_t z = state;
+    z = (z ^ (z >> 30)) * 0xBF58476D1CE4E5B9ULL;
+    z = (z ^ (z >> 27)) * 0x94D049BB133111EBULL;
+    z ^= (z >> 31);
+    return static_cast<std::uint32_t>(z % bound);
+}
+
 std::size_t ZeroRngCalls(std::uint32_t)
 {
     ADD_FAILURE() << "Unexpected RNG call";
@@ -19,12 +30,12 @@ std::size_t ZeroRngCalls(std::uint32_t)
 std::vector<std::size_t> RunTop(std::vector<Candidate> const& candidates, std::size_t limit, TieBreak tieBreak,
     std::uint32_t seed = 42, std::size_t* rngCalls = nullptr)
 {
-    std::mt19937 rng(seed);
+    std::uint64_t state = seed;
     auto nextRand = [&](std::uint32_t bound) -> std::uint32_t
     {
         if (rngCalls)
             ++(*rngCalls);
-        return std::uniform_int_distribution<std::uint32_t>(0, bound - 1)(rng);
+        return bound > 1 ? NextSplitMix32(state, bound) : 0;
     };
 
     std::vector<std::size_t> out(std::min(limit, candidates.size()));
@@ -207,4 +218,78 @@ TEST(SmartHealPolicyTest, HandlesHeapFallbackAboveInlineCapacity)
     ASSERT_EQ(written, 8u);
     for (std::size_t i = 0; i < 8; ++i)
         EXPECT_EQ(out[i], 190u + i);
+}
+
+TEST(SmartHealPolicyTest, SelectOrderedRandomTieBreakPreservesOrderAndShufflesTies)
+{
+    std::vector<Candidate> mixed =
+    {
+        { 100, 100, 1, Tier::FullHealthPlayer },
+        { 100, 100, 2, Tier::FullHealthPlayer },
+        { 40, 100, 3, Tier::InjuredPlayer },
+        { 40, 100, 4, Tier::InjuredPlayer },
+        { 40, 100, 5, Tier::InjuredPlayer },
+        { 10, 100, 6, Tier::InjuredPlayer },
+        { 20, 100, 7, Tier::InjuredPetOrGuardian }
+    };
+
+    std::array<int, 3> firstTiedSlotHits{};
+    std::array<int, 2> fullHpSlotHits{};
+    for (std::uint32_t seed = 1; seed <= 40; ++seed)
+    {
+        std::uint64_t state = seed;
+        auto nextRand = [&](std::uint32_t bound) -> std::uint32_t
+        {
+            return bound > 1 ? NextSplitMix32(state, bound) : 0;
+        };
+
+        std::array<std::size_t, 7> out{};
+        std::size_t const written = SelectOrderedIndices(mixed, 0, TieBreak::Random, nextRand, out);
+        ASSERT_EQ(written, 7u);
+        EXPECT_EQ(out[0], 5u);
+        for (std::size_t i = 1; i <= 3; ++i)
+        {
+            ASSERT_GE(out[i], 2u);
+            ASSERT_LE(out[i], 4u);
+        }
+        EXPECT_EQ(out[4], 6u);
+        EXPECT_TRUE((out[5] == 0u && out[6] == 1u) || (out[5] == 1u && out[6] == 0u));
+        ++firstTiedSlotHits[out[1] - 2u];
+        ++fullHpSlotHits[out[5]];
+    }
+
+    for (int count : firstTiedSlotHits)
+        EXPECT_GT(count, 0);
+    for (int count : fullHpSlotHits)
+        EXPECT_GT(count, 0);
+
+    std::vector<Candidate> large;
+    large.reserve(140);
+    for (std::uint32_t i = 0; i < 60; ++i)
+        large.push_back({ 100, 100, i + 1, Tier::FullHealthPlayer });
+    for (std::uint32_t i = 0; i < 40; ++i)
+        large.push_back({ 50, 100, 100 + i, Tier::InjuredPlayer });
+    for (std::uint32_t i = 0; i < 40; ++i)
+        large.push_back({ 20, 100, 200 + i, Tier::InjuredPlayer });
+
+    std::uint64_t largeState = 99;
+    std::array<std::size_t, 140> largeOut{};
+    std::size_t const largeWritten = SelectOrderedIndices(large, 140, TieBreak::Random,
+        [&](std::uint32_t bound) -> std::uint32_t
+        {
+            return bound > 1 ? NextSplitMix32(largeState, bound) : 0;
+        }, largeOut);
+    ASSERT_EQ(largeWritten, 140u);
+    for (std::size_t i = 0; i < 40; ++i)
+    {
+        EXPECT_GE(largeOut[i], 100u);
+        EXPECT_LT(largeOut[i], 140u);
+    }
+    for (std::size_t i = 40; i < 80; ++i)
+    {
+        EXPECT_GE(largeOut[i], 60u);
+        EXPECT_LT(largeOut[i], 100u);
+    }
+    for (std::size_t i = 80; i < 140; ++i)
+        EXPECT_LT(largeOut[i], 60u);
 }

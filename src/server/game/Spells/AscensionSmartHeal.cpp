@@ -237,7 +237,7 @@ std::list<Unit*> CollectRaidAllies(Player* player, Unit* center, float range, ui
     bool requireLos, SpellInfo const* spellInfo, TieBreak tieBreak, bool excludeTotems)
 {
     std::list<Unit*> result;
-    if (!player || !center || !center->IsInWorld() || !center->FindMap())
+    if (!player || !center || !center->IsInWorld() || !center->FindMap() || !player->IsInMap(center))
         return result;
 
     Acore::AnyUnitInObjectRangeCheck check(center, range);
@@ -252,7 +252,7 @@ std::list<Unit*> CollectRaidAllies(Player* player, Unit* center, float range, ui
 
     result.remove_if([player, center, requireLos, onlyPlayers, notPlayerControlledNpc, excludeTotems](Unit* unit)
     {
-        return !unit || !unit->IsAlive() || !center->InSamePhase(unit) ||
+        return !unit || !unit->IsAlive() || !center->InSamePhase(unit) || !player->InSamePhase(unit) ||
             (unit != player && !player->IsInRaidWith(unit)) || !player->IsFriendlyTo(unit) ||
             (excludeTotems && (unit->IsTotem() || unit->GetCreatureType() == CREATURE_TYPE_TOTEM)) ||
             (onlyPlayers && !unit->IsPlayer()) ||
