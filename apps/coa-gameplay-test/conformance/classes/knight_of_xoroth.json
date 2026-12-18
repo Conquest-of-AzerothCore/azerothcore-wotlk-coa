@@ -2587,7 +2587,7 @@
       "name": "Call: Hellfire Imp (1 imp)",
       "variant": "imp",
       "label_suffix": "imp",
-      "quote": "Beckon $805966s1 Hellfire Imp",
+      "quote": "Beckon $?s706754[${$805966s1+$706754s1}][$805966s1] Hellfire Imp",
       "target": "caster",
       "metric": "owned_creature_count",
       "fields": {

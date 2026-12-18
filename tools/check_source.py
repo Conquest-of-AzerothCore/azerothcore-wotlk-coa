@@ -180,6 +180,8 @@ CLIENT_COMPAT_PATHS = [COA_TESTS + 'client_compat/*', COA_TESTS + 'core_integrat
                        COA + 'CoASpellbook.*', COA + 'CMakeLists.txt', 'src/server/game/Server/WorldSocket.*',
                        'src/server/game/Entities/Player/*', 'src/server/shared/DataStores/*',
                        'src/common/DataStores/*', 'src/common/Define.h', 'src/common/Common.h']
+CONFORMANCE_SQL_PATHS = ['data/sql/updates/db_world/*.sql', 'data/sql/updates/pending_db_world/*.sql']
+CONFORMANCE_SQL_TABLES = re.compile(r'\b(?:coa_client_spell_description|spell_custom_attr)\b', re.IGNORECASE)
 
 
 ENGINE_FILE_RULE = (
@@ -201,11 +203,35 @@ def matches(paths, patterns):
     return any(fnmatchcase(path, pattern) for path in paths for pattern in patterns)
 
 
-def select(paths, all_checks=False, mechanic_sources=()):
+def select(paths, all_checks=False, mechanic_sources=(), conformance_sources=()):
     full = all_checks or bool(set(paths) & CONTROL_FILES)
     selected = [key for key, suite in SUITES.items() if full or matches(paths, suite['paths'])
-                or (key == 'mechanics' and set(paths) & set(mechanic_sources))]
+                or (key == 'mechanics' and set(paths) & set(mechanic_sources))
+                or (key == 'conformance' and set(paths) & set(conformance_sources))]
     return {'checks': selected, 'client_compat': full or matches(paths, CLIENT_COMPAT_PATHS)}
+
+
+def conformance_sql_sources(paths, base='HEAD', root=ROOT):
+    root = Path(root)
+    matched = set()
+    for path in paths:
+        if not any(fnmatchcase(path, pattern) for pattern in CONFORMANCE_SQL_PATHS):
+            continue
+        candidate = root / path
+        if candidate.is_file():
+            text = candidate.read_text(encoding='utf-8', errors='replace')
+            if CONFORMANCE_SQL_TABLES.search(text):
+                matched.add(path)
+                continue
+        try:
+            result = subprocess.run(['git', 'show', f'{base}:{path}'], cwd=root, capture_output=True, text=True,
+                                    check=False)
+            base_text = result.stdout if result.returncode == 0 else ''
+        except OSError:
+            base_text = ''
+        if CONFORMANCE_SQL_TABLES.search(base_text):
+            matched.add(path)
+    return matched
 
 
 def reviewed_sources(root=ROOT):
@@ -399,7 +425,7 @@ def main(argv=None):
     args = parser.parse_args(argv)
     try:
         paths = changed_paths(args.base)
-        selection = select(paths, args.all, reviewed_sources())
+        selection = select(paths, args.all, reviewed_sources(), conformance_sql_sources(paths, args.base))
         commands = commands_for(selection, args.base, args.all, args.allow_historical_sql)
         result = {'schema': 1, 'scope': 'source checks only; gameplay scenarios and compilation are not executed',
                   'base': args.base, 'changed_files': len(paths), 'selected_suites': selection['checks'],

@@ -2334,21 +2334,25 @@
       ],
       "metric": "aura_stacks",
       "fields": {
-        "spell": 567559
+        "spell": 567573
       },
       "before_expected": 0,
       "expected": 1,
-      "observe_source": "92098 learned: one Shock 504634 cast at the dummy leaves one stack of Conductive 567559 (StackAmount 10, DurationIndex 9); without 92098 the cast leaves none."
+      "observe_source": "92098 learned: one Shock 504634 cast at the dummy triggers carrier 567559 -> damage aura Conductive 567573 (StackAmount 10, DurationIndex 9), leaving one stack of 567573; without 92098 the cast leaves none."
     },
     {
       "kind": "metric_delta",
       "spell": 92098,
-      "name": "Conductive (stacks at most 10 times, 9 stacks plus one cast)",
+      "name": "Conductive (stacks at most 10 times, 9 stacks plus two Shock casts)",
       "variant": "stack_cap",
       "label_suffix": "stack_cap",
-      "quote": "now grants Conductive for",
+      "quote": "stacking up to $567573u times",
       "trigger_spell": 504634,
       "gate_spell": 92098,
+      "setup_casts": [
+        504634
+      ],
+      "setup_wait_ms": 2300,
       "target": "dummy",
       "measure_actor": "caster",
       "dummy_distance": 8,
@@ -2367,7 +2371,7 @@
       ],
       "after_auras": [
         [
-          567559,
+          567573,
           9,
           "caster",
           "caster"
@@ -2375,11 +2379,11 @@
       ],
       "metric": "aura_stacks",
       "fields": {
-        "spell": 567559
+        "spell": 567573
       },
       "before_expected": 0,
       "expected": 10,
-      "observe_source": "Conductive set to its cap 10 on the dummy (precondition fixture), then one real Shock cast with 92098 learned: the stacks stay 10 (cap of $567559u)."
+      "observe_source": "Conductive 567573 set to 9 stacks on the caster (precondition fixture), then two real Shock 504634 casts (setup + trigger) with 92098 learned: the first raises 567573 to 10 and the second stays capped at 10 ($567573u)."
     },
     {
       "kind": "metric_delta",
@@ -2387,7 +2391,7 @@
       "name": "Conductive (Torrential Wrath triggers Conduction on a Conductive enemy)",
       "variant": "wrath_conduction",
       "label_suffix": "wrath_conduction",
-      "quote": "Torrential Wrath triggers Conduction while an enemy has Conductive active.",
+      "quote": "Torrential Wrath and Deluge trigger Conduction and consume all Conductive damage stacks.",
       "trigger_spell": 503359,
       "gate_spell": 92098,
       "target": "dummy",
@@ -2428,6 +2432,178 @@
       "before_expected": 0,
       "expected": 1,
       "observe_source": "Torrential Wrath 503359 at the dummy: no Conduction 567560 hit without 92098 and without Conductive; with 92098 learned and Conductive 567559 held by the dummy, one Conduction hit."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 92098,
+      "name": "Conductive (Deluge hit scales +30% per stack with five real Conductive stacks)",
+      "variant": "deluge_stacks",
+      "label_suffix": "deluge_stacks",
+      "quote": "and increasing Conduction and Deluge damage by $567573s1% per stack.",
+      "trigger_spell": 807716,
+      "gate_spell": 92098,
+      "setup_casts": [
+        504634,
+        504634,
+        504634,
+        504634,
+        504634
+      ],
+      "setup_wait_ms": 2300,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "cast_in_before": true,
+      "tolerance": 0.075,
+      "void_on_cast_failure": true,
+      "expire_ms": 500,
+      "wait_ms": 900,
+      "player_spell_power": 20000,
+      "phase_auras": [
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          707050,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          16255,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "phase_aura_amounts": [
+        [
+          16255,
+          0,
+          -100
+        ]
+      ],
+      "metric": "spell_damage_total",
+      "fields": {
+        "spell": 807716,
+        "target": "dummy",
+        "critical": false
+      },
+      "before_expected": 1,
+      "expected_ratio": 3.5,
+      "expected": 3.5,
+      "observe_source": "Conductive 92098 learned between phases: both phases cast five real Shock 504634 casts then Deluge 807716 at the dummy with spell_power 20000 (Deluge scales at 0.30 SP in AscensionStormbringerWaterSpellPower.cpp, shrinking its 381..416 base roll to +-0.27%) and crits off (16255 -100%). Without 92098 Deluge reads H0 (0 stacks); with 92098 the five Shocks build five real stacks of 567573 (+30% per stack on EffectSpellClassMask[1]=0x8000 Deluge), so cumulative spell_damage_total reads H0 + 2.5*H0 = 3.5*H0 (band 0.075)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 92098,
+      "name": "Conductive (Torrential Wrath consumes all Conductive damage stacks)",
+      "variant": "wrath_consumes",
+      "label_suffix": "wrath_consumes",
+      "quote": "Torrential Wrath and Deluge trigger Conduction and consume all Conductive damage stacks.",
+      "trigger_spell": 503359,
+      "gate_spell": 92098,
+      "learn": [
+        92098
+      ],
+      "setup_casts": [
+        504634,
+        504634
+      ],
+      "setup_in_before": true,
+      "setup_wait_ms": 2300,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "cast_in_before": false,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "wait_ms": 4500,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 567573
+      },
+      "before_expected": 2,
+      "expected": 0,
+      "observe_source": "Conductive 92098 known throughout: two real Shock 504634 setup casts in the uncast before phase build 2 real stacks of 567573 (via 567559); in the after phase two more Shocks bring stacks to 4 and Torrential Wrath 503359 hits the dummy, proccing 567577 from 567559 (rev_20261217_01_stormbringer_maelstrom_procs.sql) and removing all stacks of 567573 (reads 0)."
+    },
+    {
+      "kind": "metric_delta",
+      "spell": 92098,
+      "name": "Conductive (Deluge consumes all Conductive damage stacks)",
+      "variant": "deluge_consumes",
+      "label_suffix": "deluge_consumes",
+      "quote": "Torrential Wrath and Deluge trigger Conduction and consume all Conductive damage stacks.",
+      "trigger_spell": 807716,
+      "gate_spell": 92098,
+      "learn": [
+        92098
+      ],
+      "setup_casts": [
+        504634,
+        504634
+      ],
+      "setup_in_before": true,
+      "setup_wait_ms": 2300,
+      "target": "dummy",
+      "measure_actor": "caster",
+      "dummy_distance": 8,
+      "cast_in_before": false,
+      "tolerance": 0,
+      "void_on_cast_failure": true,
+      "wait_ms": 900,
+      "expire_ms": 500,
+      "phase_auras": [
+        [
+          803102,
+          100,
+          "caster",
+          "caster"
+        ],
+        [
+          823764,
+          1,
+          "caster",
+          "caster"
+        ],
+        [
+          707050,
+          1,
+          "caster",
+          "caster"
+        ]
+      ],
+      "metric": "aura_stacks",
+      "fields": {
+        "spell": 567573
+      },
+      "before_expected": 2,
+      "expected": 0,
+      "observe_source": "Conductive 92098 known throughout: two real Shock 504634 setup casts in the uncast before phase build 2 real stacks of 567573 (via 567559); in the after phase two more Shocks bring stacks to 4 and Deluge 807716 hits the dummy, proccing 567577 from 567559 (rev_20261217_01_stormbringer_maelstrom_procs.sql) and removing all stacks of 567573 (reads 0)."
     },
     {
       "kind": "metric_delta",
