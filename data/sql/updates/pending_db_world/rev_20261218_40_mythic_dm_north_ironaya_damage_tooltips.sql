@@ -1,0 +1,10 @@
+UPDATE `spell_dbc` SET `Description_Lang_enUS` = 'Charges the target with titan energy. After 4 sec it detonates for 8302 Arcane damage, split between all enemies within 6 yards.' WHERE `ID` = 9985002;
+UPDATE `spell_dbc` SET `Description_Lang_enUS` = '8302 Arcane damage, split between all enemies within 6 yards.' WHERE `ID` = 9985003;
+UPDATE `spell_dbc` SET `Description_Lang_enUS` = 'Immol''thar channels for 15 sec, then his shield explodes for 5332 Shadow damage to the whole party. Arcane orbs reduce the damage.' WHERE `ID` = 9985314;
+UPDATE `spell_dbc` SET `Description_Lang_enUS` = 'Immol''thar''s shield explodes for 5332 Shadow damage to the whole party.' WHERE `ID` = 9985317;
+UPDATE `spell_dbc` SET `Description_Lang_enUS` = 'Inflicts 737 Fire damage to the whole party every second.' WHERE `ID` = 9985319;
+UPDATE `spell_dbc` SET `Description_Lang_enUS` = '737 Fire damage.' WHERE `ID` = 9985320;
+UPDATE `spell_dbc` SET `Description_Lang_enUS` = 'Mol''dar smashes the ground towards two players. A shockwave travels along each line, inflicting 2071 Physical damage to everyone it hits.' WHERE `ID` = 9985329;
+UPDATE `spell_dbc` SET `Description_Lang_enUS` = 'Fengus grabs a player and hurls them at another player. The landing inflicts 10359 damage, split between everyone within 5 yards.' WHERE `ID` = 9985350;
+UPDATE `spell_dbc` SET `Description_Lang_enUS` = '10359 damage split between everyone within 5 yards.' WHERE `ID` = 9985353;
+UPDATE `spell_dbc` SET `Description_Lang_enUS` = 'The executioner tramples the player for 6640 Physical damage.' WHERE `ID` = 9985356;
