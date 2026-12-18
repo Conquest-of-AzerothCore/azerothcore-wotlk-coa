@@ -163,6 +163,11 @@ namespace
 
     LootStoreItem* PickSpoils(Player const* player, std::vector<LootStoreItem*> const& spoils)
     {
+        std::vector<LootStoreItem*> const preferred = AscensionSpecLoot::PreferProfile(player, spoils,
+            [](LootStoreItem const* entry) { return AscensionSpecLoot::ViewOf(sObjectMgr->GetItemTemplate(entry->itemid)); });
+        if (!preferred.empty())
+            return Acore::Containers::SelectRandomContainerElement(preferred);
+
         uint32 const specMainStat = SpecMainStat(player);
         return *Acore::Containers::SelectRandomWeightedContainerElement(spoils,
             [specMainStat](LootStoreItem const* entry)

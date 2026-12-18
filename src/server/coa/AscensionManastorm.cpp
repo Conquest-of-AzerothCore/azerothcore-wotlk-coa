@@ -7,6 +7,7 @@
 #include "AscensionManastormProtocol.h"
 #include "AscensionManastormRules.h"
 #include "AscensionManastormGadgets.h"
+#include "AscensionSpecLoot.h"
 #include "AllSpellScript.h"
 #include "AllCreatureScript.h"
 #include "AllMapScript.h"
@@ -1987,6 +1988,8 @@ namespace
             {
                 return sObjectMgr->GetItemTemplate(entry->itemid)->RequiredLevel + 5 < bestLevel;
             });
+            eligible = AscensionSpecLoot::PreferSpecialization(player, eligible,
+                [](LootStoreItem const* entry) { return sObjectMgr->GetItemTemplate(entry->itemid); });
             if (!eligible.empty())
                 loot.AddItem(*eligible[urand(0, uint32(eligible.size() - 1))]);
             else
