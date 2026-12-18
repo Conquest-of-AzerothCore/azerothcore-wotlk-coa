@@ -46,8 +46,8 @@ Little endian. `str` = `u32 length` followed by that many raw bytes (no terminat
 
 | Opcode | Value | Dir | Payload |
 |---|---|---|---|
-| CMSG_HELLO | 0x5EA | C->S | client announces support; server replies `SMSG_FEATURE` then `SMSG_LIST` |
-| CMSG_INVITE | 0x5EB | C->S | request payload defined by the invite task (target account/character) |
+| CMSG_HELLO | 0x5EA | C->S | client announces support; server replies `SMSG_FEATURE` then `SMSG_LIST`. When the feature is disabled the reply is only `SMSG_FEATURE` with `enabled=0, ownAccountId=0` (no `SMSG_LIST`) |
+| CMSG_INVITE | 0x5EB | C->S | `str target`, `str note` (note max 127 chars). `target` is an email (contains `@`) or an all-digit account id |
 | CMSG_INVITE_RESPOND | 0x5EC | C->S | `u32 inviteId`, `u8 accept` |
 | CMSG_REMOVE | 0x5ED | C->S | `u32 presenceId` |
 | CMSG_SET_NOTE | 0x5EE | C->S | `u32 presenceId`, `str note` (max 127 chars) |
