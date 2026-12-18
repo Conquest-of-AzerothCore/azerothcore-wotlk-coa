@@ -12,18 +12,21 @@ When disabled: `CMSG_HELLO` is answered with `SMSG_FEATURE(enabled=0, ownAccount
 every other `CMSG_*` below is ignored.
 
 It requires the Real ID client support (Coa64 / Extensions.dll). Pushes (`SMSG_FRIEND_UPDATE`, `SMSG_FRIEND_REMOVED`,
-`SMSG_INVITE_ADDED`, incoming `SMSG_WHISPER`) only go to sessions that sent `CMSG_HELLO`; a whisper to a friend whose
-client has not sent it answers `WHISPER_OFFLINE`.
+`SMSG_INVITE_ADDED`, incoming `SMSG_WHISPER`) only go to sessions that sent `CMSG_HELLO`. A friend whose client never
+sent `CMSG_HELLO` still appears in your list under the normal presence rules (online and visible -> online), but a
+whisper to them answers `WHISPER_OFFLINE`, because they could not receive it.
 
 ## Storage
 
-Characters DB (per realm), `data/sql/updates/pending_db_characters/rev_20261218_realid_friends.sql`:
+Characters DB (per realm), `data/sql/updates/pending_db_characters/rev_20261218_01_realid_friends.sql`:
 
 - `realid_friend`: one row per friendship, `account_lo < account_hi`. `note_lo`/`char_lo` belong to `account_lo`:
   its note about the friend and its offline display name (shown to `account_hi`), and vice versa.
 - `realid_invite`: one row per pending invite, unique per (sender, receiver); `sender_char` is the invite's display name.
 
 The auth DB is only read (invite target lookup). Deleting an account deletes its rows from both tables.
+`data/sql/updates/pending_db_auth/rev_20261218_01_realid_account_email_index.sql` adds an index on `account.email`
+for the email lookup (see Deploy notes).
 
 ## Identity and display
 
@@ -34,7 +37,8 @@ The auth DB is only read (invite target lookup). Deleting an account deletes its
   replaced by the logging-out character only for friends that character was not hidden from
   (`RealId::UpdateOfflineName`): an online friend gets it if `Visible(friendViewer, presence)`; an offline friend gets
   it only if the character is not a GM, not in Mercenary mode and not in a high-risk zone. Otherwise the stored name is
-  kept, so a hidden session leaves no trace (no packet, no new name, no logout time).
+  kept, so a hidden session leaves no trace (no packet, no new name, no logout time). The logout itself sends nothing;
+  friends see it with the next presence poll (see Presence timing).
 - Invite rows (`displayName` in an Invite) show the character that sent the invite.
 
 ## Privacy rule
@@ -56,6 +60,25 @@ same bytes, as an offline friend: `online = 0`, `displayName` is the offline nam
 character data is sent. The record does not depend on the hidden target's current character, zone, level or
 name. Whispers to a hidden friend answer `WHISPER_OFFLINE`, the same as for an offline friend.
 
+### Presence timing
+
+Every `SMSG_FRIEND_UPDATE` is sent by `RealIdFriends::PollPresence`, which runs every 1000 ms on the world thread.
+For each online viewer that sent `CMSG_HELLO` it builds the Record of each friend (a friend that is not online is the
+offline Record with the stored name) and sends it only if it differs from the last one sent to that viewer. Logins,
+logouts, a friend becoming hidden or visible, a new friendship and a note change therefore all reach the client on
+the same tick, so their timing cannot tell "went hidden" from "logged out". Login and logout hooks only maintain the
+cache and the stored names. `SMSG_FRIEND_REMOVED`, `SMSG_INVITE_ADDED`/`SMSG_INVITE_REMOVED` and the `SMSG_LIST` reply
+to `CMSG_HELLO` (sent only to the requester, current state) are immediate. `apps/coa-tests/realid_friends/run.py`
+fails if `SMSG_FRIEND_UPDATE` is sent from anywhere else.
+
+### Known exception: accepting while hidden
+
+Accepting an invite is a voluntary action. If the accepter is hidden from the inviter at that moment (enemy team in
+a high-risk zone, or Mercenary mode), the inviter still learns that the accepter was online when the friendship
+appeared and the accepter's current character name (it becomes the stored name for that side). Location, level,
+class and zone are never revealed: after the friendship exists the normal rule applies and the accepter shows as
+offline to the inviter while hidden.
+
 ## Limits
 
 | Name | Value |
@@ -66,10 +89,19 @@ name. Whispers to a hidden friend answer `WHISPER_OFFLINE`, the same as for an o
 | InviteExpirySeconds | 30 days (2592000) |
 | NoteMaxChars | 127 |
 | WhisperMaxChars | 255 |
+| Requests per account (all `CMSG_*` except `CMSG_HELLO`) | burst 16, refill 4 per second |
+| Whispers per account | 5 per rolling 10 s |
+
+"Chars" are Unicode code points. Notes and whisper text are cut with `RealId::TruncateUtf8`, which never splits a
+UTF-8 sequence and drops invalid UTF-8 (stray continuation bytes, overlong forms, surrogates, values above
+U+10FFFF, a sequence cut off at the end) instead of rejecting the message. The invite target is not truncated: it
+is only parsed and compared.
 
 ## Primitives
 
-Little endian. `str` = `u32 length` followed by that many raw bytes (no terminator).
+Little endian. `str` = `u32 length` followed by that many raw bytes (no terminator), UTF-8.
+
+Bytes after a complete, valid `CMSG_*` payload are ignored.
 
 ## Opcodes
 
@@ -110,6 +142,11 @@ u8  flags      (1 = AFK, 2 = DND)
 u8  team
 ```
 
+- `guid` is the raw 64-bit player GUID of the character (`ObjectGuid::GetRawValue`).
+- `class` and `race` are `ChrClasses.dbc` / `ChrRaces.dbc` ids; `zone` is an `AreaTable.dbc` id (the zone, not the
+  sub-area).
+- `team` is the `TeamId`: 0 Alliance, 1 Horde, 2 neutral.
+
 Invite: `u32 inviteId, str displayName, str note, u32 sentTime` (unix seconds).
 
 List: `u32 n, Record x n, u32 m, Invite x m`.
@@ -122,11 +159,15 @@ Offline/hidden Record: `u32 presenceId, str displayName, str note, u8 0` and not
 |---|---|---|
 | 0 | INVITE_SENT | returned for every well-formed target, whether or not it exists, is self, or is already a friend |
 | 1 | INVALID_TARGET | target is empty, has no '@' and contains non-digits, or is all digits but not 1-10 digits with value 1..4294967295 |
-| 2 | THROTTLED | more than 10 well-formed invites in the rolling hour (every well-formed invite counts, whatever its outcome, except a THROTTLED rejection itself) |
-| 3 | FRIEND_LIMIT | the sender's own friend list is already at 100 |
+| 2 | THROTTLED | an invite over 10 well-formed invites in the rolling hour (every well-formed invite counts, whatever its outcome, except a THROTTLED rejection itself), or a whisper over 5 per rolling 10 s |
+| 3 | FRIEND_LIMIT | the sender's own friend list is already at 100 (invite), or the accepter's own list is at 100 (accept) |
 | 4 | WHISPER_OFFLINE | target offline or hidden (indistinguishable) |
 | 5 | WHISPER_SENDER_HIDDEN | sender is hidden from the target and may not whisper |
 | 6 | MUTED | sender is muted |
+
+`SMSG_RESULT` carries no request id. A client correlates results with its own actions by order: each
+`CMSG_INVITE` gets exactly one result; a `CMSG_WHISPER` gets a result only when it is refused; an accept gets one only
+when the accepter's list is full.
 
 ## Invite rules
 
@@ -141,8 +182,30 @@ Offline/hidden Record: `u32 presenceId, str displayName, str note, u8 0` and not
 - Throttling: 10 invites per rolling hour per sender. EVERY well-formed invite counts toward the throttle,
   whatever its outcome (dropped, unknown target, self, existing friend). The throttle is checked before any
   lookup, so `THROTTLED` cannot be used as a side channel to probe targets. A request rejected with `THROTTLED` does not itself count.
+- Accept (`CMSG_INVITE_RESPOND` with `accept = 1`): if the accepter's own list is at 100 the server answers
+  `FRIEND_LIMIT` and the invite stays pending. If only the inviter's list is full, nothing is said; the invite is
+  removed (`SMSG_INVITE_REMOVED`) and no friendship is made. When a friendship is made, a pending invite in the other
+  direction is removed too (`SMSG_INVITE_REMOVED` to its receiver if online). The new friend appears with the next
+  presence poll. Decline removes the invite silently for the inviter.
 - Pending invites expire after 30 days. Expired rows are purged once at worldserver startup (when the feature is
   enabled) and skipped by every read.
+
+## Whispers
+
+A Real ID whisper goes through the same moderation as a normal whisper, in this order:
+
+1. the text is cut to 255 chars (`TruncateUtf8`); empty text or text containing `|0` is dropped;
+2. `WorldSession::ValidateChatMessage` (shared with `HandleMessagechatOpcode`): cut at the first newline, drop on a
+   control character, collapse spaces (`ChatFakeMessagePreventing`), hyperlink validation (may kick);
+3. `RealId::WhisperBlock`: muted (`CanSpeak`, GM silence aura 1852) -> `MUTED`; receiver offline, hidden or without
+   `CMSG_HELLO` -> `WHISPER_OFFLINE`; sender hidden from the receiver -> `WHISPER_SENDER_HIDDEN`;
+4. `OnPlayerCanUseChat(sender, CHAT_MSG_WHISPER, LANG_UNIVERSAL, text, receiver)`: false drops the whisper silently;
+   scripts may rewrite the text, and the rewritten text is what is sent;
+5. `ChatFilter.Whisper`: a filtered message is not delivered to the receiver (and not logged by
+   `OnPlayerAfterChat`); the sender still gets its outgoing copy, as with a normal filtered whisper.
+
+Steps 1-2 depend only on the text, so they reveal nothing about the receiver. A delivered whisper is logged through
+`OnPlayerAfterChat`.
 
 ## Server wiring
 
@@ -154,15 +217,35 @@ world starts (`WorldScript::OnStartup`); until then only `CMSG_HELLO` is queued.
 
 These packets bypass the session AntiDOS, so the queue limits them itself (excess is dropped silently):
 
-- at most 16 queued requests per account per world tick, and 4096 in total;
+- every request except `CMSG_HELLO` takes a token from a per-account bucket (burst 16, refilled at 4 per second,
+  `RealId::RequestLimiter`); a request without a token is dropped silently;
+- 4096 queued requests in total;
 - at most one pending `CMSG_HELLO` per account (a repeat while one is queued or waiting is ignored);
-- at most 5 Real ID whispers per account per rolling 10 s, checked on the world thread before `HandleWhisper`.
+- at most 5 Real ID whispers per account per rolling 10 s, checked on the world thread before `HandleWhisper`; a
+  whisper over the cap is answered with `THROTTLED`.
 
 The world thread drains the queue in `WorldScript::OnUpdate`, re-resolving the player from the account id; a request
 whose player is not in world is dropped, except `CMSG_HELLO`, which waits up to 30 s for the player to enter the world.
 A player is only in world after `OnPlayerLogin` has run (both happen in the same world-thread call), so a `CMSG_HELLO`
 is never answered before the login hook resets the account cache. `PollPresence` runs every 1000 ms on the world
 thread and also completes pending invite lookups.
+
+## Logging
+
+Audit lines go to the `server.realid` log channel at INFO (it falls back to `Logger.server` in `worldserver.conf`):
+one at startup saying whether the feature is enabled, and one per invite resolved (number of matching and invited
+accounts), accepted, declined and removed. They contain account ids and friendship ids only, never emails, notes or
+whisper text.
+
+## Deploy notes
+
+- Apply the characters SQL (`rev_20261218_01_realid_friends.sql`) BEFORE deploying the new worldserver binary. Its
+  prepared statements are created at startup whether `Social.RealIdFriends` is on or off, so a binary started
+  without the tables fails to prepare them. The auto-updater does this when `Updates.EnableDatabases` includes the
+  characters database.
+- `rev_20261218_01_realid_account_email_index.sql` (auth DB) adds an index on `account.email` so invites by email do
+  not scan the account table. It is a separate file so its deployment can be decided on its own; the feature works
+  without it.
 
 ## Verification
 
