@@ -83,13 +83,15 @@ void PointMovementGenerator<T>::DoInitialize(T* unit)
     else
     {
         // Xinef: fix strange client visual bug, moving on z coordinate only switches orientation by 180 degrees (visual only)
-        if (G3D::fuzzyEq(unit->GetPositionX(), i_x) && G3D::fuzzyEq(unit->GetPositionY(), i_y))
+        // The 0.2 yd nudge is not pathed: away from the navmesh the path would snap onto another floor (#16095).
+        bool nudged = G3D::fuzzyEq(unit->GetPositionX(), i_x) && G3D::fuzzyEq(unit->GetPositionY(), i_y);
+        if (nudged)
         {
             i_x += 0.2f * cos(unit->GetOrientation());
             i_y += 0.2f * std::sin(unit->GetOrientation());
         }
 
-        init.MoveTo(i_x, i_y, i_z, true);
+        init.MoveTo(i_x, i_y, i_z, !nudged);
     }
     if (speed > 0.0f)
         init.SetVelocity(speed);
