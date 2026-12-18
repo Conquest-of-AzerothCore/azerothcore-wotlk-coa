@@ -76,6 +76,24 @@ namespace RealId
     private:
         std::map<std::pair<std::uint32_t, std::uint32_t>, FriendRecord> _sent;
     };
+
+    struct InviteTarget { bool byEmail; std::string email; std::uint32_t accountId; };
+    // Trims spaces. A target containing '@' is an email (kept as typed; the glue upper-cases). Otherwise it must be
+    // 1-10 ASCII digits with a value in 1..UINT32_MAX (an account id). Anything else -> nullopt (INVALID_TARGET).
+    std::optional<InviteTarget> ParseTarget(std::string const& raw);
+
+    // Rolling one-hour window per sender account. Only an allowed attempt is recorded. World thread only.
+    class InviteThrottle
+    {
+    public:
+        bool Allow(std::uint32_t account, std::uint32_t now);
+
+    private:
+        std::map<std::uint32_t, std::deque<std::uint32_t>> m_sent;
+    };
+
+    // Decides what the sender sees, before any lookup. Lookup outcomes never reach the sender.
+    Result SenderResult(std::optional<InviteTarget> const& target, bool throttleAllowed, std::uint32_t senderFriendCount);
 }
 
 #endif

@@ -62,6 +62,7 @@ int main()
     PresenceTracker t;
     t.Seed(1, offline);
     assert(!t.Diff(1, hidden));                          // hidden == offline: nothing to send
+    assert(!t.Diff(1, BuildRecord(42, "n", "OldAlt", &q, horde)));  // hidden player on another character/zone/level: still nothing
     assert(t.Diff(1, shown) == EncodeFriendUpdate(shown));
     assert(!t.Diff(1, shown));                           // unchanged
     assert(t.Diff(1, offline) == EncodeFriendUpdate(offline));
@@ -76,5 +77,43 @@ int main()
     assert(t.Diff(1, other).has_value() && !t.Diff(1, other));  // keyed by presenceId
     t.ForgetFriend(1, 43);
     assert(!t.Diff(1, offline) && t.Diff(1, other).has_value());
+
+    // Forgetting viewer 1 / friend (1,42) leaves other viewers untouched.
+    PresenceTracker t2;
+    t2.Seed(2, offline);
+    t2.ForgetViewer(1); t2.ForgetFriend(1, 42);
+    assert(!t2.Diff(2, offline));
+
+    // Invite targets.
+    assert(ParseTarget("bob@mail.com")->byEmail && ParseTarget("bob@mail.com")->email == "bob@mail.com");
+    assert(ParseTarget(" 12345 ") && !ParseTarget(" 12345 ")->byEmail && ParseTarget(" 12345 ")->accountId == 12345);
+    assert(ParseTarget("  Bob@Mail.com ")->email == "Bob@Mail.com");
+    assert(ParseTarget("4294967295")->accountId == 4294967295u && ParseTarget("0000000001")->accountId == 1);
+    assert(!ParseTarget("Arthas") && !ParseTarget("") && !ParseTarget("   ") && !ParseTarget("99999999999"));
+    assert(!ParseTarget("12a") && !ParseTarget("0") && !ParseTarget("4294967296") && !ParseTarget("00000000000"));
+    assert(!ParseTarget("-5"));
+
+    // Throttle: rolling hour, only allowed sends are recorded.
+    InviteThrottle th;
+    for (int k = 0; k < 10; ++k) assert(th.Allow(5, 1000));
+    assert(!th.Allow(5, 1000) && !th.Allow(5, 1000));
+    assert(th.Allow(6, 1000));                           // per account
+    assert(!th.Allow(5, 1000 + 3599));
+    assert(th.Allow(5, 1000 + 3600));                    // the 10 old ones expire at exactly +3600
+    for (int k = 0; k < 9; ++k) assert(th.Allow(5, 1000 + 3600));
+    assert(!th.Allow(5, 1000 + 3600));
+
+    // A rejected attempt does not extend the window.
+    InviteThrottle th2;
+    for (int k = 0; k < 10; ++k) assert(th2.Allow(7, 100));
+    assert(!th2.Allow(7, 3000));
+    assert(th2.Allow(7, 3700));
+
+    assert(SenderResult(ParseTarget("x@y"), true, 0) == INVITE_SENT);
+    assert(SenderResult(ParseTarget("x@y"), true, 99) == INVITE_SENT);
+    assert(SenderResult(ParseTarget("x@y"), true, 100) == FRIEND_LIMIT);
+    assert(SenderResult(std::nullopt, true, 0) == INVALID_TARGET);
+    assert(SenderResult(std::nullopt, false, 100) == INVALID_TARGET);
+    assert(SenderResult(ParseTarget("x@y"), false, 100) == THROTTLED);
     return 0;
 }

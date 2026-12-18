@@ -160,4 +160,50 @@ namespace RealId
     {
         _sent.erase({viewerAccount, presenceId});
     }
+
+    std::optional<InviteTarget> ParseTarget(std::string const& raw)
+    {
+        auto const first = raw.find_first_not_of(' ');
+        if (first == std::string::npos)
+            return std::nullopt;
+        std::string const t = raw.substr(first, raw.find_last_not_of(' ') - first + 1);
+
+        if (t.find('@') != std::string::npos)
+            return InviteTarget{true, t, 0};
+
+        if (t.size() > 10)
+            return std::nullopt;
+        std::uint64_t value = 0;
+        for (char c : t)
+        {
+            if (c < '0' || c > '9')
+                return std::nullopt;
+            value = value * 10 + std::uint64_t(c - '0');
+        }
+        if (value == 0 || value > UINT32_MAX)
+            return std::nullopt;
+        return InviteTarget{false, {}, static_cast<std::uint32_t>(value)};
+    }
+
+    bool InviteThrottle::Allow(std::uint32_t account, std::uint32_t now)
+    {
+        auto& sent = m_sent[account];
+        while (!sent.empty() && sent.front() + 3600 <= now)
+            sent.pop_front();
+        if (sent.size() >= InvitesPerHour)
+            return false;
+        sent.push_back(now);
+        return true;
+    }
+
+    Result SenderResult(std::optional<InviteTarget> const& target, bool throttleAllowed, std::uint32_t senderFriendCount)
+    {
+        if (!target)
+            return INVALID_TARGET;
+        if (!throttleAllowed)
+            return THROTTLED;
+        if (senderFriendCount >= FriendLimit)
+            return FRIEND_LIMIT;
+        return INVITE_SENT;
+    }
 }

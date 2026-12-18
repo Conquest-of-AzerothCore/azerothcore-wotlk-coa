@@ -104,7 +104,7 @@ Offline/hidden Record: `u32 presenceId, str displayName, str note, u8 0` and not
 |---|---|---|
 | 0 | INVITE_SENT | returned for every well-formed target, whether or not it exists, is self, or is already a friend |
 | 1 | INVALID_TARGET | target is empty, has no '@' and contains non-digits, or is all digits but not 1-10 digits with value 1..4294967295 |
-| 2 | THROTTLED | more than 10 well-formed invites in the rolling hour (every well-formed invite counts, whatever its outcome) |
+| 2 | THROTTLED | more than 10 well-formed invites in the rolling hour (every well-formed invite counts, whatever its outcome, except a THROTTLED rejection itself) |
 | 3 | FRIEND_LIMIT | the sender's own friend list is already at 100 |
 | 4 | WHISPER_OFFLINE | target offline or hidden (indistinguishable) |
 | 5 | WHISPER_SENDER_HIDDEN | sender is hidden from the target and may not whisper |

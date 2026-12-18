@@ -15,6 +15,23 @@ core_cpp = (S / 'src/server/coa/RealIdCore.cpp').read_text(encoding='utf-8')
 # One rule, one place: the visibility decision must go through the shared policy.
 assert 'PresencePrivacy::RealIdHidden' in core_cpp, 'RealIdCore.cpp must call PresencePrivacy::RealIdHidden'
 
+# The invite lookup callback must never talk to the sender (no lookup outcome leaks). Active once Task 5 adds the file.
+friends_cpp = S / 'src/server/coa/RealIdFriends.cpp'
+if friends_cpp.exists():
+    text = friends_cpp.read_text(encoding='utf-8')
+    start = text.find('RealIdFriends::ResolveInvite(')
+    assert start >= 0, 'RealIdFriends.cpp must define RealIdFriends::ResolveInvite'
+    open_brace = text.index('{', start)
+    depth, end = 0, open_brace
+    while end < len(text):
+        depth += (text[end] == '{') - (text[end] == '}')
+        if depth == 0:
+            break
+        end += 1
+    resolve_body = text[open_brace:end + 1]
+    assert 'SendResult' not in resolve_body and 'SMSG_RESULT' not in resolve_body, \
+        'ResolveInvite must not reply to the sender'
+
 code = '#include <cstdint>\n#include <cassert>\n#include <string>\n#include <vector>\n#include <optional>\n#include <map>\n#include <deque>\n'
 code += 'using uint32 = std::uint32_t;\n'
 code += body('src/server/game/Entities/Player/AscensionPresencePrivacyPolicy.h')
