@@ -196,15 +196,30 @@ namespace
             }
         }
 
-        Item* item = Item::CreateItem(itemId, count, player);
-        if (!item)
+        ItemTemplate const* proto = sObjectMgr->GetItemTemplate(itemId);
+        if (!proto)
             return;
+        uint32 const stackSize = std::max<uint32>(1, proto->GetMaxStackSize());
 
         CharacterDatabaseTransaction trans = CharacterDatabase.BeginTransaction();
-        item->SaveToDB(trans);
-        MailDraft("Dungeon Reward", "Your bags were full, so your dungeon reward was sent by mail.")
-            .AddItem(item)
-            .SendMailTo(trans, MailReceiver(player), MailSender(player));
+        while (count)
+        {
+            MailDraft draft("Dungeon Reward", "Your bags were full, so your dungeon reward was sent by mail.");
+            for (uint32 stacks = 0; count && stacks < MAX_MAIL_ITEMS; ++stacks)
+            {
+                uint32 const stack = std::min(count, stackSize);
+                Item* item = Item::CreateItem(itemId, stack, player);
+                if (!item)
+                {
+                    count = 0;
+                    break;
+                }
+                item->SaveToDB(trans);
+                draft.AddItem(item);
+                count -= stack;
+            }
+            draft.SendMailTo(trans, MailReceiver(player), MailSender(player));
+        }
         CharacterDatabase.CommitTransaction(trans);
     }
 
