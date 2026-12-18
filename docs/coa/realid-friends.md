@@ -119,7 +119,7 @@ Bytes after a complete, valid `CMSG_*` payload are ignored.
 
 | Opcode | Value | Dir | Payload |
 |---|---|---|---|
-| CMSG_HELLO | 0x5EA | C->S | client announces support; server replies `SMSG_FEATURE` then `SMSG_LIST`. When the feature is disabled the reply is only `SMSG_FEATURE` with `enabled=0, ownAccountId=0` (no `SMSG_LIST`) |
+| CMSG_HELLO | 0x5EA | C->S | client announces support; server replies `SMSG_FEATURE` then `SMSG_LIST`. When the feature is disabled the reply is only `SMSG_FEATURE` with `enabled=0, ownAccountId=0` (no `SMSG_LIST`). The server may drop a `CMSG_HELLO` silently (5 s per-account cooldown, global queue cap); a client that gets no `SMSG_FEATURE` within about 6 s must send `CMSG_HELLO` again, once |
 | CMSG_INVITE | 0x5EB | C->S | `str target`, `str note` (note max 127 chars). `target` containing `@` is an email; otherwise it must be 1-10 ASCII digits with value 1..4294967295 (an account id) |
 | CMSG_INVITE_RESPOND | 0x5EC | C->S | `u32 inviteId`, `u8 accept` |
 | CMSG_REMOVE | 0x5ED | C->S | `u32 presenceId` |
@@ -182,7 +182,8 @@ Offline/hidden Record: `u32 presenceId, str displayName, str note, u8 0` and not
 gets one result, a `CMSG_WHISPER` gets one only when it is refused, and an accept gets one only when the accepter's
 list is full. Requests dropped by the flood limits (the per-account token bucket, the global queue cap, the
 `CMSG_HELLO` cooldown) get no result, and neither do whispers dropped for empty text, invalid text or links, or a
-script veto (`OnPlayerCanUseChat`).
+script veto (`OnPlayerCanUseChat`). A dropped `CMSG_HELLO` gets no `SMSG_FEATURE`: a client that gets no
+`SMSG_FEATURE` within about 6 s must send `CMSG_HELLO` again, once.
 
 ## Invite rules
 
@@ -201,9 +202,14 @@ script veto (`OnPlayerCanUseChat`).
   `FRIEND_LIMIT` and the invite stays pending. If only the inviter's list is full, nothing is said; the invite is
   removed (`SMSG_INVITE_REMOVED`) and no friendship is made. When a friendship is made, a pending invite in the other
   direction is removed too (`SMSG_INVITE_REMOVED` to its receiver if online). The new friendship and the removal of
-  both invites are one characters-DB transaction; if it fails, the invite stays pending and nothing is sent. The new
+  both invites are one characters-DB transaction. If it fails and no friendship row exists, the invite stays pending
+  and nothing is sent; if the friendship row already exists (or the commit removed the invite without a row), the
+  invite is consumed (`SMSG_INVITE_REMOVED`). The new
   friend appears with the next presence poll. Decline removes the invite silently for the inviter.
-- A muted sender (same checks as a Real ID whisper, see Whispers step 3) can still invite, but the note is dropped.
+- The note reaches someone who is not yet a friend, so it is dropped (the invite and its `SMSG_RESULT` are
+  unchanged) when the sender is muted (same checks as a Real ID whisper, see Whispers step 3), is a trial account
+  while `Trial.Restriction.Chat` is on, or is below `ChatLevelReq.Whisper` - the gates a stock whisper to a stranger
+  uses (`RealId::InviteNoteAllowed`).
 - Removing a friend and deleting an invite (decline, expired, inviter full) are synchronous characters-DB writes, done
   before the caches change, so a later login or reinvite never reads a row that is about to be deleted.
 - Pending invites expire after 30 days. Expired rows are purged once at worldserver startup (when the feature is

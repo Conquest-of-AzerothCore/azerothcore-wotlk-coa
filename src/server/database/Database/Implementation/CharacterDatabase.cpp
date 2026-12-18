@@ -1074,6 +1074,8 @@ void CharacterDatabaseConnection::DoPrepareStatements()
     PrepareStatement(CHAR_INS_REALID_FRIEND,
         "INSERT INTO realid_friend (account_lo, account_hi, char_lo, char_hi, created) VALUES (?, ?, ?, ?, ?)",
         CONNECTION_SYNCH);
+    PrepareStatement(CHAR_SEL_REALID_FRIEND_ID,
+        "SELECT id FROM realid_friend WHERE account_lo = ? AND account_hi = ?", CONNECTION_SYNCH);
     PrepareStatement(CHAR_DEL_REALID_FRIEND, "DELETE FROM realid_friend WHERE id = ?", CONNECTION_SYNCH);
     PrepareStatement(CHAR_UPD_REALID_NOTE_LO, "UPDATE realid_friend SET note_lo = ? WHERE id = ?", CONNECTION_ASYNC);
     PrepareStatement(CHAR_UPD_REALID_NOTE_HI, "UPDATE realid_friend SET note_hi = ? WHERE id = ?", CONNECTION_ASYNC);

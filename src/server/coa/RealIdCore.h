@@ -116,6 +116,8 @@ namespace RealId
         std::map<std::uint32_t, std::uint64_t> m_last;
     };
 
+    bool InviteNoteAllowed(bool muted, bool trialRestricted, std::uint32_t level, std::uint32_t whisperLevelReq);
+
     Result SenderResult(std::optional<InviteTarget> const& target, bool throttleAllowed, std::uint32_t senderFriendCount);
 }
 

@@ -212,7 +212,19 @@ namespace
         return senderCount < RealId::FriendLimit;
     }
 
-    bool Befriend(Player* player, uint32 account, RealIdAccount& me, uint32 inviteId, RealIdInvite const& invite)
+    uint32 FriendshipId(uint32 a, uint32 b)
+    {
+        CharacterDatabasePreparedStatement* stmt = CharacterDatabase.GetPreparedStatement(CHAR_SEL_REALID_FRIEND_ID);
+        stmt->SetData(0, std::min(a, b));
+        stmt->SetData(1, std::max(a, b));
+        PreparedQueryResult result = CharacterDatabase.Query(stmt);
+        return result ? result->Fetch()[0].Get<uint32>() : 0;
+    }
+
+    enum class Acceptance { Befriended, Consumed, Failed };
+
+    Acceptance Befriend(Player* player, uint32 account, RealIdAccount& me, uint32 inviteId,
+                        RealIdInvite const& invite)
     {
         uint32 const sender = invite.sender;
         std::string const myName = player->GetName();
@@ -233,15 +245,12 @@ namespace
         stmt->SetData(1, sender);
         trans->Append(stmt);
         CharacterDatabase.DirectCommitTransaction(trans);
-        if (InvitePending(inviteId, account))
-            return false;
-
-        uint32 presenceId = 0;
-        for (auto const& [id, friendship] : LoadFriends(account))
-            if (friendship.other == sender)
-                presenceId = id;
+        bool const committed = !InvitePending(inviteId, account);
+        uint32 const presenceId = FriendshipId(account, sender);
+        if (!committed)
+            return presenceId ? Acceptance::Consumed : Acceptance::Failed;
         if (!presenceId)
-            return false;
+            return Acceptance::Consumed;
 
         me.friends[presenceId] = RealIdFriendship{sender, iAmLo, {}, invite.senderChar};
         if (RealIdAccount* senderData = Cached(sender))
@@ -249,7 +258,7 @@ namespace
         DropReverseInvite(account, sender);
         LOG_INFO("server.realid", "Real ID: account {} accepted the invite of account {} (friendship {}).", account,
             sender, presenceId);
-        return true;
+        return Acceptance::Befriended;
     }
 }
 
@@ -371,7 +380,10 @@ void RealIdFriends::HandleInvite(Player* player, std::string target, std::string
         return;
     uint32 const account = player->GetSession()->GetAccountId();
     RealIdAccount const& me = Mine(account);
-    note = Muted(player) ? std::string() : RealId::TruncateUtf8(note, RealId::NoteMaxChars);
+    bool const trialRestricted = sWorld->getBoolConfig(CONFIG_TRIAL_RESTRICTION_CHAT)
+        && player->GetSession()->IsTrialAccount();
+    note = RealId::InviteNoteAllowed(Muted(player), trialRestricted, player->GetLevel(),
+        sWorld->getIntConfig(CONFIG_CHAT_WHISPER_LEVEL_REQ)) ? RealId::TruncateUtf8(note, RealId::NoteMaxChars) : "";
 
     std::optional<RealId::InviteTarget> parsed = RealId::ParseTarget(target);
     bool const allowed = parsed && Throttle.Allow(account, Now());
@@ -490,17 +502,16 @@ void RealIdFriends::HandleRespond(Player* player, uint32 inviteId, bool accept)
     }
     RealIdInvite const invite = it->second;
 
-    if (accept && InvitePending(inviteId, account) && invite.created > InviteCutoff()
-        && CanBefriend(account, me, invite.sender))
+    Acceptance const acceptance = accept && InvitePending(inviteId, account) && invite.created > InviteCutoff()
+        && CanBefriend(account, me, invite.sender) ? Befriend(player, account, me, inviteId, invite)
+        : Acceptance::Consumed;
+    if (acceptance == Acceptance::Failed)
     {
-        if (!Befriend(player, account, me, inviteId, invite))
-        {
-            LOG_ERROR("server.realid", "Real ID: account {} could not accept the invite of account {}.", account,
-                invite.sender);
-            return;
-        }
+        LOG_ERROR("server.realid", "Real ID: account {} could not accept the invite of account {}.", account,
+            invite.sender);
+        return;
     }
-    else
+    if (acceptance == Acceptance::Consumed)
     {
         CharacterDatabasePreparedStatement* stmt = CharacterDatabase.GetPreparedStatement(CHAR_DEL_REALID_INVITE);
         stmt->SetData(0, inviteId);

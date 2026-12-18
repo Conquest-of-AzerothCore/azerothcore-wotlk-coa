@@ -201,5 +201,13 @@ int main()
         assert(h.Tracked() == 0);
         assert(h.Allow(1, 11000));
     }
+    {
+        assert(InviteNoteAllowed(false, false, 1, 1));
+        assert(InviteNoteAllowed(false, false, 80, 0));
+        assert(!InviteNoteAllowed(true, false, 80, 1));
+        assert(!InviteNoteAllowed(false, true, 80, 1));
+        assert(!InviteNoteAllowed(false, false, 9, 10));
+        assert(InviteNoteAllowed(false, false, 10, 10));
+    }
     return 0;
 }
