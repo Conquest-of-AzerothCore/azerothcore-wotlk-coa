@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "Mythic final boss gives Dungeon Spoils (Mythic) outside the random Dungeon Finder",
-  "contract": "The boss that completes a Mythic vanilla dungeon outside Mythic+ gives every player in the instance a Mark of Triumph and Dungeon Spoils (Mythic) (1027965). A group queued for a random dungeon gets the spoils from the Dungeon Finder reward quest instead (lfg-random-classic-mythic-spoils), so only that group goes without them here. A player who walked in and a group queued for Deadmines Mythic (2696) itself both get them when Edwin VanCleef is credited. A player whose bags are full gets both by mail instead of losing them.",
+  "contract": "The boss that completes a Mythic vanilla dungeon outside Mythic+ gives every player in the instance a Mark of Triumph and Dungeon Spoils (Mythic) (1027965). A group queued for a random dungeon gets the spoils from the Dungeon Finder reward quest instead (lfg-random-classic-mythic-spoils), so only that group goes without them here. A player who walked in and a group queued for Deadmines Mythic (2696) itself both get them when Edwin VanCleef is credited. A player whose bags are full gets the Dungeon Spoils by mail instead of losing them; the Mark, a currency token, still goes to the currency tab.",
   "timeout_ms": 120000,
   "location": {
     "map": 0,
@@ -221,6 +221,12 @@
       "actor": "full"
     },
     {
+      "action": "add_item",
+      "label": "one more weapon takes the last free slot fill_bags leaves",
+      "actor": "full",
+      "item": 25
+    },
+    {
       "action": "assert",
       "label": "CONTROL: the bags are full",
       "actor": "full",
@@ -244,9 +250,9 @@
     },
     {
       "action": "assert",
-      "label": "DISCRIMINATING: the completion Mark of Triumph that does not fit is mailed",
+      "label": "the completion Mark of Triumph still arrives: it is a currency token and needs no bag slot",
       "actor": "full",
-      "metric": "mail_has_item",
+      "metric": "item_count",
       "item": 1414502,
       "equals": 1
     },
