@@ -59,6 +59,18 @@
     {
       "action": "add_item",
       "actor": "tank",
+      "item": 629951
+    },
+    {
+      "action": "equip",
+      "label": "One-handed weapon so a shield fits",
+      "actor": "tank",
+      "item": 629951,
+      "slot": 15
+    },
+    {
+      "action": "add_item",
+      "actor": "tank",
       "item": 2362
     },
     {
