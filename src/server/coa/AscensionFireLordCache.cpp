@@ -1,5 +1,6 @@
 /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
 #include "AscensionCacheRewards.h"
+#include "AscensionSpecLoot.h"
 #include "Chat.h"
 #include "DatabaseEnv.h"
 #include "Item.h"
@@ -12,6 +13,7 @@
 #include "Random.h"
 #include "ScriptMgr.h"
 #include "WorldScript.h"
+#include <algorithm>
 #include <array>
 #include <mutex>
 #include <utility>
@@ -50,13 +52,26 @@ void LoadFireLordCachePool()
     g_pools = std::move(pools);
 }
 
-bool PickReward(uint8 tier, uint32& itemId)
+bool PickReward(Player const* player, uint8 tier, uint32& itemId)
 {
-    std::lock_guard<std::mutex> guard(g_poolLock);
-    if (tier >= RaidDifficultyCount || g_pools[tier].empty())
-        return false;
+    std::vector<uint32> pool;
+    {
+        std::lock_guard<std::mutex> guard(g_poolLock);
+        if (tier >= RaidDifficultyCount || g_pools[tier].empty())
+            return false;
+        pool = g_pools[tier];
+    }
 
-    itemId = g_pools[tier][urand(0, uint32(g_pools[tier].size() - 1))];
+    std::vector<uint32> wearable;
+    std::copy_if(pool.begin(), pool.end(), std::back_inserter(wearable), [player](uint32 entry)
+    {
+        return AscensionCacheRewards::CanWield(player, sObjectMgr->GetItemTemplate(entry));
+    });
+    if (!wearable.empty())
+        pool = AscensionSpecLoot::PreferSpecialization(player, wearable,
+            [](uint32 entry) { return sObjectMgr->GetItemTemplate(entry); });
+
+    itemId = pool[urand(0, uint32(pool.size() - 1))];
     return true;
 }
 
@@ -93,7 +108,7 @@ bool OpenFireLordCache(Player* player, Item* item)
     player->SendEquipError(EQUIP_ERR_NONE, item, nullptr);
 
     uint32 rewardItem;
-    if (!PickReward(tier, rewardItem))
+    if (!PickReward(player, tier, rewardItem))
     {
         ChatHandler(player->GetSession()).SendSysMessage(
             "The cache holds nothing for this raid difficulty.");

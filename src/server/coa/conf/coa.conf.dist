@@ -1615,3 +1615,17 @@ CoA.WinterVeilGreench.ArenaRadius = 85
 CoA.WinterVeilGreench.ClearRadius = 100
 # ClearRespawnMinutes: minutes after the Greench is gone (defeated, died or left) before those creatures respawn.
 CoA.WinterVeilGreench.ClearRespawnMinutes = 5
+
+# CoA Spec Loot: caches and spoils pick gear for the active specialization from coa_spec_loot_profile
+# (stat weights, role, armor class, weapon styles). All reloadable; .specloot reload rereads the table.
+# Enable: 0 falls back to the specialization's primary stats.
+CoA.SpecLoot.Enable = 1
+# SpellPowerChance: percent of picks that follow the specialization's school (Spell Power items for Spell Power
+# users, items without Spell Power for Attack Power users).
+CoA.SpecLoot.SpellPowerChance = 90
+# TankStatChance: percent of picks for tanks that carry Defense, Dodge, Parry or Block.
+CoA.SpecLoot.TankStatChance = 75
+# HealerStatChance: percent of picks for healers that carry Spirit or MP5.
+CoA.SpecLoot.HealerStatChance = 75
+# FitnessBand: items within this share of the best stat fit for their slot stay in the pick (1.0 only the best fit).
+CoA.SpecLoot.FitnessBand = 0.6

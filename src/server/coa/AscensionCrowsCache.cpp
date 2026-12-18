@@ -1,9 +1,11 @@
 /* Copyright (C) 2016+ AzerothCore, GNU AGPL v3. */
 
 #include "AscensionBloodforged.h"
+#include "AscensionCacheRewards.h"
 #include "AscensionBazaarTokenCap.h"
 #include "AscensionCrowsCachePolicy.h"
 #include "AscensionMercenary.h"
+#include "AscensionSpecLoot.h"
 #include "Chat.h"
 #include "CoAEconomyLog.h"
 #include "Config.h"
@@ -583,17 +585,32 @@ bool Open(Player* player, Item* cache)
     if (materials.empty())
         return false;
     std::vector<Reward> rewards;
+    auto pickFor = [player](std::vector<uint32> const& candidates)
+    {
+        std::vector<uint32> wearable;
+        std::copy_if(candidates.begin(), candidates.end(), std::back_inserter(wearable), [player](uint32 entry)
+        {
+            return AscensionCacheRewards::CanWield(player, sObjectMgr->GetItemTemplate(entry));
+        });
+        std::vector<uint32> const preferred = wearable.empty() ? candidates :
+            AscensionSpecLoot::PreferSpecialization(player, wearable,
+                [](uint32 entry) { return sObjectMgr->GetItemTemplate(entry); });
+        return Acore::Containers::SelectRandomContainerElement(preferred);
+    };
     if (!newest.empty())
     {
-        uint32 const first = Acore::Containers::SelectRandomContainerElement(newest);
+        uint32 const first = pickFor(newest);
         rewards.push_back({first, 1});
         std::erase_if(pool, [first](Reward const& reward) { return reward.item == first; });
     }
     while (rewards.size() < RewardCount && !pool.empty())
     {
-        unsigned index = urand(0, uint32(pool.size() - 1));
-        rewards.push_back(pool[index]);
-        pool.erase(pool.begin() + index);
+        std::vector<uint32> remaining;
+        for (Reward const& reward : pool)
+            remaining.push_back(reward.item);
+        uint32 const next = pickFor(remaining);
+        rewards.push_back({next, 1});
+        std::erase_if(pool, [next](Reward const& reward) { return reward.item == next; });
     }
     if (rewards.size() < RewardCount)
     {

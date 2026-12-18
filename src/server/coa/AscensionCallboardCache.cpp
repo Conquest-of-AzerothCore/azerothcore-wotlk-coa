@@ -261,8 +261,9 @@ bool PickReward(Player* player, CallboardPool const& pool, uint32 averageItemLev
     if (!bestArmor.empty())
         usable = std::move(bestArmor);
 
-    usable = AscensionSpecLoot::PreferSpecialization(player, usable,
-        [](AscensionCacheRewards::Reward const* reward) { return sObjectMgr->GetItemTemplate(reward->itemId); });
+    if (!AscensionSpecLoot::ActiveProfile(player))
+        usable = AscensionSpecLoot::PreferSpecialization(player, usable,
+            [](AscensionCacheRewards::Reward const* reward) { return sObjectMgr->GetItemTemplate(reward->itemId); });
 
     std::vector<AscensionCacheRewards::Reward const*> upgrades;
     std::vector<AscensionCacheRewards::Reward const*> reachable;
@@ -273,6 +274,21 @@ bool PickReward(Player* player, CallboardPool const& pool, uint32 averageItemLev
         reachable.push_back(reward);
         if (reward->itemLevel >= averageItemLevel)
             upgrades.push_back(reward);
+    }
+
+    auto const templateOf = [](AscensionCacheRewards::Reward const* reward)
+    {
+        return AscensionSpecLoot::ViewOf(sObjectMgr->GetItemTemplate(reward->itemId));
+    };
+    for (std::vector<AscensionCacheRewards::Reward const*> const* tier : { &upgrades, &reachable, &usable })
+    {
+        std::vector<AscensionCacheRewards::Reward const*> const preferred =
+            AscensionSpecLoot::PreferProfile(player, *tier, templateOf);
+        if (!preferred.empty())
+        {
+            out = *preferred[urand(0, uint32(preferred.size() - 1))];
+            return true;
+        }
     }
 
     std::vector<AscensionCacheRewards::Reward const*> const& candidates =

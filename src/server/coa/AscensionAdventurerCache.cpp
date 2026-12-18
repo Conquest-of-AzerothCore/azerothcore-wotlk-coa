@@ -156,8 +156,51 @@ AscensionSpecLoot::Fit GearFit(AscensionSpecLoot::PrimaryStats const& stats, Ite
     return best;
 }
 
-int32 FittingAffix(AscensionSpecLoot::PrimaryStats const& stats, ItemTemplate const* item, int32 rolled)
+AscensionSpecLoot::StatList AffixedStats(ItemTemplate const* item, int32 affix)
 {
+    AscensionSpecLoot::StatList stats = AscensionSpecLoot::TemplateStats(item);
+    AscensionSpecLoot::StatList const affixStats = AffixStats(affix);
+    stats.insert(stats.end(), affixStats.begin(), affixStats.end());
+    return stats;
+}
+
+std::vector<int32> ProfileAffixes(AscensionSpecLoot::Profile const& profile, ItemTemplate const* item)
+{
+    std::vector<int32> const affixes = AffixChoices(item);
+    std::vector<float> fitness;
+    float best = 0.0f;
+    for (int32 affix : affixes)
+    {
+        fitness.push_back(AscensionSpecLoot::Fitness(profile, AffixedStats(item, affix)));
+        best = std::max(best, fitness.back());
+    }
+    std::vector<int32> chosen;
+    for (std::size_t index = 0; index < affixes.size(); ++index)
+        if (fitness[index] > 0.0f && fitness[index] >= best * AscensionSpecLoot::CurrentChances().Band)
+            chosen.push_back(affixes[index]);
+    return chosen;
+}
+
+AscensionSpecLoot::ItemView GearView(AscensionSpecLoot::Profile const& profile, ItemTemplate const* item)
+{
+    AscensionSpecLoot::ItemView view = AscensionSpecLoot::ViewOf(item);
+    std::vector<int32> const affixes = ProfileAffixes(profile, item);
+    if (!affixes.empty())
+        view.Stats = AffixedStats(item, affixes.front());
+    return view;
+}
+
+int32 FittingAffix(AscensionSpecLoot::PrimaryStats const& stats, ItemTemplate const* item, int32 rolled,
+    std::optional<AscensionSpecLoot::Profile> const& profile)
+{
+    if (profile)
+    {
+        std::vector<int32> const chosen = ProfileAffixes(*profile, item);
+        if (!chosen.empty())
+            return std::find(chosen.begin(), chosen.end(), rolled) != chosen.end() ? rolled :
+                chosen[urand(0, uint32(chosen.size() - 1))];
+    }
+
     std::vector<int32> const affixes = AffixChoices(item);
     std::vector<int32> const fitting = AscensionSpecLoot::PreferFit(affixes, [&stats, item](int32 affix)
     {
@@ -261,6 +304,17 @@ void AddGear(Player const* player, std::list<LootStoreItem*> const& entries, uin
     if (choices.empty())
         return;
 
+    if (std::optional<AscensionSpecLoot::Profile> const profile = AscensionSpecLoot::ActiveProfile(player))
+    {
+        std::vector<LootStoreItem*> const preferred = AscensionSpecLoot::PreferProfile(player, choices,
+            [&profile](LootStoreItem const* entry) { return GearView(*profile, sObjectMgr->GetItemTemplate(entry->itemid)); });
+        if (!preferred.empty())
+        {
+            loot.AddItem(*preferred[urand(0, uint32(preferred.size() - 1))]);
+            return;
+        }
+    }
+
     AscensionSpecLoot::PrimaryStats const stats = AscensionSpecLoot::ActivePrimaryStats(player);
     choices = AscensionSpecLoot::PreferFit(choices, [&stats](LootStoreItem const* entry)
     {
@@ -289,6 +343,7 @@ void OpenCache(Player* player, Item* item)
 
     bool const fitAffixes = IsGearCache(item->GetEntry());
     AscensionSpecLoot::PrimaryStats const stats = AscensionSpecLoot::ActivePrimaryStats(player);
+    std::optional<AscensionSpecLoot::Profile> const profile = AscensionSpecLoot::ActiveProfile(player);
     std::vector<AscensionCacheRewards::Reward> rewards;
     uint32 const slots = loot.GetMaxSlotInLootFor(player);
     for (uint32 slot = 0; slot < slots; ++slot)
@@ -300,7 +355,7 @@ void OpenCache(Player* player, Item* item)
         if (!proto)
             continue;
         int32 const randomPropertyId = fitAffixes && IsGear(proto) ?
-            FittingAffix(stats, proto, reward->randomPropertyId) : reward->randomPropertyId;
+            FittingAffix(stats, proto, reward->randomPropertyId, profile) : reward->randomPropertyId;
         rewards.push_back({ reward->itemid, uint16(proto->ItemLevel), uint8(5), uint8(proto->SubClass),
             uint32(reward->count ? reward->count : 1), randomPropertyId });
     }
