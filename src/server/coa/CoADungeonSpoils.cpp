@@ -6,6 +6,7 @@
 #include "AscensionSpecLoot.h"
 #include "CoADungeonTuning.h"
 #include "CoAEconomyLog.h"
+#include "Config.h"
 #include "Containers.h"
 #include "Creature.h"
 #include "DatabaseEnv.h"
@@ -43,6 +44,12 @@ namespace
     constexpr uint32 SpoilsLevelWindow = 3;
 
     std::unordered_set<uint32> MarkBosses;
+    uint32 MarkGainRate = 1;
+
+    void LoadMarkGainRate()
+    {
+        MarkGainRate = std::max<uint32>(1, sConfigMgr->GetOption<uint32>("CoA.MarkOfTriumph.GainRate", 1));
+    }
 
     bool GivesMarkOfTriumph(Map const* map)
     {
@@ -335,7 +342,7 @@ public:
         {
             CoAEconomyLog::GainScope scope(player, CoAEconomyLog::Tag(CoAEconomyEvent::Reward, CoAGrantSource::DungeonBoss));
             if (reward != DungeonSpoils || !InDungeonFinderGroup(player))
-                GrantOrMail(player, reward, 1);
+                GrantOrMail(player, reward, reward == MarkOfTriumph ? MarkGainRate : 1);
             if (mythicSpoils && !QueuedRandomDungeon(player))
                 GrantOrMail(player, DungeonSpoilsMythic, 1);
         });
@@ -353,10 +360,17 @@ private:
 class CoADungeonBossMarkLoad final : public WorldScript
 {
 public:
-    CoADungeonBossMarkLoad() : WorldScript("CoADungeonBossMarkLoad", { WORLDHOOK_ON_STARTUP }) { }
+    CoADungeonBossMarkLoad()
+        : WorldScript("CoADungeonBossMarkLoad", { WORLDHOOK_ON_STARTUP, WORLDHOOK_ON_AFTER_CONFIG_LOAD }) { }
+
+    void OnAfterConfigLoad(bool) override
+    {
+        LoadMarkGainRate();
+    }
 
     void OnStartup() override
     {
+        LoadMarkGainRate();
         MarkBosses.clear();
         if (QueryResult result = WorldDatabase.Query("SELECT entry FROM coa_dungeon_mark_bosses"))
         {
@@ -382,7 +396,7 @@ public:
         boss->GetMap()->DoForAllPlayers([](Player* player)
         {
             CoAEconomyLog::GainScope scope(player, CoAEconomyLog::Tag(CoAEconomyEvent::Reward, CoAGrantSource::DungeonBoss));
-            GrantOrMail(player, MarkOfTriumph, 1);
+            GrantOrMail(player, MarkOfTriumph, MarkGainRate);
         });
     }
 };
