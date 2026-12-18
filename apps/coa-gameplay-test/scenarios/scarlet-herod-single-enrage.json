@@ -1,0 +1,102 @@
+{
+  "schema": 1,
+  "name": "Herod enrages once",
+  "contract": "Herod (3975) cast Frenzy (8269, Mythic 377689) below 50% health and the Ascension kit's Enrage (8599, Mythic 378019) below 30%, two stacking +30% attack speed and physical damage buffs. Expected: only Frenzy.",
+  "timeout_ms": 90000,
+  "location": {
+    "map": 0,
+    "x": -8914.0,
+    "y": -133.0,
+    "z": 80.6
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "ascension_dungeon_difficulty_packet",
+      "actor": "p",
+      "value": 2
+    },
+    {
+      "action": "wait",
+      "ms": 500
+    },
+    {
+      "action": "teleport",
+      "label": "p stands at Herod in a Mythic Scarlet Monastery Armory",
+      "actor": "p",
+      "map": 189,
+      "x": 1965.09,
+      "y": -431.607,
+      "z": 6.26076,
+      "ignore_access": true
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Armory on Mythic",
+      "actor": "p",
+      "metric": "map_difficulty",
+      "equals": 2,
+      "within_ms": 15000
+    },
+    {
+      "action": "wait",
+      "ms": 2000
+    },
+    {
+      "action": "set_health",
+      "actor": "p",
+      "value": 50000000,
+      "maximum": 50000000
+    },
+    {
+      "action": "summon",
+      "actor": "p",
+      "as": "herod",
+      "entry": 3975,
+      "distance": 3
+    },
+    {
+      "action": "creature_attack",
+      "actor": "herod",
+      "target": "p"
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "set_health",
+      "label": "Herod drops to 1000 health, below 30%",
+      "actor": "herod",
+      "value": 1000
+    },
+    {
+      "action": "assert",
+      "label": "CONTROL: Herod gains Frenzy (Mythic 377689)",
+      "actor": "herod",
+      "metric": "aura",
+      "spell": 377689,
+      "equals": 1,
+      "within_ms": 5000
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: Herod does not also gain the kit's Enrage (Mythic 378019)",
+      "actor": "herod",
+      "metric": "aura",
+      "spell": 378019,
+      "equals": 0
+    }
+  ]
+}
