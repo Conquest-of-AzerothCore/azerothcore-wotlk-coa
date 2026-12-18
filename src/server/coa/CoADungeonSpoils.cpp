@@ -41,6 +41,8 @@ namespace
     constexpr std::array<uint32, 10> BattlegroundSpoils = { 1175636, 1175637, 1175638, 1175639, 1175640,
         1675636, 1675637, 1675638, 1675639, 1675640 };
     constexpr std::array<uint32, 4> BloodGodCaches = { 1400023, 1400039, 2400039, 2500039 };
+    constexpr std::array<uint32, 2> TreasuresOfAzeroth = { 1615011, 978059 };
+    constexpr uint32 TreasuresHeroicPool = 978059;
     constexpr uint32 SpoilsLevelWindow = 3;
 
     std::unordered_set<uint32> MarkBosses;
@@ -299,6 +301,8 @@ public:
         Item const* container = player->GetItemByGuid(loot.containerGUID);
         if (!container || !IsSpoilsBag(container->GetEntry()))
             return true;
+        if (IsTreasuresOfAzeroth(container->GetEntry()) && !IsTreasuresHeroicPool(entries))
+            return true;
 
         bool const levelScaled = container->GetEntry() == DungeonSpoils || IsBattlegroundSpoils(container->GetEntry());
         std::vector<LootStoreItem*> spoils = SpoilsFor(player, entries, loot, levelScaled, true);
@@ -313,7 +317,23 @@ private:
     static bool IsSpoilsBag(uint32 entry)
     {
         return entry == DungeonSpoils || entry == DungeonSpoilsHeroic || entry == DungeonSpoilsMythic ||
-            IsBattlegroundSpoils(entry) || std::ranges::find(BloodGodCaches, entry) != BloodGodCaches.end();
+            IsBattlegroundSpoils(entry) || std::ranges::find(BloodGodCaches, entry) != BloodGodCaches.end() ||
+            IsTreasuresOfAzeroth(entry);
+    }
+
+    static bool IsTreasuresOfAzeroth(uint32 entry)
+    {
+        return std::ranges::find(TreasuresOfAzeroth, entry) != TreasuresOfAzeroth.end();
+    }
+
+    static bool IsTreasuresHeroicPool(std::list<LootStoreItem*> const& entries)
+    {
+        LootTemplate const* pool = LootTemplates_Reference.GetLootFor(TreasuresHeroicPool);
+        if (!pool || entries.empty())
+            return false;
+        std::vector<LootStoreItem const*> poolItems;
+        pool->CollectItems(poolItems);
+        return std::ranges::find(poolItems, entries.front()) != poolItems.end();
     }
 
     static bool IsBattlegroundSpoils(uint32 entry)
