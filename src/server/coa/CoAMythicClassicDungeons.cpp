@@ -515,6 +515,12 @@ namespace
         SpellSapperBlast = 9985173,
         SpellOverheatedCore = 9985174,
         SpellCorePulse = 9985175,
+        SpellSoakMarkerPurple = 9985425,
+        SpellSoakMarkerWhite = 9985426,
+        SpellSoakMarkerRed = 9985427,
+        SpellSoakMarkerGreen = 9985428,
+        SpellSoakMarkerBrown = 9985429,
+        SpellSoakMarkerRedLarge = 9985430,
         SpellAnvilResonance = 9985176,
         SpellResonanceWave = 9985177,
         SpellGetOutLane = 9985178,
@@ -1673,6 +1679,8 @@ namespace
             player->RemoveAurasDueToSpell(SpellHuntersMark);
             player->RemoveAurasDueToSpell(SpellHexOfTheSwine);
             player->RemoveAurasDueToSpell(SpellOverload);
+            for (uint32 spell : { SpellSoakMarkerPurple, SpellSoakMarkerWhite, SpellSoakMarkerGreen })
+                player->RemoveAurasDueToSpell(spell);
             player->RemoveAurasDueToSpell(SpellBurdenOfStone);
         }
         Key const key = KeyOf(boss);
@@ -3645,6 +3653,7 @@ namespace
         boss->TextEmote("Ironaya charges " + target->GetName() + " with titan energy! Share the detonation!", target,
             true);
         CastAura(boss, target, SpellOverload, 4500);
+        CastAura(boss, target, SpellSoakMarkerPurple, 4500);
         state.marked = target->GetGUID();
         state.markEnd = Now() + 4000;
     }
@@ -6347,6 +6356,7 @@ namespace
                 {
                     ring->SetDisplayId(DisplaySoakRing);
                     ring->SetObjectScale(5.0f / 4.2f);
+                    Apply(ring, ring, SpellSoakMarkerRed, 4600);
                 }
                 state.pendingPos = pos;
                 boss->TextEmote("Overlord Wyrmthalak prepares to execute " + target->GetName() + "! Share the impact!",
@@ -6879,6 +6889,7 @@ namespace
             return;
         state.first = Now() + 20000;
         boss->TextEmote("Bael'Gar unleashes a seismic roar! Share the damage!", nullptr, true);
+        CastAura(boss, boss, SpellSoakMarkerRedLarge, 3000);
         Channel(boss, state, SpellSeismicRoar, SpellSeismicRoar, nullptr, 3000, 1000, false,
             [](Creature* boss, BossState&, Unit*)
         {
@@ -7769,7 +7780,7 @@ namespace
         Player* target = RandomNonTank(boss);
         if (!target)
             return;
-        for (uint32 aura : { SpellSoloMark, SpellSoloWaves, SpellSoloMarch })
+        for (uint32 aura : { SpellSoloMark, SpellSoloWaves, SpellSoloMarch, SpellSoakMarkerWhite })
             CastAura(boss, target, aura, 8000);
         state.marked = target->GetGUID();
         boss->TextEmote("Hearthsinger Forresten tunes up a piercing solo for " + target->GetName()
@@ -8646,7 +8657,7 @@ namespace
         state.first = Now() + 30000;
         state.marked = target->GetGUID();
         CastAura(boss, target, SpellDeadlyMark, 5000);
-        CastAura(boss, target, SpellAmbushZone, 5000);
+        CastAura(boss, target, SpellSoakMarkerGreen, 5000);
         boss->TextEmote("Bazzalan marks " + target->GetName() + " for death! Share the ambush!", target, true);
         Begin(boss, state, SpellDeadlyAmbush, target, 5000, true, false,
             [](Creature* boss, BossState& state, Unit* target)
@@ -10184,7 +10195,7 @@ namespace
             victim->NearTeleportTo(hold.GetPositionX(), hold.GetPositionY(), boss->GetPositionZ() + 1.0f,
                 victim->GetOrientation());
             if (TempSummon* mark = Stalker(boss, state, land, 7000))
-                Apply(mark, mark, SpellOgreTossMark, 7000);
+                Apply(mark, mark, SpellSoakMarkerBrown, 7000);
             boss->TextEmote("Fengus grabs " + victim->GetName()
                 + (other ? " and prepares to hurl them at " + other->GetName() + "!" : " and prepares to hurl them!"),
                 victim, true);
