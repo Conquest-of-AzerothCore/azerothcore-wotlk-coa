@@ -1,0 +1,274 @@
+{
+  "schema": 1,
+  "name": "A Worldforged cache cannot be reopened while its group roll is pending (#14790)",
+  "contract": [
+    "Issue #14790: Redfang's Cache (spawn 6942481, entry 835953, Melika's Ring 500813 at 100%) went back to GO_READY while its group roll was still pending. Opening it again generated a new loot, which cancelled the open roll and started another one, so the group saw endless rolls.",
+    "WorldforgedPickupAI::GossipHello now refuses a use while a group roll is pending for the cache's loot. Redridge gnolls guard the cache, so each opener carries a fixture Divine Shield 642 while it casts.",
+    "Expected: under group loot, the second member's open shows no loot while the first roll is pending; both members can pass and reopen before the original timer expires; need then wins the next roll, and the winner finds the cache spent."
+  ],
+  "timeout_ms": 120000,
+  "location": {
+    "map": 0,
+    "x": -9791.9,
+    "y": -2219.1,
+    "z": 58.627,
+    "o": 3.14
+  },
+  "players": [
+    {
+      "id": "roller",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    },
+    {
+      "id": "other",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "set_phase",
+      "actor": "roller",
+      "value": 1
+    },
+    {
+      "action": "set_phase",
+      "actor": "other",
+      "value": 1
+    },
+    {
+      "action": "learn",
+      "actor": "roller",
+      "spell": 3365
+    },
+    {
+      "action": "learn",
+      "actor": "other",
+      "spell": 3365
+    },
+    {
+      "action": "group",
+      "actor": "roller",
+      "target": "other",
+      "loot_method": 3
+    },
+    {
+      "action": "assert",
+      "label": "SETUP: Redfang's Cache stands at its spawn",
+      "actor": "roller",
+      "metric": "nearby_gameobject_count",
+      "entry": 835953,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "set_aura",
+      "actor": "roller",
+      "spell": 642,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "roller",
+      "spell": 642,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "roller",
+      "spell": 3365,
+      "target_gameobject": 835953
+    },
+    {
+      "action": "wait",
+      "ms": 5500
+    },
+    {
+      "action": "assert",
+      "label": "the first member opens the cache",
+      "actor": "roller",
+      "metric": "cast_failure",
+      "spell": 3365,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "the cache offers the ring to the group",
+      "actor": "roller",
+      "metric": "loot_entry",
+      "item": 500813,
+      "equals": 500813,
+      "within_ms": 5000
+    },
+    {
+      "action": "close_loot",
+      "actor": "roller"
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "set_aura",
+      "actor": "other",
+      "spell": 642,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "other",
+      "spell": 642,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "other",
+      "spell": 3365,
+      "target_gameobject": 835953
+    },
+    {
+      "action": "wait",
+      "ms": 5500
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the cache gives no new loot while the roll is pending",
+      "actor": "other",
+      "metric": "loot_count",
+      "equals": 0
+    },
+    {
+      "action": "close_loot",
+      "actor": "other"
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "loot_roll",
+      "actor": "roller",
+      "item": 500813,
+      "vote": 0
+    },
+    {
+      "action": "loot_roll",
+      "actor": "other",
+      "item": 500813,
+      "vote": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "roller",
+      "spell": 642,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "roller",
+      "spell": 642,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "roller",
+      "spell": 3365,
+      "target_gameobject": 835953
+    },
+    {
+      "action": "wait",
+      "ms": 5500
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: the cache reopens after both players pass, before the roll timer expires",
+      "actor": "roller",
+      "metric": "loot_entry",
+      "item": 500813,
+      "equals": 500813,
+      "within_ms": 2000
+    },
+    {
+      "action": "loot_roll",
+      "actor": "roller",
+      "item": 500813,
+      "vote": 1
+    },
+    {
+      "action": "loot_roll",
+      "actor": "other",
+      "item": 500813,
+      "vote": 0
+    },
+    {
+      "action": "assert",
+      "label": "DISCRIMINATING: a new roll starts after reopening, and the need roll wins the ring",
+      "actor": "roller",
+      "metric": "item_count",
+      "item": 500813,
+      "equals": 1,
+      "within_ms": 2000
+    },
+    {
+      "action": "assert",
+      "label": "the passing member gets nothing",
+      "actor": "other",
+      "metric": "item_count",
+      "item": 500813,
+      "equals": 0
+    },
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "set_aura",
+      "actor": "roller",
+      "spell": 642,
+      "stacks": 0
+    },
+    {
+      "action": "set_aura",
+      "actor": "roller",
+      "spell": 642,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "roller",
+      "spell": 3365,
+      "target_gameobject": 835953
+    },
+    {
+      "action": "wait",
+      "ms": 5500
+    },
+    {
+      "action": "assert",
+      "label": "the roll winner finds the cache spent",
+      "actor": "roller",
+      "metric": "loot_count",
+      "item": 500813,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "label": "the roll winner still carries exactly one ring",
+      "actor": "roller",
+      "metric": "item_count",
+      "item": 500813,
+      "equals": 1
+    },
+    {
+      "action": "close_loot",
+      "actor": "roller"
+    }
+  ]
+}

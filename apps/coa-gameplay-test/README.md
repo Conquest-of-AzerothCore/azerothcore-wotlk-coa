@@ -1494,6 +1494,8 @@ for that quest contains that text anywhere (title, log, tracker or completion st
 before one arrives.
 `quest_query_type` takes the same arguments and returns the quest type (`QuestInfoID`, 1 for Group) in the last quest
 query response for that quest, or -1 before one arrives.
+`quest_query_sort` takes the same arguments and returns the quest's zone or sort (`QuestSortID`; an AreaTable id, or a
+negative QuestSort id) in the last quest query response for that quest, or -1 before one arrives.
 
 `dungeon_difficulty_packet` takes a player `actor` and `value` (0, 1 or 2), sends the native dungeon
 selection packet through the packet hook and typed session handler, and does not bypass its group or
