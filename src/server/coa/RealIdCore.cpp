@@ -1,0 +1,138 @@
+#include "RealIdCore.h"
+#include "AscensionPresencePrivacyPolicy.h"
+
+namespace RealId
+{
+    namespace
+    {
+        void PutU8(Bytes& out, std::uint8_t v) { out.push_back(v); }
+
+        void PutU32(Bytes& out, std::uint32_t v)
+        {
+            for (int i = 0; i < 4; ++i)
+                out.push_back(std::uint8_t(v >> (i * 8)));
+        }
+
+        void PutU64(Bytes& out, std::uint64_t v)
+        {
+            for (int i = 0; i < 8; ++i)
+                out.push_back(std::uint8_t(v >> (i * 8)));
+        }
+
+        // u32 length, then raw bytes, no terminator
+        void PutString(Bytes& out, std::string const& s)
+        {
+            PutU32(out, std::uint32_t(s.size()));
+            out.insert(out.end(), s.begin(), s.end());
+        }
+
+        void PutRecord(Bytes& out, FriendRecord const& r)
+        {
+            PutU32(out, r.presenceId);
+            PutString(out, r.displayName);
+            PutString(out, r.note);
+            PutU8(out, r.online ? 1 : 0);
+            if (!r.online)
+                return;
+            PutU64(out, r.guid);
+            PutString(out, r.charName);
+            PutU8(out, r.cls);
+            PutU8(out, r.race);
+            PutU8(out, r.level);
+            PutU32(out, r.zone);
+            PutU8(out, r.flags);
+            PutU8(out, r.team);
+        }
+
+        void PutInvite(Bytes& out, InviteRecord const& i)
+        {
+            PutU32(out, i.inviteId);
+            PutString(out, i.displayName);
+            PutString(out, i.note);
+            PutU32(out, i.sentTime);
+        }
+    }
+
+    bool Visible(Viewer const& viewer, Presence const& target)
+    {
+        if (target.gm)
+            return false;
+        if (viewer.gm)
+            return true;
+        return !PresencePrivacy::RealIdHidden(viewer.team == target.team, target.highRisk, target.mercenary);
+    }
+
+    FriendRecord BuildRecord(std::uint32_t presenceId, std::string const& note, std::string const& offlineName,
+                             Presence const* target, Viewer const& viewer)
+    {
+        FriendRecord r{presenceId, offlineName, note, false, 0, {}, 0, 0, 0, 0, 0, 0};
+        if (!target || !Visible(viewer, *target))
+            return r;
+        r.displayName = target->name;
+        r.online = true;
+        r.guid = target->guid;
+        r.charName = target->name;
+        r.cls = target->cls;
+        r.race = target->race;
+        r.level = target->level;
+        r.zone = target->zone;
+        r.flags = target->flags;
+        r.team = target->team;
+        return r;
+    }
+
+    Bytes EncodeFeature(bool enabled, std::uint32_t ownAccountId)
+    {
+        Bytes b;
+        PutU8(b, enabled ? 1 : 0);
+        PutU32(b, ownAccountId);
+        return b;
+    }
+
+    Bytes EncodeList(std::vector<FriendRecord> const& friends, std::vector<InviteRecord> const& invites)
+    {
+        Bytes b;
+        PutU32(b, std::uint32_t(friends.size()));
+        for (auto const& r : friends)
+            PutRecord(b, r);
+        PutU32(b, std::uint32_t(invites.size()));
+        for (auto const& i : invites)
+            PutInvite(b, i);
+        return b;
+    }
+
+    Bytes EncodeFriendUpdate(FriendRecord const& r)
+    {
+        Bytes b;
+        PutRecord(b, r);
+        return b;
+    }
+
+    Bytes EncodeU32(std::uint32_t v)
+    {
+        Bytes b;
+        PutU32(b, v);
+        return b;
+    }
+
+    Bytes EncodeInviteAdded(InviteRecord const& i)
+    {
+        Bytes b;
+        PutInvite(b, i);
+        return b;
+    }
+
+    Bytes EncodeWhisper(std::uint32_t presenceId, bool outgoingInform, std::string const& text)
+    {
+        Bytes b;
+        PutU32(b, presenceId);
+        PutU8(b, outgoingInform ? 1 : 0);
+        PutString(b, text);
+        return b;
+    }
+
+    Bytes EncodeResult(Result r)
+    {
+        return Bytes{std::uint8_t(r)};
+    }
+}

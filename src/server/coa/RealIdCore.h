@@ -1,0 +1,66 @@
+#ifndef COA_REAL_ID_CORE_H
+#define COA_REAL_ID_CORE_H
+
+#include <cstdint>
+#include <deque>
+#include <map>
+#include <optional>
+#include <string>
+#include <vector>
+
+// Real ID friends: pure types, privacy rule and wire encoding. Protocol: docs/coa/realid-friends.md
+namespace RealId
+{
+    enum Opcode : std::uint16_t
+    {
+        CMSG_HELLO = 0x5EA, CMSG_INVITE = 0x5EB, CMSG_INVITE_RESPOND = 0x5EC, CMSG_REMOVE = 0x5ED,
+        CMSG_SET_NOTE = 0x5EE, CMSG_WHISPER = 0x5EF, SMSG_FEATURE = 0x5F0, SMSG_LIST = 0x5F1,
+        SMSG_FRIEND_UPDATE = 0x5D6, SMSG_FRIEND_REMOVED = 0x5D7, SMSG_INVITE_ADDED = 0x5D8,
+        SMSG_INVITE_REMOVED = 0x5D9, SMSG_WHISPER = 0x5CF, SMSG_RESULT = 0x5D0
+    };
+
+    enum Result : std::uint8_t
+    {
+        INVITE_SENT = 0, INVALID_TARGET = 1, THROTTLED = 2, FRIEND_LIMIT = 3,
+        WHISPER_OFFLINE = 4, WHISPER_SENDER_HIDDEN = 5, MUTED = 6
+    };
+
+    constexpr std::uint32_t FriendLimit = 100, InvitesPerHour = 10, PendingIncomingLimit = 50,
+        InviteExpirySeconds = 30 * 24 * 3600, NoteMaxChars = 127, WhisperMaxChars = 255;
+
+    enum PresenceFlags : std::uint8_t { PRESENCE_AFK = 1, PRESENCE_DND = 2 };
+
+    struct Presence
+    {
+        std::uint64_t guid; std::string name; std::uint8_t cls, race, level; std::uint32_t zone; std::uint8_t flags;
+        std::uint8_t team; bool highRisk, mercenary, gm;
+        bool operator==(Presence const&) const = default;
+    };
+
+    struct Viewer { std::uint8_t team; bool gm; };
+
+    struct FriendRecord
+    {
+        std::uint32_t presenceId; std::string displayName, note; bool online; std::uint64_t guid;
+        std::string charName; std::uint8_t cls, race, level; std::uint32_t zone; std::uint8_t flags, team;
+        bool operator==(FriendRecord const&) const = default;
+    };
+
+    struct InviteRecord { std::uint32_t inviteId; std::string displayName, note; std::uint32_t sentTime; };
+
+    bool Visible(Viewer const& viewer, Presence const& target);
+    // target == nullptr means offline; a target the viewer may not see yields the identical offline record.
+    FriendRecord BuildRecord(std::uint32_t presenceId, std::string const& note, std::string const& offlineName,
+                             Presence const* target, Viewer const& viewer);
+
+    using Bytes = std::vector<std::uint8_t>;
+    Bytes EncodeFeature(bool enabled, std::uint32_t ownAccountId);
+    Bytes EncodeList(std::vector<FriendRecord> const&, std::vector<InviteRecord> const&);
+    Bytes EncodeFriendUpdate(FriendRecord const&);
+    Bytes EncodeU32(std::uint32_t);  // FRIEND_REMOVED / INVITE_REMOVED payload
+    Bytes EncodeInviteAdded(InviteRecord const&);
+    Bytes EncodeWhisper(std::uint32_t presenceId, bool outgoingInform, std::string const& text);
+    Bytes EncodeResult(Result);
+}
+
+#endif
