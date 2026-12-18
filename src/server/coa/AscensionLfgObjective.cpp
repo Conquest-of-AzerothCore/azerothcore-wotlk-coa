@@ -78,13 +78,24 @@ bool IsCreditedFinalEncounter(std::list<DungeonEncounter const*> const* encounte
         });
 }
 
-bool RewardedByDungeonFinder(ObjectGuid guid, uint32 dungeonId)
+bool RewardedByDungeonFinder(Player* player, uint32 dungeonId)
 {
-    if (sLFGMgr->GetClassicRandomFallback(dungeonId))
-        return true;
-    lfg::LfgDungeonSet const& selected = sLFGMgr->GetSelectedDungeons(guid);
+    lfg::LfgDungeonSet const& selected = sLFGMgr->GetSelectedDungeons(player->GetGUID());
     lfg::LFGDungeonData const* chosen = selected.empty() ? nullptr : sLFGMgr->GetLFGDungeon(*selected.begin());
-    return chosen && (chosen->type == lfg::LFG_TYPE_RANDOM || chosen->seasonal);
+    if (!chosen || (chosen->type != lfg::LFG_TYPE_RANDOM && !chosen->seasonal))
+        chosen = sLFGMgr->GetClassicRandomFallback(dungeonId);
+    if (!chosen || (chosen->type != lfg::LFG_TYPE_RANDOM && !chosen->seasonal))
+        return false;
+    if (player->HasPlayerFlag(PLAYER_FLAGS_NO_PLAY_TIME))
+        return false;
+
+    lfg::LfgReward const* reward = sLFGMgr->GetRandomDungeonReward(chosen->id, player->GetLevel());
+    if (!reward)
+        return false;
+    Quest const* first = sObjectMgr->GetQuestTemplate(reward->firstQuest);
+    if (!first)
+        return false;
+    return player->CanRewardQuest(first, false) || sObjectMgr->GetQuestTemplate(reward->otherQuest);
 }
 
 void SendUnrewardedCompletion(Map* map, ObjectGuid groupGuid, uint32 dungeonId)
@@ -98,7 +109,7 @@ void SendUnrewardedCompletion(Map* map, ObjectGuid groupGuid, uint32 dungeonId)
         Group const* group = player->GetGroup();
         if (!group || group->GetGUID() != groupGuid ||
             sLFGMgr->GetState(player->GetGUID()) == lfg::LFG_STATE_FINISHED_DUNGEON ||
-            RewardedByDungeonFinder(player->GetGUID(), dungeonId))
+            RewardedByDungeonFinder(player, dungeonId))
             return;
 
         WorldPacket data(SMSG_LFG_PLAYER_REWARD, 4 + 4 + 1 + 4 + 4 + 4 + 4 + 4 + 1);
