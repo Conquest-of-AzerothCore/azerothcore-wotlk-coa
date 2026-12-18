@@ -686,6 +686,11 @@ DungeonTuning::TestOverride::~TestOverride()
     PublishDifficulty();
 }
 
+bool DungeonTuning::IsMythicPlusRun(Map const* map)
+{
+    return map && IsMythicPlusInstance(map);
+}
+
 void DungeonTuning::OnMythicPlusStart(Map* map)
 {
     if (!map || !map->IsNonRaidDungeon() || map->GetDifficulty() != DUNGEON_DIFFICULTY_EPIC)

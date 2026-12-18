@@ -4,6 +4,7 @@
 
 #include "AscensionCacheRewards.h"
 #include "AscensionSpecLoot.h"
+#include "CoADungeonTuning.h"
 #include "CoAEconomyLog.h"
 #include "Containers.h"
 #include "Creature.h"
@@ -13,8 +14,10 @@
 #include "Group.h"
 #include "Item.h"
 #include "ItemScript.h"
+#include "LFGMgr.h"
 #include "Log.h"
 #include "LootMgr.h"
+#include "Mail.h"
 #include "Map.h"
 #include "ObjectMgr.h"
 #include "Player.h"
@@ -41,10 +44,11 @@ namespace
 
     std::unordered_set<uint32> MarkBosses;
 
-    bool IsHeroicVanillaDungeon(Map const* map)
+    bool GivesMarkOfTriumph(Map const* map)
     {
-        return map && map->IsNonRaidDungeon() && DungeonHealth::IsVanillaDungeon(map->GetId()) &&
-            map->GetSpawnMode() == 1;
+        if (!map || !map->IsNonRaidDungeon() || !DungeonHealth::IsVanillaDungeon(map->GetId()))
+            return false;
+        return map->GetSpawnMode() == 1 || (map->GetSpawnMode() == 2 && !DungeonTuning::IsMythicPlusRun(map));
     }
 
     bool PlayerCanWear(Player const* player, ItemTemplate const* item)
@@ -173,6 +177,39 @@ namespace
         return group && group->isLFGGroup();
     }
 
+    void GrantOrMail(Player* player, uint32 itemId, uint32 count)
+    {
+        ItemPosCountVec dest;
+        if (player->CanStoreNewItem(NULL_BAG, NULL_SLOT, dest, itemId, count) == EQUIP_ERR_OK)
+        {
+            if (Item* item = player->StoreNewItem(dest, itemId, true))
+            {
+                player->SendNewItem(item, count, true, false);
+                return;
+            }
+        }
+
+        Item* item = Item::CreateItem(itemId, count, player);
+        if (!item)
+            return;
+
+        CharacterDatabaseTransaction trans = CharacterDatabase.BeginTransaction();
+        item->SaveToDB(trans);
+        MailDraft("Dungeon Reward", "Your bags were full, so your dungeon reward was sent by mail.")
+            .AddItem(item)
+            .SendMailTo(trans, MailReceiver(player), MailSender(player));
+        CharacterDatabase.CommitTransaction(trans);
+    }
+
+    bool QueuedRandomDungeon(Player const* player)
+    {
+        if (!InDungeonFinderGroup(player))
+            return false;
+        lfg::LfgDungeonSet const& selected = sLFGMgr->GetSelectedDungeons(player->GetGUID());
+        lfg::LFGDungeonData const* dungeon = selected.empty() ? nullptr : sLFGMgr->GetLFGDungeon(*selected.begin());
+        return dungeon && dungeon->type == lfg::LFG_TYPE_RANDOM;
+    }
+
     bool IsDungeonSpoils(Item const* item)
     {
         return item && item->GetTemplate()->HasFlag(ITEM_FLAG_HAS_LOOT) &&
@@ -290,30 +327,26 @@ public:
     {
         if (!dungeonCompleted || !map || !map->IsNonRaidDungeon() || !DungeonHealth::IsVanillaDungeon(map->GetId()))
             return;
-        uint32 const reward = FinalBossReward(map->GetSpawnMode());
+        uint32 const reward = FinalBossReward(map);
         if (!reward)
             return;
-        map->DoForAllPlayers([reward](Player* player)
+        bool const mythicSpoils = map->GetSpawnMode() == 2;
+        map->DoForAllPlayers([reward, mythicSpoils](Player* player)
         {
-            if (reward == DungeonSpoils && InDungeonFinderGroup(player))
-                return;
             CoAEconomyLog::GainScope scope(player, CoAEconomyLog::Tag(CoAEconomyEvent::Reward, CoAGrantSource::DungeonBoss));
-            player->AddItem(reward, 1);
+            if (reward != DungeonSpoils || !InDungeonFinderGroup(player))
+                GrantOrMail(player, reward, 1);
+            if (mythicSpoils && !QueuedRandomDungeon(player))
+                GrantOrMail(player, DungeonSpoilsMythic, 1);
         });
     }
 
 private:
-    static uint32 FinalBossReward(uint8 spawnMode)
+    static uint32 FinalBossReward(Map const* map)
     {
-        switch (spawnMode)
-        {
-            case 0:
-                return DungeonSpoils;
-            case 1:
-                return MarkOfTriumph;
-            default:
-                return 0;
-        }
+        if (map->GetSpawnMode() == 0)
+            return DungeonSpoils;
+        return GivesMarkOfTriumph(map) ? MarkOfTriumph : 0;
     }
 };
 
@@ -332,7 +365,7 @@ public:
                 MarkBosses.insert(result->Fetch()[0].Get<uint32>());
             } while (result->NextRow());
         }
-        LOG_INFO("server.loading", ">> Loaded {} CoA dungeon bosses that give a Mark of Triumph on Heroic", MarkBosses.size());
+        LOG_INFO("server.loading", ">> Loaded {} CoA dungeon bosses that give a Mark of Triumph on Heroic and Mythic", MarkBosses.size());
     }
 };
 
@@ -344,12 +377,12 @@ public:
     void OnUnitDeath(Unit* unit, Unit*) override
     {
         Creature const* boss = unit ? unit->ToCreature() : nullptr;
-        if (!boss || !MarkBosses.count(boss->GetEntry()) || !IsHeroicVanillaDungeon(boss->GetMap()))
+        if (!boss || !MarkBosses.count(boss->GetEntry()) || !GivesMarkOfTriumph(boss->GetMap()))
             return;
         boss->GetMap()->DoForAllPlayers([](Player* player)
         {
             CoAEconomyLog::GainScope scope(player, CoAEconomyLog::Tag(CoAEconomyEvent::Reward, CoAGrantSource::DungeonBoss));
-            player->AddItem(MarkOfTriumph, 1);
+            GrantOrMail(player, MarkOfTriumph, 1);
         });
     }
 };
