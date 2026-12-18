@@ -16,11 +16,13 @@
 #include "Random.h"
 #include "WorldScript.h"
 #include <algorithm>
+#include <array>
 #include <mutex>
 #include <set>
 #include <shared_mutex>
 #include <tuple>
 #include <unordered_map>
+#include <utility>
 #include <vector>
 
 namespace
@@ -28,6 +30,8 @@ namespace
     constexpr uint8 MaxReferenceDepth = 4;
     constexpr int32 ConditionSourceCreatureLoot = 1;
     constexpr int32 ConditionSourceReferenceLoot = 10;
+    constexpr float SharedLootPartnerRange = 250.0f;
+    constexpr std::array<std::pair<uint32, uint32>, 1> SharedLootPairs = { { { 5719, 5722 } } };
 
     struct GearRow
     {
@@ -188,6 +192,37 @@ namespace
         }
     }
 
+    void RemoveBossGear(Loot& loot, size_t keep)
+    {
+        std::vector<LootItem> kept;
+        kept.reserve(loot.items.size());
+        for (size_t i = 0; i < loot.items.size(); ++i)
+        {
+            if (i != keep && IsBossGear(loot.items[i]))
+            {
+                ItemTemplate const* proto = sObjectMgr->GetItemTemplate(loot.items[i].itemid);
+                if (loot.items[i].conditions.empty() && !proto->HasFlag(ITEM_FLAG_MULTI_DROP) && loot.unlootedCount)
+                    --loot.unlootedCount;
+                continue;
+            }
+            kept.push_back(loot.items[i]);
+        }
+        loot.items.swap(kept);
+        for (size_t i = 0; i < loot.items.size(); ++i)
+            loot.items[i].itemIndex = uint32(i);
+    }
+
+    bool SharedLootPartnerAlive(Creature* creature)
+    {
+        for (auto const& [first, second] : SharedLootPairs)
+        {
+            uint32 const partner = creature->GetEntry() == first ? second : creature->GetEntry() == second ? first : 0;
+            if (partner)
+                return creature->FindNearestCreature(partner, SharedLootPartnerRange, true) != nullptr;
+        }
+        return false;
+    }
+
     void GuaranteeOneGearDrop(Loot& loot, uint32 lootId, uint8 difficulty)
     {
         std::vector<size_t> rolled;
@@ -200,23 +235,7 @@ namespace
 
         if (!rolled.empty())
         {
-            size_t const keep = rolled[urand(0, uint32(rolled.size() - 1))];
-            std::vector<LootItem> kept;
-            kept.reserve(loot.items.size());
-            for (size_t i = 0; i < loot.items.size(); ++i)
-            {
-                if (i != keep && IsBossGear(loot.items[i]))
-                {
-                    ItemTemplate const* proto = sObjectMgr->GetItemTemplate(loot.items[i].itemid);
-                    if (loot.items[i].conditions.empty() && !proto->HasFlag(ITEM_FLAG_MULTI_DROP) && loot.unlootedCount)
-                        --loot.unlootedCount;
-                    continue;
-                }
-                kept.push_back(loot.items[i]);
-            }
-            loot.items.swap(kept);
-            for (size_t i = 0; i < loot.items.size(); ++i)
-                loot.items[i].itemIndex = uint32(i);
+            RemoveBossGear(loot, rolled[urand(0, uint32(rolled.size() - 1))]);
             return;
         }
 
@@ -274,6 +293,12 @@ public:
             return;
 
         ApplyVariants(*loot, difficulty);
+
+        if (&store == &LootTemplates_Creature && creature && difficulty && SharedLootPartnerAlive(creature))
+        {
+            RemoveBossGear(*loot, loot->items.size());
+            return;
+        }
 
         if (&store == &LootTemplates_Creature && creature &&
             (creature->IsDungeonBoss() || creature->GetCreatureTemplate()->rank == CREATURE_ELITE_WORLDBOSS))
