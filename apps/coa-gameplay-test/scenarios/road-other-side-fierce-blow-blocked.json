@@ -5,8 +5,8 @@
     "Vaults of Inquisition (936) and Road to De Other Side (937) had their own Fierce Blow (975011) script, which",
     "dropped the spell's damage and dealt a hand-made swing past the block, crit and resilience rolls. Fierce Blow now",
     "uses one script everywhere that only sets the amount, so the spell's own rolls apply. A shielded tank under Shield",
-    "Block (2565, +100% block chance) faces a creature casting 10 Fierce Blows in Road to De Other Side: at least 8 of",
-    "them are blocked, where the old script blocked none."
+    "Block (2565, +100% block chance, at least 90% after the level roll) faces a creature casting 10 Fierce Blows in",
+    "Road to De Other Side: at least 6 of them are blocked (below 0.1% to miss), where the old script blocked none."
   ],
   "timeout_ms": 60000,
   "location": {
@@ -93,10 +93,10 @@
     },
     {
       "action": "assert",
-      "label": "CONTROL: the tank blocks every frontal attack it can block",
+      "label": "CONTROL: the tank blocks at least 90% of frontal attacks",
       "actor": "tank",
       "metric": "block_chance",
-      "min": 100
+      "min": 90
     },
     {
       "action": "cast",
@@ -211,14 +211,14 @@
     },
     {
       "action": "assert",
-      "label": "Fierce Blow in Road to De Other Side can be blocked",
+      "label": "Fierce Blow in Road to De Other Side can be blocked: at least 6 of 10",
       "actor": "tank",
       "metric": "spell_damage_count",
       "spell": 975011,
       "caster": "spider",
       "target": "tank",
       "blocked": true,
-      "min": 8
+      "min": 6
     }
   ]
 }
