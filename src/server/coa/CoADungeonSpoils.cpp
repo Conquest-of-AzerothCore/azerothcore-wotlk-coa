@@ -30,6 +30,7 @@
 #include <array>
 #include <iterator>
 #include <limits>
+#include <unordered_map>
 #include <unordered_set>
 #include <vector>
 
@@ -44,11 +45,12 @@ namespace
     constexpr uint32 SpoilsLevelWindow = 3;
 
     std::unordered_set<uint32> MarkBosses;
+    std::unordered_map<uint32, uint32> MarkBossPartners;
     uint32 MarkGainRate = 1;
 
     void LoadMarkGainRate()
     {
-        MarkGainRate = std::max<uint32>(1, sConfigMgr->GetOption<uint32>("CoA.MarkOfTriumph.GainRate", 1));
+        MarkGainRate = std::max<uint32>(1, sConfigMgr->GetOption<uint32>("MythicPlus.MarkOfTriumph.GainRate", 1));
     }
 
     bool GivesMarkOfTriumph(Map const* map)
@@ -395,6 +397,15 @@ public:
             } while (result->NextRow());
         }
         LOG_INFO("server.loading", ">> Loaded {} CoA dungeon bosses that give a Mark of Triumph on Heroic and Mythic", MarkBosses.size());
+        MarkBossPartners.clear();
+        if (QueryResult result = WorldDatabase.Query("SELECT entry, partner FROM coa_dungeon_mark_boss_pairs"))
+        {
+            do
+            {
+                Field* fields = result->Fetch();
+                MarkBossPartners[fields[0].Get<uint32>()] = fields[1].Get<uint32>();
+            } while (result->NextRow());
+        }
     }
 };
 
@@ -408,11 +419,20 @@ public:
         Creature const* boss = unit ? unit->ToCreature() : nullptr;
         if (!boss || !MarkBosses.count(boss->GetEntry()) || !GivesMarkOfTriumph(boss->GetMap()))
             return;
+        if (PartnerStillAlive(boss))
+            return;
         boss->GetMap()->DoForAllPlayers([](Player* player)
         {
             CoAEconomyLog::GainScope scope(player, CoAEconomyLog::Tag(CoAEconomyEvent::Reward, CoAGrantSource::DungeonBoss));
             GrantOrMail(player, MarkOfTriumph, MarkGainRate);
         });
+    }
+
+private:
+    static bool PartnerStillAlive(Creature const* boss)
+    {
+        auto const partner = MarkBossPartners.find(boss->GetEntry());
+        return partner != MarkBossPartners.end() && boss->FindNearestCreature(partner->second, 200.0f, true);
     }
 };
 

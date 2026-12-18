@@ -5280,10 +5280,3 @@ Social.AccountWideFriends = 0
 
 CoA.Mythic.ExtraAbilities.Enable = 0
 
-#
-#    CoA.MarkOfTriumph.GainRate
-#        Description: Multiplier for the Marks of Triumph a dungeon boss and a dungeon completion give.
-#                     Values below 1 count as 1. Reloadable.
-#        Default:     1
-
-CoA.MarkOfTriumph.GainRate = 1
