@@ -149,7 +149,14 @@ Offline/hidden Record: `u32 presenceId, str displayName, str note, u8 0` and not
 `src/server/coa/RealIdFriendsScripts.cpp` claims the six `CMSG_*` opcodes through `AscensionCompatOpcodes`. Those
 handlers run on the network thread: they only parse the payload and queue `{accountId, opcode, values}`. A malformed
 payload (short read, a `str` longer than the remaining bytes or than 1024 bytes) is dropped silently. While the
-feature is disabled only `CMSG_HELLO` is queued; the others are consumed and ignored.
+feature is disabled only `CMSG_HELLO` is queued; the others are consumed and ignored. The flag is cached when the
+world starts (`WorldScript::OnStartup`); until then only `CMSG_HELLO` is queued.
+
+These packets bypass the session AntiDOS, so the queue limits them itself (excess is dropped silently):
+
+- at most 16 queued requests per account per world tick, and 4096 in total;
+- at most one pending `CMSG_HELLO` per account (a repeat while one is queued or waiting is ignored);
+- at most 5 Real ID whispers per account per rolling 10 s, checked on the world thread before `HandleWhisper`.
 
 The world thread drains the queue in `WorldScript::OnUpdate`, re-resolving the player from the account id; a request
 whose player is not in world is dropped, except `CMSG_HELLO`, which waits up to 30 s for the player to enter the world.
@@ -159,12 +166,17 @@ thread and also completes pending invite lookups.
 
 ## Verification
 
-From the repository root, inside the MSVC environment (`vcvars64.bat`):
+From the repository root, inside the MSVC environment (`vcvars64.bat`), run the Real ID harness directly and the
+source and build stages:
 
 ```
 python -B apps/coa-tests/realid_friends/run.py
 python -B tools/verify_all.py --stages source,build --base main --settings conf/verify-realid.json
 ```
+
+The full `harness` stage is left out: on the development machine it has about 329 failures that come from the
+environment (missing modules and compilers such as `g++`), not from this feature. The `realid_friends` harness is
+therefore run on its own, as above.
 
 Live end-to-end check deferred to the Coa64 client plan (two accounts; mixed-case email invite; accept; presence;
 high-risk aura with enemy-team viewer -> offline, same-team viewer -> online).

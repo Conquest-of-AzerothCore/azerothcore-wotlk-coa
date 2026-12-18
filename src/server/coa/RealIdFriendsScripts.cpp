@@ -2,6 +2,7 @@
 
 #include "AscensionCompatOpcodes.h"
 #include "ByteBuffer.h"
+#include "GameTime.h"
 #include "Player.h"
 #include "RealIdCore.h"
 #include "RealIdFriends.h"
@@ -10,17 +11,23 @@
 #include "WorldSession.h"
 #include "WorldSessionMgr.h"
 
+#include <atomic>
 #include <deque>
 #include <mutex>
 #include <string>
+#include <unordered_map>
+#include <unordered_set>
 #include <vector>
 
 namespace
 {
     constexpr std::uint32_t MaxWireString = 1024;
     constexpr std::size_t MaxPendingRequests = 4096;
+    constexpr std::uint32_t MaxRequestsPerAccount = 16;
     constexpr std::uint32_t HelloRetryMs = 30000;
     constexpr std::uint32_t PollIntervalMs = 1000;
+    constexpr std::size_t WhispersPerWindow = 5;
+    constexpr std::uint64_t WhisperWindowMs = 10000;
 
     struct Request
     {
@@ -33,9 +40,15 @@ namespace
         std::uint32_t helloWaitedMs = 0;
     };
 
+    std::atomic<bool> FeatureEnabled = false;
+
     std::mutex PendingMutex;
     std::vector<Request> Pending;
+    std::unordered_map<std::uint32_t, std::uint32_t> QueuedPerAccount;
+    std::unordered_set<std::uint32_t> HelloAccounts;
+
     std::deque<Request> DeferredHellos;
+    std::unordered_map<std::uint32_t, std::deque<std::uint64_t>> RecentWhispers;
     std::uint32_t PollTimer = 0;
 
     bool ReadString(WorldPacket& packet, std::string& text)
@@ -78,7 +91,7 @@ namespace
             return true;
 
         std::uint16_t const opcode = std::uint16_t(received.GetOpcode());
-        if (opcode != RealId::CMSG_HELLO && !RealIdFriends::Enabled())
+        if (opcode != RealId::CMSG_HELLO && !FeatureEnabled.load(std::memory_order_relaxed))
             return true;
 
         Request request;
@@ -97,9 +110,46 @@ namespace
         }
 
         std::lock_guard lock(PendingMutex);
-        if (Pending.size() < MaxPendingRequests)
-            Pending.push_back(std::move(request));
+        if (Pending.size() >= MaxPendingRequests)
+            return true;
+        std::uint32_t& queued = QueuedPerAccount[request.account];
+        if (queued >= MaxRequestsPerAccount)
+            return true;
+        if (opcode == RealId::CMSG_HELLO && !HelloAccounts.insert(request.account).second)
+            return true;
+        ++queued;
+        Pending.push_back(std::move(request));
         return true;
+    }
+
+    void ForgetHello(std::uint32_t account)
+    {
+        std::lock_guard lock(PendingMutex);
+        HelloAccounts.erase(account);
+    }
+
+    bool AllowWhisper(std::uint32_t account)
+    {
+        std::uint64_t const now = GameTime::GetGameTimeMS().count();
+        std::deque<std::uint64_t>& recent = RecentWhispers[account];
+        while (!recent.empty() && now - recent.front() >= WhisperWindowMs)
+            recent.pop_front();
+        if (recent.size() >= WhispersPerWindow)
+            return false;
+        recent.push_back(now);
+        return true;
+    }
+
+    void PruneWhispers()
+    {
+        std::uint64_t const now = GameTime::GetGameTimeMS().count();
+        for (auto it = RecentWhispers.begin(); it != RecentWhispers.end();)
+        {
+            if (it->second.empty() || now - it->second.back() >= WhisperWindowMs)
+                it = RecentWhispers.erase(it);
+            else
+                ++it;
+        }
     }
 
     Player* InWorldPlayer(std::uint32_t account)
@@ -131,7 +181,8 @@ namespace
                 RealIdFriends::HandleSetNote(player, request.id, std::move(request.first));
                 break;
             case RealId::CMSG_WHISPER:
-                RealIdFriends::HandleWhisper(player, request.id, std::move(request.first));
+                if (AllowWhisper(request.account))
+                    RealIdFriends::HandleWhisper(player, request.id, std::move(request.first));
                 break;
             default:
                 break;
@@ -147,12 +198,15 @@ namespace
             DeferredHellos.pop_front();
             if (Player* player = InWorldPlayer(request.account))
             {
+                ForgetHello(request.account);
                 Apply(player, request);
                 continue;
             }
             request.helloWaitedMs += diff;
             if (request.helloWaitedMs < HelloRetryMs && sWorldSessionMgr->FindSession(request.account))
                 DeferredHellos.push_back(std::move(request));
+            else
+                ForgetHello(request.account);
         }
     }
 
@@ -162,13 +216,19 @@ namespace
         {
             std::lock_guard lock(PendingMutex);
             requests.swap(Pending);
+            QueuedPerAccount.clear();
         }
 
         for (Request& request : requests)
         {
+            bool const hello = request.opcode == RealId::CMSG_HELLO;
             if (Player* player = InWorldPlayer(request.account))
+            {
+                if (hello)
+                    ForgetHello(request.account);
                 Apply(player, request);
-            else if (request.opcode == RealId::CMSG_HELLO && DeferredHellos.size() < MaxPendingRequests)
+            }
+            else if (hello)
                 DeferredHellos.push_back(std::move(request));
         }
     }
@@ -180,7 +240,8 @@ namespace
 
         void OnStartup() override
         {
-            if (RealIdFriends::Enabled())
+            FeatureEnabled = RealIdFriends::Enabled();
+            if (FeatureEnabled)
                 RealIdFriends::PurgeExpiredInvites();
         }
 
@@ -193,6 +254,7 @@ namespace
             if (PollTimer < PollIntervalMs)
                 return;
             PollTimer = 0;
+            PruneWhispers();
             RealIdFriends::PollPresence();
         }
     };
