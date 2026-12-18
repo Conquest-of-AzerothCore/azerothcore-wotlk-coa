@@ -112,10 +112,16 @@ Offline/hidden Record: `u32 presenceId, str displayName, str note, u8 0` and not
 
 ## Invite rules
 
-- Target parsing: contains `@` -> email; all digits -> account id; anything else -> `INVALID_TARGET`.
+- Target parsing: contains `@` -> email; all digits -> account id; anything else -> `INVALID_TARGET`. An empty
+  target, or an all-digit target that is 0 or exceeds u32 (more than 10 digits or > 4294967295), is also
+  `INVALID_TARGET`.
+- Email targets are normalised with `Utf8ToUpperOnlyLatin` and matched against `account.email`; every matching
+  account gets an invite.
 - The sender always gets `INVITE_SENT` for a well-formed target. Nothing about the target (existence, self, already
-  friends, blocked, pending-invite cap) is revealed; such invites are silently dropped. Excess pending incoming
-  invites (over 50 for the target) are likewise silently dropped.
+  friends, pending-invite cap) is revealed; such invites are silently dropped. Excess pending incoming invites
+  (over 50 for the target) are likewise silently dropped.
 - `FRIEND_LIMIT` applies only to the sender's own list being at 100.
-- Throttling: more than 10 invites per hour from a sender answers `THROTTLED`.
+- Throttling: 10 invites per rolling hour per sender. EVERY well-formed invite counts toward the throttle,
+  whatever its outcome (dropped, unknown target, self, existing friend). The throttle is checked before any
+  lookup, so `THROTTLED` cannot be used as a side channel to probe targets.
 - Pending invites expire after 30 days.
