@@ -1,0 +1,112 @@
+{
+  "schema": 1,
+  "name": "Worldforged Stashed Shoulderpads rest on the Dreadmaul Rock cave floor (#13932)",
+  "contract": "#13932 reported the Stashed Shoulderpads pickup (gameobject entry 254645, guid 6940237) in the Dreadmaul Rock cave floating. Its recorded sighting height 169.524 is about 0.6 yd above the cave floor. rev_20261217_13932 lowers it to 168.953, the height the reporter measured 0.85 yd away. Expected: the pickup rests on the floor and opens.",
+  "timeout_ms": 60000,
+  "location": {
+    "map": 0,
+    "x": -7966.57,
+    "y": -2662.25,
+    "z": 168.953,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 1,
+      "level": 60
+    }
+  ],
+  "steps": [
+    {
+      "action": "set_phase",
+      "actor": "p",
+      "value": 1
+    },
+    {
+      "action": "wait",
+      "ms": 3000
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "SETUP: the pickup is in the area",
+      "metric": "nearby_gameobject_count",
+      "entry": 254645,
+      "equals": 1
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "the pickup stays at its spot",
+      "metric": "spawn_distance",
+      "x": -7966.0,
+      "y": -2663.1,
+      "z": 168.953,
+      "max": 0.3,
+      "guid": 6940237,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "DISCRIMINATING: the pickup rests on the cave floor instead of 0.6 yd above it",
+      "metric": "spawn_ground_gap",
+      "min": -0.1,
+      "max": 0.3,
+      "guid": 6940237,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "no model surface lies just above it",
+      "metric": "spawn_headroom",
+      "min": 5,
+      "guid": 6940237,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "it is not under water",
+      "metric": "spawn_submerged",
+      "equals": 0,
+      "guid": 6940237,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "set_aura",
+      "actor": "p",
+      "spell": 642,
+      "stacks": 1
+    },
+    {
+      "action": "cast",
+      "actor": "p",
+      "spell": 3365,
+      "target_gameobject": 254645
+    },
+    {
+      "action": "wait",
+      "ms": 5500
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "the pickup is within reach and opens",
+      "metric": "cast_failure",
+      "spell": 3365,
+      "equals": 0
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "its loot is shown",
+      "metric": "loot_count",
+      "min": 1,
+      "within_ms": 3000
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "name": "The Hillsbrad Fields Copper Vein rests on the ground (#14656)",
+  "contract": "#14656 reported the Copper Vein (entry 1731, guid 202422, pool 20170) in Hillsbrad Fields floating. The stock row stood at z 103.427, 2.18 yd above the field that the CoA map patch lowered (terrain 101.25). rev_20261217_14656 rests it on the terrain like the other Hillsbrad copper veins.",
+  "timeout_ms": 60000,
+  "location": {
+    "map": 0,
+    "x": -743.0,
+    "y": 577.5,
+    "z": 101.5,
+    "o": 0
+  },
+  "players": [
+    {
+      "id": "p",
+      "race": 1,
+      "class": 1,
+      "level": 20
+    }
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "ms": 1000
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "DISCRIMINATING: the vein rests on the ground instead of 2.2 yd above it",
+      "metric": "spawn_ground_gap",
+      "min": -0.5,
+      "max": 0.5,
+      "guid": 202422,
+      "spawn_type": "gameobject"
+    },
+    {
+      "action": "assert",
+      "actor": "p",
+      "label": "it is not under water",
+      "metric": "spawn_submerged",
+      "equals": 0,
+      "guid": 202422,
+      "spawn_type": "gameobject"
+    }
+  ]
+}
