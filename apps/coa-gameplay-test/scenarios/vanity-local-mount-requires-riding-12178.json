@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "name": "Local mount wrapper rejects cast without Apprentice Riding (#12178)",
+  "contract": [
+    "#12178: spell_ascension_local_mount previously only checked SKILL_RIDING < RIDING_SKILL_NOVICE inside",
+    "HandleMount on hit, so a rider without Apprentice Riding completed the cast bar and lost the mount silently.",
+    "Adding CheckRidingSkill on OnCheckCast rejects Mechagon Enforcer Unit (1245294) immediately with",
+    "SPELL_FAILED_CUSTOM_ERROR (172) / SPELL_CUSTOM_ERROR_CANT_USE_THAT_MOUNT when Riding < 50, while Apprentice",
+    "Riding (75) still summons Ground60 mount 1245298 cleanly."
+  ],
+  "timeout_ms": 60000,
+  "location": {"map": 0, "x": -8697.71, "y": 479.867, "z": 95.3789, "o": 0},
+  "players": [
+    {"id": "rider", "race": 1, "class": 1, "level": 10}
+  ],
+  "steps": [
+    {"action": "wait", "label": "Let login hooks settle", "ms": 2000},
+    {"action": "set_skill", "actor": "rider", "skill": 762, "value": 0, "maximum": 75},
+    {"action": "learn", "actor": "rider", "spell": 1245294},
+    {"action": "assert", "label": "SETUP: rider has no Riding skill", "actor": "rider",
+     "metric": "skill_value", "skill": 762, "equals": 0},
+    {"action": "cast", "label": "Attempt Mechagon Enforcer Unit without Riding", "actor": "rider", "spell": 1245294},
+    {"action": "assert", "label": "DISCRIMINATING (#12178): local mount cast fails immediately with SPELL_FAILED_CUSTOM_ERROR (172)",
+     "actor": "rider", "metric": "cast_failure", "spell": 1245294, "equals": 172, "within_ms": 2000},
+    {"action": "assert", "label": "DISCRIMINATING (#12178): rider stays unmounted", "actor": "rider",
+     "metric": "mount_display_id", "equals": 0},
+
+    {"action": "set_skill", "actor": "rider", "skill": 762, "value": 75, "maximum": 75},
+    {"action": "cast", "label": "Cast Mechagon Enforcer Unit with Apprentice Riding", "actor": "rider", "spell": 1245294},
+    {"action": "assert", "label": "CONTROL: local mount cast succeeds with Riding 75", "actor": "rider",
+     "metric": "cast_failure", "spell": 1245294, "equals": 0, "within_ms": 4000},
+    {"action": "assert", "label": "CONTROL: Ground60 child aura 1245298 applies", "actor": "rider",
+     "metric": "aura", "spell": 1245298, "equals": 1, "within_ms": 4000},
+    {"action": "assert", "label": "CONTROL: rider gets Mechagon Enforcer mount display", "actor": "rider",
+     "metric": "mount_display_id", "min": 1}
+  ]
+}

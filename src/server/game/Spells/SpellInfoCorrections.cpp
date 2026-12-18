@@ -5188,6 +5188,12 @@ void SpellMgr::LoadSpellInfoCorrections()
         spellInfo->Attributes |= SPELL_ATTR0_ALLOW_WHILE_MOUNTED;
     });
 
+    // Hallow's End Pumpkin Treat humanoid costumes (Skeleton, Pirate Female/Male) allow mounting (#8839)
+    ApplySpellFix({ 24925, 44742, 44743 }, [](SpellInfo* spellInfo)
+    {
+        spellInfo->Attributes |= SPELL_ATTR0_ALLOW_WHILE_MOUNTED;
+    });
+
     // Glaive
     ApplySpellFix({ 36500 }, [](SpellInfo* spellInfo)
     {

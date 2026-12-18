@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "name": "Hallow's End candy humanoid costumes allow mounting (#8839)",
+  "contract": [
+    "#8839: Hallow's End Pumpkin Treat (item 20557 / spell 24930) humanoid transform auras Skeleton (24925) and",
+    "Pirate Female/Male (44742 / 44743, triggered by 24926) carried SPELL_ATTR0_NO_IMMUNITIES without",
+    "SPELL_ATTR0_ALLOW_WHILE_MOUNTED, so Spell::CheckCast rejected mount casts with SPELL_FAILED_NOT_SHAPESHIFT.",
+    "Setting SPELL_ATTR0_ALLOW_WHILE_MOUNTED on 24925, 44742, and 44743 lets transformed riders mount cleanly."
+  ],
+  "timeout_ms": 60000,
+  "location": {"map": 0, "x": -8697.71, "y": 479.867, "z": 95.3789, "o": 0},
+  "players": [
+    {"id": "rider", "race": 1, "class": 1, "level": 60}
+  ],
+  "steps": [
+    {"action": "wait", "label": "Let login hooks settle", "ms": 2000},
+    {"action": "set_skill", "actor": "rider", "skill": 762, "value": 75, "maximum": 75},
+    {"action": "learn", "actor": "rider", "spell": 472},
+
+    {"action": "set_aura", "label": "Apply Hallow's End Candy Skeleton (24925)", "actor": "rider", "spell": 24925, "stacks": 1},
+    {"action": "assert", "label": "SETUP: Skeleton costume 24925 active", "actor": "rider", "metric": "aura", "spell": 24925, "equals": 1},
+    {"action": "cast", "label": "Mount Pinto while Skeleton", "actor": "rider", "spell": 472},
+    {"action": "assert", "label": "DISCRIMINATING (#8839): mounting succeeds in Skeleton costume", "actor": "rider",
+     "metric": "cast_failure", "spell": 472, "equals": 0, "within_ms": 4000},
+    {"action": "assert", "label": "DISCRIMINATING (#8839): rider mounted in Skeleton costume", "actor": "rider",
+     "metric": "mount_display_id", "min": 1, "within_ms": 4000},
+    {"action": "cancel_mount", "actor": "rider"},
+    {"action": "set_aura", "label": "Clear Skeleton 24925", "actor": "rider", "spell": 24925, "stacks": 0},
+
+    {"action": "set_aura", "label": "Apply Hallow's End Candy Pirate wrapper (24926)", "actor": "rider", "spell": 24926, "stacks": 1},
+    {"action": "wait", "ms": 300},
+    {"action": "assert", "label": "SETUP: Pirate wrapper 24926 active", "actor": "rider", "metric": "aura", "spell": 24926, "equals": 1},
+    {"action": "cast", "label": "Mount Pinto while Pirate", "actor": "rider", "spell": 472},
+    {"action": "assert", "label": "DISCRIMINATING (#8839): mounting succeeds in Pirate costume", "actor": "rider",
+     "metric": "cast_failure", "spell": 472, "equals": 0, "within_ms": 4000},
+    {"action": "assert", "label": "DISCRIMINATING (#8839): rider mounted in Pirate costume", "actor": "rider",
+     "metric": "mount_display_id", "min": 1, "within_ms": 4000},
+    {"action": "cancel_mount", "actor": "rider"},
+    {"action": "set_aura", "label": "Clear Pirate 24926", "actor": "rider", "spell": 24926, "stacks": 0},
+
+    {"action": "set_aura", "label": "Apply Female Pirate costume (44742)", "actor": "rider", "spell": 44742, "stacks": 1},
+    {"action": "cast", "label": "Mount Pinto with Female Pirate 44742", "actor": "rider", "spell": 472},
+    {"action": "assert", "label": "DISCRIMINATING (#8839): mounting succeeds with 44742", "actor": "rider",
+     "metric": "cast_failure", "spell": 472, "equals": 0, "within_ms": 4000},
+    {"action": "assert", "actor": "rider", "metric": "mount_display_id", "min": 1, "within_ms": 4000},
+    {"action": "cancel_mount", "actor": "rider"},
+    {"action": "set_aura", "actor": "rider", "spell": 44742, "stacks": 0},
+
+    {"action": "set_aura", "label": "Apply Male Pirate costume (44743)", "actor": "rider", "spell": 44743, "stacks": 1},
+    {"action": "cast", "label": "Mount Pinto with Male Pirate 44743", "actor": "rider", "spell": 472},
+    {"action": "assert", "label": "DISCRIMINATING (#8839): mounting succeeds with 44743", "actor": "rider",
+     "metric": "cast_failure", "spell": 472, "equals": 0, "within_ms": 4000},
+    {"action": "assert", "actor": "rider", "metric": "mount_display_id", "min": 1, "within_ms": 4000}
+  ]
+}
