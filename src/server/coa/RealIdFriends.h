@@ -21,6 +21,7 @@ namespace RealIdFriends
     void HandleRemove(Player* player, std::uint32_t presenceId);
     void HandleSetNote(Player* player, std::uint32_t presenceId, std::string note);
     void HandleWhisper(Player* player, std::uint32_t presenceId, std::string text);
+    void WhisperThrottled(Player* player);
     void PurgeExpiredInvites();
 }
 

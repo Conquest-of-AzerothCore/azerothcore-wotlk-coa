@@ -3,6 +3,7 @@
 #include "AsyncCallbackProcessor.h"
 #include "DatabaseEnv.h"
 #include "GameTime.h"
+#include "Log.h"
 #include "Player.h"
 #include "QueryCallback.h"
 #include "RealIdCore.h"
@@ -161,41 +162,26 @@ namespace
         Send(to, RealId::SMSG_RESULT, RealId::EncodeResult(result));
     }
 
-    void SendFriend(uint32 viewer, uint32 presenceId)
+    void DropReverseInvite(uint32 from, uint32 to)
     {
-        Player* viewerPlayer = Listener(viewer);
-        if (!viewerPlayer)
-            return;
-        auto const& friends = Cached(viewer)->friends;
-        auto it = friends.find(presenceId);
-        if (it == friends.end())
-            return;
-        std::optional<RealId::Presence> target = TargetPresence(it->second.other);
-        RealId::FriendRecord const record = RealId::BuildRecord(presenceId, it->second.note, it->second.friendOfflineName,
-            target ? &*target : nullptr, ViewerOf(viewerPlayer));
-        Send(viewerPlayer, RealId::SMSG_FRIEND_UPDATE, RealId::EncodeFriendUpdate(record));
-        Tracker.Seed(viewer, record);
-    }
+        CharacterDatabasePreparedStatement* stmt = CharacterDatabase.GetPreparedStatement(CHAR_DEL_REALID_INVITE_PAIR);
+        stmt->SetData(0, from);
+        stmt->SetData(1, to);
+        CharacterDatabase.Execute(stmt);
 
-    void PushPresenceOf(uint32 account)
-    {
-        RealIdAccount const* data = Cached(account);
+        RealIdAccount* data = Cached(to);
         if (!data)
             return;
-        std::optional<RealId::Presence> const target = TargetPresence(account);
-        for (auto const& [presenceId, friendship] : data->friends)
+        for (auto it = data->invites.begin(); it != data->invites.end();)
         {
-            Player* viewerPlayer = Listener(friendship.other);
-            if (!viewerPlayer)
+            if (it->second.sender != from)
+            {
+                ++it;
                 continue;
-            auto const& viewerFriends = Cached(friendship.other)->friends;
-            auto side = viewerFriends.find(presenceId);
-            if (side == viewerFriends.end())
-                continue;
-            RealId::FriendRecord const record = RealId::BuildRecord(presenceId, side->second.note,
-                side->second.friendOfflineName, target ? &*target : nullptr, ViewerOf(viewerPlayer));
-            if (std::optional<RealId::Bytes> bytes = Tracker.Diff(friendship.other, record))
-                Send(viewerPlayer, RealId::SMSG_FRIEND_UPDATE, *bytes);
+            }
+            if (Player* receiver = Listener(to))
+                Send(receiver, RealId::SMSG_INVITE_REMOVED, RealId::EncodeU32(it->first));
+            it = data->invites.erase(it);
         }
     }
 
@@ -231,8 +217,9 @@ namespace
         me.friends[presenceId] = RealIdFriendship{sender, iAmLo, {}, invite.senderChar};
         if (senderData)
             senderData->friends[presenceId] = RealIdFriendship{account, !iAmLo, {}, myName};
-        SendFriend(account, presenceId);
-        SendFriend(sender, presenceId);
+        DropReverseInvite(account, sender);
+        LOG_INFO("server.realid", "Real ID: account {} accepted the invite of account {} (friendship {}).", account,
+            sender, presenceId);
     }
 }
 
@@ -282,7 +269,6 @@ void RealIdFriends::OnLogin(Player* player)
     Online.erase(account);
     Tracker.ForgetViewer(account);
     Mine(account);
-    PushPresenceOf(account);
 }
 
 void RealIdFriends::OnLogout(Player* player)
@@ -307,21 +293,13 @@ void RealIdFriends::OnLogout(Player* player)
                 friendship.isAccountLo ? CHAR_UPD_REALID_CHAR_LO : CHAR_UPD_REALID_CHAR_HI);
             stmt->SetData(0, leaving.name);
             stmt->SetData(1, presenceId);
-            CharacterDatabase.DirectExecute(stmt);
+            CharacterDatabase.Execute(stmt);
 
             if (!other)
                 continue;
             auto side = other->friends.find(presenceId);
-            if (side == other->friends.end())
-                continue;
-            side->second.friendOfflineName = leaving.name;
-            Player* viewerPlayer = Listener(friendship.other);
-            if (!viewerPlayer)
-                continue;
-            RealId::FriendRecord const record = RealId::BuildRecord(presenceId, side->second.note, leaving.name,
-                nullptr, ViewerOf(viewerPlayer));
-            if (std::optional<RealId::Bytes> bytes = Tracker.Diff(friendship.other, record))
-                Send(viewerPlayer, RealId::SMSG_FRIEND_UPDATE, *bytes);
+            if (side != other->friends.end())
+                side->second.friendOfflineName = leaving.name;
         }
     }
     Tracker.ForgetViewer(account);
@@ -333,8 +311,28 @@ void RealIdFriends::PollPresence()
     Lookups.ProcessReadyCallbacks();
     if (!Enabled())
         return;
-    for (auto const& [account, data] : Online)
-        PushPresenceOf(account);
+
+    std::map<uint32, std::optional<RealId::Presence>> presences;
+    for (auto const& [viewer, data] : Online)
+    {
+        if (!data.announcedSupport)
+            continue;
+        Player* viewerPlayer = PlayerOf(viewer);
+        if (!viewerPlayer)
+            continue;
+        RealId::Viewer const view = ViewerOf(viewerPlayer);
+        for (auto const& [presenceId, friendship] : data.friends)
+        {
+            auto known = presences.find(friendship.other);
+            if (known == presences.end())
+                known = presences.emplace(friendship.other, TargetPresence(friendship.other)).first;
+            std::optional<RealId::Presence> const& target = known->second;
+            RealId::FriendRecord const record = RealId::BuildRecord(presenceId, friendship.note,
+                friendship.friendOfflineName, target ? &*target : nullptr, view);
+            if (std::optional<RealId::Bytes> bytes = Tracker.Diff(viewer, record))
+                Send(viewerPlayer, RealId::SMSG_FRIEND_UPDATE, *bytes);
+        }
+    }
 }
 
 void RealIdFriends::HandleInvite(Player* player, std::string target, std::string note)
@@ -343,7 +341,7 @@ void RealIdFriends::HandleInvite(Player* player, std::string target, std::string
         return;
     uint32 const account = player->GetSession()->GetAccountId();
     RealIdAccount const& me = Mine(account);
-    utf8truncate(note, RealId::NoteMaxChars);
+    note = RealId::TruncateUtf8(note, RealId::NoteMaxChars);
 
     std::optional<RealId::InviteTarget> parsed = RealId::ParseTarget(target);
     bool const allowed = parsed && Throttle.Allow(account, Now());
@@ -386,8 +384,9 @@ void RealIdFriends::ResolveInvite(uint32 senderAccount, std::string senderChar, 
 {
     if (!Enabled())
         return;
-    utf8truncate(note, RealId::NoteMaxChars);
+    note = RealId::TruncateUtf8(note, RealId::NoteMaxChars);
 
+    std::size_t invited = 0;
     for (uint32 const receiver : accounts)
     {
         if (!receiver || receiver == senderAccount)
@@ -427,6 +426,7 @@ void RealIdFriends::ResolveInvite(uint32 senderAccount, std::string senderChar, 
         insert->SetData(3, note);
         insert->SetData(4, Now());
         CharacterDatabase.DirectExecute(insert);
+        ++invited;
 
         if (!online)
             continue;
@@ -440,6 +440,8 @@ void RealIdFriends::ResolveInvite(uint32 senderAccount, std::string senderChar, 
                     RealId::InviteRecord{inviteId, invite.senderChar, invite.note, invite.created}));
         }
     }
+    LOG_INFO("server.realid", "Real ID: invite from account {} resolved to {} account(s), {} invited.", senderAccount,
+        accounts.size(), invited);
 }
 
 void RealIdFriends::HandleRespond(Player* player, uint32 inviteId, bool accept)
@@ -451,6 +453,11 @@ void RealIdFriends::HandleRespond(Player* player, uint32 inviteId, bool accept)
     auto it = me.invites.find(inviteId);
     if (it == me.invites.end())
         return;
+    if (accept && me.friends.size() >= RealId::FriendLimit)
+    {
+        SendResult(player, RealId::FRIEND_LIMIT);
+        return;
+    }
     RealIdInvite const invite = it->second;
     me.invites.erase(it);
 
@@ -461,10 +468,12 @@ void RealIdFriends::HandleRespond(Player* player, uint32 inviteId, bool accept)
 
     CharacterDatabasePreparedStatement* stmt = CharacterDatabase.GetPreparedStatement(CHAR_DEL_REALID_INVITE);
     stmt->SetData(0, inviteId);
-    CharacterDatabase.DirectExecute(stmt);
+    CharacterDatabase.Execute(stmt);
 
     if (accept && stillPending && invite.created > InviteCutoff())
         Befriend(player, account, me, invite);
+    else if (!accept)
+        LOG_INFO("server.realid", "Real ID: account {} declined the invite of account {}.", account, invite.sender);
     Send(player, RealId::SMSG_INVITE_REMOVED, RealId::EncodeU32(inviteId));
 }
 
@@ -482,7 +491,7 @@ void RealIdFriends::HandleRemove(Player* player, uint32 presenceId)
 
     CharacterDatabasePreparedStatement* stmt = CharacterDatabase.GetPreparedStatement(CHAR_DEL_REALID_FRIEND);
     stmt->SetData(0, presenceId);
-    CharacterDatabase.DirectExecute(stmt);
+    CharacterDatabase.Execute(stmt);
 
     if (RealIdAccount* otherData = Cached(other))
         otherData->friends.erase(presenceId);
@@ -492,6 +501,7 @@ void RealIdFriends::HandleRemove(Player* player, uint32 presenceId)
         Send(otherPlayer, RealId::SMSG_FRIEND_REMOVED, removed);
     Tracker.ForgetFriend(account, presenceId);
     Tracker.ForgetFriend(other, presenceId);
+    LOG_INFO("server.realid", "Real ID: account {} removed friendship {} with account {}.", account, presenceId, other);
 }
 
 void RealIdFriends::HandleSetNote(Player* player, uint32 presenceId, std::string note)
@@ -503,15 +513,14 @@ void RealIdFriends::HandleSetNote(Player* player, uint32 presenceId, std::string
     auto it = me.friends.find(presenceId);
     if (it == me.friends.end())
         return;
-    utf8truncate(note, RealId::NoteMaxChars);
+    note = RealId::TruncateUtf8(note, RealId::NoteMaxChars);
     it->second.note = note;
 
     CharacterDatabasePreparedStatement* stmt =
         CharacterDatabase.GetPreparedStatement(it->second.isAccountLo ? CHAR_UPD_REALID_NOTE_LO : CHAR_UPD_REALID_NOTE_HI);
     stmt->SetData(0, note);
     stmt->SetData(1, presenceId);
-    CharacterDatabase.DirectExecute(stmt);
-    SendFriend(account, presenceId);
+    CharacterDatabase.Execute(stmt);
 }
 
 void RealIdFriends::HandleWhisper(Player* player, uint32 presenceId, std::string text)
@@ -523,8 +532,11 @@ void RealIdFriends::HandleWhisper(Player* player, uint32 presenceId, std::string
     auto it = me.friends.find(presenceId);
     if (it == me.friends.end())
         return;
-    utf8truncate(text, RealId::WhisperMaxChars);
-    if (text.empty())
+
+    text = RealId::TruncateUtf8(text, RealId::WhisperMaxChars);
+    if (text.empty() || text.find("|0") != std::string::npos)
+        return;
+    if (!player->GetSession()->ValidateChatMessage(text))
         return;
 
     uint32 const other = it->second.other;
@@ -542,14 +554,26 @@ void RealIdFriends::HandleWhisper(Player* player, uint32 presenceId, std::string
         return;
     }
 
-    Send(receiver, RealId::SMSG_WHISPER, RealId::EncodeWhisper(presenceId, false, text));
+    if (!sScriptMgr->OnPlayerCanUseChat(player, CHAT_MSG_WHISPER, LANG_UNIVERSAL, text, receiver))
+        return;
+    bool const filtered = sWorld->getBoolConfig(CONFIG_CHAT_FILTER_WHISPER) && Player::IsChatFiltered(text);
+    if (!filtered)
+    {
+        Send(receiver, RealId::SMSG_WHISPER, RealId::EncodeWhisper(presenceId, false, text));
+        sScriptMgr->OnPlayerAfterChat(player, CHAT_MSG_WHISPER, LANG_UNIVERSAL, text, receiver);
+    }
     Send(player, RealId::SMSG_WHISPER, RealId::EncodeWhisper(presenceId, true, text));
-    sScriptMgr->OnPlayerAfterChat(player, CHAT_MSG_WHISPER, LANG_UNIVERSAL, text, receiver);
+}
+
+void RealIdFriends::WhisperThrottled(Player* player)
+{
+    if (Enabled())
+        SendResult(player, RealId::THROTTLED);
 }
 
 void RealIdFriends::PurgeExpiredInvites()
 {
     CharacterDatabasePreparedStatement* stmt = CharacterDatabase.GetPreparedStatement(CHAR_DEL_REALID_EXPIRED_INVITES);
     stmt->SetData(0, InviteCutoff());
-    CharacterDatabase.DirectExecute(stmt);
+    CharacterDatabase.Execute(stmt);
 }

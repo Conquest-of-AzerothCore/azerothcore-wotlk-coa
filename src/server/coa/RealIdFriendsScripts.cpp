@@ -3,6 +3,7 @@
 #include "AscensionCompatOpcodes.h"
 #include "ByteBuffer.h"
 #include "GameTime.h"
+#include "Log.h"
 #include "Player.h"
 #include "RealIdCore.h"
 #include "RealIdFriends.h"
@@ -12,6 +13,7 @@
 #include "WorldSessionMgr.h"
 
 #include <atomic>
+#include <chrono>
 #include <deque>
 #include <mutex>
 #include <string>
@@ -23,7 +25,6 @@ namespace
 {
     constexpr std::uint32_t MaxWireString = 1024;
     constexpr std::size_t MaxPendingRequests = 4096;
-    constexpr std::uint32_t MaxRequestsPerAccount = 16;
     constexpr std::uint32_t HelloRetryMs = 30000;
     constexpr std::uint32_t PollIntervalMs = 1000;
     constexpr std::size_t WhispersPerWindow = 5;
@@ -44,12 +45,18 @@ namespace
 
     std::mutex PendingMutex;
     std::vector<Request> Pending;
-    std::unordered_map<std::uint32_t, std::uint32_t> QueuedPerAccount;
+    RealId::RequestLimiter RequestLimits;
     std::unordered_set<std::uint32_t> HelloAccounts;
 
     std::deque<Request> DeferredHellos;
     std::unordered_map<std::uint32_t, std::deque<std::uint64_t>> RecentWhispers;
     std::uint32_t PollTimer = 0;
+
+    std::uint64_t SteadyMs()
+    {
+        return std::uint64_t(std::chrono::duration_cast<std::chrono::milliseconds>(
+            std::chrono::steady_clock::now().time_since_epoch()).count());
+    }
 
     bool ReadString(WorldPacket& packet, std::string& text)
     {
@@ -112,14 +119,21 @@ namespace
         std::lock_guard lock(PendingMutex);
         if (Pending.size() >= MaxPendingRequests)
             return true;
-        std::uint32_t& queued = QueuedPerAccount[request.account];
-        if (queued >= MaxRequestsPerAccount)
+        if (opcode == RealId::CMSG_HELLO)
+        {
+            if (!HelloAccounts.insert(request.account).second)
+                return true;
+        }
+        else if (!RequestLimits.Allow(request.account, SteadyMs()))
             return true;
-        if (opcode == RealId::CMSG_HELLO && !HelloAccounts.insert(request.account).second)
-            return true;
-        ++queued;
         Pending.push_back(std::move(request));
         return true;
+    }
+
+    void PruneRequestLimits()
+    {
+        std::lock_guard lock(PendingMutex);
+        RequestLimits.Prune(SteadyMs());
     }
 
     void ForgetHello(std::uint32_t account)
@@ -183,6 +197,8 @@ namespace
             case RealId::CMSG_WHISPER:
                 if (AllowWhisper(request.account))
                     RealIdFriends::HandleWhisper(player, request.id, std::move(request.first));
+                else
+                    RealIdFriends::WhisperThrottled(player);
                 break;
             default:
                 break;
@@ -216,7 +232,6 @@ namespace
         {
             std::lock_guard lock(PendingMutex);
             requests.swap(Pending);
-            QueuedPerAccount.clear();
         }
 
         for (Request& request : requests)
@@ -241,6 +256,8 @@ namespace
         void OnStartup() override
         {
             FeatureEnabled = RealIdFriends::Enabled();
+            LOG_INFO("server.realid", "Real ID friends are {} (Social.RealIdFriends).",
+                FeatureEnabled ? "enabled" : "disabled");
             if (FeatureEnabled)
                 RealIdFriends::PurgeExpiredInvites();
         }
@@ -255,6 +272,7 @@ namespace
                 return;
             PollTimer = 0;
             PruneWhispers();
+            PruneRequestLimits();
             RealIdFriends::PollPresence();
         }
     };
